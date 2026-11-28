@@ -1909,8 +1909,15 @@
       "duration": 53.2,
       "storyboard": "claude",
       "tag": "vid-20261129-022457-en-the-montana-bachelor-tax",
-      "status": "queued",
-      "created": "2026-11-29T02:48+05:30"
+      "status": "published",
+      "created": "2026-11-29T02:48+05:30",
+      "slot": "2026-11-29 02:30",
+      "ig_media_id": "18290434558291655",
+      "ig_link": "https://www.instagram.com/reel/DgTQhn9BeUn/",
+      "ig_state": "posted",
+      "yt_video_id": "BaymXbafJXI",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T03:20+05:30"
     }
   ],
   "version": 2,
