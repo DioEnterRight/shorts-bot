@@ -1865,8 +1865,14 @@
       "duration": 52.07,
       "storyboard": "auto",
       "tag": "vid-20261129-002743-en-alves-dos-reis-portuguese-ba",
-      "status": "queued",
-      "created": "2026-11-29T00:50+05:30"
+      "status": "published",
+      "created": "2026-11-29T00:50+05:30",
+      "slot": "2026-11-29 00:30",
+      "ig_media_id": "18114821642352698",
+      "ig_link": "https://www.instagram.com/reel/DgTDzBVPCmq/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T01:29+05:30"
     }
   ],
   "version": 2,
