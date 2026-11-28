@@ -902,6 +902,17 @@
       "video_id": "20261129-012937-en-the-great-tea-heist",
       "status": "produced",
       "created": "2026-11-29T02:01+05:30"
+    },
+    {
+      "canonical_en": "Why Montana taxed single men in 1921 (The Bachelor Tax)",
+      "question": "Why did a US state tax men for not being married?",
+      "hook": "In 1921, men were fined three dollars a year just for being single.",
+      "angle": "Explains the 'Bachelor Tax' as a desperate attempt to raise revenue and social engineering.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-022457-en-the-montana-bachelor-tax",
+      "status": "produced",
+      "created": "2026-11-29T02:48+05:30"
     }
   ],
   "backlog": [
@@ -1176,36 +1187,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "Why Montana taxed single men in 1921 (The Bachelor Tax)",
-      "title": "The Tax on Being Single",
-      "question": "Why did a US state tax men for not being married?",
-      "hook": "In 1921, men were fined three dollars a year just for being single.",
-      "angle": "Explains the 'Bachelor Tax' as a desperate attempt to raise revenue and social engineering.",
-      "why_care": "It shows the weird ways governments try to control human behavior through money.",
-      "payoff": "The tax was so hated that most men chose to pay the fine rather than find a wife.",
-      "visual_moments": [
-        "A line of grumpy men in hats holding three-dollar bills",
-        "A clerk stamping a document with a giant 'SINGLE' label",
-        "A man frantically looking at a wedding ring in a shop window to avoid the tax"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Weird Taxes",
-      "hook_type": "paradox",
-      "research_basis": "1921 Montana Bachelor Tax law",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 7,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     },
     {
       "canonical_en": "How announcing a new product too early killed a successful company (The Osborne Effect)",

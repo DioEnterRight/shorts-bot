@@ -1895,6 +1895,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T02:23+05:30"
+    },
+    {
+      "id": "20261129-022457-en-the-montana-bachelor-tax",
+      "title": "The Tax on Being Single",
+      "topic": "The Montana Bachelor Tax",
+      "canonical_en": "Why Montana taxed single men in 1921 (The Bachelor Tax)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "In nineteen twenty-one, Montana charged men a fee for the crime of being single.",
+      "duration": 53.2,
+      "storyboard": "claude",
+      "tag": "vid-20261129-022457-en-the-montana-bachelor-tax",
+      "status": "queued",
+      "created": "2026-11-29T02:48+05:30"
     }
   ],
   "version": 2,
