@@ -924,6 +924,17 @@
       "video_id": "20261129-032247-en-the-osborne-effect",
       "status": "produced",
       "created": "2026-11-29T04:18+05:30"
+    },
+    {
+      "canonical_en": "How a man traded a single red paperclip for a house (Kyle MacDonald)",
+      "question": "Can you really trade a paperclip for a house?",
+      "hook": "One man turned a single red paperclip into a two-story house.",
+      "angle": "Explains the power of iterative barter and the 'subjective theory of value'.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-042221-en-the-red-paperclip-trade",
+      "status": "produced",
+      "created": "2026-11-29T04:57+05:30"
     }
   ],
   "backlog": [
@@ -1198,36 +1209,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "How a man traded a single red paperclip for a house (Kyle MacDonald)",
-      "title": "The House Bought With a Paperclip",
-      "question": "Can you really trade a paperclip for a house?",
-      "hook": "One man turned a single red paperclip into a two-story house.",
-      "angle": "Explains the power of iterative barter and the 'subjective theory of value'.",
-      "why_care": "It challenges the idea that you need money to acquire wealth.",
-      "payoff": "It took fourteen trades and one year, proving that value is whatever the next person thinks it is.",
-      "visual_moments": [
-        "A single red paperclip sitting on a giant wooden table",
-        "A fast-paced montage of trades: a fish-shaped pen, a camping stove, a movie role",
-        "A man standing in front of a real house while holding a tiny paperclip"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Works",
-      "hook_type": "paradox",
-      "research_basis": "Kyle MacDonald's 2005 barter project",
-      "scores": {
-        "curiosity": 10,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     },
     {
       "canonical_en": "Why luxury goods sell more when the price is raised (The Veblen Effect)",

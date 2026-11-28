@@ -1934,6 +1934,22 @@
       "tag": "vid-20261129-032247-en-the-osborne-effect",
       "status": "queued",
       "created": "2026-11-29T04:18+05:30"
+    },
+    {
+      "id": "20261129-042221-en-the-red-paperclip-trade",
+      "title": "The House Bought With a Paperclip",
+      "topic": "The Red Paperclip Trade",
+      "canonical_en": "How a man traded a single red paperclip for a house (Kyle MacDonald)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A man traded one red paperclip for a two-story house.",
+      "duration": 48.28,
+      "storyboard": "kit",
+      "tag": "vid-20261129-042221-en-the-red-paperclip-trade",
+      "status": "queued",
+      "created": "2026-11-29T04:57+05:30"
     }
   ],
   "version": 2,
