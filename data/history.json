@@ -19,7 +19,8 @@
       "language": "en",
       "theme": "explainer",
       "ig_state": "posted",
-      "yt_state": "manual_notified"
+      "yt_state": "manual_notified",
+      "release_deleted": true
     },
     {
       "id": "20261114-225952-why-you-get-goosebumps",
@@ -1842,8 +1843,14 @@
       "duration": 54.85,
       "storyboard": "kit",
       "tag": "vid-20261128-232256-en-the-movie-that-sold-more-car",
-      "status": "queued",
-      "created": "2026-11-29T00:06+05:30"
+      "status": "published",
+      "created": "2026-11-29T00:06+05:30",
+      "slot": "2026-11-28 23:30",
+      "ig_media_id": "18653380045040728",
+      "ig_link": "https://www.instagram.com/reel/DgS8dZPBBbI/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T00:24+05:30"
     }
   ],
   "version": 2,
