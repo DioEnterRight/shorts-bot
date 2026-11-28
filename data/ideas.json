@@ -880,6 +880,17 @@
       "video_id": "20261128-232256-en-the-movie-that-sold-more-car",
       "status": "produced",
       "created": "2026-11-29T00:06+05:30"
+    },
+    {
+      "canonical_en": "How one man legally printed $100 million of a country's currency (Alves dos Reis)",
+      "question": "How did one man print a country's fortune without being a counterfeiter?",
+      "hook": "A man printed $100 million in real money, yet he wasn't a counterfeiter.",
+      "angle": "Explains the loophole of 'authorized' printing by tricking the official mint, making the money technically real but unauthorized.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-002743-en-alves-dos-reis-portuguese-ba",
+      "status": "produced",
+      "created": "2026-11-29T00:50+05:30"
     }
   ],
   "backlog": [
@@ -1154,36 +1165,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "How one man legally printed $100 million of a country's currency (Alves dos Reis)",
-      "title": "The Man Who Printed a Country",
-      "question": "How did one man print a country's fortune without being a counterfeiter?",
-      "hook": "A man printed $100 million in real money, yet he wasn't a counterfeiter.",
-      "angle": "Explains the loophole of 'authorized' printing by tricking the official mint, making the money technically real but unauthorized.",
-      "why_care": "It reveals how the 'official' nature of money is just a matter of trust and paperwork.",
-      "payoff": "He was only caught because a bank clerk noticed two different bills had the exact same serial number.",
-      "visual_moments": [
-        "A man signing a massive contract with a quill in a dark office",
-        "A steam-powered printing press spitting out thousands of official-looking notes",
-        "A bank vault overflowing with cash while the man looks nervously at his watch"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "explainer",
-      "series": "Greatest Cons",
-      "hook_type": "paradox",
-      "research_basis": "1925 Portuguese Banknote Crisis",
-      "scores": {
-        "curiosity": 10,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     },
     {
       "canonical_en": "How a botanist in disguise stole the secret of tea from China (Robert Fortune)",

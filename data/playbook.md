@@ -1,23 +1,26 @@
-- Paradox hooks win: all 5 top videos opened with a stated paradox (a soda inflation couldn't touch, an honest store that lost customers, a scam trick that worked). Make paradox the default hook.
-- Body 'why' question hooks are the worst performers (some got 0 IG views). Stop using 'Why does your...' openers. If a body topic is used, turn it into a paradox stated as fact.
-- State the hook as a flat, surprising fact in under 12 words. Never open with a question.
-- Best topics so far are money, business, cons and weird history with one clear mechanism (pricing, scams, fake sales, holidays). Lean into these and the 'Greatest Cons' series.
-- One idea per video. Cut every 3-5 seconds, with 8-13 beats of one sentence each.
-- Aim for 34-39 seconds. The top videos sit there, and 42-44 second videos kept fewer viewers.
-- Line 2 sets time, place and one concrete detail. Real dates and places make history stories feel true.
-- Every big number needs an everyday or today's-money comparison, and only use numbers that are verified. When sources disagree, use the safe floor ('over 150 million').
-- Myth-busting hooks that deny something ('bankrupted nobody') did poorly. Debunk inside the video, but open with the surprising truth instead.
-- Put the viewer in it with 'you' where it fits naturally, but a strong character story (trader, store, kid in a game) can carry a video without it.
-- Put one exaggeration joke in the middle, deadpan, with a visual that's absurd but clear.
-- The pivot line ('You see,' / 'But when') explains the mechanism with a household object (a dressing bottle, a soda machine, a stamp).
-- End on a short ironic line that loops back to the hook, so the replay feels natural.
-- Keep the recurring host acting out roles in most scenes, so the video makes sense with the sound off.
-- Max 4 overlays: the year, the key mechanism word, the big number and the time jump.
-- Use everyday props (bottles, receipts, dominoes, newspapers) so each picture reads instantly.
-- Max 2 cutaways (tanks, the inside of the body, machines) per video.
-- Verify every claim with a search before writing. Say 'legend says' or 'scientists think' when it's unproven or unsettled.
-- Shares and saves are still tiny. Test a final line people want to send to a friend (an ironic moral, a 'that's why' reveal).
-- IG average watch was highest (over 21 seconds) on the soda and honest-store videos: a clear cause and effect plus a twist ending. Copy that structure.
-- Game-world economics (the gold glitch) did well on both platforms. Keep one game or story-world economics video in the rotation.
-- Holiday and date anniversaries (Franksgiving, the November 1963 cons) earn saves, so plan around calendar dates.
-- Review this playbook every week against views, average watch, shares and saves, and double down on the top 2 hook and topic pairs.
+<!-- reviewed 2026-11-29 -->
+1. Always open with a paradox stated as a flat fact in under 12 words; never open with a question.
+2. Target video length is 34-39 seconds (125-150 words across 11-13 beats) for maximum watch-through and completion rate.
+3. Sentence structure must be simple and conversational, utilizing natural contractions (you're, it's, wasn't).
+4. Line 2 must establish time, place, and a concrete visual detail to instantly ground historical narrative.
+5. Every large number must have a clear everyday or contextual comparison (e.g., 'one percent of the economy').
+6. Myth-busting should happen in the body script, never in the hook line.
+7. Integrate a deadpan exaggeration joke or absurd visual beat around the middle of the script.
+8. Use a clear pivot line ('You see, ...') explaining the core mechanism using an everyday concept or object.
+9. End on a punchy, ironic callback line that naturally loops back to the video hook for replay value.
+10. Ensure visuals make sense with the audio muted; keep recurring host character performing actions in 90%+ of frames.
+11. Scene changes must occur every 1 to 3.5 seconds.
+12. Use max 4 text overlays: year, core mechanism word, key number, and time jump.
+13. Utilize recognizable everyday props (contracts, newspapers, magnifying glasses, crates) for instant visual comprehension.
+14. Limit cutaways (inside machines, maps, systemic views) to maximum 2 per video.
+15. Fact-check every claim against primary or reputable sources prior to writing; use floor estimates for disputed stats.
+16. Frame legendary or unproven details clearly using phrases like 'legend says' or 'records show.'
+17. Incorporate a light financial disclaimer line when discussing money cons ('this isn't financial advice, it's just history').
+18. Keep background music track bed strictly between -10 dB and -15 dB relative to voiceover at -14 LUFS master.
+19. Ensure text captions are 1-3 bold words centered at ~70% frame height with high contrast outline.
+20. Craft final lines with high share/save appeal, focusing on ironic moral reveals or surprising takeaways.
+21. Avoid body-explainer 'Why does your...' hooks, which consistently underperform across platforms.
+22. Prioritize money, scams, game economics, and historical cons as primary content themes.
+23. Design 3D toon environments with flat 2D stick-figure/ball-head characters for clear style identity.
+24. Align release schedules around calendar dates or historical anniversaries when applicable to boost saves.
+25. Conduct weekly performance reviews against view duration, shares, and saves to refine hook-topic pairings.

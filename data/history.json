@@ -1851,6 +1851,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T00:24+05:30"
+    },
+    {
+      "id": "20261129-002743-en-alves-dos-reis-portuguese-ba",
+      "title": "The Man Who Printed a Country's Money",
+      "topic": "Alves dos Reis Portuguese Banknote Crisis",
+      "canonical_en": "How one man legally printed $100 million of a country's currency (Alves dos Reis)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "A man once printed millions of official dollars without counterfeiting a single bill.",
+      "duration": 52.07,
+      "storyboard": "auto",
+      "tag": "vid-20261129-002743-en-alves-dos-reis-portuguese-ba",
+      "status": "queued",
+      "created": "2026-11-29T00:50+05:30"
     }
   ],
   "version": 2,
