@@ -1873,6 +1873,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T01:29+05:30"
+    },
+    {
+      "id": "20261129-012937-en-the-great-tea-heist",
+      "title": "The Man Who Stole Tea From China",
+      "topic": "The Great Tea Heist",
+      "canonical_en": "How a botanist in disguise stole the secret of tea from China (Robert Fortune)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "story",
+      "hook_line": "A man in a wig stole an entire global industry from China.",
+      "duration": 49.9,
+      "storyboard": "kit",
+      "tag": "vid-20261129-012937-en-the-great-tea-heist",
+      "status": "queued",
+      "created": "2026-11-29T02:01+05:30"
     }
   ],
   "version": 2,

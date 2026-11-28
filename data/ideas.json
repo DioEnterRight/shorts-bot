@@ -891,6 +891,17 @@
       "video_id": "20261129-002743-en-alves-dos-reis-portuguese-ba",
       "status": "produced",
       "created": "2026-11-29T00:50+05:30"
+    },
+    {
+      "canonical_en": "How a botanist in disguise stole the secret of tea from China (Robert Fortune)",
+      "question": "How did a botanist in disguise steal an entire industry?",
+      "hook": "A man in a disguise stole an entire multi-billion dollar industry from China.",
+      "angle": "Framed as a corporate espionage heist in the 1800s that changed global trade forever.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-012937-en-the-great-tea-heist",
+      "status": "produced",
+      "created": "2026-11-29T02:01+05:30"
     }
   ],
   "backlog": [
@@ -1165,36 +1176,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "How a botanist in disguise stole the secret of tea from China (Robert Fortune)",
-      "title": "The Great Tea Heist",
-      "question": "How did a botanist in disguise steal an entire industry?",
-      "hook": "A man in a disguise stole an entire multi-billion dollar industry from China.",
-      "angle": "Framed as a corporate espionage heist in the 1800s that changed global trade forever.",
-      "why_care": "Explains why tea is now grown in India and why it became a global commodity.",
-      "payoff": "He didn't just steal a plant; he moved the entire economy of the world from the East to the West.",
-      "visual_moments": [
-        "A man cutting his hair into a ponytail to sneak past a stone gate",
-        "Hiding tea seedlings inside special glass cases on a rocking ship",
-        "A lush tea plantation appearing in India where there was only dirt before"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "explainer",
-      "series": "Historical Heists",
-      "hook_type": "story",
-      "research_basis": "Robert Fortune's 1848 mission for the East India Company",
-      "scores": {
-        "curiosity": 9,
-        "originality": 10,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     },
     {
       "canonical_en": "Why Montana taxed single men in 1921 (The Bachelor Tax)",
