@@ -611,10 +611,17 @@
       "reasons": [
         "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
       ]
+    },
+    {
+      "ts": "2026-11-28T20:53:11+00:00",
+      "local_id": "20261129-012937-en-the-great-tea-heist",
+      "reasons": [
+        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
+      ]
     }
   ],
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-28T19:59:00+00:00"
+  "last_reconcile": "2026-11-28T20:53:11+00:00"
 }
