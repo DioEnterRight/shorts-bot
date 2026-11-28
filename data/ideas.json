@@ -869,6 +869,17 @@
       "video_id": "20261128-222620-en-cardiff-giant-hoax",
       "status": "produced",
       "created": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why people are more likely to buy a product if they see it in a movie",
+      "question": "How does a movie make you buy a car you don't need?",
+      "hook": "You didn't buy the car, you bought the feeling of driving it in the film.",
+      "angle": "Explains 'parasocial influence' and how cinematic association bypasses logical price checks.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261128-232256-en-the-movie-that-sold-more-car",
+      "status": "produced",
+      "created": "2026-11-29T00:06+05:30"
     }
   ],
   "backlog": [
@@ -1081,37 +1092,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why people are more likely to buy a product if they see it in a movie",
-      "title": "The Movie That Sold More Cars",
-      "question": "How does a movie make you buy a car you don't need?",
-      "hook": "You didn't buy the car, you bought the feeling of driving it in the film.",
-      "angle": "Explains 'parasocial influence' and how cinematic association bypasses logical price checks.",
-      "why_care": "Helps viewers recognize when they are buying an emotion, not a product.",
-      "payoff": "The car in the movie was a prop, but the one in your driveway is real debt.",
-      "visual_moments": [
-        "A character in a movie driving a sleek car, slow motion.",
-        "A viewer in a living room, eyes wide, heart beating fast.",
-        "The viewer walking into a dealership, ignoring the price tag.",
-        "A split screen: the movie car vs. the real car with a huge loan payment."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Psychology of Money",
-      "hook_type": "why",
-      "research_basis": "Studies on product placement and parasocial relationships (Journal of Consumer Research).",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-28T10:14+05:30"
     },
     {
       "canonical_en": "How a fake insurance claim for a stolen car led to a massive fraud ring",

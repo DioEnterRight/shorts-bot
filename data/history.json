@@ -1828,6 +1828,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-28T23:20+05:30"
+    },
+    {
+      "id": "20261128-232256-en-the-movie-that-sold-more-car",
+      "title": "The Movie That Sold More Cars",
+      "topic": "The Movie That Sold More Cars",
+      "canonical_en": "Why people are more likely to buy a product if they see it in a movie",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A car company gave away their newest models for free just to watch them get destroyed.",
+      "duration": 54.85,
+      "storyboard": "kit",
+      "tag": "vid-20261128-232256-en-the-movie-that-sold-more-car",
+      "status": "queued",
+      "created": "2026-11-29T00:06+05:30"
     }
   ],
   "version": 2,
