@@ -858,6 +858,17 @@
       "video_id": "20261128-202725-en-grocery-store-music-trick",
       "status": "produced",
       "created": "2026-11-28T21:16+05:30"
+    },
+    {
+      "canonical_en": "How a man buried a fake giant to make a fortune (The Cardiff Giant)",
+      "question": "How did a fake giant fool the world's smartest scientists?",
+      "hook": "A man buried a stone giant in his backyard and became a millionaire.",
+      "angle": "A story of a hoax built on religious belief and the desire for a 'miracle' to make money.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261128-222620-en-cardiff-giant-hoax",
+      "status": "produced",
+      "created": "2026-11-28T22:51+05:30"
     }
   ],
   "backlog": [
@@ -1163,6 +1174,186 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
+    },
+    {
+      "canonical_en": "How one man legally printed $100 million of a country's currency (Alves dos Reis)",
+      "title": "The Man Who Printed a Country",
+      "question": "How did one man print a country's fortune without being a counterfeiter?",
+      "hook": "A man printed $100 million in real money, yet he wasn't a counterfeiter.",
+      "angle": "Explains the loophole of 'authorized' printing by tricking the official mint, making the money technically real but unauthorized.",
+      "why_care": "It reveals how the 'official' nature of money is just a matter of trust and paperwork.",
+      "payoff": "He was only caught because a bank clerk noticed two different bills had the exact same serial number.",
+      "visual_moments": [
+        "A man signing a massive contract with a quill in a dark office",
+        "A steam-powered printing press spitting out thousands of official-looking notes",
+        "A bank vault overflowing with cash while the man looks nervously at his watch"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "explainer",
+      "series": "Greatest Cons",
+      "hook_type": "paradox",
+      "research_basis": "1925 Portuguese Banknote Crisis",
+      "scores": {
+        "curiosity": 10,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "How a botanist in disguise stole the secret of tea from China (Robert Fortune)",
+      "title": "The Great Tea Heist",
+      "question": "How did a botanist in disguise steal an entire industry?",
+      "hook": "A man in a disguise stole an entire multi-billion dollar industry from China.",
+      "angle": "Framed as a corporate espionage heist in the 1800s that changed global trade forever.",
+      "why_care": "Explains why tea is now grown in India and why it became a global commodity.",
+      "payoff": "He didn't just steal a plant; he moved the entire economy of the world from the East to the West.",
+      "visual_moments": [
+        "A man cutting his hair into a ponytail to sneak past a stone gate",
+        "Hiding tea seedlings inside special glass cases on a rocking ship",
+        "A lush tea plantation appearing in India where there was only dirt before"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "explainer",
+      "series": "Historical Heists",
+      "hook_type": "story",
+      "research_basis": "Robert Fortune's 1848 mission for the East India Company",
+      "scores": {
+        "curiosity": 9,
+        "originality": 10,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why Montana taxed single men in 1921 (The Bachelor Tax)",
+      "title": "The Tax on Being Single",
+      "question": "Why did a US state tax men for not being married?",
+      "hook": "In 1921, men were fined three dollars a year just for being single.",
+      "angle": "Explains the 'Bachelor Tax' as a desperate attempt to raise revenue and social engineering.",
+      "why_care": "It shows the weird ways governments try to control human behavior through money.",
+      "payoff": "The tax was so hated that most men chose to pay the fine rather than find a wife.",
+      "visual_moments": [
+        "A line of grumpy men in hats holding three-dollar bills",
+        "A clerk stamping a document with a giant 'SINGLE' label",
+        "A man frantically looking at a wedding ring in a shop window to avoid the tax"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Weird Taxes",
+      "hook_type": "paradox",
+      "research_basis": "1921 Montana Bachelor Tax law",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 7,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "How announcing a new product too early killed a successful company (The Osborne Effect)",
+      "title": "The Company That Committed Suicide",
+      "question": "How can announcing a new product kill a company?",
+      "hook": "A company announced its new product so early that it went bankrupt before it was even built.",
+      "angle": "Focuses on the 'Osborne Effect' where future hype destroys current revenue.",
+      "why_care": "It's a cautionary tale about the dangers of over-marketing the future.",
+      "payoff": "They created a future so bright that nobody wanted to buy their present.",
+      "visual_moments": [
+        "A man on a stage showing a blueprint to a cheering crowd",
+        "A warehouse full of current-model computers gathering dust",
+        "A 'For Sale' sign being hammered onto the factory door"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Business Rise and Fall",
+      "hook_type": "strange_action",
+      "research_basis": "1983 Osborne Computer Corporation collapse",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "How a man traded a single red paperclip for a house (Kyle MacDonald)",
+      "title": "The House Bought With a Paperclip",
+      "question": "Can you really trade a paperclip for a house?",
+      "hook": "One man turned a single red paperclip into a two-story house.",
+      "angle": "Explains the power of iterative barter and the 'subjective theory of value'.",
+      "why_care": "It challenges the idea that you need money to acquire wealth.",
+      "payoff": "It took fourteen trades and one year, proving that value is whatever the next person thinks it is.",
+      "visual_moments": [
+        "A single red paperclip sitting on a giant wooden table",
+        "A fast-paced montage of trades: a fish-shaped pen, a camping stove, a movie role",
+        "A man standing in front of a real house while holding a tiny paperclip"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Works",
+      "hook_type": "paradox",
+      "research_basis": "Kyle MacDonald's 2005 barter project",
+      "scores": {
+        "curiosity": 10,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why luxury goods sell more when the price is raised (The Veblen Effect)",
+      "title": "Why Expensive Things Sell Better",
+      "question": "Why do some things sell better when they cost more?",
+      "hook": "A shop doubled the price of its slowest-selling ring, and it sold out by noon.",
+      "angle": "Explains the psychology of 'conspicuous consumption' where high price is the primary feature, not a deterrent.",
+      "why_care": "It explains why we are drawn to luxury brands that seem 'overpriced'.",
+      "payoff": "In the world of luxury, the price tag isn't what you pay—it's what you're showing off.",
+      "visual_moments": [
+        "A dusty ring in a window with a $10 tag being ignored",
+        "A hand swapping the tag for a $1,000 price",
+        "A crowd of fancy-dressed people fighting to buy the same ring"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Money Mind Games",
+      "hook_type": "paradox",
+      "research_basis": "Thorstein Veblen's Theory of the Leisure Class",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-28T22:51+05:30"
     }
   ]
 }

@@ -1806,6 +1806,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-28T22:24+05:30"
+    },
+    {
+      "id": "20261128-222620-en-cardiff-giant-hoax",
+      "title": "He Buried a Stone Giant to Get Rich",
+      "topic": "Cardiff Giant Hoax",
+      "canonical_en": "How a man buried a fake giant to make a fortune (The Cardiff Giant)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "strange_action",
+      "hook_line": "A man buried a stone giant in his field and became rich.",
+      "duration": 42.5,
+      "storyboard": "claude",
+      "tag": "vid-20261128-222620-en-cardiff-giant-hoax",
+      "status": "queued",
+      "created": "2026-11-28T22:51+05:30"
     }
   ],
   "version": 2,
