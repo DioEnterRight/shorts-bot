@@ -913,6 +913,17 @@
       "video_id": "20261129-022457-en-the-montana-bachelor-tax",
       "status": "produced",
       "created": "2026-11-29T02:48+05:30"
+    },
+    {
+      "canonical_en": "How announcing a new product too early killed a successful company (The Osborne Effect)",
+      "question": "How can announcing a new product kill a company?",
+      "hook": "A company announced its new product so early that it went bankrupt before it was even built.",
+      "angle": "Focuses on the 'Osborne Effect' where future hype destroys current revenue.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-032247-en-the-osborne-effect",
+      "status": "produced",
+      "created": "2026-11-29T04:18+05:30"
     }
   ],
   "backlog": [
@@ -1187,36 +1198,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "How announcing a new product too early killed a successful company (The Osborne Effect)",
-      "title": "The Company That Committed Suicide",
-      "question": "How can announcing a new product kill a company?",
-      "hook": "A company announced its new product so early that it went bankrupt before it was even built.",
-      "angle": "Focuses on the 'Osborne Effect' where future hype destroys current revenue.",
-      "why_care": "It's a cautionary tale about the dangers of over-marketing the future.",
-      "payoff": "They created a future so bright that nobody wanted to buy their present.",
-      "visual_moments": [
-        "A man on a stage showing a blueprint to a cheering crowd",
-        "A warehouse full of current-model computers gathering dust",
-        "A 'For Sale' sign being hammered onto the factory door"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Business Rise and Fall",
-      "hook_type": "strange_action",
-      "research_basis": "1983 Osborne Computer Corporation collapse",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     },
     {
       "canonical_en": "How a man traded a single red paperclip for a house (Kyle MacDonald)",

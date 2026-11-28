@@ -1918,6 +1918,22 @@
       "yt_video_id": "BaymXbafJXI",
       "yt_state": "posted",
       "published_at": "2026-11-29T03:20+05:30"
+    },
+    {
+      "id": "20261129-032247-en-the-osborne-effect",
+      "title": "The Company That Committed Suicide",
+      "topic": "The Osborne Effect",
+      "canonical_en": "How announcing a new product too early killed a successful company (The Osborne Effect)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "strange_action",
+      "hook_line": "A company announced a computer early enough to bankrupt itself.",
+      "duration": 52.23,
+      "storyboard": "kit",
+      "tag": "vid-20261129-032247-en-the-osborne-effect",
+      "status": "queued",
+      "created": "2026-11-29T04:18+05:30"
     }
   ],
   "version": 2,
