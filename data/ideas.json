@@ -1078,6 +1078,17 @@
       "video_id": "20261129-203214-en-star-notes",
       "status": "produced",
       "created": "2026-11-29T21:23+05:30"
+    },
+    {
+      "canonical_en": "Sarah Howe and the Ladies' Deposit bank scam of 1879",
+      "question": "Why did a bank in 1879 refuse to take money from men?",
+      "hook": "A woman opened a bank that only allowed female customers and promised to double their money.",
+      "angle": "A unique historical scam that used gender solidarity as a 'hook' to prevent male bankers from investigating.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-212533-en-sarah-howe-and-the-ladies-de",
+      "status": "produced",
+      "created": "2026-11-29T22:14+05:30"
     }
   ],
   "backlog": [
@@ -1470,6 +1481,216 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "the 19th century bank trick of using lead bars topped with gold coins to fool auditors",
+      "title": "Why Banks Used to Fake Their Gold",
+      "question": "How did banks convince people they were safe when their vaults were actually empty?",
+      "hook": "Banks used to fill their vaults with lead to prove they were rich.",
+      "angle": "Explains the physical 'window dressing' trick used during bank runs to maintain the illusion of liquidity.",
+      "why_care": "It reveals that the banking system has always been built on a fragile foundation of 'trust' rather than just metal.",
+      "payoff": "The inspectors only ever saw the top layer of gold, never realizing the bottom was just heavy plumbing.",
+      "visual_moments": [
+        "A vault door opening to reveal stacks of gold chests",
+        "A 'cutaway' view showing a chest filled with grey lead and only one thin layer of gold coins on top",
+        "A banker sweating as an inspector reaches for a chest"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "The Secret History of Money",
+      "hook_type": "paradox",
+      "research_basis": "19th-century banking history (City Bank of Glasgow scandal)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 10,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "Ivar Kreuger the Match King and his global financial empire built on forged bonds",
+      "title": "The Man Who Owned the World’s Matches",
+      "question": "How did one man control 75% of the world's matches and bankrupt entire countries?",
+      "hook": "One man owned 75% of the world's matches by lending money to entire countries.",
+      "angle": "The story of the 'Match King', a precursor to modern mega-frauds who used a simple commodity to build a fake empire.",
+      "why_care": "It’s a 'rise and fall' story about how a monopoly can be a giant smoke screen for a Ponzi scheme.",
+      "payoff": "When he died, the world realized his empire was built on Italian bonds that he had forged himself in his office.",
+      "visual_moments": [
+        "Ivar Kreuger standing over a map of the world, placing matchsticks on every country",
+        "Kreuger handing a giant bag of money to a king in exchange for a match monopoly",
+        "A matchstick castle collapsing into a pile of forged paper"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Business Rise and Fall",
+      "hook_type": "story",
+      "research_basis": "Ivar Kreuger's financial history (The Match King by Frank Partnoy)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 10
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "George C. Parker and the selling of the Brooklyn Bridge",
+      "title": "The Man Who Sold the Brooklyn Bridge",
+      "question": "How did one man sell a public bridge twice a week for thirty years?",
+      "hook": "A man sold the Brooklyn Bridge twice a week for thirty years.",
+      "angle": "Focuses on the sheer audacity of the repeat con and the specific detail of the 'toll booths'.",
+      "why_care": "It’s the ultimate 'too good to be true' story that actually worked on hundreds of people.",
+      "payoff": "The police had to stop new 'owners' from trying to build toll booths on the bridge every single month.",
+      "visual_moments": [
+        "Parker handing a fake deed to a tourist in a 1920s suit",
+        "A victim trying to put up a 'Pay Here' sign on the actual bridge",
+        "Parker in a courtroom, smiling while being sentenced to Sing Sing"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "paradox",
+      "research_basis": "New York City criminal history (NYT archives)",
+      "scores": {
+        "curiosity": 10,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "the 18th century practice of renting pineapples as status symbols",
+      "title": "The Fruit You Rented But Never Ate",
+      "question": "Why did people in the 1700s rent a fruit for a party instead of eating it?",
+      "hook": "In the 1700s, you didn't eat a pineapple; you rented one for the night.",
+      "angle": "Explains the extreme 'con' of luxury status symbols where the object's utility was zero compared to its display value.",
+      "why_care": "It’s a hilarious historical parallel to modern 'clout' culture and renting luxury cars for social media.",
+      "payoff": "They were so expensive that by the time you could afford to eat it, the fruit was usually rotten.",
+      "visual_moments": [
+        "A 1700s aristocrat carrying a pineapple on a velvet pillow like a crown",
+        "A 'Pineapple Rental' shop with a line of people outside",
+        "The pineapple being passed from one party to another, getting browner and mushier each time"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Status Symbols Through History",
+      "hook_type": "paradox",
+      "research_basis": "18th-century British social history (BBC History / Smithsonian)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "the Diderot Effect and how one new possession leads to a spiral of consumption",
+      "title": "Why One Gift Bankrupted a Genius",
+      "question": "How can a single gift of a silk robe lead someone into total debt?",
+      "hook": "A famous philosopher was gifted a beautiful silk robe, and it made him go bankrupt.",
+      "angle": "Uses the story of Denis Diderot to explain a specific psychological spiral of 'reactive consumption'.",
+      "why_care": "Everyone has experienced buying one new thing (like a phone) and suddenly feeling like everything else they own is 'too old'.",
+      "payoff": "He ended up a slave to his new robe, while he had been the master of his old rags.",
+      "visual_moments": [
+        "Diderot in a glowing red robe looking at his 'shabby' old wooden chair",
+        "A montage of him throwing out old furniture and replacing it with gold-trimmed versions",
+        "A final shot of him sitting in a palace-like room with a giant pile of bills"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "story",
+      "series": "Brain Glitches",
+      "hook_type": "story",
+      "research_basis": "Denis Diderot's 1769 essay 'Regrets on Parting with My Old Dressing Gown'",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "the Peltzman Effect and how safety features can increase risky behavior",
+      "title": "Why Safety Features Make Us Dangerous",
+      "question": "Can adding seatbelts to cars actually lead to more deaths?",
+      "hook": "Adding seatbelts to cars actually made more people die.",
+      "angle": "Explains the 'Risk Compensation' theory where humans adjust their behavior to maintain a constant level of perceived risk.",
+      "why_care": "It’s a counter-intuitive truth that applies to everything from sports gear to cybersecurity.",
+      "payoff": "When we feel safe, we drive like we're invincible, and the pedestrians are the ones who pay the price.",
+      "visual_moments": [
+        "A man buckling a seatbelt and then immediately flooring the gas pedal",
+        "A split screen: a slow driver in an old car vs. a fast driver in a modern 'safe' car",
+        "A pedestrian jumping out of the way of a 'safe' car"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "The Human Glitch",
+      "hook_type": "paradox",
+      "research_basis": "Sam Peltzman's 1975 study on automobile safety regulation",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "the Monroney Sticker and why car prices are 'suggested'",
+      "title": "Why Car Prices Are Legally Fake",
+      "question": "Why is the price on a car window called a 'suggested' price?",
+      "hook": "Car prices are fake because of a law passed to stop dealers from being too honest.",
+      "angle": "Explains the 'Monroney Sticker' and how the law intended to protect consumers actually created the 'haggling' culture.",
+      "why_care": "It explains a frustrating everyday experience (buying a car) through a weird historical law.",
+      "payoff": "Now we feel like we're winning when we negotiate down to the price the car was actually worth all along.",
+      "visual_moments": [
+        "A 1950s car dealer scribbling a random high price on a windshield",
+        "Senator Monroney slapping a giant official sticker on a car",
+        "A customer and dealer 'fighting' over a price that is already printed on the glass"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Why It Costs That",
+      "hook_type": "paradox",
+      "research_basis": "Automobile Information Disclosure Act of 1958",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 10,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T22:14+05:30"
     }
   ]
 }

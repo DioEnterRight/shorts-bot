@@ -2253,6 +2253,22 @@
       "tag": "vid-20261129-203214-en-star-notes",
       "status": "queued",
       "created": "2026-11-29T21:23+05:30"
+    },
+    {
+      "id": "20261129-212533-en-sarah-howe-and-the-ladies-de",
+      "title": "The Bank That Banned Men",
+      "topic": "Sarah Howe and the Ladies' Deposit scam",
+      "canonical_en": "Sarah Howe and the Ladies' Deposit bank scam of 1879",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "paradox",
+      "hook_line": "In eighteen seventy nine, a bank opened that strictly banned men from touching its money.",
+      "duration": 53.12,
+      "storyboard": "kit",
+      "tag": "vid-20261129-212533-en-sarah-howe-and-the-ladies-de",
+      "status": "queued",
+      "created": "2026-11-29T22:14+05:30"
     }
   ],
   "version": 2,
