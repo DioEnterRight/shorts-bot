@@ -831,10 +831,17 @@
       "reasons": [
         "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
       ]
+    },
+    {
+      "ts": "2026-11-29T20:55:24+00:00",
+      "local_id": "20261130-002857-en-the-match-king-s-fraud",
+      "reasons": [
+        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
+      ]
     }
   ],
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-29T20:00:10+00:00"
+  "last_reconcile": "2026-11-29T20:55:24+00:00"
 }
