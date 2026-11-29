@@ -1089,6 +1089,17 @@
       "video_id": "20261129-212533-en-sarah-howe-and-the-ladies-de",
       "status": "produced",
       "created": "2026-11-29T22:14+05:30"
+    },
+    {
+      "canonical_en": "the 19th century bank trick of using lead bars topped with gold coins to fool auditors",
+      "question": "How did banks convince people they were safe when their vaults were actually empty?",
+      "hook": "Banks used to fill their vaults with lead to prove they were rich.",
+      "angle": "Explains the physical 'window dressing' trick used during bank runs to maintain the illusion of liquidity.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-222948-en-why-banks-used-to-fake-their",
+      "status": "produced",
+      "created": "2026-11-29T23:14+05:30"
     }
   ],
   "backlog": [
@@ -1481,36 +1492,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "the 19th century bank trick of using lead bars topped with gold coins to fool auditors",
-      "title": "Why Banks Used to Fake Their Gold",
-      "question": "How did banks convince people they were safe when their vaults were actually empty?",
-      "hook": "Banks used to fill their vaults with lead to prove they were rich.",
-      "angle": "Explains the physical 'window dressing' trick used during bank runs to maintain the illusion of liquidity.",
-      "why_care": "It reveals that the banking system has always been built on a fragile foundation of 'trust' rather than just metal.",
-      "payoff": "The inspectors only ever saw the top layer of gold, never realizing the bottom was just heavy plumbing.",
-      "visual_moments": [
-        "A vault door opening to reveal stacks of gold chests",
-        "A 'cutaway' view showing a chest filled with grey lead and only one thin layer of gold coins on top",
-        "A banker sweating as an inspector reaches for a chest"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "The Secret History of Money",
-      "hook_type": "paradox",
-      "research_basis": "19th-century banking history (City Bank of Glasgow scandal)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 10,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T22:14+05:30"
     },
     {
       "canonical_en": "Ivar Kreuger the Match King and his global financial empire built on forged bonds",

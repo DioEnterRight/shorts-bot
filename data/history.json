@@ -2275,6 +2275,22 @@
       "tag": "vid-20261129-212533-en-sarah-howe-and-the-ladies-de",
       "status": "queued",
       "created": "2026-11-29T22:14+05:30"
+    },
+    {
+      "id": "20261129-222948-en-why-banks-used-to-fake-their",
+      "title": "Why Banks Used to Fake Their Gold",
+      "topic": "Why Banks Used to Fake Their Gold",
+      "canonical_en": "the 19th century bank trick of using lead bars topped with gold coins to fool auditors",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Banks once filled their vaults with lead to prove they were rich.",
+      "duration": 54.55,
+      "storyboard": "kit",
+      "tag": "vid-20261129-222948-en-why-banks-used-to-fake-their",
+      "status": "queued",
+      "created": "2026-11-29T23:14+05:30"
     }
   ],
   "version": 2,
