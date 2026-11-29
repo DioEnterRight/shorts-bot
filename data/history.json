@@ -2192,6 +2192,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T19:15+05:30"
+    },
+    {
+      "id": "20261129-183605-en-the-pratfall-effect",
+      "title": "Why This Ad Called Its Product Trash",
+      "topic": "The Pratfall Effect",
+      "canonical_en": "The Pratfall Effect: Why Volkswagen became #1 by calling their car a 'Lemon'",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "strange_action",
+      "hook_line": "A car company spent millions to call their own product a lemon.",
+      "duration": 62.01,
+      "storyboard": "kit",
+      "tag": "vid-20261129-183605-en-the-pratfall-effect",
+      "status": "queued",
+      "created": "2026-11-29T19:16+05:30"
     }
   ],
   "version": 2,

@@ -1045,6 +1045,17 @@
       "video_id": "20261129-172637-en-the-clock-tax-of-1797",
       "status": "produced",
       "created": "2026-11-29T17:33+05:30"
+    },
+    {
+      "canonical_en": "The Pratfall Effect: Why Volkswagen became #1 by calling their car a 'Lemon'",
+      "question": "Why would a car company spend millions to call their own car a 'lemon'?",
+      "hook": "This car company became a giant by calling its own product a lemon.",
+      "angle": "Explains the psychology of 'The Pratfall Effect'—how admitting a flaw makes you more trustworthy.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-183605-en-the-pratfall-effect",
+      "status": "produced",
+      "created": "2026-11-29T19:16+05:30"
     }
   ],
   "backlog": [
@@ -1437,36 +1448,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "The Pratfall Effect: Why Volkswagen became #1 by calling their car a 'Lemon'",
-      "title": "Why This Ad Called Its Product Trash",
-      "question": "Why would a car company spend millions to call their own car a 'lemon'?",
-      "hook": "This car company became a giant by calling its own product a lemon.",
-      "angle": "Explains the psychology of 'The Pratfall Effect'—how admitting a flaw makes you more trustworthy.",
-      "why_care": "Counter-intuitive business strategy that applies to personal branding.",
-      "payoff": "They proved that if you admit the small flaws, people will believe you when you talk about the big wins.",
-      "visual_moments": [
-        "A 1930s ad man pointing at a car and laughing",
-        "A crowd of people ignoring a 'Perfect' sign but flocking to an 'Honest' sign",
-        "A car with a giant lemon for an engine"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Mind Games",
-      "hook_type": "why",
-      "research_basis": "1960 DDB 'Lemon' campaign for VW; Aronson's Pratfall Effect study",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     },
     {
       "canonical_en": "Why your $10 bill might have a tiny star and be worth thousands (Star Notes)",
