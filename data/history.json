@@ -2319,6 +2319,22 @@
       "tag": "vid-20261129-232502-en-the-man-who-sold-a-ghost-tow",
       "status": "queued",
       "created": "2026-11-30T00:03+05:30"
+    },
+    {
+      "id": "20261130-002857-en-the-match-king-s-fraud",
+      "title": "The Man Who Owned the World’s Matches",
+      "topic": "The Match King's Fraud",
+      "canonical_en": "Ivar Kreuger the Match King and his global financial empire built on forged bonds",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "One man owned nearly every match on earth by lending money to kings.",
+      "duration": 57.56,
+      "storyboard": "kit",
+      "tag": "vid-20261130-002857-en-the-match-king-s-fraud",
+      "status": "queued",
+      "created": "2026-11-30T01:13+05:30"
     }
   ],
   "version": 2,

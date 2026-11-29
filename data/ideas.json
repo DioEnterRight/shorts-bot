@@ -1111,6 +1111,17 @@
       "video_id": "20261129-232502-en-the-man-who-sold-a-ghost-tow",
       "status": "produced",
       "created": "2026-11-30T00:03+05:30"
+    },
+    {
+      "canonical_en": "Ivar Kreuger the Match King and his global financial empire built on forged bonds",
+      "question": "How did one man control 75% of the world's matches and bankrupt entire countries?",
+      "hook": "One man owned 75% of the world's matches by lending money to entire countries.",
+      "angle": "The story of the 'Match King', a precursor to modern mega-frauds who used a simple commodity to build a fake empire.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-002857-en-the-match-king-s-fraud",
+      "status": "produced",
+      "created": "2026-11-30T01:13+05:30"
     }
   ],
   "backlog": [
@@ -1473,36 +1484,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Ivar Kreuger the Match King and his global financial empire built on forged bonds",
-      "title": "The Man Who Owned the World’s Matches",
-      "question": "How did one man control 75% of the world's matches and bankrupt entire countries?",
-      "hook": "One man owned 75% of the world's matches by lending money to entire countries.",
-      "angle": "The story of the 'Match King', a precursor to modern mega-frauds who used a simple commodity to build a fake empire.",
-      "why_care": "It’s a 'rise and fall' story about how a monopoly can be a giant smoke screen for a Ponzi scheme.",
-      "payoff": "When he died, the world realized his empire was built on Italian bonds that he had forged himself in his office.",
-      "visual_moments": [
-        "Ivar Kreuger standing over a map of the world, placing matchsticks on every country",
-        "Kreuger handing a giant bag of money to a king in exchange for a match monopoly",
-        "A matchstick castle collapsing into a pile of forged paper"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Business Rise and Fall",
-      "hook_type": "story",
-      "research_basis": "Ivar Kreuger's financial history (The Match King by Frank Partnoy)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 10
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T22:14+05:30"
     },
     {
       "canonical_en": "George C. Parker and the selling of the Brooklyn Bridge",
