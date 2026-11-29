@@ -2215,6 +2215,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T20:25+05:30"
+    },
+    {
+      "id": "20261129-194329-en-star-notes",
+      "title": "The Tiny Star Worth $10,000",
+      "topic": "Star Notes",
+      "canonical_en": "Why your $10 bill might have a tiny star and be worth thousands (Star Notes)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your ten dollar bill might be worth ten thousand dollars.",
+      "duration": 34.79,
+      "storyboard": "kit",
+      "tag": "vid-20261129-194329-en-star-notes",
+      "status": "queued",
+      "created": "2026-11-29T20:27+05:30"
     }
   ],
   "version": 2,

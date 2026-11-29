@@ -1056,6 +1056,17 @@
       "video_id": "20261129-183605-en-the-pratfall-effect",
       "status": "produced",
       "created": "2026-11-29T19:16+05:30"
+    },
+    {
+      "canonical_en": "Why your $10 bill might have a tiny star and be worth thousands (Star Notes)",
+      "question": "Why does your money have a tiny star on it, and why are collectors obsessed with it?",
+      "hook": "A tiny star on your ten-dollar bill could make it worth ten thousand dollars.",
+      "angle": "Explains the 'Star Note' replacement system used by the US Treasury for printing errors.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-194329-en-star-notes",
+      "status": "produced",
+      "created": "2026-11-29T20:27+05:30"
     }
   ],
   "backlog": [
@@ -1448,36 +1459,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why your $10 bill might have a tiny star and be worth thousands (Star Notes)",
-      "title": "The Tiny Star Worth $10,000",
-      "question": "Why does your money have a tiny star on it, and why are collectors obsessed with it?",
-      "hook": "A tiny star on your ten-dollar bill could make it worth ten thousand dollars.",
-      "angle": "Explains the 'Star Note' replacement system used by the US Treasury for printing errors.",
-      "why_care": "Immediate 'check your wallet' incentive for the viewer.",
-      "payoff": "The government marks their mistakes with stars; collectors mark them with massive checks.",
-      "visual_moments": [
-        "A magnifying glass zooming in on a serial number to reveal a star",
-        "A 1930s printing press spitting out 'error' bills with red X's",
-        "A simple $10 bill transforming into a mountain of gold"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Hidden Wealth",
-      "hook_type": "paradox",
-      "research_basis": "US Bureau of Engraving and Printing (Star Notes)",
-      "scores": {
-        "curiosity": 10,
-        "originality": 7,
-        "visual": 6,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     }
   ]
 }
