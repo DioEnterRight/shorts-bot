@@ -2010,6 +2010,22 @@
       "yt_video_id": "_I6mvUT1Nxg",
       "yt_state": "posted",
       "published_at": "2026-11-29T09:04+05:30"
+    },
+    {
+      "id": "20261129-093213-en-bystander-effect-in-a-diner",
+      "title": "The Bystander Effect in a Crowded Diner",
+      "topic": "Bystander Effect in a Diner",
+      "canonical_en": "Why people are more likely to help someone they see struggling in public",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "The more people around, the less likely anyone helps.",
+      "duration": 46.33,
+      "storyboard": "auto",
+      "tag": "vid-20261129-093213-en-bystander-effect-in-a-diner",
+      "status": "queued",
+      "created": "2026-11-29T09:47+05:30"
     }
   ],
   "version": 2,

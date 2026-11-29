@@ -957,6 +957,17 @@
       "video_id": "20261129-064619-en-the-veblen-effect-and-luxury",
       "status": "produced",
       "created": "2026-11-29T07:46+05:30"
+    },
+    {
+      "canonical_en": "Why people are more likely to help someone they see struggling in public",
+      "question": "Why did nobody help the man who fell over?",
+      "hook": "The more people around, the less likely anyone is to help.",
+      "angle": "Explains the 'diffusion of responsibility' using a simple, relatable scenario in a diner.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261129-093213-en-bystander-effect-in-a-diner",
+      "status": "produced",
+      "created": "2026-11-29T09:47+05:30"
     }
   ],
   "backlog": [
@@ -1169,37 +1180,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why people are more likely to help someone they see struggling in public",
-      "title": "The Bystander Effect in a Diner",
-      "question": "Why did nobody help the man who fell over?",
-      "hook": "The more people around, the less likely anyone is to help.",
-      "angle": "Explains the 'diffusion of responsibility' using a simple, relatable scenario in a diner.",
-      "why_care": "Helps viewers understand their own inaction in emergencies and how to overcome it.",
-      "payoff": "The person who finally helped was the one who felt the most guilt, not the most compassion.",
-      "visual_moments": [
-        "A man falling over in a crowded diner, everyone looking at their phones.",
-        "A split screen of 10 faces, all looking away.",
-        "One person standing up, stepping forward.",
-        "The crowd slowly turning to look at the helper, then clapping."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Human Behavior",
-      "hook_type": "why",
-      "research_basis": "Latané and Darley's bystander effect studies (1968).",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-28T10:14+05:30"
     }
   ]
 }
