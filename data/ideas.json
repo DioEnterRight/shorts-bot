@@ -1012,6 +1012,17 @@
       "video_id": "20261129-142815-en-the-1970s-invisible-dog-leas",
       "status": "produced",
       "created": "2026-11-29T14:57+05:30"
+    },
+    {
+      "canonical_en": "The Pac-Man Defense: How a company survives a takeover by buying the buyer",
+      "question": "How do you stop a giant from buying your company? You eat them first.",
+      "hook": "A giant company tried to buy him out, so he tried to buy them first.",
+      "angle": "Uses the 1982 Martin Marietta vs. Bendix battle as a 'mutually assured destruction' business story.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-152835-en-the-pac-man-defense",
+      "status": "produced",
+      "created": "2026-11-29T16:14+05:30"
     }
   ],
   "backlog": [
@@ -1404,36 +1415,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "The Pac-Man Defense: How a company survives a takeover by buying the buyer",
-      "title": "The Company That Ate Its Buyer",
-      "question": "How do you stop a giant from buying your company? You eat them first.",
-      "hook": "A giant company tried to buy him out, so he tried to buy them first.",
-      "angle": "Uses the 1982 Martin Marietta vs. Bendix battle as a 'mutually assured destruction' business story.",
-      "why_care": "High-stakes corporate drama explained through a simple game-like mechanic.",
-      "payoff": "Both companies almost went bankrupt fighting, and a third guy walked in and bought them both for pennies.",
-      "visual_moments": [
-        "Two 1930s skyscrapers leaning over to bite each other like Pac-Man",
-        "A shower of gold coins turning into debt papers",
-        "A third, tiny character sweeping up the remains of both giants"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Corporate Wars",
-      "hook_type": "strange_action",
-      "research_basis": "1982 Bendix-Martin Marietta takeover attempt",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 7,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     },
     {
       "canonical_en": "The psychology of free bread: Why restaurants give it away to make you spend more",

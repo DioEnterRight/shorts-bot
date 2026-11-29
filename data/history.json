@@ -2124,6 +2124,22 @@
       "yt_video_id": "_zYCMRnQHQ4",
       "yt_state": "posted",
       "published_at": "2026-11-29T15:00+05:30"
+    },
+    {
+      "id": "20261129-152835-en-the-pac-man-defense",
+      "title": "The Company That Ate Its Buyer",
+      "topic": "The Pac-Man Defense",
+      "canonical_en": "The Pac-Man Defense: How a company survives a takeover by buying the buyer",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "strange_action",
+      "hook_line": "A company survived a takeover by buying the person buying them.",
+      "duration": 50.82,
+      "storyboard": "kit",
+      "tag": "vid-20261129-152835-en-the-pac-man-defense",
+      "status": "queued",
+      "created": "2026-11-29T16:14+05:30"
     }
   ],
   "version": 2,
