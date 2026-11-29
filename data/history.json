@@ -2078,6 +2078,22 @@
       "yt_video_id": "qbpk36HS7JM",
       "yt_state": "posted",
       "published_at": "2026-11-29T12:45+05:30"
+    },
+    {
+      "id": "20261129-124849-en-the-man-who-sold-the-moon",
+      "title": "The Man Who Sold The Moon",
+      "topic": "The Man Who Sold The Moon",
+      "canonical_en": "The man who has made millions selling land on the moon (Dennis Hope)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "strange_action",
+      "hook_line": "One man made millions of dollars selling land he doesn't actually own.",
+      "duration": 53.23,
+      "storyboard": "claude",
+      "tag": "vid-20261129-124849-en-the-man-who-sold-the-moon",
+      "status": "queued",
+      "created": "2026-11-29T13:00+05:30"
     }
   ],
   "version": 2,
