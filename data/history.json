@@ -2363,6 +2363,22 @@
       "tag": "vid-20261130-022659-en-george-c-parker-s-brooklyn-b",
       "status": "queued",
       "created": "2026-11-30T03:24+05:30"
+    },
+    {
+      "id": "20261130-032547-en-george-c-parker-and-the-broo",
+      "title": "The Man Who Sold the Brooklyn Bridge",
+      "topic": "George C. Parker and the Brooklyn Bridge Con",
+      "canonical_en": "George C. Parker and the selling of the Brooklyn Bridge",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "A man sold the Brooklyn Bridge twice a week for thirty years.",
+      "duration": 46.47,
+      "storyboard": "kit",
+      "tag": "vid-20261130-032547-en-george-c-parker-and-the-broo",
+      "status": "queued",
+      "created": "2026-11-30T03:57+05:30"
     }
   ],
   "version": 2,
