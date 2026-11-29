@@ -301,6 +301,12 @@
       "video_id": "_I6mvUT1Nxg",
       "local_id": "20261129-064619-en-the-veblen-effect-and-luxury",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-29T04:43:08+00:00",
+      "video_id": "nNaSveph5vs",
+      "local_id": "20261129-093213-en-bystander-effect-in-a-diner",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -403,6 +409,10 @@
     {
       "ts": "2026-11-29T03:34:35+00:00",
       "local_id": "20261129-064619-en-the-veblen-effect-and-luxury"
+    },
+    {
+      "ts": "2026-11-29T04:43:08+00:00",
+      "local_id": "20261129-093213-en-bystander-effect-in-a-diner"
     }
   ],
   "attempts": [
@@ -529,6 +539,11 @@
     {
       "ts": "2026-11-29T03:34:35+00:00",
       "local_id": "20261129-064619-en-the-veblen-effect-and-luxury",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-29T04:43:08+00:00",
+      "local_id": "20261129-093213-en-bystander-effect-in-a-diner",
       "result": "ok"
     }
   ],
@@ -698,5 +713,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-29T03:34:35+00:00"
+  "last_reconcile": "2026-11-29T04:43:08+00:00"
 }

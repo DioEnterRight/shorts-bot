@@ -2024,8 +2024,15 @@
       "duration": 46.33,
       "storyboard": "auto",
       "tag": "vid-20261129-093213-en-bystander-effect-in-a-diner",
-      "status": "queued",
-      "created": "2026-11-29T09:47+05:30"
+      "status": "published",
+      "created": "2026-11-29T09:47+05:30",
+      "slot": "2026-11-29 09:30",
+      "ig_media_id": "17914339989306849",
+      "ig_link": "https://www.instagram.com/reel/DgT_yIQhkfQ/",
+      "ig_state": "posted",
+      "yt_video_id": "nNaSveph5vs",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T10:13+05:30"
     }
   ],
   "version": 2,
