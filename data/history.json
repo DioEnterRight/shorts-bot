@@ -2273,8 +2273,14 @@
       "duration": 53.12,
       "storyboard": "kit",
       "tag": "vid-20261129-212533-en-sarah-howe-and-the-ladies-de",
-      "status": "queued",
-      "created": "2026-11-29T22:14+05:30"
+      "status": "published",
+      "created": "2026-11-29T22:14+05:30",
+      "slot": "2026-11-29 22:30",
+      "ig_media_id": "18127371553939866",
+      "ig_link": "https://www.instagram.com/reel/DgVZ_VfKvzX/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T23:21+05:30"
     },
     {
       "id": "20261129-222948-en-why-banks-used-to-fake-their",
