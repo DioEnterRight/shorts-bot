@@ -331,6 +331,12 @@
       "video_id": "rhLcF0Cx8o4",
       "local_id": "20261129-152835-en-the-pac-man-defense",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-29T22:53:03+00:00",
+      "video_id": "My8c2jGVNw0",
+      "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -453,6 +459,10 @@
     {
       "ts": "2026-11-29T11:30:02+00:00",
       "local_id": "20261129-152835-en-the-pac-man-defense"
+    },
+    {
+      "ts": "2026-11-29T22:53:03+00:00",
+      "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b"
     }
   ],
   "attempts": [
@@ -604,6 +614,11 @@
     {
       "ts": "2026-11-29T11:30:02+00:00",
       "local_id": "20261129-152835-en-the-pac-man-defense",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-29T22:53:03+00:00",
+      "local_id": "20261130-022659-en-george-c-parker-s-brooklyn-b",
       "result": "ok"
     }
   ],
@@ -843,5 +858,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-29T20:55:24+00:00"
+  "last_reconcile": "2026-11-29T22:53:03+00:00"
 }
