@@ -1,13 +1,13 @@
 {
   "2026-11": {
-    "calls": 284,
-    "prompt_tokens": 2294859,
-    "completion_tokens": 583958,
+    "calls": 287,
+    "prompt_tokens": 2312541,
+    "completion_tokens": 590541,
     "by_model": {
       "groq/qwen/qwen3.8-27b": 20,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 5,
-      "google/gemini-3.6-flash": 27,
-      "google/gemini-3.5-flash": 47,
+      "google/gemini-3.6-flash": 29,
+      "google/gemini-3.5-flash": 48,
       "google/gemini-3.1-flash-lite-preview": 33,
       "nvidia/poolside/laguna-xs-2.1": 15,
       "google/gemini-robotics-er-2-preview": 13,

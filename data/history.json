@@ -2163,6 +2163,22 @@
       "tag": "vid-20261129-163012-en-the-free-bread-trap",
       "status": "queued",
       "created": "2026-11-29T17:20+05:30"
+    },
+    {
+      "id": "20261129-172637-en-the-clock-tax-of-1797",
+      "title": "The Law That Made Time Illegal",
+      "topic": "The Clock Tax of 1797",
+      "canonical_en": "Why checking the time in 1797 Britain could cost you a week's wages (The Clock Tax)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "In 1797, checking the time could cost you a week's wages.",
+      "duration": 50.17,
+      "storyboard": "claude",
+      "tag": "vid-20261129-172637-en-the-clock-tax-of-1797",
+      "status": "queued",
+      "created": "2026-11-29T17:33+05:30"
     }
   ],
   "version": 2,

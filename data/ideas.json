@@ -1034,6 +1034,17 @@
       "video_id": "20261129-163012-en-the-free-bread-trap",
       "status": "produced",
       "created": "2026-11-29T17:20+05:30"
+    },
+    {
+      "canonical_en": "Why checking the time in 1797 Britain could cost you a week's wages (The Clock Tax)",
+      "question": "Why did checking the time in 1797 cost a week's wages?",
+      "hook": "In 1797, checking the time could cost you a week's wages.",
+      "angle": "Focuses on the unintended consequence of the 'Grandfather Clock' becoming a status symbol to hide from tax collectors.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-172637-en-the-clock-tax-of-1797",
+      "status": "produced",
+      "created": "2026-11-29T17:33+05:30"
     }
   ],
   "backlog": [
@@ -1426,36 +1437,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why checking the time in 1797 Britain could cost you a week's wages (The Clock Tax)",
-      "title": "The Law That Made Clocks Illegal",
-      "question": "Why did checking the time in 1797 cost a week's wages?",
-      "hook": "In 1797, checking the time could cost you a week's wages.",
-      "angle": "Focuses on the unintended consequence of the 'Grandfather Clock' becoming a status symbol to hide from tax collectors.",
-      "why_care": "Everyone uses clocks; the idea of a 'time tax' is absurd and relatable to modern tax frustrations.",
-      "payoff": "The tax was killed in a year, but it gave us the 'Grandfather Clock'—the only clock big enough to look like furniture instead of a taxable luxury.",
-      "visual_moments": [
-        "A tax collector peering through a window at a wall clock",
-        "A man frantically throwing a blanket over a ticking clock",
-        "A giant 1930s-style cartoon 'Grandfather Clock' towering over a tiny tax man"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Bizarre Taxes",
-      "hook_type": "paradox",
-      "research_basis": "The Clock Tax of 1797 (UK Parliament archives)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     },
     {
       "canonical_en": "The Pratfall Effect: Why Volkswagen became #1 by calling their car a 'Lemon'",
