@@ -2055,6 +2055,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-29T11:31+05:30"
+    },
+    {
+      "id": "20261129-113818-en-the-antwerp-diamond-heist",
+      "title": "The Billion Dollar Salami Sandwich",
+      "topic": "The Antwerp Diamond Heist",
+      "canonical_en": "The Antwerp Diamond Heist was ruined by a half-eaten salami sandwich",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "paradox",
+      "hook_line": "The world's most secure diamond vault was defeated by a sandwich.",
+      "duration": 37.97,
+      "storyboard": "kit",
+      "tag": "vid-20261129-113818-en-the-antwerp-diamond-heist",
+      "status": "queued",
+      "created": "2026-11-29T12:11+05:30"
     }
   ],
   "version": 2,

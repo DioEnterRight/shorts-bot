@@ -979,6 +979,17 @@
       "video_id": "20261129-104337-en-the-museum-of-nothing",
       "status": "produced",
       "created": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "The Antwerp Diamond Heist was ruined by a half-eaten salami sandwich",
+      "question": "How did the perfect $100 million heist get ruined by a lunch snack?",
+      "hook": "The perfect diamond heist was ruined by a half-eaten sandwich.",
+      "angle": "Focuses on the mundane human error (littering) that took down a genius criminal mastermind.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-113818-en-the-antwerp-diamond-heist",
+      "status": "produced",
+      "created": "2026-11-29T12:11+05:30"
     }
   ],
   "backlog": [
@@ -1371,6 +1382,216 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "The man who has made millions selling land on the moon (Dennis Hope)",
+      "title": "The Man Who Sold The Moon",
+      "question": "How did one man legally sell land on the moon for 40 years?",
+      "hook": "One man has made millions selling land he doesn't own on the moon.",
+      "angle": "Explores a loophole in the 1967 Outer Space Treaty that mentions nations but not individuals.",
+      "why_care": "A legal 'glitch' that turned into a multi-million dollar business.",
+      "payoff": "He owns the moon because he sent a letter to the UN claiming it, and they never texted back.",
+      "visual_moments": [
+        "A 1930s man planting a flag on a cartoon moon",
+        "A filing cabinet labeled 'The Universe' with one drawer open",
+        "A stack of 'Moon Deeds' being sold to a line of people"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Loopholes",
+      "hook_type": "strange_action",
+      "research_basis": "Dennis Hope and the Lunar Embassy (1980)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "The 1970s Invisible Dog Leash: Selling a product that isn't there",
+      "title": "The $10 Box of Nothing",
+      "question": "How did a man sell thousands of leashes attached to absolutely nothing?",
+      "hook": "Thousands of people paid ten dollars for a leash attached to absolutely nothing.",
+      "angle": "Explains the 'Invisible Dog' craze as a study in selling 'the joke' rather than the product.",
+      "why_care": "Shows that people buy emotions and social status (humor), not just utility.",
+      "payoff": "He didn't sell a pet; he sold the chance to look like a comedian for ten bucks.",
+      "visual_moments": [
+        "A man walking a stiff, empty leash down a 1930s street",
+        "A crowd laughing while holding empty leashes",
+        "A factory line making 'Invisible Dog' boxes that are clearly empty"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Fad Millionaires",
+      "hook_type": "paradox",
+      "research_basis": "The Invisible Dog leash fad (1970s, S. David Walker)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "The Pac-Man Defense: How a company survives a takeover by buying the buyer",
+      "title": "The Company That Ate Its Buyer",
+      "question": "How do you stop a giant from buying your company? You eat them first.",
+      "hook": "A giant company tried to buy him out, so he tried to buy them first.",
+      "angle": "Uses the 1982 Martin Marietta vs. Bendix battle as a 'mutually assured destruction' business story.",
+      "why_care": "High-stakes corporate drama explained through a simple game-like mechanic.",
+      "payoff": "Both companies almost went bankrupt fighting, and a third guy walked in and bought them both for pennies.",
+      "visual_moments": [
+        "Two 1930s skyscrapers leaning over to bite each other like Pac-Man",
+        "A shower of gold coins turning into debt papers",
+        "A third, tiny character sweeping up the remains of both giants"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Corporate Wars",
+      "hook_type": "strange_action",
+      "research_basis": "1982 Bendix-Martin Marietta takeover attempt",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 7,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "The psychology of free bread: Why restaurants give it away to make you spend more",
+      "title": "The Free Bread Trap",
+      "question": "Why do restaurants give you free bread if it just fills you up?",
+      "hook": "Restaurants give you free bread to make you spend more money.",
+      "angle": "Explains the biological 'glucose spike' that triggers hunger and the 'reciprocity' psychological trigger.",
+      "why_care": "Something everyone experiences but few understand the 'why' behind.",
+      "payoff": "The bread is free, but the spike in your blood sugar makes that $50 steak look like a bargain.",
+      "visual_moments": [
+        "A waiter dropping a basket of bread like a trap",
+        "A cartoon stomach turning into a furnace",
+        "A customer happily handing over a giant stack of cash after eating one roll"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "The Science of Spending",
+      "hook_type": "how",
+      "research_basis": "Glucose spikes and appetite (American Journal of Clinical Nutrition)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "Why checking the time in 1797 Britain could cost you a week's wages (The Clock Tax)",
+      "title": "The Law That Made Clocks Illegal",
+      "question": "Why did checking the time in 1797 cost a week's wages?",
+      "hook": "In 1797, checking the time could cost you a week's wages.",
+      "angle": "Focuses on the unintended consequence of the 'Grandfather Clock' becoming a status symbol to hide from tax collectors.",
+      "why_care": "Everyone uses clocks; the idea of a 'time tax' is absurd and relatable to modern tax frustrations.",
+      "payoff": "The tax was killed in a year, but it gave us the 'Grandfather Clock'—the only clock big enough to look like furniture instead of a taxable luxury.",
+      "visual_moments": [
+        "A tax collector peering through a window at a wall clock",
+        "A man frantically throwing a blanket over a ticking clock",
+        "A giant 1930s-style cartoon 'Grandfather Clock' towering over a tiny tax man"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Bizarre Taxes",
+      "hook_type": "paradox",
+      "research_basis": "The Clock Tax of 1797 (UK Parliament archives)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "The Pratfall Effect: Why Volkswagen became #1 by calling their car a 'Lemon'",
+      "title": "Why This Ad Called Its Product Trash",
+      "question": "Why would a car company spend millions to call their own car a 'lemon'?",
+      "hook": "This car company became a giant by calling its own product a lemon.",
+      "angle": "Explains the psychology of 'The Pratfall Effect'—how admitting a flaw makes you more trustworthy.",
+      "why_care": "Counter-intuitive business strategy that applies to personal branding.",
+      "payoff": "They proved that if you admit the small flaws, people will believe you when you talk about the big wins.",
+      "visual_moments": [
+        "A 1930s ad man pointing at a car and laughing",
+        "A crowd of people ignoring a 'Perfect' sign but flocking to an 'Honest' sign",
+        "A car with a giant lemon for an engine"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Mind Games",
+      "hook_type": "why",
+      "research_basis": "1960 DDB 'Lemon' campaign for VW; Aronson's Pratfall Effect study",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
+    },
+    {
+      "canonical_en": "Why your $10 bill might have a tiny star and be worth thousands (Star Notes)",
+      "title": "The Tiny Star Worth $10,000",
+      "question": "Why does your money have a tiny star on it, and why are collectors obsessed with it?",
+      "hook": "A tiny star on your ten-dollar bill could make it worth ten thousand dollars.",
+      "angle": "Explains the 'Star Note' replacement system used by the US Treasury for printing errors.",
+      "why_care": "Immediate 'check your wallet' incentive for the viewer.",
+      "payoff": "The government marks their mistakes with stars; collectors mark them with massive checks.",
+      "visual_moments": [
+        "A magnifying glass zooming in on a serial number to reveal a star",
+        "A 1930s printing press spitting out 'error' bills with red X's",
+        "A simple $10 bill transforming into a mountain of gold"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Hidden Wealth",
+      "hook_type": "paradox",
+      "research_basis": "US Bureau of Engraving and Printing (Star Notes)",
+      "scores": {
+        "curiosity": 10,
+        "originality": 7,
+        "visual": 6,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-29T12:11+05:30"
     }
   ]
 }
