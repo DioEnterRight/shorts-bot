@@ -2138,8 +2138,15 @@
       "duration": 50.82,
       "storyboard": "kit",
       "tag": "vid-20261129-152835-en-the-pac-man-defense",
-      "status": "queued",
-      "created": "2026-11-29T16:14+05:30"
+      "status": "published",
+      "created": "2026-11-29T16:14+05:30",
+      "slot": "2026-11-29 16:30",
+      "ig_media_id": "18030846416874637",
+      "ig_link": "https://www.instagram.com/reel/DgUuWWQpOJC/",
+      "ig_state": "posted",
+      "yt_video_id": "rhLcF0Cx8o4",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T17:00+05:30"
     }
   ],
   "version": 2,
