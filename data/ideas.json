@@ -946,6 +946,17 @@
       "video_id": "20261129-051951-en-the-car-that-was-stolen-twic",
       "status": "produced",
       "created": "2026-11-29T05:57+05:30"
+    },
+    {
+      "canonical_en": "Why luxury goods sell more when the price is raised (The Veblen Effect)",
+      "question": "Why do some things sell better when they cost more?",
+      "hook": "A shop doubled the price of its slowest-selling ring, and it sold out by noon.",
+      "angle": "Explains the psychology of 'conspicuous consumption' where high price is the primary feature, not a deterrent.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-064619-en-the-veblen-effect-and-luxury",
+      "status": "produced",
+      "created": "2026-11-29T07:46+05:30"
     }
   ],
   "backlog": [
@@ -1189,36 +1200,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-28T10:14+05:30"
-    },
-    {
-      "canonical_en": "Why luxury goods sell more when the price is raised (The Veblen Effect)",
-      "title": "Why Expensive Things Sell Better",
-      "question": "Why do some things sell better when they cost more?",
-      "hook": "A shop doubled the price of its slowest-selling ring, and it sold out by noon.",
-      "angle": "Explains the psychology of 'conspicuous consumption' where high price is the primary feature, not a deterrent.",
-      "why_care": "It explains why we are drawn to luxury brands that seem 'overpriced'.",
-      "payoff": "In the world of luxury, the price tag isn't what you pay—it's what you're showing off.",
-      "visual_moments": [
-        "A dusty ring in a window with a $10 tag being ignored",
-        "A hand swapping the tag for a $1,000 price",
-        "A crowd of fancy-dressed people fighting to buy the same ring"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Money Mind Games",
-      "hook_type": "paradox",
-      "research_basis": "Thorstein Veblen's Theory of the Leisure Class",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-28T22:51+05:30"
     }
   ]
 }

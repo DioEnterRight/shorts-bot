@@ -1980,6 +1980,22 @@
       "tag": "vid-20261129-051951-en-the-car-that-was-stolen-twic",
       "status": "queued",
       "created": "2026-11-29T05:57+05:30"
+    },
+    {
+      "id": "20261129-064619-en-the-veblen-effect-and-luxury",
+      "title": "Why Doubling the Price Made It Sell Out",
+      "topic": "The Veblen Effect and Luxury Pricing Psychology",
+      "canonical_en": "Why luxury goods sell more when the price is raised (The Veblen Effect)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A shop doubled a ring's price, and it instantly sold out.",
+      "duration": 50.37,
+      "storyboard": "kit",
+      "tag": "vid-20261129-064619-en-the-veblen-effect-and-luxury",
+      "status": "queued",
+      "created": "2026-11-29T07:46+05:30"
     }
   ],
   "version": 2,
