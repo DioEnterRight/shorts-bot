@@ -2229,8 +2229,14 @@
       "duration": 34.79,
       "storyboard": "kit",
       "tag": "vid-20261129-194329-en-star-notes",
-      "status": "queued",
-      "created": "2026-11-29T20:27+05:30"
+      "status": "published",
+      "created": "2026-11-29T20:27+05:30",
+      "slot": "2026-11-29 20:30",
+      "ig_media_id": "18111894974238698",
+      "ig_link": "https://www.instagram.com/reel/DgVMIE3v-ik/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T21:20+05:30"
     }
   ],
   "version": 2,
