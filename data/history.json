@@ -1978,8 +1978,15 @@
       "duration": 49.09,
       "storyboard": "kit",
       "tag": "vid-20261129-051951-en-the-car-that-was-stolen-twic",
-      "status": "queued",
-      "created": "2026-11-29T05:57+05:30"
+      "status": "published",
+      "created": "2026-11-29T05:57+05:30",
+      "slot": "2026-11-29 07:30",
+      "ig_media_id": "17888387193511315",
+      "ig_link": "https://www.instagram.com/reel/DgTxLmQqUy7/",
+      "ig_state": "posted",
+      "yt_video_id": "WIUGIOY1a84",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T08:05+05:30"
     },
     {
       "id": "20261129-064619-en-the-veblen-effect-and-luxury",

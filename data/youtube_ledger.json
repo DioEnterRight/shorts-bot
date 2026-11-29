@@ -289,6 +289,12 @@
       "video_id": "N2JPYvMlIw8",
       "local_id": "20261129-042221-en-the-red-paperclip-trade",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-29T02:35:12+00:00",
+      "video_id": "WIUGIOY1a84",
+      "local_id": "20261129-051951-en-the-car-that-was-stolen-twic",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -383,6 +389,10 @@
     {
       "ts": "2026-11-29T01:12:52+00:00",
       "local_id": "20261129-042221-en-the-red-paperclip-trade"
+    },
+    {
+      "ts": "2026-11-29T02:35:12+00:00",
+      "local_id": "20261129-051951-en-the-car-that-was-stolen-twic"
     }
   ],
   "attempts": [
@@ -499,6 +509,11 @@
     {
       "ts": "2026-11-29T01:12:52+00:00",
       "local_id": "20261129-042221-en-the-red-paperclip-trade",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-29T02:35:12+00:00",
+      "local_id": "20261129-051951-en-the-car-that-was-stolen-twic",
       "result": "ok"
     }
   ],
@@ -668,5 +683,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-29T01:12:52+00:00"
+  "last_reconcile": "2026-11-29T02:35:12+00:00"
 }
