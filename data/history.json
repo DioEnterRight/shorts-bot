@@ -65,7 +65,8 @@
       "language": "en",
       "theme": "explainer",
       "ig_state": "posted",
-      "yt_state": "posted"
+      "yt_state": "posted",
+      "release_deleted": true
     },
     {
       "id": "20261116-043952-why-you-get-hiccups",
@@ -2206,8 +2207,14 @@
       "duration": 62.01,
       "storyboard": "kit",
       "tag": "vid-20261129-183605-en-the-pratfall-effect",
-      "status": "queued",
-      "created": "2026-11-29T19:16+05:30"
+      "status": "published",
+      "created": "2026-11-29T19:16+05:30",
+      "slot": "2026-11-29 19:30",
+      "ig_media_id": "17912270565329880",
+      "ig_link": "https://www.instagram.com/reel/DgVF1yOOUKP/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T20:25+05:30"
     }
   ],
   "version": 2,
