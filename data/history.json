@@ -2147,6 +2147,22 @@
       "yt_video_id": "rhLcF0Cx8o4",
       "yt_state": "posted",
       "published_at": "2026-11-29T17:00+05:30"
+    },
+    {
+      "id": "20261129-163012-en-the-free-bread-trap",
+      "title": "The Free Bread Trap",
+      "topic": "The Free Bread Trap",
+      "canonical_en": "The psychology of free bread: Why restaurants give it away to make you spend more",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Restaurants give you free food to make sure you spend more money.",
+      "duration": 46.97,
+      "storyboard": "kit",
+      "tag": "vid-20261129-163012-en-the-free-bread-trap",
+      "status": "queued",
+      "created": "2026-11-29T17:20+05:30"
     }
   ],
   "version": 2,

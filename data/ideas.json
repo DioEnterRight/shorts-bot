@@ -1023,6 +1023,17 @@
       "video_id": "20261129-152835-en-the-pac-man-defense",
       "status": "produced",
       "created": "2026-11-29T16:14+05:30"
+    },
+    {
+      "canonical_en": "The psychology of free bread: Why restaurants give it away to make you spend more",
+      "question": "Why do restaurants give you free bread if it just fills you up?",
+      "hook": "Restaurants give you free bread to make you spend more money.",
+      "angle": "Explains the biological 'glucose spike' that triggers hunger and the 'reciprocity' psychological trigger.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-163012-en-the-free-bread-trap",
+      "status": "produced",
+      "created": "2026-11-29T17:20+05:30"
     }
   ],
   "backlog": [
@@ -1415,36 +1426,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "The psychology of free bread: Why restaurants give it away to make you spend more",
-      "title": "The Free Bread Trap",
-      "question": "Why do restaurants give you free bread if it just fills you up?",
-      "hook": "Restaurants give you free bread to make you spend more money.",
-      "angle": "Explains the biological 'glucose spike' that triggers hunger and the 'reciprocity' psychological trigger.",
-      "why_care": "Something everyone experiences but few understand the 'why' behind.",
-      "payoff": "The bread is free, but the spike in your blood sugar makes that $50 steak look like a bargain.",
-      "visual_moments": [
-        "A waiter dropping a basket of bread like a trap",
-        "A cartoon stomach turning into a furnace",
-        "A customer happily handing over a giant stack of cash after eating one roll"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "The Science of Spending",
-      "hook_type": "how",
-      "research_basis": "Glucose spikes and appetite (American Journal of Clinical Nutrition)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     },
     {
       "canonical_en": "Why checking the time in 1797 Britain could cost you a week's wages (The Clock Tax)",
