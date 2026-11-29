@@ -2297,6 +2297,22 @@
       "tag": "vid-20261129-222948-en-why-banks-used-to-fake-their",
       "status": "queued",
       "created": "2026-11-29T23:14+05:30"
+    },
+    {
+      "id": "20261129-232502-en-the-man-who-sold-a-ghost-tow",
+      "title": "The Man Who Sold A Swamp",
+      "topic": "The Man Who Sold A Ghost Town",
+      "canonical_en": "Why did a man sell tickets to a fake ghost town in the 1920s?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "He sold thousands of luxury homes in a city that didn't exist.",
+      "duration": 56.52,
+      "storyboard": "kit",
+      "tag": "vid-20261129-232502-en-the-man-who-sold-a-ghost-tow",
+      "status": "queued",
+      "created": "2026-11-30T00:03+05:30"
     }
   ],
   "version": 2,
