@@ -2101,6 +2101,22 @@
       "yt_video_id": "fkyrtn9lmqc",
       "yt_state": "posted",
       "published_at": "2026-11-29T14:03+05:30"
+    },
+    {
+      "id": "20261129-142815-en-the-1970s-invisible-dog-leas",
+      "title": "The $10 Box of Nothing",
+      "topic": "The 1970s Invisible Dog Leash",
+      "canonical_en": "The 1970s Invisible Dog Leash: Selling a product that isn't there",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Millions of people paid ten dollars for a leash attached to nothing.",
+      "duration": 46.46,
+      "storyboard": "kit",
+      "tag": "vid-20261129-142815-en-the-1970s-invisible-dog-leas",
+      "status": "queued",
+      "created": "2026-11-29T14:57+05:30"
     }
   ],
   "version": 2,

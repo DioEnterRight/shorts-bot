@@ -1001,6 +1001,17 @@
       "video_id": "20261129-124849-en-the-man-who-sold-the-moon",
       "status": "produced",
       "created": "2026-11-29T13:00+05:30"
+    },
+    {
+      "canonical_en": "The 1970s Invisible Dog Leash: Selling a product that isn't there",
+      "question": "How did a man sell thousands of leashes attached to absolutely nothing?",
+      "hook": "Thousands of people paid ten dollars for a leash attached to absolutely nothing.",
+      "angle": "Explains the 'Invisible Dog' craze as a study in selling 'the joke' rather than the product.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261129-142815-en-the-1970s-invisible-dog-leas",
+      "status": "produced",
+      "created": "2026-11-29T14:57+05:30"
     }
   ],
   "backlog": [
@@ -1393,36 +1404,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "The 1970s Invisible Dog Leash: Selling a product that isn't there",
-      "title": "The $10 Box of Nothing",
-      "question": "How did a man sell thousands of leashes attached to absolutely nothing?",
-      "hook": "Thousands of people paid ten dollars for a leash attached to absolutely nothing.",
-      "angle": "Explains the 'Invisible Dog' craze as a study in selling 'the joke' rather than the product.",
-      "why_care": "Shows that people buy emotions and social status (humor), not just utility.",
-      "payoff": "He didn't sell a pet; he sold the chance to look like a comedian for ten bucks.",
-      "visual_moments": [
-        "A man walking a stiff, empty leash down a 1930s street",
-        "A crowd laughing while holding empty leashes",
-        "A factory line making 'Invisible Dog' boxes that are clearly empty"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Fad Millionaires",
-      "hook_type": "paradox",
-      "research_basis": "The Invisible Dog leash fad (1970s, S. David Walker)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T12:11+05:30"
     },
     {
       "canonical_en": "The Pac-Man Defense: How a company survives a takeover by buying the buyer",
