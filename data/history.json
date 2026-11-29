@@ -2033,6 +2033,22 @@
       "yt_video_id": "nNaSveph5vs",
       "yt_state": "posted",
       "published_at": "2026-11-29T10:13+05:30"
+    },
+    {
+      "id": "20261129-104337-en-the-museum-of-nothing",
+      "title": "The Museum Of Nothing",
+      "topic": "The Museum Of Nothing",
+      "canonical_en": "How did a fake museum of 'modern art' make millions?",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Thousands paid to see a masterpiece, but the frame was empty.",
+      "duration": 41.77,
+      "storyboard": "auto",
+      "tag": "vid-20261129-104337-en-the-museum-of-nothing",
+      "status": "queued",
+      "created": "2026-11-29T11:04+05:30"
     }
   ],
   "version": 2,

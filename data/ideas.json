@@ -968,6 +968,17 @@
       "video_id": "20261129-093213-en-bystander-effect-in-a-diner",
       "status": "produced",
       "created": "2026-11-29T09:47+05:30"
+    },
+    {
+      "canonical_en": "How did a fake museum of 'modern art' make millions?",
+      "question": "Why do people pay to see art that isn't there?",
+      "hook": "Thousands paid to see a masterpiece, but the frame was empty.",
+      "angle": "Psychology of social proof: people pretend to see value to avoid looking stupid.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261129-104337-en-the-museum-of-nothing",
+      "status": "produced",
+      "created": "2026-11-29T11:04+05:30"
     }
   ],
   "backlog": [
@@ -1180,6 +1191,186 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
+    },
+    {
+      "canonical_en": "Why did a man sell tickets to a fake ghost town in the 1920s?",
+      "title": "The Man Who Sold A Ghost Town",
+      "question": "How did one man convince investors to buy a city that didn't exist?",
+      "hook": "He sold land in a city that was nothing but a swamp.",
+      "angle": "Focuses on the psychological 'sunk cost' of the investors who refused to believe they'd been swindled.",
+      "why_care": "Shows how greed blinds people to obvious red flags.",
+      "payoff": "The investors finally arrived to build their homes, only to find the city was underwater.",
+      "visual_moments": [
+        "A man pointing at a map of a beautiful city",
+        "Investors handing over stacks of cash",
+        "The investors standing in a knee-deep swamp"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "research_basis": "Historical land fraud cases of the 1920s Florida land boom",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why did a 19th-century inventor build a machine to stop people from sleeping?",
+      "title": "The Invention That Banned Sleep",
+      "question": "What happens when you try to optimize the human body like a machine?",
+      "hook": "He built a bed that would dump you on the floor at 5 AM.",
+      "angle": "Explores the obsession with productivity and the failure of trying to 'hack' human biology.",
+      "why_care": "Relates to the modern 'hustle culture' and the myth of the 4-hour sleep cycle.",
+      "payoff": "He became the most productive man in town, until he collapsed from exhaustion.",
+      "visual_moments": [
+        "A bed tilting sharply",
+        "A man falling onto the floor",
+        "A clock ticking rapidly"
+      ],
+      "fact_status": "legend",
+      "category": "psychology",
+      "format": "story",
+      "series": "Strange Inventions",
+      "hook_type": "strange_action",
+      "research_basis": "Historical accounts of early 20th-century 'productivity' gadgets",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why did a town ban all clocks to save money?",
+      "title": "The Town Without Time",
+      "question": "What happens to a local economy when no one knows what time it is?",
+      "hook": "They smashed every clock in town to stop people from leaving work early.",
+      "angle": "Explores the relationship between time-keeping and labor productivity.",
+      "why_care": "Shows how our perception of time is tied to our economic output.",
+      "payoff": "They saved on clocks, but lost everything when nobody showed up for the morning shift.",
+      "visual_moments": [
+        "A town square with no clock tower",
+        "Workers looking at the sun confused",
+        "Empty factory floor"
+      ],
+      "fact_status": "legend",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird History",
+      "hook_type": "strange_action",
+      "research_basis": "Historical labor shifts and the invention of the clock",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why did a bank once pay interest to people who borrowed money?",
+      "title": "The Bank That Paid You To Borrow",
+      "question": "How can a bank survive when it pays interest to its debtors?",
+      "hook": "He walked into the bank, and they gave him money for taking a loan.",
+      "angle": "Explains the mechanics of negative interest rates through a simple cartoon bank vault.",
+      "why_care": "Explains a complex modern economic phenomenon using a simple, relatable story.",
+      "payoff": "The bank was trying to force money into the economy, but they just ended up paying for the privilege of being ignored.",
+      "visual_moments": [
+        "A man looking confused at a check",
+        "A giant vault door closing",
+        "Money flowing out of the bank instead of in"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Mysteries",
+      "hook_type": "paradox",
+      "research_basis": "Negative interest rate policies in Denmark/Switzerland",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why do stores put the milk at the very back?",
+      "title": "The Long Walk For Milk",
+      "question": "Why is the most common item always the hardest to find?",
+      "hook": "You walk past a thousand things you don't need to find the one you do.",
+      "angle": "Explains the 'forced path' strategy in retail design.",
+      "why_care": "Reveals the hidden architecture of the grocery store.",
+      "payoff": "You came for milk, but you left with a cart full of things you never intended to buy.",
+      "visual_moments": [
+        "A shopper walking a long winding path",
+        "A milk carton at the back of the store",
+        "A full shopping cart"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Retail Secrets",
+      "hook_type": "why",
+      "research_basis": "Retail store layout psychology",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why do companies change their logo colors to make you spend more?",
+      "title": "The Color That Makes You Buy",
+      "question": "Is your spending habit controlled by a specific shade of red?",
+      "hook": "One color change made the store's sales jump by thirty percent.",
+      "angle": "Explains color psychology in retail through a simple 'before and after' store animation.",
+      "why_care": "Makes the viewer aware of the subtle ways they are being nudged to spend.",
+      "payoff": "You think you're choosing, but the store chose for you before you even walked in.",
+      "visual_moments": [
+        "A store sign changing from blue to red",
+        "A customer walking faster into the store",
+        "A cash register ringing continuously"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Money Explained",
+      "hook_type": "how",
+      "research_basis": "Color psychology in consumer behavior studies",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-11-29T11:04+05:30"
     }
   ]
 }
