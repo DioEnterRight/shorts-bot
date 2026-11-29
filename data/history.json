@@ -2115,8 +2115,15 @@
       "duration": 46.46,
       "storyboard": "kit",
       "tag": "vid-20261129-142815-en-the-1970s-invisible-dog-leas",
-      "status": "queued",
-      "created": "2026-11-29T14:57+05:30"
+      "status": "published",
+      "created": "2026-11-29T14:57+05:30",
+      "slot": "2026-11-29 14:30",
+      "ig_media_id": "17897775009433896",
+      "ig_link": "https://www.instagram.com/reel/DgUgtGchsPQ/",
+      "ig_state": "posted",
+      "yt_video_id": "_zYCMRnQHQ4",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T15:00+05:30"
     }
   ],
   "version": 2,

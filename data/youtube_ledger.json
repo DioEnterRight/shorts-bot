@@ -319,6 +319,12 @@
       "video_id": "fkyrtn9lmqc",
       "local_id": "20261129-124849-en-the-man-who-sold-the-moon",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-29T09:30:29+00:00",
+      "video_id": "_zYCMRnQHQ4",
+      "local_id": "20261129-142815-en-the-1970s-invisible-dog-leas",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -433,6 +439,10 @@
     {
       "ts": "2026-11-29T08:33:09+00:00",
       "local_id": "20261129-124849-en-the-man-who-sold-the-moon"
+    },
+    {
+      "ts": "2026-11-29T09:30:29+00:00",
+      "local_id": "20261129-142815-en-the-1970s-invisible-dog-leas"
     }
   ],
   "attempts": [
@@ -574,6 +584,11 @@
     {
       "ts": "2026-11-29T08:33:09+00:00",
       "local_id": "20261129-124849-en-the-man-who-sold-the-moon",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-29T09:30:29+00:00",
+      "local_id": "20261129-142815-en-the-1970s-invisible-dog-leas",
       "result": "ok"
     }
   ],
@@ -750,5 +765,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-29T08:33:09+00:00"
+  "last_reconcile": "2026-11-29T09:30:29+00:00"
 }
