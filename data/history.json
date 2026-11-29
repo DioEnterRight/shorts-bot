@@ -2386,6 +2386,22 @@
       "tag": "vid-20261130-032547-en-george-c-parker-and-the-broo",
       "status": "queued",
       "created": "2026-11-30T03:57+05:30"
+    },
+    {
+      "id": "20261130-042709-en-the-18th-century-pineapple-r",
+      "title": "The Fruit You Rented But Never Ate",
+      "topic": "The 18th Century Pineapple Rental Market",
+      "canonical_en": "the 18th century practice of renting pineapples as status symbols",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "You could rent a fruit for a party and never eat it.",
+      "duration": 51.0,
+      "storyboard": "auto",
+      "tag": "vid-20261130-042709-en-the-18th-century-pineapple-r",
+      "status": "queued",
+      "created": "2026-11-30T04:42+05:30"
     }
   ],
   "version": 2,

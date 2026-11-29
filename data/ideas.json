@@ -1144,6 +1144,17 @@
       "video_id": "20261130-032547-en-george-c-parker-and-the-broo",
       "status": "produced",
       "created": "2026-11-30T03:57+05:30"
+    },
+    {
+      "canonical_en": "the 18th century practice of renting pineapples as status symbols",
+      "question": "Why did people in the 1700s rent a fruit for a party instead of eating it?",
+      "hook": "In the 1700s, you didn't eat a pineapple; you rented one for the night.",
+      "angle": "Explains the extreme 'con' of luxury status symbols where the object's utility was zero compared to its display value.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-042709-en-the-18th-century-pineapple-r",
+      "status": "produced",
+      "created": "2026-11-30T04:42+05:30"
     }
   ],
   "backlog": [
@@ -1506,36 +1517,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "the 18th century practice of renting pineapples as status symbols",
-      "title": "The Fruit You Rented But Never Ate",
-      "question": "Why did people in the 1700s rent a fruit for a party instead of eating it?",
-      "hook": "In the 1700s, you didn't eat a pineapple; you rented one for the night.",
-      "angle": "Explains the extreme 'con' of luxury status symbols where the object's utility was zero compared to its display value.",
-      "why_care": "It’s a hilarious historical parallel to modern 'clout' culture and renting luxury cars for social media.",
-      "payoff": "They were so expensive that by the time you could afford to eat it, the fruit was usually rotten.",
-      "visual_moments": [
-        "A 1700s aristocrat carrying a pineapple on a velvet pillow like a crown",
-        "A 'Pineapple Rental' shop with a line of people outside",
-        "The pineapple being passed from one party to another, getting browner and mushier each time"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Status Symbols Through History",
-      "hook_type": "paradox",
-      "research_basis": "18th-century British social history (BBC History / Smithsonian)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T22:14+05:30"
     },
     {
       "canonical_en": "the Diderot Effect and how one new possession leads to a spiral of consumption",
