@@ -2001,8 +2001,15 @@
       "duration": 50.37,
       "storyboard": "kit",
       "tag": "vid-20261129-064619-en-the-veblen-effect-and-luxury",
-      "status": "queued",
-      "created": "2026-11-29T07:46+05:30"
+      "status": "published",
+      "created": "2026-11-29T07:46+05:30",
+      "slot": "2026-11-29 08:30",
+      "ig_media_id": "18140676619643458",
+      "ig_link": "https://www.instagram.com/reel/DgT39_GOYNG/",
+      "ig_state": "posted",
+      "yt_video_id": "_I6mvUT1Nxg",
+      "yt_state": "posted",
+      "published_at": "2026-11-29T09:04+05:30"
     }
   ],
   "version": 2,
