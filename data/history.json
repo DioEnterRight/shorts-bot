@@ -1957,6 +1957,22 @@
       "tag": "vid-20261129-042221-en-the-red-paperclip-trade",
       "status": "queued",
       "created": "2026-11-29T04:57+05:30"
+    },
+    {
+      "id": "20261129-051951-en-the-car-that-was-stolen-twic",
+      "title": "The Car That Was Stolen Twice",
+      "topic": "The Car That Was Stolen Twice",
+      "canonical_en": "How a fake insurance claim for a stolen car led to a massive fraud ring",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "how",
+      "hook_line": "A man reported his car stolen and then bought it back.",
+      "duration": 49.09,
+      "storyboard": "kit",
+      "tag": "vid-20261129-051951-en-the-car-that-was-stolen-twic",
+      "status": "queued",
+      "created": "2026-11-29T05:57+05:30"
     }
   ],
   "version": 2,

@@ -935,6 +935,17 @@
       "video_id": "20261129-042221-en-the-red-paperclip-trade",
       "status": "produced",
       "created": "2026-11-29T04:57+05:30"
+    },
+    {
+      "canonical_en": "How a fake insurance claim for a stolen car led to a massive fraud ring",
+      "question": "How did a man get paid for a car he never lost?",
+      "hook": "He reported his car stolen, then bought the same car back from the junkyard.",
+      "angle": "Focuses on the 'phantom vehicle' scam where cars are cloned or reused to claim insurance multiple times.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261129-051951-en-the-car-that-was-stolen-twic",
+      "status": "produced",
+      "created": "2026-11-29T05:57+05:30"
     }
   ],
   "backlog": [
@@ -1147,37 +1158,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "How a fake insurance claim for a stolen car led to a massive fraud ring",
-      "title": "The Car That Was Stolen Twice",
-      "question": "How did a man get paid for a car he never lost?",
-      "hook": "He reported his car stolen, then bought the same car back from the junkyard.",
-      "angle": "Focuses on the 'phantom vehicle' scam where cars are cloned or reused to claim insurance multiple times.",
-      "why_care": "Explains a common but hidden financial crime that affects insurance premiums.",
-      "payoff": "The junkyard owner thought he was buying a cheap car, but he was buying a crime scene.",
-      "visual_moments": [
-        "A man waving goodbye to his car, which drives off into the night.",
-        "A police report being filed with a sad face.",
-        "The same car being sold at a junkyard to the same man.",
-        "Two identical cars sitting in a garage, one labeled 'Claimed', one 'Purchased'."
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Insurance Scams",
-      "hook_type": "how",
-      "research_basis": "Insurance fraud case studies (Insurance Information Institute).",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-28T10:14+05:30"
     },
     {
       "canonical_en": "Why people are more likely to help someone they see struggling in public",
