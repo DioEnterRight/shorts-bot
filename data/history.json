@@ -2161,8 +2161,14 @@
       "duration": 46.97,
       "storyboard": "kit",
       "tag": "vid-20261129-163012-en-the-free-bread-trap",
-      "status": "queued",
-      "created": "2026-11-29T17:20+05:30"
+      "status": "published",
+      "created": "2026-11-29T17:20+05:30",
+      "slot": "2026-11-29 17:30",
+      "ig_media_id": "18134470249759602",
+      "ig_link": "https://www.instagram.com/reel/DgU1OnYTxFA/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-29T18:00+05:30"
     },
     {
       "id": "20261129-172637-en-the-clock-tax-of-1797",
