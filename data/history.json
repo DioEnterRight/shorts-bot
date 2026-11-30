@@ -2705,6 +2705,22 @@
       "tag": "vid-20261201-004703-en-christmas-club-savings-accou",
       "status": "queued",
       "created": "2026-12-01T01:17+05:30"
+    },
+    {
+      "id": "20261201-022617-en-gift-card-breakage",
+      "title": "The Gift Card Nobody Spends",
+      "topic": "Gift card breakage",
+      "canonical_en": "Why is an unused gift card basically an interest-free loan to the store?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Stores make money from gift cards that you never spend.",
+      "duration": 52.83,
+      "storyboard": "claude",
+      "tag": "vid-20261201-022617-en-gift-card-breakage",
+      "status": "queued",
+      "created": "2026-12-01T02:35+05:30"
     }
   ],
   "version": 2,
