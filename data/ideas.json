@@ -1210,6 +1210,17 @@
       "video_id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
       "status": "produced",
       "created": "2026-11-30T12:05+05:30"
+    },
+    {
+      "canonical_en": "the Peltzman Effect and how safety features can increase risky behavior",
+      "question": "Can adding seatbelts to cars actually lead to more deaths?",
+      "hook": "Adding seatbelts to cars actually made more people die.",
+      "angle": "Explains the 'Risk Compensation' theory where humans adjust their behavior to maintain a constant level of perceived risk.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-142324-en-the-peltzman-effect",
+      "status": "produced",
+      "created": "2026-11-30T14:32+05:30"
     }
   ],
   "backlog": [
@@ -1452,36 +1463,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "the Peltzman Effect and how safety features can increase risky behavior",
-      "title": "Why Safety Features Make Us Dangerous",
-      "question": "Can adding seatbelts to cars actually lead to more deaths?",
-      "hook": "Adding seatbelts to cars actually made more people die.",
-      "angle": "Explains the 'Risk Compensation' theory where humans adjust their behavior to maintain a constant level of perceived risk.",
-      "why_care": "It’s a counter-intuitive truth that applies to everything from sports gear to cybersecurity.",
-      "payoff": "When we feel safe, we drive like we're invincible, and the pedestrians are the ones who pay the price.",
-      "visual_moments": [
-        "A man buckling a seatbelt and then immediately flooring the gas pedal",
-        "A split screen: a slow driver in an old car vs. a fast driver in a modern 'safe' car",
-        "A pedestrian jumping out of the way of a 'safe' car"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "The Human Glitch",
-      "hook_type": "paradox",
-      "research_basis": "Sam Peltzman's 1975 study on automobile safety regulation",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-29T22:14+05:30"
     },
     {
       "canonical_en": "the Monroney Sticker and why car prices are 'suggested'",
