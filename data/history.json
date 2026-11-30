@@ -2703,8 +2703,14 @@
       "duration": 57.37,
       "storyboard": "claude",
       "tag": "vid-20261201-004703-en-christmas-club-savings-accou",
-      "status": "queued",
-      "created": "2026-12-01T01:17+05:30"
+      "status": "published",
+      "created": "2026-12-01T01:17+05:30",
+      "slot": "2026-12-01 02:30",
+      "ig_media_id": "18108880643622528",
+      "ig_link": "https://www.instagram.com/reel/DgYYEzSJ1ew/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-01T03:02+05:30"
     },
     {
       "id": "20261201-022617-en-gift-card-breakage",
