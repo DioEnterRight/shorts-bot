@@ -2478,6 +2478,22 @@
       "yt_video_id": "uzYNDQ4cr4U",
       "yt_state": "posted",
       "published_at": "2026-11-30T09:51+05:30"
+    },
+    {
+      "id": "20261130-095549-en-the-town-without-time",
+      "title": "The Town Without Time",
+      "topic": "The Town Without Time",
+      "canonical_en": "Why did a town ban all clocks to save money?",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "strange_action",
+      "hook_line": "A town smashed every clock so workers couldn't leave early.",
+      "duration": 59.03,
+      "storyboard": "kit",
+      "tag": "vid-20261130-095549-en-the-town-without-time",
+      "status": "queued",
+      "created": "2026-11-30T10:51+05:30"
     }
   ],
   "version": 2,
