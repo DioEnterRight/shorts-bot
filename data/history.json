@@ -120,7 +120,8 @@
       "ig_state": "posted",
       "yt_video_id": "3PAACXv4JUw",
       "yt_state": "posted",
-      "published_at": "2026-11-16T22:17+05:30"
+      "published_at": "2026-11-16T22:17+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261116-214615-hi-cold-diuresis-why-you-pee-mo",
@@ -2658,8 +2659,14 @@
       "duration": 54.39,
       "storyboard": "kit",
       "tag": "vid-20261130-214930-en-canada-s-penny",
-      "status": "queued",
-      "created": "2026-11-30T22:45+05:30"
+      "status": "published",
+      "created": "2026-11-30T22:45+05:30",
+      "slot": "2026-11-30 22:30",
+      "ig_media_id": "18119541602621123",
+      "ig_link": "https://www.instagram.com/reel/DgX9VwSirJ3/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-11-30T23:08+05:30"
     }
   ],
   "version": 2,
