@@ -2644,6 +2644,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-30T21:41+05:30"
+    },
+    {
+      "id": "20261130-214930-en-canada-s-penny",
+      "title": "The Country That Killed Its Penny",
+      "topic": "Canada's penny",
+      "canonical_en": "Why did Canada stop making pennies in 2012, and how does cash rounding work at the till?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Canada's one-cent coin cost more than one cent to make.",
+      "duration": 54.39,
+      "storyboard": "kit",
+      "tag": "vid-20261130-214930-en-canada-s-penny",
+      "status": "queued",
+      "created": "2026-11-30T22:45+05:30"
     }
   ],
   "version": 2,

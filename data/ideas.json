@@ -1265,6 +1265,17 @@
       "video_id": "20261130-204504-en-black-friday-s-real-origin",
       "status": "produced",
       "created": "2026-11-30T21:37+05:30"
+    },
+    {
+      "canonical_en": "Why did Canada stop making pennies in 2012, and how does cash rounding work at the till?",
+      "question": "What happens to your change when a country stops making pennies?",
+      "hook": "A country decided a coin cost more to make than it was worth.",
+      "angle": "Follows one customer paying for a $1.02 item at a corner grocery when rounding to five cents begins.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-214930-en-canada-s-penny",
+      "status": "produced",
+      "created": "2026-11-30T22:45+05:30"
     }
   ],
   "backlog": [
@@ -1507,36 +1518,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why did Canada stop making pennies in 2012, and how does cash rounding work at the till?",
-      "title": "The Country That Killed Its Penny",
-      "question": "What happens to your change when a country stops making pennies?",
-      "hook": "A country decided a coin cost more to make than it was worth.",
-      "angle": "Follows one customer paying for a $1.02 item at a corner grocery when rounding to five cents begins.",
-      "why_care": "It explains why the US keeps arguing about the penny.",
-      "payoff": "Each coin cost more to make than the cent it stood for.",
-      "visual_moments": [
-        "A grocer rounding a bill up and down on a till",
-        "A mint machine spitting out coins into a giant pile of copper",
-        "A jar of old pennies being swept into a recycling bin"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "list",
-      "series": "Weird Money Rules",
-      "hook_type": "paradox",
-      "research_basis": "evergreen; the Canadian penny was phased out in 2012 and the production cost is documented by the Royal Canadian Mint",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-30T17:54+05:30"
     }
   ]
 }
