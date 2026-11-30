@@ -2469,8 +2469,15 @@
       "duration": 80.4,
       "storyboard": "kit",
       "tag": "vid-20261130-083943-hi-how-the-diamond-engagement-r",
-      "status": "queued",
-      "created": "2026-11-30T09:27+05:30"
+      "status": "published",
+      "created": "2026-11-30T09:27+05:30",
+      "slot": "2026-11-30 09:30",
+      "ig_media_id": "18254417848310303",
+      "ig_link": "https://www.instagram.com/reel/DgWiH_VtAiz/",
+      "ig_state": "posted",
+      "yt_video_id": "uzYNDQ4cr4U",
+      "yt_state": "posted",
+      "published_at": "2026-11-30T09:51+05:30"
     }
   ],
   "version": 2,
