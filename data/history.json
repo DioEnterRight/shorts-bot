@@ -2681,8 +2681,14 @@
       "duration": 54.52,
       "storyboard": "kit",
       "tag": "vid-20261130-234231-en-sylvan-goldman-and-the-shopp",
-      "status": "queued",
-      "created": "2026-12-01T00:33+05:30"
+      "status": "published",
+      "created": "2026-12-01T00:33+05:30",
+      "slot": "2026-12-01 01:30",
+      "ig_media_id": "18064240460537610",
+      "ig_link": "https://www.instagram.com/reel/DgYOmWvMbnp/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-01T01:39+05:30"
     },
     {
       "id": "20261201-004703-en-christmas-club-savings-accou",
