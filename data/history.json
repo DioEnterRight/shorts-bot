@@ -2501,6 +2501,22 @@
       "tag": "vid-20261130-095549-en-the-town-without-time",
       "status": "queued",
       "created": "2026-11-30T10:51+05:30"
+    },
+    {
+      "id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
+      "title": "The Bank That Paid You To Borrow",
+      "topic": "The bank that paid you to borrow",
+      "canonical_en": "Why did a bank once pay interest to people who borrowed money?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A Danish bank once offered a loan that paid the borrower.",
+      "duration": 54.03,
+      "storyboard": "auto",
+      "tag": "vid-20261130-115343-en-the-bank-that-paid-you-to-bo",
+      "status": "queued",
+      "created": "2026-11-30T12:05+05:30"
     }
   ],
   "version": 2,

@@ -1199,6 +1199,17 @@
       "video_id": "20261130-095549-en-the-town-without-time",
       "status": "produced",
       "created": "2026-11-30T10:51+05:30"
+    },
+    {
+      "canonical_en": "Why did a bank once pay interest to people who borrowed money?",
+      "question": "How can a bank survive when it pays interest to its debtors?",
+      "hook": "He walked into the bank, and they gave him money for taking a loan.",
+      "angle": "Explains the mechanics of negative interest rates through a simple cartoon bank vault.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
+      "status": "produced",
+      "created": "2026-11-30T12:05+05:30"
     }
   ],
   "backlog": [
@@ -1381,36 +1392,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why did a bank once pay interest to people who borrowed money?",
-      "title": "The Bank That Paid You To Borrow",
-      "question": "How can a bank survive when it pays interest to its debtors?",
-      "hook": "He walked into the bank, and they gave him money for taking a loan.",
-      "angle": "Explains the mechanics of negative interest rates through a simple cartoon bank vault.",
-      "why_care": "Explains a complex modern economic phenomenon using a simple, relatable story.",
-      "payoff": "The bank was trying to force money into the economy, but they just ended up paying for the privilege of being ignored.",
-      "visual_moments": [
-        "A man looking confused at a check",
-        "A giant vault door closing",
-        "Money flowing out of the bank instead of in"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Mysteries",
-      "hook_type": "paradox",
-      "research_basis": "Negative interest rate policies in Denmark/Switzerland",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-29T11:04+05:30"
     },
     {
       "canonical_en": "Why do stores put the milk at the very back?",
