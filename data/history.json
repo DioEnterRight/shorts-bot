@@ -2432,6 +2432,22 @@
       "tag": "vid-20261130-052633-en-the-diderot-effect",
       "status": "queued",
       "created": "2026-11-30T05:35+05:30"
+    },
+    {
+      "id": "20261130-065351-en-the-invention-that-banned-sl",
+      "title": "The Bed That Hated Sleep",
+      "topic": "The Invention That Banned Sleep",
+      "canonical_en": "Why did a 19th-century inventor build a machine to stop people from sleeping?",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "strange_action",
+      "hook_line": "He built a bed that threw him onto the floor every morning.",
+      "duration": 56.47,
+      "storyboard": "kit",
+      "tag": "vid-20261130-065351-en-the-invention-that-banned-sl",
+      "status": "queued",
+      "created": "2026-11-30T07:33+05:30"
     }
   ],
   "version": 2,
