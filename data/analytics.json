@@ -20,7 +20,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 0
       },
@@ -60,7 +60,7 @@
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 68,
         "ig": 0
@@ -106,7 +106,7 @@
         "yt_comments": 1,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 466,
         "ig": 0
@@ -152,7 +152,7 @@
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 5,
         "ig": 0
@@ -201,7 +201,7 @@
         "yt_avg_view_sec": 26,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 988,
         "ig": 376
@@ -238,13 +238,13 @@
       "duration": 43.6,
       "published_at": "2026-11-17T20:02+05:30",
       "metrics": {
-        "ig_views": 185,
-        "ig_reach": 154,
+        "ig_views": 187,
+        "ig_reach": 155,
         "ig_likes": 6,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 10292,
+        "ig_avg_watch_ms": 10188,
         "yt_views": 980,
         "yt_likes": 13,
         "yt_comments": 1,
@@ -253,10 +253,10 @@
         "yt_avg_view_sec": 39,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 980,
-        "ig": 185
+        "ig": 187
       },
       "metrics_day7": {
         "ig_views": 182,
@@ -305,7 +305,7 @@
         "yt_avg_view_sec": 25,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1188,
         "ig": 177
@@ -357,7 +357,7 @@
         "yt_avg_view_sec": 30,
         "yt_subs_gained": 2
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1295,
         "ig": 1467
@@ -409,7 +409,7 @@
         "yt_avg_view_sec": 29,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1228,
         "ig": 585
@@ -453,7 +453,7 @@
         "ig_shares": 2,
         "ig_saves": 0,
         "ig_avg_watch_ms": 21552,
-        "yt_views": 1978,
+        "yt_views": 1979,
         "yt_likes": 35,
         "yt_comments": 0,
         "yt_privacy": "public",
@@ -461,9 +461,9 @@
         "yt_avg_view_sec": 32,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1978,
+        "yt": 1979,
         "ig": 2204
       },
       "metrics_day7": {
@@ -498,13 +498,13 @@
       "duration": 34.44,
       "published_at": "2026-11-21T16:07+05:30",
       "metrics": {
-        "ig_views": 1547,
-        "ig_reach": 1087,
+        "ig_views": 1548,
+        "ig_reach": 1088,
         "ig_likes": 22,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 23867,
+        "ig_avg_watch_ms": 23854,
         "yt_views": 1935,
         "yt_likes": 35,
         "yt_comments": 0,
@@ -513,10 +513,10 @@
         "yt_avg_view_sec": 28,
         "yt_subs_gained": 2
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1935,
-        "ig": 1547
+        "ig": 1548
       },
       "metrics_day7": {
         "ig_views": 1547,
@@ -565,7 +565,7 @@
         "yt_avg_view_sec": 28,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1506,
         "ig": 1948
@@ -602,13 +602,13 @@
       "duration": 42.21,
       "published_at": "2026-11-23T16:24+05:30",
       "metrics": {
-        "ig_views": 1911,
-        "ig_reach": 1368,
+        "ig_views": 1912,
+        "ig_reach": 1370,
         "ig_likes": 24,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 21469,
+        "ig_avg_watch_ms": 21456,
         "yt_views": 1319,
         "yt_likes": 34,
         "yt_comments": 0,
@@ -617,10 +617,30 @@
         "yt_avg_view_sec": 28,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1319,
-        "ig": 1911
+        "ig": 1912
+      },
+      "metrics_day7": {
+        "ig_views": 1912,
+        "ig_reach": 1370,
+        "ig_likes": 24,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 21456,
+        "yt_views": 1319,
+        "yt_likes": 34,
+        "yt_comments": 0,
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 65.7,
+        "yt_avg_view_sec": 28,
+        "yt_subs_gained": 0
+      },
+      "views_day7": {
+        "yt": 1319,
+        "ig": 1912
       }
     },
     "20261124-050419-en-why-100-bills-outnumber-1-bi": {
@@ -634,13 +654,13 @@
       "duration": 30.7,
       "published_at": "2026-11-24T16:15+05:30",
       "metrics": {
-        "ig_views": 2247,
+        "ig_views": 2248,
         "ig_reach": 1394,
         "ig_likes": 14,
         "ig_comments": 0,
         "ig_shares": 1,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 20367,
+        "ig_avg_watch_ms": 20354,
         "yt_views": 1660,
         "yt_likes": 33,
         "yt_comments": 0,
@@ -649,10 +669,10 @@
         "yt_avg_view_sec": 27,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1660,
-        "ig": 2247
+        "ig": 2248
       }
     },
     "20261124-223947-en-the-italian-bank-that-takes": {
@@ -677,11 +697,11 @@
         "yt_likes": 36,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 64.4,
+        "yt_avg_view_pct": 64.3,
         "yt_avg_view_sec": 21,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1185,
         "ig": 538
@@ -713,7 +733,7 @@
         "yt_avg_view_sec": 19,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 203,
         "ig": 1514
@@ -745,7 +765,7 @@
         "yt_avg_view_sec": 17,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 68,
         "ig": 1422
@@ -773,11 +793,11 @@
         "yt_likes": 18,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 72.1,
+        "yt_avg_view_pct": 72.3,
         "yt_avg_view_sec": 27,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1188,
         "ig": 174
@@ -795,7 +815,7 @@
       "published_at": "2026-11-25T18:27+05:30",
       "metrics": {
         "ig_views": 1355,
-        "ig_reach": 1136,
+        "ig_reach": 1138,
         "ig_likes": 16,
         "ig_comments": 0,
         "ig_shares": 1,
@@ -809,7 +829,7 @@
         "yt_avg_view_sec": 35,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 34,
         "ig": 1355
@@ -837,11 +857,11 @@
         "yt_likes": 43,
         "yt_comments": 1,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 69.0,
+        "yt_avg_view_pct": 69,
         "yt_avg_view_sec": 40,
         "yt_subs_gained": 2
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1345,
         "ig": 1433
@@ -873,7 +893,7 @@
         "yt_avg_view_sec": 27,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 111,
         "ig": 126
@@ -905,7 +925,7 @@
         "yt_avg_view_sec": 34,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 50,
         "ig": 137
@@ -937,7 +957,7 @@
         "yt_avg_view_sec": 29,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1319,
         "ig": 1488
@@ -954,13 +974,13 @@
       "duration": 42.72,
       "published_at": "2026-11-26T03:07+05:30",
       "metrics": {
-        "ig_views": 1846,
+        "ig_views": 1847,
         "ig_reach": 1264,
         "ig_likes": 14,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 24105,
+        "ig_avg_watch_ms": 24087,
         "yt_views": 1018,
         "yt_likes": 49,
         "yt_comments": 0,
@@ -969,10 +989,10 @@
         "yt_avg_view_sec": 30,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1018,
-        "ig": 1846
+        "ig": 1847
       }
     },
     "20261126-023244-en-victor-lustig-s-money-printi": {
@@ -1001,7 +1021,7 @@
         "yt_avg_view_sec": 38,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1461,
         "ig": 1471
@@ -1029,11 +1049,11 @@
         "yt_likes": 45,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 74.5,
+        "yt_avg_view_pct": 74.0,
         "yt_avg_view_sec": 42,
-        "yt_subs_gained": 1
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1189,
         "ig": 193
@@ -1050,13 +1070,13 @@
       "duration": 51.76,
       "published_at": "2026-11-26T05:59+05:30",
       "metrics": {
-        "ig_views": 1434,
-        "ig_reach": 1161,
+        "ig_views": 1435,
+        "ig_reach": 1162,
         "ig_likes": 28,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 27246,
+        "ig_avg_watch_ms": 27223,
         "yt_views": 1211,
         "yt_likes": 34,
         "yt_comments": 0,
@@ -1065,10 +1085,10 @@
         "yt_avg_view_sec": 32,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1211,
-        "ig": 1434
+        "ig": 1435
       }
     },
     "20261126-052654-en-the-end-of-the-us-penny": {
@@ -1082,25 +1102,25 @@
       "duration": 50.59,
       "published_at": "2026-11-26T07:28+05:30",
       "metrics": {
-        "ig_views": 163,
-        "ig_reach": 125,
+        "ig_views": 166,
+        "ig_reach": 127,
         "ig_likes": 1,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 19920,
-        "yt_views": 1285,
+        "ig_avg_watch_ms": 20011,
+        "yt_views": 1286,
         "yt_likes": 40,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 61.2,
+        "yt_avg_view_pct": 61.3,
         "yt_avg_view_sec": 31,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1285,
-        "ig": 163
+        "yt": 1286,
+        "ig": 166
       }
     },
     "20261126-065137-en-why-gas-prices-end-in-nine-t": {
@@ -1125,11 +1145,11 @@
         "yt_likes": 43,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 63.6,
+        "yt_avg_view_pct": 63.7,
         "yt_avg_view_sec": 41,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1180,
         "ig": 1778
@@ -1154,7 +1174,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 14340
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 393
       }
@@ -1177,17 +1197,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 25131,
-        "yt_views": 1177,
+        "yt_views": 1182,
         "yt_likes": 36,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 95.3,
+        "yt_avg_view_pct": 95.4,
         "yt_avg_view_sec": 56,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1177,
+        "yt": 1182,
         "ig": 1320
       }
     },
@@ -1209,17 +1229,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 31387,
-        "yt_views": 1134,
+        "yt_views": 1131,
         "yt_likes": 38,
         "yt_comments": 2,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 72.6,
+        "yt_avg_view_pct": 72.5,
         "yt_avg_view_sec": 40,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1134,
+        "yt": 1131,
         "ig": 1683
       }
     },
@@ -1242,7 +1262,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 18736
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 349
       }
@@ -1258,17 +1278,17 @@
       "duration": 55.69,
       "published_at": "2026-11-26T19:54+05:30",
       "metrics": {
-        "ig_views": 1541,
-        "ig_reach": 1119,
+        "ig_views": 1542,
+        "ig_reach": 1121,
         "ig_likes": 18,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 29037
+        "ig_avg_watch_ms": 29012
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1541
+        "ig": 1542
       }
     },
     "20261126-173933-en-yap-rai-stones-and-money-as": {
@@ -1290,7 +1310,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 24670
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1638
       }
@@ -1306,17 +1326,17 @@
       "duration": 64.14,
       "published_at": "2026-11-26T22:15+05:30",
       "metrics": {
-        "ig_views": 15,
-        "ig_reach": 9,
+        "ig_views": 19,
+        "ig_reach": 10,
         "ig_likes": 1,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 13101
+        "ig_avg_watch_ms": 13232
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 15
+        "ig": 19
       }
     },
     "20261126-214248-en-the-cash-register-was-built": {
@@ -1330,17 +1350,17 @@
       "duration": 55.63,
       "published_at": "2026-11-26T23:29+05:30",
       "metrics": {
-        "ig_views": 431,
-        "ig_reach": 386,
+        "ig_views": 432,
+        "ig_reach": 387,
         "ig_likes": 8,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 16650
+        "ig_avg_watch_ms": 16609
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 431
+        "ig": 432
       }
     },
     "20261126-224737-en-the-town-that-taxed-its-own": {
@@ -1361,17 +1381,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 25523,
-        "yt_views": 1274,
+        "yt_views": 1273,
         "yt_likes": 30,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 63.7,
-        "yt_avg_view_sec": 42,
+        "yt_avg_view_pct": 63.4,
+        "yt_avg_view_sec": 41,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1274,
+        "yt": 1273,
         "ig": 842
       }
     },
@@ -1394,7 +1414,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 19428
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1367
       }
@@ -1410,25 +1430,25 @@
       "duration": 62.87,
       "published_at": "2026-11-27T03:01+05:30",
       "metrics": {
-        "ig_views": 1325,
-        "ig_reach": 1131,
+        "ig_views": 1326,
+        "ig_reach": 1133,
         "ig_likes": 21,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 28057,
-        "yt_views": 1143,
+        "ig_avg_watch_ms": 28033,
+        "yt_views": 1144,
         "yt_likes": 22,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 71.9,
+        "yt_avg_view_pct": 72.0,
         "yt_avg_view_sec": 45,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1143,
-        "ig": 1325
+        "yt": 1144,
+        "ig": 1326
       }
     },
     "20261127-023327-en-the-cake-mix-egg-legend": {
@@ -1453,11 +1473,11 @@
         "yt_likes": 34,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 50.5,
+        "yt_avg_view_pct": 50.6,
         "yt_avg_view_sec": 31,
         "yt_subs_gained": 6
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1324,
         "ig": 1368
@@ -1489,7 +1509,7 @@
         "yt_avg_view_sec": 47,
         "yt_subs_gained": 4
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1113,
         "ig": 1234
@@ -1521,7 +1541,7 @@
         "yt_avg_view_sec": 47,
         "yt_subs_gained": 4
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1113,
         "ig": 1270
@@ -1545,17 +1565,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 18885,
-        "yt_views": 1013,
+        "yt_views": 1015,
         "yt_likes": 24,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 67.1,
+        "yt_avg_view_pct": 67.2,
         "yt_avg_view_sec": 39,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1013,
+        "yt": 1015,
         "ig": 154
       }
     },
@@ -1581,11 +1601,11 @@
         "yt_likes": 37,
         "yt_comments": 1,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 76.4,
+        "yt_avg_view_pct": 76.6,
         "yt_avg_view_sec": 46,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1108,
         "ig": 1365
@@ -1603,7 +1623,7 @@
       "published_at": "2026-11-27T09:38+05:30",
       "metrics": {
         "ig_views": 362,
-        "ig_reach": 337,
+        "ig_reach": 338,
         "ig_likes": 2,
         "ig_comments": 0,
         "ig_shares": 0,
@@ -1613,11 +1633,11 @@
         "yt_likes": 0,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 13.3,
+        "yt_avg_view_pct": 13.1,
         "yt_avg_view_sec": 9,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 93,
         "ig": 362
@@ -1634,25 +1654,25 @@
       "duration": 56.85,
       "published_at": "2026-11-27T10:48+05:30",
       "metrics": {
-        "ig_views": 1276,
-        "ig_reach": 1095,
+        "ig_views": 1277,
+        "ig_reach": 1096,
         "ig_likes": 17,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 26025,
+        "ig_avg_watch_ms": 26002,
         "yt_views": 1143,
         "yt_likes": 31,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 56.8,
+        "yt_avg_view_pct": 57.3,
         "yt_avg_view_sec": 32,
         "yt_subs_gained": 2
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1143,
-        "ig": 1276
+        "ig": 1277
       }
     },
     "20261127-104819-en-the-bank-holiday-of-1933": {
@@ -1666,25 +1686,25 @@
       "duration": 53.93,
       "published_at": "2026-11-27T12:05+05:30",
       "metrics": {
-        "ig_views": 124,
-        "ig_reach": 111,
+        "ig_views": 125,
+        "ig_reach": 112,
         "ig_likes": 0,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 11162,
+        "ig_avg_watch_ms": 11073,
         "yt_views": 174,
         "yt_likes": 4,
         "yt_comments": 1,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 51.1,
+        "yt_avg_view_pct": 51.5,
         "yt_avg_view_sec": 27,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 174,
-        "ig": 124
+        "ig": 125
       }
     },
     "20261127-125625-en-the-decoy-effect": {
@@ -1698,25 +1718,25 @@
       "duration": 59.96,
       "published_at": "2026-11-27T14:41+05:30",
       "metrics": {
-        "ig_views": 1439,
-        "ig_reach": 1271,
+        "ig_views": 1440,
+        "ig_reach": 1273,
         "ig_likes": 15,
         "ig_comments": 0,
         "ig_shares": 1,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 24473,
+        "ig_avg_watch_ms": 24457,
         "yt_views": 1191,
         "yt_likes": 34,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 56.3,
+        "yt_avg_view_pct": 56.6,
         "yt_avg_view_sec": 33,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1191,
-        "ig": 1439
+        "ig": 1440
       }
     },
     "20261127-144522-en-cyber-monday": {
@@ -1730,17 +1750,17 @@
       "duration": 50.57,
       "published_at": "2026-11-27T16:06+05:30",
       "metrics": {
-        "ig_views": 132,
-        "ig_reach": 119,
+        "ig_views": 133,
+        "ig_reach": 120,
         "ig_likes": 2,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 9797
+        "ig_avg_watch_ms": 9724
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 132
+        "ig": 133
       }
     },
     "20261127-163036-en-roman-salary-myth": {
@@ -1762,7 +1782,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 15967
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 297
       }
@@ -1784,9 +1804,9 @@
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 13666
+        "ig_avg_watch_ms": 13668
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 262
       }
@@ -1810,7 +1830,7 @@
         "ig_saves": 1,
         "ig_avg_watch_ms": 28537
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1459
       }
@@ -1834,7 +1854,7 @@
         "ig_saves": 2,
         "ig_avg_watch_ms": 23028
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1236
       }
@@ -1850,17 +1870,17 @@
       "duration": 56.57,
       "published_at": "2026-11-27T22:46+05:30",
       "metrics": {
-        "ig_views": 1183,
-        "ig_reach": 1041,
+        "ig_views": 1185,
+        "ig_reach": 1043,
         "ig_likes": 33,
         "ig_comments": 0,
         "ig_shares": 3,
         "ig_saves": 2,
-        "ig_avg_watch_ms": 35119
+        "ig_avg_watch_ms": 35062
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1183
+        "ig": 1185
       }
     },
     "20261127-224655-en-the-1992-bankers-trust-compu": {
@@ -1882,7 +1902,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 14220
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1174
       }
@@ -1905,7 +1925,7 @@
         "ig_shares": 0,
         "ig_saves": 3,
         "ig_avg_watch_ms": 27208,
-        "yt_views": 1147,
+        "yt_views": 1154,
         "yt_likes": 45,
         "yt_comments": 0,
         "yt_privacy": "public",
@@ -1913,9 +1933,9 @@
         "yt_avg_view_sec": 31,
         "yt_subs_gained": 2
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1147,
+        "yt": 1154,
         "ig": 1366
       }
     },
@@ -1937,17 +1957,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 17872,
-        "yt_views": 912,
+        "yt_views": 924,
         "yt_likes": 39,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 72.7,
-        "yt_avg_view_sec": 36,
+        "yt_avg_view_pct": 68.3,
+        "yt_avg_view_sec": 34,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 912,
+        "yt": 924,
         "ig": 1212
       }
     },
@@ -1969,17 +1989,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 27607,
-        "yt_views": 1216,
+        "yt_views": 1221,
         "yt_likes": 54,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 78.7,
+        "yt_avg_view_pct": 78.5,
         "yt_avg_view_sec": 44,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1216,
+        "yt": 1221,
         "ig": 1259
       }
     },
@@ -2005,11 +2025,11 @@
         "yt_likes": 28,
         "yt_comments": 1,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 46.9,
+        "yt_avg_view_pct": 47.0,
         "yt_avg_view_sec": 23,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1067,
         "ig": 1158
@@ -2026,17 +2046,17 @@
       "duration": 42.98,
       "published_at": "2026-11-28T06:46+05:30",
       "metrics": {
-        "ig_views": 1336,
-        "ig_reach": 1079,
+        "ig_views": 1337,
+        "ig_reach": 1080,
         "ig_likes": 10,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 17614
+        "ig_avg_watch_ms": 17598
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1336
+        "ig": 1337
       }
     },
     "20261128-065034-en-the-500-toy-that-isn-t-real": {
@@ -2057,17 +2077,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 19124,
-        "yt_views": 1124,
+        "yt_views": 1127,
         "yt_likes": 44,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 58.0,
+        "yt_avg_view_pct": 57.6,
         "yt_avg_view_sec": 25,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1124,
+        "yt": 1127,
         "ig": 1381
       }
     },
@@ -2093,11 +2113,11 @@
         "yt_likes": 32,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 78.2,
+        "yt_avg_view_pct": 77.5,
         "yt_avg_view_sec": 47,
         "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "yt": 1127,
         "ig": 1382
@@ -2121,17 +2141,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 23902,
-        "yt_views": 171,
+        "yt_views": 180,
         "yt_likes": 1,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 32.1,
-        "yt_avg_view_sec": 17,
+        "yt_avg_view_pct": 37.4,
+        "yt_avg_view_sec": 20,
         "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 171,
+        "yt": 180,
         "ig": 571
       }
     },
@@ -2153,17 +2173,17 @@
         "ig_shares": 0,
         "ig_saves": 2,
         "ig_avg_watch_ms": 19220,
-        "yt_views": 917,
+        "yt_views": 923,
         "yt_likes": 25,
         "yt_comments": 0,
         "yt_privacy": "public",
-        "yt_avg_view_pct": 54.9,
-        "yt_avg_view_sec": 26,
-        "yt_subs_gained": 0
+        "yt_avg_view_pct": 67.9,
+        "yt_avg_view_sec": 32,
+        "yt_subs_gained": 1
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 917,
+        "yt": 923,
         "ig": 1176
       }
     },
@@ -2185,14 +2205,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 16144,
-        "yt_views": 259,
-        "yt_likes": 9,
+        "yt_views": 287,
+        "yt_likes": 10,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 47.2,
+        "yt_avg_view_sec": 22,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 259,
+        "yt": 287,
         "ig": 1314
       }
     },
@@ -2214,14 +2237,17 @@
         "ig_shares": 0,
         "ig_saves": 1,
         "ig_avg_watch_ms": 24173,
-        "yt_views": 971,
-        "yt_likes": 35,
+        "yt_views": 1089,
+        "yt_likes": 40,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 68.2,
+        "yt_avg_view_sec": 29,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 971,
+        "yt": 1089,
         "ig": 1401
       }
     },
@@ -2244,7 +2270,7 @@
         "ig_saves": 3,
         "ig_avg_watch_ms": 26234
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1448
       }
@@ -2268,7 +2294,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 26322
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1260
       }
@@ -2284,17 +2310,17 @@
       "duration": 57.3,
       "published_at": "2026-11-28T17:58+05:30",
       "metrics": {
-        "ig_views": 1425,
-        "ig_reach": 1249,
+        "ig_views": 1427,
+        "ig_reach": 1251,
         "ig_likes": 33,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 27128
+        "ig_avg_watch_ms": 27152
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1425
+        "ig": 1427
       }
     },
     "20261128-172443-en-the-hoover-free-flights-scan": {
@@ -2316,7 +2342,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 15080
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 151
       }
@@ -2333,14 +2359,14 @@
       "published_at": "2026-11-28T20:25+05:30",
       "metrics": {
         "ig_views": 1175,
-        "ig_reach": 1028,
+        "ig_reach": 1029,
         "ig_likes": 23,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
         "ig_avg_watch_ms": 24967
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1175
       }
@@ -2356,17 +2382,17 @@
       "duration": 35.27,
       "published_at": "2026-11-28T21:22+05:30",
       "metrics": {
-        "ig_views": 1246,
-        "ig_reach": 1008,
+        "ig_views": 1247,
+        "ig_reach": 1010,
         "ig_likes": 8,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 17658
+        "ig_avg_watch_ms": 17641
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1246
+        "ig": 1247
       }
     },
     "20261128-202725-en-grocery-store-music-trick": {
@@ -2388,7 +2414,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 17711
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1201
       }
@@ -2412,7 +2438,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 13503
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 752
       }
@@ -2436,7 +2462,7 @@
         "ig_saves": 0,
         "ig_avg_watch_ms": 23536
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
         "ig": 1322
       }
@@ -2452,17 +2478,17 @@
       "duration": 52.07,
       "published_at": "2026-11-29T01:29+05:30",
       "metrics": {
-        "ig_views": 963,
-        "ig_reach": 860,
+        "ig_views": 964,
+        "ig_reach": 861,
         "ig_likes": 6,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 22354
+        "ig_avg_watch_ms": 22329
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 963
+        "ig": 964
       }
     },
     "20261129-012937-en-the-great-tea-heist": {
@@ -2476,17 +2502,17 @@
       "duration": 49.9,
       "published_at": "2026-11-29T02:23+05:30",
       "metrics": {
-        "ig_views": 1214,
-        "ig_reach": 1054,
+        "ig_views": 1216,
+        "ig_reach": 1058,
         "ig_likes": 14,
         "ig_comments": 0,
         "ig_shares": 1,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 20403
+        "ig_avg_watch_ms": 20369
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1214
+        "ig": 1216
       }
     },
     "20261129-022457-en-the-montana-bachelor-tax": {
@@ -2500,22 +2526,25 @@
       "duration": 53.2,
       "published_at": "2026-11-29T03:20+05:30",
       "metrics": {
-        "ig_views": 1342,
+        "ig_views": 1343,
         "ig_reach": 1145,
         "ig_likes": 15,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
         "ig_avg_watch_ms": 23185,
-        "yt_views": 1399,
+        "yt_views": 1426,
         "yt_likes": 36,
         "yt_comments": 3,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 77.0,
+        "yt_avg_view_sec": 41,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1399,
-        "ig": 1342
+        "yt": 1426,
+        "ig": 1343
       }
     },
     "20261129-032247-en-the-osborne-effect": {
@@ -2529,22 +2558,25 @@
       "duration": 52.23,
       "published_at": "2026-11-29T05:16+05:30",
       "metrics": {
-        "ig_views": 1220,
-        "ig_reach": 1091,
+        "ig_views": 1222,
+        "ig_reach": 1095,
         "ig_likes": 9,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 20201,
-        "yt_views": 936,
+        "ig_avg_watch_ms": 20164,
+        "yt_views": 1015,
         "yt_likes": 32,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 44.9,
+        "yt_avg_view_sec": 23,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 936,
-        "ig": 1220
+        "yt": 1015,
+        "ig": 1222
       }
     },
     "20261129-042221-en-the-red-paperclip-trade": {
@@ -2565,14 +2597,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 25151,
-        "yt_views": 1162,
+        "yt_views": 1165,
         "yt_likes": 57,
         "yt_comments": 1,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 58.2,
+        "yt_avg_view_sec": 28,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1162,
+        "yt": 1165,
         "ig": 1328
       }
     },
@@ -2587,22 +2622,25 @@
       "duration": 49.09,
       "published_at": "2026-11-29T08:05+05:30",
       "metrics": {
-        "ig_views": 1373,
-        "ig_reach": 1180,
+        "ig_views": 1375,
+        "ig_reach": 1182,
         "ig_likes": 15,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 20036,
-        "yt_views": 1169,
+        "ig_avg_watch_ms": 20010,
+        "yt_views": 1174,
         "yt_likes": 60,
         "yt_comments": 2,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 81.5,
+        "yt_avg_view_sec": 40,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1169,
-        "ig": 1373
+        "yt": 1174,
+        "ig": 1375
       }
     },
     "20261129-064619-en-the-veblen-effect-and-luxury": {
@@ -2623,14 +2661,17 @@
         "ig_shares": 0,
         "ig_saves": 0,
         "ig_avg_watch_ms": 32326,
-        "yt_views": 924,
-        "yt_likes": 37,
+        "yt_views": 1022,
+        "yt_likes": 40,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 57.1,
+        "yt_avg_view_sec": 29,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 924,
+        "yt": 1022,
         "ig": 1335
       }
     },
@@ -2645,22 +2686,25 @@
       "duration": 46.33,
       "published_at": "2026-11-29T10:13+05:30",
       "metrics": {
-        "ig_views": 271,
-        "ig_reach": 241,
-        "ig_likes": 1,
+        "ig_views": 301,
+        "ig_reach": 270,
+        "ig_likes": 2,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 11362,
-        "yt_views": 509,
-        "yt_likes": 9,
+        "ig_avg_watch_ms": 11128,
+        "yt_views": 584,
+        "yt_likes": 12,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 39.3,
+        "yt_avg_view_sec": 18,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 509,
-        "ig": 271
+        "yt": 584,
+        "ig": 301
       }
     },
     "20261129-104337-en-the-museum-of-nothing": {
@@ -2674,17 +2718,17 @@
       "duration": 41.77,
       "published_at": "2026-11-29T11:31+05:30",
       "metrics": {
-        "ig_views": 1048,
-        "ig_reach": 896,
-        "ig_likes": 13,
+        "ig_views": 1100,
+        "ig_reach": 945,
+        "ig_likes": 14,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 14284
+        "ig_avg_watch_ms": 14137
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1048
+        "ig": 1100
       }
     },
     "20261129-113818-en-the-antwerp-diamond-heist": {
@@ -2698,22 +2742,25 @@
       "duration": 37.97,
       "published_at": "2026-11-29T12:45+05:30",
       "metrics": {
-        "ig_views": 1247,
-        "ig_reach": 1088,
+        "ig_views": 1249,
+        "ig_reach": 1090,
         "ig_likes": 9,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 12128,
-        "yt_views": 1057,
+        "ig_avg_watch_ms": 12122,
+        "yt_views": 1064,
         "yt_likes": 28,
         "yt_comments": 0,
-        "yt_privacy": "public"
+        "yt_privacy": "public",
+        "yt_avg_view_pct": 56.9,
+        "yt_avg_view_sec": 21,
+        "yt_subs_gained": 0
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1057,
-        "ig": 1247
+        "yt": 1064,
+        "ig": 1249
       }
     },
     "20261129-124849-en-the-man-who-sold-the-moon": {
@@ -2727,22 +2774,22 @@
       "duration": 53.23,
       "published_at": "2026-11-29T14:03+05:30",
       "metrics": {
-        "ig_views": 141,
-        "ig_reach": 127,
+        "ig_views": 143,
+        "ig_reach": 128,
         "ig_likes": 3,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 12868,
-        "yt_views": 980,
+        "ig_avg_watch_ms": 12690,
+        "yt_views": 988,
         "yt_likes": 12,
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 980,
-        "ig": 141
+        "yt": 988,
+        "ig": 143
       }
     },
     "20261129-142815-en-the-1970s-invisible-dog-leas": {
@@ -2756,22 +2803,22 @@
       "duration": 46.46,
       "published_at": "2026-11-29T15:00+05:30",
       "metrics": {
-        "ig_views": 1441,
-        "ig_reach": 1277,
+        "ig_views": 1443,
+        "ig_reach": 1278,
         "ig_likes": 19,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 20196,
-        "yt_views": 1077,
+        "ig_avg_watch_ms": 20184,
+        "yt_views": 1072,
         "yt_likes": 27,
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 1077,
-        "ig": 1441
+        "yt": 1072,
+        "ig": 1443
       }
     },
     "20261129-152835-en-the-pac-man-defense": {
@@ -2791,15 +2838,15 @@
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 29930,
-        "yt_views": 176,
-        "yt_likes": 2,
+        "ig_avg_watch_ms": 29906,
+        "yt_views": 353,
+        "yt_likes": 9,
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 176,
+        "yt": 353,
         "ig": 1408
       }
     },
@@ -2814,17 +2861,17 @@
       "duration": 46.97,
       "published_at": "2026-11-29T18:00+05:30",
       "metrics": {
-        "ig_views": 853,
-        "ig_reach": 757,
-        "ig_likes": 6,
+        "ig_views": 1185,
+        "ig_reach": 1033,
+        "ig_likes": 13,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 16484
+        "ig_avg_watch_ms": 17021
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 853
+        "ig": 1185
       }
     },
     "20261129-172637-en-the-clock-tax-of-1797": {
@@ -2838,17 +2885,17 @@
       "duration": 50.17,
       "published_at": "2026-11-29T19:15+05:30",
       "metrics": {
-        "ig_views": 1162,
-        "ig_reach": 957,
+        "ig_views": 1246,
+        "ig_reach": 1057,
         "ig_likes": 29,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 24526
+        "ig_avg_watch_ms": 24666
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1162
+        "ig": 1246
       }
     },
     "20261129-183605-en-the-pratfall-effect": {
@@ -2862,17 +2909,17 @@
       "duration": 62.01,
       "published_at": "2026-11-29T20:25+05:30",
       "metrics": {
-        "ig_views": 1231,
-        "ig_reach": 1058,
+        "ig_views": 1242,
+        "ig_reach": 1069,
         "ig_likes": 28,
         "ig_comments": 2,
         "ig_shares": 0,
         "ig_saves": 1,
-        "ig_avg_watch_ms": 26684
+        "ig_avg_watch_ms": 26688
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1231
+        "ig": 1242
       }
     },
     "20261129-194329-en-star-notes": {
@@ -2886,17 +2933,17 @@
       "duration": 34.79,
       "published_at": "2026-11-29T21:20+05:30",
       "metrics": {
-        "ig_views": 419,
-        "ig_reach": 348,
-        "ig_likes": 7,
+        "ig_views": 724,
+        "ig_reach": 601,
+        "ig_likes": 10,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 14663
+        "ig_avg_watch_ms": 13169
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 419
+        "ig": 724
       }
     },
     "20261129-203214-en-star-notes": {
@@ -2910,17 +2957,17 @@
       "duration": 50.26,
       "published_at": "2026-11-29T22:23+05:30",
       "metrics": {
-        "ig_views": 332,
-        "ig_reach": 278,
-        "ig_likes": 6,
+        "ig_views": 1239,
+        "ig_reach": 1068,
+        "ig_likes": 22,
         "ig_comments": 0,
-        "ig_shares": 0,
-        "ig_saves": 0,
-        "ig_avg_watch_ms": 17632
+        "ig_shares": 1,
+        "ig_saves": 4,
+        "ig_avg_watch_ms": 19980
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 332
+        "ig": 1239
       }
     },
     "20261129-212533-en-sarah-howe-and-the-ladies-de": {
@@ -2934,17 +2981,17 @@
       "duration": 53.12,
       "published_at": "2026-11-29T23:21+05:30",
       "metrics": {
-        "ig_views": 1427,
-        "ig_reach": 1218,
-        "ig_likes": 28,
+        "ig_views": 1456,
+        "ig_reach": 1246,
+        "ig_likes": 29,
         "ig_comments": 11,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 27819
+        "ig_avg_watch_ms": 27380
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1427
+        "ig": 1456
       }
     },
     "20261129-222948-en-why-banks-used-to-fake-their": {
@@ -2958,17 +3005,17 @@
       "duration": 54.55,
       "published_at": "2026-11-30T00:27+05:30",
       "metrics": {
-        "ig_views": 1243,
-        "ig_reach": 1098,
+        "ig_views": 1252,
+        "ig_reach": 1107,
         "ig_likes": 26,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 25595
+        "ig_avg_watch_ms": 25418
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1243
+        "ig": 1252
       }
     },
     "20261129-232502-en-the-man-who-sold-a-ghost-tow": {
@@ -2982,17 +3029,17 @@
       "duration": 56.52,
       "published_at": "2026-11-30T01:30+05:30",
       "metrics": {
-        "ig_views": 1285,
-        "ig_reach": 1091,
+        "ig_views": 1326,
+        "ig_reach": 1131,
         "ig_likes": 20,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 23641
+        "ig_avg_watch_ms": 23689
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1285
+        "ig": 1326
       }
     },
     "20261130-002857-en-the-match-king-s-fraud": {
@@ -3006,17 +3053,17 @@
       "duration": 57.56,
       "published_at": "2026-11-30T02:25+05:30",
       "metrics": {
-        "ig_views": 1330,
-        "ig_reach": 1162,
-        "ig_likes": 19,
+        "ig_views": 1349,
+        "ig_reach": 1182,
+        "ig_likes": 20,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 30025
+        "ig_avg_watch_ms": 29857
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "ig": 1330
+        "ig": 1349
       }
     },
     "20261130-022659-en-george-c-parker-s-brooklyn-b": {
@@ -3030,22 +3077,22 @@
       "duration": 52.12,
       "published_at": "2026-11-30T04:23+05:30",
       "metrics": {
-        "ig_views": 543,
-        "ig_reach": 123,
-        "ig_likes": 3,
+        "ig_views": 1205,
+        "ig_reach": 1034,
+        "ig_likes": 17,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 21425,
-        "yt_views": 4,
-        "yt_likes": 0,
+        "ig_avg_watch_ms": 22703,
+        "yt_views": 318,
+        "yt_likes": 8,
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 4,
-        "ig": 543
+        "yt": 318,
+        "ig": 1205
       }
     },
     "20261130-032547-en-george-c-parker-and-the-broo": {
@@ -3059,24 +3106,381 @@
       "duration": 46.47,
       "published_at": "2026-11-30T05:21+05:30",
       "metrics": {
-        "ig_views": 0,
-        "ig_reach": 0,
-        "ig_likes": 0,
+        "ig_views": 1377,
+        "ig_reach": 1165,
+        "ig_likes": 18,
+        "ig_comments": 0,
+        "ig_shares": 1,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 22287,
+        "yt_views": 318,
+        "yt_likes": 8,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 318,
+        "ig": 1377
+      }
+    },
+    "20261130-042709-en-the-18th-century-pineapple-r": {
+      "video_id": "20261130-042709-en-the-18th-century-pineapple-r",
+      "language": "en",
+      "topic": "The 18th Century Pineapple Rental Market",
+      "theme": "explainer",
+      "title": "The Fruit You Rented But Never Ate",
+      "hook_type": "paradox",
+      "hook_line": "You could rent a fruit for a party and never eat it.",
+      "duration": 51.0,
+      "published_at": "2026-11-30T06:49+05:30",
+      "metrics": {
+        "ig_views": 1229,
+        "ig_reach": 1072,
+        "ig_likes": 21,
+        "ig_comments": 2,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 19338,
+        "yt_views": 509,
+        "yt_likes": 13,
+        "yt_comments": 1,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 509,
+        "ig": 1229
+      }
+    },
+    "20261130-052633-en-the-diderot-effect": {
+      "video_id": "20261130-052633-en-the-diderot-effect",
+      "language": "en",
+      "topic": "The Diderot Effect",
+      "theme": "explainer",
+      "title": "Why One Gift Bankrupted a Genius",
+      "hook_type": "story",
+      "hook_line": "A philosopher was gifted a silk robe, and it made him go bankrupt.",
+      "duration": 54.57,
+      "published_at": "2026-11-30T08:15+05:30",
+      "metrics": {
+        "ig_views": 1155,
+        "ig_reach": 1014,
+        "ig_likes": 20,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 2,
+        "ig_avg_watch_ms": 17852,
+        "yt_views": 398,
+        "yt_likes": 11,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 398,
+        "ig": 1155
+      }
+    },
+    "20261130-065351-en-the-invention-that-banned-sl": {
+      "video_id": "20261130-065351-en-the-invention-that-banned-sl",
+      "language": "en",
+      "topic": "The Invention That Banned Sleep",
+      "theme": "story",
+      "title": "The Bed That Hated Sleep",
+      "hook_type": "strange_action",
+      "hook_line": "He built a bed that threw him onto the floor every morning.",
+      "duration": 56.47,
+      "published_at": "2026-11-30T11:22+05:30",
+      "metrics": {
+        "ig_views": 1485,
+        "ig_reach": 1269,
+        "ig_likes": 33,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 2,
+        "ig_avg_watch_ms": 25357,
+        "yt_views": 632,
+        "yt_likes": 27,
+        "yt_comments": 1,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 632,
+        "ig": 1485
+      }
+    },
+    "20261130-083943-hi-how-the-diamond-engagement-r": {
+      "video_id": "20261130-083943-hi-how-the-diamond-engagement-r",
+      "language": "hi",
+      "topic": "How the diamond engagement ring became a tradition",
+      "theme": "explainer",
+      "title": "हीरे की अंगूठी 'परंपरा' कैसे बनी?",
+      "hook_type": "paradox",
+      "hook_line": "हीरे की अंगूठी कोई पुरानी परंपरा नहीं थी, वो एक विज्ञापन था।",
+      "duration": 80.4,
+      "published_at": "2026-11-30T09:51+05:30",
+      "metrics": {
+        "ig_views": 221,
+        "ig_reach": 209,
+        "ig_likes": 1,
         "ig_comments": 0,
         "ig_shares": 0,
         "ig_saves": 0,
-        "ig_avg_watch_ms": 0,
-        "yt_views": 4,
+        "ig_avg_watch_ms": 10510,
+        "yt_views": 3,
         "yt_likes": 0,
         "yt_comments": 0,
         "yt_privacy": "public"
       },
-      "last_update": "2026-11-30T05:26+05:30",
+      "last_update": "2026-12-01T03:04+05:30",
       "views": {
-        "yt": 4,
-        "ig": 0
+        "yt": 3,
+        "ig": 221
+      }
+    },
+    "20261130-095549-en-the-town-without-time": {
+      "video_id": "20261130-095549-en-the-town-without-time",
+      "language": "en",
+      "topic": "The Town Without Time",
+      "theme": "story",
+      "title": "The Town Without Time",
+      "hook_type": "strange_action",
+      "hook_line": "A town smashed every clock so workers couldn't leave early.",
+      "duration": 59.03,
+      "published_at": "2026-11-30T13:10+05:30",
+      "metrics": {
+        "ig_views": 1361,
+        "ig_reach": 1203,
+        "ig_likes": 18,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 1,
+        "ig_avg_watch_ms": 26221,
+        "yt_views": 510,
+        "yt_likes": 24,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 510,
+        "ig": 1361
+      }
+    },
+    "20261130-115343-en-the-bank-that-paid-you-to-bo": {
+      "video_id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
+      "language": "en",
+      "topic": "The bank that paid you to borrow",
+      "theme": "story",
+      "title": "The Bank That Paid You To Borrow",
+      "hook_type": "paradox",
+      "hook_line": "A Danish bank once offered a loan that paid the borrower.",
+      "duration": 54.03,
+      "published_at": "2026-11-30T15:05+05:30",
+      "metrics": {
+        "ig_views": 1313,
+        "ig_reach": 1134,
+        "ig_likes": 14,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 23353,
+        "yt_views": 372,
+        "yt_likes": 7,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 372,
+        "ig": 1313
+      }
+    },
+    "20261130-142324-en-the-peltzman-effect": {
+      "video_id": "20261130-142324-en-the-peltzman-effect",
+      "language": "en",
+      "topic": "The Peltzman Effect",
+      "theme": "explainer",
+      "title": "Why Safety Features Might Make Us Drive Worse",
+      "hook_type": "paradox",
+      "hook_line": "One economist claimed that safer cars make drivers more dangerous.",
+      "duration": 64.13,
+      "published_at": "2026-11-30T16:23+05:30",
+      "metrics": {
+        "ig_views": 1267,
+        "ig_reach": 1127,
+        "ig_likes": 31,
+        "ig_comments": 0,
+        "ig_shares": 1,
+        "ig_saves": 1,
+        "ig_avg_watch_ms": 21967,
+        "yt_views": 883,
+        "yt_likes": 16,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 883,
+        "ig": 1267
+      }
+    },
+    "20261130-160016-en-the-monroney-sticker": {
+      "video_id": "20261130-160016-en-the-monroney-sticker",
+      "language": "en",
+      "topic": "The Monroney Sticker",
+      "theme": "explainer",
+      "title": "Why Car Prices Are Legally Just a Suggestion",
+      "hook_type": "paradox",
+      "hook_line": "The price on a new car's window is legally just a suggestion.",
+      "duration": 57.45,
+      "published_at": "2026-11-30T17:38+05:30",
+      "metrics": {
+        "ig_views": 1438,
+        "ig_reach": 1236,
+        "ig_likes": 20,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 28961,
+        "yt_views": 511,
+        "yt_likes": 15,
+        "yt_comments": 2,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 511,
+        "ig": 1438
+      }
+    },
+    "20261130-174032-en-the-dollar-auction-trap": {
+      "video_id": "20261130-174032-en-the-dollar-auction-trap",
+      "language": "en",
+      "topic": "The Dollar Auction trap",
+      "theme": "explainer",
+      "title": "Why You'd Pay $3 for a Dollar",
+      "hook_type": "paradox",
+      "hook_line": "Two people once paid three dollars to win one dollar.",
+      "duration": 59.87,
+      "published_at": "2026-11-30T18:58+05:30",
+      "metrics": {
+        "ig_views": 316,
+        "ig_reach": 272,
+        "ig_likes": 1,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 38423,
+        "yt_views": 11,
+        "yt_likes": 0,
+        "yt_comments": 0,
+        "yt_privacy": "public"
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "yt": 11,
+        "ig": 316
+      }
+    },
+    "20261130-185745-en-the-origin-of-coin-ridges": {
+      "video_id": "20261130-185745-en-the-origin-of-coin-ridges",
+      "language": "en",
+      "topic": "The origin of coin ridges",
+      "theme": "explainer",
+      "title": "The 300-Year-Old Security System in Your Pocket",
+      "hook_type": "paradox",
+      "hook_line": "You carry a security system in your pocket that is three hundred years old.",
+      "duration": 56.55,
+      "published_at": "2026-11-30T20:21+05:30",
+      "metrics": {
+        "ig_views": 1320,
+        "ig_reach": 1098,
+        "ig_likes": 35,
+        "ig_comments": 8,
+        "ig_shares": 0,
+        "ig_saves": 4,
+        "ig_avg_watch_ms": 23776
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "ig": 1320
+      }
+    },
+    "20261130-204504-en-black-friday-s-real-origin": {
+      "video_id": "20261130-204504-en-black-friday-s-real-origin",
+      "language": "en",
+      "topic": "Black Friday's real origin",
+      "theme": "explainer",
+      "title": "Black Friday Was Never About Profit",
+      "hook_type": "myth_busting",
+      "hook_line": "Black Friday has nothing to do with stores finally making a profit.",
+      "duration": 63.65,
+      "published_at": "2026-11-30T21:41+05:30",
+      "metrics": {
+        "ig_views": 186,
+        "ig_reach": 154,
+        "ig_likes": 0,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 20088
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "ig": 186
+      }
+    },
+    "20261130-214930-en-canada-s-penny": {
+      "video_id": "20261130-214930-en-canada-s-penny",
+      "language": "en",
+      "topic": "Canada's penny",
+      "theme": "explainer",
+      "title": "The Country That Killed Its Penny",
+      "hook_type": "paradox",
+      "hook_line": "Canada's one-cent coin cost more than one cent to make.",
+      "duration": 54.39,
+      "published_at": "2026-11-30T23:08+05:30",
+      "metrics": {
+        "ig_views": 178,
+        "ig_reach": 153,
+        "ig_likes": 1,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 0,
+        "ig_avg_watch_ms": 17333
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "ig": 178
+      }
+    },
+    "20261130-234231-en-sylvan-goldman-and-the-shopp": {
+      "video_id": "20261130-234231-en-sylvan-goldman-and-the-shopp",
+      "language": "en",
+      "topic": "Sylvan Goldman and the shopping cart",
+      "theme": "explainer",
+      "title": "The Man Who Paid People to Push Carts",
+      "hook_type": "story",
+      "hook_line": "He paid strangers to push empty carts around his store.",
+      "duration": 54.52,
+      "published_at": "2026-12-01T01:39+05:30",
+      "metrics": {
+        "ig_views": 396,
+        "ig_reach": 195,
+        "ig_likes": 5,
+        "ig_comments": 0,
+        "ig_shares": 0,
+        "ig_saves": 1,
+        "ig_avg_watch_ms": 20760
+      },
+      "last_update": "2026-12-01T03:04+05:30",
+      "views": {
+        "ig": 396
       }
     }
   },
-  "updated": "2026-11-30T05:26+05:30"
+  "updated": "2026-12-01T03:04+05:30"
 }
