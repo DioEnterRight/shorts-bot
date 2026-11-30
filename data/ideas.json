@@ -1309,6 +1309,17 @@
       "video_id": "20261201-022617-en-gift-card-breakage",
       "status": "produced",
       "created": "2026-12-01T02:35+05:30"
+    },
+    {
+      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
+      "question": "Why can't you haggle in a shop anymore?",
+      "hook": "There was a time when every price was a fight.",
+      "angle": "Shows how fixed price tags, pioneered by Quaker merchants and popularized by Woolworth's, made shopping faster, and why that made stores bigger.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-031617-en-why-shops-stopped-haggling",
+      "status": "produced",
+      "created": "2026-12-01T04:41+05:30"
     }
   ],
   "backlog": [
@@ -1551,36 +1562,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
-      "title": "The Day Every Price Stopped Being Negotiable",
-      "question": "Why can't you haggle in a shop anymore?",
-      "hook": "There was a time when every price was a fight.",
-      "angle": "Shows how fixed price tags, pioneered by Quaker merchants and popularized by Woolworth's, made shopping faster, and why that made stores bigger.",
-      "why_care": "Why you accept a price tag as a fact without arguing.",
-      "payoff": "The price tag didn't make things cheaper, it just made you stop arguing.",
-      "visual_moments": [
-        "Two shoppers haggling loudly, the line behind them growing",
-        "Clerk pinning a fixed price tag to a table of goods",
-        "Crowd flooding into a bright five-and-dime"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Why Shopping Works This Way",
-      "hook_type": "paradox",
-      "research_basis": "evergreen (Woolworth 1879 'five-cent' store; fixed prices earlier by Quakers; check which is the first)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T00:33+05:30"
     }
   ]
 }

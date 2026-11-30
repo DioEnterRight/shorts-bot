@@ -2727,6 +2727,22 @@
       "tag": "vid-20261201-022617-en-gift-card-breakage",
       "status": "discarded",
       "created": "2026-12-01T02:35+05:30"
+    },
+    {
+      "id": "20261201-031617-en-why-shops-stopped-haggling",
+      "title": "The Day Every Price Stopped Being Negotiable",
+      "topic": "Why shops stopped haggling",
+      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "There was a time when every price was a fight.",
+      "duration": 53.6,
+      "storyboard": "kit",
+      "tag": "vid-20261201-031617-en-why-shops-stopped-haggling",
+      "status": "queued",
+      "created": "2026-12-01T04:41+05:30"
     }
   ],
   "version": 2,
