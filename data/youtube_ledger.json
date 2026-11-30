@@ -367,6 +367,12 @@
       "video_id": "druFdMLL8oA",
       "local_id": "20261130-095549-en-the-town-without-time",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-30T09:35:34+00:00",
+      "video_id": "PGCHY8UBjn8",
+      "local_id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -513,6 +519,10 @@
     {
       "ts": "2026-11-30T07:40:29+00:00",
       "local_id": "20261130-095549-en-the-town-without-time"
+    },
+    {
+      "ts": "2026-11-30T09:35:34+00:00",
+      "local_id": "20261130-115343-en-the-bank-that-paid-you-to-bo"
     }
   ],
   "attempts": [
@@ -694,6 +704,11 @@
     {
       "ts": "2026-11-30T07:40:29+00:00",
       "local_id": "20261130-095549-en-the-town-without-time",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-30T09:35:34+00:00",
+      "local_id": "20261130-115343-en-the-bank-that-paid-you-to-bo",
       "result": "ok"
     }
   ],
@@ -933,5 +948,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-30T07:40:29+00:00"
+  "last_reconcile": "2026-11-30T09:35:34+00:00"
 }
