@@ -1287,6 +1287,17 @@
       "video_id": "20261130-234231-en-sylvan-goldman-and-the-shopp",
       "status": "produced",
       "created": "2026-12-01T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why did people in the early 1900s happily deposit money in 'Christmas Club' accounts that paid no interest?",
+      "question": "Why did people pay a bank to hold their Christmas money and love it?",
+      "hook": "Millions joined a savings club that paid them nothing.",
+      "angle": "Christmas Club accounts (1909, Pennsylvania) sold self-control rather than interest, which is why locked savings still work.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-004703-en-christmas-club-savings-accou",
+      "status": "produced",
+      "created": "2026-12-01T01:17+05:30"
     }
   ],
   "backlog": [
@@ -1529,36 +1540,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why did people in the early 1900s happily deposit money in 'Christmas Club' accounts that paid no interest?",
-      "title": "The Bank Account You Couldn't Touch",
-      "question": "Why did people pay a bank to hold their Christmas money and love it?",
-      "hook": "Millions joined a savings club that paid them nothing.",
-      "angle": "Christmas Club accounts (1909, Pennsylvania) sold self-control rather than interest, which is why locked savings still work.",
-      "why_care": "Seasonal and relatable: why people choose rules that stop their own future spending.",
-      "payoff": "They didn't want the interest, they wanted a bank that said no for them.",
-      "visual_moments": [
-        "Man dropping a coin into a bank slot each week as a calendar flips",
-        "Shop windows tempting him, a locked bank door blocking his hand",
-        "December: a bank clerk handing over a bulging envelope"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Money Rules We Make for Ourselves",
-      "hook_type": "paradox",
-      "research_basis": "evergreen (Christmas Club, Carlisle PA, 1909; verify interest terms)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T00:33+05:30"
     },
     {
       "canonical_en": "Why is an unused gift card basically an interest-free loan to the store?",

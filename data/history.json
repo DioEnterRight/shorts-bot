@@ -2683,6 +2683,22 @@
       "tag": "vid-20261130-234231-en-sylvan-goldman-and-the-shopp",
       "status": "queued",
       "created": "2026-12-01T00:33+05:30"
+    },
+    {
+      "id": "20261201-004703-en-christmas-club-savings-accou",
+      "title": "The Bank Account You Couldn't Touch",
+      "topic": "Christmas Club savings accounts",
+      "canonical_en": "Why did people in the early 1900s happily deposit money in 'Christmas Club' accounts that paid no interest?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Millions joined a savings club that paid them nothing.",
+      "duration": 57.37,
+      "storyboard": "claude",
+      "tag": "vid-20261201-004703-en-christmas-club-savings-accou",
+      "status": "queued",
+      "created": "2026-12-01T01:17+05:30"
     }
   ],
   "version": 2,
