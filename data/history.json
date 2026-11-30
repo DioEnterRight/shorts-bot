@@ -2667,6 +2667,22 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-30T23:08+05:30"
+    },
+    {
+      "id": "20261130-234231-en-sylvan-goldman-and-the-shopp",
+      "title": "The Man Who Paid People to Push Carts",
+      "topic": "Sylvan Goldman and the shopping cart",
+      "canonical_en": "Why did the inventor of the shopping cart have to pay strangers to use it in 1937?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "He paid strangers to push empty carts around his store.",
+      "duration": 54.52,
+      "storyboard": "kit",
+      "tag": "vid-20261130-234231-en-sylvan-goldman-and-the-shopp",
+      "status": "queued",
+      "created": "2026-12-01T00:33+05:30"
     }
   ],
   "version": 2,

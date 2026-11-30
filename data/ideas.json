@@ -1276,6 +1276,17 @@
       "video_id": "20261130-214930-en-canada-s-penny",
       "status": "produced",
       "created": "2026-11-30T22:45+05:30"
+    },
+    {
+      "canonical_en": "Why did the inventor of the shopping cart have to pay strangers to use it in 1937?",
+      "question": "Why did Sylvan Goldman have to hire fake shoppers to make carts catch on?",
+      "hook": "He paid strangers to push empty carts around his store.",
+      "angle": "Focuses on the social-proof problem: shoppers thought carts were unmanly or silly until others used them, and bigger baskets meant bigger bills.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-234231-en-sylvan-goldman-and-the-shopp",
+      "status": "produced",
+      "created": "2026-12-01T00:33+05:30"
     }
   ],
   "backlog": [
@@ -1518,6 +1529,96 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why did people in the early 1900s happily deposit money in 'Christmas Club' accounts that paid no interest?",
+      "title": "The Bank Account You Couldn't Touch",
+      "question": "Why did people pay a bank to hold their Christmas money and love it?",
+      "hook": "Millions joined a savings club that paid them nothing.",
+      "angle": "Christmas Club accounts (1909, Pennsylvania) sold self-control rather than interest, which is why locked savings still work.",
+      "why_care": "Seasonal and relatable: why people choose rules that stop their own future spending.",
+      "payoff": "They didn't want the interest, they wanted a bank that said no for them.",
+      "visual_moments": [
+        "Man dropping a coin into a bank slot each week as a calendar flips",
+        "Shop windows tempting him, a locked bank door blocking his hand",
+        "December: a bank clerk handing over a bulging envelope"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Money Rules We Make for Ourselves",
+      "hook_type": "paradox",
+      "research_basis": "evergreen (Christmas Club, Carlisle PA, 1909; verify interest terms)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why is an unused gift card basically an interest-free loan to the store?",
+      "title": "The Gift Card Nobody Spends",
+      "question": "Why do stores love it when you forget your gift card in a drawer?",
+      "hook": "Stores make money from gift cards you never spend.",
+      "angle": "Explains 'breakage' as a story: you hand over cash now, the store holds it, and a slice never comes back.",
+      "why_care": "Post-Black-Friday holiday season: everyone is about to get or give one.",
+      "payoff": "A gift card is a present from you to the store, with a bow on it.",
+      "visual_moments": [
+        "Cash flowing into a store till while a card sits in a drawer",
+        "Pile of cards gathering dust in a giant jar",
+        "Store owner counting the money from cards that never came back"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Where the Store's Money Really Comes From",
+      "hook_type": "paradox",
+      "research_basis": "evergreen (breakage in retail accounting; verify one real company figure before using a number)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
+      "title": "The Day Every Price Stopped Being Negotiable",
+      "question": "Why can't you haggle in a shop anymore?",
+      "hook": "There was a time when every price was a fight.",
+      "angle": "Shows how fixed price tags, pioneered by Quaker merchants and popularized by Woolworth's, made shopping faster, and why that made stores bigger.",
+      "why_care": "Why you accept a price tag as a fact without arguing.",
+      "payoff": "The price tag didn't make things cheaper, it just made you stop arguing.",
+      "visual_moments": [
+        "Two shoppers haggling loudly, the line behind them growing",
+        "Clerk pinning a fixed price tag to a table of goods",
+        "Crowd flooding into a bright five-and-dime"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Why Shopping Works This Way",
+      "hook_type": "paradox",
+      "research_basis": "evergreen (Woolworth 1879 'five-cent' store; fixed prices earlier by Quakers; check which is the first)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T00:33+05:30"
     }
   ]
 }
