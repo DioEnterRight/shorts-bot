@@ -1177,6 +1177,17 @@
       "video_id": "20261130-065351-en-the-invention-that-banned-sl",
       "status": "produced",
       "created": "2026-11-30T07:33+05:30"
+    },
+    {
+      "canonical_en": "How a 1947 ad slogan made the diamond engagement ring a 'tradition' (De Beers, 'A Diamond Is Forever')",
+      "question": "शादी की अंगूठी में हीरा ही क्यों, यह परंपरा आई कहाँ से?",
+      "hook": "हीरे की अंगूठी कोई पुरानी परंपरा नहीं थी, वो एक विज्ञापन था।",
+      "angle": "In the Depression, diamond sales were weak. De Beers' agency N.W. Ayer ran a campaign and in 1947 wrote the line 'A diamond is forever.' The video shows how a slogan, films and a 'two months of salary' idea turned a product into a custom. The 'two months' rule is a marketing idea with no hard rule behind it, and the video says so.",
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261130-083943-hi-how-the-diamond-engagement-r",
+      "status": "produced",
+      "created": "2026-11-30T09:27+05:30"
     }
   ],
   "backlog": [
@@ -1209,36 +1220,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-26T03:25+05:30"
-    },
-    {
-      "canonical_en": "How a 1947 ad slogan made the diamond engagement ring a 'tradition' (De Beers, 'A Diamond Is Forever')",
-      "title": "हीरे की अंगूठी 'परंपरा' कैसे बनी?",
-      "question": "शादी की अंगूठी में हीरा ही क्यों, यह परंपरा आई कहाँ से?",
-      "hook": "हीरे की अंगूठी कोई पुरानी परंपरा नहीं थी, वो एक विज्ञापन था।",
-      "angle": "In the Depression, diamond sales were weak. De Beers' agency N.W. Ayer ran a campaign and in 1947 wrote the line 'A diamond is forever.' The video shows how a slogan, films and a 'two months of salary' idea turned a product into a custom. The 'two months' rule is a marketing idea with no hard rule behind it, and the video says so.",
-      "why_care": "It is relevant to Indian wedding season and everyone feels the pressure of the ring.",
-      "payoff": "हीरा हमेशा रहता है, ये सच है। ये बात भी कि उसे हमेशा के लिए बेचा गया था।",
-      "visual_moments": [
-        "a jeweler's empty shop window in 1930s downtown, then a huge billboard with the slogan",
-        "a movie screen where every actress wears a diamond ring and the audience gasps",
-        "a man at the counter counting two months of salary into a tiny ring box"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Hidden Origins",
-      "hook_type": "myth_busting",
-      "research_basis": "evergreen (De Beers and N.W. Ayer campaign, 1947 slogan, widely documented)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-11-26T09:39+05:30"
     },
     {
       "canonical_en": "Why does a '0 rupee' offer beat a 1 rupee offer by far? (Amazon's free shipping in France, the zero-price effect)",
