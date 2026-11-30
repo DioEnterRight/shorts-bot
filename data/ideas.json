@@ -1243,6 +1243,17 @@
       "video_id": "20261130-174032-en-the-dollar-auction-trap",
       "status": "produced",
       "created": "2026-11-30T17:54+05:30"
+    },
+    {
+      "canonical_en": "Why do coins have ridged edges? (Isaac Newton at the Royal Mint and coin clipping)",
+      "question": "Why do some coins have those little grooves around the edge?",
+      "hook": "Those grooves on a coin's edge were built to catch thieves.",
+      "angle": "Shaves of silver from smooth-edged coins made clippers rich, and Newton, as Warden of the Mint, fought it with milled edges and hard prosecution.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-185745-en-the-origin-of-coin-ridges",
+      "status": "produced",
+      "created": "2026-11-30T19:44+05:30"
     }
   ],
   "backlog": [
@@ -1485,36 +1496,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why do coins have ridged edges? (Isaac Newton at the Royal Mint and coin clipping)",
-      "title": "The Reason Coins Have Tiny Ridges",
-      "question": "Why do some coins have those little grooves around the edge?",
-      "hook": "Those grooves on a coin's edge were built to catch thieves.",
-      "angle": "Shaves of silver from smooth-edged coins made clippers rich, and Newton, as Warden of the Mint, fought it with milled edges and hard prosecution.",
-      "why_care": "You hold the answer in your pocket right now.",
-      "payoff": "The grooves stayed on your coins long after the silver was gone from them.",
-      "visual_moments": [
-        "A man shaving a coin edge with shears into a growing pile",
-        "A smooth coin vs. a ridged coin in a comparison split",
-        "A tiny coin pile melted into a fat bar"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Why Money Looks Like That",
-      "hook_type": "paradox",
-      "research_basis": "evergreen; Royal Mint and Newton's Great Recoinage of 1696 are well documented",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-11-30T17:54+05:30"
     },
     {
       "canonical_en": "Did Black Friday get its name from retailers going from red ink to black ink, or from police in Philadelphia?",
