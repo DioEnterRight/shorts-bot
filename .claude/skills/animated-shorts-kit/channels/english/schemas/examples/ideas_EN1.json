@@ -1,0 +1,74 @@
+{
+ "pitches": [
+  {
+   "reference": "EN1",
+   "title_line": "Why Bank Vaults Lock Out Their Own Bankers",
+   "hook": "He sold banks a lock that even the bank's owner couldn't open.",
+   "escalation": "bankers laugh; gangs kidnap cashiers at midnight",
+   "reveal": "You see, clockwork freezes the bolt until morning",
+   "callback": "a lock its own banker couldn't open, that was the point",
+   "canonical_en": "why banks bought time locks",
+   "sources": [
+    "https://www.inventionandtech.com/node/86621",
+    "https://museumcollection.hagley.org/objects/46653"
+   ],
+   "score": 8.5
+  },
+  {
+   "reference": "EN3",
+   "title_line": "Why Casinos Have No Clocks",
+   "hook": "Casinos spend millions on lights, yet you'll never find a clock on the wall.",
+   "escalation": "you lose track of the hour, the exits curve, the carpet is loud",
+   "reveal": "You see, time cues make you leave",
+   "callback": "the only clock is your wallet",
+   "canonical_en": "why casinos hide clocks",
+   "sources": [],
+   "score": 6.5
+  },
+  {
+   "reference": "EN4",
+   "title_line": "Why Old Banks Had Revolving Doors",
+   "hook": "He built a door that spins, and robbers hated it.",
+   "escalation": "robbers run out, the door slows them",
+   "reveal": "You see, a revolving door can be locked mid-turn",
+   "callback": "the door that never closes caught them",
+   "canonical_en": "revolving doors and bank security",
+   "sources": [],
+   "score": 5.0
+  },
+  {
+   "reference": "EN5",
+   "title_line": "The Coin You Can't Spend in a Shop",
+   "hook": "It's real money, legal tender, and almost no shop will take it.",
+   "escalation": "you try the bakery, the bus, the bank",
+   "reveal": "You see, legal tender only matters for paying debts in court",
+   "callback": "money that works only when you owe",
+   "canonical_en": "what legal tender really means",
+   "sources": [],
+   "score": 7.0
+  },
+  {
+   "reference": "EN2",
+   "title_line": "What the Dye Pack Really Does",
+   "hook": "The robber made it three blocks before his money exploded.",
+   "escalation": "teller hands over the stack smiling",
+   "reveal": "You see, a radio beacon at the door arms the pack",
+   "callback": "the teller smiled because she knew",
+   "canonical_en": "how bank dye packs work",
+   "sources": [],
+   "score": 7.8
+  },
+  {
+   "reference": "EN4",
+   "title_line": "Why Ships Carried Cats",
+   "hook": "The most important crew member never touched a rope.",
+   "escalation": "rats eat the grain, chew the ropes",
+   "reveal": "You see, cats were paid in rats",
+   "callback": "the captain saluted the cat",
+   "canonical_en": "ship's cats",
+   "sources": [],
+   "score": 6.0
+  }
+ ],
+ "pick": 0
+}

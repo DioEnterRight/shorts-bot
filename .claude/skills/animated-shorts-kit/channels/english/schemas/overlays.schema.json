@@ -1,0 +1,40 @@
+{
+ "$id": "cons-coins-english/overlays.schema.json",
+ "version": "2.0.0",
+ "type": "object",
+ "required": [
+  "kind",
+  "at"
+ ],
+ "properties": {
+  "kind": {
+   "type": "string",
+   "enum": [
+    "label",
+    "sticker",
+    "bubble"
+   ]
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^(start|word:.+)$"
+  },
+  "text": {
+   "type": "string"
+  },
+  "arrow": {
+   "type": "string",
+   "enum": [
+    "red",
+    "green",
+    "none"
+   ]
+  },
+  "target": {
+   "type": "string"
+  },
+  "speaker": {
+   "type": "string"
+  }
+ }
+}

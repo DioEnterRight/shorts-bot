@@ -1,0 +1,147 @@
+{
+"median_diff": 7.05,
+"threshold": 20.0,
+"transitions": [
+{
+"t": 0.467,
+"frames": 3,
+"kind": "whip/fast"
+},
+{
+"t": 2.3,
+"frames": 17,
+"kind": "dissolve/long"
+},
+{
+"t": 4.167,
+"frames": 9,
+"kind": "dissolve/long"
+},
+{
+"t": 10.467,
+"frames": 14,
+"kind": "dissolve/long"
+},
+{
+"t": 12.267,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 16.433,
+"frames": 18,
+"kind": "dissolve/long"
+},
+{
+"t": 37.433,
+"frames": 12,
+"kind": "dissolve/long"
+},
+{
+"t": 40.2,
+"frames": 29,
+"kind": "dissolve/long"
+},
+{
+"t": 41.567,
+"frames": 18,
+"kind": "dissolve/long"
+},
+{
+"t": 44.933,
+"frames": 6,
+"kind": "whip/fast"
+},
+{
+"t": 45.3,
+"frames": 8,
+"kind": "whip/fast"
+}
+],
+"shots": [
+{
+"start": 0,
+"end": 0.467,
+"dur": 0.467,
+"motion": 10.92,
+"cam": "travel"
+},
+{
+"start": 0.467,
+"end": 2.3,
+"dur": 1.833,
+"motion": 16.84,
+"cam": "travel"
+},
+{
+"start": 2.3,
+"end": 4.167,
+"dur": 1.867,
+"motion": 13.24,
+"cam": "travel"
+},
+{
+"start": 4.167,
+"end": 10.467,
+"dur": 6.3,
+"motion": 1.67,
+"cam": "drift"
+},
+{
+"start": 10.467,
+"end": 12.267,
+"dur": 1.8,
+"motion": 9.8,
+"cam": "travel"
+},
+{
+"start": 12.267,
+"end": 16.433,
+"dur": 4.166,
+"motion": 6.68,
+"cam": "travel"
+},
+{
+"start": 16.433,
+"end": 37.433,
+"dur": 21.0,
+"motion": 6.51,
+"cam": "travel"
+},
+{
+"start": 37.433,
+"end": 40.2,
+"dur": 2.767,
+"motion": 21.14,
+"cam": "travel"
+},
+{
+"start": 40.2,
+"end": 41.567,
+"dur": 1.367,
+"motion": 27.8,
+"cam": "travel"
+},
+{
+"start": 41.567,
+"end": 44.933,
+"dur": 3.366,
+"motion": 8.22,
+"cam": "travel"
+},
+{
+"start": 44.933,
+"end": 45.3,
+"dur": 0.367,
+"motion": 19.55,
+"cam": "travel"
+},
+{
+"start": 45.3,
+"end": 59.5,
+"dur": 14.2,
+"motion": 5.16,
+"cam": "travel"
+}
+]
+}

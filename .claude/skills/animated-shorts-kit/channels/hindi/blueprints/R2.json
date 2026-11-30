@@ -1,0 +1,331 @@
+{
+ "reference": "R2",
+ "source": "R2_rakh.md",
+ "_note": "times in seconds of the reference video; shots are measured hard cuts; camera = frame-difference class",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 6.5,
+   "slot": "hook",
+   "purpose": "HOOK (odd action)",
+   "overlays": [
+    "phone"
+   ]
+  },
+  {
+   "t0": 6.5,
+   "t1": 9.5,
+   "slot": "hook",
+   "purpose": "HOOK result",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 9.5,
+   "t1": 16.9,
+   "slot": "context",
+   "purpose": "CONTEXT",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 16.9,
+   "t1": 21.5,
+   "slot": "offer",
+   "purpose": "strange OFFER",
+   "overlays": [
+    "card",
+    "bubble"
+   ]
+  },
+  {
+   "t0": 21.5,
+   "t1": 24.0,
+   "slot": "offer",
+   "purpose": "offer sweetener",
+   "overlays": []
+  },
+  {
+   "t0": 24.0,
+   "t1": 31.3,
+   "slot": "taunt",
+   "purpose": "MOCKERY (idiom)",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 31.3,
+   "t1": 35.9,
+   "slot": "silence",
+   "purpose": "SILENCE + humiliation",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 35.9,
+   "t1": 40.9,
+   "slot": "turn",
+   "purpose": "TURN (reframe)",
+   "overlays": [
+    "disclaimer"
+   ]
+  },
+  {
+   "t0": 40.9,
+   "t1": 44.9,
+   "slot": "scale",
+   "purpose": "SCALE",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 44.9,
+   "t1": 46.8,
+   "slot": "process",
+   "purpose": "PROCESS 1",
+   "overlays": [
+    "label"
+   ]
+  },
+  {
+   "t0": 46.8,
+   "t1": 50.5,
+   "slot": "process",
+   "purpose": "PROCESS 2–3",
+   "overlays": [
+    "label"
+   ]
+  },
+  {
+   "t0": 50.5,
+   "t1": 56.3,
+   "slot": "market",
+   "purpose": "MARKET pain",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 56.3,
+   "t1": 61.9,
+   "slot": "price",
+   "purpose": "PRODUCT + PRICE",
+   "overlays": [
+    "card",
+    "pill"
+   ]
+  },
+  {
+   "t0": 61.9,
+   "t1": 66.9,
+   "slot": "market",
+   "purpose": "WHY it works (claim flagged)",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 66.9,
+   "t1": 70.9,
+   "slot": "scale",
+   "purpose": "QUANTITY",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 70.9,
+   "t1": 74.2,
+   "slot": "revenue",
+   "purpose": "REVENUE",
+   "overlays": [
+    "card",
+    "calendar",
+    "ledger"
+   ]
+  },
+  {
+   "t0": 74.2,
+   "t1": 77.3,
+   "slot": "cost",
+   "purpose": "COST",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 77.3,
+   "t1": 80.1,
+   "slot": "net",
+   "purpose": "PAYOFF = hook",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 80.1,
+   "t1": 84.2,
+   "slot": "callback",
+   "purpose": "CALLBACK to taunt",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 84.2,
+   "t1": 89.3,
+   "slot": "callback",
+   "purpose": "PUNCHLINE + cartoon magic",
+   "overlays": [
+    "banner"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 3.433,
+   "camera": "travel"
+  },
+  {
+   "t0": 3.433,
+   "t1": 6.5,
+   "camera": "drift"
+  },
+  {
+   "t0": 6.5,
+   "t1": 9.533,
+   "camera": "drift"
+  },
+  {
+   "t0": 9.533,
+   "t1": 12.5,
+   "camera": "drift"
+  },
+  {
+   "t0": 12.5,
+   "t1": 16.867,
+   "camera": "drift"
+  },
+  {
+   "t0": 16.867,
+   "t1": 19.667,
+   "camera": "static"
+  },
+  {
+   "t0": 19.667,
+   "t1": 21.5,
+   "camera": "static"
+  },
+  {
+   "t0": 21.5,
+   "t1": 23.967,
+   "camera": "drift"
+  },
+  {
+   "t0": 23.967,
+   "t1": 26.533,
+   "camera": "drift"
+  },
+  {
+   "t0": 26.533,
+   "t1": 31.333,
+   "camera": "static"
+  },
+  {
+   "t0": 31.333,
+   "t1": 35.933,
+   "camera": "static"
+  },
+  {
+   "t0": 35.933,
+   "t1": 40.867,
+   "camera": "static"
+  },
+  {
+   "t0": 40.867,
+   "t1": 44.933,
+   "camera": "drift"
+  },
+  {
+   "t0": 44.933,
+   "t1": 46.833,
+   "camera": "drift"
+  },
+  {
+   "t0": 46.833,
+   "t1": 50.467,
+   "camera": "static"
+  },
+  {
+   "t0": 50.467,
+   "t1": 52.9,
+   "camera": "drift"
+  },
+  {
+   "t0": 52.9,
+   "t1": 56.267,
+   "camera": "static"
+  },
+  {
+   "t0": 56.267,
+   "t1": 58.933,
+   "camera": "drift"
+  },
+  {
+   "t0": 58.933,
+   "t1": 61.867,
+   "camera": "static"
+  },
+  {
+   "t0": 61.867,
+   "t1": 66.867,
+   "camera": "static"
+  },
+  {
+   "t0": 66.867,
+   "t1": 70.867,
+   "camera": "drift"
+  },
+  {
+   "t0": 70.867,
+   "t1": 74.2,
+   "camera": "static"
+  },
+  {
+   "t0": 74.2,
+   "t1": 77.267,
+   "camera": "drift"
+  },
+  {
+   "t0": 77.267,
+   "t1": 80.133,
+   "camera": "drift"
+  },
+  {
+   "t0": 80.133,
+   "t1": 82.4,
+   "camera": "static"
+  },
+  {
+   "t0": 82.4,
+   "t1": 84.2,
+   "camera": "static"
+  },
+  {
+   "t0": 84.2,
+   "t1": 87.133,
+   "camera": "static"
+  },
+  {
+   "t0": 87.133,
+   "t1": 89.167,
+   "camera": "static"
+  }
+ ]
+}

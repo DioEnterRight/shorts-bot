@@ -1,0 +1,609 @@
+{
+  "$id": "cons-coins-hindi/script.schema.json",
+  "version": "2.0.0",
+  "title": "Hindi script: beats + Roman captions + Devanagari voice line + ledger + overlays. Compatible superset of shorts-bot prompts/script.md (title, description, hashtags, mood, scenes[].line/visual/emphasis/caption).",
+  "type": "object",
+  "required": [
+    "reference",
+    "family",
+    "lang",
+    "topic",
+    "canonical_en",
+    "title",
+    "description",
+    "hashtags",
+    "mood",
+    "fiction",
+    "hero",
+    "cast",
+    "ledger",
+    "scenes",
+    "comment_hook"
+  ],
+  "properties": {
+    "reference": {
+      "type": "string",
+      "enum": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "hi_card",
+        "hi_headline"
+      ]
+    },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "hi"
+      ]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "canonical_en": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "hook_type": {
+      "type": "string",
+      "enum": [
+        "result_first",
+        "paradox",
+        "stakes",
+        "strange_action"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 70,
+      "description": "Roman Hinglish"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "Roman Hinglish"
+    },
+    "hashtags": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^#[a-z0-9_]+$"
+      }
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "upbeat",
+        "calm",
+        "dramatic",
+        "tense"
+      ]
+    },
+    "fiction": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "name",
+        "role_id",
+        "age"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "hero_hustler",
+            "hero_check",
+            "hero_girl",
+            "chaiwala",
+            "thelewala",
+            "dhaba_owner",
+            "contractor",
+            "aadhati",
+            "aunty",
+            "village_women",
+            "nursery_owner",
+            "elder_farmer",
+            "uncle_shirt"
+          ]
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 80
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "role_id"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "hero_hustler",
+              "hero_check",
+              "hero_girl",
+              "chaiwala",
+              "thelewala",
+              "dhaba_owner",
+              "contractor",
+              "aadhati",
+              "aunty",
+              "village_women",
+              "nursery_owner",
+              "elder_farmer",
+              "uncle_shirt"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "memorable, culturally fitting first name (the story's real name when it has one), e.g. 'James Sargent', 'Meena'"
+          },
+          "costume": {
+            "type": "object",
+            "description": "optional theme clothes on the shared character design: same head/body, new clothes/accessories",
+            "properties": {
+              "outfit": {
+                "type": "string",
+                "enum": [
+                  "suit",
+                  "vest",
+                  "overalls",
+                  "dress",
+                  "kid",
+                  "kurta",
+                  "saree",
+                  "shirt",
+                  "hustle"
+                ]
+              },
+              "hat": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fedora",
+                  "cloche",
+                  "cap",
+                  "boater",
+                  "gandhi",
+                  "pagdi",
+                  "tophat",
+                  "chef",
+                  "tricorn",
+                  "hardhat",
+                  "bandana",
+                  "beret"
+                ]
+              },
+              "main": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "second": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "pants": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "hat_color": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "glasses": {
+                "type": "boolean"
+              },
+              "mustache": {
+                "type": "boolean"
+              },
+              "apron": {
+                "type": "boolean"
+              },
+              "mask": {
+                "type": "boolean",
+                "description": "eye mask (robbers, thieves, bandits)"
+              }
+            }
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "the role as the narrator names it: 'the Lockmaker', 'the Vault Guard' (English) / 'phoolwali' (Hinglish)"
+          }
+        }
+      }
+    },
+    "ledger": {
+      "$ref": "ledger.schema.json"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "line",
+          "caption",
+          "visual",
+          "emphasis",
+          "set",
+          "light",
+          "people"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "context",
+              "stakes",
+              "hero",
+              "offer",
+              "taunt",
+              "silence",
+              "struggle",
+              "turn",
+              "process",
+              "market",
+              "scale",
+              "price",
+              "revenue",
+              "cost",
+              "net",
+              "mistake",
+              "crisis",
+              "insight",
+              "action",
+              "karma",
+              "callback",
+              "moral"
+            ]
+          },
+          "line": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 220,
+            "description": "voice input: Devanagari only"
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 260,
+            "description": "screen text: Roman Hinglish, same words same order"
+          },
+          "visual": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300
+          },
+          "emphasis": {
+            "type": "string",
+            "minLength": 1,
+            "description": "one word copied from the caption"
+          },
+          "set": {
+            "type": "string",
+            "enum": [
+              "bazaar_street",
+              "dhaba_row",
+              "workshop_yard",
+              "nursery",
+              "colony_street",
+              "construction_site",
+              "village_house",
+              "field",
+              "mandi_shed",
+              "temple_stall",
+              "cold_storage",
+              "desk_insert"
+            ]
+          },
+          "light": {
+            "type": "string",
+            "enum": [
+              "day",
+              "golden",
+              "dusk",
+              "night",
+              "festive_night",
+              "sunset",
+              "interior"
+            ]
+          },
+          "people": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            }
+          },
+          "acting": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "who",
+                "at",
+                "pose",
+                "expression"
+              ],
+              "properties": {
+                "who": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^(start|word:.+)$"
+                },
+                "pose": {
+                  "type": "string",
+                  "enum": [
+                    "angry",
+                    "arms_crossed",
+                    "arms_up",
+                    "beckon",
+                    "bounce",
+                    "bow",
+                    "carry",
+                    "cheer",
+                    "clap",
+                    "count",
+                    "cross",
+                    "dance",
+                    "dig",
+                    "eureka",
+                    "facepalm",
+                    "flex",
+                    "hand_hip",
+                    "head_scratch",
+                    "headhands",
+                    "hold_up",
+                    "idle",
+                    "jump",
+                    "kneel",
+                    "knock",
+                    "laugh",
+                    "lookSide",
+                    "namaste",
+                    "nod",
+                    "peek",
+                    "phone",
+                    "point",
+                    "pour",
+                    "present",
+                    "proud",
+                    "pull",
+                    "push",
+                    "run",
+                    "salute",
+                    "scared",
+                    "scratch",
+                    "shake",
+                    "shrug",
+                    "sit",
+                    "slump",
+                    "sneak",
+                    "stop",
+                    "talk",
+                    "think",
+                    "thumbs",
+                    "tired",
+                    "tiredWalk",
+                    "walk",
+                    "wave",
+                    "wheel",
+                    "wink",
+                    "write"
+                  ]
+                },
+                "expression": {
+                  "type": "string",
+                  "enum": [
+                    "angry",
+                    "bored",
+                    "calm_closed",
+                    "closed",
+                    "confused",
+                    "cry",
+                    "determined",
+                    "disgust",
+                    "dizzy",
+                    "embarrassed",
+                    "fake",
+                    "grin",
+                    "happy",
+                    "laugh",
+                    "love",
+                    "nervous",
+                    "neutral",
+                    "proud",
+                    "rage",
+                    "sad",
+                    "scared",
+                    "shock",
+                    "shout",
+                    "sly",
+                    "smile",
+                    "smirk",
+                    "smug",
+                    "surprised",
+                    "thinking",
+                    "tired",
+                    "wink",
+                    "worried"
+                  ]
+                }
+              }
+            }
+          },
+          "shot": {
+            "type": "string",
+            "enum": [
+              "EWS",
+              "WS",
+              "FS",
+              "MS",
+              "MCU",
+              "CU",
+              "ECU",
+              "insert",
+              "aerial"
+            ]
+          },
+          "move": {
+            "type": "string",
+            "enum": [
+              "static",
+              "push",
+              "pull",
+              "drift",
+              "truck",
+              "pan",
+              "tilt",
+              "crane",
+              "arc",
+              "whip"
+            ]
+          },
+          "pause_after_s": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.3
+          },
+          "overlays": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "$ref": "overlays.schema.json"
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "thing"
+              ],
+              "properties": {
+                "thing": {
+                  "type": "string",
+                  "enum": [
+                    "pile",
+                    "sacks",
+                    "crates",
+                    "basket",
+                    "thela",
+                    "stall",
+                    "machine",
+                    "press",
+                    "drum",
+                    "pots",
+                    "tarp",
+                    "table",
+                    "tempo",
+                    "bricks",
+                    "cash",
+                    "board",
+                    "sign",
+                    "scale",
+                    "tandoor",
+                    "charpai",
+                    "bucket",
+                    "shelf",
+                    "truck",
+                    "cycle",
+                    "tree",
+                    "safe",
+                    "desk",
+                    "lamp",
+                    "bell",
+                    "rope",
+                    "boat"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 18,
+                  "pattern": "^[A-Za-z0-9 &+\\-.,!%/]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "playbook_update": {
+      "type": "string"
+    },
+    "comment_hook": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 90,
+      "description": "Roman Hinglish (never Devanagari) end-card question about THIS story's twist or strangest detail, asking viewers to comment (<= 14 words, ends with '?'). Never a stock line. e.g. \"Aap hote toh raakh bechte ya phenk dete?\""
+    },
+    "comment_hook_devanagari": {
+      "type": "string",
+      "description": "the same end-card question in Devanagari, for the voice only (never shown on screen)"
+    }
+  }
+}

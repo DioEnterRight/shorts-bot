@@ -1,0 +1,236 @@
+{
+  "$id": "cons-coins-hindi/judge.schema.json",
+  "version": "2.0.0",
+  "title": "QC verdict; scores100 weights in profiles.json qc; legacy 1-10 'scores' kept for shorts-bot studio.py.",
+  "type": "object",
+  "required": [
+    "mistakes",
+    "reference",
+    "scores100",
+    "total",
+    "hard_fails",
+    "defects",
+    "verdict",
+    "scores",
+    "reasons",
+    "fix"
+  ],
+  "properties": {
+    "mistakes": {
+      "type": "array",
+      "description": "FIRST: every MISTAKES.md checklist hit (empty list when none)",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "issue",
+          "fix"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^M\\d{2}$"
+          },
+          "beat": {
+            "type": "integer"
+          },
+          "second": {
+            "type": "number"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "string",
+      "enum": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ]
+    },
+    "scores100": {
+      "type": "object",
+      "required": [
+        "hook",
+        "story",
+        "retention",
+        "characters",
+        "animation",
+        "depth",
+        "camera",
+        "light",
+        "graphics",
+        "typography",
+        "audio",
+        "sfx",
+        "editing",
+        "continuity",
+        "post_caption",
+        "description",
+        "technical",
+        "fidelity"
+      ],
+      "properties": {
+        "hook": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "story": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "retention": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "characters": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "animation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "camera": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "light": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "graphics": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "typography": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "audio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "sfx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "editing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "continuity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "post_caption": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "description": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "technical": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "fidelity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "hard_fails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "beat",
+          "issue",
+          "change"
+        ],
+        "properties": {
+          "t": {
+            "type": "number"
+          },
+          "beat": {
+            "type": "integer"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "ship",
+        "fix",
+        "rebuild"
+      ]
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "characters",
+        "world",
+        "light",
+        "camera",
+        "logic",
+        "overall"
+      ]
+    },
+    "reasons": {
+      "type": "object"
+    },
+    "fix": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,480 @@
+{
+ "_about": "Measured from the 5 English reference reels (Ricks Clips family + EN1 coaster): 24 frames each, 540 px wide, top 4% and bottom 34% (brand/captions) excluded. tools: spec/measure.py. The render validator measures our output the same way and fails outside these bands.",
+ "frame_stats_ranges": {
+  "saturation_mean": [
+   0.388,
+   0.57
+  ],
+  "value_mean": [
+   0.535,
+   0.71
+  ],
+  "luma_contrast_std": [
+   51.6,
+   59.7
+  ],
+  "dark_ink_fraction": [
+   0.096,
+   0.232
+  ],
+  "edges_with_ink_fraction": [
+   0.262,
+   0.701
+  ],
+  "ink_stroke_px_at_540w_median": [
+   2.0,
+   3.0
+  ]
+ },
+ "tolerance": {
+  "saturation_mean": 0.06,
+  "value_mean": 0.07,
+  "luma_contrast_std": 8,
+  "dark_ink_fraction": 0.05,
+  "edges_with_ink_fraction": 0.12,
+  "ink_stroke_px_at_540w_median": 1
+ },
+ "ink": {
+  "colour_hex": "#24152a",
+  "measured_rgb": [
+   [
+    25,
+    10,
+    14
+   ],
+   [
+    38,
+    24,
+    44
+   ],
+   [
+    25,
+    17,
+    27
+   ],
+   [
+    27,
+    16,
+    34
+   ],
+   [
+    38,
+    28,
+    39
+   ]
+  ],
+  "note": "warm dark plum, never pure black or pure navy; same ink on characters AND every set object",
+  "stroke_px_at_1080w": [
+   4,
+   6
+  ]
+ },
+ "characters": {
+  "look": "flat 2D drawings standing in a lit 3D world: flat fills, no 3D shading on characters, thick ink silhouette, presented to camera",
+  "head_diameter_over_height": [
+   0.33,
+   0.4
+  ],
+  "head": "near-white or skin-tone ball, ink outline",
+  "eyes": "small dark dots/lines, wide white eyes for shock",
+  "brows": "short thick strokes carry most emotion",
+  "mouth": "single line / smile arc / toothy grin with teeth grid / open D",
+  "limbs": "thin ink-coloured sticks, ball hands, small shoes",
+  "body": "bean/egg with drawn clothing details"
+ },
+ "environment": {
+  "look": "3D sets with flat colour regions, light texture, soft cel shading, ink outlines on every edge, depth-of-field on background, warm key light + visible light shafts",
+  "palette_examples": {
+   "EN1_coaster": [
+    {
+     "rgb": [
+      25,
+      10,
+      14
+     ],
+     "share": 0.141
+    },
+    {
+     "rgb": [
+      71,
+      50,
+      57
+     ],
+     "share": 0.124
+    },
+    {
+     "rgb": [
+      214,
+      211,
+      205
+     ],
+     "share": 0.102
+    },
+    {
+     "rgb": [
+      228,
+      191,
+      140
+     ],
+     "share": 0.093
+    },
+    {
+     "rgb": [
+      125,
+      97,
+      89
+     ],
+     "share": 0.089
+    },
+    {
+     "rgb": [
+      105,
+      160,
+      214
+     ],
+     "share": 0.079
+    },
+    {
+     "rgb": [
+      161,
+      143,
+      133
+     ],
+     "share": 0.078
+    },
+    {
+     "rgb": [
+      145,
+      67,
+      27
+     ],
+     "share": 0.072
+    }
+   ],
+   "EN2_bell": [
+    {
+     "rgb": [
+      38,
+      24,
+      44
+     ],
+     "share": 0.118
+    },
+    {
+     "rgb": [
+      104,
+      65,
+      54
+     ],
+     "share": 0.098
+    },
+    {
+     "rgb": [
+      42,
+      40,
+      96
+     ],
+     "share": 0.095
+    },
+    {
+     "rgb": [
+      228,
+      204,
+      210
+     ],
+     "share": 0.095
+    },
+    {
+     "rgb": [
+      78,
+      111,
+      224
+     ],
+     "share": 0.085
+    },
+    {
+     "rgb": [
+      145,
+      163,
+      244
+     ],
+     "share": 0.082
+    },
+    {
+     "rgb": [
+      166,
+      144,
+      163
+     ],
+     "share": 0.078
+    },
+    {
+     "rgb": [
+      157,
+      130,
+      71
+     ],
+     "share": 0.077
+    }
+   ],
+   "EN3_window": [
+    {
+     "rgb": [
+      28,
+      38,
+      79
+     ],
+     "share": 0.18
+    },
+    {
+     "rgb": [
+      238,
+      220,
+      201
+     ],
+     "share": 0.118
+    },
+    {
+     "rgb": [
+      55,
+      64,
+      112
+     ],
+     "share": 0.117
+    },
+    {
+     "rgb": [
+      202,
+      175,
+      158
+     ],
+     "share": 0.108
+    },
+    {
+     "rgb": [
+      25,
+      17,
+      27
+     ],
+     "share": 0.084
+    },
+    {
+     "rgb": [
+      123,
+      89,
+      75
+     ],
+     "share": 0.081
+    },
+    {
+     "rgb": [
+      69,
+      42,
+      39
+     ],
+     "share": 0.078
+    },
+    {
+     "rgb": [
+      159,
+      128,
+      112
+     ],
+     "share": 0.071
+    }
+   ],
+   "EN4_oil": [
+    {
+     "rgb": [
+      55,
+      83,
+      215
+     ],
+     "share": 0.119
+    },
+    {
+     "rgb": [
+      243,
+      244,
+      238
+     ],
+     "share": 0.109
+    },
+    {
+     "rgb": [
+      35,
+      52,
+      167
+     ],
+     "share": 0.107
+    },
+    {
+     "rgb": [
+      225,
+      181,
+      119
+     ],
+     "share": 0.103
+    },
+    {
+     "rgb": [
+      27,
+      16,
+      34
+     ],
+     "share": 0.103
+    },
+    {
+     "rgb": [
+      33,
+      47,
+      104
+     ],
+     "share": 0.098
+    },
+    {
+     "rgb": [
+      98,
+      104,
+      155
+     ],
+     "share": 0.078
+    },
+    {
+     "rgb": [
+      222,
+      133,
+      47
+     ],
+     "share": 0.068
+    }
+   ],
+   "EN5_job": [
+    {
+     "rgb": [
+      236,
+      235,
+      236
+     ],
+     "share": 0.17
+    },
+    {
+     "rgb": [
+      130,
+      166,
+      110
+     ],
+     "share": 0.162
+    },
+    {
+     "rgb": [
+      218,
+      182,
+      162
+     ],
+     "share": 0.115
+    },
+    {
+     "rgb": [
+      38,
+      28,
+      39
+     ],
+     "share": 0.09
+    },
+    {
+     "rgb": [
+      164,
+      187,
+      220
+     ],
+     "share": 0.088
+    },
+    {
+     "rgb": [
+      122,
+      137,
+      194
+     ],
+     "share": 0.085
+    },
+    {
+     "rgb": [
+      41,
+      88,
+      204
+     ],
+     "share": 0.057
+    },
+    {
+     "rgb": [
+      79,
+      158,
+      139
+     ],
+     "share": 0.053
+    }
+   ]
+  }
+ },
+ "lighting": {
+  "key": "warm directional, from upper side, soft-edged cast shadows",
+  "fill": "cool sky fill",
+  "rim": "subtle",
+  "exposure": "never washed out: value_mean within range"
+ },
+ "camera": {
+  "shot_mix": "MS/MCU dominant, WS establishing, inserts on objects",
+  "median_shot_s": [
+   2.0,
+   4.0
+  ],
+  "moves": "continuous slow push/arc/travel, whip or dissolve on place change"
+ },
+ "ui_safe_zone": {
+  "x": [
+   0.1,
+   0.9
+  ],
+  "y": [
+   0.15,
+   0.85
+  ],
+  "applies_to": "captions and every screen-space overlay"
+ },
+ "audio": {
+  "music_below_dialogue_db": [
+   20,
+   25
+  ],
+  "ducking": "sidechain on voice activity, 150 ms attack, 400 ms release"
+ },
+ "baseline_v3_renders": {
+  "EN1.mp4": {
+   "saturation_mean": 0.474,
+   "value_mean": 0.433,
+   "luma_contrast_std": 69.5,
+   "dark_ink_fraction": 0.3531,
+   "edges_with_ink_fraction": 0.517,
+   "ink_stroke_px_at_540w_median": 4.0,
+   "ink_colour_rgb": [
+    2,
+    4,
+    29
+   ]
+  },
+  "R1.mp4": {
+   "saturation_mean": 0.349,
+   "value_mean": 0.768,
+   "luma_contrast_std": 73.1,
+   "dark_ink_fraction": 0.0855,
+   "edges_with_ink_fraction": 0.488,
+   "ink_stroke_px_at_540w_median": 3.0,
+   "ink_colour_rgb": [
+    27,
+    23,
+    28
+   ]
+  }
+ }
+}

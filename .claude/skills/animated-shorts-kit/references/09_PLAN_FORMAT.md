@@ -68,3 +68,17 @@ Exactly one beat per script line, in order.
 10. **Last beat**: the payoff lands on the final word (a push-in, a sting, the twist prop).
 11. Cartoon magic is fine (a chair becomes a cart). Original characters only; no real logos.
 12. **Props tell the line, nothing else.** 0-3 per scene, each the object the words name (money → coins/gold, a deal → a desk and papers, a heist → a safe or chest). No filler: no crate, plate or barrel unless the line is about it. One model in at most 2 scenes of the video; vary them. Scale 1 is the right size next to a person — change it only for a joke (giant coin).
+
+## v2 additions (Cons & Coins skills; all optional, old plans compile unchanged)
+| field | values |
+|---|---|
+| `spot` | also any place in `library/environments/places.json` (12 Indian places for Hindi, pier/ship/sea/galley/graveyard/neon street/prize hall/alley/courtroom/factory/porch/office/bedroom for English) |
+| `props[].thing` | a parametric object from `library/environments/things.json` (pile, sacks, crates, thela, stall, machine, press, pots, tarp, tempo, bricks, cash, board, sign, scale, tandoor, desk...) with `color` and a short Roman `label` instead of `model` |
+| `light` | per beat: day golden dusk sunset night festive_night interior storm neon_night candle |
+| `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` |
+| `people[].talk` | `[[from s, to s]]`: the mouth moves only inside these windows (the quoted speaker), not the whole beat |
+| `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron}}`: same character design, theme clothes |
+| `captions` | `false` when a skill composites its own caption layer |
+| `scene_on_cut` | `true`: a hard cut at the same spot starts a new prop scene |
+Skill videos do not write plans by hand: `code/src/engine/tools/skill_render.py` builds them from a skill's timeline.json,
+`acting.py` decides acting, `solve.py` repairs framing (same rules as pipeline/studio.py).

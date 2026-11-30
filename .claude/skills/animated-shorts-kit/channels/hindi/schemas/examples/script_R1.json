@@ -1,0 +1,853 @@
+{
+  "reference": "R1",
+  "family": "hi_card",
+  "lang": "hi",
+  "topic": "Agarbatti from temple flowers",
+  "canonical_en": "How a girl turned flowers thrown outside temples into incense sticks and kept Rs 30,000 in 30 days",
+  "hook_type": "result_first",
+  "title": "Agarbatti Wali 🌸 | 30 din mein ₹30,000",
+  "description": "Mandiron ke bahar phenke gaye baasi phoolon se Meena ne khushboo ka dhandha bana diya.",
+  "hashtags": [
+    "#animation",
+    "#business",
+    "#kahani",
+    "#hindishorts"
+  ],
+  "mood": "upbeat",
+  "fiction": true,
+  "hero": {
+    "name": "Meena",
+    "role_id": "hero_girl",
+    "age": 21
+  },
+  "cast": [
+    {
+      "role": "hero",
+      "role_id": "hero_girl",
+      "name": "Meena",
+      "title": "phoolon wali"
+    },
+    {
+      "role": "mocker",
+      "role_id": "aunty",
+      "name": "Kamla",
+      "title": "phoolwaali aunty"
+    },
+    {
+      "role": "pujari",
+      "role_id": "elder_farmer"
+    },
+    {
+      "role": "shopkeeper",
+      "role_id": "uncle_shirt"
+    }
+  ],
+  "ledger": {
+    "currency": "INR",
+    "items": [
+      {
+        "id": "sale",
+        "kind": "revenue",
+        "label": "agarbatti packet",
+        "qty": 1200,
+        "unit": "packet",
+        "unit_price": 40,
+        "amount": 48000,
+        "seller": "hero",
+        "buyer": "8 pooja dukaanein"
+      },
+      {
+        "id": "kharcha",
+        "kind": "cost",
+        "label": "seenk, masala, packet, auto",
+        "amount": 18000
+      }
+    ],
+    "net": 30000,
+    "context": [
+      {
+        "amount": 500,
+        "why": "nagar nigam fine per mandir for dumping flowers"
+      }
+    ],
+    "stock": [
+      {
+        "unit": "packet",
+        "total": 1200,
+        "lost": 0
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "slot": "hook",
+      "line": "मीना नाम की इस लड़की ने मंदिरों के बाहर फेंके गए बासी फूलों से,",
+      "caption": "Meena naam ki is ladki ne mandiron ke bahar phenke gaye baasi phoolon se,",
+      "visual": "WS: small temple, a big heap of wilted marigold garlands by the steps; Meena small in front of the heap",
+      "emphasis": "phoolon",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "WS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "wave",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "hook",
+      "line": "सिर्फ 30 दिन में ₹30,000 कमा लिए!",
+      "caption": "sirf 30 din mein ₹30,000 kama liye!",
+      "visual": "push in to MS on Meena, arm up, shouting happily, flower heap behind her",
+      "emphasis": "₹30,000",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹30,000",
+          "pose": "arms_up",
+          "expression": "shout"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "calendar",
+          "at": "word:30",
+          "label": "din",
+          "value": "30"
+        },
+        {
+          "kind": "card",
+          "at": "word:₹30,000",
+          "head": "baasi phoolon se kamai",
+          "value": "₹30,000",
+          "tone": "plus"
+        }
+      ],
+      "sfx": [
+        [
+          "word:30",
+          "tick"
+        ],
+        [
+          "word:₹30,000",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "context",
+      "line": "शहर के हर मंदिर के बाहर रोज़ 25 किलो फूल और मालाएं कूड़े में फेंकी जाती थीं।",
+      "caption": "shehar ke har mandir ke bahar roz 25 kilo phool aur maalaayein kude mein phenki jaati thi.",
+      "visual": "truck along a lane of small temples; at each, a worker tips a basket of garlands into a bin",
+      "emphasis": "kude",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "pujari"
+      ],
+      "shot": "FS",
+      "move": "truck",
+      "acting": [
+        {
+          "who": "pujari",
+          "at": "start",
+          "pose": "idle",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:25",
+          "text": "roz 25 kilo phool"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "slot": "context",
+      "line": "और नगर निगम हर मंदिर पर ₹500 का जुर्माना ठोक देता था।",
+      "caption": "aur nagar nigam har mandir par ₹500 ka jurmaana thok deta tha.",
+      "visual": "two-shot: the old pujari reads a fine slip, ??? over his head",
+      "emphasis": "jurmaana",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "pujari"
+      ],
+      "shot": "MS",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "pujari",
+          "at": "word:jurmaana",
+          "pose": "head_scratch",
+          "expression": "confused"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "card",
+          "at": "word:₹500",
+          "head": "nagar nigam jurmaana",
+          "value": "₹500",
+          "tone": "minus"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹500",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "hero",
+      "line": "21 साल की मीना ने 12 मंदिरों के पुजारियों से कहा,",
+      "caption": "21 saal ki Meena ne 12 mandiron ke pujariyon se kaha,",
+      "visual": "two-shot: Meena with folded hands talking to the old pujari at the temple gate",
+      "emphasis": "Meena",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero",
+        "pujari"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "talk",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:Meena",
+          "text": "Meena · 21 saal"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "offer",
+      "line": "फूल मत फेंको, मैं रोज़ सुबह ले जाऊँगी!",
+      "caption": "phool mat phenko, main roz subah le jaaungi!",
+      "visual": "same two-shot, push to Meena; she points at the garland heap",
+      "emphasis": "jaaungi",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero",
+        "pujari"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "point",
+          "expression": "smile"
+        },
+        {
+          "who": "pujari",
+          "at": "word:jaaungi",
+          "pose": "idle",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "start",
+          "speaker": "hero",
+          "text": "Phool mat phenko, main roz subah le jaaungi!"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "taunt",
+      "line": "पर गली की फूलवाली कमला आंटी हँसी,",
+      "caption": "par gali ki phoolwaali Kamla aunty hansi,",
+      "visual": "cut to the flower stall: the aunty in a green saree laughs, fresh garlands hanging behind her",
+      "emphasis": "hansi",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "mocker"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "mocker",
+          "at": "start",
+          "pose": "hand_hip",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "start",
+          "crowd_laugh"
+        ]
+      ]
+    },
+    {
+      "slot": "taunt",
+      "line": "बासी फूलों से घर का चूल्हा जलेगा क्या?",
+      "caption": "baasi phoolon se ghar ka chulha jalega kya?",
+      "visual": "MS on the aunty, mouth open, pointing at Meena off-screen",
+      "emphasis": "chulha",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "mocker"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "mocker",
+          "at": "start",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "start",
+          "speaker": "mocker",
+          "text": "Baasi phoolon se ghar ka chulha jalega kya?"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "silence",
+      "line": "मीना ने कुछ नहीं कहा, बस अगले दिन फिर पहुँच गई।",
+      "caption": "Meena ne kuch nahi kaha, bas agle din phir pahunch gayi.",
+      "visual": "MCU: Meena eyes closed, calm smile, a sack of flowers on her shoulder",
+      "emphasis": "phir",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:phir",
+          "text": "chup rahi..."
+        }
+      ],
+      "sfx": [],
+      "pause_after_s": 0.25
+    },
+    {
+      "slot": "turn",
+      "line": "दूसरे हफ़्ते खेल बदल गया।",
+      "caption": "doosre hafte khel badal gaya.",
+      "visual": "hard cut to a yard, Meena throws one arm up with a grin",
+      "emphasis": "badal",
+      "set": "workshop_yard",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:badal",
+          "pose": "wave",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "sticker",
+          "at": "word:badal",
+          "text": "Khel badla!"
+        }
+      ],
+      "sfx": [
+        [
+          "word:badal",
+          "ding"
+        ]
+      ]
+    },
+    {
+      "slot": "process",
+      "line": "मीना ने फूलों की पंखुड़ियाँ अलग कीं और धूप में सुखाईं,",
+      "caption": "Meena ne phoolon ki pankhudiyan alag keen aur dhoop mein sukhaayi,",
+      "visual": "yard covered in blue tarps with orange petals drying; Meena walks between them",
+      "emphasis": "dhoop",
+      "set": "workshop_yard",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "FS",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "walk",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:dhoop",
+          "text": "dhoop mein sukhaaya"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "process",
+      "line": "फिर ग्राइंडर में पीसकर, कोयले के पाउडर और गोंद के साथ मसाला बनाया,",
+      "caption": "phir grinder mein peeskar, koyle ke powder aur gond ke saath masala banaya,",
+      "visual": "a blue blocky grinder labelled 'GRINDER' pours dark masala into a steel tub; Meena beside it",
+      "emphasis": "masala",
+      "set": "workshop_yard",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:grinder",
+          "text": "grinder + gond = masala"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "process",
+      "line": "और बाँस की सींकों पर बेलकर खुशबूदार अगरबत्तियाँ बना दीं!",
+      "caption": "aur baans ki seenkon par belkar khushboodaar agarbattiyan bana deen!",
+      "visual": "insert: hands roll masala onto thin bamboo sticks; a tray fills with incense sticks, a curl of smoke rises",
+      "emphasis": "agarbattiyan",
+      "set": "workshop_yard",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "insert",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:agarbattiyan",
+          "pose": "hold_up",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:agarbattiyan",
+          "text": "haath se bani agarbatti"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "market",
+      "line": "शहर की पूजा की दुकानों को सस्ती नहीं, असली फूलों वाली खुशबू चाहिए थी।",
+      "caption": "shehar ki pooja ki dukaanon ko sasti nahi, asli phoolon wali khushboo chahiye thi.",
+      "visual": "bazaar puja shop with shelves of boxes; the shopkeeper sniffs one of Meena's sticks, eyebrows up",
+      "emphasis": "asli",
+      "set": "bazaar_street",
+      "light": "day",
+      "people": [
+        "hero",
+        "shopkeeper"
+      ],
+      "shot": "MS",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "shopkeeper",
+          "at": "word:asli",
+          "pose": "idle",
+          "expression": "shock"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pill",
+          "at": "word:asli",
+          "text": "asli phoolon ki khushboo"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "slot": "scale",
+      "line": "मीना ने 1,200 पैकेट बनाए और ₹40 प्रति पैकेट के भाव से",
+      "caption": "Meena ne 1,200 packet banaaye aur ₹40 prati packet ke bhaav se",
+      "visual": "yard: stacks of small incense packets in neat towers; Meena waves next to them",
+      "emphasis": "1,200",
+      "set": "workshop_yard",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "wave",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "card",
+          "at": "word:1,200",
+          "head": "taiyaar packet",
+          "value": "1,200",
+          "tone": "neutral"
+        },
+        {
+          "kind": "card",
+          "at": "word:₹40",
+          "head": "bhaav",
+          "value": "₹40 / packet",
+          "tone": "neutral"
+        }
+      ],
+      "sfx": [
+        [
+          "word:1,200",
+          "pop"
+        ],
+        [
+          "word:₹40",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "revenue",
+      "line": "8 दुकानों में सप्लाई कर दिए, कुल बिक्री हुई ₹48,000!",
+      "caption": "8 dukaanon mein supply kar diye, kul bikri hui ₹48,000!",
+      "visual": "bazaar: the shopkeeper stacks packets on his shelf and hands Meena a bundle of notes",
+      "emphasis": "₹48,000",
+      "set": "bazaar_street",
+      "light": "day",
+      "people": [
+        "hero",
+        "shopkeeper"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹48,000",
+          "pose": "arms_up",
+          "expression": "shout"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "card",
+          "at": "word:₹48,000",
+          "head": "kul bikri · 1,200 × ₹40",
+          "value": "₹48,000",
+          "tone": "plus"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹48,000",
+          "ding"
+        ]
+      ]
+    },
+    {
+      "slot": "cost",
+      "line": "सींक, मसाला, पैकेट और ऑटो का ₹18,000 खर्चा काटकर,",
+      "caption": "seenk, masala, packet aur auto ka ₹18,000 kharcha kaatkar,",
+      "visual": "desk insert: open bahi-khata, calculator; Meena scratches her head, sweat drop",
+      "emphasis": "₹18,000",
+      "set": "desk_insert",
+      "light": "interior",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "head_scratch",
+          "expression": "worried"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ledger",
+          "at": "start",
+          "title": "Meena ka hisaab",
+          "rows": [
+            [
+              "bikri",
+              "₹48,000",
+              "word:seenk"
+            ],
+            [
+              "kharcha",
+              "− ₹18,000",
+              "word:₹18,000"
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹18,000",
+          "scribble"
+        ]
+      ]
+    },
+    {
+      "slot": "net",
+      "line": "मीना की जेब में बचे पूरे ₹30,000!",
+      "caption": "Meena ki jeb mein bache poore ₹30,000!",
+      "visual": "same desk, Meena throws both arms up, beaming",
+      "emphasis": "₹30,000",
+      "set": "desk_insert",
+      "light": "interior",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹30,000",
+          "pose": "arms_up",
+          "expression": "shout"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ledger",
+          "at": "start",
+          "title": "Meena ka hisaab",
+          "rows": [
+            [
+              "bikri",
+              "₹48,000"
+            ],
+            [
+              "kharcha",
+              "− ₹18,000"
+            ],
+            [
+              "shuddh bachat",
+              "₹30,000",
+              "word:₹30,000"
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹30,000",
+          "cash"
+        ]
+      ]
+    },
+    {
+      "slot": "callback",
+      "line": "आंटी ने सही कहा था, बासी फूलों से चूल्हा नहीं जलता,",
+      "caption": "aunty ne sahi kaha tha, baasi phoolon se chulha nahi jalta,",
+      "visual": "back at the temple stall: the aunty sniffs one of Meena's incense sticks, eyes wide; Meena beside her",
+      "emphasis": "chulha",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero",
+        "mocker"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "mocker",
+          "at": "start",
+          "pose": "idle",
+          "expression": "shock"
+        },
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "start",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "slot": "callback",
+      "line": "पर सही हाथ में आ जाएं, तो पूरा घर महकता है।",
+      "caption": "par sahi haath mein aa jaayein, to poora ghar mehakta hai.",
+      "visual": "push in to MCU on Meena grinning, incense smoke curling around both of them",
+      "emphasis": "mehakta",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero",
+        "mocker"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:mehakta",
+          "pose": "idle",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "sticker",
+          "at": "word:mehakta",
+          "text": "Ghar mehka!"
+        }
+      ],
+      "sfx": [
+        [
+          "word:mehakta",
+          "sting"
+        ]
+      ]
+    },
+    {
+      "slot": "moral",
+      "line": "इसे कहते हैं बासी से खास मॉडल!",
+      "caption": "ise kehte hain baasi se khaas model!",
+      "visual": "FS: Meena and the aunty side by side in front of the temple, both arms up",
+      "emphasis": "khaas",
+      "set": "temple_stall",
+      "light": "day",
+      "people": [
+        "hero",
+        "mocker"
+      ],
+      "shot": "FS",
+      "move": "pull",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "arms_up",
+          "expression": "smile"
+        },
+        {
+          "who": "mocker",
+          "at": "start",
+          "pose": "arms_up",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "banner",
+          "at": "start",
+          "pre": "ise kehte hain",
+          "text": "Baasi se khaas model"
+        }
+      ],
+      "sfx": []
+    }
+  ],
+  "playbook_update": "",
+  "comment_hook": "Mandir ke phoolon se bani agarbatti, aap kharidoge?",
+  "comment_hook_devanagari": "मंदिर के फूलों से बनी अगरबत्ती, आप खरीदोगे?"
+}

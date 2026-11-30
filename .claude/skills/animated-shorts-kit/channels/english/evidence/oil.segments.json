@@ -1,0 +1,195 @@
+{
+"median_diff": 8.3,
+"threshold": 20.8,
+"transitions": [
+{
+"t": 0.567,
+"frames": 28,
+"kind": "dissolve/long"
+},
+{
+"t": 11.3,
+"frames": 28,
+"kind": "dissolve/long"
+},
+{
+"t": 12.567,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 18.4,
+"frames": 15,
+"kind": "dissolve/long"
+},
+{
+"t": 23.5,
+"frames": 14,
+"kind": "dissolve/long"
+},
+{
+"t": 26.367,
+"frames": 13,
+"kind": "dissolve/long"
+},
+{
+"t": 28.867,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 32.167,
+"frames": 13,
+"kind": "dissolve/long"
+},
+{
+"t": 34.3,
+"frames": 17,
+"kind": "dissolve/long"
+},
+{
+"t": 39.367,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 40.633,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 42.967,
+"frames": 17,
+"kind": "dissolve/long"
+},
+{
+"t": 45.967,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 48.4,
+"frames": 5,
+"kind": "whip/fast"
+},
+{
+"t": 52.5,
+"frames": 1,
+"kind": "cut"
+}
+],
+"shots": [
+{
+"start": 0,
+"end": 0.567,
+"dur": 0.567,
+"motion": 6.71,
+"cam": "travel"
+},
+{
+"start": 0.567,
+"end": 11.3,
+"dur": 10.733,
+"motion": 12.77,
+"cam": "travel"
+},
+{
+"start": 11.3,
+"end": 12.567,
+"dur": 1.267,
+"motion": 24.71,
+"cam": "travel"
+},
+{
+"start": 12.567,
+"end": 18.4,
+"dur": 5.833,
+"motion": 5.32,
+"cam": "travel"
+},
+{
+"start": 18.4,
+"end": 23.5,
+"dur": 5.1,
+"motion": 17.54,
+"cam": "travel"
+},
+{
+"start": 23.5,
+"end": 26.367,
+"dur": 2.867,
+"motion": 5.69,
+"cam": "travel"
+},
+{
+"start": 26.367,
+"end": 28.867,
+"dur": 2.5,
+"motion": 2.95,
+"cam": "drift"
+},
+{
+"start": 28.867,
+"end": 32.167,
+"dur": 3.3,
+"motion": 9.87,
+"cam": "travel"
+},
+{
+"start": 32.167,
+"end": 34.3,
+"dur": 2.133,
+"motion": 17.36,
+"cam": "travel"
+},
+{
+"start": 34.3,
+"end": 39.367,
+"dur": 5.067,
+"motion": 11.28,
+"cam": "travel"
+},
+{
+"start": 39.367,
+"end": 40.633,
+"dur": 1.266,
+"motion": 1.62,
+"cam": "drift"
+},
+{
+"start": 40.633,
+"end": 42.967,
+"dur": 2.334,
+"motion": 1.51,
+"cam": "drift"
+},
+{
+"start": 42.967,
+"end": 45.967,
+"dur": 3.0,
+"motion": 8.65,
+"cam": "travel"
+},
+{
+"start": 45.967,
+"end": 48.4,
+"dur": 2.433,
+"motion": 8.71,
+"cam": "travel"
+},
+{
+"start": 48.4,
+"end": 52.5,
+"dur": 4.1,
+"motion": 8.43,
+"cam": "travel"
+},
+{
+"start": 52.5,
+"end": 64.567,
+"dur": 12.067,
+"motion": 4.39,
+"cam": "drift"
+}
+]
+}

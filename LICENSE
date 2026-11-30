@@ -1,17 +1,34 @@
 Copyright (c) 2026 DioEnterRight. All rights reserved.
 
-The code in this repository is the property of DioEnterRight unless a file or folder says otherwise.
-Third-party parts keep their own terms and credits:
+PROPRIETARY LICENSE
 
-- toon2d/engine, toon2d/reference, toon2d/examples: adapted from "ReachMora 2D Long-Form" by ReachMora
-  (which credits aivxer's "Claude 2D Animation Long Form" for the puppet, lighting and grade code).
-  No licence file was published with it; its README asks that the "Made by ReachMora" credit is kept.
-  See toon2d/CREDITS.md. DioEnterRight's changes (vertical 9:16 port, captions, word-timed mouths,
-  Unicode matching, pipeline wiring) are marked "shorts-bot" in the code.
-- toon2d/fonts: SIL Open Font License / Apache 2.0 (see the licence files there).
-- .claude/skills/cartoon-audio-short/kit: the cartoon-short-kit (credit kept, see its CREDITS.md), with
-  vendored three.js r160 (MIT) and toon.ts from mromidev/claude-animated-shorts (MIT).
-- .claude/skills/cartoon-audio-short/kit/models: KayKit asset packs by Kay Lousberg (kaylousberg.com), CC0
-  (models/LICENSE-KayKit-CC0.txt). kit/vendor/GLTFLoader.js and BufferGeometryUtils.js: three.js r160, MIT.
-- .claude/skills/threejs: secondsky/claude-skills, MIT (its LICENSE file).
-- .claude/skills: each other skill keeps its own licence (MIT unless its folder says otherwise).
+This repository and everything in it (code, prompts, skills, documents, data, designs and generated media) is the
+property of DioEnterRight, except the third-party parts listed below, which keep their own terms.
+
+No license is granted. Without prior written permission from DioEnterRight you may NOT:
+  - use, run, copy or deploy any part of this repository, in whole or in part;
+  - modify it or create derivative works from it;
+  - publish, distribute, sublicense, sell or otherwise make it available to anyone;
+  - use it, or any output made with it, to train or improve any AI model.
+
+The repository is public only so that its automation can run. Being able to see the code, or to fork it with
+GitHub's fork button (which GitHub's Terms of Service allow for public repositories), grants no right to use it.
+Any fork must stay unused and unchanged unless DioEnterRight gives written permission.
+
+To ask for permission, open an issue in this repository.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+Third-party parts (their own terms apply to them only):
+- toon2d/engine, toon2d/reference: adapted from "ReachMora 2D Long-Form" by ReachMora (which credits aivxer's
+  "Claude 2D Animation Long Form"). Its README asks that the "Made by ReachMora" credit is kept; see toon2d/CREDITS.md.
+  DioEnterRight's changes are marked "shorts-bot" in the code.
+- toon2d/fonts: SIL Open Font License (incl. Poppins, OFL-Poppins.txt) / Apache 2.0 (licence files in that folder).
+- .claude/skills/animated-shorts-kit/code/public/models: KayKit asset packs by Kay Lousberg, CC0
+  (models/LICENSE-KayKit-CC0.txt).
+- .claude/skills/remotion-*: Remotion's official agent skills (remotion-dev/skills, pinned in skills-lock.json),
+  installed with `npx skills add remotion-dev/skills`; Remotion's terms apply to them.
+- Packages installed by npm / pip (three.js, Remotion, postprocessing, React, Python libraries…) are not part of
+  this repository and keep their own licences. Remotion has its own licence terms for companies
+  (https://www.remotion.dev/license).

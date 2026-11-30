@@ -1,0 +1,64 @@
+{
+  "mistakes": [],
+  "scores100": {
+    "hook": 9,
+    "story": 7,
+    "retention": 6,
+    "characters": 5,
+    "animation": 4,
+    "depth": 2,
+    "camera": 5,
+    "light": 2,
+    "graphics": 5,
+    "typography": 4,
+    "audio": 5,
+    "sfx": 3,
+    "editing": 5,
+    "continuity": 4,
+    "post_caption": 3,
+    "description": 2,
+    "technical": 5,
+    "fidelity": 7
+  },
+  "total": 83,
+  "hard_fails": [],
+  "defects": [
+    {
+      "t": 24.5,
+      "beat": 8,
+      "issue": "CLOCK label covers the gears it points at",
+      "change": "beat 8 label target 'clock gears': place it above-left, arrow green"
+    },
+    {
+      "t": 31.0,
+      "beat": 10,
+      "issue": "robbers and cashier overlap at FS",
+      "change": "beat 10: cashier at center, robbers at back_left/back_right, size FS angle 20"
+    }
+  ],
+  "verdict": "ship",
+  "scores": {
+    "characters": 8,
+    "world": 8,
+    "light": 7,
+    "camera": 7,
+    "logic": 7,
+    "overall": 8
+  },
+  "reasons": {
+    "characters": "period cast clear",
+    "world": "bank set detailed",
+    "light": "night blue works",
+    "camera": "travels well",
+    "logic": "one overlap",
+    "overall": "strong reveal and callback"
+  },
+  "fix": [
+    {
+      "beat": 8,
+      "issue": "label covers gears",
+      "change": "move label above-left"
+    }
+  ],
+  "reference": "EN1"
+}

@@ -1,0 +1,82 @@
+{
+ "$id": "cons-coins-english/publish.schema.json",
+ "version": "2.0.0",
+ "title": "Post text (English)",
+ "type": "object",
+ "required": [
+  "reference",
+  "title_line",
+  "youtube_title",
+  "caption_primary",
+  "caption_alt",
+  "description",
+  "hashtags",
+  "keywords",
+  "cta",
+  "pinned_comment"
+ ],
+ "properties": {
+  "reference": {
+   "type": "string",
+   "enum": [
+    "EN1",
+    "EN2",
+    "EN3",
+    "EN4",
+    "EN5"
+   ]
+  },
+  "title_line": {
+   "type": "string",
+   "minLength": 3,
+   "maxLength": 60
+  },
+  "youtube_title": {
+   "type": "string",
+   "minLength": 5,
+   "maxLength": 100
+  },
+  "caption_primary": {
+   "type": "string",
+   "minLength": 40,
+   "maxLength": 2200
+  },
+  "caption_alt": {
+   "type": "string",
+   "minLength": 20,
+   "maxLength": 2200
+  },
+  "description": {
+   "type": "string",
+   "minLength": 40,
+   "maxLength": 5000
+  },
+  "hashtags": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 8,
+   "items": {
+    "type": "string",
+    "pattern": "^#[a-z0-9_]+$"
+   }
+  },
+  "keywords": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 12,
+   "items": {
+    "type": "string"
+   }
+  },
+  "cta": {
+   "type": "string",
+   "minLength": 3,
+   "maxLength": 120
+  },
+  "pinned_comment": {
+   "type": "string",
+   "minLength": 5,
+   "maxLength": 200
+  }
+ }
+}

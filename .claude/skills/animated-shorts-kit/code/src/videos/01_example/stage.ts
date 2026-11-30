@@ -1,7 +1,7 @@
 // TEMPLATE staging: who / what is where per frame (old frame = real frame for identity timelines).
 import {TOTAL, shotAt, W, type V3} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
-import {PersonP, seq} from '../../engine/chars/rig';
+import {PersonP, seq} from '../../engine/chars/person';
 import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
 export {TOTAL, shotAt};

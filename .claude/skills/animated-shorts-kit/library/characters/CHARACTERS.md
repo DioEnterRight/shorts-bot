@@ -26,6 +26,6 @@ All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark 
 | 20 | `baker` | Baker | adult woman | wavy hair, pink dress with dots, apron | round |
 
 ## Make your own
-Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid), main/second/accent colours, glasses, mustache, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
+Copy any entry in LOOKS (`code/src/engine/chars/charparts.ts`) and change: hat (fedora/cloche/cap/boater/gandhi/pagdi/tophat/chef/tricorn/hardhat/bandana/beret), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid/kurta/saree/shirt/hustle), main/second/accent colours, glasses, mustache, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
 
-Expressions (`Expr` in charparts.ts): neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage, grin, shock — plus talking mouth shapes.
+Expressions: 30 (`Expr3` in `code/src/engine/chars/face3d.ts`); actions: 52 (`Act3` in `rig3d.tsx`). The engine's full cast (40 ids, incl. the Hindi and extra English cast) is `Who` in charparts.ts.

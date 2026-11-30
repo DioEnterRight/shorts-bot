@@ -1,0 +1,84 @@
+{
+ "$id": "cons-coins-english/ideas.schema.json",
+ "version": "2.0.0",
+ "type": "object",
+ "required": [
+  "pitches",
+  "pick"
+ ],
+ "properties": {
+  "pitches": {
+   "type": "array",
+   "minItems": 6,
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "required": [
+     "reference",
+     "title_line",
+     "hook",
+     "escalation",
+     "reveal",
+     "callback",
+     "canonical_en",
+     "sources",
+     "score"
+    ],
+    "properties": {
+     "reference": {
+      "type": "string",
+      "enum": [
+       "EN1",
+       "EN2",
+       "EN3",
+       "EN4",
+       "EN5"
+      ]
+     },
+     "title_line": {
+      "type": "string",
+      "maxLength": 70
+     },
+     "hook": {
+      "type": "string",
+      "maxLength": 220
+     },
+     "escalation": {
+      "type": "string",
+      "maxLength": 220
+     },
+     "reveal": {
+      "type": "string",
+      "maxLength": 220
+     },
+     "callback": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "canonical_en": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^https?://[^/]+/.+"
+      },
+      "description": "specific pages; the picked pitch needs >= 2"
+     },
+     "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+     }
+    }
+   }
+  },
+  "pick": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 5
+  }
+ }
+}

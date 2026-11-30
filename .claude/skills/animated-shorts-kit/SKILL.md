@@ -1,46 +1,43 @@
 ---
 name: animated-shorts-kit
-description: HEAD SKILL of shorts-bot (Cons & Coins channel) for every AI that works on the videos - Claude or FreeLLMAPI's free models. Makes viral-style 2D-character / 3D-world animated story shorts (YouTube Shorts, Instagram Reels) with Three.js + Remotion on GitHub Actions. Use to plan, script, direct, build, check, judge or improve a Short - story formula, 20 characters, grocery + 1930s-downtown sets, 324 KayKit props, camera grammar, shot-plan format, agent team, logic/framing gates and the version workflow.
+description: HEAD SKILL of shorts-bot (Cons & Coins channel) for every AI that works on the videos - Claude or the free models. Makes 2D-character / 3D-world animated story Shorts and Reels with Three.js + Remotion. Use to write, direct, build, check, judge or improve a Short - story formula, characters, places and props, camera grammar, shot-plan format, the English and Hindi channel packs, the mistakes list, render checks.
 ---
 
 # Animated Shorts Kit — head skill of shorts-bot
-A starter kit from a real 2-video project (a 1930s shopping-cart story and a parking-meter story), adapted to this repo:
-the bot runs it every day on GitHub Actions for the **Cons & Coins** channel (money, scams, heists, business, psychology).
-Every AI that touches a video follows this skill: Claude writes ideas and scripts, a free FreeLLMAPI model directs the
-shot plan and judges previews, code compiles, checks, renders and mixes. The kit's own mechanics are unchanged.
+Every AI that touches a video follows this skill. **Read `references/11_MISTAKES.md` first** — every mistake already
+made on this channel; none may be repeated.
 
 ## What is inside
 | Folder | What | Read it when |
 |---|---|---|
-| `references/01_WORKFLOW.md` | The 4-step method + versions, render, checks | Always first |
-| `references/02_STORY_FORMULA.md` | Hook, story arc, details, ending, captions, sound | Writing the idea / script |
-| `references/03_CAMERA_GRAMMAR.md` | Measured camera rules (push-ins, travel instead of cutting, framing) | Planning shots |
-| `references/04_SHAPE_GUIDE.md` | Character shapes, proportions, line weight | Building/editing characters |
-| `references/05_AGENT_TEAM.md` | Ready prompts for the agent team, the director and the judge | Improving a version |
+| `references/11_MISTAKES.md` | Every mistake made so far + the judge's first checklist | **Always, first** |
+| `references/01_WORKFLOW.md` | The method: versions, render, checks | Starting |
+| `references/02_STORY_FORMULA.md` | Hook, arc, details, ending, captions, sound | Writing the idea / script |
+| `references/03_CAMERA_GRAMMAR.md` | Measured camera rules | Planning shots |
+| `references/04_SHAPE_GUIDE.md` | The one character design, costumes, acting, lip-sync | Characters |
+| `references/05_AGENT_TEAM.md` | Prompts for the agent team, director and judge | Improving a version |
 | `references/06_CHECKS.md` | Logic + framing checklists and hard gates | Before every render |
-| `references/07_BASIC_LIGHT.md` | Simple light rules + basic look code | Lighting a scene |
-| `references/08_OUR_PIPELINE.md` | **This repo**: who does what, the daily run, config, files, fallback | Working on shorts-bot |
-| `references/09_PLAN_FORMAT.md` | **The shot plan**: the director's shot list as JSON, compiled onto the engine | Directing a video (any model) |
+| `references/07_BASIC_LIGHT.md` | Light rigs, ink pass, focus, grade | Lighting |
+| `references/08_OUR_PIPELINE.md` | **This repo**: who does what, daily run, config, channel packs | Working on shorts-bot |
+| `references/09_PLAN_FORMAT.md` | The shot plan (JSON) the director writes | Directing (any model) |
 | `references/10_JUDGE.md` | The judge brief + its JSON reply | Scoring a preview |
-| `library/characters/` | 20 characters (JSON + description) | Casting |
-| `library/environments/` | Grocery store, workshop, downtown street, palette, **named spots** (`spots.json`), **KayKit props** (`MODELS.md`) | Building the set |
-| `code/` | The studio (tested): characters/rig, sets, camera, checkers, render, plan compiler, KayKit loader | Building the video — read `code/CODE_README.md` |
+| `references/12_TOOLS.md` | Free tools and packs in use / worth trying | Upgrading the kit |
+| `library/characters/` | The cast | Casting |
+| `library/environments/` | Places (`places.json`), props (`things.json`, KayKit `MODELS.md`), named spots, palette | Building the set |
+| `library/style_spec.json` | Measured look of the reference reels | Checking a render |
+| `channels/english/`, `channels/hindi/` | Cons & Coins production packs (timing, captions, pop-ups, bubbles, end card, voice, music, validators) | Making a channel video |
+| `code/` | The studio: rig, places, camera, look, checkers, render, plan compiler, render validator | Building — `code/CODE_README.md` |
 
-## Two ways to use it
-- **Automatic (the bot, any model):** `pipeline/studio.py` runs steps 3-6 below with no human: the director writes the
-  shot plan (09), `code/src/engine/tools/plan.py` compiles it, the gates (06) send problems back for repair, a preview is
-  rendered and judged (10), the better version wins, the final is rendered in the cloud and mixed.
-- **By hand (Claude Code in this repo):** the kit's original way. Same steps; you may also write `stage.ts` / `takes.ts` /
-  `set.tsx` directly for things the plan format cannot express, and put every improvement into the shared engine.
+## How it runs
+- **The bot:** `pipeline/studio.py` — the director writes the shot plan (09), `code/src/engine/tools/plan.py` compiles it,
+  the gates (06) send problems back for repair, a preview is rendered and judged (10), the better version wins, the
+  final is rendered and mixed. If everything fails, the flat 2D engine (`toon2d/`) makes the video so one always ships.
+- **A channel pack:** `channels/<lang>/SKILL.md` — voice → timeline → kit picture (`skill_render.py`) → 2D layer →
+  music + mix → `validate_render.py`. A video is done only when the validator passes.
+- **By hand (Claude Code):** same steps; improvements go into the shared engine, never into one video's copy.
 
-## How to work (user / bot)
-1. Pick the story (Cons & Coins topics, 02 formula). Fact-check it with web search, and check nobody has already made the same short.
-2. Write the script with `02_STORY_FORMULA.md` (45–65 s, one-sentence hook, no year/"once upon a time" opening). One script line = one beat.
-3. Plan shots with `03_CAMERA_GRAMMAR.md`; cast from `library/characters`; pick spots and props from `library/environments`. Write it as a shot plan (`09_PLAN_FORMAT.md`).
-4. Build with `code/` (see `code/CODE_README.md`): `plan.py` writes the story files into `src/videos/<id>/`. Missing pieces: write them in the same style (flat toon materials, dark ink outlines, white ball heads).
-5. Run the checks in `06_CHECKS.md` with code, not by eye. Then render a preview — in this repo on the GitHub Actions runner (headless Chrome, CPU WebGL: ~0.3 s/frame preview, ~0.75 s/frame full HD on 2 CPUs).
-6. Watch the WHOLE preview (contact sheets every ~0.5 s, `sheet.py`), fix, and keep every version (v1, v2, v3…) — the bot keeps them in `out/<video>/versions/`.
-7. The user is the final judge: an agent checks everything word for word; cartoon magic (a chair becoming a cart) is fine.
-
-## Not included
-The premium light/colour layer (grading, light that tells the story, premium materials) is a separate kit. This kit has the basic version: `references/07_BASIC_LIGHT.md` + `code/src/engine/look/look.ts` + the palette in `library/environments/ENVIRONMENTS.md`.
+## Rules
+1. One character design for every video; stories change clothes and accessories only.
+2. The picture shows what the narrator says, where it says it, with the right number of people and the named object.
+3. Code checks first (validators, gates, `validate_render.py`); the judge model only judges what code cannot see.
+4. The user is the final judge.

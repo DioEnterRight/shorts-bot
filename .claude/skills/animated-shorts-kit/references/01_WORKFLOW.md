@@ -22,6 +22,6 @@ Claude has no taste of its own — its taste is the reference you give it.
 - Claude must watch the WHOLE video (contact sheets of every ~0.5 s) before saying "done" — a few stills hide problems (props sinking into the floor, camera inside faces).
 
 ## Time savers
-- Render where it is fast: a double-click render script (render.command / .bat) is ~30 s for a preview on a good computer. In shorts-bot the basic look renders on the GitHub runner (CPU WebGL) at ~0.3 s/frame preview, ~0.75 s/frame full HD (measured) — fine for one Short a day.
+- Render where it is fast: on a PC, `npx remotion render src/index.ts Video out.mp4 --gl=angle` (Windows) in `code/` with `VIDEO=<id>` set. In shorts-bot the GitHub runner renders with CPU WebGL (`--gl=swangle`).
 - Never delete a version: v1, v2, v3… each archived; one day the new version is worse and you go back in one click.
 - Put every improvement INTO the shared engine (characters, sets, camera, checkers) — not into one video's copy — so the next video starts better.

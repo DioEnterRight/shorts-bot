@@ -1,0 +1,112 @@
+{
+ "reference": "EN3",
+ "_note": "sentence windows estimated from Whisper small.en chunk timings (no text is stored: copyright). slot = structural role. shots = measured frame-difference segments.",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 4.3,
+   "slot": "hook",
+   "words": 14,
+   "you": 0
+  },
+  {
+   "t0": 4.3,
+   "t1": 9.4,
+   "slot": "escalation",
+   "words": 17,
+   "you": 0
+  },
+  {
+   "t0": 9.4,
+   "t1": 12.8,
+   "slot": "escalation",
+   "words": 11,
+   "you": 0
+  },
+  {
+   "t0": 12.8,
+   "t1": 19.1,
+   "slot": "escalation",
+   "words": 21,
+   "you": 2
+  },
+  {
+   "t0": 19.1,
+   "t1": 24.0,
+   "slot": "escalation",
+   "words": 16,
+   "you": 1
+  },
+  {
+   "t0": 24.0,
+   "t1": 27.3,
+   "slot": "escalation",
+   "words": 13,
+   "you": 1
+  },
+  {
+   "t0": 27.3,
+   "t1": 31.5,
+   "slot": "escalation",
+   "words": 16,
+   "you": 1
+  },
+  {
+   "t0": 31.5,
+   "t1": 34.0,
+   "slot": "reveal",
+   "words": 10,
+   "you": 1
+  },
+  {
+   "t0": 34.0,
+   "t1": 37.4,
+   "slot": "explain",
+   "words": 13,
+   "you": 0
+  },
+  {
+   "t0": 37.4,
+   "t1": 41.2,
+   "slot": "explain",
+   "words": 15,
+   "you": 0
+  },
+  {
+   "t0": 41.2,
+   "t1": 45.1,
+   "slot": "callback",
+   "words": 15,
+   "you": 0
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 4.7,
+   "camera": "travel"
+  },
+  {
+   "t0": 4.7,
+   "t1": 5.033,
+   "camera": "travel"
+  },
+  {
+   "t0": 5.033,
+   "t1": 45.033,
+   "camera": "drift"
+  }
+ ],
+ "transitions": [
+  {
+   "t": 4.7,
+   "frames": 2,
+   "kind": "cut"
+  },
+  {
+   "t": 5.033,
+   "frames": 1,
+   "kind": "cut"
+  }
+ ]
+}

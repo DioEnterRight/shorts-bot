@@ -1,0 +1,90 @@
+{
+ "$id": "cons-coins-hindi/ideas.schema.json",
+ "version": "2.0.0",
+ "title": "Exactly 6 pitches + pick (the ideas prompt asks for 6).",
+ "type": "object",
+ "required": [
+  "pitches",
+  "pick"
+ ],
+ "properties": {
+  "pitches": {
+   "type": "array",
+   "minItems": 6,
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "required": [
+     "reference",
+     "title_line",
+     "hook",
+     "strange_move",
+     "taunt",
+     "turn",
+     "market",
+     "numbers_sketch",
+     "callback",
+     "canonical_en",
+     "score"
+    ],
+    "properties": {
+     "reference": {
+      "type": "string",
+      "enum": [
+       "R1",
+       "R2",
+       "R3",
+       "R5"
+      ]
+     },
+     "title_line": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "hook": {
+      "type": "string",
+      "maxLength": 220
+     },
+     "strange_move": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "taunt": {
+      "type": "string",
+      "maxLength": 160
+     },
+     "turn": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "market": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "numbers_sketch": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "callback": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "canonical_en": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+     }
+    }
+   }
+  },
+  "pick": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 5
+  }
+ }
+}

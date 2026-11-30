@@ -13,3 +13,6 @@ client_secret*.json
 .claude/skills/animated-shorts-kit/code/src/videos/*
 !.claude/skills/animated-shorts-kit/code/src/videos/01_example/
 !.claude/skills/animated-shorts-kit/code/src/videos/_template/
+
+# channel-pack test assets (layer + mix per video)
+.claude/skills/animated-shorts-kit/code/public/cc_*/

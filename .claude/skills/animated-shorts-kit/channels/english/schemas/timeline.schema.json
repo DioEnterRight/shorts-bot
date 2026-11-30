@@ -1,0 +1,141 @@
+{
+ "$id": "cons-coins-english/timeline.schema.json",
+ "version": "2.0.0",
+ "title": "Frame-accurate edit decision list built by tools/timeline.py. All *_f are frames at fps; *_s seconds; both given.",
+ "type": "object",
+ "required": [
+  "reference",
+  "fps",
+  "duration_f",
+  "duration_s",
+  "voice_source",
+  "beats",
+  "captions",
+  "shots",
+  "overlays",
+  "acting",
+  "sfx",
+  "music",
+  "outro"
+ ],
+ "properties": {
+  "reference": {
+   "type": "string"
+  },
+  "fps": {
+   "type": "integer",
+   "enum": [
+    30
+   ]
+  },
+  "duration_f": {
+   "type": "integer",
+   "minimum": 30
+  },
+  "duration_s": {
+   "type": "number"
+  },
+  "voice_source": {
+   "type": "string"
+  },
+  "beats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "i",
+     "slot",
+     "start_f",
+     "end_f"
+    ]
+   }
+  },
+  "captions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "start_f",
+     "end_f",
+     "style",
+     "words"
+    ]
+   }
+  },
+  "shots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "beat",
+     "start_f",
+     "end_f",
+     "set",
+     "light",
+     "shot",
+     "move",
+     "transition_in",
+     "camera_keys"
+    ]
+   }
+  },
+  "overlays": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "beat",
+     "enter_f",
+     "enter_frames",
+     "exit_f",
+     "region"
+    ]
+   }
+  },
+  "acting": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "who",
+     "f",
+     "pose",
+     "expression"
+    ]
+   }
+  },
+  "sfx": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "f",
+     "name",
+     "gain_db"
+    ]
+   }
+  },
+  "music": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "f",
+     "cue",
+     "gain_db"
+    ]
+   }
+  },
+  "outro": {
+   "type": "object",
+   "required": [
+    "start_f",
+    "end_f",
+    "caption"
+   ]
+  }
+ }
+}

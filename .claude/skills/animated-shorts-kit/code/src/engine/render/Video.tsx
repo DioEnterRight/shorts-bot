@@ -1,33 +1,39 @@
-// BASIC render composition for the free kit: simple light rig + characters + set + captions.
-// (The premium version adds ink outlines, grading, AO, bloom, depth of field — not included.)
+// Render composition: light rig per time of day, soft shadows, set, characters (flat 2D in a lit 3D world), ink + focus +
+// grade (PostFX), dissolves, the channel's 2D layer (captions / pop-ups / bubbles / end card) and the audio mix.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, OffthreadVideo} from 'remotion';
 import '@fontsource/anton/400.css';
 import '@fontsource/noto-sans-devanagari/800.css';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
+import {ContactShadows, SoftShadows} from '@react-three/drei';
 import * as THREE from 'three';
-import {LOOK_LIGHT, LOOK_SKY} from '../look/look';
+import {LOOK_LIGHTS, LOOK_SKY, type Tod} from '../look/look';
+import {PostFX} from '../look/inkPass';
+import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
 import {TOTAL, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
-import {Character} from '../chars/rig';
+import {Character3} from '../chars/rig3d';
 import {WORDS, CAPS} from '@story/timeline';
+import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam}> = ({c}) => { const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c); return null; };   // characters live on a separate layer (NOINK)
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
-const Lights: React.FC<{at: THREE.Vector3}> = ({at}) => {
-  const L = LOOK_LIGHT, target = React.useMemo(() => new THREE.Object3D(), []);
+const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
+  const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day, target = React.useMemo(() => new THREE.Object3D(), []);
   target.position.set(at.x, 0, at.z);
   return (<>
     <primitive object={target} />
     <ambientLight intensity={L.ambI} color={L.amb} />
     <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI]} />
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
-      shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} />
+      shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} shadow-radius={4} />
+    {/* rim / back light: separates characters from the set like the reference renders */}
+    <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.sunI * 0.55} color={L.skyFill} />
   </>);
 };
 
@@ -48,23 +54,42 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
     fontSize: 74 * k, color: '#fff', WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', padding: `0 ${50 * k}px`}}>{txt}</div>;
 };
 
+/** time of day at real time rt (story look.ts TOD = [[start seconds, tod], ...]) */
+/** premium look (AO, depth of field on the subject, bloom, grade, vignette); env LOOK_FX=0 turns it off for fast previews */
+const LOOK_FX = (typeof process !== 'undefined' && process.env?.REMOTION_LOOK_FX) !== '0';
+export const todOf = (rt: number): Tod => { let t: Tod = TOD[0]?.[1] ?? 'day'; for (const [s, k] of TOD) if (rt >= s - 1e-6) t = k; return t; };
+const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width, height}) => {
+  const f = warp(rt) * 30, d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, vel = velocities(f, st), tod = todOf(rt), L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
+  return (
+    <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.25, far: 450}}>
+      <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
+      {L.fog && <fog attach="fog" args={L.fog} />}
+      <Rig c={cc} />
+      <SoftShadows size={18} samples={12} focus={0.6} />
+      <Lights at={cc.anchor} tod={tod} />
+      {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
+      <ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" />
+      <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
+      {st.people.map((p, i) => <Character3 key={i} c={p as any} f={f} cam={cam} vel={vel[i]} />)}
+      <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
+      {LOOK_FX && <PostFX focus={cc.anchor} width={width} />}
+    </ThreeCanvas>
+  );
+};
 export const Video: React.FC = () => {
-  const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30, f = warp(rt) * 30;
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, vel = velocities(f, st), fl = flashAt(rt);
+  const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30, fl = flashAt(rt);
+  // dissolve: [cut seconds, frames] -> the last frame of the outgoing shot fades out over the incoming one
+  const dz = DISSOLVES.find(([t, n]) => fr >= Math.round(t * 30) && fr < Math.round(t * 30) + n);
+  const u = dz ? (fr - Math.round(dz[0] * 30) + 1) / (dz[1] + 1) : 1;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
-      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.05, far: 450}}>
-        <color attach="background" args={[LOOK_SKY.day.cap]} />
-        <Rig c={cc} />
-        <Lights at={cc.anchor} />
-        <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />
-        {st.people.map((p, i) => <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
-        <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />
-      </ThreeCanvas>
+      <AbsoluteFill><Scene rt={rt} width={width} height={height} /></AbsoluteFill>
+      {dz && <AbsoluteFill style={{opacity: 1 - u}}><Scene rt={Math.round(dz[0] * 30 - 1) / 30} width={width} height={height} /></AbsoluteFill>}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
-      <Caption f={fr} width={width} height={height} />
+      {CAPTIONS && <Caption f={fr} width={width} height={height} />}
+      {(STORY_SET as any).LAYER && <AbsoluteFill><OffthreadVideo src={staticFile((STORY_SET as any).LAYER)} transparent muted /></AbsoluteFill>}
     </AbsoluteFill>
   );
 };

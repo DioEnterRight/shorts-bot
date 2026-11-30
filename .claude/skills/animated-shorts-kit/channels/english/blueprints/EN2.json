@@ -1,0 +1,202 @@
+{
+ "reference": "EN2",
+ "_note": "sentence windows estimated from Whisper small.en chunk timings (no text is stored: copyright). slot = structural role. shots = measured frame-difference segments.",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "slot": "hook",
+   "words": 12,
+   "you": 0
+  },
+  {
+   "t0": 3.1,
+   "t1": 10.6,
+   "slot": "reveal",
+   "words": 29,
+   "you": 1
+  },
+  {
+   "t0": 10.6,
+   "t1": 15.7,
+   "slot": "explain",
+   "words": 20,
+   "you": 0
+  },
+  {
+   "t0": 15.7,
+   "t1": 24.0,
+   "slot": "explain",
+   "words": 32,
+   "you": 2
+  },
+  {
+   "t0": 24.0,
+   "t1": 24.5,
+   "slot": "explain",
+   "words": 2,
+   "you": 0
+  },
+  {
+   "t0": 24.5,
+   "t1": 25.1,
+   "slot": "explain",
+   "words": 2,
+   "you": 0
+  },
+  {
+   "t0": 25.1,
+   "t1": 35.7,
+   "slot": "explain",
+   "words": 39,
+   "you": 0
+  },
+  {
+   "t0": 35.7,
+   "t1": 46.4,
+   "slot": "explain",
+   "words": 39,
+   "you": 0
+  },
+  {
+   "t0": 46.4,
+   "t1": 48.0,
+   "slot": "explain",
+   "words": 6,
+   "you": 0
+  },
+  {
+   "t0": 48.0,
+   "t1": 53.4,
+   "slot": "explain",
+   "words": 18,
+   "you": 0
+  },
+  {
+   "t0": 53.4,
+   "t1": 59.6,
+   "slot": "reveal",
+   "words": 21,
+   "you": 1
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 0.467,
+   "camera": "travel"
+  },
+  {
+   "t0": 0.467,
+   "t1": 2.3,
+   "camera": "travel"
+  },
+  {
+   "t0": 2.3,
+   "t1": 4.167,
+   "camera": "travel"
+  },
+  {
+   "t0": 4.167,
+   "t1": 10.467,
+   "camera": "drift"
+  },
+  {
+   "t0": 10.467,
+   "t1": 12.267,
+   "camera": "travel"
+  },
+  {
+   "t0": 12.267,
+   "t1": 16.433,
+   "camera": "travel"
+  },
+  {
+   "t0": 16.433,
+   "t1": 37.433,
+   "camera": "travel"
+  },
+  {
+   "t0": 37.433,
+   "t1": 40.2,
+   "camera": "travel"
+  },
+  {
+   "t0": 40.2,
+   "t1": 41.567,
+   "camera": "travel"
+  },
+  {
+   "t0": 41.567,
+   "t1": 44.933,
+   "camera": "travel"
+  },
+  {
+   "t0": 44.933,
+   "t1": 45.3,
+   "camera": "travel"
+  },
+  {
+   "t0": 45.3,
+   "t1": 59.5,
+   "camera": "travel"
+  }
+ ],
+ "transitions": [
+  {
+   "t": 0.467,
+   "frames": 3,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 2.3,
+   "frames": 17,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 4.167,
+   "frames": 9,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 10.467,
+   "frames": 14,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 12.267,
+   "frames": 1,
+   "kind": "cut"
+  },
+  {
+   "t": 16.433,
+   "frames": 18,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 37.433,
+   "frames": 12,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 40.2,
+   "frames": 29,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 41.567,
+   "frames": 18,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 44.933,
+   "frames": 6,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 45.3,
+   "frames": 8,
+   "kind": "whip/fast"
+  }
+ ]
+}

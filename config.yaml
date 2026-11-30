@@ -24,13 +24,13 @@ video:                    # vertical 1080x1920, 30 fps
   fps: 30
 
 # ------------------------------------------------------------
-#  BRAND — "@outrichguy" in the top-right corner of every frame; the last ~3 s: the main character says the follow
-#  line to camera while a FOLLOW card shows the channel name and the handle (pipeline/branding.py)
+#  BRAND — "@outrichguy" at the top-right inside the safe zone; the last 4 s: the end card (the story's comment
+#  question, like & follow @consandcoins + @outrichguy, the outrichguy.com card) over the empty opening place
 # ------------------------------------------------------------
 brand:
   corner_handle: "@outrichguy"
   channel_name: "Cons & Coins"
-  outro_seconds: 3
+  outro_seconds: 4
   outro:
     en: {caption: "Follow Cons & Coins and @outrichguy", spoken: "Follow Cons and Coins, and at out rich guy!"}
     hi: {caption: "Follow karo Cons & Coins aur @outrichguy", spoken: "Cons and Coins aur at out rich guy ko follow karo!"}
@@ -124,7 +124,6 @@ studio:
   judge: true               # scores the preview's contact sheets (10_JUDGE.md) with a FreeLLMAPI vision model (free)
   claude_judge: false       # true = Claude judges when FreeLLMAPI is not running (reads 8 images: many tokens)
   good_enough: 8            # judge overall score (1-10) at which the fix round is skipped
-  music_db: -13             # music bed vs voice (kit: 10-15 dB under the voice, never stops)
   sfx_db: -10               # sound effects vs voice (peaks capped under the voice)
   render_timeout_minutes: 60   # one render; the whole Make job stops at 120 min
 

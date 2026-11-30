@@ -1,0 +1,266 @@
+{
+ "reference": "R1",
+ "family": "hi_card",
+ "topic": "Agarbatti from temple flowers",
+ "canonical_en": "How a girl turned flowers thrown outside temples into incense sticks and kept Rs 30,000 in 30 days",
+ "title": "Agarbatti Wali 🌸 | 30 din mein ₹30,000",
+ "hero": {
+  "name": "Meena",
+  "role_id": "hero_girl",
+  "age": 21
+ },
+ "cast": [
+  {
+   "role": "hero",
+   "role_id": "hero_girl",
+   "name": "Meena"
+  },
+  {
+   "role": "mocker",
+   "role_id": "aunty",
+   "name": "phoolwali aunty"
+  },
+  {
+   "role": "pujari",
+   "role_id": "elder_farmer"
+  },
+  {
+   "role": "shopkeeper",
+   "role_id": "uncle_shirt"
+  }
+ ],
+ "ledger": {
+  "currency": "INR",
+  "items": [
+   {
+    "id": "sale",
+    "kind": "revenue",
+    "label": "agarbatti packet",
+    "qty": 1200,
+    "unit": "packet",
+    "unit_price": 40,
+    "amount": 48000,
+    "seller": "hero",
+    "buyer": "8 pooja dukaanein"
+   },
+   {
+    "id": "kharcha",
+    "kind": "cost",
+    "label": "seenk, masala, packet, auto",
+    "amount": 18000
+   }
+  ],
+  "net": 30000,
+  "context": [
+   {
+    "amount": 500,
+    "why": "nagar nigam fine per mandir for dumping flowers"
+   }
+  ],
+  "stock": [
+   {
+    "unit": "packet",
+    "total": 1200,
+    "lost": 0
+   }
+  ]
+ },
+ "beats": [
+  {
+   "slot": "hook",
+   "gist": "is ladki ne mandiron ke bahar phenke gaye baasi phoolon se,",
+   "set": "temple_stall",
+   "people": [
+    "hero"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "slot": "hook",
+   "gist": "sirf 30 din mein ₹30,000 kama liye!",
+   "set": "temple_stall",
+   "people": [
+    "hero"
+   ],
+   "seconds": 2.5
+  },
+  {
+   "slot": "context",
+   "gist": "shehar ke har mandir ke bahar roz 25 kilo phool aur maalaayein kude mein phenki jaati thi.",
+   "set": "temple_stall",
+   "people": [
+    "pujari"
+   ],
+   "seconds": 6.1
+  },
+  {
+   "slot": "context",
+   "gist": "aur nagar nigam har mandir par ₹500 ka jurmaana thok deta tha.",
+   "set": "temple_stall",
+   "people": [
+    "pujari"
+   ],
+   "seconds": 4.3
+  },
+  {
+   "slot": "hero",
+   "gist": "21 saal ki Meena ne 12 mandiron ke pujariyon se kaha,",
+   "set": "temple_stall",
+   "people": [
+    "hero",
+    "pujari"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "slot": "offer",
+   "gist": "phool mat phenko, main roz subah le jaaungi!",
+   "set": "temple_stall",
+   "people": [
+    "hero",
+    "pujari"
+   ],
+   "seconds": 2.9
+  },
+  {
+   "slot": "taunt",
+   "gist": "par gali ki phoolwaali aunty hansi,",
+   "set": "temple_stall",
+   "people": [
+    "mocker"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "slot": "taunt",
+   "gist": "baasi phoolon se ghar ka chulha jalega kya?",
+   "set": "temple_stall",
+   "people": [
+    "mocker"
+   ],
+   "seconds": 2.9
+  },
+  {
+   "slot": "silence",
+   "gist": "Meena ne kuch nahi kaha, bas agle din phir pahunch gayi.",
+   "set": "temple_stall",
+   "people": [
+    "hero"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "slot": "turn",
+   "gist": "doosre hafte khel badal gaya.",
+   "set": "workshop_yard",
+   "people": [
+    "hero"
+   ],
+   "seconds": 1.8
+  },
+  {
+   "slot": "process",
+   "gist": "usne phoolon ki pankhudiyan alag keen aur dhoop mein sukhaayi,",
+   "set": "workshop_yard",
+   "people": [
+    "hero"
+   ],
+   "seconds": 3.6
+  },
+  {
+   "slot": "process",
+   "gist": "phir grinder mein peeskar, koyle ke powder aur gond ke saath masala banaya,",
+   "set": "workshop_yard",
+   "people": [
+    "hero"
+   ],
+   "seconds": 4.6
+  },
+  {
+   "slot": "process",
+   "gist": "aur baans ki seenkon par belkar khushboodaar agarbattiyan bana deen!",
+   "set": "workshop_yard",
+   "people": [
+    "hero"
+   ],
+   "seconds": 3.6
+  },
+  {
+   "slot": "market",
+   "gist": "shehar ki pooja ki dukaanon ko sasti nahi, asli phoolon wali khushboo chahiye thi.",
+   "set": "bazaar_street",
+   "people": [
+    "hero",
+    "shopkeeper"
+   ],
+   "seconds": 5.0
+  },
+  {
+   "slot": "scale",
+   "gist": "Meena ne 1,200 packet banaaye aur ₹40 prati packet ke bhaav se",
+   "set": "workshop_yard",
+   "people": [
+    "hero"
+   ],
+   "seconds": 4.3
+  },
+  {
+   "slot": "revenue",
+   "gist": "8 dukaanon mein supply kar diye, kul bikri hui ₹48,000!",
+   "set": "bazaar_street",
+   "people": [
+    "hero",
+    "shopkeeper"
+   ],
+   "seconds": 3.6
+  },
+  {
+   "slot": "cost",
+   "gist": "seenk, masala, packet aur auto ka ₹18,000 kharcha kaatkar,",
+   "set": "desk_insert",
+   "people": [
+    "hero"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "slot": "net",
+   "gist": "Meena ki jeb mein bache poore ₹30,000!",
+   "set": "desk_insert",
+   "people": [
+    "hero"
+   ],
+   "seconds": 2.5
+  },
+  {
+   "slot": "callback",
+   "gist": "aunty ne sahi kaha tha, baasi phoolon se chulha nahi jalta,",
+   "set": "temple_stall",
+   "people": [
+    "hero",
+    "mocker"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "slot": "callback",
+   "gist": "par sahi haath mein aa jaayein, to poora ghar mehakta hai.",
+   "set": "temple_stall",
+   "people": [
+    "hero",
+    "mocker"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "slot": "moral",
+   "gist": "ise kehte hain baasi se khaas model!",
+   "set": "temple_stall",
+   "people": [
+    "hero",
+    "mocker"
+   ],
+   "seconds": 2.5
+  }
+ ]
+}

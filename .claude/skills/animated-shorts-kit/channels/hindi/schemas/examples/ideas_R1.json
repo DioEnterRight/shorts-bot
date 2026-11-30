@@ -1,0 +1,83 @@
+{
+ "pitches": [
+  {
+   "reference": "R1",
+   "title_line": "Agarbatti Wali 🌸",
+   "hook": "Is ladki ne mandiron ke bahar phenke baasi phoolon se 30 din mein ₹30,000 kama liye",
+   "strange_move": "12 mandiron se roz subah phool free mein uthaati hai",
+   "taunt": "Baasi phoolon se ghar ka chulha jalega kya?",
+   "turn": "doosre hafte petals sukhakar agarbatti",
+   "market": "pooja ki dukaanon ko asli phoolon ki khushboo chahiye",
+   "numbers_sketch": "1,200 × ₹40 = ₹48,000 − ₹18,000 = ₹30,000",
+   "callback": "chulha nahi jalta, par poora ghar mehakta hai",
+   "canonical_en": "temple flowers into incense, Rs 30,000 in 30 days",
+   "score": 8.5
+  },
+  {
+   "reference": "R5",
+   "title_line": "Pyaaz Wala 🧅",
+   "hook": "Ek ladke ne ₹60,000 karz lekar pyaaz ugaaye, mandi ne diye ₹8 kilo",
+   "strange_move": "poora pyaaz bechne ki jagah 3 mahine rokta hai",
+   "taunt": "Pyaaz to sabko rulaata hai, ab tu bhi ro le",
+   "turn": "Dada ki pyaaz-chaal",
+   "market": "baarish mein pyaaz mehnga",
+   "numbers_sketch": "3,600 × ₹32 = ₹1,15,200",
+   "callback": "tau ab poochhte hain kab tak rokoon",
+   "canonical_en": "onion storage beats panic selling",
+   "score": 8.0
+  },
+  {
+   "reference": "R3",
+   "title_line": "Tent Wala ⛺",
+   "hook": "Is ladke ne bina ek bhi shaadi kiye har mahine ₹38,000 shaadiyon se kamaaye",
+   "strange_move": "200 plastic kursiyan aur 2 tent kiraye pe",
+   "taunt": "Kursi pe baithke kamaayega kya?",
+   "turn": "shaadi ka season",
+   "market": "chhote ghar ki shaadiyan",
+   "numbers_sketch": "20 bookings × ₹2,400 = ₹48,000 − ₹10,000 = ₹38,000",
+   "callback": "kursi pe baithke hi kamaaya",
+   "canonical_en": "renting chairs and tents for small weddings",
+   "score": 7.0
+  },
+  {
+   "reference": "R2",
+   "title_line": "Chai Patti Wala ☕",
+   "hook": "Is ladke ne chai ki dukaanon ki use ki hui patti se mahine ke ₹27,000 kamaaye",
+   "strange_move": "15 chai thelon se raat ko patti uthaata hai",
+   "taunt": "Jhooti patti se kya chai banayega?",
+   "turn": "teesre hafte khaad",
+   "market": "chhat par gardening waale",
+   "numbers_sketch": "900 × ₹50 = ₹45,000 − ₹18,000 = ₹27,000",
+   "callback": "chai nahi banti, phool zaroor khilte hain",
+   "canonical_en": "used tea leaves into compost",
+   "score": 7.5
+  },
+  {
+   "reference": "R1",
+   "title_line": "Bura Wala 🪵",
+   "hook": "Is ladke ne aara machine ke bure se 40 din mein ₹36,000 kama liye",
+   "strange_move": "aara machine waalon se bura free mein uthaata hai",
+   "taunt": "Lakdi ki dhool se ghar sajaayega?",
+   "turn": "teesre hafte briquette",
+   "market": "dhaabe aur bhatti waale",
+   "numbers_sketch": "3,000 × ₹18 = ₹54,000 − ₹18,000 = ₹36,000",
+   "callback": "ghar nahi saja, chulha zaroor jala",
+   "canonical_en": "sawdust into fuel briquettes",
+   "score": 7.2
+  },
+  {
+   "reference": "R5",
+   "title_line": "Aam Wala 🥭",
+   "hook": "Ek ladke ne ₹80,000 karz lekar aam ka baagh theke pe liya",
+   "strange_move": "kachche aam mandi mein bechne ki jagah achaar",
+   "taunt": "Aam ka achaar banake karz chukaayega?",
+   "turn": "galti #2 ke baad achaar",
+   "market": "shehar ki dukaanein",
+   "numbers_sketch": "2,000 × ₹90 = ₹1,80,000",
+   "callback": "karz achaar se hi chukaa",
+   "canonical_en": "mango orchard lease saved by pickling",
+   "score": 6.8
+  }
+ ],
+ "pick": 0
+}

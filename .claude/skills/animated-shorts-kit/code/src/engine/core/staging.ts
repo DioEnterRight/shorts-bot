@@ -2,7 +2,7 @@
 // The story's stage(f) lives in '@story/stage' and uses these.
 import * as THREE from 'three';
 import {shotAt, TOTAL, sm01, type V3} from './clock';
-import type {PersonP} from '../chars/rig';
+import type {PersonP} from '../chars/person';
 import {LEG_DROP} from '../chars/charparts';
 import type {CarP, MeterP} from '../kits/downtown/street';
 import {stage} from '@story/stage';

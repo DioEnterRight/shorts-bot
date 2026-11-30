@@ -20,7 +20,7 @@ SLOTS = {'center': (0, 0), 'left': (-1.1, 0), 'right': (1.1, 0), 'far_left': (-2
          'back': (0, -1.0), 'back_left': (-0.75, -1.0), 'back_right': (0.75, -1.0),
          'front_left': (-0.8, 0.9), 'front_right': (0.8, 0.9)}
 MAX_PROP_HALF = 0.75     # a prop bigger than this (half width, m) only fits a back slot
-PACK_SCALE = {'city': 3.3, 'furniture': 0.45, 'restaurant': 0.45, 'dungeon': 0.33}   # = engine/kits/models/Model.tsx
+PACK_SCALE = {'city': 3.3, 'furniture': 0.45, 'restaurant': 0.45, 'dungeon': 0.33, 'thing': 1.0}   # = engine/kits/models/Model.tsx (+ parametric things)
 
 
 def _union(path, name):
@@ -30,10 +30,16 @@ def _union(path, name):
     return re.findall(r"'(\w+)'", m.group(1))
 
 
-ACTS = _union('chars/rig.tsx', 'ActName')
+ACTS = _union('chars/rig3d.tsx', 'Act3')
 WHO = _union('chars/charparts.ts', 'Who')
-EXPR = _union('chars/charparts.ts', 'Expr')
+EXPR = _union('chars/face3d.ts', 'Expr3')
 SPOTS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'spots.json').read_text()).items() if not k.startswith('_')}
+TOWN_SPOTS = set(SPOTS)
+# data-driven places (kits/places): Indian sets for the Hindi skill, pier / sea / night streets... for the English skill
+PLACES = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'places.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+SPOTS.update({k: {'p': v['p'], 'az': v['az'], 'max': v['max'], 'what': v['what']} for k, v in PLACES.items()})
+THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
+TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
 MAX_MODEL_SCENES = 2   # one model in at most 2 scenes: the same crate in every shot reads as lazy
 NOT_PROPS = re.compile(r'/(wall|floor|road|base|building|pillar|door|stairs|rubble|extractorhood|towelrail|kitchencounter|kitchencabinet)')
@@ -53,6 +59,15 @@ def _model_sizes():
 
 
 MODEL_SIZE = _model_sizes()
+# parametric things (kits/places/things.tsx) are props named 'thing/<kind>' with a colour and a short Roman label
+MODEL_INDEX.update({f'thing/{k}': k for k in THINGS})
+MODEL_SIZE.update({f'thing/{k}': tuple(v['size']) for k, v in THINGS.items()})
+
+
+def _label(x):
+    """in-world text: Roman only (the screen-script lock), <= 18 chars"""
+    t = re.sub(r'[^A-Za-z0-9 &+\-.,!%/]', '', str(x or '')).strip().upper()[:18]
+    return t or None
 
 
 def norm(s):
@@ -76,11 +91,12 @@ def beat_name(i):
     return f'b{i + 1:02d}'
 
 
-def scenes(spots):
-    """beat -> scene id: a new scene starts whenever the spot changes (that is a cut)"""
+def scenes(spots, cuts=None):
+    """beat -> scene id: a new scene starts whenever the spot changes (that is a cut); with `cuts` (plan "scene_on_cut")
+    a hard cut at the same spot starts a new scene too (skill videos cut between story beats in one place)"""
     out, n = [], -1
     for i, sp in enumerate(spots):
-        n += i == 0 or sp != spots[i - 1]
+        n += i == 0 or sp != spots[i - 1] or bool(cuts and cuts[i])
         out.append(f'{sp}#{n}')
     return out
 
@@ -97,7 +113,7 @@ class Plan:
         self.plan, self.beats, self.waivers = plan, beats, waivers or []
         self.problems, self.warnings = [], []
         self.cast = {}
-        self.scene = scenes([b.get('spot') for b in plan['beats']])   # beat -> scene id (a run of beats at one spot)
+        self.scene = scenes([b.get('spot') for b in plan['beats']], [b.get('cut') is True for b in plan['beats']] if plan.get('scene_on_cut') else None)
         self.people_at = {}      # (scene, slot) -> prop owner: a prop stays for its scene
         self.props = []          # [{name, model, p, ry, s, size}]
         self.sfx = []            # [[seconds, name]]
@@ -198,7 +214,7 @@ class Plan:
                 self.people_at[(self.scene[bi], slot)] = 'prop ' + name
                 names.add(name)
                 self.props.append({'name': name, 'model': model, 'p': self.place(spot, slot), 'ry': math.radians(turn + az),
-                                   's': float(pr.get('scale', 1)), 'size': (w, h, d), 'beat': bi,
+                                   's': float(pr.get('scale', 1)), 'size': (w, h, d), 'beat': bi, 'color': pr.get('color'), 'label': _label(pr.get('label')),
                                    'live': self.scene_span(self.scene[bi])})
 
     def stage_beat(self, bi, beat):
@@ -254,7 +270,11 @@ class Plan:
                     if tgt.get('at', 'center') in SLOTS:
                         tp = self.place(spot, tgt.get('at', 'center'))
                         extra.append(f'gaze: [{tp[0]}, 1, {tp[2]}]')
-            if pp.get('talk'):
+            tk = pp.get('talk')
+            if isinstance(tk, list) and tk:   # talk windows [[from s, to s], ...] (beat-relative): the mouth moves only while this person speaks
+                conds = ' || '.join(f'(lf >= {round(float(a) * 30)} && lf < {round(float(b) * 30)})' for a, b in tk)
+                extra.append(f'talk: {conds}')
+            elif tk:
                 extra.append('talk: true')
             ex = ''.join(', ' + e for e in extra)
             walk = pp.get('walk')
@@ -270,9 +290,9 @@ class Plan:
                 t0 = self.time(f'{where} walk', walk.get('start', 'start'), bi, 'local')
                 used[to] = role
                 here[role] = p1
-                out.append(f"{{ const [p, w] = go(lf, {p0}, {p1}, {t0}, {round(secs * 30)}); P.push({{who: '{self.cast[role]}', p, ...walking({q}, w){ex}}}); }}")
+                out.append(f"{{ const [p, w] = go(lf, {p0}, {p1}, {t0}, {round(secs * 30)}); P.push({{who: '{self._who(role)}' as any, p, ...walking({q}, w){ex}}}); }}")
             else:
-                out.append(f"P.push({{who: '{self.cast[role]}', p: {p0}, ...{q}{ex}}});")
+                out.append(f"P.push({{who: '{self._who(role)}' as any, p: {p0}, ...{q}{ex}}});")
         return out, here
 
     def camera_beat(self, bi, beat, here, new_take):
@@ -297,7 +317,7 @@ class Plan:
                 if kind in ('', 'arms', 'hand'):
                     if arg not in here:
                         self.bad(where, f'{arg!r} is not on stage in this beat'); continue
-                    subs.append((kind + ':' if kind else '') + self.cast[arg])
+                    subs.append((kind + ':' if kind else '') + self._who(arg))
                 elif kind == 'prop':
                     if arg not in props:
                         self.bad(where, f'prop {arg!r} does not exist'); continue
@@ -377,7 +397,7 @@ class Plan:
         if self.problems:
             return None
         return {'stage.ts': self._stage(cases), 'takes.ts': self._takes(takes, flashes, kicks), 'set.tsx': self._set(),
-                'solids.ts': self._solids(), 'look.ts': (CODE / 'src/videos/_template/look.ts').read_text(),
+                'solids.ts': self._solids(), 'look.ts': self._look(),
                 'tsconfig.json': (CODE / 'src/videos/_template/tsconfig.json').read_text(), 'ENGINE': 'engine v1\n',
                 'sfx.json': json.dumps(self.sfx), 'keymap.json': json.dumps(self.keymap)}
 
@@ -389,10 +409,12 @@ class Plan:
         return f"""// GENERATED by engine/tools/plan.py from plan.json: edit the plan, not this file.
 import {{TOTAL, shotAt, W, type V3}} from '../../engine/core/clock';
 import {{autoGaze}} from '../../engine/core/staging';
-import {{PersonP, seq}} from '../../engine/chars/rig';
+import {{PersonP, seq}} from '../../engine/chars/person';
+import {{registerLook}} from '../../engine/chars/charparts';
 import type {{CarP, MeterP, Things}} from '../../engine/kits/downtown/street';
 import type {{CartP}} from '../../engine/kits/grocery/store';
 export {{TOTAL, shotAt}};
+{self._costumes()}
 export type Stage = {{people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number}};
 const sm = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 /** walk from a to b: starts at local frame f0, takes n frames -> [position, walking now] */
@@ -407,6 +429,16 @@ export function stage(f: number): Stage {{
   return {{people: P, carts: [], extra: [], cars: [], meters: [], things: {{}}, clock: 9 + f / 30 / 120, nStoryCars: 0}};
 }}
 """
+
+    def _who(self, role):
+        return self.cast[role] + ('_c' if role in (self.plan.get('costumes') or {}) else '')
+
+    def _costumes(self):
+        out = []
+        for role, cos in (self.plan.get('costumes') or {}).items():
+            if role in self.cast and isinstance(cos, dict):
+                out.append(f"registerLook('{self.cast[role]}_c', '{self.cast[role]}', {json.dumps(cos)});")
+        return '\n'.join(out)
 
     def _takes(self, takes, flashes, kicks):
         props = ',\n  '.join(f"{p['name']}: [[{p['p'][0]}, {round(p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
@@ -427,42 +459,87 @@ export const WHIPS: Whip[] = [];
 export const FLASHES: Flash[] = [{', '.join(flashes)}];
 """
 
+    def _spots_used(self):
+        used = []
+        for b in self.plan['beats']:
+            if b.get('spot') in SPOTS and b.get('spot') not in used:
+                used.append(b.get('spot'))
+        return [u for u in used if u in TOWN_SPOTS], [u for u in used if u in PLACES]
+
     def _set(self):
-        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in self.props)
+        town, places = self._spots_used()
+        th = [p for p in self.props if p['model'].startswith('thing/')]
+        md = [p for p in self.props if not p['model'].startswith('thing/')]
+        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in md)
+        ts = ',\n  '.join(f"{{kind: '{p['model'][6:]}', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
+                           + (f", color: {json.dumps(p['color'])}" if p.get('color') else '') + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
+                           + f", {_live(p)}}}" for i, p in enumerate(th))
+        town_jsx = '<Set m={d} f={f} /><Town tod={tod} /><StreetClock hours={st.clock} />' if town else ''
+        imports = ("import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';\nimport {Town, StreetClock} from '../../engine/kits/downtown/town';\n" if town
+                   else "type Mats = null;\n")
         return f"""// GENERATED by engine/tools/plan.py from plan.json: edit the plan, not this file.
 import React from 'react';
 import * as THREE from 'three';
 import type {{Tod}} from '../../engine/look/look';
-import {{useMats, Set, type Mats}} from '../../engine/kits/grocery/store';
-import {{Town, StreetClock}} from '../../engine/kits/downtown/town';
-import {{Models, type ModelP}} from '../../engine/kits/models/Model';
+{imports}import {{Models, type ModelP}} from '../../engine/kits/models/Model';
+import {{Places}} from '../../engine/kits/places/places';
+import {{Things, type ThingP}} from '../../engine/kits/places/things';
 import {{S}} from '../../engine/core/clock';
 import type {{Stage}} from './stage';
 export const AUDIO: {{voice: string | null; bed: string | null}} = {{voice: null, bed: null}};   // the pipeline mixes the sound after the render
-export const useSetData = () => useMats();
+export const useSetData = (): Mats => {'useMats()' if town else 'null'};
 const MODELS: (ModelP & {{f0: number; f1: number}})[] = [   // f0-f1: old frames of the prop's scene
   {ms}
 ];
+const THINGS: (ThingP & {{f0: number; f1: number}})[] = [
+  {ts}
+];
+const PLACES: string[] = {json.dumps(places)};
 type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
-export const SetBefore: React.FC<P> = ({{d, f, st, tod}}) => (<>
-  <Set m={{d}} f={{f}} /><Town tod={{tod}} /><StreetClock hours={{st.clock}} /><Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} />
+export const SetBefore: React.FC<P> = ({{d, f, st, cam, tod}}) => (<>
+  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}} /><Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
 </>);
 export const SetAfter: React.FC<P> = () => null;
 """
 
+    def _look(self):
+        tod, last, dz = [], None, []
+        for bi, b in enumerate(self.plan['beats']):
+            t = b.get('light') if b.get('light') in TODS else (last or 'day')
+            if t != last:
+                tod.append(f"[R.{beat_name(bi)}, '{t}']"); last = t
+            e = b.get('edit')
+            if bi > 0 and e == 'dissolve':
+                dz.append(f"[R.{beat_name(bi)}, {int(b.get('edit_frames', 4))}]")
+        cap = 'false' if self.plan.get('captions') is False else 'true'
+        return f"""// GENERATED by engine/tools/plan.py: light per beat, soft edits, caption switch.
+import type {{Tod}} from '../../engine/look/look';
+import {{SHOT_REAL as R}} from './timeline';
+export const TOD: [number, Tod][] = [{', '.join(tod) or "[0, 'day']"}];
+export const INTERIOR = {{shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
+  lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]}};
+export const MOOD = (_f: number) => 0;
+export const DISSOLVES: [number, number][] = [{', '.join(dz)}];
+export const CAPTIONS = {cap};
+"""
+
     def _solids(self):
+        town, places = self._spots_used()
+        town, places = 'true' if town else 'false', json.dumps(places)
         boxes = ',\n  '.join(f"[{p['p'][0] - p['size'][0] / 2:.3f}, {p['p'][0] + p['size'][0] / 2:.3f}, 0, {p['size'][1]:.3f}, "
                              f"{p['p'][2] - p['size'][2] / 2:.3f}, {p['p'][2] + p['size'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]" for p in self.props)
         return f"""// GENERATED by engine/tools/plan.py from plan.json: solids for the checkers (town + the plan's props) and gate waivers.
 import {{townSolids}} from '../../engine/kits/downtown/townData';
 import {{storeSolids}} from '../../engine/kits/grocery/storeData';
+import {{placeSolids}} from '../../engine/kits/places/places';
 import {{S}} from '../../engine/core/clock';
 type Box = [number, number, number, number, number, number, string, [number, number]?];   // optional: old-frame window (a scene's prop)
 const PROP_SOLIDS: Box[] = [
   {boxes}
 ];
-export const SOLIDS: Box[] = [...townSolids(), ...storeSolids(), ...PROP_SOLIDS];
-export const LOGIC_SOLIDS: Box[] = [...townSolids(), ...storeSolids()].filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')).concat(PROP_SOLIDS);
+const SET: Box[] = [...({town} ? [...townSolids(), ...storeSolids()] : []), ...placeSolids({places})];
+export const SOLIDS: Box[] = [...SET, ...PROP_SOLIDS];
+export const LOGIC_SOLIDS: Box[] = SET.filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')).concat(PROP_SOLIDS);
 export const GATE_WAIVERS: {{key: string; kind: string; why: string}}[] = {json.dumps(self.waivers)};
 """
 
@@ -571,7 +648,7 @@ def normalize(plan, beats):
         if s2 != sp:
             fix(f'beat {i + 1}', f'spot {sp!r} -> {s2}')
         spots_of.append(s2)
-    scene_of = scenes(spots_of)   # props live in one scene (a run of beats at one spot), not the whole video
+    scene_of = scenes(spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve') for b in B] if plan.get('scene_on_cut') else None)   # props live in one scene
     person_slots = {}
     for i, b in enumerate(B):
         for p in b.get('people') or []:
@@ -590,13 +667,15 @@ def normalize(plan, beats):
             if not isinstance(pr, dict):
                 continue
             where = f'{where0} prop {j + 1}'
+            if pr.get('thing') and not pr.get('model'):
+                pr = {**pr, 'model': 'thing/' + str(pr['thing'])}
             model = _model(pr.get('model'))
             if not model:
                 fix(where, f'unknown model {pr.get("model")!r}: dropped'); continue
             if model != pr.get('model'):
                 fix(where, f'model {pr.get("model")!r} -> {model}')
             seen = model_scenes.setdefault(model, set())
-            if scene_of[i] not in seen and len(seen) >= MAX_MODEL_SCENES:
+            if scene_of[i] not in seen and len(seen) >= MAX_MODEL_SCENES and not (model.startswith('thing/') and (pr.get('label') or pr.get('story'))):   # the story's product / a thing the script names may recur
                 fix(where, f'{model} is already in {len(seen)} scenes: dropped (vary the props)'); continue
             seen.add(scene_of[i])
             raw = re.sub(r'[^a-z0-9_]', '_', str(pr.get('name') or model.split('/')[1]).lower()).strip('_') or 'prop'
@@ -633,7 +712,13 @@ def normalize(plan, beats):
                 fix(where, f'slot {pr.get("at")!r} -> {slot}' + (' (taken)' if pr.get('at') in taken else ''))
             prop_at.setdefault(scene_of[i], {})[slot] = name
             prop_names.add(name)
-            props.append({'name': name, 'model': model, 'at': slot, 'turn': turn, 'scale': scale})
+            q = {'name': name, 'model': model, 'at': slot, 'turn': turn, 'scale': scale}
+            if model.startswith('thing/'):
+                if pr.get('color'):
+                    q['color'] = str(pr['color'])[:16]
+                if _label(pr.get('label')):
+                    q['label'] = _label(pr.get('label'))
+            props.append(q)
         props_of.append(props)
         renames.append(rename)
 
@@ -646,6 +731,14 @@ def normalize(plan, beats):
                 b2[k] = str(b[k])[:120]
         b2['cut'] = b.get('cut') is True
         b2['flash'] = b.get('flash') is True
+        if b.get('light') in TODS:
+            b2['light'] = b['light']
+        if b.get('edit') in ('cut', 'dissolve', 'whip'):
+            b2['edit'] = b['edit']
+            if b['edit'] == 'cut':
+                b2['cut'] = True
+            if b.get('edit_frames'):
+                b2['edit_frames'] = max(2, min(8, int(b['edit_frames'])))
         props, rename = props_of[i], renames[i]
         b2['props'] = props
         # people
@@ -680,7 +773,11 @@ def normalize(plan, beats):
             acts.sort(key=lambda a: _secs(a[0], beats[i]))
             q['acts'] = acts or [['start', 'idle', 'neutral']]
             q['look'] = p.get('look', 'auto')
-            if p.get('talk'):
+            if isinstance(p.get('talk'), list):
+                win = [[float(a), float(b)] for a, b in (w for w in p['talk'] if isinstance(w, (list, tuple)) and len(w) == 2) if float(b) > float(a)]
+                if win:
+                    q['talk'] = win
+            elif p.get('talk'):
                 q['talk'] = True
             w = p.get('walk')
             if isinstance(w, dict) and w.get('to'):
@@ -764,7 +861,7 @@ def normalize(plan, beats):
         if not kept:
             fix(where0, 'nothing to film: the beat continues the previous one')
             if clean_beats:
-                b2 = copy.deepcopy(clean_beats[-1]); b2['props'] = []; b2['cut'] = b2['flash'] = False
+                b2 = copy.deepcopy(clean_beats[-1]); b2['props'] = []; b2['cut'] = b2['flash'] = False; b2.pop('edit', None)
                 b2['camera'] = [dict(b2['camera'][-1], at='start')] if b2['camera'] else []
         # sound + hits
         sfx = []
@@ -780,7 +877,16 @@ def normalize(plan, beats):
         if b.get('hit'):
             b2['hit'] = _fix_time(b['hit'], beats[i], fix, where0)
         clean_beats.append(b2)
-    return {'cast': clean_cast, 'beats': clean_beats}, fixes
+    out = {'cast': clean_cast, 'beats': clean_beats}
+    if plan.get('scene_on_cut'):
+        out['scene_on_cut'] = True
+    if isinstance(plan.get('costumes'), dict):   # per-video clothes: only known Look fields, simple values
+        ok = {'outfit', 'hat', 'hatCol', 'hatBand', 'main', 'second', 'accent', 'pants', 'apron', 'glasses', 'mustache', 'mask', 'lungi', 'check', 'dupatta', 'hair', 'hairStyle'}
+        out['costumes'] = {r: {k: v for k, v in c.items() if k in ok and isinstance(v, (str, bool))} for r, c in plan['costumes'].items()
+                           if r in clean_cast and isinstance(c, dict)}
+    if plan.get('captions') is False:
+        out['captions'] = False
+    return out, fixes
 
 
 def _secs(t, beat):

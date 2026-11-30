@@ -1,0 +1,70 @@
+{
+  "mistakes": [],
+  "scores100": {
+    "hook": 8,
+    "story": 7,
+    "retention": 6,
+    "characters": 4,
+    "animation": 3,
+    "depth": 2,
+    "camera": 4,
+    "light": 2,
+    "graphics": 6,
+    "typography": 4,
+    "audio": 5,
+    "sfx": 3,
+    "editing": 5,
+    "continuity": 4,
+    "post_caption": 3,
+    "description": 3,
+    "technical": 5,
+    "fidelity": 6
+  },
+  "total": 80,
+  "hard_fails": [],
+  "defects": [
+    {
+      "t": 3.5,
+      "beat": 1,
+      "issue": "hero is under 20 % of frame height while the ₹ card lands",
+      "change": "beat 2 camera: end the push at MS (size MS, push 1.08) so the hero is >= 30 % tall on the word ₹30,000"
+    },
+    {
+      "t": 41.0,
+      "beat": 12,
+      "issue": "process insert holds 4.1 s with no movement",
+      "change": "beat 12: add a second camera key at word:agarbattiyan (push 1.06) and the pose 'present'"
+    },
+    {
+      "t": 66.0,
+      "beat": 16,
+      "issue": "ledger row 'kharcha' appears 0.4 s after the word",
+      "change": "beat 16 overlay at word:₹18,000 is correct; fix the caption timing offset in the compiler, not the plan"
+    }
+  ],
+  "verdict": "ship",
+  "scores": {
+    "characters": 7,
+    "world": 7,
+    "light": 7,
+    "camera": 7,
+    "logic": 8,
+    "overall": 8
+  },
+  "reasons": {
+    "characters": "Indian cast reads clearly, costume = role",
+    "world": "temple and bazaar sets specific",
+    "light": "flat but consistent",
+    "camera": "one static stretch in the process",
+    "logic": "every line shown",
+    "overall": "maths and callback land"
+  },
+  "fix": [
+    {
+      "beat": 2,
+      "issue": "hero small on the hook number",
+      "change": "end the push at MS"
+    }
+  ],
+  "reference": "R1"
+}

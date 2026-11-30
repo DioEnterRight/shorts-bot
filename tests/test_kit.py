@@ -41,7 +41,8 @@ def vdir(request, tmp_path, sample):
 
 def test_skill_is_the_single_head_skill():
     skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir())
-    assert skills == ["animated-shorts-kit"]
+    ours = [s for s in skills if not s.startswith("remotion-")]   # remotion-*: Remotion's official skills (skills-lock.json)
+    assert ours == ["animated-shorts-kit"]
     text = (KIT / "SKILL.md").read_text(encoding="utf-8")
     front = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
     assert front and front.group(1) == "animated-shorts-kit" and len(front.group(2)) <= 1024
@@ -88,7 +89,7 @@ def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     b[0]["people"][0]["at"] = "middle"                                        # unknown slot
     b[1]["camera"][1]["at"] = "word:zebra"                                    # not a word of that beat
     b[2]["camera"][0]["size"] = "EWS"                                         # too wide indoors
-    b[3]["people"][0]["acts"][0][1] = "dance"                                 # unknown action
+    b[3]["people"][0]["acts"][0][1] = "moonwalk"                              # unknown action
     b[1]["props"] = [{"name": "car", "model": "city/car_sedan", "at": "right"},
                      {"name": "bills", "model": "dungeon/coin_stack_large", "at": "center"}]   # big prop, slot of a person
     b[3]["props"] = [{"name": "bills", "model": "coin_stack_small", "at": "center"}]           # dup name, short model name
@@ -100,7 +101,7 @@ def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     assert problems == [] and files
     fixes = "\n".join(w for w in warnings if w.startswith("FIX "))
     for needle in ("cast extra", "beat 1 person 1: slot 'middle'", "beat 2 camera 2: 'zebra' is not said", "EWS does not fit",
-                   "'dance'", "city/car_sedan is too big", "name 'bills' -> bills_2", "model 'coin_stack_small' -> dungeon/coin_stack_small",
+                   "'moonwalk'", "city/car_sedan is too big", "name 'bills' -> bills_2", "model 'coin_stack_small' -> dungeon/coin_stack_small",
                    "look 'right' -> auto", "sound 'clock_tick' -> tick", "'prop:clock' is not a prop here",
                    "under 0.8 s after the previous one"):
         assert needle in fixes, needle

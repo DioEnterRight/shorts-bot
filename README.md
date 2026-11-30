@@ -39,25 +39,29 @@ judge scores of each version. You are the final judge.
 | Explainer vs. story | `themes → <name> → share` |
 | Narrator / pace | `languages → en/hi → edge_voice`, `edge_rate`, `words_per_second` |
 | Who directs, repairs, judges | `studio` (+ `freellm`, see FREELLM_SETUP.md) |
-| Music / SFX level | `studio → music_db`, `sfx_db` |
+| SFX level | `studio → sfx_db` (music is ducked automatically under the voice) |
 | YouTube auto vs manual | `publish → youtube_mode`: `api` / `manual` / `off` |
 
 ## 🎨 How a video is made — one head skill
 
 Everything lives in **`.claude/skills/animated-shorts-kit/`** — the head skill every AI follows (Claude and the free
-models): story formula, 20 characters, a 1930s downtown + grocery + workshop world with 27 named spots, 324 free 3D
-props (coins, gold, furniture, cars…), measured camera grammar, the shot-plan format, the checks and the judge.
-Start at its `SKILL.md`; `references/08_OUR_PIPELINE.md` explains this repo.
+models). Start at its `SKILL.md`; **`references/11_MISTAKES.md`** lists every mistake already made and is read first
+by the director and checked first by the judge.
 
-1. Claude: idea + script (one line = one beat).
-2. Free model (FreeLLMAPI) = **director**: a shot plan per beat (where people stand, what they do, where the camera goes,
-   which word it lands on). Code compiles it onto the kit engine (Three.js + Remotion).
-3. The kit's **gates** check every frame (faces cut, people in walls, camera inside a shelf…). Code repairs the director's
-   small mistakes and tries camera variations itself; what is left goes back to the director, and if the free model
-   can't finish, Claude (Opus) takes over.
-4. A preview renders; contact sheets every 0.5 s go to a free vision **judge**; one fix round; the higher score wins.
-5. Final render on the GitHub runner (CPU, ~20-40 min) + sound mix at -14 LUFS.
-Only if Claude's rescue also fails is that Short made by the old flat 2D engine (`toon2d/`), so a video always ships.
+Inside: story formula, one character design (flat 2D characters in a lit 3D world, 40 cast ids, costumes per story),
+28 places + 44 parametric props + 324 KayKit props, light rigs per time of day, ink + focus + grade, measured camera
+grammar, the shot-plan format, checks, judge, and the **English and Hindi channel packs** (`channels/`).
+
+1. Claude: idea + script (one line = one beat; the hero is named; plurals and objects are literal).
+2. Free model (FreeLLMAPI) = **director**: a shot plan per beat, mistakes list first. Code compiles it onto the engine.
+3. The kit's **gates** check every frame (faces cut, people in walls, camera inside a shelf…). Code repairs small
+   mistakes itself; what is left goes back to the director, then to Claude (Opus).
+4. A preview renders; contact sheets every 0.5 s go to a free vision **judge**, which checks the mistakes list
+   first (any hit caps its score at 4); one fix round; the higher score wins.
+5. Final render on the GitHub runner + sound mix at -14 LUFS (music ducked 22 dB under the voice, a mix that buries
+   the voice fails the run), the @outrichguy tag inside the safe zone and a 4 s end card: the story's own comment
+   question, like & follow @consandcoins + @outrichguy, and the outrichguy.com card.
+Only if Claude's rescue also fails is that Short made by the flat 2D engine (`toon2d/`), so a video always ships.
 
 ## 🇮🇳 English + Hindi
 
@@ -117,3 +121,8 @@ Open **Actions → the red ❌ run** → read the last lines.
 | `No video ready` | the Make run failed — fix it, then run Make video |
 | `Could not push bot state` / permission errors | Settings → Actions → General → Workflow permissions → **Read and write** |
 | `YouTube API uploads are staying private` (issue) | audit not approved yet → set `youtube_mode: manual` |
+
+## ⚖️ License
+
+All rights reserved — see [LICENSE](LICENSE). The code is public only so GitHub Actions runs free; nobody may use,
+copy, modify or redistribute it without written permission.

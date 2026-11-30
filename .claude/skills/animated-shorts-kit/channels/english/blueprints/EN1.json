@@ -1,0 +1,367 @@
+{
+ "reference": "EN1",
+ "_note": "sentence windows estimated from Whisper small.en chunk timings (no text is stored: copyright). slot = structural role. shots = measured frame-difference segments.",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "slot": "hook",
+   "words": 10,
+   "you": 0
+  },
+  {
+   "t0": 3.1,
+   "t1": 7.4,
+   "slot": "quote",
+   "words": 14,
+   "you": 0
+  },
+  {
+   "t0": 7.4,
+   "t1": 9.6,
+   "slot": "escalation",
+   "words": 7,
+   "you": 0
+  },
+  {
+   "t0": 9.6,
+   "t1": 11.4,
+   "slot": "escalation",
+   "words": 6,
+   "you": 0
+  },
+  {
+   "t0": 11.4,
+   "t1": 15.8,
+   "slot": "escalation",
+   "words": 14,
+   "you": 0
+  },
+  {
+   "t0": 15.8,
+   "t1": 17.0,
+   "slot": "escalation",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 17.0,
+   "t1": 20.1,
+   "slot": "escalation",
+   "words": 10,
+   "you": 0
+  },
+  {
+   "t0": 20.1,
+   "t1": 22.6,
+   "slot": "escalation",
+   "words": 8,
+   "you": 0
+  },
+  {
+   "t0": 22.6,
+   "t1": 23.5,
+   "slot": "escalation",
+   "words": 3,
+   "you": 0
+  },
+  {
+   "t0": 23.5,
+   "t1": 24.7,
+   "slot": "escalation",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 24.7,
+   "t1": 26.6,
+   "slot": "escalation",
+   "words": 6,
+   "you": 0
+  },
+  {
+   "t0": 26.6,
+   "t1": 29.4,
+   "slot": "escalation",
+   "words": 9,
+   "you": 0
+  },
+  {
+   "t0": 29.4,
+   "t1": 30.7,
+   "slot": "escalation",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 30.7,
+   "t1": 34.5,
+   "slot": "escalation",
+   "words": 12,
+   "you": 0
+  },
+  {
+   "t0": 34.5,
+   "t1": 36.7,
+   "slot": "escalation",
+   "words": 7,
+   "you": 0
+  },
+  {
+   "t0": 36.7,
+   "t1": 37.7,
+   "slot": "escalation",
+   "words": 3,
+   "you": 0
+  },
+  {
+   "t0": 37.7,
+   "t1": 38.9,
+   "slot": "cliff",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 38.9,
+   "t1": 40.2,
+   "slot": "cliff",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 40.2,
+   "t1": 41.4,
+   "slot": "cliff",
+   "words": 4,
+   "you": 0
+  },
+  {
+   "t0": 41.4,
+   "t1": 42.1,
+   "slot": "cliff",
+   "words": 2,
+   "you": 0
+  },
+  {
+   "t0": 42.1,
+   "t1": 43.0,
+   "slot": "cliff",
+   "words": 3,
+   "you": 0
+  },
+  {
+   "t0": 43.0,
+   "t1": 45.9,
+   "slot": "cliff",
+   "words": 9,
+   "you": 0
+  },
+  {
+   "t0": 45.9,
+   "t1": 48.7,
+   "slot": "reveal",
+   "words": 9,
+   "you": 1
+  },
+  {
+   "t0": 48.7,
+   "t1": 53.0,
+   "slot": "explain",
+   "words": 15,
+   "you": 0
+  },
+  {
+   "t0": 53.0,
+   "t1": 57.0,
+   "slot": "explain",
+   "words": 14,
+   "you": 0
+  },
+  {
+   "t0": 57.0,
+   "t1": 60.2,
+   "slot": "callback",
+   "words": 11,
+   "you": 0
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 3.2,
+   "camera": "travel"
+  },
+  {
+   "t0": 3.2,
+   "t1": 4.3,
+   "camera": "travel"
+  },
+  {
+   "t0": 4.3,
+   "t1": 4.733,
+   "camera": "travel"
+  },
+  {
+   "t0": 4.733,
+   "t1": 10.067,
+   "camera": "drift"
+  },
+  {
+   "t0": 10.067,
+   "t1": 11.967,
+   "camera": "drift"
+  },
+  {
+   "t0": 11.967,
+   "t1": 26.467,
+   "camera": "drift"
+  },
+  {
+   "t0": 26.467,
+   "t1": 28.4,
+   "camera": "travel"
+  },
+  {
+   "t0": 28.4,
+   "t1": 31.8,
+   "camera": "drift"
+  },
+  {
+   "t0": 31.8,
+   "t1": 34.533,
+   "camera": "travel"
+  },
+  {
+   "t0": 34.533,
+   "t1": 37.7,
+   "camera": "travel"
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.733,
+   "camera": "drift"
+  },
+  {
+   "t0": 41.733,
+   "t1": 42.8,
+   "camera": "drift"
+  },
+  {
+   "t0": 42.8,
+   "t1": 44.133,
+   "camera": "static"
+  },
+  {
+   "t0": 44.133,
+   "t1": 46.767,
+   "camera": "static"
+  },
+  {
+   "t0": 46.767,
+   "t1": 48.767,
+   "camera": "static"
+  },
+  {
+   "t0": 48.767,
+   "t1": 52.633,
+   "camera": "travel"
+  },
+  {
+   "t0": 52.633,
+   "t1": 54.8,
+   "camera": "static"
+  },
+  {
+   "t0": 54.8,
+   "t1": 60.133,
+   "camera": "travel"
+  }
+ ],
+ "transitions": [
+  {
+   "t": 3.2,
+   "frames": 20,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 4.3,
+   "frames": 3,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 4.733,
+   "frames": 3,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 10.067,
+   "frames": 20,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 11.967,
+   "frames": 12,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 26.467,
+   "frames": 26,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 28.4,
+   "frames": 14,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 31.8,
+   "frames": 13,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 34.533,
+   "frames": 1,
+   "kind": "cut"
+  },
+  {
+   "t": 37.7,
+   "frames": 6,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 41.733,
+   "frames": 1,
+   "kind": "cut"
+  },
+  {
+   "t": 42.8,
+   "frames": 1,
+   "kind": "cut"
+  },
+  {
+   "t": 44.133,
+   "frames": 16,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 46.767,
+   "frames": 14,
+   "kind": "dissolve/long"
+  },
+  {
+   "t": 48.767,
+   "frames": 2,
+   "kind": "cut"
+  },
+  {
+   "t": 52.633,
+   "frames": 5,
+   "kind": "whip/fast"
+  },
+  {
+   "t": 54.8,
+   "frames": 9,
+   "kind": "dissolve/long"
+  }
+ ]
+}

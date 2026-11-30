@@ -62,5 +62,15 @@ Reply with ONLY one JSON object, no markdown fences, no comments, exactly this s
   "scenes": [
     {{"line": "spoken words", "visual": "what we see", "emphasis": "word", "caption": "Hindi videos only (see language rules); omit otherwise"}}
   ],
+  "comment_hook": "ONE end-card question about THIS story's twist or strangest detail, <= 14 words, ends with ?; written like the on-screen captions; never a stock line",
+  "comment_hook_spoken": "the same question written the way the voice reads it (Hindi videos: like the lines)",
   "playbook_update": "{playbook_field_hint}"
 }}
+
+## Mistakes already made (animated-shorts-kit/references/11_MISTAKES.md) - do not repeat them
+- M15 Introduce the hero by name the first time ("Name the Role"; the story's real name when it has one); important
+  actions say who acts, not a bare "he / she / usne".
+- M10 Plurals and numbers are literal: "three robbers" means three people on screen.
+- M11 A line about an object (a bolt, a clock, a dial) is a shot of that object - write it so.
+- M09 Say where each moment happens (inside the vault, at the counter) - the picture follows the words.
+- M16 Every line must be showable with the sound off. M49: no invented facts, numbers, dates or names.

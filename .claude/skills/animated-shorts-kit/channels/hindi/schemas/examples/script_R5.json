@@ -1,0 +1,1221 @@
+{
+  "reference": "R5",
+  "family": "hi_headline",
+  "lang": "hi",
+  "topic": "Onion storage instead of panic selling",
+  "canonical_en": "How a young farmer offered Rs 8 a kilo for onions stored them for three months and cleared his loan",
+  "hook_type": "stakes",
+  "title": "Pyaaz Wala 🧅 | ₹8 se ₹32 kilo tak",
+  "description": "Poore gaon ne ek hi hafte pyaaz becha, bhaav gira. Raghav ne rukkar becha.",
+  "hashtags": [
+    "#animation",
+    "#business",
+    "#kahani",
+    "#hindishorts",
+    "#kisan"
+  ],
+  "mood": "calm",
+  "fiction": true,
+  "hero": {
+    "name": "Raghav",
+    "role_id": "hero_check",
+    "age": 24
+  },
+  "cast": [
+    {
+      "role": "hero",
+      "role_id": "hero_check",
+      "name": "Raghav",
+      "title": "pyaaz kisaan"
+    },
+    {
+      "role": "tau",
+      "role_id": "elder_farmer",
+      "name": "Tau"
+    },
+    {
+      "role": "aadhati",
+      "role_id": "aadhati"
+    },
+    {
+      "role": "dada",
+      "role_id": "thelewala",
+      "name": "Dada"
+    }
+  ],
+  "ledger": {
+    "currency": "INR",
+    "loan": 60000,
+    "items": [
+      {
+        "id": "sale_wet",
+        "kind": "revenue",
+        "label": "pehli trolley",
+        "qty": 400,
+        "unit": "kilo",
+        "unit_price": 8,
+        "amount": 3200,
+        "seller": "hero",
+        "buyer": "aadhati"
+      },
+      {
+        "id": "sale_monsoon",
+        "kind": "revenue",
+        "label": "baarish bikri",
+        "qty": 3600,
+        "unit": "kilo",
+        "unit_price": 32,
+        "amount": 115200,
+        "seller": "hero",
+        "buyer": "aadhati"
+      },
+      {
+        "id": "chaal",
+        "kind": "cost",
+        "label": "bamboo pyaaz-chaal",
+        "amount": 12000
+      },
+      {
+        "id": "karz",
+        "kind": "loan_repayment",
+        "label": "karz",
+        "amount": 60000
+      }
+    ],
+    "net": 46400,
+    "context": [
+      {
+        "amount": 30,
+        "why": "price he had heard for winter"
+      },
+      {
+        "amount": 120000,
+        "why": "dream: 4,000 x 30, never happened"
+      },
+      {
+        "amount": 32000,
+        "why": "what all 4,000 kilo would fetch at 8 - he did NOT sell it all"
+      }
+    ],
+    "stock": [
+      {
+        "unit": "kilo",
+        "total": 4000,
+        "lost": 0
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "slot": "hook",
+      "line": "किसान राघव ने ₹60,000 कर्ज लेकर प्याज उगाए,",
+      "caption": "kisaan Raghav ne ₹60,000 karz lekar pyaaz ugaaye,",
+      "visual": "aerial over green onion rows; Raghav in a blue check shirt stands small in the middle of the field",
+      "emphasis": "karz",
+      "set": "field",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "aerial",
+      "move": "crane",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹60,000",
+          "text": "₹60,000",
+          "sub": "karz liya",
+          "color": "red"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "hook",
+      "line": "पर मंडी ने दिए सिर्फ ₹8 किलो!",
+      "caption": "par mandi ne diye sirf ₹8 kilo!",
+      "visual": "mandi shed with onion mountains; the aadhati holds up 8 fingers; Raghav's mouth drops open",
+      "emphasis": "₹8",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero",
+        "aadhati"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "aadhati",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "smile"
+        },
+        {
+          "who": "hero",
+          "at": "word:₹8",
+          "pose": "idle",
+          "expression": "shock"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹8",
+          "text": "₹8 / kilo",
+          "sub": "mandi bhaav",
+          "color": "red"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹8",
+          "boom"
+        ]
+      ]
+    },
+    {
+      "slot": "stakes",
+      "line": "राघव ने सुना था कि सर्दियों में प्याज ₹30 किलो तक बिकता है।",
+      "caption": "Raghav ne suna tha ki sardiyon mein pyaaz ₹30 kilo tak bikta hai.",
+      "visual": "village courtyard: an old man tells Raghav a price; Raghav jumps, both arms up",
+      "emphasis": "₹30",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero",
+        "tau"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹30",
+          "pose": "arms_up",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹30",
+          "text": "₹30 / kilo",
+          "sub": "suna tha",
+          "color": "yellow"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "stakes",
+      "line": "खेत में 4,000 किलो प्याज था, यानी ₹1,20,000 की कमाई!",
+      "caption": "khet mein 4,000 kilo pyaaz tha, yaani ₹1,20,000 ki kamaai!",
+      "visual": "aerial: the whole field turns into sacks; a counter rolls up",
+      "emphasis": "₹1,20,000",
+      "set": "field",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "aerial",
+      "move": "crane",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹1,20,000",
+          "text": "₹1,20,000",
+          "sub": "4,000 × ₹30",
+          "color": "green",
+          "count_from": "0"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "stakes",
+      "line": "उसने सोचा, कर्ज तो एक ही हफ्ते में उतर जाएगा।",
+      "caption": "usne socha, karz to ek hi hafte mein utar jaayega.",
+      "visual": "desk insert: the bahi-khata page with '1 hafta' circled; Raghav grins",
+      "emphasis": "hafte",
+      "set": "desk_insert",
+      "light": "interior",
+      "people": [
+        "hero"
+      ],
+      "shot": "insert",
+      "move": "push",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:hafte",
+          "text": "1 hafta",
+          "sub": "karz khatam?",
+          "color": "white"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "stakes",
+      "line": "उसने बैंक वाले से भी कह दिया, अगले हफ्ते पूरा पैसा लौटा दूँगा।",
+      "caption": "usne bank waale se bhi keh diya, agle hafte poora paisa lauta doonga.",
+      "visual": "small bank counter in the village; Raghav thumps his chest, the clerk raises an eyebrow",
+      "emphasis": "poora",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero",
+        "dada"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "talk",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "taunt",
+      "line": "गांव के ताऊ हँसकर बोले,",
+      "caption": "gaon ke tau hanskar bole,",
+      "visual": "courtyard: Tau in white dhoti and orange pagdi laughs on a charpai",
+      "emphasis": "hanskar",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "tau"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "tau",
+          "at": "start",
+          "pose": "hand_hip",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "start",
+          "crowd_laugh"
+        ]
+      ]
+    },
+    {
+      "slot": "taunt",
+      "line": "प्याज तो सबको रुलाता है, अब तू भी रो ले!",
+      "caption": "pyaaz to sabko rulaata hai, ab tu bhi ro le!",
+      "visual": "MCU on Tau pointing at Raghav, mouth wide open",
+      "emphasis": "rulaata",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "tau",
+        "hero"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "tau",
+          "at": "start",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "start",
+          "speaker": "tau",
+          "text": "Pyaaz to sabko rulaata hai, ab tu bhi ro le!"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "silence",
+      "line": "वो कुछ नहीं बोला, बस अपनी बोरियाँ गिनता रहा।",
+      "caption": "wo kuch nahi bola, bas apni boriyaan ginta raha.",
+      "visual": "MCU: Raghav against the wooden door, eyes down, a stack of onion sacks beside him",
+      "emphasis": "ginta",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "mistake",
+      "line": "गलती नंबर एक: पूरे गांव ने एक ही हफ्ते में प्याज निकाला था,",
+      "caption": "galti number ek: poore gaon ne ek hi hafte mein pyaaz nikaala tha,",
+      "visual": "dusk field, blue-violet light: every farmer in the village digs onions at the same time",
+      "emphasis": "hafte",
+      "set": "field",
+      "light": "dusk",
+      "people": [
+        "hero",
+        "tau"
+      ],
+      "shot": "WS",
+      "move": "crane",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "start",
+          "text": "Galti #1",
+          "sub": "ek hi hafta",
+          "color": "red"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "boom"
+        ]
+      ]
+    },
+    {
+      "slot": "mistake",
+      "line": "मतलब सबका प्याज एक साथ मंडी पहुँचा।",
+      "caption": "matlab sabka pyaaz ek saath mandi pahuncha.",
+      "visual": "dusk road: a long line of tractor trolleys full of onions heads to the mandi",
+      "emphasis": "saath",
+      "set": "field",
+      "light": "dusk",
+      "people": [
+        "tau"
+      ],
+      "shot": "EWS",
+      "move": "truck",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:saath",
+          "text": "Ek saath",
+          "sub": "poora gaon",
+          "color": "white"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "crisis",
+      "line": "मंडी में प्याज के पहाड़ लगे थे, और भाव ज़मीन पर आ गया।",
+      "caption": "mandi mein pyaaz ke pahaad lage the, aur bhaav zameen par aa gaya.",
+      "visual": "wide mandi shed, mountains of onions, the price board slides down",
+      "emphasis": "pahaad",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "aadhati"
+      ],
+      "shot": "WS",
+      "move": "pull",
+      "acting": [
+        {
+          "who": "aadhati",
+          "at": "start",
+          "pose": "arms_crossed",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:pahaad",
+          "text": "Pyaaz ke pahaad",
+          "sub": "mandi mein",
+          "color": "white"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "slot": "crisis",
+      "line": "आढ़ती बोला, ₹8 किलो लेना है तो दो, वरना वापस ले जाओ।",
+      "caption": "aadhati bola, ₹8 kilo lena hai to do, warna waapas le jaao.",
+      "visual": "MS: the aadhati behind his taraazu scale, waving Raghav away",
+      "emphasis": "warna",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "aadhati",
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "aadhati",
+          "at": "start",
+          "pose": "talk",
+          "expression": "smile"
+        },
+        {
+          "who": "hero",
+          "at": "word:warna",
+          "pose": "idle",
+          "expression": "worried"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "start",
+          "speaker": "aadhati",
+          "text": "₹8 kilo lena hai to do, warna waapas le jaao."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "crisis",
+      "line": "उसने शहर के सब आढ़तियों को फोन किया, पर हर जगह यही भाव था।",
+      "caption": "usne shehar ke sab aadhatiyon ko phone kiya, par har jagah yahi bhaav tha.",
+      "visual": "Raghav on the phone in the mandi, sweat drop, ??? over his head",
+      "emphasis": "phone",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MCU",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "talk",
+          "expression": "worried"
+        },
+        {
+          "who": "hero",
+          "at": "word:yahi",
+          "pose": "head_scratch",
+          "expression": "confused"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "mistake",
+      "line": "गलती नंबर दो: उसने गीला प्याज बिना सुखाए ट्रॉली में भर दिया था,",
+      "caption": "galti number do: usne geela pyaaz bina sukhaaye trolley mein bhar diya tha,",
+      "visual": "night field: wet onions tipped straight into a tractor trolley; Raghav watches, sad",
+      "emphasis": "sukhaaye",
+      "set": "field",
+      "light": "night",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "start",
+          "text": "Galti #2",
+          "sub": "bina sukhaaye",
+          "color": "red"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "boom"
+        ]
+      ]
+    },
+    {
+      "slot": "crisis",
+      "line": "पहली ट्रॉली के 400 किलो उसे ₹8 में ही बेचने पड़े, क्योंकि गीला प्याज सड़ने लगा था।",
+      "caption": "pehli trolley ke 400 kilo use ₹8 mein hi bechne pade, kyunki geela pyaaz sadne laga tha.",
+      "visual": "mandi: the aadhati weighs one trolley of soggy onions on the taraazu",
+      "emphasis": "400",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero",
+        "aadhati"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:400",
+          "text": "400 kilo",
+          "sub": "₹8 mein bika",
+          "color": "red"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "crisis",
+      "line": "हाथ में आए सिर्फ ₹3,200, उसका दिल बैठ गया।",
+      "caption": "haath mein aaye sirf ₹3,200, uska dil baith gaya.",
+      "visual": "MCU: Raghav holds three thin notes, shoulders down, onion mountain behind",
+      "emphasis": "dil",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:dil",
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹3,200",
+          "text": "₹3,200",
+          "sub": "400 × ₹8",
+          "color": "red"
+        }
+      ],
+      "sfx": [
+        [
+          "word:dil",
+          "thud"
+        ]
+      ]
+    },
+    {
+      "slot": "insight",
+      "line": "तभी पड़ोस के दादा ने बताया, बारिश के महीनों में यही प्याज चार गुना महंगा बिकता है।",
+      "caption": "tabhi pados ke dada ne bataaya, baarish ke mahino mein yahi pyaaz chaar guna mehnga bikta hai.",
+      "visual": "morning courtyard: old Dada in a Gandhi cap raises a finger; Raghav's eyes go wide",
+      "emphasis": "mehnga",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "dada",
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "dada",
+          "at": "start",
+          "pose": "point",
+          "expression": "smile"
+        },
+        {
+          "who": "hero",
+          "at": "word:mehnga",
+          "pose": "idle",
+          "expression": "shock"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:mehnga",
+          "text": "Baarish = mehnga",
+          "sub": "wahi pyaaz",
+          "color": "green"
+        }
+      ],
+      "sfx": [
+        [
+          "word:mehnga",
+          "ding"
+        ]
+      ]
+    },
+    {
+      "slot": "insight",
+      "line": "बस उसे सूखा और हवादार रखना पड़ता है।",
+      "caption": "bas use sookha aur hawaadaar rakhna padta hai.",
+      "visual": "Dada mimes air flowing through a slatted shed",
+      "emphasis": "hawaadaar",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "dada"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "dada",
+          "at": "start",
+          "pose": "talk",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "insight",
+      "line": "दादा ने अपनी पुरानी चाल दिखाई, जिसमें पिछले साल का प्याज भी ठीक पड़ा था।",
+      "caption": "dada ne apni puraani chaal dikhaayi, jismein pichhle saal ka pyaaz bhi theek pada tha.",
+      "visual": "behind Dada's house: an old raised bamboo shed full of dry onions; Raghav peers in",
+      "emphasis": "chaal",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "dada",
+        "hero"
+      ],
+      "shot": "FS",
+      "move": "truck",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "shock"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "process",
+      "line": "उसने ₹12,000 में बाँस की हवादार प्याज-चाल बनाई,",
+      "caption": "usne ₹12,000 mein baans ki hawaadaar pyaaz-chaal banaayi,",
+      "visual": "Raghav ties bamboo poles into a raised, slatted shed with a thatched roof next to the house",
+      "emphasis": "pyaaz-chaal",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "FS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹12,000",
+          "text": "₹12,000",
+          "sub": "pyaaz-chaal",
+          "color": "yellow"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "process",
+      "line": "बाकी 3,600 किलो प्याज धूप में सुखाया,",
+      "caption": "baaki 3,600 kilo pyaaz dhoop mein sukhaaya,",
+      "visual": "courtyard covered in onions drying on sacks; Raghav turns them with a rake",
+      "emphasis": "dhoop",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "WS",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "walk",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:3,600",
+          "text": "3,600 kilo",
+          "sub": "dhoop mein",
+          "color": "white",
+          "count_from": "3,000"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "process",
+      "line": "और परत दर परत चाल में 3 महीने रोककर रखा।",
+      "caption": "aur parat dar parat chaal mein 3 mahine rokkar rakha.",
+      "visual": "the shed fills with onions in neat layers; a wall calendar flips three pages",
+      "emphasis": "rokkar",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:mahine",
+          "text": "3 mahine",
+          "sub": "store",
+          "color": "white"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "slot": "struggle",
+      "line": "गांव वाले बोले, सड़ जाएगा, पूरा पैसा डूबेगा।",
+      "caption": "gaon waale bole, sad jaayega, poora paisa doobega.",
+      "visual": "villagers lean over the fence pointing at the shed, laughing",
+      "emphasis": "doobega",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "tau"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "tau",
+          "at": "start",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "start",
+          "crowd_laugh"
+        ]
+      ]
+    },
+    {
+      "slot": "struggle",
+      "line": "पर वो हर हफ्ते चाल खोलता, प्याज पलटता, और फिर बंद कर देता।",
+      "caption": "par wo har hafte chaal kholta, pyaaz palatta, aur phir band kar deta.",
+      "visual": "Raghav opens the shed door, turns onions with both hands, shuts it again; quick drift",
+      "emphasis": "palatta",
+      "set": "village_house",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "shot": "FS",
+      "move": "drift",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "revenue",
+      "line": "बारिश आई, और मंडी में भाव पहुँचा ₹32 किलो!",
+      "caption": "baarish aayi, aur mandi mein bhaav pahuncha ₹32 kilo!",
+      "visual": "rainy mandi: the price board climbs to 32; Raghav arrives with sacks on a cart",
+      "emphasis": "₹32",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero",
+        "aadhati"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹32",
+          "pose": "arms_up",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹32",
+          "text": "₹32 / kilo",
+          "sub": "baarish mein",
+          "color": "green",
+          "count_from": "8"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹32",
+          "ding"
+        ]
+      ]
+    },
+    {
+      "slot": "revenue",
+      "line": "3,600 किलो की कुल बिक्री हुई ₹1,15,200!",
+      "caption": "3,600 kilo ki kul bikri hui ₹1,15,200!",
+      "visual": "the aadhati hands Raghav a thick bundle of notes",
+      "emphasis": "₹1,15,200",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "hero",
+        "aadhati"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹1,15,200",
+          "pose": "arms_up",
+          "expression": "shout"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹1,15,200",
+          "text": "₹1,15,200",
+          "sub": "3,600 × ₹32",
+          "color": "green",
+          "count_from": "32,000"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹1,15,200",
+          "cash"
+        ]
+      ]
+    },
+    {
+      "slot": "revenue",
+      "line": "आढ़ती ने वही प्याज ट्रक में भरवाया, जिसे पहले वापस ले जाने को कहा था।",
+      "caption": "aadhati ne wahi pyaaz truck mein bharwaaya, jise pehle waapas le jaane ko kaha tha.",
+      "visual": "the aadhati sheepishly loads Raghav's sacks onto a truck",
+      "emphasis": "truck",
+      "set": "mandi_shed",
+      "light": "day",
+      "people": [
+        "aadhati",
+        "hero"
+      ],
+      "shot": "FS",
+      "move": "truck",
+      "acting": [
+        {
+          "who": "aadhati",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "worried"
+        },
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "arms_crossed",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "cost",
+      "line": "चाल के ₹12,000 और कर्ज के ₹60,000 चुकाकर,",
+      "caption": "chaal ke ₹12,000 aur karz ke ₹60,000 chukaakar,",
+      "visual": "desk insert: the bahi-khata, lines ticked one by one",
+      "emphasis": "chukaakar",
+      "set": "desk_insert",
+      "light": "interior",
+      "people": [
+        "hero"
+      ],
+      "shot": "insert",
+      "move": "static",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "hold_up",
+          "expression": "calm_closed"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ledger",
+          "at": "start",
+          "title": "Raghav ka hisaab",
+          "rows": [
+            [
+              "pehli trolley",
+              "₹3,200"
+            ],
+            [
+              "baarish bikri",
+              "₹1,15,200"
+            ],
+            [
+              "chaal",
+              "− ₹12,000",
+              "word:₹12,000"
+            ],
+            [
+              "karz",
+              "− ₹60,000",
+              "word:₹60,000"
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹60,000",
+          "scribble"
+        ]
+      ]
+    },
+    {
+      "slot": "net",
+      "line": "जेब में बचे पूरे ₹46,400!",
+      "caption": "jeb mein bache poore ₹46,400!",
+      "visual": "Raghav beams in front of the empty onion shed",
+      "emphasis": "₹46,400",
+      "set": "village_house",
+      "light": "sunset",
+      "people": [
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "push",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:₹46,400",
+          "pose": "arms_up",
+          "expression": "shout"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "headline",
+          "at": "word:₹46,400",
+          "text": "₹46,400",
+          "sub": "jeb mein",
+          "color": "green",
+          "count_from": "0"
+        }
+      ],
+      "sfx": [
+        [
+          "word:₹46,400",
+          "cash"
+        ]
+      ]
+    },
+    {
+      "slot": "karma",
+      "line": "अब वही ताऊ उससे पूछते हैं,",
+      "caption": "ab wahi tau usse poochhte hain,",
+      "visual": "courtyard at sunset: Tau now sits beside Raghav, leaning in",
+      "emphasis": "poochhte",
+      "set": "village_house",
+      "light": "sunset",
+      "people": [
+        "tau",
+        "hero"
+      ],
+      "shot": "MS",
+      "move": "static",
+      "acting": [
+        {
+          "who": "tau",
+          "at": "start",
+          "pose": "talk",
+          "expression": "worried"
+        },
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "idle",
+          "expression": "smile"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "karma",
+      "line": "अपना प्याज कब तक रोकूँ?",
+      "caption": "apna pyaaz kab tak rokoon?",
+      "visual": "MCU on Tau asking, hat in hand",
+      "emphasis": "rokoon",
+      "set": "village_house",
+      "light": "sunset",
+      "people": [
+        "tau"
+      ],
+      "shot": "MCU",
+      "move": "push",
+      "acting": [
+        {
+          "who": "tau",
+          "at": "start",
+          "pose": "talk",
+          "expression": "confused"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "start",
+          "speaker": "tau",
+          "text": "Apna pyaaz kab tak rokoon?"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "moral",
+      "line": "फसल सस्ती नहीं होती,",
+      "caption": "fasal sasti nahi hoti,",
+      "visual": "sunset over the field, Raghav small beside his onion shed",
+      "emphasis": "sasti",
+      "set": "field",
+      "light": "sunset",
+      "people": [
+        "hero"
+      ],
+      "shot": "WS",
+      "move": "pull",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "start",
+          "pose": "hand_hip",
+          "expression": "proud"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "moral",
+      "line": "जल्दी बेचना सस्ता पड़ता है।",
+      "caption": "jaldi bechna sasta padta hai.",
+      "visual": "the camera keeps pulling back over the field",
+      "emphasis": "jaldi",
+      "set": "field",
+      "light": "sunset",
+      "people": [
+        "hero"
+      ],
+      "shot": "EWS",
+      "move": "pull",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "banner",
+          "at": "start",
+          "pre": "sabak",
+          "text": "Jaldi bechna = ghaata"
+        }
+      ],
+      "sfx": [
+        [
+          "start",
+          "sting"
+        ]
+      ]
+    }
+  ],
+  "playbook_update": "",
+  "comment_hook": "₹8 ka pyaaz ₹32 mein, yeh jugaad aapko pata tha?",
+  "comment_hook_devanagari": "आठ रुपये का प्याज़ बत्तीस रुपये में, यह जुगाड़ आपको पता था?"
+}

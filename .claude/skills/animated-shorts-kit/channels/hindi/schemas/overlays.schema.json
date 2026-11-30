@@ -1,0 +1,96 @@
+{
+ "$id": "cons-coins-hindi/overlays.schema.json",
+ "version": "2.0.0",
+ "title": "One overlay. at = 'start' or 'word:<a caption word of this beat>'. Text is Roman Hinglish.",
+ "type": "object",
+ "required": [
+  "kind",
+  "at"
+ ],
+ "properties": {
+  "kind": {
+   "type": "string",
+   "enum": [
+    "card",
+    "pill",
+    "bubble",
+    "calendar",
+    "ledger",
+    "sticker",
+    "banner",
+    "disclaimer",
+    "headline"
+   ]
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^(start|word:.+)$"
+  },
+  "until": {
+   "type": "string",
+   "enum": [
+    "beat_end",
+    "shot_end",
+    "next",
+    "video_end"
+   ]
+  },
+  "head": {
+   "type": "string"
+  },
+  "value": {
+   "type": "string"
+  },
+  "tone": {
+   "type": "string",
+   "enum": [
+    "plus",
+    "minus",
+    "neutral"
+   ]
+  },
+  "text": {
+   "type": "string"
+  },
+  "speaker": {
+   "type": "string"
+  },
+  "label": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 3,
+    "items": {
+     "type": "string"
+    }
+   },
+   "description": "[label, value] or [label, value, 'word:<caption word when this row writes in>']"
+  },
+  "pre": {
+   "type": "string"
+  },
+  "sub": {
+   "type": "string"
+  },
+  "color": {
+   "type": "string",
+   "enum": [
+    "yellow",
+    "white",
+    "red",
+    "green"
+   ]
+  },
+  "count_from": {
+   "type": "string"
+  }
+ }
+}

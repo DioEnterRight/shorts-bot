@@ -7,13 +7,14 @@
 //  - The camera runs on the real clock (smooth), staging runs on the old clock via warp() exactly as before.
 //  - Handheld noise ~0 (reference measured 0.15-0.8 px rms @1080); short small kicks only on real hits.
 import * as THREE from 'three';
+import {points3} from '../chars/rig3d';
 
 export const ASPECT = 9 / 16;
 const D2R = Math.PI / 180;
 import {shotAt, cl, type V3, TOTAL, oldF, realOf, span, shotEndReal, T, SHOT_REAL, END_REAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
-import {computePose, PersonP} from '../chars/rig';
-import {SK, LOOKS, CART_K} from '../chars/charparts';
+import type {PersonP} from '../chars/person';
+import {LOOKS, CART_K} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
 import type {Size, Setup, Move, Take} from './takes_api';
 export type {Size, Setup, Move, Take};
@@ -21,11 +22,11 @@ export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T}
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15};
+const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, gandhi: 0.3, pagdi: 0.36, tophat: 0.5, chef: 0.55, tricorn: 0.36, hardhat: 0.3, bandana: 0.28, beret: 0.3};
+const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, gandhi: 1.0, pagdi: 1.22, tophat: 1.3, chef: 1.3, tricorn: 1.4, hardhat: 1.18, bandana: 1.1, beret: 1.3};
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
-/** same view / facing logic as Character in rig.tsx */
+/** view / facing of a person relative to the camera */
 export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | null) {
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   let view = (c.view && c.view !== 'auto' ? c.view : 'front') as 'front' | 'side' | 'back', dir = c.dir ?? 1;
@@ -39,36 +40,9 @@ export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | nul
   return {yaw, view, dir};
 }
 export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): CharPts {
-  const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1;
-  const {yaw, view, dir} = viewOf(c, cam, vel);
-  const p = computePose(c, f, view, dir, cam), side = view === 'side', sg = side ? 1 : -1;
-  const drop = (l: number[]) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
-  const hipY = Math.max(drop(p.lL), drop(p.lR)) + p.y, tr = -p.lean + p.tilt;
-  const rot = (x: number, y: number, a: number): [number, number] => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
-  const add = (a: [number, number], b: [number, number]): [number, number] => [a[0] + b[0], a[1] + b[1]];
-  const to: [number, number] = [p.x, hipY];
-  const neck = add(to, rot(0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, tr)), ha = tr + p.hd;
-  const head = add(neck, rot(0, SK.HC * hk, ha)), rx = SK.RX * hk, ry = SK.RY * hk;
-  const hp = (x: number, y: number) => add(head, rot(x, y, ha));
-  const hat = L.hat, hairTop = L.hairStyle === 'bun' ? ry + 0.09 * hk : ry + 0.02;
-  const topL = hat ? Math.max(hairTop, HAT_TOP[hat] * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? HAT_W[hat] : 1);
-  const turn = side ? 1.15 : p.turn;
-  const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX];
-  const arm = (a: number[], s: number, x: number, st: number) => {
-    const sh = add(to, rot(x, SK.SY * p.tsy + p.sh, tr)); let ang = tr + s * a[0];
-    const el = add(sh, rot(0, -SK.UA * st, ang)); ang += s * a[1];
-    const wr = add(el, rot(0, -SK.FA * st, ang)); ang += s * a[2];
-    return add(wr, rot(0, -0.035, ang));
-  };
-  const hR = arm(p.aR, 1, shx[1], p.stR), hL = arm(p.aL, sg, shx[0], p.stL);
-  const right = V(Math.cos(yaw), 0, -Math.sin(yaw)), sx = dir * S / Math.sqrt(p.sq), sy = S * p.sq;
-  const W = (q: [number, number]) => V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, q[0] * sx).add(V(0, q[1] * sy, 0));
-  return {
-    head: W(head), top: W(hp(0, topL)), chin: W(hp(0, -ry - 0.01)), cheekL: W(hp(-wHalf, 0)), cheekR: W(hp(wHalf, 0)),
-    eyes: W(hp(turn * 0.12 * hk, 0.01)), mouth: W(hp(turn * 0.12 * hk, -0.105 * hk)),
-    shoulders: W(add(to, rot(0, SK.SY, tr))), hips: W(to), feet: V(c.p[0], 0, c.p[2]),
-    footL: W([-0.1, 0]), footR: W([0.1, 0]), handL: W(hL), handR: W(hR), basket: c.basket ? W([hR[0], hR[1] - 0.34]) : undefined, rx: wHalf * S,
-  };
+  // v3: the true-3D rig's own skeleton (rig3d.points3) - framing and gates see exactly what is rendered
+  const q = points3(c as any, f, cam, vel);
+  return {...q, basket: c.basket ? q.handR.clone().add(V(0, -0.34, 0)) : undefined};
 }
 
 // ---------------- subjects ----------------

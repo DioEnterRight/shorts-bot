@@ -1,0 +1,703 @@
+{
+  "version": "2.0.0",
+  "_about": "The ONE authority for numbers and ids of the English skill. Evidence: EN1 = talesnevertaught coaster (R4 earlier), EN2-EN5 = Ricks Clips reels supplied 2026-11-30. basis: M measured, O observed, E estimated, R ours. The animated-shorts-kit camera grammar (kit references/03) was measured on the same Ricks Clips family (incl. Storm Oil, Japan job, gambling window) and stays the deep camera authority.",
+  "channel": {
+    "name": "Cons & Coins",
+    "language": "en",
+    "corner_handle": "@outrichguy",
+    "corner_position": "top_right",
+    "outro_seconds": 4,
+    "outro_caption": "Like & follow @consandcoins and @outrichguy",
+    "outro_spoken": "Follow Cons and Coins!"
+  },
+  "frame": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "lufs": -14,
+    "true_peak_dbtp": -1,
+    "max_voice_gap_s": 0.3,
+    "bed_never_stops": true,
+    "sample_rate": 48000
+  },
+  "safe_zone": {
+    "top": 0.07,
+    "bottom": 0.18,
+    "left": 0.04,
+    "right": 0.12
+  },
+  "tts": {
+    "edge_voice": "en-US-AndrewNeural",
+    "kokoro_voice": "am_michael",
+    "words_per_second": {
+      "min": 3.2,
+      "max": 3.85,
+      "basis": "M Whisper small.en transcripts: EN1 3.26, EN2 3.69, EN3 3.57, EN4 3.81, EN5 3.72"
+    }
+  },
+  "family": {
+    "name": "en_tale",
+    "summary": "A true strange action, rule or mechanism told as a tiny story: contrast hook in the first sentence, mockery/stakes, escalation, a cliff moment, then 'You see,' and the mechanism in one or two sentences, ending on a callback/twist line. White/peach ball-head characters with ink outlines in a richly lit 3D toon world; one camera travels between subjects; 3-6-frame cross-dissolves at place/time changes; 1-2-word captions.",
+    "required_slots": [
+      "hook",
+      "escalation",
+      "reveal",
+      "callback"
+    ],
+    "slot_order": [
+      "hook",
+      "escalation",
+      "reveal",
+      "callback"
+    ],
+    "overlay_kinds": [
+      "label",
+      "sticker",
+      "bubble"
+    ],
+    "caption_style": "shadow_lower",
+    "beat_words": {
+      "min": 3,
+      "max": 26
+    }
+  },
+  "references": {
+    "EN1": {
+      "title": "Why His Roller Coaster Goes Clack-Clack-Clack",
+      "source": "talesnevertaught DgS6AXlNgPl",
+      "person": "third",
+      "duration_s": 60.13,
+      "words_per_second": 3.26,
+      "hook_s": 5.0,
+      "you_see_at_s": 46.9,
+      "you_see_frac": 0.78,
+      "shots": {
+        "n": 18,
+        "median_s": 2.7,
+        "mean_s": 3.3,
+        "min_s": 0.4,
+        "max_s": 14.5,
+        "basis": "M frame-diff segmentation (cuts+whips+dissolves)"
+      },
+      "transitions": {
+        "cut": 4,
+        "whip": 4,
+        "dissolve": 9
+      },
+      "camera_moving_frac": 0.86,
+      "light": [
+        "day",
+        "night"
+      ],
+      "palette": "hard seaside sun, long trestle shadows, blue night",
+      "bed_under_voice_db": 10,
+      "overlays": "heavy: CLACK! starbursts on every clack, yellow CAPS labels + red/green arrows (IRON TEETH, HOOK, 6 IN), one speech bubble with a CAPS stress word",
+      "diegetic_text": "ticket sign",
+      "sfx_density": "high (every clack)",
+      "story": "rivalry: contrast hook -> refusal -> mockery -> authority deadline -> obvious fix refused, he adds more -> crowd votes -> rival rides -> chain snaps -> stops inches away -> 'You see' hook mechanism -> rival now clacks too"
+    },
+    "EN2": {
+      "title": "What the Grave Bell Really Meant",
+      "source": "Ricks Clips",
+      "person": "third",
+      "duration_s": 59.5,
+      "words_per_second": 3.69,
+      "hook_s": 3.0,
+      "you_see_at_s": 56.0,
+      "you_see_frac": 0.94,
+      "shots": {
+        "n": 12,
+        "median_s": 2.3,
+        "mean_s": 5.0,
+        "min_s": 0.4,
+        "max_s": 21.0,
+        "basis": "M (dissolves under-detected)"
+      },
+      "transitions": {
+        "cut": 1,
+        "whip": 3,
+        "dissolve": 7
+      },
+      "camera_moving_frac": 0.89,
+      "light": [
+        "sunset",
+        "night",
+        "interior",
+        "day"
+      ],
+      "palette": "golden-hour graveyard, snowy blue night, candle-lit attic, purple interior",
+      "bed_under_voice_db": 15,
+      "overlays": "none; text lives in the world (name plate on the bell post, death certificate)",
+      "diegetic_text": "name plate, certificate",
+      "sfx_density": "medium (bell rings)",
+      "story": "mystery with a twist: shocking hook -> 'You see' early context -> neighbours dither (dialogue) -> wife sits with a shovel -> signal reveal -> he faked his death -> she never digs -> final 'You see' motive twist"
+    },
+    "EN3": {
+      "title": "The Window That Breaks Japan's Gambling Law",
+      "source": "Ricks Clips",
+      "person": "second",
+      "duration_s": 45.03,
+      "words_per_second": 3.57,
+      "hook_s": 4.5,
+      "you_see_at_s": 28.0,
+      "you_see_frac": 0.62,
+      "shots": {
+        "n": 12,
+        "median_s": 3.8,
+        "mean_s": 3.8,
+        "min_s": 0.5,
+        "max_s": 8.0,
+        "basis": "kit 03 automatic count: ~11 dissolves, 1-2 cuts, ASL ~3.8 s"
+      },
+      "transitions": {
+        "cut": 2,
+        "whip": 0,
+        "dissolve": 11
+      },
+      "camera_moving_frac": 0.8,
+      "light": [
+        "night",
+        "interior"
+      ],
+      "palette": "neon night street (pink/cyan signs, wet reflections), warm prize hall, blue alley",
+      "bed_under_voice_db": 12,
+      "overlays": "none; signs in the world (PRIZE HALL, PRIZE COUNTER, THANK YOU)",
+      "diegetic_text": "shop signs, counter labels",
+      "sfx_density": "low",
+      "story": "paradox hook -> 'you' walk through the loophole step by step -> 'You see' the window is a separate shop -> closing line restates the paradox as resolved"
+    },
+    "EN4": {
+      "title": "Why Sailors Carried Storm Oil",
+      "source": "Ricks Clips",
+      "person": "third",
+      "duration_s": 64.57,
+      "words_per_second": 3.81,
+      "hook_s": 2.0,
+      "you_see_at_s": 44.5,
+      "you_see_frac": 0.69,
+      "shots": {
+        "n": 13,
+        "median_s": 4.6,
+        "mean_s": 5.0,
+        "min_s": 1.0,
+        "max_s": 12.0,
+        "basis": "kit 03 checked by eye: 1 hard cut (26.67 s), 11 dissolves, ASL 5.0 s"
+      },
+      "transitions": {
+        "cut": 1,
+        "whip": 0,
+        "dissolve": 11
+      },
+      "camera_moving_frac": 0.73,
+      "light": [
+        "day",
+        "night",
+        "interior"
+      ],
+      "palette": "bright sea day -> storm blue-violet night with rain -> warm galley",
+      "bed_under_voice_db": 12,
+      "overlays": "none; tin labelled STORM OIL in the world",
+      "diegetic_text": "tin label, ship name",
+      "sfx_density": "medium (waves, hook clang, crash)",
+      "story": "strange action hook -> captain's angry quote -> calm cook's cryptic order -> storm escalation -> pirates about to board + giant wave -> 'You see' soup analogy -> wave lifts them, crashes on the pirates"
+    },
+    "EN5": {
+      "title": "The Job Nobody Wants in Japan",
+      "source": "Ricks Clips",
+      "person": "second",
+      "duration_s": 60.5,
+      "words_per_second": 3.72,
+      "hook_s": 4.0,
+      "you_see_at_s": 49.5,
+      "you_see_frac": 0.82,
+      "shots": {
+        "n": 19,
+        "median_s": 3.2,
+        "mean_s": 3.2,
+        "min_s": 0.3,
+        "max_s": 13.0,
+        "basis": "kit 03 automatic count: ~18 dissolves, 0-2 cuts, ASL ~3.2 s"
+      },
+      "transitions": {
+        "cut": 1,
+        "whip": 0,
+        "dissolve": 18
+      },
+      "camera_moving_frac": 0.9,
+      "light": [
+        "interior",
+        "sunset",
+        "night"
+      ],
+      "palette": "cool office blue/green, sunset skyline, night tower windows, warm lamp",
+      "bed_under_voice_db": 14,
+      "overlays": "none; FIRE EMPLOYEE button, CAREER DEVELOPMENT ROOM sign, LABOR LAW padlock in the world",
+      "diegetic_text": "signs, button label, calendar",
+      "sfx_density": "low",
+      "story": "paradox hook -> 'imagine your boss...' -> paradise turns to isolation (escalation in threes) -> the other guy vanishes -> 'You see' the law -> grim closing line"
+    }
+  },
+  "selection": {
+    "keywords": {
+      "EN1": [
+        "rival",
+        "noise",
+        "sound",
+        "machine",
+        "ride",
+        "mechanism",
+        "why does",
+        "why his"
+      ],
+      "EN2": [
+        "death",
+        "grave",
+        "secret",
+        "twist",
+        "faked",
+        "signal",
+        "wife",
+        "debt"
+      ],
+      "EN3": [
+        "law",
+        "loophole",
+        "illegal",
+        "legal",
+        "technically",
+        "rule",
+        "japan",
+        "country"
+      ],
+      "EN4": [
+        "sailor",
+        "sea",
+        "ship",
+        "storm",
+        "old trick",
+        "pirate",
+        "physics",
+        "why did"
+      ],
+      "EN5": [
+        "job",
+        "company",
+        "boss",
+        "work",
+        "office",
+        "fired",
+        "you",
+        "imagine"
+      ]
+    }
+  },
+  "slots": [
+    "hook",
+    "context",
+    "stakes",
+    "taunt",
+    "contrast",
+    "escalation",
+    "quote",
+    "cliff",
+    "explain",
+    "reveal",
+    "twist",
+    "karma",
+    "callback"
+  ],
+  "library": {
+    "sets": [
+      "street",
+      "bank",
+      "grocery_front",
+      "grocery_inside",
+      "workshop",
+      "diner",
+      "cafe",
+      "jeweler",
+      "newspaper",
+      "office",
+      "pier",
+      "ship_deck",
+      "sea",
+      "galley",
+      "graveyard",
+      "bedroom",
+      "neon_street",
+      "prize_hall",
+      "alley",
+      "courtroom",
+      "factory",
+      "house_porch"
+    ],
+    "kit_sets": [
+      "grocery_front",
+      "grocery_inside",
+      "workshop",
+      "hats_shop",
+      "newspaper",
+      "drugstore",
+      "bank",
+      "shoe_shop",
+      "cafe",
+      "bakery",
+      "hardware",
+      "barber",
+      "five_and_dime",
+      "cinema",
+      "tailor",
+      "street",
+      "books",
+      "music_shop",
+      "toy_shop",
+      "office_supply",
+      "florist",
+      "insurance",
+      "laundry",
+      "diner",
+      "department_store",
+      "radio_shop",
+      "jeweler"
+    ],
+    "roles": [
+      "owner",
+      "rival",
+      "boss",
+      "worker",
+      "clerk",
+      "cop",
+      "captain",
+      "cook",
+      "pirate",
+      "widow",
+      "doctor",
+      "neighbour",
+      "kid",
+      "official",
+      "banker",
+      "robber",
+      "customer",
+      "narrator_you"
+    ],
+    "light": [
+      "day",
+      "golden",
+      "sunset",
+      "night",
+      "storm",
+      "neon_night",
+      "interior",
+      "candle"
+    ],
+    "shots": [
+      "EWS",
+      "WS",
+      "FS",
+      "MS",
+      "MCU",
+      "CU",
+      "ECU",
+      "insert",
+      "aerial",
+      "pov"
+    ],
+    "moves": [
+      "push",
+      "pull",
+      "arc",
+      "pan",
+      "tilt",
+      "crane",
+      "track",
+      "creep",
+      "whip"
+    ],
+    "poses": [
+      "angry",
+      "arms_crossed",
+      "beckon",
+      "bounce",
+      "bow",
+      "carry",
+      "cheer",
+      "clap",
+      "count",
+      "cross",
+      "dance",
+      "dig",
+      "eureka",
+      "facepalm",
+      "flex",
+      "grab",
+      "hands_up",
+      "headhands",
+      "hold_up",
+      "idle",
+      "jump",
+      "kneel",
+      "knock",
+      "laugh",
+      "lean",
+      "lookSide",
+      "namaste",
+      "nod",
+      "peek",
+      "phone",
+      "point",
+      "pour",
+      "present",
+      "proud",
+      "pull",
+      "push",
+      "run",
+      "salute",
+      "scared",
+      "scratch",
+      "shake",
+      "shrug",
+      "sit",
+      "slump",
+      "sneak",
+      "stop",
+      "talk",
+      "think",
+      "thumbs",
+      "tired",
+      "tiredWalk",
+      "walk",
+      "wave",
+      "wheel",
+      "wink",
+      "write"
+    ],
+    "expressions": [
+      "angry",
+      "bored",
+      "calm",
+      "closed",
+      "confused",
+      "cry",
+      "determined",
+      "disgust",
+      "dizzy",
+      "embarrassed",
+      "fake",
+      "furious",
+      "grin",
+      "happy",
+      "laugh",
+      "love",
+      "nervous",
+      "neutral",
+      "proud",
+      "rage",
+      "sad",
+      "scared",
+      "scream",
+      "shock",
+      "sly",
+      "smile",
+      "smirk",
+      "smug",
+      "surprised",
+      "thinking",
+      "tired",
+      "wink",
+      "worried"
+    ],
+    "things": [
+      "pile",
+      "sacks",
+      "crates",
+      "basket",
+      "thela",
+      "stall",
+      "machine",
+      "press",
+      "drum",
+      "pots",
+      "tarp",
+      "table",
+      "tempo",
+      "bricks",
+      "cash",
+      "board",
+      "sign",
+      "scale",
+      "tandoor",
+      "charpai",
+      "bucket",
+      "shelf",
+      "truck",
+      "cycle",
+      "tree",
+      "safe",
+      "desk",
+      "lamp",
+      "bell",
+      "rope",
+      "boat"
+    ]
+  },
+  "overlay_limits": {
+    "label": {
+      "text": 14
+    },
+    "sticker": {
+      "text": 10
+    },
+    "bubble": {
+      "text": 70
+    }
+  },
+  "camera": {
+    "_basis": "kit references/03 (Ricks Clips, measured) + EN1-EN5 segmentation",
+    "hard_cuts_per_video": [
+      0,
+      2
+    ],
+    "dissolve_frames": [
+      3,
+      6
+    ],
+    "dissolve_at": "place or time change",
+    "asl_s": [
+      3.2,
+      5.0
+    ],
+    "moving_frac_min": 0.75,
+    "move_every_s": 2.2,
+    "move_len_s": [
+      0.6,
+      1.5
+    ],
+    "push_share": 0.53,
+    "pull_share": 0.22,
+    "tilt_crane_share": 0.13,
+    "lateral_share": 0.12,
+    "velocity_peak_frac": 0.4,
+    "hold_s": 0.4
+  },
+  "animation": {
+    "caption_switch": "hard",
+    "caption_chunk_s_min": 0.25,
+    "label_enter_frames": 6,
+    "sticker_enter_frames": 5,
+    "bubble_enter_frames": 4
+  },
+  "contamination_forbidden": {
+    "chars": "[\\u0900-\\u097F₹]",
+    "words": [
+      "lakh",
+      "crore",
+      "rupee",
+      "rupees",
+      "wala",
+      "wali",
+      "kahani",
+      "bhai",
+      "yaar",
+      "ji"
+    ],
+    "cast_words": [
+      "saree",
+      "kurta",
+      "lungi",
+      "dhoti",
+      "pagdi",
+      "gandhi cap",
+      "bindi",
+      "turban",
+      "dupatta",
+      "salwar"
+    ],
+    "reference_titles": [
+      "clack-clack",
+      "clack clack clack",
+      "grave bell",
+      "storm oil",
+      "gambling law",
+      "job nobody wants",
+      "talesnevertaught",
+      "ricks clips"
+    ]
+  },
+  "banned_phrases": [
+    "once upon a time",
+    "in this video",
+    "subscribe",
+    "like and",
+    "goodbye",
+    "let's dive",
+    "did you know"
+  ],
+  "weak_sources": [
+    "findagrave.com",
+    "goodreads.com",
+    "pinterest.",
+    "quora.com",
+    "reddit.com",
+    "fandom.com",
+    "tiktok.com",
+    "facebook.com",
+    "medium.com",
+    "blogspot.",
+    "wordpress.com",
+    "answers.com"
+  ],
+  "sfx": [
+    "whoosh",
+    "pop",
+    "thud",
+    "tick",
+    "clack",
+    "clang",
+    "snap",
+    "boom",
+    "ding",
+    "sting",
+    "splash",
+    "creak",
+    "crowd",
+    "bell",
+    "rain",
+    "wind"
+  ],
+  "publish": {
+    "base_hashtags": [
+      "#animation"
+    ],
+    "story_words": [
+      12,
+      80
+    ],
+    "title_pattern": "^(Why|What|How|The) .{8,66}$"
+  },
+  "qc": {
+    "weights": {
+      "hook": 10,
+      "story": 8,
+      "retention": 7,
+      "characters": 6,
+      "animation": 5,
+      "depth": 3,
+      "camera": 6,
+      "light": 3,
+      "graphics": 7,
+      "typography": 5,
+      "audio": 6,
+      "sfx": 4,
+      "editing": 6,
+      "continuity": 5,
+      "post_caption": 3,
+      "description": 3,
+      "technical": 5,
+      "fidelity": 8
+    },
+    "ship_at": 80,
+    "fix_at": 65
+  }
+}

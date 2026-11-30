@@ -1,0 +1,66 @@
+{
+  "mistakes": [],
+  "scores100": {
+    "hook": 8,
+    "story": 7,
+    "retention": 6,
+    "characters": 4,
+    "animation": 3,
+    "depth": 2,
+    "camera": 4,
+    "light": 2,
+    "graphics": 5,
+    "typography": 4,
+    "audio": 5,
+    "sfx": 3,
+    "editing": 5,
+    "continuity": 4,
+    "post_caption": 3,
+    "description": 3,
+    "technical": 5,
+    "fidelity": 5
+  },
+  "total": 78,
+  "hard_fails": [
+    "beat 3: headline shows ₹32,000 for 1.2 s before the voice says it"
+  ],
+  "defects": [
+    {
+      "t": 9.4,
+      "beat": 3,
+      "issue": "headline ₹32,000 pops 1.2 s before the word",
+      "change": "beat 3 headline at word:₹32,000 (it was at start)"
+    },
+    {
+      "t": 21.0,
+      "beat": 7,
+      "issue": "dusk field so dark the hero's face is unreadable",
+      "change": "beat 7 light dusk -> sunset, or add rim light on the hero"
+    }
+  ],
+  "verdict": "fix",
+  "scores": {
+    "characters": 7,
+    "world": 8,
+    "light": 5,
+    "camera": 7,
+    "logic": 5,
+    "overall": 6
+  },
+  "reasons": {
+    "characters": "cast reads as a village",
+    "world": "field and mandi specific",
+    "light": "dusk too dark",
+    "camera": "good aerials",
+    "logic": "number shown before it is said",
+    "overall": "fix timing then ship"
+  },
+  "fix": [
+    {
+      "beat": 3,
+      "issue": "headline early",
+      "change": "at word:₹32,000"
+    }
+  ],
+  "reference": "R5"
+}

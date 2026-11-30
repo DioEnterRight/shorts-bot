@@ -1,0 +1,123 @@
+{
+ "$id": "cons-coins-hindi/ledger.schema.json",
+ "version": "2.0.0",
+ "title": "Every rupee of the story. net = sum(revenue) - sum(cost) - sum(loan_repayment).",
+ "type": "object",
+ "required": [
+  "currency",
+  "items",
+  "net",
+  "context"
+ ],
+ "properties": {
+  "currency": {
+   "type": "string",
+   "enum": [
+    "INR"
+   ]
+  },
+  "items": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "amount",
+     "label"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "revenue",
+       "cost",
+       "loan_repayment"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "qty": {
+      "type": "number",
+      "minimum": 0
+     },
+     "unit": {
+      "type": "string"
+     },
+     "unit_price": {
+      "type": "number",
+      "minimum": 0
+     },
+     "amount": {
+      "type": "number",
+      "minimum": 0
+     },
+     "seller": {
+      "type": "string",
+      "description": "revenue: must be 'hero'"
+     },
+     "buyer": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "net": {
+   "type": "number"
+  },
+  "loan": {
+   "type": "number",
+   "minimum": 0,
+   "description": "principal borrowed (context, not cash in)"
+  },
+  "context": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "amount",
+     "why"
+    ],
+    "properties": {
+     "amount": {
+      "type": "number"
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 80
+     }
+    }
+   }
+  },
+  "stock": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "unit",
+     "total",
+     "lost"
+    ],
+    "properties": {
+     "unit": {
+      "type": "string"
+     },
+     "total": {
+      "type": "number"
+     },
+     "lost": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   }
+  }
+ }
+}

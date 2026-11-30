@@ -1,0 +1,219 @@
+{
+"median_diff": 4.36,
+"threshold": 20.0,
+"transitions": [
+{
+"t": 3.2,
+"frames": 20,
+"kind": "dissolve/long"
+},
+{
+"t": 4.3,
+"frames": 3,
+"kind": "whip/fast"
+},
+{
+"t": 4.733,
+"frames": 3,
+"kind": "whip/fast"
+},
+{
+"t": 10.067,
+"frames": 20,
+"kind": "dissolve/long"
+},
+{
+"t": 11.967,
+"frames": 12,
+"kind": "dissolve/long"
+},
+{
+"t": 26.467,
+"frames": 26,
+"kind": "dissolve/long"
+},
+{
+"t": 28.4,
+"frames": 14,
+"kind": "dissolve/long"
+},
+{
+"t": 31.8,
+"frames": 13,
+"kind": "dissolve/long"
+},
+{
+"t": 34.533,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 37.7,
+"frames": 6,
+"kind": "whip/fast"
+},
+{
+"t": 41.733,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 42.8,
+"frames": 1,
+"kind": "cut"
+},
+{
+"t": 44.133,
+"frames": 16,
+"kind": "dissolve/long"
+},
+{
+"t": 46.767,
+"frames": 14,
+"kind": "dissolve/long"
+},
+{
+"t": 48.767,
+"frames": 2,
+"kind": "cut"
+},
+{
+"t": 52.633,
+"frames": 5,
+"kind": "whip/fast"
+},
+{
+"t": 54.8,
+"frames": 9,
+"kind": "dissolve/long"
+}
+],
+"shots": [
+{
+"start": 0,
+"end": 3.2,
+"dur": 3.2,
+"motion": 11.66,
+"cam": "travel"
+},
+{
+"start": 3.2,
+"end": 4.3,
+"dur": 1.1,
+"motion": 32.37,
+"cam": "travel"
+},
+{
+"start": 4.3,
+"end": 4.733,
+"dur": 0.433,
+"motion": 10.45,
+"cam": "travel"
+},
+{
+"start": 4.733,
+"end": 10.067,
+"dur": 5.334,
+"motion": 2.51,
+"cam": "drift"
+},
+{
+"start": 10.067,
+"end": 11.967,
+"dur": 1.9,
+"motion": 2.61,
+"cam": "drift"
+},
+{
+"start": 11.967,
+"end": 26.467,
+"dur": 14.5,
+"motion": 3.64,
+"cam": "drift"
+},
+{
+"start": 26.467,
+"end": 28.4,
+"dur": 1.933,
+"motion": 16.36,
+"cam": "travel"
+},
+{
+"start": 28.4,
+"end": 31.8,
+"dur": 3.4,
+"motion": 2.69,
+"cam": "drift"
+},
+{
+"start": 31.8,
+"end": 34.533,
+"dur": 2.733,
+"motion": 5.61,
+"cam": "travel"
+},
+{
+"start": 34.533,
+"end": 37.7,
+"dur": 3.167,
+"motion": 6.19,
+"cam": "travel"
+},
+{
+"start": 37.7,
+"end": 41.733,
+"dur": 4.033,
+"motion": 2.06,
+"cam": "drift"
+},
+{
+"start": 41.733,
+"end": 42.8,
+"dur": 1.067,
+"motion": 2.03,
+"cam": "drift"
+},
+{
+"start": 42.8,
+"end": 44.133,
+"dur": 1.333,
+"motion": 1.04,
+"cam": "static"
+},
+{
+"start": 44.133,
+"end": 46.767,
+"dur": 2.634,
+"motion": 1.2,
+"cam": "static"
+},
+{
+"start": 46.767,
+"end": 48.767,
+"dur": 2.0,
+"motion": 1.42,
+"cam": "static"
+},
+{
+"start": 48.767,
+"end": 52.633,
+"dur": 3.866,
+"motion": 6.1,
+"cam": "travel"
+},
+{
+"start": 52.633,
+"end": 54.8,
+"dur": 2.167,
+"motion": 1.37,
+"cam": "static"
+},
+{
+"start": 54.8,
+"end": 60.133,
+"dur": 5.333,
+"motion": 7.29,
+"cam": "travel"
+}
+]
+}

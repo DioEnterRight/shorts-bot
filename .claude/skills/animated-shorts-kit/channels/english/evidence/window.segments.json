@@ -1,0 +1,39 @@
+{
+"median_diff": 4.25,
+"threshold": 20.0,
+"transitions": [
+{
+"t": 4.7,
+"frames": 2,
+"kind": "cut"
+},
+{
+"t": 5.033,
+"frames": 1,
+"kind": "cut"
+}
+],
+"shots": [
+{
+"start": 0,
+"end": 4.7,
+"dur": 4.7,
+"motion": 6.61,
+"cam": "travel"
+},
+{
+"start": 4.7,
+"end": 5.033,
+"dur": 0.333,
+"motion": 10.96,
+"cam": "travel"
+},
+{
+"start": 5.033,
+"end": 45.033,
+"dur": 40.0,
+"motion": 3.96,
+"cam": "drift"
+}
+]
+}

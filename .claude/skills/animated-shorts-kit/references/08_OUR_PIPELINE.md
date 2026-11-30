@@ -35,17 +35,27 @@ free FreeLLMAPI vision model. `studio.director: freellm` moves directing to free
 
 ## Config (`config.yaml`)
 `schedule` (one line per daily upload: time + language), `video.target_seconds` (45-65), `languages.*.words_per_second` (kit pace), `studio` (director, repair_rounds, judge,
-good_enough, music_db, sfx_db, render_timeout_minutes), `freellm` (models, caps), `toon2d` (emergency only).
+good_enough, sfx_db, render_timeout_minutes), `freellm` (models, caps), `toon2d` (emergency only).
 
 ## Working by hand (Claude Code)
 - Test the whole chain offline: `python -m pipeline.produce --test` (sample script + `prompts/sample_plan.json`).
 - One video by hand: put `timeline.ts` in `code/src/videos/<id>/` (timeline.py), write `plan.json`, then
   `python3 code/src/engine/tools/plan.py plan.json code/src/videos/<id>`, `VIDEO=<id> npm run gates`, `VIDEO=<id> npm run preview`.
 - Improve the engine, not one video: new spots go in `library/environments/spots.json` (check them with a still),
-  new solids in `kits/*/…Data.ts`, new props via KayKit models, new characters in `charparts.ts` (LOOKS + SHAPES + `Who`).
+  new solids in `kits/*/…Data.ts`, new places in `library/environments/places.json` (+ `things.json` props), new props via
+  KayKit models, new characters in `charparts.ts` (`LOOKS` + `Who`).
   The plan compiler reads actions, characters and expressions straight from the engine's types.
 - Tests: `python -m pytest -q -m "not slow"` (seconds). `-m slow` = gates + full offline render.
 - Never post, push or touch `data/` while testing.
+
+## Channel packs and the mistakes list
+- `channels/english/` and `channels/hindi/`: the Cons & Coins production packs (reference-measured timing, captions,
+  pop-ups, speech bubbles, end card, voice, music, validators, prompts for free models). They render through
+  `code/src/engine/tools/skill_render.py` and are checked by `validate_render.py` (safe zone, faces, bubbles, crowd,
+  story vs picture, style, cuts, audio).
+- `references/11_MISTAKES.md`: every mistake made so far (Claude's and the free models'). `pipeline/studio.py` puts it
+  at the top of the director's brief and makes the judge check it first; a hit caps the judge's score at 4.
+  The channel packs carry identical copies (`tests/test_mistakes.py` keeps them equal).
 
 ## Rules that stay
 Original stories and characters only, no real living people as targets, no logos/brands, facts checked, money talk is

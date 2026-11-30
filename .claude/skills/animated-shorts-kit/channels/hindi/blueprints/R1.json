@@ -1,0 +1,291 @@
+{
+ "reference": "R1",
+ "source": "R1_nariyal.md",
+ "_note": "times in seconds of the reference video; shots are measured hard cuts; camera = frame-difference class",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 7.5,
+   "slot": "hook",
+   "purpose": "HOOK: result + time + odd source",
+   "overlays": [
+    "card",
+    "calendar"
+   ]
+  },
+  {
+   "t0": 7.5,
+   "t1": 13.3,
+   "slot": "context",
+   "purpose": "CONTEXT: the ignored problem",
+   "overlays": [
+    "pill",
+    "label"
+   ]
+  },
+  {
+   "t0": 13.3,
+   "t1": 18.0,
+   "slot": "stakes",
+   "purpose": "STAKES / pain",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 18.0,
+   "t1": 21.3,
+   "slot": "hero",
+   "purpose": "HERO intro + strange deal",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 21.3,
+   "t1": 25.8,
+   "slot": "offer",
+   "purpose": "the STRANGE OFFER (quoted)",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 25.8,
+   "t1": 29.5,
+   "slot": "context",
+   "purpose": "reaction",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 29.5,
+   "t1": 33.4,
+   "slot": "taunt",
+   "purpose": "MOCKERY (taunt to be paid back)",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 33.4,
+   "t1": 36.6,
+   "slot": "silence",
+   "purpose": "SILENCE beat (tension)",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 36.6,
+   "t1": 38.9,
+   "slot": "turn",
+   "purpose": "TURN (pattern interrupt)",
+   "overlays": [
+    "sticker"
+   ]
+  },
+  {
+   "t0": 38.9,
+   "t1": 45.1,
+   "slot": "process",
+   "purpose": "PROCESS step 1",
+   "overlays": [
+    "label"
+   ]
+  },
+  {
+   "t0": 45.1,
+   "t1": 49.5,
+   "slot": "process",
+   "purpose": "PROCESS step 2",
+   "overlays": [
+    "label"
+   ]
+  },
+  {
+   "t0": 49.5,
+   "t1": 53.0,
+   "slot": "process",
+   "purpose": "PROCESS step 3 = product",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 53.0,
+   "t1": 59.4,
+   "slot": "market",
+   "purpose": "MARKET insight",
+   "overlays": [
+    "card",
+    "pill"
+   ]
+  },
+  {
+   "t0": 59.4,
+   "t1": 64.5,
+   "slot": "scale",
+   "purpose": "SCALE + PRICE",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 64.5,
+   "t1": 70.7,
+   "slot": "revenue",
+   "purpose": "REVENUE (formula shown)",
+   "overlays": [
+    "card",
+    "pill"
+   ]
+  },
+  {
+   "t0": 70.7,
+   "t1": 77.4,
+   "slot": "cost",
+   "purpose": "COST (brief doubt)",
+   "overlays": [
+    "ledger"
+   ]
+  },
+  {
+   "t0": 73.5,
+   "t1": 77.4,
+   "slot": "net",
+   "purpose": "PAYOFF = hook number",
+   "overlays": [
+    "ledger"
+   ]
+  },
+  {
+   "t0": 77.4,
+   "t1": 79.1,
+   "slot": "callback",
+   "purpose": "CALLBACK setup",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 79.1,
+   "t1": 82.5,
+   "slot": "callback",
+   "purpose": "PUNCHLINE (reframe)",
+   "overlays": []
+  },
+  {
+   "t0": 82.5,
+   "t1": 85.4,
+   "slot": "moral",
+   "purpose": "MORAL label; ends right after the last word",
+   "overlays": [
+    "banner"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 7.5,
+   "camera": "drift"
+  },
+  {
+   "t0": 7.5,
+   "t1": 13.3,
+   "camera": "travel"
+  },
+  {
+   "t0": 13.3,
+   "t1": 18.0,
+   "camera": "drift"
+  },
+  {
+   "t0": 18.0,
+   "t1": 21.3,
+   "camera": "drift"
+  },
+  {
+   "t0": 21.3,
+   "t1": 25.8,
+   "camera": "static"
+  },
+  {
+   "t0": 25.8,
+   "t1": 29.5,
+   "camera": "drift"
+  },
+  {
+   "t0": 29.5,
+   "t1": 33.4,
+   "camera": "static"
+  },
+  {
+   "t0": 33.4,
+   "t1": 36.6,
+   "camera": "static"
+  },
+  {
+   "t0": 36.6,
+   "t1": 38.933,
+   "camera": "drift"
+  },
+  {
+   "t0": 38.933,
+   "t1": 45.1,
+   "camera": "static"
+  },
+  {
+   "t0": 45.1,
+   "t1": 49.533,
+   "camera": "static"
+  },
+  {
+   "t0": 49.533,
+   "t1": 53.0,
+   "camera": "static"
+  },
+  {
+   "t0": 53.0,
+   "t1": 59.4,
+   "camera": "static"
+  },
+  {
+   "t0": 59.4,
+   "t1": 64.5,
+   "camera": "static"
+  },
+  {
+   "t0": 64.5,
+   "t1": 70.7,
+   "camera": "static"
+  },
+  {
+   "t0": 70.7,
+   "t1": 73.733,
+   "camera": "static"
+  },
+  {
+   "t0": 73.733,
+   "t1": 77.4,
+   "camera": "static"
+  },
+  {
+   "t0": 77.4,
+   "t1": 79.1,
+   "camera": "drift"
+  },
+  {
+   "t0": 79.1,
+   "t1": 81.9,
+   "camera": "static"
+  },
+  {
+   "t0": 81.9,
+   "t1": 85.233,
+   "camera": "drift"
+  }
+ ]
+}

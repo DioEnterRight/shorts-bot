@@ -1,0 +1,326 @@
+{
+ "reference": "R3",
+ "source": "R3_shuttering.md",
+ "_note": "times in seconds of the reference video; shots are measured hard cuts; camera = frame-difference class",
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 4.5,
+   "slot": "hook",
+   "purpose": "HOOK (paradox)",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 4.5,
+   "t1": 8.7,
+   "slot": "hook",
+   "purpose": "HOOK result",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 8.7,
+   "t1": 12.2,
+   "slot": "context",
+   "purpose": "CONTEXT",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 12.2,
+   "t1": 17.8,
+   "slot": "market",
+   "purpose": "MARKET need",
+   "overlays": [
+    "pill",
+    "calendar"
+   ]
+  },
+  {
+   "t0": 17.8,
+   "t1": 22.8,
+   "slot": "market",
+   "purpose": "WHY nobody owns them",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 22.8,
+   "t1": 26.1,
+   "slot": "hero",
+   "purpose": "HERO",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 26.1,
+   "t1": 32.0,
+   "slot": "context",
+   "purpose": "INVESTMENT",
+   "overlays": [
+    "card"
+   ]
+  },
+  {
+   "t0": 32.0,
+   "t1": 38.3,
+   "slot": "taunt",
+   "purpose": "MOCKERY",
+   "overlays": [
+    "pill",
+    "bubble"
+   ]
+  },
+  {
+   "t0": 38.3,
+   "t1": 43.7,
+   "slot": "struggle",
+   "purpose": "STRUGGLE",
+   "overlays": [
+    "card",
+    "pill"
+   ]
+  },
+  {
+   "t0": 43.7,
+   "t1": 46.7,
+   "slot": "struggle",
+   "purpose": "family doubt",
+   "overlays": [
+    "bubble"
+   ]
+  },
+  {
+   "t0": 46.7,
+   "t1": 55.1,
+   "slot": "struggle",
+   "purpose": "HUSTLE (the real trick)",
+   "overlays": [
+    "card",
+    "pill",
+    "phone"
+   ]
+  },
+  {
+   "t0": 55.1,
+   "t1": 61.5,
+   "slot": "turn",
+   "purpose": "TURN",
+   "overlays": [
+    "pill"
+   ]
+  },
+  {
+   "t0": 61.5,
+   "t1": 74.7,
+   "slot": "price",
+   "purpose": "PRICE + REVENUE (formula contradicts the total = defect)",
+   "overlays": [
+    "card",
+    "calendar"
+   ]
+  },
+  {
+   "t0": 74.7,
+   "t1": 80.5,
+   "slot": "net",
+   "purpose": "PAYOFF",
+   "overlays": [
+    "ledger"
+   ]
+  },
+  {
+   "t0": 80.5,
+   "t1": 88.1,
+   "slot": "market",
+   "purpose": "BONUS argument",
+   "overlays": [
+    "pill",
+    "calendar"
+   ]
+  },
+  {
+   "t0": 88.1,
+   "t1": 99.1,
+   "slot": "moral",
+   "purpose": "MORAL",
+   "overlays": [
+    "pill",
+    "banner"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 4.5,
+   "camera": "drift"
+  },
+  {
+   "t0": 4.5,
+   "t1": 8.7,
+   "camera": "drift"
+  },
+  {
+   "t0": 8.7,
+   "t1": 12.2,
+   "camera": "drift"
+  },
+  {
+   "t0": 12.2,
+   "t1": 16.2,
+   "camera": "drift"
+  },
+  {
+   "t0": 16.2,
+   "t1": 17.833,
+   "camera": "drift"
+  },
+  {
+   "t0": 17.833,
+   "t1": 18.867,
+   "camera": "static"
+  },
+  {
+   "t0": 18.867,
+   "t1": 19.9,
+   "camera": "static"
+  },
+  {
+   "t0": 19.9,
+   "t1": 22.767,
+   "camera": "drift"
+  },
+  {
+   "t0": 22.767,
+   "t1": 26.133,
+   "camera": "drift"
+  },
+  {
+   "t0": 26.133,
+   "t1": 32.033,
+   "camera": "static"
+  },
+  {
+   "t0": 32.033,
+   "t1": 34.167,
+   "camera": "drift"
+  },
+  {
+   "t0": 34.167,
+   "t1": 38.267,
+   "camera": "static"
+  },
+  {
+   "t0": 38.267,
+   "t1": 41.033,
+   "camera": "drift"
+  },
+  {
+   "t0": 41.033,
+   "t1": 43.667,
+   "camera": "drift"
+  },
+  {
+   "t0": 43.667,
+   "t1": 46.733,
+   "camera": "static"
+  },
+  {
+   "t0": 46.733,
+   "t1": 47.733,
+   "camera": "travel"
+  },
+  {
+   "t0": 47.733,
+   "t1": 48.5,
+   "camera": "travel"
+  },
+  {
+   "t0": 48.5,
+   "t1": 49.6,
+   "camera": "drift"
+  },
+  {
+   "t0": 49.6,
+   "t1": 51.4,
+   "camera": "drift"
+  },
+  {
+   "t0": 51.4,
+   "t1": 55.067,
+   "camera": "static"
+  },
+  {
+   "t0": 55.067,
+   "t1": 55.267,
+   "camera": "drift"
+  },
+  {
+   "t0": 55.267,
+   "t1": 59.167,
+   "camera": "drift"
+  },
+  {
+   "t0": 59.167,
+   "t1": 61.467,
+   "camera": "static"
+  },
+  {
+   "t0": 61.467,
+   "t1": 65.3,
+   "camera": "static"
+  },
+  {
+   "t0": 65.3,
+   "t1": 69.933,
+   "camera": "drift"
+  },
+  {
+   "t0": 69.933,
+   "t1": 74.733,
+   "camera": "static"
+  },
+  {
+   "t0": 74.733,
+   "t1": 80.467,
+   "camera": "static"
+  },
+  {
+   "t0": 80.467,
+   "t1": 81.9,
+   "camera": "drift"
+  },
+  {
+   "t0": 81.9,
+   "t1": 84.433,
+   "camera": "static"
+  },
+  {
+   "t0": 84.433,
+   "t1": 88.133,
+   "camera": "static"
+  },
+  {
+   "t0": 88.133,
+   "t1": 92.367,
+   "camera": "static"
+  },
+  {
+   "t0": 92.367,
+   "t1": 95.633,
+   "camera": "drift"
+  },
+  {
+   "t0": 95.633,
+   "t1": 99.0,
+   "camera": "drift"
+  }
+ ]
+}

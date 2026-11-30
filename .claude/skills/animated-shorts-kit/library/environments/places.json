@@ -1,0 +1,1781 @@
+{
+ "_about": "Data-driven places (kits/places). p = where 'center' stands, az = camera side (0 = camera on +z looking -z), max = widest shot that fits, world = which skill uses it. Everything else is set dressing read by places.tsx. In-world text is Roman only.",
+ "bazaar_street": {
+  "world": "hi",
+  "p": [
+   300,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "busy Indian bazaar lane: kirana and small shops with shutters, striped awnings, Roman shop boards, bunting, electric poles",
+  "ground": [
+   "paved",
+   "#b8a88e"
+  ],
+  "els": [
+   {
+    "el": "shoprow",
+    "z": -4.5,
+    "x0": -12,
+    "x1": 12,
+    "seed": 1,
+    "signs": [
+     "KIRANA STORE",
+     "CHAI",
+     "MOBILE",
+     "SWEETS",
+     "GENERAL STORE",
+     "TAILOR"
+    ]
+   },
+   {
+    "el": "bunting",
+    "z": -1.5,
+    "y": 3.4,
+    "x0": -9,
+    "x1": 9
+   },
+   {
+    "el": "poles",
+    "xs": [
+     -7,
+     7
+    ],
+    "z": -3.2
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": -5.2,
+    "z": -2.8,
+    "label": "FRUITS",
+    "color": "orange"
+   },
+   {
+    "el": "thing",
+    "kind": "cycle",
+    "x": 5.4,
+    "z": -2.6,
+    "ry": 0.4
+   },
+   {
+    "el": "thing",
+    "kind": "thela",
+    "x": -2.6,
+    "z": -3.0,
+    "color": "husk",
+    "label": "NARIYAL PANI"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": 2.8,
+    "z": -3.3,
+    "color": "orange"
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -7.6,
+    "z": -3.2,
+    "color": "tan"
+   },
+   {
+    "el": "thing",
+    "kind": "thela",
+    "x": 7.6,
+    "z": -3.0,
+    "color": "red",
+    "label": "SABZI"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -2.7,
+    "z": -2.2,
+    "color": "orange"
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": 2.7,
+    "z": -2.1,
+    "color": "green"
+   },
+   {
+    "el": "populate",
+    "theme": "bazaar",
+    "n": 16,
+    "crowd": 12,
+    "world": "hi",
+    "seed": 13
+   }
+  ]
+ },
+ "dhaba_row": {
+  "world": "hi",
+  "p": [
+   350,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "highway dhaba row: open kitchens, tandoor, charpai cots, plastic chairs, truck parked, painted DHABA boards",
+  "ground": [
+   "dirt",
+   "#c4a37a"
+  ],
+  "els": [
+   {
+    "el": "shoprow",
+    "z": -4.8,
+    "x0": -11,
+    "x1": 11,
+    "seed": 3,
+    "open": true,
+    "signs": [
+     "SHER-E-PUNJAB DHABA",
+     "HIGHWAY DHABA",
+     "CHAI POINT"
+    ]
+   },
+   {
+    "el": "thing",
+    "kind": "tandoor",
+    "x": -2.6,
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "charpai",
+    "x": 3.2,
+    "z": -2.4,
+    "ry": 0.2
+   },
+   {
+    "el": "thing",
+    "kind": "truck",
+    "x": 8.5,
+    "z": -1.0,
+    "ry": -1.3,
+    "color": "orange",
+    "label": "HORN OK PLEASE"
+   },
+   {
+    "el": "road",
+    "z": 4.5
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "trees",
+    "pts": [
+     [
+      -9,
+      -7,
+      1.2
+     ],
+     [
+      10,
+      -8,
+      1.4
+     ]
+    ]
+   },
+   {
+    "el": "thing",
+    "kind": "table",
+    "x": -5.4,
+    "z": -3.2
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": 5.6,
+    "z": -3.6,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "charpai",
+    "x": -2.9,
+    "z": -2.1,
+    "ry": 0.3
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": 2.7,
+    "z": -2.2,
+    "color": "blue"
+   },
+   {
+    "el": "populate",
+    "theme": "dhaba",
+    "n": 16,
+    "crowd": 6,
+    "world": "hi",
+    "seed": 9
+   }
+  ]
+ },
+ "workshop_yard": {
+  "world": "hi",
+  "p": [
+   400,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "small open-air work yard: brick boundary wall, tin shed at the back, a tree, solar panel pole, swept dirt floor",
+  "ground": [
+   "dirt",
+   "#c9ad85"
+  ],
+  "els": [
+   {
+    "el": "wall",
+    "z": -5.0,
+    "x0": -10,
+    "x1": 10,
+    "h": 2.2,
+    "kind": "brick"
+   },
+   {
+    "el": "shed",
+    "x": 3.5,
+    "z": -3.4,
+    "w": 5.0,
+    "d": 2.6,
+    "h": 2.6,
+    "roof": "#8a96a4"
+   },
+   {
+    "el": "trees",
+    "pts": [
+     [
+      -6.5,
+      -4.2,
+      1.1
+     ]
+    ]
+   },
+   {
+    "el": "solar",
+    "x": -3.5,
+    "z": -4.0
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -4.6,
+    "z": -3.8
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": 5.8,
+    "z": -3.8,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": -3.2,
+    "z": -3.4
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -2.8,
+    "z": -2.3,
+    "color": "brown"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": 2.6,
+    "z": -2.0
+   },
+   {
+    "el": "populate",
+    "theme": "yard",
+    "n": 16,
+    "crowd": 2,
+    "world": "hi",
+    "seed": 13
+   }
+  ]
+ },
+ "nursery": {
+  "world": "hi",
+  "p": [
+   450,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "plant nursery: green shade-net canopy, rows of terracotta pots and plants, a small office counter with a board",
+  "ground": [
+   "dirt",
+   "#b89a72"
+  ],
+  "els": [
+   {
+    "el": "shadenet",
+    "x0": -8,
+    "x1": 8,
+    "z0": -8,
+    "z1": -1.6,
+    "h": 3.0
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -4.5,
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -2.2,
+    "z": -4.2
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 4.6,
+    "z": -3.2
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 2.5,
+    "z": -4.6
+   },
+   {
+    "el": "thing",
+    "kind": "sign",
+    "x": 6.5,
+    "z": -2.2,
+    "label": "GREEN NURSERY",
+    "color": "green"
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 0.8,
+    "z": -5.2
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -5.8,
+    "z": -4.8
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -2.9,
+    "z": -2.2
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 2.9,
+    "z": -2.3,
+    "seed": 3
+   },
+   {
+    "el": "populate",
+    "theme": "farm",
+    "n": 16,
+    "crowd": 3,
+    "world": "hi",
+    "seed": 7
+   }
+  ]
+ },
+ "colony_street": {
+  "world": "hi",
+  "p": [
+   500,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "residential colony lane: two-storey painted houses with balconies and gates, water tanks on roofs, scooters, potted plants",
+  "ground": [
+   "paved",
+   "#a9a49a"
+  ],
+  "els": [
+   {
+    "el": "houses",
+    "z": -5.0,
+    "x0": -12,
+    "x1": 12,
+    "seed": 4,
+    "floors": 2
+   },
+   {
+    "el": "poles",
+    "xs": [
+     -6,
+     6
+    ],
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 4.2,
+    "z": -3.6,
+    "s": 0.7
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "thing",
+    "kind": "cycle",
+    "x": -3.5,
+    "z": -3.5,
+    "ry": 0.3
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -2.8,
+    "z": -2.2,
+    "s": 0.7
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": 2.6,
+    "z": -2.0,
+    "color": "red"
+   },
+   {
+    "el": "populate",
+    "theme": "colony",
+    "n": 16,
+    "crowd": 6,
+    "world": "hi",
+    "seed": 13
+   }
+  ]
+ },
+ "construction_site": {
+  "world": "hi",
+  "p": [
+   550,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "construction site: concrete frame with bamboo scaffold, sand and gravel heaps, cement bags, steel bars",
+  "ground": [
+   "dirt",
+   "#bfa17a"
+  ],
+  "els": [
+   {
+    "el": "frame",
+    "x": 0,
+    "z": -6.0,
+    "w": 10,
+    "floors": 3
+   },
+   {
+    "el": "thing",
+    "kind": "pile",
+    "x": -4.5,
+    "z": -3.0,
+    "color": "#d8c08a"
+   },
+   {
+    "el": "thing",
+    "kind": "pile",
+    "x": 5.0,
+    "z": -3.4,
+    "color": "grey",
+    "seed": 4
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": 2.4,
+    "z": -3.8,
+    "color": "#cfc6b4",
+    "label": "CEMENT"
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "thing",
+    "kind": "bricks",
+    "x": -2.6,
+    "z": -4.4,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "bricks",
+    "x": -2.8,
+    "z": -2.2,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": 2.6,
+    "z": -2.0,
+    "color": "grey"
+   },
+   {
+    "el": "populate",
+    "theme": "site",
+    "n": 16,
+    "crowd": 5,
+    "world": "hi",
+    "seed": 17
+   }
+  ]
+ },
+ "village_house": {
+  "world": "hi",
+  "p": [
+   600,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "village courtyard: mud-plaster house with tiled roof, cot, clay pots, cow-dung cakes on the wall, neem tree",
+  "ground": [
+   "dirt",
+   "#c8a676"
+  ],
+  "els": [
+   {
+    "el": "hut",
+    "x": 0,
+    "z": -5.0,
+    "w": 8,
+    "color": "#d9b98a"
+   },
+   {
+    "el": "thing",
+    "kind": "charpai",
+    "x": -3.5,
+    "z": -2.6,
+    "ry": 0.3
+   },
+   {
+    "el": "trees",
+    "pts": [
+     [
+      5.5,
+      -4.0,
+      1.3
+     ]
+    ]
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": 2.4,
+    "z": -3.6
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": 3.4,
+    "z": -3.4,
+    "color": "green"
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": -2.7,
+    "z": -2.1,
+    "color": "yellow"
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": 2.7,
+    "z": -2.3,
+    "color": "terracotta"
+   },
+   {
+    "el": "populate",
+    "theme": "farm",
+    "n": 16,
+    "crowd": 3,
+    "world": "hi",
+    "seed": 13
+   }
+  ]
+ },
+ "field": {
+  "world": "hi",
+  "p": [
+   650,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "what": "open farm field: crop rows (marigold orange by default) to the horizon, a mud path, a far village and trees",
+  "ground": [
+   "field",
+   "#7aa04a"
+  ],
+  "els": [
+   {
+    "el": "crop",
+    "x0": -14,
+    "x1": 14,
+    "z0": -26,
+    "z1": -1.4,
+    "color": "#f29a1a"
+   },
+   {
+    "el": "trees",
+    "pts": [
+     [
+      -11,
+      -24,
+      1.6
+     ],
+     [
+      9,
+      -28,
+      1.8
+     ],
+     [
+      13,
+      -20,
+      1.3
+     ]
+    ]
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "populate",
+    "theme": "farm",
+    "n": 16,
+    "crowd": 3,
+    "world": "hi",
+    "seed": 5
+   }
+  ]
+ },
+ "mandi_shed": {
+  "world": "hi",
+  "p": [
+   700,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "wholesale mandi: big tin-roof shed on poles, heaps of produce, sacks, weighing scale, aadhati's desk",
+  "ground": [
+   "paved",
+   "#a8a090"
+  ],
+  "els": [
+   {
+    "el": "shed",
+    "x": 0,
+    "z": -3.0,
+    "w": 16,
+    "d": 9,
+    "h": 4.2,
+    "roof": "#8a96a4"
+   },
+   {
+    "el": "thing",
+    "kind": "pile",
+    "x": -5.0,
+    "z": -4.5,
+    "color": "marigold",
+    "seed": 2
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": 4.5,
+    "z": -4.8
+   },
+   {
+    "el": "thing",
+    "kind": "scale",
+    "x": 2.4,
+    "z": -3.6
+   },
+   {
+    "el": "thing",
+    "kind": "table",
+    "x": -2.4,
+    "z": -5.4,
+    "color": "white"
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "shoprow",
+    "z": -8.0,
+    "x0": -10,
+    "x1": 10,
+    "seed": 8,
+    "open": true,
+    "signs": [
+     "ADHAT",
+     "SABZI MANDI",
+     "KISAN TRADERS"
+    ]
+   },
+   {
+    "el": "thing",
+    "kind": "pile",
+    "x": -1.4,
+    "z": -5.6,
+    "color": "red",
+    "seed": 5
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": 6.6,
+    "z": -5.0,
+    "color": "green"
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -2.9,
+    "z": -2.3
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": 2.9,
+    "z": -2.2,
+    "color": "red"
+   },
+   {
+    "el": "populate",
+    "theme": "market",
+    "n": 16,
+    "crowd": 10,
+    "world": "hi",
+    "seed": 10
+   }
+  ]
+ },
+ "temple_stall": {
+  "world": "hi",
+  "p": [
+   750,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "small temple with steps and a flag, flower and offering stalls in front, bells",
+  "ground": [
+   "paved",
+   "#c8b89a"
+  ],
+  "els": [
+   {
+    "el": "temple",
+    "x": 0,
+    "z": -6.0
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": -4.4,
+    "z": -2.8,
+    "color": "marigold",
+    "label": "PHOOL"
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": 4.4,
+    "z": -2.8,
+    "color": "red",
+    "label": "PRASAD"
+   },
+   {
+    "el": "bunting",
+    "z": -2.0,
+    "y": 3.2,
+    "x0": -7,
+    "x1": 7,
+    "marigold": true
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": -2.2,
+    "z": -3.6,
+    "color": "marigold"
+   },
+   {
+    "el": "thing",
+    "kind": "bell",
+    "x": 2.2,
+    "z": -4.0
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": -2.7,
+    "z": -2.1,
+    "color": "marigold"
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": 2.7,
+    "z": -2.1,
+    "color": "pink"
+   },
+   {
+    "el": "populate",
+    "theme": "temple",
+    "n": 16,
+    "crowd": 9,
+    "world": "hi",
+    "seed": 12
+   }
+  ]
+ },
+ "cold_storage": {
+  "world": "hi",
+  "p": [
+   800,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "cold storage room: insulated white walls, big steel door, stacked crates and sacks, cold blue light",
+  "ground": [
+   "concrete",
+   "#b8c0c8"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.6,
+    "wall": "#dfe8ee",
+    "z": -3.5,
+    "door": "steel"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -2.6,
+    "z": -2.6,
+    "color": "marigold"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": 2.6,
+    "z": -2.8,
+    "color": "orange",
+    "seed": 3
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": 0.6,
+    "z": -3.6
+   }
+  ]
+ },
+ "desk_insert": {
+  "world": "hi",
+  "p": [
+   850,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "MS",
+  "indoor": true,
+  "what": "close-up desk: ledger book, calculator, cash, phone — for money inserts",
+  "ground": [
+   "floor_wood",
+   "#a8784a"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 6,
+    "d": 5,
+    "h": 3.0,
+    "wall": "#e8d8b0",
+    "z": -2.5
+   }
+  ]
+ },
+ "pier": {
+  "world": "en",
+  "p": [
+   1000,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "what": "early-1900s seaside amusement pier: plank deck, rails, two wooden roller coasters (lift hills, trestles), ticket booth, sea and beach houses",
+  "ground": [
+   "planks",
+   "#b8925e"
+  ],
+  "els": [
+   {
+    "el": "coaster",
+    "x": -3.0,
+    "z": -9.0,
+    "color": "#3a78c0",
+    "teeth": true
+   },
+   {
+    "el": "coaster",
+    "x": 6.0,
+    "z": -15.0,
+    "color": "#d0432f"
+   },
+   {
+    "el": "rail",
+    "z": 4.0,
+    "x0": -14,
+    "x1": 14
+   },
+   {
+    "el": "booth",
+    "x": 5.5,
+    "z": -2.8,
+    "label": "TICKETS 10c"
+   },
+   {
+    "el": "sea",
+    "z": -40
+   },
+   {
+    "el": "sky_far",
+    "kind": "sea"
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": -2.8,
+    "z": -2.2,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "rope",
+    "x": 2.7,
+    "z": -2.0
+   },
+   {
+    "el": "populate",
+    "theme": "pier",
+    "n": 16,
+    "crowd": 12,
+    "world": "en",
+    "seed": 4
+   }
+  ]
+ },
+ "ship_deck": {
+  "world": "en",
+  "p": [
+   1050,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "deck of an old sailing ship: planks, mast, ropes, rails, sea all around",
+  "ground": [
+   "planks",
+   "#9a7448"
+  ],
+  "els": [
+   {
+    "el": "ship",
+    "x": 0,
+    "z": -2
+   },
+   {
+    "el": "sea",
+    "z": -6
+   },
+   {
+    "el": "sky_far",
+    "kind": "sea"
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": -2.7,
+    "z": -2.1,
+    "color": "brown"
+   },
+   {
+    "el": "thing",
+    "kind": "rope",
+    "x": 2.6,
+    "z": -2.0
+   },
+   {
+    "el": "populate",
+    "theme": "ship",
+    "n": 16,
+    "crowd": 4,
+    "world": "en",
+    "seed": 9
+   }
+  ]
+ },
+ "sea": {
+  "world": "en",
+  "p": [
+   1100,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "what": "open sea seen from a small boat / waterline: waves to the horizon",
+  "ground": [
+   "water",
+   "#3a78a8"
+  ],
+  "els": [
+   {
+    "el": "thing",
+    "kind": "boat",
+    "x": 0,
+    "z": -0.5
+   },
+   {
+    "el": "sea",
+    "z": -6
+   },
+   {
+    "el": "sky_far",
+    "kind": "sea"
+   }
+  ]
+ },
+ "galley": {
+  "world": "en",
+  "p": [
+   1150,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "ship galley / cabin: wooden walls, round porthole, lantern, barrels",
+  "ground": [
+   "floor_wood",
+   "#7a5432"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 7,
+    "d": 6,
+    "h": 3.0,
+    "wall": "#8a6238",
+    "z": -3,
+    "porthole": true
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": -2.4,
+    "z": -2.4,
+    "color": "brown"
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 2.4,
+    "z": -2.6
+   }
+  ]
+ },
+ "graveyard": {
+  "world": "en",
+  "p": [
+   1200,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "old churchyard: tombstones, iron fence, bare trees, small church",
+  "ground": [
+   "grass",
+   "#5a7a4a"
+  ],
+  "els": [
+   {
+    "el": "graves",
+    "z0": -9,
+    "z1": -2,
+    "x0": -8,
+    "x1": 8
+   },
+   {
+    "el": "church",
+    "x": 4,
+    "z": -14
+   },
+   {
+    "el": "fence",
+    "z": -16,
+    "x0": -14,
+    "x1": 14
+   },
+   {
+    "el": "trees",
+    "pts": [
+     [
+      -7,
+      -10,
+      1.4
+     ]
+    ],
+    "bare": true
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": -3.4,
+    "z": -3.2
+   },
+   {
+    "el": "populate",
+    "theme": "street",
+    "n": 16,
+    "crowd": 2,
+    "world": "en",
+    "seed": 9
+   }
+  ]
+ },
+ "bedroom": {
+  "world": "en",
+  "p": [
+   1250,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "small old bedroom: bed, wallpaper, window, bedside lamp",
+  "ground": [
+   "floor_wood",
+   "#8a6040"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 7,
+    "d": 6,
+    "h": 3.0,
+    "wall": "#c8a6b8",
+    "z": -3,
+    "window": true
+   },
+   {
+    "el": "bed",
+    "x": -1.6,
+    "z": -2.0
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 1.2,
+    "z": -2.4,
+    "s": 0.7
+   }
+  ]
+ },
+ "neon_street": {
+  "world": "en",
+  "p": [
+   1300,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "narrow Japanese night street: glowing vertical neon signs, lanterns, small shop fronts, wet asphalt",
+  "ground": [
+   "paved",
+   "#3a3a48"
+  ],
+  "els": [
+   {
+    "el": "shoprow",
+    "z": -4.0,
+    "x0": -10,
+    "x1": 10,
+    "seed": 6,
+    "neon": true,
+    "signs": [
+     "PRIZE",
+     "RAMEN",
+     "GAMES",
+     "PRIZES",
+     "SNACK"
+    ]
+   },
+   {
+    "el": "sky_far",
+    "kind": "night_city"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -2.8,
+    "z": -2.2,
+    "color": "pink"
+   },
+   {
+    "el": "populate",
+    "theme": "neon",
+    "n": 16,
+    "crowd": 9,
+    "world": "en",
+    "seed": 11
+   }
+  ]
+ },
+ "prize_hall": {
+  "world": "en",
+  "p": [
+   1350,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "bright game / prize hall: rows of colourful machines, prize shelf, counter",
+  "ground": [
+   "tiles",
+   "#c84a6a"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 10,
+    "d": 8,
+    "h": 3.4,
+    "wall": "#3a3a6a",
+    "z": -4
+   },
+   {
+    "el": "arcade",
+    "z": -3.2,
+    "x0": -4,
+    "x1": 4
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": -3.8,
+    "z": -1.8,
+    "ry": 1.2,
+    "color": "pink",
+    "label": "PRIZES"
+   },
+   {
+    "el": "extras",
+    "list": [
+     [
+      "salaryman",
+      2.6,
+      -2.8,
+      "idle"
+     ]
+    ]
+   }
+  ]
+ },
+ "alley": {
+  "world": "en",
+  "p": [
+   1400,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "what": "narrow back alley: brick walls, a small window, crates, pipes, a lamp",
+  "ground": [
+   "paved",
+   "#6a6470"
+  ],
+  "els": [
+   {
+    "el": "wall",
+    "z": -2.6,
+    "x0": -10,
+    "x1": 10,
+    "h": 6,
+    "kind": "brick"
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -2.4,
+    "z": -2.0
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 2.2,
+    "z": -2.1
+   },
+   {
+    "el": "thing",
+    "kind": "drum",
+    "x": 2.8,
+    "z": -2.1,
+    "color": "grey"
+   },
+   {
+    "el": "populate",
+    "theme": "street",
+    "n": 16,
+    "crowd": 2,
+    "world": "en",
+    "seed": 5
+   }
+  ]
+ },
+ "courtroom": {
+  "world": "en",
+  "p": [
+   1450,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "old wooden courtroom: judge's bench, flag, panelled walls",
+  "ground": [
+   "floor_wood",
+   "#7a5432"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 10,
+    "d": 8,
+    "h": 4.0,
+    "wall": "#8a6a48",
+    "z": -4
+   },
+   {
+    "el": "bench",
+    "x": 0,
+    "z": -3.2
+   }
+  ]
+ },
+ "factory": {
+  "world": "en",
+  "p": [
+   1500,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": true,
+  "what": "old factory floor: machines in rows, belts, high windows",
+  "ground": [
+   "concrete",
+   "#8a8a8e"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 16,
+    "d": 12,
+    "h": 6.0,
+    "wall": "#9a7a64",
+    "z": -6,
+    "window": true
+   },
+   {
+    "el": "thing",
+    "kind": "machine",
+    "x": -4,
+    "z": -4,
+    "label": "PRESS"
+   },
+   {
+    "el": "thing",
+    "kind": "machine",
+    "x": 4,
+    "z": -4.5,
+    "color": "green",
+    "label": "LOOM"
+   }
+  ]
+ },
+ "house_porch": {
+  "world": "en",
+  "p": [
+   1550,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "what": "wooden house porch: steps, rocking chair, picket fence, front door",
+  "ground": [
+   "grass",
+   "#6a9a4a"
+  ],
+  "els": [
+   {
+    "el": "porch",
+    "x": 0,
+    "z": -4.5
+   },
+   {
+    "el": "fence",
+    "z": 3.0,
+    "x0": -10,
+    "x1": 10,
+    "picket": true
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "populate",
+    "theme": "colony",
+    "n": 16,
+    "crowd": 3,
+    "world": "en",
+    "seed": 11
+   }
+  ]
+ },
+ "office": {
+  "world": "en",
+  "p": [
+   1600,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "small old office: desk, filing cabinet, window, clock",
+  "ground": [
+   "floor_wood",
+   "#8a6040"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 6,
+    "h": 3.2,
+    "wall": "#b8c8a8",
+    "z": -3,
+    "window": true
+   },
+   {
+    "el": "thing",
+    "kind": "desk",
+    "x": 0,
+    "z": -1.8
+   },
+   {
+    "el": "thing",
+    "kind": "safe",
+    "x": -2.6,
+    "z": -2.4
+   }
+  ]
+ },
+ "bank_lobby": {
+  "world": "en",
+  "p": [
+   1650,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": true,
+  "what": "inside an old bank: marble floor, teller counters with brass bars along the back, columns, wall clock, rope queue posts, customers waiting",
+  "ground": [
+   "tiles",
+   "#d8ccb4"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 14,
+    "d": 9,
+    "h": 5.0,
+    "wall": "#e8dcc0",
+    "z": -5.5,
+    "window": true
+   },
+   {
+    "el": "thing",
+    "kind": "teller_counter",
+    "x": -3.2,
+    "z": -4.2,
+    "label": "TELLER 1"
+   },
+   {
+    "el": "thing",
+    "kind": "teller_counter",
+    "x": 0.2,
+    "z": -4.2,
+    "label": "TELLER 2"
+   },
+   {
+    "el": "thing",
+    "kind": "teller_counter",
+    "x": 3.6,
+    "z": -4.2,
+    "label": "CASHIER"
+   },
+   {
+    "el": "columns",
+    "xs": [
+     -5.6,
+     5.6
+    ],
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": 0,
+    "z": -5.2,
+    "y": 3.0,
+    "s": 1.6
+   },
+   {
+    "el": "thing",
+    "kind": "sign",
+    "x": -6.2,
+    "z": -3.6,
+    "label": "FIRST NATIONAL BANK",
+    "color": "cream"
+   },
+   {
+    "el": "populate",
+    "theme": "bank",
+    "n": 6,
+    "crowd": 5,
+    "world": "en",
+    "seed": 3,
+    "walk": false,
+    "spread": 3.2,
+    "z": [
+     -3.2,
+     -2.2
+    ]
+   }
+  ]
+ },
+ "bank_vault": {
+  "world": "en",
+  "p": [
+   1700,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "the bank vault room: steel walls, a huge round vault door at the back, safe-deposit boxes, money bags",
+  "ground": [
+   "concrete",
+   "#9a9ea8"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 10,
+    "d": 8,
+    "h": 4.0,
+    "wall": "#8a8e98",
+    "z": -4.0,
+    "door": "steel"
+   },
+   {
+    "el": "thing",
+    "kind": "vault_door",
+    "x": 0,
+    "z": -3.85
+   },
+   {
+    "el": "thing",
+    "kind": "deposit_wall",
+    "x": -3.4,
+    "z": -3.6
+   },
+   {
+    "el": "thing",
+    "kind": "deposit_wall",
+    "x": 3.4,
+    "z": -3.6
+   },
+   {
+    "el": "thing",
+    "kind": "money_bag",
+    "x": -2.0,
+    "z": -2.4,
+    "label": "$"
+   },
+   {
+    "el": "thing",
+    "kind": "money_bag",
+    "x": 2.2,
+    "z": -2.5,
+    "label": "$"
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": -4.2,
+    "z": -2.4
+   }
+  ]
+ },
+ "bank_office": {
+  "world": "en",
+  "p": [
+   1750,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "the banker's office: big desk, safe, window, framed picture, phone",
+  "ground": [
+   "floor_wood",
+   "#7a5432"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 6,
+    "h": 3.4,
+    "wall": "#7a8a6a",
+    "z": -3.0,
+    "window": true
+   },
+   {
+    "el": "thing",
+    "kind": "desk",
+    "x": 0.6,
+    "z": -2.2
+   },
+   {
+    "el": "thing",
+    "kind": "safe",
+    "x": -2.6,
+    "z": -2.4
+   },
+   {
+    "el": "thing",
+    "kind": "phone",
+    "x": 1.1,
+    "z": -2.25,
+    "y": 0.77
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": 2.8,
+    "z": -2.9,
+    "y": 2.0
+   }
+  ]
+ }
+}

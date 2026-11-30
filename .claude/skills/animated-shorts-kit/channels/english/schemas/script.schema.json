@@ -1,0 +1,662 @@
+{
+  "$id": "cons-coins-english/script.schema.json",
+  "version": "2.0.0",
+  "title": "English script. Superset of shorts-bot prompts/script.md fields (title, description, hashtags, mood, scenes[].line/visual/emphasis).",
+  "type": "object",
+  "required": [
+    "reference",
+    "lang",
+    "topic",
+    "canonical_en",
+    "title",
+    "description",
+    "hashtags",
+    "mood",
+    "facts",
+    "hero",
+    "cast",
+    "scenes",
+    "comment_hook"
+  ],
+  "properties": {
+    "reference": {
+      "type": "string",
+      "enum": [
+        "EN1",
+        "EN2",
+        "EN3",
+        "EN4",
+        "EN5"
+      ]
+    },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "en"
+      ]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "canonical_en": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "hook_type": {
+      "type": "string",
+      "enum": [
+        "contrast",
+        "shock",
+        "paradox",
+        "strange_action"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 70
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "hashtags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^#[a-z0-9_]+$"
+      }
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "mystery",
+        "upbeat",
+        "dramatic",
+        "tense",
+        "calm"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "sources"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 240
+          },
+          "central": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "publisher",
+                "quote"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "name",
+        "role_id"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "rival",
+            "boss",
+            "worker",
+            "clerk",
+            "cop",
+            "captain",
+            "cook",
+            "pirate",
+            "widow",
+            "doctor",
+            "neighbour",
+            "kid",
+            "official",
+            "banker",
+            "robber",
+            "customer",
+            "narrator_you"
+          ]
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "role_id"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "rival",
+              "boss",
+              "worker",
+              "clerk",
+              "cop",
+              "captain",
+              "cook",
+              "pirate",
+              "widow",
+              "doctor",
+              "neighbour",
+              "kid",
+              "official",
+              "banker",
+              "robber",
+              "customer",
+              "narrator_you"
+            ]
+          },
+          "kit_id": {
+            "type": "string"
+          },
+          "costume": {
+            "type": "object",
+            "description": "optional theme clothes on the shared character design: same head/body, new clothes/accessories",
+            "properties": {
+              "outfit": {
+                "type": "string",
+                "enum": [
+                  "suit",
+                  "vest",
+                  "overalls",
+                  "dress",
+                  "kid",
+                  "kurta",
+                  "saree",
+                  "shirt",
+                  "hustle"
+                ]
+              },
+              "hat": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fedora",
+                  "cloche",
+                  "cap",
+                  "boater",
+                  "gandhi",
+                  "pagdi",
+                  "tophat",
+                  "chef",
+                  "tricorn",
+                  "hardhat",
+                  "bandana",
+                  "beret"
+                ]
+              },
+              "main": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "second": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "accent": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "pants": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "hat_color": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "glasses": {
+                "type": "boolean"
+              },
+              "mustache": {
+                "type": "boolean"
+              },
+              "apron": {
+                "type": "boolean"
+              },
+              "mask": {
+                "type": "boolean",
+                "description": "eye mask (robbers, thieves, bandits)"
+              }
+            }
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "memorable, culturally fitting first name (the story's real name when it has one), e.g. 'James Sargent', 'Meena'"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "the role as the narrator names it: 'the Lockmaker', 'the Vault Guard' (English) / 'phoolwali' (Hinglish)"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "line",
+          "visual",
+          "emphasis",
+          "set",
+          "light",
+          "people"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "context",
+              "stakes",
+              "taunt",
+              "contrast",
+              "escalation",
+              "quote",
+              "cliff",
+              "explain",
+              "reveal",
+              "twist",
+              "karma",
+              "callback"
+            ]
+          },
+          "line": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 260
+          },
+          "visual": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 320
+          },
+          "emphasis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "set": {
+            "type": "string",
+            "enum": [
+              "street",
+              "bank",
+              "grocery_front",
+              "grocery_inside",
+              "workshop",
+              "diner",
+              "cafe",
+              "jeweler",
+              "newspaper",
+              "office",
+              "pier",
+              "ship_deck",
+              "sea",
+              "galley",
+              "graveyard",
+              "bedroom",
+              "neon_street",
+              "prize_hall",
+              "alley",
+              "courtroom",
+              "factory",
+              "house_porch"
+            ]
+          },
+          "light": {
+            "type": "string",
+            "enum": [
+              "day",
+              "golden",
+              "sunset",
+              "night",
+              "storm",
+              "neon_night",
+              "interior",
+              "candle"
+            ]
+          },
+          "people": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "diegetic_text": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30
+            }
+          },
+          "acting": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "who",
+                "at",
+                "pose",
+                "expression"
+              ],
+              "properties": {
+                "who": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^(start|word:.+)$"
+                },
+                "pose": {
+                  "type": "string",
+                  "enum": [
+                    "angry",
+                    "arms_crossed",
+                    "beckon",
+                    "bounce",
+                    "bow",
+                    "carry",
+                    "cheer",
+                    "clap",
+                    "count",
+                    "cross",
+                    "dance",
+                    "dig",
+                    "eureka",
+                    "facepalm",
+                    "flex",
+                    "grab",
+                    "hands_up",
+                    "headhands",
+                    "hold_up",
+                    "idle",
+                    "jump",
+                    "kneel",
+                    "knock",
+                    "laugh",
+                    "lean",
+                    "lookSide",
+                    "namaste",
+                    "nod",
+                    "peek",
+                    "phone",
+                    "point",
+                    "pour",
+                    "present",
+                    "proud",
+                    "pull",
+                    "push",
+                    "run",
+                    "salute",
+                    "scared",
+                    "scratch",
+                    "shake",
+                    "shrug",
+                    "sit",
+                    "slump",
+                    "sneak",
+                    "stop",
+                    "talk",
+                    "think",
+                    "thumbs",
+                    "tired",
+                    "tiredWalk",
+                    "walk",
+                    "wave",
+                    "wheel",
+                    "wink",
+                    "write"
+                  ]
+                },
+                "expression": {
+                  "type": "string",
+                  "enum": [
+                    "angry",
+                    "bored",
+                    "calm",
+                    "closed",
+                    "confused",
+                    "cry",
+                    "determined",
+                    "disgust",
+                    "dizzy",
+                    "embarrassed",
+                    "fake",
+                    "furious",
+                    "grin",
+                    "happy",
+                    "laugh",
+                    "love",
+                    "nervous",
+                    "neutral",
+                    "proud",
+                    "rage",
+                    "sad",
+                    "scared",
+                    "scream",
+                    "shock",
+                    "sly",
+                    "smile",
+                    "smirk",
+                    "smug",
+                    "surprised",
+                    "thinking",
+                    "tired",
+                    "wink",
+                    "worried"
+                  ]
+                }
+              }
+            }
+          },
+          "camera": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "shot",
+                "move",
+                "on"
+              ],
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "pattern": "^(start|word:.+)$"
+                },
+                "shot": {
+                  "type": "string",
+                  "enum": [
+                    "EWS",
+                    "WS",
+                    "FS",
+                    "MS",
+                    "MCU",
+                    "CU",
+                    "ECU",
+                    "insert",
+                    "aerial",
+                    "pov"
+                  ]
+                },
+                "move": {
+                  "type": "string",
+                  "enum": [
+                    "push",
+                    "pull",
+                    "arc",
+                    "pan",
+                    "tilt",
+                    "crane",
+                    "track",
+                    "creep",
+                    "whip"
+                  ]
+                },
+                "on": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "edit_in": {
+            "type": "string",
+            "enum": [
+              "none",
+              "dissolve",
+              "cut",
+              "whip"
+            ]
+          },
+          "overlays": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "overlays.schema.json"
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "thing"
+              ],
+              "properties": {
+                "thing": {
+                  "type": "string",
+                  "enum": [
+                    "pile",
+                    "sacks",
+                    "crates",
+                    "basket",
+                    "thela",
+                    "stall",
+                    "machine",
+                    "press",
+                    "drum",
+                    "pots",
+                    "tarp",
+                    "table",
+                    "tempo",
+                    "bricks",
+                    "cash",
+                    "board",
+                    "sign",
+                    "scale",
+                    "tandoor",
+                    "charpai",
+                    "bucket",
+                    "shelf",
+                    "truck",
+                    "cycle",
+                    "tree",
+                    "safe",
+                    "desk",
+                    "lamp",
+                    "bell",
+                    "rope",
+                    "boat"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 18,
+                  "pattern": "^[A-Za-z0-9 &+\\-.,!%/]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comment_hook": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 90,
+      "description": "English end-card question about THIS story's twist or strangest detail, asking viewers to comment (<= 14 words, ends with '?'). Never a stock line. e.g. \"Would you pay for a lock that even YOU can't open?\""
+    }
+  }
+}

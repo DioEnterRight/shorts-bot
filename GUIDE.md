@@ -111,7 +111,7 @@ schedule:
 ### Look and sound
 | Want | Change |
 |---|---|
-| Music louder / quieter | `studio.music_db` (−13 = 13 dB under the voice; kit range −10 to −15) |
+| Music level | fixed: ducked 22 dB under the voice while it speaks, 12 dB in pauses (`pipeline/sound.py`) |
 | Sound effects louder / quieter | `studio.sfx_db` |
 | Characters, places, props, camera style | the head skill (`.claude/skills/animated-shorts-kit/`) — ask Claude Code to change it there, never per video |
 

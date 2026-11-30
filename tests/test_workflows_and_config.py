@@ -96,7 +96,7 @@ def test_render_and_voice_config(cfg):
     assert set(cfg) >= {"studio", "toon2d", "freellm", "voice", "claude"}
     assert not {"longform", "cartoon3d", "reel_qc", "render", "visuals", "captions", "audio"} & set(cfg)
     assert 45 <= cfg["video"]["target_seconds"] <= 65                     # kit story formula
-    assert -15 <= cfg["studio"]["music_db"] <= -10                        # kit: bed 10-15 dB under the voice
+    assert "music_db" not in cfg["studio"]                                 # music is ducked 20-25 dB under the voice (pipeline/sound.py)
     assert cfg["voice"]["engine"] in ("edge", "kokoro")
     for code in cfg["languages"]["enabled"]:
         assert cfg["languages"][code].get("edge_voice") and 2.3 <= cfg["languages"][code]["words_per_second"] <= 3.8

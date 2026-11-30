@@ -1,0 +1,860 @@
+{
+  "version": "2.0.0",
+  "_about": "The ONE authority for every number and id of the Hindi skill. Families hold what their references share; references hold what makes each video itself (overrides). basis: M measured (evidence/*.segments.json, measurements), O observed in frames, E estimated, R our recommendation.",
+  "channel": {
+    "name": "Cons & Coins",
+    "language": "hi",
+    "screen_script": "roman_hinglish",
+    "_screen_script": "LOCKED. Captions, subtitles, overlay text, callouts, post captions and descriptions are Roman Hinglish. There is no other mode, flag or option. Only the narration line fed to the voice is Devanagari (see tts rules).",
+    "corner_handle": "@outrichguy",
+    "corner_position": "top_right",
+    "outro_seconds": 4,
+    "outro_caption": "Like & follow karo @consandcoins aur @outrichguy",
+    "outro_spoken_devanagari": "कॉन्स एंड कॉइन्स को फ़ॉलो करो!"
+  },
+  "frame": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "lufs": -14,
+    "true_peak_dbtp": -1,
+    "max_voice_gap_s": 0.3,
+    "bed_never_stops": true,
+    "sample_rate": 48000
+  },
+  "safe_zone": {
+    "top": 0.07,
+    "bottom": 0.18,
+    "left": 0.04,
+    "right": 0.12
+  },
+  "tts": {
+    "line_script": "devanagari_only",
+    "_why": "English words written in Latin letters inside a Hindi line are read as English phonemes by Kokoro (espeak '(en)' switch) and ALL-CAPS words are spelled letter by letter (CEO -> si i o). Microsoft's own hi-IN voice samples write English words in Devanagari. So the voice only ever gets Devanagari; English loanwords are written the way Indians say them (मशीन, सप्लाई, मॉडल, प्रॉफिट).",
+    "edge_voice": "hi-IN-MadhurNeural",
+    "kokoro_voice": "hm_omega",
+    "words_per_second": {
+      "min": 2.6,
+      "max": 3.1,
+      "basis": "M/E from caption timing: R1 2.78, R2 2.84, R3 2.97, R5 ~2.8"
+    }
+  },
+  "families": {
+    "hi_card": {
+      "references": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "summary": "Result-first 'X Wala' business kahani: cream maths cards, pills, speech bubbles, day calendar, ledger board, starburst sticker, green moral banner, karaoke captions, fiction disclaimer.",
+      "required_slots": [
+        "hook",
+        "context",
+        "hero",
+        "taunt",
+        "silence",
+        "turn",
+        "process",
+        "market",
+        "revenue",
+        "cost",
+        "net",
+        "callback",
+        "moral"
+      ],
+      "min_slot_count": {
+        "process": 2
+      },
+      "slot_order": [
+        "hook",
+        "context",
+        "hero",
+        "taunt",
+        "silence",
+        "turn",
+        "net",
+        "callback",
+        "moral"
+      ],
+      "hook_states_net": true,
+      "overlay_kinds": [
+        "card",
+        "pill",
+        "bubble",
+        "calendar",
+        "ledger",
+        "sticker",
+        "banner"
+      ],
+      "max_overlays_on_screen": 2,
+      "caption_style": "outline_karaoke",
+      "beat_words": {
+        "min": 3,
+        "max": 20
+      }
+    },
+    "hi_headline": {
+      "references": [
+        "R5"
+      ],
+      "summary": "Loss -> mistakes -> crisis -> insight -> fix village/market kahani: big count-up headline numbers with a small pill sub-label, 'Galti #1/#2' chapters, dark-pill captions, light that follows the mood.",
+      "required_slots": [
+        "hook",
+        "stakes",
+        "taunt",
+        "silence",
+        "mistake",
+        "crisis",
+        "insight",
+        "revenue",
+        "net",
+        "karma",
+        "moral"
+      ],
+      "min_slot_count": {},
+      "slot_order": [
+        "hook",
+        "stakes",
+        "taunt",
+        "crisis",
+        "insight",
+        "net",
+        "karma",
+        "moral"
+      ],
+      "hook_states_net": false,
+      "overlay_kinds": [
+        "headline",
+        "bubble",
+        "ledger",
+        "sticker",
+        "banner"
+      ],
+      "max_overlays_on_screen": 1,
+      "caption_style": "dark_pill",
+      "beat_words": {
+        "min": 3,
+        "max": 20
+      }
+    }
+  },
+  "references": {
+    "R1": {
+      "title": "Nariyal Wala",
+      "family": "hi_card",
+      "pick_when": "waste or by-product turned into a product sold to a business buyer; city bazaar; neutral daylight; calm confident hero",
+      "duration_s": 85.23,
+      "basis_duration": "M ffprobe/frame count",
+      "hook_s": 7.5,
+      "payoff_at_s": 77.4,
+      "moral_from_s": 82.5,
+      "words_per_second": 2.78,
+      "shots": {
+        "n": 20,
+        "median_s": 3.8,
+        "mean_s": 4.26,
+        "min_s": 1.7,
+        "max_s": 7.5,
+        "basis": "M"
+      },
+      "transitions": {
+        "cut": 19,
+        "whip": 0,
+        "dissolve": 0
+      },
+      "camera_mix": {
+        "static": 0.62,
+        "drift": 0.31,
+        "travel": 0.07,
+        "basis": "M frame-diff medians per shot"
+      },
+      "light": [
+        "day"
+      ],
+      "palette": "neutral daylight, purple-blue shop walls, colourful shelves, sandy ground",
+      "bed_under_voice_db": 20,
+      "music_intensity": "low, steady",
+      "caption": {
+        "style": "outline_karaoke",
+        "y": 0.775,
+        "words_per_chunk": [
+          3,
+          5
+        ],
+        "highlight": "#FFD23F",
+        "chunk_crossfade_frames": 2
+      },
+      "overlay_rate_per_min": 52,
+      "basis_overlay_rate": "M overlay-band events 74 in 85 s (includes stack/remove)",
+      "disclaimer": false,
+      "acting": "few people per shot (1-2), pose swaps, hero eyes-closed calm on the silence beat",
+      "weak_spots_never_copy": [
+        "hero tiny at 0-2 s",
+        "card stack covers the sky",
+        "a caption chunk fades in late"
+      ]
+    },
+    "R2": {
+      "title": "Rakh Wala",
+      "family": "hi_card",
+      "pick_when": "night/evening setting (dhaba, highway, tandoor), money per month, a claim that needs a 'kahani ka dawa' tag",
+      "duration_s": 89.17,
+      "hook_s": 9.5,
+      "payoff_at_s": 77.3,
+      "moral_from_s": 84.2,
+      "words_per_second": 2.84,
+      "shots": {
+        "n": 28,
+        "median_s": 3.0,
+        "mean_s": 3.18,
+        "min_s": 1.8,
+        "max_s": 5.0,
+        "basis": "M"
+      },
+      "transitions": {
+        "cut": 27,
+        "whip": 0,
+        "dissolve": 0
+      },
+      "camera_mix": {
+        "static": 0.52,
+        "drift": 0.44,
+        "travel": 0.04
+      },
+      "light": [
+        "golden",
+        "day"
+      ],
+      "palette": "amber/orange golden hour, glowing tandoor, string lights; daylight nursery for the market",
+      "bed_under_voice_db": 13,
+      "music_intensity": "medium, steady",
+      "caption": {
+        "style": "outline_karaoke",
+        "y": 0.775,
+        "words_per_chunk": [
+          3,
+          5
+        ],
+        "highlight": "#FFD23F",
+        "chunk_crossfade_frames": 2
+      },
+      "overlay_rate_per_min": 38,
+      "disclaimer": false,
+      "claim_tags": true,
+      "acting": "hero wears earphones round the neck; crowd of 3 onlookers for the humiliation beat",
+      "weak_spots_never_copy": [
+        "an empty card flashes before its text",
+        "late caption fade"
+      ]
+    },
+    "R3": {
+      "title": "Shuttering Wala",
+      "family": "hi_card",
+      "pick_when": "renting or owning a physical asset (paradox hook: earn without building/selling), a struggle month before the turn",
+      "duration_s": 99.0,
+      "hook_s": 8.7,
+      "payoff_at_s": 80.5,
+      "moral_from_s": 88.1,
+      "words_per_second": 2.97,
+      "shots": {
+        "n": 33,
+        "median_s": 3.27,
+        "mean_s": 3.0,
+        "min_s": 1.5,
+        "max_s": 5.9,
+        "basis": "M (one 0.2 s glitch shot excluded from min)"
+      },
+      "transitions": {
+        "cut": 32,
+        "whip": 0,
+        "dissolve": 0
+      },
+      "camera_mix": {
+        "static": 0.46,
+        "drift": 0.52,
+        "travel": 0.02
+      },
+      "light": [
+        "day"
+      ],
+      "palette": "flat daylight, pink/green colony houses, red brick, red pipe jacks",
+      "bed_under_voice_db": 25,
+      "music_intensity": "low",
+      "caption": {
+        "style": "outline_karaoke",
+        "y": 0.775,
+        "words_per_chunk": [
+          3,
+          5
+        ],
+        "highlight": "#FFD23F",
+        "chunk_crossfade_frames": 2
+      },
+      "overlay_rate_per_min": 53,
+      "disclaimer": false,
+      "claim_tags": true,
+      "acting": "contractors in pairs laughing; family doubt beat; hero on a scooter for the hustle montage",
+      "weak_spots_never_copy": [
+        "camera behind walls/columns: hero is a floating head",
+        "blank wall / texture-only frames",
+        "overlapping cards",
+        "formula that contradicts the spoken total",
+        "a second moral after the payoff"
+      ]
+    },
+    "R5": {
+      "title": "Gende Wala",
+      "family": "hi_headline",
+      "pick_when": "loan, crop/season timing, glut, mistakes then a value-addition fix; village + mandi",
+      "duration_s": 128.2,
+      "hook_s": 4.47,
+      "payoff_at_s": 113.5,
+      "moral_from_s": 123.0,
+      "words_per_second": 2.8,
+      "shots": {
+        "n": 38,
+        "median_s": 3.08,
+        "mean_s": 3.37,
+        "min_s": 0.6,
+        "max_s": 7.9,
+        "basis": "M"
+      },
+      "transitions": {
+        "cut": 35,
+        "whip": 2,
+        "dissolve": 0
+      },
+      "camera_mix": {
+        "static": 0.11,
+        "drift": 0.7,
+        "travel": 0.19
+      },
+      "light": [
+        "day",
+        "dusk",
+        "night",
+        "festive_night",
+        "sunset"
+      ],
+      "palette": "saturated marigold orange on green; blue-violet dusk for mistakes; diwali night lights; sunset moral",
+      "bed_under_voice_db": 16,
+      "music_intensity": "medium, follows the mood (lower in mistakes)",
+      "caption": {
+        "style": "dark_pill",
+        "y": 0.745,
+        "words_per_chunk": [
+          3,
+          5
+        ],
+        "highlight": null,
+        "chunk_crossfade_frames": 0
+      },
+      "overlay_rate_per_min": 34,
+      "disclaimer": false,
+      "acting": "aerials over fields, MCU push on the sad hero, groups of 5 women, mockers return to ask for advice",
+      "weak_spots_never_copy": [
+        "counts a buyer's resale profit as the hero's money (cold storage)",
+        "sticker headlines on busy backgrounds",
+        "128 s with a long tail"
+      ]
+    }
+  },
+  "selection": {
+    "_how": "tools/select_reference.py scores the idea's features against pick_when keywords; a human/Claude can override with --ref. One reference per video; its family's rules + its own overrides apply.",
+    "keywords": {
+      "R1": [
+        "waste",
+        "kachra",
+        "chhilka",
+        "husk",
+        "by-product",
+        "bazaar",
+        "nursery",
+        "recycle",
+        "phenka",
+        "bekaar"
+      ],
+      "R2": [
+        "raat",
+        "night",
+        "dhaba",
+        "highway",
+        "shaam",
+        "tandoor",
+        "mahine",
+        "monthly",
+        "evening"
+      ],
+      "R3": [
+        "kiraya",
+        "rent",
+        "rental",
+        "plates",
+        "machine kiraye",
+        "asset",
+        "contractor",
+        "thekedar",
+        "bina"
+      ],
+      "R5": [
+        "karz",
+        "loan",
+        "fasal",
+        "crop",
+        "mandi",
+        "season",
+        "glut",
+        "galti",
+        "mistake",
+        "timing",
+        "kisan",
+        "festival"
+      ]
+    }
+  },
+  "slots": [
+    "hook",
+    "context",
+    "stakes",
+    "hero",
+    "offer",
+    "taunt",
+    "silence",
+    "struggle",
+    "turn",
+    "process",
+    "market",
+    "scale",
+    "price",
+    "revenue",
+    "cost",
+    "net",
+    "mistake",
+    "crisis",
+    "insight",
+    "action",
+    "karma",
+    "callback",
+    "moral"
+  ],
+  "library": {
+    "sets": [
+      "bazaar_street",
+      "dhaba_row",
+      "workshop_yard",
+      "nursery",
+      "colony_street",
+      "construction_site",
+      "village_house",
+      "field",
+      "mandi_shed",
+      "temple_stall",
+      "cold_storage",
+      "desk_insert"
+    ],
+    "roles": [
+      "hero_hustler",
+      "hero_check",
+      "hero_girl",
+      "chaiwala",
+      "thelewala",
+      "dhaba_owner",
+      "contractor",
+      "aadhati",
+      "aunty",
+      "village_women",
+      "nursery_owner",
+      "elder_farmer",
+      "uncle_shirt"
+    ],
+    "light": [
+      "day",
+      "golden",
+      "dusk",
+      "night",
+      "festive_night",
+      "sunset",
+      "interior"
+    ],
+    "shots": [
+      "EWS",
+      "WS",
+      "FS",
+      "MS",
+      "MCU",
+      "CU",
+      "ECU",
+      "insert",
+      "aerial"
+    ],
+    "moves": [
+      "static",
+      "push",
+      "pull",
+      "drift",
+      "truck",
+      "pan",
+      "tilt",
+      "crane",
+      "arc",
+      "whip"
+    ],
+    "poses": [
+      "angry",
+      "arms_crossed",
+      "arms_up",
+      "beckon",
+      "bounce",
+      "bow",
+      "carry",
+      "cheer",
+      "clap",
+      "count",
+      "cross",
+      "dance",
+      "dig",
+      "eureka",
+      "facepalm",
+      "flex",
+      "hand_hip",
+      "head_scratch",
+      "headhands",
+      "hold_up",
+      "idle",
+      "jump",
+      "kneel",
+      "knock",
+      "laugh",
+      "lookSide",
+      "namaste",
+      "nod",
+      "peek",
+      "phone",
+      "point",
+      "pour",
+      "present",
+      "proud",
+      "pull",
+      "push",
+      "run",
+      "salute",
+      "scared",
+      "scratch",
+      "shake",
+      "shrug",
+      "sit",
+      "slump",
+      "sneak",
+      "stop",
+      "talk",
+      "think",
+      "thumbs",
+      "tired",
+      "tiredWalk",
+      "walk",
+      "wave",
+      "wheel",
+      "wink",
+      "write"
+    ],
+    "expressions": [
+      "angry",
+      "bored",
+      "calm_closed",
+      "closed",
+      "confused",
+      "cry",
+      "determined",
+      "disgust",
+      "dizzy",
+      "embarrassed",
+      "fake",
+      "grin",
+      "happy",
+      "laugh",
+      "love",
+      "nervous",
+      "neutral",
+      "proud",
+      "rage",
+      "sad",
+      "scared",
+      "shock",
+      "shout",
+      "sly",
+      "smile",
+      "smirk",
+      "smug",
+      "surprised",
+      "thinking",
+      "tired",
+      "wink",
+      "worried"
+    ],
+    "things": [
+      "pile",
+      "sacks",
+      "crates",
+      "basket",
+      "thela",
+      "stall",
+      "machine",
+      "press",
+      "drum",
+      "pots",
+      "tarp",
+      "table",
+      "tempo",
+      "bricks",
+      "cash",
+      "board",
+      "sign",
+      "scale",
+      "tandoor",
+      "charpai",
+      "bucket",
+      "shelf",
+      "truck",
+      "cycle",
+      "tree",
+      "safe",
+      "desk",
+      "lamp",
+      "bell",
+      "rope",
+      "boat"
+    ]
+  },
+  "overlay_limits": {
+    "card": {
+      "head": 30,
+      "value": 16
+    },
+    "pill": {
+      "text": 30
+    },
+    "bubble": {
+      "text": 46
+    },
+    "calendar": {
+      "label": 6,
+      "value": 4
+    },
+    "ledger": {
+      "title": 24,
+      "row_label": 18,
+      "rows_max": 4
+    },
+    "sticker": {
+      "text": 16
+    },
+    "banner": {
+      "pre": 18,
+      "text": 32
+    },
+    "headline": {
+      "text": 18,
+      "sub": 22
+    },
+    "disclaimer": {
+      "text": 48
+    }
+  },
+  "animation": {
+    "_basis": "M frame-by-frame strips of R1 (card at 4.85-5.45 s, captions at 1.85-2.45 s) and R1 shot cut at 36.6 s",
+    "card_enter": {
+      "frames": 4,
+      "scale_keys": [
+        0.75,
+        0.9,
+        1.06,
+        1.0
+      ],
+      "opacity_keys": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "pill_enter": {
+      "frames": 4,
+      "scale_keys": [
+        0.75,
+        0.9,
+        1.06,
+        1.0
+      ]
+    },
+    "bubble_enter": {
+      "frames": 4,
+      "scale_keys": [
+        0.6,
+        0.9,
+        1.06,
+        1.0
+      ],
+      "origin": "tail"
+    },
+    "sticker_enter": {
+      "frames": 6,
+      "scale_keys": [
+        0.0,
+        0.6,
+        1.15,
+        1.08,
+        1.02,
+        1.0
+      ],
+      "rotate_deg_keys": [
+        12,
+        8,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "headline_enter": {
+      "frames": 5,
+      "scale_keys": [
+        0.8,
+        0.92,
+        1.05,
+        1.02,
+        1.0
+      ],
+      "count_up_s": 0.8
+    },
+    "ledger_row_write": {
+      "frames": 6
+    },
+    "banner_enter": {
+      "frames": 8,
+      "slide_from": "top"
+    },
+    "exit": {
+      "mode": "cut_with_shot",
+      "_note": "overlays leave with the shot cut (no exit animation) unless the next shot keeps the same place; then 3-frame fade"
+    },
+    "caption_chunk": {
+      "enter": "crossfade",
+      "frames": 2,
+      "highlight_moves_on": "word_start"
+    },
+    "min_overlay_hold_s": 1.0,
+    "min_caption_chunk_s": 0.3
+  },
+  "contamination_forbidden": {
+    "cast_words": [
+      "boater",
+      "top hat",
+      "bowler",
+      "1930s",
+      "1920s",
+      "victorian",
+      "cowboy",
+      "sheriff",
+      "tuxedo"
+    ],
+    "reference_names": [
+      "vikas",
+      "talesnevertaught",
+      "nariyal wala",
+      "rakh wala",
+      "shuttering wala",
+      "gende wala"
+    ],
+    "reference_phrases": [
+      "अचार डालेगा",
+      "महल बनाओगे",
+      "घर में भरकर क्या करेगा",
+      "इतना पढ़कर",
+      "achar dalega",
+      "mahal banaoge",
+      "kya achar",
+      "काला सोना",
+      "kala sona",
+      "वेस्ट-टू-वेल्थ",
+      "waste-to-wealth",
+      "नोट ज़रूर उगते",
+      "राख से महल"
+    ],
+    "banned_line_phrases": [
+      "दोस्तों",
+      "आज हम",
+      "सब्सक्राइब",
+      "लाइक करें",
+      "धनराशि",
+      "लाभांश",
+      "बाय बाय"
+    ]
+  },
+  "sfx": [
+    "whoosh",
+    "pop",
+    "thud",
+    "tick",
+    "shutter",
+    "scribble",
+    "boom",
+    "ding",
+    "paper",
+    "step",
+    "sting",
+    "cash",
+    "crowd_laugh"
+  ],
+  "music_cues": [
+    "bed_start",
+    "duck",
+    "lift",
+    "drop",
+    "accent",
+    "resolve",
+    "outro"
+  ],
+  "publish": {
+    "base_hashtags": [
+      "#animation",
+      "#business",
+      "#kahani",
+      "#hindishorts"
+    ],
+    "must_contain": [
+      "Dekho poori kahani",
+      "kalpanik business kahani"
+    ],
+    "story_words": [
+      60,
+      170
+    ],
+    "title_pattern": "^[A-Z][A-Za-z]*( [A-Z][A-Za-z]*)* Wal[ai] \\S+$"
+  },
+  "qc": {
+    "weights": {
+      "hook": 10,
+      "story": 8,
+      "retention": 7,
+      "characters": 6,
+      "animation": 5,
+      "depth": 3,
+      "camera": 6,
+      "light": 3,
+      "graphics": 7,
+      "typography": 5,
+      "audio": 6,
+      "sfx": 4,
+      "editing": 6,
+      "continuity": 5,
+      "post_caption": 3,
+      "description": 3,
+      "technical": 5,
+      "fidelity": 8
+    },
+    "ship_at": 80,
+    "fix_at": 65
+  }
+}

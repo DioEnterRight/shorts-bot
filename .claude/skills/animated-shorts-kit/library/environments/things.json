@@ -1,0 +1,402 @@
+{
+ "_about": "Parametric story objects any model can place: {\"thing\": kind, \"color\": \"#hex or name\", \"label\": \"short Roman text\", \"count\": 1-3}. size = [w, h, d] metres at scale 1 (a person is ~1.5 m). big = only back slots. Colour names: red orange yellow green darkgreen blue brown tan white black grey pink purple gold cream terracotta.",
+ "pile": {
+  "size": [
+   1.6,
+   0.9,
+   1.3
+  ],
+  "what": "heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold)",
+  "label": false
+ },
+ "sacks": {
+  "size": [
+   1.2,
+   0.9,
+   0.8
+  ],
+  "what": "stacked jute sacks / bags of a product",
+  "label": true
+ },
+ "crates": {
+  "size": [
+   1.0,
+   1.0,
+   0.7
+  ],
+  "what": "stacked crates full of goods (colour = the goods)",
+  "label": true
+ },
+ "basket": {
+  "size": [
+   0.7,
+   0.45,
+   0.7
+  ],
+  "what": "wide woven basket heaped with goods",
+  "label": false
+ },
+ "thela": {
+  "size": [
+   1.8,
+   2.2,
+   0.9
+  ],
+  "what": "street handcart with a pyramid of goods and a big umbrella",
+  "label": true,
+  "big": true
+ },
+ "stall": {
+  "size": [
+   2.2,
+   2.3,
+   1.0
+  ],
+  "what": "small roadside stall: counter, striped awning, goods on top",
+  "label": true,
+  "big": true
+ },
+ "machine": {
+  "size": [
+   1.2,
+   1.4,
+   0.9
+  ],
+  "what": "workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate",
+  "label": true
+ },
+ "press": {
+  "size": [
+   1.0,
+   1.8,
+   0.8
+  ],
+  "what": "hydraulic press / moulding frame with a block under it",
+  "label": true
+ },
+ "drum": {
+  "size": [
+   0.6,
+   0.9,
+   0.6
+  ],
+  "what": "metal drum / barrel",
+  "label": false
+ },
+ "pots": {
+  "size": [
+   1.4,
+   0.8,
+   0.8
+  ],
+  "what": "group of terracotta pots with green plants",
+  "label": false
+ },
+ "tarp": {
+  "size": [
+   2.4,
+   0.15,
+   1.6
+  ],
+  "what": "tarp on the ground with goods spread out to dry",
+  "label": false
+ },
+ "table": {
+  "size": [
+   1.4,
+   0.9,
+   0.8
+  ],
+  "what": "table with goods / papers on it",
+  "label": false
+ },
+ "tempo": {
+  "size": [
+   2.6,
+   1.8,
+   1.4
+  ],
+  "what": "three-wheeler goods tempo / delivery van, back full of goods",
+  "label": true,
+  "big": true
+ },
+ "bricks": {
+  "size": [
+   1.0,
+   0.8,
+   0.6
+  ],
+  "what": "neat stack of blocks / bricks / packets / boxes (colour = the product)",
+  "label": true
+ },
+ "cash": {
+  "size": [
+   0.5,
+   0.3,
+   0.35
+  ],
+  "what": "stacks of banknotes",
+  "label": false
+ },
+ "board": {
+  "size": [
+   1.2,
+   1.6,
+   0.1
+  ],
+  "what": "chalkboard / notice board on a stand with short text",
+  "label": true
+ },
+ "sign": {
+  "size": [
+   1.6,
+   2.0,
+   0.2
+  ],
+  "what": "sign board on two posts with short text",
+  "label": true
+ },
+ "scale": {
+  "size": [
+   0.6,
+   1.0,
+   0.4
+  ],
+  "what": "hanging balance / weighing scale",
+  "label": false
+ },
+ "tandoor": {
+  "size": [
+   0.8,
+   0.9,
+   0.8
+  ],
+  "what": "clay tandoor oven with a fire glow",
+  "label": false
+ },
+ "charpai": {
+  "size": [
+   1.8,
+   0.5,
+   0.9
+  ],
+  "what": "rope cot / bench to sit on",
+  "label": false
+ },
+ "bucket": {
+  "size": [
+   0.35,
+   0.4,
+   0.35
+  ],
+  "what": "bucket",
+  "label": false
+ },
+ "shelf": {
+  "size": [
+   1.6,
+   2.0,
+   0.5
+  ],
+  "what": "rack / shelf full of goods (colour = the goods)",
+  "label": true,
+  "big": true
+ },
+ "truck": {
+  "size": [
+   4.4,
+   2.6,
+   2.0
+  ],
+  "what": "goods truck",
+  "label": true,
+  "big": true
+ },
+ "cycle": {
+  "size": [
+   1.6,
+   1.0,
+   0.4
+  ],
+  "what": "bicycle (with a carrier)",
+  "label": false
+ },
+ "tree": {
+  "size": [
+   2.2,
+   4.0,
+   2.2
+  ],
+  "what": "shady tree",
+  "label": false,
+  "big": true
+ },
+ "safe": {
+  "size": [
+   0.8,
+   1.0,
+   0.7
+  ],
+  "what": "iron safe / strongbox",
+  "label": false
+ },
+ "desk": {
+  "size": [
+   1.6,
+   1.2,
+   0.8
+  ],
+  "what": "office desk with papers, phone and lamp",
+  "label": false
+ },
+ "lamp": {
+  "size": [
+   0.4,
+   1.8,
+   0.4
+  ],
+  "what": "post with a hanging lantern / bulb (glows at night)",
+  "label": false
+ },
+ "bell": {
+  "size": [
+   0.8,
+   2.0,
+   0.5
+  ],
+  "what": "bell hanging from a small post",
+  "label": false
+ },
+ "rope": {
+  "size": [
+   0.8,
+   0.3,
+   0.8
+  ],
+  "what": "coil of rope / chain",
+  "label": false
+ },
+ "boat": {
+  "size": [
+   3.2,
+   1.0,
+   1.3
+  ],
+  "what": "small wooden boat",
+  "label": false,
+  "big": true
+ },
+ "vault_door": {
+  "size": [
+   2.6,
+   2.8,
+   0.6
+  ],
+  "what": "huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts",
+  "label": false,
+  "big": true
+ },
+ "clock": {
+  "size": [
+   0.5,
+   0.5,
+   0.2
+  ],
+  "what": "round clock / clockwork timer (on a stand)",
+  "label": false
+ },
+ "bolt": {
+  "size": [
+   1.2,
+   0.3,
+   0.3
+  ],
+  "what": "thick steel locking bolt / bar",
+  "label": false
+ },
+ "money_bag": {
+  "size": [
+   0.6,
+   0.7,
+   0.6
+  ],
+  "what": "tied sack of money with a $ / Rs sign",
+  "label": true
+ },
+ "padlock": {
+  "size": [
+   0.5,
+   0.6,
+   0.2
+  ],
+  "what": "big padlock / lock",
+  "label": false
+ },
+ "teller_counter": {
+  "size": [
+   3.0,
+   1.9,
+   0.9
+  ],
+  "what": "bank teller counter with brass bars and a little window",
+  "label": true,
+  "big": true
+ },
+ "deposit_wall": {
+  "size": [
+   3.0,
+   2.4,
+   0.4
+  ],
+  "what": "wall of numbered safe-deposit boxes",
+  "label": false,
+  "big": true
+ },
+ "wheel": {
+  "size": [
+   1.0,
+   1.4,
+   0.4
+  ],
+  "what": "ship's steering wheel on a post",
+  "label": false
+ },
+ "barrel_oil": {
+  "size": [
+   0.7,
+   1.0,
+   0.7
+  ],
+  "what": "oil barrel / cask with metal hoops",
+  "label": true
+ },
+ "coffin": {
+  "size": [
+   2.0,
+   0.6,
+   0.8
+  ],
+  "what": "wooden coffin",
+  "label": false,
+  "big": true
+ },
+ "phone": {
+  "size": [
+   0.4,
+   0.4,
+   0.3
+  ],
+  "what": "old telephone on a small table",
+  "label": false
+ },
+ "car": {
+  "size": [
+   3.6,
+   1.5,
+   1.7
+  ],
+  "what": "old car",
+  "label": false,
+  "big": true
+ }
+}

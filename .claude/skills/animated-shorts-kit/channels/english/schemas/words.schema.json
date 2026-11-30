@@ -1,0 +1,71 @@
+{
+ "$id": "cons-coins-english/words.schema.json",
+ "version": "2.0.0",
+ "title": "Voice word timings per beat (seconds from video start). From edge-tts WordBoundary or Kokoro phoneme estimate; source says which.",
+ "type": "object",
+ "required": [
+  "source",
+  "duration_s",
+  "beats"
+ ],
+ "properties": {
+  "source": {
+   "type": "string",
+   "enum": [
+    "edge",
+    "kokoro_estimate",
+    "estimate"
+   ]
+  },
+  "duration_s": {
+   "type": "number",
+   "minimum": 1
+  },
+  "beats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "i",
+     "start_s",
+     "end_s",
+     "words"
+    ],
+    "properties": {
+     "i": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "start_s": {
+      "type": "number"
+     },
+     "end_s": {
+      "type": "number"
+     },
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "w",
+        "s",
+        "e"
+       ],
+       "properties": {
+        "w": {
+         "type": "string"
+        },
+        "s": {
+         "type": "number"
+        },
+        "e": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -21,6 +21,9 @@ from pathlib import Path
 from . import branding, freellm, sound
 from .common import KIT, log, run
 
+# every mistake already made on this channel: the director reads it first, the judge checks it first
+MISTAKES = KIT / "references" / "11_MISTAKES.md"
+
 CODE = KIT / "code"
 TOOLS = CODE / "src" / "engine" / "tools"
 FPS = 30
@@ -111,6 +114,7 @@ def director_brief():
         models.append(line)
     models = "\n".join(models)
     return "\n\n".join([
+        "READ FIRST - mistakes already made on this channel. Your plan must avoid every one of them.\n\n" + MISTAKES.read_text(encoding="utf-8"),
         (KIT / "references/09_PLAN_FORMAT.md").read_text(encoding="utf-8"),
         "## Camera rules (03_CAMERA_GRAMMAR.md)\n" + _section("references/03_CAMERA_GRAMMAR.md", "5. Rules for our camera"),
         "## Picture rules (02_STORY_FORMULA.md)\n" + _section("references/02_STORY_FORMULA.md", "Picture"),
@@ -438,7 +442,10 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
     if not st.get("judge", True) or (budget is None and (call_claude is None or not st.get("claude_judge", False))):
         return None   # no free vision model: skip it unless claude_judge (Claude reading 8 images costs many tokens)
     brief = (KIT / "references/10_JUDGE.md").read_text(encoding="utf-8")
-    text = f"{brief}\n\nShort: \"{script['title']}\"\n{beat_table(script, beats)}\n\nmotion.txt:\n{motion[:3000]}"
+    first = ("STEP 1, before any score: go through the JUDGE CHECKLIST at the end of this list. Put every hit in a "
+             "\"mistakes\" array at the TOP of your JSON: [{\"id\": \"M23\", \"beat\": 3, \"second\": 9.5, \"issue\": \"...\", "
+             "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + MISTAKES.read_text(encoding="utf-8"))
+    text = f"{first}\n\n---\n\n{brief}\n\nShort: \"{script['title']}\"\n{beat_table(script, beats)}\n\nmotion.txt:\n{motion[:3000]}"
     try:
         if budget is None:
             paths = "\n".join(str(s.resolve()) for s in sheets[:8])
@@ -454,8 +461,20 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
     except (RuntimeError, ValueError, KeyError, TypeError) as e:
         log(f"studio: judge skipped ({str(e)[:200]})", "WARN")
         return None
+    res["mistakes"] = known_mistakes(res)
+    if res["mistakes"]:   # a repeated channel mistake is never "good enough": cap the score, each hit becomes a fix
+        overall = min(overall, 4.0)
+        res["fix"] = [{"beat": m.get("beat"), "issue": f"{m['id']}: {m.get('issue', '')} (at {m.get('second', '?')} s)",
+                       "change": m.get("fix", "")} for m in res["mistakes"]] + list(res.get("fix") or [])
+        log(f"studio: judge found known mistake(s): {', '.join(m['id'] for m in res['mistakes'])}", "WARN")
     res["scores"]["overall"] = overall
     return res
+
+
+def known_mistakes(res):
+    """the judge's checklist hits that name a real mistake id from 11_MISTAKES.md"""
+    ids = set(re.findall(r"^- (M\d{2}) ", MISTAKES.read_text(encoding="utf-8"), re.M))
+    return [m for m in res.get("mistakes") or [] if isinstance(m, dict) and m.get("id") in ids]
 
 
 # ---------------------------------------------------------------- the whole thing

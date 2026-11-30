@@ -1,0 +1,647 @@
+{
+  "reference": "EN1",
+  "lang": "en",
+  "topic": "The bank lock its own banker could not open",
+  "canonical_en": "Why did banks buy time locks that kept even their own owners out of the vault?",
+  "hook_type": "strange_action",
+  "title": "Why Bank Vaults Lock Out Their Own Bankers",
+  "description": "He sold banks a lock nobody could open, not even them. Then the midnight robberies started.",
+  "hashtags": [
+    "#animation",
+    "#history",
+    "#storytime",
+    "#heist"
+  ],
+  "mood": "mystery",
+  "facts": [
+    {
+      "claim": "Bankers were at first reluctant to adopt time locks because the locks kept them out too.",
+      "central": true,
+      "sources": [
+        {
+          "url": "https://www.inventionandtech.com/node/86621",
+          "publisher": "Invention & Technology (American Heritage)",
+          "quote": "barred friend as well as foe"
+        },
+        {
+          "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19290928.2.24",
+          "publisher": "Evening Star (Dunedin), 1929, via Papers Past / National Library of New Zealand",
+          "quote": "the thing that put the masked burglar out of business—when the bankers accepted it!"
+        }
+      ]
+    },
+    {
+      "claim": "Robberies in which bank officers were kidnapped or forced to give up the combination made time locks expected.",
+      "central": true,
+      "sources": [
+        {
+          "url": "https://www.inventionandtech.com/node/86621",
+          "publisher": "Invention & Technology (American Heritage)",
+          "quote": "a series of robberies in the late 1860s in which bank managers were kidnapped"
+        },
+        {
+          "url": "https://museumcollection.hagley.org/objects/46653",
+          "publisher": "Hagley Museum and Library, Rothschild Patent Model Collection",
+          "quote": "burglars sometimes force the single holder of the combination to proceed to the bank and unlock the vault"
+        }
+      ]
+    },
+    {
+      "claim": "A time lock keeps a vault shut for a set period during which no one can open it, even with the key or combination.",
+      "sources": [
+        {
+          "url": "https://www.inventionandtech.com/node/86621",
+          "publisher": "Invention & Technology (American Heritage)",
+          "quote": "no one can open it, even with the key or combination"
+        }
+      ]
+    },
+    {
+      "claim": "James Sargent built his first vault time lock in 1873 from lock parts and two clocks.",
+      "sources": [
+        {
+          "url": "https://safeguardsafes.com.au/the-origins-of-the-sg-time-lock",
+          "publisher": "Sargent & Greenleaf history (via Safeguard Safes)",
+          "quote": "in 1873, using parts from locks and two kitchen clocks, James Sargent created the first time lock"
+        }
+      ]
+    },
+    {
+      "claim": "In January 1876 robbers forced the Northampton National Bank cashier at his home to give the vault combination and took about $1.6 million.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Northampton_Bank_robbery",
+          "publisher": "Wikipedia",
+          "quote": "robbed of $1.6 million ... they got the safe combination from the bank's cashier"
+        },
+        {
+          "url": "https://www.massmoments.org/moment-details/northampton-bank-receives-ransom-note.html",
+          "publisher": "Mass Moments (Mass Humanities)",
+          "quote": "stole $1,600,000 in cash and bonds from the Northampton National Bank"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "name": "Sargent",
+    "role_id": "owner"
+  },
+  "cast": [
+    {
+      "role": "hero",
+      "role_id": "owner",
+      "kit_id": "mechanic",
+      "costume": {
+        "outfit": "suit",
+        "hat": "cap",
+        "hat_color": "brown",
+        "main": "brown",
+        "apron": true,
+        "mustache": true
+      },
+      "name": "James Sargent",
+      "title": "the Lockmaker"
+    },
+    {
+      "role": "banker",
+      "role_id": "banker",
+      "kit_id": "banker"
+    },
+    {
+      "role": "cashier",
+      "role_id": "clerk",
+      "kit_id": "man"
+    },
+    {
+      "role": "robber",
+      "role_id": "robber",
+      "kit_id": "youngman"
+    }
+  ],
+  "scenes": [
+    {
+      "slot": "hook",
+      "line": "James Sargent the Lockmaker sold banks a lock that even the bank's own owner couldn't open.",
+      "visual": "bank vault room: a lock maker proudly pats a huge round vault door while the banker pulls the handle with both hands and it will not move",
+      "emphasis": "couldn't",
+      "set": "bank",
+      "light": "day",
+      "people": [
+        "hero",
+        "banker"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "MS",
+          "move": "push",
+          "on": "hero"
+        },
+        {
+          "at": "word:owner",
+          "shot": "MCU",
+          "move": "whip",
+          "on": "banker"
+        }
+      ],
+      "edit_in": "none",
+      "acting": [
+        {
+          "who": "banker",
+          "at": "word:couldn't",
+          "pose": "grab",
+          "expression": "angry"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:couldn't",
+          "clang"
+        ]
+      ],
+      "diegetic_text": [
+        "VAULT"
+      ]
+    },
+    {
+      "slot": "contrast",
+      "line": "Every other lock maker promised a stronger door. Sargent promised a slower one.",
+      "visual": "street of lock shops with big STRONGEST signs; the camera tracks past them to our hero holding up a small brass box with two clock faces",
+      "emphasis": "slower",
+      "set": "street",
+      "light": "day",
+      "people": [
+        "hero"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "WS",
+          "move": "track",
+          "on": "street"
+        },
+        {
+          "at": "word:Sargent",
+          "shot": "MS",
+          "move": "push",
+          "on": "hero"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:slower",
+          "pose": "grab",
+          "expression": "smug"
+        }
+      ],
+      "overlays": [],
+      "sfx": [],
+      "diegetic_text": [
+        "STRONGEST LOCKS",
+        "SARGENT"
+      ]
+    },
+    {
+      "slot": "taunt",
+      "line": "Bankers waved him away. \"A lock that locks ME out? Why would I ever pay for that?\"",
+      "visual": "bank office: the banker laughs at his desk and points at the door; the hero stands holding his box",
+      "emphasis": "ME",
+      "set": "bank",
+      "light": "day",
+      "people": [
+        "banker",
+        "hero"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "MS",
+          "move": "push",
+          "on": "banker"
+        },
+        {
+          "at": "word:pay",
+          "shot": "MCU",
+          "move": "push",
+          "on": "banker"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "banker",
+          "at": "start",
+          "pose": "point",
+          "expression": "laugh"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "bubble",
+          "at": "word:lock",
+          "speaker": "banker",
+          "text": "A lock that locks ME out? Why would I ever pay for that?"
+        }
+      ],
+      "sfx": [
+        [
+          "word:lock",
+          "pop"
+        ]
+      ]
+    },
+    {
+      "slot": "escalation",
+      "line": "Then robbers found something softer than any steel door: the man who knew the combination.",
+      "visual": "night street in blue light; three masked shadows walk past the dark bank toward a small house",
+      "emphasis": "combination",
+      "set": "street",
+      "light": "night",
+      "people": [
+        "robber"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "WS",
+          "move": "crane",
+          "on": "street"
+        },
+        {
+          "at": "word:combination",
+          "shot": "MS",
+          "move": "whip",
+          "on": "robber"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [],
+      "overlays": [],
+      "sfx": [
+        [
+          "start",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "slot": "escalation",
+      "line": "At midnight, masked men knock on the cashier's door and refuse to leave without those numbers.",
+      "visual": "house porch at night: the cashier in a nightcap opens his door, big white eyes, masked men on the step",
+      "emphasis": "numbers",
+      "set": "house_porch",
+      "light": "night",
+      "people": [
+        "cashier",
+        "robber"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "FS",
+          "move": "push",
+          "on": "cashier"
+        },
+        {
+          "at": "word:refuse",
+          "shot": "MCU",
+          "move": "push",
+          "on": "cashier"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "cashier",
+          "at": "word:masked",
+          "pose": "hands_up",
+          "expression": "scream"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:knock",
+          "creak"
+        ]
+      ]
+    },
+    {
+      "slot": "stakes",
+      "line": "In eighteen seventy-six, one gang squeezed the combination out of a cashier and walked off with one point six million dollars.",
+      "visual": "the vault door swings open; bags of cash and bond papers fly into the robbers' sacks",
+      "emphasis": "million",
+      "set": "bank",
+      "light": "night",
+      "people": [
+        "robber"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "MS",
+          "move": "pull",
+          "on": "vault"
+        },
+        {
+          "at": "word:million",
+          "shot": "WS",
+          "move": "pull",
+          "on": "robber"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "sticker",
+          "at": "word:million",
+          "text": "$1.6M!"
+        }
+      ],
+      "sfx": [
+        [
+          "word:million",
+          "boom"
+        ]
+      ]
+    },
+    {
+      "slot": "escalation",
+      "line": "Bank after bank, the same story. Tie up the cashier, open the vault, gone by sunrise.",
+      "visual": "quick drift across three banks, each with an empty vault and a tied-up cashier",
+      "emphasis": "sunrise",
+      "set": "bank",
+      "light": "night",
+      "people": [
+        "cashier",
+        "robber"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "WS",
+          "move": "arc",
+          "on": "cashier"
+        },
+        {
+          "at": "word:vault",
+          "shot": "WS",
+          "move": "whip",
+          "on": "vault"
+        }
+      ],
+      "edit_in": "cut",
+      "acting": [
+        {
+          "who": "cashier",
+          "at": "start",
+          "pose": "sit",
+          "expression": "worried"
+        }
+      ],
+      "overlays": [],
+      "sfx": []
+    },
+    {
+      "slot": "contrast",
+      "line": "Suddenly, the useless slow lock was the only thing bankers wanted.",
+      "visual": "morning street: a line of bankers in top hats queues outside the hero's little shop",
+      "emphasis": "wanted",
+      "set": "street",
+      "light": "golden",
+      "people": [
+        "hero",
+        "banker"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "EWS",
+          "move": "crane",
+          "on": "street"
+        },
+        {
+          "at": "word:wanted",
+          "shot": "MS",
+          "move": "push",
+          "on": "hero"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "hero",
+          "at": "word:wanted",
+          "pose": "arms_crossed",
+          "expression": "smug"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:wanted",
+          "ding"
+        ]
+      ],
+      "diegetic_text": [
+        "SARGENT & CO."
+      ]
+    },
+    {
+      "slot": "cliff",
+      "line": "Then one night, a gang drags a cashier to a vault fitted with his lock. He spins the dial, and nothing happens. They try again. Nothing.",
+      "visual": "night: masked men drag the sleepy cashier to the vault; he spins the dial; the door does not move; the robbers lean in, furious",
+      "emphasis": "Nothing",
+      "set": "bank",
+      "light": "night",
+      "people": [
+        "robber",
+        "cashier"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "FS",
+          "move": "arc",
+          "on": "cashier"
+        },
+        {
+          "at": "word:dial",
+          "shot": "CU",
+          "move": "push",
+          "on": "dial"
+        },
+        {
+          "at": "word:Nothing",
+          "shot": "MCU",
+          "move": "whip",
+          "on": "robber"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "cashier",
+          "at": "word:dial",
+          "pose": "grab",
+          "expression": "worried"
+        },
+        {
+          "who": "robber",
+          "at": "word:Nothing",
+          "pose": "idle",
+          "expression": "furious"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:dial",
+          "tick"
+        ],
+        [
+          "word:Nothing",
+          "clang"
+        ]
+      ]
+    },
+    {
+      "slot": "explain",
+      "line": "You see, inside his lock sits clockwork: two little clocks wired to the vault's bolt.",
+      "visual": "macro cutaway of the vault door: two kitchen-clock movements connected by a rod to the heavy bolt",
+      "emphasis": "clockwork",
+      "set": "workshop",
+      "light": "interior",
+      "people": [],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "ECU",
+          "move": "push",
+          "on": "clock"
+        },
+        {
+          "at": "word:bolt",
+          "shot": "CU",
+          "move": "tilt",
+          "on": "bolt"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [],
+      "overlays": [
+        {
+          "kind": "label",
+          "at": "word:clockwork",
+          "text": "CLOCKS",
+          "arrow": "green",
+          "target": "clock movements"
+        },
+        {
+          "kind": "label",
+          "at": "word:bolt",
+          "text": "BOLT",
+          "arrow": "red",
+          "target": "the bolt"
+        }
+      ],
+      "sfx": [
+        [
+          "word:clockwork",
+          "tick"
+        ]
+      ]
+    },
+    {
+      "slot": "reveal",
+      "line": "At closing time the banker sets it for morning, and until the clocks run down, nobody can open it. Not even him.",
+      "visual": "the banker turns a little dial to MORNING and shuts the door; the bolt slides in and the clocks start ticking",
+      "emphasis": "nobody",
+      "set": "bank",
+      "light": "golden",
+      "people": [
+        "banker"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "MS",
+          "move": "push",
+          "on": "banker"
+        },
+        {
+          "at": "word:nobody",
+          "shot": "CU",
+          "move": "push",
+          "on": "bolt"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "banker",
+          "at": "start",
+          "pose": "grab",
+          "expression": "calm"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:nobody",
+          "clang"
+        ]
+      ]
+    },
+    {
+      "slot": "callback",
+      "line": "A lock its own banker couldn't open. That was exactly the point.",
+      "visual": "back to the first shot: the banker tugs the handle and fails, then grins and gives the hero a thumbs up",
+      "emphasis": "point",
+      "set": "bank",
+      "light": "day",
+      "people": [
+        "banker",
+        "hero"
+      ],
+      "camera": [
+        {
+          "at": "start",
+          "shot": "MS",
+          "move": "pull",
+          "on": "banker"
+        },
+        {
+          "at": "word:point",
+          "shot": "MCU",
+          "move": "push",
+          "on": "hero"
+        }
+      ],
+      "edit_in": "dissolve",
+      "acting": [
+        {
+          "who": "banker",
+          "at": "word:point",
+          "pose": "grab",
+          "expression": "grin"
+        }
+      ],
+      "overlays": [],
+      "sfx": [
+        [
+          "word:point",
+          "sting"
+        ]
+      ],
+      "diegetic_text": [
+        "VAULT"
+      ]
+    }
+  ],
+  "comment_hook": "Would you pay for a lock that even YOU can't open?"
+}
