@@ -2407,8 +2407,15 @@
       "duration": 51.0,
       "storyboard": "auto",
       "tag": "vid-20261130-042709-en-the-18th-century-pineapple-r",
-      "status": "queued",
-      "created": "2026-11-30T04:42+05:30"
+      "status": "published",
+      "created": "2026-11-30T04:42+05:30",
+      "slot": "2026-11-30 06:30",
+      "ig_media_id": "18127675043514754",
+      "ig_link": "https://www.instagram.com/reel/DgWNTJQtTxq/",
+      "ig_state": "posted",
+      "yt_video_id": "xMumbTsm-vQ",
+      "yt_state": "posted",
+      "published_at": "2026-11-30T06:49+05:30"
     },
     {
       "id": "20261130-052633-en-the-diderot-effect",
