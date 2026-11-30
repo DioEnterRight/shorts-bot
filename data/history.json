@@ -2554,6 +2554,22 @@
       "yt_video_id": "ojIo9r9awM4",
       "yt_state": "posted",
       "published_at": "2026-11-30T16:23+05:30"
+    },
+    {
+      "id": "20261130-160016-en-the-monroney-sticker",
+      "title": "Why Car Prices Are Legally Just a Suggestion",
+      "topic": "The Monroney Sticker",
+      "canonical_en": "the Monroney Sticker and why car prices are 'suggested'",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "The price on a new car's window is legally just a suggestion.",
+      "duration": 57.45,
+      "storyboard": "kit",
+      "tag": "vid-20261130-160016-en-the-monroney-sticker",
+      "status": "queued",
+      "created": "2026-11-30T16:36+05:30"
     }
   ],
   "version": 2,
