@@ -2577,6 +2577,22 @@
       "yt_video_id": "1njfPFJdsAc",
       "yt_state": "posted",
       "published_at": "2026-11-30T17:38+05:30"
+    },
+    {
+      "id": "20261130-174032-en-the-dollar-auction-trap",
+      "title": "Why You'd Pay $3 for a Dollar",
+      "topic": "The Dollar Auction trap",
+      "canonical_en": "The Dollar Auction game: why people bid more than a dollar for a one-dollar bill (Martin Shubik)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Two people once paid three dollars to win one dollar.",
+      "duration": 59.87,
+      "storyboard": "auto",
+      "tag": "vid-20261130-174032-en-the-dollar-auction-trap",
+      "status": "queued",
+      "created": "2026-11-30T17:54+05:30"
     }
   ],
   "version": 2,

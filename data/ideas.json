@@ -1232,6 +1232,17 @@
       "video_id": "20261130-160016-en-the-monroney-sticker",
       "status": "produced",
       "created": "2026-11-30T16:36+05:30"
+    },
+    {
+      "canonical_en": "The Dollar Auction game: why people bid more than a dollar for a one-dollar bill (Martin Shubik)",
+      "question": "Why would sane people bid more than a dollar to win a dollar?",
+      "hook": "Two people once paid three dollars to win one dollar.",
+      "angle": "Shubik's 1950s game theory trap, shown as a small diner auction where both of the top two bidders lose money.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261130-174032-en-the-dollar-auction-trap",
+      "status": "produced",
+      "created": "2026-11-30T17:54+05:30"
     }
   ],
   "backlog": [
@@ -1474,6 +1485,96 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "Why do coins have ridged edges? (Isaac Newton at the Royal Mint and coin clipping)",
+      "title": "The Reason Coins Have Tiny Ridges",
+      "question": "Why do some coins have those little grooves around the edge?",
+      "hook": "Those grooves on a coin's edge were built to catch thieves.",
+      "angle": "Shaves of silver from smooth-edged coins made clippers rich, and Newton, as Warden of the Mint, fought it with milled edges and hard prosecution.",
+      "why_care": "You hold the answer in your pocket right now.",
+      "payoff": "The grooves stayed on your coins long after the silver was gone from them.",
+      "visual_moments": [
+        "A man shaving a coin edge with shears into a growing pile",
+        "A smooth coin vs. a ridged coin in a comparison split",
+        "A tiny coin pile melted into a fat bar"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Why Money Looks Like That",
+      "hook_type": "paradox",
+      "research_basis": "evergreen; Royal Mint and Newton's Great Recoinage of 1696 are well documented",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-30T17:54+05:30"
+    },
+    {
+      "canonical_en": "Did Black Friday get its name from retailers going from red ink to black ink, or from police in Philadelphia?",
+      "title": "Black Friday Was Never About Profit",
+      "question": "Everyone says Black Friday means stores finally turn a profit. Is that true?",
+      "hook": "The story you were told about Black Friday is the cleaned-up version.",
+      "angle": "Busts the red-to-black legend. Philadelphia police coined the term in the 1950s and 60s for the traffic and crowd chaos, and retailers later rebranded it.",
+      "why_care": "It's seasonal right now, and most people repeat the myth.",
+      "payoff": "Stores didn't invent the name; they just spent a decade scrubbing the bad meaning off it.",
+      "visual_moments": [
+        "A jammed 1960s downtown with an exhausted cop waving traffic",
+        "A ledger flipping from red to black, then stamped MYTH",
+        "A shop owner painting a smile over a frown sign"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Myth or Money",
+      "hook_type": "myth_busting",
+      "research_basis": "evergreen and seasonal (the week after Black Friday); the Philadelphia origin is documented, the red-ink story is a retcon",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-30T17:54+05:30"
+    },
+    {
+      "canonical_en": "Why did Canada stop making pennies in 2012, and how does cash rounding work at the till?",
+      "title": "The Country That Killed Its Penny",
+      "question": "What happens to your change when a country stops making pennies?",
+      "hook": "A country decided a coin cost more to make than it was worth.",
+      "angle": "Follows one customer paying for a $1.02 item at a corner grocery when rounding to five cents begins.",
+      "why_care": "It explains why the US keeps arguing about the penny.",
+      "payoff": "Each coin cost more to make than the cent it stood for.",
+      "visual_moments": [
+        "A grocer rounding a bill up and down on a till",
+        "A mint machine spitting out coins into a giant pile of copper",
+        "A jar of old pennies being swept into a recycling bin"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "list",
+      "series": "Weird Money Rules",
+      "hook_type": "paradox",
+      "research_basis": "evergreen; the Canadian penny was phased out in 2012 and the production cost is documented by the Royal Canadian Mint",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-11-30T17:54+05:30"
     }
   ]
 }
