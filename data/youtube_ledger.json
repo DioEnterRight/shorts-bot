@@ -361,6 +361,12 @@
       "video_id": "Q4-9CRBCCPE",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-11-30T07:40:29+00:00",
+      "video_id": "druFdMLL8oA",
+      "local_id": "20261130-095549-en-the-town-without-time",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -503,6 +509,10 @@
     {
       "ts": "2026-11-30T05:52:46+00:00",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl"
+    },
+    {
+      "ts": "2026-11-30T07:40:29+00:00",
+      "local_id": "20261130-095549-en-the-town-without-time"
     }
   ],
   "attempts": [
@@ -679,6 +689,11 @@
     {
       "ts": "2026-11-30T05:52:46+00:00",
       "local_id": "20261130-065351-en-the-invention-that-banned-sl",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-11-30T07:40:29+00:00",
+      "local_id": "20261130-095549-en-the-town-without-time",
       "result": "ok"
     }
   ],
@@ -918,5 +933,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-30T05:52:46+00:00"
+  "last_reconcile": "2026-11-30T07:40:29+00:00"
 }
