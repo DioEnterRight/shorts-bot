@@ -2409,6 +2409,22 @@
       "tag": "vid-20261130-042709-en-the-18th-century-pineapple-r",
       "status": "queued",
       "created": "2026-11-30T04:42+05:30"
+    },
+    {
+      "id": "20261130-052633-en-the-diderot-effect",
+      "title": "Why One Gift Bankrupted a Genius",
+      "topic": "The Diderot Effect",
+      "canonical_en": "the Diderot Effect and how one new possession leads to a spiral of consumption",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "A philosopher was gifted a silk robe, and it made him go bankrupt.",
+      "duration": 54.57,
+      "storyboard": "claude",
+      "tag": "vid-20261130-052633-en-the-diderot-effect",
+      "status": "queued",
+      "created": "2026-11-30T05:35+05:30"
     }
   ],
   "version": 2,
