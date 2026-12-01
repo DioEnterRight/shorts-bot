@@ -5,7 +5,8 @@ usage: python3 timeline.py <script.txt> <words.json> <voice.wav> <out timeline.t
                [hook] He put a little clock on a sidewalk, [war] and the whole city declared war on it.
   words.json : Whisper word timings [{"w": "He", "s": 0.0, "e": 0.24}, ...]  (or [[w, s, e], ...])
   voice.wav  : the loudnorm'ed voice (duration = END_REAL / VOICE_END)
-Captions (CAPS): 1-3 words, break after punctuation or a pause > 0.25 s (Ricks Clips: hard swaps)."""
+Captions (CAPS): 1 word, 2 only when both are short (<= 9 letters together) and spoken together (references: 1.03-1.24
+words per caption); break after punctuation or a pause > 0.25 s."""
 import json, re, sys, subprocess, difflib
 scr, wj, wav, out = sys.argv[1:5]
 import unicodedata
@@ -33,7 +34,7 @@ first = min(shot_real.values()) if shot_real else 0
 caps, i = [], 0
 while i < len(W):
     j = i
-    while j + 1 < len(W) and j - i < 2 and not re.search(r'[,.?!;:]$', W[j][0]) and W[j + 1][1] - W[j][2] <= 0.25: j += 1
+    if j + 1 < len(W) and not re.search(r'[,.?!;:]$', W[j][0]) and W[j + 1][1] - W[j][2] <= 0.25 and len(W[j][0]) + len(W[j + 1][0]) <= 9: j += 1
     caps.append([i, j]); i = j + 1
 J = lambda o: json.dumps(o)
 words = [[w, s, e] for w, s, e in W]

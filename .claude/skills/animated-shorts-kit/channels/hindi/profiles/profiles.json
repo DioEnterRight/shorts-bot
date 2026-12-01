@@ -22,7 +22,8 @@
     "true_peak_dbtp": -1,
     "max_voice_gap_s": 0.3,
     "bed_never_stops": true,
-    "sample_rate": 48000
+    "sample_rate": 48000,
+    "min_caption_chunk_s": 0.2
   },
   "safe_zone": {
     "top": 0.07,
@@ -177,14 +178,15 @@
       "bed_under_voice_db": 20,
       "music_intensity": "low, steady",
       "caption": {
-        "style": "outline_karaoke",
-        "y": 0.775,
+        "style": "en_ref",
+        "y": 0.7,
         "words_per_chunk": [
-          3,
-          5
+          1,
+          2
         ],
-        "highlight": "#FFD23F",
-        "chunk_crossfade_frames": 2
+        "highlight": null,
+        "chunk_crossfade_frames": 0,
+        "_why": "same caption look as the English references (1-2 words, white, black outline, centre 0.70 H) - master skill 8.2"
       },
       "overlay_rate_per_min": 52,
       "basis_overlay_rate": "M overlay-band events 74 in 85 s (includes stack/remove)",
@@ -231,14 +233,15 @@
       "bed_under_voice_db": 13,
       "music_intensity": "medium, steady",
       "caption": {
-        "style": "outline_karaoke",
-        "y": 0.775,
+        "style": "en_ref",
+        "y": 0.7,
         "words_per_chunk": [
-          3,
-          5
+          1,
+          2
         ],
-        "highlight": "#FFD23F",
-        "chunk_crossfade_frames": 2
+        "highlight": null,
+        "chunk_crossfade_frames": 0,
+        "_why": "same caption look as the English references (1-2 words, white, black outline, centre 0.70 H) - master skill 8.2"
       },
       "overlay_rate_per_min": 38,
       "disclaimer": false,
@@ -283,14 +286,15 @@
       "bed_under_voice_db": 25,
       "music_intensity": "low",
       "caption": {
-        "style": "outline_karaoke",
-        "y": 0.775,
+        "style": "en_ref",
+        "y": 0.7,
         "words_per_chunk": [
-          3,
-          5
+          1,
+          2
         ],
-        "highlight": "#FFD23F",
-        "chunk_crossfade_frames": 2
+        "highlight": null,
+        "chunk_crossfade_frames": 0,
+        "_why": "same caption look as the English references (1-2 words, white, black outline, centre 0.70 H) - master skill 8.2"
       },
       "overlay_rate_per_min": 53,
       "disclaimer": false,
@@ -342,14 +346,15 @@
       "bed_under_voice_db": 16,
       "music_intensity": "medium, follows the mood (lower in mistakes)",
       "caption": {
-        "style": "dark_pill",
-        "y": 0.745,
+        "style": "en_ref",
+        "y": 0.7,
         "words_per_chunk": [
-          3,
-          5
+          1,
+          2
         ],
         "highlight": null,
-        "chunk_crossfade_frames": 0
+        "chunk_crossfade_frames": 0,
+        "_why": "same caption look as the English references (1-2 words, white, black outline, centre 0.70 H) - master skill 8.2"
       },
       "overlay_rate_per_min": 34,
       "disclaimer": false,

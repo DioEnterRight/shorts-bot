@@ -47,16 +47,18 @@ const CAP_FONT = 'Anton, "Noto Sans Devanagari", Impact, "Arial Black", sans-ser
 const fontsReady = delayRender('caption fonts');
 Promise.all([document.fonts.load('400 74px Anton'), document.fonts.load('800 74px "Noto Sans Devanagari"', 'अ')]).then(() => continueRender(fontsReady), () => continueRender(fontsReady));
 
-/** captions: 1-3 words, white heavy + black outline, centred at 70 % height */
+/** captions (measured on the references): 1-2 words, sentence case with the script's punctuation, white heavy + solid
+ *  black outline, centred at 70 % height, 4-frame pop-in (scale 0.80 -> 1.08 -> 1.03 -> 1.00) */
+const POP = [0.8, 1.08, 1.03, 1];
 const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   const t = f / 30; let ci = -1;
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
   if (ci < 0) return null;
   const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
-  const txt = WORDS.slice(a, b + 1).map((w) => w[0]).join(' ').toLowerCase(), k = width / 1080;
-  return <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.7, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: CAP_FONT, fontWeight: 800,
-    fontSize: 74 * k, color: '#fff', WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', padding: `0 ${50 * k}px`}}>{txt}</div>;
+  const txt = WORDS.slice(a, b + 1).map((w) => w[0]).join(' '), k = width / 1080, pop = POP[Math.min(3, Math.max(0, Math.floor(f - WORDS[a][1] * 30)))];
+  return <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.703, transform: `translateY(-50%) scale(${pop})`, textAlign: 'center', fontFamily: CAP_FONT, fontWeight: 800,
+    fontSize: 66 * k, color: '#fff', WebkitTextStroke: `${12 * k}px #000`, paintOrder: 'stroke fill', padding: `0 ${50 * k}px`}}>{txt}</div>;
 };
 
 /** time of day at real time rt (story look.ts TOD = [[start seconds, tod], ...]) */

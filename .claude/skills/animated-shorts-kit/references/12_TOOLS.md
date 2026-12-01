@@ -24,3 +24,6 @@ Everything here is free. Nothing below is installed yet unless marked **in use**
 | Gemini (AI Studio key) | director / judge model; Neon is paid-only, Hydrogen has a free tier | the free models already follow 11_MISTAKES.md; check your limits on the AI Studio rate-limit page |
 
 Do not add: N8AO (crashed with our three.js build), the merged `@react-three/postprocessing` composer (erased the ink).
+- `code/src/engine/tools/measure_ref.py <video> out.json` — measures any Short (ours or a new reference) the way
+  `00_MASTER_SKILL.md` section 1 was measured: captions (position, size, words), edits, camera speed, brightness,
+  saturation, loudness.

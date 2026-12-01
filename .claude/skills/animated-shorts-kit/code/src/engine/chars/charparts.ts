@@ -13,7 +13,7 @@ export const SK = {
   TOP: 0.56, BOT: 0.075,                // body top above hips / bottom below hips
 };
 /** FACES: leg length removed vs the old rig (m) - in-car seats and props that sat on the old hip height move up/down by this */
-export const LEG_DROP = 0.23;
+export const LEG_DROP = 0.35;   // seat drop for the long reference legs (rig3d SK3)
 /** ENGINE v1.1: props sized to the short-legged cast. Shopping cart scale (handle 1.0 m -> 0.65 m, just above the hips; heads stay above the basket) */
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */

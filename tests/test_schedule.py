@@ -37,7 +37,7 @@ def test_to_make_keeps_next_uploads_ready():
     assert schedule.to_make(CFG, [{"language": "en"}, {"language": "hi"}], at(7, 50)) == []
     big = {**CFG, "schedule": {**CFG["schedule"], "make_per_run": 3}}
     assert schedule.to_make(big, [], at(8, 50)) == ["hi", "en"]
-    assert schedule.to_make(big, [], at(23, 50)) == ["en", "en"]                 # wraps past midnight
+    assert schedule.to_make(big, [], at(23, 50)) == ["en", "en", "hi"]           # wraps past midnight; Hindi made early
 
 
 def test_due():
@@ -61,3 +61,15 @@ def test_make_gate():
     assert schedule.make_now(CFG, {"videos": []}, at(7, 50)) is True
     ready = {"videos": [{"status": "queued", "language": "en"}, {"status": "queued", "language": "hi"}]}
     assert schedule.make_now(CFG, ready, at(7, 50)) is False
+
+
+def test_rare_language_slot_is_made_long_before_it_is_due():
+    """one Hindi slot a day: it is made as soon as no Hindi video is ready, not in the last 2 hours"""
+    import datetime as dt
+    from pipeline import common, schedule
+    cfg = common.load_config()
+    cfg = {**cfg, "schedule": {**cfg["schedule"], "language": "en", "language_at": {"09:30": "hi"}, "make_ahead": 2}}
+    now = dt.datetime(2026, 12, 1, 1, 20, tzinfo=common.now_ist().tzinfo)
+    two_en = [{"language": "en"}, {"language": "en"}]
+    assert schedule.to_make(cfg, two_en, now) == ["hi"]
+    assert schedule.to_make(cfg, two_en + [{"language": "hi"}], now) == []

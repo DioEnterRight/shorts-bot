@@ -38,7 +38,7 @@ def caption(base, c, W, H, fd):
     x, y = W / 2 - tw / 2, H * 0.70 - 26 * u
     for k in range(4, 0, -1):
         d.text((x + k * u, y + k * 1.4 * u), s, font=f, fill=(0, 0, 0, 40 + 25 * (4 - k)))
-    d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=int(1.5 * u), stroke_fill=(30, 30, 30))
+    d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=int(4 * u), stroke_fill=(10, 10, 12))   # references: solid black outline ~6-8 px at 1080
 
 
 def overlay(base, o, f, W, H, fd):

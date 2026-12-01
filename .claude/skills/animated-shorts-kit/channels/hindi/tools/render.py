@@ -268,6 +268,15 @@ def draw_caption(base, cap, f, W, H, F):
     alpha = 1.0
     if cap.get("crossfade_frames") and f - cap["start_f"] < cap["crossfade_frames"]:
         alpha = (f - cap["start_f"] + 1) / (cap["crossfade_frames"] + 1)
+    if style == "en_ref":   # the English reference caption: 1-2 words, white, solid black outline, centre 0.70 H (master skill 8.2)
+        s = " ".join(w["w"] for w in words)
+        fnt = face_avoid.fit_font(d, s, lambda z: F.get(z), int(40 * u), (face_avoid.SAFE[2] - face_avoid.SAFE[0]) * W - 16 * u)
+        tw = d.textlength(s, font=fnt)
+        x, y = W / 2 - tw / 2, H * 0.70 - 26 * u
+        for k in range(4, 0, -1):
+            d.text((x + k * u, y + k * 1.4 * u), s, font=fnt, fill=(0, 0, 0, 40 + 25 * (4 - k)))
+        d.text((x, y), s, font=fnt, fill=(255, 255, 255), stroke_width=int(4 * u), stroke_fill=(10, 10, 12))
+        return
     if style == "outline_karaoke":
         fnt = face_avoid.fit_font(d, " ".join(w["w"] for w in words), lambda z: F.get(z), int(46 * u), (face_avoid.SAFE[2] - face_avoid.SAFE[0]) * W - 12 * u * len(words))
         y = H * 0.775 - 30 * u

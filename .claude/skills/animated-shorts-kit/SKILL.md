@@ -5,12 +5,14 @@ description: HEAD SKILL of shorts-bot (Cons & Coins channel) for every AI that w
 
 # Animated Shorts Kit — head skill of shorts-bot
 Every AI that touches a video follows this skill. **Read `references/11_MISTAKES.md` first** — every mistake already
-made on this channel; none may be repeated.
+made on this channel; none may be repeated. **Then read `references/00_MASTER_SKILL.md`** — the one rulebook with
+the measured reference numbers, the DO / DO NOT rules and the JSON templates for English and Hindi.
 
 ## What is inside
 | Folder | What | Read it when |
 |---|---|---|
 | `references/11_MISTAKES.md` | Every mistake made so far + the judge's first checklist | **Always, first** |
+| `references/00_MASTER_SKILL.md` | The master rulebook: reference numbers, rules for free models, templates | **Always, second** |
 | `references/01_WORKFLOW.md` | The method: versions, render, checks | Starting |
 | `references/02_STORY_FORMULA.md` | Hook, arc, details, ending, captions, sound | Writing the idea / script |
 | `references/03_CAMERA_GRAMMAR.md` | Measured camera rules | Planning shots |

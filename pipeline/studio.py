@@ -122,6 +122,7 @@ def director_brief():
         "## Spots\n" + spots,
         "## Actions\n" + ", ".join(planc.ACTS) + "\n\n## Expressions\n" + ", ".join(planc.EXPR),
         models,
+        "## FINAL RULES - check every one before you reply\n" + _section("references/00_MASTER_SKILL.md", "12. Rules for free models (read before every reply)"),   # last: small models follow what they read last
     ])
 
 

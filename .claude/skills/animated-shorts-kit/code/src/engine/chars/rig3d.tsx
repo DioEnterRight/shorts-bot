@@ -17,8 +17,10 @@ export type P3 = {who: Who | string; p: [number, number, number]; act?: Act3; ex
   talk?: boolean; gaze?: [number, number, number] | 'cam'; seed?: number; bg?: boolean; sit?: boolean; inCar?: boolean; [k: string]: any};
 
 // skeleton (metres, before Look.scale): the head centre stays where the old cut-out rig had it (camera framing unchanged)
-export const SK3 = {FOOT: 0.04, SHIN: 0.19, THIGH: 0.19, HIPX: 0.065, BODY_B: -0.07, BODY_T: 0.55, BODY_R: 0.185, SHX: 0.155, SHY: 0.41,
-  UA: 0.2, FA: 0.19, HAND: 0.033, NECK: 0.5, HC: 0.19, HEAD: 0.268, LIMB: 0.021};
+// proportions measured on the English references (standing adult): head ~ 25 % of the height, bean body ~ 1.8 head
+// diameters tall, long thin legs ~ 1.35 head diameters, arms reaching mid-thigh
+export const SK3 = {FOOT: 0.04, SHIN: 0.29, THIGH: 0.29, HIPX: 0.07, BODY_B: -0.08, BODY_T: 0.76, BODY_R: 0.215, SHX: 0.17, SHY: 0.62,
+  UA: 0.29, FA: 0.27, HAND: 0.032, NECK: 0.71, HC: 0.19, HEAD: 0.235, LIMB: 0.019};
 const HIP_H = SK3.FOOT + SK3.SHIN + SK3.THIGH;
 
 type Arm = [number, number, number, number];   // pitch forward, roll out, yaw in, elbow bend (rad)
@@ -259,7 +261,7 @@ const G = {
     for (let i = 0; i <= N; i++) { const u = i / N, y = SK3.BODY_B + u * (SK3.BODY_T - SK3.BODY_B), r = SK3.BODY_R * Math.sqrt(Math.max(0.0001, 1 - Math.pow(Math.abs(u - 0.42) / 0.58, 2.4))) * (u < 0.42 ? 1 : 1 - (u - 0.42) * 0.25);
       pts.push(new THREE.Vector2(Math.max(0.004, r), y)); }
     const g = new THREE.LatheGeometry(pts, 40, Math.PI, Math.PI * 2); g.computeVertexNormals(); return g; })(),
-  skirt: new THREE.CylinderGeometry(0.17, 0.25, 0.3, 32, 1, true),
+  skirt: new THREE.CylinderGeometry(0.2, 0.3, 0.5, 32, 1, true),
 };
 const Ink: React.FC<{g: THREE.BufferGeometry; w: number}> = ({g, w}) => <mesh geometry={g} material={ink(w)} />;
 
@@ -297,11 +299,11 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
   return (
     <group {...r('root')}>
       <group {...r('hips')}>
-        <group scale={[wd, 1, wd * 0.92]}><mesh geometry={G.body} material={cloth} castShadow receiveShadow /><Ink g={G.body} w={0.011} /></group>
-        {long && <group position={[0, -0.06, 0]} scale={[wd, 1, wd * 0.92]}><mesh geometry={G.skirt} material={toon(L.lungi ?? L.main)} castShadow /><Ink g={G.skirt} w={0.008} /></group>}
+        <group scale={[wd, 1, wd * 0.92]}><mesh geometry={G.body} material={cloth} castShadow receiveShadow /><Ink g={G.body} w={0.017} /></group>
+        {long && <group position={[0, -0.18, 0]} scale={[wd, 1, wd * 0.92]}><mesh geometry={G.skirt} material={toon(L.lungi ?? L.main)} castShadow /><Ink g={G.skirt} w={0.008} /></group>}
         <group {...r('head')}>
           <group scale={[R, R * 0.97, R]}>
-            <mesh geometry={G.head} material={skin} castShadow /><Ink g={G.head} w={0.05} />
+            <mesh geometry={G.head} material={skin} castShadow /><Ink g={G.head} w={0.085} />
             <mesh geometry={G.face} material={faceM} />
             {L.hairStyle !== 'kid' || true ? <><group rotation={[-0.5, 0, 0]}><mesh geometry={G.hairCap} material={hair} /><Ink g={G.hairCap} w={0.035} /></group></> : null}
             {L.hairStyle === 'bun' && <group position={[0, 0.62, -0.72]}><mesh geometry={G.ball} scale={0.24} material={hair} /><Ink g={G.ball} w={0.08} /></group>}

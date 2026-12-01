@@ -82,6 +82,14 @@ def mistakes_for(task):
     return out
 
 
+
+def selfcheck():
+    """the master skill's rules for free models (00_MASTER_SKILL.md section 12), placed LAST in every packet: small models
+    follow what they read last"""
+    text = (SKILL.parent.parent / "references" / "00_MASTER_SKILL.md").read_text(encoding="utf-8")
+    sec = text[text.index("## 12. Rules for free models"):text.index("## 13.")].strip()
+    return "---\n" + sec.replace("## 12. Rules for free models (read before every reply)", "FINAL RULES - check every one before you reply:")
+
 def build(task, rid, text="", beats=None):
     if task not in TASKS:
         raise SystemExit(f"unknown task {task}; use {TASKS}")
@@ -122,6 +130,7 @@ def build(task, rid, text="", beats=None):
     out = re.sub(r"\{\{(block|reference|blueprint|library|schema|example)(?::([^}]+))?\}\}", sub, tpl)
     out = out.replace("{{mistakes}}", mistakes_for(task))   # read FIRST by every role
     out = out.replace("{{input}}", text.strip() or "(none)")
+    out = out.rstrip() + "\n\n" + selfcheck() + "\n"
     out = out.replace("{{beats}}", f"{beats[0]}-{beats[1]}" if beats else "all")
     left = re.findall(r"\{\{[^}]*\}\}", out)
     if left:

@@ -79,7 +79,15 @@ def to_make(cfg, queued, now):
     for v in queued:
         have[v.get("language", "en")] = have.get(v.get("language", "en"), 0) + 1
     need = []
-    for _, lang in upcoming(cfg, now, int(s.get("make_ahead", 2))):
+    ahead = upcoming(cfg, now, int(s.get("make_ahead", 2)))
+    # a language with few slots (one Hindi slot a day) is made well before its slot, not in the last 2 hours: a slow or
+    # skipped Make run there would post the other language in its place
+    langs = {lang for _, lang in ahead}
+    for sid, lang in upcoming(cfg, now, 24 * 60 // max(1, int(s.get("every_minutes", 60)))):
+        if lang not in langs:
+            ahead.append((sid, lang))
+            langs.add(lang)
+    for _, lang in ahead:
         if have.get(lang, 0) > 0:
             have[lang] -= 1
         else:
