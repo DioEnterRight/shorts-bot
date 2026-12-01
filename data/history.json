@@ -2750,6 +2750,22 @@
       "yt_video_id": "FUuUedT8K-Q",
       "yt_state": "posted",
       "published_at": "2026-12-01T05:31+05:30"
+    },
+    {
+      "id": "20261201-044359-en-why-shops-stopped-haggling",
+      "title": "The Day Every Price Stopped Being Negotiable",
+      "topic": "Why shops stopped haggling",
+      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "There was a time when every price was a fight.",
+      "duration": 51.29,
+      "storyboard": "kit",
+      "tag": "vid-20261201-044359-en-why-shops-stopped-haggling",
+      "status": "queued",
+      "created": "2026-12-01T06:14+05:30"
     }
   ],
   "version": 2,

@@ -1320,6 +1320,17 @@
       "video_id": "20261201-031617-en-why-shops-stopped-haggling",
       "status": "produced",
       "created": "2026-12-01T04:41+05:30"
+    },
+    {
+      "canonical_en": "Why did shops stop haggling and start fixed prices? (Woolworth's five-and-dime, 1879)",
+      "question": "Why can't you haggle in a shop anymore?",
+      "hook": "There was a time when every price was a fight.",
+      "angle": "Shows how fixed price tags, pioneered by Quaker merchants and popularized by Woolworth's, made shopping faster, and why that made stores bigger.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-044359-en-why-shops-stopped-haggling",
+      "status": "produced",
+      "created": "2026-12-01T06:14+05:30"
     }
   ],
   "backlog": [
