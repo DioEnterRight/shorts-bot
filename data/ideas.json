@@ -1364,6 +1364,17 @@
       "video_id": "20261201-093716-en-why-stores-put-the-milk-at-t",
       "status": "produced",
       "created": "2026-12-01T09:47+05:30"
+    },
+    {
+      "canonical_en": "How did Sears sell entire houses by mail order (Sears Modern Homes, 1908-1940)?",
+      "question": "How did people order a whole house from a catalog?",
+      "hook": "You could order a whole house from a catalog.",
+      "angle": "Follow one family opening boxes of lumber at the railway station, and learn how the kit saved their money.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-115502-en-sears-mail-order-houses",
+      "status": "produced",
+      "created": "2026-12-01T12:04+05:30"
     }
   ],
   "backlog": [
@@ -1576,36 +1587,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "How did Sears sell entire houses by mail order (Sears Modern Homes, 1908-1940)?",
-      "title": "The Catalog That Sold You a House",
-      "question": "How did people order a whole house from a catalog?",
-      "hook": "You could order a whole house from a catalog.",
-      "angle": "Follow one family opening boxes of lumber at the railway station, and learn how the kit saved their money.",
-      "why_care": "It is a surprising and charming piece of buying history that people can picture.",
-      "payoff": "The house arrived in 30,000 pieces, and the instruction book was the only worker included.",
-      "visual_moments": [
-        "A freight train unloads a mountain of numbered boards at a station",
-        "A family follows a thick manual and the house rises in stop-motion",
-        "The catalog page with a house price beside a pair of boots"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Origins of Everyday Things",
-      "hook_type": "paradox",
-      "research_basis": "evergreen; Sears Modern Homes program, 1908 to 1940, number of pieces approximately 30,000 per commonly cited figure, to be re-verified",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:19+05:30"
     },
     {
       "canonical_en": "Why did the US dollar coin flop (Susan B. Anthony 1979), and why do people still avoid it?",

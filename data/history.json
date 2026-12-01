@@ -2835,6 +2835,22 @@
       "tag": "vid-20261201-093716-en-why-stores-put-the-milk-at-t",
       "status": "queued",
       "created": "2026-12-01T09:47+05:30"
+    },
+    {
+      "id": "20261201-115502-en-sears-mail-order-houses",
+      "title": "The Catalog That Sold You a House",
+      "topic": "Sears mail-order houses",
+      "canonical_en": "How did Sears sell entire houses by mail order (Sears Modern Homes, 1908-1940)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "You could order a whole house from a catalog.",
+      "duration": 58.87,
+      "storyboard": "claude",
+      "tag": "vid-20261201-115502-en-sears-mail-order-houses",
+      "status": "queued",
+      "created": "2026-12-01T12:04+05:30"
     }
   ],
   "version": 2,
