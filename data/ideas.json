@@ -1331,6 +1331,17 @@
       "video_id": "20261201-044359-en-why-shops-stopped-haggling",
       "status": "produced",
       "created": "2026-12-01T06:14+05:30"
+    },
+    {
+      "canonical_en": "The cobra effect: did colonial Delhi's bounty on cobras lead people to breed them? (legend-level story, popularised by Horst Siebert)",
+      "question": "What happens when you pay people to kill snakes?",
+      "hook": "A city paid people to kill cobras, and got more cobras.",
+      "angle": "Told as legend says, then the real documented cousins of the cobra effect.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-061610-en-the-cobra-effect",
+      "status": "produced",
+      "created": "2026-12-01T07:19+05:30"
     }
   ],
   "backlog": [
@@ -1573,6 +1584,66 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
+    },
+    {
+      "canonical_en": "How did Sears sell entire houses by mail order (Sears Modern Homes, 1908-1940)?",
+      "title": "The Catalog That Sold You a House",
+      "question": "How did people order a whole house from a catalog?",
+      "hook": "You could order a whole house from a catalog.",
+      "angle": "Follow one family opening boxes of lumber at the railway station, and learn how the kit saved their money.",
+      "why_care": "It is a surprising and charming piece of buying history that people can picture.",
+      "payoff": "The house arrived in 30,000 pieces, and the instruction book was the only worker included.",
+      "visual_moments": [
+        "A freight train unloads a mountain of numbered boards at a station",
+        "A family follows a thick manual and the house rises in stop-motion",
+        "The catalog page with a house price beside a pair of boots"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Origins of Everyday Things",
+      "hook_type": "paradox",
+      "research_basis": "evergreen; Sears Modern Homes program, 1908 to 1940, number of pieces approximately 30,000 per commonly cited figure, to be re-verified",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:19+05:30"
+    },
+    {
+      "canonical_en": "Why did the US dollar coin flop (Susan B. Anthony 1979), and why do people still avoid it?",
+      "title": "The Coin Everyone Mistook for a Quarter",
+      "question": "Why did the US dollar coin fail so badly?",
+      "hook": "A dollar coin lost to a paper bill.",
+      "angle": "A cashier's-eye view of the 1979 coin, confusingly close to the quarter, plus the vending machine problem.",
+      "why_care": "It shows how a better product can lose to habit.",
+      "payoff": "The coin worked fine. The paper bill just never had to try.",
+      "visual_moments": [
+        "A cashier fumbles a pile of near-identical coins",
+        "A vending machine spits out a coin as a crowd groans",
+        "Millions of coins pile up in storage vaults"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Why Good Ideas Flopped",
+      "hook_type": "paradox",
+      "research_basis": "evergreen; US Mint and Treasury history of the 1979 Anthony dollar, to be re-verified",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:19+05:30"
     }
   ]
 }

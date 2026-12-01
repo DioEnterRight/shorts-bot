@@ -23,5 +23,13 @@
       "google/gemini-3.8-flash": 1,
       "groq/openai/gpt-oss-120b": 2
     }
+  },
+  "2026-12": {
+    "calls": 2,
+    "prompt_tokens": 24300,
+    "completion_tokens": 874,
+    "by_model": {
+      "google/gemini-3.5-flash": 2
+    }
   }
 }
