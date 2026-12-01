@@ -3,7 +3,7 @@
 // Same contract as things.tsx: built at the origin standing on y = 0, front facing +z, ~1.5 m cast, sizes in things.json.
 import React from 'react';
 import * as THREE from 'three';
-import {Box, BoxC, Cyl, CylC, Sph, Hemi, Torus, Card, signTex, canvasTex, R, shade, type V3} from './prims';
+import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Torus, Card, signTex, canvasTex, R, shade, type V3} from './prims';
 import type {ThingP} from './things';
 
 const COLS: Record<string, string> = {
@@ -18,6 +18,43 @@ const Label: React.FC<{text?: string; p: V3; w?: number; h?: number; bg?: string
 const wheel = (p: V3, r = 0.28, k = 0) => <group key={'w' + k} position={p}><CylC s={[r * 2, 0.16, r * 2]} r={[Math.PI / 2, 0, 0]} c="#2a2630" /><CylC p={[0, 0, 0.09]} s={[r, 0.02, r]} r={[Math.PI / 2, 0, 0]} c="#c8ccd4" ink={false} /></group>;
 
 export const MORE: Record<string, (t: ThingP) => React.ReactNode> = {
+
+  shopping_cart: (t) => { const c = col(t.color, '#c8ccd4'), out: React.ReactNode[] = [];
+    out.push(<BoxC key="b" p={[0, 0.72, 0]} s={[0.9, 0.5, 0.55]} c={shade(c, 0.95)} ink={0.006} />);
+    for (let i = 0; i < 7; i++) out.push(<BoxC key={'v' + i} p={[-0.39 + i * 0.13, 0.72, 0.28]} s={[0.018, 0.48, 0.018]} c="#8a8f9a" ink={false} />);
+    out.push(<BoxC key="h" p={[-0.55, 1.05, 0]} s={[0.05, 0.05, 0.6]} c="#d0432f" ink={0.004} />, <BoxC key="hp" p={[-0.5, 0.95, 0]} s={[0.12, 0.25, 0.04]} r={[0, 0, 0.5]} c={c} ink={false} />);
+    out.push(<BoxC key="f" p={[0, 0.3, 0]} s={[0.85, 0.04, 0.5]} c="#8a8f9a" ink={false} />);
+    [[-0.38, 0.22], [0.38, 0.22], [-0.38, -0.22], [0.38, -0.22]].forEach(([x, z], i) => out.push(wheel([x, 0.08, z], 0.08, 10 + i)));
+    return <>{out}</>; },
+  // ---------------- hand items (plan "give": passed hand to hand; real size, thin ink) ----------------
+  envelope: (t) => { const c = col(t.color, '#f6e7b4');
+    return <><Box s={[0.26, 0.17, 0.012]} c={c} ink={0.004} /><BoxC p={[0, 0.115, 0.008]} s={[0.18, 0.012, 0.004]} r={[0, 0, 0.55]} c={shade(c, 0.8)} ink={false} />
+      <BoxC p={[0, 0.115, 0.008]} s={[0.18, 0.012, 0.004]} r={[0, 0, -0.55]} c={shade(c, 0.8)} ink={false} />
+      {t.label && <Card p={[0, 0.05, 0.008]} w={0.2} h={0.06} tex={signTex(t.label.slice(0, 12), c)} />}</>; },
+  key: (t) => { const c = col(t.color, '#e0b84a');
+    return <><Torus p={[0, 0.2, 0]} s={[0.09, 0.09, 0.5]} c={c} ink={0.004} /><Box p={[0, 0.02, 0]} s={[0.022, 0.14, 0.012]} c={c} ink={0.004} />
+      <Box p={[0.02, 0.03, 0]} s={[0.035, 0.018, 0.012]} c={c} ink={false} /><Box p={[0.02, 0.065, 0]} s={[0.025, 0.018, 0.012]} c={c} ink={false} /></>; },
+  coin: (t) => { const c = col(t.color, '#e9b64a');
+    return <><CylC p={[0, 0.06, 0]} s={[0.12, 0.018, 0.12]} r={[Math.PI / 2, 0, 0]} c={c} ink={0.004} /><CylC p={[0, 0.06, 0.011]} s={[0.085, 0.004, 0.085]} r={[Math.PI / 2, 0, 0]} c={shade(c, 0.85)} ink={false} /></>; },
+  banknote: (t) => { const c = col(t.color, '#7ab86a');
+    return <>{[-0.18, 0, 0.18].map((a, i) => <BoxC key={i} p={[a * 0.25, 0.08, i * 0.004]} s={[0.24, 0.11, 0.004]} r={[0, 0, a]} c={i % 2 ? shade(c, 0.9) : c} ink={0.003} />)}
+      <Card p={[0, 0.08, 0.014]} w={0.08} h={0.06} tex={canvasTex('note:' + (t.label ?? '$'), 64, 48, (g) => { g.fillStyle = '#f4f1ea'; g.beginPath(); g.ellipse(32, 24, 22, 18, 0, 0, 7); g.fill(); g.fillStyle = '#2f6a3a'; g.font = '900 30px Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((t.label ?? '$').slice(0, 2), 32, 26); })} /></>; },
+  gift_box: (t) => { const c = col(t.color, '#d0432f');
+    return <><Box s={[0.26, 0.2, 0.22]} c={c} ink={0.005} /><Box p={[0, 0.2, 0]} s={[0.29, 0.05, 0.25]} c={shade(c, 0.9)} ink={0.005} />
+      <BoxC p={[0, 0.125, 0.112]} s={[0.04, 0.25, 0.004]} c="#f2c23a" ink={false} /><BoxC p={[0, 0.27, 0]} s={[0.16, 0.06, 0.04]} r={[0, 0, 0.5]} c="#f2c23a" ink={0.003} /></>; },
+  packet: (t) => { const c = col(t.color, '#ef8a2a');
+    return <><Box s={[0.18, 0.26, 0.06]} c={c} ink={0.004} /><Card p={[0, 0.13, 0.031]} w={0.16} h={0.08} tex={signTex((t.label ?? 'MASALA').slice(0, 10), '#f6e7b4')} /></>; },
+  ticket: (t) => { const c = col(t.color, '#f2c23a');
+    return <><Box s={[0.2, 0.09, 0.006]} c={c} ink={0.003} /><Card p={[0, 0.045, 0.004]} w={0.17} h={0.06} tex={signTex((t.label ?? 'TICKET').slice(0, 10), c)} /></>; },
+  bank_card: (t) => { const c = col(t.color, '#3a78c0');
+    return <><Box s={[0.17, 0.11, 0.006]} c={c} ink={0.003} /><BoxC p={[-0.045, 0.06, 0.004]} s={[0.035, 0.026, 0.002]} c="#e9b64a" ink={false} /><BoxC p={[0, 0.025, 0.004]} s={[0.13, 0.01, 0.002]} c="#f4f1ea" ink={false} /></>; },
+  garland: (t) => { const c = col(t.color, '#f29a1a'), out: React.ReactNode[] = [];
+    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2; out.push(<Sph key={i} p={[Math.sin(a) * 0.15, 0.2 - Math.cos(a) * 0.19, 0]} s={[0.06, 0.06, 0.06]} c={i % 3 ? c : '#d0432f'} ink={0.003} />); }
+    return <>{out}</>; },
+  chai_glass: (t) => <><Cyl s={[0.075, 0.11, 0.075]} c="#e8eef0" ink={0.004} /><Cyl p={[0, 0.005, 0]} s={[0.066, 0.085, 0.066]} c={col(t.color, '#b0703a')} ink={false} /></>,
+  book: (t) => { const c = col(t.color, '#8a2a3a');
+    return <><Box s={[0.22, 0.29, 0.05]} c={c} ink={0.004} /><BoxC p={[0.004, 0.145, 0]} s={[0.2, 0.27, 0.042]} c="#f4f1ea" ink={false} />
+      {t.label && <Card p={[0, 0.17, 0.027]} w={0.17} h={0.06} tex={signTex(t.label.slice(0, 10), c, '#f4f1ea')} />}</>; },
   // ---------------- Indian street / transport ----------------
   auto_rickshaw: (t) => { const c = col(t.color, '#f2c23a'), g = '#2f7a3a';
     return <>

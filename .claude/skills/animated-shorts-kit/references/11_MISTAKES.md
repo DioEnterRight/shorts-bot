@@ -113,6 +113,12 @@ Each entry: what went wrong -> the rule now.
 - M56 Gestures snapped on and stopped dead, walks started at full stride -> gestures ease in with a small overshoot
   and settle, the head follows ~0.1 s behind the body, actions cross-fade over 1/3 s, the stride grows with the
   walking speed. Never hand-edit poses to "fix" a pop: fix the timing.
+- M57 drei SoftShadows broke every world shader on three 0.187 (purple walls, flat blue floors in shipped videos)
+  -> after any light/shadow change render a real CLI clip, not only stills; three's own PCF shadows only.
+- M58 Free-model plans dropped crates, chairs and chests anywhere ("a chair as a cart", gold for "millionaire") ->
+  code keeps only props a line of the scene names; small things stand on a table; the place dresses the room.
+- M59 "He gave her the money" showed money lying on the floor -> a hand-over is a beat `give`: in one hand, across on
+  the verb, into the other hand; a handing line without it fails the plan.
 
 ## Who enforces what (a free model is never the only check)
 - CODE, every real video, before upload: schema + validator (ids, counts, names, plurals, object beats, languages),
@@ -139,4 +145,5 @@ Each entry: what went wrong -> the rule now.
 16. Same pose/expression/framing repeated, or a listener talking (M46, M47)?
 17. Do two pop-ups overlap each other (M53)?
 18. Is a hat hiding the eyes, or does a character glow white against a dark/warm set (M54, M55)?
+19. Is an object no line names in the shot, or is something handed over without hand-to-hand (M58, M59)?
 Any "yes" -> list it in "mistakes" with the beat and second, cap overall at 4, and give the fix. Only then score the rest.

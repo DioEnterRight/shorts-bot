@@ -49,7 +49,6 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
-      CHROME: /usr/bin/google-chrome   # the kit studio renders with the runner's Chrome (software WebGL)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,8 +79,10 @@ jobs:
           pip install -q -r requirements.txt
           python -m pipeline.fetch_models
 
-      - name: Install the kit studio (Remotion + Three.js)
-        run: npm ci --no-audit --no-fund
+      - name: Install the kit studio (Remotion + Three.js + Remotion's pinned Chrome Headless Shell)
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
         working-directory: .claude/skills/animated-shorts-kit/code
 
       - name: Install Claude Code

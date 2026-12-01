@@ -8,7 +8,7 @@ Everything here is free. Nothing below is installed yet unless marked **in use**
 |---|---|
 | Remotion Agent Skills (official) **in use** | Remotion's own best practices for any AI editing `code/`: `.claude/skills/remotion-*` (update: `npx skills update`) |
 | `postprocessing` (pmndrs) **in use** | ink pass, normal pass, depth of field, bloom, grade (`look/inkPass.tsx`) |
-| `@react-three/drei` v9 **in use** | `ContactShadows` (soft pool under every foot and object at the subject) + `SoftShadows` (soft-edged sun shadows), `render/Video.tsx` |
+| `@react-three/drei` v9 **in use** | `ContactShadows` (soft pool under every foot and object at the subject), `render/Video.tsx`. Never `SoftShadows`: its shader patch breaks three 0.187 (M57) |
 | Poppins ExtraBold (OFL) **in use** | end-card text (`toon2d/fonts`) |
 | KayKit packs (CC0) **in use** | 324 props in `code/public/models` (furniture, restaurant, dungeon, city) |
 | TinySoundFont + GeneralUser GS **in use** | original music bed per video (`channels/*/tools/compose_bed.py`) |

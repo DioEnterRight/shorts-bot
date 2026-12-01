@@ -59,6 +59,7 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     voice_path, timeline, vlen, voice_engine = voice.synthesize(cfg, script, lp, work, allow_edge=not test)
     log(f"Speaking pace: {voice.pace_wpm(timeline):.0f} wpm ({voice_engine}; target {float(lp['words_per_second']) * 60:.0f} = languages.{lp['code']}.words_per_second)")
     (work / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), encoding="utf-8")
+    studio_error = None
     try:   # the head skill's studio (animated-shorts-kit); test mode uses the hand-made sample shot plan
         plan = json.loads((ROOT / "prompts" / "sample_plan.json").read_text(encoding="utf-8")) if test else None
         final = studio.make(cfg, script, timeline, voice_path, work, call_claude=None if test else brain.call_claude, plan=plan)
@@ -67,7 +68,8 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     except Exception as e:  # noqa: BLE001 - the day's Short still ships, drawn by the emergency 2D engine
         if test:
             raise
-        log(f"studio failed ({str(e)[:300]}); making this Short with the emergency 2D engine", "WARN")
+        studio_error = f"{type(e).__name__}: {e}"[-900:]   # the tail holds the tool's own message (Remotion, gates)
+        log(f"studio failed ({studio_error}); making this Short with the emergency 2D engine", "WARN")
         final, storyboard = toon2d.render(cfg, script, studio.caption_timeline(script, timeline), voice_path, vlen + 0.7, work, lp["code"],
                                           brain.call_claude, brain.extract_json, use_claude=True)
     final = branding.apply(cfg, final, studio.caption_timeline(script, timeline), work / "branded.mp4", script)
@@ -83,7 +85,7 @@ def produce_one(cfg, history, stats, test, language, theme=None):
         "topic": script["topic"], "canonical_en": script.get("canonical_en"), "category": script.get("category"),
         "hook_type": script.get("hook_type"), "hook_line": script["scenes"][0]["line"],
         "scenes": len(script["scenes"]), "facts_checked": script.get("facts_checked", []),
-        "storyboard": storyboard, "voice_engine": voice_engine, **disclosure(cfg),
+        "storyboard": storyboard, "studio_error": studio_error, "voice_engine": voice_engine, **disclosure(cfg),
     }
     (work / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     return work, meta, script, idea
@@ -124,7 +126,7 @@ def main():
             if args.test:
                 raise
             failed.append(language)
-            log(f"FAILED ({language}): {str(e)[:400]}", "ERROR")
+            log(f"FAILED ({language}): {str(e)[-900:]}", "ERROR")
     log(f"Made {made} video(s)." + (f" Failed: {', '.join(failed)}." if failed else ""))
     if failed:
         sys.exit(f"{len(failed)} video(s) failed: see the log above")
@@ -152,7 +154,7 @@ def queue(history, work, meta, script, idea):
     upload_release(tag, [work / "final.mp4", work / "meta.json"], meta["title"][:100], meta["caption"][:2000])
     history["videos"].append({**{k: meta[k] for k in (
         "id", "title", "topic", "canonical_en", "language", "theme", "category", "hook_type",
-        "hook_line", "duration", "storyboard")},
+        "hook_line", "duration", "storyboard", "studio_error")},
         "tag": tag, "status": "queued", "created": now_ist().isoformat(timespec="minutes")})
     save_history(history)
     led = ideas.load()

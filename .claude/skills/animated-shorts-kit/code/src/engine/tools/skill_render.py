@@ -9,7 +9,7 @@ reference's rhythm), cast -> kit characters, slots, camera keys -> kit keys (siz
 kit actions, props from the beat's `props` field or - when a model left it out - from keywords in its `visual` text,
 light per shot, edits (Hindi: hard cuts; English: dissolves / whips / travel). The kit's gates + the deterministic solver
 (solve.py) then repair framing. Nothing here invents story: it only stages what the script says."""
-import json, math, os, pathlib, re, shutil, subprocess, sys
+import json, os, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -18,7 +18,6 @@ import solve as solver
 import acting as director
 
 CODE = planc.CODE
-CHROME = os.environ.get('CHROME', shutil.which('google-chrome') or shutil.which('chromium') or '')
 
 # ---------------------------------------------------------------- vocab maps (skill -> kit)
 # one step wider than the skill's word: the 3D cast has big heads, and the references show the world around people
@@ -388,9 +387,7 @@ def build_plan(tl, script, lang):
 def render(vid, comp, out, frames=None):
     env = dict(os.environ, VIDEO=vid)
     cmd = ['npx', 'remotion', 'render', 'src/index.ts', comp, str(out), '--gl=swangle', '--codec', 'h264', '--crf', '16',
-           '--concurrency', str(max(1, (os.cpu_count() or 2))), '--log=error']
-    if CHROME:
-        cmd += ['--browser-executable', CHROME]
+           '--concurrency=100%', '--timeout=240000', '--log=error']
     if frames:
         cmd += ['--frames', frames]
     subprocess.run(cmd, cwd=CODE, env=env, check=True)

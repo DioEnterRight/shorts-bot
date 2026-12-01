@@ -92,7 +92,7 @@ const BUILD: Record<string, (t: ThingP) => React.ReactNode> = {
     for (let i = 0; i < 22; i++) out.push(<Sph key={i} p={[(r() - 0.5) * 2.1, 0.05, (r() - 0.5) * 1.35]} s={[0.22 + r() * 0.1, 0.07, 0.2 + r() * 0.1]} c={i % 3 ? c : shade(c, 0.8)} ink={0.006} />);
     return <>{out}</>; },
   table: (t) => <><Box p={[0, 0.78, 0]} s={[1.4, 0.08, 0.8]} c="#b8864e" />{[[-0.62, -0.32], [0.62, -0.32], [-0.62, 0.32], [0.62, 0.32]].map(([x, z]) => <Box key={x + ',' + z} p={[x, 0, z]} s={[0.07, 0.78, 0.07]} c="#7a4a2a" ink={false} />)}
-    <Goods c={col(t.color, '#f4f1ea')} w={0.8} d={0.5} y={0.86} seed={t.seed ?? 11} rows={2} /></>,
+    {t.count !== 0 && <Goods c={col(t.color, '#f4f1ea')} w={0.8} d={0.5} y={0.86} seed={t.seed ?? 11} rows={2} />}</>,
   tempo: (t) => { const c = col(t.color, '#f2c23a');
     return <>
       <Box p={[0.85, 0.35, 0]} s={[0.9, 1.15, 1.2]} c={c} />

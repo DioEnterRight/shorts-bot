@@ -262,13 +262,17 @@ laugh love nervous neutral proud rage sad scared scream shock sly smile smirk sm
 
 ### 5.5 Props
 - 0–3 props per beat (aim 0–2), only the objects the line names. Money → `cash`; a deal → `desk`; a heist → `safe`.
-  No filler crates or barrels unless the line is about them.
+  No filler crates or barrels unless the line is about them. CODE drops every prop no line of its scene names
+  (things.json `words`, model name parts): the place already dresses the room; props are the story's objects.
+- A prop sits where such a thing really is: small things (cash, phone, padlock, packet) on a small table (code adds
+  it), big things in back slots, never in front of a face, never floating. One copy, not a pile of the same thing.
+- **Hand-overs are shown hand to hand.** "He gave her the money" = beat `give` {from, to, item, at the verb}: the
+  item is in the giver's hand, crosses on the word, stays in the receiver's hand. Never the item lying in the world,
+  never a cut that skips the hand-over. A line that hands something over without `give` fails the plan.
 - Template: `"props": [{"thing": "bell", "color": "brass", "label": "LOT 7"}]`. `color` is a colour word (≤ 16
   characters). `label` ≤ 18 characters, only `A-Z a-z 0-9 space & + - . , ! % /`.
-- Allowed `thing`: pile sacks crates basket thela stall machine press drum pots tarp table tempo bricks cash board sign
-  scale tandoor charpai bucket shelf truck cycle tree safe desk lamp bell rope boat.
-  (The engine also draws vault_door clock bolt money_bag padlock teller_counter deposit_wall wheel barrel_oil coffin
-  phone car when the `visual` names them; do not put these in `props`.)
+- Allowed `thing`: every kind in `library/environments/things.json` (its `words` = what a line must say for it to
+  appear; `hand` = can be held and handed over).
 - A story prop may recur in every scene that talks about it. Any other model appears in at most 2 scenes.
 - Text belongs in the world: `"diegetic_text": ["WINDOW TAX"]` (≤ 30 characters each).
 
@@ -546,7 +550,9 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
 8. PLACE: every scene happens at ONE named spot from the brief's list. The spot the line names wins; a story that
    happens indoors (home, shop, office, bank, school, clinic) uses the INSIDE spot, never a street. Hindi videos use only
    Indian spots, English videos only English ones. Same place for consecutive lines unless a line names a new one.
-9. Before you answer, run this self-check and fix anything that fails:
+9. OBJECTS: props only for objects the line names, small ones on a table; anything handed over ("gave", "handed",
+   "thamaya") is a beat `give` {from, to, item, at the verb}, never a prop lying around.
+10. Before you answer, run this self-check and fix anything that fails:
    - [ ] JSON parses; every required field is present.
    - [ ] Every id is from the allowed lists.
    - [ ] Every word reference exists in its beat.
@@ -555,7 +561,7 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
    - [ ] The hero is introduced as "Name the Role" the first time.
    - [ ] No banned phrase; no greeting; no call to action in the story.
    - [ ] Quoted lines are FS/WS with headroom; nobody else's mouth moves.
-   - [ ] Props are only the objects the lines name.
+   - [ ] Props are only the objects the lines name; every hand-over line has its `give`.
    - [ ] Every scene's spot is in the list and matches the place its line names (inside when indoors).
 
 ---

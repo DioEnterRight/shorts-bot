@@ -25,6 +25,7 @@ hear about what is left — put your effort into the story: who is where, what t
         {"role": "boss", "at": "right", "look": "hero", "acts": [["start", "cross", "angry"]]}
       ],
       "props": [{"name": "gold", "model": "dungeon/chest_gold", "at": "back_right", "turn": -20, "scale": 1}],
+      "give": {"from": "boss", "to": "hero", "item": "cash", "at": "word:gave"},
       "camera": [
         {"at": "start", "on": ["hero", "boss"], "size": "FS", "angle": 15, "height": 6},
         {"at": "word:laughed", "on": ["boss"], "size": "MCU", "angle": -20, "height": 3, "move": "arc", "push": 1.08}
@@ -47,7 +48,8 @@ Exactly one beat per script line, in order.
 | `people[].look` | `"cam"` (talks to the viewer: hook, "you see", the wink), a role in the same beat, or `"auto"` (looks at the nearest person). |
 | `people[].walk` | optional: `{"to": slot, "start": time, "seconds": 0.6-4}` — walks from `at` to `to`. |
 | `people[].talk` | optional `true`: the mouth moves (quoted lines). |
-| `props[]` | `{"name": "chest", "model": "<pack/model>", "at": slot, "turn": degrees, "scale": 1}`. Models: `library/environments/MODELS.md`. A prop belongs to its **scene** (the run of beats at one spot): it is there from the scene's first beat until the camera cuts to another spot. Need it again later? Declare it again in that scene. Big props (> 1.5 m) only in back slots. |
+| `props[]` | `{"name": "chest", "model": "<pack/model>", "at": slot, "turn": degrees, "scale": 1}`. Models: `library/environments/MODELS.md`. A prop belongs to its **scene** (the run of beats at one spot): it is there from the scene's first beat until the camera cuts to another spot. Need it again later? Declare it again in that scene. Big props (> 1.5 m) only in back slots. **Only objects a line of that scene names** (code drops the rest: no filler). Small things stand on a small table by themselves. |
+| `give` | a hand-over the line states ("gave", "handed", "thamaya"): `{"from": role, "to": role, "item": hand item, "at": "word:<verb>"}`. Both must be in the beat. The item rides the giver's hand, crosses on the word, stays in the receiver's hand; both step in. Code writes their acting (hold → give / take → hold). Never also a prop. Hand items: cash banknote coin envelope key gift_box packet ticket bank_card garland chai_glass book phone money_bag padlock file_stack basket bucket clock. A handing line without `give` is a plan problem. |
 | `camera[]` | keys of the take. `on`: what to frame — roles, `"arms:<role>"` (gesture framing), `"hand:<role>"`, `"prop:<name>"`. `size`: ECU CU MCU MS FS WS EWS (not wider than the spot allows). `angle`: -75..75 degrees around the subject (0 = straight on, + = camera swings right). `height`: -10..45 degrees (4 = eye level, 8-15 = looking down, negative = low angle hero shot). Optional: `fov` 25-60 (default 40), `push` 1.0-1.2 (creep-in, default 1.05), `move` arc / pullpush / pan / dolly / whip (how the camera travels INTO this key, default arc), `roll` degrees (drama only). |
 | time | `"start"` (beat start), `"word:<word>"` (when that word is spoken; `"word:it#2"` = its 2nd time in the beat) or seconds from the beat start (`1.5`). Words must be words of THAT beat. |
 | `sfx` | `[time, sound]`: whoosh pop thud tick shutter scribble boom ding paper step sting. Few and meaningful (a reveal, an impact, the twist). |

@@ -36,6 +36,14 @@ def redact(text):
 
 def log(msg, level="INFO"):
     print(f"[{dt.datetime.now(IST):%H:%M:%S}] {level:<5} {redact(msg)}", flush=True)
+    if level != "INFO" and os.environ.get("GITHUB_ACTIONS") == "true":
+        annotate("error" if level == "ERROR" else "warning", msg)
+
+
+def annotate(level, msg):
+    """a GitHub Actions annotation: every WARN / ERROR shows on the run's public summary page (the logs need a sign-in)"""
+    msg = redact(str(msg))[-1500:].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::{level}::{msg}", flush=True)
 
 
 def skill_text(rel):
@@ -72,7 +80,8 @@ def run(cmd, check=True, capture=False, **kw):
     if check and res.returncode != 0:
         if capture:
             print(redact(res.stdout[-4000:] if res.stdout else ""), redact(res.stderr[-4000:] if res.stderr else ""))
-        raise RuntimeError(f"Command failed ({res.returncode}): {short}")
+        why = redact((res.stderr or res.stdout or "").strip()[-600:]) if capture else ""
+        raise RuntimeError(f"Command failed ({res.returncode}): {short}" + (f"\n{why}" if why else ""))
     return res
 
 
