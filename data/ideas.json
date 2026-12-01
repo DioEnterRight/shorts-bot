@@ -1408,6 +1408,17 @@
       "video_id": "20261201-205532-en-the-latin-monetary-union",
       "status": "produced",
       "created": "2026-12-01T22:48+05:30"
+    },
+    {
+      "canonical_en": "Why do companies change their logo colors to make you spend more?",
+      "question": "Is your spending habit controlled by a specific shade of red?",
+      "hook": "One color change made the store's sales jump by thirty percent.",
+      "angle": "Explains color psychology in retail through a simple 'before and after' store animation.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261201-233313-en-the-red-button-test",
+      "status": "produced",
+      "created": "2026-12-02T01:14+05:30"
     }
   ],
   "backlog": [
@@ -1590,36 +1601,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why do companies change their logo colors to make you spend more?",
-      "title": "The Color That Makes You Buy",
-      "question": "Is your spending habit controlled by a specific shade of red?",
-      "hook": "One color change made the store's sales jump by thirty percent.",
-      "angle": "Explains color psychology in retail through a simple 'before and after' store animation.",
-      "why_care": "Makes the viewer aware of the subtle ways they are being nudged to spend.",
-      "payoff": "You think you're choosing, but the store chose for you before you even walked in.",
-      "visual_moments": [
-        "A store sign changing from blue to red",
-        "A customer walking faster into the store",
-        "A cash register ringing continuously"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Money Explained",
-      "hook_type": "how",
-      "research_basis": "Color psychology in consumer behavior studies",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-29T11:04+05:30"
     },
     {
       "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",

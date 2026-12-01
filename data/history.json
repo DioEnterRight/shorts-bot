@@ -2937,6 +2937,23 @@
       "yt_video_id": "2mDrUSnWX-E",
       "yt_state": "posted",
       "published_at": "2026-12-02T00:06+05:30"
+    },
+    {
+      "id": "20261201-233313-en-the-red-button-test",
+      "title": "The Color That Makes You Buy",
+      "topic": "The red button test",
+      "canonical_en": "Why do companies change their logo colors to make you spend more?",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "how",
+      "hook_line": "One button changed from green to red, and twenty-one percent more people clicked.",
+      "duration": 62.67,
+      "storyboard": "claude",
+      "studio_error": "TimeoutExpired: Command '['npx', 'remotion', 'render', 'src/index.ts', 'Video', '/home/runner/work/shorts-bot/shorts-bot/out/20261201-233313-en-the-red-button-test/picture.mp4', '--codec', 'h264', '--gl=swangle', '--color-space=bt709', '--concurrency=100%', '--timeout=240000', '--log=error']' timed out after 3600 seconds",
+      "tag": "vid-20261201-233313-en-the-red-button-test",
+      "status": "queued",
+      "created": "2026-12-02T01:14+05:30"
     }
   ],
   "version": 2,
