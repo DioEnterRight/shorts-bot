@@ -2913,6 +2913,23 @@
       "yt_video_id": "uJfew1DLO1Y",
       "yt_state": "posted",
       "published_at": "2026-12-01T22:03+05:30"
+    },
+    {
+      "id": "20261201-205532-en-the-latin-monetary-union",
+      "title": "The Coin That Broke A Treaty",
+      "topic": "The Latin Monetary Union",
+      "canonical_en": "Why did Napoleon III's Paris pay in 'the same coin' while the Latin Monetary Union broke up over cheap coins?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "Five countries shared one wallet until Italy filled it with fake silver.",
+      "duration": 54.57,
+      "storyboard": "claude",
+      "studio_error": "TimeoutExpired: Command '['npx', 'remotion', 'render', 'src/index.ts', 'Video', '/home/runner/work/shorts-bot/shorts-bot/out/20261201-205532-en-the-latin-monetary-union/picture.mp4', '--codec', 'h264', '--gl=swangle', '--color-space=bt709', '--concurrency=100%', '--timeout=240000', '--log=error']' timed out after 3600 seconds",
+      "tag": "vid-20261201-205532-en-the-latin-monetary-union",
+      "status": "queued",
+      "created": "2026-12-01T22:48+05:30"
     }
   ],
   "version": 2,

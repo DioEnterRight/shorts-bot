@@ -1397,6 +1397,17 @@
       "video_id": "20261201-175106-en-menu-price-anchoring",
       "status": "produced",
       "created": "2026-12-01T18:40+05:30"
+    },
+    {
+      "canonical_en": "Why did Napoleon III's Paris pay in 'the same coin' while the Latin Monetary Union broke up over cheap coins?",
+      "question": "How did a few cheap coins break a European money union?",
+      "hook": "Five countries shared one money, and Italy's cheap coins wrecked it.",
+      "angle": "A little-known pre-euro currency union (1865) that fell apart partly because debased coins crossed borders, which is Gresham's law at national scale.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-205532-en-the-latin-monetary-union",
+      "status": "produced",
+      "created": "2026-12-01T22:48+05:30"
     }
   ],
   "backlog": [
@@ -1609,36 +1620,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why did Napoleon III's Paris pay in 'the same coin' while the Latin Monetary Union broke up over cheap coins?",
-      "title": "The Coin That Broke A Treaty",
-      "question": "How did a few cheap coins break a European money union?",
-      "hook": "Five countries shared one money, and Italy's cheap coins wrecked it.",
-      "angle": "A little-known pre-euro currency union (1865) that fell apart partly because debased coins crossed borders, which is Gresham's law at national scale.",
-      "why_care": "It's a story that came before the euro and has odd echoes of the euro's problems.",
-      "payoff": "Europe's first shared money died of the same trick as one shaved coin.",
-      "visual_moments": [
-        "Five flags feeding coins into one giant purse",
-        "Cheap coins flooding across a border post",
-        "The purse splitting into pieces"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Money Gone Wrong",
-      "hook_type": "story",
-      "research_basis": "Background knowledge on the Latin Monetary Union (1865, France, Belgium, Italy, Switzerland; Greece joined later). Details need checking before scripting.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 8,
-        "visual": 6,
-        "clarity": 6,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:31+05:30"
     },
     {
       "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",
