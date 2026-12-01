@@ -58,7 +58,9 @@ word refs, emphasis, stray actors, unknown sounds, diacritics, over-long overlay
 validator. Only what is left → `packet.py repair` with the error list (≤ 3 rounds), then escalate one model class.
 
 ## Picture (3D)
-The kit renders the real 3D picture from `timeline.json` (Indian places, brown-faced Indian cast, light per shot,
+The kit renders the real 3D picture from `timeline.json` (Indian places: bazaar, kirana inside, ghar ka hall, rasoi,
+sarkari daftar, school, clinic, bank branch, halwai, railway platform, chai tapri, city road, ghat, chhat, park; the
+named place is the place we see, indoors = the INSIDE room; brown-faced Indian cast, light per shot,
 hard cuts, props from each beat's `props` or its `visual` text); the gates + solver fix framing with no model call:
 ```bash
 python3 <kit>/code/src/engine/tools/skill_render.py out/timeline.json script.json out/ --layer out/layer.mov --audio out/mix.wav [--full]

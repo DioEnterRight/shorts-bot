@@ -188,7 +188,9 @@ Direction is done in chunks of 6 beats. Add only these fields to each beat: `cam
 ### 5.0 Where — the place the narrator names is the place we see
 - A line that names a place (bank, vault, office, court, factory, store, temple, dukaan, farm...) is shown AT that place,
   INSIDE unless the line says outside / in front / bahar: "in a bank" = `bank_lobby` (banker -> `bank_office`, vault ->
-  `bank_vault`), never the town sidewalk `bank`, never `street`. Words -> spots: `library/environments/where.json`.
+  `bank_vault`; Hindi `bank_branch`), never the town sidewalk `bank`, never `street`. Living / drawing room -> `home_hall`
+  / `living_room` (bare home / ghar is not a place), kitchen / rasoi, school, hospital / clinic, station, chai tapri, ghat, chhat, sarkari daftar, halwai,
+  kirana all have their own room or set. Words -> spots: `library/environments/where.json`.
 - A line that names no place stays where the story already is. `street` (town centre) only for street / crowd / town lines.
 - Only place NOUNS count, never objects or people (flowers, cashier, home did not move a shot).
 - Code enforces all three (plan.py normalize: FIX lines). Travels between two subjects widen the lens so somebody is
@@ -342,8 +344,12 @@ DO:
   English: street bank grocery_front grocery_inside workshop diner cafe jeweler newspaper office pier ship_deck sea
   galley graveyard bedroom neon_street prize_hall alley courtroom factory house_porch.
   Hindi: bazaar_street dhaba_row workshop_yard nursery colony_street construction_site village_house field mandi_shed
-  temple_stall cold_storage desk_insert.
-  (Code maps a bank story to bank_lobby / bank_vault / bank_office by itself.)
+  temple_stall cold_storage desk_insert, and the full Indian world (2026-12-01): rooms kirana_inside home_hall
+  home_kitchen sarkari_office classroom clinic bank_branch sweet_shop; outdoors railway_platform chai_tapri city_road
+  ghat rooftop park. English adds living_room kitchen diner_inside hospital_room classroom train_station park rooftop.
+  Each language's director brief lists ONLY its own world (studio.world_spots). Indian rooms carry the Indian vibe:
+  ceiling fan, wall calendar, steel utensils, plastic chairs, tube-light walls in plaster / tile colours.
+  (Code maps a bank story to bank_branch (Hindi) or bank_lobby / bank_vault / bank_office (English) by itself.)
 - Dense, readable detail: 12–20 story objects per view (signs with words, calendars, lamps, notes), on clean flat
   surfaces. One theme prop repeats across the video.
 - Every surface has an ink outline; 3–4 strong colours per set; one dominant colour + one accent per scene.
@@ -537,7 +543,10 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
 6. Never repeat a previous video's title, hook, hero name or mechanism (the packet lists them).
 7. Keep every list inside its limits (1–3 camera keys, ≤ 1 acting change per person per beat, 0–3 props, ≤ 4 sfx per beat,
    hard cuts ≤ the reference's count, ≤ 4 whips per video).
-8. Before you answer, run this self-check and fix anything that fails:
+8. PLACE: every scene happens at ONE named spot from the brief's list. The spot the line names wins; a story that
+   happens indoors (home, shop, office, bank, school, clinic) uses the INSIDE spot, never a street. Hindi videos use only
+   Indian spots, English videos only English ones. Same place for consecutive lines unless a line names a new one.
+9. Before you answer, run this self-check and fix anything that fails:
    - [ ] JSON parses; every required field is present.
    - [ ] Every id is from the allowed lists.
    - [ ] Every word reference exists in its beat.
@@ -547,6 +556,7 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
    - [ ] No banned phrase; no greeting; no call to action in the story.
    - [ ] Quoted lines are FS/WS with headroom; nobody else's mouth moves.
    - [ ] Props are only the objects the lines name.
+   - [ ] Every scene's spot is in the list and matches the place its line names (inside when indoors).
 
 ---
 

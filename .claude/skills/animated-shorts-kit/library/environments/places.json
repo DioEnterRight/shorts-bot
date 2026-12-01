@@ -1788,5 +1788,1493 @@
     "y": 2.0
    }
   ]
+ },
+ "kirana_inside": {
+  "world": "hi",
+  "p": [
+   2000,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "inside a kirana store: packed shelves (atta, dal, masala, soap), sacks of grain, weighing scale, rate board, calendar, ceiling fan",
+  "ground": [
+   "tiles",
+   "#c8b89a"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.4,
+    "wall": "#e8cf70",
+    "z": -3.5,
+    "window": true,
+    "paper": "plaster"
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": -2.4,
+    "z": -3.2,
+    "color": "orange",
+    "label": "ATTA"
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": -0.8,
+    "z": -3.2,
+    "color": "red",
+    "label": "DAL CHAWAL"
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": 0.8,
+    "z": -3.2,
+    "color": "green",
+    "label": "MASALA"
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": 2.4,
+    "z": -3.2,
+    "color": "blue",
+    "label": "SABUN"
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 0,
+    "z": -3.45,
+    "y": 2.25,
+    "label": "DIWALI",
+    "color": "orange"
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -2.6,
+    "z": -0.9,
+    "color": "tan"
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -2.9,
+    "z": -1.9,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "table",
+    "x": 2.5,
+    "z": -1.2,
+    "color": "tan"
+   },
+   {
+    "el": "thing",
+    "kind": "scale",
+    "x": 2.3,
+    "z": -1.2,
+    "y": 0.82
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 0,
+    "z": -1.4,
+    "y": 3.0
+   }
+  ]
+ },
+ "home_hall": {
+  "world": "hi",
+  "p": [
+   2100,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "Indian home living room: sofa with cushions, TV on a stand, pooja shelf with diyas, almirah, wall calendar, ceiling fan, clay matka",
+  "ground": [
+   "tiles",
+   "#d8c8b0"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.2,
+    "wall": "#8fc4bc",
+    "z": -3.5,
+    "window": true,
+    "paper": "plaster"
+   },
+   {
+    "el": "thing",
+    "kind": "sofa",
+    "x": -1.9,
+    "z": -2.7,
+    "color": "maroon",
+    "label": "yellow"
+   },
+   {
+    "el": "thing",
+    "kind": "tv",
+    "x": 0.9,
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "almirah",
+    "x": 2.6,
+    "z": -3.1,
+    "color": "grey"
+   },
+   {
+    "el": "thing",
+    "kind": "pooja_shelf",
+    "x": -0.6,
+    "z": -3.45,
+    "y": 1.35
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 0.9,
+    "z": -3.45,
+    "y": 2.0,
+    "label": "JANUARY",
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "rangoli",
+    "x": 0,
+    "z": -1.5
+   },
+   {
+    "el": "thing",
+    "kind": "matka",
+    "x": 2.7,
+    "z": -0.7
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": -2.8,
+    "z": -0.5,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 0,
+    "z": -1.2,
+    "y": 2.8
+   }
+  ]
+ },
+ "home_kitchen": {
+  "world": "hi",
+  "p": [
+   2200,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "Indian home kitchen: gas stove with pressure cooker and kadhai, shining steel utensil rack, matka, atta sacks, tiled walls",
+  "ground": [
+   "tiles",
+   "#c8c0b0"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 7,
+    "d": 6,
+    "h": 3.0,
+    "wall": "#f2e6c4",
+    "z": -3.0,
+    "window": true,
+    "paper": "tile"
+   },
+   {
+    "el": "thing",
+    "kind": "gas_stove",
+    "x": -0.5,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "steel_rack",
+    "x": 1.0,
+    "z": -2.75
+   },
+   {
+    "el": "thing",
+    "kind": "matka",
+    "x": 2.3,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -2.2,
+    "z": -2.4,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": -1.7,
+    "z": -2.95,
+    "y": 1.9,
+    "label": "APRIL",
+    "color": "green"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": 2.5,
+    "z": -0.6,
+    "color": "blue"
+   }
+  ]
+ },
+ "sarkari_office": {
+  "world": "hi",
+  "p": [
+   2300,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "government office (sarkari daftar): desks buried under red-tape files, green almirah, ceiling fans, wall calendar, 'KRIPYA LINE MEIN' board",
+  "ground": [
+   "concrete",
+   "#b8b4a4"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.6,
+    "wall": "#c9d8b4",
+    "z": -3.5,
+    "window": true,
+    "paper": "plaster"
+   },
+   {
+    "el": "thing",
+    "kind": "almirah",
+    "x": -2.4,
+    "z": -3.1,
+    "color": "darkgreen"
+   },
+   {
+    "el": "thing",
+    "kind": "desk",
+    "x": -0.2,
+    "z": -2.5
+   },
+   {
+    "el": "thing",
+    "kind": "file_stack",
+    "x": -0.6,
+    "z": -2.5,
+    "y": 0.8
+   },
+   {
+    "el": "thing",
+    "kind": "file_stack",
+    "x": 1.4,
+    "z": -3.1,
+    "s": 1.3
+   },
+   {
+    "el": "thing",
+    "kind": "board",
+    "x": 2.6,
+    "z": -3.2,
+    "label": "KRIPYA LINE MEIN"
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 0.6,
+    "z": -3.45,
+    "y": 2.1,
+    "label": "SARKARI",
+    "color": "orange"
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": -2.7,
+    "z": -0.6,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": -1.2,
+    "z": -1.6,
+    "y": 3.2
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 1.6,
+    "z": -1.6,
+    "y": 3.2
+   }
+  ]
+ },
+ "classroom": {
+  "world": "both",
+  "p": [
+   2400,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": true,
+  "what": "school classroom: green blackboard with chalk, rows of desk-benches, teacher's table, ceiling fan, windows",
+  "ground": [
+   "floor_wood",
+   "#9a7048"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 9,
+    "d": 8,
+    "h": 3.6,
+    "wall": "#e6dcaa",
+    "z": -4.0,
+    "window": true,
+    "paper": "plaster"
+   },
+   {
+    "el": "thing",
+    "kind": "blackboard",
+    "x": 0,
+    "z": -3.95,
+    "y": 1.2,
+    "label": "2 + 2 = 4"
+   },
+   {
+    "el": "thing",
+    "kind": "table",
+    "x": 2.6,
+    "z": -3.2
+   },
+   {
+    "el": "thing",
+    "kind": "school_bench",
+    "x": -1.8,
+    "z": -2.4
+   },
+   {
+    "el": "thing",
+    "kind": "school_bench",
+    "x": 1.8,
+    "z": -2.4
+   },
+   {
+    "el": "thing",
+    "kind": "school_bench",
+    "x": -2.8,
+    "z": 0.4
+   },
+   {
+    "el": "thing",
+    "kind": "school_bench",
+    "x": 2.8,
+    "z": 0.4
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": -2.6,
+    "z": -3.95,
+    "y": 2.0,
+    "label": "JUNE",
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 0,
+    "z": -1.5,
+    "y": 3.2
+   }
+  ]
+ },
+ "clinic": {
+  "world": "hi",
+  "p": [
+   2500,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "small doctor's clinic: patient bed with drip stand, doctor's desk, white cupboard, OPD board, ceiling fan",
+  "ground": [
+   "tiles",
+   "#dfe6e4"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.2,
+    "wall": "#d6ecee",
+    "z": -3.5,
+    "window": true,
+    "paper": "tile"
+   },
+   {
+    "el": "thing",
+    "kind": "hospital_bed",
+    "x": -1.8,
+    "z": -2.5
+   },
+   {
+    "el": "thing",
+    "kind": "board",
+    "x": 0.1,
+    "z": -3.3,
+    "label": "OPD 9 SE 1"
+   },
+   {
+    "el": "thing",
+    "kind": "desk",
+    "x": 1.6,
+    "z": -2.8
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 1.6,
+    "z": -1.9,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "almirah",
+    "x": 2.9,
+    "z": -3.1,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 1.0,
+    "z": -3.45,
+    "y": 2.2,
+    "label": "MAY",
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 0,
+    "z": -1.0,
+    "y": 2.8
+   }
+  ]
+ },
+ "bank_branch": {
+  "world": "hi",
+  "p": [
+   2600,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": true,
+  "what": "Indian bank branch: cash and loan counters, token board, waiting chairs, files, ceiling fans, calendar",
+  "ground": [
+   "tiles",
+   "#d4ccbc"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 10,
+    "d": 8,
+    "h": 3.6,
+    "wall": "#d4e2ee",
+    "z": -4.0,
+    "window": true,
+    "paper": "plaster"
+   },
+   {
+    "el": "thing",
+    "kind": "teller_counter",
+    "x": -1.7,
+    "z": -3.4,
+    "label": "CASH"
+   },
+   {
+    "el": "thing",
+    "kind": "teller_counter",
+    "x": 1.7,
+    "z": -3.4,
+    "label": "LOAN"
+   },
+   {
+    "el": "thing",
+    "kind": "file_stack",
+    "x": 3.6,
+    "z": -3.4
+   },
+   {
+    "el": "thing",
+    "kind": "board",
+    "x": -3.6,
+    "z": -2.6,
+    "label": "TOKEN 23"
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": -2.9,
+    "z": -0.4,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 2.9,
+    "z": -0.4,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 0,
+    "z": -3.95,
+    "y": 2.4,
+    "label": "MARCH",
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": -1.6,
+    "z": -1.6,
+    "y": 3.2
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 1.6,
+    "z": -1.6,
+    "y": 3.2
+   }
+  ]
+ },
+ "sweet_shop": {
+  "world": "hi",
+  "p": [
+   2700,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "halwai sweet shop: glass counter of colourful mithai, glowing kadhai frying jalebi, namkeen shelf, pink walls, ceiling fan",
+  "ground": [
+   "tiles",
+   "#e0c8b0"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.4,
+    "wall": "#f0a8b8",
+    "z": -3.5,
+    "window": true,
+    "paper": "wallpaper"
+   },
+   {
+    "el": "thing",
+    "kind": "sweets_counter",
+    "x": -0.8,
+    "z": -2.2,
+    "label": "MISHRA SWEETS"
+   },
+   {
+    "el": "thing",
+    "kind": "shelf",
+    "x": -0.8,
+    "z": -3.2,
+    "color": "gold",
+    "label": "NAMKEEN"
+   },
+   {
+    "el": "thing",
+    "kind": "kadhai",
+    "x": 1.6,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "calendar",
+    "x": 1.6,
+    "z": -3.45,
+    "y": 2.2,
+    "label": "HOLI",
+    "color": "pink"
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 2.8,
+    "z": -0.6,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "ceiling_fan",
+    "x": 0,
+    "z": -1.0,
+    "y": 3.0
+   }
+  ]
+ },
+ "railway_platform": {
+  "world": "hi",
+  "p": [
+   2800,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": false,
+  "what": "Indian railway platform: blue sleeper coach at the edge, yellow safety line, benches, chai-samosa stall, PLATFORM 2 sign, sacks",
+  "ground": [
+   "none",
+   "#b8b0a0"
+  ],
+  "els": [
+   {
+    "el": "platform",
+    "z": -3.4
+   },
+   {
+    "el": "thing",
+    "kind": "train_coach",
+    "x": 0,
+    "z": -5.6,
+    "y": -0.9,
+    "color": "blue",
+    "label": "SLEEPER S4"
+   },
+   {
+    "el": "thing",
+    "kind": "platform_bench",
+    "x": -3.8,
+    "z": -2.2
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": 4.6,
+    "z": -2.2,
+    "label": "CHAI SAMOSA",
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "sign",
+    "x": -6.2,
+    "z": -2.4,
+    "label": "PLATFORM 2",
+    "color": "yellow"
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 6.8,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "sacks",
+    "x": -6.0,
+    "z": -0.6,
+    "color": "white"
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   }
+  ]
+ },
+ "chai_tapri": {
+  "world": "hi",
+  "p": [
+   2900,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": false,
+  "what": "street-corner chai tapri: tea stall with kettle, plastic chairs, charpai, parked auto rickshaw, small shops, bunting",
+  "ground": [
+   "paved",
+   "#b0a490"
+  ],
+  "els": [
+   {
+    "el": "shoprow",
+    "z": -5.2,
+    "x0": -12,
+    "x1": 12,
+    "seed": 5,
+    "signs": [
+     "CHAI",
+     "PAAN",
+     "MOBILE",
+     "XEROX",
+     "PHOTO STUDIO",
+     "MEDICAL"
+    ]
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": -2.9,
+    "z": -2.7,
+    "label": "CHAI 10 RS",
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -4.4,
+    "z": -2.2,
+    "s": 0.6
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 2.2,
+    "z": -2.3,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 3.1,
+    "z": -2.1,
+    "color": "blue"
+   },
+   {
+    "el": "thing",
+    "kind": "charpai",
+    "x": 4.4,
+    "z": -1.3
+   },
+   {
+    "el": "thing",
+    "kind": "auto_rickshaw",
+    "x": 6.6,
+    "z": -3.4,
+    "ry": 0.35
+   },
+   {
+    "el": "thing",
+    "kind": "cycle",
+    "x": -5.6,
+    "z": -2.4,
+    "ry": 0.3
+   },
+   {
+    "el": "bunting",
+    "z": -2.0,
+    "y": 3.4,
+    "x0": -8,
+    "x1": 8
+   },
+   {
+    "el": "poles",
+    "xs": [
+     -7,
+     7
+    ],
+    "z": -3.6
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "populate",
+    "theme": "chai",
+    "n": 10,
+    "crowd": 6,
+    "world": "hi",
+    "seed": 21
+   }
+  ]
+ },
+ "city_road": {
+  "world": "hi",
+  "p": [
+   3000,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "indoor": false,
+  "what": "busy Indian city road: auto rickshaws and a tempo on the road, shop boards, electric poles with tangled wires, bunting, crowd",
+  "ground": [
+   "paved",
+   "#a8a090"
+  ],
+  "els": [
+   {
+    "el": "shoprow",
+    "z": -7.6,
+    "x0": -14,
+    "x1": 14,
+    "seed": 8,
+    "signs": [
+     "SHARMA TRADERS",
+     "SWEETS",
+     "MOBILE",
+     "BANK ATM",
+     "HOTEL",
+     "CLOTH HOUSE"
+    ]
+   },
+   {
+    "el": "road",
+    "z": -4.0
+   },
+   {
+    "el": "thing",
+    "kind": "auto_rickshaw",
+    "x": -3.4,
+    "z": -4.2
+   },
+   {
+    "el": "thing",
+    "kind": "auto_rickshaw",
+    "x": 7.5,
+    "z": -3.6,
+    "ry": 3.14,
+    "color": "green"
+   },
+   {
+    "el": "thing",
+    "kind": "tempo",
+    "x": 2.6,
+    "z": -4.6
+   },
+   {
+    "el": "poles",
+    "xs": [
+     -9,
+     0,
+     9
+    ],
+    "z": -6.6
+   },
+   {
+    "el": "bunting",
+    "z": -6.4,
+    "y": 4.2,
+    "x0": -10,
+    "x1": 10
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   },
+   {
+    "el": "populate",
+    "theme": "road",
+    "n": 8,
+    "crowd": 10,
+    "world": "hi",
+    "seed": 17,
+    "z": [
+     -1.6,
+     -0.8
+    ]
+   }
+  ]
+ },
+ "ghat": {
+  "world": "hi",
+  "p": [
+   3100,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "indoor": false,
+  "what": "river ghat: wide stone steps down to the river, boats on the water, marigold baskets, temple bell, lamp posts",
+  "ground": [
+   "none",
+   "#d4c4a4"
+  ],
+  "els": [
+   {
+    "el": "steps",
+    "z": -1.8,
+    "n": 8,
+    "water": "#4a8aa8"
+   },
+   {
+    "el": "houses",
+    "z": -33.5,
+    "x0": -40,
+    "x1": 40,
+    "seed": 11,
+    "floors": 3,
+    "y": -1.6
+   },
+   {
+    "el": "thing",
+    "kind": "boat",
+    "x": -2.6,
+    "z": -7.0,
+    "y": -1.85
+   },
+   {
+    "el": "thing",
+    "kind": "boat",
+    "x": 3.8,
+    "z": -11.0,
+    "y": -1.85,
+    "ry": 0.4
+   },
+   {
+    "el": "thing",
+    "kind": "basket",
+    "x": -2.6,
+    "z": 0.6,
+    "color": "marigold"
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": -3.2,
+    "z": 1.2,
+    "s": 0.7
+   },
+   {
+    "el": "thing",
+    "kind": "bell",
+    "x": 2.6,
+    "z": 0.4
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 3.4,
+    "z": -1.0
+   },
+   {
+    "el": "thing",
+    "kind": "stall",
+    "x": -3.6,
+    "z": -0.6,
+    "label": "PHOOL MALA",
+    "color": "orange"
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   }
+  ]
+ },
+ "rooftop": {
+  "world": "both",
+  "p": [
+   3200,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": false,
+  "what": "Indian rooftop (chhat): black water tank, clothes drying on a line, potted plants, parapet wall, the city's roofs beyond",
+  "ground": [
+   "paved",
+   "#b4a69a"
+  ],
+  "els": [
+   {
+    "el": "wall",
+    "z": -3.6,
+    "x0": -8,
+    "x1": 8,
+    "h": 1.0,
+    "kind": "brick"
+   },
+   {
+    "el": "thing",
+    "kind": "water_tank",
+    "x": -3.4,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "clothesline",
+    "x": 2.2,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "pots",
+    "x": 4.8,
+    "z": -2.3,
+    "s": 0.8
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": -4.8,
+    "z": -0.8,
+    "color": "red"
+   },
+   {
+    "el": "houses",
+    "z": -14,
+    "x0": -30,
+    "x1": 30,
+    "seed": 9,
+    "floors": 3
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   }
+  ]
+ },
+ "living_room": {
+  "world": "en",
+  "p": [
+   3500,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "family living room: sofa, old TV, bookshelf, floor lamp, wall clock, wallpaper",
+  "ground": [
+   "floor_wood",
+   "#9a6a44"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.2,
+    "wall": "#e4c49a",
+    "z": -3.5,
+    "window": true,
+    "paper": "wallpaper"
+   },
+   {
+    "el": "thing",
+    "kind": "sofa",
+    "x": -1.9,
+    "z": -2.7,
+    "color": "teal",
+    "label": "cream"
+   },
+   {
+    "el": "thing",
+    "kind": "tv",
+    "x": 0.8,
+    "z": -3.0
+   },
+   {
+    "el": "thing",
+    "kind": "bookshelf",
+    "x": 2.4,
+    "z": -3.2
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": -2.9,
+    "z": -0.8
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": -1.9,
+    "z": -3.45,
+    "y": 2.2
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 2.8,
+    "z": -0.5,
+    "color": "red"
+   }
+  ]
+ },
+ "kitchen": {
+  "world": "en",
+  "p": [
+   3600,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "home kitchen: counter with sink and tiled backsplash, refrigerator, pots, window",
+  "ground": [
+   "tiles",
+   "#d8d0c0"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 7,
+    "d": 6,
+    "h": 3.0,
+    "wall": "#f2eedd",
+    "z": -3.0,
+    "window": true,
+    "paper": "tile"
+   },
+   {
+    "el": "thing",
+    "kind": "kitchen_counter",
+    "x": -0.8,
+    "z": -2.65
+   },
+   {
+    "el": "thing",
+    "kind": "fridge",
+    "x": 1.4,
+    "z": -2.65
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": 1.4,
+    "z": -2.95,
+    "y": 2.3
+   },
+   {
+    "el": "thing",
+    "kind": "table",
+    "x": 2.4,
+    "z": -0.8,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "bucket",
+    "x": -2.4,
+    "z": -0.6,
+    "color": "grey"
+   }
+  ]
+ },
+ "diner_inside": {
+  "world": "en",
+  "p": [
+   3700,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": true,
+  "what": "inside a diner: counter with red stools and a pie dome, red booths, menu board, checker floor",
+  "ground": [
+   "tiles",
+   "#e8e0d0"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 10,
+    "d": 8,
+    "h": 3.6,
+    "wall": "#f2e4c0",
+    "z": -4.0,
+    "window": true,
+    "paper": "tile"
+   },
+   {
+    "el": "thing",
+    "kind": "bar_counter",
+    "x": -0.6,
+    "z": -3.0,
+    "color": "red"
+   },
+   {
+    "el": "thing",
+    "kind": "board",
+    "x": 2.0,
+    "z": -3.6,
+    "label": "TODAY PIE 5c"
+   },
+   {
+    "el": "thing",
+    "kind": "diner_booth",
+    "x": 3.0,
+    "z": -1.0
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": -0.6,
+    "z": -3.95,
+    "y": 2.6
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": -3.2,
+    "z": -1.0
+   }
+  ]
+ },
+ "hospital_room": {
+  "world": "en",
+  "p": [
+   3800,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "FS",
+  "indoor": true,
+  "what": "hospital room: bed with drip stand, white cabinet, window, wall clock",
+  "ground": [
+   "tiles",
+   "#e4ece8"
+  ],
+  "els": [
+   {
+    "el": "room",
+    "w": 8,
+    "d": 7,
+    "h": 3.2,
+    "wall": "#d6eae6",
+    "z": -3.5,
+    "window": true,
+    "paper": "tile"
+   },
+   {
+    "el": "thing",
+    "kind": "hospital_bed",
+    "x": -1.6,
+    "z": -2.5
+   },
+   {
+    "el": "thing",
+    "kind": "desk",
+    "x": 1.5,
+    "z": -2.8
+   },
+   {
+    "el": "thing",
+    "kind": "almirah",
+    "x": 2.8,
+    "z": -3.1,
+    "color": "white"
+   },
+   {
+    "el": "thing",
+    "kind": "clock",
+    "x": 0,
+    "z": -3.45,
+    "y": 2.3
+   },
+   {
+    "el": "thing",
+    "kind": "plastic_chair",
+    "x": 1.5,
+    "z": -1.9,
+    "color": "white"
+   }
+  ]
+ },
+ "train_station": {
+  "world": "en",
+  "p": [
+   3900,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "WS",
+  "indoor": false,
+  "what": "old train station platform: green passenger coach at the edge, benches, PLATFORM 3 sign, lamp post, luggage crates",
+  "ground": [
+   "none",
+   "#b8b0a0"
+  ],
+  "els": [
+   {
+    "el": "platform",
+    "z": -3.4
+   },
+   {
+    "el": "thing",
+    "kind": "train_coach",
+    "x": 0,
+    "z": -5.6,
+    "y": -0.9,
+    "color": "darkgreen",
+    "label": "PULLMAN"
+   },
+   {
+    "el": "thing",
+    "kind": "platform_bench",
+    "x": -3.8,
+    "z": -2.2
+   },
+   {
+    "el": "thing",
+    "kind": "sign",
+    "x": -6.2,
+    "z": -2.4,
+    "label": "PLATFORM 3",
+    "color": "cream"
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 6.8,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "crates",
+    "x": -6.0,
+    "z": -0.6,
+    "color": "brown"
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   }
+  ]
+ },
+ "park": {
+  "world": "both",
+  "p": [
+   4000,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "indoor": false,
+  "what": "town park: grass, trees, benches, lamp posts, a fence and the town beyond",
+  "ground": [
+   "grass",
+   "#6a9a4a"
+  ],
+  "els": [
+   {
+    "el": "trees",
+    "pts": [
+     [
+      -6,
+      -6,
+      1.4
+     ],
+     [
+      5,
+      -7,
+      1.6
+     ],
+     [
+      -10,
+      -10,
+      1.2
+     ],
+     [
+      11,
+      -9,
+      1.3
+     ]
+    ]
+   },
+   {
+    "el": "thing",
+    "kind": "platform_bench",
+    "x": -3.2,
+    "z": -2.4,
+    "color": "brown"
+   },
+   {
+    "el": "thing",
+    "kind": "platform_bench",
+    "x": 3.4,
+    "z": -2.6
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": 5.6,
+    "z": -1.6
+   },
+   {
+    "el": "thing",
+    "kind": "lamp",
+    "x": -5.8,
+    "z": -1.8
+   },
+   {
+    "el": "fence",
+    "z": -12,
+    "x0": -16,
+    "x1": 16
+   },
+   {
+    "el": "sky_far",
+    "kind": "city"
+   }
+  ]
  }
 }

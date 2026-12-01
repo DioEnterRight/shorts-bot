@@ -175,11 +175,20 @@ def test_slots_turn_with_the_spot():
 
 
 def test_director_brief_quotes_the_skill():
-    b = studio.director_brief()
-    for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", "goldman", "bank:", "dungeon/chest_gold",
-                   "eureka", "shock"):
-        assert needle in b, needle
-    assert len(b) < 40000   # fits any free model's context with room for the script
+    for lang, own, foreign in (("en", "- bank:", "- railway_platform:"), ("hi", "- railway_platform:", "- diner:")):
+        b = studio.director_brief(lang)
+        for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", "goldman", own, "dungeon/chest_gold",
+                       "eureka", "shock"):
+            assert needle in b, (lang, needle)
+        assert foreign not in b, (lang, foreign)   # each language sees only its own world
+        assert len(b) < 40000, (lang, len(b))      # fits any free model's context with room for the script
+
+
+def test_world_spots_cover_where_words():
+    """every spot where.json can send a line to is in that language's brief"""
+    for lang in ("en", "hi"):
+        ws = set(studio.world_spots(lang))
+        assert {s for e in planc.WHERE["places"] for s in e[lang]} <= ws, lang
 
 
 def test_gate_report_becomes_failures(tmp_path, monkeypatch):

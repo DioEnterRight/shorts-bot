@@ -398,5 +398,264 @@
   "what": "old car",
   "label": false,
   "big": true
+ },
+ "auto_rickshaw": {
+  "size": [
+   2.6,
+   1.8,
+   1.4
+  ],
+  "what": "Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back)",
+  "label": true,
+  "big": true
+ },
+ "train_coach": {
+  "size": [
+   12,
+   3.7,
+   3.0
+  ],
+  "what": "railway coach side with barred windows and doors (colour blue/red/green, label = coach name)",
+  "label": true,
+  "big": true
+ },
+ "platform_bench": {
+  "size": [
+   2.0,
+   0.95,
+   0.6
+  ],
+  "what": "metal station bench",
+  "label": false
+ },
+ "plastic_chair": {
+  "size": [
+   0.55,
+   0.9,
+   0.55
+  ],
+  "what": "plastic chair (red / blue / white)",
+  "label": false
+ },
+ "water_tank": {
+  "size": [
+   1.5,
+   1.8,
+   1.5
+  ],
+  "what": "black rooftop water tank on a stand",
+  "label": false,
+  "big": true
+ },
+ "clothesline": {
+  "size": [
+   4.0,
+   1.85,
+   0.1
+  ],
+  "what": "clothesline with colourful clothes drying",
+  "label": false,
+  "big": true
+ },
+ "rangoli": {
+  "size": [
+   1.4,
+   0.02,
+   1.4
+  ],
+  "what": "rangoli pattern on the floor (festive)",
+  "label": false
+ },
+ "sofa": {
+  "size": [
+   2.0,
+   1.0,
+   0.9
+  ],
+  "what": "sofa with cushions (colour = upholstery)",
+  "label": false
+ },
+ "tv": {
+  "size": [
+   1.0,
+   1.45,
+   0.6
+  ],
+  "what": "old TV on a wooden stand",
+  "label": false
+ },
+ "ceiling_fan": {
+  "size": [
+   1.4,
+   0.4,
+   1.4
+  ],
+  "what": "ceiling fan (hangs from the ceiling: place with y = room height)",
+  "label": false,
+  "hang": true
+ },
+ "calendar": {
+  "size": [
+   0.46,
+   0.66,
+   0.05
+  ],
+  "what": "wall calendar with a bright picture (label = month; place with y about 1.6 against a wall)",
+  "label": true,
+  "hang": true
+ },
+ "pooja_shelf": {
+  "size": [
+   0.8,
+   1.0,
+   0.35
+  ],
+  "what": "small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2)",
+  "label": false,
+  "hang": true
+ },
+ "almirah": {
+  "size": [
+   1.0,
+   1.9,
+   0.6
+  ],
+  "what": "steel cupboard (almirah)",
+  "label": false,
+  "big": true
+ },
+ "gas_stove": {
+  "size": [
+   1.15,
+   1.35,
+   0.65
+  ],
+  "what": "kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder",
+  "label": false
+ },
+ "steel_rack": {
+  "size": [
+   1.2,
+   1.8,
+   0.4
+  ],
+  "what": "wall rack of shining steel utensils",
+  "label": false,
+  "big": true
+ },
+ "matka": {
+  "size": [
+   0.5,
+   1.05,
+   0.5
+  ],
+  "what": "clay water pot (matka) on an iron stand",
+  "label": false
+ },
+ "sweets_counter": {
+  "size": [
+   2.25,
+   1.15,
+   0.85
+  ],
+  "what": "halwai glass counter with trays of colourful mithai (label = shop name)",
+  "label": true,
+  "big": true
+ },
+ "kadhai": {
+  "size": [
+   0.9,
+   1.0,
+   0.9
+  ],
+  "what": "big iron kadhai on a burner, glowing (jalebi / samosa frying)",
+  "label": false
+ },
+ "file_stack": {
+  "size": [
+   0.6,
+   0.9,
+   0.4
+  ],
+  "what": "stacks of government files tied with red tape",
+  "label": false
+ },
+ "blackboard": {
+  "size": [
+   2.7,
+   1.45,
+   0.1
+  ],
+  "what": "classroom blackboard with chalk writing (label = what is written; place with y about 1.5)",
+  "label": true,
+  "hang": true
+ },
+ "school_bench": {
+  "size": [
+   1.4,
+   0.8,
+   0.8
+  ],
+  "what": "school desk-bench with a book and pencil box",
+  "label": false
+ },
+ "hospital_bed": {
+  "size": [
+   1.0,
+   1.8,
+   2.0
+  ],
+  "what": "hospital bed with rails, pillow, blanket and drip stand",
+  "label": false,
+  "big": true
+ },
+ "fridge": {
+  "size": [
+   0.8,
+   1.8,
+   0.7
+  ],
+  "what": "refrigerator with a note on the door",
+  "label": false
+ },
+ "kitchen_counter": {
+  "size": [
+   2.45,
+   2.2,
+   0.7
+  ],
+  "what": "kitchen counter with sink, cabinets and tiled backsplash",
+  "label": false,
+  "big": true
+ },
+ "bookshelf": {
+  "size": [
+   1.4,
+   2.0,
+   0.4
+  ],
+  "what": "bookshelf full of books",
+  "label": false,
+  "big": true
+ },
+ "bar_counter": {
+  "size": [
+   3.6,
+   1.1,
+   1.4
+  ],
+  "what": "diner counter with stools, pie dome and bottles",
+  "label": false,
+  "big": true
+ },
+ "diner_booth": {
+  "size": [
+   1.6,
+   1.2,
+   1.7
+  ],
+  "what": "diner booth: two red benches and a table",
+  "label": false,
+  "big": true
  }
 }

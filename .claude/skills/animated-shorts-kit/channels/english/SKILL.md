@@ -54,7 +54,8 @@ python3 <kit>/code/src/engine/tools/skill_render.py out/timeline.json script.jso
 ```
 `<kit>` = `.claude/skills/animated-shorts-kit`.
 Kit places (downtown block, grocery, pier with roller coasters, ship deck, sea, galley, graveyard, neon street, prize hall,
-alley, courtroom, factory, porch, office, bedroom), Western period cast, light per shot (day/golden/sunset/night/storm/
+alley, courtroom, factory, porch, office, bedroom, living room, kitchen, diner inside, hospital room, classroom, train
+station, park, rooftop; the named place is the place we see, indoors = the INSIDE room), Western period cast, light per shot (day/golden/sunset/night/storm/
 neon/candle/interior), dissolves / whips / travelling camera from the timeline; gates + solver fix framing.
 
 ## Install

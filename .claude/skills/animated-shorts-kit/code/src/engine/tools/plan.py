@@ -588,6 +588,11 @@ def place_named(line):
     return {**WHERE['places'][best[1]], 'said': best[2]} if best else None
 
 
+def _world_of(spot):
+    """'en' for town spots, else the place's world ('hi' / 'en' / 'both')"""
+    return 'en' if spot in TOWN_SPOTS else PLACES[spot].get('world', 'en')
+
+
 def place_spots(line, spots_used):
     """-> (named entry or None, the spots that may show this line). A line that names a place may only be shown there;
     the world (English town or Hindi sets) is the one the plan already uses."""
@@ -595,9 +600,10 @@ def place_spots(line, spots_used):
     e = place_named(line)
     if not e:
         return None, None
-    allowed = list(e[world]) + ([e['out']] if e.get('out') else [])
-    if e.get('out') and _OUT_RE.search(line.lower()):
-        allowed = [e['out']] + [s for s in allowed if s != e['out']]
+    out = e.get('out') if e.get('out') and _world_of(e['out']) in (world, 'both') else None   # the outside view of this world only
+    allowed = list(e[world]) + ([out] if out else [])
+    if out and _OUT_RE.search(line.lower()):
+        allowed = [out] + [s for s in allowed if s != out]
     return e, allowed
 
 

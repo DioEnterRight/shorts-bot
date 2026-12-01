@@ -77,6 +77,9 @@ const THEMES: Record<string, [string, string?][]> = {
   ship: [['drum', 'brown'], ['rope'], ['crates', 'brown'], ['sacks']],
   neon: [['crates', 'pink'], ['drum', 'grey'], ['lamp'], ['cycle']],
   bank: [['table', 'white'], ['lamp']],
+  chai: [['plastic_chair', 'red'], ['plastic_chair', 'blue'], ['bucket'], ['cycle'], ['crates', 'brown'], ['matka']],
+  road: [['cycle'], ['plastic_chair', 'red'], ['crates', 'orange'], ['sacks'], ['bucket', 'blue']],
+  station: [['sacks', 'white'], ['crates', 'brown'], ['platform_bench'], ['plastic_chair', 'blue']],
 };
 const CROWD: Record<string, string[]> = {
   hi: ['uncle_shirt', 'thelewala', 'chaiwala', 'contractor', 'village_women', 'aunty', 'elder_farmer', 'nursery_owner', 'dhaba_owner', 'aadhati'],
@@ -149,7 +152,7 @@ const BUILD: Record<string, B> = {
         <Box p={[0, 3.0, 0.2]} s={[w * 0.7, 0.12, 0.6]} c="#f4f1ea" /><Box p={[0, 3.1, 0.48]} s={[w * 0.7, 0.5, 0.04]} c="#3a3a44" ink={false} />
         {[0.9, 3.9].map((y) => <Card key={y} p={[-w * 0.2, y + 0.4, 0.01]} w={0.8} h={1.0} tex={shutterTex()} />)}<Card p={[w * 0.2, 1.0, 0.01]} w={1.0} h={2.0} tex={canvasTex('door', 64, 128, (g) => { g.fillStyle = '#7a4a2a'; g.fillRect(0, 0, 64, 128); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(6, 6, 52, 116); })} />
         <Cyl p={[w * 0.3, h + 0.2, -1.6]} s={[0.8, 0.8, 0.8]} c="#2a2a34" /></group>); x += w; i++; }
-    return <group position={[0, 0, e.z]} rotation={[0, e.face === -1 ? Math.PI : 0, 0]}>{out}</group>; },
+    return <group position={[0, e.y ?? 0, e.z]} rotation={[0, e.face === -1 ? Math.PI : 0, 0]}>{out}</group>; },
   wall: (e) => <Box p={[(e.x0 + e.x1) / 2, 0, e.z]} s={[e.x1 - e.x0, e.h ?? 2.2, 0.3]} c={e.kind === 'brick' ? '#ffffff' : '#e8d8b0'} tex={e.kind === 'brick' ? brickTex() : undefined} />,
   shed: (e) => <group position={[e.x, 0, e.z]}>
     {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => <Cyl key={sx + ',' + sz} p={[sx * e.w / 2, 0, sz * e.d / 2]} s={[0.14, e.h, 0.14]} c="#5a5660" ink={false} />)}
@@ -179,7 +182,7 @@ const BUILD: Record<string, B> = {
     <Box p={[0, 0.8, -0.4]} s={[3.2, 2.6, 2.6]} c="#f4e8d8" /><mesh position={[0, 4.6, -0.4]} castShadow><coneGeometry args={[1.5, 2.6, 8]} /><meshToonMaterial color="#e89a3a" /></mesh>
     <Cyl p={[0.3, 5.8, -0.4]} s={[0.04, 1.0, 0.04]} c="#5a3a24" ink={false} /><BoxC p={[0.6, 6.6, -0.4]} s={[0.6, 0.35, 0.02]} c="#f29a1a" />
     <Card p={[0, 1.7, 0.92]} w={1.2} h={1.6} tex={canvasTex('tdoor', 64, 96, (g) => { g.fillStyle = '#3a1a10'; g.beginPath(); g.moveTo(0, 96); g.lineTo(0, 30); g.quadraticCurveTo(32, -10, 64, 30); g.lineTo(64, 96); g.fill(); })} transparent /></group>,
-  room: (e, {tod}) => { const w = e.w, d = e.d, h = e.h, zb = -d / 2, front = 8, len = d / 2 + front, zc = zb + len / 2;
+  room: (e, {tod}) => { const w = e.w, d = e.d, h = e.h, zb = -d / 2, front = 14, len = d / 2 + front, zc = zb + len / 2;
     // painted walls (references: every wall has a painted surface: wallpaper, plaster, boards, brick, steel, tile)
     const kind = e.paper ?? 'plaster', backT = PAINT.wall(kind, e.wall, w / 2, h / 2), sideT = PAINT.wall(kind, shade(e.wall, 0.92), len / 2, h / 2);
     const nightL = night(tod), win = e.window || e.porthole, wx = -w * 0.25;
@@ -227,6 +230,16 @@ const BUILD: Record<string, B> = {
   bed: (e) => <group position={[e.x, 0, e.z]}><Box s={[1.4, 0.5, 2.0]} c="#7a4a2a" /><Box p={[0, 0.5, 0]} s={[1.3, 0.2, 1.9]} c="#f4f1ea" /><Box p={[0, 0.7, -0.7]} s={[0.9, 0.15, 0.4]} c="#f6e7b4" /><Box p={[0, 0, -1.0]} s={[1.4, 1.2, 0.1]} c="#7a4a2a" /></group>,
   arcade: (e) => <group position={[0, 0, e.z]}>{Array.from({length: 6}, (_, i) => { const x = e.x0 + i * (e.x1 - e.x0) / 5, c = ['#d0432f', '#3a78c0', '#f2c23a', '#5aa04a', '#e07a9a', '#7a4aa0'][i];
     return <group key={i} position={[x, 0, 0]}><Box s={[1.0, 1.9, 0.8]} c={c} /><Card p={[0, 1.35, 0.41]} w={0.8} h={0.5} basic tex={canvasTex('scr' + i, 64, 40, (g) => { g.fillStyle = '#1a1a2a'; g.fillRect(0, 0, 64, 40); for (let k = 0; k < 6; k++) { g.fillStyle = ['#ff4ad0', '#4ae0ff', '#ffe04a'][k % 3]; g.beginPath(); g.arc(8 + k * 10, 20, 4, 0, 7); g.fill(); } })} /></group>; })}</group>,
+  // (place ground 'none') stone terrace at y 0 in front of z = e.z, then e.n steps of 0.5 m going down to the river
+  steps: (e) => <><Box p={[0, -0.4, e.z + 15]} s={[60, 0.4, 30]} c="#ffffff" tex={PAINT.ground('paved', '#d4c4a4', 20, 10)} />
+    {Array.from({length: e.n}, (_, i) => <Box key={i} p={[0, -(i + 1) * 0.22 - 0.2, e.z - i * 0.5 - 0.25]} s={[60, 0.42, 0.5]} c={i % 2 ? '#c8b89a' : '#d8c8a8'} />)}
+    <Box p={[0, -1.6 - 0.6, e.z - 34]} s={[200, 0.6, 10]} c="#ffffff" tex={PAINT.ground('paved', '#c8b89a', 40, 4)} />
+    <mesh position={[0, -e.n * 0.22 - 0.05, e.z - e.n * 0.5 - 40]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[300, 80]} /><meshToonMaterial color={e.water ?? '#3a7a9a'} /></mesh></>,
+  // (place ground 'none') the platform slab, top at y 0, in front of z = e.z, yellow safety line, track bed 0.9 m below
+  platform: (e) => <><Box p={[0, -0.9, e.z + 15]} s={[80, 0.9, 30]} c="#ffffff" tex={PAINT.tiles('#b8b0a0', 40, 15, '#a8a090')} />
+    <BoxC p={[0, 0.006, e.z + 0.35]} s={[80, 0.01, 0.22]} c="#f2c23a" ink={false} />
+    {[-0.75, 0.75].map((x) => <BoxC key={x} p={[0, -0.84, e.z - 2.0 + x]} s={[80, 0.08, 0.1]} c="#8a8a94" ink={false} />)}
+    <mesh position={[0, -0.9, e.z - 10]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[80, 20]} /><meshToonMaterial color="#5e544a" /></mesh></>,
   bench: (e) => <group position={[e.x, 0, e.z]}><Box s={[4, 1.4, 1.2]} c="#6a4426" /><Box p={[0, 1.4, 0]} s={[4.2, 0.12, 1.4]} c="#7a5432" /><Box p={[0, 0, -1.2]} s={[4.4, 3.2, 0.2]} c="#5a3a20" /></group>,
   porch: (e) => <group position={[e.x, 0, e.z]}><Box s={[8, 0.5, 3]} c="#b8925e" /><Box p={[0, 0, -2.2]} s={[8, 4.5, 1.4]} c="#e8e0c8" /><Box p={[0, 4.5, -0.6]} s={[8.6, 0.2, 4.4]} c="#7a5a4a" />
     {[-3.8, 3.8].map((x) => <Cyl key={x} p={[x, 0.5, 1.3]} s={[0.15, 4.0, 0.15]} c="#f4f1ea" ink={0.006} />)}<Card p={[0, 1.6, -1.49]} w={1.0} h={2.1} tex={canvasTex('pdoor', 64, 128, (g) => { g.fillStyle = '#5a7a9a'; g.fillRect(0, 0, 64, 128); })} /></group>,
@@ -262,7 +275,7 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
 export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3}> = ({names, tod, f, cam}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>
+    {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>}
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
   {cam && names.flatMap((n) => PLACE[n].els.filter((e) => e.el === 'populate').flatMap((e) => populate(n, e).crowd).map((q, i) => {
@@ -289,7 +302,7 @@ export function placeSolids(names: string[], withPop = true): [number, number, n
       if (e.el === 'wall') add(e.x0, e.x1, e.h ?? 2.2, e.z - 0.15, e.z + 0.15, 'wall');
       if (e.el === 'room') { const zb = e.z; add(-e.w / 2 - 5, e.w / 2 + 5, e.h + 2, zb - 2, zb, 'back wall'); add(-e.w / 2 - 3, -e.w / 2, e.h, zb, zb + e.d + 8, 'side wall'); add(e.w / 2, e.w / 2 + 3, e.h, zb, zb + e.d + 8, 'side wall'); }
       if (e.el === 'populate' && withPop) for (const q of populate(n, e).items) { const sz = (THINGS as any)[q.kind]?.size as number[] | undefined; if (sz) { const hw = Math.max(sz[0], sz[2]) * q.s / 2; add(q.x - hw, q.x + hw, sz[1] * q.s, q.z - hw, q.z + hw, `thing ${q.kind}`); } }
-      if (e.el === 'thing') { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }
+      if (e.el === 'thing' && !(THINGS as any)[e.kind]?.hang) { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }   // hanging things (fans, calendars, boards) are not floor solids
       if (e.el === 'columns') for (const x of e.xs as number[]) add(x - 0.4, x + 0.4, 4.8, e.z - 0.4, e.z + 0.4, 'column');
       if (e.el === 'hut' || e.el === 'temple' || e.el === 'church' || e.el === 'porch') add(e.x - 3, e.x + 3, 4, e.z - 2.5, e.z + 1.6, e.el);
     }

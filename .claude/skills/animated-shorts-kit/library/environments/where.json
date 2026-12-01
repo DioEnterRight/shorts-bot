@@ -1,5 +1,5 @@
 {
- "_about": "Place NOUNS only (where a person can stand), never objects or people: 'flowers', 'cashier', 'home' moved good shots to wrong sets. plan.py normalize(): a line that names a place is shown AT that place (first spot of the plan's world = default; 'out' = outside view when the line says outside / in front / bahar). A line naming no place stays where the story is; the open street needs a street word. Earliest word in the line wins; ties -> the entry listed first.",
+ "_about": "Place NOUNS only (where a person can stand), never objects or people: 'flowers', 'cashier', 'home' moved good shots to wrong sets. plan.py normalize(): a line that names a place is shown AT that place (first spot of the plan's world = default; 'out' = outside view when the line says outside / in front / bahar). A line naming no place stays where the story is; the open street needs a street word. Earliest word in the line wins; ties -> the entry listed first. Never words with a money/tech meaning ('platform', 'through the roof', 'train staff') or a verb sense that is common.",
  "outside_words": [
   "outside",
   "in front",
@@ -36,6 +36,111 @@
  "places": [
   {
    "words": [
+    "police station",
+    "thana",
+    "gas station",
+    "petrol pump",
+    "bus stop",
+    "bus stand"
+   ],
+   "en": [
+    "street"
+   ],
+   "hi": [
+    "city_road"
+   ]
+  },
+  {
+   "words": [
+    "railway station",
+    "train station",
+    "railway",
+    "station",
+    "stations",
+    "steshan",
+    "rail gaadi"
+   ],
+   "en": [
+    "train_station"
+   ],
+   "hi": [
+    "railway_platform"
+   ]
+  },
+  {
+   "words": [
+    "sweet shop",
+    "sweets shop",
+    "mithai",
+    "mithai shop",
+    "halwai",
+    "halwaai",
+    "jalebi"
+   ],
+   "en": [
+    "bakery"
+   ],
+   "hi": [
+    "sweet_shop"
+   ]
+  },
+  {
+   "words": [
+    "kirana",
+    "kirane",
+    "kirana store",
+    "general store",
+    "ration shop",
+    "ration ki dukaan"
+   ],
+   "en": [
+    "grocery_inside",
+    "grocery_front"
+   ],
+   "hi": [
+    "kirana_inside",
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "sarkari office",
+    "sarkari daftar",
+    "government office",
+    "govt office",
+    "municipal office",
+    "tehsil",
+    "kachehri",
+    "collector office",
+    "passport office",
+    "rto"
+   ],
+   "en": [
+    "office"
+   ],
+   "hi": [
+    "sarkari_office"
+   ]
+  },
+  {
+   "words": [
+    "tea stall",
+    "chai stall",
+    "tapri",
+    "chai ki tapri",
+    "chai ki dukaan",
+    "nukkad",
+    "tea shop"
+   ],
+   "en": [
+    "diner_inside"
+   ],
+   "hi": [
+    "chai_tapri"
+   ]
+  },
+  {
+   "words": [
     "bank vault",
     "vault",
     "vaults",
@@ -66,9 +171,9 @@
     "bank_vault"
    ],
    "hi": [
+    "bank_branch",
     "bank_office",
-    "bank_lobby",
-    "bank_vault"
+    "bank_lobby"
    ],
    "out": "bank"
   },
@@ -85,6 +190,7 @@
     "bank_vault"
    ],
    "hi": [
+    "bank_branch",
     "bank_lobby",
     "bank_office",
     "bank_vault"
@@ -120,6 +226,7 @@
     "grocery_front"
    ],
    "hi": [
+    "kirana_inside",
     "bazaar_street"
    ],
    "out": "grocery_front"
@@ -181,6 +288,7 @@
     "bank_office"
    ],
    "hi": [
+    "sarkari_office",
     "office",
     "desk_insert"
    ]
@@ -326,11 +434,13 @@
     "restaurants"
    ],
    "en": [
+    "diner_inside",
     "diner"
    ],
    "hi": [
     "dhaba_row"
-   ]
+   ],
+   "out": "diner"
   },
   {
    "words": [
@@ -428,13 +538,17 @@
   {
    "words": [
     "newsroom",
-    "newspaper office"
+    "newspaper office",
+    "radio station",
+    "tv station",
+    "television station",
+    "news channel"
    ],
    "en": [
     "newspaper"
    ],
    "hi": [
-    "bazaar_street"
+    "sarkari_office"
    ]
   },
   {
@@ -636,7 +750,6 @@
     "dukan",
     "dukaanon",
     "dukaanein",
-    "kirana",
     "shop",
     "shops"
    ],
@@ -645,7 +758,8 @@
     "grocery_front"
    ],
    "hi": [
-    "bazaar_street"
+    "bazaar_street",
+    "kirana_inside"
    ],
    "out": "grocery_front"
   },
@@ -683,6 +797,127 @@
    ],
    "hi": [
     "cold_storage"
+   ]
+  },
+  {
+   "words": [
+    "school",
+    "schools",
+    "classroom",
+    "classrooms",
+    "class room",
+    "vidyalaya",
+    "skool",
+    "exam hall"
+   ],
+   "en": [
+    "classroom"
+   ],
+   "hi": [
+    "classroom"
+   ]
+  },
+  {
+   "words": [
+    "hospital",
+    "hospitals",
+    "clinic",
+    "clinics",
+    "dispensary",
+    "icu",
+    "aspatal",
+    "haspatal",
+    "dawakhana",
+    "doctor's office"
+   ],
+   "en": [
+    "hospital_room"
+   ],
+   "hi": [
+    "clinic"
+   ]
+  },
+  {
+   "words": [
+    "kitchen",
+    "kitchens",
+    "rasoi",
+    "rasoighar",
+    "rasoi ghar"
+   ],
+   "en": [
+    "kitchen"
+   ],
+   "hi": [
+    "home_kitchen"
+   ]
+  },
+  {
+   "words": [
+    "living room",
+    "drawing room",
+    "sitting room",
+    "lounge",
+    "ghar ke andar"
+   ],
+   "en": [
+    "living_room"
+   ],
+   "hi": [
+    "home_hall"
+   ]
+  },
+  {
+   "words": [
+    "ghat",
+    "ghats",
+    "riverbank",
+    "river bank",
+    "river",
+    "nadi",
+    "nadi kinare",
+    "ganga",
+    "yamuna"
+   ],
+   "en": [
+    "pier"
+   ],
+   "hi": [
+    "ghat"
+   ]
+  },
+  {
+   "words": [
+    "rooftop",
+    "rooftops",
+    "terrace",
+    "chhat",
+    "chhath",
+    "chat par",
+    "chhat par"
+   ],
+   "en": [
+    "rooftop"
+   ],
+   "hi": [
+    "rooftop"
+   ]
+  },
+  {
+   "words": [
+    "park",
+    "parks",
+    "garden",
+    "gardens",
+    "bagicha",
+    "bageecha",
+    "udyaan"
+   ],
+   "en": [
+    "park"
+   ],
+   "hi": [
+    "park"
    ]
   }
  ]

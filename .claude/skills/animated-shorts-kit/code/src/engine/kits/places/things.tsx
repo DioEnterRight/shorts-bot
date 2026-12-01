@@ -3,6 +3,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Torus, Card, signTex, canvasTex, R, shade, INK, type V3} from './prims';
+import {MORE} from './things_more';
 
 export const COLORS: Record<string, string> = {
   red: '#d0432f', orange: '#ef8a2a', yellow: '#f2c23a', green: '#5aa04a', darkgreen: '#2f6a3a', blue: '#3a78c0', brown: '#7a4a2a',
@@ -187,7 +188,7 @@ const BUILD: Record<string, (t: ThingP) => React.ReactNode> = {
 export const THING_KINDS = Object.keys(BUILD);
 
 export const Thing: React.FC<{t: ThingP}> = ({t}) => {
-  const b = BUILD[t.kind]; if (!b) throw new Error(`unknown thing ${t.kind} (library/environments/things.json)`);
+  const b = BUILD[t.kind] ?? MORE[t.kind]; if (!b) throw new Error(`unknown thing ${t.kind} (library/environments/things.json)`);
   const s = t.s ?? 1;
   return <group position={t.p} rotation={[0, t.ry ?? 0, 0]} scale={[s, s, s]}>{b(t)}</group>;
 };

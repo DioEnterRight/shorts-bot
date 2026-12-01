@@ -102,12 +102,27 @@ def _section(path, heading):
     return m.group(1).strip() if m else ""
 
 
-def director_brief():
+def _short(what, n=90):
+    """a spot's description cut at a comma so the brief stays small (the full text is in places.json / spots.json)"""
+    return what if len(what) <= n else what[:what.rfind(",", 0, n)] if "," in what[:n] else what[:n]
+
+
+def world_spots(lang):
+    """the spots a video in this language may use: its own world's places + every spot where.json sends its words to.
+    Hindi = the Indian sets; any other language = the English town + English places."""
+    w = "hi" if lang == "hi" else "en"
+    named = {s for e in planc.WHERE["places"] for s in e[w]}
+    return [k for k in planc.SPOTS if k in named or (planc._world_of(k) in (w, "both"))]
+
+
+def director_brief(lang="en"):
     chars = "\n".join(l for l in (KIT / "library/characters/CHARACTERS.md").read_text().splitlines() if l.startswith("| ") and "`" in l)
     inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
-    spots = ("The place the narrator NAMES is the place we see: \"in a bank\" = bank_lobby / bank_office / bank_vault, never the "
-             "town sidewalk or the street. Town shop spots are the OUTSIDE of that shop. A line naming no place stays where the story is.\n"
-             + "\n".join(f"- {k}: {'INSIDE ' if k in inside else ''}{v['what']} [{v['max']}]" for k, v in planc.SPOTS.items()))
+    bank = "bank_branch" if lang == "hi" else "bank_lobby / bank_office / bank_vault"
+    spots = (f"The place the narrator NAMES is the place we see: \"in a bank\" = {bank}, never the town sidewalk or the street. "
+             "INSIDE spots are closed rooms: a story that happens indoors uses them. Town shop spots are the OUTSIDE of that shop. "
+             "A line naming no place stays where the story is. Use ONLY these spots:\n"
+             + "\n".join(f"- {k}: {'INSIDE ' if k in inside else ''}{_short(planc.SPOTS[k]['what'])} [{planc.SPOTS[k]['max']}]" for k in world_spots(lang)))
     models, pack = [], None   # MODELS.md minus building parts (they are not props)
     for line in (KIT / "library/environments/MODELS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"## (\w+) \(", line)
@@ -150,7 +165,7 @@ def direct(cfg, script, beats, director, budget, call_claude, work, plan=None, n
         ask += ("Your plan (small mistakes were already repaired by the compiler):\n" + json.dumps(plan, ensure_ascii=False)
                 + "\n\nFix these points and keep everything else:\n" + "\n".join("- " + n for n in notes)
                 + "\n\nReply with ONLY the full corrected plan JSON.")
-    return _ask(cfg, [{"role": "system", "content": director_brief()}, {"role": "user", "content": ask}], director, budget,
+    return _ask(cfg, [{"role": "system", "content": director_brief(script["language"])}, {"role": "user", "content": ask}], director, budget,
                 call_claude, work)
 
 
