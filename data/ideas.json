@@ -1375,6 +1375,17 @@
       "video_id": "20261201-115502-en-sears-mail-order-houses",
       "status": "produced",
       "created": "2026-12-01T12:04+05:30"
+    },
+    {
+      "canonical_en": "Why did the US dollar coin flop (Susan B. Anthony 1979), and why do people still avoid it?",
+      "question": "Why did the US dollar coin fail so badly?",
+      "hook": "A dollar coin lost to a paper bill.",
+      "angle": "A cashier's-eye view of the 1979 coin, confusingly close to the quarter, plus the vending machine problem.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
+      "status": "produced",
+      "created": "2026-12-01T15:31+05:30"
     }
   ],
   "backlog": [
@@ -1587,36 +1598,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why did the US dollar coin flop (Susan B. Anthony 1979), and why do people still avoid it?",
-      "title": "The Coin Everyone Mistook for a Quarter",
-      "question": "Why did the US dollar coin fail so badly?",
-      "hook": "A dollar coin lost to a paper bill.",
-      "angle": "A cashier's-eye view of the 1979 coin, confusingly close to the quarter, plus the vending machine problem.",
-      "why_care": "It shows how a better product can lose to habit.",
-      "payoff": "The coin worked fine. The paper bill just never had to try.",
-      "visual_moments": [
-        "A cashier fumbles a pile of near-identical coins",
-        "A vending machine spits out a coin as a crowd groans",
-        "Millions of coins pile up in storage vaults"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Why Good Ideas Flopped",
-      "hook_type": "paradox",
-      "research_basis": "evergreen; US Mint and Treasury history of the 1979 Anthony dollar, to be re-verified",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:19+05:30"
     },
     {
       "canonical_en": "Why do restaurants print menus with an expensive dish at the top (price anchoring)?",

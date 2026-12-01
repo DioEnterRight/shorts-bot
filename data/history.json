@@ -2858,6 +2858,22 @@
       "tag": "vid-20261201-115502-en-sears-mail-order-houses",
       "status": "queued",
       "created": "2026-12-01T12:04+05:30"
+    },
+    {
+      "id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
+      "title": "The Coin Everyone Mistook for a Quarter",
+      "topic": "The Susan B. Anthony dollar coin",
+      "canonical_en": "Why did the US dollar coin flop (Susan B. Anthony 1979), and why do people still avoid it?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A dollar coin once lost a fight to a paper bill.",
+      "duration": 52.5,
+      "storyboard": "claude",
+      "tag": "vid-20261201-151853-en-the-susan-b-anthony-dollar-c",
+      "status": "queued",
+      "created": "2026-12-01T15:31+05:30"
     }
   ],
   "version": 2,
