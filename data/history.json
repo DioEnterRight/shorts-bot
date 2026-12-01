@@ -2952,8 +2952,15 @@
       "storyboard": "claude",
       "studio_error": "TimeoutExpired: Command '['npx', 'remotion', 'render', 'src/index.ts', 'Video', '/home/runner/work/shorts-bot/shorts-bot/out/20261201-233313-en-the-red-button-test/picture.mp4', '--codec', 'h264', '--gl=swangle', '--color-space=bt709', '--concurrency=100%', '--timeout=240000', '--log=error']' timed out after 3600 seconds",
       "tag": "vid-20261201-233313-en-the-red-button-test",
-      "status": "queued",
-      "created": "2026-12-02T01:14+05:30"
+      "status": "published",
+      "created": "2026-12-02T01:14+05:30",
+      "slot": "2026-12-02 01:30",
+      "ig_media_id": "18649477480009964",
+      "ig_link": "https://www.instagram.com/reel/Dga3kxTOZM2/",
+      "ig_state": "posted",
+      "yt_video_id": "LKl3s4mZi5Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-02T02:16+05:30"
     }
   ],
   "version": 2,

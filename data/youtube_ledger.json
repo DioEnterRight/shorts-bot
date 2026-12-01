@@ -439,6 +439,12 @@
       "video_id": "2mDrUSnWX-E",
       "local_id": "20261201-205532-en-the-latin-monetary-union",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-01T20:46:13+00:00",
+      "video_id": "LKl3s4mZi5Y",
+      "local_id": "20261201-233313-en-the-red-button-test",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -633,6 +639,10 @@
     {
       "ts": "2026-12-01T18:36:41+00:00",
       "local_id": "20261201-205532-en-the-latin-monetary-union"
+    },
+    {
+      "ts": "2026-12-01T20:46:13+00:00",
+      "local_id": "20261201-233313-en-the-red-button-test"
     }
   ],
   "attempts": [
@@ -874,6 +884,11 @@
     {
       "ts": "2026-12-01T18:36:41+00:00",
       "local_id": "20261201-205532-en-the-latin-monetary-union",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-01T20:46:13+00:00",
+      "local_id": "20261201-233313-en-the-red-button-test",
       "result": "ok"
     }
   ],
@@ -1148,5 +1163,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-01T18:36:41+00:00"
+  "last_reconcile": "2026-12-01T20:46:13+00:00"
 }
