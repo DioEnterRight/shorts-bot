@@ -2810,8 +2810,15 @@
       "duration": 57.07,
       "storyboard": "claude",
       "tag": "vid-20261201-072100-en-gresham-s-law",
-      "status": "queued",
-      "created": "2026-12-01T07:31+05:30"
+      "status": "published",
+      "created": "2026-12-01T07:31+05:30",
+      "slot": "2026-12-01 11:30",
+      "ig_media_id": "18112443167210465",
+      "ig_link": "https://www.instagram.com/reel/DgZUvgxhUgx/",
+      "ig_state": "posted",
+      "yt_video_id": "63qDUYl4TKc",
+      "yt_state": "posted",
+      "published_at": "2026-12-01T11:52+05:30"
     },
     {
       "id": "20261201-093716-en-why-stores-put-the-milk-at-t",
