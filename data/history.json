@@ -2764,8 +2764,15 @@
       "duration": 51.29,
       "storyboard": "kit",
       "tag": "vid-20261201-044359-en-why-shops-stopped-haggling",
-      "status": "queued",
-      "created": "2026-12-01T06:14+05:30"
+      "status": "published",
+      "created": "2026-12-01T06:14+05:30",
+      "slot": "2026-12-01 06:30",
+      "ig_media_id": "18647724208060052",
+      "ig_link": "https://www.instagram.com/reel/DgY1I4xB6v7/",
+      "ig_state": "posted",
+      "yt_video_id": "FUuUedT8K-Q",
+      "yt_state": "posted",
+      "published_at": "2026-12-01T07:16+05:30"
     }
   ],
   "version": 2,
