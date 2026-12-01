@@ -239,7 +239,8 @@
       "ig_state": "posted",
       "yt_video_id": "_8CKE925gvQ",
       "yt_state": "posted",
-      "published_at": "2026-11-17T15:59+05:30"
+      "published_at": "2026-11-17T15:59+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261117-154837-en-the-tulip-mania-myth",
@@ -2856,8 +2857,15 @@
       "duration": 58.87,
       "storyboard": "claude",
       "tag": "vid-20261201-115502-en-sears-mail-order-houses",
-      "status": "queued",
-      "created": "2026-12-01T12:04+05:30"
+      "status": "published",
+      "created": "2026-12-01T12:04+05:30",
+      "slot": "2026-12-01 16:30",
+      "ig_media_id": "18502585297102214",
+      "ig_link": "https://www.instagram.com/reel/DgZ6RdLAXQv/",
+      "ig_state": "posted",
+      "yt_video_id": "PV-Nerv2A0c",
+      "yt_state": "posted",
+      "published_at": "2026-12-01T17:20+05:30"
     },
     {
       "id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
