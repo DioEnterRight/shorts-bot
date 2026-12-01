@@ -168,10 +168,9 @@
    "props": [
     {
      "name": "basket",
-     "model": "restaurant/crate_tomatoes",
+     "model": "thing/basket",
      "at": "front_right",
-     "turn": 15,
-     "scale": 0.6
+     "color": "red"
     }
    ]
   },
@@ -269,7 +268,7 @@
    "props": [
     {
      "name": "cart",
-     "model": "furniture/chair_A_wood",
+     "model": "thing/shopping_cart",
      "at": "right",
      "turn": -20
     }
@@ -674,16 +673,15 @@
    ],
    "props": [
     {
-     "name": "gold",
-     "model": "dungeon/chest_gold",
-     "at": "right",
-     "turn": -25
+     "name": "carts",
+     "model": "thing/shopping_cart",
+     "at": "right"
     },
     {
-     "name": "coins",
-     "model": "dungeon/coin_stack_large",
+     "name": "fortune",
+     "model": "thing/money_bag",
      "at": "left",
-     "turn": 20
+     "label": "$"
     }
    ],
    "why": "payoff",

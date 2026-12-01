@@ -10,7 +10,8 @@ import {WORDS} from '@story/timeline';
 export type Act3 = 'idle' | 'talk' | 'walk' | 'run' | 'point' | 'cross' | 'shrug' | 'cheer' | 'wave' | 'think' | 'present' | 'proud' | 'eureka'
   | 'facepalm' | 'clap' | 'nod' | 'shake' | 'laugh' | 'slump' | 'tired' | 'scared' | 'angry' | 'push' | 'pull' | 'carry' | 'hold_up' | 'write'
   | 'phone' | 'count' | 'pour' | 'wheel' | 'dig' | 'knock' | 'sit' | 'kneel' | 'namaste' | 'salute' | 'thumbs' | 'beckon' | 'headhands'
-  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch';
+  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch'
+  | 'give' | 'take' | 'hold';
 export type P3 = {who: Who | string; p: [number, number, number]; act?: Act3; expr?: Expr3; from?: {act: Act3; expr?: Expr3}; k?: number; lf?: number;
   talk?: boolean; gaze?: [number, number, number] | 'cam'; seed?: number; bg?: boolean; sit?: boolean; inCar?: boolean; [k: string]: any};
 
@@ -68,6 +69,10 @@ const ACTS: Record<Act3, (c: Ctx, p: Pose3) => void> = {
   push: ({T}, p) => { p.aL = A(1.5, 0.15, 0.25, 0.3); p.aR = A(1.5, 0.15, 0.25, 0.3); p.lean = 0.28; p.lL = [-0.35, 0.1]; p.lR = [0.25, 0.25]; p.bob += 0.005 * S(T * 8); },
   pull: ({T}, p) => { p.aL = A(1.4, 0.1, 0.25, 0.4); p.aR = A(1.4, 0.1, 0.25, 0.4); p.lean = -0.25; p.lL = [0.35, 0.2]; p.lR = [-0.2, 0.15]; p.tilt = 0.02 * S(T * 7); },
   carry: (_c, p) => { p.aL = A(0.9, 0.2, 0.45, 1.2); p.aR = A(0.9, 0.2, 0.45, 1.2); p.lean = -0.08; },
+  // hand-over (plan "give"): the arm on the partner's side reaches out at chest height (frame3 mirrors it to that side)
+  give: ({t}, p) => { const k = pop(t, 0.35); p.aR = A(lerp(0.08, 1.2, k), lerp(0.14, 1.0, k), 0, lerp(0.18, 0.22, k)); p.lean = 0.04 * k; p.hp = 0.08 * k; },
+  take: ({t}, p) => { const k = pop(t, 0.35); p.aR = A(lerp(0.08, 1.05, k), lerp(0.14, 0.95, k), 0, lerp(0.18, 0.4, k)); p.lean = 0.03 * k; p.hp = 0.06 * k; },
+  hold: ({t}, p) => { const k = pop(t, 0.3); p.aR = A(lerp(0.08, 0.75, k), lerp(0.14, 0.45, k), lerp(0, 0.25, k), lerp(0.18, 1.35, k)); p.hp = 0.05 * k; },
   hold_up: ({t}, p) => { const k = pop(t); p.aR = A(lerp(0.08, 2.4, k), 0.2, 0.15, 0.5); p.hp = -0.15 * k; p.look = [0.4, -1]; },
   write: ({T}, p) => { p.aR = A(0.95, 0.15, 0.4, 1.5 + 0.1 * S(T * 9)); p.aL = A(0.8, 0.2, 0.5, 1.4); p.hp = 0.25; p.lean = 0.06; p.look = [0, 1]; },
   phone: ({t}, p) => { const k = pop(t); p.aR = A(lerp(0.08, 1.1, k), lerp(0.14, 0.7, k), 0.2, lerp(0.18, 2.6, k)); p.hr = -0.12 * k; },
@@ -129,6 +134,13 @@ function viseme(word: string, k: number): Mouth {
 }
 /** a stressed word: long, shouted (caps / !), or a number - gets a head nod and lifted brows */
 const stressed = (w: string) => w.length >= 7 || /[!?]$/.test(w) || (w.length > 1 && w === w.toUpperCase() && /[A-Z]/.test(w)) || /\d/.test(w);
+const HAND_ACTS = new Set(['give', 'take', 'hold']);
+/** the arm a hand-over uses: the one on the side of the person looked at (screen right of the body = its left arm) */
+export function reachArm(c: P3, cam: THREE.Vector3): 'L' | 'R' {
+  if (!HAND_ACTS.has(String(c.act)) || !Array.isArray(c.gaze)) return 'R';
+  const camYaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
+  return (c.gaze[0] - c.p[0]) * Math.cos(camYaw) - (c.gaze[2] - c.p[2]) * Math.sin(camYaw) > 0 ? 'L' : 'R';
+}
 /** the full per-frame state of one character (shared by renderer and checkers) */
 export function frame3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): Frame3 {
   const L = LOOKS[c.who as Who] as Look, s = c.seed ?? ((c.who as string).length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7), T = f / 30, t = (c.lf ?? f) / 30;
@@ -150,6 +162,7 @@ export function frame3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector3
     const ty = Math.atan2(c.gaze[0] - c.p[0], c.gaze[2] - c.p[2]); let d = ty - camYaw; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
     yaw = camYaw + cl(d * 0.3, -0.35, 0.35); pose.hy += cl(d * 0.25, -0.35, 0.35);
   } else yaw = camYaw + 0.06 * Math.sin(s);   // drawn characters face the viewer
+  if (reachArm(c, cam) === 'L') { const a = pose.aL; pose.aL = pose.aR; pose.aR = a; }   // give / take / hold: the arm on the partner's side
   const blink = ((f + Math.floor(hash(s) * 90)) % 97) < 4;
   let mouth = pose.mouth, brow = 0;
   const look: [number, number] = [pose.look[0], pose.look[1]];

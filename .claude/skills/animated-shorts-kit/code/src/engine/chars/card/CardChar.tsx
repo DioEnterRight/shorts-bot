@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';
 import {SK, LOOKS, SHAPES, FACE, type View, type Expr, type Vis, type HandK, EXPR, type PartTex, type InkFill, limbTex, handTex, footTex,
   bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, sweatTex, setInkFlip} from './parts';
-import {jointsOf, SK3, type P3} from '../rig3d';
+import {jointsOf, reachArm, SK3, type P3} from '../rig3d';
 import {FACE3, type Expr3, type Mouth} from '../face3d';
 
 export const CARD_LAYER = 3;   // cards are drawn by the main render only (the ink normal pass and shadow maps skip them)
@@ -55,7 +55,8 @@ const EXPR_OF: Record<Expr3, Expr> = {neutral: 'neutral', happy: 'happy', smile:
 /** lip-sync mouth -> the kit's talking visemes (M = the expression's own mouth) */
 const VIS: Record<string, Vis> = {line: 'M', flat: 'M', smile: 'E', grin: 'E', teeth: 'E', wavy: 'E', smirk: 'E', frown: 'M', o: 'O', open: 'A', laugh: 'A', tongue: 'A'};
 const HAND: Partial<Record<string, [HandK, HandK]>> = {point: ['fist', 'point'], thumbs: ['fist', 'thumb'], cheer: ['open', 'open'], wave: ['fist', 'open'], present: ['fist', 'open'],
-  shrug: ['open', 'open'], stop: ['fist', 'open'], beckon: ['fist', 'open'], count: ['fist', 'point'], eureka: ['fist', 'point'], dance: ['open', 'open'], scared: ['open', 'open']};
+  shrug: ['open', 'open'], stop: ['fist', 'open'], beckon: ['fist', 'open'], count: ['fist', 'point'], eureka: ['fist', 'point'], dance: ['open', 'open'], scared: ['open', 'open'],
+  give: ['fist', 'open'], take: ['fist', 'open'], hold: ['fist', 'fist']};
 const hashS = (s: number) => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
 
 export const CardCharacter: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
@@ -77,7 +78,7 @@ export const CardCharacter: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?
   const e3 = (F.expr ?? 'neutral') as Expr3, ex = EXPR[EXPR_OF[e3] ?? 'neutral'];
   const eyeK = F.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
   const vis: Vis = c.talk && F.mouth ? VIS[F.mouth as Mouth] ?? 'M' : 'M';
-  const hands = HAND[c.act ?? 'idle'] ?? ['fist', 'fist'];
+  const h0 = HAND[c.act ?? 'idle'] ?? ['fist', 'fist'], hands: [HandK, HandK] = reachArm(c, cam) === 'L' ? [h0[1], h0[0]] : h0;
   // 3/4 turn + gaze: features slide toward the look side (never dead-front symmetric), like the kit's computePose
   const s = c.seed ?? (who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7), d0 = hashS(s * 1.9) > 0.5 ? 1 : -1;
   let turn = Math.max(-0.6, Math.min(0.6, rel * 1.2 + P.hy * 0.9)), look = F.look[0] * 0.8;

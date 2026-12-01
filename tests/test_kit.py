@@ -58,7 +58,7 @@ def test_sample_plan_compiles_in_both_languages(vdir, plan):
     assert set(files) >= {"stage.ts", "takes.ts", "set.tsx", "solids.ts", "look.ts", "tsconfig.json", "keymap.json", "sfx.json"}
     km = json.loads(files["keymap.json"])
     assert sum(len(v) for v in km.values()) == sum(len(b["camera"]) for b in plan["beats"])
-    assert "dungeon/chest_gold" in files["set.tsx"] and "prop gold" in files["solids.ts"]
+    assert "kind: 'shopping_cart'" in files["set.tsx"] and "prop carts" in files["solids.ts"]
     assert all(0 <= t <= 60 and n in planc.SFX for t, n in json.loads(files["sfx.json"]))
 
 
@@ -71,14 +71,58 @@ def test_props_live_in_their_scene_and_never_repeat_everywhere(vdir, plan):
     assert "f0: S('b12'), f1: 1e9" in files["set.tsx"]               # gold: the last scene runs to the end
     assert "'prop cart', [S('b05'), S('b08')]" in files["solids.ts"]
     p = copy.deepcopy(plan)
-    p["beats"][1]["props"] = [{"name": "cart2", "model": "furniture/chair_A_wood", "at": "left"}]         # 1st scene of it: kept
-    p["beats"][10]["props"] = [{"name": "cart3", "model": "furniture/chair_A_wood", "at": "right"}]       # 3rd scene: dropped
+    p["beats"][3]["props"] = [{"name": "chair4", "model": "furniture/chair_A_wood", "at": "back_left"}]    # line 4 names the chair
+    p["beats"][8]["props"] = [{"name": "cart3", "model": "thing/shopping_cart", "at": "back_right"}]      # 2nd scene of carts: kept
     p["beats"][9]["props"] = [{"name": "win", "model": "restaurant/wall_window_closed", "at": "back"}]   # a wall: dropped
     files, problems, warnings = planc.compile_plan(p, vdir)
     assert problems == []
-    assert "cart3" not in files["solids.ts"] and "prop win" not in files["solids.ts"] and "cart2" in files["solids.ts"]
+    assert "prop carts" not in files["solids.ts"] and "prop win" not in files["solids.ts"] and "cart3" in files["solids.ts"] and "chair4" in files["solids.ts"]
     assert any("already in 2 scenes" in w for w in warnings) and any("wall_window" in w for w in warnings)
     assert "wall_window" not in studio.director_brief()
+
+
+def _two_people_beat(plan):
+    return next(i for i, b in enumerate(plan["beats"]) if len(b.get("people") or []) >= 2)
+
+
+def test_give_is_shown_hand_to_hand(vdir, plan):
+    """"he gave her the money": the cash rides the giver's hand, crosses on the word into the receiver's hand, both step in;
+    the same thing is never also placed in the world in that scene"""
+    p = copy.deepcopy(plan)
+    i = _two_people_beat(p)
+    a, b = (q["role"] for q in p["beats"][i]["people"][:2])
+    p["beats"][i]["give"] = {"from": a, "to": b, "item": "money", "at": "start"}          # a word, not an id: mapped to cash
+    p["beats"][i]["props"] = [{"name": "cash", "model": "thing/cash", "at": "back"}]
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == [] and files
+    clean = json.loads(files["plan.json"])["beats"][i]
+    assert clean["give"]["item"] == "cash" and clean["props"] == []
+    acts = {q["role"]: [x[1] for x in q["acts"]] for q in clean["people"]}
+    assert acts[a][:2] == ["hold", "give"] and acts[b][-2:] == ["take", "hold"]
+    assert "kind: 'cash'" in files["set.tsx"] and "<Held list={HELD}" in files["set.tsx"] and "step(lf," in files["stage.ts"]
+
+
+def test_a_line_that_hands_something_over_needs_give(vdir, plan):
+    beats = planc.read_timeline(vdir)
+    i = _two_people_beat(plan)
+    beats[i]["words"] = [["She", 0, 0], ["gave", 0, 0], ["him", 0, 0], ["the", 0, 0], ["keys", 0, 0]] + beats[i]["words"]
+    P = planc.Plan(planc.normalize(plan, beats)[0], beats)
+    P.compile()
+    assert any("hands something over" in x and '"item": "key"' in x for x in P.problems), P.problems
+
+
+def test_props_are_only_what_the_lines_name(vdir, plan):
+    """free models put anything anywhere: a prop no line of its scene names is dropped; small things stand on a table"""
+    p = copy.deepcopy(plan)
+    p["beats"][0]["props"] = [{"name": "barrel", "model": "thing/barrel_oil", "at": "back_left"}]   # line 1: carts, store
+    p["beats"][2]["props"] = [{"name": "basket", "model": "thing/basket", "at": "back_left"},
+                              {"name": "phone", "model": "thing/phone", "at": "back_right"}]
+    p["beats"][2]["props"][1]["label"] = "X"
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == []
+    assert any("thing/barrel_oil: no line of this scene names it" in w for w in warnings)
+    assert "prop barrel" not in files["solids.ts"] and "prop basket" in files["solids.ts"]
+    assert "kind: 'table'" not in files["set.tsx"] or "prop phone" in files["solids.ts"]
 
 
 def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
@@ -90,9 +134,9 @@ def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     b[1]["camera"][1]["at"] = "word:zebra"                                    # not a word of that beat
     b[2]["camera"][0]["size"] = "EWS"                                         # too wide indoors
     b[3]["people"][0]["acts"][0][1] = "moonwalk"                              # unknown action
-    b[1]["props"] = [{"name": "car", "model": "city/car_sedan", "at": "right"},
-                     {"name": "bills", "model": "dungeon/coin_stack_large", "at": "center"}]   # big prop, slot of a person
-    b[3]["props"] = [{"name": "bills", "model": "coin_stack_small", "at": "center"}]           # dup name, short model name
+    b[2]["props"] = [{"name": "car", "model": "city/car_sedan", "at": "right"},                 # nothing in line 3 names a car
+                     {"name": "bills", "model": "thing/basket", "at": "center"}]                 # slot of a person
+    b[3]["props"] = [{"name": "bills", "model": "chair", "at": "center"}]                      # dup name, short model name (line 4: chair)
     b[4]["people"][0]["look"] = "right"                                       # a slot as look
     b[4]["sfx"] = [["start", "clock_tick"]]                                   # unknown sound
     b[5]["camera"][1]["on"] = ["prop:clock"]                                  # prop that does not exist
@@ -101,7 +145,7 @@ def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     assert problems == [] and files
     fixes = "\n".join(w for w in warnings if w.startswith("FIX "))
     for needle in ("cast extra", "beat 1 person 1: slot 'middle'", "beat 2 camera 2: 'zebra' is not said", "EWS does not fit",
-                   "'moonwalk'", "city/car_sedan is too big", "name 'bills' -> bills_2", "model 'coin_stack_small' -> dungeon/coin_stack_small",
+                   "'moonwalk'", "city/car_sedan: no line of this scene names it", "name 'bills' -> bills_2", "model 'chair' -> dungeon/chair",
                    "look 'right' -> auto", "sound 'clock_tick' -> tick", "'prop:clock' is not a prop here",
                    "under 0.8 s after the previous one"):
         assert needle in fixes, needle
@@ -177,7 +221,7 @@ def test_slots_turn_with_the_spot():
 def test_director_brief_quotes_the_skill():
     for lang, own, foreign in (("en", "- bank:", "- railway_platform:"), ("hi", "- railway_platform:", "- diner:")):
         b = studio.director_brief(lang)
-        for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", "goldman", own, "dungeon/chest_gold",
+        for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", "goldman", own, "dungeon/chest_gold", '"give"',
                        "eureka", "shock"):
             assert needle in b, (lang, needle)
         assert foreign not in b, (lang, foreign)   # each language sees only its own world

@@ -72,6 +72,50 @@ MODEL_INDEX.update({f'thing/{k}': k for k in THINGS})
 MODEL_SIZE.update({f'thing/{k}': tuple(v['size']) for k, v in THINGS.items()})
 
 
+# ---- what the narration NAMES is what we see (free models add "anything anywhere"): a prop needs a word of its scene
+HAND = sorted(k for k, v in THINGS.items() if v.get('hand'))                       # can be held and passed hand to hand
+LABELLED = {'sign', 'board'}                                                         # in-world text the director writes
+ON_FLOOR = {'bucket', 'pots', 'rangoli', 'rope', 'tarp', 'basket', 'bricks', 'drum', 'sacks', 'crates', 'pile'}
+TABLE_S, TABLE_TOP = 0.75, 0.645                                                     # a small table under small props
+GENERIC = {'large', 'small', 'big', 'decorated', 'dirty', 'full', 'empty', 'stack', 'set', 'single', 'double', 'round',
+           'square', 'tall', 'short', 'open', 'closed', 'top', 'half', 'side', 'variation', 'thing', 'with', 'and'}
+# a hand-over the narration states: verb + a hand item word in one line -> the beat must show it with "give"
+GIVE_RE = re.compile(r"(?<![a-z])(gave|give|gives|giving|handed|hands|handing|hand over|passed|passes|slipped|offered|"
+                     r"thamaya|thamaa|thama|thamai|saunpa|saunpi|saunp|pakdaya|pakda diya|haath mein)(?![a-z])")
+
+
+def _stem(w):
+    w = w.lower()
+    return w[:-2] if w.endswith('es') and len(w) > 4 else w[:-1] if w.endswith('s') and len(w) > 3 else w
+
+
+STOP = {'with', 'and', 'the', 'for', 'from', 'that', 'this', 'into', 'onto', 'small', 'big', 'colour', 'color', 'label',
+        'place', 'short', 'text', 'stand', 'stack', 'stacks', 'heaped', 'full', 'what', 'goods', 'kind', 'side', 'front'}
+
+
+def _words_of(model):
+    """the words a line uses for a prop: things.json words + the nouns of its description, else the model's name parts"""
+    if model.startswith('thing/'):
+        k = model[6:]
+        what = {_stem(x) for x in re.findall(r'[a-z]{4,}', THINGS[k].get('what', '').lower()) if x not in STOP}
+        return {_stem(w) for w in THINGS[k].get('words', [])} | {_stem(x) for x in k.split('_') if len(x) > 2} | what
+    return {_stem(x) for x in re.split(r'[_\d]+', model.split('/')[-1].lower()) if len(x) > 2 and x not in GENERIC}
+
+
+def _line_words(beat):
+    """a line's words (stemmed); a sum of money also says 'money' (₹30,000 / $5 / 40 rupees)"""
+    ws = [str(w[0]) for w in (beat.get('words') or [])]
+    out = {_stem(re.sub(r"'s?$", '', norm(w))) for w in ws} - {''}
+    if any(re.search(r'[₹$£€]|^rs\.?$', w.lower()) for w in ws):
+        out.add('money')
+    return out
+
+
+def _hand_named(words):
+    """the hand items a set of line words names, in HAND order"""
+    return [k for k in HAND if _words_of('thing/' + k) & words]
+
+
 def _label(x):
     """in-world text: Roman only (the screen-script lock), <= 18 chars"""
     t = re.sub(r'[^A-Za-z0-9 &+\-.,!%/]', '', str(x or '')).strip().upper()[:18]
@@ -127,6 +171,7 @@ class Plan:
         self.sfx = []            # [[seconds, name]]
         self.keyref = []         # (beat, camera key) of every emitted K(), in order
         self.keymap = {}         # take name -> [[beat, camera key], ...]: gates report keys as <take><index>
+        self.held = []           # hand-overs: [{from, to, kind, t (TS old frame), live}]
 
     # ---------- helpers ----------
     def scene_span(self, sc):
@@ -221,9 +266,16 @@ class Plan:
                     self.bad(where, f'slot {slot} at {spot} already holds {self.people_at[(self.scene[bi], slot)]}'); continue
                 self.people_at[(self.scene[bi], slot)] = 'prop ' + name
                 names.add(name)
-                self.props.append({'name': name, 'model': model, 'p': self.place(spot, slot), 'ry': math.radians(turn + az),
-                                   's': float(pr.get('scale', 1)), 'size': (w, h, d), 'beat': bi, 'color': pr.get('color'), 'label': _label(pr.get('label')),
-                                   'live': self.scene_span(self.scene[bi])})
+                ry = math.radians(turn + az)
+                kind = model[6:] if model.startswith('thing/') else ''
+                table = h <= 0.55 and max(w, d) <= 0.9 and kind not in ON_FLOOR   # small things sit on a table, never on the floor
+                foot = (w, h, d)
+                if table:
+                    tw_, td_ = 1.4 * TABLE_S, 0.8 * TABLE_S
+                    foot = (max(w, abs(tw_ * math.cos(ry)) + abs(td_ * math.sin(ry))), TABLE_TOP + h, max(d, abs(tw_ * math.sin(ry)) + abs(td_ * math.cos(ry))))
+                self.props.append({'name': name, 'model': model, 'p': self.place(spot, slot), 'ry': ry, 'y0': TABLE_TOP if table else 0,
+                                   's': float(pr.get('scale', 1)), 'size': (w, h, d), 'foot': foot, 'beat': bi, 'color': pr.get('color'),
+                                   'label': _label(pr.get('label')), 'live': self.scene_span(self.scene[bi])})
 
     def stage_beat(self, bi, beat):
         where0, out, here = f'beat {bi + 1}', [], {}
@@ -234,6 +286,19 @@ class Plan:
         if not people and not beat.get('props'):
             self.warn(where0, 'nobody and nothing to look at: give the camera a subject')
         used = {}
+        g = beat.get('give') if isinstance(beat.get('give'), dict) else None
+        line = ' '.join(str(w[0]) for w in self.beats[bi].get('words') or []).lower()
+        named = _hand_named(_line_words(self.beats[bi]))
+        if not g and len(people) >= 2 and named and GIVE_RE.search(line):
+            self.bad(where0, f'the line hands something over ({GIVE_RE.search(line).group(1)!r} ... {named[0]}): show it hand to hand: '
+                             f'"give": {{"from": "<role>", "to": "<role>", "item": "{named[0]}", "at": "word:<the verb>"}}')
+        slot_of = {pp.get('role'): pp.get('at', 'center') for pp in people}
+        if g and not (g.get('from') in slot_of and g.get('to') in slot_of and g.get('item') in HAND):
+            self.bad(f'{where0} give', 'give = {"from": "<role here>", "to": "<another role here>", "item": "<' + '|'.join(HAND) + '>", "at": "<time>"}'); g = None
+        tg = self.time(f'{where0} give', g.get('at', 'start'), bi, 'local') if g else None
+        if g:
+            self.held.append({'from': self._who(g['from']), 'to': self._who(g['to']), 'kind': g['item'], 't': f"S('{beat_name(bi)}') + {tg}",
+                              'f0': f"S('{beat_name(bi)}')", 'live': self.scene_span(self.scene[bi]), 'color': g.get('color'), 'label': _label(g.get('label'))})
         for k, pp in enumerate(people):
             where = f'{where0} person {k + 1}'
             role, slot = pp.get('role'), pp.get('at', 'center')
@@ -299,6 +364,13 @@ class Plan:
                 used[to] = role
                 here[role] = p1
                 out.append(f"{{ const [p, w] = go(lf, {p0}, {p1}, {t0}, {round(secs * 30)}); P.push({{who: '{self._who(role)}' as any, p, ...walking({q}, w){ex}}}); }}")
+            elif g and role in (g['from'], g['to']) and slot in SLOTS:   # hand-over: both step in, then back
+                o = g['to'] if role == g['from'] else g['from']
+                po = self.place(spot, slot_of[o]) if slot_of.get(o) in SLOTS else p0
+                dx, dz = po[0] - p0[0], po[2] - p0[2]
+                k_ = min(0.45, max(0.0, math.hypot(dx, dz) / 2 - 0.55)) / max(1e-6, math.hypot(dx, dz))
+                p1 = [round(p0[0] + dx * k_, 3), 0, round(p0[2] + dz * k_, 3)]
+                out.append(f"{{ const [p, w] = step(lf, {p0}, {p1}, {tg}); P.push({{who: '{self._who(role)}' as any, p, ...walking({q}, w){ex}}}); }}")
             else:
                 out.append(f"P.push({{who: '{self._who(role)}' as any, p: {p0}, ...{q}{ex}}});")
         return out, here
@@ -428,6 +500,9 @@ const sm = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 /** walk from a to b: starts at local frame f0, takes n frames -> [position, walking now] */
 const go = (lf: number, a: V3, b: V3, f0: number, n: number): [V3, boolean] => {{ const u = sm((lf - f0) / n); return [[a[0] + (b[0] - a[0]) * u, 0, a[2] + (b[2] - a[2]) * u], lf > f0 && lf < f0 + n]; }};
 const walking = (q: ReturnType<typeof seq>, w: boolean) => (w ? {{...q, act: 'walk' as const, from: undefined, k: 1}} : q);
+/** hand-over: step from a toward b before frame t, hand it over, step back after -> [position, stepping now] */
+const step = (lf: number, a: V3, b: V3, t: number): [V3, boolean] => {{ const k = lf < t + 30 ? sm((lf - (t - 28)) / 16) : 1 - sm((lf - (t + 30)) / 16);
+  return [[a[0] + (b[0] - a[0]) * k, 0, a[2] + (b[2] - a[2]) * k], k > 0.03 && k < 0.97]; }};
 export function stage(f: number): Stage {{
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [];
   switch (s.name) {{
@@ -449,7 +524,7 @@ export function stage(f: number): Stage {{
         return '\n'.join(out)
 
     def _takes(self, takes, flashes, kicks):
-        props = ',\n  '.join(f"{p['name']}: [[{p['p'][0]}, {round(p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
+        props = ',\n  '.join(f"{p['name']}: [[{p['p'][0]}, {round(p['y0'] + p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
                              for p in self.props)
         tk = ',\n  '.join(f"{{name: '{t['name']}', why: {json.dumps(t['why'])}, keys: [\n    " + ',\n    '.join(t['keys']) + ']}' for t in takes)
         return f"""// GENERATED by engine/tools/plan.py from plan.json: edit the plan, not this file.
@@ -478,10 +553,16 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
         town, places = self._spots_used()
         th = [p for p in self.props if p['model'].startswith('thing/')]
         md = [p for p in self.props if not p['model'].startswith('thing/')]
-        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in md)
-        ts = ',\n  '.join(f"{{kind: '{p['model'][6:]}', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
-                           + (f", color: {json.dumps(p['color'])}" if p.get('color') else '') + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
-                           + f", {_live(p)}}}" for i, p in enumerate(th))
+        at = lambda p: [p['p'][0], p['y0'], p['p'][2]]
+        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in md)
+        ts = [f"{{kind: '{p['model'][6:]}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
+              + (f", color: {json.dumps(p['color'])}" if p.get('color') else '') + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
+              + f", {_live(p)}}}" for i, p in enumerate(th)]
+        ts += [f"{{kind: 'table', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {TABLE_S}, count: 0, {_live(p)}}}" for p in self.props if p['y0']]
+        ts = ',\n  '.join(ts)
+        hs = ',\n  '.join(f"{{from: '{h['from']}', to: '{h['to']}', kind: '{h['kind']}', t: {h['t']}, f0: {h['f0']}, f1: {_live(h).split('f1: ')[1]}"
+                           + (f", color: {json.dumps(h['color'])}" if h.get('color') else '') + (f", label: {json.dumps(h['label'])}" if h.get('label') else '') + '}'
+                           for h in self.held)
         town_jsx = '<Set m={d} f={f} /><Town tod={tod} /><StreetClock hours={st.clock} />' if town else ''
         imports = ("import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';\nimport {Town, StreetClock} from '../../engine/kits/downtown/town';\n" if town
                    else "type Mats = null;\n")
@@ -492,7 +573,8 @@ import type {{Tod}} from '../../engine/look/look';
 {imports}import {{Models, type ModelP}} from '../../engine/kits/models/Model';
 import {{Places}} from '../../engine/kits/places/places';
 import {{Things, type ThingP}} from '../../engine/kits/places/things';
-import {{S}} from '../../engine/core/clock';
+import {{Held, type HeldP}} from '../../engine/kits/places/held';
+import {{S, W}} from '../../engine/core/clock';
 import type {{Stage}} from './stage';
 export const AUDIO: {{voice: string | null; bed: string | null}} = {{voice: null, bed: null}};   // the pipeline mixes the sound after the render
 export const useSetData = (): Mats => {'useMats()' if town else 'null'};
@@ -502,10 +584,14 @@ const MODELS: (ModelP & {{f0: number; f1: number}})[] = [   // f0-f1: old frames
 const THINGS: (ThingP & {{f0: number; f1: number}})[] = [
   {ts}
 ];
+const HELD: HeldP[] = [   // hand-overs: the item rides the giver's hand, then the receiver's (old frames)
+  {hs}
+];
 const PLACES: string[] = {json.dumps(places)};
 type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
-export const SetBefore: React.FC<P> = ({{d, f, st, cam, tod}}) => (<>
+export const SetBefore: React.FC<P> = ({{d, f, st, cam, vel, tod}}) => (<>
   {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}} /><Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
+  <Held list={{HELD}} f={{f}} people={{st.people as any}} cam={{cam}} vel={{vel}} />
 </>);
 export const SetAfter: React.FC<P> = () => null;
 """
@@ -534,8 +620,8 @@ export const CAPTIONS = {cap};
     def _solids(self):
         town, places = self._spots_used()
         town, places = 'true' if town else 'false', json.dumps(places)
-        boxes = ',\n  '.join(f"[{p['p'][0] - p['size'][0] / 2:.3f}, {p['p'][0] + p['size'][0] / 2:.3f}, 0, {p['size'][1]:.3f}, "
-                             f"{p['p'][2] - p['size'][2] / 2:.3f}, {p['p'][2] + p['size'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]" for p in self.props)
+        boxes = ',\n  '.join(f"[{p['p'][0] - p['foot'][0] / 2:.3f}, {p['p'][0] + p['foot'][0] / 2:.3f}, 0, {p['foot'][1]:.3f}, "
+                             f"{p['p'][2] - p['foot'][2] / 2:.3f}, {p['p'][2] + p['foot'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]" for p in self.props)
         return f"""// GENERATED by engine/tools/plan.py from plan.json: solids for the checkers (town + the plan's props) and gate waivers.
 import {{townSolids}} from '../../engine/kits/downtown/townData';
 import {{storeSolids}} from '../../engine/kits/grocery/storeData';
@@ -711,6 +797,15 @@ def normalize(plan, beats):
                     if k in SLOTS:
                         person_slots.setdefault(scene_of[i], set()).add(k)
 
+    # what each scene's lines name (a prop must be named there) and what is handed over in it (never placed in the world)
+    scene_words, given = {}, {}
+    for i, b in enumerate(B):
+        scene_words.setdefault(scene_of[i], set()).update(_line_words(beats[i]) if i < len(beats) else set())
+        g = b.get('give')
+        if isinstance(g, dict):
+            it = str(g.get('item') or g.get('thing') or '').replace('thing/', '')
+            given.setdefault(scene_of[i], set()).add(it if it in HAND else _closest(it, HAND, 0.5) or it)
+
     # props first (all beats): a prop stays for its whole scene, so people of every beat of that scene must see it
     prop_at, prop_names, props_of, renames, model_scenes = {}, set(), [], [], {}
     for i, b in enumerate(B):
@@ -728,6 +823,13 @@ def normalize(plan, beats):
                 fix(where, f'unknown model {pr.get("model")!r}: dropped'); continue
             if model != pr.get('model'):
                 fix(where, f'model {pr.get("model")!r} -> {model}')
+            kind = model[6:] if model.startswith('thing/') else None
+            if kind in given.get(scene_of[i], set()):
+                fix(where, f'{model} is handed over in this scene ("give"): it is in a hand, not placed in the world'); continue
+            brand = pr.get('name') == 'brand' or (kind in LABELLED and _label(pr.get('label')))
+            subject = not any(isinstance(q, dict) and q.get('role') for q in b.get('people') or []) and not props   # an insert: the object IS the shot
+            if not brand and not subject and not _words_of(model) & scene_words.get(scene_of[i], set()):
+                fix(where, f'{model}: no line of this scene names it: dropped (props are only the objects the lines name)'); continue
             seen = model_scenes.setdefault(model, set())
             if scene_of[i] not in seen and len(seen) >= MAX_MODEL_SCENES and not (model.startswith('thing/') and (pr.get('label') or pr.get('story'))):   # the story's product / a thing the script names may recur
                 fix(where, f'{model} is already in {len(seen)} scenes: dropped (vary the props)'); continue
@@ -850,6 +952,9 @@ def normalize(plan, beats):
         for q in people:
             if q['look'] not in ('cam', 'auto') and q['look'] not in here:
                 fix(f'{where0} {q["role"]}', f'look {q["look"]!r} -> auto'); q['look'] = 'auto'
+        g = _give(b.get('give'), here, beats[i], fix, f'{where0} give')
+        if g:
+            b2['give'] = g
         b2['people'] = people
         # camera
         mx = SIZES.index(SPOTS[spot]['max'])
@@ -915,7 +1020,10 @@ def normalize(plan, beats):
         if not kept:
             fix(where0, 'nothing to film: the beat continues the previous one')
             if clean_beats:
-                b2 = copy.deepcopy(clean_beats[-1]); b2['props'] = []; b2['cut'] = b2['flash'] = False; b2.pop('edit', None)
+                b2 = copy.deepcopy(clean_beats[-1]); b2['props'] = []; b2['cut'] = b2['flash'] = False; b2.pop('edit', None); b2.pop('give', None)
+                for q in b2['people']:   # the acting carries on as it ended (its times belonged to the other line)
+                    q['acts'] = [['start', q['acts'][-1][1] if q['acts'][-1][1] not in ('give', 'take') else 'hold', q['acts'][-1][2]]]
+                    q.pop('walk', None); q.pop('talk', None)
                 b2['camera'] = [dict(b2['camera'][-1], at='start')] if b2['camera'] else []
         # sound + hits
         sfx = []
@@ -941,6 +1049,42 @@ def normalize(plan, beats):
     if plan.get('captions') is False:
         out['captions'] = False
     return out, fixes
+
+
+def _give(g, here, beat, fix, where):
+    """a hand-over -> {from, to, item, at} with the two people's acting rewritten around it: the giver holds the item,
+    reaches out on the word, the receiver takes it and keeps holding it. None (with a FIX) when it cannot be shown."""
+    if not isinstance(g, dict):
+        return None
+    it = str(g.get('item') or g.get('thing') or '').replace('thing/', '')
+    item = it if it in HAND else (_hand_named({_stem(norm(it))}) or [None])[0] or _closest(it, HAND, 0.5)
+    fr = g.get('from') if g.get('from') in here else _closest(g.get('from'), here, 0.6)
+    to = g.get('to') if g.get('to') in here else _closest(g.get('to'), here, 0.6)
+    if not item or not fr or not to or fr == to:
+        fix(where, f'{g} needs two different people of this beat and a hand item ({", ".join(HAND)}): dropped'); return None
+    if item != it:
+        fix(where, f'item {it!r} -> {item}')
+    at = _fix_time(g.get('at', 'start'), beat, fix, where)
+    dur = beat['end'] - beat['start']
+    tw = min(max(_secs(at, beat) - beat['start'], min(1.0, dur / 2)), max(dur / 2, dur - 0.7))
+    if abs(tw - (_secs(at, beat) - beat['start'])) > 0.01:
+        at = round(tw, 2)
+        fix(where, f'the hand-over needs ~1 s before and 0.7 s after it: at {at} s')
+    s = lambda x: round(min(max(0.0, x), dur - 0.05), 2)
+    ex = lambda acts, before: next((a[2] for a in reversed(acts) if _secs(a[0], beat) - beat['start'] <= before), acts[0][2] if acts else 'neutral')
+    G, Rq = here[fr], here[to]
+    for q in (G, Rq):
+        if q.pop('walk', None):
+            fix(where, f'{q["role"]} walks: dropped (a hand-over needs both standing)')
+    eg, er = ex(G['acts'], tw), ex(Rq['acts'], tw + 0.5)
+    G['acts'] = [[0, 'hold', eg], [s(tw - 0.6), 'give', eg], [s(tw + 0.7), 'idle', eg]] + [a for a in G['acts'] if _secs(a[0], beat) - beat['start'] > tw + 1.0 and a[1] not in ('give', 'take', 'hold')]
+    Rq['acts'] = [a for a in Rq['acts'] if _secs(a[0], beat) - beat['start'] < tw - 0.8] + [[s(tw - 0.4), 'take', er], [s(tw + 0.4), 'hold', er]]
+    G['look'], Rq['look'] = to, fr
+    out = {'from': fr, 'to': to, 'item': item, 'at': at}
+    for k in ('color', 'label'):
+        if g.get(k):
+            out[k] = str(g[k])[:16] if k == 'color' else _label(g[k])
+    return out
 
 
 def _secs(t, beat):

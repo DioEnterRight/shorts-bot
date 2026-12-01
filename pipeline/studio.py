@@ -127,8 +127,8 @@ def director_brief(lang="en"):
     for line in (KIT / "library/environments/MODELS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"## (\w+) \(", line)
         pack = m.group(1) if m else pack
-        if pack and not line.startswith("#") and re.search(r"\w+ [\d.]+x", line):
-            line = ", ".join(e for e in line.split(", ") if f"{pack}/{e.split(' ')[0]}" in planc.MODEL_INDEX)
+        if pack and not line.startswith("#") and re.search(r"\w+ [\d.]+x", line):   # names only: code checks every size
+            line = ", ".join(e.split(" ")[0] for e in line.split(", ") if f"{pack}/{e.split(' ')[0]}" in planc.MODEL_INDEX)
         models.append(line)
     models = "\n".join(models)
     return "\n\n".join([

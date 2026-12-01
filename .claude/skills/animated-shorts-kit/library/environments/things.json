@@ -1,5 +1,5 @@
 {
- "_about": "Parametric story objects any model can place: {\"thing\": kind, \"color\": \"#hex or name\", \"label\": \"short Roman text\", \"count\": 1-3}. size = [w, h, d] metres at scale 1 (a person is ~1.5 m). big = only back slots. Colour names: red orange yellow green darkgreen blue brown tan white black grey pink purple gold cream terracotta.",
+ "_about": "Parametric story objects any model can place: {\"thing\": kind, \"color\": \"#hex or name\", \"label\": \"short Roman text\", \"count\": 1-3}. size = [w, h, d] metres at scale 1 (a person is ~1.5 m). big = only back slots. Colour names: red orange yellow green darkgreen blue brown tan white black grey pink purple gold cream terracotta. words = what a narration line says for it: a prop is shown only when its scene's lines name it. hand = can be held and passed hand to hand (plan \"give\").",
  "pile": {
   "size": [
    1.6,
@@ -7,7 +7,26 @@
    1.3
   ],
   "what": "heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold)",
-  "label": false
+  "label": false,
+  "words": [
+   "pile",
+   "heap",
+   "dher",
+   "husk",
+   "ash",
+   "sand",
+   "scrap",
+   "phool",
+   "phoolon",
+   "kachra",
+   "kooda",
+   "kude",
+   "dher",
+   "flowers",
+   "husks",
+   "coconut",
+   "coal"
+  ]
  },
  "sacks": {
   "size": [
@@ -16,7 +35,24 @@
    0.8
   ],
   "what": "stacked jute sacks / bags of a product",
-  "label": true
+  "label": true,
+  "words": [
+   "sack",
+   "sacks",
+   "bag",
+   "bags",
+   "bori",
+   "grain",
+   "rice",
+   "wheat",
+   "atta",
+   "chawal",
+   "gehun",
+   "flour",
+   "bori",
+   "boriyan",
+   "anaaj"
+  ]
  },
  "crates": {
   "size": [
@@ -25,7 +61,15 @@
    0.7
   ],
   "what": "stacked crates full of goods (colour = the goods)",
-  "label": true
+  "label": true,
+  "words": [
+   "crate",
+   "crates",
+   "box",
+   "boxes",
+   "peti",
+   "goods"
+  ]
  },
  "basket": {
   "size": [
@@ -34,7 +78,13 @@
    0.7
   ],
   "what": "wide woven basket heaped with goods",
-  "label": false
+  "label": false,
+  "words": [
+   "basket",
+   "tokri",
+   "tokra"
+  ],
+  "hand": true
  },
  "thela": {
   "size": [
@@ -44,7 +94,13 @@
   ],
   "what": "street handcart with a pyramid of goods and a big umbrella",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "cart",
+   "handcart",
+   "thela",
+   "thele"
+  ]
  },
  "stall": {
   "size": [
@@ -54,7 +110,14 @@
   ],
   "what": "small roadside stall: counter, striped awning, goods on top",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "stall",
+   "stalls",
+   "kiosk",
+   "stand",
+   "thelewala"
+  ]
  },
  "machine": {
   "size": [
@@ -63,7 +126,17 @@
    0.9
   ],
   "what": "workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate",
-  "label": true
+  "label": true,
+  "words": [
+   "machine",
+   "machines",
+   "grinder",
+   "shredder",
+   "mixer",
+   "mashin",
+   "peeskar",
+   "peesna"
+  ]
  },
  "press": {
   "size": [
@@ -72,7 +145,11 @@
    0.8
   ],
   "what": "hydraulic press / moulding frame with a block under it",
-  "label": true
+  "label": true,
+  "words": [
+   "press",
+   "mould"
+  ]
  },
  "drum": {
   "size": [
@@ -81,7 +158,11 @@
    0.6
   ],
   "what": "metal drum / barrel",
-  "label": false
+  "label": false,
+  "words": [
+   "drum",
+   "drums"
+  ]
  },
  "pots": {
   "size": [
@@ -90,7 +171,15 @@
    0.8
   ],
   "what": "group of terracotta pots with green plants",
-  "label": false
+  "label": false,
+  "words": [
+   "plant",
+   "plants",
+   "pot",
+   "pots",
+   "gamla",
+   "gamle"
+  ]
  },
  "tarp": {
   "size": [
@@ -99,7 +188,17 @@
    1.6
   ],
   "what": "tarp on the ground with goods spread out to dry",
-  "label": false
+  "label": false,
+  "words": [
+   "tarp",
+   "tarpaulin",
+   "dhoop",
+   "sukhaayi",
+   "sukhana",
+   "sukha",
+   "dry",
+   "drying"
+  ]
  },
  "table": {
   "size": [
@@ -108,7 +207,13 @@
    0.8
   ],
   "what": "table with goods / papers on it",
-  "label": false
+  "label": false,
+  "words": [
+   "table",
+   "tables",
+   "mez",
+   "mej"
+  ]
  },
  "tempo": {
   "size": [
@@ -118,7 +223,11 @@
   ],
   "what": "three-wheeler goods tempo / delivery van, back full of goods",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "tempo",
+   "van"
+  ]
  },
  "bricks": {
   "size": [
@@ -127,7 +236,18 @@
    0.6
   ],
   "what": "neat stack of blocks / bricks / packets / boxes (colour = the product)",
-  "label": true
+  "label": true,
+  "words": [
+   "brick",
+   "bricks",
+   "eent",
+   "block",
+   "blocks",
+   "packet",
+   "packets",
+   "boxes",
+   "stock"
+  ]
  },
  "cash": {
   "size": [
@@ -136,7 +256,39 @@
    0.35
   ],
   "what": "stacks of banknotes",
-  "label": false
+  "label": false,
+  "words": [
+   "cash",
+   "money",
+   "notes",
+   "banknotes",
+   "paise",
+   "paisa",
+   "rupees",
+   "rupaye",
+   "dollars",
+   "bundle",
+   "wad",
+   "salary",
+   "payment",
+   "bribe",
+   "rishwat",
+   "nakad",
+   "loot",
+   "rich",
+   "fortune",
+   "millionaire",
+   "multimillionaire",
+   "crorepati",
+   "karodpati",
+   "kamaai",
+   "kamai",
+   "kama",
+   "earned",
+   "earn",
+   "income"
+  ],
+  "hand": true
  },
  "board": {
   "size": [
@@ -145,7 +297,13 @@
    0.1
   ],
   "what": "chalkboard / notice board on a stand with short text",
-  "label": true
+  "label": true,
+  "words": [
+   "board",
+   "notice",
+   "chalkboard",
+   "menu"
+  ]
  },
  "sign": {
   "size": [
@@ -154,7 +312,11 @@
    0.2
   ],
   "what": "sign board on two posts with short text",
-  "label": true
+  "label": true,
+  "words": [
+   "sign",
+   "signboard"
+  ]
  },
  "scale": {
   "size": [
@@ -163,7 +325,14 @@
    0.4
   ],
   "what": "hanging balance / weighing scale",
-  "label": false
+  "label": false,
+  "words": [
+   "scale",
+   "weighing",
+   "weigh",
+   "taraju",
+   "tarazu"
+  ]
  },
  "tandoor": {
   "size": [
@@ -172,7 +341,13 @@
    0.8
   ],
   "what": "clay tandoor oven with a fire glow",
-  "label": false
+  "label": false,
+  "words": [
+   "tandoor",
+   "oven",
+   "roti",
+   "naan"
+  ]
  },
  "charpai": {
   "size": [
@@ -181,7 +356,12 @@
    0.9
   ],
   "what": "rope cot / bench to sit on",
-  "label": false
+  "label": false,
+  "words": [
+   "charpai",
+   "cot",
+   "khaat"
+  ]
  },
  "bucket": {
   "size": [
@@ -190,7 +370,12 @@
    0.35
   ],
   "what": "bucket",
-  "label": false
+  "label": false,
+  "words": [
+   "bucket",
+   "balti"
+  ],
+  "hand": true
  },
  "shelf": {
   "size": [
@@ -200,7 +385,19 @@
   ],
   "what": "rack / shelf full of goods (colour = the goods)",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "shelf",
+   "shelves",
+   "rack",
+   "dukaan",
+   "dukaanon",
+   "dukan",
+   "shop",
+   "shops",
+   "store",
+   "stock"
+  ]
  },
  "truck": {
   "size": [
@@ -210,7 +407,12 @@
   ],
   "what": "goods truck",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "truck",
+   "trucks",
+   "lorry"
+  ]
  },
  "cycle": {
   "size": [
@@ -219,7 +421,13 @@
    0.4
   ],
   "what": "bicycle (with a carrier)",
-  "label": false
+  "label": false,
+  "words": [
+   "cycle",
+   "bicycle",
+   "bike",
+   "saikil"
+  ]
  },
  "tree": {
   "size": [
@@ -229,7 +437,12 @@
   ],
   "what": "shady tree",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "tree",
+   "trees",
+   "ped"
+  ]
  },
  "safe": {
   "size": [
@@ -238,7 +451,12 @@
    0.7
   ],
   "what": "iron safe / strongbox",
-  "label": false
+  "label": false,
+  "words": [
+   "safe",
+   "tijori",
+   "strongbox"
+  ]
  },
  "desk": {
   "size": [
@@ -247,7 +465,19 @@
    0.8
   ],
   "what": "office desk with papers, phone and lamp",
-  "label": false
+  "label": false,
+  "words": [
+   "desk",
+   "kharcha",
+   "hisab",
+   "hisaab",
+   "profit",
+   "munafa",
+   "budget",
+   "accounts",
+   "calculator",
+   "ledger"
+  ]
  },
  "lamp": {
   "size": [
@@ -256,7 +486,13 @@
    0.4
   ],
   "what": "post with a hanging lantern / bulb (glows at night)",
-  "label": false
+  "label": false,
+  "words": [
+   "lamp",
+   "lantern",
+   "lalten",
+   "bulb"
+  ]
  },
  "bell": {
   "size": [
@@ -265,7 +501,11 @@
    0.5
   ],
   "what": "bell hanging from a small post",
-  "label": false
+  "label": false,
+  "words": [
+   "bell",
+   "ghanti"
+  ]
  },
  "rope": {
   "size": [
@@ -274,7 +514,12 @@
    0.8
   ],
   "what": "coil of rope / chain",
-  "label": false
+  "label": false,
+  "words": [
+   "rope",
+   "chain",
+   "rassi"
+  ]
  },
  "boat": {
   "size": [
@@ -284,7 +529,12 @@
   ],
   "what": "small wooden boat",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "boat",
+   "naav",
+   "nav"
+  ]
  },
  "vault_door": {
   "size": [
@@ -294,7 +544,10 @@
   ],
   "what": "huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "vault"
+  ]
  },
  "clock": {
   "size": [
@@ -303,7 +556,16 @@
    0.2
   ],
   "what": "round clock / clockwork timer (on a stand)",
-  "label": false
+  "label": false,
+  "words": [
+   "clock",
+   "clocks",
+   "watch",
+   "timer",
+   "ghadi",
+   "ghari"
+  ],
+  "hand": true
  },
  "bolt": {
   "size": [
@@ -312,7 +574,11 @@
    0.3
   ],
   "what": "thick steel locking bolt / bar",
-  "label": false
+  "label": false,
+  "words": [
+   "bolt",
+   "latch"
+  ]
  },
  "money_bag": {
   "size": [
@@ -321,7 +587,22 @@
    0.6
   ],
   "what": "tied sack of money with a $ / Rs sign",
-  "label": true
+  "label": true,
+  "words": [
+   "moneybag",
+   "potli",
+   "thaili",
+   "loot",
+   "rich",
+   "fortune",
+   "millionaire",
+   "multimillionaire",
+   "crorepati",
+   "karodpati",
+   "kamaai",
+   "kamai"
+  ],
+  "hand": true
  },
  "padlock": {
   "size": [
@@ -330,7 +611,15 @@
    0.2
   ],
   "what": "big padlock / lock",
-  "label": false
+  "label": false,
+  "words": [
+   "lock",
+   "locks",
+   "padlock",
+   "taala",
+   "tala"
+  ],
+  "hand": true
  },
  "teller_counter": {
   "size": [
@@ -340,7 +629,11 @@
   ],
   "what": "bank teller counter with brass bars and a little window",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "teller",
+   "counter"
+  ]
  },
  "deposit_wall": {
   "size": [
@@ -350,7 +643,11 @@
   ],
   "what": "wall of numbered safe-deposit boxes",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "locker",
+   "lockers"
+  ]
  },
  "wheel": {
   "size": [
@@ -359,7 +656,11 @@
    0.4
   ],
   "what": "ship's steering wheel on a post",
-  "label": false
+  "label": false,
+  "words": [
+   "wheel",
+   "steering"
+  ]
  },
  "barrel_oil": {
   "size": [
@@ -368,7 +669,13 @@
    0.7
   ],
   "what": "oil barrel / cask with metal hoops",
-  "label": true
+  "label": true,
+  "words": [
+   "oil",
+   "barrel",
+   "barrels",
+   "cask"
+  ]
  },
  "coffin": {
   "size": [
@@ -378,7 +685,11 @@
   ],
   "what": "wooden coffin",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "coffin",
+   "casket"
+  ]
  },
  "phone": {
   "size": [
@@ -387,7 +698,14 @@
    0.3
   ],
   "what": "old telephone on a small table",
-  "label": false
+  "label": false,
+  "words": [
+   "phone",
+   "mobile",
+   "telephone",
+   "cellphone"
+  ],
+  "hand": true
  },
  "car": {
   "size": [
@@ -397,7 +715,14 @@
   ],
   "what": "old car",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "gadi",
+   "automobile"
+  ]
  },
  "auto_rickshaw": {
   "size": [
@@ -407,7 +732,11 @@
   ],
   "what": "Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back)",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "auto",
+   "rickshaw"
+  ]
  },
  "train_coach": {
   "size": [
@@ -417,7 +746,12 @@
   ],
   "what": "railway coach side with barred windows and doors (colour blue/red/green, label = coach name)",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "train",
+   "coach",
+   "railway"
+  ]
  },
  "platform_bench": {
   "size": [
@@ -426,7 +760,10 @@
    0.6
   ],
   "what": "metal station bench",
-  "label": false
+  "label": false,
+  "words": [
+   "bench"
+  ]
  },
  "plastic_chair": {
   "size": [
@@ -435,7 +772,12 @@
    0.55
   ],
   "what": "plastic chair (red / blue / white)",
-  "label": false
+  "label": false,
+  "words": [
+   "chair",
+   "chairs",
+   "kursi"
+  ]
  },
  "water_tank": {
   "size": [
@@ -445,7 +787,11 @@
   ],
   "what": "black rooftop water tank on a stand",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "tank",
+   "tanki"
+  ]
  },
  "clothesline": {
   "size": [
@@ -455,7 +801,12 @@
   ],
   "what": "clothesline with colourful clothes drying",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "clothes",
+   "kapde",
+   "laundry"
+  ]
  },
  "rangoli": {
   "size": [
@@ -464,7 +815,10 @@
    1.4
   ],
   "what": "rangoli pattern on the floor (festive)",
-  "label": false
+  "label": false,
+  "words": [
+   "rangoli"
+  ]
  },
  "sofa": {
   "size": [
@@ -473,7 +827,11 @@
    0.9
   ],
   "what": "sofa with cushions (colour = upholstery)",
-  "label": false
+  "label": false,
+  "words": [
+   "sofa",
+   "couch"
+  ]
  },
  "tv": {
   "size": [
@@ -482,7 +840,12 @@
    0.6
   ],
   "what": "old TV on a wooden stand",
-  "label": false
+  "label": false,
+  "words": [
+   "tv",
+   "television",
+   "telly"
+  ]
  },
  "ceiling_fan": {
   "size": [
@@ -492,7 +855,11 @@
   ],
   "what": "ceiling fan (hangs from the ceiling: place with y = room height)",
   "label": false,
-  "hang": true
+  "hang": true,
+  "words": [
+   "fan",
+   "pankha"
+  ]
  },
  "calendar": {
   "size": [
@@ -502,7 +869,10 @@
   ],
   "what": "wall calendar with a bright picture (label = month; place with y about 1.6 against a wall)",
   "label": true,
-  "hang": true
+  "hang": true,
+  "words": [
+   "calendar"
+  ]
  },
  "pooja_shelf": {
   "size": [
@@ -512,7 +882,13 @@
   ],
   "what": "small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2)",
   "label": false,
-  "hang": true
+  "hang": true,
+  "words": [
+   "pooja",
+   "puja",
+   "idol",
+   "diya"
+  ]
  },
  "almirah": {
   "size": [
@@ -522,7 +898,12 @@
   ],
   "what": "steel cupboard (almirah)",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "almirah",
+   "cupboard",
+   "wardrobe"
+  ]
  },
  "gas_stove": {
   "size": [
@@ -531,7 +912,14 @@
    0.65
   ],
   "what": "kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder",
-  "label": false
+  "label": false,
+  "words": [
+   "stove",
+   "gas",
+   "cooker",
+   "cylinder",
+   "chulha"
+  ]
  },
  "steel_rack": {
   "size": [
@@ -541,7 +929,12 @@
   ],
   "what": "wall rack of shining steel utensils",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "utensils",
+   "bartan",
+   "plates"
+  ]
  },
  "matka": {
   "size": [
@@ -550,7 +943,11 @@
    0.5
   ],
   "what": "clay water pot (matka) on an iron stand",
-  "label": false
+  "label": false,
+  "words": [
+   "matka",
+   "ghada"
+  ]
  },
  "sweets_counter": {
   "size": [
@@ -560,7 +957,14 @@
   ],
   "what": "halwai glass counter with trays of colourful mithai (label = shop name)",
   "label": true,
-  "big": true
+  "big": true,
+  "words": [
+   "sweets",
+   "mithai",
+   "laddoo",
+   "ladoo",
+   "barfi"
+  ]
  },
  "kadhai": {
   "size": [
@@ -569,7 +973,13 @@
    0.9
   ],
   "what": "big iron kadhai on a burner, glowing (jalebi / samosa frying)",
-  "label": false
+  "label": false,
+  "words": [
+   "kadhai",
+   "jalebi",
+   "samosa",
+   "pakode"
+  ]
  },
  "file_stack": {
   "size": [
@@ -578,7 +988,15 @@
    0.4
   ],
   "what": "stacks of government files tied with red tape",
-  "label": false
+  "label": false,
+  "words": [
+   "file",
+   "files",
+   "papers",
+   "documents",
+   "paperwork"
+  ],
+  "hand": true
  },
  "blackboard": {
   "size": [
@@ -588,7 +1006,11 @@
   ],
   "what": "classroom blackboard with chalk writing (label = what is written; place with y about 1.5)",
   "label": true,
-  "hang": true
+  "hang": true,
+  "words": [
+   "blackboard",
+   "chalk"
+  ]
  },
  "school_bench": {
   "size": [
@@ -597,7 +1019,10 @@
    0.8
   ],
   "what": "school desk-bench with a book and pencil box",
-  "label": false
+  "label": false,
+  "words": [
+   "bench"
+  ]
  },
  "hospital_bed": {
   "size": [
@@ -607,7 +1032,11 @@
   ],
   "what": "hospital bed with rails, pillow, blanket and drip stand",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "bed",
+   "hospital"
+  ]
  },
  "fridge": {
   "size": [
@@ -616,7 +1045,11 @@
    0.7
   ],
   "what": "refrigerator with a note on the door",
-  "label": false
+  "label": false,
+  "words": [
+   "fridge",
+   "refrigerator"
+  ]
  },
  "kitchen_counter": {
   "size": [
@@ -626,7 +1059,10 @@
   ],
   "what": "kitchen counter with sink, cabinets and tiled backsplash",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "sink"
+  ]
  },
  "bookshelf": {
   "size": [
@@ -636,7 +1072,11 @@
   ],
   "what": "bookshelf full of books",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "books",
+   "bookshelf"
+  ]
  },
  "bar_counter": {
   "size": [
@@ -646,7 +1086,11 @@
   ],
   "what": "diner counter with stools, pie dome and bottles",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "counter",
+   "bar"
+  ]
  },
  "diner_booth": {
   "size": [
@@ -656,6 +1100,230 @@
   ],
   "what": "diner booth: two red benches and a table",
   "label": false,
-  "big": true
+  "big": true,
+  "words": [
+   "booth"
+  ]
+ },
+ "envelope": {
+  "size": [
+   0.26,
+   0.17,
+   0.02
+  ],
+  "what": "envelope / letter / cheque / contract papers (label = what it is)",
+  "words": [
+   "envelope",
+   "letter",
+   "lifafa",
+   "chitthi",
+   "cheque",
+   "check",
+   "contract",
+   "papers",
+   "document",
+   "deed",
+   "bond"
+  ],
+  "hand": true
+ },
+ "key": {
+  "size": [
+   0.1,
+   0.25,
+   0.02
+  ],
+  "what": "key",
+  "words": [
+   "key",
+   "keys",
+   "chabi",
+   "chaabi",
+   "chaabhi"
+  ],
+  "hand": true
+ },
+ "coin": {
+  "size": [
+   0.12,
+   0.12,
+   0.02
+  ],
+  "what": "single big coin",
+  "words": [
+   "coin",
+   "coins",
+   "sikka",
+   "sikke",
+   "penny",
+   "pennies",
+   "cent",
+   "cents",
+   "quarter",
+   "dime",
+   "nickel"
+  ],
+  "hand": true
+ },
+ "banknote": {
+  "size": [
+   0.3,
+   0.16,
+   0.02
+  ],
+  "what": "a few banknotes fanned out (label = $ / Rs)",
+  "words": [
+   "note",
+   "notes",
+   "bill",
+   "bills",
+   "banknote",
+   "dollar",
+   "rupee",
+   "noat"
+  ],
+  "hand": true
+ },
+ "gift_box": {
+  "size": [
+   0.29,
+   0.32,
+   0.25
+  ],
+  "what": "wrapped gift box with a ribbon",
+  "words": [
+   "gift",
+   "gifts",
+   "present",
+   "tohfa",
+   "uphaar",
+   "box"
+  ],
+  "hand": true
+ },
+ "packet": {
+  "size": [
+   0.18,
+   0.26,
+   0.06
+  ],
+  "what": "product packet (label = the product)",
+  "words": [
+   "packet",
+   "packets",
+   "parcel",
+   "package",
+   "pudiya"
+  ],
+  "hand": true
+ },
+ "ticket": {
+  "size": [
+   0.2,
+   0.09,
+   0.01
+  ],
+  "what": "ticket / token / receipt / lottery slip (label = text)",
+  "words": [
+   "ticket",
+   "tickets",
+   "coupon",
+   "token",
+   "receipt",
+   "raseed",
+   "parchi",
+   "slip",
+   "lottery"
+  ],
+  "hand": true
+ },
+ "bank_card": {
+  "size": [
+   0.17,
+   0.11,
+   0.01
+  ],
+  "what": "bank / credit / ID card",
+  "words": [
+   "card",
+   "cards",
+   "debit",
+   "credit",
+   "atm"
+  ],
+  "hand": true
+ },
+ "garland": {
+  "size": [
+   0.36,
+   0.42,
+   0.06
+  ],
+  "what": "marigold flower garland (mala)",
+  "words": [
+   "garland",
+   "mala",
+   "haar",
+   "marigold",
+   "genda",
+   "flower",
+   "flowers",
+   "phool",
+   "phoolon",
+   "phoolo"
+  ],
+  "hand": true
+ },
+ "chai_glass": {
+  "size": [
+   0.075,
+   0.11,
+   0.075
+  ],
+  "what": "glass of chai / cup of tea or coffee",
+  "words": [
+   "chai",
+   "tea",
+   "cup",
+   "glass",
+   "coffee",
+   "cutting"
+  ],
+  "hand": true
+ },
+ "book": {
+  "size": [
+   0.22,
+   0.29,
+   0.05
+  ],
+  "what": "book / ledger / diary (label = title)",
+  "words": [
+   "book",
+   "books",
+   "ledger",
+   "diary",
+   "notebook",
+   "kitab",
+   "kitaab",
+   "bahi",
+   "khata"
+  ],
+  "hand": true
+ },
+ "shopping_cart": {
+  "size": [
+   1.0,
+   1.1,
+   0.6
+  ],
+  "what": "shopping cart / trolley",
+  "words": [
+   "cart",
+   "carts",
+   "trolley",
+   "trolleys",
+   "trolly"
+  ]
  }
 }
