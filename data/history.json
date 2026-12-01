@@ -2882,6 +2882,22 @@
       "tag": "vid-20261201-151853-en-the-susan-b-anthony-dollar-c",
       "status": "queued",
       "created": "2026-12-01T15:31+05:30"
+    },
+    {
+      "id": "20261201-175106-en-menu-price-anchoring",
+      "title": "Why The Menu Hides A Pricey Dish",
+      "topic": "Menu price anchoring",
+      "canonical_en": "Why do restaurants print menus with an expensive dish at the top (price anchoring)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "That forty-dollar steak exists so nobody will order it.",
+      "duration": 60.87,
+      "storyboard": "claude",
+      "tag": "vid-20261201-175106-en-menu-price-anchoring",
+      "status": "queued",
+      "created": "2026-12-01T18:40+05:30"
     }
   ],
   "version": 2,

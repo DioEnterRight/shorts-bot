@@ -1386,6 +1386,17 @@
       "video_id": "20261201-151853-en-the-susan-b-anthony-dollar-c",
       "status": "produced",
       "created": "2026-12-01T15:31+05:30"
+    },
+    {
+      "canonical_en": "Why do restaurants print menus with an expensive dish at the top (price anchoring)?",
+      "question": "Why does the menu have a dish nobody orders?",
+      "hook": "The most expensive dish on the menu is there so you won't order it.",
+      "angle": "A diner owner adds a $40 steak that sells almost never, and the $22 steak starts selling. We follow one customer's choice in the diner. This is anchoring, a different mechanism from the decoy effect we already covered.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-175106-en-menu-price-anchoring",
+      "status": "produced",
+      "created": "2026-12-01T18:40+05:30"
     }
   ],
   "backlog": [
@@ -1598,36 +1609,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-11-29T11:04+05:30"
-    },
-    {
-      "canonical_en": "Why do restaurants print menus with an expensive dish at the top (price anchoring)?",
-      "title": "Why The Menu Hides A Pricey Dish",
-      "question": "Why does the menu have a dish nobody orders?",
-      "hook": "The most expensive dish on the menu is there so you won't order it.",
-      "angle": "A diner owner adds a $40 steak that sells almost never, and the $22 steak starts selling. We follow one customer's choice in the diner. This is anchoring, a different mechanism from the decoy effect we already covered.",
-      "why_care": "It's a trick you can spot the next time you eat out.",
-      "payoff": "The $40 steak earned its keep without ever being cooked.",
-      "visual_moments": [
-        "A menu where the top price glows and the middle price looks small",
-        "A waiter carrying the middle-priced plate again and again",
-        "A cook looking sadly at an untouched $40 steak"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks On Your Table",
-      "hook_type": "paradox",
-      "research_basis": "Evergreen. This is anchoring research (Tversky and Kahneman). Menu-engineering effects are well supported, but exact sales uplift numbers should not be quoted.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:31+05:30"
     },
     {
       "canonical_en": "Why did Napoleon III's Paris pay in 'the same coin' while the Latin Monetary Union broke up over cheap coins?",
