@@ -1353,6 +1353,17 @@
       "video_id": "20261201-072100-en-gresham-s-law",
       "status": "produced",
       "created": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "Why do stores put the milk at the very back?",
+      "question": "Why is the most common item always the hardest to find?",
+      "hook": "You walk past a thousand things you don't need to find the one you do.",
+      "angle": "Explains the 'forced path' strategy in retail design.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261201-093716-en-why-stores-put-the-milk-at-t",
+      "status": "produced",
+      "created": "2026-12-01T09:47+05:30"
     }
   ],
   "backlog": [
@@ -1535,36 +1546,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why do stores put the milk at the very back?",
-      "title": "The Long Walk For Milk",
-      "question": "Why is the most common item always the hardest to find?",
-      "hook": "You walk past a thousand things you don't need to find the one you do.",
-      "angle": "Explains the 'forced path' strategy in retail design.",
-      "why_care": "Reveals the hidden architecture of the grocery store.",
-      "payoff": "You came for milk, but you left with a cart full of things you never intended to buy.",
-      "visual_moments": [
-        "A shopper walking a long winding path",
-        "A milk carton at the back of the store",
-        "A full shopping cart"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Retail Secrets",
-      "hook_type": "why",
-      "research_basis": "Retail store layout psychology",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-11-29T11:04+05:30"
     },
     {
       "canonical_en": "Why do companies change their logo colors to make you spend more?",

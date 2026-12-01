@@ -2812,6 +2812,22 @@
       "tag": "vid-20261201-072100-en-gresham-s-law",
       "status": "queued",
       "created": "2026-12-01T07:31+05:30"
+    },
+    {
+      "id": "20261201-093716-en-why-stores-put-the-milk-at-t",
+      "title": "The Long Walk For Milk",
+      "topic": "Why stores put the milk at the back",
+      "canonical_en": "Why do stores put the milk at the very back?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "The thing you buy most is the thing stores hide furthest away.",
+      "duration": 50.83,
+      "storyboard": "auto",
+      "tag": "vid-20261201-093716-en-why-stores-put-the-milk-at-t",
+      "status": "queued",
+      "created": "2026-12-01T09:47+05:30"
     }
   ],
   "version": 2,
