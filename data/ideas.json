@@ -1342,6 +1342,17 @@
       "video_id": "20261201-061610-en-the-cobra-effect",
       "status": "produced",
       "created": "2026-12-01T07:19+05:30"
+    },
+    {
+      "canonical_en": "What is Gresham's law, and why do people spend bad coins and hoard good ones?",
+      "question": "Why do people keep the good coin and spend the bad one?",
+      "hook": "When two coins are worth the same, everyone spends the worse one.",
+      "angle": "You are a shopper holding one full-silver coin and one shaved coin. Both buy the same loaf, so you spend the shaved one. The diner scene escalates until the good coins vanish from the street.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261201-072100-en-gresham-s-law",
+      "status": "produced",
+      "created": "2026-12-01T07:31+05:30"
     }
   ],
   "backlog": [
@@ -1644,6 +1655,156 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-01T07:19+05:30"
+    },
+    {
+      "canonical_en": "Why do restaurants print menus with an expensive dish at the top (price anchoring)?",
+      "title": "Why The Menu Hides A Pricey Dish",
+      "question": "Why does the menu have a dish nobody orders?",
+      "hook": "The most expensive dish on the menu is there so you won't order it.",
+      "angle": "A diner owner adds a $40 steak that sells almost never, and the $22 steak starts selling. We follow one customer's choice in the diner. This is anchoring, a different mechanism from the decoy effect we already covered.",
+      "why_care": "It's a trick you can spot the next time you eat out.",
+      "payoff": "The $40 steak earned its keep without ever being cooked.",
+      "visual_moments": [
+        "A menu where the top price glows and the middle price looks small",
+        "A waiter carrying the middle-priced plate again and again",
+        "A cook looking sadly at an untouched $40 steak"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks On Your Table",
+      "hook_type": "paradox",
+      "research_basis": "Evergreen. This is anchoring research (Tversky and Kahneman). Menu-engineering effects are well supported, but exact sales uplift numbers should not be quoted.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "Why did Napoleon III's Paris pay in 'the same coin' while the Latin Monetary Union broke up over cheap coins?",
+      "title": "The Coin That Broke A Treaty",
+      "question": "How did a few cheap coins break a European money union?",
+      "hook": "Five countries shared one money, and Italy's cheap coins wrecked it.",
+      "angle": "A little-known pre-euro currency union (1865) that fell apart partly because debased coins crossed borders, which is Gresham's law at national scale.",
+      "why_care": "It's a story that came before the euro and has odd echoes of the euro's problems.",
+      "payoff": "Europe's first shared money died of the same trick as one shaved coin.",
+      "visual_moments": [
+        "Five flags feeding coins into one giant purse",
+        "Cheap coins flooding across a border post",
+        "The purse splitting into pieces"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Money Gone Wrong",
+      "hook_type": "story",
+      "research_basis": "Background knowledge on the Latin Monetary Union (1865, France, Belgium, Italy, Switzerland; Greece joined later). Details need checking before scripting.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 8,
+        "visual": 6,
+        "clarity": 6,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",
+      "title": "Why Banks Pay You To Wait",
+      "question": "Why does a bank pay more if you can't touch your money?",
+      "hook": "A bank will pay you extra just for not touching your own money.",
+      "angle": "You are a baker with savings. A banker explains that locked money is money he can lend for longer without worrying about a run on the bank. We show the vault, the queue and the loan.",
+      "why_care": "It shows how a bank works inside and why bank runs happen.",
+      "payoff": "You weren't paid for waiting. You were paid for letting him sleep.",
+      "visual_moments": [
+        "A line of people at the bank window versus one person handing over a locked box",
+        "A vault with a door that stays shut while loans go out",
+        "A calm banker versus a banker facing a crowd"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Where Your Money Really Goes",
+      "hook_type": "paradox",
+      "research_basis": "Evergreen. This is standard banking mechanics. It is educational only and gives no personal financial advice.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "Why do prices end in .99, and where did the habit start?",
+      "title": "Why Nothing Costs A Full Dollar",
+      "question": "Why does everything cost 99 cents?",
+      "hook": "A penny less changed how stores sold everything.",
+      "angle": "A tiny story about a clerk who has to open the till to give one penny of change. It combines two real reasons, left-digit bias and a cash-handling story that is partly legend, and labels the legend as one.",
+      "why_care": "People see .99 prices every day, and the real reason is stranger than 'it looks cheaper'.",
+      "payoff": "The penny of change was never really the point.",
+      "visual_moments": [
+        "A price tag flipping from $1.00 to $0.99 as the crowd surges in",
+        "A clerk ringing the till and handing out one penny",
+        "A giant '9' towering over a small '1'"
+      ],
+      "fact_status": "disputed",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks On Your Table",
+      "hook_type": "why",
+      "research_basis": "Evergreen. Left-digit bias is documented. The 'stop clerks pocketing cash' origin is commonly told but disputed, so frame it as 'legend says'.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 4,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "Why is a 'sold out' sign so effective at making you buy (scarcity effect)?",
+      "title": "The Sign That Empties Every Shelf",
+      "question": "Why do we want things more when only a few are left?",
+      "hook": "Put up a 'last one' sign and the shelf empties by noon.",
+      "angle": "A grocer puts out two identical crates of apples. One has a 'only a few left' sign. We watch the customers flock to it. It's based on the classic cookie-jar scarcity experiment (Worchel 1975).",
+      "why_care": "It's a quick way to notice the pressure in every shop and online store.",
+      "payoff": "The fruit was identical. Only the sign was different.",
+      "visual_moments": [
+        "Two identical crates, one swarmed by customers",
+        "A hand grabbing the last apple as the crowd gasps",
+        "A shopkeeper flipping the sign back to 'plenty'"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks On Your Table",
+      "hook_type": "paradox",
+      "research_basis": "Evergreen. The Worchel, Lee and Adewole cookie jar study (1975) is documented, and it is a different effect from decoy or reciprocity.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 4,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-01T07:31+05:30"
     }
   ]
 }

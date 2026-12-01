@@ -2789,6 +2789,22 @@
       "tag": "vid-20261201-061610-en-the-cobra-effect",
       "status": "queued",
       "created": "2026-12-01T07:19+05:30"
+    },
+    {
+      "id": "20261201-072100-en-gresham-s-law",
+      "title": "Why Good Money Disappears From Your Pocket",
+      "topic": "Gresham's law",
+      "canonical_en": "What is Gresham's law, and why do people spend bad coins and hoard good ones?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Two coins buy the same loaf, so everyone spends the worse one.",
+      "duration": 57.07,
+      "storyboard": "claude",
+      "tag": "vid-20261201-072100-en-gresham-s-law",
+      "status": "queued",
+      "created": "2026-12-01T07:31+05:30"
     }
   ],
   "version": 2,
