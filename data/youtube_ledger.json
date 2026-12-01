@@ -391,6 +391,12 @@
       "video_id": "utq0b376N4Y",
       "local_id": "20261130-174032-en-the-dollar-auction-trap",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-01T00:01:40+00:00",
+      "video_id": "FUuUedT8K-Q",
+      "local_id": "20261201-031617-en-why-shops-stopped-haggling",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -553,6 +559,10 @@
     {
       "ts": "2026-11-30T13:28:06+00:00",
       "local_id": "20261130-174032-en-the-dollar-auction-trap"
+    },
+    {
+      "ts": "2026-12-01T00:01:40+00:00",
+      "local_id": "20261201-031617-en-why-shops-stopped-haggling"
     }
   ],
   "attempts": [
@@ -754,6 +764,11 @@
     {
       "ts": "2026-11-30T13:28:06+00:00",
       "local_id": "20261130-174032-en-the-dollar-auction-trap",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-01T00:01:40+00:00",
+      "local_id": "20261201-031617-en-why-shops-stopped-haggling",
       "result": "ok"
     }
   ],
@@ -1028,5 +1043,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-11-30T21:32:10+00:00"
+  "last_reconcile": "2026-12-01T00:01:40+00:00"
 }
