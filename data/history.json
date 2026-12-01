@@ -2928,8 +2928,15 @@
       "storyboard": "claude",
       "studio_error": "TimeoutExpired: Command '['npx', 'remotion', 'render', 'src/index.ts', 'Video', '/home/runner/work/shorts-bot/shorts-bot/out/20261201-205532-en-the-latin-monetary-union/picture.mp4', '--codec', 'h264', '--gl=swangle', '--color-space=bt709', '--concurrency=100%', '--timeout=240000', '--log=error']' timed out after 3600 seconds",
       "tag": "vid-20261201-205532-en-the-latin-monetary-union",
-      "status": "queued",
-      "created": "2026-12-01T22:48+05:30"
+      "status": "published",
+      "created": "2026-12-01T22:48+05:30",
+      "slot": "2026-12-01 23:30",
+      "ig_media_id": "17935372434164243",
+      "ig_link": "https://www.instagram.com/reel/DgaoxGKTxk4/",
+      "ig_state": "posted",
+      "yt_video_id": "2mDrUSnWX-E",
+      "yt_state": "posted",
+      "published_at": "2026-12-02T00:06+05:30"
     }
   ],
   "version": 2,
