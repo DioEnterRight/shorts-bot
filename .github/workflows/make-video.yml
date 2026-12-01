@@ -84,10 +84,11 @@ jobs:
         if: env.TEST != 'true'
         run: npm install -g @anthropic-ai/claude-code@2.1.332   # pinned; update deliberately
 
-      - name: Collect stats from Instagram / YouTube
+      - name: Collect stats from Instagram / YouTube (+ weekly audience languages)
         if: env.TEST != 'true' && needs.gate.outputs.stats == 'true'   # once a day (04-05 IST) is plenty
         continue-on-error: true
         env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

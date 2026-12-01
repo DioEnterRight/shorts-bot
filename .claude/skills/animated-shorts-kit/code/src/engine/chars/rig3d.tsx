@@ -18,7 +18,7 @@ export type P3 = {who: Who | string; p: [number, number, number]; act?: Act3; ex
 
 // skeleton (metres, before Look.scale): the head centre stays where the old cut-out rig had it (camera framing unchanged)
 export const SK3 = {FOOT: 0.04, SHIN: 0.19, THIGH: 0.19, HIPX: 0.065, BODY_B: -0.07, BODY_T: 0.55, BODY_R: 0.185, SHX: 0.155, SHY: 0.41,
-  UA: 0.2, FA: 0.19, HAND: 0.05, NECK: 0.5, HC: 0.19, HEAD: 0.268, LIMB: 0.021};
+  UA: 0.2, FA: 0.19, HAND: 0.033, NECK: 0.5, HC: 0.19, HEAD: 0.268, LIMB: 0.021};
 const HIP_H = SK3.FOOT + SK3.SHIN + SK3.THIGH;
 
 type Arm = [number, number, number, number];   // pitch forward, roll out, yaw in, elbow bend (rad)
@@ -30,19 +30,21 @@ const S = Math.sin, C = Math.cos, lerp = (a: number, b: number, k: number) => a 
 const A = (p: number, r: number, y: number, e: number): Arm => [p, r, y, e];
 const REST: Arm = A(0.08, 0.14, 0, 0.18);
 
-function base(T: number, s: number): Pose3 {   // breathing idle: tiny sway, arms follow the breath
-  const b = S(T * TAU / 3.4 + s);
-  return {bob: 0.006 * b, lean: 0.015 * S(T * 0.7 + s), tilt: 0.02 * S(T * 0.5 + s * 2), twist: 0, hy: 0.04 * S(T * 0.4 + s), hp: 0.02 * b, hr: 0.03 * S(T * 0.6 + s),
-    aL: A(0.08 + 0.02 * b, 0.14, 0, 0.18), aR: A(0.08 + 0.02 * b, 0.14, 0, 0.18), lL: [0, 0], lR: [0, 0], sq: 1, mouth: null, look: [0, 0]};
+function base(T: number, s: number): Pose3 {   // breathing idle: tiny sway, slow weight shift, arms follow the breath
+  const b = S(T * TAU / 3.4 + s), w = S(T * TAU / 7.3 + s * 1.7);
+  return {bob: 0.006 * b, lean: 0.015 * S(T * 0.7 + s), tilt: 0.02 * S(T * 0.5 + s * 2) + 0.012 * w, twist: 0.03 * w, hy: 0.04 * S(T * 0.4 + s), hp: 0.02 * b, hr: 0.03 * S(T * 0.6 + s) - 0.015 * w,
+    aL: A(0.08 + 0.02 * b, 0.14 + 0.02 * w, 0, 0.18), aR: A(0.08 + 0.02 * b, 0.14 - 0.02 * w, 0, 0.18), lL: [0.02 * Math.max(0, w), 0.04 * Math.max(0, w)], lR: [0.02 * Math.max(0, -w), 0.04 * Math.max(0, -w)], sq: 1 + 0.006 * b, mouth: null, look: [0, 0]};
 }
 type Ctx = {t: number; T: number; s: number};   // t = seconds since the action started, T = global seconds, s = seed
-const pop = (t: number, d = 0.25) => sm(t / d);   // gesture comes in over ~0.25 s, then holds
+/** gesture comes in over ~d s with a small overshoot and settle (cartoon follow-through), then holds */
+const pop = (t: number, d = 0.25) => { const u = cl(t / (d * 1.35)); const b = 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2); return u >= 1 ? 1 : b; };
 
 const ACTS: Record<Act3, (c: Ctx, p: Pose3) => void> = {
   idle: () => {},
   talk: ({t, T, s}, p) => { const g = S(T * 4.2 + s); p.aR = A(0.5 + 0.15 * g, 0.35, 0.2, 1.1 + 0.25 * S(T * 3.1 + s)); p.hp += 0.04 * S(T * 5 + s); p.hy += 0.05 * S(T * 1.3); void t; },
   walk: ({T}, p) => { const ph = T * TAU * 1.7; p.lL = [0.45 * S(ph), 0.5 * cl(-S(ph - 0.6), 0, 1) + 0.08]; p.lR = [-0.45 * S(ph), 0.5 * cl(S(ph - 0.6), 0, 1) + 0.08];
-    p.aL = A(-0.4 * S(ph), 0.12, 0, 0.25); p.aR = A(0.4 * S(ph), 0.12, 0, 0.25); p.bob = 0.025 * Math.abs(S(ph)); p.lean = 0.05; },
+    p.aL = A(-0.4 * S(ph), 0.12, 0, 0.25 + 0.15 * cl(S(ph))); p.aR = A(0.4 * S(ph), 0.12, 0, 0.25 + 0.15 * cl(-S(ph))); p.bob = 0.025 * Math.abs(S(ph)); p.lean = 0.05;
+    p.twist = 0.08 * S(ph); p.hy -= 0.06 * S(ph); p.tilt = 0.025 * S(ph); p.hp += 0.03 * C(2 * ph); },
   run: ({T}, p) => { const ph = T * TAU * 2.6; p.lL = [0.8 * S(ph), 1.1 * cl(-S(ph - 0.5), 0, 1) + 0.2]; p.lR = [-0.8 * S(ph), 1.1 * cl(S(ph - 0.5), 0, 1) + 0.2];
     p.aL = A(-0.8 * S(ph), 0.15, 0, 1.4); p.aR = A(0.8 * S(ph), 0.15, 0, 1.4); p.bob = 0.05 * Math.abs(S(ph)); p.lean = 0.22; },
   point: ({t}, p) => { const k = pop(t); p.aR = A(lerp(0.08, 1.45, k), lerp(0.14, 0.25, k), 0, 0.05); p.lean = -0.03 * k; p.hr = 0.06 * k; },
@@ -130,11 +132,19 @@ const stressed = (w: string) => w.length >= 7 || /[!?]$/.test(w) || (w.length > 
 /** the full per-frame state of one character (shared by renderer and checkers) */
 export function frame3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): Frame3 {
   const L = LOOKS[c.who as Who] as Look, s = c.seed ?? ((c.who as string).length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7), T = f / 30, t = (c.lf ?? f) / 30;
-  let pose = actPose(c.act, t, T, s);
-  if (c.from && (c.k ?? 1) < 1) pose = blendPose(actPose(c.from.act, t + 1, T, s), pose, sm(c.k ?? 1));
+  const poseAt = (dt: number) => { let q = actPose(c.act, t - dt, T - dt, s);
+    if (c.from && (c.k ?? 1) < 1) { const kk = cl((c.k ?? 1) - dt * 3); q = blendPose(actPose(c.from.act, t + 1 - dt, T - dt, s), q, sm(kk)); }
+    return q; };
+  let pose = poseAt(0);
+  { const lag = poseAt(0.1);   // follow-through: the head lags the body a little, so moves read soft, not robotic
+    pose.hp = lerp(pose.hp, lag.hp, 0.4); pose.hy = lerp(pose.hy, lag.hy, 0.4); pose.hr = lerp(pose.hr, lag.hr, 0.4); }
   const camYaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   let yaw = camYaw;
   const sp = vel ? Math.hypot(vel.x, vel.z) : 0;
+  if (vel && (c.act === 'walk' || c.act === 'run' || c.act === 'tiredWalk')) {   // stride grows with the speed (eases in / out with the move)
+    const amp = sm(cl(sp / (c.act === 'run' ? 0.05 : 0.022)));
+    if (amp < 1) pose = blendPose(actPose('idle', t, T, s), pose, amp);
+  }
   if (vel && sp > 0.0015) yaw = Math.atan2(vel.x, vel.z) * 0.8 + camYaw * 0.2;   // walkers face where they go (3/4 to camera)
   else if (c.gaze && c.gaze !== 'cam') {
     const ty = Math.atan2(c.gaze[0] - c.p[0], c.gaze[2] - c.p[2]); let d = ty - camYaw; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
@@ -214,8 +224,29 @@ const ink = (w: number) => { if (!INKM.has(w)) INKM.set(w, new THREE.ShaderMater
 const RAMP3 = (() => { const d = new Uint8Array([128, 126, 150, 255, 200, 196, 210, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 void LOOK_RAMP;
 const MAT = new Map<string, THREE.Material>();
-/** FLAT 2D look (reference: drawn characters in a 3D world): unlit fills, exact colours, ink hull outlines - no 3D shading */
-const toon = (col: string, map?: THREE.Texture | null) => { const k = col + (map?.uuid ?? ''); if (!MAT.has(k)) MAT.set(k, new THREE.MeshBasicMaterial({color: col, map: map ?? null, toneMapped: false})); return MAT.get(k)!; };
+/** scene light on the drawn characters, set once per frame by the renderer (render/Video.tsx -> setCharLight):
+ *  tint = the time of day's light colour on the flat paint, lightV = key light direction in view space */
+export const CHAR_U = {uTint: {value: new THREE.Color(1, 1, 1)}, uLightV: {value: new THREE.Vector3(0.4, 0.6, 0.7).normalize()}, uShade: {value: 0.8}};
+/** FLAT 2D look (reference: drawn characters in a 3D world): exact paint colours and ink outlines, no 3D gradients.
+ *  Like the references, the paint takes the scene's light colour and ONE hard cel shadow band on the side away from
+ *  the key light (no smooth shading: it stays a drawing, lit by the set it stands in). */
+const celFlat = (m: THREE.MeshBasicMaterial) => {
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, CHAR_U);
+    sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vNrmV;\nvoid main() {')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n\tvNrmV = normalize( normalMatrix * normal );');
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 uTint;\nuniform vec3 uLightV;\nuniform float uShade;\nvarying vec3 vNrmV;\nvoid main() {')
+      .replace('#include <opaque_fragment>', 'float nl = dot( normalize( vNrmV ), normalize( uLightV ) );\n\toutgoingLight *= uTint * mix( uShade, 1.0, smoothstep( -0.12, -0.02, nl ) );\n\t#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => 'celFlat';
+  return m;
+};
+const toon = (col: string, map?: THREE.Texture | null) => { const k = col + (map?.uuid ?? ''); if (!MAT.has(k)) MAT.set(k, celFlat(new THREE.MeshBasicMaterial({color: col, map: map ?? null, toneMapped: false}))); return MAT.get(k)!; };
+/** called once per frame before the characters draw: light colour of the time of day + key light direction */
+export function setCharLight(tint: THREE.ColorRepresentation, sunWorld: THREE.Vector3, camera: THREE.Camera, shade = 0.8) {
+  CHAR_U.uTint.value.set(tint); CHAR_U.uShade.value = shade;
+  camera.updateMatrixWorld(); CHAR_U.uLightV.value.copy(sunWorld).normalize().transformDirection(camera.matrixWorldInverse);
+}
 void RAMP3;
 const G = {
   head: new THREE.SphereGeometry(1, 40, 28),
@@ -233,22 +264,22 @@ const G = {
 const Ink: React.FC<{g: THREE.BufferGeometry; w: number}> = ({g, w}) => <mesh geometry={g} material={ink(w)} />;
 
 const Hat: React.FC<{L: Look; R: number}> = ({L, R}) => {
-  const c = L.hatCol ?? '#5a4a3a', band = L.hatBand ?? INK3, y = R * 0.62, m = toon(c), mb = toon(band);
+  const c = L.hatCol ?? '#5a4a3a', band = L.hatBand ?? INK3, y = R * 0.7, m = toon(c), mb = toon(band);
   const cyl = (r0: number, r1: number, h: number, yy: number, mat: THREE.Material, w = 0.008, seg = 28) => { const g = new THREE.CylinderGeometry(r0, r1, h, seg); return <group position={[0, yy, 0]}><mesh geometry={g} material={mat} castShadow /><Ink g={g} w={w} /></group>; };
   switch (L.hat) {
     case 'fedora': return <group rotation={[0, 0, 0.08]}>{cyl(R * 1.45, R * 1.45, 0.025, y, m)}{cyl(R * 0.72, R * 0.86, 0.2, y + 0.11, m)}{cyl(R * 0.87, R * 0.87, 0.045, y + 0.035, mb, 0.004)}</group>;
     case 'boater': return <group rotation={[0, 0, -0.1]}>{cyl(R * 1.35, R * 1.35, 0.02, y, m)}{cyl(R * 0.8, R * 0.8, 0.13, y + 0.07, m)}{cyl(R * 0.81, R * 0.81, 0.05, y + 0.04, mb, 0.004)}</group>;
     case 'tophat': return <group>{cyl(R * 1.2, R * 1.2, 0.02, y, m)}{cyl(R * 0.7, R * 0.7, 0.4, y + 0.21, m)}{cyl(R * 0.71, R * 0.71, 0.06, y + 0.05, mb, 0.004)}</group>;
-    case 'cap': return <group>{(() => { const g = new THREE.SphereGeometry(R * 1.06, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.45); return <group position={[0, R * 0.05, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; })()}
-      <mesh position={[0, R * 0.42, R * 0.95]} rotation={[0.25, 0, 0]} scale={[R * 0.9, 0.02, R * 0.6]} geometry={G.ball} material={m} /></group>;
+    case 'cap': return <group>{(() => { const g = new THREE.SphereGeometry(R * 1.06, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.34); return <group position={[0, R * 0.1, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; })()}
+      <mesh position={[0, R * 0.66, R * 0.78]} rotation={[0.35, 0, 0]} scale={[R * 0.8, 0.018, R * 0.45]} geometry={G.ball} material={m} /></group>;
     case 'chef': return <group>{cyl(R * 0.85, R * 0.85, 0.16, y + 0.05, toon('#f6f4f0'))}{[[-0.08, 0], [0.08, 0], [0, 0.06], [0, -0.06]].map(([x, z], i) => <group key={i} position={[x, y + 0.26, z]}><mesh geometry={G.ball} scale={[0.15, 0.13, 0.15]} material={toon('#f6f4f0')} /><Ink g={G.ball} w={0.05} /></group>)}</group>;
     case 'tricorn': return <group>{cyl(R * 1.35, R * 1.2, 0.08, y + 0.02, m, 0.008, 3)}{cyl(R * 0.7, R * 0.8, 0.16, y + 0.1, m)}<mesh position={[R * 0.5, y + 0.25, -R * 0.2]} rotation={[0, 0, -0.6]} scale={[0.04, 0.22, 0.02]} geometry={G.ball} material={toon('#f6f4f0')} /></group>;
-    case 'hardhat': return <group>{(() => { const g = new THREE.SphereGeometry(R * 1.08, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.5); return <group position={[0, R * 0.08, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; })()}{cyl(R * 1.25, R * 1.25, 0.02, R * 0.1, m)}</group>;
-    case 'bandana': case 'beret': { const g = new THREE.SphereGeometry(R * 1.07, 28, 12, 0, Math.PI * 2, 0, Math.PI * (L.hat === 'beret' ? 0.32 : 0.42));
+    case 'hardhat': return <group>{(() => { const g = new THREE.SphereGeometry(R * 1.08, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.36); return <group position={[0, R * 0.14, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; })()}{cyl(R * 1.22, R * 1.22, 0.02, R * 0.62, m)}</group>;
+    case 'bandana': case 'beret': { const g = new THREE.SphereGeometry(R * 1.07, 28, 12, 0, Math.PI * 2, 0, Math.PI * (L.hat === 'beret' ? 0.32 : 0.34));
       return <group position={[0, L.hat === 'beret' ? R * 0.15 : 0, 0]} rotation={[0, 0, L.hat === 'beret' ? 0.25 : 0]} scale={L.hat === 'beret' ? [1.15, 0.8, 1.15] : [1, 1, 1]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; }
     case 'gandhi': return <group position={[0, y + 0.03, 0]}><mesh scale={[R * 0.95, 0.09, R * 0.42]} geometry={G.ball} material={toon(c)} castShadow /><Ink g={G.ball} w={0.05} /></group>;
     case 'pagdi': return <group>{[0, 1, 2].map((i) => <group key={i} position={[0, y - 0.02 + i * 0.06, 0]} rotation={[0.1 * (i - 1), 0, 0.05 * i]}><mesh geometry={new THREE.TorusGeometry(R * (0.85 - i * 0.15), 0.06, 10, 28)} rotation={[Math.PI / 2, 0, 0]} material={m} castShadow /></group>)}{cyl(R * 0.55, R * 0.7, 0.1, y + 0.08, m)}</group>;
-    case 'cloche': { const g = new THREE.SphereGeometry(R * 1.1, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.55); return <group position={[0, R * 0.05, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; }
+    case 'cloche': { const g = new THREE.SphereGeometry(R * 1.1, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.4); return <group position={[0, R * 0.1, 0]}><mesh geometry={g} material={m} castShadow /><Ink g={g} w={0.008} /></group>; }
     default: return null;
   }
 };
@@ -258,7 +289,7 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
   const F = frame3(c, f, cam, vel), P = F.pose, hk = L.headK ?? 1, R = SK3.HEAD * hk, wd = L.wide ?? 1;
   const B = bonesOf(F, L);
   const r = (k: string) => ({position: B[k].p, rotation: B[k].r as any, scale: B[k].s ?? [1, 1, 1]} as any);
-  const faceM = React.useMemo(() => new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), []);
+  const faceM = React.useMemo(() => celFlat(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})), []);
   faceM.map = faceTex(L, F.expr, F.mouth, F.blink, F.look[0], F.look[1], F.brow); faceM.needsUpdate = true;
   const skin = toon(L.face ?? '#fbf7f0'), cloth = toon('#ffffff', clothesTex(String(c.who), L)), limb = toon(INK3), shoe = toon(L.shoe ?? '#2a1d1a'), hair = toon(L.hair === '#1c1418' || L.hair === '#2a1f1a' ? '#3a3038' : L.hair);
   const long = L.outfit === 'dress' || L.outfit === 'saree' || !!L.lungi;

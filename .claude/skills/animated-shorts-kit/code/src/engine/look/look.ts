@@ -38,6 +38,13 @@ export const LOOK_LIGHTS: Record<Tod, Light> = {
   candle: {sun: '#ffb060', sunI: 0.8, sunOff: [2, 6, 6], skyFill: '#4a3a5a', groundFill: '#3a2a20', hemiI: 0.6, amb: '#ffb070', ambI: 0.3},
 };
 
+/** light colour on the drawn characters per time of day (references: the flat paint takes the set's light - warm at
+ *  golden hour, blue-violet at night) and how dark their one cel shadow band is */
+export const CHAR_TINT: Record<Tod, string> = {day: '#ffffff', workshop: '#fbf4ea', indoor: '#fff6ec', interior: '#fff3e2', golden: '#ffe6c4',
+  sunset: '#ffd2b8', dusk: '#d8cdf0', night: '#aeb8e8', festive_night: '#d8bce8', neon_night: '#c8b0f0', storm: '#c8ccd8', candle: '#ffcc96'};
+export const CHAR_SHADE: Record<Tod, number> = {day: 0.84, workshop: 0.82, indoor: 0.82, interior: 0.82, golden: 0.78, sunset: 0.76, dusk: 0.78,
+  night: 0.8, festive_night: 0.8, neon_night: 0.8, storm: 0.82, candle: 0.74};
+
 /** colours are used as given (no harmonising) */
 export const lookPal = (c: string) => c;
 export const lookColor = (c: THREE.ColorRepresentation) => new THREE.Color(c);

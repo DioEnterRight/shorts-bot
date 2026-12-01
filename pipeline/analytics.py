@@ -5,8 +5,8 @@ data/analytics.json (versioned):
   videos[<id>]: video_id, language, topic, theme, published_at, last_update,
                 views {yt, ig}, views_day7 {yt, ig}, metrics {...all platform numbers...}
 """
-from . import instagram, youtube
-from .common import DATA, env, load_history, log, now_ist, parse_time, read_json, save_history, write_json
+from . import audience, instagram, youtube
+from .common import DATA, env, load_config, load_history, log, now_ist, parse_time, read_json, save_history, write_json
 
 PATH = DATA / "analytics.json"
 VERSION = 1
@@ -111,6 +111,10 @@ def main():
     finally:
         save(a)
         save_history(history)
+    try:
+        audience.refresh(load_config())   # weekly: which language each upload slot gets (data/audience.json)
+    except Exception as e:  # noqa: BLE001  (never stops the stats run)
+        log(f"audience update skipped: {e}", "WARN")
 
 
 if __name__ == "__main__":

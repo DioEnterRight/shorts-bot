@@ -45,6 +45,10 @@ schedule:
   first: "00:30"             # time of the first upload of the day; the rest follow every_minutes
   language: en               # every upload is in this language...
   language_at: {"09:30": hi} # ...except these upload times (add more: {"09:30": hi, "21:30": hi})
+  language_by_audience: true # weekly: each slot gets the language whose audience (YouTube views + Instagram followers
+                             # by country) is most awake at that hour -> data/audience.json. Needs 300+ views/followers;
+                             # until then (or if false) the two lines above decide.
+  min_slots_each: 1          # with language_by_audience: always keep at least this many Hindi AND English slots a day
   make_ahead: 2              # keep the next 2 uploads ready (raise it if posts ever go out late)
   make_per_run: 1            # each hourly Make run makes at most this many videos
 

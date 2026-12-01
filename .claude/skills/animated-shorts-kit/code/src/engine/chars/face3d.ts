@@ -39,7 +39,7 @@ export function faceTex(L: Look, expr: Expr3, mouth: Mouth | null, blink: boolea
   const key = `face:${browLift}:${L.mask}:${L.glasses}:${L.mustache}:${L.hair}:${expr}:${m}:${ex}:${lx}:${ly}`;
   return mkTex(key, 512, 512, (g) => {
     const W = 512, ink = INK3, cx = W / 2, ey = 236, dx = 62 + 0, px = lx * 7, py = ly * 6;
-    g.translate(cx, 270); g.scale(1.42, 1.42); g.translate(-cx, -270);   // reference faces: features large on the ball
+    g.translate(cx, 270); g.scale(1.26, 1.26); g.translate(-cx, -270);   // reference faces: clear features, the ball stays mostly skin
     g.strokeStyle = ink; g.fillStyle = ink;
     if (L.mask) {   // robber's eye mask: a dark band with two white eye holes (the eyes are drawn on top)
       g.fillStyle = '#26222c'; g.beginPath(); g.moveTo(cx - 150, ey - 40); g.quadraticCurveTo(cx, ey - 62, cx + 150, ey - 40); g.lineTo(cx + 142, ey + 38);
@@ -73,11 +73,12 @@ export function faceTex(L: Look, expr: Expr3, mouth: Mouth | null, blink: boolea
     else if (F.b === 'knit') { for (const s of [-1, 1]) { const x = cx + s * dx; g.beginPath(); g.moveTo(x - s * 24, by + 10); g.quadraticCurveTo(x, by - 10, x + s * 20, by + 2); g.stroke(); } }
     else if (F.b === 'smug') { brow(-1, 0, by + 2); const x = cx + dx; g.beginPath(); g.moveTo(x - 22, by - 6); g.quadraticCurveTo(x, by - 24, x + 22, by - 10); g.stroke(); }
     // mustache
-    if (L.mustache) { g.fillStyle = L.hair === '#e6e2dc' || L.hair === '#d8d4dc' ? '#9a96a4' : '#2a2024'; g.beginPath(); g.moveTo(cx, 312);
+    if (L.mustache) { g.save(); g.translate(cx, 318); g.scale(0.72, 0.8); g.translate(-cx, -318);   // reference moustaches: about a third of the face
+      g.fillStyle = L.hair === '#e6e2dc' || L.hair === '#d8d4dc' ? '#9a96a4' : '#2a2024'; g.beginPath(); g.moveTo(cx, 312);
       g.bezierCurveTo(cx - 20, 292, cx - 70, 296, cx - 78, 330); g.quadraticCurveTo(cx - 40, 322, cx, 330); g.quadraticCurveTo(cx + 40, 322, cx + 78, 330); g.bezierCurveTo(cx + 70, 296, cx + 20, 292, cx, 312); g.fill();
-      g.lineWidth = 5; g.strokeStyle = ink; g.stroke(); g.fillStyle = ink; }
+      g.lineWidth = 5; g.strokeStyle = ink; g.stroke(); g.fillStyle = ink; g.restore(); }
     // mouth
-    const my = L.mustache ? 352 : 330; g.lineWidth = 10; g.strokeStyle = ink;
+    const my = L.mustache ? 344 : 330; g.lineWidth = 10; g.strokeStyle = ink;
     const teethBox = (w: number, h: number, open: boolean) => { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(cx - w / 2, my - h / 2, w, h, open ? h / 2 : 10); g.fill(); g.lineWidth = 8; g.stroke();
       g.lineWidth = 4; g.beginPath(); g.moveTo(cx - w / 2 + 6, my); g.lineTo(cx + w / 2 - 6, my); for (let k = 1; k < 5; k++) { const x = cx - w / 2 + (w * k) / 5; g.moveTo(x, my - h / 2 + 3); g.lineTo(x, my + h / 2 - 3); } g.stroke(); g.fillStyle = ink; };
     if (m === 'line') { g.beginPath(); g.moveTo(cx - 26, my); g.lineTo(cx + 26, my); g.stroke(); }

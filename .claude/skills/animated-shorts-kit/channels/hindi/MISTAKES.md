@@ -101,6 +101,13 @@ Each entry: what went wrong -> the rule now.
 
 - M53 Two pop-ups on screen at once overlapped (a ₹ card hid the calendar) -> pop-ups on screen together never
   overlap; the placer moves the later one.
+- M54 Hats and cap brims covered the eyes (the face is the acting) -> every hat sits above the brows; check the eyes
+  are visible in a close-up still of every hatted character.
+- M55 Characters glowed full-bright white at night / in candle light, pasted on the set -> the flat paint takes the
+  time of day's light colour and one hard cel shadow band (`CHAR_TINT`, `setCharLight`); still no smooth 3D shading.
+- M56 Gestures snapped on and stopped dead, walks started at full stride -> gestures ease in with a small overshoot
+  and settle, the head follows ~0.1 s behind the body, actions cross-fade over 1/3 s, the stride grows with the
+  walking speed. Never hand-edit poses to "fix" a pop: fix the timing.
 
 ## Who enforces what (a free model is never the only check)
 - CODE, every real video, before upload: schema + validator (ids, counts, names, plurals, object beats, languages),
@@ -126,4 +133,5 @@ Each entry: what went wrong -> the rule now.
 15. Is the hook or end question generic, a fact invented, or a story copied from the example (M45, M48, M49)?
 16. Same pose/expression/framing repeated, or a listener talking (M46, M47)?
 17. Do two pop-ups overlap each other (M53)?
+18. Is a hat hiding the eyes, or does a character glow white against a dark/warm set (M54, M55)?
 Any "yes" -> list it in "mistakes" with the beat and second, cap overall at 4, and give the fix. Only then score the rest.

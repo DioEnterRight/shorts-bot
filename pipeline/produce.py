@@ -10,7 +10,7 @@ import shutil
 import sys
 import time
 
-from . import allocation, analytics, brain, branding, ideas, languages, qc, schedule, studio, toon2d, voice
+from . import allocation, analytics, audience, brain, branding, ideas, languages, qc, schedule, studio, toon2d, voice
 from .common import DATA, OUT, ROOT, load_config, load_history, log, now_ist, run, save_history, slugify
 
 
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--theme", default=None, help="force a theme from config.yaml -> themes")
     args = ap.parse_args()
 
-    cfg = load_config()
+    cfg = audience.apply(load_config())   # slot languages from where the audience is (data/audience.json)
     if cfg.get("paused") and not args.test:
         log("Paused in config.yaml — nothing to do.")
         return

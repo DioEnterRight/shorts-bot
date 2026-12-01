@@ -22,8 +22,8 @@ export type PersonP = {
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
 };
-/** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
-export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
+/** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames (1/3 s: no pops) */
+export function seq(lf: number, list: [number, ActName, Expr?][], fade = 10): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
   let i = 0; while (i + 1 < list.length && list[i + 1][0] <= lf) i++;
   const [a, act, expr] = list[i], prev = i > 0 ? list[i - 1] : null;
   return {act, expr, lf: lf - a, from: prev ? {act: prev[1], expr: prev[2]} : undefined, k: prev ? cl((lf - a) / fade) : 1};

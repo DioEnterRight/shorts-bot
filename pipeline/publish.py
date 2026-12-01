@@ -18,7 +18,7 @@ import json
 import os
 import sys
 
-from . import instagram, schedule, youtube, yt_guard
+from . import audience, instagram, schedule, youtube, yt_guard
 from .common import OUT, load_config, load_history, log, now_ist, parse_time, run, save_history
 
 IG_DONE = {"posted", "manual_notified"}
@@ -183,7 +183,7 @@ def pick(cfg, history, now, force=False):
 
 
 def main():
-    cfg = load_config()
+    cfg = audience.apply(load_config())   # slot languages from where the audience is (data/audience.json)
     if cfg.get("paused"):
         log("Paused in config.yaml — not posting.")
         return

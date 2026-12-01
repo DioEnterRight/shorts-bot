@@ -75,6 +75,11 @@ schedule:
 - India time, 24-hour, always two digits (`"07:30"`, not `"7:30"` — the bot stops with a clear error on a typo).
 - **Fewer a day:** `every_minutes: 120` = 12 a day, `240` = 6, `480` = 3, `1440` = 1. **More Hindi:** add times to
   `language_at`, e.g. `{"09:30": hi, "21:30": hi}` (each must be one of the upload times). **All Hindi:** `language: hi`.
+- **Language by audience (on by default):** `language_by_audience: true` — once a week the stats run reads YouTube views
+  by country (last 28 days) and Instagram followers by country, and gives each upload time the language whose audience
+  is most awake then (Hindi = India/Pakistan/Nepal/Bangladesh, English = everyone else), keeping at least
+  `min_slots_each` of each. Result: `data/audience.json`. Until there are 300+ views/followers (or if it is `false`), the
+  `language` / `language_at` lines decide.
 - One Make run makes one video (~45–70 min). Runs never overlap, so a Make run that takes over an hour makes fewer
   than 24 a day: if posts start going out late or get skipped, use `every_minutes: 90` or `120`.
 - A slot can post up to one slot interval late (max 3 h). After that its video waits for the next slot of the same language.

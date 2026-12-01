@@ -8,19 +8,24 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {ContactShadows, SoftShadows} from '@react-three/drei';
 import * as THREE from 'three';
-import {LOOK_LIGHTS, LOOK_SKY, type Tod} from '../look/look';
+import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, CHAR_SHADE, type Tod} from '../look/look';
 import {PostFX} from '../look/inkPass';
 import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
 import {TOTAL, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
-import {Character3} from '../chars/rig3d';
+import {Character3, setCharLight} from '../chars/rig3d';
 import {WORDS, CAPS} from '@story/timeline';
 import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 export {TOTAL};
 
-const Rig: React.FC<{c: Cam}> = ({c}) => { const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c); return null; };   // characters live on a separate layer (NOINK)
+const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
+  const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c);
+  const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
+  setCharLight(CHAR_TINT[tod] ?? '#ffffff', new THREE.Vector3(...L.sunOff), camera, CHAR_SHADE[tod] ?? 0.8);   // drawn characters take the set's light
+  return null;
+};
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
 const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
@@ -64,7 +69,7 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
     <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.25, far: 450}}>
       <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
       {L.fog && <fog attach="fog" args={L.fog} />}
-      <Rig c={cc} />
+      <Rig c={cc} tod={tod} />
       <SoftShadows size={18} samples={12} focus={0.6} />
       <Lights at={cc.anchor} tod={tod} />
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}

@@ -115,8 +115,9 @@ def make_now(cfg, history, now):
 if __name__ == "__main__":   # workflow gates, cheap (only pyyaml): post -> due=true|false, make -> make=true|false stats=true|false
     import os
     import sys
+    from .audience import apply
     from .common import load_config, load_history, now_ist
-    cfg, now = load_config(), now_ist()
+    cfg, now = apply(load_config()), now_ist()
     if sys.argv[1:] == ["make"]:
         out = {"make": not cfg.get("paused") and make_now(cfg, load_history(), now), "stats": now.hour in (4, 5)}
     else:
