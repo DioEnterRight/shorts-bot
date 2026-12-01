@@ -8,8 +8,8 @@ Each entry: what went wrong -> the rule now.
 ## A. Look and characters
 - M01 Used the old skill's characters instead of the English reference design -> ONE character design for every
   video (big white ball head, dot eyes, thick brows, stick limbs, bean body). A story changes only clothes/accessories.
-- M02 Characters 3D-shaded, later still round 3D balls -> FLAT 2D paper cut-outs (soft shadow crescent, hand-inked
-  lines that vary along every stroke) in a lit, painted 3D world.
+- M02 Characters 3D-shaded, later still round 3D balls -> DRAWN 2D cards exactly like the owner's
+  animated-shorts-kit Full tier (brush lines, face light) in a lit, painted 3D world.
 - M03 Only 4-6 actions/expressions reused for every video -> pick from the full library, the one that fits the words.
 - M04 Animations at the wrong time / spammed -> one held pose per beat, at most ONE change, on the action word.
 - M05 Random mouth flapping -> mouth moves only for the person whose quoted words are being spoken, shaped by the
@@ -108,8 +108,8 @@ Each entry: what went wrong -> the rule now.
   overlap; the placer moves the later one.
 - M54 Hats and cap brims covered the eyes (the face is the acting) -> every hat sits above the brows; check the eyes
   are visible in a close-up still of every hatted character.
-- M55 Characters glowed full-bright white at night / in candle light, pasted on the set -> the flat paint takes the
-  time of day's light colour and one hard cel shadow band (`CHAR_TINT`, `setCharLight`); still no smooth 3D shading.
+- M55 Characters glowed full-bright white at night / in candle light, pasted on the set -> clothes take the time of
+  day's light colour (`CHAR_TINT`), faces the kit's face light.
 - M56 Gestures snapped on and stopped dead, walks started at full stride -> gestures ease in with a small overshoot
   and settle, the head follows ~0.1 s behind the body, actions cross-fade over 1/3 s, the stride grows with the
   walking speed. Never hand-edit poses to "fix" a pop: fix the timing.

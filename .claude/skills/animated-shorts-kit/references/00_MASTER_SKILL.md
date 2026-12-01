@@ -299,8 +299,8 @@ Check before sending: every `word:` exists in the line; 3 keys ≤ 4; one acting
 ### 6.1 Characters — one design for every video
 | part | value |
 |---|---|
-| paper | every character is a flat cut-out: squashed to 15 % depth toward the camera (`paperMatrix`), flat paint + ONE soft shadow crescent away from the key light (shadow = paint x skin [0.96 0.86 0.84] / cloth [0.64 0.66 0.74] / hair [0.62 0.62 0.70]) |
-| ink | HAND-INKED, every line varies (04_SHAPE_GUIDE section 5, measured on Ricks Clips): outlines f = 1 - 0.46 (normal . towards-light) (+0.12 facing down), >= 0.52 -> thin lit side, ~1.6x heavy shadow side (ratio 2.3-2.9), hand wobble +-9 % / +-5 %, corners 14 % slimmer; open lines (brows, mouths, lids, folds) taper to points with the belly at 40 %. Hull lines grow with the shot (1.7 cm world, 2-14 px); painted lines via `chars/brush.ts`. Colour `#1c1014` |
+| drawing | every character is DRAWN like the owner's animated-shorts-kit "Full" tier (`chars/card/`: ported `chars_full` parts + face light): painted 2D parts on camera-facing cards, posed joint-to-joint by our rig3d skeleton (52 actions, lip-sync, gaze unchanged); side / back views for walkers; 3/4 face turn toward the gaze |
+| ink | the kit's brush line weight on every drawn part (heavy lower-right, thin upper-left, hand wobble, tapered brows / mouths / folds); world ink never draws over a character (ink pass reads world-only depth) |
 | head | warm skin ball `#f6dcbc`, height:width 0.95–1.10 (egg, slightly narrower at the chin), no nose, no neck |
 | proportions | head ≈ 23 % of total height; body ≈ 2.0 head diameters tall and ≈ 1.15 wide; legs ≈ 1.45 head diameters [M, measured on a standing adult in Grave Bell] |
 | face | painted decal, features in the middle 60 % of the ball; eyes about ±0.43 R from the centre [E] |
@@ -310,28 +310,16 @@ Check before sending: every `word:` exists in the line; 3 keys ≤ 4; one acting
 | moustache | about one third of the face width |
 | body | bean/capsule; clothes painted on; costume = identity (hat, vest, apron, tie, cap with badge) |
 | limbs | thin black sticks (limb radius 0.021 m); hands small balls (0.033 m, ≈ 1.6× limb) |
-| outline | dark plum ink `#24152a` on every shape, thick like a marker (head ≈ 4 % of its width), heavier on the lower/shadow side |
-| paint | flat fills (no smooth 3D shading). The paint takes the scene light colour (`CHAR_TINT`) and ONE hard cel shadow band away from the key light (`CHAR_SHADE` 0.74–0.84) |
+| paint | the kit's painted fills; clothes take the scene light colour (`CHAR_TINT`), faces the kit's face light |
 | hats | sit ABOVE the brows; eyes always visible |
 | skin | Hindi videos may use warm brown faces for Indian characters; the head stays a light, flat, inked ball |
 
 Rig values (`rig3d.tsx SK3`, set to the reference proportions on 2026-12-01): head radius 0.235 m, body 0.84 m tall
-(BODY_B −0.08 → BODY_T 0.76) and 0.43 m wide, legs 0.29 + 0.29 + 0.04 m, arms 0.29 + 0.27 m, head outline 8.5 % of R,
-body outline 0.017 m. Total ≈ 1.8 m; head ≈ 26 % of the height.
+(BODY_B −0.08 → BODY_T 0.76) and 0.43 m wide, legs 0.29 + 0.29 + 0.04 m, arms 0.29 + 0.27 m, drawn parts are laid joint to joint on these bones. Total ≈ 1.8 m; head ≈ 26 % of the height.
 
-Character light per time of day (`look.ts`):
-| light | CHAR_TINT | CHAR_SHADE |
-|---|---|---|
-| day | #ffffff | 0.84 |
-| golden | #ffe6c4 | 0.78 |
-| sunset | #ffd2b8 | 0.76 |
-| dusk | #d8cdf0 | 0.78 |
-| night | #aeb8e8 | 0.80 |
-| neon_night | #c8b0f0 | 0.80 |
-| festive_night | #d8bce8 | 0.80 |
-| storm | #c8ccd8 | 0.82 |
-| interior / indoor | #fff3e2 / #fff6ec | 0.82 |
-| candle | #ffcc96 | 0.74 |
+Character light colour per time of day = `look.ts CHAR_TINT` (day #ffffff, golden #ffe6c4, night #aeb8e8, candle #ffcc96 ...).
+Lights: day / indoor = the kit's Colour-v2 day rig, golden = its golden rig, workshop = its interior scaling;
+the kit's premium world layer (`look/premium.ts`: painted macro variation, wall-base contact, sun patches) and AO pass run on every set.
 
 ### 6.2 Motion (code timings, all pure functions of the frame)
 | motion | value |
@@ -366,6 +354,10 @@ DO NOT:
 - Show an empty wall, an empty floor, or a sky band wider than 20 % of the frame.
 - Put the camera inside a wall, a prop or under the floor; let a post, rail or lamp cord cross a face.
 - Make anything float, sink or pass through a wall; two surfaces closer than 1 cm (they flicker).
+
+Post = the kit's "Full" look (`look/kitGrade.ts`): bloom only on real highlights (0.33 / 0.92), neutral tone map,
+hue-aware colour, the kit's fitted tone curve + split tint + vignette per day / golden / workshop (night blends to the
+kit's night grade), 3.5 % grain; faces take the kit's per-frame face light (`chars/card/faceLight.ts`).
 
 Sets are PAINTED, never flat colour (`kits/places/paint.ts`): plank floors with grain, seams and nails; tiles with grout;
 mottled concrete; walls by `paper` = plaster | wallpaper | panel | brick | steel | tile, with grime at the foot; board

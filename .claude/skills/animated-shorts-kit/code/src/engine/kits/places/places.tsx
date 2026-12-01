@@ -7,7 +7,7 @@ import THINGS from '../../../../../library/environments/things.json';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shade, toonMat, INK, FONT, type V3} from './prims';
 import {Thing, col} from './things';
 import * as PAINT from './paint';
-import {Character3} from '../../chars/rig3d';
+import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
 type El = Record<string, any> & {el: string};
@@ -270,10 +270,10 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
     const x = q.walk ? x0 + (((q.x - x0 + q.walk * T) % span) + span) % span : q.x;
     const wx = P.p[0] + x * Math.cos(a) + q.z * Math.sin(a), wz = P.p[2] - x * Math.sin(a) + q.z * Math.cos(a);
     const vel = q.walk ? new THREE.Vector3(Math.cos(a) * q.walk / 30, 0, -Math.sin(a) * q.walk / 30) : null;
-    return <Character3 key={'c' + n + i} c={{who: q.who as any, p: [wx, 0, wz], act: q.act as any, expr: 'neutral', bg: true, seed: i * 5.3 + q.x, lf: f}} f={f} cam={cam} vel={vel} />; }))}
+    return <CardCharacter key={'c' + n + i} c={{who: q.who as any, p: [wx, 0, wz], act: q.act as any, expr: 'neutral', bg: true, seed: i * 5.3 + q.x, lf: f}} f={f} cam={cam} vel={vel} />; }))}
   {cam && names.flatMap((n) => (PLACE[n].els.filter((e) => e.el === 'extras').flatMap((e) => e.list as [string, number, number, string][])).map(([who, x, z, act], i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, wx = P.p[0] + x * Math.cos(a) + z * Math.sin(a), wz = P.p[2] - x * Math.sin(a) + z * Math.cos(a);
-    return <Character3 key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}</>;
+    return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}</>;
 
 /** place-relative footprints [x0, x1, z0, z1] of walls, buildings and dressing (for crowd placement) */
 function placeSolidsLocal(n: string): number[][] { const P = PLACE[n]; return placeSolids([n], false).map((b) => [b[0] - P.p[0], b[1] - P.p[0], b[4] - P.p[2], b[5] - P.p[2]]); }

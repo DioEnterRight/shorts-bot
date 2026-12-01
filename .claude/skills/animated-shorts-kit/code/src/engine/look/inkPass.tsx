@@ -4,8 +4,9 @@
 // normal pass) and draws the line in screen space: same colour and width on everything, at every distance.
 import React, {forwardRef, useMemo} from 'react';
 import {Uniform, Color} from 'three';
-import {Effect, EffectAttribute, BlendFunction, NormalPass} from 'postprocessing';
+import {Effect, EffectAttribute, BlendFunction, NormalPass, DepthPass} from 'postprocessing';
 import * as THREE from 'three';
+import {withoutCards} from '../chars/card/CardChar';
 
 const frag = /* glsl */ `
 uniform vec3 inkColor;
@@ -13,11 +14,13 @@ uniform float thickness;
 uniform float silhouette;
 uniform float crease;
 uniform sampler2D normalBuffer;
-float vz(vec2 uv) { return -getViewZ(readDepth(uv)); }
+uniform sampler2D worldDepth;   // depth of the WORLD only (drawn character cards excluded: they carry their own brush ink)
+float wd(vec2 uv) { vec4 v = texture2D(worldDepth, uv); return dot(v, vec4(255.0 / 256.0, 255.0 / 65536.0, 255.0 / 16777216.0, 1.0 / 16777216.0)); }
+float vz(vec2 uv) { return -getViewZ(wd(uv)); }
 vec3 nrm(vec2 uv) { return normalize(texture2D(normalBuffer, uv).xyz * 2.0 - 1.0); }
 void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
   vec2 t = texelSize * thickness;
-  float d0 = -getViewZ(depth);
+  float d0 = vz(uv);
   float dl = vz(uv - vec2(t.x, 0.0)), dr = vz(uv + vec2(t.x, 0.0)), dd = vz(uv - vec2(0.0, t.y)), du = vz(uv + vec2(0.0, t.y));
   float d1 = vz(uv + t), d2 = vz(uv - t), d3 = vz(uv + vec2(t.x, -t.y)), d4 = vz(uv + vec2(-t.x, t.y));
   float near = min(d0, min(min(dl, dr), min(dd, du)));
@@ -31,71 +34,62 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float nd = min(min(dot(n0, nrm(uv - vec2(t.x, 0.0))), dot(n0, nrm(uv + vec2(t.x, 0.0)))), min(dot(n0, nrm(uv - vec2(0.0, t.y))), dot(n0, nrm(uv + vec2(0.0, t.y)))));
   float c = smoothstep(crease, crease * 1.6, 1.0 - nd);
   float sky = step(80.0, d0);                       // far sky / backdrop: no ink
-  float e = clamp(max(s, c) * (1.0 - sky * 0.85), 0.0, 1.0);
+  float dm = -getViewZ(depth);                        // the full picture's depth: nearer than the world = a drawn card
+  float card = step(0.015 * d0 + 0.01, d0 - dm);      // no world ink over the characters (they carry their own brush lines)
+  float e = clamp(max(s, c) * (1.0 - sky * 0.85), 0.0, 1.0) * (1.0 - card);
   outputColor = vec4(mix(inputColor.rgb, inkColor, e), inputColor.a);
 }`;
 
 class InkEffect extends Effect {
-  constructor({color = '#24152a', thickness = 1.6, silhouette = 0.02, crease = 0.3, normals = null as THREE.Texture | null} = {}) {
+  constructor({color = '#24152a', thickness = 1.6, silhouette = 0.02, crease = 0.3, normals = null as THREE.Texture | null, depth = null as THREE.Texture | null} = {}) {
     super('InkEffect', frag, {attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL, uniforms: new Map<string, Uniform>([
       ['inkColor', new Uniform(new Color(color))], ['thickness', new Uniform(thickness)], ['silhouette', new Uniform(silhouette)], ['crease', new Uniform(crease)],
-      ['normalBuffer', new Uniform(normals)]])});
+      ['normalBuffer', new Uniform(normals)], ['worldDepth', new Uniform(depth)]])});
   }
 }
-/** SOFT GRADE (measured on the references, 2026-12-01): their darkest 5 % sit at luma 23-52 (ours 15-30) and their
- *  highlights roll off near 190-228 (ours clipped at 237+). Lift the blacks with a cool-violet tint and give the whites
- *  a soft shoulder, so colours blend like a painted frame instead of a hard render. */
-const gradeFrag = /* glsl */ `
-uniform float lift;
-uniform vec3 liftTint;
-uniform float shoulder;
-void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
-  vec3 c = max(inputColor.rgb, 0.0);
-  vec3 hi = shoulder + (1.0 - shoulder) * (1.0 - exp(-(c - shoulder) / (1.0 - shoulder)));
-  c = mix(c, hi, step(vec3(shoulder), c));
-  c = liftTint * lift + c * (1.0 - lift);
-  outputColor = vec4(c, inputColor.a);
-}`;
-class SoftGrade extends Effect {
-  constructor({lift = 0.05, tint = '#3a3450', shoulder = 0.74} = {}) {
-    const t = new Color(tint);
-    super('SoftGrade', gradeFrag, {blendFunction: BlendFunction.NORMAL, uniforms: new Map<string, Uniform>([
-      ['lift', new Uniform(lift)], ['liftTint', new Uniform(new THREE.Vector3(t.r / 0.23, t.g / 0.2, t.b / 0.31).multiplyScalar(0.25))],
-      ['shoulder', new Uniform(shoulder)]])});
-  }
-}
-
-/** <Ink thickness={px at render width / 540 * 1.6} /> inside an EffectComposer, BEFORE depth of field */
-export const InkOutline = forwardRef<InkEffect, {color?: string; thickness?: number; silhouette?: number; crease?: number}>((p, ref) => {
-  const fx = useMemo(() => new InkEffect(p), [p.color, p.thickness, p.silhouette, p.crease]);
-  return <primitive ref={ref} object={fx} dispose={null} />;
-});
-
-// ---- the look chain as explicit passes: scene -> INK (own pass, so later blur sees the lines) -> DOF + bloom + grade + vignette
 import {useThree, useFrame} from '@react-three/fiber';
-import {EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect, VignetteEffect, BrightnessContrastEffect, HueSaturationEffect} from 'postprocessing';
-export type LookFx = {focus: THREE.Vector3; width: number; brightness?: number; contrast?: number; saturation?: number};
-export const PostFX: React.FC<LookFx> = ({focus, width, brightness = -0.03, contrast = 0.0, saturation = 0.24}) => {
+import {EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect, ToneMappingEffect, ToneMappingMode, NoiseEffect} from 'postprocessing';
+import {AOPass} from './premium';
+const SV = new THREE.Vector3();
+import {GradeEffect, ColourEffect, KIT_GRADE, KIT_GRADE_NIGHT, KIT_COLOUR, KIT_BLACK, KIT_BLOOM, KIT_NOISE, kitTod} from './kitGrade';
+export type LookFx = {focus: THREE.Vector3; width: number; tod?: string};
+/** post chain = the owner's animated-shorts-kit "Full" look: bloom on real highlights, neutral tone map, hue-aware colour,
+ *  the kit's fitted tone curve / split tint / vignette grade, fine grain; plus our world ink and depth of field */
+export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day'}) => {
   const {gl, scene, camera, size} = useThree();
   const fx = useMemo(() => {
     const c = new EffectComposer(gl, {frameBufferType: THREE.HalfFloatType});
     c.addPass(new RenderPass(scene, camera));
+    // kit premium AO: contact darkness in corners / bases / under awnings + a soft light pool on the subject (LOOK_PREM.ao)
+    const ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: 0.9, strength: 1.0, bias: 0.004, color: '#2a2440', scale: 0.5, gain: 6});
+    c.addPass(ao);
     const np = new NormalPass(scene, camera);
+    { const r0 = np.render.bind(np);   // drawn character cards are not world geometry: keep them out of the crease normals
+      np.render = (...a: Parameters<typeof np.render>) => withoutCards(() => r0(...a)); }
     c.addPass(np);
-    const ink = new InkEffect({thickness: 1.5 * width / 540, normals: np.texture});
+    const dp = new DepthPass(scene, camera);   // world depth without the cards (clear = far: sky is never "near")
+    { const cp = (dp as any).renderPass.clearPass; cp.overrideClearColor = new THREE.Color(1, 1, 1); cp.overrideClearAlpha = 1; }
+    { const r1 = dp.render.bind(dp); dp.render = (...a: Parameters<typeof dp.render>) => withoutCards(() => r1(...a)); }
+    c.addPass(dp);
+    const ink = new InkEffect({thickness: 1.5 * width / 540, normals: np.texture, depth: dp.texture});
     c.addPass(new EffectPass(camera, ink));
     const dof = new DepthOfFieldEffect(camera, {worldFocusDistance: 5, worldFocusRange: 3, bokehScale: 2.6});
-    const bc = new BrightnessContrastEffect({brightness, contrast}), hs = new HueSaturationEffect({saturation});
     c.addPass(new EffectPass(camera, dof));
-    // soft bloom: lamps, windows and the sky glow into their surroundings like the references (not only clipped pixels)
-    c.addPass(new EffectPass(camera, new BloomEffect({luminanceThreshold: 0.78, luminanceSmoothing: 0.25, intensity: 0.42, mipmapBlur: true, radius: 0.72}), bc, hs, new SoftGrade(), new VignetteEffect({offset: 0.3, darkness: 0.42})));
-    return {c, dof, bc, hs};
+    const bloom = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: KIT_BLOOM.intensity, luminanceThreshold: KIT_BLOOM.threshold, luminanceSmoothing: KIT_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: KIT_BLOOM.radius});
+    const tone = new ToneMappingEffect({mode: ToneMappingMode.NEUTRAL});
+    const colour = new ColourEffect(KIT_COLOUR.day), grade = new GradeEffect(KIT_GRADE.day, 1); grade.black = KIT_BLACK;
+    const noise = new NoiseEffect({blendFunction: BlendFunction.OVERLAY, premultiply: true}); noise.blendMode.opacity.value = KIT_NOISE;
+    c.addPass(new EffectPass(camera, bloom));
+    c.addPass(new EffectPass(camera, tone, colour, grade, noise));
+    return {c, ao, dof, bloom, colour, grade};
   }, [gl, scene, camera, width]);
+  { const [k, n] = kitTod(tod); fx.grade.set(KIT_GRADE[k], KIT_GRADE_NIGHT, n); fx.colour.set(KIT_COLOUR[k]); fx.bloom.intensity = KIT_BLOOM.intensity + 0.25 * n; }
   React.useEffect(() => { fx.c.setSize(size.width, size.height); }, [fx, size]);
   useFrame(() => {
     const d = camera.position.distanceTo(focus);
     fx.dof.cocMaterial.worldFocusDistance = d; fx.dof.cocMaterial.worldFocusRange = Math.max(1.6, d * 0.45);
-    fx.bc.brightness = brightness; fx.bc.contrast = contrast; fx.hs.saturation = saturation;
+    camera.updateMatrixWorld(); SV.copy(focus).project(camera);   // the subject light pool follows the camera subject
+    fx.ao.set({subj: new THREE.Vector2(SV.x * 0.5 + 0.5, SV.y * 0.5 + 0.5), pool: [0.08, 0, 0.45], fg: [0, 0.35, 0.85], focus: d});
     fx.c.render();
   }, 1);
   return null;

@@ -8,24 +8,43 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {ContactShadows, SoftShadows} from '@react-three/drei';
 import * as THREE from 'three';
-import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, CHAR_SHADE, type Tod} from '../look/look';
+import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, type Tod} from '../look/look';
 import {PostFX} from '../look/inkPass';
+import {PREM, patchToon} from '../look/premium';
 import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
 import {TOTAL, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
-import {Character3, setCharLight} from '../chars/rig3d';
+import {CardCharacter, setCardTint} from '../chars/card/CardChar';
+import {setFaceLight} from '../chars/card/faceLight';
 import {WORDS, CAPS} from '@story/timeline';
 import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
-  const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c);
+  const {camera, scene} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c);
   const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
-  setCharLight(CHAR_TINT[tod] ?? '#ffffff', new THREE.Vector3(...L.sunOff), camera, CHAR_SHADE[tod] ?? 0.8);   // drawn characters take the set's light
+  // card characters (kit Full tier): body paint takes the set's light colour, faces get the kit's per-frame face light
+  setCardTint(CHAR_TINT[tod] ?? '#ffffff');
+  premiumWorld(scene, tod, L.sunOff);
+  const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle'].includes(tod) ? 1 : 0;
+  setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
+    nightK, new THREE.Vector3(...L.sunOff));
   return null;
 };
+
+/** the kit's premium world layer (look/premium.ts): every toon material gets painted macro unevenness, ground-contact
+ *  darkening at wall bases and broken sun patches (cookie) in the sun light; values = kit LOOK_PREM (Full tier) */
+const SUNNY = new Set(['day', 'golden', 'sunset', 'indoor']);
+function premiumWorld(scene: THREE.Scene, tod: string, sunOff: [number, number, number]) {
+  PREM.premSunDir.value.set(...sunOff).normalize();
+  PREM.premCookie.value.x = SUNNY.has(tod) ? 0.3 : 0; PREM.premCookie.value.y = 34;
+  PREM.premMacro.value.x = 0.1; PREM.premMacro.value.w = 1.6;
+  PREM.premGround.value.x = 0.2;
+  scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+    for (const x of Array.isArray(m) ? m : m ? [m] : []) if ((x as THREE.MeshToonMaterial).isMeshToonMaterial) patchToon(x); });
+}
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
 const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
@@ -40,8 +59,9 @@ const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
     {/* night / neon / candle: the references keep one warm practical glow (lamp, window, lantern) near the action */}
     {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk') &&
       <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : 7} distance={11} decay={1.6} color="#ffb366" />}
-    {/* rim / back light: separates characters from the set like the reference renders */}
-    <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.sunI * 0.55} color={L.skyFill} />
+    {/* rim / back light (kit: cool in the day) + warm floor bounce toward the camera (kit day / golden rigs) */}
+    <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.rimI ?? L.sunI * 0.55} color={L.rim ?? L.skyFill} />
+    {L.bounceI ? <directionalLight position={[at.x, -2, at.z + 6]} intensity={L.bounceI} color={L.bounce} /> : null}
   </>);
 };
 
@@ -83,9 +103,9 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
       <ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" />
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-      {st.people.map((p, i) => <Character3 key={i} c={p as any} f={f} cam={cam} vel={vel[i]} />)}
+      {st.people.map((p, i) => <CardCharacter key={i} c={p as any} f={f} cam={cam} vel={vel[i]} />)}
       <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-      {LOOK_FX && <PostFX focus={cc.anchor} width={width} />}
+      {LOOK_FX && <PostFX focus={cc.anchor} width={width} tod={tod} />}
     </ThreeCanvas>
   );
 };

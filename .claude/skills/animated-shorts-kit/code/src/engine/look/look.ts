@@ -14,7 +14,13 @@ export const LOOK_RAMP = (() => {
 })();
 
 /** one simple rig: warm key sun from the front-side (~40° up), cool sky fill, a little ambient */
-export const LOOK_LIGHT = {sun: '#fff3e0', sunI: 3.5, sunOff: [8, 9, 7] as [number, number, number], skyFill: '#a9c4ee', groundFill: '#c9a983', hemiI: 0.9, amb: '#ffffff', ambI: 0.25};
+/** the owner's animated-shorts-kit day rig (look.ts DAY_C2, Colour v2): sun 6.4 x 0.88, plum-blue sky fill so shadows land
+ *  cool, warm floor bounce, neutral rim. Golden = GOLDEN_C2. Rendered through the kit's neutral tone map + grade. */
+export const LOOK_LIGHT = {sun: '#fff3e2', sunI: 5.63, sunOff: [8, 8.2, 7.8] as [number, number, number], skyFill: '#b4b8dc', groundFill: '#c8ae9a', hemiI: 1.57,
+  amb: '#c0c2dc', ambI: 0.235, rim: '#e4e6f4', rimI: 0.9, bounce: '#ffd8b0', bounceI: 0.3} as {sun: string; sunI: number; sunOff: [number, number, number]; skyFill: string;
+  groundFill: string; hemiI: number; amb: string; ambI: number; rim?: string; rimI?: number; bounce?: string; bounceI?: number};
+const KIT_GOLDEN = {sun: '#ffb46c', sunI: 6.0, sunOff: [12, 5, 4.5] as [number, number, number], skyFill: '#9a9ccc', groundFill: '#c89478', hemiI: 1.35,
+  amb: '#b8a6cc', ambI: 0.18, rim: '#ffd6b0', rimI: 0.8, bounce: '#ffb880', bounceI: 0.34};
 
 type Sky = {stops: [number, string][]; cap: string; skyline: [string, string]; cloud: string; cloudShade: string; glow?: [number, string]};
 const SKY: Sky = {stops: [[0, '#4a86d8'], [0.6, '#9cc4ee'], [1, '#e8eff4']], cap: '#4a86d8', skyline: ['rgba(160,184,220,.7)', 'rgba(140,164,206,.75)'], cloud: 'rgba(255,255,255,.95)', cloudShade: 'rgba(170,182,220,.45)'};
@@ -25,12 +31,13 @@ export const LOOK_SKY: Record<Tod, Sky> = {day: SKY, golden: sky('#6a8ed0', '#f3
 type Light = typeof LOOK_LIGHT & {fog?: [string, number, number]; exposure?: number};
 /** one light rig per time of day (07_BASIC_LIGHT): key sun/moon + sky fill + ambient; fog = [colour, near, far] for depth */
 export const LOOK_LIGHTS: Record<Tod, Light> = {
-  day: {...LOOK_LIGHT, sunI: 2.7, hemiI: 0.75, ambI: 0.18, fog: ['#e8eff4', 40, 140]},   // style_spec value_mean <= 0.71: the sun alone must not bleach sand and whitewash
-  workshop: LOOK_LIGHT, indoor: {...LOOK_LIGHT, sunI: 1.6, hemiI: 1.2, ambI: 0.45},
-  golden: {sun: '#ffc27a', sunI: 3.6, sunOff: [12, 5, 6], skyFill: '#a8b8e8', groundFill: '#d8a070', hemiI: 0.8, amb: '#ffe0c0', ambI: 0.22, fog: ['#f8d8a0', 35, 130]},
+  day: {...LOOK_LIGHT, fog: ['#bcd2ee', 16, 120]},   // kit LOOK_FOG day
+  workshop: {...LOOK_LIGHT, sunI: LOOK_LIGHT.sunI * 0.28, hemiI: LOOK_LIGHT.hemiI * 0.24, ambI: LOOK_LIGHT.ambI * 0.34, rimI: 0.27},   // kit LOOK_PREM.interior scaling
+  indoor: {...LOOK_LIGHT},
+  golden: {...KIT_GOLDEN, fog: ['#e8b49c', 30, 170]},
   sunset: {sun: '#ff9a5a', sunI: 3.0, sunOff: [14, 3, 4], skyFill: '#8a7ab8', groundFill: '#c87a5a', hemiI: 0.7, amb: '#ffc0a0', ambI: 0.2, fog: ['#f6b878', 30, 120]},
   dusk: {sun: '#ffb08a', sunI: 1.6, sunOff: [12, 4, 6], skyFill: '#7a7ab8', groundFill: '#8a6a7a', hemiI: 0.9, amb: '#c0b0e0', ambI: 0.3, fog: ['#8a6a9a', 25, 100]},
-  night: {sun: '#9ab8ff', sunI: 1.4, sunOff: [-6, 10, 6], skyFill: '#4a6ac0', groundFill: '#34345a', hemiI: 1.0, amb: '#6a7ac8', ambI: 0.45, fog: ['#1e2c60', 24, 100]},   // refs: night is a readable blue, not dark
+  night: {sun: '#aab8e0', sunI: 1.45, sunOff: [-6, 10, 6], skyFill: '#5e6aa4', groundFill: '#3c3a52', hemiI: 1.0, amb: '#7e82b0', ambI: 0.45, fog: ['#2a2e56', 24, 100]},   // refs: night is a readable blue, not dark
   festive_night: {sun: '#ffd0a0', sunI: 0.9, sunOff: [-6, 10, 6], skyFill: '#5a4aa8', groundFill: '#4a2a3a', hemiI: 0.8, amb: '#a07ac0', ambI: 0.4, fog: ['#2a1a5a', 20, 90]},
   neon_night: {sun: '#c0a0ff', sunI: 0.8, sunOff: [-6, 10, 6], skyFill: '#6a3aa8', groundFill: '#3a2a4a', hemiI: 0.8, amb: '#8a5ac0', ambI: 0.45, fog: ['#1a1040', 18, 80]},
   storm: {sun: '#c8d0e0', sunI: 1.4, sunOff: [4, 12, 6], skyFill: '#7a8290', groundFill: '#4a4a52', hemiI: 1.0, amb: '#a0a8b8', ambI: 0.35, fog: ['#5a6270', 12, 60]},
@@ -42,8 +49,6 @@ export const LOOK_LIGHTS: Record<Tod, Light> = {
  *  golden hour, blue-violet at night) and how dark their one cel shadow band is */
 export const CHAR_TINT: Record<Tod, string> = {day: '#ffffff', workshop: '#fbf4ea', indoor: '#fff6ec', interior: '#fff3e2', golden: '#ffe6c4',
   sunset: '#ffd2b8', dusk: '#d8cdf0', night: '#aeb8e8', festive_night: '#d8bce8', neon_night: '#c8b0f0', storm: '#c8ccd8', candle: '#ffcc96'};
-export const CHAR_SHADE: Record<Tod, number> = {day: 1, workshop: 1, indoor: 1, interior: 1, golden: 1, sunset: 1, dusk: 1,
-  night: 1, festive_night: 1, neon_night: 1, storm: 1, candle: 1};   // 1 = no shading band: the characters stay flat paper
 
 /** colours are used as given (no harmonising) */
 export const lookPal = (c: string) => c;
