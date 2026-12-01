@@ -290,7 +290,8 @@ Check before sending: every `word:` exists in the line; 3 keys ≤ 4; one acting
 ### 6.1 Characters — one design for every video
 | part | value |
 |---|---|
-| head | near-white ball `#fdf9f6`, height:width 0.95–1.10 (egg, slightly narrower at the chin), no nose, no neck |
+| paper | every character is a flat cut-out: squashed to 15 % depth toward the camera (`paperMatrix`), flat fills, NO shade band, one near-black `#1a1016` outline ~7 px of 1080 (4.5 px on small parts) at every shot size |
+| head | warm cream ball `#f7e4cc`, height:width 0.95–1.10 (egg, slightly narrower at the chin), no nose, no neck |
 | proportions | head ≈ 23 % of total height; body ≈ 2.0 head diameters tall and ≈ 1.15 wide; legs ≈ 1.45 head diameters [M, measured on a standing adult in Grave Bell] |
 | face | painted decal, features in the middle 60 % of the ball; eyes about ±0.43 R from the centre [E] |
 | eyes | small black dots or ovals; half-lid bars for calm/smug; wide white rings only for shock |
@@ -357,6 +358,10 @@ DO NOT:
 - Make anything float, sink or pass through a wall; two surfaces closer than 1 cm (they flicker).
 
 ### 6.4 Lights (`look.ts LOOK_LIGHTS`)
+Night, neon, festive, candle and dusk add ONE warm practical (`#ffb366` point light beside the action). Grade after
+the lights: lift blacks (+0.05 toward `#3a3450`), soft highlight shoulder from 0.74, bloom threshold 0.78 / radius 0.72,
+vignette 0.42. Targets [M, measured on the references]: frame mean 90–130, p5 luma 25–50, p95 ≤ 228.
+
 Allowed `light` ids — English: day golden sunset night storm neon_night interior candle.
 Hindi: day golden dusk night festive_night sunset interior.
 
@@ -366,7 +371,7 @@ Hindi: day golden dusk night festive_night sunset interior.
 | golden | #ffc27a | 3.6 | #a8b8e8 | #d8a070 | #f8d8a0, 35–130 |
 | sunset | #ff9a5a | 3.0 | #8a7ab8 | #c87a5a | #f6b878, 30–120 |
 | dusk | #ffb08a | 1.6 | #7a7ab8 | #8a6a7a | #8a6a9a, 25–100 |
-| night | #9ab8ff | 1.1 | #3a5aa8 | #2a2a4a | #1a2a5a, 20–90 |
+| night | #9ab8ff | 1.4 | #4a6ac0 | #34345a | #1e2c60, 24–100 |
 | festive_night | #ffd0a0 | 0.9 | #5a4aa8 | #4a2a3a | #2a1a5a, 20–90 |
 | neon_night | #c0a0ff | 0.8 | #6a3aa8 | #3a2a4a | #1a1040, 18–80 |
 | storm | #c8d0e0 | 1.4 | #7a8290 | #4a4a52 | #5a6270, 12–60 |

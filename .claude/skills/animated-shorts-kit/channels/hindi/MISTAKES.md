@@ -8,7 +8,8 @@ Each entry: what went wrong -> the rule now.
 ## A. Look and characters
 - M01 Used the old skill's characters instead of the English reference design -> ONE character design for every
   video (big white ball head, dot eyes, thick brows, stick limbs, bean body). A story changes only clothes/accessories.
-- M02 Made the characters 3D-shaded -> characters are FLAT 2D drawings (flat fills, ink outline) standing in a lit 3D world.
+- M02 Characters 3D-shaded, later still round 3D balls -> FLAT 2D paper cut-outs (no shade band, one thick even ink
+  outline at every shot size) standing in a lit 3D world.
 - M03 Only 4-6 actions/expressions reused for every video -> pick from the full library, the one that fits the words.
 - M04 Animations at the wrong time / spammed -> one held pose per beat, at most ONE change, on the action word.
 - M05 Random mouth flapping -> mouth moves only for the person whose quoted words are being spoken, shaped by the
@@ -39,7 +40,8 @@ Each entry: what went wrong -> the rule now.
 - M18 Post effects washed the picture out and blurred everything -> blur only the background, never the subject.
 - M19 The blur erased the ink lines -> ink first, blur after.
 - M20 Ink painted the whole floor dark -> outlines only on real edges (silhouettes, corners), never on flat floors.
-- M21 EN1 too dark, R1 washed out and grey -> brightness, colour and contrast must sit inside the references' ranges.
+- M21 EN1 too dark, R1 washed out, then crushed blacks / clipped whites -> soft grade inside the references' ranges;
+  night = cool blue room + ONE warm glow.
 - M22 Close-ups cut heads; a close-up left no room for the speech bubble -> a quoted line is a group / wide shot
   with headroom above the speaker.
 

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import type {Look} from './charparts';
 
-export const INK3 = '#24152a';   // style_spec.json ink: warm dark plum (measured on the references)
+export const INK3 = '#1a1016';   // style_spec.json ink: warm dark plum (measured on the references)
 export type Expr3 = 'neutral' | 'happy' | 'smile' | 'grin' | 'laugh' | 'smug' | 'smirk' | 'proud' | 'sad' | 'cry' | 'worried' | 'scared'
   | 'shock' | 'surprised' | 'angry' | 'rage' | 'disgust' | 'confused' | 'bored' | 'tired' | 'closed' | 'wink' | 'love' | 'determined'
   | 'sly' | 'embarrassed' | 'nervous' | 'thinking' | 'dizzy' | 'fake';

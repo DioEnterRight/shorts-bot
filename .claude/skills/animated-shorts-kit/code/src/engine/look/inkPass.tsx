@@ -42,6 +42,29 @@ class InkEffect extends Effect {
       ['normalBuffer', new Uniform(normals)]])});
   }
 }
+/** SOFT GRADE (measured on the references, 2026-12-01): their darkest 5 % sit at luma 23-52 (ours 15-30) and their
+ *  highlights roll off near 190-228 (ours clipped at 237+). Lift the blacks with a cool-violet tint and give the whites
+ *  a soft shoulder, so colours blend like a painted frame instead of a hard render. */
+const gradeFrag = /* glsl */ `
+uniform float lift;
+uniform vec3 liftTint;
+uniform float shoulder;
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 c = max(inputColor.rgb, 0.0);
+  vec3 hi = shoulder + (1.0 - shoulder) * (1.0 - exp(-(c - shoulder) / (1.0 - shoulder)));
+  c = mix(c, hi, step(vec3(shoulder), c));
+  c = liftTint * lift + c * (1.0 - lift);
+  outputColor = vec4(c, inputColor.a);
+}`;
+class SoftGrade extends Effect {
+  constructor({lift = 0.05, tint = '#3a3450', shoulder = 0.74} = {}) {
+    const t = new Color(tint);
+    super('SoftGrade', gradeFrag, {blendFunction: BlendFunction.NORMAL, uniforms: new Map<string, Uniform>([
+      ['lift', new Uniform(lift)], ['liftTint', new Uniform(new THREE.Vector3(t.r / 0.23, t.g / 0.2, t.b / 0.31).multiplyScalar(0.25))],
+      ['shoulder', new Uniform(shoulder)]])});
+  }
+}
+
 /** <Ink thickness={px at render width / 540 * 1.6} /> inside an EffectComposer, BEFORE depth of field */
 export const InkOutline = forwardRef<InkEffect, {color?: string; thickness?: number; silhouette?: number; crease?: number}>((p, ref) => {
   const fx = useMemo(() => new InkEffect(p), [p.color, p.thickness, p.silhouette, p.crease]);
@@ -64,7 +87,8 @@ export const PostFX: React.FC<LookFx> = ({focus, width, brightness = -0.03, cont
     const dof = new DepthOfFieldEffect(camera, {worldFocusDistance: 5, worldFocusRange: 3, bokehScale: 2.6});
     const bc = new BrightnessContrastEffect({brightness, contrast}), hs = new HueSaturationEffect({saturation});
     c.addPass(new EffectPass(camera, dof));
-    c.addPass(new EffectPass(camera, new BloomEffect({luminanceThreshold: 0.985, luminanceSmoothing: 0.02, intensity: 0.25}), bc, hs, new VignetteEffect({offset: 0.25, darkness: 0.5})));
+    // soft bloom: lamps, windows and the sky glow into their surroundings like the references (not only clipped pixels)
+    c.addPass(new EffectPass(camera, new BloomEffect({luminanceThreshold: 0.78, luminanceSmoothing: 0.25, intensity: 0.42, mipmapBlur: true, radius: 0.72}), bc, hs, new SoftGrade(), new VignetteEffect({offset: 0.3, darkness: 0.42})));
     return {c, dof, bc, hs};
   }, [gl, scene, camera, width]);
   React.useEffect(() => { fx.c.setSize(size.width, size.height); }, [fx, size]);

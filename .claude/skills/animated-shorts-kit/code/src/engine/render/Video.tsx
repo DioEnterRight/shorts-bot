@@ -37,15 +37,21 @@ const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
     <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI]} />
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} shadow-radius={4} />
+    {/* night / neon / candle: the references keep one warm practical glow (lamp, window, lantern) near the action */}
+    {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk') &&
+      <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : 7} distance={11} decay={1.6} color="#ffb366" />}
     {/* rim / back light: separates characters from the set like the reference renders */}
     <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.sunI * 0.55} color={L.skyFill} />
   </>);
 };
 
-// caption fonts ship with the code (cloud runners have no Impact): Anton for Latin, Noto Sans Devanagari for Hindi
-const CAP_FONT = 'Anton, "Noto Sans Devanagari", Impact, "Arial Black", sans-serif';
+// caption fonts ship with the code: Poppins ExtraBold (public/fonts, OFL) = the references' heavy rounded caption face;
+// Noto Sans Devanagari only as a fallback (Hindi captions are Roman Hinglish)
+const CAP_FONT = 'CapPoppins, "Noto Sans Devanagari", Anton, sans-serif';
 const fontsReady = delayRender('caption fonts');
-Promise.all([document.fonts.load('400 74px Anton'), document.fonts.load('800 74px "Noto Sans Devanagari"', 'अ')]).then(() => continueRender(fontsReady), () => continueRender(fontsReady));
+const capFace = new FontFace('CapPoppins', `url(${staticFile('fonts/Poppins-ExtraBold.ttf')})`, {weight: '800'});
+capFace.load().then((ff) => { document.fonts.add(ff); return document.fonts.load('800 74px "Noto Sans Devanagari"', 'अ'); })
+  .then(() => continueRender(fontsReady), (e) => { throw new Error(`caption font failed to load: ${e}`); });
 
 /** captions (measured on the references): 1-2 words, sentence case with the script's punctuation, white heavy + solid
  *  black outline, centred at 70 % height, 4-frame pop-in (scale 0.80 -> 1.08 -> 1.03 -> 1.00) */

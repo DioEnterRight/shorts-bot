@@ -220,8 +220,14 @@ export function points3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector
 
 // ---------------- rendering ----------------
 const INKM = new Map<number, THREE.ShaderMaterial>();
-const ink = (w: number) => { if (!INKM.has(w)) INKM.set(w, new THREE.ShaderMaterial({side: THREE.BackSide, uniforms: {w: {value: w}, c: {value: new THREE.Color(INK3)}},
-  vertexShader: 'uniform float w; void main(){ vec3 p = position + normalize(normal) * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+/** ink hull: the references draw one even, thick, near-black line round every character at any shot size, so the hull is
+ *  pushed out in SCREEN space (px of a 1080x1920 frame: 7 on heads/bodies, 4.5 on small parts) plus a little world offset */
+const ink = (w: number) => { if (!INKM.has(w)) INKM.set(w, new THREE.ShaderMaterial({side: THREE.BackSide, uniforms: {w: {value: w * 0.35}, px: {value: w >= 0.03 ? 7 : 4.5}, c: {value: new THREE.Color(INK3)}},
+  vertexShader: `uniform float w; uniform float px; void main(){
+    vec4 q = projectionMatrix * modelViewMatrix * vec4(position + normalize(normal) * w, 1.0);
+    vec2 n = (projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0)).xy;
+    q.xy += normalize(n + 1e-6) * px * q.w * vec2(2.0 / 1080.0, 2.0 / 1920.0);
+    gl_Position = q; }`,
   fragmentShader: 'uniform vec3 c; void main(){ gl_FragColor = vec4(c, 1.0); }'})); return INKM.get(w)!; };
 const RAMP3 = (() => { const d = new Uint8Array([128, 126, 150, 255, 200, 196, 210, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 void LOOK_RAMP;
@@ -293,10 +299,11 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
   const r = (k: string) => ({position: B[k].p, rotation: B[k].r as any, scale: B[k].s ?? [1, 1, 1]} as any);
   const faceM = React.useMemo(() => celFlat(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})), []);
   faceM.map = faceTex(L, F.expr, F.mouth, F.blink, F.look[0], F.look[1], F.brow); faceM.needsUpdate = true;
-  const skin = toon(L.face ?? '#fbf7f0'), cloth = toon('#ffffff', clothesTex(String(c.who), L)), limb = toon(INK3), shoe = toon(L.shoe ?? '#2a1d1a'), hair = toon(L.hair === '#1c1418' || L.hair === '#2a1f1a' ? '#3a3038' : L.hair);
+  const skin = toon(L.face ?? '#f7e4cc'), cloth = toon('#ffffff', clothesTex(String(c.who), L)), limb = toon(INK3), shoe = toon(L.shoe ?? '#2a1d1a'), hair = toon(L.hair === '#1c1418' || L.hair === '#2a1f1a' ? '#3a3038' : L.hair);
   const long = L.outfit === 'dress' || L.outfit === 'saree' || !!L.lungi;
   const limbSeg = (len: number, rad: number, mat: THREE.Material) => <mesh geometry={G.limb} position={[0, -len / 2, 0]} scale={[rad, len, rad]} material={mat} castShadow />;
   return (
+    <group matrixAutoUpdate={false} matrix={paperMatrix(F.pos, cam)}>
     <group {...r('root')}>
       <group {...r('hips')}>
         <group scale={[wd, 1, wd * 0.92]}><mesh geometry={G.body} material={cloth} castShadow receiveShadow /><Ink g={G.body} w={0.017} /></group>
@@ -308,7 +315,6 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
             {L.hairStyle !== 'kid' || true ? <><group rotation={[-0.5, 0, 0]}><mesh geometry={G.hairCap} material={hair} /><Ink g={G.hairCap} w={0.035} /></group></> : null}
             {L.hairStyle === 'bun' && <group position={[0, 0.62, -0.72]}><mesh geometry={G.ball} scale={0.24} material={hair} /><Ink g={G.ball} w={0.08} /></group>}
             {(L.hairStyle === 'bob' || L.hairStyle === 'wave') && <mesh geometry={new THREE.SphereGeometry(1.06, 28, 14, Math.PI * 1.5 - 1.6, 3.2, Math.PI * 0.3, Math.PI * 0.45)} material={hair} />}
-            {[-1, 1].map((s) => <mesh key={s} geometry={G.ball} position={[s * 0.98, 0.0, -0.05]} scale={[0.1, 0.16, 0.1]} material={skin} />)}
           </group>
           <Hat L={L} R={R} />
         </group>
@@ -321,6 +327,24 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
         <group {...r('kn' + sd)}>{limbSeg(SK3.SHIN, SK3.LIMB * 0.95, limb)}
           <group {...r('ft' + sd)}><mesh geometry={G.ball} position={[0, 0.0, 0.035]} scale={[0.05, 0.035, 0.085]} material={shoe} castShadow /></group></group></group>)}
     </group>
+    </group>
   );
 };
+
+/** PAPER: the references draw their characters as flat 2D cut-outs standing in the 3D world. Every character is pressed
+ *  flat along the line to the camera (about its feet), so it reads as a drawn card from any angle: round shapes become
+ *  flat circles and beans, limbs flat strokes, no 3D volume. Only the depth ORDER of its parts survives (arm in front of
+ *  body), so the ink and fills still layer correctly. */
+export const PAPER = 0.15;   // remaining depth (15 % of the 3D thickness: flat to the eye, enough depth to keep parts in order without flicker)
+export function paperMatrix(pos: THREE.Vector3 | {x: number; y: number; z: number}, cam: THREE.Vector3): THREE.Matrix4 {
+  const dx = cam.x - pos.x, dz = cam.z - pos.z, l = Math.hypot(dx, dz) || 1, a = dx / l, b = dz / l, k = 1 - PAPER;
+  // M = T(p) * (I - k d d^T) * T(-p), d = horizontal unit vector to the camera
+  const m = new THREE.Matrix4().set(
+    1 - k * a * a, 0, -k * a * b, 0,
+    0, 1, 0, 0,
+    -k * a * b, 0, 1 - k * b * b, 0,
+    0, 0, 0, 1);
+  const t = new THREE.Matrix4().makeTranslation(pos.x, 0, pos.z), ti = new THREE.Matrix4().makeTranslation(-pos.x, 0, -pos.z);
+  return t.multiply(m).multiply(ti);
+}
 export {FACE3};

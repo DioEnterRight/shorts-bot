@@ -30,7 +30,7 @@ export const LOOK_LIGHTS: Record<Tod, Light> = {
   golden: {sun: '#ffc27a', sunI: 3.6, sunOff: [12, 5, 6], skyFill: '#a8b8e8', groundFill: '#d8a070', hemiI: 0.8, amb: '#ffe0c0', ambI: 0.22, fog: ['#f8d8a0', 35, 130]},
   sunset: {sun: '#ff9a5a', sunI: 3.0, sunOff: [14, 3, 4], skyFill: '#8a7ab8', groundFill: '#c87a5a', hemiI: 0.7, amb: '#ffc0a0', ambI: 0.2, fog: ['#f6b878', 30, 120]},
   dusk: {sun: '#ffb08a', sunI: 1.6, sunOff: [12, 4, 6], skyFill: '#7a7ab8', groundFill: '#8a6a7a', hemiI: 0.9, amb: '#c0b0e0', ambI: 0.3, fog: ['#8a6a9a', 25, 100]},
-  night: {sun: '#9ab8ff', sunI: 1.1, sunOff: [-6, 10, 6], skyFill: '#3a5aa8', groundFill: '#2a2a4a', hemiI: 0.75, amb: '#5a6ab0', ambI: 0.35, fog: ['#1a2a5a', 20, 90]},
+  night: {sun: '#9ab8ff', sunI: 1.4, sunOff: [-6, 10, 6], skyFill: '#4a6ac0', groundFill: '#34345a', hemiI: 1.0, amb: '#6a7ac8', ambI: 0.45, fog: ['#1e2c60', 24, 100]},   // refs: night is a readable blue, not dark
   festive_night: {sun: '#ffd0a0', sunI: 0.9, sunOff: [-6, 10, 6], skyFill: '#5a4aa8', groundFill: '#4a2a3a', hemiI: 0.8, amb: '#a07ac0', ambI: 0.4, fog: ['#2a1a5a', 20, 90]},
   neon_night: {sun: '#c0a0ff', sunI: 0.8, sunOff: [-6, 10, 6], skyFill: '#6a3aa8', groundFill: '#3a2a4a', hemiI: 0.8, amb: '#8a5ac0', ambI: 0.45, fog: ['#1a1040', 18, 80]},
   storm: {sun: '#c8d0e0', sunI: 1.4, sunOff: [4, 12, 6], skyFill: '#7a8290', groundFill: '#4a4a52', hemiI: 1.0, amb: '#a0a8b8', ambI: 0.35, fog: ['#5a6270', 12, 60]},
@@ -42,8 +42,8 @@ export const LOOK_LIGHTS: Record<Tod, Light> = {
  *  golden hour, blue-violet at night) and how dark their one cel shadow band is */
 export const CHAR_TINT: Record<Tod, string> = {day: '#ffffff', workshop: '#fbf4ea', indoor: '#fff6ec', interior: '#fff3e2', golden: '#ffe6c4',
   sunset: '#ffd2b8', dusk: '#d8cdf0', night: '#aeb8e8', festive_night: '#d8bce8', neon_night: '#c8b0f0', storm: '#c8ccd8', candle: '#ffcc96'};
-export const CHAR_SHADE: Record<Tod, number> = {day: 0.84, workshop: 0.82, indoor: 0.82, interior: 0.82, golden: 0.78, sunset: 0.76, dusk: 0.78,
-  night: 0.8, festive_night: 0.8, neon_night: 0.8, storm: 0.82, candle: 0.74};
+export const CHAR_SHADE: Record<Tod, number> = {day: 1, workshop: 1, indoor: 1, interior: 1, golden: 1, sunset: 1, dusk: 1,
+  night: 1, festive_night: 1, neon_night: 1, storm: 1, candle: 1};   // 1 = no shading band: the characters stay flat paper
 
 /** colours are used as given (no harmonising) */
 export const lookPal = (c: string) => c;
