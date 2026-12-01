@@ -226,7 +226,7 @@ class Plan:
                                    'live': self.scene_span(self.scene[bi])})
 
     def stage_beat(self, bi, beat):
-        name, where0, out, here = beat_name(bi), f'beat {bi + 1}', [], {}
+        where0, out, here = f'beat {bi + 1}', [], {}
         spot = beat.get('spot')
         if spot not in SPOTS:
             self.bad(where0, f'unknown spot {spot!r} (choose from: {", ".join(SPOTS)})'); return out, here
@@ -304,7 +304,7 @@ class Plan:
         return out, here
 
     def camera_beat(self, bi, beat, here, new_take):
-        name, where0, keys = beat_name(bi), f'beat {bi + 1}', []
+        where0, keys = f'beat {bi + 1}', []
         spot = SPOTS.get(beat.get('spot'))
         cam = beat.get('camera') or []
         if not cam:

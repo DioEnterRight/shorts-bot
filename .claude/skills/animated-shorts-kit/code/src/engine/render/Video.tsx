@@ -1,4 +1,4 @@
-// Render composition: light rig per time of day, soft shadows, set, characters (flat 2D in a lit 3D world), ink + focus +
+// Render composition: light rig per time of day, sun + contact shadows, set, characters (flat 2D in a lit 3D world), ink + focus +
 // grade (PostFX), dissolves, the channel's 2D layer (captions / pop-ups / bubbles / end card) and the audio mix.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, OffthreadVideo} from 'remotion';
@@ -6,7 +6,7 @@ import '@fontsource/anton/400.css';
 import '@fontsource/noto-sans-devanagari/800.css';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {ContactShadows, SoftShadows} from '@react-three/drei';
+import {ContactShadows} from '@react-three/drei';
 import * as THREE from 'three';
 import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, type Tod} from '../look/look';
 import {PostFX} from '../look/inkPass';
@@ -98,7 +98,6 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
       {L.fog && <fog attach="fog" args={L.fog} />}
       <Rig c={cc} tod={tod} />
-      <SoftShadows size={18} samples={12} focus={0.6} />
       <Lights at={cc.anchor} tod={tod} />
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
       <ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" />

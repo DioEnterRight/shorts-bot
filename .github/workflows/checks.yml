@@ -27,7 +27,7 @@ jobs:
           cache: pip
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1   # skia (toon2d tests) needs EGL/GL
       - run: pip install -q -r requirements.txt pytest==9.2.0 pyflakes==4.1.0 pip-audit==2.10.1
-      - run: python -m pyflakes pipeline tools tests
+      - run: python -m pyflakes pipeline tools tests .claude/skills/animated-shorts-kit/code/src/engine/tools .claude/skills/animated-shorts-kit/channels/english/tools .claude/skills/animated-shorts-kit/channels/hindi/tools
       - run: python -m pytest -q
       - name: Dependency audit (Python)
         run: pip-audit -r requirements.txt --progress-spinner off

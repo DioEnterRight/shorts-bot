@@ -14,7 +14,7 @@ import json
 import re
 import sys
 
-from common import SKILL, DEV, LATIN, PROFILES, PUNCT, Report, check_schema, load, ref, rupees, schema, tokens
+from common import SKILL, DEV, PROFILES, PUNCT, Report, check_schema, load, ref, rupees, schema, tokens
 from translit import align
 from tts_text import problems as tts_problems
 

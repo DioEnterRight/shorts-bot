@@ -175,6 +175,7 @@ def pick(cfg, history, now, force=False):
         save_history(history)
         open_issue_once(f"⚠️ No video ready on {now:%d %b}",
                         f"Nothing was ready for the {slot} slot. Check the latest 'Make video' run under the Actions tab.")
+        log(f"No video ready for {slot}: see the latest Make video run", "ERROR")
         sys.exit(f"No video ready for {slot}.")
     v = same[0]
     v["slot"] = slot

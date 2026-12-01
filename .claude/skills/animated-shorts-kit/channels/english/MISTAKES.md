@@ -113,6 +113,8 @@ Each entry: what went wrong -> the rule now.
 - M56 Gestures snapped on and stopped dead, walks started at full stride -> gestures ease in with a small overshoot
   and settle, the head follows ~0.1 s behind the body, actions cross-fade over 1/3 s, the stride grows with the
   walking speed. Never hand-edit poses to "fix" a pop: fix the timing.
+- M57 drei SoftShadows broke every world shader on three 0.187 (purple walls, flat blue floors in shipped videos)
+  -> after any light/shadow change render a real CLI clip, not only stills; three's own PCF shadows only.
 
 ## Who enforces what (a free model is never the only check)
 - CODE, every real video, before upload: schema + validator (ids, counts, names, plurals, object beats, languages),

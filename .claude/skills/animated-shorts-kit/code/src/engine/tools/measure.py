@@ -1,7 +1,6 @@
 """Measure the visual style of video frames (refs or our renders) -> stats dict. Same code is used by the render validator."""
 import json, subprocess, sys
 import numpy as np
-from PIL import Image
 
 def frames(path, n=24, w=540, t0=1.0):
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path]).decode().strip())

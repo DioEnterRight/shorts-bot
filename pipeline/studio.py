@@ -102,7 +102,7 @@ def _section(path, heading):
     return m.group(1).strip() if m else ""
 
 
-def _short(what, n=90):
+def _short(what, n=75):
     """a spot's description cut at a comma so the brief stays small (the full text is in places.json / spots.json)"""
     return what if len(what) <= n else what[:what.rfind(",", 0, n)] if "," in what[:n] else what[:n]
 
@@ -438,11 +438,10 @@ def render(vid, comp, out, timeout):
     """Remotion headless render (CPU WebGL). comp: Preview (540x960) or Video (1080x1920)."""
     args = ["npx", "remotion", "render", "src/index.ts", comp, str(out), "--codec", "h264", "--gl=swangle",
             "--color-space=bt709",   # -> yuv420p TV range (the default writes full-range yuvj420p, which QC/Instagram reject)
-            f"--concurrency={max(1, os.cpu_count() or 2)}", "--log=error"]
-    chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
-    if Path(chrome).exists():
-        args.append(f"--browser-executable={chrome}")
-    run(args, cwd=CODE, env=_env(vid), timeout=timeout)
+            "--concurrency=100%",    # Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
+            "--timeout=240000",      # first frame compiles every shader on CPU WebGL: the 30 s default is too short
+            "--log=error"]           # the browser is Remotion's own pinned Chrome Headless Shell (`npx remotion browser ensure`)
+    run(args, cwd=CODE, env=_env(vid), timeout=timeout, capture=True)   # a failure carries Remotion's own message
     if not Path(out).exists():
         raise RuntimeError(f"studio: Remotion wrote no {comp} video")
     return Path(out)
