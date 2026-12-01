@@ -220,13 +220,24 @@ export function points3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector
 
 // ---------------- rendering ----------------
 const INKM = new Map<number, THREE.ShaderMaterial>();
-/** ink hull: the references draw one even, thick, near-black line round every character at any shot size, so the hull is
- *  pushed out in SCREEN space (px of a 1080x1920 frame: 7 on heads/bodies, 4.5 on small parts) plus a little world offset */
-const ink = (w: number) => { if (!INKM.has(w)) INKM.set(w, new THREE.ShaderMaterial({side: THREE.BackSide, uniforms: {w: {value: w * 0.35}, px: {value: w >= 0.03 ? 7 : 4.5}, c: {value: new THREE.Color(INK3)}},
-  vertexShader: `uniform float w; uniform float px; void main(){
+/** HAND-INKED variable line (the owner's animated-shorts-kit 04_SHAPE_GUIDE section 5, measured on Ricks Clips frames:
+ *  "every line varies, nothing is a uniform vector stroke"): width = base x f,
+ *  f = 1 - 0.46 (normal . towards-light) (+0.12 where the edge faces down), clamp >= 0.52 -> thin (0.54x) on the lit
+ *  upper side, heavy (~1.6x) on the shadow lower side (ratio ~2.5-2.9, thick bottom-right for the upper-left key: 34 of
+ *  38 reference heads); slow hand wobble +-9 % (~0.31 m period) +-5 % (~0.12 m) along the contour, phase per part.
+ *  Drawn IN the picture: base = 1.7 cm world (1.0 cm small parts) so it grows with the shot; 2-22 px of a 1080 frame. */
+const ink = (w: number) => { if (!INKM.has(w)) INKM.set(w, new THREE.ShaderMaterial({side: THREE.BackSide,
+  uniforms: {w: {value: w * 0.35}, ww: {value: w >= 0.03 ? 0.017 : 0.010}, minPx: {value: w >= 0.03 ? 2.6 : 1.8}, uLightV: CHAR_U.uLightV, c: {value: new THREE.Color(INK3)}},
+  vertexShader: `uniform float w; uniform float ww; uniform float minPx; uniform vec3 uLightV; void main(){
     vec4 q = projectionMatrix * modelViewMatrix * vec4(position + normalize(normal) * w, 1.0);
-    vec2 n = (projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0)).xy;
-    q.xy += normalize(n + 1e-6) * px * q.w * vec2(2.0 / 1080.0, 2.0 / 1920.0);
+    vec2 n = normalize((projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0)).xy + 1e-6);
+    vec2 toL = normalize(vec2(uLightV.x < 0.15 ? -0.5 : 0.5, 0.866));          // towards the key light, screen (y up)
+    float f = 1.0 - 0.46 * dot(n, toL) + (n.y < -0.75 ? 0.12 : 0.0);
+    float th = atan(n.y, n.x), ph = fract(sin(dot(modelMatrix[3].xyz, vec3(12.9898, 78.233, 37.719))) * 43758.5453) * 6.2832;
+    f *= 1.0 + 0.09 * sin(5.0 * th + ph) + 0.05 * sin(12.0 * th + 2.0 * ph);   // slow hand wobble along the contour
+    float base = clamp(ww * projectionMatrix[1][1] * 960.0 / max(q.w, 0.05), minPx, 14.0);
+    float px = base * 1.08 * max(0.52, f);
+    q.xy += n * px * q.w * vec2(2.0 / 1080.0, 2.0 / 1920.0);
     gl_Position = q; }`,
   fragmentShader: 'uniform vec3 c; void main(){ gl_FragColor = vec4(c, 1.0); }'})); return INKM.get(w)!; };
 const RAMP3 = (() => { const d = new Uint8Array([128, 126, 150, 255, 200, 196, 210, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
@@ -235,21 +246,28 @@ const MAT = new Map<string, THREE.Material>();
 /** scene light on the drawn characters, set once per frame by the renderer (render/Video.tsx -> setCharLight):
  *  tint = the time of day's light colour on the flat paint, lightV = key light direction in view space */
 export const CHAR_U = {uTint: {value: new THREE.Color(1, 1, 1)}, uLightV: {value: new THREE.Vector3(0.4, 0.6, 0.7).normalize()}, uShade: {value: 0.8}};
-/** FLAT 2D look (reference: drawn characters in a 3D world): exact paint colours and ink outlines, no 3D gradients.
- *  Like the references, the paint takes the scene's light colour and ONE hard cel shadow band on the side away from
- *  the key light (no smooth shading: it stays a drawing, lit by the set it stands in). */
-const celFlat = (m: THREE.MeshBasicMaterial) => {
-  m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, CHAR_U);
-    sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vNrmV;\nvoid main() {')
+/** 2D painted look of the reference cards (Pen.shadedFill): flat paint, plus ONE soft crescent of shadow on the side away
+ *  from the key light (lit side flat). The crescent comes from the true (un-flattened) normal, so it reads like a
+ *  drawing's shading, not a 3D ball. Shadow colour = paint x a measured ratio: skin warm [0.96 0.86 0.84], cloth cool
+ *  [0.64 0.66 0.74], hair / felt [0.62 0.62 0.70]; ink parts stay ink. The scene's light colour tints everything. */
+export const SH = {skin: new THREE.Color(0.96, 0.86, 0.84), cloth: new THREE.Color(0.64, 0.66, 0.74), felt: new THREE.Color(0.62, 0.62, 0.7), ink: new THREE.Color(1, 1, 1)};
+const celFlat = (m: THREE.MeshBasicMaterial, sh: THREE.Color = SH.cloth) => {
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, CHAR_U, {uSh: {value: sh}, uPaper: {value: PAPER}});
+    s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vNrmV;\nvoid main() {')
       .replace('#include <project_vertex>', '#include <project_vertex>\n\tvNrmV = normalize( normalMatrix * normal );');
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 uTint;\nuniform vec3 uLightV;\nuniform float uShade;\nvarying vec3 vNrmV;\nvoid main() {')
-      .replace('#include <opaque_fragment>', 'float nl = dot( normalize( vNrmV ), normalize( uLightV ) );\n\toutgoingLight *= uTint * mix( uShade, 1.0, smoothstep( -0.12, -0.02, nl ) );\n\t#include <opaque_fragment>');
+    s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 uTint;\nuniform vec3 uLightV;\nuniform float uShade;\nuniform vec3 uSh;\nuniform float uPaper;\nvarying vec3 vNrmV;\nvoid main() {')
+      .replace('#include <opaque_fragment>', [
+        'vec3 nt = normalize( vec3( vNrmV.xy, vNrmV.z * uPaper ) );',                     // un-flatten: the drawing's own roundness
+        'vec3 Lk = normalize( vec3( uLightV.x < 0.15 ? -0.55 : 0.55, 0.62, 0.56 ) );',  // key from the upper left (or right)
+        'float lit = smoothstep( -0.08, 0.3, dot( nt, Lk ) );',
+        'outgoingLight *= uTint * mix( uSh, vec3( 1.0 ), lit );',
+        '#include <opaque_fragment>'].join('\n\t'));
   };
-  m.customProgramCacheKey = () => 'celFlat';
+  m.customProgramCacheKey = () => 'celFlat2';
   return m;
 };
-const toon = (col: string, map?: THREE.Texture | null) => { const k = col + (map?.uuid ?? ''); if (!MAT.has(k)) MAT.set(k, celFlat(new THREE.MeshBasicMaterial({color: col, map: map ?? null, toneMapped: false}))); return MAT.get(k)!; };
+const toon = (col: string, map?: THREE.Texture | null, sh: THREE.Color = SH.cloth) => { const k = col + (map?.uuid ?? '') + sh.getHexString(); if (!MAT.has(k)) MAT.set(k, celFlat(new THREE.MeshBasicMaterial({color: col, map: map ?? null, toneMapped: false}), sh)); return MAT.get(k)!; };
 /** called once per frame before the characters draw: light colour of the time of day + key light direction */
 export function setCharLight(tint: THREE.ColorRepresentation, sunWorld: THREE.Vector3, camera: THREE.Camera, shade = 0.8) {
   CHAR_U.uTint.value.set(tint); CHAR_U.uShade.value = shade;
@@ -297,9 +315,9 @@ export const Character3: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?: T
   const F = frame3(c, f, cam, vel), P = F.pose, hk = L.headK ?? 1, R = SK3.HEAD * hk, wd = L.wide ?? 1;
   const B = bonesOf(F, L);
   const r = (k: string) => ({position: B[k].p, rotation: B[k].r as any, scale: B[k].s ?? [1, 1, 1]} as any);
-  const faceM = React.useMemo(() => celFlat(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})), []);
+  const faceM = React.useMemo(() => celFlat(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), SH.skin), []);
   faceM.map = faceTex(L, F.expr, F.mouth, F.blink, F.look[0], F.look[1], F.brow); faceM.needsUpdate = true;
-  const skin = toon(L.face ?? '#f7e4cc'), cloth = toon('#ffffff', clothesTex(String(c.who), L)), limb = toon(INK3), shoe = toon(L.shoe ?? '#2a1d1a'), hair = toon(L.hair === '#1c1418' || L.hair === '#2a1f1a' ? '#3a3038' : L.hair);
+  const skin = toon(L.face ?? '#f6dcbc', null, SH.skin), cloth = toon('#ffffff', clothesTex(String(c.who), L)), limb = toon(INK3, null, SH.ink), shoe = toon(L.shoe ?? '#2a1d1a', null, SH.felt), hair = toon(L.hair === '#1c1418' || L.hair === '#2a1f1a' ? '#3a3038' : L.hair, null, SH.felt);
   const long = L.outfit === 'dress' || L.outfit === 'saree' || !!L.lungi;
   const limbSeg = (len: number, rad: number, mat: THREE.Material) => <mesh geometry={G.limb} position={[0, -len / 2, 0]} scale={[rad, len, rad]} material={mat} castShadow />;
   return (

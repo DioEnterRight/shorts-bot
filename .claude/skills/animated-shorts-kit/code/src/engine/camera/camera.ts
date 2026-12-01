@@ -227,6 +227,13 @@ function solvedAt(rt: number): Solved & {u: number; moving: boolean; move?: Move
   const A = heldAt(tk, j - 1, rt), s = tk.ks[j].s, mv = s.move ?? 'arc', e = easeF('ref', u);
   const lerpV = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
   const dA = A.p.distanceTo(A.anchor), dB = B.p.distanceTo(B.anchor);
+  // a travel between two subjects never shows the empty set between them: mid-move the lens widens until both subjects
+  // fit the frame width (sin bump: 0 at both ends, so the held framings are untouched; the camera never moves into walls)
+  const span = A.anchor.distanceTo(B.anchor), bump = Math.sin(Math.PI * e);
+  const wide = (fov: number, d: number) => { const t = Math.tan(fov * D2R / 2), need = (span / 2 + 0.45) / (Math.max(d, 0.3) * ASPECT * 0.85);
+    return need <= t ? fov : Math.min(70, 2 * Math.atan(t + (need - t) * bump) / D2R); };
+  // when even the widest lens (70 deg) cannot hold both, the camera also backs off (sin bump again)
+  const back = (fov: number, d: number) => { const need = (span / 2 + 0.45) / (Math.tan(fov * D2R / 2) * ASPECT * 0.85); return d + Math.max(0, need - d) * bump; };
   if (mv === 'arc' || mv === 'pullpush') {   // orbit about a travelling aim point
     const az = angLerp(A.az, B.az, e), el = A.el + (B.el - A.el) * e, fwd0 = dirOf(az, el);
     // the held framings may carry operator offsets (pan / sx): blend the actual directions on top of the orbit
@@ -235,12 +242,15 @@ function solvedAt(rt: number): Solved & {u: number; moving: boolean; move?: Move
     let d = Math.exp(Math.log(dA) + (Math.log(dB) - Math.log(dA)) * e);
     if (mv === 'pullpush') d *= 1 + (s.bump ?? 0.5) * Math.sin(Math.PI * e);
     const aim = lerpV(A.anchor, B.anchor, e);
-    return {p: aim.clone().addScaledVector(fwd, -d), fwd, fov: A.fov + (B.fov - A.fov) * e, anchor: aim, az, el, u, moving, move: mv, j};
+    const fv = wide(A.fov + (B.fov - A.fov) * e, d); d = back(fv, d);
+    return {p: aim.clone().addScaledVector(fwd, -d), fwd, fov: fv, anchor: aim, az, el, u, moving, move: mv, j};
   }
   // pan / whip: aim leads, position lags; dolly: both together
   const ea = mv === 'dolly' ? e : easeF('ref', u / 0.7), ep = mv === 'dolly' ? e : easeF('io', (u - 0.35) / 0.65);
   const p = lerpV(A.p, B.p, ep), aim = lerpV(A.anchor, B.anchor, ea), fwd = aim.clone().sub(p).normalize();
-  return {p, fwd, fov: A.fov + (B.fov - A.fov) * ep, anchor: aim, az: angLerp(A.az, B.az, ea), el: A.el + (B.el - A.el) * ea, u, moving, move: mv, j};
+  const fv = mv === 'whip' ? A.fov + (B.fov - A.fov) * ep : wide(A.fov + (B.fov - A.fov) * ep, p.distanceTo(aim));
+  if (mv !== 'whip') { const d0 = p.distanceTo(aim); p.addScaledVector(fwd, d0 - back(fv, d0)); }
+  return {p, fwd, fov: fv, anchor: aim, az: angLerp(A.az, B.az, ea), el: A.el + (B.el - A.el) * ea, u, moving, move: mv, j};
 }
 export function camAt(rt: number): Cam {
   const {tk, j, moving, u} = takeState(rt), s = tk.ks[j].s;

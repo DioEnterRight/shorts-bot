@@ -17,7 +17,7 @@ import {check} from './check_framing';
 import {logic} from './check_logic';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'EMPTY'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 

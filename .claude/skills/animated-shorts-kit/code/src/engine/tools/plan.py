@@ -38,6 +38,14 @@ TOWN_SPOTS = set(SPOTS)
 # data-driven places (kits/places): Indian sets for the Hindi skill, pier / sea / night streets... for the English skill
 PLACES = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'places.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 SPOTS.update({k: {'p': v['p'], 'az': v['az'], 'max': v['max'], 'what': v['what']} for k, v in PLACES.items()})
+WHERE = json.loads((SKILL / 'library' / 'environments' / 'where.json').read_text(encoding='utf-8'))
+for _e in WHERE['places']:
+    for _w in ('en', 'hi'):
+        _bad = [s for s in _e[_w] if s not in SPOTS]
+        if _bad:
+            raise ValueError(f'where.json: {_e["words"][0]!r} names unknown spots {_bad}')
+    if _e.get('out') and _e['out'] not in SPOTS:
+        raise ValueError(f'where.json: {_e["words"][0]!r} out spot {_e["out"]!r} is unknown')
 THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
 TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
@@ -562,6 +570,37 @@ def _closest(word, options, cutoff=0.55):
     return m[0] if m else None
 
 
+def _words_re(words):
+    return re.compile(r"(?<![a-z])(" + "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r")(?![a-z])")
+
+
+_PLACE_RES = [_words_re(e['words']) for e in WHERE['places']]
+_OUT_RE, _STREET_RE = _words_re(WHERE['outside_words']), _words_re(WHERE['street_words'])
+
+
+def place_named(line):
+    """the place entry the line names first (earliest word; ties -> the more specific entry listed first), or None"""
+    t, best = line.lower(), None
+    for i, rx in enumerate(_PLACE_RES):
+        m = rx.search(t)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), i, m.group(1))
+    return {**WHERE['places'][best[1]], 'said': best[2]} if best else None
+
+
+def place_spots(line, spots_used):
+    """-> (named entry or None, the spots that may show this line). A line that names a place may only be shown there;
+    the world (English town or Hindi sets) is the one the plan already uses."""
+    world = 'hi' if any(PLACES.get(s, {}).get('world') == 'hi' for s in spots_used) else 'en'
+    e = place_named(line)
+    if not e:
+        return None, None
+    allowed = list(e[world]) + ([e['out']] if e.get('out') else [])
+    if e.get('out') and _OUT_RE.search(line.lower()):
+        allowed = [e['out']] + [s for s in allowed if s != e['out']]
+    return e, allowed
+
+
 def _nearest_free(want, taken, allowed=None):
     """the free slot closest to `want` (by stage distance)"""
     wx, wz = SLOTS.get(want, (0, 0))
@@ -648,6 +687,15 @@ def normalize(plan, beats):
         if s2 != sp:
             fix(f'beat {i + 1}', f'spot {sp!r} -> {s2}')
         spots_of.append(s2)
+    # ---- the place the narrator names is the place we see ("in a bank" -> inside the bank, not the town square);
+    #      a line naming no place stays where the story is; the open street needs a street / crowd word
+    for i in range(len(B)):
+        line = ' '.join(str(w[0]) for w in (beats[i].get('words') or [])) if i < len(beats) else ''
+        e, allowed = place_spots(line, spots_of)
+        if allowed and spots_of[i] not in allowed:
+            fix(f'beat {i + 1}', f'the line names {e["said"]!r}: spot {spots_of[i]} -> {allowed[0]}'); spots_of[i] = allowed[0]
+        elif not e and i > 0 and spots_of[i] == 'street' and spots_of[i - 1] != 'street' and not _STREET_RE.search(line.lower()):
+            fix(f'beat {i + 1}', f'nothing in the line is in the street: stays at {spots_of[i - 1]}'); spots_of[i] = spots_of[i - 1]
     scene_of = scenes(spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve') for b in B] if plan.get('scene_on_cut') else None)   # props live in one scene
     person_slots = {}
     for i, b in enumerate(B):

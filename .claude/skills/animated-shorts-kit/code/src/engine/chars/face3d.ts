@@ -1,9 +1,10 @@
 // 3D characters v3: face + clothes painters (Canvas2D -> textures), in the English-reference style: big ball head,
 // tiny dark line/dot eyes, short thick brows, simple mouth lines, toothy grins; clothes drawn onto the 3D bean body.
 import * as THREE from 'three';
+import {installBrush} from './brush';
 import type {Look} from './charparts';
 
-export const INK3 = '#1a1016';   // style_spec.json ink: warm dark plum (measured on the references)
+export const INK3 = '#1c1014';   // style_spec.json ink: warm dark plum (measured on the references)
 export type Expr3 = 'neutral' | 'happy' | 'smile' | 'grin' | 'laugh' | 'smug' | 'smirk' | 'proud' | 'sad' | 'cry' | 'worried' | 'scared'
   | 'shock' | 'surprised' | 'angry' | 'rage' | 'disgust' | 'confused' | 'bored' | 'tired' | 'closed' | 'wink' | 'love' | 'determined'
   | 'sly' | 'embarrassed' | 'nervous' | 'thinking' | 'dizzy' | 'fake';
@@ -25,10 +26,12 @@ export const FACE3: Record<Expr3, {e: Eye; b: Brow; m: Mouth; blush?: boolean; s
 };
 
 const cache = new Map<string, THREE.Texture>();
-const mkTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, transparent = true) => {
+/** ppm: canvas pixels per metre of the painted part (face decal ~870, clothes wrap ~760) -> hand-inked brush lines */
+const mkTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, transparent = true, ppm = 870, geomMm = 18) => {
   if (cache.has(key)) return cache.get(key)!;
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!;
-  g.lineCap = 'round'; g.lineJoin = 'round'; if (!transparent) { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); } draw(g);
+  g.lineCap = 'round'; g.lineJoin = 'round'; if (!transparent) { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); }
+  installBrush(g, ppm, geomMm); draw(g);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; cache.set(key, t); return t;
 };
 
@@ -97,7 +100,7 @@ export function faceTex(L: Look, expr: Expr3, mouth: Mouth | null, blink: boolea
     if (F.blush) { g.fillStyle = 'rgba(240,110,120,.45)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 110, ey + 60, 30, 16, 0, 0, 7); g.fill(); } g.fillStyle = ink; }
     if (L.glasses) { g.lineWidth = 7; for (const s of [-1, 1]) { g.beginPath(); g.arc(cx + s * dx, ey, 36, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(cx - dx + 36, ey); g.lineTo(cx + dx - 36, ey); g.stroke(); }
     if (F.sweat) { g.fillStyle = '#8ad0f4'; g.beginPath(); g.moveTo(cx + 170, ey - 70); g.quadraticCurveTo(cx + 196, ey - 20, cx + 180, ey - 6); g.quadraticCurveTo(cx + 156, ey - 12, cx + 170, ey - 70); g.fill(); g.lineWidth = 5; g.stroke(); }
-  });
+  }, true, 870, 1000);
 }
 
 /** clothes on the bean body (lathe UV: u 0.5 = front centre, v 0 = hem, v 1 = shoulders) - 1024 x 512 */
@@ -137,5 +140,5 @@ export function clothesTex(id: string, L: Look): THREE.Texture {
     // soft fold shading toward the sides (the 3D toon light does the rest)
     const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(28,26,46,0)'); gr.addColorStop(1, 'rgba(28,26,46,0)');
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  }, false);
+  }, false, 760, 18);
 }

@@ -6,6 +6,7 @@ import PLACES from '../../../../../library/environments/places.json';
 import THINGS from '../../../../../library/environments/things.json';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shade, toonMat, INK, FONT, type V3} from './prims';
 import {Thing, col} from './things';
+import * as PAINT from './paint';
 import {Character3} from '../../chars/rig3d';
 import type {Tod} from '../../look/look';
 
@@ -26,6 +27,10 @@ const groundTex = (kind: string, c: string) => canvasTex(`ground:${kind}:${c}`, 
   if (kind === 'water') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; for (let i = 0; i < 40; i++) { const x = r() * 256, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y - 5, x + 16, y); g.stroke(); } return; }
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '36,23,38'},${0.05 + r() * 0.1})`; g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 2 + r() * 3); }
 }, [10, 10]);
+/** painted ground for a place (60 m plane): planks / tiles / concrete / dirt / paved / grass; water keeps its own */
+const paintedGround = (kind: string, c: string) => kind === 'planks' || kind === 'floor_wood' ? PAINT.planks(c, 24, 24)
+  : kind === 'tiles' ? PAINT.tiles(c, 30, 30, shade(c, 0.82)) : kind === 'concrete' ? PAINT.concrete(c, 20, 20)
+  : kind === 'water' ? groundTex(kind, c) : PAINT.ground(kind, c, 14, 14);
 const shutterTex = () => canvasTex('shutter', 128, 128, (g) => { g.fillStyle = '#a8aab4'; g.fillRect(0, 0, 128, 128); g.fillStyle = 'rgba(36,23,38,.25)'; for (let y = 0; y < 128; y += 8) g.fillRect(0, y, 128, 2); });
 const brickTex = (c = '#b9552f') => canvasTex('brick:' + c, 256, 256, (g) => { g.fillStyle = '#d8c9a8'; g.fillRect(0, 0, 256, 256);
   for (let y = 0; y < 8; y++) for (let x = -1; x < 5; x++) { g.fillStyle = (x + y) % 3 ? c : shade(c, 0.88); g.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); } }, [3, 1]);
@@ -174,15 +179,33 @@ const BUILD: Record<string, B> = {
     <Box p={[0, 0.8, -0.4]} s={[3.2, 2.6, 2.6]} c="#f4e8d8" /><mesh position={[0, 4.6, -0.4]} castShadow><coneGeometry args={[1.5, 2.6, 8]} /><meshToonMaterial color="#e89a3a" /></mesh>
     <Cyl p={[0.3, 5.8, -0.4]} s={[0.04, 1.0, 0.04]} c="#5a3a24" ink={false} /><BoxC p={[0.6, 6.6, -0.4]} s={[0.6, 0.35, 0.02]} c="#f29a1a" />
     <Card p={[0, 1.7, 0.92]} w={1.2} h={1.6} tex={canvasTex('tdoor', 64, 96, (g) => { g.fillStyle = '#3a1a10'; g.beginPath(); g.moveTo(0, 96); g.lineTo(0, 30); g.quadraticCurveTo(32, -10, 64, 30); g.lineTo(64, 96); g.fill(); })} transparent /></group>,
-  room: (e) => { const w = e.w, d = e.d, h = e.h, zb = -d / 2, front = 8, len = d / 2 + front, zc = zb + len / 2;
+  room: (e, {tod}) => { const w = e.w, d = e.d, h = e.h, zb = -d / 2, front = 8, len = d / 2 + front, zc = zb + len / 2;
+    // painted walls (references: every wall has a painted surface: wallpaper, plaster, boards, brick, steel, tile)
+    const kind = e.paper ?? 'plaster', backT = PAINT.wall(kind, e.wall, w / 2, h / 2), sideT = PAINT.wall(kind, shade(e.wall, 0.92), len / 2, h / 2);
+    const nightL = night(tod), win = e.window || e.porthole, wx = -w * 0.25;
     return <group position={[0, 0, e.z + d / 2]}>
-      <Box p={[0, 0, zb - 0.15]} s={[w, h, 0.3]} c={e.wall} />
-      {[-1, 1].map((s) => <Box key={s} p={[s * (w / 2 + 0.15), 0, zc]} s={[0.3, h, len]} c={shade(e.wall, 0.92)} />)}
-      {/* no ceiling: an open-top set, so a high insert camera never looks at the ceiling's roof */}
+      <Box p={[0, 0, zb - 0.15]} s={[w, h, 0.3]} c="#ffffff" tex={backT} />
+      {[-1, 1].map((s) => <Box key={s} p={[s * (w / 2 + 0.15), 0, zc]} s={[0.3, h, len]} c="#ffffff" tex={sideT} />)}
+      {/* window light: the panes' light lying on the floor + a soft shaft from the window (warm by day, moon-blue at night) */}
+      {win && <>
+        <mesh position={[wx + 0.9, 0.012, zb + 2.0]} rotation={[-Math.PI / 2, 0, -0.35]} scale={[2.2, 2.6, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.paneLight()} color={nightL ? '#5a78c8' : '#ffd27a'} transparent opacity={nightL ? 0.35 : 0.42} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+        <mesh position={[wx + 0.45, h * 0.32, zb + 1.0]} rotation={[-0.62, 0.32, 0]} scale={[1.5, h * 0.95, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.glow()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh></>}
+      {/* closed room: a ceiling that faces DOWN only (one-sided, so a high insert camera looking down through it sees nothing),
+          a dark cornice, a wainscot band and baseboard on all three walls, one pendant lamp - no sky ever shows over a wall */}
+      <mesh position={[0, h, zc]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[w + 0.6, len]} /><meshToonMaterial color="#ffffff" map={PAINT.wall('panel', shade(e.wall, 0.7), w / 2, len / 2)} /></mesh>
+      <Box p={[0, h - 0.28, zb + 0.02]} s={[w, 0.28, 0.12]} c={shade(e.wall, 0.55)} />
+      <Box p={[0, 0, zb + 0.03]} s={[w, 1.0, 0.1]} c="#ffffff" tex={PAINT.wall('panel', shade(e.wall, 0.72), w / 2, 0.5)} /><Box p={[0, 0, zb + 0.09]} s={[w, 0.14, 0.06]} c={shade(e.wall, 0.45)} />
+      {[-1, 1].map((s) => <React.Fragment key={'w' + s}><Box p={[s * (w / 2 - 0.03), 0, zc]} s={[0.1, 1.0, len]} c="#ffffff" tex={PAINT.wall('panel', shade(e.wall, 0.66), len / 2, 0.5)} />
+        <Box p={[s * (w / 2 - 0.02), h - 0.28, zc]} s={[0.12, 0.28, len]} c={shade(e.wall, 0.5)} /></React.Fragment>)}
+      <group position={[0, h, zb + d * 0.28]}><Cyl p={[0, -0.5, 0]} s={[0.02, 0.5, 0.02]} c="#2a2020" ink={false} />
+        <mesh position={[0, -0.6, 0]}><coneGeometry args={[0.32, 0.26, 18, 1, true]} /><meshToonMaterial color={e.door === 'steel' ? '#8a96a0' : '#2f6f62'} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, -0.68, 0]}><sphereGeometry args={[0.09, 12, 8]} /><meshBasicMaterial color="#fff2c8" /></mesh></group>
       {e.door === 'steel' && <Box p={[w * 0.25, 0, zb + 0.02]} s={[1.6, 2.4, 0.12]} c="#a8b4bc" />}
       {e.window && <Card p={[-w * 0.25, h * 0.55, zb + 0.02]} w={1.4} h={1.2} basic tex={canvasTex('win', 128, 128, (g) => { g.fillStyle = '#bfe0f8'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#5a3a24'; g.lineWidth = 10; g.strokeRect(5, 5, 118, 118); g.beginPath(); g.moveTo(64, 0); g.lineTo(64, 128); g.moveTo(0, 64); g.lineTo(128, 64); g.stroke(); })} />}
       {e.porthole && <CylC p={[-w * 0.25, h * 0.55, zb + 0.03]} s={[0.8, 0.05, 0.8]} r={[Math.PI / 2, 0, 0]} c="#bfe0f8" ink={0.02} />}
-      <pointLight position={[0, h - 0.4, zb + d * 0.45]} intensity={4} distance={12} color={e.door === 'steel' ? '#cfe8ff' : '#ffe0b0'} />
+      <pointLight position={[0, h * 0.62, zb + d * 0.45]} intensity={3.2} distance={12} color={e.door === 'steel' ? '#cfe8ff' : '#ffe0b0'} />
     </group>; },
   coaster: (e, {f}) => <Coaster x={e.x} z={e.z} color={e.color} teeth={e.teeth} f={f} />,
   rail: (e) => <group position={[0, 0, e.z]}>{Array.from({length: Math.floor((e.x1 - e.x0) / 1.5) + 1}, (_, i) => <Box key={i} p={[e.x0 + i * 1.5, 0, 0]} s={[0.1, 1.0, 0.1]} c="#f4f1ea" ink={0.006} />)}
@@ -239,7 +262,7 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
 export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3}> = ({names, tod, f, cam}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={groundTex(gk, gc)} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
   {cam && names.flatMap((n) => PLACE[n].els.filter((e) => e.el === 'populate').flatMap((e) => populate(n, e).crowd).map((q, i) => {

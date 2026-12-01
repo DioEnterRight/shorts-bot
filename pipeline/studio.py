@@ -104,7 +104,10 @@ def _section(path, heading):
 
 def director_brief():
     chars = "\n".join(l for l in (KIT / "library/characters/CHARACTERS.md").read_text().splitlines() if l.startswith("| ") and "`" in l)
-    spots = "\n".join(f"- {k}: {v['what']} (widest shot {v['max']})" for k, v in planc.SPOTS.items())
+    inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
+    spots = ("The place the narrator NAMES is the place we see: \"in a bank\" = bank_lobby / bank_office / bank_vault, never the "
+             "town sidewalk or the street. Town shop spots are the OUTSIDE of that shop. A line naming no place stays where the story is.\n"
+             + "\n".join(f"- {k}: {'INSIDE ' if k in inside else ''}{v['what']} [{v['max']}]" for k, v in planc.SPOTS.items()))
     models, pack = [], None   # MODELS.md minus building parts (they are not props)
     for line in (KIT / "library/environments/MODELS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"## (\w+) \(", line)

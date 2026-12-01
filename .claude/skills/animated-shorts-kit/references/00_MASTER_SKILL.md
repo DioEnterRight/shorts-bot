@@ -185,6 +185,15 @@ Rules for the fields:
 Direction is done in chunks of 6 beats. Add only these fields to each beat: `camera`, `edit_in`, `acting`, `props`,
 `sfx`, `diegetic_text`. Change nothing else. Reply with JSON only: `{"scenes": [...]}`.
 
+### 5.0 Where — the place the narrator names is the place we see
+- A line that names a place (bank, vault, office, court, factory, store, temple, dukaan, farm...) is shown AT that place,
+  INSIDE unless the line says outside / in front / bahar: "in a bank" = `bank_lobby` (banker -> `bank_office`, vault ->
+  `bank_vault`), never the town sidewalk `bank`, never `street`. Words -> spots: `library/environments/where.json`.
+- A line that names no place stays where the story already is. `street` (town centre) only for street / crowd / town lines.
+- Only place NOUNS count, never objects or people (flowers, cashier, home did not move a shot).
+- Code enforces all three (plan.py normalize: FIX lines). Travels between two subjects widen the lens so somebody is
+  always in frame (gate EMPTY). Every room has three walls, a ceiling, wainscot and a lamp: no sky over a wall.
+
 ### 5.1 Camera — the rules
 1. **The camera always moves.** Every beat has 1–3 keys (English max 4). A beat longer than 3.5 s has at least 2 keys.
    Keys are at least 0.8 s apart.
@@ -290,8 +299,9 @@ Check before sending: every `word:` exists in the line; 3 keys ≤ 4; one acting
 ### 6.1 Characters — one design for every video
 | part | value |
 |---|---|
-| paper | every character is a flat cut-out: squashed to 15 % depth toward the camera (`paperMatrix`), flat fills, NO shade band, one near-black `#1a1016` outline ~7 px of 1080 (4.5 px on small parts) at every shot size |
-| head | warm cream ball `#f7e4cc`, height:width 0.95–1.10 (egg, slightly narrower at the chin), no nose, no neck |
+| paper | every character is a flat cut-out: squashed to 15 % depth toward the camera (`paperMatrix`), flat paint + ONE soft shadow crescent away from the key light (shadow = paint x skin [0.96 0.86 0.84] / cloth [0.64 0.66 0.74] / hair [0.62 0.62 0.70]) |
+| ink | HAND-INKED, every line varies (04_SHAPE_GUIDE section 5, measured on Ricks Clips): outlines f = 1 - 0.46 (normal . towards-light) (+0.12 facing down), >= 0.52 -> thin lit side, ~1.6x heavy shadow side (ratio 2.3-2.9), hand wobble +-9 % / +-5 %, corners 14 % slimmer; open lines (brows, mouths, lids, folds) taper to points with the belly at 40 %. Hull lines grow with the shot (1.7 cm world, 2-14 px); painted lines via `chars/brush.ts`. Colour `#1c1014` |
+| head | warm skin ball `#f6dcbc`, height:width 0.95–1.10 (egg, slightly narrower at the chin), no nose, no neck |
 | proportions | head ≈ 23 % of total height; body ≈ 2.0 head diameters tall and ≈ 1.15 wide; legs ≈ 1.45 head diameters [M, measured on a standing adult in Grave Bell] |
 | face | painted decal, features in the middle 60 % of the ball; eyes about ±0.43 R from the centre [E] |
 | eyes | small black dots or ovals; half-lid bars for calm/smug; wide white rings only for shock |
@@ -356,6 +366,11 @@ DO NOT:
 - Show an empty wall, an empty floor, or a sky band wider than 20 % of the frame.
 - Put the camera inside a wall, a prop or under the floor; let a post, rail or lamp cord cross a face.
 - Make anything float, sink or pass through a wall; two surfaces closer than 1 cm (they flicker).
+
+Sets are PAINTED, never flat colour (`kits/places/paint.ts`): plank floors with grain, seams and nails; tiles with grout;
+mottled concrete; walls by `paper` = plaster | wallpaper | panel | brick | steel | tile, with grime at the foot; board
+ceilings; window light lies on the floor as soft pane shapes plus a faint shaft (warm by day, moon-blue at night).
+Every room is closed: 3 walls + ceiling + cornice + wainscot + pendant lamp.
 
 ### 6.4 Lights (`look.ts LOOK_LIGHTS`)
 Night, neon, festive, candle and dusk add ONE warm practical (`#ffb366` point light beside the action). Grade after

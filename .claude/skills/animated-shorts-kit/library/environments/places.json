@@ -919,7 +919,8 @@
     "h": 3.6,
     "wall": "#dfe8ee",
     "z": -3.5,
-    "door": "steel"
+    "door": "steel",
+    "paper": "tile"
    },
    {
     "el": "thing",
@@ -966,7 +967,8 @@
     "d": 5,
     "h": 3.0,
     "wall": "#e8d8b0",
-    "z": -2.5
+    "z": -2.5,
+    "paper": "wallpaper"
    }
   ]
  },
@@ -1146,7 +1148,8 @@
     "h": 3.0,
     "wall": "#8a6238",
     "z": -3,
-    "porthole": true
+    "porthole": true,
+    "paper": "panel"
    },
    {
     "el": "thing",
@@ -1250,7 +1253,8 @@
     "h": 3.0,
     "wall": "#c8a6b8",
     "z": -3,
-    "window": true
+    "window": true,
+    "paper": "wallpaper"
    },
    {
     "el": "bed",
@@ -1339,7 +1343,8 @@
     "d": 8,
     "h": 3.4,
     "wall": "#3a3a6a",
-    "z": -4
+    "z": -4,
+    "paper": "tile"
    },
    {
     "el": "arcade",
@@ -1443,7 +1448,8 @@
     "d": 8,
     "h": 4.0,
     "wall": "#8a6a48",
-    "z": -4
+    "z": -4,
+    "paper": "panel"
    },
    {
     "el": "bench",
@@ -1475,19 +1481,20 @@
     "h": 6.0,
     "wall": "#9a7a64",
     "z": -6,
-    "window": true
+    "window": true,
+    "paper": "brick"
    },
    {
     "el": "thing",
     "kind": "machine",
-    "x": -4,
+    "x": -3.0,
     "z": -4,
     "label": "PRESS"
    },
    {
     "el": "thing",
     "kind": "machine",
-    "x": 4,
+    "x": 3.0,
     "z": -4.5,
     "color": "green",
     "label": "LOOM"
@@ -1558,7 +1565,8 @@
     "h": 3.2,
     "wall": "#b8c8a8",
     "z": -3,
-    "window": true
+    "window": true,
+    "paper": "wallpaper"
    },
    {
     "el": "thing",
@@ -1597,7 +1605,8 @@
     "h": 5.0,
     "wall": "#e8dcc0",
     "z": -5.5,
-    "window": true
+    "window": true,
+    "paper": "plaster"
    },
    {
     "el": "thing",
@@ -1683,7 +1692,8 @@
     "h": 4.0,
     "wall": "#8a8e98",
     "z": -4.0,
-    "door": "steel"
+    "door": "steel",
+    "paper": "steel"
    },
    {
     "el": "thing",
@@ -1748,7 +1758,8 @@
     "h": 3.4,
     "wall": "#7a8a6a",
     "z": -3.0,
-    "window": true
+    "window": true,
+    "paper": "panel"
    },
    {
     "el": "thing",

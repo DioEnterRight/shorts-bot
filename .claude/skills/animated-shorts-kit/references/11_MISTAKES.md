@@ -8,8 +8,8 @@ Each entry: what went wrong -> the rule now.
 ## A. Look and characters
 - M01 Used the old skill's characters instead of the English reference design -> ONE character design for every
   video (big white ball head, dot eyes, thick brows, stick limbs, bean body). A story changes only clothes/accessories.
-- M02 Characters 3D-shaded, later still round 3D balls -> FLAT 2D paper cut-outs (no shade band, one thick even ink
-  outline at every shot size) standing in a lit 3D world.
+- M02 Characters 3D-shaded, later still round 3D balls -> FLAT 2D paper cut-outs (soft shadow crescent, hand-inked
+  lines that vary along every stroke) in a lit, painted 3D world.
 - M03 Only 4-6 actions/expressions reused for every video -> pick from the full library, the one that fits the words.
 - M04 Animations at the wrong time / spammed -> one held pose per beat, at most ONE change, on the action word.
 - M05 Random mouth flapping -> mouth moves only for the person whose quoted words are being spoken, shaped by the
@@ -33,6 +33,9 @@ Each entry: what went wrong -> the rule now.
 - M15 Nobody was named ("He sold banks a lock...") -> the hero is introduced as "Name the Role" the first time
   ("James Sargent the Lockmaker", "Meena naam ki ladki"); important actions say who acts, not "he/she/usne".
 - M16 Mute test failed -> with the sound off, every shot must still show what the narrator is saying.
+
+- M59 "In a bank" shown on the town street; a pan between two people showed an empty set; rooms open to the sky ->
+  the named place is the place we see (where.json), travels keep a subject in frame, rooms have ceilings.
 
 ## C. Light, ink and camera
 - M17 Lighting, shadows, focus blur and 3D camera moves weaker than the references -> warm key + cool fill + rim,

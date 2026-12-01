@@ -251,3 +251,25 @@ def test_build_escalates_from_free_model_to_claude(tmp_path, monkeypatch):
     assert res["ok"] and res["plan"]["by"] == "claude"
     assert seen[-1] == ("claude", True, True)                 # Claude starts from the failed plan WITH its problems
     assert len(list((tmp_path / "versions" / "v1" / "rounds").glob("round_*.json"))) >= 2
+
+
+def test_the_named_place_is_the_place_we_see():
+    assert planc.place_named("He walked into a bank with a plan")["en"][0] == "bank_lobby"
+    assert planc.place_named("the bank vault would not open")["en"][0] == "bank_vault"
+    assert planc.place_named("she sold baasi phoolon near the mandir") ["hi"][0] == "temple_stall"
+    assert planc.place_named("a cashier handed him the flowers at home") is None   # objects / people are not places
+    _, allowed = planc.place_spots("he stood outside the bank", ["street"])
+    assert allowed[0] == "bank"                                                       # outside -> the town sidewalk
+    _, allowed = planc.place_spots("he walked into the bank", ["street"])
+    assert allowed[0] == "bank_lobby" and "street" not in allowed
+
+
+def test_normalize_moves_a_beat_to_the_place_its_line_names(tmp_path):
+    script = {"scenes": [{"line": "He needed money fast."}, {"line": "So he went to the bank and begged."}, {"line": "They laughed at him."}]}
+    _timeline(tmp_path, script)
+    beat = lambda spot: {"spot": spot, "people": [{"role": "hero", "at": "center"}], "camera": [{"at": "start", "on": ["hero"], "size": "MS"}]}
+    plan, fixes = planc.normalize({"cast": {"hero": "goldman"}, "beats": [beat("grocery_inside"), beat("street"), beat("street")]},
+                                  planc.read_timeline(tmp_path))
+    assert [b["spot"] for b in plan["beats"]] == ["grocery_inside", "bank_lobby", "bank_lobby"]
+    assert any("beat 2" in f and "bank_lobby" in f for f in fixes)
+    assert any("beat 3" in f and "stays at bank_lobby" in f for f in fixes)

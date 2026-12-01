@@ -1,0 +1,689 @@
+{
+ "_about": "Place NOUNS only (where a person can stand), never objects or people: 'flowers', 'cashier', 'home' moved good shots to wrong sets. plan.py normalize(): a line that names a place is shown AT that place (first spot of the plan's world = default; 'out' = outside view when the line says outside / in front / bahar). A line naming no place stays where the story is; the open street needs a street word. Earliest word in the line wins; ties -> the entry listed first.",
+ "outside_words": [
+  "outside",
+  "in front",
+  "out front",
+  "front door",
+  "doorstep",
+  "doorway",
+  "sidewalk",
+  "storefront",
+  "bahar"
+ ],
+ "street_words": [
+  "street",
+  "streets",
+  "road",
+  "roads",
+  "crowd",
+  "crowds",
+  "town",
+  "city",
+  "cities",
+  "downtown",
+  "parade",
+  "sidewalk",
+  "outside",
+  "square",
+  "riot",
+  "protest",
+  "sheher",
+  "shehar",
+  "sadak",
+  "bheed"
+ ],
+ "places": [
+  {
+   "words": [
+    "bank vault",
+    "vault",
+    "vaults",
+    "safe-deposit",
+    "safe deposit"
+   ],
+   "en": [
+    "bank_vault",
+    "bank_lobby",
+    "bank_office"
+   ],
+   "hi": [
+    "bank_vault",
+    "bank_lobby",
+    "bank_office"
+   ]
+  },
+  {
+   "words": [
+    "bank manager",
+    "banker",
+    "bankers",
+    "loan officer"
+   ],
+   "en": [
+    "bank_office",
+    "bank_lobby",
+    "bank_vault"
+   ],
+   "hi": [
+    "bank_office",
+    "bank_lobby",
+    "bank_vault"
+   ],
+   "out": "bank"
+  },
+  {
+   "words": [
+    "bank",
+    "banks",
+    "teller",
+    "tellers"
+   ],
+   "en": [
+    "bank_lobby",
+    "bank_office",
+    "bank_vault"
+   ],
+   "hi": [
+    "bank_lobby",
+    "bank_office",
+    "bank_vault"
+   ],
+   "out": "bank"
+  },
+  {
+   "words": [
+    "department store",
+    "department stores"
+   ],
+   "en": [
+    "department_store"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "supermarket",
+    "supermarkets",
+    "grocery",
+    "grocery store",
+    "grocer",
+    "aisle",
+    "aisles",
+    "store",
+    "stores"
+   ],
+   "en": [
+    "grocery_inside",
+    "grocery_front"
+   ],
+   "hi": [
+    "bazaar_street"
+   ],
+   "out": "grocery_front"
+  },
+  {
+   "words": [
+    "workshop",
+    "workbench",
+    "garage",
+    "back room"
+   ],
+   "en": [
+    "workshop"
+   ],
+   "hi": [
+    "workshop_yard"
+   ]
+  },
+  {
+   "words": [
+    "factory",
+    "factories",
+    "mill",
+    "mills",
+    "assembly line"
+   ],
+   "en": [
+    "factory"
+   ],
+   "hi": [
+    "factory",
+    "workshop_yard"
+   ]
+  },
+  {
+   "words": [
+    "courtroom",
+    "court",
+    "judge",
+    "jury",
+    "trial",
+    "adalat"
+   ],
+   "en": [
+    "courtroom"
+   ],
+   "hi": [
+    "courtroom"
+   ]
+  },
+  {
+   "words": [
+    "office",
+    "offices",
+    "daftar"
+   ],
+   "en": [
+    "office",
+    "bank_office"
+   ],
+   "hi": [
+    "office",
+    "desk_insert"
+   ]
+  },
+  {
+   "words": [
+    "bedroom",
+    "in bed"
+   ],
+   "en": [
+    "bedroom"
+   ],
+   "hi": [
+    "bedroom",
+    "village_house"
+   ]
+  },
+  {
+   "words": [
+    "porch",
+    "front porch"
+   ],
+   "en": [
+    "house_porch"
+   ],
+   "hi": [
+    "colony_street"
+   ]
+  },
+  {
+   "words": [
+    "cemetery",
+    "graveyard",
+    "grave",
+    "graves",
+    "churchyard",
+    "funeral"
+   ],
+   "en": [
+    "graveyard"
+   ],
+   "hi": [
+    "graveyard"
+   ]
+  },
+  {
+   "words": [
+    "pier",
+    "roller coaster",
+    "rollercoaster",
+    "amusement park"
+   ],
+   "en": [
+    "pier"
+   ],
+   "hi": [
+    "pier"
+   ]
+  },
+  {
+   "words": [
+    "ship",
+    "ships",
+    "aboard",
+    "galley"
+   ],
+   "en": [
+    "ship_deck",
+    "galley"
+   ],
+   "hi": [
+    "ship_deck",
+    "galley"
+   ]
+  },
+  {
+   "words": [
+    "ocean",
+    "sea",
+    "at sea",
+    "boat",
+    "boats",
+    "samundar"
+   ],
+   "en": [
+    "sea",
+    "ship_deck"
+   ],
+   "hi": [
+    "sea",
+    "ship_deck"
+   ]
+  },
+  {
+   "words": [
+    "arcade",
+    "pachinko",
+    "casino",
+    "casinos",
+    "gambling hall",
+    "prize hall"
+   ],
+   "en": [
+    "prize_hall",
+    "neon_street"
+   ],
+   "hi": [
+    "prize_hall"
+   ]
+  },
+  {
+   "words": [
+    "tokyo",
+    "japan",
+    "osaka"
+   ],
+   "en": [
+    "neon_street",
+    "prize_hall"
+   ],
+   "hi": [
+    "neon_street",
+    "prize_hall"
+   ]
+  },
+  {
+   "words": [
+    "alley",
+    "alleys",
+    "back alley"
+   ],
+   "en": [
+    "alley"
+   ],
+   "hi": [
+    "alley"
+   ]
+  },
+  {
+   "words": [
+    "diner",
+    "restaurant",
+    "restaurants"
+   ],
+   "en": [
+    "diner"
+   ],
+   "hi": [
+    "dhaba_row"
+   ]
+  },
+  {
+   "words": [
+    "dhaba",
+    "dhabas",
+    "highway"
+   ],
+   "en": [
+    "street"
+   ],
+   "hi": [
+    "dhaba_row"
+   ]
+  },
+  {
+   "words": [
+    "cafe",
+    "coffee shop"
+   ],
+   "en": [
+    "cafe"
+   ],
+   "hi": [
+    "dhaba_row"
+   ]
+  },
+  {
+   "words": [
+    "cinema",
+    "theater",
+    "theatre",
+    "movie theater",
+    "movie theatre"
+   ],
+   "en": [
+    "cinema"
+   ],
+   "hi": [
+    "cinema"
+   ]
+  },
+  {
+   "words": [
+    "bakery",
+    "baker"
+   ],
+   "en": [
+    "bakery"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "barber",
+    "barber shop",
+    "barbershop",
+    "haircut"
+   ],
+   "en": [
+    "barber"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "jeweler",
+    "jeweller",
+    "jewelry store",
+    "jewellery shop"
+   ],
+   "en": [
+    "jeweler"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "florist",
+    "flower shop",
+    "phoolwaali"
+   ],
+   "en": [
+    "florist"
+   ],
+   "hi": [
+    "temple_stall"
+   ]
+  },
+  {
+   "words": [
+    "newsroom",
+    "newspaper office"
+   ],
+   "en": [
+    "newspaper"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "drugstore",
+    "drug store",
+    "pharmacy",
+    "soda fountain"
+   ],
+   "en": [
+    "drugstore"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "hardware store"
+   ],
+   "en": [
+    "hardware"
+   ],
+   "hi": [
+    "workshop_yard"
+   ]
+  },
+  {
+   "words": [
+    "insurance office",
+    "insurance company"
+   ],
+   "en": [
+    "insurance"
+   ],
+   "hi": [
+    "office"
+   ]
+  },
+  {
+   "words": [
+    "laundry",
+    "laundromat"
+   ],
+   "en": [
+    "laundry"
+   ],
+   "hi": [
+    "colony_street"
+   ]
+  },
+  {
+   "words": [
+    "tailor",
+    "darzi"
+   ],
+   "en": [
+    "tailor"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "toy store",
+    "toy shop"
+   ],
+   "en": [
+    "toy_shop"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "bookstore",
+    "bookshop",
+    "library"
+   ],
+   "en": [
+    "books"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "record store",
+    "record shop",
+    "music store",
+    "radio shop"
+   ],
+   "en": [
+    "music_shop",
+    "radio_shop"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "five and dime",
+    "dime store"
+   ],
+   "en": [
+    "five_and_dime"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "shoe store",
+    "shoe shop",
+    "cobbler"
+   ],
+   "en": [
+    "shoe_shop"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "hat shop",
+    "hatter"
+   ],
+   "en": [
+    "hats_shop"
+   ],
+   "hi": [
+    "bazaar_street"
+   ]
+  },
+  {
+   "words": [
+    "temple",
+    "temples",
+    "mandir",
+    "mandiron"
+   ],
+   "en": [
+    "temple_stall"
+   ],
+   "hi": [
+    "temple_stall"
+   ]
+  },
+  {
+   "words": [
+    "village",
+    "gaon",
+    "gaanv"
+   ],
+   "en": [
+    "village_house"
+   ],
+   "hi": [
+    "village_house"
+   ]
+  },
+  {
+   "words": [
+    "farm",
+    "farms",
+    "field",
+    "fields",
+    "khet"
+   ],
+   "en": [
+    "field"
+   ],
+   "hi": [
+    "field"
+   ]
+  },
+  {
+   "words": [
+    "mandi",
+    "wholesale market"
+   ],
+   "en": [
+    "mandi_shed"
+   ],
+   "hi": [
+    "mandi_shed"
+   ]
+  },
+  {
+   "words": [
+    "bazaar",
+    "dukaan",
+    "dukan",
+    "dukaanon",
+    "dukaanein",
+    "kirana",
+    "shop",
+    "shops"
+   ],
+   "en": [
+    "grocery_inside",
+    "grocery_front"
+   ],
+   "hi": [
+    "bazaar_street"
+   ],
+   "out": "grocery_front"
+  },
+  {
+   "words": [
+    "construction site",
+    "scaffold"
+   ],
+   "en": [
+    "street"
+   ],
+   "hi": [
+    "construction_site"
+   ]
+  },
+  {
+   "words": [
+    "nursery"
+   ],
+   "en": [
+    "florist"
+   ],
+   "hi": [
+    "nursery"
+   ]
+  },
+  {
+   "words": [
+    "cold storage",
+    "warehouse",
+    "godown"
+   ],
+   "en": [
+    "factory"
+   ],
+   "hi": [
+    "cold_storage"
+   ]
+  }
+ ]
+}

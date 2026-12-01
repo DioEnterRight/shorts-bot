@@ -60,6 +60,9 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
     st.carts.forEach((ct) => { if (inside(c.p, cartBoxOf(ct), 0.02)) add('CAMIN', 'camera inside a cart'); });
     const CARS: Box[] = st.cars.map((k, j) => { const r = k.ry ?? 0, hx = Math.abs(2.16 * Math.cos(r)) + Math.abs(0.95 * Math.sin(r)), hz = Math.abs(2.16 * Math.sin(r)) + Math.abs(0.95 * Math.cos(r)); return [k.p[0] - hx, k.p[0] + hx, 0, 1.6, k.p[2] - hz, k.p[2] + hz, 'car ' + j] as Box; });
     for (const b of CARS) if (inside(c.p, b, 0.05)) add('CAMIN', `camera inside ${b[6]}`);
+    // EMPTYP: nobody on screen while the beat has people (a travel / arc swinging through an empty set); >= 8 frames = EMPTY
+    if (st.people.length && !st.people.some((o, j) => { const r = charPts(o, f, c.p, vel[j]); return [r.head, r.shoulders, r.hips].some((v) => isIn(P(v), 0.04)); }))
+      add('EMPTYP', `nobody in frame (${st.people.length} people in the beat)`);
     if (moving) continue;   // takes v4: travelling between two subjects - only the camera-position checks apply
     const MET: Box[] = st.meters.map((m, j) => [m.p[0] - 0.12, m.p[0] + 0.12, 0, 1.45, m.p[2] - 0.1, m.p[2] + 0.1, 'meter ' + j] as Box);
     const subjChars = new Set<number>(); const subjCarts = new Set<number>();
@@ -141,7 +144,9 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
   const runs = new Map<string, Issue[]>(); for (const i of out.filter((x) => x.kind === 'OCCLP')) { const k = i.key + i.msg; if (!runs.has(k)) runs.set(k, []); runs.get(k)!.push(i); }
   const keep = new Set<Issue>();
   for (const l of runs.values()) { let a = 0; for (let b = 1; b <= l.length; b++) if (b === l.length || l[b].f - l[b - 1].f > step) { if ((l[b - 1].f - l[a].f) / step + 1 >= 5) for (let q = a; q < b; q++) keep.add(l[q]); a = b; } }
-  return out.filter((x) => x.kind !== 'OCCLP' || keep.has(x)).map((x) => (x.kind === 'OCCLP' ? {...x, kind: 'OCCL'} : x));
+  const em = out.filter((x) => x.kind === 'EMPTYP');
+  for (let a = 0, b = 1; b <= em.length; b++) if (b === em.length || em[b].f - em[b - 1].f > step) { if ((em[b - 1].f - em[a].f) / step + 1 >= Math.ceil(8 / step)) for (let q = a; q < b; q++) keep.add(em[q]); a = b; }
+  return out.filter((x) => (x.kind !== 'OCCLP' && x.kind !== 'EMPTYP') || keep.has(x)).map((x) => (x.kind === 'OCCLP' ? {...x, kind: 'OCCL'} : x.kind === 'EMPTYP' ? {...x, kind: 'EMPTY'} : x));
 }
 
 /** camera smoothness per setup, same metric as the reference study (tools/refjit.py): image motion of the static world at
