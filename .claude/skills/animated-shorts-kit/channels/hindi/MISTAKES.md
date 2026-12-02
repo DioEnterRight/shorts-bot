@@ -82,6 +82,9 @@ Each entry: what went wrong -> the rule now.
 - M40 Audio checker fooled by the limiter's delay -> measure with latency-compensated output.
 - M41 Said "fixed" after compiling -> nothing is fixed until the rendered frames were looked at and the render
   checker (validate_render.py) passes.
+- M60 A patched toon shader (onBeforeCompile) failed with `'#' : invalid character` and the mesh vanished silently:
+  text prepended to a three.js shader must END with a newline, or the next `#define` lands mid-line. Remotion does
+  not forward page console logs; render with `--log=verbose` and grep `Compiler log`, and look at the still.
 
 ## G. What FREE models get wrong (seen on this channel; applies to every real video, not just tests)
 - M42 Broken or wrapped JSON (prose around it, trailing commas, cut off mid-reply) -> reply with ONLY the JSON; code
