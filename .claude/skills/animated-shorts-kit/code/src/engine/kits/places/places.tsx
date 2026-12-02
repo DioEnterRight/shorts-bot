@@ -296,7 +296,7 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
   return <group position={[x, 0, z]}>{out}</group>;
 };
 
-export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3}> = ({names, tod, f, cam}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
+export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3; weather?: boolean}> = ({names, tod, f, cam, weather}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
     {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>}
@@ -311,13 +311,15 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
   {cam && names.flatMap((n) => (PLACE[n].els.filter((e) => e.el === 'extras').flatMap((e) => e.list as [string, number, number, string][])).map(([who, x, z, act], i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, wx = P.p[0] + x * Math.cos(a) + z * Math.sin(a), wz = P.p[2] - x * Math.sin(a) + z * Math.cos(a);
     return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}
-  {names.map((n) => <Weather key={'fx' + n} name={n} tod={tod} f={f} cam={cam} />)}</>;
+  {names.map((n) => <Weather key={'fx' + n} name={n} tod={tod} f={f} cam={cam} planned={weather} />)}</>;
 
-/** a place's weather: its own `fx` rain / snow / dust elements, else autoFx (storm outdoors -> rain, warm room -> dust).
+/** a place's weather: its own `fx` rain / snow / dust elements, else autoFx (storm outdoors -> rain, warm room -> dust);
+ *  the plan's beat `weather` (drawn by set.tsx) replaces its rain / snow.
  *  Rain and snow wrap round the camera; dust fills the room round the place centre. */
-const Weather: React.FC<{name: string; tod: Tod; f: number; cam?: THREE.Vector3}> = ({name, tod, f, cam}) => {
+const Weather: React.FC<{name: string; tod: Tod; f: number; cam?: THREE.Vector3; planned?: boolean}> = ({name, tod, f, cam, planned}) => {
   const P = PLACE[name], own = P.els.filter((e) => e.el === 'fx' && e.kind !== 'steam').map((e) => e.kind as FxKind);
-  const kinds = own.length ? own : [autoFx(!!P.indoor, tod)].filter((k): k is FxKind => !!k);
+  // planned = the plan's beat weather is falling round the camera now (set.tsx): no second rain / snow from here
+  const kinds = (own.length ? own : [autoFx(!!P.indoor, tod)].filter((k): k is FxKind => !!k)).filter((k) => !planned || k === 'dust');
   return <>{kinds.map((k) => k === 'dust' ? <Fx key={k} kind="dust" f={f} origin={[P.p[0], 1.9, P.p[2]]} seed={P.p[0] + P.p[2]} />
     : cam && Math.hypot(cam.x - P.p[0], cam.z - P.p[2]) < 35 ? <Fx key={k} kind={k} f={f} origin={[cam.x, cam.y + 2, cam.z]} seed={P.p[0] + 7} /> : null)}</>;   // only the place the camera is at
 };

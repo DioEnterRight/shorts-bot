@@ -47,6 +47,16 @@ for _e in WHERE['places']:
     if _e.get('out') and _e['out'] not in SPOTS:
         raise ValueError(f'where.json: {_e["words"][0]!r} out spot {_e["out"]!r} is unknown')
 THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
+WEATHERS = ('snow', 'rain', 'none')   # beat `weather`: from this beat on, at outdoor spots ('none' stops it)
+
+
+def outdoor(spot):
+    """weather falls here: a place not marked indoor, or a downtown spot wider than FS (the interiors stop at FS / MS)"""
+    if spot in PLACES:
+        return not PLACES[spot].get('indoor')
+    return spot in SPOTS and SPOTS[spot]['max'] in ('WS', 'EWS')
+
+
 TOP_DOWN = 80   # a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts); people stay <= 45
 
 
@@ -559,6 +569,12 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
 
     def _set(self):
         town, places = self._spots_used()
+        ks, last = [], None   # beat weather carries on like light, and falls only at outdoor beats
+        for b in self.plan['beats']:
+            last = b.get('weather') if b.get('weather') in WEATHERS else last
+            ks.append(last if last in ('snow', 'rain') and outdoor(b.get('spot')) else '')
+        wx = [(beat_name(i), k) for i, k in enumerate(ks) if i == 0 or k != ks[i - 1]] if any(ks) else []
+        wx_ts = ', '.join(f"[S('{n}'), '{k}']" for n, k in wx)
         th = [p for p in self.props if p['model'].startswith('thing/')]
         md = [p for p in self.props if not p['model'].startswith('thing/')]
         at = lambda p: [p['p'][0], p['y0'], p['p'][2]]
@@ -580,7 +596,7 @@ import * as THREE from 'three';
 import type {{Tod}} from '../../engine/look/look';
 {imports}import {{Models, type ModelP}} from '../../engine/kits/models/Model';
 import {{Places}} from '../../engine/kits/places/places';
-import {{Things, type ThingP}} from '../../engine/kits/places/things';
+{"import {Fx, type FxKind} from '../../engine/kits/places/fx';" + chr(10) if wx else ''}import {{Things, type ThingP}} from '../../engine/kits/places/things';
 import {{Held, type HeldP}} from '../../engine/kits/places/held';
 import {{S, W}} from '../../engine/core/clock';
 import type {{Stage}} from './stage';
@@ -596,9 +612,9 @@ const HELD: HeldP[] = [   // hand-overs: the item rides the giver's hand, then t
   {hs}
 ];
 const PLACES: string[] = {json.dumps(places)};
-type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
+{("const WX: [number, string][] = [" + wx_ts + "];   // beat weather (outdoor beats only), old frames" + chr(10) + "const wx = (f: number) => { let k = ''; for (const [s, w] of WX) if (f >= s) k = w; return k; };" + chr(10)) if wx else ''}type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
 export const SetBefore: React.FC<P> = ({{d, f, st, cam, vel, tod}}) => (<>
-  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}} /><Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
+  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}}{' weather={!!wx(f)}' if wx else ''} />{'{wx(f) ? <Fx kind={wx(f) as FxKind} f={f} origin={[cam.x, cam.y + 2, cam.z]} /> : null}' if wx else ''}<Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
   <Held list={{HELD}} f={{f}} people={{st.people as any}} cam={{cam}} vel={{vel}} />
 </>);
 export const SetAfter: React.FC<P> = () => null;
@@ -897,6 +913,8 @@ def normalize(plan, beats):
         b2['flash'] = b.get('flash') is True
         if b.get('light') in TODS:
             b2['light'] = b['light']
+        if b.get('weather') in WEATHERS:
+            b2['weather'] = b['weather']
         if b.get('edit') in ('cut', 'dissolve', 'whip'):
             b2['edit'] = b['edit']
             if b['edit'] == 'cut':

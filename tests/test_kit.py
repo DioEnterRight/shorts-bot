@@ -340,3 +340,18 @@ def test_top_down_inserts_are_for_props_only(vdir, plan):
     takes = files["takes.ts"]
     assert "'prop:basket', 'CU', " in takes.replace('"', "'") and ", 75.0, " in takes
     assert takes.count(", 75.0, ") == 1 and planc.max_height(["prop:x"]) == 80 and planc.max_height(["prop:x", "hero"]) == 45
+
+
+def test_beat_weather_falls_outdoors_only_and_carries_on(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G3: a plan can ask for snow / rain (the Bell reference's snowy night). It carries on like
+    light, falls only at outdoor beats (grocery_front, not inside), and 'none' stops it."""
+    files, problems, _ = planc.compile_plan(plan, vdir)
+    assert problems == [] and "Fx" not in files["set.tsx"]                  # no weather asked: nothing extra
+    p = copy.deepcopy(plan)
+    p["beats"][1]["weather"] = "snow"     # grocery_front
+    p["beats"][6]["weather"] = "none"
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == []
+    st = files["set.tsx"]
+    assert "const WX: [number, string][] = [[S('b01'), ''], [S('b02'), 'snow'], [S('b03'), ''], [S('b05'), 'snow'], [S('b07'), '']];" in st
+    assert "weather={!!wx(f)}" in st and "<Fx kind={wx(f) as FxKind}" in st

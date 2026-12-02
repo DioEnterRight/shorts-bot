@@ -15,7 +15,7 @@ type Preset = {n: number; size: [number, number, number]; vel: [number, number, 
   alpha: number; far: number; add?: boolean};
 const PRESET: Record<FxKind, Preset> = {
   rain: {n: 4200, size: [26, 14, 26], vel: [0.6, -11, 0], sway: 0, pt: 0.32, color: '#cfdaf0', alpha: 0.38, far: 26},
-  snow: {n: 1800, size: [26, 12, 26], vel: [0.25, -0.85, 0.1], sway: 0.35, pt: 0.07, color: '#ffffff', alpha: 0.9, far: 24},
+  snow: {n: 4200, size: [26, 12, 26], vel: [0.25, -0.85, 0.1], sway: 0.35, pt: 0.05, color: '#ffffff', alpha: 0.9, far: 24},
   dust: {n: 260, size: [9, 3.4, 8], vel: [0.04, 0.015, -0.02], sway: 0.12, pt: 0.022, color: '#ffe6b0', alpha: 0.75, far: 14, add: true},
   steam: {n: 30, size: [0.14, 0.9, 0.14], vel: [0, 0, 0], sway: 0.05, pt: 0.2, color: '#f6f4f0', alpha: 0.5, far: 20},
 };
@@ -43,7 +43,7 @@ void main() {
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   float d = -mv.z;
-  vA *= (1.0 - smoothstep(uFar * 0.55, uFar, d)) * smoothstep(uKind == 0 ? 1.8 : 0.35, uKind == 0 ? 4.0 : 1.1, d);   // nothing smears the lens
+  vA *= (1.0 - smoothstep(uFar * 0.55, uFar, d)) * smoothstep(uKind <= 1 ? 1.4 : 0.35, uKind == 0 ? 4.0 : uKind == 1 ? 2.6 : 1.1, d);   // nothing smears the lens
   gl_PointSize = clamp(uPt * grow * uPx / max(d, 0.1), 1.0, 96.0);
 }`;
 const FRAG = /* glsl */ `
