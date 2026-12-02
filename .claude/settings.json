@@ -11,5 +11,51 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "watch@claude-video": true,
+    "emil@emilkowalski": true,
+    "founder-skill@founder-skill": true,
+    "unslop-design@unslop": true,
+    "marketing-skills@marketingskills": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-video": {
+      "source": {
+        "source": "github",
+        "repo": "bradautomates/claude-video"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
+    },
+    "founder-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/founder-skill"
+      }
+    },
+    "unslop": {
+      "source": {
+        "source": "github",
+        "repo": "marcosnovo/unslop-design"
+      }
+    },
+    "marketingskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    }
   }
 }

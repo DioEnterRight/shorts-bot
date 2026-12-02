@@ -12,8 +12,11 @@ Read C:\Users\Asus\shorts-bot\INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md, HANDOFF.
   Never merge claude-state into main (state files + extra skills stay off main).
 - State files: update on claude-state, commit, push claude-state.
 - Other repos: `gh repo clone DioEnterRight/FlatFrameDocs` / `DioEnterRight/roblox-stories-bot` (public).
-- Plugins (watch, emil, founder-skill, unslop, marketing-skills, ui-ux-pro-max, claude-code-setup) do NOT load in
-  cloud. Their skills are not here. Local PC only.
+- Plugins on this branch (`.claude/settings.json`, project scope, loaded by cloud sessions on claude-state): watch@claude-video
+  (bradautomates/claude-video), emil@emilkowalski (emilkowalski/skills, incl. apple-design), founder-skill@founder-skill
+  (Jakeschincariol/founder-skill), unslop-design@unslop (marcosnovo/unslop-design), marketing-skills@marketingskills
+  (coreyhaines31/marketingskills), ui-ux-pro-max@ui-ux-pro-max-skill (nextlevelbuilder/ui-ux-pro-max-skill). Never on main
+  (the bots run `claude` there). Hooks: watch = setup check at start; unslop = local UI-slop scan after edits (UNSLOP_HOOK=off).
 - Private files: `gh repo clone DioEnterRight/claude-session-files` (PRIVATE) = 4 reference videos, user's
   Memory.txt + tools list, Claude memory notes. Kept out of the public repos (third-party videos, personal notes).
   If the clone is refused: user adds that repo to the Claude GitHub app's access.

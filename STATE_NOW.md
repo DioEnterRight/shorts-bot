@@ -25,5 +25,5 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + 
 - [claude] Brief at 39.6k of 40k (EN): any new plan-format text must be paid for (trim elsewhere).
 - [claude] Gemini quota ~10/day shared by 26 videos/day -> most fall to edge. Watch "Gemini TTS failed ... 429".
 - [user] FFD IG Page token (never-expiring) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.
-- [user] claude-mem setup (PC). [user decision] Hindi video length (skill 85-128 s vs kit 45-65 s).
+- [user] claude-mem setup (PC). Plugins (watch, emil, founder-skill, unslop-design, marketing-skills, ui-ux-pro-max) now declared on claude-state. [user decision] Hindi video length (skill 85-128 s vs kit 45-65 s).
 - [user] FFD fallback host litterbox.catbox.moe dead (HTTP 412) — harmless middle fallback; remove if wanted.
