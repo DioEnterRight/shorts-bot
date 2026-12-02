@@ -1,0 +1,40 @@
+name: TTS A/B test
+
+# Manual only. Makes English / Hindi / Hinglish sample clips with edge-tts (current voice) and Gemini Flash TTS, plus
+# latency, so you can listen and choose (tools/tts_ab.py). The Gemini key is the Google AI Studio key already inside
+# the FREELLMAPI_KEYS secret. Nothing is posted or saved to data/.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: tts-ab
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  clips:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q edge-tts
+      - name: Make the clips
+        env:
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: |
+          KEY="$(python3 -c 'import json,os
+          ks=json.loads(os.environ.get("FREELLMAPI_KEYS") or "[]")
+          print(next((k["key"] for k in ks if str(k.get("platform","")).lower() in ("google","gemini","google-ai-studio","googleaistudio","aistudio")), ""))')"
+          if [ -n "$KEY" ]; then echo "::add-mask::$KEY"; else echo "::warning::no Google AI Studio key in FREELLMAPI_KEYS: edge clips only"; fi
+          GEMINI_API_KEY="$KEY" python tools/tts_ab.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tts-ab
+          path: out/tts_ab/
+          retention-days: 7

@@ -54,7 +54,8 @@ def test_overlays_capped_and_trimmed(cfg, sample, lps):
 def test_script_prompt_has_language_rules(cfg, lps):
     idea = {"canonical_en": "Why do we yawn?", "hook": "h"}
     p = brain.build_prompt(cfg, idea, lps["hi"], "explainer", "No data yet.")
-    assert "Hinglish" in p and "Latin letters" in p and "Why do we yawn?" in p
+    # Hindi rules come from the Hindi channel skill: Devanagari-only voice line, Roman Hinglish on screen
+    assert "Roman Hinglish" in p and "Devanagari ONLY" in p and "Why do we yawn?" in p
     p_en = brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
     assert "Language: English" in p_en and "Hinglish" not in p_en
 
@@ -97,3 +98,16 @@ def test_hindi_script_needs_roman_hinglish_captions(cfg, sample):
             brain.validate(t, cfg, lp)
     en = sample("en"); en["scenes"][0]["caption"] = "x"
     assert "caption" not in brain.validate(en, cfg, languages.profile(cfg, "en"))["scenes"][0]
+
+
+def test_niche_routes_by_language_skill():
+    """English keeps the channel's base niche; Hindi takes niche, rules and voices from its channel skill"""
+    from pipeline import languages
+    from pipeline.common import load_config
+    cfg = load_config()
+    en, hi = languages.profile(cfg, "en"), languages.profile(cfg, "hi")
+    assert languages.niche(cfg, en) == cfg["channel"]["niche"].strip()
+    assert languages.prompt_text(en) == (languages.ROOT / en["prompt"]).read_text(encoding="utf-8")
+    assert "Wala/Wali" in languages.niche(cfg, hi) and "ledger" in languages.niche(cfg, hi)
+    assert "Devanagari" in languages.prompt_text(hi) and "Roman Hinglish" in languages.prompt_text(hi)
+    assert hi["words_per_second"] == cfg["languages"]["hi"]["words_per_second"] and hi["edge_voice"].startswith("hi-IN")

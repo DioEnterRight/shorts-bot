@@ -68,7 +68,8 @@ languages:
     words_per_second: 2.7   # sets the script length (target_seconds x this)
   hi:
     name: Hindi (natural Hinglish)
-    prompt: prompts/lang_hi.md
+    prompt: prompts/lang_hi.md   # only used if skill: is removed
+    skill: .claude/skills/animated-shorts-kit/channels/hindi   # niche, language rules, pace + voices come from this skill
     tts_lang: hi
     voice: hm_omega         # Kokoro (fallback): hm_omega, hm_psi (male), hf_alpha, hf_beta (female)
     edge_voice: hi-IN-MadhurNeural   # edge-tts (primary): hi-IN-MadhurNeural (male) or hi-IN-SwaraNeural (female)
@@ -130,6 +131,9 @@ studio:
   good_enough: 8            # judge overall score (1-10) at which the fix round is skipped
   sfx_db: -10               # sound effects vs voice (peaks capped under the voice)
   render_timeout_minutes: 60   # one render; the whole Make job stops at 120 min
+  render_chunks:            # on GitHub, one render is split across this many parallel jobs (render-chunks.yml,
+    Preview: 3              # pipeline/farm.py); same picture, ~N x faster. 1 = render inside the Make job (the 1080x1920
+    Video: 6                # final alone took >60 min there and fell back to toon2d). Free: public-repo runners.
 
 # FreeLLMAPI: started inside each GitHub job from the FREELLMAPI_KEYS secret (see FREELLM_SETUP.md).
 # It judges the Shorts (and directs them when studio.director is freellm); Claude writes the idea, script and shot plan.

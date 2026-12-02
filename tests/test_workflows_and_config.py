@@ -30,7 +30,8 @@ def test_state_push_failures_are_not_swallowed():
     for f in WF.glob("*.yml"):
         txt = f.read_text()
         assert "git push || true" not in txt and "pull --rebase -q || true" not in txt, f
-        if yaml.safe_load(txt)["permissions"].get("contents") == "write":   # read-only checks save nothing
+        if yaml.safe_load(txt)["permissions"].get("contents") == "write" and f.name != "render-chunks.yml":
+            # read-only checks save nothing; the render farm only writes release assets
             assert "tools/save_state.sh" in txt, f
     script = (ROOT / "tools" / "save_state.sh").read_text()
     assert "set -euo pipefail" in script and "exit 1" in script

@@ -16,6 +16,7 @@ import math
 import re
 from collections import Counter
 
+from . import languages
 from .common import DATA, ROOT, log, now_ist, read_json, skill_text, write_json
 
 PATH = DATA / "ideas.json"
@@ -168,7 +169,7 @@ def build_prompt(cfg, theme, lp, past, performance):
     return tpl.format(
         count=int(cfg.get("ideas", {}).get("candidates", 8)),
         theme_name=theme, theme_guidance=cfg["themes"][theme]["guidance"].strip(),
-        language_name=lp["name"], niche=cfg["channel"]["niche"].strip(),
+        language_name=lp["name"], niche=languages.niche(cfg, lp),
         today=dt.date.today().isoformat(),
         avoid_list="\n".join(f"- {t}" for t in recent) or "(nothing yet)",
         performance=performance, story_formula=skill_text("references/02_STORY_FORMULA.md"))

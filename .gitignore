@@ -16,3 +16,6 @@ client_secret*.json
 
 # channel-pack test assets (layer + mix per video)
 .claude/skills/animated-shorts-kit/code/public/cc_*/
+
+# graphify code graph (rebuild: python -m graphify update .)
+graphify-out/

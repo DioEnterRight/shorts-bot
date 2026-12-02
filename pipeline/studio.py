@@ -6,7 +6,7 @@ The kit's method, automated (references/01_WORKFLOW.md, 05_AGENT_TEAM.md, 06_CHE
   3. CHECKS: plan problems + the kit's hard gates; failures go back to the director (repair rounds). No render until 0.
   4. WATCH + JUDGE: render a preview, contact sheets every 0.5 s (sheet.py), a judge scores it; one fix round; the
      version with the higher overall score wins (numbers, not opinions). Every version is kept in <work>/versions/.
-  5. Final 1080x1920 render, sound mix (sound.py), done.
+  5. Final 1080x1920 render, sound mix (sound.py), done. On GitHub both renders are split across parallel jobs (farm.py).
 Any exception -> produce.py makes that Short with the emergency 2D engine (toon2d).
 """
 import base64
@@ -18,7 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import branding, freellm, sound
+from . import branding, farm, freellm, sound
 from .common import KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -115,6 +115,21 @@ def world_spots(lang):
     return [k for k in planc.SPOTS if k in named or (planc._world_of(k) in (w, "both"))]
 
 
+# the reference-blueprint rules a shot plan controls (camera, edits, framing, world); the rest are render/judge rules.
+# R9 (constant fast camera motion) is left out on purpose: the channel spec is calm, steady motion.
+DIRECTOR_RULES = ("R4", "R5", "R11", "R20", "R22", "R24", "R34", "R35")   # brief stays < 40k chars
+
+
+def blueprint_rules():
+    """DIRECTOR_RULES lines from references/13_REFERENCE_BLUEPRINT.md section 9 (the file stays the single source)"""
+    text = _section("references/13_REFERENCE_BLUEPRINT.md", "9. RULES")
+    got = {r: " ".join(body.split()) for r, body in re.findall(r"^(R\d+) (.*?)(?=^R\d+ |\Z)", text, re.S | re.M)}
+    missing = [r for r in DIRECTOR_RULES if r not in got]
+    if missing:
+        raise RuntimeError(f"13_REFERENCE_BLUEPRINT.md lost rules {missing}")
+    return "\n".join(f"- {r} {got[r]}" for r in DIRECTOR_RULES)
+
+
 def director_brief(lang="en"):
     chars = "\n".join(l for l in (KIT / "library/characters/CHARACTERS.md").read_text().splitlines() if l.startswith("| ") and "`" in l)
     inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
@@ -138,6 +153,7 @@ def director_brief(lang="en"):
         "## Picture rules (02_STORY_FORMULA.md)\n" + _section("references/02_STORY_FORMULA.md", "Picture"),
         "## Characters (cast ids)\n" + chars,
         "## Spots\n" + spots,
+        "## Reference look (13_REFERENCE_BLUEPRINT.md, measured on the reference Shorts)\n" + blueprint_rules(),
         "## Actions\n" + ", ".join(planc.ACTS) + "\n\n## Expressions\n" + ", ".join(planc.EXPR),
         models,
         "## FINAL RULES - check every one before you reply\n" + _section("references/00_MASTER_SKILL.md", "12. Rules for free models (read before every reply)"),   # last: small models follow what they read last
@@ -434,17 +450,29 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
 
 
 # ---------------------------------------------------------------- 4. watch + judge
-def render(vid, comp, out, timeout):
-    """Remotion headless render (CPU WebGL). comp: Preview (540x960) or Video (1080x1920)."""
+def render(vid, comp, out, timeout, frames=None):
+    """Remotion headless render (CPU WebGL). comp: Preview (540x960) or Video (1080x1920). frames = (first, last) renders
+    only that range (a render-farm chunk, farm.py). The picture is always silent: sound.finish lays the mix on it."""
     args = ["npx", "remotion", "render", "src/index.ts", comp, str(out), "--codec", "h264", "--gl=swangle",
             "--color-space=bt709",   # -> yuv420p TV range (the default writes full-range yuvj420p, which QC/Instagram reject)
             "--concurrency=100%",    # Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
             "--timeout=240000",      # first frame compiles every shader on CPU WebGL: the 30 s default is too short
+            "--muted",               # sound.finish maps only the picture's video stream; chunks must join without audio seams
             "--log=error"]           # the browser is Remotion's own pinned Chrome Headless Shell (`npx remotion browser ensure`)
+    if frames is not None:
+        args.append(f"--frames={frames[0]}-{frames[1]}")
     run(args, cwd=CODE, env=_env(vid), timeout=timeout, capture=True)   # a failure carries Remotion's own message
     if not Path(out).exists():
         raise RuntimeError(f"studio: Remotion wrote no {comp} video")
     return Path(out)
+
+
+def render_any(cfg, vid, vdir, comp, out, timeout):
+    """studio.render_chunks > 1 on GitHub Actions: split across parallel render jobs (farm.py); else render here"""
+    n = farm.chunks_for(cfg, comp)
+    if n > 1:
+        return farm.render(vid, vdir, comp, out, n, timeout)
+    return render(vid, comp, out, timeout)
 
 
 def watch(video, outdir):
@@ -521,7 +549,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
         res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline)
         (d / "plan.json").write_text(json.dumps(res["plan"], indent=1, ensure_ascii=False), encoding="utf-8")
         (d / "gates.txt").write_text(res["report"] + "\n" + "\n".join("WARNING " + w for w in res["warnings"]), encoding="utf-8")
-        preview = render(vid, "Preview", d / "preview.mp4", timeout)
+        preview = render_any(cfg, vid, vdir, "Preview", d / "preview.mp4", timeout)
         sheets = watch(preview, d)
         motion = (d / "motion.txt").read_text() if (d / "motion.txt").exists() else ""
         verdict = None if offline else judge(cfg, script, beats, sheets, motion, budget, call_claude)
@@ -541,7 +569,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
             log(f"studio: fix round failed ({str(e)[:200]}); keeping v1", "WARN")
     log(f"studio: final = v{best['n']}")
     planc.write(best["files"], vdir)
-    picture = render(vid, "Video", work / "picture.mp4", timeout)
+    picture = render_any(cfg, vid, vdir, "Video", work / "picture.mp4", timeout)
     sfx = json.loads(best["files"]["sfx.json"])
     out = sound.finish(picture, vdir / "voice.wav", sfx, script.get("mood", "mystery"), cfg, work / "studio_final.mp4")
     (work / "plan.json").write_text(json.dumps(best["plan"], indent=1, ensure_ascii=False), encoding="utf-8")

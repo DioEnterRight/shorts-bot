@@ -1,0 +1,87 @@
+name: Render chunks
+
+# The render farm (pipeline/farm.py). Started only by the Make video job: it puts the video's kit folder on a temporary
+# pre-release, dispatches this workflow, and waits. Each job renders one frame range with the same Remotion flags and
+# uploads chunk_<i>.mp4 to that release; Make joins them. A failed job uploads chunk_<i>.failed so Make stops waiting.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "temporary release holding bundle.tgz", required: true, type: string}
+      vid: {description: "kit video id (src/videos/<vid>)", required: true, type: string}
+      comp: {description: "Video or Preview", required: true, type: string}
+      sha: {description: "commit the Make job runs", required: true, type: string}
+      ranges: {description: "JSON list of first-last frame ranges", required: true, type: string}
+
+concurrency:
+  group: render-${{ inputs.tag }}   # one farm per render; never queued behind Make or Post
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # download the bundle, upload the chunk to the same release (saves no data/)
+
+jobs:
+  chunk:
+    runs-on: ubuntu-24.04   # same image as Make: same Chrome Headless Shell + swangle output
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ${{ fromJSON(inputs.ranges) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      VID: ${{ inputs.vid }}
+      COMP: ${{ inputs.comp }}
+      RANGE: ${{ matrix.range }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: .claude/skills/animated-shorts-kit/code/package-lock.json
+
+      - name: Install ffmpeg + GL libraries (as in Make video)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+
+      - name: Chunk index
+        id: idx
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          print("i=%d" % json.loads(os.environ["RANGES"]).index(os.environ["RANGE"]))
+          EOF
+        env:
+          RANGES: ${{ inputs.ranges }}
+
+      - name: Install Python packages + the kit studio
+        run: |
+          pip install -q -r requirements.txt
+          cd .claude/skills/animated-shorts-kit/code
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Unpack this video's kit folder
+        run: |
+          gh release download "$TAG" -p bundle.tgz -D "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/bundle.tgz" -C .claude/skills/animated-shorts-kit/code/src/videos
+
+      - name: Render frames ${{ matrix.range }}
+        run: python -m pipeline.farm chunk --vid "$VID" --comp "$COMP" --frames "$RANGE" --out "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" --timeout-minutes 50
+
+      - name: Upload the chunk
+        run: gh release upload "$TAG" "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" --clobber
+
+      - name: Tell Make this chunk failed
+        if: failure()
+        run: |
+          echo "$RANGE" > "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i || 'x' }}.failed"
+          gh release upload "$TAG" "$RUNNER_TEMP"/chunk_*.failed --clobber || true

@@ -49,6 +49,8 @@ emphasis, stray actors, unknown sounds, over-long overlay text) THEN the validat
 (≤ 3 rounds) → next model class up. Same packets for free models and Claude.
 
 ## Picture (3D)
+Look target: `../../references/13_REFERENCE_BLUEPRINT.md` §9 (R1-R36, measured on the reference Shorts); the director gets its camera/world subset automatically.
+
 ```bash
 python3 <kit>/code/src/engine/tools/skill_render.py out/timeline.json script.json out/ --layer out/layer.mov --audio out/mix.wav [--full]
 ```

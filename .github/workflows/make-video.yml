@@ -22,6 +22,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write   # dispatches render-chunks.yml (the render farm, pipeline/farm.py)
 
 jobs:
   gate:   # cheap: is a video needed for the next upload slots? (most hourly runs stop here in seconds)
@@ -45,10 +46,11 @@ jobs:
     needs: gate
     if: needs.gate.outputs.make == 'true' || needs.gate.outputs.stats == 'true'
     runs-on: ubuntu-24.04   # pinned: ffmpeg 6.1.1 here = the ffmpeg our tests run on (ubuntu-latest moved the toolchain under us)
-    timeout-minutes: 120   # one video per run: Claude ~5 min + kit checks + render ~20-40 min
+    timeout-minutes: 120   # one video per run: Claude ~5 min + kit checks + farm renders (preview ~10, final ~20 min)
     env:
       GH_TOKEN: ${{ github.token }}
       TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+      RENDER_FARM: "1"   # split kit renders across render-chunks.yml jobs (pipeline/farm.py)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

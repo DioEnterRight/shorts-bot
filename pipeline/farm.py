@@ -1,0 +1,133 @@
+"""RENDER FARM: one kit render split across parallel GitHub jobs (.github/workflows/render-chunks.yml).
+
+A CPU-WebGL (swangle) render of the full-look kit is slow: the 540x960 preview takes ~20 min on one 4-core runner and
+the 1080x1920 final is ~4x that, past the 60 min render limit (-> the Short fell back to toon2d). Every frame of the kit
+is a pure function of its frame number (Remotion already renders frames out of order in parallel tabs), so the frame
+range can be cut into chunks, each rendered by its own runner with the exact same flags, and joined losslessly.
+
+  make job:  bundle src/videos/<vid> -> temporary pre-release "render-<vid>" -> dispatch render-chunks.yml
+  N jobs:    checkout the same commit, unpack the bundle, render frames a-b (studio.render) -> chunk_<i>.mp4 on the release
+  make job:  wait for every chunk -> ffmpeg concat (stream copy) -> check frame count -> delete the release
+
+Only where RENDER_FARM=1 and GH_TOKEN are set (the Make video job); anywhere else, or with studio.render_chunks off, studio renders
+locally as before. Any farm problem raises, like a failed local render.
+
+  python -m pipeline.farm chunk --vid V --comp Video --frames 0-314 --out chunk_0.mp4   # one chunk (render job)
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import tarfile
+import time
+from pathlib import Path
+
+from .common import ROOT, log, run
+
+WORKFLOW = "render-chunks.yml"
+POLL_SECONDS = 30
+
+
+def chunks_for(cfg, comp):
+    """how many parallel jobs render this composition (studio.render_chunks), 1 = render here"""
+    if os.environ.get("RENDER_FARM") != "1" or not os.environ.get("GH_TOKEN"):   # opt-in: only the Make video job
+        return 1
+    n = (cfg["studio"].get("render_chunks") or {}).get(comp, 1)
+    return max(1, int(n))
+
+
+def total_frames(vdir):
+    """the composition length: core/clock.ts TOTAL = ceil(VOICE_END * 30), VOICE_END from the generated timeline.ts"""
+    m = re.search(r"export const VOICE_END = ([\d.]+);", (Path(vdir) / "timeline.ts").read_text(encoding="utf-8"))
+    if not m:
+        raise RuntimeError("farm: no VOICE_END in timeline.ts")
+    return math.ceil(float(m.group(1)) * 30)
+
+
+def split(frames, n):
+    """[(first, last)] inclusive, n near-equal contiguous ranges covering 0..frames-1"""
+    n = max(1, min(n, frames))
+    size = math.ceil(frames / n)
+    return [(a, min(a + size, frames) - 1) for a in range(0, frames, size)]
+
+
+def _assets(tag):
+    """names of the release's fully uploaded assets (a chunk still uploading is not counted)"""
+    res = run(["gh", "release", "view", tag, "--json", "assets", "-q", '.assets[] | select(.state == "uploaded") | .name'],
+              capture=True, check=False)
+    return set((res.stdout or "").split()) if res.returncode == 0 else None
+
+
+def _frames_of(video):
+    res = run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets",
+               "-of", "csv=p=0", str(video)], capture=True)
+    return int(res.stdout.strip())
+
+
+def render(vid, vdir, comp, out, chunks, timeout):
+    """render composition comp of video vid across `chunks` GitHub jobs -> out (silent mp4, same as studio.render)"""
+    out = Path(out)
+    frames = total_frames(vdir)
+    ranges = split(frames, chunks)
+    tag = f"render-{vid.replace('_', '-')}-{comp.lower()}"
+    work = out.parent / f"farm_{comp.lower()}"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    bundle = work / "bundle.tgz"
+    with tarfile.open(bundle, "w:gz") as t:
+        t.add(vdir, arcname=vid)
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs (commit {sha[:7]})")
+    run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)   # a leftover from a killed run
+    run(["gh", "release", "create", tag, str(bundle), "--prerelease", "--target", sha,
+         "--title", f"render bundle {vid} {comp} (temporary)", "--notes", "Render farm input; deleted when the render ends."])
+    try:
+        run(["gh", "workflow", "run", WORKFLOW, "--ref", branch, "-f", f"tag={tag}", "-f", f"vid={vid}", "-f", f"comp={comp}",
+             "-f", f"sha={sha}", "-f", "ranges=" + json.dumps([f"{a}-{b}" for a, b in ranges])])
+        want = {f"chunk_{i}.mp4" for i in range(len(ranges))}
+        start = time.time()
+        while True:
+            time.sleep(POLL_SECONDS)
+            have = _assets(tag) or set()
+            bad = sorted(n for n in have if n.endswith(".failed"))
+            if bad:
+                raise RuntimeError(f"farm: render job(s) failed: {', '.join(bad)} (see the Render chunks run)")
+            if want <= have:
+                break
+            if time.time() - start > timeout:
+                raise RuntimeError(f"farm: {comp} chunks not done after {timeout // 60} min ({len(want & have)}/{len(want)} ready)")
+        log(f"farm: all {len(want)} chunks ready after {(time.time() - start) / 60:.1f} min")
+        run(["gh", "release", "download", tag, "-p", "chunk_*.mp4", "-D", str(work), "--clobber"])
+    finally:
+        run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{(work / f'chunk_{i}.mp4').as_posix()}'\n" for i in range(len(ranges))), encoding="utf-8")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(out)])
+    got = _frames_of(out)
+    if got != frames:
+        raise RuntimeError(f"farm: joined {comp} has {got} frames, expected {frames}")
+    shutil.rmtree(work, ignore_errors=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("chunk", help="render one frame range (used by render-chunks.yml)")
+    c.add_argument("--vid", required=True)
+    c.add_argument("--comp", required=True, choices=["Video", "Preview"])
+    c.add_argument("--frames", required=True, help="first-last, inclusive")
+    c.add_argument("--out", required=True)
+    c.add_argument("--timeout-minutes", type=int, default=90)
+    a = ap.parse_args()
+    from . import studio   # the render flags live in one place
+    first, last = (int(x) for x in a.frames.split("-"))
+    studio.render(a.vid, a.comp, Path(a.out).resolve(), a.timeout_minutes * 60, frames=(first, last))
+
+
+if __name__ == "__main__":
+    main()

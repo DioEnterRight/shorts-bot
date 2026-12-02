@@ -1,4 +1,10 @@
-"""Language profiles (config.yaml -> languages). One video = one language."""
+"""Language profiles (config.yaml -> languages). One video = one language.
+
+A language with `skill:` (Hindi) takes its niche, language rules and voices from that channel skill
+(channels/<lang>/SKILL.md + profiles/), so the skill is the single source; a language without one (English) uses
+config.yaml as is: the channel's base niche (channel.niche) and its prompt file.
+"""
+import json
 import re
 
 from .common import ROOT
@@ -13,7 +19,36 @@ def profile(cfg, code):
         raise ValueError(f"Language '{code}' is not enabled in config.yaml -> languages")
     p = dict(langs[code])
     p["code"] = code
+    if p.get("skill"):
+        p.update(skill_pack(p["skill"]))
     return p
+
+
+PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.S)
+NICHE_PACKETS = ("pitch", "hi_card_story", "ledger")            # what the channel makes: ideas + story shape + money
+RULE_PACKETS = ("language", "tts_line", "roman_lock")          # how the narration and the screen text are written
+
+
+def skill_pack(skill_dir):
+    """the parts of a language channel skill the pipeline routes by: niche, language rules, voices. Script length keeps
+    config words_per_second (it sizes the script for OUR voice; the skill's 2.6-3.1 is the reference creator's pace)"""
+    base = ROOT / skill_dir
+    packets = dict(PACKET.findall((base / "profiles" / "style.md").read_text(encoding="utf-8")))
+    missing = [k for k in NICHE_PACKETS + RULE_PACKETS if k not in packets]
+    if missing:
+        raise ValueError(f"{skill_dir}: profiles/style.md is missing packets {missing}")
+    tts = json.loads((base / "profiles" / "profiles.json").read_text(encoding="utf-8"))["tts"]
+    return {
+        "niche": "\n\n".join(packets[k].strip() for k in NICHE_PACKETS),
+        "rules": "\n\n".join(packets[k].strip() for k in RULE_PACKETS),
+        "edge_voice": tts.get("edge_voice") or None,
+        "voice": tts.get("kokoro_voice") or None,
+    }
+
+
+def niche(cfg, p):
+    """the content niche for this language: its skill's niche, else the channel's base niche (config.yaml)"""
+    return (p.get("niche") or cfg["channel"]["niche"]).strip()
 
 
 def enabled(cfg):
@@ -21,7 +56,8 @@ def enabled(cfg):
 
 
 def prompt_text(p):
-    return (ROOT / p["prompt"]).read_text(encoding="utf-8")
+    """language rules for the script writer: the skill's rules when the language has a skill, else its prompt file"""
+    return p["rules"] if p.get("rules") else (ROOT / p["prompt"]).read_text(encoding="utf-8")
 
 
 def is_latin_word(word):

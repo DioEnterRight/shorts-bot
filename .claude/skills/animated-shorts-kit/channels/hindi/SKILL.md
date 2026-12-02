@@ -58,6 +58,8 @@ word refs, emphasis, stray actors, unknown sounds, diacritics, over-long overlay
 validator. Only what is left → `packet.py repair` with the error list (≤ 3 rounds), then escalate one model class.
 
 ## Picture (3D)
+Look target: `../../references/13_REFERENCE_BLUEPRINT.md` §9 (R1-R36, measured on the reference Shorts); the director gets its camera/world subset automatically. Visual rules only (camera, light, world, characters); story, pacing and overlays stay with this skill's R1-R5 references.
+
 The kit renders the real 3D picture from `timeline.json` (Indian places: bazaar, kirana inside, ghar ka hall, rasoi,
 sarkari daftar, school, clinic, bank branch, halwai, railway platform, chai tapri, city road, ghat, chhat, park; the
 named place is the place we see, indoors = the INSIDE room; brown-faced Indian cast, light per shot,

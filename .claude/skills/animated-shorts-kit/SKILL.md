@@ -24,6 +24,7 @@ the measured reference numbers, the DO / DO NOT rules and the JSON templates for
 | `references/09_PLAN_FORMAT.md` | The shot plan (JSON) the director writes | Directing (any model) |
 | `references/10_JUDGE.md` | The judge brief + its JSON reply | Scoring a preview |
 | `references/12_TOOLS.md` | Free tools and packs in use / worth trying | Upgrading the kit |
+| `references/13_REFERENCE_BLUEPRINT.md` | The 4 reference Shorts measured: 36 testable rules (R1-R36), gap table, asset list | Directing, judging, upgrading the look |
 | `library/characters/` | The cast | Casting |
 | `library/environments/` | Places (`places.json`), props (`things.json`, KayKit `MODELS.md`), named spots, palette | Building the set |
 | `library/style_spec.json` | Measured look of the reference reels | Checking a render |
