@@ -65,8 +65,8 @@ judge scores for every version. Open the `sheet_*.jpg` files to see the whole vi
 ### Uploads: times, how many, which language
 ```yaml
 schedule:
-  every_minutes: 60          # one upload every hour = 24 a day
-  first: "00:30"             # first upload of the day; the rest follow every_minutes
+  every_minutes: 144         # one upload every 2 h 24 min = 10 a day
+  first: "00:00"             # first upload of the day; the rest follow every_minutes
   language: en               # every upload is in this language...
   language_at: {"09:30": hi} # ...except these times
   make_ahead: 2              # keep the next 2 uploads ready

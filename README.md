@@ -1,7 +1,7 @@
 # 🪙 Cons & Coins — daily Shorts & Reels bot
 
-Makes and posts **3 animated cartoon Shorts a day** (Instagram Reels + YouTube Shorts) — Hindi in the morning,
-English in the afternoon and evening — by itself, in the cloud. Your PC and phone can be off. Cost: ₹0 (your Claude subscription + free tiers).
+Makes and posts **10 animated cartoon Shorts a day** (Instagram Reels + YouTube Shorts) — English, with a Hindi
+slot in Indian prime time — by itself, in the cloud. Your PC and phone can be off. Cost: ₹0 (your Claude subscription + free tiers).
 
 ---
 
@@ -35,7 +35,7 @@ judge scores of each version. You are the final judge.
 | ⏸ Stop everything | `paused: true` |
 | Change topics | `channel → niche` |
 | Video length | `video → target_seconds` (45-65) |
-| Upload times / how many a day / which language | `schedule:` — `every_minutes` (60 = 24 a day), `first`, `language`, `language_at: {"09:30": hi}` (India time, 24h); `language_by_audience: true` lets the audience's countries pick each slot's language weekly |
+| Upload times / how many a day / which language | `schedule:` — `every_minutes` (144 = 10 a day, 60 = 24), `first`, `language`, `language_at: {"19:12": hi}` (India time, 24h); `language_by_audience: true` lets the audience's countries pick each slot's language weekly |
 | Explainer vs. story | `themes → <name> → share` |
 | Narrator / pace | `languages → en/hi → edge_voice`, `edge_rate`, `words_per_second` |
 | Who directs, repairs, judges | `studio` (+ `freellm`, see FREELLM_SETUP.md) |

@@ -1,4 +1,5 @@
-"""Voiceover: Microsoft edge-tts (primary, real per-word timestamps) with Kokoro as the fallback.
+"""Voiceover: Gemini Flash TTS (primary: one request per video, voice.gemini), then Microsoft edge-tts (real per-word
+timestamps), then Kokoro. Each engine makes the WHOLE video, so the voice never changes mid-video.
 
 Each scene line is spoken separately, so we know exactly when every line starts.
 edge-tts streams a WordBoundary event per spoken word; align_words() maps those onto the
@@ -74,13 +75,19 @@ def _phoneme_sizes(kokoro, words, lp):
 def synthesize(cfg, script, lp, workdir, allow_edge=True):
     """lp = language profile. Returns (wav path, timeline, seconds, engine name)."""
     engine = cfg["voice"].get("engine", "kokoro")
+    if engine == "gemini" and allow_edge:   # test mode stays offline (Kokoro)
+        try:
+            return (*_synthesize_gemini(cfg, script, lp, workdir), "gemini")
+        except Exception as e:  # noqa: BLE001 - quota used up / split failed: the whole video uses edge-tts
+            log(f"Gemini TTS failed ({str(e)[:300]}); using edge-tts for this video", "WARN")
+        engine = "edge"
     if engine == "edge" and allow_edge and lp.get("edge_voice"):
         try:
             return (*_synthesize_edge(cfg, script, lp, workdir), "edge")
         except Exception as e:  # noqa: BLE001 - any edge failure means Kokoro for the whole video
             log(f"edge-tts failed ({e}); using Kokoro for this video", "WARN")
-    elif engine not in ("edge", "kokoro"):
-        raise ValueError(f"voice.engine must be edge or kokoro, not {engine!r}")
+    elif engine not in ("edge", "kokoro", "gemini"):
+        raise ValueError(f"voice.engine must be gemini, edge or kokoro, not {engine!r}")
     path, timeline, seconds = _synthesize_kokoro(cfg, script, lp, workdir)
     target = float(lp.get("words_per_second", 3.4)) * 60   # kit pace; Kokoro alone speaks slower, so speed it up once
     pace = pace_wpm(timeline)
@@ -142,6 +149,41 @@ def _synthesize_kokoro(cfg, script, lp, workdir):
     path = workdir / "voice.wav"
     sf.write(path, audio, SR)
     log(f"Voice length: {len(audio) / SR:.1f}s")
+    return path, timeline, len(audio) / SR
+
+
+# ---------------- Gemini Flash TTS ----------------
+
+def _synthesize_gemini(cfg, script, lp, workdir):
+    """one request for the whole script (gemini_tts.py); word times inside each line estimated like Kokoro's"""
+    from . import gemini_tts
+
+    g = cfg["voice"].get("gemini") or {}
+    key = gemini_tts.api_key()
+    if not key:
+        raise gemini_tts.GeminiError("no Google AI Studio key (FREELLMAPI_KEYS / GEMINI_API_KEY)")
+    lines = [sc["line"] for sc in script["scenes"]]
+    style = (g.get("style") or {}).get(lp["code"], "Narrate like a calm, curious storyteller.")
+    log(f"Voice: Gemini {g.get('model')} {g.get('voice')}, {len(lines)} lines in one request")
+    segs = gemini_tts.speak_script(lines, g.get("voice", "Puck"), g.get("model", "gemini-3.1-flash-tts-preview"),
+                                   style, key)
+    gap = np.zeros(int(cfg["voice"]["gap_seconds"] * SR), dtype=np.float32)
+    t = 0.15
+    pieces, timeline = [np.zeros(int(t * SR), dtype=np.float32)], []
+    for line, seg in zip(lines, segs):
+        samples = _trim(seg.astype(np.float32))
+        dur = len(samples) / SR
+        words = line.split()
+        weights = _word_weights(words)
+        bounds = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * dur
+        timeline.append({"start": t, "end": t + dur,
+                         "words": [{"word": w, "start": t + bounds[j], "end": t + bounds[j + 1]} for j, w in enumerate(words)]})
+        pieces += [samples, gap]
+        t += dur + len(gap) / SR
+    audio = np.concatenate(pieces)
+    path = workdir / "voice.wav"
+    sf.write(path, audio, SR)
+    log(f"Voice length: {len(audio) / SR:.1f}s (Gemini {g.get('voice')})")
     return path, timeline, len(audio) / SR
 
 

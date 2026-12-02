@@ -111,6 +111,7 @@ jobs:
       - name: Make the video
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}   # its Google AI Studio key = the Gemini voice (pipeline/gemini_tts.py)
           LANGUAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.language || 'auto' }}
         run: |
           ARGS=""

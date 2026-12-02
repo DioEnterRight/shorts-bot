@@ -10,6 +10,10 @@ on:
         description: "Comma list of Gemini voices for a lineup (one request each); empty = edge vs Gemini A/B"
         type: string
         default: ""
+      voice_check:
+        description: "Instead: run the real voice path (config voice.engine) on the EN + HI sample scripts (2 requests)"
+        type: boolean
+        default: false
 
 concurrency:
   group: tts-ab
@@ -28,8 +32,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -q edge-tts
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
+      - name: Real voice path (Gemini -> edge -> Kokoro)
+        if: inputs.voice_check
+        env:
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: python tools/voice_check.py en hi
       - name: Make the clips
+        if: ${{ !inputs.voice_check }}
         env:
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
         run: |
@@ -41,5 +51,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tts-ab
-          path: out/tts_ab/
+          path: |
+            out/tts_ab/
+            out/voice_check/
           retention-days: 7

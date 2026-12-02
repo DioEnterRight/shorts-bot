@@ -68,7 +68,8 @@ def test_rare_language_slot_is_made_long_before_it_is_due():
     import datetime as dt
     from pipeline import common, schedule
     cfg = common.load_config()
-    cfg = {**cfg, "schedule": {**cfg["schedule"], "language": "en", "language_at": {"09:30": "hi"}, "make_ahead": 2}}
+    cfg = {**cfg, "schedule": {**cfg["schedule"], "every_minutes": 60, "first": "00:30", "language": "en",
+                               "language_at": {"09:30": "hi"}, "make_ahead": 2}}
     now = dt.datetime(2026, 12, 1, 1, 20, tzinfo=common.now_ist().tzinfo)
     two_en = [{"language": "en"}, {"language": "en"}]
     assert schedule.to_make(cfg, two_en, now) == ["hi"]

@@ -41,10 +41,11 @@ brand:
 #  posts each slot's video at its time. Change any number here any time.
 # ------------------------------------------------------------
 schedule:
-  every_minutes: 60          # one upload every 60 min = 24 a day (120 = 12 a day, 240 = 6, 1440 = 1)
-  first: "00:30"             # time of the first upload of the day; the rest follow every_minutes
+  every_minutes: 144         # one upload every 2 h 24 min = 10 a day (60 = 24, 120 = 12, 240 = 6, 1440 = 1)
+  first: "00:00"             # time of the first upload of the day; the rest follow every_minutes
+                             # (00:00 02:24 04:48 07:12 09:36 12:00 14:24 16:48 19:12 21:36)
   language: en               # every upload is in this language...
-  language_at: {"09:30": hi} # ...except these upload times (add more: {"09:30": hi, "21:30": hi})
+  language_at: {"19:12": hi} # ...except these upload times (Indian prime time; add more: {"19:12": hi, "21:36": hi})
   language_by_audience: true # weekly: each slot gets the language whose audience (YouTube views + Instagram followers
                              # by country) is most awake at that hour -> data/audience.json. Needs 300+ views/followers;
                              # until then (or if false) the two lines above decide.
@@ -101,8 +102,15 @@ ideas:
   dedupe_across_languages: true
 
 voice:
-  engine: edge            # edge = Microsoft edge-tts with real word timings (falls back to Kokoro by itself)
+  engine: gemini          # gemini = Gemini Flash TTS, one request per video (free tier: only ~10 a day), then edge
+                          # edge = Microsoft edge-tts with real word timings (falls back to Kokoro by itself)
                           # kokoro = always Kokoro. Test-mode runs always use Kokoro (offline).
+  gemini:
+    model: gemini-3.1-flash-tts-preview
+    voice: Puck           # picked by ear (lineup: Charon, Puck, Orus, Iapetus); one voice for English and Hindi
+    style:                # one short instruction before the script (never read aloud: the pace check catches it)
+      en: "Narrate like a curious, upbeat storyteller explaining a wild true story to a friend."
+      hi: "इसे एक भारतीय कहानीकार की तरह, दोस्तों से बात करते हुए, सहज और जोशीले अंदाज़ में सुनाइए।"
   edge_retries: 6         # tries per line (backing off 3-40 s) before the whole video switches to Kokoro
   edge_pause: 1.5         # seconds between lines: Microsoft throttles fast requests ("No audio was received")
   gap_seconds: 0.2        # short pause between sentences (each line is one sentence)

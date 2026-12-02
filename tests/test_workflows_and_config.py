@@ -77,7 +77,7 @@ def test_config_languages_and_themes(cfg):
 def test_daily_schedule(cfg):
     from pipeline import schedule
     s = schedule.slots(cfg)
-    assert len(s) == 24 and s[0] == ("00:30", "en") and [t for t, l in s if l == "hi"] == ["09:30"]
+    assert len(s) == 10 and s[0] == ("00:00", "en") and [t for t, l in s if l == "hi"] == ["19:12"]   # 10 a day
     assert produce.choose_theme(cfg, {"videos": []}) == "explainer"
 
 
@@ -98,7 +98,9 @@ def test_render_and_voice_config(cfg):
     assert not {"longform", "cartoon3d", "reel_qc", "render", "visuals", "captions", "audio"} & set(cfg)
     assert 45 <= cfg["video"]["target_seconds"] <= 65                     # kit story formula
     assert "music_db" not in cfg["studio"]                                 # music is ducked 20-25 dB under the voice (pipeline/sound.py)
-    assert cfg["voice"]["engine"] in ("edge", "kokoro")
+    assert cfg["voice"]["engine"] in ("gemini", "edge", "kokoro")
+    if cfg["voice"]["engine"] == "gemini":                                  # one voice for both languages, picked by ear
+        assert cfg["voice"]["gemini"]["voice"] == "Puck" and set(cfg["voice"]["gemini"]["style"]) >= {"en", "hi"}
     for code in cfg["languages"]["enabled"]:
         assert cfg["languages"][code].get("edge_voice") and 2.3 <= cfg["languages"][code]["words_per_second"] <= 3.8
     assert all(set(t) == {"share", "guidance"} for t in cfg["themes"].values())

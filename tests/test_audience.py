@@ -4,8 +4,13 @@ import datetime as dt
 from pipeline import audience, common, schedule
 
 
+def hourly(cfg):
+    """these tests are about the audience logic, so they pin an hourly schedule (00:30, 01:30 ...) whatever config.yaml says"""
+    return {**cfg, "schedule": {**cfg["schedule"], "every_minutes": 60, "first": "00:30", "language_at": {"09:30": "hi"}}}
+
+
 def test_mostly_indian_audience_gets_indian_evening_and_keeps_one_english():
-    times = [t for t, _ in schedule.slots(common.load_config())]
+    times = [t for t, _ in schedule.slots(hourly(common.load_config()))]
     lang = audience.plan_languages(times, {"IN": 0.8, "US": 0.2})
     assert lang["20:30"] == "hi" and lang["12:30"] == "hi"
     assert sum(1 for v in lang.values() if v == "en") >= 1
@@ -14,13 +19,13 @@ def test_mostly_indian_audience_gets_indian_evening_and_keeps_one_english():
 
 
 def test_mostly_us_audience_is_english_with_one_hindi():
-    times = [t for t, _ in schedule.slots(common.load_config())]
+    times = [t for t, _ in schedule.slots(hourly(common.load_config()))]
     lang = audience.plan_languages(times, {"US": 0.7, "GB": 0.1, "IN": 0.2})
     assert sum(1 for v in lang.values() if v == "hi") >= 1 and lang["06:30"] == "en"
 
 
 def test_apply_uses_fresh_file_only(tmp_state):
-    cfg = common.load_config()
+    cfg = hourly(common.load_config())
     times = [t for t, _ in schedule.slots(cfg)]
     rec = {"updated": common.now_ist().isoformat(timespec="minutes"), "sample": 5000,
            "language_at": {t: ("hi" if t in ("19:30", "20:30", "21:30") else "en") for t in times}}
