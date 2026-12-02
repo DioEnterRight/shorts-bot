@@ -6,12 +6,12 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (this branch: claude-state).
 - FlatFrameDocs: Gemini Puck voice, expired-IG-token fail-fast, short scripts -> full rewrite.
 - roblox-stories-bot: ding bug fixed, Gemini Puck voice, strict EN/HI slots, make_ahead 3, render timeout 200.
 
-## Running now (check first)
-- shorts-bot Make test 46933073714 (test=true). Preview farm 46935765280 = SUCCESS (3 chunks). Final farm 46939733816 = running.
-  Done when: Make run success + log "farm: all 6 chunks ready" + no "studio failed" -> toon2d. If fail: `gh run view <id> --log-failed`.
+## Verified
+- Render farm WORKS: Make test 46933073714 SUCCESS. Preview 1809 frames / 3 jobs = 16.8 min; final 1080x1920 / 6 jobs
+  = 27.4 min (was >60 -> toon2d). Video finished with the kit look.
 
 ## Open loops
-- [claude] confirm farm test above; then watch next real Make runs (storyboard "kit", not toon2d) in data/history.json.
+- [claude] watch next real Make runs: storyboard "kit" (not toon2d) in data/history.json, voice_engine gemini/edge.
 - [claude] watch Gemini quota: shorts-bot 10/day + FFD 8 + roblox 8 share ~10 free req/day -> many edge fallbacks expected. Log line "Gemini TTS failed ... 429".
 - [claude] FFD: skit A/B voices all Puck under Gemini (was 2 edge voices). Option: Gemini multi-speaker in the same 1 request.
 - [claude] roblox Hindi scripts fail Latin-letter check -> offline bank. Fix prompt.

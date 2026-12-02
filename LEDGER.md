@@ -21,3 +21,4 @@
 - 2026-12-02 Gemini voice: real path verified on Actions (tts-ab voice_check run 46935522757): EN 12 lines one request 179 wpm, HI 12 lines 201 wpm, split per line consistent (0.23-0.43 s/word). Earlier 429 = per-minute burst, not day cap.
 - 2026-12-02 Pushed: shorts-bot c94e937 (Gemini Puck primary + edge fallback, 10/day: every 144 min from 00:00, HI 19:12), roblox 48f56a5 (Gemini port, single narrator voice), FlatFrameDocs b88b6e4 (Gemini port; marker caps 1 request/video; skit A/B voices become all-Puck under Gemini). CI green on all three. PR #52 (npm bump) rebased + merged.
 - 2026-12-02 Render farm seen working: render-chunks run 46935765280 rendered preview chunks 0-602, 603-1205 in parallel (Make test 46933073714).
+- 2026-12-03 Render farm VERIFIED on Actions: Make test 46933073714 success; preview 3 jobs 16.8 min, final 6 jobs 27.4 min, kit video done (no toon2d). Session moved to cloud on branch claude-state (6b37268+).
