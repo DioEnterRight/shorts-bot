@@ -21,6 +21,8 @@
 | src/engine/chars/face3d.ts | painted face decal: 30 expressions, mouths, brows, accessories |
 | src/engine/chars/person.ts | `PersonP` + `seq` for stage files |
 | src/engine/kits/places/* | data-driven places (`library/environments/places.json`), parametric props (`things.json`), crowds with free lanes |
+| src/engine/kits/places/ocean.tsx | toon ocean: frame-driven waves, colour bands, foam crests (`sea` element, rivers) |
+| src/engine/kits/places/fx.tsx | particles: rain / snow / dust / steam (plan beat `weather`, storm light, place `fx`), `NoInk` |
 | src/engine/kits/grocery, downtown | grocery interior, 1930s street block, cars, meters, street clock |
 | src/engine/kits/models/Model.tsx | KayKit CC0 models (public/models) |
 | src/engine/look/look.ts | light rigs + skies per time of day, toon ramp |
