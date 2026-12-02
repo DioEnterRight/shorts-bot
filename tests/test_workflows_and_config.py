@@ -122,3 +122,17 @@ def test_make_chains_itself_only_while_videos_are_needed():
     assert chain["if"].startswith("success()") and "env.TEST != 'true'" in chain["if"]
     assert '-gt "${{ steps.before.outputs.queued }}"' in chain["run"] and "pipeline.schedule make" in chain["run"]
     assert "-f chain=true -f test=false" in chain["run"]
+
+
+def test_post_can_be_started_like_the_timer():
+    """a finished Make (and anyone covering a stalled cron) can start Post in 'scheduled' mode: it posts only if a slot
+    is due, with the slot's own id, so a late cron run never posts the same slot twice"""
+    wf = load("post-video.yml")
+    assert wf[True]["workflow_dispatch"]["inputs"]["scheduled"]["default"] is False
+    st = steps(wf)
+    gate = [s for s in st if s.get("id") == "gate"][0]["run"]
+    assert 'inputs.scheduled }}" != "true"' in gate and "python -m pipeline.schedule" in gate
+    post = [s for s in st if "pipeline.publish" in s.get("run", "")][0]["run"]
+    assert "!inputs.scheduled && '--now'" in post
+    chain = [s for s in steps(load("make-video.yml")) if s.get("name") == "Chain the next Make while uploads still need videos"][0]["run"]
+    assert "gh workflow run post-video.yml" in chain and "-f scheduled=true" in chain
