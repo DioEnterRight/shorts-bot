@@ -6,15 +6,17 @@ Read C:\Users\Asus\shorts-bot\INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md, HANDOFF.
 ```
 
 ## Cloud session (moved 2026-12-03)
-- This session runs on branch `claude-state` of shorts-bot = main + these state files + `session-files/`
-  (voice clips, memory notes, desktop notes) + user skills copied into `.claude/skills/` + project hook.
+- This session runs on branch `claude-state` of shorts-bot = main + these state files + `session-files/clips/`
+  (voice clips) + user skills copied into `.claude/skills/` + project hook.
 - Code changes for the pipelines: `git switch main`, `git pull --rebase`, change, test, commit, push main.
   Never merge claude-state into main (state files + extra skills stay off main).
 - State files: update on claude-state, commit, push claude-state.
 - Other repos: `gh repo clone DioEnterRight/FlatFrameDocs` / `DioEnterRight/roblox-stories-bot` (public).
 - Plugins (watch, emil, founder-skill, unslop, marketing-skills, ui-ux-pro-max, claude-code-setup) do NOT load in
   cloud. Their skills are not here. Local PC only.
-- Personal memory notes stay on the PC (repo is public). The rules that matter are in this file.
+- Private files: `gh repo clone DioEnterRight/claude-session-files` (PRIVATE) = 4 reference videos, user's
+  Memory.txt + tools list, Claude memory notes. Kept out of the public repos (third-party videos, personal notes).
+  If the clone is refused: user adds that repo to the Claude GitHub app's access.
 
 ## Repos
 | repo | local | channel | brains | posts |
