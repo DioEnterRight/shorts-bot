@@ -63,6 +63,29 @@ def claude_model_args(effort=None, model=None):
 
 
 _FREE = {"budget": None}
+# this run's answers so far ("claude" / "free") and a hit usage limit: once Claude says the account's limit is used up, the
+# rest of the run goes straight to the free models (no more doomed CLI starts) and the owner gets one issue
+USED = {"claude": 0, "free": 0, "limit": None}
+
+
+def used():
+    """who answered this run: 'claude', 'free', 'mixed' or None"""
+    c, f = USED["claude"], USED["free"]
+    return "mixed" if c and f else "claude" if c else "free" if f else None
+
+
+def _limit_hit(msg):
+    if USED["limit"]:
+        return
+    USED["limit"] = msg
+    try:
+        from .publish import open_issue_once
+        open_issue_once(f"⚠️ Claude usage limit: {msg[:80]}",
+                        f"Claude Code answered: **{msg}**\n\nUntil it resets, the free models (FreeLLMAPI) write the ideas, "
+                        "scripts and shot plans, so videos keep coming but quality drops. Nothing to do if the reset is soon; "
+                        "otherwise lower `schedule.every_minutes` videos or check the plan behind CLAUDE_CODE_OAUTH_TOKEN.")
+    except Exception as e:  # noqa: BLE001 - a missing issue never stops a video
+        log(f"could not open the Claude-limit issue: {e}", "WARN")
 
 
 def call_claude(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, cwd=None, timeout=None, model=None, system=None):
@@ -70,12 +93,17 @@ def call_claude(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, c
     through FreeLLMAPI (config `claude_fallback_to_free`), so ideas, script, director and storyboard still get made.
     The free models get no web tools: facts the prompt asks to check rely on the model's own knowledge."""
     try:
-        return _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system)
+        if USED["limit"]:
+            raise RuntimeError(f"Claude usage limit this run: {USED['limit']}")
+        out = _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system)
+        USED["claude"] += 1
+        return out
     except RuntimeError as e:
         cfg = load_config()
         if not cfg.get("claude_fallback_to_free", True) or not freellm.configured(cfg):
             raise
-        log(f"Claude unavailable ({str(e)[:160]}); the free models answer instead", "WARN")
+        log(f"Claude unavailable ({str(e)[:200]}); the free models answer instead", "WARN")
+        USED["free"] += 1
         if _FREE["budget"] is None:
             _FREE["budget"] = freellm.Budget(cfg)
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
@@ -92,7 +120,15 @@ def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
                "--max-turns", str(max_turns)], capture=True, check=False, cwd=cwd, timeout=timeout, input=prompt)
     if res.returncode != 0:
         print(res.stdout[-3000:], res.stderr[-3000:])
-        raise RuntimeError("Claude Code call failed (check CLAUDE_CODE_OAUTH_TOKEN or usage limits)")
+        try:   # the CLI still prints its JSON verdict, e.g. "You've hit your weekly limit · resets Dec 7, 2am (UTC)" (429)
+            w = json.loads(res.stdout or "{}")
+        except ValueError:
+            w = {}
+        why = str(w.get("result") or "").strip()
+        if w.get("api_error_status") == 429 or re.search(r"\blimit\b", why, re.I):
+            _limit_hit(why or "HTTP 429")
+        raise RuntimeError(f"Claude Code call failed: {why[:200]}" if why else
+                           "Claude Code call failed (check CLAUDE_CODE_OAUTH_TOKEN or usage limits)")
     wrapper = json.loads(res.stdout)
     u = wrapper.get("usage") or {}
     log(f"Claude usage: in={u.get('input_tokens', 0)} out={u.get('output_tokens', 0)} "

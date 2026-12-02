@@ -273,3 +273,15 @@ def test_one_failed_video_does_not_cost_the_others(monkeypatch, tmp_state):
     with pytest.raises(SystemExit, match="1 video"):
         produce.main()
     assert made == ["en", "en"]
+
+
+def test_missed_slot_issue_is_named_after_the_slot_day(tmp_state, monkeypatch):
+    """a slot checked after midnight (GitHub cron late) used to open 'No video ready on <the next day>'"""
+    import datetime as dt
+    issues = []
+    monkeypatch.setattr(publish, "open_issue_once", lambda t, b: issues.append(t))
+    monkeypatch.setattr(publish.schedule, "due", lambda cfg, used, now: ("2026-12-01 21:36", "en"))
+    now = dt.datetime(2026, 12, 2, 0, 40, tzinfo=dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    with pytest.raises(SystemExit, match="2026-12-01 21:36"):
+        publish.pick(publish.load_config(), {"videos": []}, now)
+    assert issues == ["⚠️ No video ready on 01 Dec"]

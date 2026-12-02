@@ -85,7 +85,8 @@ def produce_one(cfg, history, stats, test, language, theme=None):
         "topic": script["topic"], "canonical_en": script.get("canonical_en"), "category": script.get("category"),
         "hook_type": script.get("hook_type"), "hook_line": script["scenes"][0]["line"],
         "scenes": len(script["scenes"]), "facts_checked": script.get("facts_checked", []),
-        "storyboard": storyboard, "studio_error": studio_error, "voice_engine": voice_engine, **disclosure(cfg),
+        "storyboard": storyboard, "studio_error": studio_error, "voice_engine": voice_engine,
+        "brain": None if test else brain.used(), **disclosure(cfg),
     }
     (work / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     return work, meta, script, idea
@@ -155,6 +156,7 @@ def queue(history, work, meta, script, idea):
     history["videos"].append({**{k: meta[k] for k in (
         "id", "title", "topic", "canonical_en", "language", "theme", "category", "hook_type",
         "hook_line", "duration", "storyboard", "studio_error")},
+        "voice_engine": meta.get("voice_engine"), "brain": meta.get("brain"),   # which voice and which writer made it
         "tag": tag, "status": "queued", "created": now_ist().isoformat(timespec="minutes")})
     save_history(history)
     led = ideas.load()
