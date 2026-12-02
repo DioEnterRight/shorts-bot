@@ -1054,18 +1054,29 @@
   "max": "WS",
   "what": "deck of an old sailing ship: planks, mast, ropes, rails, sea all around",
   "ground": [
-   "planks",
+   "none",
    "#9a7448"
   ],
   "els": [
    {
     "el": "ship",
     "x": 0,
-    "z": -2
+    "z": -2,
+    "w": 32,
+    "l": 30,
+    "dz": 3,
+    "hull": -2.6,
+    "color": "#9a7448"
    },
    {
     "el": "sea",
-    "z": -6
+    "z": -6,
+    "y": -1.8,
+    "calm": [
+     0,
+     1,
+     17
+    ]
    },
    {
     "el": "sky_far",
@@ -1105,7 +1116,7 @@
   "max": "EWS",
   "what": "open sea seen from a small boat / waterline: waves to the horizon",
   "ground": [
-   "water",
+   "none",
    "#3a78a8"
   ],
   "els": [
@@ -1117,7 +1128,13 @@
    },
    {
     "el": "sea",
-    "z": -6
+    "z": -6,
+    "y": -0.05,
+    "calm": [
+     0,
+     -0.5,
+     3.5
+    ]
    },
    {
     "el": "sky_far",

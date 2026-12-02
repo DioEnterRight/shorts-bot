@@ -7,6 +7,7 @@ import THINGS from '../../../../../library/environments/things.json';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shade, toonMat, INK, FONT, type V3} from './prims';
 import {Thing, col} from './things';
 import * as PAINT from './paint';
+import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -215,11 +216,18 @@ const BUILD: Record<string, B> = {
     <BoxC p={[(e.x0 + e.x1) / 2, 1.0, 0]} s={[e.x1 - e.x0, 0.1, 0.12]} c="#f4f1ea" /></group>,
   booth: (e) => <group position={[e.x, 0, e.z]}><Box s={[1.6, 2.2, 1.4]} c="#d0432f" /><Box p={[0, 2.2, 0]} s={[1.9, 0.12, 1.7]} c="#f6e7b4" />
     <Card p={[0, 1.4, 0.71]} w={1.1} h={0.6} tex={canvasTex('boothwin', 64, 32, (g) => { g.fillStyle = '#3a2a2a'; g.fillRect(0, 0, 64, 32); })} /><Card p={[0, 2.55, 0.71]} w={1.6} h={0.4} tex={signTex(e.label ?? 'TICKETS')} /></group>,
-  sea: (e, {f, tod}) => <group><mesh position={[0, -0.3, e.z - 40]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 120]} /><meshToonMaterial color={night(tod) ? '#1a3050' : '#3a7aa8'} /></mesh>
-    {Array.from({length: 40}, (_, i) => { const r = R(i + 3), x = (r() - 0.5) * 80, z = e.z - r() * 60; return <Hemi key={i} p={[x + Math.sin(f / 30 + i) * 0.3, -0.3, z]} s={[2 + r() * 2, 0.25, 0.6]} c="#e8f4fa" ink={false} />; })}</group>,
-  ship: (e) => <group position={[e.x, 0, e.z]}><Cyl p={[0, 0, -2]} s={[0.35, 12, 0.35]} c="#7a5432" /><BoxC p={[0, 7, -2]} s={[6, 0.2, 0.2]} c="#7a5432" />
+  // the toon ocean (ocean.tsx): e.y water level (default -0.3), e.calm [x, z, r] waves calm there (hull, boat), e.amp wave scale
+  sea: (e, {f, tod}) => <Ocean p={[0, e.y ?? -0.3, e.z - 45]} size={[300, 140]} seg={[200, 140]} f={f} amp={e.amp ?? 1} calm={e.calm}
+    cols={tod === 'storm' ? OCEAN_STORM : night(tod) ? OCEAN_NIGHT : OCEAN_DAY} />,
+  // e.w / e.l: a real deck (w x l metres, centre e.dz from the mast) on a hull down to e.hull (the sea shows past the rails)
+  ship: (e) => { const W = e.w ?? 10, L = e.l ?? 12, dz = e.dz ?? 0, deck = e.w != null;
+    return <group position={[e.x, 0, e.z]}><Cyl p={[0, 0, -2]} s={[0.35, 12, 0.35]} c="#7a5432" /><BoxC p={[0, 7, -2]} s={[6, 0.2, 0.2]} c="#7a5432" />
     <mesh position={[0, 5, -1.9]}><planeGeometry args={[5.4, 5]} /><meshToonMaterial color="#f4ecd8" side={THREE.DoubleSide} /></mesh>
-    {[-1, 1].map((s) => <Box key={s} p={[s * 5, 0, 0]} s={[0.2, 1.0, 12]} c="#7a5432" />)}<Thing t={{kind: 'rope', p: [-2.5, 0, 0.5]}} /><Thing t={{kind: 'drum', p: [3, 0, -0.5], color: 'brown'}} /></group>,
+    {deck && <><Box p={[0, -0.5, dz]} s={[W, 0.5, L]} c="#ffffff" tex={PAINT.planks(e.color ?? '#9a7448', W / 2, L / 2)} ink={false} />
+      <Box p={[0, e.hull ?? -2.6, dz]} s={[W + 0.5, -(e.hull ?? -2.6) - 0.45, L + 0.5]} c="#5a3a22" />
+      <Rail x0={-W / 2 + 0.2} x1={W / 2 - 0.2} z={dz - L / 2 + 0.2} /></>}
+    {[-1, 1].map((s) => deck ? <group key={s} position={[s * (W / 2 - 0.2), 0, dz]} rotation={[0, Math.PI / 2, 0]}><Rail x0={-L / 2 + 0.2} x1={L / 2 - 0.2} z={0} /></group>
+      : <Box key={s} p={[s * 5, 0, 0]} s={[0.2, 1.0, 12]} c="#7a5432" />)}<Thing t={{kind: 'rope', p: [-2.5, 0, 0.5]}} /><Thing t={{kind: 'drum', p: [3, 0, -0.5], color: 'brown'}} /></group>; },
   graves: (e) => { const out: React.ReactNode[] = [], r = R(11); for (let z = e.z1; z > e.z0; z -= 2.2) for (let x = e.x0; x < e.x1; x += 2.4) { if (r() < 0.25) continue;
     out.push(<group key={x + ',' + z} position={[x + r() * 0.6, 0, z]} rotation={[0, 0, (r() - 0.5) * 0.15]}><Box s={[0.7, 1.0, 0.2]} c="#9a9aa4" /><CylC p={[0, 1.0, 0]} s={[0.7, 0.2, 0.7]} r={[Math.PI / 2, 0, 0]} c="#9a9aa4" /></group>); }
     return <>{out}</>; },
@@ -231,10 +239,10 @@ const BUILD: Record<string, B> = {
   arcade: (e) => <group position={[0, 0, e.z]}>{Array.from({length: 6}, (_, i) => { const x = e.x0 + i * (e.x1 - e.x0) / 5, c = ['#d0432f', '#3a78c0', '#f2c23a', '#5aa04a', '#e07a9a', '#7a4aa0'][i];
     return <group key={i} position={[x, 0, 0]}><Box s={[1.0, 1.9, 0.8]} c={c} /><Card p={[0, 1.35, 0.41]} w={0.8} h={0.5} basic tex={canvasTex('scr' + i, 64, 40, (g) => { g.fillStyle = '#1a1a2a'; g.fillRect(0, 0, 64, 40); for (let k = 0; k < 6; k++) { g.fillStyle = ['#ff4ad0', '#4ae0ff', '#ffe04a'][k % 3]; g.beginPath(); g.arc(8 + k * 10, 20, 4, 0, 7); g.fill(); } })} /></group>; })}</group>,
   // (place ground 'none') stone terrace at y 0 in front of z = e.z, then e.n steps of 0.5 m going down to the river
-  steps: (e) => <><Box p={[0, -0.4, e.z + 15]} s={[60, 0.4, 30]} c="#ffffff" tex={PAINT.ground('paved', '#d4c4a4', 20, 10)} />
+  steps: (e, {f}) => <><Box p={[0, -0.4, e.z + 15]} s={[60, 0.4, 30]} c="#ffffff" tex={PAINT.ground('paved', '#d4c4a4', 20, 10)} />
     {Array.from({length: e.n}, (_, i) => <Box key={i} p={[0, -(i + 1) * 0.22 - 0.2, e.z - i * 0.5 - 0.25]} s={[60, 0.42, 0.5]} c={i % 2 ? '#c8b89a' : '#d8c8a8'} />)}
     <Box p={[0, -1.6 - 0.6, e.z - 34]} s={[200, 0.6, 10]} c="#ffffff" tex={PAINT.ground('paved', '#c8b89a', 40, 4)} />
-    <mesh position={[0, -e.n * 0.22 - 0.05, e.z - e.n * 0.5 - 40]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[300, 80]} /><meshToonMaterial color={e.water ?? '#3a7a9a'} /></mesh></>,
+    <Ocean p={[0, -e.n * 0.22 - 0.05, e.z - e.n * 0.5 - 40]} size={[300, 80]} seg={[150, 80]} f={f} amp={0.22} far={60} cols={waterCols(e.water ?? '#3a7a9a')} /></>,
   // (place ground 'none') the platform slab, top at y 0, in front of z = e.z, yellow safety line, track bed 0.9 m below
   platform: (e) => <><Box p={[0, -0.9, e.z + 15]} s={[80, 0.9, 30]} c="#ffffff" tex={PAINT.tiles('#b8b0a0', 40, 15, '#a8a090')} />
     <BoxC p={[0, 0.006, e.z + 0.35]} s={[80, 0.01, 0.22]} c="#f2c23a" ink={false} />
@@ -254,6 +262,11 @@ const BUILD: Record<string, B> = {
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   sky_far: (e, {tod}) => <mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>,
 };
+
+/** a wooden ship rail along x at z: posts every 1.2 m and a top bar */
+const Rail: React.FC<{x0: number; x1: number; z: number}> = ({x0, x1, z}) => <group position={[0, 0, z]}>
+  {Array.from({length: Math.floor((x1 - x0) / 1.2) + 1}, (_, i) => <Box key={i} p={[x0 + i * 1.2, 0, 0]} s={[0.12, 1.0, 0.12]} c="#6a4428" ink={0.006} />)}
+  <BoxC p={[(x0 + x1) / 2, 1.0, 0]} s={[x1 - x0, 0.12, 0.16]} c="#7a5432" /></group>;
 
 /** big wooden roller coaster along x: station, lift hill with optional anti-rollback teeth, drop, camel hump; a train runs on it */
 const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; f: number}> = ({x, z, color = '#3a78c0', teeth, f}) => {
