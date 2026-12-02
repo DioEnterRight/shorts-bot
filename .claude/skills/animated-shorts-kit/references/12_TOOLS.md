@@ -27,3 +27,10 @@ Do not add: N8AO (crashed with our three.js build), the merged `@react-three/pos
 - `code/src/engine/tools/measure_ref.py <video> out.json` — measures any Short (ours or a new reference) the way
   `00_MASTER_SKILL.md` section 1 was measured: captions (position, size, words), edits, camera speed, brightness,
   saturation, loudness.
+
+## Engine gotchas (for whoever edits `code/src/engine`; kept out of 11_MISTAKES, which the director and judge read)
+- A patched toon shader (onBeforeCompile) failed with `'#' : invalid character` and the mesh vanished silently:
+  text prepended to a three.js shader must END with a newline, or the next `#define` lands mid-line. Remotion does
+  not forward page console logs; render with `--log=verbose` and grep `Compiler log`, and look at the still.
+- Light shafts got ink outlines although they were registered to skip the ink pass: a `useEffect` registers after
+  Remotion already drew the frame. Register in a ref callback (commit phase), like the cards; check the still WITH post FX.
