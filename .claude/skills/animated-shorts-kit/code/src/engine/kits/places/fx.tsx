@@ -4,7 +4,7 @@
 // particles stay put in the world while the camera moves. Steam rises from a fixed point. Soft sprites, depth-tested
 // against the set, never written to depth, and hidden while the ink pass draws its world normals / depth (like the
 // drawn cards), so no particle ever gets an ink outline.
-import React, {useEffect, useMemo, useRef} from 'react';
+import React, {useCallback, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {CARD_ROOTS} from '../../chars/card/CardChar';
@@ -58,10 +58,16 @@ void main() {
   gl_FragColor = vec4(col, a * vA);
 }`;
 
+/** a ref callback that keeps the object out of the ink pass from its first frame (registered at commit, like the cards) */
+function useNoInkRef<T extends THREE.Object3D>() {
+  const cur = useRef<T | null>(null);
+  return useCallback((o: T | null) => { if (cur.current) CARD_ROOTS.delete(cur.current); cur.current = o; if (o) CARD_ROOTS.add(o); }, []);
+}
+
 export type FxP = {kind: FxKind; f: number; origin: [number, number, number]; seed?: number; density?: number};
 /** one particle system; `origin` = the wrap centre (rain / snow / dust) or the emitter (steam), world or parent space */
 export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
-  const P = PRESET[kind], {size, gl, camera} = useThree(), ref = useRef<THREE.Points>(null);
+  const P = PRESET[kind], {size, gl, camera} = useThree(), ref = useNoInkRef<THREE.Points>();
   const geo = useMemo(() => {
     const n = Math.max(1, Math.round(P.n * density)), r = R(seed * 977 + KIND_ID[kind] * 31), s = new Float32Array(n * 4);
     for (let i = 0; i < n * 4; i++) s[i] = r();
@@ -79,8 +85,13 @@ export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
   mat.uniforms.uT.value = f / 30;
   mat.uniforms.uOrigin.value.set(...origin);
   mat.uniforms.uPx.value = (size.height * gl.getPixelRatio()) / (2 * Math.tan((fov * Math.PI) / 360));
-  useEffect(() => { const o = ref.current; if (!o) return; CARD_ROOTS.add(o); return () => { CARD_ROOTS.delete(o); }; }, []);
   return <points ref={ref} geometry={geo} material={mat} frustumCulled={false} renderOrder={5} />;
+};
+
+/** children drawn only as light (shafts, glows): hidden while the ink pass draws world normals / depth, so no outline */
+export const NoInk: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const ref = useNoInkRef<THREE.Group>();
+  return <group ref={ref}>{children}</group>;
 };
 
 const WARM_INDOOR = new Set(['interior', 'workshop', 'candle', 'indoor', 'golden']);

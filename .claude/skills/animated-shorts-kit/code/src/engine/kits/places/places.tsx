@@ -8,7 +8,7 @@ import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shad
 import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
-import {Fx, autoFx, type FxKind} from './fx';
+import {Fx, NoInk, autoFx, type FxKind} from './fx';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -50,6 +50,13 @@ const skyTex = (kind: string, tod: Tod) => canvasTex(`sky:${kind}:${tod}`, 1024,
   if (night) for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.6})`; g.fillRect(r() * 1024, r() * 300, 2, 2); }
   if (!night && tod !== 'storm') for (let i = 0; i < 7; i++) { const x = r() * 1024, y = 60 + r() * 180, w = 90 + r() * 120; g.fillStyle = 'rgba(255,255,255,.9)'; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(x + k * w * 0.25, y - (k % 2) * 14, w * 0.3, 22, 0, 0, 7); g.fill(); } }
   if (tod === 'storm') for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(40,44,60,.8)'; g.beginPath(); g.ellipse(r() * 1024, 80 + r() * 160, 200, 50, 0, 0, 7); g.fill(); }
+  // crepuscular rays (13_REFERENCE_BLUEPRINT G4): a fan from the low sun, or shafts through a gap in the storm clouds
+  const fan = (cx: number, cy: number, a0: number, a1: number, n: number, col: string, len: number) => { for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i + 0.5) / n, w = 0.035 + r() * 0.04, gr = g.createRadialGradient(cx, cy, 0, cx, cy, len);
+    gr.addColorStop(0, col.replace('A', '0.30')); gr.addColorStop(1, col.replace('A', '0'));
+    g.fillStyle = gr; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a - w) * len, cy + Math.sin(a - w) * len); g.lineTo(cx + Math.cos(a + w) * len, cy + Math.sin(a + w) * len); g.fill(); } };
+  if (tod === 'golden' || tod === 'sunset') fan(700, 330, -Math.PI, 0, 9, 'rgba(255,236,190,A)', 520);
+  if (tod === 'storm') fan(620, 40, Math.PI * 0.3, Math.PI * 0.7, 6, 'rgba(225,232,255,A)', 470);
   const sil = night ? '#1e2236' : shade(S[2], 0.72), y0 = 420;
   g.fillStyle = sil;
   if (kind === 'city' || kind === 'night_city') { for (let x = 0; x < 1024;) { const w = 30 + r() * 60, h = 30 + r() * 90; g.fillRect(x, y0 - h, w, h + 100); if (night) { g.fillStyle = '#ffd27a'; for (let k = 0; k < 6; k++) g.fillRect(x + 6 + r() * (w - 12), y0 - h + 8 + r() * (h - 10), 4, 5); g.fillStyle = sil; } x += w + 4; } }
@@ -195,8 +202,9 @@ const BUILD: Record<string, B> = {
       {win && <>
         <mesh position={[wx + 0.9, 0.012, zb + 2.0]} rotation={[-Math.PI / 2, 0, -0.35]} scale={[2.2, 2.6, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.paneLight()} color={nightL ? '#5a78c8' : '#ffd27a'} transparent opacity={nightL ? 0.35 : 0.42} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
-        <mesh position={[wx + 0.45, h * 0.32, zb + 1.0]} rotation={[-0.62, 0.32, 0]} scale={[1.5, h * 0.95, 1]} renderOrder={2}><planeGeometry />
-          <meshBasicMaterial map={PAINT.glow()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh></>}
+        {/* readable shaft (13_REFERENCE_BLUEPRINT G4): banded rays from the panes down to their light on the floor, two crossed planes */}
+        <NoInk>{[0, 0.5].map((ry) => <mesh key={ry} position={[wx + 0.45, h * 0.36, zb + 1.0]} rotation={[-0.62, 0.32 + ry, 0]} scale={[1.6, h * 1.0, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.rays()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={nightL ? 0.26 : 0.4} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>)}</NoInk></>}
       {/* closed room: a ceiling that faces DOWN only (one-sided, so a high insert camera looking down through it sees nothing),
           a dark cornice, a wainscot band and baseboard on all three walls, one pendant lamp - no sky ever shows over a wall */}
       <mesh position={[0, h, zc]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[w + 0.6, len]} /><meshToonMaterial color="#ffffff" map={PAINT.wall('panel', shade(e.wall, 0.7), w / 2, len / 2)} /></mesh>
