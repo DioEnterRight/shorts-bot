@@ -47,6 +47,14 @@ for _e in WHERE['places']:
     if _e.get('out') and _e['out'] not in SPOTS:
         raise ValueError(f'where.json: {_e["words"][0]!r} out spot {_e["out"]!r} is unknown')
 THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
+TOP_DOWN = 80   # a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts); people stay <= 45
+
+
+def max_height(on):
+    """steepest camera height for a key framing `on` (cards are upright drawings: from above they would flatten)"""
+    return TOP_DOWN if on and all(str(s).startswith('prop:') for s in on) else 45
+
+
 TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
 MAX_MODEL_SCENES = 2   # one model in at most 2 scenes: the same crate in every shot reads as lazy
@@ -413,7 +421,7 @@ class Plan:
                 self.bad(where, f'{size} does not fit at {beat["spot"]} (widest: {spot["max"]})')
             ang, el, fov, push = float(c.get('angle', 0)), float(c.get('height', 4)), float(c.get('fov', 40)), float(c.get('push', 1.05))
             if not -75 <= ang <= 75: self.bad(where, 'angle must be -75..75')
-            if not -10 <= el <= 45: self.bad(where, 'height must be -10..45')
+            if not -10 <= el <= max_height(subs): self.bad(where, f'height must be -10..{max_height(subs)}' + ('' if max_height(subs) > 45 else ' (up to 80 when the key frames props only)'))
             if not 25 <= fov <= 60: self.bad(where, 'fov must be 25..60')
             if not 1.0 <= push <= 1.2: self.bad(where, 'push must be 1.0..1.2')
             t = self.time(where, at, bi, 'real')
@@ -990,7 +998,7 @@ def normalize(plan, beats):
                 fix(where, f'{size} does not fit at {spot}: {SPOTS[spot]["max"]}'); size = SIZES[mx]
             num = lambda k, d, lo, hi: min(hi, max(lo, float(c.get(k, d)) if isinstance(c.get(k, d), (int, float)) else d))
             k2 = {'at': _fix_time(c.get('at', 'start'), beats[i], fix, where), 'on': on, 'size': size,
-                  'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, 45), 'fov': num('fov', 40, 25, 60),
+                  'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, max_height(on)), 'fov': num('fov', 40, 25, 60),
                   'push': num('push', 1.05, 1.0, 1.2)}
             mv = str(c.get('move', 'arc'))
             k2['move'] = mv if mv in MOVES else 'arc'

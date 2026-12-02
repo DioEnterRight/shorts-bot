@@ -326,3 +326,17 @@ def test_normalize_moves_a_beat_to_the_place_its_line_names(tmp_path):
     assert [b["spot"] for b in plan["beats"]] == ["grocery_inside", "bank_lobby", "bank_lobby"]
     assert any("beat 2" in f and "bank_lobby" in f for f in fixes)
     assert any("beat 3" in f and "stays at bank_lobby" in f for f in fixes)
+
+
+def test_top_down_inserts_are_for_props_only(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G5: a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts);
+    a key on people stays <= 45 (the drawn cards are upright: from above they flatten)."""
+    p = copy.deepcopy(plan)
+    cam = p["beats"][2]["camera"]
+    cam[0].update({"on": ["prop:basket"], "size": "CU", "height": 75})
+    cam[1].update({"height": 75})                                       # on the shopper: clamped
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == []
+    takes = files["takes.ts"]
+    assert "'prop:basket', 'CU', " in takes.replace('"', "'") and ", 75.0, " in takes
+    assert takes.count(", 75.0, ") == 1 and planc.max_height(["prop:x"]) == 80 and planc.max_height(["prop:x", "hero"]) == 45
