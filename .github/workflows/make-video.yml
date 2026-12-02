@@ -114,7 +114,7 @@ jobs:
 
       - name: Count the ready videos before making
         id: before
-        run: python3 -c "import json; print('queued=%d' % sum(v.get('status') == 'queued' for v in json.load(open('data/history.json'))['videos']))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json; print('ids=' + ' '.join(v['id'] for v in json.load(open('data/history.json'))['videos'] if v.get('status') == 'queued'))" >> "$GITHUB_OUTPUT"
 
       - name: Make the video
         env:
@@ -161,13 +161,15 @@ jobs:
       # run queued nothing (so it can never loop).
       - name: Chain the next Make while uploads still need videos
         if: success() && env.TEST != 'true' && needs.gate.outputs.make == 'true'
+        env:
+          BEFORE: ${{ steps.before.outputs.ids }}
         run: |
-          queued() { python3 -c "import json; print(sum(v.get('status') == 'queued' for v in json.load(open('data/history.json'))['videos']))"; }
-          now=$(queued)
-          echo "queued before: ${{ steps.before.outputs.queued }}, now: $now"
-          if [ "$now" -gt "${{ steps.before.outputs.queued }}" ] && python -m pipeline.schedule make | grep -q '^make=true'; then
-            gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false
+          # a NEW queued id (not a count: a Post during this run moves another video from queued to published)
+          new=$(python3 -c "import json, os; b = set(os.environ['BEFORE'].split()); print(sum(v.get('status') == 'queued' and v['id'] not in b for v in json.load(open('data/history.json'))['videos']))")
+          echo "new queued videos this run: $new"
+          if [ "$new" -gt 0 ] && python -m pipeline.schedule make | grep -q '^make=true'; then
+            gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false || echo "::warning::could not start the next Make (the cron will)"
             echo "Started the next Make (chain)."
           fi
           # a slot may have come due while this video rendered and the cron is late: let Post check (it posts only if due)
-          gh workflow run post-video.yml --ref "$GITHUB_REF_NAME" -f scheduled=true
+          if [ "$new" -gt 0 ]; then gh workflow run post-video.yml --ref "$GITHUB_REF_NAME" -f scheduled=true || echo "::warning::could not start Post"; fi

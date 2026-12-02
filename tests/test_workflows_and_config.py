@@ -120,8 +120,9 @@ def test_make_chains_itself_only_while_videos_are_needed():
     assert names.index("Count the ready videos before making") < names.index("Make the video") < names.index(chain["name"])
     assert names.index("Save memory (history, stats, ideas, playbook)") < names.index(chain["name"])   # gate sees the new video
     assert chain["if"].startswith("success()") and "env.TEST != 'true'" in chain["if"]
-    assert '-gt "${{ steps.before.outputs.queued }}"' in chain["run"] and "pipeline.schedule make" in chain["run"]
-    assert "-f chain=true -f test=false" in chain["run"]
+    assert chain["env"]["BEFORE"] == "${{ steps.before.outputs.ids }}" and "not in b" in chain["run"]   # NEW ids, not a count
+    assert '[ "$new" -gt 0 ] && python -m pipeline.schedule make' in chain["run"]
+    assert "-f chain=true -f test=false" in chain["run"] and "|| echo \"::warning::" in chain["run"]   # a failed dispatch only warns
 
 
 def test_post_can_be_started_like_the_timer():
