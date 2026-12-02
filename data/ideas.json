@@ -1419,6 +1419,17 @@
       "video_id": "20261201-233313-en-the-red-button-test",
       "status": "produced",
       "created": "2026-12-02T01:14+05:30"
+    },
+    {
+      "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",
+      "question": "Why does a bank pay more if you can't touch your money?",
+      "hook": "A bank will pay you extra just for not touching your own money.",
+      "angle": "You are a baker with savings. A banker explains that locked money is money he can lend for longer without worrying about a run on the bank. We show the vault, the queue and the loan.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261203-003903-en-term-deposits",
+      "status": "produced",
+      "created": "2026-12-03T02:03+05:30"
     }
   ],
   "backlog": [
@@ -1601,36 +1612,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",
-      "title": "Why Banks Pay You To Wait",
-      "question": "Why does a bank pay more if you can't touch your money?",
-      "hook": "A bank will pay you extra just for not touching your own money.",
-      "angle": "You are a baker with savings. A banker explains that locked money is money he can lend for longer without worrying about a run on the bank. We show the vault, the queue and the loan.",
-      "why_care": "It shows how a bank works inside and why bank runs happen.",
-      "payoff": "You weren't paid for waiting. You were paid for letting him sleep.",
-      "visual_moments": [
-        "A line of people at the bank window versus one person handing over a locked box",
-        "A vault with a door that stays shut while loans go out",
-        "A calm banker versus a banker facing a crowd"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Where Your Money Really Goes",
-      "hook_type": "paradox",
-      "research_basis": "Evergreen. This is standard banking mechanics. It is educational only and gives no personal financial advice.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:31+05:30"
     },
     {
       "canonical_en": "Why do prices end in .99, and where did the habit start?",

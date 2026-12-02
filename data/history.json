@@ -2961,6 +2961,23 @@
       "yt_video_id": "LKl3s4mZi5Y",
       "yt_state": "posted",
       "published_at": "2026-12-02T02:16+05:30"
+    },
+    {
+      "id": "20261203-003903-en-term-deposits",
+      "title": "Why Banks Pay You To Wait",
+      "topic": "term deposits",
+      "canonical_en": "Why does a bank pay you more interest if you lock your money away (term deposits, liquidity)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A bank pays you extra just for not touching your own money.",
+      "duration": 47.03,
+      "storyboard": "kit",
+      "studio_error": null,
+      "tag": "vid-20261203-003903-en-term-deposits",
+      "status": "queued",
+      "created": "2026-12-03T02:03+05:30"
     }
   ],
   "version": 2,
