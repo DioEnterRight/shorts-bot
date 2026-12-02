@@ -8,6 +8,7 @@ import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shad
 import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
+import {Fx, autoFx, type FxKind} from './fx';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -259,6 +260,8 @@ const BUILD: Record<string, B> = {
     return <group position={[0, 0, e.z]}>{out}</group>; },
   poles: (e) => <>{(e.xs as number[]).map((x) => <group key={x} position={[x, 0, e.z]}><Cyl s={[0.16, 6.5, 0.16]} c="#8a8a94" ink={0.006} /><BoxC p={[0, 6.1, 0]} s={[1.4, 0.1, 0.1]} c="#5a5660" /></group>)}
     <BoxC p={[(e.xs[0] + e.xs[e.xs.length - 1]) / 2, 5.9, e.z]} s={[Math.abs(e.xs[e.xs.length - 1] - e.xs[0]), 0.02, 0.02]} c={INK} /></>,
+  // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
+  fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   sky_far: (e, {tod}) => <mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>,
 };
@@ -299,7 +302,17 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
     return <CardCharacter key={'c' + n + i} c={{who: q.who as any, p: [wx, 0, wz], act: q.act as any, expr: 'neutral', bg: true, seed: i * 5.3 + q.x, lf: f}} f={f} cam={cam} vel={vel} />; }))}
   {cam && names.flatMap((n) => (PLACE[n].els.filter((e) => e.el === 'extras').flatMap((e) => e.list as [string, number, number, string][])).map(([who, x, z, act], i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, wx = P.p[0] + x * Math.cos(a) + z * Math.sin(a), wz = P.p[2] - x * Math.sin(a) + z * Math.cos(a);
-    return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}</>;
+    return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}
+  {names.map((n) => <Weather key={'fx' + n} name={n} tod={tod} f={f} cam={cam} />)}</>;
+
+/** a place's weather: its own `fx` rain / snow / dust elements, else autoFx (storm outdoors -> rain, warm room -> dust).
+ *  Rain and snow wrap round the camera; dust fills the room round the place centre. */
+const Weather: React.FC<{name: string; tod: Tod; f: number; cam?: THREE.Vector3}> = ({name, tod, f, cam}) => {
+  const P = PLACE[name], own = P.els.filter((e) => e.el === 'fx' && e.kind !== 'steam').map((e) => e.kind as FxKind);
+  const kinds = own.length ? own : [autoFx(!!P.indoor, tod)].filter((k): k is FxKind => !!k);
+  return <>{kinds.map((k) => k === 'dust' ? <Fx key={k} kind="dust" f={f} origin={[P.p[0], 1.9, P.p[2]]} seed={P.p[0] + P.p[2]} />
+    : cam && Math.hypot(cam.x - P.p[0], cam.z - P.p[2]) < 35 ? <Fx key={k} kind={k} f={f} origin={[cam.x, cam.y + 2, cam.z]} seed={P.p[0] + 7} /> : null)}</>;   // only the place the camera is at
+};
 
 /** place-relative footprints [x0, x1, z0, z1] of walls, buildings and dressing (for crowd placement) */
 function placeSolidsLocal(n: string): number[][] { const P = PLACE[n]; return placeSolids([n], false).map((b) => [b[0] - P.p[0], b[1] - P.p[0], b[4] - P.p[2], b[5] - P.p[2]]); }
