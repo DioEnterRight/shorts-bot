@@ -14,8 +14,8 @@ export type FxKind = 'rain' | 'snow' | 'dust' | 'steam';
 type Preset = {n: number; size: [number, number, number]; vel: [number, number, number]; sway: number; pt: number; color: string;
   alpha: number; far: number; add?: boolean};
 const PRESET: Record<FxKind, Preset> = {
-  rain: {n: 4200, size: [26, 14, 26], vel: [0.6, -11, 0], sway: 0, pt: 0.32, color: '#cfdaf0', alpha: 0.38, far: 26},
-  snow: {n: 4200, size: [26, 12, 26], vel: [0.25, -0.85, 0.1], sway: 0.35, pt: 0.05, color: '#ffffff', alpha: 0.9, far: 24},
+  rain: {n: 5600, size: [30, 14, 30], vel: [0.6, -11, 0], sway: 0, pt: 0.32, color: '#cfdaf0', alpha: 0.38, far: 15},   // far <= half box: no pop at the wrap edge
+  snow: {n: 4900, size: [28, 12, 28], vel: [0.25, -0.85, 0.1], sway: 0.35, pt: 0.05, color: '#ffffff', alpha: 0.9, far: 14},
   dust: {n: 260, size: [9, 3.4, 8], vel: [0.04, 0.015, -0.02], sway: 0.12, pt: 0.022, color: '#ffe6b0', alpha: 0.75, far: 14, add: true},
   steam: {n: 30, size: [0.14, 0.9, 0.14], vel: [0, 0, 0], sway: 0.05, pt: 0.2, color: '#f6f4f0', alpha: 0.5, far: 20},
 };
@@ -69,7 +69,8 @@ export type FxP = {kind: FxKind; f: number; origin: [number, number, number]; se
 export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
   const P = PRESET[kind], {size, gl, camera} = useThree(), ref = useNoInkRef<THREE.Points>();
   const geo = useMemo(() => {
-    const n = Math.max(1, Math.round(P.n * density)), r = R(seed * 977 + KIND_ID[kind] * 31), s = new Float32Array(n * 4);
+    // R wants a positive seed (JS % keeps the sign: a negative seed gave values in (-1, 0])
+    const n = Math.max(1, Math.round(P.n * density)), r = R(Math.abs(Math.round(seed * 977 + KIND_ID[kind] * 31)) + 1), s = new Float32Array(n * 4);
     for (let i = 0; i < n * 4; i++) s[i] = r();
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));   // moved in the shader
