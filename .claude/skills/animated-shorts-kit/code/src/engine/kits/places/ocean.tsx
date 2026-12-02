@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import {LOOK_RAMP} from '../../look/look';
 
 export type OceanCols = {deep: string; mid: string; light: string; foam: string; ink: string};
-export const OCEAN_DAY: OceanCols = {deep: '#1e4172', mid: '#2d6296', light: '#5290b8', foam: '#eef6fa', ink: '#13264a'};
+export const OCEAN_DAY: OceanCols = {deep: '#3e6688', mid: '#6894b4', light: '#b4d6e4', foam: '#f6fbfd', ink: '#1e3450'};
 export const OCEAN_NIGHT: OceanCols = {deep: '#0b1630', mid: '#16305a', light: '#2a5a8e', foam: '#a8c4e4', ink: '#060c1c'};
 export const OCEAN_STORM: OceanCols = {deep: '#1a2a3e', mid: '#2c4660', light: '#4a7088', foam: '#e4eef4', ink: '#0c1420'};
 /** a river / pond: the same bands built around one water colour */
