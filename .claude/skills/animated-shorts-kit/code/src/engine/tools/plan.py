@@ -47,6 +47,24 @@ for _e in WHERE['places']:
     if _e.get('out') and _e['out'] not in SPOTS:
         raise ValueError(f'where.json: {_e["words"][0]!r} out spot {_e["out"]!r} is unknown')
 THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
+WEATHERS = ('snow', 'rain', 'none')   # beat `weather`: from this beat on, at outdoor spots ('none' stops it)
+
+
+def outdoor(spot):
+    """weather falls here: a place not marked indoor, or a downtown spot wider than FS (the interiors stop at FS / MS)"""
+    if spot in PLACES:
+        return not PLACES[spot].get('indoor')
+    return spot in SPOTS and SPOTS[spot]['max'] in ('WS', 'EWS')
+
+
+TOP_DOWN = 80   # a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts); people stay <= 45
+
+
+def max_height(on):
+    """steepest camera height for a key framing `on` (cards are upright drawings: from above they would flatten)"""
+    return TOP_DOWN if on and all(str(s).startswith('prop:') for s in on) else 45
+
+
 TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
 MAX_MODEL_SCENES = 2   # one model in at most 2 scenes: the same crate in every shot reads as lazy
@@ -413,7 +431,7 @@ class Plan:
                 self.bad(where, f'{size} does not fit at {beat["spot"]} (widest: {spot["max"]})')
             ang, el, fov, push = float(c.get('angle', 0)), float(c.get('height', 4)), float(c.get('fov', 40)), float(c.get('push', 1.05))
             if not -75 <= ang <= 75: self.bad(where, 'angle must be -75..75')
-            if not -10 <= el <= 45: self.bad(where, 'height must be -10..45')
+            if not -10 <= el <= max_height(subs): self.bad(where, f'height must be -10..{max_height(subs)}' + ('' if max_height(subs) > 45 else ' (up to 80 when the key frames props only)'))
             if not 25 <= fov <= 60: self.bad(where, 'fov must be 25..60')
             if not 1.0 <= push <= 1.2: self.bad(where, 'push must be 1.0..1.2')
             t = self.time(where, at, bi, 'real')
@@ -551,6 +569,12 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
 
     def _set(self):
         town, places = self._spots_used()
+        ks, last = [], None   # beat weather carries on like light, and falls only at outdoor beats
+        for b in self.plan['beats']:
+            last = b.get('weather') if b.get('weather') in WEATHERS else last
+            ks.append(last if last in ('snow', 'rain') and outdoor(b.get('spot')) else '')
+        wx = [(beat_name(i), k) for i, k in enumerate(ks) if i == 0 or k != ks[i - 1]] if any(ks) else []
+        wx_ts = ', '.join(f"[S('{n}'), '{k}']" for n, k in wx)
         th = [p for p in self.props if p['model'].startswith('thing/')]
         md = [p for p in self.props if not p['model'].startswith('thing/')]
         at = lambda p: [p['p'][0], p['y0'], p['p'][2]]
@@ -572,7 +596,7 @@ import * as THREE from 'three';
 import type {{Tod}} from '../../engine/look/look';
 {imports}import {{Models, type ModelP}} from '../../engine/kits/models/Model';
 import {{Places}} from '../../engine/kits/places/places';
-import {{Things, type ThingP}} from '../../engine/kits/places/things';
+{"import {Fx, type FxKind} from '../../engine/kits/places/fx';" + chr(10) if wx else ''}import {{Things, type ThingP}} from '../../engine/kits/places/things';
 import {{Held, type HeldP}} from '../../engine/kits/places/held';
 import {{S, W}} from '../../engine/core/clock';
 import type {{Stage}} from './stage';
@@ -588,9 +612,9 @@ const HELD: HeldP[] = [   // hand-overs: the item rides the giver's hand, then t
   {hs}
 ];
 const PLACES: string[] = {json.dumps(places)};
-type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
+{("const WX: [number, string][] = [" + wx_ts + "];   // beat weather (outdoor beats only), old frames" + chr(10) + "const wx = (f: number) => { let k = ''; for (const [s, w] of WX) if (f >= s) k = w; return k; };" + chr(10)) if wx else ''}type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
 export const SetBefore: React.FC<P> = ({{d, f, st, cam, vel, tod}}) => (<>
-  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}} /><Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
+  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}}{' weather={!!wx(f)}' if wx else ''} />{'{wx(f) ? <Fx kind={wx(f) as FxKind} f={f} origin={[cam.x, cam.y + 2, cam.z]} /> : null}' if wx else ''}<Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
   <Held list={{HELD}} f={{f}} people={{st.people as any}} cam={{cam}} vel={{vel}} />
 </>);
 export const SetAfter: React.FC<P> = () => null;
@@ -889,6 +913,8 @@ def normalize(plan, beats):
         b2['flash'] = b.get('flash') is True
         if b.get('light') in TODS:
             b2['light'] = b['light']
+        if b.get('weather') in WEATHERS:
+            b2['weather'] = b['weather']
         if b.get('edit') in ('cut', 'dissolve', 'whip'):
             b2['edit'] = b['edit']
             if b['edit'] == 'cut':
@@ -990,7 +1016,7 @@ def normalize(plan, beats):
                 fix(where, f'{size} does not fit at {spot}: {SPOTS[spot]["max"]}'); size = SIZES[mx]
             num = lambda k, d, lo, hi: min(hi, max(lo, float(c.get(k, d)) if isinstance(c.get(k, d), (int, float)) else d))
             k2 = {'at': _fix_time(c.get('at', 'start'), beats[i], fix, where), 'on': on, 'size': size,
-                  'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, 45), 'fov': num('fov', 40, 25, 60),
+                  'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, max_height(on)), 'fov': num('fov', 40, 25, 60),
                   'push': num('push', 1.05, 1.0, 1.2)}
             mv = str(c.get('move', 'arc'))
             k2['move'] = mv if mv in MOVES else 'arc'

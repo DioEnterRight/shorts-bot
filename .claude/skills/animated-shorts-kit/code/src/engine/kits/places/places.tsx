@@ -7,6 +7,8 @@ import THINGS from '../../../../../library/environments/things.json';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shade, toonMat, INK, FONT, type V3} from './prims';
 import {Thing, col} from './things';
 import * as PAINT from './paint';
+import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
+import {Fx, NoInk, autoFx, type FxKind} from './fx';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -48,6 +50,13 @@ const skyTex = (kind: string, tod: Tod) => canvasTex(`sky:${kind}:${tod}`, 1024,
   if (night) for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.6})`; g.fillRect(r() * 1024, r() * 300, 2, 2); }
   if (!night && tod !== 'storm') for (let i = 0; i < 7; i++) { const x = r() * 1024, y = 60 + r() * 180, w = 90 + r() * 120; g.fillStyle = 'rgba(255,255,255,.9)'; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(x + k * w * 0.25, y - (k % 2) * 14, w * 0.3, 22, 0, 0, 7); g.fill(); } }
   if (tod === 'storm') for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(40,44,60,.8)'; g.beginPath(); g.ellipse(r() * 1024, 80 + r() * 160, 200, 50, 0, 0, 7); g.fill(); }
+  // crepuscular rays (13_REFERENCE_BLUEPRINT G4): a fan from the low sun, or shafts through a gap in the storm clouds
+  const fan = (cx: number, cy: number, a0: number, a1: number, n: number, col: string, len: number) => { for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i + 0.5) / n, w = 0.035 + r() * 0.04, gr = g.createRadialGradient(cx, cy, 0, cx, cy, len);
+    gr.addColorStop(0, col.replace('A', '0.30')); gr.addColorStop(1, col.replace('A', '0'));
+    g.fillStyle = gr; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a - w) * len, cy + Math.sin(a - w) * len); g.lineTo(cx + Math.cos(a + w) * len, cy + Math.sin(a + w) * len); g.fill(); } };
+  if (tod === 'golden' || tod === 'sunset') fan(700, 330, -Math.PI, 0, 9, 'rgba(255,236,190,A)', 520);
+  if (tod === 'storm') fan(620, 40, Math.PI * 0.3, Math.PI * 0.7, 6, 'rgba(225,232,255,A)', 470);
   const sil = night ? '#1e2236' : shade(S[2], 0.72), y0 = 420;
   g.fillStyle = sil;
   if (kind === 'city' || kind === 'night_city') { for (let x = 0; x < 1024;) { const w = 30 + r() * 60, h = 30 + r() * 90; g.fillRect(x, y0 - h, w, h + 100); if (night) { g.fillStyle = '#ffd27a'; for (let k = 0; k < 6; k++) g.fillRect(x + 6 + r() * (w - 12), y0 - h + 8 + r() * (h - 10), 4, 5); g.fillStyle = sil; } x += w + 4; } }
@@ -193,8 +202,9 @@ const BUILD: Record<string, B> = {
       {win && <>
         <mesh position={[wx + 0.9, 0.012, zb + 2.0]} rotation={[-Math.PI / 2, 0, -0.35]} scale={[2.2, 2.6, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.paneLight()} color={nightL ? '#5a78c8' : '#ffd27a'} transparent opacity={nightL ? 0.35 : 0.42} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
-        <mesh position={[wx + 0.45, h * 0.32, zb + 1.0]} rotation={[-0.62, 0.32, 0]} scale={[1.5, h * 0.95, 1]} renderOrder={2}><planeGeometry />
-          <meshBasicMaterial map={PAINT.glow()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh></>}
+        {/* readable shaft (13_REFERENCE_BLUEPRINT G4): banded rays from the panes down to their light on the floor, two crossed planes */}
+        <NoInk>{[0, 0.5].map((ry) => <mesh key={ry} position={[wx + 0.45, h * 0.36, zb + 1.0]} rotation={[-0.62, 0.32 + ry, 0]} scale={[1.6, h * 1.0, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.rays()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={nightL ? 0.26 : 0.4} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>)}</NoInk></>}
       {/* closed room: a ceiling that faces DOWN only (one-sided, so a high insert camera looking down through it sees nothing),
           a dark cornice, a wainscot band and baseboard on all three walls, one pendant lamp - no sky ever shows over a wall */}
       <mesh position={[0, h, zc]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[w + 0.6, len]} /><meshToonMaterial color="#ffffff" map={PAINT.wall('panel', shade(e.wall, 0.7), w / 2, len / 2)} /></mesh>
@@ -215,11 +225,18 @@ const BUILD: Record<string, B> = {
     <BoxC p={[(e.x0 + e.x1) / 2, 1.0, 0]} s={[e.x1 - e.x0, 0.1, 0.12]} c="#f4f1ea" /></group>,
   booth: (e) => <group position={[e.x, 0, e.z]}><Box s={[1.6, 2.2, 1.4]} c="#d0432f" /><Box p={[0, 2.2, 0]} s={[1.9, 0.12, 1.7]} c="#f6e7b4" />
     <Card p={[0, 1.4, 0.71]} w={1.1} h={0.6} tex={canvasTex('boothwin', 64, 32, (g) => { g.fillStyle = '#3a2a2a'; g.fillRect(0, 0, 64, 32); })} /><Card p={[0, 2.55, 0.71]} w={1.6} h={0.4} tex={signTex(e.label ?? 'TICKETS')} /></group>,
-  sea: (e, {f, tod}) => <group><mesh position={[0, -0.3, e.z - 40]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 120]} /><meshToonMaterial color={night(tod) ? '#1a3050' : '#3a7aa8'} /></mesh>
-    {Array.from({length: 40}, (_, i) => { const r = R(i + 3), x = (r() - 0.5) * 80, z = e.z - r() * 60; return <Hemi key={i} p={[x + Math.sin(f / 30 + i) * 0.3, -0.3, z]} s={[2 + r() * 2, 0.25, 0.6]} c="#e8f4fa" ink={false} />; })}</group>,
-  ship: (e) => <group position={[e.x, 0, e.z]}><Cyl p={[0, 0, -2]} s={[0.35, 12, 0.35]} c="#7a5432" /><BoxC p={[0, 7, -2]} s={[6, 0.2, 0.2]} c="#7a5432" />
+  // the toon ocean (ocean.tsx): e.y water level (default -0.3), e.calm [x, z, r] waves calm there (hull, boat), e.amp wave scale
+  sea: (e, {f, tod}) => <Ocean p={[0, e.y ?? -0.3, e.z - 45]} size={[300, 140]} seg={[200, 140]} f={f} amp={e.amp ?? 1} calm={e.calm}
+    cols={tod === 'storm' ? OCEAN_STORM : night(tod) ? OCEAN_NIGHT : OCEAN_DAY} />,
+  // e.w / e.l: a real deck (w x l metres, centre e.dz from the mast) on a hull down to e.hull (the sea shows past the rails)
+  ship: (e) => { const W = e.w ?? 10, L = e.l ?? 12, dz = e.dz ?? 0, deck = e.w != null;
+    return <group position={[e.x, 0, e.z]}><Cyl p={[0, 0, -2]} s={[0.35, 12, 0.35]} c="#7a5432" /><BoxC p={[0, 7, -2]} s={[6, 0.2, 0.2]} c="#7a5432" />
     <mesh position={[0, 5, -1.9]}><planeGeometry args={[5.4, 5]} /><meshToonMaterial color="#f4ecd8" side={THREE.DoubleSide} /></mesh>
-    {[-1, 1].map((s) => <Box key={s} p={[s * 5, 0, 0]} s={[0.2, 1.0, 12]} c="#7a5432" />)}<Thing t={{kind: 'rope', p: [-2.5, 0, 0.5]}} /><Thing t={{kind: 'drum', p: [3, 0, -0.5], color: 'brown'}} /></group>,
+    {deck && <><Box p={[0, -0.5, dz]} s={[W, 0.5, L]} c="#ffffff" tex={PAINT.planks(e.color ?? '#9a7448', W / 2, L / 2)} ink={false} />
+      <Box p={[0, e.hull ?? -2.6, dz]} s={[W + 0.5, -(e.hull ?? -2.6) - 0.45, L + 0.5]} c="#5a3a22" />
+      <Rail x0={-W / 2 + 0.2} x1={W / 2 - 0.2} z={dz - L / 2 + 0.2} /></>}
+    {[-1, 1].map((s) => deck ? <group key={s} position={[s * (W / 2 - 0.2), 0, dz]} rotation={[0, Math.PI / 2, 0]}><Rail x0={-L / 2 + 0.2} x1={L / 2 - 0.2} z={0} /></group>
+      : <Box key={s} p={[s * 5, 0, 0]} s={[0.2, 1.0, 12]} c="#7a5432" />)}<Thing t={{kind: 'rope', p: [-2.5, 0, 0.5]}} /><Thing t={{kind: 'drum', p: [3, 0, -0.5], color: 'brown'}} /></group>; },
   graves: (e) => { const out: React.ReactNode[] = [], r = R(11); for (let z = e.z1; z > e.z0; z -= 2.2) for (let x = e.x0; x < e.x1; x += 2.4) { if (r() < 0.25) continue;
     out.push(<group key={x + ',' + z} position={[x + r() * 0.6, 0, z]} rotation={[0, 0, (r() - 0.5) * 0.15]}><Box s={[0.7, 1.0, 0.2]} c="#9a9aa4" /><CylC p={[0, 1.0, 0]} s={[0.7, 0.2, 0.7]} r={[Math.PI / 2, 0, 0]} c="#9a9aa4" /></group>); }
     return <>{out}</>; },
@@ -231,10 +248,10 @@ const BUILD: Record<string, B> = {
   arcade: (e) => <group position={[0, 0, e.z]}>{Array.from({length: 6}, (_, i) => { const x = e.x0 + i * (e.x1 - e.x0) / 5, c = ['#d0432f', '#3a78c0', '#f2c23a', '#5aa04a', '#e07a9a', '#7a4aa0'][i];
     return <group key={i} position={[x, 0, 0]}><Box s={[1.0, 1.9, 0.8]} c={c} /><Card p={[0, 1.35, 0.41]} w={0.8} h={0.5} basic tex={canvasTex('scr' + i, 64, 40, (g) => { g.fillStyle = '#1a1a2a'; g.fillRect(0, 0, 64, 40); for (let k = 0; k < 6; k++) { g.fillStyle = ['#ff4ad0', '#4ae0ff', '#ffe04a'][k % 3]; g.beginPath(); g.arc(8 + k * 10, 20, 4, 0, 7); g.fill(); } })} /></group>; })}</group>,
   // (place ground 'none') stone terrace at y 0 in front of z = e.z, then e.n steps of 0.5 m going down to the river
-  steps: (e) => <><Box p={[0, -0.4, e.z + 15]} s={[60, 0.4, 30]} c="#ffffff" tex={PAINT.ground('paved', '#d4c4a4', 20, 10)} />
+  steps: (e, {f}) => <><Box p={[0, -0.4, e.z + 15]} s={[60, 0.4, 30]} c="#ffffff" tex={PAINT.ground('paved', '#d4c4a4', 20, 10)} />
     {Array.from({length: e.n}, (_, i) => <Box key={i} p={[0, -(i + 1) * 0.22 - 0.2, e.z - i * 0.5 - 0.25]} s={[60, 0.42, 0.5]} c={i % 2 ? '#c8b89a' : '#d8c8a8'} />)}
     <Box p={[0, -1.6 - 0.6, e.z - 34]} s={[200, 0.6, 10]} c="#ffffff" tex={PAINT.ground('paved', '#c8b89a', 40, 4)} />
-    <mesh position={[0, -e.n * 0.22 - 0.05, e.z - e.n * 0.5 - 40]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[300, 80]} /><meshToonMaterial color={e.water ?? '#3a7a9a'} /></mesh></>,
+    <Ocean p={[0, -e.n * 0.22 - 0.05, e.z - e.n * 0.5 - 40]} size={[300, 80]} seg={[150, 80]} f={f} amp={0.22} far={60} cols={waterCols(e.water ?? '#3a7a9a')} /></>,
   // (place ground 'none') the platform slab, top at y 0, in front of z = e.z, yellow safety line, track bed 0.9 m below
   platform: (e) => <><Box p={[0, -0.9, e.z + 15]} s={[80, 0.9, 30]} c="#ffffff" tex={PAINT.tiles('#b8b0a0', 40, 15, '#a8a090')} />
     <BoxC p={[0, 0.006, e.z + 0.35]} s={[80, 0.01, 0.22]} c="#f2c23a" ink={false} />
@@ -251,9 +268,16 @@ const BUILD: Record<string, B> = {
     return <group position={[0, 0, e.z]}>{out}</group>; },
   poles: (e) => <>{(e.xs as number[]).map((x) => <group key={x} position={[x, 0, e.z]}><Cyl s={[0.16, 6.5, 0.16]} c="#8a8a94" ink={0.006} /><BoxC p={[0, 6.1, 0]} s={[1.4, 0.1, 0.1]} c="#5a5660" /></group>)}
     <BoxC p={[(e.xs[0] + e.xs[e.xs.length - 1]) / 2, 5.9, e.z]} s={[Math.abs(e.xs[e.xs.length - 1] - e.xs[0]), 0.02, 0.02]} c={INK} /></>,
+  // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
+  fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   sky_far: (e, {tod}) => <mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>,
 };
+
+/** a wooden ship rail along x at z: posts every 1.2 m and a top bar */
+const Rail: React.FC<{x0: number; x1: number; z: number}> = ({x0, x1, z}) => <group position={[0, 0, z]}>
+  {Array.from({length: Math.floor((x1 - x0) / 1.2) + 1}, (_, i) => <Box key={i} p={[x0 + i * 1.2, 0, 0]} s={[0.12, 1.0, 0.12]} c="#6a4428" ink={0.006} />)}
+  <BoxC p={[(x0 + x1) / 2, 1.0, 0]} s={[x1 - x0, 0.12, 0.16]} c="#7a5432" /></group>;
 
 /** big wooden roller coaster along x: station, lift hill with optional anti-rollback teeth, drop, camel hump; a train runs on it */
 const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; f: number}> = ({x, z, color = '#3a78c0', teeth, f}) => {
@@ -272,7 +296,7 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
   return <group position={[x, 0, z]}>{out}</group>;
 };
 
-export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3}> = ({names, tod, f, cam}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
+export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3; weather?: boolean}> = ({names, tod, f, cam, weather}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
     {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>}
@@ -286,7 +310,19 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
     return <CardCharacter key={'c' + n + i} c={{who: q.who as any, p: [wx, 0, wz], act: q.act as any, expr: 'neutral', bg: true, seed: i * 5.3 + q.x, lf: f}} f={f} cam={cam} vel={vel} />; }))}
   {cam && names.flatMap((n) => (PLACE[n].els.filter((e) => e.el === 'extras').flatMap((e) => e.list as [string, number, number, string][])).map(([who, x, z, act], i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, wx = P.p[0] + x * Math.cos(a) + z * Math.sin(a), wz = P.p[2] - x * Math.sin(a) + z * Math.cos(a);
-    return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}</>;
+    return <CardCharacter key={n + i} c={{who: who as any, p: [wx, 0, wz], act: act as any, expr: 'neutral', bg: true, seed: i * 3.7 + x}} f={f} cam={cam} />; }))}
+  {names.map((n) => <Weather key={'fx' + n} name={n} tod={tod} f={f} cam={cam} planned={weather} />)}</>;
+
+/** a place's weather: its own `fx` rain / snow / dust elements, else autoFx (storm outdoors -> rain, warm room -> dust);
+ *  the plan's beat `weather` (drawn by set.tsx) replaces its rain / snow.
+ *  Rain and snow wrap round the camera; dust fills the room round the place centre. */
+const Weather: React.FC<{name: string; tod: Tod; f: number; cam?: THREE.Vector3; planned?: boolean}> = ({name, tod, f, cam, planned}) => {
+  const P = PLACE[name], own = P.els.filter((e) => e.el === 'fx' && e.kind !== 'steam').map((e) => e.kind as FxKind);
+  // planned = the plan's beat weather is falling round the camera now (set.tsx): no second rain / snow from here
+  const kinds = (own.length ? own : [autoFx(!!P.indoor, tod)].filter((k): k is FxKind => !!k)).filter((k) => !planned || k === 'dust');
+  return <>{kinds.map((k) => k === 'dust' ? <Fx key={k} kind="dust" f={f} origin={[P.p[0], 1.9, P.p[2]]} seed={P.p[0] + P.p[2]} />
+    : cam && Math.hypot(cam.x - P.p[0], cam.z - P.p[2]) < 35 ? <Fx key={k} kind={k} f={f} origin={[cam.x, cam.y + 2, cam.z]} seed={P.p[0] + 7} /> : null)}</>;   // only the place the camera is at
+};
 
 /** place-relative footprints [x0, x1, z0, z1] of walls, buildings and dressing (for crowd placement) */
 function placeSolidsLocal(n: string): number[][] { const P = PLACE[n]; return placeSolids([n], false).map((b) => [b[0] - P.p[0], b[1] - P.p[0], b[4] - P.p[2], b[5] - P.p[2]]); }

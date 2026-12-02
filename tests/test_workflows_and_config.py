@@ -104,3 +104,21 @@ def test_render_and_voice_config(cfg):
     for code in cfg["languages"]["enabled"]:
         assert cfg["languages"][code].get("edge_voice") and 2.3 <= cfg["languages"][code]["words_per_second"] <= 3.8
     assert all(set(t) == {"share", "guidance"} for t in cfg["themes"].values())
+
+
+def test_make_chains_itself_only_while_videos_are_needed():
+    """GitHub's cron fires hours late: a real Make that queued a video starts the next one while the gate still wants
+    one. A chained run is never a test, still passes the gate, and a run that queued nothing never chains."""
+    wf = load("make-video.yml")
+    assert wf[True]["workflow_dispatch"]["inputs"]["chain"]["default"] is False
+    gate = wf["jobs"]["gate"]
+    assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in [s for s in gate["steps"] if s.get("id") == "gate"][0]["if"]
+    assert "!inputs.chain" in wf["jobs"]["make"]["env"]["TEST"]
+    st = steps(wf)
+    names = [s.get("name", "") for s in st]
+    chain = st[names.index("Chain the next Make while uploads still need videos")]
+    assert names.index("Count the ready videos before making") < names.index("Make the video") < names.index(chain["name"])
+    assert names.index("Save memory (history, stats, ideas, playbook)") < names.index(chain["name"])   # gate sees the new video
+    assert chain["if"].startswith("success()") and "env.TEST != 'true'" in chain["if"]
+    assert '-gt "${{ steps.before.outputs.queued }}"' in chain["run"] and "pipeline.schedule make" in chain["run"]
+    assert "-f chain=true -f test=false" in chain["run"]

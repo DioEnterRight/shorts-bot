@@ -4,6 +4,7 @@ name: Checks
 on:
   push:
     paths-ignore: ["data/**"]   # the bot's own state commits do not need a test run
+    branches-ignore: ["claude-state", "claude-state-*"]   # session-state branches (extra skills, never merged): not the bot
   pull_request: {}
 
 permissions:

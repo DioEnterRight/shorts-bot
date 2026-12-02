@@ -61,7 +61,9 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
     const CARS: Box[] = st.cars.map((k, j) => { const r = k.ry ?? 0, hx = Math.abs(2.16 * Math.cos(r)) + Math.abs(0.95 * Math.sin(r)), hz = Math.abs(2.16 * Math.sin(r)) + Math.abs(0.95 * Math.cos(r)); return [k.p[0] - hx, k.p[0] + hx, 0, 1.6, k.p[2] - hz, k.p[2] + hz, 'car ' + j] as Box; });
     for (const b of CARS) if (inside(c.p, b, 0.05)) add('CAMIN', `camera inside ${b[6]}`);
     // EMPTYP: nobody on screen while the beat has people (a travel / arc swinging through an empty set); >= 8 frames = EMPTY
-    if (st.people.length && !st.people.some((o, j) => { const r = charPts(o, f, c.p, vel[j]); return [r.head, r.shoulders, r.hips].some((v) => isIn(P(v), 0.04)); }))
+    // a held key that frames props only is a deliberate insert (desk, bowl, top-down): nobody in it is the point
+    const insert = !moving && s.sub.length > 0 && s.sub.every((x: string) => x.startsWith('prop:'));
+    if (st.people.length && !insert && !st.people.some((o, j) => { const r = charPts(o, f, c.p, vel[j]); return [r.head, r.shoulders, r.hips].some((v) => isIn(P(v), 0.04)); }))
       add('EMPTYP', `nobody in frame (${st.people.length} people in the beat)`);
     if (moving) continue;   // takes v4: travelling between two subjects - only the camera-position checks apply
     const MET: Box[] = st.meters.map((m, j) => [m.p[0] - 0.12, m.p[0] + 0.12, 0, 1.45, m.p[2] - 0.1, m.p[2] + 0.1, 'meter ' + j] as Box);

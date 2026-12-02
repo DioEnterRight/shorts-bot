@@ -173,7 +173,7 @@ def autofix(plan, fails, tries, spots, timing=None):
         key["on"] = base["on"][:1] if solo else base["on"]
         key["size"] = sizes[max(0, min(mx, sizes.index(base["size"]) + ds))]
         key["angle"] = max(-75, min(75, base["angle"] * ax + da))
-        key["height"] = max(-10, min(45, base["height"] + dh))
+        key["height"] = max(-10, min(80 if key["on"] and all(str(o).startswith("prop:") for o in key["on"]) else 45, base["height"] + dh))
         key["fov"] = max(25, min(60, base["fov"] + df))
         changed = True
     return changed

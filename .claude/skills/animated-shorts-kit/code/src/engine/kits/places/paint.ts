@@ -107,6 +107,17 @@ export const glow = () => make('glow', 256, 256, 1, 1, (g) => {
   const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 });
+/** a window's light shaft seen side on: 4 bright bands (the panes and mullions) that fade from the window to the floor */
+export const rays = () => make('rays', 256, 256, 1, 1, (g) => {
+  g.filter = 'blur(5px)';
+  for (const [x, w, a] of [[30, 38, 0.95], [82, 30, 0.75], [128, 44, 1], [188, 32, 0.8]] as [number, number, number][]) {
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.7, `rgba(255,255,255,${a * 0.45})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(x, 0, w, 256);
+  }
+  g.filter = 'none';
+  const side = g.createLinearGradient(0, 0, 256, 0); side.addColorStop(0, 'rgba(0,0,0,1)'); side.addColorStop(0.12, 'rgba(0,0,0,0)'); side.addColorStop(0.88, 'rgba(0,0,0,0)'); side.addColorStop(1, 'rgba(0,0,0,1)');
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = side; g.fillRect(0, 0, 256, 256); g.globalCompositeOperation = 'source-over';
+});
 /** window light shape: four panes with soft edges (a window's light falling on the floor) */
 export const paneLight = () => make('paneLight', 256, 256, 1, 1, (g) => {
   g.filter = 'blur(6px)'; g.fillStyle = '#fff';
