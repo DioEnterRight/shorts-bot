@@ -37,7 +37,7 @@
 - Stills (Preview, swangle) checked by eye: ship deck + sea, sea place day/night/storm/golden, storm rain, kitchen dust + steam + window
   rays, top-down basket insert, snowy night sidewalk. Saturation: night sea 0.90, storm 0.72, night street 0.79, day sea 0.66.
 - Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
-- Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+- Local full offline E2E: plan, gates, preview, judge passed; final CPU render stopped after 54 min (slow single process). Production path proven on Actions (Make 46947398893).
 
 ## Review
 - Independent review agent read every commit: nothing serious; its 8 findings fixed (chain count/isolation, pier waves, seeds, wrap pop,

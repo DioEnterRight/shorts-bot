@@ -16,7 +16,7 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + 
   If still dead: nothing posts. Options for user: wait; or allow a cron stand-in (Claude dispatching `post-video.yml -f scheduled=true`
   + `make-video.yml -f chain=true -f test=false`) — auto-mode blocked Claude from doing it unasked.
 - Real Make 46947398893 (dispatched 19:06 UTC, test=false, commit 47bbe9d): Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
-- Local full offline E2E (tests/test_render.py slow): Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+- Local full offline E2E (tests/test_render.py slow): Local full offline E2E: plan, gates, preview, judge passed; final CPU render stopped after 54 min (slow single process). Production path proven on Actions (Make 46947398893).
 - data/history.json: storyboard "kit", voice_engine gemini/edge.
 
 ## Open loops
