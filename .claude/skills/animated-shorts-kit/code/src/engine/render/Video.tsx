@@ -43,7 +43,7 @@ function premiumWorld(scene: THREE.Scene, tod: string, sunOff: [number, number, 
   PREM.premMacro.value.x = 0.1; PREM.premMacro.value.w = 1.6;
   PREM.premGround.value.x = 0.2;
   scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-    for (const x of Array.isArray(m) ? m : m ? [m] : []) if ((x as THREE.MeshToonMaterial).isMeshToonMaterial) patchToon(x); });
+    for (const x of Array.isArray(m) ? m : m ? [m] : []) if ((x as THREE.MeshToonMaterial).isMeshToonMaterial) patchToon(x, (x as any).userData?.gloss ?? 0); });   // gloss: e.g. a wet street (places.tsx)
 }
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */

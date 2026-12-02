@@ -107,6 +107,15 @@ export const glow = () => make('glow', 256, 256, 1, 1, (g) => {
   const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 });
+/** a light's reflection on a wet street: bright near the light (top), broken into ripples, fading toward the camera */
+export const streak = () => make('streak', 64, 256, 1, 1, (g) => {
+  for (let y = 0; y < 256; y += 3) {
+    const k = Math.pow(1 - y / 256, 1.6), wob = Math.sin(y * 0.35) * 6 + Math.sin(y * 0.11) * 4, hw = 10 + (y / 256) * 14;
+    const gr = g.createLinearGradient(32 + wob - hw, 0, 32 + wob + hw, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(255,255,255,${(0.25 + 0.75 * k) * (y % 9 < 6 ? 1 : 0.35)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, y, 64, 3);
+  }
+});
 /** a window's light shaft seen side on: 4 bright bands (the panes and mullions) that fade from the window to the floor */
 export const rays = () => make('rays', 256, 256, 1, 1, (g) => {
   g.filter = 'blur(5px)';
