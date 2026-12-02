@@ -40,9 +40,14 @@ def vdir(request, tmp_path, sample):
 
 
 def test_skill_is_the_single_head_skill():
-    skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir())
-    ours = [s for s in skills if not s.startswith("remotion-")]   # remotion-*: Remotion's official skills (skills-lock.json)
-    assert ours == ["animated-shorts-kit"]
+    """animated-shorts-kit is the head skill. The owner keeps a toolkit of other skills and plugins in .claude (merged from
+    the claude-state branch on 2026-12-02, #54/#55); the bot's own Claude calls never load them (BOT_ISOLATION)."""
+    import inspect
+    assert (ROOT / ".claude" / "skills" / "animated-shorts-kit" / "SKILL.md").exists()
+    src = inspect.getsource(__import__("pipeline.brain", fromlist=["_call_claude"])._call_claude)
+    assert '"--setting-sources", "user"' in src and '"--disable-slash-commands"' in src
+    for doc in ("AGENTS.md", "CLAUDE.md"):
+        assert "animated-shorts-kit/SKILL.md" in (ROOT / doc).read_text(encoding="utf-8"), doc
     text = (KIT / "SKILL.md").read_text(encoding="utf-8")
     front = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
     assert front and front.group(1) == "animated-shorts-kit" and len(front.group(2)) <= 1024

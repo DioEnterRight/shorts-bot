@@ -116,7 +116,10 @@ def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         raise RuntimeError("CLAUDE_CODE_OAUTH_TOKEN is not set")
     extra = ["--system-prompt", system, "--tools", ""] if system else (["--allowedTools", tools] if tools else [])
-    res = run(["claude", "-p", "--output-format", "json", *claude_model_args(effort, model), *extra,
+    # BOT_ISOLATION: the repo's own .claude (session hooks, the owner's plugins and toolkit skills) is for people working on
+    # the repo, not for the bot's one-shot calls: user settings only, no skills/commands (the kit text is in the prompt)
+    res = run(["claude", "-p", "--output-format", "json", "--setting-sources", "user", "--disable-slash-commands",
+               *claude_model_args(effort, model), *extra,
                "--max-turns", str(max_turns)], capture=True, check=False, cwd=cwd, timeout=timeout, input=prompt)
     if res.returncode != 0:
         print(res.stdout[-3000:], res.stderr[-3000:])
