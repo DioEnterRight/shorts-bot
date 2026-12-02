@@ -47,11 +47,22 @@ Local-only fails = no `python3` / `ffprobe` / ffmpeg. CI (ubuntu) = truth. Push 
 | what | command |
 |---|---|
 | test video, no posting | `gh workflow run make-video.yml -R DioEnterRight/shorts-bot -f test=true` |
+| post like the timer (only a due slot; cover for a dead cron) | `gh workflow run post-video.yml -R DioEnterRight/<shorts-bot or roblox-stories-bot> -f scheduled=true` |
+| make like the cron (gate decides, real) | `gh workflow run make-video.yml -R DioEnterRight/<repo> -f chain=true -f test=false` |
+| cron alive? | `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule" --jq '.workflow_runs[]\|.created_at'` |
 | real voice check (2 Gemini requests) | `gh workflow run tts-ab.yml -R DioEnterRight/shorts-bot -f voice_check=true` |
 | voice lineup | `gh workflow run tts-ab.yml -R DioEnterRight/shorts-bot -f lineup="Puck,Charon"` |
 | run status | `gh run list -R DioEnterRight/<repo> -L 10` |
 | failed log | `gh run view <id> -R DioEnterRight/<repo> --log-failed` |
 | PRs | `gh pr list -R DioEnterRight/<repo>` |
+
+## Cloud container notes
+- Kit stills here: `npm ci` in the kit's code/, then point Remotion at the preinstalled shell:
+  `D=node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3; mkdir -p $D/linux64; ln -s /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64 $D/linux64/; echo 158.0.8127.2-remotion-v3 > $D/VERSION`
+  `VIDEO=<id> npx remotion still src/index.ts Preview out.png --frame=N --gl=swangle`. Test videos: tests/test_kit.py `_timeline` + `planc.compile_plan` -> src/videos/zz_* (gitignored).
+- toon2d tests need `apt-get install -y libegl1 libgl1`. Kokoro: `python -m pipeline.fetch_models`.
+- Auto mode blocks Claude from dispatching Post/Make loops by itself (posting). Ask the user first.
+- Blocked hosts here: kenney.nl, quaternius.com, githubstatus.com, speech.platform.bing.com (edge-tts), remotion.media.
 
 ## Code graph
 `python -m graphify update .` in shorts-bot -> `graphify-out/` (gitignored). Query: `python -m graphify query "<q>"`.

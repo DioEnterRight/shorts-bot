@@ -1,22 +1,29 @@
-# STATE_NOW — 2026-12-03. Short. Overwrite freely.
-Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (this branch: claude-state).
+# STATE_NOW — 2026-12-03 (overnight cloud run). Short. Overwrite freely.
+Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + state files).
 
-## Live (all pushed to main, CI green)
-- shorts-bot: render farm, Hindi niche from Hindi skill, blueprint rules in director, Gemini Puck voice (edge fallback), 10 videos/day.
-- FlatFrameDocs: Gemini Puck voice, expired-IG-token fail-fast, short scripts -> full rewrite.
-- roblox-stories-bot: ding bug fixed, Gemini Puck voice, strict EN/HI slots, make_ahead 3, render timeout 200.
+## Live (pushed to main, CI green — see HANDOFF for SHAs)
+- shorts-bot: kit ocean (G1), particles rain/snow/dust/steam (G3) + plan beat `weather`, window shafts + sky rays (G4),
+  top-down prop inserts (G5), Make self-chain + Post `scheduled` dispatch, Checks skip claude-state*. 10 videos/day.
+- roblox: Hindi Latin-leftover auto-fix (CEO/AI/50k), missed-slot issue date, terser advisory, Make chain, Post `scheduled`.
+- FFD: judge accepts brand captions, rejected topics stay out of bank, late_minutes 170, skit A/B edge voices (Kokoro when
+  edge down) next to Gemini Puck narrator, Make chain.
 
-## Verified
-- Render farm WORKS: Make test 46933073714 SUCCESS. Preview 1809 frames / 3 jobs = 16.8 min; final 1080x1920 / 6 jobs
-  = 27.4 min (was >60 -> toon2d). Video finished with the kit look.
+## Watch first (morning)
+- CLAUDE WEEKLY LIMIT hit on the bot's account (CLAUDE_CODE_OAUTH_TOKEN): resets Dec 7, 2am UTC. Until then shorts-bot writes/directs
+  with free models (quality drops). Pipeline now names it in the log, skips Claude for the rest of the run, opens one issue.
+  10 videos/day x several Claude calls per video ran the week out by Wed: user decides (fewer videos, or plan).
+- GitHub cron: dead on ALL 3 repos from ~16:51 UTC 12-02 (2nd gap in 2 days). Check `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule"`.
+  If still dead: nothing posts. Options for user: wait; or allow a cron stand-in (Claude dispatching `post-video.yml -f scheduled=true`
+  + `make-video.yml -f chain=true -f test=false`) — auto-mode blocked Claude from doing it unasked.
+- Real Make 46947398893 (dispatched 19:06 UTC, test=false, commit 47bbe9d): Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
+- Local full offline E2E (tests/test_render.py slow): Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+- data/history.json: storyboard "kit", voice_engine gemini/edge.
 
 ## Open loops
-- [claude] watch next real Make runs: storyboard "kit" (not toon2d) in data/history.json, voice_engine gemini/edge.
-- [claude] watch Gemini quota: shorts-bot 10/day + FFD 8 + roblox 8 share ~10 free req/day -> many edge fallbacks expected. Log line "Gemini TTS failed ... 429".
-- [claude] FFD: skit A/B voices all Puck under Gemini (was 2 edge voices). Option: Gemini multi-speaker in the same 1 request.
-- [claude] roblox Hindi scripts fail Latin-letter check -> offline bank. Fix prompt.
-- [claude] 3D gaps: 13_REFERENCE_BLUEPRINT.md §10 (ocean G1, particles G3 first). One at a time, test render each.
-- [user] FFD Instagram token (never-expiring Page token) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.
-- [user] claude-mem setup: `npx claude-mem install --setup browser` (local PC only).
-- [user decision] Hindi video length (skill refs 85-128 s vs kit 45-65 s).
-- token-optimizer plugin never installed (network); licence non-commercial.
+- [claude] 3D gaps left: G2 asset packs (kenney.nl/quaternius.com BLOCKED by cloud network -> user allows hosts or PC session downloads),
+  G6 transitions, G7 smooth ramp, G9 extreme-angle poses, G10 wet reflections, G11 night body light. 13_REFERENCE_BLUEPRINT §10.
+- [claude] Brief at 39.6k of 40k (EN): any new plan-format text must be paid for (trim elsewhere).
+- [claude] Gemini quota ~10/day shared by 26 videos/day -> most fall to edge. Watch "Gemini TTS failed ... 429".
+- [user] FFD IG Page token (never-expiring) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.
+- [user] claude-mem setup (PC). [user decision] Hindi video length (skill 85-128 s vs kit 45-65 s).
+- [user] FFD fallback host litterbox.catbox.moe dead (HTTP 412) — harmless middle fallback; remove if wanted.

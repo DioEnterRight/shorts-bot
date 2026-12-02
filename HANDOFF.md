@@ -1,4 +1,97 @@
-# HANDOFF — 2026-12-02 session
+# HANDOFF — 2026-12-02/03 overnight cloud session (/goal: finish everything, fix all, upgrade shorts-bot, push, state)
+
+## Pushed tonight (all on main, CI green unless noted)
+| repo | sha | what |
+|---|---|---|
+| shorts-bot | 9861764 | kit G1 toon ocean (`kits/places/ocean.tsx`), ship_deck real deck+hull, sea place calm water, ghat river |
+| shorts-bot | e14f54b | channel MISTAKES.md copies synced |
+| shorts-bot | 1b79f12 | Checks skip `claude-state*` pushes |
+| shorts-bot | 9c48256 | kit G3 particles (`kits/places/fx.tsx`): storm rain, warm-room dust, steam emitters |
+| shorts-bot | fe384e6 | Make self-chain while buffer short (input `chain`) |
+| shorts-bot | ed1de0c | kit G4 window ray shafts + sky crepuscular rays; no-ink via ref callback |
+| shorts-bot | 1e722d0 | day ocean greyer (S 0.79 -> 0.66, ref 0.64); G8 measured OK |
+| shorts-bot | fb37e27 | engine gotchas -> 12_TOOLS.md (brief back under cap) |
+| shorts-bot | fe5db20 | kit G5 top-down prop inserts (height <= 80 prop-only), EMPTY gate exempts held prop-only keys |
+| shorts-bot | e1f606b | plan beat `weather` snow/rain/none (outdoor beats only) |
+| shorts-bot | a6abd6b | Post `scheduled` dispatch (timer-like); Make nudges it; issue named by slot day |
+| shorts-bot | 7bbd9a2 | CODE_README lists ocean.tsx / fx.tsx |
+| shorts-bot | ec2b6cd | Claude usage limit named, skipped for rest of run, one issue; history keeps voice_engine + brain; chain counts NEW ids, dispatch warns |
+| shorts-bot | daeb6ff | review: pier sea y -0.9, positive particle seeds, rain/snow fade <= wrap box |
+| roblox | b15b7bc | Hindi writer auto-fixes CEO/AI/KPI/Q3/50k in voice text; Devanagari prompt examples |
+| roblox | 7345316 | missed-slot issue date; terser 5.51.4 |
+| roblox | 044d7dd | Make self-chain |
+| roblox | 3cf0567 | start_freellmapi points to SETUP.md |
+| roblox | d368af5 | Post `scheduled` dispatch; Make nudges it |
+| roblox | 7b38425 | review: chain = own job (actions: write only there), NEW-id count; Hindi fixer only real acronyms + lakh/crore/million |
+| roblox | 752adfd | chain job installs pyyaml without the token |
+| FFD | 582fb69 | judge told brand captions intended; rejected topics not re-banked |
+| FFD | 35eabb3 | late_minutes 170; plain numbers in fact feedback; SECURITY pin note |
+| FFD | 9c79991 | Gemini: skit A/B keep own edge voices, levelled to Puck narrator |
+| FFD | 1539dc3 | Make self-chain (job-scoped actions: write) |
+| FFD | 66a7e8a | edge down -> whole skit on Kokoro, narrator stays Gemini |
+| FFD | b8f1ac9 | review: chain = own job, NEW-id count, no token next to pip; late_minutes 150 (no 2 posts 10 min apart) |
+
+## Verified
+- Tests: shorts-bot 154 offline + slow kit gates; roblox 66; FFD 138. pyflakes clean (toon2d unused imports left: emergency engine).
+  actionlint clean on changed workflows. npm audit 0 (kit, roblox after terser, FFD); pip-audit clean.
+- Stills (Preview, swangle) checked by eye: ship deck + sea, sea place day/night/storm/golden, storm rain, kitchen dust + steam + window
+  rays, top-down basket insert, snowy night sidewalk. Saturation: night sea 0.90, storm 0.72, night street 0.79, day sea 0.66.
+- Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
+- Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+
+## Review
+- Independent review agent read every commit: nothing serious; its 8 findings fixed (chain count/isolation, pier waves, seeds, wrap pop,
+  Hindi all-caps words, dispatch failure = warning, FFD late window).
+
+## Not done / why
+- G2 3D asset packs: kenney.nl + quaternius.com blocked by the cloud network policy (403). Needs host allow (user) or PC download.
+- G6/G7/G9/G10/G11: art/plan-format changes, need a watched session with test renders. Brief has ~400 chars left.
+- GitHub cron stalled (all repos, from ~16:51 UTC). Claude's cron stand-in loop was blocked by auto mode (posting dispatch) -> user decides.
+- FFD dead fallback host (litterbox 412), roblox `npm ci` without `--ignore-scripts` (hardening): left, low value / some risk.
+
+## How to test locally (cloud container)
+- `python -m pytest -q -m "not slow"` (needs `apt-get install -y libegl1 libgl1` for toon2d tests)
+- Kit stills: `npm ci` in kit code/, link Chrome: node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/{VERSION, linux64/chrome-headless-shell-linux64 -> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64}
+  then `VIDEO=<id> npx remotion still src/index.ts Preview out.png --frame=N --gl=swangle`.
+- Test video dirs from a plan: see tests/test_kit.py `_timeline` + `planc.compile_plan` (zz_* dirs are gitignored).
+
+## Next session: paste this
+```
+Continue on DioEnterRight/shorts-bot branch claude-state (state branch = main + state files; never merge it into main).
+First read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 20 lines), HANDOFF.md (top section) and .claude/napkin.md there.
+Code changes go to main of each repo: git switch main, git pull --rebase, change, test, commit, push. State files go to claude-state.
+Other repos: gh repo clone DioEnterRight/roblox-stories-bot and DioEnterRight/FlatFrameDocs (cloud: add_repo first).
+
+Overnight (2026-12-02/03) everything below was pushed with CI green:
+- shorts-bot: kit toon ocean + real ship deck (G1), particles rain/snow/dust/steam + plan beat "weather" (G3), window ray shafts + sky rays (G4),
+  top-down prop inserts up to 80 deg + EMPTY gate exemption (G5), greyer day sea (G8 measured OK), Make self-chain, Post "scheduled" dispatch,
+  Checks skip claude-state*, Claude usage-limit handling (named in log, skipped for rest of run, one issue), history keeps voice_engine + brain.
+- roblox-stories-bot: Hindi writer fixes CEO/AI/EMI/Q3/5G and 50k/10L/5Cr in voice text (other all-caps words still redraft), missed-slot issue
+  date, terser advisory, Make chain (own job), Post "scheduled".
+- FlatFrameDocs: judge accepts brand captions, rejected topics stay out of the bank, late_minutes 150, skit A/B on their edge voices (Kokoro when
+  edge is down) next to the Gemini Puck narrator, Make chain (own job).
+
+Do in this order:
+1. Health: for each repo `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=10"` — is the GitHub cron firing again (event=schedule)?
+   Did Makes succeed, did Post publish, any chain runs (event=workflow_dispatch, chain=true)? Read failures with
+   `gh api repos/DioEnterRight/<repo>/actions/jobs/<job_id>/logs | grep -E "ERROR|WARN|Traceback"` and fix real bugs (test first).
+2. shorts-bot data/history.json (main): newest videos should show storyboard "kit", voice_engine gemini/edge, brain claude/free.
+   Claude's weekly limit was hit on Dec 2 (resets Dec 7, 2am UTC): until then brain = free and quality drops. Tell me how many Claude calls
+   one video uses (count in a Make log) and what videos/day would fit the weekly limit; do not change the schedule without asking me.
+3. Full verification, then fix anything red:
+   - shorts-bot: `python -m pytest -q -m "not slow"` and `python -m pytest -q -m slow` (needs npm ci in .claude/skills/animated-shorts-kit/code,
+     Kokoro via `python -m pipeline.fetch_models`, libegl1/libgl1; Remotion browser link: see INSTRUCTIONS "Cloud container notes")
+   - roblox-stories-bot and FlatFrameDocs: `python -m pytest -q`, `python -m pyflakes`, `npx tsc --noEmit` in the engine folder, `npm audit --omit=dev`
+   - `actionlint` on every changed workflow.
+4. Open loops (STATE_NOW.md): blueprint gaps G2 (asset packs: kenney.nl / quaternius.com are blocked in the cloud — ask me to allow the hosts or
+   do it on the PC), G6 transitions, G7 smooth ramp, G9 extreme-angle poses, G10 wet night reflections, G11 night body light — one at a time,
+   with before/after stills, keeping the director brief under 40k (EN is ~39.6k).
+5. Keep STATE_NOW.md / LEDGER.md / HANDOFF.md terse and push them to claude-state at the end.
+Ask me before: dispatching Post/Make loops yourself, changing videos/day, or anything that posts outside the schedule.
+```
+
+---
+# (previous) HANDOFF — 2026-12-02 session
 
 ## Goal
 User /goal: 9 directives across shorts-bot, FlatFrameDocs and roblox-stories-bot:
