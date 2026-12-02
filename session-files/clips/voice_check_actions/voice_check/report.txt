@@ -1,0 +1,2 @@
+en: engine=gemini lines=12 seconds=51.9 pace=179 wpm
+hi: engine=gemini lines=12 seconds=49.5 pace=201 wpm

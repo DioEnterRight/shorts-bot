@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptSubmit\",\"additionalContext\":\"Before working: check the available skills and tools for any that would make the result better (use find-skills for missing ones) and use them. Read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md, HANDOFF.md first.\"}}'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
