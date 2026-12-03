@@ -1485,6 +1485,17 @@
       "video_id": "20261203-224714-en-scarcity-effect",
       "status": "produced",
       "created": "2026-12-04T00:09+05:30"
+    },
+    {
+      "canonical_en": "How a deaf man bought $5 worth of goods using gold-plated 5-cent coins without lying",
+      "question": "How did a man legally make thousands buying nickels and dipping them in gold?",
+      "hook": "A man spent five-cent coins as five-dollar gold pieces without saying a single word.",
+      "angle": "Focuses on the 1883 Racketeer Nickel oversight where the government forgot to stamp the word 'Cents' on the coin.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-011823-en-racketeer-nickel-gold-platin",
+      "status": "produced",
+      "created": "2026-12-04T02:06+05:30"
     }
   ],
   "backlog": [
@@ -2147,6 +2158,216 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
+    },
+    {
+      "canonical_en": "How two billionaire brothers tried to buy up one-third of the world's silver supply",
+      "title": "The Brothers Who Bought All the Silver",
+      "question": "Can two people corner the global market on a precious metal?",
+      "hook": "Two brothers bought one-third of the entire world's silver just to control the price of money.",
+      "angle": "Focuses on Silver Thursday (1980) and how market regulators altered rules to crush a private monopoly.",
+      "why_care": "Demonstrates how hyper-wealthy market manipulation triggers system-level rule changes.",
+      "payoff": "They owned more silver than most governments, until a single overnight rule change turned their fortune into debt.",
+      "visual_moments": [
+        "Two men in suits stacking silver bars onto a giant scale tipping the entire world globe",
+        "Wall Street traders panicked on a frantic trading floor as silver charts plummet straight down",
+        "A wooden gavel dropping on a rule book labeled 'Commodity Exchange Rules'"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Market Corners",
+      "hook_type": "paradox",
+      "research_basis": "1980 Hunt Brothers Silver Corner / Silver Thursday",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "Why McDonald's lost millions giving away free burgers during the 1984 Olympics",
+      "title": "The Burger Promotion That Broke a Empire",
+      "question": "How did a fast-food chain's patriotic giveaway turn into a massive financial disaster?",
+      "hook": "A fast-food chain promised free burgers every time their country won a gold medal.",
+      "angle": "Explores how geopolitical boycotts transformed a safe marketing calculation into an unchecked cash drain.",
+      "why_care": "Everyone loves free food, but this shows how math and unexpected events can turn a clever deal into chaos.",
+      "payoff": "They wanted their country to win gold, but had to pay for every victory in free Big Macs.",
+      "visual_moments": [
+        "A counter clerk handing out stacks of free burgers to a line stretching down the block",
+        "A scoreboard flipping gold medals rapidly while a giant vault of cash empties out",
+        "An executive sweating in front of a chart of silver and gold medal counts"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Marketing Blunders",
+      "hook_type": "paradox",
+      "research_basis": "1984 US Olympic McDonald's promotion history",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "How a gang expecting paper cash accidentally stole three tons of gold bullion instead",
+      "title": "The Heist That Stole Too Much Gold",
+      "question": "What happens when bank robbers end up with far more treasure than their getaway van can carry?",
+      "hook": "A gang broke into a warehouse expecting paper cash, and found three tons of solid gold.",
+      "angle": "Focuses on the logistics nightmare of accidental hyper-wealth (1983 Brink's-Mat robbery).",
+      "why_care": "A hilarious twist on the classic heist trope where success creates a worse problem than failure.",
+      "payoff": "They set out to steal a quick fortune in bills, but spent years looking for a melting pot just to spend it.",
+      "visual_moments": [
+        "Robbers tying up guards and opening a vault expecting paper stacks",
+        "The robbers staring in shock at glowing yellow crates filled with heavy gold bars",
+        "Their small getaway van tires sagging and popping under three tons of metal"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Accidental Masterminds",
+      "hook_type": "story",
+      "research_basis": "1983 Brink's-Mat Robbery at Heathrow Airport",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 10,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "How American Airlines sold a lifetime unlimited flight pass that cost them $20 million",
+      "title": "The Golden Ticket That Broke an Airline",
+      "question": "What happens when an airline sells an unlimited lifetime flight pass to someone who actually uses it?",
+      "hook": "An airline sold a pass for unlimited first-class flights for life, thinking nobody could fly enough to break them.",
+      "angle": "Shows how corporate financial projections broke when faced with one dedicated passenger maximizing value.",
+      "why_care": "A satisfying revenge story of a customer taking a corporation up on their literal promise.",
+      "payoff": "They thought they sold a luxury perk, but ended up paying one man two million dollars a year to travel.",
+      "visual_moments": [
+        "A businessman boarding a first-class cabin with a glowing golden pass",
+        "A map of the globe with red flight lines crisscrossing hundreds of times from one single man",
+        "Airline executives sitting around a conference table surrounded by mountain-high hotel and champagne bills"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Corporate Disasters",
+      "hook_type": "paradox",
+      "research_basis": "1981 American Airlines AAirpass pass holder Steven Rothstein",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "How torn US paper money retains full value as long as 51 percent remains intact",
+      "title": "The Secret Rule of Torn Cash",
+      "question": "How much of a ripped paper bill do you need to keep to still spend it?",
+      "hook": "If you rip a hundred-dollar bill in half, it is not worth fifty dollars—it is worth zero, or one hundred.",
+      "angle": "Demystifies the physical rules of fiat currency and the government's Mutilated Currency Division.",
+      "why_care": "Practical, mind-blowing knowledge about everyday cash people carry in their pockets.",
+      "payoff": "As long as you hold fifty-one percent of the paper, the Treasury treats it like the whole bill never ripped.",
+      "visual_moments": [
+        "Hands ripping a $100 bill directly down the center",
+        "A magnifying glass measuring a bill piece on a grid hitting 51%",
+        "A bank vault worker exchanging a scorched, half-burned paper bill for a crisp new note"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Really Works",
+      "hook_type": "paradox",
+      "research_basis": "US Bureau of Engraving and Printing Mutilated Currency rules",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "Why unfinished tasks keep your brain awake and how writing them down stops the loop",
+      "title": "Why Your Brain Won't Let You Sleep",
+      "question": "Why does your brain obsess over minor incomplete chores right before bed?",
+      "hook": "Your brain will refuse to let you sleep until you write down the one thing you haven't finished.",
+      "angle": "Explains the Zeigarnik Effect in everyday relatable terms with a 2-minute actionable psychological fix.",
+      "why_care": "Directly impacts sleep quality and daily stress for almost every modern viewer.",
+      "payoff": "Your brain doesn't care if the work is finished—it just needs to see a written plan so it can turn off.",
+      "visual_moments": [
+        "A cartoon person tossing in bed while a giant unclosed task tab floats over their head",
+        "A brain inside a skull furiously juggling glowing unread notifications and half-filled coffee cups",
+        "Writing 'Tomorrow' on a notepad, causing the brain to tuck itself into bed with a sleep mask"
+      ],
+      "fact_status": "documented",
+      "category": "self_improvement",
+      "format": "explainer",
+      "series": "Mind Hacks",
+      "hook_type": "why",
+      "research_basis": "Bluma Zeigarnik memory studies and modern sleep psychology",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "Why instant cake mix failed until the manufacturer removed dried eggs from the powder",
+      "title": "Why Cake Mix Failed Until It Got Harder",
+      "question": "Why did removing an ingredient make a convenience product explode in sales?",
+      "hook": "A company made instant cake mix so easy you just added water, and nobody bought it.",
+      "angle": "Examines the psychology of effort and guilt in consumer behavior (The IKEA Effect precursor).",
+      "why_care": "Reveals why humans secretly distrust shortcuts that eliminate all personal effort.",
+      "payoff": "People didn't want a shortcut—they wanted to crack an egg so they could feel like they baked the cake.",
+      "visual_moments": [
+        "A 1950s housewife ignoring a box of 'Just Add Water' cake mix sitting on a grocery shelf",
+        "A scientist in a lab removing egg powder from a giant formula bowl",
+        "A happy baker cracking a glowing fresh egg into a bowl and smiling"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Consumer Brain Tricks",
+      "hook_type": "paradox",
+      "research_basis": "Ernest Dichter's Betty Crocker psychological study",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-04T02:06+05:30"
     }
   ]
 }

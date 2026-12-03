@@ -3104,6 +3104,25 @@
       "tag": "vid-20261203-224714-en-scarcity-effect",
       "status": "queued",
       "created": "2026-12-04T00:09+05:30"
+    },
+    {
+      "id": "20261204-011823-en-racketeer-nickel-gold-platin",
+      "title": "The Coin That Looked Like Gold",
+      "topic": "Racketeer Nickel Gold Plating",
+      "canonical_en": "How a deaf man bought $5 worth of goods using gold-plated 5-cent coins without lying",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "A man spent five-cent coins as five-dollar gold pieces.",
+      "duration": 51.25,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261204-011823-en-racketeer-nickel-gold-platin",
+      "status": "queued",
+      "created": "2026-12-04T02:06+05:30"
     }
   ],
   "version": 2,
