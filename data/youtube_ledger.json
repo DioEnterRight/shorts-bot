@@ -451,6 +451,12 @@
       "video_id": "ng_hMLqd0W0",
       "local_id": "20261203-003903-en-term-deposits",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-03T14:07:50+00:00",
+      "video_id": "1fxgoMQVamw",
+      "local_id": "20261203-165302-hi-crate-rental-empire",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -653,6 +659,10 @@
     {
       "ts": "2026-12-03T11:22:57+00:00",
       "local_id": "20261203-003903-en-term-deposits"
+    },
+    {
+      "ts": "2026-12-03T14:07:50+00:00",
+      "local_id": "20261203-165302-hi-crate-rental-empire"
     }
   ],
   "attempts": [
@@ -904,6 +914,11 @@
     {
       "ts": "2026-12-03T11:22:57+00:00",
       "local_id": "20261203-003903-en-term-deposits",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-03T14:07:50+00:00",
+      "local_id": "20261203-165302-hi-crate-rental-empire",
       "result": "ok"
     }
   ],
@@ -1178,5 +1193,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-03T11:22:57+00:00"
+  "last_reconcile": "2026-12-03T14:07:50+00:00"
 }

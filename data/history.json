@@ -331,7 +331,8 @@
       "ig_state": "posted",
       "yt_video_id": "-0955w6NzNQ",
       "yt_state": "posted",
-      "published_at": "2026-11-19T19:20+05:30"
+      "published_at": "2026-11-19T19:20+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261120-045059-en-why-one-soda-cost-five-cents",
@@ -3004,8 +3005,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261203-165302-hi-crate-rental-empire",
-      "status": "queued",
-      "created": "2026-12-03T17:53+05:30"
+      "status": "published",
+      "created": "2026-12-03T17:53+05:30",
+      "slot": "2026-12-03 19:12",
+      "ig_media_id": "18587039335073073",
+      "ig_link": "https://www.instagram.com/reel/DgfTlqWz2UP/",
+      "ig_state": "posted",
+      "yt_video_id": "1fxgoMQVamw",
+      "yt_state": "posted",
+      "published_at": "2026-12-03T19:37+05:30"
     },
     {
       "id": "20261203-175546-en-the-fake-bank-that-became-re",
