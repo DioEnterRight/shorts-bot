@@ -52,7 +52,7 @@
 | shorts-bot | 2fc12c3 | polish: blush, impact lines, 'away' back view, wall sunbeam, turning sun rays |
 | shorts-bot | c2ce822 | Kenney Graveyard Kit (CC0) as graveyard set dressing |
 | shorts-bot | 8d398af | Kenney Pirate Kit (CC0) on sea sets; sea boat is a 'ride' thing |
-- Verified: Actions test Make 46971982427 full kit render (farm) on tonight's code; local full-res segments for G10/G11.
+- Verified: Actions test Make 46971982427 (9553544) + 47046238198 (336ffaa, all tonight's kit code: gates PASS, farm 3+6 chunks, QC 60.8s final.mp4); local full-res segments for G10/G11.
 - Environment "DioEnterRight bots" created (kenney.nl allowed, setup script installs libegl/libgl + deps; unproven until a fresh session).
 
 ## Review
@@ -82,7 +82,7 @@ Done + pushed + CI green (2026-12-02/03):
   day sea greyer (G8), wet neon streets (G10), night body light (G11), relight + pass-through edit + grave_section (G6),
   lying pose + zzz (G9), procedural hero props + varied graves (G2), blush/impact decals, 'away' back view, wall sunbeam,
   turning sun rays, Kenney Graveyard + Pirate packs (CC0); G7 measured no-change.
-  Verified: Actions test Make 46971982427 full farm render of the new kit; local 1080x1920 segments for G10/G11.
+  Verified: Actions test Makes 46971982427 + 47046238198 (336ffaa = final kit code) full farm renders, QC pass; local 1080x1920 segments for G10/G11.
 - shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
   bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
 - roblox: Hindi acronym/lakh/crore fixer, chain job, Post "scheduled", issue date, terser. FFD: judge captions note, bank fix,
