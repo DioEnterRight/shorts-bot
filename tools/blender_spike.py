@@ -29,6 +29,8 @@ def args():
     p.add_argument("--samples", type=int, default=32)
     p.add_argument("--cards", default="")
     p.add_argument("--out", default="out/blender_spike")
+    p.add_argument("--floor", action="store_true", help="speed floor: no ray tracing, no Freestyle, no focus blur")
+    p.add_argument("--percent", type=int, default=100, help="render size in percent of 1080x1920")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 
@@ -109,7 +111,7 @@ def light(kind, name, loc, target, energy, color, size=1.0):
 def build(a):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, a.percent
     sc.render.fps = 30
     plaster, wood, trim = mat("plaster", (0.80, 0.62, 0.46)), mat("floor", (0.42, 0.25, 0.14), 0.45), mat("trim", (0.30, 0.18, 0.12))
     box("floor", (7, 7, 0.1), (0, 1.5, -0.05), wood)
@@ -146,7 +148,7 @@ def build(a):
     w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.05, 0.045, 0.06, 1)
     cam_d = bpy.data.cameras.new("cam")
     cam_d.lens, cam_d.sensor_fit = 30, "VERTICAL"
-    cam_d.dof.use_dof, cam_d.dof.focus_object, cam_d.dof.aperture_fstop = True, focus, 2.2
+    cam_d.dof.use_dof, cam_d.dof.focus_object, cam_d.dof.aperture_fstop = not a.floor, focus, 2.2
     cam = bpy.data.objects.new("cam", cam_d)
     bpy.context.collection.objects.link(cam)
     sc.camera = cam
@@ -157,7 +159,7 @@ def build(a):
         cam.keyframe_insert("location", frame=f)
     sc.frame_start, sc.frame_end = 1, max(1, a.frames)
     # ink outlines on real edges only (M19/M20)
-    sc.render.use_freestyle = True
+    sc.render.use_freestyle = not a.floor
     sc.render.line_thickness_mode = "ABSOLUTE"
     sc.render.line_thickness = 1.6
     fs = sc.view_layers[0].freestyle_settings
@@ -184,7 +186,7 @@ def build(a):
     else:
         sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
         sc.eevee.taa_render_samples = a.samples
-        for k, v in (("use_raytracing", True), ("use_shadows", True), ("use_gtao", True)):
+        for k, v in (("use_raytracing", not a.floor), ("use_shadows", True), ("use_gtao", not a.floor)):
             if hasattr(sc.eevee, k):
                 setattr(sc.eevee, k, v)
     sc.render.image_settings.file_format = "PNG"
@@ -208,6 +210,7 @@ def main():
         print(f"SPIKE {a.engine} frame {f}: {times[-1]} s", flush=True)
     steady = times[1:] or times
     rep = {"engine": sc.render.engine, "blender": bpy.app.version_string, "samples": a.samples, "setup_s": round(setup, 1),
+           "floor": a.floor, "size": f"{1080 * a.percent // 100}x{1920 * a.percent // 100}",
            "frame_s": times, "steady_mean_s": round(sum(steady) / len(steady), 2),
            "est_60s_video_min_1_job": round(sum(steady) / len(steady) * 1800 / 60, 1),
            "est_60s_video_min_6_jobs": round(sum(steady) / len(steady) * 1800 / 60 / 6, 1)}

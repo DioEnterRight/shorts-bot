@@ -18,6 +18,14 @@ on:
         description: "Blender release series (download.blender.org/release/Blender<series>/)"
         type: string
         default: "4.5"
+      floor:
+        description: "Speed floor: no ray tracing, no Freestyle ink, no focus blur"
+        type: boolean
+        default: false
+      percent:
+        description: "Render size in percent of 1080x1920"
+        type: string
+        default: "100"
 
 permissions:
   contents: read
@@ -79,11 +87,13 @@ jobs:
         env:
           FRAMES: ${{ inputs.frames || '6' }}
           SAMPLES: ${{ inputs.samples || '32' }}
+          PERCENT: ${{ inputs.percent || '100' }}
+          FLOOR: ${{ inputs.floor && '--floor' || '' }}
         run: |
           glxinfo_line=$(xvfb-run -a glxinfo 2>/dev/null | grep -m1 "OpenGL version" || true); echo "GL: $glxinfo_line"
           xvfb-run -a -s "-screen 0 1920x1080x24" blender -b --factory-startup -P tools/blender_spike.py -- \
             --engine "${{ matrix.engine }}" --frames "$FRAMES" --samples "$SAMPLES" \
-            --cards "$PWD/card1.png,$PWD/card2.png" --out out/spike 2>&1 | tee spike.log | grep -E "SPIKE|Error|error|Traceback" || true
+            --cards "$PWD/card1.png,$PWD/card2.png" --percent "$PERCENT" $FLOOR --out out/spike 2>&1 | tee spike.log | grep -E "SPIKE|Error|error|Traceback" || true
           grep -q "SPIKE RESULT" spike.log || { tail -60 spike.log; exit 1; }
 
       - name: Preview + summary
@@ -101,7 +111,7 @@ jobs:
           for t in glob.glob("out/spike/*_timing.json"):
               r = json.load(open(t))
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-                  f.write(f"### {r['engine']} (Blender {r['blender']}, {r['samples']} spp)\n"
+                  f.write(f"### {r['engine']} (Blender {r['blender']}, {r['samples']} spp, {r.get('size')}, floor={r.get('floor')})\n"
                           f"- per frame: {r['frame_s']} s; steady mean {r['steady_mean_s']} s\n"
                           f"- 60 s video (1800 frames): {r['est_60s_video_min_1_job']} min on 1 job, "
                           f"{r['est_60s_video_min_6_jobs']} min on the 6-job farm\n")
