@@ -16,7 +16,7 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md. Owner merged claude-state int
   with free models (quality drops). Pipeline now names it in the log, skips Claude for the rest of the run, opens one issue.
   Measured: 6-7 Claude calls (~$0.55-0.81 equiv) per kit video; ~28 videos used the week by Wed -> ~4 Claude videos/day fit.
   Decided overnight: keep 10/day unchanged (pipeline already falls back to free models; no live-schedule change). Owner may set 4/day.
-- GitHub cron: dead on ALL 3 repos from ~16:51 UTC 12-02 (still dead 06:45 UTC 12-03; 2nd gap in 2 days). Check `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule"`.
+- GitHub cron: dead on ALL 3 repos from ~16:51 UTC 12-02 (still dead 08:49 UTC 12-03, 16 h; 2nd gap in 2 days). Check `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule"`.
   If still dead: nothing posts. Options for user: wait; or allow a cron stand-in (Claude dispatching `post-video.yml -f scheduled=true`
   + `make-video.yml -f chain=true -f test=false`) — auto-mode blocked Claude from doing it unasked.
 - Real Make 46947398893 (dispatched 19:06 UTC, test=false, commit 47bbe9d): Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
