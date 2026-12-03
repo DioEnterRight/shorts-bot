@@ -82,3 +82,21 @@ def test_director_is_told_the_exact_cast():
     b = casting.brief(casting.needs(script("Three robbers broke in."), "en"))
     assert "CAST EXACTLY THESE" in b and "robber, robber2, robber3" in b and "3 different people" in b
     assert casting.brief([]) == ""
+
+
+def test_absent_compared_or_predicate_people_are_not_cast():
+    en = lambda line: [x["ids"] for x in casting.needs(script(line), "en")]
+    assert en("Nobody touched them. Not one single shopper.") == []
+    assert en("No banker would lend him a cent.") == []
+    assert en("He dressed like a pirate.") == []
+    assert en("Ten years later he became a doctor.") == []
+    assert en("He was a banker.") == []
+    assert en("There was a banker in town.") == [["banker"]]          # existential = a new person
+    assert en("Without a lawyer, he lost.") == []
+    hi = lambda line: [x["ids"] for x in casting.needs(script(line), "hi")]
+    assert hi("एक भी दादी नहीं आई") == []
+    assert hi("वो डॉक्टर बना") == []
+    assert hi("दादी हंसने लगीं") == [["dadi"]]
+    # a later real mention still counts after an absent one
+    need = casting.needs(script("No banker would help.", "Then the banker laughed."), "en")
+    assert [(x["ids"], x["beat"]) for x in need] == [(["banker"], 1)]

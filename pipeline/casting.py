@@ -68,6 +68,24 @@ def _matches(toks, rows, needs_article):
     return out
 
 
+# a person said as absent, compared, or as what someone IS/BECOMES ("not one single shopper", "no banker would", "like a
+# pirate", "he became a doctor", "एक भी customer नहीं") is not a separate person to show: those mentions are skipped
+# (a skipped hint costs nothing; a false one puts a wrong person on screen)
+NOT_PRESENT_BEFORE = {"no", "not", "nobody", "never", "without", "none", "nor", "neither", "like", "unlike", "zero",
+                      "भी", "bhi", "बिना", "bina", "न", "ना", "नहीं", "nahi", "nahin"}
+COPULAS = {"is", "was", "are", "were", "am", "be", "been", "being", "become", "became", "becomes", "becoming"}   # "he was a
+# banker" = the same person; "there was a banker" = a new one
+NOT_PRESENT_AFTER = {"जैसा", "जैसे", "जैसी", "jaisa", "jaise", "jaisi", "बना", "बनी", "बने", "bana", "bani", "bane",
+                     "बनना", "banna"}
+
+
+def _absent(toks, i, n):
+    """the mention at toks[i:i+n] is negated, a comparison or a predicate (3 words before, 1 after)"""
+    before = set(toks[max(0, i - 3):i])
+    return bool(before & NOT_PRESENT_BEFORE or (before & COPULAS and not before & {"there", "here"})
+                or set(toks[i + n:i + n + 1]) & NOT_PRESENT_AFTER)
+
+
 def needs(script, lang):
     """the people the narration names, in order of first mention, with how many ids each needs"""
     data = json.loads(ROLES.read_text(encoding="utf-8"))
@@ -77,6 +95,8 @@ def needs(script, lang):
         toks = _tokens(" ".join(str(sc.get(k) or "") for k in ("line", "caption")))
         for k, w, i, many in _matches(toks, rows, needs_article):
             row = rows[k]
+            if _absent(toks, i, len(_tokens(w))):
+                continue
             if many and row.get("crowd"):   # a plural crowd = the scene's extras
                 continue
             said = NUMBERS.get(toks[i - 1]) if many and i else None
@@ -100,7 +120,8 @@ def brief(need):
     lines = [f"- \"{x['word']}\" (said in beat {x['beat'] + 1}) = cast id{'s' if len(x['ids']) > 1 else ''} "
              f"{', '.join(x['ids'])}" + (f" ({len(x['ids'])} different people)" if len(x["ids"]) > 1 else "") for x in need]
     return ("CAST EXACTLY THESE (code matched them to the narration; every one of them must be in \"cast\" with this id "
-            "and be SHOWN, at least in the beat that names them):\n" + "\n".join(lines) + "\n\n")
+            "and be SHOWN, at least in the beat that names them; when the word names the HERO, e.g. \"Raghav the farmer\", "
+            "the hero gets that id and no second person is added):\n" + "\n".join(lines) + "\n\n")
 
 
 def enforce(plan, script, lang):
