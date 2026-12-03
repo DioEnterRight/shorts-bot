@@ -1474,6 +1474,17 @@
       "video_id": "20261203-215522-hi-reply-guilt-psychology",
       "status": "produced",
       "created": "2026-12-03T22:44+05:30"
+    },
+    {
+      "canonical_en": "Why is a 'sold out' sign so effective at making you buy (scarcity effect)?",
+      "question": "Why do we want things more when only a few are left?",
+      "hook": "Put up a 'last one' sign and the shelf empties by noon.",
+      "angle": "A grocer puts out two identical crates of apples. One has a 'only a few left' sign. We watch the customers flock to it. It's based on the classic cookie-jar scarcity experiment (Worchel 1975).",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261203-224714-en-scarcity-effect",
+      "status": "produced",
+      "created": "2026-12-04T00:09+05:30"
     }
   ],
   "backlog": [
@@ -1656,36 +1667,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why is a 'sold out' sign so effective at making you buy (scarcity effect)?",
-      "title": "The Sign That Empties Every Shelf",
-      "question": "Why do we want things more when only a few are left?",
-      "hook": "Put up a 'last one' sign and the shelf empties by noon.",
-      "angle": "A grocer puts out two identical crates of apples. One has a 'only a few left' sign. We watch the customers flock to it. It's based on the classic cookie-jar scarcity experiment (Worchel 1975).",
-      "why_care": "It's a quick way to notice the pressure in every shop and online store.",
-      "payoff": "The fruit was identical. Only the sign was different.",
-      "visual_moments": [
-        "Two identical crates, one swarmed by customers",
-        "A hand grabbing the last apple as the crowd gasps",
-        "A shopkeeper flipping the sign back to 'plenty'"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks On Your Table",
-      "hook_type": "paradox",
-      "research_basis": "Evergreen. The Worchel, Lee and Adewole cookie jar study (1975) is documented, and it is a different effect from decoy or reciprocity.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:31+05:30"
     },
     {
       "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",

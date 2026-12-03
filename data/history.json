@@ -3078,6 +3078,25 @@
       "tag": "vid-20261203-215522-hi-reply-guilt-psychology",
       "status": "queued",
       "created": "2026-12-03T22:44+05:30"
+    },
+    {
+      "id": "20261203-224714-en-scarcity-effect",
+      "title": "The Sign That Empties Every Shelf",
+      "topic": "scarcity effect",
+      "canonical_en": "Why is a 'sold out' sign so effective at making you buy (scarcity effect)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A sign saying almost nothing is left triggers a rush.",
+      "duration": 53.99,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261203-224714-en-scarcity-effect",
+      "status": "queued",
+      "created": "2026-12-04T00:09+05:30"
     }
   ],
   "version": 2,
