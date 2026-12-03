@@ -3006,6 +3006,25 @@
       "tag": "vid-20261203-165302-hi-crate-rental-empire",
       "status": "queued",
       "created": "2026-12-03T17:53+05:30"
+    },
+    {
+      "id": "20261203-175546-en-the-fake-bank-that-became-re",
+      "title": "The Fake Bank That Became Real",
+      "topic": "The Fake Bank That Became Real",
+      "canonical_en": "How a man rented a grand, empty building in the center of town and sat inside with a single golden coin, causing a run on the rival bank",
+      "language": "en",
+      "theme": "story",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A man built a trusted bank with absolutely zero dollars.",
+      "duration": 67.75,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261203-175546-en-the-fake-bank-that-became-re",
+      "status": "queued",
+      "created": "2026-12-03T19:06+05:30"
     }
   ],
   "version": 2,

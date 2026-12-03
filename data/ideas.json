@@ -1441,6 +1441,17 @@
       "video_id": "20261203-165302-hi-crate-rental-empire",
       "status": "produced",
       "created": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a man rented a grand, empty building in the center of town and sat inside with a single golden coin, causing a run on the rival bank",
+      "question": "How did a man with one coin build a highly trusted financial empire?",
+      "hook": "He started a bank with absolutely no money, but hired a giant guard to stand at the door.",
+      "angle": "Explains the leverage of status and trust symbols (the 'Marble Lie' or 'Prestige trap') used in reverse to force competitors to take him seriously.",
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261203-175546-en-the-fake-bank-that-became-re",
+      "status": "produced",
+      "created": "2026-12-03T19:06+05:30"
     }
   ],
   "backlog": [
@@ -1893,6 +1904,216 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a French con man tricked five rich scrap metal dealers into bidding millions for a landmark they didn't own",
+      "title": "The Man Who Sold the Eiffel Tower",
+      "question": "How did a con artist sell a national monument to a scrap metal dealer?",
+      "hook": "He convinced five wealthy businessmen that a famous landmark was being demolished.",
+      "angle": "Focuses on Victor Lustig's audacity to act like a government official who was 'embarrassed' by the Eiffel Tower's high maintenance costs, using their greed against them.",
+      "why_care": "It exposes how the fear of missing out (FOMO) and the allure of an 'exclusive, secret deal' can turn even smart investors into fools.",
+      "payoff": "The buyer was so ashamed of being tricked by a fake government official that he never even reported it to the police.",
+      "visual_moments": [
+        "A classy man in a suit secretly showing a pile of scrap metal documents to a fat dealer in a dim restaurant.",
+        "The dealer happily handing over a massive suitcase of cash while the con artist smiles and boards a steam train.",
+        "The dealer arriving at the Eiffel Tower with a tiny hammer, while police officers chase him away."
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "paradox",
+      "research_basis": "The true story of Victor Lustig and Andre Poisson.",
+      "scores": {
+        "curiosity": 10,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
+      "title": "The Man Who Bought Literal Bird Poop",
+      "question": "How did a pile of bird droppings make a man incredibly wealthy?",
+      "hook": "He spent his life savings on a tiny island covered in bird poop.",
+      "angle": "Focuses on the extreme ridicule he faced from locals, escalating to his ultimate victory as the island became the world's most valuable fertilizer source.",
+      "why_care": "It shows that what looks like worthless waste to others can be an untapped goldmine if you understand its true value.",
+      "payoff": "Those who laughed at him for buying dirt ended up paying him fortunes just to grow their own food.",
+      "visual_moments": [
+        "A man on a tiny, white-stained island pointing proudly at a massive pile of white droppings while townspeople laugh holding their noses.",
+        "The man bagging the droppings as gold coins fall out of the bags into his hands.",
+        "The laughing townspeople groveling in a dead garden, holding empty plates and begging him for bags of 'poop'."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "The Crazy Risk",
+      "hook_type": "paradox",
+      "research_basis": "Chincha Islands Guano War and early 19th-century guano trade booms.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
+      "title": "The Man Who Kept the Mud",
+      "question": "How did a pile of useless blue mud turn out to be a billion-dollar treasure?",
+      "hook": "He paid angry gold miners for the useless blue mud they kept throwing away.",
+      "angle": "Focuses on the Comstock Lode where miners were furious about 'sticky blue clay' clogging their equipment, while one smart analyst realized it was high-grade silver.",
+      "why_care": "It illustrates how the very obstacle holding everyone else back might actually be the real prize.",
+      "payoff": "The miners who threw the heavy mud at his feet ended up buying it back as refined silver bars.",
+      "visual_moments": [
+        "Frustrated miners throwing heavy blue mud balls at a man who is gladly catching them and stacking them in a cart.",
+        "The man scraping the blue mud to reveal a brilliant, blinding silver glow underneath.",
+        "The same miners staring open-mouthed as the man drives a silver-plated car through the town."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Hidden in Plain Sight",
+      "hook_type": "paradox",
+      "research_basis": "The discovery of silver in the Comstock Lode by Ethan Allen Grosh or James Finney.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
+      "title": "The Ugly Potato Millionaire",
+      "question": "How did a rejected harvest become a trendy, high-priced gourmet chip?",
+      "hook": "He paid farmers for the ugly, twisted potatoes that supermarkets threw in the garbage.",
+      "angle": "Focuses on the creation of a 'rustic' or 'kettle-cooked' brand identity that framed the food's physical imperfections as proof of authenticity.",
+      "why_care": "It shows that marketing can turn a product's biggest weakness into its greatest selling point.",
+      "payoff": "The supermarkets had to buy back those same 'ugly' potatoes, packaged in fancy bags, for triple the normal price.",
+      "visual_moments": [
+        "Supermarket clerks throwing weirdly shaped, bumpy potatoes into a giant trash bin while a farmer collects them.",
+        "The man cooking the misshapen potatoes in a rustic iron pot, generating a golden, crispy glow.",
+        "Customers in a high-end store lining up to buy expensive designer bags with drawings of 'rustic' potatoes on them."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "story",
+      "series": "Marketing Magic",
+      "hook_type": "paradox",
+      "research_basis": "The history of specialty potato chips (like Cape Cod Kettle Chips or similar) turning rejects into premium products.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
+      "title": "The Invention of the Little Tree Car Freshener",
+      "question": "Why did a man spend months making paper trees that smelled like pine?",
+      "hook": "He spent his winter soaking paper pine trees in chemicals while his neighbors mocked him.",
+      "angle": "The story of the Little Trees car freshener, starting from an encounter with a smelly milk truck to a global empire.",
+      "why_care": "It demonstrates how solving a very specific, everyday annoyance can lead to a massive business empire.",
+      "payoff": "Today, those same neighbors have his cardboard trees hanging in almost every car they own.",
+      "visual_moments": [
+        "A milk truck driver complaining to a chemist about spilled milk, surrounded by a green cartoon stink cloud.",
+        "The chemist dipping small cardboard trees into test tubes while others laugh at his 'paper forest'.",
+        "A busy 1950s street where every single car has a bright little tree hanging from the rearview mirror."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "The Accidental Empire",
+      "hook_type": "story",
+      "research_basis": "History of Julius Sämann and the Car-Freshner Corporation.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
+      "title": "The Man Who Bought Broken Wires",
+      "question": "Why did a man spend his fortune buying snapped wires after a war?",
+      "hook": "He bought thousands of miles of broken wires that everyone else was throwing into trenches.",
+      "angle": "Focuses on the strategic play of buying infrastructure on the cheap when others see it as ruined clutter, knowing it would be rebuilt or repurposed.",
+      "why_care": "Teaches the value of seeing the long-term infrastructure trend during a time of short-term crisis.",
+      "payoff": "The very companies that sold him their 'worthless' wire had to pay him tenfold to use his rebuilt network.",
+      "visual_moments": [
+        "Soldiers throwing tangled, broken black wires into dirty ditches while a smiling man pays them with copper coins.",
+        "The man using a giant hand-cranked machine to spool the wires back up, good as new.",
+        "A shiny new city street where the same wires connect huge offices, sending high-speed telegraphs."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Rags to Riches",
+      "hook_type": "story",
+      "research_basis": "The post-war rise of Western Union and independent telegraph speculators.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
+      "title": "The Trash King of London",
+      "question": "How did a man turn London's discarded broken glass into a massive business?",
+      "hook": "He hired a dozen horse carriages to haul away the broken glass people threw at his head.",
+      "angle": "The story of an early recycler who turned massive glass refuse into a valuable manufacturing supply chain, proving trash is just misplaced resource.",
+      "why_care": "It teaches the concept of circular economy and seeing value in waste before anyone else.",
+      "payoff": "The people who paid him to take their trash had to buy it back from him as shiny new wine bottles.",
+      "visual_moments": [
+        "Angry residents throwing broken bottles out of windows at a man who is happily holding a wooden basket to catch them.",
+        "A huge kiln melting the jagged shards into a beautiful glowing stream of liquid glass.",
+        "A wealthy gentleman buying a bottle of expensive wine, not realizing he's holding his own recycled trash."
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "The Garbage Kings",
+      "hook_type": "story",
+      "research_basis": "Early industrial recycling history and the emergence of scavengers turned industrialists.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-03T19:06+05:30"
     }
   ]
 }
