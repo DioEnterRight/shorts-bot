@@ -20,6 +20,14 @@ const reg = (o: THREE.Object3D | null) => { if (o) CARD_ROOTS.add(o); };
 const unit = new THREE.PlaneGeometry(1, 1);
 const blobGeo = new THREE.CircleGeometry(1, 28);
 /** sleeping decal (blueprint G9): "z Z" over a lying, eyes-closed head */
+/** expression decals (blueprint G9): blush on an awkward 'fake' smile, impact lines round a shocked / surprised head */
+const DEC: Record<string, THREE.MeshBasicMaterial> = {};
+const decal = (k: 'blush' | 'impact') => DEC[k] ??= new THREE.MeshBasicMaterial({...(k === 'blush' ? {transparent: true, depthWrite: false} : {alphaTest: 0.5}), side: THREE.DoubleSide, map: k === 'blush'
+  ? canvasTex('blush', 128, 32, (g) => { for (const x of [26, 102]) { const gr = g.createRadialGradient(x, 16, 1, x, 16, 22); gr.addColorStop(0, 'rgba(255,110,140,.85)'); gr.addColorStop(1, 'rgba(255,110,140,0)'); g.fillStyle = gr; g.fillRect(x - 24, 0, 48, 32);
+      g.strokeStyle = 'rgba(200,60,90,.7)'; g.lineWidth = 2; for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(x + i * 7 - 3, 20); g.lineTo(x + i * 7 + 3, 12); g.stroke(); } } })
+  : canvasTex('impact', 256, 256, (g) => { g.strokeStyle = '#24152a'; g.lineCap = 'round';
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2 + 0.2, r0 = 92 + (i % 3) * 6, r1 = r0 + 24 + (i % 2) * 12; g.lineWidth = 9 - (i % 3) * 2;
+        g.beginPath(); g.moveTo(128 + Math.cos(a) * r0, 128 + Math.sin(a) * r0); g.lineTo(128 + Math.cos(a) * r1, 128 + Math.sin(a) * r1); g.stroke(); } })});
 let ZZZ_M: THREE.MeshBasicMaterial | null = null;   // made on first draw: the gates import this file under Node (no canvas)
 const zzzMat = () => ZZZ_M ??= new THREE.MeshBasicMaterial({alphaTest: 0.5, side: THREE.DoubleSide, map: canvasTex('zzz', 128, 96, (g) => {
   g.font = '900 34px sans-serif'; g.lineWidth = 7; g.strokeStyle = '#24152a'; g.fillStyle = '#ffffff';
@@ -149,6 +157,8 @@ export const CardCharacter: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?
           </group>}
           {hat && <Part p={hat} x={side ? 0.01 : 0} z={0.006} />}
           {sweat && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
+          {e3 === 'fake' && !back && <mesh position={[0, -ry * 0.28, 0.0035]} scale={[rx * 1.7, rx * 0.42, 1]} material={decal('blush')} renderOrder={3}><planeGeometry /></mesh>}
+          {(e3 === 'shock' || e3 === 'surprised') && <mesh position={[0, ry * 0.05, -0.004]} scale={[rx * 3.4, rx * 3.4, 1]} material={decal('impact')}><planeGeometry /></mesh>}
         </group>
         {(P.lie ?? 0) > 0.9 && eyeK === 'closed' && <mesh position={[pj.head[0] + 0.25, pj.head[1] + 0.55 + 0.04 * Math.sin(f / 9), 0.05]} material={zzzMat()} scale={[0.62, 0.46, 1]} renderOrder={3}><planeGeometry /></mesh>}
       </group>

@@ -394,3 +394,15 @@ def test_pass_through_edit_is_a_zoom_dissolve(vdir, plan):
     files, problems, _ = planc.compile_plan(p, vdir)
     assert problems == [] and "[R.b03, 9, 1]" in files["look.ts"] and "[number, number, number?][]" in files["look.ts"]
     assert "grave_section" in planc.SPOTS and planc.SPOTS["grave_section"]["max"] == "EWS"
+
+
+def test_back_view_action_and_expression_decals(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G9 extras: 'away' turns the drawing's back to the camera; blush (fake) and impact lines
+    (shock / surprised) are drawn automatically from the expression, so they cost the director no plan text"""
+    assert "away" in planc.ACTS
+    p = copy.deepcopy(plan)
+    p["beats"][4]["people"][0]["acts"] = [["start", "away", "neutral"]]
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == [] and "'away', 'neutral'" in files["stage.ts"]
+    src = (planc.ENGINE / "chars" / "card" / "CardChar.tsx").read_text(encoding="utf-8")
+    assert "e3 === 'fake'" in src and "e3 === 'shock' || e3 === 'surprised'" in src

@@ -107,6 +107,12 @@ export const glow = () => make('glow', 256, 256, 1, 1, (g) => {
   const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 });
+/** soft sun rays radiating from the centre (the moving layer over the sky's painted fan) */
+export const sunFan = () => make('sunFan', 256, 256, 1, 1, (g) => {
+  for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, w = 0.06 + (i % 3) * 0.025, gr = g.createRadialGradient(128, 128, 4, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(a - w) * 128, 128 + Math.sin(a - w) * 128); g.lineTo(128 + Math.cos(a + w) * 128, 128 + Math.sin(a + w) * 128); g.fill(); }
+});
 /** a light's reflection on a wet street: bright near the light (top), broken into ripples, fading toward the camera */
 export const streak = () => make('streak', 64, 256, 1, 1, (g) => {
   for (let y = 0; y < 256; y += 3) {

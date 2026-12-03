@@ -208,6 +208,9 @@ const BUILD: Record<string, B> = {
         <mesh position={[wx + 0.9, 0.012, zb + 2.0]} rotation={[-Math.PI / 2, 0, -0.35]} scale={[2.2, 2.6, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.paneLight()} color={nightL ? '#5a78c8' : '#ffd27a'} transparent opacity={nightL ? 0.35 : 0.42} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
         {/* readable shaft (13_REFERENCE_BLUEPRINT G4): banded rays from the panes down to their light on the floor, two crossed planes */}
+        {/* a sunbeam band lying across the side wall by day (blueprint G4) */}
+        {!nightL && <NoInk><mesh position={[w / 2 - 0.02, h * 0.42, zb + 2.3]} rotation={[0, -Math.PI / 2, -0.38]} scale={[1.5, 1.0, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.paneLight()} color="#ffd27a" transparent opacity={0.34} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh></NoInk>}
         <NoInk>{[0, 0.5].map((ry) => <mesh key={ry} position={[wx + 0.45, h * 0.36, zb + 1.0]} rotation={[-0.62, 0.32 + ry, 0]} scale={[1.6, h * 1.0, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.rays()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={nightL ? 0.26 : 0.4} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>)}</NoInk></>}
       {/* closed room: a ceiling that faces DOWN only (one-sided, so a high insert camera looking down through it sees nothing),
@@ -288,7 +291,10 @@ const BUILD: Record<string, B> = {
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
   fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
-  sky_far: (e, {tod}) => <mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>,
+  sky_far: (e, {tod, f}) => <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
+    {/* the low sun's rays turn slowly over the painted fan (blueprint G4: rays from a real sun, not only painted) */}
+    {(tod === 'golden' || tod === 'sunset') && <NoInk><mesh position={[47.7, -4.1, -69.5]} rotation={[0, 0, (f ?? 0) * 0.0012]} renderOrder={1}><planeGeometry args={[150, 150]} />
+      <meshBasicMaterial map={PAINT.sunFan()} color="#ffe6b0" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} /></mesh></NoInk>}</>,
 };
 
 /** a wooden ship rail along x at z: posts every 1.2 m and a top bar */
