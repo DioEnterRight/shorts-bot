@@ -463,6 +463,12 @@
       "video_id": "8zbWbTel67s",
       "local_id": "20261203-175546-en-the-fake-bank-that-became-re",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-03T18:41:35+00:00",
+      "video_id": "mLdhr6y4BCc",
+      "local_id": "20261203-193758-en-the-99-pricing-origin",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -673,6 +679,10 @@
     {
       "ts": "2026-12-03T16:31:03+00:00",
       "local_id": "20261203-175546-en-the-fake-bank-that-became-re"
+    },
+    {
+      "ts": "2026-12-03T18:41:35+00:00",
+      "local_id": "20261203-193758-en-the-99-pricing-origin"
     }
   ],
   "attempts": [
@@ -934,6 +944,11 @@
     {
       "ts": "2026-12-03T16:31:03+00:00",
       "local_id": "20261203-175546-en-the-fake-bank-that-became-re",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-03T18:41:35+00:00",
+      "local_id": "20261203-193758-en-the-99-pricing-origin",
       "result": "ok"
     }
   ],
@@ -1208,5 +1223,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-03T16:31:03+00:00"
+  "last_reconcile": "2026-12-03T18:41:35+00:00"
 }

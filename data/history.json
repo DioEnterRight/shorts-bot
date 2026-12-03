@@ -3057,8 +3057,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261203-193758-en-the-99-pricing-origin",
-      "status": "queued",
-      "created": "2026-12-03T20:27+05:30"
+      "status": "published",
+      "created": "2026-12-03T20:27+05:30",
+      "slot": "2026-12-04 00:00",
+      "ig_media_id": "18081742940749824",
+      "ig_link": "https://www.instagram.com/reel/Dgfy6_Fp5uA/",
+      "ig_state": "posted",
+      "yt_video_id": "mLdhr6y4BCc",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T00:11+05:30"
     },
     {
       "id": "20261203-215522-hi-reply-guilt-psychology",
