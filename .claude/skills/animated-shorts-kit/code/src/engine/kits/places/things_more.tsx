@@ -18,6 +18,31 @@ const Label: React.FC<{text?: string; p: V3; w?: number; h?: number; bg?: string
 const wheel = (p: V3, r = 0.28, k = 0) => <group key={'w' + k} position={p}><CylC s={[r * 2, 0.16, r * 2]} r={[Math.PI / 2, 0, 0]} c="#2a2630" /><CylC p={[0, 0, 0.09]} s={[r, 0.02, r]} r={[Math.PI / 2, 0, 0]} c="#c8ccd4" ink={false} /></group>;
 
 export const MORE: Record<string, (t: ThingP) => React.ReactNode> = {
+  // hero props the asset packs would have brought (13_REFERENCE_BLUEPRINT G2, built procedurally)
+  pachinko: (t) => { const c = col(t.color, '#d0432f'); return <>
+    <Box s={[0.72, 1.85, 0.5]} c={c} /><Box p={[0, 1.85, 0]} s={[0.76, 0.12, 0.54]} c="#f2c23a" />
+    <Card p={[0, 1.2, 0.26]} w={0.6} h={0.78} basic tex={canvasTex('pachi', 96, 128, (g) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 96, 128);
+      for (let y = 8; y < 120; y += 9) for (let x = 6 + (y % 18 ? 4 : 0); x < 92; x += 9) { g.fillStyle = '#9aa0aa'; g.fillRect(x, y, 2, 2); }
+      g.strokeStyle = '#3a78c0'; g.lineWidth = 3; g.beginPath(); g.arc(48, 64, 38, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+      for (const [x, y, k] of [[30, 70, '#ff4ad0'], [62, 58, '#4ae0ff'], [48, 92, '#ffe04a']] as [number, number, string][]) { g.fillStyle = k; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } })} />
+    <Box p={[0, 0.62, 0.22]} s={[0.66, 0.2, 0.16]} c="#2a2630" /><Sph p={[0.22, 0.74, 0.3]} s={[0.07, 0.07, 0.07]} c="#c8ccd4" ink={false} />
+    <Card p={[0, 1.74, 0.26]} w={0.62} h={0.16} basic tex={signTex(t.label ?? 'FEVER', '#1a1a2a', '#ffe04a')} />
+    <Cyl p={[0, 0, 0.75]} s={[0.36, 0.5, 0.36]} c="#5a5660" /><CylC p={[0, 0.52, 0.75]} s={[0.4, 0.06, 0.4]} c="#d0432f" /></>; },
+  cubicle: (t) => { const c = col(t.color, '#8a96a4'); return <>
+    <Box p={[0, 0, -0.75]} s={[1.6, 1.35, 0.06]} c={c} /><Box p={[-0.8, 0, -0.35]} s={[0.06, 1.35, 0.85]} c={shade(c, 0.92)} /><Box p={[0.8, 0, -0.35]} s={[0.06, 1.35, 0.85]} c={shade(c, 0.92)} />
+    <Box p={[0, 0.72, -0.4]} s={[1.5, 0.05, 0.7]} c="#d8c8a8" /><Box p={[-0.68, 0, -0.4]} s={[0.06, 0.72, 0.6]} c="#9a8a6a" /><Box p={[0.68, 0, -0.4]} s={[0.06, 0.72, 0.6]} c="#9a8a6a" />
+    <Box p={[0, 0.77, -0.58]} s={[0.5, 0.36, 0.04]} c="#2a2630" /><Card p={[0, 0.95, -0.555]} w={0.44} h={0.3} basic tex={canvasTex('cubiscr', 64, 44, (g) => { g.fillStyle = '#9ad0f0'; g.fillRect(0, 0, 64, 44); g.fillStyle = '#f4f1ea'; for (let i = 0; i < 4; i++) g.fillRect(6, 6 + i * 9, 30 + (i * 13) % 22, 4); })} />
+    <BoxC p={[0, 0.77, -0.33]} s={[0.42, 0.02, 0.14]} c="#e8e0d0" /><Label text={t.label} p={[0, 1.45, -0.71]} w={0.7} h={0.18} /></>; },
+  vending_machine: (t) => { const c = col(t.color, '#3a78c0'); return <>
+    <Box s={[0.95, 1.85, 0.75]} c={c} /><Card p={[-0.12, 1.15, 0.38]} w={0.6} h={1.05} basic tex={canvasTex('vend', 64, 112, (g) => { g.fillStyle = '#dff0f8'; g.fillRect(0, 0, 64, 112);
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) { g.fillStyle = ['#d0432f', '#f2c23a', '#5aa04a', '#e07a9a', '#ef8a2a'][(r + i) % 5]; g.fillRect(5 + i * 15, 8 + r * 26, 10, 18); g.fillStyle = '#2a2630'; g.fillRect(5 + i * 15, 28 + r * 26, 10, 2); } })} />
+    <BoxC p={[0.33, 1.1, 0.385]} s={[0.12, 0.5, 0.02]} c="#2a2630" /><BoxC p={[-0.12, 0.3, 0.385]} s={[0.55, 0.16, 0.02]} c="#1a1a2a" />
+    <pointLight position={[0, 1.2, 0.8]} intensity={0.8} distance={2.5} color="#dff0ff" /></>; },
+  maneki_neko: (t) => { const c = col(t.color, '#f4f1ea'); const wave = Math.sin((t.seed ?? 1) * 7.1);   // waving paw
+    return <><Sph p={[0, 0.16, 0]} s={[0.26, 0.3, 0.22]} c={c} /><Sph p={[0, 0.4, 0]} s={[0.22, 0.2, 0.2]} c={c} />
+    {[-1, 1].map((x) => <Cone key={x} p={[x * 0.065, 0.48, 0]} s={[0.06, 0.07, 0.05]} c={c} />)}
+    <BoxC p={[0, 0.3, 0.1]} s={[0.12, 0.025, 0.02]} c="#d0432f" ink={false} /><Sph p={[0, 0.27, 0.11]} s={[0.04, 0.04, 0.03]} c="#e9b64a" ink={false} />
+    <Sph p={[0.12, 0.38 + 0.02 * wave, 0.02]} s={[0.06, 0.12, 0.06]} c={c} /><Sph p={[-0.07, 0.43, 0.1]} s={[0.02, 0.025, 0.01]} c="#2a2630" ink={false} /><Sph p={[0.07, 0.43, 0.1]} s={[0.02, 0.025, 0.01]} c="#2a2630" ink={false} /></>; },
 
   shopping_cart: (t) => { const c = col(t.color, '#c8ccd4'), out: React.ReactNode[] = [];
     out.push(<BoxC key="b" p={[0, 0.72, 0]} s={[0.9, 0.5, 0.55]} c={shade(c, 0.95)} ink={0.006} />);

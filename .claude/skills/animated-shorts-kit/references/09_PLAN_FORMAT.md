@@ -44,7 +44,7 @@ Exactly one beat per script line, in order.
 | `cast` | role → character id (library/characters). One character per role, never the same id twice. Costume = identity: pick ids whose look fits the role (banker, cop, rancher…). |
 | `spot` | a place from the spot list (`library/environments/spots.json`). Same spot as the previous beat = the camera keeps travelling in one take; a new spot = a cut. |
 | `people[].at` | slot: `center`, `left`, `right`, `far_left`, `far_right`, `back`, `back_left`, `back_right`, `front_left`, `front_right` (left/right = screen side; back = 1 m further from camera; front = 0.9 m closer). One person or prop per slot at a spot. |
-| `people[].acts` | `[time, action, expression]` in time order. Actions: idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk wink lookSide think present proud eureka pull wave. Expressions: neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock (rage/grin/shock = peaks only). |
+| `people[].acts` | `[time, action, expression]` in time order. Actions: idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk wink lookSide think present proud eureka pull wave lie (asleep / collapsed; with "closed" shows zzz). Expressions: neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock (rage/grin/shock = peaks only). |
 | `people[].look` | `"cam"` (talks to the viewer: hook, "you see", the wink), a role in the same beat, or `"auto"` (looks at the nearest person). |
 | `people[].walk` | optional: `{"to": slot, "start": time, "seconds": 0.6-4}` — walks from `at` to `to`. |
 | `people[].talk` | optional `true`: the mouth moves (quoted lines). |
@@ -79,7 +79,7 @@ Exactly one beat per script line, in order.
 | `spot` | also any place in `library/environments/places.json` (12 Indian places for Hindi, pier/ship/sea/galley/graveyard/neon street/prize hall/alley/courtroom/factory/porch/office/bedroom for English) |
 | `props[].thing` | a parametric object from `library/environments/things.json` (pile, sacks, crates, thela, stall, machine, press, pots, tarp, tempo, bricks, cash, board, sign, scale, tandoor, desk...) with `color` and a short Roman `label` instead of `model` |
 | `light` | per beat: day golden dusk sunset night festive_night interior storm neon_night candle |
-| `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` |
+| `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` / `through` (push through into the next place) |
 | `people[].talk` | `[[from s, to s]]`: the mouth moves only inside these windows (the quoted speaker), not the whole beat |
 | `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron}}`: same character design, theme clothes |
 | `captions` | `false` when a skill composites its own caption layer |

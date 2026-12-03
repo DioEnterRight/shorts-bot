@@ -34,3 +34,5 @@ Do not add: N8AO (crashed with our three.js build), the merged `@react-three/pos
   not forward page console logs; render with `--log=verbose` and grep `Compiler log`, and look at the still.
 - Light shafts got ink outlines although they were registered to skip the ink pass: a `useEffect` registers after
   Remotion already drew the frame. Register in a ref callback (commit phase), like the cards; check the still WITH post FX.
+- Never build a canvas texture at module load in engine files: the gates (`check/gates.ts`) import them under Node, where
+  `document` does not exist. Create materials/textures lazily on first draw.

@@ -373,3 +373,24 @@ def test_relight_changes_the_light_inside_a_beat(vdir, plan):
     assert "[R.b05 + 1.00, 'night']" in look and "[R.b05 + 1.00, 8]" in look
     tod = look.split("export const TOD")[1].split("\n")[0]
     assert tod.index("'night'") < len(tod) and "'day']" not in tod.split("'night'")[1]   # nothing switches back by itself
+
+
+def test_lying_down_is_an_action_framed_from_above(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G9: 'lie' is an action of the shared skeleton (renderer, camera and gates agree); a key on
+    someone lying looks down at least 12 degrees (eye level on a body 0.3 m up put the camera under the floor)."""
+    assert "lie" in planc.ACTS
+    p = copy.deepcopy(plan)
+    p["beats"][2]["people"][0]["acts"] = [["start", "lie", "closed"]]
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == [] and "'lie', 'closed'" in files["stage.ts"]
+    keys = [l for l in files["takes.ts"].splitlines() if "K(R.b03" in l]
+    assert keys and all(", 12.0, " in k for k in keys)
+
+
+def test_pass_through_edit_is_a_zoom_dissolve(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G6: edit 'through' = a 9-frame dissolve flagged as a pass-through (the render zooms both shots)"""
+    p = copy.deepcopy(plan)
+    p["beats"][2]["edit"] = "through"
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == [] and "[R.b03, 9, 1]" in files["look.ts"] and "[number, number, number?][]" in files["look.ts"]
+    assert "grave_section" in planc.SPOTS and planc.SPOTS["grave_section"]["max"] == "EWS"
