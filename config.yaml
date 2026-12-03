@@ -5,19 +5,9 @@
 # Emergency stop. Set to true and nothing gets made or posted.
 paused: false
 
-channel:
-  # What the channel is about. Claude picks daily ideas inside this space.
-  # Topic menu (ReachMora idea strategy: high-earning, bingeable niches with drawable cause and effect).
-  # Claude mixes these across its pitches. Delete a line to drop that niche.
-  niche: |-
-    Cons & Coins: scams, heists, money and the psychology behind them, as curious, slightly dark, funny cartoon stories and explainers.
-    - Money stories, scams and cons (rise, trick, twist)
-    - Business rise and fall (one decision that made or broke a company)
-    - Psychology and human behaviour (why people do strange things)
-    - Self-improvement and life lessons (one habit or rule, shown in a story)
-    - How money really works (inflation, banks, debt, prices, explained simply)
-    - Weird history and mysteries (strange events, odd laws, lucky accidents)
-    - Light true crime (heists, frauds, escapes; nothing graphic)
+# What the channel is about lives in the channel skills, not here (languages.<lang>.niche / skill below):
+#   English: .claude/skills/animated-shorts-kit/channels/english/NICHE.md
+#   Hindi:   .claude/skills/animated-shorts-kit/channels/hindi/profiles/style.md (Indian-life theme)
 
 video:                    # vertical 1080x1920, 30 fps
   target_seconds: 55      # animated-shorts-kit story formula: 45-65 s
@@ -60,6 +50,7 @@ languages:
   enabled: [en, hi]
   en:
     name: English
+    niche: .claude/skills/animated-shorts-kit/channels/english/NICHE.md   # the English niche (topic menu) lives in the skill
     prompt: prompts/lang_en.md
     tts_lang: en-us
     voice: am_michael       # Kokoro voice (fallback). Others: am_adam, am_onyx, bm_george

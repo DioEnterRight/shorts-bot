@@ -101,12 +101,16 @@ def test_hindi_script_needs_roman_hinglish_captions(cfg, sample):
 
 
 def test_niche_routes_by_language_skill():
-    """English keeps the channel's base niche; Hindi takes niche, rules and voices from its channel skill"""
+    """the repo config has no niche: English reads its channel skill's NICHE.md, Hindi takes niche, rules and voices
+    from its channel skill"""
     from pipeline import languages
     from pipeline.common import load_config
     cfg = load_config()
+    assert "niche" not in cfg.get("channel", {})
     en, hi = languages.profile(cfg, "en"), languages.profile(cfg, "hi")
-    assert languages.niche(cfg, en) == cfg["channel"]["niche"].strip()
+    niche_en = languages.niche(cfg, en)
+    assert niche_en.startswith("Cons & Coins: scams, heists, money") and niche_en.endswith("(heists, frauds, escapes; nothing graphic)")
+    assert niche_en.count("\n- ") == 7 and "<!--" not in niche_en
     assert languages.prompt_text(en) == (languages.ROOT / en["prompt"]).read_text(encoding="utf-8")
     assert "Wala/Wali" in languages.niche(cfg, hi) and "ledger" in languages.niche(cfg, hi)
     assert "Devanagari" in languages.prompt_text(hi) and "Roman Hinglish" in languages.prompt_text(hi)

@@ -1,8 +1,9 @@
 """Language profiles (config.yaml -> languages). One video = one language.
 
+The repo config has no niche: every language's niche lives in its channel skill.
 A language with `skill:` (Hindi) takes its niche, language rules and voices from that channel skill
-(channels/<lang>/SKILL.md + profiles/), so the skill is the single source; a language without one (English) uses
-config.yaml as is: the channel's base niche (channel.niche) and its prompt file.
+(channels/<lang>/SKILL.md + profiles/), so the skill is the single source; a language with `niche:` (English) reads the
+`niche` packet of that skill file (channels/english/NICHE.md) and keeps config.yaml's voices and prompt file.
 """
 import json
 import re
@@ -46,9 +47,23 @@ def skill_pack(skill_dir):
     }
 
 
+def niche_file(rel):
+    """the `niche` packet of a channel skill's NICHE.md, word for word"""
+    packets = dict(PACKET.findall((ROOT / rel).read_text(encoding="utf-8")))
+    if "niche" not in packets:
+        raise ValueError(f"{rel}: no <!-- packet:niche --> block")
+    return packets["niche"]
+
+
 def niche(cfg, p):
-    """the content niche for this language: its skill's niche, else the channel's base niche (config.yaml)"""
-    return (p.get("niche") or cfg["channel"]["niche"]).strip()
+    """the content niche for this language: its channel skill's niche (skill: packets, or the niche: NICHE.md file)"""
+    if not p.get("skill") and not p.get("niche"):   # a bare {"code": ...}: the configured profile of that language
+        p = profile(cfg, p["code"])
+    if p.get("skill"):
+        return p["niche"].strip()
+    if not p.get("niche"):
+        raise ValueError(f"languages.{p.get('code')}: needs `niche:` (a channel skill NICHE.md) or `skill:`")
+    return niche_file(p["niche"]).strip()
 
 
 def enabled(cfg):

@@ -33,7 +33,7 @@ judge scores of each version. You are the final judge.
 | Want to… | Change |
 |---|---|
 | ⏸ Stop everything | `paused: true` |
-| Change topics | `channel → niche` |
+| Change topics | the channel skill, not config: `channels/english/NICHE.md` (Hindi: `channels/hindi/profiles/style.md`) |
 | Video length | `video → target_seconds` (45-65) |
 | Upload times / how many a day / which language | `schedule:` — `every_minutes` (144 = 10 a day, 60 = 24), `first`, `language`, `language_at: {"19:12": hi}` (India time, 24h); `language_by_audience: true` lets the audience's countries pick each slot's language weekly |
 | Explainer vs. story | `themes → <name> → share` |

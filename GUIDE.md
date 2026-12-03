@@ -102,7 +102,7 @@ schedule:
 ### What the videos are about
 | Want | Change |
 |---|---|
-| Topics of the channel | `channel.niche` (the topic menu Claude picks from) |
+| Topics of the channel | English: `.claude/skills/animated-shorts-kit/channels/english/NICHE.md` (the topic menu Claude picks from); Hindi: the Hindi skill's `profiles/style.md` (Indian-life theme). The config has no niche. |
 | More explainers vs. true stories | `themes.explainer.share` / `themes.story.share` (any numbers; they are turned into percentages) |
 | A new kind of video | add a theme with `share` + `guidance` (one paragraph describing it) |
 | How many ideas Claude compares | `ideas.candidates` |

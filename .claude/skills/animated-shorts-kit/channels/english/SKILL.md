@@ -7,6 +7,7 @@ description: Makes one Cons & Coins English story Short ("Why… / The… that�
 
 Separate from `cons-coins-hindi`: different cast, captions, edit grammar and checks. Never mixes in the Hindi look
 (no ₹, Devanagari, kurta/Indian bazaar cast). Step table: `PIPELINE.md`. Kit comparison: `KIT_DIFF.md`.
+The English niche (topic menu the bot pitches from) is `NICHE.md`; the repo config holds no niche.
 
 ## Hard rules (validator-enforced)
 1. True story core: the central claim cites 2 independent strong sources (museum, university, archive,
