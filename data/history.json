@@ -3033,6 +3033,25 @@
       "tag": "vid-20261203-175546-en-the-fake-bank-that-became-re",
       "status": "queued",
       "created": "2026-12-03T19:06+05:30"
+    },
+    {
+      "id": "20261203-193758-en-the-99-pricing-origin",
+      "title": "Why Nothing Costs A Full Dollar",
+      "topic": "The .99 pricing origin",
+      "canonical_en": "Why do prices end in .99, and where did the habit start?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A single penny changed how every store on earth sells things.",
+      "duration": 40.29,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261203-193758-en-the-99-pricing-origin",
+      "status": "queued",
+      "created": "2026-12-03T20:27+05:30"
     }
   ],
   "version": 2,

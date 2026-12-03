@@ -1452,6 +1452,17 @@
       "video_id": "20261203-175546-en-the-fake-bank-that-became-re",
       "status": "produced",
       "created": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "Why do prices end in .99, and where did the habit start?",
+      "question": "Why does everything cost 99 cents?",
+      "hook": "A penny less changed how stores sold everything.",
+      "angle": "A tiny story about a clerk who has to open the till to give one penny of change. It combines two real reasons, left-digit bias and a cash-handling story that is partly legend, and labels the legend as one.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261203-193758-en-the-99-pricing-origin",
+      "status": "produced",
+      "created": "2026-12-03T20:27+05:30"
     }
   ],
   "backlog": [
@@ -1634,36 +1645,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "Why do prices end in .99, and where did the habit start?",
-      "title": "Why Nothing Costs A Full Dollar",
-      "question": "Why does everything cost 99 cents?",
-      "hook": "A penny less changed how stores sold everything.",
-      "angle": "A tiny story about a clerk who has to open the till to give one penny of change. It combines two real reasons, left-digit bias and a cash-handling story that is partly legend, and labels the legend as one.",
-      "why_care": "People see .99 prices every day, and the real reason is stranger than 'it looks cheaper'.",
-      "payoff": "The penny of change was never really the point.",
-      "visual_moments": [
-        "A price tag flipping from $1.00 to $0.99 as the crowd surges in",
-        "A clerk ringing the till and handing out one penny",
-        "A giant '9' towering over a small '1'"
-      ],
-      "fact_status": "disputed",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks On Your Table",
-      "hook_type": "why",
-      "research_basis": "Evergreen. Left-digit bias is documented. The 'stop clerks pocketing cash' origin is commonly told but disputed, so frame it as 'legend says'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-01T07:31+05:30"
     },
     {
       "canonical_en": "Why is a 'sold out' sign so effective at making you buy (scarcity effect)?",
