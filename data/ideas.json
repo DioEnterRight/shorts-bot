@@ -1430,6 +1430,17 @@
       "video_id": "20261203-003903-en-term-deposits",
       "status": "produced",
       "created": "2026-12-03T02:03+05:30"
+    },
+    {
+      "canonical_en": "How a 25-year-old built a crate rental business for daily vegetable hawkers",
+      "question": "क्या बिना दुकान खोले प्लास्टिक के डब्बों से महीने की फिक्स्ड कमाई हो सकती है?",
+      "hook": "बिना एक भी दुकान खोले, इस लड़के ने प्लास्टिक के क्रेट किराये पर देकर हर महीने ₹42,000 कमा लिए!",
+      "angle": "R3 rental/asset model: Buying sturdy stackable plastic vegetable crates secondhand and renting them daily to micro-hawkers who cannot afford capital upfront.",
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261203-165302-hi-crate-rental-empire",
+      "status": "produced",
+      "created": "2026-12-03T17:53+05:30"
     }
   ],
   "backlog": [
@@ -1672,6 +1683,216 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-01T07:31+05:30"
+    },
+    {
+      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
+      "title": "Flex Banner Wala 🎪",
+      "question": "क्या चुनाव और शादियों के पुराने बैनर बारिश में किसी का सहारा बन सकते हैं?",
+      "hook": "इस 23 साल के लड़के ने शादी के फेंके हुए बैनरों से 30 दिनों में ₹45,000 कमा लिए!",
+      "angle": "R5 seasonal demand model: Collecting torn heavy-duty PVC flex banners after events, washing off graphics, and stitching durable waterproof tarpaulins before the rainy season.",
+      "why_care": "Thousands of massive plastic flex banners are thrown into landfills right after a 1-day marriage or political rally.",
+      "payoff": "जिस बैनर पर किसी की फोटो छपी थी, वही अब बारिश में गरीब का सामान बचा रहा है!",
+      "visual_moments": [
+        "Rahul pulling down giant discarded event banners off bamboo scaffolding",
+        "Washing flex sheets with water jets and cutting them into uniform rectangular tarps",
+        "Street vendor pulling a heavy waterproof sheet over his fruit cart just as rain starts pouring"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Upcycling PVC flex hoardings into protective waterproof covers in Indian markets",
+      "scores": {
+        "curiosity": 9,
+        "originality": 9,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
+      "title": "Nimbu Peel Wala 🍋",
+      "question": "क्या सड़कों पर फेंके गए नींबू के छिलके किसी की किस्मत बदल सकते हैं?",
+      "hook": "इस 22 साल के लड़के ने फेंके हुए नींबू के छिलकों से 45 दिनों में ₹38,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Transforming discarded citrus waste from roadside juice stalls into natural bio-enzyme cleaning solution for local restaurants.",
+      "why_care": "Everyone sees juice vendors dumping mountains of lemon skins daily without realizing citrus oil extracts command high value.",
+      "payoff": "जो लोग छिलके फेंकने पर हंसते थे, आज वही उससे क्लीनर खरीद रहे हैं!",
+      "visual_moments": [
+        "Rohit collecting heavy sacks of crushed lemons while juice vendor chuckles",
+        "Fermenting jars with jaggery bubbling up on a garage shelf",
+        "Splashing sparkling clean tiles in a restaurant kitchen with spray bottle"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Citrus peel bio-enzyme fermentation micro-enterprises in urban India",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 24-year-old crushed discarded clay tea cups into Surkhi powder for plant nurseries",
+      "title": "Kullad Reuse Wala 🏺",
+      "question": "क्या चाय पीने के बाद फेंके गए कुल्हड़ से बिजनेस खड़ा हो सकता है?",
+      "hook": "इस लड़के ने चाय के फेंके हुए कुल्हड़ से 40 दिनों में ₹28,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Collecting single-use baked clay cups from railway tea shops and pulverizing them into porous terracool soil mix for bonsai and pot lovers.",
+      "why_care": "Kullhad tea is everywhere in India, but millions of broken clay pieces clutter roadside dustbins.",
+      "payoff": "जिस कुल्हड़ को लोग ज़मीन पर पटक कर फोड़ते थे, वही अब महंगे पौधों की जान बचा रहा है!",
+      "visual_moments": [
+        "Kunal picking up discarded red terracotta cups outside a busy station",
+        "A mechanical manual crusher smashing cups into brick-red granular dust",
+        "Local nursery manager joyfully mixing red clay grit into potted succulent soil"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Crushed pottery scrap (Surkhi) applications in horticulture substrate mix",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 23-year-old turned trimmed radish greens from Mandis into high-protein poultry feed powder",
+      "title": "Mooli Patta Wali 🥬",
+      "question": "क्या सब्जी मंडी के कचरे की पत्तियां महीने का ₹32,000 दिला सकती हैं?",
+      "hook": "इस लड़की ने मंडी में फेंकी जाने वाली मूली की पत्तियों से 30 दिनों में ₹32,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Collecting stripped mooli greens discarded by buyers at wholesale vegetable markets, solar-drying and grinding them into nutrient feed.",
+      "why_care": "Shoppers routinely snap off radish greens at stalls, leaving heaps of fresh biomass that Mandi workers clear as garbage.",
+      "payoff": "मंडी के व्यापारी जो पत्ता फेंकते थे, अब उसी का पाउडर अपने पोल्ट्री फार्म के लिए मँगवा रहे हैं!",
+      "visual_moments": [
+        "Ananya gathering green leaves off the Mandi floor into bamboo baskets",
+        "Spreading green sheets under solar drying mesh racks on a rooftop",
+        "Grinding dried crispy leaves into fine bright green powder"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Dehydrated leaf meal manufacturing from vegetable market waste",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 20-year-old collected leftover shrine candle wax to craft scented jar candles",
+      "title": "Mombatti Wali 🕯️",
+      "question": "क्या मंदिरों और मजारों की बची हुई मोमबत्तियां नया कारोबार बना सकती हैं?",
+      "hook": "इस लड़की ने धार्मिक स्थलों की बची हुई मोमबत्तियों से 30 दिनों में ₹34,000 कमा लिए!",
+      "angle": "R2 evening/monthly collection model: Scrape leftover unburned wax stubs from shrine steps after closing hours, filter, scent, and pour into festive glass jars.",
+      "why_care": "Tons of paraffin wax drip and freeze onto altar floors daily, only to be scraped off into rubbish bags by sweepers.",
+      "payoff": "मंदिर के फर्श से उठाया मोम अब कैफ़े की मेज़ पर जल रहा है!",
+      "visual_moments": [
+        "Neha scraping hardened yellow wax drips off stone steps into a tin bucket",
+        "Melting raw wax in a double boiler and straining out burnt wick threads",
+        "Pouring clear golden wax into sleek glass jars with cotton wicks"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Recycled paraffin wax processing for artisanal candle making",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 22-year-old collected sawdust from carpenter shops to make hamster and nursery bedding pellets",
+      "title": "Lakdi Bhoosa Wala 🪵",
+      "question": "क्या बढ़ई की दुकान की धूल से कोई हजारों रुपये कमा सकता है?",
+      "hook": "इस लड़के ने कारपेंटर की दुकान के कचरे से 50 दिनों में ₹36,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Collecting fine teak and pine sawdust sweeps from furniture clusters and pressing them into moisture-absorbing animal bedding and nursery mulch.",
+      "why_care": "Carpenters pay municipality cleaners to haul away heavy bags of fine sawdust every week.",
+      "payoff": "बढ़ई जो भूसे को आग लगाने जा रहा था, अब वही उससे पैसे कमा रहा है!",
+      "visual_moments": [
+        "Aman sweeping thick yellow wood dust off a carpenter shop floor",
+        "Sifting sawdust through fine wire mesh and packing it into transparent compression bags",
+        "Pet shop owner replacing dirty cage lining with fresh pine-scented wood pellets"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Sawdust briquetting and pet bedding supply chains from Indian woodworking hubs",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
+    },
+    {
+      "canonical_en": "How a 24-year-old collected spent coffee grounds from cafes to sell organic plant fertilizer packs",
+      "title": "Coffee Waste Wali ☕",
+      "question": "क्या कॉफ़ी की बची हुई तलछट से कोई पौधों की खाद का बिज़नेस बना सकता है?",
+      "hook": "इस लड़की ने कैफ़े के फेंके हुए कॉफ़ी वेस्ट से 45 दिनों में ₹40,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Partnering with urban coffee shops to take wet spent coffee grounds, solar-drying them, and blending with nitrogen-rich compost for home gardeners.",
+      "why_care": "Urban cafes dump kilograms of nitrogen-dense espresso pucks directly into wet trash bins daily.",
+      "payoff": "कैफ़े वाले जो कचरा समझते थे, अब खुद अपने इंडोर प्लांट्स के लिए वही खाद खरीद रहे हैं!",
+      "visual_moments": [
+        "Priya collecting heavy wet buckets of espresso grounds from barista counters",
+        "Drying dark brown coffee powder on long tables under sunny mesh tents",
+        "Bagging nitrogen-rich dark plant food with sleek eco-friendly paper packaging"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Waste to Wealth India",
+      "hook_type": "paradox",
+      "research_basis": "Spent coffee grounds (SCG) soil conditioner and compost marketing",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-03T17:53+05:30"
     }
   ]
 }
