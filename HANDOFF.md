@@ -31,6 +31,16 @@
 | FFD | 66a7e8a | edge down -> whole skit on Kokoro, narrator stays Gemini |
 | FFD | b8f1ac9 | review: chain = own job, NEW-id count, no token next to pip; late_minutes 150 (no 2 posts 10 min apart) |
 
+## Stop-hook loop (2026-12-03 09:20 UTC)
+- Blocker = the `/goal` condition ("Overnight Autonomous Execution Prompt"): a built-in, model-judged Stop check kept in the session
+  (transcript `goal_status`), not a file. It wants zero open items; cron outage / Claude limit / denied Post can't be closed -> loops.
+  It cannot be edited or cleared by Claude. Owner ends it with `/goal clear`. Next time: goal = things Claude can finish in code.
+- File Stop hook `~/.claude/stop-hook-git-check.sh` (cloud env, via `~/.claude/launcher-settings.json`) is fine: exits 0 when
+  `stop_hook_active` is true and when the tree is clean + pushed. Dry-run: active=true -> 0; clean repo -> 0; dirty + active=false -> 2.
+- No Stop hook in shorts-bot (`.claude/settings.json` has only UserPromptSubmit). Nothing to make idempotent there.
+- Set `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=20` in `~/.claude/settings.json` `env` (container-only, not in repo; default 8).
+  Note: a higher cap lets the goal loop run longer before the override; `/goal clear` is the real fix.
+
 ## Verified
 - Tests: shorts-bot 154 offline + slow kit gates; roblox 66; FFD 138. pyflakes clean (toon2d unused imports left: emergency engine).
   actionlint clean on changed workflows. npm audit 0 (kit, roblox after terser, FFD); pip-audit clean.
