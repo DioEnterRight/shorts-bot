@@ -1,5 +1,5 @@
-# STATE_NOW — 2026-12-03 (overnight cloud run). Short. Overwrite freely.
-Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + state files).
+# STATE_NOW — 2026-12-03 (overnight cloud run, + morning round). Short. Overwrite freely.
+Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md. Owner merged claude-state into main (#54/#55): state files live on both; bot Claude calls skip .claude toolkit (BOT_ISOLATION).
 
 ## Live (pushed to main, CI green — see HANDOFF for SHAs)
 - shorts-bot: kit ocean (G1), particles rain/snow/dust/steam (G3) + plan beat `weather`, window shafts + sky rays (G4),
@@ -20,8 +20,8 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + 
 - data/history.json: storyboard "kit", voice_engine gemini/edge.
 
 ## Open loops
-- [claude] 3D gaps left: G2 asset packs (kenney.nl/quaternius.com BLOCKED by cloud network -> user allows hosts or PC session downloads),
-  G6 transitions, G7 smooth ramp, G9 extreme-angle poses, G10 wet reflections, G11 night body light. 13_REFERENCE_BLUEPRINT §10.
+- [claude] 3D gaps: DONE G1 G3 G4 G5 G8 G10 G11, G6 part (relight), G7 measured no-change. LEFT: G2 (kenney.nl 403s non-browser
+  clients -> [user] download Graveyard/Pirate CC0 kits on PC), G6 pass-through + section set, G9 lying poses (gates assume upright).
 - [claude] Brief at 39.6k of 40k (EN): any new plan-format text must be paid for (trim elsewhere).
 - [claude] Gemini quota ~10/day shared by 26 videos/day -> most fall to edge. Watch "Gemini TTS failed ... 429".
 - [user] FFD IG Page token (never-expiring) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.
