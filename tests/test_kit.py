@@ -360,3 +360,16 @@ def test_beat_weather_falls_outdoors_only_and_carries_on(vdir, plan):
     st = files["set.tsx"]
     assert "const WX: [number, string][] = [[S('b01'), ''], [S('b02'), 'snow'], [S('b03'), ''], [S('b05'), 'snow'], [S('b07'), '']];" in st
     assert "weather={!!wx(f)}" in st and "<Fx kind={wx(f) as FxKind}" in st
+
+
+def test_relight_changes_the_light_inside_a_beat(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G6: 'by nightfall' inside one shot. The light switches mid-beat under an 8-frame dissolve
+    (a quick time-lapse) and stays for the next beats."""
+    p = copy.deepcopy(plan)
+    p["beats"][4]["relight"] = {"light": "night", "at": 1.0}
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == []
+    look = files["look.ts"]
+    assert "[R.b05 + 1.00, 'night']" in look and "[R.b05 + 1.00, 8]" in look
+    tod = look.split("export const TOD")[1].split("\n")[0]
+    assert tod.index("'night'") < len(tod) and "'day']" not in tod.split("'night'")[1]   # nothing switches back by itself
