@@ -3059,6 +3059,25 @@
       "tag": "vid-20261203-193758-en-the-99-pricing-origin",
       "status": "queued",
       "created": "2026-12-03T20:27+05:30"
+    },
+    {
+      "id": "20261203-215522-hi-reply-guilt-psychology",
+      "title": "Reply Karne Ka Guilt",
+      "topic": "reply guilt psychology",
+      "canonical_en": "Why do we feel guilty when we don't reply to a text immediately?",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "ये फ़ोन गैजेट नहीं, आपकी सोशल करेंसी का बैंक है।",
+      "duration": 43.17,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261203-215522-hi-reply-guilt-psychology",
+      "status": "queued",
+      "created": "2026-12-03T22:44+05:30"
     }
   ],
   "version": 2,

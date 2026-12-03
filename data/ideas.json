@@ -1463,6 +1463,17 @@
       "video_id": "20261203-193758-en-the-99-pricing-origin",
       "status": "produced",
       "created": "2026-12-03T20:27+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel guilty when we don't reply to a text immediately?",
+      "question": "Kya aapko bhi lagta hai ki late reply karna ek gunah hai?",
+      "hook": "Aapka phone sirf ek gadget nahi, aapki social currency ka bank hai.",
+      "angle": "Uses the concept of 'social debt' and 'response time anxiety' to explain why immediate replies are expected in modern Indian digital culture, framing it as a psychological trap.",
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261203-215522-hi-reply-guilt-psychology",
+      "status": "produced",
+      "created": "2026-12-03T22:44+05:30"
     }
   ],
   "backlog": [
@@ -2095,6 +2106,66 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "Why do Indian banks charge high fees for 'zero balance' accounts that are supposed to be free?",
+      "title": "Zero Balance Ka Asli Khilafa",
+      "question": "Zero balance account mein paise nahi hain, phir bank humein kyun jhelata hai?",
+      "hook": "Aapka 'Zero Balance' account bank ke liye ek chhota sa loan hai.",
+      "angle": "Explains the concept of float and operational costs vs. the RBI's Basic Savings Bank Deposit Account (BSBDA) mandate, showing why banks still push for it despite the 'zero' label.",
+      "why_care": "Every Indian student/worker has one; knowing they are technically 'free' but operationally costly explains the hidden fees or minimum balance warnings.",
+      "payoff": "Bank ko paise nahi, bas aapka data aur future customer banne ki umeed chahiye.",
+      "visual_moments": [
+        "A cartoon bank vault labeled 'Zero' but filled with digital data streams instead of gold.",
+        "A student opens an account, the balance stays at 0, but a small 'Data Coin' pops out and flies to the bank's CEO.",
+        "A split screen: Left side shows 'Free Account', Right side shows 'Cost: ₹500/year processing'."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Bank Ke Raaz",
+      "hook_type": "paradox",
+      "research_basis": "RBI guidelines on BSBDA (Basic Savings Bank Deposit Account) and standard banking operational cost structures.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-03T22:44+05:30"
+    },
+    {
+      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
+      "title": "Chhota Bag, Bada Bill",
+      "question": "Kyun ek chhota sa bag ₹50,000 ka hota hai, jabki bada ₹30,000 ka?",
+      "hook": "Jitna chhota hai, utna mehnga hai. Yeh physics nahi, psychology hai.",
+      "angle": "Explains the Veblen Effect and 'scarcity value' in the context of Indian luxury consumption, showing how size inversely correlates with perceived exclusivity.",
+      "why_care": "Helps viewers understand the hidden logic behind luxury pricing, which is increasingly relevant as aspirational spending rises in India.",
+      "payoff": "Aap bag nahi khareedte, aap apni status khareedte hain.",
+      "visual_moments": [
+        "Two bags on a shelf: one tiny, one huge. The tiny one has a price tag of ₹50,000, the huge one ₹30,000.",
+        "A crowd of people pointing at the tiny bag, their eyes turning into dollar signs.",
+        "A split screen: Left shows the tiny bag being carried by a model, Right shows the huge bag being used to carry groceries, looking 'uncool'."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "versus",
+      "series": "Price Puzzles",
+      "hook_type": "paradox",
+      "research_basis": "Economic concepts of Veblen goods and perceived value in luxury markets.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-03T22:44+05:30"
     }
   ]
 }
