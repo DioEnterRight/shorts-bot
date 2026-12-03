@@ -25,10 +25,14 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'hero_hustler' | 'hero_check' | 'hero_girl' | 'chaiwala' | 'thelewala' | 'dhaba_owner' | 'contractor' | 'aadhati' | 'aunty' | 'village_women'
   | 'nursery_owner' | 'elder_farmer' | 'uncle_shirt'
   | 'kirana_owner' | 'auto_driver' | 'indian_cop' | 'bank_babu' | 'dadi' | 'sabziwali' | 'student' | 'delivery_boy' | 'bachcha' | 'bachchi'
+  | 'pandit' | 'masterji' | 'doctor_sahab' | 'nurse_didi' | 'chowkidar' | 'naai' | 'darzi' | 'doodhwala' | 'sahukar' | 'makaan_malik'
+  | 'mummy' | 'papa' | 'dadaji' | 'techie' | 'office_boss'
   // extra Western period cast for the English skill
   | 'captain' | 'sailor' | 'widow' | 'doctor' | 'judge' | 'salaryman' | 'showman'
   | 'robber' | 'robber2' | 'robber3' | 'detective' | 'scientist' | 'reporter' | 'teller' | 'chef' | 'executive' | 'waiter'
-  | 'pirate' | 'tycoon' | 'girl';
+  | 'pirate' | 'tycoon' | 'girl'
+  | 'firefighter' | 'soldier' | 'mailman' | 'lawyer' | 'accountant' | 'businessman' | 'mayor' | 'miner' | 'fisherman' | 'builder'
+  | 'artist' | 'librarian' | 'guard' | 'bartender' | 'taxi_driver' | 'farmer';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'gandhi' | 'pagdi' | 'tophat' | 'chef' | 'tricorn' | 'hardhat' | 'bandana' | 'beret';
@@ -110,6 +114,39 @@ export const LOOKS: Record<Who, Look> = {
   sabziwali: {skin: '#9a5e38', hair: '#1c1418', hairStyle: 'bun', outfit: 'saree', main: '#5aa04a', second: '#f2c23a', accent: '#d0432f', scale: 0.96, shoe: '#5a3a24'},
   student: {skin: '#b87a4e', hair: '#1c1418', hairStyle: 'slick', outfit: 'shirt', main: '#f4f1ea', second: '#f4f1ea', accent: '#3a78c0', check: '#3a78c0', pants: '#3a3a48', scale: 0.92, shoe: '#2a1d1a'},
   delivery_boy: {skin: '#a86a40', hair: '#1c1418', hairStyle: 'slick', hat: 'cap', hatCol: '#e2683f', outfit: 'shirt', main: '#e2683f', second: '#f4f1ea', accent: '#2a2630', check: '#c8542f', pants: '#3a3a48', scale: 0.95, shoe: '#2a1d1a'},
+  // ---- 16 more English (12-03 goal: much more variety; costume = identity, one character design) ----
+  firefighter: {skin: '#f0d2b6', hair: '#3a2a22', hairStyle: 'part', hat: 'hardhat', hatCol: '#c8322a', outfit: 'suit', main: '#3a3530', second: '#e8c040', accent: '#e8c040', pants: '#3a3530', mustache: true, wide: 1.1, shoe: '#16161c'},
+  soldier: {skin: '#e8c4a4', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#5a6a3a', outfit: 'suit', main: '#5a6a3a', second: '#e8e0c8', accent: '#3a4428', pants: '#4a5832', shoe: '#2a1d1a'},
+  mailman: {skin: '#f2d6bd', hair: '#5a3a26', hairStyle: 'part', hat: 'cap', hatCol: '#2f4f8a', outfit: 'shirt', main: '#7aa0d0', second: '#f4f1ea', accent: '#2f4f8a', check: '#6890c4', pants: '#2f4f8a', shoe: '#2a1d1a'},
+  lawyer: {skin: '#f4dcc6', hair: '#2a2024', hairStyle: 'part', outfit: 'suit', main: '#2e2e3a', second: '#f8f4ea', accent: '#6a2a8a', pants: '#2e2e3a', glasses: true, shoe: '#16161c'},
+  accountant: {skin: '#f8e6d6', hair: '#4a3a2a', hairStyle: 'bun', outfit: 'dress', main: '#6a7a8a', second: '#f4ead6', accent: '#2c3449', glasses: true, shoe: '#2a1d1a'},
+  businessman: {skin: '#f0d8c2', hair: '#1c1418', hairStyle: 'slick', outfit: 'suit', main: '#22304e', second: '#f8f4ea', accent: '#c8a03a', pants: '#22304e', wide: 1.05, shoe: '#16161c'},
+  mayor: {skin: '#f4dcc6', hair: '#d8d4dc', hairStyle: 'part', hat: 'tophat', hatCol: '#26242c', hatBand: '#b2391f', outfit: 'suit', main: '#5a2a2a', second: '#f8f4ea', accent: '#d8b040', pants: '#2a2230', mustache: true, wide: 1.18, shoe: '#16161c'},
+  miner: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'hardhat', hatCol: '#e8b030', outfit: 'overalls', main: '#c8b8a0', second: '#5a5a62', accent: '#e8b030', bigArms: true, mustache: true, wide: 1.12, shoe: '#2a1d1a'},
+  fisherman: {skin: '#e2b48e', hair: '#e6e2dc', hairStyle: 'part', hat: 'bandana', hatCol: '#e8c030', outfit: 'overalls', main: '#e8d8b8', second: '#e8c030', accent: '#2f6f73', mustache: true, wide: 1.08, shoe: '#3a2620'},
+  builder: {skin: '#f0d0b2', hair: '#3a2a22', hairStyle: 'part', hat: 'hardhat', hatCol: '#e8742a', outfit: 'overalls', main: '#f4ead6', second: '#3a5a9a', accent: '#e8742a', bigArms: true, wide: 1.15, shoe: '#2a1d1a'},
+  artist: {skin: '#f8e6d6', hair: '#7a3b22', hairStyle: 'wave', hat: 'beret', hatCol: '#b2391f', outfit: 'shirt', main: '#f4ead6', second: '#f4ead6', accent: '#2f6f73', check: '#d8c8a8', pants: '#2c3449', shoe: '#2a1d1a'},
+  librarian: {skin: '#f6e0cc', hair: '#8a8a96', hairStyle: 'bun', outfit: 'dress', main: '#4a6a5a', second: '#f4ead6', accent: '#2a4a3a', lace: true, glasses: true, scale: 0.97, shoe: '#2a1d1a'},
+  guard: {skin: '#e8c4a4', hair: '#1c1418', hairStyle: 'part', hat: 'cap', hatCol: '#1e1e26', outfit: 'suit', main: '#1e1e26', second: '#f8f4ea', accent: '#1e1e26', pants: '#1e1e26', mustache: true, wide: 1.15, shoe: '#16161c'},
+  bartender: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'slick', outfit: 'vest', main: '#7a2a2a', second: '#f8f4ea', accent: '#1e1e26', pants: '#1e1e26', shoe: '#16161c'},
+  taxi_driver: {skin: '#dcae8c', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#e8c030', outfit: 'shirt', main: '#e8d8b8', second: '#e8d8b8', accent: '#2a2630', check: '#e8c030', pants: '#3a3a48', mustache: true, shoe: '#2a1d1a'},
+  farmer: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'boater', hatCol: '#e8c878', hatBand: '#7a3b22', outfit: 'overalls', main: '#d0532f', second: '#4f7fa0', accent: '#e8c878', bigArms: true, wide: 1.08, shoe: '#5a3a22'},
+  // ---- 15 more Hindi (12-03 goal): everyday India, same character design ----
+  pandit: {skin: '#b07448', hair: '#1c1418', hairStyle: 'part', outfit: 'kurta', main: '#ef8a2a', second: '#f4f1ea', accent: '#c9372a', lungi: '#f4f1ea', check: '#f4f1ea', wide: 1.08, shoe: '#5a3a24'},
+  masterji: {skin: '#b4764a', hair: '#d8d4dc', hairStyle: 'part', outfit: 'shirt', main: '#f4f1ea', second: '#f4f1ea', accent: '#5a4a3a', check: '#d8d0c0', pants: '#5a4a3a', glasses: true, mustache: true, shoe: '#3a2620'},
+  doctor_sahab: {skin: '#b87a4e', hair: '#1c1418', hairStyle: 'part', outfit: 'suit', main: '#f4f1ea', second: '#dfe8ee', accent: '#2f6f73', pants: '#3a3a46', glasses: true, shoe: '#2a1d1a'},
+  nurse_didi: {skin: '#b87a4e', hair: '#1c1418', hairStyle: 'bun', hat: 'cloche', hatCol: '#f8f4ea', hatBand: '#3a78c0', outfit: 'dress', main: '#f4f1ea', second: '#3a78c0', accent: '#3a78c0', scale: 0.96, shoe: '#f4f1ea'},
+  chowkidar: {skin: '#9a5e38', hair: '#1c1418', hairStyle: 'part', hat: 'cap', hatCol: '#2a3a5a', outfit: 'shirt', main: '#3a4a6a', second: '#f4f1ea', accent: '#c8a03a', check: '#34445f', pants: '#2a3a5a', mustache: true, wide: 1.1, shoe: '#16161c'},
+  naai: {skin: '#a86a40', hair: '#1c1418', hairStyle: 'slick', outfit: 'shirt', main: '#f4f1ea', second: '#f4f1ea', accent: '#3a78c0', check: '#e8e4dc', pants: '#3a5a9a', mustache: true, shoe: '#2a1d1a'},
+  darzi: {skin: '#b07448', hair: '#e6e2dc', hairStyle: 'part', hat: 'gandhi', hatCol: '#f4f1ea', outfit: 'kurta', main: '#7ab0e0', second: '#f4f1ea', accent: '#e8c030', pants: '#f4f1ea', glasses: true, scale: 0.96, shoe: '#3a2620'},
+  doodhwala: {skin: '#9a5e38', hair: '#1c1418', hairStyle: 'part', hat: 'pagdi', hatCol: '#f4f1ea', outfit: 'kurta', main: '#f4f1ea', second: '#f4f1ea', accent: '#c9a26a', lungi: '#e8e0d0', check: '#e8e0d0', mustache: true, wide: 1.1, shoe: '#5a3a24'},
+  sahukar: {skin: '#b4764a', hair: '#d8d4dc', hairStyle: 'part', hat: 'gandhi', hatCol: '#f4f1ea', outfit: 'kurta', main: '#e8c878', second: '#f4f1ea', accent: '#8a6a2a', pants: '#f4f1ea', glasses: true, mustache: true, wide: 1.22, shoe: '#5a3a24'},
+  makaan_malik: {skin: '#b07448', hair: '#2a2024', hairStyle: 'part', outfit: 'kurta', main: '#a0704a', second: '#f4f1ea', accent: '#5a3a24', pants: '#f4f1ea', glasses: true, mustache: true, wide: 1.18, shoe: '#3a2620'},
+  mummy: {skin: '#b87a4e', hair: '#1c1418', hairStyle: 'bun', outfit: 'saree', main: '#c9372a', second: '#f2c23a', accent: '#f2c23a', wide: 1.04, shoe: '#7a3b22'},
+  papa: {skin: '#b4764a', hair: '#2a2024', hairStyle: 'part', outfit: 'shirt', main: '#f4f1ea', second: '#f4f1ea', accent: '#5a4a3a', check: '#c8d4e0', pants: '#5a4a3a', glasses: true, mustache: true, wide: 1.1, shoe: '#2a1d1a'},
+  dadaji: {skin: '#a86a40', hair: '#f4f1ea', hairStyle: 'part', outfit: 'kurta', main: '#f4f1ea', second: '#f4f1ea', accent: '#c9a26a', pants: '#f4f1ea', glasses: true, mustache: true, scale: 0.95, shoe: '#5a3a24'},
+  techie: {skin: '#b87a4e', hair: '#1c1418', hairStyle: 'slick', outfit: 'shirt', main: '#2a2a36', second: '#f4f1ea', accent: '#3a78c0', check: '#34343f', pants: '#3a5a9a', glasses: true, shoe: '#e8e8e8'},
+  office_boss: {skin: '#b4764a', hair: '#2a2024', hairStyle: 'slick', outfit: 'suit', main: '#3a3a46', second: '#f4f1ea', accent: '#c9372a', pants: '#3a3a46', mustache: true, wide: 1.15, shoe: '#16161c'},
 };
 /** per-video costume: a new character id that keeps a base character's design (head, proportions) and changes only
  *  clothes / accessories (stories register them from their stage file) */

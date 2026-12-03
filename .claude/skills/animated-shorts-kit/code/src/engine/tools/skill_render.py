@@ -33,8 +33,8 @@ EXPR = {  # skill expression -> kit expression
     'laugh': 'laugh', 'shock': 'shock', 'proud': 'proud', 'neutral': 'neutral', 'smug': 'smug', 'angry': 'angry', 'furious': 'rage',
     'scream': 'scared', 'grin': 'grin', 'sly': 'sly', 'calm': 'closed'}
 EN_ROLE = {'owner': 'man', 'rival': 'showman', 'boss': 'banker', 'worker': 'mechanic', 'clerk': 'youngman', 'cop': 'cop', 'captain': 'captain',
-           'cook': 'baker', 'pirate': 'sailor', 'widow': 'widow', 'doctor': 'doctor', 'neighbour': 'woman', 'kid': 'kid', 'official': 'judge',
-           'banker': 'banker', 'robber': 'shopper2', 'customer': 'shopper', 'narrator_you': 'youngman'}
+           'cook': 'chef', 'pirate': 'pirate', 'widow': 'widow', 'doctor': 'doctor', 'neighbour': 'woman', 'kid': 'kid', 'official': 'judge',
+           'banker': 'banker', 'robber': 'robber', 'customer': 'shopper', 'narrator_you': 'youngman'}
 ROBBER_ROLES = {'robber', 'thief', 'burglar', 'gang', 'chor', 'daku', 'lutera'}
 ROBBER_LOOK = {'outfit': 'suit', 'main': '#3a3a48', 'second': '#e8e0d0', 'accent': '#2a2630', 'pants': '#2a2a34', 'hat': 'beret', 'hatCol': '#2a2630', 'mask': True}
 SPARE = ['youngman', 'woman', 'oldman', 'shopper', 'teacher', 'mechanic', 'nurse', 'paperboy', 'rancher', 'magee']
@@ -128,7 +128,8 @@ def cast_map(script, lang):
     vis = ' '.join((b.get('visual') or '') for b in (script.get('scenes') or script.get('beats') or []))
     for c in list(script.get('cast', [])):
         for k in range(2, group_size(c['role'], vis) + 1):
-            pool = [w for w in (SPARE_HI if lang == 'hi' else SPARE) if w not in used]
+            gang = ['robber2', 'robber3'] if out.get(c['role']) == 'robber' else []   # a robber gang: the masked robber ids first
+            pool = [w for w in gang + (SPARE_HI if lang == 'hi' else SPARE) if w not in used and w in planc.WHO]
             if pool:
                 used.add(pool[0]); out[f"{c['role']}_{k}"] = pool[0]
     return out
@@ -375,7 +376,7 @@ def build_plan(tl, script, lang):
                     q[b_] = cos[b_]
             costumes[c['role']] = q
     for c in script.get('cast', []):   # a robber nobody dressed still reads as a robber: dark clothes, cap, eye mask
-        if c.get('role') in cast and c['role'] in ROBBER_ROLES and c['role'] not in costumes:
+        if c.get('role') in cast and c['role'] in ROBBER_ROLES and c['role'] not in costumes and not cast[c['role']].startswith('robber'):
             costumes[c['role']] = dict(ROBBER_LOOK)
     for r in list(cast):
         base = re.sub(r'_\d$', '', r)

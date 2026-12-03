@@ -1,7 +1,8 @@
-# Character bank — 63 characters (English cast 40, Hindi cast 23)
+# Character bank — 94 characters (English cast 56, Hindi cast 38)
 
 All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark stick limbs, ball hands, dark warm ink outline (#241726) heavier on the lower edge, body ~1.5–2 heads, costume = identity. Exact colours/shapes live in `code/src/engine/chars/charparts.ts` (LOOKS + SHAPES); the rig (walk, grip a cart, carry a basket, gaze, 30 expressions, mouth shapes) is `rig3d.tsx` + `card/`.
 The director gets ONLY its language's table (`pipeline/studio.py` director_brief): English videos cast from the English table, Hindi videos from the Hindi table — never mixed (M50).
+No guessing: `roles.json` maps the words a narration uses ("the banker", "three robbers", "chaiwala") to these ids; code tells the director and fixes the plan (`pipeline/casting.py`).
 
 ## English cast
 | # | id | role | age | costume | shape |
@@ -46,6 +47,22 @@ The director gets ONLY its language's table (`pipeline/studio.py` director_brief
 | 38 | `pirate` | Pirate captain | adult man | black tricorn with gold band, red coat-suit, mustache | wide |
 | 39 | `tycoon` | Millionaire tycoon | elderly man | black top hat, black suit, gold tie, glasses, mustache | wide |
 | 40 | `girl` | Kid (girl) | child | bob hair, pink dress with dots | round, big head, small body |
+| 41 | `firefighter` | Firefighter | adult man | red hard hat, dark coat, yellow tie, mustache | wide |
+| 42 | `soldier` | Soldier | adult man | olive cap, olive uniform | ball |
+| 43 | `mailman` | Mailman / postman | adult man | blue cap, light blue shirt, blue trousers | ball |
+| 44 | `lawyer` | Lawyer / attorney | adult man | charcoal suit, purple tie, glasses | ball |
+| 45 | `accountant` | Accountant / bookkeeper | adult woman | slate-grey dress, hair bun, glasses | round egg |
+| 46 | `businessman` | Businessman / CEO | adult man | navy suit, gold tie, slick hair | ball |
+| 47 | `mayor` | Mayor / politician | elderly man | black top hat, maroon suit, gold tie, mustache | wide |
+| 48 | `miner` | Miner | adult man | yellow hard hat, grey overalls, big arms, mustache | wide |
+| 49 | `fisherman` | Fisherman | elderly man | yellow bandana, yellow overalls, white hair, mustache | wide |
+| 50 | `builder` | Construction worker | adult man | orange hard hat, blue overalls, big arms | wide |
+| 51 | `artist` | Artist / painter | adult woman | red beret, wavy hair, cream shirt | round egg |
+| 52 | `librarian` | Librarian | elderly woman | green dress with lace, grey bun, glasses | soft, a bit smaller |
+| 53 | `guard` | Security guard | adult man | black cap, black uniform, mustache | wide |
+| 54 | `bartender` | Bartender | adult man | maroon vest, bow tie, white shirt | ball |
+| 55 | `taxi_driver` | Taxi / cab driver | adult man | yellow cap, yellow check shirt, mustache | ball |
+| 56 | `farmer` | Farmer | adult man | straw hat, red shirt, blue overalls, big arms | wide |
 
 ## Hindi cast
 | # | id | role | age | costume | shape |
@@ -73,9 +90,24 @@ The director gets ONLY its language's table (`pipeline/studio.py` director_brief
 | 21 | `delivery_boy` | Delivery rider | young man | orange cap, orange T-shirt | ball |
 | 22 | `bachcha` | Kid (boy) | child | white school shirt, navy shorts | round, big head, small body |
 | 23 | `bachchi` | Kid (girl) | child | orange frock with yellow dots, hair bun | round, big head, small body |
+| 24 | `pandit` | Priest (pandit) | adult man | saffron kurta, white dhoti | wide |
+| 25 | `masterji` | Teacher (masterji) | elderly man | white shirt, brown trousers, grey hair, glasses, mustache | ball |
+| 26 | `doctor_sahab` | Doctor | adult man | white coat, glasses | ball |
+| 27 | `nurse_didi` | Nurse | adult woman | white nurse cap with blue band, white dress | round egg |
+| 28 | `chowkidar` | Watchman / security guard | adult man | navy cap, navy uniform shirt, mustache | wide |
+| 29 | `naai` | Barber | adult man | white shirt, blue trousers, mustache | ball |
+| 30 | `darzi` | Tailor | elderly man | white Gandhi cap, light blue kurta, glasses | ball, a bit smaller |
+| 31 | `doodhwala` | Milkman | adult man | white pagdi, white kurta and dhoti, mustache | wide |
+| 32 | `sahukar` | Moneylender | elderly man | white Gandhi cap, yellow kurta, glasses, mustache, big | wide |
+| 33 | `makaan_malik` | Landlord uncle | adult man | brown kurta, glasses, mustache, big | wide |
+| 34 | `mummy` | Mother | adult woman | red saree with yellow border, bun | soft |
+| 35 | `papa` | Father | adult man | white shirt, brown trousers, glasses, mustache | wide |
+| 36 | `dadaji` | Grandfather | elderly man | white kurta-pyjama, white hair, glasses, mustache | ball, a bit smaller |
+| 37 | `techie` | Software engineer | young man | dark shirt, jeans, glasses, white sneakers | ball |
+| 38 | `office_boss` | Office boss / manager | adult man | charcoal suit, red tie, mustache, big | wide |
 
 ## Make your own
 Copy any entry in LOOKS (`code/src/engine/chars/charparts.ts`) and change: hat (fedora/cloche/cap/boater/gandhi/pagdi/tophat/chef/tricorn/hardhat/bandana/beret), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid/kurta/saree/shirt/hustle), main/second/accent colours, glasses, mustache, mask (domino eye mask), apron, dots, check, lungi, dupatta, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type AND a row to its language table above.
 A plan changes clothes per video without a new id: `costumes` (09_PLAN_FORMAT).
 
-Expressions: 30 (`Expr3` in `code/src/engine/chars/face3d.ts`); actions: 52 (`Act3` in `rig3d.tsx`). The engine's full cast (63 ids) is `Who` in charparts.ts.
+Expressions: 30 (`Expr3` in `code/src/engine/chars/face3d.ts`); actions: 52 (`Act3` in `rig3d.tsx`). The engine's full cast (94 ids) is `Who` in charparts.ts.

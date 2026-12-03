@@ -120,6 +120,8 @@ studio:
   claude_model: sonnet      # Claude director (sonnet = cheap + good, opus = best)
   claude_effort: medium     # low / medium / high thinking for the director (higher = more tokens)
   repair_rounds: 3          # rounds of remaining problems sent back to the director
+  exact_cast: hint          # people the narration names get exact cast ids (library/characters/roles.json): hint = a
+                            # still-missing person is a CAST warning; strict = a plan problem the director must fix
   autofix_rounds: 24        # before any model is asked: code retries failing camera keys / moves people (free, ~10 s each)
   waive_max: 2              # gate glitches this short (checked frames, ~2 frames each) are waived the kit's way, with a reason
   rescue: true              # when the director can't pass the checks, rescue_model takes over before 2D

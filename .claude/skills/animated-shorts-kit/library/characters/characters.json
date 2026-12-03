@@ -360,6 +360,150 @@
     "code": "code/engine/chars/charparts.ts → LOOKS['girl'], SHAPES['girl']"
   },
   {
+    "id": "firefighter",
+    "language": "en",
+    "role": "Firefighter",
+    "age": "adult man",
+    "costume": "red hard hat, dark coat, yellow tie, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['firefighter'], SHAPES['firefighter']"
+  },
+  {
+    "id": "soldier",
+    "language": "en",
+    "role": "Soldier",
+    "age": "adult man",
+    "costume": "olive cap, olive uniform",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['soldier'], SHAPES['soldier']"
+  },
+  {
+    "id": "mailman",
+    "language": "en",
+    "role": "Mailman / postman",
+    "age": "adult man",
+    "costume": "blue cap, light blue shirt, blue trousers",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['mailman'], SHAPES['mailman']"
+  },
+  {
+    "id": "lawyer",
+    "language": "en",
+    "role": "Lawyer / attorney",
+    "age": "adult man",
+    "costume": "charcoal suit, purple tie, glasses",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['lawyer'], SHAPES['lawyer']"
+  },
+  {
+    "id": "accountant",
+    "language": "en",
+    "role": "Accountant / bookkeeper",
+    "age": "adult woman",
+    "costume": "slate-grey dress, hair bun, glasses",
+    "shape": "round egg",
+    "code": "code/engine/chars/charparts.ts → LOOKS['accountant'], SHAPES['accountant']"
+  },
+  {
+    "id": "businessman",
+    "language": "en",
+    "role": "Businessman / CEO",
+    "age": "adult man",
+    "costume": "navy suit, gold tie, slick hair",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['businessman'], SHAPES['businessman']"
+  },
+  {
+    "id": "mayor",
+    "language": "en",
+    "role": "Mayor / politician",
+    "age": "elderly man",
+    "costume": "black top hat, maroon suit, gold tie, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['mayor'], SHAPES['mayor']"
+  },
+  {
+    "id": "miner",
+    "language": "en",
+    "role": "Miner",
+    "age": "adult man",
+    "costume": "yellow hard hat, grey overalls, big arms, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['miner'], SHAPES['miner']"
+  },
+  {
+    "id": "fisherman",
+    "language": "en",
+    "role": "Fisherman",
+    "age": "elderly man",
+    "costume": "yellow bandana, yellow overalls, white hair, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['fisherman'], SHAPES['fisherman']"
+  },
+  {
+    "id": "builder",
+    "language": "en",
+    "role": "Construction worker",
+    "age": "adult man",
+    "costume": "orange hard hat, blue overalls, big arms",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['builder'], SHAPES['builder']"
+  },
+  {
+    "id": "artist",
+    "language": "en",
+    "role": "Artist / painter",
+    "age": "adult woman",
+    "costume": "red beret, wavy hair, cream shirt",
+    "shape": "round egg",
+    "code": "code/engine/chars/charparts.ts → LOOKS['artist'], SHAPES['artist']"
+  },
+  {
+    "id": "librarian",
+    "language": "en",
+    "role": "Librarian",
+    "age": "elderly woman",
+    "costume": "green dress with lace, grey bun, glasses",
+    "shape": "soft, a bit smaller",
+    "code": "code/engine/chars/charparts.ts → LOOKS['librarian'], SHAPES['librarian']"
+  },
+  {
+    "id": "guard",
+    "language": "en",
+    "role": "Security guard",
+    "age": "adult man",
+    "costume": "black cap, black uniform, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['guard'], SHAPES['guard']"
+  },
+  {
+    "id": "bartender",
+    "language": "en",
+    "role": "Bartender",
+    "age": "adult man",
+    "costume": "maroon vest, bow tie, white shirt",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['bartender'], SHAPES['bartender']"
+  },
+  {
+    "id": "taxi_driver",
+    "language": "en",
+    "role": "Taxi / cab driver",
+    "age": "adult man",
+    "costume": "yellow cap, yellow check shirt, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['taxi_driver'], SHAPES['taxi_driver']"
+  },
+  {
+    "id": "farmer",
+    "language": "en",
+    "role": "Farmer",
+    "age": "adult man",
+    "costume": "straw hat, red shirt, blue overalls, big arms",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['farmer'], SHAPES['farmer']"
+  },
+  {
     "id": "hero_hustler",
     "language": "hi",
     "role": "Young hero",
@@ -565,5 +709,140 @@
     "costume": "orange frock with yellow dots, hair bun",
     "shape": "round, big head, small body",
     "code": "code/engine/chars/charparts.ts → LOOKS['bachchi'], SHAPES['bachchi']"
+  },
+  {
+    "id": "pandit",
+    "language": "hi",
+    "role": "Priest (pandit)",
+    "age": "adult man",
+    "costume": "saffron kurta, white dhoti",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['pandit'], SHAPES['pandit']"
+  },
+  {
+    "id": "masterji",
+    "language": "hi",
+    "role": "Teacher (masterji)",
+    "age": "elderly man",
+    "costume": "white shirt, brown trousers, grey hair, glasses, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['masterji'], SHAPES['masterji']"
+  },
+  {
+    "id": "doctor_sahab",
+    "language": "hi",
+    "role": "Doctor",
+    "age": "adult man",
+    "costume": "white coat, glasses",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['doctor_sahab'], SHAPES['doctor_sahab']"
+  },
+  {
+    "id": "nurse_didi",
+    "language": "hi",
+    "role": "Nurse",
+    "age": "adult woman",
+    "costume": "white nurse cap with blue band, white dress",
+    "shape": "round egg",
+    "code": "code/engine/chars/charparts.ts → LOOKS['nurse_didi'], SHAPES['nurse_didi']"
+  },
+  {
+    "id": "chowkidar",
+    "language": "hi",
+    "role": "Watchman / security guard",
+    "age": "adult man",
+    "costume": "navy cap, navy uniform shirt, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['chowkidar'], SHAPES['chowkidar']"
+  },
+  {
+    "id": "naai",
+    "language": "hi",
+    "role": "Barber",
+    "age": "adult man",
+    "costume": "white shirt, blue trousers, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['naai'], SHAPES['naai']"
+  },
+  {
+    "id": "darzi",
+    "language": "hi",
+    "role": "Tailor",
+    "age": "elderly man",
+    "costume": "white Gandhi cap, light blue kurta, glasses",
+    "shape": "ball, a bit smaller",
+    "code": "code/engine/chars/charparts.ts → LOOKS['darzi'], SHAPES['darzi']"
+  },
+  {
+    "id": "doodhwala",
+    "language": "hi",
+    "role": "Milkman",
+    "age": "adult man",
+    "costume": "white pagdi, white kurta and dhoti, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['doodhwala'], SHAPES['doodhwala']"
+  },
+  {
+    "id": "sahukar",
+    "language": "hi",
+    "role": "Moneylender",
+    "age": "elderly man",
+    "costume": "white Gandhi cap, yellow kurta, glasses, mustache, big",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['sahukar'], SHAPES['sahukar']"
+  },
+  {
+    "id": "makaan_malik",
+    "language": "hi",
+    "role": "Landlord uncle",
+    "age": "adult man",
+    "costume": "brown kurta, glasses, mustache, big",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['makaan_malik'], SHAPES['makaan_malik']"
+  },
+  {
+    "id": "mummy",
+    "language": "hi",
+    "role": "Mother",
+    "age": "adult woman",
+    "costume": "red saree with yellow border, bun",
+    "shape": "soft",
+    "code": "code/engine/chars/charparts.ts → LOOKS['mummy'], SHAPES['mummy']"
+  },
+  {
+    "id": "papa",
+    "language": "hi",
+    "role": "Father",
+    "age": "adult man",
+    "costume": "white shirt, brown trousers, glasses, mustache",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['papa'], SHAPES['papa']"
+  },
+  {
+    "id": "dadaji",
+    "language": "hi",
+    "role": "Grandfather",
+    "age": "elderly man",
+    "costume": "white kurta-pyjama, white hair, glasses, mustache",
+    "shape": "ball, a bit smaller",
+    "code": "code/engine/chars/charparts.ts → LOOKS['dadaji'], SHAPES['dadaji']"
+  },
+  {
+    "id": "techie",
+    "language": "hi",
+    "role": "Software engineer",
+    "age": "young man",
+    "costume": "dark shirt, jeans, glasses, white sneakers",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['techie'], SHAPES['techie']"
+  },
+  {
+    "id": "office_boss",
+    "language": "hi",
+    "role": "Office boss / manager",
+    "age": "adult man",
+    "costume": "charcoal suit, red tie, mustache, big",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['office_boss'], SHAPES['office_boss']"
   }
 ]

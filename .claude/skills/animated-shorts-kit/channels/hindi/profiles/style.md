@@ -111,6 +111,7 @@ shoes. Drawn by `tools/cast.py` from profiles.json ids.
 Acting = pose + expression swaps (profiles.json library.poses / expressions) with a gentle idle bob. Both arms up only on
 revenue/net beats. One costume per character for the whole video.
 <!-- /packet -->
+More cast (2026-12-03; ids are in the packet's role list, so this line stays out of the token-capped packet), use each one exactly when the story names that person (looks drawn by `tools/cast.py`): `kirana_owner` shopkeeper; `auto_driver` auto/taxi driver; `indian_cop` police, havaldar; `bank_babu` bank clerk, manager; `dadi` grandmother; `sabziwali` vegetable seller; `student` student, young man; `delivery_boy` delivery rider; `bachcha` boy, child; `bachchi` girl, child; `pandit` priest, astrologer; `masterji` teacher, principal; `doctor_sahab` doctor; `nurse_didi` nurse; `chowkidar` watchman, guard; `naai` barber; `darzi` tailor; `doodhwala` milkman; `sahukar` moneylender, seth; `makaan_malik` landlord; `mummy` mother; `papa` father; `dadaji` grandfather; `techie` software engineer; `office_boss` boss, owner, seth of a company.
 
 <!-- packet:world -->
 ## World (Indian sets; painted-look 3D toon, warm light)

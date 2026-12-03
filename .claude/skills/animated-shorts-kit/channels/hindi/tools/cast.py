@@ -35,6 +35,32 @@ ROLES = {
     "nursery_owner": dict(skin="a", torso=(80, 170, 80), lower="trousers", lower_col=(240, 240, 235), hat="cap_green", extra=["glasses"]),
     "elder_farmer": dict(skin="d", torso=(245, 245, 240), lower="dhoti", lower_col=(245, 245, 240), hat="pagdi", hat_col=(235, 120, 40), extra=["moustache_white"]),
     "uncle_shirt": dict(skin="c", torso=(110, 160, 220), pattern="check", pat_col=(50, 90, 160), lower="trousers", lower_col=(70, 60, 55), hat=None, extra=["moustache", "glasses"]),
+    # 2026-12-03: the rest of the kit's Hindi cast (CHARACTERS.md "## Hindi cast"), same ids, 2D fallback looks
+    "kirana_owner": dict(skin="b", torso=(232, 200, 120), lower="trousers", lower_col=(240, 240, 235), hat="gandhi", extra=["moustache", "glasses"]),
+    "auto_driver": dict(skin="d", torso=(200, 168, 104), lower="trousers", lower_col=(90, 74, 58), hat=None, extra=["moustache"]),
+    "indian_cop": dict(skin="b", torso=(184, 152, 90), lower="trousers", lower_col=(168, 138, 78), hat="cap", hat_col=(184, 152, 90), extra=["moustache"]),
+    "bank_babu": dict(skin="c", torso=(74, 74, 88), lower="trousers", lower_col=(58, 58, 70), hat=None, extra=["glasses"]),
+    "dadi": dict(skin="b", torso=(244, 234, 214), lower="saree", lower_col=(244, 234, 214), border=(201, 162, 106), hat=None, female=True, extra=["bun", "glasses", "hair_white"]),
+    "sabziwali": dict(skin="d", torso=(90, 160, 74), lower="saree", lower_col=(90, 160, 74), border=(242, 194, 58), hat=None, female=True, extra=["bindi", "bun"]),
+    "student": dict(skin="a", torso=(244, 241, 234), pattern="check", pat_col=(58, 120, 192), lower="trousers", lower_col=(58, 58, 72), hat=None, extra=[]),
+    "delivery_boy": dict(skin="b", torso=(226, 104, 63), lower="trousers", lower_col=(58, 58, 72), hat="cap", hat_col=(226, 104, 63), extra=[]),
+    "bachcha": dict(skin="b", torso=(244, 241, 234), lower="trousers", lower_col=(58, 90, 154), hat=None, extra=[]),
+    "bachchi": dict(skin="a", torso=(226, 104, 63), lower="salwar", lower_col=(244, 241, 234), hat=None, female=True, extra=["braid"]),
+    "pandit": dict(skin="b", torso=(239, 138, 42), lower="dhoti", lower_col=(244, 241, 234), hat=None, extra=[]),
+    "masterji": dict(skin="c", torso=(244, 241, 234), lower="trousers", lower_col=(90, 74, 58), hat=None, extra=["glasses", "moustache", "hair_white"]),
+    "doctor_sahab": dict(skin="a", torso=(244, 241, 234), lower="trousers", lower_col=(58, 58, 70), hat=None, extra=["glasses"]),
+    "nurse_didi": dict(skin="a", torso=(244, 241, 234), lower="salwar", lower_col=(244, 241, 234), hat="cap_white", female=True, extra=["bun"]),
+    "chowkidar": dict(skin="d", torso=(58, 74, 106), lower="trousers", lower_col=(42, 58, 90), hat="cap", hat_col=(42, 58, 90), extra=["moustache"]),
+    "naai": dict(skin="b", torso=(244, 241, 234), lower="trousers", lower_col=(58, 90, 154), hat=None, extra=["moustache"]),
+    "darzi": dict(skin="c", torso=(122, 176, 224), lower="trousers", lower_col=(244, 241, 234), hat="gandhi", extra=["glasses"]),
+    "doodhwala": dict(skin="d", torso=(244, 241, 234), lower="dhoti", lower_col=(244, 241, 234), hat="pagdi", hat_col=(244, 241, 234), extra=["moustache"]),
+    "sahukar": dict(skin="c", torso=(232, 200, 120), lower="dhoti", lower_col=(244, 241, 234), hat="gandhi", extra=["moustache", "glasses"]),
+    "makaan_malik": dict(skin="b", torso=(160, 112, 74), lower="trousers", lower_col=(244, 241, 234), hat=None, extra=["moustache", "glasses"]),
+    "mummy": dict(skin="a", torso=(201, 55, 42), lower="saree", lower_col=(201, 55, 42), border=(242, 194, 58), hat=None, female=True, extra=["bindi", "bun"]),
+    "papa": dict(skin="c", torso=(200, 212, 224), pattern="check", pat_col=(90, 120, 160), lower="trousers", lower_col=(90, 74, 58), hat=None, extra=["moustache", "glasses"]),
+    "dadaji": dict(skin="b", torso=(244, 241, 234), lower="trousers", lower_col=(244, 241, 234), hat=None, extra=["moustache_white", "glasses", "hair_white"]),
+    "techie": dict(skin="a", torso=(42, 42, 54), lower="jeans", lower_col=(58, 90, 154), hat=None, extra=["glasses"]),
+    "office_boss": dict(skin="c", torso=(58, 58, 70), lower="trousers", lower_col=(58, 58, 70), hat=None, extra=["moustache"]),
 }
 POSES = ["idle", "wave", "arms_up", "hand_hip", "point", "head_scratch", "talk", "arms_crossed", "hold_up", "walk"]
 EXPRESSIONS = ["smile", "calm_closed", "shout", "worried", "confused", "sad", "laugh", "shock", "proud"]
@@ -146,12 +172,13 @@ def sprite(role, pose="idle", expression="smile", height=600):
     female = L.get("female")
     hx0, hy0, hx1, hy1 = head
     if "bun" in extra:
-        d.ellipse((hx1 - hd * 0.25, hy0 - hd * 0.02, hx1 + hd * 0.08, hy0 + hd * 0.3), fill=(20, 18, 18, 255), outline=INK, width=ow)
+        d.ellipse((hx1 - hd * 0.25, hy0 - hd * 0.02, hx1 + hd * 0.08, hy0 + hd * 0.3), fill=(236, 234, 230, 255) if "hair_white" in extra else (20, 18, 18, 255), outline=INK, width=ow)
     if "braid" in extra:
         d.rectangle((hx1 - hd * 0.12, hy0 + hd * 0.5, hx1 - hd * 0.02, hy1 + hd * 0.55), fill=(20, 18, 18, 255), outline=INK, width=ow)
     hat = L.get("hat")
-    if hat in (None, "cap_green"):
-        d.chord((hx0, hy0, hx1, hy1 - hd * 0.12), 180, 360, fill=(20, 18, 18, 255), outline=INK, width=ow)
+    if hat in (None, "cap_green", "cap"):
+        hair = (236, 234, 230, 255) if "hair_white" in extra else (20, 18, 18, 255)
+        d.chord((hx0, hy0, hx1, hy1 - hd * 0.12), 180, 360, fill=hair, outline=INK, width=ow)
         if not female:
             d.arc((hx0 + hd * 0.55, hy0 + hd * 0.08, hx0 + hd * 0.85, hy0 + hd * 0.32), 200, 330, fill=(255, 255, 255, 255), width=int(H * 0.012))
     if hat == "gandhi":
@@ -165,6 +192,10 @@ def sprite(role, pose="idle", expression="smile", height=600):
             d.arc((hx0, y - hd * 0.05, hx1, y + hd * 0.25), 200, 340, fill=tuple(max(0, c - 50) for c in L["hat_col"]) + (255,), width=ow)
     if hat == "cap_white":
         d.chord((hx0 + hd * 0.05, hy0 - hd * 0.05, hx1 - hd * 0.05, hy0 + hd * 0.5), 180, 360, fill=(250, 250, 248, 255), outline=INK, width=ow)
+    if hat == "cap":   # a uniform / work cap in hat_col (police khaki, watchman navy, delivery orange)
+        hc = L["hat_col"]
+        d.chord((hx0 + hd * 0.02, hy0 - hd * 0.06, hx1 - hd * 0.02, hy0 + hd * 0.48), 180, 360, fill=hc + (255,), outline=INK, width=ow)
+        d.rectangle((hx0 - hd * 0.02, hy0 + hd * 0.18, hx1 + hd * 0.02, hy0 + hd * 0.24), fill=tuple(max(0, c - 40) for c in hc) + (255,), outline=INK, width=ow)
     if hat == "cap_green":
         d.chord((hx0 + hd * 0.02, hy0 - hd * 0.06, hx1 - hd * 0.02, hy0 + hd * 0.48), 180, 360, fill=(60, 150, 70, 255), outline=INK, width=ow)
         d.rectangle((hx0 - hd * 0.02, hy0 + hd * 0.18, hx1 + hd * 0.02, hy0 + hd * 0.24), fill=(40, 120, 55, 255), outline=INK, width=ow)

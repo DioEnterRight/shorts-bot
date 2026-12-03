@@ -18,7 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import branding, farm, freellm, sound
+from . import branding, casting, farm, freellm, sound
 from .common import KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -183,6 +183,18 @@ def own_cast(plan, lang):
     return {**plan, "cast": cast}, fixes
 
 
+def cast_check(cfg, plan, script, offline=False):
+    """own-language cast, then the people the narration names get their exact ids (casting.py).
+    -> (plan, warnings, problems that block). studio.exact_cast: hint (default: a person still missing is a CAST warning)
+    or strict (a plan problem the director must fix); test mode (offline) never blocks."""
+    lang = script.get("language", "en")
+    plan, recast = own_cast(plan, lang)
+    plan, exact, missing = casting.enforce(plan, script, lang)
+    if missing and cfg["studio"].get("exact_cast", "hint") == "strict" and not offline:
+        return plan, recast + exact, missing
+    return plan, recast + exact + [f"CAST {m}" for m in missing], []
+
+
 def director_brief(lang="en"):
     chars = "\n".join(f"- `{i}` {role} ({age}): {costume}" for i, role, age, costume in _cast_rows(lang))
     inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
@@ -227,7 +239,8 @@ def _ask(cfg, messages, director, budget, call_claude, work):
 def direct(cfg, script, beats, director, budget, call_claude, work, plan=None, notes=None):
     """first draft (plan None) or a corrected full plan from notes (problems / judge fixes)."""
     ask = (f"Short: \"{script['title']}\" (narration language: {script['language']}; the words below are what the "
-           f"captions show, use them for word: times)\n\n{beat_table(script, beats)}\n\n")
+           f"captions show, use them for word: times)\n\n{beat_table(script, beats)}\n\n"
+           + casting.brief(casting.needs(script, script.get("language", "en"))))   # named people: code-matched ids
     if plan is None:
         ask += "Write the shot plan for these beats. Reply with ONLY the plan JSON."
     else:
@@ -461,9 +474,11 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         nonlocal n
         n += 1
         p = branding.force_outro_beat(p, script)   # the follow outro is always the same fixed beat
-        p, recast = own_cast(p, script.get("language", "en"))   # each language casts from its own table
+        p, notes, block = cast_check(cfg, p, script, offline)
         res = solve(cfg, vid, vdir, p, label)
-        res["warnings"] = recast + res["warnings"]
+        res["warnings"] = notes + res["warnings"]
+        if block:   # strict: the director must add + show the named people
+            res["problems"], res["ok"] = block + res["problems"], False
         (rd / f"round_{n:02d}.json").write_text(json.dumps(
             {"director": who, "ok": res["ok"], "problems": res["problems"], "gate_failures": [f["text"] for f in res["fails"]],
              "fixes": [w for w in res["warnings"] if w.startswith("FIX ")], "plan": res["plan"]}, indent=1, ensure_ascii=False),
