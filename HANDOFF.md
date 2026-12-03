@@ -37,15 +37,25 @@
 - Stills (Preview, swangle) checked by eye: ship deck + sea, sea place day/night/storm/golden, storm rain, kitchen dust + steam + window
   rays, top-down basket insert, snowy night sidewalk. Saturation: night sea 0.90, storm 0.72, night street 0.79, day sea 0.66.
 - Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
-- Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+- Local full offline E2E: plan, gates, preview, judge passed; final CPU render stopped after 54 min (slow single process). Production path proven on Actions (Make 46947398893).
+
+## Morning round (2026-12-03)
+| repo | sha | what |
+|---|---|---|
+| shorts-bot | 57e907f | G10 wet night streets (gloss + neon reflection streaks) |
+| shorts-bot | defd7fa | bot Claude calls isolated from the owner's merged toolkit (#54/#55); main green again |
+| shorts-bot | ccfe295 | G11 night body light on drawn characters |
+| shorts-bot | a77b068 | G6 in-beat relight; G7 measured (no change) |
+- Verified: Actions test Make 46971982427 full kit render (farm) on tonight's code; local full-res segments for G10/G11.
+- Environment "DioEnterRight bots" created (kenney.nl allowed, setup script installs libegl/libgl + deps; unproven until a fresh session).
 
 ## Review
 - Independent review agent read every commit: nothing serious; its 8 findings fixed (chain count/isolation, pier waves, seeds, wrap pop,
   Hindi all-caps words, dispatch failure = warning, FFD late window).
 
 ## Not done / why
-- G2 3D asset packs: kenney.nl + quaternius.com blocked by the cloud network policy (403). Needs host allow (user) or PC download.
-- G6/G7/G9/G10/G11: art/plan-format changes, need a watched session with test renders. Brief has ~400 chars left.
+- G2 3D asset packs: kenney.nl now allowed by the proxy but the site 403s non-browser clients (UA spoofing refused). PC download needed.
+- G6 pass-through + section set, G9 lying poses: need gate/camera work (see LEDGER). Brief has ~270 chars left.
 - GitHub cron stalled (all repos, from ~16:51 UTC). Claude's cron stand-in loop was blocked by auto mode (posting dispatch) -> user decides.
 - FFD dead fallback host (litterbox 412), roblox `npm ci` without `--ignore-scripts` (hardening): left, low value / some risk.
 
@@ -57,37 +67,32 @@
 
 ## Next session: paste this
 ```
-Continue on DioEnterRight/shorts-bot branch claude-state (state branch = main + state files; never merge it into main).
-First read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 20 lines), HANDOFF.md (top section) and .claude/napkin.md there.
-Code changes go to main of each repo: git switch main, git pull --rebase, change, test, commit, push. State files go to claude-state.
-Other repos: gh repo clone DioEnterRight/roblox-stories-bot and DioEnterRight/FlatFrameDocs (cloud: add_repo first).
+Continue on DioEnterRight/shorts-bot (main; claude-state is merged into main since #54/#55 — state files live on both).
+First read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 25 lines), HANDOFF.md (top) and .claude/napkin.md.
+Code: git switch main, git pull --rebase, change, test, commit, push. Other repos: DioEnterRight/roblox-stories-bot, DioEnterRight/FlatFrameDocs.
 
-Overnight (2026-12-02/03) everything below was pushed with CI green:
-- shorts-bot: kit toon ocean + real ship deck (G1), particles rain/snow/dust/steam + plan beat "weather" (G3), window ray shafts + sky rays (G4),
-  top-down prop inserts up to 80 deg + EMPTY gate exemption (G5), greyer day sea (G8 measured OK), Make self-chain, Post "scheduled" dispatch,
-  Checks skip claude-state*, Claude usage-limit handling (named in log, skipped for rest of run, one issue), history keeps voice_engine + brain.
-- roblox-stories-bot: Hindi writer fixes CEO/AI/EMI/Q3/5G and 50k/10L/5Cr in voice text (other all-caps words still redraft), missed-slot issue
-  date, terser advisory, Make chain (own job), Post "scheduled".
-- FlatFrameDocs: judge accepts brand captions, rejected topics stay out of the bank, late_minutes 150, skit A/B on their edge voices (Kokoro when
-  edge is down) next to the Gemini Puck narrator, Make chain (own job).
+Done + pushed + CI green (2026-12-02/03):
+- shorts-bot kit: toon ocean + real ship deck (G1), rain/snow/dust/steam + beat "weather" (G3), window/sky rays (G4), top-down prop inserts (G5),
+  day sea greyer (G8), wet neon streets (G10), night body light (G11), in-beat "relight" (G6 part); G7 measured no-change.
+  Verified: Actions test Make 46971982427 full farm render of the new kit; local 1080x1920 segments for G10/G11.
+- shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
+  bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
+- roblox: Hindi acronym/lakh/crore fixer, chain job, Post "scheduled", issue date, terser. FFD: judge captions note, bank fix,
+  late_minutes 150, skit edge/Kokoro voices + Gemini narrator, chain job.
+- Plugins: watch, emil, founder-skill, unslop-design, marketing-skills, ui-ux-pro-max (project scope). Cloud env "DioEnterRight bots".
 
-Do in this order:
-1. Health: for each repo `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=10"` — is the GitHub cron firing again (event=schedule)?
-   Did Makes succeed, did Post publish, any chain runs (event=workflow_dispatch, chain=true)? Read failures with
-   `gh api repos/DioEnterRight/<repo>/actions/jobs/<job_id>/logs | grep -E "ERROR|WARN|Traceback"` and fix real bugs (test first).
-2. shorts-bot data/history.json (main): newest videos should show storyboard "kit", voice_engine gemini/edge, brain claude/free.
-   Claude's weekly limit was hit on Dec 2 (resets Dec 7, 2am UTC): until then brain = free and quality drops. Tell me how many Claude calls
-   one video uses (count in a Make log) and what videos/day would fit the weekly limit; do not change the schedule without asking me.
-3. Full verification, then fix anything red:
-   - shorts-bot: `python -m pytest -q -m "not slow"` and `python -m pytest -q -m slow` (needs npm ci in .claude/skills/animated-shorts-kit/code,
-     Kokoro via `python -m pipeline.fetch_models`, libegl1/libgl1; Remotion browser link: see INSTRUCTIONS "Cloud container notes")
-   - roblox-stories-bot and FlatFrameDocs: `python -m pytest -q`, `python -m pyflakes`, `npx tsc --noEmit` in the engine folder, `npm audit --omit=dev`
-   - `actionlint` on every changed workflow.
-4. Open loops (STATE_NOW.md): blueprint gaps G2 (asset packs: kenney.nl / quaternius.com are blocked in the cloud — ask me to allow the hosts or
-   do it on the PC), G6 transitions, G7 smooth ramp, G9 extreme-angle poses, G10 wet night reflections, G11 night body light — one at a time,
-   with before/after stills, keeping the director brief under 40k (EN is ~39.6k).
-5. Keep STATE_NOW.md / LEDGER.md / HANDOFF.md terse and push them to claude-state at the end.
-Ask me before: dispatching Post/Make loops yourself, changing videos/day, or anything that posts outside the schedule.
+Do in order:
+1. Health per repo: gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=10" — cron firing (event=schedule)? Makes ok, posts out,
+   chain runs (workflow_dispatch chain=true)? Read failing logs, fix real bugs test-first.
+2. shorts-bot data/history.json: newest videos storyboard "kit", voice_engine, brain. Claude weekly limit resets Dec 7 2am UTC;
+   count Claude calls per video in a Make log and tell me what videos/day fits; don't change the schedule without asking.
+3. Verify: shorts-bot `python -m pytest -q -m "not slow"` + `-m slow`; roblox + FFD `python -m pytest -q`, pyflakes, `npx tsc --noEmit`,
+   `npm audit --omit=dev`; actionlint on changed workflows. Fix anything red.
+4. Open: G2 assets (I download Kenney Graveyard/Pirate CC0 glTF on my PC and push to .claude/skills/animated-shorts-kit/code/public/models —
+   then wire them into places), G6 pass-through + section set, G9 lying poses (teach camera solver + gates rotated bodies first).
+   One at a time, before/after stills, director brief under 40k (EN 39.7k now: trim before adding).
+5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them.
+Ask me before: dispatching Post/Make loops yourself, changing videos/day, posting outside the schedule.
 ```
 
 ---

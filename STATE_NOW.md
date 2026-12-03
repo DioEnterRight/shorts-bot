@@ -1,5 +1,5 @@
-# STATE_NOW — 2026-12-03 (overnight cloud run). Short. Overwrite freely.
-Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + state files).
+# STATE_NOW — 2026-12-03 (overnight cloud run, + morning round). Short. Overwrite freely.
+Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md. Owner merged claude-state into main (#54/#55): state files live on both; bot Claude calls skip .claude toolkit (BOT_ISOLATION).
 
 ## Live (pushed to main, CI green — see HANDOFF for SHAs)
 - shorts-bot: kit ocean (G1), particles rain/snow/dust/steam (G3) + plan beat `weather`, window shafts + sky rays (G4),
@@ -16,12 +16,12 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md (branch claude-state = main + 
   If still dead: nothing posts. Options for user: wait; or allow a cron stand-in (Claude dispatching `post-video.yml -f scheduled=true`
   + `make-video.yml -f chain=true -f test=false`) — auto-mode blocked Claude from doing it unasked.
 - Real Make 46947398893 (dispatched 19:06 UTC, test=false, commit 47bbe9d): Make 46947398893 SUCCESS (19:06-21:03 UTC): kit storyboard via farm (preview 3 jobs x 2 versions 20+12 min, final 6 jobs 36 min), Gemini Puck voice 45.1 s (1 request), music -23.7 dB, queued 20261203-003903-en-term-deposits 'Why Banks Pay You To Wait'. BUT Claude: 'You've hit your weekly limit · resets Dec 7, 2am (UTC)' -> free models wrote + directed, judge capped 4.0 (M06 M13 M15 M28 M59).
-- Local full offline E2E (tests/test_render.py slow): Local full offline E2E (sample script -> Kokoro -> plan -> gates -> preview -> 1080x1920 render -> mix): running at handoff write time; result in LEDGER last line.
+- Local full offline E2E (tests/test_render.py slow): Local full offline E2E: plan, gates, preview, judge passed; final CPU render stopped after 54 min (slow single process). Production path proven on Actions (Make 46947398893).
 - data/history.json: storyboard "kit", voice_engine gemini/edge.
 
 ## Open loops
-- [claude] 3D gaps left: G2 asset packs (kenney.nl/quaternius.com BLOCKED by cloud network -> user allows hosts or PC session downloads),
-  G6 transitions, G7 smooth ramp, G9 extreme-angle poses, G10 wet reflections, G11 night body light. 13_REFERENCE_BLUEPRINT §10.
+- [claude] 3D gaps: DONE G1 G3 G4 G5 G8 G10 G11, G6 part (relight), G7 measured no-change. LEFT: G2 (kenney.nl 403s non-browser
+  clients -> [user] download Graveyard/Pirate CC0 kits on PC), G6 pass-through + section set, G9 lying poses (gates assume upright).
 - [claude] Brief at 39.6k of 40k (EN): any new plan-format text must be paid for (trim elsewhere).
 - [claude] Gemini quota ~10/day shared by 26 videos/day -> most fall to edge. Watch "Gemini TTS failed ... 429".
 - [user] FFD IG Page token (never-expiring) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.
