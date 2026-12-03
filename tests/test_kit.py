@@ -223,10 +223,34 @@ def test_slots_turn_with_the_spot():
     assert p.place("street", "right") == [0.0, 0, 12.1]                  # camera down the street: right = -z
 
 
+def test_each_language_casts_from_its_own_table():
+    """English videos see the Western cast (robbers with masks, detective...), Hindi videos the Indian cast; every
+    listed id exists in the engine (Who), and no id is in both tables"""
+    tables = {lang: studio.cast_ids(lang) for lang in ("en", "hi")}
+    assert {"goldman", "robber", "robber2", "robber3", "detective", "pirate", "captain"} <= set(tables["en"])
+    assert {"hero_hustler", "chaiwala", "kirana_owner", "auto_driver", "dadi"} <= set(tables["hi"])
+    assert not set(tables["en"]) & set(tables["hi"]) and set(tables["en"]) | set(tables["hi"]) <= set(planc.WHO)
+    en, hi = studio.director_brief("en"), studio.director_brief("hi")
+    assert "`robber3`" in en and "`chaiwala`" not in en and "`chaiwala`" in hi and "`goldman`" not in hi
+    assert "mask" in en and "costumes" in en
+    assert {"bachcha", "bachchi"} <= set(tables["hi"])   # Hindi stories have children too
+
+
+def test_a_foreign_cast_id_is_recast_from_the_own_table():
+    """a Hindi plan that casts the English banker/kid gets Indian people of the same kind; unknown ids stay for the
+    compiler; an English plan is left alone"""
+    plan = {"cast": {"hero": "hero_hustler", "boss": "banker", "child": "kid", "x": "nobody"}, "beats": []}
+    out, fixes = studio.own_cast(plan, "hi")
+    assert out["cast"]["hero"] == "hero_hustler" and out["cast"]["x"] == "nobody"
+    assert out["cast"]["boss"] in studio.cast_ids("hi") and out["cast"]["child"] in ("bachcha", "bachchi")
+    assert len(fixes) == 2 and all(f.startswith("FIX cast") for f in fixes) and plan["cast"]["boss"] == "banker"
+    assert studio.own_cast({"cast": {"hero": "goldman"}}, "en") == ({"cast": {"hero": "goldman"}}, [])
+
+
 def test_director_brief_quotes_the_skill():
-    for lang, own, foreign in (("en", "- bank:", "- railway_platform:"), ("hi", "- railway_platform:", "- diner:")):
+    for lang, own, foreign, cast in (("en", "- bank:", "- railway_platform:", "goldman"), ("hi", "- railway_platform:", "- diner:", "hero_hustler")):
         b = studio.director_brief(lang)
-        for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", "goldman", own, "dungeon/chest_gold", '"give"',
+        for needle in ("# The shot plan", "Camera rules (03_CAMERA_GRAMMAR.md)", "Edit only at a location", cast, own, "dungeon/chest_gold", '"give"',
                        "eureka", "shock"):
             assert needle in b, (lang, needle)
         assert foreign not in b, (lang, foreign)   # each language sees only its own world

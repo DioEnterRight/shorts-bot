@@ -81,7 +81,7 @@ Exactly one beat per script line, in order.
 | `light` | per beat: day golden dusk sunset night festive_night interior storm neon_night candle |
 | `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` / `through` (push through into the next place) |
 | `people[].talk` | `[[from s, to s]]`: the mouth moves only inside these windows (the quoted speaker), not the whole beat |
-| `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron}}`: same character design, theme clothes |
+| `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron, mask, hairStyle}}`: same character design, theme clothes; `mask: true` = black eye mask (any robber/thief, M06) |
 | `captions` | `false` when a skill composites its own caption layer |
 | `scene_on_cut` | `true`: a hard cut at the same spot starts a new prop scene |
 Skill videos do not write plans by hand: `code/src/engine/tools/skill_render.py` builds them from a skill's timeline.json,

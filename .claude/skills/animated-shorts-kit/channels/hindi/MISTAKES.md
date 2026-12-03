@@ -34,7 +34,7 @@ Each entry: what went wrong -> the rule now.
   ("James Sargent the Lockmaker", "Meena naam ki ladki"); important actions say who acts, not "he/she/usne".
 - M16 Mute test failed -> with the sound off, every shot must still show what the narrator is saying.
 
-- M59 "In a bank" shown on the town street; a pan between two people showed an empty set; rooms open to the sky ->
+- M60 "In a bank" shown on the town street; a pan between two people showed an empty set; rooms open to the sky ->
   the named place is the place we see (where.json), travels keep a subject in frame, rooms have ceilings.
 
 ## C. Light, ink and camera
@@ -128,7 +128,7 @@ Each entry: what went wrong -> the rule now.
 
 ## JUDGE CHECKLIST — answer these FIRST (cite the mistake id for every "yes")
 1. Does any character look 3D-shaded, off-model, or not like its role (M01, M02, M06, M07)?
-2. Does any shot happen somewhere other than where the line says (M09)? Is any object line showing a person (M11)?
+2. Does any shot happen somewhere other than where the line says (M09, M60)? Is any object line showing a person (M11)?
 3. Are plurals/counts wrong on screen (M10)? Is a named prop missing (M13)? Is a place empty / one-object (M08)?
 4. Is anyone inside a wall, counter, prop or another person (M14)?
 5. Is a face covered by any pop-up, label, sticker, bubble or the end card (M23, M24, M28)? Is a head cut by the frame (M22)?

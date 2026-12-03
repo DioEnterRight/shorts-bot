@@ -866,6 +866,14 @@ export function accTex(who: Who): PartTex {
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
+    if (L.mask) {   // robber's domino mask (M06): a dark band under the brows with eye holes - the eyes (below) still act (M54)
+      rawInk++; g.beginPath();
+      g.moveTo(-0.185, 0.004); g.bezierCurveTo(-0.17, -0.04, -0.11, -0.05, -0.04, -0.046); g.quadraticCurveTo(0, -0.036, 0.04, -0.046);
+      g.bezierCurveTo(0.11, -0.05, 0.17, -0.04, 0.185, 0.004); g.bezierCurveTo(0.17, 0.05, 0.11, 0.058, 0.05, 0.052);
+      g.quadraticCurveTo(0, 0.03, -0.05, 0.052); g.bezierCurveTo(-0.11, 0.058, -0.17, 0.05, -0.185, 0.004); g.closePath();
+      for (const s of [-1, 1]) { g.moveTo(s * EX + 0.044, 0.004); ell(g, s * EX, 0.004, 0.044, 0.041); }
+      g.fillStyle = '#1d1a22'; g.fill('evenodd'); g.lineWidth = 0.008; g.strokeStyle = INK; g.stroke(); rawInk--;
+    }
     if (L.glasses) { rawInk++; for (const s of [-1, 1]) {   /* v12: rawInk = plain solid ink rims (no ribbon/offset -> no grey double ring) */ g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0105; g.strokeStyle = INK;   /* LINE-AGENT: RC rims ~12 % of rim diameter (was 0.0075) */ g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
       g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.009; g.stroke(); rawInk--; }   // LINE-AGENT: bridge (was 0.0065)
   });

@@ -18,6 +18,17 @@ def test_director_reads_mistakes_first():
     assert brief.startswith("READ FIRST") and "M10" in brief[:20000]
 
 
+def test_mistake_ids_are_unique_and_models_skip_the_process_section():
+    """one id per mistake; section F (how the humans' own work went wrong: render.bat, compiling) is no use to a
+    director or judge, so their prompts leave it out and keep the room for the cast and the world"""
+    import re
+    ids = re.findall(r"^- (M\d{2}) ", studio.MISTAKES.read_text(encoding="utf-8"), re.M)
+    assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
+    text = studio.model_mistakes()
+    assert "render.bat" not in text and "## F." not in text and "M42" in text and "M60" in text and "JUDGE CHECKLIST" in text
+    assert "render.bat" not in studio.director_brief("en") and "render.bat" not in studio.director_brief("hi")
+
+
 def test_judge_hit_caps_the_score(monkeypatch):
     reply = {"mistakes": [{"id": "M23", "beat": 3, "second": 9.5, "issue": "label on a face", "fix": "move it up"},
                           {"id": "M99", "issue": "not a real id"}],

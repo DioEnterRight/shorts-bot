@@ -130,8 +130,61 @@ def blueprint_rules():
     return "\n".join(f"- {r} {got[r]}" for r in DIRECTOR_RULES)
 
 
+def model_mistakes(director=False):
+    """11_MISTAKES.md for the judge (and the director): without section F (how the humans' own work went wrong:
+    render.bat, compiling, re-plans), which no plan or judgement can act on. The director also skips section E (voice and
+    music: code makes them) and the judge's checklist (the judge's job; the list above it says the same)"""
+    text = re.sub(r"\n## F\. .*?(?=\n## G\. )", "", MISTAKES.read_text(encoding="utf-8"), flags=re.S)
+    if director:
+        text = re.sub(r"\n## E\. .*?(?=\n## G\. )", "", text, flags=re.S)
+        text = re.sub(r"\n## JUDGE CHECKLIST.*", "\n", text, flags=re.S)
+    return text
+
+
+def _cast_rows(lang):
+    """[(id, role, age, costume)] of this language's table in library/characters/CHARACTERS.md (English / Hindi cast)"""
+    text = (KIT / "library/characters/CHARACTERS.md").read_text(encoding="utf-8")
+    table = _section_md(text, "Hindi cast" if lang == "hi" else "English cast")
+    rows = []
+    for line in table.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) >= 5 and cells[1].startswith("`"):
+            rows.append((cells[1].strip("`"), cells[2], cells[3], cells[4]))
+    return rows
+
+
+def _section_md(text, title):
+    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def cast_ids(lang):
+    return [r[0] for r in _cast_rows(lang)]
+
+
+def own_cast(plan, lang):
+    """a cast id from the OTHER language's table (an English 1930s banker in a Hindi video, M50) -> the first unused id of
+    this language's table with the same kind of person (child / woman / man and age). Code, no model call; ids in no
+    table are left to the compiler. -> (plan, ["FIX ..."])"""
+    if not isinstance(plan, dict) or not isinstance(plan.get("cast"), dict):
+        return plan, []
+    rows, mine = _cast_rows(lang), set(cast_ids(lang))
+    other = {r[0]: r[2] for r in _cast_rows("en" if lang == "hi" else "hi")}
+    cast, used, fixes = dict(plan["cast"]), set(plan["cast"].values()), []
+    for role, who in plan["cast"].items():
+        if who in mine or who not in other:
+            continue
+        pick = (next((r[0] for r in rows if r[2] == other[who] and r[0] not in used), None)
+                or next((r[0] for r in rows if r[0] not in used), None))
+        if pick:
+            cast[role] = pick
+            used.add(pick)
+            fixes.append(f"FIX cast {role}: {who} -> {pick} (the {'Hindi' if lang == 'hi' else 'English'} cast)")
+    return {**plan, "cast": cast}, fixes
+
+
 def director_brief(lang="en"):
-    chars = "\n".join(l for l in (KIT / "library/characters/CHARACTERS.md").read_text().splitlines() if l.startswith("| ") and "`" in l)
+    chars = "\n".join(f"- `{i}` {role} ({age}): {costume}" for i, role, age, costume in _cast_rows(lang))
     inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
     bank = "bank_branch" if lang == "hi" else "bank_lobby / bank_office / bank_vault"
     spots = (f"The place the narrator NAMES is the place we see: \"in a bank\" = {bank}, never the town sidewalk or the street. "
@@ -147,11 +200,11 @@ def director_brief(lang="en"):
         models.append(line)
     models = "\n".join(models)
     return "\n\n".join([
-        "READ FIRST - mistakes already made on this channel. Your plan must avoid every one of them.\n\n" + MISTAKES.read_text(encoding="utf-8"),
+        "READ FIRST - mistakes already made on this channel. Your plan must avoid every one of them.\n\n" + model_mistakes(director=True),
         (KIT / "references/09_PLAN_FORMAT.md").read_text(encoding="utf-8"),
         "## Camera rules (03_CAMERA_GRAMMAR.md)\n" + _section("references/03_CAMERA_GRAMMAR.md", "5. Rules for our camera"),
         "## Picture rules (02_STORY_FORMULA.md)\n" + _section("references/02_STORY_FORMULA.md", "Picture"),
-        "## Characters (cast ids)\n" + chars,
+        "## Characters (cast ids; use ONLY these)\n" + chars,
         "## Spots\n" + spots,
         "## Reference look (13_REFERENCE_BLUEPRINT.md, measured on the reference Shorts)\n" + blueprint_rules(),
         "## Actions\n" + ", ".join(planc.ACTS) + "\n\n## Expressions\n" + ", ".join(planc.EXPR),
@@ -408,7 +461,9 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         nonlocal n
         n += 1
         p = branding.force_outro_beat(p, script)   # the follow outro is always the same fixed beat
+        p, recast = own_cast(p, script.get("language", "en"))   # each language casts from its own table
         res = solve(cfg, vid, vdir, p, label)
+        res["warnings"] = recast + res["warnings"]
         (rd / f"round_{n:02d}.json").write_text(json.dumps(
             {"director": who, "ok": res["ok"], "problems": res["problems"], "gate_failures": [f["text"] for f in res["fails"]],
              "fixes": [w for w in res["warnings"] if w.startswith("FIX ")], "plan": res["plan"]}, indent=1, ensure_ascii=False),
@@ -490,7 +545,7 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
     brief = (KIT / "references/10_JUDGE.md").read_text(encoding="utf-8")
     first = ("STEP 1, before any score: go through the JUDGE CHECKLIST at the end of this list. Put every hit in a "
              "\"mistakes\" array at the TOP of your JSON: [{\"id\": \"M23\", \"beat\": 3, \"second\": 9.5, \"issue\": \"...\", "
-             "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + MISTAKES.read_text(encoding="utf-8"))
+             "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + model_mistakes())
     text = f"{first}\n\n---\n\n{brief}\n\nShort: \"{script['title']}\"\n{beat_table(script, beats)}\n\nmotion.txt:\n{motion[:3000]}"
     try:
         if budget is None:
