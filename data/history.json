@@ -285,7 +285,8 @@
       "ig_state": "posted",
       "yt_video_id": "mHRIzBluCE4",
       "yt_state": "posted",
-      "published_at": "2026-11-18T15:04+05:30"
+      "published_at": "2026-11-18T15:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261119-045408-en-how-a-gold-duplication-glitc",
@@ -307,7 +308,8 @@
       "ig_state": "posted",
       "yt_video_id": "5lDXaejx5k8",
       "yt_state": "posted",
-      "published_at": "2026-11-19T16:40+05:30"
+      "published_at": "2026-11-19T16:40+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261119-164610-en-the-stamp-trick-behind-the-f",
@@ -2976,8 +2978,15 @@
       "storyboard": "kit",
       "studio_error": null,
       "tag": "vid-20261203-003903-en-term-deposits",
-      "status": "queued",
-      "created": "2026-12-03T02:03+05:30"
+      "status": "published",
+      "created": "2026-12-03T02:03+05:30",
+      "slot": "2026-12-03 16:48",
+      "ig_media_id": "18185319694439114",
+      "ig_link": "https://www.instagram.com/reel/DgfAveAK2mh/",
+      "ig_state": "posted",
+      "yt_video_id": "ng_hMLqd0W0",
+      "yt_state": "posted",
+      "published_at": "2026-12-03T16:53+05:30"
     }
   ],
   "version": 2,
