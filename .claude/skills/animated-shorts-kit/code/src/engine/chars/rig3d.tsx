@@ -10,7 +10,7 @@ import {WORDS} from '@story/timeline';
 export type Act3 = 'idle' | 'talk' | 'walk' | 'run' | 'point' | 'cross' | 'shrug' | 'cheer' | 'wave' | 'think' | 'present' | 'proud' | 'eureka'
   | 'facepalm' | 'clap' | 'nod' | 'shake' | 'laugh' | 'slump' | 'tired' | 'scared' | 'angry' | 'push' | 'pull' | 'carry' | 'hold_up' | 'write'
   | 'phone' | 'count' | 'pour' | 'wheel' | 'dig' | 'knock' | 'sit' | 'kneel' | 'namaste' | 'salute' | 'thumbs' | 'beckon' | 'headhands'
-  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch' | 'lie'
+  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch' | 'lie' | 'away'
   | 'give' | 'take' | 'hold';
 export type P3 = {who: Who | string; p: [number, number, number]; act?: Act3; expr?: Expr3; from?: {act: Act3; expr?: Expr3}; k?: number; lf?: number;
   talk?: boolean; gaze?: [number, number, number] | 'cam'; seed?: number; bg?: boolean; sit?: boolean; inCar?: boolean; [k: string]: any};
@@ -42,6 +42,7 @@ const pop = (t: number, d = 0.25) => { const u = cl(t / (d * 1.35)); const b = 1
 
 const ACTS: Record<Act3, (c: Ctx, p: Pose3) => void> = {
   idle: () => {},
+  away: (_c, p) => { p.aL = A(0.05, 0.12, 0, 0.15); p.aR = A(0.05, 0.12, 0, 0.15); },   // back to the camera (G9 back view)
   lie: (_c, p) => { p.lie = 1; p.lL = [0.05, 0.1]; p.lR = [0.0, 0.05]; p.aL = A(0.05, 0.1, 0, 0.1); p.aR = A(0.05, 0.1, 0, 0.1); p.lean = 0; p.tilt = 0; p.bob = 0; },   // sleeping / collapsed (G9)
   talk: ({t, T, s}, p) => { const g = S(T * 4.2 + s); p.aR = A(0.5 + 0.15 * g, 0.35, 0.2, 1.1 + 0.25 * S(T * 3.1 + s)); p.hp += 0.04 * S(T * 5 + s); p.hy += 0.05 * S(T * 1.3); void t; },
   walk: ({T}, p) => { const ph = T * TAU * 1.7; p.lL = [0.45 * S(ph), 0.5 * cl(-S(ph - 0.6), 0, 1) + 0.08]; p.lR = [-0.45 * S(ph), 0.5 * cl(S(ph - 0.6), 0, 1) + 0.08];
@@ -163,6 +164,7 @@ export function frame3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector3
     const ty = Math.atan2(c.gaze[0] - c.p[0], c.gaze[2] - c.p[2]); let d = ty - camYaw; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
     yaw = camYaw + cl(d * 0.3, -0.35, 0.35); pose.hy += cl(d * 0.25, -0.35, 0.35);
   } else yaw = camYaw + 0.06 * Math.sin(s);   // drawn characters face the viewer
+  if (c.act === 'away') yaw = camYaw + Math.PI + 0.08 * Math.sin(s);   // walks off / stares out: the drawing turns its back
   if (reachArm(c, cam) === 'L') { const a = pose.aL; pose.aL = pose.aR; pose.aR = a; }   // give / take / hold: the arm on the partner's side
   const blink = ((f + Math.floor(hash(s) * 90)) % 97) < 4;
   let mouth = pose.mouth, brow = 0;

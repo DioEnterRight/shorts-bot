@@ -49,6 +49,9 @@
 | shorts-bot | 9407905 | G9 lying pose + zzz (shared skeleton, gates agree) |
 | shorts-bot | 09f2117 | G2 hero props built: pachinko, cubicle, vending machine, maneki-neko; varied gravestones |
 | shorts-bot | c2ac17f | G6 pass-through edit + grave_section cut-away place |
+| shorts-bot | 2fc12c3 | polish: blush, impact lines, 'away' back view, wall sunbeam, turning sun rays |
+| shorts-bot | c2ce822 | Kenney Graveyard Kit (CC0) as graveyard set dressing |
+| shorts-bot | 8d398af | Kenney Pirate Kit (CC0) on sea sets; sea boat is a 'ride' thing |
 - Verified: Actions test Make 46971982427 full kit render (farm) on tonight's code; local full-res segments for G10/G11.
 - Environment "DioEnterRight bots" created (kenney.nl allowed, setup script installs libegl/libgl + deps; unproven until a fresh session).
 
@@ -77,7 +80,8 @@ Code: git switch main, git pull --rebase, change, test, commit, push. Other repo
 Done + pushed + CI green (2026-12-02/03):
 - shorts-bot kit: toon ocean + real ship deck (G1), rain/snow/dust/steam + beat "weather" (G3), window/sky rays (G4), top-down prop inserts (G5),
   day sea greyer (G8), wet neon streets (G10), night body light (G11), relight + pass-through edit + grave_section (G6),
-  lying pose + zzz (G9), procedural hero props + varied graves (G2); G7 measured no-change.
+  lying pose + zzz (G9), procedural hero props + varied graves (G2), blush/impact decals, 'away' back view, wall sunbeam,
+  turning sun rays, Kenney Graveyard + Pirate packs (CC0); G7 measured no-change.
   Verified: Actions test Make 46971982427 full farm render of the new kit; local 1080x1920 segments for G10/G11.
 - shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
   bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
@@ -92,9 +96,8 @@ Do in order:
    count Claude calls per video in a Make log and tell me what videos/day fits; don't change the schedule without asking.
 3. Verify: shorts-bot `python -m pytest -q -m "not slow"` + `-m slow`; roblox + FFD `python -m pytest -q`, pyflakes, `npx tsc --noEmit`,
    `npm audit --omit=dev`; actionlint on changed workflows. Fix anything red.
-4. Kit polish left (13_REFERENCE_BLUEPRINT §10 rows): blush / impact-line decals, back-view idle, GodRays on a real sun, a sunbeam
-   band across a wall. Director brief EN 39.9k of 40k: trim 11_MISTAKES / 09_PLAN_FORMAT wording first. Optional: Kenney CC0 packs
-   (download on my PC, push glTF to .claude/skills/animated-shorts-kit/code/public/models, then wire into places).
+4. Kit: blueprint §10 is complete (incl. Kenney Graveyard + Pirate packs in public/models, CC0). Optional next: more packs from
+   opengameart.org (allowed host on env "DioEnterRight bots"); keep the director brief under 40k (EN 39.93k: trim before adding).
 5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them.
 Ask me before: dispatching Post/Make loops yourself, changing videos/day, posting outside the schedule.
 ```

@@ -9,6 +9,7 @@ import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
 import {Fx, NoInk, autoFx, type FxKind} from './fx';
+import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -208,6 +209,9 @@ const BUILD: Record<string, B> = {
         <mesh position={[wx + 0.9, 0.012, zb + 2.0]} rotation={[-Math.PI / 2, 0, -0.35]} scale={[2.2, 2.6, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.paneLight()} color={nightL ? '#5a78c8' : '#ffd27a'} transparent opacity={nightL ? 0.35 : 0.42} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
         {/* readable shaft (13_REFERENCE_BLUEPRINT G4): banded rays from the panes down to their light on the floor, two crossed planes */}
+        {/* a sunbeam band lying across the side wall by day (blueprint G4) */}
+        {!nightL && <NoInk><mesh position={[w / 2 - 0.02, h * 0.42, zb + 2.3]} rotation={[0, -Math.PI / 2, -0.38]} scale={[1.5, 1.0, 1]} renderOrder={2}><planeGeometry />
+          <meshBasicMaterial map={PAINT.paneLight()} color="#ffd27a" transparent opacity={0.34} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh></NoInk>}
         <NoInk>{[0, 0.5].map((ry) => <mesh key={ry} position={[wx + 0.45, h * 0.36, zb + 1.0]} rotation={[-0.62, 0.32 + ry, 0]} scale={[1.6, h * 1.0, 1]} renderOrder={2}><planeGeometry />
           <meshBasicMaterial map={PAINT.rays()} color={nightL ? '#4a68b8' : '#ffe0a0'} transparent opacity={nightL ? 0.26 : 0.4} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>)}</NoInk></>}
       {/* closed room: a ceiling that faces DOWN only (one-sided, so a high insert camera looking down through it sees nothing),
@@ -285,10 +289,20 @@ const BUILD: Record<string, B> = {
         let y = 0, i = 0; while (y < 256) { const h = 26 + ((i * 37) % 30); g.fillStyle = bands[i % bands.length]; g.fillRect(0, y, 256, h); g.fillStyle = 'rgba(36,23,38,.18)';
           for (let k = 0; k < 14; k++) g.fillRect((k * 53 + i * 31) % 256, y + ((k * 17) % h), 6 + (k % 3) * 3, 3); y += h; i++; } }, [w / 6, d / 2.2])} />
       <Box p={[0, -d - 0.3, e.z + 8]} s={[w, 0.3, 16]} c="#3a2a20" /></>; },
+  // glTF models as set dressing (e.g. the Kenney graveyard pack): one model, or a seeded scatter of e.names over x0..x1 / z0..z1
+  model: (e) => <Model m={{name: e.name, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s}} />,
+  models: (e) => { const r = R(e.seed ?? 21), out: React.ReactNode[] = [];
+    for (let z = e.z1; z > e.z0; z -= e.dz ?? 2.2) for (let x = e.x0; x < e.x1; x += e.dx ?? 2.0) { if (r() < (e.gap ?? 0.25)) continue;
+      const n = e.names[Math.floor(r() * e.names.length)];
+      out.push(<Model key={x + ',' + z} m={{name: n, p: [x + (r() - 0.5) * 0.6, 0, z + (r() - 0.5) * 0.4], ry: (r() - 0.5) * 0.4, s: (e.s ?? 1) * (0.9 + r() * 0.2)}} />); }
+    return <>{out}</>; },
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
   fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
-  sky_far: (e, {tod}) => <mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>,
+  sky_far: (e, {tod, f}) => <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
+    {/* the low sun's rays turn slowly over the painted fan (blueprint G4: rays from a real sun, not only painted) */}
+    {(tod === 'golden' || tod === 'sunset') && <NoInk><mesh position={[47.7, -4.1, -69.5]} rotation={[0, 0, (f ?? 0) * 0.0012]} renderOrder={1}><planeGeometry args={[150, 150]} />
+      <meshBasicMaterial map={PAINT.sunFan()} color="#ffe6b0" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} /></mesh></NoInk>}</>,
 };
 
 /** a wooden ship rail along x at z: posts every 1.2 m and a top bar */
@@ -355,7 +369,7 @@ export function placeSolids(names: string[], withPop = true): [number, number, n
       if (e.el === 'wall') add(e.x0, e.x1, e.h ?? 2.2, e.z - 0.15, e.z + 0.15, 'wall');
       if (e.el === 'room') { const zb = e.z; add(-e.w / 2 - 5, e.w / 2 + 5, e.h + 2, zb - 2, zb, 'back wall'); add(-e.w / 2 - 3, -e.w / 2, e.h, zb, zb + e.d + 8, 'side wall'); add(e.w / 2, e.w / 2 + 3, e.h, zb, zb + e.d + 8, 'side wall'); }
       if (e.el === 'populate' && withPop) for (const q of populate(n, e).items) { const sz = (THINGS as any)[q.kind]?.size as number[] | undefined; if (sz) { const hw = Math.max(sz[0], sz[2]) * q.s / 2; add(q.x - hw, q.x + hw, sz[1] * q.s, q.z - hw, q.z + hw, `thing ${q.kind}`); } }
-      if (e.el === 'thing' && !(THINGS as any)[e.kind]?.hang && !((e.y ?? 0) < 0)) /* buried things (section set) are under the floor */ { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }   // hanging things (fans, calendars, boards) are not floor solids
+      if (e.el === 'thing' && !(THINGS as any)[e.kind]?.hang && !(THINGS as any)[e.kind]?.ride && !((e.y ?? 0) < 0)) /* buried things (section set) are under the floor; ride things (a boat) are stood in */ { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }   // hanging things (fans, calendars, boards) are not floor solids
       if (e.el === 'columns') for (const x of e.xs as number[]) add(x - 0.4, x + 0.4, 4.8, e.z - 0.4, e.z + 0.4, 'column');
       if (e.el === 'hut' || e.el === 'temple' || e.el === 'church' || e.el === 'porch') add(e.x - 3, e.x + 3, 4, e.z - 2.5, e.z + 1.6, e.el);
     }

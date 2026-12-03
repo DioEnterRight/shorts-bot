@@ -20,7 +20,7 @@ SLOTS = {'center': (0, 0), 'left': (-1.1, 0), 'right': (1.1, 0), 'far_left': (-2
          'back': (0, -1.0), 'back_left': (-0.75, -1.0), 'back_right': (0.75, -1.0),
          'front_left': (-0.8, 0.9), 'front_right': (0.8, 0.9)}
 MAX_PROP_HALF = 0.75     # a prop bigger than this (half width, m) only fits a back slot
-PACK_SCALE = {'city': 3.3, 'furniture': 0.45, 'restaurant': 0.45, 'dungeon': 0.33, 'thing': 1.0}   # = engine/kits/models/Model.tsx (+ parametric things)
+PACK_SCALE = {'city': 3.3, 'furniture': 0.45, 'restaurant': 0.45, 'dungeon': 0.33, 'graveyard': 1.3, 'pirate': 0.7, 'thing': 1.0}   # = engine/kits/models/Model.tsx (+ parametric things)
 
 
 def _union(path, name):

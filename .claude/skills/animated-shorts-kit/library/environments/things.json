@@ -534,7 +534,8 @@
    "boat",
    "naav",
    "nav"
-  ]
+  ],
+  "ride": true
  },
  "vault_door": {
   "size": [
