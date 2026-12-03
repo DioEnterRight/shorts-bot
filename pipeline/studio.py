@@ -475,6 +475,8 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         n += 1
         p = branding.force_outro_beat(p, script)   # the follow outro is always the same fixed beat
         p, notes, block = cast_check(cfg, p, script, offline)
+        if notes or block:   # the job log is the only proof the casting ran (artifacts are not always reachable)
+            log(f"studio: {label} cast: " + "; ".join(notes + [f"MISSING {m}" for m in block])[:600])
         res = solve(cfg, vid, vdir, p, label)
         res["warnings"] = notes + res["warnings"]
         if block:   # strict: the director must add + show the named people
