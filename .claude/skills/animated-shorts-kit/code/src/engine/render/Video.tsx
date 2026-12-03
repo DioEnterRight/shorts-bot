@@ -20,6 +20,7 @@ import {setFaceLight} from '../chars/card/faceLight';
 import {WORDS, CAPS} from '@story/timeline';
 import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
+import {SCENE_DUMP, SceneDump} from './sceneDump';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
@@ -107,7 +108,8 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
       {st.people.map((p, i) => <CardCharacter key={i} c={p as any} f={f} cam={cam} vel={vel[i]} />)}
       <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-      {LOOK_FX && <PostFX focus={cc.anchor} width={width} tod={tod} />}
+      {LOOK_FX && !SCENE_DUMP && <PostFX focus={cc.anchor} width={width} tod={tod} />}
+      {SCENE_DUMP && <SceneDump tod={tod} />}
     </ThreeCanvas>
   );
 };
