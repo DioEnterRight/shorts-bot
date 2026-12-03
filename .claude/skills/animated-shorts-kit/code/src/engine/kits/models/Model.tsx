@@ -13,7 +13,7 @@ type V3 = [number, number, number];
 export type ModelP = {name: string; p: V3; ry?: number; s?: number; tint?: string};
 
 /** pack scales that match the kit's characters (a standing person is ~1.5 m) */
-export const PACK_SCALE: Record<string, number> = {city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3};   // graveyard: Kenney CC0
+export const PACK_SCALE: Record<string, number> = {city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3, pirate: 0.7};   // graveyard, pirate: Kenney CC0
 
 export const modelUrl = (name: string) => {
   const f = (INDEX as Record<string, string>)[name];

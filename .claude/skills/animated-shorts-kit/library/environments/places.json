@@ -1048,6 +1048,15 @@
     "crowd": 12,
     "world": "en",
     "seed": 4
+   },
+   {
+    "el": "model",
+    "name": "pirate/ship-large",
+    "x": 26,
+    "y": -1.9,
+    "z": -48,
+    "ry": -0.5,
+    "s": 2.4
    }
   ]
  },
@@ -1110,6 +1119,35 @@
     "crowd": 4,
     "world": "en",
     "seed": 9
+   },
+   {
+    "el": "model",
+    "name": "pirate/cannon",
+    "x": -13.8,
+    "z": -4,
+    "ry": -1.5708
+   },
+   {
+    "el": "model",
+    "name": "pirate/barrel",
+    "x": 4.6,
+    "z": -4.2
+   },
+   {
+    "el": "model",
+    "name": "pirate/barrel",
+    "x": 5.4,
+    "z": -3.4,
+    "ry": 0.7
+   },
+   {
+    "el": "model",
+    "name": "pirate/ship-pirate-large",
+    "x": -34,
+    "y": -2.8,
+    "z": -62,
+    "ry": 0.9,
+    "s": 2.6
    }
   ]
  },
@@ -1147,6 +1185,15 @@
    {
     "el": "sky_far",
     "kind": "sea"
+   },
+   {
+    "el": "model",
+    "name": "pirate/ship-pirate-large",
+    "x": 16,
+    "y": -1.1,
+    "z": -42,
+    "ry": 0.6,
+    "s": 2.6
    }
   ]
  },

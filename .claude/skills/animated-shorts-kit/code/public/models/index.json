@@ -347,5 +347,22 @@
 "graveyard/pine-crooked": "graveyard/pine-crooked.glb",
 "graveyard/rocks": "graveyard/rocks.glb",
 "graveyard/shovel-dirt": "graveyard/shovel-dirt.glb",
-"graveyard/urn-round": "graveyard/urn-round.glb"
+"graveyard/urn-round": "graveyard/urn-round.glb",
+"pirate/barrel": "pirate/barrel.glb",
+"pirate/boat-row-small": "pirate/boat-row-small.glb",
+"pirate/cannon-ball": "pirate/cannon-ball.glb",
+"pirate/cannon": "pirate/cannon.glb",
+"pirate/chest": "pirate/chest.glb",
+"pirate/crate": "pirate/crate.glb",
+"pirate/flag-pirate": "pirate/flag-pirate.glb",
+"pirate/mast-ropes": "pirate/mast-ropes.glb",
+"pirate/rocks-a": "pirate/rocks-a.glb",
+"pirate/rocks-b": "pirate/rocks-b.glb",
+"pirate/ship-large": "pirate/ship-large.glb",
+"pirate/ship-medium": "pirate/ship-medium.glb",
+"pirate/ship-pirate-large": "pirate/ship-pirate-large.glb",
+"pirate/ship-small": "pirate/ship-small.glb",
+"pirate/ship-wreck": "pirate/ship-wreck.glb",
+"pirate/structure-platform-dock": "pirate/structure-platform-dock.glb",
+"pirate/tower-watch": "pirate/tower-watch.glb"
 }

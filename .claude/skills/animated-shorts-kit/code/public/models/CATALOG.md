@@ -19,3 +19,7 @@ bowl 1.0x0.3x1.0, bowl_dirty 1.0x0.3x1.0, bowl_small 0.7x0.3x0.8, chair_A 0.8x1.
 ## graveyard (25, Kenney Graveyard Kit 5.0, CC0: LICENSE-Kenney-CC0.txt) — set dressing in places (graveyard), scale 1.3
 gravestone-bevel/-broken/-cross/-cross-large/-decorative/-roof/-round/-wide, cross, cross-wood, crypt, crypt-small, coffin, coffin-old,
 iron-fence, iron-fence-border-gate, lantern-candle, lightpost-single, pine-crooked, pillar-obelisk, urn-round, shovel-dirt, grave, grave-border, rocks
+
+## pirate (17, Kenney Pirate Kit 2.1, CC0: LICENSE-Kenney-CC0.txt) — set dressing in sea / pier / ship_deck, scale 0.7
+ship-large, ship-medium, ship-pirate-large, ship-small, ship-wreck, boat-row-small, barrel, cannon, cannon-ball, crate, chest, flag-pirate,
+mast-ropes, rocks-a, rocks-b, structure-platform-dock, tower-watch
