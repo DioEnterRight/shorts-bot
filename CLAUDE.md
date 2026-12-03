@@ -9,5 +9,7 @@ story formula, characters, sets, camera grammar, shot-plan format, checks, judge
 - `toon2d/` is the emergency 2D engine only (used when the kit build fails). Keep it.
 - Tests: `python -m pytest -q -m "not slow"` (offline). `-m slow` = kit gates + full offline render (needs `npm ci` in the kit's `code/`).
 - Never post, push or touch `data/` while testing. Prefer the simplest change; fail fast.
-- Local only (not in git): `STATE_NOW.md`, `LEDGER.md`, `HANDOFF.md` hold session state; read them first when present.
+- Session state: `INSTRUCTIONS.md`, `STATE_NOW.md`, `LEDGER.md`, `HANDOFF.md` (+ `.claude/napkin.md`); read them first. Kept on branch
+  `claude-state` and, since the owner merged it (#54/#55, 2026-12-02), on main too. The owner's toolkit skills/plugins in `.claude`
+  are for people; the bot's Claude calls skip them (`pipeline/brain.py` BOT_ISOLATION).
 - On GitHub, kit renders run as a render farm (`pipeline/farm.py` + `render-chunks.yml`); local renders stay single-process.

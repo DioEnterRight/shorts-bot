@@ -15,7 +15,7 @@ import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
 import {TOTAL, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
-import {CardCharacter, setCardTint} from '../chars/card/CardChar';
+import {CardCharacter, setCardTint, setBodyLight} from '../chars/card/CardChar';
 import {setFaceLight} from '../chars/card/faceLight';
 import {WORDS, CAPS} from '@story/timeline';
 import * as STORY_SET from '@story/set';
@@ -29,6 +29,9 @@ const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live o
   setCardTint(CHAR_TINT[tod] ?? '#ffffff');
   premiumWorld(scene, tod, L.sunOff);
   const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle'].includes(tod) ? 1 : 0;
+  // night body light (G11): the warm night key sits right of the subject (Lights below): which screen side is it on?
+  camera.updateMatrixWorld(); const kd = new THREE.Vector3(2.2, 2.8, 1.6).transformDirection(camera.matrixWorldInverse);
+  setBodyLight(0.35 * nightK, kd.x < 0 ? -1 : 1);
   setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
     nightK, new THREE.Vector3(...L.sunOff));
   return null;
@@ -43,7 +46,7 @@ function premiumWorld(scene: THREE.Scene, tod: string, sunOff: [number, number, 
   PREM.premMacro.value.x = 0.1; PREM.premMacro.value.w = 1.6;
   PREM.premGround.value.x = 0.2;
   scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-    for (const x of Array.isArray(m) ? m : m ? [m] : []) if ((x as THREE.MeshToonMaterial).isMeshToonMaterial) patchToon(x); });
+    for (const x of Array.isArray(m) ? m : m ? [m] : []) if ((x as THREE.MeshToonMaterial).isMeshToonMaterial) patchToon(x, (x as any).userData?.gloss ?? 0); });   // gloss: e.g. a wet street (places.tsx)
 }
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */

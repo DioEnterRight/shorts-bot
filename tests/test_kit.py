@@ -40,9 +40,14 @@ def vdir(request, tmp_path, sample):
 
 
 def test_skill_is_the_single_head_skill():
-    skills = sorted(p.name for p in (ROOT / ".claude" / "skills").iterdir())
-    ours = [s for s in skills if not s.startswith("remotion-")]   # remotion-*: Remotion's official skills (skills-lock.json)
-    assert ours == ["animated-shorts-kit"]
+    """animated-shorts-kit is the head skill. The owner keeps a toolkit of other skills and plugins in .claude (merged from
+    the claude-state branch on 2026-12-02, #54/#55); the bot's own Claude calls never load them (BOT_ISOLATION)."""
+    import inspect
+    assert (ROOT / ".claude" / "skills" / "animated-shorts-kit" / "SKILL.md").exists()
+    src = inspect.getsource(__import__("pipeline.brain", fromlist=["_call_claude"])._call_claude)
+    assert '"--setting-sources", "user"' in src and '"--disable-slash-commands"' in src
+    for doc in ("AGENTS.md", "CLAUDE.md"):
+        assert "animated-shorts-kit/SKILL.md" in (ROOT / doc).read_text(encoding="utf-8"), doc
     text = (KIT / "SKILL.md").read_text(encoding="utf-8")
     front = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
     assert front and front.group(1) == "animated-shorts-kit" and len(front.group(2)) <= 1024
@@ -355,3 +360,16 @@ def test_beat_weather_falls_outdoors_only_and_carries_on(vdir, plan):
     st = files["set.tsx"]
     assert "const WX: [number, string][] = [[S('b01'), ''], [S('b02'), 'snow'], [S('b03'), ''], [S('b05'), 'snow'], [S('b07'), '']];" in st
     assert "weather={!!wx(f)}" in st and "<Fx kind={wx(f) as FxKind}" in st
+
+
+def test_relight_changes_the_light_inside_a_beat(vdir, plan):
+    """13_REFERENCE_BLUEPRINT G6: 'by nightfall' inside one shot. The light switches mid-beat under an 8-frame dissolve
+    (a quick time-lapse) and stays for the next beats."""
+    p = copy.deepcopy(plan)
+    p["beats"][4]["relight"] = {"light": "night", "at": 1.0}
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == []
+    look = files["look.ts"]
+    assert "[R.b05 + 1.00, 'night']" in look and "[R.b05 + 1.00, 8]" in look
+    tod = look.split("export const TOD")[1].split("\n")[0]
+    assert tod.index("'night'") < len(tod) and "'day']" not in tod.split("'night'")[1]   # nothing switches back by itself

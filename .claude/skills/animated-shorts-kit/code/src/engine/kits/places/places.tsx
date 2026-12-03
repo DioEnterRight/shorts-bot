@@ -13,7 +13,7 @@ import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
 type El = Record<string, any> & {el: string};
-export type Place = {world: string; p: V3; az: number; max: string; what: string; indoor?: boolean; ground: [string, string]; els: El[]};
+export type Place = {world: string; p: V3; az: number; max: string; what: string; indoor?: boolean; wet?: boolean; ground: [string, string]; els: El[]};
 export const PLACE: Record<string, Place> = Object.fromEntries(Object.entries(PLACES as Record<string, any>).filter(([k]) => !k.startsWith('_'))) as any;
 
 const WALLS = ['#e8a07a', '#f2d27a', '#9ac8b0', '#e0b0c8', '#a8c0e0', '#f0e0c0', '#c8d890', '#e8c098'];
@@ -141,9 +141,14 @@ const Shop: React.FC<{x: number; w: number; seed: number; sign: string; open?: b
     <Card p={[0, 1.15, 0.01]} w={w * 0.8} h={2.0} tex={open || neon ? interiorTex(seed, neon) : shutterTex()} basic={lit || neon} />
     {lit && <pointLight position={[0, 1.6, 1.2]} intensity={2.2} distance={5} color={neon ? '#ff6ad0' : '#ffc070'} />}
     {!neon && <BoxC p={[0, 2.35, 0.5]} s={[w * 0.92, 0.05, 1.0]} r={[0.32, 0, 0]} c={a1} tex={canvasTex(`awn:${a1}:${a2}`, 256, 32, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a2 : a1; g.fillRect(i * 32, 0, 32, 32); } })} />}
-    {neon ? <group position={[w * 0.32, 2.4, 0.25]}><BoxC s={[0.42, 1.6, 0.08]} c="#1a1a2a" /><Card p={[0, 0, 0.05]} w={0.36} h={1.5} basic tex={canvasTex(`neon:${sign}`, 96, 400, (g) => {
+    {neon ? <><group position={[w * 0.32, 2.4, 0.25]}><BoxC s={[0.42, 1.6, 0.08]} c="#1a1a2a" /><Card p={[0, 0, 0.05]} w={0.36} h={1.5} basic tex={canvasTex(`neon:${sign}`, 96, 400, (g) => {
       g.fillStyle = '#1a1a2a'; g.fillRect(0, 0, 96, 400); g.fillStyle = ['#ff4ad0', '#4ae0ff', '#ffe04a', '#7aff6a'][sign.length % 4]; g.font = `900 58px ${FONT}`; g.textAlign = 'center'; [...sign.slice(0, 6)].forEach((ch, i) => g.fillText(ch, 48, 64 + i * 62)); })} />
       <pointLight intensity={1.6} distance={4} color={['#ff4ad0', '#4ae0ff', '#ffe04a', '#7aff6a'][sign.length % 4]} position={[0, 0, 0.6]} /></group>
+      {/* wet street (blueprint G10): the sign's colour and the shop's glow lie on the ground as soft streaks toward the camera */}
+      {lit && <NoInk><mesh position={[w * 0.32, 0.012, 1.9]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}><planeGeometry args={[0.55, 3.4]} />
+        <meshBasicMaterial map={PAINT.streak()} color={['#ff4ad0', '#4ae0ff', '#ffe04a', '#7aff6a'][sign.length % 4]} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+        <mesh position={[0, 0.011, 1.4]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}><planeGeometry args={[w * 0.85, 2.4]} />
+        <meshBasicMaterial map={PAINT.streak()} color="#ff6ad0" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh></NoInk>}</>
       : <Card p={[0, 2.75, 0.02]} w={Math.min(w * 0.9, 3.4)} h={0.48} tex={signTex(sign, ['#f6e7b4', '#fbe0a0', '#e8f4e0', '#fde8e8'][seed % 4], ['#b2391f', '#1e4a8a', '#2f6a3a', INK][seed % 4])} />}
     {r() < 0.5 && !neon && <Box p={[w * 0.3, h + 0.16, -0.8]} s={[0.7, 0.6, 0.7]} c="#3a3a44" />}
   </group>;
@@ -299,7 +304,7 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
 export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3; weather?: boolean}> = ({names, tod, f, cam, weather}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
-    {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} /></mesh>}
+    {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} ref={(m: THREE.MeshToonMaterial | null) => { if (m && P.wet) m.userData.gloss = 0.9; }} /></mesh>}   {/* wet: rain-slick street (blueprint G10): toon specular + sky sheen via the premium patch */}
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
   {cam && names.flatMap((n) => PLACE[n].els.filter((e) => e.el === 'populate').flatMap((e) => populate(n, e).crowd).map((q, i) => {

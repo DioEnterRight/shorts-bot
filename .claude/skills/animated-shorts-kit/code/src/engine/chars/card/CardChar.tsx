@@ -33,12 +33,29 @@ function faceDims(p: PartTex): FaceDims | null {
   const brim = m[1] === 'head' && L.hat && m[3] !== 'back' ? BRIM[L.hat] : undefined;
   return {w: p.w, h: p.h, ax: p.ax, ay: p.ay, rx: SK.RX * k * S.w, ry: SK.RY * k * S.h, kind: m[1] as 'head' | 'hat', brim};
 }
+/** night body light (13_REFERENCE_BLUEPRINT G11, rule R21): drawn body parts get a soft shadow side away from the night key
+ *  light (strength bK, 0 by day = unchanged); bSide = which screen side the light is on (+1 right). Faces keep faceLight.ts. */
+export const BODY_U = {bK: {value: 0}, bSide: {value: 1}};
+export function setBodyLight(k: number, side: number) { BODY_U.bK.value = k; BODY_U.bSide.value = side; }
+function bodyLight(m: THREE.MeshBasicMaterial) {
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, BODY_U);
+    // the part's own quad uv (0..1 across the part; the texture's uv may be a sub-rect), signed by its screen direction
+    sh.vertexShader = 'varying float vBX;\n' + sh.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n  vBX = (uv.x - 0.5) * 2.0 * ((modelViewMatrix * vec4(1.0, 0.0, 0.0, 0.0)).x < 0.0 ? -1.0 : 1.0);');
+    sh.fragmentShader = 'uniform float bK; uniform float bSide; varying float vBX;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+      '#include <map_fragment>\n  diffuseColor.rgb *= 1.0 - bK * smoothstep(-0.5, 0.4, -vBX * bSide);');
+  };
+  m.customProgramCacheKey = () => 'bodyLight1';
+  return m;
+}
 function mat(p: PartTex, far = false) {
   const k = p.key + (far ? '#far' : ''); let m = mats.get(k);
   if (!m) {
     const fd = faceDims(p);
     m = fd ? faceMaterial(p.tex, fd, !isFace(k)) as unknown as THREE.MeshBasicMaterial
       : new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)});
+    if (!fd && !isFace(k)) bodyLight(m);
     tintOf(m, k); mats.set(k, m);
   }
   return m;

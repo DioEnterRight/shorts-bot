@@ -1344,7 +1344,8 @@
     "world": "en",
     "seed": 11
    }
-  ]
+  ],
+  "wet": true
  },
  "prize_hall": {
   "world": "en",
@@ -1449,7 +1450,8 @@
     "world": "en",
     "seed": 5
    }
-  ]
+  ],
+  "wet": true
  },
  "courtroom": {
   "world": "en",
