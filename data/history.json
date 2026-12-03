@@ -3102,8 +3102,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261203-224714-en-scarcity-effect",
-      "status": "queued",
-      "created": "2026-12-04T00:09+05:30"
+      "status": "published",
+      "created": "2026-12-04T00:09+05:30",
+      "slot": "2026-12-04 02:24",
+      "ig_media_id": "18018916259986814",
+      "ig_link": "https://www.instagram.com/reel/DggFA9nxz2K/",
+      "ig_state": "posted",
+      "yt_video_id": "gP_xEyNx9cM",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T02:49+05:30"
     },
     {
       "id": "20261204-011823-en-racketeer-nickel-gold-platin",
