@@ -76,29 +76,39 @@
 Continue on DioEnterRight/shorts-bot (main; claude-state is merged into main since #54/#55 — state files live on both).
 First read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 25 lines), HANDOFF.md (top) and .claude/napkin.md.
 Code: git switch main, git pull --rebase, change, test, commit, push. Other repos: DioEnterRight/roblox-stories-bot, DioEnterRight/FlatFrameDocs.
+State files: commit on main, then merge main into claude-state (+ claude-state-souu69) and push.
 
 Done + pushed + CI green (2026-12-02/03):
 - shorts-bot kit: toon ocean + real ship deck (G1), rain/snow/dust/steam + beat "weather" (G3), window/sky rays (G4), top-down prop inserts (G5),
   day sea greyer (G8), wet neon streets (G10), night body light (G11), relight + pass-through edit + grave_section (G6),
   lying pose + zzz (G9), procedural hero props + varied graves (G2), blush/impact decals, 'away' back view, wall sunbeam,
   turning sun rays, Kenney Graveyard + Pirate packs (CC0); G7 measured no-change.
-  Verified: Actions test Makes 46971982427 + 47046238198 (336ffaa = final kit code) full farm renders, QC pass; local 1080x1920 segments for G10/G11.
+  Verified: Actions test Makes 46971982427 + 47046238198 (336ffaa = final kit code) full farm renders, QC pass (60.8 s final.mp4).
 - shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
   bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
 - roblox: Hindi acronym/lakh/crore fixer, chain job, Post "scheduled", issue date, terser. FFD: judge captions note, bank fix,
   late_minutes 150, skit edge/Kokoro voices + Gemini narrator, chain job.
+- Sweep 2026-12-03 06:00 UTC: shorts-bot 163 + slow gates, roblox 67, FFD 138; pyflakes, actionlint, tsc, npm audit, pip-audit clean.
+- Claude budget measured: 6-7 Claude calls (~$0.55-0.81 equiv) per kit video; ~28 videos used the week by Wed -> ~4 Claude videos/day fit.
+  Decision: 10 videos/day kept (free models after the budget).
 - Plugins: watch, emil, founder-skill, unslop-design, marketing-skills, ui-ux-pro-max (project scope). Cloud env "DioEnterRight bots".
 
+Edge cases open:
+- GitHub cron silent on ALL 3 repos since 2026-12-02 16:45-16:51 UTC (GitHub/account side). 1 shorts-bot video queued for Post.
+- Auto mode denies Claude dispatching Post/Make (even one scheduled=true run). Owner presses Run workflow, or adds a Bash permission rule
+  for `gh api -X POST repos/DioEnterRight/*/actions/workflows/*/dispatches`.
+- Bot Claude weekly limit hit; resets Dec 7 2am UTC; free models write/direct until then (judge capped ~4.0).
+- Actions artifact zips + githubstatus.com + actions/permissions are blocked from the cloud container; use job logs as proof.
+- Director brief EN 39.93k of 40k cap: trim before adding plan text.
+
 Do in order:
-1. Health per repo: gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=10" — cron firing (event=schedule)? Makes ok, posts out,
-   chain runs (workflow_dispatch chain=true)? Read failing logs, fix real bugs test-first.
-2. shorts-bot data/history.json: newest videos storyboard "kit", voice_engine, brain. Claude weekly limit resets Dec 7 2am UTC;
-   count Claude calls per video in a Make log and tell me what videos/day fits; don't change the schedule without asking.
+1. Health per repo: gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule" — cron back? Then
+   "...?per_page=10": Makes ok, posts out, chain runs (workflow_dispatch chain=true)? Read failing logs, fix real bugs test-first.
+2. shorts-bot data/history.json (read only): newest videos storyboard "kit", voice_engine, brain.
 3. Verify: shorts-bot `python -m pytest -q -m "not slow"` + `-m slow`; roblox + FFD `python -m pytest -q`, pyflakes, `npx tsc --noEmit`,
-   `npm audit --omit=dev`; actionlint on changed workflows. Fix anything red.
-4. Kit: blueprint §10 is complete (incl. Kenney Graveyard + Pirate packs in public/models, CC0). Optional next: more packs from
-   opengameart.org (allowed host on env "DioEnterRight bots"); keep the director brief under 40k (EN 39.93k: trim before adding).
-5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them.
+   `npm audit --omit=dev`, pip-audit; actionlint on changed workflows. Use `set -o pipefail` when piping pytest. Fix anything red.
+4. Kit: blueprint §10 complete. Optional next: more CC0 packs from opengameart.org (allowed on env "DioEnterRight bots").
+5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them to main + claude-state.
 Ask me before: dispatching Post/Make loops yourself, changing videos/day, posting outside the schedule.
 ```
 
