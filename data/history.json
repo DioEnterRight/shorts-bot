@@ -3031,8 +3031,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261203-175546-en-the-fake-bank-that-became-re",
-      "status": "queued",
-      "created": "2026-12-03T19:06+05:30"
+      "status": "published",
+      "created": "2026-12-03T19:06+05:30",
+      "slot": "2026-12-03 21:36",
+      "ig_media_id": "17960605248280352",
+      "ig_link": "https://www.instagram.com/reel/Dgfj9yOKkWZ/",
+      "ig_state": "posted",
+      "yt_video_id": "8zbWbTel67s",
+      "yt_state": "posted",
+      "published_at": "2026-12-03T22:01+05:30"
     },
     {
       "id": "20261203-193758-en-the-99-pricing-origin",
