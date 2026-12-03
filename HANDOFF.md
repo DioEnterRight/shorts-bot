@@ -70,7 +70,8 @@
   Hindi all-caps words, dispatch failure = warning, FFD late window).
 
 ## Not done / why
-- G2 done with procedural props; Kenney packs optional (kenney.nl 403s non-browser clients; PC download if wanted).
+- G2 done with procedural props. Kenney Graveyard Kit (c2ce822) + Pirate Kit (8d398af) are IN (CC0, `public/models/graveyard|pirate`;
+  fetched from opengameart.org since kenney.nl 403s non-browser clients).
 - All blueprint gaps G1-G11 addressed. Brief EN 39.9k of 40k: trim before adding plan-format text.
 - GitHub cron stalled (all repos, from ~16:51 UTC). Claude's cron stand-in loop was blocked by auto mode (posting dispatch) -> user decides.
 - FFD dead fallback host (litterbox 412), roblox `npm ci` without `--ignore-scripts` (hardening): left, low value / some risk.
