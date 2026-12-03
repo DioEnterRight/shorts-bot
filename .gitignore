@@ -19,3 +19,6 @@ client_secret*.json
 
 # graphify code graph (rebuild: python -m graphify update .)
 graphify-out/
+
+# local session material (TTS test clips, notes): kept outside the repo in C:\Users\Asus\shorts-bot-local
+session-files/

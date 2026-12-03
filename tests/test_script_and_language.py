@@ -60,6 +60,17 @@ def test_script_prompt_has_language_rules(cfg, lps):
     assert "Language: English" in p_en and "Hinglish" not in p_en
 
 
+def test_playbook_never_overrules_the_mix(cfg, lps, monkeypatch):
+    """the model-written playbook once said 'music -10..-15 dB under the voice'; code mixes it 20-25 dB under (M33,
+    pipeline/sound.py), so the prompt says code sets levels and review day writes no dB rules"""
+    import datetime as dt
+    idea = {"canonical_en": "Why do we yawn?", "hook": "h"}
+    p = brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
+    assert "20-25 dB under the voice" in p
+    monkeypatch.setattr(brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0))   # a Sunday: review day
+    assert "never sound levels" in brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
+
+
 class FakeTok:
     def phonemize(self, text, lang):
         return "ˌaːpkˌaː (en)stˈʌmək(hi) ɔːɾ (en-us)bɹˈeɪn(hi)"

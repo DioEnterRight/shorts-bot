@@ -202,6 +202,8 @@ def build_prompt(cfg, idea, lp, theme, performance):
     lo, hi = word_budget(cfg, lp)
     playbook_path = DATA / "playbook.md"
     playbook = playbook_path.read_text(encoding="utf-8") if playbook_path.exists() else "(empty)"
+    playbook += ("\n(Sound levels are set by code, not by this playbook: music sits 20-25 dB under the voice while anyone"
+                 " speaks (M33). Ignore any other dB rule above.)")
     today = now_ist()
     sunday = today.weekday() == 6 and f"reviewed {today:%Y-%m-%d}" not in playbook   # once per Sunday (Make runs hourly)
     shown = {k: idea.get(k) for k in ("canonical_en", "title", "question", "hook", "angle", "why_care", "payoff",
@@ -214,7 +216,8 @@ def build_prompt(cfg, idea, lp, theme, performance):
         min_scenes=11, max_scenes=16, story_formula=skill_text("references/02_STORY_FORMULA.md"),
         performance=performance, playbook=playbook,
         playbook_instruction=("Today is review day: in \"playbook_update\" write the FULL improved playbook "
-                              "(max 25 bullet points, in English) based on the data above." if sunday else
+                              "(max 25 bullet points, in English) based on the data above: story, writing and topic "
+                              "rules only, never sound levels (code mixes them)." if sunday else
                               "Leave \"playbook_update\" as an empty string today."),
         playbook_field_hint="full new playbook text on review day, otherwise empty string",
         category=idea.get("category", "other"), hook_type=idea.get("hook_type", "why"),

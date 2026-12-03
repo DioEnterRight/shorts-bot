@@ -2,7 +2,7 @@
 SFX placed from shot events, a level-locked mix and loudness to -14 LUFS."""
 import json, os, re, subprocess
 import numpy as np, soundfile as sf
-from scipy.signal import butter, lfilter, sosfilt
+from scipy.signal import butter, lfilter
 
 SR = 48000
 rng = np.random.default_rng(5)
