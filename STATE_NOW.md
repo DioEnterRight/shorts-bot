@@ -20,8 +20,8 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md. Owner merged claude-state int
 - data/history.json: storyboard "kit", voice_engine gemini/edge.
 
 ## Open loops
-- [claude] 3D gaps: DONE G1 G3 G4 G5 G8 G10 G11, G6 part (relight), G7 measured no-change. LEFT: G2 (kenney.nl 403s non-browser
-  clients -> [user] download Graveyard/Pirate CC0 kits on PC), G6 pass-through + section set, G9 lying poses (gates assume upright).
+- [claude] 3D gaps G1-G11 all addressed (G7 no-change). Sub-items left: blush/impact decals, back-view idle, GodRays, wall sunbeam.
+  Brief EN 39.9k/40k: trim 11_MISTAKES / plan-format text before adding.
 - [claude] Brief at 39.6k of 40k (EN): any new plan-format text must be paid for (trim elsewhere).
 - [claude] Gemini quota ~10/day shared by 26 videos/day -> most fall to edge. Watch "Gemini TTS failed ... 429".
 - [user] FFD IG Page token (never-expiring) via `python tools/add_tokens.py`; post 3 waiting FFD videos by hand.

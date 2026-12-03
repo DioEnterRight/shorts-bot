@@ -46,6 +46,9 @@
 | shorts-bot | defd7fa | bot Claude calls isolated from the owner's merged toolkit (#54/#55); main green again |
 | shorts-bot | ccfe295 | G11 night body light on drawn characters |
 | shorts-bot | a77b068 | G6 in-beat relight; G7 measured (no change) |
+| shorts-bot | 9407905 | G9 lying pose + zzz (shared skeleton, gates agree) |
+| shorts-bot | 09f2117 | G2 hero props built: pachinko, cubicle, vending machine, maneki-neko; varied gravestones |
+| shorts-bot | c2ac17f | G6 pass-through edit + grave_section cut-away place |
 - Verified: Actions test Make 46971982427 full kit render (farm) on tonight's code; local full-res segments for G10/G11.
 - Environment "DioEnterRight bots" created (kenney.nl allowed, setup script installs libegl/libgl + deps; unproven until a fresh session).
 
@@ -54,8 +57,8 @@
   Hindi all-caps words, dispatch failure = warning, FFD late window).
 
 ## Not done / why
-- G2 3D asset packs: kenney.nl now allowed by the proxy but the site 403s non-browser clients (UA spoofing refused). PC download needed.
-- G6 pass-through + section set, G9 lying poses: need gate/camera work (see LEDGER). Brief has ~270 chars left.
+- G2 done with procedural props; Kenney packs optional (kenney.nl 403s non-browser clients; PC download if wanted).
+- All blueprint gaps G1-G11 addressed. Brief EN 39.9k of 40k: trim before adding plan-format text.
 - GitHub cron stalled (all repos, from ~16:51 UTC). Claude's cron stand-in loop was blocked by auto mode (posting dispatch) -> user decides.
 - FFD dead fallback host (litterbox 412), roblox `npm ci` without `--ignore-scripts` (hardening): left, low value / some risk.
 
@@ -73,7 +76,8 @@ Code: git switch main, git pull --rebase, change, test, commit, push. Other repo
 
 Done + pushed + CI green (2026-12-02/03):
 - shorts-bot kit: toon ocean + real ship deck (G1), rain/snow/dust/steam + beat "weather" (G3), window/sky rays (G4), top-down prop inserts (G5),
-  day sea greyer (G8), wet neon streets (G10), night body light (G11), in-beat "relight" (G6 part); G7 measured no-change.
+  day sea greyer (G8), wet neon streets (G10), night body light (G11), relight + pass-through edit + grave_section (G6),
+  lying pose + zzz (G9), procedural hero props + varied graves (G2); G7 measured no-change.
   Verified: Actions test Make 46971982427 full farm render of the new kit; local 1080x1920 segments for G10/G11.
 - shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
   bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
@@ -88,9 +92,9 @@ Do in order:
    count Claude calls per video in a Make log and tell me what videos/day fits; don't change the schedule without asking.
 3. Verify: shorts-bot `python -m pytest -q -m "not slow"` + `-m slow`; roblox + FFD `python -m pytest -q`, pyflakes, `npx tsc --noEmit`,
    `npm audit --omit=dev`; actionlint on changed workflows. Fix anything red.
-4. Open: G2 assets (I download Kenney Graveyard/Pirate CC0 glTF on my PC and push to .claude/skills/animated-shorts-kit/code/public/models —
-   then wire them into places), G6 pass-through + section set, G9 lying poses (teach camera solver + gates rotated bodies first).
-   One at a time, before/after stills, director brief under 40k (EN 39.7k now: trim before adding).
+4. Kit polish left (13_REFERENCE_BLUEPRINT §10 rows): blush / impact-line decals, back-view idle, GodRays on a real sun, a sunbeam
+   band across a wall. Director brief EN 39.9k of 40k: trim 11_MISTAKES / 09_PLAN_FORMAT wording first. Optional: Kenney CC0 packs
+   (download on my PC, push glTF to .claude/skills/animated-shorts-kit/code/public/models, then wire into places).
 5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them.
 Ask me before: dispatching Post/Make loops yourself, changing videos/day, posting outside the schedule.
 ```
