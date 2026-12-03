@@ -1496,6 +1496,17 @@
       "video_id": "20261204-011823-en-racketeer-nickel-gold-platin",
       "status": "produced",
       "created": "2026-12-04T02:06+05:30"
+    },
+    {
+      "canonical_en": "How two billionaire brothers tried to buy up one-third of the world's silver supply",
+      "question": "Can two people corner the global market on a precious metal?",
+      "hook": "Two brothers bought one-third of the entire world's silver just to control the price of money.",
+      "angle": "Focuses on Silver Thursday (1980) and how market regulators altered rules to crush a private monopoly.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-025520-en-the-brothers-who-bought-all",
+      "status": "produced",
+      "created": "2026-12-04T03:42+05:30"
     }
   ],
   "backlog": [
@@ -2158,36 +2169,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "How two billionaire brothers tried to buy up one-third of the world's silver supply",
-      "title": "The Brothers Who Bought All the Silver",
-      "question": "Can two people corner the global market on a precious metal?",
-      "hook": "Two brothers bought one-third of the entire world's silver just to control the price of money.",
-      "angle": "Focuses on Silver Thursday (1980) and how market regulators altered rules to crush a private monopoly.",
-      "why_care": "Demonstrates how hyper-wealthy market manipulation triggers system-level rule changes.",
-      "payoff": "They owned more silver than most governments, until a single overnight rule change turned their fortune into debt.",
-      "visual_moments": [
-        "Two men in suits stacking silver bars onto a giant scale tipping the entire world globe",
-        "Wall Street traders panicked on a frantic trading floor as silver charts plummet straight down",
-        "A wooden gavel dropping on a rule book labeled 'Commodity Exchange Rules'"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Market Corners",
-      "hook_type": "paradox",
-      "research_basis": "1980 Hunt Brothers Silver Corner / Silver Thursday",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "Why McDonald's lost millions giving away free burgers during the 1984 Olympics",

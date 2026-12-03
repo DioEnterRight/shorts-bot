@@ -3130,6 +3130,25 @@
       "tag": "vid-20261204-011823-en-racketeer-nickel-gold-platin",
       "status": "queued",
       "created": "2026-12-04T02:06+05:30"
+    },
+    {
+      "id": "20261204-025520-en-the-brothers-who-bought-all",
+      "title": "The Brothers Who Bought All the Silver",
+      "topic": "The Brothers Who Bought All the Silver",
+      "canonical_en": "How two billionaire brothers tried to buy up one-third of the world's silver supply",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Two brothers bought a third of the world’s silver to control money.",
+      "duration": 54.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261204-025520-en-the-brothers-who-bought-all",
+      "status": "queued",
+      "created": "2026-12-04T03:42+05:30"
     }
   ],
   "version": 2,
