@@ -1,0 +1,124 @@
+name: Blender spike
+
+# Owner's 2026-12-03 goal: Blender as the renderer. This only MEASURES (speed + look of one representative shot in
+# headless Blender on a free runner, EEVEE vs Cycles CPU); it touches no video, no data/, no queue.
+# tools/blender_spike.py builds the shot; stills + timings land in the run's artifacts and step summary.
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Frames per engine (the first one includes warm-up)"
+        type: string
+        default: "6"
+      samples:
+        description: "Samples per pixel (EEVEE TAA / Cycles + denoise)"
+        type: string
+        default: "32"
+      blender:
+        description: "Blender release series (download.blender.org/release/Blender<series>/)"
+        type: string
+        default: "4.5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-spike
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [eevee, cycles]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: System libraries for headless Blender (X, GL, software GPU)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1 libegl1 libglu1-mesa libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 \
+            libxrender1 libsm6 libxkbcommon0 libxkbcommon-x11-0 libx11-6 mesa-utils
+
+      - name: Download Blender (official release, checksum verified)
+        env:
+          SERIES: ${{ inputs.blender || '4.5' }}
+        run: |
+          base="https://download.blender.org/release/Blender${SERIES}"
+          file=$(curl -fsSL "$base/" | grep -oE "blender-${SERIES//./\\.}\.[0-9]+-linux-x64\.tar\.xz" | sort -uV | tail -1)
+          ver=${file#blender-}; ver=${ver%-linux-x64.tar.xz}
+          echo "Blender $ver ($base/$file)"
+          curl -fsSL -o "$file" "$base/$file"
+          curl -fsSL -o sums.txt "$base/blender-${ver}.sha256"
+          grep " $file\$" sums.txt | sha256sum -c -
+          ls -la "$file"
+          mkdir -p "$RUNNER_TEMP/blender" && tar -xf "$file" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "$RUNNER_TEMP/blender" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Character cards (the Hindi skill's drawn sprites as stand-ins)
+        run: |
+          pip install -q pillow
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".claude/skills/animated-shorts-kit/channels/hindi/tools")
+          import cast
+          cast.sprite("hero_hustler", "talk", "smile", 900).save("card1.png")
+          cast.sprite("uncle_shirt", "arms_crossed", "confused", 900).save("card2.png")
+          EOF
+
+      - name: Render (${{ matrix.engine }})
+        env:
+          FRAMES: ${{ inputs.frames || '6' }}
+          SAMPLES: ${{ inputs.samples || '32' }}
+        run: |
+          glxinfo_line=$(xvfb-run -a glxinfo 2>/dev/null | grep -m1 "OpenGL version" || true); echo "GL: $glxinfo_line"
+          xvfb-run -a -s "-screen 0 1920x1080x24" blender -b --factory-startup -P tools/blender_spike.py -- \
+            --engine "${{ matrix.engine }}" --frames "$FRAMES" --samples "$SAMPLES" \
+            --cards "$PWD/card1.png,$PWD/card2.png" --out out/spike 2>&1 | tee spike.log | grep -E "SPIKE|Error|error|Traceback" || true
+          grep -q "SPIKE RESULT" spike.log || { tail -60 spike.log; exit 1; }
+
+      - name: Preview + summary
+        if: always()
+        run: |
+          mkdir -p small && cp out/spike/*_timing.json small/ 2>/dev/null || true
+          python3 - <<'EOF'
+          import glob, json, os
+          from PIL import Image
+          shots = sorted(glob.glob("out/spike/${{ matrix.engine }}_*.png"))
+          if shots:
+              im = Image.open(shots[-1]).convert("RGB")
+              im.resize((540, 960)).save("small/preview_${{ matrix.engine }}.jpg", quality=85)
+              im.crop((140, 560, 940, 1560)).save("small/crop_${{ matrix.engine }}.jpg", quality=88)   # full-res people: ink check
+          for t in glob.glob("out/spike/*_timing.json"):
+              r = json.load(open(t))
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write(f"### {r['engine']} (Blender {r['blender']}, {r['samples']} spp)\n"
+                          f"- per frame: {r['frame_s']} s; steady mean {r['steady_mean_s']} s\n"
+                          f"- 60 s video (1800 frames): {r['est_60s_video_min_1_job']} min on 1 job, "
+                          f"{r['est_60s_video_min_6_jobs']} min on the 6-job farm\n")
+          EOF
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: spike-small-${{ matrix.engine }}
+          path: small/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: spike-${{ matrix.engine }}
+          path: |
+            out/spike/
+            spike.log
+          retention-days: 7
