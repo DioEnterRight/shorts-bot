@@ -1207,11 +1207,50 @@
   ],
   "els": [
    {
-    "el": "graves",
+    "el": "models",
+    "names": [
+     "graveyard/gravestone-bevel",
+     "graveyard/gravestone-cross",
+     "graveyard/gravestone-round",
+     "graveyard/gravestone-wide",
+     "graveyard/gravestone-roof",
+     "graveyard/gravestone-decorative",
+     "graveyard/gravestone-broken",
+     "graveyard/cross",
+     "graveyard/cross-wood",
+     "graveyard/gravestone-cross-large"
+    ],
     "z0": -9,
     "z1": -2,
     "x0": -8,
-    "x1": 8
+    "x1": 8,
+    "seed": 12
+   },
+   {
+    "el": "model",
+    "name": "graveyard/crypt",
+    "x": -6.5,
+    "z": -11,
+    "s": 2.4
+   },
+   {
+    "el": "model",
+    "name": "graveyard/lantern-candle",
+    "x": -2.2,
+    "z": -1.6
+   },
+   {
+    "el": "model",
+    "name": "graveyard/pine-crooked",
+    "x": 7.5,
+    "z": -6,
+    "s": 1.6
+   },
+   {
+    "el": "model",
+    "name": "graveyard/pillar-obelisk",
+    "x": 5.2,
+    "z": -3.4
    },
    {
     "el": "church",

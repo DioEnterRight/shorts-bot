@@ -9,6 +9,7 @@ import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
 import {Fx, NoInk, autoFx, type FxKind} from './fx';
+import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
 
@@ -288,6 +289,13 @@ const BUILD: Record<string, B> = {
         let y = 0, i = 0; while (y < 256) { const h = 26 + ((i * 37) % 30); g.fillStyle = bands[i % bands.length]; g.fillRect(0, y, 256, h); g.fillStyle = 'rgba(36,23,38,.18)';
           for (let k = 0; k < 14; k++) g.fillRect((k * 53 + i * 31) % 256, y + ((k * 17) % h), 6 + (k % 3) * 3, 3); y += h; i++; } }, [w / 6, d / 2.2])} />
       <Box p={[0, -d - 0.3, e.z + 8]} s={[w, 0.3, 16]} c="#3a2a20" /></>; },
+  // glTF models as set dressing (e.g. the Kenney graveyard pack): one model, or a seeded scatter of e.names over x0..x1 / z0..z1
+  model: (e) => <Model m={{name: e.name, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s}} />,
+  models: (e) => { const r = R(e.seed ?? 21), out: React.ReactNode[] = [];
+    for (let z = e.z1; z > e.z0; z -= e.dz ?? 2.2) for (let x = e.x0; x < e.x1; x += e.dx ?? 2.0) { if (r() < (e.gap ?? 0.25)) continue;
+      const n = e.names[Math.floor(r() * e.names.length)];
+      out.push(<Model key={x + ',' + z} m={{name: n, p: [x + (r() - 0.5) * 0.6, 0, z + (r() - 0.5) * 0.4], ry: (r() - 0.5) * 0.4, s: (e.s ?? 1) * (0.9 + r() * 0.2)}} />); }
+    return <>{out}</>; },
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
   fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
