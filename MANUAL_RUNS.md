@@ -1,13 +1,20 @@
 # Manual runs while GitHub's timer is down (shorts-bot, roblox-stories-bot, FlatFrameDocs)
 Reference. Claude starts these runs itself (gh / API calls below); the phone steps are just the same thing by hand.
 
+**Since 2026-12-03 each repo runs its own stand-in timer: `.github/workflows/ticker.yml` + `tools/ticker.py`.** It starts
+Make (chain) and Post (scheduled) at their cron times whenever GitHub's cron did not, and starts nothing while the cron
+works. It keeps one free runner busy per repo and re-queues itself every ~5.75 h. Is it alive:
+`gh run list -R DioEnterRight/<repo> -w ticker.yml -L 3`. Start it: `gh workflow run ticker.yml -R DioEnterRight/<repo>`.
+Stop it: `gh workflow disable ticker.yml -R DioEnterRight/<repo>`, then cancel its running + pending runs. Section B
+below is then only a backup.
+
 All 6 Make/Post workflows have `workflow_dispatch` (a "Run workflow" button). Checked on main 2026-12-03.
 
 | repo | Make inputs | Post inputs |
 |---|---|---|
 | shorts-bot | test (default ON), language, chain | scheduled |
 | roblox-stories-bot | test (default ON), language, chain | scheduled |
-| FlatFrameDocs | test (default ON), force, chain | none |
+| FlatFrameDocs | test (default ON), force, chain | scheduled |
 
 What the boxes do:
 - Make, `test` ticked = sample video only, nothing queued. Untick it for a real video.
@@ -15,8 +22,6 @@ What the boxes do:
   `chain` unticked (and test unticked) = always makes 1 real video now.
 - Post, `scheduled` ticked = timer-like: posts only if a schedule slot is due (an already-posted slot is skipped).
   `scheduled` unticked = posts the oldest ready video right now.
-- FlatFrameDocs Post has no `scheduled` box: every manual run posts the oldest ready video to Instagram now
-  (YouTube still goes through its safety guard).
 
 ## A. From your phone: 1 Make + 1 Post
 
@@ -31,7 +36,7 @@ What the boxes do:
    - Tap the green **Run workflow**.
 4. Other repos: same pages, swap `shorts-bot` for `roblox-stories-bot` or `FlatFrameDocs` in the URL.
 
-## B. Free external cron (cron-job.org) — steps only, NOT set up
+## B. Free external cron (cron-job.org) — backup only, NOT set up (the ticker covers it)
 
 1. Token (GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate):
    - Resource owner `DioEnterRight`; Repository access: Only select > the 3 repos.
@@ -51,7 +56,7 @@ What the boxes do:
 | roblox Make | 17 | `https://api.github.com/repos/DioEnterRight/roblox-stories-bot/actions/workflows/make-video.yml/dispatches` | `{"ref":"main","inputs":{"test":"false","chain":"true"}}` |
 | roblox Post | 7, 37 | `https://api.github.com/repos/DioEnterRight/roblox-stories-bot/actions/workflows/post-video.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | FFD Make | 17 | `https://api.github.com/repos/DioEnterRight/FlatFrameDocs/actions/workflows/make-video.yml/dispatches` | `{"ref":"main","inputs":{"test":"false","chain":"true"}}` |
-| FFD Post | — | do NOT add yet | no `scheduled` input: each call would post to Instagram immediately. Needs the same small `scheduled` input the other two have (workflow change, not done). |
+| FFD Post | 7, 37 | `https://api.github.com/repos/DioEnterRight/FlatFrameDocs/actions/workflows/post-video.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 
 Exact call to test once from a computer (prints nothing on success; HTTP 204):
 ```
