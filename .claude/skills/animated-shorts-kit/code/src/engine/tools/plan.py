@@ -629,6 +629,8 @@ export const SetAfter: React.FC<P> = () => null;
             e = b.get('edit')
             if bi > 0 and e == 'dissolve':
                 dz.append(f"[R.{beat_name(bi)}, {int(b.get('edit_frames', 4))}]")
+            if bi > 0 and e == 'through':   # pass-through (G6): the old shot pushes in and fades, the new one lands from a zoom
+                dz.append(f"[R.{beat_name(bi)}, 9, 1]")
             rl = b.get('relight')   # in-beat relight (blueprint G6): the light changes mid-shot over an 8-frame dissolve
             if isinstance(rl, dict) and rl.get('light') in TODS and rl['light'] != t:
                 off = max(0.1, self.seconds(rl.get('at', 'start'), bi) - self.beats[bi]['start'])
@@ -641,7 +643,7 @@ export const TOD: [number, Tod][] = [{', '.join(tod) or "[0, 'day']"}];
 export const INTERIOR = {{shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
   lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]}};
 export const MOOD = (_f: number) => 0;
-export const DISSOLVES: [number, number][] = [{', '.join(dz)}];
+export const DISSOLVES: [number, number, number?][] = [{', '.join(dz)}];
 export const CAPTIONS = {cap};
 """
 
@@ -816,7 +818,7 @@ def normalize(plan, beats):
             fix(f'beat {i + 1}', f'the line names {e["said"]!r}: spot {spots_of[i]} -> {allowed[0]}'); spots_of[i] = allowed[0]
         elif not e and i > 0 and spots_of[i] == 'street' and spots_of[i - 1] != 'street' and not _STREET_RE.search(line.lower()):
             fix(f'beat {i + 1}', f'nothing in the line is in the street: stays at {spots_of[i - 1]}'); spots_of[i] = spots_of[i - 1]
-    scene_of = scenes(spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve') for b in B] if plan.get('scene_on_cut') else None)   # props live in one scene
+    scene_of = scenes(spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve', 'through') for b in B] if plan.get('scene_on_cut') else None)   # props live in one scene
     person_slots = {}
     for i, b in enumerate(B):
         for p in b.get('people') or []:
@@ -922,7 +924,7 @@ def normalize(plan, beats):
         rl = b.get('relight')
         if isinstance(rl, dict) and rl.get('light') in TODS:
             b2['relight'] = {'light': rl['light'], 'at': _fix_time(rl.get('at', 'start'), beats[i], fix, where0)}
-        if b.get('edit') in ('cut', 'dissolve', 'whip'):
+        if b.get('edit') in ('cut', 'dissolve', 'whip', 'through'):
             b2['edit'] = b['edit']
             if b['edit'] == 'cut':
                 b2['cut'] = True

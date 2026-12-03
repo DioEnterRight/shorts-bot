@@ -3355,5 +3355,66 @@
     "kind": "city"
    }
   ]
+ },
+ "grave_section": {
+  "world": "en",
+  "p": [
+   4100,
+   0,
+   0
+  ],
+  "az": 0,
+  "max": "EWS",
+  "what": "graveyard cut-away: soil layers with buried coffins, bell posts on the grass above",
+  "ground": [
+   "none",
+   "#5a7a4a"
+  ],
+  "els": [
+   {
+    "el": "section",
+    "z": 1.25,
+    "depth": 3.2
+   },
+   {
+    "el": "thing",
+    "kind": "coffin",
+    "x": -1.6,
+    "y": -0.78,
+    "z": 1.4,
+    "ry": 1.5708
+   },
+   {
+    "el": "thing",
+    "kind": "coffin",
+    "x": 1.8,
+    "y": -2.1,
+    "z": 1.4,
+    "ry": 1.5708
+   },
+   {
+    "el": "thing",
+    "kind": "bell",
+    "x": -1.9,
+    "z": -0.8
+   },
+   {
+    "el": "thing",
+    "kind": "bell",
+    "x": 2.4,
+    "z": -1.1
+   },
+   {
+    "el": "graves",
+    "z0": -9,
+    "z1": -2.4,
+    "x0": -8,
+    "x1": 8
+   },
+   {
+    "el": "sky_far",
+    "kind": "plains"
+   }
+  ]
  }
 }

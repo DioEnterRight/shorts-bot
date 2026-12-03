@@ -79,7 +79,7 @@ Exactly one beat per script line, in order.
 | `spot` | also any place in `library/environments/places.json` (12 Indian places for Hindi, pier/ship/sea/galley/graveyard/neon street/prize hall/alley/courtroom/factory/porch/office/bedroom for English) |
 | `props[].thing` | a parametric object from `library/environments/things.json` (pile, sacks, crates, thela, stall, machine, press, pots, tarp, tempo, bricks, cash, board, sign, scale, tandoor, desk...) with `color` and a short Roman `label` instead of `model` |
 | `light` | per beat: day golden dusk sunset night festive_night interior storm neon_night candle |
-| `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` |
+| `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` / `through` (push through into the next place) |
 | `people[].talk` | `[[from s, to s]]`: the mouth moves only inside these windows (the quoted speaker), not the whole beat |
 | `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron}}`: same character design, theme clothes |
 | `captions` | `false` when a skill composites its own caption layer |

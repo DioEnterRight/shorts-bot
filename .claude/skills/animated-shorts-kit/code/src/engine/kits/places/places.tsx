@@ -277,6 +277,14 @@ const BUILD: Record<string, B> = {
     return <group position={[0, 0, e.z]}>{out}</group>; },
   poles: (e) => <>{(e.xs as number[]).map((x) => <group key={x} position={[x, 0, e.z]}><Cyl s={[0.16, 6.5, 0.16]} c="#8a8a94" ink={0.006} /><BoxC p={[0, 6.1, 0]} s={[1.4, 0.1, 0.1]} c="#5a5660" /></group>)}
     <BoxC p={[(e.xs[0] + e.xs[e.xs.length - 1]) / 2, 5.9, e.z]} s={[Math.abs(e.xs[e.xs.length - 1] - e.xs[0]), 0.02, 0.02]} c={INK} /></>,
+  // cut-away (blueprint G6 'section set'): the ground ends in a cut face at z = e.z showing soil layers down to e.depth, with
+  // buried things in the face; a pit floor in front so the camera never looks into the void. Place ground 'none'.
+  section: (e) => { const d = e.depth ?? 4.2, w = e.w ?? 40, back = 40;
+    return <><Box p={[0, -0.25, e.z - back / 2]} s={[w, 0.25, back]} c="#ffffff" tex={PAINT.ground('grass', e.grass ?? '#5a7a4a', 16, 16)} />
+      <Box p={[0, -d, e.z - 0.6]} s={[w, d - 0.25, 1.2]} c="#ffffff" tex={canvasTex('strata:' + d, 256, 256, (g) => { const bands = ['#6a4a30', '#7a5a38', '#5a3e2a', '#8a6a44', '#4a3422', '#6a5038'];
+        let y = 0, i = 0; while (y < 256) { const h = 26 + ((i * 37) % 30); g.fillStyle = bands[i % bands.length]; g.fillRect(0, y, 256, h); g.fillStyle = 'rgba(36,23,38,.18)';
+          for (let k = 0; k < 14; k++) g.fillRect((k * 53 + i * 31) % 256, y + ((k * 17) % h), 6 + (k % 3) * 3, 3); y += h; i++; } }, [w / 6, d / 2.2])} />
+      <Box p={[0, -d - 0.3, e.z + 8]} s={[w, 0.3, 16]} c="#3a2a20" /></>; },
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
   fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
@@ -347,7 +355,7 @@ export function placeSolids(names: string[], withPop = true): [number, number, n
       if (e.el === 'wall') add(e.x0, e.x1, e.h ?? 2.2, e.z - 0.15, e.z + 0.15, 'wall');
       if (e.el === 'room') { const zb = e.z; add(-e.w / 2 - 5, e.w / 2 + 5, e.h + 2, zb - 2, zb, 'back wall'); add(-e.w / 2 - 3, -e.w / 2, e.h, zb, zb + e.d + 8, 'side wall'); add(e.w / 2, e.w / 2 + 3, e.h, zb, zb + e.d + 8, 'side wall'); }
       if (e.el === 'populate' && withPop) for (const q of populate(n, e).items) { const sz = (THINGS as any)[q.kind]?.size as number[] | undefined; if (sz) { const hw = Math.max(sz[0], sz[2]) * q.s / 2; add(q.x - hw, q.x + hw, sz[1] * q.s, q.z - hw, q.z + hw, `thing ${q.kind}`); } }
-      if (e.el === 'thing' && !(THINGS as any)[e.kind]?.hang) { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }   // hanging things (fans, calendars, boards) are not floor solids
+      if (e.el === 'thing' && !(THINGS as any)[e.kind]?.hang && !((e.y ?? 0) < 0)) /* buried things (section set) are under the floor */ { const sz = (THINGS as any)[e.kind]?.size as number[] | undefined; if (sz) { const k = e.s ?? 1, hw = Math.max(sz[0], sz[2]) * k / 2; add(e.x - hw, e.x + hw, sz[1] * k, e.z - hw, e.z + hw, `thing ${e.kind}`); } }   // hanging things (fans, calendars, boards) are not floor solids
       if (e.el === 'columns') for (const x of e.xs as number[]) add(x - 0.4, x + 0.4, 4.8, e.z - 0.4, e.z + 0.4, 'column');
       if (e.el === 'hut' || e.el === 'temple' || e.el === 'church' || e.el === 'porch') add(e.x - 3, e.x + 3, 4, e.z - 2.5, e.z + 1.6, e.el);
     }

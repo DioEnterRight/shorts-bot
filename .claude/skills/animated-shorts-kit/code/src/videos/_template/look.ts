@@ -6,6 +6,6 @@ export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, numbe
 /** night mood 0..1 (0 = none) */
 export const MOOD = (_f: number) => 0;
 /** soft edits: [cut seconds, frames] (cross-dissolve of the outgoing shot's last frame) */
-export const DISSOLVES: [number, number][] = [];
+export const DISSOLVES: [number, number, number?][] = [];
 /** kit captions on (false when a skill composites its own caption layer) */
 export const CAPTIONS = true;

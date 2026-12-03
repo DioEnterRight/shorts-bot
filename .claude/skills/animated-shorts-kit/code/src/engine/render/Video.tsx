@@ -116,12 +116,13 @@ export const Video: React.FC = () => {
   // dissolve: [cut seconds, frames] -> the last frame of the outgoing shot fades out over the incoming one
   const dz = DISSOLVES.find(([t, n]) => fr >= Math.round(t * 30) && fr < Math.round(t * 30) + n);
   const u = dz ? (fr - Math.round(dz[0] * 30) + 1) / (dz[1] + 1) : 1;
+  const thru = !!dz?.[2], zin = thru ? 1 + 0.18 * (1 - u) * (1 - u) : 1, zout = thru ? 1 + 0.9 * u * u : 1;   // pass-through (G6): push through, land
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
-      <AbsoluteFill><Scene rt={rt} width={width} height={height} /></AbsoluteFill>
-      {dz && <AbsoluteFill style={{opacity: 1 - u}}><Scene rt={Math.round(dz[0] * 30 - 1) / 30} width={width} height={height} /></AbsoluteFill>}
+      <AbsoluteFill style={thru ? {transform: `scale(${zin})`} : undefined}><Scene rt={rt} width={width} height={height} /></AbsoluteFill>
+      {dz && <AbsoluteFill style={{opacity: 1 - u, transform: thru ? `scale(${zout})` : undefined}}><Scene rt={Math.round(dz[0] * 30 - 1) / 30} width={width} height={height} /></AbsoluteFill>}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {CAPTIONS && <Caption f={fr} width={width} height={height} />}
       {(STORY_SET as any).LAYER && <AbsoluteFill><OffthreadVideo src={staticFile((STORY_SET as any).LAYER)} transparent muted /></AbsoluteFill>}
