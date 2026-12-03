@@ -1,4 +1,10 @@
-# HANDOFF — 2026-12-02/03 overnight cloud session (/goal: finish everything, fix all, upgrade shorts-bot, push, state)
+# HANDOFF — 2026-12-02/03 cloud session (overnight /goal). Owner's rule: full autonomy, zero questions (INSTRUCTIONS.md).
+Plain-words story for the owner: MEMORY.md. Live status + all pending: STATE_NOW.md. Manual runs / dead timer: MANUAL_RUNS.md.
+
+## Goal + result
+- /goal (12-02 19:12 UTC): finish all repos, fix all bugs, all green, upgrade shorts-bot to the reference video, push, state, master prompt.
+- Code side DONE + pushed + green (tables below). Not closable by code: GitHub timer dead, Claude weekly limit, Post dispatch
+  denied by auto mode -> Stop hook looped until `/goal clear` (~09:25 UTC 12-03).
 
 ## Pushed tonight (all on main, CI green unless noted)
 | repo | sha | what |
@@ -31,16 +37,6 @@
 | FFD | 66a7e8a | edge down -> whole skit on Kokoro, narrator stays Gemini |
 | FFD | b8f1ac9 | review: chain = own job, NEW-id count, no token next to pip; late_minutes 150 (no 2 posts 10 min apart) |
 
-## Stop-hook loop (2026-12-03 09:20 UTC)
-- Blocker = the `/goal` condition ("Overnight Autonomous Execution Prompt"): a built-in, model-judged Stop check kept in the session
-  (transcript `goal_status`), not a file. It wants zero open items; cron outage / Claude limit / denied Post can't be closed -> loops.
-  It cannot be edited or cleared by Claude. Owner ends it with `/goal clear`. Next time: goal = things Claude can finish in code.
-- File Stop hook `~/.claude/stop-hook-git-check.sh` (cloud env, via `~/.claude/launcher-settings.json`) is fine: exits 0 when
-  `stop_hook_active` is true and when the tree is clean + pushed. Dry-run: active=true -> 0; clean repo -> 0; dirty + active=false -> 2.
-- No Stop hook in shorts-bot (`.claude/settings.json` has only UserPromptSubmit). Nothing to make idempotent there.
-- Set `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=20` in `~/.claude/settings.json` `env` (container-only, not in repo; default 8).
-  Note: a higher cap lets the goal loop run longer before the override; `/goal clear` is the real fix.
-
 ## Verified
 - Tests: shorts-bot 154 offline + slow kit gates; roblox 66; FFD 138. pyflakes clean (toon2d unused imports left: emergency engine).
   actionlint clean on changed workflows. npm audit 0 (kit, roblox after terser, FFD); pip-audit clean.
@@ -69,58 +65,60 @@
 - Independent review agent read every commit: nothing serious; its 8 findings fixed (chain count/isolation, pier waves, seeds, wrap pop,
   Hindi all-caps words, dispatch failure = warning, FFD late window).
 
-## Not done / why
-- G2 done with procedural props. Kenney Graveyard Kit (c2ce822) + Pirate Kit (8d398af) are IN (CC0, `public/models/graveyard|pirate`;
-  fetched from opengameart.org since kenney.nl 403s non-browser clients).
-- All blueprint gaps G1-G11 addressed. Brief EN 39.9k of 40k: trim before adding plan-format text.
-- GitHub cron stalled (all repos, from ~16:51 UTC). Claude's cron stand-in loop was blocked by auto mode (posting dispatch) -> user decides.
-- FFD dead fallback host (litterbox 412), roblox `npm ci` without `--ignore-scripts` (hardening): left, low value / some risk.
+## Stop-hook loop (2026-12-03 09:20 UTC)
+- Blocker = the `/goal` condition: model-judged Stop check kept in the session (transcript `goal_status`), not a file. Wanted zero
+  open items; 3 outside blockers -> ~60 blocked stops. Claude cannot edit or clear it; owner did `/goal clear`.
+- File Stop hook `~/.claude/stop-hook-git-check.sh` (cloud env, via `~/.claude/launcher-settings.json`) is fine: exits 0 when
+  `stop_hook_active` is true and when the tree is clean + pushed. Dry-run: active=true -> 0; clean -> 0; dirty + active=false -> 2.
+- No Stop hook in the repo (`.claude/settings.json` = UserPromptSubmit only). `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=20` set in the
+  cloud container's `~/.claude/settings.json` only (default 8).
 
-## How to test locally (cloud container)
-- `python -m pytest -q -m "not slow"` (needs `apt-get install -y libegl1 libgl1` for toon2d tests)
-- Kit stills: `npm ci` in kit code/, link Chrome: node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/{VERSION, linux64/chrome-headless-shell-linux64 -> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64}
-  then `VIDEO=<id> npx remotion still src/index.ts Preview out.png --frame=N --gl=swangle`.
-- Test video dirs from a plan: see tests/test_kit.py `_timeline` + `planc.compile_plan` (zz_* dirs are gitignored).
+## After the goal (owner's brother drove a step-by-step session — not the owner's way)
+- 7587c08 HANDOFF Kenney line fixed (both packs IN).
+- Cron diagnosis (read-only): workflows active, cron lines present, repos public, push/dispatch runs work, 0 startup failures,
+  all 3 repos stopped within 6 min -> GitHub scheduler/account side. Still dead 10:05 UTC 12-03.
+- MANUAL_RUNS.md: phone Run workflow steps + cron-job.org stand-in with exact dispatch API calls. Not set up.
+- State files rewritten + MEMORY.md; then rewritten again to the OWNER's rules (full autonomy, no owner to-do lists).
 
-## Next session: paste this
+## Open (full list: STATE_NOW.md "Next for Claude" + "Blocked")
+- Claude does next: health check; run Make/Post itself while the timer is dead (queued 20261203-003903-en-term-deposits);
+  FFD Post `scheduled` input; trim director brief (EN 39.93k/40k); watch Gemini 429s.
+- Blocked: GitHub timer (all 3 repos, GitHub side) | bot Claude limit to Dec 7 02:00 UTC | auto mode denied Post dispatch 12-03 |
+  owner-account items (FFD IG token, outside-timer token, claude-mem on PC).
+- Left on purpose: FFD dead fallback host (litterbox 412), roblox `npm ci` hardening, toon2d unused imports (emergency engine).
+
+## How to test
+- Local Windows (PowerShell): `$env:PYTHONUTF8='1'; python -m pytest -q -m "not slow"`. Local-only fails = no python3/ffprobe; CI = truth.
+- Cloud: same + `apt-get install -y libegl1 libgl1` for toon2d tests. Slow kit gates: `npm ci` in kit `code/`, then `-m slow`.
+- Kit stills (cloud): see INSTRUCTIONS.md "Cloud container notes".
+
+## Next session: paste this (new LOCAL Claude Code session)
 ```
-Continue on DioEnterRight/shorts-bot (main; claude-state is merged into main since #54/#55 — state files live on both).
-First read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 25 lines), HANDOFF.md (top) and .claude/napkin.md.
-Code: git switch main, git pull --rebase, change, test, commit, push. Other repos: DioEnterRight/roblox-stories-bot, DioEnterRight/FlatFrameDocs.
-State files: commit on main, then merge main into claude-state (+ claude-state-souu69) and push.
+You are in my local clone C:\Users\Asus\shorts-bot (Windows, PowerShell). Full autonomy, zero questions: do everything you can
+yourself (fix, test, commit, push, run workflows, install any skill/tool). Don't give me to-do lists. If a permission blocks
+something, don't work around it: log it in STATE_NOW "Blocked" and continue. Talk caveman-short; work professional.
+First: git switch main; git pull --rebase. Read INSTRUCTIONS.md, STATE_NOW.md, LEDGER.md (last 25 lines), HANDOFF.md (top),
+MEMORY.md, MANUAL_RUNS.md, .claude/napkin.md. Head skill: .claude/skills/animated-shorts-kit/SKILL.md (read references/11_MISTAKES.md first).
 
-Done + pushed + CI green (2026-12-02/03):
-- shorts-bot kit: toon ocean + real ship deck (G1), rain/snow/dust/steam + beat "weather" (G3), window/sky rays (G4), top-down prop inserts (G5),
-  day sea greyer (G8), wet neon streets (G10), night body light (G11), relight + pass-through edit + grave_section (G6),
-  lying pose + zzz (G9), procedural hero props + varied graves (G2), blush/impact decals, 'away' back view, wall sunbeam,
-  turning sun rays, Kenney Graveyard + Pirate packs (CC0); G7 measured no-change.
-  Verified: Actions test Makes 46971982427 + 47046238198 (336ffaa = final kit code) full farm renders, QC pass (60.8 s final.mp4).
-- shorts-bot pipeline: Make self-chain, Post "scheduled" dispatch, Claude usage-limit handling + issue, history voice_engine/brain,
-  bot Claude calls isolated from the owner's .claude toolkit (--setting-sources user --disable-slash-commands).
-- roblox: Hindi acronym/lakh/crore fixer, chain job, Post "scheduled", issue date, terser. FFD: judge captions note, bank fix,
-  late_minutes 150, skit edge/Kokoro voices + Gemini narrator, chain job.
-- Sweep 2026-12-03 06:00 UTC: shorts-bot 163 + slow gates, roblox 67, FFD 138; pyflakes, actionlint, tsc, npm audit, pip-audit clean.
-- Claude budget measured: 6-7 Claude calls (~$0.55-0.81 equiv) per kit video; ~28 videos used the week by Wed -> ~4 Claude videos/day fit.
-  Decision: 10 videos/day kept (free models after the budget).
-- Plugins: watch, emil, founder-skill, unslop-design, marketing-skills, ui-ux-pro-max (project scope). Cloud env "DioEnterRight bots".
+Context (2026-12-03):
+- Done + pushed + CI green: kit reference blueprint G1-G11 + polish + Kenney Graveyard/Pirate packs; render farm; Gemini Puck voice;
+  Make self-chain; Post `scheduled` input (shorts-bot, roblox); Claude-limit handling; bot isolation. Test Make 47046238198 on
+  336ffaa passed (60.8 s final.mp4). Sweep 12-03 06:00 UTC: shorts-bot 163 + slow gates, roblox 67, FFD 138, linters/audits clean.
+- Blocked: GitHub timer dead on all 3 repos since 2026-12-02 16:45-16:51 UTC (GitHub side); bot Claude weekly limit until
+  Dec 7 02:00 UTC (free models meanwhile; 10/day kept). 1 shorts-bot video queued (20261203-003903-en-term-deposits).
 
-Edge cases open:
-- GitHub cron silent on ALL 3 repos since 2026-12-02 16:45-16:51 UTC (GitHub/account side). 1 shorts-bot video queued for Post.
-- Auto mode denies Claude dispatching Post/Make (even one scheduled=true run). Owner presses Run workflow, or adds a Bash permission rule
-  for `gh api -X POST repos/DioEnterRight/*/actions/workflows/*/dispatches`.
-- Bot Claude weekly limit hit; resets Dec 7 2am UTC; free models write/direct until then (judge capped ~4.0).
-- Actions artifact zips + githubstatus.com + actions/permissions are blocked from the cloud container; use job logs as proof.
-- Director brief EN 39.93k of 40k cap: trim before adding plan text.
-
-Do in order:
-1. Health per repo: gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule" — cron back? Then
-   "...?per_page=10": Makes ok, posts out, chain runs (workflow_dispatch chain=true)? Read failing logs, fix real bugs test-first.
-2. shorts-bot data/history.json (read only): newest videos storyboard "kit", voice_engine, brain.
-3. Verify: shorts-bot `python -m pytest -q -m "not slow"` + `-m slow`; roblox + FFD `python -m pytest -q`, pyflakes, `npx tsc --noEmit`,
-   `npm audit --omit=dev`, pip-audit; actionlint on changed workflows. Use `set -o pipefail` when piping pytest. Fix anything red.
-4. Kit: blueprint §10 complete. Optional next: more CC0 packs from opengameart.org (allowed on env "DioEnterRight bots").
-5. Keep STATE_NOW/LEDGER/HANDOFF terse; push them to main + claude-state.
-Ask me before: dispatching Post/Make loops yourself, changing videos/day, posting outside the schedule.
+Do, in order, without asking:
+1. Health per repo: cron alive? `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=1&event=schedule" --jq '.workflow_runs[0].created_at'`;
+   last Make + Post; latest push CI on main; failing logs -> fix real bugs test-first.
+2. Timer still dead: `gh workflow run make-video.yml -R DioEnterRight/<repo> -f chain=true -f test=false` and
+   `gh workflow run post-video.yml -R DioEnterRight/<repo> -f scheduled=true` for shorts-bot + roblox-stories-bot.
+3. FlatFrameDocs post-video.yml: add a `scheduled` input (same pattern as shorts-bot), tests, push; then run it like step 2.
+4. Verify: shorts-bot `$env:PYTHONUTF8='1'; python -m pytest -q -m "not slow"`; roblox + FFD `python -m pytest -q`; pyflakes,
+   `npx tsc --noEmit`, `npm audit --omit=dev`, actionlint on changed workflows. Fix anything red.
+5. Director brief under 40k (EN 39.93k) before any new plan text. Then more kit quality vs the reference videos.
+6. Update STATE_NOW/LEDGER/HANDOFF/MEMORY (terse; MEMORY in plain words), push main, merge main into claude-state, push.
+Rules: never commit data/; git pull --rebase before push; free models only in FFD + roblox; Claude only in shorts-bot;
+minimal safe changes to the 3 live pipelines, test first. Other repos: C:\Users\Asus\roblox-stories-bot, C:\Users\Asus\FlatFrameDocs.
 ```
 
 ---
