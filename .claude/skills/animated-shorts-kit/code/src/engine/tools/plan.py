@@ -1025,6 +1025,9 @@ def normalize(plan, beats):
             k2 = {'at': _fix_time(c.get('at', 'start'), beats[i], fix, where), 'on': on, 'size': size,
                   'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, max_height(on)), 'fov': num('fov', 40, 25, 60),
                   'push': num('push', 1.05, 1.0, 1.2)}
+            lying = {p_['role'] for p_ in people if any(isinstance(a, (list, tuple)) and len(a) > 1 and a[1] == 'lie' for a in p_.get('acts') or [])}
+            if lying & {o_.split(':')[-1] for o_ in on} and k2['height'] < 12:
+                fix(where, 'framing someone lying down: height 12 (looking down at them)'); k2['height'] = 12.0
             mv = str(c.get('move', 'arc'))
             k2['move'] = mv if mv in MOVES else 'arc'
             if c.get('roll'):

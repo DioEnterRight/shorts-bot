@@ -10,6 +10,7 @@ import {SK, LOOKS, SHAPES, FACE, type View, type Expr, type Vis, type HandK, EXP
   bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, sweatTex, setInkFlip} from './parts';
 import {jointsOf, reachArm, SK3, type P3} from '../rig3d';
 import {FACE3, type Expr3, type Mouth} from '../face3d';
+import {canvasTex} from '../../kits/places/prims';
 
 export const CARD_LAYER = 3;   // cards are drawn by the main render only (the ink normal pass and shadow maps skip them)
 /** every mounted card character root: hidden while the world-only ink passes render (render/inkPass.tsx) */
@@ -18,6 +19,12 @@ export function withoutCards(fn: () => void) { const v = [...CARD_ROOTS].map((o)
 const reg = (o: THREE.Object3D | null) => { if (o) CARD_ROOTS.add(o); };
 const unit = new THREE.PlaneGeometry(1, 1);
 const blobGeo = new THREE.CircleGeometry(1, 28);
+/** sleeping decal (blueprint G9): "z Z" over a lying, eyes-closed head */
+let ZZZ_M: THREE.MeshBasicMaterial | null = null;   // made on first draw: the gates import this file under Node (no canvas)
+const zzzMat = () => ZZZ_M ??= new THREE.MeshBasicMaterial({alphaTest: 0.5, side: THREE.DoubleSide, map: canvasTex('zzz', 128, 96, (g) => {
+  g.font = '900 34px sans-serif'; g.lineWidth = 7; g.strokeStyle = '#24152a'; g.fillStyle = '#ffffff';
+  for (const [t, x, y, k] of [['z', 10, 80, 0.8], ['Z', 46, 54, 1], ['Z', 84, 30, 1.25]] as [string, number, number, number][]) {
+    g.save(); g.translate(x, y); g.scale(k, k); g.strokeText(t, 0, 0); g.fillText(t, 0, 0); g.restore(); } })});
 const blobMat = new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false});
 const mats = new Map<string, THREE.MeshBasicMaterial>();
 const TINT = new THREE.Color('#ffffff'), WHITE = new THREE.Color('#ffffff'), FAR = 0.74, FACE_LIT = 0.2;
@@ -123,7 +130,7 @@ export const CardCharacter: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?
   };
   // torso: hips -> neck line sets the lean; the kit's sack stretched to our longer body
   const torso = ang(pj.neck, pj.hips), bsy = (SK3.BODY_T * F.scale) / SK.TOP, bsx = 1.2 * F.scale;
-  const hs = (SK3.HEAD / SK.RX) * F.scale, hroll = -(P.hr + P.tilt) * (view === 'front' ? 1 : dir);
+  const hs = (SK3.HEAD / SK.RX) * F.scale, hroll = -(P.hr + P.tilt) * (view === 'front' ? 1 : dir) + ((P.lie ?? 0) > 0.01 ? ang(pj.neck, pj.head) - Math.PI : 0);   // lying: the head card follows the body
   const hat = hatTex(who, view), drip = (f * 0.004) % 0.09, rx = SK.RX * hk, ry = SK.RY * hk;
   const el = (
     <group ref={reg} position={[c.p[0], c.p[1], c.p[2]]} rotation={[0, camYaw, 0]}>
@@ -143,6 +150,7 @@ export const CardCharacter: React.FC<{c: P3; f: number; cam: THREE.Vector3; vel?
           {hat && <Part p={hat} x={side ? 0.01 : 0} z={0.006} />}
           {sweat && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
         </group>
+        {(P.lie ?? 0) > 0.9 && eyeK === 'closed' && <mesh position={[pj.head[0] + 0.25, pj.head[1] + 0.55 + 0.04 * Math.sin(f / 9), 0.05]} material={zzzMat()} scale={[0.62, 0.46, 1]} renderOrder={3}><planeGeometry /></mesh>}
       </group>
     </group>
   );

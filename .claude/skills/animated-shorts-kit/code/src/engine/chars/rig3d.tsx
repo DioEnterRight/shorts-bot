@@ -10,7 +10,7 @@ import {WORDS} from '@story/timeline';
 export type Act3 = 'idle' | 'talk' | 'walk' | 'run' | 'point' | 'cross' | 'shrug' | 'cheer' | 'wave' | 'think' | 'present' | 'proud' | 'eureka'
   | 'facepalm' | 'clap' | 'nod' | 'shake' | 'laugh' | 'slump' | 'tired' | 'scared' | 'angry' | 'push' | 'pull' | 'carry' | 'hold_up' | 'write'
   | 'phone' | 'count' | 'pour' | 'wheel' | 'dig' | 'knock' | 'sit' | 'kneel' | 'namaste' | 'salute' | 'thumbs' | 'beckon' | 'headhands'
-  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch'
+  | 'jump' | 'sneak' | 'lookSide' | 'bounce' | 'flex' | 'wink' | 'bow' | 'dance' | 'tiredWalk' | 'peek' | 'stop' | 'scratch' | 'lie'
   | 'give' | 'take' | 'hold';
 export type P3 = {who: Who | string; p: [number, number, number]; act?: Act3; expr?: Expr3; from?: {act: Act3; expr?: Expr3}; k?: number; lf?: number;
   talk?: boolean; gaze?: [number, number, number] | 'cam'; seed?: number; bg?: boolean; sit?: boolean; inCar?: boolean; [k: string]: any};
@@ -25,7 +25,7 @@ const HIP_H = SK3.FOOT + SK3.SHIN + SK3.THIGH;
 type Arm = [number, number, number, number];   // pitch forward, roll out, yaw in, elbow bend (rad)
 type Leg = [number, number];                    // hip pitch forward, knee bend
 export type Pose3 = {bob: number; lean: number; tilt: number; twist: number; hy: number; hp: number; hr: number; aL: Arm; aR: Arm; lL: Leg; lR: Leg;
-  sq: number; mouth: Mouth | null; look: [number, number]};
+  sq: number; mouth: Mouth | null; look: [number, number]; lie?: number};   // lie: 0 standing .. 1 lying in the picture plane
 const TAU = Math.PI * 2, cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (t: number) => { t = cl(t); return t * t * (3 - 2 * t); };
 const S = Math.sin, C = Math.cos, lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const A = (p: number, r: number, y: number, e: number): Arm => [p, r, y, e];
@@ -42,6 +42,7 @@ const pop = (t: number, d = 0.25) => { const u = cl(t / (d * 1.35)); const b = 1
 
 const ACTS: Record<Act3, (c: Ctx, p: Pose3) => void> = {
   idle: () => {},
+  lie: (_c, p) => { p.lie = 1; p.lL = [0.05, 0.1]; p.lR = [0.0, 0.05]; p.aL = A(0.05, 0.1, 0, 0.1); p.aR = A(0.05, 0.1, 0, 0.1); p.lean = 0; p.tilt = 0; p.bob = 0; },   // sleeping / collapsed (G9)
   talk: ({t, T, s}, p) => { const g = S(T * 4.2 + s); p.aR = A(0.5 + 0.15 * g, 0.35, 0.2, 1.1 + 0.25 * S(T * 3.1 + s)); p.hp += 0.04 * S(T * 5 + s); p.hy += 0.05 * S(T * 1.3); void t; },
   walk: ({T}, p) => { const ph = T * TAU * 1.7; p.lL = [0.45 * S(ph), 0.5 * cl(-S(ph - 0.6), 0, 1) + 0.08]; p.lR = [-0.45 * S(ph), 0.5 * cl(S(ph - 0.6), 0, 1) + 0.08];
     p.aL = A(-0.4 * S(ph), 0.12, 0, 0.25 + 0.15 * cl(S(ph))); p.aR = A(0.4 * S(ph), 0.12, 0, 0.25 + 0.15 * cl(-S(ph))); p.bob = 0.025 * Math.abs(S(ph)); p.lean = 0.05;
@@ -106,7 +107,7 @@ export const ACT_NAMES = Object.keys(ACTS) as Act3[];
 function blendPose(a: Pose3, b: Pose3, k: number): Pose3 {
   const la = (x: number[], y: number[]) => x.map((v, i) => lerp(v, y[i], k)) as any;
   return {bob: lerp(a.bob, b.bob, k), lean: lerp(a.lean, b.lean, k), tilt: lerp(a.tilt, b.tilt, k), twist: lerp(a.twist, b.twist, k), hy: lerp(a.hy, b.hy, k), hp: lerp(a.hp, b.hp, k),
-    hr: lerp(a.hr, b.hr, k), aL: la(a.aL, b.aL), aR: la(a.aR, b.aR), lL: la(a.lL, b.lL), lR: la(a.lR, b.lR), sq: lerp(a.sq, b.sq, k), mouth: k > 0.5 ? b.mouth : a.mouth, look: la(a.look, b.look)};
+    hr: lerp(a.hr, b.hr, k), aL: la(a.aL, b.aL), aR: la(a.aR, b.aR), lL: la(a.lL, b.lL), lR: la(a.lR, b.lR), sq: lerp(a.sq, b.sq, k), mouth: k > 0.5 ? b.mouth : a.mouth, look: la(a.look, b.look), lie: lerp(a.lie ?? 0, b.lie ?? 0, k)};
 }
 const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ACT_ALIAS: Record<string, Act3> = {flexing: 'flex'};
@@ -196,7 +197,8 @@ export function bonesOf(F: Frame3, L: Look): Record<string, BT> {
   const P = F.pose, sc = F.scale, hk = L.headK ?? 1, o: Record<string, BT> = {};
   const legDrop = (l: Leg) => SK3.THIGH * Math.cos(l[0]) + SK3.SHIN * Math.cos(l[0] - l[1]) + SK3.FOOT;
   const hipY = Math.max(legDrop(P.lL), legDrop(P.lR)) + P.bob, sq = Math.sqrt(P.sq);
-  o.root = {p: [F.pos.x, F.pos.y, F.pos.z], r: [0, F.yaw, 0, 'XYZ'], s: [sc / sq, sc * P.sq, sc / sq]};
+  const lie = P.lie ?? 0, rl = lie * Math.PI / 2, lx = 0.82 * sc * lie, ly = 0.24 * sc * lie;   // lying: hips over the slot, body clear of the floor
+  o.root = {p: [F.pos.x + Math.cos(F.yaw) * lx, F.pos.y + ly, F.pos.z - Math.sin(F.yaw) * lx], r: [0, F.yaw, rl, 'XYZ'], s: [sc / sq, sc * P.sq, sc / sq]};
   o.hips = {p: [0, hipY, 0], r: [P.lean, 0, P.tilt, 'YXZ']};
   o.head = {p: [0, SK3.NECK + SK3.HC * hk, 0], r: [P.hp, P.hy, P.hr, 'YXZ']};
   for (const [k, side, a] of [['L', 1, P.aL], ['R', -1, P.aR]] as const) {
