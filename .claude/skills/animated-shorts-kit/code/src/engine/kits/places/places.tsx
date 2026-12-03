@@ -243,7 +243,11 @@ const BUILD: Record<string, B> = {
     {[-1, 1].map((s) => deck ? <group key={s} position={[s * (W / 2 - 0.2), 0, dz]} rotation={[0, Math.PI / 2, 0]}><Rail x0={-L / 2 + 0.2} x1={L / 2 - 0.2} z={0} /></group>
       : <Box key={s} p={[s * 5, 0, 0]} s={[0.2, 1.0, 12]} c="#7a5432" />)}<Thing t={{kind: 'rope', p: [-2.5, 0, 0.5]}} /><Thing t={{kind: 'drum', p: [3, 0, -0.5], color: 'brown'}} /></group>; },
   graves: (e) => { const out: React.ReactNode[] = [], r = R(11); for (let z = e.z1; z > e.z0; z -= 2.2) for (let x = e.x0; x < e.x1; x += 2.4) { if (r() < 0.25) continue;
-    out.push(<group key={x + ',' + z} position={[x + r() * 0.6, 0, z]} rotation={[0, 0, (r() - 0.5) * 0.15]}><Box s={[0.7, 1.0, 0.2]} c="#9a9aa4" /><CylC p={[0, 1.0, 0]} s={[0.7, 0.2, 0.7]} r={[Math.PI / 2, 0, 0]} c="#9a9aa4" /></group>); }
+    const k = r(), stone = ['#9a9aa4', '#8a8a92', '#a8a49a'][Math.floor(r() * 3)];   // G2: slabs, crosses and obelisks, not one shape
+    out.push(<group key={x + ',' + z} position={[x + r() * 0.6, 0, z]} rotation={[0, (r() - 0.5) * 0.3, (r() - 0.5) * 0.15]}>{k < 0.55
+      ? <><Box s={[0.7, 1.0, 0.2]} c={stone} /><CylC p={[0, 1.0, 0]} s={[0.7, 0.2, 0.7]} r={[Math.PI / 2, 0, 0]} c={stone} /></>
+      : k < 0.85 ? <><Box s={[0.14, 1.5, 0.14]} c={stone} /><BoxC p={[0, 1.1, 0]} s={[0.7, 0.14, 0.14]} c={stone} /><Box p={[0, 0, 0]} s={[0.5, 0.16, 0.4]} c={shade(stone, 0.85)} /></>
+      : <><Box s={[0.5, 0.3, 0.5]} c={shade(stone, 0.85)} /><Box p={[0, 0.3, 0]} s={[0.3, 1.6, 0.3]} c={stone} /><mesh position={[0, 2.05, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[0.24, 0.3, 4]} /><meshToonMaterial color={stone} /></mesh></>}</group>); }
     return <>{out}</>; },
   church: (e) => <group position={[e.x, 0, e.z]}><Box s={[5, 4, 6]} c="#c8c0b4" /><mesh position={[0, 5, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[4.2, 2.2, 4]} /><meshToonMaterial color="#5a4a4a" /></mesh>
     <Box p={[0, 0, 3.5]} s={[1.6, 7, 1.6]} c="#c8c0b4" /><mesh position={[0, 8.2, 3.5]}><coneGeometry args={[1.2, 2.5, 4]} /><meshToonMaterial color="#5a4a4a" /></mesh></group>,

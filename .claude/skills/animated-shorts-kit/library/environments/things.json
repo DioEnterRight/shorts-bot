@@ -1325,5 +1325,59 @@
    "trolleys",
    "trolly"
   ]
+ },
+ "pachinko": {
+  "size": [
+   0.8,
+   1.95,
+   0.6
+  ],
+  "what": "pachinko machine with a stool, pins and coloured balls",
+  "label": true,
+  "words": [
+   "pachinko",
+   "gamble",
+   "gambling"
+  ]
+ },
+ "cubicle": {
+  "size": [
+   1.7,
+   1.35,
+   0.9
+  ],
+  "what": "office cubicle: partition walls, desk, computer",
+  "label": true,
+  "big": true,
+  "words": [
+   "cubicle",
+   "workstation"
+  ]
+ },
+ "vending_machine": {
+  "size": [
+   1.0,
+   1.85,
+   0.8
+  ],
+  "what": "glowing drinks vending machine",
+  "label": false,
+  "big": true,
+  "words": [
+   "vending"
+  ]
+ },
+ "maneki_neko": {
+  "size": [
+   0.3,
+   0.5,
+   0.25
+  ],
+  "what": "lucky waving cat figurine",
+  "label": false,
+  "words": [
+   "maneki",
+   "figurine"
+  ]
  }
 }
