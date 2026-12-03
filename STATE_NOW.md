@@ -14,7 +14,8 @@ Read with: INSTRUCTIONS.md, LEDGER.md, HANDOFF.md. Owner merged claude-state int
 ## Watch first (morning)
 - CLAUDE WEEKLY LIMIT hit on the bot's account (CLAUDE_CODE_OAUTH_TOKEN): resets Dec 7, 2am UTC. Until then shorts-bot writes/directs
   with free models (quality drops). Pipeline now names it in the log, skips Claude for the rest of the run, opens one issue.
-  10 videos/day x several Claude calls per video ran the week out by Wed: user decides (fewer videos, or plan).
+  Measured: 6-7 Claude calls (~$0.55-0.81 equiv) per kit video; ~28 videos used the week by Wed -> ~4 Claude videos/day fit.
+  User decides: fewer videos/day, bigger plan, or keep 10/day with free models after the budget.
 - GitHub cron: dead on ALL 3 repos from ~16:51 UTC 12-02 (still dead 06:45 UTC 12-03; 2nd gap in 2 days). Check `gh api "repos/DioEnterRight/<repo>/actions/runs?per_page=5&event=schedule"`.
   If still dead: nothing posts. Options for user: wait; or allow a cron stand-in (Claude dispatching `post-video.yml -f scheduled=true`
   + `make-video.yml -f chain=true -f test=false`) — auto-mode blocked Claude from doing it unasked.
