@@ -3397,8 +3397,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261205-012440-en-victor-lustig-sells-the-eiff",
-      "status": "queued",
-      "created": "2026-12-05T02:26+05:30"
+      "status": "published",
+      "created": "2026-12-05T02:26+05:30",
+      "slot": "2026-12-05 04:48",
+      "ig_media_id": "18032697362880878",
+      "ig_link": "https://www.instagram.com/reel/Dgi3ulJh69d/",
+      "ig_state": "posted",
+      "yt_video_id": "0dyYufdFt8o",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T04:51+05:30"
     },
     {
       "id": "20261205-022908-en-why-a-dollar-bill-survives-t",
