@@ -23,6 +23,7 @@ from .common import ROOT
 AXES = ("perspective", "structure", "hook", "tone", "ending")
 OFFER = {"perspective": 5, "structure": 5, "hook": 5, "tone": 4, "ending": 4}  # entries shown per axis (prompt size)
 RECENT = 6  # an id used in this many latest videos of the language goes to the back of the line
+RECENT_STAPLE = 2  # a "staple" entry (the channel's signature format, e.g. the Hindi hi_card) comes back sooner
 
 
 def channel_dir(lp):
@@ -58,7 +59,8 @@ def _ages(history, code):
 
 
 def offer(lp, history):
-    """{axis: [entries]} for the ideas prompt. Ids used in the last RECENT videos of the language are left out; the rest
+    """{axis: [entries]} for the ideas prompt. Ids used in the last RECENT videos of the language are left out (a staple,
+    the channel's signature format: the last RECENT_STAPLE videos, then it is offered first again); the rest
     go never-used first (file order), then longest unused, picked so the list covers as many idea categories as
     possible. Every category keeps at least one fitting entry and every axis one that fits any category (least
     recently used first). None = the language has no library."""
@@ -71,7 +73,10 @@ def offer(lp, history):
         ranked = []
         for i, e in enumerate(lib["axes"][axis]):
             age = ages.get((axis, e["id"]))
-            ranked.append(((0, 0, i) if age is None else (1 if age >= RECENT else 2, -age, i), e))
+            if age is None or (e.get("staple") and age >= RECENT_STAPLE):  # never used, or a staple back in line
+                ranked.append(((0, 0, i), e))
+            else:
+                ranked.append(((1 if age >= RECENT else 2, -age, i), e))
         ranked.sort(key=lambda r: r[0])
         pool = [r for r in ranked if r[0][0] < 2]
         pick, covered = [], set()

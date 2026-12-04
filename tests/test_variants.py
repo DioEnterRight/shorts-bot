@@ -46,6 +46,7 @@ def test_library_shape(lps, code):
                 assert e["hook_type"] in HOOK_TYPES
             if axis == "tone":
                 assert e["mood"] in MOODS
+            assert e.get("staple", False) in (True, False)
 
 
 def test_english_library_has_no_hindi_look(lps):
@@ -100,6 +101,18 @@ def test_generate_fixes_a_bad_pick_instead_of_dropping_the_idea(tmp_state, cfg, 
     reply = json.dumps({"ideas": [_idea(variants={**_first(offered), "hook": "nope"})]})
     best = ideas.generate(cfg, {"videos": []}, "explainer", lp, "No data yet.", lambda p: reply, brain.extract_json)
     assert variants.problems(best, lp, offered) == [] and best["hook_type"] in HOOK_TYPES
+
+
+def test_a_staple_comes_back_sooner(lps):
+    """the Hindi hi_card structure is the channel's signature: it returns after RECENT_STAPLE videos, not RECENT"""
+    lp = lps["hi"]
+    pick = _first(variants.offer(lp, {"videos": []}), "business")
+    history = {"videos": [{"language": "hi", "variants": {**pick, "structure": "hi_card_result_first"}}]}
+    seen = []
+    for _ in range(variants.RECENT_STAPLE + 1):
+        seen.append("hi_card_result_first" in [e["id"] for e in variants.offer(lp, history)["structure"]])
+        history["videos"].append({"language": "hi", "variants": {**pick, "structure": "do_raaste"}})
+    assert seen == [False] * variants.RECENT_STAPLE + [True]
 
 
 @pytest.mark.parametrize("code", ["en", "hi"])
