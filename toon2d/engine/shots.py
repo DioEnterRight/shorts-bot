@@ -276,7 +276,7 @@ class Shot:
                 L["y"],
                 t - L["t"],
                 L.get("size", 120),
-                colr(L.get("color"), LIME if len(self.labels) < 2 or self.labels.index(L) % 2 else CREAM),
+                colr(L.get("color"), LIME if len(self.labels) < 2 or i % 2 else CREAM),  # i: L may be a re-made dict (portrait)
                 L["rot"],
                 font,
                 max_w=mw,

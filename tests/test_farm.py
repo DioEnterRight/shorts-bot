@@ -51,3 +51,12 @@ def test_gh_calls_retry_a_hiccup_then_give_up(monkeypatch):
     with pytest.raises(RuntimeError, match="403"):
         farm._gh(["gh", "release", "create", "t"])
     assert waits == [30, 90, 180]
+
+
+def test_the_bundle_release_is_not_tagged_on_the_make_commit():
+    # 12-04: `gh release create --target <the Make's sha>` got HTTP 403 twice once a workflow change had landed on main
+    # (a tag on a commit whose workflow files differ from main's); render-chunks.yml checks out inputs.sha itself
+    import inspect
+
+    src = inspect.getsource(farm.render)
+    assert '"--target"' not in src and "ref: ${{ inputs.sha }}" in (farm.ROOT / ".github/workflows/render-chunks.yml").read_text()
