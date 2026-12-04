@@ -505,6 +505,12 @@
       "video_id": "1j6yY03ud4c",
       "local_id": "20261204-111657-en-the-unlimited-lifetime-fligh",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-04T11:43:29+00:00",
+      "video_id": "0V95DUgS_QM",
+      "local_id": "20261204-135050-en-torn-cash-51-percent-rule",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -743,6 +749,10 @@
     {
       "ts": "2026-12-04T09:19:48+00:00",
       "local_id": "20261204-111657-en-the-unlimited-lifetime-fligh"
+    },
+    {
+      "ts": "2026-12-04T11:43:29+00:00",
+      "local_id": "20261204-135050-en-torn-cash-51-percent-rule"
     }
   ],
   "attempts": [
@@ -1040,6 +1050,11 @@
       "ts": "2026-12-04T09:19:48+00:00",
       "local_id": "20261204-111657-en-the-unlimited-lifetime-fligh",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-04T11:43:29+00:00",
+      "local_id": "20261204-135050-en-torn-cash-51-percent-rule",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1313,5 +1328,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-04T09:19:48+00:00"
+  "last_reconcile": "2026-12-04T11:43:29+00:00"
 }
