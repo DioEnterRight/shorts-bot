@@ -3331,8 +3331,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261204-193527-en-cake-mix-and-the-fresh-egg",
-      "status": "queued",
-      "created": "2026-12-04T22:26+05:30"
+      "status": "published",
+      "created": "2026-12-04T22:26+05:30",
+      "slot": "2026-12-05 00:00",
+      "ig_media_id": "18047278889833781",
+      "ig_link": "https://www.instagram.com/reel/DgiWsYKBv0N/",
+      "ig_state": "posted",
+      "yt_video_id": "m6a5EN_Gwm4",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T00:02+05:30"
     }
   ],
   "version": 2,
