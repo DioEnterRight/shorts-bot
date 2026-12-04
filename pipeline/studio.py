@@ -663,7 +663,7 @@ def render_any(cfg, vid, vdir, comp, out, timeout, preview=None):
     if comp == "Video" and renderer(cfg) == "blender":
         st = cfg["studio"]
         secs = farm.total_frames(vdir) / FPS if n > 1 else 0
-        if secs > float(st.get("blender_max_seconds", 75)):  # a chunk job would pass its time limit: Remotion from the start
+        if secs > float(st.get("blender_max_seconds", 70)):  # a chunk job would pass its time limit: Remotion from the start
             log(f"studio: the video is {secs:.0f} s, longer than blender_max_seconds; rendering it with Remotion", "WARN")
         elif n > 1:
             try:

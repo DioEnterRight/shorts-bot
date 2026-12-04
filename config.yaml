@@ -135,15 +135,16 @@ studio:
   render_chunks:            # on GitHub, one render is split across this many parallel jobs (render-chunks.yml,
     Preview: 3              # pipeline/farm.py); same picture, ~N x faster. 1 = render inside the Make job (the 1080x1920
     Video: 6                # final alone took >60 min there and fell back to toon2d). Free: public-repo runners.
-  renderer: remotion        # who draws the FINAL picture: remotion (the kit's three.js look) or blender (Blender EEVEE
+  renderer: blender         # who draws the FINAL picture: remotion (the kit's three.js look) or blender (Blender EEVEE
                             # lights + shadows the 3D world; the kit's cards, ink, bloom, grade, captions stay on top;
                             # pipeline/blender_render.py). Blender runs on the render farm only; any failure re-renders the
                             # whole video with Remotion. A Make run's "renderer" input overrides this for one run.
+                            # Blender = the owner's pick (12-04): a 60 s final ~100 min on 12 jobs vs ~27 min on 6.
   blender_chunks: 12        # parallel Blender jobs for the final (~140 frames each for a 55 s Short). GitHub Free runs 20
                             # jobs at once per account: 3 tickers + 3 Makes + 12 leaves room for Posts and checks
   blender_samples: 4        # EEVEE samples per pixel: 4 = clean edges + soft shadows (2 shows grain, 8 = 2x the time)
   blender_timeout_minutes: 180   # Make waits this long for the Blender farm, then falls back to Remotion
-  blender_max_seconds: 75   # longer -> Remotion: 12 Blender jobs x <=188 frames at the slowest seen (0.65 min/frame)
+  blender_max_seconds: 70   # longer -> Remotion: 12 Blender jobs x <=175 frames at the slowest seen (0.70 min/frame)
                             # end inside their 150 min limit (real videos 39-68 s so far)
   blender_guard_ssim: 0.75  # the Blender final vs its Remotion preview, lowest SSIM (one frame / 2 s); below = Remotion
 
