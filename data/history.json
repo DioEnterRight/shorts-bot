@@ -3340,6 +3340,32 @@
       "yt_video_id": "m6a5EN_Gwm4",
       "yt_state": "posted",
       "published_at": "2026-12-05T00:02+05:30"
+    },
+    {
+      "id": "20261204-222816-en-why-cash-registers-ring-a-be",
+      "title": "The Bell That Caught the Bartender",
+      "topic": "Why cash registers ring a bell",
+      "canonical_en": "Why does a cash register ring a bell? (James Ritty's saloon, 1879)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "A saloon owner built a machine to catch his own bartenders.",
+      "duration": 69.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261204-222816-en-why-cash-registers-ring-a-be",
+      "status": "queued",
+      "created": "2026-12-05T01:22+05:30"
     }
   ],
   "version": 2,

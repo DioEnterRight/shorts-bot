@@ -1587,6 +1587,24 @@
       "video_id": "20261204-193527-en-cake-mix-and-the-fresh-egg",
       "status": "produced",
       "created": "2026-12-04T22:26+05:30"
+    },
+    {
+      "canonical_en": "Why does a cash register ring a bell? (James Ritty's saloon, 1879)",
+      "question": "Why does every cash register ring a bell when it opens?",
+      "hook": "A saloon owner invented the cash register to catch his own bartenders.",
+      "angle": "The ring was an alarm for the owner, not a sound for the customer.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-222816-en-why-cash-registers-ring-a-be",
+      "status": "produced",
+      "created": "2026-12-05T01:22+05:30"
     }
   ],
   "backlog": [
@@ -2249,6 +2267,117 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
+    },
+    {
+      "canonical_en": "Why is a US dollar bill made of cotton and linen instead of paper, and why does it survive a washing machine?",
+      "title": "Your Dollar Isn't Made of Paper",
+      "question": "Why does a dollar bill survive the washing machine?",
+      "hook": "Your dollar bill isn't paper, and that's why it survives the wash.",
+      "angle": "The wash-cycle test as a story: a forgotten bill comes out of the machine fine while a receipt turns to mush.",
+      "why_care": "Everyone has washed a bill by accident.",
+      "payoff": "Your wallet is full of cloth, and you've been calling it paper.",
+      "visual_moments": [
+        "A shirt pocket goes into a spinning washer",
+        "A pulpy receipt next to a crisp bill",
+        "Cotton fibers shown stretched like threads"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "What Money Is Made Of",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen: US notes are about 75% cotton and 25% linen, according to the Bureau of Engraving and Printing",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T01:22+05:30"
+    },
+    {
+      "canonical_en": "Why is a lottery jackpot paid out as a much smaller lump sum than the advertised number?",
+      "title": "Why the Billion-Dollar Jackpot Isn't",
+      "question": "Why does the winner of a billion-dollar jackpot get so much less?",
+      "hook": "The ticket says one billion, but the winner walks out with about half.",
+      "angle": "Told as one ordinary ticket holder, with money drawn as a stack that shrinks.",
+      "why_care": "It explains the time value of money in a way anyone can feel.",
+      "payoff": "A billion is only the number on the sign, not the number in your hand.",
+      "visual_moments": [
+        "A giant billboard shows ten zeros",
+        "The stack of money splits in half on the counter",
+        "A second stack is paid out one slice a year"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Math",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen: the advertised jackpot is an annuity over about 30 years, and the cash option is a lump sum of roughly half",
+      "scores": {
+        "curiosity": 8,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T01:22+05:30"
+    },
+    {
+      "canonical_en": "Why does paying by card hurt less than paying cash? (pain of paying, Prelec and Loewenstein 1998; MIT credit-card study)",
+      "title": "Why Cash Hurts and Cards Don't",
+      "question": "Why do you spend more when you pay with a card?",
+      "hook": "If you pay with a card, you might spend almost double.",
+      "angle": "Two shoppers at one counter with the same basket, one paying cash and one paying by card, tied to the MIT auction study and the 'pain of paying' idea.",
+      "why_care": "Anyone who has seen their own bank statement and winced will recognize it.",
+      "payoff": "The card didn't make it cheaper, it just moved the pain to next month.",
+      "visual_moments": [
+        "A split screen shows two shoppers at one counter",
+        "Cash leaves a wallet one bill at a time while a card swipe makes no sound",
+        "A statement unrolls across the floor"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "versus",
+      "series": "Why Your Brain Spends",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen: Prelec and Loewenstein 1998; Prelec and Simester 2001 found willingness to pay for sports tickets was up to 100% higher with a card",
+      "scores": {
+        "curiosity": 8,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T01:22+05:30"
     }
   ]
 }
