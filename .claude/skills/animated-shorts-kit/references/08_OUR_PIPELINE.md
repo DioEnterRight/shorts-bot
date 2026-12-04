@@ -14,7 +14,7 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
 | compile + gates | code (`plan.py`, kit `gates.ts`) | `code/src/engine/` |
 | preview, contact sheets, judge, one fix round | Remotion + `sheet.py` + the director's model (FreeLLMAPI vision or Claude) | `10_JUDGE.md` |
 | Hindi captions | Claude writes a Roman Hinglish `caption` per line; the studio lays it on the voice timings | `prompts/lang_hi.md` |
-| final render 1080x1920 + sound -14 LUFS | Remotion (CPU WebGL) + `pipeline/sound.py` | |
+| final render 1080x1920 + sound -14 LUFS | Remotion (CPU WebGL), or Blender EEVEE for the lit 3D world when `studio.renderer: blender` (the kit's cards, ink, bloom, grade, captions stay on top) + `pipeline/sound.py` | `pipeline/farm.py`, `pipeline/blender_render.py` |
 | emergency: anything above fails | the old flat 2D engine | `toon2d/`, `pipeline/toon2d.py` |
 | queue + post | GitHub Releases, Instagram + YouTube APIs | `pipeline/publish.py` |
 
@@ -30,12 +30,17 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
    when its time comes (up to 3 h late), tying the video to the slot so retries never double-post.
 
 Render cost (measured, 2 CPUs): preview ~0.3 s/frame, full HD ~0.75 s/frame → a 55 s Short ≈ 10 min preview + 20 min final.
+Blender final (`studio.renderer: blender`, render farm only): each of `blender_chunks` jobs runs a scene dump (Remotion,
+`REMOTION_SCENE_DUMP=1` → `f<frame>.glb/.json`), Blender 4.5 EEVEE from the bpy wheel (`tools/blender_look.py --seq` →
+`f<frame>.exr`, ~13 s/frame at 4 spp on a dev box, ~2x on a runner) and the normal Remotion pass with `REMOTION_BLENDER_URL`
+(`engine/render/blenderFrame.tsx` swaps the world colour right after the RenderPass). Any failure → the whole video is rendered
+again with Remotion (one look per video). Preview + judge stay Remotion. Make's `renderer` input overrides it for one run.
 Tokens: Claude for idea (backlog reused) + script + director (one tool-free call with our own system prompt); judge on a
 free FreeLLMAPI vision model. `studio.director: freellm` moves directing to free models too, see GUIDE.md §5.
 
 ## Config (`config.yaml`)
 `schedule` (one line per daily upload: time + language), `video.target_seconds` (45-65), `languages.*.words_per_second` (kit pace), `studio` (director, repair_rounds, judge,
-good_enough, sfx_db, render_timeout_minutes), `freellm` (models, caps), `toon2d` (emergency only).
+good_enough, sfx_db, render_timeout_minutes, render_chunks, renderer + blender_*), `freellm` (models, caps), `toon2d` (emergency only).
 
 ## Working by hand (Claude Code)
 - Test the whole chain offline: `python -m pipeline.produce --test` (sample script + `prompts/sample_plan.json`).

@@ -18,6 +18,11 @@ on:
         description: "Internal (set by a finished Make while uploads still need videos): real run, the gate still decides"
         type: boolean
         default: false
+      renderer:
+        description: "Final picture drawn by (config = studio.renderer in config.yaml)"
+        type: choice
+        default: config
+        options: [config, remotion, blender]
 
 concurrency:
   group: shorts-make         # one Make at a time; posting has its own queue, so a long render never blocks a post
@@ -50,11 +55,13 @@ jobs:
     needs: gate
     if: needs.gate.outputs.make == 'true' || needs.gate.outputs.stats == 'true'
     runs-on: ubuntu-24.04   # pinned: ffmpeg 6.1.1 here = the ffmpeg our tests run on (ubuntu-latest moved the toolchain under us)
-    timeout-minutes: 120   # one video per run: Claude ~5 min + kit checks + farm renders (preview ~10, final ~20 min)
+    timeout-minutes: 330   # one video: Claude + kit checks + preview farm (~45-60 min), final on Blender (~90 min, waits <=180)
+                           # + a whole-video Remotion re-render if Blender fails (<=60); GitHub's cap is 360
     env:
       GH_TOKEN: ${{ github.token }}
       TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test && !inputs.chain }}
       RENDER_FARM: "1"   # split kit renders across render-chunks.yml jobs (pipeline/farm.py)
+      STUDIO_RENDERER: ${{ github.event_name == 'workflow_dispatch' && inputs.renderer != 'config' && inputs.renderer || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

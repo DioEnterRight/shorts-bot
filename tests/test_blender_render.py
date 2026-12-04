@@ -1,0 +1,158 @@
+import sys
+import urllib.error
+import urllib.request
+
+import pytest
+import yaml
+
+from pipeline import blender_render, farm, studio
+from pipeline.common import ROOT
+
+sys.path.insert(0, str(ROOT / "tools"))
+import scene_dump_receiver  # noqa: E402
+
+
+def test_renderer_default_is_remotion_and_a_run_can_override(monkeypatch, cfg):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    assert studio.renderer({"studio": {}}) == "remotion"
+    assert studio.renderer(cfg) in ("remotion", "blender")
+    monkeypatch.setenv("STUDIO_RENDERER", "Blender")
+    assert studio.renderer({"studio": {"renderer": "remotion"}}) == "blender"
+    monkeypatch.setenv("STUDIO_RENDERER", "povray")
+    with pytest.raises(ValueError):
+        studio.renderer({"studio": {}})
+
+
+def _calls(monkeypatch, n, fail=False):
+    calls = []
+
+    def fake_farm(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4):
+        calls.append(("farm", comp, chunks, renderer, samples, timeout))
+        if fail and renderer == "blender":
+            raise RuntimeError("farm: render job(s) failed: chunk_3.failed")
+        return out
+
+    monkeypatch.setattr(farm, "chunks_for", lambda cfg, comp: n)
+    monkeypatch.setattr(farm, "render", fake_farm)
+    monkeypatch.setattr(studio, "render", lambda vid, comp, out, timeout, **kw: calls.append(("local", comp)) or out)
+    return calls
+
+
+CFG = {"studio": {"renderer": "blender", "blender_chunks": 12, "blender_samples": 4, "blender_timeout_minutes": 180}}
+
+
+def test_final_video_goes_to_the_blender_farm(monkeypatch):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    calls = _calls(monkeypatch, 6)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
+    assert calls == [("farm", "Video", 12, "blender", 4, 180 * 60)]
+    calls.clear()
+    studio.render_any(CFG, "v", "d", "Preview", "p.mp4", 3600)  # the preview the judge sees stays Remotion (fast)
+    assert calls == [("farm", "Preview", 6, "remotion", 4, 3600)]
+
+
+def test_any_blender_failure_rerenders_the_whole_video_with_remotion(monkeypatch):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    calls = _calls(monkeypatch, 6, fail=True)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
+    assert [c[3] for c in calls] == ["blender", "remotion"] and calls[1][2] == 6  # all-or-nothing: no mixed chunks
+
+
+def test_blender_never_runs_outside_the_farm(monkeypatch):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    calls = _calls(monkeypatch, 1)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
+    assert calls == [("local", "Video")]
+
+
+def test_range_runs_dump_then_blender_then_final_pass(monkeypatch, tmp_path):
+    seen = []
+
+    def fake_render(vid, comp, out, timeout, frames=None, env=None, concurrency="100%"):
+        work = tmp_path / "blender_chunk_0"
+        if "REMOTION_SCENE_DUMP" in env:
+            seen.append(("dump", concurrency, frames))
+            for f in (4, 5):
+                (work / f"f{f}.json").write_text("{}")
+                (work / f"f{f}.glb").write_bytes(b"x")
+        else:
+            seen.append(("final", concurrency, frames, env["REMOTION_BLENDER_URL"].startswith("http://127.0.0.1:")))
+            out.write_bytes(b"mp4")
+        return out
+
+    def fake_blender(folder, samples, timeout):
+        seen.append(("blender", samples))
+        for f in (4, 5):
+            (folder / f"f{f}.exr").write_bytes(b"exr")
+        return {"mean_s": 1.0}
+
+    monkeypatch.setattr(studio, "render", fake_render)
+    monkeypatch.setattr(blender_render, "blender", fake_blender)
+    out = blender_render.render_range("v", "Video", (4, 5), tmp_path / "chunk_0.mp4", 600, 4)
+    assert out.read_bytes() == b"mp4"
+    assert seen == [("dump", 1, (4, 5)), ("blender", 4), ("final", "100%", (4, 5), True)]
+    assert not (tmp_path / "blender_chunk_0").exists()  # dumps + EXRs are cleaned up
+
+
+def test_a_missing_blender_frame_fails_the_chunk(monkeypatch, tmp_path):
+    def fake_render(vid, comp, out, timeout, frames=None, env=None, concurrency="100%"):
+        work = tmp_path / "blender_chunk_0"
+        for f in (4, 5):
+            (work / f"f{f}.json").write_text("{}")
+            (work / f"f{f}.glb").write_bytes(b"x")
+        return out
+
+    monkeypatch.setattr(studio, "render", fake_render)
+    monkeypatch.setattr(blender_render, "blender", lambda folder, s, t: (folder / "f4.exr").write_bytes(b"e") and {})
+    with pytest.raises(RuntimeError, match="not rendered"):
+        blender_render.render_range("v", "Video", (4, 5), tmp_path / "chunk_0.mp4", 600, 4)
+
+
+def test_receiver_round_trip(tmp_path):
+    srv = scene_dump_receiver.serve(tmp_path, 0)
+    url = f"http://127.0.0.1:{srv.server_address[1]}"
+    try:
+        req = urllib.request.Request(url + "/f12.exr", data=b"pixels", method="POST")
+        assert urllib.request.urlopen(req).status == 204
+        r = urllib.request.urlopen(url + "/f12.exr")
+        assert r.read() == b"pixels" and r.headers["Access-Control-Allow-Origin"] == "*"
+        for bad in ("/f12.part.exr", "/../x.exr", "/notes.txt", "/f13.exr"):
+            with pytest.raises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(url + bad)
+            assert e.value.code == 404
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_blender_settings_and_timeouts_fit(cfg):
+    st = cfg["studio"]
+    assert st["renderer"] in ("remotion", "blender") and st["blender_samples"] >= 4 and st["blender_chunks"] >= 10
+    wf = ROOT / ".github" / "workflows"
+    chunks = yaml.safe_load((wf / "render-chunks.yml").read_text())
+    assert chunks[True]["workflow_dispatch"]["inputs"]["renderer"]["default"] == "remotion"
+    make = yaml.safe_load((wf / "make-video.yml").read_text())
+    assert make[True]["workflow_dispatch"]["inputs"]["renderer"]["options"] == ["config", "remotion", "blender"]
+    # the Blender wait + a whole-video Remotion re-render still end before the Make job's own limit (GitHub's cap: 360)
+    limit = make["jobs"]["make"]["timeout-minutes"]
+    assert st["blender_timeout_minutes"] + st["render_timeout_minutes"] + 60 <= limit <= 360
+
+
+def test_a_failed_farm_cancels_its_chunk_jobs(monkeypatch):
+    sent = []
+
+    class R:
+        stdout = "11 12\n"
+
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setattr(farm, "run", lambda cmd, **kw: sent.append(cmd) or R())
+    farm._cancel("render-v-video-blender")
+    assert 'endswith("render-v-video-blender")' in sent[0][-1]
+    assert [c[-1] for c in sent[1:]] == ["repos/o/r/actions/runs/11/cancel", "repos/o/r/actions/runs/12/cancel"]
+
+
+def test_old_farm_code_never_gets_the_blender_flags():
+    # Make dispatches main's render-chunks.yml but checks out its own commit: a Remotion chunk must run on an older farm.py
+    txt = (ROOT / ".github" / "workflows" / "render-chunks.yml").read_text()
+    assert 'if [ "$RENDERER" = "blender" ]; then extra="--renderer blender' in txt and '--renderer "$RENDERER"' not in txt
+    assert "run-name: Render chunks ${{ inputs.tag }}" in txt

@@ -30,8 +30,11 @@ Y_UP_TO_Z_UP = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))  # the glTF importer's
 
 def args():
     p = argparse.ArgumentParser()
-    p.add_argument("--dump", required=True)
-    p.add_argument("--out", required=True)
+    p.add_argument("--dump", default="", help="folder with scene.glb + scene.json (look test: one still)")
+    p.add_argument("--out", default="", help="look test: the PNG to write")
+    p.add_argument("--seq", default="", help="renderer: folder of f<frame>.glb + .json from the kit's scene dump")
+    p.add_argument("--exr-dir", default="", help="renderer: where f<frame>.exr (linear, half float) go")
+    p.add_argument("--clean", action="store_true", help="renderer: delete each dump once its frame is rendered")
     p.add_argument("--engine", default="eevee")
     p.add_argument("--shade", default="toon")
     p.add_argument("--samples", type=int, default=32)
@@ -135,10 +138,10 @@ def light(kind, name, loc, energy, color, aim=None, **kw):
     return o
 
 
-def build(a, side):
+def build(a, side, glb):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    bpy.ops.import_scene.gltf(filepath=str(pathlib.Path(a.dump) / "scene.glb"))
+    bpy.ops.import_scene.gltf(filepath=str(glb))
     for o in list(bpy.data.objects):  # the dump's own lights / cameras: rebuilt below from the sidecar
         if o.type in ("LIGHT", "CAMERA"):
             bpy.data.objects.remove(o)
@@ -177,7 +180,8 @@ def build(a, side):
             o = light("SUN", f"sun{i}", v3(L["pos"]), L["intensity"], col, v3(L["target"]), angle=math.radians(2.5 if L["shadow"] else 8))
             o.data.use_shadow = bool(L["shadow"])
         elif L["type"] == "PointLight":
-            light("POINT", f"lamp{i}", v3(L["pos"]), 4 * math.pi * L["intensity"], col, shadow_soft_size=0.25)
+            o = light("POINT", f"lamp{i}", v3(L["pos"]), 4 * math.pi * L["intensity"], col, shadow_soft_size=0.25)
+            o.data.use_shadow = bool(L["shadow"])  # like the kit: a lamp casts shadows only when it does there
     w = bpy.data.worlds.new("world")
     sc.world = w
     w.use_nodes = True
@@ -243,10 +247,13 @@ def build(a, side):
     else:
         sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
         sc.eevee.taa_render_samples = a.samples
-        for k, v in (("use_raytracing", True), ("use_shadows", True), ("use_gtao", True)):
+        for k, v in (("use_raytracing", False), ("use_shadows", True), ("use_gtao", True)):
             if hasattr(sc.eevee, k):
                 setattr(sc.eevee, k, v)
-    sc.render.image_settings.file_format, sc.render.image_settings.color_depth = "OPEN_EXR", "32"
+    im = sc.render.image_settings
+    im.file_format, im.color_depth, im.color_mode = "OPEN_EXR", "16" if a.seq else "32", "RGB"
+    if a.seq:
+        im.exr_codec = "ZIP"
     sc.render.film_transparent = False
     return sc
 
@@ -289,13 +296,50 @@ def render(sc, path):
     return round(time.perf_counter() - t, 2)
 
 
+def sequence(a):
+    """the renderer: every f<frame>.glb in --seq -> f<frame>.exr in --exr-dir (scene-linear; the kit's post chain does the
+    rest in the final Remotion pass). Resumable: frames already rendered are skipped. One line per frame + a summary."""
+    seq, out = pathlib.Path(a.seq), pathlib.Path(a.exr_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    frames = sorted(int(p.stem[1:]) for p in seq.glob("f*.json"))
+    if not frames:
+        raise SystemExit(f"blender_look: no f<frame>.json in {seq}")
+    times = []
+    for fid in frames:
+        exr = out / f"f{fid}.exr"
+        if exr.exists():
+            continue
+        t0 = time.perf_counter()
+        side = json.loads((seq / f"f{fid}.json").read_text())
+        sc = build(a, side, seq / f"f{fid}.glb")
+        sc.render.filepath = str(out / f"f{fid}.part.exr")
+        bpy.ops.render.render(write_still=True)
+        (out / f"f{fid}.part.exr").replace(exr)
+        if a.clean:
+            for ext in ("glb", "json"):
+                (seq / f"f{fid}.{ext}").unlink(missing_ok=True)
+        times.append(round(time.perf_counter() - t0, 2))
+        print(f"BLENDER frame {fid}: {times[-1]} s", flush=True)
+    rep = {
+        "frames": len(frames),
+        "rendered": len(times),
+        "mean_s": round(sum(times) / max(1, len(times)), 2),
+        "blender": bpy.app.version_string,
+        "samples": a.samples,
+        "percent": a.percent,
+    }
+    print("BLENDER RESULT " + json.dumps(rep), flush=True)
+
+
 def main():
     a = args()
+    if a.seq:
+        return sequence(a)
     side = json.loads((pathlib.Path(a.dump) / "scene.json").read_text())
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    sc = build(a, side)
+    sc = build(a, side, pathlib.Path(a.dump) / "scene.glb")
     setup = round(time.perf_counter() - t0, 1)
     rep = {
         "engine": sc.render.engine,

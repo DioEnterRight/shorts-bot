@@ -615,9 +615,10 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
 
 
 # ---------------------------------------------------------------- 4. watch + judge
-def render(vid, comp, out, timeout, frames=None):
+def render(vid, comp, out, timeout, frames=None, env=None, concurrency="100%"):
     """Remotion headless render (CPU WebGL). comp: Preview (540x960) or Video (1080x1920). frames = (first, last) renders
-    only that range (a render-farm chunk, farm.py). The picture is always silent: sound.finish lays the mix on it."""
+    only that range (a render-farm chunk, farm.py). The picture is always silent: sound.finish lays the mix on it.
+    env = extra REMOTION_* variables (the Blender renderer's passes, blender_render.py)."""
     args = [
         "npx",
         "remotion",
@@ -629,22 +630,53 @@ def render(vid, comp, out, timeout, frames=None):
         "h264",
         "--gl=swangle",
         "--color-space=bt709",  # -> yuv420p TV range (the default writes full-range yuvj420p, which QC/Instagram reject)
-        "--concurrency=100%",  # Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
+        f"--concurrency={concurrency}",  # 100% = Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
         "--timeout=240000",  # first frame compiles every shader on CPU WebGL: the 30 s default is too short
         "--muted",  # sound.finish maps only the picture's video stream; chunks must join without audio seams
         "--log=error",
     ]  # the browser is Remotion's own pinned Chrome Headless Shell (`npx remotion browser ensure`)
     if frames is not None:
         args.append(f"--frames={frames[0]}-{frames[1]}")
-    run(args, cwd=CODE, env=_env(vid), timeout=timeout, capture=True)  # a failure carries Remotion's own message
+    if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):  # a machine that cannot download Remotion's pinned browser (dev box)
+        args.append("--browser-executable=" + os.environ["REMOTION_BROWSER_EXECUTABLE"])
+    run(args, cwd=CODE, env=dict(_env(vid), **(env or {})), timeout=timeout, capture=True)  # a failure carries Remotion's own message
     if not Path(out).exists():
         raise RuntimeError(f"studio: Remotion wrote no {comp} video")
     return Path(out)
 
 
+def renderer(cfg):
+    """who draws the final picture: studio.renderer (remotion | blender); the STUDIO_RENDERER variable (a Make run's
+    renderer input) overrides it for one run"""
+    r = (os.environ.get("STUDIO_RENDERER") or "").strip().lower() or str(cfg["studio"].get("renderer", "remotion")).lower()
+    if r not in ("remotion", "blender"):
+        raise ValueError(f"studio: unknown renderer {r!r} (remotion or blender)")
+    return r
+
+
 def render_any(cfg, vid, vdir, comp, out, timeout):
-    """studio.render_chunks > 1 on GitHub Actions: split across parallel render jobs (farm.py); else render here"""
+    """studio.render_chunks > 1 on GitHub Actions: split across parallel render jobs (farm.py); else render here.
+    The final Video with studio.renderer blender: the Blender farm (blender_render.py); if any part of it fails the WHOLE
+    video is rendered again with Remotion (one look per video: a Remotion chunk between Blender chunks would jump)."""
     n = farm.chunks_for(cfg, comp)
+    if comp == "Video" and renderer(cfg) == "blender":
+        st = cfg["studio"]
+        if n > 1:
+            try:
+                return farm.render(
+                    vid,
+                    vdir,
+                    comp,
+                    out,
+                    max(n, int(st.get("blender_chunks", 12))),
+                    int(st.get("blender_timeout_minutes", 180)) * 60,
+                    renderer="blender",
+                    samples=int(st.get("blender_samples", 4)),
+                )
+            except (RuntimeError, OSError) as e:
+                log(f"studio: Blender render failed ({str(e)[:300]}); rendering this video with Remotion", "WARN")
+        else:
+            log("studio: renderer blender runs on the GitHub render farm only; this render uses Remotion", "WARN")
     if n > 1:
         return farm.render(vid, vdir, comp, out, n, timeout)
     return render(vid, comp, out, timeout)
@@ -752,7 +784,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
                 best = v2
         except (RuntimeError, ValueError) as e:
             log(f"studio: fix round failed ({str(e)[:200]}); keeping v1", "WARN")
-    log(f"studio: final = v{best['n']}")
+    log(f"studio: final = v{best['n']}; cast " + json.dumps(best["plan"].get("cast") or {}, ensure_ascii=False)[:600])  # which characters
     planc.write(best["files"], vdir)
     picture = render_any(cfg, vid, vdir, "Video", work / "picture.mp4", timeout)
     sfx = json.loads(best["files"]["sfx.json"])

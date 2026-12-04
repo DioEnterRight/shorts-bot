@@ -21,6 +21,7 @@ import {WORDS, CAPS} from '@story/timeline';
 import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {SCENE_DUMP, SceneDump} from './sceneDump';
+import {skipRef} from './blenderFrame';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
@@ -104,12 +105,12 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
-      <ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" />
+      <group ref={skipRef}><ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" /></group>
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
       {st.people.map((p, i) => <CardCharacter key={i} c={p as any} f={f} cam={cam} vel={vel[i]} />)}
       <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-      {LOOK_FX && !SCENE_DUMP && <PostFX focus={cc.anchor} width={width} tod={tod} />}
-      {SCENE_DUMP && <SceneDump tod={tod} />}
+      {LOOK_FX && !SCENE_DUMP && <PostFX focus={cc.anchor} width={width} tod={tod} fid={Math.round(rt * 30)} />}
+      {SCENE_DUMP && <SceneDump tod={tod} fid={Math.round(rt * 30)} />}
     </ThreeCanvas>
   );
 };
