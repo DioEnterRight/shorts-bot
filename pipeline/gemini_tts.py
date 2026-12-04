@@ -13,12 +13,13 @@ import base64
 import json
 import os
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 
 import numpy as np
 
-from .common import is_wordchar, log
+from .common import log
 
 SR = 24000  # Gemini returns 24 kHz mono 16-bit PCM = voice.SR
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
@@ -107,7 +108,7 @@ def pauses(audio, min_gap=0.18):
 
 def shares(lines, words_of=lambda s: s.split()):
     """each line's expected share of the speaking time: letters + about 2 letters a word (voice._word_weights' shape)"""
-    w = [sum(map(is_wordchar, x)) + 2.2 * max(1, len(words_of(x))) for x in lines]
+    w = [sum(unicodedata.category(c)[0] in "LMN" for c in x) + 2.2 * max(1, len(words_of(x))) for x in lines]  # matras count
     return [v / sum(w) for v in w]
 
 
