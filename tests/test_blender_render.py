@@ -24,7 +24,7 @@ def test_renderer_default_is_remotion_and_a_run_can_override(monkeypatch, cfg):
         studio.renderer({"studio": {}})
 
 
-def _calls(monkeypatch, n, fail=False):
+def _calls(monkeypatch, n, fail=False, frames=1800):
     calls = []
 
     def fake_farm(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4):
@@ -34,6 +34,7 @@ def _calls(monkeypatch, n, fail=False):
         return out
 
     monkeypatch.setattr(farm, "chunks_for", lambda cfg, comp: n)
+    monkeypatch.setattr(farm, "total_frames", lambda vdir: frames)
     monkeypatch.setattr(farm, "render", fake_farm)
     monkeypatch.setattr(studio, "render", lambda vid, comp, out, timeout, **kw: calls.append(("local", comp)) or out)
     return calls
@@ -94,6 +95,17 @@ def test_check_passes_the_same_video_and_fails_a_broken_one(tmp_path, capsys):
     junk = tmp_path / "junk.mp4"
     junk.write_bytes(b"not a video")
     assert not blender_render.check(good, junk) and not blender_render.check(junk, preview)  # never raises: Remotion renders
+
+
+def test_a_video_too_long_for_the_chunk_time_limit_goes_to_remotion(monkeypatch):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    calls = _calls(monkeypatch, 6, frames=76 * 30)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
+    assert [c[3] for c in calls] == ["remotion"]
+    calls.clear()
+    monkeypatch.setattr(farm, "total_frames", lambda vdir: 75 * 30)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
+    assert [c[3] for c in calls] == ["blender"]
 
 
 def test_blender_never_runs_outside_the_farm(monkeypatch):
@@ -167,6 +179,9 @@ def test_blender_settings_and_timeouts_fit(cfg):
     st = cfg["studio"]
     assert st["renderer"] in ("remotion", "blender") and st["blender_samples"] >= 4 and st["blender_chunks"] >= 10
     assert 0.6 <= st["blender_guard_ssim"] <= 0.85
+    # the longest video Blender takes: its chunk at the slowest runner speed seen (0.65 min/frame all-in, 12-04 test
+    # Make) still ends well inside the chunk job's 150 min render limit
+    assert st["blender_max_seconds"] * 30 / st["blender_chunks"] * 0.65 <= 130
     wf = ROOT / ".github" / "workflows"
     chunks = yaml.safe_load((wf / "render-chunks.yml").read_text())
     assert chunks[True]["workflow_dispatch"]["inputs"]["renderer"]["default"] == "remotion"

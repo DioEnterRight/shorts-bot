@@ -143,6 +143,8 @@ studio:
                             # jobs at once per account: 3 tickers + 3 Makes + 12 leaves room for Posts and checks
   blender_samples: 4        # EEVEE samples per pixel: 4 = clean edges + soft shadows (2 shows grain, 8 = 2x the time)
   blender_timeout_minutes: 180   # Make waits this long for the Blender farm, then falls back to Remotion
+  blender_max_seconds: 75   # longer -> Remotion: 12 Blender jobs x <=188 frames at the slowest seen (0.65 min/frame)
+                            # end inside their 150 min limit (real videos 39-68 s so far)
   blender_guard_ssim: 0.75  # the Blender final vs its Remotion preview, lowest SSIM (one frame / 2 s); below = Remotion
 
 # FreeLLMAPI: started inside each GitHub job from the FREELLMAPI_KEYS secret (see FREELLM_SETUP.md).
