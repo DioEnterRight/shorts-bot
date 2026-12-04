@@ -1623,6 +1623,24 @@
       "video_id": "20261205-012440-en-victor-lustig-sells-the-eiff",
       "status": "produced",
       "created": "2026-12-05T02:26+05:30"
+    },
+    {
+      "canonical_en": "Why is a US dollar bill made of cotton and linen instead of paper, and why does it survive a washing machine?",
+      "question": "Why does a dollar bill survive the washing machine?",
+      "hook": "Your dollar bill isn't paper, and that's why it survives the wash.",
+      "angle": "The wash-cycle test as a story: a forgotten bill comes out of the machine fine while a receipt turns to mush.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-022908-en-why-a-dollar-bill-survives-t",
+      "status": "produced",
+      "created": "2026-12-05T04:18+05:30"
     }
   ],
   "backlog": [
@@ -2255,43 +2273,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why is a US dollar bill made of cotton and linen instead of paper, and why does it survive a washing machine?",
-      "title": "Your Dollar Isn't Made of Paper",
-      "question": "Why does a dollar bill survive the washing machine?",
-      "hook": "Your dollar bill isn't paper, and that's why it survives the wash.",
-      "angle": "The wash-cycle test as a story: a forgotten bill comes out of the machine fine while a receipt turns to mush.",
-      "why_care": "Everyone has washed a bill by accident.",
-      "payoff": "Your wallet is full of cloth, and you've been calling it paper.",
-      "visual_moments": [
-        "A shirt pocket goes into a spinning washer",
-        "A pulpy receipt next to a crisp bill",
-        "Cotton fibers shown stretched like threads"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "What Money Is Made Of",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "wonder",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen: US notes are about 75% cotton and 25% linen, according to the Bureau of Engraving and Printing",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T01:22+05:30"
     },
     {
       "canonical_en": "Why is a lottery jackpot paid out as a much smaller lump sum than the advertised number?",

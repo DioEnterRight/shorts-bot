@@ -3399,6 +3399,32 @@
       "tag": "vid-20261205-012440-en-victor-lustig-sells-the-eiff",
       "status": "queued",
       "created": "2026-12-05T02:26+05:30"
+    },
+    {
+      "id": "20261205-022908-en-why-a-dollar-bill-survives-t",
+      "title": "Your Dollar Isn't Made of Paper",
+      "topic": "Why a dollar bill survives the washing machine",
+      "canonical_en": "Why is a US dollar bill made of cotton and linen instead of paper, and why does it survive a washing machine?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "Your dollar bill isn't paper, and that's why it survives the wash.",
+      "duration": 62.52,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "tag": "vid-20261205-022908-en-why-a-dollar-bill-survives-t",
+      "status": "queued",
+      "created": "2026-12-05T04:18+05:30"
     }
   ],
   "version": 2,
