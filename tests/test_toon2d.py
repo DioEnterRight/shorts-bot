@@ -100,6 +100,19 @@ def test_vertical_plan_and_stills(tmp_path):
     assert any("unknown kind" in p for p in toon2d.check(tmp_path, "9:16"))
 
 
+def test_portrait_shot_with_two_labels_renders(tmp_path):
+    # 12-04 real Make: a portrait shot with 2+ labels crashed in Shot.over (labels.index of a re-made dict)
+    pytest.importorskip("skia")
+    T = toon2d.timing_from_timeline(TL, 4.5)
+    (tmp_path / "timing.json").write_text(json.dumps(T), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "4.5", str(tmp_path / "voice.wav")], check=True)
+    st = toon2d.auto_story(SCRIPT, T)
+    st["shots"][0]["labels"] = [{"text": "SOLD", "at": "sold"}, {"text": "TWICE", "at": "Twice", "color": "orange"}]
+    (tmp_path / "story.json").write_text(json.dumps(st), encoding="utf-8")
+    env = dict(os.environ, RM_ASPECT="9:16", RM_CAPTIONS="1")
+    subprocess.run([sys.executable, "-m", "engine", "stills", str(tmp_path)], cwd=ROOT / "toon2d", env=env, check=True)
+
+
 class _Res:
     def __init__(self, rc, out):
         self.returncode, self.stdout, self.stderr = rc, out, ""

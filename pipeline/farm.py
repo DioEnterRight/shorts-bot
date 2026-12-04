@@ -33,8 +33,7 @@ from .common import ROOT, log, run
 
 WORKFLOW = "render-chunks.yml"
 POLL_SECONDS = 30
-# GitHub API hiccups: on 12-04 two release creates in a row got HTTP 403 ("Resource not accessible by integration"),
-# 8 min later the same calls worked; that Make had sent its real video to toon2d.
+# GitHub API hiccups (a 5xx, a refused call): retried after these waits
 RETRY_WAITS = (30, 90, 180)
 
 
@@ -125,6 +124,8 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
         run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)
 
     drop()  # a leftover from a killed run
+    # no --target: a tag on the Make's own (older) commit got HTTP 403 twice once main's workflow files differed from it
+    # (12-04, the final went to toon2d). The tag only holds the bundle; the jobs check out `sha` themselves.
     _gh(
         [
             "gh",
@@ -133,8 +134,6 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
             tag,
             str(bundle),
             "--prerelease",
-            "--target",
-            sha,
             "--title",
             f"render bundle {vid} {comp} (temporary)",
             "--notes",
