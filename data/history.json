@@ -3180,8 +3180,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261204-055637-en-1984-olympics-burger-math",
-      "status": "queued",
-      "created": "2026-12-04T06:25+05:30"
+      "status": "published",
+      "created": "2026-12-04T06:25+05:30",
+      "slot": "2026-12-04 09:36",
+      "ig_media_id": "18458987929123466",
+      "ig_link": "https://www.instagram.com/reel/Dggz3L6K0pP/",
+      "ig_state": "posted",
+      "yt_video_id": "xLSgoCgmOrE",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T09:39+05:30"
     },
     {
       "id": "20261204-075531-en-the-brink-s-mat-gold-heist",
