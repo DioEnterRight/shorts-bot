@@ -10,6 +10,9 @@ or a re-run never posts the same video twice:
   yt_state: posted | private | manual_notified | skipped_limit  (absent = still to do)
   skipped_limit = the YouTube safety controller (yt_guard.py) did not allow an upload for this video;
                   it stays on Instagram only. Nothing is ever retried after uploadLimitExceeded.
+  Only the rolling channel cap is waited for: when it has room again within `youtube_cap_wait_minutes` of the
+  slot (yesterday's same slot went up a few minutes later than today's run), yt_state stays absent and the next
+  Post runs (every 12 min) try again (cap_wait).
 
 A video leaves the queue (status=published) once every enabled platform reached a final state.
 """
@@ -20,7 +23,7 @@ import os
 import sys
 
 from . import audience, instagram, schedule, youtube, yt_guard
-from .common import OUT, load_config, load_history, log, now_ist, parse_time, run, save_history
+from .common import IST, OUT, load_config, load_history, log, now_ist, parse_time, run, save_history
 
 IG_DONE = {"posted", "manual_notified"}
 YT_DONE = {"posted", "private", "manual_notified", "skipped_limit"}
@@ -117,6 +120,11 @@ def post_youtube(v, meta, video, cfg, history):
             v["yt_video_id"], v["yt_state"] = hit["video_id"], "posted"
             return None
         ok, reasons = guard.clearance(v)
+        if not ok and cap_wait(cfg, v, guard, reasons):
+            log(
+                f"YouTube waits for the channel cap ({reasons[0]}): room again at {guard.cap_frees_at().astimezone(IST):%H:%M} IST; the next Post run tries again"
+            )
+            return None
         if not ok:
             guard.reject(v, reasons)
             v["yt_state"] = "skipped_limit"
@@ -167,6 +175,18 @@ def post_youtube(v, meta, video, cfg, history):
             guard.prune()
             yt_guard.save(guard.led)
         save_history(history)
+
+
+def cap_wait(cfg, v, guard, reasons):
+    """True = only the rolling channel cap refused this slot's video and it has room again within
+    publish.youtube_cap_wait_minutes of the slot (at most half the slot spacing, so the next slot is never held up).
+    The manual button (no schedule slot) never waits."""
+    mins = min(int(cfg["publish"].get("youtube_cap_wait_minutes", 0)), int(cfg["schedule"].get("every_minutes", 1440)) // 2)
+    slot = v.get("slot") or ""
+    if mins <= 0 or not slot or slot.endswith("manual") or not all(r.startswith("channel cap") for r in reasons):
+        return False
+    free = guard.cap_frees_at()
+    return free is not None and free <= parse_time(slot[:16].replace(" ", "T")) + dt.timedelta(minutes=mins)
 
 
 def pick(cfg, history, now, force=False):
@@ -247,7 +267,7 @@ def main():
         for e in errors:
             log(e, "ERROR")
         sys.exit(1)
-    log("All posted.")
+    log("All posted." if v.get("status") == "published" else "Not finished: the next Post run finishes this video.")
 
 
 if __name__ == "__main__":
