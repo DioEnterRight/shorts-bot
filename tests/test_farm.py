@@ -1,3 +1,5 @@
+import pytest
+
 from pipeline import farm
 
 
@@ -32,3 +34,20 @@ def test_director_brief_carries_the_reference_blueprint_rules():
     rules = studio.blueprint_rules()
     assert all(f"- {r} " in rules for r in studio.DIRECTOR_RULES)
     assert "Reference look" in studio.director_brief("en") and "Reference look" in studio.director_brief("hi")
+
+
+def test_gh_calls_retry_a_hiccup_then_give_up(monkeypatch):
+    class R:
+        def __init__(self, code):
+            self.returncode, self.stdout, self.stderr = code, "", "HTTP 403: Resource not accessible by integration"
+
+    codes, waits, undone = [1, 1, 0], [], []
+    monkeypatch.setattr(farm, "run", lambda cmd, **kw: R(codes.pop(0)))
+    monkeypatch.setattr(farm.time, "sleep", waits.append)
+    assert farm._gh(["gh", "release", "create", "t"], undo=lambda: undone.append(1)).returncode == 0
+    assert waits == [30, 90] and len(undone) == 2
+    codes[:] = [1, 1, 1, 1]
+    waits.clear()
+    with pytest.raises(RuntimeError, match="403"):
+        farm._gh(["gh", "release", "create", "t"])
+    assert waits == [30, 90, 180]

@@ -33,6 +33,25 @@ from .common import ROOT, log, run
 
 WORKFLOW = "render-chunks.yml"
 POLL_SECONDS = 30
+# GitHub API hiccups: on 12-04 two release creates in a row got HTTP 403 ("Resource not accessible by integration"),
+# 8 min later the same calls worked; that Make had sent its real video to toon2d.
+RETRY_WAITS = (30, 90, 180)
+
+
+def _gh(cmd, undo=None):
+    """a gh call that changes something (create the bundle release, start the farm), retried after RETRY_WAITS;
+    undo() runs before each retry (a half-made release would block the next create)"""
+    for wait in (*RETRY_WAITS, None):
+        res = run(cmd, check=False, capture=True)
+        if res.returncode == 0:
+            return res
+        why = (res.stderr or res.stdout or "").strip()[-300:]
+        if wait is None:
+            raise RuntimeError(f"Command failed ({res.returncode}): {' '.join(str(c) for c in cmd[:4])}\n{why}")
+        log(f"farm: {' '.join(str(c) for c in cmd[:3])} failed ({why}); again in {wait} s", "WARN")
+        time.sleep(wait)
+        if undo:
+            undo()
 
 
 def chunks_for(cfg, comp):
@@ -101,8 +120,12 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
     log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs, renderer {renderer} (commit {sha[:7]})")
-    run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)  # a leftover from a killed run
-    run(
+
+    def drop():
+        run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)
+
+    drop()  # a leftover from a killed run
+    _gh(
         [
             "gh",
             "release",
@@ -116,10 +139,11 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
             f"render bundle {vid} {comp} (temporary)",
             "--notes",
             "Render farm input; deleted when the render ends.",
-        ]
+        ],
+        undo=drop,
     )
     try:
-        run(
+        _gh(
             [
                 "gh",
                 "workflow",
@@ -161,7 +185,7 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
         _cancel(tag)
         raise
     finally:
-        run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)
+        drop()
     lst = work / "list.txt"
     lst.write_text("".join(f"file '{(work / f'chunk_{i}.mp4').as_posix()}'\n" for i in range(len(ranges))), encoding="utf-8")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(out)])
