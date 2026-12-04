@@ -1569,6 +1569,24 @@
       "video_id": "20261204-171824-en-why-unfinished-tasks-keep-yo",
       "status": "produced",
       "created": "2026-12-04T19:33+05:30"
+    },
+    {
+      "canonical_en": "Why instant cake mix failed until the manufacturer removed dried eggs from the powder",
+      "question": "Why did removing an ingredient make a convenience product explode in sales?",
+      "hook": "A company made instant cake mix so easy you just added water, and nobody bought it.",
+      "angle": "Examines the psychology of effort and guilt in consumer behavior (The IKEA Effect precursor).",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-193527-en-cake-mix-and-the-fresh-egg",
+      "status": "produced",
+      "created": "2026-12-04T22:26+05:30"
     }
   ],
   "backlog": [
@@ -2231,36 +2249,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why instant cake mix failed until the manufacturer removed dried eggs from the powder",
-      "title": "Why Cake Mix Failed Until It Got Harder",
-      "question": "Why did removing an ingredient make a convenience product explode in sales?",
-      "hook": "A company made instant cake mix so easy you just added water, and nobody bought it.",
-      "angle": "Examines the psychology of effort and guilt in consumer behavior (The IKEA Effect precursor).",
-      "why_care": "Reveals why humans secretly distrust shortcuts that eliminate all personal effort.",
-      "payoff": "People didn't want a shortcut—they wanted to crack an egg so they could feel like they baked the cake.",
-      "visual_moments": [
-        "A 1950s housewife ignoring a box of 'Just Add Water' cake mix sitting on a grocery shelf",
-        "A scientist in a lab removing egg powder from a giant formula bowl",
-        "A happy baker cracking a glowing fresh egg into a bowl and smiling"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Consumer Brain Tricks",
-      "hook_type": "paradox",
-      "research_basis": "Ernest Dichter's Betty Crocker psychological study",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     }
   ]
 }
