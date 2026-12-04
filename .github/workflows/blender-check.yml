@@ -1,0 +1,110 @@
+name: Blender check
+
+# The Blender renderer (studio.renderer: blender, pipeline/blender_render.py) on one free runner, on the repo's sample
+# video (prompts/sample_plan.json): one frame range rendered exactly like a render-farm job, the same range with Remotion,
+# a side-by-side still of the middle frame and the timings in the step summary. Touches no video, no data/, no queue.
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Frame range of the sample video (first-last)"
+        type: string
+        default: "480-509"
+      samples:
+        description: "Blender samples per pixel"
+        type: string
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04   # the render farm's image
+    timeout-minutes: 120
+    env:
+      FRAMES: ${{ inputs.frames || '480-509' }}
+      SAMPLES: ${{ inputs.samples || '4' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:   # 3.11 = the bpy wheel's Python; 3.12 (last) is the default python, as in render-chunks.yml
+          python-version: |
+            3.11
+            3.12
+          cache: pip
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: .claude/skills/animated-shorts-kit/code/package-lock.json
+
+      - name: ffmpeg + GL libraries (as in render-chunks.yml)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libgl1-mesa-dri libegl-mesa0 libglu1-mesa libxi6 libxxf86vm1 \
+            libxfixes3 libxrender1 libsm6 libxkbcommon0 libx11-6
+
+      - name: Python packages, the kit studio, Blender (bpy wheel, as in render-chunks.yml)
+        run: |
+          pip install -q -r requirements.txt pytest
+          (cd .claude/skills/animated-shorts-kit/code && npm ci --no-audit --no-fund && npx remotion browser ensure)
+          python3.11 -m venv "$RUNNER_TEMP/bpy"
+          "$RUNNER_TEMP/bpy/bin/pip" install -q "bpy==4.5.17"
+          echo "BLENDER_PY=$RUNNER_TEMP/bpy/bin/python" >> "$GITHUB_ENV"
+
+      - name: Build the sample video (prompts/sample_plan.json)
+        run: |
+          python - <<'EOF'
+          import json
+          from pipeline import studio
+          from pipeline.common import ROOT
+          from tests.test_kit import _timeline
+          vdir = studio.CODE / "src" / "videos" / "zz_blender_check"
+          vdir.mkdir(parents=True, exist_ok=True)
+          _timeline(vdir, json.loads((ROOT / "prompts/sample_script_en.json").read_text()))
+          files, problems, _ = studio.planc.compile_plan(json.loads((ROOT / "prompts/sample_plan.json").read_text()), vdir)
+          studio.planc.write(files, vdir)
+          print("plan problems:", problems)
+          EOF
+
+      - name: Blender render (one render-farm job's work)
+        run: |
+          mkdir -p out/check
+          SECONDS=0
+          python -m pipeline.farm chunk --vid zz_blender_check --comp Video --frames "$FRAMES" --out out/check/blender.mp4 \
+            --renderer blender --samples "$SAMPLES" --timeout-minutes 100 2>&1 | tee out/check/blender.log
+          echo "$SECONDS s" > out/check/blender_wall.txt
+
+      - name: Remotion render of the same frames
+        run: |
+          SECONDS=0
+          python -m pipeline.farm chunk --vid zz_blender_check --comp Video --frames "$FRAMES" --out out/check/remotion.mp4 --timeout-minutes 40
+          echo "$SECONDS s" > out/check/remotion_wall.txt
+
+      - name: Side by side + summary
+        run: |
+          n=$(( ($(echo "$FRAMES" | cut -d- -f2) - $(echo "$FRAMES" | cut -d- -f1)) / 2 ))
+          ffmpeg -v error -y -i out/check/remotion.mp4 -i out/check/blender.mp4 \
+            -filter_complex "[0:v]select=eq(n\,$n)[a];[1:v]select=eq(n\,$n)[b];[a][b]hstack" -vframes 1 out/check/remotion_vs_blender.png
+          {
+            echo "### Blender check: frames $FRAMES, $SAMPLES spp"
+            echo "- Blender job: $(cat out/check/blender_wall.txt) wall; $(grep -o 'blender: frames.*' out/check/blender.log | tail -1)"
+            echo "- Remotion job: $(cat out/check/remotion_wall.txt) wall"
+            echo "- remotion_vs_blender.png (left Remotion, right Blender) is in the run's artifacts"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: blender-check
+          path: out/check/
+          retention-days: 7
