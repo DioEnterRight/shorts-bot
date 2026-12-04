@@ -1605,6 +1605,24 @@
       "video_id": "20261204-222816-en-why-cash-registers-ring-a-be",
       "status": "produced",
       "created": "2026-12-05T01:22+05:30"
+    },
+    {
+      "canonical_en": "How a French con man tricked five rich scrap metal dealers into bidding millions for a landmark they didn't own",
+      "question": "How did a con artist sell a national monument to a scrap metal dealer?",
+      "hook": "He convinced five wealthy businessmen that a famous landmark was being demolished.",
+      "angle": "Focuses on Victor Lustig's audacity to act like a government official who was 'embarrassed' by the Eiffel Tower's high maintenance costs, using their greed against them.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-012440-en-victor-lustig-sells-the-eiff",
+      "status": "produced",
+      "created": "2026-12-05T02:26+05:30"
     }
   ],
   "backlog": [
@@ -1997,36 +2015,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a French con man tricked five rich scrap metal dealers into bidding millions for a landmark they didn't own",
-      "title": "The Man Who Sold the Eiffel Tower",
-      "question": "How did a con artist sell a national monument to a scrap metal dealer?",
-      "hook": "He convinced five wealthy businessmen that a famous landmark was being demolished.",
-      "angle": "Focuses on Victor Lustig's audacity to act like a government official who was 'embarrassed' by the Eiffel Tower's high maintenance costs, using their greed against them.",
-      "why_care": "It exposes how the fear of missing out (FOMO) and the allure of an 'exclusive, secret deal' can turn even smart investors into fools.",
-      "payoff": "The buyer was so ashamed of being tricked by a fake government official that he never even reported it to the police.",
-      "visual_moments": [
-        "A classy man in a suit secretly showing a pile of scrap metal documents to a fat dealer in a dim restaurant.",
-        "The dealer happily handing over a massive suitcase of cash while the con artist smiles and boards a steam train.",
-        "The dealer arriving at the Eiffel Tower with a tiny hammer, while police officers chase him away."
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "paradox",
-      "research_basis": "The true story of Victor Lustig and Andre Poisson.",
-      "scores": {
-        "curiosity": 10,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
