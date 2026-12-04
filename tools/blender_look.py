@@ -88,20 +88,17 @@ def toon(m):
     hue.data_type, hue.blend_type = "RGBA", "MULTIPLY"
     hue.inputs[0].default_value = 1.0
     nt.links.new(ramp.outputs["Color"], hue.inputs[6])
-    norm = nt.nodes.new("ShaderNodeVectorMath")
-    norm.operation = "NORMALIZE"
-    nt.links.new(s2r.outputs["Color"], norm.inputs[0])
-    tint = nt.nodes.new("ShaderNodeMix")
-    tint.data_type, tint.blend_type = "RGBA", "MIX"
-    tint.inputs[0].default_value = 0.35
-    tint.inputs[6].default_value = (1, 1, 1, 1)
-    nt.links.new(norm.outputs[0], tint.inputs[7])
-    w = nt.nodes.new("ShaderNodeMix")
-    w.data_type, w.blend_type = "RGBA", "MULTIPLY"
-    w.inputs[0].default_value = 1.0
-    w.inputs[6].default_value = (1, 1, 1, 1)
-    nt.links.new(tint.outputs[2], w.inputs[7])
-    nt.links.new(w.outputs[2], hue.inputs[7])
+    # the light's own colour at full strength (incoming light / its luminance: white light = 1,1,1), like the kit's
+    # MeshToon where the albedo is multiplied by the coloured light (a warm lamp turns a teal shade green)
+    lum = nt.nodes.new("ShaderNodeMath")
+    lum.operation = "MAXIMUM"
+    nt.links.new(bw.outputs[0], lum.inputs[0])
+    lum.inputs[1].default_value = 1e-4
+    chroma = nt.nodes.new("ShaderNodeVectorMath")
+    chroma.operation = "DIVIDE"
+    nt.links.new(s2r.outputs["Color"], chroma.inputs[0])
+    nt.links.new(lum.outputs[0], chroma.inputs[1])
+    nt.links.new(chroma.outputs[0], hue.inputs[7])
     paint = nt.nodes.new("ShaderNodeMix")
     paint.data_type, paint.blend_type = "RGBA", "MULTIPLY"
     paint.inputs[0].default_value = 1.0

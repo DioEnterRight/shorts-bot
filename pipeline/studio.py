@@ -19,7 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import branding, casting, farm, freellm, sound
+from . import blender_render, branding, casting, farm, freellm, sound
 from .common import KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -654,16 +654,17 @@ def renderer(cfg):
     return r
 
 
-def render_any(cfg, vid, vdir, comp, out, timeout):
+def render_any(cfg, vid, vdir, comp, out, timeout, preview=None):
     """studio.render_chunks > 1 on GitHub Actions: split across parallel render jobs (farm.py); else render here.
-    The final Video with studio.renderer blender: the Blender farm (blender_render.py); if any part of it fails the WHOLE
-    video is rendered again with Remotion (one look per video: a Remotion chunk between Blender chunks would jump)."""
+    The final Video with studio.renderer blender: the Blender farm (blender_render.py), then checked against `preview`
+    (the same plan's Remotion preview); if any part of it fails, or the check does, the WHOLE video is rendered again
+    with Remotion (one look per video: a Remotion chunk between Blender chunks would jump)."""
     n = farm.chunks_for(cfg, comp)
     if comp == "Video" and renderer(cfg) == "blender":
         st = cfg["studio"]
         if n > 1:
             try:
-                return farm.render(
+                pic = farm.render(
                     vid,
                     vdir,
                     comp,
@@ -673,6 +674,9 @@ def render_any(cfg, vid, vdir, comp, out, timeout):
                     renderer="blender",
                     samples=int(st.get("blender_samples", 4)),
                 )
+                if not preview or blender_render.check(pic, preview, float(st.get("blender_guard_ssim", blender_render.GUARD_SSIM))):
+                    return pic
+                log("studio: the Blender picture does not match the preview; rendering this video with Remotion", "WARN")
             except (RuntimeError, OSError) as e:
                 log(f"studio: Blender render failed ({str(e)[:300]}); rendering this video with Remotion", "WARN")
         else:
@@ -786,7 +790,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
             log(f"studio: fix round failed ({str(e)[:200]}); keeping v1", "WARN")
     log(f"studio: final = v{best['n']}; cast " + json.dumps(best["plan"].get("cast") or {}, ensure_ascii=False)[:600])  # which characters
     planc.write(best["files"], vdir)
-    picture = render_any(cfg, vid, vdir, "Video", work / "picture.mp4", timeout)
+    picture = render_any(cfg, vid, vdir, "Video", work / "picture.mp4", timeout, preview=versions / f"v{best['n']}" / "preview.mp4")
     sfx = json.loads(best["files"]["sfx.json"])
     out = sound.finish(picture, vdir / "voice.wav", sfx, script.get("mood", "mystery"), cfg, work / "studio_final.mp4")
     (work / "plan.json").write_text(json.dumps(best["plan"], indent=1, ensure_ascii=False), encoding="utf-8")

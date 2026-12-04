@@ -9,10 +9,14 @@ One render-farm job (render-chunks.yml with renderer=blender, farm.py) runs thre
      dissolves and the encode stay exactly as in a Remotion render.
 Same frames in pass 1 and 3 = the same scene frames by construction (held dissolve frames included). Any missing frame
 raises; studio.render_any then renders the WHOLE video with Remotion.
+After the farm, check() compares the joined Blender video with the version's Remotion preview (the one the judge saw):
+a black, upside-down or broken Blender picture fails it, and the WHOLE video is rendered with Remotion too. Colour drift
+(a wrong lamp tint) is NOT gated: blender-check.yml and the side-by-side JPEG in the Make log are where people see it.
 
 BLENDER_PY = a Python with the bpy wheel (render-chunks.yml makes one).
 """
 
+import base64
 import json
 import os
 import shutil
@@ -20,7 +24,13 @@ import sys
 import time
 from pathlib import Path
 
-from .common import ROOT, log, run
+from .common import ROOT, ffprobe, log, run
+
+# Lowest SSIM of the Blender final (scaled to the preview) vs the Remotion preview, one frame every 2 s. Dev box, sample
+# video (day / candle / night / dissolve): Blender 0.84-0.95, Remotion Video 0.88-0.95 (the preview is a smaller, simpler
+# render). Broken Blender pictures: black 0.36-0.53, upside down 0.39-0.73 (red/blue swapped 0.69-0.79: only partly
+# caught; colour is not what this gate is for).
+GUARD_SSIM = 0.75
 
 
 def _frames(folder, ext):
@@ -83,3 +93,100 @@ def render_range(vid, comp, frames, out, timeout, samples=4):
         srv.server_close()
         shutil.rmtree(work, ignore_errors=True)
     return out
+
+
+def _fps(info):
+    v = next(x for x in info["streams"] if x.get("codec_type") == "video")
+    a, b = v["r_frame_rate"].split("/")
+    return v, float(a) / float(b)
+
+
+def compare(picture, preview, every=2.0):
+    """SSIM of the final picture (scaled down to the preview's size) vs the preview at 0, every, 2*every ... s, picked by
+    frame index in both (exact frames: the side-by-side shows the very frames that were scored) -> [(t, ssim)]"""
+    (v, fp), (_, fq) = _fps(ffprobe(preview)), _fps(ffprobe(picture))
+    stats = Path(picture).with_name(Path(picture).stem + "_ssim.txt")
+
+    def pick(fps):  # every round(every * fps)-th frame, from frame 0
+        return f"select='not(mod(n\\,{max(1, round(every * fps))}))'"
+
+    flt = f"[0:v]{pick(fq)},scale={v['width']}:{v['height']}:flags=area[a];[1:v]{pick(fp)}[b];[a][b]ssim=stats_file={stats.name}"
+    run(
+        ["ffmpeg", "-v", "error", "-i", Path(picture).resolve(), "-i", Path(preview).resolve(), "-lavfi", flt, "-f", "null", "-"],
+        capture=True,
+        timeout=900,
+        cwd=stats.parent,
+    )
+    rows = [line.split() for line in stats.read_text().splitlines() if line.startswith("n:")]
+    stats.unlink()
+    return [((int(r[0][2:]) - 1) * every, float(next(x for x in r if x.startswith("All:"))[4:])) for r in rows]
+
+
+def side_by_side(picture, preview, times, out):
+    """one JPEG: a row per time, the Remotion preview left, the Blender final right (270x480 each)"""
+    out = Path(out)
+    rows = []
+    for k, t in enumerate(times):
+        row = out.with_name(f"{out.stem}_{k}.png")
+        tile = "scale=270:480:flags=area"
+        run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-ss",
+                f"{t:.2f}",
+                "-i",
+                preview,
+                "-ss",
+                f"{t:.2f}",
+                "-i",
+                picture,
+                "-filter_complex",
+                f"[0:v]{tile}[a];[1:v]{tile}[b];[a][b]hstack",
+                "-frames:v",
+                "1",
+                row,
+            ],
+            timeout=300,
+        )
+        rows.append(row)
+    stack = [x for r in rows for x in ("-i", r)]
+    flt = f"vstack=inputs={len(rows)}" if len(rows) > 1 else "null"
+    run(["ffmpeg", "-v", "error", "-y", *stack, "-filter_complex", flt, "-q:v", "6", out], timeout=300)
+    for r in rows:
+        r.unlink()
+    return out
+
+
+def check(picture, preview, floor=GUARD_SSIM):
+    """the joined Blender final vs the Remotion preview of the same plan -> True when it looks like the same video.
+    Logs the SSIM line and prints a side-by-side of the 4 least alike moments as base64 JPEG (the Make log is the only
+    place every Blender video can be seen without the artifact store). Never raises: a check that cannot run fails."""
+    try:
+        pairs = compare(picture, preview)
+    except Exception as e:  # noqa: BLE001 - the Blender farm is done: any error here must end in a Remotion video, not none
+        log(f"blender check: could not compare ({type(e).__name__}: {str(e)[:200]})", "WARN")
+        return False
+    if not pairs:
+        log("blender check: no frames to compare", "WARN")
+        return False
+    low = min(s for _, s in pairs)
+    mean = sum(s for _, s in pairs) / len(pairs)
+    worst = sorted(t for t, _ in sorted(pairs, key=lambda p: p[1])[:4])
+    ok = low >= floor
+    log(
+        f"blender check: SSIM vs the preview min {low:.3f} (floor {floor}), mean {mean:.3f}, {len(pairs)} frames; "
+        f"least alike at {', '.join(f'{t:.0f}s' for t in worst)}",
+        "INFO" if ok else "WARN",
+    )
+    try:
+        jpg = side_by_side(picture, preview, worst, Path(picture).with_name("blender_check.jpg"))
+        print("BLENDER CHECK JPEG BASE64 BEGIN", flush=True)  # left the Remotion preview, right the Blender final
+        txt = base64.b64encode(jpg.read_bytes()).decode()
+        print("\n".join(txt[i : i + 200] for i in range(0, len(txt), 200)), flush=True)
+        print("BLENDER CHECK JPEG BASE64 END", flush=True)
+    except Exception as e:  # noqa: BLE001 - the picture is for people: its failure never fails the video
+        log(f"blender check: no side-by-side ({str(e)[:200]})", "WARN")
+    return ok

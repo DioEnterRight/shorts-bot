@@ -32,9 +32,12 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
 Render cost (measured, 2 CPUs): preview ~0.3 s/frame, full HD ~0.75 s/frame → a 55 s Short ≈ 10 min preview + 20 min final.
 Blender final (`studio.renderer: blender`, render farm only): each of `blender_chunks` jobs runs a scene dump (Remotion,
 `REMOTION_SCENE_DUMP=1` → `f<frame>.glb/.json`), Blender 4.5 EEVEE from the bpy wheel (`tools/blender_look.py --seq` →
-`f<frame>.exr`, ~13 s/frame at 4 spp on a dev box, ~2x on a runner) and the normal Remotion pass with `REMOTION_BLENDER_URL`
-(`engine/render/blenderFrame.tsx` swaps the world colour right after the RenderPass). Any failure → the whole video is rendered
-again with Remotion (one look per video). Preview + judge stay Remotion. Make's `renderer` input overrides it for one run.
+`f<frame>.exr`, ~13.5 s/frame at 4 spp on a runner, about the same as a dev box) and the normal Remotion pass with
+`REMOTION_BLENDER_URL` (`engine/render/blenderFrame.tsx` swaps the world colour right after the RenderPass). Then
+`blender_render.check` compares the joined video with the best version's Remotion preview (lowest SSIM, a frame every 2 s,
+floor `blender_guard_ssim`) and prints a side-by-side JPEG as base64 in the Make log (`BLENDER CHECK JPEG BASE64 BEGIN/END`).
+Any failure, or a failed check (black, upside down, broken; colour drift is not gated) → the whole video is rendered again with
+Remotion (one look per video). Preview + judge stay Remotion. Make's `renderer` input overrides it for one run.
 Tokens: Claude for idea (backlog reused) + script + director (one tool-free call with our own system prompt); judge on a
 free FreeLLMAPI vision model. `studio.director: freellm` moves directing to free models too, see GUIDE.md §5.
 
