@@ -50,6 +50,9 @@ Every idea, explainer or story, is built like a tiny story with a twist:
 ## The story formula every video follows (animated-shorts-kit / 02_STORY_FORMULA.md)
 {story_formula}
 
+## How each idea is told (story variants)
+{variants}
+
 ## Already made — do NOT repeat or closely resemble
 {avoid_list}
 
@@ -73,7 +76,8 @@ Reply with ONLY one JSON object, no markdown fences:
       "category": "money_cons | business | psychology | self_improvement | money_explained | weird_history | true_crime | other",
       "format": "story | explainer | list | versus",
       "series": "the repeatable series this could start, e.g. Greatest Cons",
-      "hook_type": "paradox | why | how | what_if | myth_busting | story",
+      "hook_type": "the hook_type of the hook variant you picked (paradox | why | how | what_if | myth_busting | story)",
+      "variants": {{"perspective": "id", "structure": "id", "hook": "id", "tone": "id", "ending": "id"}},
       "research_basis": "what you found and where (domain), or 'evergreen'",
       "scores": {{"curiosity": 1-10, "originality": 1-10, "visual": 1-10, "clarity": 1-10, "twist": 1-10}}
     }}

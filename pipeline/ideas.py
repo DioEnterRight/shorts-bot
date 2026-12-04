@@ -17,7 +17,7 @@ import math
 import re
 from collections import Counter
 
-from . import languages
+from . import languages, variants
 from .common import DATA, ROOT, log, now_ist, read_json, skill_text, write_json
 
 PATH = DATA / "ideas.json"
@@ -148,13 +148,18 @@ def rank_key(idea):
     return sum(vals) + 0.5 * float(s.get("originality", 5))
 
 
-def choose(candidates, past, threshold, keep=None):
-    """Returns (best idea or None, rejected [(idea, reason)]). keep: a list that receives the other good ideas."""
+def choose(candidates, past, threshold, keep=None, check=None):
+    """Returns (best idea or None, rejected [(idea, reason)]). keep: a list that receives the other good ideas.
+    check(idea) -> list of problems (the story variants, variants.problems); an idea with any is rejected."""
     kept, rejected = [], []
     for idea in candidates:
         text = idea.get("canonical_en", "").strip()
         if not text or not idea.get("hook") or not idea.get("payoff") or idea.get("fact_status") not in ("documented", "disputed", "legend"):
             rejected.append((idea, "incomplete"))
+            continue
+        bad = check(idea) if check else []
+        if bad:
+            rejected.append((idea, "; ".join(bad)[:200]))
             continue
         dup, (score, match) = is_duplicate(text, past + [k["canonical_en"] for k in kept], threshold)
         if dup:
@@ -192,6 +197,7 @@ def record(ledger, idea, language, theme, video_id, status="produced"):
             "question": idea.get("question"),
             "hook": idea.get("hook"),
             "angle": idea.get("angle"),
+            "variants": idea.get("variants"),
             "language": language,
             "theme": theme,
             "video_id": video_id,
@@ -202,7 +208,7 @@ def record(ledger, idea, language, theme, video_id, status="produced"):
 
 
 # ---------------- Claude call ----------------
-def build_prompt(cfg, theme, lp, past, performance):
+def build_prompt(cfg, theme, lp, past, performance, offered=None):
     tpl = (ROOT / "prompts" / "ideas.md").read_text(encoding="utf-8")
     recent = past[-150:]
     return tpl.format(
@@ -215,6 +221,7 @@ def build_prompt(cfg, theme, lp, past, performance):
         avoid_list="\n".join(f"- {t}" for t in recent) or "(nothing yet)",
         performance=performance,
         story_formula=skill_text("references/02_STORY_FORMULA.md"),
+        variants=variants.block(offered),
     )
 
 
@@ -226,9 +233,11 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
     past = past_ideas(history, ledger, lp["code"], icfg.get("dedupe_across_languages", True))
     saved = from_backlog(ledger, lp["code"], theme, past, threshold)
     if saved:
-        log(f"Idea from the backlog (no Claude call): {saved['canonical_en']}")
+        variants.resolve(saved, lp, history)  # an old backlog idea may have no (or retired) variant ids
+        log(f"Idea from the backlog (no Claude call): {saved['canonical_en']}  (variants: {saved.get('variants')})")
         return saved
-    prompt = build_prompt(cfg, theme, lp, past, performance)
+    offered = variants.offer(lp, history)
+    prompt = build_prompt(cfg, theme, lp, past, performance, offered)
     rejected_all = []
     for attempt in range(1, 3):
         log(f"Brainstorming ideas ({theme}, {lp['code']}) attempt {attempt}")
@@ -244,11 +253,12 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
             rejected_all.append(({"canonical_en": "(unreadable reply)"}, str(e)[:100]))
             continue
         spare = []
-        best, rejected = choose(reply.get("ideas", []), past, threshold, spare)
+        best, rejected = choose(reply.get("ideas", []), past, threshold, spare, check=lambda i: variants.problems(i, lp, offered))
         for idea, why in rejected:
             log(f"  rejected: {idea.get('canonical_en', '?')} -> {why}")
         rejected_all += rejected
         if best:
-            log(f"Idea: {best['canonical_en']}  (angle: {best.get('angle', '')[:80]}); {len(spare)} more for the backlog")
+            variants.resolve(best, lp, history)  # hook_type follows the chosen hook variant
+            log(f"Idea: {best['canonical_en']}  (angle: {best.get('angle', '')[:80]}; variants: {best.get('variants')}); {len(spare)} more for the backlog")
             return {**best, "_spare": spare}
     raise RuntimeError("No original idea survived the duplicate filter")

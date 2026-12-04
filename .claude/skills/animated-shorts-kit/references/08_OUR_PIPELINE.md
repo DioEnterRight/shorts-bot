@@ -6,6 +6,7 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
 | step | who | where |
 |---|---|---|
 | idea (8 pitches, web research, no repeats) | Claude (`claude:` in config.yaml) | `pipeline/ideas.py`, `prompts/ideas.md` (quotes 02) |
+| story variants (perspective, structure, hook, tone, ending; each idea picks one id per axis from a short least-recently-used list; code rejects unknown / unfit ids; the script gets only the chosen how + picture) | code | `pipeline/variants.py`, `channels/<lang>/profiles/variants.json` |
 | script + fact-check | Claude | `pipeline/brain.py`, `prompts/script.md` (quotes 02) |
 | voice + exact word timings | edge-tts (Kokoro fallback) | `pipeline/voice.py` |
 | timeline.ts | code (kit `timeline.py`) | `pipeline/studio.py` |

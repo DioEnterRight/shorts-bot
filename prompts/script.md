@@ -12,6 +12,7 @@ Theme: **{theme_name}** — {theme_guidance}
 ## The story formula (animated-shorts-kit / references/02_STORY_FORMULA.md)
 {story_formula}
 
+{variant_rules}
 ## How it will be animated (write for it)
 Flat 2D cartoon characters (white ball heads, stick limbs, costume = identity) acting in a 3D toon world: a 1930s
 downtown street (bank, newspaper, jeweler, diner, cinema, cafe, shops), a corner grocery inside and out, a back-room

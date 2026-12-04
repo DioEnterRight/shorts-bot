@@ -104,6 +104,7 @@ def produce_one(cfg, history, stats, test, language, theme=None):
         "category": script.get("category"),
         "hook_type": script.get("hook_type"),
         "hook_line": script["scenes"][0]["line"],
+        "variants": (idea or {}).get("variants"),  # the story variants (pipeline/variants.py) this video was told with
         "scenes": len(script["scenes"]),
         "facts_checked": script.get("facts_checked", []),
         "storyboard": storyboard,
@@ -198,6 +199,7 @@ def queue(history, work, meta, script, idea):
             },
             "voice_engine": meta.get("voice_engine"),
             "brain": meta.get("brain"),  # which voice and which writer made it
+            "variants": meta.get("variants"),  # rotation: variants.offer skips what the last videos used
             "tag": tag,
             "status": "queued",
             "created": now_ist().isoformat(timespec="minutes"),

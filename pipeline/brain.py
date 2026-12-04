@@ -5,7 +5,7 @@ import re
 
 import os
 
-from . import freellm, languages
+from . import freellm, languages, variants
 from .common import DATA, ROOT, load_config, log, norm_text, now_ist, run, skill_text
 
 MIN_SCENES, MAX_SCENES = 8, 18  # one beat = one line = one picture (kit: a scene change every 1-3.5 s)
@@ -271,6 +271,7 @@ def build_prompt(cfg, idea, lp, theme, performance):
         playbook_field_hint="full new playbook text on review day, otherwise empty string",
         category=idea.get("category", "other"),
         hook_type=idea.get("hook_type", "why"),
+        variant_rules=variants.rules(idea, lp),
     )
 
 
