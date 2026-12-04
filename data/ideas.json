@@ -1540,6 +1540,17 @@
       "video_id": "20261204-111657-en-the-unlimited-lifetime-fligh",
       "status": "produced",
       "created": "2026-12-04T11:41+05:30"
+    },
+    {
+      "canonical_en": "How torn US paper money retains full value as long as 51 percent remains intact",
+      "question": "How much of a ripped paper bill do you need to keep to still spend it?",
+      "hook": "If you rip a hundred-dollar bill in half, it is not worth fifty dollars—it is worth zero, or one hundred.",
+      "angle": "Demystifies the physical rules of fiat currency and the government's Mutilated Currency Division.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-135050-en-torn-cash-51-percent-rule",
+      "status": "produced",
+      "created": "2026-12-04T14:22+05:30"
     }
   ],
   "backlog": [
@@ -2202,36 +2213,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "How torn US paper money retains full value as long as 51 percent remains intact",
-      "title": "The Secret Rule of Torn Cash",
-      "question": "How much of a ripped paper bill do you need to keep to still spend it?",
-      "hook": "If you rip a hundred-dollar bill in half, it is not worth fifty dollars—it is worth zero, or one hundred.",
-      "angle": "Demystifies the physical rules of fiat currency and the government's Mutilated Currency Division.",
-      "why_care": "Practical, mind-blowing knowledge about everyday cash people carry in their pockets.",
-      "payoff": "As long as you hold fifty-one percent of the paper, the Treasury treats it like the whole bill never ripped.",
-      "visual_moments": [
-        "Hands ripping a $100 bill directly down the center",
-        "A magnifying glass measuring a bill piece on a grid hitting 51%",
-        "A bank vault worker exchanging a scorched, half-burned paper bill for a crisp new note"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Really Works",
-      "hook_type": "paradox",
-      "research_basis": "US Bureau of Engraving and Printing Mutilated Currency rules",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "Why unfinished tasks keep your brain awake and how writing them down stops the loop",

@@ -3234,6 +3234,25 @@
       "tag": "vid-20261204-111657-en-the-unlimited-lifetime-fligh",
       "status": "queued",
       "created": "2026-12-04T11:41+05:30"
+    },
+    {
+      "id": "20261204-135050-en-torn-cash-51-percent-rule",
+      "title": "The Secret Rule of Torn Cash",
+      "topic": "Torn cash 51 percent rule",
+      "canonical_en": "How torn US paper money retains full value as long as 51 percent remains intact",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A torn hundred-dollar bill can be worth zero, or a hundred.",
+      "duration": 73.33,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 5 camera 2 (33.7-33.8 s): CROP x12: youngwoman top out (3.55,0.40) (a face is cut by the frame: bigger size or other angle)']",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "tag": "vid-20261204-135050-en-torn-cash-51-percent-rule",
+      "status": "queued",
+      "created": "2026-12-04T14:22+05:30"
     }
   ],
   "version": 2,
