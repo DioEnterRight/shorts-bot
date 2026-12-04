@@ -148,18 +148,13 @@ def rank_key(idea):
     return sum(vals) + 0.5 * float(s.get("originality", 5))
 
 
-def choose(candidates, past, threshold, keep=None, check=None):
-    """Returns (best idea or None, rejected [(idea, reason)]). keep: a list that receives the other good ideas.
-    check(idea) -> list of problems (the story variants, variants.problems); an idea with any is rejected."""
+def choose(candidates, past, threshold, keep=None):
+    """Returns (best idea or None, rejected [(idea, reason)]). keep: a list that receives the other good ideas."""
     kept, rejected = [], []
     for idea in candidates:
         text = idea.get("canonical_en", "").strip()
         if not text or not idea.get("hook") or not idea.get("payoff") or idea.get("fact_status") not in ("documented", "disputed", "legend"):
             rejected.append((idea, "incomplete"))
-            continue
-        bad = check(idea) if check else []
-        if bad:
-            rejected.append((idea, "; ".join(bad)[:200]))
             continue
         dup, (score, match) = is_duplicate(text, past + [k["canonical_en"] for k in kept], threshold)
         if dup:
@@ -233,8 +228,10 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
     past = past_ideas(history, ledger, lp["code"], icfg.get("dedupe_across_languages", True))
     saved = from_backlog(ledger, lp["code"], theme, past, threshold)
     if saved:
-        variants.resolve(saved, lp, history)  # an old backlog idea may have no (or retired) variant ids
-        log(f"Idea from the backlog (no Claude call): {saved['canonical_en']}  (variants: {saved.get('variants')})")
+        swaps = variants.repair(saved, lp, variants.offer(lp, history), strict=False)  # old ideas: no (or retired) ids
+        log(
+            f"Idea from the backlog (no Claude call): {saved['canonical_en']}  (variants: {saved.get('variants')}{'; set ' + ', '.join(swaps) if swaps else ''})"
+        )
         return saved
     offered = variants.offer(lp, history)
     prompt = build_prompt(cfg, theme, lp, past, performance, offered)
@@ -253,12 +250,15 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
             rejected_all.append(({"canonical_en": "(unreadable reply)"}, str(e)[:100]))
             continue
         spare = []
-        best, rejected = choose(reply.get("ideas", []), past, threshold, spare, check=lambda i: variants.problems(i, lp, offered))
+        for idea in reply.get("ideas", []):
+            swaps = variants.repair(idea, lp, offered) if isinstance(idea, dict) and offered else []
+            if swaps:
+                log(f"  variants fixed by code for {idea.get('canonical_en', '?')[:60]}: {', '.join(swaps)}")
+        best, rejected = choose(reply.get("ideas", []), past, threshold, spare)
         for idea, why in rejected:
             log(f"  rejected: {idea.get('canonical_en', '?')} -> {why}")
         rejected_all += rejected
         if best:
-            variants.resolve(best, lp, history)  # hook_type follows the chosen hook variant
             log(f"Idea: {best['canonical_en']}  (angle: {best.get('angle', '')[:80]}; variants: {best.get('variants')}); {len(spare)} more for the backlog")
             return {**best, "_spare": spare}
     raise RuntimeError("No original idea survived the duplicate filter")

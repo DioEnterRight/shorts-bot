@@ -35,7 +35,8 @@ Every idea, explainer or story, is built like a tiny story with a twist:
   a crowd reacting, a before and after, two people or choices compared. Avoid ideas that are only abstract.
 - A clear everyman character (often "you", or one ordinary person in history) and stakes that
   escalate beat by beat.
-- A hook that states a paradox as fact ("A man sold the Eiffel Tower. Twice."), and a short ironic twist that ends the video.
+- A hook in the form of the idea's hook variant (a paradox stated as fact, "A man sold the Eiffel Tower. Twice.", is only
+  one of the forms), and a last line in the form of its ending variant.
 - 2-3 big visual moments (a collapse, a reveal, a chase, a giant number, a split comparison).
 - Mix eras and themes across your pitches: ancient, medieval, 1800s, modern, cons, heists, companies,
   inventions, disasters, weird laws, lucky accidents, everyday psychology.
@@ -67,10 +68,10 @@ Reply with ONLY one JSON object, no markdown fences:
       "canonical_en": "the core question in plain English, one line (always English, even for Hindi videos)",
       "title": "5-8 word curiosity-gap title in the video's language, honest, e.g. The Soldier Who Never Left",
       "question": "the question as the video would ask it, in the video's language",
-      "hook": "first spoken line in the video's language: a paradox stated as fact, no setup, under 2 seconds",
+      "hook": "first spoken line in the video's language, in the form of the hook variant you picked, no setup, under 2 seconds",
       "angle": "what is original about this take",
       "why_care": "why a viewer cares",
-      "payoff": "the twist: the short, ironic last line of the video",
+      "payoff": "the last line of the video, in the form of the ending variant you picked",
       "visual_moments": ["2-3 big drawable moments, then any smaller ones (max 5)"],
       "fact_status": "documented | disputed | legend",
       "category": "money_cons | business | psychology | self_improvement | money_explained | weird_history | true_crime | other",

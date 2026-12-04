@@ -66,33 +66,56 @@ def test_offer_rotates_least_recently_used_first(lps):
         assert any("any" in e["fit"] for e in later[axis])
 
 
-def test_problems_and_resolve(lps):
+def test_problems_and_repair(lps):
     lp = lps["en"]
     offered = variants.offer(lp, {"videos": []})
     good = _idea(variants=_first(offered))
-    assert variants.problems(good, lp, offered) == []
-    assert "no \"variants\"" in variants.problems(_idea(), lp, offered)[0]
+    assert variants.problems(good, lp, offered) == [] and variants.repair(good, lp, offered) == []
+    assert 'no "variants"' in variants.problems(_idea(), lp, offered)[0]
     bad = _idea(variants={**_first(offered), "hook": "made_up"})
     assert "made_up" in variants.problems(bad, lp, offered)[0]
-    # an id that exists but does not fit the category is rejected
-    misfit = _idea(category="true_crime", variants={**_first(offered), "perspective": "you_are_there"})
+    # an id that exists but does not fit the category is caught
+    misfit = _idea(category="true_crime", variants={**_first(offered, "true_crime"), "perspective": "you_are_there"})
     assert any("does not fit" in p for p in variants.problems(misfit, lp))
     # legend endings only for legends
-    legend = _idea(category="weird_history", variants={**_first(offered), "ending": "legend_says"})
+    legend = _idea(category="weird_history", variants={**_first(offered, "weird_history"), "ending": "legend_says"})
     assert any("fact_status" in p for p in variants.problems(legend, lp))
     assert not any("fact_status" in p for p in variants.problems({**legend, "fact_status": "legend"}, lp))
-    # a backlog idea with no ids gets fitting ones and the hook's hook_type
-    old = variants.resolve(_idea(category="true_crime"), lp, {"videos": []})
-    assert variants.problems(old, lp) == [] and old["hook_type"] in HOOK_TYPES
+    # repair swaps only the bad axis and keeps the good picks
+    keep = dict(misfit["variants"])
+    swaps = variants.repair(misfit, lp, offered)
+    assert len(swaps) == 1 and swaps[0].startswith("perspective") and variants.problems(misfit, lp, offered) == []
+    assert all(misfit["variants"][a] == keep[a] for a in variants.AXES if a != "perspective")
+    # an old backlog idea keeps its written hook form (hook_type) and gets the defaults elsewhere
+    old = _idea(category="money_explained", hook_type="why")
+    variants.repair(old, lp, offered, strict=False)
+    lib = variants.load(lp)
+    assert variants.problems(old, lp) == [] and old["hook_type"] == "why"
+    assert old["variants"]["perspective"] == lib["defaults"]["perspective"]
 
 
-def test_choose_rejects_ideas_with_bad_variants(lps):
+def test_generate_fixes_a_bad_pick_instead_of_dropping_the_idea(tmp_state, cfg, lps):
     lp = lps["en"]
     offered = variants.offer(lp, {"videos": []})
-    ok = _idea(variants=_first(offered))
-    bad = _idea(canonical_en="How do vending machines spot fake coins?", variants={"hook": "nope"})
-    best, rejected = ideas.choose([bad, ok], [], 0.5, check=lambda i: variants.problems(i, lp, offered))
-    assert best is ok and rejected[0][0] is bad and "variants" in rejected[0][1]
+    reply = json.dumps({"ideas": [_idea(variants={**_first(offered), "hook": "nope"})]})
+    best = ideas.generate(cfg, {"videos": []}, "explainer", lp, "No data yet.", lambda p: reply, brain.extract_json)
+    assert variants.problems(best, lp, offered) == [] and best["hook_type"] in HOOK_TYPES
+
+
+@pytest.mark.parametrize("code", ["en", "hi"])
+def test_twenty_videos_rotate_even_with_a_favourite(lps, code):
+    """a picker that always takes paradox_fact when it is offered still gets it at most once per RECENT+1 videos"""
+    lp = lps[code]
+    history = {"videos": []}
+    for _ in range(20):
+        offered = variants.offer(lp, history)
+        pick = {a: offered[a][0]["id"] for a in variants.AXES}
+        if any(e["id"] == "paradox_fact" for e in offered["hook"]):
+            pick["hook"] = "paradox_fact"
+        history["videos"].append({"language": code, "variants": pick})
+    hooks = [v["variants"]["hook"] for v in history["videos"]]
+    assert hooks.count("paradox_fact") <= 20 // (variants.RECENT + 1) + 1
+    assert len(set(hooks)) >= 8  # the channel really moves through the library
 
 
 @pytest.mark.parametrize("code", ["en", "hi"])
