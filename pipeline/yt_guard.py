@@ -121,6 +121,13 @@ class Guard:
         cut = self.now - dt.timedelta(hours=24)
         return [u for u in self.led["uploads"] if _utc(u["ts"]) > cut]
 
+    def cap_frees_at(self):
+        """when the rolling channel cap has room again: the upload whose 24 h run out first must leave the window
+        (None = there is room now)"""
+        ts = sorted(_utc(u["ts"]) for u in self.successes_24h())
+        cap = int(self.p["youtube_channel_daily_cap"])
+        return ts[len(ts) - cap] + dt.timedelta(hours=24) if len(ts) >= cap else None
+
     def inserts_today(self):
         day = quota_day(self.now)
         return [c for c in self.led["insert_calls"] if quota_day(c["ts"]) == day]
