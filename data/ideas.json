@@ -1551,6 +1551,24 @@
       "video_id": "20261204-135050-en-torn-cash-51-percent-rule",
       "status": "produced",
       "created": "2026-12-04T14:22+05:30"
+    },
+    {
+      "canonical_en": "Why unfinished tasks keep your brain awake and how writing them down stops the loop",
+      "question": "Why does your brain obsess over minor incomplete chores right before bed?",
+      "hook": "Your brain will refuse to let you sleep until you write down the one thing you haven't finished.",
+      "angle": "Explains the Zeigarnik Effect in everyday relatable terms with a 2-minute actionable psychological fix.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-171824-en-why-unfinished-tasks-keep-yo",
+      "status": "produced",
+      "created": "2026-12-04T19:33+05:30"
     }
   ],
   "backlog": [
@@ -2213,36 +2231,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why unfinished tasks keep your brain awake and how writing them down stops the loop",
-      "title": "Why Your Brain Won't Let You Sleep",
-      "question": "Why does your brain obsess over minor incomplete chores right before bed?",
-      "hook": "Your brain will refuse to let you sleep until you write down the one thing you haven't finished.",
-      "angle": "Explains the Zeigarnik Effect in everyday relatable terms with a 2-minute actionable psychological fix.",
-      "why_care": "Directly impacts sleep quality and daily stress for almost every modern viewer.",
-      "payoff": "Your brain doesn't care if the work is finished—it just needs to see a written plan so it can turn off.",
-      "visual_moments": [
-        "A cartoon person tossing in bed while a giant unclosed task tab floats over their head",
-        "A brain inside a skull furiously juggling glowing unread notifications and half-filled coffee cups",
-        "Writing 'Tomorrow' on a notepad, causing the brain to tuck itself into bed with a sleep mask"
-      ],
-      "fact_status": "documented",
-      "category": "self_improvement",
-      "format": "explainer",
-      "series": "Mind Hacks",
-      "hook_type": "why",
-      "research_basis": "Bluma Zeigarnik memory studies and modern sleep psychology",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "Why instant cake mix failed until the manufacturer removed dried eggs from the powder",
