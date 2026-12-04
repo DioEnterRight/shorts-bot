@@ -55,7 +55,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.make == 'true' || needs.gate.outputs.stats == 'true'
     runs-on: ubuntu-24.04   # pinned: ffmpeg 6.1.1 here = the ffmpeg our tests run on (ubuntu-latest moved the toolchain under us)
-    timeout-minutes: 330   # one video: Claude + kit checks + preview farm (~45-60 min), final on Blender (~90 min, waits <=180)
+    timeout-minutes: 330   # one video: Claude + kit checks + preview farm (~45-60 min), final on Blender (~100 min, waits <=180)
                            # + a whole-video Remotion re-render if Blender fails (<=60); GitHub's cap is 360
     env:
       GH_TOKEN: ${{ github.token }}
