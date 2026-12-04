@@ -3182,6 +3182,25 @@
       "tag": "vid-20261204-055637-en-1984-olympics-burger-math",
       "status": "queued",
       "created": "2026-12-04T06:25+05:30"
+    },
+    {
+      "id": "20261204-075531-en-the-brink-s-mat-gold-heist",
+      "title": "The Heist That Stole Too Much Gold",
+      "topic": "The Brink's-Mat Gold Heist",
+      "canonical_en": "How a gang expecting paper cash accidentally stole three tons of gold bullion instead",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "story",
+      "hook_line": "Imagine you break into a warehouse for cash and accidentally steal three tons of gold.",
+      "duration": 63.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261204-075531-en-the-brink-s-mat-gold-heist",
+      "status": "queued",
+      "created": "2026-12-04T08:54+05:30"
     }
   ],
   "version": 2,

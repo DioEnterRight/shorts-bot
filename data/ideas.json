@@ -1518,6 +1518,17 @@
       "video_id": "20261204-055637-en-1984-olympics-burger-math",
       "status": "produced",
       "created": "2026-12-04T06:25+05:30"
+    },
+    {
+      "canonical_en": "How a gang expecting paper cash accidentally stole three tons of gold bullion instead",
+      "question": "What happens when bank robbers end up with far more treasure than their getaway van can carry?",
+      "hook": "A gang broke into a warehouse expecting paper cash, and found three tons of solid gold.",
+      "angle": "Focuses on the logistics nightmare of accidental hyper-wealth (1983 Brink's-Mat robbery).",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-075531-en-the-brink-s-mat-gold-heist",
+      "status": "produced",
+      "created": "2026-12-04T08:54+05:30"
     }
   ],
   "backlog": [
@@ -2180,36 +2191,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "How a gang expecting paper cash accidentally stole three tons of gold bullion instead",
-      "title": "The Heist That Stole Too Much Gold",
-      "question": "What happens when bank robbers end up with far more treasure than their getaway van can carry?",
-      "hook": "A gang broke into a warehouse expecting paper cash, and found three tons of solid gold.",
-      "angle": "Focuses on the logistics nightmare of accidental hyper-wealth (1983 Brink's-Mat robbery).",
-      "why_care": "A hilarious twist on the classic heist trope where success creates a worse problem than failure.",
-      "payoff": "They set out to steal a quick fortune in bills, but spent years looking for a melting pot just to spend it.",
-      "visual_moments": [
-        "Robbers tying up guards and opening a vault expecting paper stacks",
-        "The robbers staring in shock at glowing yellow crates filled with heavy gold bars",
-        "Their small getaway van tires sagging and popping under three tons of metal"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Accidental Masterminds",
-      "hook_type": "story",
-      "research_basis": "1983 Brink's-Mat Robbery at Heathrow Airport",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 10,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "How American Airlines sold a lifetime unlimited flight pass that cost them $20 million",
