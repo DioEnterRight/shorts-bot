@@ -27,8 +27,8 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
    maybe v2 → best version → final render → mix. Every version lands in `out/<video>/versions/vN/`
    (plan.json, gates.txt, judge.json, sheet_*.jpg, preview.mp4, rounds/round_NN.json = every director round with its
    fixes and gate failures) and they are uploaded as the run's `versions` artifact, even when the build fails.
-4. QC (`pipeline/qc.py`), GitHub Release, history saved. `post-video.yml` runs every 30 min and posts a slot's video
-   when its time comes (up to 3 h late), tying the video to the slot so retries never double-post.
+4. QC (`pipeline/qc.py`), GitHub Release, history saved. `post-video.yml` runs on the slot minutes and posts a slot's video
+   when its time comes (up to 3 h late; with nothing ready it waits 45 min for the running Make), tying the video to the slot so retries never double-post.
 
 Render cost (measured, 2 CPUs): preview ~0.3 s/frame, full HD ~0.75 s/frame → a 55 s Short ≈ 10 min preview + 20 min final.
 Blender final (`studio.renderer: blender`, the default since 12-04; render farm only): each of `blender_chunks` jobs runs a scene dump (Remotion,

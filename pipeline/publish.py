@@ -1,4 +1,4 @@
-"""POST VIDEO: runs every 30 min; posts the video of the slot that is due (config.yaml `schedule:`, see schedule.py).
+"""POST VIDEO: runs on the slot minutes; posts the video of the slot that is due (config.yaml `schedule:`, see schedule.py).
 
   python -m pipeline.publish          # post the due slot, if any (the scheduled runs)
   python -m pipeline.publish --now    # post the oldest ready video right now (the manual button)
@@ -171,6 +171,9 @@ def pick(cfg, history, now, force=False):
     if not same and queued:
         log(f"No {lang} video ready for {slot}; posting the oldest ready one instead", "WARN")
         same = queued
+    if not same and not force and schedule.waiting(cfg, history, slot, now):
+        log(f"No video ready for {slot} yet: waiting for the running Make (it starts Post when its video is ready).")
+        return None
     if not same:
         history.setdefault("missed_slots", []).append(slot)
         history["missed_slots"] = history["missed_slots"][-30:]

@@ -45,7 +45,7 @@ def test_language_selector():
 
 def test_schedules():
     assert load("make-video.yml")[True]["schedule"][0]["cron"] == "13 * * * *"
-    assert load("post-video.yml")[True]["schedule"][0]["cron"] == "7,37 * * * *"  # times live in config.yaml schedule
+    assert load("post-video.yml")[True]["schedule"][0]["cron"] == "8,20,32,44,56 * * * *"  # follows the slots (test_ticker)
 
 
 def test_idle_post_runs_stop_at_the_gate():

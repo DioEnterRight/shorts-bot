@@ -11,7 +11,7 @@ slot in Indian prime time — by itself, in the cloud. Your PC and phone can be 
 
 - **Every hour — Make video.** Keeps the next uploads of `schedule:` ready (one video per run, right language):
   idea (or one from the backlog) → Claude script → voice → Claude director → kit checks → preview + free judge → final.
-- **Every 30 min — Post video.** When a `schedule:` slot's time comes, posts that slot's video (right language) to
+- **On the slot minutes — Post video.** When a `schedule:` slot's time comes, posts that slot's video (right language) to
   Instagram + YouTube. Idle runs stop in seconds. A slot can be up to one slot interval late (max 3 h); after that its
   video waits for the next slot of that language.
 - **Sundays** the bot also rewrites its own `data/playbook.md` from real view stats.

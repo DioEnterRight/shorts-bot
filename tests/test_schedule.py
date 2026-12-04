@@ -58,6 +58,10 @@ def test_work_now():
     assert schedule.work_now(CFG, h, at(9, 37)) is True
     h = {"videos": [{"status": "published", "slot": "2026-11-26 09:30"}, {"status": "queued", "slot": None}]}
     assert schedule.work_now(CFG, h, at(9, 37)) is False and schedule.work_now(CFG, h, at(10, 37)) is True
+    # nothing ready: the slot waits for the running Make (no idle Post run), then the run reports the miss
+    empty = {"videos": [{"status": "published", "slot": "2026-11-26 09:30"}]}
+    assert schedule.work_now(CFG, empty, at(10, 31)) is False and schedule.waiting(CFG, empty, "2026-11-26 10:30", at(10, 31))
+    assert schedule.work_now(CFG, empty, at(11, 20)) is True  # 50 min and still nothing: report the missed slot
 
 
 def test_make_gate():

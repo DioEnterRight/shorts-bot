@@ -11,7 +11,7 @@ the next run uses it. No workflow file needs editing for normal changes.
 | Time (India) | Workflow | What it does |
 |---|---|---|
 | every hour (:13) | **Make video** | Keeps the next `schedule.make_ahead` uploads ready: makes one video (right language) if they are not covered yet. ~45–70 min each. |
-| every 30 min | **Post video** | If a `schedule:` slot's time has come, posts that slot's video (right language) to Instagram + YouTube. Otherwise stops in seconds. Never waits for a Make run. |
+| on the slot minutes (:08 :20 :32 :44 :56 UTC) | **Post video** | If a `schedule:` slot's time has come, posts that slot's video (right language) to Instagram + YouTube. Otherwise stops in seconds. With nothing ready it waits up to 45 min for the running Make (Make starts Post when its video is done), then reports the missed slot. If you change `schedule:` times, `tests/test_ticker.py` names the cron minutes to set. |
 | Sundays | (inside Make) | Claude rewrites `data/playbook.md` from real view stats. |
 
 **How one video is made**

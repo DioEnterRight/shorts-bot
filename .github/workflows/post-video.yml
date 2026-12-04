@@ -2,7 +2,10 @@ name: Post video
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # every 30 min; posts only when a config.yaml schedule slot is due (change times THERE)
+    # On the slot minutes (UTC): a cron GRACE (tools/ticker.py) before each slot, so the ticker lands on the slot when
+    # GitHub's cron stalls, and one just after it for when the cron works. Posts only a due slot. Slot times live in
+    # config.yaml schedule; tests/test_ticker.py fails and names the minutes needed when they change.
+    - cron: "8,20,32,44,56 * * * *"
   workflow_dispatch:         # the button: posts the oldest ready video right now
     inputs:
       scheduled:

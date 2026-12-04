@@ -200,8 +200,11 @@ def test_manual_youtube_mode(world, monkeypatch):
     assert video()["yt_state"] == "manual_notified" and world["notify_yt"] == 1
 
 
-def test_no_video_is_one_red_run_and_one_issue(world, monkeypatch):
+def test_no_video_waits_for_make_then_is_one_red_run_and_one_issue(world, monkeypatch):
     common.save_history({"videos": []})
+    publish.main()  # the slot just started: the running Make may still finish, so nothing is given up yet
+    assert not world["issues"] and not common.load_history().get("missed_slots")
+    monkeypatch.setattr(publish.schedule, "WAIT_FOR_MAKE", dt.timedelta(0))
     with pytest.raises(SystemExit):
         publish.main()
     publish.main()  # the missed slot is recorded: later runs stay quiet
