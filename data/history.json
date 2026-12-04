@@ -3154,8 +3154,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261204-025520-en-the-brothers-who-bought-all",
-      "status": "queued",
-      "created": "2026-12-04T03:42+05:30"
+      "status": "published",
+      "created": "2026-12-04T03:42+05:30",
+      "slot": "2026-12-04 07:12",
+      "ig_media_id": "17913304275597671",
+      "ig_link": "https://www.instagram.com/reel/Dggj2MHpRi0/",
+      "ig_state": "posted",
+      "yt_video_id": "d8Ooy2RZWug",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T07:19+05:30"
     },
     {
       "id": "20261204-055637-en-1984-olympics-burger-math",

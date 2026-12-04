@@ -481,6 +481,12 @@
       "video_id": "SUQpeZ63RR8",
       "local_id": "20261204-011823-en-racketeer-nickel-gold-platin",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-04T01:49:08+00:00",
+      "video_id": "d8Ooy2RZWug",
+      "local_id": "20261204-025520-en-the-brothers-who-bought-all",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -703,6 +709,10 @@
     {
       "ts": "2026-12-03T23:49:27+00:00",
       "local_id": "20261204-011823-en-racketeer-nickel-gold-platin"
+    },
+    {
+      "ts": "2026-12-04T01:49:08+00:00",
+      "local_id": "20261204-025520-en-the-brothers-who-bought-all"
     }
   ],
   "attempts": [
@@ -980,6 +990,11 @@
       "ts": "2026-12-03T23:49:27+00:00",
       "local_id": "20261204-011823-en-racketeer-nickel-gold-platin",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-04T01:49:08+00:00",
+      "local_id": "20261204-025520-en-the-brothers-who-bought-all",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1253,5 +1268,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-03T23:49:27+00:00"
+  "last_reconcile": "2026-12-04T01:49:08+00:00"
 }
