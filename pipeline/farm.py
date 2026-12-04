@@ -12,6 +12,9 @@ range can be cut into chunks, each rendered by its own runner with the exact sam
 Only where RENDER_FARM=1 and GH_TOKEN are set (the Make video job); anywhere else, or with studio.render_chunks off, studio renders
 locally as before. Any farm problem raises, like a failed local render.
 
+renderer=blender (studio.renderer, final Video only): each job renders its range with Blender (pipeline/blender_render.py:
+scene dump -> Blender EEVEE -> the kit's final Remotion pass); the joined result is the same kind of silent mp4.
+
   python -m pipeline.farm chunk --vid V --comp Video --frames 0-314 --out chunk_0.mp4   # one chunk (render job)
 """
 
@@ -69,12 +72,13 @@ def _frames_of(video):
     return int(res.stdout.strip())
 
 
-def render(vid, vdir, comp, out, chunks, timeout):
-    """render composition comp of video vid across `chunks` GitHub jobs -> out (silent mp4, same as studio.render)"""
+def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4):
+    """render composition comp of video vid across `chunks` GitHub jobs -> out (silent mp4, same as studio.render).
+    renderer blender: every job draws its frames with Blender at `samples` samples per pixel (blender_render.py)"""
     out = Path(out)
     frames = total_frames(vdir)
     ranges = split(frames, chunks)
-    tag = f"render-{vid.replace('_', '-')}-{comp.lower()}"
+    tag = f"render-{vid.replace('_', '-')}-{comp.lower()}" + ("-blender" if renderer == "blender" else "")
     work = out.parent / f"farm_{comp.lower()}"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
@@ -83,7 +87,7 @@ def render(vid, vdir, comp, out, chunks, timeout):
         t.add(vdir, arcname=vid)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
-    log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs (commit {sha[:7]})")
+    log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs, renderer {renderer} (commit {sha[:7]})")
     run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)  # a leftover from a killed run
     run(
         [
@@ -120,6 +124,10 @@ def render(vid, vdir, comp, out, chunks, timeout):
                 f"sha={sha}",
                 "-f",
                 "ranges=" + json.dumps([f"{a}-{b}" for a, b in ranges]),
+                "-f",
+                f"renderer={renderer}",
+                "-f",
+                f"samples={samples}",
             ]
         )
         want = {f"chunk_{i}.mp4" for i in range(len(ranges))}
@@ -157,10 +165,17 @@ def main():
     c.add_argument("--frames", required=True, help="first-last, inclusive")
     c.add_argument("--out", required=True)
     c.add_argument("--timeout-minutes", type=int, default=90)
+    c.add_argument("--renderer", default="remotion", choices=["remotion", "blender"])
+    c.add_argument("--samples", type=int, default=4, help="Blender samples per pixel (renderer blender)")
     a = ap.parse_args()
+    first, last = (int(x) for x in a.frames.split("-"))
+    if a.renderer == "blender":
+        from . import blender_render
+
+        blender_render.render_range(a.vid, a.comp, (first, last), Path(a.out).resolve(), a.timeout_minutes * 60, a.samples)
+        return
     from . import studio  # the render flags live in one place
 
-    first, last = (int(x) for x in a.frames.split("-"))
     studio.render(a.vid, a.comp, Path(a.out).resolve(), a.timeout_minutes * 60, frames=(first, last))
 
 

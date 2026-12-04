@@ -3,6 +3,8 @@ name: Render chunks
 # The render farm (pipeline/farm.py). Started only by the Make video job: it puts the video's kit folder on a temporary
 # pre-release, dispatches this workflow, and waits. Each job renders one frame range with the same Remotion flags and
 # uploads chunk_<i>.mp4 to that release; Make joins them. A failed job uploads chunk_<i>.failed so Make stops waiting.
+# renderer=blender (studio.renderer, final Video only): each job draws its range with Blender (pipeline/blender_render.py:
+# scene dump -> Blender EEVEE from the bpy wheel -> the kit's final Remotion pass), same chunk out.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +13,8 @@ on:
       comp: {description: "Video or Preview", required: true, type: string}
       sha: {description: "commit the Make job runs", required: true, type: string}
       ranges: {description: "JSON list of first-last frame ranges", required: true, type: string}
+      renderer: {description: "remotion or blender", required: false, type: string, default: remotion}
+      samples: {description: "Blender samples per pixel (renderer blender)", required: false, type: string, default: "4"}
 
 concurrency:
   group: render-${{ inputs.tag }}   # one farm per render; never queued behind Make or Post
@@ -22,7 +26,7 @@ permissions:
 jobs:
   chunk:
     runs-on: ubuntu-24.04   # same image as Make: same Chrome Headless Shell + swangle output
-    timeout-minutes: 60
+    timeout-minutes: ${{ inputs.renderer == 'blender' && 170 || 60 }}   # Blender: dump + EEVEE + final pass (~85 min for 120 frames)
     strategy:
       fail-fast: false
       matrix:
@@ -33,14 +37,18 @@ jobs:
       VID: ${{ inputs.vid }}
       COMP: ${{ inputs.comp }}
       RANGE: ${{ matrix.range }}
+      RENDERER: ${{ inputs.renderer || 'remotion' }}
+      SAMPLES: ${{ inputs.samples || '4' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.sha }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
+        with:   # 3.11 = the bpy wheel's Python (renderer blender); 3.12 (last) is the default python
+          python-version: |
+            3.11
+            3.12
           cache: pip
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -51,6 +59,15 @@ jobs:
 
       - name: Install ffmpeg + GL libraries (as in Make video)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+
+      - name: Blender (bpy wheel = Blender as a Python module, from PyPI) + software GL
+        if: env.RENDERER == 'blender'
+        run: |
+          sudo apt-get install -y -qq libgl1-mesa-dri libegl-mesa0 libglu1-mesa libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 \
+            libxkbcommon0 libx11-6
+          python3.11 -m venv "$RUNNER_TEMP/bpy"
+          "$RUNNER_TEMP/bpy/bin/pip" install -q "bpy==4.5.17"   # pinned: the Blender 4.5 LTS build tools/blender_look.py was tested on
+          echo "BLENDER_PY=$RUNNER_TEMP/bpy/bin/python" >> "$GITHUB_ENV"
 
       - name: Chunk index
         id: idx
@@ -75,7 +92,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/bundle.tgz" -C .claude/skills/animated-shorts-kit/code/src/videos
 
       - name: Render frames ${{ matrix.range }}
-        run: python -m pipeline.farm chunk --vid "$VID" --comp "$COMP" --frames "$RANGE" --out "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" --timeout-minutes 50
+        run: |
+          python -m pipeline.farm chunk --vid "$VID" --comp "$COMP" --frames "$RANGE" --out "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" \
+            --renderer "$RENDERER" --samples "$SAMPLES" --timeout-minutes ${{ inputs.renderer == 'blender' && 150 || 50 }}
 
       - name: Upload the chunk
         run: gh release upload "$TAG" "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" --clobber

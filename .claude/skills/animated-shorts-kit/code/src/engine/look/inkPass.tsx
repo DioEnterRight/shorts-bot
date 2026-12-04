@@ -52,14 +52,18 @@ import {EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect,
 import {AOPass} from './premium';
 const SV = new THREE.Vector3();
 import {GradeEffect, ColourEffect, KIT_GRADE, KIT_GRADE_NIGHT, KIT_COLOUR, KIT_BLACK, KIT_BLOOM, KIT_NOISE, kitTod} from './kitGrade';
-export type LookFx = {focus: THREE.Vector3; width: number; tod?: string};
+import {BLENDER_URL, BlenderMixEffect, useBlenderFrame} from '../render/blenderFrame';
+/** fid: the scene's frame number (the Blender renderer's picture of it replaces the world colour, render/blenderFrame.tsx) */
+export type LookFx = {focus: THREE.Vector3; width: number; tod?: string; fid?: number};
 /** post chain = the owner's animated-shorts-kit "Full" look: bloom on real highlights, neutral tone map, hue-aware colour,
  *  the kit's fitted tone curve / split tint / vignette grade, fine grain; plus our world ink and depth of field */
-export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day'}) => {
+export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day', fid = 0}) => {
   const {gl, scene, camera, size} = useThree();
   const fx = useMemo(() => {
     const c = new EffectComposer(gl, {frameBufferType: THREE.HalfFloatType});
     c.addPass(new RenderPass(scene, camera));
+    const mix = BLENDER_URL ? new BlenderMixEffect(scene, camera) : null;   // studio.renderer blender: Blender's world colour
+    if (mix) c.addPass(new EffectPass(camera, mix));
     // kit premium AO: contact darkness in corners / bases / under awnings + a soft light pool on the subject (LOOK_PREM.ao)
     const ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: 0.9, strength: 1.0, bias: 0.004, color: '#2a2440', scale: 0.5, gain: 6});
     c.addPass(ao);
@@ -81,10 +85,11 @@ export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day'}) => {
     const noise = new NoiseEffect({blendFunction: BlendFunction.OVERLAY, premultiply: true}); noise.blendMode.opacity.value = KIT_NOISE;
     c.addPass(new EffectPass(camera, bloom));
     c.addPass(new EffectPass(camera, tone, colour, grade, noise));
-    return {c, ao, dof, bloom, colour, grade};
+    return {c, ao, dof, bloom, colour, grade, mix};
   }, [gl, scene, camera, width]);
+  useBlenderFrame(fx.mix, fid);
   { const [k, n] = kitTod(tod); fx.grade.set(KIT_GRADE[k], KIT_GRADE_NIGHT, n); fx.colour.set(KIT_COLOUR[k]); fx.bloom.intensity = KIT_BLOOM.intensity + 0.25 * n; }
-  React.useEffect(() => { fx.c.setSize(size.width, size.height); }, [fx, size]);
+  React.useEffect(() => { fx.c.setSize(size.width, size.height); fx.mix?.setSize(size.width * gl.getPixelRatio(), size.height * gl.getPixelRatio()); }, [fx, size, gl]);
   useFrame(() => {
     const d = camera.position.distanceTo(focus);
     fx.dof.cocMaterial.worldFocusDistance = d; fx.dof.cocMaterial.worldFocusRange = Math.max(1.6, d * 0.45);
