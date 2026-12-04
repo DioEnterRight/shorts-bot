@@ -17,6 +17,7 @@ Directives in prompts/<task>.md:
   {{input}} {{beats}}
 Fails fast on any unknown directive or missing file. Size goes to stderr.
 """
+
 import json
 import re
 import sys
@@ -55,15 +56,18 @@ def blueprint(rid):
     cams = {}
     for s in bp["shots"]:
         cams[s["camera"]] = cams.get(s["camera"], 0) + 1
-    return (f"{R['title']} ({rid}) runs {R['duration_s']} s at {R['words_per_second']} words/s; hook {R['hook_s']} s; 'You see' at {R['you_see_at_s']} s "
-            f"({R['you_see_frac']:.0%}); {R['person']} person; edits {R['transitions']}; camera segments {cams}.\n"
-            "Sentence windows of the reference (copy the RHYTHM and structure, never the story):\n" + "\n".join(rows))
+    return (
+        f"{R['title']} ({rid}) runs {R['duration_s']} s at {R['words_per_second']} words/s; hook {R['hook_s']} s; 'You see' at {R['you_see_at_s']} s "
+        f"({R['you_see_frac']:.0%}); {R['person']} person; edits {R['transitions']}; camera segments {cams}.\n"
+        "Sentence windows of the reference (copy the RHYTHM and structure, never the story):\n" + "\n".join(rows)
+    )
 
 
 def mistakes_for(task):
     """MISTAKES.md, compact (free models drown in long briefs): one line per mistake = its id + the rule.
     The judge also gets the full checklist; writers/directors get only the rules."""
     import re as _re
+
     text = (SKILL / "MISTAKES.md").read_text(encoding="utf-8")
     rules, cur = [], None
     for ln in text.splitlines():
@@ -78,17 +82,17 @@ def mistakes_for(task):
     lines = [f"{i}: {r.split('->', 1)[1].strip() if '->' in r else r}" for i, r in rules]
     out = "Mistakes already made on this channel - never repeat them:\n" + "\n".join(lines)
     if task == "judge":
-        out += "\n\n" + text[text.index("## JUDGE CHECKLIST"):].strip()
+        out += "\n\n" + text[text.index("## JUDGE CHECKLIST") :].strip()
     return out
-
 
 
 def selfcheck():
     """the master skill's rules for free models (00_MASTER_SKILL.md section 12), placed LAST in every packet: small models
     follow what they read last"""
     text = (SKILL.parent.parent / "references" / "00_MASTER_SKILL.md").read_text(encoding="utf-8")
-    sec = text[text.index("## 12. Rules for free models"):text.index("## 13.")].strip()
+    sec = text[text.index("## 12. Rules for free models") : text.index("## 13.")].strip()
     return "---\n" + sec.replace("## 12. Rules for free models (read before every reply)", "FINAL RULES - check every one before you reply:")
+
 
 def build(task, rid, text="", beats=None):
     if task not in TASKS:
@@ -123,12 +127,12 @@ def build(task, rid, text="", beats=None):
             doc = json.loads(p.read_text(encoding="utf-8"))
             if beats and isinstance(doc, dict) and "scenes" in doc:
                 a, b = beats
-                doc = {**doc, "scenes": doc["scenes"][a - 1:b], "_note": f"example beats {a}-{b} only"}
+                doc = {**doc, "scenes": doc["scenes"][a - 1 : b], "_note": f"example beats {a}-{b} only"}
             return compact(doc)
         raise SystemExit(f"unknown directive {kind}")
 
     out = re.sub(r"\{\{(block|reference|blueprint|library|schema|example)(?::([^}]+))?\}\}", sub, tpl)
-    out = out.replace("{{mistakes}}", mistakes_for(task))   # read FIRST by every role
+    out = out.replace("{{mistakes}}", mistakes_for(task))  # read FIRST by every role
     out = out.replace("{{input}}", text.strip() or "(none)")
     out = out.rstrip() + "\n\n" + selfcheck() + "\n"
     out = out.replace("{{beats}}", f"{beats[0]}-{beats[1]}" if beats else "all")

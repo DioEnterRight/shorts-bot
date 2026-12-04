@@ -7,14 +7,15 @@ through the live camera, engine/check/faces.ts). This module
   during their whole time on screen (decided once per overlay, so a card never jumps),
 - anchors speech bubbles to their speaker's head EVERY frame (follows walking, camera moves and cuts), tail on the head.
 Same file in cons-coins-english and cons-coins-hindi."""
+
 import json
 
 from PIL import Image
 
-SAFE = (0.10, 0.15, 0.90, 0.85)   # x0, y0, x1, y1 (fractions of W, H) - spec 7.2
-POP_MAX_Y = 0.66                   # pop-ups stay above the caption band
-HANDLE_BOX = [0.68, 0.15, 0.90, 0.18, "@handle"]   # the brand handle's corner: pop-ups keep off it too
-_FACES, _CHOICE, _BUB, _PLACED = None, {}, {}, []   # _PLACED: (box, f0, f1) of every pop-up already placed
+SAFE = (0.10, 0.15, 0.90, 0.85)  # x0, y0, x1, y1 (fractions of W, H) - spec 7.2
+POP_MAX_Y = 0.66  # pop-ups stay above the caption band
+HANDLE_BOX = [0.68, 0.15, 0.90, 0.18, "@handle"]  # the brand handle's corner: pop-ups keep off it too
+_FACES, _CHOICE, _BUB, _PLACED = None, {}, {}, []  # _PLACED: (box, f0, f1) of every pop-up already placed
 
 
 def hits_handle(bbox, W, H):
@@ -66,18 +67,18 @@ def _fit(lay, W, H, max_h=None, grow=1.0):
 
 def shift(lay, o, W, H):
     """-> the layer inside the safe zone, at its face-free spot (decided once per overlay)"""
-    grow = max([1.0] + [float(x) for x in (o.get("enter_scale") or [])])   # the pop-in overshoot peak
+    grow = max([1.0] + [float(x) for x in (o.get("enter_scale") or [])])  # the pop-in overshoot peak
     lay, bb = _fit(lay, W, H, POP_MAX_Y, grow)
     if not bb:
         return lay
     key = o.get("id") or (o.get("kind"), o.get("enter_f"))
     if key not in _CHOICE:
-        g, gy = 0.12 * (bb[2] - bb[0]), 0.12 * (bb[3] - bb[1])   # decided on the pop-in frame: plan for the full-size box
+        g, gy = 0.12 * (bb[2] - bb[0]), 0.12 * (bb[3] - bb[1])  # decided on the pop-in frame: plan for the full-size box
         b = ((bb[0] - g) / W, (bb[1] - gy) / H, (bb[2] + g) / W, (bb[3] + gy) / H)
         bw, bh = b[2] - b[0], b[3] - b[1]
         f0, f1 = int(o.get("enter_f", 0)), int(o.get("exit_f", 0) or 0)
         frames = [faces_at(f) for f in range(max(0, f0), max(f0 + 1, f1), 2)] if _FACES else []
-        ow, oh = (grow - 1) / 2 * (bb[2] - bb[0]), (grow - 1) / 2 * (bb[3] - bb[1])   # room for the pop-in overshoot
+        ow, oh = (grow - 1) / 2 * (bb[2] - bb[0]), (grow - 1) / 2 * (bb[3] - bb[1])  # room for the pop-in overshoot
         tight = ((bb[0] - ow) / W, (bb[1] - oh) / H, (bb[2] + ow) / W, (bb[3] + oh) / H)
         cands = [(0, 0)]
         for ty in (SAFE[1], 0.22, 0.30, 0.45, POP_MAX_Y - bh):
@@ -90,12 +91,16 @@ def shift(lay, o, W, H):
             if nt[0] < SAFE[0] - 1e-3 or nt[2] > SAFE[2] + 1e-3 or nt[1] < SAFE[1] - 1e-3 or nt[3] > POP_MAX_Y + 1e-3:
                 continue
             nb = (b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy)
-            others = [list(b2) for b2, g0, g1 in _PLACED if g0 < f1 and f0 < g1]   # pop-ups on screen at the same time
-            cost = (sum(_overlap(nb, fr) for fr in frames) / max(1, len(frames)) * 100 + _overlap(nb, others, 0.01) * 150
-                    + _overlap(nb, [HANDLE_BOX], 0) * 30 + (abs(dx) + abs(dy)) * 0.05)
+            others = [list(b2) for b2, g0, g1 in _PLACED if g0 < f1 and f0 < g1]  # pop-ups on screen at the same time
+            cost = (
+                sum(_overlap(nb, fr) for fr in frames) / max(1, len(frames)) * 100
+                + _overlap(nb, others, 0.01) * 150
+                + _overlap(nb, [HANDLE_BOX], 0) * 30
+                + (abs(dx) + abs(dy)) * 0.05
+            )
             if best is None or cost < best[0]:
                 best = (cost, dx, dy)
-        if best is None:   # nothing fits as is: pin the box's top-left into the safe zone
+        if best is None:  # nothing fits as is: pin the box's top-left into the safe zone
             best = (0, max(SAFE[0] - tight[0], min(0, SAFE[2] - tight[2])), max(SAFE[1] - tight[1], min(0, POP_MAX_Y - tight[3])))
         _CHOICE[key] = (best[1], best[2])
         _PLACED.append(((b[0] + best[1], b[1] + best[2], b[2] + best[1], b[3] + best[2]), f0, f1 or f0 + 1))
@@ -123,7 +128,7 @@ def bubble_at(o, f, bw, bh, W, H):
     cands = []
     y_above = hy0 - gap - bhn
     cands.append(("down", clampx(hx - bwn / 2), clampy(y_above), 0.0 if y_above >= SAFE[1] else 2.0))
-    for side, x in (("left", head[2] + gap), ("right", head[0] - gap - bwn)):   # tail points left/right at the head
+    for side, x in (("left", head[2] + gap), ("right", head[0] - gap - bwn)):  # tail points left/right at the head
         cands.append((side, clampx(x), clampy(hy0 - bhn * 0.6), 0.6 + (0 if SAFE[0] <= x <= SAFE[2] - bwn else 2.0)))
     prev = _BUB.get(o.get("id"))
     best = None
@@ -133,12 +138,12 @@ def bubble_at(o, f, bw, bh, W, H):
         if best is None or cost < best[0]:
             best = (cost, x, y, side)
     _, x, y, side = best
-    if prev and abs(prev[0] - x) < 0.12 and abs(prev[1] - y) < 0.12 and prev[2] == side:   # same shot: smooth
+    if prev and abs(prev[0] - x) < 0.12 and abs(prev[1] - y) < 0.12 and prev[2] == side:  # same shot: smooth
         x, y = prev[0] * 0.5 + x * 0.5, prev[1] * 0.5 + y * 0.5
     _BUB[o.get("id")] = (x, y, side)
     if side == "down":
         tip = (min(max(hx, x + 0.04), x + bwn - 0.04) * W, (hy0 - 0.004) * H)
-        if tip[1] < (y + bhn) * H + 6:   # no room above a big close-up head: the bubble sits on the hat line, no tail
+        if tip[1] < (y + bhn) * H + 6:  # no room above a big close-up head: the bubble sits on the hat line, no tail
             tip = None
     elif side == "left":
         tip = (head[2] * W, (hy0 + (hy1 - hy0) * 0.35) * H)

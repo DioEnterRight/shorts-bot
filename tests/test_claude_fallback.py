@@ -1,4 +1,5 @@
 """When Claude cannot answer, the same prompt goes to the free models (FreeLLMAPI)."""
+
 import pytest
 
 from pipeline import brain
@@ -7,6 +8,7 @@ from pipeline import brain
 def test_claude_failure_falls_back_to_free_models(monkeypatch):
     def down(*a, **k):
         raise RuntimeError("Claude Code call failed (usage limits)")
+
     seen = {}
     monkeypatch.setattr(brain, "_call_claude", down)
     monkeypatch.setattr(brain.freellm, "configured", lambda cfg: True)
@@ -35,6 +37,7 @@ def test_usage_limit_is_named_once_and_skips_claude_for_the_rest_of_the_run(monk
     run started the CLI again. Now the reason is logged, the run goes straight to the free models, one issue is opened."""
     import json
     import types
+
     monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "t")
     monkeypatch.setattr(brain, "USED", {"claude": 0, "free": 0, "limit": None})
     cli = []
@@ -42,12 +45,13 @@ def test_usage_limit_is_named_once_and_skips_claude_for_the_rest_of_the_run(monk
     monkeypatch.setattr(brain, "run", lambda *a, **k: cli.append(1) or types.SimpleNamespace(returncode=1, stdout=verdict, stderr=""))
     issues = []
     from pipeline import publish
+
     monkeypatch.setattr(publish, "open_issue_once", lambda t, b: issues.append(t))
     monkeypatch.setattr(brain.freellm, "configured", lambda cfg: True)
     monkeypatch.setattr(brain.freellm, "Budget", lambda cfg: object())
     monkeypatch.setattr(brain.freellm, "chat", lambda cfg, msgs, budget: "free answer")
     brain._FREE["budget"] = None
     assert brain.call_claude("a") == "free answer" and brain.call_claude("b") == "free answer"
-    assert cli == [1]                                                    # the CLI ran once, not per call
+    assert cli == [1]  # the CLI ran once, not per call
     assert issues == ["⚠️ Claude usage limit: You've hit your weekly limit · resets Dec 7, 2am (UTC)"]
     assert brain.used() == "free"

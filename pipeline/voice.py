@@ -14,6 +14,7 @@ Hindi/Hinglish: espeak-ng phonemizes Devanagari with Hindi rules and English wor
 Latin letters) with English rules, but marks every switch with "(en)"/"(hi)". Kokoro would
 read those markers as sounds, so we phonemize ourselves, drop the markers and pass phonemes.
 """
+
 import asyncio
 import difflib
 import re
@@ -61,8 +62,7 @@ def phonemes_for(kokoro, text, tts_lang):
 def speak(kokoro, text, lp):
     if lp["tts_lang"].startswith("en"):
         return kokoro.create(text, voice=lp["voice"], speed=float(lp["speed"]), lang=lp["tts_lang"])
-    return kokoro.create(phonemes_for(kokoro, text, lp["tts_lang"]), voice=lp["voice"],
-                         speed=float(lp["speed"]), is_phonemes=True)
+    return kokoro.create(phonemes_for(kokoro, text, lp["tts_lang"]), voice=lp["voice"], speed=float(lp["speed"]), is_phonemes=True)
 
 
 def _phoneme_sizes(kokoro, words, lp):
@@ -75,7 +75,7 @@ def _phoneme_sizes(kokoro, words, lp):
 def synthesize(cfg, script, lp, workdir, allow_edge=True):
     """lp = language profile. Returns (wav path, timeline, seconds, engine name)."""
     engine = cfg["voice"].get("engine", "kokoro")
-    if engine == "gemini" and allow_edge:   # test mode stays offline (Kokoro)
+    if engine == "gemini" and allow_edge:  # test mode stays offline (Kokoro)
         try:
             return (*_synthesize_gemini(cfg, script, lp, workdir), "gemini")
         except Exception as e:  # noqa: BLE001 - quota used up / split failed: the whole video uses edge-tts
@@ -89,7 +89,7 @@ def synthesize(cfg, script, lp, workdir, allow_edge=True):
     elif engine not in ("edge", "kokoro", "gemini"):
         raise ValueError(f"voice.engine must be gemini, edge or kokoro, not {engine!r}")
     path, timeline, seconds = _synthesize_kokoro(cfg, script, lp, workdir)
-    target = float(lp.get("words_per_second", 3.4)) * 60   # kit pace; Kokoro alone speaks slower, so speed it up once
+    target = float(lp.get("words_per_second", 3.4)) * 60  # kit pace; Kokoro alone speaks slower, so speed it up once
     pace = pace_wpm(timeline)
     if pace < target * 0.92:
         speed = round(min(1.5, float(lp["speed"]) * target / pace), 2)
@@ -101,6 +101,7 @@ def synthesize(cfg, script, lp, workdir, allow_edge=True):
 def kokoro_fit(cfg, text, path, seconds, lp):
     """Speak text with Kokoro, sped up just enough to fit `seconds`, padded with silence to exactly that length."""
     from kokoro_onnx import Kokoro
+
     k = Kokoro(str(MODELS / "kokoro.onnx"), str(MODELS / "voices.bin"))
     for speed in (1.0, 1.1, 1.2, 1.3, 1.4):
         a, sr = k.create(text, voice=lp["voice"], speed=speed, lang=lp["tts_lang"])
@@ -109,7 +110,8 @@ def kokoro_fit(cfg, text, path, seconds, lp):
             break
     else:
         raise RuntimeError(f"Text does not fit in {seconds:.1f}s even at speed 1.4")
-    out = np.zeros(int(seconds * sr), dtype=np.float32); out[int(.15 * sr):int(.15 * sr) + len(a)] = a
+    out = np.zeros(int(seconds * sr), dtype=np.float32)
+    out[int(0.15 * sr) : int(0.15 * sr) + len(a)] = a
     sf.write(str(path), out, sr)
     return path
 
@@ -154,6 +156,7 @@ def _synthesize_kokoro(cfg, script, lp, workdir):
 
 # ---------------- Gemini Flash TTS ----------------
 
+
 def _synthesize_gemini(cfg, script, lp, workdir):
     """one request for the whole script (gemini_tts.py); word times inside each line estimated like Kokoro's"""
     from . import gemini_tts
@@ -165,8 +168,7 @@ def _synthesize_gemini(cfg, script, lp, workdir):
     lines = [sc["line"] for sc in script["scenes"]]
     style = (g.get("style") or {}).get(lp["code"], "Narrate like a calm, curious storyteller.")
     log(f"Voice: Gemini {g.get('model')} {g.get('voice')}, {len(lines)} lines in one request")
-    segs = gemini_tts.speak_script(lines, g.get("voice", "Puck"), g.get("model", "gemini-3.1-flash-tts-preview"),
-                                   style, key)
+    segs = gemini_tts.speak_script(lines, g.get("voice", "Puck"), g.get("model", "gemini-3.1-flash-tts-preview"), style, key)
     gap = np.zeros(int(cfg["voice"]["gap_seconds"] * SR), dtype=np.float32)
     t = 0.15
     pieces, timeline = [np.zeros(int(t * SR), dtype=np.float32)], []
@@ -176,8 +178,7 @@ def _synthesize_gemini(cfg, script, lp, workdir):
         words = line.split()
         weights = _word_weights(words)
         bounds = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * dur
-        timeline.append({"start": t, "end": t + dur,
-                         "words": [{"word": w, "start": t + bounds[j], "end": t + bounds[j + 1]} for j, w in enumerate(words)]})
+        timeline.append({"start": t, "end": t + dur, "words": [{"word": w, "start": t + bounds[j], "end": t + bounds[j + 1]} for j, w in enumerate(words)]})
         pieces += [samples, gap]
         t += dur + len(gap) / SR
     audio = np.concatenate(pieces)
@@ -188,6 +189,7 @@ def _synthesize_gemini(cfg, script, lp, workdir):
 
 
 # ---------------- edge-tts ----------------
+
 
 def align_words(words, marks, dur):
     """Map spoken-word timestamps onto the script's words (clean-room, sequence alignment).
@@ -207,7 +209,7 @@ def align_words(words, marks, dur):
         for j in range(blk.size):
             m = marks[blk.b + j]
             times[blk.a + j] = [m[0], m[1]]
-    for op, a0, a1, b0, b1 in sm.get_opcodes():   # replaced spans: give them the marks' time range
+    for op, a0, a1, b0, b1 in sm.get_opcodes():  # replaced spans: give them the marks' time range
         if op == "replace" and b1 > b0:
             lo, hi = marks[b0][0], marks[b1 - 1][1]
             sizes = [max(1, len(keys[i])) for i in range(a0, a1)]
@@ -215,7 +217,7 @@ def align_words(words, marks, dur):
             for k, i in enumerate(range(a0, a1)):
                 times[i] = [edges[k], edges[k + 1]]
     i = 0
-    while i < len(words):           # anything still unmatched: spread over the free gap
+    while i < len(words):  # anything still unmatched: spread over the free gap
         if times[i] is not None:
             i += 1
             continue
@@ -231,7 +233,7 @@ def align_words(words, marks, dur):
             times[x] = [edges[k], edges[k + 1]]
         i = j
     prev = 0.0
-    for t in times:                 # monotonic, inside the line
+    for t in times:  # monotonic, inside the line
         t[0] = min(max(t[0], prev), dur)
         t[1] = min(max(t[1], t[0] + 0.04), dur)
         prev = t[0]
@@ -246,7 +248,7 @@ async def _edge_stream(text, voice, rate):
     async for ch in com.stream():
         if ch["type"] == "audio":
             audio += ch["data"]
-        elif ch["type"] == "WordBoundary":   # offset/duration are in 100-nanosecond ticks
+        elif ch["type"] == "WordBoundary":  # offset/duration are in 100-nanosecond ticks
             marks.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
     if not audio:
         raise RuntimeError("edge-tts returned no audio")
@@ -254,8 +256,9 @@ async def _edge_stream(text, voice, rate):
 
 
 def _decode_mp3(data):
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1",
-                          "-ar", str(SR), "pipe:1"], input=data, capture_output=True, check=True)
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"], input=data, capture_output=True, check=True
+    )
     return np.frombuffer(out.stdout, dtype=np.float32).copy()
 
 
@@ -282,9 +285,8 @@ def _synthesize_edge(cfg, script, lp, workdir):
     for i, sc in enumerate(script["scenes"]):
         log(f"Voice line {i + 1}/{len(script['scenes'])} (edge-tts)")
         if i:
-            time.sleep(float(vc.get("edge_pause", 1.5)))   # spacing requests avoids Microsoft's throttling
-        raw, marks = edge_line(sc["line"], lp["edge_voice"], lp.get("edge_rate", "+0%"),
-                               int(vc.get("edge_retries", 6)))
+            time.sleep(float(vc.get("edge_pause", 1.5)))  # spacing requests avoids Microsoft's throttling
+        raw, marks = edge_line(sc["line"], lp["edge_voice"], lp.get("edge_rate", "+0%"), int(vc.get("edge_retries", 6)))
         idx = np.where(np.abs(raw) > 0.01)[0]
         if len(idx) == 0 or len(raw) < SR * 0.2:
             raise RuntimeError(f"edge-tts line {i + 1} came out empty")
@@ -295,8 +297,7 @@ def _synthesize_edge(cfg, script, lp, workdir):
         shifted = [(m0 - lead, m1 - lead, txt) for m0, m1, txt in marks]
         words = sc["line"].split()
         spans = align_words(words, shifted, dur)
-        timeline.append({"start": t, "end": t + dur,
-                         "words": [{"word": w, "start": t + s0, "end": t + s1} for w, (s0, s1) in zip(words, spans)]})
+        timeline.append({"start": t, "end": t + dur, "words": [{"word": w, "start": t + s0, "end": t + s1} for w, (s0, s1) in zip(words, spans)]})
         pieces += [samples, gap]
         t += dur + len(gap) / SR
     audio = np.concatenate(pieces)

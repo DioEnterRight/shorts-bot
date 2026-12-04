@@ -1,4 +1,5 @@
 """Upload slots from config.yaml schedule: what to make, what to post when."""
+
 import datetime as dt
 
 import pytest
@@ -6,9 +7,10 @@ import pytest
 from pipeline import schedule
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-CFG = {"languages": {"enabled": ["en", "hi"]},
-       "schedule": {"every_minutes": 60, "first": "00:30", "language": "en", "language_at": {"09:30": "hi"},
-                    "make_ahead": 2, "make_per_run": 1}}
+CFG = {
+    "languages": {"enabled": ["en", "hi"]},
+    "schedule": {"every_minutes": 60, "first": "00:30", "language": "en", "language_at": {"09:30": "hi"}, "make_ahead": 2, "make_per_run": 1},
+}
 
 
 def at(h, m, day=26):
@@ -22,29 +24,30 @@ def test_slots():
     assert schedule.slots(three) == [("04:00", "en"), ("09:00", "hi"), ("14:00", "en"), ("19:00", "en")]
 
 
-@pytest.mark.parametrize("bad", [{"every_minutes": 5}, {"first": "9:00"}, {"language": "fr"},
-                                 {"language_at": {"09:00": "hi"}}, {"language_at": {"09:30": "fr"}}])
+@pytest.mark.parametrize(
+    "bad", [{"every_minutes": 5}, {"first": "9:00"}, {"language": "fr"}, {"language_at": {"09:00": "hi"}}, {"language_at": {"09:30": "fr"}}]
+)
 def test_bad_schedule_fails_fast(bad):
     with pytest.raises(ValueError):
         schedule.slots({**CFG, "schedule": {**CFG["schedule"], **bad}})
     with pytest.raises(ValueError):
-        schedule.slots({**CFG, "schedule": [{"time": "09:00", "language": "hi"}]})   # the old list format
+        schedule.slots({**CFG, "schedule": [{"time": "09:00", "language": "hi"}]})  # the old list format
 
 
 def test_to_make_keeps_next_uploads_ready():
-    assert schedule.to_make(CFG, [], at(7, 50)) == ["en"]                      # next: 08:30 en, 09:30 hi
+    assert schedule.to_make(CFG, [], at(7, 50)) == ["en"]  # next: 08:30 en, 09:30 hi
     assert schedule.to_make(CFG, [{"language": "en"}], at(7, 50)) == ["hi"]
     assert schedule.to_make(CFG, [{"language": "en"}, {"language": "hi"}], at(7, 50)) == []
     big = {**CFG, "schedule": {**CFG["schedule"], "make_per_run": 3}}
     assert schedule.to_make(big, [], at(8, 50)) == ["hi", "en"]
-    assert schedule.to_make(big, [], at(23, 50)) == ["en", "en", "hi"]           # wraps past midnight; Hindi made early
+    assert schedule.to_make(big, [], at(23, 50)) == ["en", "en", "hi"]  # wraps past midnight; Hindi made early
 
 
 def test_due():
-    assert schedule.due(CFG, set(), at(9, 20)) == ("2026-11-26 08:30", "en")    # still inside its hour
+    assert schedule.due(CFG, set(), at(9, 20)) == ("2026-11-26 08:30", "en")  # still inside its hour
     assert schedule.due(CFG, set(), at(9, 37)) == ("2026-11-26 09:30", "hi")
     assert schedule.due(CFG, {"2026-11-26 09:30"}, at(10, 7)) is None
-    assert schedule.due(CFG, set(), at(0, 7)) == ("2026-11-25 23:30", "en")     # yesterday's last slot
+    assert schedule.due(CFG, set(), at(0, 7)) == ("2026-11-25 23:30", "en")  # yesterday's last slot
     daily = {**CFG, "schedule": {"every_minutes": 1440, "first": "09:00", "language": "hi"}}
     assert schedule.due(daily, set(), at(11, 37)) == ("2026-11-26 09:00", "hi")  # late (up to 3 h) is still posted
     assert schedule.due(daily, set(), at(12, 7)) is None
@@ -67,9 +70,9 @@ def test_rare_language_slot_is_made_long_before_it_is_due():
     """one Hindi slot a day: it is made as soon as no Hindi video is ready, not in the last 2 hours"""
     import datetime as dt
     from pipeline import common, schedule
+
     cfg = common.load_config()
-    cfg = {**cfg, "schedule": {**cfg["schedule"], "every_minutes": 60, "first": "00:30", "language": "en",
-                               "language_at": {"09:30": "hi"}, "make_ahead": 2}}
+    cfg = {**cfg, "schedule": {**cfg["schedule"], "every_minutes": 60, "first": "00:30", "language": "en", "language_at": {"09:30": "hi"}, "make_ahead": 2}}
     now = dt.datetime(2026, 12, 1, 1, 20, tzinfo=common.now_ist().tzinfo)
     two_en = [{"language": "en"}, {"language": "en"}]
     assert schedule.to_make(cfg, two_en, now) == ["hi"]

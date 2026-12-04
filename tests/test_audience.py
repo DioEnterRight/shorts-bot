@@ -1,4 +1,5 @@
 """Slot languages follow the audience: the most-awake audience at each India-time slot gets it, >= 1 of each."""
+
 import datetime as dt
 
 from pipeline import audience, common, schedule
@@ -15,7 +16,7 @@ def test_mostly_indian_audience_gets_indian_evening_and_keeps_one_english():
     assert lang["20:30"] == "hi" and lang["12:30"] == "hi"
     assert sum(1 for v in lang.values() if v == "en") >= 1
     en_slot = [t for t, v in lang.items() if v == "en"][0]
-    assert en_slot in {"00:30", "01:30", "02:30", "03:30", "04:30", "05:30", "06:30", "07:30"}   # US evening = India night/morning
+    assert en_slot in {"00:30", "01:30", "02:30", "03:30", "04:30", "05:30", "06:30", "07:30"}  # US evening = India night/morning
 
 
 def test_mostly_us_audience_is_english_with_one_hindi():
@@ -27,17 +28,20 @@ def test_mostly_us_audience_is_english_with_one_hindi():
 def test_apply_uses_fresh_file_only(tmp_state):
     cfg = hourly(common.load_config())
     times = [t for t, _ in schedule.slots(cfg)]
-    rec = {"updated": common.now_ist().isoformat(timespec="minutes"), "sample": 5000,
-           "language_at": {t: ("hi" if t in ("19:30", "20:30", "21:30") else "en") for t in times}}
+    rec = {
+        "updated": common.now_ist().isoformat(timespec="minutes"),
+        "sample": 5000,
+        "language_at": {t: ("hi" if t in ("19:30", "20:30", "21:30") else "en") for t in times},
+    }
     common.write_json(audience.path(), rec)
     out = dict(schedule.slots(audience.apply(cfg)))
     assert out["20:30"] == "hi" and out["09:30"] == "en"
-    rec["sample"] = 10                                                     # too little data: config decides
+    rec["sample"] = 10  # too little data: config decides
     common.write_json(audience.path(), rec)
     assert audience.apply(cfg) is cfg
     rec.update(sample=5000, updated=(common.now_ist() - dt.timedelta(days=40)).isoformat(timespec="minutes"))
     common.write_json(audience.path(), rec)
-    assert audience.apply(cfg) is cfg                                      # stale file: config decides
+    assert audience.apply(cfg) is cfg  # stale file: config decides
     off = {**cfg, "schedule": {**cfg["schedule"], "language_by_audience": False}}
     assert audience.apply(off) is off
 

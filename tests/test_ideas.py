@@ -30,31 +30,37 @@ def test_different_ideas_pass(a, b):
 
 
 def cand(text, **scores):
-    return {"canonical_en": text, "hook": "h", "payoff": "p", "fact_status": "documented", "scores": {"curiosity": 5, "originality": 5, "visual": 5,
-                                                          "clarity": 5, **scores}}
+    return {
+        "canonical_en": text,
+        "hook": "h",
+        "payoff": "p",
+        "fact_status": "documented",
+        "scores": {"curiosity": 5, "originality": 5, "visual": 5, "clarity": 5, **scores},
+    }
 
 
 def test_choose_skips_history_and_internal_duplicates_and_ranks():
     past = ["Why you get goosebumps"]
-    c = [cand("Why do we get goosebumps when scared", curiosity=10),
-         cand("Why do octopuses have three hearts", originality=9),
-         cand("Why does an octopus have 3 hearts", originality=10),
-         cand("How do noise cancelling headphones erase sound", curiosity=6)]
+    c = [
+        cand("Why do we get goosebumps when scared", curiosity=10),
+        cand("Why do octopuses have three hearts", originality=9),
+        cand("Why does an octopus have 3 hearts", originality=10),
+        cand("How do noise cancelling headphones erase sound", curiosity=6),
+    ]
     best, rejected = ideas.choose(c, past, 0.5)
     assert best["canonical_en"] == "Why do octopuses have three hearts"
-    assert {r[0]["canonical_en"] for r in rejected} == {"Why do we get goosebumps when scared",
-                                                        "Why does an octopus have 3 hearts"}
+    assert {r[0]["canonical_en"] for r in rejected} == {"Why do we get goosebumps when scared", "Why does an octopus have 3 hearts"}
 
 
 def test_choose_rejects_incomplete():
-    best, rejected = ideas.choose([{"canonical_en": "", "hook": "x"}, {"canonical_en": "x"},
-                                   {"canonical_en": "y", "hook": "h", "payoff": "p", "fact_status": "rumour"}], [], 0.5)
+    best, rejected = ideas.choose(
+        [{"canonical_en": "", "hook": "x"}, {"canonical_en": "x"}, {"canonical_en": "y", "hook": "h", "payoff": "p", "fact_status": "rumour"}], [], 0.5
+    )
     assert best is None and len(rejected) == 3
 
 
 def test_hindi_video_compared_by_english_core(tmp_state):
-    hist = {"videos": [{"status": "published", "language": "en", "topic": "Why your stomach growls",
-                        "canonical_en": "Why does your stomach growl?"}]}
+    hist = {"videos": [{"status": "published", "language": "en", "topic": "Why your stomach growls", "canonical_en": "Why does your stomach growl?"}]}
     past = ideas.past_ideas(hist, ideas.load(), "hi", across_languages=True)
     best, _ = ideas.choose([cand("What makes your tummy rumble when hungry")], past, 0.5)
     assert best is None
@@ -77,8 +83,7 @@ def test_ledger_roundtrip(tmp_state):
 
 def test_generate_retries_after_duplicates(tmp_state, cfg):
     hist = {"videos": [{"status": "published", "topic": "Why you get goosebumps"}]}
-    replies = [json.dumps({"ideas": [cand("Why do we get goosebumps")]}),
-               json.dumps({"ideas": [cand("Why do flamingos stand on one leg")]})]
+    replies = [json.dumps({"ideas": [cand("Why do we get goosebumps")]}), json.dumps({"ideas": [cand("Why do flamingos stand on one leg")]})]
     prompts = []
 
     def fake_claude(p):
@@ -86,6 +91,7 @@ def test_generate_retries_after_duplicates(tmp_state, cfg):
         return replies.pop(0)
 
     from pipeline import brain
+
     lp = {"code": "en", "name": "English"}
     best = ideas.generate(cfg, hist, "explainer", lp, "No data yet.", fake_claude, brain.extract_json)
     assert best["canonical_en"] == "Why do flamingos stand on one leg"
@@ -94,21 +100,20 @@ def test_generate_retries_after_duplicates(tmp_state, cfg):
 
 def test_generate_gives_up_cleanly(tmp_state, cfg):
     from pipeline import brain
+
     with pytest.raises(RuntimeError):
-        ideas.generate(cfg, {"videos": []}, "explainer", {"code": "en", "name": "English"}, "",
-                       lambda p: "not json", brain.extract_json)
+        ideas.generate(cfg, {"videos": []}, "explainer", {"code": "en", "name": "English"}, "", lambda p: "not json", brain.extract_json)
 
 
 def test_ideas_prompt_mentions_theme_language_and_history(cfg):
-    p = ideas.build_prompt(cfg, "story", {"code": "hi", "name": "Hindi (natural Hinglish)"},
-                           ["Why you get hiccups"], "No data yet.")
+    p = ideas.build_prompt(cfg, "story", {"code": "hi", "name": "Hindi (natural Hinglish)"}, ["Why you get hiccups"], "No data yet.")
     assert "story" in p and "Hinglish" in p and "Why you get hiccups" in p
 
 
 def test_prompts_carry_the_story_shape(cfg):
     p = ideas.build_prompt(cfg, "explainer", {"code": "en", "name": "English"}, [], "No data yet.")
     assert "paradox stated as fact" in p and '"fact_status"' in p and '"twist": 1-10' in p
-    assert "Hook (first 1.7" in p and "He was right all along" in p   # the head skill's 02_STORY_FORMULA, quoted
+    assert "Hook (first 1.7" in p and "He was right all along" in p  # the head skill's 02_STORY_FORMULA, quoted
     script = (ideas.ROOT / "prompts" / "script.md").read_text(encoding="utf-8")
     assert "{story_formula}" in script and "{target_seconds}" in script
 
@@ -116,4 +121,4 @@ def test_prompts_carry_the_story_shape(cfg):
 def test_ideas_follow_the_reachmora_topic_menu(cfg):
     p = ideas.build_prompt(cfg, "story", {"code": "en", "name": "English"}, [], "No data yet.")
     assert "at least 4 different niches" in p and '"series"' in p and '"format"' in p
-    assert "Psychology and human behaviour" in p and "Money stories, scams and cons" in p   # the skill's menu reaches the prompt
+    assert "Psychology and human behaviour" in p and "Money stories, scams and cons" in p  # the skill's menu reaches the prompt

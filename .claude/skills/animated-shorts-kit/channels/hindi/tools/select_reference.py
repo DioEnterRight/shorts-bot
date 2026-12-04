@@ -6,6 +6,7 @@
 Scores = keyword hits from profiles.json selection.keywords on the idea text; a pitch's own 'reference' field counts
 +2. Ties go to R1 (the most general card-style reference). Prints the id and the reason.
 """
+
 import json
 import sys
 from pathlib import Path

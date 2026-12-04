@@ -8,14 +8,15 @@ Everything sits inside the 9:16 safe zone (x 0.10-0.90 W, y 0.15-0.85 H). Same f
 
   draw(im, k, n, hook, font_of)   im: RGBA frame (W x H), k: frame inside the outro, n: outro length in frames,
                                   font_of(size_px) -> a bold PIL font"""
+
 from PIL import Image, ImageDraw
 
 B2B_LINE = "Want automated storytelling videos or custom marketing pipelines like this for your brand? Visit outrichguy.com."
 HANDLES = ("@consandcoins", "@outrichguy")
-INK = (36, 21, 42)          # style_spec ink (#24152a)
+INK = (36, 21, 42)  # style_spec ink (#24152a)
 PAPER = (251, 247, 240)
 GREEN, RED, GOLD, NAVY = (31, 122, 58), (211, 47, 47), (242, 194, 58), (26, 30, 52)
-T_FOLLOW, T_CARD = 0.85, 1.50   # seconds into the outro
+T_FOLLOW, T_CARD = 0.85, 1.50  # seconds into the outro
 
 
 def _ease(t):
@@ -147,7 +148,7 @@ def check_timing(n_frames, fps=30):
     """-> a warning when the outro is too short to read (spec 9.4: say so rather than ship an unreadable card)"""
     card_s = n_frames / fps - T_CARD
     words = len(B2B_LINE.split())
-    need = words / 4.0   # ~4 words per second for a short card line
+    need = words / 4.0  # ~4 words per second for a short card line
     if n_frames / fps < 3.0 or card_s < need * 0.6:
         return f"outro {n_frames / fps:.1f} s: the B2B card shows {card_s:.1f} s for {words} words (needs ~{need:.1f} s) - use outro_seconds 4.0"
     return None

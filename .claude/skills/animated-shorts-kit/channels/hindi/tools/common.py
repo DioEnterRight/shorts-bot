@@ -1,5 +1,6 @@
 """Shared helpers for the Hindi skill tools: paths, profile access, a small JSON-schema subset, text helpers.
 Standard library only."""
+
 import json
 import re
 from pathlib import Path
@@ -95,7 +96,7 @@ def check_schema(v, s, rep, where="$"):
             rep.e("schema", f"{where} longer than {s['maxLength']} chars ({len(v)})")
         if "pattern" in s and not re.search(s["pattern"], v):
             rep.e("schema", f"{where} = {v!r} does not match {s['pattern']}")
-    if _is(v, "number") and (v < s.get("minimum", -10**18) or v > s.get("maximum", 10**18)):
+    if _is(v, "number") and (v < s.get("minimum", -(10**18)) or v > s.get("maximum", 10**18)):
         rep.e("schema", f"{where} = {v} outside {s.get('minimum')}..{s.get('maximum')}")
     if isinstance(v, list):
         if len(v) < s.get("minItems", 0) or len(v) > s.get("maxItems", 10**9):

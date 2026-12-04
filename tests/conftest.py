@@ -19,6 +19,7 @@ def cfg():
 def tmp_state(tmp_path, monkeypatch):
     """Point every state file at a temp dir so tests never touch data/."""
     from pipeline import analytics, ideas
+
     monkeypatch.setattr(common, "DATA", tmp_path)
     monkeypatch.setattr(common, "HISTORY", tmp_path / "history.json")
     monkeypatch.setattr(analytics, "PATH", tmp_path / "analytics.json")
@@ -30,6 +31,7 @@ def tmp_state(tmp_path, monkeypatch):
 def sample(cfg):
     def load(code):
         return json.loads((ROOT / "prompts" / f"sample_script_{code}.json").read_text(encoding="utf-8"))
+
     return load
 
 

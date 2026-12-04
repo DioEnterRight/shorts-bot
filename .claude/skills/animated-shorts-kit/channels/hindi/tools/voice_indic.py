@@ -8,6 +8,7 @@ cloud option; this one needs no network at run time.
   python3 tools/voice_indic.py script.json out/ --model-dir <dir with hi/fastpitch + hi/hifigan> [--speaker male|female] [--match-ref]
 Model: github.com/AI4Bharat/Indic-TTS/releases/download/v1-checkpoints-release/hi.zip  (pip install "coqui-tts[codec]")
 """
+
 import json
 import re
 import subprocess
@@ -26,6 +27,7 @@ from hindi_numbers import speak_numbers
 def synth_factory(model_dir):
     import torch
     from TTS.utils.synthesizer import Synthesizer
+
     H = (Path(model_dir) / "hi").resolve()
     # the checkpoint's config points at models/v1/hi/...: make that path exist next to the model dir
     link = Path(model_dir) / "models" / "v1"
@@ -33,11 +35,17 @@ def synth_factory(model_dir):
     if not (link / "hi").exists():
         (link / "hi").symlink_to(H.resolve())
     import os
+
     here = os.getcwd()
-    os.chdir(model_dir)   # the checkpoint config resolves models/v1/hi/... relative to the working directory
-    s = Synthesizer(tts_checkpoint=str(H / "fastpitch/best_model.pth"), tts_config_path=str(H / "fastpitch/config.json"),
-                    tts_speakers_file=str(H / "fastpitch/speakers.pth"), vocoder_checkpoint=str(H / "hifigan/best_model.pth"),
-                    vocoder_config=str(H / "hifigan/config.json"), use_cuda=False)
+    os.chdir(model_dir)  # the checkpoint config resolves models/v1/hi/... relative to the working directory
+    s = Synthesizer(
+        tts_checkpoint=str(H / "fastpitch/best_model.pth"),
+        tts_config_path=str(H / "fastpitch/config.json"),
+        tts_speakers_file=str(H / "fastpitch/speakers.pth"),
+        vocoder_checkpoint=str(H / "hifigan/best_model.pth"),
+        vocoder_config=str(H / "hifigan/config.json"),
+        use_cuda=False,
+    )
     os.chdir(here)
     m = s.tts_model
     sr = s.output_sample_rate
@@ -46,10 +54,13 @@ def synth_factory(model_dir):
         wav = np.asarray(s.tts(text, speaker_name=speaker), np.float32)
         ids = m.tokenizer.text_to_ids(text)
         with torch.no_grad():
-            o = m.inference(torch.LongTensor(ids).unsqueeze(0), aux_input={"speaker_ids": torch.LongTensor([m.speaker_manager.name_to_id[speaker]]), "d_vectors": None})
-        dur = o["alignments"][0].sum(0).numpy()            # frames per text token (token = character)
+            o = m.inference(
+                torch.LongTensor(ids).unsqueeze(0), aux_input={"speaker_ids": torch.LongTensor([m.speaker_manager.name_to_id[speaker]]), "d_vectors": None}
+            )
+        dur = o["alignments"][0].sum(0).numpy()  # frames per text token (token = character)
         chars = [m.tokenizer.characters.id_to_char(i) for i in ids]
         return wav, sr, chars, dur
+
     return say, sr
 
 
@@ -72,11 +83,11 @@ def main(argv):
     say, sr = synth_factory(opt["--model-dir"])
     speaker, gap = opt.get("--speaker", "male"), float(opt.get("--gap", 0.12))
     out.mkdir(parents=True, exist_ok=True)
-    if "--outro-from" in opt:   # only the end-card line (timeline.outro.spoken) -> out/outro.wav
+    if "--outro-from" in opt:  # only the end-card line (timeline.outro.spoken) -> out/outro.wav
         text = re.sub(r"\s+", " ", speak_numbers(tts_text(load(opt["--outro-from"])["outro"]["spoken"]))).strip().replace("।", ".")
         wav = say(text, speaker)[0]
         idx = np.where(np.abs(wav) > 0.01)[0]
-        wav = wav[max(0, idx[0] - int(0.02 * sr)): idx[-1] + int(0.05 * sr)]
+        wav = wav[max(0, idx[0] - int(0.02 * sr)) : idx[-1] + int(0.05 * sr)]
         with tempfile.TemporaryDirectory() as td:
             raw = Path(td) / "raw.wav"
             sf.write(raw, wav, sr)
@@ -110,7 +121,7 @@ def main(argv):
     wav = np.concatenate(audio)
     nw = sum(len(b["words"]) for b in beats)
     k = 1.0
-    if "--match-ref" in argv:   # keep the reference's pace without changing pitch (ffmpeg atempo), within +-15 %
+    if "--match-ref" in argv:  # keep the reference's pace without changing pitch (ffmpeg atempo), within +-15 %
         target = ref(script["reference"])["words_per_second"]
         k = float(min(1.15, max(0.87, target / (nw / (len(wav) / sr)))))
     with tempfile.TemporaryDirectory() as td:
@@ -122,7 +133,9 @@ def main(argv):
         for w in b["words"]:
             w["s"], w["e"] = round(w["s"] / k, 3), round(w["e"] / k, 3)
     dur = len(wav) / sr / k
-    (out / "words.json").write_text(json.dumps({"source": "indic_tts_alignment", "duration_s": round(dur, 3), "beats": beats}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "words.json").write_text(
+        json.dumps({"source": "indic_tts_alignment", "duration_s": round(dur, 3), "beats": beats}, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     print(f"voice {dur:.1f} s, {nw} words, {nw / dur:.2f} words/s (tempo x{k:.3f}) -> {out}")
 
 

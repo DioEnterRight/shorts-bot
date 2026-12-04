@@ -64,10 +64,11 @@ def test_playbook_never_overrules_the_mix(cfg, lps, monkeypatch):
     """the model-written playbook once said 'music -10..-15 dB under the voice'; code mixes it 20-25 dB under (M33,
     pipeline/sound.py), so the prompt says code sets levels and review day writes no dB rules"""
     import datetime as dt
+
     idea = {"canonical_en": "Why do we yawn?", "hook": "h"}
     p = brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
     assert "20-25 dB under the voice" in p
-    monkeypatch.setattr(brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0))   # a Sunday: review day
+    monkeypatch.setattr(brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0))  # a Sunday: review day
     assert "never sound levels" in brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
 
 
@@ -92,6 +93,7 @@ def test_hindi_routes_through_phonemes(lps):
         def create(self, text, **kw):
             calls.update(kw, text=text)
             return [0.0], 24000
+
     voice.speak(K(), "आपका stomach", lps["hi"])
     assert calls["is_phonemes"] is True and calls["voice"] == lps["hi"]["voice"]
     voice.speak(K(), "Your stomach", lps["en"])
@@ -100,14 +102,17 @@ def test_hindi_routes_through_phonemes(lps):
 
 def test_hindi_script_needs_roman_hinglish_captions(cfg, sample):
     from pipeline import brain, languages
+
     lp = languages.profile(cfg, "hi")
     s = sample("hi")
     assert brain.validate(json.loads(json.dumps(s)), cfg, lp)["scenes"][0]["caption"].startswith("is aadmi")
     for bad in ("", "इस aadmi"):
-        t = json.loads(json.dumps(s)); t["scenes"][2]["caption"] = bad
+        t = json.loads(json.dumps(s))
+        t["scenes"][2]["caption"] = bad
         with pytest.raises(ValueError, match="Roman Hinglish"):
             brain.validate(t, cfg, lp)
-    en = sample("en"); en["scenes"][0]["caption"] = "x"
+    en = sample("en")
+    en["scenes"][0]["caption"] = "x"
     assert "caption" not in brain.validate(en, cfg, languages.profile(cfg, "en"))["scenes"][0]
 
 
@@ -116,6 +121,7 @@ def test_niche_routes_by_language_skill():
     from its channel skill"""
     from pipeline import languages
     from pipeline.common import load_config
+
     cfg = load_config()
     assert "niche" not in cfg.get("channel", {})
     en, hi = languages.profile(cfg, "en"), languages.profile(cfg, "hi")

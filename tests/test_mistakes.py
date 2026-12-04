@@ -1,5 +1,6 @@
 """11_MISTAKES.md: every mistake already made on the channel. The director reads it first, the judge checks it first,
 and a judge hit can never pass as "good enough"."""
+
 from pipeline import studio
 from pipeline.common import ROOT
 
@@ -22,6 +23,7 @@ def test_mistake_ids_are_unique_and_models_skip_the_process_section():
     """one id per mistake; section F (how the humans' own work went wrong: render.bat, compiling) is no use to a
     director or judge, so their prompts leave it out and keep the room for the cast and the world"""
     import re
+
     ids = re.findall(r"^- (M\d{2}) ", studio.MISTAKES.read_text(encoding="utf-8"), re.M)
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     text = studio.model_mistakes()
@@ -30,9 +32,11 @@ def test_mistake_ids_are_unique_and_models_skip_the_process_section():
 
 
 def test_judge_hit_caps_the_score(monkeypatch):
-    reply = {"mistakes": [{"id": "M23", "beat": 3, "second": 9.5, "issue": "label on a face", "fix": "move it up"},
-                          {"id": "M99", "issue": "not a real id"}],
-             "scores": {"overall": 9}, "fix": []}
+    reply = {
+        "mistakes": [{"id": "M23", "beat": 3, "second": 9.5, "issue": "label on a face", "fix": "move it up"}, {"id": "M99", "issue": "not a real id"}],
+        "scores": {"overall": 9},
+        "fix": [],
+    }
     monkeypatch.setattr(studio.freellm, "chat", lambda *a, **k: "")
     monkeypatch.setattr(studio.freellm, "extract_json", lambda _: reply)
     cfg = {"studio": {"judge": True}}

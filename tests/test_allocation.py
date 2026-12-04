@@ -1,4 +1,5 @@
 """Theme picking (allocation.pick)."""
+
 from pipeline import allocation as al
 
 
@@ -51,4 +52,3 @@ from pipeline.common import IST
 
 def _t(y, m, d, h=10):
     return _dt.datetime(y, m, d, h, tzinfo=IST)
-

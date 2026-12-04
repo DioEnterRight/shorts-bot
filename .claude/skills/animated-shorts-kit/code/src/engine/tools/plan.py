@@ -6,21 +6,39 @@ usage: python3 plan.py <plan.json> <src/videos/<id>>        (timeline.ts must al
 The plan is the director's shot list in data form (references/09_PLAN_FORMAT.md), so any model can write a video without
 writing code. It compiles 1:1 onto the kit's own API: people = PersonP + seq(), camera = continuous TAKES of K() keys
 (03_CAMERA_GRAMMAR), sets = kits/grocery + kits/downtown + KayKit models. The kit's gates (06_CHECKS) still decide."""
+
 import json, math, pathlib, re, sys, unicodedata
 
-CODE = pathlib.Path(__file__).resolve().parents[3]          # .../code
-SKILL = CODE.parent                                          # .../animated-shorts-kit
+CODE = pathlib.Path(__file__).resolve().parents[3]  # .../code
+SKILL = CODE.parent  # .../animated-shorts-kit
 ENGINE = CODE / 'src' / 'engine'
 
 SIZES = ['ECU', 'CU', 'MCU', 'MS', 'FS', 'WS', 'EWS']
 MOVES = ['arc', 'pullpush', 'pan', 'dolly', 'whip']
 SFX = ['whoosh', 'pop', 'thud', 'tick', 'shutter', 'scribble', 'boom', 'ding', 'paper', 'step', 'sting']
 # stage slots, in metres relative to the spot: x = to the right of frame, z = toward the camera
-SLOTS = {'center': (0, 0), 'left': (-1.1, 0), 'right': (1.1, 0), 'far_left': (-2.2, 0), 'far_right': (2.2, 0),
-         'back': (0, -1.0), 'back_left': (-0.75, -1.0), 'back_right': (0.75, -1.0),
-         'front_left': (-0.8, 0.9), 'front_right': (0.8, 0.9)}
-MAX_PROP_HALF = 0.75     # a prop bigger than this (half width, m) only fits a back slot
-PACK_SCALE = {'city': 3.3, 'furniture': 0.45, 'restaurant': 0.45, 'dungeon': 0.33, 'graveyard': 1.3, 'pirate': 0.7, 'thing': 1.0}   # = engine/kits/models/Model.tsx (+ parametric things)
+SLOTS = {
+    'center': (0, 0),
+    'left': (-1.1, 0),
+    'right': (1.1, 0),
+    'far_left': (-2.2, 0),
+    'far_right': (2.2, 0),
+    'back': (0, -1.0),
+    'back_left': (-0.75, -1.0),
+    'back_right': (0.75, -1.0),
+    'front_left': (-0.8, 0.9),
+    'front_right': (0.8, 0.9),
+}
+MAX_PROP_HALF = 0.75  # a prop bigger than this (half width, m) only fits a back slot
+PACK_SCALE = {
+    'city': 3.3,
+    'furniture': 0.45,
+    'restaurant': 0.45,
+    'dungeon': 0.33,
+    'graveyard': 1.3,
+    'pirate': 0.7,
+    'thing': 1.0,
+}  # = engine/kits/models/Model.tsx (+ parametric things)
 
 
 def _union(path, name):
@@ -47,7 +65,7 @@ for _e in WHERE['places']:
     if _e.get('out') and _e['out'] not in SPOTS:
         raise ValueError(f'where.json: {_e["words"][0]!r} out spot {_e["out"]!r} is unknown')
 THINGS = {k: v for k, v in json.loads((SKILL / 'library' / 'environments' / 'things.json').read_text()).items() if not k.startswith('_')}
-WEATHERS = ('snow', 'rain', 'none')   # beat `weather`: from this beat on, at outdoor spots ('none' stops it)
+WEATHERS = ('snow', 'rain', 'none')  # beat `weather`: from this beat on, at outdoor spots ('none' stops it)
 
 
 def outdoor(spot):
@@ -57,7 +75,7 @@ def outdoor(spot):
     return spot in SPOTS and SPOTS[spot]['max'] in ('WS', 'EWS')
 
 
-TOP_DOWN = 80   # a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts); people stay <= 45
+TOP_DOWN = 80  # a key that frames props only may look down to 80 degrees (desk, bowl, grave inserts); people stay <= 45
 
 
 def max_height(on):
@@ -67,7 +85,7 @@ def max_height(on):
 
 TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
-MAX_MODEL_SCENES = 2   # one model in at most 2 scenes: the same crate in every shot reads as lazy
+MAX_MODEL_SCENES = 2  # one model in at most 2 scenes: the same crate in every shot reads as lazy
 NOT_PROPS = re.compile(r'/(wall|floor|road|base|building|pillar|door|stairs|rubble|extractorhood|towelrail|kitchencounter|kitchencabinet)')
 MODEL_INDEX = {k: v for k, v in json.loads((CODE / 'public' / 'models' / 'index.json').read_text()).items() if not NOT_PROPS.search(k)}
 
@@ -77,7 +95,8 @@ def _model_sizes():
     for line in (CODE / 'public' / 'models' / 'CATALOG.md').read_text().splitlines():
         m = re.match(r'## (\w+)', line)
         if m:
-            pack = m.group(1); continue
+            pack = m.group(1)
+            continue
         if pack and line.strip() and not line.startswith('#'):
             for name, w, h, d in re.findall(r'(\w+) ([\d.]+)x([\d.]+)x([\d.]+)', line):
                 out[f'{pack}/{name}'] = (float(w), float(h), float(d))
@@ -91,15 +110,41 @@ MODEL_SIZE.update({f'thing/{k}': tuple(v['size']) for k, v in THINGS.items()})
 
 
 # ---- what the narration NAMES is what we see (free models add "anything anywhere"): a prop needs a word of its scene
-HAND = sorted(k for k, v in THINGS.items() if v.get('hand'))                       # can be held and passed hand to hand
-LABELLED = {'sign', 'board'}                                                         # in-world text the director writes
+HAND = sorted(k for k, v in THINGS.items() if v.get('hand'))  # can be held and passed hand to hand
+LABELLED = {'sign', 'board'}  # in-world text the director writes
 ON_FLOOR = {'bucket', 'pots', 'rangoli', 'rope', 'tarp', 'basket', 'bricks', 'drum', 'sacks', 'crates', 'pile'}
-TABLE_S, TABLE_TOP = 0.75, 0.645                                                     # a small table under small props
-GENERIC = {'large', 'small', 'big', 'decorated', 'dirty', 'full', 'empty', 'stack', 'set', 'single', 'double', 'round',
-           'square', 'tall', 'short', 'open', 'closed', 'top', 'half', 'side', 'variation', 'thing', 'with', 'and'}
+TABLE_S, TABLE_TOP = 0.75, 0.645  # a small table under small props
+GENERIC = {
+    'large',
+    'small',
+    'big',
+    'decorated',
+    'dirty',
+    'full',
+    'empty',
+    'stack',
+    'set',
+    'single',
+    'double',
+    'round',
+    'square',
+    'tall',
+    'short',
+    'open',
+    'closed',
+    'top',
+    'half',
+    'side',
+    'variation',
+    'thing',
+    'with',
+    'and',
+}
 # a hand-over the narration states: verb + a hand item word in one line -> the beat must show it with "give"
-GIVE_RE = re.compile(r"(?<![a-z])(gave|give|gives|giving|handed|hands|handing|hand over|passed|passes|slipped|offered|"
-                     r"thamaya|thamaa|thama|thamai|saunpa|saunpi|saunp|pakdaya|pakda diya|haath mein)(?![a-z])")
+GIVE_RE = re.compile(
+    r"(?<![a-z])(gave|give|gives|giving|handed|hands|handing|hand over|passed|passes|slipped|offered|"
+    r"thamaya|thamaa|thama|thamai|saunpa|saunpi|saunp|pakdaya|pakda diya|haath mein)(?![a-z])"
+)
 
 
 def _stem(w):
@@ -107,8 +152,35 @@ def _stem(w):
     return w[:-2] if w.endswith('es') and len(w) > 4 else w[:-1] if w.endswith('s') and len(w) > 3 else w
 
 
-STOP = {'with', 'and', 'the', 'for', 'from', 'that', 'this', 'into', 'onto', 'small', 'big', 'colour', 'color', 'label',
-        'place', 'short', 'text', 'stand', 'stack', 'stacks', 'heaped', 'full', 'what', 'goods', 'kind', 'side', 'front'}
+STOP = {
+    'with',
+    'and',
+    'the',
+    'for',
+    'from',
+    'that',
+    'this',
+    'into',
+    'onto',
+    'small',
+    'big',
+    'colour',
+    'color',
+    'label',
+    'place',
+    'short',
+    'text',
+    'stand',
+    'stack',
+    'stacks',
+    'heaped',
+    'full',
+    'what',
+    'goods',
+    'kind',
+    'side',
+    'front',
+}
 
 
 def _words_of(model):
@@ -184,12 +256,12 @@ class Plan:
         self.problems, self.warnings = [], []
         self.cast = {}
         self.scene = scenes([b.get('spot') for b in plan['beats']], [b.get('cut') is True for b in plan['beats']] if plan.get('scene_on_cut') else None)
-        self.people_at = {}      # (scene, slot) -> prop owner: a prop stays for its scene
-        self.props = []          # [{name, model, p, ry, s, size}]
-        self.sfx = []            # [[seconds, name]]
-        self.keyref = []         # (beat, camera key) of every emitted K(), in order
-        self.keymap = {}         # take name -> [[beat, camera key], ...]: gates report keys as <take><index>
-        self.held = []           # hand-overs: [{from, to, kind, t (TS old frame), live}]
+        self.people_at = {}  # (scene, slot) -> prop owner: a prop stays for its scene
+        self.props = []  # [{name, model, p, ry, s, size}]
+        self.sfx = []  # [[seconds, name]]
+        self.keyref = []  # (beat, camera key) of every emitted K(), in order
+        self.keymap = {}  # take name -> [[beat, camera key], ...]: gates report keys as <take><index>
+        self.held = []  # hand-overs: [{from, to, kind, t (TS old frame), live}]
 
     # ---------- helpers ----------
     def scene_span(self, sc):
@@ -204,8 +276,9 @@ class Plan:
         self.warnings.append(f'{where}: {msg}')
 
     def place(self, spot, slot):
-        s = SPOTS[spot]; x, z = SLOTS[slot]
-        a = math.radians(s['az'])                       # camera side; screen right = (cos a, 0, -sin a), toward camera = (sin a, 0, cos a)
+        s = SPOTS[spot]
+        x, z = SLOTS[slot]
+        a = math.radians(s['az'])  # camera side; screen right = (cos a, 0, -sin a), toward camera = (sin a, 0, cos a)
         return [round(s['p'][0] + x * math.cos(a) + z * math.sin(a), 3), 0, round(s['p'][2] - x * math.sin(a) + z * math.cos(a), 3)]
 
     def time(self, where, t, bi, kind):
@@ -220,7 +293,8 @@ class Plan:
             return str(round(t * 30)) if kind == 'local' else f'R.{name} + {round(t, 2)}'
         m = re.fullmatch(r'word:(.+?)(?:#(\d+))?', str(t).strip())
         if not m:
-            self.bad(where, f'time {t!r} must be "start", "word:<a word of this beat>" or seconds'); return '0'
+            self.bad(where, f'time {t!r} must be "start", "word:<a word of this beat>" or seconds')
+            return '0'
         w, n = m.group(1), int(m.group(2) or 1)
         hits = [x for x in b['words'] if norm(x[0]) == norm(w)]
         if len(hits) < n:
@@ -246,13 +320,16 @@ class Plan:
     def check_cast(self):
         cast = self.plan.get('cast') or {}
         if not isinstance(cast, dict) or not cast:
-            self.bad('cast', 'give a cast: {"role": "<character id>"}'); return
+            self.bad('cast', 'give a cast: {"role": "<character id>"}')
+            return
         seen = {}
         for role, who in cast.items():
             if who not in WHO:
-                self.bad(f'cast {role}', f'unknown character {who!r} (choose from: {", ".join(WHO)})'); continue
+                self.bad(f'cast {role}', f'unknown character {who!r} (choose from: {", ".join(WHO)})')
+                continue
             if who in seen:
-                self.bad(f'cast {role}', f'{who} already plays {seen[who]}: every role needs its own character'); continue
+                self.bad(f'cast {role}', f'{who} already plays {seen[who]}: every role needs its own character')
+                continue
             seen[who] = role
             self.cast[role] = who
 
@@ -264,42 +341,60 @@ class Plan:
                 where = f'beat {bi + 1} prop {k + 1}'
                 name, model, slot, spot = pr.get('name', ''), pr.get('model', ''), pr.get('at', 'back'), beat.get('spot')
                 if not re.fullmatch(r'[a-z][a-z0-9_]{0,20}', name or ''):
-                    self.bad(where, 'name must be a short lowercase id like "chest"'); continue
+                    self.bad(where, 'name must be a short lowercase id like "chest"')
+                    continue
                 if name in names:
-                    self.bad(where, f'prop name {name!r} is used twice'); continue
+                    self.bad(where, f'prop name {name!r} is used twice')
+                    continue
                 if model not in MODEL_INDEX:
-                    self.bad(where, f'unknown model {model!r} (see MODELS.md)'); continue
+                    self.bad(where, f'unknown model {model!r} (see MODELS.md)')
+                    continue
                 if slot not in SLOTS or spot not in SPOTS:
-                    continue   # reported by the beat pass
+                    continue  # reported by the beat pass
                 k_ = PACK_SCALE[model.split('/')[0]] * float(pr.get('scale', 1))
-                turn, az = float(pr.get('turn', 0)), SPOTS[spot]['az']   # turn is camera-relative: 0 faces the camera
+                turn, az = float(pr.get('turn', 0)), SPOTS[spot]['az']  # turn is camera-relative: 0 faces the camera
                 hw, hd = _prop_extent(model, float(pr.get('scale', 1)), turn)
                 lim = BACK_HALF if slot.startswith('back') else (MAX_PROP_HALF, MAX_PROP_HALF)
                 if hw > lim[0] + 0.01 or hd > lim[1] + 0.01:
                     self.bad(where, f'{model} is {2 * max(hw, hd):.1f} m wide: put it in a back slot or lower its scale')
                 ww, wd = _prop_extent(model, float(pr.get('scale', 1)), turn + az)
                 h = MODEL_SIZE.get(model, (1, 1, 1))[1] * k_
-                w, d = ww * 2, wd * 2   # world-axis footprint
+                w, d = ww * 2, wd * 2  # world-axis footprint
                 if (self.scene[bi], slot) in self.people_at:
-                    self.bad(where, f'slot {slot} at {spot} already holds {self.people_at[(self.scene[bi], slot)]}'); continue
+                    self.bad(where, f'slot {slot} at {spot} already holds {self.people_at[(self.scene[bi], slot)]}')
+                    continue
                 self.people_at[(self.scene[bi], slot)] = 'prop ' + name
                 names.add(name)
                 ry = math.radians(turn + az)
                 kind = model[6:] if model.startswith('thing/') else ''
-                table = h <= 0.55 and max(w, d) <= 0.9 and kind not in ON_FLOOR   # small things sit on a table, never on the floor
+                table = h <= 0.55 and max(w, d) <= 0.9 and kind not in ON_FLOOR  # small things sit on a table, never on the floor
                 foot = (w, h, d)
                 if table:
                     tw_, td_ = 1.4 * TABLE_S, 0.8 * TABLE_S
                     foot = (max(w, abs(tw_ * math.cos(ry)) + abs(td_ * math.sin(ry))), TABLE_TOP + h, max(d, abs(tw_ * math.sin(ry)) + abs(td_ * math.cos(ry))))
-                self.props.append({'name': name, 'model': model, 'p': self.place(spot, slot), 'ry': ry, 'y0': TABLE_TOP if table else 0,
-                                   's': float(pr.get('scale', 1)), 'size': (w, h, d), 'foot': foot, 'beat': bi, 'color': pr.get('color'),
-                                   'label': _label(pr.get('label')), 'live': self.scene_span(self.scene[bi])})
+                self.props.append(
+                    {
+                        'name': name,
+                        'model': model,
+                        'p': self.place(spot, slot),
+                        'ry': ry,
+                        'y0': TABLE_TOP if table else 0,
+                        's': float(pr.get('scale', 1)),
+                        'size': (w, h, d),
+                        'foot': foot,
+                        'beat': bi,
+                        'color': pr.get('color'),
+                        'label': _label(pr.get('label')),
+                        'live': self.scene_span(self.scene[bi]),
+                    }
+                )
 
     def stage_beat(self, bi, beat):
         where0, out, here = f'beat {bi + 1}', [], {}
         spot = beat.get('spot')
         if spot not in SPOTS:
-            self.bad(where0, f'unknown spot {spot!r} (choose from: {", ".join(SPOTS)})'); return out, here
+            self.bad(where0, f'unknown spot {spot!r} (choose from: {", ".join(SPOTS)})')
+            return out, here
         people = beat.get('people') or []
         if not people and not beat.get('props'):
             self.warn(where0, 'nobody and nothing to look at: give the camera a subject')
@@ -308,27 +403,45 @@ class Plan:
         line = ' '.join(str(w[0]) for w in self.beats[bi].get('words') or []).lower()
         named = _hand_named(_line_words(self.beats[bi]))
         if not g and len(people) >= 2 and named and GIVE_RE.search(line):
-            self.bad(where0, f'the line hands something over ({GIVE_RE.search(line).group(1)!r} ... {named[0]}): show it hand to hand: '
-                             f'"give": {{"from": "<role>", "to": "<role>", "item": "{named[0]}", "at": "word:<the verb>"}}')
+            self.bad(
+                where0,
+                f'the line hands something over ({GIVE_RE.search(line).group(1)!r} ... {named[0]}): show it hand to hand: '
+                f'"give": {{"from": "<role>", "to": "<role>", "item": "{named[0]}", "at": "word:<the verb>"}}',
+            )
         slot_of = {pp.get('role'): pp.get('at', 'center') for pp in people}
         if g and not (g.get('from') in slot_of and g.get('to') in slot_of and g.get('item') in HAND):
-            self.bad(f'{where0} give', 'give = {"from": "<role here>", "to": "<another role here>", "item": "<' + '|'.join(HAND) + '>", "at": "<time>"}'); g = None
+            self.bad(f'{where0} give', 'give = {"from": "<role here>", "to": "<another role here>", "item": "<' + '|'.join(HAND) + '>", "at": "<time>"}')
+            g = None
         tg = self.time(f'{where0} give', g.get('at', 'start'), bi, 'local') if g else None
         if g:
-            self.held.append({'from': self._who(g['from']), 'to': self._who(g['to']), 'kind': g['item'], 't': f"S('{beat_name(bi)}') + {tg}",
-                              'f0': f"S('{beat_name(bi)}')", 'live': self.scene_span(self.scene[bi]), 'color': g.get('color'), 'label': _label(g.get('label'))})
+            self.held.append(
+                {
+                    'from': self._who(g['from']),
+                    'to': self._who(g['to']),
+                    'kind': g['item'],
+                    't': f"S('{beat_name(bi)}') + {tg}",
+                    'f0': f"S('{beat_name(bi)}')",
+                    'live': self.scene_span(self.scene[bi]),
+                    'color': g.get('color'),
+                    'label': _label(g.get('label')),
+                }
+            )
         for k, pp in enumerate(people):
             where = f'{where0} person {k + 1}'
             role, slot = pp.get('role'), pp.get('at', 'center')
             if role not in self.cast:
-                self.bad(where, f'role {role!r} is not in the cast'); continue
+                self.bad(where, f'role {role!r} is not in the cast')
+                continue
             if role in here:
-                self.bad(where, f'{role} appears twice in one beat'); continue
+                self.bad(where, f'{role} appears twice in one beat')
+                continue
             if slot not in SLOTS:
-                self.bad(where, f'unknown slot {slot!r} (choose from: {", ".join(SLOTS)})'); continue
+                self.bad(where, f'unknown slot {slot!r} (choose from: {", ".join(SLOTS)})')
+                continue
             owner = used.get(slot) or self.people_at.get((self.scene[bi], slot))
             if owner:
-                self.bad(where, f'slot {slot} is taken by {owner}'); continue
+                self.bad(where, f'slot {slot} is taken by {owner}')
+                continue
             used[slot] = role
             p0 = self.place(spot, slot)
             here[role] = p0
@@ -336,12 +449,15 @@ class Plan:
             items, last = [], -1
             for j, a in enumerate(acts):
                 if not isinstance(a, list) or len(a) not in (2, 3):
-                    self.bad(f'{where} act {j + 1}', 'each act is ["<time>", "<action>", "<expression>"]'); continue
+                    self.bad(f'{where} act {j + 1}', 'each act is ["<time>", "<action>", "<expression>"]')
+                    continue
                 act, expr = a[1], a[2] if len(a) == 3 else 'neutral'
                 if act not in ACTS:
-                    self.bad(f'{where} act {j + 1}', f'unknown action {act!r} (choose from: {", ".join(ACTS)})'); continue
+                    self.bad(f'{where} act {j + 1}', f'unknown action {act!r} (choose from: {", ".join(ACTS)})')
+                    continue
                 if expr not in EXPR:
-                    self.bad(f'{where} act {j + 1}', f'unknown expression {expr!r} (choose from: {", ".join(EXPR)})'); continue
+                    self.bad(f'{where} act {j + 1}', f'unknown expression {expr!r} (choose from: {", ".join(EXPR)})')
+                    continue
                 t = self.time(f'{where} act {j + 1}', a[0], bi, 'local')
                 tv = self.seconds(a[0], bi)
                 if tv < last:
@@ -362,7 +478,7 @@ class Plan:
                         tp = self.place(spot, tgt.get('at', 'center'))
                         extra.append(f'gaze: [{tp[0]}, 1, {tp[2]}]')
             tk = pp.get('talk')
-            if isinstance(tk, list) and tk:   # talk windows [[from s, to s], ...] (beat-relative): the mouth moves only while this person speaks
+            if isinstance(tk, list) and tk:  # talk windows [[from s, to s], ...] (beat-relative): the mouth moves only while this person speaks
                 conds = ' || '.join(f'(lf >= {round(float(a) * 30)} && lf < {round(float(b) * 30)})' for a, b in tk)
                 extra.append(f'talk: {conds}')
             elif tk:
@@ -372,17 +488,21 @@ class Plan:
             if walk:
                 to = walk.get('to')
                 if to not in SLOTS:
-                    self.bad(f'{where} walk', f'unknown slot {to!r}'); continue
+                    self.bad(f'{where} walk', f'unknown slot {to!r}')
+                    continue
                 if to in used and used[to] != role:
-                    self.bad(f'{where} walk', f'slot {to} is taken by {used[to]}'); continue
+                    self.bad(f'{where} walk', f'slot {to} is taken by {used[to]}')
+                    continue
                 p1, secs = self.place(spot, to), float(walk.get('seconds', 1.5))
                 if not 0.6 <= secs <= 4:
                     self.bad(f'{where} walk', 'seconds must be 0.6-4')
                 t0 = self.time(f'{where} walk', walk.get('start', 'start'), bi, 'local')
                 used[to] = role
                 here[role] = p1
-                out.append(f"{{ const [p, w] = go(lf, {p0}, {p1}, {t0}, {round(secs * 30)}); P.push({{who: '{self._who(role)}' as any, p, ...walking({q}, w){ex}}}); }}")
-            elif g and role in (g['from'], g['to']) and slot in SLOTS:   # hand-over: both step in, then back
+                out.append(
+                    f"{{ const [p, w] = go(lf, {p0}, {p1}, {t0}, {round(secs * 30)}); P.push({{who: '{self._who(role)}' as any, p, ...walking({q}, w){ex}}}); }}"
+                )
+            elif g and role in (g['from'], g['to']) and slot in SLOTS:  # hand-over: both step in, then back
                 o = g['to'] if role == g['from'] else g['from']
                 po = self.place(spot, slot_of[o]) if slot_of.get(o) in SLOTS else p0
                 dx, dz = po[0] - p0[0], po[2] - p0[2]
@@ -398,7 +518,8 @@ class Plan:
         spot = SPOTS.get(beat.get('spot'))
         cam = beat.get('camera') or []
         if not cam:
-            self.bad(where0, 'needs at least one camera key'); return keys
+            self.bad(where0, 'needs at least one camera key')
+            return keys
         b = self.beats[bi]
         if b['end'] - b['start'] > 3.5 and len(cam) < 2:
             self.warn(where0, f'one camera key for {b["end"] - b["start"]:.1f} s: add a move on a word (kit: a move every ~2 s, never hold still)')
@@ -408,39 +529,49 @@ class Plan:
             where = f'{where0} camera {k + 1}'
             at = c.get('at', 'start')
             if k == 0 and new_take and at not in (None, 'start', 0):
-                self.bad(where, 'a new take (cut) starts at "start"'); at = 'start'
+                self.bad(where, 'a new take (cut) starts at "start"')
+                at = 'start'
             subs = []
             for s in c.get('on') or []:
                 kind, _, arg = s.rpartition(':') if ':' in s else ('', '', s)
                 if kind in ('', 'arms', 'hand'):
                     if arg not in here:
-                        self.bad(where, f'{arg!r} is not on stage in this beat'); continue
+                        self.bad(where, f'{arg!r} is not on stage in this beat')
+                        continue
                     subs.append((kind + ':' if kind else '') + self._who(arg))
                 elif kind == 'prop':
                     if arg not in props:
-                        self.bad(where, f'prop {arg!r} does not exist'); continue
+                        self.bad(where, f'prop {arg!r} does not exist')
+                        continue
                     subs.append('prop:' + arg)
                 else:
                     self.bad(where, f'subject {s!r}: use a role, "arms:<role>", "hand:<role>" or "prop:<name>"')
             if not subs:
-                self.bad(where, 'needs "on": [what the camera frames]'); continue
+                self.bad(where, 'needs "on": [what the camera frames]')
+                continue
             size = c.get('size', 'MS')
             if size not in SIZES:
-                self.bad(where, f'size must be one of {SIZES}'); continue
+                self.bad(where, f'size must be one of {SIZES}')
+                continue
             if spot and SIZES.index(size) > SIZES.index(spot['max']):
                 self.bad(where, f'{size} does not fit at {beat["spot"]} (widest: {spot["max"]})')
             ang, el, fov, push = float(c.get('angle', 0)), float(c.get('height', 4)), float(c.get('fov', 40)), float(c.get('push', 1.05))
-            if not -75 <= ang <= 75: self.bad(where, 'angle must be -75..75')
-            if not -10 <= el <= max_height(subs): self.bad(where, f'height must be -10..{max_height(subs)}' + ('' if max_height(subs) > 45 else ' (up to 80 when the key frames props only)'))
-            if not 25 <= fov <= 60: self.bad(where, 'fov must be 25..60')
-            if not 1.0 <= push <= 1.2: self.bad(where, 'push must be 1.0..1.2')
+            if not -75 <= ang <= 75:
+                self.bad(where, 'angle must be -75..75')
+            if not -10 <= el <= max_height(subs):
+                self.bad(where, f'height must be -10..{max_height(subs)}' + ('' if max_height(subs) > 45 else ' (up to 80 when the key frames props only)'))
+            if not 25 <= fov <= 60:
+                self.bad(where, 'fov must be 25..60')
+            if not 1.0 <= push <= 1.2:
+                self.bad(where, 'push must be 1.0..1.2')
             t = self.time(where, at, bi, 'real')
             tv = self.seconds(at, bi)
             opts = [f'push: {push}']
             if not (new_take and k == 0):
                 mv = c.get('move', 'arc')
                 if mv not in MOVES:
-                    self.bad(where, f'move must be one of {MOVES}'); mv = 'arc'
+                    self.bad(where, f'move must be one of {MOVES}')
+                    mv = 'arc'
                 opts += [f"move: '{mv}'", 'lead: 0.3', f"dur: {0.3 if mv == 'whip' else 0.8}"]
                 if last is not None and tv - last < 0.8:
                     self.bad(where, f'only {tv - last:.2f} s after the previous key: keys need 0.8 s (one move = 0.6-1 s)')
@@ -485,22 +616,34 @@ class Plan:
                 kicks.append(f"{{t: {self.time(f'beat {bi + 1} hit', beat['hit'], bi, 'real')}, a: 1, z: 0.02}}")
             for j, s in enumerate(beat.get('sfx') or []):
                 if not isinstance(s, list) or len(s) != 2 or s[1] not in SFX:
-                    self.bad(f'beat {bi + 1} sfx {j + 1}', f'each sound is ["<time>", "<one of {", ".join(SFX)}>"]'); continue
+                    self.bad(f'beat {bi + 1} sfx {j + 1}', f'each sound is ["<time>", "<one of {", ".join(SFX)}>"]')
+                    continue
                 self.time(f'beat {bi + 1} sfx {j + 1}', s[0], bi, 'real')
                 self.sfx.append([round(self.seconds(s[0], bi), 3), s[1]])
             prev_spot = beat.get('spot')
         n = len(takes)
         if n and (self.beats[-1]['end'] / n) < 3.0:
-            self.warn('takes', f'{n} takes in {self.beats[-1]["end"]:.0f} s (average {self.beats[-1]["end"] / n:.1f} s): the kit aims for ~4 s, cut only on a place/time change or a punchline')
+            self.warn(
+                'takes',
+                f'{n} takes in {self.beats[-1]["end"]:.0f} s (average {self.beats[-1]["end"] / n:.1f} s): the kit aims for ~4 s, cut only on a place/time change or a punchline',
+            )
         if self.problems:
             return None
-        return {'stage.ts': self._stage(cases), 'takes.ts': self._takes(takes, flashes, kicks), 'set.tsx': self._set(),
-                'solids.ts': self._solids(), 'look.ts': self._look(),
-                'tsconfig.json': (CODE / 'src/videos/_template/tsconfig.json').read_text(), 'ENGINE': 'engine v1\n',
-                'sfx.json': json.dumps(self.sfx), 'keymap.json': json.dumps(self.keymap)}
+        return {
+            'stage.ts': self._stage(cases),
+            'takes.ts': self._takes(takes, flashes, kicks),
+            'set.tsx': self._set(),
+            'solids.ts': self._solids(),
+            'look.ts': self._look(),
+            'tsconfig.json': (CODE / 'src/videos/_template/tsconfig.json').read_text(),
+            'ENGINE': 'engine v1\n',
+            'sfx.json': json.dumps(self.sfx),
+            'keymap.json': json.dumps(self.keymap),
+        }
 
     def _fail(self, msg):
-        self.problems.append(msg); return None
+        self.problems.append(msg)
+        return None
 
     # ---------- writers ----------
     def _stage(self, cases):
@@ -542,8 +685,10 @@ export function stage(f: number): Stage {{
         return '\n'.join(out)
 
     def _takes(self, takes, flashes, kicks):
-        props = ',\n  '.join(f"{p['name']}: [[{p['p'][0]}, {round(p['y0'] + p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
-                             for p in self.props)
+        props = ',\n  '.join(
+            f"{p['name']}: [[{p['p'][0]}, {round(p['y0'] + p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
+            for p in self.props
+        )
         tk = ',\n  '.join(f"{{name: '{t['name']}', why: {json.dumps(t['why'])}, keys: [\n    " + ',\n    '.join(t['keys']) + ']}' for t in takes)
         return f"""// GENERATED by engine/tools/plan.py from plan.json: edit the plan, not this file.
 import {{K, type Take, type Kick, type Whip, type Flash, type Props}} from '../../engine/camera/takes_api';
@@ -569,7 +714,7 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
 
     def _set(self):
         town, places = self._spots_used()
-        ks, last = [], None   # beat weather carries on like light, and falls only at outdoor beats
+        ks, last = [], None  # beat weather carries on like light, and falls only at outdoor beats
         for b in self.plan['beats']:
             last = b.get('weather') if b.get('weather') in WEATHERS else last
             ks.append(last if last in ('snow', 'rain') and outdoor(b.get('spot')) else '')
@@ -579,17 +724,28 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
         md = [p for p in self.props if not p['model'].startswith('thing/')]
         at = lambda p: [p['p'][0], p['y0'], p['p'][2]]
         ms = ',\n  '.join(f"{{name: '{p['model']}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in md)
-        ts = [f"{{kind: '{p['model'][6:]}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
-              + (f", color: {json.dumps(p['color'])}" if p.get('color') else '') + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
-              + f", {_live(p)}}}" for i, p in enumerate(th)]
+        ts = [
+            f"{{kind: '{p['model'][6:]}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
+            + (f", color: {json.dumps(p['color'])}" if p.get('color') else '')
+            + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
+            + f", {_live(p)}}}"
+            for i, p in enumerate(th)
+        ]
         ts += [f"{{kind: 'table', p: {p['p']}, ry: {round(p['ry'], 3)}, s: {TABLE_S}, count: 0, {_live(p)}}}" for p in self.props if p['y0']]
         ts = ',\n  '.join(ts)
-        hs = ',\n  '.join(f"{{from: '{h['from']}', to: '{h['to']}', kind: '{h['kind']}', t: {h['t']}, f0: {h['f0']}, f1: {_live(h).split('f1: ')[1]}"
-                           + (f", color: {json.dumps(h['color'])}" if h.get('color') else '') + (f", label: {json.dumps(h['label'])}" if h.get('label') else '') + '}'
-                           for h in self.held)
+        hs = ',\n  '.join(
+            f"{{from: '{h['from']}', to: '{h['to']}', kind: '{h['kind']}', t: {h['t']}, f0: {h['f0']}, f1: {_live(h).split('f1: ')[1]}"
+            + (f", color: {json.dumps(h['color'])}" if h.get('color') else '')
+            + (f", label: {json.dumps(h['label'])}" if h.get('label') else '')
+            + '}'
+            for h in self.held
+        )
         town_jsx = '<Set m={d} f={f} /><Town tod={tod} /><StreetClock hours={st.clock} />' if town else ''
-        imports = ("import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';\nimport {Town, StreetClock} from '../../engine/kits/downtown/town';\n" if town
-                   else "type Mats = null;\n")
+        imports = (
+            "import {useMats, Set, type Mats} from '../../engine/kits/grocery/store';\nimport {Town, StreetClock} from '../../engine/kits/downtown/town';\n"
+            if town
+            else "type Mats = null;\n"
+        )
         return f"""// GENERATED by engine/tools/plan.py from plan.json: edit the plan, not this file.
 import React from 'react';
 import * as THREE from 'three';
@@ -625,16 +781,19 @@ export const SetAfter: React.FC<P> = () => null;
         for bi, b in enumerate(self.plan['beats']):
             t = b.get('light') if b.get('light') in TODS else (last or 'day')
             if t != last:
-                tod.append(f"[R.{beat_name(bi)}, '{t}']"); last = t
+                tod.append(f"[R.{beat_name(bi)}, '{t}']")
+                last = t
             e = b.get('edit')
             if bi > 0 and e == 'dissolve':
                 dz.append(f"[R.{beat_name(bi)}, {int(b.get('edit_frames', 4))}]")
-            if bi > 0 and e == 'through':   # pass-through (G6): the old shot pushes in and fades, the new one lands from a zoom
+            if bi > 0 and e == 'through':  # pass-through (G6): the old shot pushes in and fades, the new one lands from a zoom
                 dz.append(f"[R.{beat_name(bi)}, 9, 1]")
-            rl = b.get('relight')   # in-beat relight (blueprint G6): the light changes mid-shot over an 8-frame dissolve
+            rl = b.get('relight')  # in-beat relight (blueprint G6): the light changes mid-shot over an 8-frame dissolve
             if isinstance(rl, dict) and rl.get('light') in TODS and rl['light'] != t:
                 off = max(0.1, self.seconds(rl.get('at', 'start'), bi) - self.beats[bi]['start'])
-                tod.append(f"[R.{beat_name(bi)} + {off:.2f}, '{rl['light']}']"); dz.append(f"[R.{beat_name(bi)} + {off:.2f}, 8]"); last = rl['light']
+                tod.append(f"[R.{beat_name(bi)} + {off:.2f}, '{rl['light']}']")
+                dz.append(f"[R.{beat_name(bi)} + {off:.2f}, 8]")
+                last = rl['light']
         cap = 'false' if self.plan.get('captions') is False else 'true'
         return f"""// GENERATED by engine/tools/plan.py: light per beat, soft edits, caption switch.
 import type {{Tod}} from '../../engine/look/look';
@@ -650,8 +809,11 @@ export const CAPTIONS = {cap};
     def _solids(self):
         town, places = self._spots_used()
         town, places = 'true' if town else 'false', json.dumps(places)
-        boxes = ',\n  '.join(f"[{p['p'][0] - p['foot'][0] / 2:.3f}, {p['p'][0] + p['foot'][0] / 2:.3f}, 0, {p['foot'][1]:.3f}, "
-                             f"{p['p'][2] - p['foot'][2] / 2:.3f}, {p['p'][2] + p['foot'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]" for p in self.props)
+        boxes = ',\n  '.join(
+            f"[{p['p'][0] - p['foot'][0] / 2:.3f}, {p['p'][0] + p['foot'][0] / 2:.3f}, 0, {p['foot'][1]:.3f}, "
+            f"{p['p'][2] - p['foot'][2] / 2:.3f}, {p['p'][2] + p['foot'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]"
+            for p in self.props
+        )
         return f"""// GENERATED by engine/tools/plan.py from plan.json: solids for the checkers (town + the plan's props) and gate waivers.
 import {{townSolids}} from '../../engine/kits/downtown/townData';
 import {{storeSolids}} from '../../engine/kits/grocery/storeData';
@@ -716,7 +878,7 @@ def place_spots(line, spots_used):
     e = place_named(line)
     if not e:
         return None, None
-    out = e.get('out') if e.get('out') and _world_of(e['out']) in (world, 'both') else None   # the outside view of this world only
+    out = e.get('out') if e.get('out') and _world_of(e['out']) in (world, 'both') else None  # the outside view of this world only
     allowed = list(e[world]) + ([out] if out else [])
     if out and _OUT_RE.search(line.lower()):
         allowed = [out] + [s for s in allowed if s != out]
@@ -733,7 +895,7 @@ def _nearest_free(want, taken, allowed=None):
 def _model(name):
     name = str(name or '').strip().replace(' ', '_')
     if NOT_PROPS.search('/' + name.split('/')[-1].lower()):
-        return None   # a building part: dropped, never fuzzy-matched to something else
+        return None  # a building part: dropped, never fuzzy-matched to something else
     if name in MODEL_INDEX:
         return name
     low = {k.lower(): k for k in MODEL_INDEX}
@@ -759,7 +921,7 @@ def _prop_half(model, scale, turn=0):
     return max(_prop_extent(model, scale, turn))
 
 
-BACK_HALF = (1.2, 0.6)   # what fits in a back slot (half width, half depth) without reaching the front row
+BACK_HALF = (1.2, 0.6)  # what fits in a back slot (half width, half depth) without reaching the front row
 
 
 def normalize(plan, beats):
@@ -774,18 +936,24 @@ def normalize(plan, beats):
     B = [b if isinstance(b, dict) else {} for b in P['beats']]
     n = len(beats)
     if len(B) > n:
-        fix('beats', f'{len(B)} beats for {n} script lines: dropped the extra ones'); B = B[:n]
+        fix('beats', f'{len(B)} beats for {n} script lines: dropped the extra ones')
+        B = B[:n]
     while len(B) < n:
         fix('beats', f'beat {len(B) + 1} was missing: continues the previous beat')
         prev = copy.deepcopy(B[-1]) if B else {}
-        B.append({'spot': prev.get('spot', 'street'), 'people': prev.get('people', []),
-                  'camera': [{'at': 'start', 'on': [p['role'] for p in prev.get('people', []) if isinstance(p, dict) and p.get('role')][:1] or [], 'size': 'MS'}]})
+        B.append(
+            {
+                'spot': prev.get('spot', 'street'),
+                'people': prev.get('people', []),
+                'camera': [{'at': 'start', 'on': [p['role'] for p in prev.get('people', []) if isinstance(p, dict) and p.get('role')][:1] or [], 'size': 'MS'}],
+            }
+        )
 
     # ---- cast: roles -> unique, real characters
     cast, used = {}, set()
     for role, who in (P.get('cast') or {}).items() if isinstance(P.get('cast'), dict) else []:
         cast[str(role)] = who
-    for b in B:   # roles used in beats but missing from the cast
+    for b in B:  # roles used in beats but missing from the cast
         for p in b.get('people') or []:
             if isinstance(p, dict) and p.get('role') and p['role'] not in cast:
                 cast[p['role']] = p['role']
@@ -795,11 +963,14 @@ def normalize(plan, beats):
         if w is None or w in used:
             w2 = next((x for x in WHO if x not in used), None)
             if w2 is None:
-                fix(f'cast {role}', 'no characters left: role dropped'); continue
-            fix(f'cast {role}', f'{who!r} {"is taken" if w in used else "is not a character"}: plays {w2}'); w = w2
+                fix(f'cast {role}', 'no characters left: role dropped')
+                continue
+            fix(f'cast {role}', f'{who!r} {"is taken" if w in used else "is not a character"}: plays {w2}')
+            w = w2
         elif w != who:
             fix(f'cast {role}', f'{who!r} -> {w}')
-        used.add(w); clean_cast[role] = w
+        used.add(w)
+        clean_cast[role] = w
 
     # ---- props first pass: which slots people use at each spot (people keep their slots, props move)
     spots_of = []
@@ -815,10 +986,14 @@ def normalize(plan, beats):
         line = ' '.join(str(w[0]) for w in (beats[i].get('words') or [])) if i < len(beats) else ''
         e, allowed = place_spots(line, spots_of)
         if allowed and spots_of[i] not in allowed:
-            fix(f'beat {i + 1}', f'the line names {e["said"]!r}: spot {spots_of[i]} -> {allowed[0]}'); spots_of[i] = allowed[0]
+            fix(f'beat {i + 1}', f'the line names {e["said"]!r}: spot {spots_of[i]} -> {allowed[0]}')
+            spots_of[i] = allowed[0]
         elif not e and i > 0 and spots_of[i] == 'street' and spots_of[i - 1] != 'street' and not _STREET_RE.search(line.lower()):
-            fix(f'beat {i + 1}', f'nothing in the line is in the street: stays at {spots_of[i - 1]}'); spots_of[i] = spots_of[i - 1]
-    scene_of = scenes(spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve', 'through') for b in B] if plan.get('scene_on_cut') else None)   # props live in one scene
+            fix(f'beat {i + 1}', f'nothing in the line is in the street: stays at {spots_of[i - 1]}')
+            spots_of[i] = spots_of[i - 1]
+    scene_of = scenes(
+        spots_of, [b.get('cut') is True or b.get('edit') in ('cut', 'dissolve', 'through') for b in B] if plan.get('scene_on_cut') else None
+    )  # props live in one scene
     person_slots = {}
     for i, b in enumerate(B):
         for p in b.get('people') or []:
@@ -850,25 +1025,32 @@ def normalize(plan, beats):
                 pr = {**pr, 'model': 'thing/' + str(pr['thing'])}
             model = _model(pr.get('model'))
             if not model:
-                fix(where, f'unknown model {pr.get("model")!r}: dropped'); continue
+                fix(where, f'unknown model {pr.get("model")!r}: dropped')
+                continue
             if model != pr.get('model'):
                 fix(where, f'model {pr.get("model")!r} -> {model}')
             kind = model[6:] if model.startswith('thing/') else None
             if kind in given.get(scene_of[i], set()):
-                fix(where, f'{model} is handed over in this scene ("give"): it is in a hand, not placed in the world'); continue
+                fix(where, f'{model} is handed over in this scene ("give"): it is in a hand, not placed in the world')
+                continue
             brand = pr.get('name') == 'brand' or (kind in LABELLED and _label(pr.get('label')))
-            subject = not any(isinstance(q, dict) and q.get('role') for q in b.get('people') or []) and not props   # an insert: the object IS the shot
+            subject = not any(isinstance(q, dict) and q.get('role') for q in b.get('people') or []) and not props  # an insert: the object IS the shot
             if not brand and not subject and not _words_of(model) & scene_words.get(scene_of[i], set()):
-                fix(where, f'{model}: no line of this scene names it: dropped (props are only the objects the lines name)'); continue
+                fix(where, f'{model}: no line of this scene names it: dropped (props are only the objects the lines name)')
+                continue
             seen = model_scenes.setdefault(model, set())
-            if scene_of[i] not in seen and len(seen) >= MAX_MODEL_SCENES and not (model.startswith('thing/') and (pr.get('label') or pr.get('story'))):   # the story's product / a thing the script names may recur
-                fix(where, f'{model} is already in {len(seen)} scenes: dropped (vary the props)'); continue
+            if (
+                scene_of[i] not in seen and len(seen) >= MAX_MODEL_SCENES and not (model.startswith('thing/') and (pr.get('label') or pr.get('story')))
+            ):  # the story's product / a thing the script names may recur
+                fix(where, f'{model} is already in {len(seen)} scenes: dropped (vary the props)')
+                continue
             seen.add(scene_of[i])
             raw = re.sub(r'[^a-z0-9_]', '_', str(pr.get('name') or model.split('/')[1]).lower()).strip('_') or 'prop'
             name = re.sub(r'^[^a-z]+', '', raw)[:18] or 'prop'
             base, c = name, 2
             while name in prop_names:
-                name = f'{base}_{c}'; c += 1
+                name = f'{base}_{c}'
+                c += 1
             if name != pr.get('name'):
                 fix(where, f'name {pr.get("name")!r} -> {name}')
             rename[str(pr.get('name'))] = name
@@ -888,11 +1070,13 @@ def normalize(plan, beats):
             if slot is None and big:
                 slot = _nearest_free(want, taken)
             if slot is None:
-                fix(where, f'no free slot left at {spot}: {name} dropped'); continue
+                fix(where, f'no free slot left at {spot}: {name} dropped')
+                continue
             hw, hd = _prop_extent(model, scale, turn)
             lim = BACK_HALF if slot.startswith('back') else (MAX_PROP_HALF, MAX_PROP_HALF)
             if hw > lim[0] or hd > lim[1]:
-                s0 = scale; scale = round(scale * min(lim[0] / hw, lim[1] / hd), 2)
+                s0 = scale
+                scale = round(scale * min(lim[0] / hw, lim[1] / hd), 2)
                 fix(where, f'{model} is too big for slot {slot}: scale {s0} -> {scale}')
             if slot != pr.get('at'):
                 fix(where, f'slot {pr.get("at")!r} -> {slot}' + (' (taken)' if pr.get('at') in taken else ''))
@@ -941,13 +1125,16 @@ def normalize(plan, beats):
             where = f'{where0} person {j + 1}'
             role = p.get('role')
             if role not in clean_cast:
-                fix(where, f'role {role!r} has no character: dropped'); continue
+                fix(where, f'role {role!r} has no character: dropped')
+                continue
             if role in here:
-                fix(where, f'{role} twice in one beat: second one dropped'); continue
+                fix(where, f'{role} twice in one beat: second one dropped')
+                continue
             want = p.get('at') if p.get('at') in SLOTS else (_closest(p.get('at'), SLOTS, 0.5) or 'center')
             slot = want if want not in taken else _nearest_free(want, taken)
             if slot is None:
-                fix(where, f'no free slot: {role} dropped'); continue
+                fix(where, f'no free slot: {role} dropped')
+                continue
             if slot != p.get('at'):
                 fix(where, f'slot {p.get("at")!r} -> {slot}')
             taken.add(slot)
@@ -956,7 +1143,7 @@ def normalize(plan, beats):
             for a in p.get('acts') or []:
                 if isinstance(a, (list, tuple)) and len(a) in (2, 3):
                     act = a[1] if a[1] in ACTS else _closest(a[1], ACTS) or 'idle'
-                    ex = (a[2] if len(a) == 3 else 'neutral')
+                    ex = a[2] if len(a) == 3 else 'neutral'
                     ex = ex if ex in EXPR else _closest(ex, EXPR) or 'neutral'
                     if act != a[1] or (len(a) == 3 and ex != a[2]):
                         fix(where, f'act {list(a)} -> [{act}, {ex}]')
@@ -986,7 +1173,8 @@ def normalize(plan, beats):
             people.append(q)
         for q in people:
             if q['look'] not in ('cam', 'auto') and q['look'] not in here:
-                fix(f'{where0} {q["role"]}', f'look {q["look"]!r} -> auto'); q['look'] = 'auto'
+                fix(f'{where0} {q["role"]}', f'look {q["look"]!r} -> auto')
+                q['look'] = 'auto'
         g = _give(b.get('give'), here, beats[i], fix, f'{where0} give')
         if g:
             b2['give'] = g
@@ -1017,19 +1205,28 @@ def normalize(plan, beats):
             if not on:
                 on = [p['role'] for p in people][:2] or [f'prop:{n_}' for n_ in prop_at.get(scene_of[i], {}).values()][:1]
                 if not on:
-                    fix(where, 'nothing to frame: key dropped'); continue
+                    fix(where, 'nothing to frame: key dropped')
+                    continue
                 fix(where, f'framing -> {on}')
             size = str(c.get('size', 'MS')).upper()
             size = size if size in SIZES else 'MS'
             if SIZES.index(size) > mx:
-                fix(where, f'{size} does not fit at {spot}: {SPOTS[spot]["max"]}'); size = SIZES[mx]
+                fix(where, f'{size} does not fit at {spot}: {SPOTS[spot]["max"]}')
+                size = SIZES[mx]
             num = lambda k, d, lo, hi: min(hi, max(lo, float(c.get(k, d)) if isinstance(c.get(k, d), (int, float)) else d))
-            k2 = {'at': _fix_time(c.get('at', 'start'), beats[i], fix, where), 'on': on, 'size': size,
-                  'angle': num('angle', 0, -75, 75), 'height': num('height', 4, -10, max_height(on)), 'fov': num('fov', 40, 25, 60),
-                  'push': num('push', 1.05, 1.0, 1.2)}
+            k2 = {
+                'at': _fix_time(c.get('at', 'start'), beats[i], fix, where),
+                'on': on,
+                'size': size,
+                'angle': num('angle', 0, -75, 75),
+                'height': num('height', 4, -10, max_height(on)),
+                'fov': num('fov', 40, 25, 60),
+                'push': num('push', 1.05, 1.0, 1.2),
+            }
             lying = {p_['role'] for p_ in people if any(isinstance(a, (list, tuple)) and len(a) > 1 and a[1] == 'lie' for a in p_.get('acts') or [])}
             if lying & {o_.split(':')[-1] for o_ in on} and k2['height'] < 12:
-                fix(where, 'framing someone lying down: height 12 (looking down at them)'); k2['height'] = 12.0
+                fix(where, 'framing someone lying down: height 12 (looking down at them)')
+                k2['height'] = 12.0
             mv = str(c.get('move', 'arc'))
             k2['move'] = mv if mv in MOVES else 'arc'
             if c.get('roll'):
@@ -1041,27 +1238,35 @@ def normalize(plan, beats):
         for k in keys:
             t = _secs(k['at'], beats[i])
             if kept and t - _secs(kept[-1]['at'], beats[i]) < 0.8:
-                fix(where0, f'camera key at {t - beats[i]["start"]:.1f} s is under 0.8 s after the previous one: dropped'); continue
+                fix(where0, f'camera key at {t - beats[i]["start"]:.1f} s is under 0.8 s after the previous one: dropped')
+                continue
             kept.append(k)
         if not kept:
             on = [p['role'] for p in people][:2] or [f'prop:{n_}' for n_ in prop_at.get(scene_of[i], {}).values()][:1]
             if on:
-                fix(where0, 'no camera key: added one'); kept = [{'at': 'start', 'on': on, 'size': SIZES[min(3, mx)], 'angle': 10, 'height': 4,
-                                                                 'fov': 40, 'push': 1.05, 'move': 'arc'}]
+                fix(where0, 'no camera key: added one')
+                kept = [{'at': 'start', 'on': on, 'size': SIZES[min(3, mx)], 'angle': 10, 'height': 4, 'fov': 40, 'push': 1.05, 'move': 'arc'}]
         if kept and new_take and kept[0]['at'] != 'start':
-            fix(where0, 'a new take starts at "start"'); kept[0]['at'] = 'start'
+            fix(where0, 'a new take starts at "start"')
+            kept[0]['at'] = 'start'
         if kept and not new_take and kept[0]['at'] != 'start' and clean_beats and clean_beats[-1]['camera']:
             gone = [x for x in clean_beats[-1]['camera'][-1]['on'] if x.split(':')[-1] not in here and not x.startswith('prop:')]
-            if gone:   # the camera would keep framing someone who left at the beat change
-                fix(where0, f'{gone} left at the beat change: the first camera key moves to "start"'); kept[0]['at'] = 'start'
+            if gone:  # the camera would keep framing someone who left at the beat change
+                fix(where0, f'{gone} left at the beat change: the first camera key moves to "start"')
+                kept[0]['at'] = 'start'
         b2['camera'] = kept
         if not kept:
             fix(where0, 'nothing to film: the beat continues the previous one')
             if clean_beats:
-                b2 = copy.deepcopy(clean_beats[-1]); b2['props'] = []; b2['cut'] = b2['flash'] = False; b2.pop('edit', None); b2.pop('give', None)
-                for q in b2['people']:   # the acting carries on as it ended (its times belonged to the other line)
+                b2 = copy.deepcopy(clean_beats[-1])
+                b2['props'] = []
+                b2['cut'] = b2['flash'] = False
+                b2.pop('edit', None)
+                b2.pop('give', None)
+                for q in b2['people']:  # the acting carries on as it ended (its times belonged to the other line)
                     q['acts'] = [['start', q['acts'][-1][1] if q['acts'][-1][1] not in ('give', 'take') else 'hold', q['acts'][-1][2]]]
-                    q.pop('walk', None); q.pop('talk', None)
+                    q.pop('walk', None)
+                    q.pop('talk', None)
                 b2['camera'] = [dict(b2['camera'][-1], at='start')] if b2['camera'] else []
         # sound + hits
         sfx = []
@@ -1071,7 +1276,8 @@ def normalize(plan, beats):
                 if nm and nm != s_[1]:
                     fix(where0, f'sound {s_[1]!r} -> {nm}')
                 if nm:
-                    sfx.append([_fix_time(s_[0], beats[i], fix, where0), nm]); continue
+                    sfx.append([_fix_time(s_[0], beats[i], fix, where0), nm])
+                    continue
             fix(where0, f'sound {s_!r}: dropped')
         b2['sfx'] = sfx
         if b.get('hit'):
@@ -1080,10 +1286,31 @@ def normalize(plan, beats):
     out = {'cast': clean_cast, 'beats': clean_beats}
     if plan.get('scene_on_cut'):
         out['scene_on_cut'] = True
-    if isinstance(plan.get('costumes'), dict):   # per-video clothes: only known Look fields, simple values
-        ok = {'outfit', 'hat', 'hatCol', 'hatBand', 'main', 'second', 'accent', 'pants', 'apron', 'glasses', 'mustache', 'mask', 'lungi', 'check', 'dupatta', 'hair', 'hairStyle'}
-        out['costumes'] = {r: {k: v for k, v in c.items() if k in ok and isinstance(v, (str, bool))} for r, c in plan['costumes'].items()
-                           if r in clean_cast and isinstance(c, dict)}
+    if isinstance(plan.get('costumes'), dict):  # per-video clothes: only known Look fields, simple values
+        ok = {
+            'outfit',
+            'hat',
+            'hatCol',
+            'hatBand',
+            'main',
+            'second',
+            'accent',
+            'pants',
+            'apron',
+            'glasses',
+            'mustache',
+            'mask',
+            'lungi',
+            'check',
+            'dupatta',
+            'hair',
+            'hairStyle',
+        }
+        out['costumes'] = {
+            r: {k: v for k, v in c.items() if k in ok and isinstance(v, (str, bool))}
+            for r, c in plan['costumes'].items()
+            if r in clean_cast and isinstance(c, dict)
+        }
     if plan.get('captions') is False:
         out['captions'] = False
     return out, fixes
@@ -1099,7 +1326,8 @@ def _give(g, here, beat, fix, where):
     fr = g.get('from') if g.get('from') in here else _closest(g.get('from'), here, 0.6)
     to = g.get('to') if g.get('to') in here else _closest(g.get('to'), here, 0.6)
     if not item or not fr or not to or fr == to:
-        fix(where, f'{g} needs two different people of this beat and a hand item ({", ".join(HAND)}): dropped'); return None
+        fix(where, f'{g} needs two different people of this beat and a hand item ({", ".join(HAND)}): dropped')
+        return None
     if item != it:
         fix(where, f'item {it!r} -> {item}')
     at = _fix_time(g.get('at', 'start'), beat, fix, where)
@@ -1115,7 +1343,9 @@ def _give(g, here, beat, fix, where):
         if q.pop('walk', None):
             fix(where, f'{q["role"]} walks: dropped (a hand-over needs both standing)')
     eg, er = ex(G['acts'], tw), ex(Rq['acts'], tw + 0.5)
-    G['acts'] = [[0, 'hold', eg], [s(tw - 0.6), 'give', eg], [s(tw + 0.7), 'idle', eg]] + [a for a in G['acts'] if _secs(a[0], beat) - beat['start'] > tw + 1.0 and a[1] not in ('give', 'take', 'hold')]
+    G['acts'] = [[0, 'hold', eg], [s(tw - 0.6), 'give', eg], [s(tw + 0.7), 'idle', eg]] + [
+        a for a in G['acts'] if _secs(a[0], beat) - beat['start'] > tw + 1.0 and a[1] not in ('give', 'take', 'hold')
+    ]
     Rq['acts'] = [a for a in Rq['acts'] if _secs(a[0], beat) - beat['start'] < tw - 0.8] + [[s(tw - 0.4), 'take', er], [s(tw + 0.4), 'hold', er]]
     G['look'], Rq['look'] = to, fr
     out = {'from': fr, 'to': to, 'item': item, 'at': at}
@@ -1145,7 +1375,8 @@ def _fix_time(t, beat, fix, where):
         v = float(t)
         if not 0 <= v < dur:
             v2 = round(min(max(v, 0), max(0, dur - 0.3)), 2)
-            fix(where, f'{v} s is outside the beat ({dur:.1f} s): {v2}'); v = v2
+            fix(where, f'{v} s is outside the beat ({dur:.1f} s): {v2}')
+            v = v2
         return v
     m = re.fullmatch(r'\s*(?:word:)?\s*(.+?)(?:#(\d+))?\s*', str(t))
     w, k = m.group(1), int(m.group(2) or 1)
@@ -1155,8 +1386,10 @@ def _fix_time(t, beat, fix, where):
     best = difflib.get_close_matches(norm(w), words, n=1, cutoff=0.6)
     if best:
         orig = beat['words'][words.index(best[0])][0]
-        fix(where, f'word {w!r} -> {orig!r}'); return f'word:{orig}'
-    fix(where, f'{w!r} is not said in this beat: at the beat start'); return 'start'
+        fix(where, f'word {w!r} -> {orig!r}')
+        return f'word:{orig}'
+    fix(where, f'{w!r} is not said in this beat: at the beat start')
+    return 'start'
 
 
 def compile_plan(plan, vdir, waivers=None, repair=True):

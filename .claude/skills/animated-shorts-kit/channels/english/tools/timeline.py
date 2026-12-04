@@ -10,6 +10,7 @@ Hindi skill). Rules from profiles.json camera (measured on this family):
 
   python3 tools/timeline.py script.json words.json|--estimate out.json
 """
+
 import json
 import re
 import sys
@@ -57,13 +58,21 @@ def build(script, words):
     R = ref(script["reference"])
     sc, wb = script["scenes"], words["beats"]
     end = s2f(wb[-1]["end_s"] + 0.3)
-    beats = [{"i": i, "slot": s["slot"], "people": s["people"], "start_f": 0 if i == 0 else s2f(b["start_s"]),
-              "end_f": s2f(wb[i + 1]["start_s"]) if i + 1 < len(wb) else end} for i, (s, b) in enumerate(zip(sc, wb))]
+    beats = [
+        {
+            "i": i,
+            "slot": s["slot"],
+            "people": s["people"],
+            "start_f": 0 if i == 0 else s2f(b["start_s"]),
+            "end_f": s2f(wb[i + 1]["start_s"]) if i + 1 < len(wb) else end,
+        }
+        for i, (s, b) in enumerate(zip(sc, wb))
+    ]
     for b in beats:
         b["start_s"], b["end_s"] = round(b["start_f"] / FPS, 3), round(b["end_f"] / FPS, 3)
     edits = [0] + [b["start_f"] for b, s in zip(beats, sc) if b["i"] and s.get("edit_in", "none") != "none"]
     whips = {}
-    for b, s in zip(beats, sc):            # a camera key with move 'whip' is a whip-pan edit ending on its word
+    for b, s in zip(beats, sc):  # a camera key with move 'whip' is a whip-pan edit ending on its word
         for c in s.get("camera", []):
             if c["move"] == "whip" and c["at"] != "start":
                 f = s2f(wtime(wb[b["i"]]["words"], c["at"], 0))
@@ -85,9 +94,11 @@ def build(script, words):
                 keys.append({"f": f, "shot": c["shot"], "move": c["move"], "on": c["on"], "scale": SCALE[c["shot"]], "beat": b["i"]})
         keys.sort(key=lambda k: k["f"])
         if not keys or keys[0]["f"] > a:
-            keys.insert(0, {"f": a, "shot": keys[0]["shot"] if keys else "MS", "move": "creep", "on": "-", "scale": keys[0]["scale"] if keys else 1.15, "beat": bi})
+            keys.insert(
+                0, {"f": a, "shot": keys[0]["shot"] if keys else "MS", "move": "creep", "on": "-", "scale": keys[0]["scale"] if keys else 1.15, "beat": bi}
+            )
         out = []
-        for k in keys:          # each key is the END of a move of 0.6-1.5 s that started before it
+        for k in keys:  # each key is the END of a move of 0.6-1.5 s that started before it
             if out:
                 lead = min(s2f(1.5), max(s2f(0.6), (k["f"] - out[-1]["f"]) // 2))
                 start = max(out[-1]["f"], k["f"] - lead)
@@ -96,8 +107,20 @@ def build(script, words):
                 k = {**k, "ease": {"peak_frac": PROFILES["camera"]["velocity_peak_frac"]}}
             out.append(k)
         out.append({**out[-1], "f": z, "move": "creep", "scale": round(out[-1]["scale"] * (1 + 0.01 * (z - out[-1]["f"]) / FPS), 3)})
-        shots.append({"id": f"s{n + 1:02d}", "beat": bi, "start_f": a, "end_f": z, "set": sc[bi]["set"], "light": sc[bi]["light"],
-                      "shot": out[0]["shot"], "move": "travel", "transition_in": {"kind": kind, "frames": EDIT_FR.get(kind, 0)}, "camera_keys": out})
+        shots.append(
+            {
+                "id": f"s{n + 1:02d}",
+                "beat": bi,
+                "start_f": a,
+                "end_f": z,
+                "set": sc[bi]["set"],
+                "light": sc[bi]["light"],
+                "shot": out[0]["shot"],
+                "move": "travel",
+                "transition_in": {"kind": kind, "frames": EDIT_FR.get(kind, 0)},
+                "camera_keys": out,
+            }
+        )
     caps = []
     for b in wb:
         cur = []
@@ -110,18 +133,41 @@ def build(script, words):
             caps.append(cur)
     captions = []
     for c, nxt in zip(caps, caps[1:] + [None]):
-        captions.append({"start_f": s2f(c[0]["s"]), "end_f": s2f(nxt[0]["s"]) if nxt else end, "style": "shadow_lower",
-                         "words": [{"w": x["w"], "start_f": s2f(x["s"]), "end_f": s2f(x["e"])} for x in c]})
+        captions.append(
+            {
+                "start_f": s2f(c[0]["s"]),
+                "end_f": s2f(nxt[0]["s"]) if nxt else end,
+                "style": "shadow_lower",
+                "words": [{"w": x["w"], "start_f": s2f(x["s"]), "end_f": s2f(x["e"])} for x in c],
+            }
+        )
     ovs, acting, sfx = [], [], []
     for b, s in zip(beats, sc):
         ws = wb[b["i"]]["words"]
         for k, o in enumerate(s.get("overlays", [])):
             f = b["start_f"] if o["at"] == "start" else s2f(wtime(ws, o["at"], 0))
-            ovs.append({"id": f"o{b['i'] + 1:02d}_{k}", "kind": o["kind"], "beat": b["i"], "enter_f": f,
-                        "enter_frames": PROFILES["animation"][f"{o['kind']}_enter_frames"], "exit_f": b["end_f"], "region": "near_target" if o["kind"] == "label" else "upper",
-                        **{x: o[x] for x in ("text", "arrow", "target", "speaker") if x in o}})
+            ovs.append(
+                {
+                    "id": f"o{b['i'] + 1:02d}_{k}",
+                    "kind": o["kind"],
+                    "beat": b["i"],
+                    "enter_f": f,
+                    "enter_frames": PROFILES["animation"][f"{o['kind']}_enter_frames"],
+                    "exit_f": b["end_f"],
+                    "region": "near_target" if o["kind"] == "label" else "upper",
+                    **{x: o[x] for x in ("text", "arrow", "target", "speaker") if x in o},
+                }
+            )
         for a in s.get("acting", []):
-            acting.append({"who": a["who"], "f": b["start_f"] if a["at"] == "start" else s2f(wtime(ws, a["at"], 0)), "pose": a["pose"], "expression": a["expression"], "beat": b["i"]})
+            acting.append(
+                {
+                    "who": a["who"],
+                    "f": b["start_f"] if a["at"] == "start" else s2f(wtime(ws, a["at"], 0)),
+                    "pose": a["pose"],
+                    "expression": a["expression"],
+                    "beat": b["i"],
+                }
+            )
         for at, name in s.get("sfx", []):
             sfx.append({"f": b["start_f"] if at == "start" else s2f(wtime(ws, at, 0)), "name": name, "gain_db": -10, "beat": b["i"]})
         if s.get("edit_in") == "dissolve":
@@ -134,24 +180,43 @@ def build(script, words):
             music.append({"f": b["start_f"], "cue": cue[0], "gain_db": bed + cue[1]})
     total = end + s2f(PROFILES["channel"]["outro_seconds"])
     music.append({"f": end, "cue": "outro", "gain_db": bed + 2})
-    return {"reference": R["id"], "fps": FPS, "frame": PROFILES["frame"], "duration_f": total, "duration_s": round(total / FPS, 3),
-            "voice_source": words["source"], "beats": beats, "captions": captions, "shots": shots, "overlays": ovs, "acting": acting,
-            "sfx": sorted(sfx, key=lambda x: x["f"]), "music": music, "mood": music_mood(script), "brand": {"handle": PROFILES["channel"]["corner_handle"]},
-            "outro": outro_of(script, end, total)}
+    return {
+        "reference": R["id"],
+        "fps": FPS,
+        "frame": PROFILES["frame"],
+        "duration_f": total,
+        "duration_s": round(total / FPS, 3),
+        "voice_source": words["source"],
+        "beats": beats,
+        "captions": captions,
+        "shots": shots,
+        "overlays": ovs,
+        "acting": acting,
+        "sfx": sorted(sfx, key=lambda x: x["f"]),
+        "music": music,
+        "mood": music_mood(script),
+        "brand": {"handle": PROFILES["channel"]["corner_handle"]},
+        "outro": outro_of(script, end, total),
+    }
 
 
 def music_mood(script):
     """the bed's mood from the STORY (spec 8.1): the script's mood word + what its scenes are about -> compose_bed.py mood"""
     t = " ".join([str(script.get("mood", ""))] + [str(x.get("visual", "")) + " " + str(x.get("line", "")) for x in script.get("scenes", [])]).lower()
     m = str(script.get("mood", "")).lower()
-    for mood, words in (("tense", ("tense", "heist", "robber", "thief", "chase", "danger", "threat", "crisis", "chor", "daku")),
-                        ("mystery", ("mystery", "eerie", "secret", "strange", "grave", "ghost", "rahasya")),
-                        ("dramatic", ("dramatic", "storm", "disaster", "war", "loss", "tragic")),
-                        ("calm", ("calm", "heartwarming", "gentle", "wholesome", "peaceful"))):
+    for mood, words in (
+        ("tense", ("tense", "heist", "robber", "thief", "chase", "danger", "threat", "crisis", "chor", "daku")),
+        ("mystery", ("mystery", "eerie", "secret", "strange", "grave", "ghost", "rahasya")),
+        ("dramatic", ("dramatic", "storm", "disaster", "war", "loss", "tragic")),
+        ("calm", ("calm", "heartwarming", "gentle", "wholesome", "peaceful")),
+    ):
         if any(w in m for w in words):
             return mood
-    for mood, words in (("tense", ("robber", "thief", "heist", "masked", "chor", "daku")), ("mystery", ("grave", "ghost", "secret")),
-                        ("dramatic", ("storm", "shipwreck", "flood"))):
+    for mood, words in (
+        ("tense", ("robber", "thief", "heist", "masked", "chor", "daku")),
+        ("mystery", ("grave", "ghost", "secret")),
+        ("dramatic", ("storm", "shipwreck", "flood")),
+    ):
         if sum(t.count(w) for w in words) >= 2:
             return mood
     return "upbeat"
@@ -160,8 +225,13 @@ def music_mood(script):
 def outro_of(script, start, total):
     """the end card: the story's own comment question (script.comment_hook) + like/follow + the outrichguy.com card"""
     hook = (script.get("comment_hook") or "").strip() or fallback_hook(script)
-    return {"start_f": start, "end_f": total, "caption": PROFILES["channel"]["outro_caption"], "hook": hook,
-            "spoken": hook if len(hook.split()) > 7 else f"{hook} {PROFILES['channel']['outro_spoken']}"}   # fits the 4 s card
+    return {
+        "start_f": start,
+        "end_f": total,
+        "caption": PROFILES["channel"]["outro_caption"],
+        "hook": hook,
+        "spoken": hook if len(hook.split()) > 7 else f"{hook} {PROFILES['channel']['outro_spoken']}",
+    }  # fits the 4 s card
 
 
 def fallback_hook(script):

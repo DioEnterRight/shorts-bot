@@ -10,6 +10,7 @@
 --stage story = right after the script step (overlays, sfx, acting not added yet).
 There is NO screen-script option: screen text is Roman Hinglish, always.
 """
+
 import json
 import re
 import sys
@@ -96,7 +97,11 @@ def check_names(doc, rep):
             elif r != "hero":
                 rep.w("names", f"give {r} a name (cast[].name) so the narration can say who acts", i)
                 told.add(r)
-        if re.search(r"^(usne|unhone|woh|wo|isne|is ladki|is ladke|is aadmi|ye|yeh)\b", low) and i > 1 and not any((named[r].get("name") or "~").split()[0].lower() in low for r in named if named[r].get("name")):
+        if (
+            re.search(r"^(usne|unhone|woh|wo|isne|is ladki|is ladke|is aadmi|ye|yeh)\b", low)
+            and i > 1
+            and not any((named[r].get("name") or "~").split()[0].lower() in low for r in named if named[r].get("name"))
+        ):
             rep.w("names", "the line opens with a pronoun: name who acts", i)
 
 
@@ -114,7 +119,10 @@ def validate_script(doc, rep, stage="dressed"):
     est = sum(words) / wps + sum(s.get("pause_after_s", 0) for s in sc)
     lo, hi = 0.85 * R["duration_s"], 1.15 * R["duration_s"]
     if not lo <= est <= hi:
-        rep.e("length", f"~{est:.0f} s of narration at {wps} words/s; {R['id']} runs {R['duration_s']} s (allowed {lo:.0f}–{hi:.0f}). Keep the reference's pacing: add or cut whole beats, not speed")
+        rep.e(
+            "length",
+            f"~{est:.0f} s of narration at {wps} words/s; {R['id']} runs {R['duration_s']} s (allowed {lo:.0f}–{hi:.0f}). Keep the reference's pacing: add or cut whole beats, not speed",
+        )
     bw = R["beat_words"]
     for i, w in enumerate(words, 1):
         if not bw["min"] <= w <= bw["max"]:
@@ -214,7 +222,9 @@ def validate_script(doc, rep, stage="dressed"):
                     for v in vals:
                         if len(v) > mx:
                             rep.e("overlay", f"{k}.{f} '{v}' is {len(v)} chars, max {mx}", i)
-                texts = [o.get(x, "") for x in ("head", "value", "text", "label", "title", "pre", "sub", "count_from")] + [c for r in o.get("rows", []) for c in r[:2]]
+                texts = [o.get(x, "") for x in ("head", "value", "text", "label", "title", "pre", "sub", "count_from")] + [
+                    c for r in o.get("rows", []) for c in r[:2]
+                ]
                 for txt in texts:
                     if txt and (not roman_only(txt)):
                         rep.e("roman", f"overlay text '{txt}' must be Roman Hinglish", i)
@@ -222,7 +232,9 @@ def validate_script(doc, rep, stage="dressed"):
                     if len(r) == 3 and r[2].startswith("word:") and r[2][5:].strip(PUNCT) not in cap:
                         rep.e("overlay", f"ledger row writes at '{r[2]}' — not a caption word of this beat", i)
                 if k in ("card", "calendar", "headline"):
-                    shown = {int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", o.get("value", "") + " " + o.get("text", "")) if len(x.replace(",", "")) > 1}
+                    shown = {
+                        int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", o.get("value", "") + " " + o.get("text", "")) if len(x.replace(",", "")) > 1
+                    }
                     spoken = {int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", s["caption"])}
                     if shown - spoken:
                         rep.e("overlay", f"{k} shows {sorted(shown - spoken)} but this beat never says it", i)
@@ -246,7 +258,12 @@ def validate_script(doc, rep, stage="dressed"):
                     rep.e("sfx", f"sfx time '{at}' must be start or word:<caption word>", i)
         if s["light"] not in R["light"] + ["interior"]:
             rep.e("light", f"light '{s['light']}' is not in {R['id']}'s palette {R['light']}", i)
-        if prev and prev["set"] == s["set"] and prev["light"] != s["light"] and s["slot"] not in ("turn", "mistake", "crisis", "karma", "moral", "net", "revenue"):
+        if (
+            prev
+            and prev["set"] == s["set"]
+            and prev["light"] != s["light"]
+            and s["slot"] not in ("turn", "mistake", "crisis", "karma", "moral", "net", "revenue")
+        ):
             rep.w("continuity", f"light jumps {prev['light']}→{s['light']} inside one place", i)
         if prev and prev["set"] == s["set"] and prev.get("shot") == s.get("shot"):
             run += 1
@@ -296,8 +313,12 @@ def validate_publish(doc, rep, script):
         net = script["ledger"]["net"]
         if net not in rupees(doc["caption_primary"]):
             rep.e("ledger", f"caption_primary must state the net ₹{net:,}")
-        allowed = {int(i["amount"]) for i in script["ledger"]["items"]} | {int(i.get("unit_price", 0)) for i in script["ledger"]["items"]} | \
-            {int(c["amount"]) for c in script["ledger"]["context"]} | {int(net), int(script["ledger"].get("loan", 0))}
+        allowed = (
+            {int(i["amount"]) for i in script["ledger"]["items"]}
+            | {int(i.get("unit_price", 0)) for i in script["ledger"]["items"]}
+            | {int(c["amount"]) for c in script["ledger"]["context"]}
+            | {int(net), int(script["ledger"].get("loan", 0))}
+        )
         for x in texts:
             for v in rupees(x):
                 if v not in allowed:
@@ -318,7 +339,7 @@ def validate_judge(doc, rep):
     if abs(total - doc["total"]) > 0.5:
         rep.e("judge", f"total {doc['total']} ≠ sum {total}")
     want = "ship" if total >= q["ship_at"] else "fix" if total >= q["fix_at"] else "rebuild"
-    if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":   # any MISTAKES.md hit blocks shipping
+    if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":  # any MISTAKES.md hit blocks shipping
         want = "fix"
     known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.M))
     for m in doc["mistakes"]:
@@ -439,10 +460,14 @@ def main(argv):
     if kind in ("words", "timeline", "publish") and sc is None and kind != "publish":
         print(f"E usage: {kind} needs --script")
         return 2
-    {"script": lambda: validate_script(doc, rep, opts.get("--stage", "dressed")),
-     "publish": lambda: validate_publish(doc, rep, sc), "judge": lambda: validate_judge(doc, rep),
-     "ideas": lambda: validate_ideas(doc, rep), "words": lambda: validate_words(doc, rep, sc),
-     "timeline": lambda: validate_timeline(doc, rep, sc)}[kind]()
+    {
+        "script": lambda: validate_script(doc, rep, opts.get("--stage", "dressed")),
+        "publish": lambda: validate_publish(doc, rep, sc),
+        "judge": lambda: validate_judge(doc, rep),
+        "ideas": lambda: validate_ideas(doc, rep),
+        "words": lambda: validate_words(doc, rep, sc),
+        "timeline": lambda: validate_timeline(doc, rep, sc),
+    }[kind]()
     if "--json" in argv:
         print(json.dumps({"errors": rep.errors, "warnings": rep.warnings}, ensure_ascii=False, indent=1))
     else:

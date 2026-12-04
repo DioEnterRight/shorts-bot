@@ -5,6 +5,7 @@
 Method: the master is a gain + a limiter, so mix ~= k(t) * voice + rest. k is solved by least squares per 50 ms block
 on the exported file; rest = mix - k * voice is what the listener hears besides the voice. Its level is measured in 400 ms
 windows where the voice speaks, against the voice in the same windows (median of window differences)."""
+
 import sys
 
 import numpy as np
@@ -22,15 +23,15 @@ def check(mix_p, stem_p=None):
     b = int(0.05 * SR)
     kv = np.zeros(n)
     for i in range(0, n, b):
-        vv = v[i:i + b]
-        kv[i:i + b] = np.dot(m[i:i + b], vv) / (np.dot(vv, vv) + 1e-12) if np.dot(vv, vv) > 1e-6 else 0.0
+        vv = v[i : i + b]
+        kv[i : i + b] = np.dot(m[i : i + b], vv) / (np.dot(vv, vv) + 1e-12) if np.dot(vv, vv) > 1e-6 else 0.0
     rest = m - kv * v
     w = int(0.4 * SR)
     diffs = []
     for i in range(0, n - w, w):
-        if on[i:i + w].mean() > 0.8:
-            vv = np.sqrt(np.mean((kv[i:i + w] * v[i:i + w]) ** 2)) + 1e-9
-            rr = np.sqrt(np.mean(rest[i:i + w] ** 2)) + 1e-9
+        if on[i : i + w].mean() > 0.8:
+            vv = np.sqrt(np.mean((kv[i : i + w] * v[i : i + w]) ** 2)) + 1e-9
+            rr = np.sqrt(np.mean(rest[i : i + w] ** 2)) + 1e-9
             diffs.append(20 * np.log10(vv / rr))
     under = float(np.median(diffs)) if diffs else float("nan")
     peak = float(np.max(np.abs(m)))

@@ -9,6 +9,7 @@ strings + bassoon/upright-bass walking line + clarinet/glockenspiel motif + soft
 low warm bed - plucked strings + bansuri/sitar colour + soft tabla-like percussion, never competing with the voice.
 Structure follows the timeline: intro hit at 0, steady groove, a drop to sparse texture at the reveal/twist cue,
 build back for the payoff, ring-out under the outro. mix.py ducks it under the voice to the reference level."""
+
 import json
 import random
 import sys
@@ -18,16 +19,16 @@ import soundfile as sf
 import tinysoundfont as tsf
 
 SR = 44100
-MOODS = {   # tempo, scale, progression (scale degrees), feel
-    'upbeat':   (112, [0, 2, 4, 5, 7, 9, 11], [0, 5, 3, 4], 'bouncy'),
-    'calm':     (88, [0, 2, 4, 5, 7, 9, 11], [0, 3, 5, 4], 'soft'),
-    'mystery':  (96, [0, 2, 3, 5, 7, 8, 10], [0, 5, 3, 6], 'sneaky'),
-    'tense':    (104, [0, 1, 3, 5, 7, 8, 10], [0, 1, 0, 6], 'sneaky'),
+MOODS = {  # tempo, scale, progression (scale degrees), feel
+    'upbeat': (112, [0, 2, 4, 5, 7, 9, 11], [0, 5, 3, 4], 'bouncy'),
+    'calm': (88, [0, 2, 4, 5, 7, 9, 11], [0, 3, 5, 4], 'soft'),
+    'mystery': (96, [0, 2, 3, 5, 7, 8, 10], [0, 5, 3, 6], 'sneaky'),
+    'tense': (104, [0, 1, 3, 5, 7, 8, 10], [0, 1, 0, 6], 'sneaky'),
     'dramatic': (100, [0, 2, 3, 5, 7, 8, 11], [0, 5, 6, 4], 'big'),
 }
 # GM programs (0-based)
-EN = {'bass': 70, 'pluck': 45, 'lead': 71, 'bell': 9, 'pad': 48}        # bassoon, pizzicato, clarinet, glockenspiel, strings
-HI = {'bass': 32, 'pluck': 104, 'lead': 73, 'bell': 13, 'pad': 89}      # acoustic bass, sitar, flute (bansuri), xylophone, warm pad
+EN = {'bass': 70, 'pluck': 45, 'lead': 71, 'bell': 9, 'pad': 48}  # bassoon, pizzicato, clarinet, glockenspiel, strings
+HI = {'bass': 32, 'pluck': 104, 'lead': 73, 'bell': 13, 'pad': 89}  # acoustic bass, sitar, flute (bansuri), xylophone, warm pad
 
 
 def chord(scale, root_deg, key):
@@ -40,12 +41,13 @@ def compose(dur, mood, lang, seed, cues):
     key = 50 + rnd.choice([0, 2, 3, 5, 7]) - (12 if lang == 'hi' else 0) + 12
     beat = 60.0 / tempo
     ins = HI if lang == 'hi' else EN
-    events = []   # (time, chan, note, vel, dur)
+    events = []  # (time, chan, note, vel, dur)
     drop = sorted(c / 30.0 for c in cues.get('drop', []))
     lift = sorted(c / 30.0 for c in cues.get('lift', []))
 
-    def sparse(t):   # after a reveal/twist cue the band thins out for ~4 s
+    def sparse(t):  # after a reveal/twist cue the band thins out for ~4 s
         return any(0 <= t - d < 4.0 for d in drop)
+
     motif = [rnd.choice([0, 2, 4, 1, 3]) for _ in range(6)]
     rhythm = rnd.choice([[0, 0.5, 1, 1.5, 2.5, 3], [0, 0.75, 1.5, 2, 3, 3.5], [0, 1, 1.5, 2, 2.5, 3.5]])
     bars = int(dur / (4 * beat)) + 2
@@ -62,7 +64,7 @@ def compose(dur, mood, lang, seed, cues):
             events.append((t0 + k * beat, 0, n, 70 if k == 0 else 55, beat * 0.8))
         # plucked chord stabs (off-beats for bouncy, on beats for soft)
         if not sp:
-            for k in ([0.5, 1.5, 2.5, 3.5] if feel in ('bouncy', 'sneaky') else [0, 2]):
+            for k in [0.5, 1.5, 2.5, 3.5] if feel in ('bouncy', 'sneaky') else [0, 2]:
                 for n in ch:
                     events.append((t0 + k * beat, 1, n, 52 if feel != 'soft' else 40, beat * 0.4))
         # motif every 2nd bar (call), answer variant on the 4th
@@ -83,7 +85,7 @@ def compose(dur, mood, lang, seed, cues):
         if not sp:
             for k in range(8):
                 if lang == 'hi':
-                    nn, v = (60, 60) if k in (0, 3, 6) else (62, 38)    # hi/lo bongo as a tabla stand-in
+                    nn, v = (60, 60) if k in (0, 3, 6) else (62, 38)  # hi/lo bongo as a tabla stand-in
                 else:
                     nn, v = (42, 34) if k % 2 else ((36, 50) if k in (0, 4) else (38, 36))
                 events.append((t0 + k * beat / 2, 9, nn, v, 0.1))
@@ -103,7 +105,7 @@ def render(events, ins, dur, sf2):
         at = min(total, int(t * SR))
         if at > pos:
             buf = np.frombuffer(s.generate(at - pos), dtype=np.float32).reshape(-1, 2)
-            out[pos:pos + len(buf)] = buf
+            out[pos : pos + len(buf)] = buf
             pos = at
         if pos >= total:
             break
@@ -113,7 +115,7 @@ def render(events, ins, dur, sf2):
             s.noteoff(c, int(n))
     if pos < total:
         buf = np.frombuffer(s.generate(total - pos), dtype=np.float32).reshape(-1, 2)
-        out[pos:pos + len(buf)] = buf
+        out[pos : pos + len(buf)] = buf
     fade = int(1.5 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)[:, None]
     peak = float(np.abs(out).max()) or 1.0

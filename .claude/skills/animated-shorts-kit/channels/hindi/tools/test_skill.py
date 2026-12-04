@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for cons-coins-hindi. Standard library (+ kokoro_onnx tokenizer if installed, + PIL for the cast
 smoke test). Run: python3 tools/test_skill.py   (or pytest on this file). Each test names the issue it guards."""
+
 import copy
 import json
 import re
@@ -53,7 +54,11 @@ def test_gold_examples_pass():
 
 # ---------------- 1. Roman lock
 def test_no_devanagari_screen_mode_exists():
-    for p in [x for x in (SKILL / "tools").glob("*.py") if x.name != "test_skill.py"] + list((SKILL / "prompts").glob("*.md")) + [SKILL / "profiles" / "profiles.json"]:
+    for p in (
+        [x for x in (SKILL / "tools").glob("*.py") if x.name != "test_skill.py"]
+        + list((SKILL / "prompts").glob("*.md"))
+        + [SKILL / "profiles" / "profiles.json"]
+    ):
         t = p.read_text(encoding="utf-8")
         assert "--screen-script" not in t or p.name == "validate.py", p
         assert '"devanagari"' not in t and "screen_script\": \"devanagari" not in t, p
@@ -72,7 +77,13 @@ def test_devanagari_on_screen_is_rejected():
 def test_latin_in_voice_line_is_rejected():
     rep = run("script", mut(R1, lambda d: d["scenes"][11].update(line="फिर grinder में पीसकर, कोयले के powder और गोंद के साथ masala बनाया,")))
     assert "tts" in rep.codes(), rep.errors[:3]
-    assert "tts" in run("script", mut(R1, lambda d: d["scenes"][1].update(line="सिर्फ 30 दिन में CEO ने ₹30,000 कमा लिए!", caption="sirf 30 din mein CEO ne ₹30,000 kama liye!"))).codes()
+    assert (
+        "tts"
+        in run(
+            "script",
+            mut(R1, lambda d: d["scenes"][1].update(line="सिर्फ 30 दिन में CEO ने ₹30,000 कमा लिए!", caption="sirf 30 din mein CEO ne ₹30,000 kama liye!")),
+        ).codes()
+    )
 
 
 def test_tts_text_rules():
@@ -96,7 +107,7 @@ def test_kokoro_never_gets_english_phonemes():
     for s in R1["scenes"] + R5["scenes"]:
         ph = t.phonemize(tts_text(s["line"]), "hi")
         assert "(en)" not in ph, (s["line"], ph)
-    assert "(en)" in t.phonemize("उसने machine लगाई", "hi")      # proves the check would catch the bug
+    assert "(en)" in t.phonemize("उसने machine लगाई", "hi")  # proves the check would catch the bug
 
 
 # ---------------- 3. caption = same words, same order
@@ -119,21 +130,54 @@ def test_ledger_catches_omitted_sale():
 
 def test_ledger_rejects_buyer_resale_profit_gende_fault():
     def gende(d):
-        d["ledger"]["items"].append({"id": "cold", "kind": "revenue", "label": "diwali sale", "qty": 1300, "unit": "kilo",
-                                     "unit_price": 120, "amount": 156000, "seller": "cold_storage", "buyer": "market"})
+        d["ledger"]["items"].append(
+            {
+                "id": "cold",
+                "kind": "revenue",
+                "label": "diwali sale",
+                "qty": 1300,
+                "unit": "kilo",
+                "unit_price": 120,
+                "amount": 156000,
+                "seller": "cold_storage",
+                "buyer": "market",
+            }
+        )
         d["ledger"]["net"] += 156000
+
     assert any("buyer's resale" in e for e in run("script", mut(R5, gende)).errors)
 
 
 def test_ledger_math_and_unledgered_numbers():
     assert "ledger" in run("script", mut(R1, lambda d: d["ledger"]["items"][0].update(amount=47000))).codes()
     assert "ledger" in run("script", mut(R1, lambda d: d["ledger"].update(net=31000))).codes()
-    assert "ledger" in run("script", mut(R1, lambda d: d["scenes"][2].update(line="शहर के हर मंदिर के बाहर रोज़ ₹700 के फूल फेंके जाते थे।", caption="shehar ke har mandir ke bahar roz ₹700 ke phool phenke jaate the."))).codes()
+    assert (
+        "ledger"
+        in run(
+            "script",
+            mut(
+                R1,
+                lambda d: d["scenes"][2].update(
+                    line="शहर के हर मंदिर के बाहर रोज़ ₹700 के फूल फेंके जाते थे।", caption="shehar ke har mandir ke bahar roz ₹700 ke phool phenke jaate the."
+                ),
+            ),
+        ).codes()
+    )
     assert "ledger" in run("script", mut(R5, lambda d: d["ledger"]["stock"][0].update(total=4500))).codes()
 
 
 def test_hook_states_net_for_result_first():
-    d = mut(R1, lambda d: d["scenes"][1].update(line="सिर्फ 30 दिन में अच्छे पैसे कमा लिए!", caption="sirf 30 din mein achhe paise kama liye!", overlays=[d["scenes"][1]["overlays"][0]], sfx=[], acting=[], emphasis="paise"))
+    d = mut(
+        R1,
+        lambda d: d["scenes"][1].update(
+            line="सिर्फ 30 दिन में अच्छे पैसे कमा लिए!",
+            caption="sirf 30 din mein achhe paise kama liye!",
+            overlays=[d["scenes"][1]["overlays"][0]],
+            sfx=[],
+            acting=[],
+            emphasis="paise",
+        ),
+    )
     assert "hook" in run("script", d).codes()
 
 
@@ -177,7 +221,10 @@ def test_ideas_exactly_six():
     i = ex("ideas_R1.json")
     assert "schema" in run("ideas", mut(i, lambda d: d["pitches"].pop())).codes()
     assert "schema" in run("ideas", mut(i, lambda d: d["pitches"].append(d["pitches"][0]))).codes()
-    assert "6" in (SKILL / "prompts" / "ideas.md").read_text() and json.loads((SKILL / "schemas" / "ideas.schema.json").read_text())["properties"]["pitches"]["minItems"] == 6
+    assert (
+        "6" in (SKILL / "prompts" / "ideas.md").read_text()
+        and json.loads((SKILL / "schemas" / "ideas.schema.json").read_text())["properties"]["pitches"]["minItems"] == 6
+    )
 
 
 # ---------------- 7. originality / contamination
@@ -186,7 +233,9 @@ def test_contamination_and_originality():
     assert "originality" in run("script", mut(R1, lambda d: d["hero"].update(name="Vikas"))).codes()
     assert "originality" in run("script", mut(R1, lambda d: d["scenes"][7].update(line="ये लोहा रखकर क्या अचार डालेगा?"))).codes()
     assert "overlay" in run("script", mut(R1, lambda d: d["scenes"][3]["overlays"].append({"kind": "headline", "at": "start", "text": "₹500"}))).codes()
-    assert "overlay" in run("script", mut(R5, lambda d: d["scenes"][2]["overlays"].append({"kind": "card", "at": "start", "head": "x", "value": "₹30"}))).codes()
+    assert (
+        "overlay" in run("script", mut(R5, lambda d: d["scenes"][2]["overlays"].append({"kind": "card", "at": "start", "head": "x", "value": "₹30"}))).codes()
+    )
 
 
 # ---------------- 8. packets build, keep every essential, fit small models
@@ -220,7 +269,10 @@ def test_profiles_schemas_style_consistent():
     for x in L["roles"] + L["sets"]:
         assert f"`{x}`" in style, x
     import cast
-    assert sorted(cast.ROLES) == sorted(L["roles"]) and set(cast.POSES) <= set(L["poses"]) and set(cast.EXPRESSIONS) <= set(L["expressions"])   # cast.py = 2D animatic fallback; the 3D rig has the full library
+
+    assert (
+        sorted(cast.ROLES) == sorted(L["roles"]) and set(cast.POSES) <= set(L["poses"]) and set(cast.EXPRESSIONS) <= set(L["expressions"])
+    )  # cast.py = 2D animatic fallback; the 3D rig has the full library
     jm = json.loads((SKILL / "schemas" / "judge.schema.json").read_text())["properties"]["scores100"]["properties"]
     assert {k: v["maximum"] for k, v in jm.items()} == PROFILES["qc"]["weights"]
     for rid in REFS:
@@ -232,6 +284,7 @@ def test_profiles_schemas_style_consistent():
 
 def test_cast_sprites_draw():
     import cast
+
     for r in cast.ROLES:
         im = cast.sprite(r, "wave", "shout", 120)
         assert im.getbbox() is not None
@@ -250,6 +303,7 @@ def test_autofix_repairs_free_model_mistakes():
     """typical free-model slips (fenced JSON, trailing comma, 'Push', 'Medium shot', bad emphasis, extra actor, unknown
     sound, misspelt word refs, diacritics) are fixed by code, so the validator passes with no model repair round"""
     import copy, json as _j, subprocess, sys as _s, tempfile
+
     gold = R1
     bad = copy.deepcopy(gold)
     sc = bad.get("scenes") or bad.get("beats")
@@ -261,7 +315,9 @@ def test_autofix_repairs_free_model_mistakes():
         s0["shot"] = "Medium shot"
     for c in s0.get("camera", []):
         c["move"] = c.get("move", "push").title()
-    s0.setdefault("acting", []).append({"who": "nobody_here", "at": "start", "pose": sc[0].get("acting", [{}])[0].get("pose", "idle") if s0.get("acting") else "idle", "expression": "worried"})
+    s0.setdefault("acting", []).append(
+        {"who": "nobody_here", "at": "start", "pose": sc[0].get("acting", [{}])[0].get("pose", "idle") if s0.get("acting") else "idle", "expression": "worried"}
+    )
     s0.setdefault("sfx", []).append(["start", "cash_registerr"])
     for s in sc:
         for a in s.get("acting", []):
@@ -273,8 +329,9 @@ def test_autofix_repairs_free_model_mistakes():
     d = tempfile.mkdtemp()
     p = Path(d) / "reply.txt"
     p.write_text(raw, encoding="utf-8")
-    r = subprocess.run([_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")],
-                       capture_output=True, text=True)
+    r = subprocess.run(
+        [_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")], capture_output=True, text=True
+    )
     assert r.returncode == 0, r.stderr
     assert r.stdout.count("FIX") >= 5, r.stdout
     v = subprocess.run([_s.executable, str(SKILL / "tools" / "validate.py"), "script", str(Path(d) / "fixed.json")], capture_output=True, text=True)
@@ -286,6 +343,7 @@ def test_popups_stay_in_safe_zone_and_off_faces():
     """7.2/7.3: a pop-up drawn at the top edge over a face moves inside x 0.10-0.90, y 0.15-0.66 and off the face"""
     from PIL import Image, ImageDraw
     import face_avoid as FA
+
     W, H = 360, 640
     FA._FACES, FA._CHOICE = [[[0.30, 0.10, 0.70, 0.40, "hero"]]] * 40, {}
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -299,6 +357,7 @@ def test_popups_stay_in_safe_zone_and_off_faces():
 def test_bubble_follows_its_speaker():
     """7.1: the bubble is re-anchored every frame to the speaker's head (moves when the head moves)"""
     import face_avoid as FA
+
     FA._FACES, FA._BUB = [[[0.15, 0.45, 0.35, 0.60, "a"], [0.65, 0.45, 0.85, 0.60, "b"]], [[0.55, 0.45, 0.75, 0.60, "a"]]], {}
     o = {"id": "b1", "speaker": "a"}
     x1 = FA.bubble_at(o, 0, 120, 60, 360, 640)[0]
@@ -312,6 +371,7 @@ def test_bubble_follows_its_speaker():
 def test_outro_has_story_hook_and_fits():
     """9.2/9.4: the end card carries the script's own question, both handles, the exact B2B line, and is long enough"""
     import outro
+
     tl = TL.build(R1, TL.estimate_words(R1)) if hasattr(TL, "estimate_words") else None
     o = tl["outro"]
     assert o["hook"] == R1["comment_hook"] and o["end_f"] - o["start_f"] >= 90
@@ -329,16 +389,18 @@ def test_music_ducks_under_dialogue():
     """8.2: the mixer's music sits 20-25 dB under a steady voice (measured like validate_audio on the signals)"""
     import numpy as np
     import mix as M
+
     t = np.arange(int(4 * M.SR)) / M.SR
     v = 0.2 * np.sin(2 * np.pi * 180 * t) * (t < 3)
     on = M.voice_activity(v)
-    assert on[: int(2.5 * M.SR)].mean() > 0.95 and not on[int(3.5 * M.SR):].any()
+    assert on[: int(2.5 * M.SR)].mean() > 0.95 and not on[int(3.5 * M.SR) :].any()
     g = M.smooth_gain(np.where(on, -22.0, -12.0))
-    assert abs(g[int(2 * M.SR)] + 22) < 0.5 and g[-1] > -14.0   # ducked while speaking, recovering smoothly after
+    assert abs(g[int(2 * M.SR)] + 22) < 0.5 and g[-1] > -14.0  # ducked while speaking, recovering smoothly after
 
 
 def _hindi_noname():
     import copy as _c
+
     d = _c.deepcopy(R1)
     for c in d["cast"]:
         if c["role"] == "hero":
@@ -349,6 +411,7 @@ def _hindi_noname():
 def test_judge_mistake_blocks_ship():
     """MISTAKES.md: one checklist hit means the judge cannot say ship; ids must exist"""
     import copy as _c
+
     d = _c.deepcopy(load(EX / "judge_R1.json"))
     d["mistakes"] = [{"id": "M23", "beat": 3, "second": 9.5, "issue": "label on the banker's face", "fix": "move the label up"}]
     d["verdict"] = "ship"
@@ -362,6 +425,7 @@ def test_popups_never_overlap_each_other():
     """M53: two pop-ups on screen together are placed apart"""
     from PIL import Image, ImageDraw
     import face_avoid as FA
+
     W, H = 360, 640
     FA._FACES, FA._CHOICE, FA._PLACED = [[]] * 60, {}, []
     boxes = []
@@ -372,6 +436,7 @@ def test_popups_never_overlap_each_other():
     a, b = boxes
     assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], boxes
     FA._FACES = None
+
 
 if __name__ == "__main__":
     fails = 0

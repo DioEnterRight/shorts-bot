@@ -12,6 +12,7 @@ Blender renders linear light (Standard, no look) to a float EXR; the kit's own t
 ACESFilmicToneMapping, copied from three's tonemapping_pars_fragment) and the sRGB encode are applied here, so the two
 renderers are judged through the same curve. --repeat N renders N times and reports each (the first one compiles shaders).
 """
+
 import argparse
 import json
 import math
@@ -23,8 +24,8 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
-INK = (0.0273, 0.0091, 0.0194)   # the kit's ink #241726 (linear)
-Y_UP_TO_Z_UP = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))   # the glTF importer's axis change
+INK = (0.0273, 0.0091, 0.0194)  # the kit's ink #241726 (linear)
+Y_UP_TO_Z_UP = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))  # the glTF importer's axis change
 
 
 def args():
@@ -38,12 +39,12 @@ def args():
     p.add_argument("--exposure", type=float, default=0.0)
     p.add_argument("--ink", action="store_true")
     p.add_argument("--repeat", type=int, default=1)
-    return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    return p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
 
 def lin(hexs):
     """'#rrggbb' sRGB -> linear RGB"""
-    c = [int(hexs[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [int(hexs[i : i + 2], 16) / 255 for i in (1, 3, 5)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
 
 
@@ -71,7 +72,7 @@ def toon(m):
     nt.links.new(diff.outputs[0], s2r.inputs[0])
     bw = nt.nodes.new("ShaderNodeRGBToBW")
     nt.links.new(s2r.outputs["Color"], bw.inputs[0])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")   # light amount -> 3 soft bands (shadow / mid / lit), like the kit's toon
+    ramp = nt.nodes.new("ShaderNodeValToRGB")  # light amount -> 3 soft bands (shadow / mid / lit), like the kit's toon
     ramp.color_ramp.interpolation = "EASE"
     e = ramp.color_ramp.elements
     e[0].position, e[0].color = 0.0, (0.34, 0.34, 0.36, 1)
@@ -80,7 +81,7 @@ def toon(m):
     mid.color = (0.62, 0.62, 0.64, 1)
     e.new(0.95).color = (1.15, 1.15, 1.15, 1)
     nt.links.new(bw.outputs[0], ramp.inputs[0])
-    hue = nt.nodes.new("ShaderNodeMix")   # keep the light's colour (warm sun / cool sky) on top of the bands
+    hue = nt.nodes.new("ShaderNodeMix")  # keep the light's colour (warm sun / cool sky) on top of the bands
     hue.data_type, hue.blend_type = "RGBA", "MULTIPLY"
     hue.inputs[0].default_value = 1.0
     nt.links.new(ramp.outputs["Color"], hue.inputs[6])
@@ -138,7 +139,7 @@ def build(a, side):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=str(pathlib.Path(a.dump) / "scene.glb"))
-    for o in list(bpy.data.objects):   # the dump's own lights / cameras: rebuilt below from the sidecar
+    for o in list(bpy.data.objects):  # the dump's own lights / cameras: rebuilt below from the sidecar
         if o.type in ("LIGHT", "CAMERA"):
             bpy.data.objects.remove(o)
     for m in bpy.data.materials:
@@ -159,7 +160,7 @@ def build(a, side):
     cd.angle_y = math.radians(c["fov"])
     cam = bpy.data.objects.new("cam", cd)
     sc.collection.objects.link(cam)
-    q = c["quat"]   # three.js [x, y, z, w]
+    q = c["quat"]  # three.js [x, y, z, w]
     cam.matrix_world = Matrix.Translation(v3(c["pos"])) @ (Y_UP_TO_Z_UP @ Quaternion((q[3], q[0], q[1], q[2])).to_matrix()).to_4x4()
     sc.camera = cam
     # light rig from the kit (look/look.ts LOOK_LIGHTS): three.js physical units -> Blender (sun W/m2 = lux-like I,
@@ -232,8 +233,8 @@ def build(a, side):
             ls.linestyle = bpy.data.linestyles.new("ink")
         ls.linestyle.color = INK
         ls.select_by_collection, ls.collection, ls.collection_negation = True, cards, "EXCLUSIVE"
-        ls.select_border = False   # open mesh borders (tiles, kerbs) are no outline
-    sc.view_settings.view_transform, sc.view_settings.look = "Standard", "None"   # judge the renderer, not a tone curve
+        ls.select_border = False  # open mesh borders (tiles, kerbs) are no outline
+    sc.view_settings.view_transform, sc.view_settings.look = "Standard", "None"  # judge the renderer, not a tone curve
     sc.view_settings.exposure = a.exposure
     engines = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
     if a.engine == "cycles":
@@ -296,8 +297,16 @@ def main():
     t0 = time.perf_counter()
     sc = build(a, side)
     setup = round(time.perf_counter() - t0, 1)
-    rep = {"engine": sc.render.engine, "shade": a.shade, "ink": a.ink, "samples": a.samples, "blender": bpy.app.version_string,
-           "setup_s": setup, "objects": len(bpy.data.objects), "materials": len(bpy.data.materials)}
+    rep = {
+        "engine": sc.render.engine,
+        "shade": a.shade,
+        "ink": a.ink,
+        "samples": a.samples,
+        "blender": bpy.app.version_string,
+        "setup_s": setup,
+        "objects": len(bpy.data.objects),
+        "materials": len(bpy.data.materials),
+    }
     exr = out.with_suffix(".exr")
     rep["frame_s"] = [render(sc, exr) for _ in range(max(1, a.repeat))]
     finish(exr, out, side.get("gl"))

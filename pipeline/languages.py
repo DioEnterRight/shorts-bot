@@ -5,6 +5,7 @@ A language with `skill:` (Hindi) takes its niche, language rules and voices from
 (channels/<lang>/SKILL.md + profiles/), so the skill is the single source; a language with `niche:` (English) reads the
 `niche` packet of that skill file (channels/english/NICHE.md) and keeps config.yaml's voices and prompt file.
 """
+
 import json
 import re
 
@@ -26,8 +27,8 @@ def profile(cfg, code):
 
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.S)
-NICHE_PACKETS = ("pitch", "hi_card_story", "ledger")            # what the channel makes: ideas + story shape + money
-RULE_PACKETS = ("language", "tts_line", "roman_lock")          # how the narration and the screen text are written
+NICHE_PACKETS = ("pitch", "hi_card_story", "ledger")  # what the channel makes: ideas + story shape + money
+RULE_PACKETS = ("language", "tts_line", "roman_lock")  # how the narration and the screen text are written
 
 
 def skill_pack(skill_dir):
@@ -57,7 +58,7 @@ def niche_file(rel):
 
 def niche(cfg, p):
     """the content niche for this language: its channel skill's niche (skill: packets, or the niche: NICHE.md file)"""
-    if not p.get("skill") and not p.get("niche"):   # a bare {"code": ...}: the configured profile of that language
+    if not p.get("skill") and not p.get("niche"):  # a bare {"code": ...}: the configured profile of that language
         p = profile(cfg, p["code"])
     if p.get("skill"):
         return p["niche"].strip()

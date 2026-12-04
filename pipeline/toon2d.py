@@ -3,6 +3,7 @@ storyboard, the skia engine draws and mixes it, vertical 9:16. Claude never writ
 costs one short text-only Claude call. Timing comes from our own voice timeline (no speech model needed),
 and mouths follow pipeline/visemes.py instead of loudness.
 """
+
 import json
 import os
 import re
@@ -32,8 +33,11 @@ def timing_from_timeline(timeline, duration):
         if not cur:
             return
         words = [dict(w=w["word"], n=norm(w["word"]), t=round(w["start"], 3)) for w in cur]
-        sents.append(dict(i=len(sents), text=" ".join(w["word"] for w in cur),
-                          start=round(max(0.0, cur[0]["start"] - 0.06), 3), end=round(cur[-1]["end"], 3), words=words))
+        sents.append(
+            dict(
+                i=len(sents), text=" ".join(w["word"] for w in cur), start=round(max(0.0, cur[0]["start"] - 0.06), 3), end=round(cur[-1]["end"], 3), words=words
+            )
+        )
         cur.clear()
 
     for line in timeline:
@@ -55,27 +59,38 @@ def _reference():
 def build_prompt(script, timing, aspect, language):
     vertical = aspect == "9:16"
     sentences = "\n".join(f"{s['i']}: {s['text']}" for s in timing["sentences"])
-    hints = "\n".join(f"- {sc.get('visual', '')} | emphasis: {sc.get('emphasis', '')} | overlay: {sc.get('overlay', '')}"
-                      for sc in script["scenes"])
+    hints = "\n".join(f"- {sc.get('visual', '')} | emphasis: {sc.get('emphasis', '')} | overlay: {sc.get('overlay', '')}" for sc in script["scenes"])
     if vertical:
         fmt = "VERTICAL 9:16 YouTube Short / Instagram Reel (1080x1920), 25-60 seconds."
-        rules = ("Vertical frame: leave out every x and y (labels, stamps, chars, props, places): the engine lays "
-                 "vertical shots out itself. Keep wide shots to 1-2 characters. No silent title cards (no shot without s). "
-                 "Burned-in captions are added automatically, so labels are for key words and numbers only.")
-        pacing = ("One shot per sentence (3-4 seconds each). Every shot changes at least two of: background (set or "
-                  "kind), camera framing (closeup / wide / graphic), character pose or emotion, and cast. Never repeat "
-                  "the same kind + set + character in two shots in a row. Calm pacing: no \"whip\", no stamps more "
-                  "than twice per video, steady push-ins only (leave out \"cam\").")
+        rules = (
+            "Vertical frame: leave out every x and y (labels, stamps, chars, props, places): the engine lays "
+            "vertical shots out itself. Keep wide shots to 1-2 characters. No silent title cards (no shot without s). "
+            "Burned-in captions are added automatically, so labels are for key words and numbers only."
+        )
+        pacing = (
+            "One shot per sentence (3-4 seconds each). Every shot changes at least two of: background (set or "
+            "kind), camera framing (closeup / wide / graphic), character pose or emotion, and cast. Never repeat "
+            "the same kind + set + character in two shots in a row. Calm pacing: no \"whip\", no stamps more "
+            "than twice per video, steady push-ins only (leave out \"cam\")."
+        )
         platform = "YouTube Shorts / Instagram Reels"
     else:
         fmt = "LANDSCAPE 16:9 long YouTube video (1920x1080)."
-        rules = ("Follow the pacing rules in the reference (shot length, chapters, re-hooks). "
-                 "Chapter cards are silent title shots without s.")
+        rules = "Follow the pacing rules in the reference (shot length, chapters, re-hooks). Chapter cards are silent title shots without s."
         pacing = "About one shot per 3-8 seconds."
         platform = "YouTube"
     text = (ROOT / "prompts" / "toon2d_story.md").read_text(encoding="utf-8")
-    for k, v in dict(platform=platform, format=fmt, language=language, topic=script["topic"], sentences=sentences,
-                     hints=hints, pacing=pacing, format_rules=rules, reference=_reference()).items():
+    for k, v in dict(
+        platform=platform,
+        format=fmt,
+        language=language,
+        topic=script["topic"],
+        sentences=sentences,
+        hints=hints,
+        pacing=pacing,
+        format_rules=rules,
+        reference=_reference(),
+    ).items():
         text = text.replace("{" + k + "}", v)
     return text
 
@@ -106,8 +121,7 @@ def auto_story(script, timing):
 
 def check(project, aspect):
     """Run the engine's plan check. Returns a list of problems (empty = renderable)."""
-    res = run([sys.executable, "-m", "engine", "plan", str(project)], capture=True, check=False,
-              cwd=ENGINE_DIR, env=_env(aspect, captions=False))
+    res = run([sys.executable, "-m", "engine", "plan", str(project)], capture=True, check=False, cwd=ENGINE_DIR, env=_env(aspect, captions=False))
     out = (res.stdout or "") + (res.stderr or "")
     lines = [ln.strip() for ln in out.splitlines() if ln.strip() and "Fontconfig" not in ln]
     if lines and re.match(r"(ImportError|ModuleNotFoundError)\b", lines[-1]):  # broken install, not the storyboard
@@ -118,7 +132,7 @@ def check(project, aspect):
     return problems
 
 
-MAX_SHOT_SECONDS = 4.6   # a new shot (background, angle, pose or cast) at least every 3-4 seconds
+MAX_SHOT_SECONDS = 4.6  # a new shot (background, angle, pose or cast) at least every 3-4 seconds
 
 
 def variety_problems(story, timing):
@@ -163,8 +177,9 @@ def storyboard(cfg, script, timing, project, aspect, language, call_claude, extr
             try:
                 log(f"Asking Claude for the storyboard (attempt {attempt})")
                 # outside the repo: no CLAUDE.md, skills or hooks loaded into this small call
-                reply = call_claude(msg, tools="Read", max_turns=3, effort=tc.get("effort", "medium"), model=tc.get("model"),
-                                    cwd=tempfile.gettempdir(), timeout=900)
+                reply = call_claude(
+                    msg, tools="Read", max_turns=3, effort=tc.get("effort", "medium"), model=tc.get("model"), cwd=tempfile.gettempdir(), timeout=900
+                )
                 story = extract_json(reply)
                 story["title"] = "final"
                 story_path.write_text(json.dumps(story, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -173,8 +188,14 @@ def storyboard(cfg, script, timing, project, aspect, language, call_claude, extr
                     log(f"Storyboard OK: {len(story.get('shots', []))} shots")
                     return story, "claude"
                 log(f"Storyboard problems: {bad[:6]}", "WARN")
-                msg = (prompt + "\n\nYour previous storyboard had these problems:\n" + "\n".join(bad[:20])
-                       + "\n\nPrevious storyboard:\n" + json.dumps(story, ensure_ascii=False) + "\n\nReply with the fixed JSON only.")
+                msg = (
+                    prompt
+                    + "\n\nYour previous storyboard had these problems:\n"
+                    + "\n".join(bad[:20])
+                    + "\n\nPrevious storyboard:\n"
+                    + json.dumps(story, ensure_ascii=False)
+                    + "\n\nReply with the fixed JSON only."
+                )
             except Exception as e:  # noqa: BLE001 - one bad reply should not kill the video
                 if "engine crashed" in str(e):
                     raise
@@ -190,15 +211,13 @@ def storyboard(cfg, script, timing, project, aspect, language, call_claude, extr
 
 # ---------------- render ----------------
 def _env(aspect, captions, res=None, calm=True):
-    e = dict(os.environ, RM_ASPECT=aspect, RM_CAPTIONS="1" if captions else "0", RM_CALM="1" if calm else "0",
-             PYTHONIOENCODING="utf-8")
+    e = dict(os.environ, RM_ASPECT=aspect, RM_CAPTIONS="1" if captions else "0", RM_CALM="1" if calm else "0", PYTHONIOENCODING="utf-8")
     if res:
         e["RM_RES"] = str(res)
     return e
 
 
-def render(cfg, script, timeline, voice_path, duration, work, language, call_claude, extract_json,
-           use_claude=True, aspect="9:16", sample=None):
+def render(cfg, script, timeline, voice_path, duration, work, language, call_claude, extract_json, use_claude=True, aspect="9:16", sample=None):
     """Storyboard + render + sound. Returns (final mp4 path, storyboard source 'claude'|'auto')."""
     tc = cfg.get("toon2d", {})
     project = work / ("toon2d" if aspect == "9:16" else "toon2d_long")
@@ -222,11 +241,9 @@ def render(cfg, script, timeline, voice_path, duration, work, language, call_cla
         (project / "story.json").write_text(json.dumps(story, indent=1, ensure_ascii=False), encoding="utf-8")
         shutil.rmtree(project / "work", ignore_errors=True)
         run([*engine, "render", str(project)], cwd=ENGINE_DIR, env=env, timeout=timeout)
-    for cmd in (["audio", "--music-db", str(tc.get("music_db", -20)), "--sfx-db", str(tc.get("sfx_db", -13))],
-                ["final", "--title", "final"]):
+    for cmd in (["audio", "--music-db", str(tc.get("music_db", -20)), "--sfx-db", str(tc.get("sfx_db", -13))], ["final", "--title", "final"]):
         run([*engine, cmd[0], str(project), *cmd[1:]], cwd=ENGINE_DIR, env=env, timeout=timeout)
-    out = project / "out" / ("final.mp4" if not tc.get("resolution") or int(tc["resolution"]) == 1080
-                             else f"final_{tc['resolution']}p.mp4")
+    out = project / "out" / ("final.mp4" if not tc.get("resolution") or int(tc["resolution"]) == 1080 else f"final_{tc['resolution']}p.mp4")
     if not out.exists():
         raise RuntimeError(f"toon2d render produced no file at {out}")
     return out, source

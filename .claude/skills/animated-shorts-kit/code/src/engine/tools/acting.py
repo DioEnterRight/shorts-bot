@@ -5,28 +5,43 @@ speaker; a walk happens only when the line says someone walks/comes, and then th
 decides timing here: a model's acting entry is only a hint for WHICH pose, and it is dropped when it breaks these rules.
 
 act(beat) -> per person {acts, look, talk, walk?}"""
+
 import re
 import unicodedata
 
-HOLD_MIN = 1.0      # a pose is held at least this long (s) - no flicker
-END_GUARD = 0.7     # no change in the last 0.7 s of a shot (it would be cut off)
+HOLD_MIN = 1.0  # a pose is held at least this long (s) - no flicker
+END_GUARD = 0.7  # no change in the last 0.7 s of a shot (it would be cut off)
 
 # slot -> (hero pose, hero expression, others pose, others expression): the "resting" acting of each story beat
 SLOT = {
-    'hook': ('present', 'grin', 'idle', 'surprised'), 'context': ('idle', 'neutral', 'idle', 'neutral'),
-    'stakes': ('scratch', 'worried', 'idle', 'worried'), 'hero': ('wave', 'smile', 'idle', 'neutral'),
-    'offer': ('talk', 'happy', 'idle', 'surprised'), 'taunt': ('idle', 'neutral', 'laugh', 'laugh'),
-    'silence': ('idle', 'closed', 'idle', 'smug'), 'struggle': ('tired', 'tired', 'idle', 'smirk'),
-    'turn': ('eureka', 'grin', 'idle', 'surprised'), 'process': ('present', 'determined', 'idle', 'neutral'),
-    'market': ('present', 'happy', 'thumbs', 'happy'), 'scale': ('proud', 'proud', 'idle', 'surprised'),
-    'price': ('count', 'sly', 'idle', 'neutral'), 'revenue': ('cheer', 'grin', 'clap', 'surprised'),
-    'cost': ('think', 'worried', 'idle', 'neutral'), 'net': ('cheer', 'laugh', 'idle', 'shock'),
-    'mistake': ('facepalm', 'sad', 'idle', 'smirk'), 'crisis': ('headhands', 'scared', 'idle', 'worried'),
-    'insight': ('eureka', 'grin', 'idle', 'neutral'), 'karma': ('proud', 'smug', 'slump', 'sad'),
-    'explain': ('present', 'neutral', 'idle', 'neutral'), 'contrast': ('cross', 'smug', 'idle', 'neutral'),
-    'escalation': ('angry', 'angry', 'idle', 'worried'), 'reveal': ('present', 'smug', 'idle', 'surprised'),
-    'callback': ('proud', 'smug', 'idle', 'sad'), 'moral': ('thumbs', 'proud', 'idle', 'happy'),
-    'quote': ('talk', 'neutral', 'idle', 'neutral'), 'cliff': ('scared', 'shock', 'scared', 'shock'),
+    'hook': ('present', 'grin', 'idle', 'surprised'),
+    'context': ('idle', 'neutral', 'idle', 'neutral'),
+    'stakes': ('scratch', 'worried', 'idle', 'worried'),
+    'hero': ('wave', 'smile', 'idle', 'neutral'),
+    'offer': ('talk', 'happy', 'idle', 'surprised'),
+    'taunt': ('idle', 'neutral', 'laugh', 'laugh'),
+    'silence': ('idle', 'closed', 'idle', 'smug'),
+    'struggle': ('tired', 'tired', 'idle', 'smirk'),
+    'turn': ('eureka', 'grin', 'idle', 'surprised'),
+    'process': ('present', 'determined', 'idle', 'neutral'),
+    'market': ('present', 'happy', 'thumbs', 'happy'),
+    'scale': ('proud', 'proud', 'idle', 'surprised'),
+    'price': ('count', 'sly', 'idle', 'neutral'),
+    'revenue': ('cheer', 'grin', 'clap', 'surprised'),
+    'cost': ('think', 'worried', 'idle', 'neutral'),
+    'net': ('cheer', 'laugh', 'idle', 'shock'),
+    'mistake': ('facepalm', 'sad', 'idle', 'smirk'),
+    'crisis': ('headhands', 'scared', 'idle', 'worried'),
+    'insight': ('eureka', 'grin', 'idle', 'neutral'),
+    'karma': ('proud', 'smug', 'slump', 'sad'),
+    'explain': ('present', 'neutral', 'idle', 'neutral'),
+    'contrast': ('cross', 'smug', 'idle', 'neutral'),
+    'escalation': ('angry', 'angry', 'idle', 'worried'),
+    'reveal': ('present', 'smug', 'idle', 'surprised'),
+    'callback': ('proud', 'smug', 'idle', 'sad'),
+    'moral': ('thumbs', 'proud', 'idle', 'happy'),
+    'quote': ('talk', 'neutral', 'idle', 'neutral'),
+    'cliff': ('scared', 'shock', 'scared', 'shock'),
     'twist': ('idle', 'surprised', 'idle', 'smug'),
 }
 # word that NAMES the action/feeling -> (action, expression); English line words and Roman Hinglish caption words
@@ -79,7 +94,40 @@ LEX = [
     (r'^(bored|boring)$', 'idle', 'bored'),
 ]
 QUOTE_VERB = re.compile(r'^(said|says|asked|asks|shouted|yelled|told|tells|replied|kaha|kahaa|bola|boli|bole|poocha|puchha|chillaya)$')
-EXPR_OK = set(["neutral", "happy", "smile", "grin", "laugh", "smug", "smirk", "proud", "sad", "cry", "worried", "scared", "shock", "surprised", "angry", "rage", "disgust", "confused", "bored", "tired", "closed", "wink", "love", "determined", "sly", "embarrassed", "nervous", "thinking", "dizzy", "fake"])
+EXPR_OK = set(
+    [
+        "neutral",
+        "happy",
+        "smile",
+        "grin",
+        "laugh",
+        "smug",
+        "smirk",
+        "proud",
+        "sad",
+        "cry",
+        "worried",
+        "scared",
+        "shock",
+        "surprised",
+        "angry",
+        "rage",
+        "disgust",
+        "confused",
+        "bored",
+        "tired",
+        "closed",
+        "wink",
+        "love",
+        "determined",
+        "sly",
+        "embarrassed",
+        "nervous",
+        "thinking",
+        "dizzy",
+        "fake",
+    ]
+)
 
 
 def norm(w):
@@ -107,13 +155,13 @@ def direct(slot, roles, words, hints, speaker=None, quote_win=None, dur=3.0, slo
         hero = r == 'hero'
         pose, expr = (hp, he) if hero else (op, oe)
         if speaker and r != speaker:
-            pose = 'idle'    # listeners hold still
+            pose = 'idle'  # listeners hold still
         if speaker and r == speaker and pose == 'idle':
             pose = 'talk'
         acts = [['start', pose, expr]]
         change = None
         h = [x for x in hints.get(r, []) if x[1] or x[2]]
-        if h:   # the model's hint picks WHICH pose; code decides when it is allowed
+        if h:  # the model's hint picks WHICH pose; code decides when it is allowed
             t, p, e = h[0]
             change = (t, p or pose, e if e in EXPR_OK else expr)
         elif lx and (hero or (speaker == r) or len(roles) == 1):
@@ -122,16 +170,17 @@ def direct(slot, roles, words, hints, speaker=None, quote_win=None, dur=3.0, slo
         walk = None
         if change:
             t, p, e = change
-            if p == 'walk':   # a walk only means something if they move: enter from the side to their slot
+            if p == 'walk':  # a walk only means something if they move: enter from the side to their slot
                 if slots and r in slots and slots[r] in ('center', 'left', 'right'):
                     walk = {'from': 'far_left' if slots[r] != 'right' else 'far_right', 'start': max(0.0, t - 0.2), 'seconds': 1.4}
                 change = None
             elif t < 0.35:
-                acts = [['start', p, e]]; change = None   # it lands at the start: that IS the beat's pose
+                acts = [['start', p, e]]
+                change = None  # it lands at the start: that IS the beat's pose
             elif t > dur - END_GUARD or t < HOLD_MIN * 0.6:
                 change = None
             elif (p, e) == (acts[0][1], acts[0][2]) or (p == 'idle' and acts[0][1] != 'idle'):
-                change = None   # no-op or a gesture dropped back to idle mid-beat: hold the beat's pose instead
+                change = None  # no-op or a gesture dropped back to idle mid-beat: hold the beat's pose instead
             else:
                 acts.append([round(t, 2), p, e])
         tk = []
