@@ -1507,6 +1507,17 @@
       "video_id": "20261204-025520-en-the-brothers-who-bought-all",
       "status": "produced",
       "created": "2026-12-04T03:42+05:30"
+    },
+    {
+      "canonical_en": "Why McDonald's lost millions giving away free burgers during the 1984 Olympics",
+      "question": "How did a fast-food chain's patriotic giveaway turn into a massive financial disaster?",
+      "hook": "A fast-food chain promised free burgers every time their country won a gold medal.",
+      "angle": "Explores how geopolitical boycotts transformed a safe marketing calculation into an unchecked cash drain.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-055637-en-1984-olympics-burger-math",
+      "status": "produced",
+      "created": "2026-12-04T06:25+05:30"
     }
   ],
   "backlog": [
@@ -2169,36 +2180,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why McDonald's lost millions giving away free burgers during the 1984 Olympics",
-      "title": "The Burger Promotion That Broke a Empire",
-      "question": "How did a fast-food chain's patriotic giveaway turn into a massive financial disaster?",
-      "hook": "A fast-food chain promised free burgers every time their country won a gold medal.",
-      "angle": "Explores how geopolitical boycotts transformed a safe marketing calculation into an unchecked cash drain.",
-      "why_care": "Everyone loves free food, but this shows how math and unexpected events can turn a clever deal into chaos.",
-      "payoff": "They wanted their country to win gold, but had to pay for every victory in free Big Macs.",
-      "visual_moments": [
-        "A counter clerk handing out stacks of free burgers to a line stretching down the block",
-        "A scoreboard flipping gold medals rapidly while a giant vault of cash empties out",
-        "An executive sweating in front of a chart of silver and gold medal counts"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Marketing Blunders",
-      "hook_type": "paradox",
-      "research_basis": "1984 US Olympic McDonald's promotion history",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "How a gang expecting paper cash accidentally stole three tons of gold bullion instead",

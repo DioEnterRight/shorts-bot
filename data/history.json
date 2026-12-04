@@ -3156,6 +3156,25 @@
       "tag": "vid-20261204-025520-en-the-brothers-who-bought-all",
       "status": "queued",
       "created": "2026-12-04T03:42+05:30"
+    },
+    {
+      "id": "20261204-055637-en-1984-olympics-burger-math",
+      "title": "The Free Burger That Cost Millions",
+      "topic": "1984 Olympics Burger Math",
+      "canonical_en": "Why McDonald's lost millions giving away free burgers during the 1984 Olympics",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A fast-food chain promised free burgers for every gold medal.",
+      "duration": 48.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "tag": "vid-20261204-055637-en-1984-olympics-burger-math",
+      "status": "queued",
+      "created": "2026-12-04T06:25+05:30"
     }
   ],
   "version": 2,
