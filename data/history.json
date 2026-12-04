@@ -3206,8 +3206,15 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261204-075531-en-the-brink-s-mat-gold-heist",
-      "status": "queued",
-      "created": "2026-12-04T08:54+05:30"
+      "status": "published",
+      "created": "2026-12-04T08:54+05:30",
+      "slot": "2026-12-04 12:00",
+      "ig_media_id": "18148135744523830",
+      "ig_link": "https://www.instagram.com/reel/DghGOqZtIX8/",
+      "ig_state": "posted",
+      "yt_video_id": "qQ6gggzdmuY",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T12:19+05:30"
     },
     {
       "id": "20261204-111657-en-the-unlimited-lifetime-fligh",

@@ -493,6 +493,12 @@
       "video_id": "xLSgoCgmOrE",
       "local_id": "20261204-055637-en-1984-olympics-burger-math",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-04T06:49:37+00:00",
+      "video_id": "qQ6gggzdmuY",
+      "local_id": "20261204-075531-en-the-brink-s-mat-gold-heist",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -723,6 +729,10 @@
     {
       "ts": "2026-12-04T04:09:03+00:00",
       "local_id": "20261204-055637-en-1984-olympics-burger-math"
+    },
+    {
+      "ts": "2026-12-04T06:49:37+00:00",
+      "local_id": "20261204-075531-en-the-brink-s-mat-gold-heist"
     }
   ],
   "attempts": [
@@ -1010,6 +1020,11 @@
       "ts": "2026-12-04T04:09:03+00:00",
       "local_id": "20261204-055637-en-1984-olympics-burger-math",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-04T06:49:37+00:00",
+      "local_id": "20261204-075531-en-the-brink-s-mat-gold-heist",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1283,5 +1298,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-04T04:09:03+00:00"
+  "last_reconcile": "2026-12-04T06:49:37+00:00"
 }
