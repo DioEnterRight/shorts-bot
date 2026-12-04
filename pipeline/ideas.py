@@ -148,6 +148,31 @@ def rank_key(idea):
     return sum(vals) + 0.5 * float(s.get("originality", 5))
 
 
+def money_problem(idea):
+    """the Hindi channel's "Money must add up" rule (channel skill, ledger packet): every revenue item is qty x unit_price
+    and net = revenue - cost - loan_repayment. -> why it fails, or None (also when the idea carries no ledger)."""
+    led = idea.get("ledger")
+    if not led:
+        return None
+    try:
+        total = 0.0
+        for it in led["items"]:
+            amount, kind = float(it["amount"]), it["kind"]
+            if kind == "revenue":
+                if it.get("qty") is not None and it.get("unit_price") is not None and abs(float(it["qty"]) * float(it["unit_price"]) - amount) > 0.5:
+                    return f"{it['qty']} x {it['unit_price']} is not {amount:g}"
+                total += amount
+            elif kind in ("cost", "loan_repayment"):
+                total -= amount
+            else:
+                return f"unknown item kind {kind!r}"
+        if abs(total - float(led["net"])) > 0.5:
+            return f"net {led['net']} but the items add up to {total:g}"
+    except (KeyError, TypeError, ValueError) as e:
+        return f"unreadable ledger ({type(e).__name__}: {e})"
+    return None
+
+
 def choose(candidates, past, threshold, keep=None):
     """Returns (best idea or None, rejected [(idea, reason)]). keep: a list that receives the other good ideas."""
     kept, rejected = [], []
@@ -155,6 +180,10 @@ def choose(candidates, past, threshold, keep=None):
         text = idea.get("canonical_en", "").strip()
         if not text or not idea.get("hook") or not idea.get("payoff") or idea.get("fact_status") not in ("documented", "disputed", "legend"):
             rejected.append((idea, "incomplete"))
+            continue
+        money = money_problem(idea)
+        if money:
+            rejected.append((idea, f"money does not add up: {money}"))
             continue
         dup, (score, match) = is_duplicate(text, past + [k["canonical_en"] for k in kept], threshold)
         if dup:
