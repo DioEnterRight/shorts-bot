@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -56,6 +57,43 @@ def test_any_blender_failure_rerenders_the_whole_video_with_remotion(monkeypatch
     calls = _calls(monkeypatch, 6, fail=True)
     studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
     assert [c[3] for c in calls] == ["blender", "remotion"] and calls[1][2] == 6  # all-or-nothing: no mixed chunks
+
+
+def test_a_blender_picture_unlike_its_preview_is_rendered_again_with_remotion(monkeypatch):
+    monkeypatch.delenv("STUDIO_RENDERER", raising=False)
+    seen = []
+    monkeypatch.setattr(blender_render, "check", lambda pic, prev, floor: seen.append((pic, prev, floor)) or False)
+    calls = _calls(monkeypatch, 6)
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600, preview="p.mp4")
+    assert [c[3] for c in calls] == ["blender", "remotion"] and seen == [("o.mp4", "p.mp4", blender_render.GUARD_SSIM)]
+    monkeypatch.setattr(blender_render, "check", lambda pic, prev, floor: True)
+    calls.clear()
+    studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600, preview="p.mp4")
+    assert [c[3] for c in calls] == ["blender"]
+
+
+def _clip(path, src, size):
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"{src}{':' if '=' in src else '='}s={size}:r=30:d=5", "-pix_fmt", "yuv420p", str(path)],
+        check=True,
+    )
+    return path
+
+
+def test_check_passes_the_same_video_and_fails_a_broken_one(tmp_path, capsys):
+    preview = _clip(tmp_path / "preview.mp4", "testsrc2", "540x960")
+    good = _clip(tmp_path / "good.mp4", "testsrc2", "1080x1920")
+    black = _clip(tmp_path / "black.mp4", "color=c=black", "1080x1920")
+    pairs = blender_render.compare(good, preview)
+    assert [t for t, _ in pairs] == [0.0, 2.0, 4.0] and min(s for _, s in pairs) > 0.9
+    assert blender_render.check(good, preview)
+    out = capsys.readouterr().out
+    assert "BLENDER CHECK JPEG BASE64 BEGIN" in out and (tmp_path / "blender_check.jpg").stat().st_size > 1000
+    assert not blender_render.check(black, preview)
+    assert not list(tmp_path.glob("*_ssim.txt")) and not list(tmp_path.glob("*.png"))
+    junk = tmp_path / "junk.mp4"
+    junk.write_bytes(b"not a video")
+    assert not blender_render.check(good, junk) and not blender_render.check(junk, preview)  # never raises: Remotion renders
 
 
 def test_blender_never_runs_outside_the_farm(monkeypatch):
@@ -128,6 +166,7 @@ def test_receiver_round_trip(tmp_path):
 def test_blender_settings_and_timeouts_fit(cfg):
     st = cfg["studio"]
     assert st["renderer"] in ("remotion", "blender") and st["blender_samples"] >= 4 and st["blender_chunks"] >= 10
+    assert 0.6 <= st["blender_guard_ssim"] <= 0.85
     wf = ROOT / ".github" / "workflows"
     chunks = yaml.safe_load((wf / "render-chunks.yml").read_text())
     assert chunks[True]["workflow_dispatch"]["inputs"]["renderer"]["default"] == "remotion"
