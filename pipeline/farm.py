@@ -72,6 +72,19 @@ def _frames_of(video):
     return int(res.stdout.strip())
 
 
+def _cancel(tag):
+    """stop this farm's chunk jobs (render-chunks.yml run-name carries the tag): a failed or timed-out farm must not keep
+    holding runners while the fallback render needs them"""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return
+    q = f'.workflow_runs[] | select(.status != "completed") | select(.display_title | endswith("{tag}")) | .id'
+    res = run(["gh", "api", f"repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page=30", "--jq", q], capture=True, check=False)
+    for rid in (res.stdout or "").split():
+        run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/runs/{rid}/cancel"], check=False)
+        log(f"farm: cancelled render run {rid}")
+
+
 def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4):
     """render composition comp of video vid across `chunks` GitHub jobs -> out (silent mp4, same as studio.render).
     renderer blender: every job draws its frames with Blender at `samples` samples per pixel (blender_render.py)"""
@@ -144,6 +157,9 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
                 raise RuntimeError(f"farm: {comp} chunks not done after {timeout // 60} min ({len(want & have)}/{len(want)} ready)")
         log(f"farm: all {len(want)} chunks ready after {(time.time() - start) / 60:.1f} min")
         run(["gh", "release", "download", tag, "-p", "chunk_*.mp4", "-D", str(work), "--clobber"])
+    except BaseException:
+        _cancel(tag)
+        raise
     finally:
         run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)
     lst = work / "list.txt"

@@ -71,7 +71,9 @@ jobs:
           vdir = studio.CODE / "src" / "videos" / "zz_blender_check"
           vdir.mkdir(parents=True, exist_ok=True)
           _timeline(vdir, json.loads((ROOT / "prompts/sample_script_en.json").read_text()))
-          files, problems, _ = studio.planc.compile_plan(json.loads((ROOT / "prompts/sample_plan.json").read_text()), vdir)
+          plan = json.loads((ROOT / "prompts/sample_plan.json").read_text())
+          plan["beats"][4].update(edit="dissolve", edit_frames=6)   # b05 starts at frame ~483: a dissolve inside 480-509
+          files, problems, _ = studio.planc.compile_plan(plan, vdir)
           studio.planc.write(files, vdir)
           print("plan problems:", problems)
           EOF

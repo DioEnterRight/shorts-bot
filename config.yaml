@@ -139,7 +139,8 @@ studio:
                             # lights + shadows the 3D world; the kit's cards, ink, bloom, grade, captions stay on top;
                             # pipeline/blender_render.py). Blender runs on the render farm only; any failure re-renders the
                             # whole video with Remotion. A Make run's "renderer" input overrides this for one run.
-  blender_chunks: 15        # parallel Blender jobs for the final (~120 frames each for a 60 s Short: ~85 min)
+  blender_chunks: 12        # parallel Blender jobs for the final (~140 frames each for a 55 s Short). GitHub Free runs 20
+                            # jobs at once per account: 3 tickers + 3 Makes + 12 leaves room for Posts and checks
   blender_samples: 4        # EEVEE samples per pixel: 4 = clean edges + soft shadows (2 shows grain, 8 = 2x the time)
   blender_timeout_minutes: 180   # Make waits this long for the Blender farm, then falls back to Remotion
 

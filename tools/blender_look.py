@@ -180,7 +180,8 @@ def build(a, side, glb):
             o = light("SUN", f"sun{i}", v3(L["pos"]), L["intensity"], col, v3(L["target"]), angle=math.radians(2.5 if L["shadow"] else 8))
             o.data.use_shadow = bool(L["shadow"])
         elif L["type"] == "PointLight":
-            light("POINT", f"lamp{i}", v3(L["pos"]), 4 * math.pi * L["intensity"], col, shadow_soft_size=0.25)
+            o = light("POINT", f"lamp{i}", v3(L["pos"]), 4 * math.pi * L["intensity"], col, shadow_soft_size=0.25)
+            o.data.use_shadow = bool(L["shadow"])  # like the kit: a lamp casts shadows only when it does there
     w = bpy.data.worlds.new("world")
     sc.world = w
     w.use_nodes = True

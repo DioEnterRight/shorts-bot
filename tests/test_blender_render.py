@@ -38,14 +38,14 @@ def _calls(monkeypatch, n, fail=False):
     return calls
 
 
-CFG = {"studio": {"renderer": "blender", "blender_chunks": 15, "blender_samples": 4, "blender_timeout_minutes": 180}}
+CFG = {"studio": {"renderer": "blender", "blender_chunks": 12, "blender_samples": 4, "blender_timeout_minutes": 180}}
 
 
 def test_final_video_goes_to_the_blender_farm(monkeypatch):
     monkeypatch.delenv("STUDIO_RENDERER", raising=False)
     calls = _calls(monkeypatch, 6)
     studio.render_any(CFG, "v", "d", "Video", "o.mp4", 3600)
-    assert calls == [("farm", "Video", 15, "blender", 4, 180 * 60)]
+    assert calls == [("farm", "Video", 12, "blender", 4, 180 * 60)]
     calls.clear()
     studio.render_any(CFG, "v", "d", "Preview", "p.mp4", 3600)  # the preview the judge sees stays Remotion (fast)
     assert calls == [("farm", "Preview", 6, "remotion", 4, 3600)]
@@ -136,3 +136,23 @@ def test_blender_settings_and_timeouts_fit(cfg):
     # the Blender wait + a whole-video Remotion re-render still end before the Make job's own limit (GitHub's cap: 360)
     limit = make["jobs"]["make"]["timeout-minutes"]
     assert st["blender_timeout_minutes"] + st["render_timeout_minutes"] + 60 <= limit <= 360
+
+
+def test_a_failed_farm_cancels_its_chunk_jobs(monkeypatch):
+    sent = []
+
+    class R:
+        stdout = "11 12\n"
+
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setattr(farm, "run", lambda cmd, **kw: sent.append(cmd) or R())
+    farm._cancel("render-v-video-blender")
+    assert 'endswith("render-v-video-blender")' in sent[0][-1]
+    assert [c[-1] for c in sent[1:]] == ["repos/o/r/actions/runs/11/cancel", "repos/o/r/actions/runs/12/cancel"]
+
+
+def test_old_farm_code_never_gets_the_blender_flags():
+    # Make dispatches main's render-chunks.yml but checks out its own commit: a Remotion chunk must run on an older farm.py
+    txt = (ROOT / ".github" / "workflows" / "render-chunks.yml").read_text()
+    assert 'if [ "$RENDERER" = "blender" ]; then extra="--renderer blender' in txt and '--renderer "$RENDERER"' not in txt
+    assert "run-name: Render chunks ${{ inputs.tag }}" in txt

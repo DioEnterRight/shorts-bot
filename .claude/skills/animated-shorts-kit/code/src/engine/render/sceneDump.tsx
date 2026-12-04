@@ -48,14 +48,40 @@ function bakeInstances(root: THREE.Object3D) {
   return list.length;
 }
 
-/** on the CLONE: shader materials -> an unlit textured stand-in (or dropped without a texture); an object whose colour
- *  map is not an image (a render target) is dropped; other non-image maps are cleared on a material copy */
+/** the kit's ink hull (kits/places/prims.tsx inkMat: back faces pushed out along the normal in the vertex shader) as
+ *  plain geometry: pushed out here, winding flipped so the back faces face the camera, unlit ink colour (Blender culls
+ *  the other side: glTF single-sided). On the clone only: the geometry is a copy. */
+const isHull = (x: any) => x?.isShaderMaterial && x.side === THREE.BackSide && x.uniforms?.w && x.uniforms?.c;
+function bakeHull(m: THREE.Mesh, x: any) {
+  const g = m.geometry.clone(), p = g.attributes.position, n = g.attributes.normal, w = x.uniforms.w.value as number, v = new THREE.Vector3();
+  if (!n) return null;
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(n, i).normalize().multiplyScalar(w); p.setXYZ(i, p.getX(i) + v.x, p.getY(i) + v.y, p.getZ(i) + v.z); }
+  if (g.index) { const a = g.index.array; for (let i = 0; i + 2 < a.length; i += 3) { const t = a[i + 1]; a[i + 1] = a[i + 2]; a[i + 2] = t; } }
+  else for (const at of Object.values(g.attributes) as THREE.BufferAttribute[]) {
+    const k = at.itemSize, a = at.array as any;
+    for (let i = 0; i + 2 < at.count; i += 3) for (let c = 0; c < k; c++) { const t = a[(i + 1) * k + c]; a[(i + 1) * k + c] = a[(i + 2) * k + c]; a[(i + 2) * k + c] = t; }
+  }
+  m.geometry = g;
+  return Object.assign(new THREE.MeshBasicMaterial({color: (x.uniforms.c.value as THREE.Color).clone()}), {name: 'ink_hull'});
+}
+
+/** on the CLONE: ink hulls -> baked geometry; other shader materials -> an unlit textured stand-in (or dropped without a
+ *  texture); an object whose colour map is not an image (a render target) is dropped; other non-image maps are cleared
+ *  on a material copy. -> what was dropped (the kit still draws it; Blender's picture does not have it) */
 function exportable(root: THREE.Object3D) {
   const drop: THREE.Object3D[] = [];
+  const label = (o: any) => `${o.name || o.type}:${[].concat(o.material ?? []).map((x: any) => x?.type).join('+')}`;
+  const shown = (o: THREE.Object3D | null) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
   root.traverse((o) => {
     const m = o as THREE.Mesh;
+    if (!shown(o)) return;   // hidden (cards, extras): the exporter skips it anyway
     if ((o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) { drop.push(o); return; }
     if (!m.isMesh) return;
+    if (!Array.isArray(m.material) && isHull(m.material)) {
+      const hull = bakeHull(m, m.material);
+      if (hull) m.material = hull; else drop.push(o);
+      return;
+    }
     const list = Array.isArray(m.material) ? m.material : [m.material];
     const out = list.map((x: any) => {
       if (!x || (x.map && !imageOk(x.map))) return null;
@@ -70,8 +96,9 @@ function exportable(root: THREE.Object3D) {
     if (out.some((x: any) => !x)) { drop.push(o); return; }
     m.material = Array.isArray(m.material) ? out : out[0];
   });
+  const names = drop.map(label);
   drop.forEach((o) => o.parent?.remove(o));
-  return drop.map((o) => o.name || o.type);
+  return names;
 }
 
 export const SceneDump: React.FC<{tod: string; fid: number}> = ({tod, fid}) => {

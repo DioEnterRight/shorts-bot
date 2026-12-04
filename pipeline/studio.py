@@ -668,7 +668,7 @@ def render_any(cfg, vid, vdir, comp, out, timeout):
                     vdir,
                     comp,
                     out,
-                    max(n, int(st.get("blender_chunks", 15))),
+                    max(n, int(st.get("blender_chunks", 12))),
                     int(st.get("blender_timeout_minutes", 180)) * 60,
                     renderer="blender",
                     samples=int(st.get("blender_samples", 4)),
@@ -784,7 +784,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
                 best = v2
         except (RuntimeError, ValueError) as e:
             log(f"studio: fix round failed ({str(e)[:200]}); keeping v1", "WARN")
-    log(f"studio: final = v{best['n']}")
+    log(f"studio: final = v{best['n']}; cast " + json.dumps(best["plan"].get("cast") or {}, ensure_ascii=False)[:600])  # which characters
     planc.write(best["files"], vdir)
     picture = render_any(cfg, vid, vdir, "Video", work / "picture.mp4", timeout)
     sfx = json.loads(best["files"]["sfx.json"])

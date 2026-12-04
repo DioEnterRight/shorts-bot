@@ -64,6 +64,9 @@ def render_range(vid, comp, frames, out, timeout, samples=4):
         scenes, glbs = _frames(work, "json"), _frames(work, "glb")
         if not scenes or scenes != glbs:
             raise RuntimeError(f"blender: scene dump incomplete for frames {frames[0]}-{frames[1]} ({len(scenes)} json, {len(glbs)} glb)")
+        dropped = sorted({x for f in scenes for x in json.loads((work / f"f{f}.json").read_text(encoding="utf-8")).get("dropped", [])})
+        if dropped:  # part of the kit's world but not exportable: where they stand the mix shows what Blender has behind them
+            log(f"blender: missing from Blender's picture: {', '.join(dropped)[:400]}", "WARN")
         t1 = time.time()
         rep = blender(work, samples, left())
         missing = sorted(scenes - _frames(work, "exr"))

@@ -1,4 +1,5 @@
 name: Render chunks
+run-name: Render chunks ${{ inputs.tag }}   # farm.py finds (and cancels) this run by its tag
 
 # The render farm (pipeline/farm.py). Started only by the Make video job: it puts the video's kit folder on a temporary
 # pre-release, dispatches this workflow, and waits. Each job renders one frame range with the same Remotion flags and
@@ -93,8 +94,11 @@ jobs:
 
       - name: Render frames ${{ matrix.range }}
         run: |
+          # the Blender flags only with renderer=blender: a Make still on an older commit runs an older farm.py without them
+          extra=""; if [ "$RENDERER" = "blender" ]; then extra="--renderer blender --samples $SAMPLES"; fi
+          # shellcheck disable=SC2086
           python -m pipeline.farm chunk --vid "$VID" --comp "$COMP" --frames "$RANGE" --out "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" \
-            --renderer "$RENDERER" --samples "$SAMPLES" --timeout-minutes ${{ inputs.renderer == 'blender' && 150 || 50 }}
+            $extra --timeout-minutes ${{ inputs.renderer == 'blender' && 150 || 50 }}
 
       - name: Upload the chunk
         run: gh release upload "$TAG" "$RUNNER_TEMP/chunk_${{ steps.idx.outputs.i }}.mp4" --clobber

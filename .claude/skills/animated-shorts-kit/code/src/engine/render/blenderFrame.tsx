@@ -6,7 +6,9 @@
 //
 // Per pixel: a drawn card (nearer than the world) keeps the kit's own colour; elsewhere the world becomes Blender's,
 // darkened where the kit's extras darken it (contact shadows, blob shadows) and brightened where they add light
-// (light shafts, glows, rain / snow / dust), both measured against a kit render of the world alone.
+// (light shafts, glows, rain / snow / dust), both measured against a kit render of the world alone. Per frame, Blender's
+// picture is first scaled so its average colour equals the kit world's (top mip levels): the kit's exposure and colour
+// balance (which its grade is tuned for), Blender's light and shadow inside the frame.
 import React from 'react';
 import {useThree} from '@react-three/fiber';
 import {delayRender, continueRender} from 'remotion';
@@ -41,6 +43,8 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float zf = -getViewZ(depth), zw = -getViewZ(dw);
   float card = step(0.015 * zw + 0.01, zw - zf);          // nearer than the world: a drawn card (kit colour)
   vec3 full = inputColor.rgb, wo = texture2D(worldTex, uv).rgb, bl = texture2D(blenderTex, uv).rgb;
+  vec3 mw = textureLod(worldTex, vec2(0.5), 12.0).rgb, mb = textureLod(blenderTex, vec2(0.5), 12.0).rgb;   // frame averages
+  bl *= clamp(mw / max(mb, vec3(1e-4)), 0.5, 2.0);
   float s = clamp(lum(full) / max(lum(wo), 1e-4), 0.0, 1.0);   // extras that darken (contact / blob shadows)
   vec3 g = max(full - wo, 0.0);                                  // extras that add light (shafts, glows, particles)
   outputColor = vec4(mix(bl * s + g, full, card), inputColor.a);
@@ -51,7 +55,8 @@ export class BlenderMixEffect extends Effect {
   constructor(private scene: THREE.Scene, private camera: THREE.Camera) {
     super('BlenderMixEffect', frag, {attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL, uniforms: new Map<string, THREE.Uniform>([
       ['blenderTex', new THREE.Uniform(null)], ['worldTex', new THREE.Uniform(null)], ['worldDepthTex', new THREE.Uniform(null)], ['hasFrame', new THREE.Uniform(0)]])});
-    this.rt = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType)});
+    this.rt = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType),
+      generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter});   // mips: the frame average
   }
   setFrame(tex: THREE.Texture | null) { this.uniforms.get('blenderTex')!.value = tex; this.uniforms.get('hasFrame')!.value = tex ? 1 : 0; }
   setSize(w: number, h: number) { this.rt.setSize(w, h); }
@@ -77,7 +82,8 @@ export function useBlenderFrame(fx: BlenderMixEffect | null, fid: number) {
     if (have) { fx.setFrame(have); advance(performance.now()); return; }   // redraw: the canvas may have drawn before this ran
     const h = delayRender(`Blender frame ${fid}`, {timeoutInMilliseconds: 120000});
     loader.load(`${BLENDER_URL.replace(/\/$/, '')}/f${fid}.exr`, (t) => {
-      t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = false; t.needsUpdate = true;
+      t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = false;
+      t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
       for (const [k, v] of CACHE) if (Math.abs(k - fid) > 3) { v.dispose(); CACHE.delete(k); }   // keep the dissolve's held frame
       CACHE.set(fid, t); fx.setFrame(t); advance(performance.now()); continueRender(h);
     }, undefined, (e) => { throw new Error(`Blender frame ${fid} missing: ${e}`); });
