@@ -333,6 +333,7 @@ def test_waiver_counts_checked_frames_not_points():
     assert studio._frames(f("CROP", 12, 1000, 1040)) == 12  # a long stretch is never a glitch
     assert studio._frames(f("FLOOR", 3, 0, 2)) == 3  # FLOOR checks every frame
     assert studio._frames(f("OCCL", 1, 5, 5)) == 1
+    assert studio._frames(f("NEWKIND", 4, 0, 4)) == 4  # an unknown kind never gets the every-2nd-frame discount
 
 
 @pytest.mark.slow

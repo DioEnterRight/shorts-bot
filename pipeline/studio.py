@@ -505,11 +505,14 @@ def autofix(plan, fails, tries, spots, timing=None):
     return changed
 
 
+FRAMING = {"CAMIN", "CROP", "OCCL", "EMPTY", "FGBLOCK"}  # hard gates of check_framing.ts: every 2nd real frame
+
+
 def _frames(f):
-    """distinct checked frames a gate failure covers. The gate prints one entry per failing point, and a face has
-    several (top, sides...), so "CROP x12 f1012-1014" is 2 frames, not 12. Framing gates check every 2nd frame;
-    FLOOR / CAMFACE / LOGIC are counted as every frame (the safe side)."""
-    step = 1 if f["kind"] in ("FLOOR", "CAMFACE", "LOGIC") else 2
+    """distinct checked frames a gate failure covers. The gate prints one entry per failing point, and a face has six
+    (top, chin, cheeks, eyes, mouth), so "CROP x12 f1012-1014" is 2 frames, not 12. Only the framing gates check every
+    2nd frame; any other kind is counted as every frame (the safe side)."""
+    step = 2 if f["kind"] in FRAMING else 1
     return max(1, min(f["n"], (f["f1"] - f["f0"]) // step + 1))
 
 
