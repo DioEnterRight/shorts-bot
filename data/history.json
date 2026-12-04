@@ -354,7 +354,8 @@
       "ig_state": "posted",
       "yt_video_id": "mJzUUaPVBpc",
       "yt_state": "posted",
-      "published_at": "2026-11-20T19:36+05:30"
+      "published_at": "2026-11-20T19:36+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261121-045053-en-the-department-store-that-ba",
@@ -3297,8 +3298,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261204-171824-en-why-unfinished-tasks-keep-yo",
-      "status": "queued",
-      "created": "2026-12-04T19:33+05:30"
+      "status": "published",
+      "created": "2026-12-04T19:33+05:30",
+      "slot": "2026-12-04 21:36",
+      "ig_media_id": "18651750997033304",
+      "ig_link": "https://www.instagram.com/reel/DgiGTZGBn9U/",
+      "ig_state": "posted",
+      "yt_video_id": "Y09zZ5DqTl0",
+      "yt_state": "posted",
+      "published_at": "2026-12-04T21:39+05:30"
     }
   ],
   "version": 2,
