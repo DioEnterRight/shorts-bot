@@ -61,7 +61,8 @@ Every idea, explainer or story, is built like a tiny story with a twist:
 {performance}
 
 ## Output
-Reply with ONLY one JSON object, no markdown fences:
+Reply with ONLY one JSON object, no markdown fences. Leave "ledger" out unless the channel space above has "Money must
+add up" rules; then fill it exactly as they say (code checks the sums):
 {{
   "ideas": [
     {{
@@ -79,6 +80,7 @@ Reply with ONLY one JSON object, no markdown fences:
       "series": "the repeatable series this could start, e.g. Greatest Cons",
       "hook_type": "the hook_type of the hook variant you picked (paradox | why | how | what_if | myth_busting | story)",
       "variants": {{"perspective": "id", "structure": "id", "hook": "id", "tone": "id", "ending": "id"}},
+      "ledger": {{"items": [{{"kind": "revenue", "qty": 1200, "unit": "packet", "unit_price": 40, "amount": 48000, "seller": "hero", "buyer": "who"}}, {{"kind": "cost", "amount": 18000, "why": "what"}}], "net": 30000, "context": [{{"amount": 500, "why": "what it is"}}]}},
       "research_basis": "what you found and where (domain), or 'evergreen'",
       "scores": {{"curiosity": 1-10, "originality": 1-10, "visual": 1-10, "clarity": 1-10, "twist": 1-10}}
     }}

@@ -59,6 +59,20 @@ def test_choose_rejects_incomplete():
     assert best is None and len(rejected) == 3
 
 
+def test_hindi_money_must_add_up():
+    """the Hindi skill says its ledger is machine-checked: an idea whose rupees do not add up is rejected and re-pitched"""
+    good = {"items": [{"kind": "revenue", "qty": 1200, "unit_price": 40, "amount": 48000}, {"kind": "cost", "amount": 18000}], "net": 30000}
+    assert ideas.money_problem(cand("Flower waste becomes incense")) is None  # no ledger (English): nothing to check
+    assert ideas.money_problem({**cand("x"), "ledger": good}) is None
+    wrong_net = {**good, "net": 35000}
+    wrong_line = {**good, "items": [{"kind": "revenue", "qty": 1200, "unit_price": 40, "amount": 50000}, {"kind": "cost", "amount": 20000}]}
+    assert "add up to 30000" in ideas.money_problem({**cand("x"), "ledger": wrong_net})
+    assert "is not 50000" in ideas.money_problem({**cand("x"), "ledger": wrong_line})
+    assert "unreadable" in ideas.money_problem({**cand("x"), "ledger": {"items": [{"kind": "revenue"}], "net": 1}})
+    best, rejected = ideas.choose([{**cand("Flower waste becomes incense"), "ledger": wrong_net}, {**cand("Rented chairs"), "ledger": good}], [], 0.5)
+    assert best["canonical_en"] == "Rented chairs" and rejected[0][1].startswith("money does not add up")
+
+
 def test_hindi_video_compared_by_english_core(tmp_state):
     hist = {"videos": [{"status": "published", "language": "en", "topic": "Why your stomach growls", "canonical_en": "Why does your stomach growl?"}]}
     past = ideas.past_ideas(hist, ideas.load(), "hi", across_languages=True)
