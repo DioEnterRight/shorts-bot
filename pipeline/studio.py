@@ -505,6 +505,17 @@ def autofix(plan, fails, tries, spots, timing=None):
     return changed
 
 
+FRAMING = {"CAMIN", "CROP", "OCCL", "EMPTY", "FGBLOCK"}  # hard gates of check_framing.ts: every 2nd real frame
+
+
+def _frames(f):
+    """distinct checked frames a gate failure covers. The gate prints one entry per failing point, and a face has six
+    (top, chin, cheeks, eyes, mouth), so "CROP x12 f1012-1014" is 2 frames, not 12. Only the framing gates check every
+    2nd frame; any other kind is counted as every frame (the safe side)."""
+    step = 2 if f["kind"] in FRAMING else 1
+    return max(1, min(f["n"], (f["f1"] - f["f0"]) // step + 1))
+
+
 def solve(cfg, vid, vdir, plan, label):
     """compile + gates + deterministic repairs + waivers for 1-2 checked-frame glitches. No model calls.
     -> dict(ok, plan, files, fails, problems, warnings, report)"""
@@ -525,9 +536,9 @@ def solve(cfg, vid, vdir, plan, label):
         if ok:
             break
         small = int(st.get("waive_max", 2))
-        tiny = [f for f in fails if f["n"] <= small and f["kind"] != "RUN" and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
+        tiny = [f for f in fails if _frames(f) <= small and f["kind"] != "RUN" and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
         if tiny:  # a glitch of a frame or two is invisible: waive it the kit's way (with the reason) and keep fixing the rest
-            waivers += [{"key": f["key"], "kind": f["kind"], "why": f"auto: {f['n']} checked frame(s) of {f['msg']}"} for f in tiny]
+            waivers += [{"key": f["key"], "kind": f["kind"], "why": f"auto: {_frames(f)} checked frame(s) of {f['msg']}"} for f in tiny]
             log(f"studio: {label}: waiving {len(tiny)} glitch(es) of <= {small} checked frames")
             fails = [f for f in fails if f not in tiny]
             if not fails:

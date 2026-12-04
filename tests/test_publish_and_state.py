@@ -200,8 +200,11 @@ def test_manual_youtube_mode(world, monkeypatch):
     assert video()["yt_state"] == "manual_notified" and world["notify_yt"] == 1
 
 
-def test_no_video_is_one_red_run_and_one_issue(world, monkeypatch):
+def test_no_video_waits_for_make_then_is_one_red_run_and_one_issue(world, monkeypatch):
     common.save_history({"videos": []})
+    publish.main()  # the slot just started: the running Make may still finish, so nothing is given up yet
+    assert not world["issues"] and not common.load_history().get("missed_slots")
+    monkeypatch.setattr(publish.schedule, "WAIT_FOR_MAKE", dt.timedelta(0))
     with pytest.raises(SystemExit):
         publish.main()
     publish.main()  # the missed slot is recorded: later runs stay quiet
@@ -326,3 +329,29 @@ def test_missed_slot_issue_is_named_after_the_slot_day(tmp_state, monkeypatch):
     with pytest.raises(SystemExit, match="2026-12-01 21:36"):
         publish.pick(publish.load_config(), {"videos": []}, now)
     assert issues == ["⚠️ No video ready on 01 Dec"]
+
+
+def test_close_issues_closes_only_matching_open_issues(monkeypatch):
+    calls = []
+
+    def fake_run(cmd, check=True, capture=False, **kw):
+        calls.append([str(c) for c in cmd])
+
+        class R:
+            returncode, stderr = 0, ""
+            stdout = json.dumps([{"number": 7, "title": "⚠️ No video ready on 03 Dec"}, {"number": 9, "title": "Something else"}])
+
+        return R()
+
+    monkeypatch.setattr(publish, "run", fake_run)
+    publish.close_issues(publish.NO_VIDEO, "fixed")
+    assert [c[:4] for c in calls[1:]] == [["gh", "issue", "close", "7"]]
+
+
+def test_a_published_video_closes_the_no_video_issue(world, monkeypatch):
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    closed = []
+    monkeypatch.setattr(publish, "close_issues", lambda prefix, comment: closed.append(prefix))
+    publish.main()
+    assert closed == [publish.NO_VIDEO]

@@ -9,7 +9,8 @@
     make_per_run: 1              # each (hourly) Make run makes at most this many
 
 Making: each Make run makes the languages of the next `make_ahead` slots that no ready video covers yet.
-Posting: the Post workflow runs every 30 min and posts the slot that is due (up to one slot interval late, max 3 h).
+Posting: the Post workflow runs on the slot minutes and posts the slot that is due (up to one slot interval late, max
+3 h). With nothing ready it waits WAIT_FOR_MAKE for the running Make before the slot counts as missed.
 A video is tied to its slot (v["slot"] = "YYYY-MM-DD HH:MM") the moment it is picked, so retries never double-post.
 """
 
@@ -17,6 +18,7 @@ import datetime as dt
 import re
 
 TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
+WAIT_FOR_MAKE = dt.timedelta(minutes=45)  # a slot with nothing ready waits this long for the running Make before it is missed
 
 
 def _hm(t, what):
@@ -108,12 +110,24 @@ def due(cfg, done, now):
     return None
 
 
+def waiting(cfg, history, sid, now):
+    """True while nothing is ready for the due slot `sid` and the slot is younger than WAIT_FOR_MAKE: the running Make
+    may still finish (it starts Post when its video is ready), so the slot is not given up yet. Post runs on time
+    since the cron follows the slots, which no longer leaves Make the minutes a late cron used to."""
+    if any(v.get("status") == "queued" for v in history["videos"]):
+        return False
+    start = dt.datetime.strptime(sid, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
+    return now - start < min(WAIT_FOR_MAKE, late(cfg))
+
+
 def work_now(cfg, history, now):
-    """True when a Post run has something to do: a half-posted video to finish, or a due slot."""
+    """True when a Post run has something to do: a half-posted video to finish, or a due slot (with a video, or past
+    the wait for one)."""
     if any(v.get("status") == "queued" and v.get("slot") for v in history["videos"]):
         return True
     done = {v.get("slot") for v in history["videos"]} | set(history.get("missed_slots", []))
-    return due(cfg, done, now) is not None
+    hit = due(cfg, done, now)
+    return hit is not None and not waiting(cfg, history, hit[0], now)
 
 
 def make_now(cfg, history, now):

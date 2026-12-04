@@ -17,7 +17,7 @@ import math
 import re
 from collections import Counter
 
-from . import languages
+from . import languages, variants
 from .common import DATA, ROOT, log, now_ist, read_json, skill_text, write_json
 
 PATH = DATA / "ideas.json"
@@ -192,6 +192,7 @@ def record(ledger, idea, language, theme, video_id, status="produced"):
             "question": idea.get("question"),
             "hook": idea.get("hook"),
             "angle": idea.get("angle"),
+            "variants": idea.get("variants"),
             "language": language,
             "theme": theme,
             "video_id": video_id,
@@ -202,7 +203,7 @@ def record(ledger, idea, language, theme, video_id, status="produced"):
 
 
 # ---------------- Claude call ----------------
-def build_prompt(cfg, theme, lp, past, performance):
+def build_prompt(cfg, theme, lp, past, performance, offered=None):
     tpl = (ROOT / "prompts" / "ideas.md").read_text(encoding="utf-8")
     recent = past[-150:]
     return tpl.format(
@@ -215,6 +216,7 @@ def build_prompt(cfg, theme, lp, past, performance):
         avoid_list="\n".join(f"- {t}" for t in recent) or "(nothing yet)",
         performance=performance,
         story_formula=skill_text("references/02_STORY_FORMULA.md"),
+        variants=variants.block(offered),
     )
 
 
@@ -226,9 +228,13 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
     past = past_ideas(history, ledger, lp["code"], icfg.get("dedupe_across_languages", True))
     saved = from_backlog(ledger, lp["code"], theme, past, threshold)
     if saved:
-        log(f"Idea from the backlog (no Claude call): {saved['canonical_en']}")
+        swaps = variants.repair(saved, lp, variants.offer(lp, history), strict=False)  # old ideas: no (or retired) ids
+        log(
+            f"Idea from the backlog (no Claude call): {saved['canonical_en']}  (variants: {saved.get('variants')}{'; set ' + ', '.join(swaps) if swaps else ''})"
+        )
         return saved
-    prompt = build_prompt(cfg, theme, lp, past, performance)
+    offered = variants.offer(lp, history)
+    prompt = build_prompt(cfg, theme, lp, past, performance, offered)
     rejected_all = []
     for attempt in range(1, 3):
         log(f"Brainstorming ideas ({theme}, {lp['code']}) attempt {attempt}")
@@ -244,11 +250,15 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
             rejected_all.append(({"canonical_en": "(unreadable reply)"}, str(e)[:100]))
             continue
         spare = []
+        for idea in reply.get("ideas", []):
+            swaps = variants.repair(idea, lp, offered) if isinstance(idea, dict) and offered else []
+            if swaps:
+                log(f"  variants fixed by code for {idea.get('canonical_en', '?')[:60]}: {', '.join(swaps)}")
         best, rejected = choose(reply.get("ideas", []), past, threshold, spare)
         for idea, why in rejected:
             log(f"  rejected: {idea.get('canonical_en', '?')} -> {why}")
         rejected_all += rejected
         if best:
-            log(f"Idea: {best['canonical_en']}  (angle: {best.get('angle', '')[:80]}); {len(spare)} more for the backlog")
+            log(f"Idea: {best['canonical_en']}  (angle: {best.get('angle', '')[:80]}; variants: {best.get('variants')}); {len(spare)} more for the backlog")
             return {**best, "_spare": spare}
     raise RuntimeError("No original idea survived the duplicate filter")

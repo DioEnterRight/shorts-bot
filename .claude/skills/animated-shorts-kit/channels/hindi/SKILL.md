@@ -57,6 +57,15 @@ Every model reply goes through `tools/autofix.py <kind> reply.txt --out x.json` 
 word refs, emphasis, stray actors, unknown sounds, diacritics, over-long overlay text; prints FIX lines), THEN the
 validator. Only what is left → `packet.py repair` with the error list (≤ 3 rounds), then escalate one model class.
 
+## Story variants (`profiles/variants.json`)
+Many ways to tell a story, each used only where it fits: perspective (whose eyes), structure (beat order), hook,
+tone (+ music mood) and ending, every entry with use_when / not_when / fit (idea categories). The bot
+(`pipeline/variants.py`) offers a short least-recently-used list per axis, each idea picks one id per axis, code
+swaps unknown or unfit picks, and the script writer gets only the chosen entries. `"staple": true` marks the
+signature hi_card entries (hero_hustler, hi_card_result_first, result_rupee, moral_banner): they rest 2 videos, the
+rest 6, so the channel keeps its format without repeating one recipe. Perspective is framing only:
+never invent quotes or thoughts for real people. Add a variant = add an entry (unique id, use_when, not_when, fit).
+
 ## Picture (3D)
 Look target: `../../references/13_REFERENCE_BLUEPRINT.md` §9 (R1-R36, measured on the reference Shorts); the director gets its camera/world subset automatically. Visual rules only (camera, light, world, characters); story, pacing and overlays stay with this skill's R1-R5 references.
 

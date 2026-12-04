@@ -326,6 +326,16 @@ def test_gate_report_becomes_failures(tmp_path, monkeypatch):
     assert fails[1]["text"].startswith("beat 4 (6.7-7.0 s): LOGIC x3") and fails[1]["cam"] is None
 
 
+def test_waiver_counts_checked_frames_not_points():
+    """the gate prints one entry per failing face point: "CROP x12 f1012-1014" is 2 checked frames, a glitch"""
+    f = lambda kind, n, f0, f1: {"kind": kind, "n": n, "f0": f0, "f1": f1}  # noqa: E731
+    assert studio._frames(f("CROP", 12, 1012, 1014)) == 2  # framing gates check every 2nd frame
+    assert studio._frames(f("CROP", 12, 1000, 1040)) == 12  # a long stretch is never a glitch
+    assert studio._frames(f("FLOOR", 3, 0, 2)) == 3  # FLOOR checks every frame
+    assert studio._frames(f("OCCL", 1, 5, 5)) == 1
+    assert studio._frames(f("NEWKIND", 4, 0, 4)) == 4  # an unknown kind never gets the every-2nd-frame discount
+
+
 @pytest.mark.slow
 @pytest.mark.skipif(not (studio.CODE / "node_modules" / "remotion").exists(), reason="run npm ci in the kit's code/ first")
 def test_sample_plan_passes_the_kit_gates(tmp_path, sample, plan):
