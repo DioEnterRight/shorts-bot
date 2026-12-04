@@ -3208,6 +3208,25 @@
       "tag": "vid-20261204-075531-en-the-brink-s-mat-gold-heist",
       "status": "queued",
       "created": "2026-12-04T08:54+05:30"
+    },
+    {
+      "id": "20261204-111657-en-the-unlimited-lifetime-fligh",
+      "title": "The Golden Ticket That Broke an Airline",
+      "topic": "The unlimited lifetime flight pass",
+      "canonical_en": "How American Airlines sold a lifetime unlimited flight pass that cost them $20 million",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "An airline once sold unlimited first-class flights for life, all for one price.",
+      "duration": 70.07,
+      "storyboard": "claude",
+      "studio_error": "RuntimeError: Command failed (1): gh release create render-v-20261204-111657-en-the-unlimited-lifetime-fligh-video /home/runner/work/shorts-bot/shorts-bot/out/20261204-111657-en-the-unlimited-lifetime-fligh/farm_video/bundle.tgz --prerelease --target cc991c5957ec9e11ad814f20cc9b1dff1c9d41d8 --title render bundle v_20261204_111657_en_the_unlimited_lifetime_fligh Video (temporary) --notes Render farm input; deleted when the render ends.",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "tag": "vid-20261204-111657-en-the-unlimited-lifetime-fligh",
+      "status": "queued",
+      "created": "2026-12-04T11:41+05:30"
     }
   ],
   "version": 2,

@@ -1529,6 +1529,17 @@
       "video_id": "20261204-075531-en-the-brink-s-mat-gold-heist",
       "status": "produced",
       "created": "2026-12-04T08:54+05:30"
+    },
+    {
+      "canonical_en": "How American Airlines sold a lifetime unlimited flight pass that cost them $20 million",
+      "question": "What happens when an airline sells an unlimited lifetime flight pass to someone who actually uses it?",
+      "hook": "An airline sold a pass for unlimited first-class flights for life, thinking nobody could fly enough to break them.",
+      "angle": "Shows how corporate financial projections broke when faced with one dedicated passenger maximizing value.",
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261204-111657-en-the-unlimited-lifetime-fligh",
+      "status": "produced",
+      "created": "2026-12-04T11:41+05:30"
     }
   ],
   "backlog": [
@@ -2191,36 +2202,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "How American Airlines sold a lifetime unlimited flight pass that cost them $20 million",
-      "title": "The Golden Ticket That Broke an Airline",
-      "question": "What happens when an airline sells an unlimited lifetime flight pass to someone who actually uses it?",
-      "hook": "An airline sold a pass for unlimited first-class flights for life, thinking nobody could fly enough to break them.",
-      "angle": "Shows how corporate financial projections broke when faced with one dedicated passenger maximizing value.",
-      "why_care": "A satisfying revenge story of a customer taking a corporation up on their literal promise.",
-      "payoff": "They thought they sold a luxury perk, but ended up paying one man two million dollars a year to travel.",
-      "visual_moments": [
-        "A businessman boarding a first-class cabin with a glowing golden pass",
-        "A map of the globe with red flight lines crisscrossing hundreds of times from one single man",
-        "Airline executives sitting around a conference table surrounded by mountain-high hotel and champagne bills"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Corporate Disasters",
-      "hook_type": "paradox",
-      "research_basis": "1981 American Airlines AAirpass pass holder Steven Rothstein",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-04T02:06+05:30"
     },
     {
       "canonical_en": "How torn US paper money retains full value as long as 51 percent remains intact",
