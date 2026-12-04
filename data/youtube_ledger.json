@@ -1323,10 +1323,17 @@
       "reasons": [
         "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
       ]
+    },
+    {
+      "ts": "2026-12-04T13:49:00+00:00",
+      "local_id": "20261203-215522-hi-reply-guilt-psychology",
+      "reasons": [
+        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
+      ]
     }
   ],
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-04T11:43:29+00:00"
+  "last_reconcile": "2026-12-04T13:49:00+00:00"
 }

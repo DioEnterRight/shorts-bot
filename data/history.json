@@ -3083,8 +3083,14 @@
       "voice_engine": "gemini",
       "brain": "free",
       "tag": "vid-20261203-215522-hi-reply-guilt-psychology",
-      "status": "queued",
-      "created": "2026-12-03T22:44+05:30"
+      "status": "published",
+      "created": "2026-12-03T22:44+05:30",
+      "slot": "2026-12-04 19:12",
+      "ig_media_id": "18024377018958121",
+      "ig_link": "https://www.instagram.com/reel/Dgh2OhLK296/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-04T19:19+05:30"
     },
     {
       "id": "20261203-224714-en-scarcity-effect",
