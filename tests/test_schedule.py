@@ -43,6 +43,22 @@ def test_to_make_keeps_next_uploads_ready():
     assert schedule.to_make(big, [], at(23, 50)) == ["en", "en", "hi"]  # wraps past midnight; Hindi made early
 
 
+def test_a_due_slot_takes_its_ready_video_before_it_covers_a_later_one():
+    """12-04: the 16:48 video sat ready while its Post ran late; Make counted it as cover for 21:36 and made nothing"""
+    cfg = {**CFG, "schedule": {"every_minutes": 144, "first": "00:00", "language": "en", "language_at": {"19:12": "hi"}, "make_ahead": 2, "make_per_run": 1}}
+    now = dt.datetime(2026, 12, 4, 16, 53, tzinfo=IST)
+    old = {"status": "published", "language": "en", "slot": "2026-12-04 14:24"}
+    ready = [{"status": "queued", "language": "hi"}, {"status": "queued", "language": "en"}]
+    assert schedule.to_make(cfg, ready, now) == []  # without the due check (old behaviour)
+    assert schedule.make_list(cfg, {"videos": [old, *ready]}, now) == ["en"]  # 16:48 is due: it takes the en video
+    posted = {"status": "published", "language": "en", "slot": "2026-12-04 16:48"}
+    assert schedule.make_list(cfg, {"videos": [old, posted, *ready]}, now) == []  # 16:48 done: en covers 21:36
+    assert schedule.make_list(cfg, {"videos": [old, *ready], "missed_slots": ["2026-12-04 16:48"]}, now) == []
+    half = {**ready[1], "slot": "2026-12-04 16:48"}  # half-posted (YouTube done, Instagram retrying): not cover
+    assert schedule.make_list(cfg, {"videos": [old, ready[0], half]}, now) == ["en"]
+    assert schedule.make_now(cfg, {"videos": [old, *ready]}, now) is True
+
+
 def test_due():
     assert schedule.due(CFG, set(), at(9, 20)) == ("2026-11-26 08:30", "en")  # still inside its hour
     assert schedule.due(CFG, set(), at(9, 37)) == ("2026-11-26 09:30", "hi")
@@ -66,7 +82,8 @@ def test_work_now():
 
 def test_make_gate():
     assert schedule.make_now(CFG, {"videos": []}, at(7, 50)) is True
-    ready = {"videos": [{"status": "queued", "language": "en"}, {"status": "queued", "language": "hi"}]}
+    posted = {"status": "published", "language": "en", "slot": "2026-11-26 07:30"}  # the due 07:30 slot is done
+    ready = {"videos": [posted, {"status": "queued", "language": "en"}, {"status": "queued", "language": "hi"}]}
     assert schedule.make_now(CFG, ready, at(7, 50)) is False
 
 
