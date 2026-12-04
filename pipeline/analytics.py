@@ -5,6 +5,7 @@ data/analytics.json (versioned):
   videos[<id>]: video_id, language, topic, theme, published_at, last_update,
                 views {yt, ig}, views_day7 {yt, ig}, metrics {...all platform numbers...}
 """
+
 from . import audience, instagram, youtube
 from .common import DATA, env, load_config, load_history, log, now_ist, parse_time, read_json, save_history, write_json
 
@@ -16,7 +17,7 @@ def load():
     a = read_json(PATH, {})
     a.setdefault("version", VERSION)
     a.setdefault("videos", {})
-    a.pop("allocation", None)   # the old view-learned language split; languages now come from config.yaml schedule
+    a.pop("allocation", None)  # the old view-learned language split; languages now come from config.yaml schedule
     return a
 
 
@@ -28,9 +29,18 @@ def save(a):
 
 def _record(a, v):
     rec = a["videos"].setdefault(v["id"], {"video_id": v["id"]})
-    rec.update({"language": v.get("language", "en"), "topic": v.get("topic"), "theme": v.get("theme", "explainer"),
-                "title": v.get("title"), "hook_type": v.get("hook_type"), "hook_line": v.get("hook_line"),
-                "duration": v.get("duration"), "published_at": v.get("published_at")})
+    rec.update(
+        {
+            "language": v.get("language", "en"),
+            "topic": v.get("topic"),
+            "theme": v.get("theme", "explainer"),
+            "title": v.get("title"),
+            "hook_type": v.get("hook_type"),
+            "hook_line": v.get("hook_line"),
+            "duration": v.get("duration"),
+            "published_at": v.get("published_at"),
+        }
+    )
     rec.setdefault("metrics", {})
     return rec
 
@@ -112,7 +122,7 @@ def main():
         save(a)
         save_history(history)
     try:
-        audience.refresh(load_config())   # weekly: which language each upload slot gets (data/audience.json)
+        audience.refresh(load_config())  # weekly: which language each upload slot gets (data/audience.json)
     except Exception as e:  # noqa: BLE001  (never stops the stats run)
         log(f"audience update skipped: {e}", "WARN")
 

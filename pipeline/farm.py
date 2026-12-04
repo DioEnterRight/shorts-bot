@@ -14,6 +14,7 @@ locally as before. Any farm problem raises, like a failed local render.
 
   python -m pipeline.farm chunk --vid V --comp Video --frames 0-314 --out chunk_0.mp4   # one chunk (render job)
 """
+
 import argparse
 import json
 import math
@@ -33,7 +34,7 @@ POLL_SECONDS = 30
 
 def chunks_for(cfg, comp):
     """how many parallel jobs render this composition (studio.render_chunks), 1 = render here"""
-    if os.environ.get("RENDER_FARM") != "1" or not os.environ.get("GH_TOKEN"):   # opt-in: only the Make video job
+    if os.environ.get("RENDER_FARM") != "1" or not os.environ.get("GH_TOKEN"):  # opt-in: only the Make video job
         return 1
     n = (cfg["studio"].get("render_chunks") or {}).get(comp, 1)
     return max(1, int(n))
@@ -56,14 +57,15 @@ def split(frames, n):
 
 def _assets(tag):
     """names of the release's fully uploaded assets (a chunk still uploading is not counted)"""
-    res = run(["gh", "release", "view", tag, "--json", "assets", "-q", '.assets[] | select(.state == "uploaded") | .name'],
-              capture=True, check=False)
+    res = run(["gh", "release", "view", tag, "--json", "assets", "-q", '.assets[] | select(.state == "uploaded") | .name'], capture=True, check=False)
     return set((res.stdout or "").split()) if res.returncode == 0 else None
 
 
 def _frames_of(video):
-    res = run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets",
-               "-of", "csv=p=0", str(video)], capture=True)
+    res = run(
+        ["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)],
+        capture=True,
+    )
     return int(res.stdout.strip())
 
 
@@ -82,12 +84,44 @@ def render(vid, vdir, comp, out, chunks, timeout):
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
     log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs (commit {sha[:7]})")
-    run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)   # a leftover from a killed run
-    run(["gh", "release", "create", tag, str(bundle), "--prerelease", "--target", sha,
-         "--title", f"render bundle {vid} {comp} (temporary)", "--notes", "Render farm input; deleted when the render ends."])
+    run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=False)  # a leftover from a killed run
+    run(
+        [
+            "gh",
+            "release",
+            "create",
+            tag,
+            str(bundle),
+            "--prerelease",
+            "--target",
+            sha,
+            "--title",
+            f"render bundle {vid} {comp} (temporary)",
+            "--notes",
+            "Render farm input; deleted when the render ends.",
+        ]
+    )
     try:
-        run(["gh", "workflow", "run", WORKFLOW, "--ref", branch, "-f", f"tag={tag}", "-f", f"vid={vid}", "-f", f"comp={comp}",
-             "-f", f"sha={sha}", "-f", "ranges=" + json.dumps([f"{a}-{b}" for a, b in ranges])])
+        run(
+            [
+                "gh",
+                "workflow",
+                "run",
+                WORKFLOW,
+                "--ref",
+                branch,
+                "-f",
+                f"tag={tag}",
+                "-f",
+                f"vid={vid}",
+                "-f",
+                f"comp={comp}",
+                "-f",
+                f"sha={sha}",
+                "-f",
+                "ranges=" + json.dumps([f"{a}-{b}" for a, b in ranges]),
+            ]
+        )
         want = {f"chunk_{i}.mp4" for i in range(len(ranges))}
         start = time.time()
         while True:
@@ -124,7 +158,8 @@ def main():
     c.add_argument("--out", required=True)
     c.add_argument("--timeout-minutes", type=int, default=90)
     a = ap.parse_args()
-    from . import studio   # the render flags live in one place
+    from . import studio  # the render flags live in one place
+
     first, last = (int(x) for x in a.frames.split("-"))
     studio.render(a.vid, a.comp, Path(a.out).resolve(), a.timeout_minutes * 60, frames=(first, last))
 

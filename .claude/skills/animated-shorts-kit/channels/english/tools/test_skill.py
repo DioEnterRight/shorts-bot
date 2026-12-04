@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for cons-coins-english. Standard library only. Run: python3 tools/test_skill.py (or pytest).
 Each test names the rule it guards."""
+
 import copy
 import json
 import sys
@@ -67,6 +68,7 @@ def test_you_see_position():
         rv = next(i for i, s in enumerate(d["scenes"]) if s["slot"] == "reveal")
         d["scenes"][2]["line"] = "You see, " + d["scenes"][2]["line"]
         d["scenes"][rv]["line"] = d["scenes"][rv]["line"].replace("You see, ", "")
+
     assert "reveal" in codes(run("script", mut(move)))
 
 
@@ -78,6 +80,7 @@ def test_place_change_needs_an_edit():
     def f(d):
         i = next(i for i in range(1, len(d["scenes"])) if d["scenes"][i]["set"] != d["scenes"][i - 1]["set"])
         d["scenes"][i]["edit_in"] = "none"
+
     assert "edit" in codes(run("script", mut(f)))
 
 
@@ -99,6 +102,7 @@ def test_overlays_only_on_EN1():
     def f(d):
         d["reference"] = "EN4"
         d["scenes"][1]["overlays"] = [{"kind": "label", "at": "start", "text": "LOCK", "arrow": "red"}]
+
     assert "overlay" in codes(run("script", mut(f)))
 
 
@@ -160,6 +164,7 @@ def test_autofix_repairs_free_model_mistakes():
     """typical free-model slips (fenced JSON, trailing comma, 'Push', 'Medium shot', bad emphasis, extra actor, unknown
     sound, misspelt word refs, diacritics) are fixed by code, so the validator passes with no model repair round"""
     import copy, json as _j, subprocess, sys as _s, tempfile
+
     gold = S
     bad = copy.deepcopy(gold)
     sc = bad.get("scenes") or bad.get("beats")
@@ -171,7 +176,9 @@ def test_autofix_repairs_free_model_mistakes():
         s0["shot"] = "Medium shot"
     for c in s0.get("camera", []):
         c["move"] = c.get("move", "push").title()
-    s0.setdefault("acting", []).append({"who": "nobody_here", "at": "start", "pose": sc[0].get("acting", [{}])[0].get("pose", "idle") if s0.get("acting") else "idle", "expression": "worried"})
+    s0.setdefault("acting", []).append(
+        {"who": "nobody_here", "at": "start", "pose": sc[0].get("acting", [{}])[0].get("pose", "idle") if s0.get("acting") else "idle", "expression": "worried"}
+    )
     s0.setdefault("sfx", []).append(["start", "cash_registerr"])
     for s in sc:
         for a in s.get("acting", []):
@@ -183,8 +190,9 @@ def test_autofix_repairs_free_model_mistakes():
     d = tempfile.mkdtemp()
     p = Path(d) / "reply.txt"
     p.write_text(raw, encoding="utf-8")
-    r = subprocess.run([_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")],
-                       capture_output=True, text=True)
+    r = subprocess.run(
+        [_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")], capture_output=True, text=True
+    )
     assert r.returncode == 0, r.stderr
     assert r.stdout.count("FIX") >= 5, r.stdout
     v = subprocess.run([_s.executable, str(SKILL / "tools" / "validate.py"), "script", str(Path(d) / "fixed.json")], capture_output=True, text=True)
@@ -196,6 +204,7 @@ def test_popups_stay_in_safe_zone_and_off_faces():
     """7.2/7.3: a pop-up drawn at the top edge over a face moves inside x 0.10-0.90, y 0.15-0.66 and off the face"""
     from PIL import Image, ImageDraw
     import face_avoid as FA
+
     W, H = 360, 640
     FA._FACES, FA._CHOICE = [[[0.30, 0.10, 0.70, 0.40, "hero"]]] * 40, {}
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -209,6 +218,7 @@ def test_popups_stay_in_safe_zone_and_off_faces():
 def test_bubble_follows_its_speaker():
     """7.1: the bubble is re-anchored every frame to the speaker's head (moves when the head moves)"""
     import face_avoid as FA
+
     FA._FACES, FA._BUB = [[[0.15, 0.45, 0.35, 0.60, "a"], [0.65, 0.45, 0.85, 0.60, "b"]], [[0.55, 0.45, 0.75, 0.60, "a"]]], {}
     o = {"id": "b1", "speaker": "a"}
     x1 = FA.bubble_at(o, 0, 120, 60, 360, 640)[0]
@@ -222,6 +232,7 @@ def test_bubble_follows_its_speaker():
 def test_outro_has_story_hook_and_fits():
     """9.2/9.4: the end card carries the script's own question, both handles, the exact B2B line, and is long enough"""
     import outro
+
     tl = TL.build(S, TL.estimate_words(S)) if hasattr(TL, "estimate_words") else None
     o = tl["outro"]
     assert o["hook"] == S["comment_hook"] and o["end_f"] - o["start_f"] >= 90
@@ -239,17 +250,19 @@ def test_music_ducks_under_dialogue():
     """8.2: the mixer's music sits 20-25 dB under a steady voice (measured like validate_audio on the signals)"""
     import numpy as np
     import mix as M
+
     t = np.arange(int(4 * M.SR)) / M.SR
     v = 0.2 * np.sin(2 * np.pi * 180 * t) * (t < 3)
     on = M.voice_activity(v)
-    assert on[: int(2.5 * M.SR)].mean() > 0.95 and not on[int(3.5 * M.SR):].any()
+    assert on[: int(2.5 * M.SR)].mean() > 0.95 and not on[int(3.5 * M.SR) :].any()
     g = M.smooth_gain(np.where(on, -22.0, -12.0))
-    assert abs(g[int(2 * M.SR)] + 22) < 0.5 and g[-1] > -14.0   # ducked while speaking, recovering smoothly after
+    assert abs(g[int(2 * M.SR)] + 22) < 0.5 and g[-1] > -14.0  # ducked while speaking, recovering smoothly after
 
 
 def test_judge_mistake_blocks_ship():
     """MISTAKES.md: one checklist hit means the judge cannot say ship; ids must exist"""
     import copy as _c
+
     d = _c.deepcopy(load(EX / "judge_EN1.json"))
     d["mistakes"] = [{"id": "M23", "beat": 3, "second": 9.5, "issue": "label on the banker's face", "fix": "move the label up"}]
     d["verdict"] = "ship"
@@ -263,6 +276,7 @@ def test_popups_never_overlap_each_other():
     """M53: two pop-ups on screen together are placed apart"""
     from PIL import Image, ImageDraw
     import face_avoid as FA
+
     W, H = 360, 640
     FA._FACES, FA._CHOICE, FA._PLACED = [[]] * 60, {}, []
     boxes = []
@@ -273,6 +287,7 @@ def test_popups_never_overlap_each_other():
     a, b = boxes
     assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], boxes
     FA._FACES = None
+
 
 if __name__ == "__main__":
     fails = 0

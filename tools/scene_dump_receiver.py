@@ -1,7 +1,8 @@
 """Receiver for the kit's scene dump (engine/render/sceneDump.tsx): saves POSTed /scene.json and /scene.glb into a folder.
 
-  python tools/scene_dump_receiver.py OUT_DIR [PORT]   (serves until killed)
+python tools/scene_dump_receiver.py OUT_DIR [PORT]   (serves until killed)
 """
+
 import pathlib
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer

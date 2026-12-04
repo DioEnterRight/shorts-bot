@@ -7,23 +7,37 @@ The mouth closes (X) in any gap longer than GAP seconds, every shape holds at le
 frames, and identical neighbours merge - so the guy talks like he is explaining, not yapping.
 Works for English and Devanagari (Hindi/Hinglish).
 """
+
 import re
 
 GAP = 0.12
-MIN_HOLD = 3   # frames
+MIN_HOLD = 3  # frames
 
 LATIN = [  # (regex, shape) tried in order on the lowercase word
-    (r"oo|ou|ew|w|u", "F"), (r"o", "E"), (r"a", "D"), (r"ee|ea|e|i|y", "C"),
-    (r"th|l", "H"), (r"ph|f|v", "G"), (r"m|b|p", "A"), (r"[a-z]", "B"),
+    (r"oo|ou|ew|w|u", "F"),
+    (r"o", "E"),
+    (r"a", "D"),
+    (r"ee|ea|e|i|y", "C"),
+    (r"th|l", "H"),
+    (r"ph|f|v", "G"),
+    (r"m|b|p", "A"),
+    (r"[a-z]", "B"),
 ]
 DEV = {}
-for ch in "आाऔौअ": DEV[ch] = "D"
-for ch in "इईएऐिीेै": DEV[ch] = "C"
-for ch in "ओो": DEV[ch] = "E"
-for ch in "उऊुू": DEV[ch] = "F"
-for ch in "मबपभ": DEV[ch] = "A"
-for ch in "फव": DEV[ch] = "G"
-for ch in "लथ": DEV[ch] = "H"
+for ch in "आाऔौअ":
+    DEV[ch] = "D"
+for ch in "इईएऐिीेै":
+    DEV[ch] = "C"
+for ch in "ओो":
+    DEV[ch] = "E"
+for ch in "उऊुू":
+    DEV[ch] = "F"
+for ch in "मबपभ":
+    DEV[ch] = "A"
+for ch in "फव":
+    DEV[ch] = "G"
+for ch in "लथ":
+    DEV[ch] = "H"
 
 
 def word_units(word):
@@ -34,7 +48,7 @@ def word_units(word):
         for ch in w:
             if ch in DEV:
                 out.append(DEV[ch])
-            elif "क" <= ch <= "ह":        # other consonants (inherent 'a' -> wide-ish)
+            elif "क" <= ch <= "ह":  # other consonants (inherent 'a' -> wide-ish)
                 out.append("B")
             # halant, nukta, anusvara etc. add no new mouth shape
         return out or ["B"]
@@ -68,13 +82,13 @@ def track(timeline, fps):
             events.append((round(b * fps), "X"))
     events.sort(key=lambda e: e[0])
     out = []
-    for f, shape in events:                  # enforce min hold and merge repeats
+    for f, shape in events:  # enforce min hold and merge repeats
         if out and shape == out[-1][1]:
             continue
         if out and f - out[-1][0] < MIN_HOLD:
-            if shape == "X":                 # close a little later instead of skipping the close
+            if shape == "X":  # close a little later instead of skipping the close
                 out.append([out[-1][0] + MIN_HOLD, "X"])
-            else:                            # too fast to show: replace the previous shape
+            else:  # too fast to show: replace the previous shape
                 out[-1][1] = shape
                 if len(out) > 1 and out[-2][1] == shape:
                     out.pop()

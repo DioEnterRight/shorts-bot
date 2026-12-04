@@ -42,16 +42,17 @@ def test_language_selector():
     assert on["workflow_dispatch"]["inputs"]["language"]["options"] == ["auto", "en", "hi"]
     assert "provider" not in on["workflow_dispatch"]["inputs"]
 
+
 def test_schedules():
     assert load("make-video.yml")[True]["schedule"][0]["cron"] == "13 * * * *"
-    assert load("post-video.yml")[True]["schedule"][0]["cron"] == "7,37 * * * *"   # times live in config.yaml schedule
+    assert load("post-video.yml")[True]["schedule"][0]["cron"] == "7,37 * * * *"  # times live in config.yaml schedule
 
 
 def test_idle_post_runs_stop_at_the_gate():
     st = steps(load("post-video.yml"))
     gate = [i for i, x in enumerate(st) if x.get("id") == "gate"][0]
     assert "pipeline.schedule" in st[gate]["run"]
-    assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1:] if "save_state" not in x.get("run", ""))
+    assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
 
 
 def test_scheduled_run_is_never_test_mode():
@@ -76,8 +77,9 @@ def test_config_languages_and_themes(cfg):
 
 def test_daily_schedule(cfg):
     from pipeline import schedule
+
     s = schedule.slots(cfg)
-    assert len(s) == 10 and s[0] == ("00:00", "en") and [t for t, l in s if l == "hi"] == ["19:12"]   # 10 a day
+    assert len(s) == 10 and s[0] == ("00:00", "en") and [t for t, l in s if l == "hi"] == ["19:12"]  # 10 a day
     assert produce.choose_theme(cfg, {"videos": []}) == "explainer"
 
 
@@ -96,10 +98,10 @@ def test_make_video_installs_the_kit_studio_and_keeps_versions():
 def test_render_and_voice_config(cfg):
     assert set(cfg) >= {"studio", "toon2d", "freellm", "voice", "claude"}
     assert not {"longform", "cartoon3d", "reel_qc", "render", "visuals", "captions", "audio"} & set(cfg)
-    assert 45 <= cfg["video"]["target_seconds"] <= 65                     # kit story formula
-    assert "music_db" not in cfg["studio"]                                 # music is ducked 20-25 dB under the voice (pipeline/sound.py)
+    assert 45 <= cfg["video"]["target_seconds"] <= 65  # kit story formula
+    assert "music_db" not in cfg["studio"]  # music is ducked 20-25 dB under the voice (pipeline/sound.py)
     assert cfg["voice"]["engine"] in ("gemini", "edge", "kokoro")
-    if cfg["voice"]["engine"] == "gemini":                                  # one voice for both languages, picked by ear
+    if cfg["voice"]["engine"] == "gemini":  # one voice for both languages, picked by ear
         assert cfg["voice"]["gemini"]["voice"] == "Puck" and set(cfg["voice"]["gemini"]["style"]) >= {"en", "hi"}
     for code in cfg["languages"]["enabled"]:
         assert cfg["languages"][code].get("edge_voice") and 2.3 <= cfg["languages"][code]["words_per_second"] <= 3.8
@@ -118,11 +120,11 @@ def test_make_chains_itself_only_while_videos_are_needed():
     names = [s.get("name", "") for s in st]
     chain = st[names.index("Chain the next Make while uploads still need videos")]
     assert names.index("Count the ready videos before making") < names.index("Make the video") < names.index(chain["name"])
-    assert names.index("Save memory (history, stats, ideas, playbook)") < names.index(chain["name"])   # gate sees the new video
+    assert names.index("Save memory (history, stats, ideas, playbook)") < names.index(chain["name"])  # gate sees the new video
     assert chain["if"].startswith("success()") and "env.TEST != 'true'" in chain["if"]
-    assert chain["env"]["BEFORE"] == "${{ steps.before.outputs.ids }}" and "not in b" in chain["run"]   # NEW ids, not a count
+    assert chain["env"]["BEFORE"] == "${{ steps.before.outputs.ids }}" and "not in b" in chain["run"]  # NEW ids, not a count
     assert '[ "$new" -gt 0 ] && python -m pipeline.schedule make' in chain["run"]
-    assert "-f chain=true -f test=false" in chain["run"] and "|| echo \"::warning::" in chain["run"]   # a failed dispatch only warns
+    assert "-f chain=true -f test=false" in chain["run"] and "|| echo \"::warning::" in chain["run"]  # a failed dispatch only warns
 
 
 def test_post_can_be_started_like_the_timer():

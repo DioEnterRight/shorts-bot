@@ -9,6 +9,7 @@ The kit's method, automated (references/01_WORKFLOW.md, 05_AGENT_TEAM.md, 06_CHE
   5. Final 1080x1920 render, sound mix (sound.py), done. On GitHub both renders are split across parallel jobs (farm.py).
 Any exception -> produce.py makes that Short with the emergency 2D engine (toon2d).
 """
+
 import base64
 import importlib.util
 import json
@@ -76,21 +77,40 @@ def setup_video(vid, script, timeline, voice_wav):
         raise RuntimeError(f"voice has {len(timeline)} lines, script {len(script['scenes'])}")
     words = caption_words(script, timeline)
     (vdir / "words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-    (vdir / "script.txt").write_text("\n".join(f"[{planc.beat_name(i)}] {sc.get('caption') or sc['line']}"
-                                               for i, sc in enumerate(script["scenes"])), encoding="utf-8")
+    (vdir / "script.txt").write_text(
+        "\n".join(f"[{planc.beat_name(i)}] {sc.get('caption') or sc['line']}" for i, sc in enumerate(script["scenes"])), encoding="utf-8"
+    )
     end = words[-1]["e"] + 0.4
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(voice_wav), "-af", f"apad=whole_dur={end}", "-t", f"{end:.3f}",
-         "-ar", "48000", "-ac", "1", str(vdir / "voice.wav")])
-    run([sys.executable, str(TOOLS / "timeline.py"), str(vdir / "script.txt"), str(vdir / "words.json"), str(vdir / "voice.wav"),
-         str(vdir / "timeline.ts")])
+    run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(voice_wav),
+            "-af",
+            f"apad=whole_dur={end}",
+            "-t",
+            f"{end:.3f}",
+            "-ar",
+            "48000",
+            "-ac",
+            "1",
+            str(vdir / "voice.wav"),
+        ]
+    )
+    run([sys.executable, str(TOOLS / "timeline.py"), str(vdir / "script.txt"), str(vdir / "words.json"), str(vdir / "voice.wav"), str(vdir / "timeline.ts")])
     return vdir
 
 
 def beat_table(script, beats):
     rows = []
     for i, (sc, b) in enumerate(zip(script["scenes"], beats)):
-        rows.append(f"beat {i + 1} ({b['start']:.1f}-{b['end']:.1f} s, {b['end'] - b['start']:.1f} s)\n  says: {sc['line']}\n"
-                    f"  words: {' '.join(w[0] for w in b['words'])}\n  show: {sc.get('visual', '')}")
+        rows.append(
+            f"beat {i + 1} ({b['start']:.1f}-{b['end']:.1f} s, {b['end'] - b['start']:.1f} s)\n  says: {sc['line']}\n"
+            f"  words: {' '.join(w[0] for w in b['words'])}\n  show: {sc.get('visual', '')}"
+        )
     return "\n".join(rows)
 
 
@@ -104,7 +124,7 @@ def _section(path, heading):
 
 def _short(what, n=75):
     """a spot's description cut at a comma so the brief stays small (the full text is in places.json / spots.json)"""
-    return what if len(what) <= n else what[:what.rfind(",", 0, n)] if "," in what[:n] else what[:n]
+    return what if len(what) <= n else what[: what.rfind(",", 0, n)] if "," in what[:n] else what[:n]
 
 
 def world_spots(lang):
@@ -117,7 +137,7 @@ def world_spots(lang):
 
 # the reference-blueprint rules a shot plan controls (camera, edits, framing, world); the rest are render/judge rules.
 # R9 (constant fast camera motion) is left out on purpose: the channel spec is calm, steady motion.
-DIRECTOR_RULES = ("R4", "R5", "R11", "R20", "R22", "R24", "R34", "R35")   # brief stays < 40k chars
+DIRECTOR_RULES = ("R4", "R5", "R11", "R20", "R22", "R24", "R34", "R35")  # brief stays < 40k chars
 
 
 def blueprint_rules():
@@ -174,8 +194,7 @@ def own_cast(plan, lang):
     for role, who in plan["cast"].items():
         if who in mine or who not in other:
             continue
-        pick = (next((r[0] for r in rows if r[2] == other[who] and r[0] not in used), None)
-                or next((r[0] for r in rows if r[0] not in used), None))
+        pick = next((r[0] for r in rows if r[2] == other[who] and r[0] not in used), None) or next((r[0] for r in rows if r[0] not in used), None)
         if pick:
             cast[role] = pick
             used.add(pick)
@@ -199,30 +218,35 @@ def director_brief(lang="en"):
     chars = "\n".join(f"- `{i}` {role} ({age}): {costume}" for i, role, age, costume in _cast_rows(lang))
     inside = {k for k, v in planc.PLACES.items() if v.get("indoor")} | {"grocery_inside", "workshop"}
     bank = "bank_branch" if lang == "hi" else "bank_lobby / bank_office / bank_vault"
-    spots = (f"The place the narrator NAMES is the place we see: \"in a bank\" = {bank}, never the town sidewalk or the street. "
-             "INSIDE spots are closed rooms: a story that happens indoors uses them. Town shop spots are the OUTSIDE of that shop. "
-             "A line naming no place stays where the story is. Use ONLY these spots:\n"
-             + "\n".join(f"- {k}: {'INSIDE ' if k in inside else ''}{_short(planc.SPOTS[k]['what'])} [{planc.SPOTS[k]['max']}]" for k in world_spots(lang)))
-    models, pack = [], None   # MODELS.md minus building parts (they are not props)
+    spots = (
+        f"The place the narrator NAMES is the place we see: \"in a bank\" = {bank}, never the town sidewalk or the street. "
+        "INSIDE spots are closed rooms: a story that happens indoors uses them. Town shop spots are the OUTSIDE of that shop. "
+        "A line naming no place stays where the story is. Use ONLY these spots:\n"
+        + "\n".join(f"- {k}: {'INSIDE ' if k in inside else ''}{_short(planc.SPOTS[k]['what'])} [{planc.SPOTS[k]['max']}]" for k in world_spots(lang))
+    )
+    models, pack = [], None  # MODELS.md minus building parts (they are not props)
     for line in (KIT / "library/environments/MODELS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"## (\w+) \(", line)
         pack = m.group(1) if m else pack
-        if pack and not line.startswith("#") and re.search(r"\w+ [\d.]+x", line):   # names only: code checks every size
+        if pack and not line.startswith("#") and re.search(r"\w+ [\d.]+x", line):  # names only: code checks every size
             line = ", ".join(e.split(" ")[0] for e in line.split(", ") if f"{pack}/{e.split(' ')[0]}" in planc.MODEL_INDEX)
         models.append(line)
     models = "\n".join(models)
-    return "\n\n".join([
-        "READ FIRST - mistakes already made on this channel. Your plan must avoid every one of them.\n\n" + model_mistakes(director=True),
-        (KIT / "references/09_PLAN_FORMAT.md").read_text(encoding="utf-8"),
-        "## Camera rules (03_CAMERA_GRAMMAR.md)\n" + _section("references/03_CAMERA_GRAMMAR.md", "5. Rules for our camera"),
-        "## Picture rules (02_STORY_FORMULA.md)\n" + _section("references/02_STORY_FORMULA.md", "Picture"),
-        "## Characters (cast ids; use ONLY these)\n" + chars,
-        "## Spots\n" + spots,
-        "## Reference look (13_REFERENCE_BLUEPRINT.md, measured on the reference Shorts)\n" + blueprint_rules(),
-        "## Actions\n" + ", ".join(planc.ACTS) + "\n\n## Expressions\n" + ", ".join(planc.EXPR),
-        models,
-        "## FINAL RULES - check every one before you reply\n" + _section("references/00_MASTER_SKILL.md", "12. Rules for free models (read before every reply)"),   # last: small models follow what they read last
-    ])
+    return "\n\n".join(
+        [
+            "READ FIRST - mistakes already made on this channel. Your plan must avoid every one of them.\n\n" + model_mistakes(director=True),
+            (KIT / "references/09_PLAN_FORMAT.md").read_text(encoding="utf-8"),
+            "## Camera rules (03_CAMERA_GRAMMAR.md)\n" + _section("references/03_CAMERA_GRAMMAR.md", "5. Rules for our camera"),
+            "## Picture rules (02_STORY_FORMULA.md)\n" + _section("references/02_STORY_FORMULA.md", "Picture"),
+            "## Characters (cast ids; use ONLY these)\n" + chars,
+            "## Spots\n" + spots,
+            "## Reference look (13_REFERENCE_BLUEPRINT.md, measured on the reference Shorts)\n" + blueprint_rules(),
+            "## Actions\n" + ", ".join(planc.ACTS) + "\n\n## Expressions\n" + ", ".join(planc.EXPR),
+            models,
+            "## FINAL RULES - check every one before you reply\n"
+            + _section("references/00_MASTER_SKILL.md", "12. Rules for free models (read before every reply)"),  # last: small models follow what they read last
+        ]
+    )
 
 
 def _ask(cfg, messages, director, budget, call_claude, work):
@@ -232,23 +256,26 @@ def _ask(cfg, messages, director, budget, call_claude, work):
         return freellm.extract_json(freellm.chat(cfg, messages, budget))
     system = next(m["content"] for m in messages if m["role"] == "system")
     ask = "\n\n".join(m["content"] for m in messages if m["role"] != "system")
-    return freellm.extract_json(call_claude(ask, max_turns=1, effort=cfg["studio"].get("claude_effort", "medium"),
-                                            model=model, system=system))
+    return freellm.extract_json(call_claude(ask, max_turns=1, effort=cfg["studio"].get("claude_effort", "medium"), model=model, system=system))
 
 
 def direct(cfg, script, beats, director, budget, call_claude, work, plan=None, notes=None):
     """first draft (plan None) or a corrected full plan from notes (problems / judge fixes)."""
-    ask = (f"Short: \"{script['title']}\" (narration language: {script['language']}; the words below are what the "
-           f"captions show, use them for word: times)\n\n{beat_table(script, beats)}\n\n"
-           + casting.brief(casting.needs(script, script.get("language", "en"))))   # named people: code-matched ids
+    ask = (
+        f"Short: \"{script['title']}\" (narration language: {script['language']}; the words below are what the "
+        f"captions show, use them for word: times)\n\n{beat_table(script, beats)}\n\n" + casting.brief(casting.needs(script, script.get("language", "en")))
+    )  # named people: code-matched ids
     if plan is None:
         ask += "Write the shot plan for these beats. Reply with ONLY the plan JSON."
     else:
-        ask += ("Your plan (small mistakes were already repaired by the compiler):\n" + json.dumps(plan, ensure_ascii=False)
-                + "\n\nFix these points and keep everything else:\n" + "\n".join("- " + n for n in notes)
-                + "\n\nReply with ONLY the full corrected plan JSON.")
-    return _ask(cfg, [{"role": "system", "content": director_brief(script["language"])}, {"role": "user", "content": ask}], director, budget,
-                call_claude, work)
+        ask += (
+            "Your plan (small mistakes were already repaired by the compiler):\n"
+            + json.dumps(plan, ensure_ascii=False)
+            + "\n\nFix these points and keep everything else:\n"
+            + "\n".join("- " + n for n in notes)
+            + "\n\nReply with ONLY the full corrected plan JSON."
+        )
+    return _ask(cfg, [{"role": "system", "content": director_brief(script["language"])}, {"role": "user", "content": ask}], director, budget, call_claude, work)
 
 
 def directors(cfg, budget, call_claude):
@@ -271,13 +298,22 @@ def _env(vid):
 
 def gates(vid, vdir):
     """the kit's hard gates (06_CHECKS). -> (passed, report, failures [{kind, key, beat, cam, n, f0, f1, msg, text}])"""
-    res = run(["npx", "tsx", "--tsconfig", f"src/videos/{vid}/tsconfig.json", "src/engine/check/gates.ts"],
-              cwd=CODE, env=_env(vid), capture=True, check=False, timeout=900)
+    res = run(
+        ["npx", "tsx", "--tsconfig", f"src/videos/{vid}/tsconfig.json", "src/engine/check/gates.ts"],
+        cwd=CODE,
+        env=_env(vid),
+        capture=True,
+        check=False,
+        timeout=900,
+    )
     out = (res.stdout or "") + (res.stderr or "")
     if "GATES:" not in out:
         last = out.strip().splitlines()[-1][:300] if out.strip() else "no output"
-        return False, out[-3000:], [{"kind": "RUN", "key": "", "beat": None, "cam": None, "n": 0, "f0": 0, "f1": 0, "msg": last,
-                                     "text": f"the plan does not run: {last}"}]
+        return (
+            False,
+            out[-3000:],
+            [{"kind": "RUN", "key": "", "beat": None, "cam": None, "n": 0, "f0": 0, "f1": 0, "msg": last, "text": f"the plan does not run: {last}"}],
+        )
     keymap = json.loads((vdir / "keymap.json").read_text())
     fails = []
     for line in out.splitlines():
@@ -296,31 +332,66 @@ def gates(vid, vdir):
             where = f"beat {beat} ({when})"
         else:
             where = when
-        fails.append({"kind": kind, "key": key, "beat": beat, "cam": cam, "n": int(n), "f0": int(f0), "f1": int(f1), "msg": msg,
-                      "text": f"{where}: {kind} x{n}: {msg} ({GATE_HELP.get(kind, '')})"})
+        fails.append(
+            {
+                "kind": kind,
+                "key": key,
+                "beat": beat,
+                "cam": cam,
+                "n": int(n),
+                "f0": int(f0),
+                "f1": int(f1),
+                "msg": msg,
+                "text": f"{where}: {kind} x{n}: {msg} ({GATE_HELP.get(kind, '')})",
+            }
+        )
     return res.returncode == 0, out, fails
 
 
-GATE_HELP = {"LOGIC": "people overlap or stand in something: move them to other slots",
-             "FLOOR": "someone floats or sinks", "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
-             "CAMFACE": "the camera is too close to a face: bigger size", "CROP": "a face is cut by the frame: bigger size or other angle",
-             "OCCL": "the subject is hidden behind something: other angle", "FGBLOCK": "someone in front covers the subject: other angle or slots"}
+GATE_HELP = {
+    "LOGIC": "people overlap or stand in something: move them to other slots",
+    "FLOOR": "someone floats or sinks",
+    "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
+    "CAMFACE": "the camera is too close to a face: bigger size",
+    "CROP": "a face is cut by the frame: bigger size or other angle",
+    "OCCL": "the subject is hidden behind something: other angle",
+    "FGBLOCK": "someone in front covers the subject: other angle or slots",
+}
 
 # deterministic camera repairs, tried in order, each from the director's original key:
 # (size steps, angle add, angle x, height add, fov add, solo) - solo = frame only the first subject
 _T = lambda ds=0, da=0, ax=1, dh=0, df=0, solo=False: (ds, da, ax, dh, df, solo)
 CAM_TRIES = {
-    "CAMIN":   [_T(-1), _T(df=12), _T(ax=0.4), _T(dh=10), _T(-1, df=12), _T(-1, ax=0.3, dh=8, df=10), _T(-2, ax=0.3, dh=6, df=12)],
-    "CROP":    [_T(1), _T(ax=0.3), _T(1, ax=0.3, dh=4), _T(2), _T(1, df=-8)],
+    "CAMIN": [_T(-1), _T(df=12), _T(ax=0.4), _T(dh=10), _T(-1, df=12), _T(-1, ax=0.3, dh=8, df=10), _T(-2, ax=0.3, dh=6, df=12)],
+    "CROP": [_T(1), _T(ax=0.3), _T(1, ax=0.3, dh=4), _T(2), _T(1, df=-8)],
     "CAMFACE": [_T(1), _T(2), _T(1, ax=0.5, dh=6)],
-    "OCCL":    [_T(da=25), _T(da=-25), _T(dh=12), _T(da=45, dh=6), _T(da=-45, dh=6), _T(1, ax=0.3, dh=15)],
+    "OCCL": [_T(da=25), _T(da=-25), _T(dh=12), _T(da=45, dh=6), _T(da=-45, dh=6), _T(1, ax=0.3, dh=15)],
     "FGBLOCK": [_T(da=25), _T(da=-25), _T(dh=15), _T(-1), _T(da=45, dh=10), _T(da=-45, dh=10)],
-    "FLOOR":   [],
+    "FLOOR": [],
 }
-CAM_FALLBACK = [_T(solo=True), _T(-1, df=12, solo=True), _T(ax=0.3, dh=12, df=15), _T(-1, ax=0, dh=6, df=15, solo=True),
-                _T(da=30, dh=10), _T(da=-30, dh=10), _T(1, ax=0, dh=20)]
-WALLS = ("wall", "facade", "door", "bldg", "shelf", "island")          # hidden by these = the camera is outside / behind them
-LOW = ("counter", "pyramid", "bench", "prop", "car", "meter", "mailbox", "hydrant", "bin", "lamp", "clock")          # hidden by these = look over them, or move the person
+CAM_FALLBACK = [
+    _T(solo=True),
+    _T(-1, df=12, solo=True),
+    _T(ax=0.3, dh=12, df=15),
+    _T(-1, ax=0, dh=6, df=15, solo=True),
+    _T(da=30, dh=10),
+    _T(da=-30, dh=10),
+    _T(1, ax=0, dh=20),
+]
+WALLS = ("wall", "facade", "door", "bldg", "shelf", "island")  # hidden by these = the camera is outside / behind them
+LOW = (
+    "counter",
+    "pyramid",
+    "bench",
+    "prop",
+    "car",
+    "meter",
+    "mailbox",
+    "hydrant",
+    "bin",
+    "lamp",
+    "clock",
+)  # hidden by these = look over them, or move the person
 OVER = [_T(dh=12), _T(dh=22), _T(da=30, dh=12), _T(da=-30, dh=12)]
 
 
@@ -335,7 +406,7 @@ def _cam_tries(f):
 def _move_person(plan, beat, person, tries, bn):
     """a walk is dropped first; then the person steps to the nearest slot not tried yet. -> True when moved"""
     w = person.pop("walk", None)
-    if w:   # stand where the walk was going
+    if w:  # stand where the walk was going
         person["at"] = w["to"]
         return True
     k = tries.setdefault(("slot", bn, person["role"]), [person["at"]])
@@ -377,9 +448,17 @@ def autofix(plan, fails, tries, spots, timing=None):
         beat, key = plan["beats"][bn - 1], plan["beats"][bn - 1]["camera"][cn - 1]
         frames = sum(f["n"] for f in fl)
         prev = plan["beats"][bn - 2] if bn > 1 else None
-        if (timing and cn == 1 and key["at"] == "start" and prev and prev["spot"] == beat["spot"] and not beat.get("cut")
-                and min(f["f0"] for f in fl) / FPS < timing[bn - 1]["start"] + 0.7 and ("cut", bn) not in tries):
-            tries[("cut", bn)] = True   # the camera is still travelling when the new beat's subject appears: cut there
+        if (
+            timing
+            and cn == 1
+            and key["at"] == "start"
+            and prev
+            and prev["spot"] == beat["spot"]
+            and not beat.get("cut")
+            and min(f["f0"] for f in fl) / FPS < timing[bn - 1]["start"] + 0.7
+            and ("cut", bn) not in tries
+        ):
+            tries[("cut", bn)] = True  # the camera is still travelling when the new beat's subject appears: cut there
             beat["cut"] = True
             changed = True
             continue
@@ -391,10 +470,10 @@ def autofix(plan, fails, tries, spots, timing=None):
         lname, opts = _cam_tries(main)
         nk = ("n", bn, cn, lname)
         n = tries.get(nk, 0)
-        if n >= len(opts):   # every variation tried: move the person who is hidden / cut / in the way
+        if n >= len(opts):  # every variation tried: move the person who is hidden / cut / in the way
             who = main["msg"].split()[0].split("(")[0]
             if who.startswith("prop:") and len(key["on"]) > 1 and ("unprop", bn, cn) not in tries:
-                tries[("unprop", bn, cn)] = True   # a prop that stays hidden: frame the people instead
+                tries[("unprop", bn, cn)] = True  # a prop that stays hidden: frame the people instead
                 key["on"] = [x for x in key["on"] if not x.startswith("prop:")] or key["on"]
                 for k_ in [k_ for k_ in tries if k_[1:3] == (bn, cn) and k_[0] in ("n", "best")]:
                     del tries[k_]
@@ -436,7 +515,7 @@ def solve(cfg, vid, vdir, plan, label):
         files, problems, warnings = planc.compile_plan(plan, vdir, waivers)
         if not files:
             return {"ok": False, "plan": plan, "files": None, "fails": [], "problems": problems, "warnings": warnings, "report": ""}
-        plan = json.loads(files["plan.json"])   # the working copy autofix changes
+        plan = json.loads(files["plan.json"])  # the working copy autofix changes
         planc.write(files, vdir)
         ok, report, fails = gates(vid, vdir)
         cur = {"ok": ok, "plan": json.loads(files["plan.json"]), "files": files, "fails": fails, "problems": [], "warnings": warnings, "report": report}
@@ -446,9 +525,8 @@ def solve(cfg, vid, vdir, plan, label):
         if ok:
             break
         small = int(st.get("waive_max", 2))
-        tiny = [f for f in fails if f["n"] <= small and f["kind"] != "RUN"
-                and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
-        if tiny:   # a glitch of a frame or two is invisible: waive it the kit's way (with the reason) and keep fixing the rest
+        tiny = [f for f in fails if f["n"] <= small and f["kind"] != "RUN" and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
+        if tiny:  # a glitch of a frame or two is invisible: waive it the kit's way (with the reason) and keep fixing the rest
             waivers += [{"key": f["key"], "kind": f["kind"], "why": f"auto: {f['n']} checked frame(s) of {f['msg']}"} for f in tiny]
             log(f"studio: {label}: waiving {len(tiny)} glitch(es) of <= {small} checked frames")
             fails = [f for f in fails if f not in tiny]
@@ -473,21 +551,35 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
     def attempt(p, who):
         nonlocal n
         n += 1
-        p = branding.force_outro_beat(p, script)   # the follow outro is always the same fixed beat
+        p = branding.force_outro_beat(p, script)  # the follow outro is always the same fixed beat
         p, notes, block = cast_check(cfg, p, script, offline)
-        if notes or block:   # the job log is the only proof the casting ran (artifacts are not always reachable)
+        if notes or block:  # the job log is the only proof the casting ran (artifacts are not always reachable)
             log(f"studio: {label} cast: " + "; ".join(notes + [f"MISSING {m}" for m in block])[:600])
         res = solve(cfg, vid, vdir, p, label)
         res["warnings"] = notes + res["warnings"]
-        if block:   # strict: the director must add + show the named people
+        if block:  # strict: the director must add + show the named people
             res["problems"], res["ok"] = block + res["problems"], False
-        (rd / f"round_{n:02d}.json").write_text(json.dumps(
-            {"director": who, "ok": res["ok"], "problems": res["problems"], "gate_failures": [f["text"] for f in res["fails"]],
-             "fixes": [w for w in res["warnings"] if w.startswith("FIX ")], "plan": res["plan"]}, indent=1, ensure_ascii=False),
-            encoding="utf-8")
+        (rd / f"round_{n:02d}.json").write_text(
+            json.dumps(
+                {
+                    "director": who,
+                    "ok": res["ok"],
+                    "problems": res["problems"],
+                    "gate_failures": [f["text"] for f in res["fails"]],
+                    "fixes": [w for w in res["warnings"] if w.startswith("FIX ")],
+                    "plan": res["plan"],
+                },
+                indent=1,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
         nfix = sum(1 for w in res["warnings"] if w.startswith("FIX "))
-        log(f"studio: {label} round {n} ({who}): " + ("PASS" if res["ok"] else
-            f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s)") + f", {nfix} auto-fixes")
+        log(
+            f"studio: {label} round {n} ({who}): "
+            + ("PASS" if res["ok"] else f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s)")
+            + f", {nfix} auto-fixes"
+        )
         return res
 
     if offline:
@@ -501,9 +593,10 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         try:
             if plan is None:
                 plan = direct(cfg, script, beats, director, budget, call_claude, work)
-            elif last is not None:   # a new director starts by fixing the best failed plan so far
-                plan = direct(cfg, script, beats, director, budget, call_claude, work, last["plan"],
-                              last["problems"][:25] + [f["text"] for f in last["fails"][:25]])
+            elif last is not None:  # a new director starts by fixing the best failed plan so far
+                plan = direct(
+                    cfg, script, beats, director, budget, call_claude, work, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
+                )
             for r in range(rounds + 1):
                 last = attempt(plan, who)
                 if last["ok"]:
@@ -515,7 +608,7 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         except (RuntimeError, ValueError) as e:
             log(f"studio: {label}: director {who} failed ({str(e)[:200]})", "WARN")
         if last is not None:
-            plan = last["plan"]   # the next director starts from the best plan so far
+            plan = last["plan"]  # the next director starts from the best plan so far
         log(f"studio: {label}: escalating past {who}", "WARN")
     issues = (last["problems"] + [f["text"] for f in last["fails"]])[:5] if last else ["no director could write a plan"]
     raise RuntimeError(f"studio: {label} still fails the checks: {issues}")
@@ -525,15 +618,25 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
 def render(vid, comp, out, timeout, frames=None):
     """Remotion headless render (CPU WebGL). comp: Preview (540x960) or Video (1080x1920). frames = (first, last) renders
     only that range (a render-farm chunk, farm.py). The picture is always silent: sound.finish lays the mix on it."""
-    args = ["npx", "remotion", "render", "src/index.ts", comp, str(out), "--codec", "h264", "--gl=swangle",
-            "--color-space=bt709",   # -> yuv420p TV range (the default writes full-range yuvj420p, which QC/Instagram reject)
-            "--concurrency=100%",    # Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
-            "--timeout=240000",      # first frame compiles every shader on CPU WebGL: the 30 s default is too short
-            "--muted",               # sound.finish maps only the picture's video stream; chunks must join without audio seams
-            "--log=error"]           # the browser is Remotion's own pinned Chrome Headless Shell (`npx remotion browser ensure`)
+    args = [
+        "npx",
+        "remotion",
+        "render",
+        "src/index.ts",
+        comp,
+        str(out),
+        "--codec",
+        "h264",
+        "--gl=swangle",
+        "--color-space=bt709",  # -> yuv420p TV range (the default writes full-range yuvj420p, which QC/Instagram reject)
+        "--concurrency=100%",  # Remotion counts the cores it may use (os.cpu_count() can be higher -> hard error)
+        "--timeout=240000",  # first frame compiles every shader on CPU WebGL: the 30 s default is too short
+        "--muted",  # sound.finish maps only the picture's video stream; chunks must join without audio seams
+        "--log=error",
+    ]  # the browser is Remotion's own pinned Chrome Headless Shell (`npx remotion browser ensure`)
     if frames is not None:
         args.append(f"--frames={frames[0]}-{frames[1]}")
-    run(args, cwd=CODE, env=_env(vid), timeout=timeout, capture=True)   # a failure carries Remotion's own message
+    run(args, cwd=CODE, env=_env(vid), timeout=timeout, capture=True)  # a failure carries Remotion's own message
     if not Path(out).exists():
         raise RuntimeError(f"studio: Remotion wrote no {comp} video")
     return Path(out)
@@ -558,32 +661,42 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
     studio.claude_judge is on. -> {"scores": {...}, "fix": [...]} or None when it is off or no model answers."""
     st = cfg["studio"]
     if not st.get("judge", True) or (budget is None and (call_claude is None or not st.get("claude_judge", False))):
-        return None   # no free vision model: skip it unless claude_judge (Claude reading 8 images costs many tokens)
+        return None  # no free vision model: skip it unless claude_judge (Claude reading 8 images costs many tokens)
     brief = (KIT / "references/10_JUDGE.md").read_text(encoding="utf-8")
-    first = ("STEP 1, before any score: go through the JUDGE CHECKLIST at the end of this list. Put every hit in a "
-             "\"mistakes\" array at the TOP of your JSON: [{\"id\": \"M23\", \"beat\": 3, \"second\": 9.5, \"issue\": \"...\", "
-             "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + model_mistakes())
+    first = (
+        "STEP 1, before any score: go through the JUDGE CHECKLIST at the end of this list. Put every hit in a "
+        "\"mistakes\" array at the TOP of your JSON: [{\"id\": \"M23\", \"beat\": 3, \"second\": 9.5, \"issue\": \"...\", "
+        "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + model_mistakes()
+    )
     text = f"{first}\n\n---\n\n{brief}\n\nShort: \"{script['title']}\"\n{beat_table(script, beats)}\n\nmotion.txt:\n{motion[:3000]}"
     try:
         if budget is None:
             paths = "\n".join(str(s.resolve()) for s in sheets[:8])
-            res = freellm.extract_json(call_claude(f"{text}\n\nThe contact sheets (open each with the Read tool):\n{paths}",
-                                                   tools="Read", max_turns=12, effort="medium",
-                                                   model=cfg["studio"].get("claude_model")))
+            res = freellm.extract_json(
+                call_claude(
+                    f"{text}\n\nThe contact sheets (open each with the Read tool):\n{paths}",
+                    tools="Read",
+                    max_turns=12,
+                    effort="medium",
+                    model=cfg["studio"].get("claude_model"),
+                )
+            )
         else:
             content = [{"type": "text", "text": text}] + [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(s.read_bytes()).decode()}}
-                for s in sheets[:8]]
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(s.read_bytes()).decode()}} for s in sheets[:8]
+            ]
             res = freellm.extract_json(freellm.chat(cfg, [{"role": "user", "content": content}], budget))
         overall = float(res["scores"]["overall"])
     except (RuntimeError, ValueError, KeyError, TypeError) as e:
         log(f"studio: judge skipped ({str(e)[:200]})", "WARN")
         return None
     res["mistakes"] = known_mistakes(res)
-    if res["mistakes"]:   # a repeated channel mistake is never "good enough": cap the score, each hit becomes a fix
+    if res["mistakes"]:  # a repeated channel mistake is never "good enough": cap the score, each hit becomes a fix
         overall = min(overall, 4.0)
-        res["fix"] = [{"beat": m.get("beat"), "issue": f"{m['id']}: {m.get('issue', '')} (at {m.get('second', '?')} s)",
-                       "change": m.get("fix", "")} for m in res["mistakes"]] + list(res.get("fix") or [])
+        res["fix"] = [
+            {"beat": m.get("beat"), "issue": f"{m['id']}: {m.get('issue', '')} (at {m.get('second', '?')} s)", "change": m.get("fix", "")}
+            for m in res["mistakes"]
+        ] + list(res.get("fix") or [])
         log(f"studio: judge found known mistake(s): {', '.join(m['id'] for m in res['mistakes'])}", "WARN")
     res["scores"]["overall"] = overall
     return res
@@ -603,7 +716,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
     vdir = setup_video(vid, script, timeline, voice_wav)
     beats = planc.read_timeline(vdir)
     offline = plan is not None
-    budget = None   # FreeLLMAPI: directs when studio.director is freellm, and judges (free vision) either way
+    budget = None  # FreeLLMAPI: directs when studio.director is freellm, and judges (free vision) either way
     if not offline and freellm.configured(cfg):
         try:
             budget = freellm.Budget(cfg)
@@ -615,7 +728,7 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
     def version(n, plan, notes=None):
         d = versions / f"v{n}"
         d.mkdir(parents=True, exist_ok=True)
-        if notes is not None:   # the judge's fixes go to the best director available, then the same checks
+        if notes is not None:  # the judge's fixes go to the best director available, then the same checks
             director = directors(cfg, budget, call_claude)[0][0]
             plan = direct(cfg, script, beats, director, budget, call_claude, work, plan, notes)
         res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline)

@@ -2,6 +2,7 @@
 the voice, master at -14 LUFS. Synths come from the 2D engine (toon2d/engine/audio.py).
 Music ducking (spec 8.2, 11_MISTAKES M33): while anyone speaks the music sits DUCK_DB under the voice's own local level,
 in pauses > 0.35 s it recovers to GAP_DB under; 60 ms attack / 450 ms release, so it never jumps."""
+
 import sys
 
 import numpy as np
@@ -19,7 +20,7 @@ DUCK_DB, GAP_DB = 22.0, 12.0
 def voice_activity(v, sr, win=0.05, hold=0.35):
     """bool per sample: speech (50 ms RMS within 30 dB of the loud speech), short pauses bridged so music never pumps"""
     h = int(win * sr)
-    e = np.sqrt(np.convolve(v ** 2, np.ones(h) / h, "same") + 1e-12)
+    e = np.sqrt(np.convolve(v**2, np.ones(h) / h, "same") + 1e-12)
     ref = np.percentile(e[e > 1e-4], 90) if np.any(e > 1e-4) else 1.0
     on = e > ref * 10 ** (-30 / 20)
     idx = np.flatnonzero(on)
@@ -35,7 +36,7 @@ def duck_gain_db(v, sr):
     """music gain (dB, relative to the voice's gated RMS) per sample: -DUCK_DB under speech, -GAP_DB in pauses, smoothed"""
     on = voice_activity(v, sr)
     h = int(0.4 * sr)
-    env = 10 * np.log10(np.convolve(v ** 2, np.ones(h) / h, "same") + 1e-12)
+    env = 10 * np.log10(np.convolve(v**2, np.ones(h) / h, "same") + 1e-12)
     vr = 10 * np.log10(np.mean(v[on] ** 2) + 1e-12) if on.any() else -20.0
     want = np.where(on, np.clip(env, vr - 8, vr + 4) - vr - DUCK_DB - 1.0, -GAP_DB)
     out, g, step = np.empty_like(want), want[0], 64
@@ -43,7 +44,7 @@ def duck_gain_db(v, sr):
     for i in range(0, len(want), step):
         t = want[i]
         g = t + (g - t) * (a_dn if t < g else a_up)
-        out[i:i + step] = g
+        out[i : i + step] = g
     return out
 
 
@@ -63,10 +64,10 @@ def mix(voice_wav, sfx_events, mood, sfx_db=-10.0):
     gate = env > np.percentile(env[env > 0], 40) * 0.5
     vref = np.sqrt(np.mean(voice[gate] ** 2))
     rms = lambda x: np.sqrt(np.mean(x[np.abs(x).mean(1) > 1e-5] ** 2)) + 1e-9
-    music *= vref / rms(music)                                         # music at the voice level, then ducked under it
+    music *= vref / rms(music)  # music at the voice level, then ducked under it
     music *= (10 ** (duck_gain_db(voice[:, 0], A.SR) / 20))[:, None]
     tt = np.arange(n) / A.SR
-    music *= (np.minimum(1, tt / 0.3) * np.clip((length - tt) / 0.6, 0, 1))[:, None]   # soft in and out
+    music *= (np.minimum(1, tt / 0.3) * np.clip((length - tt) / 0.6, 0, 1))[:, None]  # soft in and out
     if np.abs(sfx).max() > 0:
         sfx *= vref * 10 ** (sfx_db / 20) / rms(sfx)
         vpk, spk = np.abs(voice).max(), np.abs(sfx).max()
@@ -75,7 +76,7 @@ def mix(voice_wav, sfx_events, mood, sfx_db=-10.0):
     on = voice_activity(voice[:, 0], A.SR)
     under = 10 * np.log10(np.mean(voice[on, 0] ** 2) / (np.mean(music[on, 0] ** 2) + 1e-18)) if on.any() else 99.0
     log(f"sound: music {under:.1f} dB under the voice while it speaks, {len(sfx_events)} sfx, mood {mood}")
-    if not 19.0 <= under <= 26.5:   # spec 8.2 / 11_MISTAKES M33: fail fast, never ship a mix that buries the voice
+    if not 19.0 <= under <= 26.5:  # spec 8.2 / 11_MISTAKES M33: fail fast, never ship a mix that buries the voice
         raise RuntimeError(f"music sits {under:.1f} dB under the voice (want 20-25)")
     return voice + music + sfx
 
@@ -87,6 +88,30 @@ def finish(picture, voice_wav, sfx_events, mood, cfg, out):
     raw = work / "mix_raw.wav"
     sf.write(raw, mix(voice_wav, sfx_events, mood, float(st.get("sfx_db", -10))).astype(np.float32), A.SR)
     A.loudness(str(raw), str(work / "mix.wav"), -14.0)
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(out)])
+    run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(picture),
+            "-i",
+            str(work / "mix.wav"),
+            "-map",
+            "0:v",
+            "-map",
+            "1:a",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "256k",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            str(out),
+        ]
+    )
     return out

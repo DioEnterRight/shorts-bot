@@ -8,6 +8,7 @@
 Listen to each pair and decide. Gemini returns audio only (no word timings): the kit's timeline.ts and the captions
 need exact per-word times, so Gemini as the primary engine also needs a forced-alignment step before it can ship.
 """
+
 import asyncio
 import base64
 import json
@@ -26,13 +27,28 @@ OUT = ROOT / "out" / "tts_ab"
 MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview")
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
-SAMPLES = [   # (id, edge voice, gemini voice, style hint, text)
-    ("en", "en-US-AndrewNeural", "Charon", "Narrate calmly like a curious documentary storyteller:",
-     "In 1925, a man sold the Eiffel Tower. Twice. And the second buyer never even called the police."),
-    ("hi", "hi-IN-MadhurNeural", "Charon", "Read this in natural spoken Hindi, like an Indian storyteller talking to friends:",
-     "इस लड़के ने फेंके हुए नारियल के छिलकों से सिर्फ चालीस दिन में एक लाख साठ हज़ार रुपये कमा लिए!"),
-    ("hinglish", "hi-IN-MadhurNeural", "Charon", "Read this in natural Hinglish, the way young Indians speak:",
-     "उसने एक पुरानी मशीन किराये पर ली, सप्लाई सेट की, और तीसरे हफ़्ते प्रॉफिट डबल हो गया।"),
+SAMPLES = [  # (id, edge voice, gemini voice, style hint, text)
+    (
+        "en",
+        "en-US-AndrewNeural",
+        "Charon",
+        "Narrate calmly like a curious documentary storyteller:",
+        "In 1925, a man sold the Eiffel Tower. Twice. And the second buyer never even called the police.",
+    ),
+    (
+        "hi",
+        "hi-IN-MadhurNeural",
+        "Charon",
+        "Read this in natural spoken Hindi, like an Indian storyteller talking to friends:",
+        "इस लड़के ने फेंके हुए नारियल के छिलकों से सिर्फ चालीस दिन में एक लाख साठ हज़ार रुपये कमा लिए!",
+    ),
+    (
+        "hinglish",
+        "hi-IN-MadhurNeural",
+        "Charon",
+        "Read this in natural Hinglish, the way young Indians speak:",
+        "उसने एक पुरानी मशीन किराये पर ली, सप्लाई सेट की, और तीसरे हफ़्ते प्रॉफिट डबल हो गया।",
+    ),
 ]
 
 
@@ -42,25 +58,26 @@ async def edge(text, voice, path):
     return time.time() - t
 
 
-LINEUP_TEXT = ("In 1925, a man sold the Eiffel Tower. Twice. "
-               "इस लड़के ने फेंके हुए नारियल के छिलकों से सिर्फ चालीस दिन में एक लाख साठ हज़ार रुपये कमा लिए!")
+LINEUP_TEXT = "In 1925, a man sold the Eiffel Tower. Twice. इस लड़के ने फेंके हुए नारियल के छिलकों से सिर्फ चालीस दिन में एक लाख साठ हज़ार रुपये कमा लिए!"
 
 
 def gemini(text, voice, hint, path, key):
-    body = {"contents": [{"parts": [{"text": f"{hint} {text}"}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-    req = urllib.request.Request(API.format(MODEL), data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    body = {
+        "contents": [{"parts": [{"text": f"{hint} {text}"}]}],
+        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}},
+    }
+    req = urllib.request.Request(
+        API.format(MODEL), data=json.dumps(body).encode(), method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key}
+    )
     t = time.time()
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             res = json.load(r)
-    except urllib.error.HTTPError as e:   # Google's body names the quota metric + limit = the key's real tier
+    except urllib.error.HTTPError as e:  # Google's body names the quota metric + limit = the key's real tier
         raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:600]}") from None
     took = time.time() - t
     pcm = base64.b64decode(res["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-    with wave.open(str(path), "wb") as w:   # 24 kHz mono 16-bit PCM
+    with wave.open(str(path), "wb") as w:  # 24 kHz mono 16-bit PCM
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(24000)
@@ -76,7 +93,7 @@ def lineup(key, voices):
             rows.append(f"| {v} | {f.name} | {gemini(LINEUP_TEXT, v, 'Narrate calmly like a documentary storyteller:', f, key):.1f} |")
         except Exception as e:  # noqa: BLE001
             rows.append(f"| {v} | FAILED: {str(e)[:400]} | - |")
-        time.sleep(7)   # stay under the per-minute cap
+        time.sleep(7)  # stay under the per-minute cap
     return rows
 
 

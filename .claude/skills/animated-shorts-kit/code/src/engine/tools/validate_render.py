@@ -14,6 +14,7 @@ alpha), kit/faces.json, kit/plan.json, mix.wav (+ mix.wav.voice.wav). Checks:
   cuts        no blank / black frames around transitions; a contact sheet cuts.png of -2/0/+2 frames for a human look
   audio       music + sfx 20-25 dB under the dialogue in the exported mix, no clipping (the skill's validate_audio.py)
 Writes <out dir>/validation.json and prints a summary; exit 1 when any check fails."""
+
 import json
 import pathlib
 import subprocess
@@ -31,12 +32,27 @@ SPEC = json.loads((HERE.parents[3] / 'library' / 'style_spec.json').read_text())
 def frames_rgba(path, w, every, n_total):
     """decode a video (with alpha if it has one) at width w, every `every` frames -> {frame: HxWx4 uint8}"""
     h = int(round(w * 16 / 9 / 2)) * 2
-    cmd = ['ffmpeg', '-v', 'error', '-i', str(path), '-vf', f"select='not(mod(n\\,{every}))',scale={w}:{h}", '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-']
+    cmd = [
+        'ffmpeg',
+        '-v',
+        'error',
+        '-i',
+        str(path),
+        '-vf',
+        f"select='not(mod(n\\,{every}))',scale={w}:{h}",
+        '-vsync',
+        '0',
+        '-f',
+        'rawvideo',
+        '-pix_fmt',
+        'rgba',
+        '-',
+    ]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     k = w * h * 4
     out = {}
     for j in range(len(raw) // k):
-        out[j * every] = np.frombuffer(raw[j * k:(j + 1) * k], np.uint8).reshape(h, w, 4)
+        out[j * every] = np.frombuffer(raw[j * k : (j + 1) * k], np.uint8).reshape(h, w, 4)
     return out
 
 
@@ -60,7 +76,13 @@ def check_layer(lay, faces, tl, script_roles):
         if len(xs):
             out = (xs < SAFE[0] * W - 1) | (xs > SAFE[2] * W + 1) | (ys < SAFE[1] * H - 1) | (ys > SAFE[3] * H + 1)
             if out.sum() > 30:
-                res['safe_zone'].append({'f': f, 'pixels_outside': int(out.sum()), 'box': [round(xs.min() / W, 3), round(ys.min() / H, 3), round(xs.max() / W, 3), round(ys.max() / H, 3)]})
+                res['safe_zone'].append(
+                    {
+                        'f': f,
+                        'pixels_outside': int(out.sum()),
+                        'box': [round(xs.min() / W, 3), round(ys.min() / H, 3), round(xs.max() / W, 3), round(ys.max() / H, 3)],
+                    }
+                )
         fr = faces[min(f, len(faces) - 1)]
         opaque = im[..., 3] > 128
         for b in fr:
@@ -79,16 +101,19 @@ def check_layer(lay, faces, tl, script_roles):
                 continue
             # the bubble = white opaque pixels above the caption band
             white = opaque & (im[..., 0] > 235) & (im[..., 1] > 235) & (im[..., 2] > 235)
-            white[int(0.67 * H):] = False
+            white[int(0.67 * H) :] = False
             ys, xs = np.nonzero(white)
             if len(xs) < 200:
-                res['bubbles'].append({'f': f, 'id': o['id'], 'problem': 'bubble not drawn'}); continue
+                res['bubbles'].append({'f': f, 'id': o['id'], 'problem': 'bubble not drawn'})
+                continue
             bx0, by0, bx1, by1 = xs.min() / W, ys.min() / H, xs.max() / W, ys.max() / H
             hx = (head[0] + head[2]) / 2
             above = by1 <= head[1] + 0.06 and bx0 - 0.08 <= hx <= bx1 + 0.08
             beside = (bx1 <= head[0] + 0.03 or bx0 >= head[2] - 0.03) and by0 <= head[3] and by1 >= head[1] - 0.12
             if not (above or beside):
-                res['bubbles'].append({'f': f, 'id': o['id'], 'problem': 'not next to the speaker', 'bubble': [round(v, 3) for v in (bx0, by0, bx1, by1)], 'head': head[:4]})
+                res['bubbles'].append(
+                    {'f': f, 'id': o['id'], 'problem': 'not next to the speaker', 'bubble': [round(v, 3) for v in (bx0, by0, bx1, by1)], 'head': head[:4]}
+                )
             c = ((bx0 + bx1) / 2, (by0 + by1) / 2)
             p = prev_c.get(o['id'])
             if p and p[0] == f - 3 and abs(c[0] - p[1][0]) > 0.12 and abs(hx - p[2]) < 0.05:
@@ -100,6 +125,7 @@ def check_layer(lay, faces, tl, script_roles):
 def check_style(video):
     sys.path.insert(0, str(HERE))
     import measure
+
     st = measure.stats(measure.frames(str(video), n=24, w=540))
     warn = []
     if SPEC:
@@ -119,11 +145,30 @@ def check_cuts(video, tl, out_png):
     for c in cuts:
         row = []
         for f in (c - 2, c, c + 2):
-            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vf', f"select='eq(n\\,{max(0, f)})',scale=180:320", '-vsync', '0', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
-                                 capture_output=True).stdout
+            raw = subprocess.run(
+                [
+                    'ffmpeg',
+                    '-v',
+                    'error',
+                    '-i',
+                    str(video),
+                    '-vf',
+                    f"select='eq(n\\,{max(0, f)})',scale=180:320",
+                    '-vsync',
+                    '0',
+                    '-frames:v',
+                    '1',
+                    '-f',
+                    'rawvideo',
+                    '-pix_fmt',
+                    'rgb24',
+                    '-',
+                ],
+                capture_output=True,
+            ).stdout
             if len(raw) < 180 * 320 * 3:
                 continue
-            a = np.frombuffer(raw[:180 * 320 * 3], np.uint8).reshape(320, 180, 3)
+            a = np.frombuffer(raw[: 180 * 320 * 3], np.uint8).reshape(320, 180, 3)
             if a.std() < 6:
                 bad.append({'f': f, 'problem': 'blank frame at a cut'})
             row.append(Image.fromarray(a))
@@ -140,6 +185,7 @@ def check_cuts(video, tl, out_png):
 def check_story(plan, script, tl):
     sys.path.insert(0, str(HERE))
     import skill_render as SR
+
     scenes = script.get('scenes') or script.get('beats')
     lang = script.get('lang') or ('hi' if str(tl.get('reference', '')).startswith('R') else 'en')
     probs = []
@@ -151,7 +197,7 @@ def check_story(plan, script, tl):
         if pb['spot'] != want:
             probs.append(f"shot {i + 1}: staged at {pb['spot']} but the script's visual says {want}")
         on = {p['role'] for p in pb.get('people', [])}
-        for r in (sc.get('people') or []):
+        for r in sc.get('people') or []:
             n = SR.group_size(r, sc.get('visual', ''))
             have = sum(1 for x in on if x == r or x.startswith(r + '_'))
             if have and have < min(n, 4 - (len(on) - have)):
@@ -159,7 +205,9 @@ def check_story(plan, script, tl):
         have_things = {p.get('model', '').replace('thing/', '') for p in pb.get('props', [])} | SR.place_kinds(pb['spot'])
         for t in SR.things_from(sc, lang):
             if t['thing'] not in have_things and not (t['thing'] == 'safe' and 'vault_door' in have_things):
-                same_scene = any(t['thing'] in {p.get('model', '').replace('thing/', '') for p in b.get('props', [])} for b in plan['beats'][max(0, i - 3):i + 1])
+                same_scene = any(
+                    t['thing'] in {p.get('model', '').replace('thing/', '') for p in b.get('props', [])} for b in plan['beats'][max(0, i - 3) : i + 1]
+                )
                 if not same_scene:
                     probs.append(f"shot {i + 1}: the visual names a {t['thing']} - not in the shot")
     return probs
@@ -183,7 +231,9 @@ def main(a):
     vid = opt.get('--id')
     if vid:
         spots = sorted({b['spot'] for b in plan['beats']})
-        r = subprocess.run(['npx', 'tsx', '--tsconfig', f'src/videos/{vid}/tsconfig.json', 'src/engine/check/crowd.ts', *spots], cwd=CODE, capture_output=True, text=True)
+        r = subprocess.run(
+            ['npx', 'tsx', '--tsconfig', f'src/videos/{vid}/tsconfig.json', 'src/engine/check/crowd.ts', *spots], cwd=CODE, capture_output=True, text=True
+        )
         cr = json.loads(r.stdout) if r.stdout.strip().startswith('{') else {'violations': [{'error': r.stderr[-300:]}]}
         rep['crowd_checked'] = cr.get('checked')
         if cr['violations']:
@@ -203,6 +253,7 @@ def main(a):
     if (out / 'mix.wav').exists() and opt.get('--skill'):
         sys.path.insert(0, str(pathlib.Path(opt['--skill']) / 'tools'))
         import validate_audio
+
         au = validate_audio.check(str(out / 'mix.wav'))
         rep['audio'] = {k: v for k, v in au.items() if k != 'errors'}
         if au['errors']:

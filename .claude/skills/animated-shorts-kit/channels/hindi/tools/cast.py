@@ -9,6 +9,7 @@ library.poses / library.expressions. The same sprites can be exported as PNG tex
   python3 tools/cast.py export out_dir/         # every role x pose x expression as PNG (for an engine)
   import: sprite(role, pose, expression, height_px) -> PIL.Image
 """
+
 import math
 import sys
 from functools import lru_cache
@@ -31,17 +32,41 @@ ROLES = {
     "contractor": dict(skin="b", torso=(245, 245, 240), lower="trousers", lower_col=(90, 80, 70), hat=None, extra=["gamchha_red", "moustache", "glasses"]),
     "aadhati": dict(skin="c", torso=(245, 245, 240), lower="dhoti", lower_col=(245, 245, 240), hat="gandhi", extra=["moustache"]),
     "aunty": dict(skin="b", torso=(40, 140, 70), lower="saree", lower_col=(40, 140, 70), border=(240, 200, 40), hat=None, female=True, extra=["bindi", "bun"]),
-    "village_women": dict(skin="d", torso=(235, 120, 40), lower="saree", lower_col=(235, 120, 40), border=(150, 70, 160), hat=None, female=True, extra=["bindi", "bun"]),
+    "village_women": dict(
+        skin="d", torso=(235, 120, 40), lower="saree", lower_col=(235, 120, 40), border=(150, 70, 160), hat=None, female=True, extra=["bindi", "bun"]
+    ),
     "nursery_owner": dict(skin="a", torso=(80, 170, 80), lower="trousers", lower_col=(240, 240, 235), hat="cap_green", extra=["glasses"]),
-    "elder_farmer": dict(skin="d", torso=(245, 245, 240), lower="dhoti", lower_col=(245, 245, 240), hat="pagdi", hat_col=(235, 120, 40), extra=["moustache_white"]),
-    "uncle_shirt": dict(skin="c", torso=(110, 160, 220), pattern="check", pat_col=(50, 90, 160), lower="trousers", lower_col=(70, 60, 55), hat=None, extra=["moustache", "glasses"]),
+    "elder_farmer": dict(
+        skin="d", torso=(245, 245, 240), lower="dhoti", lower_col=(245, 245, 240), hat="pagdi", hat_col=(235, 120, 40), extra=["moustache_white"]
+    ),
+    "uncle_shirt": dict(
+        skin="c",
+        torso=(110, 160, 220),
+        pattern="check",
+        pat_col=(50, 90, 160),
+        lower="trousers",
+        lower_col=(70, 60, 55),
+        hat=None,
+        extra=["moustache", "glasses"],
+    ),
     # 2026-12-03: the rest of the kit's Hindi cast (CHARACTERS.md "## Hindi cast"), same ids, 2D fallback looks
     "kirana_owner": dict(skin="b", torso=(232, 200, 120), lower="trousers", lower_col=(240, 240, 235), hat="gandhi", extra=["moustache", "glasses"]),
     "auto_driver": dict(skin="d", torso=(200, 168, 104), lower="trousers", lower_col=(90, 74, 58), hat=None, extra=["moustache"]),
     "indian_cop": dict(skin="b", torso=(184, 152, 90), lower="trousers", lower_col=(168, 138, 78), hat="cap", hat_col=(184, 152, 90), extra=["moustache"]),
     "bank_babu": dict(skin="c", torso=(74, 74, 88), lower="trousers", lower_col=(58, 58, 70), hat=None, extra=["glasses"]),
-    "dadi": dict(skin="b", torso=(244, 234, 214), lower="saree", lower_col=(244, 234, 214), border=(201, 162, 106), hat=None, female=True, extra=["bun", "glasses", "hair_white"]),
-    "sabziwali": dict(skin="d", torso=(90, 160, 74), lower="saree", lower_col=(90, 160, 74), border=(242, 194, 58), hat=None, female=True, extra=["bindi", "bun"]),
+    "dadi": dict(
+        skin="b",
+        torso=(244, 234, 214),
+        lower="saree",
+        lower_col=(244, 234, 214),
+        border=(201, 162, 106),
+        hat=None,
+        female=True,
+        extra=["bun", "glasses", "hair_white"],
+    ),
+    "sabziwali": dict(
+        skin="d", torso=(90, 160, 74), lower="saree", lower_col=(90, 160, 74), border=(242, 194, 58), hat=None, female=True, extra=["bindi", "bun"]
+    ),
     "student": dict(skin="a", torso=(244, 241, 234), pattern="check", pat_col=(58, 120, 192), lower="trousers", lower_col=(58, 58, 72), hat=None, extra=[]),
     "delivery_boy": dict(skin="b", torso=(226, 104, 63), lower="trousers", lower_col=(58, 58, 72), hat="cap", hat_col=(226, 104, 63), extra=[]),
     "bachcha": dict(skin="b", torso=(244, 241, 234), lower="trousers", lower_col=(58, 90, 154), hat=None, extra=[]),
@@ -57,7 +82,16 @@ ROLES = {
     "sahukar": dict(skin="c", torso=(232, 200, 120), lower="dhoti", lower_col=(244, 241, 234), hat="gandhi", extra=["moustache", "glasses"]),
     "makaan_malik": dict(skin="b", torso=(160, 112, 74), lower="trousers", lower_col=(244, 241, 234), hat=None, extra=["moustache", "glasses"]),
     "mummy": dict(skin="a", torso=(201, 55, 42), lower="saree", lower_col=(201, 55, 42), border=(242, 194, 58), hat=None, female=True, extra=["bindi", "bun"]),
-    "papa": dict(skin="c", torso=(200, 212, 224), pattern="check", pat_col=(90, 120, 160), lower="trousers", lower_col=(90, 74, 58), hat=None, extra=["moustache", "glasses"]),
+    "papa": dict(
+        skin="c",
+        torso=(200, 212, 224),
+        pattern="check",
+        pat_col=(90, 120, 160),
+        lower="trousers",
+        lower_col=(90, 74, 58),
+        hat=None,
+        extra=["moustache", "glasses"],
+    ),
     "dadaji": dict(skin="b", torso=(244, 241, 234), lower="trousers", lower_col=(244, 241, 234), hat=None, extra=["moustache_white", "glasses", "hair_white"]),
     "techie": dict(skin="a", torso=(42, 42, 54), lower="jeans", lower_col=(58, 90, 154), hat=None, extra=["glasses"]),
     "office_boss": dict(skin="c", torso=(58, 58, 70), lower="trousers", lower_col=(58, 58, 70), hat=None, extra=["moustache"]),
@@ -103,7 +137,12 @@ def sprite(role, pose="idle", expression="smile", height=600):
     if low in ("lungi", "dhoti", "saree", "salwar"):
         hem = leg_top + (foot_y - leg_top) * (0.78 if low != "dhoti" else 0.62)
         col = L["lower_col"] + (255,)
-        d.polygon([(cx - tw * 0.42, leg_top - th * 0.1), (cx + tw * 0.42, leg_top - th * 0.1), (cx + tw * 0.5, hem), (cx - tw * 0.5, hem)], fill=col, outline=INK, width=ow)
+        d.polygon(
+            [(cx - tw * 0.42, leg_top - th * 0.1), (cx + tw * 0.42, leg_top - th * 0.1), (cx + tw * 0.5, hem), (cx - tw * 0.5, hem)],
+            fill=col,
+            outline=INK,
+            width=ow,
+        )
         if low == "lungi":
             _pattern_check(d, (cx - tw * 0.48, leg_top, cx + tw * 0.48, hem - ow), tuple(max(0, c - 70) for c in L["lower_col"]), int(H * 0.03))
         if low == "saree":
@@ -136,9 +175,18 @@ def sprite(role, pose="idle", expression="smile", height=600):
         d.ellipse((end[0] - r, end[1] - r, end[0] + r, end[1] + r), fill=skin, outline=INK, width=ow)
         return end
 
-    arms = {"idle": [(105, None), (75, None)], "wave": [(105, None), (-60, -95)], "arms_up": [(-120, -100), (-60, -80)],
-            "hand_hip": [(140, 40), (40, 140)], "point": [(105, None), (-5, None)], "head_scratch": [(105, None), (-70, -170)],
-            "talk": [(105, None), (20, -10)], "arms_crossed": [(60, 0), (120, 180)], "hold_up": [(105, None), (-75, -90)], "walk": [(115, None), (65, None)]}[pose]
+    arms = {
+        "idle": [(105, None), (75, None)],
+        "wave": [(105, None), (-60, -95)],
+        "arms_up": [(-120, -100), (-60, -80)],
+        "hand_hip": [(140, 40), (40, 140)],
+        "point": [(105, None), (-5, None)],
+        "head_scratch": [(105, None), (-70, -170)],
+        "talk": [(105, None), (20, -10)],
+        "arms_crossed": [(60, 0), (120, 180)],
+        "hold_up": [(105, None), (-75, -90)],
+        "walk": [(115, None), (65, None)],
+    }[pose]
     # ---- torso
     tcol = L["torso"] + (255,)
     d.ellipse(torso, fill=tcol, outline=INK, width=ow)
@@ -172,7 +220,12 @@ def sprite(role, pose="idle", expression="smile", height=600):
     female = L.get("female")
     hx0, hy0, hx1, hy1 = head
     if "bun" in extra:
-        d.ellipse((hx1 - hd * 0.25, hy0 - hd * 0.02, hx1 + hd * 0.08, hy0 + hd * 0.3), fill=(236, 234, 230, 255) if "hair_white" in extra else (20, 18, 18, 255), outline=INK, width=ow)
+        d.ellipse(
+            (hx1 - hd * 0.25, hy0 - hd * 0.02, hx1 + hd * 0.08, hy0 + hd * 0.3),
+            fill=(236, 234, 230, 255) if "hair_white" in extra else (20, 18, 18, 255),
+            outline=INK,
+            width=ow,
+        )
     if "braid" in extra:
         d.rectangle((hx1 - hd * 0.12, hy0 + hd * 0.5, hx1 - hd * 0.02, hy1 + hd * 0.55), fill=(20, 18, 18, 255), outline=INK, width=ow)
     hat = L.get("hat")
@@ -182,8 +235,22 @@ def sprite(role, pose="idle", expression="smile", height=600):
         if not female:
             d.arc((hx0 + hd * 0.55, hy0 + hd * 0.08, hx0 + hd * 0.85, hy0 + hd * 0.32), 200, 330, fill=(255, 255, 255, 255), width=int(H * 0.012))
     if hat == "gandhi":
-        d.polygon([(hx0 + hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.18, hy0 - hd * 0.08), (hx0 + hd * 0.18, hy0 - hd * 0.08)], fill=(250, 250, 248, 255), outline=INK)
-        d.line([(hx0 + hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.18, hy0 - hd * 0.08), (hx0 + hd * 0.18, hy0 - hd * 0.08), (hx0 + hd * 0.08, hy0 + hd * 0.22)], fill=INK, width=ow)
+        d.polygon(
+            [(hx0 + hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.08, hy0 + hd * 0.22), (hx1 - hd * 0.18, hy0 - hd * 0.08), (hx0 + hd * 0.18, hy0 - hd * 0.08)],
+            fill=(250, 250, 248, 255),
+            outline=INK,
+        )
+        d.line(
+            [
+                (hx0 + hd * 0.08, hy0 + hd * 0.22),
+                (hx1 - hd * 0.08, hy0 + hd * 0.22),
+                (hx1 - hd * 0.18, hy0 - hd * 0.08),
+                (hx0 + hd * 0.18, hy0 - hd * 0.08),
+                (hx0 + hd * 0.08, hy0 + hd * 0.22),
+            ],
+            fill=INK,
+            width=ow,
+        )
     if hat == "pagdi":
         hc = L["hat_col"] + (255,)
         d.ellipse((hx0 - hd * 0.04, hy0 - hd * 0.12, hx1 + hd * 0.04, hy0 + hd * 0.42), fill=hc, outline=INK, width=ow)
@@ -192,10 +259,12 @@ def sprite(role, pose="idle", expression="smile", height=600):
             d.arc((hx0, y - hd * 0.05, hx1, y + hd * 0.25), 200, 340, fill=tuple(max(0, c - 50) for c in L["hat_col"]) + (255,), width=ow)
     if hat == "cap_white":
         d.chord((hx0 + hd * 0.05, hy0 - hd * 0.05, hx1 - hd * 0.05, hy0 + hd * 0.5), 180, 360, fill=(250, 250, 248, 255), outline=INK, width=ow)
-    if hat == "cap":   # a uniform / work cap in hat_col (police khaki, watchman navy, delivery orange)
+    if hat == "cap":  # a uniform / work cap in hat_col (police khaki, watchman navy, delivery orange)
         hc = L["hat_col"]
         d.chord((hx0 + hd * 0.02, hy0 - hd * 0.06, hx1 - hd * 0.02, hy0 + hd * 0.48), 180, 360, fill=hc + (255,), outline=INK, width=ow)
-        d.rectangle((hx0 - hd * 0.02, hy0 + hd * 0.18, hx1 + hd * 0.02, hy0 + hd * 0.24), fill=tuple(max(0, c - 40) for c in hc) + (255,), outline=INK, width=ow)
+        d.rectangle(
+            (hx0 - hd * 0.02, hy0 + hd * 0.18, hx1 + hd * 0.02, hy0 + hd * 0.24), fill=tuple(max(0, c - 40) for c in hc) + (255,), outline=INK, width=ow
+        )
     if hat == "cap_green":
         d.chord((hx0 + hd * 0.02, hy0 - hd * 0.06, hx1 - hd * 0.02, hy0 + hd * 0.48), 180, 360, fill=(60, 150, 70, 255), outline=INK, width=ow)
         d.rectangle((hx0 - hd * 0.02, hy0 + hd * 0.18, hx1 + hd * 0.02, hy0 + hd * 0.24), fill=(40, 120, 55, 255), outline=INK, width=ow)

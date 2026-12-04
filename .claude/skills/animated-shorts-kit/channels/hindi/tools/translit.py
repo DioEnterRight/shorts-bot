@@ -6,21 +6,52 @@ business). The tokens are aligned with Needleman-Wunsch; every token on each sid
 other, in order. Numbers must match exactly.
 CLI: python3 tools/translit.py "<devanagari line>" "<roman caption>"
 """
+
 import difflib
 import re
 import sys
 
 from common import PUNCT
 
-CONS = {"क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n", "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
-        "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n", "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
-        "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh",
-        "ष": "sh", "स": "s", "ह": "h", "ळ": "l"}
+CONS = {
+    "क": "k",
+    "ख": "kh",
+    "ग": "g",
+    "घ": "gh",
+    "ङ": "n",
+    "च": "ch",
+    "छ": "chh",
+    "ज": "j",
+    "झ": "jh",
+    "ञ": "n",
+    "ट": "t",
+    "ठ": "th",
+    "ड": "d",
+    "ढ": "dh",
+    "ण": "n",
+    "त": "t",
+    "थ": "th",
+    "द": "d",
+    "ध": "dh",
+    "न": "n",
+    "प": "p",
+    "फ": "ph",
+    "ब": "b",
+    "भ": "bh",
+    "म": "m",
+    "य": "y",
+    "र": "r",
+    "ल": "l",
+    "व": "v",
+    "श": "sh",
+    "ष": "sh",
+    "स": "s",
+    "ह": "h",
+    "ळ": "l",
+}
 NUKTA = {"क": "q", "ख": "kh", "ग": "g", "ज": "z", "ड": "r", "ढ": "rh", "फ": "f", "य": "y"}
-VOWELS = {"अ": "a", "आ": "aa", "इ": "i", "ई": "ii", "उ": "u", "ऊ": "uu", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o",
-          "औ": "au", "ऑ": "o", "ॲ": "e"}
-MATRAS = {"ा": "aa", "ि": "i", "ी": "ii", "ु": "u", "ू": "uu", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au",
-          "ॉ": "o", "ॅ": "e", "ं": "n", "ँ": "n", "ः": "h"}
+VOWELS = {"अ": "a", "आ": "aa", "इ": "i", "ई": "ii", "उ": "u", "ऊ": "uu", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o", "ॲ": "e"}
+MATRAS = {"ा": "aa", "ि": "i", "ी": "ii", "ु": "u", "ू": "uu", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o", "ॅ": "e", "ं": "n", "ँ": "n", "ः": "h"}
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
@@ -51,9 +82,27 @@ def dev_to_roman(word):
     return "".join(out)
 
 
-RULES = [("ph", "f"), ("bh", "b"), ("kh", "k"), ("gh", "g"), ("jh", "s"), ("th", "t"), ("dh", "d"), ("chh", "s"),
-         ("sh", "s"), ("ch", "s"), ("ck", "k"), ("x", "ks"), ("q", "k"), ("w", "v"), ("z", "s"), ("j", "s"), ("c", "s"),
-         ("y", ""), ("h", "")]
+RULES = [
+    ("ph", "f"),
+    ("bh", "b"),
+    ("kh", "k"),
+    ("gh", "g"),
+    ("jh", "s"),
+    ("th", "t"),
+    ("dh", "d"),
+    ("chh", "s"),
+    ("sh", "s"),
+    ("ch", "s"),
+    ("ck", "k"),
+    ("x", "ks"),
+    ("q", "k"),
+    ("w", "v"),
+    ("z", "s"),
+    ("j", "s"),
+    ("c", "s"),
+    ("y", ""),
+    ("h", ""),
+]
 
 
 def skeleton(word):
@@ -95,8 +144,7 @@ def align(line, caption):
         score[0][j] = -j
     for i in range(1, n + 1):
         for j in range(1, m + 1):
-            score[i][j] = max(score[i - 1][j - 1] + (2 if similar(a[i - 1], b[j - 1]) else -2),
-                              score[i - 1][j] - 1, score[i][j - 1] - 1)
+            score[i][j] = max(score[i - 1][j - 1] + (2 if similar(a[i - 1], b[j - 1]) else -2), score[i - 1][j] - 1, score[i][j - 1] - 1)
     i, j, problems = n, m, []
     while i > 0 or j > 0:
         if i > 0 and j > 0 and score[i][j] == score[i - 1][j - 1] + (2 if similar(a[i - 1], b[j - 1]) else -2):

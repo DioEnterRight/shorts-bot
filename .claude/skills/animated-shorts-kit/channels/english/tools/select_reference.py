@@ -6,6 +6,7 @@
 Scores = keyword hits from profiles.json selection.keywords on the idea text; a pitch's own 'reference' field counts
 +2. Ties go to EN4 (third-person tale, the most common shape). Prints the id and the reason.
 """
+
 import json
 import sys
 from pathlib import Path

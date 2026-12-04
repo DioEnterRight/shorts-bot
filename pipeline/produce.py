@@ -1,9 +1,10 @@
 """MAKE VIDEO: slot (language + theme) -> idea -> script -> voice -> animated-shorts-kit studio -> check -> queue.
 
-  python -m pipeline.produce --test                 # offline test: sample script + sample shot plan, Kokoro, no keys
-  python -m pipeline.produce --test --language hi   # same, Hindi sample
-  python -m pipeline.produce --release              # real run: Claude, queued as a GitHub Release
+python -m pipeline.produce --test                 # offline test: sample script + sample shot plan, Kokoro, no keys
+python -m pipeline.produce --test --language hi   # same, Hindi sample
+python -m pipeline.produce --release              # real run: Claude, queued as a GitHub Release
 """
+
 import argparse
 import json
 import shutil
@@ -30,8 +31,7 @@ def choose_theme(cfg, history):
 def disclosure(cfg):
     """Platform AI-disclosure flags. The video is a 2D cartoon (not photoreal); the voice is synthetic."""
     d = cfg.get("disclosure") or {}
-    return {"synthetic_youtube": bool(d.get("youtube_synthetic", False)),
-            "ai_label_instagram": bool(d.get("instagram_ai_label", True))}
+    return {"synthetic_youtube": bool(d.get("youtube_synthetic", False)), "ai_label_instagram": bool(d.get("instagram_ai_label", True))}
 
 
 def make_script(cfg, history, stats, lp, theme, test):
@@ -48,7 +48,7 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     lp = languages.profile(cfg, language)
     log(f"Slot: language={language} theme={theme}")
     script, idea = make_script(cfg, history, stats, lp, theme, test)
-    script = branding.add_outro(cfg, script)   # last 4 s: the end card (story question, follow, outrichguy.com)
+    script = branding.add_outro(cfg, script)  # last 4 s: the end card (story question, follow, outrichguy.com)
     lp = languages.profile(cfg, script["language"])
     vid_id = f"{stamp}-{script['language']}-{slugify(script['topic'], 28)}"
     work = OUT / vid_id
@@ -57,10 +57,12 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     log(f"=== Making {vid_id} ===")
 
     voice_path, timeline, vlen, voice_engine = voice.synthesize(cfg, script, lp, work, allow_edge=not test)
-    log(f"Speaking pace: {voice.pace_wpm(timeline):.0f} wpm ({voice_engine}; target {float(lp['words_per_second']) * 60:.0f} = languages.{lp['code']}.words_per_second)")
+    log(
+        f"Speaking pace: {voice.pace_wpm(timeline):.0f} wpm ({voice_engine}; target {float(lp['words_per_second']) * 60:.0f} = languages.{lp['code']}.words_per_second)"
+    )
     (work / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), encoding="utf-8")
     studio_error = None
-    try:   # the head skill's studio (animated-shorts-kit); test mode uses the hand-made sample shot plan
+    try:  # the head skill's studio (animated-shorts-kit); test mode uses the hand-made sample shot plan
         plan = json.loads((ROOT / "prompts" / "sample_plan.json").read_text(encoding="utf-8")) if test else None
         final = studio.make(cfg, script, timeline, voice_path, work, call_claude=None if test else brain.call_claude, plan=plan)
         qc.check(final, fps=cfg["video"]["fps"])
@@ -68,10 +70,20 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     except Exception as e:  # noqa: BLE001 - the day's Short still ships, drawn by the emergency 2D engine
         if test:
             raise
-        studio_error = f"{type(e).__name__}: {e}"[-900:]   # the tail holds the tool's own message (Remotion, gates)
+        studio_error = f"{type(e).__name__}: {e}"[-900:]  # the tail holds the tool's own message (Remotion, gates)
         log(f"studio failed ({studio_error}); making this Short with the emergency 2D engine", "WARN")
-        final, storyboard = toon2d.render(cfg, script, studio.caption_timeline(script, timeline), voice_path, vlen + 0.7, work, lp["code"],
-                                          brain.call_claude, brain.extract_json, use_claude=True)
+        final, storyboard = toon2d.render(
+            cfg,
+            script,
+            studio.caption_timeline(script, timeline),
+            voice_path,
+            vlen + 0.7,
+            work,
+            lp["code"],
+            brain.call_claude,
+            brain.extract_json,
+            use_claude=True,
+        )
     final = branding.apply(cfg, final, studio.caption_timeline(script, timeline), work / "branded.mp4", script)
     duration = qc.check(final, fps=cfg["video"]["fps"])
     shutil.move(final, work / "final.mp4")
@@ -79,14 +91,26 @@ def produce_one(cfg, history, stats, test, language, theme=None):
 
     caption = f"{script['title']}\n\n{script['description']}\n\n{' '.join(script['hashtags'])}".strip()
     meta = {
-        "id": vid_id, "title": script["title"], "description": script["description"],
-        "hashtags": script["hashtags"], "caption": caption, "duration": round(duration, 2),
-        "language": script["language"], "theme": script["theme"],
-        "topic": script["topic"], "canonical_en": script.get("canonical_en"), "category": script.get("category"),
-        "hook_type": script.get("hook_type"), "hook_line": script["scenes"][0]["line"],
-        "scenes": len(script["scenes"]), "facts_checked": script.get("facts_checked", []),
-        "storyboard": storyboard, "studio_error": studio_error, "voice_engine": voice_engine,
-        "brain": None if test else brain.used(), **disclosure(cfg),
+        "id": vid_id,
+        "title": script["title"],
+        "description": script["description"],
+        "hashtags": script["hashtags"],
+        "caption": caption,
+        "duration": round(duration, 2),
+        "language": script["language"],
+        "theme": script["theme"],
+        "topic": script["topic"],
+        "canonical_en": script.get("canonical_en"),
+        "category": script.get("category"),
+        "hook_type": script.get("hook_type"),
+        "hook_line": script["scenes"][0]["line"],
+        "scenes": len(script["scenes"]),
+        "facts_checked": script.get("facts_checked", []),
+        "storyboard": storyboard,
+        "studio_error": studio_error,
+        "voice_engine": voice_engine,
+        "brain": None if test else brain.used(),
+        **disclosure(cfg),
     }
     (work / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     return work, meta, script, idea
@@ -100,7 +124,7 @@ def main():
     ap.add_argument("--theme", default=None, help="force a theme from config.yaml -> themes")
     args = ap.parse_args()
 
-    cfg = audience.apply(load_config())   # slot languages from where the audience is (data/audience.json)
+    cfg = audience.apply(load_config())  # slot languages from where the audience is (data/audience.json)
     if cfg.get("paused") and not args.test:
         log("Paused in config.yaml — nothing to do.")
         return
@@ -117,7 +141,7 @@ def main():
 
     made, failed = 0, []
     for language in todo:
-        try:   # one bad video (or a GitHub hiccup) must not cost the others
+        try:  # one bad video (or a GitHub hiccup) must not cost the others
             work, meta, script, idea = produce_one(cfg, history, stats, args.test, language, args.theme)
             if args.release:
                 queue(history, work, meta, script, idea)
@@ -153,18 +177,38 @@ def queue(history, work, meta, script, idea):
     """the finished video -> GitHub Release (the queue) + history + idea ledger + playbook"""
     tag = f"vid-{meta['id']}"
     upload_release(tag, [work / "final.mp4", work / "meta.json"], meta["title"][:100], meta["caption"][:2000])
-    history["videos"].append({**{k: meta[k] for k in (
-        "id", "title", "topic", "canonical_en", "language", "theme", "category", "hook_type",
-        "hook_line", "duration", "storyboard", "studio_error")},
-        "voice_engine": meta.get("voice_engine"), "brain": meta.get("brain"),   # which voice and which writer made it
-        "tag": tag, "status": "queued", "created": now_ist().isoformat(timespec="minutes")})
+    history["videos"].append(
+        {
+            **{
+                k: meta[k]
+                for k in (
+                    "id",
+                    "title",
+                    "topic",
+                    "canonical_en",
+                    "language",
+                    "theme",
+                    "category",
+                    "hook_type",
+                    "hook_line",
+                    "duration",
+                    "storyboard",
+                    "studio_error",
+                )
+            },
+            "voice_engine": meta.get("voice_engine"),
+            "brain": meta.get("brain"),  # which voice and which writer made it
+            "tag": tag,
+            "status": "queued",
+            "created": now_ist().isoformat(timespec="minutes"),
+        }
+    )
     save_history(history)
     led = ideas.load()
     ideas.record(led, idea or {"canonical_en": meta["canonical_en"]}, meta["language"], meta["theme"], meta["id"])
     ideas.save(led)
     if script.get("playbook_update", "").strip():
-        (DATA / "playbook.md").write_text(f"<!-- reviewed {now_ist():%Y-%m-%d} -->\n" + script["playbook_update"].strip() + "\n",
-                                          encoding="utf-8")
+        (DATA / "playbook.md").write_text(f"<!-- reviewed {now_ist():%Y-%m-%d} -->\n" + script["playbook_update"].strip() + "\n", encoding="utf-8")
         log("Playbook updated")
 
 

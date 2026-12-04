@@ -10,6 +10,7 @@ Free-tier safety, in layers:
 
 Check the setup without making a video:  python -m pipeline.freellm --check
 """
+
 import datetime as dt
 import json
 import os
@@ -53,13 +54,14 @@ def _record(routed, usage):
     m["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
     m["completion_tokens"] += int(usage.get("completion_tokens") or 0)
     m["by_model"][routed] = m["by_model"].get(routed, 0) + 1
-    for old in sorted(data)[:-6]:   # keep six months
+    for old in sorted(data)[:-6]:  # keep six months
         data.pop(old)
     common.write_json(ledger_path(), data)
 
 
 class Budget:
     """Hard cap on HTTP requests for one video, and the monthly token cap."""
+
     def __init__(self, cfg):
         f = settings(cfg)
         self.left = int(f.get("max_calls_per_video", 10))
@@ -76,12 +78,15 @@ class Budget:
 
 
 def _post(f, model, messages, json_mode):
-    body = {"model": model, "messages": messages, "temperature": float(f.get("temperature", 0.5)),
-            "max_tokens": int(f.get("max_tokens", 8000))}
+    body = {"model": model, "messages": messages, "temperature": float(f.get("temperature", 0.5)), "max_tokens": int(f.get("max_tokens", 8000))}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    req = urllib.request.Request(f["base_url"] + "/chat/completions", data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + f["key"]})
+    req = urllib.request.Request(
+        f["base_url"] + "/chat/completions",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + f["key"]},
+    )
     with urllib.request.urlopen(req, timeout=int(f.get("timeout_seconds", 300))) as r:
         return json.loads(r.read()), r.headers.get("X-Routed-Via") or model
 
@@ -109,10 +114,10 @@ def chat(cfg, messages, budget, attempts=3):
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300].decode("utf-8", "replace")
                 if e.code == 400 and json_mode and "response_format" in detail:
-                    json_mode = False   # this route has no JSON mode; the prompt still demands JSON
+                    json_mode = False  # this route has no JSON mode; the prompt still demands JSON
                     continue
                 errors.append(f"{model}: HTTP {e.code} {detail[:120]}")
-                if e.code in (401, 403):   # the gateway key is wrong: no model will work
+                if e.code in (401, 403):  # the gateway key is wrong: no model will work
                     raise RuntimeError(f"FreeLLMAPI refused the key (HTTP {e.code})") from None
                 if e.code not in RETRY or "quota_exceeded" in detail:
                     break
@@ -149,7 +154,7 @@ def extract_json(text):
         elif c == "}":
             depth -= 1
             if depth == 0:
-                return json.loads(text[start:i + 1])
+                return json.loads(text[start : i + 1])
     raise ValueError("JSON object in the reply is cut off (raise freellm.max_tokens?)")
 
 
@@ -157,8 +162,10 @@ def check(cfg):
     """One tiny request: proves the keys work, shows which models are ready and which one answers."""
     f = settings(cfg)
     if not configured(cfg):
-        raise SystemExit("FREELLM_BASE_URL / FREELLM_API_KEY are not set: the 'Start FreeLLMAPI' step did not run or "
-                         "the FREELLMAPI_KEYS secret is missing. See FREELLM_SETUP.md.")
+        raise SystemExit(
+            "FREELLM_BASE_URL / FREELLM_API_KEY are not set: the 'Start FreeLLMAPI' step did not run or "
+            "the FREELLMAPI_KEYS secret is missing. See FREELLM_SETUP.md."
+        )
     req = urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]})
     with urllib.request.urlopen(req, timeout=60) as r:
         ready = [m.get("id") for m in json.loads(r.read()).get("data", [])]
@@ -169,8 +176,7 @@ def check(cfg):
     if extract_json(reply).get("ok") is not True:
         raise SystemExit(f"FreeLLMAPI answered, but not with the expected JSON: {reply[:200]}")
     m = month_usage()
-    log(f"FreeLLMAPI OK. This month so far: {m.get('calls', 0)} calls, "
-        f"{int(m.get('prompt_tokens', 0)) + int(m.get('completion_tokens', 0)):,} tokens")
+    log(f"FreeLLMAPI OK. This month so far: {m.get('calls', 0)} calls, {int(m.get('prompt_tokens', 0)) + int(m.get('completion_tokens', 0)):,} tokens")
 
 
 if __name__ == "__main__":

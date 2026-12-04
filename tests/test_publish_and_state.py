@@ -14,6 +14,7 @@ def test_write_json_is_atomic(tmp_path, monkeypatch):
 
     class Boom:
         pass
+
     with pytest.raises(TypeError):
         common.write_json(p, {"bad": Boom()})
     assert json.loads(p.read_text()) == {"a": 1}
@@ -21,10 +22,15 @@ def test_write_json_is_atomic(tmp_path, monkeypatch):
 
 
 def test_history_v1_migration():
-    h = common.migrate_history({"videos": [
-        {"id": "a", "yt_done": True, "yt_video_id": None, "ig_media_id": "1"},
-        {"id": "b", "yt_done": True, "yt_video_id": "X"},
-        {"id": "c", "status": "queued"}]})
+    h = common.migrate_history(
+        {
+            "videos": [
+                {"id": "a", "yt_done": True, "yt_video_id": None, "ig_media_id": "1"},
+                {"id": "b", "yt_done": True, "yt_video_id": "X"},
+                {"id": "c", "status": "queued"},
+            ]
+        }
+    )
     a, b, c = h["videos"]
     assert a["yt_state"] == "manual_notified" and a["ig_state"] == "posted" and "yt_done" not in a
     assert b["yt_state"] == "posted" and c["language"] == "en" and c["theme"] == "explainer"
@@ -41,8 +47,7 @@ def test_secrets_redacted(monkeypatch, capsys):
 @pytest.fixture
 def world(tmp_state, monkeypatch, tmp_path):
     """A queued video, fake platforms, fake gh."""
-    common.save_history({"videos": [{"id": "v1", "tag": "vid-v1", "status": "queued", "created": "2026-11-16T04:00",
-                                     "title": "T", "language": "hi"}]})
+    common.save_history({"videos": [{"id": "v1", "tag": "vid-v1", "status": "queued", "created": "2026-11-16T04:00", "title": "T", "language": "hi"}]})
     out = tmp_path / "out"
     monkeypatch.setattr(publish, "OUT", out)
     calls = {"issues": [], "ig_publish": 0, "yt_upload": 0, "notify_ig": 0, "notify_yt": 0}
@@ -53,15 +58,27 @@ def world(tmp_state, monkeypatch, tmp_path):
             d = out / cmd[3].removeprefix("vid-")
             d.mkdir(parents=True, exist_ok=True)
             (d / "final.mp4").write_bytes(b"x")
-            (d / "meta.json").write_text(json.dumps({"title": "T", "description": "D", "hashtags": ["#a"],
-                                                     "caption": "T\n\nD", "language": "hi",
-                                                     "synthetic_youtube": False, "ai_label_instagram": True}))
+            (d / "meta.json").write_text(
+                json.dumps(
+                    {
+                        "title": "T",
+                        "description": "D",
+                        "hashtags": ["#a"],
+                        "caption": "T\n\nD",
+                        "language": "hi",
+                        "synthetic_youtube": False,
+                        "ai_label_instagram": True,
+                    }
+                )
+            )
         if cmd[:3] == ["gh", "issue", "create"]:
             calls["issues"].append(cmd[cmd.index("--title") + 1])
 
         class R:
             returncode, stdout, stderr = 0, "[]", ""
+
         return R()
+
     monkeypatch.setattr(publish, "run", fake_run)
     monkeypatch.setattr(instagram, "find_existing", lambda caption: None)
     monkeypatch.setattr(youtube, "find_existing", lambda title: None)
@@ -75,7 +92,7 @@ def world(tmp_state, monkeypatch, tmp_path):
     cfg["paused"] = False
     cfg["publish"].update({"instagram": True, "youtube_mode": "api", "instagram_max_attempts": 2})
     slot = (common.now_ist() - dt.timedelta(minutes=1)).strftime("%H:%M")
-    cfg["schedule"] = {"every_minutes": 1440, "first": slot, "language": "hi"}   # due right now
+    cfg["schedule"] = {"every_minutes": 1440, "first": slot, "language": "hi"}  # due right now
     monkeypatch.setattr(publish, "load_config", lambda: cfg)
     return calls
 
@@ -89,6 +106,7 @@ def ig_ok(calls):
         calls["ig_publish"] += 1
         assert ai_label is True
         return "IG1", "link"
+
     return f
 
 
@@ -97,6 +115,7 @@ def yt_ok(calls, privacy="public"):
         calls["yt_upload"] += 1
         assert meta["synthetic_youtube"] is False
         return "YT1", privacy
+
     return f
 
 
@@ -107,7 +126,7 @@ def test_happy_path(world, monkeypatch):
     v = video()
     assert v["status"] == "published" and v["ig_state"] == "posted" and v["yt_state"] == "posted"
     assert v["slot"].startswith(common.now_ist().strftime("%Y-%m-%d"))
-    publish.main()   # second run: today's slot is done -> nothing happens, nothing re-posted
+    publish.main()  # second run: today's slot is done -> nothing happens, nothing re-posted
     assert world["ig_publish"] == 1 and world["yt_upload"] == 1
 
 
@@ -116,6 +135,7 @@ def test_youtube_failure_does_not_repost_instagram(world, monkeypatch):
 
     def yt_boom(path, meta):
         raise RuntimeError("quota")
+
     monkeypatch.setattr(youtube, "upload", yt_boom)
     with pytest.raises(SystemExit):
         publish.main()
@@ -128,6 +148,7 @@ def test_youtube_failure_does_not_repost_instagram(world, monkeypatch):
 def test_instagram_retries_then_single_manual_notice(world, monkeypatch):
     def ig_boom(*a, **k):
         raise RuntimeError("meta down")
+
     monkeypatch.setattr(instagram, "publish", ig_boom)
     monkeypatch.setattr(youtube, "upload", yt_ok(world))
     with pytest.raises(SystemExit):
@@ -165,6 +186,7 @@ def test_state_saved_even_if_youtube_crashes_process(world, monkeypatch):
 
     def yt_kill(path, meta):
         raise KeyboardInterrupt  # simulates the runner dying mid-upload
+
     monkeypatch.setattr(youtube, "upload", yt_kill)
     with pytest.raises(KeyboardInterrupt):
         publish.main()
@@ -182,7 +204,7 @@ def test_no_video_is_one_red_run_and_one_issue(world, monkeypatch):
     common.save_history({"videos": []})
     with pytest.raises(SystemExit):
         publish.main()
-    publish.main()   # the missed slot is recorded: later runs stay quiet
+    publish.main()  # the missed slot is recorded: later runs stay quiet
     assert len(world["issues"]) == 1 and common.load_history()["missed_slots"]
 
 
@@ -192,23 +214,36 @@ def test_slot_language_and_manual_button(world, monkeypatch):
     h = common.load_history()
     h["videos"].insert(0, {"id": "e1", "tag": "vid-e1", "status": "queued", "created": "2026-11-15T04:00", "language": "en"})
     common.save_history(h)
-    publish.main()   # the hi slot takes the hi video, not the older English one
+    publish.main()  # the hi slot takes the hi video, not the older English one
     assert [v.get("status") for v in common.load_history()["videos"]] == ["queued", "published"]
     monkeypatch.setattr(sys, "argv", ["publish", "--now"])
-    publish.main()   # manual button: oldest ready one, no slot needed
+    publish.main()  # manual button: oldest ready one, no slot needed
     assert common.load_history()["videos"][0]["slot"].endswith("manual")
 
 
 # ---------------- analytics ----------------
 def test_analytics_migrates_and_survives_api_failures(tmp_state, monkeypatch, cfg):
-    common.save_history({"videos": [
-        {"id": "a", "status": "published", "published_at": "2026-11-01T19:00+05:30", "language": "en",
-         "topic": "x", "ig_media_id": "1", "metrics": {"ig_views": 50}},
-        {"id": "b", "status": "queued", "created": "2026-11-16T04:00"}]})
+    common.save_history(
+        {
+            "videos": [
+                {
+                    "id": "a",
+                    "status": "published",
+                    "published_at": "2026-11-01T19:00+05:30",
+                    "language": "en",
+                    "topic": "x",
+                    "ig_media_id": "1",
+                    "metrics": {"ig_views": 50},
+                },
+                {"id": "b", "status": "queued", "created": "2026-11-16T04:00"},
+            ]
+        }
+    )
     monkeypatch.setenv("IG_PAGE_TOKEN", "tok-for-test")
 
     def boom(*a, **k):
         raise RuntimeError("permission missing")
+
     monkeypatch.setattr(instagram, "insights", boom)
     monkeypatch.setattr(youtube, "stats", boom)
     analytics.main()
@@ -230,6 +265,7 @@ def test_private_youtube_views_excluded():
 
 def test_disclosure_follows_content(cfg):
     from pipeline.produce import disclosure
+
     assert disclosure(cfg) == {"synthetic_youtube": False, "ai_label_instagram": True}
     cfg["disclosure"]["youtube_synthetic"] = True
     assert disclosure(cfg)["synthetic_youtube"] is True
@@ -244,12 +280,14 @@ def test_no_secret_values_in_repo_files():
 
 def test_release_upload_retries_github_hiccups(monkeypatch):
     from pipeline import produce
+
     calls = []
 
     def fake_run(cmd, check=True, **kw):
         calls.append(cmd[:3])
         if cmd[:3] == ["gh", "release", "create"] and sum(c == ["gh", "release", "create"] for c in calls) < 3:
             raise RuntimeError("Command failed (1): HTTP 502: Error creating policy")
+
     monkeypatch.setattr(produce, "run", fake_run)
     monkeypatch.setattr(produce.time, "sleep", lambda s: None)
     produce.upload_release("vid-x", ["a.mp4"], "t", "n")
@@ -258,6 +296,7 @@ def test_release_upload_retries_github_hiccups(monkeypatch):
 
 def test_one_failed_video_does_not_cost_the_others(monkeypatch, tmp_state):
     from pipeline import produce
+
     made = []
 
     def fake_one(cfg, history, stats, test, language, theme=None):
@@ -265,6 +304,7 @@ def test_one_failed_video_does_not_cost_the_others(monkeypatch, tmp_state):
             raise RuntimeError("HTTP 502")
         made.append(language)
         return tmp_state, {"id": "x"}, {}, None
+
     monkeypatch.setattr(produce, "produce_one", fake_one)
     monkeypatch.setattr(produce, "queue", lambda *a: None)
     monkeypatch.setattr(produce.analytics, "load", lambda: {})
@@ -278,6 +318,7 @@ def test_one_failed_video_does_not_cost_the_others(monkeypatch, tmp_state):
 def test_missed_slot_issue_is_named_after_the_slot_day(tmp_state, monkeypatch):
     """a slot checked after midnight (GitHub cron late) used to open 'No video ready on <the next day>'"""
     import datetime as dt
+
     issues = []
     monkeypatch.setattr(publish, "open_issue_once", lambda t, b: issues.append(t))
     monkeypatch.setattr(publish.schedule, "due", lambda cfg, used, now: ("2026-12-01 21:36", "en"))

@@ -2,7 +2,9 @@
 """ENGINE tool: compile a shot plan, run the kit's hard gates and repair failures deterministically (no model calls).
 Ported from shorts-bot pipeline/studio.py (same rules) so any caller - the bot or a skill - gets the same solver.
 usage: python3 solve.py <plan.json> <src/videos/<id>>   -> writes the story files of the best plan, prints the gate report"""
+
 import json, os, pathlib, re, subprocess, sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import plan as planc
 
@@ -24,13 +26,22 @@ def _env(vid):
 
 def gates(vid, vdir):
     """the kit's hard gates (06_CHECKS). -> (passed, report, failures [{kind, key, beat, cam, n, f0, f1, msg, text}])"""
-    res = run(["npx", "tsx", "--tsconfig", f"src/videos/{vid}/tsconfig.json", "src/engine/check/gates.ts"],
-              cwd=CODE, env=_env(vid), capture=True, check=False, timeout=900)
+    res = run(
+        ["npx", "tsx", "--tsconfig", f"src/videos/{vid}/tsconfig.json", "src/engine/check/gates.ts"],
+        cwd=CODE,
+        env=_env(vid),
+        capture=True,
+        check=False,
+        timeout=900,
+    )
     out = (res.stdout or "") + (res.stderr or "")
     if "GATES:" not in out:
         last = out.strip().splitlines()[-1][:300] if out.strip() else "no output"
-        return False, out[-3000:], [{"kind": "RUN", "key": "", "beat": None, "cam": None, "n": 0, "f0": 0, "f1": 0, "msg": last,
-                                     "text": f"the plan does not run: {last}"}]
+        return (
+            False,
+            out[-3000:],
+            [{"kind": "RUN", "key": "", "beat": None, "cam": None, "n": 0, "f0": 0, "f1": 0, "msg": last, "text": f"the plan does not run: {last}"}],
+        )
     keymap = json.loads((vdir / "keymap.json").read_text())
     fails = []
     for line in out.splitlines():
@@ -49,31 +60,66 @@ def gates(vid, vdir):
             where = f"beat {beat} ({when})"
         else:
             where = when
-        fails.append({"kind": kind, "key": key, "beat": beat, "cam": cam, "n": int(n), "f0": int(f0), "f1": int(f1), "msg": msg,
-                      "text": f"{where}: {kind} x{n}: {msg} ({GATE_HELP.get(kind, '')})"})
+        fails.append(
+            {
+                "kind": kind,
+                "key": key,
+                "beat": beat,
+                "cam": cam,
+                "n": int(n),
+                "f0": int(f0),
+                "f1": int(f1),
+                "msg": msg,
+                "text": f"{where}: {kind} x{n}: {msg} ({GATE_HELP.get(kind, '')})",
+            }
+        )
     return res.returncode == 0, out, fails
 
 
-GATE_HELP = {"LOGIC": "people overlap or stand in something: move them to other slots",
-             "FLOOR": "someone floats or sinks", "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
-             "CAMFACE": "the camera is too close to a face: bigger size", "CROP": "a face is cut by the frame: bigger size or other angle",
-             "OCCL": "the subject is hidden behind something: other angle", "FGBLOCK": "someone in front covers the subject: other angle or slots"}
+GATE_HELP = {
+    "LOGIC": "people overlap or stand in something: move them to other slots",
+    "FLOOR": "someone floats or sinks",
+    "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
+    "CAMFACE": "the camera is too close to a face: bigger size",
+    "CROP": "a face is cut by the frame: bigger size or other angle",
+    "OCCL": "the subject is hidden behind something: other angle",
+    "FGBLOCK": "someone in front covers the subject: other angle or slots",
+}
 
 # deterministic camera repairs, tried in order, each from the director's original key:
 # (size steps, angle add, angle x, height add, fov add, solo) - solo = frame only the first subject
 _T = lambda ds=0, da=0, ax=1, dh=0, df=0, solo=False: (ds, da, ax, dh, df, solo)
 CAM_TRIES = {
-    "CAMIN":   [_T(-1), _T(df=12), _T(ax=0.4), _T(dh=10), _T(-1, df=12), _T(-1, ax=0.3, dh=8, df=10), _T(-2, ax=0.3, dh=6, df=12)],
-    "CROP":    [_T(1), _T(ax=0.3), _T(1, ax=0.3, dh=4), _T(2), _T(1, df=-8)],
+    "CAMIN": [_T(-1), _T(df=12), _T(ax=0.4), _T(dh=10), _T(-1, df=12), _T(-1, ax=0.3, dh=8, df=10), _T(-2, ax=0.3, dh=6, df=12)],
+    "CROP": [_T(1), _T(ax=0.3), _T(1, ax=0.3, dh=4), _T(2), _T(1, df=-8)],
     "CAMFACE": [_T(1), _T(2), _T(1, ax=0.5, dh=6)],
-    "OCCL":    [_T(da=25), _T(da=-25), _T(dh=12), _T(da=45, dh=6), _T(da=-45, dh=6), _T(1, ax=0.3, dh=15)],
+    "OCCL": [_T(da=25), _T(da=-25), _T(dh=12), _T(da=45, dh=6), _T(da=-45, dh=6), _T(1, ax=0.3, dh=15)],
     "FGBLOCK": [_T(da=25), _T(da=-25), _T(dh=15), _T(-1), _T(da=45, dh=10), _T(da=-45, dh=10)],
-    "FLOOR":   [],
+    "FLOOR": [],
 }
-CAM_FALLBACK = [_T(solo=True), _T(-1, df=12, solo=True), _T(ax=0.3, dh=12, df=15), _T(-1, ax=0, dh=6, df=15, solo=True),
-                _T(da=30, dh=10), _T(da=-30, dh=10), _T(1, ax=0, dh=20)]
-WALLS = ("wall", "facade", "door", "bldg", "shelf", "island")          # hidden by these = the camera is outside / behind them
-LOW = ("counter", "pyramid", "bench", "prop", "car", "meter", "mailbox", "hydrant", "bin", "lamp", "clock")          # hidden by these = look over them, or move the person
+CAM_FALLBACK = [
+    _T(solo=True),
+    _T(-1, df=12, solo=True),
+    _T(ax=0.3, dh=12, df=15),
+    _T(-1, ax=0, dh=6, df=15, solo=True),
+    _T(da=30, dh=10),
+    _T(da=-30, dh=10),
+    _T(1, ax=0, dh=20),
+]
+WALLS = ("wall", "facade", "door", "bldg", "shelf", "island")  # hidden by these = the camera is outside / behind them
+LOW = (
+    "counter",
+    "pyramid",
+    "bench",
+    "prop",
+    "car",
+    "meter",
+    "mailbox",
+    "hydrant",
+    "bin",
+    "lamp",
+    "clock",
+)  # hidden by these = look over them, or move the person
 OVER = [_T(dh=12), _T(dh=22), _T(da=30, dh=12), _T(da=-30, dh=12)]
 
 
@@ -88,7 +134,7 @@ def _cam_tries(f):
 def _move_person(plan, beat, person, tries, bn):
     """a walk is dropped first; then the person steps to the nearest slot not tried yet. -> True when moved"""
     w = person.pop("walk", None)
-    if w:   # stand where the walk was going
+    if w:  # stand where the walk was going
         person["at"] = w["to"]
         return True
     k = tries.setdefault(("slot", bn, person["role"]), [person["at"]])
@@ -130,9 +176,17 @@ def autofix(plan, fails, tries, spots, timing=None):
         beat, key = plan["beats"][bn - 1], plan["beats"][bn - 1]["camera"][cn - 1]
         frames = sum(f["n"] for f in fl)
         prev = plan["beats"][bn - 2] if bn > 1 else None
-        if (timing and cn == 1 and key["at"] == "start" and prev and prev["spot"] == beat["spot"] and not beat.get("cut")
-                and min(f["f0"] for f in fl) / FPS < timing[bn - 1]["start"] + 0.7 and ("cut", bn) not in tries):
-            tries[("cut", bn)] = True   # the camera is still travelling when the new beat's subject appears: cut there
+        if (
+            timing
+            and cn == 1
+            and key["at"] == "start"
+            and prev
+            and prev["spot"] == beat["spot"]
+            and not beat.get("cut")
+            and min(f["f0"] for f in fl) / FPS < timing[bn - 1]["start"] + 0.7
+            and ("cut", bn) not in tries
+        ):
+            tries[("cut", bn)] = True  # the camera is still travelling when the new beat's subject appears: cut there
             beat["cut"] = True
             changed = True
             continue
@@ -144,10 +198,10 @@ def autofix(plan, fails, tries, spots, timing=None):
         lname, opts = _cam_tries(main)
         nk = ("n", bn, cn, lname)
         n = tries.get(nk, 0)
-        if n >= len(opts):   # every variation tried: move the person who is hidden / cut / in the way
+        if n >= len(opts):  # every variation tried: move the person who is hidden / cut / in the way
             who = main["msg"].split()[0].split("(")[0].removesuffix("_c")
             if who.startswith("prop:") and len(key["on"]) > 1 and ("unprop", bn, cn) not in tries:
-                tries[("unprop", bn, cn)] = True   # a prop that stays hidden: frame the people instead
+                tries[("unprop", bn, cn)] = True  # a prop that stays hidden: frame the people instead
                 key["on"] = [x for x in key["on"] if not x.startswith("prop:")] or key["on"]
                 for k_ in [k_ for k_ in tries if k_[1:3] == (bn, cn) and k_[0] in ("n", "best")]:
                     del tries[k_]
@@ -188,7 +242,7 @@ def solve(vid, vdir, plan, label, rounds=24, waive_max=2):
         files, problems, warnings = planc.compile_plan(plan, vdir, waivers)
         if not files:
             return {"ok": False, "plan": plan, "files": None, "fails": [], "problems": problems, "warnings": warnings, "report": ""}
-        plan = json.loads(files["plan.json"])   # the working copy autofix changes
+        plan = json.loads(files["plan.json"])  # the working copy autofix changes
         planc.write(files, vdir)
         ok, report, fails = gates(vid, vdir)
         cur = {"ok": ok, "plan": json.loads(files["plan.json"]), "files": files, "fails": fails, "problems": [], "warnings": warnings, "report": report}
@@ -198,9 +252,8 @@ def solve(vid, vdir, plan, label, rounds=24, waive_max=2):
         if ok:
             break
         small = waive_max
-        tiny = [f for f in fails if f["n"] <= small and f["kind"] != "RUN"
-                and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
-        if tiny:   # a glitch of a frame or two is invisible: waive it the kit's way (with the reason) and keep fixing the rest
+        tiny = [f for f in fails if f["n"] <= small and f["kind"] != "RUN" and not any(w["key"] == f["key"] and w["kind"] == f["kind"] for w in waivers)]
+        if tiny:  # a glitch of a frame or two is invisible: waive it the kit's way (with the reason) and keep fixing the rest
             waivers += [{"key": f["key"], "kind": f["kind"], "why": f"auto: {f['n']} checked frame(s) of {f['msg']}"} for f in tiny]
             log(f"studio: {label}: waiving {len(tiny)} glitch(es) of <= {small} checked frames")
             fails = [f for f in fails if f not in tiny]
@@ -212,6 +265,7 @@ def solve(vid, vdir, plan, label, rounds=24, waive_max=2):
     if not best["ok"] and best is not cur:
         planc.write(best["files"], vdir)
     return best
+
 
 if __name__ == "__main__":
     plan_path, vdir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])

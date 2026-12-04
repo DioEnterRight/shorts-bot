@@ -8,6 +8,7 @@ bubbles, the @outrichguy corner handle and the outro card.
                                                                           each shot, camera key and edit (for pacing checks)
 Fonts: Poppins-ExtraBold.ttf in --fonts DIR (OFL, github.com/google/fonts).
 """
+
 import math
 import subprocess
 
@@ -38,7 +39,7 @@ def caption(base, c, W, H, fd):
     x, y = W / 2 - tw / 2, H * 0.70 - 26 * u
     for k in range(4, 0, -1):
         d.text((x + k * u, y + k * 1.4 * u), s, font=f, fill=(0, 0, 0, 40 + 25 * (4 - k)))
-    d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=int(4 * u), stroke_fill=(10, 10, 12))   # references: solid black outline ~6-8 px at 1080
+    d.text((x, y), s, font=f, fill=(255, 255, 255), stroke_width=int(4 * u), stroke_fill=(10, 10, 12))  # references: solid black outline ~6-8 px at 1080
 
 
 def overlay(base, o, f, W, H, fd):
@@ -58,11 +59,20 @@ def overlay(base, o, f, W, H, fd):
             x1, y1 = x0 + 120 * u * s, y0 + 110 * u * s
             d.line([(x0, y0), (x1, y1)], fill=col, width=int(10 * u))
             a = math.atan2(y1 - y0, x1 - x0)
-            d.polygon([(x1 + 22 * u * math.cos(a), y1 + 22 * u * math.sin(a)), (x1 + 18 * u * math.cos(a + 2.3), y1 + 18 * u * math.sin(a + 2.3)),
-                       (x1 + 18 * u * math.cos(a - 2.3), y1 + 18 * u * math.sin(a - 2.3))], fill=col)
+            d.polygon(
+                [
+                    (x1 + 22 * u * math.cos(a), y1 + 22 * u * math.sin(a)),
+                    (x1 + 18 * u * math.cos(a + 2.3), y1 + 18 * u * math.sin(a + 2.3)),
+                    (x1 + 18 * u * math.cos(a - 2.3), y1 + 18 * u * math.sin(a - 2.3)),
+                ],
+                fill=col,
+            )
     elif o["kind"] == "sticker":
         cx, cy, R = W * 0.66, H * 0.24, 110 * u
-        pts = [(cx + (R if j % 2 == 0 else R * 0.6) * math.cos(j * math.pi / 8), cy + (R if j % 2 == 0 else R * 0.6) * 0.7 * math.sin(j * math.pi / 8)) for j in range(16)]
+        pts = [
+            (cx + (R if j % 2 == 0 else R * 0.6) * math.cos(j * math.pi / 8), cy + (R if j % 2 == 0 else R * 0.6) * 0.7 * math.sin(j * math.pi / 8))
+            for j in range(16)
+        ]
         d.polygon(pts, fill=(255, 210, 63), outline=INK, width=int(4 * u))
         f2 = font(fd, int(40 * u))
         t = o.get("text", "")
@@ -86,7 +96,7 @@ def bubble(base, o, f, W, H, fd, u):
     bw = max(d.textlength(x, font=f2) for x in lines) + 50 * u
     bh = len(lines) * 34 * u + 30 * u
     at = face_avoid.bubble_at(o, f, bw, bh, W, H)
-    if at is None:   # speaker off screen (or no faces.json): top of the safe zone, centred
+    if at is None:  # speaker off screen (or no faces.json): top of the safe zone, centred
         x0, y0, tip, side = W / 2 - bw / 2, face_avoid.SAFE[1] * H, (W / 2 + 70 * u, face_avoid.SAFE[1] * H + bh + 40 * u), "down"
     else:
         x0, y0, tip, side = at
@@ -103,7 +113,7 @@ def bubble(base, o, f, W, H, fd, u):
     if base_pts:
         tl_ = (tip[0] - (base_pts[0][0] + base_pts[1][0]) / 2, tip[1] - (base_pts[0][1] + base_pts[1][1]) / 2)
         L = max(1.0, (tl_[0] ** 2 + tl_[1] ** 2) ** 0.5)
-        k = min(1.0, 60 * u / L)   # short tail pointing at the head (does not reach into the face)
+        k = min(1.0, 60 * u / L)  # short tail pointing at the head (does not reach into the face)
         tip2 = ((base_pts[0][0] + base_pts[1][0]) / 2 + tl_[0] * k, (base_pts[0][1] + base_pts[1][1]) / 2 + tl_[1] * k)
         d.polygon([base_pts[0], base_pts[1], tip2], fill=(255, 255, 255), outline=INK, width=int(4 * u))
         d.line(base_pts, fill=(255, 255, 255), width=int(6 * u))
@@ -116,16 +126,25 @@ def handle(im, W, H, fd):
     d = ImageDraw.Draw(im)
     u = W / 720
     fnt = font(fd, int(20 * u))
-    d.text((face_avoid.SAFE[2] * W - d.textlength("@outrichguy", font=fnt), face_avoid.SAFE[1] * H + 2 * u), "@outrichguy", font=fnt,
-           fill=(255, 255, 255, 230), stroke_width=int(3 * u), stroke_fill=INK)
+    d.text(
+        (face_avoid.SAFE[2] * W - d.textlength("@outrichguy", font=fnt), face_avoid.SAFE[1] * H + 2 * u),
+        "@outrichguy",
+        font=fnt,
+        fill=(255, 255, 255, 230),
+        stroke_width=int(3 * u),
+        stroke_fill=INK,
+    )
 
 
 def render(tl, out, W=720, layer_only=False, fd="."):
     H = int(W * 16 / 9)
     u = W / 720
     args = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(tl["fps"]), "-i", "-"]
-    args += (["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"] if layer_only else
-             ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p"]) + [out]
+    args += (
+        ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"]
+        if layer_only
+        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p"]
+    ) + [out]
     p = subprocess.Popen(args, stdin=subprocess.PIPE)
     for f in range(tl["duration_f"]):
         if layer_only:
@@ -142,13 +161,19 @@ def render(tl, out, W=720, layer_only=False, fd="."):
             d.text((30 * u, H * 0.42), f"{sh['id']}  {sh['set']} / {sh['light']}", font=font(fd, int(28 * u)), fill=(255, 255, 255))
             d.text((30 * u, H * 0.47), f"{k['shot']} {k['move']} -> {k['on']}", font=font(fd, int(28 * u)), fill=(255, 220, 120))
         if f >= tl["outro"]["start_f"]:
-            outro_card.draw(im, f - tl["outro"]["start_f"], tl["duration_f"] - tl["outro"]["start_f"], tl["outro"].get("hook") or tl["outro"]["caption"],
-                            lambda z: font(fd, z), tl["fps"])
+            outro_card.draw(
+                im,
+                f - tl["outro"]["start_f"],
+                tl["duration_f"] - tl["outro"]["start_f"],
+                tl["outro"].get("hook") or tl["outro"]["caption"],
+                lambda z: font(fd, z),
+                tl["fps"],
+            )
         else:
             busy = False
             for o in tl["overlays"]:
                 if o["kind"] != "bubble" and o["enter_f"] <= f < o["exit_f"] and (o.get("id") or (o.get("kind"), o.get("enter_f"))) not in face_avoid._CHOICE:
-                    full = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # plan the spot for the FULL-size pop-up, not its first tiny frame
+                    full = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # plan the spot for the FULL-size pop-up, not its first tiny frame
                     overlay(full, o, min(o["exit_f"] - 1, o["enter_f"] + o["enter_frames"]), W, H, fd)
                     face_avoid.shift(full, o, W, H)
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -159,7 +184,7 @@ def render(tl, out, W=720, layer_only=False, fd="."):
             c = next((c for c in tl["captions"] if c["start_f"] <= f < c["end_f"]), None)
             if c:
                 caption(im, c, W, H, fd)
-            if not busy:   # the handle yields while a pop-up needs its corner
+            if not busy:  # the handle yields while a pop-up needs its corner
                 handle(im, W, H, fd)
         p.stdin.write(im.tobytes())
     p.stdin.close()

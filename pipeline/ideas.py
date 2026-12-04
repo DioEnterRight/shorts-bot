@@ -10,6 +10,7 @@ synonym table ("tummy" -> "stomach"), so "Why does your stomach growl?" and
 data/ideas.json keeps every idea the bot picked (versioned), so history survives forever even
 after videos are cleaned up.
 """
+
 import datetime as dt
 import json
 import math
@@ -22,22 +23,54 @@ from .common import DATA, ROOT, log, now_ist, read_json, skill_text, write_json
 PATH = DATA / "ideas.json"
 VERSION = 1
 
-STOP = set("""a an the of to in on for at by with from into about over under is are was were be been being am do does
+STOP = set(
+    """a an the of to in on for at by with from into about over under is are was were be been being am do does
 did doing have has had having it its this that these those there here what why how when where which who whom whose
 you your yours we our us i me my he she they them their his her him can could would should will shall may might must
 if then than so very really just even actually ever never not no yes and or but as up down out off again more most
 some any all each every one get gets got getting make makes made making happen happens happened happening thing things
-really much many way ways like""".split())
+really much many way ways like""".split()
+)
 
 SYNONYMS = {
-    "tummy": "stomach", "belly": "stomach", "gut": "stomach", "rumble": "growl", "rumbling": "growl",
-    "growling": "growl", "hungry": "hunger", "starving": "hunger", "brains": "brain", "mind": "brain",
-    "sneezing": "sneeze", "yawning": "yawn", "hiccup": "hiccups", "goose": "goosebumps",
-    "bumps": "goosebumps", "skin": "skin", "earth": "planet", "world": "planet", "sleeping": "sleep",
-    "asleep": "sleep", "dreams": "dream", "dreaming": "dream", "cold": "cold", "freeze": "freeze",
-    "frozen": "freeze", "freezing": "freeze", "wrinkly": "wrinkle", "prune": "wrinkle", "pruney": "wrinkle",
-    "crying": "cry", "tears": "cry", "eyes": "eye", "kids": "child", "children": "child", "people": "human",
-    "humans": "human", "body": "body", "bodies": "body",
+    "tummy": "stomach",
+    "belly": "stomach",
+    "gut": "stomach",
+    "rumble": "growl",
+    "rumbling": "growl",
+    "growling": "growl",
+    "hungry": "hunger",
+    "starving": "hunger",
+    "brains": "brain",
+    "mind": "brain",
+    "sneezing": "sneeze",
+    "yawning": "yawn",
+    "hiccup": "hiccups",
+    "goose": "goosebumps",
+    "bumps": "goosebumps",
+    "skin": "skin",
+    "earth": "planet",
+    "world": "planet",
+    "sleeping": "sleep",
+    "asleep": "sleep",
+    "dreams": "dream",
+    "dreaming": "dream",
+    "cold": "cold",
+    "freeze": "freeze",
+    "frozen": "freeze",
+    "freezing": "freeze",
+    "wrinkly": "wrinkle",
+    "prune": "wrinkle",
+    "pruney": "wrinkle",
+    "crying": "cry",
+    "tears": "cry",
+    "eyes": "eye",
+    "kids": "child",
+    "children": "child",
+    "people": "human",
+    "humans": "human",
+    "body": "body",
+    "bodies": "body",
 }
 
 
@@ -61,7 +94,7 @@ def content_words(text):
 def _trigrams(text):
     t = " ".join(sorted(content_words(text)))
     t = f"  {t}  "
-    return Counter(t[i:i + 3] for i in range(len(t) - 2))
+    return Counter(t[i : i + 3] for i in range(len(t) - 2))
 
 
 def similarity(a, b):
@@ -69,7 +102,7 @@ def similarity(a, b):
     wa, wb = content_words(a), content_words(b)
     if not wa or not wb:
         return 0.0
-    overlap = len(wa & wb) / min(len(wa), len(wb))   # containment: a reworded subset still counts
+    overlap = len(wa & wb) / min(len(wa), len(wb))  # containment: a reworded subset still counts
     jacc = len(wa & wb) / len(wa | wb)
     ta, tb = _trigrams(a), _trigrams(b)
     dot = sum(ta[k] * tb[k] for k in ta)
@@ -120,8 +153,7 @@ def choose(candidates, past, threshold, keep=None):
     kept, rejected = [], []
     for idea in candidates:
         text = idea.get("canonical_en", "").strip()
-        if not text or not idea.get("hook") or not idea.get("payoff") \
-                or idea.get("fact_status") not in ("documented", "disputed", "legend"):
+        if not text or not idea.get("hook") or not idea.get("payoff") or idea.get("fact_status") not in ("documented", "disputed", "legend"):
             rejected.append((idea, "incomplete"))
             continue
         dup, (score, match) = is_duplicate(text, past + [k["canonical_en"] for k in kept], threshold)
@@ -135,14 +167,13 @@ def choose(candidates, past, threshold, keep=None):
     return (kept[0] if kept else None), rejected
 
 
-BACKLOG_DAYS, BACKLOG_MAX = 7, 40   # one brainstorm pitches ~8 ideas: the unused good ones wait here (saves Claude calls)
+BACKLOG_DAYS, BACKLOG_MAX = 7, 40  # one brainstorm pitches ~8 ideas: the unused good ones wait here (saves Claude calls)
 
 
 def from_backlog(ledger, language, theme, past, threshold):
     """the best still-original backlog idea for this language + theme, or None"""
     cut = (now_ist() - dt.timedelta(days=BACKLOG_DAYS)).isoformat(timespec="minutes")
-    fresh = [i for i in ledger.get("backlog", []) if i.get("language") == language and i.get("theme") == theme
-             and i.get("added", "") >= cut]
+    fresh = [i for i in ledger.get("backlog", []) if i.get("language") == language and i.get("theme") == theme and i.get("added", "") >= cut]
     best, _ = choose(fresh, past, threshold)
     return best
 
@@ -155,11 +186,19 @@ def record(ledger, idea, language, theme, video_id, status="produced"):
             backlog.append({**extra, "language": language, "theme": theme, "added": now_ist().isoformat(timespec="minutes")})
     ledger["backlog"] = backlog[-BACKLOG_MAX:]
 
-
-    ledger["ideas"].append({
-        "canonical_en": idea["canonical_en"], "question": idea.get("question"), "hook": idea.get("hook"),
-        "angle": idea.get("angle"), "language": language, "theme": theme, "video_id": video_id,
-        "status": status, "created": now_ist().isoformat(timespec="minutes")})
+    ledger["ideas"].append(
+        {
+            "canonical_en": idea["canonical_en"],
+            "question": idea.get("question"),
+            "hook": idea.get("hook"),
+            "angle": idea.get("angle"),
+            "language": language,
+            "theme": theme,
+            "video_id": video_id,
+            "status": status,
+            "created": now_ist().isoformat(timespec="minutes"),
+        }
+    )
 
 
 # ---------------- Claude call ----------------
@@ -168,11 +207,15 @@ def build_prompt(cfg, theme, lp, past, performance):
     recent = past[-150:]
     return tpl.format(
         count=int(cfg.get("ideas", {}).get("candidates", 8)),
-        theme_name=theme, theme_guidance=cfg["themes"][theme]["guidance"].strip(),
-        language_name=lp["name"], niche=languages.niche(cfg, lp),
+        theme_name=theme,
+        theme_guidance=cfg["themes"][theme]["guidance"].strip(),
+        language_name=lp["name"],
+        niche=languages.niche(cfg, lp),
         today=dt.date.today().isoformat(),
         avoid_list="\n".join(f"- {t}" for t in recent) or "(nothing yet)",
-        performance=performance, story_formula=skill_text("references/02_STORY_FORMULA.md"))
+        performance=performance,
+        story_formula=skill_text("references/02_STORY_FORMULA.md"),
+    )
 
 
 def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
@@ -191,8 +234,9 @@ def generate(cfg, history, theme, lp, performance, call_claude, extract_json):
         log(f"Brainstorming ideas ({theme}, {lp['code']}) attempt {attempt}")
         extra = ""
         if rejected_all:
-            extra = ("\n\nThese ideas were rejected as repeats or incomplete; pitch completely different ones:\n"
-                     + "\n".join(f"- {i.get('canonical_en', '?')} ({why})" for i, why in rejected_all))
+            extra = "\n\nThese ideas were rejected as repeats or incomplete; pitch completely different ones:\n" + "\n".join(
+                f"- {i.get('canonical_en', '?')} ({why})" for i, why in rejected_all
+            )
         try:
             reply = extract_json(call_claude(prompt + extra))
         except (ValueError, json.JSONDecodeError) as e:

@@ -1,4 +1,5 @@
 """Shared helpers: config, paths, state files, shell calls."""
+
 import datetime as dt
 import hashlib
 import json
@@ -15,13 +16,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "out"
 MODELS = ROOT / "models"
-KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"   # the head skill: every rule the models follow lives there
+KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"  # the head skill: every rule the models follow lives there
 HISTORY = DATA / "history.json"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 HISTORY_VERSION = 2
 
-SECRET_ENV = ("CLAUDE_CODE_OAUTH_TOKEN", "FREELLM_API_KEY", "FREELLMAPI_KEYS", "CF_API_TOKEN", "IG_PAGE_TOKEN", "YT_CLIENT_SECRET",
-              "YT_REFRESH_TOKEN", "GH_TOKEN")
+SECRET_ENV = (
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "FREELLM_API_KEY",
+    "FREELLMAPI_KEYS",
+    "CF_API_TOKEN",
+    "IG_PAGE_TOKEN",
+    "YT_CLIENT_SECRET",
+    "YT_REFRESH_TOKEN",
+    "GH_TOKEN",
+)
 
 
 def redact(text):
@@ -75,8 +84,7 @@ def run(cmd, check=True, capture=False, **kw):
     """Run a command. Prints it (minus long args) for the log."""
     short = " ".join(str(c) if len(str(c)) < 120 else str(c)[:60] + "..." for c in cmd)
     log(f"$ {short}")
-    res = subprocess.run([str(c) for c in cmd], check=False, text=True,
-                         capture_output=capture, **kw)
+    res = subprocess.run([str(c) for c in cmd], check=False, text=True, capture_output=capture, **kw)
     if check and res.returncode != 0:
         if capture:
             print(redact(res.stdout[-4000:] if res.stdout else ""), redact(res.stderr[-4000:] if res.stderr else ""))
@@ -86,8 +94,7 @@ def run(cmd, check=True, capture=False, **kw):
 
 
 def ffprobe(path):
-    res = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format",
-               "-show_streams", path], capture=True)
+    res = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", path], capture=True)
     return json.loads(res.stdout)
 
 
@@ -103,6 +110,7 @@ def slugify(text, n=40):
 def is_wordchar(ch):
     """Letters, digits AND combining marks (Devanagari matras are marks; regex \\w drops them)."""
     import unicodedata
+
     return unicodedata.category(ch)[0] in "LMN"
 
 

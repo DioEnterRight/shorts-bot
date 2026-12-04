@@ -8,6 +8,7 @@ edge-tts (hi-IN-MadhurNeural) gives real WordBoundary times and is preferred in 
 
   python3 tools/voice_kokoro.py script.json out_dir --model kokoro.onnx --voices voices.bin [--speed 1.0 | --match-ref] [--gap 0.12]
 """
+
 import json
 import re
 import sys
@@ -26,11 +27,13 @@ def main(argv):
     args = [a for a in argv[3:] if a not in ("--match-ref", "--_second")]
     opt = dict(zip(args[::2], args[1::2]))
     from kokoro_onnx import Kokoro
+
     k = Kokoro(opt["--model"], opt["--voices"])
     speed, gap = float(opt.get("--speed", 1.0)), float(opt.get("--gap", 0.12))
     if "--match-ref" in argv:
         # measure Kokoro's pace on the first 5 beats, then set speed so the voice runs at the reference's words/s
         from common import ref
+
         target = ref(script["reference"])["words_per_second"]
         n = secs = 0
         for s in script["scenes"][:5]:
@@ -49,7 +52,7 @@ def main(argv):
         y, sr = k.create(ph, voice=opt.get("--voice", "hm_omega"), speed=speed, is_phonemes=True)
         y = np.asarray(y, np.float32)
         idx = np.where(np.abs(y) > 0.01)[0]
-        y = y[max(0, idx[0] - int(0.02 * SR)): idx[-1] + int(0.04 * SR)]
+        y = y[max(0, idx[0] - int(0.02 * SR)) : idx[-1] + int(0.04 * SR)]
         dur = len(y) / SR
         vw = text.split()
         sizes = [max(1, len(k.tokenizer.phonemize(w, "hi").replace(" ", ""))) for w in vw]
@@ -74,6 +77,7 @@ def main(argv):
     nw = sum(len(b["words"]) for b in beats)
     if "--match-ref" in argv and "--_second" not in argv:
         from common import ref
+
         target = ref(script["reference"])["words_per_second"]
         actual = nw / (len(wav) / SR)
         if abs(actual - target) / target > 0.04:
@@ -81,6 +85,7 @@ def main(argv):
             print(f"pass 1 ran {actual:.2f} w/s; re-speaking at speed {new}")
             return main([a for a in argv if a not in ("--match-ref", "--speed")] + ["--speed", str(new), "--_second"])
     import soundfile as sf
+
     sf.write(out / "voice.wav", wav, SR)
     words = {"source": "kokoro_estimate", "duration_s": round(len(wav) / SR, 3), "beats": beats}
     (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")

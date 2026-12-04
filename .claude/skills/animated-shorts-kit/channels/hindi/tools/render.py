@@ -12,6 +12,7 @@ same timeline (shots/camera_keys/acting are engine-neutral) and composites this 
   python3 tools/render.py timeline.json script.json out.mp4 [--w 720] [--layer-only] [--fonts DIR]
 Fonts (OFL, from github.com/google/fonts): Baloo2[wght].ttf, Poppins-ExtraBold.ttf. tools/fetch_assets.sh gets them.
 """
+
 import math
 import random
 import subprocess
@@ -27,8 +28,15 @@ from PIL import Image, ImageDraw, ImageFont
 from cast import sprite
 from common import load
 
-LIGHT = {"day": None, "golden": ((255, 176, 96), 0.28), "dusk": ((96, 92, 200), 0.42), "night": ((30, 40, 105), 0.55),
-         "festive_night": ((40, 30, 95), 0.5), "sunset": ((255, 130, 110), 0.30), "interior": ((255, 214, 160), 0.16)}
+LIGHT = {
+    "day": None,
+    "golden": ((255, 176, 96), 0.28),
+    "dusk": ((96, 92, 200), 0.42),
+    "night": ((30, 40, 105), 0.55),
+    "festive_night": ((40, 30, 95), 0.5),
+    "sunset": ((255, 130, 110), 0.30),
+    "interior": ((255, 214, 160), 0.16),
+}
 CHAR_H = {"EWS": 0.12, "aerial": 0.11, "WS": 0.26, "FS": 0.4, "MS": 0.5, "MCU": 0.68, "CU": 1.05, "ECU": 1.3, "insert": 0.45}
 BG_Z = {"EWS": 1.0, "aerial": 1.0, "WS": 1.0, "FS": 1.04, "MS": 1.12, "MCU": 1.26, "CU": 1.4, "ECU": 1.6, "insert": 1.3}
 INK = (27, 24, 22)
@@ -61,7 +69,18 @@ def painted_set(name, light, W, H):
     _sky(d, W, H, (120, 180, 235), (225, 235, 240))
     ground = {"field": (95, 150, 70), "nursery": (120, 170, 90)}.get(name, (196, 160, 112))
     d.rectangle((0, int(H * 0.62), W, H), fill=ground)
-    if name in ("bazaar_street", "dhaba_row", "colony_street", "temple_stall", "cold_storage", "construction_site", "workshop_yard", "nursery", "village_house", "mandi_shed"):
+    if name in (
+        "bazaar_street",
+        "dhaba_row",
+        "colony_street",
+        "temple_stall",
+        "cold_storage",
+        "construction_site",
+        "workshop_yard",
+        "nursery",
+        "village_house",
+        "mandi_shed",
+    ):
         n = 3
         for k in range(n):
             x0, x1 = int(W * k / n) + 6, int(W * (k + 1) / n) - 6
@@ -160,7 +179,9 @@ def draw_overlay(base, o, f, W, H, F):
         y0 = 26 * u if small else cy + 20 * u
         box = (x0, y0, x0 + tw + 44 * u * (0.5 if small else 1), y0 + (30 if small else 56) * u)
         rounded(d, box, 14 * u, (30, 30, 30, 170) if small else CREAM + (255,), outline=None if small else INK, width=int(3 * u))
-        d.text((box[0] + (11 if small else 22) * u, box[1] + (4 if small else 6) * u), o.get("text", ""), font=fnt, fill=(255, 255, 255) if small else (40, 40, 90))
+        d.text(
+            (box[0] + (11 if small else 22) * u, box[1] + (4 if small else 6) * u), o.get("text", ""), font=fnt, fill=(255, 255, 255) if small else (40, 40, 90)
+        )
     elif kind == "bubble":
         fnt = F.get(int(30 * u))
         words, lines, cur = o.get("text", "").split(), [], ""
@@ -173,8 +194,8 @@ def draw_overlay(base, o, f, W, H, F):
         lines.append(cur)
         bh = (len(lines) * 38 + 34) * u
         bw = max(d.textlength(x, font=fnt) for x in lines) + 70 * u
-        g = max([1.0] + [float(x) for x in (o.get("enter_scale") or [])])   # plan for the pop-in peak size
-        at = face_avoid.bubble_at(o, f, bw * g, bh * g, W, H)   # anchored to the speaker's head this frame (pop scale grows about its centre)
+        g = max([1.0] + [float(x) for x in (o.get("enter_scale") or [])])  # plan for the pop-in peak size
+        at = face_avoid.bubble_at(o, f, bw * g, bh * g, W, H)  # anchored to the speaker's head this frame (pop scale grows about its centre)
         if at is None:
             x0, y0, tip, side = W / 2 - bw / 2, face_avoid.SAFE[1] * H * g, (W / 2 - 30 * u, face_avoid.SAFE[1] * H + bh + 34 * u), "down"
         else:
@@ -216,12 +237,15 @@ def draw_overlay(base, o, f, W, H, F):
             prog = min(1.0, (f - r["write_f"] + 1) / r["write_frames"])
             y = y0 + (60 + 50 * j) * u
             d.text((x0 + 60 * u, y), r["label"], font=F.get(int(26 * u), "Bold"), fill=(60, 60, 60))
-            val = r["value"][:max(1, int(len(r["value"]) * prog))]
+            val = r["value"][: max(1, int(len(r["value"]) * prog))]
             col = (217, 48, 37) if r["value"].startswith("−") else (30, 142, 62)
             d.text((x0 + bw - 40 * u - d.textlength(r["value"], font=F.get(int(32 * u))), y - 4 * u), val, font=F.get(int(32 * u)), fill=col)
     elif kind == "sticker":
         cxs, cys, R = W * 0.5, H * 0.3, 120 * u
-        pts = [(cxs + (R if j % 2 == 0 else R * 0.62) * math.cos(j * math.pi / 9), cys + (R if j % 2 == 0 else R * 0.62) * 0.62 * math.sin(j * math.pi / 9)) for j in range(18)]
+        pts = [
+            (cxs + (R if j % 2 == 0 else R * 0.62) * math.cos(j * math.pi / 9), cys + (R if j % 2 == 0 else R * 0.62) * 0.62 * math.sin(j * math.pi / 9))
+            for j in range(18)
+        ]
         d.polygon(pts, fill=(255, 210, 63, 255), outline=INK, width=int(4 * u))
         text_c(d, (cxs, cys - 22 * u), o.get("text", ""), F.get(int(38 * u)), (217, 48, 37), int(2 * u), (255, 255, 255))
     elif kind == "banner":
@@ -234,6 +258,7 @@ def draw_overlay(base, o, f, W, H, F):
         txt = o.get("text", "")
         if o.get("count_from") and k < 24:
             import re
+
             a = int((o["count_from"] or "0").replace(",", ""))
             m = re.search(r"\d[\d,]*", txt)
             if m:
@@ -245,9 +270,15 @@ def draw_overlay(base, o, f, W, H, F):
         if o.get("sub"):
             fnt = F.get(int(26 * u), "Bold")
             tw = d.textlength(o["sub"], font=fnt)
-            rounded(d, (W / 2 - tw / 2 - 14 * u, 196 * u, W / 2 + tw / 2 + 14 * u, 236 * u), 8 * u, {"red": (198, 40, 40, 255), "green": (31, 122, 58, 255)}.get(o.get("color"), (26, 26, 26, 255)), outline=None)
+            rounded(
+                d,
+                (W / 2 - tw / 2 - 14 * u, 196 * u, W / 2 + tw / 2 + 14 * u, 236 * u),
+                8 * u,
+                {"red": (198, 40, 40, 255), "green": (31, 122, 58, 255)}.get(o.get("color"), (26, 26, 26, 255)),
+                outline=None,
+            )
             text_c(d, (W / 2, 198 * u), o["sub"], fnt, (255, 255, 255))
-    if kind != "bubble":   # place the FULL-size box (safe zone, off faces) first, then animate its pop about that spot
+    if kind != "bubble":  # place the FULL-size box (safe zone, off faces) first, then animate its pop about that spot
         lay = face_avoid.shift(lay, o, W, H)
     if s != 1.0:
         bbox = lay.getbbox()
@@ -268,7 +299,7 @@ def draw_caption(base, cap, f, W, H, F):
     alpha = 1.0
     if cap.get("crossfade_frames") and f - cap["start_f"] < cap["crossfade_frames"]:
         alpha = (f - cap["start_f"] + 1) / (cap["crossfade_frames"] + 1)
-    if style == "en_ref":   # the English reference caption: 1-2 words, white, solid black outline, centre 0.70 H (master skill 8.2)
+    if style == "en_ref":  # the English reference caption: 1-2 words, white, solid black outline, centre 0.70 H (master skill 8.2)
         s = " ".join(w["w"] for w in words)
         fnt = face_avoid.fit_font(d, s, lambda z: F.get(z), int(40 * u), (face_avoid.SAFE[2] - face_avoid.SAFE[0]) * W - 16 * u)
         tw = d.textlength(s, font=fnt)
@@ -278,7 +309,9 @@ def draw_caption(base, cap, f, W, H, F):
         d.text((x, y), s, font=fnt, fill=(255, 255, 255), stroke_width=int(4 * u), stroke_fill=(10, 10, 12))
         return
     if style == "outline_karaoke":
-        fnt = face_avoid.fit_font(d, " ".join(w["w"] for w in words), lambda z: F.get(z), int(46 * u), (face_avoid.SAFE[2] - face_avoid.SAFE[0]) * W - 12 * u * len(words))
+        fnt = face_avoid.fit_font(
+            d, " ".join(w["w"] for w in words), lambda z: F.get(z), int(46 * u), (face_avoid.SAFE[2] - face_avoid.SAFE[0]) * W - 12 * u * len(words)
+        )
         y = H * 0.775 - 30 * u
         gap = 12 * u
         widths = [d.textlength(w["w"], font=fnt) for w in words]
@@ -318,8 +351,11 @@ def render(tl, script, out, W=720, layer_only=False, fonts="."):
     fps = tl["fps"]
     pix = "rgba" if layer_only else "rgb24"
     args = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", pix, "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
-    args += (["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"] if layer_only else
-             ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]) + [out]
+    args += (
+        ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"]
+        if layer_only
+        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
+    ) + [out]
     p = subprocess.Popen(args, stdin=subprocess.PIPE)
     bw, bh = int(W * 1.3), int(H * 1.3)
     for f in range(tl["duration_f"]):
@@ -357,7 +393,7 @@ def render(tl, script, out, W=720, layer_only=False, fonts="."):
             cap = next((c for c in tl["captions"] if c["start_f"] <= f < c["end_f"]), None)
             if cap:
                 draw_caption(frame, cap, f, W, H, F)
-        if f < tl["outro"]["start_f"] and not busy:   # the handle yields while a pop-up needs its corner
+        if f < tl["outro"]["start_f"] and not busy:  # the handle yields while a pop-up needs its corner
             brand(frame, W, H, F)
         p.stdin.write(frame.tobytes() if layer_only else frame.convert("RGB").tobytes())
     p.stdin.close()
@@ -368,8 +404,15 @@ def brand(frame, W, H, F):
     d = ImageDraw.Draw(frame)
     u = W / 720
     fnt = F.get(int(20 * u))
-    s = "@outrichguy"   # inside the 9:16 safe zone (x <= 0.90 W, y >= 0.15 H)
-    d.text((face_avoid.SAFE[2] * W - d.textlength(s, font=fnt), face_avoid.SAFE[1] * H + 2 * u), s, font=fnt, fill=(255, 255, 255), stroke_width=int(3 * u), stroke_fill=INK)
+    s = "@outrichguy"  # inside the 9:16 safe zone (x <= 0.90 W, y >= 0.15 H)
+    d.text(
+        (face_avoid.SAFE[2] * W - d.textlength(s, font=fnt), face_avoid.SAFE[1] * H + 2 * u),
+        s,
+        font=fnt,
+        fill=(255, 255, 255),
+        stroke_width=int(3 * u),
+        stroke_fill=INK,
+    )
 
 
 def outro_frame(tl, script, f, W, H, F, layer_only):

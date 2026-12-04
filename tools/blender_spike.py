@@ -8,6 +8,7 @@ writes per-frame seconds, so EEVEE and Cycles (CPU, the free runners have no GPU
 
   blender -b -P tools/blender_spike.py -- --engine eevee|cycles --frames 6 --cards a.png,b.png --out out/spike
 """
+
 import argparse
 import json
 import math
@@ -19,7 +20,7 @@ import bpy
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODELS = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "code" / "public" / "models"
-INK = (0.141, 0.090, 0.149)   # the kit's ink #241726
+INK = (0.141, 0.090, 0.149)  # the kit's ink #241726
 
 
 def args():
@@ -31,7 +32,7 @@ def args():
     p.add_argument("--out", default="out/blender_spike")
     p.add_argument("--floor", action="store_true", help="speed floor: no ray tracing, no Freestyle, no focus blur")
     p.add_argument("--percent", type=int, default=100, help="render size in percent of 1080x1920")
-    return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    return p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
 
 def mat(name, color, rough=0.7, emission=0.0):
@@ -85,7 +86,7 @@ def card(png, loc, height, name):
     nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
     nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
     nt.links.new(t.outputs["Color"], b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 0.25   # the kit's face light: drawn people never go muddy
+    b.inputs["Emission Strength"].default_value = 0.25  # the kit's face light: drawn people never go muddy
     b.inputs["Roughness"].default_value = 0.9
     if hasattr(m, "surface_render_method"):
         m.surface_render_method = "DITHERED"
@@ -120,14 +121,19 @@ def build(a):
     box("ceiling", (7, 7, 0.1), (0, 1.5, 3.2), plaster)
     box("skirting", (7, 0.05, 0.15), (0, 3.94, 0.075), trim)
     box("window", (0.05, 1.4, 1.2), (-2.94, 2.2, 1.7), mat("window", (0.95, 0.85, 0.65), emission=4.0))
-    for rel, loc, rz in (("furniture/couch_pillows.gltf", (1.2, 3.2, 0), math.pi), ("furniture/armchair.gltf", (-1.6, 2.6, 0), math.pi * 0.8),
-                         ("furniture/lamp_standing.gltf", (2.4, 3.4, 0), 0), ("furniture/rug_oval_A.gltf", (0, 1.8, 0.01), 0),
-                         ("furniture/cabinet_medium_decorated.gltf", (-0.6, 3.7, 0), math.pi), ("furniture/pictureframe_large_A.gltf", (1.2, 3.94, 1.7), math.pi),
-                         ("furniture/book_set.gltf", (-0.6, 3.7, 1.0), math.pi)):
+    for rel, loc, rz in (
+        ("furniture/couch_pillows.gltf", (1.2, 3.2, 0), math.pi),
+        ("furniture/armchair.gltf", (-1.6, 2.6, 0), math.pi * 0.8),
+        ("furniture/lamp_standing.gltf", (2.4, 3.4, 0), 0),
+        ("furniture/rug_oval_A.gltf", (0, 1.8, 0.01), 0),
+        ("furniture/cabinet_medium_decorated.gltf", (-0.6, 3.7, 0), math.pi),
+        ("furniture/pictureframe_large_A.gltf", (1.2, 3.94, 1.7), math.pi),
+        ("furniture/book_set.gltf", (-0.6, 3.7, 1.0), math.pi),
+    ):
         if (MODELS / rel).exists():
             model(rel, loc, rz)
     cards = [pathlib.Path(c) for c in a.cards.split(",") if c]
-    people = bpy.data.collections.new("people")   # the cards carry their own drawn outline: Freestyle skips them
+    people = bpy.data.collections.new("people")  # the cards carry their own drawn outline: Freestyle skips them
     sc.collection.children.link(people)
     for i, (png, x) in enumerate(zip(cards, (-0.55, 0.65))):
         c = card(png, (x, 1.2 + 0.25 * i, 0), 1.45, f"person{i + 1}")
@@ -154,7 +160,7 @@ def build(a):
     sc.camera = cam
     aim = cam.constraints.new("TRACK_TO")
     aim.target, aim.track_axis, aim.up_axis = focus, "TRACK_NEGATIVE_Z", "UP_Y"
-    for f, y in ((1, -3.6), (max(2, a.frames), -3.2)):   # slow push-in (the kit's ~2 s camera move)
+    for f, y in ((1, -3.6), (max(2, a.frames), -3.2)):  # slow push-in (the kit's ~2 s camera move)
         cam.location = (0.35, y, 1.55)
         cam.keyframe_insert("location", frame=f)
     sc.frame_start, sc.frame_end = 1, max(1, a.frames)
@@ -167,7 +173,7 @@ def build(a):
     if ls.linestyle is None:
         ls.linestyle = bpy.data.linestyles.new("ink")
     ls.linestyle.color = INK
-    ls.select_by_collection, ls.collection, ls.collection_negation = True, people, "EXCLUSIVE"   # a card plane's border is no edge
+    ls.select_by_collection, ls.collection, ls.collection_negation = True, people, "EXCLUSIVE"  # a card plane's border is no edge
     # colour: filmic-type tone mapping, gentle contrast (M21)
     for vt, look in (("AgX", "AgX - Medium High Contrast"), ("AgX", "Medium High Contrast"), ("Filmic", "Medium High Contrast")):
         try:
@@ -209,18 +215,25 @@ def main():
         times.append(round(time.perf_counter() - t, 2))
         print(f"SPIKE {a.engine} frame {f}: {times[-1]} s", flush=True)
     steady = times[1:] or times
-    rep = {"engine": sc.render.engine, "blender": bpy.app.version_string, "samples": a.samples, "setup_s": round(setup, 1),
-           "floor": a.floor, "size": f"{1080 * a.percent // 100}x{1920 * a.percent // 100}",
-           "frame_s": times, "steady_mean_s": round(sum(steady) / len(steady), 2),
-           "est_60s_video_min_1_job": round(sum(steady) / len(steady) * 1800 / 60, 1),
-           "est_60s_video_min_6_jobs": round(sum(steady) / len(steady) * 1800 / 60 / 6, 1)}
+    rep = {
+        "engine": sc.render.engine,
+        "blender": bpy.app.version_string,
+        "samples": a.samples,
+        "setup_s": round(setup, 1),
+        "floor": a.floor,
+        "size": f"{1080 * a.percent // 100}x{1920 * a.percent // 100}",
+        "frame_s": times,
+        "steady_mean_s": round(sum(steady) / len(steady), 2),
+        "est_60s_video_min_1_job": round(sum(steady) / len(steady) * 1800 / 60, 1),
+        "est_60s_video_min_6_jobs": round(sum(steady) / len(steady) * 1800 / 60 / 6, 1),
+    }
     (out / f"{a.engine}_timing.json").write_text(json.dumps(rep, indent=1))
-    try:   # a small preview + a full-resolution crop of the people (ink quality) for slow downloads
+    try:  # a small preview + a full-resolution crop of the people (ink quality) for slow downloads
         last = bpy.data.images.load(str(out / f"{a.engine}_{sc.frame_end:03d}.png"))
         last.scale(540, 960)
         last.filepath_raw = str(out / f"preview_{a.engine}.png")
         last.save()
-    except Exception as e:   # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         print(f"preview failed: {e}")
     print("SPIKE RESULT " + json.dumps(rep), flush=True)
 

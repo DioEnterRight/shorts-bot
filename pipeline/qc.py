@@ -1,4 +1,5 @@
 """Quality gate: never post a broken video."""
+
 from .common import ffprobe, log
 
 

@@ -1,0 +1,14 @@
+# Python format + lint settings (ruff). Owner toolkit skills under .claude/skills are third-party: left as shipped.
+line-length = 160
+extend-exclude = [
+  "node_modules",
+  ".claude/skills/arena",
+  ".claude/skills/book-to-skill",
+  ".claude/skills/geo-sleuth",
+  ".claude/skills/wifi-optimizer",
+  ".claude/skills/writing-skills",
+  "*.md",
+]
+
+[format]
+quote-style = "preserve"

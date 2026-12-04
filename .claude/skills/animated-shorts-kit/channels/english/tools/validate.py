@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Validate an English-skill artifact. 'E code [beat N]: msg' / 'W ...'; exit 1 on errors.
 
-  python3 tools/validate.py script   script.json [--stage story] [--json]
-  python3 tools/validate.py publish  publish.json --script script.json
-  python3 tools/validate.py judge    judge.json
-  python3 tools/validate.py ideas    ideas.json
-  python3 tools/validate.py words    words.json --script script.json
-  python3 tools/validate.py timeline timeline.json --script script.json
+python3 tools/validate.py script   script.json [--stage story] [--json]
+python3 tools/validate.py publish  publish.json --script script.json
+python3 tools/validate.py judge    judge.json
+python3 tools/validate.py ideas    ideas.json
+python3 tools/validate.py words    words.json --script script.json
+python3 tools/validate.py timeline timeline.json --script script.json
 """
+
 import json
 import re
 import sys
@@ -67,7 +68,11 @@ def check_names(doc, rep):
             elif r != "hero":
                 rep.w("names", f"give {r} a name (cast[].name) so the narration can say who acts", i)
                 told.add(r)
-        if re.search(r"^(he|she|they|his|her|their|him)\b", low) and i > 1 and not any((named[r].get("name") or "~").split()[0].lower() in low for r in named if named[r].get("name")):
+        if (
+            re.search(r"^(he|she|they|his|her|their|him)\b", low)
+            and i > 1
+            and not any((named[r].get("name") or "~").split()[0].lower() in low for r in named if named[r].get("name"))
+        ):
             rep.w("names", "the line opens with a pronoun: name who acts", i)
 
 
@@ -218,7 +223,7 @@ def validate_judge(doc, rep):
     if abs(total - doc["total"]) > 0.5:
         rep.e("judge", f"total {doc['total']} ≠ sum {total}")
     want = "ship" if total >= q["ship_at"] else "fix" if total >= q["fix_at"] else "rebuild"
-    if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":   # any MISTAKES.md hit blocks shipping
+    if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":  # any MISTAKES.md hit blocks shipping
         want = "fix"
     known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.M))
     for m in doc["mistakes"]:
@@ -303,9 +308,14 @@ def main(argv):
     doc = load(argv[2])
     sc = load(opts["--script"]) if "--script" in opts else None
     rep = Report()
-    {"script": lambda: validate_script(doc, rep, opts.get("--stage", "dressed")), "publish": lambda: validate_publish(doc, rep, sc),
-     "judge": lambda: validate_judge(doc, rep), "ideas": lambda: validate_ideas(doc, rep),
-     "words": lambda: validate_words(doc, rep, sc), "timeline": lambda: validate_timeline(doc, rep, sc)}[argv[1]]()
+    {
+        "script": lambda: validate_script(doc, rep, opts.get("--stage", "dressed")),
+        "publish": lambda: validate_publish(doc, rep, sc),
+        "judge": lambda: validate_judge(doc, rep),
+        "ideas": lambda: validate_ideas(doc, rep),
+        "words": lambda: validate_words(doc, rep, sc),
+        "timeline": lambda: validate_timeline(doc, rep, sc),
+    }[argv[1]]()
     if "--json" in argv:
         print(json.dumps({"errors": rep.errors, "warnings": rep.warnings}, ensure_ascii=False, indent=1))
     else:

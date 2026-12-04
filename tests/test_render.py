@@ -1,4 +1,5 @@
 """QC and the full offline pipeline (sample script -> Kokoro -> sample shot plan -> kit gates -> preview -> render -> mix)."""
+
 import json
 import subprocess
 
@@ -13,9 +14,31 @@ from .conftest import models_present
 
 def test_qc_rejects_wrong_format(tmp_path):
     bad = tmp_path / "bad.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=720x1280:r=25:d=12",
-                    "-f", "lavfi", "-i", "sine=f=440:d=12", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", str(bad)], check=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=red:s=720x1280:r=25:d=12",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=f=440:d=12",
+            "-shortest",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            str(bad),
+        ],
+        check=True,
+    )
     with pytest.raises(RuntimeError) as e:
         qc.check(bad)
     assert "1080x1920" in str(e.value) and "frame rate" in str(e.value)
@@ -26,13 +49,14 @@ def test_qc_rejects_wrong_format(tmp_path):
 @pytest.mark.skipif(not (studio.CODE / "node_modules" / "remotion").exists(), reason="run npm ci in the kit's code/ first")
 def test_offline_end_to_end(tmp_state, monkeypatch, tmp_path):
     from pipeline import produce
+
     monkeypatch.setattr(produce, "OUT", tmp_path / "out")
     cfg = produce.load_config()
-    work, meta, script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True,
-                                                language="en", theme="story")
+    work, meta, script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True, language="en", theme="story")
     final = work / "final.mp4"
-    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
-                                      "-show_format", str(final)], capture_output=True, text=True).stdout)
+    info = json.loads(
+        subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(final)], capture_output=True, text=True).stdout
+    )
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     a = next(s for s in info["streams"] if s["codec_type"] == "audio")
     assert (v["width"], v["height"], v["avg_frame_rate"]) == (1080, 1920, "30/1")
@@ -40,10 +64,9 @@ def test_offline_end_to_end(tmp_state, monkeypatch, tmp_path):
     assert meta["storyboard"] == "kit" and meta["voice_engine"] == "kokoro"
     assert (work / "versions" / "v1" / "plan.json").exists() and list((work / "versions" / "v1").glob("sheet_*.jpg"))
     tl = json.loads((work / "timeline.json").read_text())
-    frames = []   # beats really differ from each other
+    frames = []  # beats really differ from each other
     for line in tl[:4]:
         out = tmp_path / f"f{len(frames)}.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{line['start'] + 0.6:.2f}", "-i", str(final),
-                        "-frames:v", "1", str(out)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{line['start'] + 0.6:.2f}", "-i", str(final), "-frames:v", "1", str(out)], check=True)
         frames.append(np.asarray(Image.open(out).convert("L").resize((54, 96)), np.float32))
     assert min(np.abs(frames[i] - frames[i + 1]).mean() for i in range(3)) > 5
