@@ -10,6 +10,13 @@ sys.path.insert(0, str(ROOT))
 from pipeline import common  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _offline_github(monkeypatch):
+    """CI runs the tests inside GitHub Actions: code that talks to the real repo only there (issues) stays quiet"""
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+
+
 @pytest.fixture
 def cfg():
     return common.load_config()

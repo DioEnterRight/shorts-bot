@@ -85,13 +85,29 @@ def _limit_hit(msg):
         from .publish import open_issue_once
 
         open_issue_once(
-            f"⚠️ Claude usage limit: {msg[:80]}",
+            f"{LIMIT_ISSUE}: {msg[:80]}",
             f"Claude Code answered: **{msg}**\n\nUntil it resets, the free models (FreeLLMAPI) write the ideas, "
             "scripts and shot plans, so videos keep coming but quality drops. Nothing to do if the reset is soon; "
             "otherwise lower `schedule.every_minutes` videos or check the plan behind CLAUDE_CODE_OAUTH_TOKEN.",
         )
     except Exception as e:  # noqa: BLE001 - a missing issue never stops a video
         log(f"could not open the Claude-limit issue: {e}", "WARN")
+
+
+LIMIT_ISSUE = "⚠️ Claude usage limit"
+
+
+def _limit_cleared():
+    """Claude answered: a usage-limit issue from an earlier run is stale (the limit reset), so close it. Once per run,
+    only inside GitHub Actions."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    try:
+        from .publish import close_issues
+
+        close_issues(LIMIT_ISSUE, "Claude Code answered again in a Make run, so the usage limit has reset. Closing; a new limit opens a new issue.")
+    except Exception as e:  # noqa: BLE001 - an issue hiccup never stops a video
+        log(f"could not close the Claude-limit issue: {e}", "WARN")
 
 
 def call_claude(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, cwd=None, timeout=None, model=None, system=None):
@@ -103,6 +119,8 @@ def call_claude(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, c
             raise RuntimeError(f"Claude usage limit this run: {USED['limit']}")
         out = _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system)
         USED["claude"] += 1
+        if USED["claude"] == 1:
+            _limit_cleared()
         return out
     except RuntimeError as e:
         cfg = load_config()

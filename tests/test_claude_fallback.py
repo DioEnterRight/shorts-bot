@@ -55,3 +55,19 @@ def test_usage_limit_is_named_once_and_skips_claude_for_the_rest_of_the_run(monk
     assert cli == [1]  # the CLI ran once, not per call
     assert issues == ["⚠️ Claude usage limit: You've hit your weekly limit · resets Dec 7, 2am (UTC)"]
     assert brain.used() == "free"
+
+
+def test_a_claude_answer_closes_the_stale_limit_issue_once(monkeypatch):
+    """issue #58 stayed open for days after the limit reset: the first answer of a run closes it (GitHub only)"""
+    from pipeline import publish
+
+    monkeypatch.setattr(brain, "USED", {"claude": 0, "free": 0, "limit": None})
+    monkeypatch.setattr(brain, "_call_claude", lambda *a, **k: "ok")
+    closed = []
+    monkeypatch.setattr(publish, "close_issues", lambda prefix, comment: closed.append(prefix))
+    brain.call_claude("a")
+    assert closed == []  # not inside GitHub Actions: never touches the real repo
+    monkeypatch.setattr(brain, "USED", {"claude": 0, "free": 0, "limit": None})
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    brain.call_claude("a"), brain.call_claude("b")
+    assert closed == [brain.LIMIT_ISSUE]

@@ -36,6 +36,9 @@ def cleanup_old_releases(history, keep_days=14):
                     v["release_deleted"] = True
 
 
+NO_VIDEO = "⚠️ No video ready on"  # issue title prefix (+ the slot's day)
+
+
 def open_issue_once(title, body):
     """Create a GitHub issue unless an open one with the same title exists (no daily spam)."""
     res = run(["gh", "issue", "list", "--state", "open", "--search", f'"{title}" in:title', "--json", "title"], check=False, capture=True)
@@ -47,6 +50,19 @@ def open_issue_once(title, body):
         except ValueError:
             pass
     run(["gh", "issue", "create", "--title", title, "--body", body], check=False)
+
+
+def close_issues(prefix, comment):
+    """Close every open issue whose title starts with `prefix`, with a comment: its cause is gone. Best effort, never
+    fails the run."""
+    res = run(["gh", "issue", "list", "--state", "open", "--search", f'"{prefix}" in:title', "--json", "number,title"], check=False, capture=True)
+    try:
+        hits = [i["number"] for i in json.loads(res.stdout or "[]") if str(i.get("title", "")).startswith(prefix)] if res.returncode == 0 else []
+    except (ValueError, KeyError, TypeError):
+        hits = []
+    for n in hits:
+        run(["gh", "issue", "close", str(n), "--comment", comment], check=False)
+        log(f"Closed issue #{n}: {prefix}")
 
 
 def post_instagram(v, meta, video, cfg, history):
@@ -179,7 +195,7 @@ def pick(cfg, history, now, force=False):
         history["missed_slots"] = history["missed_slots"][-30:]
         save_history(history)
         open_issue_once(
-            f"⚠️ No video ready on {dt.date.fromisoformat(slot[:10]):%d %b}",  # the slot's day (late runs cross midnight)
+            f"{NO_VIDEO} {dt.date.fromisoformat(slot[:10]):%d %b}",  # the slot's day (late runs cross midnight)
             f"Nothing was ready for the {slot} slot. Check the latest 'Make video' run under the Actions tab.",
         )
         log(f"No video ready for {slot}: see the latest Make video run", "ERROR")
@@ -224,6 +240,7 @@ def main():
     if ig_ok and yt_ok:
         v["status"] = "published"
         v["published_at"] = now_ist().isoformat(timespec="minutes")
+        close_issues(NO_VIDEO, f"Posted again ({v['slot']}), so videos are ready again. Closing; a new miss opens a new issue.")
     cleanup_old_releases(history)
     save_history(history)
     if errors:

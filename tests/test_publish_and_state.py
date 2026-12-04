@@ -329,3 +329,29 @@ def test_missed_slot_issue_is_named_after_the_slot_day(tmp_state, monkeypatch):
     with pytest.raises(SystemExit, match="2026-12-01 21:36"):
         publish.pick(publish.load_config(), {"videos": []}, now)
     assert issues == ["⚠️ No video ready on 01 Dec"]
+
+
+def test_close_issues_closes_only_matching_open_issues(monkeypatch):
+    calls = []
+
+    def fake_run(cmd, check=True, capture=False, **kw):
+        calls.append([str(c) for c in cmd])
+
+        class R:
+            returncode, stderr = 0, ""
+            stdout = json.dumps([{"number": 7, "title": "⚠️ No video ready on 03 Dec"}, {"number": 9, "title": "Something else"}])
+
+        return R()
+
+    monkeypatch.setattr(publish, "run", fake_run)
+    publish.close_issues(publish.NO_VIDEO, "fixed")
+    assert [c[:4] for c in calls[1:]] == [["gh", "issue", "close", "7"]]
+
+
+def test_a_published_video_closes_the_no_video_issue(world, monkeypatch):
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    closed = []
+    monkeypatch.setattr(publish, "close_issues", lambda prefix, comment: closed.append(prefix))
+    publish.main()
+    assert closed == [publish.NO_VIDEO]
