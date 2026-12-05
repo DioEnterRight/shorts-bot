@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from typing import ClassVar
 
 import pytest
 
@@ -70,7 +71,7 @@ def test_viseme_track_maps_to_output_frames():
 
     class TL_:
         total_frames = 60
-        T = {"duration": 2.0}
+        T: ClassVar[dict] = {"duration": 2.0}
 
         def voice_segments(self):
             return [(0.0, 2.0, 0.0)]
@@ -152,7 +153,7 @@ def test_render_falls_back_to_auto_story_when_claude_story_crashes(monkeypatch, 
     monkeypatch.setattr(toon2d, "storyboard", lambda *a, **k: ({"shots": []}, "claude"))
     voice = tmp_path / "voice.wav"
     voice.write_bytes(b"")
-    out, source = toon2d.render(load_config(), SCRIPT, TL, voice, 4.5, tmp_path, "en", None, None)
+    _out, source = toon2d.render(load_config(), SCRIPT, TL, voice, 4.5, tmp_path, "en", None, None)
     assert source == "auto" and cmds == ["render", "render", "audio", "final"]
     assert json.loads((tmp_path / "toon2d" / "story.json").read_text(encoding="utf-8"))["cast"]["host"]
 

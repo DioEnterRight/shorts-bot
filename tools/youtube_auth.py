@@ -9,6 +9,7 @@ Put them in GitHub secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 
 import json
 import sys
+from pathlib import Path
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
@@ -22,7 +23,7 @@ if len(sys.argv) != 2:
     sys.exit(__doc__)
 flow = InstalledAppFlow.from_client_secrets_file(sys.argv[1], SCOPES)
 creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
-info = json.load(open(sys.argv[1]))
+info = json.loads(Path(sys.argv[1]).read_text())
 info = info.get("installed") or info.get("web")
 print("\nAdd these as GitHub secrets:\n")
 print("YT_CLIENT_ID     =", info["client_id"])

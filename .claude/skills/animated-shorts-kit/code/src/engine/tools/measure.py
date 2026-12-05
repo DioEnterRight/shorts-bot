@@ -1,6 +1,9 @@
 """Measure the visual style of video frames (refs or our renders) -> stats dict. Same code is used by the render validator."""
 
-import json, subprocess, sys
+import json
+import subprocess
+import sys
+
 import numpy as np
 
 

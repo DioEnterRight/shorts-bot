@@ -13,7 +13,7 @@ import json
 import re
 import sys
 
-from common import SKILL, PROFILES, PUNCT, Report, check_schema, load, schema, tokens
+from common import PROFILES, PUNCT, SKILL, Report, check_schema, load, schema, tokens
 
 CF = PROFILES["contamination_forbidden"]
 
@@ -23,7 +23,7 @@ def ref(rid):
 
 
 def has(text, phrase):
-    return re.search(r"\b" + re.escape(phrase) + r"\b", text, re.I) is not None
+    return re.search(r"\b" + re.escape(phrase) + r"\b", text, re.IGNORECASE) is not None
 
 
 def check_facts(doc, rep):
@@ -106,14 +106,14 @@ def validate_script(doc, rep, stage="dressed"):
     # 'You see,' reveal position
     t, ys = 0.0, None
     for s, w in zip(sc, words):
-        if ys is None and re.search(r"\byou see\b", s["line"], re.I):
+        if ys is None and re.search(r"\byou see\b", s["line"], re.IGNORECASE):
             ys = t
         t += w / wps
     if ys is None:
         rep.e("reveal", "the reveal must open with 'You see,'")
     elif abs(ys / t - R["you_see_frac"]) > 0.15:
         rep.e("reveal", f"'You see' lands at {ys / t:.0%} of the video; {R['id']} puts it at {R['you_see_frac']:.0%} (±15 %)")
-    you = sum(len(re.findall(r"\byou(r)?\b", s["line"], re.I)) for s in sc)
+    you = sum(len(re.findall(r"\byou(r)?\b", s["line"], re.IGNORECASE)) for s in sc)
     if R["person"] == "second" and you < 4:
         rep.e("person", f"{R['id']} is told to 'you' (second person); the script says 'you' {you} times")
     check_facts(doc, rep)
@@ -206,7 +206,7 @@ def validate_publish(doc, rep, script):
     nw = len(doc["caption_primary"].split("\n\n")[0].split())
     if not P["story_words"][0] <= nw <= P["story_words"][1]:
         rep.e("caption", f"first paragraph {nw} words; {P['story_words']}")
-    if script and re.search(r"\byou see\b", doc["caption_primary"], re.I):
+    if script and re.search(r"\byou see\b", doc["caption_primary"], re.IGNORECASE):
         rep.e("caption", "the caption must stop before the reveal")
     blob = " ".join(texts).lower()
     for w in CF["reference_titles"]:
@@ -225,7 +225,7 @@ def validate_judge(doc, rep):
     want = "ship" if total >= q["ship_at"] else "fix" if total >= q["fix_at"] else "rebuild"
     if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":  # any MISTAKES.md hit blocks shipping
         want = "fix"
-    known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.M))
+    known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.MULTILINE))
     for m in doc["mistakes"]:
         if m["id"] not in known:
             rep.e("judge", f"unknown mistake id {m['id']} (see MISTAKES.md)")

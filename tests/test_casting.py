@@ -67,7 +67,7 @@ def test_studio_wiring_hint_strict_and_test_mode(monkeypatch):
     s = {"title": "t", "language": "en", "scenes": [{"line": "Three robbers broke in."}]}
     plan = {"cast": {"hero": "goldman"}, "beats": []}
     hint = {"studio": {}}
-    p, notes, block = studio.cast_check(hint, plan, s)
+    _p, notes, block = studio.cast_check(hint, plan, s)
     assert block == [] and sum(n.startswith("CAST ") for n in notes) == 3  # default hint: warnings only
     strict = {"studio": {"exact_cast": "strict"}}
     assert len(studio.cast_check(strict, plan, s)[2]) == 3

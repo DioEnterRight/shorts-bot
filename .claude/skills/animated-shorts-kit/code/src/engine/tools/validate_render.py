@@ -165,6 +165,7 @@ def check_cuts(video, tl, out_png):
                     '-',
                 ],
                 capture_output=True,
+                check=False,
             ).stdout
             if len(raw) < 180 * 320 * 3:
                 continue
@@ -232,7 +233,11 @@ def main(a):
     if vid:
         spots = sorted({b['spot'] for b in plan['beats']})
         r = subprocess.run(
-            ['npx', 'tsx', '--tsconfig', f'src/videos/{vid}/tsconfig.json', 'src/engine/check/crowd.ts', *spots], cwd=CODE, capture_output=True, text=True
+            ['npx', 'tsx', '--tsconfig', f'src/videos/{vid}/tsconfig.json', 'src/engine/check/crowd.ts', *spots],
+            cwd=CODE,
+            capture_output=True,
+            text=True,
+            check=False,
         )
         cr = json.loads(r.stdout) if r.stdout.strip().startswith('{') else {'violations': [{'error': r.stderr[-300:]}]}
         rep['crowd_checked'] = cr.get('checked')

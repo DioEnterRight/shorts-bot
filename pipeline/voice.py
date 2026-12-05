@@ -270,7 +270,7 @@ def edge_line(text, voice, rate, retries):
         try:
             data, marks = asyncio.run(_edge_stream(text, voice, rate))
             return _decode_mp3(data), marks
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if attempt == retries:
                 raise
             log(f"edge-tts attempt {attempt} failed ({e}); retrying in {waits[min(attempt, len(waits)) - 1]} s", "WARN")

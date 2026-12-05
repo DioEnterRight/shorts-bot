@@ -118,7 +118,7 @@ def beat_table(script, beats):
 def _section(path, heading):
     """one '## heading' section of a reference file (the skill stays the single source of the rules)"""
     text = (KIT / path).read_text(encoding="utf-8")
-    m = re.search(r"^## " + re.escape(heading) + r".*?$(.*?)(?=^## |\Z)", text, re.S | re.M)
+    m = re.search(r"^## " + re.escape(heading) + r".*?$(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
     return m.group(1).strip() if m else ""
 
 
@@ -143,7 +143,7 @@ DIRECTOR_RULES = ("R4", "R5", "R11", "R20", "R22", "R24", "R34", "R35")  # brief
 def blueprint_rules():
     """DIRECTOR_RULES lines from references/13_REFERENCE_BLUEPRINT.md section 9 (the file stays the single source)"""
     text = _section("references/13_REFERENCE_BLUEPRINT.md", "9. RULES")
-    got = {r: " ".join(body.split()) for r, body in re.findall(r"^(R\d+) (.*?)(?=^R\d+ |\Z)", text, re.S | re.M)}
+    got = {r: " ".join(body.split()) for r, body in re.findall(r"^(R\d+) (.*?)(?=^R\d+ |\Z)", text, re.DOTALL | re.MULTILINE)}
     missing = [r for r in DIRECTOR_RULES if r not in got]
     if missing:
         raise RuntimeError(f"13_REFERENCE_BLUEPRINT.md lost rules {missing}")
@@ -154,10 +154,10 @@ def model_mistakes(director=False):
     """11_MISTAKES.md for the judge (and the director): without section F (how the humans' own work went wrong:
     render.bat, compiling, re-plans), which no plan or judgement can act on. The director also skips section E (voice and
     music: code makes them) and the judge's checklist (the judge's job; the list above it says the same)"""
-    text = re.sub(r"\n## F\. .*?(?=\n## G\. )", "", MISTAKES.read_text(encoding="utf-8"), flags=re.S)
+    text = re.sub(r"\n## F\. .*?(?=\n## G\. )", "", MISTAKES.read_text(encoding="utf-8"), flags=re.DOTALL)
     if director:
-        text = re.sub(r"\n## E\. .*?(?=\n## G\. )", "", text, flags=re.S)
-        text = re.sub(r"\n## JUDGE CHECKLIST.*", "\n", text, flags=re.S)
+        text = re.sub(r"\n## E\. .*?(?=\n## G\. )", "", text, flags=re.DOTALL)
+        text = re.sub(r"\n## JUDGE CHECKLIST.*", "\n", text, flags=re.DOTALL)
     return text
 
 
@@ -174,7 +174,7 @@ def _cast_rows(lang):
 
 
 def _section_md(text, title):
-    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
     return m.group(1) if m else ""
 
 
@@ -754,7 +754,7 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
 
 def known_mistakes(res):
     """the judge's checklist hits that name a real mistake id from 11_MISTAKES.md"""
-    ids = set(re.findall(r"^- (M\d{2}) ", MISTAKES.read_text(encoding="utf-8"), re.M))
+    ids = set(re.findall(r"^- (M\d{2}) ", MISTAKES.read_text(encoding="utf-8"), re.MULTILINE))
     return [m for m in res.get("mistakes") or [] if isinstance(m, dict) and m.get("id") in ids]
 
 

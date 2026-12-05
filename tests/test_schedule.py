@@ -30,7 +30,7 @@ def test_slots():
 def test_bad_schedule_fails_fast(bad):
     with pytest.raises(ValueError):
         schedule.slots({**CFG, "schedule": {**CFG["schedule"], **bad}})
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         schedule.slots({**CFG, "schedule": [{"time": "09:00", "language": "hi"}]})  # the old list format
 
 
@@ -90,6 +90,7 @@ def test_make_gate():
 def test_rare_language_slot_is_made_long_before_it_is_due():
     """one Hindi slot a day: it is made as soon as no Hindi video is ready, not in the last 2 hours"""
     import datetime as dt
+
     from pipeline import common, schedule
 
     cfg = common.load_config()

@@ -1,8 +1,13 @@
 """Audio: the user's voice (unedited, only shifted for silent cards), an original synthesized music bed,
 SFX placed from shot events, a level-locked mix and loudness to -14 LUFS."""
 
-import json, os, re, subprocess
-import numpy as np, soundfile as sf
+import json
+import os
+import re
+import subprocess
+
+import numpy as np
+import soundfile as sf
 from scipy.signal import butter, lfilter
 
 SR = 48000
@@ -96,71 +101,71 @@ def snap(amp=0.12):
 # ---------------------------------------------------------------- moods (original progressions)
 MOODS = {
     # bpm, chords [(root midi, [chord midi])], bass walk offsets, motifs, pad (lo, hi, buzz), drums
-    "mystery": dict(
-        bpm=104,
-        prog=[(45, [57, 60, 64]), (41, [53, 57, 60]), (38, [50, 53, 57]), (40, [52, 56, 59])],
-        walk=[[0, 3, 7, 3], [0, 4, 7, 4], [0, 3, 7, 10], [0, 4, 7, 11]],
-        motifs=[
+    "mystery": {
+        'bpm': 104,
+        'prog': [(45, [57, 60, 64]), (41, [53, 57, 60]), (38, [50, 53, 57]), (40, [52, 56, 59])],
+        'walk': [[0, 3, 7, 3], [0, 4, 7, 4], [0, 3, 7, 10], [0, 4, 7, 11]],
+        'motifs': [
             [76, None, 75, 76, None, 72, None, None],
             [None, 69, None, 72, 71, None, 69, None],
             [77, None, 76, 74, None, 72, None, 74],
             [None, 71, 72, None, 76, None, 80, None],
         ],
-        pad=(300, 3200, 0.5),
-        drums="swing",
-    ),
-    "upbeat": dict(
-        bpm=112,
-        prog=[(48, [60, 64, 67]), (43, [55, 59, 62]), (45, [57, 60, 64]), (41, [53, 57, 60])],
-        walk=[[0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7]],
-        motifs=[
+        'pad': (300, 3200, 0.5),
+        'drums': "swing",
+    },
+    "upbeat": {
+        'bpm': 112,
+        'prog': [(48, [60, 64, 67]), (43, [55, 59, 62]), (45, [57, 60, 64]), (41, [53, 57, 60])],
+        'walk': [[0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7]],
+        'motifs': [
             [72, None, 76, None, 79, None, 76, None],
             [74, None, 79, None, 83, None, 79, 77],
             [76, None, 72, None, 69, None, 72, None],
             [77, 76, 74, None, 72, None, None, None],
         ],
-        pad=(400, 4000, 0.2),
-        drums="pop",
-    ),
-    "dramatic": dict(
-        bpm=84,
-        prog=[(38, [50, 53, 57]), (46, [58, 62, 65]), (41, [53, 57, 60]), (45, [57, 61, 64])],
-        walk=[[0, 0, 12, 0], [0, 0, 12, 0], [0, 0, 12, 0], [0, 0, 12, 7]],
-        motifs=[
+        'pad': (400, 4000, 0.2),
+        'drums': "pop",
+    },
+    "dramatic": {
+        'bpm': 84,
+        'prog': [(38, [50, 53, 57]), (46, [58, 62, 65]), (41, [53, 57, 60]), (45, [57, 61, 64])],
+        'walk': [[0, 0, 12, 0], [0, 0, 12, 0], [0, 0, 12, 0], [0, 0, 12, 7]],
+        'motifs': [
             [74, None, None, 72, None, None, 69, None],
             [None, None, 74, None, 77, None, None, None],
             [72, None, None, 69, None, None, 65, None],
             [None, None, 73, None, 76, None, 73, None],
         ],
-        pad=(200, 2200, 0.2),
-        drums="heavy",
-    ),
-    "calm": dict(
-        bpm=76,
-        prog=[(41, [53, 57, 60, 64]), (43, [55, 59, 62, 65]), (45, [57, 60, 64, 67]), (38, [50, 53, 57, 60])],
-        walk=[[0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7]],
-        motifs=[
+        'pad': (200, 2200, 0.2),
+        'drums': "heavy",
+    },
+    "calm": {
+        'bpm': 76,
+        'prog': [(41, [53, 57, 60, 64]), (43, [55, 59, 62, 65]), (45, [57, 60, 64, 67]), (38, [50, 53, 57, 60])],
+        'walk': [[0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7], [0, 7, 12, 7]],
+        'motifs': [
             [72, None, 76, None, 79, None, 76, None],
             [74, None, 77, None, 81, None, 77, None],
             [76, None, 79, None, 83, None, 79, None],
             [72, None, 77, None, 81, None, 77, None],
         ],
-        pad=(250, 2400, 0.1),
-        drums="none",
-    ),
-    "tense": dict(
-        bpm=96,
-        prog=[(40, [52, 55, 59]), (40, [52, 55, 60]), (41, [53, 56, 60]), (39, [51, 55, 58])],
-        walk=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
-        motifs=[
+        'pad': (250, 2400, 0.1),
+        'drums': "none",
+    },
+    "tense": {
+        'bpm': 96,
+        'prog': [(40, [52, 55, 59]), (40, [52, 55, 60]), (41, [53, 56, 60]), (39, [51, 55, 58])],
+        'walk': [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+        'motifs': [
             [None, 76, None, None, 75, None, None, None],
             [None, None, 79, None, None, 78, None, None],
             [None, 77, None, None, 76, None, None, None],
             [None, None, 75, None, 74, None, 71, None],
         ],
-        pad=(180, 1800, 0.3),
-        drums="pulse",
-    ),
+        'pad': (180, 1800, 0.3),
+        'drums': "pulse",
+    },
 }
 
 
@@ -286,23 +291,23 @@ def sting():
     return out
 
 
-SFX = dict(
-    pop=lambda: popfx(rng.uniform(320, 440)),
-    thud=thud,
-    whoosh=lambda: whoosh(0.45),
-    tick=tick,
-    shutter=shutter,
-    scribble=scribble,
-    boom=boom,
-    ding=ding,
-    paper=paper,
-    step=step,
-    sting=sting,
-)
+SFX = {
+    'pop': lambda: popfx(rng.uniform(320, 440)),
+    'thud': thud,
+    'whoosh': lambda: whoosh(0.45),
+    'tick': tick,
+    'shutter': shutter,
+    'scribble': scribble,
+    'boom': boom,
+    'ding': ding,
+    'paper': paper,
+    'step': step,
+    'sting': sting,
+}
 
 
 def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
-    from .render import setup, _G, whip_flags
+    from .render import _G, setup, whip_flags
     from .shots import build as build_shot
 
     setup(P)
@@ -376,7 +381,10 @@ def build(P, mood=None, music_db=-17.0, sfx_db=-9.0):
 
 def loudness(src, dst, target=-14.0):
     r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True
+        ["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr)
     if not m:

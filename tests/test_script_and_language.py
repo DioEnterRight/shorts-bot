@@ -1,4 +1,5 @@
 import json
+
 import pytest
 
 from pipeline import brain, languages, voice
@@ -68,7 +69,9 @@ def test_playbook_never_overrules_the_mix(cfg, lps, monkeypatch):
     idea = {"canonical_en": "Why do we yawn?", "hook": "h"}
     p = brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
     assert "20-25 dB under the voice" in p
-    monkeypatch.setattr(brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0))  # a Sunday: review day
+    monkeypatch.setattr(
+        brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0, tzinfo=dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    )  # a Sunday: review day
     assert "never sound levels" in brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
 
 

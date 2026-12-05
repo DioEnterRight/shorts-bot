@@ -15,7 +15,7 @@ import json
 import re
 import sys
 
-from common import SKILL, DEV, PROFILES, PUNCT, Report, check_schema, load, ref, rupees, schema, tokens
+from common import DEV, PROFILES, PUNCT, SKILL, Report, check_schema, load, ref, rupees, schema, tokens
 from translit import align
 from tts_text import problems as tts_problems
 
@@ -25,7 +25,7 @@ CF = PROFILES["contamination_forbidden"]
 
 def has(text, phrase):
     if re.fullmatch(r"[A-Za-z ]+", phrase):
-        return re.search(r"\b" + re.escape(phrase) + r"\b", text, re.I) is not None
+        return re.search(r"\b" + re.escape(phrase) + r"\b", text, re.IGNORECASE) is not None
     return phrase in text
 
 
@@ -238,9 +238,8 @@ def validate_script(doc, rep, stage="dressed"):
                     spoken = {int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", s["caption"])}
                     if shown - spoken:
                         rep.e("overlay", f"{k} shows {sorted(shown - spoken)} but this beat never says it", i)
-                if k == "ledger" and s["slot"] == "net":
-                    if not o.get("rows") or net not in [int(re.sub(r"[^\d]", "", o["rows"][-1][1]) or 0)]:
-                        rep.e("overlay", f"net ledger's last row must be ₹{net:,}", i)
+                if k == "ledger" and s["slot"] == "net" and (not o.get("rows") or net not in [int(re.sub(r"[^\d]", "", o["rows"][-1][1]) or 0)]):
+                    rep.e("overlay", f"net ledger's last row must be ₹{net:,}", i)
                 if k == "bubble":
                     bt = [x.lower() for x in tokens(o.get("text", ""))]
                     if bt and sum(x in {c.lower() for c in cap} for x in bt) / len(bt) < 0.8:
@@ -273,9 +272,8 @@ def validate_script(doc, rep, stage="dressed"):
             run = 1
         prev = s
         t += words[i - 1] / wps
-    if stage != "story" and R.get("disclaimer"):
-        if "disclaimer" not in [o["kind"] for o in sc[0].get("overlays", [])]:
-            rep.e("disclaimer", "beat 1 needs the disclaimer overlay (until video_end)", 1)
+    if stage != "story" and R.get("disclaimer") and "disclaimer" not in [o["kind"] for o in sc[0].get("overlays", [])]:
+        rep.e("disclaimer", "beat 1 needs the disclaimer overlay (until video_end)", 1)
     for f in ("title", "description"):
         if not roman_only(doc[f]):
             rep.e("roman", f"{f} must be Roman Hinglish")
@@ -341,7 +339,7 @@ def validate_judge(doc, rep):
     want = "ship" if total >= q["ship_at"] else "fix" if total >= q["fix_at"] else "rebuild"
     if (doc["hard_fails"] or doc["mistakes"]) and want == "ship":  # any MISTAKES.md hit blocks shipping
         want = "fix"
-    known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.M))
+    known = set(re.findall(r"^- (M\d{2}) ", (SKILL / "MISTAKES.md").read_text(encoding="utf-8"), re.MULTILINE))
     for m in doc["mistakes"]:
         if m["id"] not in known:
             rep.e("judge", f"unknown mistake id {m['id']} (see MISTAKES.md)")
@@ -367,9 +365,8 @@ def validate_ideas(doc, rep):
             if has(blob.lower(), w):
                 rep.e("originality", f"pitch {i}: uses '{w}'")
         nums = [int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", p["numbers_sketch"])]
-        if len(nums) >= 3 and ("×" in p["numbers_sketch"] or " x " in p["numbers_sketch"]):
-            if nums[0] * nums[1] != nums[2]:
-                rep.e("math", f"pitch {i}: {nums[0]} × {nums[1]} ≠ {nums[2]}")
+        if len(nums) >= 3 and ("×" in p["numbers_sketch"] or " x " in p["numbers_sketch"]) and nums[0] * nums[1] != nums[2]:
+            rep.e("math", f"pitch {i}: {nums[0]} × {nums[1]} ≠ {nums[2]}")
     best = max(range(6), key=lambda k: doc["pitches"][k]["score"])
     if doc["pitches"][doc["pick"]]["score"] < doc["pitches"][best]["score"]:
         rep.w("ideas", f"pick {doc['pick']} is not the highest score ({best})")
@@ -432,7 +429,7 @@ def validate_timeline(doc, rep, script):
     for c in doc["captions"]:
         if (c["end_f"] - c["start_f"]) / fps < A["min_caption_chunk_s"] - 0.02:
             rep.e("captions", f"caption chunk at frame {c['start_f']} shows < {A['min_caption_chunk_s']} s")
-        lo, hi = R["caption"]["words_per_chunk"]
+        _lo, hi = R["caption"]["words_per_chunk"]
         if not 1 <= len(c["words"]) <= hi:
             rep.e("captions", f"caption chunk at frame {c['start_f']} has {len(c['words'])} words (max {hi})")
         if any(DEV.search(w["w"]) for w in c["words"]):

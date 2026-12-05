@@ -1,7 +1,9 @@
 """Text and graphic effects: pop labels, stamps, lower thirds, location tags, typed cards, bubbles."""
 
 import math
+
 import skia
+
 from .kit import *
 
 

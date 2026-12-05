@@ -26,7 +26,7 @@ def profile(cfg, code):
     return p
 
 
-PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.S)
+PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
 NICHE_PACKETS = ("pitch", "hi_card_story", "ledger")  # what the channel makes: ideas + story shape + money
 RULE_PACKETS = ("language", "tts_line", "roman_lock")  # how the narration and the screen text are written
 

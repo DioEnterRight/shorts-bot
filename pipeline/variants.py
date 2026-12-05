@@ -105,9 +105,11 @@ def block(offered):
     if not offered:
         return '(none for this language: leave "variants" out)'
     lines = [
-        "Pick ONE id per axis for EACH idea, only where its use_when fits the idea and its not_when does not. The"
-        " [brackets] list the idea categories it fits. Different ideas may pick differently. The idea's hook and"
-        " payoff must already be in the form of its hook and ending picks."
+        (
+            "Pick ONE id per axis for EACH idea, only where its use_when fits the idea and its not_when does not. The"
+            " [brackets] list the idea categories it fits. Different ideas may pick differently. The idea's hook and"
+            " payoff must already be in the form of its hook and ending picks."
+        )
     ]
     for axis in AXES:
         lines.append(f"\n{axis}:")

@@ -1,8 +1,11 @@
 """Props + icons in the ink style. draw_prop(c, name, x, y, s, t, **opts) draws centred at x,y.
 A prop is about 300 px wide at s=1."""
 
-import math, random
+import math
+import random
+
 import skia
+
 from .kit import *
 
 
@@ -151,7 +154,15 @@ def doc_phone(c, o, t, ring=0.0):
             label(c, ln, x0 + 16, y + 44 + j * 40, 34, INK, skew=0)
 
 
-DOCS = dict(newspaper=doc_newspaper, letter=doc_letter, contract=doc_contract, receipt=doc_receipt, photo=doc_photo, cash=doc_cash, phone=doc_phone)
+DOCS = {
+    'newspaper': doc_newspaper,
+    'letter': doc_letter,
+    'contract': doc_contract,
+    'receipt': doc_receipt,
+    'photo': doc_photo,
+    'cash': doc_cash,
+    'phone': doc_phone,
+}
 
 
 # ---------------------------------------------------------------- icons (centred, ~300 px)
@@ -409,31 +420,31 @@ def ic_shopping(c, t, o):
     label(c, o.get('text', 'SALE'), 0, 70, 70, '#FFFFFF', font=MARKER, align='center', skew=0)
 
 
-ICONS = dict(
-    bulb=ic_bulb,
-    brain=ic_brain,
-    clock=ic_clock,
-    moneybag=ic_moneybag,
-    coins=ic_coins,
-    house=ic_house,
-    trophy=ic_trophy,
-    heart=ic_heart,
-    lock=ic_lock,
-    hourglass=ic_hourglass,
-    warning=ic_warning,
-    laptop=ic_laptop,
-    gift=ic_gift,
-    book=ic_book,
-    phone=ic_phone,
-    chart_up=lambda c, t, o: ic_chart(c, t, o, True),
-    chart_down=lambda c, t, o: ic_chart(c, t, o, False),
-    calendar=ic_calendar,
-    target=ic_target,
-    car=ic_car,
-    money=ic_money,
-    marshmallow=ic_marshmallow,
-    shopping=ic_shopping,
-)
+ICONS = {
+    'bulb': ic_bulb,
+    'brain': ic_brain,
+    'clock': ic_clock,
+    'moneybag': ic_moneybag,
+    'coins': ic_coins,
+    'house': ic_house,
+    'trophy': ic_trophy,
+    'heart': ic_heart,
+    'lock': ic_lock,
+    'hourglass': ic_hourglass,
+    'warning': ic_warning,
+    'laptop': ic_laptop,
+    'gift': ic_gift,
+    'book': ic_book,
+    'phone': ic_phone,
+    'chart_up': lambda c, t, o: ic_chart(c, t, o, True),
+    'chart_down': lambda c, t, o: ic_chart(c, t, o, False),
+    'calendar': ic_calendar,
+    'target': ic_target,
+    'car': ic_car,
+    'money': ic_money,
+    'marshmallow': ic_marshmallow,
+    'shopping': ic_shopping,
+}
 
 
 def draw_prop(c, name, x, y, s, t, rot=0, **o):

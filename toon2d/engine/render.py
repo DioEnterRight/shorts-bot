@@ -1,11 +1,21 @@
 """Frame rendering: per-shot MP4 segments in parallel (resumable), contact sheets, concat."""
 
-import hashlib, json, math, os, subprocess, time
-import numpy as np, skia
+import hashlib
+import json
+import math
+import os
+import subprocess
+import time
+from pathlib import Path
+from typing import ClassVar
+
+import numpy as np
+import skia
+
+from . import shots as SH
 from .kit import *
 from .timeline import Timeline
 from .timing import load_audio
-from . import shots as SH
 
 _G = {}
 
@@ -15,13 +25,13 @@ class Env:
 
     def __init__(self, tl, voice_path, cache=None):
         if cache and os.path.exists(cache):
-            self.track = json.load(open(cache))
+            self.track = json.loads(Path(cache).read_text())
             return
         vis = os.path.join(os.path.dirname(voice_path), "visemes.json")
         if os.path.exists(vis):  # shorts-bot: word-timed mouth shapes instead of loudness (no fast "yapping")
-            self.track = self.from_visemes(tl, json.load(open(vis)))
+            self.track = self.from_visemes(tl, json.loads(Path(vis).read_text()))
             if cache:
-                json.dump(self.track, open(cache + ".tmp", "w"))
+                Path(cache + ".tmp").write_text(json.dumps(self.track))
                 os.replace(cache + ".tmp", cache)
             return
         x = load_audio(voice_path, 16000)
@@ -50,16 +60,15 @@ class Env:
             out.append(cur)
         self.track = out
         if cache:
-            json.dump(out, open(cache + ".tmp", "w"))
+            Path(cache + ".tmp").write_text(json.dumps(out))
             os.replace(cache + ".tmp", cache)
 
-    SHAPE = dict(X='closed', A='closed', B='mid', G='mid', H='mid', C='open', D='open', E='o', F='o')
+    SHAPE: ClassVar[dict] = {"X": 'closed', "A": 'closed', "B": 'mid', "G": 'mid', "H": 'mid', "C": 'open', "D": 'open', "E": 'o', "F": 'o'}
 
     @classmethod
     def from_visemes(cls, tl, changes):
         """changes: [[voice_frame, shape], ...] (pipeline/visemes.py) -> per output frame open/mid/o/closed."""
         N = tl.total_frames
-        voice = ['closed'] * (N + 1)
         nv = int(tl.T["duration"] * FPS) + 2
         per_v = ['closed'] * nv
         for j, (f, shp) in enumerate(changes):
@@ -100,8 +109,8 @@ class Captions:
 
 
 def load_project(P):
-    story = json.load(open(os.path.join(P, "story.json"), encoding="utf-8"))
-    timing = json.load(open(os.path.join(P, "timing.json"), encoding="utf-8"))
+    story = json.loads(Path(os.path.join(P, "story.json")).read_text(encoding="utf-8"))
+    timing = json.loads(Path(os.path.join(P, "timing.json")).read_text(encoding="utf-8"))
     tl = Timeline(story, timing)
     cast = {k: make_look(v) for k, v in story.get("cast", {}).items()}
     for sh in story["shots"]:  # validate cast ids early
@@ -129,7 +138,7 @@ def setup(P):
 
 
 WORLD = ("wide", "dialogue", "walk", "closeup", "skyline", "crowd", "map")
-DEFAULT_SET = dict(wide="office", dialogue="office", walk="street", closeup="office", skyline="skyline", crowd="void", map="map")
+DEFAULT_SET = {"wide": "office", "dialogue": "office", "walk": "street", "closeup": "office", "skyline": "skyline", "crowd": "void", "map": "map"}
 
 
 def whip_flags(tl):
@@ -299,7 +308,7 @@ def render_shot(args):
     out = os.path.join(P, "work", SEGS, f"{i:04d}.mp4")
     h = seg_hash(tl, i, whips)
     stamp_f = out + ".ok"
-    if os.path.exists(out) and os.path.exists(stamp_f) and open(stamp_f).read() == h:
+    if os.path.exists(out) and os.path.exists(stamp_f) and Path(stamp_f).read_text() == h:
         return i, "cached", 0.0
     t_start = time.time()
     shot = SH.build(tl.shots[i], tl, _G["cast"], _G["env"])
@@ -344,7 +353,7 @@ def render_shot(args):
     if p.wait() != 0:
         raise RuntimeError(f"ffmpeg failed on shot {i}")
     os.replace(tmp, out)
-    open(stamp_f, "w").write(h)
+    Path(stamp_f).write_text(h)
     return i, "rendered", time.time() - t_start
 
 
@@ -356,7 +365,6 @@ def render_all(P, jobs=None, only=None):
     idx.sort(key=lambda i: -(tl.shots[i]["f1"] - tl.shots[i]["f0"]))  # longest first balances the pool
     jobs = jobs or max(1, (os.cpu_count() or 2) - (0 if (os.cpu_count() or 2) <= 2 else 1))
     t0 = time.time()
-    done = 0
     frames = sum(tl.shots[i]["f1"] - tl.shots[i]["f0"] for i in idx)
     fdone = 0
     if jobs == 1:
@@ -366,8 +374,7 @@ def render_all(P, jobs=None, only=None):
 
         pool = mp.get_context("spawn").Pool(jobs)
         it = pool.imap_unordered(render_shot, [(P, i) for i in idx])
-    for i, st, dt in it:
-        done += 1
+    for done, (i, st, dt) in enumerate(it, 1):
         fdone += tl.shots[i]["f1"] - tl.shots[i]["f0"]
         el = time.time() - t0
         eta = el / max(fdone, 1) * (frames - fdone)
@@ -388,8 +395,7 @@ def concat(P):
         return False
     lst = os.path.join(P, "work", "list.txt")
     with open(lst, "w") as fh:
-        for i in range(len(tl.shots)):
-            fh.write(f"file '{SEGS}/{i:04d}.mp4'\n")
+        fh.writelines(f"file '{SEGS}/{i:04d}.mp4'\n" for i in range(len(tl.shots)))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", os.path.join(P, "work", "video.mp4")], check=True)
     print("video ->", os.path.join(P, "work", "video.mp4"))
     return True
@@ -399,7 +405,6 @@ def stills(P, which=None, fracs=(0.5,), per_sheet=24, out_name="sheet"):
     """Contact sheet(s) of mid-frames. which: list of shot indices (default all)."""
     setup(P)
     tl = _G["tl"]
-    whips = whip_flags(tl)
     idx = which if which is not None else list(range(len(tl.shots)))
     tiles = []
     for i in idx:

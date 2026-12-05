@@ -15,7 +15,7 @@ def test_mostly_indian_audience_gets_indian_evening_and_keeps_one_english():
     lang = audience.plan_languages(times, {"IN": 0.8, "US": 0.2})
     assert lang["20:30"] == "hi" and lang["12:30"] == "hi"
     assert sum(1 for v in lang.values() if v == "en") >= 1
-    en_slot = [t for t, v in lang.items() if v == "en"][0]
+    en_slot = next(t for t, v in lang.items() if v == "en")
     assert en_slot in {"00:30", "01:30", "02:30", "03:30", "04:30", "05:30", "06:30", "07:30"}  # US evening = India night/morning
 
 

@@ -1,18 +1,21 @@
 """Reusable sets. Each set draws its static background and returns an info dict:
 floor (feet y for s=1 characters), lights (for night()), ambient, bulbs (add_light after night)."""
 
-import math, random
+import math
+import random
+
 import skia
+
 from .kit import *
 
-AMBIENT = dict(night='#4C5CA0', dusk='#9C7FA6', day='#F2EEE8')
+AMBIENT = {'night': '#4C5CA0', 'dusk': '#9C7FA6', 'day': '#F2EEE8'}
 _r = random.Random(7)
 STARS = [(_r.uniform(-300, W + 300), _r.uniform(-200, 760), _r.choice((1.6, 2.0, 2.6, 3.2)), _r.uniform(0, 6)) for _ in range(130)]
 SPECK = [(_r.uniform(-200, W + 200), _r.uniform(-100, H + 100), _r.uniform(1.5, 4.5), _r.uniform(40, 110)) for _ in range(300)]
 
 
 def sky(c, time, h=860, x0=-2000, x1=W + 2000):
-    top, bot = dict(night=('#0A1136', '#24338A'), dusk=('#3A2A6A', '#F09A6A'), day=('#5FB2EE', '#CDEBFA'))[time]
+    top, bot = {'night': ('#0A1136', '#24338A'), 'dusk': ('#3A2A6A', '#F09A6A'), 'day': ('#5FB2EE', '#CDEBFA')}[time]
     c.drawRect(skia.Rect(x0, -1500, x1, H + 1500), sp(linear(0, 0, 0, h, [hx(top), hx(bot)])))
 
 
@@ -46,7 +49,7 @@ def cloud(c, x, y, s, v='#2C3B80', a=255):
 def block(c, x, w, h, base, seed, time, lit=0.4, lw=LW, body=None, roof=None):
     r = random.Random(seed)
     top = base - h
-    pal = dict(night=('#1C2658', '#131A42', '#263272'), dusk=('#5A4070', '#3E2C55', '#6E5288'), day=('#D9C6A5', '#9E6B4A', '#8FB5D0'))[time]
+    pal = {'night': ('#1C2658', '#131A42', '#263272'), 'dusk': ('#5A4070', '#3E2C55', '#6E5288'), 'day': ('#D9C6A5', '#9E6B4A', '#8FB5D0')}[time]
     body = body or [pal[0], '#C7B08F', '#B8C4CF', '#D7A98A'][seed % 4] if time == 'day' else body or pal[0]
     rect(c, x, top, x + w, base + 600, body, lw)
     poly(c, [(x - 8, top), (x + 16, top - 40), (x + w - 16, top - 40), (x + w + 8, top)], roof or pal[1], lw)
@@ -63,7 +66,7 @@ def block(c, x, w, h, base, seed, time, lit=0.4, lw=LW, body=None, roof=None):
 
 
 def far_city(c, base, time, seed=3):
-    v = dict(night='#1A2560', dusk='#5C4A7E', day='#9DB8D2')[time]
+    v = {'night': '#1A2560', 'dusk': '#5C4A7E', 'day': '#9DB8D2'}[time]
     r = random.Random(seed)
     x = -400
     while x < W + 400:
@@ -213,16 +216,16 @@ def street_lamp(c, x, y_base, y_top):
 
 
 # ---------------------------------------------------------------- sets
-WALLS = dict(
-    green=('#2F5449', '#2A4C42'),
-    blue=('#2E3E66', '#283759'),
-    plum=('#4A2F52', '#412948'),
-    teal=('#22545A', '#1E4A50'),
-    sand=('#C9A97A', '#B9986A'),
-    grey=('#4A4E5A', '#41454F'),
-    cream=('#E8DCC0', '#DACDAE'),
-    brick=('#8A4A3A', '#7A3F31'),
-)
+WALLS = {
+    'green': ('#2F5449', '#2A4C42'),
+    'blue': ('#2E3E66', '#283759'),
+    'plum': ('#4A2F52', '#412948'),
+    'teal': ('#22545A', '#1E4A50'),
+    'sand': ('#C9A97A', '#B9986A'),
+    'grey': ('#4A4E5A', '#41454F'),
+    'cream': ('#E8DCC0', '#DACDAE'),
+    'brick': ('#8A4A3A', '#7A3F31'),
+}
 
 
 def set_office(c, o):
@@ -263,19 +266,19 @@ def set_office(c, o):
     plant(c, 60, 1000, 0.9)
     rug(c, 560, 930, 1360, 1070)
     spill = skia.Path.Polygon([(190, 700), (760, 700), (1040, 1090), (330, 1090)], True)
-    return dict(
-        floor=1024,
-        ambient=AMBIENT[time],
-        lights=[
+    return {
+        'floor': 1024,
+        'ambient': AMBIENT[time],
+        'lights': [
             ('pool', 1740, 720, 600, 0.95),
             ('pool', 1000, 560, 430, 0.92),
             ('oval', 1000, 1000, 380, 110, 0.7),
             ('path', win, 0.82, 10),
             ('path', spill, 0.36, 34),
         ],
-        bulbs=[(1740, 690, 430, '#FFD98A', 70), (1740, 664, 120, '#FFF3C8', 150)],
-        spots=[(520, 1024), (1000, 1024), (1300, 1024)],
-    )
+        'bulbs': [(1740, 690, 430, '#FFD98A', 70), (1740, 664, 120, '#FFF3C8', 150)],
+        'spots': [(520, 1024), (1000, 1024), (1300, 1024)],
+    }
 
 
 def set_home(c, o):
@@ -318,13 +321,13 @@ def set_home(c, o):
     poly(c, [(1430, 640), (1570, 640), (1540, 540), (1460, 540)], '#FFF0C8', LW)
     plant(c, 1800, 1010, 1.0)
     rug(c, 520, 980, 1420, 1120, '#3F6E8C')
-    return dict(
-        floor=1030,
-        ambient=AMBIENT[time],
-        lights=[('pool', 1500, 640, 640, 0.95), ('pool', 960, 640, 520, 0.8), ('path', win, 0.8, 10), ('oval', 960, 1030, 520, 120, 0.6)],
-        bulbs=[(1500, 600, 360, '#FFD98A', 80)],
-        spots=[(800, 1030), (1120, 1030), (1450, 1030)],
-    )
+    return {
+        'floor': 1030,
+        'ambient': AMBIENT[time],
+        'lights': [('pool', 1500, 640, 640, 0.95), ('pool', 960, 640, 520, 0.8), ('path', win, 0.8, 10), ('oval', 960, 1030, 520, 120, 0.6)],
+        'bulbs': [(1500, 600, 360, '#FFD98A', 80)],
+        'spots': [(800, 1030), (1120, 1030), (1450, 1030)],
+    }
 
 
 def set_street(c, o):
@@ -376,14 +379,14 @@ def set_street(c, o):
             )
     street_lamp(c, 560, 842, 330)
     cone = cone_path(560, 300, 80, 760, 780, lean=110)
-    return dict(
-        floor=1000,
-        ambient=dict(night='#5A69B6', dusk=AMBIENT['dusk'], day=AMBIENT['day'])[time],
-        lights=[('path', cone, 0.92, 24), ('oval', 690, 1000, 520, 120, 0.85), ('pool', 1260, 640, 380, 0.9), ('pool', 960, 560, 420, 0.5)],
-        bulbs=[(560, 290, 130, '#FFF0B4', 170), (1260, 640, 360, '#FFD98A', 44)],
-        cone=cone,
-        spots=[(400, 1000), (860, 1000), (1300, 1000)],
-    )
+    return {
+        'floor': 1000,
+        'ambient': {'night': '#5A69B6', 'dusk': AMBIENT['dusk'], 'day': AMBIENT['day']}[time],
+        'lights': [('path', cone, 0.92, 24), ('oval', 690, 1000, 520, 120, 0.85), ('pool', 1260, 640, 380, 0.9), ('pool', 960, 560, 420, 0.5)],
+        'bulbs': [(560, 290, 130, '#FFF0B4', 170), (1260, 640, 360, '#FFD98A', 44)],
+        'cone': cone,
+        'spots': [(400, 1000), (860, 1000), (1300, 1000)],
+    }
 
 
 def set_skyline(c, o):
@@ -395,7 +398,7 @@ def set_skyline(c, o):
     elif time == 'day':
         sun(c, 1560, 180, 70)
     for x, y, s_ in ((380, 250, 1.5), (1250, 360, 1.1), (1760, 470, 0.9)):
-        cloud(c, x, y, s_, dict(night='#2C3B80', dusk='#E58A7A', day='#FFFFFF')[time], 230)
+        cloud(c, x, y, s_, {'night': '#2C3B80', 'dusk': '#E58A7A', 'day': '#FFFFFF'}[time], 230)
     blur_begin(c, 2.2)
     far_city(c, 800, time, o.get('seed', 3))
     c.restore()
@@ -411,14 +414,20 @@ def set_skyline(c, o):
         (1740, 230, 400, 5),
     ):
         block(c, x, w, h, 866, sd, time)
-    water = dict(night=('#16215A', '#0A1034'), dusk=('#6A4A7A', '#3A2A55'), day=('#7FB8DA', '#4F8FB8'))[time]
+    water = {'night': ('#16215A', '#0A1034'), 'dusk': ('#6A4A7A', '#3A2A55'), 'day': ('#7FB8DA', '#4F8FB8')}[time]
     c.drawRect(skia.Rect(-900, 866, W + 900, H + 500), sp(linear(0, 866, 0, 1080, [hx(water[0]), hx(water[1])])))
     c.drawLine(-900, 866, W + 900, 866, ink(LW))
     for i in range(30):
         yy = 884 + i * 7.5 + (i % 3) * 2
         xx = (i * 211) % (W + 500) - 250
         c.drawLine(xx, yy, xx + 50 + (i % 4) * 26, yy, ink(3.5, '#F2D88C' if time != 'day' else '#FFFFFF', 120 - i * 2))
-    return dict(floor=1000, ambient=AMBIENT[time] if time != 'night' else '#6A78C0', lights=[('pool', 960, 600, 900, 0.55)], bulbs=[], spots=[(960, 1000)])
+    return {
+        'floor': 1000,
+        'ambient': AMBIENT[time] if time != 'night' else '#6A78C0',
+        'lights': [('pool', 960, 600, 900, 0.55)],
+        'bulbs': [],
+        'spots': [(960, 1000)],
+    }
 
 
 def set_board(c, o):
@@ -448,15 +457,15 @@ def set_board(c, o):
             c.drawCircle(r.uniform(bx0 + 20, bx1 - 20), r.uniform(by0 + 20, by1 - 20), r.uniform(20, 70), fp('#FFFFFF', 6))
     rect(c, bx0 + 30, by1 + 30, bx1 - 30, by1 + 54, '#A87A50', LW * 0.7)
     fl = 1400 if PORTRAIT else 1060
-    return dict(
-        floor=fl,
-        ambient=AMBIENT[time],
-        lights=[('pool', 960, (by0 + by1) / 2, 1100, 0.9)],
-        bulbs=[],
-        board=(bx0, by0, bx1, by1),
-        chalk=(kind == 'chalk'),
-        spots=[(160, fl), (1780, fl)],
-    )
+    return {
+        'floor': fl,
+        'ambient': AMBIENT[time],
+        'lights': [('pool', 960, (by0 + by1) / 2, 1100, 0.9)],
+        'bulbs': [],
+        'board': (bx0, by0, bx1, by1),
+        'chalk': (kind == 'chalk'),
+        'spots': [(160, fl), (1780, fl)],
+    }
 
 
 def set_table(c, o):
@@ -474,7 +483,7 @@ def set_table(c, o):
         c.drawRect(skia.Rect(-900, ya, W + 900, yb), fp(felt))
     for yy in (top, bot):
         line(c, -900, yy, W + 900, yy, LW)
-    return dict(floor=None, ambient=None, lights=[], bulbs=[])
+    return {'floor': None, 'ambient': None, 'lights': [], 'bulbs': []}
 
 
 def set_void(c, o):
@@ -490,12 +499,12 @@ def set_void(c, o):
     if o.get('floor', True):
         c.drawRect(skia.Rect(-900, fy, W + 900, H + 1300), fp(shade(v, 0.82)))
         line(c, -900, fy, W + 900, fy, LW)
-    return dict(floor=fy, ambient=None, lights=[], bulbs=[], spots=[(560, 1010), (960, 1010), (1360, 1010)])
+    return {'floor': fy, 'ambient': None, 'lights': [], 'bulbs': [], 'spots': [(560, 1010), (960, 1010), (1360, 1010)]}
 
 
 def set_black(c, o):
     c.drawRect(skia.Rect(-W, -H, 2 * W, 2 * H), fp(o.get('color', '#000000')))
-    return dict(floor=None, ambient=None, lights=[], bulbs=[])
+    return {'floor': None, 'ambient': None, 'lights': [], 'bulbs': []}
 
 
 def set_map(c, o):
@@ -539,9 +548,17 @@ def set_map(c, o):
         w.quadTo(x + 14, y - 10, x + 28, y)
         w.quadTo(x + 42, y + 10, x + 56, y)
         c.drawPath(w, ink(3, '#2C3C86'))
-    return dict(floor=None, ambient=None, lights=[], bulbs=[])
+    return {'floor': None, 'ambient': None, 'lights': [], 'bulbs': []}
 
 
-SETS = dict(
-    office=set_office, home=set_home, street=set_street, skyline=set_skyline, board=set_board, table=set_table, void=set_void, black=set_black, map=set_map
-)
+SETS = {
+    'office': set_office,
+    'home': set_home,
+    'street': set_street,
+    'skyline': set_skyline,
+    'board': set_board,
+    'table': set_table,
+    'void': set_void,
+    'black': set_black,
+    'map': set_map,
+}

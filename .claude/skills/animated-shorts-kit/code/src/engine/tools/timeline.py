@@ -8,17 +8,22 @@ usage: python3 timeline.py <script.txt> <words.json> <voice.wav> <out timeline.t
 Captions (CAPS): 1 word, 2 only when both are short (<= 9 letters together) and spoken together (references: 1.03-1.24
 words per caption); break after punctuation or a pause > 0.25 s."""
 
-import json, re, sys, subprocess, difflib
+import difflib
+import json
+import re
+import subprocess
+import sys
 
 scr, wj, wav, out = sys.argv[1:5]
 import unicodedata
+from pathlib import Path
 
 norm = lambda s: ''.join(c for c in s.lower() if c == "'" or unicodedata.category(c)[0] in 'LMN')  # any script (Hindi matras are marks)
-W = json.load(open(wj))
+W = json.loads(Path(wj).read_text())
 W = [(x['w'], x['s'], x['e']) if isinstance(x, dict) else tuple(x) for x in W]
 W = [(w.strip(), round(s, 3), round(e, 3)) for w, s, e in W if w.strip()]
 toks, marks = [], {}
-for t in open(scr).read().split():
+for t in Path(scr).read_text().split():
     m = re.fullmatch(r'\[(\w+)\]', t)
     if m:
         marks[len(toks)] = m.group(1)
@@ -66,5 +71,5 @@ export const VOICE_END = {dur:.3f};
 export const WARP: [number, number][] = [[0, 0], [{dur:.3f}, {dur:.3f}]];
 export const warp = (t: number) => t;
 '''
-open(out, 'w').write(src)
+Path(out).write_text(src)
 print('shots', len(shot_real), 'words', len(W), 'caps', len(caps), 'dur', round(dur, 2))

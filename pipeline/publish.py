@@ -32,11 +32,10 @@ YT_DONE = {"posted", "private", "manual_notified", "skipped_limit"}
 def cleanup_old_releases(history, keep_days=14):
     cutoff = now_ist() - dt.timedelta(days=keep_days)
     for v in history["videos"]:
-        if v.get("status") == "published" and not v.get("release_deleted"):
-            if parse_time(v.get("published_at", v["created"])) < cutoff:
-                res = run(["gh", "release", "delete", v["tag"], "--yes", "--cleanup-tag"], check=False)
-                if res.returncode == 0:
-                    v["release_deleted"] = True
+        if v.get("status") == "published" and not v.get("release_deleted") and parse_time(v.get("published_at", v["created"])) < cutoff:
+            res = run(["gh", "release", "delete", v["tag"], "--yes", "--cleanup-tag"], check=False)
+            if res.returncode == 0:
+                v["release_deleted"] = True
 
 
 NO_VIDEO = "⚠️ No video ready on"  # issue title prefix (+ the slot's day)
@@ -134,7 +133,7 @@ def post_youtube(v, meta, video, cfg, history):
         yt_guard.save(guard.led)  # pending marker on disk before the insert call
         try:
             vid, privacy = youtube.upload(video, meta)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             kind = yt_guard.classify(e)
             pause = guard.failure(v, kind, e)
             if kind in ("upload_limit", "quota"):

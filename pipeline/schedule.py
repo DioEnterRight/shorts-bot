@@ -30,7 +30,7 @@ def _hm(t, what):
 def settings(cfg):
     s = cfg.get("schedule")
     if not isinstance(s, dict):
-        raise ValueError("config.yaml schedule: must be the every_minutes / first / language block (see GUIDE.md)")
+        raise TypeError("config.yaml schedule: must be the every_minutes / first / language block (see GUIDE.md)")
     every = int(s.get("every_minutes", 60))
     if not 15 <= every <= 1440:
         raise ValueError("schedule every_minutes must be 15-1440")
@@ -154,6 +154,7 @@ def make_now(cfg, history, now):
 if __name__ == "__main__":  # workflow gates, cheap (only pyyaml): post -> due=true|false, make -> make=true|false stats=true|false
     import os
     import sys
+
     from .audience import apply
     from .common import load_config, load_history, now_ist
 

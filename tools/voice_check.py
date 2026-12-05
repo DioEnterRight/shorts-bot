@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import brain, languages, voice  # noqa: E402
-from pipeline.common import ROOT, load_config  # noqa: E402
+from pipeline import brain, languages, voice
+from pipeline.common import ROOT, load_config
 
 
 def main(langs):
@@ -22,7 +22,7 @@ def main(langs):
         script = brain.sample_script(cfg, lp)
         out = ROOT / "out" / "voice_check" / code
         out.mkdir(parents=True, exist_ok=True)
-        path, timeline, secs, engine = voice.synthesize(cfg, script, lp, out, allow_edge=True)
+        _path, timeline, secs, engine = voice.synthesize(cfg, script, lp, out, allow_edge=True)
         (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
         rows.append(f"{code}: engine={engine} lines={len(timeline)} seconds={secs:.1f} pace={voice.pace_wpm(timeline):.0f} wpm")
     print("\n".join(rows))

@@ -11,7 +11,7 @@ import soundfile as sf
 from .common import ROOT, log, run
 
 sys.path.insert(0, str(ROOT / "toon2d"))
-from engine import audio as A  # noqa: E402
+from engine import audio as A
 
 MOODS = ("mystery", "upbeat", "dramatic", "calm", "tense")
 DUCK_DB, GAP_DB = 22.0, 12.0

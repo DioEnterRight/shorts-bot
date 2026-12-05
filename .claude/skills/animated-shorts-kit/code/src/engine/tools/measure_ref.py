@@ -3,8 +3,15 @@ camera motion (% of frame width per second), brightness/saturation, loudness and
 usage: python3 measure_ref.py video.mp4 out.json
 Numbers it prints are the ones in references/00_MASTER_SKILL.md section 1 (needs opencv-python, pytesseract, ffmpeg)."""
 
-import json, subprocess, sys, re
-import cv2, numpy as np, pytesseract
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pytesseract
 
 src, out = sys.argv[1], sys.argv[2]
 cap = cv2.VideoCapture(src)
@@ -113,11 +120,12 @@ ss = subprocess.run(
     ["ffmpeg", "-v", "error", "-i", src, "-vf", "fps=3,scale=270:-1,signalstats,metadata=print:file=-", "-an", "-f", "null", "-"],
     capture_output=True,
     text=True,
+    check=False,
 ).stdout
 Y = [float(x) for x in re.findall(r"YAVG=([\d.]+)", ss)]
 S = [float(x) for x in re.findall(r"SATAVG=([\d.]+)", ss)]
 # audio: momentary loudness distribution (speech peaks vs the bed in gaps)
-eb = subprocess.run(["ffmpeg", "-nostats", "-i", src, "-filter_complex", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+eb = subprocess.run(["ffmpeg", "-nostats", "-i", src, "-filter_complex", "ebur128", "-f", "null", "-"], capture_output=True, text=True, check=False).stderr
 Mo = np.array([float(x) for x in re.findall(r"M:\s*(-?[\d.]+)", eb)])
 Mo = Mo[Mo > -70]
 res = {
@@ -148,5 +156,5 @@ res = {
     "momentary_lufs_p10": round(float(np.percentile(Mo, 10)), 1),
     "caption_samples": events[:25],
 }
-json.dump(res, open(out, "w"), indent=1)
+Path(out).write_text(json.dumps(res, indent=1))
 print(json.dumps({k: v for k, v in res.items() if k != "caption_samples"}, indent=1))
