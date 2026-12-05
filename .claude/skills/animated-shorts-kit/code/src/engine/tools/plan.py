@@ -84,7 +84,8 @@ def max_height(on):
     return TOP_DOWN if on and all(str(s).startswith('prop:') for s in on) else 45
 
 
-TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle']
+TODS = ['day', 'golden', 'workshop', 'indoor', 'dusk', 'sunset', 'night', 'festive_night', 'interior', 'storm', 'neon_night', 'candle',
+        'snow_day', 'moon_snow', 'tech_white', 'fire', 'space']   # reel rigs (14_REEL_LOOK §3)
 # building parts are the sets' job, not props: as props they float as slabs (a lone wall, a window, a road tile)
 MAX_MODEL_SCENES = 2  # one model in at most 2 scenes: the same crate in every shot reads as lazy
 NOT_PROPS = re.compile(r'/(wall|floor|road|base|building|pillar|door|stairs|rubble|extractorhood|towelrail|kitchencounter|kitchencabinet)')

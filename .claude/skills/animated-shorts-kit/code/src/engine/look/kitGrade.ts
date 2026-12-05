@@ -179,6 +179,7 @@ export function kitTod(tod: string): [KitTod, number] {
   if (tod === 'golden' || tod === 'sunset' || tod === 'dusk') return ['golden', tod === 'dusk' ? 0.35 : 0];
   if (tod === 'interior' || tod === 'workshop' || tod === 'indoor') return ['workshop', 0];
   if (tod === 'candle') return ['workshop', 0.6];
-  if (tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'storm') return ['day', 1];
+  if (tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'storm' || tod === 'moon_snow' || tod === 'space') return ['day', 1];
+  if (tod === 'fire') return ['golden', 0.3];
   return ['day', 0];
 }

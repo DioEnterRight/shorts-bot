@@ -25,9 +25,9 @@ REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_ya
 DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi ones):
 1. Top level MUST contain `"style": "reel"`.
 2. Exactly one beat per script line, same order. Time keys use the beat's own words (`"word:<Devanagari word>"`).
-3. Scene type per beat from: day, golden, dusk, night, snow, interior, tech, city_night, storm, space, festive.
-   Light: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`day` + `"weather": "snow"`,
-   interior→`interior`, tech→`indoor`, city_night→`neon_night`, storm→`storm`, space→`night`, festive→`festive_night`.
+3. Scene type per beat from: day, golden, dusk, night, snow, interior, tech, city_night, storm, space, fire, festive.
+   Light: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`snow_day` + `"weather": "snow"` (snow at night→`moon_snow`),
+   interior→`interior`, tech→`tech_white`, city_night→`neon_night`, storm→`storm`, space→`space`, fire/explosion/burning→`fire`, festive→`festive_night`.
    At most 3 lights per video; change light only on a new spot.
 4. Props: 1-3 per beat, ONLY `thing/<kind>` or `blend/<id>` from the MENU row of the beat's scene type. The line must
    say the prop. Indian things first when the story is in India: thela, tempo, auto_rickshaw, charpai, matka, tandoor,

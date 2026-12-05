@@ -33,15 +33,15 @@ channel's name, watermark, "COMMENT ZERO" end card or its stories. Build it with
 | bright day, town/countryside | clear blue sky, white clouds; warm sun 35-50 deg, soft shadows | sky blue | light haze far | warm mids, cyan sky | `day` |
 | golden hour | low orange sun 10-20 deg, long shadows, rim light | warm | warm haze, sun rays | orange/teal | `golden` |
 | pink/purple dusk | sun gone, pink-violet sky gradient | cool violet | violet haze | magenta | `dusk` / `sunset` |
-| snow day | white-blue sky, cool sun, bright snow bounce | strong cool | light snowfall FX | cyan-white, low sat | `day` + weather `snow` (needs `snow_day` rig) |
-| snow dusk / moonlight | deep blue sky, big moon, warm campfire / window pools | blue | snowfall, breath | blue + orange practicals | `night` + practicals (needs `moon_snow`) |
+| snow day | white-blue sky, cool sun, bright snow bounce | strong cool | light snowfall FX | cyan-white, low sat | `snow_day` (+ weather `snow`) |
+| snow dusk / moonlight | deep blue sky, big moon, warm campfire / window pools | blue | snowfall, breath | blue + orange practicals | `moon_snow` |
 | city night | dark navy sky, lit windows grid, street lamps, neon signs | blue | light fog | blue/orange | `neon_night` / `night` |
 | warm interior (cabin, lab, office) | warm lamp / window shaft, dust glints | warm bounce | dust FX | amber | `interior` / `candle` / `workshop` |
-| clean white tech / server room | white overhead strips, cool LEDs | white | none | neutral cool | `indoor` (needs `tech_white`) |
+| clean white tech / server room | white overhead strips, cool LEDs | white | none | neutral cool | `tech_white` |
 | neon arcade / dark game room | dark purple room, glowing screens | purple | none | purple/pink | `neon_night` indoors |
-| fire / explosion / burning | orange fire light, black smoke columns, embers | red-orange | smoke | orange, high contrast | `storm` + fire FX (needs `fire`) |
+| fire / explosion / burning | orange fire light, black smoke columns, embers | red-orange | smoke | orange, high contrast | `fire` + fire/smoke FX |
 | storm / rain | grey sky, flat light, wet ground | grey | rain FX | desaturated | `storm` |
-| space | black/blue space, earth glow, hard sun | none | stars | blue | (needs `space`) |
+| space | black/blue space, earth glow, hard sun | none | stars | blue | `space` |
 | x-ray / hologram | cyan glowing ghost of the object over the normal scene | — | — | cyan emissive | (needs material swap) |
 | blueprint / map insert | flat lit paper or blue blueprint, top-down | flat | none | paper warm / blue | card insert (2D) |
 

@@ -32,11 +32,11 @@ const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live o
   // card characters (kit Full tier): body paint takes the set's light colour, faces get the kit's per-frame face light
   setCardTint(CHAR_TINT[tod] ?? '#ffffff');
   premiumWorld(scene, tod, L.sunOff);
-  const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle'].includes(tod) ? 1 : 0;
+  const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle', 'moon_snow', 'space'].includes(tod) ? 1 : 0;
   // night body light (G11): the warm night key sits right of the subject (Lights below): which screen side is it on?
   camera.updateMatrixWorld(); const kd = new THREE.Vector3(2.2, 2.8, 1.6).transformDirection(camera.matrixWorldInverse);
   setBodyLight(0.35 * nightK, kd.x < 0 ? -1 : 1);
-  setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
+  setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' || tod === 'fire' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
     nightK, new THREE.Vector3(...L.sunOff));
   return null;
 };
@@ -66,8 +66,8 @@ const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} shadow-radius={4} />
     {/* night / neon / candle: the references keep one warm practical glow (lamp, window, lantern) near the action */}
-    {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk') &&
-      <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : 7} distance={11} decay={1.6} color="#ffb366" />}
+    {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk' || tod === 'moon_snow' || tod === 'fire') &&
+      <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : tod === 'fire' ? 14 : 7} distance={11} decay={1.6} color="#ffb366" />}
     {/* rim / back light (kit: cool in the day) + warm floor bounce toward the camera (kit day / golden rigs) */}
     <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.rimI ?? L.sunI * 0.55} color={L.rim ?? L.skyFill} />
     {L.bounceI ? <directionalLight position={[at.x, -2, at.z + 6]} intensity={L.bounceI} color={L.bounce} /> : null}

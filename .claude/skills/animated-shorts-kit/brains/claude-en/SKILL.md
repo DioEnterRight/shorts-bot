@@ -18,7 +18,7 @@ REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_ya
 DIRECTOR — set `"style": "reel"`. Think like the reels' camera: one flowing take that keeps moving (arcs, pushes,
 cranes, dolly along a train), few hard cuts (0-12), and 2-4 signature transitions: fly INTO a screen / porthole /
 window / map and out into the next place (`"edit": "through"`), a dollhouse cut-away, a top-down map insert, an
-x-ray look at a machine. Light tells time and mood (14 §3): build a light story of 2-4 rigs, use `relight` for
+x-ray look at a machine. Light tells time and mood (14 §3; reel rigs: day golden dusk night snow_day moon_snow tech_white fire space festive_night neon_night storm interior): build a light story of 2-4 rigs, use `relight` for
 "by nightfall". Dress each place from LIBRARY ids that share the beat's scene tag: one hero model, a few dressing
 pieces, a backdrop (mountains, clouds, pines). You may use ANY library id, any thing kind and its variants, combine
 them freely, and scale them (`scale` 0.5-2) for comedy or drama.

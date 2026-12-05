@@ -16,7 +16,7 @@ line. Conversational, punchy, no filler, no calls to action. Indian settings and
 <!-- packet:reel_director -->
 REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_yard_hi reel_border_road_hi reel_snow_forest_hi reel_dutch_square_hi reel_airfield_hi reel_harbour_hi reel_pow_camp_hi reel_space_launch_hi. Prefer these spots; other spots keep the old sets.
 DIRECTOR — set `"style": "reel"`. Same camera and light thinking as English (14 §2-3): one flowing take, few hard
-cuts, 2-4 fly-through transitions, a 2-4 rig light story (`festive_night` for Diwali/weddings). Dress places from
+cuts, 2-4 fly-through transitions, a 2-4 rig light story (reel rigs: day golden dusk night snow_day moon_snow tech_white fire space festive_night) (`festive_night` for Diwali/weddings). Dress places from
 LIBRARY ids by scene tag; the Indian things (thela, tempo, auto_rickshaw, charpai, matka, tandoor, chai_glass,
 garland, rangoli, steel_rack, almirah, gas_stove, sweets_counter, kadhai) have Blender variants — pick them by colour
 word. Signs and labels in Roman Hinglish (≤ 18 characters). Free to combine and scale anything.

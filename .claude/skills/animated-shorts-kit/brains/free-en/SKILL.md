@@ -23,9 +23,9 @@ REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_ya
 DIRECTOR (plan JSON, see template). HARD RULES:
 1. Top level MUST contain `"style": "reel"`.
 2. Exactly one beat per script line, same order.
-3. Each beat picks ONE scene type from: day, golden, dusk, night, snow, interior, tech, city_night, storm, space.
-   Light per scene type: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`day` + `"weather": "snow"`,
-   interior→`interior`, tech→`indoor`, city_night→`neon_night`, storm→`storm`, space→`night`.
+3. Each beat picks ONE scene type from: day, golden, dusk, night, snow, interior, tech, city_night, storm, space, fire.
+   Light per scene type: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`snow_day` + `"weather": "snow"` (snow at night→`moon_snow`),
+   interior→`interior`, tech→`tech_white`, city_night→`neon_night`, storm→`storm`, space→`space`, fire/explosion/burning→`fire`.
    At most 3 different lights per video. Change light only on a new spot.
 4. Props: 1-3 per beat. Use ONLY `thing/<kind>` (things.json) or `blend/<id>` from the MENU below whose tags include
    the beat's scene type. The beat's line MUST say the prop's word (locomotive, tank, plane, car, house, crate…).

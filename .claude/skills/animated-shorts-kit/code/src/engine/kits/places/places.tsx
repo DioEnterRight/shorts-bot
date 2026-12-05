@@ -66,7 +66,7 @@ const FarGround: React.FC<{kind: string; c: string; at: THREE.Vector3}> = ({kind
 /** 'reel' sky: one dome that travels with the camera (no parallax, never hides a model like a painted card): soft
  *  gradient to the haze colour, puffy shaded clouds, a sun glow (golden / sunset / dusk) or a moon + stars (night) */
 const reelSkyTex = (tod: Tod) => canvasTex(`reelsky:${tod}`, 2048, 1024, (g) => {
-  const [zen, mid, hor] = REEL_SKY[tod] ?? REEL_SKY.day, night = /night|candle/.test(tod), H = 1024, Y0 = H / 2;
+  const [zen, mid, hor] = REEL_SKY[tod] ?? REEL_SKY.day, night = /night|candle|moon|space/.test(tod), H = 1024, Y0 = H / 2;
   const gr = g.createLinearGradient(0, 0, 0, Y0); gr.addColorStop(0, zen); gr.addColorStop(0.72, mid); gr.addColorStop(0.97, hor); gr.addColorStop(1, hor);
   g.fillStyle = gr; g.fillRect(0, 0, 2048, Y0); g.fillStyle = hor; g.fillRect(0, Y0, 2048, H - Y0);
   const r = R(tod.length * 17 + 3), L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
@@ -80,7 +80,7 @@ const reelSkyTex = (tod: Tod) => canvasTex(`reelsky:${tod}`, 2048, 1024, (g) => 
     const sg = g.createRadialGradient(SX, SY, 4, SX, SY, rad); sg.addColorStop(0, warm ? 'rgba(255,244,205,.95)' : 'rgba(255,255,245,.9)'); sg.addColorStop(0.15, warm ? 'rgba(255,210,150,.55)' : 'rgba(255,252,235,.35)'); sg.addColorStop(1, 'rgba(255,220,170,0)');
     g.fillStyle = sg; g.fillRect(SX - rad, SY - rad, rad * 2, rad * 2); }
   // clouds: clusters of soft puffs with a flat, shaded base (lit from the sun side)
-  const nC = tod === 'storm' ? 26 : night ? 7 : 16, lit = night ? 'rgba(150,165,205,' : tod === 'storm' ? 'rgba(120,128,142,' : tod === 'golden' || tod === 'sunset' ? 'rgba(255,236,214,' : tod === 'dusk' ? 'rgba(244,196,206,' : 'rgba(255,255,255,';
+  const nC = tod === 'space' ? 0 : tod === 'storm' || tod === 'fire' ? 26 : night ? 7 : 16, lit = night ? 'rgba(150,165,205,' : tod === 'fire' ? 'rgba(96,66,62,' : tod === 'storm' ? 'rgba(120,128,142,' : tod === 'golden' || tod === 'sunset' ? 'rgba(255,236,214,' : tod === 'dusk' ? 'rgba(244,196,206,' : 'rgba(255,255,255,';
   const shadeC = night ? 'rgba(40,50,90,' : tod === 'storm' ? 'rgba(60,66,80,' : tod === 'dusk' ? 'rgba(120,96,150,' : tod === 'golden' || tod === 'sunset' ? 'rgba(200,140,150,' : 'rgba(150,170,205,';
   for (let c = 0; c < nC; c++) { const cx = r() * 2048, cy = Y0 * (0.42 + r() * 0.5), w = 70 + r() * 170, base = cy + w * 0.18;
     for (let k = 0; k < 14; k++) { const px = cx + (r() - 0.5) * w * 1.6, py = cy - r() * w * 0.32, pr = w * (0.22 + r() * 0.22);
@@ -136,7 +136,7 @@ const interiorTex = (seed: number, neon = false) => canvasTex(`int:${seed}:${neo
 const skyTex = (kind: string, tod: Tod) => canvasTex(`sky:${kind}:${tod}`, 1024, 512, (g) => {
   const S = SKY_COLS[tod] ?? SKY_COLS.day, gr = g.createLinearGradient(0, 0, 0, 512);
   gr.addColorStop(0, S[0]); gr.addColorStop(0.62, S[1]); gr.addColorStop(1, S[2]); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
-  const r = R(kind.length * 13 + tod.length), night = tod === 'night' || tod === 'festive_night' || tod === 'neon_night' || tod === 'candle';
+  const r = R(kind.length * 13 + tod.length), night = tod === 'night' || tod === 'festive_night' || tod === 'neon_night' || tod === 'candle' || tod === 'moon_snow' || tod === 'space';
   if (tod === 'golden' || tod === 'sunset' || tod === 'dusk') { const sg = g.createRadialGradient(700, 330, 10, 700, 330, 180); sg.addColorStop(0, 'rgba(255,240,190,.95)'); sg.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = sg; g.fillRect(0, 0, 1024, 512); }
   if (night) for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.6})`; g.fillRect(r() * 1024, r() * 300, 2, 2); }
   if (!night && tod !== 'storm') for (let i = 0; i < 7; i++) { const x = r() * 1024, y = 60 + r() * 180, w = 90 + r() * 120; g.fillStyle = 'rgba(255,255,255,.9)'; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(x + k * w * 0.25, y - (k % 2) * 14, w * 0.3, 22, 0, 0, 7); g.fill(); } }
@@ -159,6 +159,7 @@ export const SKY_COLS: Record<string, [string, string, string]> = {
   day: ['#4a86d8', '#9cc4ee', '#e8eff4'], golden: ['#6a8ed0', '#f3c88a', '#f8d8a0'], sunset: ['#4a4a8a', '#e87a5a', '#f6b878'],
   dusk: ['#2a3a6a', '#8a6a9a', '#e8a080'], night: ['#0a1030', '#1a2a5a', '#2a3a6a'], festive_night: ['#140a30', '#2a1a5a', '#4a2a6a'],
   storm: ['#3a4250', '#5a6270', '#7a8290'], neon_night: ['#0a0a20', '#1a1040', '#3a1a5a'], interior: ['#4a86d8', '#9cc4ee', '#e8eff4'], candle: ['#0a1030', '#1a2a5a', '#2a3a6a'],
+  snow_day: ['#7ea6d8', '#c4d8ee', '#eef3f8'], moon_snow: ['#0c1838', '#1c3060', '#3a5088'], tech_white: ['#dfe6ee', '#eef2f6', '#f8fafc'], fire: ['#2a1a22', '#6a2a1a', '#c8642a'], space: ['#000006', '#040818', '#0a1a3a'],
 };
 
 
@@ -222,7 +223,7 @@ export function populate(name: string, e: El): Pop {
 
 // ---------- element builders (local coordinates: place centre at the origin, camera on +z) ----------
 type B = (e: El, ctx: {tod: Tod; f: number; key: string}) => React.ReactNode;
-const night = (t: Tod) => t === 'night' || t === 'festive_night' || t === 'neon_night' || t === 'candle';
+const night = (t: Tod) => t === 'night' || t === 'festive_night' || t === 'neon_night' || t === 'candle' || t === 'moon_snow' || t === 'space';
 
 const Shop: React.FC<{x: number; w: number; seed: number; sign: string; open?: boolean; neon?: boolean; tod: Tod}> = ({x, w, seed, sign, open, neon, tod}) => {
   const r = R(seed), wall = neon ? ['#3a3a4a', '#4a3a3a', '#2f3a4a'][seed % 3] : WALLS[seed % WALLS.length], [a1, a2] = AWN[seed % AWN.length], h = 3.0 + (seed % 3) * 0.6, lit = night(tod);
