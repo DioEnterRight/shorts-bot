@@ -37,6 +37,7 @@ PACK_SCALE = {
     'dungeon': 0.33,
     'graveyard': 1.3,
     'pirate': 0.7,
+    'blend': 1.0,  # the Blender library (skill blender/), already kit metres; keep equal to Model.tsx PACK_SCALE
     'thing': 1.0,
 }  # = engine/kits/models/Model.tsx (+ parametric things)
 
@@ -106,6 +107,9 @@ def _model_sizes():
 MODEL_SIZE = _model_sizes()
 # parametric things (kits/places/things.tsx) are props named 'thing/<kind>' with a colour and a short Roman label
 MODEL_INDEX.update({f'thing/{k}': k for k in THINGS})
+# the Blender library (skill blender/ -> library/assets/ASSETS.json): words + tags per 'blend/<id>' model
+_AF = SKILL / 'library' / 'assets' / 'ASSETS.json'
+ASSETS = {a['name']: a for a in json.loads(_AF.read_text(encoding='utf-8'))['assets']} if _AF.exists() else {}
 MODEL_SIZE.update({f'thing/{k}': tuple(v['size']) for k, v in THINGS.items()})
 
 
@@ -189,7 +193,11 @@ def _words_of(model):
         k = model[6:]
         what = {_stem(x) for x in re.findall(r'[a-z]{4,}', THINGS[k].get('what', '').lower()) if x not in STOP}
         return {_stem(w) for w in THINGS[k].get('words', [])} | {_stem(x) for x in k.split('_') if len(x) > 2} | what
-    return {_stem(x) for x in re.split(r'[_\d]+', model.split('/')[-1].lower()) if len(x) > 2 and x not in GENERIC}
+    parts = {_stem(x) for x in re.split(r'[_\d]+', model.split('/')[-1].lower()) if len(x) > 2 and x not in GENERIC}
+    if model in ASSETS:  # Blender library (library/assets/ASSETS.json): its words + what, like a thing
+        a = ASSETS[model]
+        parts |= {_stem(w) for w in a.get('words', [])} | {_stem(x) for x in re.findall(r'[a-z]{4,}', a.get('what', '').lower()) if x not in STOP}
+    return parts
 
 
 def _line_words(beat):
@@ -804,6 +812,7 @@ export const INTERIOR = {{shots: [] as string[], centre: [0, 0] as [number, numb
 export const MOOD = (_f: number) => 0;
 export const DISSOLVES: [number, number, number?][] = [{', '.join(dz)}];
 export const CAPTIONS = {cap};
+export const STYLE = '{'reel' if self.plan.get('style') == 'reel' else 'kit'}';
 """
 
     def _solids(self):
@@ -1313,6 +1322,8 @@ def normalize(plan, beats):
         }
     if plan.get('captions') is False:
         out['captions'] = False
+    if plan.get('style') == 'reel':  # the reel look (look/style.ts): no world ink, PBR library models
+        out['style'] = 'reel'
     return out, fixes
 
 

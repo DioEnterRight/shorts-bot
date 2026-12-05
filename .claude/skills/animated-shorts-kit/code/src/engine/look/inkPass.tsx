@@ -7,6 +7,7 @@ import {Uniform, Color} from 'three';
 import {Effect, EffectAttribute, BlendFunction, NormalPass, DepthPass} from 'postprocessing';
 import * as THREE from 'three';
 import {withoutCards} from '../chars/card/CardChar';
+import {STYLE} from './style';
 
 const frag = /* glsl */ `
 uniform vec3 inkColor;
@@ -76,7 +77,7 @@ export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day', fid = 0}) =
     { const r1 = dp.render.bind(dp); dp.render = (...a: Parameters<typeof dp.render>) => withoutCards(() => r1(...a)); }
     c.addPass(dp);
     const ink = new InkEffect({thickness: 1.5 * width / 540, normals: np.texture, depth: dp.texture});
-    c.addPass(new EffectPass(camera, ink));
+    if (STYLE !== 'reel') c.addPass(new EffectPass(camera, ink));   // 'reel' look: no world ink (style.ts)
     const dof = new DepthOfFieldEffect(camera, {worldFocusDistance: 5, worldFocusRange: 3, bokehScale: 2.6});
     c.addPass(new EffectPass(camera, dof));
     const bloom = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: KIT_BLOOM.intensity, luminanceThreshold: KIT_BLOOM.threshold, luminanceSmoothing: KIT_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: KIT_BLOOM.radius});

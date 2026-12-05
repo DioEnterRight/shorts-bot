@@ -140,6 +140,21 @@ def test_props_are_only_what_the_lines_name(vdir, plan):
     assert "kind: 'table'" not in files["set.tsx"] or "prop phone" in files["solids.ts"]
 
 
+def test_blender_library_models_are_props_with_words_and_reel_style(vdir, plan, monkeypatch):
+    """the Blender library (skill blender/ -> library/assets/ASSETS.json) is placeable by name like any model; its words
+    come from ASSETS.json, and plan style 'reel' reaches look.ts (no world ink, PBR library models)"""
+    assert planc.ASSETS and "blend/loco_440_teal" in planc.MODEL_INDEX
+    assert planc._stem("locomotive") in planc._words_of("blend/loco_440_teal")
+    monkeypatch.setitem(planc.ASSETS, "blend/loco_440_teal", dict(planc.ASSETS["blend/loco_440_teal"], words=["basket"]))
+    p = copy.deepcopy(plan)
+    p["style"] = "reel"
+    p["beats"][2]["props"] = [{"name": "engine", "model": "blend/loco_440_teal", "at": "back_left"}]
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == [] and any("blend/loco_440_teal" in t for t in files.values()), warnings
+    assert "export const STYLE = 'reel';" in files["look.ts"]
+    assert "export const STYLE = 'kit';" in planc.compile_plan(plan, vdir)[0]["look.ts"]
+
+
 def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     """every mistake type the free models made on 25 Nov 2026 gets a FIX, not a rejected plan"""
     bad = copy.deepcopy(plan)

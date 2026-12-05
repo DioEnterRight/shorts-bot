@@ -7,6 +7,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {staticFile} from 'remotion';
 import {LOOK_RAMP} from '../../look/look';
+import {STYLE} from '../../look/style';
 import INDEX from '../../../../public/models/index.json';
 
 type V3 = [number, number, number];
@@ -22,7 +23,16 @@ export const modelUrl = (name: string) => {
   return staticFile('models/' + f);
 };
 
-const toon = new Map<string, THREE.MeshToonMaterial>();
+const toon = new Map<string, THREE.Material>();
+const pbr = new Map<string, THREE.MeshStandardMaterial>();
+/** 'reel' look, Blender library models: keep the smooth PBR shading (roughness, soft metal: no env map in the kit, so
+ *  full metal would go black), emissive glows; Blender's final re-shade then sees real roughness/metal too */
+function pbrOf(m: THREE.Material, tint?: string) {
+  const s = m as THREE.MeshStandardMaterial, key = s.uuid + (tint ?? '');
+  if (!pbr.has(key)) { const c = s.clone(); if (tint) c.color.set(tint); c.metalness = Math.min(s.metalness ?? 0, 0.45);
+    c.roughness = Math.max(s.roughness ?? 0.5, 0.3); c.emissiveIntensity = Math.min(s.emissiveIntensity ?? 1, 2.5); pbr.set(key, c); }
+  return pbr.get(key)!;
+}
 function toonOf(m: THREE.Material, tint?: string) {
   const src = m as THREE.MeshStandardMaterial, glow = src.emissive && src.emissive.getHex() !== 0;
   const key = (src.map?.uuid ?? '#' + src.color?.getHexString()) + (tint ?? '') + (glow ? '*' + src.emissive.getHexString() : '');
@@ -38,7 +48,8 @@ export const Model: React.FC<{m: ModelP}> = ({m}) => {
   const obj = React.useMemo(() => {
     const o = gltf.scene.clone(true);
     o.traverse((c) => { const mesh = c as THREE.Mesh; if (!mesh.isMesh) return;
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((x) => toonOf(x, m.tint)) : toonOf(mesh.material, m.tint);
+      const re = STYLE === 'reel' && m.name.startsWith('blend/') ? pbrOf : toonOf;
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((x) => re(x, m.tint)) : re(mesh.material, m.tint);
       mesh.castShadow = mesh.receiveShadow = true; });
     return o;
   }, [gltf, m.tint]);
