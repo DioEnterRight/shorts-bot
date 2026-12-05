@@ -10,7 +10,7 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent
 MODELS = SKILL / "code" / "public" / "models"
 recs = []
-for f in sorted((SKILL / "blender" / "catalog").glob("*.json")):
+for f in sorted(x for x in (SKILL / "blender" / "catalog").glob("*.json") if x.name != "thing_models.json"):
     recs += json.loads(f.read_text(encoding="utf-8"))
 missing = [r["file"] for r in recs if not (MODELS / r["file"]).exists()]
 if missing:
@@ -37,4 +37,7 @@ lines = [f"## blend ({len(recs)}) — Blender-made, reel quality, scale 1 = kit 
 for k, rs in fam.items():
     lines.append(f"- {k}: " + ", ".join(f"{r['name'][6:]} {r['size'][0]}x{r['size'][1]}x{r['size'][2]}" for r in rs))
 cat.write_text(txt + "\n".join(lines) + "\n", encoding="utf-8")
+tm = SKILL / "blender" / "catalog" / "thing_models.json"   # thing kind -> its Blender variants (engine Thing, 'reel' look)
+if tm.exists():
+    (MODELS / "thing_models.json").write_text(tm.read_text(encoding="utf-8"), encoding="utf-8")
 print("REGISTERED", len(recs), "models in", len(fam), "families")
