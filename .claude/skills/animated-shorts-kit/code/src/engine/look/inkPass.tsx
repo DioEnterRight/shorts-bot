@@ -91,6 +91,7 @@ export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day', fid = 0}) =
   { const [k, n] = kitTod(tod); fx.grade.set(KIT_GRADE[k], KIT_GRADE_NIGHT, n); fx.colour.set(KIT_COLOUR[k]); fx.bloom.intensity = KIT_BLOOM.intensity + 0.25 * n; }
   React.useEffect(() => { fx.c.setSize(size.width, size.height); fx.mix?.setSize(size.width * gl.getPixelRatio(), size.height * gl.getPixelRatio()); }, [fx, size, gl]);
   useFrame(() => {
+    if (fx.mix && fx.mix.fid !== fid) return;   // Blender's picture of this frame is still loading: useBlenderFrame redraws then
     const d = camera.position.distanceTo(focus);
     fx.dof.cocMaterial.worldFocusDistance = d; fx.dof.cocMaterial.worldFocusRange = Math.max(1.6, d * 0.45);
     camera.updateMatrixWorld(); SV.copy(focus).project(camera);   // the subject light pool follows the camera subject
