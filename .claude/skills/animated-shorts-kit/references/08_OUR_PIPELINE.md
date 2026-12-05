@@ -70,3 +70,15 @@ good_enough, sfx_db, render_timeout_minutes, render_chunks, renderer + blender_*
 ## Rules that stay
 Original stories and characters only, no real living people as targets, no logos/brands, facts checked, money talk is
 education not advice. The user is the final judge.
+
+## Reel look wiring (2026-12-05, skill side done; pipeline side TODO, owner rule "skill only" for now)
+- Skill side: plan `"style": "reel"` → look.ts `STYLE` → no world ink, Blender library models PBR-lite, things drawn by
+  their Blender variant (`look/style.ts`, `inkPass.tsx`, `Model.tsx`, `things.tsx`); library in `blender/` +
+  `library/assets/`; skills in `brains/`.
+- Pipeline TODO: (1) `brain.py`: when the free models answer, add `brains/free-<lang>` packets `reel_script` /
+  `reel_director` / `reel_menu` / `reel_check` to the script + director prompts; when Claude answers, the
+  `brains/claude-<lang>` packets (load with `languages.PACKET`). (2) `config.yaml` switch `studio.style: reel` that
+  makes the director brief ask for `"style": "reel"`. (3) `pipeline/blender_render.py`: pass `--shade pbr` to
+  `tools/blender_look.py` for reel videos (toon re-shade flattens the library models). (4) `MODELS.md` stays the
+  director's model menu; the reel menus live in the brains packets, not in MODELS.md (prompt size).
+

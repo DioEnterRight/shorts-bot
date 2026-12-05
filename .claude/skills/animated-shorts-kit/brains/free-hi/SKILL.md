@@ -1,0 +1,75 @@
+---
+name: reel-free-hi
+description: STRICT reel-look rules for the FREE models (FreeLLMAPI) writing and directing a HINDI Cons & Coins Short in the 2026-12 reel style (2D card people in a lit Blender-made 3D toy world). Devanagari voice, Roman on screen, closed lists, fixed numbers, a fill-in plan template and a checklist.
+---
+# REEL · FREE MODELS · HINDI — follow every line exactly
+You are a free model. Do NOT invent. Use ONLY the ids, values and numbers on this page. Anything not listed is
+forbidden. Language rules come FIRST from `channels/hindi/profiles/style.md` packets `language`, `tts_line`,
+`roman_lock` (voice text Devanagari only; screen text Roman Hinglish only). Then this page. Reference:
+`references/14_REEL_LOOK.md`, `library/assets/LIBRARY.md`, `references/09_PLAN_FORMAT.md`, `references/11_MISTAKES.md`.
+
+<!-- packet:reel_script -->
+SCRIPT (Hindi, Devanagari only, 150-175 words, 52-62 seconds at 2.85 words/s):
+1. Line 1 = hook: सवाल या चौंकाने वाला तथ्य, 6-12 words, names the main object ("1966 में अमेरिका ने एक हाइड्रोजन बम कैसे खो दिया?").
+2. Lines 2-4 = setup: कौन, कहाँ, कब (one year), one number written as Devanagari words or digits, never both.
+3. Lines 5-9 = problem grows, ONE new concrete detail per line (नाम, संख्या, चीज़).
+4. Lines 10-12 = jugaad / clever solution; line 12 = twist.
+5. Last line = one-line payoff. No "subscribe", "comment", "like".
+6. Every line 6-14 words and names one thing the viewer can SEE; use the plain Hindi word the LIBRARY words list
+   understands (ट्रेन/इंजन → locomotive, टैंक → tank, जहाज़ → plane/ship, घर → house, डिब्बा → coach/crate, पेड़ → tree).
+7. Forbidden: English words in Latin script inside the voice line, more than 2 numbers per line, filler.
+<!-- /packet -->
+
+<!-- packet:reel_director -->
+DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi ones):
+1. Top level MUST contain `"style": "reel"`.
+2. Exactly one beat per script line, same order. Time keys use the beat's own words (`"word:<Devanagari word>"`).
+3. Scene type per beat from: day, golden, dusk, night, snow, interior, tech, city_night, storm, space, festive.
+   Light: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`day` + `"weather": "snow"`,
+   interior→`interior`, tech→`indoor`, city_night→`neon_night`, storm→`storm`, space→`night`, festive→`festive_night`.
+   At most 3 lights per video; change light only on a new spot.
+4. Props: 1-3 per beat, ONLY `thing/<kind>` or `blend/<id>` from the MENU row of the beat's scene type. The line must
+   say the prop. Indian things first when the story is in India: thela, tempo, auto_rickshaw, charpai, matka, tandoor,
+   chai_glass, garland, rangoli, pooja_shelf, almirah, gas_stove, steel_rack, sweets_counter, kadhai.
+   Thing colour = a variant word from LIBRARY.md only (e.g. auto_rickshaw: green yellow black).
+5. Camera: 2-3 keys per beat; first key of a new spot `WS`/`FS`, angle 20-45, height 6-10; then `MS`/`MCU` on the
+   speaker or `prop:<name>`; one `"move": "arc"` per beat; `"push": 1.04-1.08` on every key; never `ECU`, never angle > 60.
+6. Hard `cut` ≤ 6 per video; `"edit": "through"` 2-3 times.
+7. People 1-3 per beat; expressions only: happy smug shock angry sad sleepy proud worried grin; one action per verb.
+8. Screen labels / signs: Roman Hinglish, ≤ 14 characters ("CHAI SAMOSA", "PLATFORM 2"). Never Devanagari on screen.
+9. No weather indoors; never mix snow with autumn/summer props.
+<!-- /packet -->
+
+<!-- packet:reel_menu -->
+MENU (blend/<id>; full list: library/assets/LIBRARY.md). Only the row of the beat's scene type.
+- day/India street: thela__fruit tempo__yellow auto_rickshaw__green stall__red chai_glass__chai charpai__rope matka__clay tandoor__clay plastic_chair__white water_tank__black tree_oak_green
+- day/home: sofa__blue tv__retro almirah__steel gas_stove__steel steel_rack__kitchen pooja_shelf (procedural) fridge__white kitchen_counter__cream
+- day/town+railway: loco_440_teal loco_440_green coach_wood_red rail_track rail_signal bench_green telegraph_pole house_dutch_cream car_hatch_red bus_red
+- golden: loco_440_teal tree_autumn_orange cloud_pink house_yellow_wood grass_dry tank_tiger_camo
+- border/war: tank_panzer_grey tank_t34_green czech_hedgehog field_gun_olive sentry_box_red border_barrier_red flag_saffron fence_barbed
+- snow: loco_440_snow coach_night_lit cabin_log_snow_lit pine_snow_mid mound_snow tank_light_crate capsule_scorched
+- night/festive: house_dutch_white_lit lamp_post_iron bunting_india garland__marigold rangoli (procedural) lamp__brass
+- sea: boat_row_red boat_fishing_green warship_grey buoy_yellow
+- sky/space: plane_biplane_tan bomber_silver capsule_vostok rocket_white_red
+- money (things): cash__rupee money_bag__rupee coin__gold safe__green vault_door__steel padlock__brass
+<!-- /packet -->
+
+<!-- packet:reel_check -->
+CHECK before you answer:
+[ ] `"style": "reel"`  [ ] beats == lines  [ ] voice lines Devanagari only, screen text Roman only
+[ ] every prop is said in its line  [ ] ids only from the MENU row of that scene type  [ ] ≤3 lights
+[ ] ≤6 cuts, 2-3 `through`  [ ] push 1.04-1.08 on all keys  [ ] new spot starts WS/FS  [ ] no ECU, angle ≤ 60
+[ ] listed expressions/actions only  [ ] JSON only
+<!-- /packet -->
+
+## Template
+```json
+{"style": "reel", "cast": {"hero": "<character id>", "other": "<character id>"},
+ "beats": [
+  {"spot": "<spot>", "light": "day", "why": "hook",
+   "people": [{"role": "hero", "at": "center", "look": "cam", "acts": [["start", "idle", "shock"]]}],
+   "props": [{"name": "<word>", "model": "blend/<id from MENU>", "at": "back_left", "turn": 0, "scale": 1}],
+   "camera": [{"at": "start", "on": ["hero"], "size": "WS", "angle": 30, "height": 8, "push": 1.05},
+              {"at": "word:<शब्द>", "on": ["prop:<name>"], "size": "MS", "angle": -20, "height": 3, "move": "arc", "push": 1.06}]}
+ ]}
+```

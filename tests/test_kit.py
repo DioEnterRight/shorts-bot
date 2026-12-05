@@ -506,3 +506,21 @@ def test_back_view_action_and_expression_decals(vdir, plan):
     assert problems == [] and "'away', 'neutral'" in files["stage.ts"]
     src = (planc.ENGINE / "chars" / "card" / "CardChar.tsx").read_text(encoding="utf-8")
     assert "e3 === 'fake'" in src and "e3 === 'shock' || e3 === 'surprised'" in src
+
+
+def test_reel_brain_skills_have_packets_and_real_library_ids():
+    """the 4 reel skills (brains/: free = strict, claude = principles; en + hi) carry the packets the pipeline copies
+    into prompts, and every id their menus name exists in the model index or things.json"""
+    idx = json.loads((KIT / "code" / "public" / "models" / "index.json").read_text(encoding="utf-8"))
+    things = json.loads((KIT / "library" / "environments" / "things.json").read_text(encoding="utf-8"))
+    for who in ("free-en", "free-hi", "claude-en", "claude-hi"):
+        text = (KIT / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
+        assert re.match(rf"---\nname: reel-{who}\ndescription: .+\n---\n", text), who
+        packets = dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.S))
+        assert {"reel_script", "reel_director", "reel_menu"} <= set(packets), who
+        assert '"style": "reel"' in text, who
+        ids = set(re.findall(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+(?:__[a-z_]+)?)\b", packets["reel_menu"]))
+        missing = [i for i in ids if f"blend/{i}" not in idx and i.split("__")[0] not in things]
+        assert not missing, (who, missing)
+    assert len(re.findall(r"^\d\.", dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->",
+               (KIT / "brains" / "free-en" / "SKILL.md").read_text(encoding="utf-8"), re.S))["reel_director"], re.M)) >= 8  # free = strict
