@@ -553,6 +553,12 @@
       "video_id": "Zy7LLDvojxk",
       "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T08:56:30+00:00",
+      "video_id": "Ogc7CPSDxY0",
+      "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -823,6 +829,10 @@
     {
       "ts": "2026-12-05T06:33:35+00:00",
       "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas"
+    },
+    {
+      "ts": "2026-12-05T08:56:30+00:00",
+      "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn"
     }
   ],
   "attempts": [
@@ -1160,6 +1170,11 @@
       "ts": "2026-12-05T06:33:35+00:00",
       "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T08:56:30+00:00",
+      "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1440,5 +1455,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T06:33:35+00:00"
+  "last_reconcile": "2026-12-05T08:56:30+00:00"
 }

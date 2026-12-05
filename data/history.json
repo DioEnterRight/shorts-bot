@@ -3555,8 +3555,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261205-100055-en-the-guano-fortune-behind-tyn",
-      "status": "queued",
-      "created": "2026-12-05T12:52+05:30"
+      "status": "published",
+      "created": "2026-12-05T12:52+05:30",
+      "slot": "2026-12-05 14:24",
+      "ig_media_id": "18441037174181435",
+      "ig_link": "https://www.instagram.com/reel/Dgj5i1hN9X_/",
+      "ig_state": "posted",
+      "yt_video_id": "Ogc7CPSDxY0",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T14:26+05:30"
     }
   ],
   "version": 2,
