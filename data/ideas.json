@@ -1767,6 +1767,24 @@
       "video_id": "20261205-195503-en-the-ugly-potato-millionaire",
       "status": "produced",
       "created": "2026-12-05T22:15+05:30"
+    },
+    {
+      "canonical_en": "Why a baker's dozen is thirteen: the old English bread-weight laws",
+      "question": "Why does a baker's dozen mean thirteen?",
+      "hook": "Medieval bakers gave away a free loaf out of fear.",
+      "angle": "The motive was fear of punishment for short-weight loaves, not generosity. It is told as the fear that drove a baker's day, with the origin framed honestly as the most likely explanation.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "status": "produced",
+      "created": "2026-12-06T00:13+05:30"
     }
   ],
   "backlog": [
@@ -2279,43 +2297,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why a baker's dozen is thirteen: the old English bread-weight laws",
-      "title": "Why Bakers Gave You One Free Loaf",
-      "question": "Why does a baker's dozen mean thirteen?",
-      "hook": "Medieval bakers gave away a free loaf out of fear.",
-      "angle": "The motive was fear of punishment for short-weight loaves, not generosity. It is told as the fear that drove a baker's day, with the origin framed honestly as the most likely explanation.",
-      "why_care": "The phrase is everywhere at Christmas baking time, and the real reason is darker than 'generous bakers'.",
-      "payoff": "Bakers weren't being generous, just careful. The thirteenth loaf was insurance.",
-      "visual_moments": [
-        "An inspector with a scale weighing a small loaf while the baker sweats",
-        "A baker adding a thirteenth loaf to a pile of twelve",
-        "A pillory outside the bakery"
-      ],
-      "fact_status": "disputed",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Weird Words, Real Money",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "the_detective",
-        "structure": "countdown_three",
-        "hook": "myth_flip",
-        "tone": "absurd_deadpan",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen (the 1266 Assize of Bread and Ale is documented, but the baker's dozen origin is a widely accepted theory, not proven)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T14:30+05:30"
     },
     {
       "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",

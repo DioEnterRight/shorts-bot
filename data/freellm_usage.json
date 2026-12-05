@@ -25,9 +25,9 @@
     }
   },
   "2026-12": {
-    "calls": 104,
-    "prompt_tokens": 1116938,
-    "completion_tokens": 202022,
+    "calls": 106,
+    "prompt_tokens": 1142553,
+    "completion_tokens": 202908,
     "by_model": {
       "google/gemini-3.5-flash": 15,
       "google/gemini-3.6-flash": 7,
@@ -36,7 +36,7 @@
       "google/gemini-3.1-flash-lite-preview": 5,
       "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 3,
       "google/gemini-3.7-flash": 2,
-      "google/gemini-3.5-flash-lite": 13,
+      "google/gemini-3.5-flash-lite": 14,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 3,
       "nvidia/poolside/laguna-xs-2.1": 6,
       "google/gemini-flash-lite-latest": 13,
@@ -47,7 +47,7 @@
       "groq/openai/gpt-oss-120b": 1,
       "google/gemini-3.1-flash-lite": 1,
       "google/gemini-3.8-flash": 1,
-      "google/gemini-flash-latest": 1
+      "google/gemini-flash-latest": 2
     }
   }
 }

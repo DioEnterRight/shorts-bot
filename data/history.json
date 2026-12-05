@@ -3671,6 +3671,32 @@
       "yt_video_id": "VCkCc7q_Mxs",
       "yt_state": "posted",
       "published_at": "2026-12-06T00:12+05:30"
+    },
+    {
+      "id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "title": "Why Bakers Gave You One Free Loaf",
+      "topic": "Why a baker's dozen is thirteen",
+      "canonical_en": "Why a baker's dozen is thirteen: the old English bread-weight laws",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "Medieval bakers gave away a free loaf out of fear.",
+      "duration": 64.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "status": "queued",
+      "created": "2026-12-06T00:13+05:30"
     }
   ],
   "version": 2,
