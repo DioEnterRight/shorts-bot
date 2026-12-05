@@ -14,6 +14,7 @@ SCRIPT (English, ~140-165 words, 52-62 s): a micro-history or "how did this absu
 <!-- /packet -->
 
 <!-- packet:reel_director -->
+REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_yard reel_border_road reel_snow_forest reel_dutch_square reel_airfield reel_harbour reel_pow_camp reel_space_launch. Prefer these spots; other spots keep the old sets.
 DIRECTOR — set `"style": "reel"`. Think like the reels' camera: one flowing take that keeps moving (arcs, pushes,
 cranes, dolly along a train), few hard cuts (0-12), and 2-4 signature transitions: fly INTO a screen / porthole /
 window / map and out into the next place (`"edit": "through"`), a dollhouse cut-away, a top-down map insert, an

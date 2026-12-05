@@ -21,6 +21,7 @@ SCRIPT (Hindi, Devanagari only, 150-175 words, 52-62 seconds at 2.85 words/s):
 <!-- /packet -->
 
 <!-- packet:reel_director -->
+REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_yard_hi reel_border_road_hi reel_snow_forest_hi reel_dutch_square_hi reel_airfield_hi reel_harbour_hi reel_pow_camp_hi reel_space_launch_hi. Prefer these spots; other spots keep the old sets.
 DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi ones):
 1. Top level MUST contain `"style": "reel"`.
 2. Exactly one beat per script line, same order. Time keys use the beat's own words (`"word:<Devanagari word>"`).
@@ -35,23 +36,25 @@ DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi 
 5. Camera: 2-3 keys per beat; first key of a new spot `WS`/`FS`, angle 20-45, height 6-10; then `MS`/`MCU` on the
    speaker or `prop:<name>`; one `"move": "arc"` per beat; `"push": 1.04-1.08` on every key; never `ECU`, never angle > 60.
 6. Hard `cut` ≤ 6 per video; `"edit": "through"` 2-3 times.
-7. People 1-3 per beat; expressions only: happy smug shock angry sad sleepy proud worried grin; one action per verb.
+7. People 1-3 per beat; expressions only: happy smug shock angry sad tired proud worried grin; one action per verb.
 8. Screen labels / signs: Roman Hinglish, ≤ 14 characters ("CHAI SAMOSA", "PLATFORM 2"). Never Devanagari on screen.
 9. No weather indoors; never mix snow with autumn/summer props.
 <!-- /packet -->
 
 <!-- packet:reel_menu -->
 MENU (blend/<id>; full list: library/assets/LIBRARY.md). Only the row of the beat's scene type.
-- day/India street: thela__fruit tempo__yellow auto_rickshaw__green stall__red chai_glass__chai charpai__rope matka__clay tandoor__clay plastic_chair__white water_tank__black tree_oak_green
-- day/home: sofa__blue tv__retro almirah__steel gas_stove__steel steel_rack__kitchen pooja_shelf (procedural) fridge__white kitchen_counter__cream
-- day/town+railway: loco_440_teal loco_440_green coach_wood_red rail_track rail_signal bench_green telegraph_pole house_dutch_cream car_hatch_red bus_red
-- golden: loco_440_teal tree_autumn_orange cloud_pink house_yellow_wood grass_dry tank_tiger_camo
-- border/war: tank_panzer_grey tank_t34_green czech_hedgehog field_gun_olive sentry_box_red border_barrier_red flag_saffron fence_barbed
-- snow: loco_440_snow coach_night_lit cabin_log_snow_lit pine_snow_mid mound_snow tank_light_crate capsule_scorched
-- night/festive: house_dutch_white_lit lamp_post_iron bunting_india garland__marigold rangoli (procedural) lamp__brass
-- sea: boat_row_red boat_fishing_green warship_grey buoy_yellow
-- sky/space: plane_biplane_tan bomber_silver capsule_vostok rocket_white_red
-- money (things): cash__rupee money_bag__rupee coin__gold safe__green vault_door__steel padlock__brass
+PROPS go in a beat's `props` (slot-sized; the line must name them). SET PIECES (buildings, big vehicles, backdrops) are too big for a
+prop slot (the compiler shrinks them): use them ONLY through a place's `model` els; never as props.
+- day/India street: PROPS thela__fruit auto_rickshaw__green stall__red chai_glass__chai charpai__rope matka__clay tandoor__clay plastic_chair__white water_tank__black | SET PIECES tempo__yellow tree_oak_green
+- day/home: PROPS sofa__blue tv__retro almirah__steel gas_stove__steel steel_rack__kitchen pooja_shelf (procedural) fridge__white kitchen_counter__cream
+- day/town+railway: PROPS bench_green | SET PIECES loco_440_teal loco_440_green coach_wood_red rail_track rail_signal telegraph_pole house_dutch_cream car_hatch_red bus_red
+- golden: PROPS grass_dry | SET PIECES loco_440_teal tree_autumn_orange cloud_pink house_yellow_wood tank_tiger_camo
+- border/war: PROPS czech_hedgehog sentry_box_red | SET PIECES tank_panzer_grey tank_t34_green field_gun_olive border_barrier_red flag_saffron fence_barbed
+- snow: PROPS capsule_scorched | SET PIECES loco_440_snow coach_night_lit cabin_log_snow_lit pine_snow_mid mound_snow tank_light_crate
+- night/festive: PROPS garland__marigold rangoli (procedural) lamp__brass | SET PIECES house_dutch_white_lit lamp_post_iron bunting_india
+- sea: PROPS buoy_yellow | SET PIECES boat_row_red boat_fishing_green warship_grey
+- sky/space: PROPS capsule_vostok | SET PIECES plane_biplane_tan bomber_silver rocket_white_red
+- money (things): PROPS cash__rupee money_bag__rupee coin__gold safe__green vault_door__steel padlock__brass
 <!-- /packet -->
 
 <!-- packet:reel_check -->

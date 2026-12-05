@@ -15,6 +15,22 @@ for f in sorted(x for x in (SKILL / "blender" / "catalog").glob("*.json") if x.n
 missing = [r["file"] for r in recs if not (MODELS / r["file"]).exists()]
 if missing:
     raise SystemExit(f"missing GLB files: {missing[:5]}")
+# Hindi voice lines are Devanagari: every model also answers to its Devanagari (and Roman Hinglish) words
+HI = {"loco": ["इंजन", "ट्रेन", "रेल", "रेलगाड़ी", "engine"], "tender": ["कोयला", "डिब्बा", "ट्रेन"], "coach": ["डिब्बा", "डिब्बे", "ट्रेन", "बोगी", "रेलगाड़ी"],
+      "tank": ["टैंक", "टैंकों"], "plane": ["जहाज़", "जहाज", "हवाई", "विमान", "प्लेन"], "bomber": ["बमवर्षक", "जहाज़", "विमान"], "heli": ["हेलीकॉप्टर"],
+      "capsule": ["कैप्सूल", "यान"], "rocket": ["रॉकेट"], "car": ["कार", "गाड़ी", "गाड़ियाँ", "टैक्सी", "पुलिस"], "van": ["वैन", "गाड़ी"], "bus": ["बस"],
+      "bike": ["साइकिल"], "boat": ["नाव", "नौका"], "warship": ["जहाज़", "युद्धपोत", "नौसेना"], "buoy": ["बोया"], "czech": ["बाधा", "रुकावट"],
+      "field": ["तोप"], "pine": ["पेड़", "जंगल", "चीड़"], "tree": ["पेड़", "पेड़ों", "पत्ते"], "bush": ["झाड़ी"], "rock": ["पत्थर", "चट्टान"],
+      "mound": ["ढेर", "बर्फ़", "मिट्टी"], "mountain": ["पहाड़", "पहाड़ों"], "cloud": ["बादल"], "grass": ["घास", "खेत"], "house": ["घर", "मकान"],
+      "town": ["टाउन", "हॉल", "घंटाघर"], "supermarket": ["दुकान", "सुपरमार्केट"], "shop": ["दुकान", "बाज़ार"], "cabin": ["झोपड़ी", "केबिन"],
+      "barracks": ["बैरक", "कैंप"], "watchtower": ["टावर", "मीनार"], "hangar": ["हैंगर"], "sentry": ["चौकी"], "lamp": ["लैंप", "खंभा", "बत्ती"],
+      "telegraph": ["खंभा", "तार"], "traffic": ["सिग्नल"], "bench": ["बेंच"], "border": ["बॉर्डर", "सीमा", "बैरियर"], "flag": ["झंडा", "तिरंगा"],
+      "fence": ["बाड़", "तार"], "rail": ["पटरी", "पटरियाँ", "रेल", "सिग्नल"], "mailbox": ["डाकपेटी", "लेटरबॉक्स"], "hydrant": ["हाइड्रेंट"], "bunting": ["झंडियाँ"]}
+for r in recs:
+    key = r["name"][6:].split("_")[0]
+    if r["family"] == "things":
+        continue
+    r["words"] = list(dict.fromkeys(r.get("words", []) + HI.get(key, [])))
 idx = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))
 idx = {k: v for k, v in idx.items() if not k.startswith("blend/")}
 for r in recs:

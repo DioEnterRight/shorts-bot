@@ -19,6 +19,7 @@ SCRIPT (English, 130-160 words, 52-62 seconds):
 <!-- /packet -->
 
 <!-- packet:reel_director -->
+REEL SPOTS (set pieces already built in, from the Blender library): reel_rail_yard reel_border_road reel_snow_forest reel_dutch_square reel_airfield reel_harbour reel_pow_camp reel_space_launch. Prefer these spots; other spots keep the old sets.
 DIRECTOR (plan JSON, see template). HARD RULES:
 1. Top level MUST contain `"style": "reel"`.
 2. Exactly one beat per script line, same order.
@@ -33,7 +34,7 @@ DIRECTOR (plan JSON, see template). HARD RULES:
    Then `MS`/`MCU` on the speaker or `prop:<name>` on the named object. Use `"move": "arc"` on 1 key per beat and
    `"push": 1.04-1.08` on every key. Never `ECU`. Never angle beyond ±60.
 6. Edits: hard `cut` at most 6 times per video. Use `"edit": "through"` 2-3 times (into a screen, window or map).
-7. People: 1-3 per beat. Expressions only: happy smug shock angry sad sleepy proud worried grin. Every beat has at
+7. People: 1-3 per beat. Expressions only: happy smug shock angry sad tired proud worried grin. Every beat has at
    least one action that matches its verb (point, cheer, run=walk, shout=talk, think, present, eureka, lie).
 8. No weather indoors. Snow only with snow-tagged props. Never mix snow and autumn/summer props in one beat.
 9. SFX: max 1 per beat, from: whoosh pop thud boom ding step sting.
@@ -41,17 +42,19 @@ DIRECTOR (plan JSON, see template). HARD RULES:
 
 <!-- packet:reel_menu -->
 MENU (blend/<id>; full list + sizes: library/assets/LIBRARY.md). Pick from the row of the beat's scene type only.
-- day/town: house_dutch_brick house_dutch_cream town_hall_brick supermarket_red car_hatch_red car_hatch_teal bus_red bike_basket tree_oak_green lamp_post_green bench_wood
-- day/countryside+railway: loco_440_teal loco_440_green tender_teal coach_wood_red rail_track telegraph_pole house_red_wood fence_rail_wood tree_oak_dark mountain_green grass_flowers
-- golden: loco_440_teal tank_tiger_camo tree_autumn_orange tree_autumn_yellow cloud_pink house_yellow_wood grass_dry
-- border/WW2 day: tank_panzer_grey tank_t34_green czech_hedgehog field_gun_grey sentry_box_czech border_barrier_red flag_czech fence_barbed telegraph_pole tree_autumn_orange
-- camp: barracks_wood watchtower_wood fence_barbed crates__parcel tree_birch pine_mid mound_dirt
-- snow: loco_440_snow tender_snow rail_track_snow cabin_log_snow_lit house_red_wood_snow pine_snow_mid pine_snow_tall tank_light_crate mound_snow rock_snow mountain_winter capsule_scorched heli_red_white
-- night/dusk: house_dutch_white_lit town_hall_night coach_night_lit lamp_post_iron watchtower_lamp cabin_log_snow_lit car_police car_taxi_yellow
-- sea/harbour: boat_row_white boat_fishing_blue warship_grey buoy_red
-- sky: plane_triplane_red plane_biplane_green plane_biplane_tan bomber_silver cloud_white
-- space: capsule_vostok rocket_white_red
-- interior (things): table desk bookshelf sofa fridge kitchen_counter safe tv shelf lamp crates sacks drum
+PROPS go in a beat's `props` (slot-sized; the line must name them). SET PIECES (buildings, big vehicles, backdrops) are too big for a
+prop slot (the compiler shrinks them): use them ONLY through a place's `model` els; never as props.
+- day/town: PROPS bike_basket bench_wood | SET PIECES house_dutch_brick house_dutch_cream town_hall_brick supermarket_red car_hatch_red car_hatch_teal bus_red tree_oak_green lamp_post_green
+- day/countryside+railway: PROPS grass_flowers | SET PIECES loco_440_teal loco_440_green tender_teal coach_wood_red rail_track telegraph_pole house_red_wood fence_rail_wood tree_oak_dark mountain_green
+- golden: PROPS grass_dry | SET PIECES loco_440_teal tank_tiger_camo tree_autumn_orange tree_autumn_yellow cloud_pink house_yellow_wood
+- border/WW2 day: PROPS czech_hedgehog sentry_box_czech | SET PIECES tank_panzer_grey tank_t34_green field_gun_grey border_barrier_red flag_czech fence_barbed telegraph_pole tree_autumn_orange
+- camp: PROPS crates__parcel | SET PIECES barracks_wood watchtower_wood fence_barbed tree_birch pine_mid mound_dirt
+- snow: PROPS rock_snow capsule_scorched | SET PIECES loco_440_snow tender_snow rail_track_snow cabin_log_snow_lit house_red_wood_snow pine_snow_mid pine_snow_tall tank_light_crate mound_snow mountain_winter heli_red_white
+- night/dusk: PROPS - | SET PIECES house_dutch_white_lit town_hall_night coach_night_lit lamp_post_iron watchtower_lamp cabin_log_snow_lit car_police car_taxi_yellow
+- sea/harbour: PROPS buoy_red | SET PIECES boat_row_white boat_fishing_blue warship_grey
+- sky: PROPS - | SET PIECES plane_triplane_red plane_biplane_green plane_biplane_tan bomber_silver cloud_white
+- space: PROPS capsule_vostok | SET PIECES rocket_white_red
+- interior (things): PROPS table desk bookshelf sofa fridge kitchen_counter safe tv shelf lamp crates sacks drum
 <!-- /packet -->
 
 <!-- packet:reel_check -->

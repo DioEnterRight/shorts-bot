@@ -29,9 +29,12 @@
     "aircraft",
     "fighter",
     "jahaz",
-    "plane",
-    "triplane",
-    "red"
+    "red",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u091c\u0939\u093e\u091c",
+    "\u0939\u0935\u093e\u0908",
+    "\u0935\u093f\u092e\u093e\u0928",
+    "\u092a\u094d\u0932\u0947\u0928"
    ]
   },
   {
@@ -62,9 +65,12 @@
     "aircraft",
     "fighter",
     "jahaz",
-    "plane",
-    "biplane",
-    "green"
+    "green",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u091c\u0939\u093e\u091c",
+    "\u0939\u0935\u093e\u0908",
+    "\u0935\u093f\u092e\u093e\u0928",
+    "\u092a\u094d\u0932\u0947\u0928"
    ]
   },
   {
@@ -95,9 +101,12 @@
     "aircraft",
     "fighter",
     "jahaz",
-    "plane",
-    "biplane",
-    "tan"
+    "tan",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u091c\u0939\u093e\u091c",
+    "\u0939\u0935\u093e\u0908",
+    "\u0935\u093f\u092e\u093e\u0928",
+    "\u092a\u094d\u0932\u0947\u0928"
    ]
   },
   {
@@ -128,9 +137,12 @@
     "aircraft",
     "fighter",
     "jahaz",
-    "plane",
-    "biplane",
-    "blue"
+    "blue",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u091c\u0939\u093e\u091c",
+    "\u0939\u0935\u093e\u0908",
+    "\u0935\u093f\u092e\u093e\u0928",
+    "\u092a\u094d\u0932\u0947\u0928"
    ]
   },
   {
@@ -156,8 +168,9 @@
     "capsule",
     "spaceship",
     "space",
-    "capsule",
-    "vostok"
+    "vostok",
+    "\u0915\u0948\u092a\u094d\u0938\u0942\u0932",
+    "\u092f\u093e\u0928"
    ]
   },
   {
@@ -183,8 +196,9 @@
     "capsule",
     "spaceship",
     "space",
-    "capsule",
-    "scorched"
+    "scorched",
+    "\u0915\u0948\u092a\u094d\u0938\u0942\u0932",
+    "\u092f\u093e\u0928"
    ]
   },
   {
@@ -209,9 +223,9 @@
    "words": [
     "rocket",
     "launch",
-    "rocket",
     "white",
-    "red"
+    "red",
+    "\u0930\u0949\u0915\u0947\u091f"
    ]
   },
   {
@@ -238,7 +252,8 @@
     "chopper",
     "heli",
     "red",
-    "white"
+    "white",
+    "\u0939\u0947\u0932\u0940\u0915\u0949\u092a\u094d\u091f\u0930"
    ]
   },
   {
@@ -264,8 +279,10 @@
     "bomber",
     "plane",
     "aircraft",
-    "bomber",
-    "silver"
+    "silver",
+    "\u092c\u092e\u0935\u0930\u094d\u0937\u0915",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u0935\u093f\u092e\u093e\u0928"
    ]
   },
   {
@@ -292,9 +309,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "dutch",
-    "brick"
+    "brick",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -321,9 +339,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "dutch",
-    "brown"
+    "brown",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -350,9 +369,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "dutch",
-    "cream"
+    "cream",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -379,10 +399,11 @@
     "home",
     "building",
     "ghar",
-    "house",
     "dutch",
     "white",
-    "lit"
+    "lit",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -409,9 +430,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "dutch",
-    "snow"
+    "snow",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -439,8 +461,10 @@
     "clock tower",
     "city hall",
     "town",
-    "hall",
-    "brick"
+    "brick",
+    "\u091f\u093e\u0909\u0928",
+    "\u0939\u0949\u0932",
+    "\u0918\u0902\u091f\u093e\u0918\u0930"
    ]
   },
   {
@@ -467,8 +491,10 @@
     "clock tower",
     "city hall",
     "town",
-    "hall",
-    "night"
+    "night",
+    "\u091f\u093e\u0909\u0928",
+    "\u0939\u0949\u0932",
+    "\u0918\u0902\u091f\u093e\u0918\u0930"
    ]
   },
   {
@@ -494,8 +520,9 @@
     "supermarket",
     "store",
     "shop",
-    "supermarket",
-    "red"
+    "red",
+    "\u0926\u0941\u0915\u093e\u0928",
+    "\u0938\u0941\u092a\u0930\u092e\u093e\u0930\u094d\u0915\u0947\u091f"
    ]
   },
   {
@@ -522,9 +549,9 @@
     "market",
     "bar",
     "dukaan",
-    "shop",
     "green",
-    "market"
+    "\u0926\u0941\u0915\u093e\u0928",
+    "\u092c\u093e\u091c\u093c\u093e\u0930"
    ]
   },
   {
@@ -552,9 +579,9 @@
     "market",
     "bar",
     "dukaan",
-    "shop",
     "night",
-    "bar"
+    "\u0926\u0941\u0915\u093e\u0928",
+    "\u092c\u093e\u091c\u093c\u093e\u0930"
    ]
   },
   {
@@ -580,8 +607,9 @@
     "cabin",
     "hut",
     "lodge",
-    "cabin",
-    "log"
+    "log",
+    "\u091d\u094b\u092a\u0921\u093c\u0940",
+    "\u0915\u0947\u092c\u093f\u0928"
    ]
   },
   {
@@ -608,10 +636,11 @@
     "cabin",
     "hut",
     "lodge",
-    "cabin",
     "log",
     "snow",
-    "lit"
+    "lit",
+    "\u091d\u094b\u092a\u0921\u093c\u0940",
+    "\u0915\u0947\u092c\u093f\u0928"
    ]
   },
   {
@@ -638,9 +667,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "red",
-    "wood"
+    "wood",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -666,10 +696,11 @@
     "home",
     "building",
     "ghar",
-    "house",
     "red",
     "wood",
-    "snow"
+    "snow",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -696,9 +727,10 @@
     "home",
     "building",
     "ghar",
-    "house",
     "yellow",
-    "wood"
+    "wood",
+    "\u0918\u0930",
+    "\u092e\u0915\u093e\u0928"
    ]
   },
   {
@@ -725,8 +757,9 @@
     "hut",
     "camp",
     "prison camp",
-    "barracks",
-    "wood"
+    "wood",
+    "\u092c\u0948\u0930\u0915",
+    "\u0915\u0948\u0902\u092a"
    ]
   },
   {
@@ -753,8 +786,9 @@
     "hut",
     "camp",
     "prison camp",
-    "barracks",
-    "grey"
+    "grey",
+    "\u092c\u0948\u0930\u0915",
+    "\u0915\u0948\u0902\u092a"
    ]
   },
   {
@@ -780,8 +814,9 @@
     "tower",
     "watchtower",
     "guard tower",
-    "watchtower",
-    "wood"
+    "wood",
+    "\u091f\u093e\u0935\u0930",
+    "\u092e\u0940\u0928\u093e\u0930"
    ]
   },
   {
@@ -808,8 +843,9 @@
     "tower",
     "watchtower",
     "guard tower",
-    "watchtower",
-    "lamp"
+    "lamp",
+    "\u091f\u093e\u0935\u0930",
+    "\u092e\u0940\u0928\u093e\u0930"
    ]
   },
   {
@@ -835,8 +871,8 @@
     "hangar",
     "shed",
     "airfield",
-    "hangar",
-    "grey"
+    "grey",
+    "\u0939\u0948\u0902\u0917\u0930"
    ]
   },
   {
@@ -862,8 +898,8 @@
     "hangar",
     "shed",
     "airfield",
-    "hangar",
-    "green"
+    "green",
+    "\u0939\u0948\u0902\u0917\u0930"
    ]
   },
   {
@@ -890,7 +926,8 @@
     "checkpoint",
     "sentry",
     "box",
-    "czech"
+    "czech",
+    "\u091a\u094c\u0915\u0940"
    ]
   },
   {
@@ -917,7 +954,8 @@
     "checkpoint",
     "sentry",
     "box",
-    "red"
+    "red",
+    "\u091a\u094c\u0915\u0940"
    ]
   },
   {
@@ -946,9 +984,9 @@
     "panzer",
     "armour",
     "armored",
-    "tank",
-    "panzer",
-    "grey"
+    "grey",
+    "\u091f\u0948\u0902\u0915",
+    "\u091f\u0948\u0902\u0915\u094b\u0902"
    ]
   },
   {
@@ -977,9 +1015,10 @@
     "panzer",
     "armour",
     "armored",
-    "tank",
     "t34",
-    "green"
+    "green",
+    "\u091f\u0948\u0902\u0915",
+    "\u091f\u0948\u0902\u0915\u094b\u0902"
    ]
   },
   {
@@ -1007,9 +1046,10 @@
     "panzer",
     "armour",
     "armored",
-    "tank",
     "tiger",
-    "camo"
+    "camo",
+    "\u091f\u0948\u0902\u0915",
+    "\u091f\u0948\u0902\u0915\u094b\u0902"
    ]
   },
   {
@@ -1037,9 +1077,10 @@
     "panzer",
     "armour",
     "armored",
-    "tank",
     "light",
-    "crate"
+    "crate",
+    "\u091f\u0948\u0902\u0915",
+    "\u091f\u0948\u0902\u0915\u094b\u0902"
    ]
   },
   {
@@ -1066,7 +1107,8 @@
     "barrier",
     "obstacle",
     "czech",
-    "hedgehog"
+    "\u092c\u093e\u0927\u093e",
+    "\u0930\u0941\u0915\u093e\u0935\u091f"
    ]
   },
   {
@@ -1092,8 +1134,9 @@
     "barrier",
     "obstacle",
     "czech",
-    "hedgehog",
-    "gold"
+    "gold",
+    "\u092c\u093e\u0927\u093e",
+    "\u0930\u0941\u0915\u093e\u0935\u091f"
    ]
   },
   {
@@ -1120,8 +1163,8 @@
     "gun",
     "artillery",
     "field",
-    "gun",
-    "olive"
+    "olive",
+    "\u0924\u094b\u092a"
    ]
   },
   {
@@ -1147,8 +1190,8 @@
     "gun",
     "artillery",
     "field",
-    "gun",
-    "grey"
+    "grey",
+    "\u0924\u094b\u092a"
    ]
   },
   {
@@ -1176,8 +1219,10 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
-    "small"
+    "small",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1206,9 +1251,11 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
     "snow",
-    "small"
+    "small",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1236,8 +1283,10 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
-    "mid"
+    "mid",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1266,9 +1315,11 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
     "snow",
-    "mid"
+    "mid",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1296,8 +1347,10 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
-    "tall"
+    "tall",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1326,9 +1379,11 @@
     "forest",
     "fir",
     "jungle",
-    "pine",
     "snow",
-    "tall"
+    "tall",
+    "\u092a\u0947\u0921\u093c",
+    "\u091c\u0902\u0917\u0932",
+    "\u091a\u0940\u0921\u093c"
    ]
   },
   {
@@ -1356,9 +1411,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "oak",
-    "green"
+    "green",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1385,9 +1442,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "oak",
-    "dark"
+    "dark",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1414,9 +1473,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "autumn",
-    "orange"
+    "orange",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1442,9 +1503,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "autumn",
-    "yellow"
+    "yellow",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1470,9 +1533,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "autumn",
-    "red"
+    "red",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1499,8 +1564,10 @@
     "trees",
     "ped",
     "forest",
-    "tree",
-    "birch"
+    "birch",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1526,9 +1593,11 @@
     "trees",
     "ped",
     "forest",
-    "tree",
     "bare",
-    "winter"
+    "winter",
+    "\u092a\u0947\u0921\u093c",
+    "\u092a\u0947\u0921\u093c\u094b\u0902",
+    "\u092a\u0924\u094d\u0924\u0947"
    ]
   },
   {
@@ -1554,8 +1623,8 @@
     "bush",
     "shrub",
     "jhaadi",
-    "bush",
-    "green"
+    "green",
+    "\u091d\u093e\u0921\u093c\u0940"
    ]
   },
   {
@@ -1581,8 +1650,8 @@
     "bush",
     "shrub",
     "jhaadi",
-    "bush",
-    "flowers"
+    "flowers",
+    "\u091d\u093e\u0921\u093c\u0940"
    ]
   },
   {
@@ -1607,8 +1676,8 @@
     "bush",
     "shrub",
     "jhaadi",
-    "bush",
-    "snow"
+    "snow",
+    "\u091d\u093e\u0921\u093c\u0940"
    ]
   },
   {
@@ -1635,8 +1704,9 @@
     "stone",
     "boulder",
     "pathar",
-    "rock",
-    "grey"
+    "grey",
+    "\u092a\u0924\u094d\u0925\u0930",
+    "\u091a\u091f\u094d\u091f\u093e\u0928"
    ]
   },
   {
@@ -1663,8 +1733,9 @@
     "stone",
     "boulder",
     "pathar",
-    "rock",
-    "pile"
+    "pile",
+    "\u092a\u0924\u094d\u0925\u0930",
+    "\u091a\u091f\u094d\u091f\u093e\u0928"
    ]
   },
   {
@@ -1690,8 +1761,9 @@
     "stone",
     "boulder",
     "pathar",
-    "rock",
-    "snow"
+    "snow",
+    "\u092a\u0924\u094d\u0925\u0930",
+    "\u091a\u091f\u094d\u091f\u093e\u0928"
    ]
   },
   {
@@ -1719,8 +1791,9 @@
     "pile",
     "snow",
     "dirt",
-    "mound",
-    "snow"
+    "\u0922\u0947\u0930",
+    "\u092c\u0930\u094d\u092b\u093c",
+    "\u092e\u093f\u091f\u094d\u091f\u0940"
    ]
   },
   {
@@ -1748,8 +1821,9 @@
     "pile",
     "snow",
     "dirt",
-    "mound",
-    "dirt"
+    "\u0922\u0947\u0930",
+    "\u092c\u0930\u094d\u092b\u093c",
+    "\u092e\u093f\u091f\u094d\u091f\u0940"
    ]
   },
   {
@@ -1777,8 +1851,10 @@
     "pile",
     "snow",
     "dirt",
-    "mound",
-    "sand"
+    "sand",
+    "\u0922\u0947\u0930",
+    "\u092c\u0930\u094d\u092b\u093c",
+    "\u092e\u093f\u091f\u094d\u091f\u0940"
    ]
   },
   {
@@ -1805,8 +1881,9 @@
     "mountains",
     "hills",
     "pahad",
-    "mountain",
-    "snowcap"
+    "snowcap",
+    "\u092a\u0939\u093e\u0921\u093c",
+    "\u092a\u0939\u093e\u0921\u093c\u094b\u0902"
    ]
   },
   {
@@ -1833,8 +1910,9 @@
     "mountains",
     "hills",
     "pahad",
-    "mountain",
-    "green"
+    "green",
+    "\u092a\u0939\u093e\u0921\u093c",
+    "\u092a\u0939\u093e\u0921\u093c\u094b\u0902"
    ]
   },
   {
@@ -1861,8 +1939,9 @@
     "mountains",
     "hills",
     "pahad",
-    "mountain",
-    "winter"
+    "winter",
+    "\u092a\u0939\u093e\u0921\u093c",
+    "\u092a\u0939\u093e\u0921\u093c\u094b\u0902"
    ]
   },
   {
@@ -1888,8 +1967,8 @@
     "clouds",
     "badal",
     "sky",
-    "cloud",
-    "white"
+    "white",
+    "\u092c\u093e\u0926\u0932"
    ]
   },
   {
@@ -1916,8 +1995,8 @@
     "clouds",
     "badal",
     "sky",
-    "cloud",
-    "pink"
+    "pink",
+    "\u092c\u093e\u0926\u0932"
    ]
   },
   {
@@ -1944,8 +2023,8 @@
     "clouds",
     "badal",
     "sky",
-    "cloud",
-    "storm"
+    "storm",
+    "\u092c\u093e\u0926\u0932"
    ]
   },
   {
@@ -1971,8 +2050,9 @@
     "grass",
     "ghaas",
     "field",
-    "grass",
-    "tuft"
+    "tuft",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
    ]
   },
   {
@@ -1998,8 +2078,9 @@
     "grass",
     "ghaas",
     "field",
-    "grass",
-    "flowers"
+    "flowers",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
    ]
   },
   {
@@ -2025,8 +2106,9 @@
     "grass",
     "ghaas",
     "field",
-    "grass",
-    "dry"
+    "dry",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
    ]
   },
   {
@@ -2046,7 +2128,11 @@
     "engine",
     "train",
     "steam engine",
-    "rail engine"
+    "rail engine",
+    "\u0907\u0902\u091c\u0928",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u0930\u0947\u0932",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "teal 4-4-0 steam locomotive, gold bands and domes",
    "tags": [
@@ -2073,7 +2159,10 @@
     "tender",
     "coal car",
     "coal wagon",
-    "coal"
+    "coal",
+    "\u0915\u094b\u092f\u0932\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u091f\u094d\u0930\u0947\u0928"
    ],
    "what": "coal tender for the teal 4-4-0 steam locomotive, gold bands and domes",
    "tags": [
@@ -2101,7 +2190,11 @@
     "engine",
     "train",
     "steam engine",
-    "rail engine"
+    "rail engine",
+    "\u0907\u0902\u091c\u0928",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u0930\u0947\u0932",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "black boiler, red cab and red wheels, gold trim",
    "tags": [
@@ -2128,7 +2221,10 @@
     "tender",
     "coal car",
     "coal wagon",
-    "coal"
+    "coal",
+    "\u0915\u094b\u092f\u0932\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u091f\u094d\u0930\u0947\u0928"
    ],
    "what": "coal tender for the black boiler, red cab and red wheels, gold trim",
    "tags": [
@@ -2156,7 +2252,11 @@
     "engine",
     "train",
     "steam engine",
-    "rail engine"
+    "rail engine",
+    "\u0907\u0902\u091c\u0928",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u0930\u0947\u0932",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "green 'hilltop line' engine, red wheels, gold trim",
    "tags": [
@@ -2182,7 +2282,10 @@
     "tender",
     "coal car",
     "coal wagon",
-    "coal"
+    "coal",
+    "\u0915\u094b\u092f\u0932\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u091f\u094d\u0930\u0947\u0928"
    ],
    "what": "coal tender for the green 'hilltop line' engine, red wheels, gold trim",
    "tags": [
@@ -2209,7 +2312,11 @@
     "engine",
     "train",
     "steam engine",
-    "rail engine"
+    "rail engine",
+    "\u0907\u0902\u091c\u0928",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u0930\u0947\u0932",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "black winter engine, snow on roof and boiler",
    "tags": [
@@ -2236,7 +2343,10 @@
     "tender",
     "coal car",
     "coal wagon",
-    "coal"
+    "coal",
+    "\u0915\u094b\u092f\u0932\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u091f\u094d\u0930\u0947\u0928"
    ],
    "what": "coal tender for the black winter engine, snow on roof and boiler",
    "tags": [
@@ -2265,7 +2375,12 @@
     "train car",
     "passenger car",
     "bogie",
-    "dibba"
+    "dibba",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u0947",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u092c\u094b\u0917\u0940",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "maroon wooden passenger coach",
    "tags": [
@@ -2293,7 +2408,12 @@
     "train car",
     "passenger car",
     "bogie",
-    "dibba"
+    "dibba",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u0947",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u092c\u094b\u0917\u0940",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "green wooden passenger coach",
    "tags": [
@@ -2320,7 +2440,12 @@
     "train car",
     "passenger car",
     "bogie",
-    "dibba"
+    "dibba",
+    "\u0921\u093f\u092c\u094d\u092c\u093e",
+    "\u0921\u093f\u092c\u094d\u092c\u0947",
+    "\u091f\u094d\u0930\u0947\u0928",
+    "\u092c\u094b\u0917\u0940",
+    "\u0930\u0947\u0932\u0917\u093e\u0921\u093c\u0940"
    ],
    "what": "coach at night, warm lit windows",
    "tags": [
@@ -2356,9 +2481,13 @@
     "automobile",
     "taxi",
     "police",
-    "car",
     "hatch",
-    "red"
+    "red",
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2387,9 +2516,13 @@
     "automobile",
     "taxi",
     "police",
-    "car",
     "hatch",
-    "teal"
+    "teal",
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2418,9 +2551,13 @@
     "automobile",
     "taxi",
     "police",
-    "car",
     "sedan",
-    "blue"
+    "blue",
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2449,9 +2586,12 @@
     "automobile",
     "taxi",
     "police",
-    "car",
-    "taxi",
-    "yellow"
+    "yellow",
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2480,8 +2620,11 @@
     "automobile",
     "taxi",
     "police",
-    "car",
-    "police"
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2510,9 +2653,13 @@
     "automobile",
     "taxi",
     "police",
-    "car",
     "vintage",
-    "red"
+    "red",
+    "\u0915\u093e\u0930",
+    "\u0917\u093e\u0921\u093c\u0940",
+    "\u0917\u093e\u0921\u093c\u093f\u092f\u093e\u0901",
+    "\u091f\u0948\u0915\u094d\u0938\u0940",
+    "\u092a\u0941\u0932\u093f\u0938"
    ]
   },
   {
@@ -2538,8 +2685,9 @@
     "van",
     "truck",
     "delivery",
-    "van",
-    "white"
+    "white",
+    "\u0935\u0948\u0928",
+    "\u0917\u093e\u0921\u093c\u0940"
    ]
   },
   {
@@ -2564,8 +2712,9 @@
     "van",
     "truck",
     "delivery",
-    "van",
-    "yellow"
+    "yellow",
+    "\u0935\u0948\u0928",
+    "\u0917\u093e\u0921\u093c\u0940"
    ]
   },
   {
@@ -2590,8 +2739,8 @@
    "words": [
     "bus",
     "coach",
-    "bus",
-    "red"
+    "red",
+    "\u092c\u0938"
    ]
   },
   {
@@ -2615,8 +2764,8 @@
    "words": [
     "bus",
     "coach",
-    "bus",
-    "blue"
+    "blue",
+    "\u092c\u0938"
    ]
   },
   {
@@ -2642,8 +2791,8 @@
     "bike",
     "cycle",
     "saikil",
-    "bike",
-    "black"
+    "black",
+    "\u0938\u093e\u0907\u0915\u093f\u0932"
    ]
   },
   {
@@ -2670,8 +2819,8 @@
     "bike",
     "cycle",
     "saikil",
-    "bike",
-    "basket"
+    "basket",
+    "\u0938\u093e\u0907\u0915\u093f\u0932"
    ]
   },
   {
@@ -2698,9 +2847,10 @@
     "boats",
     "naav",
     "fishing",
-    "boat",
     "row",
-    "white"
+    "white",
+    "\u0928\u093e\u0935",
+    "\u0928\u094c\u0915\u093e"
    ]
   },
   {
@@ -2727,9 +2877,10 @@
     "boats",
     "naav",
     "fishing",
-    "boat",
     "row",
-    "red"
+    "red",
+    "\u0928\u093e\u0935",
+    "\u0928\u094c\u0915\u093e"
    ]
   },
   {
@@ -2757,9 +2908,9 @@
     "boats",
     "naav",
     "fishing",
-    "boat",
-    "fishing",
-    "blue"
+    "blue",
+    "\u0928\u093e\u0935",
+    "\u0928\u094c\u0915\u093e"
    ]
   },
   {
@@ -2785,9 +2936,9 @@
     "boats",
     "naav",
     "fishing",
-    "boat",
-    "fishing",
-    "green"
+    "green",
+    "\u0928\u093e\u0935",
+    "\u0928\u094c\u0915\u093e"
    ]
   },
   {
@@ -2815,8 +2966,10 @@
     "navy",
     "destroyer",
     "fleet",
-    "warship",
-    "grey"
+    "grey",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u092f\u0941\u0926\u094d\u0927\u092a\u094b\u0924",
+    "\u0928\u094c\u0938\u0947\u0928\u093e"
    ]
   },
   {
@@ -2845,8 +2998,10 @@
     "navy",
     "destroyer",
     "fleet",
-    "warship",
-    "dark"
+    "dark",
+    "\u091c\u0939\u093e\u091c\u093c",
+    "\u092f\u0941\u0926\u094d\u0927\u092a\u094b\u0924",
+    "\u0928\u094c\u0938\u0947\u0928\u093e"
    ]
   },
   {
@@ -2870,8 +3025,8 @@
    "words": [
     "buoy",
     "marker",
-    "buoy",
-    "red"
+    "red",
+    "\u092c\u094b\u092f\u093e"
    ]
   },
   {
@@ -2895,8 +3050,8 @@
    "words": [
     "buoy",
     "marker",
-    "buoy",
-    "yellow"
+    "yellow",
+    "\u092c\u094b\u092f\u093e"
    ]
   },
   {
@@ -2923,9 +3078,11 @@
     "lamp",
     "street light",
     "lamppost",
-    "lamp",
     "post",
-    "iron"
+    "iron",
+    "\u0932\u0948\u0902\u092a",
+    "\u0916\u0902\u092d\u093e",
+    "\u092c\u0924\u094d\u0924\u0940"
    ]
   },
   {
@@ -2951,9 +3108,11 @@
     "lamp",
     "street light",
     "lamppost",
-    "lamp",
     "post",
-    "green"
+    "green",
+    "\u0932\u0948\u0902\u092a",
+    "\u0916\u0902\u092d\u093e",
+    "\u092c\u0924\u094d\u0924\u0940"
    ]
   },
   {
@@ -2980,8 +3139,8 @@
     "pole",
     "telegraph",
     "wires",
-    "telegraph",
-    "pole"
+    "\u0916\u0902\u092d\u093e",
+    "\u0924\u093e\u0930"
    ]
   },
   {
@@ -3008,7 +3167,8 @@
     "signal",
     "traffic",
     "light",
-    "red"
+    "red",
+    "\u0938\u093f\u0917\u094d\u0928\u0932"
    ]
   },
   {
@@ -3035,7 +3195,8 @@
     "signal",
     "traffic",
     "light",
-    "green"
+    "green",
+    "\u0938\u093f\u0917\u094d\u0928\u0932"
    ]
   },
   {
@@ -3060,8 +3221,8 @@
    "hand": false,
    "words": [
     "bench",
-    "bench",
-    "wood"
+    "wood",
+    "\u092c\u0947\u0902\u091a"
    ]
   },
   {
@@ -3084,8 +3245,8 @@
    "hand": false,
    "words": [
     "bench",
-    "bench",
-    "green"
+    "green",
+    "\u092c\u0947\u0902\u091a"
    ]
   },
   {
@@ -3112,9 +3273,10 @@
     "border",
     "checkpoint",
     "boom",
-    "border",
-    "barrier",
-    "red"
+    "red",
+    "\u092c\u0949\u0930\u094d\u0921\u0930",
+    "\u0938\u0940\u092e\u093e",
+    "\u092c\u0948\u0930\u093f\u092f\u0930"
    ]
   },
   {
@@ -3140,9 +3302,10 @@
     "border",
     "checkpoint",
     "boom",
-    "border",
-    "barrier",
-    "black"
+    "black",
+    "\u092c\u0949\u0930\u094d\u0921\u0930",
+    "\u0938\u0940\u092e\u093e",
+    "\u092c\u0948\u0930\u093f\u092f\u0930"
    ]
   },
   {
@@ -3166,8 +3329,9 @@
    "words": [
     "flag",
     "jhanda",
-    "flag",
-    "czech"
+    "czech",
+    "\u091d\u0902\u0921\u093e",
+    "\u0924\u093f\u0930\u0902\u0917\u093e"
    ]
   },
   {
@@ -3191,8 +3355,9 @@
    "words": [
     "flag",
     "jhanda",
-    "flag",
-    "tricolour"
+    "tricolour",
+    "\u091d\u0902\u0921\u093e",
+    "\u0924\u093f\u0930\u0902\u0917\u093e"
    ]
   },
   {
@@ -3216,8 +3381,9 @@
    "words": [
     "flag",
     "jhanda",
-    "flag",
-    "tricolour"
+    "tricolour",
+    "\u091d\u0902\u0921\u093e",
+    "\u0924\u093f\u0930\u0902\u0917\u093e"
    ]
   },
   {
@@ -3241,8 +3407,9 @@
    "words": [
     "flag",
     "jhanda",
-    "flag",
-    "saffron"
+    "saffron",
+    "\u091d\u0902\u0921\u093e",
+    "\u0924\u093f\u0930\u0902\u0917\u093e"
    ]
   },
   {
@@ -3268,9 +3435,10 @@
     "fence",
     "wire",
     "barbed wire",
-    "fence",
     "picket",
-    "white"
+    "white",
+    "\u092c\u093e\u0921\u093c",
+    "\u0924\u093e\u0930"
    ]
   },
   {
@@ -3296,9 +3464,10 @@
     "fence",
     "wire",
     "barbed wire",
-    "fence",
     "rail",
-    "wood"
+    "wood",
+    "\u092c\u093e\u0921\u093c",
+    "\u0924\u093e\u0930"
    ]
   },
   {
@@ -3325,8 +3494,9 @@
     "fence",
     "wire",
     "barbed wire",
-    "fence",
-    "barbed"
+    "barbed",
+    "\u092c\u093e\u0921\u093c",
+    "\u0924\u093e\u0930"
    ]
   },
   {
@@ -3354,8 +3524,10 @@
     "railway",
     "rail",
     "signal",
-    "rail",
-    "track"
+    "\u092a\u091f\u0930\u0940",
+    "\u092a\u091f\u0930\u093f\u092f\u093e\u0901",
+    "\u0930\u0947\u0932",
+    "\u0938\u093f\u0917\u094d\u0928\u0932"
    ]
   },
   {
@@ -3383,9 +3555,11 @@
     "railway",
     "rail",
     "signal",
-    "rail",
-    "track",
-    "snow"
+    "snow",
+    "\u092a\u091f\u0930\u0940",
+    "\u092a\u091f\u0930\u093f\u092f\u093e\u0901",
+    "\u0930\u0947\u0932",
+    "\u0938\u093f\u0917\u094d\u0928\u0932"
    ]
   },
   {
@@ -3413,8 +3587,10 @@
     "railway",
     "rail",
     "signal",
-    "rail",
-    "signal"
+    "\u092a\u091f\u0930\u0940",
+    "\u092a\u091f\u0930\u093f\u092f\u093e\u0901",
+    "\u0930\u0947\u0932",
+    "\u0938\u093f\u0917\u094d\u0928\u0932"
    ]
   },
   {
@@ -3439,8 +3615,9 @@
     "mailbox",
     "letter box",
     "post",
-    "mailbox",
-    "red"
+    "red",
+    "\u0921\u093e\u0915\u092a\u0947\u091f\u0940",
+    "\u0932\u0947\u091f\u0930\u092c\u0949\u0915\u094d\u0938"
    ]
   },
   {
@@ -3465,8 +3642,9 @@
     "mailbox",
     "letter box",
     "post",
-    "mailbox",
-    "blue"
+    "blue",
+    "\u0921\u093e\u0915\u092a\u0947\u091f\u0940",
+    "\u0932\u0947\u091f\u0930\u092c\u0949\u0915\u094d\u0938"
    ]
   },
   {
@@ -3490,8 +3668,8 @@
    "hand": false,
    "words": [
     "hydrant",
-    "hydrant",
-    "red"
+    "red",
+    "\u0939\u093e\u0907\u0921\u094d\u0930\u0947\u0902\u091f"
    ]
   },
   {
@@ -3518,8 +3696,8 @@
     "flags",
     "bunting",
     "decorations",
-    "bunting",
-    "party"
+    "party",
+    "\u091d\u0902\u0921\u093f\u092f\u093e\u0901"
    ]
   },
   {
@@ -3545,8 +3723,8 @@
     "flags",
     "bunting",
     "decorations",
-    "bunting",
-    "india"
+    "india",
+    "\u091d\u0902\u0921\u093f\u092f\u093e\u0901"
    ]
   },
   {
