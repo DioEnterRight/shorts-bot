@@ -3728,12 +3728,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261206-001537-en-the-gillette-free-razor-myth",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-06T01:16+05:30",
       "slot": "2026-12-06 04:48",
       "ig_media_id": "18158145292535664",
       "ig_link": "https://www.instagram.com/reel/DglcamHiOpd/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "4dCFmTBu5Jg",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T05:01+05:30"
     },
     {
       "id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
