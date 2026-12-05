@@ -11,9 +11,11 @@ Hindi skill). Rules from profiles.json camera (measured on this family):
   python3 tools/timeline.py script.json words.json|--estimate out.json
 """
 
+import itertools
 import json
 import re
 import sys
+from pathlib import Path
 
 from common import FPS, PROFILES, PUNCT, load, s2f, tokens
 
@@ -80,7 +82,7 @@ def build(script, words):
                 edits.append(f)
     edits = sorted(set(edits)) + [end]
     shots = []
-    for n, (a, z) in enumerate(zip(edits, edits[1:])):
+    for n, (a, z) in enumerate(itertools.pairwise(edits)):
         bi = max(b["i"] for b in beats if b["start_f"] <= a)
         kind = "none" if n == 0 else "whip" if a in whips else sc[bi].get("edit_in", "cut")
         keys = []
@@ -244,6 +246,6 @@ if __name__ == "__main__":
     s = load(sys.argv[1])
     w = estimate_words(s) if sys.argv[2] == "--estimate" else load(sys.argv[2])
     tl = build(s, w)
-    json.dump(tl, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    Path(sys.argv[3]).write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     d = [(x["end_f"] - x["start_f"]) / FPS for x in tl["shots"]]
     print(f"timeline {tl['duration_s']} s, {len(d)} shots (ASL {sum(d) / len(d):.2f} s), {len(tl['captions'])} captions -> {sys.argv[3]}")

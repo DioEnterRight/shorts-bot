@@ -5,7 +5,12 @@ usage: python3 sheet.py <video.mp4> <outdir> [every=0.5]
  -> outdir/motion.txt    frame-to-frame change per 1/10 s: CUT (hard change), POP (sudden local change = something
                          appears / jumps inside a take), FREEZE (> 1 s with no motion)"""
 
-import sys, os, subprocess, numpy as np
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
 from PIL import Image, ImageDraw
 
 src, out = sys.argv[1], sys.argv[2]
@@ -60,5 +65,5 @@ for i in range(2, len(g) - 2):
     still = still + 1 if g[i] < 0.3 else 0
     if still == 30:
         lines.append(f'{t - 1:6.2f}s FREEZE no motion for 1 s')
-open(f'{out}/motion.txt', 'w').write('\n'.join(lines) + '\n')
+Path(f'{out}/motion.txt').write_text('\n'.join(lines) + '\n')
 print(len(th), 'thumbs,', len(lines), 'motion notes ->', out)

@@ -106,6 +106,6 @@ def test_gemini_voice_builds_a_timeline_per_line(monkeypatch, tmp_path):
     script = {"scenes": [{"line": "first line here"}, {"line": "second one"}]}
     monkeypatch.setattr(gemini_tts, "api_key", lambda: "k")
     monkeypatch.setattr(gemini_tts, "speak_script", lambda lines, *a, **k: [_tone(1.2), _tone(0.8)])
-    path, tl, secs, eng = voice.synthesize(cfg, script, {"code": "en"}, tmp_path)
+    _path, tl, _secs, eng = voice.synthesize(cfg, script, {"code": "en"}, tmp_path)
     assert eng == "gemini" and len(tl) == 2 and [len(x["words"]) for x in tl] == [3, 2]
     assert tl[1]["start"] > tl[0]["end"] and abs(tl[0]["words"][-1]["end"] - tl[0]["end"]) < 1e-6

@@ -10,12 +10,12 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
-import packet  # noqa: E402
-import timeline as TL  # noqa: E402
-import validate as V  # noqa: E402
-from common import PROFILES, SKILL, Report, load  # noqa: E402
-from translit import align  # noqa: E402
-from tts_text import tts_text  # noqa: E402
+import packet
+import timeline as TL
+import validate as V
+from common import PROFILES, SKILL, Report, load
+from translit import align
+from tts_text import tts_text
 
 EX = SKILL / "schemas" / "examples"
 REFS = list(PROFILES["references"])
@@ -302,7 +302,11 @@ def test_doc_paths_exist():
 def test_autofix_repairs_free_model_mistakes():
     """typical free-model slips (fenced JSON, trailing comma, 'Push', 'Medium shot', bad emphasis, extra actor, unknown
     sound, misspelt word refs, diacritics) are fixed by code, so the validator passes with no model repair round"""
-    import copy, json as _j, subprocess, sys as _s, tempfile
+    import copy
+    import json as _j
+    import subprocess
+    import sys as _s
+    import tempfile
 
     gold = R1
     bad = copy.deepcopy(gold)
@@ -330,19 +334,24 @@ def test_autofix_repairs_free_model_mistakes():
     p = Path(d) / "reply.txt"
     p.write_text(raw, encoding="utf-8")
     r = subprocess.run(
-        [_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")], capture_output=True, text=True
+        [_s.executable, str(SKILL / "tools" / "autofix.py"), "script", str(p), "--out", str(Path(d) / "fixed.json")],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert r.returncode == 0, r.stderr
     assert r.stdout.count("FIX") >= 5, r.stdout
-    v = subprocess.run([_s.executable, str(SKILL / "tools" / "validate.py"), "script", str(Path(d) / "fixed.json")], capture_output=True, text=True)
+    v = subprocess.run(
+        [_s.executable, str(SKILL / "tools" / "validate.py"), "script", str(Path(d) / "fixed.json")], capture_output=True, text=True, check=False
+    )
     assert v.returncode == 0, v.stdout[-1500:]
 
 
 # ---- spec phases 5, 7, 8, 9 (screen composition, names, outro, ducking)
 def test_popups_stay_in_safe_zone_and_off_faces():
     """7.2/7.3: a pop-up drawn at the top edge over a face moves inside x 0.10-0.90, y 0.15-0.66 and off the face"""
-    from PIL import Image, ImageDraw
     import face_avoid as FA
+    from PIL import Image, ImageDraw
 
     W, H = 360, 640
     FA._FACES, FA._CHOICE = [[[0.30, 0.10, 0.70, 0.40, "hero"]]] * 40, {}
@@ -387,8 +396,8 @@ def test_hero_must_be_named():
 
 def test_music_ducks_under_dialogue():
     """8.2: the mixer's music sits 20-25 dB under a steady voice (measured like validate_audio on the signals)"""
-    import numpy as np
     import mix as M
+    import numpy as np
 
     t = np.arange(int(4 * M.SR)) / M.SR
     v = 0.2 * np.sin(2 * np.pi * 180 * t) * (t < 3)
@@ -423,8 +432,8 @@ def test_judge_mistake_blocks_ship():
 
 def test_popups_never_overlap_each_other():
     """M53: two pop-ups on screen together are placed apart"""
-    from PIL import Image, ImageDraw
     import face_avoid as FA
+    from PIL import Image, ImageDraw
 
     W, H = 360, 640
     FA._FACES, FA._CHOICE, FA._PLACED = [[]] * 60, {}, []

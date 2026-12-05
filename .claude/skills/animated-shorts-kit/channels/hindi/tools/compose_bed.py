@@ -13,6 +13,7 @@ build back for the payoff, ring-out under the outro. mix.py ducks it under the v
 import json
 import random
 import sys
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
@@ -123,7 +124,7 @@ def render(events, ins, dur, sf2):
 
 
 def main(a):
-    tl = json.load(open(a[1], encoding='utf-8'))
+    tl = json.loads(Path(a[1]).read_text(encoding='utf-8'))
     opt = dict(zip(a[3::2], a[4::2]))
     dur = tl['duration_f'] / tl.get('fps', 30)
     lang = opt.get('--lang') or ('hi' if str(tl.get('reference', '')).startswith('R') else 'en')

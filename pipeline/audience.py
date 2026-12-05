@@ -82,7 +82,7 @@ def youtube_countries():
     from googleapiclient.discovery import build
 
     ya = build("youtubeAnalytics", "v2", credentials=youtube._creds(), cache_discovery=False)
-    end = dt.date.today()
+    end = dt.datetime.now(dt.UTC).date()
     rep = (
         ya.reports()
         .query(
@@ -102,6 +102,7 @@ def youtube_countries():
 def instagram_countries():
     """-> {country: followers}, {} without a token (needs 100+ followers on Instagram's side)"""
     import requests
+
     from .instagram import GRAPH
 
     ig_id, token = env("IG_USER_ID"), env("IG_PAGE_TOKEN")

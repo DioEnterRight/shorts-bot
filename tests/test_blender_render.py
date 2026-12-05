@@ -10,7 +10,7 @@ from pipeline import blender_render, farm, studio
 from pipeline.common import ROOT
 
 sys.path.insert(0, str(ROOT / "tools"))
-import scene_dump_receiver  # noqa: E402
+import scene_dump_receiver
 
 
 def test_renderer_default_is_remotion_and_a_run_can_override(monkeypatch, cfg):

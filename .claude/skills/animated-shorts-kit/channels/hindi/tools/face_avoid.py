@@ -9,6 +9,7 @@ through the live camera, engine/check/faces.ts). This module
 Same file in cons-coins-english and cons-coins-hindi."""
 
 import json
+from pathlib import Path
 
 from PIL import Image
 
@@ -28,7 +29,7 @@ def hits_handle(bbox, W, H):
 
 def load(path):
     global _FACES
-    _FACES = json.load(open(path))["frames"] if path else None
+    _FACES = json.loads(Path(path).read_text())["frames"] if path else None
 
 
 def faces_at(f):

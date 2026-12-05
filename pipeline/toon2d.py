@@ -16,7 +16,7 @@ from .common import ROOT, log, run
 
 ENGINE_DIR = ROOT / "toon2d"
 sys.path.insert(0, str(ROOT))
-from toon2d.engine.timing import norm  # noqa: E402  (pure helper: no drawing imports)
+from toon2d.engine.timing import norm
 
 FPS = 30
 END = re.compile(r"[.!?।…]+[\"”’)]*$")
@@ -32,11 +32,15 @@ def timing_from_timeline(timeline, duration):
     def close():
         if not cur:
             return
-        words = [dict(w=w["word"], n=norm(w["word"]), t=round(w["start"], 3)) for w in cur]
+        words = [{"w": w["word"], "n": norm(w["word"]), "t": round(w["start"], 3)} for w in cur]
         sents.append(
-            dict(
-                i=len(sents), text=" ".join(w["word"] for w in cur), start=round(max(0.0, cur[0]["start"] - 0.06), 3), end=round(cur[-1]["end"], 3), words=words
-            )
+            {
+                "i": len(sents),
+                "text": " ".join(w["word"] for w in cur),
+                "start": round(max(0.0, cur[0]["start"] - 0.06), 3),
+                "end": round(cur[-1]["end"], 3),
+                "words": words,
+            }
         )
         cur.clear()
 
@@ -48,7 +52,7 @@ def timing_from_timeline(timeline, duration):
         close()
     if not sents:
         raise ValueError("Voice timeline has no words")
-    return dict(duration=round(duration, 3), method="tts", matched=1.0, sentences=sents)
+    return {"duration": round(duration, 3), "method": "tts", "matched": 1.0, "sentences": sents}
 
 
 # ---------------- storyboard ----------------
@@ -80,17 +84,17 @@ def build_prompt(script, timing, aspect, language):
         pacing = "About one shot per 3-8 seconds."
         platform = "YouTube"
     text = (ROOT / "prompts" / "toon2d_story.md").read_text(encoding="utf-8")
-    for k, v in dict(
-        platform=platform,
-        format=fmt,
-        language=language,
-        topic=script["topic"],
-        sentences=sentences,
-        hints=hints,
-        pacing=pacing,
-        format_rules=rules,
-        reference=_reference(),
-    ).items():
+    for k, v in {
+        "platform": platform,
+        "format": fmt,
+        "language": language,
+        "topic": script["topic"],
+        "sentences": sentences,
+        "hints": hints,
+        "pacing": pacing,
+        "format_rules": rules,
+        "reference": _reference(),
+    }.items():
         text = text.replace("{" + k + "}", v)
     return text
 
@@ -196,7 +200,7 @@ def storyboard(cfg, script, timing, project, aspect, language, call_claude, extr
                     + json.dumps(story, ensure_ascii=False)
                     + "\n\nReply with the fixed JSON only."
                 )
-            except Exception as e:  # noqa: BLE001 - one bad reply should not kill the video
+            except Exception as e:
                 if "engine crashed" in str(e):
                     raise
                 log(f"Storyboard attempt failed: {str(e)[:200]}", "WARN")

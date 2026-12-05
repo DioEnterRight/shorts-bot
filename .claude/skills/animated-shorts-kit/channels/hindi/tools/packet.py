@@ -31,7 +31,7 @@ TASKS = ["ideas", "plan", "lines", "dress", "publish", "judge", "repair"]
 
 def blocks():
     text = (SKILL / "profiles" / "style.md").read_text(encoding="utf-8")
-    return {m.group(1): m.group(2).strip() for m in re.finditer(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.S)}
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.DOTALL)}
 
 
 def compact(o):

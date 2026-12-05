@@ -10,5 +10,10 @@ extend-exclude = [
   "*.md",
 ]
 
+[lint]
+# SIM905: word lists read better as one "a b c".split() string than as a long list literal.
+# RUF046: int(round(x)) stays, because round() of a numpy 1.x float returns a float64 (requirements allow numpy>=1.26).
+ignore = ["SIM905", "RUF046"]
+
 [format]
 quote-style = "preserve"

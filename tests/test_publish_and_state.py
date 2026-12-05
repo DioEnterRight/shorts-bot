@@ -310,7 +310,7 @@ def test_one_failed_video_does_not_cost_the_others(monkeypatch, tmp_state):
 
     monkeypatch.setattr(produce, "produce_one", fake_one)
     monkeypatch.setattr(produce, "queue", lambda *a: None)
-    monkeypatch.setattr(produce.analytics, "load", lambda: {})
+    monkeypatch.setattr(produce.analytics, "load", dict)
     monkeypatch.setattr(produce.schedule, "make_list", lambda cfg, h, now: ["hi", "en", "en"])
     monkeypatch.setattr(sys, "argv", ["produce", "--release"])
     with pytest.raises(SystemExit, match="1 video"):

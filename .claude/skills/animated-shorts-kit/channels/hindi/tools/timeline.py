@@ -19,6 +19,7 @@ Rules (profiles.json reference + animation sections):
 - outro: 3 s after the last word + the reference's end hold.
 """
 
+import itertools
 import json
 import re
 import sys
@@ -125,7 +126,7 @@ def build(script, words):
     fixed = True
     while fixed:  # split too-long shots at the word start nearest their middle
         fixed = False
-        for a, z in zip(bounds, bounds[1:]):
+        for a, z in itertools.pairwise(bounds):
             if z - a > mx:
                 mid = (a + z) // 2
                 cand = [f for f, _ in word_starts if a + mn <= f <= z - mn]
@@ -148,7 +149,7 @@ def build(script, words):
 
     whips_left = R["transitions"].get("whip", 0)
     shots = []
-    for n, (a, z) in enumerate(zip(bounds, bounds[1:])):
+    for n, (a, z) in enumerate(itertools.pairwise(bounds)):
         bi = beat_at(a)
         s = sc[bi]
         move = s.get("move", "drift")
@@ -195,7 +196,7 @@ def build(script, words):
         return next(x["end_f"] for x in shots if x["start_f"] <= f < x["end_f"])
 
     # ---- captions
-    lo, hi = R["caption"]["words_per_chunk"]
+    _lo, hi = R["caption"]["words_per_chunk"]
     caps = []
     for b in wb:
         for ch in chunks(b["words"], hi):

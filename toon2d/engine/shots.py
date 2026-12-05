@@ -1,12 +1,15 @@
 """Shot library. Each shot is built from its story.json spec + timeline, and drawn per frame:
 world (cached background + actors + world props) -> lighting -> overlays -> grade -> screen overlays."""
 
-import math, random
+import math
+import random
+
 import skia
+
+from .fx import bubble, caption, lower_third, number_badge, poplabel, ring, stamp, tag, typed  # noqa: F401 (render.py: SH.caption)
 from .kit import *
+from .props import DOCS, arrow, draw_prop, sleeve
 from .sets import SETS
-from .props import DOCS, draw_prop, sleeve, arrow
-from .fx import poplabel, stamp, tag, lower_third, typed, ring, bubble, number_badge, caption  # noqa: F401 (render.py: SH.caption)
 
 PADX, PADY = (420, 700) if PORTRAIT else (420, 260)  # portrait sees taller world strips
 LABEL_SLOTS = [(330, -5), (560, 4), (780, -3), (200, 5)]
@@ -30,7 +33,7 @@ class Actor:
         self.s = d.get("s", s)
         self.face = d.get("face", face)
         self.ph = (sum(map(ord, d["id"])) % 17) / 3.0
-        self.base = dict(pose=d.get("pose", "idle"), emotion=d.get("emotion", "neutral"), face=self.face)
+        self.base = {"pose": d.get("pose", "idle"), "emotion": d.get("emotion", "neutral"), "face": self.face}
         self.beats = sorted(
             [dict(b, t=shot.cue(b.get("at"))) for b in shot.spec.get("beats", []) if b.get("who", d["id"]) == d["id"]]
             + [dict(b, t=shot.cue(b.get("at"))) for b in d.get("beats", [])],
@@ -562,7 +565,7 @@ class Table(Shot):
         return 1.08
 
     def camera(self, u):
-        z, fx, fy, r = super().camera(u)
+        z, fx, fy, _r = super().camera(u)
         return z, fx, fy, 0.0
 
 
@@ -657,7 +660,7 @@ class Chart(Shot):
         self.ct = self.cue(self.ch.get("at"), 0.08)
         if self.spec.get("who"):
             px, py, ps, pf = (1260, 1400, 0.8, -0.7) if PORTRAIT else (140, 1060, 0.95, 0.7)
-            d = dict(id=self.spec["who"], x=px, face=pf, pose=self.spec.get("pose", "point"), emotion=self.spec.get("emotion", "confident"))
+            d = {"id": self.spec["who"], "x": px, "face": pf, "pose": self.spec.get("pose", "point"), "emotion": self.spec.get("emotion", "confident")}
             self.actors.append(Actor(self, d, px, py, ps, pf))
         self.events.append(("tick", self.ct))
 
@@ -873,9 +876,12 @@ class ListItem(Shot):
         self.setname = "void"
         self.night = False
         if self.spec.get("who"):
-            d = dict(
-                id=self.spec["who"], emotion=self.spec.get("emotion", "confident"), pose=self.spec.get("pose", "explain"), beats=self.spec.get("char_beats", [])
-            )
+            d = {
+                "id": self.spec["who"],
+                "emotion": self.spec.get("emotion", "confident"),
+                "pose": self.spec.get("pose", "explain"),
+                "beats": self.spec.get("char_beats", []),
+            }
             if PORTRAIT:
                 self.actors.append(Actor(self, d, 960, PFLOOR, 0.85, -0.3))
             else:
@@ -943,13 +949,13 @@ class Versus(Shot):
             for fy in (480, 1440):
                 c.drawRect(skia.Rect(-900, fy, W + 900, fy + (65 if fy < 545 else 400)), fp((0, 0, 0), 40))
                 line(c, -900, fy, W + 900, fy, LW)
-            self.info = dict(floor=1440, ambient=None, lights=[], bulbs=[])
+            self.info = {"floor": 1440, "ambient": None, "lights": [], "bulbs": []}
             return
         c.drawRect(skia.Rect(-900, -700, 960, H + 700), fp(lc))
         c.drawRect(skia.Rect(960, -700, W + 900, H + 700), fp(rc))
         c.drawRect(skia.Rect(-900, 1000, W + 900, H + 700), fp((0, 0, 0), 40))
         line(c, -900, 1000, W + 900, 1000, LW)
-        self.info = dict(floor=1000, ambient=None, lights=[], bulbs=[])
+        self.info = {"floor": 1000, "ambient": None, "lights": [], "bulbs": []}
 
     def world(self, c, t):
         self.draw_bg(c)
@@ -1006,19 +1012,19 @@ class Crowd(Shot):
             y = y0 + row * dy
             s = (0.40 + row * 0.07) if PORTRAIT else 0.42 + row * 0.1
             look = make_look(
-                dict(
-                    skin=r.choice(list(SKINS)),
-                    outfit=r.choice(['suit', 'hoodie', 'tshirt', 'dress']),
-                    color=r.choice(palette),
-                    hair=r.choice(['short', 'slick', 'bun', 'long', 'curly', 'bald']),
-                    hair_col=r.choice(['#1C1B22', '#6B4A2A', '#C9A04A', '#8A8A92']),
-                )
+                {
+                    "skin": r.choice(list(SKINS)),
+                    "outfit": r.choice(['suit', 'hoodie', 'tshirt', 'dress']),
+                    "color": r.choice(palette),
+                    "hair": r.choice(['short', 'slick', 'bun', 'long', 'curly', 'bald']),
+                    "hair_col": r.choice(['#1C1B22', '#6B4A2A', '#C9A04A', '#8A8A92']),
+                }
             )
             self.people.append((x, y, s, look, r.uniform(-0.6, 0.6), r.uniform(0, 6)))
         hid = self.spec.get("highlight")
         self.hl = None
         if hid:
-            self.hl = dict(t=self.cue(self.spec.get("at"), 0.5))
+            self.hl = {"t": self.cue(self.spec.get("at"), 0.5)}
             mid = len(self.people) // 2 + per // 2
             x, y, s, _, f, ph = self.people[min(mid, n - 1)]
             self.people[min(mid, n - 1)] = (x, y, s, self.cast[hid], f, ph)
@@ -1064,22 +1070,22 @@ class Crowd(Shot):
         return [960, 800]
 
 
-KINDS = dict(
-    wide=Wide,
-    dialogue=Wide,
-    walk=Walk,
-    closeup=Closeup,
-    title=Title,
-    skyline=Skyline,
-    table=Table,
-    map=Map,
-    chart=Chart,
-    counter=Counter,
-    icon=Icon,
-    list=ListItem,
-    versus=Versus,
-    crowd=Crowd,
-)
+KINDS = {
+    "wide": Wide,
+    "dialogue": Wide,
+    "walk": Walk,
+    "closeup": Closeup,
+    "title": Title,
+    "skyline": Skyline,
+    "table": Table,
+    "map": Map,
+    "chart": Chart,
+    "counter": Counter,
+    "icon": Icon,
+    "list": ListItem,
+    "versus": Versus,
+    "crowd": Crowd,
+}
 
 
 def build(sh, tl, cast, env):

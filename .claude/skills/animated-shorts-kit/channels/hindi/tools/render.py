@@ -16,17 +16,15 @@ Fonts (OFL, from github.com/google/fonts): Baloo2[wght].ttf, Poppins-ExtraBold.t
 import math
 import random
 import subprocess
-
-import face_avoid
-import outro as outro_card
 import sys
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
+import face_avoid
+import outro as outro_card
 from cast import sprite
 from common import load
+from PIL import Image, ImageDraw, ImageFont
 
 LIGHT = {
     "day": None,
@@ -46,12 +44,14 @@ CREAM = (255, 246, 227)
 class Fonts:
     def __init__(self, d):
         self.dir = Path(d)
+        self._cache = {}
 
-    @lru_cache(maxsize=64)
     def get(self, size, weight="ExtraBold"):
-        f = ImageFont.truetype(str(self.dir / "Baloo2[wght].ttf"), size)
-        f.set_variation_by_name(weight)
-        return f
+        if (size, weight) not in self._cache:
+            f = ImageFont.truetype(str(self.dir / "Baloo2[wght].ttf"), size)
+            f.set_variation_by_name(weight)
+            self._cache[size, weight] = f
+        return self._cache[size, weight]
 
 
 # ---------------------------------------------------------------- placeholder sets

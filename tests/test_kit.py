@@ -69,7 +69,7 @@ def test_skill_is_the_single_head_skill():
 
 
 def test_sample_plan_compiles_in_both_languages(vdir, plan):
-    files, problems, warnings = planc.compile_plan(plan, vdir)
+    files, problems, _warnings = planc.compile_plan(plan, vdir)
     assert problems == [] and files
     assert set(files) >= {"stage.ts", "takes.ts", "set.tsx", "solids.ts", "look.ts", "tsconfig.json", "keymap.json", "sfx.json"}
     km = json.loads(files["keymap.json"])
@@ -109,7 +109,7 @@ def test_give_is_shown_hand_to_hand(vdir, plan):
     a, b = (q["role"] for q in p["beats"][i]["people"][:2])
     p["beats"][i]["give"] = {"from": a, "to": b, "item": "money", "at": "start"}  # a word, not an id: mapped to cash
     p["beats"][i]["props"] = [{"name": "cash", "model": "thing/cash", "at": "back"}]
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [] and files
     clean = json.loads(files["plan.json"])["beats"][i]
     assert clean["give"]["item"] == "cash" and clean["props"] == []
@@ -328,7 +328,7 @@ def test_gate_report_becomes_failures(tmp_path, monkeypatch):
 
 def test_waiver_counts_checked_frames_not_points():
     """the gate prints one entry per failing face point: "CROP x12 f1012-1014" is 2 checked frames, a glitch"""
-    f = lambda kind, n, f0, f1: {"kind": kind, "n": n, "f0": f0, "f1": f1}  # noqa: E731
+    f = lambda kind, n, f0, f1: {"kind": kind, "n": n, "f0": f0, "f1": f1}
     assert studio._frames(f("CROP", 12, 1012, 1014)) == 2  # framing gates check every 2nd frame
     assert studio._frames(f("CROP", 12, 1000, 1040)) == 12  # a long stretch is never a glitch
     assert studio._frames(f("FLOOR", 3, 0, 2)) == 3  # FLOOR checks every frame
@@ -347,7 +347,7 @@ def test_sample_plan_passes_the_kit_gates(tmp_path, sample, plan):
         files, problems, _ = planc.compile_plan(plan, vdir)
         assert not problems
         planc.write(files, vdir)
-        ok, report, fails = studio.gates(vid, vdir)
+        ok, _report, fails = studio.gates(vid, vdir)
         assert ok, fails
     finally:
         import shutil
@@ -425,7 +425,7 @@ def test_top_down_inserts_are_for_props_only(vdir, plan):
     cam = p["beats"][2]["camera"]
     cam[0].update({"on": ["prop:basket"], "size": "CU", "height": 75})
     cam[1].update({"height": 75})  # on the shopper: clamped
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == []
     takes = files["takes.ts"]
     assert "'prop:basket', 'CU', " in takes.replace('"', "'") and ", 75.0, " in takes
@@ -466,7 +466,7 @@ def test_lying_down_is_an_action_framed_from_above(vdir, plan):
     assert "lie" in planc.ACTS
     p = copy.deepcopy(plan)
     p["beats"][2]["people"][0]["acts"] = [["start", "lie", "closed"]]
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [] and "'lie', 'closed'" in files["stage.ts"]
     keys = [l for l in files["takes.ts"].splitlines() if "K(R.b03" in l]
     assert keys and all(", 12.0, " in k for k in keys)

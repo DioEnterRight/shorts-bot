@@ -1,9 +1,9 @@
 """Brain: Claude Code (your subscription) writes the script + storyboard for the chosen idea."""
 
+import itertools
 import json
-import re
-
 import os
+import re
 
 from . import freellm, languages, variants
 from .common import DATA, ROOT, load_config, log, norm_text, now_ist, run, skill_text
@@ -169,7 +169,7 @@ def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
         except ValueError:
             w = {}
         why = str(w.get("result") or "").strip()
-        if w.get("api_error_status") == 429 or re.search(r"\blimit\b", why, re.I):
+        if w.get("api_error_status") == 429 or re.search(r"\blimit\b", why, re.IGNORECASE):
             _limit_hit(why or "HTTP 429")
         raise RuntimeError(f"Claude Code call failed: {why[:200]}" if why else "Claude Code call failed (check CLAUDE_CODE_OAUTH_TOKEN or usage limits)")
     wrapper = json.loads(res.stdout)
@@ -207,7 +207,7 @@ def validate(s, cfg, lp, theme="explainer"):
         for k in [k for k in sc if k not in ("line", "visual", "overlay", "emphasis") + (("caption",) if lp["code"] == "hi" else ())]:
             del sc[k]
     visuals = [norm_text(sc["visual"]) for sc in scenes]
-    if any(a == b for a, b in zip(visuals, visuals[1:])):
+    if any(a == b for a, b in itertools.pairwise(visuals)):
         raise ValueError("Two consecutive scenes have the same visual")
     overlays = [sc for sc in scenes if sc["overlay"]]
     for sc in overlays[4:]:

@@ -50,7 +50,7 @@ def test_schedules():
 
 def test_idle_post_runs_stop_at_the_gate():
     st = steps(load("post-video.yml"))
-    gate = [i for i, x in enumerate(st) if x.get("id") == "gate"][0]
+    gate = next(i for i, x in enumerate(st) if x.get("id") == "gate")
     assert "pipeline.schedule" in st[gate]["run"]
     assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
 
@@ -114,7 +114,7 @@ def test_make_chains_itself_only_while_videos_are_needed():
     wf = load("make-video.yml")
     assert wf[True]["workflow_dispatch"]["inputs"]["chain"]["default"] is False
     gate = wf["jobs"]["gate"]
-    assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in [s for s in gate["steps"] if s.get("id") == "gate"][0]["if"]
+    assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in next(s for s in gate["steps"] if s.get("id") == "gate")["if"]
     assert "!inputs.chain" in wf["jobs"]["make"]["env"]["TEST"]
     st = steps(wf)
     names = [s.get("name", "") for s in st]
@@ -133,9 +133,9 @@ def test_post_can_be_started_like_the_timer():
     wf = load("post-video.yml")
     assert wf[True]["workflow_dispatch"]["inputs"]["scheduled"]["default"] is False
     st = steps(wf)
-    gate = [s for s in st if s.get("id") == "gate"][0]["run"]
+    gate = next(s for s in st if s.get("id") == "gate")["run"]
     assert 'inputs.scheduled }}" != "true"' in gate and "python -m pipeline.schedule" in gate
-    post = [s for s in st if "pipeline.publish" in s.get("run", "")][0]["run"]
+    post = next(s for s in st if "pipeline.publish" in s.get("run", ""))["run"]
     assert "!inputs.scheduled && '--now'" in post
-    chain = [s for s in steps(load("make-video.yml")) if s.get("name") == "Chain the next Make while uploads still need videos"][0]["run"]
+    chain = next(s for s in steps(load("make-video.yml")) if s.get("name") == "Chain the next Make while uploads still need videos")["run"]
     assert "gh workflow run post-video.yml" in chain and "-f scheduled=true" in chain

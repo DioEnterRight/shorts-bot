@@ -15,7 +15,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-
 from common import load, tokens
 from tts_text import tts_text
 
@@ -49,7 +48,7 @@ def main(argv):
         ph = k.tokenizer.phonemize(text, "hi")
         if "(en)" in ph:
             raise SystemExit(f"beat {i + 1}: English phonemes leaked into the Hindi voice: {ph}")
-        y, sr = k.create(ph, voice=opt.get("--voice", "hm_omega"), speed=speed, is_phonemes=True)
+        y, _sr = k.create(ph, voice=opt.get("--voice", "hm_omega"), speed=speed, is_phonemes=True)
         y = np.asarray(y, np.float32)
         idx = np.where(np.abs(y) > 0.01)[0]
         y = y[max(0, idx[0] - int(0.02 * SR)) : idx[-1] + int(0.04 * SR)]

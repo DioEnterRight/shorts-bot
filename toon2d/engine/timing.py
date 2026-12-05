@@ -2,11 +2,16 @@
 Primary: sherpa-onnx Parakeet word timestamps aligned to the script text.
 Fallback (no model): energy-based speech detection + syllable-proportional placement snapped to pauses."""
 
-import os, re, subprocess, difflib
+import difflib
+import itertools
+import os
+import re
+import subprocess
+
 import numpy as np
 
 SPLIT = re.compile(r"(?<=[.!?…])[\"”’)]*\s+")
-ABBR = re.compile(r"\b(Mr|Mrs|Ms|Dr|St|vs|Jr|Sr|U\.S|e\.g|i\.e|No|Inc|Co|Mt)\.$", re.I)
+ABBR = re.compile(r"\b(Mr|Mrs|Ms|Dr|St|vs|Jr|Sr|U\.S|e\.g|i\.e|No|Inc|Co|Mt)\.$", re.IGNORECASE)
 
 
 def sentences(text):
@@ -109,14 +114,14 @@ def asr_words(x, sr, model):
         t = c_
     cuts.append(L)
     words = []
-    for a, b in zip(cuts, cuts[1:]):
+    for a, b in itertools.pairwise(cuts):
         st = rec.create_stream()
         st.accept_waveform(sr, x[int(a * sr) : int(b * sr)])
         rec.decode_stream(st)
         r = st.result
         cur = None
         for tok, ts in zip(r.tokens, r.timestamps):
-            new = tok.startswith(" ") or tok.startswith("▁") or cur is None
+            new = tok.startswith((" ", "▁")) or cur is None
             piece = tok.replace("▁", " ").strip()
             if not piece:
                 continue
@@ -193,12 +198,18 @@ def align(script_sents, audio_path):
         nxt = times[ks[-1] + 1] if ks[-1] + 1 < len(times) else L
         t1 = max(tl + 0.15, min(t1, nxt - 0.02))
         out.append(
-            dict(i=i, text=s, start=round(max(0, t0 - 0.06), 3), end=round(t1, 3), words=[dict(w=sw[k][1], n=norm(sw[k][1]), t=round(times[k], 3)) for k in ks])
+            {
+                "i": i,
+                "text": s,
+                "start": round(max(0, t0 - 0.06), 3),
+                "end": round(t1, 3),
+                "words": [{"w": sw[k][1], "n": norm(sw[k][1]), "t": round(times[k], 3)} for k in ks],
+            }
         )
     if method == "fallback":  # snap sentence starts to speech onsets near the estimate
         for s in out:
             j = int(s["start"] / hop)
-            for d in range(0, 60):
+            for d in range(60):
                 for jj in (j - d, j + d):
                     if 0 < jj < len(on) and on[jj] and not on[jj - 1]:
                         s["start"] = round(jj * hop - 0.04, 3)
@@ -206,4 +217,4 @@ def align(script_sents, audio_path):
                 else:
                     continue
                 break
-    return dict(duration=round(L, 3), method=method, matched=round(matched, 3), sentences=out)
+    return {"duration": round(L, 3), "method": method, "matched": round(matched, 3), "sentences": out}
