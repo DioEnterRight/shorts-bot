@@ -3697,6 +3697,32 @@
       "tag": "vid-20261205-221735-en-why-a-baker-s-dozen-is-thirt",
       "status": "queued",
       "created": "2026-12-06T00:13+05:30"
+    },
+    {
+      "id": "20261206-001537-en-the-gillette-free-razor-myth",
+      "title": "The Razor Giveaway That Never Happened",
+      "topic": "The Gillette free razor myth",
+      "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "Gillette's first razor wasn't free. It cost five dollars.",
+      "duration": 72.17,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "versus",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261206-001537-en-the-gillette-free-razor-myth",
+      "status": "queued",
+      "created": "2026-12-06T01:16+05:30"
     }
   ],
   "version": 2,

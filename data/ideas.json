@@ -1785,6 +1785,24 @@
       "video_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
       "status": "produced",
       "created": "2026-12-06T00:13+05:30"
+    },
+    {
+      "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",
+      "question": "Did Gillette really give away razors to sell blades?",
+      "hook": "Gillette never gave away its first razors for free.",
+      "angle": "It flips a business-class cliché by showing the early, pricey $5 razor next to an ordinary worker's pay. It frames the free-razor idea as a later tactic. This one needs a search to confirm the specifics before scripting.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "versus",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-001537-en-the-gillette-free-razor-myth",
+      "status": "produced",
+      "created": "2026-12-06T01:16+05:30"
     }
   ],
   "backlog": [
@@ -2297,43 +2315,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",
-      "title": "The Razor Giveaway That Never Happened",
-      "question": "Did Gillette really give away razors to sell blades?",
-      "hook": "Gillette never gave away its first razors for free.",
-      "angle": "It flips a business-class cliché by showing the early, pricey $5 razor next to an ordinary worker's pay. It frames the free-razor idea as a later tactic. This one needs a search to confirm the specifics before scripting.",
-      "why_care": "It's a favourite business-school story that most people repeat wrong.",
-      "payoff": "Everyone tells the story of the free razor. The first one cost a week's wages.",
-      "visual_moments": [
-        "A shop window with a razor at five dollars and a worker staring at his pay envelope",
-        "A giant razor on a scale balanced against a week's wages",
-        "A shopkeeper tearing up the 'free razor' sign"
-      ],
-      "fact_status": "disputed",
-      "category": "business",
-      "format": "explainer",
-      "series": "Business Myths Debunked",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "the_detective",
-        "structure": "versus",
-        "hook": "how_question",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (business-history commentary, to be verified in search before the script is written)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T14:30+05:30"
     },
     {
       "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
