@@ -1821,6 +1821,24 @@
       "video_id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
       "status": "produced",
       "created": "2026-12-06T02:46+05:30"
+    },
+    {
+      "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
+      "question": "Why do waiters leave mints with the check?",
+      "hook": "Two small mints made diners tip noticeably more.",
+      "angle": "It is a tiny diner story: same food, same waiter, one change on the saucer. The study shows one mint lifted tips a little and two lifted them much more.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-024752-en-the-two-mint-tip-trick",
+      "status": "produced",
+      "created": "2026-12-06T03:58+05:30"
     }
   ],
   "backlog": [
@@ -2303,43 +2321,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
-      "title": "Two Mints Beat One",
-      "question": "Why do waiters leave mints with the check?",
-      "hook": "Two small mints made diners tip noticeably more.",
-      "angle": "It is a tiny diner story: same food, same waiter, one change on the saucer. The study shows one mint lifted tips a little and two lifted them much more.",
-      "why_care": "It shows how a tiny gift triggers the pull to give something back.",
-      "payoff": "Two mints cost pennies, and the tip grew by far more.",
-      "visual_moments": [
-        "A diner table with a check and a saucer, then one mint, then two",
-        "A tip jar growing taller in three steps",
-        "A waiter winking as a giant mint rolls across the counter"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Brain Bugs and Your Wallet",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "cautionary",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen (Strohmetz, Rind, Fisher and Lynn, 2002, Journal of Applied Social Psychology)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T14:30+05:30"
     },
     {
       "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",

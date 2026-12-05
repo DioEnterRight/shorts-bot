@@ -3756,6 +3756,32 @@
       "tag": "vid-20261206-011744-hi-why-smaller-luxury-bags-cost",
       "status": "queued",
       "created": "2026-12-06T02:46+05:30"
+    },
+    {
+      "id": "20261206-024752-en-the-two-mint-tip-trick",
+      "title": "Why Waiters Leave Two Mints With The Check",
+      "topic": "The Two Mint Tip Trick",
+      "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "Two tiny mints on a diner tray boosted tips by twenty-one percent.",
+      "duration": 52.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261206-024752-en-the-two-mint-tip-trick",
+      "status": "queued",
+      "created": "2026-12-06T03:58+05:30"
     }
   ],
   "version": 2,
