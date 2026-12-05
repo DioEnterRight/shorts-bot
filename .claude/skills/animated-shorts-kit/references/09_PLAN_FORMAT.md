@@ -67,7 +67,7 @@ Exactly one beat per script line, in order.
 5. **Vary sizes**: hook MS/MCU → FS/WS reveal → two-shot → MCU reaction → close on the key prop. Groups of 3+ people: FS, not WS (WS makes them tiny).
 6. **Frame props with a person** (`"on": ["hero", "prop:gold"]`) unless the prop IS the hero object; a prop alone at MS fills the frame.
 7. **Continuity inside a take**: a person who stays at the same spot keeps the slot where they ended (after a walk, their new slot). Add new people in free slots, not on top of others.
-8. **Faces**: nobody in front of the subject (front slots block people behind them), no face cut by the frame, camera never inside walls — indoors (grocery_inside, workshop) stay at MS/MCU for groups, FS only for one person.
+8. **Faces**: nobody and no prop in front of a face (front slots block people behind them; a machine, press, sign or board in a front slot hides the face of whoever stands behind it, M61), no face cut by the frame, camera never inside walls — indoors (grocery_inside, workshop) stay at MS/MCU for groups, FS only for one person.
 9. **Hook beat**: the strangest image of the story, framed MS or MCU, someone looks at the camera or does the strange action.
 10. **Last beat**: the payoff lands on the final word (a push-in, a sting, the twist prop).
 11. Cartoon magic is fine (a chair becomes a cart). Original characters only; no real logos.

@@ -5,7 +5,8 @@
 //   CROP   subject head/face partly outside the frame (unless the setup is marked ecu)
 //   HANDS  'arms:' subject hands outside the frame         FEET  FS/WS subject feet outside the frame
 //   SIZE   subject smaller/larger than its target size     OFFC  subject centre off its screen placement
-//   OCCL   subject face/centre hidden behind set geometry, a cart or another person in front
+//   OCCL   subject face/centre/mouth hidden behind set geometry, a cart or another person in front; a still non-subject
+//          face in the frame hidden behind a plan prop
 //   CAMIN  camera inside set geometry / under the floor    CAPT  CU/MCU eyes or mouth under the caption band
 //   SIGN   a text sign sharp in the eye zone (or very big)  EDGE  a standing non-subject face half cut by the frame edge
 //   FGBLOCK a non-subject in the foreground covering the subject; OCCL by passing people only counts if it lasts >= 5 frames
@@ -89,7 +90,8 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
           const cx = (P(q.cheekR).x + P(q.cheekL).x) / 2; if (Math.abs(cx - (s.sx ?? 0)) > 0.3) add('OFFC', `${arg} head centre x=${cx.toFixed(2)}`); }
         if (s.size === 'CU' || s.size === 'MCU') for (const [n, v] of [['eyes', q.eyes], ['mouth', q.mouth]] as [string, THREE.Vector3][]) { const y = P(v).y; if (y > -0.47 && y < -0.34) add('CAPT', `${arg} ${n} under caption (y=${y.toFixed(2)})`); }
         // occlusion of the face
-        for (const v of [q.eyes, q.head, q.cheekL.clone().lerp(q.head, 0.35), q.cheekR.clone().lerp(q.head, 0.35)]) {   // centre + both sides of the face
+        // centre + both sides of the face + the mouth (a machine hopper over the mouth and jaw passed with eyes-only points, M61)
+        for (const v of [q.eyes, q.head, q.cheekL.clone().lerp(q.head, 0.35), q.cheekR.clone().lerp(q.head, 0.35), q.mouth]) {
           for (const b of [...SET, ...CARS, ...MET]) if (!inside(V3v(st.people[i].p), b, 0.02) && segHits(c.p, v, b)) { add('OCCL', `${arg} face behind ${b[6]}`); break; }
           st.carts.forEach((ct, j) => { if (segHits(c.p, v, cartBoxOf(ct), 0.25)) add('OCCL', `${arg} face behind cart ${j}`); });
         }
@@ -126,14 +128,18 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
       const central = Math.abs(n.x) < 0.55 && n.y > -0.3 && n.y < 0.6, big = 1.0 / (d * Math.tan(c.fov * Math.PI / 360) * ASPECT) > 0.6;   // the eye zone / a sign wider than 30 % of the frame
       const loud = name === 'COFFEE' && 1.3 / (d * Math.tan(c.fov * Math.PI / 360) * ASPECT) > 0.2 && coc < (central ? 14 : 14);   /* the big red COFFEE ad: must be out of frame or very soft */   // big red ad: soft in the corners, very soft near the centre   // the big red COFFEE ad (user complaint): not anywhere in frame unless very soft
       if (!hidden && ((coc < 6 && (central || big)) || loud) && !s.sub.includes('prop:' + name)) add('SIGN', `${name} sign sharp in the ${central ? 'centre' : 'frame'} (blur ${coc.toFixed(1)} px)`); }
-    // other people: a non-subject face half cut by the frame edge (EDGE), or a non-subject person in front of the subject
-    // covering a big part of the frame (FGBLOCK)
+    // other people: a non-subject face half cut by the frame edge (EDGE), a non-subject face in the frame hidden behind one
+    // of the plan's props (OCCL, M61: a vendor's face behind the machine hopper while the shot framed the machine), or a
+    // non-subject person in front of the subject covering a big part of the frame (FGBLOCK)
     { const fw = new THREE.Vector3(); cam.getWorldDirection(fw);
-      const subjD = c.anchor.clone().sub(c.p).dot(fw);
+      const subjD = c.anchor.clone().sub(c.p).dot(fw), PROPS = SET.filter((b) => b[6].startsWith('prop '));
       st.people.forEach((o, j) => { if (subjChars.has(j)) return; const r = charPts(o, f, c.p, vel[j]); const dz = r.head.clone().sub(c.p).dot(fw); if (dz < 0.1) return;
         const pts = [r.top, r.chin, r.cheekL, r.cheekR].map(P), nin = pts.filter((n) => isIn(n)).length;
         const still = !vel[j] || Math.hypot(vel[j]!.x, vel[j]!.z) < 0.004;   // walkers entering / leaving the frame are fine
         if (still && nin > 0 && nin < 4 && dz < subjD * 1.6) add('EDGE', `${o.who} face cut by the frame edge`);
+        if (still && !o.bg && [r.eyes, r.mouth].every((v) => isIn(P(v), 0.02))) {
+          const pb = PROPS.find((b) => !inside(V3v(o.p), b, 0.02) && [r.eyes, r.mouth].some((v) => segHits(c.p, v, b)));
+          if (pb) add('OCCL', `${o.who} face behind ${pb[6]} (in the frame, not the subject)`); }
         if (dz < subjD - 0.3 && !(o.bg && dz > 8)) { const ys = [r.top, r.feet].map(P), xs = [r.cheekL, r.cheekR].map(P); const x0 = Math.max(-1, Math.min(xs[0].x, xs[1].x)), x1 = Math.min(1, Math.max(xs[0].x, xs[1].x)), y0 = Math.max(-1, ys[1].y), y1 = Math.min(1, ys[0].y);
           const area = Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / 4, an = P(c.anchor), covers = an.x > x0 && an.x < x1 && an.y > y0 && an.y < y1;
           if (area > 0.12 && covers) add('FGBLOCK', `${o.who} in the foreground covers the subject (${(area * 100).toFixed(0)}% of the frame)`); } }); }

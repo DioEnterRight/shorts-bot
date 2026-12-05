@@ -226,6 +226,31 @@ def test_autofix_changes_only_failing_keys_and_climbs_from_the_best_state():
     assert plan["beats"][0]["people"][0]["at"] != "left"
 
 
+def test_a_face_behind_a_prop_looks_over_it_then_moves_the_person():
+    """M61 (popcorn video 2026-12-05): the shot framed the machine and the vendor's face sat behind its hopper. The gate
+    now names that face; the repair looks over the prop first, and when that is used up the hidden person moves."""
+    plan = {
+        "cast": {"vendor": "woman"},
+        "beats": [
+            {
+                "spot": "grocery_front",
+                "people": [{"role": "vendor", "at": "left"}],
+                "props": [{"name": "popper", "model": "thing/machine", "at": "front_left"}],
+                "camera": [{"at": "start", "on": ["prop:popper"], "size": "MS", "angle": 0, "height": 2, "fov": 40}],
+            }
+        ],
+    }
+    f = {"kind": "OCCL", "key": "b010", "beat": 1, "cam": 1, "n": 71, "msg": "woman face behind prop popper (in the frame, not the subject)"}
+    assert studio._cam_tries(f)[0] == "over"
+    tries = {}
+    assert studio.autofix(plan, [f], tries, planc.SPOTS)
+    key = plan["beats"][0]["camera"][0]
+    assert key["height"] == 14 and key["on"] == ["prop:popper"]  # first try: the camera looks over the hopper
+    for _ in range(10):
+        studio.autofix(plan, [f], tries, planc.SPOTS)
+    assert plan["beats"][0]["people"][0]["at"] not in ("left", "front_left")  # tries used up: the vendor steps aside
+
+
 def test_logic_failures_move_the_person():
     plan = {
         "cast": {"a": "man", "b": "kid"},

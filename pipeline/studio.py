@@ -354,7 +354,7 @@ GATE_HELP = {
     "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
     "CAMFACE": "the camera is too close to a face: bigger size",
     "CROP": "a face is cut by the frame: bigger size or other angle",
-    "OCCL": "the subject is hidden behind something: other angle",
+    "OCCL": "a face is hidden behind something: other angle, a higher camera or other slots",
     "FGBLOCK": "someone in front covers the subject: other angle or slots",
 }
 
