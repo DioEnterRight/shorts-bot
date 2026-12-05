@@ -541,6 +541,12 @@
       "video_id": "1MJ-AYnGQkU",
       "local_id": "20261205-022908-en-why-a-dollar-bill-survives-t",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T04:08:33+00:00",
+      "video_id": "OJ7kz9BTMjk",
+      "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -803,6 +809,10 @@
     {
       "ts": "2026-12-05T01:45:27+00:00",
       "local_id": "20261205-022908-en-why-a-dollar-bill-survives-t"
+    },
+    {
+      "ts": "2026-12-05T04:08:33+00:00",
+      "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs"
     }
   ],
   "attempts": [
@@ -1130,6 +1140,11 @@
       "ts": "2026-12-05T01:45:27+00:00",
       "local_id": "20261205-022908-en-why-a-dollar-bill-survives-t",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T04:08:33+00:00",
+      "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1410,5 +1425,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T01:45:27+00:00"
+  "last_reconcile": "2026-12-05T04:08:33+00:00"
 }

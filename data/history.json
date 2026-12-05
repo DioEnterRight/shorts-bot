@@ -3489,8 +3489,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261205-060417-en-lottery-jackpot-lump-sum-vs",
-      "status": "queued",
-      "created": "2026-12-05T07:49+05:30"
+      "status": "published",
+      "created": "2026-12-05T07:49+05:30",
+      "slot": "2026-12-05 09:36",
+      "ig_media_id": "17950252446360014",
+      "ig_link": "https://www.instagram.com/reel/DgjYmRwyISy/",
+      "ig_state": "posted",
+      "yt_video_id": "OJ7kz9BTMjk",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T09:38+05:30"
     }
   ],
   "version": 2,
