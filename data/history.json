@@ -377,7 +377,8 @@
       "ig_state": "posted",
       "yt_video_id": "TKRFzmXBeyI",
       "yt_state": "posted",
-      "published_at": "2026-11-21T16:07+05:30"
+      "published_at": "2026-11-21T16:07+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261122-044424-en-the-1963-salad-oil-swindle",
@@ -3588,8 +3589,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261205-125449-en-why-cinemas-profit-from-popc",
-      "status": "queued",
-      "created": "2026-12-05T14:30+05:30"
+      "status": "published",
+      "created": "2026-12-05T14:30+05:30",
+      "slot": "2026-12-05 16:48",
+      "ig_media_id": "18419161891085166",
+      "ig_link": "https://www.instagram.com/reel/DgkKCgYMziZ/",
+      "ig_state": "posted",
+      "yt_video_id": "Ytn2SD4ll2A",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T16:50+05:30"
     }
   ],
   "version": 2,

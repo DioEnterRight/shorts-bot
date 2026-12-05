@@ -559,6 +559,12 @@
       "video_id": "Ogc7CPSDxY0",
       "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T11:20:34+00:00",
+      "video_id": "Ytn2SD4ll2A",
+      "local_id": "20261205-125449-en-why-cinemas-profit-from-popc",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -833,6 +839,10 @@
     {
       "ts": "2026-12-05T08:56:30+00:00",
       "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn"
+    },
+    {
+      "ts": "2026-12-05T11:20:34+00:00",
+      "local_id": "20261205-125449-en-why-cinemas-profit-from-popc"
     }
   ],
   "attempts": [
@@ -1175,6 +1185,11 @@
       "ts": "2026-12-05T08:56:30+00:00",
       "local_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T11:20:34+00:00",
+      "local_id": "20261205-125449-en-why-cinemas-profit-from-popc",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1455,5 +1470,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T08:56:30+00:00"
+  "last_reconcile": "2026-12-05T11:20:34+00:00"
 }
