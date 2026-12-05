@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {LOOK_LIGHTS, LOOK_SKY, type Tod} from './look';
 
-const cache = new Map<string, THREE.Texture>();
+const cache = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.Texture>>();   // per renderer: a dissolve mounts a second canvas
 const V = new THREE.Vector3();
 
 function buildEnv(gl: THREE.WebGLRenderer, tod: Tod): THREE.Texture {
@@ -42,8 +42,9 @@ function buildEnv(gl: THREE.WebGLRenderer, tod: Tod): THREE.Texture {
 export const ReelEnv: React.FC<{tod: Tod; intensity?: number}> = ({tod, intensity = 0.85}) => {
   const {gl, scene} = useThree();
   React.useLayoutEffect(() => {
-    if (!cache.has(tod)) cache.set(tod, buildEnv(gl, tod));
-    scene.environment = cache.get(tod)!; (scene as any).environmentIntensity = intensity;
+    if (!cache.has(gl)) cache.set(gl, new Map());
+    const own = cache.get(gl)!; if (!own.has(tod)) own.set(tod, buildEnv(gl, tod));
+    scene.environment = own.get(tod)!; (scene as any).environmentIntensity = intensity;
   }, [gl, scene, tod, intensity]);
   return null;
 };

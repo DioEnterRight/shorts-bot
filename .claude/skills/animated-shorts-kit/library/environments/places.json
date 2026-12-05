@@ -4003,7 +4003,7 @@
   "indoor": false,
   "what": "reel look: snowy pine forest, log cabin with lit window, snow mounds and rocks, white mountains (use weather snow)",
   "ground": [
-   "grass",
+   "snow",
    "#eef3f8"
   ],
   "els": [
@@ -4113,7 +4113,7 @@
   "indoor": false,
   "what": "reel look: snowy pine forest, log cabin with lit window, snow mounds and rocks, white mountains (use weather snow)",
   "ground": [
-   "grass",
+   "snow",
    "#eef3f8"
   ],
   "els": [
@@ -4223,7 +4223,7 @@
   "indoor": false,
   "what": "reel look: Dutch brick town square, gable houses, town hall with clock tower, small cars, bikes, lamp, trees",
   "ground": [
-   "paved",
+   "brick",
    "#a8553a"
   ],
   "els": [
@@ -4325,7 +4325,7 @@
   "indoor": false,
   "what": "reel look: Dutch brick town square, gable houses, town hall with clock tower, small cars, bikes, lamp, trees",
   "ground": [
-   "paved",
+   "brick",
    "#a8553a"
   ],
   "els": [

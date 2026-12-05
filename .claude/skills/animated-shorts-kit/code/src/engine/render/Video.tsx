@@ -105,7 +105,7 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
   return (
     <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.25, far: 450}}>
       <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
-      {L.fog && <fog attach="fog" args={L.fog} />}
+      {L.fog && <fog attach="fog" args={REEL ? [L.fog[0], L.fog[1] * 2.5, L.fog[2] * 2.5] : L.fog} />}   {/* reel: light distance haze, not a white-out */}
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
       {REEL && <ReelEnv tod={tod} />}

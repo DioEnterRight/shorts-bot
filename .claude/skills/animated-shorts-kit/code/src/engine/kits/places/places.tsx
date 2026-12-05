@@ -29,17 +29,30 @@ const useReelGround = (kind: string, size: number, zoom = 1) => {
       c.colorSpace = i === 0 ? THREE.SRGBColorSpace : THREE.NoColorSpace; c.anisotropy = 8; c.needsUpdate = true; reelTex.set(key, c); }
     return reelTex.get(key)!; }), [c0, n0, k, size, zoom]);
 };
-/** the place's own ground (100 m: places sit 100 m apart, so neighbours never overlap) */
-const ReelGround: React.FC<{kind: string; wet?: boolean}> = ({kind, wet}) => {
-  const [map, normalMap] = useReelGround(kind, 100);
-  return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[100, 100]} />
-    <meshStandardMaterial map={map} normalMap={normalMap} normalScale={new THREE.Vector2(0.9, 0.9)} roughness={wet ? 0.25 : 0.93} metalness={0} /></mesh>;
+/** linear mean colour of each texture: the place's ground colour is kept (texture x colour / mean), so a place that
+ *  asked for dark asphalt, pink tiles or white snow still gets that colour with the photo's detail */
+const REEL_AVG: Record<string, V3> = {asphalt: [0.103, 0.101, 0.087], brick: [0.13, 0.092, 0.055], cobble: [0.282, 0.222, 0.146], concrete: [0.398, 0.23, 0.115],
+  dirt2: [0.2, 0.126, 0.037], dirt: [0.496, 0.251, 0.106], field: [0.083, 0.046, 0.0046], floor_wood: [0.228, 0.112, 0.045], grass: [0.32, 0.225, 0.085],
+  gravel: [0.404, 0.38, 0.319], paved: [0.081, 0.064, 0.05], planks: [0.179, 0.032, 0.0034], sand: [0.226, 0.166, 0.095], snow: [0.375, 0.374, 0.386], tiles: [0.349, 0.276, 0.196]};
+const reelTint = (kind: string, c: string) => { const m = REEL_AVG[reelKind(kind)], t = new THREE.Color(c);   // THREE.Color = linear
+  const k = (x: number, a: number) => Math.min(3, Math.max(0.15, Math.pow(x / Math.max(a, 0.004), 0.85)));
+  return new THREE.Color(k(t.r, m[0]), k(t.g, m[1]), k(t.b, m[2])); };
+/** the place's own ground: half the gap to the nearest other place (max 100 m), so neighbours never overlap */
+const HALF: Record<string, number> = {};
+const groundHalf = (n: string) => { if (HALF[n] === undefined) { const p = PLACE[n].p; let d = 100;
+  for (const [k, q] of Object.entries(PLACE)) if (k !== n) d = Math.min(d, Math.max(Math.abs(q.p[0] - p[0]), Math.abs(q.p[2] - p[2])));
+  HALF[n] = Math.max(25, Math.min(50, d / 2)); } return HALF[n]; };
+const ReelGround: React.FC<{kind: string; c: string; half: number; wet?: boolean}> = ({kind, c, half, wet}) => {
+  const [map, normalMap] = useReelGround(kind, half * 2);
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[half * 2, half * 2]} />
+    <meshStandardMaterial map={map} normalMap={normalMap} normalScale={new THREE.Vector2(0.9, 0.9)} color={reelTint(kind, c)} roughness={wet ? 0.25 : 0.93} metalness={0} /></mesh>;
 };
-/** one far ground under the camera out to the haze (the reels never show the world's edge): nearest place's texture, coarser */
-const FarGround: React.FC<{kind: string; at: THREE.Vector3}> = ({kind, at}) => {
+/** one far ground under the camera out to the haze (the reels never show the world's edge): the nearest place's texture,
+ *  coarser; none when that place is indoors, has no ground of its own (pits, steps) or has a sea (the ocean sits below it) */
+const FarGround: React.FC<{kind: string; c: string; at: THREE.Vector3}> = ({kind, c, at}) => {
   const [map, normalMap] = useReelGround(kind, 600, 3);
   return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[Math.round(at.x / 50) * 50, -0.05, Math.round(at.z / 50) * 50]} receiveShadow><planeGeometry args={[600, 600]} />
-    <meshStandardMaterial map={map} normalMap={normalMap} roughness={0.95} /></mesh>;
+    <meshStandardMaterial map={map} normalMap={normalMap} color={reelTint(kind, c)} roughness={0.95} /></mesh>;
 };
 
 type El = Record<string, any> & {el: string};
@@ -359,13 +372,14 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
 export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3; weather?: boolean}> = ({names, tod, f, cam, weather}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
-    {gk !== 'none' && STYLE === 'reel' && <ReelGround kind={gk} wet={P.wet} />}
+    {gk !== 'none' && STYLE === 'reel' && <ReelGround kind={gk} c={gc} half={groundHalf(n)} wet={P.wet} />}
     {gk !== 'none' && STYLE !== 'reel' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} ref={(m: THREE.MeshToonMaterial | null) => { if (m && P.wet) m.userData.gloss = 0.9; }} /></mesh>}   {/* wet: rain-slick street (blueprint G10): toon specular + sky sheen via the premium patch */}
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
-  {STYLE === 'reel' && cam && (() => { const near = names.map((n) => PLACE[n]).filter((P) => P.ground[0] !== 'none' && !P.indoor)
+  {STYLE === 'reel' && cam && (() => { const near = names.map((n) => PLACE[n])
     .sort((a, b) => Math.hypot(a.p[0] - cam.x, a.p[2] - cam.z) - Math.hypot(b.p[0] - cam.x, b.p[2] - cam.z))[0];
-    return near ? <FarGround kind={near.ground[0]} at={cam} /> : null; })()}
+    return near && near.ground[0] !== 'none' && !near.indoor && !near.els.some((e) => e.el === 'sea' || e.el === 'room')
+      ? <FarGround kind={near.ground[0]} c={near.ground[1]} at={cam} /> : null; })()}
   {cam && names.flatMap((n) => PLACE[n].els.filter((e) => e.el === 'populate').flatMap((e) => populate(n, e).crowd).map((q, i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, T = f / 30, ln = (q as any).lane as [number, number] | undefined, span = ln ? ln[1] - ln[0] : 30, x0 = ln ? ln[0] : -15;
     const x = q.walk ? x0 + (((q.x - x0 + q.walk * T) % span) + span) % span : q.x;
