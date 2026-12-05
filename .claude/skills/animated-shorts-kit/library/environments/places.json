@@ -3890,7 +3890,7 @@
   "what": "reel look: WW2 border road, grey tank behind steel hedgehogs, striped barrier, sentry box, flag, barbed wire, autumn trees",
   "ground": [
    "field",
-   "#8a9a5a"
+   "#7a9a4a"
   ],
   "els": [
    {
@@ -3982,16 +3982,100 @@
     "s": 1
    },
    {
-    "el": "model",
-    "name": "blend/mountain_green",
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "dirt2",
     "x": 0,
-    "z": -75,
+    "z": -6.5,
+    "w": 70,
+    "d": 4.5,
+    "c": "#9a8466",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": -22,
+    "z": -26,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 22,
+    "z": -28,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_autumn",
+    "x": -10,
+    "z": -78,
+    "ry": 0,
+    "s": 1.0
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 45,
+    "z": -80,
+    "ry": 0.4,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": -60,
+    "z": -85,
+    "ry": -0.3,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/bush_green",
+    "x": -12,
+    "z": -3,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bush_flowers",
+    "x": 13,
+    "z": -2.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/rock_grey",
+    "x": 7,
+    "z": -1.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_tuft",
+     "blend/grass_dry",
+     "blend/grass_tuft",
+     "blend/grass_flowers"
+    ],
+    "x0": -18,
+    "x1": 18,
+    "z0": -3,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.55,
+    "seed": 11,
+    "s": 1
    }
   ]
  },
@@ -4008,7 +4092,7 @@
   "what": "reel look: WW2 border road, grey tank behind steel hedgehogs, striped barrier, sentry box, flag, barbed wire, autumn trees",
   "ground": [
    "field",
-   "#8a9a5a"
+   "#7a9a4a"
   ],
   "els": [
    {
@@ -4100,16 +4184,100 @@
     "s": 1
    },
    {
-    "el": "model",
-    "name": "blend/mountain_green",
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "dirt2",
     "x": 0,
-    "z": -75,
+    "z": -6.5,
+    "w": 70,
+    "d": 4.5,
+    "c": "#9a8466",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": -22,
+    "z": -26,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 22,
+    "z": -28,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_autumn",
+    "x": -10,
+    "z": -78,
+    "ry": 0,
+    "s": 1.0
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 45,
+    "z": -80,
+    "ry": 0.4,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": -60,
+    "z": -85,
+    "ry": -0.3,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/bush_green",
+    "x": -12,
+    "z": -3,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bush_flowers",
+    "x": 13,
+    "z": -2.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/rock_grey",
+    "x": 7,
+    "z": -1.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_tuft",
+     "blend/grass_dry",
+     "blend/grass_tuft",
+     "blend/grass_flowers"
+    ],
+    "x0": -18,
+    "x1": 18,
+    "z0": -3,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.55,
+    "seed": 11,
+    "s": 1
    }
   ]
  },
@@ -4210,16 +4378,65 @@
     "s": 1
    },
    {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
     "el": "model",
-    "name": "blend/mountain_winter",
-    "x": 0,
-    "z": -75,
+    "name": "blend/treeline_snow",
+    "x": -20,
+    "z": -24,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_snow",
+    "x": 20,
+    "z": -27,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": -8,
+    "z": -85,
+    "ry": 0,
+    "s": 1.0
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": 50,
+    "z": -80,
+    "ry": 0.5,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": -58,
+    "z": -82,
+    "ry": -0.4,
+    "s": 1.3
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/pine_snow_small",
+     "blend/bush_snow",
+     "blend/rock_snow"
+    ],
+    "x0": -22,
+    "x1": 22,
+    "z0": -20,
+    "z1": -12,
+    "dx": 4.5,
+    "dz": 3.5,
+    "gap": 0.45,
+    "seed": 7,
+    "s": 1
    }
   ]
  },
@@ -4320,16 +4537,65 @@
     "s": 1
    },
    {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
     "el": "model",
-    "name": "blend/mountain_winter",
-    "x": 0,
-    "z": -75,
+    "name": "blend/treeline_snow",
+    "x": -20,
+    "z": -24,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_snow",
+    "x": 20,
+    "z": -27,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": -8,
+    "z": -85,
+    "ry": 0,
+    "s": 1.0
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": 50,
+    "z": -80,
+    "ry": 0.5,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_snow",
+    "x": -58,
+    "z": -82,
+    "ry": -0.4,
+    "s": 1.3
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/pine_snow_small",
+     "blend/bush_snow",
+     "blend/rock_snow"
+    ],
+    "x0": -22,
+    "x1": 22,
+    "z0": -20,
+    "z1": -12,
+    "dx": 4.5,
+    "dz": 3.5,
+    "gap": 0.45,
+    "seed": 7,
+    "s": 1
    }
   ]
  },
@@ -4345,8 +4611,8 @@
   "indoor": false,
   "what": "reel look: Dutch brick town square, gable houses, town hall with clock tower, small cars, bikes, lamp, trees",
   "ground": [
-   "brick",
-   "#a8553a"
+   "cobble",
+   "#8a8078"
   ],
   "els": [
    {
@@ -4432,7 +4698,125 @@
    {
     "el": "sky_far",
     "kind": "city"
+   },
+   {
+    "el": "patch",
+    "kind": "asphalt",
+    "x": 0,
+    "z": -7,
+    "w": 70,
+    "d": 5.5,
+    "c": "#4e5056",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": 16,
+    "z": -14,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": 21,
+    "z": -14,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brown",
+    "x": -19,
+    "z": -13,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": -10,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brown",
+    "x": -4,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": 2,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": 14,
+    "z": -36,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": 0,
+    "z": -46,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_green",
+    "x": -8,
+    "z": -4,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_green",
+    "x": 12,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/tree_oak_green",
+    "x": -16,
+    "z": -7,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bike_black",
+    "x": -1.5,
+    "z": -3.2,
+    "ry": 0.3,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/mailbox_red",
+    "x": 8,
+    "z": -3.5,
+    "ry": 0,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#6f9a48"
   ]
  },
  "reel_dutch_square_hi": {
@@ -4447,8 +4831,8 @@
   "indoor": false,
   "what": "reel look: Dutch brick town square, gable houses, town hall with clock tower, small cars, bikes, lamp, trees",
   "ground": [
-   "brick",
-   "#a8553a"
+   "cobble",
+   "#8a8078"
   ],
   "els": [
    {
@@ -4534,7 +4918,125 @@
    {
     "el": "sky_far",
     "kind": "city"
+   },
+   {
+    "el": "patch",
+    "kind": "asphalt",
+    "x": 0,
+    "z": -7,
+    "w": 70,
+    "d": 5.5,
+    "c": "#4e5056",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": 16,
+    "z": -14,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": 21,
+    "z": -14,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brown",
+    "x": -19,
+    "z": -13,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": -10,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brown",
+    "x": -4,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": 2,
+    "z": -34,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": 14,
+    "z": -36,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": 0,
+    "z": -46,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_green",
+    "x": -8,
+    "z": -4,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_green",
+    "x": 12,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/tree_oak_green",
+    "x": -16,
+    "z": -7,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bike_black",
+    "x": -1.5,
+    "z": -3.2,
+    "ry": 0.3,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/mailbox_red",
+    "x": 8,
+    "z": -3.5,
+    "ry": 0,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#6f9a48"
   ]
  },
  "reel_airfield": {
@@ -4614,6 +5116,81 @@
    {
     "el": "sky_far",
     "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "dirt2",
+    "x": 0,
+    "z": -11,
+    "w": 80,
+    "d": 7,
+    "c": "#8e7a5e",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": -24,
+    "z": -30,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": 24,
+    "z": -33,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_meadow",
+    "x": -20,
+    "z": -62,
+    "ry": 0,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_green",
+    "x": 30,
+    "z": -80,
+    "ry": 0.3,
+    "s": 1.2
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_rail_wood",
+    "x": -14,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_rail_wood",
+    "x": -9,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_tuft",
+     "blend/grass_flowers",
+     "blend/grass_tuft"
+    ],
+    "x0": -20,
+    "x1": 20,
+    "z0": -4,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.55,
+    "seed": 13,
+    "s": 1
    }
   ]
  },
@@ -4694,6 +5271,81 @@
    {
     "el": "sky_far",
     "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "dirt2",
+    "x": 0,
+    "z": -11,
+    "w": 80,
+    "d": 7,
+    "c": "#8e7a5e",
+    "ry": 0
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": -24,
+    "z": -30,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_green",
+    "x": 24,
+    "z": -33,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_meadow",
+    "x": -20,
+    "z": -62,
+    "ry": 0,
+    "s": 1.3
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_green",
+    "x": 30,
+    "z": -80,
+    "ry": 0.3,
+    "s": 1.2
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_rail_wood",
+    "x": -14,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_rail_wood",
+    "x": -9,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_tuft",
+     "blend/grass_flowers",
+     "blend/grass_tuft"
+    ],
+    "x0": -20,
+    "x1": 20,
+    "z0": -4,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.55,
+    "seed": 13,
+    "s": 1
    }
   ]
  },
@@ -4709,55 +5361,126 @@
   "indoor": false,
   "what": "reel look: harbour pier, fishing boat and rowboat on the water, grey warship far out, buoy",
   "ground": [
-   "planks",
-   "#b8925e"
+   "cobble",
+   "#8e8a80"
   ],
   "els": [
    {
-    "el": "model",
-    "name": "blend/boat_fishing_blue",
-    "x": -3,
-    "z": -8,
-    "ry": 0.3,
-    "s": 1,
-    "y": -0.7
-   },
-   {
-    "el": "model",
-    "name": "blend/boat_row_white",
-    "x": 3.5,
-    "z": -6,
-    "ry": -0.4,
-    "s": 1,
-    "y": -0.7
-   },
-   {
-    "el": "model",
-    "name": "blend/warship_grey",
-    "x": 0,
-    "z": -32,
-    "ry": 0.2,
-    "s": 1,
-    "y": -0.9
-   },
-   {
-    "el": "model",
-    "name": "blend/buoy_red",
-    "x": 7,
-    "z": -10,
-    "ry": 0,
-    "s": 1,
-    "y": -0.7
-   },
-   {
     "el": "sea",
-    "z": -40,
+    "z": -22,
     "y": -0.9
    },
    {
     "el": "sky_far",
     "kind": "sea"
+   },
+   {
+    "el": "patch",
+    "kind": "planks",
+    "x": -6,
+    "z": -4,
+    "w": 5,
+    "d": 16,
+    "c": "#b8925e",
+    "ry": 0,
+    "y": 0.25
+   },
+   {
+    "el": "model",
+    "name": "blend/boat_fishing_blue",
+    "x": 3,
+    "z": -8,
+    "ry": 0,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/boat_row_white",
+    "x": -2.5,
+    "z": -5,
+    "ry": 0.6,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/warship_grey",
+    "x": 6,
+    "z": -40,
+    "ry": 0.15,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/buoy_red",
+    "x": 10,
+    "z": -14,
+    "ry": 0,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_iron",
+    "x": -10,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_iron",
+    "x": 8,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bench_wood",
+    "x": -3,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": -40,
+    "z": -140,
+    "ry": 0,
+    "s": 1.6
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_green",
+    "x": 35,
+    "z": -140,
+    "ry": 0.3,
+    "s": 1.6
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": -30,
+    "z": -2,
+    "ry": 1.57,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": -30,
+    "z": 4,
+    "ry": 1.57,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#6f9a48"
   ]
  },
  "reel_harbour_hi": {
@@ -4772,55 +5495,126 @@
   "indoor": false,
   "what": "reel look: harbour pier, fishing boat and rowboat on the water, grey warship far out, buoy",
   "ground": [
-   "planks",
-   "#b8925e"
+   "cobble",
+   "#8e8a80"
   ],
   "els": [
    {
-    "el": "model",
-    "name": "blend/boat_fishing_blue",
-    "x": -3,
-    "z": -8,
-    "ry": 0.3,
-    "s": 1,
-    "y": -0.7
-   },
-   {
-    "el": "model",
-    "name": "blend/boat_row_white",
-    "x": 3.5,
-    "z": -6,
-    "ry": -0.4,
-    "s": 1,
-    "y": -0.7
-   },
-   {
-    "el": "model",
-    "name": "blend/warship_grey",
-    "x": 0,
-    "z": -32,
-    "ry": 0.2,
-    "s": 1,
-    "y": -0.9
-   },
-   {
-    "el": "model",
-    "name": "blend/buoy_red",
-    "x": 7,
-    "z": -10,
-    "ry": 0,
-    "s": 1,
-    "y": -0.7
-   },
-   {
     "el": "sea",
-    "z": -40,
+    "z": -22,
     "y": -0.9
    },
    {
     "el": "sky_far",
     "kind": "sea"
+   },
+   {
+    "el": "patch",
+    "kind": "planks",
+    "x": -6,
+    "z": -4,
+    "w": 5,
+    "d": 16,
+    "c": "#b8925e",
+    "ry": 0,
+    "y": 0.25
+   },
+   {
+    "el": "model",
+    "name": "blend/boat_fishing_blue",
+    "x": 3,
+    "z": -8,
+    "ry": 0,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/boat_row_white",
+    "x": -2.5,
+    "z": -5,
+    "ry": 0.6,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/warship_grey",
+    "x": 6,
+    "z": -40,
+    "ry": 0.15,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/buoy_red",
+    "x": 10,
+    "z": -14,
+    "ry": 0,
+    "s": 1,
+    "y": -0.35
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_iron",
+    "x": -10,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/lamp_post_iron",
+    "x": 8,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/bench_wood",
+    "x": -3,
+    "z": 6,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": -40,
+    "z": -140,
+    "ry": 0,
+    "s": 1.6
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_green",
+    "x": 35,
+    "z": -140,
+    "ry": 0.3,
+    "s": 1.6
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_brick",
+    "x": -30,
+    "z": -2,
+    "ry": 1.57,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/house_dutch_cream",
+    "x": -30,
+    "z": 4,
+    "ry": 1.57,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#6f9a48"
   ]
  },
  "reel_pow_camp": {
@@ -4922,7 +5716,91 @@
    {
     "el": "sky_far",
     "kind": "plains"
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": 2,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": 7,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": -13,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": -22,
+    "z": -26,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 22,
+    "z": -28,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 0,
+    "z": -62,
+    "ry": 0,
+    "s": 1.2
+   },
+   {
+    "el": "model",
+    "name": "blend/mound_dirt",
+    "x": -7,
+    "z": -2.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/rock_pile",
+    "x": 10,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_dry",
+     "blend/grass_tuft"
+    ],
+    "x0": -18,
+    "x1": 18,
+    "z0": -3,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.7,
+    "seed": 17,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#7a9a4a"
   ]
  },
  "reel_pow_camp_hi": {
@@ -5024,7 +5902,91 @@
    {
     "el": "sky_far",
     "kind": "plains"
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": 2,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": 7,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/fence_barbed",
+    "x": -13,
+    "z": -4.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": -22,
+    "z": -26,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 22,
+    "z": -28,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 0,
+    "z": -62,
+    "ry": 0,
+    "s": 1.2
+   },
+   {
+    "el": "model",
+    "name": "blend/mound_dirt",
+    "x": -7,
+    "z": -2.5,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/rock_pile",
+    "x": 10,
+    "z": -2,
+    "ry": 0,
+    "s": 1
+   },
+   {
+    "el": "models",
+    "names": [
+     "blend/grass_dry",
+     "blend/grass_tuft"
+    ],
+    "x0": -18,
+    "x1": 18,
+    "z0": -3,
+    "z1": 6,
+    "dx": 2.4,
+    "dz": 2.2,
+    "gap": 0.7,
+    "seed": 17,
+    "s": 1
    }
+  ],
+  "far": [
+   "grass",
+   "#7a9a4a"
   ]
  },
  "reel_space_launch": {
@@ -5039,8 +6001,8 @@
   "indoor": false,
   "what": "reel look: launch field, white-red rocket, green capsule, rescue helicopter, hills",
   "ground": [
-   "concrete",
-   "#a8a8a2"
+   "grass",
+   "#8aa060"
   ],
   "els": [
    {
@@ -5068,16 +6030,50 @@
     "s": 1
    },
    {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "concrete",
+    "x": 1,
+    "z": -10,
+    "w": 30,
+    "d": 22,
+    "c": "#b4b2aa",
+    "ry": 0
+   },
+   {
     "el": "model",
-    "name": "blend/mountain_green",
-    "x": 0,
-    "z": -75,
+    "name": "blend/treeline_pine",
+    "x": -24,
+    "z": -30,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 24,
+    "z": -33,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_meadow",
+    "x": -25,
+    "z": -65,
+    "ry": 0,
+    "s": 1.4
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 35,
+    "z": -85,
+    "ry": 0.3,
+    "s": 1.3
    }
   ]
  },
@@ -5093,8 +6089,8 @@
   "indoor": false,
   "what": "reel look: launch field, white-red rocket, green capsule, rescue helicopter, hills",
   "ground": [
-   "concrete",
-   "#a8a8a2"
+   "grass",
+   "#8aa060"
   ],
   "els": [
    {
@@ -5122,16 +6118,50 @@
     "s": 1
    },
    {
+    "el": "sky_far",
+    "kind": "plains"
+   },
+   {
+    "el": "patch",
+    "kind": "concrete",
+    "x": 1,
+    "z": -10,
+    "w": 30,
+    "d": 22,
+    "c": "#b4b2aa",
+    "ry": 0
+   },
+   {
     "el": "model",
-    "name": "blend/mountain_green",
-    "x": 0,
-    "z": -75,
+    "name": "blend/treeline_pine",
+    "x": -24,
+    "z": -30,
     "ry": 0,
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
+    "el": "model",
+    "name": "blend/treeline_pine",
+    "x": 24,
+    "z": -33,
+    "ry": 3.14,
+    "s": 1
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_meadow",
+    "x": -25,
+    "z": -65,
+    "ry": 0,
+    "s": 1.4
+   },
+   {
+    "el": "model",
+    "name": "blend/hill_forest_pine",
+    "x": 35,
+    "z": -85,
+    "ry": 0.3,
+    "s": 1.3
    }
   ]
  }
