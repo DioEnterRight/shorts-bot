@@ -1731,6 +1731,24 @@
       "video_id": "20261205-125449-en-why-cinemas-profit-from-popc",
       "status": "produced",
       "created": "2026-12-05T14:30+05:30"
+    },
+    {
+      "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
+      "question": "How did a pile of useless blue mud turn out to be a billion-dollar treasure?",
+      "hook": "He paid angry gold miners for the useless blue mud they kept throwing away.",
+      "angle": "Focuses on the Comstock Lode where miners were furious about 'sticky blue clay' clogging their equipment, while one smart analyst realized it was high-grade silver.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-165539-en-the-comstock-blue-mud",
+      "status": "produced",
+      "created": "2026-12-05T18:36+05:30"
     }
   ],
   "backlog": [
@@ -2123,36 +2141,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
-      "title": "The Man Who Kept the Mud",
-      "question": "How did a pile of useless blue mud turn out to be a billion-dollar treasure?",
-      "hook": "He paid angry gold miners for the useless blue mud they kept throwing away.",
-      "angle": "Focuses on the Comstock Lode where miners were furious about 'sticky blue clay' clogging their equipment, while one smart analyst realized it was high-grade silver.",
-      "why_care": "It illustrates how the very obstacle holding everyone else back might actually be the real prize.",
-      "payoff": "The miners who threw the heavy mud at his feet ended up buying it back as refined silver bars.",
-      "visual_moments": [
-        "Frustrated miners throwing heavy blue mud balls at a man who is gladly catching them and stacking them in a cart.",
-        "The man scraping the blue mud to reveal a brilliant, blinding silver glow underneath.",
-        "The same miners staring open-mouthed as the man drives a silver-plated car through the town."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Hidden in Plain Sight",
-      "hook_type": "paradox",
-      "research_basis": "The discovery of silver in the Comstock Lode by Ethan Allen Grosh or James Finney.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
