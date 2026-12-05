@@ -58,7 +58,9 @@ export class BlenderMixEffect extends Effect {
     this.rt = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType),
       generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter});   // mips: the frame average
   }
-  setFrame(tex: THREE.Texture | null) { this.uniforms.get('blenderTex')!.value = tex; this.uniforms.get('hasFrame')!.value = tex ? 1 : 0; }
+  /** the scene frame whose Blender picture is loaded (-1 = none yet) */
+  fid = -1;
+  setFrame(tex: THREE.Texture | null, fid = -1) { this.uniforms.get('blenderTex')!.value = tex; this.uniforms.get('hasFrame')!.value = tex ? 1 : 0; this.fid = tex ? fid : -1; }
   setSize(w: number, h: number) { this.rt.setSize(w, h); }
   /** the kit's world alone (same lights, extras hidden) -> worldTex + its depth, before the effect runs */
   update(renderer: THREE.WebGLRenderer) {
@@ -79,13 +81,13 @@ export function useBlenderFrame(fx: BlenderMixEffect | null, fid: number) {
   React.useLayoutEffect(() => {
     if (!fx) return;
     const have = CACHE.get(fid);
-    if (have) { fx.setFrame(have); advance(performance.now()); return; }   // redraw: the canvas may have drawn before this ran
+    if (have) { fx.setFrame(have, fid); advance(performance.now()); return; }   // redraw: the canvas may have drawn before this ran
     const h = delayRender(`Blender frame ${fid}`, {timeoutInMilliseconds: 120000});
     loader.load(`${BLENDER_URL.replace(/\/$/, '')}/f${fid}.exr`, (t) => {
       t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = false;
       t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
       for (const [k, v] of CACHE) if (Math.abs(k - fid) > 3) { v.dispose(); CACHE.delete(k); }   // keep the dissolve's held frame
-      CACHE.set(fid, t); fx.setFrame(t); advance(performance.now()); continueRender(h);
+      CACHE.set(fid, t); fx.setFrame(t, fid); advance(performance.now()); continueRender(h);
     }, undefined, (e) => { throw new Error(`Blender frame ${fid} missing: ${e}`); });
   }, [fx, fid]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
