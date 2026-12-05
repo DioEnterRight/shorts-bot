@@ -876,5 +876,250 @@
    "grass",
    "dry"
   ]
+ },
+ {
+  "name": "blend/hill_forest_green",
+  "file": "blend/nature/hill_forest_green.glb",
+  "family": "nature",
+  "size": [
+   80.0,
+   22.32,
+   34.5
+  ],
+  "tris": 55588,
+  "kb": 412.6,
+  "thing": "hill",
+  "what": "backdrop hill covered in round green trees (80 x 34 x 24 m)",
+  "tags": [
+   "day",
+   "backdrop",
+   "railway",
+   "countryside",
+   "forest"
+  ],
+  "hand": false,
+  "words": [
+   "hill",
+   "hills",
+   "forest",
+   "woods",
+   "pahadi",
+   "hill",
+   "forest",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/hill_forest_pine",
+  "file": "blend/nature/hill_forest_pine.glb",
+  "family": "nature",
+  "size": [
+   80.2,
+   28.19,
+   34.51
+  ],
+  "tris": 46528,
+  "kb": 388.4,
+  "thing": "hill",
+  "what": "backdrop hill covered in pine forest",
+  "tags": [
+   "day",
+   "backdrop",
+   "forest",
+   "mountain",
+   "camp"
+  ],
+  "hand": false,
+  "words": [
+   "hill",
+   "hills",
+   "forest",
+   "woods",
+   "pahadi",
+   "hill",
+   "forest",
+   "pine"
+  ]
+ },
+ {
+  "name": "blend/hill_forest_autumn",
+  "file": "blend/nature/hill_forest_autumn.glb",
+  "family": "nature",
+  "size": [
+   80.0,
+   24.71,
+   34.16
+  ],
+  "tris": 54908,
+  "kb": 405.2,
+  "thing": "hill",
+  "what": "backdrop hill of orange / yellow / red autumn trees",
+  "tags": [
+   "autumn",
+   "golden",
+   "backdrop",
+   "countryside"
+  ],
+  "hand": false,
+  "words": [
+   "hill",
+   "hills",
+   "forest",
+   "woods",
+   "pahadi",
+   "hill",
+   "forest",
+   "autumn"
+  ]
+ },
+ {
+  "name": "blend/hill_forest_snow",
+  "file": "blend/nature/hill_forest_snow.glb",
+  "family": "nature",
+  "size": [
+   80.66,
+   30.42,
+   35.15
+  ],
+  "tris": 39808,
+  "kb": 330.6,
+  "thing": "hill",
+  "what": "snowy backdrop hill with snow-capped pines",
+  "tags": [
+   "snow",
+   "winter",
+   "backdrop",
+   "dusk",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "hill",
+   "hills",
+   "forest",
+   "woods",
+   "pahadi",
+   "hill",
+   "forest",
+   "snow"
+  ]
+ },
+ {
+  "name": "blend/hill_meadow",
+  "file": "blend/nature/hill_meadow.glb",
+  "family": "nature",
+  "size": [
+   80.27,
+   16.68,
+   34.51
+  ],
+  "tris": 14208,
+  "kb": 105.3,
+  "thing": "hill",
+  "what": "low green meadow hill with a few trees",
+  "tags": [
+   "day",
+   "backdrop",
+   "countryside",
+   "farm"
+  ],
+  "hand": false,
+  "words": [
+   "hill",
+   "hills",
+   "forest",
+   "woods",
+   "pahadi",
+   "hill",
+   "meadow"
+  ]
+ },
+ {
+  "name": "blend/treeline_green",
+  "file": "blend/nature/treeline_green.glb",
+  "family": "nature",
+  "size": [
+   41.15,
+   4.26,
+   10.76
+  ],
+  "tris": 53408,
+  "kb": 412.4,
+  "thing": "treeline",
+  "what": "line of round green trees 40 m (mid-ground)",
+  "tags": [
+   "day",
+   "countryside",
+   "railway",
+   "park",
+   "backdrop"
+  ],
+  "hand": false,
+  "words": [
+   "trees",
+   "forest",
+   "woods",
+   "jungle",
+   "treeline",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/treeline_pine",
+  "file": "blend/nature/treeline_pine.glb",
+  "family": "nature",
+  "size": [
+   41.48,
+   8.41,
+   10.68
+  ],
+  "tris": 10528,
+  "kb": 84.1,
+  "thing": "treeline",
+  "what": "line of pines 40 m (mid-ground)",
+  "tags": [
+   "day",
+   "forest",
+   "camp",
+   "border",
+   "backdrop"
+  ],
+  "hand": false,
+  "words": [
+   "trees",
+   "forest",
+   "woods",
+   "jungle",
+   "treeline",
+   "pine"
+  ]
+ },
+ {
+  "name": "blend/treeline_snow",
+  "file": "blend/nature/treeline_snow.glb",
+  "family": "nature",
+  "size": [
+   41.45,
+   8.47,
+   10.44
+  ],
+  "tris": 17728,
+  "kb": 147.5,
+  "thing": "treeline",
+  "what": "line of snowy pines 40 m (mid-ground)",
+  "tags": [
+   "snow",
+   "winter",
+   "backdrop"
+  ],
+  "hand": false,
+  "words": [
+   "trees",
+   "forest",
+   "woods",
+   "jungle",
+   "treeline",
+   "snow"
+  ]
  }
 ]

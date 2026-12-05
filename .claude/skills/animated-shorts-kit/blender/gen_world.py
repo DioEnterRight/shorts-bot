@@ -108,6 +108,49 @@ def mountain(v):
     return lib.join(P, "mountain")
 
 
+def hill_forest(v):
+    """backdrop hill covered in trees (reel r1: a soft forested hill behind the station). One joined mesh: a height
+    field + hundreds of canopies (bmesh, no operators). Front slope faces the camera (-Y); w x d x h metres."""
+    rnd = random.Random(v.get("seed", 21))
+    W, D, H = v.get("w", 80.0), v.get("d", 34.0), v.get("h", 24.0)
+    ground = M(v.get("ground", "#4a6e30"), 0.95)
+    leaves = [M(c, 0.85) for c in v["leaves"]]
+    snowm = M("#f2f6fb", 0.7) if v.get("snow") else None
+    bumps = [(rnd.uniform(-W * 0.38, W * 0.38), rnd.uniform(-D * 0.05, D * 0.3), rnd.uniform(0.55, 1.0) * H,
+              rnd.uniform(W * 0.1, W * 0.22), rnd.uniform(D * 0.28, D * 0.45)) for _ in range(v.get("bumps", 5))]
+
+    def hz(x, y):
+        z = max(h * math.exp(-((x - bx) / sx) ** 2 - ((y - by) / sy) ** 2) for bx, by, h, sx, sy in bumps)
+        z += 0.6 * math.sin(x * 0.35 + y * 0.2) * min(1.0, z / 3)
+        edge = min(1.0, (y + D / 2) / (D * 0.18), (W / 2 - abs(x)) / (W * 0.08))   # meets the ground at front + sides
+        return max(0.0, z * max(0.0, edge))
+
+    b = lib.Bm()
+    b.grid(hz, -W / 2, W / 2, -D / 2, D / 2, v.get("nx", 64), v.get("ny", 26), ground)
+    kind, n = v.get("trees", "round"), v.get("n", 520)
+    placed = 0
+    while placed < n:
+        x, y = rnd.uniform(-W / 2 * 0.97, W / 2 * 0.97), rnd.uniform(-D / 2 * 0.92, D / 2 * 0.95)
+        z = hz(x, y)
+        if z < v.get("min_z", 0.4) and rnd.random() > v.get("flat_trees", 0.08):
+            continue
+        placed += 1
+        m, s = rnd.choice(leaves), rnd.uniform(0.75, 1.3) * v.get("tree", 1.0)
+        if kind == "round":    # deciduous canopy: 1-3 soft balls
+            r = 1.5 * s
+            b.ico((x, y, z + r * 0.75), r, m, sub=1 if v.get("far") else 2, scale=(1, 1, 0.88), rot=(0, 0, rnd.uniform(0, 6.3)))
+            for _ in range(rnd.choice((0, 1, 1, 2))):
+                b.ico((x + rnd.uniform(-1, 1) * r * 0.6, y + rnd.uniform(-1, 1) * r * 0.5, z + r * rnd.uniform(0.6, 1.25)), r * rnd.uniform(0.55, 0.8), m, sub=1 if v.get("far") else 2)
+        else:                  # conifer: two stacked cones (+ snow caps)
+            h = 6.0 * s
+            b.cone((x, y, z + h * 0.32), 1.5 * s, 0.55 * s, h * 0.6, m, seg=7)
+            b.cone((x, y, z + h * 0.72), 1.05 * s, 0.02, h * 0.55, m, seg=7)
+            if snowm:
+                b.cone((x, y, z + h * 0.86), 0.62 * s, 0.02, h * 0.3, snowm, seg=7)
+                b.cone((x, y, z + h * 0.5), 1.2 * s, 0.6 * s, h * 0.12, snowm, seg=7)
+    return b.obj("hill")
+
+
 def cloud(v):
     rnd = random.Random(v.get("seed", 6))
     m = M(v.get("color", "#ffffff"), 0.95)
@@ -155,6 +198,22 @@ NATURE.update({
     "mountain_snowcap": (mountain, dict(color="#6f7b6a", tags=["day", "backdrop", "railway"], what="backdrop mountains with snowy peaks")),
     "mountain_green": (mountain, dict(color="#5d8a46", h=25, snow=False, seed=8, tags=["day", "countryside", "backdrop"], what="green hills backdrop")),
     "mountain_winter": (mountain, dict(color="#dfe7ef", h=35, seed=9, tags=["snow", "backdrop", "dusk"], what="white winter mountains backdrop")),
+    "hill_forest_green": (hill_forest, dict(leaves=["#24432a", "#2b4f2c", "#335a30", "#3c6432", "#4a6e36"], n=1300, tree=0.7, far=True, tags=["day", "backdrop", "railway", "countryside", "forest"],
+                                            what="backdrop hill covered in round green trees (80 x 34 x 24 m)")),
+    "hill_forest_pine": (hill_forest, dict(leaves=["#24482e", "#2c5a38", "#33683f", "#3a6a3c"], trees="pine", seed=22, n=900, tree=0.75, ground="#3e5e30",
+                                           tags=["day", "backdrop", "forest", "mountain", "camp"], what="backdrop hill covered in pine forest")),
+    "hill_forest_autumn": (hill_forest, dict(leaves=["#c47a28", "#d89a34", "#b4482a", "#a8923a", "#5e7e34"], seed=23, n=1300, tree=0.7, far=True, ground="#6a6a34",
+                                             tags=["autumn", "golden", "backdrop", "countryside"], what="backdrop hill of orange / yellow / red autumn trees")),
+    "hill_forest_snow": (hill_forest, dict(leaves=["#2a4f3c", "#24453a", "#305a44"], trees="pine", snow=True, seed=24, n=380, ground="#eef3f8",
+                                           tags=["snow", "winter", "backdrop", "dusk", "night"], what="snowy backdrop hill with snow-capped pines")),
+    "hill_meadow": (hill_forest, dict(leaves=["#4c8c32", "#3c7a2c", "#6eac40"], seed=25, n=70, h=14.0, bumps=6, ground="#6a9a3e",
+                                      tags=["day", "backdrop", "countryside", "farm"], what="low green meadow hill with a few trees")),
+    "treeline_green": (hill_forest, dict(leaves=["#26462a", "#2e522e", "#375c32", "#426836"], seed=26, n=320, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1, tree=0.85,
+                                         ground="#4a6e30", tags=["day", "countryside", "railway", "park", "backdrop"], what="line of round green trees 40 m (mid-ground)")),
+    "treeline_pine": (hill_forest, dict(leaves=["#2c5a38", "#33683f", "#3e7446"], trees="pine", seed=27, n=150, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1,
+                                        ground="#3e5e30", tags=["day", "forest", "camp", "border", "backdrop"], what="line of pines 40 m (mid-ground)")),
+    "treeline_snow": (hill_forest, dict(leaves=["#2a4f3c", "#24453a", "#305a44"], trees="pine", snow=True, seed=28, n=150, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1,
+                                        ground="#eef3f8", tags=["snow", "winter", "backdrop"], what="line of snowy pines 40 m (mid-ground)")),
     "cloud_white": (cloud, dict(tags=["day", "sky"], what="puffy white cloud")),
     "cloud_pink": (cloud, dict(color="#f6d2d8", seed=7, tags=["sunset", "golden", "sky"], what="pink sunset cloud")),
     "cloud_storm": (cloud, dict(color="#6c7280", seed=8, tags=["storm", "rain", "sky"], what="dark storm cloud")),
@@ -377,6 +436,65 @@ def sentry_box(v):
     return lib.join(P, "sentry")
 
 
+def station(v):
+    """wooden country depot (reel r1): board-and-batten walls, deep hipped roof on brackets, platform, name board,
+    bay window, doors, lamp; front faces -Y (the track side)"""
+    W, D, H = v.get("w", 9.0), 4.6, 3.2
+    wall, trim, roofm = M(v["wall"], 0.75), M(v.get("trim", "#efe6d2"), 0.6), M(v.get("roof", "#3d4a5e"), 0.6)
+    glass = M(**LIT) if v.get("lit") else M(**GLASS)
+    plank = M("#7a5a3c", 0.85)
+    P = [lib.box((W + 3.0, D + 3.4, 0.35), (0, -0.6, 0.175), plank, 0.03)]            # platform
+    P.append(lib.box((W, D, H), (0, 0, 0.35 + H / 2), wall, 0.02))
+    b = lib.Bm()
+    for i in range(int(W / 0.3)):                                                     # battens
+        x = -W / 2 + 0.15 + i * 0.3
+        for y in (-D / 2 - 0.02, D / 2 + 0.02):
+            b.cube((x, y, 0.35 + H / 2), (0.05, 0.04, H - 0.1), wall)
+    for i in range(int(D / 0.3)):
+        y = -D / 2 + 0.15 + i * 0.3
+        for x in (-W / 2 - 0.02, W / 2 + 0.02):
+            b.cube((x, y, 0.35 + H / 2), (0.04, 0.05, H - 0.1), wall)
+    P.append(b.obj("battens"))
+    for z in (0.55, 0.35 + H - 0.1):                                                  # trim bands
+        P.append(lib.box((W + 0.1, D + 0.1, 0.12), (0, 0, z), trim, 0.01))
+    # hipped roof: a squashed pyramid frustum, deep eaves
+    rf = lib.cyl(1.0, 1.0, (0, 0, 0), roofm, seg=4, bevel=0.02, r2=0.35)
+    rf.rotation_euler = (0, 0, math.pi / 4)
+    rf.scale = ((W + 2.6) / 1.414, (D + 2.6) / 1.414, 1.5)
+    rf.location = (0, -0.3, 0.35 + H + 0.75)
+    P.append(rf)
+    for x in [(-W / 2 + 0.6 + i * (W - 1.2) / 4) for i in range(5)]:                   # brackets
+        P.append(lib.rod((x, -D / 2, 0.35 + H - 0.7), (x, -D / 2 - 1.0, 0.35 + H + 0.05), 0.05, trim, square=True))
+    for x in (-W / 2 + 1.3, W / 2 - 1.3):                                             # windows
+        P += lib.window((x, -D / 2 - 0.05, 2.1), (1.0, 1.5), "-y", glass, trim)
+    P.append(lib.box((1.3, 0.12, 2.3), (0, -D / 2 - 0.05, 0.35 + 1.15), M(v.get("door", "#3e5a40"), 0.6), 0.02))
+    P.append(lib.box((1.5, 0.08, 0.12), (0, -D / 2 - 0.1, 0.35 + 2.35), trim, 0.01))
+    # bay window (operator's bay) at the front
+    P.append(lib.box((1.8, 0.7, H - 0.5), (2.2, -D / 2 - 0.35, 0.35 + (H - 0.5) / 2 + 0.25), wall, 0.02))
+    P += lib.window((2.2, -D / 2 - 0.72, 2.1), (1.2, 1.3), "-y", glass, trim)
+    # name board on two posts, on the roof edge side
+    nb = lib.box((4.2, 0.12, 0.7), (-W / 2 + 2.4, -D / 2 - 1.12, 0.35 + H + 0.55), M("#f2ead6", 0.6), 0.02)
+    P.append(nb)
+    P.append(lib.box((4.4, 0.1, 0.84), (-W / 2 + 2.4, -D / 2 - 1.08, 0.35 + H + 0.55), M("#2c2622", 0.6), 0.02))
+    bpy.ops.object.text_add(location=(-W / 2 + 2.4, -D / 2 - 1.19, 0.35 + H + 0.55), rotation=(math.pi / 2, 0, 0))
+    t = bpy.context.object
+    t.data.body, t.data.size, t.data.extrude, t.data.align_x, t.data.align_y = v.get("label", "PINE CREEK"), 0.42, 0.01, "CENTER", "CENTER"
+    bpy.ops.object.convert(target="MESH")
+    t.data.materials.append(M("#24201c", 0.5))
+    P.append(t)
+    # chimney + lamp
+    P.append(lib.box((0.5, 0.5, 2.4), (W / 2 - 1.2, 0.8, 0.35 + H + 1.0), M("#7a4a3a", 0.85), 0.03))
+    P.append(lib.lathe([(0.0, 0.0), (0.12, 0.02), (0.15, 0.2), (0.1, 0.32), (0.0, 0.36)], (-W / 2 + 0.6, -D / 2 - 0.35, 2.7), M("#fff0c0", 0.3, emit="#ffd27a", strength=3.0), seg=16))
+    P.append(lib.rod((-W / 2 + 0.6, -D / 2 - 0.02, 3.0), (-W / 2 + 0.6, -D / 2 - 0.35, 3.0), 0.025, M("#2a2c2f", 0.5)))
+    if v.get("snow"):
+        sr = lib.cyl(1.0, 1.0, (0, 0, 0), M("#f2f6fb", 0.65), seg=4, bevel=0.02, r2=0.3)
+        sr.rotation_euler = (0, 0, math.pi / 4)
+        sr.scale = ((W + 2.7) / 1.414, (D + 2.7) / 1.414, 0.4)
+        sr.location = (0, -0.3, 0.35 + H + 1.45)
+        P.append(sr)
+    return lib.join(P, "station")
+
+
 BUILDINGS = {
     "house_dutch_brick": (townhouse, dict(wall="#a5482f", tags=["day", "town", "golden"], what="Dutch brick townhouse, white windows, front gable")),
     "house_dutch_brown": (townhouse, dict(wall="#7a4b33", floors=4, door="#7a2a22", tags=["day", "town", "city"], what="tall brown brick townhouse")),
@@ -397,6 +515,9 @@ BUILDINGS = {
     "barracks_grey": (barracks, dict(wall="#6a6a64", shutter="#6a3a2a", tags=["day", "camp", "winter"], what="grey barracks hut")),
     "watchtower_wood": (tower, dict(tags=["day", "camp", "dusk"], what="wooden guard tower with ladder")),
     "watchtower_lamp": (tower, dict(lamp=True, wood="#4e3a28", tags=["night", "dusk", "camp", "escape"], what="guard tower with a searchlight")),
+    "station_wood_blue": (station, dict(wall="#5a7a9a", roof="#3a4658", tags=["day", "railway", "station", "countryside"], what="wooden country railway station, blue boards, name board 'PINE CREEK'")),
+    "station_wood_red": (station, dict(wall="#9a3a2a", roof="#3a3430", label="RED HILL", tags=["day", "railway", "station", "golden"], what="red wooden railway station, name board 'RED HILL'")),
+    "station_wood_snow": (station, dict(wall="#6a4a3a", roof="#3a3430", snow=True, lit=True, label="NORTH PASS", tags=["snow", "winter", "railway", "station", "dusk"], what="snowy wooden station at dusk, lit windows")),
     "hangar_grey": (hangar, dict(tags=["day", "airfield", "base"], what="arched metal hangar")),
     "hangar_green": (hangar, dict(wall="#5d6a4a", tags=["day", "airfield", "military"], what="olive arched hangar")),
     "sentry_box_czech": (sentry_box, dict(c1="#1d1d1f", c2="#f2f2f2", roof="#c8302a", tags=["border", "day"], what="striped border sentry box")),
@@ -486,15 +607,41 @@ def fence(v):
 
 
 def track(v):
-    wood, steel = M("#5b4430", 0.85), M("#8d8f93", 0.3, 0.85)
-    P = [lib.box((v.get("len", 8.0), 2.6, 0.3), (0, 0, 0.15), M(v.get("ballast", "#7d7466"), 0.95), 0.08)]
-    for i in range(int(v.get("len", 8.0) / 0.65)):
-        P.append(lib.box((0.25, 2.2, 0.14), (-v.get("len", 8.0) / 2 + 0.3 + i * 0.65, 0, 0.36), wood, 0.02))
-    for y in (-0.72, 0.72):
-        P.append(lib.box((v.get("len", 8.0), 0.08, 0.14), (0, y, 0.5), steel, 0.01))
+    """railway track 8 m (reel r1): low gravel shoulder, weathered sleepers, I-section steel rails on tie plates.
+    Rail top at 0.40 m: put trains at y 0.4 on it."""
+    L = v.get("len", 8.0)
+    rnd = random.Random(v.get("seed", 31))
+    wood = [M(c, 0.85) for c in ("#5b4430", "#4e3a2a", "#665038")]
+    steel, rust = M("#9a9ca0", 0.28, 0.9), M("#6a4a36", 0.75, 0.3)
+    bal = M(v.get("ballast", "#6e6a62"), 0.95)
+    b = lib.Bm()
+    # shoulder: trapezoid prism along X (top 3.0 m, base 4.2 m, 0.2 m high)
+    v0 = [b.bm.verts.new(p) for x in (-L / 2, L / 2) for p in ((x, -2.1, 0), (x, -1.5, 0.2), (x, 1.5, 0.2), (x, 2.1, 0))]
+    for f in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (0, 4, 7, 3)):
+        b.bm.faces.new([v0[i] for i in f])
+    for f in b.bm.faces:
+        f.material_index = b._mi(bal)
+    # stones scattered on the shoulder (break the flat top like real ballast)
+    stones = [M(c, 0.9) for c in v.get("stones", ("#5a5650", "#6e6a62", "#4a4642", "#7a7266", "#625a50"))]
+    for _ in range(int(L * 110)):
+        x, y = rnd.uniform(-L / 2, L / 2), rnd.uniform(-1.95, 1.95)
+        z = 0.2 if abs(y) < 1.5 else 0.2 * (2.1 - abs(y)) / 0.6
+        b.ico((x, y, z), rnd.uniform(0.04, 0.08), rnd.choice(stones), sub=0, scale=(1, 1, 0.55), rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), 0), smooth=False)
+    n = int(L / 0.6)
+    for i in range(n):
+        x = -L / 2 + 0.3 + i * 0.6 + rnd.uniform(-0.03, 0.03)
+        b.cube((x, rnd.uniform(-0.04, 0.04), 0.255), (0.24, 2.4, 0.13), rnd.choice(wood), rot=(0, 0, rnd.uniform(-0.03, 0.03)))
+        for y in (-0.72, 0.72):
+            b.cube((x, y, 0.325), (0.22, 0.3, 0.02), rust)
+    for y in (-0.72, 0.72):   # I-section rail: foot, web, head
+        b.cube((0, y, 0.345), (L, 0.13, 0.025), steel)
+        b.cube((0, y, 0.37), (L, 0.035, 0.05), steel)
+        b.cube((0, y, 0.39), (L, 0.07, 0.025), steel)
     if v.get("snow"):
-        P.append(lib.box((v.get("len", 8.0), 2.7, 0.08), (0, 0, 0.32), M("#eef2f7", 0.7), 0.04))
-    return lib.join(P, "track")
+        sn = M("#eef2f7", 0.7)
+        for _ in range(int(L * 6)):
+            b.uvs((rnd.uniform(-L / 2, L / 2), rnd.choice((-1, 1)) * rnd.uniform(1.0, 1.9), 0.22), rnd.uniform(0.25, 0.45), sn, seg=10, rings=5, scale=(1.6, 1, 0.35))
+    return b.obj("track")
 
 
 def signal(v):
@@ -542,8 +689,8 @@ STREET = {
     "fence_picket_white": (fence, dict(kind="picket", color="#f1efe8", tags=["day", "town", "garden"], what="white picket fence, 5 m")),
     "fence_rail_wood": (fence, dict(kind="rail", tags=["day", "farm", "countryside"], what="wooden rail fence, 5 m")),
     "fence_barbed": (fence, dict(kind="barbed", tags=["camp", "border", "trench", "night"], what="barbed wire fence on wooden posts, 5 m")),
-    "rail_track": (track, dict(tags=["day", "railway", "countryside"], what="railway track segment 8 m, sleepers on ballast")),
-    "rail_track_snow": (track, dict(snow=True, ballast="#9a9488", tags=["snow", "winter", "railway"], what="snowy railway track segment 8 m")),
+    "rail_track": (track, dict(ballast="#57534c", tags=["day", "railway", "countryside"], what="railway track segment 8 m, sleepers on ballast")),
+    "rail_track_snow": (track, dict(snow=True, ballast="#8a8680", tags=["snow", "winter", "railway"], what="snowy railway track segment 8 m")),
     "rail_signal": (signal, dict(tags=["railway", "day", "night"], what="railway semaphore signal with green light")),
     "mailbox_red": (mailbox, dict(color="#c8302a", tags=["day", "town"], what="red mailbox on a post")),
     "mailbox_blue": (mailbox, dict(color="#2c5ea8", tags=["day", "town"], what="blue mailbox on a post")),
@@ -553,14 +700,14 @@ STREET = {
 }
 
 FAMILIES = {"nature": NATURE, "buildings": BUILDINGS, "street": STREET}
-WORDS = {"pine": ["pine", "tree", "forest", "fir", "jungle"], "tree": ["tree", "trees", "ped", "forest"], "bush": ["bush", "shrub", "jhaadi"],
+WORDS = {"hill": ["hill", "hills", "forest", "woods", "pahadi"], "treeline": ["trees", "forest", "woods", "jungle"], "pine": ["pine", "tree", "forest", "fir", "jungle"], "tree": ["tree", "trees", "ped", "forest"], "bush": ["bush", "shrub", "jhaadi"],
          "rock": ["rock", "stone", "boulder", "pathar"], "mound": ["mound", "heap", "pile", "snow", "dirt"], "mountain": ["mountain", "mountains", "hills", "pahad"],
          "cloud": ["cloud", "clouds", "badal", "sky"], "grass": ["grass", "ghaas", "field"], "house": ["house", "home", "building", "ghar"],
          "town": ["town hall", "hall", "clock tower", "city hall"], "supermarket": ["supermarket", "store", "shop"], "shop": ["shop", "store", "market", "bar", "dukaan"],
          "cabin": ["cabin", "hut", "lodge"], "barracks": ["barracks", "hut", "camp", "prison camp"], "watchtower": ["tower", "watchtower", "guard tower"],
          "hangar": ["hangar", "shed", "airfield"], "sentry": ["sentry box", "guard post", "checkpoint"], "lamp": ["lamp", "street light", "lamppost"],
          "telegraph": ["pole", "telegraph", "wires"], "traffic": ["traffic light", "signal"], "bench": ["bench"], "border": ["barrier", "border", "checkpoint", "boom"],
-         "flag": ["flag", "jhanda"], "fence": ["fence", "wire", "barbed wire"], "rail": ["track", "tracks", "railway", "rail", "signal"], "mailbox": ["mailbox", "letter box", "post"],
+         "flag": ["flag", "jhanda"], "fence": ["fence", "wire", "barbed wire"], "rail": ["track", "tracks", "railway", "rail", "signal"], "station": ["station", "depot", "railway station", "platform"], "mailbox": ["mailbox", "letter box", "post"],
          "hydrant": ["hydrant"], "bunting": ["flags", "bunting", "decorations"]}
 
 
@@ -580,8 +727,8 @@ def main():
             recs.append(lib.export(o, fam, vid, {"thing": vid.split("_")[0], "what": v["what"], "tags": v["tags"], "hand": False, "words": words}))
             if prev:
                 lib.preview(o, prev / f"{vid}.png")
-        if not only and recs:
-            lib.write_catalog(fam, recs)
+        if recs:
+            lib.write_catalog(fam, recs, merge=bool(only))
 
 
 main()

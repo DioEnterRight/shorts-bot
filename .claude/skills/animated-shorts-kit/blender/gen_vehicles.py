@@ -361,8 +361,8 @@ def main():
             recs.append(lib.export(o, fam, vid, {"thing": vid.split("_")[0], "what": v["what"], "tags": v["tags"], "hand": False, "words": words}))
             if prev:
                 lib.preview(o, prev / f"{vid}.png")
-        if not only and recs:
-            lib.write_catalog(fam, recs)
+        if recs:
+            lib.write_catalog(fam, recs, merge=bool(only))
 
 
 main()

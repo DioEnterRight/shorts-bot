@@ -5,7 +5,8 @@ highlights, flat base colours, gold trims, emissive screens), exports one GLB pe
 code/public/models/blend/<family>/<id>.glb and (optionally) renders a preview still.
 
 Scale: kit metres, a standing person card = 1.5 m. Y is up after export (glTF).
-Rules (budget): hero vehicles <= 12k triangles, props <= 3k, small props <= 800. No textures, no Draco
+Rules (budget): hero vehicles <= 40k triangles (reel detail: rivets, pipes, lathed domes), props <= 8k,
+small props <= 2k, backdrops (forest hills) <= 90k. No textures, no Draco
 (the kit's GLTFLoader has no Draco decoder); colours are material base colours, glows are emissive.
 """
 
@@ -295,9 +296,15 @@ def export(o, family, vid, meta):
 LOG = []
 
 
-def write_catalog(family, recs):
+def write_catalog(family, recs, merge=False):
+    """merge=True (a partial --only run): replace those ids in the family catalog, keep the rest in order"""
     CAT.mkdir(parents=True, exist_ok=True)
-    (CAT / f"{family}.json").write_text(json.dumps(recs, indent=1), encoding="utf-8")
+    f = CAT / f"{family}.json"
+    if merge and f.exists():
+        old = json.loads(f.read_text(encoding="utf-8"))
+        new = {r["name"]: r for r in recs}
+        recs = [new.pop(r["name"], r) for r in old] + list(new.values())
+    f.write_text(json.dumps(recs, indent=1), encoding="utf-8")
     print("CATALOG", family, len(recs), "variants", "max_tris", max(r["tris"] for r in recs))
 
 
@@ -456,3 +463,213 @@ def lineup(family, png, per_row=8, res=(1800, 900)):
 def argv():
     a = sys.argv
     return a[a.index("--") + 1 :] if "--" in a else []
+
+
+# ---------- reel-detail helpers (2026-12 quality pass) ----------
+import bmesh  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+
+
+class Bm:
+    """fast many-part builder: thousands of parts (trees on a hill, rivets) go straight into one bmesh, no operators.
+    b = Bm(); b.ico((x, y, z), r, mat); b.cone(...); o = b.obj('name')"""
+
+    def __init__(self):
+        self.bm = bmesh.new()
+        self.mats = []
+
+    def _mi(self, m):
+        if m not in self.mats:
+            self.mats.append(m)
+        return self.mats.index(m)
+
+    def _paint(self, verts, m, smooth=True):
+        i = self._mi(m)
+        for f in {f for v in verts for f in v.link_faces}:
+            f.material_index = i
+            f.smooth = smooth
+
+    @staticmethod
+    def _mx(loc, scale=(1, 1, 1), rot=(0, 0, 0)):
+        from mathutils import Euler
+        return Matrix.Translation(loc) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((*scale, 1))
+
+    def ico(self, loc, r, m, sub=1, scale=(1, 1, 1), rot=(0, 0, 0), smooth=True):
+        res = bmesh.ops.create_icosphere(self.bm, subdivisions=sub, radius=1.0, matrix=self._mx(loc, [r * s for s in scale], rot))
+        self._paint(res["verts"], m, smooth)
+
+    def uvs(self, loc, r, m, seg=8, rings=5, scale=(1, 1, 1), rot=(0, 0, 0)):
+        res = bmesh.ops.create_uvsphere(self.bm, u_segments=seg, v_segments=rings, radius=1.0, matrix=self._mx(loc, [r * s for s in scale], rot))
+        self._paint(res["verts"], m)
+
+    def cone(self, loc, r1, r2, h, m, seg=8, rot=(0, 0, 0), smooth=True, cap=True):
+        """frustum centred at loc along local Z"""
+        res = bmesh.ops.create_cone(self.bm, cap_ends=cap, cap_tris=False, segments=seg, radius1=r1, radius2=r2, depth=h, matrix=self._mx(loc, rot=rot))
+        self._paint(res["verts"], m, smooth)
+
+    def cube(self, loc, size, m, rot=(0, 0, 0)):
+        res = bmesh.ops.create_cube(self.bm, size=1.0, matrix=self._mx(loc, size, rot))
+        self._paint(res["verts"], m, smooth=False)
+
+    def grid(self, fz, x0, x1, y0, y1, nx, ny, m, smooth=True):
+        """height field z = fz(x, y) on a regular grid (hills, terrain); returns nothing"""
+        V = [[self.bm.verts.new((x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, 0)) for i in range(nx + 1)] for j in range(ny + 1)]
+        for row in V:
+            for v in row:
+                v.co.z = fz(v.co.x, v.co.y)
+        fs = []
+        for j in range(ny):
+            for i in range(nx):
+                fs.append(self.bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])))
+        k = self._mi(m)
+        for f in fs:
+            f.material_index = k
+            f.smooth = smooth
+
+    def sector(self, loc, r0, r1, a0, a1, w, m, seg=12):
+        """annular sector in the XZ plane (angles from +X toward +Z), extruded w along Y: wheel counterweights, arches"""
+        cx, cy, cz = loc
+        ring = []
+        for k in range(seg + 1):
+            a = a0 + (a1 - a0) * k / seg
+            ring.append((math.cos(a), math.sin(a)))
+        front, back = [], []
+        for y in (-w / 2, w / 2):
+            outer = [self.bm.verts.new((cx + c * r1, cy + y, cz + s_ * r1)) for c, s_ in ring]
+            inner = [self.bm.verts.new((cx + c * r0, cy + y, cz + s_ * r0)) for c, s_ in reversed(ring)]
+            (front if y < 0 else back).append(outer + inner)
+        F, Bk = front[0], back[0]
+        fs = [self.bm.faces.new(F), self.bm.faces.new(list(reversed(Bk)))]
+        n = len(F)
+        for k in range(n):
+            fs.append(self.bm.faces.new((F[k], F[(k + 1) % n], Bk[(k + 1) % n], Bk[k])))
+        i = self._mi(m)
+        for f in fs:
+            f.material_index = i
+            f.smooth = False
+
+    def obj(self, name):
+        me = bpy.data.meshes.new(name)
+        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        self.bm.to_mesh(me)
+        self.bm.free()
+        for m in self.mats:
+            me.materials.append(m)
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        return o
+
+
+def lathe(profile, loc, m, seg=32, rot=(0, 0, 0), smooth=True, cap=True):
+    """surface of revolution: profile = [(radius, z), ...] bottom to top around local Z (domes, stacks, bells, lamps,
+    bottles, wheels hubs). Caps close r>0 ends."""
+    bm = bmesh.new()
+    rings = []
+    for r, z in profile:
+        if r <= 1e-5:
+            rings.append([bm.verts.new((0, 0, z))])
+        else:
+            rings.append([bm.verts.new((r * math.cos(2 * math.pi * i / seg), r * math.sin(2 * math.pi * i / seg), z)) for i in range(seg)])
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1 and len(b) == 1:
+            continue
+        for i in range(seg):
+            if len(a) == 1:
+                bm.faces.new((a[0], b[i], b[(i + 1) % seg]))
+            elif len(b) == 1:
+                bm.faces.new((a[i], a[(i + 1) % seg], b[0]))
+            else:
+                bm.faces.new((a[i], a[(i + 1) % seg], b[(i + 1) % seg], b[i]))
+    if cap:
+        for ring in (rings[0], rings[-1]):
+            if len(ring) > 2:
+                bm.faces.new(ring)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("lathe")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("lathe", me)
+    bpy.context.collection.objects.link(o)
+    o.location, o.rotation_euler = loc, rot
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    return _finish(o, m, 0, smooth=smooth)
+
+
+def pipe(points, r, m, seg=10, res=6):
+    """smooth tube along points (bezier, auto handles): copper pipes, handrails, cables, hoses"""
+    cu = bpy.data.curves.new("pipe", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r
+    cu.bevel_resolution = max(1, seg // 4)
+    cu.resolution_u = res
+    cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(points) - 1)
+    for bp, p in zip(sp.bezier_points, points):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    o = bpy.data.objects.new("pipe", cu)
+    bpy.context.collection.objects.link(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.convert(target="MESH")
+    o = bpy.context.object
+    return _finish(o, m, 0)
+
+
+def rivet_ring(center, axis, R, n, r, m, phase=0.0, arc=(0.0, 2 * math.pi)):
+    """n rivet heads (flattened half spheres) round a cylinder of radius R; axis 'x'|'y'|'z'; arc limits the ring"""
+    b = Bm()
+    cx, cy, cz = center
+    for i in range(n):
+        a = arc[0] + (arc[1] - arc[0]) * (i + 0.5) / n + phase
+        c, s = math.cos(a), math.sin(a)
+        if axis == "x":
+            p, rot = (cx, cy + c * R, cz + s * R), (a - math.pi / 2, 0, 0)
+        elif axis == "y":
+            p, rot = (cx + c * R, cy, cz + s * R), (0, -a + math.pi / 2, 0)
+        else:
+            p, rot = (cx + c * R, cy + s * R, cz), (0, math.pi / 2, a)
+        b.uvs(p, r, m, seg=8, rings=4, scale=(1, 1, 0.55), rot=rot)
+    return b.obj("rivets")
+
+
+def rivet_row(p1, p2, n, r, m, normal=(0, 0, 1)):
+    """n rivets on a straight line from p1 to p2, domed toward normal"""
+    b = Bm()
+    q = Vector(normal).to_track_quat("Z", "Y").to_euler()
+    for i in range(n):
+        t = (i + 0.5) / n
+        b.uvs(tuple(Vector(p1).lerp(Vector(p2), t)), r, m, seg=8, rings=4, scale=(1, 1, 0.55), rot=q)
+    return b.obj("rivets")
+
+
+def driver_wheel(r, w, loc, m_paint, m_steel, m_hub, spokes=14, cw=True, crank=0.0):
+    """reel-quality spoked wheel, axle along Y: steel tyre with flange, painted rim, tapered spokes, boss, gold hub cap,
+    crescent counterweight (drivers) and a crank pin boss at angle crank"""
+    rot = (math.pi / 2, 0, 0)
+    x, y, z = loc
+    side = 1 if y >= 0 else -1
+    ring = lambda r0, r1, h: [(r0, -h / 2), (r1, -h / 2), (r1, h / 2), (r0, h / 2), (r0, -h / 2)]
+    P = [lathe(ring(r * 0.88, r, w), (x, y, z), m_steel, seg=48, rot=rot, cap=False),                       # tyre (open ring)
+         lathe(ring(r * 0.95, r * 1.06, w * 0.28), (x, y - side * w * 0.36, z), m_steel, seg=48, rot=rot, cap=False)]   # flange
+    P.append(torus(r * 0.86, r * 0.07, (x, y + side * w * 0.12, z), m_paint, rot=rot, seg=48, mseg=8))   # painted rim
+    b = Bm()
+    for i in range(spokes):
+        a = 2 * math.pi * i / spokes + crank
+        mid = (x + math.cos(a) * r * 0.5, y + side * w * 0.1, z + math.sin(a) * r * 0.5)
+        b.cone(mid, r * 0.06, r * 0.035, r * 0.72, m_paint, seg=6, rot=(0, math.pi / 2 - a, 0))
+    if cw:   # counterweight opposite the crank
+        b.sector((x, y + side * w * 0.12, z), r * 0.26, r * 0.8, crank + math.pi - 0.75, crank + math.pi + 0.75, w * 0.5, m_paint, seg=14)
+    P.append(b.obj("spokes"))
+    P.append(cyl(r * 0.24, w * 1.1, (x, y + side * w * 0.15, z), m_paint, rot=rot, seg=24, bevel=0.015))   # boss
+    P.append(lathe([(r * 0.13, 0), (r * 0.12, 0.04), (r * 0.08, 0.09), (0, 0.11)], (x, y + side * w * 0.7, z), m_hub,
+                   seg=20, rot=(-side * math.pi / 2, 0, 0)))                                         # hub cap
+    if cw:
+        px, pz = x + math.cos(crank) * r * 0.45, z + math.sin(crank) * r * 0.45
+        P.append(cyl(r * 0.075, w * 0.9, (px, y + side * w * 0.5, pz), m_hub, rot=rot, seg=14, bevel=0.005))
+    return P

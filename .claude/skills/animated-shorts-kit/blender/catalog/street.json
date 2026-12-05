@@ -434,12 +434,12 @@
   "file": "blend/street/rail_track.glb",
   "family": "street",
   "size": [
-   8.0,
-   0.57,
-   2.6
+   8.1,
+   0.42,
+   4.2
   ],
-  "tris": 1620,
-  "kb": 31.0,
+  "tris": 18148,
+  "kb": 515.2,
   "thing": "rail",
   "what": "railway track segment 8 m, sleepers on ballast",
   "tags": [
@@ -463,12 +463,12 @@
   "file": "blend/street/rail_track_snow.glb",
   "family": "street",
   "size": [
-   8.0,
-   0.57,
-   2.7
+   9.0,
+   0.42,
+   4.52
   ],
-  "tris": 1728,
-  "kb": 34.4,
+  "tris": 21988,
+  "kb": 547.1,
   "thing": "rail",
   "what": "snowy railway track segment 8 m",
   "tags": [

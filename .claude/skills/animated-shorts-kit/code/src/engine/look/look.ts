@@ -59,3 +59,11 @@ export const lookToon = (o: THREE.MeshToonMaterialParameters, _gloss = 0) => new
 /** ground colours + shadow-map size used by the kits */
 export const LOOK_PREM = {shadow: {extent: 20, mapSize: 2048, dist: 40, far: 90}, asphalt: '#5c5e6c', sidewalk: '#b9b3a8'};
 export const todAt = (_f: number): Tod => 'day';
+
+/** 'reel' style sky (places ReelSky dome + the haze colour): [zenith, mid, horizon]; horizon = the fog colour so the
+ *  far ground and backdrop hills melt into the sky like the reels' soft aerial perspective */
+export const REEL_SKY: Record<Tod, [string, string, string]> = {
+  day: ['#4f8ddc', '#a2c4ea', '#dde7f1'], indoor: ['#4f8ddc', '#a2c4ea', '#dde7f1'], interior: ['#4f8ddc', '#a2c4ea', '#dde7f1'], workshop: ['#4f8ddc', '#a2c4ea', '#dde7f1'],
+  golden: ['#7487c4', '#efc490', '#f7d9ae'], sunset: ['#55589a', '#e8886a', '#f6be90'], dusk: ['#2c3870', '#8a6a9e', '#d89c94'],
+  night: ['#0b1230', '#1d2d5e', '#36487c'], candle: ['#0b1230', '#1d2d5e', '#36487c'], festive_night: ['#160c34', '#2c1c5c', '#4c2e70'],
+  neon_night: ['#0a0a22', '#1c1244', '#3c1e60'], storm: ['#3c4452', '#5c6472', '#7c8492']};

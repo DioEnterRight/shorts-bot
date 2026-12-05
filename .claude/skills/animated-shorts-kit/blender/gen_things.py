@@ -329,8 +329,8 @@ def main():
             links[kind].append(f"blend/{vid}")
             if prev:
                 lib.preview(o, prev / f"{vid}.png")
-    if not only:
-        lib.write_catalog("things", recs)
+    if recs:
+        lib.write_catalog("things", recs, merge=bool(only))
         for kind, names in REUSE.items():
             links[kind] = names
         (lib.CAT / "thing_models.json").write_text(json.dumps(links, indent=1), encoding="utf-8")

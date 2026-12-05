@@ -4,12 +4,12 @@
   "file": "blend/rail/loco_440_teal.glb",
   "family": "rail",
   "size": [
-   7.1,
-   3.21,
-   2.15
+   7.22,
+   4.02,
+   2.5
   ],
-  "tris": 23416,
-  "kb": 346.4,
+  "tris": 55078,
+  "kb": 607.2,
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -37,7 +37,7 @@
    1.95
   ],
   "tris": 19980,
-  "kb": 251.9,
+  "kb": 252.0,
   "thing": "tender",
   "words": [
    "tender",
@@ -59,12 +59,12 @@
   "file": "blend/rail/loco_440_red.glb",
   "family": "rail",
   "size": [
-   7.1,
-   3.21,
-   2.15
+   7.22,
+   4.02,
+   2.5
   ],
-  "tris": 23416,
-  "kb": 346.4,
+  "tris": 55078,
+  "kb": 607.2,
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -114,12 +114,12 @@
   "file": "blend/rail/loco_440_green.glb",
   "family": "rail",
   "size": [
-   7.1,
-   3.21,
-   2.15
+   7.22,
+   4.02,
+   2.5
   ],
-  "tris": 23416,
-  "kb": 346.4,
+  "tris": 55078,
+  "kb": 607.2,
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -146,7 +146,7 @@
    1.95
   ],
   "tris": 19980,
-  "kb": 252.0,
+  "kb": 251.9,
   "thing": "tender",
   "words": [
    "tender",
@@ -167,12 +167,12 @@
   "file": "blend/rail/loco_440_snow.glb",
   "family": "rail",
   "size": [
-   7.1,
-   3.21,
-   2.15
+   7.22,
+   4.02,
+   2.5
   ],
-  "tris": 24472,
-  "kb": 358.5,
+  "tris": 56698,
+  "kb": 625.5,
   "thing": "locomotive",
   "words": [
    "locomotive",

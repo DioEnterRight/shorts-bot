@@ -8,7 +8,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {ContactShadows} from '@react-three/drei';
 import * as THREE from 'three';
-import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, type Tod} from '../look/look';
+import {LOOK_LIGHTS, LOOK_SKY, REEL_SKY, CHAR_TINT, type Tod} from '../look/look';
 import {PostFX} from '../look/inkPass';
 import {PREM, patchToon} from '../look/premium';
 import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
@@ -105,7 +105,7 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
   return (
     <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.25, far: 450}}>
       <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
-      {L.fog && <fog attach="fog" args={REEL ? [L.fog[0], L.fog[1] * 2.5, L.fog[2] * 2.5] : L.fog} />}   {/* reel: light distance haze, not a white-out */}
+      {L.fog && <fog attach="fog" args={REEL ? [REEL_SKY[tod]?.[2] ?? L.fog[0], L.fog[1] * 2.5, L.fog[2] * 2.5] : L.fog} />}   {/* reel: light distance haze, not a white-out */}
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
       {REEL && <ReelEnv tod={tod} />}

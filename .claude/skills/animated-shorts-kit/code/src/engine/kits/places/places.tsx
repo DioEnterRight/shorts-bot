@@ -12,7 +12,7 @@ import {Fx, NoInk, autoFx, type FxKind} from './fx';
 const EMITTERS = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers']);   // fx els that sit at a point (the rest is weather round the camera)
 import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
-import type {Tod} from '../../look/look';
+import {REEL_SKY, LOOK_LIGHTS, type Tod} from '../../look/look';
 import {useLoader} from '@react-three/fiber';
 import {staticFile} from 'remotion';
 import {STYLE} from '../../look/style';
@@ -35,7 +35,11 @@ const REEL_AVG: Record<string, V3> = {asphalt: [0.103, 0.101, 0.087], brick: [0.
   dirt2: [0.2, 0.126, 0.037], dirt: [0.496, 0.251, 0.106], field: [0.083, 0.046, 0.0046], floor_wood: [0.228, 0.112, 0.045], grass: [0.32, 0.225, 0.085],
   gravel: [0.404, 0.38, 0.319], paved: [0.081, 0.064, 0.05], planks: [0.179, 0.032, 0.0034], sand: [0.226, 0.166, 0.095], snow: [0.375, 0.374, 0.386], tiles: [0.349, 0.276, 0.196]};
 const reelTint = (kind: string, c: string) => { const m = REEL_AVG[reelKind(kind)], t = new THREE.Color(c);   // THREE.Color = linear
-  const k = (x: number, a: number) => Math.min(3, Math.max(0.15, Math.pow(x / Math.max(a, 0.004), 0.85)));
+  const lum = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  // strongly tinted photos (planks, dry field: almost no blue) would get a colour cast from a per-channel ratio: keep
+  // their own hue and only match the brightness; the rest match colour per channel (clamped)
+  if (Math.min(...m) < 0.15 * Math.max(...m)) { const k = Math.min(2.5, Math.max(0.3, lum(t.r, t.g, t.b) / lum(m[0], m[1], m[2]))); return new THREE.Color(k, k, k); }
+  const k = (x: number, a: number) => Math.min(2.2, Math.max(0.3, Math.pow(x / Math.max(a, 0.004), 0.85)));
   return new THREE.Color(k(t.r, m[0]), k(t.g, m[1]), k(t.b, m[2])); };
 /** the place's own ground: half the gap to the nearest other place (max 100 m), so neighbours never overlap */
 const HALF: Record<string, number> = {};
@@ -55,7 +59,48 @@ const FarGround: React.FC<{kind: string; c: string; at: THREE.Vector3}> = ({kind
     <meshStandardMaterial map={map} normalMap={normalMap} color={reelTint(kind, c)} roughness={0.95} /></mesh>;
 };
 
+
+/** 'reel' sky: one dome that travels with the camera (no parallax, never hides a model like a painted card): soft
+ *  gradient to the haze colour, puffy shaded clouds, a sun glow (golden / sunset / dusk) or a moon + stars (night) */
+const reelSkyTex = (tod: Tod) => canvasTex(`reelsky:${tod}`, 2048, 1024, (g) => {
+  const [zen, mid, hor] = REEL_SKY[tod] ?? REEL_SKY.day, night = /night|candle/.test(tod), H = 1024, Y0 = H / 2;
+  const gr = g.createLinearGradient(0, 0, 0, Y0); gr.addColorStop(0, zen); gr.addColorStop(0.72, mid); gr.addColorStop(0.97, hor); gr.addColorStop(1, hor);
+  g.fillStyle = gr; g.fillRect(0, 0, 2048, Y0); g.fillStyle = hor; g.fillRect(0, Y0, 2048, H - Y0);
+  const r = R(tod.length * 17 + 3), L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
+  // sun / moon at the key light's direction (SphereGeometry: u = atan2(z, -x) / 2pi, v from the top)
+  const [sx, sy, sz] = L.sunOff, len = Math.hypot(sx, sy, sz), u = ((Math.atan2(sz, -sx) / (2 * Math.PI)) + 1) % 1, v = Math.acos(sy / len) / Math.PI;
+  const SX = u * 2048, SY = Math.min(v * H, Y0 - 40);
+  if (night) { for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${0.25 + r() * 0.65})`; const s = r() < 0.1 ? 3 : 2; g.fillRect(r() * 2048, r() * Y0 * 0.85, s, s); }
+    const mg = g.createRadialGradient(SX, SY, 6, SX, SY, 120); mg.addColorStop(0, 'rgba(220,230,255,.55)'); mg.addColorStop(1, 'rgba(220,230,255,0)'); g.fillStyle = mg; g.fillRect(SX - 130, SY - 130, 260, 260);
+    g.fillStyle = '#f4f2e6'; g.beginPath(); g.arc(SX, SY, 26, 0, 7); g.fill(); }
+  else { const warm = tod === 'golden' || tod === 'sunset' || tod === 'dusk', rad = warm ? 420 : 200;
+    const sg = g.createRadialGradient(SX, SY, 4, SX, SY, rad); sg.addColorStop(0, warm ? 'rgba(255,244,205,.95)' : 'rgba(255,255,245,.9)'); sg.addColorStop(0.15, warm ? 'rgba(255,210,150,.55)' : 'rgba(255,252,235,.35)'); sg.addColorStop(1, 'rgba(255,220,170,0)');
+    g.fillStyle = sg; g.fillRect(SX - rad, SY - rad, rad * 2, rad * 2); }
+  // clouds: clusters of soft puffs with a flat, shaded base (lit from the sun side)
+  const nC = tod === 'storm' ? 26 : night ? 7 : 16, lit = night ? 'rgba(150,165,205,' : tod === 'storm' ? 'rgba(120,128,142,' : tod === 'golden' || tod === 'sunset' ? 'rgba(255,236,214,' : tod === 'dusk' ? 'rgba(244,196,206,' : 'rgba(255,255,255,';
+  const shadeC = night ? 'rgba(40,50,90,' : tod === 'storm' ? 'rgba(60,66,80,' : tod === 'dusk' ? 'rgba(120,96,150,' : tod === 'golden' || tod === 'sunset' ? 'rgba(200,140,150,' : 'rgba(150,170,205,';
+  for (let c = 0; c < nC; c++) { const cx = r() * 2048, cy = Y0 * (0.42 + r() * 0.5), w = 70 + r() * 170, base = cy + w * 0.18;
+    for (let k = 0; k < 14; k++) { const px = cx + (r() - 0.5) * w * 1.6, py = cy - r() * w * 0.32, pr = w * (0.22 + r() * 0.22);
+      for (const [col, dy, a] of [[shadeC, pr * 0.25, 0.5], [lit, 0, 0.92]] as [string, number, number][]) {
+        const pg = g.createRadialGradient(px, py + dy, pr * 0.2, px, py + dy, pr); pg.addColorStop(0, col + a + ')'); pg.addColorStop(1, col + '0)');
+        g.save(); g.beginPath(); g.rect(px - pr, py + dy - pr, pr * 2, Math.max(1, Math.min(pr * 2, base - (py + dy - pr)))); g.clip(); g.fillStyle = pg; g.fillRect(px - pr, py + dy - pr, pr * 2, pr * 2); g.restore(); } } }
+});
+const ReelSky: React.FC<{tod: Tod; at: THREE.Vector3}> = ({tod, at}) => <mesh position={[at.x, 0, at.z]} renderOrder={-10}>
+  <sphereGeometry args={[380, 48, 24]} /><meshBasicMaterial map={reelSkyTex(tod)} side={THREE.BackSide} fog={false} toneMapped={false} depthWrite={false} /></mesh>;
+
 type El = Record<string, any> & {el: string};
+/** a textured ground patch over the place ground (gravel bed under tracks, a dirt yard, a paved square): reel = photo
+ *  texture, kit = painted. {"el": "patch", "kind": "gravel", "x", "z", "w", "d", "ry", "c", "y"} */
+const Patch: React.FC<{e: El}> = ({e}) => {
+  const w = e.w ?? 10, d = e.d ?? 4, kind = e.kind ?? 'gravel', c = e.c ?? '#9a948a';
+  if (STYLE !== 'reel') return <mesh rotation={[-Math.PI / 2, 0, e.ry ?? 0]} position={[e.x ?? 0, e.y ?? 0.015, e.z ?? 0]} receiveShadow><planeGeometry args={[w, d]} /><meshToonMaterial map={paintedGround(kind, c)} /></mesh>;
+  const [map, normalMap] = useReelGround(kind, Math.max(w, d));
+  const m = React.useMemo(() => { const a = map.clone(), b = normalMap.clone(); for (const t of [a, b]) { t.repeat.set(w / REEL_TILE[reelKind(kind)], d / REEL_TILE[reelKind(kind)]); t.needsUpdate = true; } return [a, b]; }, [map, normalMap, w, d, kind]);
+  return <mesh rotation={[-Math.PI / 2, 0, e.ry ?? 0]} position={[e.x ?? 0, e.y ?? 0.015, e.z ?? 0]} receiveShadow><planeGeometry args={[w, d]} />
+    <meshStandardMaterial map={m[0]} normalMap={m[1]} color={reelTint(kind, c)} roughness={0.92} polygonOffset polygonOffsetFactor={-2} /></mesh>;
+};
+
+
 export type Place = {world: string; p: V3; az: number; max: string; what: string; indoor?: boolean; wet?: boolean; ground: [string, string]; els: El[]};
 export const PLACE: Record<string, Place> = Object.fromEntries(Object.entries(PLACES as Record<string, any>).filter(([k]) => !k.startsWith('_'))) as any;
 
@@ -341,7 +386,8 @@ const BUILD: Record<string, B> = {
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
   fx: (e, {f}) => EMITTERS.has(e.kind) ? <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,   // steam smoke fire sparks embers at a point
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
-  sky_far: (e, {tod, f}) => <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
+  patch: (e) => <Patch e={e} />,
+  sky_far: (e, {tod, f}) => STYLE === 'reel' ? null : <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
     {/* the low sun's rays turn slowly over the painted fan (blueprint G4: rays from a real sun, not only painted) */}
     {(tod === 'golden' || tod === 'sunset') && <NoInk><mesh position={[47.7, -4.1, -69.5]} rotation={[0, 0, (f ?? 0) * 0.0012]} renderOrder={1}><planeGeometry args={[150, 150]} />
       <meshBasicMaterial map={PAINT.sunFan()} color="#ffe6b0" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} /></mesh></NoInk>}</>,
@@ -376,6 +422,7 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
     {gk !== 'none' && STYLE !== 'reel' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} ref={(m: THREE.MeshToonMaterial | null) => { if (m && P.wet) m.userData.gloss = 0.9; }} /></mesh>}   {/* wet: rain-slick street (blueprint G10): toon specular + sky sheen via the premium patch */}
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
+  {STYLE === 'reel' && cam && <ReelSky tod={tod} at={cam} />}
   {STYLE === 'reel' && cam && (() => { const near = names.map((n) => PLACE[n])
     .sort((a, b) => Math.hypot(a.p[0] - cam.x, a.p[2] - cam.z) - Math.hypot(b.p[0] - cam.x, b.p[2] - cam.z))[0];
     return near && near.ground[0] !== 'none' && !near.indoor && !near.els.some((e) => e.el === 'sea' || e.el === 'room')

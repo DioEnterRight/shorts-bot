@@ -25,94 +25,166 @@ LOCOS = {
 
 
 def loco(v):
+    """reel-quality American 4-4-0 (reel r1): riveted smokebox, lathed brass domes, bell in a yoke, copper pipes,
+    handrails on stanchions, arched cab windows + domed roof, spoked drivers with counterweights, rods, cowcatcher.
+    X = length (front +X), Y = side, Z = up."""
     M = lib.mat
-    boiler, cab, wheelm = M(v["boiler"], 0.4, 0.25), M(v["cab"], 0.5, 0.1), M(v["wheel"], 0.45, 0.2)
-    frame, roof, trim = M(v["frame"], 0.6, 0.3), M(v["roof"], 0.6), M(**v["trim"])
-    black, steel, glass = M("#121315", 0.5, 0.3), M(**STEEL), M("#1b2836", 0.15, 0.2)
+    boiler, cab, wheelm = M(v["boiler"], 0.32, 0.25), M(v["cab"], 0.38, 0.1), M(v["wheel"], 0.4, 0.2)
+    frame, roof, trim = M(v["frame"], 0.55, 0.3), M(v["roof"], 0.5), M(**v["trim"])
+    black, steel, glass = M("#141517", 0.42, 0.35), M(**STEEL), M("#1b2836", 0.08, 0.3)
+    smoke = M(v.get("smoke", "#17181b"), 0.38, 0.45)
+    copper = M("#c4683c", 0.3, 0.85)
     lamp = M("#fff1c4", 0.2, emit="#ffd98a", strength=6.0)
-    red = M("#b3302b", 0.5)
-    P = []
+    red = M(v.get("pilot", "#8e2a24"), 0.5)
     R90 = (0, math.pi / 2, 0)  # cylinder axis along X
-    # frame + running boards
-    P.append(lib.box((6.2, 1.25, 0.22), (0.4, 0, 0.92), frame, 0.03))
-    P.append(lib.box((4.4, 1.95, 0.06), (1.0, 0, 1.12), frame, 0.015))
-    # boiler, bands, smokebox
-    P.append(lib.cyl(0.6, 3.7, (1.05, 0, 1.72), boiler, rot=R90, seg=36, bevel=0.03))
-    for x in (-0.6, 0.3, 1.2, 2.1, 2.85):
-        P.append(lib.cyl(0.618, 0.06, (x, 0, 1.72), trim, rot=R90, seg=36, bevel=0.008))
-    P.append(lib.cyl(0.64, 0.85, (3.27, 0, 1.72), black, rot=R90, seg=36, bevel=0.03))
-    P.append(lib.cyl(0.56, 0.06, (3.72, 0, 1.72), black, rot=R90, seg=36, bevel=0.02))
-    P.append(lib.torus(0.5, 0.025, (3.76, 0, 1.72), trim, rot=R90, seg=36, mseg=6))
-    P.append(lib.sphere(0.05, (3.78, 0, 1.72), trim, 10, 6))
-    # stack (balloon), domes, bell, whistle, lamp
-    P.append(lib.cyl(0.17, 0.5, (3.25, 0, 2.5), black, seg=24, bevel=0.01))
-    P.append(lib.cyl(0.18, 0.45, (3.25, 0, 2.95), black, seg=24, bevel=0.015, r2=0.34))
-    P.append(lib.torus(0.34, 0.035, (3.25, 0, 3.17), black, seg=24, mseg=6))
-    for x, h in ((1.55, 0.42), (0.35, 0.34)):
-        P.append(lib.cyl(0.27, h, (x, 0, 2.28 + h / 2), trim, seg=28, bevel=0.02))
-        P.append(lib.sphere(0.27, (x, 0, 2.28 + h), trim, 28, 10, scale=(1, 1, 0.55)))
-    P.append(lib.cyl(0.13, 0.22, (2.35, 0, 2.42), trim, seg=20, bevel=0.01, r2=0.19))
-    P.append(lib.cyl(0.03, 0.3, (0.85, 0.18, 2.45), trim, seg=10, bevel=0))
-    P.append(lib.box((0.42, 0.42, 0.42), (3.52, 0, 2.62), M(v["cab"], 0.5, 0.1), 0.04))
-    P.append(lib.cyl(0.15, 0.05, (3.74, 0, 2.62), lamp, rot=R90, seg=20, bevel=0.0))
-    # handrails
-    for y in (-0.66, 0.66):
-        P.append(lib.cyl(0.018, 3.3, (1.2, y, 2.0), trim, rot=R90, seg=8, bevel=0))
-    # cylinders (pistons) with gold ends
-    for y in (-0.82, 0.82):
-        P.append(lib.cyl(0.24, 0.85, (2.75, y, 1.0), M(v["cab"], 0.45, 0.15), rot=R90, seg=24, bevel=0.02))
-        for x in (2.32, 3.18):
-            P.append(lib.cyl(0.255, 0.05, (x, y, 1.0), trim, rot=R90, seg=24, bevel=0.005))
-    # cab: walls, window glass, roof, number
-    P.append(lib.box((1.6, 1.85, 1.55), (-1.75, 0, 1.85), cab, 0.04))
-    for y in (-0.935, 0.935):
-        P.append(lib.box((0.55, 0.02, 0.5), (-1.45, y, 2.25), glass, 0.0))
-        P.append(lib.box((0.65, 0.025, 0.06), (-1.45, y, 2.53), trim, 0.0))
-    P.append(lib.box((0.5, 0.02, 0.45), (-0.94, 0.45, 2.25), glass, 0.0))
-    P.append(lib.box((0.5, 0.02, 0.45), (-0.94, -0.45, 2.25), glass, 0.0))
-    P[-1].rotation_euler = P[-2].rotation_euler = (0, 0, math.pi / 2)
-    P.append(lib.box((2.05, 2.15, 0.12), (-1.75, 0, 2.7), roof, 0.05))
-    for y in (-0.94, 0.94):
-        bpy.ops.object.text_add(location=(-2.05, y * 1.005, 1.55), rotation=(math.pi / 2, 0, 0 if y < 0 else math.pi))
+    P = []
+    BZ, BR = 1.8, 0.6            # boiler centre height + radius
+    # ---- frame, running boards, buffer beams ----
+    P.append(lib.box((6.3, 1.1, 0.24), (0.45, 0, 0.9), frame, 0.03))
+    for y in (-1, 1):
+        P.append(lib.box((4.55, 0.34, 0.05), (1.3, y * 0.88, 1.16), frame, 0.012))
+        P.append(lib.box((4.55, 0.03, 0.07), (1.3, y * 1.05, 1.16), trim, 0.006))
+        P.append(lib.rivet_row((-0.95, y * 0.56, 0.98), (3.6, y * 0.56, 0.98), 22, 0.022, frame, normal=(0, y, 0)))
+    P.append(lib.box((0.2, 2.0, 0.32), (3.68, 0, 0.98), red, 0.03))
+    P.append(lib.box((0.25, 2.0, 0.28), (-2.72, 0, 0.98), frame, 0.03))
+    # ---- boiler: barrel, thin gold bands, seam rivets ----
+    P.append(lib.cyl(BR, 3.75, (1.0, 0, BZ), boiler, rot=R90, seg=48, bevel=0.02))
+    for x in (-0.7, -0.05, 0.6, 1.25, 1.9, 2.55):
+        P.append(lib.cyl(BR + 0.012, 0.045, (x, 0, BZ), trim, rot=R90, seg=48, bevel=0.006))
+    P.append(lib.rivet_ring((-0.86, 0, BZ), "x", BR + 0.01, 40, 0.018, boiler))
+    # firebox step-down under the cab
+    P.append(lib.box((0.9, 1.25, 0.9), (-1.25, 0, 1.45), boiler, 0.08))
+    # ---- smokebox: black barrel, rivet rings, door with hinges, number plate ----
+    P.append(lib.cyl(BR + 0.05, 0.95, (3.3, 0, BZ), smoke, rot=R90, seg=48, bevel=0.02))
+    P.append(lib.rivet_ring((2.88, 0, BZ), "x", BR + 0.055, 44, 0.02, smoke))
+    P.append(lib.rivet_ring((3.72, 0, BZ), "x", BR + 0.055, 44, 0.02, smoke))
+    P.append(lib.lathe([(0.6, 0), (0.6, 0.03), (0.57, 0.07), (0.45, 0.12), (0.2, 0.14), (0, 0.145)], (3.77, 0, BZ), smoke, seg=48, rot=R90))
+    P.append(lib.torus(0.6, 0.02, (3.79, 0, BZ), trim, rot=R90, seg=48, mseg=6))
+    for z in (0.28, -0.28):
+        P.append(lib.box((0.03, 0.75, 0.06), (3.93, 0.18, BZ + z), black, 0.01))
+    P.append(lib.lathe([(0.07, 0), (0.06, 0.05), (0.03, 0.09), (0, 0.1)], (3.92, 0, BZ), trim, seg=20, rot=R90))
+    P.append(lib.box((0.025, 0.42, 0.16), (3.93, 0, BZ - 0.38), trim, 0.02))
+    # ---- stack (tall straight, flared cap) ----
+    P.append(lib.lathe([(0.26, 0), (0.22, 0.05), (0.18, 0.12), (0.17, 0.75), (0.2, 0.85), (0.27, 0.98), (0.28, 1.06),
+                        (0.24, 1.08), (0.2, 1.0), (0.15, 0.6)], (3.3, 0, BZ + BR - 0.04), smoke, seg=36, cap=False))
+    P.append(lib.torus(0.275, 0.025, (3.3, 0, BZ + BR + 1.03), trim, seg=36, mseg=6))
+    # ---- brass domes (lathed: saddle flare, body, shoulder, cap) ----
+    dome = [(0.36, 0), (0.31, 0.05), (0.28, 0.12), (0.28, 0.4), (0.3, 0.43), (0.3, 0.47), (0.26, 0.52), (0.18, 0.6), (0.08, 0.64), (0, 0.65)]
+    for x, k in ((1.65, 1.0), (0.35, 0.85)):
+        P.append(lib.lathe([(r * k, z * k) for r, z in dome], (x, 0, BZ + BR - 0.08), trim, seg=40))
+    # ---- bell in a yoke ----
+    bx = 2.35
+    for y in (-0.2, 0.2):
+        P.append(lib.box((0.06, 0.05, 0.42), (bx, y, BZ + BR + 0.17), trim, 0.01))
+    P.append(lib.box((0.08, 0.46, 0.05), (bx, 0, BZ + BR + 0.38), trim, 0.01))
+    P.append(lib.lathe([(0.0, 0.38), (0.04, 0.37), (0.08, 0.33), (0.1, 0.24), (0.12, 0.13), (0.16, 0.05), (0.17, 0.0), (0.15, 0.0), (0.1, 0.1), (0.07, 0.3)],
+                       (bx, 0, BZ + BR - 0.02), trim, seg=32, cap=False))
+    # ---- whistle, safety valves, sand pipes ----
+    P.append(lib.lathe([(0.04, 0), (0.04, 0.22), (0.06, 0.25), (0.06, 0.38), (0.035, 0.42), (0, 0.44)], (-0.6, 0, BZ + BR - 0.03), trim, seg=16))
+    for y in (-1, 1):
+        P.append(lib.pipe([(0.35 + 0.15, y * 0.26, BZ + BR + 0.06), (0.45, y * 0.55, BZ + 0.2), (0.3, y * 0.72, 1.25), (0.2, y * 0.78, 0.75)], 0.022, trim))
+    # ---- headlamp (box lamp, gold bezel, glowing lens, chimney) ----
+    P.append(lib.box((0.5, 0.42, 0.44), (3.52, 0, BZ + BR + 0.28), cab, 0.04))
+    P.append(lib.box((0.52, 0.44, 0.04), (3.52, 0, BZ + BR + 0.52), trim, 0.01))
+    P.append(lib.torus(0.15, 0.025, (3.78, 0, BZ + BR + 0.27), trim, rot=R90, seg=28, mseg=6))
+    P.append(lib.cyl(0.15, 0.03, (3.775, 0, BZ + BR + 0.27), lamp, rot=R90, seg=28, bevel=0))
+    P.append(lib.cyl(0.05, 0.14, (3.45, 0, BZ + BR + 0.6), black, seg=12, bevel=0.005))
+    # ---- handrails on stanchions (both sides) + front rail ----
+    for y in (-1, 1):
+        P.append(lib.rod((-0.85, y * 0.7, BZ + 0.22), (3.55, y * 0.73, BZ + 0.22), 0.016, trim))
+        for x in (-0.4, 0.5, 1.4, 2.3, 3.2):
+            P.append(lib.rod((x, y * 0.6, BZ + 0.22), (x, y * 0.72, BZ + 0.22), 0.012, trim))
+    P.append(lib.torus(0.5, 0.016, (3.8, 0, BZ + 0.05), trim, rot=R90, seg=40, mseg=6))
+    # ---- copper pipes (injectors): from the cab front, looping down along the boiler side to the check valves ----
+    for y in (-1, 1):
+        P.append(lib.pipe([(-0.86, y * 0.36, BZ + 0.55), (-0.62, y * 0.58, BZ + 0.42), (-0.2, y * 0.66, BZ + 0.05), (0.5, y * 0.64, BZ - 0.22),
+                           (1.2, y * 0.62, BZ - 0.3), (1.6, y * 0.6, BZ - 0.08), (1.75, y * 0.52, BZ + 0.25)], 0.03, copper))
+        P.append(lib.pipe([(-0.86, y * 0.48, BZ + 0.2), (-0.5, y * 0.64, BZ - 0.12), (0.4, y * 0.68, BZ - 0.42), (1.4, y * 0.72, BZ - 0.5),
+                           (2.3, y * 0.78, 1.34)], 0.022, copper))
+        P.append(lib.cyl(0.05, 0.12, (1.75, y * 0.5, BZ + 0.3), trim, rot=(math.pi / 2, 0, 0), seg=12, bevel=0.005))   # check valve
+    # ---- cylinders + valve chests + gold end covers with bolt rings ----
+    for y in (-1, 1):
+        P.append(lib.cyl(0.27, 0.95, (2.78, y * 0.82, 1.0), cab, rot=R90, seg=36, bevel=0.03))
+        for x in (2.3, 3.26):
+            P.append(lib.cyl(0.285, 0.06, (x, y * 0.82, 1.0), trim, rot=R90, seg=36, bevel=0.008))
+            P.append(lib.rivet_ring((x + (0.035 if x > 3 else -0.035), y * 0.82, 1.0), "x", 0.24, 12, 0.014, trim))
+        P.append(lib.box((0.8, 0.34, 0.36), (2.78, y * 0.78, 1.42), cab, 0.05))
+        P.append(lib.box((0.82, 0.36, 0.04), (2.78, y * 0.78, 1.61), trim, 0.01))
+        # crosshead guides
+        P.append(lib.box((1.1, 0.05, 0.05), (1.75, y * 0.95, 1.07), steel, 0.01))
+        P.append(lib.box((1.1, 0.05, 0.05), (1.75, y * 0.95, 0.93), steel, 0.01))
+    # ---- cab: panelled box, arched windows, domed roof, number ----
+    CX, CW, CH, CZ = -1.78, 1.75, 1.6, 1.15
+    P.append(lib.box((CW, 1.9, CH), (CX, 0, CZ + CH / 2), cab, 0.04))
+    for y in (-1, 1):
+        for zc, h in ((CZ + 0.42, 0.62),):
+            P.append(lib.box((CW - 0.3, 0.02, 0.025), (CX, y * 0.955, zc + h / 2), trim, 0.0))
+            P.append(lib.box((CW - 0.3, 0.02, 0.025), (CX, y * 0.955, zc - h / 2), trim, 0.0))
+            for x in (CX - (CW - 0.3) / 2, CX + (CW - 0.3) / 2):
+                P.append(lib.box((0.025, 0.02, h), (x, y * 0.955, zc), trim, 0.0))
+        for x in (CX - 0.38, CX + 0.4):      # two arched side windows
+            P.append(lib.box((0.5, 0.03, 0.42), (x, y * 0.955, CZ + 1.05), glass, 0.0))
+            P.append(lib.cyl(0.25, 0.03, (x, y * 0.955, CZ + 1.26), glass, rot=(math.pi / 2, 0, 0), seg=24, bevel=0))
+            P.append(lib.box((0.58, 0.035, 0.04), (x, y * 0.965, CZ + 0.82), trim, 0.0))
+            P.append(lib.torus(0.27, 0.02, (x, y * 0.965, CZ + 1.26), trim, rot=(math.pi / 2, 0, 0), seg=28, mseg=5))
+            P.append(lib.box((0.04, 0.035, 0.44), (x - 0.27, y * 0.965, CZ + 1.04), trim, 0.0))
+            P.append(lib.box((0.04, 0.035, 0.44), (x + 0.27, y * 0.965, CZ + 1.04), trim, 0.0))
+        P.append(lib.rivet_row((CX - CW / 2 + 0.03, y * 0.955, CZ + 0.05), (CX - CW / 2 + 0.03, y * 0.955, CZ + CH - 0.05), 12, 0.016, cab, normal=(0, y, 0)))
+        P.append(lib.rivet_row((CX + CW / 2 - 0.03, y * 0.955, CZ + 0.05), (CX + CW / 2 - 0.03, y * 0.955, CZ + CH - 0.05), 12, 0.016, cab, normal=(0, y, 0)))
+    for y in (-0.48, 0.48):                    # front windows (spectacle plate)
+        P.append(lib.cyl(0.2, 0.03, (CX + CW / 2 + 0.01, y, CZ + 1.12), glass, rot=R90, seg=24, bevel=0))
+        P.append(lib.torus(0.2, 0.02, (CX + CW / 2 + 0.02, y, CZ + 1.12), trim, rot=R90, seg=24, mseg=5))
+    roofo = lib.cyl(1.25, CW + 0.35, (CX, 0, CZ + CH - 0.02), roof, rot=R90, seg=48, bevel=0.02)
+    roofo.scale = (1, 1, 0.2)
+    P.append(roofo)
+    P.append(lib.box((CW + 0.4, 2.3, 0.05), (CX, 0, CZ + CH + 0.01), trim, 0.015))
+    P.append(lib.box((0.3, 0.3, 0.12), (CX, 0, CZ + CH + 0.26), roof, 0.03))   # roof vent
+    for y in (-1, 1):
+        bpy.ops.object.text_add(location=(CX, y * 0.975, CZ + 0.38), rotation=(math.pi / 2, 0, 0 if y < 0 else math.pi))
         t = bpy.context.object
-        t.data.body = "1"
-        t.data.size = 0.55
+        t.data.body = v.get("number", "1")
+        t.data.size = 0.42
         t.data.extrude = 0.012
         t.data.align_x = "CENTER"
         bpy.ops.object.convert(target="MESH")
         t.data.materials.append(trim)
         P.append(t)
-    # pilot (cow-catcher): beam + slats fanning down to a pointed nose
-    P.append(lib.box((0.18, 1.9, 0.3), (3.62, 0, 0.95), red, 0.03))
-    for i in range(9):
-        y = -0.8 + i * 0.2
-        P.append(lib.rod((3.7, y, 0.85), (4.25, y * 0.25, 0.2), 0.035, red, square=True))
-    P.append(lib.rod((3.7, -0.85, 0.82), (4.25, 0, 0.2), 0.04, red, square=True))
-    P.append(lib.rod((3.7, 0.85, 0.82), (4.25, 0, 0.2), 0.04, red, square=True))
-    # steam chests, sand pipes, air pump, steps, whistle, coupler
+    # cab steps + grab irons
+    for y in (-1, 1):
+        for z in (0.62, 0.36):
+            P.append(lib.box((0.36, 0.36, 0.05), (CX - 0.55, y * 1.02, z), frame, 0.01))
+        P.append(lib.rod((CX - 0.75, y * 1.0, 0.36), (CX - 0.75, y * 1.0, 0.65), 0.015, steel))
+        P.append(lib.rod((CX + CW / 2 + 0.02, y * 0.97, CZ + 0.25), (CX + CW / 2 + 0.02, y * 0.97, CZ + 1.25), 0.016, trim))
+    # ---- cowcatcher (pilot): slats fanning to a pointed nose ----
+    for i in range(11):
+        y = -0.85 + i * 0.17
+        P.append(lib.rod((3.75, y, 0.85), (4.3, y * 0.22, 0.16), 0.03, red, square=True))
+    P.append(lib.rod((3.75, -0.92, 0.8), (4.32, 0, 0.14), 0.04, red, square=True))
+    P.append(lib.rod((3.75, 0.92, 0.8), (4.32, 0, 0.14), 0.04, red, square=True))
+    P.append(lib.box((0.3, 0.14, 0.14), (3.92, 0, 0.98), black, 0.02))      # coupler
+    # ---- wheels: drivers with counterweights + truck wheels, rods ----
     for y in (-0.8, 0.8):
-        P.append(lib.box((0.75, 0.32, 0.38), (2.75, y * 0.95, 1.38), M(v["cab"], 0.45, 0.15), 0.04))
-        P.append(lib.rod((0.35, y * 0.3, 2.3), (0.15, y * 0.86, 0.85), 0.022, trim))
-        P.append(lib.box((0.35, 0.4, 0.06), (-1.2, y * 1.05, 0.62), frame, 0.01))
-        P.append(lib.box((0.35, 0.4, 0.06), (-1.2, y * 1.05, 0.32), frame, 0.01))
-        P.append(lib.rod((-0.98, y * 0.94, 1.15), (-0.98, y * 0.94, 2.45), 0.02, trim))
-    P.append(lib.cyl(0.13, 0.55, (1.0, 0.86, 1.55), steel, seg=16, bevel=0.01))
-    P.append(lib.cyl(0.04, 0.28, (-0.88, 0, 2.62), trim, seg=12, bevel=0.0, r2=0.06))
-    P.append(lib.box((0.3, 0.3, 0.25), (-2.66, 0, 0.92), black, 0.03))
-    # wheels: 2 drivers + 2 truck wheels per side, rods
-    for y in (-0.8, 0.8):
-        for x in (-1.15, 0.35):
-            P += lib.wheel(0.62, 0.12, (x, y, 0.62), wheelm, trim, spokes=12, rim=black)
+        for x, ph in ((-1.28, 0.0), (0.32, 0.0)):
+            P += lib.driver_wheel(0.66, 0.13, (x, y, 0.66), wheelm, black, trim, spokes=14, crank=ph + (0 if y > 0 else math.pi / 2))
         for x in (2.35, 3.05):
-            P += lib.wheel(0.3, 0.1, (x, y, 0.3), wheelm, trim, spokes=8, rim=black)
-        P.append(lib.box((1.65, 0.05, 0.09), (-0.4, y * 1.12, 0.62), lib.mat(**STEEL), 0.02))
-        P.append(lib.box((1.9, 0.05, 0.08), (1.25, y * 1.14, 0.85), lib.mat(**STEEL), 0.02))
+            P += lib.driver_wheel(0.31, 0.1, (x, y, 0.31), wheelm, black, trim, spokes=9, cw=False)
+        s = 1 if y > 0 else -1
+        ph = 0 if y > 0 else math.pi / 2
+        cx0, cz0 = -1.28 + math.cos(ph) * 0.3, 0.66 + math.sin(ph) * 0.3
+        cx1 = 0.32 + math.cos(ph) * 0.3
+        yr = y + s * 0.17
+        P.append(lib.box((cx1 - cx0 + 0.2, 0.04, 0.1), ((cx0 + cx1) / 2, yr, cz0), steel, 0.02))      # coupling rod
+        P.append(lib.rod((cx1, yr + s * 0.04, cz0), (2.25, yr + s * 0.04, 1.0), 0.045, steel, square=True))   # main rod
+        for x in (cx0, cx1):
+            P.append(lib.cyl(0.07, 0.07, (x, yr + s * 0.07, cz0), trim, rot=(math.pi / 2, 0, 0), seg=16, bevel=0.01))
+        P.append(lib.box((0.22, 0.1, 0.16), (2.22, yr + s * 0.02, 1.0), steel, 0.02))     # crosshead
     if v.get("snow"):
         snow = M("#f4f7fb", 0.7)
-        P.append(lib.box((2.0, 2.1, 0.12), (-1.75, 0, 2.82), snow, 0.06))
+        P.append(lib.box((CW + 0.3, 2.15, 0.1), (CX, 0, CZ + CH + 0.25), snow, 0.05))
         for x in (-0.3, 0.9, 2.0):
-            P.append(lib.sphere(0.55, (x, 0, 2.18), snow, 20, 8, scale=(1.2, 0.9, 0.35)))
-        P.append(lib.box((5.6, 2.0, 0.07), (0.9, 0, 1.18), snow, 0.03))
+            P.append(lib.sphere(0.55, (x, 0, BZ + BR - 0.02), snow, 24, 10, scale=(1.25, 0.95, 0.32)))
+        P.append(lib.box((4.4, 0.32, 0.06), (1.3, 0.88, 1.2), snow, 0.02))
+        P.append(lib.box((4.4, 0.32, 0.06), (1.3, -0.88, 1.2), snow, 0.02))
     return lib.join(P, "loco")
 
 
@@ -195,8 +267,8 @@ def main():
         if prev:
             lib.preview(o, prev / f"{vid}.png", ground="#c9c2b4" if not v.get("snow") else "#eef2f7")
         print("OK", vid, recs[-1]["tris"], "tris", recs[-1]["kb"], "KB")
-    if not only:
-        lib.write_catalog("rail", recs)
+    if recs:
+        lib.write_catalog("rail", recs, merge=bool(only))
 
 
 main()

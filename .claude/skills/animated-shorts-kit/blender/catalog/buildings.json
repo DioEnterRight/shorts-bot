@@ -650,5 +650,96 @@
    "box",
    "red"
   ]
+ },
+ {
+  "name": "blend/station_wood_blue",
+  "file": "blend/buildings/station_wood_blue.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.75,
+   11.42
+  ],
+  "tris": 4452,
+  "kb": 78.0,
+  "thing": "station",
+  "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
+  "tags": [
+   "day",
+   "railway",
+   "station",
+   "countryside"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/station_wood_red",
+  "file": "blend/buildings/station_wood_red.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.75,
+   11.42
+  ],
+  "tris": 3976,
+  "kb": 73.1,
+  "thing": "station",
+  "what": "red wooden railway station, name board 'RED HILL'",
+  "tags": [
+   "day",
+   "railway",
+   "station",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/station_wood_snow",
+  "file": "blend/buildings/station_wood_snow.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.75,
+   11.52
+  ],
+  "tris": 5456,
+  "kb": 89.9,
+  "thing": "station",
+  "what": "snowy wooden station at dusk, lit windows",
+  "tags": [
+   "snow",
+   "winter",
+   "railway",
+   "station",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "snow"
+  ]
  }
 ]
