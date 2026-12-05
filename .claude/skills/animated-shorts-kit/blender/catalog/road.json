@@ -1,0 +1,346 @@
+[
+ {
+  "name": "blend/car_hatch_red",
+  "file": "blend/road/car_hatch_red.glb",
+  "family": "road",
+  "size": [
+   3.52,
+   1.6,
+   1.86
+  ],
+  "tris": 2884,
+  "kb": 58.9,
+  "thing": "car",
+  "what": "small red hatchback car",
+  "tags": [
+   "day",
+   "town",
+   "street"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "hatch",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/car_hatch_teal",
+  "file": "blend/road/car_hatch_teal.glb",
+  "family": "road",
+  "size": [
+   3.52,
+   1.6,
+   1.86
+  ],
+  "tris": 2884,
+  "kb": 58.9,
+  "thing": "car",
+  "what": "teal hatchback car",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "hatch",
+   "teal"
+  ]
+ },
+ {
+  "name": "blend/car_sedan_blue",
+  "file": "blend/road/car_sedan_blue.glb",
+  "family": "road",
+  "size": [
+   4.42,
+   1.6,
+   1.86
+  ],
+  "tris": 2884,
+  "kb": 58.0,
+  "thing": "car",
+  "what": "blue sedan car",
+  "tags": [
+   "day",
+   "city",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "sedan",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/car_taxi_yellow",
+  "file": "blend/road/car_taxi_yellow.glb",
+  "family": "road",
+  "size": [
+   4.32,
+   1.82,
+   1.86
+  ],
+  "tris": 3100,
+  "kb": 63.8,
+  "thing": "car",
+  "what": "yellow taxi with roof sign",
+  "tags": [
+   "city",
+   "night",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "taxi",
+   "yellow"
+  ]
+ },
+ {
+  "name": "blend/car_police",
+  "file": "blend/road/car_police.glb",
+  "family": "road",
+  "size": [
+   4.42,
+   1.76,
+   1.86
+  ],
+  "tris": 3208,
+  "kb": 67.1,
+  "thing": "car",
+  "what": "white police car, blue stripe, siren lights",
+  "tags": [
+   "city",
+   "night",
+   "chase"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "police"
+  ]
+ },
+ {
+  "name": "blend/car_vintage_red",
+  "file": "blend/road/car_vintage_red.glb",
+  "family": "road",
+  "size": [
+   4.12,
+   1.73,
+   1.86
+  ],
+  "tris": 2884,
+  "kb": 58.8,
+  "thing": "car",
+  "what": "1930s-40s rounded red car",
+  "tags": [
+   "snow",
+   "town",
+   "1940s"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "vintage",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/van_white",
+  "file": "blend/road/van_white.glb",
+  "family": "road",
+  "size": [
+   4.72,
+   2.16,
+   1.86
+  ],
+  "tris": 2884,
+  "kb": 59.1,
+  "thing": "van",
+  "what": "white delivery van",
+  "tags": [
+   "day",
+   "town",
+   "delivery"
+  ],
+  "hand": false,
+  "words": [
+   "van",
+   "truck",
+   "delivery",
+   "van",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/van_yellow",
+  "file": "blend/road/van_yellow.glb",
+  "family": "road",
+  "size": [
+   4.72,
+   2.16,
+   1.86
+  ],
+  "tris": 2992,
+  "kb": 62.4,
+  "thing": "van",
+  "what": "yellow work van",
+  "tags": [
+   "day",
+   "construction"
+  ],
+  "hand": false,
+  "words": [
+   "van",
+   "truck",
+   "delivery",
+   "van",
+   "yellow"
+  ]
+ },
+ {
+  "name": "blend/bus_red",
+  "file": "blend/road/bus_red.glb",
+  "family": "road",
+  "size": [
+   9.06,
+   3.14,
+   2.62
+  ],
+  "tris": 3168,
+  "kb": 52.0,
+  "thing": "bus",
+  "what": "red city bus with lit destination sign",
+  "tags": [
+   "day",
+   "town",
+   "city"
+  ],
+  "hand": false,
+  "words": [
+   "bus",
+   "coach",
+   "bus",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/bus_blue",
+  "file": "blend/road/bus_blue.glb",
+  "family": "road",
+  "size": [
+   9.06,
+   3.14,
+   2.62
+  ],
+  "tris": 3272,
+  "kb": 53.1,
+  "thing": "bus",
+  "what": "blue bus",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "bus",
+   "coach",
+   "bus",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/bike_black",
+  "file": "blend/road/bike_black.glb",
+  "family": "road",
+  "size": [
+   1.81,
+   0.98,
+   0.5
+  ],
+  "tris": 976,
+  "kb": 16.6,
+  "thing": "bike",
+  "what": "black city bicycle",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "bicycle",
+   "bike",
+   "cycle",
+   "saikil",
+   "bike",
+   "black"
+  ]
+ },
+ {
+  "name": "blend/bike_basket",
+  "file": "blend/road/bike_basket.glb",
+  "family": "road",
+  "size": [
+   1.81,
+   0.98,
+   0.5
+  ],
+  "tris": 1084,
+  "kb": 19.9,
+  "thing": "bike",
+  "what": "green bicycle with a front basket",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "bicycle",
+   "bike",
+   "cycle",
+   "saikil",
+   "bike",
+   "basket"
+  ]
+ }
+]

@@ -25,12 +25,18 @@ CAT = SKILL / "blender" / "catalog"
 # ---------- scene ----------
 
 def reset():
-    """empty the scene WITHOUT reloading factory settings (that would unload the MCP add-on serving us)"""
-    for coll in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.lights,
-                 bpy.data.cameras, bpy.data.worlds):
+    """build in a scene of its own, '_gen' (shown in the open Blender window while it builds); other scenes (the
+    'Showcase' library display) are never touched. No factory reload (that would unload the MCP add-on)."""
+    s = bpy.data.scenes.get("_gen") or bpy.data.scenes.new("_gen")
+    win = bpy.context.window
+    if win and win.scene != s:
+        win.scene = s
+    for o in list(s.objects):
+        bpy.data.objects.remove(o)
+    for coll in (bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.worlds):
         for x in list(coll):
-            coll.remove(x)
-    s = bpy.context.scene
+            if x.users == 0:
+                coll.remove(x)
     s.unit_settings.system = "METRIC"
     s.unit_settings.scale_length = 1.0
     MATS.clear()
@@ -104,6 +110,74 @@ def sphere(r, loc, m, seg=24, rings=12, scale=(1, 1, 1)):
     o = bpy.context.object
     o.scale = scale
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return _finish(o, m, 0)
+
+
+def mesh_from(verts, faces, m, name="mesh", bevel=0.0, smooth=False):
+    import bmesh
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    if len(faces) > 1:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return _finish(o, m, bevel, smooth=smooth)
+
+
+def roof(w, d, h, loc, m, over=0.25, bevel=0.03):
+    """gable roof prism: ridge along X (length w), slopes to +/-Y (depth d), overhang 'over'"""
+    x, y, z = loc
+    W, D = w / 2 + over, d / 2 + over
+    v = [(x - W, y - D, z), (x + W, y - D, z), (x + W, y + D, z), (x - W, y + D, z), (x - W, y, z + h), (x + W, y, z + h)]
+    f = [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (0, 3, 2, 1)]
+    return mesh_from(v, f, m, "roof", bevel)
+
+
+def gable(w, h, loc, m, y=0.0):
+    """triangular wall under a gable roof (in the XZ plane at depth y)"""
+    x, _, z = loc
+    v = [(x - w / 2, y, z), (x + w / 2, y, z), (x, y, z + h)]
+    return mesh_from(v, [(0, 1, 2)], m, "gable")
+
+
+def window(loc, size, face, glass, frame, lit=None):
+    """window on a wall: face = '+x','-x','+y','-y'; glass pane + frame + cross bars (lit = emissive pane)"""
+    x, y, z = loc
+    w, h = size
+    pane = lit or glass
+    thin = 0.04
+    if face in ("+y", "-y"):
+        s = 1 if face == "+y" else -1
+        P = [box((w, thin, h), (x, y + s * 0.01, z), pane, 0.0), box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z - h / 2), frame, 0.01),
+             box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z + h / 2), frame, 0.01), box((0.06, thin * 1.5, h), (x, y + s * 0.03, z), frame, 0.0),
+             box((0.06, thin * 1.5, h), (x - w / 2, y + s * 0.03, z), frame, 0.0), box((0.06, thin * 1.5, h), (x + w / 2, y + s * 0.03, z), frame, 0.0)]
+    else:
+        s = 1 if face == "+x" else -1
+        P = [box((thin, w, h), (x + s * 0.01, y, z), pane, 0.0), box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z - h / 2), frame, 0.01),
+             box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z + h / 2), frame, 0.01), box((thin * 1.5, 0.06, h), (x + s * 0.03, y, z), frame, 0.0),
+             box((thin * 1.5, 0.06, h), (x + s * 0.03, y - w / 2, z), frame, 0.0), box((thin * 1.5, 0.06, h), (x + s * 0.03, y + w / 2, z), frame, 0.0)]
+    return P
+
+
+def shell(scale, loc, m, thick=0.05, seg=32, rings=16, keep_below=0.0):
+    """open bowl: the lower part of a scaled sphere (z < keep_below in unit space), solidified (boat hulls, bowls, pots)"""
+    import bmesh
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=rings, radius=1, location=loc)
+    o = bpy.context.object
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > keep_below + 1e-4], context="VERTS")
+    bm.to_mesh(o.data)
+    bm.free()
+    o.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    s = o.modifiers.new("solid", "SOLIDIFY")
+    s.thickness = thick
     return _finish(o, m, 0)
 
 
@@ -208,7 +282,7 @@ def export(o, family, vid, meta):
     bpy.ops.object.select_all(action="DESELECT")
     o.select_set(True)
     bpy.context.view_layer.objects.active = o
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=True,
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, use_active_scene=True, export_apply=True,
                               export_yup=True, export_materials="EXPORT", export_normals=True,
                               export_meshopt_compression_enable=True, export_meshopt_extension="EXT_meshopt_compression")
     rec = {"name": f"blend/{vid}", "file": f"blend/{family}/{vid}.glb", "family": family,
@@ -278,6 +352,106 @@ def preview(o, png, res=480, sun_az=-35, sun_el=38, sky="#9fc4e8", warm="#ffe2b8
     bpy.ops.render.render(write_still=True)
     for x in (sun, g, cam):
         bpy.data.objects.remove(x, do_unlink=True)
+
+
+def showcase(family, row=None):
+    """import every GLB of a family into the 'Showcase' scene (a row per family) and show it in the open window"""
+    import glob
+    sc = bpy.data.scenes.get("Showcase") or bpy.data.scenes.new("Showcase")
+    win = bpy.context.window
+    if win:
+        win.scene = sc
+    col = bpy.data.collections.get("lib_" + family)
+    if col:
+        for o in list(col.objects):
+            bpy.data.objects.remove(o)
+    else:
+        col = bpy.data.collections.new("lib_" + family)
+        sc.collection.children.link(col)
+    fams = sorted(c.name for c in sc.collection.children)
+    y = -6.0 * (fams.index(col.name) if row is None else row)
+    x = 0.0
+    for f in sorted(glob.glob(str(OUT / family / "*.glb"))):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=f)
+        new = [o for o in bpy.data.objects if o not in before]
+        for o in new:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            col.objects.link(o)
+        w = max(o.dimensions.x for o in new)
+        for o in new:
+            o.location = (x + w / 2, y, 0)
+        x += w + 1.0
+    if not sc.world:
+        sc.world = bpy.data.worlds.new("show")
+        sc.world.use_nodes = True
+        sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.7, 0.9, 1)
+        bpy.ops.object.light_add(type="SUN", rotation=(math.radians(52), 0, math.radians(-35)))
+        bpy.context.object.data.energy = 3.5
+        bpy.context.object.data.angle = math.radians(6)
+        if bpy.context.object.name not in sc.objects:
+            sc.collection.objects.link(bpy.context.object)
+    if win:
+        for a in win.screen.areas:
+            if a.type == "VIEW_3D":
+                a.spaces.active.shading.type = "MATERIAL"
+                r3 = a.spaces.active.region_3d
+                r3.view_location = (x / 2, y, 1.5)
+                r3.view_distance = max(12.0, x * 0.75)
+    return {"family": family, "shown": len(col.objects)}
+
+
+def lineup(family, png, per_row=8, res=(1800, 900)):
+    """QA: every GLB of a family laid out in rows in scene 'Lineup', rendered once (EEVEE, sun + sky, AgX)"""
+    import glob
+    sc = bpy.data.scenes.get("Lineup") or bpy.data.scenes.new("Lineup")
+    win = bpy.context.window
+    if win:
+        win.scene = sc
+    for o in list(sc.objects):
+        bpy.data.objects.remove(o)
+    files = sorted(glob.glob(str(OUT / family / "*.glb")))
+    objs = []
+    for f in files:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=f)
+        objs.append([o for o in bpy.data.objects if o not in before])
+    sizes = [max(max(o.dimensions) for o in g) for g in objs]
+    cell = sorted(sizes)[len(sizes) // 2] * 1.25 + 0.5
+    for i, g in enumerate(objs):
+        k = cell / max(sizes[i], 1e-3) if sizes[i] > cell * 1.6 else 1.0   # giants shrunk to fit their cell (QA only)
+        for o in g:
+            o.scale = [s * k for s in o.scale]
+            o.location = ((i % per_row) * cell, -(i // per_row) * cell * 1.1, 0)
+    rows = (len(objs) + per_row - 1) // per_row
+    s = sc
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            s.render.engine = eng
+            break
+        except TypeError:
+            continue
+    s.render.resolution_x, s.render.resolution_y = res
+    s.view_settings.view_transform = "AgX"
+    w = bpy.data.worlds.get("lineup") or bpy.data.worlds.new("lineup")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = hexrgb("#9fc4e8")
+    s.world = w
+    bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(-35)))
+    bpy.context.object.data.energy, bpy.context.object.data.angle = 3.2, math.radians(6)
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
+    bpy.context.object.data.materials.append(mat("#b9b3a6", 0.9))
+    cx, cy = (per_row - 1) * cell / 2, -(rows - 1) * cell * 1.1 / 2
+    span = max(per_row * cell, rows * cell * 1.1 * res[0] / res[1])
+    bpy.ops.object.camera_add(location=(cx, cy - span * 0.95, span * 0.62))
+    cam = bpy.context.object
+    cam.data.lens = 40
+    cam.rotation_euler = (Vector((cx, cy, 0.5)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    s.camera = cam
+    s.render.filepath = str(png)
+    bpy.ops.render.render(write_still=True)
+    return {"family": family, "n": len(objs), "png": str(png)}
 
 
 def argv():

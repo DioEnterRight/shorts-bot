@@ -1,0 +1,269 @@
+[
+ {
+  "name": "blend/plane_triplane_red",
+  "file": "blend/air/plane_triplane_red.glb",
+  "family": "air",
+  "size": [
+   4.51,
+   2.7,
+   7.2
+  ],
+  "tris": 6260,
+  "kb": 106.3,
+  "thing": "plane",
+  "what": "red WW1 triplane (the Red Baron's), three red wings",
+  "tags": [
+   "day",
+   "sky",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "plane",
+   "aeroplane",
+   "airplane",
+   "biplane",
+   "triplane",
+   "aircraft",
+   "fighter",
+   "jahaz",
+   "plane",
+   "triplane",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/plane_biplane_green",
+  "file": "blend/air/plane_biplane_green.glb",
+  "family": "air",
+  "size": [
+   4.51,
+   2.55,
+   8.0
+  ],
+  "tris": 5728,
+  "kb": 97.0,
+  "thing": "plane",
+  "what": "olive British biplane with red-white-blue roundels",
+  "tags": [
+   "day",
+   "sky",
+   "airfield"
+  ],
+  "hand": false,
+  "words": [
+   "plane",
+   "aeroplane",
+   "airplane",
+   "biplane",
+   "triplane",
+   "aircraft",
+   "fighter",
+   "jahaz",
+   "plane",
+   "biplane",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/plane_biplane_tan",
+  "file": "blend/air/plane_biplane_tan.glb",
+  "family": "air",
+  "size": [
+   4.51,
+   2.55,
+   8.0
+  ],
+  "tris": 5728,
+  "kb": 97.0,
+  "thing": "plane",
+  "what": "tan French biplane, tricolour roundels",
+  "tags": [
+   "day",
+   "sky",
+   "sunset"
+  ],
+  "hand": false,
+  "words": [
+   "plane",
+   "aeroplane",
+   "airplane",
+   "biplane",
+   "triplane",
+   "aircraft",
+   "fighter",
+   "jahaz",
+   "plane",
+   "biplane",
+   "tan"
+  ]
+ },
+ {
+  "name": "blend/plane_biplane_blue",
+  "file": "blend/air/plane_biplane_blue.glb",
+  "family": "air",
+  "size": [
+   4.51,
+   2.55,
+   8.0
+  ],
+  "tris": 5728,
+  "kb": 96.6,
+  "thing": "plane",
+  "what": "blue and cream biplane",
+  "tags": [
+   "day",
+   "sky",
+   "airshow"
+  ],
+  "hand": false,
+  "words": [
+   "plane",
+   "aeroplane",
+   "airplane",
+   "biplane",
+   "triplane",
+   "aircraft",
+   "fighter",
+   "jahaz",
+   "plane",
+   "biplane",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/capsule_vostok",
+  "file": "blend/air/capsule_vostok.glb",
+  "family": "air",
+  "size": [
+   2.58,
+   3.0,
+   2.58
+  ],
+  "tris": 2804,
+  "kb": 38.1,
+  "thing": "capsule",
+  "what": "round green space capsule with a porthole",
+  "tags": [
+   "space",
+   "snow",
+   "orbit"
+  ],
+  "hand": false,
+  "words": [
+   "capsule",
+   "spaceship",
+   "space",
+   "capsule",
+   "vostok"
+  ]
+ },
+ {
+  "name": "blend/capsule_scorched",
+  "file": "blend/air/capsule_scorched.glb",
+  "family": "air",
+  "size": [
+   2.58,
+   3.0,
+   2.58
+  ],
+  "tris": 3764,
+  "kb": 48.5,
+  "thing": "capsule",
+  "what": "landed capsule, scorched heat shield",
+  "tags": [
+   "snow",
+   "landing",
+   "field"
+  ],
+  "hand": false,
+  "words": [
+   "capsule",
+   "spaceship",
+   "space",
+   "capsule",
+   "scorched"
+  ]
+ },
+ {
+  "name": "blend/rocket_white_red",
+  "file": "blend/air/rocket_white_red.glb",
+  "family": "air",
+  "size": [
+   3.6,
+   11.0,
+   3.6
+  ],
+  "tris": 1996,
+  "kb": 40.6,
+  "thing": "rocket",
+  "what": "white and red space rocket with fins",
+  "tags": [
+   "launch",
+   "space",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "rocket",
+   "launch",
+   "rocket",
+   "white",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/heli_red_white",
+  "file": "blend/air/heli_red_white.glb",
+  "family": "air",
+  "size": [
+   8.06,
+   2.89,
+   6.81
+  ],
+  "tris": 2236,
+  "kb": 35.2,
+  "thing": "heli",
+  "what": "red rescue helicopter",
+  "tags": [
+   "snow",
+   "rescue",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "helicopter",
+   "chopper",
+   "heli",
+   "red",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/bomber_silver",
+  "file": "blend/air/bomber_silver.glb",
+  "family": "air",
+  "size": [
+   12.48,
+   2.95,
+   18.0
+  ],
+  "tris": 4824,
+  "kb": 67.9,
+  "thing": "bomber",
+  "what": "big silver four-engine bomber, US AIR FORCE",
+  "tags": [
+   "sky",
+   "day",
+   "airfield"
+  ],
+  "hand": false,
+  "words": [
+   "bomber",
+   "plane",
+   "aircraft",
+   "bomber",
+   "silver"
+  ]
+ }
+]

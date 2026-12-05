@@ -1,0 +1,233 @@
+[
+ {
+  "name": "blend/tank_panzer_grey",
+  "file": "blend/military/tank_panzer_grey.glb",
+  "family": "military",
+  "size": [
+   6.33,
+   4.02,
+   2.9
+  ],
+  "tris": 10172,
+  "kb": 192.6,
+  "thing": "tank",
+  "what": "grey WW2 medium tank, short gun, number on side",
+  "tags": [
+   "day",
+   "countryside",
+   "border",
+   "autumn"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "panzer",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/tank_t34_green",
+  "file": "blend/military/tank_t34_green.glb",
+  "family": "military",
+  "size": [
+   6.73,
+   3.95,
+   2.9
+  ],
+  "tris": 9176,
+  "kb": 169.1,
+  "thing": "tank",
+  "what": "green Soviet tank, round turret, sloped front",
+  "tags": [
+   "day",
+   "snow",
+   "battle",
+   "factory"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "t34",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/tank_tiger_camo",
+  "file": "blend/military/tank_tiger_camo.glb",
+  "family": "military",
+  "size": [
+   7.55,
+   4.02,
+   3.7
+  ],
+  "tris": 9216,
+  "kb": 169.7,
+  "thing": "tank",
+  "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
+  "tags": [
+   "day",
+   "golden",
+   "field"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "tiger",
+   "camo"
+  ]
+ },
+ {
+  "name": "blend/tank_light_crate",
+  "file": "blend/military/tank_light_crate.glb",
+  "family": "military",
+  "size": [
+   5.3,
+   4.02,
+   2.5
+  ],
+  "tris": 8024,
+  "kb": 154.7,
+  "thing": "tank",
+  "what": "small olive light tank carrying a wooden crate",
+  "tags": [
+   "snow",
+   "winter",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "light",
+   "crate"
+  ]
+ },
+ {
+  "name": "blend/czech_hedgehog",
+  "file": "blend/military/czech_hedgehog.glb",
+  "family": "military",
+  "size": [
+   1.63,
+   1.2,
+   1.48
+  ],
+  "tris": 36,
+  "kb": 2.7,
+  "thing": "czech",
+  "what": "anti-tank hedgehog of three crossed steel beams",
+  "tags": [
+   "border",
+   "road",
+   "beach"
+  ],
+  "hand": false,
+  "words": [
+   "hedgehog",
+   "barrier",
+   "obstacle",
+   "czech",
+   "hedgehog"
+  ]
+ },
+ {
+  "name": "blend/czech_hedgehog_gold",
+  "file": "blend/military/czech_hedgehog_gold.glb",
+  "family": "military",
+  "size": [
+   1.63,
+   1.2,
+   1.48
+  ],
+  "tris": 36,
+  "kb": 2.7,
+  "thing": "czech",
+  "what": "golden hedgehog for a close-up insert",
+  "tags": [
+   "insert",
+   "explainer"
+  ],
+  "hand": false,
+  "words": [
+   "hedgehog",
+   "barrier",
+   "obstacle",
+   "czech",
+   "hedgehog",
+   "gold"
+  ]
+ },
+ {
+  "name": "blend/field_gun_olive",
+  "file": "blend/military/field_gun_olive.glb",
+  "family": "military",
+  "size": [
+   4.83,
+   1.66,
+   1.75
+  ],
+  "tris": 3444,
+  "kb": 49.4,
+  "thing": "field",
+  "what": "WW2 field gun on two wooden spoked wheels",
+  "tags": [
+   "day",
+   "snow",
+   "battle"
+  ],
+  "hand": false,
+  "words": [
+   "cannon",
+   "gun",
+   "artillery",
+   "field",
+   "gun",
+   "olive"
+  ]
+ },
+ {
+  "name": "blend/field_gun_grey",
+  "file": "blend/military/field_gun_grey.glb",
+  "family": "military",
+  "size": [
+   4.83,
+   1.66,
+   1.75
+  ],
+  "tris": 3444,
+  "kb": 49.4,
+  "thing": "field",
+  "what": "grey field cannon on spoked wheels",
+  "tags": [
+   "day",
+   "border"
+  ],
+  "hand": false,
+  "words": [
+   "cannon",
+   "gun",
+   "artillery",
+   "field",
+   "gun",
+   "grey"
+  ]
+ }
+]

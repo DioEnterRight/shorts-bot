@@ -2,6 +2,2034 @@
  "_about": "Blender-made reel-quality models (blender/gen_*.py). Place with {\"el\": \"model\", \"name\": \"blend/<id>\", \"x\", \"z\", \"ry\", \"s\"} in a place, or by thing kind. Scale 1 = kit metres (person card 1.5 m). tags = the scene types a variant is made for; pick the variant whose tags match the beat's light.",
  "assets": [
   {
+   "name": "blend/plane_triplane_red",
+   "file": "blend/air/plane_triplane_red.glb",
+   "family": "air",
+   "size": [
+    4.51,
+    2.7,
+    7.2
+   ],
+   "tris": 6260,
+   "kb": 106.3,
+   "thing": "plane",
+   "what": "red WW1 triplane (the Red Baron's), three red wings",
+   "tags": [
+    "day",
+    "sky",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "plane",
+    "aeroplane",
+    "airplane",
+    "biplane",
+    "triplane",
+    "aircraft",
+    "fighter",
+    "jahaz",
+    "plane",
+    "triplane",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/plane_biplane_green",
+   "file": "blend/air/plane_biplane_green.glb",
+   "family": "air",
+   "size": [
+    4.51,
+    2.55,
+    8.0
+   ],
+   "tris": 5728,
+   "kb": 97.0,
+   "thing": "plane",
+   "what": "olive British biplane with red-white-blue roundels",
+   "tags": [
+    "day",
+    "sky",
+    "airfield"
+   ],
+   "hand": false,
+   "words": [
+    "plane",
+    "aeroplane",
+    "airplane",
+    "biplane",
+    "triplane",
+    "aircraft",
+    "fighter",
+    "jahaz",
+    "plane",
+    "biplane",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/plane_biplane_tan",
+   "file": "blend/air/plane_biplane_tan.glb",
+   "family": "air",
+   "size": [
+    4.51,
+    2.55,
+    8.0
+   ],
+   "tris": 5728,
+   "kb": 97.0,
+   "thing": "plane",
+   "what": "tan French biplane, tricolour roundels",
+   "tags": [
+    "day",
+    "sky",
+    "sunset"
+   ],
+   "hand": false,
+   "words": [
+    "plane",
+    "aeroplane",
+    "airplane",
+    "biplane",
+    "triplane",
+    "aircraft",
+    "fighter",
+    "jahaz",
+    "plane",
+    "biplane",
+    "tan"
+   ]
+  },
+  {
+   "name": "blend/plane_biplane_blue",
+   "file": "blend/air/plane_biplane_blue.glb",
+   "family": "air",
+   "size": [
+    4.51,
+    2.55,
+    8.0
+   ],
+   "tris": 5728,
+   "kb": 96.6,
+   "thing": "plane",
+   "what": "blue and cream biplane",
+   "tags": [
+    "day",
+    "sky",
+    "airshow"
+   ],
+   "hand": false,
+   "words": [
+    "plane",
+    "aeroplane",
+    "airplane",
+    "biplane",
+    "triplane",
+    "aircraft",
+    "fighter",
+    "jahaz",
+    "plane",
+    "biplane",
+    "blue"
+   ]
+  },
+  {
+   "name": "blend/capsule_vostok",
+   "file": "blend/air/capsule_vostok.glb",
+   "family": "air",
+   "size": [
+    2.58,
+    3.0,
+    2.58
+   ],
+   "tris": 2804,
+   "kb": 38.1,
+   "thing": "capsule",
+   "what": "round green space capsule with a porthole",
+   "tags": [
+    "space",
+    "snow",
+    "orbit"
+   ],
+   "hand": false,
+   "words": [
+    "capsule",
+    "spaceship",
+    "space",
+    "capsule",
+    "vostok"
+   ]
+  },
+  {
+   "name": "blend/capsule_scorched",
+   "file": "blend/air/capsule_scorched.glb",
+   "family": "air",
+   "size": [
+    2.58,
+    3.0,
+    2.58
+   ],
+   "tris": 3764,
+   "kb": 48.5,
+   "thing": "capsule",
+   "what": "landed capsule, scorched heat shield",
+   "tags": [
+    "snow",
+    "landing",
+    "field"
+   ],
+   "hand": false,
+   "words": [
+    "capsule",
+    "spaceship",
+    "space",
+    "capsule",
+    "scorched"
+   ]
+  },
+  {
+   "name": "blend/rocket_white_red",
+   "file": "blend/air/rocket_white_red.glb",
+   "family": "air",
+   "size": [
+    3.6,
+    11.0,
+    3.6
+   ],
+   "tris": 1996,
+   "kb": 40.6,
+   "thing": "rocket",
+   "what": "white and red space rocket with fins",
+   "tags": [
+    "launch",
+    "space",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "rocket",
+    "launch",
+    "rocket",
+    "white",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/heli_red_white",
+   "file": "blend/air/heli_red_white.glb",
+   "family": "air",
+   "size": [
+    8.06,
+    2.89,
+    6.81
+   ],
+   "tris": 2236,
+   "kb": 35.2,
+   "thing": "heli",
+   "what": "red rescue helicopter",
+   "tags": [
+    "snow",
+    "rescue",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "helicopter",
+    "chopper",
+    "heli",
+    "red",
+    "white"
+   ]
+  },
+  {
+   "name": "blend/bomber_silver",
+   "file": "blend/air/bomber_silver.glb",
+   "family": "air",
+   "size": [
+    12.48,
+    2.95,
+    18.0
+   ],
+   "tris": 4824,
+   "kb": 67.9,
+   "thing": "bomber",
+   "what": "big silver four-engine bomber, US AIR FORCE",
+   "tags": [
+    "sky",
+    "day",
+    "airfield"
+   ],
+   "hand": false,
+   "words": [
+    "bomber",
+    "plane",
+    "aircraft",
+    "bomber",
+    "silver"
+   ]
+  },
+  {
+   "name": "blend/house_dutch_brick",
+   "file": "blend/buildings/house_dutch_brick.glb",
+   "family": "buildings",
+   "size": [
+    4.98,
+    11.9,
+    6.8
+   ],
+   "tris": 3969,
+   "kb": 70.2,
+   "thing": "house",
+   "what": "Dutch brick townhouse, white windows, front gable",
+   "tags": [
+    "day",
+    "town",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "dutch",
+    "brick"
+   ]
+  },
+  {
+   "name": "blend/house_dutch_brown",
+   "file": "blend/buildings/house_dutch_brown.glb",
+   "family": "buildings",
+   "size": [
+    4.98,
+    15.01,
+    6.8
+   ],
+   "tris": 5193,
+   "kb": 87.9,
+   "thing": "house",
+   "what": "tall brown brick townhouse",
+   "tags": [
+    "day",
+    "town",
+    "city"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "dutch",
+    "brown"
+   ]
+  },
+  {
+   "name": "blend/house_dutch_cream",
+   "file": "blend/buildings/house_dutch_cream.glb",
+   "family": "buildings",
+   "size": [
+    4.98,
+    11.9,
+    7.18
+   ],
+   "tris": 4077,
+   "kb": 72.9,
+   "thing": "house",
+   "what": "cream townhouse with red shop awning",
+   "tags": [
+    "day",
+    "town",
+    "street"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "dutch",
+    "cream"
+   ]
+  },
+  {
+   "name": "blend/house_dutch_white_lit",
+   "file": "blend/buildings/house_dutch_white_lit.glb",
+   "family": "buildings",
+   "size": [
+    4.98,
+    11.9,
+    6.8
+   ],
+   "tris": 3969,
+   "kb": 70.4,
+   "thing": "house",
+   "what": "white townhouse at night, warm lit windows",
+   "tags": [
+    "night",
+    "dusk",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "dutch",
+    "white",
+    "lit"
+   ]
+  },
+  {
+   "name": "blend/house_dutch_snow",
+   "file": "blend/buildings/house_dutch_snow.glb",
+   "family": "buildings",
+   "size": [
+    5.07,
+    11.96,
+    6.85
+   ],
+   "tris": 4049,
+   "kb": 72.9,
+   "thing": "house",
+   "what": "brick townhouse with snow on the roof",
+   "tags": [
+    "snow",
+    "winter",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "dutch",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/town_hall_brick",
+   "file": "blend/buildings/town_hall_brick.glb",
+   "family": "buildings",
+   "size": [
+    14.6,
+    17.5,
+    9.88
+   ],
+   "tris": 5228,
+   "kb": 94.0,
+   "thing": "town",
+   "what": "brick town hall with white trim and clock tower",
+   "tags": [
+    "day",
+    "town",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "town hall",
+    "hall",
+    "clock tower",
+    "city hall",
+    "town",
+    "hall",
+    "brick"
+   ]
+  },
+  {
+   "name": "blend/town_hall_night",
+   "file": "blend/buildings/town_hall_night.glb",
+   "family": "buildings",
+   "size": [
+    14.6,
+    17.5,
+    9.88
+   ],
+   "tris": 5228,
+   "kb": 94.1,
+   "thing": "town",
+   "what": "town hall at night, lit windows",
+   "tags": [
+    "night",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "town hall",
+    "hall",
+    "clock tower",
+    "city hall",
+    "town",
+    "hall",
+    "night"
+   ]
+  },
+  {
+   "name": "blend/supermarket_red",
+   "file": "blend/buildings/supermarket_red.glb",
+   "family": "buildings",
+   "size": [
+    14.2,
+    5.3,
+    9.4
+   ],
+   "tris": 2468,
+   "kb": 35.8,
+   "thing": "supermarket",
+   "what": "supermarket with red sign band",
+   "tags": [
+    "day",
+    "town",
+    "parking"
+   ],
+   "hand": false,
+   "words": [
+    "supermarket",
+    "store",
+    "shop",
+    "supermarket",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/shop_green_market",
+   "file": "blend/buildings/shop_green_market.glb",
+   "family": "buildings",
+   "size": [
+    10.2,
+    5.3,
+    9.4
+   ],
+   "tris": 1032,
+   "kb": 21.6,
+   "thing": "shop",
+   "what": "small green market shop",
+   "tags": [
+    "day",
+    "street"
+   ],
+   "hand": false,
+   "words": [
+    "shop",
+    "store",
+    "market",
+    "bar",
+    "dukaan",
+    "shop",
+    "green",
+    "market"
+   ]
+  },
+  {
+   "name": "blend/shop_night_bar",
+   "file": "blend/buildings/shop_night_bar.glb",
+   "family": "buildings",
+   "size": [
+    8.2,
+    5.3,
+    9.4
+   ],
+   "tris": 1292,
+   "kb": 24.2,
+   "thing": "shop",
+   "what": "night bar, lit window",
+   "tags": [
+    "night",
+    "city",
+    "neon"
+   ],
+   "hand": false,
+   "words": [
+    "shop",
+    "store",
+    "market",
+    "bar",
+    "dukaan",
+    "shop",
+    "night",
+    "bar"
+   ]
+  },
+  {
+   "name": "blend/cabin_log",
+   "file": "blend/buildings/cabin_log.glb",
+   "family": "buildings",
+   "size": [
+    6.9,
+    4.88,
+    5.87
+   ],
+   "tris": 1870,
+   "kb": 40.9,
+   "thing": "cabin",
+   "what": "log cabin with stone chimney",
+   "tags": [
+    "day",
+    "forest",
+    "camp"
+   ],
+   "hand": false,
+   "words": [
+    "cabin",
+    "hut",
+    "lodge",
+    "cabin",
+    "log"
+   ]
+  },
+  {
+   "name": "blend/cabin_log_snow_lit",
+   "file": "blend/buildings/cabin_log_snow_lit.glb",
+   "family": "buildings",
+   "size": [
+    7.1,
+    4.96,
+    6.07
+   ],
+   "tris": 1950,
+   "kb": 43.6,
+   "thing": "cabin",
+   "what": "snowy log cabin, warm lit window",
+   "tags": [
+    "snow",
+    "winter",
+    "night",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "cabin",
+    "hut",
+    "lodge",
+    "cabin",
+    "log",
+    "snow",
+    "lit"
+   ]
+  },
+  {
+   "name": "blend/house_red_wood",
+   "file": "blend/buildings/house_red_wood.glb",
+   "family": "buildings",
+   "size": [
+    7.8,
+    6.0,
+    6.27
+   ],
+   "tris": 1402,
+   "kb": 31.0,
+   "thing": "house",
+   "what": "red Scandinavian wooden house, white trim",
+   "tags": [
+    "day",
+    "countryside",
+    "farm"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "red",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/house_red_wood_snow",
+   "file": "blend/buildings/house_red_wood_snow.glb",
+   "family": "buildings",
+   "size": [
+    8.0,
+    6.1,
+    6.47
+   ],
+   "tris": 1482,
+   "kb": 33.7,
+   "thing": "house",
+   "what": "red wooden house with snowy roof",
+   "tags": [
+    "snow",
+    "winter"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "red",
+    "wood",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/house_yellow_wood",
+   "file": "blend/buildings/house_yellow_wood.glb",
+   "family": "buildings",
+   "size": [
+    7.8,
+    6.0,
+    6.27
+   ],
+   "tris": 1402,
+   "kb": 30.9,
+   "thing": "house",
+   "what": "yellow wooden house",
+   "tags": [
+    "day",
+    "countryside",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "house",
+    "home",
+    "building",
+    "ghar",
+    "house",
+    "yellow",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/barracks_wood",
+   "file": "blend/buildings/barracks_wood.glb",
+   "family": "buildings",
+   "size": [
+    12.8,
+    5.19,
+    7.08
+   ],
+   "tris": 3680,
+   "kb": 67.0,
+   "thing": "barracks",
+   "what": "long wooden barracks hut with green shutters",
+   "tags": [
+    "day",
+    "camp",
+    "pow"
+   ],
+   "hand": false,
+   "words": [
+    "barracks",
+    "hut",
+    "camp",
+    "prison camp",
+    "barracks",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/barracks_grey",
+   "file": "blend/buildings/barracks_grey.glb",
+   "family": "buildings",
+   "size": [
+    12.8,
+    5.19,
+    7.08
+   ],
+   "tris": 3680,
+   "kb": 67.0,
+   "thing": "barracks",
+   "what": "grey barracks hut",
+   "tags": [
+    "day",
+    "camp",
+    "winter"
+   ],
+   "hand": false,
+   "words": [
+    "barracks",
+    "hut",
+    "camp",
+    "prison camp",
+    "barracks",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/watchtower_wood",
+   "file": "blend/buildings/watchtower_wood.glb",
+   "family": "buildings",
+   "size": [
+    4.1,
+    9.21,
+    4.29
+   ],
+   "tris": 564,
+   "kb": 12.4,
+   "thing": "watchtower",
+   "what": "wooden guard tower with ladder",
+   "tags": [
+    "day",
+    "camp",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "tower",
+    "watchtower",
+    "guard tower",
+    "watchtower",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/watchtower_lamp",
+   "file": "blend/buildings/watchtower_lamp.glb",
+   "family": "buildings",
+   "size": [
+    4.1,
+    9.21,
+    4.29
+   ],
+   "tris": 752,
+   "kb": 17.4,
+   "thing": "watchtower",
+   "what": "guard tower with a searchlight",
+   "tags": [
+    "night",
+    "dusk",
+    "camp",
+    "escape"
+   ],
+   "hand": false,
+   "words": [
+    "tower",
+    "watchtower",
+    "guard tower",
+    "watchtower",
+    "lamp"
+   ]
+  },
+  {
+   "name": "blend/hangar_grey",
+   "file": "blend/buildings/hangar_grey.glb",
+   "family": "buildings",
+   "size": [
+    17.0,
+    6.28,
+    13.0
+   ],
+   "tris": 836,
+   "kb": 15.6,
+   "thing": "hangar",
+   "what": "arched metal hangar",
+   "tags": [
+    "day",
+    "airfield",
+    "base"
+   ],
+   "hand": false,
+   "words": [
+    "hangar",
+    "shed",
+    "airfield",
+    "hangar",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/hangar_green",
+   "file": "blend/buildings/hangar_green.glb",
+   "family": "buildings",
+   "size": [
+    17.0,
+    6.28,
+    13.0
+   ],
+   "tris": 836,
+   "kb": 15.6,
+   "thing": "hangar",
+   "what": "olive arched hangar",
+   "tags": [
+    "day",
+    "airfield",
+    "military"
+   ],
+   "hand": false,
+   "words": [
+    "hangar",
+    "shed",
+    "airfield",
+    "hangar",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/sentry_box_czech",
+   "file": "blend/buildings/sentry_box_czech.glb",
+   "family": "buildings",
+   "size": [
+    1.41,
+    3.0,
+    1.41
+   ],
+   "tris": 888,
+   "kb": 19.6,
+   "thing": "sentry",
+   "what": "striped border sentry box",
+   "tags": [
+    "border",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "sentry box",
+    "guard post",
+    "checkpoint",
+    "sentry",
+    "box",
+    "czech"
+   ]
+  },
+  {
+   "name": "blend/sentry_box_red",
+   "file": "blend/buildings/sentry_box_red.glb",
+   "family": "buildings",
+   "size": [
+    1.41,
+    3.0,
+    1.41
+   ],
+   "tris": 888,
+   "kb": 19.6,
+   "thing": "sentry",
+   "what": "red and white sentry box",
+   "tags": [
+    "border",
+    "palace"
+   ],
+   "hand": false,
+   "words": [
+    "sentry box",
+    "guard post",
+    "checkpoint",
+    "sentry",
+    "box",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/tank_panzer_grey",
+   "file": "blend/military/tank_panzer_grey.glb",
+   "family": "military",
+   "size": [
+    6.33,
+    4.02,
+    2.9
+   ],
+   "tris": 10172,
+   "kb": 192.6,
+   "thing": "tank",
+   "what": "grey WW2 medium tank, short gun, number on side",
+   "tags": [
+    "day",
+    "countryside",
+    "border",
+    "autumn"
+   ],
+   "hand": false,
+   "words": [
+    "tank",
+    "tanks",
+    "panzer",
+    "armour",
+    "armored",
+    "tank",
+    "panzer",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/tank_t34_green",
+   "file": "blend/military/tank_t34_green.glb",
+   "family": "military",
+   "size": [
+    6.73,
+    3.95,
+    2.9
+   ],
+   "tris": 9176,
+   "kb": 169.1,
+   "thing": "tank",
+   "what": "green Soviet tank, round turret, sloped front",
+   "tags": [
+    "day",
+    "snow",
+    "battle",
+    "factory"
+   ],
+   "hand": false,
+   "words": [
+    "tank",
+    "tanks",
+    "panzer",
+    "armour",
+    "armored",
+    "tank",
+    "t34",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/tank_tiger_camo",
+   "file": "blend/military/tank_tiger_camo.glb",
+   "family": "military",
+   "size": [
+    7.55,
+    4.02,
+    3.7
+   ],
+   "tris": 9216,
+   "kb": 169.7,
+   "thing": "tank",
+   "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
+   "tags": [
+    "day",
+    "golden",
+    "field"
+   ],
+   "hand": false,
+   "words": [
+    "tank",
+    "tanks",
+    "panzer",
+    "armour",
+    "armored",
+    "tank",
+    "tiger",
+    "camo"
+   ]
+  },
+  {
+   "name": "blend/tank_light_crate",
+   "file": "blend/military/tank_light_crate.glb",
+   "family": "military",
+   "size": [
+    5.3,
+    4.02,
+    2.5
+   ],
+   "tris": 8024,
+   "kb": 154.7,
+   "thing": "tank",
+   "what": "small olive light tank carrying a wooden crate",
+   "tags": [
+    "snow",
+    "winter",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "tank",
+    "tanks",
+    "panzer",
+    "armour",
+    "armored",
+    "tank",
+    "light",
+    "crate"
+   ]
+  },
+  {
+   "name": "blend/czech_hedgehog",
+   "file": "blend/military/czech_hedgehog.glb",
+   "family": "military",
+   "size": [
+    1.63,
+    1.2,
+    1.48
+   ],
+   "tris": 36,
+   "kb": 2.7,
+   "thing": "czech",
+   "what": "anti-tank hedgehog of three crossed steel beams",
+   "tags": [
+    "border",
+    "road",
+    "beach"
+   ],
+   "hand": false,
+   "words": [
+    "hedgehog",
+    "barrier",
+    "obstacle",
+    "czech",
+    "hedgehog"
+   ]
+  },
+  {
+   "name": "blend/czech_hedgehog_gold",
+   "file": "blend/military/czech_hedgehog_gold.glb",
+   "family": "military",
+   "size": [
+    1.63,
+    1.2,
+    1.48
+   ],
+   "tris": 36,
+   "kb": 2.7,
+   "thing": "czech",
+   "what": "golden hedgehog for a close-up insert",
+   "tags": [
+    "insert",
+    "explainer"
+   ],
+   "hand": false,
+   "words": [
+    "hedgehog",
+    "barrier",
+    "obstacle",
+    "czech",
+    "hedgehog",
+    "gold"
+   ]
+  },
+  {
+   "name": "blend/field_gun_olive",
+   "file": "blend/military/field_gun_olive.glb",
+   "family": "military",
+   "size": [
+    4.83,
+    1.66,
+    1.75
+   ],
+   "tris": 3444,
+   "kb": 49.4,
+   "thing": "field",
+   "what": "WW2 field gun on two wooden spoked wheels",
+   "tags": [
+    "day",
+    "snow",
+    "battle"
+   ],
+   "hand": false,
+   "words": [
+    "cannon",
+    "gun",
+    "artillery",
+    "field",
+    "gun",
+    "olive"
+   ]
+  },
+  {
+   "name": "blend/field_gun_grey",
+   "file": "blend/military/field_gun_grey.glb",
+   "family": "military",
+   "size": [
+    4.83,
+    1.66,
+    1.75
+   ],
+   "tris": 3444,
+   "kb": 49.4,
+   "thing": "field",
+   "what": "grey field cannon on spoked wheels",
+   "tags": [
+    "day",
+    "border"
+   ],
+   "hand": false,
+   "words": [
+    "cannon",
+    "gun",
+    "artillery",
+    "field",
+    "gun",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/pine_small",
+   "file": "blend/nature/pine_small.glb",
+   "family": "nature",
+   "size": [
+    2.12,
+    4.59,
+    2.12
+   ],
+   "tris": 196,
+   "kb": 7.8,
+   "thing": "pine",
+   "what": "green pine tree 4.5 m",
+   "tags": [
+    "day",
+    "forest",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "small"
+   ]
+  },
+  {
+   "name": "blend/pine_snow_small",
+   "file": "blend/nature/pine_snow_small.glb",
+   "family": "nature",
+   "size": [
+    2.12,
+    4.59,
+    2.11
+   ],
+   "tris": 356,
+   "kb": 12.1,
+   "thing": "pine",
+   "what": "snowy pine tree 4.5 m, snow on every tier",
+   "tags": [
+    "snow",
+    "winter",
+    "dusk",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "snow",
+    "small"
+   ]
+  },
+  {
+   "name": "blend/pine_mid",
+   "file": "blend/nature/pine_mid.glb",
+   "family": "nature",
+   "size": [
+    3.3,
+    7.14,
+    3.29
+   ],
+   "tris": 196,
+   "kb": 7.8,
+   "thing": "pine",
+   "what": "green pine tree 7.0 m",
+   "tags": [
+    "day",
+    "forest",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "mid"
+   ]
+  },
+  {
+   "name": "blend/pine_snow_mid",
+   "file": "blend/nature/pine_snow_mid.glb",
+   "family": "nature",
+   "size": [
+    3.28,
+    7.14,
+    3.3
+   ],
+   "tris": 356,
+   "kb": 11.9,
+   "thing": "pine",
+   "what": "snowy pine tree 7.0 m, snow on every tier",
+   "tags": [
+    "snow",
+    "winter",
+    "dusk",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "snow",
+    "mid"
+   ]
+  },
+  {
+   "name": "blend/pine_tall",
+   "file": "blend/nature/pine_tall.glb",
+   "family": "nature",
+   "size": [
+    4.71,
+    10.2,
+    4.69
+   ],
+   "tris": 196,
+   "kb": 7.8,
+   "thing": "pine",
+   "what": "green pine tree 10.0 m",
+   "tags": [
+    "day",
+    "forest",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "tall"
+   ]
+  },
+  {
+   "name": "blend/pine_snow_tall",
+   "file": "blend/nature/pine_snow_tall.glb",
+   "family": "nature",
+   "size": [
+    4.68,
+    10.2,
+    4.72
+   ],
+   "tris": 356,
+   "kb": 12.0,
+   "thing": "pine",
+   "what": "snowy pine tree 10.0 m, snow on every tier",
+   "tags": [
+    "snow",
+    "winter",
+    "dusk",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "pine",
+    "tree",
+    "forest",
+    "fir",
+    "jungle",
+    "pine",
+    "snow",
+    "tall"
+   ]
+  },
+  {
+   "name": "blend/tree_oak_green",
+   "file": "blend/nature/tree_oak_green.glb",
+   "family": "nature",
+   "size": [
+    3.13,
+    5.13,
+    3.15
+   ],
+   "tris": 1468,
+   "kb": 21.2,
+   "thing": "tree",
+   "what": "round green leafy tree",
+   "tags": [
+    "day",
+    "town",
+    "countryside",
+    "summer"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "oak",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/tree_oak_dark",
+   "file": "blend/nature/tree_oak_dark.glb",
+   "family": "nature",
+   "size": [
+    3.53,
+    5.89,
+    3.21
+   ],
+   "tris": 1468,
+   "kb": 21.4,
+   "thing": "tree",
+   "what": "big dark-green leafy tree",
+   "tags": [
+    "day",
+    "forest",
+    "park"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "oak",
+    "dark"
+   ]
+  },
+  {
+   "name": "blend/tree_autumn_orange",
+   "file": "blend/nature/tree_autumn_orange.glb",
+   "family": "nature",
+   "size": [
+    3.52,
+    4.77,
+    2.79
+   ],
+   "tris": 1468,
+   "kb": 21.3,
+   "thing": "tree",
+   "what": "autumn tree, orange leaves",
+   "tags": [
+    "autumn",
+    "golden",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "autumn",
+    "orange"
+   ]
+  },
+  {
+   "name": "blend/tree_autumn_yellow",
+   "file": "blend/nature/tree_autumn_yellow.glb",
+   "family": "nature",
+   "size": [
+    3.35,
+    4.83,
+    3.05
+   ],
+   "tris": 1468,
+   "kb": 21.4,
+   "thing": "tree",
+   "what": "autumn tree, yellow leaves",
+   "tags": [
+    "autumn",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "autumn",
+    "yellow"
+   ]
+  },
+  {
+   "name": "blend/tree_autumn_red",
+   "file": "blend/nature/tree_autumn_red.glb",
+   "family": "nature",
+   "size": [
+    2.75,
+    4.99,
+    3.49
+   ],
+   "tris": 1468,
+   "kb": 21.3,
+   "thing": "tree",
+   "what": "autumn tree, red leaves",
+   "tags": [
+    "autumn",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "autumn",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/tree_birch",
+   "file": "blend/nature/tree_birch.glb",
+   "family": "nature",
+   "size": [
+    2.82,
+    5.52,
+    2.84
+   ],
+   "tris": 1136,
+   "kb": 19.4,
+   "thing": "tree",
+   "what": "white birch tree",
+   "tags": [
+    "day",
+    "forest",
+    "camp"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "birch"
+   ]
+  },
+  {
+   "name": "blend/tree_bare_winter",
+   "file": "blend/nature/tree_bare_winter.glb",
+   "family": "nature",
+   "size": [
+    2.26,
+    4.92,
+    2.63
+   ],
+   "tris": 684,
+   "kb": 12.4,
+   "thing": "tree",
+   "what": "bare winter tree with snow clumps",
+   "tags": [
+    "snow",
+    "winter"
+   ],
+   "hand": false,
+   "words": [
+    "tree",
+    "trees",
+    "ped",
+    "forest",
+    "tree",
+    "bare",
+    "winter"
+   ]
+  },
+  {
+   "name": "blend/bush_green",
+   "file": "blend/nature/bush_green.glb",
+   "family": "nature",
+   "size": [
+    1.31,
+    1.03,
+    1.33
+   ],
+   "tris": 980,
+   "kb": 13.5,
+   "thing": "bush",
+   "what": "round green bush",
+   "tags": [
+    "day",
+    "town",
+    "park"
+   ],
+   "hand": false,
+   "words": [
+    "bush",
+    "shrub",
+    "jhaadi",
+    "bush",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/bush_flowers",
+   "file": "blend/nature/bush_flowers.glb",
+   "family": "nature",
+   "size": [
+    1.42,
+    1.08,
+    1.5
+   ],
+   "tris": 1412,
+   "kb": 20.4,
+   "thing": "bush",
+   "what": "bush with red flowers",
+   "tags": [
+    "day",
+    "garden",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "bush",
+    "shrub",
+    "jhaadi",
+    "bush",
+    "flowers"
+   ]
+  },
+  {
+   "name": "blend/bush_snow",
+   "file": "blend/nature/bush_snow.glb",
+   "family": "nature",
+   "size": [
+    1.55,
+    1.02,
+    1.21
+   ],
+   "tris": 980,
+   "kb": 13.5,
+   "thing": "bush",
+   "what": "snow-covered bush",
+   "tags": [
+    "snow",
+    "winter"
+   ],
+   "hand": false,
+   "words": [
+    "bush",
+    "shrub",
+    "jhaadi",
+    "bush",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/rock_grey",
+   "file": "blend/nature/rock_grey.glb",
+   "family": "nature",
+   "size": [
+    1.32,
+    0.58,
+    1.29
+   ],
+   "tris": 80,
+   "kb": 5.3,
+   "thing": "rock",
+   "what": "grey boulder",
+   "tags": [
+    "day",
+    "countryside",
+    "mountain"
+   ],
+   "hand": false,
+   "words": [
+    "rock",
+    "stone",
+    "boulder",
+    "pathar",
+    "rock",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/rock_pile",
+   "file": "blend/nature/rock_pile.glb",
+   "family": "nature",
+   "size": [
+    1.61,
+    0.68,
+    1.62
+   ],
+   "tris": 240,
+   "kb": 11.6,
+   "thing": "rock",
+   "what": "pile of three rocks",
+   "tags": [
+    "day",
+    "beach",
+    "quarry"
+   ],
+   "hand": false,
+   "words": [
+    "rock",
+    "stone",
+    "boulder",
+    "pathar",
+    "rock",
+    "pile"
+   ]
+  },
+  {
+   "name": "blend/rock_snow",
+   "file": "blend/nature/rock_snow.glb",
+   "family": "nature",
+   "size": [
+    1.54,
+    1.06,
+    1.33
+   ],
+   "tris": 304,
+   "kb": 9.2,
+   "thing": "rock",
+   "what": "boulder with a snow cap",
+   "tags": [
+    "snow",
+    "winter"
+   ],
+   "hand": false,
+   "words": [
+    "rock",
+    "stone",
+    "boulder",
+    "pathar",
+    "rock",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/mound_snow",
+   "file": "blend/nature/mound_snow.glb",
+   "family": "nature",
+   "size": [
+    6.0,
+    1.6,
+    4.0
+   ],
+   "tris": 528,
+   "kb": 7.7,
+   "thing": "mound",
+   "what": "smooth snow mound (hide a soldier in it)",
+   "tags": [
+    "snow",
+    "winter",
+    "trench"
+   ],
+   "hand": false,
+   "words": [
+    "mound",
+    "heap",
+    "pile",
+    "snow",
+    "dirt",
+    "mound",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/mound_dirt",
+   "file": "blend/nature/mound_dirt.glb",
+   "family": "nature",
+   "size": [
+    4.0,
+    1.2,
+    3.0
+   ],
+   "tris": 528,
+   "kb": 7.7,
+   "thing": "mound",
+   "what": "heap of dug dirt",
+   "tags": [
+    "day",
+    "dig",
+    "tunnel"
+   ],
+   "hand": false,
+   "words": [
+    "mound",
+    "heap",
+    "pile",
+    "snow",
+    "dirt",
+    "mound",
+    "dirt"
+   ]
+  },
+  {
+   "name": "blend/mound_sand",
+   "file": "blend/nature/mound_sand.glb",
+   "family": "nature",
+   "size": [
+    4.0,
+    1.2,
+    3.0
+   ],
+   "tris": 528,
+   "kb": 7.7,
+   "thing": "mound",
+   "what": "sand heap",
+   "tags": [
+    "day",
+    "desert",
+    "beach"
+   ],
+   "hand": false,
+   "words": [
+    "mound",
+    "heap",
+    "pile",
+    "snow",
+    "dirt",
+    "mound",
+    "sand"
+   ]
+  },
+  {
+   "name": "blend/mountain_snowcap",
+   "file": "blend/nature/mountain_snowcap.glb",
+   "family": "nature",
+   "size": [
+    151.59,
+    39.32,
+    91.58
+   ],
+   "tris": 72,
+   "kb": 4.9,
+   "thing": "mountain",
+   "what": "backdrop mountains with snowy peaks",
+   "tags": [
+    "day",
+    "backdrop",
+    "railway"
+   ],
+   "hand": false,
+   "words": [
+    "mountain",
+    "mountains",
+    "hills",
+    "pahad",
+    "mountain",
+    "snowcap"
+   ]
+  },
+  {
+   "name": "blend/mountain_green",
+   "file": "blend/nature/mountain_green.glb",
+   "family": "nature",
+   "size": [
+    95.39,
+    22.31,
+    56.44
+   ],
+   "tris": 36,
+   "kb": 2.8,
+   "thing": "mountain",
+   "what": "green hills backdrop",
+   "tags": [
+    "day",
+    "countryside",
+    "backdrop"
+   ],
+   "hand": false,
+   "words": [
+    "mountain",
+    "mountains",
+    "hills",
+    "pahad",
+    "mountain",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/mountain_winter",
+   "file": "blend/nature/mountain_winter.glb",
+   "family": "nature",
+   "size": [
+    125.14,
+    30.32,
+    76.14
+   ],
+   "tris": 72,
+   "kb": 4.9,
+   "thing": "mountain",
+   "what": "white winter mountains backdrop",
+   "tags": [
+    "snow",
+    "backdrop",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "mountain",
+    "mountains",
+    "hills",
+    "pahad",
+    "mountain",
+    "winter"
+   ]
+  },
+  {
+   "name": "blend/cloud_white",
+   "file": "blend/nature/cloud_white.glb",
+   "family": "nature",
+   "size": [
+    9.22,
+    4.45,
+    4.4
+   ],
+   "tris": 1764,
+   "kb": 21.6,
+   "thing": "cloud",
+   "what": "puffy white cloud",
+   "tags": [
+    "day",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "cloud",
+    "white"
+   ]
+  },
+  {
+   "name": "blend/cloud_pink",
+   "file": "blend/nature/cloud_pink.glb",
+   "family": "nature",
+   "size": [
+    8.6,
+    4.47,
+    4.4
+   ],
+   "tris": 1764,
+   "kb": 21.6,
+   "thing": "cloud",
+   "what": "pink sunset cloud",
+   "tags": [
+    "sunset",
+    "golden",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "cloud",
+    "pink"
+   ]
+  },
+  {
+   "name": "blend/cloud_storm",
+   "file": "blend/nature/cloud_storm.glb",
+   "family": "nature",
+   "size": [
+    8.34,
+    4.57,
+    4.4
+   ],
+   "tris": 1764,
+   "kb": 21.7,
+   "thing": "cloud",
+   "what": "dark storm cloud",
+   "tags": [
+    "storm",
+    "rain",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "cloud",
+    "storm"
+   ]
+  },
+  {
+   "name": "blend/grass_tuft",
+   "file": "blend/nature/grass_tuft.glb",
+   "family": "nature",
+   "size": [
+    0.57,
+    0.48,
+    0.42
+   ],
+   "tris": 84,
+   "kb": 4.3,
+   "thing": "grass",
+   "what": "tuft of grass",
+   "tags": [
+    "day",
+    "countryside",
+    "field"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "grass",
+    "tuft"
+   ]
+  },
+  {
+   "name": "blend/grass_flowers",
+   "file": "blend/nature/grass_flowers.glb",
+   "family": "nature",
+   "size": [
+    0.69,
+    0.57,
+    0.65
+   ],
+   "tris": 276,
+   "kb": 8.4,
+   "thing": "grass",
+   "what": "grass tuft with white flowers",
+   "tags": [
+    "day",
+    "meadow",
+    "spring"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "grass",
+    "flowers"
+   ]
+  },
+  {
+   "name": "blend/grass_dry",
+   "file": "blend/nature/grass_dry.glb",
+   "family": "nature",
+   "size": [
+    0.55,
+    0.47,
+    0.76
+   ],
+   "tris": 84,
+   "kb": 4.3,
+   "thing": "grass",
+   "what": "dry yellow grass tuft",
+   "tags": [
+    "autumn",
+    "desert",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "grass",
+    "dry"
+   ]
+  },
+  {
    "name": "blend/loco_440_teal",
    "file": "blend/rail/loco_440_teal.glb",
    "family": "rail",
@@ -301,6 +2329,1225 @@
     "snow"
    ],
    "hand": false
+  },
+  {
+   "name": "blend/car_hatch_red",
+   "file": "blend/road/car_hatch_red.glb",
+   "family": "road",
+   "size": [
+    3.52,
+    1.6,
+    1.86
+   ],
+   "tris": 2884,
+   "kb": 58.9,
+   "thing": "car",
+   "what": "small red hatchback car",
+   "tags": [
+    "day",
+    "town",
+    "street"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "hatch",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/car_hatch_teal",
+   "file": "blend/road/car_hatch_teal.glb",
+   "family": "road",
+   "size": [
+    3.52,
+    1.6,
+    1.86
+   ],
+   "tris": 2884,
+   "kb": 58.9,
+   "thing": "car",
+   "what": "teal hatchback car",
+   "tags": [
+    "day",
+    "town",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "hatch",
+    "teal"
+   ]
+  },
+  {
+   "name": "blend/car_sedan_blue",
+   "file": "blend/road/car_sedan_blue.glb",
+   "family": "road",
+   "size": [
+    4.42,
+    1.6,
+    1.86
+   ],
+   "tris": 2884,
+   "kb": 58.0,
+   "thing": "car",
+   "what": "blue sedan car",
+   "tags": [
+    "day",
+    "city",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "sedan",
+    "blue"
+   ]
+  },
+  {
+   "name": "blend/car_taxi_yellow",
+   "file": "blend/road/car_taxi_yellow.glb",
+   "family": "road",
+   "size": [
+    4.32,
+    1.82,
+    1.86
+   ],
+   "tris": 3100,
+   "kb": 63.8,
+   "thing": "car",
+   "what": "yellow taxi with roof sign",
+   "tags": [
+    "city",
+    "night",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "taxi",
+    "yellow"
+   ]
+  },
+  {
+   "name": "blend/car_police",
+   "file": "blend/road/car_police.glb",
+   "family": "road",
+   "size": [
+    4.42,
+    1.76,
+    1.86
+   ],
+   "tris": 3208,
+   "kb": 67.1,
+   "thing": "car",
+   "what": "white police car, blue stripe, siren lights",
+   "tags": [
+    "city",
+    "night",
+    "chase"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "police"
+   ]
+  },
+  {
+   "name": "blend/car_vintage_red",
+   "file": "blend/road/car_vintage_red.glb",
+   "family": "road",
+   "size": [
+    4.12,
+    1.73,
+    1.86
+   ],
+   "tris": 2884,
+   "kb": 58.8,
+   "thing": "car",
+   "what": "1930s-40s rounded red car",
+   "tags": [
+    "snow",
+    "town",
+    "1940s"
+   ],
+   "hand": false,
+   "words": [
+    "car",
+    "cars",
+    "gaadi",
+    "automobile",
+    "taxi",
+    "police",
+    "car",
+    "vintage",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/van_white",
+   "file": "blend/road/van_white.glb",
+   "family": "road",
+   "size": [
+    4.72,
+    2.16,
+    1.86
+   ],
+   "tris": 2884,
+   "kb": 59.1,
+   "thing": "van",
+   "what": "white delivery van",
+   "tags": [
+    "day",
+    "town",
+    "delivery"
+   ],
+   "hand": false,
+   "words": [
+    "van",
+    "truck",
+    "delivery",
+    "van",
+    "white"
+   ]
+  },
+  {
+   "name": "blend/van_yellow",
+   "file": "blend/road/van_yellow.glb",
+   "family": "road",
+   "size": [
+    4.72,
+    2.16,
+    1.86
+   ],
+   "tris": 2992,
+   "kb": 62.4,
+   "thing": "van",
+   "what": "yellow work van",
+   "tags": [
+    "day",
+    "construction"
+   ],
+   "hand": false,
+   "words": [
+    "van",
+    "truck",
+    "delivery",
+    "van",
+    "yellow"
+   ]
+  },
+  {
+   "name": "blend/bus_red",
+   "file": "blend/road/bus_red.glb",
+   "family": "road",
+   "size": [
+    9.06,
+    3.14,
+    2.62
+   ],
+   "tris": 3168,
+   "kb": 52.0,
+   "thing": "bus",
+   "what": "red city bus with lit destination sign",
+   "tags": [
+    "day",
+    "town",
+    "city"
+   ],
+   "hand": false,
+   "words": [
+    "bus",
+    "coach",
+    "bus",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/bus_blue",
+   "file": "blend/road/bus_blue.glb",
+   "family": "road",
+   "size": [
+    9.06,
+    3.14,
+    2.62
+   ],
+   "tris": 3272,
+   "kb": 53.1,
+   "thing": "bus",
+   "what": "blue bus",
+   "tags": [
+    "day",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "bus",
+    "coach",
+    "bus",
+    "blue"
+   ]
+  },
+  {
+   "name": "blend/bike_black",
+   "file": "blend/road/bike_black.glb",
+   "family": "road",
+   "size": [
+    1.81,
+    0.98,
+    0.5
+   ],
+   "tris": 976,
+   "kb": 16.6,
+   "thing": "bike",
+   "what": "black city bicycle",
+   "tags": [
+    "day",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "bicycle",
+    "bike",
+    "cycle",
+    "saikil",
+    "bike",
+    "black"
+   ]
+  },
+  {
+   "name": "blend/bike_basket",
+   "file": "blend/road/bike_basket.glb",
+   "family": "road",
+   "size": [
+    1.81,
+    0.98,
+    0.5
+   ],
+   "tris": 1084,
+   "kb": 19.9,
+   "thing": "bike",
+   "what": "green bicycle with a front basket",
+   "tags": [
+    "day",
+    "town",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "bicycle",
+    "bike",
+    "cycle",
+    "saikil",
+    "bike",
+    "basket"
+   ]
+  },
+  {
+   "name": "blend/boat_row_white",
+   "file": "blend/sea/boat_row_white.glb",
+   "family": "sea",
+   "size": [
+    4.2,
+    0.71,
+    3.83
+   ],
+   "tris": 2112,
+   "kb": 28.0,
+   "thing": "boat",
+   "what": "small white rowing boat with oars",
+   "tags": [
+    "day",
+    "sea",
+    "harbour"
+   ],
+   "hand": false,
+   "words": [
+    "boat",
+    "boats",
+    "naav",
+    "fishing",
+    "boat",
+    "row",
+    "white"
+   ]
+  },
+  {
+   "name": "blend/boat_row_red",
+   "file": "blend/sea/boat_row_red.glb",
+   "family": "sea",
+   "size": [
+    4.2,
+    0.71,
+    3.83
+   ],
+   "tris": 2112,
+   "kb": 28.0,
+   "thing": "boat",
+   "what": "red rowing boat",
+   "tags": [
+    "day",
+    "lake",
+    "sea"
+   ],
+   "hand": false,
+   "words": [
+    "boat",
+    "boats",
+    "naav",
+    "fishing",
+    "boat",
+    "row",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/boat_fishing_blue",
+   "file": "blend/sea/boat_fishing_blue.glb",
+   "family": "sea",
+   "size": [
+    6.82,
+    2.78,
+    2.52
+   ],
+   "tris": 2312,
+   "kb": 34.2,
+   "thing": "boat",
+   "what": "blue fishing boat with a little wheelhouse",
+   "tags": [
+    "day",
+    "sea",
+    "harbour",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "boat",
+    "boats",
+    "naav",
+    "fishing",
+    "boat",
+    "fishing",
+    "blue"
+   ]
+  },
+  {
+   "name": "blend/boat_fishing_green",
+   "file": "blend/sea/boat_fishing_green.glb",
+   "family": "sea",
+   "size": [
+    6.82,
+    2.78,
+    2.52
+   ],
+   "tris": 2312,
+   "kb": 34.2,
+   "thing": "boat",
+   "what": "green fishing boat",
+   "tags": [
+    "day",
+    "sea"
+   ],
+   "hand": false,
+   "words": [
+    "boat",
+    "boats",
+    "naav",
+    "fishing",
+    "boat",
+    "fishing",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/warship_grey",
+   "file": "blend/sea/warship_grey.glb",
+   "family": "sea",
+   "size": [
+    18.2,
+    7.0,
+    2.85
+   ],
+   "tris": 1316,
+   "kb": 28.3,
+   "thing": "warship",
+   "what": "grey navy ship with two gun turrets",
+   "tags": [
+    "sea",
+    "day",
+    "fleet"
+   ],
+   "hand": false,
+   "words": [
+    "ship",
+    "warship",
+    "navy",
+    "destroyer",
+    "fleet",
+    "warship",
+    "grey"
+   ]
+  },
+  {
+   "name": "blend/warship_dark",
+   "file": "blend/sea/warship_dark.glb",
+   "family": "sea",
+   "size": [
+    18.2,
+    7.0,
+    2.85
+   ],
+   "tris": 1316,
+   "kb": 28.3,
+   "thing": "warship",
+   "what": "dark grey destroyer",
+   "tags": [
+    "sea",
+    "dusk",
+    "night",
+    "fleet"
+   ],
+   "hand": false,
+   "words": [
+    "ship",
+    "warship",
+    "navy",
+    "destroyer",
+    "fleet",
+    "warship",
+    "dark"
+   ]
+  },
+  {
+   "name": "blend/buoy_red",
+   "file": "blend/sea/buoy_red.glb",
+   "family": "sea",
+   "size": [
+    0.95,
+    2.03,
+    0.9
+   ],
+   "tris": 520,
+   "kb": 16.1,
+   "thing": "buoy",
+   "what": "red buoy with a little yellow flag",
+   "tags": [
+    "sea",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "buoy",
+    "marker",
+    "buoy",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/buoy_yellow",
+   "file": "blend/sea/buoy_yellow.glb",
+   "family": "sea",
+   "size": [
+    0.95,
+    2.03,
+    0.9
+   ],
+   "tris": 520,
+   "kb": 16.1,
+   "thing": "buoy",
+   "what": "yellow marker buoy",
+   "tags": [
+    "sea",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "buoy",
+    "marker",
+    "buoy",
+    "yellow"
+   ]
+  },
+  {
+   "name": "blend/lamp_post_iron",
+   "file": "blend/street/lamp_post_iron.glb",
+   "family": "street",
+   "size": [
+    0.62,
+    4.9,
+    0.62
+   ],
+   "tris": 496,
+   "kb": 13.0,
+   "thing": "lamp",
+   "what": "classic iron street lamp, warm glow",
+   "tags": [
+    "night",
+    "town",
+    "street",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "lamp",
+    "street light",
+    "lamppost",
+    "lamp",
+    "post",
+    "iron"
+   ]
+  },
+  {
+   "name": "blend/lamp_post_green",
+   "file": "blend/street/lamp_post_green.glb",
+   "family": "street",
+   "size": [
+    0.62,
+    4.9,
+    0.62
+   ],
+   "tris": 496,
+   "kb": 12.9,
+   "thing": "lamp",
+   "what": "green park lamp post",
+   "tags": [
+    "day",
+    "park",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "lamp",
+    "street light",
+    "lamppost",
+    "lamp",
+    "post",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/telegraph_pole",
+   "file": "blend/street/telegraph_pole.glb",
+   "family": "street",
+   "size": [
+    2.2,
+    8.0,
+    0.26
+   ],
+   "tris": 476,
+   "kb": 11.7,
+   "thing": "telegraph",
+   "what": "wooden telegraph pole with two cross-arms",
+   "tags": [
+    "day",
+    "countryside",
+    "railway",
+    "border"
+   ],
+   "hand": false,
+   "words": [
+    "pole",
+    "telegraph",
+    "wires",
+    "telegraph",
+    "pole"
+   ]
+  },
+  {
+   "name": "blend/traffic_light_red",
+   "file": "blend/street/traffic_light_red.glb",
+   "family": "street",
+   "size": [
+    0.35,
+    4.1,
+    0.34
+   ],
+   "tris": 324,
+   "kb": 11.0,
+   "thing": "traffic",
+   "what": "traffic light on red",
+   "tags": [
+    "city",
+    "town",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "traffic light",
+    "signal",
+    "traffic",
+    "light",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/traffic_light_green",
+   "file": "blend/street/traffic_light_green.glb",
+   "family": "street",
+   "size": [
+    0.35,
+    4.1,
+    0.34
+   ],
+   "tris": 324,
+   "kb": 11.1,
+   "thing": "traffic",
+   "what": "traffic light on green",
+   "tags": [
+    "city",
+    "town",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "traffic light",
+    "signal",
+    "traffic",
+    "light",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/bench_wood",
+   "file": "blend/street/bench_wood.glb",
+   "family": "street",
+   "size": [
+    1.8,
+    0.95,
+    0.55
+   ],
+   "tris": 780,
+   "kb": 16.1,
+   "thing": "bench",
+   "what": "wooden park bench, iron legs",
+   "tags": [
+    "day",
+    "park",
+    "station",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "bench",
+    "bench",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/bench_green",
+   "file": "blend/street/bench_green.glb",
+   "family": "street",
+   "size": [
+    1.8,
+    0.95,
+    0.55
+   ],
+   "tris": 780,
+   "kb": 16.1,
+   "thing": "bench",
+   "what": "green station bench",
+   "tags": [
+    "day",
+    "station"
+   ],
+   "hand": false,
+   "words": [
+    "bench",
+    "bench",
+    "green"
+   ]
+  },
+  {
+   "name": "blend/border_barrier_red",
+   "file": "blend/street/border_barrier_red.glb",
+   "family": "street",
+   "size": [
+    4.3,
+    1.1,
+    0.3
+   ],
+   "tris": 972,
+   "kb": 19.6,
+   "thing": "border",
+   "what": "red and white striped border boom barrier",
+   "tags": [
+    "border",
+    "day",
+    "checkpoint"
+   ],
+   "hand": false,
+   "words": [
+    "barrier",
+    "border",
+    "checkpoint",
+    "boom",
+    "border",
+    "barrier",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/border_barrier_black",
+   "file": "blend/street/border_barrier_black.glb",
+   "family": "street",
+   "size": [
+    4.3,
+    1.1,
+    0.3
+   ],
+   "tris": 972,
+   "kb": 19.6,
+   "thing": "border",
+   "what": "black and white boom barrier",
+   "tags": [
+    "border",
+    "rail"
+   ],
+   "hand": false,
+   "words": [
+    "barrier",
+    "border",
+    "checkpoint",
+    "boom",
+    "border",
+    "barrier",
+    "black"
+   ]
+  },
+  {
+   "name": "blend/flag_czech",
+   "file": "blend/street/flag_czech.glb",
+   "family": "street",
+   "size": [
+    1.69,
+    6.14,
+    0.18
+   ],
+   "tris": 160,
+   "kb": 8.7,
+   "thing": "flag",
+   "what": "flag pole with a white-red flag",
+   "tags": [
+    "border",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "flag",
+    "jhanda",
+    "flag",
+    "czech"
+   ]
+  },
+  {
+   "name": "blend/flag_tricolour_v",
+   "file": "blend/street/flag_tricolour_v.glb",
+   "family": "street",
+   "size": [
+    1.69,
+    6.14,
+    0.18
+   ],
+   "tris": 172,
+   "kb": 10.2,
+   "thing": "flag",
+   "what": "flag pole, blue-white-red vertical tricolour",
+   "tags": [
+    "day",
+    "france"
+   ],
+   "hand": false,
+   "words": [
+    "flag",
+    "jhanda",
+    "flag",
+    "tricolour"
+   ]
+  },
+  {
+   "name": "blend/flag_tricolour_h",
+   "file": "blend/street/flag_tricolour_h.glb",
+   "family": "street",
+   "size": [
+    1.69,
+    6.14,
+    0.18
+   ],
+   "tris": 172,
+   "kb": 10.2,
+   "thing": "flag",
+   "what": "flag pole, red-white-blue horizontal flag",
+   "tags": [
+    "day",
+    "netherlands"
+   ],
+   "hand": false,
+   "words": [
+    "flag",
+    "jhanda",
+    "flag",
+    "tricolour"
+   ]
+  },
+  {
+   "name": "blend/flag_saffron",
+   "file": "blend/street/flag_saffron.glb",
+   "family": "street",
+   "size": [
+    1.69,
+    6.14,
+    0.18
+   ],
+   "tris": 172,
+   "kb": 10.2,
+   "thing": "flag",
+   "what": "flag pole, saffron-white-green flag",
+   "tags": [
+    "day",
+    "india"
+   ],
+   "hand": false,
+   "words": [
+    "flag",
+    "jhanda",
+    "flag",
+    "saffron"
+   ]
+  },
+  {
+   "name": "blend/fence_picket_white",
+   "file": "blend/street/fence_picket_white.glb",
+   "family": "street",
+   "size": [
+    5.0,
+    1.09,
+    0.08
+   ],
+   "tris": 1416,
+   "kb": 24.9,
+   "thing": "fence",
+   "what": "white picket fence, 5 m",
+   "tags": [
+    "day",
+    "town",
+    "garden"
+   ],
+   "hand": false,
+   "words": [
+    "fence",
+    "wire",
+    "barbed wire",
+    "fence",
+    "picket",
+    "white"
+   ]
+  },
+  {
+   "name": "blend/fence_rail_wood",
+   "file": "blend/street/fence_rail_wood.glb",
+   "family": "street",
+   "size": [
+    5.0,
+    1.2,
+    0.15
+   ],
+   "tris": 540,
+   "kb": 10.7,
+   "thing": "fence",
+   "what": "wooden rail fence, 5 m",
+   "tags": [
+    "day",
+    "farm",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "fence",
+    "wire",
+    "barbed wire",
+    "fence",
+    "rail",
+    "wood"
+   ]
+  },
+  {
+   "name": "blend/fence_barbed",
+   "file": "blend/street/fence_barbed.glb",
+   "family": "street",
+   "size": [
+    5.0,
+    1.8,
+    0.12
+   ],
+   "tris": 948,
+   "kb": 18.0,
+   "thing": "fence",
+   "what": "barbed wire fence on wooden posts, 5 m",
+   "tags": [
+    "camp",
+    "border",
+    "trench",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "fence",
+    "wire",
+    "barbed wire",
+    "fence",
+    "barbed"
+   ]
+  },
+  {
+   "name": "blend/rail_track",
+   "file": "blend/street/rail_track.glb",
+   "family": "street",
+   "size": [
+    8.0,
+    0.57,
+    2.6
+   ],
+   "tris": 1620,
+   "kb": 31.0,
+   "thing": "rail",
+   "what": "railway track segment 8 m, sleepers on ballast",
+   "tags": [
+    "day",
+    "railway",
+    "countryside"
+   ],
+   "hand": false,
+   "words": [
+    "track",
+    "tracks",
+    "railway",
+    "rail",
+    "signal",
+    "rail",
+    "track"
+   ]
+  },
+  {
+   "name": "blend/rail_track_snow",
+   "file": "blend/street/rail_track_snow.glb",
+   "family": "street",
+   "size": [
+    8.0,
+    0.57,
+    2.7
+   ],
+   "tris": 1728,
+   "kb": 34.4,
+   "thing": "rail",
+   "what": "snowy railway track segment 8 m",
+   "tags": [
+    "snow",
+    "winter",
+    "railway"
+   ],
+   "hand": false,
+   "words": [
+    "track",
+    "tracks",
+    "railway",
+    "rail",
+    "signal",
+    "rail",
+    "track",
+    "snow"
+   ]
+  },
+  {
+   "name": "blend/rail_signal",
+   "file": "blend/street/rail_signal.glb",
+   "family": "street",
+   "size": [
+    1.22,
+    5.0,
+    0.18
+   ],
+   "tris": 196,
+   "kb": 8.6,
+   "thing": "rail",
+   "what": "railway semaphore signal with green light",
+   "tags": [
+    "railway",
+    "day",
+    "night"
+   ],
+   "hand": false,
+   "words": [
+    "track",
+    "tracks",
+    "railway",
+    "rail",
+    "signal",
+    "rail",
+    "signal"
+   ]
+  },
+  {
+   "name": "blend/mailbox_red",
+   "file": "blend/street/mailbox_red.glb",
+   "family": "street",
+   "size": [
+    0.45,
+    1.62,
+    0.35
+   ],
+   "tris": 324,
+   "kb": 9.5,
+   "thing": "mailbox",
+   "what": "red mailbox on a post",
+   "tags": [
+    "day",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "mailbox",
+    "letter box",
+    "post",
+    "mailbox",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/mailbox_blue",
+   "file": "blend/street/mailbox_blue.glb",
+   "family": "street",
+   "size": [
+    0.45,
+    1.62,
+    0.35
+   ],
+   "tris": 324,
+   "kb": 9.5,
+   "thing": "mailbox",
+   "what": "blue mailbox on a post",
+   "tags": [
+    "day",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "mailbox",
+    "letter box",
+    "post",
+    "mailbox",
+    "blue"
+   ]
+  },
+  {
+   "name": "blend/hydrant_red",
+   "file": "blend/street/hydrant_red.glb",
+   "family": "street",
+   "size": [
+    0.42,
+    0.79,
+    0.42
+   ],
+   "tris": 740,
+   "kb": 14.5,
+   "thing": "hydrant",
+   "what": "red fire hydrant",
+   "tags": [
+    "day",
+    "city",
+    "town"
+   ],
+   "hand": false,
+   "words": [
+    "hydrant",
+    "hydrant",
+    "red"
+   ]
+  },
+  {
+   "name": "blend/bunting_party",
+   "file": "blend/street/bunting_party.glb",
+   "family": "street",
+   "size": [
+    6.0,
+    0.42,
+    0.03
+   ],
+   "tris": 26,
+   "kb": 8.2,
+   "thing": "bunting",
+   "what": "string of triangle party flags 6 m",
+   "tags": [
+    "day",
+    "race",
+    "fair",
+    "festival"
+   ],
+   "hand": false,
+   "words": [
+    "flags",
+    "bunting",
+    "decorations",
+    "bunting",
+    "party"
+   ]
+  },
+  {
+   "name": "blend/bunting_india",
+   "file": "blend/street/bunting_india.glb",
+   "family": "street",
+   "size": [
+    6.0,
+    0.42,
+    0.03
+   ],
+   "tris": 26,
+   "kb": 6.8,
+   "thing": "bunting",
+   "what": "saffron-white-green bunting 6 m",
+   "tags": [
+    "day",
+    "festival",
+    "india"
+   ],
+   "hand": false,
+   "words": [
+    "flags",
+    "bunting",
+    "decorations",
+    "bunting",
+    "india"
+   ]
   }
  ]
 }

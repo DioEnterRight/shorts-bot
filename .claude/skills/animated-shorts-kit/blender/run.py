@@ -1,13 +1,17 @@
 """Run a generator inside an already-running Blender (Blender MCP execute_blender_code):
-    exec(open(r"<skill>/blender/run.py").read()); result = run("gen_rail.py", "--preview", PREVIEW_DIR, "--only", "a,b")
+    P = r"<skill>/blender/run.py"; g = {"__file__": P}; exec(open(P).read(), g); result = g["run"]("gen_rail.py", "--only", "a,b")
 or headless:  blender -b -P blender/gen_rail.py -- [--preview DIR] [--only ids]
+Prints are swallowed (short MCP replies); the return value lists what was made.
 """
+import contextlib
 import importlib
+import io
+import logging
 import runpy
 import sys
 from pathlib import Path
 
-BL_DIR = r"C:\Users\Asus\shorts-bot\.claude\worktrees\advisor-fable-1d80b0\.claude\skills\animated-shorts-kit\blender"
+BL_DIR = str(Path(__file__).resolve().parent)
 
 
 def run(gen, *args):
@@ -17,10 +21,7 @@ def run(gen, *args):
     import lib
     importlib.reload(lib)
     sys.argv = ["blender", "--", *args]
-    import contextlib
-    import io
-    import logging
     logging.disable(logging.INFO)
-    with contextlib.redirect_stdout(io.StringIO()):  # keep MCP replies short (tokens)
+    with contextlib.redirect_stdout(io.StringIO()):
         runpy.run_path(str(Path(d) / gen), run_name="__main__")
     return {"made": list(lib.LOG)}
