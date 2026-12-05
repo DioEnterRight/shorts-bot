@@ -3531,6 +3531,32 @@
       "yt_video_id": "Zy7LLDvojxk",
       "yt_state": "posted",
       "published_at": "2026-12-05T12:03+05:30"
+    },
+    {
+      "id": "20261205-100055-en-the-guano-fortune-behind-tyn",
+      "title": "The Merchant Who Got Rich on Bird Poop",
+      "topic": "The guano fortune behind Tyntesfield",
+      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Bird droppings paid for a fairytale mansion in England.",
+      "duration": 52.34,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261205-100055-en-the-guano-fortune-behind-tyn",
+      "status": "queued",
+      "created": "2026-12-05T12:52+05:30"
     }
   ],
   "version": 2,

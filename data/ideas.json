@@ -1695,6 +1695,24 @@
       "video_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
       "status": "produced",
       "created": "2026-12-05T09:58+05:30"
+    },
+    {
+      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
+      "question": "How did a pile of bird droppings make a man incredibly wealthy?",
+      "hook": "He spent his life savings on a tiny island covered in bird poop.",
+      "angle": "Focuses on the extreme ridicule he faced from locals, escalating to his ultimate victory as the island became the world's most valuable fertilizer source.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
+      "status": "produced",
+      "created": "2026-12-05T12:52+05:30"
     }
   ],
   "backlog": [
@@ -2087,36 +2105,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
-      "title": "The Man Who Bought Literal Bird Poop",
-      "question": "How did a pile of bird droppings make a man incredibly wealthy?",
-      "hook": "He spent his life savings on a tiny island covered in bird poop.",
-      "angle": "Focuses on the extreme ridicule he faced from locals, escalating to his ultimate victory as the island became the world's most valuable fertilizer source.",
-      "why_care": "It shows that what looks like worthless waste to others can be an untapped goldmine if you understand its true value.",
-      "payoff": "Those who laughed at him for buying dirt ended up paying him fortunes just to grow their own food.",
-      "visual_moments": [
-        "A man on a tiny, white-stained island pointing proudly at a massive pile of white droppings while townspeople laugh holding their noses.",
-        "The man bagging the droppings as gold coins fall out of the bags into his hands.",
-        "The laughing townspeople groveling in a dead garden, holding empty plates and begging him for bags of 'poop'."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "The Crazy Risk",
-      "hook_type": "paradox",
-      "research_basis": "Chincha Islands Guano War and early 19th-century guano trade booms.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
