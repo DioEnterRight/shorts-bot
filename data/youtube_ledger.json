@@ -583,6 +583,12 @@
       "video_id": "VCkCc7q_Mxs",
       "local_id": "20261205-195503-en-the-ugly-potato-millionaire",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T20:57:09+00:00",
+      "video_id": "DqstUgmZROM",
+      "local_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -873,6 +879,10 @@
     {
       "ts": "2026-12-05T18:42:52+00:00",
       "local_id": "20261205-195503-en-the-ugly-potato-millionaire"
+    },
+    {
+      "ts": "2026-12-05T20:57:09+00:00",
+      "local_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt"
     }
   ],
   "attempts": [
@@ -1235,6 +1245,11 @@
       "ts": "2026-12-05T18:42:52+00:00",
       "local_id": "20261205-195503-en-the-ugly-potato-millionaire",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T20:57:09+00:00",
+      "local_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1515,5 +1530,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T18:42:52+00:00"
+  "last_reconcile": "2026-12-05T20:57:09+00:00"
 }

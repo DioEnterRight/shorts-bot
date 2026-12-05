@@ -3695,8 +3695,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261205-221735-en-why-a-baker-s-dozen-is-thirt",
-      "status": "queued",
-      "created": "2026-12-06T00:13+05:30"
+      "status": "published",
+      "created": "2026-12-06T00:13+05:30",
+      "slot": "2026-12-06 02:24",
+      "ig_media_id": "18099471077159812",
+      "ig_link": "https://www.instagram.com/reel/DglMCbsvBAF/",
+      "ig_state": "posted",
+      "yt_video_id": "DqstUgmZROM",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T02:27+05:30"
     },
     {
       "id": "20261206-001537-en-the-gillette-free-razor-myth",
