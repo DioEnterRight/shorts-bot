@@ -6,7 +6,8 @@
 //   CAMIN     camera inside set geometry, a car or a cart, or under the floor (check_framing)
 //   CAMFACE   camera closer than 0.5 m to any character's head that is in view (camera inside / grazing a face)
 //   CROP      the subject's face cut by the frame (unless the setup is marked ecu)
-//   OCCL      the subject hidden behind set geometry / a car / a person for >= 5 frames
+//   OCCL      the subject hidden behind set geometry / a car / a person for >= 5 frames, or any still face in the
+//             frame (subject or not) behind one of the plan's props (eyes or mouth hidden, M61)
 //   FGBLOCK   a non-subject in the foreground covering the subject
 // Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS
 import * as THREE from 'three';
