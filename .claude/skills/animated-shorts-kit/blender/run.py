@@ -1,5 +1,6 @@
 """Run a generator inside an already-running Blender (Blender MCP execute_blender_code):
     P = r"<skill>/blender/run.py"; g = {"__file__": P}; exec(open(P).read(), g); result = g["run"]("gen_rail.py", "--only", "a,b")
+Generators: gen_rail gen_military gen_air gen_road gen_sea gen_nature gen_buildings gen_street gen_things (one family each).
 or headless:  blender -b -P blender/gen_rail.py -- [--preview DIR] [--only ids]
 Prints are swallowed (short MCP replies); the return value lists what was made.
 """
