@@ -10,29 +10,35 @@ import {useThree} from '@react-three/fiber';
 import {CARD_ROOTS} from '../../chars/card/CardChar';
 import {R} from './prims';
 
-export type FxKind = 'rain' | 'snow' | 'dust' | 'steam';
+export type FxKind = 'rain' | 'snow' | 'dust' | 'steam' | 'smoke' | 'fire' | 'sparks' | 'embers';   // smoke..embers: reel VFX emitters (14_REEL_LOOK §6)
 type Preset = {n: number; size: [number, number, number]; vel: [number, number, number]; sway: number; pt: number; color: string;
-  alpha: number; far: number; add?: boolean};
+  alpha: number; far: number; add?: boolean; life?: number; g0?: number; g1?: number; grav?: number; color2?: string};   // emitters: life s, size grow g0->g1, gravity, colour at end of life
 const PRESET: Record<FxKind, Preset> = {
   rain: {n: 5600, size: [30, 14, 30], vel: [0.6, -11, 0], sway: 0, pt: 0.32, color: '#cfdaf0', alpha: 0.38, far: 15},   // far <= half box: no pop at the wrap edge
   snow: {n: 4900, size: [28, 12, 28], vel: [0.25, -0.85, 0.1], sway: 0.35, pt: 0.05, color: '#ffffff', alpha: 0.9, far: 14},
   dust: {n: 260, size: [9, 3.4, 8], vel: [0.04, 0.015, -0.02], sway: 0.12, pt: 0.022, color: '#ffe6b0', alpha: 0.75, far: 14, add: true},
   steam: {n: 30, size: [0.14, 0.9, 0.14], vel: [0, 0, 0], sway: 0.05, pt: 0.2, color: '#f6f4f0', alpha: 0.5, far: 20},
+  smoke: {n: 46, size: [0.5, 5.0, 0.5], vel: [0, 0, 0], sway: 0.18, pt: 0.9, color: '#3a3a3e', alpha: 0.78, far: 60, life: 4.5, g0: 0.5, g1: 3.2, color2: '#6a6a70'},     // black fire smoke column
+  fire: {n: 110, size: [0.45, 1.1, 0.45], vel: [0, 0, 0], sway: 0.05, pt: 0.15, color: '#ffd24a', alpha: 0.7, far: 40, add: true, life: 0.9, g0: 1.2, g1: 0.25, color2: '#e2401a'},
+  sparks: {n: 60, size: [3.2, 3.0, 3.2], vel: [0, 0, 0], sway: 0, pt: 0.05, color: '#fff2b0', alpha: 1.0, far: 30, add: true, life: 0.7, g0: 1.0, g1: 0.4, grav: 2.4, color2: '#ff8a20'},
+  embers: {n: 40, size: [1.2, 3.5, 1.2], vel: [0, 0, 0], sway: 0.25, pt: 0.05, color: '#ffb040', alpha: 0.95, far: 30, add: true, life: 3.0, g0: 1.0, g1: 0.5, color2: '#ff5a1a'},
 };
-const KIND_ID: Record<FxKind, number> = {rain: 0, snow: 1, dust: 2, steam: 3};
+const KIND_ID: Record<FxKind, number> = {rain: 0, snow: 1, dust: 2, steam: 3, smoke: 4, fire: 5, sparks: 6, embers: 7};
 
 const VERT = /* glsl */ `
 attribute vec4 seed;
 uniform float uT; uniform vec3 uOrigin; uniform vec3 uSize; uniform vec3 uVel; uniform float uSway; uniform float uPt;
 uniform float uPx; uniform float uFar; uniform float uAlpha; uniform int uKind;
-varying float vA;
+uniform float uLife; uniform float uG0; uniform float uG1; uniform float uGrav;
+varying float vA; varying float vPh;
 void main() {
-  vec3 p; float grow = 1.0; vA = uAlpha;
-  if (uKind == 3) {                       // steam: a puff rises, widens and fades over its life
-    float ph = fract(uT / 2.6 + seed.w);
-    p = uOrigin + vec3((seed.x - 0.5) * uSize.x + sin(uT * 1.3 + seed.y * 6.283) * uSway * ph * 3.0, ph * uSize.y,
+  vec3 p; float grow = 1.0; vA = uAlpha; vPh = 0.0;
+  if (uKind >= 3) {                       // emitters (steam, smoke, fire, sparks, embers): a puff rises, grows / shrinks, fades over its life
+    float ph = fract(uT / uLife + seed.w); vPh = ph;
+    p = uOrigin + vec3((seed.x - 0.5) * uSize.x + sin(uT * 1.3 + seed.y * 6.283) * uSway * ph * 3.0, ph * uSize.y * (0.7 + 0.6 * seed.y),
                        (seed.z - 0.5) * uSize.z + cos(uT * 1.1 + seed.y * 6.283) * uSway * ph * 2.0);
-    grow = 0.45 + ph * 1.8; vA *= sin(ph * 3.14159);
+    if (uGrav > 0.0) p = uOrigin + vec3((seed.x - 0.5) * uSize.x * ph, ph * uSize.y * (0.4 + seed.y) - uGrav * ph * ph * uLife * uLife * 4.0, (seed.z - 0.5) * uSize.z * ph);   // sparks: thrown and falling
+    grow = uG0 + ph * (uG1 - uG0); vA *= sin(ph * 3.14159);
   } else {                                // rain / snow / dust: world-stable, wrapping round uOrigin
     vec3 q = seed.xyz * uSize + uVel * uT;
     q.x += sin(uT * 0.9 + seed.w * 6.283) * uSway; q.z += cos(uT * 0.7 + seed.w * 6.283) * uSway;
@@ -47,14 +53,15 @@ void main() {
   gl_PointSize = clamp(uPt * grow * uPx / max(d, 0.1), 1.0, 96.0);
 }`;
 const FRAG = /* glsl */ `
-uniform vec3 uColor; uniform int uKind;
-varying float vA;
+uniform vec3 uColor; uniform vec3 uColor2; uniform int uKind;
+varying float vA; varying float vPh;
 void main() {
   vec2 c = gl_PointCoord - 0.5; float a;
   if (uKind == 0) a = (1.0 - smoothstep(0.012, 0.035, abs(c.x))) * (1.0 - smoothstep(0.25, 0.5, abs(c.y)));   // streak
   else a = 1.0 - smoothstep(uKind == 3 ? 0.05 : 0.18, 0.5, length(c));                                         // soft disc
   if (a * vA < 0.003) discard;
-  vec3 col = uKind == 3 ? mix(uColor, uColor * 0.62, smoothstep(0.22, 0.42, length(c))) : uColor;   // steam: a soft grey rim reads on pale walls
+  vec3 col = uKind >= 4 ? mix(uColor, uColor2, vPh) : uColor;                     // emitters: colour over life (fire yellow -> red)
+  if (uKind == 3 || uKind == 4) col = mix(col, col * 0.62, smoothstep(0.22, 0.42, length(c)));   // steam / smoke: a soft grey rim reads on pale walls
   gl_FragColor = vec4(col, a * vA);
 }`;
 
@@ -81,7 +88,8 @@ export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
     blending: P.add ? THREE.AdditiveBlending : THREE.NormalBlending,
     uniforms: {uT: {value: 0}, uOrigin: {value: new THREE.Vector3()}, uSize: {value: new THREE.Vector3(...P.size)}, uVel: {value: new THREE.Vector3(...P.vel)},
       uSway: {value: P.sway}, uPt: {value: P.pt}, uPx: {value: 800}, uFar: {value: P.far}, uAlpha: {value: P.alpha}, uKind: {value: KIND_ID[kind]},
-      uColor: {value: new THREE.Color(P.color)}}}), [kind]);
+      uColor: {value: new THREE.Color(P.color)}, uColor2: {value: new THREE.Color(P.color2 ?? P.color)}, uLife: {value: P.life ?? 2.6},
+      uG0: {value: P.g0 ?? 0.45}, uG1: {value: P.g1 ?? 2.25}, uGrav: {value: P.grav ?? 0}}}), [kind]);
   const fov = (camera as THREE.PerspectiveCamera).fov ?? 38;
   mat.uniforms.uT.value = f / 30;
   mat.uniforms.uOrigin.value.set(...origin);

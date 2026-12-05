@@ -72,7 +72,10 @@ existing look and say the costume through props and colour.
 Steam/smoke plumes from stacks, black smoke columns from fires, fire + embers, explosion fireball + debris + shock
 ring, sparks (wheels on rails), snow spray / falling snow, dust kicked by vehicles, sound rings (white concentric
 rings from a noise), speed lines / motion blur, glints on gold, x-ray cyan ghost, glowing hologram arrows ("pushes"),
-dashed route lines on maps, "+100" score pop text. Kit now: rain, snow, dust, steam (`kits/places/fx.tsx`).
+dashed route lines on maps, "+100" score pop text. Kit now (`kits/places/fx.tsx`): weather rain, snow, dust; point
+emitters steam, smoke (black column), fire (yellow→red flames), sparks (thrown + falling), embers (rising glints) as a
+place el `{"el": "fx", "kind": "fire", "x": .., "y": .., "z": .., "n": 1}` (n = density). Still open: explosion
+fireball + shock ring, sound rings, speed lines, x-ray material, map route lines.
 
 ## 7. How to make a reel with the kit (all languages)
 1. Plan `"style": "reel"` → no world ink, Blender library models shaded smooth (PBR-lite), things drawn by their

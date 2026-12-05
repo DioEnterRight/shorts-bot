@@ -9,6 +9,7 @@ import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
 import {Fx, NoInk, autoFx, type FxKind} from './fx';
+const EMITTERS = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers']);   // fx els that sit at a point (the rest is weather round the camera)
 import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
@@ -297,7 +298,7 @@ const BUILD: Record<string, B> = {
       out.push(<Model key={x + ',' + z} m={{name: n, p: [x + (r() - 0.5) * 0.6, 0, z + (r() - 0.5) * 0.4], ry: (r() - 0.5) * 0.4, s: (e.s ?? 1) * (0.9 + r() * 0.2)}} />); }
     return <>{out}</>; },
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
-  fx: (e, {f}) => e.kind === 'steam' ? <Fx kind="steam" f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,
+  fx: (e, {f}) => EMITTERS.has(e.kind) ? <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,   // steam smoke fire sparks embers at a point
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   sky_far: (e, {tod, f}) => <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
     {/* the low sun's rays turn slowly over the painted fan (blueprint G4: rays from a real sun, not only painted) */}
@@ -348,7 +349,7 @@ export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE
  *  the plan's beat `weather` (drawn by set.tsx) replaces its rain / snow.
  *  Rain and snow wrap round the camera; dust fills the room round the place centre. */
 const Weather: React.FC<{name: string; tod: Tod; f: number; cam?: THREE.Vector3; planned?: boolean}> = ({name, tod, f, cam, planned}) => {
-  const P = PLACE[name], own = P.els.filter((e) => e.el === 'fx' && e.kind !== 'steam').map((e) => e.kind as FxKind);
+  const P = PLACE[name], own = P.els.filter((e) => e.el === 'fx' && !EMITTERS.has(e.kind)).map((e) => e.kind as FxKind);
   // planned = the plan's beat weather is falling round the camera now (set.tsx): no second rain / snow from here
   const kinds = (own.length ? own : [autoFx(!!P.indoor, tod)].filter((k): k is FxKind => !!k)).filter((k) => !planned || k === 'dust');
   return <>{kinds.map((k) => k === 'dust' ? <Fx key={k} kind="dust" f={f} origin={[P.p[0], 1.9, P.p[2]]} seed={P.p[0] + P.p[2]} />
