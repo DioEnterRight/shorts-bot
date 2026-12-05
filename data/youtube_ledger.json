@@ -577,6 +577,12 @@
       "video_id": "ZHae7X0iKr0",
       "local_id": "20261205-165539-en-the-comstock-blue-mud",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T18:42:52+00:00",
+      "video_id": "VCkCc7q_Mxs",
+      "local_id": "20261205-195503-en-the-ugly-potato-millionaire",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -863,6 +869,10 @@
     {
       "ts": "2026-12-05T16:19:20+00:00",
       "local_id": "20261205-165539-en-the-comstock-blue-mud"
+    },
+    {
+      "ts": "2026-12-05T18:42:52+00:00",
+      "local_id": "20261205-195503-en-the-ugly-potato-millionaire"
     }
   ],
   "attempts": [
@@ -1220,6 +1230,11 @@
       "ts": "2026-12-05T16:19:20+00:00",
       "local_id": "20261205-165539-en-the-comstock-blue-mud",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T18:42:52+00:00",
+      "local_id": "20261205-195503-en-the-ugly-potato-millionaire",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1500,5 +1515,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T18:32:12+00:00"
+  "last_reconcile": "2026-12-05T18:42:52+00:00"
 }

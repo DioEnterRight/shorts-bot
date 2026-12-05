@@ -3662,12 +3662,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261205-195503-en-the-ugly-potato-millionaire",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-05T22:15+05:30",
       "slot": "2026-12-06 00:00",
       "ig_media_id": "18074420675505043",
       "ig_link": "https://www.instagram.com/reel/Dgk7br7sQl5/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "VCkCc7q_Mxs",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T00:12+05:30"
     }
   ],
   "version": 2,
