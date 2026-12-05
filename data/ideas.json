@@ -1713,6 +1713,24 @@
       "video_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
       "status": "produced",
       "created": "2026-12-05T12:52+05:30"
+    },
+    {
+      "canonical_en": "Why cinemas make so much of their money from popcorn, not tickets",
+      "question": "Why is cinema popcorn so expensive?",
+      "hook": "Your movie ticket mostly pays the studio, not the cinema.",
+      "angle": "It begins in the 1930s Depression, when theatres first banned the messy snack and then began to depend on it. The costs are shown through the ticket booth and the snack stand.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "cold_open_rewind",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-125449-en-why-cinemas-profit-from-popc",
+      "status": "produced",
+      "created": "2026-12-05T14:30+05:30"
     }
   ],
   "backlog": [
@@ -2285,6 +2303,154 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
+    },
+    {
+      "canonical_en": "Why a baker's dozen is thirteen: the old English bread-weight laws",
+      "title": "Why Bakers Gave You One Free Loaf",
+      "question": "Why does a baker's dozen mean thirteen?",
+      "hook": "Medieval bakers gave away a free loaf out of fear.",
+      "angle": "The motive was fear of punishment for short-weight loaves, not generosity. It is told as the fear that drove a baker's day, with the origin framed honestly as the most likely explanation.",
+      "why_care": "The phrase is everywhere at Christmas baking time, and the real reason is darker than 'generous bakers'.",
+      "payoff": "Bakers weren't being generous, just careful. The thirteenth loaf was insurance.",
+      "visual_moments": [
+        "An inspector with a scale weighing a small loaf while the baker sweats",
+        "A baker adding a thirteenth loaf to a pile of twelve",
+        "A pillory outside the bakery"
+      ],
+      "fact_status": "disputed",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Weird Words, Real Money",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen (the 1266 Assize of Bread and Ale is documented, but the baker's dozen origin is a widely accepted theory, not proven)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T14:30+05:30"
+    },
+    {
+      "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",
+      "title": "The Razor Giveaway That Never Happened",
+      "question": "Did Gillette really give away razors to sell blades?",
+      "hook": "Gillette never gave away its first razors for free.",
+      "angle": "It flips a business-class cliché by showing the early, pricey $5 razor next to an ordinary worker's pay. It frames the free-razor idea as a later tactic. This one needs a search to confirm the specifics before scripting.",
+      "why_care": "It's a favourite business-school story that most people repeat wrong.",
+      "payoff": "Everyone tells the story of the free razor. The first one cost a week's wages.",
+      "visual_moments": [
+        "A shop window with a razor at five dollars and a worker staring at his pay envelope",
+        "A giant razor on a scale balanced against a week's wages",
+        "A shopkeeper tearing up the 'free razor' sign"
+      ],
+      "fact_status": "disputed",
+      "category": "business",
+      "format": "explainer",
+      "series": "Business Myths Debunked",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "versus",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (business-history commentary, to be verified in search before the script is written)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T14:30+05:30"
+    },
+    {
+      "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
+      "title": "Two Mints Beat One",
+      "question": "Why do waiters leave mints with the check?",
+      "hook": "Two small mints made diners tip noticeably more.",
+      "angle": "It is a tiny diner story: same food, same waiter, one change on the saucer. The study shows one mint lifted tips a little and two lifted them much more.",
+      "why_care": "It shows how a tiny gift triggers the pull to give something back.",
+      "payoff": "Two mints cost pennies, and the tip grew by far more.",
+      "visual_moments": [
+        "A diner table with a check and a saucer, then one mint, then two",
+        "A tip jar growing taller in three steps",
+        "A waiter winking as a giant mint rolls across the counter"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Brain Bugs and Your Wallet",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen (Strohmetz, Rind, Fisher and Lynn, 2002, Journal of Applied Social Psychology)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T14:30+05:30"
+    },
+    {
+      "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",
+      "title": "Why Cheaper Prices Can Empty a Store",
+      "question": "Why would falling prices make a shop go broke?",
+      "hook": "If prices will fall next month, why would you buy today?",
+      "angle": "A single shopper waits outside a shop as the price sign drops every week, and the whole street copies them. It makes deflation visible without graphs.",
+      "why_care": "It answers why 'cheaper' isn't always good, and why governments aim for a little inflation.",
+      "payoff": "The sign kept dropping, and the shopper kept waiting.",
+      "visual_moments": [
+        "A price sign on a loaf of bread dropping week by week while a line of shoppers waits outside",
+        "The baker lays off his helper and the shop shrinks",
+        "A giant empty street with one price sign blinking at zero"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Really Works",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (the deflation spiral as seen in the 1930s and in Japan)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 7,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-05T14:30+05:30"
     }
   ]
 }

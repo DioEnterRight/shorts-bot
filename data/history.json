@@ -3564,6 +3564,32 @@
       "yt_video_id": "Ogc7CPSDxY0",
       "yt_state": "posted",
       "published_at": "2026-12-05T14:26+05:30"
+    },
+    {
+      "id": "20261205-125449-en-why-cinemas-profit-from-popc",
+      "title": "The Cinema That Sold You Popcorn",
+      "topic": "Why cinemas profit from popcorn, not tickets",
+      "canonical_en": "Why cinemas make so much of their money from popcorn, not tickets",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "How can a cinema make most of its profit from popcorn, not from tickets?",
+      "duration": 60.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "cold_open_rewind",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261205-125449-en-why-cinemas-profit-from-popc",
+      "status": "queued",
+      "created": "2026-12-05T14:30+05:30"
     }
   ],
   "version": 2,
