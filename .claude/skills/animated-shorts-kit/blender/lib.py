@@ -11,7 +11,6 @@ Rules (budget): hero vehicles <= 12k triangles, props <= 3k, small props <= 800.
 
 import json
 import math
-import os
 import sys
 from pathlib import Path
 

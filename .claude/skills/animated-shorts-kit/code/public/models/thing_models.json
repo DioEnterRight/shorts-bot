@@ -416,30 +416,14 @@
   "blend/maneki_neko__gold",
   "blend/maneki_neko__black"
  ],
- "boat": [
-  "blend/boat_row_white",
-  "blend/boat_row_red",
-  "blend/boat_fishing_blue"
- ],
  "car": [
   "blend/car_hatch_red",
   "blend/car_sedan_blue",
   "blend/car_taxi_yellow",
   "blend/car_vintage_red"
  ],
- "train_coach": [
-  "blend/coach_wood_red",
-  "blend/coach_wood_green",
-  "blend/coach_night_lit"
- ],
  "cycle": [
   "blend/bike_black",
   "blend/bike_basket"
- ],
- "tree": [
-  "blend/tree_oak_green",
-  "blend/tree_autumn_orange",
-  "blend/pine_mid",
-  "blend/pine_snow_mid"
  ]
 }

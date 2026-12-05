@@ -257,9 +257,9 @@ S["maneki_neko"] = (P3(("sph", 0.13, (0, 0, 0.14), "a", (1, 0.9, 1.1)), ("sph", 
                     ("sph", 0.04, (0.12, -0.04, 0.42), "a"), ("tor", 0.07, 0.015, (0, 0, 0.27), "rd"), ("sph", 0.03, (0, -0.09, 0.24), "gd")),
                     {"white": dict(a="#f2f0ea"), "gold": dict(a="#d9a441"), "black": dict(a="#26292d")})
 # kinds covered by other families
-REUSE = {"boat": ["blend/boat_row_white", "blend/boat_row_red", "blend/boat_fishing_blue"], "car": ["blend/car_hatch_red", "blend/car_sedan_blue", "blend/car_taxi_yellow", "blend/car_vintage_red"],
-         "train_coach": ["blend/coach_wood_red", "blend/coach_wood_green", "blend/coach_night_lit"], "cycle": ["blend/bike_black", "blend/bike_basket"],
-         "tree": ["blend/tree_oak_green", "blend/tree_autumn_orange", "blend/pine_mid", "blend/pine_snow_mid"]}
+# kinds drawn by another family's models: only where the sizes agree with things.json (boat = a ride people stand in,
+# tree 4 m and train_coach 12 m have no fitted model yet, so they stay procedural)
+REUSE = {"car": ["blend/car_hatch_red", "blend/car_sedan_blue", "blend/car_taxi_yellow", "blend/car_vintage_red"], "cycle": ["blend/bike_black", "blend/bike_basket"]}
 
 
 def role_mat(role, pal):

@@ -190,14 +190,17 @@ const BUILD: Record<string, (t: ThingP) => React.ReactNode> = {
 };
 export const THING_KINDS = Object.keys(BUILD);
 
-/** 'reel' look: a thing with Blender variants (blender/gen_things.py) is drawn by its model; the variant is the one
- *  named by the thing's colour ('red', 'steel', ...) else picked by seed. Labelled or counted things keep the
- *  procedural build (their painted text / copies). */
+/** 'reel' look: a thing with Blender variants (blender/gen_things.py) is drawn by its model. The variant is the one whose
+ *  name (after '__') equals the thing's colour word; no colour = the first variant; a colour no variant has (a hex, 'tan')
+ *  keeps the procedural build so the director's colour is never lost. Labelled / counted things and things whose
+ *  procedural origin is their centre (wall / ceiling mounted) stay procedural too. */
+const CENTRED = new Set(['ceiling_fan', 'calendar', 'pooja_shelf', 'blackboard']);
 function blendOf(t: ThingP): string | null {
   const vs = (THING_MODELS as Record<string, string[]>)[t.kind];
-  if (STYLE !== 'reel' || !vs || !vs.length || t.label || (t.count ?? 1) > 1) return null;
-  const c = (t.color ?? '').toLowerCase();
-  return vs.find((n) => c && n.toLowerCase().includes(c)) ?? vs[Math.abs(Math.round((t.seed ?? 0) + t.p[0] * 7 + t.p[2] * 13)) % vs.length];
+  if (STYLE !== 'reel' || !vs || !vs.length || t.label || (t.count ?? 1) > 1 || CENTRED.has(t.kind)) return null;
+  const c = (t.color ?? '').trim().toLowerCase();
+  if (!c) return vs[0];
+  return vs.find((n) => n.split('__')[1]?.toLowerCase() === c) ?? null;
 }
 
 export const Thing: React.FC<{t: ThingP}> = ({t}) => {
