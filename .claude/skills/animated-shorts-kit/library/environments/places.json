@@ -3515,8 +3515,8 @@
   "indoor": false,
   "what": "reel look: country rail yard by day, teal 4-4-0 engine + tender + wooden coach on tracks, signal, poles, mountains",
   "ground": [
-   "dirt",
-   "#9a8a70"
+   "gravel",
+   "#8a8680"
   ],
   "els": [
    {
@@ -3641,8 +3641,8 @@
   "indoor": false,
   "what": "reel look: country rail yard by day, teal 4-4-0 engine + tender + wooden coach on tracks, signal, poles, mountains",
   "ground": [
-   "dirt",
-   "#9a8a70"
+   "gravel",
+   "#8a8680"
   ],
   "els": [
    {

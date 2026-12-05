@@ -22,6 +22,8 @@ import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {SCENE_DUMP, SceneDump} from './sceneDump';
 import {skipRef} from './blenderFrame';
+import {STYLE} from '../look/style';
+import {ReelEnv} from '../look/reelEnv';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
@@ -52,13 +54,15 @@ function premiumWorld(scene: THREE.Scene, tod: string, sunOff: [number, number, 
 }
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
+/** 'reel' style (look/style.ts): image-based sky light (look/reelEnv) replaces most of the flat fill */
+const REEL = STYLE === 'reel';
 const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
   const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day, target = React.useMemo(() => new THREE.Object3D(), []);
   target.position.set(at.x, 0, at.z);
   return (<>
     <primitive object={target} />
-    <ambientLight intensity={L.ambI} color={L.amb} />
-    <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI]} />
+    <ambientLight intensity={L.ambI * (REEL ? 0.3 : 1)} color={L.amb} />
+    <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI * (REEL ? 0.45 : 1)]} />
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} shadow-radius={4} />
     {/* night / neon / candle: the references keep one warm practical glow (lamp, window, lantern) near the action */}
@@ -104,6 +108,7 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       {L.fog && <fog attach="fog" args={L.fog} />}
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
+      {REEL && <ReelEnv tod={tod} />}
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
       <group ref={skipRef}><ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" /></group>
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />

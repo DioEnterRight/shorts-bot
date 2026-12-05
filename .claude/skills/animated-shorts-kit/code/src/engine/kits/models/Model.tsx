@@ -25,12 +25,21 @@ export const modelUrl = (name: string) => {
 
 const toon = new Map<string, THREE.Material>();
 const pbr = new Map<string, THREE.MeshStandardMaterial>();
-/** 'reel' look, Blender library models: keep the smooth PBR shading (roughness, soft metal: no env map in the kit, so
- *  full metal would go black), emissive glows; Blender's final re-shade then sees real roughness/metal too */
-function pbrOf(m: THREE.Material, tint?: string) {
-  const s = m as THREE.MeshStandardMaterial, key = s.uuid + (tint ?? '');
-  if (!pbr.has(key)) { const c = s.clone(); if (tint) c.color.set(tint); c.metalness = Math.min(s.metalness ?? 0, 0.45);
-    c.roughness = Math.max(s.roughness ?? 0.5, 0.3); c.emissiveIntensity = Math.min(s.emissiveIntensity ?? 1, 2.5); pbr.set(key, c); }
+/** 'reel' look (look/style.ts): every model keeps smooth PBR shading under the sky environment (look/reelEnv): metals
+ *  reflect (gold trims, steel), painted parts get a clear coat (the reels' glossy toy paint); packs without our Blender
+ *  materials (KayKit / Kenney palette textures) become a soft satin so the whole frame is one look */
+function pbrOf(m: THREE.Material, tint?: string, ours = true) {
+  const s = m as THREE.MeshStandardMaterial, key = s.uuid + (tint ?? '') + (ours ? '' : '~');
+  if (!pbr.has(key)) {
+    const metal = ours ? (s.metalness ?? 0) : 0, rough = ours ? Math.max(s.roughness ?? 0.5, 0.12) : 0.62;
+    const c = metal < 0.5 && rough < 0.6 && !s.transparent
+      ? new THREE.MeshPhysicalMaterial({clearcoat: 0.55, clearcoatRoughness: 0.18}) : new THREE.MeshStandardMaterial();
+    THREE.MeshStandardMaterial.prototype.copy.call(c, s);
+    if ((c as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) c.defines = {STANDARD: '', PHYSICAL: ''};   // Standard.copy drops PHYSICAL
+    if (tint) c.color.set(tint);
+    c.metalness = metal; c.roughness = rough; c.envMapIntensity = metal > 0.5 ? 1.25 : 1;
+    c.emissiveIntensity = Math.min(s.emissiveIntensity ?? 1, 2.5); pbr.set(key, c);
+  }
   return pbr.get(key)!;
 }
 function toonOf(m: THREE.Material, tint?: string) {
@@ -48,7 +57,8 @@ export const Model: React.FC<{m: ModelP}> = ({m}) => {
   const obj = React.useMemo(() => {
     const o = gltf.scene.clone(true);
     o.traverse((c) => { const mesh = c as THREE.Mesh; if (!mesh.isMesh) return;
-      const re = STYLE === 'reel' && m.name.startsWith('blend/') ? pbrOf : toonOf;
+      const ours = m.name.startsWith('blend/');
+      const re = STYLE === 'reel' ? (x: THREE.Material, t?: string) => pbrOf(x, t, ours) : toonOf;
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map((x) => re(x, m.tint)) : re(mesh.material, m.tint);
       mesh.castShadow = mesh.receiveShadow = true; });
     return o;

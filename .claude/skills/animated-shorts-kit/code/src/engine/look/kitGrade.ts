@@ -159,6 +159,18 @@ export const KIT_COLOUR: Record<KitTod, ColourOpts> = {
   golden: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.4, -0.12, 0.0, -0.15], hue2: [-0.1, 0.82]},
   workshop: {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.4, -0.42, -0.15, -0.2], hue2: [0.0, 0.84]},
 };
+/** 'reel' style (look/style.ts): the reels grade lighter than the kit: natural saturation (photo-PBR grounds and glossy
+ *  paint already carry colour), a soft warm/cool split, a light vignette */
+export const REEL_GRADE: Record<KitTod, GradeParams> = {
+  day: {ky: [0.0, 0.09, 0.24, 0.5, 0.77, 0.92, 0.99], sat: [0.98, 1.1, 1.04], tintS: [-0.004, 0.012], tintM: [0.006, 0.0], tintH: [0.01, -0.004], vig: [0.2, 0.34]},
+  golden: {ky: [0.0, 0.09, 0.25, 0.51, 0.77, 0.92, 0.99], sat: [1.0, 1.15, 1.08], tintS: [0.004, 0.014], tintM: [0.006, 0.006], tintH: [0.006, 0.006], vig: [0.24, 0.38]},
+  workshop: {ky: [0.0, 0.08, 0.24, 0.52, 0.8, 0.94, 1], sat: [0.96, 1.04, 1.0], tintS: [0.02, 0.006], tintM: [0.008, 0.002], tintH: [-0.004, 0.006], vig: [0.34, 0.36]},
+};
+export const REEL_COLOUR: Record<KitTod, ColourOpts> = {
+  day: {vib: [0.12, 0.04, 0.16, 0.3], hue: [0.2, 0.0, 0.0, -0.15], hue2: [0.0, 0.96]},
+  golden: {vib: [0.0, 0.05, 0.18, 0.3], hue: [0.2, -0.06, 0.0, -0.08], hue2: [-0.05, 0.9]},
+  workshop: {vib: [0.0, 0.05, 0.18, 0.3], hue: [0.2, -0.2, -0.08, -0.1], hue2: [0.0, 0.9]},
+};
 export const KIT_BLACK: [number, number, number] = [10 / 255, 9 / 255, 20 / 255];   // lifted, blue-violet black
 export const KIT_BLOOM = {intensity: 0.33, threshold: 0.92, smoothing: 0.25, radius: 0.75};
 export const KIT_NOISE = 0.035;

@@ -13,6 +13,34 @@ const EMITTERS = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers']);   // f
 import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
 import type {Tod} from '../../look/look';
+import {useLoader} from '@react-three/fiber';
+import {staticFile} from 'remotion';
+import {STYLE} from '../../look/style';
+
+// ---------- 'reel' ground (look/style.ts): CC0 photo-PBR textures (public/textures/reel, SOURCES.md), metres per tile ----------
+const REEL_TILE: Record<string, number> = {gravel: 2.2, dirt: 3, dirt2: 3, grass: 3, field: 4, planks: 2.4, floor_wood: 2, paved: 2,
+  brick: 1.6, tiles: 2, concrete: 4, snow: 5, cobble: 2, sand: 4, asphalt: 4};
+const reelKind = (k: string) => REEL_TILE[k] ? k : k === 'water' ? 'sand' : 'dirt';
+const reelTex = new Map<string, THREE.Texture>();
+const useReelGround = (kind: string, size: number, zoom = 1) => {
+  const k = reelKind(kind), [c0, n0] = useLoader(THREE.TextureLoader, [staticFile(`textures/reel/${k}_c.jpg`), staticFile(`textures/reel/${k}_n.jpg`)]);
+  return React.useMemo(() => [c0, n0].map((t, i) => { const key = `${k}:${i}:${size}:${zoom}`;
+    if (!reelTex.has(key)) { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; const r = size / (REEL_TILE[k] * zoom); c.repeat.set(r, r);
+      c.colorSpace = i === 0 ? THREE.SRGBColorSpace : THREE.NoColorSpace; c.anisotropy = 8; c.needsUpdate = true; reelTex.set(key, c); }
+    return reelTex.get(key)!; }), [c0, n0, k, size, zoom]);
+};
+/** the place's own ground (100 m: places sit 100 m apart, so neighbours never overlap) */
+const ReelGround: React.FC<{kind: string; wet?: boolean}> = ({kind, wet}) => {
+  const [map, normalMap] = useReelGround(kind, 100);
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[100, 100]} />
+    <meshStandardMaterial map={map} normalMap={normalMap} normalScale={new THREE.Vector2(0.9, 0.9)} roughness={wet ? 0.25 : 0.93} metalness={0} /></mesh>;
+};
+/** one far ground under the camera out to the haze (the reels never show the world's edge): nearest place's texture, coarser */
+const FarGround: React.FC<{kind: string; at: THREE.Vector3}> = ({kind, at}) => {
+  const [map, normalMap] = useReelGround(kind, 600, 3);
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[Math.round(at.x / 50) * 50, -0.05, Math.round(at.z / 50) * 50]} receiveShadow><planeGeometry args={[600, 600]} />
+    <meshStandardMaterial map={map} normalMap={normalMap} roughness={0.95} /></mesh>;
+};
 
 type El = Record<string, any> & {el: string};
 export type Place = {world: string; p: V3; az: number; max: string; what: string; indoor?: boolean; wet?: boolean; ground: [string, string]; els: El[]};
@@ -331,9 +359,13 @@ const Coaster: React.FC<{x: number; z: number; color?: string; teeth?: boolean; 
 export const Places: React.FC<{names: string[]; tod: Tod; f: number; cam?: THREE.Vector3; weather?: boolean}> = ({names, tod, f, cam, weather}) => <>{names.map((n) => { const P = PLACE[n]; if (!P) throw new Error(`unknown place ${n}`);
   const [gk, gc] = P.ground;
   return <group key={n} position={P.p} rotation={[0, (P.az * Math.PI) / 180, 0]}>
-    {gk !== 'none' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} ref={(m: THREE.MeshToonMaterial | null) => { if (m && P.wet) m.userData.gloss = 0.9; }} /></mesh>}   {/* wet: rain-slick street (blueprint G10): toon specular + sky sheen via the premium patch */}
+    {gk !== 'none' && STYLE === 'reel' && <ReelGround kind={gk} wet={P.wet} />}
+    {gk !== 'none' && STYLE !== 'reel' && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><meshToonMaterial map={paintedGround(gk, gc)} ref={(m: THREE.MeshToonMaterial | null) => { if (m && P.wet) m.userData.gloss = 0.9; }} /></mesh>}   {/* wet: rain-slick street (blueprint G10): toon specular + sky sheen via the premium patch */}
     {P.els.map((e, i) => <React.Fragment key={i}>{(BUILD[e.el] ?? (() => { throw new Error(`unknown place element ${e.el}`); }))(e, {tod, f, key: n})}</React.Fragment>)}
   </group>; })}
+  {STYLE === 'reel' && cam && (() => { const near = names.map((n) => PLACE[n]).filter((P) => P.ground[0] !== 'none' && !P.indoor)
+    .sort((a, b) => Math.hypot(a.p[0] - cam.x, a.p[2] - cam.z) - Math.hypot(b.p[0] - cam.x, b.p[2] - cam.z))[0];
+    return near ? <FarGround kind={near.ground[0]} at={cam} /> : null; })()}
   {cam && names.flatMap((n) => PLACE[n].els.filter((e) => e.el === 'populate').flatMap((e) => populate(n, e).crowd).map((q, i) => {
     const P = PLACE[n], a = (P.az * Math.PI) / 180, T = f / 30, ln = (q as any).lane as [number, number] | undefined, span = ln ? ln[1] - ln[0] : 30, x0 = ln ? ln[0] : -15;
     const x = q.walk ? x0 + (((q.x - x0 + q.walk * T) % span) + span) % span : q.x;
