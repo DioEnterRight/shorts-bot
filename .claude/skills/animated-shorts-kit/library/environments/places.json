@@ -3637,10 +3637,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/hill_forest_green",
     "x": -6,
@@ -3842,10 +3838,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/hill_forest_green",
     "x": -6,
@@ -4016,10 +4008,6 @@
     "z": -13,
     "ry": 0,
     "s": 1
-   },
-   {
-    "el": "sky_far",
-    "kind": "plains"
    },
    {
     "el": "patch",
@@ -4220,10 +4208,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "patch",
     "kind": "dirt2",
     "x": 0,
@@ -4414,10 +4398,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/treeline_snow",
     "x": -20,
@@ -4573,10 +4553,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/treeline_snow",
     "x": -20,
@@ -4730,10 +4706,6 @@
     "z": -6,
     "ry": 1.57,
     "s": 1
-   },
-   {
-    "el": "sky_far",
-    "kind": "city"
    },
    {
     "el": "patch",
@@ -4952,10 +4924,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "city"
-   },
-   {
     "el": "patch",
     "kind": "asphalt",
     "x": 0,
@@ -5150,10 +5118,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "patch",
     "kind": "dirt2",
     "x": 0,
@@ -5305,10 +5269,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "patch",
     "kind": "dirt2",
     "x": 0,
@@ -5405,10 +5365,6 @@
     "el": "sea",
     "z": -22,
     "y": -0.9
-   },
-   {
-    "el": "sky_far",
-    "kind": "sea"
    },
    {
     "el": "patch",
@@ -5539,10 +5495,6 @@
     "el": "sea",
     "z": -22,
     "y": -0.9
-   },
-   {
-    "el": "sky_far",
-    "kind": "sea"
    },
    {
     "el": "patch",
@@ -5750,10 +5702,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/fence_barbed",
     "x": 2,
@@ -5936,10 +5884,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "model",
     "name": "blend/fence_barbed",
     "x": 2,
@@ -6066,10 +6010,6 @@
     "s": 1
    },
    {
-    "el": "sky_far",
-    "kind": "plains"
-   },
-   {
     "el": "patch",
     "kind": "concrete",
     "x": 1,
@@ -6152,10 +6092,6 @@
     "z": -10,
     "ry": 0.5,
     "s": 1
-   },
-   {
-    "el": "sky_far",
-    "kind": "plains"
    },
    {
     "el": "patch",

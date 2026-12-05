@@ -8,7 +8,7 @@ Resized to 1024 colour (+25 % saturation) / 512 normal (OpenGL).
 | dirt2 | park_dirt |
 | grass | leafy_grass |
 | field | sparse_grass |
-| planks | wood_floor_deck |
+| planks | brown_planks_05 |
 | floor_wood | wood_floor |
 | paved | brick_pavement_02 |
 | brick | brick_floor |

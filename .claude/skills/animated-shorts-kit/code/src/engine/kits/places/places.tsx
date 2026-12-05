@@ -33,7 +33,7 @@ const useReelGround = (kind: string, size: number, zoom = 1, sizeZ = size) => {
  *  asked for dark asphalt, pink tiles or white snow still gets that colour with the photo's detail */
 const REEL_AVG: Record<string, V3> = {asphalt: [0.103, 0.101, 0.087], brick: [0.13, 0.092, 0.055], cobble: [0.282, 0.222, 0.146], concrete: [0.398, 0.23, 0.115],
   dirt2: [0.2, 0.126, 0.037], dirt: [0.496, 0.251, 0.106], field: [0.083, 0.046, 0.0046], floor_wood: [0.228, 0.112, 0.045], grass: [0.32, 0.225, 0.085],
-  gravel: [0.404, 0.38, 0.319], paved: [0.081, 0.064, 0.05], planks: [0.179, 0.032, 0.0034], sand: [0.226, 0.166, 0.095], snow: [0.375, 0.374, 0.386], tiles: [0.349, 0.276, 0.196]};
+  gravel: [0.404, 0.38, 0.319], paved: [0.081, 0.064, 0.05], planks: [0.327, 0.299, 0.240], sand: [0.226, 0.166, 0.095], snow: [0.375, 0.374, 0.386], tiles: [0.349, 0.276, 0.196]};
 const reelTint = (kind: string, c: string) => { const m = REEL_AVG[reelKind(kind)], t = new THREE.Color(c);   // THREE.Color = linear
   const lum = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
   // strongly tinted photos (planks, dry field: almost no blue) would get a colour cast from a per-channel ratio: keep
@@ -246,6 +246,21 @@ const Shop: React.FC<{x: number; w: number; seed: number; sign: string; open?: b
   </group>;
 };
 
+/** 'reel' style stand-in for the painted sky_far card: real Blender backdrops far behind the place (z <= -36, beyond any
+ *  set): plains -> treelines + forest hills (snowy in snow light), city -> a row of town houses + trees, sea -> far hills */
+const ReelBackdrop: React.FC<{kind: string; tod: Tod; world?: string}> = ({kind, tod, world}) => {
+  const snow = tod === 'snow_day' || tod === 'moon_snow', B = (n: string) => 'blend/' + n;
+  const tl = snow ? B('treeline_snow') : B('treeline_green'), hill = snow ? B('hill_forest_snow') : B('hill_forest_green'), hill2 = snow ? B('hill_forest_snow') : B('hill_forest_pine');
+  const L: {name: string; p: V3; ry?: number; s?: number}[] = [];
+  if (kind === 'sea') L.push({name: hill2, p: [-45, 0, -160], s: 1.6}, {name: hill, p: [40, 0, -165], ry: 0.3, s: 1.6});
+  else if ((kind === 'city' || kind === 'night_city') && world !== 'hi') {   // Dutch/European town row (no Indian buildings in the library yet: hi gets trees + hills)
+    const H = tod.includes('night') ? ['house_dutch_white_lit', 'town_hall_night', 'house_dutch_white_lit'] : ['house_dutch_brick', 'house_dutch_cream', 'house_dutch_brown', 'house_dutch_brick', 'town_hall_brick'];
+    for (let i = 0; i < 11; i++) L.push({name: B(H[i % H.length]), p: [-32 + i * 6.4, 0, -40 - (i % 3) * 1.5]});
+    L.push({name: tl, p: [-20, 0, -50]}, {name: tl, p: [22, 0, -52], ry: 3.14}, {name: hill, p: [0, 0, -95], s: 1.3});
+  } else L.push({name: tl, p: [-22, 0, -38]}, {name: tl, p: [22, 0, -40], ry: 3.14}, {name: hill, p: [-15, 0, -80], s: 1.2}, {name: hill2, p: [45, 0, -95], ry: 0.4, s: 1.3});
+  return <>{L.map((m, i) => <Model key={i} m={m} />)}</>;
+};
+
 const BUILD: Record<string, B> = {
   extras: () => null,   // background people: rendered by Places (needs the camera)
   populate: (e, {key}) => <>{populate(key, e).items.map((q, i) => <Thing key={i} t={{kind: q.kind, p: [q.x, 0, q.z], ry: q.ry, s: q.s, color: q.color, seed: i + 3}} />)}</>,
@@ -391,7 +406,7 @@ const BUILD: Record<string, B> = {
   fx: (e, {f}) => EMITTERS.has(e.kind) ? <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,   // steam smoke fire sparks embers at a point
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   patch: (e) => <Patch e={e} />,
-  sky_far: (e, {tod, f}) => STYLE === 'reel' ? null : <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
+  sky_far: (e, {tod, f, key}) => STYLE === 'reel' ? <ReelBackdrop kind={e.kind} tod={tod} world={PLACE[key]?.world} /> : <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>
     {/* the low sun's rays turn slowly over the painted fan (blueprint G4: rays from a real sun, not only painted) */}
     {(tod === 'golden' || tod === 'sunset') && <NoInk><mesh position={[47.7, -4.1, -69.5]} rotation={[0, 0, (f ?? 0) * 0.0012]} renderOrder={1}><planeGeometry args={[150, 150]} />
       <meshBasicMaterial map={PAINT.sunFan()} color="#ffe6b0" transparent opacity={0.22} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} /></mesh></NoInk>}</>,
