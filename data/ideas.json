@@ -1749,6 +1749,24 @@
       "video_id": "20261205-165539-en-the-comstock-blue-mud",
       "status": "produced",
       "created": "2026-12-05T18:36+05:30"
+    },
+    {
+      "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
+      "question": "How did a rejected harvest become a trendy, high-priced gourmet chip?",
+      "hook": "He paid farmers for the ugly, twisted potatoes that supermarkets threw in the garbage.",
+      "angle": "Focuses on the creation of a 'rustic' or 'kettle-cooked' brand identity that framed the food's physical imperfections as proof of authenticity.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-195503-en-the-ugly-potato-millionaire",
+      "status": "produced",
+      "created": "2026-12-05T22:15+05:30"
     }
   ],
   "backlog": [
@@ -2141,36 +2159,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
-      "title": "The Ugly Potato Millionaire",
-      "question": "How did a rejected harvest become a trendy, high-priced gourmet chip?",
-      "hook": "He paid farmers for the ugly, twisted potatoes that supermarkets threw in the garbage.",
-      "angle": "Focuses on the creation of a 'rustic' or 'kettle-cooked' brand identity that framed the food's physical imperfections as proof of authenticity.",
-      "why_care": "It shows that marketing can turn a product's biggest weakness into its greatest selling point.",
-      "payoff": "The supermarkets had to buy back those same 'ugly' potatoes, packaged in fancy bags, for triple the normal price.",
-      "visual_moments": [
-        "Supermarket clerks throwing weirdly shaped, bumpy potatoes into a giant trash bin while a farmer collects them.",
-        "The man cooking the misshapen potatoes in a rustic iron pot, generating a golden, crispy glow.",
-        "Customers in a high-end store lining up to buy expensive designer bags with drawings of 'rustic' potatoes on them."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "story",
-      "series": "Marketing Magic",
-      "hook_type": "paradox",
-      "research_basis": "The history of specialty potato chips (like Cape Cod Kettle Chips or similar) turning rejects into premium products.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
