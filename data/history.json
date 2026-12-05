@@ -3430,8 +3430,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261205-022908-en-why-a-dollar-bill-survives-t",
-      "status": "queued",
-      "created": "2026-12-05T04:18+05:30"
+      "status": "published",
+      "created": "2026-12-05T04:18+05:30",
+      "slot": "2026-12-05 07:12",
+      "ig_media_id": "18133146175850598",
+      "ig_link": "https://www.instagram.com/reel/DgjINOnoJQt/",
+      "ig_state": "posted",
+      "yt_video_id": "1MJ-AYnGQkU",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T07:15+05:30"
     },
     {
       "id": "20261205-042200-hi-why-zero-balance-accounts-ar",
