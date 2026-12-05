@@ -3730,6 +3730,32 @@
       "tag": "vid-20261206-001537-en-the-gillette-free-razor-myth",
       "status": "queued",
       "created": "2026-12-06T01:16+05:30"
+    },
+    {
+      "id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "title": "Chhota Bag, Bada Bill",
+      "topic": "Why smaller luxury bags cost more (Veblen effect)",
+      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "छोटे बैग की कीमत ₹50,000, और बड़े बैग की सिर्फ़ ₹30,000।",
+      "duration": 57.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "tag": "vid-20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "status": "queued",
+      "created": "2026-12-06T02:46+05:30"
     }
   ],
   "version": 2,

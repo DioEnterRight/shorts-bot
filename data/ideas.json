@@ -1803,6 +1803,24 @@
       "video_id": "20261206-001537-en-the-gillette-free-razor-myth",
       "status": "produced",
       "created": "2026-12-06T01:16+05:30"
+    },
+    {
+      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
+      "question": "Kyun ek chhota sa bag ₹50,000 ka hota hai, jabki bada ₹30,000 ka?",
+      "hook": "Jitna chhota hai, utna mehnga hai. Yeh physics nahi, psychology hai.",
+      "angle": "Explains the Veblen Effect and 'scarcity value' in the context of Indian luxury consumption, showing how size inversely correlates with perceived exclusivity.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "status": "produced",
+      "created": "2026-12-06T02:46+05:30"
     }
   ],
   "backlog": [
@@ -2285,36 +2303,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
-      "title": "Chhota Bag, Bada Bill",
-      "question": "Kyun ek chhota sa bag ₹50,000 ka hota hai, jabki bada ₹30,000 ka?",
-      "hook": "Jitna chhota hai, utna mehnga hai. Yeh physics nahi, psychology hai.",
-      "angle": "Explains the Veblen Effect and 'scarcity value' in the context of Indian luxury consumption, showing how size inversely correlates with perceived exclusivity.",
-      "why_care": "Helps viewers understand the hidden logic behind luxury pricing, which is increasingly relevant as aspirational spending rises in India.",
-      "payoff": "Aap bag nahi khareedte, aap apni status khareedte hain.",
-      "visual_moments": [
-        "Two bags on a shelf: one tiny, one huge. The tiny one has a price tag of ₹50,000, the huge one ₹30,000.",
-        "A crowd of people pointing at the tiny bag, their eyes turning into dollar signs.",
-        "A split screen: Left shows the tiny bag being carried by a model, Right shows the huge bag being used to carry groceries, looking 'uncool'."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "versus",
-      "series": "Price Puzzles",
-      "hook_type": "paradox",
-      "research_basis": "Economic concepts of Veblen goods and perceived value in luxury markets.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-03T22:44+05:30"
     },
     {
       "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
