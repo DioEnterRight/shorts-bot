@@ -1,0 +1,303 @@
+[
+ {
+  "name": "blend/loco_440_teal",
+  "file": "blend/rail/loco_440_teal.glb",
+  "family": "rail",
+  "size": [
+   7.1,
+   3.21,
+   2.15
+  ],
+  "tris": 23416,
+  "kb": 346.4,
+  "thing": "locomotive",
+  "words": [
+   "locomotive",
+   "engine",
+   "train",
+   "steam engine",
+   "rail engine"
+  ],
+  "what": "teal 4-4-0 steam locomotive, gold bands and domes",
+  "tags": [
+   "day",
+   "golden",
+   "station",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/tender_teal",
+  "file": "blend/rail/tender_teal.glb",
+  "family": "rail",
+  "size": [
+   3.7,
+   2.34,
+   1.95
+  ],
+  "tris": 19980,
+  "kb": 251.9,
+  "thing": "tender",
+  "words": [
+   "tender",
+   "coal car",
+   "coal wagon",
+   "coal"
+  ],
+  "what": "coal tender for the teal 4-4-0 steam locomotive, gold bands and domes",
+  "tags": [
+   "day",
+   "golden",
+   "station",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/loco_440_red",
+  "file": "blend/rail/loco_440_red.glb",
+  "family": "rail",
+  "size": [
+   7.1,
+   3.21,
+   2.15
+  ],
+  "tris": 23416,
+  "kb": 346.4,
+  "thing": "locomotive",
+  "words": [
+   "locomotive",
+   "engine",
+   "train",
+   "steam engine",
+   "rail engine"
+  ],
+  "what": "black boiler, red cab and red wheels, gold trim",
+  "tags": [
+   "day",
+   "race",
+   "track",
+   "station"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/tender_red",
+  "file": "blend/rail/tender_red.glb",
+  "family": "rail",
+  "size": [
+   3.7,
+   2.34,
+   1.95
+  ],
+  "tris": 19980,
+  "kb": 251.9,
+  "thing": "tender",
+  "words": [
+   "tender",
+   "coal car",
+   "coal wagon",
+   "coal"
+  ],
+  "what": "coal tender for the black boiler, red cab and red wheels, gold trim",
+  "tags": [
+   "day",
+   "race",
+   "track",
+   "station"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/loco_440_green",
+  "file": "blend/rail/loco_440_green.glb",
+  "family": "rail",
+  "size": [
+   7.1,
+   3.21,
+   2.15
+  ],
+  "tris": 23416,
+  "kb": 346.4,
+  "thing": "locomotive",
+  "words": [
+   "locomotive",
+   "engine",
+   "train",
+   "steam engine",
+   "rail engine"
+  ],
+  "what": "green 'hilltop line' engine, red wheels, gold trim",
+  "tags": [
+   "day",
+   "countryside",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/tender_green",
+  "file": "blend/rail/tender_green.glb",
+  "family": "rail",
+  "size": [
+   3.7,
+   2.34,
+   1.95
+  ],
+  "tris": 19980,
+  "kb": 252.0,
+  "thing": "tender",
+  "words": [
+   "tender",
+   "coal car",
+   "coal wagon",
+   "coal"
+  ],
+  "what": "coal tender for the green 'hilltop line' engine, red wheels, gold trim",
+  "tags": [
+   "day",
+   "countryside",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/loco_440_snow",
+  "file": "blend/rail/loco_440_snow.glb",
+  "family": "rail",
+  "size": [
+   7.1,
+   3.21,
+   2.15
+  ],
+  "tris": 24472,
+  "kb": 358.5,
+  "thing": "locomotive",
+  "words": [
+   "locomotive",
+   "engine",
+   "train",
+   "steam engine",
+   "rail engine"
+  ],
+  "what": "black winter engine, snow on roof and boiler",
+  "tags": [
+   "snow",
+   "winter",
+   "dusk",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/tender_snow",
+  "file": "blend/rail/tender_snow.glb",
+  "family": "rail",
+  "size": [
+   3.7,
+   2.46,
+   2.0
+  ],
+  "tris": 21580,
+  "kb": 273.4,
+  "thing": "tender",
+  "words": [
+   "tender",
+   "coal car",
+   "coal wagon",
+   "coal"
+  ],
+  "what": "coal tender for the black winter engine, snow on roof and boiler",
+  "tags": [
+   "snow",
+   "winter",
+   "dusk",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/coach_wood_red",
+  "file": "blend/rail/coach_wood_red.glb",
+  "family": "rail",
+  "size": [
+   7.0,
+   3.31,
+   2.3
+  ],
+  "tris": 13608,
+  "kb": 173.6,
+  "thing": "coach",
+  "words": [
+   "coach",
+   "carriage",
+   "train car",
+   "passenger car",
+   "bogie",
+   "dibba"
+  ],
+  "what": "maroon wooden passenger coach",
+  "tags": [
+   "day",
+   "station",
+   "track"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/coach_wood_green",
+  "file": "blend/rail/coach_wood_green.glb",
+  "family": "rail",
+  "size": [
+   7.0,
+   3.31,
+   2.3
+  ],
+  "tris": 13608,
+  "kb": 173.6,
+  "thing": "coach",
+  "words": [
+   "coach",
+   "carriage",
+   "train car",
+   "passenger car",
+   "bogie",
+   "dibba"
+  ],
+  "what": "green wooden passenger coach",
+  "tags": [
+   "day",
+   "countryside"
+  ],
+  "hand": false
+ },
+ {
+  "name": "blend/coach_night_lit",
+  "file": "blend/rail/coach_night_lit.glb",
+  "family": "rail",
+  "size": [
+   7.0,
+   3.31,
+   2.3
+  ],
+  "tris": 13608,
+  "kb": 173.7,
+  "thing": "coach",
+  "words": [
+   "coach",
+   "carriage",
+   "train car",
+   "passenger car",
+   "bogie",
+   "dibba"
+  ],
+  "what": "coach at night, warm lit windows",
+  "tags": [
+   "night",
+   "dusk",
+   "snow"
+  ],
+  "hand": false
+ }
+]

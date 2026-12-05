@@ -364,5 +364,16 @@
 "pirate/ship-small": "pirate/ship-small.glb",
 "pirate/ship-wreck": "pirate/ship-wreck.glb",
 "pirate/structure-platform-dock": "pirate/structure-platform-dock.glb",
-"pirate/tower-watch": "pirate/tower-watch.glb"
+"pirate/tower-watch": "pirate/tower-watch.glb",
+"blend/loco_440_teal": "blend/rail/loco_440_teal.glb",
+"blend/tender_teal": "blend/rail/tender_teal.glb",
+"blend/loco_440_red": "blend/rail/loco_440_red.glb",
+"blend/tender_red": "blend/rail/tender_red.glb",
+"blend/loco_440_green": "blend/rail/loco_440_green.glb",
+"blend/tender_green": "blend/rail/tender_green.glb",
+"blend/loco_440_snow": "blend/rail/loco_440_snow.glb",
+"blend/tender_snow": "blend/rail/tender_snow.glb",
+"blend/coach_wood_red": "blend/rail/coach_wood_red.glb",
+"blend/coach_wood_green": "blend/rail/coach_wood_green.glb",
+"blend/coach_night_lit": "blend/rail/coach_night_lit.glb"
 }

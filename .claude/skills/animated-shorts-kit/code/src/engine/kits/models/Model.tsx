@@ -4,6 +4,7 @@ import React from 'react';
 import * as THREE from 'three';
 import {useLoader} from '@react-three/fiber';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {staticFile} from 'remotion';
 import {LOOK_RAMP} from '../../look/look';
 import INDEX from '../../../../public/models/index.json';
@@ -13,7 +14,7 @@ type V3 = [number, number, number];
 export type ModelP = {name: string; p: V3; ry?: number; s?: number; tint?: string};
 
 /** pack scales that match the kit's characters (a standing person is ~1.5 m) */
-export const PACK_SCALE: Record<string, number> = {city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3, pirate: 0.7};   // graveyard, pirate: Kenney CC0
+export const PACK_SCALE: Record<string, number> = {city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3, pirate: 0.7, blend: 1};   // graveyard, pirate: Kenney CC0; blend: our Blender library (skill blender/), already kit metres
 
 export const modelUrl = (name: string) => {
   const f = (INDEX as Record<string, string>)[name];
@@ -23,13 +24,17 @@ export const modelUrl = (name: string) => {
 
 const toon = new Map<string, THREE.MeshToonMaterial>();
 function toonOf(m: THREE.Material, tint?: string) {
-  const src = m as THREE.MeshStandardMaterial, key = (src.map?.uuid ?? '#' + src.color?.getHexString()) + (tint ?? '');
-  if (!toon.has(key)) toon.set(key, new THREE.MeshToonMaterial({map: src.map ?? null, color: tint ?? (src.map ? '#ffffff' : src.color), gradientMap: LOOK_RAMP}));
+  const src = m as THREE.MeshStandardMaterial, glow = src.emissive && src.emissive.getHex() !== 0;
+  const key = (src.map?.uuid ?? '#' + src.color?.getHexString()) + (tint ?? '') + (glow ? '*' + src.emissive.getHexString() : '');
+  // emissive (lamps, lit windows, screens of the Blender library) is kept: the kit's bloom picks it up
+  if (!toon.has(key)) toon.set(key, new THREE.MeshToonMaterial({map: src.map ?? null, color: tint ?? (src.map ? '#ffffff' : src.color), gradientMap: LOOK_RAMP,
+    ...(glow ? {emissive: src.emissive.clone(), emissiveIntensity: Math.min(src.emissiveIntensity ?? 1, 2.5)} : {})}));
   return toon.get(key)!;
 }
 
 export const Model: React.FC<{m: ModelP}> = ({m}) => {
-  const gltf = useLoader(GLTFLoader, modelUrl(m.name));
+  // blend/* GLBs are EXT_meshopt_compression (half the size); the decoder is three's bundled JS/wasm, no extra file
+  const gltf = useLoader(GLTFLoader, modelUrl(m.name), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
   const obj = React.useMemo(() => {
     const o = gltf.scene.clone(true);
     o.traverse((c) => { const mesh = c as THREE.Mesh; if (!mesh.isMesh) return;

@@ -23,3 +23,6 @@ iron-fence, iron-fence-border-gate, lantern-candle, lightpost-single, pine-crook
 ## pirate (17, Kenney Pirate Kit 2.1, CC0: LICENSE-Kenney-CC0.txt) — set dressing in sea / pier / ship_deck, scale 0.7
 ship-large, ship-medium, ship-pirate-large, ship-small, ship-wreck, boat-row-small, barrel, cannon, cannon-ball, crate, chest, flag-pirate,
 mast-ropes, rocks-a, rocks-b, structure-platform-dock, tower-watch
+
+## blend (11) — Blender-made, reel quality, scale 1 = kit metres (see library/assets/ASSETS.json)
+- rail: loco_440_teal 7.1x3.21x2.15, tender_teal 3.7x2.34x1.95, loco_440_red 7.1x3.21x2.15, tender_red 3.7x2.34x1.95, loco_440_green 7.1x3.21x2.15, tender_green 3.7x2.34x1.95, loco_440_snow 7.1x3.21x2.15, tender_snow 3.7x2.46x2.0, coach_wood_red 7.0x3.31x2.3, coach_wood_green 7.0x3.31x2.3, coach_night_lit 7.0x3.31x2.3
