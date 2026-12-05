@@ -3432,6 +3432,32 @@
       "tag": "vid-20261205-022908-en-why-a-dollar-bill-survives-t",
       "status": "queued",
       "created": "2026-12-05T04:18+05:30"
+    },
+    {
+      "id": "20261205-042200-hi-why-zero-balance-accounts-ar",
+      "title": "Zero Balance Account Se Bhi Bank Kaise Kamata Hai",
+      "topic": "Why zero balance accounts are not really free for banks",
+      "canonical_en": "Why do Indian banks charge high fees for 'zero balance' accounts that are supposed to be free?",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "ज़ीरो रुपये वाले अकाउंट से भी बैंक कमाई करता है।",
+      "duration": 57.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "bada_number",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "tag": "vid-20261205-042200-hi-why-zero-balance-accounts-ar",
+      "status": "queued",
+      "created": "2026-12-05T06:02+05:30"
     }
   ],
   "version": 2,

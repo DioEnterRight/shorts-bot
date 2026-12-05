@@ -1641,6 +1641,24 @@
       "video_id": "20261205-022908-en-why-a-dollar-bill-survives-t",
       "status": "produced",
       "created": "2026-12-05T04:18+05:30"
+    },
+    {
+      "canonical_en": "Why do Indian banks charge high fees for 'zero balance' accounts that are supposed to be free?",
+      "question": "Zero balance account mein paise nahi hain, phir bank humein kyun jhelata hai?",
+      "hook": "Aapka 'Zero Balance' account bank ke liye ek chhota sa loan hai.",
+      "angle": "Explains the concept of float and operational costs vs. the RBI's Basic Savings Bank Deposit Account (BSBDA) mandate, showing why banks still push for it despite the 'zero' label.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "bada_number",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261205-042200-hi-why-zero-balance-accounts-ar",
+      "status": "produced",
+      "created": "2026-12-05T06:02+05:30"
     }
   ],
   "backlog": [
@@ -2213,36 +2231,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "Why do Indian banks charge high fees for 'zero balance' accounts that are supposed to be free?",
-      "title": "Zero Balance Ka Asli Khilafa",
-      "question": "Zero balance account mein paise nahi hain, phir bank humein kyun jhelata hai?",
-      "hook": "Aapka 'Zero Balance' account bank ke liye ek chhota sa loan hai.",
-      "angle": "Explains the concept of float and operational costs vs. the RBI's Basic Savings Bank Deposit Account (BSBDA) mandate, showing why banks still push for it despite the 'zero' label.",
-      "why_care": "Every Indian student/worker has one; knowing they are technically 'free' but operationally costly explains the hidden fees or minimum balance warnings.",
-      "payoff": "Bank ko paise nahi, bas aapka data aur future customer banne ki umeed chahiye.",
-      "visual_moments": [
-        "A cartoon bank vault labeled 'Zero' but filled with digital data streams instead of gold.",
-        "A student opens an account, the balance stays at 0, but a small 'Data Coin' pops out and flies to the bank's CEO.",
-        "A split screen: Left side shows 'Free Account', Right side shows 'Cost: ₹500/year processing'."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Bank Ke Raaz",
-      "hook_type": "paradox",
-      "research_basis": "RBI guidelines on BSBDA (Basic Savings Bank Deposit Account) and standard banking operational cost structures.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-03T22:44+05:30"
     },
     {
       "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
