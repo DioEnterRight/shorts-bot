@@ -3498,6 +3498,32 @@
       "yt_video_id": "OJ7kz9BTMjk",
       "yt_state": "posted",
       "published_at": "2026-12-05T09:38+05:30"
+    },
+    {
+      "id": "20261205-075051-en-why-cards-hurt-less-than-cas",
+      "title": "Why Cash Hurts and Cards Don't",
+      "topic": "Why cards hurt less than cash",
+      "canonical_en": "Why does paying by card hurt less than paying cash? (pain of paying, Prelec and Loewenstein 1998; MIT credit-card study)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "If you pay with a card, you might spend almost double.",
+      "duration": 54.48,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261205-075051-en-why-cards-hurt-less-than-cas",
+      "status": "queued",
+      "created": "2026-12-05T09:58+05:30"
     }
   ],
   "version": 2,

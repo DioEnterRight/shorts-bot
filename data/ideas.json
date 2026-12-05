@@ -1677,6 +1677,24 @@
       "video_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
       "status": "produced",
       "created": "2026-12-05T07:49+05:30"
+    },
+    {
+      "canonical_en": "Why does paying by card hurt less than paying cash? (pain of paying, Prelec and Loewenstein 1998; MIT credit-card study)",
+      "question": "Why do you spend more when you pay with a card?",
+      "hook": "If you pay with a card, you might spend almost double.",
+      "angle": "Two shoppers at one counter with the same basket, one paying cash and one paying by card, tied to the MIT auction study and the 'pain of paying' idea.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
+      "status": "produced",
+      "created": "2026-12-05T09:58+05:30"
     }
   ],
   "backlog": [
@@ -2279,43 +2297,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why does paying by card hurt less than paying cash? (pain of paying, Prelec and Loewenstein 1998; MIT credit-card study)",
-      "title": "Why Cash Hurts and Cards Don't",
-      "question": "Why do you spend more when you pay with a card?",
-      "hook": "If you pay with a card, you might spend almost double.",
-      "angle": "Two shoppers at one counter with the same basket, one paying cash and one paying by card, tied to the MIT auction study and the 'pain of paying' idea.",
-      "why_care": "Anyone who has seen their own bank statement and winced will recognize it.",
-      "payoff": "The card didn't make it cheaper, it just moved the pain to next month.",
-      "visual_moments": [
-        "A split screen shows two shoppers at one counter",
-        "Cash leaves a wallet one bill at a time while a card swipe makes no sound",
-        "A statement unrolls across the floor"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Why Your Brain Spends",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "conditional_promise",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen: Prelec and Loewenstein 1998; Prelec and Simester 2001 found willingness to pay for sports tickets was up to 100% higher with a card",
-      "scores": {
-        "curiosity": 8,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T01:22+05:30"
     }
   ]
 }
