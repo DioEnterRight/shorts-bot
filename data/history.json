@@ -3522,8 +3522,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261205-075051-en-why-cards-hurt-less-than-cas",
-      "status": "queued",
-      "created": "2026-12-05T09:58+05:30"
+      "status": "published",
+      "created": "2026-12-05T09:58+05:30",
+      "slot": "2026-12-05 12:00",
+      "ig_media_id": "17909904621396649",
+      "ig_link": "https://www.instagram.com/reel/DgjpMcRyC-R/",
+      "ig_state": "posted",
+      "yt_video_id": "Zy7LLDvojxk",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T12:03+05:30"
     }
   ],
   "version": 2,

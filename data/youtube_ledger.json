@@ -547,6 +547,12 @@
       "video_id": "OJ7kz9BTMjk",
       "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T06:33:35+00:00",
+      "video_id": "Zy7LLDvojxk",
+      "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -813,6 +819,10 @@
     {
       "ts": "2026-12-05T04:08:33+00:00",
       "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs"
+    },
+    {
+      "ts": "2026-12-05T06:33:35+00:00",
+      "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas"
     }
   ],
   "attempts": [
@@ -1145,6 +1155,11 @@
       "ts": "2026-12-05T04:08:33+00:00",
       "local_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T06:33:35+00:00",
+      "local_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1425,5 +1440,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T04:08:33+00:00"
+  "last_reconcile": "2026-12-05T06:33:35+00:00"
 }
