@@ -3464,8 +3464,15 @@
         "ending": "ulta_twist"
       },
       "tag": "vid-20261205-042200-hi-why-zero-balance-accounts-ar",
-      "status": "queued",
-      "created": "2026-12-05T06:02+05:30"
+      "status": "published",
+      "created": "2026-12-05T06:02+05:30",
+      "slot": "2026-12-05 19:12",
+      "ig_media_id": "17992617003108558",
+      "ig_link": "https://www.instagram.com/reel/Dgkal_0QoWm/",
+      "ig_state": "posted",
+      "yt_video_id": "X9yCtcCr3RY",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T19:15+05:30"
     },
     {
       "id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",

@@ -565,6 +565,12 @@
       "video_id": "Ytn2SD4ll2A",
       "local_id": "20261205-125449-en-why-cinemas-profit-from-popc",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-05T13:45:14+00:00",
+      "video_id": "X9yCtcCr3RY",
+      "local_id": "20261205-042200-hi-why-zero-balance-accounts-ar",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -843,6 +849,10 @@
     {
       "ts": "2026-12-05T11:20:34+00:00",
       "local_id": "20261205-125449-en-why-cinemas-profit-from-popc"
+    },
+    {
+      "ts": "2026-12-05T13:45:14+00:00",
+      "local_id": "20261205-042200-hi-why-zero-balance-accounts-ar"
     }
   ],
   "attempts": [
@@ -1190,6 +1200,11 @@
       "ts": "2026-12-05T11:20:34+00:00",
       "local_id": "20261205-125449-en-why-cinemas-profit-from-popc",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-05T13:45:14+00:00",
+      "local_id": "20261205-042200-hi-why-zero-balance-accounts-ar",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1470,5 +1485,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-05T11:20:34+00:00"
+  "last_reconcile": "2026-12-05T13:45:14+00:00"
 }
