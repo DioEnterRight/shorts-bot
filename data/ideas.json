@@ -1659,6 +1659,24 @@
       "video_id": "20261205-042200-hi-why-zero-balance-accounts-ar",
       "status": "produced",
       "created": "2026-12-05T06:02+05:30"
+    },
+    {
+      "canonical_en": "Why is a lottery jackpot paid out as a much smaller lump sum than the advertised number?",
+      "question": "Why does the winner of a billion-dollar jackpot get so much less?",
+      "hook": "The ticket says one billion, but the winner walks out with about half.",
+      "angle": "Told as one ordinary ticket holder, with money drawn as a stack that shrinks.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
+      "status": "produced",
+      "created": "2026-12-05T07:49+05:30"
     }
   ],
   "backlog": [
@@ -2261,43 +2279,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-03T22:44+05:30"
-    },
-    {
-      "canonical_en": "Why is a lottery jackpot paid out as a much smaller lump sum than the advertised number?",
-      "title": "Why the Billion-Dollar Jackpot Isn't",
-      "question": "Why does the winner of a billion-dollar jackpot get so much less?",
-      "hook": "The ticket says one billion, but the winner walks out with about half.",
-      "angle": "Told as one ordinary ticket holder, with money drawn as a stack that shrinks.",
-      "why_care": "It explains the time value of money in a way anyone can feel.",
-      "payoff": "A billion is only the number on the sign, not the number in your hand.",
-      "visual_moments": [
-        "A giant billboard shows ten zeros",
-        "The stack of money splits in half on the counter",
-        "A second stack is paid out one slice a year"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Math",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "result_first",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen: the advertised jackpot is an annuity over about 30 years, and the cash option is a lump sum of roughly half",
-      "scores": {
-        "curiosity": 8,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T01:22+05:30"
     },
     {
       "canonical_en": "Why does paying by card hurt less than paying cash? (pain of paying, Prelec and Loewenstein 1998; MIT credit-card study)",

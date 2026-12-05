@@ -3465,6 +3465,32 @@
       "tag": "vid-20261205-042200-hi-why-zero-balance-accounts-ar",
       "status": "queued",
       "created": "2026-12-05T06:02+05:30"
+    },
+    {
+      "id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
+      "title": "Why the Billion-Dollar Jackpot Isn't",
+      "topic": "Lottery jackpot lump sum vs advertised jackpot",
+      "canonical_en": "Why is a lottery jackpot paid out as a much smaller lump sum than the advertised number?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "The ticket says one billion dollars, but the winner walks out with about half.",
+      "duration": 63.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261205-060417-en-lottery-jackpot-lump-sum-vs",
+      "status": "queued",
+      "created": "2026-12-05T07:49+05:30"
     }
   ],
   "version": 2,

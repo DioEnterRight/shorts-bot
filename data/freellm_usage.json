@@ -25,11 +25,11 @@
     }
   },
   "2026-12": {
-    "calls": 92,
-    "prompt_tokens": 967865,
-    "completion_tokens": 188522,
+    "calls": 94,
+    "prompt_tokens": 993393,
+    "completion_tokens": 189496,
     "by_model": {
-      "google/gemini-3.5-flash": 10,
+      "google/gemini-3.5-flash": 12,
       "google/gemini-3.6-flash": 5,
       "google/gemini-3-flash-preview": 10,
       "google/gemini-robotics-er-2-preview": 9,
