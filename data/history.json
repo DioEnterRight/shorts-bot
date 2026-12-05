@@ -3629,12 +3629,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261205-165539-en-the-comstock-blue-mud",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-05T18:36+05:30",
       "slot": "2026-12-05 21:36",
       "ig_media_id": "18063224552802304",
       "ig_link": "https://www.instagram.com/reel/DgkrB_yth3c/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ZHae7X0iKr0",
+      "yt_state": "posted",
+      "published_at": "2026-12-05T21:49+05:30"
     }
   ],
   "version": 2,
