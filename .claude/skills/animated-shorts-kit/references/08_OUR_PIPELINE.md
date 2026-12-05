@@ -82,3 +82,6 @@ education not advice. The user is the final judge.
   `tools/blender_look.py` for reel videos (toon re-shade flattens the library models). (4) `MODELS.md` stays the
   director's model menu; the reel menus live in the brains packets, not in MODELS.md (prompt size).
 
+
+## Reel SFX library (2026-12-06, skill only)
+`library/sfx/` = 19 CC0 Kenney sounds (SFX.md), one WAV per sfx event name (boom thud pop ding tick step cash + explosion metal door engine thruster laser page cloth click confirm error knife). TODO (repo): pipeline/sound.py `A.SFX[name]` -> use `library/sfx/<name>.wav` when present, synth otherwise.
