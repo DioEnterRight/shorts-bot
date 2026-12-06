@@ -613,6 +613,12 @@
       "video_id": "KNBMcfr_giE",
       "local_id": "20261206-075543-en-roman-debt-law",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T09:08:22+00:00",
+      "video_id": "NU3srGpcrSQ",
+      "local_id": "20261206-095459-en-the-green-goods-scam-sawdust",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -923,6 +929,10 @@
     {
       "ts": "2026-12-06T06:38:15+00:00",
       "local_id": "20261206-075543-en-roman-debt-law"
+    },
+    {
+      "ts": "2026-12-06T09:08:22+00:00",
+      "local_id": "20261206-095459-en-the-green-goods-scam-sawdust"
     }
   ],
   "attempts": [
@@ -1310,6 +1320,11 @@
       "ts": "2026-12-06T06:38:15+00:00",
       "local_id": "20261206-075543-en-roman-debt-law",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T09:08:22+00:00",
+      "local_id": "20261206-095459-en-the-green-goods-scam-sawdust",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1590,5 +1605,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T06:38:15+00:00"
+  "last_reconcile": "2026-12-06T09:08:22+00:00"
 }

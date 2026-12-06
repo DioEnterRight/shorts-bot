@@ -3886,8 +3886,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261206-095459-en-the-green-goods-scam-sawdust",
-      "status": "queued",
-      "created": "2026-12-06T12:07+05:30"
+      "status": "published",
+      "created": "2026-12-06T12:07+05:30",
+      "slot": "2026-12-06 14:24",
+      "ig_media_id": "18073928876785352",
+      "ig_link": "https://www.instagram.com/reel/DgmftRqINCa/",
+      "ig_state": "posted",
+      "yt_video_id": "NU3srGpcrSQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T14:38+05:30"
     },
     {
       "id": "20261206-121003-en-the-red-flag-act",
