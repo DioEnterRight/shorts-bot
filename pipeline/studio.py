@@ -508,6 +508,16 @@ def autofix(plan, fails, tries, spots, timing=None):
 FRAMING = {"CAMIN", "CROP", "OCCL", "EMPTY", "FGBLOCK"}  # hard gates of check_framing.ts: every 2nd real frame
 
 
+def _kinds(fails):
+    """the gate failures by kind for the log, e.g. "OCCL 3 (1 not the subject), CROP 1": shows which check costs the
+    repair rounds (M61 added faces that are not the subject to OCCL)"""
+    out = {}
+    for f in fails:
+        out[f["kind"]] = out.get(f["kind"], 0) + 1
+    side = sum(1 for f in fails if f["kind"] == "OCCL" and "not the subject" in f["msg"])
+    return ", ".join(f"{k} {n}" + (f" ({side} not the subject)" if k == "OCCL" and side else "") for k, n in sorted(out.items())) or "none"
+
+
 def _frames(f):
     """distinct checked frames a gate failure covers. The gate prints one entry per failing point, and a face has six
     (top, chin, cheeks, eyes, mouth), so "CROP x12 f1012-1014" is 2 frames, not 12. Only the framing gates check every
@@ -545,7 +555,7 @@ def solve(cfg, vid, vdir, plan, label):
                 continue
         if r == int(st.get("autofix_rounds", 24)) or not autofix(plan, fails, tries, planc.SPOTS, timing):
             break
-        log(f"studio: {label} autofix {r + 1}: {len(fails)} gate failure(s), {frames} frames")
+        log(f"studio: {label} autofix {r + 1}: {len(fails)} gate failure(s), {frames} frames ({_kinds(fails)})")
     if not best["ok"] and best is not cur:
         planc.write(best["files"], vdir)
     return best
@@ -588,7 +598,7 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         nfix = sum(1 for w in res["warnings"] if w.startswith("FIX "))
         log(
             f"studio: {label} round {n} ({who}): "
-            + ("PASS" if res["ok"] else f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s)")
+            + ("PASS" if res["ok"] else f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s) ({_kinds(res['fails'])})")
             + f", {nfix} auto-fixes"
         )
         return res

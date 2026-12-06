@@ -251,6 +251,17 @@ def test_a_face_behind_a_prop_looks_over_it_then_moves_the_person():
     assert plan["beats"][0]["people"][0]["at"] not in ("left", "front_left")  # tries used up: the vendor steps aside
 
 
+def test_the_log_names_the_failing_gate_kinds():
+    """the autofix and repair-round log lines say which checks failed, so a rise in repair rounds can be traced (M61)"""
+    fails = [
+        {"kind": "OCCL", "msg": "woman face behind prop popper (in the frame, not the subject)"},
+        {"kind": "OCCL", "msg": "man face behind cart 0"},
+        {"kind": "CROP", "msg": "man top out"},
+    ]
+    assert studio._kinds(fails) == "CROP 1, OCCL 2 (1 not the subject)"
+    assert studio._kinds([]) == "none"
+
+
 def test_logic_failures_move_the_person():
     plan = {
         "cast": {"a": "man", "b": "kid"},
