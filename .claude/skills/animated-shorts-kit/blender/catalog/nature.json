@@ -186,10 +186,10 @@
   "size": [
    3.38,
    5.13,
-   3.03
+   3.13
   ],
-  "tris": 8225,
-  "kb": 90.5,
+  "tris": 6215,
+  "kb": 92.2,
   "thing": "tree",
   "what": "round green leafy tree",
   "tags": [
@@ -214,12 +214,12 @@
   "file": "blend/nature/tree_oak_dark.glb",
   "family": "nature",
   "size": [
-   3.59,
+   3.73,
    5.89,
-   2.95
+   3.08
   ],
-  "tris": 9598,
-  "kb": 104.5,
+  "tris": 6379,
+  "kb": 86.7,
   "thing": "tree",
   "what": "big dark-green leafy tree",
   "tags": [
@@ -245,10 +245,10 @@
   "size": [
    3.8,
    4.77,
-   2.67
+   2.57
   ],
-  "tris": 8310,
-  "kb": 115.9,
+  "tris": 6265,
+  "kb": 104.4,
   "thing": "tree",
   "what": "autumn tree, orange leaves",
   "tags": [
@@ -272,12 +272,12 @@
   "file": "blend/nature/tree_autumn_yellow.glb",
   "family": "nature",
   "size": [
-   3.44,
+   3.5,
    4.83,
-   3.15
+   3.23
   ],
-  "tris": 9665,
-  "kb": 124.3,
+  "tris": 6815,
+  "kb": 109.1,
   "thing": "tree",
   "what": "autumn tree, yellow leaves",
   "tags": [
@@ -302,10 +302,10 @@
   "size": [
    2.53,
    4.99,
-   3.54
+   3.56
   ],
-  "tris": 8319,
-  "kb": 114.2,
+  "tris": 6120,
+  "kb": 95.8,
   "thing": "tree",
   "what": "autumn tree, red leaves",
   "tags": [
@@ -328,12 +328,12 @@
   "file": "blend/nature/tree_birch.glb",
   "family": "nature",
   "size": [
-   2.59,
+   2.77,
    5.52,
    2.61
   ],
-  "tris": 9570,
-  "kb": 111.1,
+  "tris": 7684,
+  "kb": 137.3,
   "thing": "tree",
   "what": "white birch tree",
   "tags": [
@@ -386,10 +386,10 @@
   "size": [
    1.41,
    1.03,
-   1.39
+   1.44
   ],
-  "tris": 8164,
-  "kb": 79.5,
+  "tris": 8186,
+  "kb": 94.6,
   "thing": "bush",
   "what": "round green bush",
   "tags": [
@@ -469,7 +469,7 @@
    1.29
   ],
   "tris": 5749,
-  "kb": 59.9,
+  "kb": 59.8,
   "thing": "rock",
   "what": "grey boulder",
   "tags": [
@@ -497,7 +497,7 @@
    1.5
   ],
   "tris": 5488,
-  "kb": 55.1,
+  "kb": 55.3,
   "thing": "rock",
   "what": "pile of three rocks",
   "tags": [
@@ -525,7 +525,7 @@
    1.3
   ],
   "tris": 8846,
-  "kb": 75.9,
+  "kb": 76.1,
   "thing": "rock",
   "what": "boulder with a snow cap",
   "tags": [
@@ -634,12 +634,12 @@
   "file": "blend/nature/mountain_snowcap.glb",
   "family": "nature",
   "size": [
-   151.59,
+   159.89,
    39.32,
-   91.58
+   84.25
   ],
   "tris": 24056,
-  "kb": 344.1,
+  "kb": 342.5,
   "thing": "mountain",
   "what": "backdrop mountains with snowy peaks",
   "tags": [
@@ -662,12 +662,12 @@
   "file": "blend/nature/mountain_green.glb",
   "family": "nature",
   "size": [
-   95.39,
+   103.02,
    22.31,
-   56.44
+   56.41
   ],
   "tris": 32710,
-  "kb": 346.3,
+  "kb": 346.4,
   "thing": "mountain",
   "what": "green hills backdrop",
   "tags": [
@@ -718,11 +718,11 @@
   "file": "blend/nature/hill_forest_green.glb",
   "family": "nature",
   "size": [
-   80.0,
+   74.1,
    22.32,
-   34.5
+   32.07
   ],
-  "tris": 56032,
+  "tris": 56078,
   "kb": 447.8,
   "thing": "hill",
   "what": "backdrop hill covered in round green trees (80 x 34 x 24 m)",
@@ -782,12 +782,12 @@
   "file": "blend/nature/hill_forest_autumn.glb",
   "family": "nature",
   "size": [
-   80.0,
+   79.65,
    24.71,
-   34.16
+   33.85
   ],
-  "tris": 59506,
-  "kb": 477.1,
+  "tris": 59536,
+  "kb": 477.6,
   "thing": "hill",
   "what": "backdrop hill of orange / yellow / red autumn trees",
   "tags": [
@@ -845,12 +845,12 @@
   "file": "blend/nature/hill_meadow.glb",
   "family": "nature",
   "size": [
-   73.85,
+   74.03,
    16.68,
-   31.75
+   31.83
   ],
-  "tris": 31148,
-  "kb": 408.0,
+  "tris": 31468,
+  "kb": 407.9,
   "thing": "hill",
   "what": "low green meadow hill with a few trees",
   "tags": [
@@ -875,12 +875,12 @@
   "file": "blend/nature/treeline_green.glb",
   "family": "nature",
   "size": [
-   42.24,
+   40.67,
    4.26,
    9.9
   ],
-  "tris": 54496,
-  "kb": 753.5,
+  "tris": 54523,
+  "kb": 755.0,
   "thing": "treeline",
   "what": "line of round green trees 40 m (mid-ground)",
   "tags": [
@@ -968,7 +968,7 @@
    4.75
   ],
   "tris": 10240,
-  "kb": 96.2,
+  "kb": 96.1,
   "thing": "cloud",
   "what": "puffy white cloud",
   "tags": [
@@ -995,7 +995,7 @@
    4.75
   ],
   "tris": 11520,
-  "kb": 107.3,
+  "kb": 107.1,
   "thing": "cloud",
   "what": "pink sunset cloud",
   "tags": [
@@ -1023,7 +1023,7 @@
    4.75
   ],
   "tris": 10240,
-  "kb": 95.4,
+  "kb": 95.5,
   "thing": "cloud",
   "what": "dark storm cloud",
   "tags": [
@@ -1046,12 +1046,12 @@
   "file": "blend/nature/grass_tuft.glb",
   "family": "nature",
   "size": [
-   0.57,
+   0.59,
    0.48,
-   0.42
+   0.45
   ],
-  "tris": 780,
-  "kb": 11.4,
+  "tris": 728,
+  "kb": 11.3,
   "thing": "grass",
   "what": "tuft of grass",
   "tags": [
@@ -1073,11 +1073,11 @@
   "file": "blend/nature/grass_flowers.glb",
   "family": "nature",
   "size": [
-   0.69,
+   0.63,
    0.57,
-   0.65
+   0.64
   ],
-  "tris": 1660,
+  "tris": 1613,
   "kb": 21.8,
   "thing": "grass",
   "what": "grass tuft with white flowers",
@@ -1100,12 +1100,12 @@
   "file": "blend/nature/grass_dry.glb",
   "family": "nature",
   "size": [
-   0.55,
+   0.59,
    0.47,
-   0.76
+   0.7
   ],
-  "tris": 1160,
-  "kb": 15.9,
+  "tris": 1092,
+  "kb": 15.8,
   "thing": "grass",
   "what": "dry yellow grass tuft",
   "tags": [

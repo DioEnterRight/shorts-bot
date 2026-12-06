@@ -294,8 +294,8 @@
     13.32,
     7.46
    ],
-   "tris": 37564,
-   "kb": 549.2,
+   "tris": 36528,
+   "kb": 533.2,
    "thing": "house",
    "what": "Dutch brick townhouse, white windows, front gable",
    "tags": [
@@ -322,10 +322,10 @@
    "size": [
     5.25,
     16.42,
-    7.1
+    7.46
    ],
-   "tris": 30284,
-   "kb": 463.9,
+   "tris": 48772,
+   "kb": 654.8,
    "thing": "house",
    "what": "tall brown brick townhouse",
    "tags": [
@@ -354,8 +354,8 @@
     13.32,
     7.46
    ],
-   "tris": 27260,
-   "kb": 429.1,
+   "tris": 40158,
+   "kb": 562.0,
    "thing": "house",
    "what": "cream townhouse with red shop awning",
    "tags": [
@@ -384,8 +384,8 @@
     13.32,
     7.1
    ],
-   "tris": 37020,
-   "kb": 494.5,
+   "tris": 36324,
+   "kb": 485.3,
    "thing": "house",
    "what": "white townhouse at night, warm lit windows",
    "tags": [
@@ -415,8 +415,8 @@
     13.32,
     7.34
    ],
-   "tris": 34660,
-   "kb": 452.1,
+   "tris": 33964,
+   "kb": 442.8,
    "thing": "house",
    "what": "brick townhouse with snow on the roof",
    "tags": [
@@ -446,7 +446,7 @@
     10.41
    ],
    "tris": 55690,
-   "kb": 837.4,
+   "kb": 837.5,
    "thing": "town",
    "what": "brick town hall with white trim and clock tower",
    "tags": [
@@ -535,7 +535,7 @@
     10.43
    ],
    "tris": 24200,
-   "kb": 286.5,
+   "kb": 286.6,
    "thing": "shop",
    "what": "small green market shop",
    "tags": [
@@ -652,8 +652,8 @@
     6.56,
     6.53
    ],
-   "tris": 17592,
-   "kb": 347.8,
+   "tris": 18288,
+   "kb": 356.0,
    "thing": "house",
    "what": "red Scandinavian wooden house, white trim",
    "tags": [
@@ -682,8 +682,8 @@
     6.64,
     6.53
    ],
-   "tris": 11408,
-   "kb": 223.5,
+   "tris": 12104,
+   "kb": 231.7,
    "thing": "house",
    "what": "red wooden house with snowy roof",
    "tags": [
@@ -712,8 +712,8 @@
     6.56,
     6.53
    ],
-   "tris": 17592,
-   "kb": 348.0,
+   "tris": 18288,
+   "kb": 356.2,
    "thing": "house",
    "what": "yellow wooden house",
    "tags": [
@@ -742,8 +742,8 @@
     5.78,
     7.08
    ],
-   "tris": 14480,
-   "kb": 290.2,
+   "tris": 14456,
+   "kb": 289.9,
    "thing": "barracks",
    "what": "long wooden barracks hut with green shutters",
    "tags": [
@@ -771,8 +771,8 @@
     5.78,
     7.08
    ],
-   "tris": 14480,
-   "kb": 290.1,
+   "tris": 14456,
+   "kb": 289.8,
    "thing": "barracks",
    "what": "grey barracks hut",
    "tags": [
@@ -801,7 +801,7 @@
     4.43
    ],
    "tris": 8584,
-   "kb": 172.8,
+   "kb": 172.9,
    "thing": "watchtower",
    "what": "wooden guard tower with ladder",
    "tags": [
@@ -857,8 +857,8 @@
     5.97,
     10.6
    ],
-   "tris": 21606,
-   "kb": 407.2,
+   "tris": 21966,
+   "kb": 411.6,
    "thing": "station",
    "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
    "tags": [
@@ -886,8 +886,8 @@
     5.97,
     10.6
    ],
-   "tris": 21166,
-   "kb": 403.0,
+   "tris": 21526,
+   "kb": 407.4,
    "thing": "station",
    "what": "red wooden railway station, name board 'RED HILL'",
    "tags": [
@@ -915,8 +915,8 @@
     5.97,
     10.6
    ],
-   "tris": 14710,
-   "kb": 249.5,
+   "tris": 15070,
+   "kb": 254.0,
    "thing": "station",
    "what": "snowy wooden station at dusk, lit windows",
    "tags": [
@@ -1481,10 +1481,10 @@
    "size": [
     3.38,
     5.13,
-    3.03
+    3.13
    ],
-   "tris": 8225,
-   "kb": 90.5,
+   "tris": 6215,
+   "kb": 92.2,
    "thing": "tree",
    "what": "round green leafy tree",
    "tags": [
@@ -1511,12 +1511,12 @@
    "file": "blend/nature/tree_oak_dark.glb",
    "family": "nature",
    "size": [
-    3.59,
+    3.73,
     5.89,
-    2.95
+    3.08
    ],
-   "tris": 9598,
-   "kb": 104.5,
+   "tris": 6379,
+   "kb": 86.7,
    "thing": "tree",
    "what": "big dark-green leafy tree",
    "tags": [
@@ -1544,10 +1544,10 @@
    "size": [
     3.8,
     4.77,
-    2.67
+    2.57
    ],
-   "tris": 8310,
-   "kb": 115.9,
+   "tris": 6265,
+   "kb": 104.4,
    "thing": "tree",
    "what": "autumn tree, orange leaves",
    "tags": [
@@ -1573,12 +1573,12 @@
    "file": "blend/nature/tree_autumn_yellow.glb",
    "family": "nature",
    "size": [
-    3.44,
+    3.5,
     4.83,
-    3.15
+    3.23
    ],
-   "tris": 9665,
-   "kb": 124.3,
+   "tris": 6815,
+   "kb": 109.1,
    "thing": "tree",
    "what": "autumn tree, yellow leaves",
    "tags": [
@@ -1605,10 +1605,10 @@
    "size": [
     2.53,
     4.99,
-    3.54
+    3.56
    ],
-   "tris": 8319,
-   "kb": 114.2,
+   "tris": 6120,
+   "kb": 95.8,
    "thing": "tree",
    "what": "autumn tree, red leaves",
    "tags": [
@@ -1633,12 +1633,12 @@
    "file": "blend/nature/tree_birch.glb",
    "family": "nature",
    "size": [
-    2.59,
+    2.77,
     5.52,
     2.61
    ],
-   "tris": 9570,
-   "kb": 111.1,
+   "tris": 7684,
+   "kb": 137.3,
    "thing": "tree",
    "what": "white birch tree",
    "tags": [
@@ -1695,10 +1695,10 @@
    "size": [
     1.41,
     1.03,
-    1.39
+    1.44
    ],
-   "tris": 8164,
-   "kb": 79.5,
+   "tris": 8186,
+   "kb": 94.6,
    "thing": "bush",
    "what": "round green bush",
    "tags": [
@@ -1778,7 +1778,7 @@
     1.29
    ],
    "tris": 5749,
-   "kb": 59.9,
+   "kb": 59.8,
    "thing": "rock",
    "what": "grey boulder",
    "tags": [
@@ -1807,7 +1807,7 @@
     1.5
    ],
    "tris": 5488,
-   "kb": 55.1,
+   "kb": 55.3,
    "thing": "rock",
    "what": "pile of three rocks",
    "tags": [
@@ -1836,7 +1836,7 @@
     1.3
    ],
    "tris": 8846,
-   "kb": 75.9,
+   "kb": 76.1,
    "thing": "rock",
    "what": "boulder with a snow cap",
    "tags": [
@@ -1950,12 +1950,12 @@
    "file": "blend/nature/mountain_snowcap.glb",
    "family": "nature",
    "size": [
-    151.59,
+    159.89,
     39.32,
-    91.58
+    84.25
    ],
    "tris": 24056,
-   "kb": 344.1,
+   "kb": 342.5,
    "thing": "mountain",
    "what": "backdrop mountains with snowy peaks",
    "tags": [
@@ -1979,12 +1979,12 @@
    "file": "blend/nature/mountain_green.glb",
    "family": "nature",
    "size": [
-    95.39,
+    103.02,
     22.31,
-    56.44
+    56.41
    ],
    "tris": 32710,
-   "kb": 346.3,
+   "kb": 346.4,
    "thing": "mountain",
    "what": "green hills backdrop",
    "tags": [
@@ -2037,11 +2037,11 @@
    "file": "blend/nature/hill_forest_green.glb",
    "family": "nature",
    "size": [
-    80.0,
+    74.1,
     22.32,
-    34.5
+    32.07
    ],
-   "tris": 56032,
+   "tris": 56078,
    "kb": 447.8,
    "thing": "hill",
    "what": "backdrop hill covered in round green trees (80 x 34 x 24 m)",
@@ -2097,12 +2097,12 @@
    "file": "blend/nature/hill_forest_autumn.glb",
    "family": "nature",
    "size": [
-    80.0,
+    79.65,
     24.71,
-    34.16
+    33.85
    ],
-   "tris": 59506,
-   "kb": 477.1,
+   "tris": 59536,
+   "kb": 477.6,
    "thing": "hill",
    "what": "backdrop hill of orange / yellow / red autumn trees",
    "tags": [
@@ -2156,12 +2156,12 @@
    "file": "blend/nature/hill_meadow.glb",
    "family": "nature",
    "size": [
-    73.85,
+    74.03,
     16.68,
-    31.75
+    31.83
    ],
-   "tris": 31148,
-   "kb": 408.0,
+   "tris": 31468,
+   "kb": 407.9,
    "thing": "hill",
    "what": "low green meadow hill with a few trees",
    "tags": [
@@ -2185,12 +2185,12 @@
    "file": "blend/nature/treeline_green.glb",
    "family": "nature",
    "size": [
-    42.24,
+    40.67,
     4.26,
     9.9
    ],
-   "tris": 54496,
-   "kb": 753.5,
+   "tris": 54523,
+   "kb": 755.0,
    "thing": "treeline",
    "what": "line of round green trees 40 m (mid-ground)",
    "tags": [
@@ -2278,7 +2278,7 @@
     4.75
    ],
    "tris": 10240,
-   "kb": 96.2,
+   "kb": 96.1,
    "thing": "cloud",
    "what": "puffy white cloud",
    "tags": [
@@ -2305,7 +2305,7 @@
     4.75
    ],
    "tris": 11520,
-   "kb": 107.3,
+   "kb": 107.1,
    "thing": "cloud",
    "what": "pink sunset cloud",
    "tags": [
@@ -2333,7 +2333,7 @@
     4.75
    ],
    "tris": 10240,
-   "kb": 95.4,
+   "kb": 95.5,
    "thing": "cloud",
    "what": "dark storm cloud",
    "tags": [
@@ -2356,12 +2356,12 @@
    "file": "blend/nature/grass_tuft.glb",
    "family": "nature",
    "size": [
-    0.57,
+    0.59,
     0.48,
-    0.42
+    0.45
    ],
-   "tris": 780,
-   "kb": 11.4,
+   "tris": 728,
+   "kb": 11.3,
    "thing": "grass",
    "what": "tuft of grass",
    "tags": [
@@ -2384,11 +2384,11 @@
    "file": "blend/nature/grass_flowers.glb",
    "family": "nature",
    "size": [
-    0.69,
+    0.63,
     0.57,
-    0.65
+    0.64
    ],
-   "tris": 1660,
+   "tris": 1613,
    "kb": 21.8,
    "thing": "grass",
    "what": "grass tuft with white flowers",
@@ -2412,12 +2412,12 @@
    "file": "blend/nature/grass_dry.glb",
    "family": "nature",
    "size": [
-    0.55,
+    0.59,
     0.47,
-    0.76
+    0.7
    ],
-   "tris": 1160,
-   "kb": 15.9,
+   "tris": 1092,
+   "kb": 15.8,
    "thing": "grass",
    "what": "dry yellow grass tuft",
    "tags": [
@@ -3446,10 +3446,10 @@
    "size": [
     2.21,
     8.0,
-    0.28
+    0.29
    ],
-   "tris": 7050,
-   "kb": 81.2,
+   "tris": 8586,
+   "kb": 91.3,
    "thing": "telegraph",
    "what": "wooden telegraph pole with two cross-arms",
    "tags": [
@@ -3637,12 +3637,12 @@
    "file": "blend/street/flag_czech.glb",
    "family": "street",
    "size": [
-    1.85,
+    2.01,
     6.14,
-    0.19
+    0.2
    ],
    "tris": 4184,
-   "kb": 42.9,
+   "kb": 43.0,
    "thing": "flag",
    "what": "flag pole with the Czech flag (white-red with a blue wedge)",
    "tags": [
@@ -3663,12 +3663,12 @@
    "file": "blend/street/flag_tricolour_v.glb",
    "family": "street",
    "size": [
-    1.85,
+    2.01,
     6.14,
-    0.19
+    0.2
    ],
    "tris": 4176,
-   "kb": 42.2,
+   "kb": 42.4,
    "thing": "flag",
    "what": "flag pole, blue-white-red vertical tricolour",
    "tags": [
@@ -3689,12 +3689,12 @@
    "file": "blend/street/flag_tricolour_h.glb",
    "family": "street",
    "size": [
-    1.85,
+    2.01,
     6.14,
-    0.19
+    0.2
    ],
    "tris": 4272,
-   "kb": 43.5,
+   "kb": 43.6,
    "thing": "flag",
    "what": "flag pole, red-white-blue horizontal flag",
    "tags": [
@@ -3715,12 +3715,12 @@
    "file": "blend/street/flag_saffron.glb",
    "family": "street",
    "size": [
-    1.85,
+    2.01,
     6.14,
-    0.19
+    0.2
    ],
    "tris": 6124,
-   "kb": 57.3,
+   "kb": 57.6,
    "thing": "flag",
    "what": "flag pole, saffron-white-green flag",
    "tags": [
@@ -3893,10 +3893,10 @@
    "size": [
     1.35,
     5.0,
-    0.2
+    0.21
    ],
-   "tris": 2460,
-   "kb": 36.6,
+   "tris": 2440,
+   "kb": 36.5,
    "thing": "rail",
    "what": "railway semaphore signal with green light",
    "tags": [
@@ -4002,11 +4002,11 @@
    "family": "street",
    "size": [
     6.05,
-    0.44,
+    0.47,
     0.11
    ],
-   "tris": 3240,
-   "kb": 33.9,
+   "tris": 4062,
+   "kb": 39.5,
    "thing": "bunting",
    "what": "string of triangle party flags 6 m",
    "tags": [
@@ -4030,11 +4030,11 @@
    "family": "street",
    "size": [
     6.05,
-    0.44,
+    0.47,
     0.11
    ],
-   "tris": 3240,
-   "kb": 32.4,
+   "tris": 4062,
+   "kb": 39.2,
    "thing": "bunting",
    "what": "saffron-white-green bunting 6 m",
    "tags": [
@@ -4136,7 +4136,7 @@
     0.93
    ],
    "tris": 8830,
-   "kb": 87.2,
+   "kb": 87.3,
    "thing": "vault_door",
    "variant": "steel",
    "what": "steel vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -4159,7 +4159,7 @@
     0.93
    ],
    "tris": 8830,
-   "kb": 87.2,
+   "kb": 87.3,
    "thing": "vault_door",
    "variant": "gold",
    "what": "gold vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -4182,7 +4182,7 @@
     0.93
    ],
    "tris": 8830,
-   "kb": 87.2,
+   "kb": 87.3,
    "thing": "vault_door",
    "variant": "dark",
    "what": "dark vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -4325,7 +4325,7 @@
     0.82
    ],
    "tris": 5722,
-   "kb": 74.2,
+   "kb": 74.0,
    "thing": "teller_counter",
    "variant": "modern",
    "what": "modern teller counter (bank teller counter with brass bars and a little window)",
@@ -4478,7 +4478,7 @@
     0.18
    ],
    "tris": 1360,
-   "kb": 23.6,
+   "kb": 23.3,
    "thing": "padlock",
    "variant": "steel",
    "what": "steel padlock (big padlock / lock)",
@@ -5268,7 +5268,7 @@
     0.65
    ],
    "tris": 4572,
-   "kb": 45.6,
+   "kb": 45.5,
    "thing": "drum",
    "variant": "rust",
    "what": "rust drum (metal drum / barrel)",
@@ -5420,7 +5420,7 @@
     1.09
    ],
    "tris": 11206,
-   "kb": 162.1,
+   "kb": 162.2,
    "thing": "pile",
    "variant": "grain",
    "what": "grain pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -5498,7 +5498,7 @@
     1.09
    ],
    "tris": 11206,
-   "kb": 162.1,
+   "kb": 162.2,
    "thing": "pile",
    "variant": "flowers",
    "what": "flowers pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -5537,7 +5537,7 @@
     1.09
    ],
    "tris": 11206,
-   "kb": 162.2,
+   "kb": 162.3,
    "thing": "pile",
    "variant": "scrap",
    "what": "scrap pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -5724,7 +5724,7 @@
     0.61
    ],
    "tris": 2880,
-   "kb": 31.0,
+   "kb": 30.9,
    "thing": "basket",
    "variant": "fruit",
    "what": "fruit basket (wide woven basket heaped with goods)",
@@ -5749,7 +5749,7 @@
     0.61
    ],
    "tris": 2880,
-   "kb": 31.0,
+   "kb": 30.9,
    "thing": "basket",
    "variant": "veg",
    "what": "veg basket (wide woven basket heaped with goods)",
@@ -5774,7 +5774,7 @@
     0.61
    ],
    "tris": 2880,
-   "kb": 31.0,
+   "kb": 30.9,
    "thing": "basket",
    "variant": "flowers",
    "what": "flowers basket (wide woven basket heaped with goods)",
@@ -5877,7 +5877,7 @@
     1.21
    ],
    "tris": 4230,
-   "kb": 87.4,
+   "kb": 87.3,
    "thing": "stall",
    "variant": "red",
    "what": "red stall (small roadside stall: counter, striped awning, goods on top)",
@@ -5904,7 +5904,7 @@
     1.21
    ],
    "tris": 4230,
-   "kb": 87.4,
+   "kb": 87.3,
    "thing": "stall",
    "variant": "blue",
    "what": "blue stall (small roadside stall: counter, striped awning, goods on top)",
@@ -5931,7 +5931,7 @@
     1.21
    ],
    "tris": 4230,
-   "kb": 87.4,
+   "kb": 87.3,
    "thing": "stall",
    "variant": "green",
    "what": "green stall (small roadside stall: counter, striped awning, goods on top)",
@@ -6105,7 +6105,7 @@
     0.61
    ],
    "tris": 2724,
-   "kb": 40.0,
+   "kb": 39.9,
    "thing": "press",
    "variant": "cast",
    "what": "cast press (hydraulic press / moulding frame with a block under it)",
@@ -6129,7 +6129,7 @@
     0.61
    ],
    "tris": 2724,
-   "kb": 40.0,
+   "kb": 39.9,
    "thing": "press",
    "variant": "green",
    "what": "green press (hydraulic press / moulding frame with a block under it)",
@@ -6153,7 +6153,7 @@
     0.61
    ],
    "tris": 2724,
-   "kb": 40.0,
+   "kb": 39.9,
    "thing": "press",
    "variant": "red",
    "what": "red press (hydraulic press / moulding frame with a block under it)",
@@ -6177,7 +6177,7 @@
     1.06
    ],
    "tris": 4808,
-   "kb": 51.2,
+   "kb": 51.1,
    "thing": "pots",
    "variant": "clay",
    "what": "clay pots (group of terracotta pots with green plants)",
@@ -6205,7 +6205,7 @@
     1.06
    ],
    "tris": 4808,
-   "kb": 51.3,
+   "kb": 51.1,
    "thing": "pots",
    "variant": "brass",
    "what": "brass pots (group of terracotta pots with green plants)",
@@ -6233,7 +6233,7 @@
     1.06
    ],
    "tris": 4808,
-   "kb": 51.3,
+   "kb": 51.1,
    "thing": "pots",
    "variant": "steel",
    "what": "steel pots (group of terracotta pots with green plants)",
@@ -6455,7 +6455,7 @@
     1.59
    ],
    "tris": 9886,
-   "kb": 137.0,
+   "kb": 136.7,
    "thing": "tempo",
    "variant": "yellow",
    "what": "yellow tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -6479,7 +6479,7 @@
     1.59
    ],
    "tris": 9886,
-   "kb": 137.0,
+   "kb": 136.9,
    "thing": "tempo",
    "variant": "blue",
    "what": "blue tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -6503,7 +6503,7 @@
     1.59
    ],
    "tris": 9886,
-   "kb": 137.0,
+   "kb": 136.9,
    "thing": "tempo",
    "variant": "green",
    "what": "green tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -6620,7 +6620,7 @@
     0.12
    ],
    "tris": 1440,
-   "kb": 29.1,
+   "kb": 28.9,
    "thing": "board",
    "variant": "white",
    "what": "white board (chalkboard / notice board on a stand with short text)",
@@ -6722,7 +6722,7 @@
     0.14
    ],
    "tris": 4588,
-   "kb": 65.3,
+   "kb": 65.1,
    "thing": "sign",
    "variant": "blue",
    "what": "blue sign (sign board on two posts with short text)",
@@ -6746,7 +6746,7 @@
     0.14
    ],
    "tris": 4588,
-   "kb": 65.3,
+   "kb": 65.1,
    "thing": "sign",
    "variant": "green",
    "what": "green sign (sign board on two posts with short text)",
@@ -6770,7 +6770,7 @@
     0.14
    ],
    "tris": 4588,
-   "kb": 65.3,
+   "kb": 65.1,
    "thing": "sign",
    "variant": "red",
    "what": "red sign (sign board on two posts with short text)",
@@ -7028,7 +7028,7 @@
     0.27
    ],
    "tris": 2058,
-   "kb": 24.8,
+   "kb": 24.6,
    "thing": "bucket",
    "variant": "steel",
    "what": "steel bucket (bucket)",
@@ -7052,7 +7052,7 @@
     0.27
    ],
    "tris": 2058,
-   "kb": 24.8,
+   "kb": 24.7,
    "thing": "bucket",
    "variant": "red",
    "what": "red bucket (bucket)",
@@ -7076,7 +7076,7 @@
     0.27
    ],
    "tris": 2058,
-   "kb": 24.8,
+   "kb": 24.7,
    "thing": "bucket",
    "variant": "blue",
    "what": "blue bucket (bucket)",
@@ -7100,7 +7100,7 @@
     0.27
    ],
    "tris": 2058,
-   "kb": 24.6,
+   "kb": 24.5,
    "thing": "bucket",
    "variant": "wood",
    "what": "wood bucket (bucket)",
@@ -7188,7 +7188,7 @@
     0.47
    ],
    "tris": 8828,
-   "kb": 112.2,
+   "kb": 112.0,
    "thing": "shelf",
    "variant": "steel",
    "what": "steel shelf (rack / shelf full of goods (colour = the goods))",
@@ -7295,7 +7295,7 @@
     2.79
    ],
    "tris": 13840,
-   "kb": 175.1,
+   "kb": 174.9,
    "thing": "truck",
    "variant": "red",
    "what": "red truck (goods truck)",
@@ -7669,7 +7669,7 @@
     0.16
    ],
    "tris": 2280,
-   "kb": 30.9,
+   "kb": 30.7,
    "thing": "clock",
    "variant": "red",
    "what": "red clock (round clock / clockwork timer (on a stand))",
@@ -7797,7 +7797,7 @@
     0.62
    ],
    "tris": 1880,
-   "kb": 33.7,
+   "kb": 33.6,
    "thing": "coffin",
    "variant": "dark",
    "what": "dark coffin (wooden coffin)",
@@ -7821,7 +7821,7 @@
     0.62
    ],
    "tris": 1880,
-   "kb": 33.7,
+   "kb": 33.6,
    "thing": "coffin",
    "variant": "black",
    "what": "black coffin (wooden coffin)",
@@ -7947,7 +7947,7 @@
     1.4
    ],
    "tris": 10252,
-   "kb": 132.3,
+   "kb": 132.2,
    "thing": "auto_rickshaw",
    "variant": "green",
    "what": "green auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -7971,7 +7971,7 @@
     1.4
    ],
    "tris": 10252,
-   "kb": 132.3,
+   "kb": 132.1,
    "thing": "auto_rickshaw",
    "variant": "yellow",
    "what": "yellow auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -8088,7 +8088,7 @@
     0.55
    ],
    "tris": 1996,
-   "kb": 33.7,
+   "kb": 33.5,
    "thing": "plastic_chair",
    "variant": "white",
    "what": "white plastic chair (plastic chair (red / blue / white))",
@@ -8575,7 +8575,7 @@
     1.17
    ],
    "tris": 3632,
-   "kb": 53.2,
+   "kb": 53.3,
    "thing": "ceiling_fan",
    "variant": "white",
    "what": "white ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -8716,7 +8716,7 @@
     0.36
    ],
    "tris": 3436,
-   "kb": 47.6,
+   "kb": 47.7,
    "thing": "pooja_shelf",
    "variant": "wood",
    "what": "wood pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -8742,7 +8742,7 @@
     0.36
    ],
    "tris": 3436,
-   "kb": 47.8,
+   "kb": 47.9,
    "thing": "pooja_shelf",
    "variant": "white",
    "what": "white pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -9024,7 +9024,7 @@
     0.78
    ],
    "tris": 2364,
-   "kb": 28.0,
+   "kb": 27.9,
    "thing": "matka",
    "variant": "clay",
    "what": "clay matka (clay water pot (matka) on an iron stand)",
@@ -9072,7 +9072,7 @@
     0.78
    ],
    "tris": 2364,
-   "kb": 28.0,
+   "kb": 27.9,
    "thing": "matka",
    "variant": "painted",
    "what": "painted matka (clay water pot (matka) on an iron stand)",
@@ -9096,7 +9096,7 @@
     0.76
    ],
    "tris": 13936,
-   "kb": 171.5,
+   "kb": 171.1,
    "thing": "sweets_counter",
    "variant": "pink",
    "what": "pink sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -9123,7 +9123,7 @@
     0.76
    ],
    "tris": 13936,
-   "kb": 171.5,
+   "kb": 171.2,
    "thing": "sweets_counter",
    "variant": "glass",
    "what": "glass sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -9150,7 +9150,7 @@
     0.76
    ],
    "tris": 13936,
-   "kb": 171.5,
+   "kb": 171.4,
    "thing": "sweets_counter",
    "variant": "wood",
    "what": "wood sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -9382,7 +9382,7 @@
     0.87
    ],
    "tris": 3130,
-   "kb": 48.7,
+   "kb": 48.8,
    "thing": "school_bench",
    "variant": "wood",
    "what": "wood school bench (school desk-bench with a book and pencil box)",
@@ -9405,7 +9405,7 @@
     0.87
    ],
    "tris": 3130,
-   "kb": 48.7,
+   "kb": 48.8,
    "thing": "school_bench",
    "variant": "green",
    "what": "green school bench (school desk-bench with a book and pencil box)",
@@ -9428,7 +9428,7 @@
     0.87
    ],
    "tris": 3130,
-   "kb": 48.7,
+   "kb": 48.8,
    "thing": "school_bench",
    "variant": "blue",
    "what": "blue school bench (school desk-bench with a book and pencil box)",
@@ -9523,7 +9523,7 @@
     0.76
    ],
    "tris": 4508,
-   "kb": 73.9,
+   "kb": 74.0,
    "thing": "fridge",
    "variant": "retro_mint",
    "what": "retro_mint fridge (refrigerator with a note on the door)",
@@ -9547,7 +9547,7 @@
     0.76
    ],
    "tris": 4508,
-   "kb": 73.8,
+   "kb": 73.9,
    "thing": "fridge",
    "variant": "white",
    "what": "white fridge (refrigerator with a note on the door)",
@@ -9571,7 +9571,7 @@
     0.76
    ],
    "tris": 4508,
-   "kb": 73.9,
+   "kb": 73.8,
    "thing": "fridge",
    "variant": "red",
    "what": "red fridge (refrigerator with a note on the door)",
@@ -9595,7 +9595,7 @@
     0.76
    ],
    "tris": 4508,
-   "kb": 73.9,
+   "kb": 74.0,
    "thing": "fridge",
    "variant": "steel",
    "what": "steel fridge (refrigerator with a note on the door)",
@@ -9665,7 +9665,7 @@
     0.67
    ],
    "tris": 11540,
-   "kb": 157.7,
+   "kb": 157.8,
    "thing": "kitchen_counter",
    "variant": "wood",
    "what": "wood kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -9712,7 +9712,7 @@
     0.4
    ],
    "tris": 12560,
-   "kb": 232.3,
+   "kb": 232.4,
    "thing": "bookshelf",
    "variant": "white",
    "what": "white bookshelf (bookshelf full of books)",
@@ -9736,7 +9736,7 @@
     0.8
    ],
    "tris": 7804,
-   "kb": 97.4,
+   "kb": 97.2,
    "thing": "bar_counter",
    "variant": "wood",
    "what": "wood bar counter (diner counter with stools, pie dome and bottles)",
@@ -9952,7 +9952,7 @@
     0.24
    ],
    "tris": 804,
-   "kb": 15.0,
+   "kb": 15.1,
    "thing": "gift_box",
    "variant": "red",
    "what": "red gift box (wrapped gift box with a ribbon)",
@@ -9980,7 +9980,7 @@
     0.24
    ],
    "tris": 804,
-   "kb": 15.0,
+   "kb": 15.1,
    "thing": "gift_box",
    "variant": "blue",
    "what": "blue gift box (wrapped gift box with a ribbon)",
@@ -10008,7 +10008,7 @@
     0.24
    ],
    "tris": 804,
-   "kb": 15.0,
+   "kb": 15.1,
    "thing": "gift_box",
    "variant": "green",
    "what": "green gift box (wrapped gift box with a ribbon)",
@@ -10036,7 +10036,7 @@
     0.24
    ],
    "tris": 804,
-   "kb": 15.0,
+   "kb": 15.1,
    "thing": "gift_box",
    "variant": "gold",
    "what": "gold gift box (wrapped gift box with a ribbon)",
@@ -10091,7 +10091,7 @@
     0.06
    ],
    "tris": 1012,
-   "kb": 21.6,
+   "kb": 21.4,
    "thing": "packet",
    "variant": "blue",
    "what": "blue packet (product packet (label = the product))",
@@ -10270,7 +10270,7 @@
     0.06
    ],
    "tris": 5426,
-   "kb": 159.3,
+   "kb": 159.1,
    "thing": "garland",
    "variant": "rose",
    "what": "rose garland (marigold flower garland (mala))",
@@ -10673,7 +10673,7 @@
     0.71
    ],
    "tris": 6114,
-   "kb": 86.2,
+   "kb": 86.3,
    "thing": "pachinko",
    "variant": "blue",
    "what": "blue pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -10698,7 +10698,7 @@
     0.9
    ],
    "tris": 2800,
-   "kb": 52.4,
+   "kb": 52.5,
    "thing": "cubicle",
    "variant": "grey",
    "what": "grey cubicle (office cubicle: partition walls, desk, computer)",
@@ -10722,7 +10722,7 @@
     0.9
    ],
    "tris": 2800,
-   "kb": 52.4,
+   "kb": 52.5,
    "thing": "cubicle",
    "variant": "blue",
    "what": "blue cubicle (office cubicle: partition walls, desk, computer)",
@@ -10746,7 +10746,7 @@
     0.9
    ],
    "tris": 2800,
-   "kb": 52.4,
+   "kb": 52.5,
    "thing": "cubicle",
    "variant": "beige",
    "what": "beige cubicle (office cubicle: partition walls, desk, computer)",
@@ -10770,7 +10770,7 @@
     0.77
    ],
    "tris": 13212,
-   "kb": 175.9,
+   "kb": 175.8,
    "thing": "vending_machine",
    "variant": "red",
    "what": "red vending machine (glowing drinks vending machine)",
@@ -10793,7 +10793,7 @@
     0.77
    ],
    "tris": 13212,
-   "kb": 175.7,
+   "kb": 175.6,
    "thing": "vending_machine",
    "variant": "blue",
    "what": "blue vending machine (glowing drinks vending machine)",
@@ -10840,7 +10840,7 @@
     0.27
    ],
    "tris": 2352,
-   "kb": 27.7,
+   "kb": 27.4,
    "thing": "maneki_neko",
    "variant": "gold",
    "what": "gold maneki neko (lucky waving cat figurine)",

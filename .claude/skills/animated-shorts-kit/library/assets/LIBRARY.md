@@ -42,7 +42,7 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - `bomber_silver` 12.47x3.28x18.0 — big silver four-engine bomber, US AIR FORCE
 ### buildings (26)
 - `house_dutch_brick` 5.25x13.32x7.46 — Dutch brick townhouse, white windows, front gable
-- `house_dutch_brown` 5.25x16.42x7.1 — tall brown brick townhouse
+- `house_dutch_brown` 5.25x16.42x7.46 — tall brown brick townhouse
 - `house_dutch_cream` 5.25x13.32x7.46 — cream townhouse with red shop awning
 - `house_dutch_white_lit` 5.25x13.32x7.1 — white townhouse at night, warm lit windows
 - `house_dutch_snow` 5.61x13.32x7.34 — brick townhouse with snow on the roof
@@ -83,14 +83,14 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - `pine_snow_mid` 3.51x7.14x3.07 — snowy pine tree 7.0 m, snow on every tier
 - `pine_tall` 5.09x10.2x5.07 — green pine tree 10.0 m
 - `pine_snow_tall` 5.05x10.2x4.86 — snowy pine tree 10.0 m, snow on every tier
-- `tree_oak_green` 3.38x5.13x3.03 — round green leafy tree
-- `tree_oak_dark` 3.59x5.89x2.95 — big dark-green leafy tree
-- `tree_autumn_orange` 3.8x4.77x2.67 — autumn tree, orange leaves
-- `tree_autumn_yellow` 3.44x4.83x3.15 — autumn tree, yellow leaves
-- `tree_autumn_red` 2.53x4.99x3.54 — autumn tree, red leaves
-- `tree_birch` 2.59x5.52x2.61 — white birch tree
+- `tree_oak_green` 3.38x5.13x3.13 — round green leafy tree
+- `tree_oak_dark` 3.73x5.89x3.08 — big dark-green leafy tree
+- `tree_autumn_orange` 3.8x4.77x2.57 — autumn tree, orange leaves
+- `tree_autumn_yellow` 3.5x4.83x3.23 — autumn tree, yellow leaves
+- `tree_autumn_red` 2.53x4.99x3.56 — autumn tree, red leaves
+- `tree_birch` 2.77x5.52x2.61 — white birch tree
 - `tree_bare_winter` 2.08x4.92x2.42 — bare winter tree with snow clumps
-- `bush_green` 1.41x1.03x1.39 — round green bush
+- `bush_green` 1.41x1.03x1.44 — round green bush
 - `bush_flowers` 1.53x1.08x1.54 — bush with red flowers
 - `bush_snow` 1.67x1.02x1.31 — snow-covered bush
 - `rock_grey` 1.37x0.58x1.29 — grey boulder
@@ -99,23 +99,23 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - `mound_snow` 5.9x1.6x3.87 — smooth snow mound (hide a soldier in it)
 - `mound_dirt` 3.68x1.2x2.76 — heap of dug dirt
 - `mound_sand` 3.9x1.2x2.86 — sand heap
-- `mountain_snowcap` 151.59x39.32x91.58 — backdrop mountains with snowy peaks
-- `mountain_green` 95.39x22.31x56.44 — green hills backdrop
+- `mountain_snowcap` 159.89x39.32x84.25 — backdrop mountains with snowy peaks
+- `mountain_green` 103.02x22.31x56.41 — green hills backdrop
 - `mountain_winter` 127.35x30.32x70.05 — white winter mountains backdrop
-- `hill_forest_green` 80.0x22.32x34.5 — backdrop hill covered in round green trees (80 x 34 x 24 m)
+- `hill_forest_green` 74.1x22.32x32.07 — backdrop hill covered in round green trees (80 x 34 x 24 m)
 - `hill_forest_pine` 84.2x28.19x35.79 — backdrop hill covered in pine forest
-- `hill_forest_autumn` 80.0x24.71x34.16 — backdrop hill of orange / yellow / red autumn trees
+- `hill_forest_autumn` 79.65x24.71x33.85 — backdrop hill of orange / yellow / red autumn trees
 - `hill_forest_snow` 87.11x30.42x37.24 — snowy backdrop hill with snow-capped pines
-- `hill_meadow` 73.85x16.68x31.75 — low green meadow hill with a few trees
-- `treeline_green` 42.24x4.26x9.9 — line of round green trees 40 m (mid-ground)
+- `hill_meadow` 74.03x16.68x31.83 — low green meadow hill with a few trees
+- `treeline_green` 40.67x4.26x9.9 — line of round green trees 40 m (mid-ground)
 - `treeline_pine` 40.36x8.41x11.32 — line of pines 40 m (mid-ground)
 - `treeline_snow` 41.25x8.47x11.28 — line of snowy pines 40 m (mid-ground)
 - `cloud_white` 9.96x4.45x4.75 — puffy white cloud
 - `cloud_pink` 9.29x4.47x4.75 — pink sunset cloud
 - `cloud_storm` 9.01x4.57x4.75 — dark storm cloud
-- `grass_tuft` 0.57x0.48x0.42 — tuft of grass
-- `grass_flowers` 0.69x0.57x0.65 — grass tuft with white flowers
-- `grass_dry` 0.55x0.47x0.76 — dry yellow grass tuft
+- `grass_tuft` 0.59x0.48x0.45 — tuft of grass
+- `grass_flowers` 0.63x0.57x0.64 — grass tuft with white flowers
+- `grass_dry` 0.59x0.47x0.7 — dry yellow grass tuft
 ### rail (11)
 - `loco_440_teal` 7.22x3.66x2.4 — teal 4-4-0 steam locomotive, gold bands and domes
 - `tender_teal` 3.95x2.56x2.09 — coal tender for the teal 4-4-0 steam locomotive, gold bands and domes
@@ -153,28 +153,28 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 ### street (24)
 - `lamp_post_iron` 0.62x4.9x0.6 — classic iron street lamp, warm glow
 - `lamp_post_green` 0.62x4.9x0.6 — green park lamp post
-- `telegraph_pole` 2.21x8.0x0.28 — wooden telegraph pole with two cross-arms
+- `telegraph_pole` 2.21x8.0x0.29 — wooden telegraph pole with two cross-arms
 - `traffic_light_red` 0.38x4.09x0.34 — traffic light on red
 - `traffic_light_green` 0.38x4.09x0.34 — traffic light on green
 - `bench_wood` 1.8x0.94x0.59 — wooden park bench, iron legs
 - `bench_green` 1.8x0.94x0.59 — green station bench
 - `border_barrier_red` 4.6x1.12x0.32 — red and white striped border boom barrier
 - `border_barrier_black` 4.6x1.12x0.32 — black and white boom barrier
-- `flag_czech` 1.85x6.14x0.19 — flag pole with the Czech flag (white-red with a blue wedge)
-- `flag_tricolour_v` 1.85x6.14x0.19 — flag pole, blue-white-red vertical tricolour
-- `flag_tricolour_h` 1.85x6.14x0.19 — flag pole, red-white-blue horizontal flag
-- `flag_saffron` 1.85x6.14x0.19 — flag pole, saffron-white-green flag
+- `flag_czech` 2.01x6.14x0.2 — flag pole with the Czech flag (white-red with a blue wedge)
+- `flag_tricolour_v` 2.01x6.14x0.2 — flag pole, blue-white-red vertical tricolour
+- `flag_tricolour_h` 2.01x6.14x0.2 — flag pole, red-white-blue horizontal flag
+- `flag_saffron` 2.01x6.14x0.2 — flag pole, saffron-white-green flag
 - `fence_picket_white` 5.01x1.07x0.09 — white picket fence, 5 m
 - `fence_rail_wood` 5.06x1.2x0.15 — wooden rail fence, 5 m
 - `fence_barbed` 5.01x1.79x0.13 — barbed wire fence on wooden posts, 5 m
 - `rail_track` 8.1x0.42x4.2 — railway track segment 8 m, sleepers on ballast
 - `rail_track_snow` 9.0x0.42x4.52 — snowy railway track segment 8 m
-- `rail_signal` 1.35x5.0x0.2 — railway semaphore signal with green light
+- `rail_signal` 1.35x5.0x0.21 — railway semaphore signal with green light
 - `mailbox_red` 0.48x1.63x0.38 — red mailbox on a post
 - `mailbox_blue` 0.48x1.63x0.38 — blue mailbox on a post
 - `hydrant_red` 0.43x0.78x0.43 — red fire hydrant
-- `bunting_party` 6.05x0.44x0.11 — string of triangle party flags 6 m
-- `bunting_india` 6.05x0.44x0.11 — saffron-white-green bunting 6 m
+- `bunting_party` 6.05x0.47x0.11 — string of triangle party flags 6 m
+- `bunting_india` 6.05x0.47x0.11 — saffron-white-green bunting 6 m
 
 ## things.json kinds -> Blender variants ('reel' look; `color` picks the variant, unknown colour = procedural)
 - safe: green, black, red

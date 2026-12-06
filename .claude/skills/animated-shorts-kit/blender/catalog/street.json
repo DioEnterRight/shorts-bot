@@ -63,10 +63,10 @@
   "size": [
    2.21,
    8.0,
-   0.28
+   0.29
   ],
-  "tris": 7050,
-  "kb": 81.2,
+  "tris": 8586,
+  "kb": 91.3,
   "thing": "telegraph",
   "what": "wooden telegraph pole with two cross-arms",
   "tags": [
@@ -250,12 +250,12 @@
   "file": "blend/street/flag_czech.glb",
   "family": "street",
   "size": [
-   1.85,
+   2.01,
    6.14,
-   0.19
+   0.2
   ],
   "tris": 4184,
-  "kb": 42.9,
+  "kb": 43.0,
   "thing": "flag",
   "what": "flag pole with the Czech flag (white-red with a blue wedge)",
   "tags": [
@@ -275,12 +275,12 @@
   "file": "blend/street/flag_tricolour_v.glb",
   "family": "street",
   "size": [
-   1.85,
+   2.01,
    6.14,
-   0.19
+   0.2
   ],
   "tris": 4176,
-  "kb": 42.2,
+  "kb": 42.4,
   "thing": "flag",
   "what": "flag pole, blue-white-red vertical tricolour",
   "tags": [
@@ -300,12 +300,12 @@
   "file": "blend/street/flag_tricolour_h.glb",
   "family": "street",
   "size": [
-   1.85,
+   2.01,
    6.14,
-   0.19
+   0.2
   ],
   "tris": 4272,
-  "kb": 43.5,
+  "kb": 43.6,
   "thing": "flag",
   "what": "flag pole, red-white-blue horizontal flag",
   "tags": [
@@ -325,12 +325,12 @@
   "file": "blend/street/flag_saffron.glb",
   "family": "street",
   "size": [
-   1.85,
+   2.01,
    6.14,
-   0.19
+   0.2
   ],
   "tris": 6124,
-  "kb": 57.3,
+  "kb": 57.6,
   "thing": "flag",
   "what": "flag pole, saffron-white-green flag",
   "tags": [
@@ -495,10 +495,10 @@
   "size": [
    1.35,
    5.0,
-   0.2
+   0.21
   ],
-  "tris": 2460,
-  "kb": 36.6,
+  "tris": 2440,
+  "kb": 36.5,
   "thing": "rail",
   "what": "railway semaphore signal with green light",
   "tags": [
@@ -600,11 +600,11 @@
   "family": "street",
   "size": [
    6.05,
-   0.44,
+   0.47,
    0.11
   ],
-  "tris": 3240,
-  "kb": 33.9,
+  "tris": 4062,
+  "kb": 39.5,
   "thing": "bunting",
   "what": "string of triangle party flags 6 m",
   "tags": [
@@ -628,11 +628,11 @@
   "family": "street",
   "size": [
    6.05,
-   0.44,
+   0.47,
    0.11
   ],
-  "tris": 3240,
-  "kb": 32.4,
+  "tris": 4062,
+  "kb": 39.2,
   "thing": "bunting",
   "what": "saffron-white-green bunting 6 m",
   "tags": [

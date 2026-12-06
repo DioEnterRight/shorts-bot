@@ -8,8 +8,8 @@
    13.32,
    7.46
   ],
-  "tris": 37564,
-  "kb": 549.2,
+  "tris": 36528,
+  "kb": 533.2,
   "thing": "house",
   "what": "Dutch brick townhouse, white windows, front gable",
   "tags": [
@@ -35,10 +35,10 @@
   "size": [
    5.25,
    16.42,
-   7.1
+   7.46
   ],
-  "tris": 30284,
-  "kb": 463.9,
+  "tris": 48772,
+  "kb": 654.8,
   "thing": "house",
   "what": "tall brown brick townhouse",
   "tags": [
@@ -66,8 +66,8 @@
    13.32,
    7.46
   ],
-  "tris": 27260,
-  "kb": 429.1,
+  "tris": 40158,
+  "kb": 562.0,
   "thing": "house",
   "what": "cream townhouse with red shop awning",
   "tags": [
@@ -95,8 +95,8 @@
    13.32,
    7.1
   ],
-  "tris": 37020,
-  "kb": 494.5,
+  "tris": 36324,
+  "kb": 485.3,
   "thing": "house",
   "what": "white townhouse at night, warm lit windows",
   "tags": [
@@ -125,8 +125,8 @@
    13.32,
    7.34
   ],
-  "tris": 34660,
-  "kb": 452.1,
+  "tris": 33964,
+  "kb": 442.8,
   "thing": "house",
   "what": "brick townhouse with snow on the roof",
   "tags": [
@@ -155,7 +155,7 @@
    10.41
   ],
   "tris": 55690,
-  "kb": 837.4,
+  "kb": 837.5,
   "thing": "town",
   "what": "brick town hall with white trim and clock tower",
   "tags": [
@@ -239,7 +239,7 @@
    10.43
   ],
   "tris": 24200,
-  "kb": 286.5,
+  "kb": 286.6,
   "thing": "shop",
   "what": "small green market shop",
   "tags": [
@@ -354,8 +354,8 @@
    6.56,
    6.53
   ],
-  "tris": 17592,
-  "kb": 347.8,
+  "tris": 18288,
+  "kb": 356.0,
   "thing": "house",
   "what": "red Scandinavian wooden house, white trim",
   "tags": [
@@ -383,8 +383,8 @@
    6.64,
    6.53
   ],
-  "tris": 11408,
-  "kb": 223.5,
+  "tris": 12104,
+  "kb": 231.7,
   "thing": "house",
   "what": "red wooden house with snowy roof",
   "tags": [
@@ -412,8 +412,8 @@
    6.56,
    6.53
   ],
-  "tris": 17592,
-  "kb": 348.0,
+  "tris": 18288,
+  "kb": 356.2,
   "thing": "house",
   "what": "yellow wooden house",
   "tags": [
@@ -441,8 +441,8 @@
    5.78,
    7.08
   ],
-  "tris": 14480,
-  "kb": 290.2,
+  "tris": 14456,
+  "kb": 289.9,
   "thing": "barracks",
   "what": "long wooden barracks hut with green shutters",
   "tags": [
@@ -469,8 +469,8 @@
    5.78,
    7.08
   ],
-  "tris": 14480,
-  "kb": 290.1,
+  "tris": 14456,
+  "kb": 289.8,
   "thing": "barracks",
   "what": "grey barracks hut",
   "tags": [
@@ -498,7 +498,7 @@
    4.43
   ],
   "tris": 8584,
-  "kb": 172.8,
+  "kb": 172.9,
   "thing": "watchtower",
   "what": "wooden guard tower with ladder",
   "tags": [
@@ -552,8 +552,8 @@
    5.97,
    10.6
   ],
-  "tris": 21606,
-  "kb": 407.2,
+  "tris": 21966,
+  "kb": 411.6,
   "thing": "station",
   "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
   "tags": [
@@ -582,8 +582,8 @@
    5.97,
    10.6
   ],
-  "tris": 21166,
-  "kb": 403.0,
+  "tris": 21526,
+  "kb": 407.4,
   "thing": "station",
   "what": "red wooden railway station, name board 'RED HILL'",
   "tags": [
@@ -612,8 +612,8 @@
    5.97,
    10.6
   ],
-  "tris": 14710,
-  "kb": 249.5,
+  "tris": 15070,
+  "kb": 254.0,
   "thing": "station",
   "what": "snowy wooden station at dusk, lit windows",
   "tags": [

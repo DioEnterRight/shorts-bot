@@ -84,7 +84,7 @@
    0.93
   ],
   "tris": 8830,
-  "kb": 87.2,
+  "kb": 87.3,
   "thing": "vault_door",
   "variant": "steel",
   "what": "steel vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -107,7 +107,7 @@
    0.93
   ],
   "tris": 8830,
-  "kb": 87.2,
+  "kb": 87.3,
   "thing": "vault_door",
   "variant": "gold",
   "what": "gold vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -130,7 +130,7 @@
    0.93
   ],
   "tris": 8830,
-  "kb": 87.2,
+  "kb": 87.3,
   "thing": "vault_door",
   "variant": "dark",
   "what": "dark vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -273,7 +273,7 @@
    0.82
   ],
   "tris": 5722,
-  "kb": 74.2,
+  "kb": 74.0,
   "thing": "teller_counter",
   "variant": "modern",
   "what": "modern teller counter (bank teller counter with brass bars and a little window)",
@@ -426,7 +426,7 @@
    0.18
   ],
   "tris": 1360,
-  "kb": 23.6,
+  "kb": 23.3,
   "thing": "padlock",
   "variant": "steel",
   "what": "steel padlock (big padlock / lock)",
@@ -1216,7 +1216,7 @@
    0.65
   ],
   "tris": 4572,
-  "kb": 45.6,
+  "kb": 45.5,
   "thing": "drum",
   "variant": "rust",
   "what": "rust drum (metal drum / barrel)",
@@ -1368,7 +1368,7 @@
    1.09
   ],
   "tris": 11206,
-  "kb": 162.1,
+  "kb": 162.2,
   "thing": "pile",
   "variant": "grain",
   "what": "grain pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -1446,7 +1446,7 @@
    1.09
   ],
   "tris": 11206,
-  "kb": 162.1,
+  "kb": 162.2,
   "thing": "pile",
   "variant": "flowers",
   "what": "flowers pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -1485,7 +1485,7 @@
    1.09
   ],
   "tris": 11206,
-  "kb": 162.2,
+  "kb": 162.3,
   "thing": "pile",
   "variant": "scrap",
   "what": "scrap pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
@@ -1672,7 +1672,7 @@
    0.61
   ],
   "tris": 2880,
-  "kb": 31.0,
+  "kb": 30.9,
   "thing": "basket",
   "variant": "fruit",
   "what": "fruit basket (wide woven basket heaped with goods)",
@@ -1697,7 +1697,7 @@
    0.61
   ],
   "tris": 2880,
-  "kb": 31.0,
+  "kb": 30.9,
   "thing": "basket",
   "variant": "veg",
   "what": "veg basket (wide woven basket heaped with goods)",
@@ -1722,7 +1722,7 @@
    0.61
   ],
   "tris": 2880,
-  "kb": 31.0,
+  "kb": 30.9,
   "thing": "basket",
   "variant": "flowers",
   "what": "flowers basket (wide woven basket heaped with goods)",
@@ -1825,7 +1825,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.4,
+  "kb": 87.3,
   "thing": "stall",
   "variant": "red",
   "what": "red stall (small roadside stall: counter, striped awning, goods on top)",
@@ -1852,7 +1852,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.4,
+  "kb": 87.3,
   "thing": "stall",
   "variant": "blue",
   "what": "blue stall (small roadside stall: counter, striped awning, goods on top)",
@@ -1879,7 +1879,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.4,
+  "kb": 87.3,
   "thing": "stall",
   "variant": "green",
   "what": "green stall (small roadside stall: counter, striped awning, goods on top)",
@@ -2053,7 +2053,7 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 40.0,
+  "kb": 39.9,
   "thing": "press",
   "variant": "cast",
   "what": "cast press (hydraulic press / moulding frame with a block under it)",
@@ -2077,7 +2077,7 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 40.0,
+  "kb": 39.9,
   "thing": "press",
   "variant": "green",
   "what": "green press (hydraulic press / moulding frame with a block under it)",
@@ -2101,7 +2101,7 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 40.0,
+  "kb": 39.9,
   "thing": "press",
   "variant": "red",
   "what": "red press (hydraulic press / moulding frame with a block under it)",
@@ -2125,7 +2125,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.2,
+  "kb": 51.1,
   "thing": "pots",
   "variant": "clay",
   "what": "clay pots (group of terracotta pots with green plants)",
@@ -2153,7 +2153,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.3,
+  "kb": 51.1,
   "thing": "pots",
   "variant": "brass",
   "what": "brass pots (group of terracotta pots with green plants)",
@@ -2181,7 +2181,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.3,
+  "kb": 51.1,
   "thing": "pots",
   "variant": "steel",
   "what": "steel pots (group of terracotta pots with green plants)",
@@ -2403,7 +2403,7 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 137.0,
+  "kb": 136.7,
   "thing": "tempo",
   "variant": "yellow",
   "what": "yellow tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2427,7 +2427,7 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 137.0,
+  "kb": 136.9,
   "thing": "tempo",
   "variant": "blue",
   "what": "blue tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2451,7 +2451,7 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 137.0,
+  "kb": 136.9,
   "thing": "tempo",
   "variant": "green",
   "what": "green tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2568,7 +2568,7 @@
    0.12
   ],
   "tris": 1440,
-  "kb": 29.1,
+  "kb": 28.9,
   "thing": "board",
   "variant": "white",
   "what": "white board (chalkboard / notice board on a stand with short text)",
@@ -2670,7 +2670,7 @@
    0.14
   ],
   "tris": 4588,
-  "kb": 65.3,
+  "kb": 65.1,
   "thing": "sign",
   "variant": "blue",
   "what": "blue sign (sign board on two posts with short text)",
@@ -2694,7 +2694,7 @@
    0.14
   ],
   "tris": 4588,
-  "kb": 65.3,
+  "kb": 65.1,
   "thing": "sign",
   "variant": "green",
   "what": "green sign (sign board on two posts with short text)",
@@ -2718,7 +2718,7 @@
    0.14
   ],
   "tris": 4588,
-  "kb": 65.3,
+  "kb": 65.1,
   "thing": "sign",
   "variant": "red",
   "what": "red sign (sign board on two posts with short text)",
@@ -2976,7 +2976,7 @@
    0.27
   ],
   "tris": 2058,
-  "kb": 24.8,
+  "kb": 24.6,
   "thing": "bucket",
   "variant": "steel",
   "what": "steel bucket (bucket)",
@@ -3000,7 +3000,7 @@
    0.27
   ],
   "tris": 2058,
-  "kb": 24.8,
+  "kb": 24.7,
   "thing": "bucket",
   "variant": "red",
   "what": "red bucket (bucket)",
@@ -3024,7 +3024,7 @@
    0.27
   ],
   "tris": 2058,
-  "kb": 24.8,
+  "kb": 24.7,
   "thing": "bucket",
   "variant": "blue",
   "what": "blue bucket (bucket)",
@@ -3048,7 +3048,7 @@
    0.27
   ],
   "tris": 2058,
-  "kb": 24.6,
+  "kb": 24.5,
   "thing": "bucket",
   "variant": "wood",
   "what": "wood bucket (bucket)",
@@ -3136,7 +3136,7 @@
    0.47
   ],
   "tris": 8828,
-  "kb": 112.2,
+  "kb": 112.0,
   "thing": "shelf",
   "variant": "steel",
   "what": "steel shelf (rack / shelf full of goods (colour = the goods))",
@@ -3243,7 +3243,7 @@
    2.79
   ],
   "tris": 13840,
-  "kb": 175.1,
+  "kb": 174.9,
   "thing": "truck",
   "variant": "red",
   "what": "red truck (goods truck)",
@@ -3617,7 +3617,7 @@
    0.16
   ],
   "tris": 2280,
-  "kb": 30.9,
+  "kb": 30.7,
   "thing": "clock",
   "variant": "red",
   "what": "red clock (round clock / clockwork timer (on a stand))",
@@ -3745,7 +3745,7 @@
    0.62
   ],
   "tris": 1880,
-  "kb": 33.7,
+  "kb": 33.6,
   "thing": "coffin",
   "variant": "dark",
   "what": "dark coffin (wooden coffin)",
@@ -3769,7 +3769,7 @@
    0.62
   ],
   "tris": 1880,
-  "kb": 33.7,
+  "kb": 33.6,
   "thing": "coffin",
   "variant": "black",
   "what": "black coffin (wooden coffin)",
@@ -3895,7 +3895,7 @@
    1.4
   ],
   "tris": 10252,
-  "kb": 132.3,
+  "kb": 132.2,
   "thing": "auto_rickshaw",
   "variant": "green",
   "what": "green auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -3919,7 +3919,7 @@
    1.4
   ],
   "tris": 10252,
-  "kb": 132.3,
+  "kb": 132.1,
   "thing": "auto_rickshaw",
   "variant": "yellow",
   "what": "yellow auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -4036,7 +4036,7 @@
    0.55
   ],
   "tris": 1996,
-  "kb": 33.7,
+  "kb": 33.5,
   "thing": "plastic_chair",
   "variant": "white",
   "what": "white plastic chair (plastic chair (red / blue / white))",
@@ -4523,7 +4523,7 @@
    1.17
   ],
   "tris": 3632,
-  "kb": 53.2,
+  "kb": 53.3,
   "thing": "ceiling_fan",
   "variant": "white",
   "what": "white ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -4664,7 +4664,7 @@
    0.36
   ],
   "tris": 3436,
-  "kb": 47.6,
+  "kb": 47.7,
   "thing": "pooja_shelf",
   "variant": "wood",
   "what": "wood pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -4690,7 +4690,7 @@
    0.36
   ],
   "tris": 3436,
-  "kb": 47.8,
+  "kb": 47.9,
   "thing": "pooja_shelf",
   "variant": "white",
   "what": "white pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -4972,7 +4972,7 @@
    0.78
   ],
   "tris": 2364,
-  "kb": 28.0,
+  "kb": 27.9,
   "thing": "matka",
   "variant": "clay",
   "what": "clay matka (clay water pot (matka) on an iron stand)",
@@ -5020,7 +5020,7 @@
    0.78
   ],
   "tris": 2364,
-  "kb": 28.0,
+  "kb": 27.9,
   "thing": "matka",
   "variant": "painted",
   "what": "painted matka (clay water pot (matka) on an iron stand)",
@@ -5044,7 +5044,7 @@
    0.76
   ],
   "tris": 13936,
-  "kb": 171.5,
+  "kb": 171.1,
   "thing": "sweets_counter",
   "variant": "pink",
   "what": "pink sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -5071,7 +5071,7 @@
    0.76
   ],
   "tris": 13936,
-  "kb": 171.5,
+  "kb": 171.2,
   "thing": "sweets_counter",
   "variant": "glass",
   "what": "glass sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -5098,7 +5098,7 @@
    0.76
   ],
   "tris": 13936,
-  "kb": 171.5,
+  "kb": 171.4,
   "thing": "sweets_counter",
   "variant": "wood",
   "what": "wood sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -5330,7 +5330,7 @@
    0.87
   ],
   "tris": 3130,
-  "kb": 48.7,
+  "kb": 48.8,
   "thing": "school_bench",
   "variant": "wood",
   "what": "wood school bench (school desk-bench with a book and pencil box)",
@@ -5353,7 +5353,7 @@
    0.87
   ],
   "tris": 3130,
-  "kb": 48.7,
+  "kb": 48.8,
   "thing": "school_bench",
   "variant": "green",
   "what": "green school bench (school desk-bench with a book and pencil box)",
@@ -5376,7 +5376,7 @@
    0.87
   ],
   "tris": 3130,
-  "kb": 48.7,
+  "kb": 48.8,
   "thing": "school_bench",
   "variant": "blue",
   "what": "blue school bench (school desk-bench with a book and pencil box)",
@@ -5471,7 +5471,7 @@
    0.76
   ],
   "tris": 4508,
-  "kb": 73.9,
+  "kb": 74.0,
   "thing": "fridge",
   "variant": "retro_mint",
   "what": "retro_mint fridge (refrigerator with a note on the door)",
@@ -5495,7 +5495,7 @@
    0.76
   ],
   "tris": 4508,
-  "kb": 73.8,
+  "kb": 73.9,
   "thing": "fridge",
   "variant": "white",
   "what": "white fridge (refrigerator with a note on the door)",
@@ -5519,7 +5519,7 @@
    0.76
   ],
   "tris": 4508,
-  "kb": 73.9,
+  "kb": 73.8,
   "thing": "fridge",
   "variant": "red",
   "what": "red fridge (refrigerator with a note on the door)",
@@ -5543,7 +5543,7 @@
    0.76
   ],
   "tris": 4508,
-  "kb": 73.9,
+  "kb": 74.0,
   "thing": "fridge",
   "variant": "steel",
   "what": "steel fridge (refrigerator with a note on the door)",
@@ -5613,7 +5613,7 @@
    0.67
   ],
   "tris": 11540,
-  "kb": 157.7,
+  "kb": 157.8,
   "thing": "kitchen_counter",
   "variant": "wood",
   "what": "wood kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -5660,7 +5660,7 @@
    0.4
   ],
   "tris": 12560,
-  "kb": 232.3,
+  "kb": 232.4,
   "thing": "bookshelf",
   "variant": "white",
   "what": "white bookshelf (bookshelf full of books)",
@@ -5684,7 +5684,7 @@
    0.8
   ],
   "tris": 7804,
-  "kb": 97.4,
+  "kb": 97.2,
   "thing": "bar_counter",
   "variant": "wood",
   "what": "wood bar counter (diner counter with stools, pie dome and bottles)",
@@ -5900,7 +5900,7 @@
    0.24
   ],
   "tris": 804,
-  "kb": 15.0,
+  "kb": 15.1,
   "thing": "gift_box",
   "variant": "red",
   "what": "red gift box (wrapped gift box with a ribbon)",
@@ -5928,7 +5928,7 @@
    0.24
   ],
   "tris": 804,
-  "kb": 15.0,
+  "kb": 15.1,
   "thing": "gift_box",
   "variant": "blue",
   "what": "blue gift box (wrapped gift box with a ribbon)",
@@ -5956,7 +5956,7 @@
    0.24
   ],
   "tris": 804,
-  "kb": 15.0,
+  "kb": 15.1,
   "thing": "gift_box",
   "variant": "green",
   "what": "green gift box (wrapped gift box with a ribbon)",
@@ -5984,7 +5984,7 @@
    0.24
   ],
   "tris": 804,
-  "kb": 15.0,
+  "kb": 15.1,
   "thing": "gift_box",
   "variant": "gold",
   "what": "gold gift box (wrapped gift box with a ribbon)",
@@ -6039,7 +6039,7 @@
    0.06
   ],
   "tris": 1012,
-  "kb": 21.6,
+  "kb": 21.4,
   "thing": "packet",
   "variant": "blue",
   "what": "blue packet (product packet (label = the product))",
@@ -6218,7 +6218,7 @@
    0.06
   ],
   "tris": 5426,
-  "kb": 159.3,
+  "kb": 159.1,
   "thing": "garland",
   "variant": "rose",
   "what": "rose garland (marigold flower garland (mala))",
@@ -6621,7 +6621,7 @@
    0.71
   ],
   "tris": 6114,
-  "kb": 86.2,
+  "kb": 86.3,
   "thing": "pachinko",
   "variant": "blue",
   "what": "blue pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -6646,7 +6646,7 @@
    0.9
   ],
   "tris": 2800,
-  "kb": 52.4,
+  "kb": 52.5,
   "thing": "cubicle",
   "variant": "grey",
   "what": "grey cubicle (office cubicle: partition walls, desk, computer)",
@@ -6670,7 +6670,7 @@
    0.9
   ],
   "tris": 2800,
-  "kb": 52.4,
+  "kb": 52.5,
   "thing": "cubicle",
   "variant": "blue",
   "what": "blue cubicle (office cubicle: partition walls, desk, computer)",
@@ -6694,7 +6694,7 @@
    0.9
   ],
   "tris": 2800,
-  "kb": 52.4,
+  "kb": 52.5,
   "thing": "cubicle",
   "variant": "beige",
   "what": "beige cubicle (office cubicle: partition walls, desk, computer)",
@@ -6718,7 +6718,7 @@
    0.77
   ],
   "tris": 13212,
-  "kb": 175.9,
+  "kb": 175.8,
   "thing": "vending_machine",
   "variant": "red",
   "what": "red vending machine (glowing drinks vending machine)",
@@ -6741,7 +6741,7 @@
    0.77
   ],
   "tris": 13212,
-  "kb": 175.7,
+  "kb": 175.6,
   "thing": "vending_machine",
   "variant": "blue",
   "what": "blue vending machine (glowing drinks vending machine)",
@@ -6788,7 +6788,7 @@
    0.27
   ],
   "tris": 2352,
-  "kb": 27.7,
+  "kb": 27.4,
   "thing": "maneki_neko",
   "variant": "gold",
   "what": "gold maneki neko (lucky waving cat figurine)",

@@ -540,6 +540,71 @@ def foliage_tone(g, rnd, pick, zlo, zhi, axis=(0.0, 0.0), dither=0.0, inward=0.4
     return tone
 
 
+def blob(g, rnd, c, R, sc, m, sub=3, amp=(0.09, 0.045), freq=(1.3, 2.9), flat=0.55):
+    """one soft leaf mass in ONE material (the sun and the soft shadows do the gradient; no per-face tones = no camo):
+    a low-frequency lumpy icosphere with a flattened underside. Returns shape(d) -> surface point for direction d."""
+    off = [Vector((rnd.uniform(0, 90), rnd.uniform(0, 90), rnd.uniform(0, 90))) for _ in amp]
+    c = Vector(c)
+    zf = -flat * R * sc[2]
+
+    def shape(d):
+        e = sum(a * noise.noise(d * f + o) for a, f, o in zip(amp, freq, off))
+        q = Vector((d.x * sc[0], d.y * sc[1], d.z * sc[2])) * (R * (1 + e))
+        if q.z < zf:
+            q.z = zf + (q.z - zf) * 0.5
+        return c + q
+    res = bmesh.ops.create_icosphere(g.bm, subdivisions=sub, radius=1.0, matrix=Matrix.Identity(4))
+    for v in res["verts"]:
+        v.co = shape(v.co.normalized())
+    g.paint(list({f for v in res["verts"] for f in v.link_faces}), m, True)
+    return shape
+
+
+def leaf(g, rnd, p, n, L, m, tilt=(0.55, 1.15), w=0.5, sink=0.22):
+    """one folded leaf card (2 flat triangles) rooted just under the surface at p, leaning out of it (tilt from the normal
+    toward a random tangent): hundreds of them give the canopy its leafy broken edge and a fine leaf texture"""
+    t = n.orthogonal().normalized()
+    t.rotate(Matrix.Rotation(rnd.uniform(0, 6.283), 3, n))
+    a = rnd.uniform(*tilt)
+    d = (n * math.cos(a) + t * math.sin(a)).normalized()
+    s = d.cross(n)
+    s = s.normalized() if s.length > 1e-6 else t.cross(n).normalized()
+    up = n - d * n.dot(d)
+    up = up.normalized() if up.length > 1e-6 else n
+    b = p - n * sink * L
+    W = w * L
+    mid = b + d * 0.42 * L
+    vs = [g.bm.verts.new(b), g.bm.verts.new(mid + s * W / 2 - up * W * 0.22), g.bm.verts.new(b + d * L), g.bm.verts.new(mid - s * W / 2 - up * W * 0.22)]
+    g.paint([g.bm.faces.new((vs[0], vs[1], vs[2])), g.bm.faces.new((vs[0], vs[2], vs[3]))], m, smooth=False, fixed=True)
+
+
+def inside_any(p, others, k=0.97):
+    for c, R, sc in others:
+        q = p - c
+        if Vector((q.x / (R * sc[0]), q.y / (R * sc[1]), q.z / (R * sc[2]))).length < k:
+            return True
+    return False
+
+
+def leaves_on(g, rnd, shape, c, R, sc, L, tone, others, dens=4.0, down=-0.35, cap=900, sizes=(0.75, 1.25)):
+    """leaf cards over one mass (skips the underside and spots buried in a neighbour mass); tone(p, n) -> material"""
+    area = 4 * math.pi * R * R * (sc[0] * sc[1] + sc[0] * sc[2] + sc[1] * sc[2]) / 3
+    n = min(cap, int(dens * area / (L * L)))
+    rot = Euler((rnd.uniform(0, 6.3), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3))).to_matrix()
+    out = 0
+    for d in fib(n):
+        d = (rot @ d + Vector((rnd.gauss(0, 0.05), rnd.gauss(0, 0.05), rnd.gauss(0, 0.05)))).normalized()
+        if d.z < down:
+            continue
+        p = shape(d)
+        if others and inside_any(p, others):
+            continue
+        nn = Vector((d.x / sc[0], d.y / sc[1], d.z / sc[2])).normalized()
+        leaf(g, rnd, p, nn, L * rnd.uniform(*sizes), tone(p, nn))
+        out += 1
+    return out
+
+
 def limb(g, a, b, r0, r1, m, seg=6, lift=0.12, cm=None, rnd=None):
     a, b = Vector(a), Vector(b)
     L = (b - a).length
@@ -581,17 +646,32 @@ def broadleaf(v):
     zlo = min(c.z - R * s[2] * 0.6 for c, R, s in masses)
     zhi = max(c.z + R * s[2] for c, R, s in masses)
     names, wts = list(hues), [hues[k] for k in hues]
-    for i, (c, R, sc) in enumerate(masses):
+    # canopy: every mass ONE material (no painted camo); a dark core blob in the middle shows through the sky gaps; the
+    # leafy edge and the fine leaf texture come from leaf cards; hue per mass (autumn: orange / yellow / red clumps,
+    # green ones low and inside); leaves lighter toward the sunlit top
+    cxy = Vector((sum(c.x for c, _, _ in masses) / len(masses), sum(c.y for c, _, _ in masses) / len(masses), 0))
+    green_low = "olive" in P
+    blob(g, rnd, (cxy.x, cxy.y, zlo + 0.45 * (zhi - zlo)), 0.5 * rm, (1.15 if not birch else 0.8, 1.1 if not birch else 0.8, 1.5 if birch else 1.0),
+         (P["olive"] if green_low else P[names[0]])[0], sub=3, flat=0.3)
+    shrink = 0.9
+    body = [(c, R * shrink, sc) for c, R, sc in masses]
+    order = sorted(range(len(masses)), key=lambda j: -masses[j][1])
+    Lf = (0.045 if birch else 0.058) * H
+    for i, (c, R, sc) in enumerate(body):
+        hz = (c.z - zlo) / max(zhi - zlo, 1e-3)
         main = names[0] if i == 0 else rnd.choices(names, wts)[0]
+        if green_low and hz < 0.42 and (c.xy - cxy.xy).length < 0.75 * rm and i:
+            main = "olive"
+        kb = 2 if hz > 0.72 else 1
+        shape = blob(g, rnd, c, R, sc, P[main][kb], sub=4 if i in order[:2] else 3)
+        others = [o for j, o in enumerate(body) if j != i]
+        mix = [k for k in names if k != main] or [main]
 
-        def pick(k, cc, main=main):
-            h = main
-            if len(names) > 1 and noise.noise(cc * 1.6 + Vector((i * 7.1, 0, 0))) > 0.3:     # a patch of the next hue inside the mass
-                h = names[(names.index(main) + 1) % len(names)]
-            if "olive" in P and k == 0 and cc.z < zlo + 0.5 * (zhi - zlo) and noise.noise(cc * 2.0 + Vector((0, 5, 0))) > -0.2:
-                return P["olive"][k]
-            return P[h][k]
-        mass(g, rnd, c, R, sc, foliage_tone(g, rnd, pick, zlo, zhi), sub=4)
+        def tone(p, nn, main=main, mix=mix):
+            h = main if rnd.random() < 0.8 else rnd.choice(mix)
+            lv = 0.6 * nn.z + 1.0 * ((p.z - zlo) / max(zhi - zlo, 1e-3) - 0.5) + rnd.gauss(0, 0.2)
+            return P[h][1 if lv < -0.35 else 2 if lv < 0.32 else 3]
+        leaves_on(g, rnd, shape, c, R, sc, Lf, tone, others, dens=3.6, cap=700)
     # trunk (striped bark, darker in the canopy's shade) + primary branches into every mass
     fork = Vector((rnd.uniform(-0.04, 0.04) * W, rnd.uniform(-0.04, 0.04) * D, zb + (0.0 if birch else 0.04) * (zt - zb)))
     lead_top = masses[0][0] if not birch else Vector((masses[-3][0].x * 0.3, masses[-3][0].y * 0.3, zt - 0.08 * H))

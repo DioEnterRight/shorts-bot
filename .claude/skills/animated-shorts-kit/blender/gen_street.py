@@ -374,8 +374,10 @@ def pole(v):
                 P.append(lib.lathe(prof, (x, 0, z + 0.12), glassg if z > 7 else porc, seg=16))
                 P.append(lib.torus(0.041, 0.007, (x, 0, z + 0.169), wire, seg=16, mseg=4))
                 for sy in (-1, 1):
-                    tube(b, [(x, sy * 0.03, z + 0.17), (x, sy * 0.07, z + 0.169), (x, sy * 0.098, z + 0.162), (x, sy * 0.12, z + 0.149),
-                             (x, sy * 0.133, z + 0.13)], 0.0095, line, sides=6)
+                    tube(b, [(x, sy * 0.03, z + 0.17), (x, sy * 0.07, z + 0.169), (x, sy * 0.098, z + 0.162), (x, sy * 0.118, z + 0.148),
+                             (x, sy * 0.131, z + 0.128), (x, sy * 0.138, z + 0.104)], 0.011, line, sides=6)
+                    for q in range(3):   # binding turns on the wire beside the insulator
+                        b.cone((x, sy * (0.052 + 0.012 * q), z + 0.1685), 0.0145, 0.0145, 0.007, wire, seg=8, rot=R90X)
     for i in range(11):   # step bolts, alternating sides
         z = 2.2 + i * 0.4
         s = 1 if i % 2 else -1
@@ -590,7 +592,7 @@ def flagpole(v):
         a = PI / 4 + k * PI / 2
         nut(b, (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.055), 0.012, 0.012, dark)
     b.cone((0.052, 0, 5.98), 0.03, 0.03, 0.016, alu, seg=14, rot=R90X)   # pulley sheave
-    X0, Z0, Wc, Hc = 0.1, 4.79, 1.66, 1.12
+    X0, Z0, Wc, Hc = 0.1, 4.7, 1.82, 1.21
     ZC = 1.38   # cleat height
     # halyard: free run straight down (front), flag run over the sheave to the top snap hook, from the bottom hook to the cleat
     tube(b, [(0.074, -0.016, 5.985), (0.074, -0.017, 4.2), (0.07, -0.018, ZC + 0.09)], 0.0105, rope, sides=6)
@@ -612,7 +614,7 @@ def flagpole(v):
     # cloth: 2.5 diagonal folds whose depth grows from the hoist, a trailing-edge kick and a drooping fly corner
     def pos(u, w):
         ph = 2 * PI * (2.5 * u - 0.6 * w) + 0.6
-        amp = 0.068 * u ** 0.6
+        amp = 0.08 * u ** 0.6
         kick = 0.022 * max(0.0, (u - 0.78) / 0.22) ** 2
         y = amp * math.sin(ph) + kick * (1 if math.sin(ph) >= 0 else 0.4)
         x = X0 + Wc * u - 0.035 * u * (1 - math.cos(ph)) * 0.5
@@ -635,7 +637,7 @@ def flagpole(v):
     cloth(b, nx, nz, pos, matf, diag=diag)
     if v.get("chakra"):   # navy wheel laid onto both faces of the white band
         navy = M(v["chakra"], 0.55)
-        R = 0.15
+        R = 0.165
 
         def on(du, dw, side):
             p = Vector(pos(0.5 + du / Wc, 0.5 + dw / Hc))
@@ -803,14 +805,14 @@ def signal(v):
     redg = M("#7a1a12", 0.06, 0.1)
     P = [lib.box((0.34, 0.16, 0.16), (0, 0, 0.08), conc, 0.02)]
     b = lib.Bm()
-    chamf_post(b, 0.16, 1.3, 0.075, 0.073, 0.015, black)
-    chamf_post(b, 1.3, 4.72, 0.073, 0.062, 0.014, white)
-    sqf(b, 4.72, 4.75, 0.072, 0.072, black)
-    sqf(b, 4.75, 4.84, 0.072, 0.022, black)
+    chamf_post(b, 0.16, 1.3, 0.086, 0.084, 0.017, black)
+    chamf_post(b, 1.3, 4.72, 0.084, 0.072, 0.016, white)
+    sqf(b, 4.72, 4.75, 0.082, 0.082, black)
+    sqf(b, 4.75, 4.84, 0.082, 0.026, black)
     P.append(lib.lathe([(0.03, 4.83), (0.036, 4.86), (0.02, 4.88), (0.034, 4.905), (0.034, 4.93), (0.012, 4.955), (0, 4.96)], (0, 0, 0), black, seg=16))
     b.cone((0, 0, 4.98), 0.012, 0.0, 0.04, black, seg=8)
     # arm: pivot on the post front, blade tapering toward the pivot, lowered th = -35 deg
-    Z, PY = 4.36, -0.088
+    Z, PY = 4.36, -0.098
     th = math.radians(-35)
     d, nn = (math.cos(th), math.sin(th)), (-math.sin(th), math.cos(th))
     W = lambda r, h: (r * d[0] + h * nn[0], Z + r * d[1] + h * nn[1])
@@ -862,22 +864,22 @@ def signal(v):
         b.cube((-0.28 + k * 0.045, 0, PZ + 0.014), (0.022, 0.14, 0.012), steel)
     tube(b, [(-0.07, 0.0, PZ - 0.36), (-0.27, 0.0, PZ - 0.01)], 0.014, iron, sides=6)
     for s in (-1, 1):
-        b.cube((-0.2, s * 0.062, (0.16 + PZ) / 2), (0.04, 0.014, PZ - 0.16), iron)
-        tube(b, [(-0.2, s * 0.062, PZ), (-0.2, s * 0.062, PZ + 0.14)], 0.012, iron, sides=6)
-    for k in range(13):
-        z = 0.42 + k * 0.28
-        tube(b, [(-0.2, -0.056, z), (-0.2, 0.056, z)], 0.016, steel, sides=6)
+        b.cube((-0.215, s * 0.064, (0.16 + PZ) / 2), (0.048, 0.022, PZ - 0.16), iron)
+        tube(b, [(-0.215, s * 0.064, PZ), (-0.215, s * 0.064, PZ + 0.16)], 0.014, iron, sides=6)
+    for k in range(12):
+        z = 0.45 + k * 0.3
+        tube(b, [(-0.215, -0.056, z), (-0.215, 0.056, z)], 0.021, steel, sides=6)
     for z in (1.0, 2.2, 3.3):
         for s in (-1, 1):
-            b.cube((-0.135, s * 0.062, z), (0.11, 0.02, 0.03), iron)
+            b.cube((-0.14, s * 0.064, z), (0.12, 0.022, 0.034), iron)
     # balance lever + weight at the foot, operating rod up to the arm
-    b.cone((0.075, 0, 0.9), 0.03, 0.03, 0.08, iron, seg=12, rot=R90X)
+    b.cone((0.085, 0, 0.9), 0.03, 0.03, 0.08, iron, seg=12, rot=R90X)
     b.cube((0.25, 0, 0.9), (0.36, 0.025, 0.03), iron)
     b.cone((0.42, 0, 0.9), 0.07, 0.07, 0.05, iron, seg=18, rot=R90X)
     ax, az = W(0.26, 0)
-    tube(b, [(0.11, -0.04, 0.92), (0.11, -0.09, 3.6), (ax, PY + 0.02, az)], 0.008, steel, sides=5)
+    tube(b, [(0.12, -0.04, 0.92), (0.12, -0.1, 3.6), (ax, PY + 0.02, az)], 0.009, steel, sides=5)
     for z in (1.8, 3.0):
-        b.cube((0.09, -0.07, z), (0.05, 0.05, 0.02), iron)
+        b.cube((0.1, -0.075, z), (0.05, 0.05, 0.02), iron)
     P.append(b.obj("signal_parts"))
     return lib.join(P, "signal")
 
@@ -1009,22 +1011,22 @@ def bunting(v):
 
     b = lib.Bm()
     for a, c in zip(ties, ties[1:]):   # cord: one tube per swag (kinks at the ties)
-        tube(b, [(a + (c - a) * k / 24, 0, cz(a + (c - a) * k / 24)) for k in range(25)], 0.014, rope, sides=6)
+        tube(b, [(a + (c - a) * k / 24, 0, cz(a + (c - a) * k / 24)) for k in range(25)], 0.018, rope, sides=7)
     for s in (-1, 1):   # end loops
         tube(b, [(s * 2.985 + 0.032 * math.cos(2 * PI * k / 14), 0, Z0 + 0.032 * math.sin(2 * PI * k / 14)) for k in range(15)], 0.008, ring, sides=5)
     for x in ties[1:3]:   # hanging rings at the middle ties
         tube(b, [(x + 0.022 * math.cos(2 * PI * k / 12), 0, Z0 + 0.024 + 0.022 * math.sin(2 * PI * k / 12)) for k in range(13)], 0.007, ring, sides=5)
         b.uvs((x, 0, Z0), 0.022, rope, seg=8, rings=5, scale=(1.3, 1, 1))   # knot
-    hw, L = 0.1, 0.235
+    hw, L = 0.116, 0.262
     i = 0
     for a, c in zip(ties, ties[1:]):
-        for t0 in (0.11, 0.305, 0.5, 0.695, 0.89):
+        for t0 in (0.075, 0.2175, 0.36, 0.5, 0.64, 0.7825, 0.925):
             x = a + (c - a) * t0
             m = cols[i % len(cols)]
             i += 1
-            fl = rnd.uniform(0.025, 0.05) * (1 if i % 2 else -1)
-            tw = rnd.uniform(-0.03, 0.03)
-            sway = rnd.uniform(-0.03, 0.03)
+            fl = rnd.uniform(0.02, 0.048) * (1 if i % 2 else -1)
+            tw = rnd.uniform(-0.035, 0.035)
+            sway = rnd.uniform(-0.045, 0.045)
             rows = []
             for j in range(5):
                 tt = j / 5
