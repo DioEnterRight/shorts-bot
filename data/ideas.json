@@ -1983,6 +1983,24 @@
       "video_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
       "status": "produced",
       "created": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
+      "question": "Why did a man spend months making paper trees that smelled like pine?",
+      "hook": "He spent his winter soaking paper pine trees in chemicals while his neighbors mocked him.",
+      "angle": "The story of the Little Trees car freshener, starting from an encounter with a smelly milk truck to a global empire.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-000932-en-little-trees-car-freshener",
+      "status": "produced",
+      "created": "2026-12-07T02:15+05:30"
     }
   ],
   "backlog": [
@@ -2375,36 +2393,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
-      "title": "The Invention of the Little Tree Car Freshener",
-      "question": "Why did a man spend months making paper trees that smelled like pine?",
-      "hook": "He spent his winter soaking paper pine trees in chemicals while his neighbors mocked him.",
-      "angle": "The story of the Little Trees car freshener, starting from an encounter with a smelly milk truck to a global empire.",
-      "why_care": "It demonstrates how solving a very specific, everyday annoyance can lead to a massive business empire.",
-      "payoff": "Today, those same neighbors have his cardboard trees hanging in almost every car they own.",
-      "visual_moments": [
-        "A milk truck driver complaining to a chemist about spilled milk, surrounded by a green cartoon stink cloud.",
-        "The chemist dipping small cardboard trees into test tubes while others laugh at his 'paper forest'.",
-        "A busy 1950s street where every single car has a bright little tree hanging from the rearview mirror."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "The Accidental Empire",
-      "hook_type": "story",
-      "research_basis": "History of Julius Sämann and the Car-Freshner Corporation.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
