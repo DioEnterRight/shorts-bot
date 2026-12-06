@@ -1,50 +1,59 @@
-// ENGINE look/reelEnv: 'reel' style image-based light. A small procedural sky (zenith -> horizon -> ground gradient, a hot
-// sun disc, a few soft cloud panels) is pre-filtered once per time of day (PMREM, synchronous: no async load in Remotion)
-// and set as scene.environment, so glossy paint, gold and glass of the Blender library get real reflections and the
-// soft sky fill the reels have. Kit style never mounts this.
+// ENGINE look/reelEnv: 'reel' style image-based light. A real CC0 Poly Haven HDRI per time of day (public/textures/hdri,
+// SOURCES.md; picked with the polyhaven-hdri-showcase skill) is pre-filtered once (PMREM) and set as scene.environment, so
+// glossy paint, gold and glass of the Blender library reflect a real sky and get its soft fill (the reels are lit like
+// this). The HDRI is turned so its sun sits where the kit's key light is. The visible sky stays the reel sky dome
+// (places.tsx ReelSky). Kit style never mounts this.
 import React from 'react';
 import * as THREE from 'three';
-import {useThree} from '@react-three/fiber';
-import {LOOK_LIGHTS, LOOK_SKY, type Tod} from './look';
+import {useThree, useLoader} from '@react-three/fiber';
+import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
+import {staticFile} from 'remotion';
+import {LOOK_LIGHTS, type Tod} from './look';
 
-const cache = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.Texture>>();   // per renderer: a dissolve mounts a second canvas
-const V = new THREE.Vector3();
+/** time of day -> HDRI file (public/textures/hdri/<id>.hdr) + strength */
+const HDRI: Record<string, [string, number]> = {
+  day: ['kloofendal_48d_partly_cloudy_puresky', 0.75], storm: ['kloofendal_48d_partly_cloudy_puresky', 0.45],
+  golden: ['venice_sunset', 0.8], sunset: ['venice_sunset', 0.8], dusk: ['venice_sunset', 0.55], fire: ['venice_sunset', 0.6],
+  snow_day: ['snowy_park_01', 0.8],
+  night: ['moonless_golf', 1.4], moon_snow: ['moonless_golf', 1.4], festive_night: ['moonless_golf', 1.2], neon_night: ['moonless_golf', 1.2],
+  candle: ['moonless_golf', 1.0], space: ['moonless_golf', 0.8],
+  interior: ['studio_small_09', 0.6], indoor: ['studio_small_09', 0.6], workshop: ['studio_small_09', 0.55], tech_white: ['studio_small_09', 0.8],
+};
+export const hdriOf = (tod: Tod) => HDRI[tod] ?? HDRI.day;
 
-function buildEnv(gl: THREE.WebGLRenderer, tod: Tod): THREE.Texture {
-  const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day, S = LOOK_SKY[tod] ?? LOOK_SKY.day;
-  const zen = new THREE.Color(S.stops[0][1]), hor = new THREE.Color(S.stops[S.stops.length - 1][1]), gnd = new THREE.Color(L.groundFill);
-  const sc = new THREE.Scene();
-  // sky dome: per-vertex gradient (soft horizon band = the bright rim on every rounded toy surface)
-  const g = new THREE.SphereGeometry(40, 48, 24), pos = g.attributes.position, col: number[] = [], c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / 40;
-    if (y >= 0) c.copy(hor).lerp(zen, Math.pow(y, 0.55)); else c.copy(hor).lerp(gnd, Math.min(1, -y * 3)).multiplyScalar(0.55);
-    col.push(c.r, c.g, c.b);
+const cache = new WeakMap<THREE.WebGLRenderer, Map<string, {tex: THREE.Texture; sunAz: number}>>();   // per renderer: a dissolve mounts a second canvas
+
+/** azimuth phi = atan2(z, x) of the brightest texel in the upper half = the HDRI's sun (three's equirect: u = phi / 2pi + 0.5) */
+function sunAzimuth(t: THREE.DataTexture): number {
+  const {width: w, height: h, data} = t.image as {width: number; height: number; data: Float32Array | Uint16Array};
+  const f = data instanceof Uint16Array ? THREE.DataUtils.fromHalfFloat : (x: number) => x;
+  let best = -1, bu = 0;
+  for (let y = 0; y < h / 2; y += 2) for (let x = 0; x < w; x += 2) {
+    const i = (y * w + x) * 4, l = f(data[i]) * 0.2126 + f(data[i + 1]) * 0.7152 + f(data[i + 2]) * 0.0722;
+    if (l > best) { best = l; bu = x / w; }
   }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  sc.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide, depthWrite: false})));
-  // the sun: small and hot, so the highlight on gold / paint is a crisp spot, not a wash
-  V.set(L.sunOff[0], L.sunOff[1], L.sunOff[2]).normalize();
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 8), new THREE.MeshBasicMaterial({color: new THREE.Color(L.sun).multiplyScalar(tod === 'night' ? 6 : 28)}));
-  sun.position.copy(V).multiplyScalar(34); sc.add(sun);
-  // soft cloud / softbox panels: long gentle streaks on cylinders (boilers, car bodies) like the reels' studio-ish gloss
-  const cloud = new THREE.MeshBasicMaterial({color: new THREE.Color('#ffffff').multiplyScalar(tod === 'night' ? 0.25 : 1.6), side: THREE.DoubleSide});
-  for (const [az, el, w, h] of [[2.4, 0.35, 18, 6], [-1.9, 0.5, 14, 5], [0.6, 1.1, 22, 9]] as [number, number, number, number][]) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), cloud);
-    p.position.set(Math.sin(az) * Math.cos(el) * 36, Math.sin(el) * 36, Math.cos(az) * Math.cos(el) * 36); p.lookAt(0, 0, 0); sc.add(p);
-  }
-  const pm = new THREE.PMREMGenerator(gl), rt = pm.fromScene(sc, 0.03);
-  pm.dispose(); sc.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
-  return rt.texture;
+  return (bu - 0.5) * 2 * Math.PI;
 }
 
 /** mount inside the canvas (reel style only): sets scene.environment for this time of day */
-export const ReelEnv: React.FC<{tod: Tod; intensity?: number}> = ({tod, intensity = 0.85}) => {
+export const ReelEnv: React.FC<{tod: Tod}> = ({tod}) => {
   const {gl, scene} = useThree();
+  const [id, k] = hdriOf(tod);
+  const src = useLoader(HDRLoader, staticFile(`textures/hdri/${id}.hdr`)) as THREE.DataTexture;
   React.useLayoutEffect(() => {
     if (!cache.has(gl)) cache.set(gl, new Map());
-    const own = cache.get(gl)!; if (!own.has(tod)) own.set(tod, buildEnv(gl, tod));
-    scene.environment = own.get(tod)!; (scene as any).environmentIntensity = intensity;
-  }, [gl, scene, tod, intensity]);
+    const own = cache.get(gl)!;
+    if (!own.has(id)) {
+      src.mapping = THREE.EquirectangularReflectionMapping;
+      const pm = new THREE.PMREMGenerator(gl), rt = pm.fromEquirectangular(src); pm.dispose();
+      own.set(id, {tex: rt.texture, sunAz: sunAzimuth(src)});
+    }
+    const e = own.get(id)!, L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day;
+    // turn the HDRI about Y so its sun lands on the kit's key light direction (sunOff), keeping shadows and reflections in agreement
+    // (a Y rotation by r moves an env direction's phi to phi - r, so r = phi_sun - phi_key)
+    const keyAz = Math.atan2(L.sunOff[2], L.sunOff[0]);
+    scene.environment = e.tex; (scene as any).environmentIntensity = k;
+    (scene as any).environmentRotation?.set(0, e.sunAz - keyAz, 0);
+  }, [gl, scene, tod, id, k, src]);
   return null;
 };

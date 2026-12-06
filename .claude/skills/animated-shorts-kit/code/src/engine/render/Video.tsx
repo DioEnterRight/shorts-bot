@@ -108,7 +108,7 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
       {L.fog && <fog attach="fog" args={REEL ? [REEL_SKY[tod]?.[2] ?? L.fog[0], L.fog[1] * 4, L.fog[2] * 5] : L.fog} />}   {/* reel: light distance haze, not a white-out */}
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
-      {REEL && <ReelEnv tod={tod} />}
+      {REEL && <React.Suspense fallback={null}><ReelEnv tod={tod} /></React.Suspense>}
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
       <group ref={skipRef}><ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" /></group>
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
