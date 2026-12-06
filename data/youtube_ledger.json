@@ -601,6 +601,12 @@
       "video_id": "VS86Bm2g1tc",
       "local_id": "20261206-024752-en-the-two-mint-tip-trick",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T04:08:41+00:00",
+      "video_id": "ab5C54wn9VE",
+      "local_id": "20261206-045600-en-the-deflation-spiral",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -903,6 +909,10 @@
     {
       "ts": "2026-12-06T01:55:25+00:00",
       "local_id": "20261206-024752-en-the-two-mint-tip-trick"
+    },
+    {
+      "ts": "2026-12-06T04:08:41+00:00",
+      "local_id": "20261206-045600-en-the-deflation-spiral"
     }
   ],
   "attempts": [
@@ -1280,6 +1290,11 @@
       "ts": "2026-12-06T01:55:25+00:00",
       "local_id": "20261206-024752-en-the-two-mint-tip-trick",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T04:08:41+00:00",
+      "local_id": "20261206-045600-en-the-deflation-spiral",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1560,5 +1575,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T01:55:25+00:00"
+  "last_reconcile": "2026-12-06T04:08:41+00:00"
 }

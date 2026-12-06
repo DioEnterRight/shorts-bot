@@ -3820,8 +3820,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261206-045600-en-the-deflation-spiral",
-      "status": "queued",
-      "created": "2026-12-06T06:41+05:30"
+      "status": "published",
+      "created": "2026-12-06T06:41+05:30",
+      "slot": "2026-12-06 09:36",
+      "ig_media_id": "18608868490069295",
+      "ig_link": "https://www.instagram.com/reel/Dgl9YpesFrB/",
+      "ig_state": "posted",
+      "yt_video_id": "ab5C54wn9VE",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T09:38+05:30"
     },
     {
       "id": "20261206-075543-en-roman-debt-law",
