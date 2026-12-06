@@ -3929,6 +3929,32 @@
       "yt_video_id": "PFIhyNmIm-4",
       "yt_state": "posted",
       "published_at": "2026-12-06T16:51+05:30"
+    },
+    {
+      "id": "20261206-165518-en-1920s-bucket-shops",
+      "title": "The Fake Stock Market That Stole Millions",
+      "topic": "1920s Bucket Shops",
+      "canonical_en": "Why the 1920s 'Bucket Shop' traders lost everything on fake stock tickers",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "He sold you shares in a company that didn't exist.",
+      "duration": 45.99,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261206-165518-en-1920s-bucket-shops",
+      "status": "queued",
+      "created": "2026-12-06T18:26+05:30"
     }
   ],
   "version": 2,

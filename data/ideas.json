@@ -1911,6 +1911,24 @@
       "video_id": "20261206-121003-en-the-red-flag-act",
       "status": "produced",
       "created": "2026-12-06T14:11+05:30"
+    },
+    {
+      "canonical_en": "Why the 1920s 'Bucket Shop' traders lost everything on fake stock tickers",
+      "question": "How did thousands of people trade stocks in offices that never actually bought a single share?",
+      "hook": "He sold you shares in a company that didn't exist, using a ticker tape that was always ten minutes late.",
+      "angle": "Focuses on the mechanism of 'bucket shops' where the house bet against the customer, rather than traditional fraud.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-165518-en-1920s-bucket-shops",
+      "status": "produced",
+      "created": "2026-12-06T18:26+05:30"
     }
   ],
   "backlog": [
@@ -2393,6 +2411,154 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Pigeon Drop' con and why it still works",
+      "title": "The Oldest Trick In The Book",
+      "question": "How do scammers use a 'found' wallet to steal your entire life savings?",
+      "hook": "You find a bag of money on the street, and that's exactly how you lose your own.",
+      "angle": "Explains the 'Pigeon Drop'—the con where the victim thinks they are stealing from the scammer.",
+      "why_care": "It's a classic con that relies on human greed, not tech.",
+      "payoff": "You weren't the winner of a lucky find; you were the target of a calculated play.",
+      "visual_moments": [
+        "A wallet dropping on the sidewalk",
+        "The victim picking it up and finding 'money' inside",
+        "The scammer appearing to 'share' the loot, then taking the victim's cash as 'collateral'"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Standard police records and historical accounts of the 'Pigeon Drop' con.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "The story of the 'Bank of England' gold reserves during the Blitz",
+      "title": "The Secret Vault Under The Subway",
+      "question": "Where did the UK hide its entire gold reserve when the city was being bombed?",
+      "hook": "The world's largest pile of gold wasn't in a bank—it was under a subway station.",
+      "angle": "Focuses on the logistics and secrecy of the 'Operation Bedrock' move.",
+      "why_care": "It's a high-stakes history story that feels like a heist movie.",
+      "payoff": "They moved 2,000 tons of gold in the dark, and not a single bar went missing.",
+      "visual_moments": [
+        "Gold bars being stacked in a damp, dark subway tunnel",
+        "A map showing the secret train route under London",
+        "A guard standing watch over the gold as a bomb explodes above ground"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Hidden History",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Bank of England archives regarding the evacuation of gold during WWII.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 10,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "Why businesses use 'anchor pricing' to make you buy the middle option",
+      "title": "Why You Always Pick The Middle",
+      "question": "Why do stores put a ridiculously expensive item next to a moderately priced one?",
+      "hook": "You think you're getting a deal, but the store chose your purchase before you even walked in.",
+      "angle": "Explains the 'Decoy Effect' in a simple, visual retail environment.",
+      "why_care": "It makes the viewer feel smarter about their next shopping trip.",
+      "payoff": "You didn't choose the middle option; you were pushed into it by the one you didn't buy.",
+      "visual_moments": [
+        "A customer looking at three sizes of coffee cups",
+        "The price tag of the large cup dropping to make the medium look like a bargain",
+        "A puppet-master hand moving the customer's finger to the middle button"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Business Secrets",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "the_loophole",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Behavioral economics studies on decoy pricing and consumer choice architecture.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "The psychology of why we overspend when using digital wallets vs cash",
+      "title": "Why Your Phone Makes You Poor",
+      "question": "Why does spending $50 on your phone feel like nothing, but handing over $50 in cash feels like a tragedy?",
+      "hook": "You feel a physical pinch when you hand over cash, but your phone is a silent thief.",
+      "angle": "Explains the 'pain of paying' neuro-psychology in the era of contactless payments.",
+      "why_care": "It changes how the viewer views their own spending habits instantly.",
+      "payoff": "The screen doesn't show you the money leaving, because if it did, you'd never press 'buy'.",
+      "visual_moments": [
+        "A brain scan showing the 'pain' center lighting up with cash vs digital",
+        "A person tapping a phone and seeing a digital number drop without feeling the weight of the coins",
+        "A pile of physical coins shrinking vs a digital progress bar"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Money Psychology",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Prelec and Loewenstein (1998) MIT study on the 'pain of paying'.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T18:26+05:30"
     }
   ]
 }
