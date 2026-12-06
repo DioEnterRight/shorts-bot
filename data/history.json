@@ -400,7 +400,8 @@
       "ig_state": "posted",
       "yt_video_id": "SAs2SAVSzf4",
       "yt_state": "posted",
-      "published_at": "2026-11-22T16:08+05:30"
+      "published_at": "2026-11-22T16:08+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261123-044748-en-the-hope-diamond-sent-by-mai",
@@ -3919,8 +3920,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261206-121003-en-the-red-flag-act",
-      "status": "queued",
-      "created": "2026-12-06T14:11+05:30"
+      "status": "published",
+      "created": "2026-12-06T14:11+05:30",
+      "slot": "2026-12-06 16:48",
+      "ig_media_id": "18056323664602686",
+      "ig_link": "https://www.instagram.com/reel/Dgmu8-3zaWx/",
+      "ig_state": "posted",
+      "yt_video_id": "PFIhyNmIm-4",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T16:51+05:30"
     }
   ],
   "version": 2,

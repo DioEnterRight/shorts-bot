@@ -619,6 +619,12 @@
       "video_id": "NU3srGpcrSQ",
       "local_id": "20261206-095459-en-the-green-goods-scam-sawdust",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T11:21:38+00:00",
+      "video_id": "PFIhyNmIm-4",
+      "local_id": "20261206-121003-en-the-red-flag-act",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -933,6 +939,10 @@
     {
       "ts": "2026-12-06T09:08:22+00:00",
       "local_id": "20261206-095459-en-the-green-goods-scam-sawdust"
+    },
+    {
+      "ts": "2026-12-06T11:21:38+00:00",
+      "local_id": "20261206-121003-en-the-red-flag-act"
     }
   ],
   "attempts": [
@@ -1325,6 +1335,11 @@
       "ts": "2026-12-06T09:08:22+00:00",
       "local_id": "20261206-095459-en-the-green-goods-scam-sawdust",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T11:21:38+00:00",
+      "local_id": "20261206-121003-en-the-red-flag-act",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1605,5 +1620,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T09:08:22+00:00"
+  "last_reconcile": "2026-12-06T11:21:38+00:00"
 }
