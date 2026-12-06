@@ -3859,6 +3859,32 @@
       "ig_media_id": "18139331699511487",
       "ig_link": "https://www.instagram.com/reel/DgmN30XSv0Z/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261206-095459-en-the-green-goods-scam-sawdust",
+      "title": "The Perfect Crime Against Greedy People",
+      "topic": "The Green Goods Scam (Sawdust Swindle)",
+      "canonical_en": "The Green Goods Scam (Sawdust Swindle) of the 19th century",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "He sold bags of perfect fake money that turned into sawdust.",
+      "duration": 65.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261206-095459-en-the-green-goods-scam-sawdust",
+      "status": "queued",
+      "created": "2026-12-06T12:07+05:30"
     }
   ],
   "version": 2,
