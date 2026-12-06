@@ -3789,6 +3789,32 @@
       "tag": "vid-20261206-024752-en-the-two-mint-tip-trick",
       "status": "queued",
       "created": "2026-12-06T03:58+05:30"
+    },
+    {
+      "id": "20261206-045600-en-the-deflation-spiral",
+      "title": "Why Cheaper Prices Can Empty a Store",
+      "topic": "The deflation spiral",
+      "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "what_if",
+      "hook_line": "If prices will fall next month, nobody wants to buy today.",
+      "duration": 79.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "mixed",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261206-045600-en-the-deflation-spiral",
+      "status": "queued",
+      "created": "2026-12-06T06:41+05:30"
     }
   ],
   "version": 2,

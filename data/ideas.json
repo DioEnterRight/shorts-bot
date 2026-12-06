@@ -1839,6 +1839,24 @@
       "video_id": "20261206-024752-en-the-two-mint-tip-trick",
       "status": "produced",
       "created": "2026-12-06T03:58+05:30"
+    },
+    {
+      "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",
+      "question": "Why would falling prices make a shop go broke?",
+      "hook": "If prices will fall next month, why would you buy today?",
+      "angle": "A single shopper waits outside a shop as the price sign drops every week, and the whole street copies them. It makes deflation visible without graphs.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-045600-en-the-deflation-spiral",
+      "status": "produced",
+      "created": "2026-12-06T06:41+05:30"
     }
   ],
   "backlog": [
@@ -2321,43 +2339,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",
-      "title": "Why Cheaper Prices Can Empty a Store",
-      "question": "Why would falling prices make a shop go broke?",
-      "hook": "If prices will fall next month, why would you buy today?",
-      "angle": "A single shopper waits outside a shop as the price sign drops every week, and the whole street copies them. It makes deflation visible without graphs.",
-      "why_care": "It answers why 'cheaper' isn't always good, and why governments aim for a little inflation.",
-      "payoff": "The sign kept dropping, and the shopper kept waiting.",
-      "visual_moments": [
-        "A price sign on a loaf of bread dropping week by week while a line of shoppers waits outside",
-        "The baker lays off his helper and the shop shrinks",
-        "A giant empty street with one price sign blinking at zero"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Really Works",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "versus",
-        "hook": "what_if_you",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (the deflation spiral as seen in the 1930s and in Japan)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-05T14:30+05:30"
     }
   ]
 }
