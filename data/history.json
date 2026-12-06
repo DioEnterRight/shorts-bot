@@ -4025,6 +4025,32 @@
       "tag": "vid-20261206-215947-en-operation-fish-britain-s-gol",
       "status": "queued",
       "created": "2026-12-06T23:06+05:30"
+    },
+    {
+      "id": "20261206-230858-hi-re-filling-old-quilts-in-win",
+      "title": "Purani Rajai Wali 🛏️",
+      "topic": "Re-filling old quilts in winter",
+      "canonical_en": "A boy collects old quilts and refills them with fresh cotton in winter, netting ₹17,400 in 45 days",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने पुरानी रजाइयों से 45 दिन में ₹17,400 कमा लिए!",
+      "duration": 71.97,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261206-230858-hi-re-filling-old-quilts-in-win",
+      "status": "queued",
+      "created": "2026-12-07T00:07+05:30"
     }
   ],
   "version": 2,

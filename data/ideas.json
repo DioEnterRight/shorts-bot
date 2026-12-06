@@ -1965,6 +1965,24 @@
       "video_id": "20261206-215947-en-operation-fish-britain-s-gol",
       "status": "produced",
       "created": "2026-12-06T23:06+05:30"
+    },
+    {
+      "canonical_en": "A boy collects old quilts and refills them with fresh cotton in winter, netting ₹17,400 in 45 days",
+      "question": "पुरानी, चपटी रजाइयों से कोई सर्दी में कितना कमा सकता है?",
+      "hook": "इस लड़के ने पुरानी रजाइयों से 45 दिन में ₹17,400 कमा लिए!",
+      "angle": "Winter service business: dhunai/re-filling instead of selling new quilts. Reference R2 (evening/seasonal) with R1 waste-to-product feel.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
+      "status": "produced",
+      "created": "2026-12-07T00:07+05:30"
     }
   ],
   "backlog": [
@@ -2521,6 +2539,450 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
+      "title": "Amla Wali 🟢",
+      "question": "जो आंवला खेत में ₹12 किलो बिकता है, वही दुकान में इतना महँगा क्यों?",
+      "hook": "इस लड़के ने सस्ते आंवले से 40 दिन में ₹31,000 कमा लिए!",
+      "angle": "Buys at the December harvest glut, turns it into candy for kirana and sweet shops. Reference R1 (waste to product).",
+      "why_care": "Amla is cheap right now and shows up as a pricey candy on every counter.",
+      "payoff": "जिसने आंवला 'कड़वा फल' कहा था, उसी ने अपनी चाय के साथ उसकी कैंडी माँगी।",
+      "visual_moments": [
+        "Sacks of green amla in a mandi",
+        "Boiling pan and sugar syrup",
+        "Candy jars lined on a kirana counter"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 250,
+            "unit": "kg candy",
+            "unit_price": 180,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "kirana and sweet shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 4800,
+            "why": "400 kg amla at ₹12"
+          },
+          {
+            "kind": "cost",
+            "amount": 6750,
+            "why": "150 kg sugar at ₹45"
+          },
+          {
+            "kind": "cost",
+            "amount": 2450,
+            "why": "jars and packing"
+          }
+        ],
+        "net": 31000,
+        "context": [
+          {
+            "amount": 12,
+            "why": "mandi price of amla per kg at harvest glut"
+          }
+        ],
+        "stock": {
+          "unit": "kg candy",
+          "total": 250,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "title": "Santre ke Chhilke Wali 🍊",
+      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
+      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
+      "why_care": "Orange season is on, and peels are thrown out of every juice stall.",
+      "payoff": "जिसने कहा था 'कूड़ा उठाएगा', उसी की दुकान से अब छिलके का पाउडर जाता है।",
+      "visual_moments": [
+        "Peels piled outside a juice stall",
+        "Rooftop sheets of drying orange peel",
+        "Herbal-shop shelf filling with packs"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 250,
+            "unit": "kg dried peel",
+            "unit_price": 120,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "herbal and ayurvedic shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "sacks, labour, transport"
+          }
+        ],
+        "net": 24000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
+      "title": "Khali Tin Dabba Wali 🪴",
+      "question": "मिठाई की दुकान के खाली तेल के डब्बे का क्या होता है?",
+      "hook": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
+      "angle": "Buys empties from sweet shops, paints them in bright colours, sells to terrace gardeners. Reference R1.",
+      "why_care": "Empty tins pile up behind every sweet shop and halwai.",
+      "payoff": "जिसने कहा था 'कबाड़ी बनेगा', उसी की छत पर आज उसी का रंगा डब्बा लगा है।",
+      "visual_moments": [
+        "Stack of tins behind a sweet shop",
+        "Brush painting bright colours",
+        "Row of planters on a terrace"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 300,
+            "unit": "planter",
+            "unit_price": 150,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "terrace gardeners"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "300 empty tins at ₹40"
+          },
+          {
+            "kind": "cost",
+            "amount": 4500,
+            "why": "paint and brushes"
+          }
+        ],
+        "net": 28500,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "title": "Chai Patti Wali ☕",
+      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
+      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
+      "why_care": "Chai stalls throw away the leaves every day, and rooftop gardens have become common.",
+      "payoff": "जिसने कहा था 'कचरा बेचेगा', उसी के पैकेट में आज उसकी बालकनी का गुलाब खिला है।",
+      "visual_moments": [
+        "Pile of wet leaves behind a chai stall",
+        "Sun-drying on a sheet",
+        "Packets going to a nursery"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "packet",
+            "unit_price": 30,
+            "amount": 15000,
+            "seller": "hero",
+            "buyer": "nurseries and terrace gardeners"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "packets and labels"
+          }
+        ],
+        "net": 12000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
+      "title": "Sherwani Kiraye Wali 🤵",
+      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
+      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
+      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
+      "why_care": "Wedding season is on right now, and everyone needs one outfit for a single evening.",
+      "payoff": "जिसने कहा था 'किराये के कपड़े कौन पहनेगा', उसी का भाई उसकी शेरवानी में नाच रहा था।",
+      "visual_moments": [
+        "Row of sherwanis on a rack with price tags",
+        "Cousins in a wedding hall in rented sherwanis",
+        "Calendar pages flipping with ticks"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 40,
+            "unit": "rental",
+            "unit_price": 1200,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "wedding guests"
+          },
+          {
+            "kind": "cost",
+            "amount": 24000,
+            "why": "8 second-hand sherwanis at ₹3,000"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "dry cleaning 40 × ₹100"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 10000,
+            "why": "price of a new sherwani"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A woman turns old sarees into cloth bags for sweet shops, netting ₹16,000 in 50 days",
+      "title": "Purani Saree Wali 👜",
+      "question": "घर की अलमारी में पड़ी पुरानी साड़ियाँ किसके काम आ सकती हैं?",
+      "hook": "इस लड़की ने पुरानी साड़ियों से 50 दिन में ₹16,000 कमा लिए!",
+      "angle": "Sells to sweet shops that want cloth bags in place of plastic. Reference R1.",
+      "why_care": "Everyone has old sarees at home, and shops need an alternative to plastic bags.",
+      "payoff": "जिसने साड़ी को 'पुराना कपड़ा' कहा, उसी ने उसी के थैले में मिठाई घर ले गया।",
+      "visual_moments": [
+        "Sarees piled on a bed",
+        "Tailor machine stitching rows of bags",
+        "Shop counter with a bag stack"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 800,
+            "unit": "bag",
+            "unit_price": 50,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "sweet shops and kirana"
+          },
+          {
+            "kind": "cost",
+            "amount": 16000,
+            "why": "400 old sarees at ₹40"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "stitching 800 × ₹10"
+          }
+        ],
+        "net": 16000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A young man rents room heaters to PG students in winter, netting ₹16,000 in 60 days",
+      "title": "Heater Kiraye Wali 🔥",
+      "question": "सर्दी में PG के बच्चे हीटर खरीदने की जगह किराये पर क्यों लेते हैं?",
+      "hook": "बिना एक भी हीटर बेचे, 60 दिन में ₹16,000!",
+      "angle": "Rental of second-hand heaters to students who go home in spring and don't want to carry them. Reference R3.",
+      "why_care": "Winter is here and every student in a PG feels the cold.",
+      "payoff": "जिसने कहा था 'हीटर कौन किराये पर लेगा', उसी के कमरे में अब हीटर की वेटिंग लिस्ट है।",
+      "visual_moments": [
+        "Cold student in a PG room",
+        "Rack of glowing heaters",
+        "Rental register with names ticked"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 30,
+            "unit": "heater-month",
+            "unit_price": 1000,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "PG students"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "15 second-hand heaters at ₹800"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "repairs and coils"
+          }
+        ],
+        "net": 16000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
     }
   ]
 }
