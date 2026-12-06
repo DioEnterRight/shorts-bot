@@ -64,9 +64,12 @@ helmet), POW (blue jacket, cap), guard (field cap), astronaut (white suit, round
 AI (white capsule body, glowing blue round head). Expressions: big-eye shock with sweat drop, smug half-lid, wide
 grin, teeth-gritting fear, sleepy z-z-z, crying. Actions: point, shout, run, salute, ride on a vehicle, lean out of a
 cab, shovel, carry crate, vault (gymnast), crawl in tunnel, hide in snow, aim rifle, wave, facepalm.
-Status: the kit has 94 card characters and 12 hat kinds; the new hats (helmet, ushanka, fur hat, peaked cap, pilot
-cap, astronaut helmet, beanie) need card drawing code (`chars/charparts.ts`, `chars/card`). Until then use the nearest
-existing look and say the costume through props and colour.
+Status: the kit has 107 card characters and 21 hat kinds. The reel hats are drawn (`chars/card/parts.ts` reelHat:
+helmet, padded, ushanka, furhat, peaked, pilot, engineer, beanie, astronaut) and cast as `ww2_soldier`,
+`ww2_soldier_green`, `tank_crew`, `officer`, `soviet_soldier`, `finn_sniper`, `pilot`, `train_driver`, `conductor`,
+`pow`, `camp_guard`, `astronaut`, `kid_beanie` (CHARACTERS.md; roles.json maps "soldier", "tank crew", "officer",
+"pilot", "astronaut", "train driver"... to them). Granny = `grandma`, scientist = `scientist`. Still missing: the robot
+AI (glowing round head) and a black tank beret: use the nearest look and say it through props and colour.
 
 ## 6. VFX seen (presets to have)
 Steam/smoke plumes from stacks, black smoke columns from fires, fire + embers, explosion fireball + debris + shock

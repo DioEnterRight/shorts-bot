@@ -226,7 +226,7 @@ export function points3(c: P3, f: number, cam: THREE.Vector3, vel?: THREE.Vector
   const L = LOOKS[c.who as Who] as Look, F = frame3(c, f, cam, vel), hk = L.headK ?? 1, R = SK3.HEAD * hk;
   poseBones(SHARED as any, F, L); SHARED.root.updateMatrixWorld(true);
   const W = (o: THREE.Object3D, x = 0, y = 0, z = 0) => o.localToWorld(v().set(x, y, z));
-  const hatTop = L.hat ? ({tophat: 0.42, chef: 0.5, pagdi: 0.16, fedora: 0.2, boater: 0.14} as Record<string, number>)[L.hat] ?? 0.1 : 0.03;
+  const hatTop = L.hat ? ({tophat: 0.42, chef: 0.5, pagdi: 0.16, fedora: 0.2, boater: 0.14, peaked: 0.16, furhat: 0.16, ushanka: 0.14, beanie: 0.18, astronaut: 0.12, padded: 0.07, pilot: 0.07} as Record<string, number>)[L.hat] ?? 0.1 : 0.03;
   return {head: W(SHARED.head), top: W(SHARED.head, 0, R + hatTop), chin: W(SHARED.head, 0, -R * 0.95), cheekL: W(SHARED.head, R * 1.05, 0), cheekR: W(SHARED.head, -R * 1.05, 0),
     eyes: W(SHARED.head, 0, 0.03, R * 0.9), mouth: W(SHARED.head, 0, -0.1, R * 0.85), shoulders: W(SHARED.hips, 0, SK3.SHY), hips: W(SHARED.hips),
     feet: new THREE.Vector3(c.p[0], 0, c.p[2]), footL: W(SHARED.ftL), footR: W(SHARED.ftR), handL: W(SHARED.hdL), handR: W(SHARED.hdR), rx: R * 1.05 * F.scale,

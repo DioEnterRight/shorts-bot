@@ -8,8 +8,8 @@ import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Card, canvasTex, signTex, R, shad
 import {Thing, col} from './things';
 import * as PAINT from './paint';
 import {Ocean, OCEAN_DAY, OCEAN_NIGHT, OCEAN_STORM, waterCols} from './ocean';
-import {Fx, NoInk, autoFx, type FxKind} from './fx';
-const EMITTERS = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers']);   // fx els that sit at a point (the rest is weather round the camera)
+import {Fx, FxAt, NoInk, autoFx, POINT_FX, type FxKind} from './fx';
+const EMITTERS = POINT_FX;   // fx els that sit at a point (fx.tsx POINT_FX; the rest is weather round the camera)
 import {Model} from '../models/Model';
 import {CardCharacter} from '../../chars/card/CardChar';
 import {REEL_SKY, LOOK_LIGHTS, type Tod} from '../../look/look';
@@ -403,7 +403,7 @@ const BUILD: Record<string, B> = {
       out.push(<Model key={x + ',' + z} m={{name: n, p: [x + (r() - 0.5) * 0.6, 0, z + (r() - 0.5) * 0.4], ry: (r() - 0.5) * 0.4, s: (e.s ?? 1) * (0.9 + r() * 0.2)}} />); }
     return <>{out}</>; },
   // particles (fx.tsx): steam rises from [x, y, z]; rain / snow / dust here = that weather always (drawn by Places)
-  fx: (e, {f}) => EMITTERS.has(e.kind) ? <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={Math.round(e.x * 7 + e.z * 13)} density={e.n ?? 1} /> : null,   // steam smoke fire sparks embers at a point
+  fx: (e, {f}) => EMITTERS.has(e.kind) ? <FxAt e={e} f={f} /> : null,   // steam smoke fire sparks embers explosion rings at a point (fx.tsx FxAt)
   thing: (e) => <Thing t={{kind: e.kind, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, color: e.color, label: e.label, seed: e.seed}} />,
   patch: (e) => <Patch e={e} />,
   sky_far: (e, {tod, f, key}) => STYLE === 'reel' ? <ReelBackdrop kind={e.kind} tod={tod} world={PLACE[key]?.world} /> : <><mesh position={[0, 6, -70]}><planeGeometry args={[260, 70]} /><meshBasicMaterial map={skyTex(e.kind, tod)} toneMapped={false} fog={false} /></mesh>

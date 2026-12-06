@@ -9,8 +9,10 @@ import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {CARD_ROOTS} from '../../chars/card/CardChar';
 import {R} from './prims';
+import {SmokeColumn, Explosion, SoundRings} from './fx_more';
+export {Explosion, SmokeColumn, SoundRings, SpeedStreaks, SpeedLines, Ghost, RouteLine, EXPLOSION_SECONDS} from './fx_more';   // reel VFX shapes (14_REEL_LOOK §6)
 
-export type FxKind = 'rain' | 'snow' | 'dust' | 'steam' | 'smoke' | 'fire' | 'sparks' | 'embers';   // smoke..embers: reel VFX emitters (14_REEL_LOOK §6)
+export type FxKind = 'rain' | 'snow' | 'dust' | 'steam' | 'smoke' | 'fire' | 'sparks' | 'embers';   // smoke..embers: reel VFX emitters (14_REEL_LOOK §6); shapes (explosion, rings, ...) in fx_more
 type Preset = {n: number; size: [number, number, number]; vel: [number, number, number]; sway: number; pt: number; color: string;
   alpha: number; far: number; add?: boolean; life?: number; g0?: number; g1?: number; grav?: number; color2?: string};   // emitters: life s, size grow g0->g1, gravity, colour at end of life
 const PRESET: Record<FxKind, Preset> = {
@@ -72,8 +74,10 @@ function useNoInkRef<T extends THREE.Object3D>() {
 }
 
 export type FxP = {kind: FxKind; f: number; origin: [number, number, number]; seed?: number; density?: number};
-/** one particle system; `origin` = the wrap centre (rain / snow / dust) or the emitter (steam), world or parent space */
-export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
+/** one particle system; `origin` = the wrap centre (rain / snow / dust) or the emitter (steam), world or parent space.
+ *  'smoke' is drawn as lit puffs (fx_more SmokeColumn): as points it was a thin see-through column (96 px size cap) */
+export const Fx: React.FC<FxP> = (p) => p.kind === 'smoke' ? <SmokeColumn f={p.f} origin={p.origin} seed={p.seed} density={p.density} /> : <FxPoints {...p} />;
+const FxPoints: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
   const P = PRESET[kind], {size, gl, camera} = useThree(), ref = useNoInkRef<THREE.Points>();
   const geo = useMemo(() => {
     // R wants a positive seed (JS % keeps the sign: a negative seed gave values in (-1, 0])
@@ -95,6 +99,21 @@ export const Fx: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
   mat.uniforms.uOrigin.value.set(...origin);
   mat.uniforms.uPx.value = (size.height * gl.getPixelRatio()) / (2 * Math.tan((fov * Math.PI) / 360));
   return <points ref={ref} geometry={geo} material={mat} frustumCulled={false} renderOrder={5} />;
+};
+
+/** place `fx` elements that sit at a point (places.tsx EMITTERS; the rest is weather round the camera) */
+export const POINT_FX = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers', 'explosion', 'rings']);
+/** a place's point `fx` element {"el": "fx", "kind", "x", "y", "z", ...} (place space). Emitters: "n" = density.
+ *  explosion: "y" default 0 (ground), "s" scale, "at" first blast (s, default 0.5), "every" repeat period (s, 0 = once).
+ *  rings: "s" outer radius (m, default 1.2), "every" s between rings, "arc" 0..1, "dir" (rad), "color". */
+export const FxAt: React.FC<{e: Record<string, any>; f: number}> = ({e, f}) => {
+  const seed = Math.round(e.x * 7 + e.z * 13);
+  if (e.kind === 'explosion') {
+    const at = (e.at ?? 0.5) * 30, per = (e.every ?? 0) * 30, k = per > 0 && f > at ? Math.floor((f - at) / per) : 0;
+    return <Explosion f={f} origin={[e.x, e.y ?? 0, e.z]} start={at + k * per} scale={e.s ?? 1} seed={seed + k * 7} />;
+  }
+  if (e.kind === 'rings') return <SoundRings f={f} origin={[e.x, e.y ?? 1, e.z]} scale={e.s ?? 1.2} every={e.every ?? 0.42} arc={e.arc ?? 1} dir={e.dir ?? 0} color={e.color ?? '#ffffff'} />;
+  return <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={seed} density={e.n ?? 1} />;
 };
 
 /** children drawn only as light (shafts, glows): hidden while the ink pass draws world normals / depth, so no outline */

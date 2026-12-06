@@ -504,6 +504,123 @@
     "code": "code/engine/chars/charparts.ts → LOOKS['farmer'], SHAPES['farmer']"
   },
   {
+    "id": "ww2_soldier",
+    "language": "en",
+    "role": "WW2 soldier (grey)",
+    "age": "adult man",
+    "costume": "grey steel helmet with chin strap, field-grey tunic, brown belt",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['ww2_soldier'], SHAPES['ww2_soldier']"
+  },
+  {
+    "id": "ww2_soldier_green",
+    "language": "en",
+    "role": "WW2 soldier (green)",
+    "age": "adult man",
+    "costume": "green steel helmet with chin strap, olive tunic, brown belt",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['ww2_soldier_green'], SHAPES['ww2_soldier_green']"
+  },
+  {
+    "id": "tank_crew",
+    "language": "en",
+    "role": "Tank crew / tank commander",
+    "age": "adult man",
+    "costume": "black padded tank helmet with headphones, black coveralls",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['tank_crew'], SHAPES['tank_crew']"
+  },
+  {
+    "id": "officer",
+    "language": "en",
+    "role": "Army officer",
+    "age": "adult man",
+    "costume": "grey-green peaked cap with gold badge and black visor, grey-green tunic, dark tie, monocle-glasses, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['officer'], SHAPES['officer']"
+  },
+  {
+    "id": "soviet_soldier",
+    "language": "en",
+    "role": "Soviet soldier",
+    "age": "adult man",
+    "costume": "brown fur ushanka with ear flaps and red star, khaki tunic, brown belt",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['soviet_soldier'], SHAPES['soviet_soldier']"
+  },
+  {
+    "id": "finn_sniper",
+    "language": "en",
+    "role": "Finnish sniper / ski trooper",
+    "age": "adult man",
+    "costume": "round white fur hat with blue roundel, white snow smock, blond, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['finn_sniper'], SHAPES['finn_sniper']"
+  },
+  {
+    "id": "pilot",
+    "language": "en",
+    "role": "Pilot / aviator",
+    "age": "adult man",
+    "costume": "brown leather flying cap with goggles pushed up, brown leather coat, white scarf",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['pilot'], SHAPES['pilot']"
+  },
+  {
+    "id": "train_driver",
+    "language": "en",
+    "role": "Train driver",
+    "age": "adult man",
+    "costume": "blue-and-white striped railway cap with goggles, blue overalls over a cream shirt",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['train_driver'], SHAPES['train_driver']"
+  },
+  {
+    "id": "conductor",
+    "language": "en",
+    "role": "Train conductor",
+    "age": "adult man",
+    "costume": "navy peaked cap with gold band and badge, navy suit, red tie, glasses, mustache",
+    "shape": "ball",
+    "code": "code/engine/chars/charparts.ts → LOOKS['conductor'], SHAPES['conductor']"
+  },
+  {
+    "id": "pow",
+    "language": "en",
+    "role": "Prisoner (POW / inmate)",
+    "age": "adult man",
+    "costume": "blue cap, blue jacket, grey trousers",
+    "shape": "ball, a bit smaller",
+    "code": "code/engine/chars/charparts.ts → LOOKS['pow'], SHAPES['pow']"
+  },
+  {
+    "id": "camp_guard",
+    "language": "en",
+    "role": "Camp / prison guard / sentry",
+    "age": "adult man",
+    "costume": "field-grey side cap, field-grey tunic, brown belt, mustache, big",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['camp_guard'], SHAPES['camp_guard']"
+  },
+  {
+    "id": "astronaut",
+    "language": "en",
+    "role": "Astronaut",
+    "age": "adult man",
+    "costume": "round glass bubble helmet (face visible), white space suit with blue neck ring",
+    "shape": "wide",
+    "code": "code/engine/chars/charparts.ts → LOOKS['astronaut'], SHAPES['astronaut']"
+  },
+  {
+    "id": "kid_beanie",
+    "language": "en",
+    "role": "Kid (boy, beanie)",
+    "age": "child",
+    "costume": "red knit beanie with white pompom, blue striped shirt, yellow suspenders, grey shorts",
+    "shape": "round, big head, small body",
+    "code": "code/engine/chars/charparts.ts → LOOKS['kid_beanie'], SHAPES['kid_beanie']"
+  },
+  {
     "id": "hero_hustler",
     "language": "hi",
     "role": "Young hero",

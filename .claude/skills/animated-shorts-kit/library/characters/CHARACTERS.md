@@ -1,4 +1,4 @@
-# Character bank — 94 characters (English cast 56, Hindi cast 38)
+# Character bank — 107 characters (English cast 69, Hindi cast 38)
 
 All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark stick limbs, ball hands, dark warm ink outline (#241726) heavier on the lower edge, body ~1.5–2 heads, costume = identity. Exact colours/shapes live in `code/src/engine/chars/charparts.ts` (LOOKS + SHAPES); the rig (walk, grip a cart, carry a basket, gaze, 30 expressions, mouth shapes) is `rig3d.tsx` + `card/`.
 The director gets ONLY its language's table (`pipeline/studio.py` director_brief): English videos cast from the English table, Hindi videos from the Hindi table — never mixed (M50).
@@ -63,6 +63,19 @@ No guessing: `roles.json` maps the words a narration uses ("the banker", "three 
 | 54 | `bartender` | Bartender | adult man | maroon vest, bow tie, white shirt | ball |
 | 55 | `taxi_driver` | Taxi / cab driver | adult man | yellow cap, yellow check shirt, mustache | ball |
 | 56 | `farmer` | Farmer | adult man | straw hat, red shirt, blue overalls, big arms | wide |
+| 57 | `ww2_soldier` | Soldier | adult man | grey helmet | ball |
+| 58 | `ww2_soldier_green` | Soldier | adult man | green helmet | ball |
+| 59 | `tank_crew` | Tank crew | adult man | padded helmet | ball |
+| 60 | `officer` | Officer | adult man | peaked cap | ball |
+| 61 | `soviet_soldier` | Soviet soldier | adult man | ushanka | ball |
+| 62 | `finn_sniper` | Sniper | adult man | white fur hat | ball |
+| 63 | `pilot` | Pilot | adult man | flying cap | ball |
+| 64 | `train_driver` | Train driver | adult man | striped cap | ball |
+| 65 | `conductor` | Conductor | adult man | peaked cap | ball |
+| 66 | `pow` | Prisoner | adult man | blue jacket | ball, a bit smaller |
+| 67 | `camp_guard` | Camp guard | adult man | side cap | wide |
+| 68 | `astronaut` | Astronaut | adult man | bubble helmet | wide |
+| 69 | `kid_beanie` | Kid (boy) | child | beanie | round, big head, small body |
 
 ## Hindi cast
 | # | id | role | age | costume | shape |
@@ -107,7 +120,7 @@ No guessing: `roles.json` maps the words a narration uses ("the banker", "three 
 | 38 | `office_boss` | Office boss / manager | adult man | charcoal suit, red tie, mustache, big | wide |
 
 ## Make your own
-Copy any entry in LOOKS (`code/src/engine/chars/charparts.ts`) and change: hat (fedora/cloche/cap/boater/gandhi/pagdi/tophat/chef/tricorn/hardhat/bandana/beret), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid/kurta/saree/shirt/hustle), main/second/accent colours, glasses, mustache, mask (domino eye mask), apron, dots, check, lungi, dupatta, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type AND a row to its language table above.
+Copy any entry in LOOKS (`code/src/engine/chars/charparts.ts`) and change: hat (fedora/cloche/cap/boater/gandhi/pagdi/tophat/chef/tricorn/hardhat/bandana/beret, reel hats: helmet/padded/ushanka/furhat/peaked/pilot/engineer/beanie/astronaut), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid/kurta/saree/shirt/hustle), main/second/accent colours, glasses, mustache, mask (domino eye mask), apron, dots, check, lungi, dupatta, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type AND a row to its language table above.
 A plan changes clothes per video without a new id: `costumes` (09_PLAN_FORMAT).
 
-Expressions: 30 (`Expr3` in `code/src/engine/chars/face3d.ts`); actions: 52 (`Act3` in `rig3d.tsx`). The engine's full cast (94 ids) is `Who` in charparts.ts.
+Expressions: 30 (`Expr3` in `code/src/engine/chars/face3d.ts`); actions: 52 (`Act3` in `rig3d.tsx`). The engine's full cast (107 ids) is `Who` in charparts.ts.
