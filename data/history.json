@@ -3888,6 +3888,32 @@
       "tag": "vid-20261206-095459-en-the-green-goods-scam-sawdust",
       "status": "queued",
       "created": "2026-12-06T12:07+05:30"
+    },
+    {
+      "id": "20261206-121003-en-the-red-flag-act",
+      "title": "The Law That Made Cars Follow a Man With a Flag",
+      "topic": "The Red Flag Act",
+      "canonical_en": "The Red Flag Act and the stifling of British car innovation",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "In Britain, a law once made cars follow a man with a flag.",
+      "duration": 63.24,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261206-121003-en-the-red-flag-act",
+      "status": "queued",
+      "created": "2026-12-06T14:11+05:30"
     }
   ],
   "version": 2,

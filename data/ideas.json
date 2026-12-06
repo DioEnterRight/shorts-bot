@@ -1893,6 +1893,24 @@
       "video_id": "20261206-095459-en-the-green-goods-scam-sawdust",
       "status": "produced",
       "created": "2026-12-06T12:07+05:30"
+    },
+    {
+      "canonical_en": "The Red Flag Act and the stifling of British car innovation",
+      "question": "Why did the first cars have to move slower than a walking man?",
+      "hook": "British law once forced every car to be led by a man waving a red flag.",
+      "angle": "Explains how a single law (The Locomotives Act) destroyed an entire industry's lead to protect horse-drawn carriages.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-121003-en-the-red-flag-act",
+      "status": "produced",
+      "created": "2026-12-06T14:11+05:30"
     }
   ],
   "backlog": [
@@ -2375,61 +2393,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "The Red Flag Act and the stifling of British car innovation",
-      "title": "The Man Who Killed the Car",
-      "question": "Why did the first cars have to move slower than a walking man?",
-      "hook": "British law once forced every car to be led by a man waving a red flag.",
-      "angle": "Explains how a single law (The Locomotives Act) destroyed an entire industry's lead to protect horse-drawn carriages.",
-      "why_care": "It’s a perfect example of how 'safety' rules can be used as business weapons.",
-      "payoff": "By the time they dropped the flag, the rest of the world was already miles ahead.",
-      "visual_moments": [
-        "A 19th-century car crawling at 2mph behind a man with a flag",
-        "A horse-carriage driver laughing as he overtakes the car",
-        "A 3D clock spinning as Britain loses its industrial lead"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Laws That Backfired",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "chain_reaction",
-        "hook": "strange_action",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "cost",
-            "amount": 10,
-            "why": "Fine for driving without a flag-bearer",
-            "seller": "Police",
-            "buyer": "Driver"
-          }
-        ],
-        "net": -10,
-        "context": [
-          {
-            "amount": 4,
-            "why": "The speed limit in mph set by the act"
-          }
-        ]
-      },
-      "research_basis": "UK National Archives (Locomotives Act 1865)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-06T09:22+05:30"
     }
   ]
 }
