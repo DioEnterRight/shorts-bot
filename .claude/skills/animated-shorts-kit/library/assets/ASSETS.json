@@ -1047,6 +1047,2004 @@
    ]
   },
   {
+   "name": "blend/in_street_road_module",
+   "file": "blend/india/in_street_road_module.glb",
+   "family": "india",
+   "size": [
+    4,
+    0.13,
+    4
+   ],
+   "tris": 60,
+   "kb": 53.6,
+   "thing": "road",
+   "what": "A 4 x 4 m tarmac road tile: a 120 mm charcoal slab with a broken centre line down it and two paler patches of repair. Four edge ports, so tiles butt i",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "road",
+    "street",
+    "street road module"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-street-road-module-63af2a1e",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_pavement_module",
+   "file": "blend/india/in_pavement_module.glb",
+   "family": "india",
+   "size": [
+    4,
+    0.27,
+    2.4
+   ],
+   "tris": 96,
+   "kb": 51.9,
+   "thing": "pavement",
+   "what": "A 4 m length of raised footway: a 140 mm kerb along the road edge, a stone footway behind it and six flagstones laid on top so the joints read. 2.4 m ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "pavement",
+    "pavement module"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-pavement-module-c7306e0a",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_pavement_drain_module",
+   "file": "blend/india/in_pavement_drain_module.glb",
+   "family": "india",
+   "size": [
+    4,
+    0.27,
+    2.4
+   ],
+   "tris": 180,
+   "kb": 56.8,
+   "thing": "drain",
+   "what": "The same 4 m footway with a road gully in it: a recess at the kerb line holding a seven bar iron grate in a frame, and the flagstones set back behind ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "drain",
+    "pavement",
+    "pavement drain module"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-pavement-drain-module-906f6f87",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_stone_paving_module",
+   "file": "blend/india/in_stone_paving_module.glb",
+   "family": "india",
+   "size": [
+    4,
+    0.27,
+    4
+   ],
+   "tris": 204,
+   "kb": 61.4,
+   "thing": "paving",
+   "what": "A 4 x 4 m stone paved yard tile, laid to the same 240 mm datum as the footway: a bed with sixteen flags on it in two greys so the joints read. Four ed",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "paving",
+    "stone",
+    "stone paving module"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-stone-paving-module-c82492d8",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_shopfront_bay_with_shu",
+   "file": "blend/india/in_shopfront_bay_with_shu.glb",
+   "family": "india",
+   "size": [
+    4,
+    3.9,
+    3.58
+   ],
+   "tris": 440,
+   "kb": 91.8,
+   "thing": "shutter",
+   "what": "A 4 m shop bay closed for the night: a stone plinth, plaster walls, a 2.9 m opening under a steel roll shutter, a crimson canopy on stay rods and a bl",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bay",
+    "roll",
+    "shopfront",
+    "shopfront bay with roll shutter",
+    "shutter"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-shopfront-bay-with-shu-e81c10df",
+   "license": "CC0-1.0",
+   "anims": [
+    "open",
+    "close"
+   ]
+  },
+  {
+   "name": "blend/in_shopfront_bay_open",
+   "file": "blend/india/in_shopfront_bay_open.glb",
+   "family": "india",
+   "size": [
+    4,
+    4.12,
+    3.58
+   ],
+   "tris": 440,
+   "kb": 90.8,
+   "thing": "trade",
+   "what": "The same 4 m shop bay trading: the roll shutter is already wound up into the fascia behind the canopy and the 2.9 x 2 m opening is clear, so the count",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bay",
+    "open",
+    "shopfront",
+    "shopfront bay open for trade",
+    "trade"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-shopfront-bay-open-ca4b1872",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_balcony_bay_with_jali_",
+   "file": "blend/india/in_balcony_bay_with_jali_.glb",
+   "family": "india",
+   "size": [
+    4,
+    3.8,
+    4.05
+   ],
+   "tris": 856,
+   "kb": 93.3,
+   "thing": "screen",
+   "what": "The storey over a shop: a saffron painted front with a pierced jali screen in a 2.1 m opening, a stone balcony on two brackets with a turned teal balu",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "balcony",
+    "balcony bay with jali screen",
+    "bay",
+    "jali",
+    "screen"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-balcony-bay-with-jali--bd1a9f50",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_corner_building_block",
+   "file": "blend/india/in_corner_building_block.glb",
+   "family": "india",
+   "size": [
+    5.53,
+    7.5,
+    5.53
+   ],
+   "tris": 684,
+   "kb": 83.9,
+   "thing": "block",
+   "what": "A two storey corner plot, 5 x 5 m and 7.4 m tall: plaster over a stone plinth with the street corner chamfered off, a shuttered shop on each face, a t",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "block",
+    "building",
+    "corner",
+    "corner building block"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-corner-building-block-89aa1de5",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_plaster_wall_run",
+   "file": "blend/india/in_plaster_wall_run.glb",
+   "family": "india",
+   "size": [
+    4.1,
+    3.24,
+    0.48
+   ],
+   "tris": 84,
+   "kb": 54.8,
+   "thing": "wall",
+   "what": "A 4 m run of street wall: a stone plinth, a plaster face 3.1 m high, a saffron painted skirt and a teal panel on both sides and a stone coping over th",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "painted",
+    "painted plaster wall run",
+    "plaster",
+    "wall"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-plaster-wall-run-8dc3aa33",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_stepped_doorway",
+   "file": "blend/india/in_stepped_doorway.glb",
+   "family": "india",
+   "size": [
+    2.9,
+    3.46,
+    1.56
+   ],
+   "tris": 208,
+   "kb": 78.0,
+   "thing": "doorway",
+   "what": "A house door off the street: three stone steps up to a 1.4 m opening in a plaster wall, a timber frame and reveal, two teal leaves with painted panels",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "doorway",
+    "stepped",
+    "stepped doorway"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-stepped-doorway-46de7fe8",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_arched_colonnade_bay",
+   "file": "blend/india/in_arched_colonnade_bay.glb",
+   "family": "india",
+   "size": [
+    4.12,
+    3.7,
+    2.72
+   ],
+   "tris": 348,
+   "kb": 67.5,
+   "thing": "bay",
+   "what": "A 4 m bay of covered arcade: two pairs of plaster piers on a stone plinth, a nine voussoir arch turned across each face at 2.1 m springing and a stone",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "arched",
+    "arched colonnade bay",
+    "bay",
+    "colonnade"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-arched-colonnade-bay-99ebe873",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_rooftop_water_tank",
+   "file": "blend/india/in_rooftop_water_tank.glb",
+   "family": "india",
+   "size": [
+    1.66,
+    2.81,
+    1.72
+   ],
+   "tris": 368,
+   "kb": 80.3,
+   "thing": "frame",
+   "what": "The tank on every flat roof on the street: a 1.16 m black plastic cylinder with a lid boss, sitting in a timber cradle on a braced steel angle frame 1",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "frame",
+    "rooftop",
+    "rooftop water tank on frame",
+    "tank",
+    "water"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-rooftop-water-tank-c4ec1b54",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_external_staircase",
+   "file": "blend/india/in_external_staircase.glb",
+   "family": "india",
+   "size": [
+    1.48,
+    3.73,
+    3.94
+   ],
+   "tris": 372,
+   "kb": 68.2,
+   "thing": "staircase",
+   "what": "The stair that reaches the roof from the yard: fourteen stone treads at 185 mm rise on a plaster stringer wall, a landing slab at the top and a steel ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "external",
+    "external staircase",
+    "staircase"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-external-staircase-848edc82",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_compound_wall_with_gat",
+   "file": "blend/india/in_compound_wall_with_gat.glb",
+   "family": "india",
+   "size": [
+    4.68,
+    3.1,
+    0.52
+   ],
+   "tris": 528,
+   "kb": 74.5,
+   "thing": "gate",
+   "what": "The wall round a yard or a shrine: 4.6 m of plaster wall on a 2.2 m gateway, piers with stone caps and finials, a coping course, a saffron painted pan",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "compound",
+    "compound wall with gate",
+    "gate",
+    "wall"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-compound-wall-with-gat-beac9a9d",
+   "license": "CC0-1.0",
+   "anims": [
+    "open",
+    "close"
+   ]
+  },
+  {
+   "name": "blend/in_street_shrine_with_tow",
+   "file": "blend/india/in_street_shrine_with_tow.glb",
+   "family": "india",
+   "size": [
+    3.7,
+    7.6,
+    3.7
+   ],
+   "tris": 964,
+   "kb": 97.0,
+   "thing": "tower",
+   "what": "A small street shrine, 3.7 m square at the plinth and 7.5 m tall: a two course plinth, a sanctum with a saffron framed doorway, and a stepped tower of",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "shrine",
+    "stepped",
+    "street",
+    "street shrine with stepped tower",
+    "tower"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-street-shrine-with-tow-bfd51560",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_carved_tier_band",
+   "file": "blend/india/in_carved_tier_band.glb",
+   "family": "india",
+   "size": [
+    2,
+    0.92,
+    0.62
+   ],
+   "tris": 288,
+   "kb": 65.5,
+   "thing": "band",
+   "what": "A 2 m course of shrine carving to run round a tower or a wall head: a moulded stone base, four framed saffron panels on each face, a dentil band of ei",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "band",
+    "carved",
+    "carved tier band",
+    "tier"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-carved-tier-band-633e961b",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_pillared_porch",
+   "file": "blend/india/in_pillared_porch.glb",
+   "family": "india",
+   "size": [
+    3.64,
+    3.74,
+    3.64
+   ],
+   "tris": 672,
+   "kb": 78.4,
+   "thing": "porch",
+   "what": "The open porch a shrine is entered through: a 3.4 m square stone platform in two courses, four turned columns with painted bands, beams both ways over",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "pillared",
+    "pillared porch",
+    "porch"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-pillared-porch-67033f8a",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_temple_bell_on_frame",
+   "file": "blend/india/in_temple_bell_on_frame.glb",
+   "family": "india",
+   "size": [
+    2.1,
+    2.66,
+    0.66
+   ],
+   "tris": 352,
+   "kb": 80.8,
+   "thing": "frame",
+   "what": "A brass bell hung where it can be reached: two timber posts on stone pads, a beam across them with a brass saddle, and a 660 mm bell with a hanger and",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bell",
+    "frame",
+    "temple",
+    "temple bell on a frame"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-temple-bell-on-frame-c4dd9dc6",
+   "license": "CC0-1.0",
+   "anims": [
+    "swing"
+   ]
+  },
+  {
+   "name": "blend/in_offering_tray",
+   "file": "blend/india/in_offering_tray.glb",
+   "family": "india",
+   "size": [
+    0.64,
+    0.16,
+    0.62
+   ],
+   "tris": 544,
+   "kb": 28.3,
+   "thing": "tray",
+   "what": "A 640 mm brass tray with a rolled rim, as it is left at a shrine: a small bowl, a ring of orange and red flower heads and two pinches of coloured powd",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "offering",
+    "offering tray",
+    "tray"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-offering-tray-62b67939",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_oil_lamp_row",
+   "file": "blend/india/in_oil_lamp_row.glb",
+   "family": "india",
+   "size": [
+    1.16,
+    0.25,
+    0.34
+   ],
+   "tris": 584,
+   "kb": 73.4,
+   "thing": "row",
+   "what": "Five small clay oil lamps on a stone ledge, 1.16 m long and 250 mm tall: each lamp is a shallow bowl with a rolled rim and a wick standing at the lip.",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "lamp",
+    "oil",
+    "oil lamp row",
+    "row"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-oil-lamp-row-dd729002",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_lamp_column",
+   "file": "blend/india/in_lamp_column.glb",
+   "family": "india",
+   "size": [
+    1.1,
+    4.28,
+    1.1
+   ],
+   "tris": 1396,
+   "kb": 109.8,
+   "thing": "column",
+   "what": "The lamp column that stands in front of a shrine: a stepped stone base, a round shaft and three tiers of eight brass lamp cups on short stone arms, ca",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "column",
+    "lamp",
+    "lamp column"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-lamp-column-25a2244c",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_step_tank_edge",
+   "file": "blend/india/in_step_tank_edge.glb",
+   "family": "india",
+   "size": [
+    4.0,
+    1.66,
+    3.87
+   ],
+   "tris": 80,
+   "kb": 51.6,
+   "thing": "edge",
+   "what": "A 4 m module of the stepped edge of a water tank: five 300 mm stone courses cut back to the water, a wall and a coping behind them and a flat teal wat",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "edge",
+    "step",
+    "step tank edge",
+    "tank"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-step-tank-edge-3943afa8",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_temple_flagpole",
+   "file": "blend/india/in_temple_flagpole.glb",
+   "family": "india",
+   "size": [
+    1,
+    6.64,
+    1.42
+   ],
+   "tris": 228,
+   "kb": 59.7,
+   "thing": "flagpole",
+   "what": "The flagpole beside a shrine: a stepped stone base, a tapered steel shaft with a brass collar and ball at the head, and a saffron pennant with a red h",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "flagpole",
+    "temple",
+    "temple flagpole"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-temple-flagpole-95806b7d",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_tulsi_planter",
+   "file": "blend/india/in_tulsi_planter.glb",
+   "family": "india",
+   "size": [
+    0.92,
+    1.92,
+    0.92
+   ],
+   "tris": 432,
+   "kb": 89.6,
+   "thing": "planter",
+   "what": "The masonry planter a tulsi plant is kept in beside a doorway: a 920 mm stone base, a plaster column with saffron painted panels, a moulded head, a te",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "planter",
+    "tulsi",
+    "tulsi planter"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-tulsi-planter-809b2ed0",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_painted_shrine_niche",
+   "file": "blend/india/in_painted_shrine_niche.glb",
+   "family": "india",
+   "size": [
+    1.34,
+    2.2,
+    0.46
+   ],
+   "tris": 220,
+   "kb": 62.4,
+   "thing": "niche",
+   "what": "A shrine niche built into a street wall: a plaster panel 1.3 x 2.2 m with a saffron and red painted surround, a recessed arched opening left empty, a ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "niche",
+    "painted",
+    "painted shrine niche",
+    "shrine"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-painted-shrine-niche-0e21011e",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_carved_figure_on_plint",
+   "file": "blend/india/in_carved_figure_on_plint.glb",
+   "family": "india",
+   "size": [
+    1.2,
+    3.19,
+    1.2
+   ],
+   "tris": 772,
+   "kb": 87.5,
+   "thing": "plinth",
+   "what": "A carved stone standing on a two course plinth: an abstract banded form tapering through five mouldings to a rounded head, 2.9 m tall on a 1.2 m base,",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "carved",
+    "carved figure on a plinth",
+    "figure",
+    "plinth"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-carved-figure-on-plint-69712708",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_fruit_and_vegetable_st",
+   "file": "blend/india/in_fruit_and_vegetable_st.glb",
+   "family": "india",
+   "size": [
+    2.5,
+    2.27,
+    1.61
+   ],
+   "tris": 2184,
+   "kb": 117.2,
+   "thing": "stall",
+   "what": "A 2.2 m produce stall: a timber trestle with a sloped display board over it, four crates of fruit on the table, three heaps on the board, two more cra",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "fruit",
+    "fruit and vegetable stall",
+    "stall",
+    "vegetable"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-fruit-and-vegetable-st-280ccd20",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_produce_crate_stack",
+   "file": "blend/india/in_produce_crate_stack.glb",
+   "family": "india",
+   "size": [
+    0.91,
+    1.02,
+    0.83
+   ],
+   "tris": 636,
+   "kb": 49.5,
+   "thing": "stack",
+   "what": "Three slatted timber crates stacked at the back of a stall with a fourth beside them, the top two heaped with fruit. 960 x 980 x 800 mm overall. The p",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "crate",
+    "produce",
+    "produce crate stack",
+    "stack"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-produce-crate-stack-a539d636",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_jute_sack_stack",
+   "file": "blend/india/in_jute_sack_stack.glb",
+   "family": "india",
+   "size": [
+    1.3,
+    0.78,
+    1.51
+   ],
+   "tris": 1296,
+   "kb": 56.5,
+   "thing": "sack",
+   "what": "Four jute sacks standing open the way a grain or pulse pitch keeps them: three tall sacks with rolled collars and a low one beside them, each showing ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "jute",
+    "open",
+    "open jute sack group",
+    "sack"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-jute-sack-stack-3e745a20",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_spice_stall",
+   "file": "blend/india/in_spice_stall.glb",
+   "family": "india",
+   "size": [
+    2.08,
+    1.16,
+    1.11
+   ],
+   "tris": 1372,
+   "kb": 78.8,
+   "thing": "sacks",
+   "what": "A 2 m spice pitch: a timber table with six open sacks of ground spice on it, each rolled down to a cone of colour, three brass scoops lying beside the",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "open",
+    "sacks",
+    "spice",
+    "spice stall with open sacks",
+    "stall"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-spice-stall-1b95bd16",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_cloth_stall_with_bolt_",
+   "file": "blend/india/in_cloth_stall_with_bolt_.glb",
+   "family": "india",
+   "size": [
+    2.3,
+    2.32,
+    1.33
+   ],
+   "tris": 664,
+   "kb": 50.1,
+   "thing": "rack",
+   "what": "A 2.3 m cloth pitch: a timber counter with eleven folded stacks laid out on it, a steel rack behind holding seven bolts on end and three laid across a",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bolt",
+    "cloth",
+    "cloth stall with bolt rack",
+    "rack",
+    "stall"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-cloth-stall-with-bolt--a2faee3a",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_tea_stall",
+   "file": "blend/india/in_tea_stall.glb",
+   "family": "india",
+   "size": [
+    2.02,
+    2.47,
+    0.78
+   ],
+   "tris": 1304,
+   "kb": 73.8,
+   "thing": "rack",
+   "what": "A 1.9 m tea pitch: a timber counter with a steel top, a two burner stove with a kettle and a pan on it, a three shelf rack of eighteen small glasses b",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "glass",
+    "kettle",
+    "rack",
+    "stall",
+    "tea",
+    "tea stall with kettle and glass rack"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-tea-stall-865b528a",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_sweet_counter",
+   "file": "blend/india/in_sweet_counter.glb",
+   "family": "india",
+   "size": [
+    1.8,
+    1.86,
+    0.84
+   ],
+   "tris": 924,
+   "kb": 60.7,
+   "thing": "trays",
+   "what": "A 1.8 m sweet counter: a timber carcass with a glazed steel case on it holding six trays of sweets on two levels, a red painted band across the front ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "counter",
+    "sweet",
+    "sweet counter with trays",
+    "trays"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-sweet-counter-3a98de40",
+   "license": "CC0-1.0",
+   "anims": [
+    "open",
+    "close"
+   ]
+  },
+  {
+   "name": "blend/in_flower_garland_stall",
+   "file": "blend/india/in_flower_garland_stall.glb",
+   "family": "india",
+   "size": [
+    2,
+    2.2,
+    1.21
+   ],
+   "tris": 5000,
+   "kb": 284.2,
+   "thing": "stall",
+   "what": "A 2 m garland pitch: a steel frame with nine flower garlands hanging from the front rail at different lengths, a timber counter under them with five b",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "flower",
+    "flower garland stall",
+    "garland",
+    "stall"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-flower-garland-stall-1de92b5c",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_vending_barrow",
+   "file": "blend/india/in_vending_barrow.glb",
+   "family": "india",
+   "size": [
+    1.69,
+    1.09,
+    1.62
+   ],
+   "tris": 1288,
+   "kb": 58.2,
+   "thing": "barrow",
+   "what": "The two wheeled barrow a hawker trades from: a slatted timber tray on a frame with a shelf under it, long handles with a prop leg, 760 mm spoked wheel",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "barrow",
+    "vending",
+    "vending barrow"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-vending-barrow-29fb0369",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_weighing_scale_with_we",
+   "file": "blend/india/in_weighing_scale_with_we.glb",
+   "family": "india",
+   "size": [
+    1.3,
+    1.54,
+    0.7
+   ],
+   "tris": 936,
+   "kb": 60.1,
+   "thing": "weights",
+   "what": "A brass beam scale on a timber table: a column and fulcrum, a 940 mm beam with a pan hung on each end by four cords, a load in one pan and four graded",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "scale",
+    "weighing",
+    "weighing scale with weights",
+    "weights"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-weighing-scale-with-we-2c14af0f",
+   "license": "CC0-1.0",
+   "anims": [
+    "tilt"
+   ]
+  },
+  {
+   "name": "blend/in_tin_trunk_stack",
+   "file": "blend/india/in_tin_trunk_stack.glb",
+   "family": "india",
+   "size": [
+    0.98,
+    1.02,
+    0.62
+   ],
+   "tris": 228,
+   "kb": 14.0,
+   "thing": "trunks",
+   "what": "Two painted metal trunks stacked at the back of a shop: a teal trunk under a crimson one, both with steel corner straps, banding and a brass hasp, and",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "stacked",
+    "stacked tin trunks",
+    "tin",
+    "trunks"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-tin-trunk-stack-ade4f051",
+   "license": "CC0-1.0",
+   "anims": [
+    "open",
+    "close"
+   ]
+  },
+  {
+   "name": "blend/in_rope_and_basket_rack",
+   "file": "blend/india/in_rope_and_basket_rack.glb",
+   "family": "india",
+   "size": [
+    1.72,
+    2.1,
+    0.83
+   ],
+   "tris": 1716,
+   "kb": 93.0,
+   "thing": "rack",
+   "what": "The rack a cordage and basket pitch works from: a timber frame 1.7 m wide with five woven baskets hung off the front rail on handles, three pairs of c",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "basket",
+    "rack",
+    "rope",
+    "rope and basket rack"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-rope-and-basket-rack-b8c48ed3",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_awning_run_on_poles",
+   "file": "blend/india/in_awning_run_on_poles.glb",
+   "family": "india",
+   "size": [
+    6.0,
+    3.1,
+    1.68
+   ],
+   "tris": 304,
+   "kb": 62.6,
+   "thing": "poles",
+   "what": "A 6 m pavement awning: two steel poles on pads with props and two rails carrying a sloping saffron sheet with a scalloped valance. 3 m at the back, 2.",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "awning",
+    "awning run on poles",
+    "poles"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-awning-run-on-poles-b36904fa",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_auto_rickshaw",
+   "file": "blend/india/in_auto_rickshaw.glb",
+   "family": "india",
+   "size": [
+    1.54,
+    2.19,
+    2.63
+   ],
+   "tris": 596,
+   "kb": 27.4,
+   "thing": "rickshaw",
+   "what": "The three wheeler that works this street: a teal body on a 2.6 m frame with a sloped nose, a screen, a canopy roof on posts over an open cab, a bench ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "auto",
+    "auto rickshaw",
+    "rickshaw"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-auto-rickshaw-51b91c47",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_bicycle_with_carrier",
+   "file": "blend/india/in_bicycle_with_carrier.glb",
+   "family": "india",
+   "size": [
+    0.52,
+    1.09,
+    1.87
+   ],
+   "tris": 1076,
+   "kb": 53.5,
+   "thing": "carrier",
+   "what": "A black roadster bicycle leaning on its stand: a straight tube frame, a timber saddle, 680 mm spoked wheels with mudguards, a steel rear carrier and a",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bicycle",
+    "bicycle with carrier",
+    "carrier"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-bicycle-with-carrier-9d979e52",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_handcart",
+   "file": "blend/india/in_handcart.glb",
+   "family": "india",
+   "size": [
+    1.41,
+    1.44,
+    2.31
+   ],
+   "tris": 944,
+   "kb": 53.7,
+   "thing": "handcart",
+   "what": "The flat handcart a load is pushed through a bazaar on: a slatted timber deck 2.3 m long with side rails, four 440 mm wheels, a push bar at one end, a",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "handcart"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-handcart-8400112f",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_scooter",
+   "file": "blend/india/in_scooter.glb",
+   "family": "india",
+   "size": [
+    0.61,
+    1.18,
+    1.82
+   ],
+   "tris": 540,
+   "kb": 31.2,
+   "thing": "scooter",
+   "what": "A step through scooter on its stand: a legshield and floor, a crimson body with round side panels, a saddle and pillion pad, a handlebar with a headla",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "scooter"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-scooter-6ec38292",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_parked_motorcycle",
+   "file": "blend/india/in_parked_motorcycle.glb",
+   "family": "india",
+   "size": [
+    0.64,
+    1.08,
+    1.72
+   ],
+   "tris": 932,
+   "kb": 36.6,
+   "thing": "motorcycle",
+   "what": "A commuter motorcycle parked on its side stand: a teal tank, a long seat, a finned engine block and exhaust, a tube frame and forks, and 600 mm spoked",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "motorcycle",
+    "parked",
+    "parked motorcycle"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-parked-motorcycle-d0a13e3f",
+   "license": "CC0-1.0",
+   "anims": [
+    "roll"
+   ]
+  },
+  {
+   "name": "blend/in_plastic_stool",
+   "file": "blend/india/in_plastic_stool.glb",
+   "family": "india",
+   "size": [
+    0.34,
+    0.44,
+    0.34
+   ],
+   "tris": 288,
+   "kb": 12.9,
+   "thing": "stool",
+   "what": "The moulded plastic stool every tea stall keeps a stack of: a 340 mm round seat with a rolled rim on four splayed legs with a tie ring, 430 mm tall. S",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "plastic",
+    "plastic stool",
+    "stool"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-plastic-stool-27698407",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_plastic_stool_stack",
+   "file": "blend/india/in_plastic_stool_stack.glb",
+   "family": "india",
+   "size": [
+    0.4,
+    1.0,
+    0.4
+   ],
+   "tris": 1440,
+   "kb": 58.3,
+   "thing": "stack",
+   "what": "Five plastic stools stacked the way they are kept between customers, each turned a little on the one below. 340 mm across and 990 mm tall. One static ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "plastic",
+    "plastic stool stack",
+    "stack",
+    "stool"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-plastic-stool-stack-848c2b39",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_charpoy",
+   "file": "blend/india/in_charpoy.glb",
+   "family": "india",
+   "size": [
+    0.92,
+    0.48,
+    1.9
+   ],
+   "tris": 508,
+   "kb": 40.8,
+   "thing": "cot",
+   "what": "The string cot kept outside every shop: four turned timber legs, a pegged frame 1.9 x 0.92 m and a deck of eleven cross tapes over six long ones, wove",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "charpoy",
+    "charpoy string cot",
+    "cot",
+    "string"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-charpoy-73c93e64",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_water_pot_set",
+   "file": "blend/india/in_water_pot_set.glb",
+   "family": "india",
+   "size": [
+    1.08,
+    0.53,
+    1.02
+   ],
+   "tris": 1080,
+   "kb": 51.2,
+   "thing": "pot",
+   "what": "Three earthenware water pots on rope rings, 520, 440 and 340 mm across, two with metal lids and a steel mug beside them. 0.92 x 0.5 x 0.8 m overall. S",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "pot",
+    "water",
+    "water pot set"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-water-pot-set-f00d7b40",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_public_tap",
+   "file": "blend/india/in_public_tap.glb",
+   "family": "india",
+   "size": [
+    1.5,
+    1.57,
+    1.2
+   ],
+   "tris": 484,
+   "kb": 76.5,
+   "thing": "tap",
+   "what": "The standpipe a street draws water at: a paved apron with a drain grate, a plaster post with a stone cap and a saffron head, a brass bib tap with a th",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "public",
+    "public tap",
+    "tap"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-public-tap-be554ebe",
+   "license": "CC0-1.0",
+   "anims": [
+    "spin"
+   ]
+  },
+  {
+   "name": "blend/in_street_bin",
+   "file": "blend/india/in_street_bin.glb",
+   "family": "india",
+   "size": [
+    0.72,
+    1.04,
+    0.72
+   ],
+   "tris": 600,
+   "kb": 79.4,
+   "thing": "bin",
+   "what": "A municipal bin on the pavement: a 560 mm teal drum on a steel stand with a tipping bracket, three banding rings, a blank painted panel on the front a",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bin",
+    "street",
+    "street bin"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-street-bin-3aeaa2eb",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_cow_trough",
+   "file": "blend/india/in_cow_trough.glb",
+   "family": "india",
+   "size": [
+    1.9,
+    1.21,
+    0.8
+   ],
+   "tris": 92,
+   "kb": 53.0,
+   "thing": "trough",
+   "what": "The stone trough a street keeps filled at the kerb: a 1.9 m block with a hollowed basin, a teal water plate in it and a short standpipe at one end. 1.",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "street",
+    "street water trough",
+    "trough",
+    "water"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-cow-trough-a344b1ea",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_utility_pole_with_tran",
+   "file": "blend/india/in_utility_pole_with_tran.glb",
+   "family": "india",
+   "size": [
+    1.5,
+    7.04,
+    0.72
+   ],
+   "tris": 1700,
+   "kb": 137.8,
+   "thing": "transformer",
+   "what": "The pole the whole street is wired from: a 6.8 m concrete pole with two cross arms of four insulators, a pole mounted transformer on a braced platform",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "pole",
+    "transformer",
+    "utility",
+    "utility pole with transformer"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-utility-pole-with-tran-a6bc304e",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_overhead_cable_span",
+   "file": "blend/india/in_overhead_cable_span.glb",
+   "family": "india",
+   "size": [
+    6.02,
+    5.59,
+    2.07
+   ],
+   "tris": 576,
+   "kb": 89.2,
+   "thing": "span",
+   "what": "A 6 m span of street wiring: two concrete poles with timber cross arms and insulators, three power lines and a heavier bundle slung between them with ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "cable",
+    "overhead",
+    "overhead cable span",
+    "span"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-overhead-cable-span-72068bad",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_wall_cable_bundle",
+   "file": "blend/india/in_wall_cable_bundle.glb",
+   "family": "india",
+   "size": [
+    1.4,
+    1.8,
+    0.37
+   ],
+   "tris": 560,
+   "kb": 32.4,
+   "thing": "boxes",
+   "what": "The servicing on a shop wall: a steel meter cabinet and a teal junction box, nine cables running up the plaster in three straps, and a coil of slack h",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "boxes",
+    "bundle",
+    "cable",
+    "meter",
+    "wall",
+    "wall cable bundle and meter boxes"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-wall-cable-bundle-3e05294b",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_satellite_dish",
+   "file": "blend/india/in_satellite_dish.glb",
+   "family": "india",
+   "size": [
+    0.7,
+    1.23,
+    0.94
+   ],
+   "tris": 384,
+   "kb": 69.9,
+   "thing": "dish",
+   "what": "A 660 mm offset dish on a wall bracket: a backing plate, a tilted dish on a short mast, a feed arm and head, and a cable running down off the bracket.",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "dish",
+    "satellite",
+    "satellite dish"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-satellite-dish-9d58e137",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_hoarding_frame",
+   "file": "blend/india/in_hoarding_frame.glb",
+   "family": "india",
+   "size": [
+    4,
+    3.46,
+    1.2
+   ],
+   "tris": 244,
+   "kb": 62.6,
+   "thing": "frame",
+   "what": "A 4 m roadside hoarding with nothing on it: two braced steel posts, a framed board 4 x 1.8 m carrying a blank painted panel with two abstract colour b",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "blank",
+    "blank hoarding frame",
+    "frame",
+    "hoarding"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-hoarding-frame-46b61083",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_bunting_line",
+   "file": "blend/india/in_bunting_line.glb",
+   "family": "india",
+   "size": [
+    5.26,
+    2.8,
+    0.26
+   ],
+   "tris": 296,
+   "kb": 66.6,
+   "thing": "line",
+   "what": "A 5 m line of bunting on two steel poles: a sagging wire with twelve triangular flags in five colours hanging from it at 2.6 m. The flags are flat sol",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "bunting",
+    "bunting line",
+    "line"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-bunting-line-59765e99",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_speaker_horn_on_pole",
+   "file": "blend/india/in_speaker_horn_on_pole.glb",
+   "family": "india",
+   "size": [
+    0.5,
+    3.76,
+    1.64
+   ],
+   "tris": 492,
+   "kb": 75.6,
+   "thing": "pole",
+   "what": "A pair of horn loudspeakers on a 3.6 m steel pole, facing opposite ways off a yoke, with drivers behind them and the feed cable taped up the pole in t",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "horn",
+    "pole",
+    "speaker",
+    "speaker horn on a pole"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-speaker-horn-on-pole-4788391b",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_potted_plant_group",
+   "file": "blend/india/in_potted_plant_group.glb",
+   "family": "india",
+   "size": [
+    1.08,
+    0.82,
+    0.97
+   ],
+   "tris": 1326,
+   "kb": 80.8,
+   "thing": "plant",
+   "what": "Three planted pots kept beside a door: two terracotta and one painted, 320 to 520 mm across with soil discs and bushy foliage over them. 0.96 x 0.9 x ",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "plant",
+    "potted",
+    "potted plant group"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-potted-plant-group-f4a7cda5",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_plastic_stool_blue",
+   "file": "blend/india/in_plastic_stool_blue.glb",
+   "family": "india",
+   "size": [
+    0.34,
+    0.44,
+    0.34
+   ],
+   "tris": 288,
+   "kb": 12.9,
+   "thing": "blue",
+   "what": "The same moulded plastic stool in blue: a 340 mm round seat with a rolled rim on four splayed legs with a tie ring, 430 mm tall. Geometry is identical",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "blue",
+    "plastic",
+    "plastic stool blue",
+    "stool"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-plastic-stool-blue-8046f0e6",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_awning_run_on_poles_cr",
+   "file": "blend/india/in_awning_run_on_poles_cr.glb",
+   "family": "india",
+   "size": [
+    6.0,
+    3.1,
+    1.68
+   ],
+   "tris": 304,
+   "kb": 62.7,
+   "thing": "crimson",
+   "what": "The same 6 m awning span in crimson with a saffron valance, so a chained run of awnings alternates colour down a pavement. Geometry, pole position and",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk"
+   ],
+   "hand": false,
+   "words": [
+    "awning",
+    "awning run on poles crimson",
+    "crimson",
+    "poles"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-awning-run-on-poles-cr-96b6a8bc",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
+   "name": "blend/in_starter_scene",
+   "file": "blend/india/in_starter_scene.glb",
+   "family": "india",
+   "size": [
+    28.85,
+    9.89,
+    32
+   ],
+   "tris": 44194,
+   "kb": 2123.0,
+   "thing": "hours",
+   "what": "A 32 m bazaar street laid in one continuous surface: a tarmac carriageway down the middle, kerbed footways either side and a paved yard along the east",
+   "tags": [
+    "day",
+    "india",
+    "bazaar",
+    "street",
+    "golden",
+    "dusk",
+    "scene"
+   ],
+   "hand": false,
+   "words": [
+    "bazaar",
+    "bazaar street and shrine at trading hours",
+    "hours",
+    "shrine",
+    "street",
+    "trading"
+   ],
+   "source": "https://3dassets.dev/assets/indian-bazaar-street-and-temple-bazaar-s-ed705cc2-starter-scene",
+   "license": "CC0-1.0",
+   "anims": []
+  },
+  {
    "name": "blend/tank_panzer_grey",
    "file": "blend/military/tank_panzer_grey.glb",
    "family": "military",
