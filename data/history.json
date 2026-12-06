@@ -3995,6 +3995,32 @@
       "tag": "vid-20261206-195500-en-the-pigeon-drop-con",
       "status": "queued",
       "created": "2026-12-06T21:58+05:30"
+    },
+    {
+      "id": "20261206-215947-en-operation-fish-britain-s-gol",
+      "title": "Where Britain Hid Its Gold During The Blitz",
+      "topic": "Operation Fish: Britain's gold sent to Canada",
+      "canonical_en": "The story of the 'Bank of England' gold reserves during the Blitz",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "During the Blitz, Britain's gold reserve wasn't even in Britain.",
+      "duration": 73.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261206-215947-en-operation-fish-britain-s-gol",
+      "status": "queued",
+      "created": "2026-12-06T23:06+05:30"
     }
   ],
   "version": 2,
