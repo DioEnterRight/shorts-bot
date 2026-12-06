@@ -625,6 +625,12 @@
       "video_id": "PFIhyNmIm-4",
       "local_id": "20261206-121003-en-the-red-flag-act",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T13:54:36+00:00",
+      "video_id": "Tk2ZuGzJzak",
+      "local_id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -943,6 +949,10 @@
     {
       "ts": "2026-12-06T11:21:38+00:00",
       "local_id": "20261206-121003-en-the-red-flag-act"
+    },
+    {
+      "ts": "2026-12-06T13:54:36+00:00",
+      "local_id": "20261206-011744-hi-why-smaller-luxury-bags-cost"
     }
   ],
   "attempts": [
@@ -1340,6 +1350,11 @@
       "ts": "2026-12-06T11:21:38+00:00",
       "local_id": "20261206-121003-en-the-red-flag-act",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T13:54:36+00:00",
+      "local_id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1620,5 +1635,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T13:45:05+00:00"
+  "last_reconcile": "2026-12-06T13:54:36+00:00"
 }
