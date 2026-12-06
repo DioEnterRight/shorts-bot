@@ -106,8 +106,8 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - `hill_forest_pine` 84.2x28.19x35.79 — backdrop hill covered in pine forest
 - `hill_forest_autumn` 79.65x24.71x33.85 — backdrop hill of orange / yellow / red autumn trees
 - `hill_forest_snow` 87.11x30.42x37.24 — snowy backdrop hill with snow-capped pines
-- `hill_meadow` 74.03x16.68x31.83 — low green meadow hill with a few trees
-- `treeline_green` 40.67x4.26x9.9 — line of round green trees 40 m (mid-ground)
+- `hill_meadow` 76.58x16.68x33.76 — low green meadow hill with a few trees
+- `treeline_green` 42.04x4.26x10.03 — line of round green trees 40 m (mid-ground)
 - `treeline_pine` 40.36x8.41x11.32 — line of pines 40 m (mid-ground)
 - `treeline_snow` 41.25x8.47x11.28 — line of snowy pines 40 m (mid-ground)
 - `cloud_white` 9.96x4.45x4.75 — puffy white cloud

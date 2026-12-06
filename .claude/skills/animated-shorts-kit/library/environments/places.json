@@ -5617,8 +5617,8 @@
   "indoor": false,
   "what": "reel look: WW2 prison camp, wooden barracks, guard tower, barbed wire, PARCEL crates, birch and pines",
   "ground": [
-   "dirt",
-   "#b89a6a"
+   "dirt2",
+   "#7e6a52"
   ],
   "els": [
    {
@@ -5799,8 +5799,8 @@
   "indoor": false,
   "what": "reel look: WW2 prison camp, wooden barracks, guard tower, barbed wire, PARCEL crates, birch and pines",
   "ground": [
-   "dirt",
-   "#b89a6a"
+   "dirt2",
+   "#7e6a52"
   ],
   "els": [
    {

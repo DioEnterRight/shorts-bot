@@ -105,13 +105,16 @@ const FxPoints: React.FC<FxP> = ({kind, f, origin, seed = 1, density = 1}) => {
 export const POINT_FX = new Set(['steam', 'smoke', 'fire', 'sparks', 'embers', 'explosion', 'rings']);
 /** a place's point `fx` element {"el": "fx", "kind", "x", "y", "z", ...} (place space). Emitters: "n" = density.
  *  explosion: "y" default 0 (ground), "s" scale, "at" first blast (s, default 0.5), "every" repeat period (s, 0 = once).
- *  rings: "s" outer radius (m, default 1.2), "every" s between rings, "arc" 0..1, "dir" (rad), "color". */
+ *  rings: "s" outer radius (m, default 1.2), "every" s between rings, "arc" 0..1, "dir" (rad), "color".
+ *  smoke: optional "h" height (m, 6), "w" width (1), "color" / "color2" (light grey = dust / snow spray). */
 export const FxAt: React.FC<{e: Record<string, any>; f: number}> = ({e, f}) => {
   const seed = Math.round(e.x * 7 + e.z * 13);
   if (e.kind === 'explosion') {
     const at = (e.at ?? 0.5) * 30, per = (e.every ?? 0) * 30, k = per > 0 && f > at ? Math.floor((f - at) / per) : 0;
     return <Explosion f={f} origin={[e.x, e.y ?? 0, e.z]} start={at + k * per} scale={e.s ?? 1} seed={seed + k * 7} />;
   }
+  if (e.kind === 'smoke' && (e.h || e.w || e.color)) return <SmokeColumn f={f} origin={[e.x, e.y ?? 1, e.z]} seed={seed} density={e.n ?? 1} height={e.h ?? 6} width={e.w ?? 1}
+    color={e.color ?? '#2b2827'} color2={e.color2 ?? (e.color ? e.color : '#5f5a57')} />;
   if (e.kind === 'rings') return <SoundRings f={f} origin={[e.x, e.y ?? 1, e.z]} scale={e.s ?? 1.2} every={e.every ?? 0.42} arc={e.arc ?? 1} dir={e.dir ?? 0} color={e.color ?? '#ffffff'} />;
   return <Fx kind={e.kind} f={f} origin={[e.x, e.y ?? 1, e.z]} seed={seed} density={e.n ?? 1} />;
 };

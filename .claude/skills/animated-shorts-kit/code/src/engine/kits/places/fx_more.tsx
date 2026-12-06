@@ -264,7 +264,7 @@ export const Explosion: React.FC<ExplosionP> = ({f, origin, start = 0, scale = 1
 // =====================================================================================================================
 export type SmokeP = {f: number; origin: V3; seed?: number; density?: number; height?: number; width?: number; wind?: V3; color?: string; color2?: string; life?: number};
 export const SmokeColumn: React.FC<SmokeP> = ({f, origin, seed = 1, density = 1, height = 6, width = 1, wind = [0.5, 0, 0.1], color = '#2b2827', color2 = '#5f5a57', life = 5}) => {
-  const n = Math.max(4, Math.round(30 * density)), puffs = usePuffs(n, {soft: 0.36, amb: 0.6, dif: 0.55});
+  const n = Math.max(4, Math.round(30 * density)), puffs = usePuffs(n, {soft: 0.26, amb: 0.42, dif: 1.15});   // strong sun side: the billows read, not one flat plume
   const rnd = useMemo(() => { const r = rng(seed, 23); return Array.from({length: n}, () => [r(), r(), r(), r(), r()]); }, [seed, n]);
   const c0 = useMemo(() => C(color), [color]), c1 = useMemo(() => C(color2), [color2]);
   const T = f / 30, [ox, oy, oz] = origin;
@@ -272,7 +272,7 @@ export const SmokeColumn: React.FC<SmokeP> = ({f, origin, seed = 1, density = 1,
   rnd.forEach(([a, b, c, d, e], i) => {
     const ph = (T / (life * (0.9 + 0.2 * d)) + i / n + a * 0.5) % 1, h = ph * height * (0.85 + 0.3 * b);
     const sway = Math.sin(T * 0.9 + e * TAU) * 0.3 * ph * width, sway2 = Math.cos(T * 0.7 + d * TAU) * 0.25 * ph * width;
-    TMP.copy(c0).lerp(c1, sstep(0.1, 0.95, ph));
+    TMP.copy(c0).lerp(c1, sstep(0.1, 0.95, ph)).multiplyScalar(0.8 + 0.45 * b);   // a little tone per puff: the billows read
     puffs.add(ox + (c - 0.5) * 0.35 * width + wind[0] * h + sway, oy + h + wind[1] * h, oz + (e - 0.5) * 0.35 * width + wind[2] * h + sway2,
       width * (0.55 + 2.5 * ph) * (0.8 + 0.4 * c), TMP, 0.95 * sstep(0, 0.05, ph) * (1 - sstep(0.55, 1.0, ph)), 0, a * 7 + i);
   });
@@ -404,9 +404,9 @@ export const Ghost: React.FC<GhostP> = ({name, p, f, ry = 0, s = 1, color = '#3e
     const box = new THREE.Box3().setFromObject(gltf.scene);
     const mat = new THREE.ShaderMaterial({vertexShader: GHOST_VERT, fragmentShader: GHOST_FRAG, transparent: true, depthWrite: false, depthTest: !over,
       side: holo ? THREE.FrontSide : THREE.DoubleSide, blending: holo ? THREE.NormalBlending : THREE.AdditiveBlending,
-      uniforms: {uColor: {value: new THREE.Color(color)}, uT: {value: 0}, uFill: {value: 0.05}, uRim: {value: 0.85}, uGlow: {value: 1}, uHolo: {value: holo ? 1 : 0},
+      uniforms: {uColor: {value: new THREE.Color(color)}, uT: {value: 0}, uFill: {value: holo ? 0.05 : 0.022}, uRim: {value: holo ? 0.85 : 0.5},   /* x-ray: many layers add up, keep each faint */ uGlow: {value: 1}, uHolo: {value: holo ? 1 : 0},
         uY0: {value: box.min.y}, uH: {value: Math.max(0.5, box.max.y - box.min.y)}}});
-    const line = new THREE.LineBasicMaterial({color: new THREE.Color(color).multiplyScalar(holo ? 1.2 : 1.6), transparent: true, opacity: holo ? 0.55 : 0.9,
+    const line = new THREE.LineBasicMaterial({color: new THREE.Color(color).multiplyScalar(holo ? 1.2 : 1.3), transparent: true, opacity: holo ? 0.55 : 0.5,
       blending: THREE.AdditiveBlending, depthWrite: false, depthTest: !over});
     const o = gltf.scene.clone(true), meshes: THREE.Mesh[] = [];
     o.traverse((c) => { if ((c as THREE.Mesh).isMesh) meshes.push(c as THREE.Mesh); });

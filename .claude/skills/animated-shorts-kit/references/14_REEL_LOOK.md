@@ -42,7 +42,7 @@ channel's name, watermark, "COMMENT ZERO" end card or its stories. Build it with
 | fire / explosion / burning | orange fire light, black smoke columns, embers | red-orange | smoke | orange, high contrast | `fire` + fire/smoke FX |
 | storm / rain | grey sky, flat light, wet ground | grey | rain FX | desaturated | `storm` |
 | space | black/blue space, earth glow, hard sun | none | stars | blue | `space` |
-| x-ray / hologram | cyan glowing ghost of the object over the normal scene | — | — | cyan emissive | (needs material swap) |
+| x-ray / hologram | cyan glowing ghost of the object over the normal scene | — | — | cyan emissive | `<Ghost>` (fx_more, §6) |
 | blueprint / map insert | flat lit paper or blue blueprint, top-down | flat | none | paper warm / blue | card insert (2D) |
 
 ## 4. World and props seen (the library covers these; ids in LIBRARY.md)
@@ -75,10 +75,38 @@ AI (glowing round head) and a black tank beret: use the nearest look and say it 
 Steam/smoke plumes from stacks, black smoke columns from fires, fire + embers, explosion fireball + debris + shock
 ring, sparks (wheels on rails), snow spray / falling snow, dust kicked by vehicles, sound rings (white concentric
 rings from a noise), speed lines / motion blur, glints on gold, x-ray cyan ghost, glowing hologram arrows ("pushes"),
-dashed route lines on maps, "+100" score pop text. Kit now (`kits/places/fx.tsx`): weather rain, snow, dust; point
-emitters steam, smoke (black column), fire (yellow→red flames), sparks (thrown + falling), embers (rising glints) as a
-place el `{"el": "fx", "kind": "fire", "x": .., "y": .., "z": .., "n": 1}` (n = density). Still open: explosion
-fireball + shock ring, sound rings, speed lines, x-ray material, map route lines.
+dashed route lines on maps, "+100" score pop text. Kit now (`kits/places/fx.tsx` GPU points + `kits/places/fx_more.tsx`
+shapes; every one is a pure function of the frame `f`, so any frame renders alone; all skip world ink and the Blender export):
+- **Weather** (points, wrap round the camera): `rain`, `snow`, `dust` (warm-room glints).
+- **Point emitters**, place el `{"el": "fx", "kind": .., "x", "y", "z", "n": 1}` (place space, `n` = density) or story
+  `<Fx kind=.. f={f} origin=[x, y, z] density? seed? />`: `steam` (white puffs), `smoke` (dark lit billow column; place el
+  extras `"h": 6, "w": 1, "color", "color2"`; story `<SmokeColumn f origin height=6 width=1 wind=[0.5,0,0.1] color color2
+  life=5 density />`), `fire` (yellow→red),
+  `sparks` (thrown + falling), `embers` (rising glints). Put `fire` + `smoke` + `embers` at one point for a burning wreck.
+- **`explosion`** (place el `{"el": "fx", "kind": "explosion", "x", "y": 0, "z", "s": 1, "at": 0.5, "every": 0}`: blast
+  at `at` s, repeats every `every` s; story `<Explosion f origin start={frame} scale=1 seed ground=0 debris=14 light />`,
+  lasts `EXPLOSION_SECONDS` 4.4 s): white-hot fireball → orange → dark smoke billow rising over ~1.5 s, 14 tumbling debris
+  chunks on gravity (5 trail smoke), a ground dust ring and flat shock ring (when the blast is near the ground), a quick
+  air-shock ring, a flash glow + an orange point light. `scale` 1 = car-sized (~6 m of smoke); 0.4 for a shell hit.
+  Pair it with a camera `KICK` / `FLASH` in takes.ts for the hit.
+- **`rings`** = sound rings (place el `{"el": "fx", "kind": "rings", "x", "y": 1, "z", "s": 1.2, "every": 0.42, "arc": 1,
+  "dir": 0, "color": "#ffffff"}`; story `<SoundRings f origin start scale every count life width=0.1 arc dir opacity front />`):
+  white rings growing from a point and fading, facing the camera, drawn over the scene (`front`). `scale` = outer radius
+  (m); `arc` < 1 = only the part of the circle toward screen angle `dir` (rad, 0 = right): a shout to one side.
+  Put the origin at the bell / mouth / machine, beside a face, not on it.
+- **Speed**: `<SpeedStreaks f origin dir n=18 len=3.5 radius=0.9 width=0.07 speed=1.7 color opacity />` = white streaks
+  trailing behind a moving object (origin = its centre this frame, dir = travel); `<SpeedLines f strength=0..1 n=90
+  center=[0,0] inner=0.55 step=2 />` = radial anime lines over the whole frame (screen space, new pattern every `step`
+  frames); fade `strength` in and out round the beat.
+- **X-ray / hologram**: `<Ghost name="blend/tank_panzer_grey" p ry s f mode="xray"|"holo" color="#3ee6ff" edges over glow />`
+  draws a library model as a cyan ghost with fresnel rim, edge lines and rising scanlines. `xray` = see-through (inner
+  parts show, additive); `holo` = front surface only (v12 "pushes" look, reads best); `over` = drawn over everything
+  (the ghost shows through the real model / walls). Draw it INSTEAD of the `<Model>` for the x-ray beat.
+- **Map route**: `<RouteLine pts=[[x,y,z],..] f start dur=60 color="#d8322a" width=0.12 dash=0.5 gap=0.45 smooth dot end="x" />`
+  = a dashed line along the points (on a map lying flat, y = map top) that draws itself over `dur` frames with a dot at
+  its head, then pops an X at the end (v09 "386 KM"). Map paper itself = a textured plane (e.g. `canvasTex`).
+Still open: "+100" score pop text, glints on gold, hologram arrows, snow spray / vehicle dust (use `smoke` with a light
+grey `color`, small `h` for now).
 
 ## 7. How to make a reel with the kit (all languages)
 1. Plan `"style": "reel"` → no world ink, Blender library models shaded smooth (PBR-lite), things drawn by their

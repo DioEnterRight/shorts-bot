@@ -819,7 +819,8 @@ function reelHat(g: G, L: Look, view: View, rx: number, ry: number, by: number) 
   /** hood (padded / pilot): covers crown + ears to `fb` (head units below centre), front opening edge at `op` rx, forehead at hb */
   const hood = (hb: number, fb: number, op: number, top: number) => sd
     ? () => { g.moveTo(rx * 0.95, hb); g.bezierCurveTo(rx * 1.14, -ry * top, -rx * 1.32, -ry * top, -rx * 1.14, -ry * 0.1); g.quadraticCurveTo(-rx * 1.1, ry * (fb + 0.1), -rx * 0.76, ry * (fb + 0.1));
-      g.lineTo(rx * 0.12, ry * fb); g.quadraticCurveTo(rx * 0.28, ry * (fb - 0.02), rx * 0.32, 0); g.quadraticCurveTo(rx * 0.38, hb + 0.01, rx * 0.95, hb); g.closePath(); }
+      g.lineTo(-rx * 0.3, ry * fb); g.quadraticCurveTo(-rx * 0.13, ry * fb * 0.5, -rx * 0.13, 0); g.quadraticCurveTo(-rx * 0.11, hb + 0.012, rx * 0.3, hb + 0.004);   // face edge at the ear line
+      g.quadraticCurveTo(rx * 0.7, hb - 0.004, rx * 0.95, hb); g.closePath(); }
     : back ? () => { g.moveTo(-rx * 1.12, ry * fb); g.lineTo(-rx * 1.13, -ry * 0.2); g.bezierCurveTo(-rx * 1.16, -ry * top, rx * 1.16, -ry * top, rx * 1.13, -ry * 0.2); g.lineTo(rx * 1.12, ry * fb);
       g.quadraticCurveTo(0, ry * (fb + 0.14), -rx * 1.12, ry * fb); g.closePath(); }
     : () => { g.moveTo(-rx * 1.12, ry * fb); g.lineTo(-rx * 1.13, -ry * 0.2); g.bezierCurveTo(-rx * 1.16, -ry * top, rx * 1.16, -ry * top, rx * 1.13, -ry * 0.2); g.lineTo(rx * 1.12, ry * fb);
@@ -865,16 +866,16 @@ function reelHat(g: G, L: Look, view: View, rx: number, ry: number, by: number) 
     }
     if (pad) {   // headphones over the ears
       const ph = (x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, 7); fillInk(g, '#3e3e46', 0.009); g.beginPath(); g.arc(x, y, r * 0.5, 0, 7); fillInk(g, '#6a6a74', 0.005); };
-      if (sd) ph(-rx * 0.14, ry * 0.05, 0.055); else for (const s of [-1, 1]) ph(s * rx * (back ? 1.08 : 1.05), ry * 0.04, 0.05);
+      if (sd) ph(-rx * 0.34, ry * 0.06, 0.05); else for (const s of [-1, 1]) ph(s * rx * (back ? 1.08 : 1.05), ry * 0.04, 0.05);
     } else {
       goggles(hb - 0.062, 0.05, 0.088);
-      if (sd) strap([[-rx * 0.2, ry * 0.42], [-rx * 0.1, ry * 0.62]], 0.016, shade(col, 0.8));
+      if (sd) strap([[-rx * 0.24, ry * 0.36], [-rx * 0.06, ry * 0.62]], 0.016, shade(col, 0.8));
       else if (!back) for (const s of [-1, 1]) strap([[s * rx * 1.0, ry * 0.4], [s * rx * 0.93, ry * 0.64]], 0.016, shade(col, 0.8));
     }
   } else if (kind === 'ushanka') {
     // fur hat with ear flaps, cloth crown, fold-up fur front and a red star
     const hb = by + 0.02;
-    if (sd) fur(sePts(-rx * 0.14, hb + 0.11, 0.075, 0.14, 3.2), col); else for (const s of [-1, 1]) fur(sePts(s * rx * 1.06, hb + 0.11, 0.062, 0.14, 3.2), col);
+    if (sd) fur(sePts(-rx * 0.36, hb + 0.11, 0.07, 0.14, 3.2), col);   // flap over the ear, behind the eyes else for (const s of [-1, 1]) fur(sePts(s * rx * 1.06, hb + 0.11, 0.062, 0.14, 3.2), col);
     const CR = sePts(sd ? -rx * 0.06 : 0, hb - 0.125, rx * (sd ? 1.04 : 0.98), 0.1, 3.6);
     shape(of(CR), shade(col, 0.66)); brush(g, [-rx * 0.55, hb - 0.2], [0, hb - 0.235], [rx * 0.55, hb - 0.2], 0.001, 0.006, 0.001, SEAM);
     fur(sePts(0, hb - 0.035, rx * (sd ? 1.16 : 1.15), 0.062, 3.4), col);
