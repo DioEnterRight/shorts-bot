@@ -4087,6 +4087,32 @@
       "tag": "vid-20261207-000932-en-little-trees-car-freshener",
       "status": "queued",
       "created": "2026-12-07T02:15+05:30"
+    },
+    {
+      "id": "20261207-025504-en-anchor-pricing-and-the-decoy",
+      "title": "Why You Always Pick The Middle",
+      "topic": "Anchor pricing and the decoy effect",
+      "canonical_en": "Why businesses use 'anchor pricing' to make you buy the middle option",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "The most expensive thing on the menu isn't there to be bought.",
+      "duration": 56.23,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "the_loophole",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261207-025504-en-anchor-pricing-and-the-decoy",
+      "status": "queued",
+      "created": "2026-12-07T04:46+05:30"
     }
   ],
   "version": 2,

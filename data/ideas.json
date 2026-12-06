@@ -2001,6 +2001,24 @@
       "video_id": "20261207-000932-en-little-trees-car-freshener",
       "status": "produced",
       "created": "2026-12-07T02:15+05:30"
+    },
+    {
+      "canonical_en": "Why businesses use 'anchor pricing' to make you buy the middle option",
+      "question": "Why do stores put a ridiculously expensive item next to a moderately priced one?",
+      "hook": "You think you're getting a deal, but the store chose your purchase before you even walked in.",
+      "angle": "Explains the 'Decoy Effect' in a simple, visual retail environment.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "the_loophole",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-025504-en-anchor-pricing-and-the-decoy",
+      "status": "produced",
+      "created": "2026-12-07T04:46+05:30"
     }
   ],
   "backlog": [
@@ -2453,43 +2471,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "Why businesses use 'anchor pricing' to make you buy the middle option",
-      "title": "Why You Always Pick The Middle",
-      "question": "Why do stores put a ridiculously expensive item next to a moderately priced one?",
-      "hook": "You think you're getting a deal, but the store chose your purchase before you even walked in.",
-      "angle": "Explains the 'Decoy Effect' in a simple, visual retail environment.",
-      "why_care": "It makes the viewer feel smarter about their next shopping trip.",
-      "payoff": "You didn't choose the middle option; you were pushed into it by the one you didn't buy.",
-      "visual_moments": [
-        "A customer looking at three sizes of coffee cups",
-        "The price tag of the large cup dropping to make the medium look like a bargain",
-        "A puppet-master hand moving the customer's finger to the middle button"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Business Secrets",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "follow_the_money",
-        "structure": "the_loophole",
-        "hook": "secret_rule",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Behavioral economics studies on decoy pricing and consumer choice architecture.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-06T18:26+05:30"
     },
     {
       "canonical_en": "The psychology of why we overspend when using digital wallets vs cash",
