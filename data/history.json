@@ -3966,6 +3966,32 @@
       "ig_media_id": "18134422507627484",
       "ig_link": "https://www.instagram.com/reel/DgnPyVzq1tY/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261206-195500-en-the-pigeon-drop-con",
+      "title": "The Oldest Trick In The Book",
+      "topic": "The Pigeon Drop con",
+      "canonical_en": "The 1920s 'Pigeon Drop' con and why it still works",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "Finding a bag of money on the street is how people lose their own.",
+      "duration": 67.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261206-195500-en-the-pigeon-drop-con",
+      "status": "queued",
+      "created": "2026-12-06T21:58+05:30"
     }
   ],
   "version": 2,

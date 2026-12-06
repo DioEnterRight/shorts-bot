@@ -1929,6 +1929,24 @@
       "video_id": "20261206-165518-en-1920s-bucket-shops",
       "status": "produced",
       "created": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Pigeon Drop' con and why it still works",
+      "question": "How do scammers use a 'found' wallet to steal your entire life savings?",
+      "hook": "You find a bag of money on the street, and that's exactly how you lose your own.",
+      "angle": "Explains the 'Pigeon Drop'—the con where the victim thinks they are stealing from the scammer.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-195500-en-the-pigeon-drop-con",
+      "status": "produced",
+      "created": "2026-12-06T21:58+05:30"
     }
   ],
   "backlog": [
@@ -2411,43 +2429,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "The 1920s 'Pigeon Drop' con and why it still works",
-      "title": "The Oldest Trick In The Book",
-      "question": "How do scammers use a 'found' wallet to steal your entire life savings?",
-      "hook": "You find a bag of money on the street, and that's exactly how you lose your own.",
-      "angle": "Explains the 'Pigeon Drop'—the con where the victim thinks they are stealing from the scammer.",
-      "why_care": "It's a classic con that relies on human greed, not tech.",
-      "payoff": "You weren't the winner of a lucky find; you were the target of a calculated play.",
-      "visual_moments": [
-        "A wallet dropping on the sidewalk",
-        "The victim picking it up and finding 'money' inside",
-        "The scammer appearing to 'share' the loot, then taking the victim's cash as 'collateral'"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_witness",
-        "structure": "the_loophole",
-        "hook": "result_first",
-        "tone": "suspense",
-        "ending": "karma_payback"
-      },
-      "research_basis": "Standard police records and historical accounts of the 'Pigeon Drop' con.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-06T18:26+05:30"
     },
     {
       "canonical_en": "The story of the 'Bank of England' gold reserves during the Blitz",
