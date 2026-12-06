@@ -4,18 +4,18 @@ Use: in a place `{"el": "model", "name": "blend/<id>", "x": .., "z": .., "ry": .
 Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 
 ## By scene type (pick ids whose tags match the beat)
-- **day**: plane_triplane_red, plane_biplane_green, plane_biplane_tan, plane_biplane_blue, rocket_white_red, heli_red_white, bomber_silver, house_dutch_brick, house_dutch_brown, house_dutch_cream, town_hall_brick, supermarket_red, shop_green_market, cabin_log, house_red_wood, house_yellow_wood, barracks_wood, barracks_grey, watchtower_wood, hangar_grey, hangar_green, sentry_box_czech, station_wood_blue, station_wood_red, tank_panzer_grey, tank_t34_green, tank_tiger_camo, field_gun_olive, field_gun_grey, pine_small, pine_mid, pine_tall, tree_oak_green, tree_oak_dark, tree_birch, bush_green, bush_flowers, rock_grey, rock_pile, mound_dirt, mound_sand, mountain_snowcap, mountain_green, cloud_white, grass_tuft, grass_flowers, hill_forest_green, hill_forest_pine, hill_meadow, treeline_green, treeline_pine, loco_440_teal, tender_teal, loco_440_red, tender_red, loco_440_green, tender_green, coach_wood_red, coach_wood_green, car_hatch_red, car_hatch_teal, car_sedan_blue, car_taxi_yellow, van_white, van_yellow, bus_red, bus_blue, bike_black, bike_basket, boat_row_white, boat_row_red, boat_fishing_blue, boat_fishing_green, warship_grey, buoy_red, buoy_yellow, lamp_post_green, telegraph_pole, traffic_light_green, bench_wood, bench_green, border_barrier_red, flag_czech, flag_tricolour_v, flag_tricolour_h, flag_saffron, fence_picket_white, fence_rail_wood, rail_track, rail_signal, mailbox_red, mailbox_blue, hydrant_red, bunting_party, bunting_india
-- **golden**: plane_triplane_red, house_dutch_brick, town_hall_brick, house_yellow_wood, station_wood_red, tank_tiger_camo, tree_autumn_orange, tree_autumn_yellow, bush_flowers, cloud_pink, grass_dry, hill_forest_autumn, loco_440_teal, tender_teal, car_hatch_teal, bike_basket, boat_fishing_blue
+- **day**: plane_triplane_red, plane_biplane_green, plane_biplane_tan, plane_biplane_blue, rocket_white_red, heli_red_white, bomber_silver, house_dutch_brick, house_dutch_brown, house_dutch_cream, town_hall_brick, supermarket_red, shop_green_market, cabin_log, house_red_wood, house_yellow_wood, barracks_wood, barracks_grey, watchtower_wood, station_wood_blue, station_wood_red, hangar_grey, hangar_green, sentry_box_czech, tank_panzer_grey, tank_t34_green, tank_tiger_camo, field_gun_olive, field_gun_grey, pine_small, pine_mid, pine_tall, tree_oak_green, tree_oak_dark, tree_birch, bush_green, bush_flowers, rock_grey, rock_pile, mound_dirt, mound_sand, mountain_snowcap, mountain_green, hill_forest_green, hill_forest_pine, hill_meadow, treeline_green, treeline_pine, cloud_white, grass_tuft, grass_flowers, loco_440_teal, tender_teal, loco_440_red, tender_red, loco_440_green, tender_green, coach_wood_red, coach_wood_green, car_hatch_red, car_hatch_teal, car_sedan_blue, car_taxi_yellow, van_white, van_yellow, bus_red, bus_blue, bike_black, bike_basket, boat_row_white, boat_row_red, boat_fishing_blue, boat_fishing_green, warship_grey, buoy_red, buoy_yellow, lamp_post_green, telegraph_pole, traffic_light_green, bench_wood, bench_green, border_barrier_red, flag_czech, flag_tricolour_v, flag_tricolour_h, flag_saffron, fence_picket_white, fence_rail_wood, rail_track, rail_signal, mailbox_red, mailbox_blue, hydrant_red, bunting_party, bunting_india
+- **golden**: plane_triplane_red, house_dutch_brick, town_hall_brick, house_yellow_wood, station_wood_red, tank_tiger_camo, tree_autumn_orange, tree_autumn_yellow, bush_flowers, hill_forest_autumn, cloud_pink, grass_dry, loco_440_teal, tender_teal, car_hatch_teal, bike_basket, boat_fishing_blue
 - **sunset**: plane_biplane_tan, cloud_pink
 - **dusk**: house_dutch_white_lit, cabin_log_snow_lit, watchtower_wood, watchtower_lamp, station_wood_snow, tank_light_crate, pine_snow_small, pine_snow_mid, pine_snow_tall, tree_autumn_red, mountain_winter, hill_forest_snow, loco_440_snow, tender_snow, coach_night_lit, warship_dark, lamp_post_iron
 - **night**: house_dutch_white_lit, town_hall_night, shop_night_bar, cabin_log_snow_lit, watchtower_lamp, pine_snow_small, pine_snow_mid, pine_snow_tall, hill_forest_snow, coach_night_lit, car_sedan_blue, car_taxi_yellow, car_police, warship_dark, lamp_post_iron, traffic_light_red, fence_barbed, rail_signal
 - **snow**: capsule_vostok, capsule_scorched, heli_red_white, house_dutch_snow, cabin_log_snow_lit, house_red_wood_snow, station_wood_snow, tank_t34_green, tank_light_crate, field_gun_olive, pine_snow_small, pine_snow_mid, pine_snow_tall, tree_bare_winter, bush_snow, rock_snow, mound_snow, mountain_winter, hill_forest_snow, treeline_snow, loco_440_snow, tender_snow, coach_night_lit, car_vintage_red, rail_track_snow
 - **winter**: house_dutch_snow, cabin_log_snow_lit, house_red_wood_snow, barracks_grey, station_wood_snow, tank_light_crate, pine_snow_small, pine_snow_mid, pine_snow_tall, tree_bare_winter, bush_snow, rock_snow, mound_snow, hill_forest_snow, treeline_snow, loco_440_snow, tender_snow, rail_track_snow
-- **autumn**: tank_panzer_grey, tree_autumn_orange, tree_autumn_yellow, tree_autumn_red, grass_dry, hill_forest_autumn
+- **autumn**: tank_panzer_grey, tree_autumn_orange, tree_autumn_yellow, tree_autumn_red, hill_forest_autumn, grass_dry
 - **storm**: cloud_storm
 - **town**: house_dutch_brick, house_dutch_brown, house_dutch_cream, house_dutch_white_lit, house_dutch_snow, town_hall_brick, town_hall_night, supermarket_red, tree_oak_green, bush_green, car_hatch_red, car_hatch_teal, car_vintage_red, van_white, bus_red, bus_blue, bike_black, bike_basket, lamp_post_iron, lamp_post_green, traffic_light_red, traffic_light_green, bench_wood, fence_picket_white, mailbox_red, mailbox_blue, hydrant_red
 - **city**: house_dutch_brown, shop_night_bar, car_sedan_blue, car_taxi_yellow, car_police, bus_red, traffic_light_red, traffic_light_green, hydrant_red
-- **countryside**: house_red_wood, house_yellow_wood, station_wood_blue, tank_panzer_grey, pine_small, pine_mid, pine_tall, tree_oak_green, tree_autumn_orange, rock_grey, mountain_green, grass_tuft, hill_forest_green, hill_forest_autumn, hill_meadow, treeline_green, loco_440_green, tender_green, coach_wood_green, telegraph_pole, fence_rail_wood, rail_track
+- **countryside**: house_red_wood, house_yellow_wood, station_wood_blue, tank_panzer_grey, pine_small, pine_mid, pine_tall, tree_oak_green, tree_autumn_orange, rock_grey, mountain_green, hill_forest_green, hill_forest_autumn, hill_meadow, treeline_green, grass_tuft, loco_440_green, tender_green, coach_wood_green, telegraph_pole, fence_rail_wood, rail_track
 - **forest**: cabin_log, pine_small, pine_mid, pine_tall, tree_oak_dark, tree_birch, hill_forest_green, hill_forest_pine, treeline_pine
 - **railway**: station_wood_blue, station_wood_red, station_wood_snow, mountain_snowcap, hill_forest_green, treeline_green, telegraph_pole, rail_track, rail_track_snow, rail_signal
 - **station**: station_wood_blue, station_wood_red, station_wood_snow, loco_440_teal, tender_teal, loco_440_red, tender_red, coach_wood_red, bench_wood, bench_green
@@ -31,168 +31,179 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 
 ## By family
 ### air (9)
-- `plane_triplane_red` 4.51x2.7x7.2 — red WW1 triplane (the Red Baron's), three red wings
-- `plane_biplane_green` 4.51x2.55x8.0 — olive British biplane with red-white-blue roundels
-- `plane_biplane_tan` 4.51x2.55x8.0 — tan French biplane, tricolour roundels
-- `plane_biplane_blue` 4.51x2.55x8.0 — blue and cream biplane
-- `capsule_vostok` 2.58x3.0x2.58 — round green space capsule with a porthole
-- `capsule_scorched` 2.58x3.0x2.58 — landed capsule, scorched heat shield
-- `rocket_white_red` 3.6x11.0x3.6 — white and red space rocket with fins
-- `heli_red_white` 8.06x2.89x6.81 — red rescue helicopter
-- `bomber_silver` 12.48x2.95x18.0 — big silver four-engine bomber, US AIR FORCE
+- `plane_triplane_red` 4.93x2.74x7.2 — red WW1 triplane (the Red Baron's), three red wings
+- `plane_biplane_green` 4.93x2.63x8.0 — olive British biplane with red-white-blue roundels
+- `plane_biplane_tan` 4.93x2.63x8.0 — tan French biplane, tricolour roundels
+- `plane_biplane_blue` 4.93x2.63x8.0 — blue and cream biplane
+- `capsule_vostok` 2.61x3.17x2.61 — round green space capsule with a porthole
+- `capsule_scorched` 2.61x3.16x2.55 — landed capsule, scorched heat shield
+- `rocket_white_red` 3.72x11.24x3.72 — white and red space rocket with fins
+- `heli_red_white` 8.36x2.93x6.87 — red rescue helicopter
+- `bomber_silver` 12.47x3.28x18.0 — big silver four-engine bomber, US AIR FORCE
 ### buildings (26)
-- `house_dutch_brick` 4.98x11.9x6.8 — Dutch brick townhouse, white windows, front gable
-- `house_dutch_brown` 4.98x15.01x6.8 — tall brown brick townhouse
-- `house_dutch_cream` 4.98x11.9x7.18 — cream townhouse with red shop awning
-- `house_dutch_white_lit` 4.98x11.9x6.8 — white townhouse at night, warm lit windows
-- `house_dutch_snow` 5.07x11.96x6.85 — brick townhouse with snow on the roof
-- `town_hall_brick` 14.6x17.5x9.88 — brick town hall with white trim and clock tower
-- `town_hall_night` 14.6x17.5x9.88 — town hall at night, lit windows
-- `supermarket_red` 14.2x5.3x9.4 — supermarket with red sign band
-- `shop_green_market` 10.2x5.3x9.4 — small green market shop
-- `shop_night_bar` 8.2x5.3x9.4 — night bar, lit window
-- `cabin_log` 6.9x4.88x5.87 — log cabin with stone chimney
-- `cabin_log_snow_lit` 7.1x4.96x6.07 — snowy log cabin, warm lit window
-- `house_red_wood` 7.8x6.0x6.27 — red Scandinavian wooden house, white trim
-- `house_red_wood_snow` 8.0x6.1x6.47 — red wooden house with snowy roof
-- `house_yellow_wood` 7.8x6.0x6.27 — yellow wooden house
-- `barracks_wood` 12.8x5.19x7.08 — long wooden barracks hut with green shutters
-- `barracks_grey` 12.8x5.19x7.08 — grey barracks hut
-- `watchtower_wood` 4.1x9.21x4.29 — wooden guard tower with ladder
-- `watchtower_lamp` 4.1x9.21x4.29 — guard tower with a searchlight
-- `hangar_grey` 17.0x6.28x13.0 — arched metal hangar
-- `hangar_green` 17.0x6.28x13.0 — olive arched hangar
-- `sentry_box_czech` 1.41x3.0x1.41 — striped border sentry box
-- `sentry_box_red` 1.41x3.0x1.41 — red and white sentry box
-- `station_wood_blue` 12.0x5.75x11.42 — wooden country railway station, blue boards, name board 'PINE CREEK'
-- `station_wood_red` 12.0x5.75x11.42 — red wooden railway station, name board 'RED HILL'
-- `station_wood_snow` 12.0x5.75x11.52 — snowy wooden station at dusk, lit windows
+- `house_dutch_brick` 5.25x13.32x7.46 — Dutch brick townhouse, white windows, front gable
+- `house_dutch_brown` 5.25x16.42x7.1 — tall brown brick townhouse
+- `house_dutch_cream` 5.25x13.32x7.46 — cream townhouse with red shop awning
+- `house_dutch_white_lit` 5.25x13.32x7.1 — white townhouse at night, warm lit windows
+- `house_dutch_snow` 5.61x13.32x7.34 — brick townhouse with snow on the roof
+- `town_hall_brick` 14.88x17.69x10.41 — brick town hall with white trim and clock tower
+- `town_hall_night` 14.88x17.69x10.41 — town hall at night, lit windows
+- `supermarket_red` 15.16x5.74x10.46 — supermarket with red sign band
+- `shop_green_market` 10.9x5.41x10.43 — small green market shop
+- `shop_night_bar` 8.91x5.41x10.5 — night bar, lit window
+- `cabin_log` 7.38x5.3x6.43 — log cabin with stone chimney
+- `cabin_log_snow_lit` 7.38x5.53x6.43 — snowy log cabin, warm lit window
+- `house_red_wood` 7.62x6.56x6.53 — red Scandinavian wooden house, white trim
+- `house_red_wood_snow` 7.7x6.64x6.53 — red wooden house with snowy roof
+- `house_yellow_wood` 7.62x6.56x6.53 — yellow wooden house
+- `barracks_wood` 12.8x5.78x7.08 — long wooden barracks hut with green shutters
+- `barracks_grey` 12.8x5.78x7.08 — grey barracks hut
+- `watchtower_wood` 4.28x9.28x4.43 — wooden guard tower with ladder
+- `watchtower_lamp` 4.28x9.28x4.43 — guard tower with a searchlight
+- `station_wood_blue` 12.0x5.97x10.6 — wooden country railway station, blue boards, name board 'PINE CREEK'
+- `station_wood_red` 12.0x5.97x10.6 — red wooden railway station, name board 'RED HILL'
+- `station_wood_snow` 12.0x5.97x10.6 — snowy wooden station at dusk, lit windows
+- `hangar_grey` 17.0x6.84x13.0 — arched metal hangar
+- `hangar_green` 17.0x6.84x13.0 — olive arched hangar
+- `sentry_box_czech` 1.42x3.26x1.42 — striped border sentry box
+- `sentry_box_red` 1.42x3.26x1.42 — red and white sentry box
 ### military (8)
-- `tank_panzer_grey` 6.33x4.02x2.9 — grey WW2 medium tank, short gun, number on side
-- `tank_t34_green` 6.73x3.95x2.9 — green Soviet tank, round turret, sloped front
-- `tank_tiger_camo` 7.55x4.02x3.7 — big sand-yellow heavy tank with green camo blotches, muzzle brake
-- `tank_light_crate` 5.3x4.02x2.5 — small olive light tank carrying a wooden crate
-- `czech_hedgehog` 1.63x1.2x1.48 — anti-tank hedgehog of three crossed steel beams
-- `czech_hedgehog_gold` 1.63x1.2x1.48 — golden hedgehog for a close-up insert
-- `field_gun_olive` 4.83x1.66x1.75 — WW2 field gun on two wooden spoked wheels
-- `field_gun_grey` 4.83x1.66x1.75 — grey field cannon on spoked wheels
+- `tank_panzer_grey` 6.16x4.04x2.94 — grey WW2 medium tank, short gun, number on side
+- `tank_t34_green` 6.94x3.99x3.03 — green Soviet tank, round turret, sloped front
+- `tank_tiger_camo` 7.34x4.04x3.57 — big sand-yellow heavy tank with green camo blotches, muzzle brake
+- `tank_light_crate` 5.16x4.03x2.51 — small olive light tank carrying a wooden crate
+- `czech_hedgehog` 1.67x1.16x1.6 — anti-tank hedgehog of three crossed steel beams
+- `czech_hedgehog_gold` 1.57x1.16x1.49 — golden hedgehog for a close-up insert
+- `field_gun_olive` 4.93x1.71x1.76 — WW2 field gun on two wooden spoked wheels
+- `field_gun_grey` 4.93x1.71x1.76 — grey field cannon on spoked wheels
 ### nature (39)
-- `pine_small` 2.12x4.59x2.12 — green pine tree 4.5 m
-- `pine_snow_small` 2.12x4.59x2.11 — snowy pine tree 4.5 m, snow on every tier
-- `pine_mid` 3.3x7.14x3.29 — green pine tree 7.0 m
-- `pine_snow_mid` 3.28x7.14x3.3 — snowy pine tree 7.0 m, snow on every tier
-- `pine_tall` 4.71x10.2x4.69 — green pine tree 10.0 m
-- `pine_snow_tall` 4.68x10.2x4.72 — snowy pine tree 10.0 m, snow on every tier
-- `tree_oak_green` 3.13x5.13x3.15 — round green leafy tree
-- `tree_oak_dark` 3.53x5.89x3.21 — big dark-green leafy tree
-- `tree_autumn_orange` 3.52x4.77x2.79 — autumn tree, orange leaves
-- `tree_autumn_yellow` 3.35x4.83x3.05 — autumn tree, yellow leaves
-- `tree_autumn_red` 2.75x4.99x3.49 — autumn tree, red leaves
-- `tree_birch` 2.82x5.52x2.84 — white birch tree
-- `tree_bare_winter` 2.26x4.92x2.63 — bare winter tree with snow clumps
-- `bush_green` 1.31x1.03x1.33 — round green bush
-- `bush_flowers` 1.42x1.08x1.5 — bush with red flowers
-- `bush_snow` 1.55x1.02x1.21 — snow-covered bush
-- `rock_grey` 1.32x0.58x1.29 — grey boulder
-- `rock_pile` 1.61x0.68x1.62 — pile of three rocks
-- `rock_snow` 1.54x1.06x1.33 — boulder with a snow cap
-- `mound_snow` 6.0x1.6x4.0 — smooth snow mound (hide a soldier in it)
-- `mound_dirt` 4.0x1.2x3.0 — heap of dug dirt
-- `mound_sand` 4.0x1.2x3.0 — sand heap
+- `pine_small` 2.13x4.59x2.29 — green pine tree 4.5 m
+- `pine_snow_small` 2.16x4.59x2.07 — snowy pine tree 4.5 m, snow on every tier
+- `pine_mid` 3.47x7.14x3.55 — green pine tree 7.0 m
+- `pine_snow_mid` 3.51x7.14x3.07 — snowy pine tree 7.0 m, snow on every tier
+- `pine_tall` 5.09x10.2x5.07 — green pine tree 10.0 m
+- `pine_snow_tall` 5.05x10.2x4.86 — snowy pine tree 10.0 m, snow on every tier
+- `tree_oak_green` 3.38x5.13x3.03 — round green leafy tree
+- `tree_oak_dark` 3.59x5.89x2.95 — big dark-green leafy tree
+- `tree_autumn_orange` 3.8x4.77x2.67 — autumn tree, orange leaves
+- `tree_autumn_yellow` 3.44x4.83x3.15 — autumn tree, yellow leaves
+- `tree_autumn_red` 2.53x4.99x3.54 — autumn tree, red leaves
+- `tree_birch` 2.59x5.52x2.61 — white birch tree
+- `tree_bare_winter` 2.08x4.92x2.42 — bare winter tree with snow clumps
+- `bush_green` 1.41x1.03x1.39 — round green bush
+- `bush_flowers` 1.53x1.08x1.54 — bush with red flowers
+- `bush_snow` 1.67x1.02x1.31 — snow-covered bush
+- `rock_grey` 1.37x0.58x1.29 — grey boulder
+- `rock_pile` 1.48x0.68x1.5 — pile of three rocks
+- `rock_snow` 1.66x1.06x1.3 — boulder with a snow cap
+- `mound_snow` 5.9x1.6x3.87 — smooth snow mound (hide a soldier in it)
+- `mound_dirt` 3.68x1.2x2.76 — heap of dug dirt
+- `mound_sand` 3.9x1.2x2.86 — sand heap
 - `mountain_snowcap` 151.59x39.32x91.58 — backdrop mountains with snowy peaks
 - `mountain_green` 95.39x22.31x56.44 — green hills backdrop
-- `mountain_winter` 125.14x30.32x76.14 — white winter mountains backdrop
-- `cloud_white` 9.22x4.45x4.4 — puffy white cloud
-- `cloud_pink` 8.6x4.47x4.4 — pink sunset cloud
-- `cloud_storm` 8.34x4.57x4.4 — dark storm cloud
+- `mountain_winter` 127.35x30.32x70.05 — white winter mountains backdrop
+- `hill_forest_green` 80.0x22.32x34.5 — backdrop hill covered in round green trees (80 x 34 x 24 m)
+- `hill_forest_pine` 84.2x28.19x35.79 — backdrop hill covered in pine forest
+- `hill_forest_autumn` 80.0x24.71x34.16 — backdrop hill of orange / yellow / red autumn trees
+- `hill_forest_snow` 87.11x30.42x37.24 — snowy backdrop hill with snow-capped pines
+- `hill_meadow` 73.85x16.68x31.75 — low green meadow hill with a few trees
+- `treeline_green` 42.24x4.26x9.9 — line of round green trees 40 m (mid-ground)
+- `treeline_pine` 40.36x8.41x11.32 — line of pines 40 m (mid-ground)
+- `treeline_snow` 41.25x8.47x11.28 — line of snowy pines 40 m (mid-ground)
+- `cloud_white` 9.96x4.45x4.75 — puffy white cloud
+- `cloud_pink` 9.29x4.47x4.75 — pink sunset cloud
+- `cloud_storm` 9.01x4.57x4.75 — dark storm cloud
 - `grass_tuft` 0.57x0.48x0.42 — tuft of grass
 - `grass_flowers` 0.69x0.57x0.65 — grass tuft with white flowers
 - `grass_dry` 0.55x0.47x0.76 — dry yellow grass tuft
-- `hill_forest_green` 80.0x22.32x34.5 — backdrop hill covered in round green trees (80 x 34 x 24 m)
-- `hill_forest_pine` 80.2x28.19x34.51 — backdrop hill covered in pine forest
-- `hill_forest_autumn` 80.0x24.71x34.16 — backdrop hill of orange / yellow / red autumn trees
-- `hill_forest_snow` 80.66x30.42x35.15 — snowy backdrop hill with snow-capped pines
-- `hill_meadow` 80.27x16.68x34.51 — low green meadow hill with a few trees
-- `treeline_green` 41.15x4.26x10.76 — line of round green trees 40 m (mid-ground)
-- `treeline_pine` 41.48x8.41x10.68 — line of pines 40 m (mid-ground)
-- `treeline_snow` 41.45x8.47x10.44 — line of snowy pines 40 m (mid-ground)
 ### rail (11)
-- `loco_440_teal` 7.22x4.02x2.5 — teal 4-4-0 steam locomotive, gold bands and domes
-- `tender_teal` 3.7x2.34x1.95 — coal tender for the teal 4-4-0 steam locomotive, gold bands and domes
-- `loco_440_red` 7.22x4.02x2.5 — black boiler, red cab and red wheels, gold trim
-- `tender_red` 3.7x2.34x1.95 — coal tender for the black boiler, red cab and red wheels, gold trim
-- `loco_440_green` 7.22x4.02x2.5 — green 'hilltop line' engine, red wheels, gold trim
-- `tender_green` 3.7x2.34x1.95 — coal tender for the green 'hilltop line' engine, red wheels, gold trim
-- `loco_440_snow` 7.22x4.02x2.5 — black winter engine, snow on roof and boiler
-- `tender_snow` 3.7x2.46x2.0 — coal tender for the black winter engine, snow on roof and boiler
-- `coach_wood_red` 7.0x3.31x2.3 — maroon wooden passenger coach
-- `coach_wood_green` 7.0x3.31x2.3 — green wooden passenger coach
-- `coach_night_lit` 7.0x3.31x2.3 — coach at night, warm lit windows
+- `loco_440_teal` 7.22x3.66x2.4 — teal 4-4-0 steam locomotive, gold bands and domes
+- `tender_teal` 3.95x2.56x2.09 — coal tender for the teal 4-4-0 steam locomotive, gold bands and domes
+- `loco_440_red` 7.22x3.66x2.4 — black boiler, red cab and red wheels, gold trim
+- `tender_red` 3.95x2.56x2.09 — coal tender for the black boiler, red cab and red wheels, gold trim
+- `loco_440_green` 7.22x3.66x2.4 — green 'hilltop line' engine, red wheels, gold trim
+- `tender_green` 3.95x2.56x2.09 — coal tender for the green 'hilltop line' engine, red wheels, gold trim
+- `loco_440_snow` 7.22x3.66x2.4 — black winter engine, snow on roof and boiler
+- `tender_snow` 3.95x2.56x2.2 — coal tender for the black winter engine, snow on roof and boiler
+- `coach_wood_red` 7.27x3.6x2.36 — maroon wooden passenger coach
+- `coach_wood_green` 7.27x3.6x2.36 — green wooden passenger coach
+- `coach_night_lit` 7.27x3.6x2.36 — coach at night, warm lit windows
 ### road (12)
-- `car_hatch_red` 3.52x1.6x1.86 — small red hatchback car
-- `car_hatch_teal` 3.52x1.6x1.86 — teal hatchback car
-- `car_sedan_blue` 4.42x1.6x1.86 — blue sedan car
-- `car_taxi_yellow` 4.32x1.82x1.86 — yellow taxi with roof sign
-- `car_police` 4.42x1.76x1.86 — white police car, blue stripe, siren lights
-- `car_vintage_red` 4.12x1.73x1.86 — 1930s-40s rounded red car
-- `van_white` 4.72x2.16x1.86 — white delivery van
-- `van_yellow` 4.72x2.16x1.86 — yellow work van
-- `bus_red` 9.06x3.14x2.62 — red city bus with lit destination sign
-- `bus_blue` 9.06x3.14x2.62 — blue bus
-- `bike_black` 1.81x0.98x0.5 — black city bicycle
-- `bike_basket` 1.81x0.98x0.5 — green bicycle with a front basket
+- `car_hatch_red` 3.62x1.63x1.96 — small red hatchback car
+- `car_hatch_teal` 3.62x1.63x1.96 — teal hatchback car
+- `car_sedan_blue` 4.52x1.54x2.0 — blue sedan car
+- `car_taxi_yellow` 4.42x1.79x2.0 — yellow taxi with roof sign
+- `car_police` 4.62x1.71x2.0 — white police car, blue stripe, siren lights
+- `car_vintage_red` 4.37x1.71x1.9 — 1930s-40s rounded red car
+- `van_white` 4.92x2.23x1.98 — white delivery van
+- `van_yellow` 4.92x2.23x1.98 — yellow work van
+- `bus_red` 9.45x3.21x2.81 — red city bus with lit destination sign
+- `bus_blue` 9.45x3.21x2.81 — blue bus
+- `bike_black` 1.86x0.99x0.5 — black city bicycle
+- `bike_basket` 1.86x0.99x0.5 — green bicycle with a front basket
 ### sea (8)
-- `boat_row_white` 4.2x0.71x3.83 — small white rowing boat with oars
-- `boat_row_red` 4.2x0.71x3.83 — red rowing boat
-- `boat_fishing_blue` 6.82x2.78x2.52 — blue fishing boat with a little wheelhouse
-- `boat_fishing_green` 6.82x2.78x2.52 — green fishing boat
-- `warship_grey` 18.2x7.0x2.85 — grey navy ship with two gun turrets
-- `warship_dark` 18.2x7.0x2.85 — dark grey destroyer
-- `buoy_red` 0.95x2.03x0.9 — red buoy with a little yellow flag
-- `buoy_yellow` 0.95x2.03x0.9 — yellow marker buoy
+- `boat_row_white` 4.52x0.77x3.83 — small white rowing boat with oars
+- `boat_row_red` 4.52x0.77x3.83 — red rowing boat
+- `boat_fishing_blue` 7.06x2.98x2.5 — blue fishing boat with a little wheelhouse
+- `boat_fishing_green` 7.06x2.98x2.5 — green fishing boat
+- `warship_grey` 18.77x7.0x2.76 — grey navy ship with two gun turrets
+- `warship_dark` 18.77x7.0x2.76 — dark grey destroyer
+- `buoy_red` 1.01x2.18x0.91 — red buoy with a little yellow flag
+- `buoy_yellow` 1.01x2.18x0.91 — yellow marker buoy
 ### street (24)
-- `lamp_post_iron` 0.62x4.9x0.62 — classic iron street lamp, warm glow
-- `lamp_post_green` 0.62x4.9x0.62 — green park lamp post
-- `telegraph_pole` 2.2x8.0x0.26 — wooden telegraph pole with two cross-arms
-- `traffic_light_red` 0.35x4.1x0.34 — traffic light on red
-- `traffic_light_green` 0.35x4.1x0.34 — traffic light on green
-- `bench_wood` 1.8x0.95x0.55 — wooden park bench, iron legs
-- `bench_green` 1.8x0.95x0.55 — green station bench
-- `border_barrier_red` 4.3x1.1x0.3 — red and white striped border boom barrier
-- `border_barrier_black` 4.3x1.1x0.3 — black and white boom barrier
-- `flag_czech` 1.69x6.14x0.18 — flag pole with a white-red flag
-- `flag_tricolour_v` 1.69x6.14x0.18 — flag pole, blue-white-red vertical tricolour
-- `flag_tricolour_h` 1.69x6.14x0.18 — flag pole, red-white-blue horizontal flag
-- `flag_saffron` 1.69x6.14x0.18 — flag pole, saffron-white-green flag
-- `fence_picket_white` 5.0x1.09x0.08 — white picket fence, 5 m
-- `fence_rail_wood` 5.0x1.2x0.15 — wooden rail fence, 5 m
-- `fence_barbed` 5.0x1.8x0.12 — barbed wire fence on wooden posts, 5 m
+- `lamp_post_iron` 0.62x4.9x0.6 — classic iron street lamp, warm glow
+- `lamp_post_green` 0.62x4.9x0.6 — green park lamp post
+- `telegraph_pole` 2.21x8.0x0.28 — wooden telegraph pole with two cross-arms
+- `traffic_light_red` 0.38x4.09x0.34 — traffic light on red
+- `traffic_light_green` 0.38x4.09x0.34 — traffic light on green
+- `bench_wood` 1.8x0.94x0.59 — wooden park bench, iron legs
+- `bench_green` 1.8x0.94x0.59 — green station bench
+- `border_barrier_red` 4.6x1.12x0.32 — red and white striped border boom barrier
+- `border_barrier_black` 4.6x1.12x0.32 — black and white boom barrier
+- `flag_czech` 1.85x6.14x0.19 — flag pole with the Czech flag (white-red with a blue wedge)
+- `flag_tricolour_v` 1.85x6.14x0.19 — flag pole, blue-white-red vertical tricolour
+- `flag_tricolour_h` 1.85x6.14x0.19 — flag pole, red-white-blue horizontal flag
+- `flag_saffron` 1.85x6.14x0.19 — flag pole, saffron-white-green flag
+- `fence_picket_white` 5.01x1.07x0.09 — white picket fence, 5 m
+- `fence_rail_wood` 5.06x1.2x0.15 — wooden rail fence, 5 m
+- `fence_barbed` 5.01x1.79x0.13 — barbed wire fence on wooden posts, 5 m
 - `rail_track` 8.1x0.42x4.2 — railway track segment 8 m, sleepers on ballast
 - `rail_track_snow` 9.0x0.42x4.52 — snowy railway track segment 8 m
-- `rail_signal` 1.22x5.0x0.18 — railway semaphore signal with green light
-- `mailbox_red` 0.45x1.62x0.35 — red mailbox on a post
-- `mailbox_blue` 0.45x1.62x0.35 — blue mailbox on a post
-- `hydrant_red` 0.42x0.79x0.42 — red fire hydrant
-- `bunting_party` 6.0x0.42x0.03 — string of triangle party flags 6 m
-- `bunting_india` 6.0x0.42x0.03 — saffron-white-green bunting 6 m
+- `rail_signal` 1.35x5.0x0.2 — railway semaphore signal with green light
+- `mailbox_red` 0.48x1.63x0.38 — red mailbox on a post
+- `mailbox_blue` 0.48x1.63x0.38 — blue mailbox on a post
+- `hydrant_red` 0.43x0.78x0.43 — red fire hydrant
+- `bunting_party` 6.05x0.44x0.11 — string of triangle party flags 6 m
+- `bunting_india` 6.05x0.44x0.11 — saffron-white-green bunting 6 m
 
 ## things.json kinds -> Blender variants ('reel' look; `color` picks the variant, unknown colour = procedural)
+- safe: green, black, red
+- vault_door: steel, gold, dark
+- deposit_wall: steel, brass, dark
+- teller_counter: wood, marble, modern
+- money_bag: jute, rupee, gold
+- padlock: brass, steel, red
+- bolt: iron, brass, rust
+- cash: rupee, dollar, gold
+- coin: gold, silver, copper
+- key: gold, steel, rust
+- banknote: green, pink, blue
+- bank_card: blue, black, gold
+- crates: wood, parcel, army, fruit
+- drum: red, blue, rust, green
+- barrel_oil: red, blue, rust, green
 - pile: grain, coal, flowers, scrap
 - sacks: jute, white, green, flour
-- crates: wood, parcel, army, fruit
 - basket: fruit, veg, flowers
 - thela: fruit, veg, chaat
 - stall: red, blue, green, yellow
 - machine: green, blue, orange, grey
 - press: cast, green, red
-- drum: red, blue, rust, green
-- barrel_oil: red, blue, rust, green
 - pots: clay, brass, steel
 - tarp: blue, green, orange
 - table: wood, light, white, dark
 - tempo: yellow, blue, green
 - bricks: red, yellow, grey
-- cash: rupee, dollar, gold
 - board: white, green, black
 - sign: yellow, blue, green, red
 - scale: brass, steel, black
@@ -201,18 +212,11 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - bucket: steel, red, blue, wood
 - shelf: shop, pantry, steel
 - truck: orange, army, blue, red
-- safe: green, black, red
 - desk: wood, office, dark
 - lamp: brass, black, green
 - bell: brass, iron, temple
 - rope: jute, blue, red
-- vault_door: steel, gold, dark
 - clock: wood, red, gold
-- bolt: iron, brass, rust
-- money_bag: jute, rupee, gold
-- padlock: brass, steel, red
-- teller_counter: wood, marble, modern
-- deposit_wall: steel, brass, dark
 - wheel: wood, red, iron
 - coffin: dark, black, pine
 - phone: black, white, gold
@@ -243,13 +247,9 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 392 models.
 - bar_counter: wood, neon
 - diner_booth: red, teal, mustard
 - envelope: white, brown, red
-- key: gold, steel, rust
-- coin: gold, silver, copper
-- banknote: green, pink, blue
 - gift_box: red, blue, green, gold
 - packet: red, blue, yellow
 - ticket: pink, yellow, blue
-- bank_card: blue, black, gold
 - garland: marigold, rose, white
 - chai_glass: chai, coffee, water
 - book: red, blue, green, brown

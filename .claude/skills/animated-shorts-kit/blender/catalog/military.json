@@ -4,12 +4,12 @@
   "file": "blend/military/tank_panzer_grey.glb",
   "family": "military",
   "size": [
-   6.33,
-   4.02,
-   2.9
+   6.16,
+   4.04,
+   2.94
   ],
-  "tris": 10172,
-  "kb": 192.6,
+  "tris": 50396,
+  "kb": 607.0,
   "thing": "tank",
   "what": "grey WW2 medium tank, short gun, number on side",
   "tags": [
@@ -35,12 +35,12 @@
   "file": "blend/military/tank_t34_green.glb",
   "family": "military",
   "size": [
-   6.73,
-   3.95,
-   2.9
+   6.94,
+   3.99,
+   3.03
   ],
-  "tris": 9176,
-  "kb": 169.1,
+  "tris": 44874,
+  "kb": 529.7,
   "thing": "tank",
   "what": "green Soviet tank, round turret, sloped front",
   "tags": [
@@ -66,12 +66,12 @@
   "file": "blend/military/tank_tiger_camo.glb",
   "family": "military",
   "size": [
-   7.55,
-   4.02,
-   3.7
+   7.34,
+   4.04,
+   3.57
   ],
-  "tris": 9216,
-  "kb": 169.7,
+  "tris": 58133,
+  "kb": 667.5,
   "thing": "tank",
   "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
   "tags": [
@@ -96,12 +96,12 @@
   "file": "blend/military/tank_light_crate.glb",
   "family": "military",
   "size": [
-   5.3,
-   4.02,
-   2.5
+   5.16,
+   4.03,
+   2.51
   ],
-  "tris": 8024,
-  "kb": 154.7,
+  "tris": 42618,
+  "kb": 532.7,
   "thing": "tank",
   "what": "small olive light tank carrying a wooden crate",
   "tags": [
@@ -126,12 +126,12 @@
   "file": "blend/military/czech_hedgehog.glb",
   "family": "military",
   "size": [
-   1.63,
-   1.2,
-   1.48
+   1.67,
+   1.16,
+   1.6
   ],
-  "tris": 36,
-  "kb": 2.7,
+  "tris": 9944,
+  "kb": 143.6,
   "thing": "czech",
   "what": "anti-tank hedgehog of three crossed steel beams",
   "tags": [
@@ -153,12 +153,12 @@
   "file": "blend/military/czech_hedgehog_gold.glb",
   "family": "military",
   "size": [
-   1.63,
-   1.2,
-   1.48
+   1.57,
+   1.16,
+   1.49
   ],
-  "tris": 36,
-  "kb": 2.7,
+  "tris": 1944,
+  "kb": 28.4,
   "thing": "czech",
   "what": "golden hedgehog for a close-up insert",
   "tags": [
@@ -180,12 +180,12 @@
   "file": "blend/military/field_gun_olive.glb",
   "family": "military",
   "size": [
-   4.83,
-   1.66,
-   1.75
+   4.93,
+   1.71,
+   1.76
   ],
-  "tris": 3444,
-  "kb": 49.4,
+  "tris": 11284,
+  "kb": 141.6,
   "thing": "field",
   "what": "WW2 field gun on two wooden spoked wheels",
   "tags": [
@@ -208,12 +208,12 @@
   "file": "blend/military/field_gun_grey.glb",
   "family": "military",
   "size": [
-   4.83,
-   1.66,
-   1.75
+   4.93,
+   1.71,
+   1.76
   ],
-  "tris": 3444,
-  "kb": 49.4,
+  "tris": 11284,
+  "kb": 141.7,
   "thing": "field",
   "what": "grey field cannon on spoked wheels",
   "tags": [

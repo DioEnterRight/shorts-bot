@@ -4,12 +4,12 @@
   "file": "blend/buildings/house_dutch_brick.glb",
   "family": "buildings",
   "size": [
-   4.98,
-   11.9,
-   6.8
+   5.25,
+   13.32,
+   7.46
   ],
-  "tris": 3969,
-  "kb": 70.2,
+  "tris": 37564,
+  "kb": 549.2,
   "thing": "house",
   "what": "Dutch brick townhouse, white windows, front gable",
   "tags": [
@@ -33,12 +33,12 @@
   "file": "blend/buildings/house_dutch_brown.glb",
   "family": "buildings",
   "size": [
-   4.98,
-   15.01,
-   6.8
+   5.25,
+   16.42,
+   7.1
   ],
-  "tris": 5193,
-  "kb": 87.9,
+  "tris": 30284,
+  "kb": 463.9,
   "thing": "house",
   "what": "tall brown brick townhouse",
   "tags": [
@@ -62,12 +62,12 @@
   "file": "blend/buildings/house_dutch_cream.glb",
   "family": "buildings",
   "size": [
-   4.98,
-   11.9,
-   7.18
+   5.25,
+   13.32,
+   7.46
   ],
-  "tris": 4077,
-  "kb": 72.9,
+  "tris": 27260,
+  "kb": 429.1,
   "thing": "house",
   "what": "cream townhouse with red shop awning",
   "tags": [
@@ -91,12 +91,12 @@
   "file": "blend/buildings/house_dutch_white_lit.glb",
   "family": "buildings",
   "size": [
-   4.98,
-   11.9,
-   6.8
+   5.25,
+   13.32,
+   7.1
   ],
-  "tris": 3969,
-  "kb": 70.4,
+  "tris": 37020,
+  "kb": 494.5,
   "thing": "house",
   "what": "white townhouse at night, warm lit windows",
   "tags": [
@@ -121,12 +121,12 @@
   "file": "blend/buildings/house_dutch_snow.glb",
   "family": "buildings",
   "size": [
-   5.07,
-   11.96,
-   6.85
+   5.61,
+   13.32,
+   7.34
   ],
-  "tris": 4049,
-  "kb": 72.9,
+  "tris": 34660,
+  "kb": 452.1,
   "thing": "house",
   "what": "brick townhouse with snow on the roof",
   "tags": [
@@ -150,12 +150,12 @@
   "file": "blend/buildings/town_hall_brick.glb",
   "family": "buildings",
   "size": [
-   14.6,
-   17.5,
-   9.88
+   14.88,
+   17.69,
+   10.41
   ],
-  "tris": 5228,
-  "kb": 94.0,
+  "tris": 55690,
+  "kb": 837.4,
   "thing": "town",
   "what": "brick town hall with white trim and clock tower",
   "tags": [
@@ -179,12 +179,12 @@
   "file": "blend/buildings/town_hall_night.glb",
   "family": "buildings",
   "size": [
-   14.6,
-   17.5,
-   9.88
+   14.88,
+   17.69,
+   10.41
   ],
-  "tris": 5228,
-  "kb": 94.1,
+  "tris": 54286,
+  "kb": 814.1,
   "thing": "town",
   "what": "town hall at night, lit windows",
   "tags": [
@@ -207,12 +207,12 @@
   "file": "blend/buildings/supermarket_red.glb",
   "family": "buildings",
   "size": [
-   14.2,
-   5.3,
-   9.4
+   15.16,
+   5.74,
+   10.46
   ],
-  "tris": 2468,
-  "kb": 35.8,
+  "tris": 14796,
+  "kb": 271.3,
   "thing": "supermarket",
   "what": "supermarket with red sign band",
   "tags": [
@@ -234,12 +234,12 @@
   "file": "blend/buildings/shop_green_market.glb",
   "family": "buildings",
   "size": [
-   10.2,
-   5.3,
-   9.4
+   10.9,
+   5.41,
+   10.43
   ],
-  "tris": 1032,
-  "kb": 21.6,
+  "tris": 24200,
+  "kb": 286.5,
   "thing": "shop",
   "what": "small green market shop",
   "tags": [
@@ -263,12 +263,12 @@
   "file": "blend/buildings/shop_night_bar.glb",
   "family": "buildings",
   "size": [
-   8.2,
-   5.3,
-   9.4
+   8.91,
+   5.41,
+   10.5
   ],
-  "tris": 1292,
-  "kb": 24.2,
+  "tris": 18796,
+  "kb": 219.3,
   "thing": "shop",
   "what": "night bar, lit window",
   "tags": [
@@ -293,12 +293,12 @@
   "file": "blend/buildings/cabin_log.glb",
   "family": "buildings",
   "size": [
-   6.9,
-   4.88,
-   5.87
+   7.38,
+   5.3,
+   6.43
   ],
-  "tris": 1870,
-  "kb": 40.9,
+  "tris": 19304,
+  "kb": 321.4,
   "thing": "cabin",
   "what": "log cabin with stone chimney",
   "tags": [
@@ -320,12 +320,12 @@
   "file": "blend/buildings/cabin_log_snow_lit.glb",
   "family": "buildings",
   "size": [
-   7.1,
-   4.96,
-   6.07
+   7.38,
+   5.53,
+   6.43
   ],
-  "tris": 1950,
-  "kb": 43.6,
+  "tris": 14036,
+  "kb": 223.1,
   "thing": "cabin",
   "what": "snowy log cabin, warm lit window",
   "tags": [
@@ -350,12 +350,12 @@
   "file": "blend/buildings/house_red_wood.glb",
   "family": "buildings",
   "size": [
-   7.8,
-   6.0,
-   6.27
+   7.62,
+   6.56,
+   6.53
   ],
-  "tris": 1402,
-  "kb": 31.0,
+  "tris": 17592,
+  "kb": 347.8,
   "thing": "house",
   "what": "red Scandinavian wooden house, white trim",
   "tags": [
@@ -379,12 +379,12 @@
   "file": "blend/buildings/house_red_wood_snow.glb",
   "family": "buildings",
   "size": [
-   8.0,
-   6.1,
-   6.47
+   7.7,
+   6.64,
+   6.53
   ],
-  "tris": 1482,
-  "kb": 33.7,
+  "tris": 11408,
+  "kb": 223.5,
   "thing": "house",
   "what": "red wooden house with snowy roof",
   "tags": [
@@ -408,12 +408,12 @@
   "file": "blend/buildings/house_yellow_wood.glb",
   "family": "buildings",
   "size": [
-   7.8,
-   6.0,
-   6.27
+   7.62,
+   6.56,
+   6.53
   ],
-  "tris": 1402,
-  "kb": 30.9,
+  "tris": 17592,
+  "kb": 348.0,
   "thing": "house",
   "what": "yellow wooden house",
   "tags": [
@@ -438,11 +438,11 @@
   "family": "buildings",
   "size": [
    12.8,
-   5.19,
+   5.78,
    7.08
   ],
-  "tris": 3680,
-  "kb": 67.0,
+  "tris": 14480,
+  "kb": 290.2,
   "thing": "barracks",
   "what": "long wooden barracks hut with green shutters",
   "tags": [
@@ -466,11 +466,11 @@
   "family": "buildings",
   "size": [
    12.8,
-   5.19,
+   5.78,
    7.08
   ],
-  "tris": 3680,
-  "kb": 67.0,
+  "tris": 14480,
+  "kb": 290.1,
   "thing": "barracks",
   "what": "grey barracks hut",
   "tags": [
@@ -493,12 +493,12 @@
   "file": "blend/buildings/watchtower_wood.glb",
   "family": "buildings",
   "size": [
-   4.1,
-   9.21,
-   4.29
+   4.28,
+   9.28,
+   4.43
   ],
-  "tris": 564,
-  "kb": 12.4,
+  "tris": 8584,
+  "kb": 172.8,
   "thing": "watchtower",
   "what": "wooden guard tower with ladder",
   "tags": [
@@ -520,12 +520,12 @@
   "file": "blend/buildings/watchtower_lamp.glb",
   "family": "buildings",
   "size": [
-   4.1,
-   9.21,
-   4.29
+   4.28,
+   9.28,
+   4.43
   ],
-  "tris": 752,
-  "kb": 17.4,
+  "tris": 8928,
+  "kb": 181.5,
   "thing": "watchtower",
   "what": "guard tower with a searchlight",
   "tags": [
@@ -544,124 +544,16 @@
   ]
  },
  {
-  "name": "blend/hangar_grey",
-  "file": "blend/buildings/hangar_grey.glb",
-  "family": "buildings",
-  "size": [
-   17.0,
-   6.28,
-   13.0
-  ],
-  "tris": 836,
-  "kb": 15.6,
-  "thing": "hangar",
-  "what": "arched metal hangar",
-  "tags": [
-   "day",
-   "airfield",
-   "base"
-  ],
-  "hand": false,
-  "words": [
-   "hangar",
-   "shed",
-   "airfield",
-   "hangar",
-   "grey"
-  ]
- },
- {
-  "name": "blend/hangar_green",
-  "file": "blend/buildings/hangar_green.glb",
-  "family": "buildings",
-  "size": [
-   17.0,
-   6.28,
-   13.0
-  ],
-  "tris": 836,
-  "kb": 15.6,
-  "thing": "hangar",
-  "what": "olive arched hangar",
-  "tags": [
-   "day",
-   "airfield",
-   "military"
-  ],
-  "hand": false,
-  "words": [
-   "hangar",
-   "shed",
-   "airfield",
-   "hangar",
-   "green"
-  ]
- },
- {
-  "name": "blend/sentry_box_czech",
-  "file": "blend/buildings/sentry_box_czech.glb",
-  "family": "buildings",
-  "size": [
-   1.41,
-   3.0,
-   1.41
-  ],
-  "tris": 888,
-  "kb": 19.6,
-  "thing": "sentry",
-  "what": "striped border sentry box",
-  "tags": [
-   "border",
-   "day"
-  ],
-  "hand": false,
-  "words": [
-   "sentry box",
-   "guard post",
-   "checkpoint",
-   "sentry",
-   "box",
-   "czech"
-  ]
- },
- {
-  "name": "blend/sentry_box_red",
-  "file": "blend/buildings/sentry_box_red.glb",
-  "family": "buildings",
-  "size": [
-   1.41,
-   3.0,
-   1.41
-  ],
-  "tris": 888,
-  "kb": 19.6,
-  "thing": "sentry",
-  "what": "red and white sentry box",
-  "tags": [
-   "border",
-   "palace"
-  ],
-  "hand": false,
-  "words": [
-   "sentry box",
-   "guard post",
-   "checkpoint",
-   "sentry",
-   "box",
-   "red"
-  ]
- },
- {
   "name": "blend/station_wood_blue",
   "file": "blend/buildings/station_wood_blue.glb",
   "family": "buildings",
   "size": [
    12.0,
-   5.75,
-   11.42
+   5.97,
+   10.6
   ],
-  "tris": 4452,
-  "kb": 78.0,
+  "tris": 21606,
+  "kb": 407.2,
   "thing": "station",
   "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
   "tags": [
@@ -687,11 +579,11 @@
   "family": "buildings",
   "size": [
    12.0,
-   5.75,
-   11.42
+   5.97,
+   10.6
   ],
-  "tris": 3976,
-  "kb": 73.1,
+  "tris": 21166,
+  "kb": 403.0,
   "thing": "station",
   "what": "red wooden railway station, name board 'RED HILL'",
   "tags": [
@@ -717,11 +609,11 @@
   "family": "buildings",
   "size": [
    12.0,
-   5.75,
-   11.52
+   5.97,
+   10.6
   ],
-  "tris": 5456,
-  "kb": 89.9,
+  "tris": 14710,
+  "kb": 249.5,
   "thing": "station",
   "what": "snowy wooden station at dusk, lit windows",
   "tags": [
@@ -740,6 +632,114 @@
    "station",
    "wood",
    "snow"
+  ]
+ },
+ {
+  "name": "blend/hangar_grey",
+  "file": "blend/buildings/hangar_grey.glb",
+  "family": "buildings",
+  "size": [
+   17.0,
+   6.84,
+   13.0
+  ],
+  "tris": 16726,
+  "kb": 194.8,
+  "thing": "hangar",
+  "what": "arched metal hangar",
+  "tags": [
+   "day",
+   "airfield",
+   "base"
+  ],
+  "hand": false,
+  "words": [
+   "hangar",
+   "shed",
+   "airfield",
+   "hangar",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/hangar_green",
+  "file": "blend/buildings/hangar_green.glb",
+  "family": "buildings",
+  "size": [
+   17.0,
+   6.84,
+   13.0
+  ],
+  "tris": 16726,
+  "kb": 194.8,
+  "thing": "hangar",
+  "what": "olive arched hangar",
+  "tags": [
+   "day",
+   "airfield",
+   "military"
+  ],
+  "hand": false,
+  "words": [
+   "hangar",
+   "shed",
+   "airfield",
+   "hangar",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/sentry_box_czech",
+  "file": "blend/buildings/sentry_box_czech.glb",
+  "family": "buildings",
+  "size": [
+   1.42,
+   3.26,
+   1.42
+  ],
+  "tris": 3686,
+  "kb": 82.5,
+  "thing": "sentry",
+  "what": "striped border sentry box",
+  "tags": [
+   "border",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "sentry box",
+   "guard post",
+   "checkpoint",
+   "sentry",
+   "box",
+   "czech"
+  ]
+ },
+ {
+  "name": "blend/sentry_box_red",
+  "file": "blend/buildings/sentry_box_red.glb",
+  "family": "buildings",
+  "size": [
+   1.42,
+   3.26,
+   1.42
+  ],
+  "tris": 3686,
+  "kb": 82.5,
+  "thing": "sentry",
+  "what": "red and white sentry box",
+  "tags": [
+   "border",
+   "palace"
+  ],
+  "hand": false,
+  "words": [
+   "sentry box",
+   "guard post",
+   "checkpoint",
+   "sentry",
+   "box",
+   "red"
   ]
  }
 ]

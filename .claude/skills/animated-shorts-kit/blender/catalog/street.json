@@ -6,10 +6,10 @@
   "size": [
    0.62,
    4.9,
-   0.62
+   0.6
   ],
-  "tris": 496,
-  "kb": 13.0,
+  "tris": 6234,
+  "kb": 61.9,
   "thing": "lamp",
   "what": "classic iron street lamp, warm glow",
   "tags": [
@@ -35,10 +35,10 @@
   "size": [
    0.62,
    4.9,
-   0.62
+   0.6
   ],
-  "tris": 496,
-  "kb": 12.9,
+  "tris": 6234,
+  "kb": 61.8,
   "thing": "lamp",
   "what": "green park lamp post",
   "tags": [
@@ -61,12 +61,12 @@
   "file": "blend/street/telegraph_pole.glb",
   "family": "street",
   "size": [
-   2.2,
+   2.21,
    8.0,
-   0.26
+   0.28
   ],
-  "tris": 476,
-  "kb": 11.7,
+  "tris": 7050,
+  "kb": 81.2,
   "thing": "telegraph",
   "what": "wooden telegraph pole with two cross-arms",
   "tags": [
@@ -89,12 +89,12 @@
   "file": "blend/street/traffic_light_red.glb",
   "family": "street",
   "size": [
-   0.35,
-   4.1,
+   0.38,
+   4.09,
    0.34
   ],
-  "tris": 324,
-  "kb": 11.0,
+  "tris": 4116,
+  "kb": 56.9,
   "thing": "traffic",
   "what": "traffic light on red",
   "tags": [
@@ -116,12 +116,12 @@
   "file": "blend/street/traffic_light_green.glb",
   "family": "street",
   "size": [
-   0.35,
-   4.1,
+   0.38,
+   4.09,
    0.34
   ],
-  "tris": 324,
-  "kb": 11.1,
+  "tris": 4116,
+  "kb": 57.0,
   "thing": "traffic",
   "what": "traffic light on green",
   "tags": [
@@ -144,11 +144,11 @@
   "family": "street",
   "size": [
    1.8,
-   0.95,
-   0.55
+   0.94,
+   0.59
   ],
-  "tris": 780,
-  "kb": 16.1,
+  "tris": 4036,
+  "kb": 48.9,
   "thing": "bench",
   "what": "wooden park bench, iron legs",
   "tags": [
@@ -170,11 +170,11 @@
   "family": "street",
   "size": [
    1.8,
-   0.95,
-   0.55
+   0.94,
+   0.59
   ],
-  "tris": 780,
-  "kb": 16.1,
+  "tris": 3952,
+  "kb": 45.1,
   "thing": "bench",
   "what": "green station bench",
   "tags": [
@@ -193,12 +193,12 @@
   "file": "blend/street/border_barrier_red.glb",
   "family": "street",
   "size": [
-   4.3,
-   1.1,
-   0.3
+   4.6,
+   1.12,
+   0.32
   ],
-  "tris": 972,
-  "kb": 19.6,
+  "tris": 3758,
+  "kb": 54.0,
   "thing": "border",
   "what": "red and white striped border boom barrier",
   "tags": [
@@ -222,12 +222,12 @@
   "file": "blend/street/border_barrier_black.glb",
   "family": "street",
   "size": [
-   4.3,
-   1.1,
-   0.3
+   4.6,
+   1.12,
+   0.32
   ],
-  "tris": 972,
-  "kb": 19.6,
+  "tris": 3758,
+  "kb": 54.0,
   "thing": "border",
   "what": "black and white boom barrier",
   "tags": [
@@ -250,14 +250,14 @@
   "file": "blend/street/flag_czech.glb",
   "family": "street",
   "size": [
-   1.69,
+   1.85,
    6.14,
-   0.18
+   0.19
   ],
-  "tris": 160,
-  "kb": 8.7,
+  "tris": 4184,
+  "kb": 42.9,
   "thing": "flag",
-  "what": "flag pole with a white-red flag",
+  "what": "flag pole with the Czech flag (white-red with a blue wedge)",
   "tags": [
    "border",
    "day"
@@ -275,12 +275,12 @@
   "file": "blend/street/flag_tricolour_v.glb",
   "family": "street",
   "size": [
-   1.69,
+   1.85,
    6.14,
-   0.18
+   0.19
   ],
-  "tris": 172,
-  "kb": 10.2,
+  "tris": 4176,
+  "kb": 42.2,
   "thing": "flag",
   "what": "flag pole, blue-white-red vertical tricolour",
   "tags": [
@@ -300,12 +300,12 @@
   "file": "blend/street/flag_tricolour_h.glb",
   "family": "street",
   "size": [
-   1.69,
+   1.85,
    6.14,
-   0.18
+   0.19
   ],
-  "tris": 172,
-  "kb": 10.2,
+  "tris": 4272,
+  "kb": 43.5,
   "thing": "flag",
   "what": "flag pole, red-white-blue horizontal flag",
   "tags": [
@@ -325,12 +325,12 @@
   "file": "blend/street/flag_saffron.glb",
   "family": "street",
   "size": [
-   1.69,
+   1.85,
    6.14,
-   0.18
+   0.19
   ],
-  "tris": 172,
-  "kb": 10.2,
+  "tris": 6124,
+  "kb": 57.3,
   "thing": "flag",
   "what": "flag pole, saffron-white-green flag",
   "tags": [
@@ -350,12 +350,12 @@
   "file": "blend/street/fence_picket_white.glb",
   "family": "street",
   "size": [
-   5.0,
-   1.09,
-   0.08
+   5.01,
+   1.07,
+   0.09
   ],
-  "tris": 1416,
-  "kb": 24.9,
+  "tris": 4056,
+  "kb": 42.2,
   "thing": "fence",
   "what": "white picket fence, 5 m",
   "tags": [
@@ -378,12 +378,12 @@
   "file": "blend/street/fence_rail_wood.glb",
   "family": "street",
   "size": [
-   5.0,
+   5.06,
    1.2,
    0.15
   ],
-  "tris": 540,
-  "kb": 10.7,
+  "tris": 2016,
+  "kb": 38.9,
   "thing": "fence",
   "what": "wooden rail fence, 5 m",
   "tags": [
@@ -406,12 +406,12 @@
   "file": "blend/street/fence_barbed.glb",
   "family": "street",
   "size": [
-   5.0,
-   1.8,
-   0.12
+   5.01,
+   1.79,
+   0.13
   ],
-  "tris": 948,
-  "kb": 18.0,
+  "tris": 18716,
+  "kb": 329.2,
   "thing": "fence",
   "what": "barbed wire fence on wooden posts, 5 m",
   "tags": [
@@ -493,12 +493,12 @@
   "file": "blend/street/rail_signal.glb",
   "family": "street",
   "size": [
-   1.22,
+   1.35,
    5.0,
-   0.18
+   0.2
   ],
-  "tris": 196,
-  "kb": 8.6,
+  "tris": 2460,
+  "kb": 36.6,
   "thing": "rail",
   "what": "railway semaphore signal with green light",
   "tags": [
@@ -522,12 +522,12 @@
   "file": "blend/street/mailbox_red.glb",
   "family": "street",
   "size": [
-   0.45,
-   1.62,
-   0.35
+   0.48,
+   1.63,
+   0.38
   ],
-  "tris": 324,
-  "kb": 9.5,
+  "tris": 3110,
+  "kb": 41.2,
   "thing": "mailbox",
   "what": "red mailbox on a post",
   "tags": [
@@ -548,12 +548,12 @@
   "file": "blend/street/mailbox_blue.glb",
   "family": "street",
   "size": [
-   0.45,
-   1.62,
-   0.35
+   0.48,
+   1.63,
+   0.38
   ],
-  "tris": 324,
-  "kb": 9.5,
+  "tris": 3110,
+  "kb": 41.2,
   "thing": "mailbox",
   "what": "blue mailbox on a post",
   "tags": [
@@ -574,12 +574,12 @@
   "file": "blend/street/hydrant_red.glb",
   "family": "street",
   "size": [
-   0.42,
-   0.79,
-   0.42
+   0.43,
+   0.78,
+   0.43
   ],
-  "tris": 740,
-  "kb": 14.5,
+  "tris": 5950,
+  "kb": 77.1,
   "thing": "hydrant",
   "what": "red fire hydrant",
   "tags": [
@@ -599,12 +599,12 @@
   "file": "blend/street/bunting_party.glb",
   "family": "street",
   "size": [
-   6.0,
-   0.42,
-   0.03
+   6.05,
+   0.44,
+   0.11
   ],
-  "tris": 26,
-  "kb": 8.2,
+  "tris": 3240,
+  "kb": 33.9,
   "thing": "bunting",
   "what": "string of triangle party flags 6 m",
   "tags": [
@@ -627,12 +627,12 @@
   "file": "blend/street/bunting_india.glb",
   "family": "street",
   "size": [
-   6.0,
-   0.42,
-   0.03
+   6.05,
+   0.44,
+   0.11
   ],
-  "tris": 26,
-  "kb": 6.8,
+  "tris": 3240,
+  "kb": 32.4,
   "thing": "bunting",
   "what": "saffron-white-green bunting 6 m",
   "tags": [

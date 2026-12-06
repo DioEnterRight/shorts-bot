@@ -6,12 +6,12 @@
    "file": "blend/air/plane_triplane_red.glb",
    "family": "air",
    "size": [
-    4.51,
-    2.7,
+    4.93,
+    2.74,
     7.2
    ],
-   "tris": 6260,
-   "kb": 106.3,
+   "tris": 39414,
+   "kb": 410.1,
    "thing": "plane",
    "what": "red WW1 triplane (the Red Baron's), three red wings",
    "tags": [
@@ -42,12 +42,12 @@
    "file": "blend/air/plane_biplane_green.glb",
    "family": "air",
    "size": [
-    4.51,
-    2.55,
+    4.93,
+    2.63,
     8.0
    ],
-   "tris": 5728,
-   "kb": 97.0,
+   "tris": 38976,
+   "kb": 423.4,
    "thing": "plane",
    "what": "olive British biplane with red-white-blue roundels",
    "tags": [
@@ -78,12 +78,12 @@
    "file": "blend/air/plane_biplane_tan.glb",
    "family": "air",
    "size": [
-    4.51,
-    2.55,
+    4.93,
+    2.63,
     8.0
    ],
-   "tris": 5728,
-   "kb": 97.0,
+   "tris": 38160,
+   "kb": 410.1,
    "thing": "plane",
    "what": "tan French biplane, tricolour roundels",
    "tags": [
@@ -114,12 +114,12 @@
    "file": "blend/air/plane_biplane_blue.glb",
    "family": "air",
    "size": [
-    4.51,
-    2.55,
+    4.93,
+    2.63,
     8.0
    ],
-   "tris": 5728,
-   "kb": 96.6,
+   "tris": 39288,
+   "kb": 427.7,
    "thing": "plane",
    "what": "blue and cream biplane",
    "tags": [
@@ -150,12 +150,12 @@
    "file": "blend/air/capsule_vostok.glb",
    "family": "air",
    "size": [
-    2.58,
-    3.0,
-    2.58
+    2.61,
+    3.17,
+    2.61
    ],
-   "tris": 2804,
-   "kb": 38.1,
+   "tris": 13058,
+   "kb": 138.8,
    "thing": "capsule",
    "what": "round green space capsule with a porthole",
    "tags": [
@@ -178,12 +178,12 @@
    "file": "blend/air/capsule_scorched.glb",
    "family": "air",
    "size": [
-    2.58,
-    3.0,
-    2.58
+    2.61,
+    3.16,
+    2.55
    ],
-   "tris": 3764,
-   "kb": 48.5,
+   "tris": 13042,
+   "kb": 156.8,
    "thing": "capsule",
    "what": "landed capsule, scorched heat shield",
    "tags": [
@@ -206,12 +206,12 @@
    "file": "blend/air/rocket_white_red.glb",
    "family": "air",
    "size": [
-    3.6,
-    11.0,
-    3.6
+    3.72,
+    11.24,
+    3.72
    ],
-   "tris": 1996,
-   "kb": 40.6,
+   "tris": 27556,
+   "kb": 307.6,
    "thing": "rocket",
    "what": "white and red space rocket with fins",
    "tags": [
@@ -233,12 +233,12 @@
    "file": "blend/air/heli_red_white.glb",
    "family": "air",
    "size": [
-    8.06,
-    2.89,
-    6.81
+    8.36,
+    2.93,
+    6.87
    ],
-   "tris": 2236,
-   "kb": 35.2,
+   "tris": 27060,
+   "kb": 294.1,
    "thing": "heli",
    "what": "red rescue helicopter",
    "tags": [
@@ -261,12 +261,12 @@
    "file": "blend/air/bomber_silver.glb",
    "family": "air",
    "size": [
-    12.48,
-    2.95,
+    12.47,
+    3.28,
     18.0
    ],
-   "tris": 4824,
-   "kb": 67.9,
+   "tris": 59102,
+   "kb": 641.2,
    "thing": "bomber",
    "what": "big silver four-engine bomber, US AIR FORCE",
    "tags": [
@@ -290,12 +290,12 @@
    "file": "blend/buildings/house_dutch_brick.glb",
    "family": "buildings",
    "size": [
-    4.98,
-    11.9,
-    6.8
+    5.25,
+    13.32,
+    7.46
    ],
-   "tris": 3969,
-   "kb": 70.2,
+   "tris": 37564,
+   "kb": 549.2,
    "thing": "house",
    "what": "Dutch brick townhouse, white windows, front gable",
    "tags": [
@@ -320,12 +320,12 @@
    "file": "blend/buildings/house_dutch_brown.glb",
    "family": "buildings",
    "size": [
-    4.98,
-    15.01,
-    6.8
+    5.25,
+    16.42,
+    7.1
    ],
-   "tris": 5193,
-   "kb": 87.9,
+   "tris": 30284,
+   "kb": 463.9,
    "thing": "house",
    "what": "tall brown brick townhouse",
    "tags": [
@@ -350,12 +350,12 @@
    "file": "blend/buildings/house_dutch_cream.glb",
    "family": "buildings",
    "size": [
-    4.98,
-    11.9,
-    7.18
+    5.25,
+    13.32,
+    7.46
    ],
-   "tris": 4077,
-   "kb": 72.9,
+   "tris": 27260,
+   "kb": 429.1,
    "thing": "house",
    "what": "cream townhouse with red shop awning",
    "tags": [
@@ -380,12 +380,12 @@
    "file": "blend/buildings/house_dutch_white_lit.glb",
    "family": "buildings",
    "size": [
-    4.98,
-    11.9,
-    6.8
+    5.25,
+    13.32,
+    7.1
    ],
-   "tris": 3969,
-   "kb": 70.4,
+   "tris": 37020,
+   "kb": 494.5,
    "thing": "house",
    "what": "white townhouse at night, warm lit windows",
    "tags": [
@@ -411,12 +411,12 @@
    "file": "blend/buildings/house_dutch_snow.glb",
    "family": "buildings",
    "size": [
-    5.07,
-    11.96,
-    6.85
+    5.61,
+    13.32,
+    7.34
    ],
-   "tris": 4049,
-   "kb": 72.9,
+   "tris": 34660,
+   "kb": 452.1,
    "thing": "house",
    "what": "brick townhouse with snow on the roof",
    "tags": [
@@ -441,12 +441,12 @@
    "file": "blend/buildings/town_hall_brick.glb",
    "family": "buildings",
    "size": [
-    14.6,
-    17.5,
-    9.88
+    14.88,
+    17.69,
+    10.41
    ],
-   "tris": 5228,
-   "kb": 94.0,
+   "tris": 55690,
+   "kb": 837.4,
    "thing": "town",
    "what": "brick town hall with white trim and clock tower",
    "tags": [
@@ -472,12 +472,12 @@
    "file": "blend/buildings/town_hall_night.glb",
    "family": "buildings",
    "size": [
-    14.6,
-    17.5,
-    9.88
+    14.88,
+    17.69,
+    10.41
    ],
-   "tris": 5228,
-   "kb": 94.1,
+   "tris": 54286,
+   "kb": 814.1,
    "thing": "town",
    "what": "town hall at night, lit windows",
    "tags": [
@@ -502,12 +502,12 @@
    "file": "blend/buildings/supermarket_red.glb",
    "family": "buildings",
    "size": [
-    14.2,
-    5.3,
-    9.4
+    15.16,
+    5.74,
+    10.46
    ],
-   "tris": 2468,
-   "kb": 35.8,
+   "tris": 14796,
+   "kb": 271.3,
    "thing": "supermarket",
    "what": "supermarket with red sign band",
    "tags": [
@@ -530,12 +530,12 @@
    "file": "blend/buildings/shop_green_market.glb",
    "family": "buildings",
    "size": [
-    10.2,
-    5.3,
-    9.4
+    10.9,
+    5.41,
+    10.43
    ],
-   "tris": 1032,
-   "kb": 21.6,
+   "tris": 24200,
+   "kb": 286.5,
    "thing": "shop",
    "what": "small green market shop",
    "tags": [
@@ -559,12 +559,12 @@
    "file": "blend/buildings/shop_night_bar.glb",
    "family": "buildings",
    "size": [
-    8.2,
-    5.3,
-    9.4
+    8.91,
+    5.41,
+    10.5
    ],
-   "tris": 1292,
-   "kb": 24.2,
+   "tris": 18796,
+   "kb": 219.3,
    "thing": "shop",
    "what": "night bar, lit window",
    "tags": [
@@ -589,12 +589,12 @@
    "file": "blend/buildings/cabin_log.glb",
    "family": "buildings",
    "size": [
-    6.9,
-    4.88,
-    5.87
+    7.38,
+    5.3,
+    6.43
    ],
-   "tris": 1870,
-   "kb": 40.9,
+   "tris": 19304,
+   "kb": 321.4,
    "thing": "cabin",
    "what": "log cabin with stone chimney",
    "tags": [
@@ -617,12 +617,12 @@
    "file": "blend/buildings/cabin_log_snow_lit.glb",
    "family": "buildings",
    "size": [
-    7.1,
-    4.96,
-    6.07
+    7.38,
+    5.53,
+    6.43
    ],
-   "tris": 1950,
-   "kb": 43.6,
+   "tris": 14036,
+   "kb": 223.1,
    "thing": "cabin",
    "what": "snowy log cabin, warm lit window",
    "tags": [
@@ -648,12 +648,12 @@
    "file": "blend/buildings/house_red_wood.glb",
    "family": "buildings",
    "size": [
-    7.8,
-    6.0,
-    6.27
+    7.62,
+    6.56,
+    6.53
    ],
-   "tris": 1402,
-   "kb": 31.0,
+   "tris": 17592,
+   "kb": 347.8,
    "thing": "house",
    "what": "red Scandinavian wooden house, white trim",
    "tags": [
@@ -678,12 +678,12 @@
    "file": "blend/buildings/house_red_wood_snow.glb",
    "family": "buildings",
    "size": [
-    8.0,
-    6.1,
-    6.47
+    7.7,
+    6.64,
+    6.53
    ],
-   "tris": 1482,
-   "kb": 33.7,
+   "tris": 11408,
+   "kb": 223.5,
    "thing": "house",
    "what": "red wooden house with snowy roof",
    "tags": [
@@ -708,12 +708,12 @@
    "file": "blend/buildings/house_yellow_wood.glb",
    "family": "buildings",
    "size": [
-    7.8,
-    6.0,
-    6.27
+    7.62,
+    6.56,
+    6.53
    ],
-   "tris": 1402,
-   "kb": 30.9,
+   "tris": 17592,
+   "kb": 348.0,
    "thing": "house",
    "what": "yellow wooden house",
    "tags": [
@@ -739,11 +739,11 @@
    "family": "buildings",
    "size": [
     12.8,
-    5.19,
+    5.78,
     7.08
    ],
-   "tris": 3680,
-   "kb": 67.0,
+   "tris": 14480,
+   "kb": 290.2,
    "thing": "barracks",
    "what": "long wooden barracks hut with green shutters",
    "tags": [
@@ -768,11 +768,11 @@
    "family": "buildings",
    "size": [
     12.8,
-    5.19,
+    5.78,
     7.08
    ],
-   "tris": 3680,
-   "kb": 67.0,
+   "tris": 14480,
+   "kb": 290.1,
    "thing": "barracks",
    "what": "grey barracks hut",
    "tags": [
@@ -796,12 +796,12 @@
    "file": "blend/buildings/watchtower_wood.glb",
    "family": "buildings",
    "size": [
-    4.1,
-    9.21,
-    4.29
+    4.28,
+    9.28,
+    4.43
    ],
-   "tris": 564,
-   "kb": 12.4,
+   "tris": 8584,
+   "kb": 172.8,
    "thing": "watchtower",
    "what": "wooden guard tower with ladder",
    "tags": [
@@ -824,12 +824,12 @@
    "file": "blend/buildings/watchtower_lamp.glb",
    "family": "buildings",
    "size": [
-    4.1,
-    9.21,
-    4.29
+    4.28,
+    9.28,
+    4.43
    ],
-   "tris": 752,
-   "kb": 17.4,
+   "tris": 8928,
+   "kb": 181.5,
    "thing": "watchtower",
    "what": "guard tower with a searchlight",
    "tags": [
@@ -849,126 +849,16 @@
    ]
   },
   {
-   "name": "blend/hangar_grey",
-   "file": "blend/buildings/hangar_grey.glb",
-   "family": "buildings",
-   "size": [
-    17.0,
-    6.28,
-    13.0
-   ],
-   "tris": 836,
-   "kb": 15.6,
-   "thing": "hangar",
-   "what": "arched metal hangar",
-   "tags": [
-    "day",
-    "airfield",
-    "base"
-   ],
-   "hand": false,
-   "words": [
-    "hangar",
-    "shed",
-    "airfield",
-    "grey",
-    "\u0939\u0948\u0902\u0917\u0930"
-   ]
-  },
-  {
-   "name": "blend/hangar_green",
-   "file": "blend/buildings/hangar_green.glb",
-   "family": "buildings",
-   "size": [
-    17.0,
-    6.28,
-    13.0
-   ],
-   "tris": 836,
-   "kb": 15.6,
-   "thing": "hangar",
-   "what": "olive arched hangar",
-   "tags": [
-    "day",
-    "airfield",
-    "military"
-   ],
-   "hand": false,
-   "words": [
-    "hangar",
-    "shed",
-    "airfield",
-    "green",
-    "\u0939\u0948\u0902\u0917\u0930"
-   ]
-  },
-  {
-   "name": "blend/sentry_box_czech",
-   "file": "blend/buildings/sentry_box_czech.glb",
-   "family": "buildings",
-   "size": [
-    1.41,
-    3.0,
-    1.41
-   ],
-   "tris": 888,
-   "kb": 19.6,
-   "thing": "sentry",
-   "what": "striped border sentry box",
-   "tags": [
-    "border",
-    "day"
-   ],
-   "hand": false,
-   "words": [
-    "sentry box",
-    "guard post",
-    "checkpoint",
-    "sentry",
-    "box",
-    "czech",
-    "\u091a\u094c\u0915\u0940"
-   ]
-  },
-  {
-   "name": "blend/sentry_box_red",
-   "file": "blend/buildings/sentry_box_red.glb",
-   "family": "buildings",
-   "size": [
-    1.41,
-    3.0,
-    1.41
-   ],
-   "tris": 888,
-   "kb": 19.6,
-   "thing": "sentry",
-   "what": "red and white sentry box",
-   "tags": [
-    "border",
-    "palace"
-   ],
-   "hand": false,
-   "words": [
-    "sentry box",
-    "guard post",
-    "checkpoint",
-    "sentry",
-    "box",
-    "red",
-    "\u091a\u094c\u0915\u0940"
-   ]
-  },
-  {
    "name": "blend/station_wood_blue",
    "file": "blend/buildings/station_wood_blue.glb",
    "family": "buildings",
    "size": [
     12.0,
-    5.75,
-    11.42
+    5.97,
+    10.6
    ],
-   "tris": 4452,
-   "kb": 78.0,
+   "tris": 21606,
+   "kb": 407.2,
    "thing": "station",
    "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
    "tags": [
@@ -993,11 +883,11 @@
    "family": "buildings",
    "size": [
     12.0,
-    5.75,
-    11.42
+    5.97,
+    10.6
    ],
-   "tris": 3976,
-   "kb": 73.1,
+   "tris": 21166,
+   "kb": 403.0,
    "thing": "station",
    "what": "red wooden railway station, name board 'RED HILL'",
    "tags": [
@@ -1022,11 +912,11 @@
    "family": "buildings",
    "size": [
     12.0,
-    5.75,
-    11.52
+    5.97,
+    10.6
    ],
-   "tris": 5456,
-   "kb": 89.9,
+   "tris": 14710,
+   "kb": 249.5,
    "thing": "station",
    "what": "snowy wooden station at dusk, lit windows",
    "tags": [
@@ -1047,16 +937,126 @@
    ]
   },
   {
+   "name": "blend/hangar_grey",
+   "file": "blend/buildings/hangar_grey.glb",
+   "family": "buildings",
+   "size": [
+    17.0,
+    6.84,
+    13.0
+   ],
+   "tris": 16726,
+   "kb": 194.8,
+   "thing": "hangar",
+   "what": "arched metal hangar",
+   "tags": [
+    "day",
+    "airfield",
+    "base"
+   ],
+   "hand": false,
+   "words": [
+    "hangar",
+    "shed",
+    "airfield",
+    "grey",
+    "\u0939\u0948\u0902\u0917\u0930"
+   ]
+  },
+  {
+   "name": "blend/hangar_green",
+   "file": "blend/buildings/hangar_green.glb",
+   "family": "buildings",
+   "size": [
+    17.0,
+    6.84,
+    13.0
+   ],
+   "tris": 16726,
+   "kb": 194.8,
+   "thing": "hangar",
+   "what": "olive arched hangar",
+   "tags": [
+    "day",
+    "airfield",
+    "military"
+   ],
+   "hand": false,
+   "words": [
+    "hangar",
+    "shed",
+    "airfield",
+    "green",
+    "\u0939\u0948\u0902\u0917\u0930"
+   ]
+  },
+  {
+   "name": "blend/sentry_box_czech",
+   "file": "blend/buildings/sentry_box_czech.glb",
+   "family": "buildings",
+   "size": [
+    1.42,
+    3.26,
+    1.42
+   ],
+   "tris": 3686,
+   "kb": 82.5,
+   "thing": "sentry",
+   "what": "striped border sentry box",
+   "tags": [
+    "border",
+    "day"
+   ],
+   "hand": false,
+   "words": [
+    "sentry box",
+    "guard post",
+    "checkpoint",
+    "sentry",
+    "box",
+    "czech",
+    "\u091a\u094c\u0915\u0940"
+   ]
+  },
+  {
+   "name": "blend/sentry_box_red",
+   "file": "blend/buildings/sentry_box_red.glb",
+   "family": "buildings",
+   "size": [
+    1.42,
+    3.26,
+    1.42
+   ],
+   "tris": 3686,
+   "kb": 82.5,
+   "thing": "sentry",
+   "what": "red and white sentry box",
+   "tags": [
+    "border",
+    "palace"
+   ],
+   "hand": false,
+   "words": [
+    "sentry box",
+    "guard post",
+    "checkpoint",
+    "sentry",
+    "box",
+    "red",
+    "\u091a\u094c\u0915\u0940"
+   ]
+  },
+  {
    "name": "blend/tank_panzer_grey",
    "file": "blend/military/tank_panzer_grey.glb",
    "family": "military",
    "size": [
-    6.33,
-    4.02,
-    2.9
+    6.16,
+    4.04,
+    2.94
    ],
-   "tris": 10172,
-   "kb": 192.6,
+   "tris": 50396,
+   "kb": 607.0,
    "thing": "tank",
    "what": "grey WW2 medium tank, short gun, number on side",
    "tags": [
@@ -1082,12 +1082,12 @@
    "file": "blend/military/tank_t34_green.glb",
    "family": "military",
    "size": [
-    6.73,
-    3.95,
-    2.9
+    6.94,
+    3.99,
+    3.03
    ],
-   "tris": 9176,
-   "kb": 169.1,
+   "tris": 44874,
+   "kb": 529.7,
    "thing": "tank",
    "what": "green Soviet tank, round turret, sloped front",
    "tags": [
@@ -1114,12 +1114,12 @@
    "file": "blend/military/tank_tiger_camo.glb",
    "family": "military",
    "size": [
-    7.55,
-    4.02,
-    3.7
+    7.34,
+    4.04,
+    3.57
    ],
-   "tris": 9216,
-   "kb": 169.7,
+   "tris": 58133,
+   "kb": 667.5,
    "thing": "tank",
    "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
    "tags": [
@@ -1145,12 +1145,12 @@
    "file": "blend/military/tank_light_crate.glb",
    "family": "military",
    "size": [
-    5.3,
-    4.02,
-    2.5
+    5.16,
+    4.03,
+    2.51
    ],
-   "tris": 8024,
-   "kb": 154.7,
+   "tris": 42618,
+   "kb": 532.7,
    "thing": "tank",
    "what": "small olive light tank carrying a wooden crate",
    "tags": [
@@ -1176,12 +1176,12 @@
    "file": "blend/military/czech_hedgehog.glb",
    "family": "military",
    "size": [
-    1.63,
-    1.2,
-    1.48
+    1.67,
+    1.16,
+    1.6
    ],
-   "tris": 36,
-   "kb": 2.7,
+   "tris": 9944,
+   "kb": 143.6,
    "thing": "czech",
    "what": "anti-tank hedgehog of three crossed steel beams",
    "tags": [
@@ -1204,12 +1204,12 @@
    "file": "blend/military/czech_hedgehog_gold.glb",
    "family": "military",
    "size": [
-    1.63,
-    1.2,
-    1.48
+    1.57,
+    1.16,
+    1.49
    ],
-   "tris": 36,
-   "kb": 2.7,
+   "tris": 1944,
+   "kb": 28.4,
    "thing": "czech",
    "what": "golden hedgehog for a close-up insert",
    "tags": [
@@ -1232,12 +1232,12 @@
    "file": "blend/military/field_gun_olive.glb",
    "family": "military",
    "size": [
-    4.83,
-    1.66,
-    1.75
+    4.93,
+    1.71,
+    1.76
    ],
-   "tris": 3444,
-   "kb": 49.4,
+   "tris": 11284,
+   "kb": 141.6,
    "thing": "field",
    "what": "WW2 field gun on two wooden spoked wheels",
    "tags": [
@@ -1260,12 +1260,12 @@
    "file": "blend/military/field_gun_grey.glb",
    "family": "military",
    "size": [
-    4.83,
-    1.66,
-    1.75
+    4.93,
+    1.71,
+    1.76
    ],
-   "tris": 3444,
-   "kb": 49.4,
+   "tris": 11284,
+   "kb": 141.7,
    "thing": "field",
    "what": "grey field cannon on spoked wheels",
    "tags": [
@@ -1287,12 +1287,12 @@
    "file": "blend/nature/pine_small.glb",
    "family": "nature",
    "size": [
-    2.12,
+    2.13,
     4.59,
-    2.12
+    2.29
    ],
-   "tris": 196,
-   "kb": 7.8,
+   "tris": 920,
+   "kb": 35.6,
    "thing": "pine",
    "what": "green pine tree 4.5 m",
    "tags": [
@@ -1318,12 +1318,12 @@
    "file": "blend/nature/pine_snow_small.glb",
    "family": "nature",
    "size": [
-    2.12,
+    2.16,
     4.59,
-    2.11
+    2.07
    ],
-   "tris": 356,
-   "kb": 12.1,
+   "tris": 5160,
+   "kb": 69.1,
    "thing": "pine",
    "what": "snowy pine tree 4.5 m, snow on every tier",
    "tags": [
@@ -1351,12 +1351,12 @@
    "file": "blend/nature/pine_mid.glb",
    "family": "nature",
    "size": [
-    3.3,
+    3.47,
     7.14,
-    3.29
+    3.55
    ],
-   "tris": 196,
-   "kb": 7.8,
+   "tris": 1100,
+   "kb": 40.6,
    "thing": "pine",
    "what": "green pine tree 7.0 m",
    "tags": [
@@ -1382,12 +1382,12 @@
    "file": "blend/nature/pine_snow_mid.glb",
    "family": "nature",
    "size": [
-    3.28,
+    3.51,
     7.14,
-    3.3
+    3.07
    ],
-   "tris": 356,
-   "kb": 11.9,
+   "tris": 5720,
+   "kb": 74.0,
    "thing": "pine",
    "what": "snowy pine tree 7.0 m, snow on every tier",
    "tags": [
@@ -1415,12 +1415,12 @@
    "file": "blend/nature/pine_tall.glb",
    "family": "nature",
    "size": [
-    4.71,
+    5.09,
     10.2,
-    4.69
+    5.07
    ],
-   "tris": 196,
-   "kb": 7.8,
+   "tris": 1212,
+   "kb": 41.6,
    "thing": "pine",
    "what": "green pine tree 10.0 m",
    "tags": [
@@ -1446,12 +1446,12 @@
    "file": "blend/nature/pine_snow_tall.glb",
    "family": "nature",
    "size": [
-    4.68,
+    5.05,
     10.2,
-    4.72
+    4.86
    ],
-   "tris": 356,
-   "kb": 12.0,
+   "tris": 6212,
+   "kb": 79.8,
    "thing": "pine",
    "what": "snowy pine tree 10.0 m, snow on every tier",
    "tags": [
@@ -1479,12 +1479,12 @@
    "file": "blend/nature/tree_oak_green.glb",
    "family": "nature",
    "size": [
-    3.13,
+    3.38,
     5.13,
-    3.15
+    3.03
    ],
-   "tris": 1468,
-   "kb": 21.2,
+   "tris": 8225,
+   "kb": 90.5,
    "thing": "tree",
    "what": "round green leafy tree",
    "tags": [
@@ -1511,12 +1511,12 @@
    "file": "blend/nature/tree_oak_dark.glb",
    "family": "nature",
    "size": [
-    3.53,
+    3.59,
     5.89,
-    3.21
+    2.95
    ],
-   "tris": 1468,
-   "kb": 21.4,
+   "tris": 9598,
+   "kb": 104.5,
    "thing": "tree",
    "what": "big dark-green leafy tree",
    "tags": [
@@ -1542,12 +1542,12 @@
    "file": "blend/nature/tree_autumn_orange.glb",
    "family": "nature",
    "size": [
-    3.52,
+    3.8,
     4.77,
-    2.79
+    2.67
    ],
-   "tris": 1468,
-   "kb": 21.3,
+   "tris": 8310,
+   "kb": 115.9,
    "thing": "tree",
    "what": "autumn tree, orange leaves",
    "tags": [
@@ -1573,12 +1573,12 @@
    "file": "blend/nature/tree_autumn_yellow.glb",
    "family": "nature",
    "size": [
-    3.35,
+    3.44,
     4.83,
-    3.05
+    3.15
    ],
-   "tris": 1468,
-   "kb": 21.4,
+   "tris": 9665,
+   "kb": 124.3,
    "thing": "tree",
    "what": "autumn tree, yellow leaves",
    "tags": [
@@ -1603,12 +1603,12 @@
    "file": "blend/nature/tree_autumn_red.glb",
    "family": "nature",
    "size": [
-    2.75,
+    2.53,
     4.99,
-    3.49
+    3.54
    ],
-   "tris": 1468,
-   "kb": 21.3,
+   "tris": 8319,
+   "kb": 114.2,
    "thing": "tree",
    "what": "autumn tree, red leaves",
    "tags": [
@@ -1633,12 +1633,12 @@
    "file": "blend/nature/tree_birch.glb",
    "family": "nature",
    "size": [
-    2.82,
+    2.59,
     5.52,
-    2.84
+    2.61
    ],
-   "tris": 1136,
-   "kb": 19.4,
+   "tris": 9570,
+   "kb": 111.1,
    "thing": "tree",
    "what": "white birch tree",
    "tags": [
@@ -1663,12 +1663,12 @@
    "file": "blend/nature/tree_bare_winter.glb",
    "family": "nature",
    "size": [
-    2.26,
+    2.08,
     4.92,
-    2.63
+    2.42
    ],
-   "tris": 684,
-   "kb": 12.4,
+   "tris": 13962,
+   "kb": 136.7,
    "thing": "tree",
    "what": "bare winter tree with snow clumps",
    "tags": [
@@ -1693,12 +1693,12 @@
    "file": "blend/nature/bush_green.glb",
    "family": "nature",
    "size": [
-    1.31,
+    1.41,
     1.03,
-    1.33
+    1.39
    ],
-   "tris": 980,
-   "kb": 13.5,
+   "tris": 8164,
+   "kb": 79.5,
    "thing": "bush",
    "what": "round green bush",
    "tags": [
@@ -1720,12 +1720,12 @@
    "file": "blend/nature/bush_flowers.glb",
    "family": "nature",
    "size": [
-    1.42,
+    1.53,
     1.08,
-    1.5
+    1.54
    ],
-   "tris": 1412,
-   "kb": 20.4,
+   "tris": 9840,
+   "kb": 120.8,
    "thing": "bush",
    "what": "bush with red flowers",
    "tags": [
@@ -1747,12 +1747,12 @@
    "file": "blend/nature/bush_snow.glb",
    "family": "nature",
    "size": [
-    1.55,
+    1.67,
     1.02,
-    1.21
+    1.31
    ],
-   "tris": 980,
-   "kb": 13.5,
+   "tris": 10085,
+   "kb": 111.3,
    "thing": "bush",
    "what": "snow-covered bush",
    "tags": [
@@ -1773,12 +1773,12 @@
    "file": "blend/nature/rock_grey.glb",
    "family": "nature",
    "size": [
-    1.32,
+    1.37,
     0.58,
     1.29
    ],
-   "tris": 80,
-   "kb": 5.3,
+   "tris": 5749,
+   "kb": 59.9,
    "thing": "rock",
    "what": "grey boulder",
    "tags": [
@@ -1802,12 +1802,12 @@
    "file": "blend/nature/rock_pile.glb",
    "family": "nature",
    "size": [
-    1.61,
+    1.48,
     0.68,
-    1.62
+    1.5
    ],
-   "tris": 240,
-   "kb": 11.6,
+   "tris": 5488,
+   "kb": 55.1,
    "thing": "rock",
    "what": "pile of three rocks",
    "tags": [
@@ -1831,12 +1831,12 @@
    "file": "blend/nature/rock_snow.glb",
    "family": "nature",
    "size": [
-    1.54,
+    1.66,
     1.06,
-    1.33
+    1.3
    ],
-   "tris": 304,
-   "kb": 9.2,
+   "tris": 8846,
+   "kb": 75.9,
    "thing": "rock",
    "what": "boulder with a snow cap",
    "tags": [
@@ -1859,12 +1859,12 @@
    "file": "blend/nature/mound_snow.glb",
    "family": "nature",
    "size": [
-    6.0,
+    5.9,
     1.6,
-    4.0
+    3.87
    ],
-   "tris": 528,
-   "kb": 7.7,
+   "tris": 2500,
+   "kb": 33.1,
    "thing": "mound",
    "what": "smooth snow mound (hide a soldier in it)",
    "tags": [
@@ -1889,12 +1889,12 @@
    "file": "blend/nature/mound_dirt.glb",
    "family": "nature",
    "size": [
-    4.0,
+    3.68,
     1.2,
-    3.0
+    2.76
    ],
-   "tris": 528,
-   "kb": 7.7,
+   "tris": 3290,
+   "kb": 68.0,
    "thing": "mound",
    "what": "heap of dug dirt",
    "tags": [
@@ -1919,12 +1919,12 @@
    "file": "blend/nature/mound_sand.glb",
    "family": "nature",
    "size": [
-    4.0,
+    3.9,
     1.2,
-    3.0
+    2.86
    ],
-   "tris": 528,
-   "kb": 7.7,
+   "tris": 3984,
+   "kb": 52.1,
    "thing": "mound",
    "what": "sand heap",
    "tags": [
@@ -1954,8 +1954,8 @@
     39.32,
     91.58
    ],
-   "tris": 72,
-   "kb": 4.9,
+   "tris": 24056,
+   "kb": 344.1,
    "thing": "mountain",
    "what": "backdrop mountains with snowy peaks",
    "tags": [
@@ -1983,8 +1983,8 @@
     22.31,
     56.44
    ],
-   "tris": 36,
-   "kb": 2.8,
+   "tris": 32710,
+   "kb": 346.3,
    "thing": "mountain",
    "what": "green hills backdrop",
    "tags": [
@@ -2008,12 +2008,12 @@
    "file": "blend/nature/mountain_winter.glb",
    "family": "nature",
    "size": [
-    125.14,
+    127.35,
     30.32,
-    76.14
+    70.05
    ],
-   "tris": 72,
-   "kb": 4.9,
+   "tris": 32240,
+   "kb": 461.9,
    "thing": "mountain",
    "what": "white winter mountains backdrop",
    "tags": [
@@ -2033,173 +2033,6 @@
    ]
   },
   {
-   "name": "blend/cloud_white",
-   "file": "blend/nature/cloud_white.glb",
-   "family": "nature",
-   "size": [
-    9.22,
-    4.45,
-    4.4
-   ],
-   "tris": 1764,
-   "kb": 21.6,
-   "thing": "cloud",
-   "what": "puffy white cloud",
-   "tags": [
-    "day",
-    "sky"
-   ],
-   "hand": false,
-   "words": [
-    "cloud",
-    "clouds",
-    "badal",
-    "sky",
-    "white",
-    "\u092c\u093e\u0926\u0932"
-   ]
-  },
-  {
-   "name": "blend/cloud_pink",
-   "file": "blend/nature/cloud_pink.glb",
-   "family": "nature",
-   "size": [
-    8.6,
-    4.47,
-    4.4
-   ],
-   "tris": 1764,
-   "kb": 21.6,
-   "thing": "cloud",
-   "what": "pink sunset cloud",
-   "tags": [
-    "sunset",
-    "golden",
-    "sky"
-   ],
-   "hand": false,
-   "words": [
-    "cloud",
-    "clouds",
-    "badal",
-    "sky",
-    "pink",
-    "\u092c\u093e\u0926\u0932"
-   ]
-  },
-  {
-   "name": "blend/cloud_storm",
-   "file": "blend/nature/cloud_storm.glb",
-   "family": "nature",
-   "size": [
-    8.34,
-    4.57,
-    4.4
-   ],
-   "tris": 1764,
-   "kb": 21.7,
-   "thing": "cloud",
-   "what": "dark storm cloud",
-   "tags": [
-    "storm",
-    "rain",
-    "sky"
-   ],
-   "hand": false,
-   "words": [
-    "cloud",
-    "clouds",
-    "badal",
-    "sky",
-    "storm",
-    "\u092c\u093e\u0926\u0932"
-   ]
-  },
-  {
-   "name": "blend/grass_tuft",
-   "file": "blend/nature/grass_tuft.glb",
-   "family": "nature",
-   "size": [
-    0.57,
-    0.48,
-    0.42
-   ],
-   "tris": 84,
-   "kb": 4.3,
-   "thing": "grass",
-   "what": "tuft of grass",
-   "tags": [
-    "day",
-    "countryside",
-    "field"
-   ],
-   "hand": false,
-   "words": [
-    "grass",
-    "ghaas",
-    "field",
-    "tuft",
-    "\u0918\u093e\u0938",
-    "\u0916\u0947\u0924"
-   ]
-  },
-  {
-   "name": "blend/grass_flowers",
-   "file": "blend/nature/grass_flowers.glb",
-   "family": "nature",
-   "size": [
-    0.69,
-    0.57,
-    0.65
-   ],
-   "tris": 276,
-   "kb": 8.4,
-   "thing": "grass",
-   "what": "grass tuft with white flowers",
-   "tags": [
-    "day",
-    "meadow",
-    "spring"
-   ],
-   "hand": false,
-   "words": [
-    "grass",
-    "ghaas",
-    "field",
-    "flowers",
-    "\u0918\u093e\u0938",
-    "\u0916\u0947\u0924"
-   ]
-  },
-  {
-   "name": "blend/grass_dry",
-   "file": "blend/nature/grass_dry.glb",
-   "family": "nature",
-   "size": [
-    0.55,
-    0.47,
-    0.76
-   ],
-   "tris": 84,
-   "kb": 4.3,
-   "thing": "grass",
-   "what": "dry yellow grass tuft",
-   "tags": [
-    "autumn",
-    "desert",
-    "golden"
-   ],
-   "hand": false,
-   "words": [
-    "grass",
-    "ghaas",
-    "field",
-    "dry",
-    "\u0918\u093e\u0938",
-    "\u0916\u0947\u0924"
-   ]
-  },
-  {
    "name": "blend/hill_forest_green",
    "file": "blend/nature/hill_forest_green.glb",
    "family": "nature",
@@ -2208,8 +2041,8 @@
     22.32,
     34.5
    ],
-   "tris": 55588,
-   "kb": 412.6,
+   "tris": 56032,
+   "kb": 447.8,
    "thing": "hill",
    "what": "backdrop hill covered in round green trees (80 x 34 x 24 m)",
    "tags": [
@@ -2234,12 +2067,12 @@
    "file": "blend/nature/hill_forest_pine.glb",
    "family": "nature",
    "size": [
-    80.2,
+    84.2,
     28.19,
-    34.51
+    35.79
    ],
-   "tris": 46528,
-   "kb": 388.4,
+   "tris": 42146,
+   "kb": 609.5,
    "thing": "hill",
    "what": "backdrop hill covered in pine forest",
    "tags": [
@@ -2268,8 +2101,8 @@
     24.71,
     34.16
    ],
-   "tris": 54908,
-   "kb": 405.2,
+   "tris": 59506,
+   "kb": 477.1,
    "thing": "hill",
    "what": "backdrop hill of orange / yellow / red autumn trees",
    "tags": [
@@ -2293,12 +2126,12 @@
    "file": "blend/nature/hill_forest_snow.glb",
    "family": "nature",
    "size": [
-    80.66,
+    87.11,
     30.42,
-    35.15
+    37.24
    ],
-   "tris": 39808,
-   "kb": 330.6,
+   "tris": 54160,
+   "kb": 790.8,
    "thing": "hill",
    "what": "snowy backdrop hill with snow-capped pines",
    "tags": [
@@ -2323,12 +2156,12 @@
    "file": "blend/nature/hill_meadow.glb",
    "family": "nature",
    "size": [
-    80.27,
+    73.85,
     16.68,
-    34.51
+    31.75
    ],
-   "tris": 14208,
-   "kb": 105.3,
+   "tris": 31148,
+   "kb": 408.0,
    "thing": "hill",
    "what": "low green meadow hill with a few trees",
    "tags": [
@@ -2352,12 +2185,12 @@
    "file": "blend/nature/treeline_green.glb",
    "family": "nature",
    "size": [
-    41.15,
+    42.24,
     4.26,
-    10.76
+    9.9
    ],
-   "tris": 53408,
-   "kb": 412.4,
+   "tris": 54496,
+   "kb": 753.5,
    "thing": "treeline",
    "what": "line of round green trees 40 m (mid-ground)",
    "tags": [
@@ -2382,12 +2215,12 @@
    "file": "blend/nature/treeline_pine.glb",
    "family": "nature",
    "size": [
-    41.48,
+    40.36,
     8.41,
-    10.68
+    11.32
    ],
-   "tris": 10528,
-   "kb": 84.1,
+   "tris": 45272,
+   "kb": 528.4,
    "thing": "treeline",
    "what": "line of pines 40 m (mid-ground)",
    "tags": [
@@ -2412,12 +2245,12 @@
    "file": "blend/nature/treeline_snow.glb",
    "family": "nature",
    "size": [
-    41.45,
+    41.25,
     8.47,
-    10.44
+    11.28
    ],
-   "tris": 17728,
-   "kb": 147.5,
+   "tris": 39694,
+   "kb": 462.7,
    "thing": "treeline",
    "what": "line of snowy pines 40 m (mid-ground)",
    "tags": [
@@ -2436,16 +2269,183 @@
    ]
   },
   {
+   "name": "blend/cloud_white",
+   "file": "blend/nature/cloud_white.glb",
+   "family": "nature",
+   "size": [
+    9.96,
+    4.45,
+    4.75
+   ],
+   "tris": 10240,
+   "kb": 96.2,
+   "thing": "cloud",
+   "what": "puffy white cloud",
+   "tags": [
+    "day",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "white",
+    "\u092c\u093e\u0926\u0932"
+   ]
+  },
+  {
+   "name": "blend/cloud_pink",
+   "file": "blend/nature/cloud_pink.glb",
+   "family": "nature",
+   "size": [
+    9.29,
+    4.47,
+    4.75
+   ],
+   "tris": 11520,
+   "kb": 107.3,
+   "thing": "cloud",
+   "what": "pink sunset cloud",
+   "tags": [
+    "sunset",
+    "golden",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "pink",
+    "\u092c\u093e\u0926\u0932"
+   ]
+  },
+  {
+   "name": "blend/cloud_storm",
+   "file": "blend/nature/cloud_storm.glb",
+   "family": "nature",
+   "size": [
+    9.01,
+    4.57,
+    4.75
+   ],
+   "tris": 10240,
+   "kb": 95.4,
+   "thing": "cloud",
+   "what": "dark storm cloud",
+   "tags": [
+    "storm",
+    "rain",
+    "sky"
+   ],
+   "hand": false,
+   "words": [
+    "cloud",
+    "clouds",
+    "badal",
+    "sky",
+    "storm",
+    "\u092c\u093e\u0926\u0932"
+   ]
+  },
+  {
+   "name": "blend/grass_tuft",
+   "file": "blend/nature/grass_tuft.glb",
+   "family": "nature",
+   "size": [
+    0.57,
+    0.48,
+    0.42
+   ],
+   "tris": 780,
+   "kb": 11.4,
+   "thing": "grass",
+   "what": "tuft of grass",
+   "tags": [
+    "day",
+    "countryside",
+    "field"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "tuft",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
+   ]
+  },
+  {
+   "name": "blend/grass_flowers",
+   "file": "blend/nature/grass_flowers.glb",
+   "family": "nature",
+   "size": [
+    0.69,
+    0.57,
+    0.65
+   ],
+   "tris": 1660,
+   "kb": 21.8,
+   "thing": "grass",
+   "what": "grass tuft with white flowers",
+   "tags": [
+    "day",
+    "meadow",
+    "spring"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "flowers",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
+   ]
+  },
+  {
+   "name": "blend/grass_dry",
+   "file": "blend/nature/grass_dry.glb",
+   "family": "nature",
+   "size": [
+    0.55,
+    0.47,
+    0.76
+   ],
+   "tris": 1160,
+   "kb": 15.9,
+   "thing": "grass",
+   "what": "dry yellow grass tuft",
+   "tags": [
+    "autumn",
+    "desert",
+    "golden"
+   ],
+   "hand": false,
+   "words": [
+    "grass",
+    "ghaas",
+    "field",
+    "dry",
+    "\u0918\u093e\u0938",
+    "\u0916\u0947\u0924"
+   ]
+  },
+  {
    "name": "blend/loco_440_teal",
    "file": "blend/rail/loco_440_teal.glb",
    "family": "rail",
    "size": [
     7.22,
-    4.02,
-    2.5
+    3.66,
+    2.4
    ],
-   "tris": 55078,
-   "kb": 607.2,
+   "tris": 51326,
+   "kb": 609.7,
    "thing": "locomotive",
    "words": [
     "locomotive",
@@ -2472,12 +2472,12 @@
    "file": "blend/rail/tender_teal.glb",
    "family": "rail",
    "size": [
-    3.7,
-    2.34,
-    1.95
+    3.95,
+    2.56,
+    2.09
    ],
-   "tris": 19980,
-   "kb": 252.0,
+   "tris": 46758,
+   "kb": 713.9,
    "thing": "tender",
    "words": [
     "tender",
@@ -2503,11 +2503,11 @@
    "family": "rail",
    "size": [
     7.22,
-    4.02,
-    2.5
+    3.66,
+    2.4
    ],
-   "tris": 55078,
-   "kb": 607.2,
+   "tris": 51326,
+   "kb": 609.7,
    "thing": "locomotive",
    "words": [
     "locomotive",
@@ -2534,12 +2534,12 @@
    "file": "blend/rail/tender_red.glb",
    "family": "rail",
    "size": [
-    3.7,
-    2.34,
-    1.95
+    3.95,
+    2.56,
+    2.09
    ],
-   "tris": 19980,
-   "kb": 251.9,
+   "tris": 47966,
+   "kb": 727.0,
    "thing": "tender",
    "words": [
     "tender",
@@ -2565,11 +2565,11 @@
    "family": "rail",
    "size": [
     7.22,
-    4.02,
-    2.5
+    3.66,
+    2.4
    ],
-   "tris": 55078,
-   "kb": 607.2,
+   "tris": 51694,
+   "kb": 613.5,
    "thing": "locomotive",
    "words": [
     "locomotive",
@@ -2595,12 +2595,12 @@
    "file": "blend/rail/tender_green.glb",
    "family": "rail",
    "size": [
-    3.7,
-    2.34,
-    1.95
+    3.95,
+    2.56,
+    2.09
    ],
-   "tris": 19980,
-   "kb": 251.9,
+   "tris": 47006,
+   "kb": 716.6,
    "thing": "tender",
    "words": [
     "tender",
@@ -2625,11 +2625,11 @@
    "family": "rail",
    "size": [
     7.22,
-    4.02,
-    2.5
+    3.66,
+    2.4
    ],
-   "tris": 56698,
-   "kb": 625.5,
+   "tris": 55250,
+   "kb": 654.4,
    "thing": "locomotive",
    "words": [
     "locomotive",
@@ -2656,12 +2656,12 @@
    "file": "blend/rail/tender_snow.glb",
    "family": "rail",
    "size": [
-    3.7,
-    2.46,
-    2.0
+    3.95,
+    2.56,
+    2.2
    ],
-   "tris": 21580,
-   "kb": 273.4,
+   "tris": 56910,
+   "kb": 793.8,
    "thing": "tender",
    "words": [
     "tender",
@@ -2686,12 +2686,12 @@
    "file": "blend/rail/coach_wood_red.glb",
    "family": "rail",
    "size": [
-    7.0,
-    3.31,
-    2.3
+    7.27,
+    3.6,
+    2.36
    ],
-   "tris": 13608,
-   "kb": 173.6,
+   "tris": 46902,
+   "kb": 576.2,
    "thing": "coach",
    "words": [
     "coach",
@@ -2719,12 +2719,12 @@
    "file": "blend/rail/coach_wood_green.glb",
    "family": "rail",
    "size": [
-    7.0,
-    3.31,
-    2.3
+    7.27,
+    3.6,
+    2.36
    ],
-   "tris": 13608,
-   "kb": 173.6,
+   "tris": 46070,
+   "kb": 568.7,
    "thing": "coach",
    "words": [
     "coach",
@@ -2751,12 +2751,12 @@
    "file": "blend/rail/coach_night_lit.glb",
    "family": "rail",
    "size": [
-    7.0,
-    3.31,
-    2.3
+    7.27,
+    3.6,
+    2.36
    ],
-   "tris": 13608,
-   "kb": 173.7,
+   "tris": 48678,
+   "kb": 603.9,
    "thing": "coach",
    "words": [
     "coach",
@@ -2784,12 +2784,12 @@
    "file": "blend/road/car_hatch_red.glb",
    "family": "road",
    "size": [
-    3.52,
-    1.6,
-    1.86
+    3.62,
+    1.63,
+    1.96
    ],
-   "tris": 2884,
-   "kb": 58.9,
+   "tris": 34124,
+   "kb": 359.4,
    "thing": "car",
    "what": "small red hatchback car",
    "tags": [
@@ -2819,12 +2819,12 @@
    "file": "blend/road/car_hatch_teal.glb",
    "family": "road",
    "size": [
-    3.52,
-    1.6,
-    1.86
+    3.62,
+    1.63,
+    1.96
    ],
-   "tris": 2884,
-   "kb": 58.9,
+   "tris": 36144,
+   "kb": 386.1,
    "thing": "car",
    "what": "teal hatchback car",
    "tags": [
@@ -2854,12 +2854,12 @@
    "file": "blend/road/car_sedan_blue.glb",
    "family": "road",
    "size": [
-    4.42,
-    1.6,
-    1.86
+    4.52,
+    1.54,
+    2.0
    ],
-   "tris": 2884,
-   "kb": 58.0,
+   "tris": 35188,
+   "kb": 372.6,
    "thing": "car",
    "what": "blue sedan car",
    "tags": [
@@ -2889,12 +2889,12 @@
    "file": "blend/road/car_taxi_yellow.glb",
    "family": "road",
    "size": [
-    4.32,
-    1.82,
-    1.86
+    4.42,
+    1.79,
+    2.0
    ],
-   "tris": 3100,
-   "kb": 63.8,
+   "tris": 36368,
+   "kb": 382.0,
    "thing": "car",
    "what": "yellow taxi with roof sign",
    "tags": [
@@ -2923,12 +2923,12 @@
    "file": "blend/road/car_police.glb",
    "family": "road",
    "size": [
-    4.42,
-    1.76,
-    1.86
+    4.62,
+    1.71,
+    2.0
    ],
-   "tris": 3208,
-   "kb": 67.1,
+   "tris": 34424,
+   "kb": 380.8,
    "thing": "car",
    "what": "white police car, blue stripe, siren lights",
    "tags": [
@@ -2956,12 +2956,12 @@
    "file": "blend/road/car_vintage_red.glb",
    "family": "road",
    "size": [
-    4.12,
-    1.73,
-    1.86
+    4.37,
+    1.71,
+    1.9
    ],
-   "tris": 2884,
-   "kb": 58.8,
+   "tris": 33642,
+   "kb": 322.3,
    "thing": "car",
    "what": "1930s-40s rounded red car",
    "tags": [
@@ -2991,12 +2991,12 @@
    "file": "blend/road/van_white.glb",
    "family": "road",
    "size": [
-    4.72,
-    2.16,
-    1.86
+    4.92,
+    2.23,
+    1.98
    ],
-   "tris": 2884,
-   "kb": 59.1,
+   "tris": 34962,
+   "kb": 365.8,
    "thing": "van",
    "what": "white delivery van",
    "tags": [
@@ -3019,12 +3019,12 @@
    "file": "blend/road/van_yellow.glb",
    "family": "road",
    "size": [
-    4.72,
-    2.16,
-    1.86
+    4.92,
+    2.23,
+    1.98
    ],
-   "tris": 2992,
-   "kb": 62.4,
+   "tris": 35348,
+   "kb": 372.1,
    "thing": "van",
    "what": "yellow work van",
    "tags": [
@@ -3046,12 +3046,12 @@
    "file": "blend/road/bus_red.glb",
    "family": "road",
    "size": [
-    9.06,
-    3.14,
-    2.62
+    9.45,
+    3.21,
+    2.81
    ],
-   "tris": 3168,
-   "kb": 52.0,
+   "tris": 39338,
+   "kb": 409.8,
    "thing": "bus",
    "what": "red city bus with lit destination sign",
    "tags": [
@@ -3072,12 +3072,12 @@
    "file": "blend/road/bus_blue.glb",
    "family": "road",
    "size": [
-    9.06,
-    3.14,
-    2.62
+    9.45,
+    3.21,
+    2.81
    ],
-   "tris": 3272,
-   "kb": 53.1,
+   "tris": 39226,
+   "kb": 408.6,
    "thing": "bus",
    "what": "blue bus",
    "tags": [
@@ -3097,12 +3097,12 @@
    "file": "blend/road/bike_black.glb",
    "family": "road",
    "size": [
-    1.81,
-    0.98,
+    1.86,
+    0.99,
     0.5
    ],
-   "tris": 976,
-   "kb": 16.6,
+   "tris": 11750,
+   "kb": 147.1,
    "thing": "bike",
    "what": "black city bicycle",
    "tags": [
@@ -3124,12 +3124,12 @@
    "file": "blend/road/bike_basket.glb",
    "family": "road",
    "size": [
-    1.81,
-    0.98,
+    1.86,
+    0.99,
     0.5
    ],
-   "tris": 1084,
-   "kb": 19.9,
+   "tris": 15058,
+   "kb": 185.3,
    "thing": "bike",
    "what": "green bicycle with a front basket",
    "tags": [
@@ -3152,12 +3152,12 @@
    "file": "blend/sea/boat_row_white.glb",
    "family": "sea",
    "size": [
-    4.2,
-    0.71,
+    4.52,
+    0.77,
     3.83
    ],
-   "tris": 2112,
-   "kb": 28.0,
+   "tris": 14052,
+   "kb": 195.8,
    "thing": "boat",
    "what": "small white rowing boat with oars",
    "tags": [
@@ -3182,12 +3182,12 @@
    "file": "blend/sea/boat_row_red.glb",
    "family": "sea",
    "size": [
-    4.2,
-    0.71,
+    4.52,
+    0.77,
     3.83
    ],
-   "tris": 2112,
-   "kb": 28.0,
+   "tris": 17172,
+   "kb": 257.1,
    "thing": "boat",
    "what": "red rowing boat",
    "tags": [
@@ -3212,12 +3212,12 @@
    "file": "blend/sea/boat_fishing_blue.glb",
    "family": "sea",
    "size": [
-    6.82,
-    2.78,
-    2.52
+    7.06,
+    2.98,
+    2.5
    ],
-   "tris": 2312,
-   "kb": 34.2,
+   "tris": 43610,
+   "kb": 522.1,
    "thing": "boat",
    "what": "blue fishing boat with a little wheelhouse",
    "tags": [
@@ -3242,12 +3242,12 @@
    "file": "blend/sea/boat_fishing_green.glb",
    "family": "sea",
    "size": [
-    6.82,
-    2.78,
-    2.52
+    7.06,
+    2.98,
+    2.5
    ],
-   "tris": 2312,
-   "kb": 34.2,
+   "tris": 44414,
+   "kb": 538.6,
    "thing": "boat",
    "what": "green fishing boat",
    "tags": [
@@ -3270,12 +3270,12 @@
    "file": "blend/sea/warship_grey.glb",
    "family": "sea",
    "size": [
-    18.2,
+    18.77,
     7.0,
-    2.85
+    2.76
    ],
-   "tris": 1316,
-   "kb": 28.3,
+   "tris": 54084,
+   "kb": 657.4,
    "thing": "warship",
    "what": "grey navy ship with two gun turrets",
    "tags": [
@@ -3301,12 +3301,12 @@
    "file": "blend/sea/warship_dark.glb",
    "family": "sea",
    "size": [
-    18.2,
+    18.77,
     7.0,
-    2.85
+    2.76
    ],
-   "tris": 1316,
-   "kb": 28.3,
+   "tris": 52884,
+   "kb": 635.3,
    "thing": "warship",
    "what": "dark grey destroyer",
    "tags": [
@@ -3333,12 +3333,12 @@
    "file": "blend/sea/buoy_red.glb",
    "family": "sea",
    "size": [
-    0.95,
-    2.03,
-    0.9
+    1.01,
+    2.18,
+    0.91
    ],
-   "tris": 520,
-   "kb": 16.1,
+   "tris": 7920,
+   "kb": 98.6,
    "thing": "buoy",
    "what": "red buoy with a little yellow flag",
    "tags": [
@@ -3358,12 +3358,12 @@
    "file": "blend/sea/buoy_yellow.glb",
    "family": "sea",
    "size": [
-    0.95,
-    2.03,
-    0.9
+    1.01,
+    2.18,
+    0.91
    ],
-   "tris": 520,
-   "kb": 16.1,
+   "tris": 7792,
+   "kb": 97.1,
    "thing": "buoy",
    "what": "yellow marker buoy",
    "tags": [
@@ -3385,10 +3385,10 @@
    "size": [
     0.62,
     4.9,
-    0.62
+    0.6
    ],
-   "tris": 496,
-   "kb": 13.0,
+   "tris": 6234,
+   "kb": 61.9,
    "thing": "lamp",
    "what": "classic iron street lamp, warm glow",
    "tags": [
@@ -3416,10 +3416,10 @@
    "size": [
     0.62,
     4.9,
-    0.62
+    0.6
    ],
-   "tris": 496,
-   "kb": 12.9,
+   "tris": 6234,
+   "kb": 61.8,
    "thing": "lamp",
    "what": "green park lamp post",
    "tags": [
@@ -3444,12 +3444,12 @@
    "file": "blend/street/telegraph_pole.glb",
    "family": "street",
    "size": [
-    2.2,
+    2.21,
     8.0,
-    0.26
+    0.28
    ],
-   "tris": 476,
-   "kb": 11.7,
+   "tris": 7050,
+   "kb": 81.2,
    "thing": "telegraph",
    "what": "wooden telegraph pole with two cross-arms",
    "tags": [
@@ -3472,12 +3472,12 @@
    "file": "blend/street/traffic_light_red.glb",
    "family": "street",
    "size": [
-    0.35,
-    4.1,
+    0.38,
+    4.09,
     0.34
    ],
-   "tris": 324,
-   "kb": 11.0,
+   "tris": 4116,
+   "kb": 56.9,
    "thing": "traffic",
    "what": "traffic light on red",
    "tags": [
@@ -3500,12 +3500,12 @@
    "file": "blend/street/traffic_light_green.glb",
    "family": "street",
    "size": [
-    0.35,
-    4.1,
+    0.38,
+    4.09,
     0.34
    ],
-   "tris": 324,
-   "kb": 11.1,
+   "tris": 4116,
+   "kb": 57.0,
    "thing": "traffic",
    "what": "traffic light on green",
    "tags": [
@@ -3529,11 +3529,11 @@
    "family": "street",
    "size": [
     1.8,
-    0.95,
-    0.55
+    0.94,
+    0.59
    ],
-   "tris": 780,
-   "kb": 16.1,
+   "tris": 4036,
+   "kb": 48.9,
    "thing": "bench",
    "what": "wooden park bench, iron legs",
    "tags": [
@@ -3555,11 +3555,11 @@
    "family": "street",
    "size": [
     1.8,
-    0.95,
-    0.55
+    0.94,
+    0.59
    ],
-   "tris": 780,
-   "kb": 16.1,
+   "tris": 3952,
+   "kb": 45.1,
    "thing": "bench",
    "what": "green station bench",
    "tags": [
@@ -3578,12 +3578,12 @@
    "file": "blend/street/border_barrier_red.glb",
    "family": "street",
    "size": [
-    4.3,
-    1.1,
-    0.3
+    4.6,
+    1.12,
+    0.32
    ],
-   "tris": 972,
-   "kb": 19.6,
+   "tris": 3758,
+   "kb": 54.0,
    "thing": "border",
    "what": "red and white striped border boom barrier",
    "tags": [
@@ -3608,12 +3608,12 @@
    "file": "blend/street/border_barrier_black.glb",
    "family": "street",
    "size": [
-    4.3,
-    1.1,
-    0.3
+    4.6,
+    1.12,
+    0.32
    ],
-   "tris": 972,
-   "kb": 19.6,
+   "tris": 3758,
+   "kb": 54.0,
    "thing": "border",
    "what": "black and white boom barrier",
    "tags": [
@@ -3637,14 +3637,14 @@
    "file": "blend/street/flag_czech.glb",
    "family": "street",
    "size": [
-    1.69,
+    1.85,
     6.14,
-    0.18
+    0.19
    ],
-   "tris": 160,
-   "kb": 8.7,
+   "tris": 4184,
+   "kb": 42.9,
    "thing": "flag",
-   "what": "flag pole with a white-red flag",
+   "what": "flag pole with the Czech flag (white-red with a blue wedge)",
    "tags": [
     "border",
     "day"
@@ -3663,12 +3663,12 @@
    "file": "blend/street/flag_tricolour_v.glb",
    "family": "street",
    "size": [
-    1.69,
+    1.85,
     6.14,
-    0.18
+    0.19
    ],
-   "tris": 172,
-   "kb": 10.2,
+   "tris": 4176,
+   "kb": 42.2,
    "thing": "flag",
    "what": "flag pole, blue-white-red vertical tricolour",
    "tags": [
@@ -3689,12 +3689,12 @@
    "file": "blend/street/flag_tricolour_h.glb",
    "family": "street",
    "size": [
-    1.69,
+    1.85,
     6.14,
-    0.18
+    0.19
    ],
-   "tris": 172,
-   "kb": 10.2,
+   "tris": 4272,
+   "kb": 43.5,
    "thing": "flag",
    "what": "flag pole, red-white-blue horizontal flag",
    "tags": [
@@ -3715,12 +3715,12 @@
    "file": "blend/street/flag_saffron.glb",
    "family": "street",
    "size": [
-    1.69,
+    1.85,
     6.14,
-    0.18
+    0.19
    ],
-   "tris": 172,
-   "kb": 10.2,
+   "tris": 6124,
+   "kb": 57.3,
    "thing": "flag",
    "what": "flag pole, saffron-white-green flag",
    "tags": [
@@ -3741,12 +3741,12 @@
    "file": "blend/street/fence_picket_white.glb",
    "family": "street",
    "size": [
-    5.0,
-    1.09,
-    0.08
+    5.01,
+    1.07,
+    0.09
    ],
-   "tris": 1416,
-   "kb": 24.9,
+   "tris": 4056,
+   "kb": 42.2,
    "thing": "fence",
    "what": "white picket fence, 5 m",
    "tags": [
@@ -3770,12 +3770,12 @@
    "file": "blend/street/fence_rail_wood.glb",
    "family": "street",
    "size": [
-    5.0,
+    5.06,
     1.2,
     0.15
    ],
-   "tris": 540,
-   "kb": 10.7,
+   "tris": 2016,
+   "kb": 38.9,
    "thing": "fence",
    "what": "wooden rail fence, 5 m",
    "tags": [
@@ -3799,12 +3799,12 @@
    "file": "blend/street/fence_barbed.glb",
    "family": "street",
    "size": [
-    5.0,
-    1.8,
-    0.12
+    5.01,
+    1.79,
+    0.13
    ],
-   "tris": 948,
-   "kb": 18.0,
+   "tris": 18716,
+   "kb": 329.2,
    "thing": "fence",
    "what": "barbed wire fence on wooden posts, 5 m",
    "tags": [
@@ -3891,12 +3891,12 @@
    "file": "blend/street/rail_signal.glb",
    "family": "street",
    "size": [
-    1.22,
+    1.35,
     5.0,
-    0.18
+    0.2
    ],
-   "tris": 196,
-   "kb": 8.6,
+   "tris": 2460,
+   "kb": 36.6,
    "thing": "rail",
    "what": "railway semaphore signal with green light",
    "tags": [
@@ -3922,12 +3922,12 @@
    "file": "blend/street/mailbox_red.glb",
    "family": "street",
    "size": [
-    0.45,
-    1.62,
-    0.35
+    0.48,
+    1.63,
+    0.38
    ],
-   "tris": 324,
-   "kb": 9.5,
+   "tris": 3110,
+   "kb": 41.2,
    "thing": "mailbox",
    "what": "red mailbox on a post",
    "tags": [
@@ -3949,12 +3949,12 @@
    "file": "blend/street/mailbox_blue.glb",
    "family": "street",
    "size": [
-    0.45,
-    1.62,
-    0.35
+    0.48,
+    1.63,
+    0.38
    ],
-   "tris": 324,
-   "kb": 9.5,
+   "tris": 3110,
+   "kb": 41.2,
    "thing": "mailbox",
    "what": "blue mailbox on a post",
    "tags": [
@@ -3976,12 +3976,12 @@
    "file": "blend/street/hydrant_red.glb",
    "family": "street",
    "size": [
-    0.42,
-    0.79,
-    0.42
+    0.43,
+    0.78,
+    0.43
    ],
-   "tris": 740,
-   "kb": 14.5,
+   "tris": 5950,
+   "kb": 77.1,
    "thing": "hydrant",
    "what": "red fire hydrant",
    "tags": [
@@ -4001,12 +4001,12 @@
    "file": "blend/street/bunting_party.glb",
    "family": "street",
    "size": [
-    6.0,
-    0.42,
-    0.03
+    6.05,
+    0.44,
+    0.11
    ],
-   "tris": 26,
-   "kb": 8.2,
+   "tris": 3240,
+   "kb": 33.9,
    "thing": "bunting",
    "what": "string of triangle party flags 6 m",
    "tags": [
@@ -4029,12 +4029,12 @@
    "file": "blend/street/bunting_india.glb",
    "family": "street",
    "size": [
-    6.0,
-    0.42,
-    0.03
+    6.05,
+    0.44,
+    0.11
    ],
-   "tris": 26,
-   "kb": 6.8,
+   "tris": 3240,
+   "kb": 32.4,
    "thing": "bunting",
    "what": "saffron-white-green bunting 6 m",
    "tags": [
@@ -4052,1515 +4052,546 @@
    ]
   },
   {
-   "name": "blend/pile__grain",
-   "file": "blend/things/pile__grain.glb",
+   "name": "blend/safe__green",
+   "file": "blend/things/safe__green.glb",
    "family": "things",
    "size": [
-    1.49,
-    0.9,
-    1.15
+    0.79,
+    1.0,
+    0.78
    ],
-   "tris": 1152,
-   "kb": 18.0,
-   "thing": "pile",
-   "variant": "grain",
-   "what": "grain pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
-   "tags": [
-    "thing",
-    "grain"
-   ],
-   "hand": false,
-   "words": [
-    "pile",
-    "heap",
-    "dher",
-    "husk",
-    "ash",
-    "sand",
-    "scrap",
-    "phool",
-    "phoolon",
-    "kachra",
-    "kooda",
-    "kude",
-    "dher",
-    "flowers",
-    "husks",
-    "coconut",
-    "coal"
-   ]
-  },
-  {
-   "name": "blend/pile__coal",
-   "file": "blend/things/pile__coal.glb",
-   "family": "things",
-   "size": [
-    1.49,
-    0.9,
-    1.15
-   ],
-   "tris": 1152,
-   "kb": 18.0,
-   "thing": "pile",
-   "variant": "coal",
-   "what": "coal pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
-   "tags": [
-    "thing",
-    "coal"
-   ],
-   "hand": false,
-   "words": [
-    "pile",
-    "heap",
-    "dher",
-    "husk",
-    "ash",
-    "sand",
-    "scrap",
-    "phool",
-    "phoolon",
-    "kachra",
-    "kooda",
-    "kude",
-    "dher",
-    "flowers",
-    "husks",
-    "coconut",
-    "coal"
-   ]
-  },
-  {
-   "name": "blend/pile__flowers",
-   "file": "blend/things/pile__flowers.glb",
-   "family": "things",
-   "size": [
-    1.49,
-    0.9,
-    1.15
-   ],
-   "tris": 1152,
-   "kb": 18.0,
-   "thing": "pile",
-   "variant": "flowers",
-   "what": "flowers pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
-   "tags": [
-    "thing",
-    "flowers"
-   ],
-   "hand": false,
-   "words": [
-    "pile",
-    "heap",
-    "dher",
-    "husk",
-    "ash",
-    "sand",
-    "scrap",
-    "phool",
-    "phoolon",
-    "kachra",
-    "kooda",
-    "kude",
-    "dher",
-    "flowers",
-    "husks",
-    "coconut",
-    "coal"
-   ]
-  },
-  {
-   "name": "blend/pile__scrap",
-   "file": "blend/things/pile__scrap.glb",
-   "family": "things",
-   "size": [
-    1.49,
-    0.9,
-    1.15
-   ],
-   "tris": 1152,
-   "kb": 18.0,
-   "thing": "pile",
-   "variant": "scrap",
-   "what": "scrap pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
-   "tags": [
-    "thing",
-    "scrap"
-   ],
-   "hand": false,
-   "words": [
-    "pile",
-    "heap",
-    "dher",
-    "husk",
-    "ash",
-    "sand",
-    "scrap",
-    "phool",
-    "phoolon",
-    "kachra",
-    "kooda",
-    "kude",
-    "dher",
-    "flowers",
-    "husks",
-    "coconut",
-    "coal"
-   ]
-  },
-  {
-   "name": "blend/sacks__jute",
-   "file": "blend/things/sacks__jute.glb",
-   "family": "things",
-   "size": [
-    1.3,
-    0.9,
-    0.6
-   ],
-   "tris": 2160,
-   "kb": 27.3,
-   "thing": "sacks",
-   "variant": "jute",
-   "what": "jute sacks (stacked jute sacks / bags of a product)",
-   "tags": [
-    "thing",
-    "jute"
-   ],
-   "hand": false,
-   "words": [
-    "sack",
-    "sacks",
-    "bag",
-    "bags",
-    "bori",
-    "grain",
-    "rice",
-    "wheat",
-    "atta",
-    "chawal",
-    "gehun",
-    "flour",
-    "bori",
-    "boriyan",
-    "anaaj"
-   ]
-  },
-  {
-   "name": "blend/sacks__white",
-   "file": "blend/things/sacks__white.glb",
-   "family": "things",
-   "size": [
-    1.3,
-    0.9,
-    0.6
-   ],
-   "tris": 2160,
-   "kb": 27.3,
-   "thing": "sacks",
-   "variant": "white",
-   "what": "white sacks (stacked jute sacks / bags of a product)",
-   "tags": [
-    "thing",
-    "white"
-   ],
-   "hand": false,
-   "words": [
-    "sack",
-    "sacks",
-    "bag",
-    "bags",
-    "bori",
-    "grain",
-    "rice",
-    "wheat",
-    "atta",
-    "chawal",
-    "gehun",
-    "flour",
-    "bori",
-    "boriyan",
-    "anaaj"
-   ]
-  },
-  {
-   "name": "blend/sacks__green",
-   "file": "blend/things/sacks__green.glb",
-   "family": "things",
-   "size": [
-    1.3,
-    0.9,
-    0.6
-   ],
-   "tris": 2160,
-   "kb": 27.3,
-   "thing": "sacks",
+   "tris": 5076,
+   "kb": 66.2,
+   "thing": "safe",
    "variant": "green",
-   "what": "green sacks (stacked jute sacks / bags of a product)",
+   "what": "green safe (iron safe / strongbox)",
    "tags": [
     "thing",
     "green"
    ],
    "hand": false,
    "words": [
-    "sack",
-    "sacks",
-    "bag",
-    "bags",
-    "bori",
-    "grain",
-    "rice",
-    "wheat",
-    "atta",
-    "chawal",
-    "gehun",
-    "flour",
-    "bori",
-    "boriyan",
-    "anaaj"
+    "safe",
+    "tijori",
+    "strongbox"
    ]
   },
   {
-   "name": "blend/sacks__flour",
-   "file": "blend/things/sacks__flour.glb",
+   "name": "blend/safe__black",
+   "file": "blend/things/safe__black.glb",
    "family": "things",
    "size": [
-    1.3,
-    0.9,
-    0.6
-   ],
-   "tris": 2160,
-   "kb": 27.3,
-   "thing": "sacks",
-   "variant": "flour",
-   "what": "flour sacks (stacked jute sacks / bags of a product)",
-   "tags": [
-    "thing",
-    "flour"
-   ],
-   "hand": false,
-   "words": [
-    "sack",
-    "sacks",
-    "bag",
-    "bags",
-    "bori",
-    "grain",
-    "rice",
-    "wheat",
-    "atta",
-    "chawal",
-    "gehun",
-    "flour",
-    "bori",
-    "boriyan",
-    "anaaj"
-   ]
-  },
-  {
-   "name": "blend/crates__wood",
-   "file": "blend/things/crates__wood.glb",
-   "family": "things",
-   "size": [
-    0.84,
+    0.79,
     1.0,
-    0.74
+    0.78
    ],
-   "tris": 1368,
-   "kb": 22.1,
-   "thing": "crates",
-   "variant": "wood",
-   "what": "wood crates (stacked crates full of goods (colour = the goods))",
+   "tris": 5076,
+   "kb": 66.2,
+   "thing": "safe",
+   "variant": "black",
+   "what": "black safe (iron safe / strongbox)",
    "tags": [
     "thing",
-    "wood"
+    "black"
    ],
    "hand": false,
    "words": [
-    "crate",
-    "crates",
-    "box",
-    "boxes",
-    "peti",
-    "goods"
+    "safe",
+    "tijori",
+    "strongbox"
    ]
   },
   {
-   "name": "blend/crates__parcel",
-   "file": "blend/things/crates__parcel.glb",
+   "name": "blend/safe__red",
+   "file": "blend/things/safe__red.glb",
    "family": "things",
    "size": [
-    0.84,
+    0.79,
     1.0,
-    0.74
+    0.78
    ],
-   "tris": 1368,
-   "kb": 22.1,
-   "thing": "crates",
-   "variant": "parcel",
-   "what": "parcel crates (stacked crates full of goods (colour = the goods))",
-   "tags": [
-    "thing",
-    "parcel"
-   ],
-   "hand": false,
-   "words": [
-    "crate",
-    "crates",
-    "box",
-    "boxes",
-    "peti",
-    "goods"
-   ]
-  },
-  {
-   "name": "blend/crates__army",
-   "file": "blend/things/crates__army.glb",
-   "family": "things",
-   "size": [
-    0.84,
-    1.0,
-    0.74
-   ],
-   "tris": 1368,
-   "kb": 22.1,
-   "thing": "crates",
-   "variant": "army",
-   "what": "army crates (stacked crates full of goods (colour = the goods))",
-   "tags": [
-    "thing",
-    "army"
-   ],
-   "hand": false,
-   "words": [
-    "crate",
-    "crates",
-    "box",
-    "boxes",
-    "peti",
-    "goods"
-   ]
-  },
-  {
-   "name": "blend/crates__fruit",
-   "file": "blend/things/crates__fruit.glb",
-   "family": "things",
-   "size": [
-    0.84,
-    1.0,
-    0.74
-   ],
-   "tris": 1368,
-   "kb": 22.1,
-   "thing": "crates",
-   "variant": "fruit",
-   "what": "fruit crates (stacked crates full of goods (colour = the goods))",
-   "tags": [
-    "thing",
-    "fruit"
-   ],
-   "hand": false,
-   "words": [
-    "crate",
-    "crates",
-    "box",
-    "boxes",
-    "peti",
-    "goods"
-   ]
-  },
-  {
-   "name": "blend/basket__fruit",
-   "file": "blend/things/basket__fruit.glb",
-   "family": "things",
-   "size": [
-    0.56,
-    0.45,
-    0.56
-   ],
-   "tris": 1820,
-   "kb": 27.9,
-   "thing": "basket",
-   "variant": "fruit",
-   "what": "fruit basket (wide woven basket heaped with goods)",
-   "tags": [
-    "thing",
-    "fruit"
-   ],
-   "hand": true,
-   "words": [
-    "basket",
-    "tokri",
-    "tokra"
-   ]
-  },
-  {
-   "name": "blend/basket__veg",
-   "file": "blend/things/basket__veg.glb",
-   "family": "things",
-   "size": [
-    0.56,
-    0.45,
-    0.56
-   ],
-   "tris": 1820,
-   "kb": 27.9,
-   "thing": "basket",
-   "variant": "veg",
-   "what": "veg basket (wide woven basket heaped with goods)",
-   "tags": [
-    "thing",
-    "veg"
-   ],
-   "hand": true,
-   "words": [
-    "basket",
-    "tokri",
-    "tokra"
-   ]
-  },
-  {
-   "name": "blend/basket__flowers",
-   "file": "blend/things/basket__flowers.glb",
-   "family": "things",
-   "size": [
-    0.56,
-    0.45,
-    0.56
-   ],
-   "tris": 1820,
-   "kb": 27.9,
-   "thing": "basket",
-   "variant": "flowers",
-   "what": "flowers basket (wide woven basket heaped with goods)",
-   "tags": [
-    "thing",
-    "flowers"
-   ],
-   "hand": true,
-   "words": [
-    "basket",
-    "tokri",
-    "tokra"
-   ]
-  },
-  {
-   "name": "blend/thela__fruit",
-   "file": "blend/things/thela__fruit.glb",
-   "family": "things",
-   "size": [
-    2.23,
-    2.2,
-    1.06
-   ],
-   "tris": 3040,
-   "kb": 56.4,
-   "thing": "thela",
-   "variant": "fruit",
-   "what": "fruit thela (street handcart with a pyramid of goods and a big umbrella)",
-   "tags": [
-    "thing",
-    "fruit"
-   ],
-   "hand": false,
-   "words": [
-    "cart",
-    "handcart",
-    "thela",
-    "thele"
-   ]
-  },
-  {
-   "name": "blend/thela__veg",
-   "file": "blend/things/thela__veg.glb",
-   "family": "things",
-   "size": [
-    2.23,
-    2.2,
-    1.06
-   ],
-   "tris": 3040,
-   "kb": 56.4,
-   "thing": "thela",
-   "variant": "veg",
-   "what": "veg thela (street handcart with a pyramid of goods and a big umbrella)",
-   "tags": [
-    "thing",
-    "veg"
-   ],
-   "hand": false,
-   "words": [
-    "cart",
-    "handcart",
-    "thela",
-    "thele"
-   ]
-  },
-  {
-   "name": "blend/thela__chaat",
-   "file": "blend/things/thela__chaat.glb",
-   "family": "things",
-   "size": [
-    2.23,
-    2.2,
-    1.06
-   ],
-   "tris": 3040,
-   "kb": 56.4,
-   "thing": "thela",
-   "variant": "chaat",
-   "what": "chaat thela (street handcart with a pyramid of goods and a big umbrella)",
-   "tags": [
-    "thing",
-    "chaat"
-   ],
-   "hand": false,
-   "words": [
-    "cart",
-    "handcart",
-    "thela",
-    "thele"
-   ]
-  },
-  {
-   "name": "blend/stall__red",
-   "file": "blend/things/stall__red.glb",
-   "family": "things",
-   "size": [
-    2.29,
-    2.3,
-    1.28
-   ],
-   "tris": 1972,
-   "kb": 32.5,
-   "thing": "stall",
+   "tris": 5076,
+   "kb": 66.2,
+   "thing": "safe",
    "variant": "red",
-   "what": "red stall (small roadside stall: counter, striped awning, goods on top)",
+   "what": "red safe (iron safe / strongbox)",
    "tags": [
     "thing",
     "red"
    ],
    "hand": false,
    "words": [
-    "stall",
-    "stalls",
-    "kiosk",
-    "stand",
-    "thelewala"
+    "safe",
+    "tijori",
+    "strongbox"
    ]
   },
   {
-   "name": "blend/stall__blue",
-   "file": "blend/things/stall__blue.glb",
+   "name": "blend/vault_door__steel",
+   "file": "blend/things/vault_door__steel.glb",
    "family": "things",
    "size": [
-    2.29,
-    2.3,
-    1.28
+    2.62,
+    2.8,
+    0.93
    ],
-   "tris": 1972,
-   "kb": 32.5,
-   "thing": "stall",
-   "variant": "blue",
-   "what": "blue stall (small roadside stall: counter, striped awning, goods on top)",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": false,
-   "words": [
-    "stall",
-    "stalls",
-    "kiosk",
-    "stand",
-    "thelewala"
-   ]
-  },
-  {
-   "name": "blend/stall__green",
-   "file": "blend/things/stall__green.glb",
-   "family": "things",
-   "size": [
-    2.29,
-    2.3,
-    1.28
-   ],
-   "tris": 1972,
-   "kb": 32.5,
-   "thing": "stall",
-   "variant": "green",
-   "what": "green stall (small roadside stall: counter, striped awning, goods on top)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "stall",
-    "stalls",
-    "kiosk",
-    "stand",
-    "thelewala"
-   ]
-  },
-  {
-   "name": "blend/stall__yellow",
-   "file": "blend/things/stall__yellow.glb",
-   "family": "things",
-   "size": [
-    2.29,
-    2.3,
-    1.28
-   ],
-   "tris": 1972,
-   "kb": 32.5,
-   "thing": "stall",
-   "variant": "yellow",
-   "what": "yellow stall (small roadside stall: counter, striped awning, goods on top)",
-   "tags": [
-    "thing",
-    "yellow"
-   ],
-   "hand": false,
-   "words": [
-    "stall",
-    "stalls",
-    "kiosk",
-    "stand",
-    "thelewala"
-   ]
-  },
-  {
-   "name": "blend/machine__green",
-   "file": "blend/things/machine__green.glb",
-   "family": "things",
-   "size": [
-    1.08,
-    1.4,
-    0.88
-   ],
-   "tris": 1092,
-   "kb": 28.2,
-   "thing": "machine",
-   "variant": "green",
-   "what": "green machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "machine",
-    "machines",
-    "grinder",
-    "shredder",
-    "mixer",
-    "mashin",
-    "peeskar",
-    "peesna"
-   ]
-  },
-  {
-   "name": "blend/machine__blue",
-   "file": "blend/things/machine__blue.glb",
-   "family": "things",
-   "size": [
-    1.08,
-    1.4,
-    0.88
-   ],
-   "tris": 1092,
-   "kb": 28.2,
-   "thing": "machine",
-   "variant": "blue",
-   "what": "blue machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": false,
-   "words": [
-    "machine",
-    "machines",
-    "grinder",
-    "shredder",
-    "mixer",
-    "mashin",
-    "peeskar",
-    "peesna"
-   ]
-  },
-  {
-   "name": "blend/machine__orange",
-   "file": "blend/things/machine__orange.glb",
-   "family": "things",
-   "size": [
-    1.08,
-    1.4,
-    0.88
-   ],
-   "tris": 1092,
-   "kb": 28.2,
-   "thing": "machine",
-   "variant": "orange",
-   "what": "orange machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
-   "tags": [
-    "thing",
-    "orange"
-   ],
-   "hand": false,
-   "words": [
-    "machine",
-    "machines",
-    "grinder",
-    "shredder",
-    "mixer",
-    "mashin",
-    "peeskar",
-    "peesna"
-   ]
-  },
-  {
-   "name": "blend/machine__grey",
-   "file": "blend/things/machine__grey.glb",
-   "family": "things",
-   "size": [
-    1.08,
-    1.4,
-    0.88
-   ],
-   "tris": 1092,
-   "kb": 28.2,
-   "thing": "machine",
-   "variant": "grey",
-   "what": "grey machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
-   "tags": [
-    "thing",
-    "grey"
-   ],
-   "hand": false,
-   "words": [
-    "machine",
-    "machines",
-    "grinder",
-    "shredder",
-    "mixer",
-    "mashin",
-    "peeskar",
-    "peesna"
-   ]
-  },
-  {
-   "name": "blend/press__cast",
-   "file": "blend/things/press__cast.glb",
-   "family": "things",
-   "size": [
-    0.87,
-    1.8,
-    0.64
-   ],
-   "tris": 1000,
-   "kb": 22.2,
-   "thing": "press",
-   "variant": "cast",
-   "what": "cast press (hydraulic press / moulding frame with a block under it)",
-   "tags": [
-    "thing",
-    "cast"
-   ],
-   "hand": false,
-   "words": [
-    "press",
-    "mould"
-   ]
-  },
-  {
-   "name": "blend/press__green",
-   "file": "blend/things/press__green.glb",
-   "family": "things",
-   "size": [
-    0.87,
-    1.8,
-    0.64
-   ],
-   "tris": 1000,
-   "kb": 22.2,
-   "thing": "press",
-   "variant": "green",
-   "what": "green press (hydraulic press / moulding frame with a block under it)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "press",
-    "mould"
-   ]
-  },
-  {
-   "name": "blend/press__red",
-   "file": "blend/things/press__red.glb",
-   "family": "things",
-   "size": [
-    0.87,
-    1.8,
-    0.64
-   ],
-   "tris": 1000,
-   "kb": 22.2,
-   "thing": "press",
-   "variant": "red",
-   "what": "red press (hydraulic press / moulding frame with a block under it)",
-   "tags": [
-    "thing",
-    "red"
-   ],
-   "hand": false,
-   "words": [
-    "press",
-    "mould"
-   ]
-  },
-  {
-   "name": "blend/drum__red",
-   "file": "blend/things/drum__red.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.9,
-    0.65
-   ],
-   "tris": 1232,
-   "kb": 22.8,
-   "thing": "drum",
-   "variant": "red",
-   "what": "red drum (metal drum / barrel)",
-   "tags": [
-    "thing",
-    "red"
-   ],
-   "hand": false,
-   "words": [
-    "drum",
-    "drums"
-   ]
-  },
-  {
-   "name": "blend/drum__blue",
-   "file": "blend/things/drum__blue.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.9,
-    0.65
-   ],
-   "tris": 1232,
-   "kb": 22.8,
-   "thing": "drum",
-   "variant": "blue",
-   "what": "blue drum (metal drum / barrel)",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": false,
-   "words": [
-    "drum",
-    "drums"
-   ]
-  },
-  {
-   "name": "blend/drum__rust",
-   "file": "blend/things/drum__rust.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.9,
-    0.65
-   ],
-   "tris": 1232,
-   "kb": 22.8,
-   "thing": "drum",
-   "variant": "rust",
-   "what": "rust drum (metal drum / barrel)",
-   "tags": [
-    "thing",
-    "rust"
-   ],
-   "hand": false,
-   "words": [
-    "drum",
-    "drums"
-   ]
-  },
-  {
-   "name": "blend/drum__green",
-   "file": "blend/things/drum__green.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.9,
-    0.65
-   ],
-   "tris": 1232,
-   "kb": 22.8,
-   "thing": "drum",
-   "variant": "green",
-   "what": "green drum (metal drum / barrel)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "drum",
-    "drums"
-   ]
-  },
-  {
-   "name": "blend/barrel_oil__red",
-   "file": "blend/things/barrel_oil__red.glb",
-   "family": "things",
-   "size": [
-    0.72,
-    1.0,
-    0.72
-   ],
-   "tris": 1232,
-   "kb": 22.9,
-   "thing": "barrel_oil",
-   "variant": "red",
-   "what": "red barrel oil (oil barrel / cask with metal hoops)",
-   "tags": [
-    "thing",
-    "red"
-   ],
-   "hand": false,
-   "words": [
-    "oil",
-    "barrel",
-    "barrels",
-    "cask"
-   ]
-  },
-  {
-   "name": "blend/barrel_oil__blue",
-   "file": "blend/things/barrel_oil__blue.glb",
-   "family": "things",
-   "size": [
-    0.72,
-    1.0,
-    0.72
-   ],
-   "tris": 1232,
-   "kb": 22.9,
-   "thing": "barrel_oil",
-   "variant": "blue",
-   "what": "blue barrel oil (oil barrel / cask with metal hoops)",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": false,
-   "words": [
-    "oil",
-    "barrel",
-    "barrels",
-    "cask"
-   ]
-  },
-  {
-   "name": "blend/barrel_oil__rust",
-   "file": "blend/things/barrel_oil__rust.glb",
-   "family": "things",
-   "size": [
-    0.72,
-    1.0,
-    0.72
-   ],
-   "tris": 1232,
-   "kb": 22.9,
-   "thing": "barrel_oil",
-   "variant": "rust",
-   "what": "rust barrel oil (oil barrel / cask with metal hoops)",
-   "tags": [
-    "thing",
-    "rust"
-   ],
-   "hand": false,
-   "words": [
-    "oil",
-    "barrel",
-    "barrels",
-    "cask"
-   ]
-  },
-  {
-   "name": "blend/barrel_oil__green",
-   "file": "blend/things/barrel_oil__green.glb",
-   "family": "things",
-   "size": [
-    0.72,
-    1.0,
-    0.72
-   ],
-   "tris": 1232,
-   "kb": 22.9,
-   "thing": "barrel_oil",
-   "variant": "green",
-   "what": "green barrel oil (oil barrel / cask with metal hoops)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "oil",
-    "barrel",
-    "barrels",
-    "cask"
-   ]
-  },
-  {
-   "name": "blend/pots__clay",
-   "file": "blend/things/pots__clay.glb",
-   "family": "things",
-   "size": [
-    1.7,
-    0.8,
-    1.13
-   ],
-   "tris": 1536,
-   "kb": 20.4,
-   "thing": "pots",
-   "variant": "clay",
-   "what": "clay pots (group of terracotta pots with green plants)",
-   "tags": [
-    "thing",
-    "clay"
-   ],
-   "hand": false,
-   "words": [
-    "plant",
-    "plants",
-    "pot",
-    "pots",
-    "gamla",
-    "gamle"
-   ]
-  },
-  {
-   "name": "blend/pots__brass",
-   "file": "blend/things/pots__brass.glb",
-   "family": "things",
-   "size": [
-    1.7,
-    0.8,
-    1.13
-   ],
-   "tris": 1536,
-   "kb": 20.4,
-   "thing": "pots",
-   "variant": "brass",
-   "what": "brass pots (group of terracotta pots with green plants)",
-   "tags": [
-    "thing",
-    "brass"
-   ],
-   "hand": false,
-   "words": [
-    "plant",
-    "plants",
-    "pot",
-    "pots",
-    "gamla",
-    "gamle"
-   ]
-  },
-  {
-   "name": "blend/pots__steel",
-   "file": "blend/things/pots__steel.glb",
-   "family": "things",
-   "size": [
-    1.7,
-    0.8,
-    1.13
-   ],
-   "tris": 1536,
-   "kb": 20.4,
-   "thing": "pots",
+   "tris": 8830,
+   "kb": 87.2,
+   "thing": "vault_door",
    "variant": "steel",
-   "what": "steel pots (group of terracotta pots with green plants)",
+   "what": "steel vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
    "tags": [
     "thing",
     "steel"
    ],
    "hand": false,
    "words": [
-    "plant",
-    "plants",
-    "pot",
-    "pots",
-    "gamla",
-    "gamle"
+    "vault"
    ]
   },
   {
-   "name": "blend/tarp__blue",
-   "file": "blend/things/tarp__blue.glb",
+   "name": "blend/vault_door__gold",
+   "file": "blend/things/vault_door__gold.glb",
    "family": "things",
    "size": [
-    2.88,
-    0.15,
-    1.88
+    2.62,
+    2.8,
+    0.93
    ],
-   "tris": 396,
-   "kb": 6.9,
-   "thing": "tarp",
-   "variant": "blue",
-   "what": "blue tarp (tarp on the ground with goods spread out to dry)",
+   "tris": 8830,
+   "kb": 87.2,
+   "thing": "vault_door",
+   "variant": "gold",
+   "what": "gold vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
    "tags": [
     "thing",
-    "blue"
+    "gold"
    ],
    "hand": false,
    "words": [
-    "tarp",
-    "tarpaulin",
-    "dhoop",
-    "sukhaayi",
-    "sukhana",
-    "sukha",
-    "dry",
-    "drying"
+    "vault"
    ]
   },
   {
-   "name": "blend/tarp__green",
-   "file": "blend/things/tarp__green.glb",
+   "name": "blend/vault_door__dark",
+   "file": "blend/things/vault_door__dark.glb",
    "family": "things",
    "size": [
-    2.88,
-    0.15,
-    1.88
+    2.62,
+    2.8,
+    0.93
    ],
-   "tris": 396,
-   "kb": 6.9,
-   "thing": "tarp",
-   "variant": "green",
-   "what": "green tarp (tarp on the ground with goods spread out to dry)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "tarp",
-    "tarpaulin",
-    "dhoop",
-    "sukhaayi",
-    "sukhana",
-    "sukha",
-    "dry",
-    "drying"
-   ]
-  },
-  {
-   "name": "blend/tarp__orange",
-   "file": "blend/things/tarp__orange.glb",
-   "family": "things",
-   "size": [
-    2.88,
-    0.15,
-    1.88
-   ],
-   "tris": 396,
-   "kb": 6.9,
-   "thing": "tarp",
-   "variant": "orange",
-   "what": "orange tarp (tarp on the ground with goods spread out to dry)",
-   "tags": [
-    "thing",
-    "orange"
-   ],
-   "hand": false,
-   "words": [
-    "tarp",
-    "tarpaulin",
-    "dhoop",
-    "sukhaayi",
-    "sukhana",
-    "sukha",
-    "dry",
-    "drying"
-   ]
-  },
-  {
-   "name": "blend/table__wood",
-   "file": "blend/things/table__wood.glb",
-   "family": "things",
-   "size": [
-    1.42,
-    0.9,
-    0.81
-   ],
-   "tris": 648,
-   "kb": 12.3,
-   "thing": "table",
-   "variant": "wood",
-   "what": "wood table (table with goods / papers on it)",
-   "tags": [
-    "thing",
-    "wood"
-   ],
-   "hand": false,
-   "words": [
-    "table",
-    "tables",
-    "mez",
-    "mej"
-   ]
-  },
-  {
-   "name": "blend/table__light",
-   "file": "blend/things/table__light.glb",
-   "family": "things",
-   "size": [
-    1.42,
-    0.9,
-    0.81
-   ],
-   "tris": 648,
-   "kb": 12.3,
-   "thing": "table",
-   "variant": "light",
-   "what": "light table (table with goods / papers on it)",
-   "tags": [
-    "thing",
-    "light"
-   ],
-   "hand": false,
-   "words": [
-    "table",
-    "tables",
-    "mez",
-    "mej"
-   ]
-  },
-  {
-   "name": "blend/table__white",
-   "file": "blend/things/table__white.glb",
-   "family": "things",
-   "size": [
-    1.42,
-    0.9,
-    0.81
-   ],
-   "tris": 648,
-   "kb": 12.3,
-   "thing": "table",
-   "variant": "white",
-   "what": "white table (table with goods / papers on it)",
-   "tags": [
-    "thing",
-    "white"
-   ],
-   "hand": false,
-   "words": [
-    "table",
-    "tables",
-    "mez",
-    "mej"
-   ]
-  },
-  {
-   "name": "blend/table__dark",
-   "file": "blend/things/table__dark.glb",
-   "family": "things",
-   "size": [
-    1.42,
-    0.9,
-    0.81
-   ],
-   "tris": 648,
-   "kb": 12.3,
-   "thing": "table",
+   "tris": 8830,
+   "kb": 87.2,
+   "thing": "vault_door",
    "variant": "dark",
-   "what": "dark table (table with goods / papers on it)",
+   "what": "dark vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
    "tags": [
     "thing",
     "dark"
    ],
    "hand": false,
    "words": [
-    "table",
-    "tables",
-    "mez",
-    "mej"
+    "vault"
    ]
   },
   {
-   "name": "blend/tempo__yellow",
-   "file": "blend/things/tempo__yellow.glb",
+   "name": "blend/deposit_wall__steel",
+   "file": "blend/things/deposit_wall__steel.glb",
    "family": "things",
    "size": [
-    3.14,
-    1.8,
-    1.58
+    3.06,
+    2.4,
+    0.36
    ],
-   "tris": 1752,
-   "kb": 33.8,
-   "thing": "tempo",
-   "variant": "yellow",
-   "what": "yellow tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tris": 9408,
+   "kb": 159.5,
+   "thing": "deposit_wall",
+   "variant": "steel",
+   "what": "steel deposit wall (wall of numbered safe-deposit boxes)",
    "tags": [
     "thing",
-    "yellow"
+    "steel"
    ],
    "hand": false,
    "words": [
-    "tempo",
-    "van"
+    "locker",
+    "lockers"
    ]
   },
   {
-   "name": "blend/tempo__blue",
-   "file": "blend/things/tempo__blue.glb",
+   "name": "blend/deposit_wall__brass",
+   "file": "blend/things/deposit_wall__brass.glb",
    "family": "things",
    "size": [
-    3.14,
-    1.8,
-    1.58
+    3.06,
+    2.4,
+    0.36
    ],
-   "tris": 1752,
-   "kb": 33.8,
-   "thing": "tempo",
-   "variant": "blue",
-   "what": "blue tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tris": 9408,
+   "kb": 159.5,
+   "thing": "deposit_wall",
+   "variant": "brass",
+   "what": "brass deposit wall (wall of numbered safe-deposit boxes)",
    "tags": [
     "thing",
-    "blue"
+    "brass"
    ],
    "hand": false,
    "words": [
-    "tempo",
-    "van"
+    "locker",
+    "lockers"
    ]
   },
   {
-   "name": "blend/tempo__green",
-   "file": "blend/things/tempo__green.glb",
+   "name": "blend/deposit_wall__dark",
+   "file": "blend/things/deposit_wall__dark.glb",
    "family": "things",
    "size": [
-    3.14,
-    1.8,
-    1.58
+    3.06,
+    2.4,
+    0.36
    ],
-   "tris": 1752,
-   "kb": 33.8,
-   "thing": "tempo",
-   "variant": "green",
-   "what": "green tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tris": 9408,
+   "kb": 159.5,
+   "thing": "deposit_wall",
+   "variant": "dark",
+   "what": "dark deposit wall (wall of numbered safe-deposit boxes)",
    "tags": [
     "thing",
-    "green"
+    "dark"
    ],
    "hand": false,
    "words": [
-    "tempo",
-    "van"
+    "locker",
+    "lockers"
    ]
   },
   {
-   "name": "blend/bricks__red",
-   "file": "blend/things/bricks__red.glb",
+   "name": "blend/teller_counter__wood",
+   "file": "blend/things/teller_counter__wood.glb",
    "family": "things",
    "size": [
-    1.78,
-    0.8,
-    0.75
+    3.02,
+    1.9,
+    0.82
    ],
-   "tris": 4860,
-   "kb": 83.9,
-   "thing": "bricks",
+   "tris": 5722,
+   "kb": 74.2,
+   "thing": "teller_counter",
+   "variant": "wood",
+   "what": "wood teller counter (bank teller counter with brass bars and a little window)",
+   "tags": [
+    "thing",
+    "wood"
+   ],
+   "hand": false,
+   "words": [
+    "teller",
+    "counter"
+   ]
+  },
+  {
+   "name": "blend/teller_counter__marble",
+   "file": "blend/things/teller_counter__marble.glb",
+   "family": "things",
+   "size": [
+    3.02,
+    1.9,
+    0.82
+   ],
+   "tris": 5722,
+   "kb": 74.1,
+   "thing": "teller_counter",
+   "variant": "marble",
+   "what": "marble teller counter (bank teller counter with brass bars and a little window)",
+   "tags": [
+    "thing",
+    "marble"
+   ],
+   "hand": false,
+   "words": [
+    "teller",
+    "counter"
+   ]
+  },
+  {
+   "name": "blend/teller_counter__modern",
+   "file": "blend/things/teller_counter__modern.glb",
+   "family": "things",
+   "size": [
+    3.02,
+    1.9,
+    0.82
+   ],
+   "tris": 5722,
+   "kb": 74.2,
+   "thing": "teller_counter",
+   "variant": "modern",
+   "what": "modern teller counter (bank teller counter with brass bars and a little window)",
+   "tags": [
+    "thing",
+    "modern"
+   ],
+   "hand": false,
+   "words": [
+    "teller",
+    "counter"
+   ]
+  },
+  {
+   "name": "blend/money_bag__jute",
+   "file": "blend/things/money_bag__jute.glb",
+   "family": "things",
+   "size": [
+    0.71,
+    0.7,
+    0.67
+   ],
+   "tris": 3372,
+   "kb": 39.1,
+   "thing": "money_bag",
+   "variant": "jute",
+   "what": "jute money bag (tied sack of money with a $ / Rs sign)",
+   "tags": [
+    "thing",
+    "jute"
+   ],
+   "hand": true,
+   "words": [
+    "moneybag",
+    "potli",
+    "thaili",
+    "loot",
+    "rich",
+    "fortune",
+    "millionaire",
+    "multimillionaire",
+    "crorepati",
+    "karodpati",
+    "kamaai",
+    "kamai"
+   ]
+  },
+  {
+   "name": "blend/money_bag__rupee",
+   "file": "blend/things/money_bag__rupee.glb",
+   "family": "things",
+   "size": [
+    0.71,
+    0.7,
+    0.67
+   ],
+   "tris": 3372,
+   "kb": 39.1,
+   "thing": "money_bag",
+   "variant": "rupee",
+   "what": "rupee money bag (tied sack of money with a $ / Rs sign)",
+   "tags": [
+    "thing",
+    "rupee"
+   ],
+   "hand": true,
+   "words": [
+    "moneybag",
+    "potli",
+    "thaili",
+    "loot",
+    "rich",
+    "fortune",
+    "millionaire",
+    "multimillionaire",
+    "crorepati",
+    "karodpati",
+    "kamaai",
+    "kamai"
+   ]
+  },
+  {
+   "name": "blend/money_bag__gold",
+   "file": "blend/things/money_bag__gold.glb",
+   "family": "things",
+   "size": [
+    0.71,
+    0.7,
+    0.67
+   ],
+   "tris": 3372,
+   "kb": 39.1,
+   "thing": "money_bag",
+   "variant": "gold",
+   "what": "gold money bag (tied sack of money with a $ / Rs sign)",
+   "tags": [
+    "thing",
+    "gold"
+   ],
+   "hand": true,
+   "words": [
+    "moneybag",
+    "potli",
+    "thaili",
+    "loot",
+    "rich",
+    "fortune",
+    "millionaire",
+    "multimillionaire",
+    "crorepati",
+    "karodpati",
+    "kamaai",
+    "kamai"
+   ]
+  },
+  {
+   "name": "blend/padlock__brass",
+   "file": "blend/things/padlock__brass.glb",
+   "family": "things",
+   "size": [
+    0.44,
+    0.6,
+    0.18
+   ],
+   "tris": 1360,
+   "kb": 23.6,
+   "thing": "padlock",
+   "variant": "brass",
+   "what": "brass padlock (big padlock / lock)",
+   "tags": [
+    "thing",
+    "brass"
+   ],
+   "hand": true,
+   "words": [
+    "lock",
+    "locks",
+    "padlock",
+    "taala",
+    "tala"
+   ]
+  },
+  {
+   "name": "blend/padlock__steel",
+   "file": "blend/things/padlock__steel.glb",
+   "family": "things",
+   "size": [
+    0.44,
+    0.6,
+    0.18
+   ],
+   "tris": 1360,
+   "kb": 23.6,
+   "thing": "padlock",
+   "variant": "steel",
+   "what": "steel padlock (big padlock / lock)",
+   "tags": [
+    "thing",
+    "steel"
+   ],
+   "hand": true,
+   "words": [
+    "lock",
+    "locks",
+    "padlock",
+    "taala",
+    "tala"
+   ]
+  },
+  {
+   "name": "blend/padlock__red",
+   "file": "blend/things/padlock__red.glb",
+   "family": "things",
+   "size": [
+    0.44,
+    0.6,
+    0.18
+   ],
+   "tris": 1360,
+   "kb": 23.5,
+   "thing": "padlock",
    "variant": "red",
-   "what": "red bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "what": "red padlock (big padlock / lock)",
    "tags": [
     "thing",
     "red"
    ],
-   "hand": false,
+   "hand": true,
    "words": [
-    "brick",
-    "bricks",
-    "eent",
-    "block",
-    "blocks",
-    "packet",
-    "packets",
-    "boxes",
-    "stock"
+    "lock",
+    "locks",
+    "padlock",
+    "taala",
+    "tala"
    ]
   },
   {
-   "name": "blend/bricks__yellow",
-   "file": "blend/things/bricks__yellow.glb",
+   "name": "blend/bolt__iron",
+   "file": "blend/things/bolt__iron.glb",
    "family": "things",
    "size": [
-    1.78,
-    0.8,
-    0.75
+    1.19,
+    0.3,
+    0.28
    ],
-   "tris": 4860,
-   "kb": 83.9,
-   "thing": "bricks",
-   "variant": "yellow",
-   "what": "yellow bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "tris": 2234,
+   "kb": 28.0,
+   "thing": "bolt",
+   "variant": "iron",
+   "what": "iron bolt (thick steel locking bolt / bar)",
    "tags": [
     "thing",
-    "yellow"
+    "iron"
    ],
    "hand": false,
    "words": [
-    "brick",
-    "bricks",
-    "eent",
-    "block",
-    "blocks",
-    "packet",
-    "packets",
-    "boxes",
-    "stock"
+    "bolt",
+    "latch"
    ]
   },
   {
-   "name": "blend/bricks__grey",
-   "file": "blend/things/bricks__grey.glb",
+   "name": "blend/bolt__brass",
+   "file": "blend/things/bolt__brass.glb",
    "family": "things",
    "size": [
-    1.78,
-    0.8,
-    0.75
+    1.19,
+    0.3,
+    0.28
    ],
-   "tris": 4860,
-   "kb": 83.9,
-   "thing": "bricks",
-   "variant": "grey",
-   "what": "grey bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "tris": 2234,
+   "kb": 28.0,
+   "thing": "bolt",
+   "variant": "brass",
+   "what": "brass bolt (thick steel locking bolt / bar)",
    "tags": [
     "thing",
-    "grey"
+    "brass"
    ],
    "hand": false,
    "words": [
-    "brick",
-    "bricks",
-    "eent",
-    "block",
-    "blocks",
-    "packet",
-    "packets",
-    "boxes",
-    "stock"
+    "bolt",
+    "latch"
+   ]
+  },
+  {
+   "name": "blend/bolt__rust",
+   "file": "blend/things/bolt__rust.glb",
+   "family": "things",
+   "size": [
+    1.19,
+    0.3,
+    0.28
+   ],
+   "tris": 2234,
+   "kb": 28.0,
+   "thing": "bolt",
+   "variant": "rust",
+   "what": "rust bolt (thick steel locking bolt / bar)",
+   "tags": [
+    "thing",
+    "rust"
+   ],
+   "hand": false,
+   "words": [
+    "bolt",
+    "latch"
    ]
   },
   {
@@ -5568,12 +4599,12 @@
    "file": "blend/things/cash__rupee.glb",
    "family": "things",
    "size": [
-    0.92,
+    0.89,
     0.3,
     0.4
    ],
-   "tris": 2592,
-   "kb": 47.0,
+   "tris": 6068,
+   "kb": 86.9,
    "thing": "cash",
    "variant": "rupee",
    "what": "rupee cash (stacks of banknotes)",
@@ -5619,12 +4650,12 @@
    "file": "blend/things/cash__dollar.glb",
    "family": "things",
    "size": [
-    0.92,
+    0.89,
     0.3,
     0.4
    ],
-   "tris": 2592,
-   "kb": 47.0,
+   "tris": 6068,
+   "kb": 86.9,
    "thing": "cash",
    "variant": "dollar",
    "what": "dollar cash (stacks of banknotes)",
@@ -5670,12 +4701,12 @@
    "file": "blend/things/cash__gold.glb",
    "family": "things",
    "size": [
-    0.92,
+    0.89,
     0.3,
     0.4
    ],
-   "tris": 2592,
-   "kb": 47.0,
+   "tris": 6068,
+   "kb": 86.9,
    "thing": "cash",
    "variant": "gold",
    "what": "gold cash (stacks of banknotes)",
@@ -5717,16 +4748,1879 @@
    ]
   },
   {
+   "name": "blend/coin__gold",
+   "file": "blend/things/coin__gold.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.12,
+    0.02
+   ],
+   "tris": 2288,
+   "kb": 35.4,
+   "thing": "coin",
+   "variant": "gold",
+   "what": "gold coin (single big coin)",
+   "tags": [
+    "thing",
+    "gold"
+   ],
+   "hand": true,
+   "words": [
+    "coin",
+    "coins",
+    "sikka",
+    "sikke",
+    "penny",
+    "pennies",
+    "cent",
+    "cents",
+    "quarter",
+    "dime",
+    "nickel"
+   ]
+  },
+  {
+   "name": "blend/coin__silver",
+   "file": "blend/things/coin__silver.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.12,
+    0.02
+   ],
+   "tris": 2288,
+   "kb": 35.4,
+   "thing": "coin",
+   "variant": "silver",
+   "what": "silver coin (single big coin)",
+   "tags": [
+    "thing",
+    "silver"
+   ],
+   "hand": true,
+   "words": [
+    "coin",
+    "coins",
+    "sikka",
+    "sikke",
+    "penny",
+    "pennies",
+    "cent",
+    "cents",
+    "quarter",
+    "dime",
+    "nickel"
+   ]
+  },
+  {
+   "name": "blend/coin__copper",
+   "file": "blend/things/coin__copper.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.12,
+    0.02
+   ],
+   "tris": 2288,
+   "kb": 35.4,
+   "thing": "coin",
+   "variant": "copper",
+   "what": "copper coin (single big coin)",
+   "tags": [
+    "thing",
+    "copper"
+   ],
+   "hand": true,
+   "words": [
+    "coin",
+    "coins",
+    "sikka",
+    "sikke",
+    "penny",
+    "pennies",
+    "cent",
+    "cents",
+    "quarter",
+    "dime",
+    "nickel"
+   ]
+  },
+  {
+   "name": "blend/key__gold",
+   "file": "blend/things/key__gold.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.25,
+    0.03
+   ],
+   "tris": 1258,
+   "kb": 16.9,
+   "thing": "key",
+   "variant": "gold",
+   "what": "gold key (key)",
+   "tags": [
+    "thing",
+    "gold"
+   ],
+   "hand": true,
+   "words": [
+    "key",
+    "keys",
+    "chabi",
+    "chaabi",
+    "chaabhi"
+   ]
+  },
+  {
+   "name": "blend/key__steel",
+   "file": "blend/things/key__steel.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.25,
+    0.03
+   ],
+   "tris": 1258,
+   "kb": 16.9,
+   "thing": "key",
+   "variant": "steel",
+   "what": "steel key (key)",
+   "tags": [
+    "thing",
+    "steel"
+   ],
+   "hand": true,
+   "words": [
+    "key",
+    "keys",
+    "chabi",
+    "chaabi",
+    "chaabhi"
+   ]
+  },
+  {
+   "name": "blend/key__rust",
+   "file": "blend/things/key__rust.glb",
+   "family": "things",
+   "size": [
+    0.12,
+    0.25,
+    0.03
+   ],
+   "tris": 1258,
+   "kb": 16.9,
+   "thing": "key",
+   "variant": "rust",
+   "what": "rust key (key)",
+   "tags": [
+    "thing",
+    "rust"
+   ],
+   "hand": true,
+   "words": [
+    "key",
+    "keys",
+    "chabi",
+    "chaabi",
+    "chaabhi"
+   ]
+  },
+  {
+   "name": "blend/banknote__green",
+   "file": "blend/things/banknote__green.glb",
+   "family": "things",
+   "size": [
+    0.28,
+    0.16,
+    0.01
+   ],
+   "tris": 840,
+   "kb": 21.0,
+   "thing": "banknote",
+   "variant": "green",
+   "what": "green banknote (a few banknotes fanned out (label = $ / Rs))",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": true,
+   "words": [
+    "note",
+    "notes",
+    "bill",
+    "bills",
+    "banknote",
+    "dollar",
+    "rupee",
+    "noat"
+   ]
+  },
+  {
+   "name": "blend/banknote__pink",
+   "file": "blend/things/banknote__pink.glb",
+   "family": "things",
+   "size": [
+    0.28,
+    0.16,
+    0.01
+   ],
+   "tris": 840,
+   "kb": 21.0,
+   "thing": "banknote",
+   "variant": "pink",
+   "what": "pink banknote (a few banknotes fanned out (label = $ / Rs))",
+   "tags": [
+    "thing",
+    "pink"
+   ],
+   "hand": true,
+   "words": [
+    "note",
+    "notes",
+    "bill",
+    "bills",
+    "banknote",
+    "dollar",
+    "rupee",
+    "noat"
+   ]
+  },
+  {
+   "name": "blend/banknote__blue",
+   "file": "blend/things/banknote__blue.glb",
+   "family": "things",
+   "size": [
+    0.28,
+    0.16,
+    0.01
+   ],
+   "tris": 840,
+   "kb": 21.0,
+   "thing": "banknote",
+   "variant": "blue",
+   "what": "blue banknote (a few banknotes fanned out (label = $ / Rs))",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": true,
+   "words": [
+    "note",
+    "notes",
+    "bill",
+    "bills",
+    "banknote",
+    "dollar",
+    "rupee",
+    "noat"
+   ]
+  },
+  {
+   "name": "blend/bank_card__blue",
+   "file": "blend/things/bank_card__blue.glb",
+   "family": "things",
+   "size": [
+    0.17,
+    0.11,
+    0.01
+   ],
+   "tris": 1024,
+   "kb": 22.0,
+   "thing": "bank_card",
+   "variant": "blue",
+   "what": "blue bank card (bank / credit / ID card)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": true,
+   "words": [
+    "card",
+    "cards",
+    "debit",
+    "credit",
+    "atm"
+   ]
+  },
+  {
+   "name": "blend/bank_card__black",
+   "file": "blend/things/bank_card__black.glb",
+   "family": "things",
+   "size": [
+    0.17,
+    0.11,
+    0.01
+   ],
+   "tris": 1024,
+   "kb": 22.0,
+   "thing": "bank_card",
+   "variant": "black",
+   "what": "black bank card (bank / credit / ID card)",
+   "tags": [
+    "thing",
+    "black"
+   ],
+   "hand": true,
+   "words": [
+    "card",
+    "cards",
+    "debit",
+    "credit",
+    "atm"
+   ]
+  },
+  {
+   "name": "blend/bank_card__gold",
+   "file": "blend/things/bank_card__gold.glb",
+   "family": "things",
+   "size": [
+    0.17,
+    0.11,
+    0.01
+   ],
+   "tris": 1024,
+   "kb": 22.0,
+   "thing": "bank_card",
+   "variant": "gold",
+   "what": "gold bank card (bank / credit / ID card)",
+   "tags": [
+    "thing",
+    "gold"
+   ],
+   "hand": true,
+   "words": [
+    "card",
+    "cards",
+    "debit",
+    "credit",
+    "atm"
+   ]
+  },
+  {
+   "name": "blend/crates__wood",
+   "file": "blend/things/crates__wood.glb",
+   "family": "things",
+   "size": [
+    0.9,
+    1.0,
+    0.73
+   ],
+   "tris": 6492,
+   "kb": 121.7,
+   "thing": "crates",
+   "variant": "wood",
+   "what": "wood crates (stacked crates full of goods (colour = the goods))",
+   "tags": [
+    "thing",
+    "wood"
+   ],
+   "hand": false,
+   "words": [
+    "crate",
+    "crates",
+    "box",
+    "boxes",
+    "peti",
+    "goods"
+   ]
+  },
+  {
+   "name": "blend/crates__parcel",
+   "file": "blend/things/crates__parcel.glb",
+   "family": "things",
+   "size": [
+    0.9,
+    1.0,
+    0.73
+   ],
+   "tris": 6492,
+   "kb": 121.7,
+   "thing": "crates",
+   "variant": "parcel",
+   "what": "parcel crates (stacked crates full of goods (colour = the goods))",
+   "tags": [
+    "thing",
+    "parcel"
+   ],
+   "hand": false,
+   "words": [
+    "crate",
+    "crates",
+    "box",
+    "boxes",
+    "peti",
+    "goods"
+   ]
+  },
+  {
+   "name": "blend/crates__army",
+   "file": "blend/things/crates__army.glb",
+   "family": "things",
+   "size": [
+    0.9,
+    1.0,
+    0.73
+   ],
+   "tris": 6492,
+   "kb": 121.7,
+   "thing": "crates",
+   "variant": "army",
+   "what": "army crates (stacked crates full of goods (colour = the goods))",
+   "tags": [
+    "thing",
+    "army"
+   ],
+   "hand": false,
+   "words": [
+    "crate",
+    "crates",
+    "box",
+    "boxes",
+    "peti",
+    "goods"
+   ]
+  },
+  {
+   "name": "blend/crates__fruit",
+   "file": "blend/things/crates__fruit.glb",
+   "family": "things",
+   "size": [
+    0.9,
+    1.0,
+    0.73
+   ],
+   "tris": 6492,
+   "kb": 121.7,
+   "thing": "crates",
+   "variant": "fruit",
+   "what": "fruit crates (stacked crates full of goods (colour = the goods))",
+   "tags": [
+    "thing",
+    "fruit"
+   ],
+   "hand": false,
+   "words": [
+    "crate",
+    "crates",
+    "box",
+    "boxes",
+    "peti",
+    "goods"
+   ]
+  },
+  {
+   "name": "blend/drum__red",
+   "file": "blend/things/drum__red.glb",
+   "family": "things",
+   "size": [
+    0.65,
+    0.9,
+    0.65
+   ],
+   "tris": 4572,
+   "kb": 45.5,
+   "thing": "drum",
+   "variant": "red",
+   "what": "red drum (metal drum / barrel)",
+   "tags": [
+    "thing",
+    "red"
+   ],
+   "hand": false,
+   "words": [
+    "drum",
+    "drums"
+   ]
+  },
+  {
+   "name": "blend/drum__blue",
+   "file": "blend/things/drum__blue.glb",
+   "family": "things",
+   "size": [
+    0.65,
+    0.9,
+    0.65
+   ],
+   "tris": 4572,
+   "kb": 45.5,
+   "thing": "drum",
+   "variant": "blue",
+   "what": "blue drum (metal drum / barrel)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "drum",
+    "drums"
+   ]
+  },
+  {
+   "name": "blend/drum__rust",
+   "file": "blend/things/drum__rust.glb",
+   "family": "things",
+   "size": [
+    0.65,
+    0.9,
+    0.65
+   ],
+   "tris": 4572,
+   "kb": 45.6,
+   "thing": "drum",
+   "variant": "rust",
+   "what": "rust drum (metal drum / barrel)",
+   "tags": [
+    "thing",
+    "rust"
+   ],
+   "hand": false,
+   "words": [
+    "drum",
+    "drums"
+   ]
+  },
+  {
+   "name": "blend/drum__green",
+   "file": "blend/things/drum__green.glb",
+   "family": "things",
+   "size": [
+    0.65,
+    0.9,
+    0.65
+   ],
+   "tris": 4572,
+   "kb": 45.5,
+   "thing": "drum",
+   "variant": "green",
+   "what": "green drum (metal drum / barrel)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "drum",
+    "drums"
+   ]
+  },
+  {
+   "name": "blend/barrel_oil__red",
+   "file": "blend/things/barrel_oil__red.glb",
+   "family": "things",
+   "size": [
+    0.73,
+    1.0,
+    0.73
+   ],
+   "tris": 4572,
+   "kb": 45.8,
+   "thing": "barrel_oil",
+   "variant": "red",
+   "what": "red barrel oil (oil barrel / cask with metal hoops)",
+   "tags": [
+    "thing",
+    "red"
+   ],
+   "hand": false,
+   "words": [
+    "oil",
+    "barrel",
+    "barrels",
+    "cask"
+   ]
+  },
+  {
+   "name": "blend/barrel_oil__blue",
+   "file": "blend/things/barrel_oil__blue.glb",
+   "family": "things",
+   "size": [
+    0.73,
+    1.0,
+    0.73
+   ],
+   "tris": 4572,
+   "kb": 45.8,
+   "thing": "barrel_oil",
+   "variant": "blue",
+   "what": "blue barrel oil (oil barrel / cask with metal hoops)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "oil",
+    "barrel",
+    "barrels",
+    "cask"
+   ]
+  },
+  {
+   "name": "blend/barrel_oil__rust",
+   "file": "blend/things/barrel_oil__rust.glb",
+   "family": "things",
+   "size": [
+    0.73,
+    1.0,
+    0.73
+   ],
+   "tris": 4572,
+   "kb": 45.8,
+   "thing": "barrel_oil",
+   "variant": "rust",
+   "what": "rust barrel oil (oil barrel / cask with metal hoops)",
+   "tags": [
+    "thing",
+    "rust"
+   ],
+   "hand": false,
+   "words": [
+    "oil",
+    "barrel",
+    "barrels",
+    "cask"
+   ]
+  },
+  {
+   "name": "blend/barrel_oil__green",
+   "file": "blend/things/barrel_oil__green.glb",
+   "family": "things",
+   "size": [
+    0.73,
+    1.0,
+    0.73
+   ],
+   "tris": 4572,
+   "kb": 45.8,
+   "thing": "barrel_oil",
+   "variant": "green",
+   "what": "green barrel oil (oil barrel / cask with metal hoops)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "oil",
+    "barrel",
+    "barrels",
+    "cask"
+   ]
+  },
+  {
+   "name": "blend/pile__grain",
+   "file": "blend/things/pile__grain.glb",
+   "family": "things",
+   "size": [
+    1.35,
+    0.9,
+    1.09
+   ],
+   "tris": 11206,
+   "kb": 162.1,
+   "thing": "pile",
+   "variant": "grain",
+   "what": "grain pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
+   "tags": [
+    "thing",
+    "grain"
+   ],
+   "hand": false,
+   "words": [
+    "pile",
+    "heap",
+    "dher",
+    "husk",
+    "ash",
+    "sand",
+    "scrap",
+    "phool",
+    "phoolon",
+    "kachra",
+    "kooda",
+    "kude",
+    "dher",
+    "flowers",
+    "husks",
+    "coconut",
+    "coal"
+   ]
+  },
+  {
+   "name": "blend/pile__coal",
+   "file": "blend/things/pile__coal.glb",
+   "family": "things",
+   "size": [
+    1.35,
+    0.9,
+    1.09
+   ],
+   "tris": 11206,
+   "kb": 162.2,
+   "thing": "pile",
+   "variant": "coal",
+   "what": "coal pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
+   "tags": [
+    "thing",
+    "coal"
+   ],
+   "hand": false,
+   "words": [
+    "pile",
+    "heap",
+    "dher",
+    "husk",
+    "ash",
+    "sand",
+    "scrap",
+    "phool",
+    "phoolon",
+    "kachra",
+    "kooda",
+    "kude",
+    "dher",
+    "flowers",
+    "husks",
+    "coconut",
+    "coal"
+   ]
+  },
+  {
+   "name": "blend/pile__flowers",
+   "file": "blend/things/pile__flowers.glb",
+   "family": "things",
+   "size": [
+    1.35,
+    0.9,
+    1.09
+   ],
+   "tris": 11206,
+   "kb": 162.1,
+   "thing": "pile",
+   "variant": "flowers",
+   "what": "flowers pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
+   "tags": [
+    "thing",
+    "flowers"
+   ],
+   "hand": false,
+   "words": [
+    "pile",
+    "heap",
+    "dher",
+    "husk",
+    "ash",
+    "sand",
+    "scrap",
+    "phool",
+    "phoolon",
+    "kachra",
+    "kooda",
+    "kude",
+    "dher",
+    "flowers",
+    "husks",
+    "coconut",
+    "coal"
+   ]
+  },
+  {
+   "name": "blend/pile__scrap",
+   "file": "blend/things/pile__scrap.glb",
+   "family": "things",
+   "size": [
+    1.35,
+    0.9,
+    1.09
+   ],
+   "tris": 11206,
+   "kb": 162.2,
+   "thing": "pile",
+   "variant": "scrap",
+   "what": "scrap pile (heap of loose stuff (husks, flowers, ash, sand, scrap, grain, coins with gold))",
+   "tags": [
+    "thing",
+    "scrap"
+   ],
+   "hand": false,
+   "words": [
+    "pile",
+    "heap",
+    "dher",
+    "husk",
+    "ash",
+    "sand",
+    "scrap",
+    "phool",
+    "phoolon",
+    "kachra",
+    "kooda",
+    "kude",
+    "dher",
+    "flowers",
+    "husks",
+    "coconut",
+    "coal"
+   ]
+  },
+  {
+   "name": "blend/sacks__jute",
+   "file": "blend/things/sacks__jute.glb",
+   "family": "things",
+   "size": [
+    1.34,
+    0.9,
+    0.68
+   ],
+   "tris": 5228,
+   "kb": 63.9,
+   "thing": "sacks",
+   "variant": "jute",
+   "what": "jute sacks (stacked jute sacks / bags of a product)",
+   "tags": [
+    "thing",
+    "jute"
+   ],
+   "hand": false,
+   "words": [
+    "sack",
+    "sacks",
+    "bag",
+    "bags",
+    "bori",
+    "grain",
+    "rice",
+    "wheat",
+    "atta",
+    "chawal",
+    "gehun",
+    "flour",
+    "bori",
+    "boriyan",
+    "anaaj"
+   ]
+  },
+  {
+   "name": "blend/sacks__white",
+   "file": "blend/things/sacks__white.glb",
+   "family": "things",
+   "size": [
+    1.34,
+    0.9,
+    0.68
+   ],
+   "tris": 5228,
+   "kb": 63.9,
+   "thing": "sacks",
+   "variant": "white",
+   "what": "white sacks (stacked jute sacks / bags of a product)",
+   "tags": [
+    "thing",
+    "white"
+   ],
+   "hand": false,
+   "words": [
+    "sack",
+    "sacks",
+    "bag",
+    "bags",
+    "bori",
+    "grain",
+    "rice",
+    "wheat",
+    "atta",
+    "chawal",
+    "gehun",
+    "flour",
+    "bori",
+    "boriyan",
+    "anaaj"
+   ]
+  },
+  {
+   "name": "blend/sacks__green",
+   "file": "blend/things/sacks__green.glb",
+   "family": "things",
+   "size": [
+    1.34,
+    0.9,
+    0.68
+   ],
+   "tris": 5228,
+   "kb": 63.9,
+   "thing": "sacks",
+   "variant": "green",
+   "what": "green sacks (stacked jute sacks / bags of a product)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "sack",
+    "sacks",
+    "bag",
+    "bags",
+    "bori",
+    "grain",
+    "rice",
+    "wheat",
+    "atta",
+    "chawal",
+    "gehun",
+    "flour",
+    "bori",
+    "boriyan",
+    "anaaj"
+   ]
+  },
+  {
+   "name": "blend/sacks__flour",
+   "file": "blend/things/sacks__flour.glb",
+   "family": "things",
+   "size": [
+    1.34,
+    0.9,
+    0.68
+   ],
+   "tris": 5228,
+   "kb": 63.9,
+   "thing": "sacks",
+   "variant": "flour",
+   "what": "flour sacks (stacked jute sacks / bags of a product)",
+   "tags": [
+    "thing",
+    "flour"
+   ],
+   "hand": false,
+   "words": [
+    "sack",
+    "sacks",
+    "bag",
+    "bags",
+    "bori",
+    "grain",
+    "rice",
+    "wheat",
+    "atta",
+    "chawal",
+    "gehun",
+    "flour",
+    "bori",
+    "boriyan",
+    "anaaj"
+   ]
+  },
+  {
+   "name": "blend/basket__fruit",
+   "file": "blend/things/basket__fruit.glb",
+   "family": "things",
+   "size": [
+    0.61,
+    0.45,
+    0.61
+   ],
+   "tris": 2880,
+   "kb": 31.0,
+   "thing": "basket",
+   "variant": "fruit",
+   "what": "fruit basket (wide woven basket heaped with goods)",
+   "tags": [
+    "thing",
+    "fruit"
+   ],
+   "hand": true,
+   "words": [
+    "basket",
+    "tokri",
+    "tokra"
+   ]
+  },
+  {
+   "name": "blend/basket__veg",
+   "file": "blend/things/basket__veg.glb",
+   "family": "things",
+   "size": [
+    0.61,
+    0.45,
+    0.61
+   ],
+   "tris": 2880,
+   "kb": 31.0,
+   "thing": "basket",
+   "variant": "veg",
+   "what": "veg basket (wide woven basket heaped with goods)",
+   "tags": [
+    "thing",
+    "veg"
+   ],
+   "hand": true,
+   "words": [
+    "basket",
+    "tokri",
+    "tokra"
+   ]
+  },
+  {
+   "name": "blend/basket__flowers",
+   "file": "blend/things/basket__flowers.glb",
+   "family": "things",
+   "size": [
+    0.61,
+    0.45,
+    0.61
+   ],
+   "tris": 2880,
+   "kb": 31.0,
+   "thing": "basket",
+   "variant": "flowers",
+   "what": "flowers basket (wide woven basket heaped with goods)",
+   "tags": [
+    "thing",
+    "flowers"
+   ],
+   "hand": true,
+   "words": [
+    "basket",
+    "tokri",
+    "tokra"
+   ]
+  },
+  {
+   "name": "blend/thela__fruit",
+   "file": "blend/things/thela__fruit.glb",
+   "family": "things",
+   "size": [
+    2.18,
+    2.2,
+    1.13
+   ],
+   "tris": 10934,
+   "kb": 105.0,
+   "thing": "thela",
+   "variant": "fruit",
+   "what": "fruit thela (street handcart with a pyramid of goods and a big umbrella)",
+   "tags": [
+    "thing",
+    "fruit"
+   ],
+   "hand": false,
+   "words": [
+    "cart",
+    "handcart",
+    "thela",
+    "thele"
+   ]
+  },
+  {
+   "name": "blend/thela__veg",
+   "file": "blend/things/thela__veg.glb",
+   "family": "things",
+   "size": [
+    2.18,
+    2.2,
+    1.13
+   ],
+   "tris": 10934,
+   "kb": 105.0,
+   "thing": "thela",
+   "variant": "veg",
+   "what": "veg thela (street handcart with a pyramid of goods and a big umbrella)",
+   "tags": [
+    "thing",
+    "veg"
+   ],
+   "hand": false,
+   "words": [
+    "cart",
+    "handcart",
+    "thela",
+    "thele"
+   ]
+  },
+  {
+   "name": "blend/thela__chaat",
+   "file": "blend/things/thela__chaat.glb",
+   "family": "things",
+   "size": [
+    2.18,
+    2.2,
+    1.13
+   ],
+   "tris": 10934,
+   "kb": 105.0,
+   "thing": "thela",
+   "variant": "chaat",
+   "what": "chaat thela (street handcart with a pyramid of goods and a big umbrella)",
+   "tags": [
+    "thing",
+    "chaat"
+   ],
+   "hand": false,
+   "words": [
+    "cart",
+    "handcart",
+    "thela",
+    "thele"
+   ]
+  },
+  {
+   "name": "blend/stall__red",
+   "file": "blend/things/stall__red.glb",
+   "family": "things",
+   "size": [
+    2.13,
+    2.3,
+    1.21
+   ],
+   "tris": 4230,
+   "kb": 87.4,
+   "thing": "stall",
+   "variant": "red",
+   "what": "red stall (small roadside stall: counter, striped awning, goods on top)",
+   "tags": [
+    "thing",
+    "red"
+   ],
+   "hand": false,
+   "words": [
+    "stall",
+    "stalls",
+    "kiosk",
+    "stand",
+    "thelewala"
+   ]
+  },
+  {
+   "name": "blend/stall__blue",
+   "file": "blend/things/stall__blue.glb",
+   "family": "things",
+   "size": [
+    2.13,
+    2.3,
+    1.21
+   ],
+   "tris": 4230,
+   "kb": 87.4,
+   "thing": "stall",
+   "variant": "blue",
+   "what": "blue stall (small roadside stall: counter, striped awning, goods on top)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "stall",
+    "stalls",
+    "kiosk",
+    "stand",
+    "thelewala"
+   ]
+  },
+  {
+   "name": "blend/stall__green",
+   "file": "blend/things/stall__green.glb",
+   "family": "things",
+   "size": [
+    2.13,
+    2.3,
+    1.21
+   ],
+   "tris": 4230,
+   "kb": 87.4,
+   "thing": "stall",
+   "variant": "green",
+   "what": "green stall (small roadside stall: counter, striped awning, goods on top)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "stall",
+    "stalls",
+    "kiosk",
+    "stand",
+    "thelewala"
+   ]
+  },
+  {
+   "name": "blend/stall__yellow",
+   "file": "blend/things/stall__yellow.glb",
+   "family": "things",
+   "size": [
+    2.13,
+    2.3,
+    1.21
+   ],
+   "tris": 4230,
+   "kb": 87.4,
+   "thing": "stall",
+   "variant": "yellow",
+   "what": "yellow stall (small roadside stall: counter, striped awning, goods on top)",
+   "tags": [
+    "thing",
+    "yellow"
+   ],
+   "hand": false,
+   "words": [
+    "stall",
+    "stalls",
+    "kiosk",
+    "stand",
+    "thelewala"
+   ]
+  },
+  {
+   "name": "blend/machine__green",
+   "file": "blend/things/machine__green.glb",
+   "family": "things",
+   "size": [
+    1.1,
+    1.4,
+    0.91
+   ],
+   "tris": 2940,
+   "kb": 51.7,
+   "thing": "machine",
+   "variant": "green",
+   "what": "green machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "machine",
+    "machines",
+    "grinder",
+    "shredder",
+    "mixer",
+    "mashin",
+    "peeskar",
+    "peesna"
+   ]
+  },
+  {
+   "name": "blend/machine__blue",
+   "file": "blend/things/machine__blue.glb",
+   "family": "things",
+   "size": [
+    1.1,
+    1.4,
+    0.91
+   ],
+   "tris": 2940,
+   "kb": 51.7,
+   "thing": "machine",
+   "variant": "blue",
+   "what": "blue machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "machine",
+    "machines",
+    "grinder",
+    "shredder",
+    "mixer",
+    "mashin",
+    "peeskar",
+    "peesna"
+   ]
+  },
+  {
+   "name": "blend/machine__orange",
+   "file": "blend/things/machine__orange.glb",
+   "family": "things",
+   "size": [
+    1.1,
+    1.4,
+    0.91
+   ],
+   "tris": 2940,
+   "kb": 51.7,
+   "thing": "machine",
+   "variant": "orange",
+   "what": "orange machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
+   "tags": [
+    "thing",
+    "orange"
+   ],
+   "hand": false,
+   "words": [
+    "machine",
+    "machines",
+    "grinder",
+    "shredder",
+    "mixer",
+    "mashin",
+    "peeskar",
+    "peesna"
+   ]
+  },
+  {
+   "name": "blend/machine__grey",
+   "file": "blend/things/machine__grey.glb",
+   "family": "things",
+   "size": [
+    1.1,
+    1.4,
+    0.91
+   ],
+   "tris": 2940,
+   "kb": 51.7,
+   "thing": "machine",
+   "variant": "grey",
+   "what": "grey machine (workshop machine (shredder, grinder, mixer, packing machine): body, hopper, wheel, label plate)",
+   "tags": [
+    "thing",
+    "grey"
+   ],
+   "hand": false,
+   "words": [
+    "machine",
+    "machines",
+    "grinder",
+    "shredder",
+    "mixer",
+    "mashin",
+    "peeskar",
+    "peesna"
+   ]
+  },
+  {
+   "name": "blend/press__cast",
+   "file": "blend/things/press__cast.glb",
+   "family": "things",
+   "size": [
+    0.88,
+    1.8,
+    0.61
+   ],
+   "tris": 2724,
+   "kb": 40.0,
+   "thing": "press",
+   "variant": "cast",
+   "what": "cast press (hydraulic press / moulding frame with a block under it)",
+   "tags": [
+    "thing",
+    "cast"
+   ],
+   "hand": false,
+   "words": [
+    "press",
+    "mould"
+   ]
+  },
+  {
+   "name": "blend/press__green",
+   "file": "blend/things/press__green.glb",
+   "family": "things",
+   "size": [
+    0.88,
+    1.8,
+    0.61
+   ],
+   "tris": 2724,
+   "kb": 40.0,
+   "thing": "press",
+   "variant": "green",
+   "what": "green press (hydraulic press / moulding frame with a block under it)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "press",
+    "mould"
+   ]
+  },
+  {
+   "name": "blend/press__red",
+   "file": "blend/things/press__red.glb",
+   "family": "things",
+   "size": [
+    0.88,
+    1.8,
+    0.61
+   ],
+   "tris": 2724,
+   "kb": 40.0,
+   "thing": "press",
+   "variant": "red",
+   "what": "red press (hydraulic press / moulding frame with a block under it)",
+   "tags": [
+    "thing",
+    "red"
+   ],
+   "hand": false,
+   "words": [
+    "press",
+    "mould"
+   ]
+  },
+  {
+   "name": "blend/pots__clay",
+   "file": "blend/things/pots__clay.glb",
+   "family": "things",
+   "size": [
+    1.63,
+    0.8,
+    1.06
+   ],
+   "tris": 4808,
+   "kb": 51.2,
+   "thing": "pots",
+   "variant": "clay",
+   "what": "clay pots (group of terracotta pots with green plants)",
+   "tags": [
+    "thing",
+    "clay"
+   ],
+   "hand": false,
+   "words": [
+    "plant",
+    "plants",
+    "pot",
+    "pots",
+    "gamla",
+    "gamle"
+   ]
+  },
+  {
+   "name": "blend/pots__brass",
+   "file": "blend/things/pots__brass.glb",
+   "family": "things",
+   "size": [
+    1.63,
+    0.8,
+    1.06
+   ],
+   "tris": 4808,
+   "kb": 51.3,
+   "thing": "pots",
+   "variant": "brass",
+   "what": "brass pots (group of terracotta pots with green plants)",
+   "tags": [
+    "thing",
+    "brass"
+   ],
+   "hand": false,
+   "words": [
+    "plant",
+    "plants",
+    "pot",
+    "pots",
+    "gamla",
+    "gamle"
+   ]
+  },
+  {
+   "name": "blend/pots__steel",
+   "file": "blend/things/pots__steel.glb",
+   "family": "things",
+   "size": [
+    1.63,
+    0.8,
+    1.06
+   ],
+   "tris": 4808,
+   "kb": 51.3,
+   "thing": "pots",
+   "variant": "steel",
+   "what": "steel pots (group of terracotta pots with green plants)",
+   "tags": [
+    "thing",
+    "steel"
+   ],
+   "hand": false,
+   "words": [
+    "plant",
+    "plants",
+    "pot",
+    "pots",
+    "gamla",
+    "gamle"
+   ]
+  },
+  {
+   "name": "blend/tarp__blue",
+   "file": "blend/things/tarp__blue.glb",
+   "family": "things",
+   "size": [
+    2.77,
+    0.15,
+    1.87
+   ],
+   "tris": 8432,
+   "kb": 91.9,
+   "thing": "tarp",
+   "variant": "blue",
+   "what": "blue tarp (tarp on the ground with goods spread out to dry)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "tarp",
+    "tarpaulin",
+    "dhoop",
+    "sukhaayi",
+    "sukhana",
+    "sukha",
+    "dry",
+    "drying"
+   ]
+  },
+  {
+   "name": "blend/tarp__green",
+   "file": "blend/things/tarp__green.glb",
+   "family": "things",
+   "size": [
+    2.77,
+    0.15,
+    1.87
+   ],
+   "tris": 8432,
+   "kb": 91.9,
+   "thing": "tarp",
+   "variant": "green",
+   "what": "green tarp (tarp on the ground with goods spread out to dry)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "tarp",
+    "tarpaulin",
+    "dhoop",
+    "sukhaayi",
+    "sukhana",
+    "sukha",
+    "dry",
+    "drying"
+   ]
+  },
+  {
+   "name": "blend/tarp__orange",
+   "file": "blend/things/tarp__orange.glb",
+   "family": "things",
+   "size": [
+    2.77,
+    0.15,
+    1.87
+   ],
+   "tris": 8432,
+   "kb": 91.9,
+   "thing": "tarp",
+   "variant": "orange",
+   "what": "orange tarp (tarp on the ground with goods spread out to dry)",
+   "tags": [
+    "thing",
+    "orange"
+   ],
+   "hand": false,
+   "words": [
+    "tarp",
+    "tarpaulin",
+    "dhoop",
+    "sukhaayi",
+    "sukhana",
+    "sukha",
+    "dry",
+    "drying"
+   ]
+  },
+  {
+   "name": "blend/table__wood",
+   "file": "blend/things/table__wood.glb",
+   "family": "things",
+   "size": [
+    1.38,
+    0.9,
+    0.8
+   ],
+   "tris": 2372,
+   "kb": 44.3,
+   "thing": "table",
+   "variant": "wood",
+   "what": "wood table (table with goods / papers on it)",
+   "tags": [
+    "thing",
+    "wood"
+   ],
+   "hand": false,
+   "words": [
+    "table",
+    "tables",
+    "mez",
+    "mej"
+   ]
+  },
+  {
+   "name": "blend/table__light",
+   "file": "blend/things/table__light.glb",
+   "family": "things",
+   "size": [
+    1.38,
+    0.9,
+    0.8
+   ],
+   "tris": 2372,
+   "kb": 44.3,
+   "thing": "table",
+   "variant": "light",
+   "what": "light table (table with goods / papers on it)",
+   "tags": [
+    "thing",
+    "light"
+   ],
+   "hand": false,
+   "words": [
+    "table",
+    "tables",
+    "mez",
+    "mej"
+   ]
+  },
+  {
+   "name": "blend/table__white",
+   "file": "blend/things/table__white.glb",
+   "family": "things",
+   "size": [
+    1.38,
+    0.9,
+    0.8
+   ],
+   "tris": 2372,
+   "kb": 44.3,
+   "thing": "table",
+   "variant": "white",
+   "what": "white table (table with goods / papers on it)",
+   "tags": [
+    "thing",
+    "white"
+   ],
+   "hand": false,
+   "words": [
+    "table",
+    "tables",
+    "mez",
+    "mej"
+   ]
+  },
+  {
+   "name": "blend/table__dark",
+   "file": "blend/things/table__dark.glb",
+   "family": "things",
+   "size": [
+    1.38,
+    0.9,
+    0.8
+   ],
+   "tris": 2372,
+   "kb": 44.3,
+   "thing": "table",
+   "variant": "dark",
+   "what": "dark table (table with goods / papers on it)",
+   "tags": [
+    "thing",
+    "dark"
+   ],
+   "hand": false,
+   "words": [
+    "table",
+    "tables",
+    "mez",
+    "mej"
+   ]
+  },
+  {
+   "name": "blend/tempo__yellow",
+   "file": "blend/things/tempo__yellow.glb",
+   "family": "things",
+   "size": [
+    3.27,
+    1.8,
+    1.59
+   ],
+   "tris": 9886,
+   "kb": 137.0,
+   "thing": "tempo",
+   "variant": "yellow",
+   "what": "yellow tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tags": [
+    "thing",
+    "yellow"
+   ],
+   "hand": false,
+   "words": [
+    "tempo",
+    "van"
+   ]
+  },
+  {
+   "name": "blend/tempo__blue",
+   "file": "blend/things/tempo__blue.glb",
+   "family": "things",
+   "size": [
+    3.27,
+    1.8,
+    1.59
+   ],
+   "tris": 9886,
+   "kb": 137.0,
+   "thing": "tempo",
+   "variant": "blue",
+   "what": "blue tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tags": [
+    "thing",
+    "blue"
+   ],
+   "hand": false,
+   "words": [
+    "tempo",
+    "van"
+   ]
+  },
+  {
+   "name": "blend/tempo__green",
+   "file": "blend/things/tempo__green.glb",
+   "family": "things",
+   "size": [
+    3.27,
+    1.8,
+    1.59
+   ],
+   "tris": 9886,
+   "kb": 137.0,
+   "thing": "tempo",
+   "variant": "green",
+   "what": "green tempo (three-wheeler goods tempo / delivery van, back full of goods)",
+   "tags": [
+    "thing",
+    "green"
+   ],
+   "hand": false,
+   "words": [
+    "tempo",
+    "van"
+   ]
+  },
+  {
+   "name": "blend/bricks__red",
+   "file": "blend/things/bricks__red.glb",
+   "family": "things",
+   "size": [
+    1.68,
+    0.8,
+    0.72
+   ],
+   "tris": 5404,
+   "kb": 121.3,
+   "thing": "bricks",
+   "variant": "red",
+   "what": "red bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "tags": [
+    "thing",
+    "red"
+   ],
+   "hand": false,
+   "words": [
+    "brick",
+    "bricks",
+    "eent",
+    "block",
+    "blocks",
+    "packet",
+    "packets",
+    "boxes",
+    "stock"
+   ]
+  },
+  {
+   "name": "blend/bricks__yellow",
+   "file": "blend/things/bricks__yellow.glb",
+   "family": "things",
+   "size": [
+    1.68,
+    0.8,
+    0.72
+   ],
+   "tris": 5404,
+   "kb": 121.3,
+   "thing": "bricks",
+   "variant": "yellow",
+   "what": "yellow bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "tags": [
+    "thing",
+    "yellow"
+   ],
+   "hand": false,
+   "words": [
+    "brick",
+    "bricks",
+    "eent",
+    "block",
+    "blocks",
+    "packet",
+    "packets",
+    "boxes",
+    "stock"
+   ]
+  },
+  {
+   "name": "blend/bricks__grey",
+   "file": "blend/things/bricks__grey.glb",
+   "family": "things",
+   "size": [
+    1.68,
+    0.8,
+    0.72
+   ],
+   "tris": 5404,
+   "kb": 121.3,
+   "thing": "bricks",
+   "variant": "grey",
+   "what": "grey bricks (neat stack of blocks / bricks / packets / boxes (colour = the product))",
+   "tags": [
+    "thing",
+    "grey"
+   ],
+   "hand": false,
+   "words": [
+    "brick",
+    "bricks",
+    "eent",
+    "block",
+    "blocks",
+    "packet",
+    "packets",
+    "boxes",
+    "stock"
+   ]
+  },
+  {
    "name": "blend/board__white",
    "file": "blend/things/board__white.glb",
    "family": "things",
    "size": [
-    1.17,
+    1.16,
     1.6,
-    0.11
+    0.12
    ],
-   "tris": 272,
-   "kb": 8.4,
+   "tris": 1440,
+   "kb": 29.1,
    "thing": "board",
    "variant": "white",
    "what": "white board (chalkboard / notice board on a stand with short text)",
@@ -5747,12 +6641,12 @@
    "file": "blend/things/board__green.glb",
    "family": "things",
    "size": [
-    1.17,
+    1.16,
     1.6,
-    0.11
+    0.12
    ],
-   "tris": 272,
-   "kb": 8.4,
+   "tris": 1440,
+   "kb": 29.1,
    "thing": "board",
    "variant": "green",
    "what": "green board (chalkboard / notice board on a stand with short text)",
@@ -5773,12 +6667,12 @@
    "file": "blend/things/board__black.glb",
    "family": "things",
    "size": [
-    1.17,
+    1.16,
     1.6,
-    0.11
+    0.12
    ],
-   "tris": 272,
-   "kb": 8.4,
+   "tris": 1440,
+   "kb": 29.1,
    "thing": "board",
    "variant": "black",
    "what": "black board (chalkboard / notice board on a stand with short text)",
@@ -5799,12 +6693,12 @@
    "file": "blend/things/sign__yellow.glb",
    "family": "things",
    "size": [
-    1.64,
+    1.54,
     2.0,
-    0.13
+    0.14
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4588,
+   "kb": 65.3,
    "thing": "sign",
    "variant": "yellow",
    "what": "yellow sign (sign board on two posts with short text)",
@@ -5823,12 +6717,12 @@
    "file": "blend/things/sign__blue.glb",
    "family": "things",
    "size": [
-    1.64,
+    1.54,
     2.0,
-    0.13
+    0.14
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4588,
+   "kb": 65.3,
    "thing": "sign",
    "variant": "blue",
    "what": "blue sign (sign board on two posts with short text)",
@@ -5847,12 +6741,12 @@
    "file": "blend/things/sign__green.glb",
    "family": "things",
    "size": [
-    1.64,
+    1.54,
     2.0,
-    0.13
+    0.14
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4588,
+   "kb": 65.3,
    "thing": "sign",
    "variant": "green",
    "what": "green sign (sign board on two posts with short text)",
@@ -5871,12 +6765,12 @@
    "file": "blend/things/sign__red.glb",
    "family": "things",
    "size": [
-    1.64,
+    1.54,
     2.0,
-    0.13
+    0.14
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4588,
+   "kb": 65.3,
    "thing": "sign",
    "variant": "red",
    "what": "red sign (sign board on two posts with short text)",
@@ -5895,12 +6789,12 @@
    "file": "blend/things/scale__brass.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.05,
     1.0,
     0.36
    ],
-   "tris": 788,
-   "kb": 19.6,
+   "tris": 2048,
+   "kb": 30.0,
    "thing": "scale",
    "variant": "brass",
    "what": "brass scale (hanging balance / weighing scale)",
@@ -5922,12 +6816,12 @@
    "file": "blend/things/scale__steel.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.05,
     1.0,
     0.36
    ],
-   "tris": 788,
-   "kb": 19.6,
+   "tris": 2048,
+   "kb": 30.0,
    "thing": "scale",
    "variant": "steel",
    "what": "steel scale (hanging balance / weighing scale)",
@@ -5949,12 +6843,12 @@
    "file": "blend/things/scale__black.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.05,
     1.0,
     0.36
    ],
-   "tris": 788,
-   "kb": 19.6,
+   "tris": 2048,
+   "kb": 29.9,
    "thing": "scale",
    "variant": "black",
    "what": "black scale (hanging balance / weighing scale)",
@@ -5976,12 +6870,12 @@
    "file": "blend/things/tandoor__clay.glb",
    "family": "things",
    "size": [
-    0.85,
     0.9,
-    0.85
+    0.9,
+    0.95
    ],
-   "tris": 904,
-   "kb": 17.9,
+   "tris": 4920,
+   "kb": 69.5,
    "thing": "tandoor",
    "variant": "clay",
    "what": "clay tandoor (clay tandoor oven with a fire glow)",
@@ -6002,12 +6896,12 @@
    "file": "blend/things/tandoor__white.glb",
    "family": "things",
    "size": [
-    0.85,
     0.9,
-    0.85
+    0.9,
+    0.95
    ],
-   "tris": 904,
-   "kb": 17.9,
+   "tris": 4920,
+   "kb": 69.5,
    "thing": "tandoor",
    "variant": "white",
    "what": "white tandoor (clay tandoor oven with a fire glow)",
@@ -6028,12 +6922,12 @@
    "file": "blend/things/tandoor__drum.glb",
    "family": "things",
    "size": [
-    0.85,
     0.9,
-    0.85
+    0.9,
+    0.95
    ],
-   "tris": 904,
-   "kb": 17.9,
+   "tris": 4920,
+   "kb": 69.6,
    "thing": "tandoor",
    "variant": "drum",
    "what": "drum tandoor (clay tandoor oven with a fire glow)",
@@ -6054,12 +6948,12 @@
    "file": "blend/things/charpai__rope.glb",
    "family": "things",
    "size": [
-    1.94,
+    1.82,
     0.5,
-    0.95
+    0.94
    ],
-   "tris": 972,
-   "kb": 18.6,
+   "tris": 3156,
+   "kb": 40.1,
    "thing": "charpai",
    "variant": "rope",
    "what": "rope charpai (rope cot / bench to sit on)",
@@ -6079,12 +6973,12 @@
    "file": "blend/things/charpai__blue.glb",
    "family": "things",
    "size": [
-    1.94,
+    1.82,
     0.5,
-    0.95
+    0.94
    ],
-   "tris": 972,
-   "kb": 18.6,
+   "tris": 3156,
+   "kb": 40.1,
    "thing": "charpai",
    "variant": "blue",
    "what": "blue charpai (rope cot / bench to sit on)",
@@ -6104,12 +6998,12 @@
    "file": "blend/things/charpai__red.glb",
    "family": "things",
    "size": [
-    1.94,
+    1.82,
     0.5,
-    0.95
+    0.94
    ],
-   "tris": 972,
-   "kb": 18.6,
+   "tris": 3156,
+   "kb": 40.1,
    "thing": "charpai",
    "variant": "red",
    "what": "red charpai (rope cot / bench to sit on)",
@@ -6129,12 +7023,12 @@
    "file": "blend/things/bucket__steel.glb",
    "family": "things",
    "size": [
-    0.26,
+    0.28,
     0.4,
-    0.26
+    0.27
    ],
-   "tris": 956,
-   "kb": 16.5,
+   "tris": 2058,
+   "kb": 24.8,
    "thing": "bucket",
    "variant": "steel",
    "what": "steel bucket (bucket)",
@@ -6153,12 +7047,12 @@
    "file": "blend/things/bucket__red.glb",
    "family": "things",
    "size": [
-    0.26,
+    0.28,
     0.4,
-    0.26
+    0.27
    ],
-   "tris": 956,
-   "kb": 16.5,
+   "tris": 2058,
+   "kb": 24.8,
    "thing": "bucket",
    "variant": "red",
    "what": "red bucket (bucket)",
@@ -6177,12 +7071,12 @@
    "file": "blend/things/bucket__blue.glb",
    "family": "things",
    "size": [
-    0.26,
+    0.28,
     0.4,
-    0.26
+    0.27
    ],
-   "tris": 956,
-   "kb": 16.5,
+   "tris": 2058,
+   "kb": 24.8,
    "thing": "bucket",
    "variant": "blue",
    "what": "blue bucket (bucket)",
@@ -6201,12 +7095,12 @@
    "file": "blend/things/bucket__wood.glb",
    "family": "things",
    "size": [
-    0.26,
+    0.28,
     0.4,
-    0.26
+    0.27
    ],
-   "tris": 956,
-   "kb": 16.5,
+   "tris": 2058,
+   "kb": 24.6,
    "thing": "bucket",
    "variant": "wood",
    "what": "wood bucket (bucket)",
@@ -6225,12 +7119,12 @@
    "file": "blend/things/shelf__shop.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     2.0,
-    0.45
+    0.47
    ],
-   "tris": 2916,
-   "kb": 49.1,
+   "tris": 8828,
+   "kb": 112.2,
    "thing": "shelf",
    "variant": "shop",
    "what": "shop shelf (rack / shelf full of goods (colour = the goods))",
@@ -6257,12 +7151,12 @@
    "file": "blend/things/shelf__pantry.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     2.0,
-    0.45
+    0.47
    ],
-   "tris": 2916,
-   "kb": 49.1,
+   "tris": 8828,
+   "kb": 112.2,
    "thing": "shelf",
    "variant": "pantry",
    "what": "pantry shelf (rack / shelf full of goods (colour = the goods))",
@@ -6289,12 +7183,12 @@
    "file": "blend/things/shelf__steel.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     2.0,
-    0.45
+    0.47
    ],
-   "tris": 2916,
-   "kb": 49.1,
+   "tris": 8828,
+   "kb": 112.2,
    "thing": "shelf",
    "variant": "steel",
    "what": "steel shelf (rack / shelf full of goods (colour = the goods))",
@@ -6321,12 +7215,12 @@
    "file": "blend/things/truck__orange.glb",
    "family": "things",
    "size": [
-    5.44,
+    5.57,
     2.6,
-    2.6
+    2.79
    ],
-   "tris": 2144,
-   "kb": 42.2,
+   "tris": 13840,
+   "kb": 175.1,
    "thing": "truck",
    "variant": "orange",
    "what": "orange truck (goods truck)",
@@ -6346,12 +7240,12 @@
    "file": "blend/things/truck__army.glb",
    "family": "things",
    "size": [
-    5.44,
+    5.57,
     2.6,
-    2.6
+    2.79
    ],
-   "tris": 2144,
-   "kb": 42.2,
+   "tris": 13840,
+   "kb": 175.2,
    "thing": "truck",
    "variant": "army",
    "what": "army truck (goods truck)",
@@ -6371,12 +7265,12 @@
    "file": "blend/things/truck__blue.glb",
    "family": "things",
    "size": [
-    5.44,
+    5.57,
     2.6,
-    2.6
+    2.79
    ],
-   "tris": 2144,
-   "kb": 42.2,
+   "tris": 13840,
+   "kb": 175.1,
    "thing": "truck",
    "variant": "blue",
    "what": "blue truck (goods truck)",
@@ -6396,12 +7290,12 @@
    "file": "blend/things/truck__red.glb",
    "family": "things",
    "size": [
-    5.44,
+    5.57,
     2.6,
-    2.6
+    2.79
    ],
-   "tris": 2144,
-   "kb": 42.2,
+   "tris": 13840,
+   "kb": 175.1,
    "thing": "truck",
    "variant": "red",
    "what": "red truck (goods truck)",
@@ -6417,91 +7311,16 @@
    ]
   },
   {
-   "name": "blend/safe__green",
-   "file": "blend/things/safe__green.glb",
-   "family": "things",
-   "size": [
-    0.82,
-    1.0,
-    0.76
-   ],
-   "tris": 636,
-   "kb": 18.0,
-   "thing": "safe",
-   "variant": "green",
-   "what": "green safe (iron safe / strongbox)",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": false,
-   "words": [
-    "safe",
-    "tijori",
-    "strongbox"
-   ]
-  },
-  {
-   "name": "blend/safe__black",
-   "file": "blend/things/safe__black.glb",
-   "family": "things",
-   "size": [
-    0.82,
-    1.0,
-    0.76
-   ],
-   "tris": 636,
-   "kb": 18.0,
-   "thing": "safe",
-   "variant": "black",
-   "what": "black safe (iron safe / strongbox)",
-   "tags": [
-    "thing",
-    "black"
-   ],
-   "hand": false,
-   "words": [
-    "safe",
-    "tijori",
-    "strongbox"
-   ]
-  },
-  {
-   "name": "blend/safe__red",
-   "file": "blend/things/safe__red.glb",
-   "family": "things",
-   "size": [
-    0.82,
-    1.0,
-    0.76
-   ],
-   "tris": 636,
-   "kb": 18.0,
-   "thing": "safe",
-   "variant": "red",
-   "what": "red safe (iron safe / strongbox)",
-   "tags": [
-    "thing",
-    "red"
-   ],
-   "hand": false,
-   "words": [
-    "safe",
-    "tijori",
-    "strongbox"
-   ]
-  },
-  {
    "name": "blend/desk__wood",
    "file": "blend/things/desk__wood.glb",
    "family": "things",
    "size": [
-    1.59,
+    1.63,
     1.2,
-    0.77
+    0.82
    ],
-   "tris": 972,
-   "kb": 22.9,
+   "tris": 5230,
+   "kb": 74.2,
    "thing": "desk",
    "variant": "wood",
    "what": "wood desk (office desk with papers, phone and lamp)",
@@ -6528,12 +7347,12 @@
    "file": "blend/things/desk__office.glb",
    "family": "things",
    "size": [
-    1.59,
+    1.63,
     1.2,
-    0.77
+    0.82
    ],
-   "tris": 972,
-   "kb": 22.9,
+   "tris": 5230,
+   "kb": 74.2,
    "thing": "desk",
    "variant": "office",
    "what": "office desk (office desk with papers, phone and lamp)",
@@ -6560,12 +7379,12 @@
    "file": "blend/things/desk__dark.glb",
    "family": "things",
    "size": [
-    1.59,
+    1.63,
     1.2,
-    0.77
+    0.82
    ],
-   "tris": 972,
-   "kb": 22.9,
+   "tris": 5230,
+   "kb": 74.2,
    "thing": "desk",
    "variant": "dark",
    "what": "dark desk (office desk with papers, phone and lamp)",
@@ -6592,12 +7411,12 @@
    "file": "blend/things/lamp__brass.glb",
    "family": "things",
    "size": [
-    0.45,
+    0.48,
     1.8,
-    0.45
+    0.43
    ],
-   "tris": 884,
-   "kb": 19.7,
+   "tris": 2520,
+   "kb": 29.2,
    "thing": "lamp",
    "variant": "brass",
    "what": "brass lamp (post with a hanging lantern / bulb (glows at night))",
@@ -6618,12 +7437,12 @@
    "file": "blend/things/lamp__black.glb",
    "family": "things",
    "size": [
-    0.45,
+    0.48,
     1.8,
-    0.45
+    0.43
    ],
-   "tris": 884,
-   "kb": 19.7,
+   "tris": 2520,
+   "kb": 29.2,
    "thing": "lamp",
    "variant": "black",
    "what": "black lamp (post with a hanging lantern / bulb (glows at night))",
@@ -6644,12 +7463,12 @@
    "file": "blend/things/lamp__green.glb",
    "family": "things",
    "size": [
-    0.45,
+    0.48,
     1.8,
-    0.45
+    0.43
    ],
-   "tris": 884,
-   "kb": 19.7,
+   "tris": 2520,
+   "kb": 29.2,
    "thing": "lamp",
    "variant": "green",
    "what": "green lamp (post with a hanging lantern / bulb (glows at night))",
@@ -6670,12 +7489,12 @@
    "file": "blend/things/bell__brass.glb",
    "family": "things",
    "size": [
-    0.84,
+    0.93,
     2.0,
-    0.56
+    0.52
    ],
-   "tris": 432,
-   "kb": 12.8,
+   "tris": 2344,
+   "kb": 32.6,
    "thing": "bell",
    "variant": "brass",
    "what": "brass bell (bell hanging from a small post)",
@@ -6694,12 +7513,12 @@
    "file": "blend/things/bell__iron.glb",
    "family": "things",
    "size": [
-    0.84,
+    0.93,
     2.0,
-    0.56
+    0.52
    ],
-   "tris": 432,
-   "kb": 12.8,
+   "tris": 2344,
+   "kb": 32.6,
    "thing": "bell",
    "variant": "iron",
    "what": "iron bell (bell hanging from a small post)",
@@ -6718,12 +7537,12 @@
    "file": "blend/things/bell__temple.glb",
    "family": "things",
    "size": [
-    0.84,
+    0.93,
     2.0,
-    0.56
+    0.52
    ],
-   "tris": 432,
-   "kb": 12.8,
+   "tris": 2344,
+   "kb": 32.6,
    "thing": "bell",
    "variant": "temple",
    "what": "temple bell (bell hanging from a small post)",
@@ -6742,12 +7561,12 @@
    "file": "blend/things/rope__jute.glb",
    "family": "things",
    "size": [
-    0.74,
+    0.68,
     0.3,
-    0.74
+    0.77
    ],
-   "tris": 1344,
-   "kb": 17.6,
+   "tris": 1656,
+   "kb": 19.0,
    "thing": "rope",
    "variant": "jute",
    "what": "jute rope (coil of rope / chain)",
@@ -6767,12 +7586,12 @@
    "file": "blend/things/rope__blue.glb",
    "family": "things",
    "size": [
-    0.74,
+    0.68,
     0.3,
-    0.74
+    0.77
    ],
-   "tris": 1344,
-   "kb": 17.6,
+   "tris": 1656,
+   "kb": 19.0,
    "thing": "rope",
    "variant": "blue",
    "what": "blue rope (coil of rope / chain)",
@@ -6792,12 +7611,12 @@
    "file": "blend/things/rope__red.glb",
    "family": "things",
    "size": [
-    0.74,
+    0.68,
     0.3,
-    0.74
+    0.77
    ],
-   "tris": 1344,
-   "kb": 17.6,
+   "tris": 1656,
+   "kb": 19.0,
    "thing": "rope",
    "variant": "red",
    "what": "red rope (coil of rope / chain)",
@@ -6813,85 +7632,16 @@
    ]
   },
   {
-   "name": "blend/vault_door__steel",
-   "file": "blend/things/vault_door__steel.glb",
-   "family": "things",
-   "size": [
-    2.6,
-    2.8,
-    0.86
-   ],
-   "tris": 3304,
-   "kb": 62.5,
-   "thing": "vault_door",
-   "variant": "steel",
-   "what": "steel vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
-   "tags": [
-    "thing",
-    "steel"
-   ],
-   "hand": false,
-   "words": [
-    "vault"
-   ]
-  },
-  {
-   "name": "blend/vault_door__gold",
-   "file": "blend/things/vault_door__gold.glb",
-   "family": "things",
-   "size": [
-    2.6,
-    2.8,
-    0.86
-   ],
-   "tris": 3304,
-   "kb": 62.5,
-   "thing": "vault_door",
-   "variant": "gold",
-   "what": "gold vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
-   "tags": [
-    "thing",
-    "gold"
-   ],
-   "hand": false,
-   "words": [
-    "vault"
-   ]
-  },
-  {
-   "name": "blend/vault_door__dark",
-   "file": "blend/things/vault_door__dark.glb",
-   "family": "things",
-   "size": [
-    2.6,
-    2.8,
-    0.86
-   ],
-   "tris": 3304,
-   "kb": 62.5,
-   "thing": "vault_door",
-   "variant": "dark",
-   "what": "dark vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
-   "tags": [
-    "thing",
-    "dark"
-   ],
-   "hand": false,
-   "words": [
-    "vault"
-   ]
-  },
-  {
    "name": "blend/clock__wood",
    "file": "blend/things/clock__wood.glb",
    "family": "things",
    "size": [
-    3.2,
-    3.2,
-    0.5
+    0.37,
+    0.5,
+    0.16
    ],
-   "tris": 784,
-   "kb": 18.3,
+   "tris": 2280,
+   "kb": 30.9,
    "thing": "clock",
    "variant": "wood",
    "what": "wood clock (round clock / clockwork timer (on a stand))",
@@ -6914,12 +7664,12 @@
    "file": "blend/things/clock__red.glb",
    "family": "things",
    "size": [
-    3.2,
-    3.2,
-    0.5
+    0.37,
+    0.5,
+    0.16
    ],
-   "tris": 784,
-   "kb": 18.3,
+   "tris": 2280,
+   "kb": 30.9,
    "thing": "clock",
    "variant": "red",
    "what": "red clock (round clock / clockwork timer (on a stand))",
@@ -6942,12 +7692,12 @@
    "file": "blend/things/clock__gold.glb",
    "family": "things",
    "size": [
-    3.2,
-    3.2,
-    0.5
+    0.37,
+    0.5,
+    0.16
    ],
-   "tris": 784,
-   "kb": 18.3,
+   "tris": 2280,
+   "kb": 30.9,
    "thing": "clock",
    "variant": "gold",
    "what": "gold clock (round clock / clockwork timer (on a stand))",
@@ -6966,415 +7716,16 @@
    ]
   },
   {
-   "name": "blend/bolt__iron",
-   "file": "blend/things/bolt__iron.glb",
-   "family": "things",
-   "size": [
-    1.18,
-    0.3,
-    0.28
-   ],
-   "tris": 352,
-   "kb": 9.6,
-   "thing": "bolt",
-   "variant": "iron",
-   "what": "iron bolt (thick steel locking bolt / bar)",
-   "tags": [
-    "thing",
-    "iron"
-   ],
-   "hand": false,
-   "words": [
-    "bolt",
-    "latch"
-   ]
-  },
-  {
-   "name": "blend/bolt__brass",
-   "file": "blend/things/bolt__brass.glb",
-   "family": "things",
-   "size": [
-    1.18,
-    0.3,
-    0.28
-   ],
-   "tris": 352,
-   "kb": 9.6,
-   "thing": "bolt",
-   "variant": "brass",
-   "what": "brass bolt (thick steel locking bolt / bar)",
-   "tags": [
-    "thing",
-    "brass"
-   ],
-   "hand": false,
-   "words": [
-    "bolt",
-    "latch"
-   ]
-  },
-  {
-   "name": "blend/bolt__rust",
-   "file": "blend/things/bolt__rust.glb",
-   "family": "things",
-   "size": [
-    1.18,
-    0.3,
-    0.28
-   ],
-   "tris": 352,
-   "kb": 9.6,
-   "thing": "bolt",
-   "variant": "rust",
-   "what": "rust bolt (thick steel locking bolt / bar)",
-   "tags": [
-    "thing",
-    "rust"
-   ],
-   "hand": false,
-   "words": [
-    "bolt",
-    "latch"
-   ]
-  },
-  {
-   "name": "blend/money_bag__jute",
-   "file": "blend/things/money_bag__jute.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.7,
-    0.66
-   ],
-   "tris": 1536,
-   "kb": 23.6,
-   "thing": "money_bag",
-   "variant": "jute",
-   "what": "jute money bag (tied sack of money with a $ / Rs sign)",
-   "tags": [
-    "thing",
-    "jute"
-   ],
-   "hand": true,
-   "words": [
-    "moneybag",
-    "potli",
-    "thaili",
-    "loot",
-    "rich",
-    "fortune",
-    "millionaire",
-    "multimillionaire",
-    "crorepati",
-    "karodpati",
-    "kamaai",
-    "kamai"
-   ]
-  },
-  {
-   "name": "blend/money_bag__rupee",
-   "file": "blend/things/money_bag__rupee.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.7,
-    0.66
-   ],
-   "tris": 1536,
-   "kb": 23.6,
-   "thing": "money_bag",
-   "variant": "rupee",
-   "what": "rupee money bag (tied sack of money with a $ / Rs sign)",
-   "tags": [
-    "thing",
-    "rupee"
-   ],
-   "hand": true,
-   "words": [
-    "moneybag",
-    "potli",
-    "thaili",
-    "loot",
-    "rich",
-    "fortune",
-    "millionaire",
-    "multimillionaire",
-    "crorepati",
-    "karodpati",
-    "kamaai",
-    "kamai"
-   ]
-  },
-  {
-   "name": "blend/money_bag__gold",
-   "file": "blend/things/money_bag__gold.glb",
-   "family": "things",
-   "size": [
-    0.65,
-    0.7,
-    0.66
-   ],
-   "tris": 1536,
-   "kb": 23.6,
-   "thing": "money_bag",
-   "variant": "gold",
-   "what": "gold money bag (tied sack of money with a $ / Rs sign)",
-   "tags": [
-    "thing",
-    "gold"
-   ],
-   "hand": true,
-   "words": [
-    "moneybag",
-    "potli",
-    "thaili",
-    "loot",
-    "rich",
-    "fortune",
-    "millionaire",
-    "multimillionaire",
-    "crorepati",
-    "karodpati",
-    "kamaai",
-    "kamai"
-   ]
-  },
-  {
-   "name": "blend/padlock__brass",
-   "file": "blend/things/padlock__brass.glb",
-   "family": "things",
-   "size": [
-    0.46,
-    0.6,
-    0.19
-   ],
-   "tris": 720,
-   "kb": 15.8,
-   "thing": "padlock",
-   "variant": "brass",
-   "what": "brass padlock (big padlock / lock)",
-   "tags": [
-    "thing",
-    "brass"
-   ],
-   "hand": true,
-   "words": [
-    "lock",
-    "locks",
-    "padlock",
-    "taala",
-    "tala"
-   ]
-  },
-  {
-   "name": "blend/padlock__steel",
-   "file": "blend/things/padlock__steel.glb",
-   "family": "things",
-   "size": [
-    0.46,
-    0.6,
-    0.19
-   ],
-   "tris": 720,
-   "kb": 15.8,
-   "thing": "padlock",
-   "variant": "steel",
-   "what": "steel padlock (big padlock / lock)",
-   "tags": [
-    "thing",
-    "steel"
-   ],
-   "hand": true,
-   "words": [
-    "lock",
-    "locks",
-    "padlock",
-    "taala",
-    "tala"
-   ]
-  },
-  {
-   "name": "blend/padlock__red",
-   "file": "blend/things/padlock__red.glb",
-   "family": "things",
-   "size": [
-    0.46,
-    0.6,
-    0.19
-   ],
-   "tris": 720,
-   "kb": 15.8,
-   "thing": "padlock",
-   "variant": "red",
-   "what": "red padlock (big padlock / lock)",
-   "tags": [
-    "thing",
-    "red"
-   ],
-   "hand": true,
-   "words": [
-    "lock",
-    "locks",
-    "padlock",
-    "taala",
-    "tala"
-   ]
-  },
-  {
-   "name": "blend/teller_counter__wood",
-   "file": "blend/things/teller_counter__wood.glb",
-   "family": "things",
-   "size": [
-    3.01,
-    1.9,
-    0.87
-   ],
-   "tris": 544,
-   "kb": 15.1,
-   "thing": "teller_counter",
-   "variant": "wood",
-   "what": "wood teller counter (bank teller counter with brass bars and a little window)",
-   "tags": [
-    "thing",
-    "wood"
-   ],
-   "hand": false,
-   "words": [
-    "teller",
-    "counter"
-   ]
-  },
-  {
-   "name": "blend/teller_counter__marble",
-   "file": "blend/things/teller_counter__marble.glb",
-   "family": "things",
-   "size": [
-    3.01,
-    1.9,
-    0.87
-   ],
-   "tris": 544,
-   "kb": 15.1,
-   "thing": "teller_counter",
-   "variant": "marble",
-   "what": "marble teller counter (bank teller counter with brass bars and a little window)",
-   "tags": [
-    "thing",
-    "marble"
-   ],
-   "hand": false,
-   "words": [
-    "teller",
-    "counter"
-   ]
-  },
-  {
-   "name": "blend/teller_counter__modern",
-   "file": "blend/things/teller_counter__modern.glb",
-   "family": "things",
-   "size": [
-    3.01,
-    1.9,
-    0.87
-   ],
-   "tris": 544,
-   "kb": 15.1,
-   "thing": "teller_counter",
-   "variant": "modern",
-   "what": "modern teller counter (bank teller counter with brass bars and a little window)",
-   "tags": [
-    "thing",
-    "modern"
-   ],
-   "hand": false,
-   "words": [
-    "teller",
-    "counter"
-   ]
-  },
-  {
-   "name": "blend/deposit_wall__steel",
-   "file": "blend/things/deposit_wall__steel.glb",
-   "family": "things",
-   "size": [
-    3.0,
-    2.4,
-    0.37
-   ],
-   "tris": 21612,
-   "kb": 367.4,
-   "thing": "deposit_wall",
-   "variant": "steel",
-   "what": "steel deposit wall (wall of numbered safe-deposit boxes)",
-   "tags": [
-    "thing",
-    "steel"
-   ],
-   "hand": false,
-   "words": [
-    "locker",
-    "lockers"
-   ]
-  },
-  {
-   "name": "blend/deposit_wall__brass",
-   "file": "blend/things/deposit_wall__brass.glb",
-   "family": "things",
-   "size": [
-    3.0,
-    2.4,
-    0.37
-   ],
-   "tris": 21612,
-   "kb": 367.4,
-   "thing": "deposit_wall",
-   "variant": "brass",
-   "what": "brass deposit wall (wall of numbered safe-deposit boxes)",
-   "tags": [
-    "thing",
-    "brass"
-   ],
-   "hand": false,
-   "words": [
-    "locker",
-    "lockers"
-   ]
-  },
-  {
-   "name": "blend/deposit_wall__dark",
-   "file": "blend/things/deposit_wall__dark.glb",
-   "family": "things",
-   "size": [
-    3.0,
-    2.4,
-    0.37
-   ],
-   "tris": 21612,
-   "kb": 367.4,
-   "thing": "deposit_wall",
-   "variant": "dark",
-   "what": "dark deposit wall (wall of numbered safe-deposit boxes)",
-   "tags": [
-    "thing",
-    "dark"
-   ],
-   "hand": false,
-   "words": [
-    "locker",
-    "lockers"
-   ]
-  },
-  {
    "name": "blend/wheel__wood",
    "file": "blend/things/wheel__wood.glb",
    "family": "things",
    "size": [
-    8.12,
-    8.12,
-    1.4
+    1.0,
+    1.4,
+    0.41
    ],
-   "tris": 900,
-   "kb": 18.2,
+   "tris": 4016,
+   "kb": 35.4,
    "thing": "wheel",
    "variant": "wood",
    "what": "wood wheel (ship's steering wheel on a post)",
@@ -7393,12 +7744,12 @@
    "file": "blend/things/wheel__red.glb",
    "family": "things",
    "size": [
-    8.12,
-    8.12,
-    1.4
+    1.0,
+    1.4,
+    0.41
    ],
-   "tris": 900,
-   "kb": 18.2,
+   "tris": 4016,
+   "kb": 35.4,
    "thing": "wheel",
    "variant": "red",
    "what": "red wheel (ship's steering wheel on a post)",
@@ -7417,12 +7768,12 @@
    "file": "blend/things/wheel__iron.glb",
    "family": "things",
    "size": [
-    8.12,
-    8.12,
-    1.4
+    1.0,
+    1.4,
+    0.41
    ],
-   "tris": 900,
-   "kb": 18.2,
+   "tris": 4016,
+   "kb": 35.4,
    "thing": "wheel",
    "variant": "iron",
    "what": "iron wheel (ship's steering wheel on a post)",
@@ -7441,12 +7792,12 @@
    "file": "blend/things/coffin__dark.glb",
    "family": "things",
    "size": [
-    1.79,
+    1.88,
     0.6,
-    0.6
+    0.62
    ],
-   "tris": 432,
-   "kb": 12.2,
+   "tris": 1880,
+   "kb": 33.7,
    "thing": "coffin",
    "variant": "dark",
    "what": "dark coffin (wooden coffin)",
@@ -7465,12 +7816,12 @@
    "file": "blend/things/coffin__black.glb",
    "family": "things",
    "size": [
-    1.79,
+    1.88,
     0.6,
-    0.6
+    0.62
    ],
-   "tris": 432,
-   "kb": 12.2,
+   "tris": 1880,
+   "kb": 33.7,
    "thing": "coffin",
    "variant": "black",
    "what": "black coffin (wooden coffin)",
@@ -7489,12 +7840,12 @@
    "file": "blend/things/coffin__pine.glb",
    "family": "things",
    "size": [
-    1.79,
+    1.88,
     0.6,
-    0.6
+    0.62
    ],
-   "tris": 432,
-   "kb": 12.2,
+   "tris": 1880,
+   "kb": 33.6,
    "thing": "coffin",
    "variant": "pine",
    "what": "pine coffin (wooden coffin)",
@@ -7515,10 +7866,10 @@
    "size": [
     0.2,
     0.4,
-    0.05
+    0.17
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 1604,
+   "kb": 20.6,
    "thing": "phone",
    "variant": "black",
    "what": "black phone (old telephone on a small table)",
@@ -7541,10 +7892,10 @@
    "size": [
     0.2,
     0.4,
-    0.05
+    0.17
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 1604,
+   "kb": 20.6,
    "thing": "phone",
    "variant": "white",
    "what": "white phone (old telephone on a small table)",
@@ -7567,10 +7918,10 @@
    "size": [
     0.2,
     0.4,
-    0.05
+    0.17
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 1604,
+   "kb": 20.6,
    "thing": "phone",
    "variant": "gold",
    "what": "gold phone (old telephone on a small table)",
@@ -7591,12 +7942,12 @@
    "file": "blend/things/auto_rickshaw__green.glb",
    "family": "things",
    "size": [
-    2.42,
+    2.36,
     1.8,
-    1.31
+    1.4
    ],
-   "tris": 2204,
-   "kb": 40.9,
+   "tris": 10252,
+   "kb": 132.3,
    "thing": "auto_rickshaw",
    "variant": "green",
    "what": "green auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -7615,12 +7966,12 @@
    "file": "blend/things/auto_rickshaw__yellow.glb",
    "family": "things",
    "size": [
-    2.42,
+    2.36,
     1.8,
-    1.31
+    1.4
    ],
-   "tris": 2204,
-   "kb": 40.9,
+   "tris": 10252,
+   "kb": 132.3,
    "thing": "auto_rickshaw",
    "variant": "yellow",
    "what": "yellow auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -7639,12 +7990,12 @@
    "file": "blend/things/auto_rickshaw__black.glb",
    "family": "things",
    "size": [
-    2.42,
+    2.36,
     1.8,
-    1.31
+    1.4
    ],
-   "tris": 2204,
-   "kb": 41.0,
+   "tris": 10252,
+   "kb": 132.3,
    "thing": "auto_rickshaw",
    "variant": "black",
    "what": "black auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -7663,12 +8014,12 @@
    "file": "blend/things/platform_bench__green.glb",
    "family": "things",
    "size": [
-    2.19,
+    2.15,
     0.95,
-    0.63
+    0.68
    ],
-   "tris": 756,
-   "kb": 15.7,
+   "tris": 2144,
+   "kb": 32.8,
    "thing": "platform_bench",
    "variant": "green",
    "what": "green platform bench (metal station bench)",
@@ -7686,12 +8037,12 @@
    "file": "blend/things/platform_bench__wood.glb",
    "family": "things",
    "size": [
-    2.19,
+    2.15,
     0.95,
-    0.63
+    0.68
    ],
-   "tris": 756,
-   "kb": 15.7,
+   "tris": 2144,
+   "kb": 32.8,
    "thing": "platform_bench",
    "variant": "wood",
    "what": "wood platform bench (metal station bench)",
@@ -7709,12 +8060,12 @@
    "file": "blend/things/platform_bench__steel.glb",
    "family": "things",
    "size": [
-    2.19,
+    2.15,
     0.95,
-    0.63
+    0.68
    ],
-   "tris": 756,
-   "kb": 15.7,
+   "tris": 2144,
+   "kb": 32.8,
    "thing": "platform_bench",
    "variant": "steel",
    "what": "steel platform bench (metal station bench)",
@@ -7732,12 +8083,12 @@
    "file": "blend/things/plastic_chair__white.glb",
    "family": "things",
    "size": [
-    0.55,
+    0.54,
     0.9,
-    0.51
+    0.55
    ],
-   "tris": 328,
-   "kb": 7.9,
+   "tris": 1996,
+   "kb": 33.7,
    "thing": "plastic_chair",
    "variant": "white",
    "what": "white plastic chair (plastic chair (red / blue / white))",
@@ -7757,12 +8108,12 @@
    "file": "blend/things/plastic_chair__red.glb",
    "family": "things",
    "size": [
-    0.55,
+    0.54,
     0.9,
-    0.51
+    0.55
    ],
-   "tris": 328,
-   "kb": 7.9,
+   "tris": 1996,
+   "kb": 33.7,
    "thing": "plastic_chair",
    "variant": "red",
    "what": "red plastic chair (plastic chair (red / blue / white))",
@@ -7782,12 +8133,12 @@
    "file": "blend/things/plastic_chair__blue.glb",
    "family": "things",
    "size": [
-    0.55,
+    0.54,
     0.9,
-    0.51
+    0.55
    ],
-   "tris": 328,
-   "kb": 7.9,
+   "tris": 1996,
+   "kb": 33.7,
    "thing": "plastic_chair",
    "variant": "blue",
    "what": "blue plastic chair (plastic chair (red / blue / white))",
@@ -7807,12 +8158,12 @@
    "file": "blend/things/plastic_chair__green.glb",
    "family": "things",
    "size": [
-    0.55,
+    0.54,
     0.9,
-    0.51
+    0.55
    ],
-   "tris": 328,
-   "kb": 7.9,
+   "tris": 1996,
+   "kb": 33.7,
    "thing": "plastic_chair",
    "variant": "green",
    "what": "green plastic chair (plastic chair (red / blue / white))",
@@ -7832,12 +8183,12 @@
    "file": "blend/things/water_tank__black.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.41,
     1.8,
-    1.44
+    1.39
    ],
-   "tris": 1864,
-   "kb": 27.8,
+   "tris": 4500,
+   "kb": 48.9,
    "thing": "water_tank",
    "variant": "black",
    "what": "black water tank (black rooftop water tank on a stand)",
@@ -7856,12 +8207,12 @@
    "file": "blend/things/water_tank__blue.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.41,
     1.8,
-    1.44
+    1.39
    ],
-   "tris": 1864,
-   "kb": 27.8,
+   "tris": 4500,
+   "kb": 48.9,
    "thing": "water_tank",
    "variant": "blue",
    "what": "blue water tank (black rooftop water tank on a stand)",
@@ -7880,12 +8231,12 @@
    "file": "blend/things/water_tank__white.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.41,
     1.8,
-    1.44
+    1.39
    ],
-   "tris": 1864,
-   "kb": 27.8,
+   "tris": 4500,
+   "kb": 48.9,
    "thing": "water_tank",
    "variant": "white",
    "what": "white water tank (black rooftop water tank on a stand)",
@@ -7904,12 +8255,12 @@
    "file": "blend/things/clothesline__colour.glb",
    "family": "things",
    "size": [
-    3.86,
+    3.9,
     1.85,
     0.06
    ],
-   "tris": 408,
-   "kb": 14.6,
+   "tris": 2450,
+   "kb": 46.5,
    "thing": "clothesline",
    "variant": "colour",
    "what": "colour clothesline (clothesline with colourful clothes drying)",
@@ -7929,12 +8280,12 @@
    "file": "blend/things/clothesline__white.glb",
    "family": "things",
    "size": [
-    3.86,
+    3.9,
     1.85,
     0.06
    ],
-   "tris": 408,
-   "kb": 14.6,
+   "tris": 2450,
+   "kb": 46.5,
    "thing": "clothesline",
    "variant": "white",
    "what": "white clothesline (clothesline with colourful clothes drying)",
@@ -7954,12 +8305,12 @@
    "file": "blend/things/clothesline__saree.glb",
    "family": "things",
    "size": [
-    3.86,
+    3.9,
     1.85,
     0.06
    ],
-   "tris": 408,
-   "kb": 14.6,
+   "tris": 2450,
+   "kb": 46.5,
    "thing": "clothesline",
    "variant": "saree",
    "what": "saree clothesline (clothesline with colourful clothes drying)",
@@ -7979,12 +8330,12 @@
    "file": "blend/things/rangoli__diwali.glb",
    "family": "things",
    "size": [
-    1.08,
+    1.12,
     0.02,
-    1.08
+    1.12
    ],
-   "tris": 5744,
-   "kb": 81.6,
+   "tris": 2200,
+   "kb": 36.0,
    "thing": "rangoli",
    "variant": "diwali",
    "what": "diwali rangoli (rangoli pattern on the floor (festive))",
@@ -8002,12 +8353,12 @@
    "file": "blend/things/rangoli__green.glb",
    "family": "things",
    "size": [
-    1.08,
+    1.12,
     0.02,
-    1.08
+    1.12
    ],
-   "tris": 5744,
-   "kb": 81.6,
+   "tris": 2200,
+   "kb": 36.0,
    "thing": "rangoli",
    "variant": "green",
    "what": "green rangoli (rangoli pattern on the floor (festive))",
@@ -8025,12 +8376,12 @@
    "file": "blend/things/rangoli__pink.glb",
    "family": "things",
    "size": [
-    1.08,
+    1.12,
     0.02,
-    1.08
+    1.12
    ],
-   "tris": 5744,
-   "kb": 81.6,
+   "tris": 2200,
+   "kb": 35.9,
    "thing": "rangoli",
    "variant": "pink",
    "what": "pink rangoli (rangoli pattern on the floor (festive))",
@@ -8048,12 +8399,12 @@
    "file": "blend/things/sofa__blue.glb",
    "family": "things",
    "size": [
-    2.4,
+    2.3,
     1.0,
-    0.97
+    0.95
    ],
-   "tris": 648,
-   "kb": 14.5,
+   "tris": 3692,
+   "kb": 42.4,
    "thing": "sofa",
    "variant": "blue",
    "what": "blue sofa (sofa with cushions (colour = upholstery))",
@@ -8072,12 +8423,12 @@
    "file": "blend/things/sofa__red.glb",
    "family": "things",
    "size": [
-    2.4,
+    2.3,
     1.0,
-    0.97
+    0.95
    ],
-   "tris": 648,
-   "kb": 14.5,
+   "tris": 3692,
+   "kb": 42.4,
    "thing": "sofa",
    "variant": "red",
    "what": "red sofa (sofa with cushions (colour = upholstery))",
@@ -8096,12 +8447,12 @@
    "file": "blend/things/sofa__green.glb",
    "family": "things",
    "size": [
-    2.4,
+    2.3,
     1.0,
-    0.97
+    0.95
    ],
-   "tris": 648,
-   "kb": 14.5,
+   "tris": 3692,
+   "kb": 42.4,
    "thing": "sofa",
    "variant": "green",
    "what": "green sofa (sofa with cushions (colour = upholstery))",
@@ -8120,12 +8471,12 @@
    "file": "blend/things/sofa__brown.glb",
    "family": "things",
    "size": [
-    2.4,
+    2.3,
     1.0,
-    0.97
+    0.95
    ],
-   "tris": 648,
-   "kb": 14.5,
+   "tris": 3692,
+   "kb": 42.4,
    "thing": "sofa",
    "variant": "brown",
    "what": "brown sofa (sofa with cushions (colour = upholstery))",
@@ -8146,10 +8497,10 @@
    "size": [
     0.74,
     1.45,
-    0.4
+    0.44
    ],
-   "tris": 656,
-   "kb": 18.9,
+   "tris": 2098,
+   "kb": 31.5,
    "thing": "tv",
    "variant": "retro",
    "what": "retro tv (old TV on a wooden stand)",
@@ -8171,10 +8522,10 @@
    "size": [
     0.74,
     1.45,
-    0.4
+    0.44
    ],
-   "tris": 656,
-   "kb": 18.9,
+   "tris": 2098,
+   "kb": 31.5,
    "thing": "tv",
    "variant": "grey",
    "what": "grey tv (old TV on a wooden stand)",
@@ -8196,10 +8547,10 @@
    "size": [
     0.74,
     1.45,
-    0.4
+    0.44
    ],
-   "tris": 656,
-   "kb": 18.9,
+   "tris": 2098,
+   "kb": 31.5,
    "thing": "tv",
    "variant": "red",
    "what": "red tv (old TV on a wooden stand)",
@@ -8219,12 +8570,12 @@
    "file": "blend/things/ceiling_fan__white.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.33,
     0.4,
-    0.93
+    1.17
    ],
-   "tris": 636,
-   "kb": 13.6,
+   "tris": 3632,
+   "kb": 53.2,
    "thing": "ceiling_fan",
    "variant": "white",
    "what": "white ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -8243,12 +8594,12 @@
    "file": "blend/things/ceiling_fan__brown.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.33,
     0.4,
-    0.93
+    1.17
    ],
-   "tris": 636,
-   "kb": 15.2,
+   "tris": 3632,
+   "kb": 53.3,
    "thing": "ceiling_fan",
    "variant": "brown",
    "what": "brown ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -8267,12 +8618,12 @@
    "file": "blend/things/ceiling_fan__steel.glb",
    "family": "things",
    "size": [
-    1.44,
+    1.33,
     0.4,
-    0.93
+    1.17
    ],
-   "tris": 636,
-   "kb": 15.2,
+   "tris": 3632,
+   "kb": 53.3,
    "thing": "ceiling_fan",
    "variant": "steel",
    "what": "steel ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -8291,12 +8642,12 @@
    "file": "blend/things/calendar__red.glb",
    "family": "things",
    "size": [
-    0.47,
+    0.43,
     0.66,
     0.03
    ],
-   "tris": 36,
-   "kb": 5.2,
+   "tris": 5204,
+   "kb": 79.0,
    "thing": "calendar",
    "variant": "red",
    "what": "red calendar (wall calendar with a bright picture (label = month; place with y about 1.6 against a wall))",
@@ -8314,12 +8665,12 @@
    "file": "blend/things/calendar__god.glb",
    "family": "things",
    "size": [
-    0.47,
+    0.43,
     0.66,
     0.03
    ],
-   "tris": 36,
-   "kb": 5.2,
+   "tris": 5204,
+   "kb": 79.2,
    "thing": "calendar",
    "variant": "god",
    "what": "god calendar (wall calendar with a bright picture (label = month; place with y about 1.6 against a wall))",
@@ -8337,12 +8688,12 @@
    "file": "blend/things/calendar__blue.glb",
    "family": "things",
    "size": [
-    0.47,
+    0.43,
     0.66,
     0.03
    ],
-   "tris": 36,
-   "kb": 5.2,
+   "tris": 5204,
+   "kb": 79.2,
    "thing": "calendar",
    "variant": "blue",
    "what": "blue calendar (wall calendar with a bright picture (label = month; place with y about 1.6 against a wall))",
@@ -8360,12 +8711,12 @@
    "file": "blend/things/pooja_shelf__wood.glb",
    "family": "things",
    "size": [
-    0.88,
+    0.82,
     1.0,
-    0.38
+    0.36
    ],
-   "tris": 1104,
-   "kb": 25.3,
+   "tris": 3436,
+   "kb": 47.6,
    "thing": "pooja_shelf",
    "variant": "wood",
    "what": "wood pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -8386,12 +8737,12 @@
    "file": "blend/things/pooja_shelf__white.glb",
    "family": "things",
    "size": [
-    0.88,
+    0.82,
     1.0,
-    0.38
+    0.36
    ],
-   "tris": 1104,
-   "kb": 25.3,
+   "tris": 3436,
+   "kb": 47.8,
    "thing": "pooja_shelf",
    "variant": "white",
    "what": "white pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -8412,12 +8763,12 @@
    "file": "blend/things/almirah__steel.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.02,
     1.9,
-    0.63
+    0.66
    ],
-   "tris": 380,
-   "kb": 11.8,
+   "tris": 3860,
+   "kb": 73.0,
    "thing": "almirah",
    "variant": "steel",
    "what": "steel almirah (steel cupboard (almirah))",
@@ -8437,12 +8788,12 @@
    "file": "blend/things/almirah__green.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.02,
     1.9,
-    0.63
+    0.66
    ],
-   "tris": 380,
-   "kb": 11.8,
+   "tris": 3860,
+   "kb": 72.9,
    "thing": "almirah",
    "variant": "green",
    "what": "green almirah (steel cupboard (almirah))",
@@ -8462,12 +8813,12 @@
    "file": "blend/things/almirah__wood.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.02,
     1.9,
-    0.63
+    0.66
    ],
-   "tris": 380,
-   "kb": 11.8,
+   "tris": 3860,
+   "kb": 72.9,
    "thing": "almirah",
    "variant": "wood",
    "what": "wood almirah (steel cupboard (almirah))",
@@ -8487,12 +8838,12 @@
    "file": "blend/things/almirah__cream.glb",
    "family": "things",
    "size": [
-    1.0,
+    1.02,
     1.9,
-    0.63
+    0.66
    ],
-   "tris": 380,
-   "kb": 11.8,
+   "tris": 3860,
+   "kb": 72.9,
    "thing": "almirah",
    "variant": "cream",
    "what": "cream almirah (steel cupboard (almirah))",
@@ -8512,12 +8863,12 @@
    "file": "blend/things/gas_stove__steel.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     1.35,
-    0.82
+    0.73
    ],
-   "tris": 1460,
-   "kb": 25.1,
+   "tris": 8384,
+   "kb": 128.8,
    "thing": "gas_stove",
    "variant": "steel",
    "what": "steel gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -8539,12 +8890,12 @@
    "file": "blend/things/gas_stove__black.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     1.35,
-    0.82
+    0.73
    ],
-   "tris": 1460,
-   "kb": 25.1,
+   "tris": 8384,
+   "kb": 128.8,
    "thing": "gas_stove",
    "variant": "black",
    "what": "black gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -8566,12 +8917,12 @@
    "file": "blend/things/gas_stove__glass.glb",
    "family": "things",
    "size": [
-    1.51,
+    1.56,
     1.35,
-    0.82
+    0.73
    ],
-   "tris": 1460,
-   "kb": 25.1,
+   "tris": 8384,
+   "kb": 129.0,
    "thing": "gas_stove",
    "variant": "glass",
    "what": "glass gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -8595,10 +8946,10 @@
    "size": [
     1.2,
     1.8,
-    0.4
+    0.43
    ],
-   "tris": 5068,
-   "kb": 88.0,
+   "tris": 7036,
+   "kb": 69.9,
    "thing": "steel_rack",
    "variant": "kitchen",
    "what": "kitchen steel rack (wall rack of shining steel utensils)",
@@ -8620,10 +8971,10 @@
    "size": [
     1.2,
     1.8,
-    0.4
+    0.43
    ],
-   "tris": 5068,
-   "kb": 88.0,
+   "tris": 7036,
+   "kb": 69.9,
    "thing": "steel_rack",
    "variant": "shop",
    "what": "shop steel rack (wall rack of shining steel utensils)",
@@ -8645,10 +8996,10 @@
    "size": [
     1.2,
     1.8,
-    0.4
+    0.43
    ],
-   "tris": 5068,
-   "kb": 88.0,
+   "tris": 7036,
+   "kb": 69.9,
    "thing": "steel_rack",
    "variant": "lab",
    "what": "lab steel rack (wall rack of shining steel utensils)",
@@ -8670,10 +9021,10 @@
    "size": [
     0.82,
     1.05,
-    0.82
+    0.78
    ],
-   "tris": 1244,
-   "kb": 19.7,
+   "tris": 2364,
+   "kb": 28.0,
    "thing": "matka",
    "variant": "clay",
    "what": "clay matka (clay water pot (matka) on an iron stand)",
@@ -8694,10 +9045,10 @@
    "size": [
     0.82,
     1.05,
-    0.82
+    0.78
    ],
-   "tris": 1244,
-   "kb": 19.7,
+   "tris": 2364,
+   "kb": 28.0,
    "thing": "matka",
    "variant": "black",
    "what": "black matka (clay water pot (matka) on an iron stand)",
@@ -8718,10 +9069,10 @@
    "size": [
     0.82,
     1.05,
-    0.82
+    0.78
    ],
-   "tris": 1244,
-   "kb": 19.6,
+   "tris": 2364,
+   "kb": 28.0,
    "thing": "matka",
    "variant": "painted",
    "what": "painted matka (clay water pot (matka) on an iron stand)",
@@ -8740,12 +9091,12 @@
    "file": "blend/things/sweets_counter__pink.glb",
    "family": "things",
    "size": [
-    2.21,
+    2.17,
     1.15,
-    0.8
+    0.76
    ],
-   "tris": 4536,
-   "kb": 55.3,
+   "tris": 13936,
+   "kb": 171.5,
    "thing": "sweets_counter",
    "variant": "pink",
    "what": "pink sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -8767,12 +9118,12 @@
    "file": "blend/things/sweets_counter__glass.glb",
    "family": "things",
    "size": [
-    2.21,
+    2.17,
     1.15,
-    0.8
+    0.76
    ],
-   "tris": 4536,
-   "kb": 55.3,
+   "tris": 13936,
+   "kb": 171.5,
    "thing": "sweets_counter",
    "variant": "glass",
    "what": "glass sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -8794,12 +9145,12 @@
    "file": "blend/things/sweets_counter__wood.glb",
    "family": "things",
    "size": [
-    2.21,
+    2.17,
     1.15,
-    0.8
+    0.76
    ],
-   "tris": 4536,
-   "kb": 55.3,
+   "tris": 13936,
+   "kb": 171.5,
    "thing": "sweets_counter",
    "variant": "wood",
    "what": "wood sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -8821,12 +9172,12 @@
    "file": "blend/things/kadhai__iron.glb",
    "family": "things",
    "size": [
-    0.96,
+    1.1,
     1.0,
-    0.96
+    0.95
    ],
-   "tris": 1532,
-   "kb": 25.5,
+   "tris": 4138,
+   "kb": 48.6,
    "thing": "kadhai",
    "variant": "iron",
    "what": "iron kadhai (big iron kadhai on a burner, glowing (jalebi / samosa frying))",
@@ -8847,12 +9198,12 @@
    "file": "blend/things/kadhai__brass.glb",
    "family": "things",
    "size": [
-    0.96,
+    1.1,
     1.0,
-    0.96
+    0.95
    ],
-   "tris": 1532,
-   "kb": 25.5,
+   "tris": 4138,
+   "kb": 48.6,
    "thing": "kadhai",
    "variant": "brass",
    "what": "brass kadhai (big iron kadhai on a burner, glowing (jalebi / samosa frying))",
@@ -8875,10 +9226,10 @@
    "size": [
     0.57,
     0.9,
-    0.37
+    0.4
    ],
-   "tris": 1108,
-   "kb": 23.7,
+   "tris": 1900,
+   "kb": 47.8,
    "thing": "file_stack",
    "variant": "office",
    "what": "office file stack (stacks of government files tied with red tape)",
@@ -8902,10 +9253,10 @@
    "size": [
     0.57,
     0.9,
-    0.37
+    0.4
    ],
-   "tris": 1108,
-   "kb": 23.7,
+   "tris": 1900,
+   "kb": 47.8,
    "thing": "file_stack",
    "variant": "red",
    "what": "red file stack (stacks of government files tied with red tape)",
@@ -8929,10 +9280,10 @@
    "size": [
     0.57,
     0.9,
-    0.37
+    0.4
    ],
-   "tris": 1108,
-   "kb": 23.7,
+   "tris": 1900,
+   "kb": 47.8,
    "thing": "file_stack",
    "variant": "blue",
    "what": "blue file stack (stacks of government files tied with red tape)",
@@ -8954,12 +9305,12 @@
    "file": "blend/things/blackboard__green.glb",
    "family": "things",
    "size": [
-    2.7,
+    2.76,
     1.45,
-    0.19
+    0.18
    ],
-   "tris": 4144,
-   "kb": 48.5,
+   "tris": 6116,
+   "kb": 81.2,
    "thing": "blackboard",
    "variant": "green",
    "what": "green blackboard (classroom blackboard with chalk writing (label = what is written; place with y about 1.5))",
@@ -8978,12 +9329,12 @@
    "file": "blend/things/blackboard__black.glb",
    "family": "things",
    "size": [
-    2.7,
+    2.76,
     1.45,
-    0.19
+    0.18
    ],
-   "tris": 4144,
-   "kb": 48.5,
+   "tris": 6116,
+   "kb": 81.2,
    "thing": "blackboard",
    "variant": "black",
    "what": "black blackboard (classroom blackboard with chalk writing (label = what is written; place with y about 1.5))",
@@ -9002,12 +9353,12 @@
    "file": "blend/things/blackboard__blue.glb",
    "family": "things",
    "size": [
-    2.7,
+    2.76,
     1.45,
-    0.19
+    0.18
    ],
-   "tris": 4144,
-   "kb": 48.5,
+   "tris": 6116,
+   "kb": 81.2,
    "thing": "blackboard",
    "variant": "blue",
    "what": "blue blackboard (classroom blackboard with chalk writing (label = what is written; place with y about 1.5))",
@@ -9026,12 +9377,12 @@
    "file": "blend/things/school_bench__wood.glb",
    "family": "things",
    "size": [
-    1.4,
+    1.34,
     0.8,
-    0.81
+    0.87
    ],
-   "tris": 432,
-   "kb": 10.6,
+   "tris": 3130,
+   "kb": 48.7,
    "thing": "school_bench",
    "variant": "wood",
    "what": "wood school bench (school desk-bench with a book and pencil box)",
@@ -9049,12 +9400,12 @@
    "file": "blend/things/school_bench__green.glb",
    "family": "things",
    "size": [
-    1.4,
+    1.34,
     0.8,
-    0.81
+    0.87
    ],
-   "tris": 432,
-   "kb": 10.6,
+   "tris": 3130,
+   "kb": 48.7,
    "thing": "school_bench",
    "variant": "green",
    "what": "green school bench (school desk-bench with a book and pencil box)",
@@ -9072,12 +9423,12 @@
    "file": "blend/things/school_bench__blue.glb",
    "family": "things",
    "size": [
-    1.4,
+    1.34,
     0.8,
-    0.81
+    0.87
    ],
-   "tris": 432,
-   "kb": 10.6,
+   "tris": 3130,
+   "kb": 48.7,
    "thing": "school_bench",
    "variant": "blue",
    "what": "blue school bench (school desk-bench with a book and pencil box)",
@@ -9095,12 +9446,12 @@
    "file": "blend/things/hospital_bed__white.glb",
    "family": "things",
    "size": [
-    1.49,
+    1.2,
     1.8,
-    3.01
+    2.07
    ],
-   "tris": 652,
-   "kb": 17.5,
+   "tris": 3568,
+   "kb": 54.2,
    "thing": "hospital_bed",
    "variant": "white",
    "what": "white hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -9119,12 +9470,12 @@
    "file": "blend/things/hospital_bed__green.glb",
    "family": "things",
    "size": [
-    1.49,
+    1.2,
     1.8,
-    3.01
+    2.07
    ],
-   "tris": 652,
-   "kb": 17.5,
+   "tris": 3568,
+   "kb": 54.2,
    "thing": "hospital_bed",
    "variant": "green",
    "what": "green hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -9143,12 +9494,12 @@
    "file": "blend/things/hospital_bed__blue.glb",
    "family": "things",
    "size": [
-    1.49,
+    1.2,
     1.8,
-    3.01
+    2.07
    ],
-   "tris": 652,
-   "kb": 17.5,
+   "tris": 3568,
+   "kb": 54.2,
    "thing": "hospital_bed",
    "variant": "blue",
    "what": "blue hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -9167,12 +9518,12 @@
    "file": "blend/things/fridge__retro_mint.glb",
    "family": "things",
    "size": [
-    0.76,
+    0.77,
     1.8,
-    0.71
+    0.76
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4508,
+   "kb": 73.9,
    "thing": "fridge",
    "variant": "retro_mint",
    "what": "retro_mint fridge (refrigerator with a note on the door)",
@@ -9191,12 +9542,12 @@
    "file": "blend/things/fridge__white.glb",
    "family": "things",
    "size": [
-    0.76,
+    0.77,
     1.8,
-    0.71
+    0.76
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4508,
+   "kb": 73.8,
    "thing": "fridge",
    "variant": "white",
    "what": "white fridge (refrigerator with a note on the door)",
@@ -9215,12 +9566,12 @@
    "file": "blend/things/fridge__red.glb",
    "family": "things",
    "size": [
-    0.76,
+    0.77,
     1.8,
-    0.71
+    0.76
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4508,
+   "kb": 73.9,
    "thing": "fridge",
    "variant": "red",
    "what": "red fridge (refrigerator with a note on the door)",
@@ -9239,12 +9590,12 @@
    "file": "blend/things/fridge__steel.glb",
    "family": "things",
    "size": [
-    0.76,
+    0.77,
     1.8,
-    0.71
+    0.76
    ],
-   "tris": 272,
-   "kb": 9.9,
+   "tris": 4508,
+   "kb": 73.9,
    "thing": "fridge",
    "variant": "steel",
    "what": "steel fridge (refrigerator with a note on the door)",
@@ -9263,12 +9614,12 @@
    "file": "blend/things/kitchen_counter__cream.glb",
    "family": "things",
    "size": [
-    2.51,
+    2.46,
     2.2,
-    0.72
+    0.67
    ],
-   "tris": 1068,
-   "kb": 24.7,
+   "tris": 11540,
+   "kb": 157.7,
    "thing": "kitchen_counter",
    "variant": "cream",
    "what": "cream kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -9286,12 +9637,12 @@
    "file": "blend/things/kitchen_counter__mint.glb",
    "family": "things",
    "size": [
-    2.51,
+    2.46,
     2.2,
-    0.72
+    0.67
    ],
-   "tris": 1068,
-   "kb": 24.7,
+   "tris": 11540,
+   "kb": 157.7,
    "thing": "kitchen_counter",
    "variant": "mint",
    "what": "mint kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -9309,12 +9660,12 @@
    "file": "blend/things/kitchen_counter__wood.glb",
    "family": "things",
    "size": [
-    2.51,
+    2.46,
     2.2,
-    0.72
+    0.67
    ],
-   "tris": 1068,
-   "kb": 24.7,
+   "tris": 11540,
+   "kb": 157.7,
    "thing": "kitchen_counter",
    "variant": "wood",
    "what": "wood kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -9332,12 +9683,12 @@
    "file": "blend/things/bookshelf__wood.glb",
    "family": "things",
    "size": [
-    1.4,
+    1.46,
     2.0,
-    0.38
+    0.4
    ],
-   "tris": 5400,
-   "kb": 83.1,
+   "tris": 12560,
+   "kb": 232.4,
    "thing": "bookshelf",
    "variant": "wood",
    "what": "wood bookshelf (bookshelf full of books)",
@@ -9356,12 +9707,12 @@
    "file": "blend/things/bookshelf__white.glb",
    "family": "things",
    "size": [
-    1.4,
+    1.46,
     2.0,
-    0.38
+    0.4
    ],
-   "tris": 5400,
-   "kb": 83.1,
+   "tris": 12560,
+   "kb": 232.3,
    "thing": "bookshelf",
    "variant": "white",
    "what": "white bookshelf (bookshelf full of books)",
@@ -9380,12 +9731,12 @@
    "file": "blend/things/bar_counter__wood.glb",
    "family": "things",
    "size": [
-    2.86,
+    2.65,
     1.1,
-    0.75
+    0.8
    ],
-   "tris": 2256,
-   "kb": 48.2,
+   "tris": 7804,
+   "kb": 97.4,
    "thing": "bar_counter",
    "variant": "wood",
    "what": "wood bar counter (diner counter with stools, pie dome and bottles)",
@@ -9404,12 +9755,12 @@
    "file": "blend/things/bar_counter__neon.glb",
    "family": "things",
    "size": [
-    2.86,
+    2.65,
     1.1,
-    0.75
+    0.8
    ],
-   "tris": 2256,
-   "kb": 48.2,
+   "tris": 7804,
+   "kb": 97.4,
    "thing": "bar_counter",
    "variant": "neon",
    "what": "neon bar counter (diner counter with stools, pie dome and bottles)",
@@ -9428,12 +9779,12 @@
    "file": "blend/things/diner_booth__red.glb",
    "family": "things",
    "size": [
-    1.85,
+    1.67,
     1.2,
     1.99
    ],
-   "tris": 568,
-   "kb": 14.8,
+   "tris": 8484,
+   "kb": 102.6,
    "thing": "diner_booth",
    "variant": "red",
    "what": "red diner booth (diner booth: two red benches and a table)",
@@ -9451,12 +9802,12 @@
    "file": "blend/things/diner_booth__teal.glb",
    "family": "things",
    "size": [
-    1.85,
+    1.67,
     1.2,
     1.99
    ],
-   "tris": 568,
-   "kb": 14.8,
+   "tris": 8484,
+   "kb": 102.6,
    "thing": "diner_booth",
    "variant": "teal",
    "what": "teal diner booth (diner booth: two red benches and a table)",
@@ -9474,12 +9825,12 @@
    "file": "blend/things/diner_booth__mustard.glb",
    "family": "things",
    "size": [
-    1.85,
+    1.67,
     1.2,
     1.99
    ],
-   "tris": 568,
-   "kb": 14.8,
+   "tris": 8484,
+   "kb": 102.8,
    "thing": "diner_booth",
    "variant": "mustard",
    "what": "mustard diner booth (diner booth: two red benches and a table)",
@@ -9501,8 +9852,8 @@
     0.17,
     0.01
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 500,
+   "kb": 11.9,
    "thing": "envelope",
    "variant": "white",
    "what": "white envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -9534,8 +9885,8 @@
     0.17,
     0.01
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 500,
+   "kb": 12.0,
    "thing": "envelope",
    "variant": "brown",
    "what": "brown envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -9567,8 +9918,8 @@
     0.17,
     0.01
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 500,
+   "kb": 12.0,
    "thing": "envelope",
    "variant": "red",
    "what": "red envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -9592,286 +9943,16 @@
    ]
   },
   {
-   "name": "blend/key__gold",
-   "file": "blend/things/key__gold.glb",
-   "family": "things",
-   "size": [
-    1.25,
-    2.85,
-    0.25
-   ],
-   "tris": 552,
-   "kb": 9.3,
-   "thing": "key",
-   "variant": "gold",
-   "what": "gold key (key)",
-   "tags": [
-    "thing",
-    "gold"
-   ],
-   "hand": true,
-   "words": [
-    "key",
-    "keys",
-    "chabi",
-    "chaabi",
-    "chaabhi"
-   ]
-  },
-  {
-   "name": "blend/key__steel",
-   "file": "blend/things/key__steel.glb",
-   "family": "things",
-   "size": [
-    1.25,
-    2.85,
-    0.25
-   ],
-   "tris": 552,
-   "kb": 9.3,
-   "thing": "key",
-   "variant": "steel",
-   "what": "steel key (key)",
-   "tags": [
-    "thing",
-    "steel"
-   ],
-   "hand": true,
-   "words": [
-    "key",
-    "keys",
-    "chabi",
-    "chaabi",
-    "chaabhi"
-   ]
-  },
-  {
-   "name": "blend/key__rust",
-   "file": "blend/things/key__rust.glb",
-   "family": "things",
-   "size": [
-    1.25,
-    2.85,
-    0.25
-   ],
-   "tris": 552,
-   "kb": 9.3,
-   "thing": "key",
-   "variant": "rust",
-   "what": "rust key (key)",
-   "tags": [
-    "thing",
-    "rust"
-   ],
-   "hand": true,
-   "words": [
-    "key",
-    "keys",
-    "chabi",
-    "chaabi",
-    "chaabhi"
-   ]
-  },
-  {
-   "name": "blend/coin__gold",
-   "file": "blend/things/coin__gold.glb",
-   "family": "things",
-   "size": [
-    0.96,
-    0.96,
-    0.12
-   ],
-   "tris": 284,
-   "kb": 7.5,
-   "thing": "coin",
-   "variant": "gold",
-   "what": "gold coin (single big coin)",
-   "tags": [
-    "thing",
-    "gold"
-   ],
-   "hand": true,
-   "words": [
-    "coin",
-    "coins",
-    "sikka",
-    "sikke",
-    "penny",
-    "pennies",
-    "cent",
-    "cents",
-    "quarter",
-    "dime",
-    "nickel"
-   ]
-  },
-  {
-   "name": "blend/coin__silver",
-   "file": "blend/things/coin__silver.glb",
-   "family": "things",
-   "size": [
-    0.96,
-    0.96,
-    0.12
-   ],
-   "tris": 284,
-   "kb": 7.5,
-   "thing": "coin",
-   "variant": "silver",
-   "what": "silver coin (single big coin)",
-   "tags": [
-    "thing",
-    "silver"
-   ],
-   "hand": true,
-   "words": [
-    "coin",
-    "coins",
-    "sikka",
-    "sikke",
-    "penny",
-    "pennies",
-    "cent",
-    "cents",
-    "quarter",
-    "dime",
-    "nickel"
-   ]
-  },
-  {
-   "name": "blend/coin__copper",
-   "file": "blend/things/coin__copper.glb",
-   "family": "things",
-   "size": [
-    0.96,
-    0.96,
-    0.12
-   ],
-   "tris": 284,
-   "kb": 7.5,
-   "thing": "coin",
-   "variant": "copper",
-   "what": "copper coin (single big coin)",
-   "tags": [
-    "thing",
-    "copper"
-   ],
-   "hand": true,
-   "words": [
-    "coin",
-    "coins",
-    "sikka",
-    "sikke",
-    "penny",
-    "pennies",
-    "cent",
-    "cents",
-    "quarter",
-    "dime",
-    "nickel"
-   ]
-  },
-  {
-   "name": "blend/banknote__green",
-   "file": "blend/things/banknote__green.glb",
-   "family": "things",
-   "size": [
-    0.32,
-    0.16,
-    0.01
-   ],
-   "tris": 288,
-   "kb": 8.9,
-   "thing": "banknote",
-   "variant": "green",
-   "what": "green banknote (a few banknotes fanned out (label = $ / Rs))",
-   "tags": [
-    "thing",
-    "green"
-   ],
-   "hand": true,
-   "words": [
-    "note",
-    "notes",
-    "bill",
-    "bills",
-    "banknote",
-    "dollar",
-    "rupee",
-    "noat"
-   ]
-  },
-  {
-   "name": "blend/banknote__pink",
-   "file": "blend/things/banknote__pink.glb",
-   "family": "things",
-   "size": [
-    0.32,
-    0.16,
-    0.01
-   ],
-   "tris": 288,
-   "kb": 8.9,
-   "thing": "banknote",
-   "variant": "pink",
-   "what": "pink banknote (a few banknotes fanned out (label = $ / Rs))",
-   "tags": [
-    "thing",
-    "pink"
-   ],
-   "hand": true,
-   "words": [
-    "note",
-    "notes",
-    "bill",
-    "bills",
-    "banknote",
-    "dollar",
-    "rupee",
-    "noat"
-   ]
-  },
-  {
-   "name": "blend/banknote__blue",
-   "file": "blend/things/banknote__blue.glb",
-   "family": "things",
-   "size": [
-    0.32,
-    0.16,
-    0.01
-   ],
-   "tris": 288,
-   "kb": 8.9,
-   "thing": "banknote",
-   "variant": "blue",
-   "what": "blue banknote (a few banknotes fanned out (label = $ / Rs))",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": true,
-   "words": [
-    "note",
-    "notes",
-    "bill",
-    "bills",
-    "banknote",
-    "dollar",
-    "rupee",
-    "noat"
-   ]
-  },
-  {
    "name": "blend/gift_box__red",
    "file": "blend/things/gift_box__red.glb",
    "family": "things",
    "size": [
-    0.3,
+    0.27,
     0.32,
-    0.26
+    0.24
    ],
-   "tris": 996,
-   "kb": 16.8,
+   "tris": 804,
+   "kb": 15.0,
    "thing": "gift_box",
    "variant": "red",
    "what": "red gift box (wrapped gift box with a ribbon)",
@@ -9894,12 +9975,12 @@
    "file": "blend/things/gift_box__blue.glb",
    "family": "things",
    "size": [
-    0.3,
+    0.27,
     0.32,
-    0.26
+    0.24
    ],
-   "tris": 996,
-   "kb": 16.8,
+   "tris": 804,
+   "kb": 15.0,
    "thing": "gift_box",
    "variant": "blue",
    "what": "blue gift box (wrapped gift box with a ribbon)",
@@ -9922,12 +10003,12 @@
    "file": "blend/things/gift_box__green.glb",
    "family": "things",
    "size": [
-    0.3,
+    0.27,
     0.32,
-    0.26
+    0.24
    ],
-   "tris": 996,
-   "kb": 16.8,
+   "tris": 804,
+   "kb": 15.0,
    "thing": "gift_box",
    "variant": "green",
    "what": "green gift box (wrapped gift box with a ribbon)",
@@ -9950,12 +10031,12 @@
    "file": "blend/things/gift_box__gold.glb",
    "family": "things",
    "size": [
-    0.3,
+    0.27,
     0.32,
-    0.26
+    0.24
    ],
-   "tris": 996,
-   "kb": 16.8,
+   "tris": 804,
+   "kb": 15.0,
    "thing": "gift_box",
    "variant": "gold",
    "what": "gold gift box (wrapped gift box with a ribbon)",
@@ -9978,12 +10059,12 @@
    "file": "blend/things/packet__red.glb",
    "family": "things",
    "size": [
-    0.18,
+    0.17,
     0.26,
-    0.05
+    0.06
    ],
-   "tris": 216,
-   "kb": 6.8,
+   "tris": 1012,
+   "kb": 21.6,
    "thing": "packet",
    "variant": "red",
    "what": "red packet (product packet (label = the product))",
@@ -10005,12 +10086,12 @@
    "file": "blend/things/packet__blue.glb",
    "family": "things",
    "size": [
-    0.18,
+    0.17,
     0.26,
-    0.05
+    0.06
    ],
-   "tris": 216,
-   "kb": 6.8,
+   "tris": 1012,
+   "kb": 21.6,
    "thing": "packet",
    "variant": "blue",
    "what": "blue packet (product packet (label = the product))",
@@ -10032,12 +10113,12 @@
    "file": "blend/things/packet__yellow.glb",
    "family": "things",
    "size": [
-    0.18,
+    0.17,
     0.26,
-    0.05
+    0.06
    ],
-   "tris": 216,
-   "kb": 6.8,
+   "tris": 1012,
+   "kb": 21.6,
    "thing": "packet",
    "variant": "yellow",
    "what": "yellow packet (product packet (label = the product))",
@@ -10063,8 +10144,8 @@
     0.09,
     0.0
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 404,
+   "kb": 10.5,
    "thing": "ticket",
    "variant": "pink",
    "what": "pink ticket (ticket / token / receipt / lottery slip (label = text))",
@@ -10094,8 +10175,8 @@
     0.09,
     0.0
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 404,
+   "kb": 10.5,
    "thing": "ticket",
    "variant": "yellow",
    "what": "yellow ticket (ticket / token / receipt / lottery slip (label = text))",
@@ -10125,8 +10206,8 @@
     0.09,
     0.0
    ],
-   "tris": 120,
-   "kb": 5.7,
+   "tris": 404,
+   "kb": 10.5,
    "thing": "ticket",
    "variant": "blue",
    "what": "blue ticket (ticket / token / receipt / lottery slip (label = text))",
@@ -10148,97 +10229,16 @@
    ]
   },
   {
-   "name": "blend/bank_card__blue",
-   "file": "blend/things/bank_card__blue.glb",
-   "family": "things",
-   "size": [
-    0.17,
-    0.11,
-    0.0
-   ],
-   "tris": 216,
-   "kb": 7.2,
-   "thing": "bank_card",
-   "variant": "blue",
-   "what": "blue bank card (bank / credit / ID card)",
-   "tags": [
-    "thing",
-    "blue"
-   ],
-   "hand": true,
-   "words": [
-    "card",
-    "cards",
-    "debit",
-    "credit",
-    "atm"
-   ]
-  },
-  {
-   "name": "blend/bank_card__black",
-   "file": "blend/things/bank_card__black.glb",
-   "family": "things",
-   "size": [
-    0.17,
-    0.11,
-    0.0
-   ],
-   "tris": 216,
-   "kb": 7.2,
-   "thing": "bank_card",
-   "variant": "black",
-   "what": "black bank card (bank / credit / ID card)",
-   "tags": [
-    "thing",
-    "black"
-   ],
-   "hand": true,
-   "words": [
-    "card",
-    "cards",
-    "debit",
-    "credit",
-    "atm"
-   ]
-  },
-  {
-   "name": "blend/bank_card__gold",
-   "file": "blend/things/bank_card__gold.glb",
-   "family": "things",
-   "size": [
-    0.17,
-    0.11,
-    0.0
-   ],
-   "tris": 216,
-   "kb": 7.2,
-   "thing": "bank_card",
-   "variant": "gold",
-   "what": "gold bank card (bank / credit / ID card)",
-   "tags": [
-    "thing",
-    "gold"
-   ],
-   "hand": true,
-   "words": [
-    "card",
-    "cards",
-    "debit",
-    "credit",
-    "atm"
-   ]
-  },
-  {
    "name": "blend/garland__marigold",
    "file": "blend/things/garland__marigold.glb",
    "family": "things",
    "size": [
-    0.36,
+    0.33,
     0.42,
     0.06
    ],
-   "tris": 1984,
-   "kb": 29.2,
+   "tris": 5426,
+   "kb": 159.3,
    "thing": "garland",
    "variant": "marigold",
    "what": "marigold garland (marigold flower garland (mala))",
@@ -10265,12 +10265,12 @@
    "file": "blend/things/garland__rose.glb",
    "family": "things",
    "size": [
-    0.36,
+    0.33,
     0.42,
     0.06
    ],
-   "tris": 1984,
-   "kb": 29.2,
+   "tris": 5426,
+   "kb": 159.3,
    "thing": "garland",
    "variant": "rose",
    "what": "rose garland (marigold flower garland (mala))",
@@ -10297,12 +10297,12 @@
    "file": "blend/things/garland__white.glb",
    "family": "things",
    "size": [
-    0.36,
+    0.33,
     0.42,
     0.06
    ],
-   "tris": 1984,
-   "kb": 29.3,
+   "tris": 5426,
+   "kb": 159.3,
    "thing": "garland",
    "variant": "white",
    "what": "white garland (marigold flower garland (mala))",
@@ -10333,8 +10333,8 @@
     0.11,
     0.08
    ],
-   "tris": 552,
-   "kb": 14.6,
+   "tris": 232,
+   "kb": 8.5,
    "thing": "chai_glass",
    "variant": "chai",
    "what": "chai chai glass (glass of chai / cup of tea or coffee)",
@@ -10361,8 +10361,8 @@
     0.11,
     0.08
    ],
-   "tris": 552,
-   "kb": 14.6,
+   "tris": 232,
+   "kb": 8.5,
    "thing": "chai_glass",
    "variant": "coffee",
    "what": "coffee chai glass (glass of chai / cup of tea or coffee)",
@@ -10389,8 +10389,8 @@
     0.11,
     0.08
    ],
-   "tris": 552,
-   "kb": 14.6,
+   "tris": 232,
+   "kb": 8.5,
    "thing": "chai_glass",
    "variant": "water",
    "what": "water chai glass (glass of chai / cup of tea or coffee)",
@@ -10413,12 +10413,12 @@
    "file": "blend/things/book__red.glb",
    "family": "things",
    "size": [
-    0.22,
+    0.21,
     0.29,
     0.05
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 864,
+   "kb": 22.2,
    "thing": "book",
    "variant": "red",
    "what": "red book (book / ledger / diary (label = title))",
@@ -10444,12 +10444,12 @@
    "file": "blend/things/book__blue.glb",
    "family": "things",
    "size": [
-    0.22,
+    0.21,
     0.29,
     0.05
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 864,
+   "kb": 22.2,
    "thing": "book",
    "variant": "blue",
    "what": "blue book (book / ledger / diary (label = title))",
@@ -10475,12 +10475,12 @@
    "file": "blend/things/book__green.glb",
    "family": "things",
    "size": [
-    0.22,
+    0.21,
     0.29,
     0.05
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 864,
+   "kb": 22.2,
    "thing": "book",
    "variant": "green",
    "what": "green book (book / ledger / diary (label = title))",
@@ -10506,12 +10506,12 @@
    "file": "blend/things/book__brown.glb",
    "family": "things",
    "size": [
-    0.22,
+    0.21,
     0.29,
     0.05
    ],
-   "tris": 216,
-   "kb": 7.4,
+   "tris": 864,
+   "kb": 22.2,
    "thing": "book",
    "variant": "brown",
    "what": "brown book (book / ledger / diary (label = title))",
@@ -10537,12 +10537,12 @@
    "file": "blend/things/shopping_cart__steel.glb",
    "family": "things",
    "size": [
-    1.02,
+    1.08,
     1.1,
-    0.66
+    0.6
    ],
-   "tris": 1352,
-   "kb": 29.4,
+   "tris": 2664,
+   "kb": 42.6,
    "thing": "shopping_cart",
    "variant": "steel",
    "what": "steel shopping cart (shopping cart / trolley)",
@@ -10564,12 +10564,12 @@
    "file": "blend/things/shopping_cart__red.glb",
    "family": "things",
    "size": [
-    1.02,
+    1.08,
     1.1,
-    0.66
+    0.6
    ],
-   "tris": 1352,
-   "kb": 29.4,
+   "tris": 2664,
+   "kb": 42.8,
    "thing": "shopping_cart",
    "variant": "red",
    "what": "red shopping cart (shopping cart / trolley)",
@@ -10591,12 +10591,12 @@
    "file": "blend/things/shopping_cart__blue.glb",
    "family": "things",
    "size": [
-    1.02,
+    1.08,
     1.1,
-    0.66
+    0.6
    ],
-   "tris": 1352,
-   "kb": 29.4,
+   "tris": 2664,
+   "kb": 42.8,
    "thing": "shopping_cart",
    "variant": "blue",
    "what": "blue shopping cart (shopping cart / trolley)",
@@ -10618,12 +10618,12 @@
    "file": "blend/things/pachinko__pink.glb",
    "family": "things",
    "size": [
-    0.8,
+    0.82,
     1.95,
     0.71
    ],
-   "tris": 3012,
-   "kb": 42.2,
+   "tris": 6114,
+   "kb": 86.2,
    "thing": "pachinko",
    "variant": "pink",
    "what": "pink pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -10643,12 +10643,12 @@
    "file": "blend/things/pachinko__gold.glb",
    "family": "things",
    "size": [
-    0.8,
+    0.82,
     1.95,
     0.71
    ],
-   "tris": 3012,
-   "kb": 42.3,
+   "tris": 6114,
+   "kb": 86.3,
    "thing": "pachinko",
    "variant": "gold",
    "what": "gold pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -10668,12 +10668,12 @@
    "file": "blend/things/pachinko__blue.glb",
    "family": "things",
    "size": [
-    0.8,
+    0.82,
     1.95,
     0.71
    ],
-   "tris": 3012,
-   "kb": 42.3,
+   "tris": 6114,
+   "kb": 86.2,
    "thing": "pachinko",
    "variant": "blue",
    "what": "blue pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -10693,12 +10693,12 @@
    "file": "blend/things/cubicle__grey.glb",
    "family": "things",
    "size": [
-    1.7,
+    1.73,
     1.35,
-    0.88
+    0.9
    ],
-   "tris": 540,
-   "kb": 14.8,
+   "tris": 2800,
+   "kb": 52.4,
    "thing": "cubicle",
    "variant": "grey",
    "what": "grey cubicle (office cubicle: partition walls, desk, computer)",
@@ -10717,12 +10717,12 @@
    "file": "blend/things/cubicle__blue.glb",
    "family": "things",
    "size": [
-    1.7,
+    1.73,
     1.35,
-    0.88
+    0.9
    ],
-   "tris": 540,
-   "kb": 14.8,
+   "tris": 2800,
+   "kb": 52.4,
    "thing": "cubicle",
    "variant": "blue",
    "what": "blue cubicle (office cubicle: partition walls, desk, computer)",
@@ -10741,12 +10741,12 @@
    "file": "blend/things/cubicle__beige.glb",
    "family": "things",
    "size": [
-    1.7,
+    1.73,
     1.35,
-    0.88
+    0.9
    ],
-   "tris": 540,
-   "kb": 14.8,
+   "tris": 2800,
+   "kb": 52.4,
    "thing": "cubicle",
    "variant": "beige",
    "what": "beige cubicle (office cubicle: partition walls, desk, computer)",
@@ -10765,12 +10765,12 @@
    "file": "blend/things/vending_machine__red.glb",
    "family": "things",
    "size": [
-    0.95,
+    0.98,
     1.85,
     0.77
    ],
-   "tris": 5844,
-   "kb": 106.4,
+   "tris": 13212,
+   "kb": 175.9,
    "thing": "vending_machine",
    "variant": "red",
    "what": "red vending machine (glowing drinks vending machine)",
@@ -10788,12 +10788,12 @@
    "file": "blend/things/vending_machine__blue.glb",
    "family": "things",
    "size": [
-    0.95,
+    0.98,
     1.85,
     0.77
    ],
-   "tris": 5844,
-   "kb": 106.4,
+   "tris": 13212,
+   "kb": 175.7,
    "thing": "vending_machine",
    "variant": "blue",
    "what": "blue vending machine (glowing drinks vending machine)",
@@ -10811,12 +10811,12 @@
    "file": "blend/things/maneki_neko__white.glb",
    "family": "things",
    "size": [
-    0.29,
+    0.32,
     0.5,
-    0.24
+    0.27
    ],
-   "tris": 1156,
-   "kb": 18.7,
+   "tris": 2352,
+   "kb": 27.6,
    "thing": "maneki_neko",
    "variant": "white",
    "what": "white maneki neko (lucky waving cat figurine)",
@@ -10835,12 +10835,12 @@
    "file": "blend/things/maneki_neko__gold.glb",
    "family": "things",
    "size": [
-    0.29,
+    0.32,
     0.5,
-    0.24
+    0.27
    ],
-   "tris": 1156,
-   "kb": 18.6,
+   "tris": 2352,
+   "kb": 27.7,
    "thing": "maneki_neko",
    "variant": "gold",
    "what": "gold maneki neko (lucky waving cat figurine)",
@@ -10859,12 +10859,12 @@
    "file": "blend/things/maneki_neko__black.glb",
    "family": "things",
    "size": [
-    0.29,
+    0.32,
     0.5,
-    0.24
+    0.27
    ],
-   "tris": 1156,
-   "kb": 18.7,
+   "tris": 2352,
+   "kb": 27.6,
    "thing": "maneki_neko",
    "variant": "black",
    "what": "black maneki neko (lucky waving cat figurine)",

@@ -1,4 +1,82 @@
 {
+ "safe": [
+  "blend/safe__green",
+  "blend/safe__black",
+  "blend/safe__red"
+ ],
+ "vault_door": [
+  "blend/vault_door__steel",
+  "blend/vault_door__gold",
+  "blend/vault_door__dark"
+ ],
+ "deposit_wall": [
+  "blend/deposit_wall__steel",
+  "blend/deposit_wall__brass",
+  "blend/deposit_wall__dark"
+ ],
+ "teller_counter": [
+  "blend/teller_counter__wood",
+  "blend/teller_counter__marble",
+  "blend/teller_counter__modern"
+ ],
+ "money_bag": [
+  "blend/money_bag__jute",
+  "blend/money_bag__rupee",
+  "blend/money_bag__gold"
+ ],
+ "padlock": [
+  "blend/padlock__brass",
+  "blend/padlock__steel",
+  "blend/padlock__red"
+ ],
+ "bolt": [
+  "blend/bolt__iron",
+  "blend/bolt__brass",
+  "blend/bolt__rust"
+ ],
+ "cash": [
+  "blend/cash__rupee",
+  "blend/cash__dollar",
+  "blend/cash__gold"
+ ],
+ "coin": [
+  "blend/coin__gold",
+  "blend/coin__silver",
+  "blend/coin__copper"
+ ],
+ "key": [
+  "blend/key__gold",
+  "blend/key__steel",
+  "blend/key__rust"
+ ],
+ "banknote": [
+  "blend/banknote__green",
+  "blend/banknote__pink",
+  "blend/banknote__blue"
+ ],
+ "bank_card": [
+  "blend/bank_card__blue",
+  "blend/bank_card__black",
+  "blend/bank_card__gold"
+ ],
+ "crates": [
+  "blend/crates__wood",
+  "blend/crates__parcel",
+  "blend/crates__army",
+  "blend/crates__fruit"
+ ],
+ "drum": [
+  "blend/drum__red",
+  "blend/drum__blue",
+  "blend/drum__rust",
+  "blend/drum__green"
+ ],
+ "barrel_oil": [
+  "blend/barrel_oil__red",
+  "blend/barrel_oil__blue",
+  "blend/barrel_oil__rust",
+  "blend/barrel_oil__green"
+ ],
  "pile": [
   "blend/pile__grain",
   "blend/pile__coal",
@@ -10,12 +88,6 @@
   "blend/sacks__white",
   "blend/sacks__green",
   "blend/sacks__flour"
- ],
- "crates": [
-  "blend/crates__wood",
-  "blend/crates__parcel",
-  "blend/crates__army",
-  "blend/crates__fruit"
  ],
  "basket": [
   "blend/basket__fruit",
@@ -44,18 +116,6 @@
   "blend/press__green",
   "blend/press__red"
  ],
- "drum": [
-  "blend/drum__red",
-  "blend/drum__blue",
-  "blend/drum__rust",
-  "blend/drum__green"
- ],
- "barrel_oil": [
-  "blend/barrel_oil__red",
-  "blend/barrel_oil__blue",
-  "blend/barrel_oil__rust",
-  "blend/barrel_oil__green"
- ],
  "pots": [
   "blend/pots__clay",
   "blend/pots__brass",
@@ -81,11 +141,6 @@
   "blend/bricks__red",
   "blend/bricks__yellow",
   "blend/bricks__grey"
- ],
- "cash": [
-  "blend/cash__rupee",
-  "blend/cash__dollar",
-  "blend/cash__gold"
  ],
  "board": [
   "blend/board__white",
@@ -130,11 +185,6 @@
   "blend/truck__blue",
   "blend/truck__red"
  ],
- "safe": [
-  "blend/safe__green",
-  "blend/safe__black",
-  "blend/safe__red"
- ],
  "desk": [
   "blend/desk__wood",
   "blend/desk__office",
@@ -155,40 +205,10 @@
   "blend/rope__blue",
   "blend/rope__red"
  ],
- "vault_door": [
-  "blend/vault_door__steel",
-  "blend/vault_door__gold",
-  "blend/vault_door__dark"
- ],
  "clock": [
   "blend/clock__wood",
   "blend/clock__red",
   "blend/clock__gold"
- ],
- "bolt": [
-  "blend/bolt__iron",
-  "blend/bolt__brass",
-  "blend/bolt__rust"
- ],
- "money_bag": [
-  "blend/money_bag__jute",
-  "blend/money_bag__rupee",
-  "blend/money_bag__gold"
- ],
- "padlock": [
-  "blend/padlock__brass",
-  "blend/padlock__steel",
-  "blend/padlock__red"
- ],
- "teller_counter": [
-  "blend/teller_counter__wood",
-  "blend/teller_counter__marble",
-  "blend/teller_counter__modern"
- ],
- "deposit_wall": [
-  "blend/deposit_wall__steel",
-  "blend/deposit_wall__brass",
-  "blend/deposit_wall__dark"
  ],
  "wheel": [
   "blend/wheel__wood",
@@ -340,21 +360,6 @@
   "blend/envelope__brown",
   "blend/envelope__red"
  ],
- "key": [
-  "blend/key__gold",
-  "blend/key__steel",
-  "blend/key__rust"
- ],
- "coin": [
-  "blend/coin__gold",
-  "blend/coin__silver",
-  "blend/coin__copper"
- ],
- "banknote": [
-  "blend/banknote__green",
-  "blend/banknote__pink",
-  "blend/banknote__blue"
- ],
  "gift_box": [
   "blend/gift_box__red",
   "blend/gift_box__blue",
@@ -370,11 +375,6 @@
   "blend/ticket__pink",
   "blend/ticket__yellow",
   "blend/ticket__blue"
- ],
- "bank_card": [
-  "blend/bank_card__blue",
-  "blend/bank_card__black",
-  "blend/bank_card__gold"
  ],
  "garland": [
   "blend/garland__marigold",

@@ -4,12 +4,12 @@
   "file": "blend/road/car_hatch_red.glb",
   "family": "road",
   "size": [
-   3.52,
-   1.6,
-   1.86
+   3.62,
+   1.63,
+   1.96
   ],
-  "tris": 2884,
-  "kb": 58.9,
+  "tris": 34124,
+  "kb": 359.4,
   "thing": "car",
   "what": "small red hatchback car",
   "tags": [
@@ -35,12 +35,12 @@
   "file": "blend/road/car_hatch_teal.glb",
   "family": "road",
   "size": [
-   3.52,
-   1.6,
-   1.86
+   3.62,
+   1.63,
+   1.96
   ],
-  "tris": 2884,
-  "kb": 58.9,
+  "tris": 36144,
+  "kb": 386.1,
   "thing": "car",
   "what": "teal hatchback car",
   "tags": [
@@ -66,12 +66,12 @@
   "file": "blend/road/car_sedan_blue.glb",
   "family": "road",
   "size": [
-   4.42,
-   1.6,
-   1.86
+   4.52,
+   1.54,
+   2.0
   ],
-  "tris": 2884,
-  "kb": 58.0,
+  "tris": 35188,
+  "kb": 372.6,
   "thing": "car",
   "what": "blue sedan car",
   "tags": [
@@ -97,12 +97,12 @@
   "file": "blend/road/car_taxi_yellow.glb",
   "family": "road",
   "size": [
-   4.32,
-   1.82,
-   1.86
+   4.42,
+   1.79,
+   2.0
   ],
-  "tris": 3100,
-  "kb": 63.8,
+  "tris": 36368,
+  "kb": 382.0,
   "thing": "car",
   "what": "yellow taxi with roof sign",
   "tags": [
@@ -128,12 +128,12 @@
   "file": "blend/road/car_police.glb",
   "family": "road",
   "size": [
-   4.42,
-   1.76,
-   1.86
+   4.62,
+   1.71,
+   2.0
   ],
-  "tris": 3208,
-  "kb": 67.1,
+  "tris": 34424,
+  "kb": 380.8,
   "thing": "car",
   "what": "white police car, blue stripe, siren lights",
   "tags": [
@@ -158,12 +158,12 @@
   "file": "blend/road/car_vintage_red.glb",
   "family": "road",
   "size": [
-   4.12,
-   1.73,
-   1.86
+   4.37,
+   1.71,
+   1.9
   ],
-  "tris": 2884,
-  "kb": 58.8,
+  "tris": 33642,
+  "kb": 322.3,
   "thing": "car",
   "what": "1930s-40s rounded red car",
   "tags": [
@@ -189,12 +189,12 @@
   "file": "blend/road/van_white.glb",
   "family": "road",
   "size": [
-   4.72,
-   2.16,
-   1.86
+   4.92,
+   2.23,
+   1.98
   ],
-  "tris": 2884,
-  "kb": 59.1,
+  "tris": 34962,
+  "kb": 365.8,
   "thing": "van",
   "what": "white delivery van",
   "tags": [
@@ -216,12 +216,12 @@
   "file": "blend/road/van_yellow.glb",
   "family": "road",
   "size": [
-   4.72,
-   2.16,
-   1.86
+   4.92,
+   2.23,
+   1.98
   ],
-  "tris": 2992,
-  "kb": 62.4,
+  "tris": 35348,
+  "kb": 372.1,
   "thing": "van",
   "what": "yellow work van",
   "tags": [
@@ -242,12 +242,12 @@
   "file": "blend/road/bus_red.glb",
   "family": "road",
   "size": [
-   9.06,
-   3.14,
-   2.62
+   9.45,
+   3.21,
+   2.81
   ],
-  "tris": 3168,
-  "kb": 52.0,
+  "tris": 39338,
+  "kb": 409.8,
   "thing": "bus",
   "what": "red city bus with lit destination sign",
   "tags": [
@@ -268,12 +268,12 @@
   "file": "blend/road/bus_blue.glb",
   "family": "road",
   "size": [
-   9.06,
-   3.14,
-   2.62
+   9.45,
+   3.21,
+   2.81
   ],
-  "tris": 3272,
-  "kb": 53.1,
+  "tris": 39226,
+  "kb": 408.6,
   "thing": "bus",
   "what": "blue bus",
   "tags": [
@@ -293,12 +293,12 @@
   "file": "blend/road/bike_black.glb",
   "family": "road",
   "size": [
-   1.81,
-   0.98,
+   1.86,
+   0.99,
    0.5
   ],
-  "tris": 976,
-  "kb": 16.6,
+  "tris": 11750,
+  "kb": 147.1,
   "thing": "bike",
   "what": "black city bicycle",
   "tags": [
@@ -320,12 +320,12 @@
   "file": "blend/road/bike_basket.glb",
   "family": "road",
   "size": [
-   1.81,
-   0.98,
+   1.86,
+   0.99,
    0.5
   ],
-  "tris": 1084,
-  "kb": 19.9,
+  "tris": 15058,
+  "kb": 185.3,
   "thing": "bike",
   "what": "green bicycle with a front basket",
   "tags": [

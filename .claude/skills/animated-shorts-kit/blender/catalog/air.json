@@ -4,12 +4,12 @@
   "file": "blend/air/plane_triplane_red.glb",
   "family": "air",
   "size": [
-   4.51,
-   2.7,
+   4.93,
+   2.74,
    7.2
   ],
-  "tris": 6260,
-  "kb": 106.3,
+  "tris": 39414,
+  "kb": 410.1,
   "thing": "plane",
   "what": "red WW1 triplane (the Red Baron's), three red wings",
   "tags": [
@@ -37,12 +37,12 @@
   "file": "blend/air/plane_biplane_green.glb",
   "family": "air",
   "size": [
-   4.51,
-   2.55,
+   4.93,
+   2.63,
    8.0
   ],
-  "tris": 5728,
-  "kb": 97.0,
+  "tris": 38976,
+  "kb": 423.4,
   "thing": "plane",
   "what": "olive British biplane with red-white-blue roundels",
   "tags": [
@@ -70,12 +70,12 @@
   "file": "blend/air/plane_biplane_tan.glb",
   "family": "air",
   "size": [
-   4.51,
-   2.55,
+   4.93,
+   2.63,
    8.0
   ],
-  "tris": 5728,
-  "kb": 97.0,
+  "tris": 38160,
+  "kb": 410.1,
   "thing": "plane",
   "what": "tan French biplane, tricolour roundels",
   "tags": [
@@ -103,12 +103,12 @@
   "file": "blend/air/plane_biplane_blue.glb",
   "family": "air",
   "size": [
-   4.51,
-   2.55,
+   4.93,
+   2.63,
    8.0
   ],
-  "tris": 5728,
-  "kb": 96.6,
+  "tris": 39288,
+  "kb": 427.7,
   "thing": "plane",
   "what": "blue and cream biplane",
   "tags": [
@@ -136,12 +136,12 @@
   "file": "blend/air/capsule_vostok.glb",
   "family": "air",
   "size": [
-   2.58,
-   3.0,
-   2.58
+   2.61,
+   3.17,
+   2.61
   ],
-  "tris": 2804,
-  "kb": 38.1,
+  "tris": 13058,
+  "kb": 138.8,
   "thing": "capsule",
   "what": "round green space capsule with a porthole",
   "tags": [
@@ -163,12 +163,12 @@
   "file": "blend/air/capsule_scorched.glb",
   "family": "air",
   "size": [
-   2.58,
-   3.0,
-   2.58
+   2.61,
+   3.16,
+   2.55
   ],
-  "tris": 3764,
-  "kb": 48.5,
+  "tris": 13042,
+  "kb": 156.8,
   "thing": "capsule",
   "what": "landed capsule, scorched heat shield",
   "tags": [
@@ -190,12 +190,12 @@
   "file": "blend/air/rocket_white_red.glb",
   "family": "air",
   "size": [
-   3.6,
-   11.0,
-   3.6
+   3.72,
+   11.24,
+   3.72
   ],
-  "tris": 1996,
-  "kb": 40.6,
+  "tris": 27556,
+  "kb": 307.6,
   "thing": "rocket",
   "what": "white and red space rocket with fins",
   "tags": [
@@ -217,12 +217,12 @@
   "file": "blend/air/heli_red_white.glb",
   "family": "air",
   "size": [
-   8.06,
-   2.89,
-   6.81
+   8.36,
+   2.93,
+   6.87
   ],
-  "tris": 2236,
-  "kb": 35.2,
+  "tris": 27060,
+  "kb": 294.1,
   "thing": "heli",
   "what": "red rescue helicopter",
   "tags": [
@@ -244,12 +244,12 @@
   "file": "blend/air/bomber_silver.glb",
   "family": "air",
   "size": [
-   12.48,
-   2.95,
+   12.47,
+   3.28,
    18.0
   ],
-  "tris": 4824,
-  "kb": 67.9,
+  "tris": 59102,
+  "kb": 641.2,
   "thing": "bomber",
   "what": "big silver four-engine bomber, US AIR FORCE",
   "tags": [

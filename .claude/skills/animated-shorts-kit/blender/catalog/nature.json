@@ -4,12 +4,12 @@
   "file": "blend/nature/pine_small.glb",
   "family": "nature",
   "size": [
-   2.12,
+   2.13,
    4.59,
-   2.12
+   2.29
   ],
-  "tris": 196,
-  "kb": 7.8,
+  "tris": 920,
+  "kb": 35.6,
   "thing": "pine",
   "what": "green pine tree 4.5 m",
   "tags": [
@@ -33,12 +33,12 @@
   "file": "blend/nature/pine_snow_small.glb",
   "family": "nature",
   "size": [
-   2.12,
+   2.16,
    4.59,
-   2.11
+   2.07
   ],
-  "tris": 356,
-  "kb": 12.1,
+  "tris": 5160,
+  "kb": 69.1,
   "thing": "pine",
   "what": "snowy pine tree 4.5 m, snow on every tier",
   "tags": [
@@ -64,12 +64,12 @@
   "file": "blend/nature/pine_mid.glb",
   "family": "nature",
   "size": [
-   3.3,
+   3.47,
    7.14,
-   3.29
+   3.55
   ],
-  "tris": 196,
-  "kb": 7.8,
+  "tris": 1100,
+  "kb": 40.6,
   "thing": "pine",
   "what": "green pine tree 7.0 m",
   "tags": [
@@ -93,12 +93,12 @@
   "file": "blend/nature/pine_snow_mid.glb",
   "family": "nature",
   "size": [
-   3.28,
+   3.51,
    7.14,
-   3.3
+   3.07
   ],
-  "tris": 356,
-  "kb": 11.9,
+  "tris": 5720,
+  "kb": 74.0,
   "thing": "pine",
   "what": "snowy pine tree 7.0 m, snow on every tier",
   "tags": [
@@ -124,12 +124,12 @@
   "file": "blend/nature/pine_tall.glb",
   "family": "nature",
   "size": [
-   4.71,
+   5.09,
    10.2,
-   4.69
+   5.07
   ],
-  "tris": 196,
-  "kb": 7.8,
+  "tris": 1212,
+  "kb": 41.6,
   "thing": "pine",
   "what": "green pine tree 10.0 m",
   "tags": [
@@ -153,12 +153,12 @@
   "file": "blend/nature/pine_snow_tall.glb",
   "family": "nature",
   "size": [
-   4.68,
+   5.05,
    10.2,
-   4.72
+   4.86
   ],
-  "tris": 356,
-  "kb": 12.0,
+  "tris": 6212,
+  "kb": 79.8,
   "thing": "pine",
   "what": "snowy pine tree 10.0 m, snow on every tier",
   "tags": [
@@ -184,12 +184,12 @@
   "file": "blend/nature/tree_oak_green.glb",
   "family": "nature",
   "size": [
-   3.13,
+   3.38,
    5.13,
-   3.15
+   3.03
   ],
-  "tris": 1468,
-  "kb": 21.2,
+  "tris": 8225,
+  "kb": 90.5,
   "thing": "tree",
   "what": "round green leafy tree",
   "tags": [
@@ -214,12 +214,12 @@
   "file": "blend/nature/tree_oak_dark.glb",
   "family": "nature",
   "size": [
-   3.53,
+   3.59,
    5.89,
-   3.21
+   2.95
   ],
-  "tris": 1468,
-  "kb": 21.4,
+  "tris": 9598,
+  "kb": 104.5,
   "thing": "tree",
   "what": "big dark-green leafy tree",
   "tags": [
@@ -243,12 +243,12 @@
   "file": "blend/nature/tree_autumn_orange.glb",
   "family": "nature",
   "size": [
-   3.52,
+   3.8,
    4.77,
-   2.79
+   2.67
   ],
-  "tris": 1468,
-  "kb": 21.3,
+  "tris": 8310,
+  "kb": 115.9,
   "thing": "tree",
   "what": "autumn tree, orange leaves",
   "tags": [
@@ -272,12 +272,12 @@
   "file": "blend/nature/tree_autumn_yellow.glb",
   "family": "nature",
   "size": [
-   3.35,
+   3.44,
    4.83,
-   3.05
+   3.15
   ],
-  "tris": 1468,
-  "kb": 21.4,
+  "tris": 9665,
+  "kb": 124.3,
   "thing": "tree",
   "what": "autumn tree, yellow leaves",
   "tags": [
@@ -300,12 +300,12 @@
   "file": "blend/nature/tree_autumn_red.glb",
   "family": "nature",
   "size": [
-   2.75,
+   2.53,
    4.99,
-   3.49
+   3.54
   ],
-  "tris": 1468,
-  "kb": 21.3,
+  "tris": 8319,
+  "kb": 114.2,
   "thing": "tree",
   "what": "autumn tree, red leaves",
   "tags": [
@@ -328,12 +328,12 @@
   "file": "blend/nature/tree_birch.glb",
   "family": "nature",
   "size": [
-   2.82,
+   2.59,
    5.52,
-   2.84
+   2.61
   ],
-  "tris": 1136,
-  "kb": 19.4,
+  "tris": 9570,
+  "kb": 111.1,
   "thing": "tree",
   "what": "white birch tree",
   "tags": [
@@ -356,12 +356,12 @@
   "file": "blend/nature/tree_bare_winter.glb",
   "family": "nature",
   "size": [
-   2.26,
+   2.08,
    4.92,
-   2.63
+   2.42
   ],
-  "tris": 684,
-  "kb": 12.4,
+  "tris": 13962,
+  "kb": 136.7,
   "thing": "tree",
   "what": "bare winter tree with snow clumps",
   "tags": [
@@ -384,12 +384,12 @@
   "file": "blend/nature/bush_green.glb",
   "family": "nature",
   "size": [
-   1.31,
+   1.41,
    1.03,
-   1.33
+   1.39
   ],
-  "tris": 980,
-  "kb": 13.5,
+  "tris": 8164,
+  "kb": 79.5,
   "thing": "bush",
   "what": "round green bush",
   "tags": [
@@ -411,12 +411,12 @@
   "file": "blend/nature/bush_flowers.glb",
   "family": "nature",
   "size": [
-   1.42,
+   1.53,
    1.08,
-   1.5
+   1.54
   ],
-  "tris": 1412,
-  "kb": 20.4,
+  "tris": 9840,
+  "kb": 120.8,
   "thing": "bush",
   "what": "bush with red flowers",
   "tags": [
@@ -438,12 +438,12 @@
   "file": "blend/nature/bush_snow.glb",
   "family": "nature",
   "size": [
-   1.55,
+   1.67,
    1.02,
-   1.21
+   1.31
   ],
-  "tris": 980,
-  "kb": 13.5,
+  "tris": 10085,
+  "kb": 111.3,
   "thing": "bush",
   "what": "snow-covered bush",
   "tags": [
@@ -464,12 +464,12 @@
   "file": "blend/nature/rock_grey.glb",
   "family": "nature",
   "size": [
-   1.32,
+   1.37,
    0.58,
    1.29
   ],
-  "tris": 80,
-  "kb": 5.3,
+  "tris": 5749,
+  "kb": 59.9,
   "thing": "rock",
   "what": "grey boulder",
   "tags": [
@@ -492,12 +492,12 @@
   "file": "blend/nature/rock_pile.glb",
   "family": "nature",
   "size": [
-   1.61,
+   1.48,
    0.68,
-   1.62
+   1.5
   ],
-  "tris": 240,
-  "kb": 11.6,
+  "tris": 5488,
+  "kb": 55.1,
   "thing": "rock",
   "what": "pile of three rocks",
   "tags": [
@@ -520,12 +520,12 @@
   "file": "blend/nature/rock_snow.glb",
   "family": "nature",
   "size": [
-   1.54,
+   1.66,
    1.06,
-   1.33
+   1.3
   ],
-  "tris": 304,
-  "kb": 9.2,
+  "tris": 8846,
+  "kb": 75.9,
   "thing": "rock",
   "what": "boulder with a snow cap",
   "tags": [
@@ -547,12 +547,12 @@
   "file": "blend/nature/mound_snow.glb",
   "family": "nature",
   "size": [
-   6.0,
+   5.9,
    1.6,
-   4.0
+   3.87
   ],
-  "tris": 528,
-  "kb": 7.7,
+  "tris": 2500,
+  "kb": 33.1,
   "thing": "mound",
   "what": "smooth snow mound (hide a soldier in it)",
   "tags": [
@@ -576,12 +576,12 @@
   "file": "blend/nature/mound_dirt.glb",
   "family": "nature",
   "size": [
-   4.0,
+   3.68,
    1.2,
-   3.0
+   2.76
   ],
-  "tris": 528,
-  "kb": 7.7,
+  "tris": 3290,
+  "kb": 68.0,
   "thing": "mound",
   "what": "heap of dug dirt",
   "tags": [
@@ -605,12 +605,12 @@
   "file": "blend/nature/mound_sand.glb",
   "family": "nature",
   "size": [
-   4.0,
+   3.9,
    1.2,
-   3.0
+   2.86
   ],
-  "tris": 528,
-  "kb": 7.7,
+  "tris": 3984,
+  "kb": 52.1,
   "thing": "mound",
   "what": "sand heap",
   "tags": [
@@ -638,8 +638,8 @@
    39.32,
    91.58
   ],
-  "tris": 72,
-  "kb": 4.9,
+  "tris": 24056,
+  "kb": 344.1,
   "thing": "mountain",
   "what": "backdrop mountains with snowy peaks",
   "tags": [
@@ -666,8 +666,8 @@
    22.31,
    56.44
   ],
-  "tris": 36,
-  "kb": 2.8,
+  "tris": 32710,
+  "kb": 346.3,
   "thing": "mountain",
   "what": "green hills backdrop",
   "tags": [
@@ -690,12 +690,12 @@
   "file": "blend/nature/mountain_winter.glb",
   "family": "nature",
   "size": [
-   125.14,
+   127.35,
    30.32,
-   76.14
+   70.05
   ],
-  "tris": 72,
-  "kb": 4.9,
+  "tris": 32240,
+  "kb": 461.9,
   "thing": "mountain",
   "what": "white winter mountains backdrop",
   "tags": [
@@ -714,170 +714,6 @@
   ]
  },
  {
-  "name": "blend/cloud_white",
-  "file": "blend/nature/cloud_white.glb",
-  "family": "nature",
-  "size": [
-   9.22,
-   4.45,
-   4.4
-  ],
-  "tris": 1764,
-  "kb": 21.6,
-  "thing": "cloud",
-  "what": "puffy white cloud",
-  "tags": [
-   "day",
-   "sky"
-  ],
-  "hand": false,
-  "words": [
-   "cloud",
-   "clouds",
-   "badal",
-   "sky",
-   "cloud",
-   "white"
-  ]
- },
- {
-  "name": "blend/cloud_pink",
-  "file": "blend/nature/cloud_pink.glb",
-  "family": "nature",
-  "size": [
-   8.6,
-   4.47,
-   4.4
-  ],
-  "tris": 1764,
-  "kb": 21.6,
-  "thing": "cloud",
-  "what": "pink sunset cloud",
-  "tags": [
-   "sunset",
-   "golden",
-   "sky"
-  ],
-  "hand": false,
-  "words": [
-   "cloud",
-   "clouds",
-   "badal",
-   "sky",
-   "cloud",
-   "pink"
-  ]
- },
- {
-  "name": "blend/cloud_storm",
-  "file": "blend/nature/cloud_storm.glb",
-  "family": "nature",
-  "size": [
-   8.34,
-   4.57,
-   4.4
-  ],
-  "tris": 1764,
-  "kb": 21.7,
-  "thing": "cloud",
-  "what": "dark storm cloud",
-  "tags": [
-   "storm",
-   "rain",
-   "sky"
-  ],
-  "hand": false,
-  "words": [
-   "cloud",
-   "clouds",
-   "badal",
-   "sky",
-   "cloud",
-   "storm"
-  ]
- },
- {
-  "name": "blend/grass_tuft",
-  "file": "blend/nature/grass_tuft.glb",
-  "family": "nature",
-  "size": [
-   0.57,
-   0.48,
-   0.42
-  ],
-  "tris": 84,
-  "kb": 4.3,
-  "thing": "grass",
-  "what": "tuft of grass",
-  "tags": [
-   "day",
-   "countryside",
-   "field"
-  ],
-  "hand": false,
-  "words": [
-   "grass",
-   "ghaas",
-   "field",
-   "grass",
-   "tuft"
-  ]
- },
- {
-  "name": "blend/grass_flowers",
-  "file": "blend/nature/grass_flowers.glb",
-  "family": "nature",
-  "size": [
-   0.69,
-   0.57,
-   0.65
-  ],
-  "tris": 276,
-  "kb": 8.4,
-  "thing": "grass",
-  "what": "grass tuft with white flowers",
-  "tags": [
-   "day",
-   "meadow",
-   "spring"
-  ],
-  "hand": false,
-  "words": [
-   "grass",
-   "ghaas",
-   "field",
-   "grass",
-   "flowers"
-  ]
- },
- {
-  "name": "blend/grass_dry",
-  "file": "blend/nature/grass_dry.glb",
-  "family": "nature",
-  "size": [
-   0.55,
-   0.47,
-   0.76
-  ],
-  "tris": 84,
-  "kb": 4.3,
-  "thing": "grass",
-  "what": "dry yellow grass tuft",
-  "tags": [
-   "autumn",
-   "desert",
-   "golden"
-  ],
-  "hand": false,
-  "words": [
-   "grass",
-   "ghaas",
-   "field",
-   "grass",
-   "dry"
-  ]
- },
- {
   "name": "blend/hill_forest_green",
   "file": "blend/nature/hill_forest_green.glb",
   "family": "nature",
@@ -886,8 +722,8 @@
    22.32,
    34.5
   ],
-  "tris": 55588,
-  "kb": 412.6,
+  "tris": 56032,
+  "kb": 447.8,
   "thing": "hill",
   "what": "backdrop hill covered in round green trees (80 x 34 x 24 m)",
   "tags": [
@@ -914,12 +750,12 @@
   "file": "blend/nature/hill_forest_pine.glb",
   "family": "nature",
   "size": [
-   80.2,
+   84.2,
    28.19,
-   34.51
+   35.79
   ],
-  "tris": 46528,
-  "kb": 388.4,
+  "tris": 42146,
+  "kb": 609.5,
   "thing": "hill",
   "what": "backdrop hill covered in pine forest",
   "tags": [
@@ -950,8 +786,8 @@
    24.71,
    34.16
   ],
-  "tris": 54908,
-  "kb": 405.2,
+  "tris": 59506,
+  "kb": 477.1,
   "thing": "hill",
   "what": "backdrop hill of orange / yellow / red autumn trees",
   "tags": [
@@ -977,12 +813,12 @@
   "file": "blend/nature/hill_forest_snow.glb",
   "family": "nature",
   "size": [
-   80.66,
+   87.11,
    30.42,
-   35.15
+   37.24
   ],
-  "tris": 39808,
-  "kb": 330.6,
+  "tris": 54160,
+  "kb": 790.8,
   "thing": "hill",
   "what": "snowy backdrop hill with snow-capped pines",
   "tags": [
@@ -1009,12 +845,12 @@
   "file": "blend/nature/hill_meadow.glb",
   "family": "nature",
   "size": [
-   80.27,
+   73.85,
    16.68,
-   34.51
+   31.75
   ],
-  "tris": 14208,
-  "kb": 105.3,
+  "tris": 31148,
+  "kb": 408.0,
   "thing": "hill",
   "what": "low green meadow hill with a few trees",
   "tags": [
@@ -1039,12 +875,12 @@
   "file": "blend/nature/treeline_green.glb",
   "family": "nature",
   "size": [
-   41.15,
+   42.24,
    4.26,
-   10.76
+   9.9
   ],
-  "tris": 53408,
-  "kb": 412.4,
+  "tris": 54496,
+  "kb": 753.5,
   "thing": "treeline",
   "what": "line of round green trees 40 m (mid-ground)",
   "tags": [
@@ -1069,12 +905,12 @@
   "file": "blend/nature/treeline_pine.glb",
   "family": "nature",
   "size": [
-   41.48,
+   40.36,
    8.41,
-   10.68
+   11.32
   ],
-  "tris": 10528,
-  "kb": 84.1,
+  "tris": 45272,
+  "kb": 528.4,
   "thing": "treeline",
   "what": "line of pines 40 m (mid-ground)",
   "tags": [
@@ -1099,12 +935,12 @@
   "file": "blend/nature/treeline_snow.glb",
   "family": "nature",
   "size": [
-   41.45,
+   41.25,
    8.47,
-   10.44
+   11.28
   ],
-  "tris": 17728,
-  "kb": 147.5,
+  "tris": 39694,
+  "kb": 462.7,
   "thing": "treeline",
   "what": "line of snowy pines 40 m (mid-ground)",
   "tags": [
@@ -1120,6 +956,170 @@
    "jungle",
    "treeline",
    "snow"
+  ]
+ },
+ {
+  "name": "blend/cloud_white",
+  "file": "blend/nature/cloud_white.glb",
+  "family": "nature",
+  "size": [
+   9.96,
+   4.45,
+   4.75
+  ],
+  "tris": 10240,
+  "kb": 96.2,
+  "thing": "cloud",
+  "what": "puffy white cloud",
+  "tags": [
+   "day",
+   "sky"
+  ],
+  "hand": false,
+  "words": [
+   "cloud",
+   "clouds",
+   "badal",
+   "sky",
+   "cloud",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/cloud_pink",
+  "file": "blend/nature/cloud_pink.glb",
+  "family": "nature",
+  "size": [
+   9.29,
+   4.47,
+   4.75
+  ],
+  "tris": 11520,
+  "kb": 107.3,
+  "thing": "cloud",
+  "what": "pink sunset cloud",
+  "tags": [
+   "sunset",
+   "golden",
+   "sky"
+  ],
+  "hand": false,
+  "words": [
+   "cloud",
+   "clouds",
+   "badal",
+   "sky",
+   "cloud",
+   "pink"
+  ]
+ },
+ {
+  "name": "blend/cloud_storm",
+  "file": "blend/nature/cloud_storm.glb",
+  "family": "nature",
+  "size": [
+   9.01,
+   4.57,
+   4.75
+  ],
+  "tris": 10240,
+  "kb": 95.4,
+  "thing": "cloud",
+  "what": "dark storm cloud",
+  "tags": [
+   "storm",
+   "rain",
+   "sky"
+  ],
+  "hand": false,
+  "words": [
+   "cloud",
+   "clouds",
+   "badal",
+   "sky",
+   "cloud",
+   "storm"
+  ]
+ },
+ {
+  "name": "blend/grass_tuft",
+  "file": "blend/nature/grass_tuft.glb",
+  "family": "nature",
+  "size": [
+   0.57,
+   0.48,
+   0.42
+  ],
+  "tris": 780,
+  "kb": 11.4,
+  "thing": "grass",
+  "what": "tuft of grass",
+  "tags": [
+   "day",
+   "countryside",
+   "field"
+  ],
+  "hand": false,
+  "words": [
+   "grass",
+   "ghaas",
+   "field",
+   "grass",
+   "tuft"
+  ]
+ },
+ {
+  "name": "blend/grass_flowers",
+  "file": "blend/nature/grass_flowers.glb",
+  "family": "nature",
+  "size": [
+   0.69,
+   0.57,
+   0.65
+  ],
+  "tris": 1660,
+  "kb": 21.8,
+  "thing": "grass",
+  "what": "grass tuft with white flowers",
+  "tags": [
+   "day",
+   "meadow",
+   "spring"
+  ],
+  "hand": false,
+  "words": [
+   "grass",
+   "ghaas",
+   "field",
+   "grass",
+   "flowers"
+  ]
+ },
+ {
+  "name": "blend/grass_dry",
+  "file": "blend/nature/grass_dry.glb",
+  "family": "nature",
+  "size": [
+   0.55,
+   0.47,
+   0.76
+  ],
+  "tris": 1160,
+  "kb": 15.9,
+  "thing": "grass",
+  "what": "dry yellow grass tuft",
+  "tags": [
+   "autumn",
+   "desert",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "grass",
+   "ghaas",
+   "field",
+   "grass",
+   "dry"
   ]
  }
 ]

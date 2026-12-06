@@ -4,12 +4,12 @@
   "file": "blend/sea/boat_row_white.glb",
   "family": "sea",
   "size": [
-   4.2,
-   0.71,
+   4.52,
+   0.77,
    3.83
   ],
-  "tris": 2112,
-  "kb": 28.0,
+  "tris": 14052,
+  "kb": 195.8,
   "thing": "boat",
   "what": "small white rowing boat with oars",
   "tags": [
@@ -33,12 +33,12 @@
   "file": "blend/sea/boat_row_red.glb",
   "family": "sea",
   "size": [
-   4.2,
-   0.71,
+   4.52,
+   0.77,
    3.83
   ],
-  "tris": 2112,
-  "kb": 28.0,
+  "tris": 17172,
+  "kb": 257.1,
   "thing": "boat",
   "what": "red rowing boat",
   "tags": [
@@ -62,12 +62,12 @@
   "file": "blend/sea/boat_fishing_blue.glb",
   "family": "sea",
   "size": [
-   6.82,
-   2.78,
-   2.52
+   7.06,
+   2.98,
+   2.5
   ],
-  "tris": 2312,
-  "kb": 34.2,
+  "tris": 43610,
+  "kb": 522.1,
   "thing": "boat",
   "what": "blue fishing boat with a little wheelhouse",
   "tags": [
@@ -92,12 +92,12 @@
   "file": "blend/sea/boat_fishing_green.glb",
   "family": "sea",
   "size": [
-   6.82,
-   2.78,
-   2.52
+   7.06,
+   2.98,
+   2.5
   ],
-  "tris": 2312,
-  "kb": 34.2,
+  "tris": 44414,
+  "kb": 538.6,
   "thing": "boat",
   "what": "green fishing boat",
   "tags": [
@@ -120,12 +120,12 @@
   "file": "blend/sea/warship_grey.glb",
   "family": "sea",
   "size": [
-   18.2,
+   18.77,
    7.0,
-   2.85
+   2.76
   ],
-  "tris": 1316,
-  "kb": 28.3,
+  "tris": 54084,
+  "kb": 657.4,
   "thing": "warship",
   "what": "grey navy ship with two gun turrets",
   "tags": [
@@ -149,12 +149,12 @@
   "file": "blend/sea/warship_dark.glb",
   "family": "sea",
   "size": [
-   18.2,
+   18.77,
    7.0,
-   2.85
+   2.76
   ],
-  "tris": 1316,
-  "kb": 28.3,
+  "tris": 52884,
+  "kb": 635.3,
   "thing": "warship",
   "what": "dark grey destroyer",
   "tags": [
@@ -179,12 +179,12 @@
   "file": "blend/sea/buoy_red.glb",
   "family": "sea",
   "size": [
-   0.95,
-   2.03,
-   0.9
+   1.01,
+   2.18,
+   0.91
   ],
-  "tris": 520,
-  "kb": 16.1,
+  "tris": 7920,
+  "kb": 98.6,
   "thing": "buoy",
   "what": "red buoy with a little yellow flag",
   "tags": [
@@ -204,12 +204,12 @@
   "file": "blend/sea/buoy_yellow.glb",
   "family": "sea",
   "size": [
-   0.95,
-   2.03,
-   0.9
+   1.01,
+   2.18,
+   0.91
   ],
-  "tris": 520,
-  "kb": 16.1,
+  "tris": 7792,
+  "kb": 97.1,
   "thing": "buoy",
   "what": "yellow marker buoy",
   "tags": [
