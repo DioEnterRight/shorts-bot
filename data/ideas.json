@@ -1857,6 +1857,24 @@
       "video_id": "20261206-045600-en-the-deflation-spiral",
       "status": "produced",
       "created": "2026-12-06T06:41+05:30"
+    },
+    {
+      "canonical_en": "The Roman law of debt and 'An Arm and a Leg'",
+      "question": "In ancient Rome, what happened if you couldn't pay back a loan?",
+      "hook": "In ancient Rome, if you couldn't pay your debt, your creditors were legally allowed to cut you into pieces.",
+      "angle": "Explains the literal origin of the phrase 'an arm and a leg' through the Twelve Tables of Roman Law.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-075543-en-roman-debt-law",
+      "status": "produced",
+      "created": "2026-12-06T09:22+05:30"
     }
   ],
   "backlog": [
@@ -2339,6 +2357,118 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
+    },
+    {
+      "canonical_en": "The Green Goods Scam (Sawdust Swindle) of the 19th century",
+      "title": "The Perfect Crime Against Greedy People",
+      "question": "How did scammers sell bags of 'counterfeit' money that turned into sawdust?",
+      "hook": "He sold bags of 'perfect' fake money that turned into sawdust the moment you got home.",
+      "angle": "Focuses on the 'double-bind'—victims couldn't report the crime because they were trying to buy illegal money.",
+      "why_care": "It's a brilliant, dark example of how scammers exploit the victim's own dishonesty.",
+      "payoff": "The best part? The victims couldn't call the police without admitting they were trying to buy counterfeit cash.",
+      "visual_moments": [
+        "A dark alley deal involving a 3D leather bag",
+        "The victim opening the bag at home to find literal sawdust",
+        "A 2D character standing outside a police station, afraid to go in"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1,
+            "unit": "Bag",
+            "unit_price": 500,
+            "amount": 500,
+            "seller": "Scammer",
+            "buyer": "Victim"
+          }
+        ],
+        "net": 500,
+        "context": [
+          {
+            "amount": 0,
+            "why": "Amount of real money the victim actually received"
+          }
+        ]
+      },
+      "research_basis": "Smithsonian Magazine / Historical Crime Records",
+      "scores": {
+        "curiosity": 10,
+        "originality": 9,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 10
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T09:22+05:30"
+    },
+    {
+      "canonical_en": "The Red Flag Act and the stifling of British car innovation",
+      "title": "The Man Who Killed the Car",
+      "question": "Why did the first cars have to move slower than a walking man?",
+      "hook": "British law once forced every car to be led by a man waving a red flag.",
+      "angle": "Explains how a single law (The Locomotives Act) destroyed an entire industry's lead to protect horse-drawn carriages.",
+      "why_care": "It’s a perfect example of how 'safety' rules can be used as business weapons.",
+      "payoff": "By the time they dropped the flag, the rest of the world was already miles ahead.",
+      "visual_moments": [
+        "A 19th-century car crawling at 2mph behind a man with a flag",
+        "A horse-carriage driver laughing as he overtakes the car",
+        "A 3D clock spinning as Britain loses its industrial lead"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Laws That Backfired",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "cost",
+            "amount": 10,
+            "why": "Fine for driving without a flag-bearer",
+            "seller": "Police",
+            "buyer": "Driver"
+          }
+        ],
+        "net": -10,
+        "context": [
+          {
+            "amount": 4,
+            "why": "The speed limit in mph set by the act"
+          }
+        ]
+      },
+      "research_basis": "UK National Archives (Locomotives Act 1865)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-06T09:22+05:30"
     }
   ]
 }
