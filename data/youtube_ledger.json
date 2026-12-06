@@ -643,6 +643,12 @@
       "video_id": "KsnJEOM8m2M",
       "local_id": "20261206-195500-en-the-pigeon-drop-con",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T21:08:38+00:00",
+      "video_id": "nMGKtc8YwGY",
+      "local_id": "20261206-215947-en-operation-fish-britain-s-gol",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -973,6 +979,10 @@
     {
       "ts": "2026-12-06T18:55:35+00:00",
       "local_id": "20261206-195500-en-the-pigeon-drop-con"
+    },
+    {
+      "ts": "2026-12-06T21:08:38+00:00",
+      "local_id": "20261206-215947-en-operation-fish-britain-s-gol"
     }
   ],
   "attempts": [
@@ -1385,6 +1395,11 @@
       "ts": "2026-12-06T18:55:35+00:00",
       "local_id": "20261206-195500-en-the-pigeon-drop-con",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T21:08:38+00:00",
+      "local_id": "20261206-215947-en-operation-fish-britain-s-gol",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1665,5 +1680,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T18:55:35+00:00"
+  "last_reconcile": "2026-12-06T21:08:38+00:00"
 }
