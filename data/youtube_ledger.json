@@ -649,6 +649,12 @@
       "video_id": "nMGKtc8YwGY",
       "local_id": "20261206-215947-en-operation-fish-britain-s-gol",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T23:33:14+00:00",
+      "video_id": "87cb5SlF0rE",
+      "local_id": "20261207-000932-en-little-trees-car-freshener",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -983,6 +989,10 @@
     {
       "ts": "2026-12-06T21:08:38+00:00",
       "local_id": "20261206-215947-en-operation-fish-britain-s-gol"
+    },
+    {
+      "ts": "2026-12-06T23:33:14+00:00",
+      "local_id": "20261207-000932-en-little-trees-car-freshener"
     }
   ],
   "attempts": [
@@ -1400,6 +1410,11 @@
       "ts": "2026-12-06T21:08:38+00:00",
       "local_id": "20261206-215947-en-operation-fish-britain-s-gol",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T23:33:14+00:00",
+      "local_id": "20261207-000932-en-little-trees-car-freshener",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1680,5 +1695,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T21:08:38+00:00"
+  "last_reconcile": "2026-12-06T23:33:14+00:00"
 }

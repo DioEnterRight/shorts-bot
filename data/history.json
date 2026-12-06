@@ -4085,8 +4085,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261207-000932-en-little-trees-car-freshener",
-      "status": "queued",
-      "created": "2026-12-07T02:15+05:30"
+      "status": "published",
+      "created": "2026-12-07T02:15+05:30",
+      "slot": "2026-12-07 04:48",
+      "ig_media_id": "18658344898007815",
+      "ig_link": "https://www.instagram.com/reel/DgoCr3HpsSx/",
+      "ig_state": "posted",
+      "yt_video_id": "87cb5SlF0rE",
+      "yt_state": "posted",
+      "published_at": "2026-12-07T05:03+05:30"
     },
     {
       "id": "20261207-025504-en-anchor-pricing-and-the-decoy",
