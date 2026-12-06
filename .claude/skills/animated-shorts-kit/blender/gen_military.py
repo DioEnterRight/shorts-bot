@@ -231,10 +231,14 @@ def along(poly, pitch):
     return out, st
 
 
-def track(k, circles, y, tw, th, pitch, m_link, m_horn, horn_every=1, pads=2, wide_grouser=True, chunk=1.7, gh=0.038):
+def track(k, circles, y, tw, th, pitch, m_link, m_horn, horn_every=1, pads=2, wide_grouser=True, chunk=1.7, gh=0.038, shift=0):
     """segmented track loop at side y: chunky link pads (thickened inward, so the ground line stays) with a centre gap,
-    outer grouser bar, pin ends on the outer edge, tall inner guide horn"""
+    outer grouser bar, pin ends on the outer edge, tall inner guide horn. shift=-1 builds every link one link further
+    along the drive direction (the 'roll' shape key: the bottom run moves back as the tank drives forward). Returns the
+    link spacing."""
     pts, st = along(belt(circles), pitch)
+    N = len(pts)
+    pts = [pts[(i + shift) % N] for i in range(N)]
     s_out = 1 if y > 0 else -1
     ti = th * chunk
     for i, (p, t) in enumerate(pts):
@@ -256,6 +260,20 @@ def track(k, circles, y, tw, th, pitch, m_link, m_horn, horn_every=1, pads=2, wi
         k.cube(at(c0, s_out * (tw * 0.5 + 0.012)), (st * 0.3, 0.03, ti * 0.62), m_horn, rot)     # pin end + clip on the outer edge
         if horn_every and i % horn_every == 0:
             k.cube(at(th / 2 - ti - 0.055), (st * 0.46, 0.07, 0.12), m_link, rot)
+    return st
+
+
+def track_part(t, side, circ, y, sp):
+    """one track loop as a 'track' part: base links + a 'roll' shape key shifted one pattern period (horns every n links
+    repeat every n) along the drive direction; the kit morphs 0..1 over every period of drive"""
+    per = max(1, sp.get("horn_every", 1))
+    args = (circ, y, sp["tw"], sp["th"], sp["pitch"], t.link, t.link, sp.get("horn_every", 1), sp.get("pads", 2))
+    kb, ks = K(route=False), K(route=False)
+    with lib.part(f"track_{side}", kind="track", pivot=(0, y, 0), axis=(1, 0, 0), group="track") as pt:
+        st = track(kb, *args, gh=sp.get("gh", 0.038))
+        track(ks, *args, gh=sp.get("gh", 0.038), shift=-per)
+        lib.shape_from(kb.obj(f"track_{side}"), ks.obj(f"track_{side}_roll"))
+        pt.rec["pitch"] = round(st * per, 5)
 
 
 def road_wheel(k, x, y, z, r, w, s, paint, rubber, metal, seg=20, bolts=6, holes=0, hole_m=None, groove=True):
@@ -465,18 +483,25 @@ def running_gear(t, sp):
         circ = [(w[0], th + w[1], w[1] + th / 2) for w in sp["wheels"]]
         circ += [(sp["spr"][0], sp["spr"][1], sp["spr"][2] + th / 2), (sp["idl"][0], sp["idl"][1], sp["idl"][2] + th / 2)]
         circ += [(x, sp["rr_z"], sp["rr"] + th / 2) for x in sp.get("rollers", [])]
-        track(k, circ, y, sp["tw"], th, sp["pitch"], t.link, t.link, sp.get("horn_every", 1), sp.get("pads", 2), gh=sp.get("gh", 0.038))
-        for w in sp["wheels"]:
+        side = "l" if s > 0 else "r"
+        track_part(t, side, circ, y, sp)
+        # every wheel turns with the track centre line: angle = drive / (wheel radius + half the track) about +Y
+        spin = dict(kind="spin", axis=(0, 1, 0), group="wheel")
+        for j, w in enumerate(sp["wheels"]):
             x, r = w[0], w[1]
             dy, ww = (w[2], w[3]) if len(w) > 2 else (0.0, sp["tw"] * 0.86)
-            road_wheel(k, x, y + s * dy, th + r, r, ww, s, t.gear, t.rubber, t.gear2, seg=sp.get("wseg", 20), bolts=sp.get("bolts", 6),
-                       holes=sp.get("holes", 0), hole_m=t.black, groove=len(w) == 2)
+            with lib.part(f"wheel_{side}{j}", pivot=(x, y + s * dy, th + r), radius=round(r + th / 2, 4), **spin):
+                road_wheel(k, x, y + s * dy, th + r, r, ww, s, t.gear, t.rubber, t.gear2, seg=sp.get("wseg", 20), bolts=sp.get("bolts", 6),
+                           holes=sp.get("holes", 0), hole_m=t.black, groove=len(w) == 2)
         sx, sz, sr = sp["spr"]
-        sprocket(k, sx, y, sz, sr, sp["tw"] * 0.8, s, t.gear, t.gear2, teeth=sp.get("teeth", 18))
+        with lib.part(f"sprocket_{side}", pivot=(sx, y, sz), radius=round(sr + th / 2, 4), **spin):
+            sprocket(k, sx, y, sz, sr, sp["tw"] * 0.8, s, t.gear, t.gear2, teeth=sp.get("teeth", 18))
         ix, iz, ir = sp["idl"]
-        idler(k, ix, y, iz, ir, sp["tw"] * 0.75, s, t.gear, t.gear2, spokes=sp.get("spokes", 6))
-        for x in sp.get("rollers", []):
-            roller(k, x, y, sp["rr_z"], sp["rr"], sp["tw"] * 0.5, s, t.gear, t.rubber, t.gear2)
+        with lib.part(f"idler_{side}", pivot=(ix, y, iz), radius=round(ir + th / 2, 4), **spin):
+            idler(k, ix, y, iz, ir, sp["tw"] * 0.75, s, t.gear, t.gear2, spokes=sp.get("spokes", 6))
+        for j, x in enumerate(sp.get("rollers", [])):   # return rollers ride the top run: same surface speed
+            with lib.part(f"roller_{side}{j}", pivot=(x, y, sp["rr_z"]), radius=round(sp["rr"] + th / 2, 4), **spin):
+                roller(k, x, y, sp["rr_z"], sp["rr"], sp["tw"] * 0.5, s, t.gear, t.rubber, t.gear2)
         z0 = th + sp["wheels"][0][1]
         yi = y - s * (sp["tw"] * 0.43 + 0.06)                 # bogies (inner side): arm box + leaf spring stack + hanger
         for xc in sp.get("bogies", []):
@@ -865,48 +890,51 @@ def tank_pz4(v):
     cable(t, [(-2.55, 1.08, 1.25), (-1.8, 1.07, 1.25), (-1.05, 1.08, 1.25)])
     # ---- turret: ring collar, faceted sloped body, roof plate, mantlet + short gun + coax, side hatches, cupola, bin ----
     tx, tz = 0.22, 1.82
-    k.lathe([(0, 0), (0.86, 0, "h"), (0.86, 0.07, "h"), (0, 0.07)], (tx, 0, tz - 0.01), t.paint2, 40)
-    bot = [(0.98, 0.58), (0.78, 0.9), (-0.82, 0.9), (-1.0, 0.56)]
-    top = [(0.92, 0.5), (0.66, 0.7), (-0.66, 0.7), (-0.84, 0.44)]
-    TZ1 = tz + 0.62
-    t.P.append(chull([(tx + x, s * y, tz + 0.05) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.065))
-    t.P.append(chull([(tx + x * 0.97, s * y * 0.97, TZ1 - 0.01) for x, y in top for s in (-1, 1)] + [(tx + x * 0.95, s * y * 0.95, TZ1 + 0.035) for x, y in top for s in (-1, 1)], t.paint, 0.012))
-    gz = tz + 0.33
-    t.box((0.2, 0.66, 0.44), (tx + 1.03, 0, gz), bevel=0.07)
-    for yy in (-0.45, 0.45):                                # visors either side of the mantlet
-        k.box((tx + 0.99, yy, gz + 0.06), (0.1, 0.18, 0.12), t.paint)
-        k.box((tx + 1.042, yy, gz + 0.07), (0.01, 0.13, 0.025), t.glass)
-    k.lathe([(0, 0), (0.125, 0, "h"), (0.125, 0.26, "h"), (0.1, 0.3), (0.085, 0.34), (0.078, 1.1), (0.09, 1.13, "h"), (0.09, 1.25, "h"),
-             (0.055, 1.25, "h"), (0.055, 1.1), (0, 1.1)], (tx + 1.12, 0, gz), t.paint, 22, "x")
-    k.cyl((tx + 1.2, -0.21, gz - 0.02), 0.026, 0.18, t.dsteel, "x", 8)
-    tilt = math.atan2(0.2, 0.57)
-    for s in (-1, 1):
-        f = Fr((tx + 0.1, s * 0.8, tz + 0.33), (-s * (PI / 2 - tilt), 0, 0) if s > 0 else (PI / 2 - tilt, 0, 0))
-        for dx in (-0.15, 0.15):
-            hatch(t, Fr(f.p(dx, 0, 0.0), f.rot), 0.28, 0.42, hinge=False, handle=False)
-            k.box(f.p(dx, 0.05, 0.05), (0.14, 0.04, 0.03), t.glass, f.rot)
-        for dx in (-0.29, 0.29):
-            k.lathe([(0, -0.12), (0.024, -0.12, "h"), (0.024, 0.12, "h"), (0, 0.12)], f.p(dx, 0, 0.03), t.dsteel, 10, f.d(0, 1, 0))
-        k.rivets((tx - 0.6, s * 0.73, TZ1 - 0.07), (tx + 0.62, s * 0.73, TZ1 - 0.07), 9, 0.024, t.paint, (0, s * math.cos(tilt), math.sin(tilt)))
+    with lib.part("turret", kind="turn", pivot=(tx, 0, tz), axis=(0, 0, 1), lo=-180, hi=180):   # yaw, positive = left
+        k.lathe([(0, 0), (0.86, 0, "h"), (0.86, 0.07, "h"), (0, 0.07)], (tx, 0, tz - 0.01), t.paint2, 40)
+        bot = [(0.98, 0.58), (0.78, 0.9), (-0.82, 0.9), (-1.0, 0.56)]
+        top = [(0.92, 0.5), (0.66, 0.7), (-0.66, 0.7), (-0.84, 0.44)]
+        TZ1 = tz + 0.62
+        t.P.append(chull([(tx + x, s * y, tz + 0.05) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.065))
+        t.P.append(chull([(tx + x * 0.97, s * y * 0.97, TZ1 - 0.01) for x, y in top for s in (-1, 1)] + [(tx + x * 0.95, s * y * 0.95, TZ1 + 0.035) for x, y in top for s in (-1, 1)], t.paint, 0.012))
+        gz = tz + 0.33
+        for yy in (-0.45, 0.45):                                # visors either side of the mantlet
+            k.box((tx + 0.99, yy, gz + 0.06), (0.1, 0.18, 0.12), t.paint)
+            k.box((tx + 1.042, yy, gz + 0.07), (0.01, 0.13, 0.025), t.glass)
+        with lib.part("barrel", kind="turn", pivot=(tx + 1.03, 0, gz), axis=(0, -1, 0), lo=-8, hi=20):   # mantlet + gun + coax pitch up
+            t.box((0.2, 0.66, 0.44), (tx + 1.03, 0, gz), bevel=0.07)
+            k.lathe([(0, 0), (0.125, 0, "h"), (0.125, 0.26, "h"), (0.1, 0.3), (0.085, 0.34), (0.078, 1.1), (0.09, 1.13, "h"), (0.09, 1.25, "h"),
+                     (0.055, 1.25, "h"), (0.055, 1.1), (0, 1.1)], (tx + 1.12, 0, gz), t.paint, 22, "x")
+            k.cyl((tx + 1.2, -0.21, gz - 0.02), 0.026, 0.18, t.dsteel, "x", 8)
+        tilt = math.atan2(0.2, 0.57)
+        for s in (-1, 1):
+            f = Fr((tx + 0.1, s * 0.8, tz + 0.33), (-s * (PI / 2 - tilt), 0, 0) if s > 0 else (PI / 2 - tilt, 0, 0))
+            for dx in (-0.15, 0.15):
+                hatch(t, Fr(f.p(dx, 0, 0.0), f.rot), 0.28, 0.42, hinge=False, handle=False)
+                k.box(f.p(dx, 0.05, 0.05), (0.14, 0.04, 0.03), t.glass, f.rot)
+            for dx in (-0.29, 0.29):
+                k.lathe([(0, -0.12), (0.024, -0.12, "h"), (0.024, 0.12, "h"), (0, 0.12)], f.p(dx, 0, 0.03), t.dsteel, 10, f.d(0, 1, 0))
+            k.rivets((tx - 0.6, s * 0.73, TZ1 - 0.07), (tx + 0.62, s * 0.73, TZ1 - 0.07), 9, 0.024, t.paint, (0, s * math.cos(tilt), math.sin(tilt)))
+            if v.get("mark"):
+                mark(t, v["mark"], (tx - 0.55, s * 0.82, tz + 0.35), (PI / 2 - tilt, 0, 0) if s < 0 else (PI / 2 - tilt, 0, PI), 0.34)
+        cx = tx - 0.52                                           # cupola: drum, vision blocks with armour shutters, lid, handle
+        k.lathe([(0, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.31, 0.06), (0.31, 0.24, "h"), (0.34, 0.24, "h"), (0.34, 0.29, "h"), (0.27, 0.31), (0, 0.32)],
+                (cx, 0, TZ1), t.paint, 32)
+        for i in range(5):
+            a = 2 * PI * i / 5 + PI / 5
+            k.box((cx + math.cos(a) * 0.31, math.sin(a) * 0.31, TZ1 + 0.15), (0.05, 0.14, 0.06), t.glass, (0, 0, a))
+            k.box((cx + math.cos(a) * 0.33, math.sin(a) * 0.33, TZ1 + 0.205), (0.05, 0.18, 0.025), t.paint, (0, 0, a))
+        with lib.part("hatch_cupola", kind="hinge", pivot=(cx - 0.25, 0, TZ1 + 0.31), axis=(0, -1, 0), lo=0, hi=105):   # lid hinged at the back
+            k.lathe([(0, 0), (0.25, 0, "h"), (0.25, 0.03), (0.2, 0.07), (0, 0.09)], (cx, 0, TZ1 + 0.31), t.paint, 28)
+            k.beam((cx - 0.08, 0.0, TZ1 + 0.42), (cx + 0.08, 0.0, TZ1 + 0.42), 0.022, 0.022, t.steel)
+        k.lathe([(0, 0), (0.09, 0, "h"), (0.09, 0.05), (0.05, 0.09), (0, 0.1)], (tx + 0.35, 0, TZ1 + 0.03), t.paint, 16)   # vent dome
+        for x, y in ((tx + 0.7, 0.45), (tx + 0.7, -0.45), (tx - 0.75, 0.3)):                                          # lifting eyes
+            k.ring((x, y, TZ1 + 0.06), 0.045, 0.014, t.dsteel, "y", 12, 5)
+        bx = tx - 1.1
+        bin_box(t, (bx, 0, tz + 0.36), (0.38, 1.15, 0.42), face=(0, -1))
+        k.rivets((bx, -0.5, tz + 0.57), (bx, 0.5, tz + 0.57), 7, 0.022, t.paint, (0, 0, 1))
         if v.get("mark"):
-            mark(t, v["mark"], (tx - 0.55, s * 0.82, tz + 0.35), (PI / 2 - tilt, 0, 0) if s < 0 else (PI / 2 - tilt, 0, PI), 0.34)
-    cx = tx - 0.52                                           # cupola: drum, vision blocks with armour shutters, lid, handle
-    k.lathe([(0, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.31, 0.06), (0.31, 0.24, "h"), (0.34, 0.24, "h"), (0.34, 0.29, "h"), (0.27, 0.31), (0, 0.32)],
-            (cx, 0, TZ1), t.paint, 32)
-    for i in range(5):
-        a = 2 * PI * i / 5 + PI / 5
-        k.box((cx + math.cos(a) * 0.31, math.sin(a) * 0.31, TZ1 + 0.15), (0.05, 0.14, 0.06), t.glass, (0, 0, a))
-        k.box((cx + math.cos(a) * 0.33, math.sin(a) * 0.33, TZ1 + 0.205), (0.05, 0.18, 0.025), t.paint, (0, 0, a))
-    k.lathe([(0, 0), (0.25, 0, "h"), (0.25, 0.03), (0.2, 0.07), (0, 0.09)], (cx, 0, TZ1 + 0.31), t.paint, 28)
-    k.beam((cx - 0.08, 0.0, TZ1 + 0.42), (cx + 0.08, 0.0, TZ1 + 0.42), 0.022, 0.022, t.steel)
-    k.lathe([(0, 0), (0.09, 0, "h"), (0.09, 0.05), (0.05, 0.09), (0, 0.1)], (tx + 0.35, 0, TZ1 + 0.03), t.paint, 16)   # vent dome
-    for x, y in ((tx + 0.7, 0.45), (tx + 0.7, -0.45), (tx - 0.75, 0.3)):                                          # lifting eyes
-        k.ring((x, y, TZ1 + 0.06), 0.045, 0.014, t.dsteel, "y", 12, 5)
-    bx = tx - 1.1
-    bin_box(t, (bx, 0, tz + 0.36), (0.38, 1.15, 0.42), face=(0, -1))
-    k.rivets((bx, -0.5, tz + 0.57), (bx, 0.5, tz + 0.57), 7, 0.022, t.paint, (0, 0, 1))
-    if v.get("mark"):
-        mark(t, v["mark"], (bx - 0.2, 0, tz + 0.33), (PI / 2, 0, -PI / 2), 0.24)
+            mark(t, v["mark"], (bx - 0.2, 0, tz + 0.33), (PI / 2, 0, -PI / 2), 0.24)
     # ---- antenna (rear right) on a base, with its wooden rest trough ----
     k.lathe([(0, 0), (0.06, 0, "h"), (0.06, 0.05), (0.03, 0.12), (0, 0.14)], (-0.65, -1.12, 1.81), t.dsteel, 12)
     t.P.append(lib.rod((-0.65, -1.12, 1.9), (-0.9, -1.18, 4.0), 0.012, t.dsteel))

@@ -9,7 +9,308 @@
    2.94
   ],
   "tris": 50396,
-  "kb": 607.0,
+  "kb": 698.4,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     20
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   }
+  ],
   "thing": "tank",
   "what": "grey WW2 medium tank, short gun, number on side",
   "tags": [
@@ -40,7 +341,153 @@
    3.03
   ],
   "tris": 44874,
-  "kb": 529.7,
+  "kb": 560.0,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tank",
   "what": "green Soviet tank, round turret, sloped front",
   "tags": [
@@ -71,7 +518,207 @@
    3.57
   ],
   "tris": 58133,
-  "kb": 667.5,
+  "kb": 707.4,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tank",
   "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
   "tags": [
@@ -101,7 +748,171 @@
    2.51
   ],
   "tris": 42618,
-  "kb": 532.7,
+  "kb": 577.1,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tank",
   "what": "small olive light tank carrying a wooden crate",
   "tags": [

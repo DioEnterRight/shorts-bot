@@ -4,7 +4,7 @@ import React from 'react';
 import * as THREE from 'three';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Torus, Card, signTex, canvasTex, R, shade, INK, type V3} from './prims';
 import {MORE} from './things_more';
-import {Model} from '../models/Model';
+import {Model, type Pose} from '../models/Model';
 import {STYLE} from '../../look/style';
 import THING_MODELS from '../../../../public/models/thing_models.json';
 
@@ -15,7 +15,7 @@ export const COLORS: Record<string, string> = {
 };
 export const col = (c: string | undefined, d: string) => (!c ? d : c.startsWith('#') ? c : COLORS[c.toLowerCase()] ?? d);
 
-export type ThingP = {kind: string; p: V3; ry?: number; s?: number; color?: string; label?: string; count?: number; seed?: number; glow?: number};
+export type ThingP = {kind: string; p: V3; ry?: number; s?: number; color?: string; label?: string; count?: number; seed?: number; glow?: number; pose?: Pose};
 
 const Label: React.FC<{text?: string; p: V3; w?: number; h?: number; bg?: string}> = ({text, p, w = 0.7, h = 0.22, bg = '#f6e7b4'}) =>
   text ? <Card p={p} w={w} h={h} tex={signTex(text.slice(0, 18), bg)} /> : null;
@@ -203,12 +203,12 @@ function blendOf(t: ThingP): string | null {
   return vs.find((n) => n.split('__')[1]?.toLowerCase() === c) ?? null;
 }
 
-export const Thing: React.FC<{t: ThingP}> = ({t}) => {
+export const Thing: React.FC<{t: ThingP; f?: number}> = ({t, f}) => {
   const bl = blendOf(t);
-  if (bl) return <Model m={{name: bl, p: t.p, ry: t.ry, s: t.s}} />;
+  if (bl) return <Model m={{name: bl, p: t.p, ry: t.ry, s: t.s, pose: t.pose}} f={f} />;
   const b = BUILD[t.kind] ?? MORE[t.kind]; if (!b) throw new Error(`unknown thing ${t.kind} (library/environments/things.json)`);
   const s = t.s ?? 1;
   return <group position={t.p} rotation={[0, t.ry ?? 0, 0]} scale={[s, s, s]}>{b(t)}</group>;
 };
-export const Things: React.FC<{list: ThingP[]}> = ({list}) => <>{list.map((t, i) => <Thing key={i + t.kind} t={t} />)}</>;
+export const Things: React.FC<{list: ThingP[]; f?: number}> = ({list, f}) => <>{list.map((t, i) => <Thing key={i + t.kind} t={t} f={f} />)}</>;
 export {INK};

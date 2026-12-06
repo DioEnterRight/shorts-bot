@@ -15,8 +15,9 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 SKILL = Path(__file__).resolve().parent.parent
 OUT = SKILL / "code" / "public" / "models" / "blend"
@@ -40,6 +41,96 @@ def reset():
     s.unit_settings.system = "METRIC"
     s.unit_settings.scale_length = 1.0
     MATS.clear()
+    PARTS.clear()
+    _STACK.clear()
+    _BMS.clear()
+
+
+# ---------- moving parts (owner rule: doors open, wheels roll, turrets aim) ----------
+# with lib.part("door", kind="hinge", pivot=(x, y, z), axis=(0, 0, 1), lo=0, hi=-100): everything built inside the block
+# (lib primitives, bpy.ops objects, Bm/K builder geometry) becomes one separate node of the GLB, its origin on the pivot,
+# parented to the body (or to the enclosing part: a barrel inside a turret block turns with the turret). Coordinates are
+# the generator's Blender ones (Z up). The kit (kits/models/Model.tsx) drives the nodes from a per-frame pose.
+#   kind   value the kit takes                               kit maths
+#   spin   drive metres (group 'wheel') or turns (rotors)     angle = drive / radius + turns * 2pi about axis
+#   track  drive metres (needs a 'roll' shape key = links shifted one link back, see shape_from)  morph = frac(drive / pitch)
+#   hinge  0 closed .. 1 open (doors, lids, hatches, shutters)  angle = lo + v * (hi - lo) degrees about axis
+#   turn   degrees, clamped lo..hi (turret yaw, barrel pitch, steering)  angle = v about axis
+#   slide  0 .. 1 (drawers, sliding doors, barrier arms)      offset = v * hi metres along axis
+# axis = the direction a POSITIVE value turns about (right hand) or slides along. Vehicles face +X (front), so a wheel
+# rolls forward for positive drive about +Y, a turret yaws left about +Z, a barrel pitches UP about -Y.
+PARTS = []   # [{id, name, kind, group, pivot, axis, lo, hi, radius, pitch, parent}]
+_STACK = []  # open part blocks: [(id, objects present when it opened)]
+_BMS = []    # live Bm builders (their part geometry is emitted when a block closes)
+KINDS = ("spin", "track", "hinge", "turn", "slide")
+
+
+def _pname(s):
+    return "".join(c if c.isalnum() else "_" for c in str(s).lower()).strip("_") or "part"
+
+
+class part:
+    """context manager: geometry built inside is a separate movable node (see the table above)"""
+
+    def __init__(self, name, kind="hinge", pivot=None, axis=(0, 0, 1), lo=0.0, hi=90.0, group=None, radius=None, pitch=None, parent=None):
+        assert kind in KINDS, kind
+        name = _pname(name)
+        assert name not in {p["name"] for p in PARTS}, f"part {name} twice"
+        self.rec = {"id": len(PARTS) + 1, "name": name, "kind": kind, "group": _pname(group or name.rstrip("0123456789_").split("_")[0]),
+                    "pivot": tuple(pivot) if pivot is not None else None, "axis": tuple(Vector(axis).normalized()), "lo": lo, "hi": hi,
+                    "radius": radius, "pitch": pitch, "parent": parent if parent is not None else (_STACK[-1][0] if _STACK else 0)}
+        if isinstance(parent, str):
+            self.rec["parent"] = next(p["id"] for p in PARTS if p["name"] == _pname(parent))
+        PARTS.append(self.rec)
+
+    def __enter__(self):
+        _sync()
+        _STACK.append((self.rec["id"], {o.as_pointer() for o in bpy.data.objects}))
+        return self
+
+    def __exit__(self, *exc):
+        _sync()
+        pid = self.rec["id"]
+        for b in list(_BMS):
+            pb = getattr(b, "_pbm", {}).pop(pid, None)
+            if pb is not None and len(pb.faces):
+                me = bpy.data.meshes.new(f"p{pid}")
+                bmesh.ops.recalc_face_normals(pb, faces=pb.faces)
+                pb.to_mesh(me)
+                for m in b.mats:
+                    me.materials.append(m)
+                o = bpy.data.objects.new(f"p{pid}", me)
+                bpy.context.collection.objects.link(o)
+                o["kit_part"] = pid
+            if pb is not None:
+                pb.free()
+        _STACK.pop()
+        return False
+
+
+def _sync():
+    """tag objects created inside open part blocks (innermost first) with their part id"""
+    for pid, before in reversed(_STACK):
+        for o in bpy.data.objects:
+            if "kit_part" not in o and o.as_pointer() not in before:
+                o["kit_part"] = pid
+
+
+def cur_part():
+    return _STACK[-1][0] if _STACK else 0
+
+
+def shape_from(base, shifted, key="roll"):
+    """give 'base' a shape key whose vertices are 'shifted's (built by the same calls in the same order, e.g. a track
+    with every link moved one link along the loop), then delete 'shifted'"""
+    a, b = base.data.vertices, shifted.data.vertices
+    assert len(a) == len(b), f"shape {key}: {len(a)} vs {len(b)} verts"
+    base.shape_key_add(name="Basis", from_mix=False)
+    k = base.shape_key_add(name=key, from_mix=False)
+    for i, v in enumerate(b):
+        k.data[i].co = v.co
+    bpy.data.objects.remove(shifted)
+    return base
 
 
 # ---------- materials ----------
@@ -231,7 +322,31 @@ def lumps(n, center, spread, r, m, seed=1, flat=0.6):
 
 
 def join(objs, name):
+    """join into one mesh (modifiers applied). Part objects (lib.part blocks) are left out of a body join and stay
+    separate nodes; a join of objects that all belong to one part keeps that part"""
+    _sync()
     objs = [o for o in objs if o]
+    tags = {o.get("kit_part", 0) for o in objs}
+    if len(tags) > 1:
+        objs = [o for o in objs if not o.get("kit_part")]
+        if not objs:
+            raise ValueError(f"join {name}: only part objects of different parts")
+    return _join(objs, name)
+
+
+def _join(objs, name):
+    if len(objs) == 1:
+        o = objs[0]
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        for md in list(o.modifiers):
+            try:
+                bpy.ops.object.modifier_apply(modifier=md.name)
+            except Exception:
+                pass
+        o.name = name
+        return o
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
@@ -274,22 +389,91 @@ def tris(o):
 
 # ---------- export + catalog ----------
 
+def _bake(o):
+    """modifiers applied, object transform baked into the mesh (and its shape keys), object at identity"""
+    _join([o], o.name)
+    o.data.transform(o.matrix_world, shape_keys=True)
+    o.matrix_world = Matrix.Identity(4)
+
+
+def gl_axis(a):
+    """Blender (Z up) direction -> glTF/kit (Y up) direction"""
+    return [round(a[0], 5), round(a[2], 5), round(-a[1], 5)]
+
+
 def export(o, family, vid, meta):
-    """one variant -> GLB + catalog line; returns the catalog dict"""
-    size = floor_origin(o)
+    """one variant -> GLB + catalog line; returns the catalog dict. The body o is the root node; every lib.part block
+    is a child node (or grandchild, under its parent part) with its origin on the pivot and kit_* extras the kit reads"""
+    _sync()
+    while _STACK:
+        _STACK.pop()
+    nodes = {}
+    for p in PARTS:
+        ps = [x for x in bpy.context.scene.objects if x.type == "MESH" and x.get("kit_part") == p["id"]]
+        if ps:
+            nodes[p["id"]] = _join(ps, "p_" + p["name"])
+        else:
+            print("WARN part", p["name"], "has no geometry", vid)
+    allo = [o] + list(nodes.values())
+    for x in allo:
+        _bake(x)
+    bpy.context.view_layer.update()
+    vs = [v.co for x in allo for v in x.data.vertices]
+    mn = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
+    mx = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+    c = Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))
+    size = mx - mn
+    o.data.transform(Matrix.Translation(-c), shape_keys=True)
+    piv = {0: Vector((0, 0, 0))}
+    for p in PARTS:
+        po = nodes.get(p["id"])
+        if not po:
+            continue
+        if p["pivot"] is not None:
+            pv = Vector(p["pivot"])
+        else:                                   # default pivot: the part's bounding-box centre (wheels, rotors)
+            pts = [v.co for v in po.data.vertices]
+            pv = Vector([(min(q[i] for q in pts) + max(q[i] for q in pts)) / 2 for i in range(3)])
+        po.data.transform(Matrix.Translation(-pv), shape_keys=True)
+        piv[p["id"]] = pv - c
+    parts = []
+    for p in PARTS:
+        po = nodes.get(p["id"])
+        if not po:
+            continue
+        par = p["parent"] if p["parent"] in nodes else 0
+        po.parent = nodes[par] if par else o
+        po.matrix_parent_inverse = Matrix.Identity(4)
+        po.location = piv[p["id"]] - piv[par]
+        po.name = po.data.name = "p_" + p["name"]
+        ex = {"kit_kind": p["kind"], "kit_group": p["group"], "kit_axis": gl_axis(p["axis"]), "kit_lo": p["lo"], "kit_hi": p["hi"]}
+        if p["radius"]:
+            ex["kit_radius"] = p["radius"]
+        if p["pitch"]:
+            ex["kit_pitch"] = p["pitch"]
+        for k_, v_ in ex.items():
+            po[k_] = v_
+        parts.append({"name": p["name"], "kind": p["kind"], "group": p["group"], "range": [p["lo"], p["hi"]],
+                      **({"parent": next(q["name"] for q in PARTS if q["id"] == par)} if par else {})})
+    if p_err := [p["name"] for p in PARTS if p["kind"] == "track" and p["id"] in nodes and not nodes[p["id"]].data.shape_keys]:
+        raise ValueError(f"{vid}: track part without a 'roll' shape key: {p_err}")
     path = OUT / family / f"{vid}.glb"
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
-    o.select_set(True)
+    for x in allo:
+        x.select_set(True)
     bpy.context.view_layer.objects.active = o
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, use_active_scene=True, export_apply=True,
-                              export_yup=True, export_materials="EXPORT", export_normals=True,
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, use_active_scene=True, export_apply=False,
+                              export_yup=True, export_materials="EXPORT", export_normals=True, export_extras=True, export_morph=True,
+                              export_morph_normal=False, export_animations=False,
                               export_meshopt_compression_enable=True, export_meshopt_extension="EXT_meshopt_compression")
     rec = {"name": f"blend/{vid}", "file": f"blend/{family}/{vid}.glb", "family": family,
            "size": [round(size.x, 2), round(size.z, 2), round(size.y, 2)],  # w x h x d (kit Y-up)
-           "tris": tris(o), "kb": round(path.stat().st_size / 1024, 1)}
+           "tris": sum(tris(x) for x in allo), "kb": round(path.stat().st_size / 1024, 1)}
+    if parts:
+        rec["parts"] = parts
     rec.update(meta)
-    LOG.append(f"{vid} {rec['tris']}t {rec['kb']}KB")
+    LOG.append(f"{vid} {rec['tris']}t {rec['kb']}KB {len(parts)} parts")
     return rec
 
 
@@ -474,9 +658,28 @@ class Bm:
     """fast many-part builder: thousands of parts (trees on a hill, rivets) go straight into one bmesh, no operators.
     b = Bm(); b.ico((x, y, z), r, mat); b.cone(...); o = b.obj('name')"""
 
-    def __init__(self):
+    def __init__(self, route=True):
+        self.route = route      # False: a builder made for one part (its obj() is tagged with the open block), never split
         self.bm = bmesh.new()
         self.mats = []
+
+    # inside a lib.part block every write goes to that part's own bmesh (emitted as a part node when the block closes)
+    @property
+    def bm(self):
+        pid = cur_part()
+        if not pid or not getattr(self, "route", True):
+            return self._bm0
+        if not hasattr(self, "_pbm"):
+            self._pbm = {}
+        if pid not in self._pbm:
+            self._pbm[pid] = bmesh.new()
+        return self._pbm[pid]
+
+    @bm.setter
+    def bm(self, v):
+        self._bm0 = v
+        if self not in _BMS:
+            _BMS.append(self)
 
     def _mi(self, m):
         if m not in self.mats:

@@ -354,8 +354,19 @@
    6.56,
    6.53
   ],
-  "tris": 18288,
-  "kb": 356.0,
+  "tris": 20412,
+  "kb": 423.3,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
   "thing": "house",
   "what": "red Scandinavian wooden house, white trim",
   "tags": [
@@ -383,8 +394,19 @@
    6.64,
    6.53
   ],
-  "tris": 12104,
-  "kb": 231.7,
+  "tris": 14316,
+  "kb": 301.1,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
   "thing": "house",
   "what": "red wooden house with snowy roof",
   "tags": [
@@ -412,8 +434,19 @@
    6.56,
    6.53
   ],
-  "tris": 18288,
-  "kb": 356.2,
+  "tris": 20412,
+  "kb": 423.4,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
   "thing": "house",
   "what": "yellow wooden house",
   "tags": [

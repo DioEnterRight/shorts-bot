@@ -396,7 +396,7 @@ const BUILD: Record<string, B> = {
           for (let k = 0; k < 14; k++) g.fillRect((k * 53 + i * 31) % 256, y + ((k * 17) % h), 6 + (k % 3) * 3, 3); y += h; i++; } }, [w / 6, d / 2.2])} />
       <Box p={[0, -d - 0.3, e.z + 8]} s={[w, 0.3, 16]} c="#3a2a20" /></>; },
   // glTF models as set dressing (e.g. the Kenney graveyard pack): one model, or a seeded scatter of e.names over x0..x1 / z0..z1
-  model: (e) => <Model m={{name: e.name, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s}} />,
+  model: (e, {f}) => <Model m={{name: e.name, p: [e.x, e.y ?? 0, e.z], ry: e.ry, s: e.s, pose: e.pose}} f={f} />,   // pose: parts (door 1 = open, turret degrees)
   models: (e) => { const r = R(e.seed ?? 21), out: React.ReactNode[] = [];
     for (let z = e.z1; z > e.z0; z -= e.dz ?? 2.2) for (let x = e.x0; x < e.x1; x += e.dx ?? 2.0) { if (r() < (e.gap ?? 0.25)) continue;
       const n = e.names[Math.floor(r() * e.names.length)];

@@ -1837,6 +1837,77 @@ def casing(k, F, u, z, w, h, m, n1=0.07, wd=0.13, crown=True, sill=True):
         F.box(k, u, z - h / 2 - 0.05, w + 2 * wd + 0.12, 0.08, -0.05, n1 + 0.08, m, ch=0.015)
 
 
+
+# ---------------- interiors (owner rule: every building is real inside; doors are lib.part hinges) ----------------
+
+def room_shell(k, x0, x1, y0, y1, z0, z1, holes, plaster, floor_m, ceil_m, rnd, boards=None):
+    """an interior box behind real wall openings: plaster lining on the four inner faces (cut around the same holes as
+    the outer walls: holes = {'front': [...], 'back': [...], 'right': [...], 'left': [...]} in each face's u/z), a plank
+    floor (top at z0) and a ceiling (underside at z1). Front = -Y, right = +X."""
+    t = 0.02
+    faces = {"front": (Face("y", y0, -1), (x0, x1)), "back": (Face("y", y1, 1), (x0, x1)),
+             "right": (Face("x", x1, 1), (y0, y1)), "left": (Face("x", x0, -1), (y0, y1))}
+    for key, (F, (u0, u1)) in faces.items():
+        # the lining sits just inside the inner wall surface: plane moved inward by t, depth t
+        Fi = Face(F.axis, F.plane - F.sign * t, F.sign)
+        wall(k, Fi, u0, u1, z0, z1, holes.get(key, []), plaster, t)
+        Fi.box(k, (u0 + u1) / 2, z0 + 0.06, u1 - u0, 0.12, -t - 0.02, -t, boards[2] if boards else floor_m, ch=0.005)   # skirting
+    n = max(4, int((x1 - x0) / 0.32))
+    tones = boards or [floor_m]
+    for i in range(n):                                          # floor boards along Y with hairline gaps
+        bx0 = x0 + (x1 - x0) * i / n
+        k.box((bx0 + (x1 - x0) / n / 2, (y0 + y1) / 2, z0 - 0.03), ((x1 - x0) / n - 0.008, y1 - y0, 0.06), tones[i % len(tones)])
+    k.box(((x0 + x1) / 2, (y0 + y1) / 2, z1 + 0.03), (x1 - x0, y1 - y0, 0.06), ceil_m)
+
+
+def furnish_home(k, x0, x1, y0, y1, z0, z1, rnd, lit=False, door_u=0.0):
+    """a lived-in room: rug, table + two chairs, bed with pillow and blanket, cupboard, stove with pipe, shelf with
+    jars, framed picture, ceiling lamp (glows when lit). Keeps a clear path from the front door (u = door_u)."""
+    wood, dark = M("#8a5a34", 0.6), M("#5a3a22", 0.65)
+    W, D = x1 - x0, y1 - y0
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    k.box((cx + W * 0.12, cy + D * 0.05, z0 + 0.008), (W * 0.42, D * 0.38, 0.016), M("#9a2f2a", 0.95))          # rug
+    k.box((cx + W * 0.12, cy + D * 0.05, z0 + 0.02), (W * 0.36, D * 0.3, 0.012), M("#c9a24a", 0.95))
+    tx, ty, tz = cx + W * 0.12, cy + D * 0.08, z0 + 0.74                                                          # table
+    k.box((tx, ty, tz), (1.2, 0.75, 0.05), wood, ch=0.012)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            k.box((tx + sx * 0.52, ty + sy * 0.3, z0 + 0.36), (0.06, 0.06, 0.72), dark)
+    k.tube((tx - 0.2, ty, tz + 0.03), (tx - 0.2, ty, tz + 0.2), 0.05, M("#e9e4da", 0.4), seg=10)                 # jug + cup
+    k.tube((tx + 0.25, ty - 0.1, tz + 0.03), (tx + 0.25, ty - 0.1, tz + 0.1), 0.035, M("#3f6fa8", 0.35), seg=10)
+    for sx in (-1, 1):                                                                                             # chairs
+        cxh = tx + sx * 0.85
+        k.box((cxh, ty, z0 + 0.45), (0.42, 0.42, 0.04), wood, ch=0.01)
+        for ax in (-1, 1):
+            for ay in (-1, 1):
+                k.box((cxh + ax * 0.17, ty + ay * 0.17, z0 + 0.22), (0.04, 0.04, 0.45), dark)
+        k.box((cxh + sx * 0.19, ty, z0 + 0.72), (0.04, 0.42, 0.5), wood, ch=0.008)
+    bx, by = x1 - 0.55, y1 - 1.05                                                                                  # bed (back right)
+    k.box((bx, by, z0 + 0.22), (0.95, 1.95, 0.28), wood, ch=0.02)
+    k.box((bx, by, z0 + 0.42), (0.88, 1.88, 0.16), M("#f1ede4", 0.85), ch=0.04)
+    k.box((bx, by - 0.25, z0 + 0.52), (0.92, 1.3, 0.06), M(rnd.choice(["#3d6a9a", "#7a3c62", "#4e7a3e"]), 0.9), ch=0.025)
+    k.box((bx, y1 - 0.25, z0 + 0.56), (0.62, 0.32, 0.14), M("#ffffff", 0.8), ch=0.05)
+    k.box((bx, y1 - 0.06, z0 + 0.55), (0.95, 0.06, 0.9), dark, ch=0.015)
+    ux, uy = x0 + 0.35, y1 - 0.75                                                                                  # cupboard (back left)
+    k.box((ux, uy, z0 + 0.95), (0.6, 1.2, 1.9), wood, ch=0.02)
+    for s in (-1, 1):
+        k.box((ux + 0.31, uy + s * 0.29, z0 + 1.0), (0.02, 0.54, 1.6), M("#9c6a40", 0.55), ch=0.008)
+        k.uvs((ux + 0.33, uy + s * 0.06, z0 + 1.0), 0.025, M("#d9a441", 0.28, 0.85))
+    sx_, sy_ = x0 + 0.45, y0 + 1.0                                                                                 # stove + pipe (front left)
+    k.box((sx_, sy_, z0 + 0.4), (0.6, 0.55, 0.8), M("#262626", 0.5, 0.6), ch=0.03)
+    k.box((sx_, sy_, z0 + 0.82), (0.66, 0.6, 0.04), M("#3a3a3a", 0.35, 0.8))
+    k.box((sx_ + 0.31, sy_, z0 + 0.35), (0.02, 0.3, 0.22), M("#ff8a3a", 0.4, emit="#ff7a2a", strength=3.0) if lit else M("#1a1a1a", 0.6))
+    k.tube((sx_, sy_, z0 + 0.84), (sx_, sy_, z1), 0.07, M("#262626", 0.45, 0.6), seg=10)
+    k.box((cx - W * 0.1, y1 - 0.14, z0 + 1.5), (1.4, 0.24, 0.04), wood)                                         # shelf + jars
+    for i in range(5):
+        k.tube((cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52), (cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52 + 0.14 + 0.04 * (i % 2)),
+               0.055, M(("#c9a24a", "#6a8f4a", "#b0502e", "#d8d2c4", "#3f6fa8")[i], 0.35), seg=10)
+    k.box((cx - W * 0.1, y1 - 0.03, z0 + 2.1), (0.7, 0.03, 0.5), M("#c9a24a", 0.4, 0.6))                        # picture
+    k.box((cx - W * 0.1, y1 - 0.05, z0 + 2.1), (0.6, 0.03, 0.4), M(rnd.choice(["#6a9ac0", "#e0b060", "#7aa060"]), 0.7))
+    k.tube((cx, cy, z1), (cx, cy, z1 - 0.5), 0.008, M("#222222", 0.5))                                           # ceiling lamp
+    k.tube((cx, cy, z1 - 0.45), (cx, cy, z1 - 0.62), 0.16, M("#e8dcc0", 0.5), r2=0.24, seg=16, caps=False)
+    k.uvs((cx, cy, z1 - 0.6), 0.07, M("#fff4d8", 0.2, emit="#ffd890", strength=4.0) if lit else M("#f4efe4", 0.3))
+
 def wood_house(v):
     """Scandinavian wooden house: lap siding, white corner boards, cased 6-pane windows with curtains, panelled door
     under a little gabled porch roof with brackets and steps, stone foundation, gables with attic windows and white
@@ -1861,13 +1932,17 @@ def wood_house(v):
     rh, ov = 2.4, 0.3
     zr = H + rh
     th = math.atan2(rh, D / 2)
-    k.box((0, 0, H / 2 + 0.2), (W - 2 * dep - 0.04, D - 2 * dep - 0.04, H), M("#2a2522", 0.9))
     Ff, Fb = Face("y", -D / 2, -1), Face("y", D / 2, 1)
     Fx = [Face("x", W / 2, 1), Face("x", -W / 2, -1)]
     door = (0.0, zb + 1.1, 1.0, 2.2)
     front = [door, (-2.2, 2.0, 1.0, 1.3), (2.2, 2.0, 1.0, 1.3)]
     back = [(-1.8, 2.0, 1.0, 1.3), (1.8, 2.0, 1.0, 1.3)]
     side = [(-1.1, 2.0, 0.9, 1.3), (1.2, 2.0, 0.9, 1.3)]
+    # interior: one lived-in room behind the real openings (was a dark core box)
+    ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
+    room_shell(k, ix0, ix1, iy0, iy1, zb, H - 0.06, {"front": front, "back": back, "right": side, "left": side},
+               M("#ece4d2", 0.85), M("#a87a4c", 0.7), M("#f4efe6", 0.9), rnd, boards=[M("#a87a4c", 0.66), M("#9a6c40", 0.7), M("#b58855", 0.64)])
+    furnish_home(k, ix0, ix1, iy0, iy1, zb, H - 0.06, rnd, lit=bool(v.get("lit")))
     gw = (0.0, H + 0.95, 0.7, 0.9)
     under_m = M(shade(wc, 0.6), 0.8)
     for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
@@ -1910,15 +1985,18 @@ def wood_house(v):
                         k.ico(F.p(u - w / 2 + (i + 0.5) * (w + 0.1) / nf - 0.02, 0.2, z - h / 2 - 0.16), 0.065, M("#4f8a3a", 0.7), sub=1)
     # door, porch roof on brackets, steps
     u, zc, w, h = door
-    Ff.box(k, u, zc - 0.35, w - 0.04, h - 0.7, -dep + 0.03, -dep + 0.075, door_m, ch=0.01)
-    for r in range(2):
+    # the door leaf is a hinge part: hinged on its -X edge, opens inward (+Y) up to 95 degrees (pose {door: 0..1})
+    with lib.part("door", kind="hinge", pivot=Ff.p(u - w / 2 + 0.02, -dep + 0.03, zc), axis=(0, 0, 1), lo=0, hi=95):
+        Ff.box(k, u, zc - 0.35, w - 0.04, h - 0.7, -dep + 0.03, -dep + 0.075, door_m, ch=0.01)
+        for r in range(2):
+            for s in (-1, 1):
+                Ff.box(k, u + s * 0.2, zc - h / 2 + 0.35 + r * 0.6, 0.3, 0.45, -dep + 0.075, -dep + 0.1, door_m, ch=0.012)
+        Ff.box(k, u, zc + h / 2 - 0.35, w - 0.04, 0.66, -dep + 0.005, -dep + 0.025, mt["glass"])
         for s in (-1, 1):
-            Ff.box(k, u + s * 0.2, zc - h / 2 + 0.35 + r * 0.6, 0.3, 0.45, -dep + 0.075, -dep + 0.1, door_m, ch=0.012)
-    Ff.box(k, u, zc + h / 2 - 0.35, w - 0.04, 0.66, -dep + 0.005, -dep + 0.025, mt["glass"])
-    for s in (-1, 1):
-        Ff.box(k, u + s * 0.17, zc + h / 2 - 0.35, 0.03, 0.66, -0.1, -0.07, trim)
-    Ff.box(k, u, zc + h / 2 - 0.7, w, 0.07, -0.11, -0.03, door_m)
-    k.uvs(Ff.p(u + 0.36, -dep + 0.13, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))
+            Ff.box(k, u + s * 0.17, zc + h / 2 - 0.35, 0.03, 0.66, -0.1, -0.07, trim)
+        Ff.box(k, u, zc + h / 2 - 0.7, w - 0.04, 0.07, -0.11, -0.03, door_m)
+        k.uvs(Ff.p(u + 0.36, -dep + 0.13, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))      # outside knob
+        k.uvs(Ff.p(u + 0.36, -dep + 0.01, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))      # inside knob
     casing(k, Ff, u, zc, w, h, trim, sill=False)
     pz, pw2, pd = zc + h / 2 + 0.3, 0.95, 0.7
     pth = math.atan2(0.55, pw2)
