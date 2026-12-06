@@ -3853,12 +3853,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261206-075543-en-roman-debt-law",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-06T09:22+05:30",
       "slot": "2026-12-06 12:00",
       "ig_media_id": "18139331699511487",
       "ig_link": "https://www.instagram.com/reel/DgmN30XSv0Z/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "KNBMcfr_giE",
+      "yt_state": "posted",
+      "published_at": "2026-12-06T12:08+05:30"
     },
     {
       "id": "20261206-095459-en-the-green-goods-scam-sawdust",
