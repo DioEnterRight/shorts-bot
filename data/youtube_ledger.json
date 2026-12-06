@@ -637,6 +637,12 @@
       "video_id": "T5ziDL6MXB0",
       "local_id": "20261206-165518-en-1920s-bucket-shops",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-06T18:55:35+00:00",
+      "video_id": "KsnJEOM8m2M",
+      "local_id": "20261206-195500-en-the-pigeon-drop-con",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -963,6 +969,10 @@
     {
       "ts": "2026-12-06T16:28:37+00:00",
       "local_id": "20261206-165518-en-1920s-bucket-shops"
+    },
+    {
+      "ts": "2026-12-06T18:55:35+00:00",
+      "local_id": "20261206-195500-en-the-pigeon-drop-con"
     }
   ],
   "attempts": [
@@ -1370,6 +1380,11 @@
       "ts": "2026-12-06T16:28:37+00:00",
       "local_id": "20261206-165518-en-1920s-bucket-shops",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-06T18:55:35+00:00",
+      "local_id": "20261206-195500-en-the-pigeon-drop-con",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1650,5 +1665,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-06T18:37:50+00:00"
+  "last_reconcile": "2026-12-06T18:55:35+00:00"
 }

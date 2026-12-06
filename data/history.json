@@ -3993,12 +3993,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261206-195500-en-the-pigeon-drop-con",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-06T21:58+05:30",
       "slot": "2026-12-07 00:00",
       "ig_media_id": "18185208163439977",
       "ig_link": "https://www.instagram.com/reel/DgngUzQg_YA/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "KsnJEOM8m2M",
+      "yt_state": "posted",
+      "published_at": "2026-12-07T00:25+05:30"
     },
     {
       "id": "20261206-215947-en-operation-fish-britain-s-gol",
