@@ -4153,6 +4153,32 @@
       "tag": "vid-20261207-044850-en-the-pain-of-paying-cash-vs-p",
       "status": "queued",
       "created": "2026-12-07T06:19+05:30"
+    },
+    {
+      "id": "20261207-072311-en-uk-premium-bonds-and-ernie",
+      "title": "The Savings Account That Pays in Luck",
+      "topic": "UK Premium Bonds and ERNIE",
+      "canonical_en": "Why does the UK Premium Bonds scheme pay prizes instead of interest, and how does ERNIE choose winners?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "how",
+      "hook_line": "Britain runs a savings account that pays you in luck, not interest.",
+      "duration": 70.61,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261207-072311-en-uk-premium-bonds-and-ernie",
+      "status": "queued",
+      "created": "2026-12-07T08:25+05:30"
     }
   ],
   "version": 2,
