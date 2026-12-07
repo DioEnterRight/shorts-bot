@@ -8,8 +8,8 @@
    4.04,
    2.94
   ],
-  "tris": 50396,
-  "kb": 698.4,
+  "tris": 52050,
+  "kb": 772.7,
   "parts": [
    {
     "name": "track_r",
@@ -282,6 +282,69 @@
     ]
    },
    {
+    "name": "hatch_brake_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     14
+    ]
+   },
+   {
+    "name": "hatch_brake_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_engine_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_engine_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "lid_bin_fender",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
     "name": "turret",
     "kind": "turn",
     "group": "turret",
@@ -301,12 +364,62 @@
     "parent": "turret"
    },
    {
+    "name": "door_turret_r_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_r_front",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_l_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_l_front",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
     "name": "hatch_cupola",
     "kind": "hinge",
     "group": "hatch",
     "range": [
      0,
      105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "lid_bin_turret",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     100
     ],
     "parent": "turret"
    }
@@ -340,8 +453,8 @@
    3.99,
    3.03
   ],
-  "tris": 44874,
-  "kb": 560.0,
+  "tris": 46020,
+  "kb": 616.7,
   "parts": [
    {
     "name": "track_r",
@@ -486,6 +599,72 @@
      0.0,
      90.0
     ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "hatch_engine",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "hatch_rear",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_turret_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_turret_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
    }
   ],
   "thing": "tank",
@@ -517,8 +696,8 @@
    4.04,
    3.57
   ],
-  "tris": 58133,
-  "kb": 707.4,
+  "tris": 59806,
+  "kb": 784.1,
   "parts": [
    {
     "name": "track_r",
@@ -717,6 +896,82 @@
      0.0,
      90.0
     ]
+   },
+   {
+    "name": "hatch_engine",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     15
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_loader",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "lid_bin",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     80
+    ],
+    "parent": "turret"
    }
   ],
   "thing": "tank",
@@ -747,8 +1002,8 @@
    4.03,
    2.51
   ],
-  "tris": 42618,
-  "kb": 577.1,
+  "tris": 43300,
+  "kb": 612.7,
   "parts": [
    {
     "name": "track_r",
@@ -911,6 +1166,53 @@
      0.0,
      90.0
     ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     20
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
    }
   ],
   "thing": "tank",
@@ -995,8 +1297,46 @@
    1.71,
    1.76
   ],
-  "tris": 11284,
-  "kb": 141.6,
+  "tris": 11428,
+  "kb": 157.9,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ]
+   },
+   {
+    "name": "flap_apron",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0,
+     50
+    ]
+   }
+  ],
   "thing": "field",
   "what": "WW2 field gun on two wooden spoked wheels",
   "tags": [
@@ -1023,8 +1363,46 @@
    1.71,
    1.76
   ],
-  "tris": 11284,
-  "kb": 141.7,
+  "tris": 11428,
+  "kb": 157.9,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ]
+   },
+   {
+    "name": "flap_apron",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0,
+     50
+    ]
+   }
+  ],
   "thing": "field",
   "what": "grey field cannon on spoked wheels",
   "tags": [

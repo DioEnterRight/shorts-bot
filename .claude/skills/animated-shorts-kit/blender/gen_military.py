@@ -353,6 +353,10 @@ class T:
         self.lamp = M("#fff4d8", 0.15, emit="#ffe2a6", strength=5.0)
         self.white = M("#eeece4", 0.5)
         self.black = M("#17181a", 0.5)
+        self.dark = M("#1d1f22", 0.92, 0.05)        # crew space / engine bay lining (boolean cut faces take it)
+        self.seat = M("#5c4733", 0.86)              # leather seat pads
+        self.inner = M("#5f6367", 0.5, 0.55)        # breech, levers, engine: lighter than the lining so a well never reads as a void
+        self.canvas = M("#6f6a52", 0.92)            # rolled tarpaulin stowed in the bins
 
     def box(self, size, loc, m=None, bevel=0.03, rot=(0, 0, 0)):
         self.P.append(lib.box(size, loc, m or self.paint, bevel, rot))
@@ -362,8 +366,13 @@ class T:
         return lib.join(self.P, name)
 
 
-def hatch(t, f, sx, sy, m=None, hinge=True, handle=True, bolts=0):
-    """hatch plate on frame f (plate in local XY, normal local +Z): rounded plate, hinge knuckles on local -Y edge, handle"""
+def hatch(t, f, sx, sy, m=None, hinge=True, handle=True, bolts=0, part=None, hi=100):
+    """hatch plate on frame f (plate in local XY, normal local +Z): rounded plate, hinge knuckles on local -Y edge, handle.
+    part = name: the hatch is a hinge part on its knuckle line, opening lifts the local +Y edge (axis local +X)"""
+    if part:
+        with lib.part(part, kind="hinge", pivot=f.p(0, -sy / 2 - 0.01, 0.03), axis=f.d(1, 0, 0), lo=0, hi=hi):
+            hatch(t, f, sx, sy, m, hinge, handle, bolts)
+        return
     k = t.k
     t.P.append(lib.box((sx, sy, 0.045), f.p(0, 0, 0.022), m or t.paint, 0.016, f.rot))
     if hinge:
@@ -377,6 +386,119 @@ def hatch(t, f, sx, sy, m=None, hinge=True, handle=True, bolts=0):
     for i in range(bolts):
         a = 2 * PI * (i + 0.5) / bolts
         k.bolt(f.p(math.cos(a) * sx * 0.42, math.sin(a) * sy * 0.42, 0.045), f.d(0, 0, 1), 0.016, t.dsteel)
+
+
+# ---------------- interiors (owner rule: an open hatch shows a dark crew space / engine bay, never a void) ----------------
+def _cutter(o, t):
+    o["kit_part"] = -1                          # never joined into a part (deleted right after the cut)
+    return o
+
+
+def cutter_box(t, c, size, rot=(0, 0, 0)):
+    kc = K(route=False)
+    kc.box(c, size, t.dark, rot)
+    return _cutter(kc.obj("cutter"), t)
+
+
+def cutter_cyl(t, c, r, h, axis="z", seg=24):
+    kc = K(route=False)
+    kc.cyl(c, r, h, t.dark, axis, seg, smooth=False)
+    return _cutter(kc.obj("cutter"), t)
+
+
+def cutter_hull(t, pts):
+    return _cutter(chull(pts, t.dark, 0, "cutter"), t)
+
+
+def cut(objs, cutters, keep=False):
+    """hollow solids with closed convex cutters NOW (exact boolean, cut faces take the cutter's dark lining): the bevel
+    is applied first (the outside keeps its look), weighted normals stay last; then the cutters are deleted"""
+    for o in objs:
+        with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
+            for md in list(o.modifiers):
+                if md.type == "BEVEL":
+                    bpy.ops.object.modifier_apply(modifier=md.name)
+            n0 = len(o.data.polygons)
+            for c in cutters:
+                md = o.modifiers.new("cut", "BOOLEAN")
+                md.operation, md.solver, md.material_mode, md.object = "DIFFERENCE", "EXACT", "TRANSFER", c
+                o.modifiers.move(len(o.modifiers) - 1, 0)
+                bpy.ops.object.modifier_apply(modifier="cut")
+            if len(o.data.polygons) == n0:
+                print("OK-WARN cut changed nothing on", o.name)
+    if not keep:
+        for c in cutters:
+            bpy.data.objects.remove(c)
+
+
+def inside_any(cutters, margin=0.0):
+    """point-in-convex test against the cutters (world): used to keep wrapped camo out of the wells"""
+    planes = []
+    for c in cutters:
+        mw = c.matrix_world
+        planes.append([(mw @ p.center, (mw.to_3x3() @ p.normal).normalized()) for p in c.data.polygons])
+
+    def f(p):
+        return any(all((p - q).dot(n) < margin for q, n in pl) for pl in planes)
+    return f
+
+
+def well(t, objs, f, sx, sy, depth, top=0.15):
+    """box-shaped crew / engine well under a hatch (frame f, plate normal local +Z): the cutter reaches `top` above the
+    surface and `depth` below it, sx x sy a little smaller than the lid"""
+    cut(objs, [cutter_box(t, f.p(0, 0, (top - depth) / 2), (sx, sy, top + depth), f.rot)])
+
+
+def seat(t, c, face=(1, 0), w=0.3, post=0.3):
+    """crew seat: pad, backrest (behind, toward -face), post to the floor"""
+    k = t.k
+    x, y, z = c
+    fx, fy = face
+    k.box((x, y, z), (w, w, 0.06), t.seat)
+    k.box((x - fx * w * 0.45, y - fy * w * 0.45, z + 0.17), (0.06 if fx else w, w if fx else 0.06, 0.3), t.seat)
+    k.box((x, y, z - post / 2 - 0.03), (0.05, 0.05, post), t.inner)
+
+
+def levers(t, x, y, z, h=0.36):
+    """driver's steering levers + instrument box (facing +X)"""
+    k = t.k
+    for dy in (-0.12, 0.12):
+        k.beam((x, y + dy, z), (x - 0.06, y + dy, z + h), 0.03, 0.03, t.inner)
+        k.box((x - 0.06, y + dy, z + h), (0.05, 0.05, 0.06), t.black)
+    k.box((x + 0.12, y, z + h * 0.8), (0.08, 0.34, 0.16), t.inner)
+
+
+def engine(t, c, size):
+    """engine block seen through a deck hatch: block, rocker covers, manifold pipe, filter drum"""
+    k = t.k
+    x, y, z = c
+    sx, sy, sz = size
+    k.box((x, y, z), (sx, sy, sz), t.inner)
+    for dy in (-sy * 0.25, sy * 0.25):
+        k.box((x, y + dy, z + sz / 2 + 0.03), (sx * 0.9, sy * 0.3, 0.06), t.dsteel)
+    k.cyl((x, y, z + sz / 2 + 0.08), 0.035, sx * 0.9, t.rust, "x", 8)
+    k.cyl((x + sx * 0.3, y + sy * 0.3, z + sz / 2 + 0.06), 0.08, 0.1, t.black, "z", 12)
+
+
+def breech(t, x0, x1, gz, w=0.26, h=0.26, y=0.0):
+    """gun breech + recoil guard behind the mantlet (inside the turret, in the barrel part)"""
+    k = t.k
+    k.box(((x0 + x1) / 2, y, gz), (x1 - x0, w, h), t.inner)
+    k.box((x0 + 0.01, y, gz), (0.03, w * 0.8, h * 0.8), t.dsteel)
+    k.beam((x0 + 0.04, y + w / 2 + 0.03, gz - h * 0.3), (x0 + 0.04, y + w / 2 + 0.03, gz + h * 0.3), 0.03, 0.03, t.dsteel)
+    for s in (-1, 1):
+        k.box(((x0 + x1) / 2 - 0.1, y + s * (w / 2 + 0.06), gz - h * 0.35), (x1 - x0 + 0.1, 0.03, 0.05), t.dsteel)
+
+
+def crew_well(t, objs, c, sx, sy, depth, face=(1, 0), dx=-0.05, drive=False, w=0.26, lx=0.1):
+    """crew station under a roof hatch: box well (dark lining) sx x sy, `depth` below the top c, a seat facing `face`
+    whose backrest stays under the roof, the driver's levers + instrument box when drive"""
+    x, y, z = c
+    cut(objs, [cutter_box(t, (x, y, z + (0.12 - depth) / 2), (sx, sy, depth + 0.12))])
+    floor, pz = z - depth, z - 0.36
+    seat(t, (x + dx * face[0], y + dx * face[1], pz), face, w, pz - floor - 0.03)
+    if drive:
+        levers(t, x + lx * face[0], y, floor + 0.03, min(0.3, depth - 0.12))
 
 
 def headlamp(t, x, y, z):
@@ -447,13 +569,35 @@ def cable(t, pts, r=0.026):
         t.k.ring(tuple(Vector(p) + d * 0.07), 0.07, r, t.dsteel, (0, 0, 1), 12, 5)
 
 
-def bin_box(t, c, size, m=None, latches=2, face=(1, -1)):
-    """stowage bin: rounded box, lid seam, latches on face (axis 0=x/1=y, sign)"""
+def bin_box(t, c, size, m=None, latches=2, face=(1, -1), lid=None, hi=90):
+    """stowage bin: rounded box, lid seam, latches on face (axis 0=x/1=y, sign).
+    lid = part name: the bin is hollow (dark lining, a rolled tarpaulin + a ration box inside) and the part above the seam is a
+    hinge part on the top edge opposite the latches; opening lifts the latch edge"""
     x, y, z = c
     sx, sy, sz = size
+    ax, sg = face
+    zs = z + sz * 0.22
+    if lid:
+        bev, z0, ht = min(size) * 0.18, z - sz / 2, z + sz / 2 - zs
+        body = lib.box((sx, sy, zs - z0), (x, y, (z0 + zs) / 2), m or t.paint, bev)
+        t.P.append(body)
+        cut([body], [cutter_box(t, (x, y, (z0 + 0.03 + zs + 0.05) / 2), (sx - 0.06, sy - 0.06, zs + 0.05 - z0 - 0.03))])
+        L, rr = (sx if ax == 1 else sy) * 0.7, min(sx, sy, zs - z0) * 0.22
+        t.k.cyl((x, y, z0 + 0.03 + rr), rr, L, t.canvas, "x" if ax == 1 else "y", 14)       # rolled tarpaulin
+        t.k.box((x + (0 if ax == 1 else -sx * 0.18), y + (sy * 0.18 if ax == 1 else 0), z0 + 0.03 + rr * 2 + 0.05),
+                (sx * 0.3 if ax == 1 else sx * 0.4, sy * 0.4 if ax == 1 else sy * 0.3, 0.1), t.wood)  # ration box
+        piv, axis = ((x, y - sg * sy / 2, zs + ht), (sg, 0, 0)) if ax == 1 else ((x - sg * sx / 2, y, zs + ht), (0, -sg, 0))
+        with lib.part(lid, kind="hinge", pivot=piv, axis=axis, lo=0, hi=hi):
+            t.P.append(lib.box((sx, sy, ht), (x, y, zs + ht / 2), m or t.paint, min(bev, ht * 0.45)))
+            t.k.box((x, y, zs), (sx + 0.012, sy + 0.012, 0.018), t.paint2)
+        _latches(t, x, y, z, sx, sy, sz, latches, ax, sg)                                     # hasps stay on the body
+        return
     t.P.append(lib.box(size, c, m or t.paint, min(size) * 0.18))
     t.k.box((x, y, z + sz * 0.22), (sx + 0.012, sy + 0.012, 0.018), t.paint2)
-    ax, sg = face
+    _latches(t, x, y, z, sx, sy, sz, latches, ax, sg)
+
+
+def _latches(t, x, y, z, sx, sy, sz, latches, ax, sg):
     for i in range(latches):
         if ax == 1:
             t.k.box((x - sx / 2 + sx * (i + 0.5) / latches, y + sg * (sy / 2 + 0.01), z + sz * 0.1), (0.06, 0.02, 0.1), t.dsteel)
@@ -606,7 +750,7 @@ def slab(c0, d, w0, waves, E=3.4, n=28, seed=0):
     return o
 
 
-def wrap_paint(targets, slabs, m, lift=0.007, name="camo"):
+def wrap_paint(targets, slabs, m, lift=0.007, name="camo", skip=None):
     """paint that HUGS the given solids: each target (modifiers applied, welded) is inflated by `lift`, intersected with
     every stripe volume it meets (exact boolean), and only the outward faces lying ~lift above the original surface are
     kept, so stripes wrap over plates, bevels, the turret, mantlet and barrel as one continuous pattern"""
@@ -650,7 +794,7 @@ def wrap_paint(targets, slabs, m, lift=0.007, name="camo"):
                 if hit[0] is None:
                     continue
                 loc, nrm, _, dist = hit
-                if dist > lift * 0.5 and (c - loc).dot(nrm) > 0 and fn.dot(nrm) > 0.5:
+                if dist > lift * 0.5 and (c - loc).dot(nrm) > 0 and fn.dot(nrm) > 0.5 and not (skip and skip(c)):
                     out.faces.new([out.verts.new(rme.vertices[i].co) for i in f.vertices])
             bpy.data.meshes.remove(rme)
         bpy.data.objects.remove(io)
@@ -800,9 +944,12 @@ def tank_pz4(v):
     # ---- hull: lower hull + nose, glacis wedge, superstructure, roof plate, engine deck, rear plate ----
     t.P.append(prism_y([(-2.72, 0.42), (2.16, 0.42), (2.74, 0.86), (2.74, 1.2), (-2.72, 1.2)], -0.95, 0.95, t.pdust, 0.04))
     t.P.append(chull([(x, y, z) for y in (-0.95, 0.95) for x, z in ((2.74, 1.17), (2.74, 1.24), (1.76, 1.17), (1.76, 1.47))], t.paint, 0.045))
+    nose = t.P[-2:]                                          # lower hull + glacis wedge: the brake wells are cut into them
     t.box((2.56, 2.4, 0.6), (0.48, 0, 1.48), bevel=0.07)
     t.box((2.5, 2.34, 0.04), (0.47, 0, 1.79), bevel=0.015)
+    hull = t.P[-2:]                                          # superstructure + roof: the crew wells are cut into them
     t.box((1.94, 1.94, 0.46), (-1.75, 0, 1.43), bevel=0.06)
+    deck = t.P[-1:]
     t.box((0.05, 1.92, 1.1), (-2.74, 0, 1.0), bevel=0.015)
     for y in (-1, 1):                                       # fenders: plate, outer lip, mudflaps, brackets
         t.box((5.55, 0.52, 0.035), (-0.06, y * 1.2, 1.2), bevel=0.012)
@@ -834,8 +981,14 @@ def tank_pz4(v):
     k.cyl((2.08, -0.52, 1.5), 0.034, 0.34, t.dsteel, "x", 12)
     k.cyl((2.3, -0.52, 1.5), 0.016, 0.14, t.black, "x", 8)
     gl = Fr((2.25, 0, 1.335), (0, math.atan2(0.23, 0.98), 0))
-    for yy in (-0.42, 0.42):
-        hatch(t, Fr(gl.p(0, yy, 0.0), gl.rot), 0.5, 0.56, bolts=0)
+    fr = tuple((gl.R @ Euler((0, 0, -PI / 2)).to_matrix()).to_euler())   # hatch frame whose hinge (local -Y) is the glacis' upper edge
+    for yy in (-0.42, 0.42):                                 # steering-brake access hatches: swing up on their upper edge, brake drum below
+        fb = Fr(gl.p(0, yy, 0.0), fr)
+        # the hull MG barrel juts over the right hatch (its 0.5 m leaf sweeps the jacket from ~18 degrees on): it props open 14 degrees
+        hatch(t, fb, 0.56, 0.5, bolts=0, part="hatch_brake_l" if yy > 0 else "hatch_brake_r", hi=95 if yy > 0 else 14)
+        cut(nose, [cutter_box(t, fb.p(0, 0, -0.115), (0.46, 0.4, 0.47), fb.rot)])
+        k.cyl(gl.p(-0.02, yy, -0.24), 0.13, 0.3, t.inner, "y", 16)
+        k.cyl(gl.p(-0.02, yy, -0.24), 0.05, 0.36, t.dsteel, "y", 10)
     k.rivets(gl.p(-0.45, -0.92, 0.01), gl.p(-0.45, 0.92, 0.01), 12, 0.022, t.paint, gl.d(0, 0, 1))
     nose = Fr((2.45, 0, 0.64), (0, -math.atan2(0.44, 0.58), 0))   # local -Z = outward (forward-down)
     for i in range(7):                                       # spare track links across the nose plate
@@ -850,11 +1003,15 @@ def tank_pz4(v):
         tow_hook(t, 2.5, yy, 0.6, 1)
         headlamp(t, 2.42, yy * 1.79, 1.22)
     # ---- roof hatches (driver / radio operator), turret ring ----
-    for yy in (-0.55, 0.55):
-        hatch(t, Fr((1.25, yy, 1.81)), 0.56, 0.5, bolts=6)
+    for yy in (-0.57, 0.57):                                 # driver (+Y, behind the visor) / radio operator: hinged on the front edge,
+        #                                                       plate + well fully ahead of the turret (x >= 1.24) and beside the mantlet
+        hatch(t, Fr((1.45, yy, 1.81), (0, 0, PI / 2)), 0.46, 0.42, bolts=6, part="hatch_driver" if yy > 0 else "hatch_radio", hi=100)
+        crew_well(t, hull, (1.45, yy, 1.81), 0.38, 0.42, 0.5, drive=yy > 0)
     # ---- engine deck: two access hatches, louvre grilles, rear muffler, tow hooks, lights ----
-    for yy in (-0.45, 0.45):
-        hatch(t, Fr((-1.25, yy, 1.66), (0, 0, PI / 2)), 0.72, 0.6, bolts=0)
+    for yy in (-0.45, 0.45):                                 # hinged on the outer edges, front edge at x -1.12 (behind the turret bin), engine bay below
+        hatch(t, Fr((-1.42, yy, 1.66), (0, 0, PI) if yy > 0 else (0, 0, 0)), 0.6, 0.72, bolts=0, part="hatch_engine_l" if yy > 0 else "hatch_engine_r", hi=100)
+        well(t, deck, Fr((-1.42, yy, 1.66)), 0.52, 0.62, 0.4)
+    engine(t, (-1.42, 0, 1.4), (0.42, 1.3, 0.22))
     for xx in (-2.05, -2.45):
         for i in range(9):
             k.box((xx, -0.72 + i * 0.18, 1.69), (0.32, 0.1, 0.02), t.dsteel, (rad(30), 0, 0))
@@ -885,7 +1042,7 @@ def tank_pz4(v):
         k.box((xx, 1.2, 1.35), (0.03, 0.35, 0.27), shade_m(t, "#6b4426", 0.82))
     shovel(t, -0.75, 0.95, 1.33, 1.25)
     axe(t, -2.1, -1.1, 1.33, 1.26)
-    bin_box(t, (-1.6, -1.2, 1.38), (0.95, 0.4, 0.34), face=(1, -1))
+    bin_box(t, (-1.6, -1.2, 1.38), (0.95, 0.4, 0.34), face=(1, -1), lid="lid_bin_fender")
     jack(t, 0.2, -1.32, 1.3)
     cable(t, [(-2.55, 1.08, 1.25), (-1.8, 1.07, 1.25), (-1.05, 1.08, 1.25)])
     # ---- turret: ring collar, faceted sloped body, roof plate, mantlet + short gun + coax, side hatches, cupola, bin ----
@@ -897,6 +1054,11 @@ def tank_pz4(v):
         TZ1 = tz + 0.62
         t.P.append(chull([(tx + x, s * y, tz + 0.05) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.065))
         t.P.append(chull([(tx + x * 0.97, s * y * 0.97, TZ1 - 0.01) for x, y in top for s in (-1, 1)] + [(tx + x * 0.95, s * y * 0.95, TZ1 + 0.035) for x, y in top for s in (-1, 1)], t.paint, 0.012))
+        cx = tx - 0.52                                           # crew space inside the turret, open under the cupola
+        cut(t.P[-2:], [cutter_box(t, (tx, 0, (tz + 0.12 + TZ1 - 0.06) / 2), (1.2, 1.0, TZ1 - 0.06 - tz - 0.12)),
+                       cutter_cyl(t, (cx, 0, (tz + 0.12 + TZ1 + 0.06) / 2), 0.25, TZ1 + 0.06 - tz - 0.12)] +
+            [cutter_box(t, (tx + 0.1, s * 0.7, tz + 0.33), (0.5, 0.6, 0.32)) for s in (-1, 1)])   # side door openings into the crew space
+        seat(t, (cx + 0.05, 0, tz + 0.26), (1, 0), 0.26, 0.11)
         gz = tz + 0.33
         for yy in (-0.45, 0.45):                                # visors either side of the mantlet
             k.box((tx + 0.99, yy, gz + 0.06), (0.1, 0.18, 0.12), t.paint)
@@ -906,20 +1068,24 @@ def tank_pz4(v):
             k.lathe([(0, 0), (0.125, 0, "h"), (0.125, 0.26, "h"), (0.1, 0.3), (0.085, 0.34), (0.078, 1.1), (0.09, 1.13, "h"), (0.09, 1.25, "h"),
                      (0.055, 1.25, "h"), (0.055, 1.1), (0, 1.1)], (tx + 1.12, 0, gz), t.paint, 22, "x")
             k.cyl((tx + 1.2, -0.21, gz - 0.02), 0.026, 0.18, t.dsteel, "x", 8)
+            breech(t, tx + 0.15, tx + 0.94, gz, 0.24, 0.24)
         tilt = math.atan2(0.2, 0.57)
         for s in (-1, 1):
             f = Fr((tx + 0.1, s * 0.8, tz + 0.33), (-s * (PI / 2 - tilt), 0, 0) if s > 0 else (PI / 2 - tilt, 0, 0))
-            for dx in (-0.15, 0.15):
-                hatch(t, Fr(f.p(dx, 0, 0.0), f.rot), 0.28, 0.42, hinge=False, handle=False)
-                k.box(f.p(dx, 0.05, 0.05), (0.14, 0.04, 0.03), t.glass, f.rot)
+            for dx in (-0.15, 0.15):                              # two-leaf side door: each leaf on the pin of its outer edge, opens outward
+                with lib.part(f"door_turret_{'l' if s > 0 else 'r'}_{'front' if dx > 0 else 'back'}", kind="hinge", pivot=f.p(0.29 if dx > 0 else -0.29, 0, 0.03),
+                              axis=f.d(0, 1 if dx > 0 else -1, 0), lo=0, hi=110):
+                    hatch(t, Fr(f.p(dx, 0, 0.0), f.rot), 0.28, 0.42, hinge=False, handle=False)
+                    k.box(f.p(dx, 0.05, 0.05), (0.14, 0.04, 0.03), t.glass, f.rot)
             for dx in (-0.29, 0.29):
                 k.lathe([(0, -0.12), (0.024, -0.12, "h"), (0.024, 0.12, "h"), (0, 0.12)], f.p(dx, 0, 0.03), t.dsteel, 10, f.d(0, 1, 0))
             k.rivets((tx - 0.6, s * 0.73, TZ1 - 0.07), (tx + 0.62, s * 0.73, TZ1 - 0.07), 9, 0.024, t.paint, (0, s * math.cos(tilt), math.sin(tilt)))
             if v.get("mark"):
                 mark(t, v["mark"], (tx - 0.55, s * 0.82, tz + 0.35), (PI / 2 - tilt, 0, 0) if s < 0 else (PI / 2 - tilt, 0, PI), 0.34)
-        cx = tx - 0.52                                           # cupola: drum, vision blocks with armour shutters, lid, handle
-        k.lathe([(0, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.31, 0.06), (0.31, 0.24, "h"), (0.34, 0.24, "h"), (0.34, 0.29, "h"), (0.27, 0.31), (0, 0.32)],
-                (cx, 0, TZ1), t.paint, 32)
+        # cupola: open drum (dark sleeve inside), vision blocks with armour shutters, lid, handle
+        k.lathe([(0.22, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.31, 0.06), (0.31, 0.24, "h"), (0.34, 0.24, "h"), (0.34, 0.29, "h"), (0.27, 0.31, "h"),
+                 (0.22, 0.31, "h"), (0.22, 0)], (cx, 0, TZ1), t.paint, 32)
+        k.lathe([(0.217, 0.31), (0.217, -0.1)], (cx, 0, TZ1), t.dark, 32)
         for i in range(5):
             a = 2 * PI * i / 5 + PI / 5
             k.box((cx + math.cos(a) * 0.31, math.sin(a) * 0.31, TZ1 + 0.15), (0.05, 0.14, 0.06), t.glass, (0, 0, a))
@@ -931,7 +1097,7 @@ def tank_pz4(v):
         for x, y in ((tx + 0.7, 0.45), (tx + 0.7, -0.45), (tx - 0.75, 0.3)):                                          # lifting eyes
             k.ring((x, y, TZ1 + 0.06), 0.045, 0.014, t.dsteel, "y", 12, 5)
         bx = tx - 1.1
-        bin_box(t, (bx, 0, tz + 0.36), (0.38, 1.15, 0.42), face=(0, -1))
+        bin_box(t, (bx, 0, tz + 0.36), (0.38, 1.15, 0.42), face=(0, -1), lid="lid_bin_turret", hi=100)
         k.rivets((bx, -0.5, tz + 0.57), (bx, 0.5, tz + 0.57), 7, 0.022, t.paint, (0, 0, 1))
         if v.get("mark"):
             mark(t, v["mark"], (bx - 0.2, 0, tz + 0.33), (PI / 2, 0, -PI / 2), 0.24)
@@ -954,8 +1120,11 @@ def tank_t34(v):
     running_gear(t, sp)
     # ---- hull: lower hull + nose, sloped upper hull (glacis, sponsons, rear), roof plate, mudguards ----
     t.P.append(prism_y([(-2.8, 0.42), (2.5, 0.42), (2.98, 1.0), (-3.08, 1.0)], -0.93, 0.93, t.pdust, 0.04))
+    lower = t.P[-1]
     t.P.append(chull([(x, s * y, z) for s in (-1, 1) for x, y, z in ((2.98, 1.45, 1.0), (-3.08, 1.45, 1.0), (1.78, 1.12, 1.6), (-2.78, 1.12, 1.6))], t.paint, 0.05))
+    upper = t.P[-1]
     t.box((4.48, 2.16, 0.035), (-0.5, 0, 1.612), bevel=0.012)
+    roof = t.P[-1]
     for y in (-1, 1):
         t.P.append(chull([(2.92, y * 0.95, 1.0), (2.92, y * 1.45, 1.0), (2.92, y * 0.95, 0.965), (2.92, y * 1.45, 0.965),
                           (3.26, y * 0.95, 0.84), (3.26, y * 1.45, 0.84), (3.25, y * 0.95, 0.81), (3.25, y * 1.45, 0.81)], t.paint, 0.01))
@@ -965,13 +1134,17 @@ def tank_t34(v):
     ga = math.atan2(0.6, 1.2)
     gl = Fr((2.38, 0, 1.3), (0, ga, 0))
     f = Fr(gl.p(0.02, 0.36, 0.0), gl.rot)
-    t.P.append(lib.box((0.52, 0.56, 0.05), f.p(0, 0, 0.025), t.paint, 0.02, f.rot))
-    for dy in (-0.13, 0.13):
-        k.box(f.p(-0.2, dy, 0.08), (0.08, 0.16, 0.07), t.paint, f.rot)
-        k.box(f.p(-0.163, dy, 0.085), (0.01, 0.12, 0.035), t.glass, f.rot)
+    with lib.part("hatch_driver", kind="hinge", pivot=f.p(-0.28, 0, 0.03), axis=f.d(0, -1, 0), lo=0, hi=70):   # hinged on its upper edge, swings up
+        t.P.append(lib.box((0.52, 0.56, 0.05), f.p(0, 0, 0.025), t.paint, 0.02, f.rot))
+        for dy in (-0.13, 0.13):
+            k.box(f.p(-0.2, dy, 0.08), (0.08, 0.16, 0.07), t.paint, f.rot)
+            k.box(f.p(-0.163, dy, 0.085), (0.01, 0.12, 0.035), t.glass, f.rot)
+        k.beam(f.p(0.15, -0.08, 0.06), f.p(0.15, 0.08, 0.06), 0.022, 0.022, t.steel, up=f.d(0, 0, 1))
     for dy in (-0.18, 0.18):
         k.lathe([(0, -0.07), (0.03, -0.07, "h"), (0.03, 0.07, "h"), (0, 0.07)], f.p(-0.28, dy, 0.03), t.dsteel, 10, f.d(0, 1, 0))
-    k.beam(f.p(0.15, -0.08, 0.06), f.p(0.15, 0.08, 0.06), 0.022, 0.022, t.steel, up=f.d(0, 0, 1))
+    cut([lower, upper], [cutter_box(t, f.p(0, 0, -0.19), (0.44, 0.48, 0.62), f.rot)])       # driver's station behind the glacis hatch
+    seat(t, f.p(-0.12, 0, -0.38), (1, 0), 0.26, 0.15)
+    levers(t, 2.3, 0.36, 0.95, 0.25)
     mg_ball(t, *gl.p(0.12, -0.52, 0.0), r=0.11, n=gl.d(0, 0, 1))
     for yy in (-0.8, -0.27, 0.27, 0.8):                       # spare track links stowed on the lower glacis, gaps between them
         spare_flat(k, Fr(gl.p(0.47, yy, 0.0), gl.rot), 0.44, 0.19, t.slink, t.dsteel)
@@ -1001,7 +1174,9 @@ def tank_t34(v):
     for s, x0, L, tool in ((-1, 0.3, 1.4, shovel_f), (1, 0.0, 1.0, axe_f)):      # tools flat on the sloped sponsons
         tool(t, Fr((x0, s * (1.45 - 0.22 * 0.55), 1.22), (-s * (PI / 2 - sa), 0, 0)), L)
     # ---- engine deck: access hatch with bolts, louvre grilles, filler caps ----
-    hatch(t, Fr((-1.75, 0, 1.63)), 0.9, 0.82, bolts=10)
+    hatch(t, Fr((-1.75, 0, 1.63), (0, 0, PI / 2)), 0.82, 0.9, bolts=10, part="hatch_engine", hi=95)
+    well(t, [upper, roof], Fr((-1.75, 0, 1.63)), 0.8, 0.72, 0.45)
+    engine(t, (-1.75, 0, 1.33), (0.6, 0.5, 0.25))
     for yy in (-0.85, 0.85):
         for i in range(7):
             k.box((-1.75 - 0.42 + i * 0.14, yy, 1.66), (0.08, 0.32, 0.02), t.dsteel, (0, rad(30), 0))
@@ -1009,11 +1184,17 @@ def tank_t34(v):
     for yy in (-0.5, 0.5):
         k.lathe([(0, 0), (0.08, 0, "h"), (0.08, 0.04, "h"), (0.06, 0.06), (0, 0.065)], (-0.85, yy, 1.63), t.paint2, 16)
     # ---- rear: round transmission hatch with bolt ring, exhausts with covers, smoke drums, tow hooks ----
-    rp = Fr((-2.93, 0, 1.3), (0, -math.atan2(0.6, 0.3), 0))
-    k.lathe([(0, -0.02), (0.34, -0.02, "h"), (0.34, 0.03, "h"), (0.31, 0.045, "h"), (0, 0.045)], rp.p(0, 0, 0), t.paint, 32, rp.d(0, 0, 1))
-    for i in range(12):
-        a = 2 * PI * i / 12
-        k.bolt(rp.p(math.cos(a) * 0.3, math.sin(a) * 0.3, 0.035), rp.d(0, 0, 1), 0.018, t.dsteel)
+    rp = Fr((-2.93, 0, 1.3), (0, -math.atan2(0.6, 0.3), 0))   # local +Z = out of the rear plate, local +X = up the slope
+    cut([lower, upper], [cutter_cyl(t, rp.p(0, 0, -0.15), 0.29, 0.4, rp.d(0, 0, 1))])      # transmission bay behind the round hatch
+    k.box(rp.p(-0.02, 0, -0.27), (0.4, 0.44, 0.12), t.inner, rp.rot)                       # gearbox casing + final drive shaft
+    k.cyl(rp.p(0.0, 0, -0.2), 0.05, 0.56, t.dsteel, "y", 10)
+    with lib.part("hatch_rear", kind="hinge", pivot=rp.p(0.36, 0, 0.03), axis=rp.d(0, 1, 0), lo=0, hi=90):   # hinged at the top, swings out
+        k.lathe([(0, -0.02), (0.34, -0.02, "h"), (0.34, 0.03, "h"), (0.31, 0.045, "h"), (0, 0.045)], rp.p(0, 0, 0), t.paint, 32, rp.d(0, 0, 1))
+        for i in range(12):
+            a = 2 * PI * i / 12
+            k.bolt(rp.p(math.cos(a) * 0.3, math.sin(a) * 0.3, 0.035), rp.d(0, 0, 1), 0.018, t.dsteel)
+    for dy in (-0.16, 0.16):                                                                # hinge knuckles on the upper edge
+        k.lathe([(0, -0.06), (0.026, -0.06, "h"), (0.026, 0.06, "h"), (0, 0.06)], rp.p(0.36, dy, 0.03), t.dsteel, 10, rp.d(0, 1, 0))
     for yy in (-0.62, 0.62):
         k.lathe([(0.06, -0.15), (0.075, -0.15, "h"), (0.075, 0.12, "h"), (0.085, 0.14), (0.085, 0.18, "h"), (0.055, 0.18, "h"), (0.055, 0.0)],
                 (-3.0, yy, 0.76), t.rust, 16, "-x")
@@ -1023,63 +1204,71 @@ def tank_t34(v):
     # ---- turret: collar, faceted hexagonal turret (flat sloped sides), roof plate, cast mantlet + long gun, coax, twin
     #      round 'ear' hatches, periscopes, vent dome, vision blocks, pistol ports, handrails above the number, lifting eyes ----
     tx, tz = 0.62, 1.63
-    k.lathe([(0, 0), (1.0, 0, "h"), (1.0, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.02), t.paint2, 40)
-    H = 0.74
-    TZ1 = tz + H
-    bot = [(1.12, 0.62), (0.62, 1.1), (-0.8, 1.1), (-1.24, 0.6)]
-    top = [(0.96, 0.47), (0.48, 0.85), (-0.66, 0.85), (-1.04, 0.46)]
-    t.P.append(chull([(tx + x, s * y, tz + 0.03) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.05))
-    t.P.append(chull([(tx + x * 0.97, s * y * 0.97, z) for x, y in top for s in (-1, 1) for z in (TZ1 - 0.01, TZ1 + 0.035)], t.paint, 0.012))
-    tilt = math.atan2(1.1 - 0.85, H - 0.03)                   # side plate lean
+    with lib.part("turret", kind="turn", pivot=(tx, 0, tz), axis=(0, 0, 1), lo=-180, hi=180):   # yaw, positive = left
+        k.lathe([(0, 0), (1.0, 0, "h"), (1.0, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.02), t.paint2, 40)
+        H = 0.74
+        TZ1 = tz + H
+        bot = [(1.12, 0.62), (0.62, 1.1), (-0.8, 1.1), (-1.24, 0.6)]
+        top = [(0.96, 0.47), (0.48, 0.85), (-0.66, 0.85), (-1.04, 0.46)]
+        t.P.append(chull([(tx + x, s * y, tz + 0.03) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.05))
+        t.P.append(chull([(tx + x * 0.97, s * y * 0.97, z) for x, y in top for s in (-1, 1) for z in (TZ1 - 0.01, TZ1 + 0.035)], t.paint, 0.012))
+        cut(t.P[-2:], [cutter_box(t, (tx - 0.05, 0, (tz + 0.12 + TZ1 - 0.06) / 2), (1.3, 1.24, H - 0.18))] +      # crew space, open under the ear hatches
+            [cutter_cyl(t, (tx - 0.42, s * 0.38, TZ1), 0.2, 0.2) for s in (-1, 1)])
+        for s in (-1, 1):
+            seat(t, (tx - 0.37, s * 0.38, tz + 0.3), (1, 0), 0.26, 0.15)
+        tilt = math.atan2(1.1 - 0.85, H - 0.03)                   # side plate lean
 
-    def sidey(z):                                            # side plate y at height z (outer surface)
-        return 1.1 - (z - tz - 0.03) * (1.1 - 0.85) / (H - 0.03)
-    for s in (-1, 1):                                        # weld seams on the side/front and side/rear edges
-        for (x0, y0), (x1, y1) in ((bot[0], top[0]), (bot[1], top[1]), (bot[2], top[2]), (bot[3], top[3])):
-            k.beam((tx + x0, s * y0, tz + 0.05), (tx + x1, s * y1, TZ1 - 0.02), 0.03, 0.03, t.paint2)
-    gz = tz + 0.33
-    t.box((0.32, 0.86, 0.5), (tx + 1.13, 0, gz), bevel=0.12)                                   # cast mantlet
-    t.box((0.12, 0.22, 0.3), (tx + 1.27, 0.0, gz), bevel=0.04)                                 # gun cradle boss
-    k.lathe([(0, 0), (0.135, 0, "h"), (0.135, 0.28, "h"), (0.1, 0.34), (0.085, 0.43), (0.074, 1.7), (0.084, 1.73, "h"), (0.084, 1.82, "h"),
-             (0.05, 1.82, "h"), (0.05, 1.7), (0, 1.7)], (tx + 1.3, 0, gz), t.paint, 22, "x")
-    k.cyl((tx + 1.31, -0.26, gz - 0.07), 0.034, 0.08, t.paint, "x", 10)                        # coax MG port
-    k.cyl((tx + 1.36, -0.26, gz - 0.07), 0.016, 0.1, t.black, "x", 8)
-    k.cyl((tx + 1.29, 0.26, gz + 0.12), 0.03, 0.02, t.glass, "x", 10)                          # gun sight aperture
-    for s in (-1, 1):                                        # twin round 'ear' hatches with hinges, handles and bolt rings
-        hc = (tx - 0.42, s * 0.38, TZ1 + 0.034)
-        k.lathe([(0, 0), (0.26, 0, "h"), (0.26, 0.03, "h"), (0.235, 0.065), (0.13, 0.085), (0, 0.09)], hc, t.paint, 28)
-        for i in range(8):
-            a = 2 * PI * (i + 0.5) / 8
-            k.bolt((hc[0] + math.cos(a) * 0.215, hc[1] + math.sin(a) * 0.215, hc[2] + 0.04), (0, 0, 1), 0.013, t.paint2)
-        k.lathe([(0, -0.08), (0.03, -0.08, "h"), (0.03, 0.08, "h"), (0, 0.08)], (hc[0] - 0.27, hc[1], hc[2] + 0.03), t.dsteel, 10, "y")
-        k.beam((hc[0] + 0.1, hc[1] - 0.07, hc[2] + 0.12), (hc[0] + 0.1, hc[1] + 0.07, hc[2] + 0.12), 0.02, 0.02, t.steel)
-        for dy in (-0.07, 0.07):
-            k.beam((hc[0] + 0.1, hc[1] + dy, hc[2] + 0.12), (hc[0] + 0.1, hc[1] + dy, hc[2] + 0.07), 0.018, 0.018, t.steel)
-        px = tx + 0.22                                        # periscope: armoured hood, glass, rain brow
-        k.box((px, s * 0.5, TZ1 + 0.09), (0.18, 0.14, 0.12), t.paint)
-        k.box((px + 0.093, s * 0.5, TZ1 + 0.09), (0.012, 0.1, 0.04), t.glass)
-        k.box((px + 0.08, s * 0.5, TZ1 + 0.16), (0.08, 0.17, 0.025), t.paint)
-        zv = tz + 0.47                                       # vision block on the front of the side plate
-        f = Fr((tx + 0.36, s * (sidey(zv) + 0.03), zv), (s * tilt, 0, 0) if s > 0 else (-tilt, 0, 0))
-        k.box(f.p(0, 0, 0), (0.24, 0.07, 0.12), t.paint, f.rot)
-        k.box(f.p(0, s * 0.037, 0.005), (0.16, 0.012, 0.03), t.glass, f.rot)
-        zp = tz + 0.24                                       # pistol port plug
-        k.lathe([(0.07, 0), (0.07, 0.025, "h"), (0.05, 0.04), (0, 0.045)], (tx - 0.62, s * (sidey(zp) - 0.01), zp), t.paint, 14,
-                (0, s * math.cos(tilt), math.sin(tilt)))
-        zr = tz + 0.6                                        # handrail above the number
-        yr = sidey(zr) + 0.075
-        k.cyl((tx - 0.12, s * yr, zr), 0.02, 0.9, t.paint2, "x", 8)
-        for xx in (-0.5, 0.0, 0.28):
-            k.beam((tx + xx, s * yr, zr), (tx + xx, s * (sidey(zr) - 0.01), zr), 0.022, 0.022, t.paint2)
-        if v.get("mark"):
-            zm = tz + 0.33
-            mark(t, v["mark"], (tx - 0.12, s * (sidey(zm) + 0.006), zm), (PI / 2 - tilt, 0, 0) if s < 0 else (PI / 2 - tilt, 0, PI), 0.32)
-    k.lathe([(0, 0), (0.12, 0, "h"), (0.12, 0.04), (0.08, 0.09), (0, 0.1)], (tx + 0.42, 0, TZ1 + 0.03), t.paint, 18)    # vent dome
-    for x, y in ((tx + 0.72, 0.3), (tx + 0.72, -0.3), (tx - 0.86, 0.0)):                                                     # lifting eyes
-        k.ring((x, y, TZ1 + 0.075), 0.045, 0.014, t.dsteel, "y", 12, 5)
-    rp = Fr((tx - 1.14, 0, tz + 0.38), (0, math.atan2(0.2, H - 0.03) - PI / 2, 0))                 # bolted gun-removal plate on the rear face
-    for i in range(6):
-        k.bolt(rp.p(-0.12 + (i // 3) * 0.24, -0.28 + (i % 3) * 0.28, 0.0), rp.d(0, 0, 1), 0.016, t.paint2)
+        def sidey(z):                                            # side plate y at height z (outer surface)
+            return 1.1 - (z - tz - 0.03) * (1.1 - 0.85) / (H - 0.03)
+        for s in (-1, 1):                                        # weld seams on the side/front and side/rear edges
+            for (x0, y0), (x1, y1) in ((bot[0], top[0]), (bot[1], top[1]), (bot[2], top[2]), (bot[3], top[3])):
+                k.beam((tx + x0, s * y0, tz + 0.05), (tx + x1, s * y1, TZ1 - 0.02), 0.03, 0.03, t.paint2)
+        gz = tz + 0.33
+        with lib.part("barrel", kind="turn", pivot=(tx + 1.08, 0, gz), axis=(0, -1, 0), lo=-5, hi=25):   # mantlet + gun + coax pitch up
+            t.box((0.32, 0.86, 0.5), (tx + 1.13, 0, gz), bevel=0.12)                                   # cast mantlet
+            t.box((0.12, 0.22, 0.3), (tx + 1.27, 0.0, gz), bevel=0.04)                                 # gun cradle boss
+            k.lathe([(0, 0), (0.135, 0, "h"), (0.135, 0.28, "h"), (0.1, 0.34), (0.085, 0.43), (0.074, 1.7), (0.084, 1.73, "h"), (0.084, 1.82, "h"),
+                     (0.05, 1.82, "h"), (0.05, 1.7), (0, 1.7)], (tx + 1.3, 0, gz), t.paint, 22, "x")
+            k.cyl((tx + 1.31, -0.26, gz - 0.07), 0.034, 0.08, t.paint, "x", 10)                        # coax MG port
+            k.cyl((tx + 1.36, -0.26, gz - 0.07), 0.016, 0.1, t.black, "x", 8)
+            k.cyl((tx + 1.29, 0.26, gz + 0.12), 0.03, 0.02, t.glass, "x", 10)                          # gun sight aperture
+            breech(t, tx + 0.2, tx + 0.98, gz, 0.26, 0.26)
+        for s in (-1, 1):                                        # twin round 'ear' hatches with hinges, handles and bolt rings
+            hc = (tx - 0.42, s * 0.38, TZ1 + 0.034)
+            with lib.part("hatch_turret_l" if s > 0 else "hatch_turret_r", kind="hinge", pivot=(hc[0] - 0.27, hc[1], hc[2] + 0.03), axis=(0, -1, 0), lo=0, hi=105):
+                k.lathe([(0, 0), (0.26, 0, "h"), (0.26, 0.03, "h"), (0.235, 0.065), (0.13, 0.085), (0, 0.09)], hc, t.paint, 28)
+                for i in range(8):
+                    a = 2 * PI * (i + 0.5) / 8
+                    k.bolt((hc[0] + math.cos(a) * 0.215, hc[1] + math.sin(a) * 0.215, hc[2] + 0.04), (0, 0, 1), 0.013, t.paint2)
+                k.lathe([(0, -0.08), (0.03, -0.08, "h"), (0.03, 0.08, "h"), (0, 0.08)], (hc[0] - 0.27, hc[1], hc[2] + 0.03), t.dsteel, 10, "y")
+                k.beam((hc[0] + 0.1, hc[1] - 0.07, hc[2] + 0.12), (hc[0] + 0.1, hc[1] + 0.07, hc[2] + 0.12), 0.02, 0.02, t.steel)
+                for dy in (-0.07, 0.07):
+                    k.beam((hc[0] + 0.1, hc[1] + dy, hc[2] + 0.12), (hc[0] + 0.1, hc[1] + dy, hc[2] + 0.07), 0.018, 0.018, t.steel)
+            px = tx + 0.22                                        # periscope: armoured hood, glass, rain brow
+            k.box((px, s * 0.5, TZ1 + 0.09), (0.18, 0.14, 0.12), t.paint)
+            k.box((px + 0.093, s * 0.5, TZ1 + 0.09), (0.012, 0.1, 0.04), t.glass)
+            k.box((px + 0.08, s * 0.5, TZ1 + 0.16), (0.08, 0.17, 0.025), t.paint)
+            zv = tz + 0.47                                       # vision block on the front of the side plate
+            f = Fr((tx + 0.36, s * (sidey(zv) + 0.03), zv), (s * tilt, 0, 0) if s > 0 else (-tilt, 0, 0))
+            k.box(f.p(0, 0, 0), (0.24, 0.07, 0.12), t.paint, f.rot)
+            k.box(f.p(0, s * 0.037, 0.005), (0.16, 0.012, 0.03), t.glass, f.rot)
+            zp = tz + 0.24                                       # pistol port plug
+            k.lathe([(0.07, 0), (0.07, 0.025, "h"), (0.05, 0.04), (0, 0.045)], (tx - 0.62, s * (sidey(zp) - 0.01), zp), t.paint, 14,
+                    (0, s * math.cos(tilt), math.sin(tilt)))
+            zr = tz + 0.6                                        # handrail above the number
+            yr = sidey(zr) + 0.075
+            k.cyl((tx - 0.12, s * yr, zr), 0.02, 0.9, t.paint2, "x", 8)
+            for xx in (-0.5, 0.0, 0.28):
+                k.beam((tx + xx, s * yr, zr), (tx + xx, s * (sidey(zr) - 0.01), zr), 0.022, 0.022, t.paint2)
+            if v.get("mark"):
+                zm = tz + 0.33
+                mark(t, v["mark"], (tx - 0.12, s * (sidey(zm) + 0.006), zm), (PI / 2 - tilt, 0, 0) if s < 0 else (PI / 2 - tilt, 0, PI), 0.32)
+        k.lathe([(0, 0), (0.12, 0, "h"), (0.12, 0.04), (0.08, 0.09), (0, 0.1)], (tx + 0.42, 0, TZ1 + 0.03), t.paint, 18)    # vent dome
+        for x, y in ((tx + 0.72, 0.3), (tx + 0.72, -0.3), (tx - 0.86, 0.0)):                                                     # lifting eyes
+            k.ring((x, y, TZ1 + 0.075), 0.045, 0.014, t.dsteel, "y", 12, 5)
+        rp = Fr((tx - 1.14, 0, tz + 0.38), (0, math.atan2(0.2, H - 0.03) - PI / 2, 0))                 # bolted gun-removal plate on the rear face
+        for i in range(6):
+            k.bolt(rp.p(-0.12 + (i // 3) * 0.24, -0.28 + (i % 3) * 0.28, 0.0), rp.d(0, 0, 1), 0.016, t.paint2)
     # ---- antenna on the right sponson ----
     k.lathe([(0, 0), (0.06, 0, "h"), (0.06, 0.05), (0.03, 0.12), (0, 0.14)], (1.55, -1.25, 1.36), t.dsteel, 12, (0, -0.5, 0.86))
     t.P.append(lib.rod((1.5, -1.3, 1.45), (1.3, -1.36, 3.95), 0.012, t.dsteel))
@@ -1101,8 +1290,10 @@ def tank_tiger(v):
     n0 = len(t.P)
     t.P.append(prism_y([(-2.98, 0.45), (2.6, 0.45), (2.98, 0.98), (2.98, 1.13), (-2.98, 1.13)], -1.02, 1.02, t.pdust, 0.045))
     t.box((5.48, 3.16, 0.76), (-0.26, 0, 1.5), bevel=0.05)
+    sup = t.P[-1]
     t.P.append(chull([(x, y, z) for y in (-1.02, 1.02) for x, z in ((2.48, 1.12), (2.48, 1.24), (2.99, 1.12), (2.99, 1.16))], t.paint, 0.02))
     t.box((5.4, 3.1, 0.035), (-0.26, 0, 1.895), bevel=0.012)
+    roof = t.P[-1]
     t.box((0.05, 2.0, 1.2), (-3.0, 0, 1.08), bevel=0.015)
     fenders(t, -3.0, 3.02, 1.02, 1.78, 1.13, front=0.25, rear=0.18, drop=0.16)
     camo_t = t.P[n0:]                                        # stripe targets: hull plates, fenders, mudflaps
@@ -1134,7 +1325,18 @@ def tank_tiger(v):
     shovel_f(t, Fr((1.0, -1.58, 1.42), (PI / 2, 0, 0)), 1.6)
     axe_f(t, Fr((-1.25, -1.58, 1.45), (PI / 2, 0, 0)), 1.1)
     # ---- engine deck: radiator grilles, fan grilles, engine hatch ----
-    hatch(t, Fr((-2.05, 0, 1.91)), 0.9, 0.95, bolts=10)
+    # hinged at the back; hinge-to-front-edge 0.67 < 0.70, so the swinging front edge passes under the turret bin (x < -1.75 at z 2.11)
+    hatch(t, Fr((-2.16, 0, 1.91), (0, 0, -PI / 2)), 0.95, 0.66, bolts=10, part="hatch_engine", hi=100)
+    hcut = [cutter_box(t, (-2.16, 0, 1.91 + (0.12 - 0.5) / 2), (0.58, 0.84, 0.62))]
+    engine(t, (-2.16, 0, 1.6), (0.5, 0.7, 0.3))
+    # ---- driver (+Y, behind the visor) / radio operator hatches on the hull roof, hinged on their outer edges, crew wells below ----
+    for yy in (-0.62, 0.62):
+        hatch(t, Fr((1.85, yy, 1.91), (0, 0, PI) if yy > 0 else (0, 0, 0)), 0.56, 0.5, bolts=0, part="hatch_driver" if yy > 0 else "hatch_radio", hi=100)
+        hcut.append(cutter_box(t, (1.85, yy, 1.91 + (0.12 - 0.5) / 2), (0.46, 0.4, 0.62)))
+        seat(t, (1.8, yy, 1.91 - 0.36), (1, 0), 0.26, 0.11)
+        if yy > 0:
+            levers(t, 1.95, yy, 1.44, 0.3)
+    cut([sup, roof], hcut, keep=True)
     for yy in (-1.08, 1.08):
         k.box((-1.9, yy, 1.915), (1.5, 0.66, 0.02), t.black)
         for i in range(10):
@@ -1153,64 +1355,12 @@ def tank_tiger(v):
         k.ring((-3.18, yy, 1.35), 0.162, 0.012, t.dsteel, "y", 18, 4)
         t.P.append(lib.pipe([(-3.18, yy, 1.5), (-3.18, yy, 1.85), (-2.9, yy, 1.94)], 0.05, t.paint2))
     jack_f(t, Fr((-3.11, 0.0, 1.66), (0, 0, PI / 2)))
-    # ---- turret: horseshoe walls, roof, mantlet + 88 with double-baffle brake, cupola, hatches, smoke cups, links, bin ----
-    tx, tz = 0.05, 1.91
-    k.lathe([(0, 0), (1.12, 0, "h"), (1.12, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.01), t.paint2, 40)
-    outline = [(1.05, 0.95), (0.98, 1.08), (0.85, 1.12), (-0.3, 1.12)] + \
-        [(-0.3 + 1.12 * math.cos(rad(a)), 1.12 * math.sin(rad(a))) for a in range(100, 180, 16)]
-    outline += [(x, -y) for x, y in outline] + [(-1.42, 0.0)]
-    TZ1 = tz + 0.84
-    t.P.append(chull([(tx + x, y, z) for x, y in outline for z in (tz + 0.04, TZ1)], t.paint, 0.05))
-    t.P.append(chull([(tx + x * 0.96, y * 0.96, z) for x, y in outline for z in (TZ1 - 0.01, TZ1 + 0.035)], t.paint, 0.012))
-    gz = tz + 0.42
-    t.box((0.3, 1.96, 0.8), (tx + 1.16, 0, gz), bevel=0.09)                                     # broad flat mantlet plate across the front
-    camo_t += t.P[-3:]
-    for s in (-1, 1):                                        # its bolted corners
-        for zz in (gz - 0.3, gz + 0.3):
-            k.bolt((tx + 1.31, s * 0.86, zz), (1, 0, 0), 0.02, t.paint2)
-    for yy in (0.36, 0.5):                                   # binocular sight ports
-        k.cyl((tx + 1.31, yy, gz + 0.14), 0.04, 0.02, t.black, "x", 12)
-    k.lathe([(0, -0.02), (0.08, -0.02, "h"), (0.08, 0.04, "h"), (0.06, 0.06), (0, 0.065)], (tx + 1.31, -0.42, gz + 0.06), t.paint, 14, "x")   # coax MG collar
-    k.cyl((tx + 1.38, -0.42, gz + 0.06), 0.022, 0.06, t.black, "x", 8)
-    L = 2.32
-    kb = K()
-    kb.lathe([(0, 0), (0.2, 0, "h"), (0.2, 0.26, "h"), (0.15, 0.32), (0.11, 0.42), (0.1, 0.55), (0.085, L - 0.02), (0.12, L, "h"),
-             (0.185, L + 0.03), (0.2, L + 0.07), (0.19, L + 0.11), (0.14, L + 0.135, "h"), (0.125, L + 0.15, "h"), (0.19, L + 0.17),
-             (0.2, L + 0.21), (0.19, L + 0.255), (0.16, L + 0.28), (0.15, L + 0.3, "h"), (0.06, L + 0.3, "h"), (0.06, L + 0.1), (0, L + 0.1)],
-            (tx + 1.31, 0, gz), t.paint, 28, "x")                                                  # 88: sleeve, barrel, bulbous double-baffle brake
-    t.P.append(kb.obj("gun"))
-    camo_t.append(t.P[-1])
-    for dx in (0.07, 0.215):                                 # baffle vents either side
-        for yy in (-0.196, 0.196):
-            k.box((tx + 1.31 + L + dx, yy, gz), (0.07, 0.014, 0.16), t.black)
-    k.ring((tx + 1.31 + 0.55, 0, gz), 0.103, 0.014, t.paint2, "x", 22, 5)
-    cx, cy = tx - 0.6, 0.48                                  # cupola: drum + 7 vision blocks + lid
-    k.lathe([(0, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.32, 0.06), (0.32, 0.24, "h"), (0.35, 0.24, "h"), (0.35, 0.29, "h"), (0.28, 0.31), (0, 0.32)],
-            (cx, cy, TZ1), t.paint, 32)
-    for i in range(7):
-        a = 2 * PI * i / 7
-        k.box((cx + math.cos(a) * 0.32, cy + math.sin(a) * 0.32, TZ1 + 0.15), (0.05, 0.12, 0.07), t.glass, (0, 0, a))
-    k.lathe([(0, 0), (0.26, 0, "h"), (0.26, 0.03), (0.2, 0.07), (0, 0.09)], (cx, cy, TZ1 + 0.31), t.paint, 28)
-    hatch(t, Fr((tx - 0.15, -0.5, TZ1 + 0.03)), 0.55, 0.5, bolts=0)
-    k.lathe([(0, 0), (0.1, 0, "h"), (0.1, 0.05), (0.05, 0.09), (0, 0.1)], (tx + 0.55, 0, TZ1 + 0.03), t.paint, 16)
-    for s in (-1, 1):
-        for i in range(3):                                   # smoke dischargers on the cheeks
-            zz = gz + 0.05 + i * 0.13
-            k.lathe([(0.04, -0.1), (0.045, -0.1, "h"), (0.045, 0.1, "h"), (0.035, 0.1)], (tx + 0.92, s * 1.17, zz), t.paint2, 10, (0.4, s * 0.8, 0.45))
-        for i, (xx, dz) in enumerate(((tx - 0.06, 0.0), (tx + 0.23, -0.07), (tx + 0.52, -0.02))):   # three spare links, each on its own hook
-            spare_link(k, xx, s * 1.12, gz + dz, s, 0.58, t.link2, t.dsteel, w=0.2)
-            k.beam((xx, s * 1.12, gz + dz + 0.35), (xx, s * 1.2, gz + dz + 0.35), 0.04, 0.035, t.dsteel)
-            k.beam((xx, s * 1.2, gz + dz + 0.35), (xx, s * 1.2, gz + dz + 0.28), 0.035, 0.035, t.dsteel)
-        k.lathe([(0.07, 0), (0.07, 0.025, "h"), (0.05, 0.04), (0, 0.045)], (tx - 0.9, s * 0.94, gz), t.paint, 14, (-0.55, s * 0.84, 0))
-    for x, y in ((tx + 0.8, 0.6), (tx + 0.8, -0.6), (tx - 1.1, 0.0)):
-        k.ring((x, y, TZ1 + 0.06), 0.05, 0.016, t.dsteel, "y", 12, 5)
-    t.P.append(chull([(tx - 1.38 - dx, y * w, z) for dx, w in ((0.0, 1.0), (0.42, 0.88)) for y in (-0.7, 0.7) for z in (gz - 0.22, gz + 0.24)], t.paint, 0.08))
-    camo_t.append(t.P[-1])
-    k.box((tx - 1.62, 0, gz + 0.06), (0.42, 1.36, 0.02), t.paint2)
     # ---- camo (reel v10 'bounce off'): long wavy olive stripes wrapping hull sides, deck, plates, fenders, turret, mantlet
     #      and barrel as one pattern: transverse bands leaning alternately, plus two long bands down the deck and turret ----
-    #      a wider mid-tone band under each stripe (lower) fakes the soft sprayed edge
+    #      a wider mid-tone band under each stripe (lower) fakes the soft sprayed edge. The stripe volumes are made once and
+    #      wrapped per moving part (hull / turret / gun), so the stripes on the turret and gun ride with them.
     halo_m = M(mix(v["body"], v["camo_col"], 0.45), 0.48, 0.1)
+    tones = []
     for tone, extra, lift, nres in ((halo_m, 0.085, 0.0035, 20), (camo_m, 0.0, 0.0075, 24)):
         slabs = []
         for i, (x, w, lean, tw_) in enumerate(((-2.85, 0.34, -0.4, 0.15), (-1.95, 0.28, 0.36, -0.2), (-1.0, 0.36, -0.3, 0.1), (-0.05, 0.3, 0.42, -0.12),
@@ -1218,7 +1368,96 @@ def tank_tiger(v):
             slabs.append(slab((x, 0, 1.6), (1, tw_, lean), w + extra, [(0.16, 2.3, i * 1.3, 0), (0.13, 3.1, i * 2.1, 1), (0.06, 6.0, i, 1)], n=nres, seed=i))
         for i, (y, w) in enumerate(((0.62, 0.3), (-0.55, 0.26))):
             slabs.append(slab((0, y, 2.0), (0.12, 1, 0.22), w + extra, [(0.12, 1.6, i * 1.7, 0), (0.1, 2.4, i, 1)], E=4.2, n=nres + 6, seed=20 + i))
-        t.P.append(wrap_paint(camo_t, slabs, tone, lift, "camo"))
+        tones.append((tone, lift, slabs))
+
+    def camo(targets, name, cutters=()):
+        for tone, lift, slabs in tones:
+            t.P.append(wrap_paint(targets, slabs, tone, lift, name, inside_any(cutters, 0.002) if cutters else None))
+        for c in cutters:
+            bpy.data.objects.remove(c)
+    # ---- turret: horseshoe walls, roof, mantlet + 88 with double-baffle brake, cupola, hatches, smoke cups, links, bin ----
+    tx, tz = 0.05, 1.91
+    with lib.part("turret", kind="turn", pivot=(tx, 0, tz), axis=(0, 0, 1), lo=-180, hi=180):   # yaw, positive = left
+        k.lathe([(0, 0), (1.12, 0, "h"), (1.12, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.01), t.paint2, 40)
+        outline = [(1.05, 0.95), (0.98, 1.08), (0.85, 1.12), (-0.3, 1.12)] + \
+            [(-0.3 + 1.12 * math.cos(rad(a)), 1.12 * math.sin(rad(a))) for a in range(100, 180, 16)]
+        outline += [(x, -y) for x, y in outline] + [(-1.42, 0.0)]
+        TZ1 = tz + 0.84
+        t.P.append(chull([(tx + x, y, z) for x, y in outline for z in (tz + 0.04, TZ1)], t.paint, 0.05))
+        t.P.append(chull([(tx + x * 0.96, y * 0.96, z) for x, y in outline for z in (TZ1 - 0.01, TZ1 + 0.035)], t.paint, 0.012))
+        tcamo = t.P[-2:]
+        cx, cy = tx - 0.6, 0.48
+        tcut = [cutter_box(t, (tx - 0.1, 0, (tz + 0.12 + TZ1 - 0.07) / 2), (1.6, 1.6, 0.65)),          # crew space, open under cupola + loader hatch
+                cutter_cyl(t, (cx, cy, TZ1 - 0.03), 0.215, 0.24), cutter_box(t, (tx - 0.15, -0.5, TZ1), (0.45, 0.4, 0.24))]
+        cut(tcamo, tcut, keep=True)
+        seat(t, (cx + 0.05, cy, tz + 0.3), (1, 0), 0.26, 0.15)
+        seat(t, (tx - 0.12, -0.5, tz + 0.3), (1, 0), 0.26, 0.15)
+        gz = tz + 0.42
+        with lib.part("barrel", kind="turn", pivot=(tx + 1.12, 0, gz), axis=(0, -1, 0), lo=-8, hi=15):   # mantlet + 88 + coax pitch up
+            t.box((0.3, 1.96, 0.8), (tx + 1.16, 0, gz), bevel=0.09)                                     # broad flat mantlet plate across the front
+            gcamo = t.P[-1:]
+            for s in (-1, 1):                                        # its bolted corners
+                for zz in (gz - 0.3, gz + 0.3):
+                    k.bolt((tx + 1.31, s * 0.86, zz), (1, 0, 0), 0.02, t.paint2)
+            for yy in (0.36, 0.5):                                   # binocular sight ports
+                k.cyl((tx + 1.31, yy, gz + 0.14), 0.04, 0.02, t.black, "x", 12)
+            k.lathe([(0, -0.02), (0.08, -0.02, "h"), (0.08, 0.04, "h"), (0.06, 0.06), (0, 0.065)], (tx + 1.31, -0.42, gz + 0.06), t.paint, 14, "x")   # coax MG collar
+            k.cyl((tx + 1.38, -0.42, gz + 0.06), 0.022, 0.06, t.black, "x", 8)
+            L = 2.32
+            kb = K(route=False)
+            kb.lathe([(0, 0), (0.2, 0, "h"), (0.2, 0.26, "h"), (0.15, 0.32), (0.11, 0.42), (0.1, 0.55), (0.085, L - 0.02), (0.12, L, "h"),
+                     (0.185, L + 0.03), (0.2, L + 0.07), (0.19, L + 0.11), (0.14, L + 0.135, "h"), (0.125, L + 0.15, "h"), (0.19, L + 0.17),
+                     (0.2, L + 0.21), (0.19, L + 0.255), (0.16, L + 0.28), (0.15, L + 0.3, "h"), (0.06, L + 0.3, "h"), (0.06, L + 0.1), (0, L + 0.1)],
+                    (tx + 1.31, 0, gz), t.paint, 28, "x")                                                  # 88: sleeve, barrel, bulbous double-baffle brake
+            t.P.append(kb.obj("gun"))
+            gcamo.append(t.P[-1])
+            for dx in (0.07, 0.215):                                 # baffle vents either side
+                for yy in (-0.196, 0.196):
+                    k.box((tx + 1.31 + L + dx, yy, gz), (0.07, 0.014, 0.16), t.black)
+            k.ring((tx + 1.31 + 0.55, 0, gz), 0.103, 0.014, t.paint2, "x", 22, 5)
+            breech(t, tx + 0.2, tx + 1.02, gz, 0.34, 0.34)
+            camo(gcamo, "camo_gun")
+        # cupola: an open drum (dark sleeve inside) over the crew space + 7 vision blocks + lid
+        k.lathe([(0.22, 0), (0.36, 0, "h"), (0.36, 0.05, "h"), (0.32, 0.06), (0.32, 0.24, "h"), (0.35, 0.24, "h"), (0.35, 0.29, "h"), (0.28, 0.31, "h"),
+                 (0.22, 0.31, "h"), (0.22, 0)], (cx, cy, TZ1), t.paint, 32)
+        k.lathe([(0.217, 0.31), (0.217, -0.1)], (cx, cy, TZ1), t.dark, 32)
+        for i in range(7):
+            a = 2 * PI * i / 7
+            k.box((cx + math.cos(a) * 0.32, cy + math.sin(a) * 0.32, TZ1 + 0.15), (0.05, 0.12, 0.07), t.glass, (0, 0, a))
+        with lib.part("hatch_cupola", kind="hinge", pivot=(cx - 0.25, cy, TZ1 + 0.31), axis=(0, -1, 0), lo=0, hi=105):   # lid hinged at the back
+            k.lathe([(0, 0), (0.26, 0, "h"), (0.26, 0.03), (0.2, 0.07), (0, 0.09)], (cx, cy, TZ1 + 0.31), t.paint, 28)
+            k.beam((cx - 0.08, cy, TZ1 + 0.42), (cx + 0.08, cy, TZ1 + 0.42), 0.022, 0.022, t.steel)
+        hatch(t, Fr((tx - 0.15, -0.5, TZ1 + 0.03)), 0.55, 0.5, bolts=0, part="hatch_loader", hi=100)
+        k.lathe([(0, 0), (0.1, 0, "h"), (0.1, 0.05), (0.05, 0.09), (0, 0.1)], (tx + 0.55, 0, TZ1 + 0.03), t.paint, 16)
+        for s in (-1, 1):
+            for i in range(3):                                   # smoke dischargers on the cheeks
+                zz = gz + 0.05 + i * 0.13
+                k.lathe([(0.04, -0.1), (0.045, -0.1, "h"), (0.045, 0.1, "h"), (0.035, 0.1)], (tx + 0.92, s * 1.17, zz), t.paint2, 8, (0.4, s * 0.8, 0.45))
+            for i, (xx, dz) in enumerate(((tx - 0.06, 0.0), (tx + 0.23, -0.07), (tx + 0.52, -0.02))):   # three spare links, each on its own hook
+                spare_link(k, xx, s * 1.12, gz + dz, s, 0.58, t.link2, t.dsteel, w=0.2)
+                k.beam((xx, s * 1.12, gz + dz + 0.35), (xx, s * 1.2, gz + dz + 0.35), 0.04, 0.035, t.dsteel)
+                k.beam((xx, s * 1.2, gz + dz + 0.35), (xx, s * 1.2, gz + dz + 0.28), 0.035, 0.035, t.dsteel)
+            k.lathe([(0.07, 0), (0.07, 0.025, "h"), (0.05, 0.04), (0, 0.045)], (tx - 0.9, s * 0.94, gz), t.paint, 14, (-0.55, s * 0.84, 0))
+        for x, y in ((tx + 0.8, 0.6), (tx + 0.8, -0.6), (tx - 1.1, 0.0)):
+            k.ring((x, y, TZ1 + 0.06), 0.05, 0.016, t.dsteel, "y", 12, 5)
+        # rear stowage bin: hollow body (dark lining, tarpaulin + ration box) and a lid above the seam, hinged on its top front edge
+        bz0, bzs, bz1 = gz - 0.22, gz + 0.06, gz + 0.24
+
+        def bpts(z0, z1, i=0.0):
+            return [(tx - 1.38 - i - dx, y * (w - i), z) for dx, w in ((0.0, 0.7), (0.42 - 2 * i, 0.616)) for y in (-1, 1) for z in (z0, z1)]
+        t.P.append(chull(bpts(bz0, bzs), t.paint, 0.06))
+        tcamo.append(t.P[-1])
+        tcut.append(cutter_hull(t, bpts(bz0 + 0.03, bzs + 0.05, 0.035)))
+        cut([t.P[-1]], tcut[-1:], keep=True)
+        k.cyl((tx - 1.62, 0, bz0 + 0.09), 0.06, 0.9, t.canvas, "y", 8)
+        k.box((tx - 1.66, 0.3, bz0 + 0.2), (0.22, 0.3, 0.1), t.wood)
+        with lib.part("lid_bin", kind="hinge", pivot=(tx - 1.38, 0, bz1), axis=(0, 1, 0), lo=0, hi=80):   # rear edge lifts
+            t.P.append(chull(bpts(bzs, bz1), t.paint, 0.05))                 # (the split itself is the seam: no seam band)
+            t.P[-1].modifiers["bevel"].segments = 1                           # tri cap: chamfered lid edges
+            camo(t.P[-1:], "camo_lid")
+        camo(tcamo, "camo_turret", tcut)
+    camo(camo_t, "camo", hcut)
+    for _, _, slabs in tones:
         for sl in slabs:
             bpy.data.objects.remove(sl)
     # ---- antenna rear right ----
@@ -1240,6 +1479,7 @@ def tank_light(v):
     t.P.append(chull([(x, y, z) for y in (-0.86, 0.86) for x, z in ((2.12, 1.03), (2.12, 1.08), (1.55, 1.03), (1.55, 1.28))], t.paint, 0.025))
     t.box((2.1, 2.1, 0.55), (0.5, 0, 1.325), bevel=0.035)
     t.box((2.05, 2.04, 0.03), (0.5, 0, 1.612), bevel=0.01)
+    hull = t.P[-2:]                                          # superstructure + roof: the crew wells are cut into them
     t.box((1.66, 1.72, 0.45), (-1.37, 0, 1.275), bevel=0.035)
     t.box((0.04, 1.7, 0.95), (-2.21, 0, 0.95), bevel=0.012)
     fenders(t, -2.25, 2.02, 0.86, 1.22, 1.165, front=0.24, rear=0.18, drop=0.26)
@@ -1255,8 +1495,9 @@ def tank_light(v):
     for yy in (-0.6, 0.6):
         tow_hook(t, 2.05, yy, 0.62, 1)
     # ---- roof hatches, side vision ports, number, tools, muffler, tow cable ----
-    for yy in (-0.45, 0.45):
-        hatch(t, Fr((1.05, yy, 1.627)), 0.48, 0.42, bolts=0)
+    for yy in (-0.48, 0.48):                                 # driver / radio operator: hinged on the front edge, ahead of the turret
+        hatch(t, Fr((1.32, yy, 1.627), (0, 0, PI / 2)), 0.36, 0.38, bolts=0, part="hatch_driver" if yy > 0 else "hatch_radio", hi=100)
+        crew_well(t, hull, (1.32, yy, 1.627), 0.32, 0.32, 0.45, drive=yy > 0, lx=0.03)
     for s in (-1, 1):
         k.box((1.2, s * 1.065, 1.42), (0.3, 0.05, 0.12), t.paint)
         k.box((1.2, s * 1.09, 1.43), (0.22, 0.012, 0.025), t.glass)
@@ -1272,34 +1513,43 @@ def tank_light(v):
     t.P.append(lib.pipe([(-2.21, 0.45, 1.15), (-2.33, 0.45, 1.1), (-2.38, 0.3, 1.02)], 0.045, t.rust))
     # ---- turret: riveted faceted body, roof, cupola, mantlet + 37 mm gun, coax MG ball, vision ports ----
     tx, tz = 0.42, 1.63
-    k.lathe([(0, 0), (0.62, 0, "h"), (0.62, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.01), t.paint2, 32)
-    bot = [(0.66, 0.42), (0.52, 0.62), (-0.55, 0.62), (-0.68, 0.45)]
-    top = [(0.6, 0.36), (0.46, 0.52), (-0.46, 0.52), (-0.58, 0.38)]
-    TZ1 = tz + 0.52
-    t.P.append(chull([(tx + x, s * y, tz + 0.04) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.035))
-    t.P.append(chull([(tx + x * 0.96, s * y * 0.96, z) for x, y in top for s in (-1, 1) for z in (TZ1 - 0.01, TZ1 + 0.03)], t.paint, 0.01))
-    tilt = math.atan2(0.1, 0.48)
-    for s in (-1, 1):
-        nv = (0, s * math.cos(tilt), math.sin(tilt))
-        k.rivets((tx - 0.45, s * 0.535, TZ1 - 0.05), (tx + 0.45, s * 0.535, TZ1 - 0.05), 7, 0.022, t.paint, nv)
-        k.rivets((tx - 0.45, s * 0.61, tz + 0.1), (tx + 0.45, s * 0.61, tz + 0.1), 7, 0.022, t.paint, nv)
-        k.box((tx + 0.1, s * 0.585, tz + 0.3), (0.26, 0.06, 0.11), t.paint, (s * tilt, 0, 0))
-        k.box((tx + 0.1, s * 0.612, tz + 0.31), (0.18, 0.012, 0.025), t.glass, (s * tilt, 0, 0))
-    k.rivets((tx + 0.64, -0.3, TZ1 - 0.05), (tx + 0.64, 0.3, TZ1 - 0.05), 5, 0.022, t.paint, (1, 0, 0))
-    gz = tz + 0.27
-    t.box((0.16, 0.5, 0.34), (tx + 0.7, 0.04, gz), bevel=0.05)
-    k.lathe([(0, 0), (0.085, 0, "h"), (0.085, 0.18, "h"), (0.062, 0.24), (0.046, 0.3), (0.04, 1.32), (0.05, 1.34, "h"), (0.05, 1.4, "h"),
-             (0.03, 1.4, "h"), (0.03, 1.3), (0, 1.3)], (tx + 0.78, 0.1, gz), t.paint, 18, "x")
-    k.uvs((tx + 0.8, -0.16, gz - 0.02), 0.07, t.paint, 14, 7)
-    k.cyl((tx + 1.0, -0.16, gz - 0.02), 0.028, 0.3, t.dsteel, "x", 10)
-    cx = tx - 0.2                                            # cupola with 4 vision blocks + lid
-    k.lathe([(0, 0), (0.26, 0, "h"), (0.26, 0.04, "h"), (0.22, 0.05), (0.22, 0.19, "h"), (0.25, 0.19, "h"), (0.25, 0.23, "h"), (0.2, 0.25), (0, 0.26)],
-            (cx, 0.12, TZ1), t.paint, 28)
-    for i in range(4):
-        a = 2 * PI * i / 4 + PI / 4
-        k.box((cx + math.cos(a) * 0.22, 0.12 + math.sin(a) * 0.22, TZ1 + 0.12), (0.04, 0.1, 0.05), t.glass, (0, 0, a))
-    k.lathe([(0, 0), (0.19, 0, "h"), (0.19, 0.03), (0.15, 0.06), (0, 0.07)], (cx, 0.12, TZ1 + 0.25), t.paint, 24)
-    k.rivets((tx - 0.45, -0.4, TZ1 + 0.03), (tx + 0.45, -0.4, TZ1 + 0.03), 6, 0.02, t.paint, (0, 0, 1))
+    with lib.part("turret", kind="turn", pivot=(tx, 0, tz), axis=(0, 0, 1), lo=-180, hi=180):   # yaw, positive = left
+        k.lathe([(0, 0), (0.62, 0, "h"), (0.62, 0.06, "h"), (0, 0.06)], (tx, 0, tz - 0.01), t.paint2, 32)
+        bot = [(0.66, 0.42), (0.52, 0.62), (-0.55, 0.62), (-0.68, 0.45)]
+        top = [(0.6, 0.36), (0.46, 0.52), (-0.46, 0.52), (-0.58, 0.38)]
+        TZ1 = tz + 0.52
+        t.P.append(chull([(tx + x, s * y, tz + 0.04) for x, y in bot for s in (-1, 1)] + [(tx + x, s * y, TZ1) for x, y in top for s in (-1, 1)], t.paint, 0.035))
+        t.P.append(chull([(tx + x * 0.96, s * y * 0.96, z) for x, y in top for s in (-1, 1) for z in (TZ1 - 0.01, TZ1 + 0.03)], t.paint, 0.01))
+        cx = tx - 0.2                                            # crew space: cavity inside the turret, open under the cupola
+        cut(t.P[-2:], [cutter_box(t, (tx - 0.02, 0, (tz + 0.1 + TZ1 - 0.05) / 2), (0.85, 0.8, TZ1 - 0.05 - tz - 0.1)),
+                       cutter_cyl(t, (cx, 0.12, TZ1 - 0.03), 0.165, 0.18)])
+        seat(t, (cx, 0.12, tz + 0.17), (1, 0), 0.24, 0.04)
+        tilt = math.atan2(0.1, 0.48)
+        for s in (-1, 1):
+            nv = (0, s * math.cos(tilt), math.sin(tilt))
+            k.rivets((tx - 0.45, s * 0.535, TZ1 - 0.05), (tx + 0.45, s * 0.535, TZ1 - 0.05), 7, 0.022, t.paint, nv)
+            k.rivets((tx - 0.45, s * 0.61, tz + 0.1), (tx + 0.45, s * 0.61, tz + 0.1), 7, 0.022, t.paint, nv)
+            k.box((tx + 0.1, s * 0.585, tz + 0.3), (0.26, 0.06, 0.11), t.paint, (s * tilt, 0, 0))
+            k.box((tx + 0.1, s * 0.612, tz + 0.31), (0.18, 0.012, 0.025), t.glass, (s * tilt, 0, 0))
+        k.rivets((tx + 0.64, -0.3, TZ1 - 0.05), (tx + 0.64, 0.3, TZ1 - 0.05), 5, 0.022, t.paint, (1, 0, 0))
+        gz = tz + 0.27
+        with lib.part("barrel", kind="turn", pivot=(tx + 0.66, 0, gz), axis=(0, -1, 0), lo=-8, hi=20):   # mantlet + 37 mm + coax pitch up
+            t.box((0.16, 0.5, 0.34), (tx + 0.7, 0.04, gz), bevel=0.05)
+            k.lathe([(0, 0), (0.085, 0, "h"), (0.085, 0.18, "h"), (0.062, 0.24), (0.046, 0.3), (0.04, 1.32), (0.05, 1.34, "h"), (0.05, 1.4, "h"),
+                     (0.03, 1.4, "h"), (0.03, 1.3), (0, 1.3)], (tx + 0.78, 0.1, gz), t.paint, 18, "x")
+            k.uvs((tx + 0.8, -0.16, gz - 0.02), 0.07, t.paint, 14, 7)
+            k.cyl((tx + 1.0, -0.16, gz - 0.02), 0.028, 0.3, t.dsteel, "x", 10)
+            breech(t, tx + 0.08, tx + 0.63, gz, 0.16, 0.16, 0.1)
+        # cupola with 4 vision blocks + lid: an open drum (dark sleeve inside) over the crew space
+        k.lathe([(0.17, 0), (0.26, 0, "h"), (0.26, 0.04, "h"), (0.22, 0.05), (0.22, 0.19, "h"), (0.25, 0.19, "h"), (0.25, 0.23, "h"), (0.2, 0.25, "h"),
+                 (0.17, 0.25, "h"), (0.17, 0)], (cx, 0.12, TZ1), t.paint, 28)
+        k.lathe([(0.167, 0.25), (0.167, -0.1)], (cx, 0.12, TZ1), t.dark, 28)
+        for i in range(4):
+            a = 2 * PI * i / 4 + PI / 4
+            k.box((cx + math.cos(a) * 0.22, 0.12 + math.sin(a) * 0.22, TZ1 + 0.12), (0.04, 0.1, 0.05), t.glass, (0, 0, a))
+        with lib.part("hatch_cupola", kind="hinge", pivot=(cx - 0.19, 0.12, TZ1 + 0.26), axis=(0, -1, 0), lo=0, hi=105):   # lid hinged at the back
+            k.lathe([(0, 0), (0.19, 0, "h"), (0.19, 0.03), (0.15, 0.06), (0, 0.07)], (cx, 0.12, TZ1 + 0.25), t.paint, 24)
+        k.rivets((tx - 0.45, -0.4, TZ1 + 0.03), (tx + 0.45, -0.4, TZ1 + 0.03), 6, 0.02, t.paint, (0, 0, 1))
     # ---- the big crate on the engine deck (reel v10 'grab another'): dark core, vertical planks on every side with gaps,
     #      top boards, top/bottom battens, corner posts, nail heads, four steel strap rods over the top into deck eye bolts ----
     rnd = __import__("random").Random(5)
@@ -1533,8 +1783,9 @@ def field_gun(v):
     steel, dsteel, glass = M("#a9adb2", 0.28, 0.9), M("#3e4043", 0.45, 0.75), M("#1a2631", 0.06, 0.3)
     k, P = K(), []
     WZ, WR = 0.62, 0.62
-    for s in (-1, 1):
-        gun_wheel(k, 0.2, s * 0.73, WZ, WR, 0.11, s, wpaint, tyre, wcap, paint)
+    for s in (-1, 1):                                                                             # wheels roll with drive
+        with lib.part(f"wheel_{'l' if s > 0 else 'r'}", kind="spin", pivot=(0.2, s * 0.73, WZ), axis=(0, 1, 0), group="wheel", radius=WR):
+            gun_wheel(k, 0.2, s * 0.73, WZ, WR, 0.11, s, wpaint, tyre, wcap, paint)
     k.cyl((0.2, 0, WZ), 0.05, 1.42, dsteel, "y", 12)
     P.append(lib.box((0.22, 1.1, 0.16), (0.2, 0, WZ + 0.1), paint, 0.03))                        # axle tree
     # ---- carriage saddle + trunnions + cradle ----
@@ -1543,6 +1794,10 @@ def field_gun(v):
         k.cyl((0.18, s * 0.24, WZ + 0.42), 0.07, 0.08, paint2, "y", 16)
         k.bolt((0.18, s * 0.28, WZ + 0.42), (0, s, 0), 0.025, steel)
     BZ = 1.13
+    SX = 0.66
+    APR_HI = 50
+    gp = lib.part("barrel", kind="turn", pivot=(0.18, 0, WZ + 0.42), axis=(0, -1, 0), lo=-5, hi=25)   # cradle + gun elevate on the trunnions
+    gp.__enter__()
     P.append(lib.box((1.75, 0.24, 0.16), (0.45, 0, BZ - 0.17), paint, 0.03))                      # cradle
     # recuperator (above) + buffer (below): cylinders with end caps and straps
     for zz, r in ((BZ + 0.16, 0.075), (BZ - 0.3, 0.065)):
@@ -1561,6 +1816,10 @@ def field_gun(v):
     k.box((-0.2, 0, BZ), (0.02, 0.22, 0.22), dsteel)
     k.beam((-0.18, 0.12, BZ + 0.05), (-0.36, 0.22, BZ - 0.05), 0.03, 0.03, steel)                 # breech lever
     k.uvs((-0.37, 0.23, BZ - 0.06), 0.035, wood, 10, 6)
+    P.append(lib.box((0.04, 0.34, 0.3), (SX + 0.2, 0, BZ), paint, 0.012))                          # slot plate riding on the barrel,
+    for yy in (-0.12, 0.12):                                                                      # >= 3 cm ahead of the shield at -5..+25 deg
+        k.bolt((SX + 0.222, yy, BZ + 0.1), (1, 0, 0), 0.018, dsteel)
+    gp.__exit__(None, None, None)
     # elevation (+Y) and traverse (-Y) hand wheels, elevation arc, sight with glass
     for s, xx, zz in ((1, 0.08, BZ - 0.22), (-1, -0.05, WZ + 0.36)):
         c = (xx, s * 0.36, zz)
@@ -1575,7 +1834,6 @@ def field_gun(v):
     k.cyl((0.25, 0.27, BZ + 0.3), 0.04, 0.012, glass, "x", 12)
     # ---- shield: ONE thin (3 cm) plate leaning back 6 deg: narrow between the wheels, wider above them, chamfered top
     # corners, sight notch in the top edge; stiffener ribs + rivet rows on the face, coplanar hinged lower apron below ----
-    SX = 0.66
     sh = Fr((SX, 0, 1.27), (0, -rad(6), 0))
     nx = sh.d(1, 0, 0)
     # outline (local y, z about z = 1.27); below z ~1.1 it stays inside the wheels (|y| < 0.62)
@@ -1596,22 +1854,23 @@ def field_gun(v):
     k.rivets(sh.p(0.016, -0.55, -0.37), sh.p(0.016, 0.55, -0.37), 11, 0.015, shield, nx)
     k.box(sh.p(0.02, 0.265, 0.22), (0.02, 0.12, 0.05), M("#0d0e10", 0.4), sh.rot)                       # sight window under the notch
     k.box(sh.p(0.03, 0.265, 0.27), (0.02, 0.15, 0.03), paint2, sh.rot)                                   # its sliding flap
-    P.append(lib.box((0.04, 0.34, 0.3), (SX + 0.09, 0, BZ), paint, 0.012))                         # slot plate riding on the barrel
-    for yy in (-0.12, 0.12):
-        k.bolt((SX + 0.112, yy, BZ + 0.1), (1, 0, 0), 0.018, dsteel)
-    apr = [(-0.55, -0.92), (0.55, -0.92), (0.55, -0.45), (-0.55, -0.45)]                                    # lower apron, same plane
-    plate(apr, 0.03, shield)
     wear = M(mix(v["body"], "#b9b5a8", 0.32), 0.5, 0.3)                                                   # paint worn off the exposed edges
+    # lower apron, same plane, notched where the recoil buffer passes the hinge line: it folds forward up to APR_HI, where the
+    # notch still clears the buffer at -5..+25 deg (a fuller fold would slice it)
+    apr = [(-0.55, -0.92), (0.55, -0.92), (0.55, -0.45), (0.09, -0.45), (0.09, -0.64), (-0.09, -0.64), (-0.09, -0.45), (-0.55, -0.45)]
+    with lib.part("flap_apron", kind="hinge", pivot=sh.p(0, 0, -0.43), axis=sh.d(0, -1, 0), lo=0, hi=APR_HI):   # folds forward and up
+        plate(apr, 0.03, shield)
+        k.beam(sh.p(0, -0.55, -0.914), sh.p(0, 0.55, -0.914), 0.014, 0.036, wear, up=nx)                   # worn bottom edge
+        k.rivets(sh.p(0.016, -0.5, -0.7), sh.p(0.016, 0.5, -0.7), 10, 0.015, shield, nx)
     edges = [((-0.84, 0.3), (-0.72, 0.44)), ((-0.72, 0.44), (0.16, 0.44)), ((0.16, 0.44), (0.19, 0.31)), ((0.19, 0.31), (0.33, 0.31)),
-             ((0.33, 0.31), (0.36, 0.44)), ((0.36, 0.44), (0.72, 0.44)), ((0.72, 0.44), (0.84, 0.3)), ((-0.55, -0.92), (0.55, -0.92)),
+             ((0.33, 0.31), (0.36, 0.44)), ((0.36, 0.44), (0.72, 0.44)), ((0.72, 0.44), (0.84, 0.3)),
              ((-0.84, -0.17), (-0.84, 0.3)), ((0.84, -0.17), (0.84, 0.3))]
     for (y0, z0), (y1, z1) in edges:
         my, mz = (y0 + y1) / 2, (z0 + z1) / 2
         iy, iz = (-0.012 if abs(my) > 0.8 and abs(y1 - y0) < 0.01 else 0.0) * (1 if my < 0 else -1), (-0.006 if mz > 0.2 else 0.006 if mz < -0.8 else 0.0)
         iy = 0.006 if (abs(y1 - y0) < 0.01 and my < 0) else -0.006 if (abs(y1 - y0) < 0.01 and my > 0) else iy
         k.beam(sh.p(0, y0 + iy, z0 + iz), sh.p(0, y1 + iy, z1 + iz), 0.014, 0.036, wear, up=nx)
-    k.rivets(sh.p(0.016, -0.5, -0.5), sh.p(0.016, 0.5, -0.5), 10, 0.015, shield, nx)
-    for yy in (-0.4, 0.0, 0.4):                                                                           # hinge knuckles between plate and apron
+    for yy in (-0.42, -0.2, 0.2, 0.42):                                                                   # hinge knuckles between plate and apron
         k.cyl(sh.p(0.0, yy, -0.43), 0.022, 0.12, dsteel, sh.d(0, 1, 0), 8)
     for s in (-1, 1):                                                                             # shield braces back to the cradle
         k.beam(sh.p(-0.03, s * 0.5, 0.3), (0.35, s * 0.13, BZ - 0.12), 0.03, 0.03, paint2)
