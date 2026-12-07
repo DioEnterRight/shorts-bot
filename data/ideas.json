@@ -2163,6 +2163,24 @@
       "video_id": "20261207-215908-en-sweden-s-heavy-copper-money",
       "status": "produced",
       "created": "2026-12-08T01:16+05:30"
+    },
+    {
+      "canonical_en": "How does check kiting let money exist in two banks at once, because of the delay in clearing checks (the float)?",
+      "question": "How could the same money sit in two banks at once?",
+      "hook": "For three days, one hundred dollars was in two banks at once.",
+      "angle": "The float explained with two accounts and a messenger on a bicycle: the gap between a check being written and cleared becomes free money for a con, and why banks closed it.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "rise_and_fall",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-011825-en-check-kiting-and-the-float",
+      "status": "produced",
+      "created": "2026-12-08T03:03+05:30"
     }
   ],
   "backlog": [
@@ -2969,43 +2987,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "How does check kiting let money exist in two banks at once, because of the delay in clearing checks (the float)?",
-      "title": "The Money That Existed Twice",
-      "question": "How could the same money sit in two banks at once?",
-      "hook": "For three days, one hundred dollars was in two banks at once.",
-      "angle": "The float explained with two accounts and a messenger on a bicycle: the gap between a check being written and cleared becomes free money for a con, and why banks closed it.",
-      "why_care": "Explains a real mechanism behind both a classic fraud and the delay on your own deposits.",
-      "payoff": "The money was never there twice. It was only in the mail.",
-      "visual_moments": [
-        "Two banks across the street each showing the same stack of cash",
-        "Messenger on a bicycle carrying a check between them",
-        "The whole chain collapsing when one check arrives late"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "explainer",
-      "series": "Greatest Cons, explained",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_rule_maker",
-        "structure": "rise_and_fall",
-        "hook": "paradox_fact",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen: check kiting and float are standard documented banking concepts; keep the story generic, no private individuals",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T01:16+05:30"
     },
     {
       "canonical_en": "What does the 'Twelve Days of Christmas' gift list really cost, and how does the PNC Christmas Price Index track it every year?",

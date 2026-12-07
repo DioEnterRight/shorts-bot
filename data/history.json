@@ -4392,6 +4392,32 @@
       "yt_video_id": "Ww1dbQPBh2g",
       "yt_state": "posted",
       "published_at": "2026-12-08T02:53+05:30"
+    },
+    {
+      "id": "20261208-011825-en-check-kiting-and-the-float",
+      "title": "The Money That Existed Twice",
+      "topic": "Check kiting and the float",
+      "canonical_en": "How does check kiting let money exist in two banks at once, because of the delay in clearing checks (the float)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "For three days, one hundred dollars was in two banks at once.",
+      "duration": 57.79,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "rise_and_fall",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261208-011825-en-check-kiting-and-the-float",
+      "status": "queued",
+      "created": "2026-12-08T03:03+05:30"
     }
   ],
   "version": 2,
