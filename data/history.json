@@ -4186,6 +4186,32 @@
       "tag": "vid-20261207-072311-en-uk-premium-bonds-and-ernie",
       "status": "queued",
       "created": "2026-12-07T08:25+05:30"
+    },
+    {
+      "id": "20261207-095450-en-airline-overbooking",
+      "title": "The Airline That Sells Seats It Doesn't Have",
+      "topic": "Airline overbooking",
+      "canonical_en": "Why do airlines sell more seats than the plane has?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "The airline sold a hundred and ten seats on a plane with a hundred.",
+      "duration": 68.69,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261207-095450-en-airline-overbooking",
+      "status": "queued",
+      "created": "2026-12-07T11:44+05:30"
     }
   ],
   "version": 2,

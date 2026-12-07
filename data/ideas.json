@@ -2055,6 +2055,24 @@
       "video_id": "20261207-072311-en-uk-premium-bonds-and-ernie",
       "status": "produced",
       "created": "2026-12-07T08:25+05:30"
+    },
+    {
+      "canonical_en": "Why do airlines sell more seats than the plane has?",
+      "question": "Why do airlines knowingly sell more tickets than there are seats?",
+      "hook": "The airline sold a hundred and ten seats on a plane with a hundred.",
+      "angle": "Told as a simple numbers story: no-shows are predictable like weather, so the empty seat is the real cost. Shown with a counter at a gate.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-095450-en-airline-overbooking",
+      "status": "produced",
+      "created": "2026-12-07T11:44+05:30"
     }
   ],
   "backlog": [
@@ -2951,43 +2969,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why do airlines sell more seats than the plane has?",
-      "title": "The Airline That Sells Seats It Doesn't Have",
-      "question": "Why do airlines knowingly sell more tickets than there are seats?",
-      "hook": "The airline sold a hundred and ten seats on a plane with a hundred.",
-      "angle": "Told as a simple numbers story: no-shows are predictable like weather, so the empty seat is the real cost. Shown with a counter at a gate.",
-      "why_care": "Anyone who has flown wants to know why they got bumped.",
-      "payoff": "Ten people don't show up on average, so the airline is wrong about once in a while, and that's cheaper than flying empty.",
-      "visual_moments": [
-        "A gate counter with 110 cartoon passengers lined up for 100 chairs",
-        "Ten seats staying empty as the doors close",
-        "A bumped passenger handed an envelope of cash"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Why Companies Do That",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_numbers",
-        "structure": "what_if",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen (airline overbooking is routine; use round example numbers, not claimed averages)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-07T08:25+05:30"
     },
     {
       "canonical_en": "Why do gas stations price fuel with a 9/10 of a cent at the end?",
