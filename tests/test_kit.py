@@ -457,6 +457,14 @@ def test_the_round_log_says_when_the_free_models_wrote_the_plan(tmp_path, monkey
     assert "v1 round 1 (claude:sonnet): 1 plan problem(s)" in out
     assert "v1 round 2 (freellm, Claude out): PASS" in out
     assert json.loads((tmp_path / "versions" / "v1" / "rounds" / "round_02.json").read_text())["director"] == "freellm, Claude out"
+    # v2: make() writes the judge's fixes itself and passes the plan in, with who wrote it
+    free = brain.USED["free"]
+    brain.USED["free"] += 1
+    assert studio._author(("claude", "sonnet"), free) == "freellm, Claude out"
+    assert studio._author(("claude", "sonnet"), brain.USED["free"]) == "claude:sonnet"
+    assert studio._author(("freellm", None), free) == "freellm"
+    studio.build(cfg, {}, [], "v", tmp_path, None, lambda *a, **k: "", {"n": 2}, "v2", tmp_path, author="freellm, Claude out")
+    assert "v2 round 1 (freellm, Claude out): PASS" in capsys.readouterr().out
 
 
 def test_the_named_place_is_the_place_we_see():
