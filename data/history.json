@@ -423,7 +423,8 @@
       "ig_state": "posted",
       "yt_video_id": "5ffkw3m2LfA",
       "yt_state": "posted",
-      "published_at": "2026-11-23T16:24+05:30"
+      "published_at": "2026-11-23T16:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261124-050419-en-why-100-bills-outnumber-1-bi",
@@ -4250,8 +4251,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261207-125551-en-the-wire-man-who-outlasted-h",
-      "status": "queued",
-      "created": "2026-12-07T14:49+05:30"
+      "status": "published",
+      "created": "2026-12-07T14:49+05:30",
+      "slot": "2026-12-07 16:48",
+      "ig_media_id": "18158790232465683",
+      "ig_link": "https://www.instagram.com/reel/DgpTvb0B-mV/",
+      "ig_state": "posted",
+      "yt_video_id": "gMZHTtKetU0",
+      "yt_state": "posted",
+      "published_at": "2026-12-07T16:51+05:30"
     }
   ],
   "version": 2,

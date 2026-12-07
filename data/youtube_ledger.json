@@ -679,6 +679,12 @@
       "video_id": "kZ650MKBVJc",
       "local_id": "20261207-095450-en-airline-overbooking",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T11:21:44+00:00",
+      "video_id": "gMZHTtKetU0",
+      "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1033,6 +1039,10 @@
     {
       "ts": "2026-12-07T09:19:00+00:00",
       "local_id": "20261207-095450-en-airline-overbooking"
+    },
+    {
+      "ts": "2026-12-07T11:21:44+00:00",
+      "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h"
     }
   ],
   "attempts": [
@@ -1475,6 +1485,11 @@
       "ts": "2026-12-07T09:19:00+00:00",
       "local_id": "20261207-095450-en-airline-overbooking",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T11:21:44+00:00",
+      "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1755,5 +1770,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T09:19:00+00:00"
+  "last_reconcile": "2026-12-07T11:21:44+00:00"
 }
