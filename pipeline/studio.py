@@ -19,7 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import blender_render, branding, casting, farm, freellm, sound
+from . import blender_render, brain, branding, casting, farm, freellm, sound
 from .common import KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -608,24 +608,30 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         if res["ok"]:
             return res
         raise RuntimeError(f"studio: {label} sample plan fails: {(res['problems'] + [f['text'] for f in res['fails']])[:5]}")
+
+    def ask(director, who, *fix):
+        """direct() -> (plan, who really wrote it): when Claude is out (usage limit) brain.call_claude hands the same
+        prompt to the free models, and the round log must say so, not the Claude model it asked for"""
+        free = brain.USED["free"]
+        p = direct(cfg, script, beats, director, budget, call_claude, work, *fix)
+        return p, ("freellm, Claude out" if director[0] == "claude" and brain.USED["free"] > free else who)
+
     last = None
     for director, rounds in chain:
-        who = director[0] + (f":{director[1]}" if director[1] else "")
+        who = by = director[0] + (f":{director[1]}" if director[1] else "")
         try:
             if plan is None:
-                plan = direct(cfg, script, beats, director, budget, call_claude, work)
+                plan, by = ask(director, who)
             elif last is not None:  # a new director starts by fixing the best failed plan so far
-                plan = direct(
-                    cfg, script, beats, director, budget, call_claude, work, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                )
+                plan, by = ask(director, who, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]])
             for r in range(rounds + 1):
-                last = attempt(plan, who)
+                last = attempt(plan, by)
                 if last["ok"]:
                     return last
                 if r == rounds:
                     break
                 notes = last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                plan = direct(cfg, script, beats, director, budget, call_claude, work, last["plan"], notes)
+                plan, by = ask(director, who, last["plan"], notes)
         except (RuntimeError, ValueError) as e:
             log(f"studio: {label}: director {who} failed ({str(e)[:200]})", "WARN")
         if last is not None:

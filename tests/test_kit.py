@@ -431,6 +431,34 @@ def test_build_escalates_from_free_model_to_claude(tmp_path, monkeypatch):
     assert len(list((tmp_path / "versions" / "v1" / "rounds").glob("round_*.json"))) >= 2
 
 
+def test_the_round_log_says_when_the_free_models_wrote_the_plan(tmp_path, monkeypatch, capsys):
+    """Claude out (usage limit): brain.call_claude hands the director prompt to the free models, so the round log names
+    them, not the Claude model that was asked (2026-12-06 logs said claude:opus for free-model plans)"""
+    from pipeline import brain
+
+    cfg = {"studio": {"director": "claude", "claude_model": "sonnet", "repair_rounds": 1, "rescue": False}}
+    calls = []
+
+    def solve(cfg_, vid, vdir, plan, label):
+        ok = plan["n"] == 2
+        return {"ok": ok, "plan": plan, "files": {}, "fails": [], "warnings": [], "problems": [] if ok else ["beat 1: bad"], "report": ""}
+
+    def direct(cfg_, script, beats, director, budget, call_claude, work, plan=None, notes=None):
+        calls.append(director)
+        if len(calls) == 2:
+            brain.USED["free"] += 1  # the repair call: Claude hit its limit, a free model answered
+        return {"n": len(calls)}
+
+    monkeypatch.setitem(brain.USED, "free", 0)
+    monkeypatch.setattr(studio, "solve", solve)
+    monkeypatch.setattr(studio, "direct", direct)
+    assert studio.build(cfg, {}, [], "v", tmp_path, None, lambda *a, **k: "", None, "v1", tmp_path)["ok"]
+    out = capsys.readouterr().out
+    assert "v1 round 1 (claude:sonnet): 1 plan problem(s)" in out
+    assert "v1 round 2 (freellm, Claude out): PASS" in out
+    assert json.loads((tmp_path / "versions" / "v1" / "rounds" / "round_02.json").read_text())["director"] == "freellm, Claude out"
+
+
 def test_the_named_place_is_the_place_we_see():
     assert planc.place_named("He walked into a bank with a plan")["en"][0] == "bank_lobby"
     assert planc.place_named("the bank vault would not open")["en"][0] == "bank_vault"
