@@ -8,8 +8,120 @@
    1.63,
    1.96
   ],
-  "tris": 34124,
-  "kb": 359.4,
+  "tris": 36734,
+  "kb": 477.8,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     75
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "small red hatchback car",
   "tags": [
@@ -39,8 +151,120 @@
    1.63,
    1.96
   ],
-  "tris": 36144,
-  "kb": 386.1,
+  "tris": 38754,
+  "kb": 494.6,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     75
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "teal hatchback car",
   "tags": [
@@ -70,8 +294,120 @@
    1.54,
    2.0
   ],
-  "tris": 35188,
-  "kb": 372.6,
+  "tris": 37616,
+  "kb": 474.2,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "blue sedan car",
   "tags": [
@@ -101,8 +437,120 @@
    1.79,
    2.0
   ],
-  "tris": 36368,
-  "kb": 382.0,
+  "tris": 39088,
+  "kb": 491.4,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "yellow taxi with roof sign",
   "tags": [
@@ -132,8 +580,120 @@
    1.71,
    2.0
   ],
-  "tris": 34424,
-  "kb": 380.8,
+  "tris": 36676,
+  "kb": 486.0,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "white police car, blue stripe, siren lights",
   "tags": [
@@ -162,8 +722,111 @@
    1.71,
    1.9
   ],
-  "tris": 33642,
-  "kb": 322.3,
+  "tris": 34514,
+  "kb": 378.6,
+  "parts": [
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet_l",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     80
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet_r",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     80
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "car",
   "what": "1930s-40s rounded red car",
   "tags": [
@@ -193,8 +856,120 @@
    2.23,
    1.98
   ],
-  "tris": 34962,
-  "kb": 365.8,
+  "tris": 35352,
+  "kb": 454.9,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_side",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.0
+    ]
+   },
+   {
+    "name": "door_back_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "door_back_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "van",
   "what": "white delivery van",
   "tags": [
@@ -220,8 +995,120 @@
    2.23,
    1.98
   ],
-  "tris": 35348,
-  "kb": 372.1,
+  "tris": 35738,
+  "kb": 458.0,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_side",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.0
+    ]
+   },
+   {
+    "name": "door_back_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "door_back_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "van",
   "what": "yellow work van",
   "tags": [
@@ -246,8 +1133,102 @@
    3.21,
    2.81
   ],
-  "tris": 39338,
-  "kb": 409.8,
+  "tris": 39534,
+  "kb": 439.7,
+  "parts": [
+   {
+    "name": "door_fa",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_fb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_ma",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_mb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "bus",
   "what": "red city bus with lit destination sign",
   "tags": [
@@ -272,8 +1253,102 @@
    3.21,
    2.81
   ],
-  "tris": 39226,
-  "kb": 408.6,
+  "tris": 39422,
+  "kb": 438.5,
+  "parts": [
+   {
+    "name": "door_fa",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_fb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_ma",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_mb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "bus",
   "what": "blue bus",
   "tags": [
@@ -298,7 +1373,55 @@
    0.5
   ],
   "tris": 11750,
-  "kb": 147.1,
+  "kb": 165.6,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "steer",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "name": "wheel_f",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer"
+   },
+   {
+    "name": "pedal",
+    "kind": "spin",
+    "group": "pedal",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "chain",
+    "kind": "track",
+    "group": "chain",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "bike",
   "what": "black city bicycle",
   "tags": [
@@ -325,7 +1448,55 @@
    0.5
   ],
   "tris": 15058,
-  "kb": 185.3,
+  "kb": 206.0,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "steer",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "name": "wheel_f",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer"
+   },
+   {
+    "name": "pedal",
+    "kind": "spin",
+    "group": "pedal",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "chain",
+    "kind": "track",
+    "group": "chain",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "bike",
   "what": "green bicycle with a front basket",
   "tags": [

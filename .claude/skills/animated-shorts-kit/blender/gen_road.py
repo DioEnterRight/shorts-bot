@@ -7,6 +7,7 @@ van) on -Y (the side the kit's 3/4 camera sees).
 """
 import math
 import sys
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -174,10 +175,18 @@ def xs_merge(x0, x1, step, keys, tol=0.025):
     return sorted(set(round(x, 5) for x in xs))
 
 
-def loft(b, st, classify, cap=(True, True)):
-    """bridge consecutive rings of stations st = [(x, pts, ek)] into Bm b; classify(kind, x0, x1, yc, zc) -> material"""
+def loft(b, st, classify, cap=(True, True), tag=None, half_caps=False):
+    """bridge consecutive rings of stations st = [(x, pts, ek)] into Bm b; classify(kind, x0, x1, yc, zc) -> material.
+    tag(kind, x0, x1, yc, zc) -> a key (or None): the faces are returned grouped by key, so doors / bonnet / boot can be
+    carved out of the skin into part blocks (carve). half_caps: each end cap is two halves (+y, -y; rear barn doors)."""
     rings = [[b.bm.verts.new((x, y, z)) for y, z in pts] for x, pts, _ in st]
     n = len(rings[0])
+    tags = {}
+
+    def keep(f, *a):
+        k = tag(*a) if tag else None
+        if k:
+            tags.setdefault(k, []).append(f)
     for i in range(len(rings) - 1):
         x0, x1, ek = st[i][0], st[i + 1][0], st[i][2]
         for k in range(n):
@@ -186,11 +195,68 @@ def loft(b, st, classify, cap=(True, True)):
             f = b.bm.faces.new(q)
             f.material_index = b._mi(classify(ek[k], x0, x1, yc, zc))
             f.smooth = True
+            keep(f, ek[k], x0, x1, yc, zc)
+    h = (n + 2) // 2
     for which, ring, x in ((0, rings[0], st[0][0]), (1, rings[-1], st[-1][0])):
         if cap[which]:
-            f = b.bm.faces.new(ring)
-            f.material_index = b._mi(classify("cap%d" % which, x, x, 0.0, sum(v.co.z for v in ring) / n))
-            f.smooth = True
+            for part, yc in (((ring[:h], 0.5), (ring[h - 1:] + ring[:1], -0.5)) if half_caps else ((ring, 0.0),)):
+                f = b.bm.faces.new(part)
+                zc = sum(v.co.z for v in part) / len(part)
+                f.material_index = b._mi(classify("cap%d" % which, x, x, yc, zc))
+                f.smooth = True
+                keep(f, "cap%d" % which, x, x, yc, zc)
+    return tags
+
+
+def carve(b, faces, line=None, off=(0, 0, 0), skip=()):
+    """move faces of b's own skin (tagged by loft) into the open lib.part block: a door / bonnet / boot cut out of the
+    loft, its edges where the shut lines were. line: material of an inner panel (door card, bonnet liner) = a copy of the
+    moved faces (except materials in skip, e.g. glass) pushed by off, so the opened part is a panel, not a skin"""
+    src, dst = b._bm0, b.bm
+    faces = [f for f in faces if f.is_valid]
+    vm, lm = {}, {}
+
+    def nv(v, m, d):
+        if v not in m:
+            m[v] = dst.verts.new(v.co + Vector(d))
+        return m[v]
+    li = b._mi(line) if line is not None else None
+    sk = {b._mi(m) for m in skip}
+    for f in faces:
+        nf = dst.faces.new([nv(v, vm, (0, 0, 0)) for v in f.verts])
+        nf.material_index, nf.smooth = f.material_index, f.smooth
+        if li is not None and f.material_index not in sk:
+            lf = dst.faces.new([nv(v, lm, off) for v in reversed(f.verts)])
+            lf.material_index, lf.smooth = li, f.smooth
+    bmesh.ops.delete(src, geom=faces, context="FACES")
+
+
+def glaze(b, faces, ys, zs, m):
+    """cut a pane into flat skin faces (the van's barn-door end caps): bisect them at the pane's edges (y = ys, z = zs)
+    and give the piece inside material m; carve(..., skip=(m, ...)) then leaves that piece unlined, so it is a real
+    see-through window in the door. returns the faces to carve"""
+    bm = b._bm0
+    faces = [f for f in faces if f.is_valid]
+    sel = [f for f in faces if max(v.co.z for v in f.verts) > zs[1] and min(v.co.z for v in f.verts) < zs[0]]
+    if not sel:
+        return faces
+    geom = sel + list({e for f in sel for e in f.edges}) + list({v for f in sel for v in f.verts})
+    for co, no in (((0, ys[0], 0), (0, 1, 0)), ((0, ys[1], 0), (0, 1, 0)), ((0, 0, zs[0]), (0, 0, 1)), ((0, 0, zs[1]), (0, 0, 1))):
+        geom = [g for g in bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=co, plane_no=no)["geom"] if g.is_valid]
+    new = [g for g in geom if isinstance(g, bmesh.types.BMFace)]
+    mi = b._mi(m)
+    for f in new:
+        c = f.calc_center_median()
+        if ys[0] < c.y < ys[1] and zs[0] < c.z < zs[1]:
+            f.material_index = mi
+    return [f for f in faces if f.is_valid and f not in sel] + new
+
+
+def drop(b, faces):
+    """delete tagged skin faces (the belt-height deck / greenhouse floor across an open cabin)"""
+    faces = [f for f in faces if f.is_valid]
+    if faces:
+        bmesh.ops.delete(b._bm0, geom=faces, context="FACES")
 
 
 def rr2(w, h, r, n=3):
@@ -250,6 +316,27 @@ def bm_obj(b, name, sharp=0.6):
     o = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(o)
     return o
+
+
+def sharpen(b, ang=0.6):
+    """the body's bm_obj splits normals at edges sharper than `ang`; part bmeshes (lib.part blocks) skip that pass,
+    so call this before a block closes (caps of nuts / cubes / rods stay crisp)"""
+    bm = getattr(b, "_pbm", {}).get(lib.cur_part())
+    if bm is None or not len(bm.faces):
+        return
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    for e in bm.edges:
+        if len(e.link_faces) == 2 and e.calc_face_angle(0) > ang:
+            e.smooth = False
+
+
+@contextmanager
+def inpart(b, pt):
+    """enter a lib.part (new or re-entered) for builder b; sharp edges marked on the way out"""
+    with pt:
+        yield pt
+        sharpen(b)
 
 
 def rod_bm(b, p1, p2, r, m, seg=6, r2=None):
@@ -365,18 +452,21 @@ def trim_path(plan, d0, d1):
     return [at(a)] + [p for p, t in zip(plan, cum) if a + 1e-4 < t < c - 1e-4] + [at(c)]
 
 
-def arch_lip(b, xw, zc, R, yf, m, s, w=0.045, proud=0.022, n=18, zmin=0.0):
+def arch_lip(b, xw, zc, R, yf, m, s, w=0.045, proud=0.022, n=18, zmin=0.0, rng=None):
     """moulded wheel-arch lip: a rounded band swept round the arch (radius R about the axle), standing proud of the side
-    (yf(x) = body half-width there); it stops at zmin, where the sill starts to curl under"""
+    (yf(x) = body half-width there); it stops at zmin, where the sill starts to curl under. rng = (a_lo, a_hi): only that
+    stretch of the arch (the piece on a door that cuts round the wheel)"""
     a0 = math.asin(max(0.0, min(0.9, (zmin - zc) / R)))
-    angs = [a0 + (math.pi - 2 * a0) * k / n for k in range(n + 1)]
+    lo, hi = rng or (a0, math.pi - a0)
+    n = max(3, int(round(n * (hi - lo) / (math.pi - 2 * a0))))
+    angs = [lo + (hi - lo) * k / n for k in range(n + 1)]
     pts = [(xw + R * math.cos(a), s * yf(xw + R * math.cos(a)), zc + R * math.sin(a)) for a in angs]
     sec = [(u - w / 2, s * (v + proud - 0.02)) for u, v in rr2(w, 0.04, 0.016, n=2)]
     sweep(b, pts, sec, m, up=(0, 1, 0), caps=True)
 
 
 # ---------------------------------------------------------------- wheels
-def road_wheel(P, b, mt, x, y, r, w, style="alloy", paint=None, white=False, nuts=5):
+def road_wheel(P, b, mt, x, y, r, w, style="alloy", paint=None, white=False, nuts=5, cal=True):
     """tyre (lathed, rounded shoulders, two tread grooves) + rim by style: alloy (spokes, brake disc, caliper),
     cover (plastic wheel trim with vents), steel (painted dish, holes, chrome cap), vintage (painted disc, chrome cap,
     trim ring). Axle along Y; outer face toward the side of y."""
@@ -398,9 +488,8 @@ def road_wheel(P, b, mt, x, y, r, w, style="alloy", paint=None, white=False, nut
                            (x, y, r), rim, seg=40, rot=rot, cap=False))
         P.append(lib.lathe([(ri * 0.3, -0.012), (ri * 0.84, -0.012), (ri * 0.84, 0.012), (ri * 0.3, 0.012), (ri * 0.3, -0.012)],
                            face(-0.05), mt["disc"], seg=32, rot=rot, cap=False))                       # brake disc
-        ca = math.radians(140)
-        box_bm(b, (x + math.cos(ca) * ri * 0.72, y + s * hw * 0.12, r + math.sin(ca) * ri * 0.72), (0.08, 0.06, 0.13),
-               M("#b3261e", 0.38), rot=(0, -ca, 0))                                                    # caliper
+        if cal:
+            caliper(b, x, y, r, w)
         for i in range(5):
             for da in (-0.13, 0.13):
                 a = TAU * i / 5 + da + 0.3
@@ -439,6 +528,45 @@ def road_wheel(P, b, mt, x, y, r, w, style="alloy", paint=None, white=False, nut
                 a = TAU * i / nuts
                 b.cone((x + math.cos(a) * ri * 0.4, y + s * (hw * 0.62 + 0.02), r + math.sin(a) * ri * 0.4), 0.016, 0.013, 0.03,
                        mt["chrome"], seg=6, rot=rot)
+
+
+def caliper(b, x, y, r, w):
+    """red brake caliper over the alloy's disc (steers with the wheel, never spins)"""
+    s = 1 if y >= 0 else -1
+    ca, ri = math.radians(140), r * 0.64
+    box_bm(b, (x + math.cos(ca) * ri * 0.72, y + s * w / 2 * 0.12, r + math.sin(ca) * ri * 0.72), (0.08, 0.06, 0.13),
+           M("#b3261e", 0.38), rot=(0, -ca, 0))
+
+
+def wheel_part(P, b, mt, tag, x, y, r, w, steer=0, **kw):
+    """a road wheel as a 'wheel' spin part about its axle (rolls with drive, radius = r). steer > 0: it sits in a
+    'steer_<tag>' turn block about the vertical through the hub (+ = steer left, +-steer degrees) with the brake
+    backing plate (and the alloy's caliper), which steer but never spin"""
+    hub = (x, y, r)
+    s = 1 if y >= 0 else -1
+    st = lib.part(f"steer_{tag}", kind="turn", pivot=hub, axis=(0, 0, 1), lo=-steer, hi=steer, group="steer") if steer else None
+    with (inpart(b, st) if st else nullcontext()):
+        with inpart(b, lib.part(f"wheel_{tag}", kind="spin", pivot=hub, axis=(0, 1, 0), radius=r, group="wheel")):
+            road_wheel(P, b, mt, x, y, r, w, cal=False, **kw)
+        b.cone((x, y - s * w * 0.3, r), r * 0.42, r * 0.42, 0.02, mt["under"], seg=12, rot=(math.pi / 2, 0, 0))   # backing plate
+        if kw.get("style", "alloy") == "alloy":
+            caliper(b, x, y, r, w)
+
+
+def engine_bay(b, mt, x0, x1, zlo, ztop, hwl):
+    """what the open bonnet shows: engine block, rocker cover, air box, battery, radiator (x0 = bulkhead end)"""
+    xm, L = (x0 + x1) / 2, x1 - x0
+    z0, z1 = zlo(xm) + 0.01, ztop(xm) - 0.07
+    hw = hwl(xm) - 0.12
+    blk, cov = M("#4a4e55", 0.45, 0.6), M("#7c2a24", 0.4, 0.3)
+    b.cube((xm, 0, (z0 + z1) / 2 - 0.02), (L * 0.5, min(0.62, hw * 1.2), z1 - z0 - 0.04), blk)
+    b.cube((xm, 0, z1 - 0.02), (L * 0.42, 0.22, 0.05), cov)
+    b.cone((xm - L * 0.25, -hw * 0.6, z1 - 0.06), 0.1, 0.1, 0.08, mt["trim"], seg=12)
+    b.cube((x0 + L * 0.2, hw * 0.7, z1 - 0.07), (0.18, 0.14, 0.14), mt["under"])
+    xr = x1 - 0.03   # radiator sized at its own x: clear of the bonnet's dropping nose and rounded shoulders
+    zr0, zr1, hr = zlo(xr) + 0.01, min(z1, min(ztop(xr), ztop(xr + 0.03)) - 0.08), hwl(xr) - 0.25
+    if zr1 > zr0 + 0.05 and hr > 0.1:
+        b.cube((xr, 0, (zr0 + zr1) / 2), (0.04, 2 * hr, zr1 - zr0), mt["under"])
 
 
 def arch_wall(b, x, y_in, zc, ra, m):
@@ -484,6 +612,23 @@ def spec(v):
     return s
 
 
+def lower_back(P, b, x, y, zbot, w, lean, seat, cab):
+    """the part of a seat below the belt-line deck: back continued down its lean to a cushion, on a pedestal on the floor
+    (x, zbot = bottom centre of the seat back above; w = seat width). Cushion top SEAT_H above the floor."""
+    up = Vector((math.sin(lean), 0, math.cos(lean)))
+    zc = FLOOR[0] + FLOOR[1]
+    top = Vector((x, y, zbot))
+    ln = max(0.05, (zbot - zc) / up.z)
+    mid = top - up * (ln / 2)
+    P.append(lib.box((0.12, w, ln + 0.03), tuple(mid), seat, 0.03, rot=(0, lean, 0)))
+    base = top - up * ln
+    P.append(lib.box((0.5, w + 0.02, 0.12), (base.x + 0.24, y, zc - 0.05), seat, 0.04))                       # cushion
+    b.cube((base.x + 0.24, y, (FLOOR[0] + zc - 0.11) / 2), (0.34, w * 0.7, zc - 0.11 - FLOOR[0]), cab)       # pedestal
+
+
+FLOOR = [0.31, 0.26]   # (floor z, cushion height above it), set per body before cabin()
+
+
 def cabin(P, b, S, mt, ztl, hwl, ztg, van):
     """what the see-through glass shows: front seats with headrests, rear bench, dash with binnacle, steering wheel
     (driver on the left, +Y), rear-view mirror; vans: cab seats + a bulkhead behind them. Only what rises above the
@@ -514,6 +659,7 @@ def cabin(P, b, S, mt, ztl, hwl, ztg, van):
             P.append(lib.box((0.15, 0.06, 0.3), (xa + 0.01, s * sy + e * 0.2, z0 + 0.08), seat2, 0.025, rot=(0, -0.2, 0)))
         zh = fit(xa - 0.07, sy, z0 + 0.4, 0.08, 0.125, 0.075)
         P.append(lib.box((0.1, 0.25, 0.15), (xa - 0.07, s * sy, zh), seat, 0.04, rot=(0, -0.2, 0)))           # headrest
+        lower_back(P, b, xa + 0.042, s * sy, fit(xa - 0.04, sy, z0 + 0.1, 0.07, 0.22, 0.21) - 0.206, 0.44, -0.2, seat, cab)
         for e in (-1, 1):
             rod_bm(b, (xa - 0.04, s * sy + e * 0.07, zh - 0.12), (xa - 0.06, s * sy + e * 0.07, zh - 0.06), 0.008, mt["chrome"])
     if xr is not None:
@@ -522,13 +668,15 @@ def cabin(P, b, S, mt, ztl, hwl, ztg, van):
         w = min(2 * inner(xr) - 0.04, 2 * (hwl(xr) - S.get("gin", 0.05) - S["tumble"]) - 0.08)
         zb_ = fit(xr - 0.05, w / 2 - 0.05, z0 + 0.05, 0.1, 0.05, 0.16)
         P.append(lib.box((0.14, w, 0.32), (xr, 0, zb_), seat, 0.05, rot=(0, -0.26, 0)))                     # rear bench back
+        lower_back(P, b, xr + 0.041, 0.0, zb_ - 0.155, w, -0.26, seat, cab)
         for yy in ((-sy, sy) if S["shape"] != "sedan" else (-0.42, 0.0, 0.42)):
             zh = fit(xr - 0.07, abs(yy), z0 + 0.33, 0.08, 0.11, 0.06)
             if zh > zb_ + 0.08:   # no room under the glass: the headrest stays folded into the bench
                 P.append(lib.box((0.09, 0.22, 0.12), (xr - 0.07, yy, zh), seat, 0.035, rot=(0, -0.26, 0)))
-    else:   # van bulkhead behind the cab seats
+    else:   # van bulkhead behind the cab seats, floor to roof (the cargo bay is behind it)
         xb = S["seams"][1] + 0.02
-        P.append(lib.box((0.05, 2 * (hwl(xb) - 0.12), ztg(xb) - ztl(xb) - 0.08), (xb, 0, (ztg(xb) + ztl(xb)) / 2 - 0.04), cab, 0.02))
+        z_lo = S["zb0"] + 0.02
+        P.append(lib.box((0.05, 2 * (hwl(xb) - 0.12), ztg(xb) - z_lo - 0.08), (xb, 0, (ztg(xb) + z_lo) / 2 - 0.04), cab, 0.02))
     # dash: its front edge tucks under the windscreen
     xd = g1
     while xd > g1 - 0.8 and ztg(xd) < ztl(xd) + 0.17:
@@ -607,14 +755,73 @@ def car(v):
             return stripe
         return body
 
+    # ---- what opens: side doors (hinged on the front shut line, opening outward; the van's -Y one slides back), the
+    # van's rear barn doors (the end caps), bonnet (hinged at the screen), boot / tailgate; the belt-height deck and the
+    # greenhouse floor go from the open cabin (seats stand on the real floor). doors: lower span = skin between the shut
+    # lines, upper span = its window + rubber (the frame rides with the door, the pillars stay)
+    g0, g1 = S["xg"]
+    sd = S["seams"]
+    DOORS = []
+    for s_ in (1, -1):
+        lr = "l" if s_ > 0 else "r"
+        for i in range(len(sd) - 1):
+            lo = (sd[i + 1] + 0.007, sd[i] - 0.007)
+            wa, wc = next(((a, c) for a, c in S["win"] if a < lo[1] and c > lo[0]), lo)
+            DOORS.append(dict(name=("door_f" if i == 0 else "door_r") + lr, s=s_, lo=lo, up=(wa - 0.031, wc + 0.031), kind="hinge",
+                              pivot=(sd[i] - 0.007, s_ * hwl(sd[i]), S["belt"] - 0.2), axis=(0, 0, -s_), hi=70))
+    if van:
+        lo = (S["slide"][0] + 0.008, S["slide"][1] - 0.008)
+        DOORS.append(dict(name="door_side", s=-1, lo=lo, up=lo, kind="slide", pivot=(sum(lo) / 2, -hwl(sum(lo) / 2), 1.2),
+                          axis=(-1, -0.1, 0), hi=1.0))
+    deck = (-xf - 1 if van else sd[-1] + 0.007, sd[0] - 0.007)
+    trunk = S.get("trunk")
+    tgx = S["rw"][1] + 0.036 if S["shape"] == "hatch" else None   # tailgate: rear window + its rubber + the roof lip
+
+    def door_at(kind, xm, yc, span):
+        if kind == "side" or kind.startswith("tarc"):
+            for d in DOORS:
+                if d["s"] * yc > 0 and d[span][0] < xm < d[span][1]:
+                    return d["name"]
+
+    def tag_l(kind, x0, x1, yc, zc):
+        xm = (x0 + x1) / 2
+        if van and kind == "cap0":
+            return "door_back_l" if yc > 0 else "door_back_r"
+        d = door_at(kind, xm, yc, "lo")
+        if d:
+            return d
+        if kind.startswith(("top", "tarc")):
+            if g1 + 0.005 < xm < S["hood"] - 0.012:
+                return "bonnet"
+            if trunk and trunk[1] + 0.012 < xm < trunk[0] - 0.012:
+                return "boot"
+        if kind == "top" and deck[0] < xm < deck[1]:
+            return "deck"
+        if tgx and kind == "top" and g0 + S["rg0"] < xm < deck[0]:   # hatch load space under the tailgate (the
+            return "bootdeck"                                         # tarc shoulder + a 15 cm load lip stay)
+
+    def tag_g(kind, x0, x1, yc, zc):
+        xm = (x0 + x1) / 2
+        if van and kind == "cap0":
+            return "door_back_l" if yc > 0 else "door_back_r"
+        if kind in ("side", "tarc0"):
+            d = door_at(kind, xm, yc, "up")
+            if d:
+                return d
+        if kind in ("bot", "barc") and deck[0] < xm < deck[1]:
+            return "deck"
+        if tgx and kind in ("bot", "barc") and xm < deck[0]:
+            return "bootdeck"
+        if tgx and (kind == "cap0" or (kind.startswith(("top", "tarc")) and xm < tgx)):
+            return "boot"
+
     b = lib.Bm()
     st_l = ends(-xf, xf, base, sec_l, S["r0"], S["r1"])
-    loft(b, st_l, cls_l)
+    tags = loft(b, st_l, cls_l, tag=tag_l, half_caps=van)
 
     # ---- greenhouse (belt to roof): flush glass, black seals, B pillar black-out ----
-    g0, g1 = S["xg"]
     wins = S["win"]
-    gkeys = []
+    gkeys = [x + e for x in S.get("slide", ()) for e in (-0.007, 0.007)]
     for a, c in wins:
         gkeys += [a - 0.03, a, c, c + 0.03]
     for span in (S["ws"], S["rw"]):
@@ -653,7 +860,8 @@ def car(v):
         return body
 
     st_g = ends(g0, g1, gbase, sec_g, S["rg0"], 0.0)
-    loft(b, st_g, cls_g, cap=(True, True))
+    for k_, fs in loft(b, st_g, cls_g, cap=(True, True), tag=tag_g, half_caps=van).items():
+        tags.setdefault(k_, []).extend(fs)
 
     def gz(x, y):
         """roof / glass surface height at (x, y) (top region)"""
@@ -667,61 +875,162 @@ def car(v):
         z0, z1 = ztl(x) - 0.14, ztg(x)
         return hb - S["tumble"] * max(0.0, min(1.0, (z - z0) / max(z1 - z0, 1e-3)))
 
+    drop(b, tags.pop("deck", []))
+    xlip = min((v.co.x for f in tags.get("bootdeck", ()) if f.is_valid and f.calc_center_median().z > ztl(f.calc_center_median().x) - 0.05
+                for v in f.verts), default=None)   # rear edge of the hatch's load opening (the lip behind it stays)
+    drop(b, tags.pop("bootdeck", []))
+    PT = {d["name"]: lib.part(d["name"], kind=d["kind"], pivot=d["pivot"], axis=d["axis"], lo=0, hi=d["hi"]) for d in DOORS}
+    card = M("#4b4d52", 0.8)                      # door cards (trim panel inside each door)
+    for d in DOORS:
+        with inpart(b, PT[d["name"]]):
+            carve(b, tags.get(d["name"], []), line=card, off=(0, -d["s"] * 0.035, 0), skip=(glass, mt["refl"]))
+            if d["kind"] == "hinge":   # arm rest + pull handle on the card
+                xa_, xb_ = d["lo"]
+                ya = d["s"] * (hwl((xa_ + xb_) / 2) - 0.09)
+                b.cube(((xa_ + xb_) / 2, ya, S["belt"] - 0.27), (min(0.5, xb_ - xa_ - 0.2), 0.07, 0.05), mt["seat2"])
+    if van:
+        for s_ in (1, -1):
+            nm = "door_back_l" if s_ > 0 else "door_back_r"
+            PT[nm] = lib.part(nm, kind="hinge", pivot=(-xf, s_ * 0.64, 1.2), axis=(0, 0, -s_), lo=0, hi=100)
+            fs = glaze(b, tags.get(nm, []), tuple(sorted((s_ * 0.15, s_ * 0.57))), (1.42, 1.82), glass)   # rear window
+            with inpart(b, PT[nm]):
+                carve(b, fs, line=card, off=(0.03, 0, 0), skip=(glass, mt["refl"]))
+                zl, zg = ztl(-xf) - S["r0"], ztl(-xf) - 0.14 + S["rg0"]     # close the slot between the two end caps
+                b.cube((-xf - 0.002, s_ * 0.36, (zl + zg) / 2), (0.006, 0.72, zg - zl + 0.02), body)
+    PT["bonnet"] = lib.part("bonnet", kind="hinge", pivot=(g1, 0, ztl(g1)), axis=(0, -1, 0), lo=0, hi=50)
+    with inpart(b, PT["bonnet"]):
+        carve(b, tags.get("bonnet", []), line=mt["under"], off=(0, 0, -0.02))
+    if trunk or tgx:
+        bx = trunk[0] if trunk else tgx
+        PT["boot"] = lib.part("boot", kind="hinge", pivot=(bx, 0, (ztl(bx) if trunk else gz(bx, 0))), axis=(0, 1, 0), lo=0, hi=60 if trunk else 75)
+        with inpart(b, PT["boot"]):
+            carve(b, tags.get("boot", []), line=mt["under"], off=(0, 0, -0.02), skip=(glass, mt["refl"]))
+
+    def at(x, s):
+        """the part a stuck-on detail at (x, side s) rides on: the door whose skin holds x, else the body"""
+        for d in DOORS:
+            if d["s"] == s and d["lo"][0] < x < d["lo"][1]:
+                return inpart(b, PT[d["name"]])
+        return nullcontext()
+
+    def segs(xa, xb, s):
+        """[xa, xb] split at the door shut lines on side s: [(x0, x1, part context)] (trim strips, ribs)"""
+        cuts = sorted({xa, xb} | {e for d in DOORS if d["s"] == s for e in d["lo"] if xa < e < xb})
+        return [(x0 + 0.004, x1 - 0.004, at((x0 + x1) / 2, s)) for x0, x1 in zip(cuts, cuts[1:]) if x1 - x0 > 0.03]
+
     P = []
+    FLOOR[:] = [S["zb0"], 0.4 if van else 0.26]
     cabin(P, b, S, mt, ztl, hwl, ztg, van)
+    cab = mt["cabin"]
+    # ---- the open cabin's walls: firewall under the dash, rear wall behind the back seat (the boot / parcel shelf is
+    # behind it), B-pillar posts between the doors, centre console + gear lever; engine bay under the bonnet ----
+    zf = S["zb0"]
+    xfw = deck[1] - 0.02
+    b.cube((xfw, 0, (zf + ztl(xfw)) / 2), (0.03, 2 * (hwl(xfw) - 0.06), ztl(xfw) - zf), cab)
+    if not van:
+        xrw = deck[0] + 0.02
+        zw = max(zf, zb_at(xrw) + 0.005)   # stops on the floor (over the rear arch it is high), not below the body
+        b.cube((xrw, 0, (zw + ztl(xrw)) / 2), (0.03, 2 * (hwl(xrw) - 0.06), ztl(xrw) - zw), cab)
+        for s_ in (1, -1):
+            b.cube((sd[1], s_ * (hwl(sd[1]) - 0.045), (zf + ztl(sd[1])) / 2), (0.07, 0.05, ztl(sd[1]) - zf - 0.01), body)
+        xa = S["seats"][0]
+        b.cube((xa + 0.3, 0, zf + 0.12), (0.6, 0.17, 0.24), cab)
+        rod_bm(b, (xa + 0.42, 0, zf + 0.24), (xa + 0.38, 0, zf + 0.4), 0.012, mt["trim"])
+        b.uvs((xa + 0.38, 0, zf + 0.41), 0.03, mt["trim"], seg=8, rings=5)
+    engine_bay(b, mt, g1 + 0.02, S["hood"] - 0.04, zb_at, ztl, hwl)
+    if trunk:   # boot: carpet over the floor, a bag
+        bxm = (trunk[0] + trunk[1]) / 2
+        b.cube((bxm, 0, zb_at(bxm) + 0.01), (trunk[0] - trunk[1] - 0.1, 2 * (hwl(bxm) - 0.1), 0.02), cab)
+        b.cube((bxm + 0.1, 0.2, zb_at(bxm) + 0.13), (0.3, 0.45, 0.22), mt["seat2"])
+    if tgx and xlip is not None:   # hatch boot: tail-panel lining from the floor up to the load lip, a carpeted floor
+        carpet = M("#45474c", 0.92)  # level over the rear arch hump (the body floor climbs over the axle), a bag
+        xl, xe = xlip - 0.012, xrw - 0.015
+        zfl = max(zb_at(xl + (xe - xl) * k / 10) for k in range(11)) + 0.04
+        zs = zb_at(xl) + 0.005
+        b.cube((xl, 0, (zs + ztl(xl) - 0.012) / 2), (0.024, 2 * (hwl(xl) - 0.08), ztl(xl) - 0.012 - zs), carpet)
+        b.cube(((xl + xe) / 2, 0, zfl - 0.01), (xe - xl, 2 * (hwl(xe) - 0.05), 0.02), carpet)
+        b.cube((xl + 0.3, 0.22, zfl + 0.11), (0.28, 0.42, 0.22), M("#7a3b2a", 0.8))
+    if van:     # cargo bay: ply load floor, a shelf rack on the left wall, parcels
+        ply, kraft = M("#a7865a", 0.8), M("#b98d55", 0.86)
+        x0c, x1c = -xf + 0.08, sd[1] - 0.02
+        b.cube(((x0c + x1c) / 2, 0, 0.75), (x1c - x0c, 2 * (hwl(-1.0) - 0.08), 0.03), ply)
+        xa0, xa1 = S["xw"][1] - ra - 0.01, S["xw"][1] + ra + 0.01   # the floor's under-structure where the body floor is
+        for u0, u1 in ((-xf + S["r0"] + 0.005, xa0), (xa1, x1c)):                        # low (behind and ahead of the rear arch): no void
+            zu = zb_at(u0) + 0.005                                     # under the load floor in the rear / side doorways
+            b.cube(((u0 + u1) / 2, 0, (zu + 0.735) / 2), (u1 - u0, 2 * (hwl(u1) - 0.08), 0.735 - zu), trim)
+        for zz in (1.15, 1.55):
+            b.cube((-1.2, 0.62, zz), (1.4, 0.3, 0.025), mt["trim"])
+        for xx in (-1.88, -0.52):
+            b.cube((xx, 0.62, 1.25), (0.03, 0.3, 1.0), mt["trim"])
+        for (px, py, pz, w_, d_, h_) in ((-1.6, 0.6, 1.24, 0.3, 0.24, 0.16), (-1.0, 0.6, 1.64, 0.35, 0.26, 0.2), (-1.9, -0.35, 0.91, 0.42, 0.38, 0.3),
+                                          (-1.45, -0.4, 0.88, 0.36, 0.3, 0.24), (-1.9, -0.35, 1.18, 0.3, 0.3, 0.24)):
+            b.cube((px, py, pz), (w_, d_, h_), kraft)
     # ---- wheels + arch walls + moulded arch lips ----
     yw = hw0 - S["tw"] / 2 - 0.02
     lipm = trim if van else body
     for xw in S["xw"]:
         for s in (-1, 1):
-            road_wheel(P, b, mt, xw, s * yw, r, S["tw"], style=v.get("rim", "alloy"), paint=v.get("rim_paint"), nuts=4 if not van else 6)
+            wheel_part(P, b, mt, ("f" if xw == S["xw"][0] else "r") + ("l" if s > 0 else "r"), xw, s * yw, r, S["tw"], steer=30 if xw == S["xw"][0] else 0,
+                       style=v.get("rim", "alloy"), paint=v.get("rim_paint"), nuts=4 if not van else 6)
             arch_wall(b, xw, s * (yw - S["tw"] / 2 - 0.05), r, ra, mt["under"])
-            arch_lip(b, xw, r, ra + S["rbl"] * 0.55, hwl, lipm, s, w=0.06 if van else 0.045, proud=0.024 if van else 0.018,
-                     zmin=S["zb0"] + S["rbl"] * 0.8)
+            R_, zm_ = ra + S["rbl"] * 0.55, S["zb0"] + S["rbl"] * 0.8
+            a0 = math.asin(max(0.0, min(0.9, (zm_ - r) / R_)))
+            cuts = sorted({a0, math.pi - a0} | {math.acos((e - xw) / R_) for d in DOORS if d["s"] == s for e in d["lo"]
+                                                if abs(e - xw) < R_ and a0 < math.acos((e - xw) / R_) < math.pi - a0})
+            for p_, q_ in zip(cuts, cuts[1:]):   # a rear door that cuts round the wheel carries its piece of the lip
+                if q_ - p_ > 0.04:
+                    with at(xw + R_ * math.cos((p_ + q_) / 2), s):
+                        arch_lip(b, xw, r, R_, hwl, lipm, s, w=0.06 if van else 0.045, proud=0.024 if van else 0.018, zmin=zm_,
+                                 rng=(p_ + (0.006 if p_ > a0 else 0), q_ - (0.006 if q_ < math.pi - a0 else 0)))
 
     # ---- side rubbing strip between the arches (plain cars and vans; taxi checker / police livery keep a clean side) ----
     if v.get("rub", van or not v.get("stripe")):
         rz = 0.5 if van else 0.55
         xa, xb = S["xw"][1] + ra + 0.08, S["xw"][0] - ra - 0.08
-        plan = [(xa + (xb - xa) * k / 12, hwl(xa + (xb - xa) * k / 12)) for k in range(13)]
         for s in (-1, 1):
-            hug(b, plan, rz, lamp_sec(0.06 if van else 0.05, proud=0.02, depth=0.04, r=0.018), trim, s=s, taper=0.1)
+            for x0, x1, ctx in segs(xa, xb, s):   # one moulding per panel: each door carries its own piece
+                with ctx:
+                    n_ = max(2, int((x1 - x0) / 0.12))
+                    plan = [(x0 + (x1 - x0) * k / n_, hwl(x0 + (x1 - x0) * k / n_)) for k in range(n_ + 1)]
+                    hug(b, plan, rz, lamp_sec(0.06 if van else 0.05, proud=0.02, depth=0.04, r=0.018), trim, s=s, taper=min(0.1, (x1 - x0) / 3))
 
     # ---- chrome window sill trim + door handles + side repeaters ----
     for s in (-1, 1):
         a = max(g0 + 0.1, min(c for c, _ in wins) - 0.03)
         c = max(cc for _, cc in wins) + 0.03
-        pts = []
-        for i in range(9):
-            x = a + (c - a) * i / 8
-            pts.append((x, s * (hwl(x) - 0.052), ztl(x) - 0.018))
-        P.append(lib.pipe(pts, 0.011, chrome))
-        handles = [sx - 0.16 for sx in S["seams"][1:]] if not van else [S["seams"][1] + 0.12]
-        if van and s < 0:
-            handles.append(S["slide"][1] - 0.14)
+        for x0, x1, ctx in segs(a, c, s):   # the sill chrome is cut at the shut lines: each door carries its piece
+            if any(x0 < wc and wa < x1 for wa, wc in wins):
+                with ctx:
+                    n_ = max(2, int((x1 - x0) / 0.15))
+                    P.append(lib.pipe([(x, s * (hwl(x) - 0.052), ztl(x) - 0.018) for x in (x0 + (x1 - x0) * i / n_ for i in range(n_ + 1))], 0.011, chrome))
+        # handles at the rear of each door (and the van's sliding door)
+        handles = [d["lo"][0] + (0.16 if d["kind"] == "hinge" else d["lo"][1] - d["lo"][0] - 0.14) for d in DOORS if d["s"] == s]
         for hx in handles:
-            b.uvs((hx, s * (hwl(hx) + 0.002), S["belt"] - 0.11), 0.05, chrome, seg=10, rings=6, scale=(1.6, 0.32, 0.4))
-            b.uvs((hx, s * (hwl(hx) - 0.004), S["belt"] - 0.11), 0.05, seam, seg=10, rings=6, scale=(1.9, 0.3, 0.55))
+            with at(hx, s):
+                b.uvs((hx, s * (hwl(hx) + 0.002), S["belt"] - 0.11), 0.05, chrome, seg=10, rings=6, scale=(1.6, 0.32, 0.4))
+                b.uvs((hx, s * (hwl(hx) - 0.004), S["belt"] - 0.11), 0.05, seam, seg=10, rings=6, scale=(1.9, 0.3, 0.55))
         fx = S["xw"][0] - ra - 0.12
-        b.uvs((fx, s * (hwl(fx) + 0.001), 0.78 if not van else 0.92), 0.04, mt["amber"], seg=10, rings=6, scale=(1.4, 0.25, 0.6))
+        with at(fx, s):
+            b.uvs((fx, s * (hwl(fx) + 0.001), 0.78 if not van else 0.92), 0.04, mt["amber"], seg=10, rings=6, scale=(1.4, 0.25, 0.6))
 
     # ---- mirrors (housing on a stalk, chrome glass facing back) ----
     mx = S["mir"]
     mz = S["belt"] + 0.12
     for s in (-1, 1):
-        yb = hwl(mx) - 0.05
-        if van:   # tall black van mirror with chrome glass
-            b.cube((mx, s * (yb + 0.04), mz - 0.03), (0.07, 0.1, 0.04), trim)
-            P.append(lib.box((0.07, 0.1, 0.26), (mx, s * (yb + 0.13), mz + 0.04), trim, 0.025))
-            b.cube((mx - 0.038, s * (yb + 0.13), mz + 0.04), (0.01, 0.08, 0.22), chrome)
-        else:   # door mirror on the belt at the A-pillar foot: black sail + arm, body-colour housing, glass, amber repeater
-            zt_ = ztl(mx)
-            hw_ = hwl(mx)
-            P.append(lib.box((0.1, 0.1, 0.1), (mx - 0.01, s * (hw_ - 0.03), zt_ - 0.06), trim, 0.03))
-            b.cube((mx - 0.005, s * (hw_ + 0.03), zt_ - 0.005), (0.06, 0.08, 0.035), trim)
-            P.append(lib.box((0.09, 0.14, 0.105), (mx, s * (hw_ + 0.07), zt_ + 0.03), body, 0.038))
-            P.append(lib.box((0.02, 0.115, 0.08), (mx - 0.038, s * (hw_ + 0.072), zt_ + 0.03), chrome, 0.008))
-            b.uvs((mx + 0.044, s * (hw_ + 0.1), zt_ + 0.005), 0.03, mt["amber"], seg=8, rings=4, scale=(0.3, 1.2, 0.35))
+        with at(mx, s):   # a door mirror rides on the door when it sits behind the hinge
+            yb = hwl(mx) - 0.05
+            if van:   # tall black van mirror with chrome glass
+                b.cube((mx, s * (yb + 0.04), mz - 0.03), (0.07, 0.1, 0.04), trim)
+                P.append(lib.box((0.07, 0.1, 0.26), (mx, s * (yb + 0.13), mz + 0.04), trim, 0.025))
+                b.cube((mx - 0.038, s * (yb + 0.13), mz + 0.04), (0.01, 0.08, 0.22), chrome)
+            else:   # door mirror on the belt at the A-pillar foot: black sail + arm, body-colour housing, glass, amber repeater
+                zt_ = ztl(mx)
+                hw_ = hwl(mx)
+                P.append(lib.box((0.1, 0.1, 0.1), (mx - 0.01, s * (hw_ - 0.03), zt_ - 0.06), trim, 0.03))
+                b.cube((mx - 0.005, s * (hw_ + 0.03), zt_ - 0.005), (0.06, 0.08, 0.035), trim)
+                P.append(lib.box((0.09, 0.14, 0.105), (mx, s * (hw_ + 0.07), zt_ + 0.03), body, 0.038))
+                P.append(lib.box((0.02, 0.115, 0.08), (mx - 0.038, s * (hw_ + 0.072), zt_ + 0.03), chrome, 0.008))
+                b.uvs((mx + 0.044, s * (hw_ + 0.1), zt_ + 0.005), 0.03, mt["amber"], seg=8, rings=4, scale=(0.3, 1.2, 0.35))
 
     # ---- wipers ----
     xb = S["ws"][1] - 0.06
@@ -947,16 +1256,14 @@ def car(v):
                 zc = z0_ + 0.015 + hh * (f0 + f1) / 2
                 hug(b, trim_path(full, 0.02, 0.02), zc, lamp_sec(hh * (f1 - f0) - 0.01, proud=0.021, depth=0.045, r=0.015, n=1), m, s=s)
     if S["shape"] == "hatch":
-        zt_ = ztl(-xf) - r0
-        for s in (-1, 1):                                                                  # tailgate shut lines inboard of the lamps
-            b.cube((-xf - 0.001, s * (yr - 0.115), (bz + bh / 2 + zt_) / 2), (0.012, 0.012, zt_ - bz - bh / 2), seam)
-        b.cube((-xf - 0.001, 0, bz + bh / 2 + 0.025), (0.012, 2 * (yr - 0.115), 0.012), seam)
-        b.uvs((-xf - 0.005, 0, zt_ - 0.06), 0.06, chrome, seg=10, rings=6, scale=(0.4, 1.6, 0.45))   # tailgate handle
-        # roof spoiler over the rear window with the high-level brake light
-        rx = S["rw"][1] + 0.03
-        P.append(lib.box((0.16, 0.86, 0.045), (rx, 0, gz(rx, 0) - 0.004), body, 0.02))
-        P.append(lib.box((0.03, 0.4, 0.026), (rx - 0.075, 0, gz(rx, 0) - 0.002), mt["tail"], 0.008))
-        rod_bm(b, (rx - 0.2, 0.0, gz(rx - 0.2, 0) + 0.01), (rx - 0.12, 0.38, gz(rx - 0.12, 0.38) + 0.015), 0.008, seam)   # rear wiper
+        # the tailgate (glass hatch hinged at the roof) carries its spoiler, high-level brake light, wiper and handle; the
+        # lamp-flanked tail panel below it is the load sill
+        with inpart(b, PT["boot"]):
+            rx = S["rw"][1] + 0.03
+            P.append(lib.box((0.16, 0.86, 0.045), (rx, 0, gz(rx, 0) - 0.004), body, 0.02))
+            P.append(lib.box((0.03, 0.4, 0.026), (rx - 0.075, 0, gz(rx, 0) - 0.002), mt["tail"], 0.008))
+            rod_bm(b, (rx - 0.2, 0.0, gz(rx - 0.2, 0) + 0.01), (rx - 0.12, 0.38, gz(rx - 0.12, 0.38) + 0.015), 0.008, seam)   # rear wiper
+            b.uvs((g0 - 0.005, 0, ztl(-xf) + 0.03), 0.06, chrome, seg=10, rings=6, scale=(0.4, 1.6, 0.45))         # tailgate handle
     b.cone((-xf - 0.02, -0.45, S["zb0"] + 0.02), 0.035, 0.035, 0.22, chrome, seg=12, rot=R90Y)       # exhaust
     b.cone((-xf - 0.13, -0.45, S["zb0"] + 0.02), 0.024, 0.024, 0.01, mt["under"], seg=12, rot=R90Y)
     # aerial
@@ -964,9 +1271,10 @@ def car(v):
     rod_bm(b, (ax, 0.3, gz(ax, 0.3) - 0.01), (ax - 0.06, 0.3, gz(ax, 0.3) + 0.13), 0.005, trim, r2=0.003)
     b.cone((ax, 0.3, gz(ax, 0.3) + 0.005), 0.02, 0.015, 0.02, trim, seg=8)
     # fuel flap (right rear quarter)
-    fx = S["xw"][1] + ra + 0.15
-    b.cone((fx, -(hwl(fx) + 0.001), S["belt"] - 0.15), 0.065, 0.065, 0.006, seam, seg=16, rot=R90X)
-    b.cone((fx, -(hwl(fx) + 0.004), S["belt"] - 0.15), 0.058, 0.058, 0.006, body, seg=16, rot=R90X)
+    fx = (S["slide"][0] if van else sd[-1]) - 0.15        # on the rear quarter, behind the last door
+    with at(fx, -1):
+        b.cone((fx, -(hwl(fx) + 0.001), S["belt"] - 0.1), 0.065, 0.065, 0.006, seam, seg=16, rot=R90X)
+        b.cone((fx, -(hwl(fx) + 0.004), S["belt"] - 0.1), 0.058, 0.058, 0.006, body, seg=16, rot=R90X)
 
     # ---- roof gear: taxi sign, police light bar, van rack / beacon / vent ----
     rx = (S["ws"][0] - 0.35) if not van else 0.4
@@ -989,8 +1297,9 @@ def car(v):
         P.append(lib.box((0.26, 0.42, 0.12), (rx, -0.32, rz + 0.15), red, 0.05))
         P.append(lib.box((0.24, 0.18, 0.1), (rx, 0, rz + 0.145), mt["white"], 0.04))
         for s in (-1, 1):
-            P.append(text("POLICE", (S["seams"][1] + 0.5, s * (hw0 + 0.003), band[0] + (band[1] - band[0]) / 2),
-                          (math.pi / 2, 0, 0 if s < 0 else math.pi), 0.12, M("#f4f5f7", 0.35), 0.004))
+            with at(S["seams"][1] + 0.5, s):   # lettering on the front doors
+                P.append(text("POLICE", (S["seams"][1] + 0.5, s * (hw0 + 0.003), band[0] + (band[1] - band[0]) / 2),
+                              (math.pi / 2, 0, 0 if s < 0 else math.pi), 0.12, M("#f4f5f7", 0.35), 0.004))
         # push bar
         pxb = xf + 0.16
         for s in (-1, 1):
@@ -1010,14 +1319,18 @@ def car(v):
         # roof vent, rear doors (split seam, windows, hinges, handle), side sliding-door rail, step
         b.cube((-0.6, 0, gz(-0.6, 0) + 0.02), (0.45, 0.45, 0.05), trim)
         xr = -xf - 0.004
-        b.cube((xr, 0, 1.25), (0.012, 0.014, 1.5), seam)
-        for s in (-1, 1):
-            P.append(lib.box((0.03, 0.5, 0.48), (xr + 0.004, s * 0.36, 1.62), seal, 0.03))
-            P.append(lib.box((0.03, 0.42, 0.4), (xr - 0.004, s * 0.36, 1.62), glass, 0.025))
-            for hz, hy in ((1.15, 0.62), (1.8, 0.58)):
-                b.cube((xr - 0.008, s * hy, hz), (0.03, 0.09, 0.11), trim)
-                b.cone((xr - 0.026, s * (hy + 0.035), hz), 0.012, 0.012, 0.12, chrome, seg=8)
-        b.uvs((xr - 0.02, 0.12, 1.2), 0.05, chrome, seg=10, rings=6, scale=(0.4, 1.6, 0.45))
+        for s in (-1, 1):   # each barn door: its half of the centre seam, window, hinge straps (handle on the left one)
+            with inpart(b, PT["door_back_l" if s > 0 else "door_back_r"]):
+                b.cube((xr, s * 0.004, 1.25), (0.012, 0.007, 1.5), seam)
+                xc = xr + 0.017   # rubber round the glazed opening, skin to door card (the pane is cut in the door: glaze)
+                for c_, sz_ in (((xc, s * 0.36, 1.84), (0.045, 0.5, 0.04)), ((xc, s * 0.36, 1.4), (0.045, 0.5, 0.04)),
+                                ((xc, s * 0.13, 1.62), (0.045, 0.04, 0.4)), ((xc, s * 0.59, 1.62), (0.045, 0.04, 0.4))):
+                    b.cube(c_, sz_, seal)
+                for hz, hy in ((1.15, 0.62), (1.8, 0.58)):
+                    b.cube((xr - 0.008, s * hy, hz), (0.03, 0.09, 0.11), trim)
+                    b.cone((xr - 0.026, s * (hy + 0.035), hz), 0.012, 0.012, 0.12, chrome, seg=8)
+                if s > 0:
+                    b.uvs((xr - 0.02, 0.12, 1.2), 0.05, chrome, seg=10, rings=6, scale=(0.4, 1.6, 0.45))
         xs0, xs1 = S["slide"][0] - 0.02, -2.08                                                     # sliding-door track at the belt
         rail = M("#8e9297", 0.38, 0.45)
         tz = ztl(-1.7) - 0.075
@@ -1025,21 +1338,25 @@ def car(v):
         hug(b, plan, tz, lamp_sec(0.03, proud=0.012, depth=0.03, r=0.01), rail, s=-1, taper=0.04)
         b.cube((-xf - 0.12, 0, bz - 0.04), (0.22, 1.0, 0.04), trim)
         for rzz in (1.42, 1.86):   # pressed swage ribs down the cargo sides (catch the light like the real panel)
-            plan = [(-2.12 + 2.1 * k / 10, gw_at(-2.12 + 2.1 * k / 10, rzz)) for k in range(11)]
             for s in (-1, 1):
-                hug(b, plan, rzz, lamp_sec(0.035, proud=0.008, depth=0.024, r=0.012), body, s=s, taper=0.12)
+                for x0, x1, ctx in segs(-2.12, -0.02, s):
+                    with ctx:
+                        n_ = max(2, int((x1 - x0) / 0.2))
+                        plan = [(x0 + (x1 - x0) * k / n_, gw_at(x0 + (x1 - x0) * k / n_, rzz)) for k in range(n_ + 1)]
+                        hug(b, plan, rzz, lamp_sec(0.035, proud=0.008, depth=0.024, r=0.012), body, s=s, taper=min(0.12, (x1 - x0) / 3))
         if v.get("logo"):   # parcel-service livery on the cargo sides: red tile, white parcel with tape and a tick of speed lines
             lx, lz = -0.7, 1.64
             tilt = math.atan2(S["tumble"], ztg(lx) - (ztl(lx) - 0.14))
             red, wht = M(v["stripe"], 0.4), M("#f6f6f2", 0.35)
             for s in (-1, 1):
-                yy = gw_at(lx, lz)
-                P.append(lib.box((0.5, 0.012, 0.36), (lx, s * (yy + 0.002), lz), red, 0.004, rot=(s * tilt, 0, 0)))
-                P.append(lib.box((0.2, 0.012, 0.17), (lx + 0.04, s * (yy + 0.007), lz - 0.01), wht, 0.003, rot=(s * tilt, 0, 0)))
-                P.append(lib.box((0.035, 0.012, 0.17), (lx + 0.04, s * (yy + 0.011), lz - 0.01), red, 0.0, rot=(s * tilt, 0, 0)))
-                for k, w in enumerate((0.1, 0.07, 0.05)):
-                    P.append(lib.box((w, 0.012, 0.018), (lx - 0.12 - w / 2 + 0.03, s * (yy + 0.007), lz + 0.05 - k * 0.05), wht, 0.0,
-                                     rot=(s * tilt, 0, 0)))
+                with at(lx, s):   # on the -Y side the livery rides on the sliding door
+                    yy = gw_at(lx, lz)
+                    P.append(lib.box((0.5, 0.012, 0.36), (lx, s * (yy + 0.002), lz), red, 0.004, rot=(s * tilt, 0, 0)))
+                    P.append(lib.box((0.2, 0.012, 0.17), (lx + 0.04, s * (yy + 0.007), lz - 0.01), wht, 0.003, rot=(s * tilt, 0, 0)))
+                    P.append(lib.box((0.035, 0.012, 0.17), (lx + 0.04, s * (yy + 0.011), lz - 0.01), red, 0.0, rot=(s * tilt, 0, 0)))
+                    for k, w in enumerate((0.1, 0.07, 0.05)):
+                        P.append(lib.box((w, 0.012, 0.018), (lx - 0.12 - w / 2 + 0.03, s * (yy + 0.007), lz + 0.05 - k * 0.05), wht, 0.0,
+                                         rot=(s * tilt, 0, 0)))
         if v.get("rack"):
             for s in (-1, 1):
                 rod_bm(b, (-1.9, s * 0.6, gz(-1.9, 0.6) + 0.07), (0.6, s * 0.6, gz(0.6, 0.6) + 0.07), 0.018, trim)
@@ -1091,9 +1408,9 @@ def bus(v):
     for a, c in win_n + win_p:
         keys += [a, a + 0.035, c - 0.035, c]
     for a, c in doors:
-        keys += [a, a + 0.035, a + 0.085, c - 0.085, c - 0.035, c, (a + c) / 2 - 0.05, (a + c) / 2 - 0.012, (a + c) / 2 + 0.012,
-                 (a + c) / 2 + 0.05]
-    base = xs_merge(-xf, xf, 0.2, keys, tol=0.02)
+        keys += [a, a + 0.035, a + 0.085, c - 0.085, c - 0.035, c, (a + c) / 2 - 0.05, (a + c) / 2 - 0.012, (a + c) / 2,
+                 (a + c) / 2 + 0.012, (a + c) / 2 + 0.05]
+    base = xs_merge(-xf, xf, 0.3, keys, tol=0.02)   # flat sides: a coarse grid between the keyed edges (tris go to the parts)
 
     def sec(x, d):
         return rsec(hw - d, hw - 0.06 - d, zb_at(x) + d, zt - d, 0.12 - d, 0.32 - d, side_z=lv, crown=0.035)
@@ -1134,13 +1451,33 @@ def bus(v):
             return seal
         return roofm
 
+    # each door: two glazed leaves, hinged on their outer edges, swinging out (front door leaf names: door_fa rear, door_fb
+    # front; middle door: door_ma, door_mb)
+    leaves = []
+    for (a, c), k in zip(doors, "fm"):
+        mid = (a + c) / 2
+        leaves += [(f"door_{k}a", a + 0.035, mid, a, (0, 0, -1)), (f"door_{k}b", mid, c - 0.035, c, (0, 0, 1))]
+
+    def tag(kind, x0, x1, yc, zc):
+        xm = (x0 + x1) / 2
+        if kind == "side" and yc < 0 and 0.45 < zc < 2.325:
+            for nm, lo, hi, _, _ in leaves:
+                if lo < xm < hi:
+                    return nm
+
     b = lib.Bm()
-    loft(b, ends(-xf, xf, base, sec, 0.22, 0.2, steps=5), cls)
+    tags = loft(b, ends(-xf, xf, base, sec, 0.22, 0.2, steps=5), cls, tag=tag)
+    PT = {}
+    for nm, lo, hi, px, ax in leaves:
+        PT[nm] = lib.part(nm, kind="hinge", pivot=(px, -hw, 1.4), axis=ax, lo=0, hi=95)
+        with inpart(b, PT[nm]):
+            carve(b, tags.get(nm, []), line=dframe, off=(0, 0.03, 0), skip=(glass, refl))
     P = []
     yw = hw - tw / 2 - 0.03
     for w in xw:
         for s in (-1, 1):
-            road_wheel(P, b, mt, w, s * yw, r, tw, style="steel", paint="#c9ccd1", nuts=10)
+            wheel_part(P, b, mt, ("f" if w == xw[0] else "r") + ("l" if s > 0 else "r"), w, s * yw, r, tw, steer=30 if w == xw[0] else 0,
+                       style="steel", paint="#c9ccd1", nuts=10)
             arch_wall(b, w, s * (yw - tw / 2 - 0.06), r, ra, mt["under"])
             b.cube((w - ra - 0.05, s * (yw - 0.02), 0.34), (0.03, 0.3, 0.3), trim)            # mud flap
     # ---- front: windshield in a black frame, sign, wipers, lamps, grille, bumper, plate, mirrors ----
@@ -1243,11 +1580,13 @@ def bus(v):
         for k in range(6):
             b.cube((-3.65, s * (ys(0.8 + k * 0.07) + 0.004), 0.8 + k * 0.07), (0.75, 0.016, 0.03), trim)
         b.cube((-3.65, s * (ys(0.97) - 0.002), 0.97), (0.82, 0.012, 0.48), mt["under"])
-    for a, c in doors:
-        for lo, hi in ((a, (a + c) / 2), ((a + c) / 2, c)):
-            b.cube(((lo + hi) / 2, -(ys(1.32) + 0.004), 1.32), (hi - lo - 0.1, 0.016, 0.03), alu)
-            b.cube(((lo + hi) / 2, -(ys(0.95) + 0.004), 0.95), (hi - lo - 0.1, 0.016, 0.022), alu)
+    for (a, c), k in zip(doors, "fm"):
+        for (lo, hi), lf in (((a, (a + c) / 2), "a"), (((a + c) / 2, c), "b")):
+            with inpart(b, PT[f"door_{k}{lf}"]):   # the leaf's grab rails ride on it
+                b.cube(((lo + hi) / 2, -(ys(1.32) + 0.004), 1.32), (hi - lo - 0.1, 0.016, 0.03), alu)
+                b.cube(((lo + hi) / 2, -(ys(0.95) + 0.004), 0.95), (hi - lo - 0.1, 0.016, 0.022), alu)
         b.cube(((a + c) / 2, -(ys(0.43) + 0.03), 0.43), (c - a, 0.1, 0.03), alu)                       # entry step edge
+        b.cube(((a + c) / 2, -(hw - 0.32), 0.6), (c - a - 0.04, 0.52, 0.3), mt["cabin"])                # entry step up to the floor
     b.cone((-1.8, ys(0.9) + 0.002, 0.9), 0.09, 0.09, 0.008, mt["seam"], seg=16, rot=R90X)           # fuel flap
     b.cone((-1.8, ys(0.9) + 0.005, 0.9), 0.08, 0.08, 0.008, body, seg=16, rot=R90X)
     # ---- side: route sign by the front door, door rubbers ----
@@ -1259,8 +1598,10 @@ def bus(v):
     liner = M("#c9c6bd", 0.7)
     pole = M("#f0bf1c", 0.32, 0.15)
     P.append(lib.box((8.5, 2.2, 0.05), (-0.05, 0, 0.74), mt["cabin"], 0.02))
-    for s_ in (-1, 1):
-        P.append(lib.box((8.4, 0.03, 0.7), (-0.1, s_ * (hw - 0.1), 1.1), liner, 0.01))
+    P.append(lib.box((8.4, 0.03, 0.7), (-0.1, hw - 0.1, 1.1), liner, 0.01))
+    cuts = [-4.3] + [e for a, c in sorted(doors) for e in (a, c)] + [4.1]
+    for x0, x1 in ((x0, x1) for x0, x1 in zip(cuts[::2], cuts[1::2]) if x1 > x0 + 0.1):   # the door side's liner stops at the doorways
+        b.cube(((x0 + x1) / 2, -(hw - 0.1), 1.1), (x1 - x0 - 0.02, 0.03, 0.7), liner)
     rows = []
     for s_ in (-1, 1):
         x = -3.85
@@ -1271,6 +1612,8 @@ def bus(v):
     for x, s_ in rows:
         yy = s_ * 0.66
         P.append(lib.box((0.12, 0.84, 0.66), (x, yy, 1.3), seat, 0.045, rot=(0, -0.14, 0)))
+        b.cube((x + 0.25, yy, 1.17), (0.44, 0.84, 0.1), seat)                                          # cushion
+        b.cube((x + 0.25, yy, 0.94), (0.08, 0.5, 0.36), mt["trim"])                                     # pedestal
         rod_bm(b, (x - 0.1, yy - 0.36, 1.66), (x - 0.1, yy + 0.36, 1.66), 0.018, alu, seg=6)
         for e in (-1, 1):
             rod_bm(b, (x - 0.08, yy + e * 0.36, 1.6), (x - 0.1, yy + e * 0.36, 1.66), 0.014, alu, seg=6)
@@ -1298,8 +1641,10 @@ def bicycle(v):
     R = 0.355
     RA, FA, BB = (-0.55, 0.0, R), (0.55, 0.0, R), (-0.02, 0.0, 0.3)
     step = v.get("step", False)
-    # ---- wheels: tyre, rim channel, 32 laced spokes, hub, nuts ----
-    for wx in (RA[0], FA[0]):
+    yc = -0.07                                   # drivetrain plane (right side, -Y)
+
+    # ---- wheels: tyre, rim channel, 32 laced spokes, hub, nuts (each a 'wheel' spin part: rolls with drive) ----
+    def bwheel(wx):
         P.append(lib.torus(0.33, 0.024, (wx, 0, R), rubber, rot=R90X, seg=44, mseg=8))
         P.append(lib.lathe([(0.296, -0.012), (0.31, -0.015), (0.31, 0.015), (0.296, 0.012), (0.296, -0.012)], (wx, 0, R), chrome, seg=44,
                            rot=R90X, cap=False))
@@ -1313,6 +1658,17 @@ def bicycle(v):
                    0.0026, chrome, seg=4)
         for s in (-1, 1):
             b.cone((wx, s * 0.056, R), 0.012, 0.012, 0.014, chrome, seg=6, rot=R90X)
+    spin = dict(kind="spin", axis=(0, 1, 0), radius=R, group="wheel")
+    with inpart(b, lib.part("wheel_r", pivot=RA, **spin)):
+        bwheel(RA[0])
+        P.append(lib.lathe([(0.03, -0.004), (0.045, -0.004), (0.045, 0.004), (0.03, 0.004), (0.03, -0.004)], (RA[0], yc, RA[2]), chrome,
+                           seg=20, rot=R90X, cap=False))                                                   # freewheel cog turns with the wheel
+    # handlebar + fork + front wheel + guard + lamp (+ basket) turn about the head-tube axis (positive = steer left)
+    hax = Vector((0.435 - 0.47, 0.0, 0.86 - 0.72)).normalized()
+    steer = lib.part("steer", kind="turn", pivot=(0.47, 0.0, 0.72), axis=tuple(hax), lo=-40, hi=40)
+    with inpart(b, steer):
+        with inpart(b, lib.part("wheel_f", pivot=FA, **spin)):
+            bwheel(FA[0])
     # ---- frame ----
     tubes = [(BB, (-0.165, 0, 0.84), 0.02), ((0.47, 0, 0.72), (0.435, 0, 0.86), 0.027)]
     if step:
@@ -1326,50 +1682,62 @@ def bicycle(v):
         rod_bm(b, (BB[0], s * 0.03, BB[2]), (RA[0] + 0.02, s * 0.055, RA[2]), 0.012, paint, seg=8)
         rod_bm(b, (-0.17, s * 0.022, 0.8), (RA[0] + 0.02, s * 0.055, RA[2] + 0.01), 0.011, paint, seg=8)
         b.cube((RA[0], s * 0.05, RA[2]), (0.05, 0.012, 0.03), paint)                                       # dropout
-        P.append(lib.pipe([(0.468, s * 0.035, 0.71), (0.49, s * 0.048, 0.6), (0.512, s * 0.05, 0.47), (0.55, s * 0.05, 0.358)], 0.013, paint))
+        with inpart(b, steer):                                                                                           # fork blades
+            P.append(lib.pipe([(0.468, s * 0.035, 0.71), (0.49, s * 0.048, 0.6), (0.512, s * 0.05, 0.47), (0.55, s * 0.05, 0.358)], 0.013, paint))
     b.cone(BB, 0.03, 0.03, 0.08, paint, seg=14, rot=R90X)                                                   # bottom bracket shell
     for p in ((-0.165, 0, 0.84), (0.435, 0, 0.86), (0.47, 0, 0.72)):
         b.uvs(p, 0.03, paint, seg=10, rings=6)                                                               # lugs
     for z in (0.71, 0.87):
         b.cone((0.47 - (z - 0.72) * 0.25, 0, z), 0.031, 0.031, 0.015, chrome, seg=14, rot=(0, -0.25, 0))    # headset cups
-    b.cube((0.468, 0, 0.705), (0.05, 0.12, 0.03), paint)                                                     # fork crown
-    # ---- mudguards + stays ----
+    with inpart(b, steer):
+        b.cube((0.468, 0, 0.705), (0.05, 0.12, 0.03), paint)                                                 # fork crown
+    # ---- mudguards + stays (the front one rides on the fork) ----
     gw_, bow, th = 0.031, 0.011, 0.005
     vs = [gw_ * (2 * k / 6 - 1) for k in range(7)]
     guard_sec = [(-bow * (1 - (q / gw_) ** 2), q) for q in vs] + [(-bow * (1 - (q / gw_) ** 2) + th, q) for q in reversed(vs)]
     for wx, a0, a1 in ((FA[0], -0.3, 2.55), (RA[0], 0.3, 3.55)):
         n = 34
         arc = [(wx + 0.371 * math.cos(a0 + (a1 - a0) * k / n), 0.0, R + 0.371 * math.sin(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
-        sweep(b, arc, guard_sec, paint if v.get("guards") != "black" else steel, up=(0, 1, 0))
-        for a in (a0 + 0.25, a1 - 0.25):
-            for s in (-1, 1):
-                rod_bm(b, (wx, s * 0.045, R), (wx + 0.369 * math.cos(a), s * 0.03, R + 0.369 * math.sin(a)), 0.0035, chrome, seg=4)
-    # ---- drivetrain on the right (-Y): chainring + teeth + spider, cranks, pedals, cog, chain ----
-    yc = -0.07
-    P.append(lib.lathe([(0.084, -0.004), (0.1, -0.004), (0.1, 0.004), (0.084, 0.004), (0.084, -0.004)], (BB[0], yc, BB[2]), chrome, seg=36,
-                       rot=R90X, cap=False))
-    for k in range(36):
-        a = TAU * k / 36
-        b.cube((BB[0] + 0.104 * math.cos(a), yc, BB[2] + 0.104 * math.sin(a)), (0.009, 0.006, 0.01), chrome, rot=(0, -a, 0))
-    for k in range(5):
-        a = TAU * k / 5 + 0.4
-        b.cube((BB[0] + 0.045 * math.cos(a), yc, BB[2] + 0.045 * math.sin(a)), (0.085, 0.008, 0.018), chrome, rot=(0, -a, 0))
-    for s, ang in ((-1, -0.9), (1, -0.9 + math.pi)):
-        ex, ez = BB[0] + 0.17 * math.cos(ang), BB[2] + 0.17 * math.sin(ang)
-        rod_bm(b, (BB[0], s * 0.08, BB[2]), (ex, s * 0.08, ez), 0.012, chrome, seg=8)
-        b.cube((ex, s * 0.14, ez), (0.09, 0.1, 0.025), rubber)
-        b.cube((ex, s * 0.14, ez), (0.1, 0.11, 0.012), chrome)
-    P.append(lib.lathe([(0.03, -0.004), (0.045, -0.004), (0.045, 0.004), (0.03, 0.004), (0.03, -0.004)], (RA[0], yc, RA[2]), chrome, seg=20,
-                       rot=R90X, cap=False))
-    for (p, q) in (((BB[0], yc, BB[2] + 0.1), (RA[0], yc, RA[2] + 0.044)), ((BB[0], yc, BB[2] - 0.1), (RA[0], yc, RA[2] - 0.044))):
+        with (inpart(b, steer) if wx == FA[0] else nullcontext()):
+            sweep(b, arc, guard_sec, paint if v.get("guards") != "black" else steel, up=(0, 1, 0))
+            for a in (a0 + 0.25, a1 - 0.25):
+                for s in (-1, 1):
+                    rod_bm(b, (wx, s * 0.045, R), (wx + 0.369 * math.cos(a), s * 0.03, R + 0.369 * math.sin(a)), 0.0035, chrome, seg=4)
+    # ---- drivetrain on the right (-Y): chainring + teeth + spider, cranks, pedals turn together ('pedal' spin, forward =
+    # the wheels' sense); the chain is a 'track' part (links shifted one link along each run = the 'roll' morph) ----
+    with inpart(b, lib.part("pedal", kind="spin", pivot=BB, axis=(0, 1, 0), group="pedal")):
+        P.append(lib.lathe([(0.084, -0.004), (0.1, -0.004), (0.1, 0.004), (0.084, 0.004), (0.084, -0.004)], (BB[0], yc, BB[2]), chrome, seg=36,
+                           rot=R90X, cap=False))
+        for k in range(36):
+            a = TAU * k / 36
+            b.cube((BB[0] + 0.104 * math.cos(a), yc, BB[2] + 0.104 * math.sin(a)), (0.009, 0.006, 0.01), chrome, rot=(0, -a, 0))
+        for k in range(5):
+            a = TAU * k / 5 + 0.4
+            b.cube((BB[0] + 0.045 * math.cos(a), yc, BB[2] + 0.045 * math.sin(a)), (0.085, 0.008, 0.018), chrome, rot=(0, -a, 0))
+        for s, ang in ((-1, -0.9), (1, -0.9 + math.pi)):
+            ex, ez = BB[0] + 0.17 * math.cos(ang), BB[2] + 0.17 * math.sin(ang)
+            rod_bm(b, (BB[0], s * 0.08, BB[2]), (ex, s * 0.08, ez), 0.012, chrome, seg=8)
+            b.cube((ex, s * 0.14, ez), (0.09, 0.1, 0.025), rubber)
+            b.cube((ex, s * 0.14, ez), (0.1, 0.11, 0.012), chrome)
+    runs = (((BB[0], yc, BB[2] + 0.1), (RA[0], yc, RA[2] + 0.044), -1), ((BB[0], yc, BB[2] - 0.1), (RA[0], yc, RA[2] - 0.044), 1))
+    nl = 16
+    for p, q, _ in runs:
         rod_bm(b, p, q, 0.0055, steel, seg=6)
-        n = 16
-        for i in range(n):
-            t = (i + 0.5) / n
-            c = Vector(p).lerp(Vector(q), t)
+
+    def links(k, shift):
+        """top run moves forward (toward the chainring), bottom run back: shift in links along each run"""
+        for p, q, sg in runs:
             d = Vector(q) - Vector(p)
             ang = math.atan2(d.z, d.x)
-            b.cube(tuple(c), (0.016, 0.012, 0.011), steel, rot=(0, -ang, 0))
+            for i in range(nl):
+                c = Vector(p).lerp(Vector(q), (i + 0.5 + sg * shift) / nl)
+                k.cube(tuple(c), (0.016, 0.012, 0.011), steel, rot=(0, -ang, 0))
+    spacing = (Vector(runs[0][1]) - Vector(runs[0][0])).length / nl
+    with lib.part("chain", kind="track", pivot=BB, axis=(1, 0, 0), group="chain", pitch=round(spacing * R / 0.044, 4)):
+        kb, ks = lib.Bm(route=False), lib.Bm(route=False)
+        links(kb, 0.0)
+        links(ks, 1.0)
+        lib.shape_from(kb.obj("chain"), ks.obj("chain_roll"))
     if v.get("guard"):   # hockey-stick chain guard: outer plate round the chainring and along the top run, flange over the chain
         gy, gr = -0.092, 0.128
         path = [(BB[0] + gr * math.cos(a), gy, BB[2] + gr * math.sin(a)) for a in (-0.55 + 2.25 * k / 10 for k in range(11))]
@@ -1396,20 +1764,21 @@ def bicycle(v):
         for i in range(3):
             P.append(lib.torus(0.016, 0.004, (-0.28, s * 0.05, 0.9 + i * 0.013), chrome, seg=12, mseg=4))
         rod_bm(b, (-0.2, s * 0.02, 0.93), (-0.28, s * 0.05, 0.935), 0.004, chrome, seg=4)
-    # ---- bars: stem, swept-back bar, grips, levers, bell ----
-    rod_bm(b, (0.435, 0, 0.86), (0.428, 0, 0.925), 0.014, chrome, seg=10)
-    bar = [(0.28, -0.232, 0.948), (0.36, -0.198, 0.944), (0.422, -0.09, 0.926), (0.43, 0.0, 0.922), (0.422, 0.09, 0.926), (0.36, 0.198, 0.944),
-           (0.28, 0.232, 0.948)]
-    P.append(lib.pipe(bar, 0.011, chrome))
-    for s in (-1, 1):
-        rod_bm(b, (0.345, s * 0.205, 0.946), (0.272, s * 0.234, 0.949), 0.017, grip, seg=10)
-        rod_bm(b, (0.36, s * 0.19, 0.935), (0.31, s * 0.22, 0.925), 0.004, chrome, seg=4)
-    P.append(lib.lathe([(0.026, 0), (0.025, 0.012), (0.018, 0.022), (0, 0.026)], (0.41, 0.1, 0.932), chrome, seg=16))
-    # ---- lamps, reflector, dynamo, kickstand ----
-    P.append(lib.lathe([(0.0, -0.06), (0.03, -0.05), (0.04, -0.01), (0.042, 0.0)], (0.535, 0, 0.74), chrome, seg=16, rot=R90Y))
-    P.append(lib.lathe([(0.038, 0.0), (0.03, 0.012), (0, 0.016)], (0.535, 0, 0.74), mt["lamp"], seg=16, rot=R90Y))
-    rod_bm(b, (0.48, 0, 0.74), (0.5, 0, 0.74), 0.008, chrome)
-    b.cone((0.53, 0.06, 0.5), 0.018, 0.012, 0.07, chrome, seg=10, rot=(0, -0.25, 0))
+    with inpart(b, steer):   # bars + lamp + dynamo turn with the fork
+        # ---- bars: stem, swept-back bar, grips, levers, bell ----
+        rod_bm(b, (0.435, 0, 0.86), (0.428, 0, 0.925), 0.014, chrome, seg=10)
+        bar = [(0.28, -0.232, 0.948), (0.36, -0.198, 0.944), (0.422, -0.09, 0.926), (0.43, 0.0, 0.922), (0.422, 0.09, 0.926), (0.36, 0.198, 0.944),
+               (0.28, 0.232, 0.948)]
+        P.append(lib.pipe(bar, 0.011, chrome))
+        for s in (-1, 1):
+            rod_bm(b, (0.345, s * 0.205, 0.946), (0.272, s * 0.234, 0.949), 0.017, grip, seg=10)
+            rod_bm(b, (0.36, s * 0.19, 0.935), (0.31, s * 0.22, 0.925), 0.004, chrome, seg=4)
+        P.append(lib.lathe([(0.026, 0), (0.025, 0.012), (0.018, 0.022), (0, 0.026)], (0.41, 0.1, 0.932), chrome, seg=16))
+        # ---- lamps, reflector, dynamo, kickstand ----
+        P.append(lib.lathe([(0.0, -0.06), (0.03, -0.05), (0.04, -0.01), (0.042, 0.0)], (0.535, 0, 0.74), chrome, seg=16, rot=R90Y))
+        P.append(lib.lathe([(0.038, 0.0), (0.03, 0.012), (0, 0.016)], (0.535, 0, 0.74), mt["lamp"], seg=16, rot=R90Y))
+        rod_bm(b, (0.48, 0, 0.74), (0.5, 0, 0.74), 0.008, chrome)
+        b.cone((0.53, 0.06, 0.5), 0.018, 0.012, 0.07, chrome, seg=10, rot=(0, -0.25, 0))
     rod_bm(b, (-0.07, -0.04, 0.28), (-0.22, -0.15, 0.012), 0.009, steel, seg=6)
     b.cube((-0.225, -0.155, 0.008), (0.04, 0.03, 0.012), steel)
     if not v.get("basket"):
@@ -1423,38 +1792,38 @@ def bicycle(v):
         P.append(lib.box((0.04, 0.09, 0.05), (-0.82, 0, 0.775), mt["tail"], 0.015))
     else:
         b.cube((-0.75, 0, 0.62), (0.025, 0.05, 0.04), mt["tail"])
-        # front carrier + woven basket
-        bx, by, bz0, bh = 0.67, 0.0, 0.74, 0.21
-        for s in (-1, 1):
-            rod_bm(b, (0.47, s * 0.03, 0.72), (bx - 0.08, s * 0.08, bz0), 0.007, chrome, seg=6)
-            rod_bm(b, (FA[0], s * 0.055, R), (bx + 0.08, s * 0.08, bz0), 0.007, chrome, seg=6)
-        wick, wick2 = M("#c99a58", 0.82), M("#93652f", 0.86)
-        b.cube((bx, by, bz0 + 0.008), (0.27, 0.31, 0.016), wick2)
-        per = rr2(0.3, 0.34, 0.06, n=3)
-        cum = [0.0]
-        for p, q in zip(per, per[1:] + per[:1]):
-            cum.append(cum[-1] + math.dist(p, q))
-        N = 30
-        ring = []
-        for i in range(N):
-            t = cum[-1] * i / N
-            j = max(k for k in range(len(per)) if cum[k] <= t)
-            p, q = per[j], per[(j + 1) % len(per)]
-            f = (t - cum[j]) / max(cum[j + 1] - cum[j], 1e-6)
-            ring.append((p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f))
-        for (u, w) in ring:
-            b.cube((bx + u, by + w, bz0 + bh / 2), (0.011, 0.011, bh), wick2)
-        rows = 6
-        for rI in range(rows):
-            z = bz0 + 0.03 + (bh - 0.05) * rI / (rows - 1)
-            path = []
-            for i, (u, w) in enumerate(ring + ring[:1]):
-                n2 = math.hypot(u, w) or 1.0
-                k = 0.006 * (1 if (i + rI) % 2 else -1)
-                path.append((bx + u + u / n2 * k, by + w + w / n2 * k, z))
-            sweep(b, path, [(-0.004, -0.013), (0.004, -0.013), (0.004, 0.013), (-0.004, 0.013)], wick if rI % 2 else wick2, caps=False)
-        top = [(bx + u * 1.02, by + w * 1.02, bz0 + bh) for u, w in ring + ring[:2]]
-        sweep(b, top, rr2(0.024, 0.024, 0.011, n=2), wick, caps=False)
+        with inpart(b, steer):   # front carrier + woven basket ride on the fork
+            bx, by, bz0, bh = 0.67, 0.0, 0.74, 0.21
+            for s in (-1, 1):
+                rod_bm(b, (0.47, s * 0.03, 0.72), (bx - 0.08, s * 0.08, bz0), 0.007, chrome, seg=6)
+                rod_bm(b, (FA[0], s * 0.055, R), (bx + 0.08, s * 0.08, bz0), 0.007, chrome, seg=6)
+            wick, wick2 = M("#c99a58", 0.82), M("#93652f", 0.86)
+            b.cube((bx, by, bz0 + 0.008), (0.27, 0.31, 0.016), wick2)
+            per = rr2(0.3, 0.34, 0.06, n=3)
+            cum = [0.0]
+            for p, q in zip(per, per[1:] + per[:1]):
+                cum.append(cum[-1] + math.dist(p, q))
+            N = 30
+            ring = []
+            for i in range(N):
+                t = cum[-1] * i / N
+                j = max(k for k in range(len(per)) if cum[k] <= t)
+                p, q = per[j], per[(j + 1) % len(per)]
+                f = (t - cum[j]) / max(cum[j + 1] - cum[j], 1e-6)
+                ring.append((p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f))
+            for (u, w) in ring:
+                b.cube((bx + u, by + w, bz0 + bh / 2), (0.011, 0.011, bh), wick2)
+            rows = 6
+            for rI in range(rows):
+                z = bz0 + 0.03 + (bh - 0.05) * rI / (rows - 1)
+                path = []
+                for i, (u, w) in enumerate(ring + ring[:1]):
+                    n2 = math.hypot(u, w) or 1.0
+                    k = 0.006 * (1 if (i + rI) % 2 else -1)
+                    path.append((bx + u + u / n2 * k, by + w + w / n2 * k, z))
+                sweep(b, path, [(-0.004, -0.013), (0.004, -0.013), (0.004, 0.013), (-0.004, 0.013)], wick if rI % 2 else wick2, caps=False)
+            top = [(bx + u * 1.02, by + w * 1.02, bz0 + bh) for u, w in ring + ring[:2]]
+            sweep(b, top, rr2(0.024, 0.024, 0.011, n=2), wick, caps=False)
     P.append(bm_obj(b, "bike"))
     return lib.join(P, "bike")
 
@@ -1494,8 +1863,24 @@ def vintage(v):
             return seam
         return body
 
+    # what opens: a front-hinged door each side (its window frame with it), the butterfly bonnet (two halves hinged on the
+    # centre strip, lifting their sides), the sloping boot lid with the spare wheel; the deck goes from the open cabin
+    lo, up = (seams[1] + 0.007, seams[0] - 0.007), (wins[0][0] - 0.018, wins[0][1] + 0.018)
+    deck, xbn, xbt = (-1.42, lo[1]), (0.66, xf - 0.13), -1.79
+
+    def tag_l(kind, x0, x1, yc, zc):
+        xm = (x0 + x1) / 2
+        if (kind == "side" or kind.startswith("tarc")) and lo[0] < xm < lo[1]:
+            return "door_l" if yc > 0 else "door_r"
+        if kind != "bot" and xbn[0] < xm < xbn[1] and (zc > 0.67 or not kind == "side" and not kind.startswith("barc")) and kind != "barc":
+            return "bonnet_l" if yc > 0 else "bonnet_r"
+        if kind not in ("bot", "barc") and xm < xbt and zc > 0.63:
+            return "boot"
+        if kind == "top" and deck[0] < xm < deck[1]:
+            return "deck"
+
     b = lib.Bm()
-    loft(b, ends(xr, xf, base, sec_l, 0.24, 0.12), cls_l)
+    tags = loft(b, ends(xr, xf, base, sec_l, 0.24, 0.12), cls_l, tag=tag_l)
     gkeys = []
     for a, c in wins:
         gkeys += [a - 0.016, a, c, c + 0.016]
@@ -1530,7 +1915,37 @@ def vintage(v):
             return seal
         return body
 
-    loft(b, ends(g0, g1, xs_merge(g0, g1, 0.09, gkeys, tol=0.015), sec_g, 0.0, 0.0), cls_g)
+    def tag_g(kind, x0, x1, yc, zc):
+        xm = (x0 + x1) / 2
+        if kind in ("side", "tarc0") and up[0] < xm < up[1]:
+            return "door_l" if yc > 0 else "door_r"
+        if kind in ("bot", "barc") and deck[0] < xm < deck[1]:
+            return "deck"
+
+    for k_, fs in loft(b, ends(g0, g1, xs_merge(g0, g1, 0.09, gkeys, tol=0.015), sec_g, 0.0, 0.0), cls_g, tag=tag_g).items():
+        tags.setdefault(k_, []).extend(fs)
+    drop(b, tags.pop("deck", []))
+    PT = {}
+    for s_ in (1, -1):
+        nm = "door_l" if s_ > 0 else "door_r"
+        PT[nm] = lib.part(nm, kind="hinge", pivot=(lo[1], s_ * hwl(lo[1]), 0.8), axis=(0, 0, -s_), lo=0, hi=70)
+        with inpart(b, PT[nm]):
+            carve(b, tags.get(nm, []), line=M("#5a2c1a", 0.6), off=(0, -s_ * 0.035, 0), skip=(glass, mt["refl"]))
+            b.cube((0.0, s_ * (hwl(0.0) - 0.09), 0.78), (0.4, 0.07, 0.05), M("#7a3f26", 0.55))           # arm rest
+            b.uvs((-0.25, s_ * (hwl(-0.25) + 0.002), 0.95), 0.045, chrome, seg=10, rings=6, scale=(1.5, 0.35, 0.4))   # handle
+        nm = "bonnet_l" if s_ > 0 else "bonnet_r"
+        ax = Vector((xbn[1] - xbn[0], 0, ztl(xbn[1]) - ztl(xbn[0]))).normalized() * s_
+        PT[nm] = lib.part(nm, kind="hinge", pivot=(xbn[0], 0, ztl(xbn[0]) + 0.03), axis=tuple(ax), lo=0, hi=80, group="bonnet")
+        with inpart(b, PT[nm]):
+            carve(b, tags.get(nm, []), line=mt["under"], off=(0, -s_ * 0.02, -0.015))
+    PT["boot"] = lib.part("boot", kind="hinge", pivot=(xbt, 0, ztl(xbt)), axis=(0, 1, 0), lo=0, hi=60)
+    with inpart(b, PT["boot"]):
+        carve(b, tags.get("boot", []), line=mt["under"], off=(0.015, 0, -0.015))
+    FLOOR[:] = [0.42, 0.3]
+    b.cube((lo[1] - 0.02, 0, (0.42 + ztl(lo[1])) / 2), (0.03, 2 * (hwl(lo[1]) - 0.06), ztl(lo[1]) - 0.42), mt["cabin"])   # firewall
+    b.cube((deck[0] + 0.02, 0, (0.42 + ztl(deck[0])) / 2), (0.03, 2 * (hwl(deck[0]) - 0.06), ztl(deck[0]) - 0.42), mt["cabin"])   # rear wall
+    engine_bay(b, mt, xbn[0] + 0.02, xbn[1] - 0.06, lambda x: 0.45, ztl, hwl)
+    b.cube((-1.88, 0, 0.66), (0.16, 2 * (hwl(-1.88) - 0.12), 0.02), mt["cabin"])                                  # boot floor
 
     def gz(x, y):
         hb = hwl(x) - 0.06
@@ -1568,7 +1983,8 @@ def vintage(v):
             b.cube(((P0[0] + P0[1]) / 2, s * (fy - 0.075 + k * 0.05), 0.508), (P_ - 0.08, 0.012, 0.008), chrome)
     for xx in xw:
         for s in (-1, 1):
-            road_wheel(P, b, mt, xx, s * 0.76, r, tw, style="vintage", paint=v["body"], white=True, nuts=5)
+            wheel_part(P, b, mt, ("f" if xx == xw[0] else "r") + ("l" if s > 0 else "r"), xx, s * 0.76, r, tw, steer=30 if xx == xw[0] else 0,
+                       style="vintage", paint=v["body"], white=True, nuts=5)
             b.sector((xx, s * 0.6, r), 0.002, 0.45, -0.1, math.pi + 0.1, 0.02, mt["under"], seg=16)
     # ---- grille, hood strip, louvres, ornament ----
     P.append(lib.box((0.07, 0.46, 0.5), (xf - 0.03, 0, 0.7), chrome, 0.06))
@@ -1578,10 +1994,11 @@ def vintage(v):
     P.append(lib.pipe([(x, 0, ztl(x) + 0.03 + 0.004) for x in (0.65, 1.0, 1.4, 1.75, xf - 0.06)], 0.012, chrome))
     P.append(lib.lathe([(0.025, 0), (0.02, 0.04), (0.008, 0.08), (0, 0.1)], (xf - 0.06, 0, ztl(xf) - 0.02), chrome, seg=12, rot=(0, math.radians(70), 0)))
     for s in (-1, 1):
-        for k in range(5):
-            x = 0.95 + k * 0.1
-            b.cube((x, s * (hwl(x) + 0.003), 0.9), (0.06, 0.012, 0.012), chrome)
-            b.cube((x, s * (hwl(x) + 0.001), 0.86), (0.06, 0.012, 0.012), seam)
+        with inpart(b, PT["bonnet_l" if s > 0 else "bonnet_r"]):   # louvres on the bonnet sides
+            for k in range(5):
+                x = 0.95 + k * 0.1
+                b.cube((x, s * (hwl(x) + 0.003), 0.9), (0.06, 0.012, 0.012), chrome)
+                b.cube((x, s * (hwl(x) + 0.001), 0.86), (0.06, 0.012, 0.012), seam)
         # bullet headlamps on stalks
         lx, ly, lz = xw[0] + 0.2, s * 0.6, 1.0
         P.append(lib.lathe([(0.0, -0.24), (0.05, -0.2), (0.095, -0.1), (0.11, -0.02), (0.112, 0.0)], (lx, ly, lz), body, seg=24, rot=R90Y))
@@ -1590,8 +2007,7 @@ def vintage(v):
         rod_bm(b, (lx - 0.1, ly, lz - 0.08), (lx - 0.12, ly * 1.05, 0.86), 0.016, chrome)
         # horns
         P.append(lib.lathe([(0.012, -0.18), (0.015, -0.05), (0.04, 0.0), (0.042, 0.005)], (xf + 0.05, s * 0.3, 0.6), chrome, seg=16, rot=R90Y, cap=False))
-        # door handle + hinges, side lamps
-        b.uvs((-0.25, s * (hwl(-0.25) + 0.002), 0.95), 0.045, chrome, seg=10, rings=6, scale=(1.5, 0.35, 0.4))
+        # door hinges (the handle rides on the door), side lamps
         for hz in (0.65, 0.92):
             b.cone((0.42, s * (hwl(0.42) + 0.005), hz), 0.014, 0.014, 0.07, chrome, seg=8)
         P.append(lib.lathe([(0.0, -0.06), (0.04, -0.04), (0.045, 0.0), (0, 0.01)], (xw[1] - 0.48, s * fy, 0.7), mt["tail"], seg=16,
@@ -1609,10 +2025,13 @@ def vintage(v):
         P.append(text("AB-34", (xp + sg * 0.017, 0, 0.605), (math.pi / 2, 0, sg * math.pi / 2), 0.065, mt["ink"], 0.004))
     # ---- tail: spare wheel, boot handle, wipers ----
     sx = xr - 0.06
+    bt = inpart(b, PT["boot"])   # the spare wheel rides on the boot lid
+    bt.__enter__()
     P.append(lib.lathe([(0.22, -0.07), (0.27, -0.09), (0.32, -0.07), (0.33, 0.0), (0.32, 0.07), (0.27, 0.09), (0.22, 0.07), (0.22, -0.07)],
                        (sx, 0, 0.82), mt["rubber"], seg=32, rot=(0, -math.pi / 2, 0), cap=False))
     P.append(lib.lathe([(0.24, -0.06), (0.25, 0.05), (0.18, 0.09), (0.1, 0.11), (0, 0.12)], (sx, 0, 0.82), body, seg=32, rot=(0, -math.pi / 2, 0)))
     P.append(lib.lathe([(0.09, 0.0), (0.08, 0.03), (0.04, 0.05), (0, 0.055)], (sx - 0.11, 0, 0.82), chrome, seg=20, rot=(0, -math.pi / 2, 0)))
+    bt.__exit__(None, None, None)
     for py in (-0.3, 0.05):
         x0 = ws[1] - 0.04
         rod_bm(b, (x0, py, gz(x0, py) + 0.015), (x0 - 0.12, py + 0.25, gz(x0 - 0.12, py + 0.25) + 0.015), 0.007, seam)
