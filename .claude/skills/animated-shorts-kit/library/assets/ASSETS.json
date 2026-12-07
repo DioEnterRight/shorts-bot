@@ -294,8 +294,73 @@
     13.32,
     7.46
    ],
-   "tris": 36528,
-   "kb": 533.2,
+   "tris": 41660,
+   "kb": 684.6,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_6",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "house",
    "what": "Dutch brick townhouse, white windows, front gable",
    "tags": [
@@ -324,8 +389,100 @@
     16.42,
     7.46
    ],
-   "tris": 48772,
-   "kb": 654.8,
+   "tris": 54960,
+   "kb": 833.9,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_6",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_7",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_8",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_9",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "house",
    "what": "tall brown brick townhouse",
    "tags": [
@@ -354,8 +511,73 @@
     13.32,
     7.46
    ],
-   "tris": 40158,
-   "kb": 562.0,
+   "tris": 45338,
+   "kb": 715.6,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_6",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "house",
    "what": "cream townhouse with red shop awning",
    "tags": [
@@ -384,8 +606,91 @@
     13.32,
     7.1
    ],
-   "tris": 36324,
-   "kb": 485.3,
+   "tris": 41664,
+   "kb": 623.7,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_6",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_7",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_8",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "house",
    "what": "white townhouse at night, warm lit windows",
    "tags": [
@@ -413,10 +718,93 @@
    "size": [
     5.61,
     13.32,
-    7.34
+    7.27
    ],
-   "tris": 33964,
-   "kb": 442.8,
+   "tris": 39304,
+   "kb": 580.6,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_6",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_7",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_8",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "house",
    "what": "brick townhouse with snow on the roof",
    "tags": [
@@ -445,8 +833,64 @@
     17.69,
     10.41
    ],
-   "tris": 55690,
-   "kb": 837.5,
+   "tris": 57378,
+   "kb": 895.4,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "town",
    "what": "brick town hall with white trim and clock tower",
    "tags": [
@@ -476,8 +920,64 @@
     17.69,
     10.41
    ],
-   "tris": 54286,
-   "kb": 814.1,
+   "tris": 55974,
+   "kb": 861.8,
+   "parts": [
+    {
+     "name": "window_1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "town",
    "what": "town hall at night, lit windows",
    "tags": [
@@ -503,11 +1003,49 @@
    "family": "buildings",
    "size": [
     15.16,
-    5.74,
+    5.78,
     10.46
    ],
-   "tris": 14796,
-   "kb": 271.3,
+   "tris": 21960,
+   "kb": 391.2,
+   "parts": [
+    {
+     "name": "door_l",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      1.13
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      1.13
+     ]
+    },
+    {
+     "name": "shutter",
+     "kind": "slide",
+     "group": "shutter",
+     "range": [
+      0,
+      2.35
+     ]
+    },
+    {
+     "name": "door_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "supermarket",
    "what": "supermarket with red sign band",
    "tags": [
@@ -534,8 +1072,136 @@
     5.41,
     10.43
    ],
-   "tris": 24200,
-   "kb": 286.6,
+   "tris": 27736,
+   "kb": 395.1,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "window_r1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_r1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_r2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_r2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_l1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_l1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_l2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_l2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "door_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "shop",
    "what": "small green market shop",
    "tags": [
@@ -563,8 +1229,100 @@
     5.41,
     10.5
    ],
-   "tris": 18796,
-   "kb": 219.3,
+   "tris": 22936,
+   "kb": 319.0,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "window_f1a",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f1b",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f2a",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f2b",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_r1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_r2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_l1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_l2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "shop",
    "what": "night bar, lit window",
    "tags": [
@@ -593,8 +1351,100 @@
     5.3,
     6.43
    ],
-   "tris": 19304,
-   "kb": 321.4,
+   "tris": 20944,
+   "kb": 395.7,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "window_f",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_fl",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_fr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_r",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_rl",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_rr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_l",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_ll",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_lr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    }
+   ],
    "thing": "cabin",
    "what": "log cabin with stone chimney",
    "tags": [
@@ -621,8 +1471,100 @@
     5.53,
     6.43
    ],
-   "tris": 14036,
-   "kb": 223.1,
+   "tris": 15696,
+   "kb": 297.2,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "window_f",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_fl",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_fr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_r",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_rl",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_rr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_l",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_ll",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_lr",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    }
+   ],
    "thing": "cabin",
    "what": "snowy log cabin, warm lit window",
    "tags": [
@@ -652,9 +1594,45 @@
     6.56,
     6.53
    ],
-   "tris": 20412,
-   "kb": 423.3,
+   "tris": 20604,
+   "kb": 432.9,
    "parts": [
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
     {
      "name": "door",
      "kind": "hinge",
@@ -693,9 +1671,45 @@
     6.64,
     6.53
    ],
-   "tris": 14316,
-   "kb": 301.1,
+   "tris": 14508,
+   "kb": 310.5,
    "parts": [
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
     {
      "name": "door",
      "kind": "hinge",
@@ -734,9 +1748,45 @@
     6.56,
     6.53
    ],
-   "tris": 20412,
-   "kb": 423.4,
+   "tris": 20604,
+   "kb": 432.8,
    "parts": [
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_f2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
     {
      "name": "door",
      "kind": "hinge",
@@ -775,8 +1825,298 @@
     5.78,
     7.08
    ],
-   "tris": 14456,
-   "kb": 289.9,
+   "tris": 17632,
+   "kb": 397.6,
+   "parts": [
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f3l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f3r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f4l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f4r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b3l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b3r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b4l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b4r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b5l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b5r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "barracks",
    "what": "long wooden barracks hut with green shutters",
    "tags": [
@@ -804,8 +2144,298 @@
     5.78,
     7.08
    ],
-   "tris": 14456,
-   "kb": 289.8,
+   "tris": 17632,
+   "kb": 397.4,
+   "parts": [
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f3l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f3r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_f4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_f4l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_f4r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b2l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b2r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b3",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b3l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b3r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b4",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b4l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b4r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "window_b5",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "shutter_b5l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_b5r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_r1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l1l",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "shutter_l1r",
+     "kind": "hinge",
+     "group": "shutter",
+     "range": [
+      -180,
+      0
+     ]
+    },
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "barracks",
    "what": "grey barracks hut",
    "tags": [
@@ -833,8 +2463,19 @@
     9.28,
     4.43
    ],
-   "tris": 8584,
-   "kb": 172.9,
+   "tris": 9092,
+   "kb": 196.5,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    }
+   ],
    "thing": "watchtower",
    "what": "wooden guard tower with ladder",
    "tags": [
@@ -861,8 +2502,38 @@
     9.28,
     4.43
    ],
-   "tris": 8928,
-   "kb": 181.5,
+   "tris": 9436,
+   "kb": 208.4,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "searchlight",
+     "kind": "turn",
+     "group": "searchlight",
+     "range": [
+      -80,
+      80
+     ]
+    },
+    {
+     "name": "searchlight_tilt",
+     "kind": "turn",
+     "group": "tilt",
+     "range": [
+      -25,
+      45
+     ],
+     "parent": "searchlight"
+    }
+   ],
    "thing": "watchtower",
    "what": "guard tower with a searchlight",
    "tags": [
@@ -890,8 +2561,64 @@
     5.97,
     10.6
    ],
-   "tris": 21966,
-   "kb": 411.6,
+   "tris": 24830,
+   "kb": 498.0,
+   "parts": [
+    {
+     "name": "door_office",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      90
+     ]
+    },
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "station",
    "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
    "tags": [
@@ -919,8 +2646,64 @@
     5.97,
     10.6
    ],
-   "tris": 21526,
-   "kb": 407.4,
+   "tris": 24390,
+   "kb": 493.8,
+   "parts": [
+    {
+     "name": "door_office",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      90
+     ]
+    },
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "station",
    "what": "red wooden railway station, name board 'RED HILL'",
    "tags": [
@@ -948,8 +2731,64 @@
     5.97,
     10.6
    ],
-   "tris": 15070,
-   "kb": 254.0,
+   "tris": 17934,
+   "kb": 340.6,
+   "parts": [
+    {
+     "name": "door_office",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      90
+     ]
+    },
+    {
+     "name": "window_f1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b1",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "window_b2",
+     "kind": "hinge",
+     "group": "window",
+     "range": [
+      0,
+      78
+     ]
+    },
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "station",
    "what": "snowy wooden station at dusk, lit windows",
    "tags": [
@@ -974,12 +2813,59 @@
    "file": "blend/buildings/hangar_grey.glb",
    "family": "buildings",
    "size": [
-    17.0,
+    17.09,
     6.84,
     13.0
    ],
-   "tris": 16726,
-   "kb": 194.8,
+   "tris": 19830,
+   "kb": 286.4,
+   "parts": [
+    {
+     "name": "door_l",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "name": "door_w1",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_w2",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "hangar",
    "what": "arched metal hangar",
    "tags": [
@@ -1001,12 +2887,59 @@
    "file": "blend/buildings/hangar_green.glb",
    "family": "buildings",
    "size": [
-    17.0,
+    17.09,
     6.84,
     13.0
    ],
-   "tris": 16726,
-   "kb": 194.8,
+   "tris": 19818,
+   "kb": 286.6,
+   "parts": [
+    {
+     "name": "door_l",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "name": "door_w1",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_w2",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    }
+   ],
    "thing": "hangar",
    "what": "olive arched hangar",
    "tags": [
@@ -1032,8 +2965,19 @@
     3.26,
     1.42
    ],
-   "tris": 3686,
-   "kb": 82.5,
+   "tris": 4586,
+   "kb": 109.7,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      90,
+      0
+     ]
+    }
+   ],
    "thing": "sentry",
    "what": "striped border sentry box",
    "tags": [
@@ -1060,8 +3004,19 @@
     3.26,
     1.42
    ],
-   "tris": 3686,
-   "kb": 82.5,
+   "tris": 4586,
+   "kb": 109.7,
+   "parts": [
+    {
+     "name": "door",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      90,
+      0
+     ]
+    }
+   ],
    "thing": "sentry",
    "what": "red and white sentry box",
    "tags": [
@@ -3086,8 +5041,8 @@
     4.04,
     2.94
    ],
-   "tris": 50396,
-   "kb": 698.4,
+   "tris": 52050,
+   "kb": 772.7,
    "parts": [
     {
      "name": "track_r",
@@ -3360,6 +5315,69 @@
      ]
     },
     {
+     "name": "hatch_brake_r",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      14
+     ]
+    },
+    {
+     "name": "hatch_brake_l",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "hatch_radio",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_driver",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_engine_r",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_engine_l",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "lid_bin_fender",
+     "kind": "hinge",
+     "group": "lid",
+     "range": [
+      0,
+      90
+     ]
+    },
+    {
      "name": "turret",
      "kind": "turn",
      "group": "turret",
@@ -3379,12 +5397,62 @@
      "parent": "turret"
     },
     {
+     "name": "door_turret_r_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      110
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "door_turret_r_front",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      110
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "door_turret_l_back",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      110
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "door_turret_l_front",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      110
+     ],
+     "parent": "turret"
+    },
+    {
      "name": "hatch_cupola",
      "kind": "hinge",
      "group": "hatch",
      "range": [
       0,
       105
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "lid_bin_turret",
+     "kind": "hinge",
+     "group": "lid",
+     "range": [
+      0,
+      100
      ],
      "parent": "turret"
     }
@@ -3418,8 +5486,8 @@
     3.99,
     3.03
    ],
-   "tris": 44874,
-   "kb": 560.0,
+   "tris": 46020,
+   "kb": 616.7,
    "parts": [
     {
      "name": "track_r",
@@ -3564,6 +5632,72 @@
       0.0,
       90.0
      ]
+    },
+    {
+     "name": "hatch_driver",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "hatch_engine",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "hatch_rear",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      90
+     ]
+    },
+    {
+     "name": "turret",
+     "kind": "turn",
+     "group": "turret",
+     "range": [
+      -180,
+      180
+     ]
+    },
+    {
+     "name": "barrel",
+     "kind": "turn",
+     "group": "barrel",
+     "range": [
+      -5,
+      25
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "hatch_turret_r",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      105
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "hatch_turret_l",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      105
+     ],
+     "parent": "turret"
     }
    ],
    "thing": "tank",
@@ -3596,8 +5730,8 @@
     4.04,
     3.57
    ],
-   "tris": 58133,
-   "kb": 707.4,
+   "tris": 59806,
+   "kb": 784.1,
    "parts": [
     {
      "name": "track_r",
@@ -3796,6 +5930,82 @@
       0.0,
       90.0
      ]
+    },
+    {
+     "name": "hatch_engine",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_radio",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_driver",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "turret",
+     "kind": "turn",
+     "group": "turret",
+     "range": [
+      -180,
+      180
+     ]
+    },
+    {
+     "name": "barrel",
+     "kind": "turn",
+     "group": "barrel",
+     "range": [
+      -8,
+      15
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "hatch_cupola",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      105
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "hatch_loader",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "lid_bin",
+     "kind": "hinge",
+     "group": "lid",
+     "range": [
+      0,
+      80
+     ],
+     "parent": "turret"
     }
    ],
    "thing": "tank",
@@ -3827,8 +6037,8 @@
     4.03,
     2.51
    ],
-   "tris": 42618,
-   "kb": 577.1,
+   "tris": 43300,
+   "kb": 612.7,
    "parts": [
     {
      "name": "track_r",
@@ -3991,6 +6201,53 @@
       0.0,
       90.0
      ]
+    },
+    {
+     "name": "hatch_radio",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "hatch_driver",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "turret",
+     "kind": "turn",
+     "group": "turret",
+     "range": [
+      -180,
+      180
+     ]
+    },
+    {
+     "name": "barrel",
+     "kind": "turn",
+     "group": "barrel",
+     "range": [
+      -8,
+      20
+     ],
+     "parent": "turret"
+    },
+    {
+     "name": "hatch_cupola",
+     "kind": "hinge",
+     "group": "hatch",
+     "range": [
+      0,
+      105
+     ],
+     "parent": "turret"
     }
    ],
    "thing": "tank",
@@ -4078,8 +6335,46 @@
     1.71,
     1.76
    ],
-   "tris": 11284,
-   "kb": 141.6,
+   "tris": 11428,
+   "kb": 157.9,
+   "parts": [
+    {
+     "name": "wheel_r",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_l",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "barrel",
+     "kind": "turn",
+     "group": "barrel",
+     "range": [
+      -5,
+      25
+     ]
+    },
+    {
+     "name": "flap_apron",
+     "kind": "hinge",
+     "group": "flap",
+     "range": [
+      0,
+      50
+     ]
+    }
+   ],
    "thing": "field",
    "what": "WW2 field gun on two wooden spoked wheels",
    "tags": [
@@ -4106,8 +6401,46 @@
     1.71,
     1.76
    ],
-   "tris": 11284,
-   "kb": 141.7,
+   "tris": 11428,
+   "kb": 157.9,
+   "parts": [
+    {
+     "name": "wheel_r",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_l",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "barrel",
+     "kind": "turn",
+     "group": "barrel",
+     "range": [
+      -5,
+      25
+     ]
+    },
+    {
+     "name": "flap_apron",
+     "kind": "hinge",
+     "group": "flap",
+     "range": [
+      0,
+      50
+     ]
+    }
+   ],
    "thing": "field",
    "what": "grey field cannon on spoked wheels",
    "tags": [
@@ -5630,8 +7963,120 @@
     1.63,
     1.96
    ],
-   "tris": 34124,
-   "kb": 359.4,
+   "tris": 36734,
+   "kb": 477.8,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      75
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "small red hatchback car",
    "tags": [
@@ -5665,8 +8110,120 @@
     1.63,
     1.96
    ],
-   "tris": 36144,
-   "kb": 386.1,
+   "tris": 38754,
+   "kb": 494.6,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      75
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "teal hatchback car",
    "tags": [
@@ -5700,8 +8257,120 @@
     1.54,
     2.0
    ],
-   "tris": 35188,
-   "kb": 372.6,
+   "tris": 37616,
+   "kb": 474.2,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      60
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "blue sedan car",
    "tags": [
@@ -5735,8 +8404,120 @@
     1.79,
     2.0
    ],
-   "tris": 36368,
-   "kb": 382.0,
+   "tris": 39088,
+   "kb": 491.4,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      60
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "yellow taxi with roof sign",
    "tags": [
@@ -5769,8 +8550,120 @@
     1.71,
     2.0
    ],
-   "tris": 34424,
-   "kb": 380.8,
+   "tris": 36676,
+   "kb": 486.0,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_rr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      60
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "white police car, blue stripe, siren lights",
    "tags": [
@@ -5802,8 +8695,111 @@
     1.71,
     1.9
    ],
-   "tris": 33642,
-   "kb": 322.3,
+   "tris": 34514,
+   "kb": 378.6,
+   "parts": [
+    {
+     "name": "door_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet_l",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      80
+     ]
+    },
+    {
+     "name": "door_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "bonnet_r",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      80
+     ]
+    },
+    {
+     "name": "boot",
+     "kind": "hinge",
+     "group": "boot",
+     "range": [
+      0,
+      60
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "car",
    "what": "1930s-40s rounded red car",
    "tags": [
@@ -5837,8 +8833,120 @@
     2.23,
     1.98
    ],
-   "tris": 34962,
-   "kb": 365.8,
+   "tris": 35352,
+   "kb": 454.9,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_side",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "name": "door_back_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "door_back_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "van",
    "what": "white delivery van",
    "tags": [
@@ -5865,8 +8973,120 @@
     2.23,
     1.98
    ],
-   "tris": 35348,
-   "kb": 372.1,
+   "tris": 35738,
+   "kb": 458.0,
+   "parts": [
+    {
+     "name": "door_fl",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_fr",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      70
+     ]
+    },
+    {
+     "name": "door_side",
+     "kind": "slide",
+     "group": "door",
+     "range": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "name": "door_back_l",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "door_back_r",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      100
+     ]
+    },
+    {
+     "name": "bonnet",
+     "kind": "hinge",
+     "group": "bonnet",
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "van",
    "what": "yellow work van",
    "tags": [
@@ -5892,8 +9112,102 @@
     3.21,
     2.81
    ],
-   "tris": 39338,
-   "kb": 409.8,
+   "tris": 39534,
+   "kb": 439.7,
+   "parts": [
+    {
+     "name": "door_fa",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_fb",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_ma",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_mb",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "bus",
    "what": "red city bus with lit destination sign",
    "tags": [
@@ -5918,8 +9232,102 @@
     3.21,
     2.81
    ],
-   "tris": 39226,
-   "kb": 408.6,
+   "tris": 39422,
+   "kb": 438.5,
+   "parts": [
+    {
+     "name": "door_fa",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_fb",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_ma",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "door_mb",
+     "kind": "hinge",
+     "group": "door",
+     "range": [
+      0,
+      95
+     ]
+    },
+    {
+     "name": "steer_fr",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fr"
+    },
+    {
+     "name": "steer_fl",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -30,
+      30
+     ]
+    },
+    {
+     "name": "wheel_fl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer_fl"
+    },
+    {
+     "name": "wheel_rr",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "wheel_rl",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "bus",
    "what": "blue bus",
    "tags": [
@@ -5944,7 +9352,55 @@
     0.5
    ],
    "tris": 11750,
-   "kb": 147.1,
+   "kb": 165.6,
+   "parts": [
+    {
+     "name": "wheel_r",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "steer",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -40,
+      40
+     ]
+    },
+    {
+     "name": "wheel_f",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer"
+    },
+    {
+     "name": "pedal",
+     "kind": "spin",
+     "group": "pedal",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "chain",
+     "kind": "track",
+     "group": "chain",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "bike",
    "what": "black city bicycle",
    "tags": [
@@ -5971,7 +9427,55 @@
     0.5
    ],
    "tris": 15058,
-   "kb": 185.3,
+   "kb": 206.0,
+   "parts": [
+    {
+     "name": "wheel_r",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "steer",
+     "kind": "turn",
+     "group": "steer",
+     "range": [
+      -40,
+      40
+     ]
+    },
+    {
+     "name": "wheel_f",
+     "kind": "spin",
+     "group": "wheel",
+     "range": [
+      0.0,
+      90.0
+     ],
+     "parent": "steer"
+    },
+    {
+     "name": "pedal",
+     "kind": "spin",
+     "group": "pedal",
+     "range": [
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "chain",
+     "kind": "track",
+     "group": "chain",
+     "range": [
+      0.0,
+      90.0
+     ]
+    }
+   ],
    "thing": "bike",
    "what": "green bicycle with a front basket",
    "tags": [

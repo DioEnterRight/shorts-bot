@@ -45,10 +45,10 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 454 models.
 - `house_dutch_brown` 5.25x16.42x7.46 — tall brown brick townhouse
 - `house_dutch_cream` 5.25x13.32x7.46 — cream townhouse with red shop awning
 - `house_dutch_white_lit` 5.25x13.32x7.1 — white townhouse at night, warm lit windows
-- `house_dutch_snow` 5.61x13.32x7.34 — brick townhouse with snow on the roof
+- `house_dutch_snow` 5.61x13.32x7.27 — brick townhouse with snow on the roof
 - `town_hall_brick` 14.88x17.69x10.41 — brick town hall with white trim and clock tower
 - `town_hall_night` 14.88x17.69x10.41 — town hall at night, lit windows
-- `supermarket_red` 15.16x5.74x10.46 — supermarket with red sign band
+- `supermarket_red` 15.16x5.78x10.46 — supermarket with red sign band
 - `shop_green_market` 10.9x5.41x10.43 — small green market shop
 - `shop_night_bar` 8.91x5.41x10.5 — night bar, lit window
 - `cabin_log` 7.38x5.3x6.43 — log cabin with stone chimney
@@ -63,8 +63,8 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 454 models.
 - `station_wood_blue` 12.0x5.97x10.6 — wooden country railway station, blue boards, name board 'PINE CREEK'
 - `station_wood_red` 12.0x5.97x10.6 — red wooden railway station, name board 'RED HILL'
 - `station_wood_snow` 12.0x5.97x10.6 — snowy wooden station at dusk, lit windows
-- `hangar_grey` 17.0x6.84x13.0 — arched metal hangar
-- `hangar_green` 17.0x6.84x13.0 — olive arched hangar
+- `hangar_grey` 17.09x6.84x13.0 — arched metal hangar
+- `hangar_green` 17.09x6.84x13.0 — olive arched hangar
 - `sentry_box_czech` 1.42x3.26x1.42 — striped border sentry box
 - `sentry_box_red` 1.42x3.26x1.42 — red and white sentry box
 ### india (62)
