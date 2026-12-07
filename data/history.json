@@ -4323,6 +4323,32 @@
       "tag": "vid-20261207-195516-en-the-trash-king-of-london",
       "status": "queued",
       "created": "2026-12-07T20:17+05:30"
+    },
+    {
+      "id": "20261207-201909-hi-flex-banners-turned-into-mon",
+      "title": "Flex Banner Wala 🎪",
+      "topic": "Flex banners turned into monsoon tarps",
+      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "जो बैनर कचरा था, उससे 30 दिन में ₹45,000 बन गए।",
+      "duration": 59.61,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "tag": "vid-20261207-201909-hi-flex-banners-turned-into-mon",
+      "status": "queued",
+      "created": "2026-12-07T21:57+05:30"
     }
   ],
   "version": 2,

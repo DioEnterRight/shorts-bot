@@ -25,9 +25,9 @@
     }
   },
   "2026-12": {
-    "calls": 163,
-    "prompt_tokens": 1839667,
-    "completion_tokens": 305766,
+    "calls": 164,
+    "prompt_tokens": 1846632,
+    "completion_tokens": 306265,
     "by_model": {
       "google/gemini-3.5-flash": 31,
       "google/gemini-3.6-flash": 12,
@@ -48,7 +48,8 @@
       "google/gemini-3.1-flash-lite": 3,
       "google/gemini-3.8-flash": 3,
       "google/gemini-flash-latest": 3,
-      "nvidia/z-ai/glm-5.3-flash": 1
+      "nvidia/z-ai/glm-5.3-flash": 1,
+      "google/gemini-2.5-flash-lite": 1
     }
   }
 }

@@ -2127,6 +2127,24 @@
       "video_id": "20261207-195516-en-the-trash-king-of-london",
       "status": "produced",
       "created": "2026-12-07T20:17+05:30"
+    },
+    {
+      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
+      "question": "क्या चुनाव और शादियों के पुराने बैनर बारिश में किसी का सहारा बन सकते हैं?",
+      "hook": "इस 23 साल के लड़के ने शादी के फेंके हुए बैनरों से 30 दिनों में ₹45,000 कमा लिए!",
+      "angle": "R5 seasonal demand model: Collecting torn heavy-duty PVC flex banners after events, washing off graphics, and stitching durable waterproof tarpaulins before the rainy season.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261207-201909-hi-flex-banners-turned-into-mon",
+      "status": "produced",
+      "created": "2026-12-07T21:57+05:30"
     }
   ],
   "backlog": [
@@ -2309,36 +2327,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
-      "title": "Flex Banner Wala 🎪",
-      "question": "क्या चुनाव और शादियों के पुराने बैनर बारिश में किसी का सहारा बन सकते हैं?",
-      "hook": "इस 23 साल के लड़के ने शादी के फेंके हुए बैनरों से 30 दिनों में ₹45,000 कमा लिए!",
-      "angle": "R5 seasonal demand model: Collecting torn heavy-duty PVC flex banners after events, washing off graphics, and stitching durable waterproof tarpaulins before the rainy season.",
-      "why_care": "Thousands of massive plastic flex banners are thrown into landfills right after a 1-day marriage or political rally.",
-      "payoff": "जिस बैनर पर किसी की फोटो छपी थी, वही अब बारिश में गरीब का सामान बचा रहा है!",
-      "visual_moments": [
-        "Rahul pulling down giant discarded event banners off bamboo scaffolding",
-        "Washing flex sheets with water jets and cutting them into uniform rectangular tarps",
-        "Street vendor pulling a heavy waterproof sheet over his fruit cart just as rain starts pouring"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Waste to Wealth India",
-      "hook_type": "paradox",
-      "research_basis": "Upcycling PVC flex hoardings into protective waterproof covers in Indian markets",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "hi",
-      "theme": "story",
-      "added": "2026-12-03T17:53+05:30"
     },
     {
       "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
