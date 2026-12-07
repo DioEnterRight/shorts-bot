@@ -15,7 +15,8 @@ type V3 = [number, number, number];
 export type PoseV = number | [number, number][];
 /** moving parts (Blender library, blender/lib.py part blocks): keys are part names ('door_front', 'turret'), their
  *  group ('door', 'wheel', 'hatch') or 'drive' (metres driven forward along the model's +X: the model moves and its
- *  wheels/tracks roll). hinge/slide 0..1 (closed..open), turn degrees, spin turns (rotors, propellers) */
+ *  wheels/tracks roll). hinge/slide 0..1 (closed..open; a part with no value stays as built), turn degrees,
+ *  spin turns (rotors, propellers) */
 export type Pose = Record<string, PoseV>;
 /** a placed model: name = 'pack/model' (e.g. 'dungeon/chest_gold'), p = floor position, ry = yaw, s = scale x the pack default */
 export type ModelP = {name: string; p: V3; ry?: number; s?: number; tint?: string; pose?: Pose; spec?: MadeSpec};
@@ -96,7 +97,7 @@ function applyPose(parts: Part[], pose: Pose | undefined, f: number) {
     const v = poseAt(pose?.[p.name] ?? pose?.[p.group], f);
     let ang = 0, off = 0;
     if (p.kind === 'spin') ang = (p.group === 'wheel' ? drive / p.radius : 0) + (v ?? 0) * 2 * Math.PI;
-    else if (p.kind === 'hinge') ang = (p.lo + Math.min(1, Math.max(0, v ?? 0)) * (p.hi - p.lo)) * DEG;
+    else if (p.kind === 'hinge') ang = v === undefined ? 0 : (p.lo + Math.min(1, Math.max(0, v)) * (p.hi - p.lo)) * DEG;   // unposed: as built
     else if (p.kind === 'turn') ang = Math.min(p.hi, Math.max(p.lo, v ?? 0)) * DEG;
     else if (p.kind === 'slide') off = Math.min(1, Math.max(0, v ?? 0)) * p.hi;
     else if (p.kind === 'track') { const k = ((drive / p.pitch) % 1 + 1) % 1; for (const me of p.morph) me.morphTargetInfluences![0] = k; }

@@ -498,10 +498,11 @@ class Plan:
         self.warn(where, f'act time {at!r} is not a word of this scene: it starts with the scene')
         return b['start']
 
-    def _pose(self, bi, acts, scale, where):
-        """a prop's acts -> Model.tsx pose {key: [[set frame expr, value], ...]} + the drive range (world metres)"""
+    def _pose(self, bi, acts, scale, where, model=''):
+        """a prop's acts -> Model.tsx pose {key: [[set frame expr, value], ...]} + the drive range (world metres).
+        A key starts from its part's rest value (as built), so a shutter built open stays open until its act."""
         t0, name = self.beats[bi]['start'], beat_name(bi)
-        keys, cur, busy, path = {}, {}, {}, [0.0, 0.0]
+        keys, cur, busy, path = {}, {k: _rest(model, k) for a in acts for k in [a.get('part')] if k}, {}, [0.0, 0.0]
         for a in sorted(acts, key=lambda a: self._act_sec(bi, a.get('at'), where)):
             sec = self._act_sec(bi, a.get('at'), where)
             if a['do'] == 'drive':
@@ -582,7 +583,7 @@ class Plan:
                 )
                 acts = [a for a in (pr.get('act') or []) if isinstance(a, dict) and a.get('do') in ACT_DO]
                 if acts:
-                    pose, path = self._pose(bi, acts, float(pr.get('scale', 1)), where)
+                    pose, path = self._pose(bi, acts, float(pr.get('scale', 1)), where, model)
                     P = self.props[-1]
                     P['pose'], P['path'] = pose, path
                     if path != [0.0, 0.0]:   # a driving prop: its solid and camera target cover the whole road it drives
@@ -1103,6 +1104,16 @@ def _nearest_free(want, taken, allowed=None):
 
 
 ACT_DO = ('drive', 'aim', 'open', 'close', 'spin', 'turn')
+
+
+def _rest(model, key):
+    """the 0..1 value a hinge/slide part (by name or group) has as built: -lo / (hi - lo) for a hinge (0 = closed,
+    1 = open; a shutter built open has lo -180, hi 0 -> rest 1), 0 for everything else"""
+    for p in PARTS.get(model) or []:
+        if key in (p['name'], p.get('group')) and p['kind'] == 'hinge':
+            lo, hi = (p.get('range') or [0, 90])[:2]
+            return round(min(1.0, max(0.0, -lo / (hi - lo))), 3) if hi != lo else 0.0
+    return 0.0
 
 
 def _acts(acts, model, fix, where):

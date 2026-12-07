@@ -19,7 +19,7 @@ with lib.part("door", kind="hinge", pivot=(x, y, z), axis=(0, 0, 1), lo=0, hi=95
 |-------|---------------------------------------------|-----------------------------------------------------|---------------|
 | spin  | `drive` metres (group `wheel`) or turns     | angle = drive / radius + turns x 2 pi about axis    | wheels (radius = rolling radius), propellers, rotors, fans, clock hands, pedals |
 | track | `drive` metres                              | morph 'roll' = frac(drive / pitch)                  | tank tracks, conveyor belts, bicycle chain |
-| hinge | 0 closed .. 1 open                          | angle = lo + v (hi - lo) degrees about axis         | doors, lids, hatches, shutters, bonnet, boot, gates, flaps, window casements |
+| hinge | 0 closed .. 1 open; no value = as built     | angle = lo + v (hi - lo) degrees about axis         | doors, lids, hatches, shutters, bonnet, boot, gates, flaps, window casements |
 | turn  | degrees, clamped lo..hi                     | angle = v about axis                                | turret yaw, barrel / gun pitch, steering, signal arm, barrier arm, crane jib |
 | slide | 0 .. 1                                      | offset = v x hi metres along axis                   | drawers, sliding doors, rolling shutters, sash windows, bus doors, hangar doors |
 
@@ -27,6 +27,10 @@ with lib.part("door", kind="hinge", pivot=(x, y, z), axis=(0, 0, 1), lo=0, hi=95
 - `axis` = the direction a POSITIVE value turns about (right-hand rule) or slides along:
   wheel rolling forward = `(0, 1, 0)`; turret yaw left = `(0, 0, 1)`; barrel pitch UP = `(0, -1, 0)`;
   a door hinged on its -X edge opening toward +Y = `(0, 0, 1)` with hi > 0. Check every sign in a pose strip.
+- **0 is closed, 1 is open, and a part with no pose stays as built.** Range the hinge so `lo` is the closed angle and
+  `hi` the open one, measured from the built pose: a part built closed has `lo=0, hi=95`; a part built OPEN (shutters
+  folded back on the wall, a door left ajar) has `lo` = the swing that closes it and `hi=0` (shutter `lo=-180, hi=0`,
+  sentry door `lo=90, hi=0`). The plan compiler starts its keys at the rest value `-lo / (hi - lo)` (plan.py `_rest`).
 - `pivot` = the hinge line / axle / turret ring centre. Omit it for spinners: the part's bounding-box centre is used.
 - Nest blocks for chains: a `barrel` block inside the `turret` block turns with the turret. `parent="turret"` also works.
 - `group` defaults to the name before `_` and digits (`wheel_l3` -> `wheel`, `door_back` -> `door`). The plan can address

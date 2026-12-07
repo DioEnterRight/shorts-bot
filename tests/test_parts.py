@@ -3,6 +3,7 @@ library lacks is logged first and may be MADE (props `make`) - Claude freely, fr
 
 import copy
 import json
+import re
 
 import pytest
 
@@ -63,6 +64,22 @@ def test_a_prop_drives_and_aims_on_its_words(vdir, plan, monkeypatch):
     assert max(x1 - x0, z1 - z0) > 2.0  # the solid covers the road it drives, not just where it starts
 
 
+def test_a_part_built_open_stays_open_until_its_act(vdir, plan, monkeypatch):
+    """0 = closed, 1 = open, no value = as built: a shutter built open (lo -180, hi 0) rests at 1, so its pose keys
+    start open and a `close` act swings it shut (not a snap shut at frame 0)"""
+    _named(monkeypatch, TANK)
+    shutter = {"name": "shutter_l", "kind": "hinge", "group": "shutter", "range": [-180, 0]}
+    monkeypatch.setitem(planc.PARTS, TANK, planc.PARTS[TANK] + [shutter])
+    assert planc._rest(TANK, "shutter") == 1.0 and planc._rest(TANK, "shutter_l") == 1.0 and planc._rest(TANK, "hatch") == 0.0
+    p = copy.deepcopy(plan)
+    p["beats"][2]["props"] = [{"name": "tank", "model": TANK, "at": "back_left", "act": [{"do": "close", "part": "shutter", "at": 0.5}]}]
+    files, problems, _ = planc.compile_plan(p, vdir)
+    assert problems == [], problems
+    keys = re.search(r'"shutter": \[(.*?)\]\]', files["set.tsx"]).group(1)
+    vals = [float(v) for v in re.findall(r", ([-\d.]+)\]", keys + "]")]
+    assert vals[0] == 1.0 and vals[-1] == 0.0, keys
+
+
 def test_acts_a_model_cannot_do_are_dropped(plan):
     fixes = []
     out = planc._acts([{"do": "drive", "m": 2}, {"do": "open"}, {"do": "aim", "deg": 10}], "blend/house_red_wood", lambda w, m: fixes.append(m), "b1")
@@ -79,7 +96,7 @@ def test_a_missing_model_is_logged_then_made_and_kept(vdir, plan, monkeypatch, l
                        {"s": "teapot", "at": [0, 0, 0], "size": [1, 1, 1]}],
             "parts": {"lid": {"kind": "hinge", "pivot": [-0.08, 0.27, 0], "axis": [0, 0, 1], "lo": 0, "hi": 100}}}
     p["beats"][2]["props"] = [{"name": "kettle", "model": "copper_samovar_xl", "make": spec, "at": "back_left", "act": [{"do": "open", "part": "lid"}]}]
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [], problems
     s = files["set.tsx"]
     assert "name: 'made/brass_kettle'" in s and "spec: {" in s and '"lid": [[S(' in s
