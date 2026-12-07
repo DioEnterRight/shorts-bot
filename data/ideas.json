@@ -2091,6 +2091,24 @@
       "video_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
       "status": "produced",
       "created": "2026-12-07T14:49+05:30"
+    },
+    {
+      "canonical_en": "Why do gas stations price fuel with a 9/10 of a cent at the end?",
+      "question": "Why does a gallon of gas end in nine tenths of a cent?",
+      "hook": "Every gas station in America charges you for a cent that doesn't exist.",
+      "angle": "The habit is traced to early fuel taxes that were set in fractions of a cent, so stations began advertising fractions. Explained with a 1930s pump sign.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
+      "status": "produced",
+      "created": "2026-12-07T19:04+05:30"
     }
   ],
   "backlog": [
@@ -2957,43 +2975,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why do gas stations price fuel with a 9/10 of a cent at the end?",
-      "title": "The Fraction of a Cent on Every Gallon",
-      "question": "Why does a gallon of gas end in nine tenths of a cent?",
-      "hook": "Every gas station in America charges you for a cent that doesn't exist.",
-      "angle": "The habit is traced to early fuel taxes that were set in fractions of a cent, so stations began advertising fractions. Explained with a 1930s pump sign.",
-      "why_care": "Everyone sees that tiny 9 and has never asked why.",
-      "payoff": "The fraction costs you nothing on one gallon, and adds up to a lot of money on a long road trip.",
-      "visual_moments": [
-        "A giant gas pump sign with a tiny raised 9/10",
-        "A driver paying in coins and the cashier rounding up",
-        "A line of cars, each paying a cent that was never minted"
-      ],
-      "fact_status": "disputed",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Why Prices Look Like That",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "before_after",
-        "hook": "why_question",
-        "tone": "wonder",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen (frequently attributed to 1930s fuel taxes; check the origin before scripting and mark as disputed)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-07T08:25+05:30"
     }
   ]
 }
