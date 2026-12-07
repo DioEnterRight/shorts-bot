@@ -4359,6 +4359,32 @@
       "tag": "vid-20261207-201909-hi-flex-banners-turned-into-mon",
       "status": "queued",
       "created": "2026-12-07T21:57+05:30"
+    },
+    {
+      "id": "20261207-215908-en-sweden-s-heavy-copper-money",
+      "title": "The Money Too Heavy to Carry",
+      "topic": "Sweden's heavy copper money and the first banknotes",
+      "canonical_en": "Why did Sweden invent paper banknotes in 1661 because copper coins were too heavy to carry?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Swedish money once weighed nineteen kilos. One coin.",
+      "duration": 67.65,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "impossible_object",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261207-215908-en-sweden-s-heavy-copper-money",
+      "status": "queued",
+      "created": "2026-12-08T01:16+05:30"
     }
   ],
   "version": 2,
