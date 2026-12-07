@@ -251,6 +251,36 @@ def test_a_face_behind_a_prop_looks_over_it_then_moves_the_person():
     assert plan["beats"][0]["people"][0]["at"] not in ("left", "front_left")  # tries used up: the vendor steps aside
 
 
+def test_a_prop_hidden_behind_a_building_gets_the_wall_tries():
+    """Trash King (2026-12-07): "prop:sand behind facade ..." matched "prop" in the low-prop list, so a beat with
+    nobody in it got only the 4 OVER heights, then a director call and the 2D fallback. OCCL goes by what hides the
+    subject: a facade is a wall case (smaller size, wider lens); a face behind a prop still looks over it (M61)."""
+    plan = {
+        "cast": {},
+        "beats": [
+            {
+                "spot": "workshop",
+                "people": [],
+                "props": [{"name": "sand", "thing": "pile", "at": "center"}],
+                "camera": [{"at": "start", "on": ["prop:sand"], "size": "MS", "angle": 0, "height": 8, "fov": 40}],
+            }
+        ],
+    }
+    f = {"kind": "OCCL", "key": "b080", "beat": 1, "cam": 1, "n": 34, "msg": "prop:sand behind facade THE OKLAHOMA NEWS"}
+    assert studio._cam_tries(f)[0] == "CAMIN"
+    assert studio._cam_tries({**f, "msg": "woman face behind prop popper (in the frame, not the subject)"})[0] == "over"
+    assert studio._cam_tries({**f, "msg": "cart 0 behind counter"})[0] == "over"
+    assert studio._cam_tries({**f, "msg": "man face behind woman"})[0] == "OCCL"
+    tries, seen = {}, set()
+    for rounds in range(30):
+        if not studio.autofix(plan, [f], tries, planc.SPOTS):
+            break
+        k = plan["beats"][0]["camera"][0]
+        seen.add((k["size"], k["fov"]))
+    assert rounds > 4 and any(s != "MS" or v != 40 for s, v in seen)  # sizes and lenses, not only 4 heights
+    assert "prop" in studio.GATE_HELP["OCCL"]
+
+
 def test_nobody_in_frame_next_to_an_insert_frames_its_person():
     """EMPTY (2026-12-06 Makes: the count stayed flat through every camera try, then a director call): a held hand
     close-up frames the person's gesture box; a travel into a prop insert frames the beat's person with the prop; a

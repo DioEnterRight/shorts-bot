@@ -361,7 +361,7 @@ GATE_HELP = {
     "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
     "CAMFACE": "the camera is too close to a face: bigger size",
     "CROP": "a face is cut by the frame: bigger size or other angle",
-    "OCCL": "a face is hidden behind something: other angle, a higher camera or other slots",
+    "OCCL": "a face or the framed prop is hidden behind something: other angle, a higher camera, other slots for the person or prop; behind a wall: a closer camera or a wider lens",
     "FGBLOCK": "someone in front covers the subject: other angle or slots",
     "EMPTY": "nobody is in the frame: frame a person (arms:X, not a lone hand:X); a prop close-up only as a held key",
 }
@@ -404,10 +404,13 @@ OVER = [_T(dh=12), _T(dh=22), _T(da=30, dh=12), _T(da=-30, dh=12)]
 
 
 def _cam_tries(f):
-    """-> (list name, variations) for one gate failure"""
-    if f["kind"] == "OCCL" and any(w in f["msg"] for w in LOW):
+    """-> (list name, variations) for one gate failure. OCCL goes by what hides the subject (the text after " behind "),
+    never by the subject's own name: "prop:sand behind facade X" is a wall case; matching "prop" in it gave only the
+    4 OVER heights and then a director call (Trash King, 12-07)"""
+    hid = f["msg"].split(" behind ", 1)[-1] if f["kind"] == "OCCL" else ""
+    if any(w in hid for w in LOW):
         return "over", OVER
-    kind = "CAMIN" if f["kind"] == "OCCL" and any(w in f["msg"] for w in WALLS) else f["kind"]
+    kind = "CAMIN" if any(w in hid for w in WALLS) else f["kind"]
     return kind, CAM_TRIES.get(kind, []) + CAM_FALLBACK
 
 
