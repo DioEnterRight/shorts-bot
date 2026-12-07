@@ -22,6 +22,11 @@ garland, rangoli, steel_rack, almirah, gas_stove, sweets_counter, kadhai) have B
 word. Signs and labels in Roman Hinglish (≤ 18 characters). Free to combine and scale anything.
 HARD GATES: one beat per line; props named by their scene's lines; time-key words are the beat's own Devanagari
 words; no weather indoors; spot limits; one character per role.
+REAL MODELS (owner rule): every library model has its real parts (ASSETS.json `parts`), interiors behind doors and
+windows. Make them perform on the words: `act` drive (a tank or train rolls in, wheels and tracks turning), aim (a
+turret swings, a barrel lifts), open (a door, a lid, a hatch), spin (rotors, propellers). Nothing in the library for what
+a line names? The code logs the miss first; then you are free to `make` it (09 v2): as many shapes as the real thing
+needs, its moving parts as `parts`, reused later as `made/<id>`.
 <!-- /packet -->
 
 <!-- packet:reel_menu -->

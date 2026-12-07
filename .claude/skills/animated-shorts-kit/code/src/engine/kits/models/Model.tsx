@@ -18,10 +18,14 @@ export type PoseV = number | [number, number][];
  *  wheels/tracks roll). hinge/slide 0..1 (closed..open), turn degrees, spin turns (rotors, propellers) */
 export type Pose = Record<string, PoseV>;
 /** a placed model: name = 'pack/model' (e.g. 'dungeon/chest_gold'), p = floor position, ry = yaw, s = scale x the pack default */
-export type ModelP = {name: string; p: V3; ry?: number; s?: number; tint?: string; pose?: Pose};
+export type ModelP = {name: string; p: V3; ry?: number; s?: number; tint?: string; pose?: Pose; spec?: MadeSpec};
+/** a model the director MADE when the library had none (plan.py made_spec: clamped primitives, kit metres, Y up, front +Z) */
+export type MadeShape = {s: string; at: number[]; size: number[]; rot?: number[]; color: string; rough: number; metal: number; glow?: number; part?: string};
+export type MadeSpec = {id: string; what?: string; words?: string[]; by?: string; size?: number[]; shapes: MadeShape[];
+  parts?: Record<string, {kind: string; pivot: number[]; axis: number[]; lo: number; hi: number; group?: string; radius?: number}>};
 
 /** pack scales that match the kit's characters (a standing person is ~1.5 m) */
-export const PACK_SCALE: Record<string, number> = {city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3, pirate: 0.7, blend: 1};   // graveyard, pirate: Kenney CC0; blend: our Blender library (skill blender/), already kit metres
+export const PACK_SCALE: Record<string, number> = {made: 1, city: 3.3, furniture: 0.45, restaurant: 0.45, dungeon: 0.33, graveyard: 1.3, pirate: 0.7, blend: 1};   // graveyard, pirate: Kenney CC0; blend: our Blender library (skill blender/), already kit metres
 
 export const modelUrl = (name: string) => {
   const f = (INDEX as Record<string, string>)[name];
@@ -101,7 +105,76 @@ function applyPose(parts: Part[], pose: Pose | undefined, f: number) {
   }
 }
 
-export const Model: React.FC<{m: ModelP; f?: number}> = ({m, f}) => {
+let _wedge: THREE.BufferGeometry | null = null;
+/** a ramp prism: 1 x 1 x 1, full height at the back (-Z), down to the floor at the front (+Z) */
+function wedgeGeo() {
+  if (_wedge) return _wedge;
+  const v = [[-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, -0.5, 0.5], [-0.5, -0.5, 0.5], [-0.5, 0.5, -0.5], [0.5, 0.5, -0.5]];
+  const f = [[0, 1, 2], [0, 2, 3], [0, 4, 5], [0, 5, 1], [3, 2, 5], [3, 5, 4], [0, 3, 4], [1, 5, 2]];
+  const pos: number[] = [];
+  for (const t of f) for (const i of t) pos.push(...v[i]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  return (_wedge = g);
+}
+const GEO: Record<string, () => THREE.BufferGeometry> = {
+  box: () => new THREE.BoxGeometry(1, 1, 1), cyl: () => new THREE.CylinderGeometry(0.5, 0.5, 1, 28), cone: () => new THREE.ConeGeometry(0.5, 1, 28),
+  sphere: () => new THREE.SphereGeometry(0.5, 28, 18), capsule: () => new THREE.CapsuleGeometry(0.25, 0.5, 8, 20).scale(2, 1, 2),
+  torus: () => new THREE.TorusGeometry(0.4, 0.1, 14, 36).rotateX(Math.PI / 2).scale(1, 5, 1), wedge: wedgeGeo,
+};
+const geoCache = new Map<string, THREE.BufferGeometry>();
+const madeMat = new Map<string, THREE.Material>();
+function matOf(sh: MadeShape) {
+  const key = [sh.color, sh.rough, sh.metal, sh.glow ?? 0, STYLE].join('|');
+  if (!madeMat.has(key)) {
+    const glow = sh.glow ? {emissive: new THREE.Color(sh.color), emissiveIntensity: Math.min(2.5, sh.glow)} : {};
+    madeMat.set(key, STYLE === 'reel'
+      ? (sh.metal < 0.5 && sh.rough < 0.6 ? new THREE.MeshPhysicalMaterial({color: sh.color, roughness: sh.rough, metalness: sh.metal, clearcoat: 0.55, clearcoatRoughness: 0.18, ...glow})
+        : new THREE.MeshStandardMaterial({color: sh.color, roughness: sh.rough, metalness: sh.metal, envMapIntensity: sh.metal > 0.5 ? 1.25 : 1, ...glow}))
+      : new THREE.MeshToonMaterial({color: sh.color, gradientMap: LOOK_RAMP, ...glow}));
+  }
+  return madeMat.get(key)!;
+}
+/** the made model's object tree: one group per part on its pivot (same kit_* userData as a Blender GLB, so the pose
+ *  driver is the same), shapes under their part */
+function buildMade(spec: MadeSpec): THREE.Group {
+  const root = new THREE.Group(), grp: Record<string, THREE.Group> = {};
+  for (const [n, p] of Object.entries(spec.parts ?? {})) {
+    const g = new THREE.Group(); g.name = 'p_' + n; g.position.set(p.pivot[0], p.pivot[1], p.pivot[2]);
+    g.userData = {kit_kind: p.kind, kit_group: p.group ?? n, kit_axis: p.axis, kit_lo: p.lo, kit_hi: p.hi, kit_radius: p.radius ?? 0.3};
+    root.add(g); grp[n] = g;
+  }
+  for (const sh of spec.shapes) {
+    if (!GEO[sh.s]) continue;
+    if (!geoCache.has(sh.s)) geoCache.set(sh.s, GEO[sh.s]());
+    const me = new THREE.Mesh(geoCache.get(sh.s)!, matOf(sh)), host = sh.part && grp[sh.part] ? grp[sh.part] : root;
+    me.position.set(sh.at[0] - host.position.x, sh.at[1] - host.position.y, sh.at[2] - host.position.z);
+    me.scale.set(sh.size[0], sh.size[1], sh.size[2]);
+    if (sh.rot) me.rotation.set(sh.rot[0] * DEG, sh.rot[1] * DEG, sh.rot[2] * DEG);
+    me.castShadow = me.receiveShadow = true;
+    host.add(me);
+  }
+  return root;
+}
+
+const Made: React.FC<{m: ModelP; f?: number}> = ({m, f}) => {
+  const frame = useCurrentFrame();
+  const obj = React.useMemo(() => buildMade(m.spec!), [m.spec]);
+  const parts = React.useMemo(() => partsOf(obj), [obj]);
+  return <Placed m={m} obj={obj} parts={parts} t={f ?? frame} />;
+};
+
+/** place a model and apply its pose: 'drive' moves it along its own +X (vehicles face +X), so wheels/tracks and travel agree */
+const Placed: React.FC<{m: ModelP; obj: THREE.Object3D; parts: Part[]; t: number}> = ({m, obj, parts, t}) => {
+  applyPose(parts, m.pose, t);
+  const k = (PACK_SCALE[m.name.split('/')[0]] ?? 1) * (m.s ?? 1), ry = m.ry ?? 0;
+  const d = (poseAt(m.pose?.drive, t) ?? 0) * k;
+  const p: V3 = d ? [m.p[0] + Math.cos(ry) * d, m.p[1], m.p[2] - Math.sin(ry) * d] : m.p;
+  return <primitive object={obj} position={p} rotation={[0, ry, 0]} scale={[k, k, k]} />;
+};
+
+export const Model: React.FC<{m: ModelP; f?: number}> = (props) => props.m.spec ? <Made {...props} /> : <GlbModel {...props} />;
+
+const GlbModel: React.FC<{m: ModelP; f?: number}> = ({m, f}) => {
   const frame = useCurrentFrame();
   // blend/* GLBs are EXT_meshopt_compression (half the size); the decoder is three's bundled JS/wasm, no extra file
   const gltf = useLoader(GLTFLoader, modelUrl(m.name), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
@@ -115,13 +188,7 @@ export const Model: React.FC<{m: ModelP; f?: number}> = ({m, f}) => {
     return o;
   }, [gltf, m.tint]);
   const parts = React.useMemo(() => partsOf(obj), [obj]);
-  const t = f ?? frame;
-  applyPose(parts, m.pose, t);
-  const k = (PACK_SCALE[m.name.split('/')[0]] ?? 1) * (m.s ?? 1), ry = m.ry ?? 0;
-  // 'drive' moves the whole model along its own +X (vehicles face +X), so wheels/tracks and travel always agree
-  const d = (poseAt(m.pose?.drive, t) ?? 0) * k;
-  const p: V3 = d ? [m.p[0] + Math.cos(ry) * d, m.p[1], m.p[2] - Math.sin(ry) * d] : m.p;
-  return <primitive object={obj} position={p} rotation={[0, ry, 0]} scale={[k, k, k]} />;
+  return <Placed m={m} obj={obj} parts={parts} t={f ?? frame} />;
 };
 
 export const Models: React.FC<{list: ModelP[]; f?: number}> = ({list, f}) => <>{list.map((m, i) => <Model key={i + m.name} m={m} f={f} />)}</>;

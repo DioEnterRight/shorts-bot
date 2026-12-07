@@ -85,3 +85,14 @@ education not advice. The user is the final judge.
 
 ## Reel SFX library (2026-12-06, skill only)
 `library/sfx/` = 19 CC0 Kenney sounds (SFX.md), one WAV per sfx event name (boom thud pop ding tick step cash + explosion metal door engine thruster laser page cloth click confirm error knife). TODO (repo): pipeline/sound.py `A.SFX[name]` -> use `library/sfx/<name>.wav` when present, synth otherwise.
+
+Skill videos do not write plans by hand: `code/src/engine/tools/skill_render.py` builds them from a skill's timeline.json,
+`acting.py` decides acting, `solve.py` repairs framing (same rules as pipeline/studio.py). Plan `captions: false` = a skill
+composites its own caption layer.
+
+Moving parts and made models (owner rule 2026-12-06, `blender/PARTS.md`): props `act` compiles to Model.tsx pose keyframes;
+props `make` is a clamped primitive spec (plan.py `made_spec`; Claude up to 160 shapes / 12 parts, free models 48 / 6). Every
+library miss is appended FIRST to `data/missing_models.jsonl` (bot; saved by tools/save_state.sh) or
+`library/assets/MISSING.jsonl` (plan.py run by hand), then the model may be made; made specs are kept in `data/made_models/`
+(bot) or `library/assets/made/` and reused by name `made/<id>`. Review the log to promote frequent misses into a real
+Blender generator (blender/gen_*.py, with parts and interior).

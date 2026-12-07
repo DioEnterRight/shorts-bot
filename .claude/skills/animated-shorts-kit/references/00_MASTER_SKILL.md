@@ -542,7 +542,7 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
    packet's schema and library.
    An unknown id is an error, not a creative choice.
 3. Every `"word:<w>"` must be a word that appears in THAT beat's line. A repeated word uses `#2`, `#3`.
-4. Never write times, frames, file paths, colours in hex, or coordinates. Code makes them.
+4. Never write times, frames, file paths, colours in hex, or coordinates (code makes them), except inside a prop's `make`.
 5. Never invent a fact, a source, a URL, a quote or a name. If you do not know, leave the field out.
 6. Never repeat a previous video's title, hook, hero name or mechanism (the packet lists them).
 7. Keep every list inside its limits (1–3 camera keys, ≤ 1 acting change per person per beat, 0–3 props, ≤ 4 sfx per beat,
@@ -551,7 +551,8 @@ Never render a full video in the cloud sandbox: stills only. Full renders run on
    happens indoors (home, shop, office, bank, school, clinic) uses the INSIDE spot, never a street. Hindi videos use only
    Indian spots, English videos only English ones. Same place for consecutive lines unless a line names a new one.
 9. OBJECTS: props only for objects the line names, small ones on a table; anything handed over ("gave", "handed",
-   "thamaya") is a beat `give` {from, to, item, at the verb}, never a prop lying around.
+   "thamaya") is a beat `give` {from, to, item, at the verb}, never a prop lying around. A named object the library
+   lacks: `make` it like the real one (its door/lid a part), never a lookalike.
 10. Before you answer, run this self-check and fix anything that fails:
    - [ ] JSON parses; every required field is present.
    - [ ] Every id is from the allowed lists.

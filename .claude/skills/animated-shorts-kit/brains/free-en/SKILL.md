@@ -27,7 +27,7 @@ DIRECTOR (plan JSON, see template). HARD RULES:
    Light per scene type: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`snow_day` + `"weather": "snow"` (snow at night→`moon_snow`),
    interior→`interior`, tech→`tech_white`, city_night→`neon_night`, storm→`storm`, space→`space`, fire/explosion/burning→`fire`.
    At most 3 different lights per video. Change light only on a new spot.
-4. Props: 1-3 per beat. Use ONLY `thing/<kind>` (things.json) or `blend/<id>` from the MENU below whose tags include
+4. Props: 1-3 per beat. Use ONLY `thing/<kind>` (things.json) or `blend/<id>` from the MENU below (or a made model, rule 11) whose tags include
    the beat's scene type. The beat's line MUST say the prop's word (locomotive, tank, plane, car, house, crate…).
    A `thing` with a colour: use only the variant words listed in LIBRARY.md for that kind (e.g. drum: red blue rust green).
 5. Camera: 2-3 keys per beat. First key of a new spot: size `WS` or `FS`, angle 20-45, height 6-10.
@@ -38,6 +38,13 @@ DIRECTOR (plan JSON, see template). HARD RULES:
    least one action that matches its verb (point, cheer, run=walk, shout=talk, think, present, eureka, lie).
 8. No weather indoors. Snow only with snow-tagged props. Never mix snow and autumn/summer props in one beat.
 9. SFX: max 1 per beat, from: whoosh pop thud boom ding step sting.
+10. ACT (real models): a prop may `act` on its line's word: `drive` (vehicles: they move, wheels/tracks roll), `aim`
+   (tank turret, gun barrel), `open`/`close` (door, lid, hatch), `spin` (rotor, propeller, fan). Only parts the model's
+   ASSETS.json `parts` lists; at most 2 acts per prop.
+11. MAKE only when NO menu id and NO thing kind is what the line names. First the code logs the miss; then add `make`
+   (09_PLAN_FORMAT v2) with 8-40 shapes: body, trim, handle and details, real sizes in metres (a kettle 0.25 m tall,
+   a door 2 m), 2+ materials (colour + rough/metal; metal parts metal 0.8+), its moving parts (lid, door) in `parts`.
+   Never make what the library has. Later beats reuse it as `"model": "made/<id>"`.
 <!-- /packet -->
 
 <!-- packet:reel_menu -->

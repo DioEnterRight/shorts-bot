@@ -7,7 +7,7 @@ The plan is the director's shot list in data form (references/09_PLAN_FORMAT.md)
 writing code. It compiles 1:1 onto the kit's own API: people = PersonP + seq(), camera = continuous TAKES of K() keys
 (03_CAMERA_GRAMMAR), sets = kits/grocery + kits/downtown + KayKit models. The kit's gates (06_CHECKS) still decide."""
 
-import json, math, pathlib, re, sys, unicodedata
+import json, math, os, pathlib, re, sys, unicodedata
 
 CODE = pathlib.Path(__file__).resolve().parents[3]  # .../code
 SKILL = CODE.parent  # .../animated-shorts-kit
@@ -112,6 +112,143 @@ MODEL_INDEX.update({f'thing/{k}': k for k in THINGS})
 _AF = SKILL / 'library' / 'assets' / 'ASSETS.json'
 ASSETS = {a['name']: a for a in json.loads(_AF.read_text(encoding='utf-8'))['assets']} if _AF.exists() else {}
 MODEL_SIZE.update({f'thing/{k}': tuple(v['size']) for k, v in THINGS.items()})
+
+# ---- moving parts (blender/PARTS.md): what each model can do in a plan (props `act`) -> Model.tsx pose keyframes
+PARTS = {n: a['parts'] for n, a in ASSETS.items() if a.get('parts')}
+_TM = CODE / 'public' / 'models' / 'thing_models.json'   # thing kind -> its Blender variants (reel look draws the first)
+for _k, _vs in (json.loads(_TM.read_text(encoding='utf-8')).items() if _TM.exists() else []):
+    if _vs and _vs[0] in PARTS:
+        PARTS[f'thing/{_k}'] = PARTS[_vs[0]]
+
+# ---- made models: when the library has no model for what a line names, the director may MAKE one (props `make`):
+# a clamped declarative spec of primitives (no code), drawn by Model.tsx Made. Every miss is logged first (log_missing).
+# Made specs are kept (KIT_MADE_DIR, + library/assets/made) and reused by name 'made/<id>' in later videos.
+PACK_SCALE['made'] = 1.0
+SHAPES = ('box', 'cyl', 'cone', 'sphere', 'torus', 'capsule', 'wedge')
+MADE_DIRS = [SKILL / 'library' / 'assets' / 'made'] + ([pathlib.Path(os.environ['KIT_MADE_DIR'])] if os.environ.get('KIT_MADE_DIR') else [])
+MADE = {}
+# freedom: Claude may build richer models; a free model gets the same tools inside tighter rules (00_MASTER_SKILL §12)
+MADE_LIMITS = {'claude': {'shapes': 160, 'parts': 12}, 'freellm': {'shapes': 48, 'parts': 6}}
+
+
+def _director():
+    return 'freellm' if os.environ.get('KIT_DIRECTOR', 'claude').startswith('free') else 'claude'
+
+
+_LOGGED = set()
+
+
+def log_missing(asked, then, where=''):
+    """one JSON line per library miss (owner rule: record what was not found FIRST, every time). Written when
+    KIT_MISSING_LOG is set (the bot: data/missing_models.jsonl; plan.py CLI: library/assets/MISSING.jsonl)."""
+    path = os.environ.get('KIT_MISSING_LOG')
+    key = (path, str(asked), str(then), os.environ.get('KIT_VIDEO_ID', ''))
+    if not path or key in _LOGGED:   # once per miss per run (a plan is re-normalized every repair round)
+        return
+    _LOGGED.add(key)
+    import datetime
+    rec = {'ts': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'video': os.environ.get('KIT_VIDEO_ID', ''),
+           'by': _director(), 'asked': str(asked)[:120], 'then': str(then)[:120], 'where': where}
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open('a', encoding='utf-8') as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+
+
+def _num(v, lo, hi, d):
+    try:
+        x = float(v)
+        return min(hi, max(lo, x)) if math.isfinite(x) else d
+    except (TypeError, ValueError):
+        return d
+
+
+def _v3(v, lo, hi, d):
+    return [round(_num(x, lo, hi, dd), 3) for x, dd in zip((list(v) + [None] * 3)[:3] if isinstance(v, (list, tuple)) else [None] * 3, d)]
+
+
+def _hex(c, d='#9a9a9a'):
+    return c.lower() if isinstance(c, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', c) else d
+
+
+def made_spec(spec, fix=None, where=''):
+    """clamp a director's model spec -> (clean spec, size) or (None, reason). Kit metres, Y up, floor at y = 0,
+    front toward +Z (faces the camera at turn 0), drives along +X."""
+    lim = MADE_LIMITS[_director()]
+    if not isinstance(spec, dict):
+        return None, 'make must be an object'
+    mid = re.sub(r'[^a-z0-9_]', '_', str(spec.get('id') or '').lower()).strip('_')[:32]
+    if not mid or not re.match(r'[a-z]', mid):
+        return None, 'make needs an id like "brass_kettle"'
+    shapes, parts = [], {}
+    for pn, pp in list((spec.get('parts') or {}).items())[:lim['parts']]:
+        pn = re.sub(r'[^a-z0-9_]', '_', str(pn).lower()).strip('_')[:20]
+        if not pn or not isinstance(pp, dict) or pp.get('kind') not in ('spin', 'hinge', 'turn', 'slide'):
+            continue
+        ax = _v3(pp.get('axis'), -1, 1, [0, 1, 0])
+        n = math.sqrt(sum(a * a for a in ax)) or 1
+        parts[pn] = {'kind': pp['kind'], 'pivot': _v3(pp.get('pivot'), -12, 12, [0, 0, 0]), 'axis': [round(a / n, 4) for a in ax],
+                     'lo': _num(pp.get('lo'), -360, 360, 0), 'hi': _num(pp.get('hi'), -360, 360, 90),
+                     'group': re.sub(r'[^a-z]', '', pn.split('_')[0]) or pn, 'radius': _num(pp.get('radius'), 0.02, 5, 0.3)}
+    for s in (spec.get('shapes') or [])[:lim['shapes']]:
+        if not isinstance(s, dict) or s.get('s') not in SHAPES:
+            continue
+        q = {'s': s['s'], 'at': _v3(s.get('at'), -12, 12, [0, 0.5, 0]), 'size': _v3(s.get('size'), 0.005, 12, [0.3, 0.3, 0.3]),
+             'rot': _v3(s.get('rot'), -360, 360, [0, 0, 0]), 'color': _hex(s.get('color')), 'rough': round(_num(s.get('rough'), 0.05, 1, 0.55), 2),
+             'metal': round(_num(s.get('metal'), 0, 1, 0), 2)}
+        if s.get('glow'):
+            q['glow'] = round(_num(s.get('glow'), 0, 3, 1), 2)
+        if s.get('part') in parts:
+            q['part'] = s['part']
+        shapes.append(q)
+    if len(shapes) < 3:
+        return None, 'make needs at least 3 shapes (a real object has parts: body, trim, handle...)'
+    if len({(q['color'], q['rough'], q['metal']) for q in shapes}) < 2:
+        return None, 'make needs at least 2 materials (colour/rough/metal): never one flat colour'
+    lo = [min(q['at'][i] - q['size'][i] / 2 for q in shapes) for i in range(3)]
+    hi = [max(q['at'][i] + q['size'][i] / 2 for q in shapes) for i in range(3)]
+    if lo[1] < -0.05:   # stand it on the floor
+        for q in shapes:
+            q['at'][1] = round(q['at'][1] - lo[1], 3)
+        for p in parts.values():
+            p['pivot'][1] = round(p['pivot'][1] - lo[1], 3)
+        hi[1] -= lo[1]
+        lo[1] = 0
+    size = tuple(round(hi[i] - lo[i], 3) for i in range(3))
+    what = str(spec.get('what') or mid.replace('_', ' '))[:120]
+    words = [w for w in re.findall(r'[a-z]+', (str(spec.get('words') or '') + ' ' + mid.replace('_', ' ')).lower()) if len(w) > 2][:12]
+    return {'id': mid, 'what': what, 'words': words, 'by': _director(), 'shapes': shapes, 'parts': parts}, size
+
+
+def register_made(spec, size, save=True):
+    """add a made model to this run's library (MODEL_INDEX, sizes, words, parts) and keep it for later videos"""
+    name = 'made/' + spec['id']
+    MADE[name] = spec
+    MODEL_INDEX[name] = name
+    MODEL_SIZE[name] = (size[0], size[1], size[2])
+    ASSETS[name] = {'name': name, 'words': spec['words'], 'what': spec['what']}
+    if spec['parts']:
+        PARTS[name] = [{'name': k, 'kind': v['kind'], 'group': v['group'], 'range': [v['lo'], v['hi']]} for k, v in spec['parts'].items()]
+    if save and os.environ.get('KIT_MADE_DIR'):
+        d = pathlib.Path(os.environ['KIT_MADE_DIR'])
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{spec['id']}.json").write_text(json.dumps({**spec, 'size': size}, indent=1, ensure_ascii=False), encoding='utf-8')
+    return name
+
+
+def load_made(d):
+    """register every kept made model of a folder (the bot: data/made_models; the skill: library/assets/made)"""
+    d = pathlib.Path(d)
+    for f in sorted(d.glob('*.json')) if d.exists() else []:
+        try:
+            spec = json.loads(f.read_text(encoding='utf-8'))
+            register_made(spec, tuple(spec['size']), save=False)
+        except (ValueError, KeyError, TypeError):
+            pass
+
+
+for _d in MADE_DIRS:
+    load_made(_d)
 
 
 # ---- what the narration NAMES is what we see (free models add "anything anywhere"): a prop needs a word of its scene
@@ -342,6 +479,52 @@ class Plan:
             seen[who] = role
             self.cast[role] = who
 
+    def _act_sec(self, bi, at, where):
+        """an act's time in voice seconds: 'start', seconds into the prop's beat, or 'word:X' in any beat of its scene"""
+        b = self.beats[bi]
+        if at in (None, 'start', 0):
+            return b['start']
+        if isinstance(at, (int, float)):
+            return b['start'] + max(0.0, float(at))
+        m = re.fullmatch(r'word:(.+?)(?:#(\d+))?', str(at).strip())
+        if m:
+            n = int(m.group(2) or 1)
+            for j in range(bi, len(self.beats)):
+                if self.scene[j] != self.scene[bi]:
+                    break
+                hits = [x for x in self.beats[j]['words'] if norm(x[0]) == norm(m.group(1))]
+                if len(hits) >= n:
+                    return hits[n - 1][1]
+        self.warn(where, f'act time {at!r} is not a word of this scene: it starts with the scene')
+        return b['start']
+
+    def _pose(self, bi, acts, scale, where):
+        """a prop's acts -> Model.tsx pose {key: [[set frame expr, value], ...]} + the drive range (world metres)"""
+        t0, name = self.beats[bi]['start'], beat_name(bi)
+        keys, cur, busy, path = {}, {}, {}, [0.0, 0.0]
+        for a in sorted(acts, key=lambda a: self._act_sec(bi, a.get('at'), where)):
+            sec = self._act_sec(bi, a.get('at'), where)
+            if a['do'] == 'drive':
+                ch = {'drive': (cur.get('drive', 0.0) + a['m'] / max(scale, 0.05), min(5.0, max(0.8, abs(a['m']) / 2.2)))}
+            elif a['do'] == 'aim':
+                ch = {'turret': (a['deg'], 1.2), 'barrel': (a['pitch'], 0.8)}
+            elif a['do'] in ('open', 'close'):
+                ch = {a['part']: (1.0 if a['do'] == 'open' else 0.0, 0.8)}
+            elif a['do'] == 'turn':
+                ch = {a['part']: (a['deg'], 1.0)}
+            else:   # spin: from its time to the end of the scene at rps turns per second (spin-up over 1 s)
+                end = max(self.beats[j]['end'] for j in range(len(self.beats)) if self.scene[j] == self.scene[bi])
+                ch = {a['part']: (cur.get(a['part'], 0.0) + a['rps'] * max(0.5, end - sec), max(1.0, end - sec))}
+            for k, (v, dur) in ch.items():
+                s0 = max(sec, busy.get(k, -1e9))     # an act on a part that is still moving waits for it
+                f0, f1 = round((s0 - t0) * 30), round((s0 + dur - t0) * 30)
+                keys.setdefault(k, [[0, cur.get(k, 0.0)]]).extend([[f0, cur.get(k, 0.0)], [f1, round(v, 3)]])
+                cur[k], busy[k] = v, s0 + dur
+                if k == 'drive':
+                    path = [min(path[0], v * scale), max(path[1], v * scale)]
+        pose = {k: [[f"S('{name}') + {f}", v] for f, v in kv] for k, kv in keys.items()}
+        return pose, path
+
     def check_props(self):
         """props belong to their scene (the run of beats at one spot): from its first beat to the cut away"""
         names = set()
@@ -397,6 +580,19 @@ class Plan:
                         'live': self.scene_span(self.scene[bi]),
                     }
                 )
+                acts = [a for a in (pr.get('act') or []) if isinstance(a, dict) and a.get('do') in ACT_DO]
+                if acts:
+                    pose, path = self._pose(bi, acts, float(pr.get('scale', 1)), where)
+                    P = self.props[-1]
+                    P['pose'], P['path'] = pose, path
+                    if path != [0.0, 0.0]:   # a driving prop: its solid and camera target cover the whole road it drives
+                        dx, dz = math.cos(ry), -math.sin(ry)
+                        mid, run = (path[0] + path[1]) / 2, path[1] - path[0]
+                        P['c'] = [round(P['p'][0] + dx * mid, 3), round(P['p'][2] + dz * mid, 3)]
+                        P['foot'] = (P['foot'][0] + abs(dx) * run, P['foot'][1], P['foot'][2] + abs(dz) * run)
+                        P['size'] = (P['size'][0] + abs(dx) * run, P['size'][1], P['size'][2] + abs(dz) * run)
+                if model.startswith('made/'):
+                    self.props[-1]['spec'] = MADE[model]
 
     def stage_beat(self, bi, beat):
         where0, out, here = f'beat {bi + 1}', [], {}
@@ -695,7 +891,7 @@ export function stage(f: number): Stage {{
 
     def _takes(self, takes, flashes, kicks):
         props = ',\n  '.join(
-            f"{p['name']}: [[{p['p'][0]}, {round(p['y0'] + p['size'][1] / 2, 3)}, {p['p'][2]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
+            f"{p['name']}: [[{p.get('c', p['p'])[0]}, {round(p['y0'] + p['size'][1] / 2, 3)}, {p.get('c', [0, p['p'][2]])[-1]}], [{round(p['size'][0] / 2, 3)}, {round(p['size'][1] / 2, 3)}, {round(p['size'][2] / 2, 3)}]]"
             for p in self.props
         )
         tk = ',\n  '.join(f"{{name: '{t['name']}', why: {json.dumps(t['why'])}, keys: [\n    " + ',\n    '.join(t['keys']) + ']}' for t in takes)
@@ -732,11 +928,15 @@ export const FLASHES: Flash[] = [{', '.join(flashes)}];
         th = [p for p in self.props if p['model'].startswith('thing/')]
         md = [p for p in self.props if not p['model'].startswith('thing/')]
         at = lambda p: [p['p'][0], p['y0'], p['p'][2]]
-        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, {_live(p)}}}" for p in md)
+        pose_ts = lambda pz: '{' + ', '.join(json.dumps(k) + ': [' + ', '.join(f'[{f}, {v}]' for f, v in kv) + ']' for k, kv in pz.items()) + '}'
+        extra = lambda p: (f", pose: {pose_ts(p['pose'])}" if p.get('pose') else '') + (
+            f", spec: {json.dumps(p['spec'], ensure_ascii=False)}" if p.get('spec') else '')
+        ms = ',\n  '.join(f"{{name: '{p['model']}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}{extra(p)}, {_live(p)}}}" for p in md)
         ts = [
             f"{{kind: '{p['model'][6:]}', p: {at(p)}, ry: {round(p['ry'], 3)}, s: {p['s']}, seed: {i + 1}"
             + (f", color: {json.dumps(p['color'])}" if p.get('color') else '')
             + (f", label: {json.dumps(p['label'])}" if p.get('label') else '')
+            + extra(p)
             + f", {_live(p)}}}"
             for i, p in enumerate(th)
         ]
@@ -779,7 +979,7 @@ const HELD: HeldP[] = [   // hand-overs: the item rides the giver's hand, then t
 const PLACES: string[] = {json.dumps(places)};
 {("const WX: [number, string][] = [" + wx_ts + "];   // beat weather (outdoor beats only), old frames" + chr(10) + "const wx = (f: number) => { let k = ''; for (const [s, w] of WX) if (f >= s) k = w; return k; };" + chr(10)) if wx else ''}type P = {{d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod}};
 export const SetBefore: React.FC<P> = ({{d, f, st, cam, vel, tod}}) => (<>
-  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}}{' weather={!!wx(f)}' if wx else ''} />{'{wx(f) ? <Fx kind={wx(f) as FxKind} f={f} origin={[cam.x, cam.y + 2, cam.z]} /> : null}' if wx else ''}<Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} />
+  {town_jsx}<Places names={{PLACES}} tod={{tod}} f={{f}} cam={{cam}}{' weather={!!wx(f)}' if wx else ''} />{'{wx(f) ? <Fx kind={wx(f) as FxKind} f={f} origin={[cam.x, cam.y + 2, cam.z]} /> : null}' if wx else ''}<Models list={{MODELS.filter((m) => f >= m.f0 && f < m.f1)}} f={{f}} /><Things list={{THINGS.filter((m) => f >= m.f0 && f < m.f1)}} f={{f}} />
   <Held list={{HELD}} f={{f}} people={{st.people as any}} cam={{cam}} vel={{vel}} />
 </>);
 export const SetAfter: React.FC<P> = () => null;
@@ -820,8 +1020,8 @@ export const STYLE = '{'reel' if self.plan.get('style') == 'reel' else 'kit'}';
         town, places = self._spots_used()
         town, places = 'true' if town else 'false', json.dumps(places)
         boxes = ',\n  '.join(
-            f"[{p['p'][0] - p['foot'][0] / 2:.3f}, {p['p'][0] + p['foot'][0] / 2:.3f}, 0, {p['foot'][1]:.3f}, "
-            f"{p['p'][2] - p['foot'][2] / 2:.3f}, {p['p'][2] + p['foot'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]"
+            f"[{p.get('c', p['p'])[0] - p['foot'][0] / 2:.3f}, {p.get('c', p['p'])[0] + p['foot'][0] / 2:.3f}, 0, {p['foot'][1]:.3f}, "
+            f"{p.get('c', [0, p['p'][2]])[-1] - p['foot'][2] / 2:.3f}, {p.get('c', [0, p['p'][2]])[-1] + p['foot'][2] / 2:.3f}, 'prop {p['name']}', [{_live(p, False)}]]"
             for p in self.props
         )
         return f"""// GENERATED by engine/tools/plan.py from plan.json: solids for the checkers (town + the plan's props) and gate waivers.
@@ -900,6 +1100,53 @@ def _nearest_free(want, taken, allowed=None):
     wx, wz = SLOTS.get(want, (0, 0))
     free = [k for k in (allowed or SLOTS) if k not in taken]
     return min(free, key=lambda k: (math.hypot(SLOTS[k][0] - wx, SLOTS[k][1] - wz), FREE_ORDER.index(k))) if free else None
+
+
+ACT_DO = ('drive', 'aim', 'open', 'close', 'spin', 'turn')
+
+
+def _acts(acts, model, fix, where):
+    """clean a prop's `act` list against the parts its model really has (PARTS) -> [{do, at, ...}]"""
+    parts = PARTS.get(model) or []
+    names = {p['name']: p for p in parts}
+    groups = {}
+    for p in parts:
+        groups.setdefault(p['group'], []).append(p)
+    out = []
+    for k, a in enumerate(acts if isinstance(acts, list) else [acts]):
+        w = f'{where} act {k + 1}'
+        if not isinstance(a, dict) or a.get('do') not in ACT_DO:
+            fix(w, f'act {a!r}: "do" must be one of {", ".join(ACT_DO)}: dropped')
+            continue
+        do, at = a['do'], a.get('at', 'start')
+        if do == 'drive':
+            if not (groups.get('wheel') or groups.get('track')):
+                fix(w, f'{model} has no wheels or tracks: drive dropped')
+                continue
+            out.append({'do': do, 'at': at, 'm': round(_num(a.get('m', 3), -6, 6, 3), 2)})
+        elif do == 'aim':
+            if not (groups.get('turret') or groups.get('barrel')):
+                fix(w, f'{model} has no turret or barrel: aim dropped')
+                continue
+            out.append({'do': do, 'at': at, 'deg': round(_num(a.get('deg', 0), -180, 180, 0), 1), 'pitch': round(_num(a.get('pitch', 0), -15, 45, 0), 1)})
+        else:
+            kinds = {'open': ('hinge', 'slide'), 'close': ('hinge', 'slide'), 'spin': ('spin',), 'turn': ('turn',)}[do]
+            want = str(a.get('part') or {'open': 'door', 'close': 'door'}.get(do, ''))
+            hit = [p for p in ([names[want]] if want in names else groups.get(want, [])) if p['kind'] in kinds]
+            if not hit:
+                cand = [p for p in parts if p['kind'] in kinds and not (do == 'spin' and p['group'] == 'wheel')]
+                if not cand:
+                    fix(w, f'{model} has no part to {do}' + (f' (parts: {", ".join(names)})' if names else '') + ': dropped')
+                    continue
+                fix(w, f'part {want!r} -> {cand[0]["name"]}' if want else f'{do} part -> {cand[0]["name"]}')
+                want = cand[0]['name']
+            q = {'do': do, 'at': at, 'part': want}
+            if do == 'spin':
+                q['rps'] = round(_num(a.get('rps', 3), 0.1, 20, 3), 2)
+            if do == 'turn':
+                q['deg'] = round(_num(a.get('deg', 45), -360, 360, 45), 1)
+            out.append(q)
+    return out
 
 
 def _model(name):
@@ -1033,9 +1280,24 @@ def normalize(plan, beats):
             where = f'{where0} prop {j + 1}'
             if pr.get('thing') and not pr.get('model'):
                 pr = {**pr, 'model': 'thing/' + str(pr['thing'])}
+            if isinstance(pr.get('make'), dict):  # the library has no such model: the director makes one (logged first)
+                spec, size = made_spec(pr['make'], fix, where)
+                asked = (pr['make'].get('what') or pr['make'].get('id') or pr.get('model') or '?') if isinstance(pr['make'], dict) else '?'
+                if spec and 'made/' + spec['id'] in MODEL_INDEX and 'made/' + spec['id'] not in MADE:
+                    spec = None
+                    size = 'its id is a library model: use "model" instead'
+                log_missing(asked, ('made/' + spec['id']) if spec else f'make failed: {size}', where)
+                if spec:
+                    pr = {**pr, 'model': register_made(spec, size)}
+                    fix(where, f'made {pr["model"]} ({len(spec["shapes"])} shapes, {len(spec["parts"])} parts): reuse it by name next time')
+                elif not pr.get('model'):
+                    fix(where, f'make: {size}: dropped')
+                    continue
             model = _model(pr.get('model'))
+            if pr.get('model') not in MODEL_INDEX and not str(pr.get('model', '')).startswith('made/'):
+                log_missing(pr.get('model'), model or 'dropped', where)   # a miss, even when a near name is found
             if not model:
-                fix(where, f'unknown model {pr.get("model")!r}: dropped')
+                fix(where, f'unknown model {pr.get("model")!r}: dropped (no library model: give "make" to build one)')
                 continue
             if model != pr.get('model'):
                 fix(where, f'model {pr.get("model")!r} -> {model}')
@@ -1093,6 +1355,10 @@ def normalize(plan, beats):
             prop_at.setdefault(scene_of[i], {})[slot] = name
             prop_names.add(name)
             q = {'name': name, 'model': model, 'at': slot, 'turn': turn, 'scale': scale}
+            if pr.get('act'):
+                q['act'] = _acts(pr['act'], model, fix, where)
+            if model.startswith('made/'):
+                q['make'] = {k: v for k, v in MADE[model].items() if k != 'by'}   # the spec travels with the plan (re-runs, rescue rounds)
             if model.startswith('thing/'):
                 if pr.get('color'):
                     q['color'] = str(pr['color'])[:16]
@@ -1428,6 +1694,9 @@ def write(files, vdir):
 
 
 if __name__ == '__main__':
+    # a Claude session using the skill by hand: misses go to the skill's own log, made models stay in the library
+    os.environ.setdefault('KIT_MISSING_LOG', str(SKILL / 'library' / 'assets' / 'MISSING.jsonl'))
+    os.environ.setdefault('KIT_MADE_DIR', str(SKILL / 'library' / 'assets' / 'made'))
     plan_path, vdir = sys.argv[1], sys.argv[2]
     files, problems, warnings = compile_plan(json.loads(pathlib.Path(plan_path).read_text(encoding='utf-8')), vdir)
     for w in warnings:

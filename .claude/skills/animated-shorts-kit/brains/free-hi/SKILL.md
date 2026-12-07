@@ -29,7 +29,7 @@ DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi 
    Light: day→`day`, golden→`golden`, dusk→`dusk`, night→`night`, snow→`snow_day` + `"weather": "snow"` (snow at night→`moon_snow`),
    interior→`interior`, tech→`tech_white`, city_night→`neon_night`, storm→`storm`, space→`space`, fire/explosion/burning→`fire`, festive→`festive_night`.
    At most 3 lights per video; change light only on a new spot.
-4. Props: 1-3 per beat, ONLY `thing/<kind>` or `blend/<id>` from the MENU row of the beat's scene type. The line must
+4. Props: 1-3 per beat, ONLY `thing/<kind>` or `blend/<id>` (or a made model, rule 11) from the MENU row of the beat's scene type. The line must
    say the prop. Indian things first when the story is in India: thela, tempo, auto_rickshaw, charpai, matka, tandoor,
    chai_glass, garland, rangoli, pooja_shelf, almirah, gas_stove, steel_rack, sweets_counter, kadhai.
    Thing colour = a variant word from LIBRARY.md only (e.g. auto_rickshaw: green yellow black).
@@ -39,6 +39,13 @@ DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi 
 7. People 1-3 per beat; expressions only: happy smug shock angry sad tired proud worried grin; one action per verb.
 8. Screen labels / signs: Roman Hinglish, ≤ 14 characters ("CHAI SAMOSA", "PLATFORM 2"). Never Devanagari on screen.
 9. No weather indoors; never mix snow with autumn/summer props.
+10. ACT (real models): a prop may `act` on its line's word: `drive` (vehicles: they move, wheels/tracks roll), `aim`
+   (tank turret, gun barrel), `open`/`close` (door, lid, hatch), `spin` (rotor, propeller, fan). Only parts the model's
+   ASSETS.json `parts` lists; at most 2 acts per prop.
+11. MAKE only when NO menu id and NO thing kind is what the line names. First the code logs the miss; then add `make`
+   (09_PLAN_FORMAT v2) with 8-40 shapes: body, trim, handle and details, real sizes in metres (a kettle 0.25 m tall,
+   a door 2 m), 2+ materials (colour + rough/metal; metal parts metal 0.8+), its moving parts (lid, door) in `parts`.
+   Never make what the library has. Later beats reuse it as `"model": "made/<id>"`.
 <!-- /packet -->
 
 <!-- packet:reel_menu -->

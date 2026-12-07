@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from . import blender_render, branding, casting, farm, freellm, sound
-from .common import KIT, log, run
+from .common import DATA, KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
 MISTAKES = KIT / "references" / "11_MISTAKES.md"
@@ -562,6 +562,7 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
     def attempt(p, who):
         nonlocal n
         n += 1
+        os.environ["KIT_DIRECTOR"] = who.split(":")[0]  # plan.py: free models make models inside tighter limits
         p = branding.force_outro_beat(p, script)  # the follow outro is always the same fixed beat
         p, notes, block = cast_check(cfg, p, script, offline)
         if notes or block:  # the job log is the only proof the casting ran (artifacts are not always reachable)
@@ -766,6 +767,11 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
     vdir = setup_video(vid, script, timeline, voice_wav)
     beats = planc.read_timeline(vdir)
     offline = plan is not None
+    if not offline:  # owner rule: every library miss is logged (data/, saved by save_state.sh); made models are kept for reuse
+        os.environ["KIT_MISSING_LOG"] = str(DATA / "missing_models.jsonl")
+        os.environ["KIT_MADE_DIR"] = str(DATA / "made_models")
+        os.environ["KIT_VIDEO_ID"] = work.name
+        planc.load_made(DATA / "made_models")
     budget = None  # FreeLLMAPI: directs when studio.director is freellm, and judges (free vision) either way
     if not offline and freellm.configured(cfg):
         try:

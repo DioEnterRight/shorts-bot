@@ -48,3 +48,7 @@ the measured reference numbers, the DO / DO NOT rules and the JSON templates for
 2. The picture shows what the narrator says, where it says it, with the right number of people and the named object.
 3. Code checks first (validators, gates, `validate_render.py`); the judge model only judges what code cannot see.
 4. The user is the final judge.
+5. Models are real (`blender/PARTS.md`): interiors behind real openings, every movable part a pivoted part (doors, lids,
+   hatches), and they animate like the real thing (props `act`: drive, aim, open, spin). A model the library lacks is
+   logged first (`data/missing_models.jsonl` / `library/assets/MISSING.jsonl`), then made (props `make`, or a Blender
+   generator in a Claude session). Claude has wide freedom; free models follow the stricter rules in `brains/free-*`.
