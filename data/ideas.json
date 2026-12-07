@@ -2019,6 +2019,24 @@
       "video_id": "20261207-025504-en-anchor-pricing-and-the-decoy",
       "status": "produced",
       "created": "2026-12-07T04:46+05:30"
+    },
+    {
+      "canonical_en": "The psychology of why we overspend when using digital wallets vs cash",
+      "question": "Why does spending $50 on your phone feel like nothing, but handing over $50 in cash feels like a tragedy?",
+      "hook": "You feel a physical pinch when you hand over cash, but your phone is a silent thief.",
+      "angle": "Explains the 'pain of paying' neuro-psychology in the era of contactless payments.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-044850-en-the-pain-of-paying-cash-vs-p",
+      "status": "produced",
+      "created": "2026-12-07T06:19+05:30"
     }
   ],
   "backlog": [
@@ -2471,43 +2489,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "The psychology of why we overspend when using digital wallets vs cash",
-      "title": "Why Your Phone Makes You Poor",
-      "question": "Why does spending $50 on your phone feel like nothing, but handing over $50 in cash feels like a tragedy?",
-      "hook": "You feel a physical pinch when you hand over cash, but your phone is a silent thief.",
-      "angle": "Explains the 'pain of paying' neuro-psychology in the era of contactless payments.",
-      "why_care": "It changes how the viewer views their own spending habits instantly.",
-      "payoff": "The screen doesn't show you the money leaving, because if it did, you'd never press 'buy'.",
-      "visual_moments": [
-        "A brain scan showing the 'pain' center lighting up with cash vs digital",
-        "A person tapping a phone and seeing a digital number drop without feeling the weight of the coins",
-        "A pile of physical coins shrinking vs a digital progress bar"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Money Psychology",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "the_experiment",
-        "hook": "you_did_this",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Prelec and Loewenstein (1998) MIT study on the 'pain of paying'.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-06T18:26+05:30"
     },
     {
       "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
