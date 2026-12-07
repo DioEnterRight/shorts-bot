@@ -363,6 +363,7 @@ GATE_HELP = {
     "CROP": "a face is cut by the frame: bigger size or other angle",
     "OCCL": "a face is hidden behind something: other angle, a higher camera or other slots",
     "FGBLOCK": "someone in front covers the subject: other angle or slots",
+    "EMPTY": "nobody is in the frame: frame a person (arms:X, not a lone hand:X); a prop close-up only as a held key",
 }
 
 # deterministic camera repairs, tried in order, each from the director's original key:
@@ -426,6 +427,25 @@ def _move_person(plan, beat, person, tries, bn):
     return bool(nxt)
 
 
+def _insert(key):
+    """a key framing only props and / or a hand: nobody's head, shoulders or hips need be in it"""
+    return bool(key["on"]) and all(str(x).startswith(("prop:", "hand:")) for x in key["on"])
+
+
+def _show_person(key, beat):
+    """EMPTY (nobody in frame for >= 8 frames) next to an insert: no camera variation helps (2026-12-06 Makes: the
+    count stayed flat until a director call). The insert frames its person too: hand:X -> arms:X (X's head and both
+    hands), props -> + the beat's first person. -> True when the key changed"""
+    on = [("arms:" + x[5:]) if str(x).startswith("hand:") else x for x in key["on"]]
+    if on == key["on"]:
+        if not beat["people"]:
+            return False
+        on = [*key["on"], beat["people"][0]["role"]]
+    key["on"] = on
+    key["height"] = min(key.get("height", 4), 45)  # a top-down prop insert (up to 80) cannot hold a person
+    return True
+
+
 def autofix(plan, fails, tries, spots, timing=None):
     """change only what failed (hill-climbing, per camera key): each failing key keeps its best state so far (fewest
     failing frames) and the next variation for its main failure is tried on top of that. When a key's variations are
@@ -469,6 +489,16 @@ def autofix(plan, fails, tries, spots, timing=None):
             beat["cut"] = True
             changed = True
             continue
+        emp = next((f for f in fl if f["kind"] == "EMPTY"), None)
+        if emp and ("show", bn, cn) not in tries:  # nobody in frame: the insert at either end of it frames its person too
+            tries[("show", bn, cn)] = True
+            before = beat["camera"][cn - 2] if cn > 1 and emp["key"].endswith("~") else None  # a travel: the key it leaves
+            ins = key if _insert(key) else before if before and _insert(before) else None
+            if ins is not None and _show_person(ins, beat):
+                for k_ in [k_ for k_ in tries if k_[0] in ("n", "best") and k_[1:3] in ((bn, cn), (bn, cn - 1))]:
+                    del tries[k_]
+                changed = True
+                continue
         state = {k: key[k] for k in ("size", "angle", "height", "fov", "on")}
         best = tries.get(("best", bn, cn))
         if best is None or frames < best[0]:
