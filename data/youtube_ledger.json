@@ -667,6 +667,12 @@
       "video_id": "g7UEYkOyuy4",
       "local_id": "20261207-044850-en-the-pain-of-paying-cash-vs-p",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T06:42:58+00:00",
+      "video_id": "ByyKZyQimyg",
+      "local_id": "20261207-072311-en-uk-premium-bonds-and-ernie",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1013,6 +1019,10 @@
     {
       "ts": "2026-12-07T04:09:30+00:00",
       "local_id": "20261207-044850-en-the-pain-of-paying-cash-vs-p"
+    },
+    {
+      "ts": "2026-12-07T06:42:58+00:00",
+      "local_id": "20261207-072311-en-uk-premium-bonds-and-ernie"
     }
   ],
   "attempts": [
@@ -1445,6 +1455,11 @@
       "ts": "2026-12-07T04:09:30+00:00",
       "local_id": "20261207-044850-en-the-pain-of-paying-cash-vs-p",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T06:42:58+00:00",
+      "local_id": "20261207-072311-en-uk-premium-bonds-and-ernie",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1725,5 +1740,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T06:33:10+00:00"
+  "last_reconcile": "2026-12-07T06:42:58+00:00"
 }

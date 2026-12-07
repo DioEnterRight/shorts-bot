@@ -4184,12 +4184,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261207-072311-en-uk-premium-bonds-and-ernie",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-07T08:25+05:30",
       "slot": "2026-12-07 12:00",
       "ig_media_id": "18082691897407368",
       "ig_link": "https://www.instagram.com/reel/Dgoytu8qajC/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ByyKZyQimyg",
+      "yt_state": "posted",
+      "published_at": "2026-12-07T12:13+05:30"
     },
     {
       "id": "20261207-095450-en-airline-overbooking",
