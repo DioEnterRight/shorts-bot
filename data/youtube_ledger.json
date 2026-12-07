@@ -697,6 +697,12 @@
       "video_id": "jt2ckjGWmpI",
       "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T19:07:10+00:00",
+      "video_id": "4Sk3csSzSME",
+      "local_id": "20261207-195516-en-the-trash-king-of-london",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1063,6 +1069,10 @@
     {
       "ts": "2026-12-07T16:39:07+00:00",
       "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr"
+    },
+    {
+      "ts": "2026-12-07T19:07:10+00:00",
+      "local_id": "20261207-195516-en-the-trash-king-of-london"
     }
   ],
   "attempts": [
@@ -1520,6 +1530,11 @@
       "ts": "2026-12-07T16:39:07+00:00",
       "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T19:07:10+00:00",
+      "local_id": "20261207-195516-en-the-trash-king-of-london",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1800,5 +1815,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T18:55:07+00:00"
+  "last_reconcile": "2026-12-07T19:07:10+00:00"
 }

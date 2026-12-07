@@ -4324,12 +4324,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261207-195516-en-the-trash-king-of-london",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-07T20:17+05:30",
       "slot": "2026-12-08 00:00",
       "ig_media_id": "18111658697197022",
       "ig_link": "https://www.instagram.com/reel/DgqFE04zST_/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "4Sk3csSzSME",
+      "yt_state": "posted",
+      "published_at": "2026-12-08T00:37+05:30"
     },
     {
       "id": "20261207-201909-hi-flex-banners-turned-into-mon",
