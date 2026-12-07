@@ -703,6 +703,12 @@
       "video_id": "4Sk3csSzSME",
       "local_id": "20261207-195516-en-the-trash-king-of-london",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T21:22:59+00:00",
+      "video_id": "Ww1dbQPBh2g",
+      "local_id": "20261207-215908-en-sweden-s-heavy-copper-money",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1073,6 +1079,10 @@
     {
       "ts": "2026-12-07T19:07:10+00:00",
       "local_id": "20261207-195516-en-the-trash-king-of-london"
+    },
+    {
+      "ts": "2026-12-07T21:22:59+00:00",
+      "local_id": "20261207-215908-en-sweden-s-heavy-copper-money"
     }
   ],
   "attempts": [
@@ -1535,6 +1545,11 @@
       "ts": "2026-12-07T19:07:10+00:00",
       "local_id": "20261207-195516-en-the-trash-king-of-london",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T21:22:59+00:00",
+      "local_id": "20261207-215908-en-sweden-s-heavy-copper-money",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1815,5 +1830,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T20:59:18+00:00"
+  "last_reconcile": "2026-12-07T21:22:59+00:00"
 }

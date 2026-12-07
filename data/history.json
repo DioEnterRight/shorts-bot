@@ -4383,12 +4383,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261207-215908-en-sweden-s-heavy-copper-money",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-08T01:16+05:30",
       "slot": "2026-12-08 02:24",
       "ig_media_id": "18105539132404459",
       "ig_link": "https://www.instagram.com/reel/DgqV1Jbq_QT/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Ww1dbQPBh2g",
+      "yt_state": "posted",
+      "published_at": "2026-12-08T02:53+05:30"
     }
   ],
   "version": 2,
