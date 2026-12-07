@@ -685,6 +685,12 @@
       "video_id": "gMZHTtKetU0",
       "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T13:58:08+00:00",
+      "video_id": "B65QnNSYjVM",
+      "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1043,6 +1049,10 @@
     {
       "ts": "2026-12-07T11:21:44+00:00",
       "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h"
+    },
+    {
+      "ts": "2026-12-07T13:58:08+00:00",
+      "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win"
     }
   ],
   "attempts": [
@@ -1490,6 +1500,11 @@
       "ts": "2026-12-07T11:21:44+00:00",
       "local_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T13:58:08+00:00",
+      "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1770,5 +1785,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T11:21:44+00:00"
+  "last_reconcile": "2026-12-07T13:58:08+00:00"
 }
