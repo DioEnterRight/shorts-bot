@@ -691,6 +691,12 @@
       "video_id": "B65QnNSYjVM",
       "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T16:39:07+00:00",
+      "video_id": "jt2ckjGWmpI",
+      "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1053,6 +1059,10 @@
     {
       "ts": "2026-12-07T13:58:08+00:00",
       "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win"
+    },
+    {
+      "ts": "2026-12-07T16:39:07+00:00",
+      "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr"
     }
   ],
   "attempts": [
@@ -1505,6 +1515,11 @@
       "ts": "2026-12-07T13:58:08+00:00",
       "local_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T16:39:07+00:00",
+      "local_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1785,5 +1800,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T16:23:24+00:00"
+  "last_reconcile": "2026-12-07T16:39:07+00:00"
 }
