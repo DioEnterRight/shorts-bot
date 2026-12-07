@@ -251,6 +251,45 @@ def test_a_face_behind_a_prop_looks_over_it_then_moves_the_person():
     assert plan["beats"][0]["people"][0]["at"] not in ("left", "front_left")  # tries used up: the vendor steps aside
 
 
+def test_nobody_in_frame_next_to_an_insert_frames_its_person():
+    """EMPTY (2026-12-06 Makes: the count stayed flat through every camera try, then a director call): a held hand
+    close-up frames the person's gesture box; a travel into a prop insert frames the beat's person with the prop; a
+    travel out of one puts the person into the insert it leaves. Once per key, then the camera tries as before."""
+
+    def plan(cams):
+        return {
+            "cast": {"shopper": "shopper"},
+            "beats": [
+                {
+                    "spot": "grocery_inside",
+                    "people": [{"role": "shopper", "at": "far_right"}],
+                    "props": [{"name": "basket", "model": "thing/basket", "at": "back_left"}],
+                    "camera": [{"at": "start", "size": "MCU", "angle": 10, "height": 6, "fov": 40, **c} for c in cams],
+                }
+            ],
+        }
+
+    def empty(key, cam):
+        return {"kind": "EMPTY", "key": key, "beat": 1, "cam": cam, "n": 28, "f0": 284, "f1": 338, "msg": "nobody in frame (1 people in the beat)"}
+
+    held = plan([{"on": ["shopper"]}, {"on": ["hand:shopper"]}])
+    tries = {}
+    assert studio.autofix(held, [empty("b031", 2)], tries, planc.SPOTS)
+    assert held["beats"][0]["camera"][1]["on"] == ["arms:shopper"]
+    studio.autofix(held, [empty("b031", 2)], tries, planc.SPOTS)  # still empty: the camera variations take over
+    assert held["beats"][0]["camera"][1]["on"] == ["arms:shopper"]
+    into = plan([{"on": ["shopper"]}, {"on": ["prop:basket"], "height": 60}])
+    assert studio.autofix(into, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert into["beats"][0]["camera"][1]["on"] == ["prop:basket", "shopper"] and into["beats"][0]["camera"][1]["height"] == 45
+    out = plan([{"on": ["prop:basket"], "height": 60}, {"on": ["shopper"]}])
+    assert studio.autofix(out, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert out["beats"][0]["camera"][0]["on"] == ["prop:basket", "shopper"] and out["beats"][0]["camera"][1]["on"] == ["shopper"]
+    people = plan([{"on": ["shopper"]}, {"on": ["shopper"]}])  # no insert: nothing to give a person, the camera tries run
+    assert studio.autofix(people, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert all(k["on"] == ["shopper"] for k in people["beats"][0]["camera"])
+    assert "EMPTY" in studio.GATE_HELP
+
+
 def test_the_log_names_the_failing_gate_kinds():
     """the autofix and repair-round log lines say which checks failed, so a rise in repair rounds can be traced (M61)"""
     fails = [

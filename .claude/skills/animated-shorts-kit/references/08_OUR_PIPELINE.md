@@ -11,7 +11,7 @@ slot of config.yaml `schedule:` (now: every hour from 00:30, English, 09:30 Hind
 | voice + word timings | Gemini Flash TTS (one request, cut back into lines at the pauses that fit each line's share of the words; word times estimated; a line off its share = fallback), else edge-tts (real word timings), else Kokoro | `pipeline/voice.py`, `pipeline/gemini_tts.py` |
 | timeline.ts | code (kit `timeline.py`) | `pipeline/studio.py` |
 | shot plan (director) | FreeLLMAPI free model (`studio.director`), Claude when it is not running | `09_PLAN_FORMAT.md` |
-| repairs, cheapest first | 1. `plan.py` normalizer fixes mistakes 2. `studio.autofix` climbs camera variations / moves people (no model) 3. glitches of <= `waive_max` checked frames are waived in GATE_WAIVERS with a reason 4. the director gets what is left (`repair_rounds`) 5. Claude `rescue_model` takes over (`rescue_rounds`) 6. only then the 2D engine | `pipeline/studio.py` |
+| repairs, cheapest first | 1. `plan.py` normalizer fixes mistakes 2. `studio.autofix` climbs camera variations / moves people / frames the person of an insert next to an empty frame (no model) 3. glitches of <= `waive_max` checked frames are waived in GATE_WAIVERS with a reason 4. the director gets what is left (`repair_rounds`) 5. Claude `rescue_model` takes over (`rescue_rounds`) 6. only then the 2D engine | `pipeline/studio.py` |
 | compile + gates | code (`plan.py`, kit `gates.ts`) | `code/src/engine/` |
 | preview, contact sheets, judge, one fix round | Remotion + `sheet.py` + the director's model (FreeLLMAPI vision or Claude) | `10_JUDGE.md` |
 | Hindi captions | Claude writes a Roman Hinglish `caption` per line; the studio lays it on the voice timings | `prompts/lang_hi.md` |
