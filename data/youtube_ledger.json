@@ -655,6 +655,12 @@
       "video_id": "87cb5SlF0rE",
       "local_id": "20261207-000932-en-little-trees-car-freshener",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-07T02:07:04+00:00",
+      "video_id": "r8D-B9TyFis",
+      "local_id": "20261207-025504-en-anchor-pricing-and-the-decoy",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -993,6 +999,10 @@
     {
       "ts": "2026-12-06T23:33:14+00:00",
       "local_id": "20261207-000932-en-little-trees-car-freshener"
+    },
+    {
+      "ts": "2026-12-07T02:07:04+00:00",
+      "local_id": "20261207-025504-en-anchor-pricing-and-the-decoy"
     }
   ],
   "attempts": [
@@ -1415,6 +1425,11 @@
       "ts": "2026-12-06T23:33:14+00:00",
       "local_id": "20261207-000932-en-little-trees-car-freshener",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-07T02:07:04+00:00",
+      "local_id": "20261207-025504-en-anchor-pricing-and-the-decoy",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1695,5 +1710,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-07T01:55:02+00:00"
+  "last_reconcile": "2026-12-07T02:07:04+00:00"
 }
