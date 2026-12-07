@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -84,7 +85,10 @@ def run(cmd, check=True, capture=False, **kw):
     """Run a command. Prints it (minus long args) for the log."""
     short = " ".join(str(c) if len(str(c)) < 120 else str(c)[:60] + "..." for c in cmd)
     log(f"$ {short}")
-    res = subprocess.run([str(c) for c in cmd], check=False, text=True, capture_output=capture, **kw)
+    args = [str(c) for c in cmd]
+    if os.name == "nt":  # Windows only: npx / npm are .cmd shims that CreateProcess cannot find by bare name
+        args[0] = shutil.which(args[0]) or args[0]
+    res = subprocess.run(args, check=False, text=True, capture_output=capture, **kw)
     if check and res.returncode != 0:
         if capture:
             print(redact(res.stdout[-4000:] if res.stdout else ""), redact(res.stderr[-4000:] if res.stderr else ""))
