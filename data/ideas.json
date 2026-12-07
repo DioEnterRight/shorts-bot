@@ -2109,6 +2109,24 @@
       "video_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
       "status": "produced",
       "created": "2026-12-07T19:04+05:30"
+    },
+    {
+      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
+      "question": "How did a man turn London's discarded broken glass into a massive business?",
+      "hook": "He hired a dozen horse carriages to haul away the broken glass people threw at his head.",
+      "angle": "The story of an early recycler who turned massive glass refuse into a valuable manufacturing supply chain, proving trash is just misplaced resource.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-195516-en-the-trash-king-of-london",
+      "status": "produced",
+      "created": "2026-12-07T20:17+05:30"
     }
   ],
   "backlog": [
@@ -2501,36 +2519,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
-      "title": "The Trash King of London",
-      "question": "How did a man turn London's discarded broken glass into a massive business?",
-      "hook": "He hired a dozen horse carriages to haul away the broken glass people threw at his head.",
-      "angle": "The story of an early recycler who turned massive glass refuse into a valuable manufacturing supply chain, proving trash is just misplaced resource.",
-      "why_care": "It teaches the concept of circular economy and seeing value in waste before anyone else.",
-      "payoff": "The people who paid him to take their trash had to buy it back from him as shiny new wine bottles.",
-      "visual_moments": [
-        "Angry residents throwing broken bottles out of windows at a man who is happily holding a wooden basket to catch them.",
-        "A huge kiln melting the jagged shards into a beautiful glowing stream of liquid glass.",
-        "A wealthy gentleman buying a bottle of expensive wine, not realizing he's holding his own recycled trash."
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "The Garbage Kings",
-      "hook_type": "story",
-      "research_basis": "Early industrial recycling history and the emergence of scavengers turned industrialists.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",

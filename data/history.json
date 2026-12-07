@@ -4293,6 +4293,32 @@
       "tag": "vid-20261207-165512-en-fraction-of-a-cent-on-gas-pr",
       "status": "queued",
       "created": "2026-12-07T19:04+05:30"
+    },
+    {
+      "id": "20261207-195516-en-the-trash-king-of-london",
+      "title": "The Trash King of London",
+      "topic": "The Trash King of London",
+      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "He hired a dozen carriages to haul away the glass people threw at him.",
+      "duration": 63.07,
+      "storyboard": "claude",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 8 camera 1 (33.9-34.9 s): OCCL x34: prop:sand behind facade THE OKLAHOMA NEWS (a face is hidden behind something: other angle, a higher camera or other slots)']",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261207-195516-en-the-trash-king-of-london",
+      "status": "queued",
+      "created": "2026-12-07T20:17+05:30"
     }
   ],
   "version": 2,
