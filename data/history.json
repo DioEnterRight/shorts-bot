@@ -4226,6 +4226,32 @@
       "yt_video_id": "kZ650MKBVJc",
       "yt_state": "posted",
       "published_at": "2026-12-07T14:49+05:30"
+    },
+    {
+      "id": "20261207-125551-en-the-wire-man-who-outlasted-h",
+      "title": "The Man Who Strung Wire Across a Wilderness",
+      "topic": "The Wire Man Who Outlasted His Rivals",
+      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Everyone laughed at the man who wanted to hang one wire across a wilderness.",
+      "duration": 60.35,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261207-125551-en-the-wire-man-who-outlasted-h",
+      "status": "queued",
+      "created": "2026-12-07T14:49+05:30"
     }
   ],
   "version": 2,

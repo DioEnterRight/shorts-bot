@@ -2073,6 +2073,24 @@
       "video_id": "20261207-095450-en-airline-overbooking",
       "status": "produced",
       "created": "2026-12-07T11:44+05:30"
+    },
+    {
+      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
+      "question": "Why did a man spend his fortune buying snapped wires after a war?",
+      "hook": "He bought thousands of miles of broken wires that everyone else was throwing into trenches.",
+      "angle": "Focuses on the strategic play of buying infrastructure on the cheap when others see it as ruined clutter, knowing it would be rebuilt or repurposed.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
+      "status": "produced",
+      "created": "2026-12-07T14:49+05:30"
     }
   ],
   "backlog": [
@@ -2465,36 +2483,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
-      "title": "The Man Who Bought Broken Wires",
-      "question": "Why did a man spend his fortune buying snapped wires after a war?",
-      "hook": "He bought thousands of miles of broken wires that everyone else was throwing into trenches.",
-      "angle": "Focuses on the strategic play of buying infrastructure on the cheap when others see it as ruined clutter, knowing it would be rebuilt or repurposed.",
-      "why_care": "Teaches the value of seeing the long-term infrastructure trend during a time of short-term crisis.",
-      "payoff": "The very companies that sold him their 'worthless' wire had to pay him tenfold to use his rebuilt network.",
-      "visual_moments": [
-        "Soldiers throwing tangled, broken black wires into dirty ditches while a smiling man pays them with copper coins.",
-        "The man using a giant hand-cranked machine to spool the wires back up, good as new.",
-        "A shiny new city street where the same wires connect huge offices, sending high-speed telegraphs."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Rags to Riches",
-      "hook_type": "story",
-      "research_basis": "The post-war rise of Western Union and independent telegraph speculators.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
     },
     {
       "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
