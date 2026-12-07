@@ -19,7 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import blender_render, branding, casting, farm, freellm, sound
+from . import blender_render, brain, branding, casting, farm, freellm, sound
 from .common import KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -289,6 +289,13 @@ def directors(cfg, budget, call_claude):
         if st.get("rescue", True) and (not chain or chain[-1][0] != ("claude", st.get("rescue_model", "opus"))):
             chain.append((("claude", st.get("rescue_model", "opus")), int(st.get("rescue_rounds", 2))))
     return chain
+
+
+def _author(director, free_before):
+    """who really wrote a plan: brain.call_claude hands the prompt to the free models when Claude is out (usage limit),
+    so the log must name them, not the Claude model that was asked. free_before = brain.USED["free"] before the call"""
+    who = director[0] + (f":{director[1]}" if director[1] else "")
+    return "freellm, Claude out" if director[0] == "claude" and brain.USED["free"] > free_before else who
 
 
 # ---------------------------------------------------------------- 3. checks
@@ -561,8 +568,9 @@ def solve(cfg, vid, vdir, plan, label):
     return best
 
 
-def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work, offline=False):
-    """plan (or None: the first director drafts it) -> a plan whose files pass the gates.
+def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work, offline=False, author=None):
+    """plan (or None: the first director drafts it) -> a plan whose files pass the gates. author = who wrote a plan
+    passed in (the round log names it).
     Free director rounds, then Claude rescue rounds; every round is saved in <work>/versions/<label>/rounds/."""
     rd = Path(work) / "versions" / label / "rounds"
     rd.mkdir(parents=True, exist_ok=True)
@@ -608,24 +616,29 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         if res["ok"]:
             return res
         raise RuntimeError(f"studio: {label} sample plan fails: {(res['problems'] + [f['text'] for f in res['fails']])[:5]}")
+
+    def ask(director, *fix):
+        """direct() -> (plan, who really wrote it)"""
+        free = brain.USED["free"]
+        return direct(cfg, script, beats, director, budget, call_claude, work, *fix), _author(director, free)
+
     last = None
     for director, rounds in chain:
         who = director[0] + (f":{director[1]}" if director[1] else "")
+        by, author = author or who, None  # a plan passed in: whoever wrote it (v2: the judge's fixes, written in make())
         try:
             if plan is None:
-                plan = direct(cfg, script, beats, director, budget, call_claude, work)
+                plan, by = ask(director)
             elif last is not None:  # a new director starts by fixing the best failed plan so far
-                plan = direct(
-                    cfg, script, beats, director, budget, call_claude, work, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                )
+                plan, by = ask(director, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]])
             for r in range(rounds + 1):
-                last = attempt(plan, who)
+                last = attempt(plan, by)
                 if last["ok"]:
                     return last
                 if r == rounds:
                     break
                 notes = last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                plan = direct(cfg, script, beats, director, budget, call_claude, work, last["plan"], notes)
+                plan, by = ask(director, last["plan"], notes)
         except (RuntimeError, ValueError) as e:
             log(f"studio: {label}: director {who} failed ({str(e)[:200]})", "WARN")
         if last is not None:
@@ -788,10 +801,12 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
     def version(n, plan, notes=None):
         d = versions / f"v{n}"
         d.mkdir(parents=True, exist_ok=True)
+        author = None
         if notes is not None:  # the judge's fixes go to the best director available, then the same checks
-            director = directors(cfg, budget, call_claude)[0][0]
+            director, free = directors(cfg, budget, call_claude)[0][0], brain.USED["free"]
             plan = direct(cfg, script, beats, director, budget, call_claude, work, plan, notes)
-        res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline)
+            author = _author(director, free)
+        res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline, author)
         (d / "plan.json").write_text(json.dumps(res["plan"], indent=1, ensure_ascii=False), encoding="utf-8")
         (d / "gates.txt").write_text(res["report"] + "\n" + "\n".join("WARNING " + w for w in res["warnings"]), encoding="utf-8")
         preview = render_any(cfg, vid, vdir, "Preview", d / "preview.mp4", timeout)
