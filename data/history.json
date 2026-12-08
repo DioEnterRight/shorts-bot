@@ -4450,7 +4450,11 @@
       },
       "tag": "vid-20261208-030544-en-the-price-of-the-twelve-days",
       "status": "queued",
-      "created": "2026-12-08T05:39+05:30"
+      "created": "2026-12-08T05:39+05:30",
+      "slot": "2026-12-08 07:12",
+      "ig_media_id": "18218446693364916",
+      "ig_link": "https://www.instagram.com/reel/Dgq2cSmqDHF/",
+      "ig_state": "posted"
     },
     {
       "id": "20261208-054216-en-the-free-shipping-trap",
