@@ -2361,6 +2361,24 @@
       "video_id": "20261209-022558-en-the-100-000-bill",
       "status": "produced",
       "created": "2026-12-09T03:18+05:30"
+    },
+    {
+      "canonical_en": "Sliced bread was mocked in 1928, then banned in the US in 1943 and the ban was reversed in two months",
+      "question": "Why did a government ban sliced bread, and why did it reverse the ban so fast?",
+      "hook": "In 1943, sliced bread was illegal for two months.",
+      "angle": "Start with Otto Rohwedder being laughed at by bakers, then the shocked housewives when the ban hit.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261209-032055-en-the-day-america-banned-slice",
+      "status": "produced",
+      "created": "2026-12-09T04:33+05:30"
     }
   ],
   "backlog": [
@@ -3164,6 +3182,154 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
+    },
+    {
+      "canonical_en": "Seward's purchase of Alaska in 1867 was mocked as folly until gold was found",
+      "title": "The Two-Cent Acre Everyone Mocked",
+      "question": "What happened to the country that bought a frozen wasteland for two cents an acre?",
+      "hook": "A country bought a frozen wasteland for two cents an acre.",
+      "angle": "Told from the newspaper cartoons and nicknames that mocked the deal, and the gold rush that arrived about 30 years later.",
+      "why_care": "It shows how bad a judgment can look on the day and how much it can change with time.",
+      "payoff": "The wasteland they laughed at paid the bill many times over.",
+      "visual_moments": [
+        "Newspaper front page mocking the purchase as an icebox",
+        "A check for seven million dollars being slid across a desk",
+        "Prospectors scooping gold from a snowy creek"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "research_basis": "evergreen ($7.2M, 1867; gold in the Klondike 1896 and Nome 1899)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "Emperor Norton's self-printed money was accepted by San Francisco businesses",
+      "title": "The Emperor Whose Fake Money Worked",
+      "question": "How did a bankrupt man who called himself an emperor get shops to take his homemade money?",
+      "hook": "A broke man printed his own money, and shops took it.",
+      "angle": "A gentle case where trust works as money: businesses accepted his scrip, and a whole city loved him anyway.",
+      "why_care": "It shows money works only when people agree it does.",
+      "payoff": "When he died, thousands lined the street, and not one of them asked for change.",
+      "visual_moments": [
+        "A man in a battered uniform handing a paper note to a diner owner",
+        "A restaurant sign that says 'By appointment to the Emperor'",
+        "A huge funeral procession through the street"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Money That Shouldn't Work",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (Joshua Norton, scrip in 1870s San Francisco, funeral 1880; some crowd numbers are disputed)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
+      "title": "The Clockmaker the Experts Ignored",
+      "question": "How did a carpenter's clock beat the best astronomers at the biggest prize in Britain?",
+      "hook": "A carpenter beat the nation's scientists with a clock.",
+      "angle": "The prize committee kept moving the finish line while sailors died for lack of an answer. The turn comes when the king stepped in.",
+      "why_care": "It's a story about stubborn proof against institutions.",
+      "payoff": "After forty years of waiting, the carpenter finally collected the money, because the king stepped in.",
+      "visual_moments": [
+        "A ship drifting lost in a storm",
+        "A big pocket-watch clock ticking on a velvet cushion",
+        "Stuffy judges shaking their heads in a row"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "karma_payback"
+      },
+      "research_basis": "evergreen (Longitude Act 1714, £20,000; H4 sea trial 1761-62; George III intervention 1773)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 7,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
+      "title": "The Gum Maker Who Mailed Free Samples",
+      "question": "Why did a man mail free gum to everyone in the phone book?",
+      "hook": "He mailed free gum to every name in the phone book.",
+      "angle": "Mail four sticks to strangers who never asked, and wait. The unusual part is the patience.",
+      "why_care": "Giving away a little sample looks like waste, until you see what the crowd does next.",
+      "payoff": "The people who called him wasteful were the ones asking shops for more.",
+      "visual_moments": [
+        "Mail carrier with sacks of tiny packets walking door to door",
+        "A shopkeeper facing a line of customers asking for gum",
+        "A map of the whole country covered with envelopes"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (1915 phone-book sampling campaign, widely documented; verify exact counts before scripting)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-09T04:33+05:30"
     }
   ]
 }
