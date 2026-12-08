@@ -4656,12 +4656,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261208-202435-en-the-money-circulation-parabl",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-08T21:30+05:30",
       "slot": "2026-12-09 00:00",
       "ig_media_id": "18138573523787448",
       "ig_link": "https://www.instagram.com/reel/DgspycaBQIy/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ak1ELgWAZV8",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T00:48+05:30"
     },
     {
       "id": "20261208-213242-hi-amla-candy-from-glut-season",
