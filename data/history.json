@@ -508,7 +508,8 @@
       "ig_state": "posted",
       "yt_video_id": "YkukbnVXTqA",
       "yt_state": "posted",
-      "published_at": "2026-11-25T01:57+05:30"
+      "published_at": "2026-11-25T01:57+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-020110-hi-india-s-1991-gold-pledge-in",
@@ -4716,7 +4717,11 @@
       },
       "tag": "vid-20261209-003716-en-sam-brannan-and-the-gold-rus",
       "status": "queued",
-      "created": "2026-12-09T02:23+05:30"
+      "created": "2026-12-09T02:23+05:30",
+      "slot": "2026-12-09 02:24",
+      "ig_media_id": "18134425621842566",
+      "ig_link": "https://www.instagram.com/reel/Dgs6Rrky_CK/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
