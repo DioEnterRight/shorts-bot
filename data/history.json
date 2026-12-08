@@ -4484,6 +4484,32 @@
       "tag": "vid-20261208-054216-en-the-free-shipping-trap",
       "status": "queued",
       "created": "2026-12-08T06:48+05:30"
+    },
+    {
+      "id": "20261208-072515-en-the-boston-molasses-flood-bl",
+      "title": "The Company That Blamed a Bomb",
+      "topic": "The Boston molasses flood blame game",
+      "canonical_en": "After the 1919 Boston molasses flood, how did the company try to blame anarchists, and how did an auditor prove the tank was at fault?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "A company blamed a bomb for two million gallons of molasses.",
+      "duration": 65.45,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "outrage_justice",
+        "ending": "roles_reversed"
+      },
+      "tag": "vid-20261208-072515-en-the-boston-molasses-flood-bl",
+      "status": "queued",
+      "created": "2026-12-08T09:14+05:30"
     }
   ],
   "version": 2,
