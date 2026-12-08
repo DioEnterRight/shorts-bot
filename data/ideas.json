@@ -2271,6 +2271,24 @@
       "video_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
       "status": "produced",
       "created": "2026-12-08T14:07+05:30"
+    },
+    {
+      "canonical_en": "Why did Roman emperors shrink the silver in coins, and why did prices rise anyway?",
+      "question": "What happens when a ruler quietly puts less silver in every coin?",
+      "hook": "The same Roman coin got lighter on silver while keeping the same name.",
+      "angle": "A versus of two coins, an old one and a new one. A baker sees the same face and the same size, then slowly raises the price of bread.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-165534-en-roman-coin-debasement-and-in",
+      "status": "produced",
+      "created": "2026-12-08T19:01+05:30"
     }
   ],
   "backlog": [
@@ -3077,43 +3095,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why did Roman emperors shrink the silver in coins, and why did prices rise anyway?",
-      "title": "The Silver Coin That Slowly Stopped Being Silver",
-      "question": "What happens when a ruler quietly puts less silver in every coin?",
-      "hook": "The same Roman coin got lighter on silver while keeping the same name.",
-      "angle": "A versus of two coins, an old one and a new one. A baker sees the same face and the same size, then slowly raises the price of bread.",
-      "why_care": "It is the plainest explanation of inflation you can show with two coins.",
-      "payoff": "Nobody ever changed the price of bread. The coin just stopped being worth what it said.",
-      "visual_moments": [
-        "Two denarii side by side, one bright and one dull copper showing through",
-        "A baker scrapes the coin with a knife and frowns",
-        "A bread loaf that grows pricier by the scene"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "versus",
-      "series": "Money Through History",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "versus",
-        "hook": "strange_action",
-        "tone": "cautionary",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen (debasement of the Roman denarius from Nero onward, silver content falling from about 90% to near zero by the 3rd century)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T14:07+05:30"
     },
     {
       "canonical_en": "What is the 'money circulation parable' where one 100-euro note pays off a whole town's debts, and what does it show about how money moves?",
