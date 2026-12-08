@@ -2253,6 +2253,24 @@
       "video_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
       "status": "produced",
       "created": "2026-12-08T10:34+05:30"
+    },
+    {
+      "canonical_en": "How did Charles Ponzi use international reply coupons for his scheme, and why did the real trick fall apart?",
+      "question": "How could a stamp coupon make a man rich in 1920, until it didn't?",
+      "hook": "A man bought stamps in Spain and swore they would make him rich.",
+      "angle": "The mechanism few people know: postal reply coupons really were cheaper in one country than in another, but the paperwork and volume made it impossible. The real money came from new investors, not the stamps.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
+      "status": "produced",
+      "created": "2026-12-08T14:07+05:30"
     }
   ],
   "backlog": [
@@ -3059,6 +3077,117 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "Why did Roman emperors shrink the silver in coins, and why did prices rise anyway?",
+      "title": "The Silver Coin That Slowly Stopped Being Silver",
+      "question": "What happens when a ruler quietly puts less silver in every coin?",
+      "hook": "The same Roman coin got lighter on silver while keeping the same name.",
+      "angle": "A versus of two coins, an old one and a new one. A baker sees the same face and the same size, then slowly raises the price of bread.",
+      "why_care": "It is the plainest explanation of inflation you can show with two coins.",
+      "payoff": "Nobody ever changed the price of bread. The coin just stopped being worth what it said.",
+      "visual_moments": [
+        "Two denarii side by side, one bright and one dull copper showing through",
+        "A baker scrapes the coin with a knife and frowns",
+        "A bread loaf that grows pricier by the scene"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "versus",
+      "series": "Money Through History",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen (debasement of the Roman denarius from Nero onward, silver content falling from about 90% to near zero by the 3rd century)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-08T14:07+05:30"
+    },
+    {
+      "canonical_en": "What is the 'money circulation parable' where one 100-euro note pays off a whole town's debts, and what does it show about how money moves?",
+      "title": "The One Bill That Paid Everybody",
+      "question": "How can one banknote settle a whole town's debts?",
+      "hook": "One bill walked through a town and cleared every debt on its way.",
+      "angle": "A hotel guest leaves a 100 note as a deposit, and the owner pays the butcher, who pays the farmer, who pays the hotel back. It is a parable, not a true event, and the video should say so.",
+      "why_care": "It makes velocity of money and debt chains clear in one minute.",
+      "payoff": "The bill never bought anything. It just proved everybody could trust each other for one afternoon.",
+      "visual_moments": [
+        "A single note passing hand to hand down the street",
+        "Debt IOU slips vanishing one by one",
+        "The guest returns to take his note back and walks away"
+      ],
+      "fact_status": "legend",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Parables",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen (circulating money parable told widely; frame clearly as a parable)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-08T14:07+05:30"
+    },
+    {
+      "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
+      "title": "The Man Who Shouted Gold in the Street",
+      "question": "Who really got rich first in the gold rush?",
+      "hook": "He ran through the streets yelling 'Gold!' while holding a bottle of it.",
+      "angle": "Brannan bought up the shovels and pans first, then announced the discovery. His story shows the order of moves, not luck.",
+      "why_care": "It is the oldest 'sell to the crowd' trick, and still how trends pay.",
+      "payoff": "The gold ran out for most. His store never did.",
+      "visual_moments": [
+        "A man waving a small bottle of gold dust in a muddy street",
+        "A shelf of shovels with the price sign flipped upward",
+        "A crowd of miners with empty pockets"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Made a Fortune",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (Sam Brannan, San Francisco 1848, often called California's first millionaire; some details are embellished, so keep claims to the documented ones)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-08T14:07+05:30"
     }
   ]
 }

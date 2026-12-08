@@ -25,11 +25,11 @@
     }
   },
   "2026-12": {
-    "calls": 175,
-    "prompt_tokens": 1982986,
-    "completion_tokens": 311745,
+    "calls": 177,
+    "prompt_tokens": 2011259,
+    "completion_tokens": 312791,
     "by_model": {
-      "google/gemini-3.5-flash": 32,
+      "google/gemini-3.5-flash": 33,
       "google/gemini-3.6-flash": 14,
       "google/gemini-3-flash-preview": 14,
       "google/gemini-robotics-er-2-preview": 16,
@@ -45,7 +45,7 @@
       "google/gemma-4-26b-a4b-it": 3,
       "ovh/Qwen3.6-27B": 1,
       "groq/openai/gpt-oss-120b": 1,
-      "google/gemini-3.1-flash-lite": 3,
+      "google/gemini-3.1-flash-lite": 4,
       "google/gemini-3.8-flash": 3,
       "google/gemini-flash-latest": 3,
       "nvidia/z-ai/glm-5.3-flash": 1,
