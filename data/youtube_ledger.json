@@ -739,6 +739,12 @@
       "video_id": "ZaFe3plOa8c",
       "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T11:30:59+00:00",
+      "video_id": "DL5747zCSTw",
+      "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1133,6 +1139,10 @@
     {
       "ts": "2026-12-08T09:19:59+00:00",
       "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte"
+    },
+    {
+      "ts": "2026-12-08T11:30:59+00:00",
+      "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t"
     }
   ],
   "attempts": [
@@ -1625,6 +1635,11 @@
       "ts": "2026-12-08T09:19:59+00:00",
       "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T11:30:59+00:00",
+      "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1905,5 +1920,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T11:21:23+00:00"
+  "last_reconcile": "2026-12-08T11:30:59+00:00"
 }

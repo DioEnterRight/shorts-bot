@@ -4582,12 +4582,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261208-125541-en-ponzi-and-the-reply-coupon-t",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-08T14:07+05:30",
       "slot": "2026-12-08 16:48",
       "ig_media_id": "18117050234154254",
       "ig_link": "https://www.instagram.com/reel/Dgr4ft1Bf6F/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "DL5747zCSTw",
+      "yt_state": "posted",
+      "published_at": "2026-12-08T17:01+05:30"
     }
   ],
   "version": 2,
