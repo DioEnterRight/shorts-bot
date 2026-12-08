@@ -114,7 +114,10 @@ def compare(a, out):
         rep[f]["guard_pass"] = rep[f]["vs_preview"] >= blender_render.GUARD_SSIM
         row = out / f"sbs_{a.tag}_f{f}.png"
         tile = "scale=540:960:flags=area"
-        run(["ffmpeg", "-v", "error", "-y", "-i", vi, "-i", bl, "-filter_complex", f"[0:v]{tile}[a];[1:v]{tile}[b];[a][b]hstack", "-frames:v", "1", row], timeout=300)
+        run(
+            ["ffmpeg", "-v", "error", "-y", "-i", vi, "-i", bl, "-filter_complex", f"[0:v]{tile}[a];[1:v]{tile}[b];[a][b]hstack", "-frames:v", "1", row],
+            timeout=300,
+        )
         rows.append(row)
     stack = [x for r in rows for x in ("-i", r)]
     jpg = out / f"remotion_vs_blender_{a.tag}.jpg"
