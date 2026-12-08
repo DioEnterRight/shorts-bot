@@ -4725,6 +4725,32 @@
       "yt_video_id": "U0EhGU40U1U",
       "yt_state": "posted",
       "published_at": "2026-12-09T03:01+05:30"
+    },
+    {
+      "id": "20261209-022558-en-the-100-000-bill",
+      "title": "The $100,000 Bill Nobody Could Spend",
+      "topic": "The $100,000 bill",
+      "canonical_en": "Why did the US print a $100,000 bill that no ordinary person could ever spend?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "The biggest bill America ever printed never touched a wallet.",
+      "duration": 74.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261209-022558-en-the-100-000-bill",
+      "status": "queued",
+      "created": "2026-12-09T03:18+05:30"
     }
   ],
   "version": 2,
