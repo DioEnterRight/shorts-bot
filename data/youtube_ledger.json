@@ -763,6 +763,12 @@
       "video_id": "ak1ELgWAZV8",
       "local_id": "20261208-202435-en-the-money-circulation-parabl",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T21:31:17+00:00",
+      "video_id": "U0EhGU40U1U",
+      "local_id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1173,6 +1179,10 @@
     {
       "ts": "2026-12-08T19:18:45+00:00",
       "local_id": "20261208-202435-en-the-money-circulation-parabl"
+    },
+    {
+      "ts": "2026-12-08T21:31:17+00:00",
+      "local_id": "20261209-003716-en-sam-brannan-and-the-gold-rus"
     }
   ],
   "attempts": [
@@ -1685,6 +1695,11 @@
       "ts": "2026-12-08T19:18:45+00:00",
       "local_id": "20261208-202435-en-the-money-circulation-parabl",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T21:31:17+00:00",
+      "local_id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1965,5 +1980,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T21:19:40+00:00"
+  "last_reconcile": "2026-12-08T21:31:17+00:00"
 }
