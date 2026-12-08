@@ -1,6 +1,6 @@
 // Blender renderer input (render/blenderFrame.tsx, pipeline/blender_render.py, tools/blender_look.py): with
 // REMOTION_SCENE_DUMP=1 every rendered frame exports its lit 3D WORLD as binary glTF + a JSON sidecar (camera, lights,
-// sky, fog, tone mapping), POSTed to REMOTION_SCENE_DUMP_URL (a local receiver: the browser console truncates long lines)
+// sky, fog, tone mapping, style + the reel HDRI), POSTed to REMOTION_SCENE_DUMP_URL (a local receiver: the browser console truncates long lines)
 // as f<frame>.glb / f<frame>.json. Cards, particles, glows and contact shadows stay out (the kit draws them over Blender's
 // world). The live scene is never changed: a clone is exported. Off in every normal render.
 import React from 'react';
@@ -10,6 +10,9 @@ import * as THREE from 'three';
 import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {withoutExtras} from './blenderFrame';
+import {STYLE} from '../look/style';
+import {hdriOf} from '../look/reelEnv';
+import type {Tod} from '../look/look';
 
 const ENV = typeof process !== 'undefined' ? process.env : ({} as Record<string, string | undefined>);
 export const SCENE_DUMP = ENV?.REMOTION_SCENE_DUMP === '1';
@@ -123,6 +126,7 @@ export const SceneDump: React.FC<{tod: string; fid: number}> = ({tod, fid}) => {
       const side = {fid, tod, camera: {pos: cam.position.toArray(), quat: cam.quaternion.toArray(), fov: cam.fov, aspect: cam.aspect, near: cam.near, far: cam.far},
         lights, background: bg?.isColor ? '#' + bg.getHexString() : null, fog: fog ? {color: '#' + fog.color.getHexString(), near: fog.near, far: fog.far} : null,
         gl: {toneMapping: gl.toneMapping, toneMappingExposure: gl.toneMappingExposure, outputColorSpace: gl.outputColorSpace},
+        style: STYLE, env: STYLE === 'reel' ? {hdri: hdriOf(tod as Tod)[0], intensity: hdriOf(tod as Tod)[1]} : null,   // reel: the HDRI light (look/reelEnv)
         baked: bakeInstances(world), dropped: exportable(world)};
       new GLTFExporter().parse(world, (glb) => {
         Promise.all([post(`/f${fid}.json`, JSON.stringify(side)), post(`/f${fid}.glb`, new Blob([glb as ArrayBuffer]))])

@@ -115,5 +115,5 @@ grey `color`, small `h` for now).
    (vehicle/building) + 3-6 dressing models + nature backdrop; never mix snow and summer tags in one beat.
 3. Light per beat from section 3; keep the light story simple (2-3 rigs per video).
 4. Camera: long arcs and pushes, 0-12 hard cuts; at least one fly-through transition (`edit: "through"`).
-5. Renderer: the Blender final (`studio.renderer: blender`) re-shades with `--shade toon` today; `--shade pbr` for reel
-   videos is UNTESTED (see 08). Reel places: `reel_*` spots in places.json (set pieces built in).
+5. Renderer: the Blender final (`studio.renderer: blender`) shades reel plans `pbr` + their HDRI (the dump says
+   `style`; tested 2026-12-08, see 08), kit plans toon. Reel places: `reel_*` spots in places.json (set pieces built in).

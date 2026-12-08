@@ -78,8 +78,9 @@ education not advice. The user is the final judge.
 - Pipeline TODO: (1) `brain.py`: when the free models answer, add `brains/free-<lang>` packets `reel_script` /
   `reel_director` / `reel_menu` / `reel_check` to the script + director prompts; when Claude answers, the
   `brains/claude-<lang>` packets (load with `languages.PACKET`). (2) `config.yaml` switch `studio.style: reel` that
-  makes the director brief ask for `"style": "reel"`. (3) `pipeline/blender_render.py`: pass `--shade pbr` to
-  `tools/blender_look.py` for reel videos (toon re-shade flattens the library models). (4) `MODELS.md` stays the
+  makes the director brief ask for `"style": "reel"`. (3) DONE 2026-12-08: `tools/blender_look.py --shade auto` (the farm's
+  default) reads the dump's `style`: reel -> pbr (materials as the kit made them, clearcoat kept) + the plan's HDRI
+  turned onto the key light; kit -> toon. Proof: 3 frames, SSIM vs Remotion 0.90-0.92 (toon 0.86-0.90). (4) `MODELS.md` stays the
   director's model menu; the reel menus live in the brains packets, not in MODELS.md (prompt size).
 
 

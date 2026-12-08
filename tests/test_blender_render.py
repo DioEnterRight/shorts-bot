@@ -210,3 +210,30 @@ def test_old_farm_code_never_gets_the_blender_flags():
     txt = (ROOT / ".github" / "workflows" / "render-chunks.yml").read_text()
     assert 'if [ "$RENDERER" = "blender" ]; then extra="--renderer blender' in txt and '--renderer "$RENDERER"' not in txt
     assert "run-name: Render chunks ${{ inputs.tag }}" in txt
+
+
+def _blender_look(monkeypatch):
+    """tools/blender_look.py without Blender: bpy / mathutils stubbed (only module-level names are touched on import)"""
+    import importlib
+    import types
+
+    mu = types.ModuleType("mathutils")
+    mu.Matrix = mu.Quaternion = mu.Vector = lambda *a, **k: None
+    monkeypatch.setitem(sys.modules, "bpy", types.ModuleType("bpy"))
+    monkeypatch.setitem(sys.modules, "mathutils", mu)
+    monkeypatch.delitem(sys.modules, "blender_look", raising=False)
+    return importlib.import_module("blender_look")
+
+
+def test_reel_dumps_render_pbr_with_their_hdri_and_kit_dumps_toon(monkeypatch):
+    bl = _blender_look(monkeypatch)
+    monkeypatch.setattr(sys, "argv", ["blender_look.py", "--", "--seq", "x", "--exr-dir", "x"])
+    assert bl.args().shade == "auto"  # the farm passes no --shade: the dump decides
+    assert bl.shade_for("auto", {"style": "reel"}) == "pbr"
+    assert bl.shade_for("auto", {"style": "kit"}) == bl.shade_for("auto", {}) == "toon"  # older dumps: toon as before
+    assert bl.shade_for("toon", {"style": "reel"}) == "toon"
+    hdri = {p.stem for p in bl.KIT_HDRI.glob("*.hdr")}
+    reel_env = (ROOT / ".claude/skills/animated-shorts-kit/code/src/engine/look/reelEnv.tsx").read_text(encoding="utf-8")
+    assert hdri and all(f"'{h}'" in reel_env for h in hdri)  # Blender loads the very files the kit lights reels with
+    dump = (ROOT / ".claude/skills/animated-shorts-kit/code/src/engine/render/sceneDump.tsx").read_text(encoding="utf-8")
+    assert "style: STYLE" in dump and "hdriOf(" in dump  # the sidecar says which plan style and HDRI it came from
