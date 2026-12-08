@@ -31,6 +31,7 @@ def logs(tmp_path, monkeypatch):
     monkeypatch.setenv("KIT_MISSING_LOG", str(tmp_path / "missing.jsonl"))
     monkeypatch.setenv("KIT_MADE_DIR", str(tmp_path / "made"))
     monkeypatch.setattr(planc, "_LOGGED", set())
+    monkeypatch.setenv("KIT_DIRECTOR", "claude")  # studio sets it per director round: an earlier test may leave "freellm"
     return tmp_path
 
 
@@ -50,9 +51,19 @@ def test_library_parts_reach_the_plan_compiler():
 def test_a_prop_drives_and_aims_on_its_words(vdir, plan, monkeypatch):
     _named(monkeypatch, TANK)
     p = copy.deepcopy(plan)
-    p["beats"][2]["props"] = [{"name": "tank", "model": TANK, "at": "back_left",
-                               "act": [{"do": "drive", "m": 3, "at": "start"}, {"do": "aim", "deg": 40, "pitch": 10, "at": 0.5},
-                                       {"do": "open", "part": "hatch", "at": 0.2}, {"do": "fly", "at": "start"}]}]
+    p["beats"][2]["props"] = [
+        {
+            "name": "tank",
+            "model": TANK,
+            "at": "back_left",
+            "act": [
+                {"do": "drive", "m": 3, "at": "start"},
+                {"do": "aim", "deg": 40, "pitch": 10, "at": 0.5},
+                {"do": "open", "part": "hatch", "at": 0.2},
+                {"do": "fly", "at": "start"},
+            ],
+        }
+    ]
     files, problems, warnings = planc.compile_plan(p, vdir)
     assert problems == [], problems
     s = files["set.tsx"]
@@ -89,12 +100,18 @@ def test_acts_a_model_cannot_do_are_dropped(plan):
 
 def test_a_missing_model_is_logged_then_made_and_kept(vdir, plan, monkeypatch, logs):
     p = copy.deepcopy(plan)
-    spec = {"id": "brass_kettle", "what": "a brass kettle with a lid", "words": "basket kettle",
-            "shapes": [{"s": "cyl", "at": [0, 0.12, 0], "size": [0.24, 0.22, 0.24], "color": "#c9a24a", "metal": 0.9, "rough": 0.3},
-                       {"s": "cyl", "at": [0, 0.25, 0], "size": [0.16, 0.04, 0.16], "color": "#b08a3a", "metal": 0.9, "rough": 0.35, "part": "lid"},
-                       {"s": "torus", "at": [0, 0.3, 0], "size": [0.2, 0.03, 0.2], "color": "#2a2a2a", "rough": 0.6},
-                       {"s": "teapot", "at": [0, 0, 0], "size": [1, 1, 1]}],
-            "parts": {"lid": {"kind": "hinge", "pivot": [-0.08, 0.27, 0], "axis": [0, 0, 1], "lo": 0, "hi": 100}}}
+    spec = {
+        "id": "brass_kettle",
+        "what": "a brass kettle with a lid",
+        "words": "basket kettle",
+        "shapes": [
+            {"s": "cyl", "at": [0, 0.12, 0], "size": [0.24, 0.22, 0.24], "color": "#c9a24a", "metal": 0.9, "rough": 0.3},
+            {"s": "cyl", "at": [0, 0.25, 0], "size": [0.16, 0.04, 0.16], "color": "#b08a3a", "metal": 0.9, "rough": 0.35, "part": "lid"},
+            {"s": "torus", "at": [0, 0.3, 0], "size": [0.2, 0.03, 0.2], "color": "#2a2a2a", "rough": 0.6},
+            {"s": "teapot", "at": [0, 0, 0], "size": [1, 1, 1]},
+        ],
+        "parts": {"lid": {"kind": "hinge", "pivot": [-0.08, 0.27, 0], "axis": [0, 0, 1], "lo": 0, "hi": 100}},
+    }
     p["beats"][2]["props"] = [{"name": "kettle", "model": "copper_samovar_xl", "make": spec, "at": "back_left", "act": [{"do": "open", "part": "lid"}]}]
     files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [], problems
@@ -110,7 +127,10 @@ def test_a_missing_model_is_logged_then_made_and_kept(vdir, plan, monkeypatch, l
 
 
 def test_free_models_make_inside_tighter_rules(monkeypatch):
-    many = {"id": "box_stack", "shapes": [{"s": "box", "at": [0, i * 0.1, 0], "size": [0.3, 0.1, 0.3], "color": ["#aa3333", "#3333aa"][i % 2]} for i in range(100)]}
+    many = {
+        "id": "box_stack",
+        "shapes": [{"s": "box", "at": [0, i * 0.1, 0], "size": [0.3, 0.1, 0.3], "color": ["#aa3333", "#3333aa"][i % 2]} for i in range(100)],
+    }
     monkeypatch.setenv("KIT_DIRECTOR", "freellm")
     assert len(planc.made_spec(many)[0]["shapes"]) == planc.MADE_LIMITS["freellm"]["shapes"]
     monkeypatch.setenv("KIT_DIRECTOR", "claude")
