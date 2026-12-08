@@ -2,14 +2,34 @@
 
 import json
 import subprocess
+import sys
+import time
 
 import numpy as np
 import pytest
 from PIL import Image
 
-from pipeline import qc, studio
+from pipeline import common, qc, studio
 
 from .conftest import models_present
+
+GRANDCHILD = "import pathlib, sys, time\np = pathlib.Path(sys.argv[1])\nwhile True:\n    p.write_text(repr(time.time()))\n    time.sleep(0.1)\n"
+
+
+def test_a_render_limit_stops_the_whole_process_tree(tmp_path):
+    """the render limit (studio.render -> common.run timeout) must stop everything the command started: a Remotion
+    render is npx -> node -> Chrome, and killing only npx left Chrome rendering (and on Windows the output pipes open)"""
+    beat = tmp_path / "beat.txt"
+    child = f"import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', {GRANDCHILD!r}, {str(beat)!r}])\ntime.sleep(120)\n"
+    t0 = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        common.run([sys.executable, "-c", child], capture=True, timeout=3)
+    assert time.monotonic() - t0 < 45  # the limit fires: no wait for the orphan's pipes
+    assert beat.exists()  # the grandchild really ran
+    time.sleep(1.0)
+    before = beat.read_text() if beat.exists() else ""
+    time.sleep(1.5)
+    assert (beat.read_text() if beat.exists() else "") == before, "the grandchild is still running after the limit"
 
 
 def test_qc_rejects_wrong_format(tmp_path):
