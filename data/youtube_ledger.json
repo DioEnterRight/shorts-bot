@@ -721,6 +721,12 @@
       "video_id": "VX3sQdyu-Hk",
       "local_id": "20261208-030544-en-the-price-of-the-twelve-days",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T04:19:07+00:00",
+      "video_id": "cEdUIQtjkWE",
+      "local_id": "20261208-054216-en-the-free-shipping-trap",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1103,6 +1109,10 @@
     {
       "ts": "2026-12-08T02:18:41+00:00",
       "local_id": "20261208-030544-en-the-price-of-the-twelve-days"
+    },
+    {
+      "ts": "2026-12-08T04:19:07+00:00",
+      "local_id": "20261208-054216-en-the-free-shipping-trap"
     }
   ],
   "attempts": [
@@ -1580,6 +1590,11 @@
       "ts": "2026-12-08T02:18:41+00:00",
       "local_id": "20261208-030544-en-the-price-of-the-twelve-days",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T04:19:07+00:00",
+      "local_id": "20261208-054216-en-the-free-shipping-trap",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1860,5 +1875,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T04:09:07+00:00"
+  "last_reconcile": "2026-12-08T04:19:07+00:00"
 }
