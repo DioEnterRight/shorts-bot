@@ -4751,6 +4751,32 @@
       "tag": "vid-20261209-022558-en-the-100-000-bill",
       "status": "queued",
       "created": "2026-12-09T03:18+05:30"
+    },
+    {
+      "id": "20261209-032055-en-the-day-america-banned-slice",
+      "title": "The Day America Banned Sliced Bread",
+      "topic": "The day America banned sliced bread",
+      "canonical_en": "Sliced bread was mocked in 1928, then banned in the US in 1943 and the ban was reversed in two months",
+      "language": "en",
+      "theme": "story",
+      "category": "other",
+      "hook_type": "story",
+      "hook_line": "In 1943, sliced bread was illegal for two months.",
+      "duration": 75.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "tag": "vid-20261209-032055-en-the-day-america-banned-slice",
+      "status": "queued",
+      "created": "2026-12-09T04:33+05:30"
     }
   ],
   "version": 2,
