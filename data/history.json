@@ -4716,12 +4716,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261209-003716-en-sam-brannan-and-the-gold-rus",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T02:23+05:30",
       "slot": "2026-12-09 02:24",
       "ig_media_id": "18134425621842566",
       "ig_link": "https://www.instagram.com/reel/Dgs6Rrky_CK/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "U0EhGU40U1U",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T03:01+05:30"
     }
   ],
   "version": 2,
