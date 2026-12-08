@@ -4515,12 +4515,15 @@
         "ending": "roles_reversed"
       },
       "tag": "vid-20261208-072515-en-the-boston-molasses-flood-bl",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-08T09:14+05:30",
       "slot": "2026-12-08 12:00",
       "ig_media_id": "18183692347443271",
       "ig_link": "https://www.instagram.com/reel/DgrXbONBc0b/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ZZhtpATpVBE",
+      "yt_state": "posted",
+      "published_at": "2026-12-08T12:24+05:30"
     },
     {
       "id": "20261208-095536-en-the-phoebus-light-bulb-carte",

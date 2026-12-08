@@ -727,6 +727,12 @@
       "video_id": "cEdUIQtjkWE",
       "local_id": "20261208-054216-en-the-free-shipping-trap",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T06:54:54+00:00",
+      "video_id": "ZZhtpATpVBE",
+      "local_id": "20261208-072515-en-the-boston-molasses-flood-bl",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1113,6 +1119,10 @@
     {
       "ts": "2026-12-08T04:19:07+00:00",
       "local_id": "20261208-054216-en-the-free-shipping-trap"
+    },
+    {
+      "ts": "2026-12-08T06:54:54+00:00",
+      "local_id": "20261208-072515-en-the-boston-molasses-flood-bl"
     }
   ],
   "attempts": [
@@ -1595,6 +1605,11 @@
       "ts": "2026-12-08T04:19:07+00:00",
       "local_id": "20261208-054216-en-the-free-shipping-trap",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T06:54:54+00:00",
+      "local_id": "20261208-072515-en-the-boston-molasses-flood-bl",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1875,5 +1890,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T06:42:51+00:00"
+  "last_reconcile": "2026-12-08T06:54:54+00:00"
 }
