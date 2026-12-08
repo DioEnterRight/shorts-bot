@@ -757,6 +757,12 @@
       "video_id": "JVKOyS9u9dg",
       "local_id": "20261208-165534-en-roman-coin-debasement-and-in",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T19:18:45+00:00",
+      "video_id": "ak1ELgWAZV8",
+      "local_id": "20261208-202435-en-the-money-circulation-parabl",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1163,6 +1169,10 @@
     {
       "ts": "2026-12-08T16:51:02+00:00",
       "local_id": "20261208-165534-en-roman-coin-debasement-and-in"
+    },
+    {
+      "ts": "2026-12-08T19:18:45+00:00",
+      "local_id": "20261208-202435-en-the-money-circulation-parabl"
     }
   ],
   "attempts": [
@@ -1670,6 +1680,11 @@
       "ts": "2026-12-08T16:51:02+00:00",
       "local_id": "20261208-165534-en-roman-coin-debasement-and-in",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T19:18:45+00:00",
+      "local_id": "20261208-202435-en-the-money-circulation-parabl",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1950,5 +1965,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T19:05:46+00:00"
+  "last_reconcile": "2026-12-08T19:18:45+00:00"
 }
