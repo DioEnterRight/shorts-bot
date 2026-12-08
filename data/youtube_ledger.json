@@ -745,6 +745,12 @@
       "video_id": "DL5747zCSTw",
       "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T14:09:14+00:00",
+      "video_id": "zc0iMPJc8Q8",
+      "local_id": "20261207-201909-hi-flex-banners-turned-into-mon",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1143,6 +1149,10 @@
     {
       "ts": "2026-12-08T11:30:59+00:00",
       "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t"
+    },
+    {
+      "ts": "2026-12-08T14:09:14+00:00",
+      "local_id": "20261207-201909-hi-flex-banners-turned-into-mon"
     }
   ],
   "attempts": [
@@ -1640,6 +1650,11 @@
       "ts": "2026-12-08T11:30:59+00:00",
       "local_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T14:09:14+00:00",
+      "local_id": "20261207-201909-hi-flex-banners-turned-into-mon",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1920,5 +1935,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T13:57:13+00:00"
+  "last_reconcile": "2026-12-08T14:09:14+00:00"
 }
