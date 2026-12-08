@@ -1,4 +1,5 @@
 """Contact sheet for QA: python blender/sheet.py OUT.jpg [--w 240] [--cols 4] img1.png img2.png ...  (labels = file stems)"""
+
 import sys
 from pathlib import Path
 

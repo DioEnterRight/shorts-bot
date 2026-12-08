@@ -2,6 +2,7 @@
 from the same camera): camera at view.cam looking at view.tgt (generator coords, metres, Z up), lens view.lens mm,
 hinge/slide parts posed by view.open {name or group: 0..1, as the kit does: 0 closed, 1 open}, two point lights inside
 plus a sun and sky. Proves furniture moved for a casement or a door still reads as a room (rule 6: inside before/after)."""
+
 import json
 import math
 import sys
@@ -9,7 +10,7 @@ import sys
 import bpy
 from mathutils import Quaternion, Vector
 
-a = sys.argv[sys.argv.index("--") + 1:]
+a = sys.argv[sys.argv.index("--") + 1 :]
 out, glbs, view = a[0], [a[1]] + a[3:4], json.loads(a[2])
 W1 = 700
 

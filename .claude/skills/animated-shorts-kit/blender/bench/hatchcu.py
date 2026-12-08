@@ -1,12 +1,13 @@
 """hatchcu.py -- <outbase> <glb> [frac] : open every hinge part (kit_* extras) to frac*hi, then one EEVEE close-up per hinge,
 looking down into the opening from the side away from its hinge. Writes <outbase>_<i>.png and prints them."""
+
 import math
 import sys
 
 import bpy
 from mathutils import Quaternion, Vector
 
-a = sys.argv[sys.argv.index("--") + 1:]
+a = sys.argv[sys.argv.index("--") + 1 :]
 out, glb = a[0], a[1]
 frac = float(a[2]) if len(a) > 2 else 1.0
 s = bpy.context.scene

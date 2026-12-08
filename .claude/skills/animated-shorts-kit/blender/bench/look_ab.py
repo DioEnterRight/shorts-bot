@@ -1,6 +1,7 @@
 """look_ab.py -- <out.png> <glb A> <glb B> [yaw deg] : renders two GLBs side by side in headless Blender (EEVEE, same sun,
 sky, ground and a camera framed on the larger one), at rest pose (no part moved). Rule 6 proof: an old asset is replaced
 only when the side-by-side shows the new one is better. A = before (e.g. `git show HEAD:<glb>`), B = after."""
+
 import math
 import os
 import sys
@@ -8,7 +9,7 @@ import sys
 import bpy
 from mathutils import Vector
 
-a = sys.argv[sys.argv.index("--") + 1:]
+a = sys.argv[sys.argv.index("--") + 1 :]
 out, glbs = a[0], a[1:3]
 yaw = math.radians(float(a[3])) if len(a) > 3 else math.radians(-35)
 s = bpy.context.scene
@@ -53,9 +54,9 @@ bpy.ops.object.camera_add()
 cam = bpy.context.object
 s.camera = cam
 cam.data.lens = 50
-d = max(gap * 2.9, height * 2.6) * 1.15                          # both models whole in frame
+d = max(gap * 2.9, height * 2.6) * 1.15  # both models whole in frame
 tgt = Vector((0, 0, height * 0.45))
-up = float(os.environ.get("AB_UP", "0.32"))   # camera height as a share of its distance (1.0+ looks down on roofs)
+up = float(os.environ.get("AB_UP", "0.32"))  # camera height as a share of its distance (1.0+ looks down on roofs)
 cam.location = tgt + Vector((math.sin(yaw) * d * 0.35, -math.cos(yaw) * d, d * up))
 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 s.render.filepath = out

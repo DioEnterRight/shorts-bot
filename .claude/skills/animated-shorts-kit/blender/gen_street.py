@@ -6,20 +6,20 @@ counterweight, forked rest), big billowing cloth flags (Czech wedge, stripes and
 picket / split-rail / chunky barbed-wire fences, a lowered lower-quadrant semaphore with spectacle and lamp, enamel
 mailboxes, an all-red bolted hydrant, bunting in three swags. Every footprint is kept (qa.py: +-15 % per axis).
 """
+
 import math
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-from mathutils import Vector  # noqa: E402
-import lib  # noqa: E402
+import lib
+from mathutils import Vector
 
 M = lib.mat
 PI = math.pi
 R90X, R90Y = (math.pi / 2, 0, 0), (0, math.pi / 2, 0)
-TO_NY, TO_PY, TO_PX, TO_NX = (PI / 2, 0, 0), (-PI / 2, 0, 0), (0, PI / 2, 0), (0, -PI / 2, 0)   # lathe/cone +Z -> axis
+TO_NY, TO_PY, TO_PX, TO_NX = (PI / 2, 0, 0), (-PI / 2, 0, 0), (0, PI / 2, 0), (0, -PI / 2, 0)  # lathe/cone +Z -> axis
 SQ2 = math.sqrt(2)
 GLASS = dict(color="#22313f", rough=0.12, metal=0.2)
 LIT = dict(color="#ffe2a0", rough=0.3, emit="#ffc860", strength=2.5)
@@ -29,8 +29,10 @@ TRUNK = "#6e4a2e"
 # ---------------- in-file mesh helpers (bmesh, no operators: cheap for hundreds of small parts) ----------------
 def prism(b, pts, axis, d0, d1, m, smooth=False):
     """2D polygon extruded: axis 'y' -> pts are (x, z), extruded d0..d1 along Y; axis 'x' -> pts are (y, z) along X"""
+
     def P(u, w, d):
         return (u, d, w) if axis == "y" else (d, u, w)
+
     A = [b.bm.verts.new(P(u, w, d0)) for u, w in pts]
     B = [b.bm.verts.new(P(u, w, d1)) for u, w in pts]
     fs = [b.bm.faces.new(A), b.bm.faces.new(list(reversed(B)))]
@@ -174,8 +176,12 @@ def cloth(b, nx, nz, pos, matf, th=0.012, diag=None):
             else:
                 tri(p00, p10, p01)
                 tri(p10, p11, p01)
-    loop = [(i, 0) for i in range(nx + 1)] + [(nx, j) for j in range(1, nz + 1)] + [(i, nz) for i in range(nx - 1, -1, -1)] + \
-           [(0, j) for j in range(nz - 1, 0, -1)]
+    loop = (
+        [(i, 0) for i in range(nx + 1)]
+        + [(nx, j) for j in range(1, nz + 1)]
+        + [(i, nz) for i in range(nx - 1, -1, -1)]
+        + [(0, j) for j in range(nz - 1, 0, -1)]
+    )
     for p, q in zip(loop, loop[1:] + loop[:1]):
         u = min(max((p[0] + q[0]) / 2 / nx, 0.01), 0.99)
         w = min(max((p[1] + q[1]) / 2 / nz, 0.01), 0.99)
@@ -233,14 +239,16 @@ def rough_rail(b, x0, x1, zc, sag, rr, m, mend, rnd, n=14, ns=7, grain=None):
     ke = b._mi(mend)
     for f in (b.bm.faces.new(rings[0]), b.bm.faces.new(list(reversed(rings[-1])))):
         f.material_index, f.smooth = ke, False
-    if grain:   # grooves along the facets that face front (-Y) and front-up
+    if grain:  # grooves along the facets that face front (-Y) and front-up
         mids = sorted(range(ns), key=lambda q: math.cos(2 * PI * (q + 0.5) / ns + ph))
         for q in mids[:2]:
             a = 2 * PI * (q + 0.5) / ns + ph
             t0, t1 = rnd.uniform(0.03, 0.35), rnd.uniform(0.65, 0.97)
             pts = []
             for t in [t0 + (t1 - t0) * s_ / 8 for s_ in range(9)]:
-                r = 0.5 * (base[q] * (1 + 0.05 * math.sin(3.1 * PI * t + 1.7 * q)) + base[(q + 1) % ns] * (1 + 0.05 * math.sin(3.1 * PI * t + 1.7 * ((q + 1) % ns))))
+                r = 0.5 * (
+                    base[q] * (1 + 0.05 * math.sin(3.1 * PI * t + 1.7 * q)) + base[(q + 1) % ns] * (1 + 0.05 * math.sin(3.1 * PI * t + 1.7 * ((q + 1) % ns)))
+                )
                 r = r * math.cos(PI / ns) + 0.0008
                 pts.append((x0 + (x1 - x0) * t, r * math.cos(a), zz(t) + 0.9 * r * math.sin(a)))
             tube(b, pts, 0.0038, grain, sides=3, smooth=False)
@@ -257,12 +265,33 @@ def lamp_post(v):
     stone, bolt = M("#8f8a80", 0.9), M("#3a3d42", 0.3, 0.8)
     P = [lib.box((0.6, 0.6, 0.06), (0, 0, 0.03), stone, 0.015)]
     P.append(lib.lathe([(0.27, 0.06), (0.27, 0.15), (0.245, 0.19), (0.0, 0.19)], (0, 0, 0), iron, seg=8, rot=(0, 0, PI / 8), smooth=False))
-    P.append(lib.lathe([(0.215, 0.19), (0.215, 0.25), (0.19, 0.285), (0.168, 0.31), (0.162, 0.56), (0.188, 0.59), (0.188, 0.63), (0.15, 0.67),
-                        (0.128, 0.76), (0.112, 0.92), (0.098, 1.0), (0.118, 1.03), (0.118, 1.07), (0.088, 1.1), (0.08, 1.17)],
-                       (0, 0, 0), iron, seg=32))
+    P.append(
+        lib.lathe(
+            [
+                (0.215, 0.19),
+                (0.215, 0.25),
+                (0.19, 0.285),
+                (0.168, 0.31),
+                (0.162, 0.56),
+                (0.188, 0.59),
+                (0.188, 0.63),
+                (0.15, 0.67),
+                (0.128, 0.76),
+                (0.112, 0.92),
+                (0.098, 1.0),
+                (0.118, 1.03),
+                (0.118, 1.07),
+                (0.088, 1.1),
+                (0.08, 1.17),
+            ],
+            (0, 0, 0),
+            iron,
+            seg=32,
+        )
+    )
     P.append(lib.torus(0.104, 0.014, (0, 0, 1.05), brass, seg=32, mseg=8))
     b = lib.Bm()
-    for k in range(8):   # cast ribs on the bell (skipping the door side)
+    for k in range(8):  # cast ribs on the bell (skipping the door side)
         a = 2 * PI * k / 8 + PI / 8
         if abs(a - 3 * PI / 2) < 0.5:
             continue
@@ -280,8 +309,27 @@ def lamp_post(v):
     P.append(b.obj("lamp_base"))
     for z, r in ((1.2, 0.082), (2.25, 0.074), (2.33, 0.073)):
         P.append(lib.torus(r, 0.013, (0, 0, z), iron, seg=28, mseg=6))
-    P.append(lib.lathe([(0.062, 3.55), (0.08, 3.58), (0.08, 3.62), (0.066, 3.66), (0.066, 3.74), (0.095, 3.78), (0.095, 3.83), (0.072, 3.87),
-                        (0.062, 3.95), (0.09, 3.975), (0.1, 3.99), (0.06, 4.0)], (0, 0, 0), iron, seg=28))
+    P.append(
+        lib.lathe(
+            [
+                (0.062, 3.55),
+                (0.08, 3.58),
+                (0.08, 3.62),
+                (0.066, 3.66),
+                (0.066, 3.74),
+                (0.095, 3.78),
+                (0.095, 3.83),
+                (0.072, 3.87),
+                (0.062, 3.95),
+                (0.09, 3.975),
+                (0.1, 3.99),
+                (0.06, 4.0),
+            ],
+            (0, 0, 0),
+            iron,
+            seg=28,
+        )
+    )
     P.append(lib.torus(0.096, 0.012, (0, 0, 3.805), brass, seg=28, mseg=6))
     # ladder bar with brass balls + scroll brackets under it
     P.append(lib.rod((-0.26, 0, 3.7), (0.26, 0, 3.7), 0.021, iron, seg=12))
@@ -305,7 +353,7 @@ def lamp_post(v):
             tube(b, [(sx * 0.145, sy * 0.145, 4.09), (sx * 0.205, sy * 0.205, 4.48)], 0.014, iron, sides=6)
             b.uvs((sx * 0.245, sy * 0.245, 4.54), 0.024, brass, seg=10, rings=6)
     zc, hc = 4.285, 0.165
-    for s in (-1, 1):   # glazing cross on each face + mid band
+    for s in (-1, 1):  # glazing cross on each face + mid band
         tube(b, [(s * 0.137, 0, 4.1), (s * 0.198, 0, 4.47)], 0.008, iron, sides=5)
         tube(b, [(0, s * 0.137, 4.1), (0, s * 0.198, 4.47)], 0.008, iron, sides=5)
         tube(b, [(s * (hc + 0.004), -hc, zc), (s * (hc + 0.004), hc, zc)], 0.008, iron, sides=5)
@@ -330,55 +378,77 @@ def pole(v):
     steel, cap = M("#4a4d52", 0.35, 0.75), M("#7d8288", 0.3, 0.85)
     glassg, porc = M("#4fb3a2", 0.06, 0.05), M("#f2efe6", 0.22)
     wire, line, alu = M("#b8784a", 0.3, 0.9), M("#2e2c2a", 0.45, 0.6), M("#c9ccd0", 0.3, 0.85)
-    rz = lambda z: 0.13 - 0.025 * z / 7.9   # pole radius at height z
+    rz = lambda z: 0.13 - 0.025 * z / 7.9  # pole radius at height z
     P = [lib.lathe([(0.13, 0), (rz(2.0), 2.0), (rz(7.9), 7.9), (0, 7.9)], (0, 0, 0), wood, seg=18)]
     P.append(lib.lathe([(0.1345, 0.0), (0.1338, 1.42), (0.128, 1.46)], (0, 0, 0), tar, seg=18, cap=False))
     P.append(lib.lathe([(0.112, 7.88), (0.112, 7.93), (0.085, 7.98), (0, 8.0)], (0, 0, 0), cap, seg=18))
     rnd = random.Random(7)
     b = lib.Bm()
-    for k in range(7):   # tar runs above the band
+    for k in range(7):  # tar runs above the band
         a = rnd.uniform(0, 2 * PI)
         h = rnd.uniform(0.05, 0.16)
         r = rz(1.45) + 0.002
         b.cube((math.cos(a) * r, math.sin(a) * r, 1.44 + h / 2), (0.03, 0.006, h), tar, rot=(0, 0, a + PI / 2))
-    for k in range(26):   # raised grain lines all round, following the taper
+    for k in range(26):  # raised grain lines all round, following the taper
         a = 2 * PI * k / 26 + rnd.uniform(-0.08, 0.08)
         z0 = rnd.uniform(1.5, 4.5)
         z1 = min(7.85, z0 + rnd.uniform(1.2, 3.6))
         tube(b, [(math.cos(a) * rz(z) * 0.985, math.sin(a) * rz(z) * 0.985, z) for z in (z0, (z0 + z1) / 2, z1)], 0.0045, grain, sides=3, smooth=False)
-    for i in range(11):   # checks (deep dark cracks)
+    for i in range(11):  # checks (deep dark cracks)
         z = rnd.uniform(1.6, 6.8)
         a = rnd.uniform(0, 2 * PI)
         r = rz(z) - 0.002
         b.cube((math.cos(a) * r, math.sin(a) * r, z), (0.016, 0.02, rnd.uniform(0.6, 1.8)), crack, rot=(0, 0, a))
     for z in (7.3, 6.75):
         P.append(lib.box((2.2, 0.095, 0.11), (0, 0, z), arm, 0.02))
-        for k in range(4):   # grain on the arm faces
+        for k in range(4):  # grain on the arm faces
             for sy in (-1, 1):
                 x0 = rnd.uniform(-1.0, 0.3)
                 b.cube((x0 + 0.35, sy * 0.0478, z + rnd.uniform(-0.035, 0.035)), (rnd.uniform(0.4, 0.8), 0.003, 0.004), grain)
         for s in (-1, 1):
             b.cube((0, s * 0.052, z), (0.09, 0.008, 0.09), steel)
             nut(b, (0, s * 0.06, z), 0.022, 0.018, steel, rot=TO_PY if s > 0 else TO_NY)
-            b.cube((s * 1.1, 0, z), (0.006, 0.07, 0.08), crack)   # end grain check
-            for sy in (-1, 1):   # diagonal straps front + back
+            b.cube((s * 1.1, 0, z), (0.006, 0.07, 0.08), crack)  # end grain check
+            for sy in (-1, 1):  # diagonal straps front + back
                 p1, p2 = (s * 0.46, sy * 0.058, z - 0.04), (s * 0.03, sy * (rz(z - 0.44) + 0.004), z - 0.44)
                 tube(b, [p1, p2], 0.012, steel, sides=4, smooth=False)
                 nut(b, (s * 0.46, sy * 0.066, z - 0.03), 0.015, 0.012, steel, rot=TO_PY if sy > 0 else TO_NY)
                 if s > 0:
                     nut(b, (0, sy * (rz(z - 0.44) + 0.014), z - 0.44), 0.02, 0.014, steel, rot=TO_PY if sy > 0 else TO_NY)
-            for x in (s * 0.5, s * 0.95):   # pin + insulator + tie wire + line-wire stubs drooping away both ways
+            for x in (s * 0.5, s * 0.95):  # pin + insulator + tie wire + line-wire stubs drooping away both ways
                 b.cone((x, 0, z + 0.09), 0.02, 0.016, 0.08, arm, seg=8)
-                prof = [(0.022, 0), (0.05, 0.0), (0.055, 0.014), (0.05, 0.032), (0.04, 0.042), (0.047, 0.056), (0.047, 0.074), (0.032, 0.098),
-                        (0.013, 0.11), (0, 0.113)]
+                prof = [
+                    (0.022, 0),
+                    (0.05, 0.0),
+                    (0.055, 0.014),
+                    (0.05, 0.032),
+                    (0.04, 0.042),
+                    (0.047, 0.056),
+                    (0.047, 0.074),
+                    (0.032, 0.098),
+                    (0.013, 0.11),
+                    (0, 0.113),
+                ]
                 P.append(lib.lathe(prof, (x, 0, z + 0.12), glassg if z > 7 else porc, seg=16))
                 P.append(lib.torus(0.041, 0.007, (x, 0, z + 0.169), wire, seg=16, mseg=4))
                 for sy in (-1, 1):
-                    tube(b, [(x, sy * 0.03, z + 0.17), (x, sy * 0.07, z + 0.169), (x, sy * 0.098, z + 0.162), (x, sy * 0.118, z + 0.148),
-                             (x, sy * 0.131, z + 0.128), (x, sy * 0.138, z + 0.104)], 0.011, line, sides=6)
-                    for q in range(3):   # binding turns on the wire beside the insulator
+                    tube(
+                        b,
+                        [
+                            (x, sy * 0.03, z + 0.17),
+                            (x, sy * 0.07, z + 0.169),
+                            (x, sy * 0.098, z + 0.162),
+                            (x, sy * 0.118, z + 0.148),
+                            (x, sy * 0.131, z + 0.128),
+                            (x, sy * 0.138, z + 0.104),
+                        ],
+                        0.011,
+                        line,
+                        sides=6,
+                    )
+                    for q in range(3):  # binding turns on the wire beside the insulator
                         b.cone((x, sy * (0.052 + 0.012 * q), z + 0.1685), 0.0145, 0.0145, 0.007, wire, seg=8, rot=R90X)
-    for i in range(11):   # step bolts, alternating sides
+    for i in range(11):  # step bolts, alternating sides
         z = 2.2 + i * 0.4
         s = 1 if i % 2 else -1
         r = rz(z)
@@ -412,7 +482,7 @@ def traffic_light(v):
     for k in range(4):
         a = PI / 4 + k * PI / 2
         nut(b, (math.cos(a) * 0.132, math.sin(a) * 0.132, 0.045), 0.02, 0.02, steel)
-    for z in (2.05, 2.15):   # reflective band
+    for z in (2.05, 2.15):  # reflective band
         b.cone((0, 0, z), 0.073, 0.073, 0.05, white, seg=24)
     # push button box (front, at hand height)
     b.cube((0, -0.1, 1.15), (0.13, 0.07, 0.22), btn)
@@ -434,12 +504,15 @@ def traffic_light(v):
         b.cube((0, BY - 0.011, z), (0.38, 0.005, 0.034), white)
     for x in (-0.173, 0.173):
         b.cube((x, BY - 0.011, 3.57), (0.034, 0.005, 1.0), white)
-    for z, c, dim, on in ((3.82, "#ff3a22", "#3a0d08", v["on"] == "red"), (3.57, "#ffb020", "#3a2608", v["on"] == "amber"),
-                          (3.32, "#3cf070", "#08301a", v["on"] == "green")):
+    for z, c, dim, on in (
+        (3.82, "#ff3a22", "#3a0d08", v["on"] == "red"),
+        (3.57, "#ffb020", "#3a2608", v["on"] == "amber"),
+        (3.32, "#3cf070", "#08301a", v["on"] == "green"),
+    ):
         lens = M(c, 0.12, emit=c, strength=9.0) if on else M(dim, 0.06, 0.15)
         hood(b, 0.0, YF + 0.002, z, 0.082, 0.09, -0.42, PI + 0.42, 0.15, 0.05, body)
-        halo = M(dim, 0.3, emit=c, strength=1.6) if on else inner   # the lit lamp's reflector glows a soft halo
-        b.cone((0, YF - 0.004, z), 0.081, 0.081, 0.008, halo, seg=28, rot=R90X)   # reflector ring inside the hood
+        halo = M(dim, 0.3, emit=c, strength=1.6) if on else inner  # the lit lamp's reflector glows a soft halo
+        b.cone((0, YF - 0.004, z), 0.081, 0.081, 0.008, halo, seg=28, rot=R90X)  # reflector ring inside the hood
         P.append(lib.torus(0.078, 0.008, (0, YF - 0.006, z), body, rot=R90X, seg=28, mseg=6))
         P.append(lib.lathe([(0.072, 0), (0.07, 0.01), (0.058, 0.022), (0.03, 0.03), (0, 0.032)], (0, YF - 0.006, z), lens, seg=28, rot=TO_NY))
     P.append(b.obj("tl_parts"))
@@ -463,16 +536,16 @@ def bench(v):
     P = []
     b = lib.Bm()
     seat = [-0.21 + i * 0.118 for i in range(4)]
-    for k, y in enumerate(seat):   # four wide seat slats (front at -Y), 33 mm gaps that read at frame scale
+    for k, y in enumerate(seat):  # four wide seat slats (front at -Y), 33 mm gaps that read at frame scale
         P.append(lib.box((1.8, 0.085, 0.038), (0, y, 0.45), woods[k % len(woods)], 0.008))
-        if not paint:   # one long soft grain streak per slat
+        if not paint:  # one long soft grain streak per slat
             L = rnd.uniform(0.9, 1.4)
             x = rnd.uniform(-0.86 + L / 2, 0.86 - L / 2)
             b.cube((x, y + rnd.uniform(-0.02, 0.02), 0.4692), (L, 0.006, 0.0024), grainm)
     ang = math.radians(11)
     nrm = Vector((0, -math.cos(ang), math.sin(ang)))
     backs = []
-    for i in range(3):   # back slats, raked, 35 mm gaps
+    for i in range(3):  # back slats, raked, 35 mm gaps
         t = 0.055 + i * 0.11
         y, z = 0.155 + t * math.sin(ang), 0.57 + t * math.cos(ang)
         backs.append((y, z))
@@ -482,7 +555,7 @@ def bench(v):
             x = rnd.uniform(-0.88 + L / 2, 0.88 - L / 2)
             c = Vector((x, y, z)) + nrm * 0.0152 + Vector((0, math.sin(ang), math.cos(ang))) * rnd.uniform(-0.025, 0.025)
             b.cube(tuple(c), (L, 0.0024, 0.004), grainm, rot=(-ang, 0, 0))
-    for x in (-0.77, 0.77, 0.0):   # dark flush carriage bolts over the supports only
+    for x in (-0.77, 0.77, 0.0):  # dark flush carriage bolts over the supports only
         for y in seat:
             for dy in (-0.02, 0.02):
                 dome(b, (x, y + dy, 0.469), 0.0075, bolt)
@@ -493,21 +566,36 @@ def bench(v):
                     dome(b, tuple(c), 0.007, bolt, rot=(PI / 2 - ang, 0, 0))
     for x in (-0.77, 0.77):
         w = 0.045
-        b.cube((x, -0.02, 0.415), (w, 0.48, 0.035), iron)   # seat rail
-        tube(b, [(x, -0.25, 0.0), (x, -0.215, 0.06), (x, -0.2, 0.2), (x, -0.205, 0.32), (x, -0.215, 0.43)], 0.022, iron, sides=8)   # front leg
-        tube(b, [(x, 0.255, 0.0), (x, 0.215, 0.15), (x, 0.19, 0.32), (x, 0.185, 0.45), (x, 0.2, 0.6), (x, 0.235, 0.78), (x, 0.262, 0.92)],
-             0.024, iron, sides=8)   # rear leg -> back
-        tube(b, [(x, 0.215, 0.7), (x, 0.05, 0.69), (x, -0.15, 0.665), (x, -0.235, 0.655), (x, -0.262, 0.62), (x, -0.245, 0.585),
-                 (x, -0.215, 0.595), (x, -0.222, 0.62)], 0.02, iron, sides=8)   # armrest + scroll
-        tube(b, [(x, -0.185, 0.655), (x, -0.19, 0.55), (x, -0.205, 0.44)], 0.016, iron, sides=8)        # arm post
-        tube(b, [(x, -0.2, 0.13), (x, 0.0, 0.11), (x, 0.205, 0.13)], 0.016, iron, sides=8)              # stretcher
+        b.cube((x, -0.02, 0.415), (w, 0.48, 0.035), iron)  # seat rail
+        tube(b, [(x, -0.25, 0.0), (x, -0.215, 0.06), (x, -0.2, 0.2), (x, -0.205, 0.32), (x, -0.215, 0.43)], 0.022, iron, sides=8)  # front leg
+        tube(
+            b, [(x, 0.255, 0.0), (x, 0.215, 0.15), (x, 0.19, 0.32), (x, 0.185, 0.45), (x, 0.2, 0.6), (x, 0.235, 0.78), (x, 0.262, 0.92)], 0.024, iron, sides=8
+        )  # rear leg -> back
+        tube(
+            b,
+            [
+                (x, 0.215, 0.7),
+                (x, 0.05, 0.69),
+                (x, -0.15, 0.665),
+                (x, -0.235, 0.655),
+                (x, -0.262, 0.62),
+                (x, -0.245, 0.585),
+                (x, -0.215, 0.595),
+                (x, -0.222, 0.62),
+            ],
+            0.02,
+            iron,
+            sides=8,
+        )  # armrest + scroll
+        tube(b, [(x, -0.185, 0.655), (x, -0.19, 0.55), (x, -0.205, 0.44)], 0.016, iron, sides=8)  # arm post
+        tube(b, [(x, -0.2, 0.13), (x, 0.0, 0.11), (x, 0.205, 0.13)], 0.016, iron, sides=8)  # stretcher
         ring = [(x, 0.012 + 0.075 * math.cos(2 * PI * k / 16), 0.27 + 0.075 * math.sin(2 * PI * k / 16)) for k in range(17)]
         tube(b, ring, 0.013, iron, sides=6)
         tube(b, [(x, 0.0, 0.125), (x, 0.005, 0.195)], 0.012, iron, sides=6)
         tube(b, [(x, 0.01, 0.345), (x, 0.0, 0.405)], 0.012, iron, sides=6)
         for y in (-0.25, 0.255):
             b.cube((x, y, 0.012), (0.07, 0.08, 0.024), pad)
-    b.cube((0, -0.02, 0.415), (0.04, 0.46, 0.03), iron)   # centre support under the seat
+    b.cube((0, -0.02, 0.415), (0.04, 0.46, 0.03), iron)  # centre support under the seat
     tube(b, [(0, -0.2, 0.41), (0, -0.19, 0.2), (0, -0.21, 0.0)], 0.018, iron, sides=8)
     tube(b, [(0, 0.19, 0.41), (0, 0.18, 0.2), (0, 0.21, 0.0)], 0.018, iron, sides=8)
     for y in (-0.21, 0.21):
@@ -526,21 +614,21 @@ def barrier(v):
     iron, steel, conc = M("#2b2d30", 0.55, 0.45), M("#7d8288", 0.3, 0.85), M("#9a958c", 0.9)
     Z = 0.95
     P = [lib.box((0.34, 0.3, 0.08), (0, 0, 0.04), conc, 0.015)]
-    P.append(lib.box((0.2, 0.2, 0.64), (0, 0, 0.4), wood, 0.02))                  # stock between the cheeks
+    P.append(lib.box((0.2, 0.2, 0.64), (0, 0, 0.4), wood, 0.02))  # stock between the cheeks
     for s in (-1, 1):
-        P.append(lib.box((0.2, 0.042, 0.95), (0, s * 0.121, 0.555), wood, 0.012))   # cheeks with rounded tops
+        P.append(lib.box((0.2, 0.042, 0.95), (0, s * 0.121, 0.555), wood, 0.012))  # cheeks with rounded tops
         P.append(lib.cyl(0.1, 0.042, (0, s * 0.121, 1.02), wood, rot=R90X, seg=24, bevel=0.01))
     b = lib.Bm()
-    for z in (0.22, 0.6):   # iron straps round the post, bolted through
+    for z in (0.22, 0.6):  # iron straps round the post, bolted through
         b.cube((0, 0, z), (0.212, 0.3, 0.035), iron)
         for s in (-1, 1):
             dome(b, (0.055, s * 0.151, z), 0.012, steel, rot=TO_PY if s > 0 else TO_NY)
             dome(b, (-0.055, s * 0.151, z), 0.012, steel, rot=TO_PY if s > 0 else TO_NY)
-    for s in (-1, 1):   # grain + a check on the cheeks
+    for s in (-1, 1):  # grain + a check on the cheeks
         for k, (x, z0, z1) in enumerate(((-0.06, 0.12, 0.9), (0.03, 0.28, 1.05), (0.07, 0.1, 0.55))):
             b.cube((x, s * 0.1425, (z0 + z1) / 2), (0.005, 0.003, z1 - z0), grain)
         b.cube((-0.02, s * 0.1425, 0.75), (0.01, 0.004, 0.3), wdark)
-    for s in (-1, 1):   # pivot pin: washer + nut each side
+    for s in (-1, 1):  # pivot pin: washer + nut each side
         b.cone((0, s * 0.146, Z), 0.05, 0.05, 0.008, steel, seg=20, rot=R90X)
         nut(b, (0, s * 0.154, Z), 0.028, 0.012, iron, rot=TO_PY if s > 0 else TO_NY)
     b.cone((0, 0, Z), 0.024, 0.024, 0.32, iron, seg=12, rot=R90X)
@@ -591,9 +679,9 @@ def flagpole(v):
     for k in range(4):
         a = PI / 4 + k * PI / 2
         nut(b, (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.055), 0.012, 0.012, dark)
-    b.cone((0.052, 0, 5.98), 0.03, 0.03, 0.016, alu, seg=14, rot=R90X)   # pulley sheave
+    b.cone((0.052, 0, 5.98), 0.03, 0.03, 0.016, alu, seg=14, rot=R90X)  # pulley sheave
     X0, Z0, Wc, Hc = 0.1, 4.7, 1.82, 1.21
-    ZC = 1.38   # cleat height
+    ZC = 1.38  # cleat height
     # halyard: free run straight down (front), flag run over the sheave to the top snap hook, from the bottom hook to the cleat
     tube(b, [(0.074, -0.016, 5.985), (0.074, -0.017, 4.2), (0.07, -0.018, ZC + 0.09)], 0.0105, rope, sides=6)
     tube(b, [(0.04, 0, 6.0), (0.074, 0.004, 5.985), (0.096, 0.012, 5.94), (X0, 0.012, Z0 + Hc + 0.03)], 0.0105, rope, sides=6)
@@ -604,8 +692,10 @@ def flagpole(v):
     for s in (-1, 1):
         b.cone((0.082, 0, ZC + s * 0.06), 0.014, 0.008, 0.09, gold, seg=8, rot=(0, 0, 0) if s > 0 else (PI, 0, 0))
     for k, a in enumerate((0.5, -0.5, 0.45)):
-        ring = [(0.082 + 0.018 * math.cos(2 * PI * q / 10), 0.018 * math.sin(2 * PI * q / 10) * 1.2, ZC + 0.012 * (k - 1) + 0.03 * math.sin(2 * PI * q / 10) * a)
-                for q in range(11)]
+        ring = [
+            (0.082 + 0.018 * math.cos(2 * PI * q / 10), 0.018 * math.sin(2 * PI * q / 10) * 1.2, ZC + 0.012 * (k - 1) + 0.03 * math.sin(2 * PI * q / 10) * a)
+            for q in range(11)
+        ]
         tube(b, ring, 0.0085, rope, sides=5)
     hank = [(0.11 + 0.05 * math.sin(2 * PI * q / 14), -0.002 * q, ZC - 0.1 - 0.075 + 0.075 * math.cos(2 * PI * q / 14)) for q in range(15)]
     tube(b, hank, 0.009, rope, sides=5)
@@ -614,16 +704,16 @@ def flagpole(v):
     # cloth: 2.5 diagonal folds whose depth grows from the hoist, a trailing-edge kick and a drooping fly corner
     def pos(u, w):
         ph = 2 * PI * (2.5 * u - 0.6 * w) + 0.6
-        amp = 0.08 * u ** 0.6
+        amp = 0.08 * u**0.6
         kick = 0.022 * max(0.0, (u - 0.78) / 0.22) ** 2
         y = amp * math.sin(ph) + kick * (1 if math.sin(ph) >= 0 else 0.4)
         x = X0 + Wc * u - 0.035 * u * (1 - math.cos(ph)) * 0.5
-        z = Z0 + Hc * w - 0.1 * u ** 1.7 * (1 - 0.45 * w) + 0.018 * u * math.cos(ph)
+        z = Z0 + Hc * w - 0.1 * u**1.7 * (1 - 0.45 * w) + 0.018 * u * math.cos(ph)
         return (x, y, z)
 
     kind = v.get("kind", "h")
     diag = None
-    if kind == "czech":   # white over red, blue wedge from the hoist to the centre (edges on cell diagonals)
+    if kind == "czech":  # white over red, blue wedge from the hoist to the centre (edges on cell diagonals)
         nx = nz = 22
         blue, white, red = cloth_m
         matf = lambda u, w: blue if (u < w and u < 1 - w) else (white if w >= 0.5 else red)
@@ -635,21 +725,22 @@ def flagpole(v):
         nx, nz = 28, 18
         matf = lambda u, w: cloth_m[min(n - 1, int((1 - w) * n))]
     cloth(b, nx, nz, pos, matf, diag=diag)
-    if v.get("chakra"):   # navy wheel laid onto both faces of the white band
+    if v.get("chakra"):  # navy wheel laid onto both faces of the white band
         navy = M(v["chakra"], 0.55)
         R = 0.165
 
         def on(du, dw, side):
             p = Vector(pos(0.5 + du / Wc, 0.5 + dw / Hc))
             return p + Vector((0, side * 0.0095, 0))
+
         for side in (-1, 1):
             tube(b, [on(R * math.cos(2 * PI * k / 36), R * math.sin(2 * PI * k / 36), side) for k in range(37)], 0.0095, navy, sides=5)
             for k in range(24):
                 a = 2 * PI * k / 24
                 tube(b, [on(R * t * math.cos(a), R * t * math.sin(a), side) for t in (0.12, 0.55, 0.96)], 0.0042, navy, sides=4)
             b.uvs(tuple(on(0, 0, side)), 0.026, navy, seg=10, rings=5, scale=(1, 0.35, 1))
-    b.cube((X0, 0, Z0 + Hc / 2), (0.035, 0.026, Hc + 0.01), rope)                   # hoist hem
-    for z in (Z0 - 0.015, Z0 + Hc + 0.015):                                          # snap hooks
+    b.cube((X0, 0, Z0 + Hc / 2), (0.035, 0.026, Hc + 0.01), rope)  # hoist hem
+    for z in (Z0 - 0.015, Z0 + Hc + 0.015):  # snap hooks
         b.cone((X0, 0, z), 0.013, 0.013, 0.045, gold, seg=8)
         tube(b, [(X0 + 0.018 * math.cos(2 * PI * q / 8), 0.018 * math.sin(2 * PI * q / 8), z) for q in range(9)], 0.004, gold, sides=4)
     P.append(b.obj("flag_parts"))
@@ -698,7 +789,7 @@ def fence(v):
             tx = x + 0.56 * math.sin(lean)
             sqf(b, 1.115, 1.2, 0.075, 0.035, dark, cx=tx)
             b.cube((x - 0.5 * math.sin(lean), 0, 0.06), (0.154, 0.144, 0.12), dark, rot=(0, lean, 0))
-            for k in range(3):   # vertical grain + a check on the post front
+            for k in range(3):  # vertical grain + a check on the post front
                 zc_ = rnd.uniform(0.35, 0.75)
                 L = rnd.uniform(0.3, 0.6)
                 xo = rnd.uniform(-0.05, 0.05)
@@ -706,7 +797,7 @@ def fence(v):
             for z in (0.45, 0.95):
                 for s in (-1, 1):
                     dome(b, (x + (z - 0.56) * math.sin(lean) + s * 0.03, -0.071, z + 0.03 * s), 0.008, nail, rot=TO_NY)
-        for z in (0.45, 0.95):   # one sagging split rail per bay, overlapping at the middle post
+        for z in (0.45, 0.95):  # one sagging split rail per bay, overlapping at the middle post
             rough_rail(b, -2.5 + rnd.uniform(-0.02, 0.02), 0.13, z - 0.012, 0.03, 0.066, wood2, end, rnd, grain=grain)
             rough_rail(b, -0.13, 2.5 + rnd.uniform(-0.02, 0.02), z + 0.012, 0.026, 0.066, wood, end, rnd, grain=grain)
         return b.obj("fence")
@@ -746,11 +837,17 @@ def fence(v):
                 for rr in (r0, r0 + PI / 2):
                     b.ico((x, 0, z), 1.0, wire, sub=0, scale=(0.0075, 0.0075, 0.05), rot=(rr, 0, 0), smooth=False)
                 b.uvs((x, 0, z), 0.017, wire, seg=6, rings=4, scale=(1.5, 1, 1))
-        for x in (-2.4, 0.0, 2.4):   # staple + wrap round the post
+        for x in (-2.4, 0.0, 2.4):  # staple + wrap round the post
             r = 0.056
             b.cube((x, -r - 0.004, z0), (0.034, 0.008, 0.014), rust)
-            tube(b, [(x + (r + 0.002) * math.cos(2 * PI * q / 12), (r + 0.002) * math.sin(2 * PI * q / 12), z0 + 0.012 * math.sin(PI * q / 12)) for q in range(13)],
-                 0.006, wire, sides=4, smooth=False)
+            tube(
+                b,
+                [(x + (r + 0.002) * math.cos(2 * PI * q / 12), (r + 0.002) * math.sin(2 * PI * q / 12), z0 + 0.012 * math.sin(PI * q / 12)) for q in range(13)],
+                0.006,
+                wire,
+                sides=4,
+                smooth=False,
+            )
     return b.obj("fence")
 
 
@@ -781,16 +878,22 @@ def track(v):
         b.cube((x, rnd.uniform(-0.04, 0.04), 0.255), (0.24, 2.4, 0.13), rnd.choice(wood), rot=(0, 0, rnd.uniform(-0.03, 0.03)))
         for y in (-0.72, 0.72):
             b.cube((x, y, 0.325), (0.22, 0.3, 0.02), rust)
-    for y in (-0.72, 0.72):   # I-section rail: foot, web, head
+    for y in (-0.72, 0.72):  # I-section rail: foot, web, head
         b.cube((0, y, 0.345), (L, 0.13, 0.025), steel)
         b.cube((0, y, 0.37), (L, 0.035, 0.05), steel)
         b.cube((0, y, 0.39), (L, 0.07, 0.025), steel)
     if v.get("snow"):
         sn = M("#eef2f7", 0.7)
         for _ in range(int(L * 6)):
-            b.uvs((rnd.uniform(-L / 2, L / 2), rnd.choice((-1, 1)) * rnd.uniform(1.0, 1.9), 0.22), rnd.uniform(0.25, 0.45), sn, seg=10, rings=5, scale=(1.6, 1, 0.35))
+            b.uvs(
+                (rnd.uniform(-L / 2, L / 2), rnd.choice((-1, 1)) * rnd.uniform(1.0, 1.9), 0.22),
+                rnd.uniform(0.25, 0.45),
+                sn,
+                seg=10,
+                rings=5,
+                scale=(1.6, 1, 0.35),
+            )
     return b.obj("track")
-
 
 
 def signal(v):
@@ -829,7 +932,7 @@ def signal(v):
     tube(b, [edge(W(0.08, hh(0.08))), edge(W(1.18, hh(1.18)))], 0.0085, iron, sides=5)
     tube(b, [edge(W(1.18, -hh(1.18))), edge(W(1.18, hh(1.18)))], 0.0085, iron, sides=5)
     tube(b, [(W(0.12, 0)[0], PY - 0.014, W(0.12, 0)[1]), (W(0.9, 0)[0], PY - 0.014, W(0.9, 0)[1])], 0.006, iron, sides=4)
-    b.cone((0, PY - 0.005, Z), 0.055, 0.05, 0.03, iron, seg=18, rot=R90X)     # boss
+    b.cone((0, PY - 0.005, Z), 0.055, 0.05, 0.03, iron, seg=18, rot=R90X)  # boss
     nut(b, (0, PY - 0.024, Z), 0.024, 0.012, steel, rot=TO_NY)
     # spectacle casting (rotates with the arm): green at 200 deg in front of the lamp, red at 165 deg
     RS, LR = 0.24, 0.054
@@ -840,8 +943,13 @@ def signal(v):
         cx, cz = RS * math.cos(a), Z + RS * math.sin(a)
         cen[nm] = (cx, cz)
         b.cone((cx, YS - 0.004, cz), LR, LR, 0.01, m, seg=24, rot=R90X)
-        tube(b, [(cx + (LR + 0.008) * math.cos(2 * PI * k / 22), YS - 0.004, cz + (LR + 0.008) * math.sin(2 * PI * k / 22)) for k in range(23)],
-             0.011, iron, sides=6)
+        tube(
+            b,
+            [(cx + (LR + 0.008) * math.cos(2 * PI * k / 22), YS - 0.004, cz + (LR + 0.008) * math.sin(2 * PI * k / 22)) for k in range(23)],
+            0.011,
+            iron,
+            sides=6,
+        )
         ux, uz = math.cos(a), math.sin(a)
         tube(b, [(0.04 * ux, YS, Z + 0.04 * uz), ((RS - LR - 0.01) * ux, YS, Z + (RS - LR - 0.01) * uz)], 0.013, iron, sides=5)
     (gx, gz), (rx, rz_) = cen["g"], cen["r"]
@@ -890,14 +998,20 @@ def mailbox(v):
     plate, posthorn badges on both sides, corner rivets. Slot faces -Y. 0.45 x 1.62 x 0.35 m."""
     paint, dark, slot = M(v["color"], 0.36), M("#2a2c2f", 0.45, 0.4), M("#0e0f10", 0.85)
     brass, enamel, ink = M("#d0a548", 0.26, 0.88), M("#f4f1e8", 0.3), M("#1d1f22", 0.5)
-    P = [lib.lathe([(0.11, 0), (0.11, 0.02), (0.08, 0.04), (0.062, 0.09), (0.05, 0.12), (0.05, 0.86), (0.065, 0.88), (0.065, 0.915),
-                    (0.05, 0.93), (0, 0.93)], (0, 0, 0), dark, seg=20)]
+    P = [
+        lib.lathe(
+            [(0.11, 0), (0.11, 0.02), (0.08, 0.04), (0.062, 0.09), (0.05, 0.12), (0.05, 0.86), (0.065, 0.88), (0.065, 0.915), (0.05, 0.93), (0, 0.93)],
+            (0, 0, 0),
+            dark,
+            seg=20,
+        )
+    ]
     P.append(lib.box((0.3, 0.24, 0.025), (0, 0, 0.94), dark, 0.008))
     P.append(lib.box((0.44, 0.34, 0.5), (0, 0, 1.2), paint, 0.03))
     P.append(lib.cyl(0.17, 0.44, (0, 0, 1.45), paint, rot=R90Y, seg=36, bevel=0.015))
     P.append(lib.box((0.46, 0.352, 0.045), (0, 0, 0.975), dark, 0.012))
     b = lib.Bm()
-    for s in (-1, 1):   # arch rims + lower edge band
+    for s in (-1, 1):  # arch rims + lower edge band
         tube(b, [(s * 0.222, 0.172 * math.cos(PI * k / 18), 1.45 + 0.172 * math.sin(PI * k / 18)) for k in range(19)], 0.011, paint, sides=6)
     b.cube((0, 0, 1.452), (0.452, 0.352, 0.02), paint)
     # mail slot, brass frame, rain hood
@@ -922,13 +1036,13 @@ def mailbox(v):
         x = s * 0.222
         b.cone((x, 0, 1.22), 0.08, 0.08, 0.012, brass, seg=28, rot=R90Y)
         b.cone((s * 0.226, 0, 1.22), 0.075, 0.075, 0.008, enamel, seg=28, rot=R90Y)
-        hx = s * 0.232   # posthorn: coiled tube open toward +Y, a lead pipe and a flared bell
+        hx = s * 0.232  # posthorn: coiled tube open toward +Y, a lead pipe and a flared bell
         horn = [(hx, -0.018 + 0.03 * math.cos(a), 1.225 + 0.03 * math.sin(a)) for a in [0.5 + (2 * PI - 1.0) * k / 18 for k in range(19)]]
         horn += [(hx, 0.012, 1.207), (hx, 0.035, 1.205)]
         tube(b, horn, 0.0065, ink, sides=6)
         prism(b, [(0.033, 1.199), (0.07, 1.18), (0.07, 1.232), (0.033, 1.211)], "x", s * 0.228, s * 0.238, ink)
         b.uvs((hx, -0.018, 1.225), 0.009, ink, seg=8, rings=4, scale=(0.6, 1, 1))
-    for sx in (-1, 1):   # corner rivets on the front
+    for sx in (-1, 1):  # corner rivets on the front
         for z in (1.0, 1.42):
             dome(b, (sx * 0.2, -0.171, z), 0.008, brass, rot=TO_NY)
     P.append(b.obj("mail_parts"))
@@ -942,13 +1056,34 @@ def hydrant(v):
     red, dred = M(v.get("color", "#c8302a"), 0.36), M("#8e2420", 0.42)
     brass, steel, conc = M("#cfa14a", 0.26, 0.88), M("#5a5e63", 0.32, 0.85), M("#9a958c", 0.9)
     P = [lib.cyl(0.21, 0.03, (0, 0, 0.015), conc, seg=32, bevel=0.008)]
-    P.append(lib.lathe([(0.19, 0.03), (0.19, 0.058), (0.186, 0.064), (0.157, 0.064), (0.15, 0.085), (0.145, 0.3), (0.14, 0.5), (0.15, 0.52),
-                        (0.15, 0.55), (0.135, 0.575), (0, 0.575)], (0, 0, 0), red, seg=32))
+    P.append(
+        lib.lathe(
+            [
+                (0.19, 0.03),
+                (0.19, 0.058),
+                (0.186, 0.064),
+                (0.157, 0.064),
+                (0.15, 0.085),
+                (0.145, 0.3),
+                (0.14, 0.5),
+                (0.15, 0.52),
+                (0.15, 0.55),
+                (0.135, 0.575),
+                (0, 0.575),
+            ],
+            (0, 0, 0),
+            red,
+            seg=32,
+        )
+    )
     P.append(lib.torus(0.146, 0.011, (0, 0, 0.3), red, seg=32, mseg=6))
-    P.append(lib.lathe([(0.165, 0.565), (0.168, 0.598), (0.143, 0.602), (0.132, 0.64), (0.115, 0.68), (0.085, 0.715), (0.05, 0.735), (0, 0.74)],
-                       (0, 0, 0), red, seg=32))
+    P.append(
+        lib.lathe(
+            [(0.165, 0.565), (0.168, 0.598), (0.143, 0.602), (0.132, 0.64), (0.115, 0.68), (0.085, 0.715), (0.05, 0.735), (0, 0.74)], (0, 0, 0), red, seg=32
+        )
+    )
     b = lib.Bm()
-    for k in range(8):   # bolt heads seated on the two flanges (hex base + dome)
+    for k in range(8):  # bolt heads seated on the two flanges (hex base + dome)
         a = 2 * PI * k / 8 + PI / 8
         for R, z0 in ((0.172, 0.064), (0.155, 0.6)):
             nut(b, (math.cos(a) * R, math.sin(a) * R, z0 + 0.005), 0.0105, 0.01, dred, rot=(0, 0, a))
@@ -960,11 +1095,25 @@ def hydrant(v):
         rot = TO_NY if dy < 0 else (TO_PX if dx > 0 else TO_NX)
         base = 0.12
         L = reach - base - 0.03
-        P.append(lib.lathe([(r * 1.12, 0), (r * 1.12, 0.018), (r * 0.92, 0.026), (r * 0.92, L - 0.012), (r * 1.06, L - 0.006), (r * 1.06, L)],
-                           (dx * base, dy * base, z), red, seg=24, rot=rot))
-        cb = base + L   # brass cap
-        P.append(lib.lathe([(r * 1.1, 0), (r * 1.12, 0.006), (r * 1.12, 0.02), (r * 1.0, 0.026), (r * 0.55, 0.03), (0, 0.031)],
-                           (dx * cb, dy * cb, z), brass, seg=24, rot=rot))
+        P.append(
+            lib.lathe(
+                [(r * 1.12, 0), (r * 1.12, 0.018), (r * 0.92, 0.026), (r * 0.92, L - 0.012), (r * 1.06, L - 0.006), (r * 1.06, L)],
+                (dx * base, dy * base, z),
+                red,
+                seg=24,
+                rot=rot,
+            )
+        )
+        cb = base + L  # brass cap
+        P.append(
+            lib.lathe(
+                [(r * 1.1, 0), (r * 1.12, 0.006), (r * 1.12, 0.02), (r * 1.0, 0.026), (r * 0.55, 0.03), (0, 0.031)],
+                (dx * cb, dy * cb, z),
+                brass,
+                seg=24,
+                rot=rot,
+            )
+        )
         nut(b, (dx * (cb + 0.037), dy * (cb + 0.037), z), r * 0.3, 0.014, brass, rot=rot)
         # chain: lug under the cap, links of alternating orientation down to a lug on the barrel
         p0 = Vector((dx * (cb + 0.012), dy * (cb + 0.012), z - r * 1.1))
@@ -978,7 +1127,7 @@ def hydrant(v):
             ring = [(0.009 * math.cos(2 * PI * q / 8), 0.0, 0.006 * math.sin(2 * PI * q / 8)) for q in range(9)]
             spin = (k % 2) * PI / 2
             pts = []
-            for rx, ry, rz in ring:   # link lies along the chain direction, every second one turned 90 deg
+            for rx, ry, rz in ring:  # link lies along the chain direction, every second one turned 90 deg
                 lx, lz = rx, rz
                 ly = 0.0
                 if spin:
@@ -1010,13 +1159,13 @@ def bunting(v):
         return (cz(x + 0.01) - cz(x - 0.01)) / 0.02
 
     b = lib.Bm()
-    for a, c in zip(ties, ties[1:]):   # cord: one tube per swag (kinks at the ties)
+    for a, c in zip(ties, ties[1:]):  # cord: one tube per swag (kinks at the ties)
         tube(b, [(a + (c - a) * k / 24, 0, cz(a + (c - a) * k / 24)) for k in range(25)], 0.018, rope, sides=7)
-    for s in (-1, 1):   # end loops
+    for s in (-1, 1):  # end loops
         tube(b, [(s * 2.985 + 0.032 * math.cos(2 * PI * k / 14), 0, Z0 + 0.032 * math.sin(2 * PI * k / 14)) for k in range(15)], 0.008, ring, sides=5)
-    for x in ties[1:3]:   # hanging rings at the middle ties
+    for x in ties[1:3]:  # hanging rings at the middle ties
         tube(b, [(x + 0.022 * math.cos(2 * PI * k / 12), 0, Z0 + 0.024 + 0.022 * math.sin(2 * PI * k / 12)) for k in range(13)], 0.007, ring, sides=5)
-        b.uvs((x, 0, Z0), 0.022, rope, seg=8, rings=5, scale=(1.3, 1, 1))   # knot
+        b.uvs((x, 0, Z0), 0.022, rope, seg=8, rings=5, scale=(1.3, 1, 1))  # knot
     hw, L = 0.116, 0.262
     i = 0
     for a, c in zip(ties, ties[1:]):
@@ -1032,9 +1181,9 @@ def bunting(v):
                 tt = j / 5
                 row = []
                 for u in (-1, -0.5, 0, 0.5, 1):
-                    xx = x + hw * u * (1 - tt) + sway * tt ** 1.5
+                    xx = x + hw * u * (1 - tt) + sway * tt**1.5
                     top = cz(x + hw * u) - 0.017
-                    yy = fl * tt ** 1.3 + tw * u * (1 - tt) + 0.008 * math.sin(PI * (u + 1) / 2) * (1 - tt)
+                    yy = fl * tt**1.3 + tw * u * (1 - tt) + 0.008 * math.sin(PI * (u + 1) / 2) * (1 - tt)
                     row.append((xx, yy, top - L * tt))
                 rows.append(row)
             rows.append([(x + sway, fl * 1.05, cz(x) - 0.017 - L)])
@@ -1053,10 +1202,19 @@ STREET = {
     "bench_green": (bench, dict(wood="#3f6b4a", paint=True, tags=["day", "station"], what="green station bench")),
     "border_barrier_red": (barrier, dict(c1="#c8302a", c2="#f2f2f2", tags=["border", "day", "checkpoint"], what="red and white striped border boom barrier")),
     "border_barrier_black": (barrier, dict(c1="#1d1d1f", c2="#f2f2f2", tags=["border", "rail"], what="black and white boom barrier")),
-    "flag_czech": (flagpole, dict(cols=["#11457e", "#ffffff", "#d7141a"], kind="czech", tags=["border", "day"], what="flag pole with the Czech flag (white-red with a blue wedge)")),
-    "flag_tricolour_v": (flagpole, dict(cols=["#1d3f8c", "#ffffff", "#c8202a"], kind="v", tags=["day", "france"], what="flag pole, blue-white-red vertical tricolour")),
+    "flag_czech": (
+        flagpole,
+        dict(cols=["#11457e", "#ffffff", "#d7141a"], kind="czech", tags=["border", "day"], what="flag pole with the Czech flag (white-red with a blue wedge)"),
+    ),
+    "flag_tricolour_v": (
+        flagpole,
+        dict(cols=["#1d3f8c", "#ffffff", "#c8202a"], kind="v", tags=["day", "france"], what="flag pole, blue-white-red vertical tricolour"),
+    ),
     "flag_tricolour_h": (flagpole, dict(cols=["#c8202a", "#ffffff", "#1d3f8c"], tags=["day", "netherlands"], what="flag pole, red-white-blue horizontal flag")),
-    "flag_saffron": (flagpole, dict(cols=["#ff9933", "#ffffff", "#138808"], chakra="#0a2a8a", tags=["day", "india"], what="flag pole, saffron-white-green flag")),
+    "flag_saffron": (
+        flagpole,
+        dict(cols=["#ff9933", "#ffffff", "#138808"], chakra="#0a2a8a", tags=["day", "india"], what="flag pole, saffron-white-green flag"),
+    ),
     "fence_picket_white": (fence, dict(kind="picket", color="#dcd8cc", tags=["day", "town", "garden"], what="white picket fence, 5 m")),
     "fence_rail_wood": (fence, dict(kind="rail", tags=["day", "farm", "countryside"], what="wooden rail fence, 5 m")),
     "fence_barbed": (fence, dict(kind="barbed", tags=["camp", "border", "trench", "night"], what="barbed wire fence on wooden posts, 5 m")),
@@ -1066,21 +1224,48 @@ STREET = {
     "mailbox_red": (mailbox, dict(color="#c8302a", tags=["day", "town"], what="red mailbox on a post")),
     "mailbox_blue": (mailbox, dict(color="#2c5ea8", tags=["day", "town"], what="blue mailbox on a post")),
     "hydrant_red": (hydrant, dict(tags=["day", "city", "town"], what="red fire hydrant")),
-    "bunting_party": (bunting, dict(cols=["#d22e2a", "#ffffff", "#2c5ea8", "#f1c232"], tags=["day", "race", "fair", "festival"], what="string of triangle party flags 6 m")),
+    "bunting_party": (
+        bunting,
+        dict(cols=["#d22e2a", "#ffffff", "#2c5ea8", "#f1c232"], tags=["day", "race", "fair", "festival"], what="string of triangle party flags 6 m"),
+    ),
     "bunting_india": (bunting, dict(cols=["#ff9933", "#ffffff", "#138808"], tags=["day", "festival", "india"], what="saffron-white-green bunting 6 m")),
 }
 
 
 FAMILIES = {"street": STREET}
-WORDS = {"hill": ["hill", "hills", "forest", "woods", "pahadi"], "treeline": ["trees", "forest", "woods", "jungle"], "pine": ["pine", "tree", "forest", "fir", "jungle"], "tree": ["tree", "trees", "ped", "forest"], "bush": ["bush", "shrub", "jhaadi"],
-         "rock": ["rock", "stone", "boulder", "pathar"], "mound": ["mound", "heap", "pile", "snow", "dirt"], "mountain": ["mountain", "mountains", "hills", "pahad"],
-         "cloud": ["cloud", "clouds", "badal", "sky"], "grass": ["grass", "ghaas", "field"], "house": ["house", "home", "building", "ghar"],
-         "town": ["town hall", "hall", "clock tower", "city hall"], "supermarket": ["supermarket", "store", "shop"], "shop": ["shop", "store", "market", "bar", "dukaan"],
-         "cabin": ["cabin", "hut", "lodge"], "barracks": ["barracks", "hut", "camp", "prison camp"], "watchtower": ["tower", "watchtower", "guard tower"],
-         "hangar": ["hangar", "shed", "airfield"], "sentry": ["sentry box", "guard post", "checkpoint"], "lamp": ["lamp", "street light", "lamppost"],
-         "telegraph": ["pole", "telegraph", "wires"], "traffic": ["traffic light", "signal"], "bench": ["bench"], "border": ["barrier", "border", "checkpoint", "boom"],
-         "flag": ["flag", "jhanda"], "fence": ["fence", "wire", "barbed wire"], "rail": ["track", "tracks", "railway", "rail", "signal"], "station": ["station", "depot", "railway station", "platform"], "mailbox": ["mailbox", "letter box", "post"],
-         "hydrant": ["hydrant"], "bunting": ["flags", "bunting", "decorations"]}
+WORDS = {
+    "hill": ["hill", "hills", "forest", "woods", "pahadi"],
+    "treeline": ["trees", "forest", "woods", "jungle"],
+    "pine": ["pine", "tree", "forest", "fir", "jungle"],
+    "tree": ["tree", "trees", "ped", "forest"],
+    "bush": ["bush", "shrub", "jhaadi"],
+    "rock": ["rock", "stone", "boulder", "pathar"],
+    "mound": ["mound", "heap", "pile", "snow", "dirt"],
+    "mountain": ["mountain", "mountains", "hills", "pahad"],
+    "cloud": ["cloud", "clouds", "badal", "sky"],
+    "grass": ["grass", "ghaas", "field"],
+    "house": ["house", "home", "building", "ghar"],
+    "town": ["town hall", "hall", "clock tower", "city hall"],
+    "supermarket": ["supermarket", "store", "shop"],
+    "shop": ["shop", "store", "market", "bar", "dukaan"],
+    "cabin": ["cabin", "hut", "lodge"],
+    "barracks": ["barracks", "hut", "camp", "prison camp"],
+    "watchtower": ["tower", "watchtower", "guard tower"],
+    "hangar": ["hangar", "shed", "airfield"],
+    "sentry": ["sentry box", "guard post", "checkpoint"],
+    "lamp": ["lamp", "street light", "lamppost"],
+    "telegraph": ["pole", "telegraph", "wires"],
+    "traffic": ["traffic light", "signal"],
+    "bench": ["bench"],
+    "border": ["barrier", "border", "checkpoint", "boom"],
+    "flag": ["flag", "jhanda"],
+    "fence": ["fence", "wire", "barbed wire"],
+    "rail": ["track", "tracks", "railway", "rail", "signal"],
+    "station": ["station", "depot", "railway station", "platform"],
+    "mailbox": ["mailbox", "letter box", "post"],
+    "hydrant": ["hydrant"],
+    "bunting": ["flags", "bunting", "decorations"],
+}
 
 
 def main():

@@ -4,6 +4,7 @@
 - code/public/models/CATALOG.md  = the '## blend' section rewritten
 Additive: other packs' entries are never touched.
 """
+
 import json
 from pathlib import Path
 
@@ -16,16 +17,54 @@ missing = [r["file"] for r in recs if not (MODELS / r["file"]).exists()]
 if missing:
     raise SystemExit(f"missing GLB files: {missing[:5]}")
 # Hindi voice lines are Devanagari: every model also answers to its Devanagari (and Roman Hinglish) words
-HI = {"loco": ["इंजन", "ट्रेन", "रेल", "रेलगाड़ी", "engine"], "tender": ["कोयला", "डिब्बा", "ट्रेन"], "coach": ["डिब्बा", "डिब्बे", "ट्रेन", "बोगी", "रेलगाड़ी"],
-      "tank": ["टैंक", "टैंकों"], "plane": ["जहाज़", "जहाज", "हवाई", "विमान", "प्लेन"], "bomber": ["बमवर्षक", "जहाज़", "विमान"], "heli": ["हेलीकॉप्टर"],
-      "capsule": ["कैप्सूल", "यान"], "rocket": ["रॉकेट"], "car": ["कार", "गाड़ी", "गाड़ियाँ", "टैक्सी", "पुलिस"], "van": ["वैन", "गाड़ी"], "bus": ["बस"],
-      "bike": ["साइकिल"], "boat": ["नाव", "नौका"], "warship": ["जहाज़", "युद्धपोत", "नौसेना"], "buoy": ["बोया"], "czech": ["बाधा", "रुकावट"],
-      "field": ["तोप"], "pine": ["पेड़", "जंगल", "चीड़"], "tree": ["पेड़", "पेड़ों", "पत्ते"], "bush": ["झाड़ी"], "rock": ["पत्थर", "चट्टान"],
-      "mound": ["ढेर", "बर्फ़", "मिट्टी"], "mountain": ["पहाड़", "पहाड़ों"], "cloud": ["बादल"], "grass": ["घास", "खेत"], "house": ["घर", "मकान"],
-      "town": ["टाउन", "हॉल", "घंटाघर"], "supermarket": ["दुकान", "सुपरमार्केट"], "shop": ["दुकान", "बाज़ार"], "cabin": ["झोपड़ी", "केबिन"],
-      "barracks": ["बैरक", "कैंप"], "watchtower": ["टावर", "मीनार"], "hangar": ["हैंगर"], "sentry": ["चौकी"], "lamp": ["लैंप", "खंभा", "बत्ती"],
-      "telegraph": ["खंभा", "तार"], "traffic": ["सिग्नल"], "bench": ["बेंच"], "border": ["बॉर्डर", "सीमा", "बैरियर"], "flag": ["झंडा", "तिरंगा"],
-      "fence": ["बाड़", "तार"], "rail": ["पटरी", "पटरियाँ", "रेल", "सिग्नल"], "mailbox": ["डाकपेटी", "लेटरबॉक्स"], "hydrant": ["हाइड्रेंट"], "bunting": ["झंडियाँ"]}
+HI = {
+    "loco": ["इंजन", "ट्रेन", "रेल", "रेलगाड़ी", "engine"],
+    "tender": ["कोयला", "डिब्बा", "ट्रेन"],
+    "coach": ["डिब्बा", "डिब्बे", "ट्रेन", "बोगी", "रेलगाड़ी"],
+    "tank": ["टैंक", "टैंकों"],
+    "plane": ["जहाज़", "जहाज", "हवाई", "विमान", "प्लेन"],
+    "bomber": ["बमवर्षक", "जहाज़", "विमान"],
+    "heli": ["हेलीकॉप्टर"],
+    "capsule": ["कैप्सूल", "यान"],
+    "rocket": ["रॉकेट"],
+    "car": ["कार", "गाड़ी", "गाड़ियाँ", "टैक्सी", "पुलिस"],
+    "van": ["वैन", "गाड़ी"],
+    "bus": ["बस"],
+    "bike": ["साइकिल"],
+    "boat": ["नाव", "नौका"],
+    "warship": ["जहाज़", "युद्धपोत", "नौसेना"],
+    "buoy": ["बोया"],
+    "czech": ["बाधा", "रुकावट"],
+    "field": ["तोप"],
+    "pine": ["पेड़", "जंगल", "चीड़"],
+    "tree": ["पेड़", "पेड़ों", "पत्ते"],
+    "bush": ["झाड़ी"],
+    "rock": ["पत्थर", "चट्टान"],
+    "mound": ["ढेर", "बर्फ़", "मिट्टी"],
+    "mountain": ["पहाड़", "पहाड़ों"],
+    "cloud": ["बादल"],
+    "grass": ["घास", "खेत"],
+    "house": ["घर", "मकान"],
+    "town": ["टाउन", "हॉल", "घंटाघर"],
+    "supermarket": ["दुकान", "सुपरमार्केट"],
+    "shop": ["दुकान", "बाज़ार"],
+    "cabin": ["झोपड़ी", "केबिन"],
+    "barracks": ["बैरक", "कैंप"],
+    "watchtower": ["टावर", "मीनार"],
+    "hangar": ["हैंगर"],
+    "sentry": ["चौकी"],
+    "lamp": ["लैंप", "खंभा", "बत्ती"],
+    "telegraph": ["खंभा", "तार"],
+    "traffic": ["सिग्नल"],
+    "bench": ["बेंच"],
+    "border": ["बॉर्डर", "सीमा", "बैरियर"],
+    "flag": ["झंडा", "तिरंगा"],
+    "fence": ["बाड़", "तार"],
+    "rail": ["पटरी", "पटरियाँ", "रेल", "सिग्नल"],
+    "mailbox": ["डाकपेटी", "लेटरबॉक्स"],
+    "hydrant": ["हाइड्रेंट"],
+    "bunting": ["झंडियाँ"],
+}
 for r in recs:
     key = r["name"][6:].split("_")[0]
     if r["family"] == "things":
@@ -39,10 +78,18 @@ for r in recs:
 
 lib = SKILL / "library" / "assets"
 lib.mkdir(parents=True, exist_ok=True)
-(lib / "ASSETS.json").write_text(json.dumps({"_about": "Blender-made reel-quality models (blender/gen_*.py). Place with "
-    "{\"el\": \"model\", \"name\": \"blend/<id>\", \"x\", \"z\", \"ry\", \"s\"} in a place, or by thing kind. Scale 1 = kit metres "
-    "(person card 1.5 m). tags = the scene types a variant is made for; pick the variant whose tags match the beat's light.",
-    "assets": recs}, indent=1), encoding="utf-8")
+(lib / "ASSETS.json").write_text(
+    json.dumps(
+        {
+            "_about": "Blender-made reel-quality models (blender/gen_*.py). Place with "
+            "{\"el\": \"model\", \"name\": \"blend/<id>\", \"x\", \"z\", \"ry\", \"s\"} in a place, or by thing kind. Scale 1 = kit metres "
+            "(person card 1.5 m). tags = the scene types a variant is made for; pick the variant whose tags match the beat's light.",
+            "assets": recs,
+        },
+        indent=1,
+    ),
+    encoding="utf-8",
+)
 
 cat = MODELS / "CATALOG.md"
 txt = cat.read_text(encoding="utf-8").split("\n## blend")[0].rstrip() + "\n\n"
@@ -53,19 +100,51 @@ lines = [f"## blend ({len(recs)}) — Blender-made, reel quality, scale 1 = kit 
 for k, rs in fam.items():
     lines.append(f"- {k}: " + ", ".join(f"{r['name'][6:]} {r['size'][0]}x{r['size'][1]}x{r['size'][2]}" for r in rs))
 cat.write_text(txt + "\n".join(lines) + "\n", encoding="utf-8")
-tm = SKILL / "blender" / "catalog" / "thing_models.json"   # thing kind -> its Blender variants (engine Thing, 'reel' look)
+tm = SKILL / "blender" / "catalog" / "thing_models.json"  # thing kind -> its Blender variants (engine Thing, 'reel' look)
 if tm.exists():
     (MODELS / "thing_models.json").write_text(tm.read_text(encoding="utf-8"), encoding="utf-8")
 print("REGISTERED", len(recs), "models in", len(fam), "families")
 
 # ---- library/assets/LIBRARY.md: the human + AI index (by family, by scene type, things -> variants) ----
-SCENES = ["day", "golden", "sunset", "dusk", "night", "snow", "winter", "autumn", "storm", "town", "city", "countryside", "forest",
-          "railway", "station", "track", "border", "camp", "battle", "sea", "harbour", "sky", "airfield", "space", "interior"]
-out = ["# LIBRARY — Blender-made models of the kit (generated by blender/register.py; do not edit by hand)", "",
-       "Use: in a place `{\"el\": \"model\", \"name\": \"blend/<id>\", \"x\": .., \"z\": .., \"ry\": .., \"s\": 1}`; as a plan prop "
-       "`{\"name\": \"<word>\", \"model\": \"blend/<id>\", \"at\": \"<slot>\"}` (a line of the beat must name it: ASSETS.json words); "
-       "`thing` kinds in the 'reel' look draw their Blender variant automatically (`color` = the variant word).",
-       f"Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. {len(recs)} models.", "", "## By scene type (pick ids whose tags match the beat)"]
+SCENES = [
+    "day",
+    "golden",
+    "sunset",
+    "dusk",
+    "night",
+    "snow",
+    "winter",
+    "autumn",
+    "storm",
+    "town",
+    "city",
+    "countryside",
+    "forest",
+    "railway",
+    "station",
+    "track",
+    "border",
+    "camp",
+    "battle",
+    "sea",
+    "harbour",
+    "sky",
+    "airfield",
+    "space",
+    "interior",
+]
+out = [
+    "# LIBRARY — Blender-made models of the kit (generated by blender/register.py; do not edit by hand)",
+    "",
+    (
+        "Use: in a place `{\"el\": \"model\", \"name\": \"blend/<id>\", \"x\": .., \"z\": .., \"ry\": .., \"s\": 1}`; as a plan prop "
+        "`{\"name\": \"<word>\", \"model\": \"blend/<id>\", \"at\": \"<slot>\"}` (a line of the beat must name it: ASSETS.json words); "
+        "`thing` kinds in the 'reel' look draw their Blender variant automatically (`color` = the variant word)."
+    ),
+    f"Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. {len(recs)} models.",
+    "",
+    "## By scene type (pick ids whose tags match the beat)",
+]
 for sc in SCENES:
     ids = [r["name"][6:] for r in recs if sc in r.get("tags", []) and r["family"] != "things"]
     if ids:

@@ -15,32 +15,64 @@
   rim puffs, flat base, cream top -> blue-grey underside.
 fit() scales uniformly by the committed height, keeps w / d within 8 % of the committed size, cuts below z = 0.
 """
+
 import math
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bmesh  # noqa: E402
-import bpy  # noqa: E402
-from mathutils import Euler, Matrix, Vector, noise  # noqa: E402
-import lib  # noqa: E402
+import bmesh
+import bpy
+import lib
+from mathutils import Euler, Matrix, Vector, noise
 
 M = lib.mat
 TRUNK = "#5a3c26"
 SNOW, SNOW_SH, ICE = "#f2f6fb", "#d4e0ee", "#d8ecfa"
 
 # committed sizes (catalog w, h, d in kit metres) - fit() matches the height and keeps w, d within 8 %
-SIZE = {"pine_small": (2.12, 4.59, 2.12), "pine_snow_small": (2.12, 4.59, 2.11), "pine_mid": (3.3, 7.14, 3.29), "pine_snow_mid": (3.28, 7.14, 3.3),
-        "pine_tall": (4.71, 10.2, 4.69), "pine_snow_tall": (4.68, 10.2, 4.72), "tree_oak_green": (3.13, 5.13, 3.15), "tree_oak_dark": (3.53, 5.89, 3.21),
-        "tree_autumn_orange": (3.52, 4.77, 2.79), "tree_autumn_yellow": (3.35, 4.83, 3.05), "tree_autumn_red": (2.75, 4.99, 3.49), "tree_birch": (2.82, 5.52, 2.84),
-        "tree_bare_winter": (2.26, 4.92, 2.63), "bush_green": (1.31, 1.03, 1.33), "bush_flowers": (1.42, 1.08, 1.5), "bush_snow": (1.55, 1.02, 1.21),
-        "rock_grey": (1.32, 0.58, 1.29), "rock_pile": (1.61, 0.68, 1.62), "rock_snow": (1.54, 1.06, 1.33), "mound_snow": (6.0, 1.6, 4.0),
-        "mound_dirt": (4.0, 1.2, 3.0), "mound_sand": (4.0, 1.2, 3.0), "mountain_snowcap": (151.59, 39.32, 91.58), "mountain_green": (95.39, 22.31, 56.44),
-        "mountain_winter": (125.14, 30.32, 76.14), "cloud_white": (9.22, 4.45, 4.4), "cloud_pink": (8.6, 4.47, 4.4), "cloud_storm": (8.34, 4.57, 4.4),
-        "grass_tuft": (0.57, 0.48, 0.42), "grass_flowers": (0.69, 0.57, 0.65), "grass_dry": (0.55, 0.47, 0.76), "hill_forest_green": (80.0, 22.32, 34.5),
-        "hill_forest_pine": (80.2, 28.19, 34.51), "hill_forest_autumn": (80.0, 24.71, 34.16), "hill_forest_snow": (80.66, 30.42, 35.15),
-        "hill_meadow": (80.27, 16.68, 34.51), "treeline_green": (41.15, 4.26, 10.76), "treeline_pine": (41.48, 8.41, 10.68), "treeline_snow": (41.45, 8.47, 10.44)}
+SIZE = {
+    "pine_small": (2.12, 4.59, 2.12),
+    "pine_snow_small": (2.12, 4.59, 2.11),
+    "pine_mid": (3.3, 7.14, 3.29),
+    "pine_snow_mid": (3.28, 7.14, 3.3),
+    "pine_tall": (4.71, 10.2, 4.69),
+    "pine_snow_tall": (4.68, 10.2, 4.72),
+    "tree_oak_green": (3.13, 5.13, 3.15),
+    "tree_oak_dark": (3.53, 5.89, 3.21),
+    "tree_autumn_orange": (3.52, 4.77, 2.79),
+    "tree_autumn_yellow": (3.35, 4.83, 3.05),
+    "tree_autumn_red": (2.75, 4.99, 3.49),
+    "tree_birch": (2.82, 5.52, 2.84),
+    "tree_bare_winter": (2.26, 4.92, 2.63),
+    "bush_green": (1.31, 1.03, 1.33),
+    "bush_flowers": (1.42, 1.08, 1.5),
+    "bush_snow": (1.55, 1.02, 1.21),
+    "rock_grey": (1.32, 0.58, 1.29),
+    "rock_pile": (1.61, 0.68, 1.62),
+    "rock_snow": (1.54, 1.06, 1.33),
+    "mound_snow": (6.0, 1.6, 4.0),
+    "mound_dirt": (4.0, 1.2, 3.0),
+    "mound_sand": (4.0, 1.2, 3.0),
+    "mountain_snowcap": (151.59, 39.32, 91.58),
+    "mountain_green": (95.39, 22.31, 56.44),
+    "mountain_winter": (125.14, 30.32, 76.14),
+    "cloud_white": (9.22, 4.45, 4.4),
+    "cloud_pink": (8.6, 4.47, 4.4),
+    "cloud_storm": (8.34, 4.57, 4.4),
+    "grass_tuft": (0.57, 0.48, 0.42),
+    "grass_flowers": (0.69, 0.57, 0.65),
+    "grass_dry": (0.55, 0.47, 0.76),
+    "hill_forest_green": (80.0, 22.32, 34.5),
+    "hill_forest_pine": (80.2, 28.19, 34.51),
+    "hill_forest_autumn": (80.0, 24.71, 34.16),
+    "hill_forest_snow": (80.66, 30.42, 35.15),
+    "hill_meadow": (80.27, 16.68, 34.51),
+    "treeline_green": (41.15, 4.26, 10.76),
+    "treeline_pine": (41.48, 8.41, 10.68),
+    "treeline_snow": (41.45, 8.47, 10.44),
+}
 
 
 # ---------------- in-file builder (bmesh, many parts, per-face materials) ----------------
@@ -68,7 +100,7 @@ class G(lib.Bm):
             k = 1 + (rnd.uniform(-jit, jit) if jit and rnd else 0.0)
             v.co = T @ (v.co * k)
         faces = list({f for v in res["verts"] for f in v.link_faces})
-        if tone:      # per-face material from the face normal (snow lumps: white top, blue-grey underside)
+        if tone:  # per-face material from the face normal (snow lumps: white top, blue-grey underside)
             for f in faces:
                 f.normal_update()
                 self.paint([f], tone(f), smooth)
@@ -137,8 +169,30 @@ class G(lib.Bm):
         bx, by, bz = base
         return self.tube([(bx, by, bz), (bx, by, bz + h)], [r, 0.0], m, seg=seg, smooth=smooth, cap=False)
 
-    def star(self, c, r_out, r_in, th, n, m_top, m_under, rot=0.0, p=1.5, tilt=(0.0, 0.0), rings=(0.42, 0.74, 1.0), ridge=0.14,
-             under=0.32, rnd=None, jit=0.18, smooth=False, angs=None, rads=None, lift=0.0, norm=None, bands=None):
+    def star(
+        self,
+        c,
+        r_out,
+        r_in,
+        th,
+        n,
+        m_top,
+        m_under,
+        rot=0.0,
+        p=1.5,
+        tilt=(0.0, 0.0),
+        rings=(0.42, 0.74, 1.0),
+        ridge=0.14,
+        under=0.32,
+        rnd=None,
+        jit=0.18,
+        smooth=False,
+        angs=None,
+        rads=None,
+        lift=0.0,
+        norm=None,
+        bands=None,
+    ):
         """one pine tier: a drooping star skirt (n boughs: tips low at r_out, notches higher at r_in), folded along each
         bough ridge, + a dark underside cone. bands = materials from the core (apex fan) out to the tips (ring pairs)."""
         mx = Matrix.Translation(Vector(c)) @ Euler((tilt[0], tilt[1], 0)).to_matrix().to_4x4()
@@ -157,15 +211,17 @@ class G(lib.Bm):
             return z
 
         apex = self.bm.verts.new(mx @ Vector((0, 0, th + lift)))
-        RV = [[self.bm.verts.new(mx @ Vector((math.cos(angs[k]) * rads[k] * s, math.sin(angs[k]) * rads[k] * s, zf(rads[k] * s, k, s))))
-               for k in range(K)] for s in rings]
+        RV = [
+            [self.bm.verts.new(mx @ Vector((math.cos(angs[k]) * rads[k] * s, math.sin(angs[k]) * rads[k] * s, zf(rads[k] * s, k, s)))) for k in range(K)]
+            for s in rings
+        ]
         B = bands or [m_top] * len(rings)
         self.paint([self.bm.faces.new((apex, RV[0][k], RV[0][(k + 1) % K])) for k in range(K)], B[0], smooth)
         for j, (A, Bq) in enumerate(zip(RV, RV[1:])):
             fs = []
             for k in range(K):
                 k2 = (k + 1) % K
-                if k % 2 == 0:   # diagonal along the bough ridge: crisp folded bough plates
+                if k % 2 == 0:  # diagonal along the bough ridge: crisp folded bough plates
                     fs += [self.bm.faces.new((A[k], A[k2], Bq[k2])), self.bm.faces.new((A[k], Bq[k2], Bq[k]))]
                 else:
                     fs += [self.bm.faces.new((A[k], A[k2], Bq[k])), self.bm.faces.new((A[k2], Bq[k2], Bq[k]))]
@@ -319,9 +375,11 @@ def fib(n):
 
 def snow_tone(top, side, under, k_top=0.55, k_side=-0.05):
     """face -> snow material by slope: lit white top, cool side, blue-grey underside / overhang"""
+
     def f(face):
         nz = face.normal.z
         return top if nz > k_top else (side if nz > k_side else under)
+
     return f
 
 
@@ -333,14 +391,17 @@ def stripes(rnd, mats, shade=None, z_shade=1e9, seg=10):
         if shade is not None and z > z_shade:
             return shade
         return mats[pat[k % seg]]
+
     return cm
 
 
 def drift(g, rnd, W, D, h, peak, tone, ns=48):
     """a soft snow drift ring round a foot (bush / boulder / tree): highest at s = peak, fading to nothing at the rim"""
     off = Vector((rnd.uniform(0, 40), rnd.uniform(0, 40), 0))
-    edge = lambda a: 1 + 0.12 * math.sin(3 * a + off.x) + 0.06 * math.sin(5 * a + off.y)
-    fz = lambda x, y, s: max(0.0, h * (math.exp(-((s - peak) / 0.22) ** 2) if s > peak else 1.0) * (1 + 0.25 * noise.noise(Vector((x * 2, y * 2, 0)) + off)) * (1 - s ** 6)) - 0.01
+    fz = lambda x, y, s: (
+        max(0.0, h * (math.exp(-(((s - peak) / 0.22) ** 2)) if s > peak else 1.0) * (1 + 0.25 * noise.noise(Vector((x * 2, y * 2, 0)) + off)) * (1 - s**6))
+        - 0.01
+    )
     g.polar(fz, W, D, 8, ns, lambda c, n: tone(type("F", (), {"normal": n})), ring_s=(0.2, 0.4, 0.55, 0.66, 0.76, 0.85, 0.93, 1.0))
 
 
@@ -360,15 +421,17 @@ def snow_slab(g, mxt, angs, rads, th, p, R0, T, tone, ring_s=(0.3, 0.6, 0.82, 0.
 
     def zt(rho):
         return th * (1 - min(1.0, rho / R0) ** p)
+
     D = 0.34 * T
 
     def ring(s, top):
         out = []
         for a, e in zip(A, E):
             rho = s * e
-            z = zt(rho) + (T * max(0.0, 1 - s ** 4) ** 0.5 if top else -0.05 * T) - D * s ** 6
+            z = zt(rho) + (T * max(0.0, 1 - s**4) ** 0.5 if top else -0.05 * T) - D * s**6
             out.append(g.bm.verts.new(mxt @ Vector((math.cos(a) * rho, math.sin(a) * rho, z))))
         return out
+
     tops = [ring(s, True) for s in ring_s]
     ct = g.bm.verts.new(mxt @ Vector((0, 0, zt(0) + T)))
     F = [g.bm.faces.new((ct, tops[0][j], tops[0][(j + 1) % N])) for j in range(N)]
@@ -405,14 +468,27 @@ def pine_into(g, rnd, base, h, pal, snow=None, tiers=7, spikes=(5, 7), first=0.2
     bx, by, bz = base
     tr = 0.027 * h
     zf = bz + first * h
-    g.tube([(bx, by, bz - 0.03), (bx, by, bz + 0.04 * h), (bx, by, zf * 0.55), (bx, by, zf), (bx, by, bz + 0.55 * h), (bx, by, bz + 0.93 * h)],
-           [tr * 1.45, tr * 1.1, tr, tr * 0.9, tr * 0.58, tr * 0.12], None, seg=10, flute=0.05,
-           cm=stripes(rnd, pal["bark"], pal["shade"], zf + 0.25 * h / tiers, seg=10))
+    g.tube(
+        [(bx, by, bz - 0.03), (bx, by, bz + 0.04 * h), (bx, by, zf * 0.55), (bx, by, zf), (bx, by, bz + 0.55 * h), (bx, by, bz + 0.93 * h)],
+        [tr * 1.45, tr * 1.1, tr, tr * 0.9, tr * 0.58, tr * 0.12],
+        None,
+        seg=10,
+        flute=0.05,
+        cm=stripes(rnd, pal["bark"], pal["shade"], zf + 0.25 * h / tiers, seg=10),
+    )
     if roots:
         for k in range(4):
             a = 2 * math.pi * k / 4 + rnd.uniform(-0.4, 0.4)
-            g.tube([(bx + math.cos(a) * tr * 0.4, by + math.sin(a) * tr * 0.4, bz + 0.05 * h), (bx + math.cos(a) * tr * 1.5, by + math.sin(a) * tr * 1.5, bz + 0.012 * h),
-                    (bx + math.cos(a) * tr * 2.5, by + math.sin(a) * tr * 2.5, bz - 0.02)], [tr * 0.45, tr * 0.3, tr * 0.1], pal["bark"][1], seg=5)
+            g.tube(
+                [
+                    (bx + math.cos(a) * tr * 0.4, by + math.sin(a) * tr * 0.4, bz + 0.05 * h),
+                    (bx + math.cos(a) * tr * 1.5, by + math.sin(a) * tr * 1.5, bz + 0.012 * h),
+                    (bx + math.cos(a) * tr * 2.5, by + math.sin(a) * tr * 2.5, bz - 0.02),
+                ],
+                [tr * 0.45, tr * 0.3, tr * 0.1],
+                pal["bark"][1],
+                seg=5,
+            )
     sp = h * (1 - first) / (tiers + 0.6)
     lay = []
     for i in range(tiers):
@@ -424,17 +500,47 @@ def pine_into(g, rnd, base, h, pal, snow=None, tiers=7, spikes=(5, 7), first=0.2
         p = 1.3 + 0.5 * (1 - t)
         tilt = (rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04))
         bands = [pal["core"], pal["mid"], pal["hi"] if t > 0.5 else pal["tip"]]
-        A = g.star((bx, by, z0), ro, ro * 0.45, th, n, None, pal["under"], rot=rnd.uniform(0, 6.3), p=p, tilt=tilt, rnd=rnd,
-                   rings=(0.4, 0.72, 1.0), ridge=0.2, bands=bands, jit=0.14)
+        A = g.star(
+            (bx, by, z0),
+            ro,
+            ro * 0.45,
+            th,
+            n,
+            None,
+            pal["under"],
+            rot=rnd.uniform(0, 6.3),
+            p=p,
+            tilt=tilt,
+            rnd=rnd,
+            rings=(0.4, 0.72, 1.0),
+            ridge=0.2,
+            bands=bands,
+            jit=0.14,
+        )
         lay.append((A, ro, th, p, n))
         if snow:
             snow_slab(g, A[2], A[0], A[1], th, p, ro, 0.24 * sp if i < tiers - 1 else 0.18 * sp, snow)
-        elif i < tiers - 1:     # inner ring of shorter boughs, offset half a bough: fills the notches (lush, layered fronds)
+        elif i < tiers - 1:  # inner ring of shorter boughs, offset half a bough: fills the notches (lush, layered fronds)
             ri = ro * 0.7
-            g.star((bx, by, z0 + 0.32 * sp), ri, ri * 0.45, th * 0.82, n, None, pal["under"], rot=A[0][0] + math.pi / n, p=p, tilt=tilt, rnd=rnd,
-                   rings=(0.45, 1.0), ridge=0.2, bands=[pal["core"], pal["mid"], pal["tip"]], jit=0.14)
-    if cones:      # a few hanging cones under the lower tiers
-        for (angs, rads, mxt), ro, th, p, n in lay[1:max(3, len(lay) // 2)]:
+            g.star(
+                (bx, by, z0 + 0.32 * sp),
+                ri,
+                ri * 0.45,
+                th * 0.82,
+                n,
+                None,
+                pal["under"],
+                rot=A[0][0] + math.pi / n,
+                p=p,
+                tilt=tilt,
+                rnd=rnd,
+                rings=(0.45, 1.0),
+                ridge=0.2,
+                bands=[pal["core"], pal["mid"], pal["tip"]],
+                jit=0.14,
+            )
+    if cones:  # a few hanging cones under the lower tiers
+        for (angs, rads, mxt), ro, th, p, n in lay[1 : max(3, len(lay) // 2)]:
             for k in rnd.sample(range(0, 2 * n, 2), 2):
                 a, R = angs[k], rads[k] * 0.6
                 q = mxt @ Vector((math.cos(a) * R, math.sin(a) * R, th * 0.2 - 0.09))
@@ -471,33 +577,80 @@ def pine(v):
     snow = snow_tone(M("#f5f7fb", 0.66), M("#dbe4f0", 0.72), M("#a9bad2", 0.8)) if snowy else None
     tiers = {4.5: 6, 7.0: 7, 10.0: 8}.get(h, 7)
     pine_into(g, rnd, (0, 0, 0), h, pal, snow=snow, tiers=tiers, cones=None if snowy else M("#5a3a22", 0.84))
-    if snowy:    # soft drift round the foot (no dark ground star)
+    if snowy:  # soft drift round the foot (no dark ground star)
         st = snow_tone(M("#f5f7fb", 0.66), M("#dbe4f0", 0.72), M("#b8c7dc", 0.8), k_top=0.6, k_side=0.2)
         g.lump((0, 0, -0.03), 0.09 * h, None, sub=4, scale=(1.3, 1.15, 0.22), jit=0.05, rnd=rnd, tone=st)
     return g.obj("pine")
 
 
 # ---------------- broadleaf trees ----------------
-HUES = {"green": ("#1a3618", "#2a5222", "#35632a", "#457833"), "dark": ("#122a16", "#1e3e20", "#284e28", "#355f2f"),
-        "orange": ("#6a3012", "#ac501c", "#c46822", "#da8430"), "yellow": ("#6c5012", "#ad881f", "#c6a02a", "#dcb83c"),
-        "red": ("#561c12", "#90301c", "#a63c22", "#c0502a"), "olive": ("#2c3a18", "#3e5020", "#4c5e26", "#5e7030"),
-        "birch": ("#34501c", "#5a8030", "#6a9238", "#80a844"), "bush": ("#163018", "#24461f", "#2d5626", "#3a682e"),
-        "bush_snow": ("#10261a", "#1a3a20", "#214626", "#2a522e")}
+HUES = {
+    "green": ("#1a3618", "#2a5222", "#35632a", "#457833"),
+    "dark": ("#122a16", "#1e3e20", "#284e28", "#355f2f"),
+    "orange": ("#6a3012", "#ac501c", "#c46822", "#da8430"),
+    "yellow": ("#6c5012", "#ad881f", "#c6a02a", "#dcb83c"),
+    "red": ("#561c12", "#90301c", "#a63c22", "#c0502a"),
+    "olive": ("#2c3a18", "#3e5020", "#4c5e26", "#5e7030"),
+    "birch": ("#34501c", "#5a8030", "#6a9238", "#80a844"),
+    "bush": ("#163018", "#24461f", "#2d5626", "#3a682e"),
+    "bush_snow": ("#10261a", "#1a3a20", "#214626", "#2a522e"),
+}
 ROUGH4 = (0.92, 0.86, 0.76, 0.62)
 
 # canopy layouts per id: (x / ax, y / ay, z in the canopy zone 0..1, radius / min(ax, ay), vertical scale)
-LAYOUT = {"round": [(0.0, 0.05, 0.56, 0.62, 0.9), (0.66, 0.18, 0.3, 0.46, 0.82), (-0.6, 0.34, 0.33, 0.48, 0.84), (0.1, -0.64, 0.28, 0.45, 0.82),
-                    (-0.28, -0.2, 0.86, 0.4, 0.82), (0.44, -0.28, 0.66, 0.34, 0.8)],
-          "tall": [(0.0, 0.0, 0.46, 0.6, 0.95), (0.08, 0.1, 0.86, 0.46, 0.9), (0.62, 0.3, 0.24, 0.44, 0.82), (-0.62, 0.12, 0.3, 0.46, 0.82),
-                   (0.14, -0.62, 0.22, 0.42, 0.8), (-0.4, -0.36, 0.66, 0.36, 0.82), (0.5, -0.2, 0.62, 0.3, 0.8)],
-          "spread": [(-0.42, 0.05, 0.46, 0.66, 0.74), (0.46, -0.08, 0.5, 0.62, 0.74), (0.02, 0.2, 0.82, 0.5, 0.8), (0.8, 0.28, 0.26, 0.36, 0.7),
-                     (-0.82, -0.3, 0.24, 0.34, 0.7), (0.05, -0.58, 0.34, 0.4, 0.74)],
-          "lumpy": [(0.06, 0.0, 0.58, 0.58, 0.9), (-0.58, -0.3, 0.38, 0.5, 0.82), (0.6, -0.18, 0.4, 0.46, 0.84), (-0.2, 0.62, 0.3, 0.44, 0.8),
-                    (0.46, 0.52, 0.62, 0.36, 0.8), (-0.34, 0.1, 0.9, 0.38, 0.8), (0.26, -0.62, 0.2, 0.32, 0.76)],
-          "vase": [(0.0, 0.0, 0.5, 0.62, 1.05), (0.0, -0.1, 0.86, 0.5, 0.95), (-0.1, 0.62, 0.3, 0.5, 0.9), (0.1, -0.64, 0.26, 0.48, 0.88),
-                   (0.5, 0.3, 0.62, 0.38, 0.9), (-0.45, -0.35, 0.68, 0.36, 0.88)],
-          "column": [(0.0, 0.0, 0.1, 0.62, 1.15), (0.22, 0.14, 0.32, 0.6, 1.2), (-0.2, -0.16, 0.5, 0.6, 1.2), (0.16, -0.05, 0.7, 0.54, 1.2),
-                     (-0.08, 0.12, 0.88, 0.44, 1.15), (0.5, -0.3, 0.42, 0.34, 1.1), (-0.48, 0.32, 0.6, 0.32, 1.1)]}
+LAYOUT = {
+    "round": [
+        (0.0, 0.05, 0.56, 0.62, 0.9),
+        (0.66, 0.18, 0.3, 0.46, 0.82),
+        (-0.6, 0.34, 0.33, 0.48, 0.84),
+        (0.1, -0.64, 0.28, 0.45, 0.82),
+        (-0.28, -0.2, 0.86, 0.4, 0.82),
+        (0.44, -0.28, 0.66, 0.34, 0.8),
+    ],
+    "tall": [
+        (0.0, 0.0, 0.46, 0.6, 0.95),
+        (0.08, 0.1, 0.86, 0.46, 0.9),
+        (0.62, 0.3, 0.24, 0.44, 0.82),
+        (-0.62, 0.12, 0.3, 0.46, 0.82),
+        (0.14, -0.62, 0.22, 0.42, 0.8),
+        (-0.4, -0.36, 0.66, 0.36, 0.82),
+        (0.5, -0.2, 0.62, 0.3, 0.8),
+    ],
+    "spread": [
+        (-0.42, 0.05, 0.46, 0.66, 0.74),
+        (0.46, -0.08, 0.5, 0.62, 0.74),
+        (0.02, 0.2, 0.82, 0.5, 0.8),
+        (0.8, 0.28, 0.26, 0.36, 0.7),
+        (-0.82, -0.3, 0.24, 0.34, 0.7),
+        (0.05, -0.58, 0.34, 0.4, 0.74),
+    ],
+    "lumpy": [
+        (0.06, 0.0, 0.58, 0.58, 0.9),
+        (-0.58, -0.3, 0.38, 0.5, 0.82),
+        (0.6, -0.18, 0.4, 0.46, 0.84),
+        (-0.2, 0.62, 0.3, 0.44, 0.8),
+        (0.46, 0.52, 0.62, 0.36, 0.8),
+        (-0.34, 0.1, 0.9, 0.38, 0.8),
+        (0.26, -0.62, 0.2, 0.32, 0.76),
+    ],
+    "vase": [
+        (0.0, 0.0, 0.5, 0.62, 1.05),
+        (0.0, -0.1, 0.86, 0.5, 0.95),
+        (-0.1, 0.62, 0.3, 0.5, 0.9),
+        (0.1, -0.64, 0.26, 0.48, 0.88),
+        (0.5, 0.3, 0.62, 0.38, 0.9),
+        (-0.45, -0.35, 0.68, 0.36, 0.88),
+    ],
+    "column": [
+        (0.0, 0.0, 0.1, 0.62, 1.15),
+        (0.22, 0.14, 0.32, 0.6, 1.2),
+        (-0.2, -0.16, 0.5, 0.6, 1.2),
+        (0.16, -0.05, 0.7, 0.54, 1.2),
+        (-0.08, 0.12, 0.88, 0.44, 1.15),
+        (0.5, -0.3, 0.42, 0.34, 1.1),
+        (-0.48, 0.32, 0.6, 0.32, 1.1),
+    ],
+}
 
 
 def mass(g, rnd, c, R, sc, tone, sub=3, amp=(0.08, 0.055, 0.1), freq=(1.4, 3.2, 7.5), flat=0.62, verts=None):
@@ -512,7 +665,7 @@ def mass(g, rnd, c, R, sc, tone, sub=3, amp=(0.08, 0.055, 0.1), freq=(1.4, 3.2, 
     for v in vs:
         d = v.co.normalized()
         e = amp[0] * noise.noise(d * freq[0] + off[0]) + amp[1] * noise.noise(d * freq[1] + off[1])
-        e += amp[2] * (2 * abs(noise.noise(d * freq[2] + off[2])) - 0.45)      # leaf clumps split by dark crevices: a leafy, broken edge
+        e += amp[2] * (2 * abs(noise.noise(d * freq[2] + off[2])) - 0.45)  # leaf clumps split by dark crevices: a leafy, broken edge
         q = Vector((d.x * sc[0], d.y * sc[1], d.z * sc[2])) * (R * (1 + e))
         if q.z < zf:
             q.z = zf + (q.z - zf) * 0.5
@@ -529,6 +682,7 @@ def mass(g, rnd, c, R, sc, tone, sub=3, amp=(0.08, 0.055, 0.1), freq=(1.4, 3.2, 
 def foliage_tone(g, rnd, pick, zlo, zhi, axis=(0.0, 0.0), dither=0.0, inward=0.45):
     """face -> one of 4 values (deep core, dark, mid, sunlit) from slope, height in the canopy, cavity and facing
     inward; pick(k, centre) -> the material (hue per mass, autumn mixing)"""
+
     def tone(f, e):
         n, c = f.normal, f.calc_center_median()
         hz = 2 * (c.z - zlo) / max(zhi - zlo, 1e-3) - 1
@@ -537,6 +691,7 @@ def foliage_tone(g, rnd, pick, zlo, zhi, axis=(0.0, 0.0), dither=0.0, inward=0.4
         L = 0.5 * n.z + 0.45 * hz + 3.2 * e - inward * inn + 0.18 * noise.noise(c * 2.2) + (rnd.uniform(-dither, dither) if dither else 0.0)
         k = 0 if L < -0.45 else 1 if L < -0.02 else 2 if L < 0.44 else 3
         g.paint([f], pick(k, c), True)
+
     return tone
 
 
@@ -553,6 +708,7 @@ def blob(g, rnd, c, R, sc, m, sub=3, amp=(0.09, 0.045), freq=(1.3, 2.9), flat=0.
         if q.z < zf:
             q.z = zf + (q.z - zf) * 0.5
         return c + q
+
     res = bmesh.ops.create_icosphere(g.bm, subdivisions=sub, radius=1.0, matrix=Matrix.Identity(4))
     for v in res["verts"]:
         v.co = shape(v.co.normalized())
@@ -642,7 +798,13 @@ def broadleaf(v):
     for x, y, z, r, sz in lay:
         R = r * rm * rnd.uniform(0.94, 1.06) * (1.12 if birch else 1.0)
         cz = zb + z * (zt - zb)
-        masses.append((Vector((x * ax * (1.15 if birch else 1.0) + rnd.uniform(-0.05, 0.05) * ax, y * ay + rnd.uniform(-0.05, 0.05) * ay, cz)), R, (rnd.uniform(0.95, 1.05), rnd.uniform(0.95, 1.05), sz)))
+        masses.append(
+            (
+                Vector((x * ax * (1.15 if birch else 1.0) + rnd.uniform(-0.05, 0.05) * ax, y * ay + rnd.uniform(-0.05, 0.05) * ay, cz)),
+                R,
+                (rnd.uniform(0.95, 1.05), rnd.uniform(0.95, 1.05), sz),
+            )
+        )
     zlo = min(c.z - R * s[2] * 0.6 for c, R, s in masses)
     zhi = max(c.z + R * s[2] for c, R, s in masses)
     names, wts = list(hues), [hues[k] for k in hues]
@@ -651,8 +813,16 @@ def broadleaf(v):
     # green ones low and inside); leaves lighter toward the sunlit top
     cxy = Vector((sum(c.x for c, _, _ in masses) / len(masses), sum(c.y for c, _, _ in masses) / len(masses), 0))
     green_low = "olive" in P
-    blob(g, rnd, (cxy.x, cxy.y, zlo + 0.45 * (zhi - zlo)), 0.5 * rm, (1.15 if not birch else 0.8, 1.1 if not birch else 0.8, 1.5 if birch else 1.0),
-         (P["olive"] if green_low else P[names[0]])[0], sub=3, flat=0.3)
+    blob(
+        g,
+        rnd,
+        (cxy.x, cxy.y, zlo + 0.45 * (zhi - zlo)),
+        0.5 * rm,
+        (1.15 if not birch else 0.8, 1.1 if not birch else 0.8, 1.5 if birch else 1.0),
+        (P["olive"] if green_low else P[names[0]])[0],
+        sub=3,
+        flat=0.3,
+    )
     shrink = 0.9
     body = [(c, R * shrink, sc) for c, R, sc in masses]
     order = sorted(range(len(masses)), key=lambda j: -masses[j][1])
@@ -671,6 +841,7 @@ def broadleaf(v):
             h = main if rnd.random() < 0.8 else rnd.choice(mix)
             lv = 0.6 * nn.z + 1.0 * ((p.z - zlo) / max(zhi - zlo, 1e-3) - 0.5) + rnd.gauss(0, 0.2)
             return P[h][1 if lv < -0.35 else 2 if lv < 0.32 else 3]
+
         leaves_on(g, rnd, shape, c, R, sc, Lf, tone, others, dens=3.6, cap=700)
     # trunk (striped bark, darker in the canopy's shade) + primary branches into every mass
     fork = Vector((rnd.uniform(-0.04, 0.04) * W, rnd.uniform(-0.04, 0.04) * D, zb + (0.0 if birch else 0.04) * (zt - zb)))
@@ -678,7 +849,7 @@ def broadleaf(v):
     if birch:
         bpat = [rnd.choice((0, 0, 1, 2)) for _ in range(10)]
 
-        def cm(k, z):     # cream bark, greyer toward the foot, shaded inside the canopy, patchy value per column
+        def cm(k, z):  # cream bark, greyer toward the foot, shaded inside the canopy, patchy value per column
             if z < 0.07 * H:
                 return grey
             if z > zb + 0.12 * H:
@@ -686,40 +857,64 @@ def broadleaf(v):
             if z < 0.22 * H:
                 return (bark[2], grey, bark[1])[(k + int(z * 5)) % 3]
             return bark[(bpat[k % 10] + int(z * 3)) % 3]
-        g.tube([(0, 0, -0.03), (0, 0, 0.06 * H), (fork.x * 0.5, fork.y * 0.5, fork.z * 0.6), fork, fork.lerp(lead_top, 0.5), lead_top],
-               [tr * 1.25, tr * 1.08, tr, tr * 0.9, tr * 0.62, tr * 0.25], None, seg=10, cm=cm)
-        for k in range(rnd.randint(17, 22)):     # sparse irregular black lenticels (horizontal), a few bigger scars
+
+        g.tube(
+            [(0, 0, -0.03), (0, 0, 0.06 * H), (fork.x * 0.5, fork.y * 0.5, fork.z * 0.6), fork, fork.lerp(lead_top, 0.5), lead_top],
+            [tr * 1.25, tr * 1.08, tr, tr * 0.9, tr * 0.62, tr * 0.25],
+            None,
+            seg=10,
+            cm=cm,
+        )
+        for k in range(rnd.randint(17, 22)):  # sparse irregular black lenticels (horizontal), a few bigger scars
             z = rnd.uniform(0.07, 0.95) * fork.z * 1.05
             a = rnd.uniform(0, 6.3)
             rz = tr * (1.0 - 0.1 * z / fork.z) + 0.003
             big = rnd.random() < 0.25
-            g.cube((math.cos(a) * rz, math.sin(a) * rz, z), (0.01, rnd.uniform(0.05, 0.1) if not big else rnd.uniform(0.09, 0.14),
-                                                             rnd.uniform(0.012, 0.022) if not big else rnd.uniform(0.025, 0.04)), dark, rot=(0, 0, a))
+            g.cube(
+                (math.cos(a) * rz, math.sin(a) * rz, z),
+                (0.01, rnd.uniform(0.05, 0.1) if not big else rnd.uniform(0.09, 0.14), rnd.uniform(0.012, 0.022) if not big else rnd.uniform(0.025, 0.04)),
+                dark,
+                rot=(0, 0, a),
+            )
     else:
         cm = stripes(rnd, bark, shade, zb - 0.12 * H, seg=10)
-        g.tube([(0, 0, -0.04), (0, 0, 0.05 * H), (fork.x * 0.3, fork.y * 0.3, 0.3 * H), fork, fork.lerp(lead_top, 0.6)],
-               [tr * 1.6, tr * 1.12, tr, tr * 0.86, tr * 0.5], None, seg=10, flute=0.05, cm=cm)
-        for k in range(5):     # root flare
+        g.tube(
+            [(0, 0, -0.04), (0, 0, 0.05 * H), (fork.x * 0.3, fork.y * 0.3, 0.3 * H), fork, fork.lerp(lead_top, 0.6)],
+            [tr * 1.6, tr * 1.12, tr, tr * 0.86, tr * 0.5],
+            None,
+            seg=10,
+            flute=0.05,
+            cm=cm,
+        )
+        for k in range(5):  # root flare
             a = 2 * math.pi * k / 5 + rnd.uniform(-0.3, 0.3)
-            g.tube([(math.cos(a) * tr * 0.5, math.sin(a) * tr * 0.5, 0.1 * H), (math.cos(a) * tr * 1.5, math.sin(a) * tr * 1.5, 0.022 * H),
-                    (math.cos(a) * tr * 2.5, math.sin(a) * tr * 2.5, -0.02)], [tr * 0.6, tr * 0.42, tr * 0.16], bark[1], seg=6)
-        for k in range(3):   # bark knots
+            g.tube(
+                [
+                    (math.cos(a) * tr * 0.5, math.sin(a) * tr * 0.5, 0.1 * H),
+                    (math.cos(a) * tr * 1.5, math.sin(a) * tr * 1.5, 0.022 * H),
+                    (math.cos(a) * tr * 2.5, math.sin(a) * tr * 2.5, -0.02),
+                ],
+                [tr * 0.6, tr * 0.42, tr * 0.16],
+                bark[1],
+                seg=6,
+            )
+        for k in range(3):  # bark knots
             a, z = rnd.uniform(0, 6.3), rnd.uniform(0.14, 0.4) * H
             g.lump((math.cos(a) * tr * 0.92, math.sin(a) * tr * 0.92, z), tr * 0.28, bark[2], sub=1, scale=(1, 1, 1.4))
     bm_ = twig if birch else bark[1]
-    for c, R, sc in masses[1:]:     # primary branches: from the fork / trunk into each mass (they show in the sky gaps)
+    for c, R, sc in masses[1:]:  # primary branches: from the fork / trunk into each mass (they show in the sky gaps)
         s0 = fork + Vector((0, 0, rnd.uniform(-0.05, 0.25) * (c.z - fork.z)))
         if birch:
             s0 = Vector((0, 0, min(c.z - R * 0.3, fork.z + (c.z - fork.z) * 0.6)))
         e = s0.lerp(c, 0.82)
         r0 = tr * (0.42 if birch else 0.52)
         limb(g, s0, e, r0, r0 * 0.3, bm_, seg=6 if not birch else 5, lift=0.1, rnd=rnd)
-        if rnd.random() < 0.7:      # a side twig into the gap
+        if rnd.random() < 0.7:  # a side twig into the gap
             q = s0.lerp(e, rnd.uniform(0.45, 0.7))
             o = (q - Vector((0, 0, q.z))).normalized() if (q.xy.length > 1e-3) else Vector((1, 0, 0))
             tip = q + (o + Vector((rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0.6))).normalized() * R * rnd.uniform(0.45, 0.7)
             g.tube([q, q.lerp(tip, 0.5) + Vector((0, 0, 0.04)), tip], [r0 * 0.3, r0 * 0.18, 0.0], bm_, seg=4)
-    if v.get("litter"):   # fallen leaves: sparse irregular leaf-shaped cards drifting to one side
+    if v.get("litter"):  # fallen leaves: sparse irregular leaf-shaped cards drifting to one side
         drift = rnd.uniform(0, 6.3)
         lv = [P[k][j] for k in hues for j in (1, 2, 3)]
         n_ = 0
@@ -734,8 +929,12 @@ def broadleaf(v):
             rot = rnd.uniform(0, 6.3)
             u, w2 = Vector((math.cos(rot), math.sin(rot), 0)), Vector((-math.sin(rot), math.cos(rot), 0))
             p0 = Vector((x, y, 0.008 + rnd.uniform(0, 0.01)))
-            vv = [g.bm.verts.new(p0 - u * L_ / 2), g.bm.verts.new(p0 - u * L_ * 0.05 - w2 * w_ / 2 + Vector((0, 0, 0.006))),
-                  g.bm.verts.new(p0 + u * L_ / 2 + Vector((0, 0, 0.012))), g.bm.verts.new(p0 - u * L_ * 0.05 + w2 * w_ / 2 + Vector((0, 0, 0.006)))]
+            vv = [
+                g.bm.verts.new(p0 - u * L_ / 2),
+                g.bm.verts.new(p0 - u * L_ * 0.05 - w2 * w_ / 2 + Vector((0, 0, 0.006))),
+                g.bm.verts.new(p0 + u * L_ / 2 + Vector((0, 0, 0.012))),
+                g.bm.verts.new(p0 - u * L_ * 0.05 + w2 * w_ / 2 + Vector((0, 0, 0.006))),
+            ]
             g.paint([g.bm.faces.new(vv)], rnd.choice(lv), smooth=False, fixed=True)
     return g.obj("tree")
 
@@ -764,7 +963,7 @@ def bare_tree(v, rnd, W, H, D):
         pts, rad = [p], [r0]
         q, dd = p.copy(), d.copy()
         ns = NP[depth] - 1
-        for s in range(1, ns + 1):      # a gently bending limb, curving up a little
+        for s in range(1, ns + 1):  # a gently bending limb, curving up a little
             dd = (dd + side * rnd.uniform(-0.12, 0.12) + up * (0.06 if depth > 0 else 0.0)).normalized()
             q = q + dd * L / ns
             pts.append(q.copy())
@@ -774,6 +973,7 @@ def bare_tree(v, rnd, W, H, D):
             return
         end = pts[-1]
         grow(end - dd * end_r * 0.5, (dd + Vector((rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), 0.12))).normalized(), end_r, depth + 1)
+        a = 0.0  # the first kid's angle is drawn below (k == 0); the rest step on from it
         for k in range(KIDS[depth]):
             t = rnd.uniform(0.45, 0.9) if depth > 0 else rnd.uniform(0.7, 0.98)
             i = min(ns - 1, int(t * ns))
@@ -785,21 +985,37 @@ def bare_tree(v, rnd, W, H, D):
             nd = (dd * 0.5 + out * rnd.uniform(0.45, 0.7) + up * (0.55 if depth < 3 else 0.6)).normalized()
             rk = r_at * (0.68 if depth == 0 else 0.6)
             grow(at - nd * rk * 0.6, nd, rk, depth + 1)
-            if depth <= 3 and rnd.random() < (0.8 if depth <= 1 else 0.5 if depth == 2 else 0.25):    # snow lump sitting in the crotch
+            if depth <= 3 and rnd.random() < (0.8 if depth <= 1 else 0.5 if depth == 2 else 0.25):  # snow lump sitting in the crotch
                 s = rk * (2.0 if depth <= 1 else 1.7)
                 ang = math.atan2(nd.y, nd.x)
-                g.lump(at + nd * rk * 1.1 + Vector((0, 0, rk * 0.9 + r_at * 0.3)), s, None, sub=3 if depth == 0 else 2, scale=(1.6, 1.0, 0.6), rot=(0, 0, ang), tone=snow)
-            if depth in (2, 3) and nd.z < 0.75 and rnd.random() < 0.2:     # icicle under the limb
+                g.lump(
+                    at + nd * rk * 1.1 + Vector((0, 0, rk * 0.9 + r_at * 0.3)),
+                    s,
+                    None,
+                    sub=3 if depth == 0 else 2,
+                    scale=(1.6, 1.0, 0.6),
+                    rot=(0, 0, ang),
+                    tone=snow,
+                )
+            if depth in (2, 3) and nd.z < 0.75 and rnd.random() < 0.2:  # icicle under the limb
                 L_ = rnd.uniform(0.07, 0.14)
                 g.cone(at - Vector((0, 0, r_at + L_ / 2)), 0.002, r_at * 0.7, L_, ice, seg=5)
 
     grow(Vector((0, 0, -0.04)), Vector((0.03, 0.02, 1)).normalized(), tr, 0)
-    for k in range(5):     # root flare
+    for k in range(5):  # root flare
         a = 2 * math.pi * k / 5 + rnd.uniform(-0.3, 0.3)
-        g.tube([(math.cos(a) * tr * 0.5, math.sin(a) * tr * 0.5, 0.09 * H), (math.cos(a) * tr * 1.5, math.sin(a) * tr * 1.5, 0.02 * H),
-                (math.cos(a) * tr * 2.5, math.sin(a) * tr * 2.5, -0.02)], [tr * 0.55, tr * 0.4, tr * 0.14], bark[1], seg=6)
+        g.tube(
+            [
+                (math.cos(a) * tr * 0.5, math.sin(a) * tr * 0.5, 0.09 * H),
+                (math.cos(a) * tr * 1.5, math.sin(a) * tr * 1.5, 0.02 * H),
+                (math.cos(a) * tr * 2.5, math.sin(a) * tr * 2.5, -0.02),
+            ],
+            [tr * 0.55, tr * 0.4, tr * 0.14],
+            bark[1],
+            seg=6,
+        )
     st = snow_tone(M("#f5f7fb", 0.68), M("#dbe4f0", 0.74), M("#b8c7dc", 0.8), k_top=0.6, k_side=0.2)
-    g.lump((0, 0, -0.05), tr * 3.6, None, sub=4, scale=(1.25, 1.05, 0.24), jit=0.05, rnd=rnd, tone=st)     # drift round the foot
+    g.lump((0, 0, -0.05), tr * 3.6, None, sub=4, scale=(1.25, 1.05, 0.24), jit=0.05, rnd=rnd, tone=st)  # drift round the foot
     for k in range(2):
         a = rnd.uniform(0, 6.3)
         g.lump((math.cos(a) * tr * 3.2, math.sin(a) * tr * 3.2, -0.03), tr * 1.6, None, sub=3, scale=(1.3, 1, 0.36), rot=(0, 0, a), tone=st)
@@ -807,8 +1023,14 @@ def bare_tree(v, rnd, W, H, D):
 
 
 # ---------------- bushes ----------------
-BUSH = [(0.0, 0.02, 0.44, 0.64, 0.95), (0.58, 0.26, 0.2, 0.5, 0.86), (-0.56, 0.3, 0.2, 0.52, 0.84), (0.2, -0.58, 0.19, 0.48, 0.86),
-        (-0.4, -0.44, 0.17, 0.44, 0.82), (0.6, -0.32, 0.16, 0.4, 0.8)]
+BUSH = [
+    (0.0, 0.02, 0.44, 0.64, 0.95),
+    (0.58, 0.26, 0.2, 0.5, 0.86),
+    (-0.56, 0.3, 0.2, 0.52, 0.84),
+    (0.2, -0.58, 0.19, 0.48, 0.86),
+    (-0.4, -0.44, 0.17, 0.44, 0.82),
+    (0.6, -0.32, 0.16, 0.4, 0.8),
+]
 
 
 def bush(v):
@@ -820,12 +1042,18 @@ def bush(v):
     twig = M("#4a3624", 0.95)
     ax, ay = W / 2, D / 2
     rm = min(ax, ay)
-    for k in range(6):    # stems at the foot
+    for k in range(6):  # stems at the foot
         a = rnd.uniform(0, 6.3)
         g.tube([(0, 0, 0), (math.cos(a) * 0.12, math.sin(a) * 0.12, 0.14), (math.cos(a) * 0.28, math.sin(a) * 0.28, 0.26)], [0.03, 0.022, 0.012], twig, seg=5)
     masses = []
     for i, (x, y, z, r, sz) in enumerate(BUSH):
-        masses.append((Vector((x * ax * 0.78, y * ay * 0.78, z * H)), r * rm * rnd.uniform(0.94, 1.06), (rnd.uniform(1.0, 1.12), rnd.uniform(1.0, 1.12), sz * (0.72 if snowy and i == 0 else 1.0))))
+        masses.append(
+            (
+                Vector((x * ax * 0.78, y * ay * 0.78, z * H)),
+                r * rm * rnd.uniform(0.94, 1.06),
+                (rnd.uniform(1.0, 1.12), rnd.uniform(1.0, 1.12), sz * (0.72 if snowy and i == 0 else 1.0)),
+            )
+        )
     zhi = max(c.z + R * s[2] for c, R, s in masses)
     pick = lambda k, c: pal[k]
     surf = []
@@ -833,7 +1061,7 @@ def bush(v):
         mass(g, rnd, c, R, sc, foliage_tone(g, rnd, pick, 0.0, zhi, inward=0.3), sub=4, flat=0.4, verts=surf)
     # closed base: a low wide mass so no light leaks between the lobes at the foot
     mass(g, rnd, (0, 0, 0.1 * H), rm * 0.66, (1.05, 1.05, 0.3), lambda f, e: g.paint([f], pal[0], True), sub=3, amp=(0.06, 0.03, 0.0), flat=0.2)
-    if v.get("flowers"):     # many small flowers in three sizes, sitting in the foliage (not stickers on top)
+    if v.get("flowers"):  # many small flowers in three sizes, sitting in the foliage (not stickers on top)
         petal = [M(v["flowers"], 0.6), M("#e8687e", 0.62)]
         centre = M("#f2c94a", 0.42)
         vis = []
@@ -846,7 +1074,8 @@ def bush(v):
         for p, nn in rnd.sample(vis, min(54, len(vis))):
             r = rnd.choices((0.03, 0.042, 0.056), (0.45, 0.35, 0.2))[0]
             flower(g, rnd, p + nn * r * 0.15, nn, r, rnd.choice(petal), centre)
-    if snowy:      # one continuous snow blanket draped over the top, a blue shadow rim, a drift round the foot, icicles
+    if snowy:  # one continuous snow blanket draped over the top, a blue shadow rim, a drift round the foot, icicles
+
         def top(x, y):
             z = 0.0
             for c, R, sc in masses:
@@ -854,21 +1083,23 @@ def bush(v):
                 if u < 1:
                     z = max(z, c.z + R * sc[2] * math.sqrt(1 - u) * 1.04)
             return z
+
         T = 0.085 * H
         hem = 0.42 * H
 
-        def redge(a):     # the blanket's hem: where the canopy top has dropped to about half the bush height
-            r = 1.5 * max(ax, ay)     # outermost point still above the hem (side lobes are covered too)
+        def redge(a):  # the blanket's hem: where the canopy top has dropped to about half the bush height
+            r = 1.5 * max(ax, ay)  # outermost point still above the hem (side lobes are covered too)
             while r > 0.05 and top(math.cos(a) * r, math.sin(a) * r) < hem:
                 r -= 0.01
             return r * (0.97 + 0.07 * math.sin(3 * a + 0.7) + 0.04 * math.sin(7 * a + 2.0))
+
         RE = {}
         edge = lambda a: RE.setdefault(round(a, 6), redge(a))
-        ftop = lambda x, y, s: top(x, y) + T * max(0.0, 1 - s ** 4) ** 0.5 - 0.05 * H * s ** 5
-        fbot = lambda x, y, s: top(x, y) - 0.06 * H - 0.05 * H * s ** 5
+        ftop = lambda x, y, s: top(x, y) + T * max(0.0, 1 - s**4) ** 0.5 - 0.05 * H * s**5
+        fbot = lambda x, y, s: top(x, y) - 0.06 * H - 0.05 * H * s**5
         st = snow_tone(M("#f5f7fb", 0.66), M("#dce5f1", 0.72), M("#a9bad2", 0.8), k_top=0.6, k_side=0.15)
         g.pillow(ftop, fbot, 2.0, 2.0, (0.25, 0.5, 0.7, 0.85, 0.94, 1.0), 56, st, edge=edge)
-        drift(g, rnd, W * 0.98, D * 0.98, 0.16 * H, 0.55, st)       # snow piled round the foot (one soft ring)
+        drift(g, rnd, W * 0.98, D * 0.98, 0.16 * H, 0.55, st)  # snow piled round the foot (one soft ring)
         ice = M(ICE, 0.12)
         for k in range(5):
             a = rnd.uniform(0, 6.3)
@@ -956,6 +1187,7 @@ def rock_tones():
 
 def stone_tone(rnd, tones, height, others=(), moss=None, moss_off=None):
     """one warm-grey family: AO in cavities, on the contact band and where stones touch; lit top; soft moss gradient"""
+
     def tone(f, e):
         n, c = f.normal, f.calc_center_median()
         L = 0.45 * n.z + 0.5 * (c.z / max(height, 1e-3)) * 2 - 0.5 + 4.0 * e + rnd.uniform(-0.06, 0.06)
@@ -971,18 +1203,23 @@ def stone_tone(rnd, tones, height, others=(), moss=None, moss_off=None):
             if mv > 0.22:
                 return moss[0]
         return tones[k]
+
     return tone
 
 
 def rock(v):
     rnd = random.Random(v.get("seed", 4))
-    W, H, D = SIZE[v["_vid"]]
+    W, _H, D = SIZE[v["_vid"]]
     g = G()
     T = rock_tones()
     pebble = M("#5a554d", 0.4)
     if v.get("pile"):
-        S = [Stone(rnd, (-0.3, 0.1, 0.22), (0.52, 0.46, 0.5)), Stone(rnd, (0.5, -0.24, 0.15), (0.4, 0.36, 0.36)),
-             Stone(rnd, (0.2, 0.62, 0.12), (0.34, 0.3, 0.3)), Stone(rnd, (0.12, -0.1, 0.5), (0.24, 0.22, 0.2))]
+        S = [
+            Stone(rnd, (-0.3, 0.1, 0.22), (0.52, 0.46, 0.5)),
+            Stone(rnd, (0.5, -0.24, 0.15), (0.4, 0.36, 0.36)),
+            Stone(rnd, (0.2, 0.62, 0.12), (0.34, 0.3, 0.3)),
+            Stone(rnd, (0.12, -0.1, 0.5), (0.24, 0.22, 0.2)),
+        ]
         for i, s in enumerate(S):
             s.build(g, stone_tone(rnd, T, 0.85, others=[o for o in S if o is not s]), sub=4)
         nper = 14
@@ -997,23 +1234,32 @@ def rock(v):
         S[0].build(g, stone_tone(rnd, T, hgt, others=[S[1]], moss=moss, moss_off=Vector((rnd.uniform(0, 40), rnd.uniform(0, 40), 0))), sub=5)
         S[1].build(g, stone_tone(rnd, T, hgt, others=[S[0]]), sub=4)
         nper = 10
-        if snowy:     # a soft rounded snow cap draped over the boulder's top + drifts at the foot
+        if snowy:  # a soft rounded snow cap draped over the boulder's top + drifts at the foot
             s0 = S[0]
             edge = lambda a: 1 + 0.1 * math.sin(3 * a + 1.1) + 0.05 * math.sin(5 * a + 0.3)
 
             def top(x, y):
                 z = s0.top(x, y)
                 return z if z is not None else s0.c.z
+
             Tk = 0.09
-            ftop = lambda x, y, s: top(x, y) + Tk * max(0.0, 1 - s ** 4) ** 0.5 - 0.07 * s ** 5
-            fbot = lambda x, y, s: top(x, y) - 0.06 - 0.07 * s ** 5
+            ftop = lambda x, y, s: top(x, y) + Tk * max(0.0, 1 - s**4) ** 0.5 - 0.07 * s**5
+            fbot = lambda x, y, s: top(x, y) - 0.06 - 0.07 * s**5
             st = snow_tone(M("#f5f7fb", 0.66), M("#dce5f1", 0.72), M("#a9bad2", 0.8), k_top=0.6, k_side=0.15)
             g.pillow(ftop, fbot, s0.h.x * 1.25, s0.h.y * 1.25, (0.2, 0.45, 0.66, 0.82, 0.93, 1.0), 56, st, edge=edge)
             drift(g, rnd, s0.h.x * 1.95, s0.h.y * 1.95, 0.12, 0.6, st)
-    for k in range(nper):   # pebbles round the foot (wet, glossy)
+    for k in range(nper):  # pebbles round the foot (wet, glossy)
         a, rr = rnd.uniform(0, 6.3), rnd.uniform(0.6, 0.85)
-        g.lump((math.cos(a) * rr * W / 2, math.sin(a) * rr * D / 2, 0.012), rnd.uniform(0.022, 0.045), pebble if k % 3 else T[2],
-               sub=2, scale=(1.3, 1.0, 0.6), rot=(0, 0, rnd.uniform(0, 3)), jit=0.12, rnd=rnd)
+        g.lump(
+            (math.cos(a) * rr * W / 2, math.sin(a) * rr * D / 2, 0.012),
+            rnd.uniform(0.022, 0.045),
+            pebble if k % 3 else T[2],
+            sub=2,
+            scale=(1.3, 1.0, 0.6),
+            rot=(0, 0, rnd.uniform(0, 3)),
+            jit=0.12,
+            rnd=rnd,
+        )
     return g.obj("rock")
 
 
@@ -1025,19 +1271,19 @@ def mound(v):
     kind = v["kind"]
     off = Vector((rnd.uniform(0, 50), rnd.uniform(0, 50), 0))
     edge = lambda a: 1 + 0.08 * math.sin(3 * a + 1.3) + 0.05 * math.sin(7 * a)
-    if kind == "snow":     # wind-carved: gentle windward slope, crest pushed to the lee side, a soft cornice lip
+    if kind == "snow":  # wind-carved: gentle windward slope, crest pushed to the lee side, a soft cornice lip
         u0 = 0.28
         S = [M("#fbf4e8", 0.66), M("#e9eef5", 0.72), M("#c9d6e7", 0.78), M("#a2b5d0", 0.84), M("#b6c5db", 0.8)]
 
         def fz(x, y, s):
             u, w = x / (W / 2 * 0.92), y / (D / 2 * 0.92)
-            if u < u0:     # windward: long convex rise
+            if u < u0:  # windward: long convex rise
                 f = math.sin(math.pi / 2 * max(0.0, (u + 1) / (u0 + 1))) ** 1.3
-            else:          # lee: steep drop under the crest, flattening out
+            else:  # lee: steep drop under the crest, flattening out
                 f = max(0.0, 1 - ((u - u0) / (1 - u0)) ** 0.75)
             z = H * f * max(0.0, 1 - w * w) ** 0.7
             z += 0.012 * H * noise.noise(Vector((x * 0.6, y * 1.4, 0)) + off) * (1 - s)
-            return max(0.0, z * (1 - s ** 8)) if s < 1 else 0.0
+            return max(0.0, z * (1 - s**8)) if s < 1 else 0.0
 
         def fmat(c, n):
             nz = n.z + rnd.uniform(-0.03, 0.03)
@@ -1045,12 +1291,13 @@ def mound(v):
             if s > 0.86 and nz > 0.5:
                 return S[4]
             return S[0] if nz > 0.93 else S[1] if nz > 0.8 else S[2] if nz > 0.62 else S[3]
+
         g.polar(fz, W * 0.92, D * 0.92, 18, 64, fmat, edge=edge, ring_s=[i / 18 for i in range(1, 19)])
         ice, rk = M(ICE, 0.1), M("#6a665e", 0.82)
-        for k in range(6):     # a few ice chunks on the windward side
+        for k in range(6):  # a few ice chunks on the windward side
             x, y = rnd.uniform(-0.4, 0.05) * W, rnd.uniform(-0.3, 0.3) * D
             g.lump((x, y, fz(x, y, 0.5) * 0.9 + 0.02), rnd.uniform(0.06, 0.1), ice, sub=1, scale=(1.2, 1, 0.8), smooth=False, jit=0.3, rnd=rnd)
-        for k in range(2):     # rocks peeking out at the rim
+        for k in range(2):  # rocks peeking out at the rim
             a = rnd.uniform(2.0, 4.2)
             g.lump((math.cos(a) * W * 0.44, math.sin(a) * D * 0.44, 0.02), rnd.uniform(0.15, 0.22), rk, sub=2, scale=(1.3, 1, 0.7), jit=0.15, rnd=rnd)
         return g.obj("mound")
@@ -1067,6 +1314,7 @@ def mound(v):
             if n.z < 0.55:
                 return S[2]
             return S[3] if k > 0.35 and n.z > 0.8 else S[0] if k > -0.1 else S[1]
+
         g.polar(fz, W * 0.92, D * 0.92, 16, 56, fmat, edge=edge, smooth=False)
     else:
         S = [M("#d8c49c", 0.94), M("#e6d6b2", 0.9), M("#c2aa80", 0.95), M("#cdb68e", 0.95)]
@@ -1074,7 +1322,7 @@ def mound(v):
 
         def fz(x, y, s):
             z = H * (1 - s * s) ** 1.15
-            z += 0.035 * math.sin(phase(x, y)) * (1 - s ** 3)
+            z += 0.035 * math.sin(phase(x, y)) * (1 - s**3)
             return max(0.0, z) if s < 1 else 0.0
 
         def fmat(c, n):
@@ -1082,6 +1330,7 @@ def mound(v):
             if n.z < 0.6:
                 return S[2]
             return S[1] if ph > 0.45 else S[3] if ph < -0.45 else S[0]
+
         g.polar(fz, W * 0.92, D * 0.92, 20, 72, fmat, edge=edge)
 
     def on(x, y):
@@ -1091,14 +1340,23 @@ def mound(v):
 
     if kind == "dirt":
         stone, root = M("#7a766e", 0.45), M("#2e231a", 0.92)
-        for k in range(34):    # clods: irregular, faceted, darker and lighter than the soil
+        for k in range(34):  # clods: irregular, faceted, darker and lighter than the soil
             x, y = rnd.uniform(-0.44, 0.44) * W, rnd.uniform(-0.44, 0.44) * D
-            g.lump((x, y, on(x, y) + 0.01), rnd.uniform(0.05, 0.12), rnd.choice(S), sub=1, scale=(1.2, 1.0, 0.7), smooth=False, jit=0.38, rnd=rnd,
-                   rot=(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 6.3)))
-        for k in range(10):    # stones
+            g.lump(
+                (x, y, on(x, y) + 0.01),
+                rnd.uniform(0.05, 0.12),
+                rnd.choice(S),
+                sub=1,
+                scale=(1.2, 1.0, 0.7),
+                smooth=False,
+                jit=0.38,
+                rnd=rnd,
+                rot=(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 6.3)),
+            )
+        for k in range(10):  # stones
             x, y = rnd.uniform(-0.45, 0.45) * W, rnd.uniform(-0.45, 0.45) * D
             g.lump((x, y, on(x, y) + 0.01), rnd.uniform(0.05, 0.09), stone, sub=2, scale=(1.3, 1.0, 0.7), jit=0.15, rnd=rnd)
-        for k in range(5):     # roots sticking out
+        for k in range(5):  # roots sticking out
             a = rnd.uniform(0, 6.3)
             x, y = math.cos(a) * W * 0.3, math.sin(a) * D * 0.3
             z = on(x, y)
@@ -1144,24 +1402,26 @@ def tuft_into(g, rnd, base, h, mats, n=30, spread=0.08):
         rr = rnd.uniform(0, spread)
         L = h * rnd.uniform(0.55, 1.05)
         tilt = rnd.uniform(0.05, 0.5) * (0.4 + rr / spread)
-        tips.append(blade(g, rnd, (bx + math.cos(a) * rr, by + math.sin(a) * rr, bz - 0.01), a, tilt, L, h * 0.035, rnd.choice(mats), bend=rnd.uniform(0.2, 0.9)))
+        tips.append(
+            blade(g, rnd, (bx + math.cos(a) * rr, by + math.sin(a) * rr, bz - 0.01), a, tilt, L, h * 0.035, rnd.choice(mats), bend=rnd.uniform(0.2, 0.9))
+        )
     return tips
 
 
 def grass(v):
     rnd = random.Random(v.get("seed", 7))
-    W, H, D = SIZE[v["_vid"]]
+    _W, H, _D = SIZE[v["_vid"]]
     g = G()
     if v.get("dry"):
         mats = [M("#8a6a2a", 0.9), M("#b08a3a", 0.76), M("#c9a44a", 0.62)]
     else:
         mats = [M("#2a5420", 0.9), M("#3a6e26", 0.76), M("#528c36", 0.62)]
-    tips = tuft_into(g, rnd, (0, 0, 0), H * 0.95, mats, n=v.get("n", 26), spread=0.07)   # scattered by the hundred: keep it ~800 tris
-    if v.get("dry"):    # seed heads on the tallest stalks
+    tips = tuft_into(g, rnd, (0, 0, 0), H * 0.95, mats, n=v.get("n", 26), spread=0.07)  # scattered by the hundred: keep it ~800 tris
+    if v.get("dry"):  # seed heads on the tallest stalks
         head = M("#d8b868", 0.6)
         for t in sorted(tips, key=lambda p: -p.z)[:7]:
             g.lump(t, 0.016, head, sub=1, scale=(1, 1, 2.6), rot=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 0))
-    if v.get("flower"):    # daisies on thin stems
+    if v.get("flower"):  # daisies on thin stems
         petal, centre, stem = M(v["flower"], 0.62), M("#f2c230", 0.42), M("#3e7228", 0.72)
         for k in range(4):
             a = 2 * math.pi * k / 4 + rnd.uniform(-0.4, 0.4)
@@ -1178,7 +1438,13 @@ def daisy(g, rnd, p, n, r, petal, centre, k=5):
     a0 = rnd.uniform(0, 6.3)
     for i in range(k):
         a = a0 + 2 * math.pi * i / k
-        g.lump(None, 0, petal, sub=1, mx=T @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((r * 0.62, 0, -r * 0.05)) @ Matrix.Diagonal((r * 0.6, r * 0.36, r * 0.14, 1)))
+        g.lump(
+            None,
+            0,
+            petal,
+            sub=1,
+            mx=T @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((r * 0.62, 0, -r * 0.05)) @ Matrix.Diagonal((r * 0.6, r * 0.36, r * 0.14, 1)),
+        )
 
 
 # ---------------- clouds ----------------
@@ -1186,18 +1452,18 @@ def cloud(v):
     """cumulus (v03 / v07): 3-5 big billowy lobes, small lobes only on the rim, a flat shaded base; warm cream top
     fading through white to a soft blue-grey underside"""
     rnd = random.Random(v.get("seed", 6))
-    W, H, D = SIZE[v["_vid"]]
+    W, _H, D = SIZE[v["_vid"]]
     g = G()
     T = [M(c, r) for c, r in zip(v["tones"], (0.62, 0.7, 0.8, 0.88, 0.95))]
     zb = 0.6
     lobes = []
     nb = rnd.choice((4, 5))
-    for k in range(nb):       # big lobes: the middle one tallest
+    for k in range(nb):  # big lobes: the middle one tallest
         t = k / (nb - 1) - 0.5
         r = (1.75 - abs(t) * 1.3) * rnd.uniform(0.92, 1.08)
         lobes.append(((t * W * 0.56 + rnd.uniform(-0.2, 0.2), rnd.uniform(-0.35, 0.35), zb + r * 0.62), r, 4))
-    lobes.append(((rnd.uniform(-0.6, 0.6), rnd.uniform(-0.2, 0.2), zb + 2.3), rnd.uniform(1.1, 1.3), 4))     # the crown
-    for k in range(12):      # small lobes along the rim only
+    lobes.append(((rnd.uniform(-0.6, 0.6), rnd.uniform(-0.2, 0.2), zb + 2.3), rnd.uniform(1.1, 1.3), 4))  # the crown
+    for k in range(12):  # small lobes along the rim only
         a = 2 * math.pi * k / 12 + rnd.uniform(-0.15, 0.15)
         x, y = math.cos(a) * W * 0.4, math.sin(a) * D * 0.32
         r = rnd.uniform(0.5, 0.72)
@@ -1210,13 +1476,14 @@ def cloud(v):
             return T[4]
         h = (c.z - zb) / (ztop - zb) + 0.25 * n.z + rnd.uniform(-0.04, 0.04)
         return T[0] if h > 0.82 else T[1] if h > 0.55 else T[2] if h > 0.3 else T[3]
+
     for c, r, s in lobes:
         res = bmesh.ops.create_icosphere(g.bm, subdivisions=s, radius=1.0, matrix=Matrix.Identity(4))
         sc = (1.1, 1.05, 0.95)
         for vt in res["verts"]:
             d = vt.co.normalized()
             vt.co = Vector(c) + Vector((d.x * sc[0], d.y * sc[1], d.z * sc[2])) * r * (1 + 0.03 * noise.noise(d * 2.5 + Vector(c)))
-            if vt.co.z < zb:     # flat base
+            if vt.co.z < zb:  # flat base
                 vt.co.z = zb - (zb - vt.co.z) * 0.1
         for f in {f for vt in res["verts"] for f in vt.link_faces}:
             f.normal_update()
@@ -1234,8 +1501,15 @@ def mountain(v):
     npk = 4
     peaks = []
     for i in range(npk):
-        peaks.append(((i / (npk - 1) - 0.5) * W * 0.6 + rnd.uniform(-0.04, 0.04) * W, rnd.uniform(0.0, 0.16) * D,
-                      H * (1.0 if i == 1 else rnd.uniform(0.62, 0.9)), W * rnd.uniform(0.17, 0.23), D * rnd.uniform(0.36, 0.46)))
+        peaks.append(
+            (
+                (i / (npk - 1) - 0.5) * W * 0.6 + rnd.uniform(-0.04, 0.04) * W,
+                rnd.uniform(0.0, 0.16) * D,
+                H * (1.0 if i == 1 else rnd.uniform(0.62, 0.9)),
+                W * rnd.uniform(0.17, 0.23),
+                D * rnd.uniform(0.36, 0.46),
+            )
+        )
     f0 = 7.0 / W
 
     def hz(x, y):
@@ -1253,8 +1527,11 @@ def mountain(v):
         e = (x / (W / 2)) ** 2 + (y / (D / 2)) ** 2
         return z * smooth01((1 - e) / 0.3)
 
-    pal = {"snowcap": ("#4a6234", "#62665e", "#4a4c48", SNOW, "#21402a"), "green": ("#4a7232", "#6a6a58", "#4e4e42", "#5a8238", "#2a4a26"),
-           "winter": ("#e6edf4", "#6e7888", "#525a68", SNOW, "#1e3a30")}[kind]
+    pal = {
+        "snowcap": ("#4a6234", "#62665e", "#4a4c48", SNOW, "#21402a"),
+        "green": ("#4a7232", "#6a6a58", "#4e4e42", "#5a8238", "#2a4a26"),
+        "winter": ("#e6edf4", "#6e7888", "#525a68", SNOW, "#1e3a30"),
+    }[kind]
     grassm, rockm, rockd, snowm, treem = M(pal[0], 0.95), M(pal[1], 0.86), M(pal[2], 0.95), M(pal[3], 0.68), M(pal[4], 0.8)
     snowline = H * (0.62 if kind == "snowcap" else 0.0)
 
@@ -1310,8 +1587,18 @@ def small_tree(g, rnd, x, y, z, th, bark, leaves, n_mass=3):
     mass(g, rnd, (x, y, cz + rl * 0.25), rl * 1.15, (1, 1, 1.05), tone, sub=2, amp=(0.1, 0.06, 0.0), freq=(1.4, 3.5, 1.0), flat=0.4)
     for k in range(n_mass - 1):
         a = rnd.uniform(0, 6.3)
-        mass(g, rnd, (x + math.cos(a) * rl * 0.9, y + math.sin(a) * rl * 0.9, cz + rl * rnd.uniform(-0.25, 0.5)), rl * rnd.uniform(0.7, 0.85), (1, 1, 0.95),
-             tone, sub=2, amp=(0.1, 0.06, 0.0), freq=(1.4, 3.5, 1.0), flat=0.4)
+        mass(
+            g,
+            rnd,
+            (x + math.cos(a) * rl * 0.9, y + math.sin(a) * rl * 0.9, cz + rl * rnd.uniform(-0.25, 0.5)),
+            rl * rnd.uniform(0.7, 0.85),
+            (1, 1, 0.95),
+            tone,
+            sub=2,
+            amp=(0.1, 0.06, 0.0),
+            freq=(1.4, 3.5, 1.0),
+            flat=0.4,
+        )
 
 
 def hill_forest(v):
@@ -1328,17 +1615,26 @@ def hill_forest(v):
     bark = M("#4a3424", 0.95)
     snowm = M(SNOW, 0.66) if v.get("snow") else None
     off = Vector((rnd.uniform(0, 50), rnd.uniform(0, 50), 0))
-    bumps = [(rnd.uniform(-W * 0.38, W * 0.38), rnd.uniform(-D * 0.05, D * 0.3), rnd.uniform(0.55, 1.0) * H,
-              rnd.uniform(W * 0.1, W * 0.22), rnd.uniform(D * 0.28, D * 0.45)) for _ in range(v.get("bumps", 5))]
+    bumps = [
+        (
+            rnd.uniform(-W * 0.38, W * 0.38),
+            rnd.uniform(-D * 0.05, D * 0.3),
+            rnd.uniform(0.55, 1.0) * H,
+            rnd.uniform(W * 0.1, W * 0.22),
+            rnd.uniform(D * 0.28, D * 0.45),
+        )
+        for _ in range(v.get("bumps", 5))
+    ]
 
     def hz(x, y):
-        z = max(h * math.exp(-((x - bx) / sx) ** 2 - ((y - by) / sy) ** 2) for bx, by, h, sx, sy in bumps)
+        z = max(h * math.exp(-(((x - bx) / sx) ** 2) - ((y - by) / sy) ** 2) for bx, by, h, sx, sy in bumps)
         z += 0.6 * math.sin(x * 0.35 + y * 0.2) * min(1.0, z / 3)
         edge = min(1.0, (y + D / 2) / (D * 0.18), (D / 2 - y) / (D * 0.1), (W / 2 - abs(x)) / (W * 0.08))
-        return max(0.0, z * max(0.0, edge) - v.get("base_cut", 0.25))   # tails cut to exactly 0: no raised apron sheet
+        return max(0.0, z * max(0.0, edge) - v.get("base_cut", 0.25))  # tails cut to exactly 0: no raised apron sheet
 
-    g.hgrid(hz, -W / 2, W / 2, -D / 2, D / 2, v.get("nx", 64), v.get("ny", 26),
-            lambda c, n: ground2 if noise.noise(c * 0.12 + off) > 0.25 else ground, drop=0.03)
+    g.hgrid(
+        hz, -W / 2, W / 2, -D / 2, D / 2, v.get("nx", 64), v.get("ny", 26), lambda c, n: ground2 if noise.noise(c * 0.12 + off) > 0.25 else ground, drop=0.03
+    )
     kind, n, detail = v.get("trees", "round"), v.get("n", 520), v.get("detail", "far")
     if detail == "star":
         snow_lod = snow_tone(M("#f2f5fa", 0.68), M("#d8e2ee", 0.74), M("#a8b8d0", 0.82)) if snowm else None
@@ -1355,25 +1651,33 @@ def hill_forest(v):
         hi = min(1.0, z / max(H, 1e-3))
         pick = lambda: leaves[min(len(leaves) - 1, max(0, int(rnd.random() * len(leaves) * (0.75 + 0.35 * hi))))]
         m = pick()
-        if kind == "round" and detail == "far":      # small dark lump (+ a smaller one on top): fine-grained forest
+        if kind == "round" and detail == "far":  # small dark lump (+ a smaller one on top): fine-grained forest
             r = 1.05 * s
             g.lump((x, y, z + r * 0.95), r, m, sub=1, scale=(1, 1, 1.4), rot=(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 6.3)), jit=0.12, rnd=rnd)
             if rnd.random() < 0.65:
-                g.lump((x + rnd.uniform(-0.3, 0.3) * r, y + rnd.uniform(-0.3, 0.3) * r, z + r * 2.05), r * rnd.uniform(0.5, 0.7), pick(), sub=1,
-                       scale=(1, 1, 1.25), rot=(rnd.uniform(0, 1), 0, rnd.uniform(0, 6.3)), jit=0.12, rnd=rnd)
-        elif kind == "round":                        # mid-ground / meadow tree: trunk + small leaf masses
+                g.lump(
+                    (x + rnd.uniform(-0.3, 0.3) * r, y + rnd.uniform(-0.3, 0.3) * r, z + r * 2.05),
+                    r * rnd.uniform(0.5, 0.7),
+                    pick(),
+                    sub=1,
+                    scale=(1, 1, 1.25),
+                    rot=(rnd.uniform(0, 1), 0, rnd.uniform(0, 6.3)),
+                    jit=0.12,
+                    rnd=rnd,
+                )
+        elif kind == "round":  # mid-ground / meadow tree: trunk + small leaf masses
             th = 3.6 * s if detail == "round" else 5.0 * s
             small_tree(g, rnd, x, y, z, th, bark, leaves, n_mass=v.get("masses", 3))
-        elif detail == "star":                       # mid-ground pine: tiered boughs (+ a snow cap per tier)
+        elif detail == "star":  # mid-ground pine: tiered boughs (+ a snow cap per tier)
             pine_lod(g, rnd, (x, y, z), 6.2 * s, [m, pick(), leaves[-1]], leaves[0], bark, snow=snow_lod, tiers=v.get("tiers", 5))
-        else:                                        # far pine: three stacked cones; snow = a white cone over each tier,
-            h = 5.0 * s                              # lifted so a green band shows under every tier (no white diamonds)
+        else:  # far pine: three stacked cones; snow = a white cone over each tier,
+            h = 5.0 * s  # lifted so a green band shows under every tier (no white diamonds)
             z0 = z - 0.15
-            for (zz, rr, hh) in ((0.0, 1.15, 0.62), (0.3, 0.85, 0.5), (0.56, 0.55, 0.44)):
+            for zz, rr, hh in ((0.0, 1.15, 0.62), (0.3, 0.85, 0.5), (0.56, 0.55, 0.44)):
                 g.spike((x, y, z0 + zz * h), rr * s, hh * h, m if zz != 0.3 else pick())
                 if snowm:
                     g.spike((x, y, z0 + (zz + 0.12 * hh) * h), rr * s * 0.9, hh * h * 0.9, snowm)
-    if v.get("extras"):   # meadow: boulders + bushes in the grass
+    if v.get("extras"):  # meadow: boulders + bushes in the grass
         rk = rock_tones()
         for k in range(v["extras"]):
             x, y = rnd.uniform(-W * 0.42, W * 0.42), rnd.uniform(-D * 0.4, D * 0.4)
@@ -1385,81 +1689,262 @@ def hill_forest(v):
             else:
                 tone = foliage_tone(g, rnd, lambda k_, c: leaves[min(len(leaves) - 1, k_ + 1)], z, z + 1.0, axis=(x, y))
                 for j in range(3):
-                    mass(g, rnd, (x + rnd.uniform(-0.5, 0.5), y + rnd.uniform(-0.5, 0.5), z + 0.35), rnd.uniform(0.38, 0.5), (1, 1, 0.8), tone, sub=2,
-                         amp=(0.1, 0.06, 0.0), freq=(1.4, 3.5, 1.0))
+                    mass(
+                        g,
+                        rnd,
+                        (x + rnd.uniform(-0.5, 0.5), y + rnd.uniform(-0.5, 0.5), z + 0.35),
+                        rnd.uniform(0.38, 0.5),
+                        (1, 1, 0.8),
+                        tone,
+                        sub=2,
+                        amp=(0.1, 0.06, 0.0),
+                        freq=(1.4, 3.5, 1.0),
+                    )
     return g.obj("hill")
 
 
 NATURE = {}
 for i, (h, s) in enumerate([(4.5, False), (7.0, False), (10.0, False)]):
     NATURE[f"pine_{['small', 'mid', 'tall'][i]}"] = (pine, dict(h=h, seed=i, tags=["day", "forest", "countryside"], what=f"green pine tree {h} m"))
-    NATURE[f"pine_snow_{['small', 'mid', 'tall'][i]}"] = (pine, dict(h=h, seed=i + 7, snow=True, green="#2a4f3c", tags=["snow", "winter", "dusk", "night"],
-                                                                     what=f"snowy pine tree {h} m, snow on every tier"))
-NATURE.update({
-    "tree_oak_green": (broadleaf, dict(hues={"green": 1.0}, shape="round", tags=["day", "town", "countryside", "summer"], what="round green leafy tree")),
-    "tree_oak_dark": (broadleaf, dict(hues={"dark": 1.0}, shape="tall", h=6.0, seed=9, tags=["day", "forest", "park"], what="big dark-green leafy tree")),
-    "tree_autumn_orange": (broadleaf, dict(hues={"orange": 0.55, "yellow": 0.25, "red": 0.2}, shape="spread", seed=11, litter=True,
-                                           tags=["autumn", "golden", "countryside"], what="autumn tree, orange leaves")),
-    "tree_autumn_yellow": (broadleaf, dict(hues={"yellow": 0.6, "orange": 0.3, "olive": 0.1}, shape="lumpy", seed=12, litter=True,
-                                           tags=["autumn", "golden"], what="autumn tree, yellow leaves")),
-    "tree_autumn_red": (broadleaf, dict(hues={"red": 0.55, "orange": 0.3, "yellow": 0.15}, shape="vase", seed=13, litter=True,
-                                        tags=["autumn", "dusk"], what="autumn tree, red leaves")),
-    "tree_birch": (broadleaf, dict(hues={"birch": 1.0}, kind="birch", shape="column", h=5.5, seed=14, tags=["day", "forest", "camp"], what="white birch tree")),
-    "tree_bare_winter": (broadleaf, dict(kind="bare", seed=15, tags=["snow", "winter"], what="bare winter tree with snow clumps")),
-    "bush_green": (bush, dict(tags=["day", "town", "park"], what="round green bush")),
-    "bush_flowers": (bush, dict(flowers="#d83a50", seed=5, tags=["day", "garden", "golden"], what="bush with red flowers")),
-    "bush_snow": (bush, dict(snow=True, seed=6, tags=["snow", "winter"], what="snow-covered bush")),
-    "rock_grey": (rock, dict(moss=True, tags=["day", "countryside", "mountain"], what="grey boulder")),
-    "rock_pile": (rock, dict(pile=True, seed=8, tags=["day", "beach", "quarry"], what="pile of three rocks")),
-    "rock_snow": (rock, dict(snow=True, seed=9, tags=["snow", "winter"], what="boulder with a snow cap")),
-    "mound_snow": (mound, dict(kind="snow", tags=["snow", "winter", "trench"], what="smooth snow mound (hide a soldier in it)")),
-    "mound_dirt": (mound, dict(kind="dirt", seed=12, tags=["day", "dig", "tunnel"], what="heap of dug dirt")),
-    "mound_sand": (mound, dict(kind="sand", seed=13, tags=["day", "desert", "beach"], what="sand heap")),
-    "mountain_snowcap": (mountain, dict(kind="snowcap", tags=["day", "backdrop", "railway"], what="backdrop mountains with snowy peaks")),
-    "mountain_green": (mountain, dict(kind="green", seed=8, tags=["day", "countryside", "backdrop"], what="green hills backdrop")),
-    "mountain_winter": (mountain, dict(kind="winter", seed=9, tags=["snow", "backdrop", "dusk"], what="white winter mountains backdrop")),
-    "hill_forest_green": (hill_forest, dict(leaves=["#1a3320", "#1f3c24", "#244628", "#2b502c", "#335a30", "#41663a"], n=1600, tree=0.62, ground="#26401f", ground2="#2c4a24",
-                                            tags=["day", "backdrop", "railway", "countryside", "forest"], what="backdrop hill covered in round green trees (80 x 34 x 24 m)")),
-    "hill_forest_pine": (hill_forest, dict(leaves=["#18321f", "#1e3c26", "#24462c", "#2c5232", "#345a38"], trees="pine", seed=22, n=2600, tree=0.6, ground="#24391f", ground2="#2c4426",
-                                           tags=["day", "backdrop", "forest", "mountain", "camp"], what="backdrop hill covered in pine forest")),
-    "hill_forest_autumn": (hill_forest, dict(leaves=["#6a3a16", "#8e5420", "#a86a24", "#8a3a1e", "#7a7428", "#2e4a26"], seed=23, n=1700, tree=0.62, ground="#4a4426", ground2="#56502c",
-                                             tags=["autumn", "golden", "backdrop", "countryside"], what="backdrop hill of orange / yellow / red autumn trees")),
-    "hill_forest_snow": (hill_forest, dict(leaves=["#16302a", "#1c3a30", "#224436"], trees="pine", snow=True, seed=24, n=1700, tree=0.7, ground="#eef3f8", ground2="#dde6f0",
-                                           tags=["snow", "winter", "backdrop", "dusk", "night"], what="snowy backdrop hill with snow-capped pines")),
-    "hill_meadow": (hill_forest, dict(leaves=["#1e3c1c", "#2c5226", "#3c6a2e", "#56843a"], seed=25, n=70, h=14.0, bumps=6, ground="#3a6226", ground2="#42692a",
-                                      detail="meadow", masses=4, clumps=-0.1, extras=14, tags=["day", "backdrop", "countryside", "farm"], what="low green meadow hill with a few trees")),
-    "treeline_green": (hill_forest, dict(leaves=["#16301a", "#1f3c20", "#2c5028", "#3e6a34"], seed=26, n=200, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1, tree=0.85,
-                                         detail="round", masses=3, ground="#2e4a24", tags=["day", "countryside", "railway", "park", "backdrop"], what="line of round green trees 40 m (mid-ground)")),
-    "treeline_pine": (hill_forest, dict(leaves=["#16301f", "#22462c", "#2e5836", "#3e6c40"], trees="pine", detail="star", seed=27, n=190, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1,
-                                        ground="#2c4426", tags=["day", "forest", "camp", "border", "backdrop"], what="line of pines 40 m (mid-ground)")),
-    "treeline_snow": (hill_forest, dict(leaves=["#14302a", "#1a3a30", "#224436"], trees="pine", detail="star", snow=True, tiers=4, seed=28, n=140, w=40.0, d=8.0, h=1.0, bumps=3, min_z=-1,
-                                        ground="#eef3f8", tags=["snow", "winter", "backdrop"], what="line of snowy pines 40 m (mid-ground)")),
-    "cloud_white": (cloud, dict(tones=("#fff1dc", "#fbf8f3", "#eef0f4", "#d6dde9", "#b6c2d6"), tags=["day", "sky"], what="puffy white cloud")),
-    "cloud_pink": (cloud, dict(tones=("#ffe4d6", "#fbdfe2", "#f2d0d8", "#dcbccc", "#b8a2bc"), seed=7, tags=["sunset", "golden", "sky"], what="pink sunset cloud")),
-    "cloud_storm": (cloud, dict(tones=("#9aa0ac", "#868c98", "#727884", "#5e6470", "#444852"), seed=8, tags=["storm", "rain", "sky"], what="dark storm cloud")),
-    "grass_tuft": (grass, dict(tags=["day", "countryside", "field"], what="tuft of grass")),
-    "grass_flowers": (grass, dict(flower="#f4f1e8", seed=9, tags=["day", "meadow", "spring"], what="grass tuft with white flowers")),
-    "grass_dry": (grass, dict(dry=True, seed=10, n=34, tags=["autumn", "desert", "golden"], what="dry yellow grass tuft")),
-})
+    NATURE[f"pine_snow_{['small', 'mid', 'tall'][i]}"] = (
+        pine,
+        dict(h=h, seed=i + 7, snow=True, green="#2a4f3c", tags=["snow", "winter", "dusk", "night"], what=f"snowy pine tree {h} m, snow on every tier"),
+    )
+NATURE.update(
+    {
+        "tree_oak_green": (broadleaf, dict(hues={"green": 1.0}, shape="round", tags=["day", "town", "countryside", "summer"], what="round green leafy tree")),
+        "tree_oak_dark": (broadleaf, dict(hues={"dark": 1.0}, shape="tall", h=6.0, seed=9, tags=["day", "forest", "park"], what="big dark-green leafy tree")),
+        "tree_autumn_orange": (
+            broadleaf,
+            dict(
+                hues={"orange": 0.55, "yellow": 0.25, "red": 0.2},
+                shape="spread",
+                seed=11,
+                litter=True,
+                tags=["autumn", "golden", "countryside"],
+                what="autumn tree, orange leaves",
+            ),
+        ),
+        "tree_autumn_yellow": (
+            broadleaf,
+            dict(
+                hues={"yellow": 0.6, "orange": 0.3, "olive": 0.1},
+                shape="lumpy",
+                seed=12,
+                litter=True,
+                tags=["autumn", "golden"],
+                what="autumn tree, yellow leaves",
+            ),
+        ),
+        "tree_autumn_red": (
+            broadleaf,
+            dict(
+                hues={"red": 0.55, "orange": 0.3, "yellow": 0.15}, shape="vase", seed=13, litter=True, tags=["autumn", "dusk"], what="autumn tree, red leaves"
+            ),
+        ),
+        "tree_birch": (
+            broadleaf,
+            dict(hues={"birch": 1.0}, kind="birch", shape="column", h=5.5, seed=14, tags=["day", "forest", "camp"], what="white birch tree"),
+        ),
+        "tree_bare_winter": (broadleaf, dict(kind="bare", seed=15, tags=["snow", "winter"], what="bare winter tree with snow clumps")),
+        "bush_green": (bush, dict(tags=["day", "town", "park"], what="round green bush")),
+        "bush_flowers": (bush, dict(flowers="#d83a50", seed=5, tags=["day", "garden", "golden"], what="bush with red flowers")),
+        "bush_snow": (bush, dict(snow=True, seed=6, tags=["snow", "winter"], what="snow-covered bush")),
+        "rock_grey": (rock, dict(moss=True, tags=["day", "countryside", "mountain"], what="grey boulder")),
+        "rock_pile": (rock, dict(pile=True, seed=8, tags=["day", "beach", "quarry"], what="pile of three rocks")),
+        "rock_snow": (rock, dict(snow=True, seed=9, tags=["snow", "winter"], what="boulder with a snow cap")),
+        "mound_snow": (mound, dict(kind="snow", tags=["snow", "winter", "trench"], what="smooth snow mound (hide a soldier in it)")),
+        "mound_dirt": (mound, dict(kind="dirt", seed=12, tags=["day", "dig", "tunnel"], what="heap of dug dirt")),
+        "mound_sand": (mound, dict(kind="sand", seed=13, tags=["day", "desert", "beach"], what="sand heap")),
+        "mountain_snowcap": (mountain, dict(kind="snowcap", tags=["day", "backdrop", "railway"], what="backdrop mountains with snowy peaks")),
+        "mountain_green": (mountain, dict(kind="green", seed=8, tags=["day", "countryside", "backdrop"], what="green hills backdrop")),
+        "mountain_winter": (mountain, dict(kind="winter", seed=9, tags=["snow", "backdrop", "dusk"], what="white winter mountains backdrop")),
+        "hill_forest_green": (
+            hill_forest,
+            dict(
+                leaves=["#1a3320", "#1f3c24", "#244628", "#2b502c", "#335a30", "#41663a"],
+                n=1600,
+                tree=0.62,
+                ground="#26401f",
+                ground2="#2c4a24",
+                tags=["day", "backdrop", "railway", "countryside", "forest"],
+                what="backdrop hill covered in round green trees (80 x 34 x 24 m)",
+            ),
+        ),
+        "hill_forest_pine": (
+            hill_forest,
+            dict(
+                leaves=["#18321f", "#1e3c26", "#24462c", "#2c5232", "#345a38"],
+                trees="pine",
+                seed=22,
+                n=2600,
+                tree=0.6,
+                ground="#24391f",
+                ground2="#2c4426",
+                tags=["day", "backdrop", "forest", "mountain", "camp"],
+                what="backdrop hill covered in pine forest",
+            ),
+        ),
+        "hill_forest_autumn": (
+            hill_forest,
+            dict(
+                leaves=["#6a3a16", "#8e5420", "#a86a24", "#8a3a1e", "#7a7428", "#2e4a26"],
+                seed=23,
+                n=1700,
+                tree=0.62,
+                ground="#4a4426",
+                ground2="#56502c",
+                tags=["autumn", "golden", "backdrop", "countryside"],
+                what="backdrop hill of orange / yellow / red autumn trees",
+            ),
+        ),
+        "hill_forest_snow": (
+            hill_forest,
+            dict(
+                leaves=["#16302a", "#1c3a30", "#224436"],
+                trees="pine",
+                snow=True,
+                seed=24,
+                n=1700,
+                tree=0.7,
+                ground="#eef3f8",
+                ground2="#dde6f0",
+                tags=["snow", "winter", "backdrop", "dusk", "night"],
+                what="snowy backdrop hill with snow-capped pines",
+            ),
+        ),
+        "hill_meadow": (
+            hill_forest,
+            dict(
+                leaves=["#1e3c1c", "#2c5226", "#3c6a2e", "#56843a"],
+                seed=25,
+                n=70,
+                h=14.0,
+                bumps=6,
+                ground="#3a6226",
+                ground2="#42692a",
+                detail="meadow",
+                masses=4,
+                clumps=-0.1,
+                extras=14,
+                tags=["day", "backdrop", "countryside", "farm"],
+                what="low green meadow hill with a few trees",
+            ),
+        ),
+        "treeline_green": (
+            hill_forest,
+            dict(
+                leaves=["#16301a", "#1f3c20", "#2c5028", "#3e6a34"],
+                seed=26,
+                n=200,
+                w=40.0,
+                d=8.0,
+                h=1.0,
+                bumps=3,
+                min_z=-1,
+                tree=0.85,
+                detail="round",
+                masses=3,
+                ground="#2e4a24",
+                tags=["day", "countryside", "railway", "park", "backdrop"],
+                what="line of round green trees 40 m (mid-ground)",
+            ),
+        ),
+        "treeline_pine": (
+            hill_forest,
+            dict(
+                leaves=["#16301f", "#22462c", "#2e5836", "#3e6c40"],
+                trees="pine",
+                detail="star",
+                seed=27,
+                n=190,
+                w=40.0,
+                d=8.0,
+                h=1.0,
+                bumps=3,
+                min_z=-1,
+                ground="#2c4426",
+                tags=["day", "forest", "camp", "border", "backdrop"],
+                what="line of pines 40 m (mid-ground)",
+            ),
+        ),
+        "treeline_snow": (
+            hill_forest,
+            dict(
+                leaves=["#14302a", "#1a3a30", "#224436"],
+                trees="pine",
+                detail="star",
+                snow=True,
+                tiers=4,
+                seed=28,
+                n=140,
+                w=40.0,
+                d=8.0,
+                h=1.0,
+                bumps=3,
+                min_z=-1,
+                ground="#eef3f8",
+                tags=["snow", "winter", "backdrop"],
+                what="line of snowy pines 40 m (mid-ground)",
+            ),
+        ),
+        "cloud_white": (cloud, dict(tones=("#fff1dc", "#fbf8f3", "#eef0f4", "#d6dde9", "#b6c2d6"), tags=["day", "sky"], what="puffy white cloud")),
+        "cloud_pink": (
+            cloud,
+            dict(tones=("#ffe4d6", "#fbdfe2", "#f2d0d8", "#dcbccc", "#b8a2bc"), seed=7, tags=["sunset", "golden", "sky"], what="pink sunset cloud"),
+        ),
+        "cloud_storm": (
+            cloud,
+            dict(tones=("#9aa0ac", "#868c98", "#727884", "#5e6470", "#444852"), seed=8, tags=["storm", "rain", "sky"], what="dark storm cloud"),
+        ),
+        "grass_tuft": (grass, dict(tags=["day", "countryside", "field"], what="tuft of grass")),
+        "grass_flowers": (grass, dict(flower="#f4f1e8", seed=9, tags=["day", "meadow", "spring"], what="grass tuft with white flowers")),
+        "grass_dry": (grass, dict(dry=True, seed=10, n=34, tags=["autumn", "desert", "golden"], what="dry yellow grass tuft")),
+    }
+)
 
 
 FAMILIES = {"nature": NATURE}
-WORDS = {"hill": ["hill", "hills", "forest", "woods", "pahadi"], "treeline": ["trees", "forest", "woods", "jungle"], "pine": ["pine", "tree", "forest", "fir", "jungle"], "tree": ["tree", "trees", "ped", "forest"], "bush": ["bush", "shrub", "jhaadi"],
-         "rock": ["rock", "stone", "boulder", "pathar"], "mound": ["mound", "heap", "pile", "snow", "dirt"], "mountain": ["mountain", "mountains", "hills", "pahad"],
-         "cloud": ["cloud", "clouds", "badal", "sky"], "grass": ["grass", "ghaas", "field"], "house": ["house", "home", "building", "ghar"],
-         "town": ["town hall", "hall", "clock tower", "city hall"], "supermarket": ["supermarket", "store", "shop"], "shop": ["shop", "store", "market", "bar", "dukaan"],
-         "cabin": ["cabin", "hut", "lodge"], "barracks": ["barracks", "hut", "camp", "prison camp"], "watchtower": ["tower", "watchtower", "guard tower"],
-         "hangar": ["hangar", "shed", "airfield"], "sentry": ["sentry box", "guard post", "checkpoint"], "lamp": ["lamp", "street light", "lamppost"],
-         "telegraph": ["pole", "telegraph", "wires"], "traffic": ["traffic light", "signal"], "bench": ["bench"], "border": ["barrier", "border", "checkpoint", "boom"],
-         "flag": ["flag", "jhanda"], "fence": ["fence", "wire", "barbed wire"], "rail": ["track", "tracks", "railway", "rail", "signal"], "station": ["station", "depot", "railway station", "platform"], "mailbox": ["mailbox", "letter box", "post"],
-         "hydrant": ["hydrant"], "bunting": ["flags", "bunting", "decorations"]}
+WORDS = {
+    "hill": ["hill", "hills", "forest", "woods", "pahadi"],
+    "treeline": ["trees", "forest", "woods", "jungle"],
+    "pine": ["pine", "tree", "forest", "fir", "jungle"],
+    "tree": ["tree", "trees", "ped", "forest"],
+    "bush": ["bush", "shrub", "jhaadi"],
+    "rock": ["rock", "stone", "boulder", "pathar"],
+    "mound": ["mound", "heap", "pile", "snow", "dirt"],
+    "mountain": ["mountain", "mountains", "hills", "pahad"],
+    "cloud": ["cloud", "clouds", "badal", "sky"],
+    "grass": ["grass", "ghaas", "field"],
+    "house": ["house", "home", "building", "ghar"],
+    "town": ["town hall", "hall", "clock tower", "city hall"],
+    "supermarket": ["supermarket", "store", "shop"],
+    "shop": ["shop", "store", "market", "bar", "dukaan"],
+    "cabin": ["cabin", "hut", "lodge"],
+    "barracks": ["barracks", "hut", "camp", "prison camp"],
+    "watchtower": ["tower", "watchtower", "guard tower"],
+    "hangar": ["hangar", "shed", "airfield"],
+    "sentry": ["sentry box", "guard post", "checkpoint"],
+    "lamp": ["lamp", "street light", "lamppost"],
+    "telegraph": ["pole", "telegraph", "wires"],
+    "traffic": ["traffic light", "signal"],
+    "bench": ["bench"],
+    "border": ["barrier", "border", "checkpoint", "boom"],
+    "flag": ["flag", "jhanda"],
+    "fence": ["fence", "wire", "barbed wire"],
+    "rail": ["track", "tracks", "railway", "rail", "signal"],
+    "station": ["station", "depot", "railway station", "platform"],
+    "mailbox": ["mailbox", "letter box", "post"],
+    "hydrant": ["hydrant"],
+    "bunting": ["flags", "bunting", "decorations"],
+}
 
 
 def main():
     a = lib.argv()
     prev = Path(a[a.index("--preview") + 1]) if "--preview" in a else None
     only = a[a.index("--only") + 1].split(",") if "--only" in a else None
-    if "--scratch" in a:    # dry run: GLBs + catalog go to a scratch dir (the kit's library is untouched)
+    if "--scratch" in a:  # dry run: GLBs + catalog go to a scratch dir (the kit's library is untouched)
         d = Path(a[a.index("--scratch") + 1])
         lib.OUT, lib.CAT = d / "models", d / "catalog"
     fams = list(FAMILIES)

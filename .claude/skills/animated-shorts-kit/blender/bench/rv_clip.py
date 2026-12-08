@@ -1,5 +1,6 @@
 """rv_clip.py: import GLBs, pose each hinge/slide part at v in VS (env RVCLIP_VS, default 0.5,1.0), report body triangles the part intersects
 away from its hinge line (sweep collisions: casement into a bunk, door into a wall). Usage: blender -b -P rv_clip.py -- a.glb b.glb"""
+
 import math
 import os
 import sys
@@ -10,7 +11,7 @@ from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import closest_point_on_tri
 
-VS = tuple(float(x) for x in os.environ.get('RVCLIP_VS', '0.5,1.0').split(','))   # pose values to test
+VS = tuple(float(x) for x in os.environ.get('RVCLIP_VS', '0.5,1.0').split(','))  # pose values to test
 NEAR = 0.2
 
 
@@ -35,7 +36,7 @@ def mats_of(obj):
 
 
 res = {}
-for path in sys.argv[sys.argv.index('--') + 1:]:
+for path in sys.argv[sys.argv.index('--') + 1 :]:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=path)
     objs = [o for o in bpy.context.scene.objects if o.type == 'MESH']

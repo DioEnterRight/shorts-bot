@@ -1,13 +1,13 @@
-"""BUILDINGS family (split from gen_world.py 2026-12-06): blender -b --factory-startup --python-use-system-env -P blender/gen_buildings.py -- [--only ids] [--preview DIR]
-"""
+"""BUILDINGS family (split from gen_world.py 2026-12-06): blender -b --factory-startup --python-use-system-env -P blender/gen_buildings.py -- [--only ids] [--preview DIR]"""
+
 import math
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-import lib  # noqa: E402
+import bpy
+import lib
 
 M = lib.mat
 R90X, R90Y = (math.pi / 2, 0, 0), (0, math.pi / 2, 0)
@@ -17,16 +17,16 @@ TRUNK = "#6e4a2e"
 
 
 # ---------------- reel-detail toolkit (this family only) ----------------
-import zlib  # noqa: E402
-from contextlib import nullcontext  # noqa: E402
+import zlib
+from contextlib import nullcontext
 
-import bmesh  # noqa: E402
-from mathutils import Matrix, Vector  # noqa: E402
+import bmesh
+from mathutils import Matrix, Vector
 
 
 def _rgb(h):
     h = h.lstrip("#")
-    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return [int(h[i : i + 2], 16) for i in (0, 2, 4)]
 
 
 def mix(a, b, t):
@@ -62,8 +62,7 @@ class K(lib.Bm):
         self._fm({f for v in vs for f in v.link_faces}, m)
         if ch > 0:
             es = list({e for v in vs for e in v.link_edges})
-            r = bmesh.ops.bevel(self.bm, geom=vs + es, offset=min(ch, 0.4 * smin), segments=1, affect="EDGES", profile=0.5,
-                                clamp_overlap=True)
+            r = bmesh.ops.bevel(self.bm, geom=vs + es, offset=min(ch, 0.4 * smin), segments=1, affect="EDGES", profile=0.5, clamp_overlap=True)
             self._fm(r["faces"], m)
 
     def dome(self, loc, size, m, sub=2, z0=0.0):
@@ -71,8 +70,7 @@ class K(lib.Bm):
         on the ground without pushing the model's floor origin down"""
         res = bmesh.ops.create_icosphere(self.bm, subdivisions=sub, radius=1.0, matrix=self._mx(loc, size))
         for v in res["verts"]:
-            if v.co.z < z0:
-                v.co.z = z0
+            v.co.z = max(v.co.z, z0)
         self._paint(res["verts"], m, True)
 
     def basis_box(self, c, ax, ay, az, size, m, ch=0.0):
@@ -106,14 +104,20 @@ class K(lib.Bm):
         fs = []
         for i in range(seg):
             j = (i + 1) % seg
-            fs += [self.bm.faces.new((fo[i], fo[j], fi[j], fi[i])), self.bm.faces.new((bo[j], bo[i], bi[i], bi[j])),
-                   self.bm.faces.new((bo[i], bo[j], fo[j], fo[i])), self.bm.faces.new((bi[j], bi[i], fi[i], fi[j]))]
+            fs += [
+                self.bm.faces.new((fo[i], fo[j], fi[j], fi[i])),
+                self.bm.faces.new((bo[j], bo[i], bi[i], bi[j])),
+                self.bm.faces.new((bo[i], bo[j], fo[j], fo[i])),
+                self.bm.faces.new((bi[j], bi[i], fi[i], fi[j])),
+            ]
         self._fm(fs, m)
 
     def prism(self, pts, axis, a0, a1, m, m_caps=None):
         """polygon pts [(p, q)...] extruded along axis: 'y' -> pts are (x, z), from y=a0 to a1; 'x' -> pts (y, z)"""
+
         def V(p, q, a):
             return self.bm.verts.new((p, a, q) if axis == "y" else (a, p, q))
+
         F = [V(p, q, a0) for p, q in pts]
         Bk = [V(p, q, a1) for p, q in pts]
         n = len(pts)
@@ -179,6 +183,7 @@ class KQ(K):
 
 def clip_rect(poly, u0, u1, z0, z1):
     """Sutherland-Hodgman: clip polygon [(u, z)...] to the rectangle u0..u1 x z0..z1"""
+
     def cut(pts, inside, inter):
         out = []
         for i, p in enumerate(pts):
@@ -200,8 +205,12 @@ def clip_rect(poly, u0, u1, z0, z1):
         return (a[0] + t * (b[0] - a[0]), z)
 
     pts = list(poly)
-    for inside, inter in ((lambda p: p[0] >= u0, lambda a, b: ix(a, b, u0)), (lambda p: p[0] <= u1, lambda a, b: ix(a, b, u1)),
-                          (lambda p: p[1] >= z0, lambda a, b: iz(a, b, z0)), (lambda p: p[1] <= z1, lambda a, b: iz(a, b, z1))):
+    for inside, inter in (
+        (lambda p: p[0] >= u0, lambda a, b: ix(a, b, u0)),
+        (lambda p: p[0] <= u1, lambda a, b: ix(a, b, u1)),
+        (lambda p: p[1] >= z0, lambda a, b: iz(a, b, z0)),
+        (lambda p: p[1] <= z1, lambda a, b: iz(a, b, z1)),
+    ):
         if not pts:
             break
         pts = cut(pts, inside, inter)
@@ -246,8 +255,7 @@ def _subtract(lo, hi, cuts):
     return [(a, b) for a, b in out if b - a > 0.03]
 
 
-def wall(k, F, u0, u1, z0, z1, holes, slab, dep, brick=None, alts=(), rnd=None, course=0.25, gap=0.045, clip=None,
-         prob=0.08, slab_u=None, band_z0=None):
+def wall(k, F, u0, u1, z0, z1, holes, slab, dep, brick=None, alts=(), rnd=None, course=0.25, gap=0.045, clip=None, prob=0.08, slab_u=None, band_z0=None):
     """a wall face with rectangular openings (holes = [(uc, zc, w, h)]): a slab of depth dep cut around the openings
     (real reveals), then raised brick courses (joints show the mortar slab) clipped around openings and to
     clip(z) -> half width (gables); a few odd bricks stand proud in other shades."""
@@ -311,9 +319,10 @@ def glare(k, F, u, z, w, h, n, m, thin=True):
     bw = min(0.2, w * 0.22)
     for i in range(max(1, round(w / 1.3))):
         a = u - w / 2 + w * (0.1 + i) / max(1, round(w / 1.3))
-        for o, ww in (((0.0, bw), (bw + 0.07, 0.045)) if thin else ((0.0, bw),)):
-            pts = clip_rect([(a + o, z - h / 2), (a + o + ww, z - h / 2), (a + o + ww + d, z + h / 2), (a + o + d, z + h / 2)],
-                            u - w / 2, u + w / 2, z - h / 2, z + h / 2)
+        for o, ww in ((0.0, bw), (bw + 0.07, 0.045)) if thin else ((0.0, bw),):
+            pts = clip_rect(
+                [(a + o, z - h / 2), (a + o + ww, z - h / 2), (a + o + ww + d, z + h / 2), (a + o + d, z + h / 2)], u - w / 2, u + w / 2, z - h / 2, z + h / 2
+            )
             F.poly(k, pts, n, n + 0.004, m)
 
 
@@ -349,10 +358,14 @@ def shop_interior(k, F, u, z, w, h, nb, rnd, back_m, shelf_m, lit_m=None, rows=3
             bw, bh = rnd.uniform(0.07, 0.14), rnd.uniform(0.1, 0.18)
             F.box(k, x + bw / 2, zs + 0.018 + bh / 2, bw * 0.9, bh, nb + 0.04, nb + 0.16, rnd.choice(gm))
             x += bw + 0.01
-    F.box(k, u, z0 + h * 0.13, w - 0.04, h * 0.26, nb + 0.015, nb + 0.36, shelf_m, ch=0.01)       # counter / crates
+    F.box(k, u, z0 + h * 0.13, w - 0.04, h * 0.26, nb + 0.015, nb + 0.36, shelf_m, ch=0.01)  # counter / crates
     for i in range(int(w / 0.12)):
-        k.ico(F.p(u - w / 2 + 0.08 + i * 0.12 + rnd.uniform(-0.02, 0.02), nb + 0.24 + rnd.uniform(-0.06, 0.06), z0 + h * 0.27 + 0.04),
-              0.06, rnd.choice(gm[:4]), sub=1)
+        k.ico(
+            F.p(u - w / 2 + 0.08 + i * 0.12 + rnd.uniform(-0.02, 0.02), nb + 0.24 + rnd.uniform(-0.06, 0.06), z0 + h * 0.27 + 0.04),
+            0.06,
+            rnd.choice(gm[:4]),
+            sub=1,
+        )
 
 
 def drapes(k, F, u, z, iw, h, nb, cm, cs):
@@ -380,7 +393,7 @@ def sash(k, F, u, z, w, h, mt, dep=0.16, cols=3, curtain=None, sill=None, lintel
     fw = 0.085
     n1 = -rec
     n0 = max(nb - 0.002, n1 - 0.08)
-    if mt.get("reveal") is not None:                                     # reveal returns in the wall colour, in shade
+    if mt.get("reveal") is not None:  # reveal returns in the wall colour, in shade
         rv, rd = mt["reveal"], (dep if not n_off else 0.06)
         for s in (-1, 1):
             F.box(k, u + s * (w / 2 - 0.012), z, 0.024, h, -rd, 0.004, rv)
@@ -396,19 +409,19 @@ def sash(k, F, u, z, w, h, mt, dep=0.16, cols=3, curtain=None, sill=None, lintel
         F.box(k, u, z + s * (h / 2 - fw / 2), w, fw, n0, n1, frame)
     # part = name: the glazed casement (glass, glare, muntins, meeting rail) is a hinge part on the -u jamb that swings
     # into the room (pose {window: 0..1}); the box frame, drapes, sill and lintel stay on the wall
-    with (lib.part(part, kind="hinge", pivot=F.p(u - iw / 2, nb, z), axis=leaf_axis(F), lo=0, hi=78) if part else nullcontext()):
+    with lib.part(part, kind="hinge", pivot=F.p(u - iw / 2, nb, z), axis=leaf_axis(F), lo=0, hi=78) if part else nullcontext():
         if part:
             pane(k, F, u, z, iw - 0.004, h - 2 * fw, mt, nb, sheen=False)
         else:
             pane(k, F, u, z, w - 0.04, h - 0.04, mt, nb, sheen=False)
-        if mt.get("sheen") and gw > 0.25:                                # glare only on the clear glass between the drapes
+        if mt.get("sheen") and gw > 0.25:  # glare only on the clear glass between the drapes
             glare(k, F, u, z - 0.04, gw, h - 2 * fw - 0.2, nb + 0.042, mt["sheen"], thin=False)
-        if part:                                                         # the leaf's own stiles + rails
+        if part:  # the leaf's own stiles + rails
             for s in (-1, 1):
                 F.box(k, u + s * (iw / 2 - 0.025), z, 0.05, h - 2 * fw, nb + 0.016, n1 - 0.012, frame)
                 F.box(k, u, z + s * (h / 2 - fw - 0.025), iw - 0.004, 0.05, nb + 0.016, n1 - 0.012, frame)
         if rows > 1:
-            F.box(k, u, z, iw - 0.004 if part else w, 0.06, n0 if not part else nb + 0.016, n1 + 0.012 if not part else n1 - 0.012, frame)   # meeting rail
+            F.box(k, u, z, iw - 0.004 if part else w, 0.06, n0 if not part else nb + 0.016, n1 + 0.012 if not part else n1 - 0.012, frame)  # meeting rail
         mf = n1 - 0.012
         for i in range(1, cols):
             F.box(k, u - iw / 2 + iw * i / cols, z, 0.032, h - 2 * fw, mf - 0.03, mf, frame)
@@ -521,10 +534,15 @@ def snow_plane(k, O, U, S, ls, L, sn, rnd, t=0.28, lip=0.15, ice=True, lumps=Tru
     if N.z < 0:
         N = -N
     k.basis_box(O + S * (ls / 2) + N * (t / 2 + 0.02), S, U, N, (ls + 0.04, L + 0.06, t), cap, ch=min(0.11, t * 0.38))
-    if lumps:                                                    # soft wind-blown pillows on the slab (shading, not flat)
+    if lumps:  # soft wind-blown pillows on the slab (shading, not flat)
         for i in range(max(2, int(L / 1.6))):
             for j in range(2):
-                c = O + U * (-L / 2 + L * (i + rnd.uniform(0.3, 0.7)) / max(2, int(L / 1.6))) + S * (ls * (0.3 + 0.4 * j) + rnd.uniform(-0.2, 0.2)) + N * (t + 0.01)
+                c = (
+                    O
+                    + U * (-L / 2 + L * (i + rnd.uniform(0.3, 0.7)) / max(2, int(L / 1.6)))
+                    + S * (ls * (0.3 + 0.4 * j) + rnd.uniform(-0.2, 0.2))
+                    + N * (t + 0.01)
+                )
                 bmesh_lump(k, c, U, S, N, rnd.uniform(0.6, 1.0), rnd.uniform(0.45, 0.7), rnd.uniform(0.07, 0.11), cap)
     e = O + S * (ls + 0.01) + N * (t * 0.42)
     a, b = e - U * (L / 2 + 0.03), e + U * (L / 2 + 0.03)
@@ -538,7 +556,6 @@ def snow_plane(k, O, U, S, ls, L, sn, rnd, t=0.28, lip=0.15, ice=True, lumps=Tru
             p = a.lerp(b, (i + rnd.uniform(0.25, 0.75)) / n) + N * lip * 0.5 - S * 0.06
             k.ico(tuple(p), lip * rnd.uniform(0.75, 1.05), cap, sub=1, scale=(1.6, 1.6, 0.7))
     if ice:
-        z = e - N * lip * 1.05
         icicles(k, a - N * lip * 1.05, b - N * lip * 1.05, max(4, int(L / 0.32)), ice_m, rnd, length=0.38)
     return e
 
@@ -622,13 +639,12 @@ def townhouse(v):
     k = K()
     kq = KQ()
     bc = v["wall"]
-    paint = v.get("paint")                       # painted brick (white house): near-uniform tone, no odd bricks
+    paint = v.get("paint")  # painted brick (white house): near-uniform tone, no odd bricks
     if paint:
         tones = [M(bc, 0.72), M(shade(bc, 0.975), 0.74), M(mix(bc, "#e6e0d2", 0.3), 0.72)]
         mortar = M(shade(bc, 0.86), 0.9)
     else:
-        tones = [M(bc, 0.76), M(shade(bc, 0.88), 0.78), M(mix(bc, "#c9794e", 0.18), 0.76), M(mix(bc, "#5a3436", 0.16), 0.8),
-                 M(shade(bc, 1.08), 0.75)]
+        tones = [M(bc, 0.76), M(shade(bc, 0.88), 0.78), M(mix(bc, "#c9794e", 0.18), 0.76), M(mix(bc, "#5a3436", 0.16), 0.8), M(shade(bc, 1.08), 0.75)]
         mortar = M(mix(bc, "#a89a8e", 0.42), 0.9)
     brick = tones[0]
     trim = M(v.get("trim", "#f2efe6"), 0.42)
@@ -675,9 +691,22 @@ def townhouse(v):
     for f in range(floors):
         za = 0.36 if f == 0 else f * FH + 0.05
         zz = (f + 1) * FH - 0.06
-        hs = lambda L: [h for h in L if za < h[1] < zz]                                           # noqa: E731
-        room_shell(k, ix0, ix1, iy0, iy1, za, zz, {"front": hs(front), "back": hs(back), "right": hs(side), "left": hs(side)},
-                   plaster, fboards[0], M("#f4efe6", 0.9), rnd, boards=fboards)
+        hs = lambda L: [h for h in L if za < h[1] < zz]
+        room_shell(
+            k,
+            ix0,
+            ix1,
+            iy0,
+            iy1,
+            za,
+            zz,
+            {"front": hs(front), "back": hs(back), "right": hs(side), "left": hs(side)},
+            plaster,
+            fboards[0],
+            M("#f4efe6", 0.9),
+            rnd,
+            boards=fboards,
+        )
         if f == 0 and shopfront:
             furnish_shop_small(k, ix0, ix1, iy0, iy1, za, zz, rnd, lit=bool(lit))
         elif f <= 1:
@@ -685,8 +714,12 @@ def townhouse(v):
         else:
             furnish_bedroom(k, ix0, ix1, iy0, iy1, za, zz, rnd, lit=bool(lit))
     # ---- walls: mortar slab with real reveals + fine stretcher-bond brick faces ----
-    for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
-                                   (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)), (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep))):
+    for F, (u0, u1), holes, su in (
+        (Ff, (-W / 2, W / 2), front, None),
+        (Fb, (-W / 2, W / 2), back, None),
+        (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+        (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+    ):
         wall(k, F, u0, u1, 0.0, H, holes, mortar, dep, slab_u=su)
         brickwork(kq, F, u0, u1, 0.5, H, holes, tones, rnd)
     # plinth, string courses, eaves cornice on the sides
@@ -698,7 +731,7 @@ def townhouse(v):
     Ff.box(k, 0, H + 0.02, W + 0.13, 0.16, -0.02, 0.07, stone, ch=0.02)
     # ---- windows ----
     nwin = 0
-    for u, z, w, h in front[1:]:                                 # street-front sashes open (casement parts)
+    for u, z, w, h in front[1:]:  # street-front sashes open (casement parts)
         if shopfront and z < FH:
             continue
         nwin += 1
@@ -728,7 +761,7 @@ def townhouse(v):
                 Ff.box(k, u + s * 0.2, zb + 0.35 + r * 0.62, 0.3, 0.5 if r < 2 else 0.42, -dep + 0.075, -dep + 0.1, door_m, ch=0.012)
         k.uvs(Ff.p(u + 0.3, -dep + 0.13, zb + 1.0), 0.045, gold)
         k.uvs(Ff.p(u + 0.3, -dep - 0.01, zb + 1.0), 0.045, gold)
-        Ff.box(k, u, zb + 1.3, 0.22, 0.05, -dep + 0.075, -dep + 0.09, gold)                   # letter slot
+        Ff.box(k, u, zb + 1.3, 0.22, 0.05, -dep + 0.075, -dep + 0.09, gold)  # letter slot
     for s in (-1, 1):
         Ff.box(k, u + s * (w / 2 - fw / 2), zc, fw, h, -0.12, -0.02, trim)
     Ff.box(k, u, zb + h - fw / 2, w, fw, -0.12, -0.02, trim)
@@ -736,8 +769,8 @@ def townhouse(v):
     Ff.box(k, u, zb + 2.25, w - 2 * fw, 0.36, -dep + 0.005, -dep + 0.025, mt["glass"])
     for s in (-1, 1):
         Ff.box(k, u + s * 0.15, zb + 2.25, 0.03, 0.36, -0.1, -0.07, trim)
-    Ff.box(k, u, zb + h + 0.08, w + 0.36, 0.14, -0.04, 0.12, stone, ch=0.02)                  # door hood
-    Ff.box(k, u - 0.58, 1.7, 0.16, 0.11, 0.0, 0.035, M("#2c4f8a", 0.35))                     # house number tile
+    Ff.box(k, u, zb + h + 0.08, w + 0.36, 0.14, -0.04, 0.12, stone, ch=0.02)  # door hood
+    Ff.box(k, u - 0.58, 1.7, 0.16, 0.11, 0.0, 0.035, M("#2c4f8a", 0.35))  # house number tile
     for i, (hz, dn) in enumerate(((0.09, 0.78), (0.27, 0.42))):
         Ff.box(k, u, hz, w + 0.55, 0.18, -0.02, dn, stone, ch=0.02)
     for s in (-1, 1):
@@ -755,8 +788,8 @@ def townhouse(v):
     # ---- shop front + striped awning (cream) ----
     if shopfront:
         u, zc, w, h = front[1]
-        nb = -dep - 0.24                      # the shop window shows a shallow display behind the glass line
-        for sg in (-1, 1):                    # display box: side cheeks + ceiling in the reveal colour
+        nb = -dep - 0.24  # the shop window shows a shallow display behind the glass line
+        for sg in (-1, 1):  # display box: side cheeks + ceiling in the reveal colour
             Ff.box(k, u + sg * (w / 2 - 0.02), zc, 0.04, h, nb, -dep, mt["reveal"])
         Ff.box(k, u, zc + h / 2 - 0.02, w, 0.04, nb, -dep, mt["reveal"])
         shop_interior(k, Ff, u, zc, w - 0.1, h - 0.1, nb, rnd, M("#3a2c24", 0.85), M("#c9a878", 0.75), lit_m=mt["glass"] if lit else None)
@@ -768,7 +801,7 @@ def townhouse(v):
             Ff.box(k, u + s * w / 6, zc, 0.05, h, -0.12, -0.07, mt["frame"])
         Ff.box(k, u, zc + h / 2 - 0.42, w, 0.05, -0.12, -0.07, mt["frame"])
         Ff.box(k, u, zc - h / 2 - 0.06, w + 0.2, 0.1, -0.13, 0.12, stone, ch=0.015)
-        pil = M(v.get("shop_trim", "#ece5d6"), 0.5)                                       # painted shopfront surround
+        pil = M(v.get("shop_trim", "#ece5d6"), 0.5)  # painted shopfront surround
         for x in (-W / 2 + 0.13, u + w / 2 + 0.11, W / 2 - 0.13):
             Ff.box(k, x, 1.45, 0.26 if abs(x) > W / 2 - 0.2 else 0.2, 2.9, -0.02, 0.06, pil, ch=0.015)
             Ff.box(k, x, 0.25, 0.32 if abs(x) > W / 2 - 0.2 else 0.26, 0.5, -0.02, 0.09, plinth, ch=0.015)
@@ -786,7 +819,7 @@ def townhouse(v):
         k.box(Ff.p(0, out + 0.05, z1 + 0.04), (n_str * 0.32 + 0.04, 0.03, 0.08), ac)
         for s in (-1, 1):
             k.tube(Ff.p(s * (n_str * 0.16), 0.0, 2.2), Ff.p(s * (n_str * 0.16), out, z1), 0.018, iron, seg=6)
-        Ff.box(k, 0, 3.4, 2.7, 0.42, -0.02, 0.07, M(v.get("board", "#1f3a2a"), 0.4), ch=0.02)   # shop sign board
+        Ff.box(k, 0, 3.4, 2.7, 0.42, -0.02, 0.07, M(v.get("board", "#1f3a2a"), 0.4), ch=0.02)  # shop sign board
     # ---- street gable ----
     kind = v.get("gable", "step")
     pts, hw, steps, s = gable_outline(kind, W, RH, G)
@@ -801,16 +834,15 @@ def townhouse(v):
         gwin.append((0.0, H + 1.92, 0.5, 0.5))
     brickwork(kq, Ff, -W / 2, W / 2, H + 0.1, H + G - 0.1, gwin, tones, rnd, clip=lambda z: hw(z - H))
     for u, z, w, h in gwin:
-        sash(k, Ff, u, z, w, h, mt, dep, cols=2 if w < 0.75 else 3, rows=1 if h < 0.7 else 2, curtain=curtain,
-             sill=stone, lintel=stone, key=h > 0.7, n_off=dep)
+        sash(k, Ff, u, z, w, h, mt, dep, cols=2 if w < 0.75 else 3, rows=1 if h < 0.7 else 2, curtain=curtain, sill=stone, lintel=stone, key=h > 0.7, n_off=dep)
     if kind == "step":
         n = len(steps)
         for i in range(n):
             a = steps[i + 1] if i + 1 < n else 0.0
-            for sg in ((-1, 1) if a > 0 else (1,)):
+            for sg in (-1, 1) if a > 0 else (1,):
                 lo, hi = (a - 0.05, steps[i] + 0.07) if a > 0 else (-steps[i] - 0.07, steps[i] + 0.07)
                 Ff.box(k, sg * (lo + hi) / 2, H + (i + 1) * s + 0.05, hi - lo, 0.1, -0.38, 0.07, stone, ch=0.02)
-                if snow:                                                    # pillow of snow on every step
+                if snow:  # pillow of snow on every step
                     Ff.box(k, sg * (lo + hi) / 2, H + (i + 1) * s + 0.15, hi - lo + 0.04, 0.16, -0.4, 0.1, snow, ch=0.065)
                 if a > 0:
                     k.uvs(Ff.p(sg * (steps[i] - 0.08), -0.15, H + (i + 1) * s + 0.2), 0.11, stone, seg=10, rings=6)
@@ -821,8 +853,7 @@ def townhouse(v):
         k.uvs(Ff.p(0, -0.15, H + G + 0.14), 0.13, stone, seg=12, rings=8)
         k.cone(Ff.p(0, -0.15, H + G + 0.02), 0.12, 0.08, 0.1, stone, seg=10)
         for sg in (-1, 1):
-            k.sector(Ff.p(sg * (W / 2 - 0.25), 0.03, H + 0.02), 0.08, 0.3, 0 if sg > 0 else math.pi / 2,
-                     math.pi / 2 if sg > 0 else math.pi, 0.08, stone, seg=8)
+            k.sector(Ff.p(sg * (W / 2 - 0.25), 0.03, H + 0.02), 0.08, 0.3, 0 if sg > 0 else math.pi / 2, math.pi / 2 if sg > 0 else math.pi, 0.08, stone, seg=8)
     # hoist beam with hook
     zh = H + G - 0.28
     Ff.box(k, 0, zh, 0.16, 0.18, -0.3, 0.8, wood)
@@ -834,7 +865,7 @@ def townhouse(v):
     xe, ze = W / 2 + over, H - over * math.tan(th)
     y0, y1 = -D / 2 + 0.3, D / 2 + 0.25
     ls = (W / 2 + over) / math.cos(th)
-    for sg in (-1, 1):                                                                      # underlay boards (thin, soffit below)
+    for sg in (-1, 1):  # underlay boards (thin, soffit below)
         S = Vector((sg * math.cos(th), 0, -math.sin(th)))
         Nn = Vector((sg * math.sin(th), 0, math.cos(th)))
         k.basis_box(Vector((0, (y0 + y1) / 2, H + RH)) + S * (ls / 2) - Nn * 0.05, S, Vector((0, 1, 0)), Nn, (ls + 0.06, y1 - y0, 0.1), under)
@@ -851,7 +882,7 @@ def townhouse(v):
     for sg in (-1, 1):
         k.box((sg * (xe + 0.01), (y0 + y1) / 2 - 0.15, ze - 0.06), (0.05, y1 - y0 + 0.3, 0.2), trim)
         k.tube((sg * (xe + 0.1), -D / 2 + 0.02, ze - 0.06), (sg * (xe + 0.1), y1, ze - 0.06), 0.075, zinc, seg=10)
-    for sg in (-1, 1):                                                                      # back barge boards
+    for sg in (-1, 1):  # back barge boards
         a = Vector((sg * xe, y1 + 0.02, ze - 0.02))
         b = Vector((0, y1 + 0.02, H + RH + 0.02))
         mid, dv = (a + b) / 2, (b - a)
@@ -864,19 +895,21 @@ def townhouse(v):
         k.box((W / 2 + 0.07, yd, z), (0.1, 0.13, 0.05), iron)
     cxm, cym = 0.75, D / 2 - 1.4
     zr = H + RH - cxm * math.tan(th)
-    P = [lib.box((0.6, 0.8, H + RH + 1.05 - zr + 0.3), (cxm, cym, (zr - 0.3 + H + RH + 1.05) / 2), brick, 0.03),
-         lib.box((0.8, 1.0, 0.12), (cxm, cym, H + RH + 1.1), stone, 0.03)]
+    P = [
+        lib.box((0.6, 0.8, H + RH + 1.05 - zr + 0.3), (cxm, cym, (zr - 0.3 + H + RH + 1.05) / 2), brick, 0.03),
+        lib.box((0.8, 1.0, 0.12), (cxm, cym, H + RH + 1.1), stone, 0.03),
+    ]
     for i in range(int((H + RH + 1.0 - zr) / 0.25)):
         k.box((cxm, cym, zr + 0.12 + i * 0.25), (0.64, 0.84, 0.04), mortar)
     for yy in (-0.22, 0.22):
         k.tube((cxm, cym + yy, H + RH + 1.14), (cxm, cym + yy, H + RH + 1.42), 0.09, M("#b5603e", 0.7), seg=12, r2=0.07)
     if snow:
-        k.dome((cxm, cym, H + RH + 1.16), (0.44, 0.54, 0.17), snow, z0=H + RH + 1.16)                # chimney cap
+        k.dome((cxm, cym, H + RH + 1.16), (0.44, 0.54, 0.17), snow, z0=H + RH + 1.16)  # chimney cap
         for F, holes in ((Ff, [f for f in front[1:] if f[1] > FH or not shopfront] + gwin), (Fb, back), (Fx[0], side), (Fx[1], side)):
-            for u, z, w, h in holes:                                                                  # snow on every sill
+            for u, z, w, h in holes:  # snow on every sill
                 F.box(k, u, z - h / 2 + 0.035, w + 0.2, 0.09, -0.08, 0.12, snow, ch=0.035)
         Ff.box(k, door[0], door[1] + door[3] / 2 + 0.2, door[2] + 0.34, 0.12, -0.02, 0.13, snow, ch=0.05)
-        Ff.box(k, door[0], 0.4, door[2] + 0.5, 0.08, -0.02, 0.4, snow, ch=0.035)                      # stoop top
+        Ff.box(k, door[0], 0.4, door[2] + 0.5, 0.08, -0.02, 0.4, snow, ch=0.035)  # stoop top
         drifts(k, [(x, D / 2 + 0.02, 0.8) for x in (-1.4, 0.6, 1.7)], sn, rnd)
         drifts(k, [(sg * W / 2, y, 0.7) for sg in (-1, 1) for y in (-1.8, 0.2, 2.1)], sn, rnd, along="y")
         drifts(k, [(-1.5, -D / 2 - 0.05, 0.7)], sn, rnd)
@@ -954,37 +987,37 @@ def clock(k, c, normal, r, face, ring, hand, tick):
 def furnish_hall(k, x0, x1, y0, y1, z0, z1, rnd, lit=False, upper=False, mats=None):
     """town hall rooms. ground: public hall with rows of benches facing the mayor's desk on a dais at the back wall,
     two flags and a portrait; upper: council chamber with a long table and chairs, cabinets. Brass chandeliers."""
-    mats = mats or {}                                                       # reuse the building's materials (KB cap)
+    mats = mats or {}  # reuse the building's materials (KB cap)
     wood, dark = mats.get("wood", M("#8a5a34", 0.55)), M("#3a2a22", 0.38)
     gold = M("#d9a441", 0.28, 0.85)
     bulb = M("#fff4d8", 0.2, emit="#ffd890", strength=4.0) if lit else mats.get("white", M("#f0ebe1", 0.42))
     flag = mats.get("flags", (M("#c8312a", 0.8), M("#2f5fa8", 0.8)))
     if not upper:
-        k.box((0.0, y1 - 0.9, z0 + 0.1), (5.0, 1.6, 0.2), wood)                                     # dais
-        k.box((0.0, y1 - 1.0, z0 + 0.6), (3.0, 0.7, 0.8), dark)                                      # mayor's desk
+        k.box((0.0, y1 - 0.9, z0 + 0.1), (5.0, 1.6, 0.2), wood)  # dais
+        k.box((0.0, y1 - 1.0, z0 + 0.6), (3.0, 0.7, 0.8), dark)  # mayor's desk
         k.box((0.0, y1 - 1.0, z0 + 1.02), (3.1, 0.8, 0.05), wood)
         for x in (-0.8, 0.0, 0.8):
             chair(k, x, y1 - 0.4, z0 + 0.2, (0, 1), wood, dark)
-        for s_ in (-1, 1):                                                                           # flags
+        for s_ in (-1, 1):  # flags
             fx = s_ * 2.2
             k.tube((fx, y1 - 0.4, z0 + 0.2), (fx, y1 - 0.4, z0 + 2.6), 0.025, gold, seg=6)
             k.box((fx + s_ * 0.36, y1 - 0.4, z0 + 2.25), (0.7, 0.02, 0.5), flag[s_ > 0])
             k.box((fx + s_ * 0.36, y1 - 0.4, z0 + 2.08), (0.7, 0.021, 0.16), M("#f0ebe1", 0.42))
-        k.box((0.0, y1 - 0.03, z0 + 2.4), (1.0, 0.04, 1.2), gold)                                   # portrait
+        k.box((0.0, y1 - 0.03, z0 + 2.4), (1.0, 0.04, 1.2), gold)  # portrait
         k.box((0.0, y1 - 0.05, z0 + 2.4), (0.86, 0.03, 1.06), dark)
-        for row in range(3):                                                                         # public benches
+        for row in range(3):  # public benches
             for s_ in (-1, 1):
                 bench(k, s_ * 2.6, y0 + 1.3 + row * 1.15, z0, 3.4, "x", wood, dark, back=-1)
     else:
-        table(k, 0.0, 0.2, z0, 5.0, 1.3, 0.78, wood, dark)                                          # council table
+        table(k, 0.0, 0.2, z0, 5.0, 1.3, 0.78, wood, dark)  # council table
         for i in range(4):
             for s_ in (-1, 1):
                 chair(k, -1.65 + i * 1.1, 0.2 + s_ * 0.95, z0, (0, s_), wood, dark)
         for s_ in (-1, 1):
             chair(k, s_ * 2.9, 0.2, z0, (s_, 0), wood, dark)
-            k.box((s_ * (x1 - 0.3), y1 - 1.3, z0 + 1.0), (0.5, 1.6, 2.0), wood)                     # cabinets
+            k.box((s_ * (x1 - 0.3), y1 - 1.3, z0 + 1.0), (0.5, 1.6, 2.0), wood)  # cabinets
         k.box((0.0, 0.2, z0 + 0.81), (0.4, 0.3, 0.02), M("#f0ebe1", 0.42))
-    for x in (-3.5, 0.0, 3.5):                                                                       # brass pendants
+    for x in (-3.5, 0.0, 3.5):  # brass pendants
         k.tube((x, 0.0, z1), (x, 0.0, z1 - 0.7), 0.008, gold, seg=4)
         k.tube((x, 0.0, z1 - 0.65), (x, 0.0, z1 - 0.82), 0.14, gold, r2=0.22, seg=12, caps=False)
         k.uvs((x, 0.0, z1 - 0.8), 0.065, bulb)
@@ -1000,8 +1033,7 @@ def town_hall(v):
     k = K()
     kq = KQ()
     bc = v["wall"]
-    tones = [M(bc, 0.76), M(shade(bc, 0.88), 0.78), M(mix(bc, "#c98a5e", 0.2), 0.76), M(mix(bc, "#6a3a36", 0.18), 0.8),
-             M(shade(bc, 1.07), 0.75)]
+    tones = [M(bc, 0.76), M(shade(bc, 0.88), 0.78), M(mix(bc, "#c98a5e", 0.2), 0.76), M(mix(bc, "#6a3a36", 0.18), 0.8), M(shade(bc, 1.07), 0.75)]
     brick = tones[0]
     mortar = M(mix(bc, "#b0a294", 0.42), 0.9)
     stone = M("#f0ebe1", 0.42)
@@ -1019,14 +1051,16 @@ def town_hall(v):
     door_m = M("#3a2a22", 0.38)
     white = M("#f4f1ea", 0.4)
     dep = 0.18
-    RP, RW = 0.35, 2.85                          # risalit projection, half width
+    RP, RW = 0.35, 2.85  # risalit projection, half width
     bays = [(i - 3) * 1.9 for i in range(7)]
     zg, hg, zf, hf, wn = 2.45, 2.1, 5.65, 2.2, 1.05
     Ff, Fr, Fb = Face("y", -D / 2, -1), Face("y", -D / 2 - RP, -1), Face("y", D / 2, 1)
     Fx = [Face("x", W / 2, 1), Face("x", -W / 2, -1)]
+
     def bw(F, u0, u1, holes, dd=dep, slab_u=None, z0=0.0, z1=H, bz=0.9, course=0.12, pitch=0.29, **kw2):
         wall(k, F, u0, u1, z0, z1, holes, mortar, dd, slab_u=slab_u)
         brickwork(kq, F, u0, u1, bz, z1, holes, tones, rnd, course=course, pitch=pitch, **kw2)
+
     # ---- walls ----
     main = [(u, z, wn, h) for u in bays if abs(u) > RW for z, h in ((zg, hg), (zf, hf))]
     bw(Ff, -W / 2, -RW, [h for h in main if h[0] < 0])
@@ -1038,7 +1072,7 @@ def town_hall(v):
     for s in (-1, 1):
         bw(Face("x", s * RW, s), -D / 2 - RP, -D / 2, [], dd=RP / 2)
     back = [(u, z, wn, h) for u in bays for z, h in ((zg, hg), (zf, hf))]
-    bw(Fb, -W / 2, W / 2, back, course=0.15, pitch=0.37)          # the back is rarely seen: larger bricks (tri/KB budget for the interior)
+    bw(Fb, -W / 2, W / 2, back, course=0.15, pitch=0.37)  # the back is rarely seen: larger bricks (tri/KB budget for the interior)
     side = [(u, z, wn, h) for u in (-2.4, 0.0, 2.4) for z, h in ((zg, hg), (zf, hf))]
     for F in Fx:
         bw(F, -D / 2, D / 2, side, slab_u=(-D / 2 + dep, D / 2 - dep), course=0.13, pitch=0.31)
@@ -1047,20 +1081,38 @@ def town_hall(v):
     ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
     vx = RW - RP / 2
     fb = M("#8a5a34", 0.55)
-    pl = stone                                                            # white stone doubles as the plaster (KB cap)
+    pl = stone  # white stone doubles as the plaster (KB cap)
     for za, zz, up in ((0.9, 3.94, False), (4.0, H - 0.06, True)):
-        hs = lambda L: [h for h in L if za < h[1] < zz]                                           # noqa: E731
-        room_shell(k, ix0, ix1, iy0, iy1, za, zz, {"front": hs(main) + [(0.0, (za + zz) / 2, 2 * vx, zz - za + 0.4)], "back": hs(back),
-                                                   "right": hs(side), "left": hs(side)},
-                   pl, fb, pl, rnd, plank=2.0)
-        k.box((0, (-D / 2 - RP + dep + iy0) / 2, za - 0.03), (2 * vx, iy0 + D / 2 + RP - dep + 0.02, 0.06), fb)   # vestibule floor
+        hs = lambda L: [h for h in L if za < h[1] < zz]
+        room_shell(
+            k,
+            ix0,
+            ix1,
+            iy0,
+            iy1,
+            za,
+            zz,
+            {"front": hs(main) + [(0.0, (za + zz) / 2, 2 * vx, zz - za + 0.4)], "back": hs(back), "right": hs(side), "left": hs(side)},
+            pl,
+            fb,
+            pl,
+            rnd,
+            plank=2.0,
+        )
+        k.box((0, (-D / 2 - RP + dep + iy0) / 2, za - 0.03), (2 * vx, iy0 + D / 2 + RP - dep + 0.02, 0.06), fb)  # vestibule floor
         furnish_hall(k, ix0, ix1, iy0, iy1, za, zz, rnd, lit=bool(lit), upper=up, mats={"wood": fb, "white": stone, "flags": (tones[0], slates[0])})
-    for s_ in (-1, 1):                                                    # close the corner between risalit and front wall
+    for s_ in (-1, 1):  # close the corner between risalit and front wall
         k.box((s_ * (vx + RP / 4), -D / 2 + dep / 2, H / 2), (RP / 2, dep, H), mortar)
     # rusticated plinth (stone blocks with joints), string course, frieze + dentil cornice
-    for F, u0, u1, cut in ((Ff, -W / 2, -RW, None), (Ff, RW, W / 2, None), (Fr, -RW, RW, (-0.8, 0.8)), (Fb, -W / 2, W / 2, None),
-                           (Fx[0], -D / 2, D / 2, None), (Fx[1], -D / 2, D / 2, None)):
-        for a, b in _subtract(u0 - 0.06, u1 + 0.06, [cut] if cut else []):   # dark joint backing behind the blocks
+    for F, u0, u1, cut in (
+        (Ff, -W / 2, -RW, None),
+        (Ff, RW, W / 2, None),
+        (Fr, -RW, RW, (-0.8, 0.8)),
+        (Fb, -W / 2, W / 2, None),
+        (Fx[0], -D / 2, D / 2, None),
+        (Fx[1], -D / 2, D / 2, None),
+    ):
+        for a, b in _subtract(u0 - 0.06, u1 + 0.06, [cut] if cut else []):  # dark joint backing behind the blocks
             F.box(k, (a + b) / 2, 0.445, b - a, 0.85, -0.02, 0.035, M("#6f6a62", 0.9))
         for zr, hr in ((0.22, 0.4), (0.67, 0.4)):
             x, i = u0 - 0.07, 0
@@ -1077,7 +1129,7 @@ def town_hall(v):
         nd = int((u1 - u0 + 0.2) / 0.26)
         for i in range(nd):
             F.box(k, u0 - 0.1 + 0.13 + i * 0.26, H - 0.25, 0.12, 0.17, -0.02, 0.1, stone)
-    for s in (-1, 1):                                                     # risalit side faces: plinth + cornice
+    for s in (-1, 1):  # risalit side faces: plinth + cornice
         Fs = Face("x", s * RW, s)
         for zr in (0.22, 0.67):
             Fs.box(k, -D / 2 - RP / 2, zr, RP + 0.02, 0.365, -0.02, 0.08, plinth, ch=0.02)
@@ -1092,10 +1144,25 @@ def town_hall(v):
     nwin = 0
     for F, holes, cur in ((Ff, main, curtain), (Fr, risa[2:], curtain), (Fb, back, None)):
         for u, z, w, h in holes:
-            op = F is Ff and z < 4.0                                     # the ground-floor street windows open (KB cap)
+            op = F is Ff and z < 4.0  # the ground-floor street windows open (KB cap)
             nwin += op
-            sash(k, F, u, z, w, h, mt, dep, cols=3, curtain=cur, sill=stone, lintel=stone, key=cur is not None, ch=0.0 if cur is None else 0.016,
-                 part=f"window_{nwin}" if op else None)
+            sash(
+                k,
+                F,
+                u,
+                z,
+                w,
+                h,
+                mt,
+                dep,
+                cols=3,
+                curtain=cur,
+                sill=stone,
+                lintel=stone,
+                key=cur is not None,
+                ch=0.0 if cur is None else 0.016,
+                part=f"window_{nwin}" if op else None,
+            )
     for F in Fx:
         for u, z, w, h in side:
             sash(k, F, u, z, w, h, mt, dep, cols=3, curtain=curtain, sill=stone, lintel=stone)
@@ -1107,9 +1174,8 @@ def town_hall(v):
     # ---- arched double door, fanlight, steps, railings, lanterns ----
     u, zc, w, h = door
     zb, zs = zc - h / 2, zc - h / 2 + 2.1
-    for s in (-1, 1):                         # two leaves: hinge parts on the outer jambs, both swing in (pose {door: 1})
-        with lib.part(f"door_{'lr'[s > 0]}", kind="hinge", pivot=Fr.p(u + s * (w / 2 - 0.05), -dep + 0.03, zb + 1.05), axis=leaf_axis(Fr, edge=s),
-                      lo=0, hi=95):
+    for s in (-1, 1):  # two leaves: hinge parts on the outer jambs, both swing in (pose {door: 1})
+        with lib.part(f"door_{'lr'[s > 0]}", kind="hinge", pivot=Fr.p(u + s * (w / 2 - 0.05), -dep + 0.03, zb + 1.05), axis=leaf_axis(Fr, edge=s), lo=0, hi=95):
             Fr.box(k, u + s * w / 4, zb + 1.05, w / 2 - 0.1, 2.1, -dep + 0.03, -dep + 0.07, door_m, ch=0.01)
             for r in range(3):
                 Fr.box(k, u + s * w / 4, zb + 0.35 + r * 0.65, w / 2 - 0.3, 0.5, -dep + 0.07, -dep + 0.095, door_m, ch=0.012)
@@ -1118,7 +1184,7 @@ def town_hall(v):
         Fr.box(k, u + s * (w / 2 - 0.05), zb + 1.05, 0.1, 2.1, -0.12, -0.02, stone)
     Fr.box(k, u, zs + 0.03, w, 0.07, -0.12, -0.02, stone)
     arch_top(k, Fr, u, zs, w, dep, brick, stone, mt["glass"], stone)
-    for i in range(4):                                                    # steps
+    for i in range(4):  # steps
         Fr.box(k, 0, 0.9 - 0.1125 - i * 0.225, 3.2 + 0.2 * i, 0.225, -0.02, 0.36 * (i + 1), plinth if i else stone, ch=0.02)
     for s in (-1, 1):
         x = s * 1.72
@@ -1145,16 +1211,28 @@ def town_hall(v):
     PW, PH = RW + 0.2, 2.0
     zp = H + 0.24
     k.prism([(-PW, zp), (PW, zp), (0, zp + PH)], "y", -D / 2 - RP, -D / 2 + 0.2, mortar)
-    brickwork(kq, Fr, -PW, PW, zp + 0.1, zp + PH - 0.2, [(0, zp + 0.8, 1.45, 1.45)], tones, rnd, course=0.12, pitch=0.29,
-              clip=lambda z: PW * (1 - (z - zp) / PH) - 0.15)
+    brickwork(
+        kq,
+        Fr,
+        -PW,
+        PW,
+        zp + 0.1,
+        zp + PH - 0.2,
+        [(0, zp + 0.8, 1.45, 1.45)],
+        tones,
+        rnd,
+        course=0.12,
+        pitch=0.29,
+        clip=lambda z: PW * (1 - (z - zp) / PH) - 0.15,
+    )
     th = math.atan2(PH, PW)
-    for sg in (-1, 1):                                                    # raking cornices
+    for sg in (-1, 1):  # raking cornices
         a = Vector((sg * (PW + 0.3), -D / 2 - RP - 0.15, zp - 0.12))
         b = Vector((0, -D / 2 - RP - 0.15, zp + PH + 0.08))
-        dv = (b - a)
+        dv = b - a
         k.basis_box((a + b) / 2, dv.normalized(), Vector((0, 1, 0)), dv.normalized().cross(Vector((0, 1, 0))), (dv.length, 0.42, 0.24), stone, ch=0.03)
     clock(k, (0, -D / 2 - RP, zp + 0.8), "-y", 0.6, white, iron, gold, iron)
-    for sg in (-1, 1):                                                    # cross gable roof back into the hip
+    for sg in (-1, 1):  # cross gable roof back into the hip
         S = Vector((sg * math.cos(th), 0, -math.sin(th)))
         Nn = Vector((sg * math.sin(th), 0, math.cos(th)))
         ls = (PW + 0.25) / math.cos(th)
@@ -1178,7 +1256,12 @@ def town_hall(v):
         for sy in (-1, 1):
             k.box((sx * (TW - 0.1), sy * (TW - 0.1), (top + tz1) / 2), (0.34, 0.34, tz1 - top), white, ch=0.03)
     k.box((0, 0, top + 0.15), (2 * TW + 0.12, 2 * TW + 0.12, 0.18), white, ch=0.03)
-    for nm, c in (("-y", (0, -TW - 0.02, top + 1.05)), ("+y", (0, TW + 0.02, top + 1.05)), ("+x", (TW + 0.02, 0, top + 1.05)), ("-x", (-TW - 0.02, 0, top + 1.05))):
+    for nm, c in (
+        ("-y", (0, -TW - 0.02, top + 1.05)),
+        ("+y", (0, TW + 0.02, top + 1.05)),
+        ("+x", (TW + 0.02, 0, top + 1.05)),
+        ("-x", (-TW - 0.02, 0, top + 1.05)),
+    ):
         clock(k, c, nm, 0.6, white, iron, gold, iron)
     k.box((0, 0, tz1 + 0.12), (2 * TW + 0.35, 2 * TW + 0.35, 0.24), white, ch=0.04)
     k.box((0, 0, tz1 + 0.3), (2 * TW + 0.1, 2 * TW + 0.1, 0.14), white, ch=0.03)
@@ -1299,26 +1382,36 @@ def fruit_panel(k, F, u, z, kind, plate, rim, rnd):
     leaf = M("#4f9a3a", 0.55)
     stem = M("#6b4a2e", 0.8)
     c = F.p(u, 0.26, z - 0.04)
-    sq = (1, 0.62, 1) if F.axis == "y" else (0.62, 1, 1)                 # relief: flattened toward the wall
+    sq = (1, 0.62, 1) if F.axis == "y" else (0.62, 1, 1)  # relief: flattened toward the wall
     if kind == "apple":
         k.uvs(c, 0.3, M("#d0322b", 0.42), seg=16, rings=10, scale=sq)
-        k.uvs(F.p(u + 0.1, 0.36, z + 0.1), 0.08, M("#f06a5a", 0.4), seg=8, rings=5)    # highlight blush
+        k.uvs(F.p(u + 0.1, 0.36, z + 0.1), 0.08, M("#f06a5a", 0.4), seg=8, rings=5)  # highlight blush
     elif kind == "orange":
         k.uvs(c, 0.3, M("#ef8a1e", 0.5), seg=16, rings=10, scale=sq)
     elif kind == "tomato":
         k.uvs(c, 0.31, M("#e0402e", 0.38), seg=16, rings=10, scale=(sq[0], sq[1], 0.86))
         for i in range(5):
             a = 2 * math.pi * i / 5 + 0.3
-            k.box(F.p(u + math.cos(a) * 0.08, 0.36, z + 0.22 + math.sin(a) * 0.04), (0.14, 0.03, 0.035) if F.axis == "y" else (0.03, 0.14, 0.035),
-                  leaf, rot=(0, -a, 0) if F.axis == "y" else (a, 0, 0))
+            k.box(
+                F.p(u + math.cos(a) * 0.08, 0.36, z + 0.22 + math.sin(a) * 0.04),
+                (0.14, 0.03, 0.035) if F.axis == "y" else (0.03, 0.14, 0.035),
+                leaf,
+                rot=(0, -a, 0) if F.axis == "y" else (a, 0, 0),
+            )
     else:  # lemon
         k.uvs(c, 0.3, M("#f2c832", 0.45), seg=16, rings=10, scale=(1.25 * sq[0], 0.62 if F.axis == "y" else 1.25, 0.82))
         for s in (-1, 1):
             k.cone(F.p(u + s * 0.38, 0.26, z - 0.04), 0.07, 0.0, 0.1, M("#f2c832", 0.45), seg=8, rot=(0, s * math.pi / 2, 0))
     if kind in ("apple", "orange"):
         k.cone(F.p(u, 0.3, z + 0.3), 0.022, 0.018, 0.14, stem, seg=6)
-        k.ico(F.p(u + 0.12, 0.3, z + 0.32), 1.0, leaf, sub=1, scale=(0.13, 0.04, 0.06) if F.axis == "y" else (0.04, 0.13, 0.06),
-              rot=(0, -0.5, 0) if F.axis == "y" else (0.5, 0, 0))
+        k.ico(
+            F.p(u + 0.12, 0.3, z + 0.32),
+            1.0,
+            leaf,
+            sub=1,
+            scale=(0.13, 0.04, 0.06) if F.axis == "y" else (0.04, 0.13, 0.06),
+            rot=(0, -0.5, 0) if F.axis == "y" else (0.5, 0, 0),
+        )
 
 
 def furnish_shop(k, x0, x1, y0, y1, z0, z1, rnd, style="super", lit=False):
@@ -1329,42 +1422,42 @@ def furnish_shop(k, x0, x1, y0, y1, z0, z1, rnd, style="super", lit=False):
     steel = M("#c9cbcd", 0.35, 0.5)
     fruit = [M(c, 0.5) for c in ("#c8312a", "#ef8a1e", "#f2c94c", "#7cb342")]
     if style == "super":
-        for x in (-4.5, -1.5, 1.5, 4.5):                                                       # gondolas
+        for x in (-4.5, -1.5, 1.5, 4.5):  # gondolas
             for f in (-1, 1):
                 shelf_unit(k, x + f * 0.22, 1.0, z0, 3.6, "y", f, 1.7, 4, steel, rnd, dep=0.42)
-            k.box((x, 1.0, z0 + 1.75), (0.06, 3.6, 0.22), M("#d22e2a", 0.4))                    # aisle header
-        shelf_unit(k, -0.75, y1 - 0.25, z0, 6.5, "x", -1, 2.0, 4, steel, rnd, dep=0.45)   # stops short of door_back
-        for x in (3.4, 5.0):                                                                    # checkouts
+            k.box((x, 1.0, z0 + 1.75), (0.06, 3.6, 0.22), M("#d22e2a", 0.4))  # aisle header
+        shelf_unit(k, -0.75, y1 - 0.25, z0, 6.5, "x", -1, 2.0, 4, steel, rnd, dep=0.45)  # stops short of door_back
+        for x in (3.4, 5.0):  # checkouts
             k.box((x, -2.3, z0 + 0.45), (0.6, 1.6, 0.9), M("#e9e7e2", 0.4))
             k.box((x, -2.3, z0 + 0.91), (0.5, 1.5, 0.03), dark)
-            k.box((x, -3.0, z0 + 1.05), (0.34, 0.28, 0.25), M("#3a3d40", 0.4, 0.3))            # till + screen
+            k.box((x, -3.0, z0 + 1.05), (0.34, 0.28, 0.25), M("#3a3d40", 0.4, 0.3))  # till + screen
             k.box((x, -3.0, z0 + 1.3), (0.3, 0.03, 0.2), M("#5a8ab0", 0.25, emit="#7ab0e0", strength=1.2))
             k.tube((x + 0.3, -3.1, z0 + 1.0), (x + 0.3, -3.1, z0 + 1.7), 0.02, steel, seg=6)  # lane light
             k.box((x + 0.3, -3.1, z0 + 1.78), (0.2, 0.2, 0.15), M("#d22e2a", 0.4))
             chair(k, x - 0.55, -2.8, z0, (-1, 0), M("#3a3d40", 0.5), dark)
-        table(k, -4.2, -2.7, z0, 2.0, 0.9, 0.75, wood, dark)                                   # produce display
+        table(k, -4.2, -2.7, z0, 2.0, 0.9, 0.75, wood, dark)  # produce display
         for i in range(24):
             k.ico((-5.1 + (i % 8) * 0.25 + rnd.uniform(-0.03, 0.03), -3.0 + (i // 8) * 0.3, z0 + 0.82), 0.09, fruit[(i // 8 + i) % 4], sub=1)
-        for i in range(4):                                                                     # basket stack
+        for i in range(4):  # basket stack
             k.box((-3.4, -3.9, z0 + 0.1 + i * 0.12), (0.45, 0.32, 0.14), M("#d22e2a", 0.45))
         dl = M("#fff6dc", 0.3, emit="#ffe9b0", strength=2.0)
-        for y in (-2.2, 0.6, 3.2):                                                             # strip lights
+        for y in (-2.2, 0.6, 3.2):  # strip lights
             k.box((0.0, y, z1 - 0.04), (11.0, 0.14, 0.05), dl)
     else:
-        table(k, 0.5, 0.6, z0, 2.0, 1.0, 0.78, wood, dark)                                     # produce island
+        table(k, 0.5, 0.6, z0, 2.0, 1.0, 0.78, wood, dark)  # produce island
         for i in range(6):
             cx, cy = 0.5 - 0.66 + (i % 3) * 0.66, 0.6 - 0.25 + (i // 3) * 0.5
             k.box((cx, cy, z0 + 0.86), (0.6, 0.44, 0.16), M("#b08850", 0.85))
             for j in range(6):
                 k.ico((cx - 0.18 + (j % 3) * 0.18, cy - 0.1 + (j // 3) * 0.2, z0 + 0.97), 0.08, fruit[i % 4], sub=1)
         shelf_unit(k, -1.5, y1 - 0.22, z0, 5.5, "x", -1, 2.0, 4, wood, rnd)
-        k.box((2.2, -1.9, z0 + 0.5), (1.9, 0.6, 1.0), wood)                    # counter + till + scale (clear of window_r1's swing)
+        k.box((2.2, -1.9, z0 + 0.5), (1.9, 0.6, 1.0), wood)  # counter + till + scale (clear of window_r1's swing)
         k.box((2.2, -1.9, z0 + 1.02), (2.0, 0.66, 0.04), M("#5a3a22", 0.6))
         k.box((2.7, -1.9, z0 + 1.15), (0.36, 0.3, 0.22), M("#3a3d40", 0.4, 0.3))
         k.box((1.6, -1.9, z0 + 1.07), (0.3, 0.3, 0.06), steel)
         k.tube((1.6, -1.9, z0 + 1.1), (1.6, -1.9, z0 + 1.35), 0.012, steel, seg=4)
         k.tube((1.6, -1.9, z0 + 1.35), (1.6, -1.9, z0 + 1.4), 0.12, steel, seg=10)
-        for i in range(3):                                                                     # sacks
+        for i in range(3):  # sacks
             k.tube((x1 - 0.4, -0.6 + i * 0.5, z0), (x1 - 0.4, -0.6 + i * 0.5, z0 + 0.6), 0.2, M("#d8c8a0", 0.95), seg=8, r2=0.16)
         lamp(k, -1.5, 0.0, z1, lit)
         lamp(k, 2.0, -1.0, z1, lit)
@@ -1375,16 +1468,16 @@ def furnish_bar(k, x0, x1, y0, y1, z0, z1, rnd, lit=False):
     lamps over the counter (they glow in the lit variant)"""
     wood, dark, brass = M("#6a3a22", 0.55), M("#2a1c14", 0.6), M("#d9a441", 0.28, 0.85)
     yc = y1 - 1.6
-    k.box((-0.4, yc, z0 + 0.52), (3.6, 0.6, 1.04), wood)                                       # counter
+    k.box((-0.4, yc, z0 + 0.52), (3.6, 0.6, 1.04), wood)  # counter
     k.box((-0.4, yc - 0.05, z0 + 1.07), (3.8, 0.75, 0.06), dark)
-    k.tube((-2.2, yc - 0.42, z0 + 0.22), (1.4, yc - 0.42, z0 + 0.22), 0.025, brass, seg=6)     # foot rail
-    for i in range(3):                                                                         # taps
+    k.tube((-2.2, yc - 0.42, z0 + 0.22), (1.4, yc - 0.42, z0 + 0.22), 0.025, brass, seg=6)  # foot rail
+    for i in range(3):  # taps
         x = -1.0 + i * 0.4
         k.tube((x, yc + 0.1, z0 + 1.1), (x, yc + 0.1, z0 + 1.42), 0.03, brass, seg=6)
         k.box((x, yc - 0.0, z0 + 1.4), (0.04, 0.2, 0.04), brass)
-    for x in (-1.9, -1.0, -0.1, 0.8):                                                          # stools
+    for x in (-1.9, -1.0, -0.1, 0.8):  # stools
         stool(k, x, yc - 0.75, z0, M("#7a2a22", 0.6), dark, ht=0.78)
-    for r_ in range(3):                                                                        # back bar + bottles
+    for r_ in range(3):  # back bar + bottles
         zs = z0 + 1.2 + r_ * 0.45
         k.box((-0.4, y1 - 0.15, zs), (3.6, 0.28, 0.03), wood)
         for i in range(12):
@@ -1393,8 +1486,8 @@ def furnish_bar(k, x0, x1, y0, y1, z0, z1, rnd, lit=False):
             hh = rnd.uniform(0.22, 0.32)
             k.tube((x, y1 - 0.15, zs + 0.015), (x, y1 - 0.15, zs + 0.015 + hh), 0.035, M(c, 0.15, 0.1), seg=6)
             k.tube((x, y1 - 0.15, zs + 0.015 + hh), (x, y1 - 0.15, zs + 0.09 + hh), 0.012, M(c, 0.15, 0.1), seg=5)
-    k.box((-0.4, y1 - 0.03, z0 + 2.7), (2.4, 0.03, 0.5), M("#16161c", 0.5))                    # mirror strip
-    for x, y in ((-1.4, y0 + 1.3), (1.4, y0 + 1.4), (-2.6, 0.2)):     # tables + chairs, clear of the casements' swing
+    k.box((-0.4, y1 - 0.03, z0 + 2.7), (2.4, 0.03, 0.5), M("#16161c", 0.5))  # mirror strip
+    for x, y in ((-1.4, y0 + 1.3), (1.4, y0 + 1.4), (-2.6, 0.2)):  # tables + chairs, clear of the casements' swing
         k.tube((x, y, z0), (x, y, z0 + 0.72), 0.04, dark, seg=8)
         k.tube((x, y, z0 + 0.72), (x, y, z0 + 0.76), 0.36, wood, seg=14)
         k.tube((x, y, z0 + 0.005), (x, y, z0 + 0.03), 0.25, dark, seg=10)
@@ -1425,7 +1518,7 @@ def shop(v):
     glass = gm["glass"]
     base = M("#55524e", 0.85)
     coping = M("#c9cbcd", 0.3, 0.7)
-    tar, seam = M("#2f2d2b", 0.92), M("#3b3835", 0.86)      # bitumen membrane roof (the reels' shops: dark flat roofs)
+    tar, seam = M("#2f2d2b", 0.92), M("#3b3835", 0.86)  # bitumen membrane roof (the reels' shops: dark flat roofs)
     unit = M("#c7c9c6", 0.4, 0.4)
     dark = M("#26292d", 0.6)
     white = M("#fbfbf7", 0.35)
@@ -1449,28 +1542,58 @@ def shop(v):
     ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
     fz0 = 0.02 if style == "super" else 0.4
     if style == "super":
-        room_shell(k, ix0, ix1, iy0, iy1, fz0, H - 0.3, {"front": front, "back": back, "right": side},
-                   M("#f1f0ec", 0.6), M("#d9d6d0", 0.4), M("#f4f3ef", 0.8), rnd,
-                   boards=[M("#d9d6d0", 0.35), M("#c9c6c0", 0.38), M("#e4e1dc", 0.35)], plank=0.9)
+        room_shell(
+            k,
+            ix0,
+            ix1,
+            iy0,
+            iy1,
+            fz0,
+            H - 0.3,
+            {"front": front, "back": back, "right": side},
+            M("#f1f0ec", 0.6),
+            M("#d9d6d0", 0.4),
+            M("#f4f3ef", 0.8),
+            rnd,
+            boards=[M("#d9d6d0", 0.35), M("#c9c6c0", 0.38), M("#e4e1dc", 0.35)],
+            plank=0.9,
+        )
     else:
-        room_shell(k, ix0, ix1, iy0, iy1, fz0, H - 0.3, {"front": front, "back": back, "right": side, "left": side},
-                   M("#efe6d6", 0.85) if style == "market" else M("#5a3a3a", 0.8), M("#a87a4c", 0.7), M("#f4efe6", 0.9) if style == "market" else M("#2a2228", 0.85),
-                   rnd, boards=[M("#a87a4c", 0.66), M("#9a6c40", 0.7), M("#b58855", 0.64)] if style == "market" else
-                   [M("#5a3a24", 0.6), M("#4a2e1c", 0.62), M("#6a442a", 0.58)])
+        room_shell(
+            k,
+            ix0,
+            ix1,
+            iy0,
+            iy1,
+            fz0,
+            H - 0.3,
+            {"front": front, "back": back, "right": side, "left": side},
+            M("#efe6d6", 0.85) if style == "market" else M("#5a3a3a", 0.8),
+            M("#a87a4c", 0.7),
+            M("#f4efe6", 0.9) if style == "market" else M("#2a2228", 0.85),
+            rnd,
+            boards=[M("#a87a4c", 0.66), M("#9a6c40", 0.7), M("#b58855", 0.64)]
+            if style == "market"
+            else [M("#5a3a24", 0.6), M("#4a2e1c", 0.62), M("#6a442a", 0.58)],
+        )
     if style == "bar":
         furnish_bar(k, ix0, ix1, iy0, iy1, fz0, H - 0.3, rnd, lit=bool(lit))
     else:
         furnish_shop(k, ix0, ix1, iy0, iy1, fz0, H - 0.3, rnd, style, lit=bool(lit))
-    if style == "market":                                       # painted white brick: tight tones
+    if style == "market":  # painted white brick: tight tones
         tones = [M(wc, 0.72), M(shade(wc, 0.96), 0.74), M(mix(wc, "#e3d8c4", 0.35), 0.72)]
-    else:                                                       # dark engineering brick with a little purple/blue spread
+    else:  # dark engineering brick with a little purple/blue spread
         tones = [M(wc, 0.76), M(shade(wc, 0.86), 0.78), M(mix(wc, "#5a4a62", 0.3), 0.76), M(shade(wc, 1.15), 0.76)]
-    for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
-                                   (Fx[0], (-D / 2, D / 2), sides[1], (-D / 2 + dep, D / 2 - dep)), (Fx[1], (-D / 2, D / 2), sides[-1], (-D / 2 + dep, D / 2 - dep))):
+    for F, (u0, u1), holes, su in (
+        (Ff, (-W / 2, W / 2), front, None),
+        (Fb, (-W / 2, W / 2), back, None),
+        (Fx[0], (-D / 2, D / 2), sides[1], (-D / 2 + dep, D / 2 - dep)),
+        (Fx[1], (-D / 2, D / 2), sides[-1], (-D / 2 + dep, D / 2 - dep)),
+    ):
         wall(k, F, u0, u1, 0.0, H, holes, mortar if brick else wallm, dep, slab_u=su)
         if brick:
             brickwork(kq, F, u0, u1, 0.4, H - 0.05, holes, tones, rnd)
-    if not brick:                                               # cladding: vertical seams + horizontal panel joints
+    if not brick:  # cladding: vertical seams + horizontal panel joints
         for F, (u0, u1), holes in ((Ff, (-W / 2, W / 2), front), (Fb, (-W / 2, W / 2), back), (Fx[0], (-D / 2, D / 2), side), (Fx[1], (-D / 2, D / 2), [])):
             seams(k, F, u0, u1, 0.4, H - 0.05, 2.5, holes, seam, n1=0.025, wdt=0.07)
             hjoints(k, F, u0, u1, 0.4, H - 0.3, 0.62, holes, joint)
@@ -1490,11 +1613,14 @@ def shop(v):
         k.box((0, sy * (D / 2 - 0.23), H - 0.08), (W - 0.4, 0.05, 0.26), tar)
     rr = random.Random(int(W * 10) + len(style))
     for _ in range(2):
-        k.box((rr.uniform(-W / 3, W / 3), rr.uniform(-D / 3, D / 3), H - 0.196), (rr.uniform(0.6, 1.1), rr.uniform(0.5, 0.9), 0.01),
-              M(rr.choice(["#242220", "#3d3a36"]), 0.9))
+        k.box(
+            (rr.uniform(-W / 3, W / 3), rr.uniform(-D / 3, D / 3), H - 0.196),
+            (rr.uniform(0.6, 1.1), rr.uniform(0.5, 0.9), 0.01),
+            M(rr.choice(["#242220", "#3d3a36"]), 0.9),
+        )
     k.tube((-W / 2 + 0.6, D / 2 - 0.6, H - 0.199), (-W / 2 + 0.6, D / 2 - 0.6, H - 0.185), 0.12, M("#1c1d1f", 0.5, 0.6), seg=12)
     units = [(-W * 0.25, 1.5), (W * 0.1, 2.2), (W * 0.32, 0.4)][: 3 if style == "super" else (2 if style == "market" else 1)]
-    sk = 0.17 if style == "super" else 0.0                      # tall box: plant sits below the parapet line
+    sk = 0.17 if style == "super" else 0.0  # tall box: plant sits below the parapet line
     for x, y in units:
         roof_unit(k, (x, y, H - 0.2 - sk), unit, dark)
     for x, y in ((-W * 0.35, -1.0), (W * 0.38, 2.5)):
@@ -1509,22 +1635,22 @@ def shop(v):
     if style == "super":
         u, zc, w, h = front[0]
         z0, z1 = zc - h / 2, zc + h / 2
-        rd = 1.05                                                   # recessed glazed entrance (reel v07 'and anyone')
+        rd = 1.05  # recessed glazed entrance (reel v07 'and anyone')
         lining = M(shade(wc, 0.9), 0.5)
-        for sg in (-1, 1):                                          # recess cheeks + ceiling with downlights
+        for sg in (-1, 1):  # recess cheeks + ceiling with downlights
             Ff.box(k, u + sg * (w / 2 - 0.03), zc, 0.06, h, -rd, -dep, lining)
         Ff.box(k, u, z1 - 0.03, w, 0.06, -rd, -dep, lining)
         dl = M("#fff6dc", 0.3, emit="#ffe9b0", strength=3.0 if lit else 1.6)
         for i in range(3):
             k.cone(Ff.p(u - w / 3 + i * w / 3, -rd * 0.55, z1 - 0.065), 0.12, 0.12, 0.012, dl, seg=12)
-        Ff.box(k, u, 0.01, w, 0.02, -rd, -dep, M("#9a968e", 0.85))                          # recess floor
-        Ff.box(k, u, 0.03, w * 0.5, 0.02, -rd + 0.02, -0.25, dark)                          # entrance mat
+        Ff.box(k, u, 0.01, w, 0.02, -rd, -dep, M("#9a968e", 0.85))  # recess floor
+        Ff.box(k, u, 0.03, w * 0.5, 0.02, -rd + 0.02, -0.25, dark)  # entrance mat
         # the glazing shows the real store behind it (no pane card: glare streaks only)
         npan = 4
-        gz = z0 + 2.45                                                                       # transom rail
+        gz = z0 + 2.45  # transom rail
         pw_ = (w - 0.12) / npan
-        for i in range(npan + 1):                                                            # mullions (the centre one
-            x = u - w / 2 + 0.06 + pw_ * i                                                   # only above the doors)
+        for i in range(npan + 1):  # mullions (the centre one
+            x = u - w / 2 + 0.06 + pw_ * i  # only above the doors)
             if i == npan // 2:
                 Ff.box(k, x, (gz + z1) / 2, 0.11, z1 - gz, -rd - 0.06, -rd + 0.06, alu)
             else:
@@ -1549,12 +1675,12 @@ def shop(v):
                 if not lit:
                     glare(k, Ff, xc, (z0 + gz) / 2, pw_ - 0.14, gz - z0 - 0.3, -rd - 0.1, gm["sheen"])
                 k.tube(Ff.p(u + sg * 0.2, -rd - 0.05, z0 + 0.75), Ff.p(u + sg * 0.2, -rd - 0.05, z0 + 1.55), 0.022, coping, seg=6)
-        pil = M("#f4f3ef", 0.42)                                                             # portal frame + canopy slab
+        pil = M("#f4f3ef", 0.42)  # portal frame + canopy slab
         for sg in (-1, 1):
             Ff.box(k, u + sg * (w / 2 + 0.22), z1 / 2 + 0.05, 0.44, z1 + 0.1, -0.02, 0.28, pil, ch=0.03)
         cz = z1 + 0.24
         Ff.box(k, u, cz, w + 1.6, 0.42, -0.02, 0.92, pil, ch=0.05)
-        Ff.box(k, u, cz - 0.05, w + 1.64, 0.14, 0.86, 0.96, band, ch=0.02)                     # red edge on the slab
+        Ff.box(k, u, cz - 0.05, w + 1.64, 0.14, 0.86, 0.96, band, ch=0.02)  # red edge on the slab
         for i in range(4):
             k.cone(Ff.p(u - w * 0.36 + i * w * 0.24, 0.5, cz - 0.215), 0.1, 0.1, 0.012, dl, seg=12)
         # fruit icon panels on the white cladding (apple, orange | tomato, lemon)
@@ -1568,31 +1694,27 @@ def shop(v):
         with lib.part("shutter", kind="slide", axis=(0, 0, 1), lo=0, hi=2.35):
             for i in range(int(h / 0.16)):
                 Fx[0].box(k, u, zc - h / 2 + 0.08 + i * 0.16, w, 0.13, -dep + 0.02, -dep + 0.06, steel[i % 2], ch=0.01)
-            Fx[0].box(k, u, zc - h / 2 + 0.12, w, 0.16, -dep + 0.02, -dep + 0.085, dark, ch=0.015)        # bottom rail + handles
+            Fx[0].box(k, u, zc - h / 2 + 0.12, w, 0.16, -dep + 0.02, -dep + 0.085, dark, ch=0.015)  # bottom rail + handles
             for s in (-1, 1):
                 Fx[0].box(k, u + s * 0.6, zc - h / 2 + 0.35, 0.22, 0.05, -dep + 0.06, -dep + 0.1, dark)
-        Fx[0].box(k, u, zc + h / 2 + 0.2, w + 0.3, 0.4, -0.02, 0.25, coping, ch=0.03)              # roll box
+        Fx[0].box(k, u, zc + h / 2 + 0.2, w + 0.3, 0.4, -0.02, 0.25, coping, ch=0.03)  # roll box
         for s in (-1, 1):
-            Fx[0].box(k, u + s * (w / 2 + 0.06), zc, 0.12, h, -0.05, 0.08, M("#f2c230", 0.45), ch=0.01)   # yellow guide rails
+            Fx[0].box(k, u + s * (w / 2 + 0.06), zc, 0.12, h, -0.05, 0.08, M("#f2c230", 0.45), ch=0.01)  # yellow guide rails
             for i in range(6):
                 Fx[0].box(k, u + s * (w / 2 + 0.06), 0.25 + i * 0.32, 0.13, 0.16, 0.0, 0.085, M("#1d1d1f", 0.6))
         Fx[0].box(k, u, 0.08, w + 0.6, 0.16, -0.02, 0.8, M("#9a968e", 0.85), ch=0.02)
-        for i in range(int((w + 0.6) / 0.25)):                                                      # hazard edge
-            Fx[0].box(k, u - (w + 0.6) / 2 + 0.125 + i * 0.25, 0.165, 0.25, 0.012, 0.62, 0.79,
-                      M("#f2c230", 0.45) if i % 2 == 0 else M("#1d1d1f", 0.6))
-        for s in (-1, 1):                                                                           # rubber dock bumpers
+        for i in range(int((w + 0.6) / 0.25)):  # hazard edge
+            Fx[0].box(k, u - (w + 0.6) / 2 + 0.125 + i * 0.25, 0.165, 0.25, 0.012, 0.62, 0.79, M("#f2c230", 0.45) if i % 2 == 0 else M("#1d1d1f", 0.6))
+        for s in (-1, 1):  # rubber dock bumpers
             Fx[0].box(k, u + s * (w / 2 - 0.25), 0.55, 0.3, 0.45, 0.0, 0.16, M("#1a1a1a", 0.85), ch=0.03)
-            k.tube(Fx[0].p(u + s * (w / 2 + 0.75), 0.6, 0.0), Fx[0].p(u + s * (w / 2 + 0.75), 0.6, 0.95), 0.1,
-                   M("#f2c230", 0.45), seg=12)                                                     # bollards
+            k.tube(Fx[0].p(u + s * (w / 2 + 0.75), 0.6, 0.0), Fx[0].p(u + s * (w / 2 + 0.75), 0.6, 0.95), 0.1, M("#f2c230", 0.45), seg=12)  # bollards
             for zz in (0.35, 0.7):
-                k.tube(Fx[0].p(u + s * (w / 2 + 0.75), 0.6, zz), Fx[0].p(u + s * (w / 2 + 0.75), 0.6, zz + 0.1), 0.104,
-                       M("#1d1d1f", 0.6), seg=12)
+                k.tube(Fx[0].p(u + s * (w / 2 + 0.75), 0.6, zz), Fx[0].p(u + s * (w / 2 + 0.75), 0.6, zz + 0.1), 0.104, M("#1d1d1f", 0.6), seg=12)
         dl = M("#fff3c8", 0.3, emit="#ffc860", strength=3.0 if lit else 0.8)
         lamp_goose(k, Fx[0], u, zc + h / 2 + 0.55, 0.7, iron, dl)
-        Fx[0].box(k, u + w / 2 + 0.6, 2.4, 0.22, 0.5, 0.0, 0.08, dark, ch=0.02)                    # dock signal
+        Fx[0].box(k, u + w / 2 + 0.6, 2.4, 0.22, 0.5, 0.0, 0.08, dark, ch=0.02)  # dock signal
         for j, (c1, e1) in enumerate((("#ff4a3a", "#ff3020"), ("#3ad06a", "#30ff70"))):
-            k.cone(Fx[0].p(u + w / 2 + 0.6, 0.1, 2.52 - j * 0.24), 0.07, 0.07, 0.03, M(c1, 0.3, emit=e1, strength=2.5),
-                   seg=12, rot=R90Y)
+            k.cone(Fx[0].p(u + w / 2 + 0.6, 0.1, 2.52 - j * 0.24), 0.07, 0.07, 0.03, M(c1, 0.3, emit=e1, strength=2.5), seg=12, rot=R90Y)
         # clerestory windows high on the blank -X side + aluminium corner trims
         for i in range(4):
             yy = -D / 2 + 1.4 + i * (D - 2.8) / 3
@@ -1626,7 +1748,7 @@ def shop(v):
             for z in (zc - h / 2 + 0.05, zc + h / 2 - 0.05, zc + h / 2 - 0.5):
                 Ff.box(k, u, z, w, 0.09, -0.14, -0.02, white)
             Ff.box(k, u, zc - h / 2 - 0.06, w + 0.2, 0.12, -0.05, 0.12, white, ch=0.015)
-        for u, zc, w, h in front:                               # striped awnings over every opening
+        for u, zc, w, h in front:  # striped awnings over every opening
             z0, z1, out = zc + h / 2 + 0.45, zc + h / 2 - 0.1, 0.85
             L = math.hypot(out, z0 - z1)
             Ax = Vector((0, -out / L, (z1 - z0) / L))
@@ -1640,12 +1762,16 @@ def shop(v):
             for s in (-1, 1):
                 k.tube(Ff.p(u + s * (w + 0.3) / 2, 0.0, z1 - 0.35), Ff.p(u + s * (w + 0.3) / 2, out, z1), 0.016, iron, seg=6)
         fruit_stall(k, Ff, front[0][0], 0.58, rnd, wood, [M("#c8312a", 0.45), M("#ef8a1e", 0.5), M("#7cb342", 0.5)])
-        for i in range(3):                                      # flower buckets by the door
+        for i in range(3):  # flower buckets by the door
             x = W * 0.1 + 0.95 + i * 0.32
             k.tube(Ff.p(x, 0.35, 0.0), Ff.p(x, 0.35, 0.32), 0.13, M("#5a6a74", 0.35, 0.6), seg=12, r2=0.15)
             for j in range(6):
-                k.ico(Ff.p(x + rnd.uniform(-0.1, 0.1), 0.35 + rnd.uniform(-0.1, 0.1), 0.45 + rnd.uniform(0, 0.12)), 0.06,
-                      M(("#e94b6a", "#f6d55c", "#f0f0f0")[i], 0.6), sub=1)
+                k.ico(
+                    Ff.p(x + rnd.uniform(-0.1, 0.1), 0.35 + rnd.uniform(-0.1, 0.1), 0.45 + rnd.uniform(0, 0.12)),
+                    0.06,
+                    M(("#e94b6a", "#f6d55c", "#f0f0f0")[i], 0.6),
+                    sub=1,
+                )
     else:  # bar
         u, zc, w, h = front[0]
         with lib.part("door", kind="hinge", pivot=Ff.p(u - (w - 0.16) / 2, -dep + 0.03, zc - 0.2), axis=leaf_axis(Ff), lo=0, hi=95):
@@ -1665,38 +1791,41 @@ def shop(v):
             lw = (w - 0.08) / 2
             for e, ab in ((-1, "a"), (1, "b")):
                 uc = u + e * lw / 2
-                with lib.part(f"window_f{j + 1}{ab}", kind="hinge", pivot=Ff.p(u + e * (w / 2 - 0.04), -dep + 0.005, zc),
-                              axis=leaf_axis(Ff, edge=e), lo=0, hi=78):
+                with lib.part(
+                    f"window_f{j + 1}{ab}", kind="hinge", pivot=Ff.p(u + e * (w / 2 - 0.04), -dep + 0.005, zc), axis=leaf_axis(Ff, edge=e), lo=0, hi=78
+                ):
                     Ff.box(k, uc, zc, lw - 0.004, h - 0.08, -dep + 0.005, -dep + 0.025, glass)
                     Ff.box(k, uc, zc - h * 0.22, lw - 0.02, h * 0.5, -dep + 0.035, -dep + 0.055, cur)
                     Ff.box(k, uc, zc + 0.03, lw - 0.004, 0.025, -dep + 0.05, -dep + 0.07, M("#d9a441", 0.28, 0.85))
                     Ff.box(k, u - w / 2 + w * (1.5 + e) / 3, zc, 0.08, h - 0.08, -0.14, -0.02, wood)
-                    Ff.box(k, u + e * 0.025, zc, 0.05, h - 0.08, -0.14, -0.02, wood)        # meeting stile
+                    Ff.box(k, u + e * 0.025, zc, 0.05, h - 0.08, -0.14, -0.02, wood)  # meeting stile
                     Ff.box(k, uc, zc + 0.35, lw - 0.004, 0.08, -0.14, -0.02, wood)
             for i in (0, 3):
                 Ff.box(k, u - w / 2 + w * i / 3, zc, 0.08, h, -0.14, -0.02, wood)
             for z in (zc - h / 2 + 0.04, zc + h / 2 - 0.04):
                 Ff.box(k, u, z, w, 0.08, -0.14, -0.02, wood)
             Ff.box(k, u, zc - h / 2 - 0.06, w + 0.2, 0.12, -0.05, 0.13, M("#6e6a64", 0.8), ch=0.015)
-            z0, z1, out = zc + h / 2 + 0.5, zc + h / 2 + 0.05, 0.8          # dark canvas awning
+            z0, z1, out = zc + h / 2 + 0.5, zc + h / 2 + 0.05, 0.8  # dark canvas awning
             L = math.hypot(out, z0 - z1)
             Ax = Vector((0, -out / L, (z1 - z0) / L))
-            k.basis_box(Vector(Ff.p(u, out / 2 + 0.03, (z0 + z1) / 2)), Vector((1, 0, 0)), Ax, Vector((1, 0, 0)).cross(Ax).normalized(), (w + 0.3, L, 0.04), band)
+            k.basis_box(
+                Vector(Ff.p(u, out / 2 + 0.03, (z0 + z1) / 2)), Vector((1, 0, 0)), Ax, Vector((1, 0, 0)).cross(Ax).normalized(), (w + 0.3, L, 0.04), band
+            )
             Ff.box(k, u, z1 - 0.1, w + 0.32, 0.22, out, out + 0.03, band)
         lampm = M("#fff3c8", 0.3, emit="#ffc860", strength=4.0)
         for x in (front[0][0] - 0.85, front[0][0] + 0.85):
             k.tube(Ff.p(x, 0.0, 2.75), Ff.p(x, 0.32, 2.75), 0.025, iron, seg=6)
             k.cone(Ff.p(x, 0.32, 2.62), 0.11, 0.08, 0.28, lampm, seg=8)
             k.cone(Ff.p(x, 0.32, 2.82), 0.14, 0.02, 0.12, iron, seg=8)
-        bx = front[0][0]                                        # blade sign on a bracket
+        bx = front[0][0]  # blade sign on a bracket
         k.tube(Ff.p(bx + 0.6, 0.0, 3.6), Ff.p(bx + 0.6, 1.0, 3.6), 0.03, iron, seg=6)
         k.box(Ff.p(bx + 0.6, 0.55, 3.15), (0.06, 0.8, 0.7), band, ch=0.02)
         k.ring(Ff.p(bx + 0.6, 0.55, 3.15), (1, 0, 0), 0.22, 0.27, 0.09, M("#ff5fa2", 0.3, emit="#ff4f9a", strength=5.0), seg=20)
-        k.box(Ff.p(bx + 1.2, 0.55, 0.45), (0.6, 0.05, 0.9), dark, ch=0.01, rot=(0.18, 0, 0))     # chalk board
+        k.box(Ff.p(bx + 1.2, 0.55, 0.45), (0.6, 0.05, 0.9), dark, ch=0.01, rot=(0.18, 0, 0))  # chalk board
         k.box(Ff.p(bx + 1.2, 0.85, 0.45), (0.6, 0.05, 0.9), dark, ch=0.01, rot=(-0.18, 0, 0))
     extra = []
     lampw = M("#fff3c8", 0.3, emit="#ffc860", strength=4.0 if lit else 1.0)
-    if style != "super":                                        # side windows on both sides, corner pilasters, cornice
+    if style != "super":  # side windows on both sides, corner pilasters, cornice
         mk = style == "market"
         fr = white if mk else wood
         cur = M("#efe6d6", 0.95) if mk else M("#a23a2e", 0.9)
@@ -1706,27 +1835,32 @@ def shop(v):
         for fi, F in enumerate(Fx):
             for j, (u, zc, w, h) in enumerate(side):
                 tag = f"{'rl'[fi]}{j + 1}"
-                sash(k, F, u, zc, w, h, {"glass": glass, "frame": fr}, dep, cols=2, curtain=cur, sill=sill_m, lintel=sill_m, key=False,
-                     part=f"window_{tag}")
-                if mk:                                          # green louvred shutters: hinge parts built folded open
-                    for s in (-1, 1):                           # (as built = open); shut (pose 0) each leaf covers half the window
-                        L = w / 2 + 0.05                        # leaf = hinge offset + half the window: the pair meets mid-window
+                sash(k, F, u, zc, w, h, {"glass": glass, "frame": fr}, dep, cols=2, curtain=cur, sill=sill_m, lintel=sill_m, key=False, part=f"window_{tag}")
+                if mk:  # green louvred shutters: hinge parts built folded open
+                    for s in (-1, 1):  # (as built = open); shut (pose 0) each leaf covers half the window
+                        L = w / 2 + 0.05  # leaf = hinge offset + half the window: the pair meets mid-window
                         uc = u + s * (w / 2 + 0.05 + L / 2)
-                        with lib.part(f"shutter_{tag}{'lr'[s > 0]}", kind="hinge", pivot=F.p(u + s * (w / 2 + 0.05), 0.095, zc),
-                                      axis=leaf_axis(F, edge=s, out=True), lo=-180, hi=0):
-                            F.box(k, uc, zc + 0.005, L - 0.01, h, 0.02, 0.07, band, ch=0.012)   # clears the sill shut
+                        with lib.part(
+                            f"shutter_{tag}{'lr'[s > 0]}",
+                            kind="hinge",
+                            pivot=F.p(u + s * (w / 2 + 0.05), 0.095, zc),
+                            axis=leaf_axis(F, edge=s, out=True),
+                            lo=-180,
+                            hi=0,
+                        ):
+                            F.box(k, uc, zc + 0.005, L - 0.01, h, 0.02, 0.07, band, ch=0.012)  # clears the sill shut
                             for i in range(8):
                                 F.box(k, uc, zc - h / 2 + 0.16 + i * (h - 0.26) / 7, L - 0.12, 0.045, 0.07, 0.095, louv)
                             for zz in (zc - h / 2 + 0.2, zc + h / 2 - 0.2):
                                 F.box(k, u + s * (w / 2 + 0.2), zz, 0.3, 0.04, 0.07, 0.09, iron)
-                else:                                           # dark canvas awning with a valance
+                else:  # dark canvas awning with a valance
                     z0, z1, out = zc + h / 2 + 0.4, zc + h / 2 + 0.05, 0.42
                     L = math.hypot(out, z0 - z1)
                     U = Vector(F.p(1, 0, 0)) - Vector(F.p(0, 0, 0))
                     Ax = (Vector(F.p(0, out, z1)) - Vector(F.p(0, 0, z0))).normalized()
                     k.basis_box(Vector(F.p(u, out / 2 + 0.02, (z0 + z1) / 2)), U, Ax, U.cross(Ax).normalized(), (w + 0.3, L, 0.04), band)
                     F.box(k, u, z1 - 0.09, w + 0.32, 0.2, out, out + 0.03, band)
-            F.box(k, 0, H - 0.42, D + 0.06, 0.26, -0.02, 0.1, pil, ch=0.02)          # cornice band
+            F.box(k, 0, H - 0.42, D + 0.06, 0.26, -0.02, 0.1, pil, ch=0.02)  # cornice band
             F.box(k, 0, H - 0.58, D + 0.02, 0.06, -0.02, 0.06, pil)
         Fb.box(k, 0, H - 0.42, W + 0.06, 0.26, -0.02, 0.1, pil, ch=0.02)
         Fb.box(k, 0, H - 0.58, W + 0.02, 0.06, -0.02, 0.06, pil)
@@ -1734,7 +1868,7 @@ def shop(v):
             for sy in (-1, 1):
                 k.box((sx * (W / 2 + 0.03), sy * (D / 2 + 0.03), (0.4 + H - 0.45) / 2), (0.34, 0.34, H - 0.85), pil, ch=0.025)
                 k.box((sx * (W / 2 + 0.03), sy * (D / 2 + 0.03), H - 0.42), (0.42, 0.42, 0.14), pil, ch=0.025)
-        if mk:                                                  # painted wall advert + lettering + gooseneck lamps (+X)
+        if mk:  # painted wall advert + lettering + gooseneck lamps (+X)
             Fs = Fx[0]
             Fs.box(k, 0, 3.72, 2.7, 0.95, 0.0, 0.05, band, ch=0.02)
             for s in (-1, 1):
@@ -1751,7 +1885,7 @@ def shop(v):
             bpy.ops.object.convert(target="MESH")
             t2.data.materials.append(white)
             extra.append(t2)
-        else:                                                   # festoon lights + neon cocktail sign (+X)
+        else:  # festoon lights + neon cocktail sign (+X)
             Fs = Fx[0]
             bulb = M("#fff1c4", 0.3, emit="#ffcf70", strength=5.0)
             for sy in (-1, 1):
@@ -1765,7 +1899,7 @@ def shop(v):
             k.tube(Fs.p(0, 0.075, 3.43), Fs.p(0, 0.075, 3.22), 0.018, neon_c, seg=6)
             k.tube(Fs.p(-0.12, 0.075, 3.21), Fs.p(0.12, 0.075, 3.21), 0.018, neon_c, seg=6)
             k.uvs(Fs.p(0.1, 0.085, 3.66), 0.05, neon_p, seg=8, rings=5)
-    else:                                                       # supermarket: tall red fascia wraps all four faces
+    else:  # supermarket: tall red fascia wraps all four faces
         fz, fh, fp = H - 0.78, 1.62, 0.3
         grey = M("#a3aab0", 0.38, 0.35)
         for F, L2, ext in ((Ff, W / 2, fp), (Fb, W / 2, fp), (Fx[0], D / 2, -0.03), (Fx[1], D / 2, -0.03)):
@@ -1773,7 +1907,7 @@ def shop(v):
             F.box(k, 0, fz - fh / 2 - 0.1, 2 * (L2 + ext) - 0.1, 0.18, -0.02, fp - 0.08, grey, ch=0.02)
             for z in (fz + fh / 2 - 0.1, fz - fh / 2 + 0.1):
                 F.box(k, 0, z, 2 * (L2 + ext) + 0.02, 0.05, 0.0, fp + 0.02, white)
-            F.box(k, 0, H + 0.14, 2 * (L2 + ext) + 0.1, 0.2, -0.25, fp + 0.05, coping, ch=0.025)       # cap flashing
+            F.box(k, 0, H + 0.14, 2 * (L2 + ext) + 0.1, 0.2, -0.25, fp + 0.05, coping, ch=0.025)  # cap flashing
         for F, x in ((Fx[0], -D / 2 + 1.1), (Fb, -W / 2 + 1.1)):
             nv = (1, 0, 0) if F.axis == "x" else (0, 1, 0)
             k.ring(F.p(x, fp + 0.03, fz), nv, 0.36, 0.5, 0.05, white, seg=28)
@@ -1812,7 +1946,7 @@ def plank_door(k, F, u, zb, w, h, n, m, iron, gap=0.018, ring=True, part=None, h
     if part:
         with lib.part(part, kind="hinge", pivot=F.p(u - w / 2, n - 0.05, zb + h / 2), axis=leaf_axis(F), lo=0, hi=hi):
             plank_door(k, F, u, zb, w, h, n, m, iron, gap, ring)
-            k.uvs(F.p(u + w / 2 - 0.15, n - 0.07, zb + h * 0.5), 0.035, iron, seg=6, rings=4)      # inside latch knob
+            k.uvs(F.p(u + w / 2 - 0.15, n - 0.07, zb + h * 0.5), 0.035, iron, seg=6, rings=4)  # inside latch knob
         return
     np_ = max(3, round(w / 0.2))
     pw = w / np_
@@ -1854,18 +1988,37 @@ def cabin(v):
     snow = M("#f4f7fb", 0.6) if v.get("snow") else None
     z0 = 0.35
     H = z0 + (n - 1) * st + st / 2 + r
-    door = (-1.2, 0.2, 1.0, 1.91)           # u, bottom, w, h
+    door = (-1.2, 0.2, 1.0, 1.91)  # u, bottom, w, h
     win = (1.4, 1.16, 1.0, 0.95)
-    swin = (0.35, 1.3, 0.85, 0.8)           # gable-end windows (both sides)
+    swin = (0.35, 1.3, 0.85, 0.8)  # gable-end windows (both sides)
     sops = [(swin[0], swin[1] + swin[3] / 2, swin[2], swin[3])]
     # interior: one room behind the real openings (the logs show inside, so no lining; was a dark core box)
-    room_shell(k, -W / 2 + 0.2, W / 2 - 0.2, -D / 2 + 0.2, D / 2 - 0.2, 0.2, H - 0.12, {}, None, M("#9a6c40", 0.7), M(shade(lc, 0.9), 0.85),
-               rnd, boards=[M("#9a6c40", 0.7), M("#8a5e36", 0.72), M("#a87a4c", 0.68)], lined=False)
+    room_shell(
+        k,
+        -W / 2 + 0.2,
+        W / 2 - 0.2,
+        -D / 2 + 0.2,
+        D / 2 - 0.2,
+        0.2,
+        H - 0.12,
+        {},
+        None,
+        M("#9a6c40", 0.7),
+        M(shade(lc, 0.9), 0.85),
+        rnd,
+        boards=[M("#9a6c40", 0.7), M("#8a5e36", 0.72), M("#a87a4c", 0.68)],
+        lined=False,
+    )
     furnish_home(k, -W / 2 + 0.2, W / 2 - 0.2, -D / 2 + 0.2, D / 2 - 0.2, 0.2, H - 0.12, rnd, lit=bool(v.get("lit")))
     # chinking slabs (fill the grooves between logs), cut around the openings
     Ff = Face("y", -D / 2, -1)
     ops = [(door[0], door[1] + door[3] / 2, door[2], door[3]), (win[0], win[1] + win[3] / 2, win[2], win[3])]
-    for F, holes in ((Face("y", -D / 2 - 0.05, -1), ops), (Face("y", D / 2 + 0.05, 1), []), (Face("x", W / 2 + 0.05, 1), sops), (Face("x", -W / 2 - 0.05, -1), sops)):
+    for F, holes in (
+        (Face("y", -D / 2 - 0.05, -1), ops),
+        (Face("y", D / 2 + 0.05, 1), []),
+        (Face("x", W / 2 + 0.05, 1), sops),
+        (Face("x", -W / 2 - 0.05, -1), sops),
+    ):
         L2 = (W if F.axis == "y" else D) / 2
         wall(k, F, -L2, L2, 0.2, H - 0.05, holes, chink, 0.25)
     # footing stones
@@ -1875,6 +2028,7 @@ def cabin(v):
             s = rnd.uniform(0.28, 0.42)
             k.ico(F.p(x + s / 2, 0.0, 0.13), 1.0, rnd.choice(stones), sub=1, scale=(s * 0.55, 0.22, 0.17) if F.axis == "y" else (0.22, s * 0.55, 0.17))
             x += s
+
     # logs: front/back along X, sides along Y half a log higher -> crossed corners
     def log(p1, p2, rr=r):
         k.tube(p1, p2, rr * rnd.uniform(0.94, 1.06), rnd.choice(logs), seg=14, cap=grain)
@@ -1900,7 +2054,7 @@ def cabin(v):
     th = math.atan2(rh, D / 2)
     hw = lambda z: D / 2 * (zr - z) / rh
     j = 0
-    while True:                                                   # stacked gable logs, shortening upward
+    while True:  # stacked gable logs, shortening upward
         z = H + st / 2 + j * st - 0.1
         L2 = hw(z + r * 0.5)
         if L2 < 0.3:
@@ -1908,7 +2062,7 @@ def cabin(v):
         for x in (-W / 2, W / 2):
             log((x, -L2, z), (x, L2, z))
         j += 1
-    for x in (-W / 2, W / 2):                                     # chink behind the gable logs
+    for x in (-W / 2, W / 2):  # chink behind the gable logs
         k.prism([(-D / 2, H - 0.05), (D / 2, H - 0.05), (0, zr - 0.05)], "x", x - 0.05, x + 0.05, chink)
     for y, zz in ((0.0, zr - 0.22), (-D / 4 - 0.1, zr - rh / 2 - 0.25), (D / 4 + 0.1, zr - rh / 2 - 0.25)):
         k.tube((-W / 2 - ovx - 0.15, y, zz), (W / 2 + ovx + 0.15, y, zz), 0.15, rnd.choice(logs), seg=14, cap=grain)
@@ -1930,21 +2084,33 @@ def cabin(v):
             for i in range(nb):
                 x = -W / 2 - ovx + pw * (i + 0.5)
                 L = ls + rnd.uniform(-0.06, 0.08)
-                k.basis_box(top + S * (L / 2) + Nn * (0.035 + rnd.uniform(0, 0.012)) + Vector((x, 0, 0)), S, Vector((1, 0, 0)), Nn,
-                            (L, pw - 0.03, 0.06), rnd.choice(planks), ch=0.01)
-            for i in range(1, nb):                                # board-and-batten: a batten over every joint
+                k.basis_box(
+                    top + S * (L / 2) + Nn * (0.035 + rnd.uniform(0, 0.012)) + Vector((x, 0, 0)),
+                    S,
+                    Vector((1, 0, 0)),
+                    Nn,
+                    (L, pw - 0.03, 0.06),
+                    rnd.choice(planks),
+                    ch=0.01,
+                )
+            for i in range(1, nb):  # board-and-batten: a batten over every joint
                 x = -W / 2 - ovx + pw * i
-                k.basis_box(top + S * (ls / 2 + 0.02) + Nn * 0.085 + Vector((x, 0, 0)), S, Vector((1, 0, 0)), Nn,
-                            (ls - 0.02, 0.075, 0.045), batt, ch=0.012)
-            for i in range(nb):                                   # nail heads on the battens
+                k.basis_box(top + S * (ls / 2 + 0.02) + Nn * 0.085 + Vector((x, 0, 0)), S, Vector((1, 0, 0)), Nn, (ls - 0.02, 0.075, 0.045), batt, ch=0.012)
+            for i in range(nb):  # nail heads on the battens
                 x = -W / 2 - ovx + pw * (i + 1)
                 if i + 1 < nb:
                     for d in (0.35, ls * 0.5, ls - 0.3):
-                        k.cone(tuple(top + S * d + Nn * 0.11 + Vector((x, 0, 0))), 0.016, 0.016, 0.012, iron, seg=6,
-                               rot=(math.atan2(-Nn.y, Nn.z), 0, 0))
-        for x in (-W / 2 - ovx, W / 2 + ovx):                     # barge boards
-            k.basis_box(top + S * (ls / 2) + Nn * 0.02 + Vector((x - math.copysign(0.03, x), 0, 0)), S, Vector((1, 0, 0)), Nn,
-                        (ls + 0.05, 0.06, 0.3), planks[1], ch=0.01)
+                        k.cone(tuple(top + S * d + Nn * 0.11 + Vector((x, 0, 0))), 0.016, 0.016, 0.012, iron, seg=6, rot=(math.atan2(-Nn.y, Nn.z), 0, 0))
+        for x in (-W / 2 - ovx, W / 2 + ovx):  # barge boards
+            k.basis_box(
+                top + S * (ls / 2) + Nn * 0.02 + Vector((x - math.copysign(0.03, x), 0, 0)),
+                S,
+                Vector((1, 0, 0)),
+                Nn,
+                (ls + 0.05, 0.06, 0.3),
+                planks[1],
+                ch=0.01,
+            )
         k.basis_box(top + S * 0.16 + Nn * 0.12, S, Vector((1, 0, 0)), Nn, (0.36, W + 2 * ovx + 0.1, 0.05), snow or planks[1], ch=0.01)
     # fieldstone chimney through the back slope
     cx, cy = W / 2 - 1.0, 1.2
@@ -1962,8 +2128,13 @@ def cabin(v):
                 nx, ny = ((0, -1), (1, 0), (0, 1), (-1, 0))[f]
                 p = (cx + nx * 0.41 + ny * t, cy + ny * 0.41 - nx * t, zc + 0.11)
                 sz = (0.25, 0.1, 0.19) if nx == 0 else (0.1, 0.25, 0.19)
-                k.box(p, (sz[0] * rnd.uniform(0.85, 1.05), sz[1], sz[2] * rnd.uniform(0.85, 1.0)), rnd.choice(stones), ch=0.03,
-                      rot=(0, 0, rnd.uniform(-0.06, 0.06)))
+                k.box(
+                    p,
+                    (sz[0] * rnd.uniform(0.85, 1.05), sz[1], sz[2] * rnd.uniform(0.85, 1.0)),
+                    rnd.choice(stones),
+                    ch=0.03,
+                    rot=(0, 0, rnd.uniform(-0.06, 0.06)),
+                )
         zc += 0.22
         i += 1
     k.box((cx, cy, ztop + 0.05), (1.0, 1.0, 0.1), stones[2], ch=0.03)
@@ -1994,13 +2165,19 @@ def cabin(v):
         for s in (-1, 1):
             L = w / 2 + 0.05
             x0, pw = u + s * (w / 2 + 0.05 + L / 2), L / 3
-            with lib.part(f"shutter_{tag}{'lr'[s > 0]}", kind="hinge", pivot=F.p(u + s * (w / 2 + 0.05), 0.3, zb + h / 2),
-                          axis=leaf_axis(F, edge=s, out=True), lo=-180, hi=0):
+            with lib.part(
+                f"shutter_{tag}{'lr'[s > 0]}",
+                kind="hinge",
+                pivot=F.p(u + s * (w / 2 + 0.05), 0.3, zb + h / 2),
+                axis=leaf_axis(F, edge=s, out=True),
+                lo=-180,
+                hi=0,
+            ):
                 for i in range(3):
                     F.box(k, x0 + (i - 1) * pw, zb + h / 2, pw - 0.01, h + 0.05, 0.22, 0.26, shut, ch=0.006)
                 for z in (zb + 0.18, zb + h - 0.18):
                     F.box(k, x0, z, L - 0.04, 0.08, 0.26, 0.28, shut)
-                    F.box(k, u + s * (w / 2 + 0.2), z, 0.3, 0.035, 0.28, 0.3, iron)       # strap hinge
+                    F.box(k, u + s * (w / 2 + 0.2), z, 0.3, 0.035, 0.28, 0.3, iron)  # strap hinge
         if not box:
             return
         # flower box hung below the sill: its blooms stay under the window bottom, clear of the shut shutters
@@ -2010,8 +2187,12 @@ def cabin(v):
         else:
             nf = int(w / 0.11)
             for i in range(nf):
-                k.ico(F.p(u - w / 2 + 0.05 + i * (w + 0.1) / nf + rnd.uniform(-0.03, 0.03), 0.34 + rnd.uniform(-0.06, 0.06), zb - 0.2 + rnd.uniform(0, 0.08)),
-                      0.08, M(("#d8433a", "#f2c94c", "#e9e4f0")[i % 3], 0.6), sub=1)
+                k.ico(
+                    F.p(u - w / 2 + 0.05 + i * (w + 0.1) / nf + rnd.uniform(-0.03, 0.03), 0.34 + rnd.uniform(-0.06, 0.06), zb - 0.2 + rnd.uniform(0, 0.08)),
+                    0.08,
+                    M(("#d8433a", "#f2c94c", "#e9e4f0")[i % 3], 0.6),
+                    sub=1,
+                )
                 k.ico(F.p(u - w / 2 + 0.1 + i * (w + 0.1) / nf, 0.3, zb - 0.26), 0.07, M("#4f8a3a", 0.7), sub=1)
 
     cwin(Ff, *win)
@@ -2039,9 +2220,8 @@ def cabin(v):
     if snow:
         for x in (-2.0, 0.3, 2.4):
             k.ico(Ff.p(x, 0.3, 0.02), 1.0, snow, sub=2, scale=(0.9, 0.35, 0.22))
-    bx, by = W / 2 + 0.52, D / 2 - 0.85                                  # rain barrel with iron hoops
-    P = [lib.lathe([(0.0, 0.0), (0.25, 0.0), (0.29, 0.2), (0.31, 0.42), (0.29, 0.64), (0.25, 0.82), (0.0, 0.82)], (bx, by, 0.0),
-                   logs[0], seg=20, smooth=True)]
+    bx, by = W / 2 + 0.52, D / 2 - 0.85  # rain barrel with iron hoops
+    P = [lib.lathe([(0.0, 0.0), (0.25, 0.0), (0.29, 0.2), (0.31, 0.42), (0.29, 0.64), (0.25, 0.82), (0.0, 0.82)], (bx, by, 0.0), logs[0], seg=20, smooth=True)]
     for zz, rr in ((0.12, 0.275), (0.7, 0.275)):
         k.ring((bx, by, zz), (0, 0, 1), rr - 0.01, rr + 0.02, 0.05, iron, seg=20)
     k.cone((bx, by, 0.83), 0.24, 0.24, 0.02, snow or M("#2a3a44", 0.08, 0.2), seg=18)
@@ -2083,26 +2263,30 @@ def casing(k, F, u, z, w, h, m, n1=0.07, wd=0.13, crown=True, sill=True):
         F.box(k, u, z - h / 2 - 0.05, w + 2 * wd + 0.12, 0.08, -0.05, n1 + 0.08, m, ch=0.015)
 
 
-
 # ---------------- interiors (owner rule: every building is real inside; doors are lib.part hinges) ----------------
+
 
 def room_shell(k, x0, x1, y0, y1, z0, z1, holes, plaster, floor_m, ceil_m, rnd, boards=None, lined=True, plank=0.32, ceiling=True):
     """an interior box behind real wall openings: plaster lining on the four inner faces (cut around the same holes as
     the outer walls: holes = {'front': [...], 'back': [...], 'right': [...], 'left': [...]} in each face's u/z), a plank
     floor (top at z0) and a ceiling (underside at z1). Front = -Y, right = +X."""
     t = 0.02
-    faces = {"front": (Face("y", y0, -1), (x0, x1)), "back": (Face("y", y1, 1), (x0, x1)),
-             "right": (Face("x", x1, 1), (y0, y1)), "left": (Face("x", x0, -1), (y0, y1))}
+    faces = {
+        "front": (Face("y", y0, -1), (x0, x1)),
+        "back": (Face("y", y1, 1), (x0, x1)),
+        "right": (Face("x", x1, 1), (y0, y1)),
+        "left": (Face("x", x0, -1), (y0, y1)),
+    }
     for key, (F, (u0, u1)) in faces.items():
-        if not lined:                                           # bare inner walls (log cabin): no lining, no skirting
+        if not lined:  # bare inner walls (log cabin): no lining, no skirting
             break
         # the lining sits just inside the inner wall surface: plane moved inward by t, depth t
         Fi = Face(F.axis, F.plane - F.sign * t, F.sign)
         wall(k, Fi, u0, u1, z0, z1, holes.get(key, []), plaster, t)
-        Fi.box(k, (u0 + u1) / 2, z0 + 0.06, u1 - u0, 0.12, -t - 0.02, -t, boards[2] if boards else floor_m, ch=0.005)   # skirting
+        Fi.box(k, (u0 + u1) / 2, z0 + 0.06, u1 - u0, 0.12, -t - 0.02, -t, boards[2] if boards else floor_m, ch=0.005)  # skirting
     n = max(4, int((x1 - x0) / plank))
     tones = boards or [floor_m]
-    for i in range(n):                                          # floor boards along Y with hairline gaps
+    for i in range(n):  # floor boards along Y with hairline gaps
         bx0 = x0 + (x1 - x0) * i / n
         k.box((bx0 + (x1 - x0) / n / 2, (y0 + y1) / 2, z0 - 0.03), ((x1 - x0) / n - 0.008, y1 - y0, 0.06), tones[i % len(tones)])
     if ceiling:
@@ -2115,45 +2299,50 @@ def furnish_home(k, x0, x1, y0, y1, z0, z1, rnd, lit=False, door_u=0.0):
     wood, dark = M("#8a5a34", 0.6), M("#5a3a22", 0.65)
     W, D = x1 - x0, y1 - y0
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    k.box((cx + W * 0.12, cy + D * 0.05, z0 + 0.008), (W * 0.42, D * 0.38, 0.016), M("#9a2f2a", 0.95))          # rug
+    k.box((cx + W * 0.12, cy + D * 0.05, z0 + 0.008), (W * 0.42, D * 0.38, 0.016), M("#9a2f2a", 0.95))  # rug
     k.box((cx + W * 0.12, cy + D * 0.05, z0 + 0.02), (W * 0.36, D * 0.3, 0.012), M("#c9a24a", 0.95))
-    tx, ty, tz = cx + W * 0.12, cy + D * 0.08, z0 + 0.74                                                          # table
+    tx, ty, tz = cx + W * 0.12, cy + D * 0.08, z0 + 0.74  # table
     k.box((tx, ty, tz), (1.2, 0.75, 0.05), wood, ch=0.012)
     for sx in (-1, 1):
         for sy in (-1, 1):
             k.box((tx + sx * 0.52, ty + sy * 0.3, z0 + 0.36), (0.06, 0.06, 0.72), dark)
-    k.tube((tx - 0.2, ty, tz + 0.03), (tx - 0.2, ty, tz + 0.2), 0.05, M("#e9e4da", 0.4), seg=10)                 # jug + cup
+    k.tube((tx - 0.2, ty, tz + 0.03), (tx - 0.2, ty, tz + 0.2), 0.05, M("#e9e4da", 0.4), seg=10)  # jug + cup
     k.tube((tx + 0.25, ty - 0.1, tz + 0.03), (tx + 0.25, ty - 0.1, tz + 0.1), 0.035, M("#3f6fa8", 0.35), seg=10)
-    for sx in (-1, 1):                                                                                             # chairs
+    for sx in (-1, 1):  # chairs
         cxh = tx + sx * 0.85
         k.box((cxh, ty, z0 + 0.45), (0.42, 0.42, 0.04), wood, ch=0.01)
         for ax in (-1, 1):
             for ay in (-1, 1):
                 k.box((cxh + ax * 0.17, ty + ay * 0.17, z0 + 0.22), (0.04, 0.04, 0.45), dark)
         k.box((cxh + sx * 0.19, ty, z0 + 0.72), (0.04, 0.42, 0.5), wood, ch=0.008)
-    bx, by = x1 - 0.55, y1 - 1.05                                                                                  # bed (back right)
+    bx, by = x1 - 0.55, y1 - 1.05  # bed (back right)
     k.box((bx, by, z0 + 0.22), (0.95, 1.95, 0.28), wood, ch=0.02)
     k.box((bx, by, z0 + 0.42), (0.88, 1.88, 0.16), M("#f1ede4", 0.85), ch=0.04)
     k.box((bx, by - 0.25, z0 + 0.52), (0.92, 1.3, 0.06), M(rnd.choice(["#3d6a9a", "#7a3c62", "#4e7a3e"]), 0.9), ch=0.025)
     k.box((bx, y1 - 0.25, z0 + 0.56), (0.62, 0.32, 0.14), M("#ffffff", 0.8), ch=0.05)
     k.box((bx, y1 - 0.06, z0 + 0.55), (0.95, 0.06, 0.9), dark, ch=0.015)
-    ux, uy = x0 + 0.35, y1 - 0.75                                                                                  # cupboard (back left)
+    ux, uy = x0 + 0.35, y1 - 0.75  # cupboard (back left)
     k.box((ux, uy, z0 + 0.95), (0.6, 1.2, 1.9), wood, ch=0.02)
     for s in (-1, 1):
         k.box((ux + 0.31, uy + s * 0.29, z0 + 1.0), (0.02, 0.54, 1.6), M("#9c6a40", 0.55), ch=0.008)
         k.uvs((ux + 0.33, uy + s * 0.06, z0 + 1.0), 0.025, M("#d9a441", 0.28, 0.85))
-    sx_, sy_ = x0 + 0.45, y0 + 1.0                                                                                 # stove + pipe (front left)
+    sx_, sy_ = x0 + 0.45, y0 + 1.0  # stove + pipe (front left)
     k.box((sx_, sy_, z0 + 0.4), (0.6, 0.55, 0.8), M("#262626", 0.5, 0.6), ch=0.03)
     k.box((sx_, sy_, z0 + 0.82), (0.66, 0.6, 0.04), M("#3a3a3a", 0.35, 0.8))
     k.box((sx_ + 0.31, sy_, z0 + 0.35), (0.02, 0.3, 0.22), M("#ff8a3a", 0.4, emit="#ff7a2a", strength=3.0) if lit else M("#1a1a1a", 0.6))
     k.tube((sx_, sy_, z0 + 0.84), (sx_, sy_, z1), 0.07, M("#262626", 0.45, 0.6), seg=10)
-    k.box((cx - W * 0.1, y1 - 0.14, z0 + 1.5), (1.4, 0.24, 0.04), wood)                                         # shelf + jars
+    k.box((cx - W * 0.1, y1 - 0.14, z0 + 1.5), (1.4, 0.24, 0.04), wood)  # shelf + jars
     for i in range(5):
-        k.tube((cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52), (cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52 + 0.14 + 0.04 * (i % 2)),
-               0.055, M(("#c9a24a", "#6a8f4a", "#b0502e", "#d8d2c4", "#3f6fa8")[i], 0.35), seg=10)
-    k.box((cx - W * 0.1, y1 - 0.03, z0 + 2.1), (0.7, 0.03, 0.5), M("#c9a24a", 0.4, 0.6))                        # picture
+        k.tube(
+            (cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52),
+            (cx - W * 0.1 - 0.55 + i * 0.27, y1 - 0.14, z0 + 1.52 + 0.14 + 0.04 * (i % 2)),
+            0.055,
+            M(("#c9a24a", "#6a8f4a", "#b0502e", "#d8d2c4", "#3f6fa8")[i], 0.35),
+            seg=10,
+        )
+    k.box((cx - W * 0.1, y1 - 0.03, z0 + 2.1), (0.7, 0.03, 0.5), M("#c9a24a", 0.4, 0.6))  # picture
     k.box((cx - W * 0.1, y1 - 0.05, z0 + 2.1), (0.6, 0.03, 0.4), M(rnd.choice(["#6a9ac0", "#e0b060", "#7aa060"]), 0.7))
-    k.tube((cx, cy, z1), (cx, cy, z1 - 0.5), 0.008, M("#222222", 0.5))                                           # ceiling lamp
+    k.tube((cx, cy, z1), (cx, cy, z1 - 0.5), 0.008, M("#222222", 0.5))  # ceiling lamp
     k.tube((cx, cy, z1 - 0.45), (cx, cy, z1 - 0.62), 0.16, M("#e8dcc0", 0.5), r2=0.24, seg=16, caps=False)
     k.uvs((cx, cy, z1 - 0.6), 0.07, M("#fff4d8", 0.2, emit="#ffd890", strength=4.0) if lit else M("#f4efe4", 0.3))
 
@@ -2203,8 +2392,8 @@ def shelf_unit(k, x, y, z0, L, along, face, ht, n, wood, rnd, goods=None, dep=0.
     """open shelving against a wall: back board, n shelves of coloured goods; face = +1/-1 the side it opens toward"""
     ax = along == "x"
     gm = [M(c, 0.55) for c in (goods or GOODS)]
-    P = lambda a, d, z: (x + a, y + face * d, z) if ax else (x + face * d, y + a, z)   # noqa: E731
-    S = lambda a, d, z: (a, d, z) if ax else (d, a, z)                                     # noqa: E731
+    P = lambda a, d, z: (x + a, y + face * d, z) if ax else (x + face * d, y + a, z)
+    S = lambda a, d, z: (a, d, z) if ax else (d, a, z)
     k.box(P(0, -dep / 2 + 0.01, z0 + ht / 2), S(L, 0.02, ht), wood)
     for t in (-1, 1):
         k.box(P(t * (L / 2 - 0.015), 0, z0 + ht / 2), S(0.03, dep, ht), wood)
@@ -2228,8 +2417,11 @@ def bunk(k, x, y, z0, along, frame, mat_, blanket, top=1.22):
     ph = top + 0.48 if top >= 1.2 else top + 0.2
     for t in (-1, 1):
         for q in (-1, 1):
-            k.box((x + t * (L / 2 - 0.03), y + q * (Wd / 2 - 0.03), z0 + ph / 2) if ax else (x + q * (Wd / 2 - 0.03), y + t * (L / 2 - 0.03), z0 + ph / 2),
-                  (0.06, 0.06, ph), frame)
+            k.box(
+                (x + t * (L / 2 - 0.03), y + q * (Wd / 2 - 0.03), z0 + ph / 2) if ax else (x + q * (Wd / 2 - 0.03), y + t * (L / 2 - 0.03), z0 + ph / 2),
+                (0.06, 0.06, ph),
+                frame,
+            )
     for zz in (0.26 if top < 1.2 else 0.32, top):
         k.box((x, y, z0 + zz), (L, Wd, 0.08) if ax else (Wd, L, 0.08), frame)
         k.box((x, y, z0 + zz + 0.09), (L - 0.06, Wd - 0.06, 0.1) if ax else (Wd - 0.06, L - 0.06, 0.1), mat_)
@@ -2269,11 +2461,11 @@ def furnish_barracks(k, x0, x1, y0, y1, z0, z1, rnd, lit=False, stoves=()):
     table(k, 1.0, y0 + 1.25, z0, 2.0, 0.7, 0.76, wood, leg)
     for s in (-1, 1):
         bench(k, 1.0, y0 + 1.25 + s * 0.6, z0, 1.9, "x", wood, leg)
-    k.tube((0.6, y0 + 1.2, z0 + 0.76), (0.6, y0 + 1.2, z0 + 0.88), 0.045, M("#7a7f84", 0.4, 0.7), seg=8)      # mess tins
+    k.tube((0.6, y0 + 1.2, z0 + 0.76), (0.6, y0 + 1.2, z0 + 0.88), 0.045, M("#7a7f84", 0.4, 0.7), seg=8)  # mess tins
     k.box((1.4, y0 + 1.3, z0 + 0.79), (0.3, 0.2, 0.06), M("#e9e4d6", 0.8))
     for x, y in stoves:
         stove(k, x, y, z0, z1, lit)
-    cy = (y0 + y1) / 2                                          # kit shelf on the solid end wall, beside its window
+    cy = (y0 + y1) / 2  # kit shelf on the solid end wall, beside its window
     k.box((x0 + 0.14, cy - 1.3, z0 + 1.75), (0.26, 1.2, 0.03), wood)
     for i in range(4):
         k.box((x0 + 0.14, cy - 1.75 + i * 0.3, z0 + 1.86), (0.2, 0.22, 0.18), M(("#5a5446", "#4a5340", "#7a6a4a")[i % 3], 0.9))
@@ -2292,7 +2484,7 @@ def furnish_bedroom(k, x0, x1, y0, y1, z0, z1, rnd, lit=False):
     k.box((bx, by - 0.25, z0 + 0.52), (0.92, 1.3, 0.06), M(rnd.choice(["#3d6a9a", "#7a3c62", "#4e7a3e", "#c9a24a"]), 0.9))
     k.box((bx, y1 - 0.25, z0 + 0.56), (0.62, 0.32, 0.14), M("#ffffff", 0.8))
     k.box((bx, y1 - 0.06, z0 + 0.55), (0.95, 0.06, 0.9), dark)
-    k.box((x0 + 0.33, y1 - 0.75, z0 + 0.95), (0.6, 1.1, 1.9), wood)                                  # wardrobe
+    k.box((x0 + 0.33, y1 - 0.75, z0 + 0.95), (0.6, 1.1, 1.9), wood)  # wardrobe
     k.box((x0 + 0.64, y1 - 0.75, z0 + 0.95), (0.02, 1.0, 1.7), M("#9c6a40", 0.55))
     chair(k, x0 + 0.5, cy - 0.6, z0, (-1, 0), wood, dark)
     lamp(k, cx, cy, z1, lit)
@@ -2303,16 +2495,15 @@ def furnish_shop_small(k, x0, x1, y0, y1, z0, z1, rnd, lit=False, goods=None):
     crates of produce, pendant lamp"""
     wood, dark = M("#8a6a44", 0.72), M("#3a2c22", 0.7)
     shelf_unit(k, (x0 + x1) / 2, y1 - 0.22, z0, x1 - x0 - 0.3, "x", -1, 2.1, 4, wood, rnd, goods=goods)
-    k.box((x0 + 0.42, 0.0, z0 + 0.48), (0.6, 2.0, 0.96), wood)                                      # counter
+    k.box((x0 + 0.42, 0.0, z0 + 0.48), (0.6, 2.0, 0.96), wood)  # counter
     k.box((x0 + 0.42, 0.0, z0 + 0.98), (0.68, 2.08, 0.04), dark)
-    k.box((x0 + 0.42, -0.5, z0 + 1.1), (0.32, 0.36, 0.2), M("#3a3d40", 0.4, 0.3))                   # till
-    k.box((x0 + 0.42, 0.5, z0 + 1.03), (0.3, 0.3, 0.06), M("#c9cbcd", 0.35, 0.5))                   # scale pan
-    for i in range(3):                                                                              # produce crates
+    k.box((x0 + 0.42, -0.5, z0 + 1.1), (0.32, 0.36, 0.2), M("#3a3d40", 0.4, 0.3))  # till
+    k.box((x0 + 0.42, 0.5, z0 + 1.03), (0.3, 0.3, 0.06), M("#c9cbcd", 0.35, 0.5))  # scale pan
+    for i in range(3):  # produce crates
         x, y = x1 - 0.45, -0.6 + i * 0.6
         k.box((x, y, z0 + 0.2), (0.6, 0.5, 0.4), M("#b08850", 0.85))
         for j in range(4):
-            k.ico((x - 0.14 + (j % 2) * 0.28, y - 0.1 + (j // 2) * 0.2, z0 + 0.45), 0.09,
-                  M(("#f2c94c", "#ef8a1e", "#c8312a")[i], 0.5), sub=1)
+            k.ico((x - 0.14 + (j % 2) * 0.28, y - 0.1 + (j // 2) * 0.2, z0 + 0.45), 0.09, M(("#f2c94c", "#ef8a1e", "#c8312a")[i], 0.5), sub=1)
     lamp(k, (x0 + x1) / 2, 0.0, z1, lit)
 
 
@@ -2348,13 +2539,30 @@ def wood_house(v):
     side = [(-1.1, 2.0, 0.9, 1.3), (1.2, 2.0, 0.9, 1.3)]
     # interior: one lived-in room behind the real openings (was a dark core box)
     ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
-    room_shell(k, ix0, ix1, iy0, iy1, zb, H - 0.06, {"front": front, "back": back, "right": side, "left": side},
-               M("#ece4d2", 0.85), M("#a87a4c", 0.7), M("#f4efe6", 0.9), rnd, boards=[M("#a87a4c", 0.66), M("#9a6c40", 0.7), M("#b58855", 0.64)])
+    room_shell(
+        k,
+        ix0,
+        ix1,
+        iy0,
+        iy1,
+        zb,
+        H - 0.06,
+        {"front": front, "back": back, "right": side, "left": side},
+        M("#ece4d2", 0.85),
+        M("#a87a4c", 0.7),
+        M("#f4efe6", 0.9),
+        rnd,
+        boards=[M("#a87a4c", 0.66), M("#9a6c40", 0.7), M("#b58855", 0.64)],
+    )
     furnish_home(k, ix0, ix1, iy0, iy1, zb, H - 0.06, rnd, lit=bool(v.get("lit")))
     gw = (0.0, H + 0.95, 0.7, 0.9)
     under_m = M(shade(wc, 0.6), 0.8)
-    for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
-                                   (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)), (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep))):
+    for F, (u0, u1), holes, su in (
+        (Ff, (-W / 2, W / 2), front, None),
+        (Fb, (-W / 2, W / 2), back, None),
+        (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+        (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+    ):
         wall(k, F, u0, u1, zb, H, holes, under_m, dep, slab_u=su)
         siding(k, F, u0, u1, zb, H, holes, boards, rnd, tilt=0.15)
         for a, b in _subtract(u0 - 0.06, u1 + 0.06, [(h[0] - h[2] / 2 - 0.15, h[0] + h[2] / 2 + 0.15) for h in holes if h[1] - h[3] / 2 < zb + 0.05]):
@@ -2364,10 +2572,10 @@ def wood_house(v):
                 F.box(k, x + L / 2, zb / 2, L - 0.03, zb - 0.03, -0.02, 0.07, rnd.choice(stone), ch=0.025)
                 x += L
         F.box(k, (u0 + u1) / 2, zb + 0.06, u1 - u0 + 0.06, 0.12, -0.02, 0.09, trim, ch=0.015)
-    for sx in (-1, 1):                                          # corner boards
+    for sx in (-1, 1):  # corner boards
         for sy in (-1, 1):
             k.box((sx * (W / 2 + 0.03), sy * (D / 2 + 0.03), (zb + H) / 2), (0.24, 0.24, H - zb), trim, ch=0.015)
-    for F in Fx:                                                # gable ends: siding clipped to the roof + attic window
+    for F in Fx:  # gable ends: siding clipped to the roof + attic window
         k.prism([(-D / 2, H), (D / 2, H), (0, zr)], "x", F.plane - F.sign * 0.3, F.plane, under_m)
         siding(k, F, -D / 2, D / 2, H, zr - 0.25, [gw], boards, rnd, tilt=0.15, clip=lambda z: D / 2 * (zr - z) / rh - 0.04)
         F.box(k, 0, H + 0.04, D + 0.1, 0.1, -0.02, 0.1, trim, ch=0.015)
@@ -2379,7 +2587,7 @@ def wood_house(v):
             casing(k, F, u, z, w, h, trim)
             if snow:
                 F.box(k, u, z - h / 2 - 0.0, w + 0.4, 0.06, -0.04, 0.15, snow, ch=0.02)
-            if F is Ff:                                         # flower box on brackets under the front windows
+            if F is Ff:  # flower box on brackets under the front windows
                 F.box(k, u, z - h / 2 - 0.27, w + 0.12, 0.22, 0.03, 0.31, trim, ch=0.015)
                 for s_ in (-1, 1):
                     F.box(k, u + s_ * (w / 2 - 0.08), z - h / 2 - 0.46, 0.05, 0.2, 0.0, 0.22, trim)
@@ -2388,8 +2596,12 @@ def wood_house(v):
                 else:
                     nf = int((w + 0.1) / 0.12)
                     for i in range(nf):
-                        k.ico(F.p(u - w / 2 + (i + 0.5) * (w + 0.1) / nf - 0.05, 0.17 + rnd.uniform(-0.06, 0.06), z - h / 2 - 0.12 + rnd.uniform(0, 0.07)),
-                              0.075, M(("#e2504a", "#f4f1ea", "#e9a3c0")[i % 3], 0.6), sub=1)
+                        k.ico(
+                            F.p(u - w / 2 + (i + 0.5) * (w + 0.1) / nf - 0.05, 0.17 + rnd.uniform(-0.06, 0.06), z - h / 2 - 0.12 + rnd.uniform(0, 0.07)),
+                            0.075,
+                            M(("#e2504a", "#f4f1ea", "#e9a3c0")[i % 3], 0.6),
+                            sub=1,
+                        )
                         k.ico(F.p(u - w / 2 + (i + 0.5) * (w + 0.1) / nf - 0.02, 0.2, z - h / 2 - 0.16), 0.065, M("#4f8a3a", 0.7), sub=1)
     # door, porch roof on brackets, steps
     u, zc, w, h = door
@@ -2403,8 +2615,8 @@ def wood_house(v):
         for s in (-1, 1):
             Ff.box(k, u + s * 0.17, zc + h / 2 - 0.35, 0.03, 0.66, -0.1, -0.07, trim)
         Ff.box(k, u, zc + h / 2 - 0.7, w - 0.04, 0.07, -0.11, -0.03, door_m)
-        k.uvs(Ff.p(u + 0.36, -dep + 0.13, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))      # outside knob
-        k.uvs(Ff.p(u + 0.36, -dep + 0.01, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))      # inside knob
+        k.uvs(Ff.p(u + 0.36, -dep + 0.13, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))  # outside knob
+        k.uvs(Ff.p(u + 0.36, -dep + 0.01, zc - 0.1), 0.04, M("#d9a441", 0.28, 0.85))  # inside knob
     casing(k, Ff, u, zc, w, h, trim, sill=False)
     pz, pw2, pd = zc + h / 2 + 0.3, 0.95, 0.7
     pth = math.atan2(0.55, pw2)
@@ -2440,7 +2652,7 @@ def wood_house(v):
     if not snow:
         roof_gable_x(k, D / 2, H, rh, -W / 2 - ov, W / 2 + ov, tiles, rnd, over=ov, tile=(0.34, 0.33), pitch=(0.36, 0.3))
         k.tube((-W / 2 - ov, 0, zr + 0.07), (W / 2 + ov, 0, zr + 0.07), 0.12, tiles[2], seg=12)
-    for sx in (-1, 1):                                          # barge boards with a little drop at the eaves
+    for sx in (-1, 1):  # barge boards with a little drop at the eaves
         for sy in (-1, 1):
             a = Vector((sx * (W / 2 + ov - 0.02), sy * (D / 2 + ov), H - ov * math.tan(th) - 0.02))
             b = Vector((sx * (W / 2 + ov - 0.02), 0, zr + 0.03))
@@ -2490,12 +2702,28 @@ def barracks(v):
     side = [(0.0, zb + 1.8, 0.9, 1.0)]
     # interior: one long bunk room behind the real openings (was a dark core box)
     ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
-    room_shell(k, ix0, ix1, iy0, iy1, zb, zt - 0.06, {"front": front, "back": back, "right": side, "left": side},
-               M(mix(wc, "#c9b48e", 0.55), 0.85), M("#8a6a44", 0.75), M(mix(wc, "#d8c8a6", 0.6), 0.9), rnd,
-               boards=[M("#8a6a44", 0.78), M("#7a5c3a", 0.8), M("#957452", 0.76)])
+    room_shell(
+        k,
+        ix0,
+        ix1,
+        iy0,
+        iy1,
+        zb,
+        zt - 0.06,
+        {"front": front, "back": back, "right": side, "left": side},
+        M(mix(wc, "#c9b48e", 0.55), 0.85),
+        M("#8a6a44", 0.75),
+        M(mix(wc, "#d8c8a6", 0.6), 0.9),
+        rnd,
+        boards=[M("#8a6a44", 0.78), M("#7a5c3a", 0.8), M("#957452", 0.76)],
+    )
     furnish_barracks(k, ix0, ix1, iy0, iy1, zb, zt - 0.06, rnd, stoves=[(-W / 4, 1.0), (W / 4, 1.0)])
-    for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
-                                   (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)), (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep))):
+    for F, (u0, u1), holes, su in (
+        (Ff, (-W / 2, W / 2), front, None),
+        (Fb, (-W / 2, W / 2), back, None),
+        (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+        (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+    ):
         wall(k, F, u0, u1, zb, zt, holes, gapm, dep, slab_u=su)
         siding(k, F, u0, u1, zb, zt, holes, boards, rnd, course=0.25, tilt=0.1)
         F.box(k, (u0 + u1) / 2, zb + 0.08, u1 - u0 + 0.1, 0.16, -0.02, 0.08, boards[1], ch=0.01)
@@ -2503,10 +2731,9 @@ def barracks(v):
     for sx in (-1, 1):
         for sy in (-1, 1):
             k.box((sx * (W / 2 + 0.03), sy * (D / 2 + 0.03), zb + H / 2), (0.2, 0.2, H), boards[2], ch=0.01)
-    for F in Fx:                                                # gables with louvred vents
+    for F in Fx:  # gables with louvred vents
         k.prism([(-D / 2, zt), (D / 2, zt), (0, zr)], "x", F.plane - F.sign * 0.25, F.plane, gapm)
-        siding(k, F, -D / 2, D / 2, zt, zr - 0.2, [(0, zt + 0.75, 0.8, 0.55)], boards, rnd, course=0.25, tilt=0.1,
-               clip=lambda z: D / 2 * (zr - z) / rh - 0.04)
+        siding(k, F, -D / 2, D / 2, zt, zr - 0.2, [(0, zt + 0.75, 0.8, 0.55)], boards, rnd, course=0.25, tilt=0.1, clip=lambda z: D / 2 * (zr - z) / rh - 0.04)
         F.box(k, 0, zt + 0.75, 0.8, 0.55, -0.05, 0.0, M("#1a1a1a", 0.9))
         for i in range(4):
             F.box(k, 0, zt + 0.55 + i * 0.13, 0.78, 0.04, -0.02, 0.06, trim)
@@ -2524,12 +2751,18 @@ def barracks(v):
             sash(k, F, u, z, w, h, mt, dep, cols=2, rows=1 if h < 1.05 else 2, part=f"window_{tag}{j + 1}" if tag in "fb" else None)
             casing(k, F, u, z, w, h, trim, n1=0.06, crown=False)
             for s in (-1, 1):
-                L = w / 2 + 0.05                                        # hinge offset + half the window
+                L = w / 2 + 0.05  # hinge offset + half the window
                 c, pw = u + s * (w / 2 + 0.05 + L / 2), L / 3
-                with lib.part(f"shutter_{tag}{j + 1}{'lr'[s > 0]}", kind="hinge", pivot=F.p(u + s * (w / 2 + 0.05), 0.12, z),
-                              axis=leaf_axis(F, edge=s, out=True), lo=-180, hi=0):
+                with lib.part(
+                    f"shutter_{tag}{j + 1}{'lr'[s > 0]}",
+                    kind="hinge",
+                    pivot=F.p(u + s * (w / 2 + 0.05), 0.12, z),
+                    axis=leaf_axis(F, edge=s, out=True),
+                    lo=-180,
+                    hi=0,
+                ):
                     for i in range(3):
-                        F.box(k, c + (i - 1) * pw, z + 0.025, pw - 0.01, h + 0.05, 0.06, 0.1, shut, ch=0.006)   # clears the sill shut
+                        F.box(k, c + (i - 1) * pw, z + 0.025, pw - 0.01, h + 0.05, 0.06, 0.1, shut, ch=0.006)  # clears the sill shut
                     for zz in (z - h / 2 + 0.15, z + h / 2 - 0.15):
                         F.box(k, c, zz, L - 0.05, 0.07, 0.1, 0.12, shut)
     # door, steps, handrail, lamp, number board
@@ -2609,11 +2842,11 @@ def tower(v):
             beam(k, leg(sx, sy, 0.25), leg(sx, sy, top + 0.05), 0.24, woods[0], ch=0.02)
             for z in (0.4, 2.0, 4.0):
                 k.cone(leg(sx, sy, z), 0.07, 0.07, 0.04, iron, seg=6)
-    for z in (0.5, 3.0, 5.75):                                     # girts
+    for z in (0.5, 3.0, 5.75):  # girts
         for s in (-1, 1):
             beam(k, leg(-1, s, z), leg(1, s, z), 0.12, woods[1])
             beam(k, leg(s, -1, z), leg(s, 1, z), 0.12, woods[1])
-    for z0, z1 in ((0.5, 3.0), (3.0, 5.75)):                       # X braces on four sides with a centre bolt
+    for z0, z1 in ((0.5, 3.0), (3.0, 5.75)):  # X braces on four sides with a centre bolt
         for s in (-1, 1):
             for a, b in ((leg(-1, s, z0), leg(1, s, z1)), (leg(1, s, z0), leg(-1, s, z1)), (leg(s, -1, z0), leg(s, 1, z1)), (leg(s, 1, z0), leg(s, -1, z1))):
                 beam(k, a, b, 0.09, woods[2])
@@ -2622,7 +2855,7 @@ def tower(v):
             k.cone((p[0], p[1] + s * 0.07, zc), 0.06, 0.06, 0.04, iron, seg=6, rot=R90X)
             p = leg(s, 0, zc)
             k.cone((p[0] + s * 0.07, p[1], zc), 0.06, 0.06, 0.04, iron, seg=6, rot=R90Y)
-    for i in range(5):                                             # joists + deck planks
+    for i in range(5):  # joists + deck planks
         k.box((-1.4 + i * 0.7, 0, top - 0.06), (0.14, 3.5, 0.2), dark)
     for i in range(12):
         k.box((0, -1.65 + i * 0.3, top + 0.08), (3.6 + rnd.uniform(-0.05, 0.05), 0.27, 0.08), rnd.choice(woods), ch=0.01)
@@ -2638,11 +2871,10 @@ def tower(v):
         for i in range(n):
             if front and 4 <= i <= 6:
                 continue
-            F.box(k, -C + 0.1 + pw * (i + 0.5), (zw0 + zw1) / 2, pw - 0.025, zw1 - zw0, -0.06, 0.0,
-                  rnd.choice(woods), ch=0.008)
+            F.box(k, -C + 0.1 + pw * (i + 0.5), (zw0 + zw1) / 2, pw - 0.025, zw1 - zw0, -0.06, 0.0, rnd.choice(woods), ch=0.008)
         F.box(k, 0, zw1 + 0.05, 2 * C + 0.2, 0.1, -0.08, 0.12, woods[1], ch=0.015)
         F.box(k, 0, zwt - 0.05, 2 * C + 0.16, 0.12, -0.08, 0.06, woods[1], ch=0.015)
-        if front:                                                    # rail split around the gate
+        if front:  # rail split around the gate
             for sg in (-1, 1):
                 F.box(k, sg * (C + 1.5 * pw) / 2, (zw0 + zw1) / 2, C - 1.5 * pw, 0.1, 0.0, 0.04, dark)
         else:
@@ -2655,24 +2887,24 @@ def tower(v):
         for i in range(3):
             Fg.box(k, (i - 1) * pw, (zw0 + zw1) / 2, pw - 0.025, zw1 - zw0 - 0.04, -0.06, 0.0, rnd.choice(woods), ch=0.008)
         Fg.box(k, 0, (zw0 + zw1) / 2, 3 * pw - 0.03, 0.1, 0.0, 0.04, dark)
-        Fg.box(k, -1.5 * pw + 0.18, zw1 - 0.2, 0.3, 0.035, 0.0, 0.05, iron)                    # strap hinges + latch
+        Fg.box(k, -1.5 * pw + 0.18, zw1 - 0.2, 0.3, 0.035, 0.0, 0.05, iron)  # strap hinges + latch
         Fg.box(k, -1.5 * pw + 0.18, zw0 + 0.2, 0.3, 0.035, 0.0, 0.05, iron)
         Fg.box(k, 1.5 * pw - 0.08, zw1 - 0.3, 0.1, 0.04, 0.0, 0.06, iron)
     # inside the cabin (was a dark core box): table + radio + chair, field telephone, crate, lantern under the roof
     lit = bool(v.get("lamp"))
     tw, tl = M(shade(wc, 1.2), 0.75), dark
     table(k, 0.3, C - 0.45, zw0, 1.3, 0.6, 0.78, tw, tl)
-    k.box((0.0, C - 0.48, zw0 + 0.95), (0.5, 0.32, 0.3), M("#4a5240", 0.6, 0.3))                         # radio set
+    k.box((0.0, C - 0.48, zw0 + 0.95), (0.5, 0.32, 0.3), M("#4a5240", 0.6, 0.3))  # radio set
     k.box((0.0, C - 0.645, zw0 + 0.95), (0.42, 0.01, 0.2), M("#1e2124", 0.5))
     for i in range(3):
         k.uvs((-0.14 + i * 0.14, C - 0.655, zw0 + 0.98), 0.025, M("#e9e4d6", 0.4) if i else M("#ffb43a", 0.3, emit="#ffa020", strength=2.0), seg=6, rings=4)
-    k.tube((0.0, C - 0.48, zw0 + 1.1), (0.15, C - 0.4, zw0 + 1.7), 0.008, iron, seg=4)                 # whip aerial
-    k.box((0.65, C - 0.45, zw0 + 0.8), (0.24, 0.16, 0.04), M("#2f4a6a", 0.7))                           # log book
+    k.tube((0.0, C - 0.48, zw0 + 1.1), (0.15, C - 0.4, zw0 + 1.7), 0.008, iron, seg=4)  # whip aerial
+    k.box((0.65, C - 0.45, zw0 + 0.8), (0.24, 0.16, 0.04), M("#2f4a6a", 0.7))  # log book
     k.tube((0.85, C - 0.5, zw0 + 0.78), (0.85, C - 0.5, zw0 + 0.86), 0.04, M("#7a7f84", 0.4, 0.7), seg=8)
     chair(k, 0.3, C - 1.15, zw0, (0, -1), tw, tl)
-    k.box((-C + 0.12, 0.5, zw0 + 0.85), (0.1, 0.22, 0.3), M("#3a3d3f", 0.5, 0.4))                       # field telephone
+    k.box((-C + 0.12, 0.5, zw0 + 0.85), (0.1, 0.22, 0.3), M("#3a3d3f", 0.5, 0.4))  # field telephone
     k.tube((-C + 0.19, 0.42, zw0 + 0.94), (-C + 0.19, 0.58, zw0 + 0.94), 0.025, M("#1e2124", 0.5), seg=6)
-    k.box((C - 0.4, -0.6, zw0 + 0.22), (0.5, 0.7, 0.44), M("#6a5a3a", 0.8))                              # ammo crate
+    k.box((C - 0.4, -0.6, zw0 + 0.22), (0.5, 0.7, 0.44), M("#6a5a3a", 0.8))  # ammo crate
     lamp(k, 0.0, 0.0, zwt + 0.05, lit, drop=0.35, shade_c="#3a3d3f")
     A = C + 0.5
     hip_solid(k, A, A, zwt + 0.05, 1.05, M("#2a2622", 0.9))
@@ -2713,47 +2945,65 @@ def furnish_workshop(k, L, R, rnd, lit=False):
     steel, red = M("#7a7f84", 0.35, 0.8), M("#b8322a", 0.45, 0.3)
     peg = M("#c9b48e", 0.85)
     yb = R - 1.0
-    table(k, -4.0, yb, 0.0, 3.6, 0.8, 0.9, wood, dark)                                        # workbench
+    table(k, -4.0, yb, 0.0, 3.6, 0.8, 0.9, wood, dark)  # workbench
     k.box((-4.0, yb, 0.25), (3.4, 0.7, 0.03), wood)
-    k.box((-5.4, yb - 0.25, 0.97), (0.18, 0.12, 0.1), steel)                                   # vice
-    k.box((-3.0, yb + 0.1, 1.0), (0.55, 0.3, 0.22), red)                                       # toolbox
+    k.box((-5.4, yb - 0.25, 0.97), (0.18, 0.12, 0.1), steel)  # vice
+    k.box((-3.0, yb + 0.1, 1.0), (0.55, 0.3, 0.22), red)  # toolbox
     k.box((-4.2, yb, 0.93), (0.4, 0.25, 0.06), M("#4a5240", 0.6))
-    k.box((-4.0, yb + 0.45, 1.75), (3.6, 0.04, 1.3), peg)                                      # tool wall
+    k.box((-4.0, yb + 0.45, 1.75), (3.6, 0.04, 1.3), peg)  # tool wall
     for i in range(14):
         x = -5.6 + i * 0.24
         if i % 3 == 0:
-            k.box((x, yb + 0.41, 1.7 + rnd.uniform(-0.3, 0.3)), (0.05, 0.02, 0.4), steel)      # spanners
+            k.box((x, yb + 0.41, 1.7 + rnd.uniform(-0.3, 0.3)), (0.05, 0.02, 0.4), steel)  # spanners
         elif i % 3 == 1:
-            k.box((x, yb + 0.41, 1.8), (0.04, 0.02, 0.3), dark)                                # hammer
+            k.box((x, yb + 0.41, 1.8), (0.04, 0.02, 0.3), dark)  # hammer
             k.box((x, yb + 0.41, 1.97), (0.14, 0.03, 0.05), steel)
         else:
-            k.ring((x, yb + 0.42, 1.9), (0, 1, 0), 0.05, 0.08, 0.02, red, seg=10)              # coil / tape
+            k.ring((x, yb + 0.42, 1.9), (0, 1, 0), 0.05, 0.08, 0.02, red, seg=10)  # coil / tape
     for i in range(2):
-        shelf_unit(k, -5.4 + i * 1.6, -R + 0.9, 0.0, 1.5, "x", 1, 2.0, 4, M("#4a5560", 0.45, 0.5), rnd,
-                   goods=["#6a5a3a", "#8a8f94", "#4a5240", "#b8322a", "#c9a24a"], dep=0.5)
-    for x, y in ((-7.1, -3.4), (-6.5, -3.5), (-6.8, -2.9)):                                    # oil drums
+        shelf_unit(
+            k,
+            -5.4 + i * 1.6,
+            -R + 0.9,
+            0.0,
+            1.5,
+            "x",
+            1,
+            2.0,
+            4,
+            M("#4a5560", 0.45, 0.5),
+            rnd,
+            goods=["#6a5a3a", "#8a8f94", "#4a5240", "#b8322a", "#c9a24a"],
+            dep=0.5,
+        )
+    for x, y in ((-7.1, -3.4), (-6.5, -3.5), (-6.8, -2.9)):  # oil drums
         k.tube((x, y, 0.0), (x, y, 0.88), 0.29, M(rnd.choice(["#2f4a6a", "#5a6a3a", "#8a2a22"]), 0.45, 0.4), seg=14)
         k.tube((x, y, 0.88), (x, y, 0.9), 0.27, dark, seg=14)
     for i, (x, y, z) in enumerate(((-7.0, 2.6, 0.3), (-6.3, 2.7, 0.3), (-6.7, 2.6, 0.9))):  # crates
         k.box((x, y, z), (0.62, 0.62, 0.6), M("#8a6a3a" if i % 2 else "#7a5a32", 0.85))
-    k.tube((-3.5, 0.0, 0.0), (-3.5, 0.0, 0.9), 0.05, red, seg=8)                               # engine stand
+    k.tube((-3.5, 0.0, 0.0), (-3.5, 0.0, 0.9), 0.05, red, seg=8)  # engine stand
     k.box((-3.5, 0.0, 0.03), (0.9, 0.9, 0.06), red)
-    k.tube((-3.5, -0.2, 1.25), (-3.5, 0.45, 1.25), 0.28, steel, seg=14)                        # radial engine
+    k.tube((-3.5, -0.2, 1.25), (-3.5, 0.45, 1.25), 0.28, steel, seg=14)  # radial engine
     for j in range(7):
         a = 2 * math.pi * j / 7
-        k.tube((-3.5 + 0.3 * math.cos(a), -0.05, 1.25 + 0.3 * math.sin(a)), (-3.5 + 0.62 * math.cos(a), -0.05, 1.25 + 0.62 * math.sin(a)),
-               0.1, M("#5a5f64", 0.4, 0.7), seg=8)
-    k.box((-1.5, -2.6, 0.5), (0.6, 0.45, 0.8), red)                                            # tool cart
+        k.tube(
+            (-3.5 + 0.3 * math.cos(a), -0.05, 1.25 + 0.3 * math.sin(a)),
+            (-3.5 + 0.62 * math.cos(a), -0.05, 1.25 + 0.62 * math.sin(a)),
+            0.1,
+            M("#5a5f64", 0.4, 0.7),
+            seg=8,
+        )
+    k.box((-1.5, -2.6, 0.5), (0.6, 0.45, 0.8), red)  # tool cart
     for z in (0.35, 0.65):
         k.box((-1.5, -2.83, z), (0.5, 0.01, 0.03), dark)
     for sx in (-1, 1):
         for sy in (-1, 1):
             k.tube((-1.5 + sx * 0.25, -2.6 + sy * 0.18, 0.0), (-1.5 + sx * 0.25, -2.6 + sy * 0.18, 0.1), 0.05, dark, seg=8)
-    for s in (-1, 1):                                                                           # stepladder
+    for s in (-1, 1):  # stepladder
         k.box((-6.0, 0.2 + s * 0.25, 1.0), (0.05, 0.05, 2.0), M("#c9a24a", 0.6), rot=(0, s * 0.18, 0))
     for i in range(5):
         k.box((-6.0, 0.2, 0.3 + i * 0.36), (0.1, 0.5, 0.04), M("#c9a24a", 0.6))
-    k.box((-3.6, -1.0, 0.003), (1.6, 1.1, 0.006), M("#3a3836", 0.95))                         # oil stain
+    k.box((-3.6, -1.0, 0.003), (1.6, 1.1, 0.006), M("#3a3836", 0.95))  # oil stain
     for x in (-5.0, -1.0, 3.0):
         lamp(k, x, 0.0, R - 0.05, lit, drop=1.6, shade_c="#3a3d3f")
 
@@ -2762,7 +3012,7 @@ def semi_plate(k, R, a0, a1, holes, m, seg=32):
     """semicircular end wall (radius R in the y/z plane, from x = a0 to a1) with rectangular openings
     holes = [(u0, u1, z0, z1)]: horizontal bands between the arc vertices and the hole edges, each band split around
     the holes into quads whose outer edges follow the arc polygon"""
-    arc = [(R * math.cos(math.pi * j / seg), R * math.sin(math.pi * j / seg)) for j in range(seg // 2 + 1)]   # right half, z up
+    arc = [(R * math.cos(math.pi * j / seg), R * math.sin(math.pi * j / seg)) for j in range(seg // 2 + 1)]  # right half, z up
     zs = sorted({z for _, z in arc} | {h[2] for h in holes if 0 < h[2] < R} | {h[3] for h in holes if 0 < h[3] < R})
 
     def f(z):
@@ -2770,6 +3020,7 @@ def semi_plate(k, R, a0, a1, holes, m, seg=32):
             if za - 1e-9 <= z <= zb + 1e-9:
                 return ua + (ub - ua) * (z - za) / max(1e-9, zb - za)
         return 0.0
+
     for za, zb in zip(zs, zs[1:]):
         zm = (za + zb) / 2
         fa, fb = f(za), f(zb)
@@ -2816,7 +3067,7 @@ def hangar(v):
         for j in range(na):
             fs.append(bm.faces.new((rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j])))
     k._fm(fs, skin, smooth=True)
-    for i in range(7):                                             # rib arches (the end ones frame the end walls)
+    for i in range(7):  # rib arches (the end ones frame the end walls)
         x = -L / 2 + 0.1 + i * (L - 0.2) / 6
         for j in range(na):
             a0, a1 = math.pi * j / na, math.pi * (j + 1) / na
@@ -2826,7 +3077,7 @@ def hangar(v):
             t = Vector((0, -math.sin(am), math.cos(am)))
             nrm = Vector((0, math.cos(am), math.sin(am)))
             k.basis_box(c, Vector((1, 0, 0)), t, nrm, (0.3 if i in (0, 6) else 0.22, rr * (a1 - a0) + 0.01, 0.2 if i in (0, 6) else 0.12), rib)
-    sky = M("#dfe9ec", 0.18, 0.15)                                  # translucent skylight sheets in alternate bays
+    sky = M("#dfe9ec", 0.18, 0.15)  # translucent skylight sheets in alternate bays
     bay = (L - 0.2) / 6
     for i in (0, 2, 4, 5):
         x = -L / 2 + 0.1 + bay * (i + 0.5)
@@ -2839,7 +3090,7 @@ def hangar(v):
                 t = Vector((0, -math.sin(am), math.cos(am)))
                 nrm = Vector((0, math.cos(am), math.sin(am)))
                 k.basis_box(c, Vector((1, 0, 0)), t, nrm, (bay * 0.62, rr * 0.07 + 0.012, 0.03), sky)
-            for e in (-1, 1):                                       # sheet edge strips
+            for e in (-1, 1):  # sheet edge strips
                 am = (0.78 + 0.035 * (1 + e) * 5) if s > 0 else math.pi - (0.78 + 0.035 * (1 + e) * 5)
                 c = Vector((x, (R + 0.085) * math.cos(am), (R + 0.085) * math.sin(am)))
                 t = Vector((0, -math.sin(am), math.cos(am)))
@@ -2856,7 +3107,7 @@ def hangar(v):
     # two sliding leaves (slide parts, group door), each hung on two rollers: pose {door: 1} rolls them 2.4 m apart
     for s in (-1, 1):
         u0 = s * dw / 2
-        Fo = Face("x", L / 2 + 0.24, 1)                             # the leaves hang on an outer track, clear of the wickets
+        Fo = Face("x", L / 2 + 0.24, 1)  # the leaves hang on an outer track, clear of the wickets
         with lib.part(f"door_{'lr'[s > 0]}", kind="slide", axis=(0, s, 0), lo=0, hi=2.4):
             Fo.box(k, u0, dh / 2 + 0.05, dw - 0.08, dh, 0.0, 0.1, door_m, ch=0.02)
             for i in range(12):
@@ -2864,15 +3115,15 @@ def hangar(v):
             for u in (u0 - dw / 2 + 0.1, u0 + dw / 2 - 0.1):
                 Fo.box(k, u, dh / 2 + 0.05, 0.12, dh, 0.1, 0.16, rib)
             Fo.box(k, u0 - s * (dw / 2 - 0.35), 1.2, 0.08, 0.5, 0.14, 0.2, dark)
-            Fo.box(k, u0 - s * (dw / 2 - 0.35), 1.2, 0.08, 0.5, -0.06, 0.0, dark)              # inside handle
-            for i in range(3):                                      # window strip in each leaf
+            Fo.box(k, u0 - s * (dw / 2 - 0.35), 1.2, 0.08, 0.5, -0.06, 0.0, dark)  # inside handle
+            for i in range(3):  # window strip in each leaf
                 Fo.box(k, u0 - 1.1 + i * 1.1, 3.3, 0.8, 0.5, 0.1, 0.13, glass)
                 Fo.box(k, u0 - 1.1 + i * 1.1, 3.3, 0.9, 0.6, 0.08, 0.11, white)
-            for u in (u0 - 1.6, u0 + 1.6):                          # its rollers
+            for u in (u0 - 1.6, u0 + 1.6):  # its rollers
                 k.tube(Fo.p(u, 0.25, dh + 0.06), Fo.p(u, 0.35, dh + 0.06), 0.09, rib, seg=12)
-    Fd.box(k, 0, dh + 0.25, 2 * dw + 4.8, 0.25, 0.0, 0.47, dark, ch=0.02)          # door track (runs over the slide)
+    Fd.box(k, 0, dh + 0.25, 2 * dw + 4.8, 0.25, 0.0, 0.47, dark, ch=0.02)  # door track (runs over the slide)
     Fd.box(k, 0, 0.03, 2 * dw + 4.6, 0.06, 0.0, 0.52, dark)
-    for j, u in enumerate((-4.9, 4.9)):                             # wicket doors: hinge parts swinging in
+    for j, u in enumerate((-4.9, 4.9)):  # wicket doors: hinge parts swinging in
         with lib.part(f"door_w{j + 1}", kind="hinge", pivot=Fd.p(u - 0.475, 0.0, 1.05), axis=leaf_axis(Fd), lo=0, hi=95):
             Fd.box(k, u, 1.05, 0.95, 2.1, 0.0, 0.08, door_m, ch=0.02)
             Fd.box(k, u, 1.6, 0.55, 0.5, 0.08, 0.1, glass)
@@ -2926,23 +3177,35 @@ def sentry_box(v):
     S, H = 0.55, 2.35
     k.box((0, 0, 0.06), (1.3, 1.3, 0.12), M("#77736d", 0.85), ch=0.02)
     # interior (was a dark core box): panelled lining with the doorway and side-window openings, floor, ceiling
-    room_shell(k, -S + 0.07, S - 0.07, -S + 0.07, S - 0.07, 0.16, H - 0.06,
-               {"front": [(0, 1.08, 0.66, 1.84)], "right": [(0, 1.7, 0.6, 0.45)], "left": [(0, 1.7, 0.6, 0.45)]},
-               M(mix(v["c2"], "#c9c1ac", 0.4), 0.7), M("#7a5a3c", 0.85), M(mix(v["c2"], "#d8d2c4", 0.5), 0.8), random.Random(7), plank=0.2)
+    room_shell(
+        k,
+        -S + 0.07,
+        S - 0.07,
+        -S + 0.07,
+        S - 0.07,
+        0.16,
+        H - 0.06,
+        {"front": [(0, 1.08, 0.66, 1.84)], "right": [(0, 1.7, 0.6, 0.45)], "left": [(0, 1.7, 0.6, 0.45)]},
+        M(mix(v["c2"], "#c9c1ac", 0.4), 0.7),
+        M("#7a5a3c", 0.85),
+        M(mix(v["c2"], "#d8d2c4", 0.5), 0.8),
+        random.Random(7),
+        plank=0.2,
+    )
     for sx in (-1, 1):
         for sy in (-1, 1):
             k.box((sx * S, sy * S, H / 2 + 0.07), (0.13, 0.13, H - 0.1), a, ch=0.02)
     # the door leaf is a hinge part on the left jamb, built standing open against the inside of the left wall:
     # (as built = open, the sentry box's usual look); pose {door: 0} swings it 90 degrees shut across the doorway
     with lib.part("door", kind="hinge", pivot=(-0.33, -S + 0.04, 1.08), axis=(0, 0, -1), lo=90, hi=0):
-        for i in range(4):                                   # 0.24 .. 1.98: clears the floor and the door head
+        for i in range(4):  # 0.24 .. 1.98: clears the floor and the door head
             k.box((-0.35, -S + 0.04 + 0.33, 0.23 + 0.44 * (i + 0.5)), (0.04, 0.64, 0.42), a if i % 2 == 0 else b, ch=0.008)
         k.uvs((-0.38, -S + 0.04 + 0.58, 1.05), 0.03, gold, seg=8, rings=5)
         k.uvs((-0.32, -S + 0.04 + 0.58, 1.05), 0.03, gold, seg=8, rings=5)
-    k.tube((0.22, 0.12, 0.16), (0.22, 0.12, 0.62), 0.02, dark, seg=6)               # stool (clear of the door swing)
+    k.tube((0.22, 0.12, 0.16), (0.22, 0.12, 0.62), 0.02, dark, seg=6)  # stool (clear of the door swing)
     k.tube((0.22, 0.12, 0.62), (0.22, 0.12, 0.66), 0.15, M("#7a5a3c", 0.8), seg=12)
     k.tube((0.22, 0.12, 0.17), (0.22, 0.12, 0.19), 0.13, dark, seg=10)
-    k.tube((0.0, 0.0, H - 0.06), (0.0, 0.0, H - 0.2), 0.006, dark, seg=4)            # bulb
+    k.tube((0.0, 0.0, H - 0.06), (0.0, 0.0, H - 0.2), 0.006, dark, seg=4)  # bulb
     k.uvs((0.0, 0.0, H - 0.24), 0.05, M("#f4efe4", 0.3))
     nb = 8
     for F in (Face("y", S, 1), Face("x", S, 1), Face("x", -S, -1), Face("y", -S, -1)):
@@ -2951,7 +3214,7 @@ def sentry_box(v):
             zc = (z0 + z1) / 2
             mm = a if i % 2 == 0 else b
             if F.axis == "y" and F.sign < 0 and zc < 2.0:
-                for sgn in (-1, 1):                                  # narrow striped jambs beside the doorway
+                for sgn in (-1, 1):  # narrow striped jambs beside the doorway
                     F.box(k, sgn * (S - 0.14), zc, 0.16, z1 - z0 - 0.02, -0.04, 0.03, mm, ch=0.01)
                 continue
             if F.axis == "x" and 1.45 < zc < 1.95:
@@ -2959,37 +3222,37 @@ def sentry_box(v):
                     F.box(k, sgn * (S - 0.1), zc, 0.08, z1 - z0 - 0.02, -0.04, 0.03, mm, ch=0.01)
                 continue
             F.box(k, 0, zc, 2 * S - 0.12, z1 - z0 - 0.02, -0.04, 0.03, mm, ch=0.012)
-    for F in (Face("x", S, 1), Face("x", -S, -1)):                  # side windows
+    for F in (Face("x", S, 1), Face("x", -S, -1)):  # side windows
         F.box(k, 0, 1.7, 0.6, 0.45, -0.04, -0.02, glass)
         for s in (-1, 1):
             F.box(k, s * 0.33, 1.7, 0.06, 0.55, -0.04, 0.04, b)
             F.box(k, 0, 1.7 + s * 0.25, 0.72, 0.06, -0.04, 0.04, b)
         F.box(k, 0, 1.7, 0.04, 0.45, -0.035, 0.0, b)
     Fd = Face("y", -S, -1)
-    Fd.box(k, 0, 2.0, 2 * S + 0.04, 0.12, -0.04, 0.06, b, ch=0.015)          # lintel + emblem
+    Fd.box(k, 0, 2.0, 2 * S + 0.04, 0.12, -0.04, 0.06, b, ch=0.015)  # lintel + emblem
     k.ring(Fd.p(0, 0.08, 2.17), (0, -1, 0), 0.0001, 0.13, 0.04, a, seg=18)
     k.ring(Fd.p(0, 0.11, 2.17), (0, -1, 0), 0.06, 0.09, 0.03, gold, seg=18)
-    k.box((0, S - 0.22, 1.1), (2 * S - 0.25, 0.28, 0.05), b)                     # shelf on the back wall + logbook + mug
+    k.box((0, S - 0.22, 1.1), (2 * S - 0.25, 0.28, 0.05), b)  # shelf on the back wall + logbook + mug
     k.box((-0.15, S - 0.24, 1.14), (0.24, 0.18, 0.03), M("#2f4a6a", 0.7))
     k.tube((0.12, S - 0.22, 1.125), (0.12, S - 0.22, 1.21), 0.035, M("#e9e4da", 0.4), seg=8)
     k.box((0, 0, 0.14), (2 * S - 0.2, 2 * S - 0.2, 0.04), M("#7a5a3c", 0.85))
     k.box((0, 0, H + 0.1), (2 * S + 0.26, 2 * S + 0.26, 0.1), b, ch=0.02)
     for F in (Face("y", -S - 0.13, -1), Face("y", S + 0.13, 1), Face("x", S + 0.13, 1), Face("x", -S - 0.13, -1)):
-        F.box(k, 0, H + 0.1, 2 * S + 0.3, 0.06, -0.01, 0.025, a)                   # fascia stripe
-        for i in range(7):                                                          # rafter tails under the eave
+        F.box(k, 0, H + 0.1, 2 * S + 0.3, 0.06, -0.01, 0.025, a)  # fascia stripe
+        for i in range(7):  # rafter tails under the eave
             F.box(k, -S + 0.08 + i * (2 * S - 0.16) / 6, H + 0.02, 0.05, 0.07, -0.16, 0.0, a)
     rf = lib.cyl(1.0, 0.55, (0, 0, H + 0.42), roofm, seg=4, bevel=0.015, r2=0.06)
     rf.rotation_euler = (0, 0, math.pi / 4)
-    for sx in (-1, 1):                                                             # hip ridge caps
+    for sx in (-1, 1):  # hip ridge caps
         for sy in (-1, 1):
             k.tube((0, 0, H + 0.68), (sx * 0.69, sy * 0.69, H + 0.16), 0.025, b, seg=8)
-    k.cone((0, 0, H + 0.715), 0.075, 0.045, 0.07, b, seg=12)                    # finial: collar, ball, spike
+    k.cone((0, 0, H + 0.715), 0.075, 0.045, 0.07, b, seg=12)  # finial: collar, ball, spike
     k.uvs((0, 0, H + 0.78), 0.06, gold, seg=12, rings=8)
     k.cone((0, 0, H + 0.86), 0.022, 0.0, 0.1, gold, seg=8)
-    k.box((0, -S + 0.02, 0.14), (2 * S - 0.16, 0.12, 0.04), M("#7a5a3c", 0.85), ch=0.01)       # threshold step
-    k.box((0.24, S - 0.12, 1.4), (0.14, 0.07, 0.22), dark, ch=0.015)             # field telephone + handset
+    k.box((0, -S + 0.02, 0.14), (2 * S - 0.16, 0.12, 0.04), M("#7a5a3c", 0.85), ch=0.01)  # threshold step
+    k.box((0.24, S - 0.12, 1.4), (0.14, 0.07, 0.22), dark, ch=0.015)  # field telephone + handset
     k.tube((0.19, S - 0.17, 1.47), (0.29, S - 0.17, 1.47), 0.02, dark, seg=6)
-    for sx in (-1, 1):                                                            # base bolts on the plinth
+    for sx in (-1, 1):  # base bolts on the plinth
         for sy in (-1, 1):
             k.cone((sx * 0.6, sy * 0.6, 0.125), 0.025, 0.025, 0.02, M("#3a3c3e", 0.35, 0.8), seg=6)
     return lib.join([rf, k.obj("sentry_parts")], "sentry")
@@ -3008,10 +3271,10 @@ def furnish_station(k, x0, x1, y0, y1, z0, z1, rnd, wc, lit=False, px=1.35, stov
     dy0, dy1, dh = 1.0, 1.85, 2.05
     for ya, yb_, za, zb_ in ((y0, wy0, z0, z1), (wy1, dy0, z0, z1), (dy1, y1, z0, z1), (wy0, wy1, z0, wz0), (wy0, wy1, wz1, z1), (dy0, dy1, z0 + dh, z1)):
         k.box((px, (ya + yb_) / 2, (za + zb_) / 2), (t, yb_ - ya, zb_ - za), part_m)
-    k.box((px - 0.18, 0.0, wz0 - 0.02), (0.32, 1.1, 0.04), wood)                                    # counter shelf
-    for i in range(7):                                                                              # grille bars
+    k.box((px - 0.18, 0.0, wz0 - 0.02), (0.32, 1.1, 0.04), wood)  # counter shelf
+    for i in range(7):  # grille bars
         k.tube((px - 0.01, wy0 + 0.11 * (i + 1), wz0), (px - 0.01, wy0 + 0.11 * (i + 1), wz1), 0.008, M("#c9a24a", 0.3, 0.8), seg=4)
-    k.box((px - 0.06, 0.0, wz1 + 0.12), (0.03, 0.9, 0.18), M("#1d2f4f", 0.5))                       # TICKETS board
+    k.box((px - 0.06, 0.0, wz1 + 0.12), (0.03, 0.9, 0.18), M("#1d2f4f", 0.5))  # TICKETS board
     k.box((px - 0.08, 0.0, wz1 + 0.12), (0.01, 0.7, 0.06), M("#efe6d2", 0.5))
     with lib.part("door_office", kind="hinge", pivot=(px, dy0 + 0.02, z0 + dh / 2), axis=(0, 0, 1), lo=0, hi=90):
         k.box((px, (dy0 + dy1) / 2, z0 + dh / 2), (0.045, dy1 - dy0 - 0.04, dh - 0.02), M(shade(wc, 0.8), 0.5))
@@ -3021,21 +3284,21 @@ def furnish_station(k, x0, x1, y0, y1, z0, z1, rnd, wc, lit=False, px=1.35, stov
         bench(k, x, y1 - 0.3, z0, 1.6, "x", wood, leg, back=1)
     bench(k, x0 + 0.3, -0.2, z0, 1.6, "y", wood, leg, back=-1)
     clock(k, (x0 + 3.6, y1 - 0.02, z0 + 2.45), "-y", 0.22, M("#fbfaf5", 0.4), iron, iron, iron)
-    k.box((x0 + 3.6, y1 - 0.02, z0 + 1.75), (0.7, 0.03, 0.9), M("#2a3a2a", 0.8))                    # timetable
+    k.box((x0 + 3.6, y1 - 0.02, z0 + 1.75), (0.7, 0.03, 0.9), M("#2a3a2a", 0.8))  # timetable
     for i in range(6):
         k.box((x0 + 3.6, y1 - 0.04, z0 + 2.05 - i * 0.12), (0.55, 0.01, 0.03), M("#efe6d2", 0.6))
-    k.box((x0 + 0.95, y1 - 0.02, z0 + 1.95), (0.6, 0.03, 0.45), M("#9a7a52", 0.85))                 # notice board
+    k.box((x0 + 0.95, y1 - 0.02, z0 + 1.95), (0.6, 0.03, 0.45), M("#9a7a52", 0.85))  # notice board
     for i, c in enumerate(("#f2efe6", "#e9d08a", "#d9e4ee")):
         k.box((x0 + 0.8 + i * 0.16, y1 - 0.04, z0 + 1.95 + 0.05 * (i % 2)), (0.13, 0.01, 0.18), M(c, 0.7))
     # ticket office: desk + chair facing the window, ticket rack, safe, stove
     table(k, px + 0.5, 0.0, z0, 0.6, 1.2, 0.76, wood, leg)
     chair(k, px + 1.05, 0.0, z0, (1, 0), wood, leg)
-    k.box((px + 0.45, -0.3, z0 + 0.8), (0.3, 0.25, 0.06), M("#c9a24a", 0.6))                       # cash box
-    k.box((x1 - 0.12, -1.0, z0 + 1.6), (0.2, 0.9, 0.7), wood)                                       # ticket rack
+    k.box((px + 0.45, -0.3, z0 + 0.8), (0.3, 0.25, 0.06), M("#c9a24a", 0.6))  # cash box
+    k.box((x1 - 0.12, -1.0, z0 + 1.6), (0.2, 0.9, 0.7), wood)  # ticket rack
     for i in range(6):
         for j in range(3):
             k.box((x1 - 0.21, -1.35 + i * 0.14, z0 + 1.38 + j * 0.2), (0.02, 0.1, 0.12), M(("#e9d08a", "#d98a6a", "#a9c4d8")[j], 0.7))
-    k.box((x1 - 0.35, -1.65, z0 + 0.4), (0.55, 0.5, 0.8), M("#2f3a33", 0.4, 0.5))                  # safe
+    k.box((x1 - 0.35, -1.65, z0 + 0.4), (0.55, 0.5, 0.8), M("#2f3a33", 0.4, 0.5))  # safe
     k.uvs((x1 - 0.35, -1.92, z0 + 0.5), 0.05, M("#c9a24a", 0.3, 0.8))
     if stove_xy:
         stove(k, stove_xy[0], stove_xy[1], z0, z1, lit)
@@ -3091,12 +3354,28 @@ def station(v):
     side = [(0.0, z0 + 1.75, 1.0, 1.5)]
     # interior (was a dark core box): waiting room + ticket office behind a partition with the ticket window
     ix0, ix1, iy0, iy1 = -W / 2 + dep, W / 2 - dep, -D / 2 + dep, D / 2 - dep
-    room_shell(k, ix0, ix1, iy0, iy1, z0, z1 - 0.06, {"front": front, "back": back, "right": side, "left": side},
-               M(mix(wc, "#efe6d2", 0.7), 0.85), M("#8a6a44", 0.7), M("#f1ebe0", 0.9), rnd,
-               boards=[M("#8a6a44", 0.72), M("#7a5c3a", 0.75), M("#957452", 0.7)])
+    room_shell(
+        k,
+        ix0,
+        ix1,
+        iy0,
+        iy1,
+        z0,
+        z1 - 0.06,
+        {"front": front, "back": back, "right": side, "left": side},
+        M(mix(wc, "#efe6d2", 0.7), 0.85),
+        M("#8a6a44", 0.7),
+        M("#f1ebe0", 0.9),
+        rnd,
+        boards=[M("#8a6a44", 0.72), M("#7a5c3a", 0.75), M("#957452", 0.7)],
+    )
     furnish_station(k, ix0, ix1, iy0, iy1, z0, z1 - 0.06, rnd, wc, lit=bool(lit), px=1.35, stove_xy=(W / 2 - 1.4, 0.8))
-    for F, (u0, u1), holes, su in ((Ff, (-W / 2, W / 2), front, None), (Fb, (-W / 2, W / 2), back, None),
-                                   (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)), (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep))):
+    for F, (u0, u1), holes, su in (
+        (Ff, (-W / 2, W / 2), front, None),
+        (Fb, (-W / 2, W / 2), back, None),
+        (Fx[0], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+        (Fx[1], (-D / 2, D / 2), side, (-D / 2 + dep, D / 2 - dep)),
+    ):
         wall(k, F, u0, u1, z0, z1, holes, wall_m, dep, slab_u=su)
         Hs = [(h[0] - h[2] / 2 - 0.16, h[0] + h[2] / 2 + 0.16, h[1] - h[3] / 2 - 0.16, h[1] + h[3] / 2 + 0.24) for h in holes]
         if F is Ff:
@@ -3119,9 +3398,8 @@ def station(v):
     # double door with transom
     u, zc, w, h = door
     zb = zc - h / 2
-    for s in (-1, 1):                         # two leaves: hinge parts on the outer jambs, both swing in (pose {door: 1})
-        with lib.part(f"door_{'lr'[s > 0]}", kind="hinge", pivot=Ff.p(u + s * (w / 2 - 0.04), -dep + 0.03, zb + 1.05), axis=leaf_axis(Ff, edge=s),
-                      lo=0, hi=95):
+    for s in (-1, 1):  # two leaves: hinge parts on the outer jambs, both swing in (pose {door: 1})
+        with lib.part(f"door_{'lr'[s > 0]}", kind="hinge", pivot=Ff.p(u + s * (w / 2 - 0.04), -dep + 0.03, zb + 1.05), axis=leaf_axis(Ff, edge=s), lo=0, hi=95):
             Ff.box(k, u + s * w / 4, zb + 1.05, w / 2 - 0.08, 2.1, -dep + 0.03, -dep + 0.07, M(v.get("door", "#3e5a40"), 0.4), ch=0.01)
             for r in range(2):
                 Ff.box(k, u + s * w / 4, zb + 0.45 + r * 0.95, w / 2 - 0.3, 0.7, -dep + 0.07, -dep + 0.095, M(v.get("door", "#3e5a40"), 0.4), ch=0.012)
@@ -3166,7 +3444,7 @@ def station(v):
     for s in (-1, 1):
         k.box((0, s * (B + 0.02), ze - 0.06), (2 * A + 0.08, 0.06, 0.2), trim)
         k.box((s * (A + 0.02), 0, ze - 0.06), (0.06, 2 * B + 0.08, 0.2), trim)
-    for x in [(-W / 2 + 0.4 + i * (W - 0.8) / 5) for i in range(6)]:          # brackets
+    for x in [(-W / 2 + 0.4 + i * (W - 0.8) / 5) for i in range(6)]:  # brackets
         for sy in (-1, 1):
             k.box((x, sy * (D / 2 + 0.55), ze - 0.12), (0.1, 1.1, 0.12), trim)
             beam(k, (x, sy * (D / 2 + 0.03), ze - 0.85), (x, sy * (D / 2 + 1.0), ze - 0.15), 0.08, trim)
@@ -3220,9 +3498,15 @@ def station(v):
     post = M("#1f3a30", 0.4, 0.5)
     for lxp in (-W / 2 - 0.8, W / 2 + 0.9):
         lyp = y0 + 0.75
-        P.append(lib.lathe([(0.2, 0), (0.2, 0.12), (0.15, 0.18), (0.15, 0.32), (0.08, 0.42), (0.065, 2.7), (0.09, 2.78),
-                            (0.09, 2.84), (0.05, 2.9), (0, 2.92)], (lxp, lyp, zp), post, seg=12))
-        k.box((lxp, lyp, zp + 2.62), (0.7, 0.05, 0.05), post)                          # ladder bar
+        P.append(
+            lib.lathe(
+                [(0.2, 0), (0.2, 0.12), (0.15, 0.18), (0.15, 0.32), (0.08, 0.42), (0.065, 2.7), (0.09, 2.78), (0.09, 2.84), (0.05, 2.9), (0, 2.92)],
+                (lxp, lyp, zp),
+                post,
+                seg=12,
+            )
+        )
+        k.box((lxp, lyp, zp + 2.62), (0.7, 0.05, 0.05), post)  # ladder bar
         k.cone((lxp, lyp, zp + 3.06), 0.15, 0.2, 0.3, lampm, seg=4, rot=(0, 0, math.pi / 4), smooth=False)
         for sx_ in (-1, 1):
             for sy_ in (-1, 1):
@@ -3231,7 +3515,7 @@ def station(v):
         k.uvs((lxp, lyp, zp + 3.42), 0.05, post, seg=8, rings=5)
         if snow:
             k.cone((lxp, lyp, zp + 3.36), 0.2, 0.04, 0.1, snow, seg=8)
-    cxp, cyp = 2.4, -4.0                                                               # baggage cart
+    cxp, cyp = 2.4, -4.0  # baggage cart
     for i in range(5):
         k.box((cxp - 0.64 + i * 0.32, cyp, zp + 0.62), (0.3, 0.9, 0.05), rnd.choice(planks), ch=0.008)
     for sy_ in (-1, 1):
@@ -3243,12 +3527,12 @@ def station(v):
         for a in range(8):
             ang = a * math.pi / 4
             k.box((c[0] + math.cos(ang) * 0.14, c[1], c[2] + math.sin(ang) * 0.14), (0.28, 0.03, 0.035), planks[2], rot=(0, -ang, 0))
-    k.tube((cxp - 0.85, cyp, zp + 0.58), (cxp - 1.35, cyp, zp + 1.05), 0.03, iron, seg=6)       # handle + legs
+    k.tube((cxp - 0.85, cyp, zp + 0.58), (cxp - 1.35, cyp, zp + 1.05), 0.03, iron, seg=6)  # handle + legs
     k.tube((cxp - 1.35, cyp - 0.22, zp + 1.05), (cxp - 1.35, cyp + 0.22, zp + 1.05), 0.03, iron, seg=6)
     for sy_ in (-1, 1):
         k.tube((cxp - 0.75, cyp + sy_ * 0.38, zp + 0.55), (cxp - 0.75, cyp + sy_ * 0.38, zp), 0.025, iron, seg=6)
     for j, (dx, dz, sz) in enumerate(((-0.35, 0.82, (0.6, 0.42, 0.34)), (0.3, 0.8, (0.5, 0.36, 0.3)), (-0.3, 1.16, (0.42, 0.32, 0.28)))):
-        k.box((cxp + dx, cyp, zp + dz), sz, M(("#7a4a2a", "#3f5a6e", "#8a6a3a")[j], 0.6), ch=0.03)                       # trunks
+        k.box((cxp + dx, cyp, zp + dz), sz, M(("#7a4a2a", "#3f5a6e", "#8a6a3a")[j], 0.6), ch=0.03)  # trunks
         k.box((cxp + dx, cyp, zp + dz + sz[2] / 2 + 0.005), (sz[0] * 0.5, sz[1] + 0.01, 0.02), M("#d9a441", 0.28, 0.85))
     P += extra
     P.append(t)
@@ -3256,18 +3540,66 @@ def station(v):
     return lib.join(P, "station")
 
 
-
 BUILDINGS = {
-    "house_dutch_brick": (townhouse, dict(wall="#9a3d2e", awning="#2f5fa8", sign="KAAS", board="#1d2f4f", tags=["day", "town", "golden"], what="Dutch brick townhouse, white windows, front gable")),
-    "house_dutch_brown": (townhouse, dict(wall="#7a4b33", floors=4, gable="neck", door="#7a2a22", awning="#2f5fa8", sign="BOEKEN", board="#2a2320", tags=["day", "town", "city"], what="tall brown brick townhouse")),
-    "house_dutch_cream": (townhouse, dict(wall="#e1cfa2", roof="#7a3a2a", awning="#c9402e", gable="bell", door="#7a2a22", tags=["day", "town", "street"], what="cream townhouse with red shop awning")),
-    "house_dutch_white_lit": (townhouse, dict(wall="#e2ddd2", paint=True, frame="#33493d", lit=True, gable="neck", roof="#2f3436", tags=["night", "dusk", "town"], what="white townhouse at night, warm lit windows")),
+    "house_dutch_brick": (
+        townhouse,
+        dict(
+            wall="#9a3d2e",
+            awning="#2f5fa8",
+            sign="KAAS",
+            board="#1d2f4f",
+            tags=["day", "town", "golden"],
+            what="Dutch brick townhouse, white windows, front gable",
+        ),
+    ),
+    "house_dutch_brown": (
+        townhouse,
+        dict(
+            wall="#7a4b33",
+            floors=4,
+            gable="neck",
+            door="#7a2a22",
+            awning="#2f5fa8",
+            sign="BOEKEN",
+            board="#2a2320",
+            tags=["day", "town", "city"],
+            what="tall brown brick townhouse",
+        ),
+    ),
+    "house_dutch_cream": (
+        townhouse,
+        dict(
+            wall="#e1cfa2",
+            roof="#7a3a2a",
+            awning="#c9402e",
+            gable="bell",
+            door="#7a2a22",
+            tags=["day", "town", "street"],
+            what="cream townhouse with red shop awning",
+        ),
+    ),
+    "house_dutch_white_lit": (
+        townhouse,
+        dict(
+            wall="#e2ddd2",
+            paint=True,
+            frame="#33493d",
+            lit=True,
+            gable="neck",
+            roof="#2f3436",
+            tags=["night", "dusk", "town"],
+            what="white townhouse at night, warm lit windows",
+        ),
+    ),
     "house_dutch_snow": (townhouse, dict(wall="#8e4b35", snow=True, lit=True, tags=["snow", "winter", "town"], what="brick townhouse with snow on the roof")),
     "town_hall_brick": (town_hall, dict(wall="#a65640", tags=["day", "town", "golden"], what="brick town hall with white trim and clock tower")),
     "town_hall_night": (town_hall, dict(wall="#8e3e2c", lit=True, tags=["night", "town"], what="town hall at night, lit windows")),
     "supermarket_red": (shop, dict(band="#d22e2a", style="super", label="SUPERMARKET", tags=["day", "town", "parking"], what="supermarket with red sign band")),
     "shop_green_market": (shop, dict(band="#2f7a45", style="market", label="MARKET", w=10.0, tags=["day", "street"], what="small green market shop")),
-    "shop_night_bar": (shop, dict(band="#2a2a6a", style="bar", label="BAR", w=8.0, lit=True, wall="#3a3a44", tags=["night", "city", "neon"], what="night bar, lit window")),
+    "shop_night_bar": (
+        shop,
+        dict(band="#2a2a6a", style="bar", label="BAR", w=8.0, lit=True, wall="#3a3a44", tags=["night", "city", "neon"], what="night bar, lit window"),
+    ),
     "cabin_log": (cabin, dict(tags=["day", "forest", "camp"], what="log cabin with stone chimney")),
     "cabin_log_snow_lit": (cabin, dict(snow=True, lit=True, tags=["snow", "winter", "night", "dusk"], what="snowy log cabin, warm lit window")),
     "house_red_wood": (wood_house, dict(wall="#a5302a", tags=["day", "countryside", "farm"], what="red Scandinavian wooden house, white trim")),
@@ -3277,9 +3609,37 @@ BUILDINGS = {
     "barracks_grey": (barracks, dict(wall="#6a6a64", shutter="#6a3a2a", tags=["day", "camp", "winter"], what="grey barracks hut")),
     "watchtower_wood": (tower, dict(tags=["day", "camp", "dusk"], what="wooden guard tower with ladder")),
     "watchtower_lamp": (tower, dict(lamp=True, wood="#4e3a28", tags=["night", "dusk", "camp", "escape"], what="guard tower with a searchlight")),
-    "station_wood_blue": (station, dict(wall="#5a7a9a", roof="#3a4658", tags=["day", "railway", "station", "countryside"], what="wooden country railway station, blue boards, name board 'PINE CREEK'")),
-    "station_wood_red": (station, dict(wall="#9a3a2a", roof="#3a3430", label="RED HILL", tags=["day", "railway", "station", "golden"], what="red wooden railway station, name board 'RED HILL'")),
-    "station_wood_snow": (station, dict(wall="#6a4a3a", roof="#3a3430", snow=True, lit=True, label="NORTH PASS", tags=["snow", "winter", "railway", "station", "dusk"], what="snowy wooden station at dusk, lit windows")),
+    "station_wood_blue": (
+        station,
+        dict(
+            wall="#5a7a9a",
+            roof="#3a4658",
+            tags=["day", "railway", "station", "countryside"],
+            what="wooden country railway station, blue boards, name board 'PINE CREEK'",
+        ),
+    ),
+    "station_wood_red": (
+        station,
+        dict(
+            wall="#9a3a2a",
+            roof="#3a3430",
+            label="RED HILL",
+            tags=["day", "railway", "station", "golden"],
+            what="red wooden railway station, name board 'RED HILL'",
+        ),
+    ),
+    "station_wood_snow": (
+        station,
+        dict(
+            wall="#6a4a3a",
+            roof="#3a3430",
+            snow=True,
+            lit=True,
+            label="NORTH PASS",
+            tags=["snow", "winter", "railway", "station", "dusk"],
+            what="snowy wooden station at dusk, lit windows",
+        ),
+    ),
     "hangar_grey": (hangar, dict(tags=["day", "airfield", "base"], what="arched metal hangar")),
     "hangar_green": (hangar, dict(wall="#5d6a4a", tags=["day", "airfield", "military"], what="olive arched hangar")),
     "sentry_box_czech": (sentry_box, dict(c1="#1d1d1f", c2="#f2f2f2", roof="#c8302a", tags=["border", "day"], what="striped border sentry box")),
@@ -3288,15 +3648,39 @@ BUILDINGS = {
 
 
 FAMILIES = {"buildings": BUILDINGS}
-WORDS = {"hill": ["hill", "hills", "forest", "woods", "pahadi"], "treeline": ["trees", "forest", "woods", "jungle"], "pine": ["pine", "tree", "forest", "fir", "jungle"], "tree": ["tree", "trees", "ped", "forest"], "bush": ["bush", "shrub", "jhaadi"],
-         "rock": ["rock", "stone", "boulder", "pathar"], "mound": ["mound", "heap", "pile", "snow", "dirt"], "mountain": ["mountain", "mountains", "hills", "pahad"],
-         "cloud": ["cloud", "clouds", "badal", "sky"], "grass": ["grass", "ghaas", "field"], "house": ["house", "home", "building", "ghar"],
-         "town": ["town hall", "hall", "clock tower", "city hall"], "supermarket": ["supermarket", "store", "shop"], "shop": ["shop", "store", "market", "bar", "dukaan"],
-         "cabin": ["cabin", "hut", "lodge"], "barracks": ["barracks", "hut", "camp", "prison camp"], "watchtower": ["tower", "watchtower", "guard tower"],
-         "hangar": ["hangar", "shed", "airfield"], "sentry": ["sentry box", "guard post", "checkpoint"], "lamp": ["lamp", "street light", "lamppost"],
-         "telegraph": ["pole", "telegraph", "wires"], "traffic": ["traffic light", "signal"], "bench": ["bench"], "border": ["barrier", "border", "checkpoint", "boom"],
-         "flag": ["flag", "jhanda"], "fence": ["fence", "wire", "barbed wire"], "rail": ["track", "tracks", "railway", "rail", "signal"], "station": ["station", "depot", "railway station", "platform"], "mailbox": ["mailbox", "letter box", "post"],
-         "hydrant": ["hydrant"], "bunting": ["flags", "bunting", "decorations"]}
+WORDS = {
+    "hill": ["hill", "hills", "forest", "woods", "pahadi"],
+    "treeline": ["trees", "forest", "woods", "jungle"],
+    "pine": ["pine", "tree", "forest", "fir", "jungle"],
+    "tree": ["tree", "trees", "ped", "forest"],
+    "bush": ["bush", "shrub", "jhaadi"],
+    "rock": ["rock", "stone", "boulder", "pathar"],
+    "mound": ["mound", "heap", "pile", "snow", "dirt"],
+    "mountain": ["mountain", "mountains", "hills", "pahad"],
+    "cloud": ["cloud", "clouds", "badal", "sky"],
+    "grass": ["grass", "ghaas", "field"],
+    "house": ["house", "home", "building", "ghar"],
+    "town": ["town hall", "hall", "clock tower", "city hall"],
+    "supermarket": ["supermarket", "store", "shop"],
+    "shop": ["shop", "store", "market", "bar", "dukaan"],
+    "cabin": ["cabin", "hut", "lodge"],
+    "barracks": ["barracks", "hut", "camp", "prison camp"],
+    "watchtower": ["tower", "watchtower", "guard tower"],
+    "hangar": ["hangar", "shed", "airfield"],
+    "sentry": ["sentry box", "guard post", "checkpoint"],
+    "lamp": ["lamp", "street light", "lamppost"],
+    "telegraph": ["pole", "telegraph", "wires"],
+    "traffic": ["traffic light", "signal"],
+    "bench": ["bench"],
+    "border": ["barrier", "border", "checkpoint", "boom"],
+    "flag": ["flag", "jhanda"],
+    "fence": ["fence", "wire", "barbed wire"],
+    "rail": ["track", "tracks", "railway", "rail", "signal"],
+    "station": ["station", "depot", "railway station", "platform"],
+    "mailbox": ["mailbox", "letter box", "post"],
+    "hydrant": ["hydrant"],
+    "bunting": ["flags", "bunting", "decorations"],
+}
 
 
 def main():

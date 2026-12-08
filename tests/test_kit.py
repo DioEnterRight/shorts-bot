@@ -657,11 +657,23 @@ def test_reel_brain_skills_have_packets_and_real_library_ids():
     for who in ("free-en", "free-hi", "claude-en", "claude-hi"):
         text = (KIT / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
         assert re.match(rf"---\nname: reel-{who}\ndescription: .+\n---\n", text), who
-        packets = dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.S))
+        packets = dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.DOTALL))
         assert {"reel_script", "reel_director", "reel_menu"} <= set(packets), who
         assert '"style": "reel"' in text, who
         ids = set(re.findall(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+(?:__[a-z_]+)?)\b", packets["reel_menu"]))
         missing = [i for i in ids if f"blend/{i}" not in idx and i.split("__")[0] not in things]
         assert not missing, (who, missing)
-    assert len(re.findall(r"^\d\.", dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->",
-               (KIT / "brains" / "free-en" / "SKILL.md").read_text(encoding="utf-8"), re.S))["reel_director"], re.M)) >= 8  # free = strict
+    assert (
+        len(
+            re.findall(
+                r"^\d\.",
+                dict(
+                    re.findall(
+                        r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", (KIT / "brains" / "free-en" / "SKILL.md").read_text(encoding="utf-8"), re.DOTALL
+                    )
+                )["reel_director"],
+                re.MULTILINE,
+            )
+        )
+        >= 8
+    )  # free = strict

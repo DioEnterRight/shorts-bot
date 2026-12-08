@@ -10,6 +10,7 @@ small props <= 2k, backdrops (forest hills) <= 90k. No textures, no Draco
 (the kit's GLTFLoader has no Draco decoder); colours are material base colours, glows are emissive.
 """
 
+import contextlib
 import json
 import math
 import sys
@@ -24,6 +25,7 @@ OUT = SKILL / "code" / "public" / "models" / "blend"
 CAT = SKILL / "blender" / "catalog"
 
 # ---------- scene ----------
+
 
 def reset():
     """build in a scene of its own, '_gen' (shown in the open Blender window while it builds); other scenes (the
@@ -59,9 +61,9 @@ def reset():
 #   slide  0 .. 1 (drawers, sliding doors, barrier arms)      offset = v * hi metres along axis
 # axis = the direction a POSITIVE value turns about (right hand) or slides along. Vehicles face +X (front), so a wheel
 # rolls forward for positive drive about +Y, a turret yaws left about +Z, a barrel pitches UP about -Y.
-PARTS = []   # [{id, name, kind, group, pivot, axis, lo, hi, radius, pitch, parent}]
+PARTS = []  # [{id, name, kind, group, pivot, axis, lo, hi, radius, pitch, parent}]
 _STACK = []  # open part blocks: [(id, objects present when it opened)]
-_BMS = []    # live Bm builders (their part geometry is emitted when a block closes)
+_BMS = []  # live Bm builders (their part geometry is emitted when a block closes)
 KINDS = ("spin", "track", "hinge", "turn", "slide")
 
 
@@ -76,9 +78,19 @@ class part:
         assert kind in KINDS, kind
         name = _pname(name)
         assert name not in {p["name"] for p in PARTS}, f"part {name} twice"
-        self.rec = {"id": len(PARTS) + 1, "name": name, "kind": kind, "group": _pname(group or name.rstrip("0123456789_").split("_")[0]),
-                    "pivot": tuple(pivot) if pivot is not None else None, "axis": tuple(Vector(axis).normalized()), "lo": lo, "hi": hi,
-                    "radius": radius, "pitch": pitch, "parent": parent if parent is not None else (_STACK[-1][0] if _STACK else 0)}
+        self.rec = {
+            "id": len(PARTS) + 1,
+            "name": name,
+            "kind": kind,
+            "group": _pname(group or name.rstrip("0123456789_").split("_")[0]),
+            "pivot": tuple(pivot) if pivot is not None else None,
+            "axis": tuple(Vector(axis).normalized()),
+            "lo": lo,
+            "hi": hi,
+            "radius": radius,
+            "pitch": pitch,
+            "parent": parent if parent is not None else (_STACK[-1][0] if _STACK else 0),
+        }
         if isinstance(parent, str):
             self.rec["parent"] = next(p["id"] for p in PARTS if p["name"] == _pname(parent))
         PARTS.append(self.rec)
@@ -91,7 +103,7 @@ class part:
     def __exit__(self, *exc):
         _sync()
         pid = self.rec["id"]
-        for b in list(_BMS):
+        for b in _BMS:
             pb = getattr(b, "_pbm", {}).pop(pid, None)
             if pb is not None and len(pb.faces):
                 me = bpy.data.meshes.new(f"p{pid}")
@@ -136,6 +148,7 @@ def shape_from(base, shifted, key="roll"):
 # ---------- materials ----------
 MATS = {}
 
+
 def hexrgb(h):
     h = h.lstrip("#")
     c = [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -161,6 +174,7 @@ def mat(color, rough=0.55, metal=0.0, emit=None, strength=2.0, name=None):
 
 
 # ---------- primitives (each returns the object, material assigned, bevel added) ----------
+
 
 def _finish(o, m, bevel=0.0, seg=2, smooth=True):
     o.data.materials.append(m)
@@ -206,6 +220,7 @@ def sphere(r, loc, m, seg=24, rings=12, scale=(1, 1, 1)):
 
 def mesh_from(verts, faces, m, name="mesh", bevel=0.0, smooth=False):
     import bmesh
+
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
     bm = bmesh.new()
@@ -244,20 +259,31 @@ def window(loc, size, face, glass, frame, lit=None):
     thin = 0.04
     if face in ("+y", "-y"):
         s = 1 if face == "+y" else -1
-        P = [box((w, thin, h), (x, y + s * 0.01, z), pane, 0.0), box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z - h / 2), frame, 0.01),
-             box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z + h / 2), frame, 0.01), box((0.06, thin * 1.5, h), (x, y + s * 0.03, z), frame, 0.0),
-             box((0.06, thin * 1.5, h), (x - w / 2, y + s * 0.03, z), frame, 0.0), box((0.06, thin * 1.5, h), (x + w / 2, y + s * 0.03, z), frame, 0.0)]
+        P = [
+            box((w, thin, h), (x, y + s * 0.01, z), pane, 0.0),
+            box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z - h / 2), frame, 0.01),
+            box((w + 0.12, thin * 1.5, 0.08), (x, y + s * 0.03, z + h / 2), frame, 0.01),
+            box((0.06, thin * 1.5, h), (x, y + s * 0.03, z), frame, 0.0),
+            box((0.06, thin * 1.5, h), (x - w / 2, y + s * 0.03, z), frame, 0.0),
+            box((0.06, thin * 1.5, h), (x + w / 2, y + s * 0.03, z), frame, 0.0),
+        ]
     else:
         s = 1 if face == "+x" else -1
-        P = [box((thin, w, h), (x + s * 0.01, y, z), pane, 0.0), box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z - h / 2), frame, 0.01),
-             box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z + h / 2), frame, 0.01), box((thin * 1.5, 0.06, h), (x + s * 0.03, y, z), frame, 0.0),
-             box((thin * 1.5, 0.06, h), (x + s * 0.03, y - w / 2, z), frame, 0.0), box((thin * 1.5, 0.06, h), (x + s * 0.03, y + w / 2, z), frame, 0.0)]
+        P = [
+            box((thin, w, h), (x + s * 0.01, y, z), pane, 0.0),
+            box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z - h / 2), frame, 0.01),
+            box((thin * 1.5, w + 0.12, 0.08), (x + s * 0.03, y, z + h / 2), frame, 0.01),
+            box((thin * 1.5, 0.06, h), (x + s * 0.03, y, z), frame, 0.0),
+            box((thin * 1.5, 0.06, h), (x + s * 0.03, y - w / 2, z), frame, 0.0),
+            box((thin * 1.5, 0.06, h), (x + s * 0.03, y + w / 2, z), frame, 0.0),
+        ]
     return P
 
 
 def shell(scale, loc, m, thick=0.05, seg=32, rings=16, keep_below=0.0):
     """open bowl: the lower part of a scaled sphere (z < keep_below in unit space), solidified (boat hulls, bowls, pots)"""
     import bmesh
+
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=rings, radius=1, location=loc)
     o = bpy.context.object
     bm = bmesh.new()
@@ -273,8 +299,7 @@ def shell(scale, loc, m, thick=0.05, seg=32, rings=16, keep_below=0.0):
 
 
 def torus(R, r, loc, m, rot=(0, 0, 0), seg=32, mseg=10):
-    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=seg, minor_segments=mseg,
-                                     location=loc, rotation=rot)
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=seg, minor_segments=mseg, location=loc, rotation=rot)
     return _finish(bpy.context.object, m, 0)
 
 
@@ -309,6 +334,7 @@ def rod(p1, p2, r, m, seg=8, square=False):
 def lumps(n, center, spread, r, m, seed=1, flat=0.6):
     """a heap of n squashed spheres (coal, snow, rocks, sacks of grain)"""
     import random
+
     rnd = random.Random(seed)
     out = []
     cx, cy, cz = center
@@ -341,10 +367,8 @@ def _join(objs, name):
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
         for md in list(o.modifiers):
-            try:
+            with contextlib.suppress(Exception):  # a modifier Blender cannot apply is dropped with the join
                 bpy.ops.object.modifier_apply(modifier=md.name)
-            except Exception:
-                pass
         o.name = name
         return o
     bpy.ops.object.select_all(action="DESELECT")
@@ -355,10 +379,8 @@ def _join(objs, name):
     for o in objs:
         bpy.context.view_layer.objects.active = o
         for md in list(o.modifiers):
-            try:
+            with contextlib.suppress(Exception):  # a modifier Blender cannot apply is dropped with the join
                 bpy.ops.object.modifier_apply(modifier=md.name)
-            except Exception:
-                pass
     bpy.context.view_layer.objects.active = objs[0]
     for o in objs:
         o.select_set(True)
@@ -380,7 +402,7 @@ def floor_origin(o):
     o.matrix_world.identity()
     o.data.update()
     bpy.context.view_layer.update()
-    return (mx - mn)
+    return mx - mn
 
 
 def tris(o):
@@ -388,6 +410,7 @@ def tris(o):
 
 
 # ---------- export + catalog ----------
+
 
 def _bake(o):
     """modifiers applied, object transform baked into the mesh (and its shape keys), object at identity"""
@@ -431,7 +454,7 @@ def export(o, family, vid, meta):
             continue
         if p["pivot"] is not None:
             pv = Vector(p["pivot"])
-        else:                                   # default pivot: the part's bounding-box centre (wheels, rotors)
+        else:  # default pivot: the part's bounding-box centre (wheels, rotors)
             pts = [v.co for v in po.data.vertices]
             pv = Vector([(min(q[i] for q in pts) + max(q[i] for q in pts)) / 2 for i in range(3)])
         po.data.transform(Matrix.Translation(-pv), shape_keys=True)
@@ -453,8 +476,15 @@ def export(o, family, vid, meta):
             ex["kit_pitch"] = p["pitch"]
         for k_, v_ in ex.items():
             po[k_] = v_
-        parts.append({"name": p["name"], "kind": p["kind"], "group": p["group"], "range": [p["lo"], p["hi"]],
-                      **({"parent": next(q["name"] for q in PARTS if q["id"] == par)} if par else {})})
+        parts.append(
+            {
+                "name": p["name"],
+                "kind": p["kind"],
+                "group": p["group"],
+                "range": [p["lo"], p["hi"]],
+                **({"parent": next(q["name"] for q in PARTS if q["id"] == par)} if par else {}),
+            }
+        )
     if p_err := [p["name"] for p in PARTS if p["kind"] == "track" and p["id"] in nodes and not nodes[p["id"]].data.shape_keys]:
         raise ValueError(f"{vid}: track part without a 'roll' shape key: {p_err}")
     path = OUT / family / f"{vid}.glb"
@@ -463,13 +493,30 @@ def export(o, family, vid, meta):
     for x in allo:
         x.select_set(True)
     bpy.context.view_layer.objects.active = o
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, use_active_scene=True, export_apply=False,
-                              export_yup=True, export_materials="EXPORT", export_normals=True, export_extras=True, export_morph=True,
-                              export_morph_normal=False, export_animations=False,
-                              export_meshopt_compression_enable=True, export_meshopt_extension="EXT_meshopt_compression")
-    rec = {"name": f"blend/{vid}", "file": f"blend/{family}/{vid}.glb", "family": family,
-           "size": [round(size.x, 2), round(size.z, 2), round(size.y, 2)],  # w x h x d (kit Y-up)
-           "tris": sum(tris(x) for x in allo), "kb": round(path.stat().st_size / 1024, 1)}
+    bpy.ops.export_scene.gltf(
+        filepath=str(path),
+        export_format="GLB",
+        use_selection=True,
+        use_active_scene=True,
+        export_apply=False,
+        export_yup=True,
+        export_materials="EXPORT",
+        export_normals=True,
+        export_extras=True,
+        export_morph=True,
+        export_morph_normal=False,
+        export_animations=False,
+        export_meshopt_compression_enable=True,
+        export_meshopt_extension="EXT_meshopt_compression",
+    )
+    rec = {
+        "name": f"blend/{vid}",
+        "file": f"blend/{family}/{vid}.glb",
+        "family": family,
+        "size": [round(size.x, 2), round(size.z, 2), round(size.y, 2)],  # w x h x d (kit Y-up)
+        "tris": sum(tris(x) for x in allo),
+        "kb": round(path.stat().st_size / 1024, 1),
+    }
     if parts:
         rec["parts"] = parts
     rec.update(meta)
@@ -493,6 +540,7 @@ def write_catalog(family, recs, merge=False):
 
 
 # ---------- preview (EEVEE, reel-like sun + sky + AO) ----------
+
 
 def preview(o, png, res=480, sun_az=-35, sun_el=38, sky="#9fc4e8", warm="#ffe2b8", ground="#7a9a4a"):
     s = bpy.context.scene
@@ -547,6 +595,7 @@ def preview(o, png, res=480, sun_az=-35, sun_el=38, sky="#9fc4e8", warm="#ffe2b8
 def showcase(family, row=None):
     """import every GLB of a family into the 'Showcase' scene (a row per family) and show it in the open window"""
     import glob
+
     sc = bpy.data.scenes.get("Showcase") or bpy.data.scenes.new("Showcase")
     win = bpy.context.window
     if win:
@@ -595,6 +644,7 @@ def showcase(family, row=None):
 def lineup(family, png, per_row=8, res=(1800, 900)):
     """QA: every GLB of a family laid out in rows in scene 'Lineup', rendered once (EEVEE, sun + sky, AgX)"""
     import glob
+
     sc = bpy.data.scenes.get("Lineup") or bpy.data.scenes.new("Lineup")
     win = bpy.context.window
     if win:
@@ -610,7 +660,7 @@ def lineup(family, png, per_row=8, res=(1800, 900)):
     sizes = [max(max(o.dimensions) for o in g) for g in objs]
     cell = sorted(sizes)[len(sizes) // 2] * 1.25 + 0.5
     for i, g in enumerate(objs):
-        k = cell / max(sizes[i], 1e-3) if sizes[i] > cell * 1.6 else 1.0   # giants shrunk to fit their cell (QA only)
+        k = cell / max(sizes[i], 1e-3) if sizes[i] > cell * 1.6 else 1.0  # giants shrunk to fit their cell (QA only)
         for o in g:
             o.scale = [s * k for s in o.scale]
             o.location = ((i % per_row) * cell, -(i // per_row) * cell * 1.1, 0)
@@ -650,8 +700,6 @@ def argv():
 
 
 # ---------- reel-detail helpers (2026-12 quality pass) ----------
-import bmesh  # noqa: E402
-from mathutils import Matrix  # noqa: E402
 
 
 class Bm:
@@ -659,7 +707,7 @@ class Bm:
     b = Bm(); b.ico((x, y, z), r, mat); b.cone(...); o = b.obj('name')"""
 
     def __init__(self, route=True):
-        self.route = route      # False: a builder made for one part (its obj() is tagged with the open block), never split
+        self.route = route  # False: a builder made for one part (its obj() is tagged with the open block), never split
         self.bm = bmesh.new()
         self.mats = []
 
@@ -695,6 +743,7 @@ class Bm:
     @staticmethod
     def _mx(loc, scale=(1, 1, 1), rot=(0, 0, 0)):
         from mathutils import Euler
+
         return Matrix.Translation(loc) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((*scale, 1))
 
     def ico(self, loc, r, m, sub=1, scale=(1, 1, 1), rot=(0, 0, 0), smooth=True):
@@ -858,20 +907,23 @@ def driver_wheel(r, w, loc, m_paint, m_steel, m_hub, spokes=14, cw=True, crank=0
     x, y, z = loc
     side = 1 if y >= 0 else -1
     ring = lambda r0, r1, h: [(r0, -h / 2), (r1, -h / 2), (r1, h / 2), (r0, h / 2), (r0, -h / 2)]
-    P = [lathe(ring(r * 0.88, r, w), (x, y, z), m_steel, seg=48, rot=rot, cap=False),                       # tyre (open ring)
-         lathe(ring(r * 0.95, r * 1.06, w * 0.28), (x, y - side * w * 0.36, z), m_steel, seg=48, rot=rot, cap=False)]   # flange
-    P.append(torus(r * 0.86, r * 0.07, (x, y + side * w * 0.12, z), m_paint, rot=rot, seg=48, mseg=8))   # painted rim
+    P = [
+        lathe(ring(r * 0.88, r, w), (x, y, z), m_steel, seg=48, rot=rot, cap=False),  # tyre (open ring)
+        lathe(ring(r * 0.95, r * 1.06, w * 0.28), (x, y - side * w * 0.36, z), m_steel, seg=48, rot=rot, cap=False),
+    ]  # flange
+    P.append(torus(r * 0.86, r * 0.07, (x, y + side * w * 0.12, z), m_paint, rot=rot, seg=48, mseg=8))  # painted rim
     b = Bm()
     for i in range(spokes):
         a = 2 * math.pi * i / spokes + crank
         mid = (x + math.cos(a) * r * 0.5, y + side * w * 0.1, z + math.sin(a) * r * 0.5)
         b.cone(mid, r * 0.06, r * 0.035, r * 0.72, m_paint, seg=6, rot=(0, math.pi / 2 - a, 0))
-    if cw:   # counterweight opposite the crank
+    if cw:  # counterweight opposite the crank
         b.sector((x, y + side * w * 0.12, z), r * 0.26, r * 0.8, crank + math.pi - 0.75, crank + math.pi + 0.75, w * 0.5, m_paint, seg=14)
     P.append(b.obj("spokes"))
-    P.append(cyl(r * 0.24, w * 1.1, (x, y + side * w * 0.15, z), m_paint, rot=rot, seg=24, bevel=0.015))   # boss
-    P.append(lathe([(r * 0.13, 0), (r * 0.12, 0.04), (r * 0.08, 0.09), (0, 0.11)], (x, y + side * w * 0.7, z), m_hub,
-                   seg=20, rot=(-side * math.pi / 2, 0, 0)))                                         # hub cap
+    P.append(cyl(r * 0.24, w * 1.1, (x, y + side * w * 0.15, z), m_paint, rot=rot, seg=24, bevel=0.015))  # boss
+    P.append(
+        lathe([(r * 0.13, 0), (r * 0.12, 0.04), (r * 0.08, 0.09), (0, 0.11)], (x, y + side * w * 0.7, z), m_hub, seg=20, rot=(-side * math.pi / 2, 0, 0))
+    )  # hub cap
     if cw:
         px, pz = x + math.cos(crank) * r * 0.45, z + math.sin(crank) * r * 0.45
         P.append(cyl(r * 0.075, w * 0.9, (px, y + side * w * 0.5, pz), m_hub, rot=rot, seg=14, bevel=0.005))

@@ -2,6 +2,7 @@
 Reads every GLB of the family catalog and validates the part nodes (kit_* glTF extras): known kind, unit axis, sane
 ranges, wheel radius, track morph target; then the family rule: vehicles roll (wheel/track parts), buildings open
 (a door part), things/street with an obvious moving part have it. Prints one line per variant; exit 1 on a problem."""
+
 import json
 import math
 import struct
@@ -12,26 +13,69 @@ SKILL = Path(__file__).resolve().parent.parent
 KINDS = {"spin", "track", "hinge", "turn", "slide"}
 # thing (first id word) -> groups it must have (any one of each tuple)
 NEED = {
-    "tank": [("wheel",), ("track",), ("turret",), ("barrel",)], "car": [("wheel",), ("door",)], "van": [("wheel",), ("door",)],
-    "bus": [("wheel",), ("door",)], "bike": [("wheel",)], "loco": [("wheel",)], "tender": [("wheel",)], "coach": [("wheel",), ("door",)],
-    "plane": [("prop", "rotor"), ("wheel",)], "bomber": [("prop", "rotor"), ("wheel",)], "heli": [("rotor",)],
-    "field": [("wheel",), ("barrel",)], "warship": [("turret",), ("barrel",)], "boat": [("prop", "oar", "rudder")],
-    "house": [("door",)], "town": [("door",)], "supermarket": [("door",)], "shop": [("door",)], "cabin": [("door",)],
-    "barracks": [("door",)], "watchtower": [("door", "hatch")], "station": [("door",)], "hangar": [("door",)], "sentry": [("door",)],
-    "border": [("arm",)], "traffic": [], "mailbox": [("flap", "door", "lid")], "rail": [], "safe": [("door",)], "vault": [("door",)],
+    "tank": [("wheel",), ("track",), ("turret",), ("barrel",)],
+    "car": [("wheel",), ("door",)],
+    "van": [("wheel",), ("door",)],
+    "bus": [("wheel",), ("door",)],
+    "bike": [("wheel",)],
+    "loco": [("wheel",)],
+    "tender": [("wheel",)],
+    "coach": [("wheel",), ("door",)],
+    "plane": [("prop", "rotor"), ("wheel",)],
+    "bomber": [("prop", "rotor"), ("wheel",)],
+    "heli": [("rotor",)],
+    "field": [("wheel",), ("barrel",)],
+    "warship": [("turret",), ("barrel",)],
+    "boat": [("prop", "oar", "rudder")],
+    "house": [("door",)],
+    "town": [("door",)],
+    "supermarket": [("door",)],
+    "shop": [("door",)],
+    "cabin": [("door",)],
+    "barracks": [("door",)],
+    "watchtower": [("door", "hatch")],
+    "station": [("door",)],
+    "hangar": [("door",)],
+    "sentry": [("door",)],
+    "border": [("arm",)],
+    "traffic": [],
+    "mailbox": [("flap", "door", "lid")],
+    "rail": [],
+    "safe": [("door",)],
+    "vault": [("door",)],
     # things (first id word of the thing kind)
-    "deposit": [("door",)], "truck": [("wheel",), ("door",)], "tempo": [("wheel",)], "auto": [("wheel",)], "thela": [("wheel",)],
-    "shopping": [("wheel",)], "almirah": [("door",)], "fridge": [("door",)], "crates": [("lid",)], "gift": [("lid",)], "coffin": [("lid",)],
-    "ceiling": [("blade", "fan", "rotor")], "clock": [("hand",)], "wheel": [("wheel",)], "desk": [("drawer",)], "padlock": [("shackle",)],
-    "pooja": [("door",)], "maneki": [("arm",)], "kitchen": [("door", "drawer")], "vending": [("flap", "door")], "hospital": [("wheel",)],
-    "book": [("cover",)], "envelope": [("flap",)], "press": [("lever", "arm")], "bell": [("bell", "clapper")],
+    "deposit": [("door",)],
+    "truck": [("wheel",), ("door",)],
+    "tempo": [("wheel",)],
+    "auto": [("wheel",)],
+    "thela": [("wheel",)],
+    "shopping": [("wheel",)],
+    "almirah": [("door",)],
+    "fridge": [("door",)],
+    "crates": [("lid",)],
+    "gift": [("lid",)],
+    "coffin": [("lid",)],
+    "ceiling": [("blade", "fan", "rotor")],
+    "clock": [("hand",)],
+    "wheel": [("wheel",)],
+    "desk": [("drawer",)],
+    "padlock": [("shackle",)],
+    "pooja": [("door",)],
+    "maneki": [("arm",)],
+    "kitchen": [("door", "drawer")],
+    "vending": [("flap", "door")],
+    "hospital": [("wheel",)],
+    "book": [("cover",)],
+    "envelope": [("flap",)],
+    "press": [("lever", "arm")],
+    "bell": [("bell", "clapper")],
 }
 
 
 def glb_json(f):
     b = f.read_bytes()
     n = struct.unpack("<I", b[12:16])[0]
-    return json.loads(b[20:20 + n])
+    return json.loads(b[20 : 20 + n])
 
 
 def check(fam, strict=False):
@@ -66,7 +110,12 @@ def check(fam, strict=False):
         if strict and not groups and thing not in NEED:
             notes.append("no parts")
         bad += bool(notes)
-        print(("ok  " if not notes else "BAD ") + f"{r['name']:<40} " + " ".join(f"{g}x{n}" for g, n in sorted(groups.items())) + ("  " + "; ".join(notes) if notes else ""))
+        print(
+            ("ok  " if not notes else "BAD ")
+            + f"{r['name']:<40} "
+            + " ".join(f"{g}x{n}" for g, n in sorted(groups.items()))
+            + ("  " + "; ".join(notes) if notes else "")
+        )
     print(f"PARTS {fam} {'PASS' if not bad else 'FAIL'} ({bad} problems)")
     return bad
 

@@ -1,37 +1,84 @@
 """RAIL family: 4-4-0 steam locomotives (+ variants). Run:
 blender -b --factory-startup -P blender/gen_rail.py -- [--preview DIR]
 """
+
 import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-import lib  # noqa: E402
+import bpy
+import lib
 
 GOLD = dict(color="#d9a441", rough=0.28, metal=0.85)
 STEEL = dict(color="#b9bcc0", rough=0.3, metal=0.9)
-PEWTER = dict(color="#4b5057", rough=0.5, metal=0.35)       # weathered winter trim: dull, dark (no chrome mirroring the snow)
-LETTER_WINTER = dict(color="#8d9298", rough=0.55, metal=0.15)   # matte grey lettering on the black winter engine
+PEWTER = dict(color="#4b5057", rough=0.5, metal=0.35)  # weathered winter trim: dull, dark (no chrome mirroring the snow)
+LETTER_WINTER = dict(color="#8d9298", rough=0.55, metal=0.15)  # matte grey lettering on the black winter engine
 
 LOCOS = {
-    "loco_440_teal": dict(boiler="#1c7d8c", cab="#1c7d8c", wheel="#1c7d8c", frame="#202326", trim=GOLD, roof="#16191c",
-                          road="SAND CREEK", number="1",
-                          tags=["day", "golden", "station", "track"], what="teal 4-4-0 steam locomotive, gold bands and domes"),
-    "loco_440_red": dict(boiler="#25272b", cab="#b02a2a", wheel="#b02a2a", frame="#1d1f22", trim=GOLD, roof="#3a1210",
-                         road="RED ARROW LINE", number="1",
-                         tags=["day", "race", "track", "station"], what="black boiler, red cab and red wheels, gold trim"),
-    "loco_440_green": dict(boiler="#2c6b45", cab="#2c6b45", wheel="#a52a25", frame="#1d1f22", trim=GOLD, roof="#183d27",
-                           road="HILLTOP LINE", number="2",
-                           tags=["day", "countryside", "track"], what="green 'hilltop line' engine, red wheels, gold trim"),
-    "loco_440_snow": dict(boiler="#1e2023", cab="#33383f", wheel="#2b2e33", frame="#141518", trim=PEWTER, roof="#1c1f23",
-                          sand="#3a3f46", pilot="#3e2522", road="SNOW VALLEY", number="5", paint_rough=0.62, copper="#5e3d2e", letter=LETTER_WINTER,
-                          snow=True, tags=["snow", "winter", "dusk", "track"], what="black winter engine, snow on roof and boiler"),
+    "loco_440_teal": dict(
+        boiler="#1c7d8c",
+        cab="#1c7d8c",
+        wheel="#1c7d8c",
+        frame="#202326",
+        trim=GOLD,
+        roof="#16191c",
+        road="SAND CREEK",
+        number="1",
+        tags=["day", "golden", "station", "track"],
+        what="teal 4-4-0 steam locomotive, gold bands and domes",
+    ),
+    "loco_440_red": dict(
+        boiler="#25272b",
+        cab="#b02a2a",
+        wheel="#b02a2a",
+        frame="#1d1f22",
+        trim=GOLD,
+        roof="#3a1210",
+        road="RED ARROW LINE",
+        number="1",
+        tags=["day", "race", "track", "station"],
+        what="black boiler, red cab and red wheels, gold trim",
+    ),
+    "loco_440_green": dict(
+        boiler="#2c6b45",
+        cab="#2c6b45",
+        wheel="#a52a25",
+        frame="#1d1f22",
+        trim=GOLD,
+        roof="#183d27",
+        road="HILLTOP LINE",
+        number="2",
+        tags=["day", "countryside", "track"],
+        what="green 'hilltop line' engine, red wheels, gold trim",
+    ),
+    "loco_440_snow": dict(
+        boiler="#1e2023",
+        cab="#33383f",
+        wheel="#2b2e33",
+        frame="#141518",
+        trim=PEWTER,
+        roof="#1c1f23",
+        sand="#3a3f46",
+        pilot="#3e2522",
+        road="SNOW VALLEY",
+        number="5",
+        paint_rough=0.62,
+        copper="#5e3d2e",
+        letter=LETTER_WINTER,
+        snow=True,
+        tags=["snow", "winter", "dusk", "track"],
+        what="black winter engine, snow on roof and boiler",
+    ),
 }
 
 R90 = (0, math.pi / 2, 0)  # cylinder axis along X
-FONTS = ["C:/Windows/Fonts/SCHLBKB.TTF", "C:/Windows/Fonts/BOOKOSB.TTF", "C:/Windows/Fonts/georgiab.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"]
+FONTS = [
+    "C:/Windows/Fonts/SCHLBKB.TTF",
+    "C:/Windows/Fonts/BOOKOSB.TTF",
+    "C:/Windows/Fonts/georgiab.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+]
 
 
 def serif():
@@ -78,10 +125,8 @@ def arch_wall(y0, y1, x0, x1, z0, z1, wins, m):
     P = [b.obj("wall")]
     for xc, r, zsill, zsp in wins:
         k = 10
-        left = [(xc - r, zsp + r)] + [(xc + r * math.cos(a), zsp + r * math.sin(a)) for a in
-                                     [math.pi / 2 + (math.pi / 2) * i / k for i in range(k + 1)]]
-        right = [(xc + r, zsp + r)] + [(xc + r * math.cos(a), zsp + r * math.sin(a)) for a in
-                                      [math.pi / 2 - (math.pi / 2) * i / k for i in range(k + 1)]]
+        left = [(xc - r, zsp + r)] + [(xc + r * math.cos(a), zsp + r * math.sin(a)) for a in [math.pi / 2 + (math.pi / 2) * i / k for i in range(k + 1)]]
+        right = [(xc + r, zsp + r)] + [(xc + r * math.cos(a), zsp + r * math.sin(a)) for a in [math.pi / 2 - (math.pi / 2) * i / k for i in range(k + 1)]]
         P.append(prism_xz(left, y0, y1, m, "spandrel"))
         P.append(prism_xz(right, y0, y1, m, "spandrel"))
     return P
@@ -131,6 +176,7 @@ def icicles(pts, m, rnd, lmin=0.05, lmax=0.17, r=0.018, keep=0.72):
 def snow_rod(b, p, q, r, m, seg=12):
     """rounded snow ridge from p to q into a Bm (round tube; corners get spheres): coping rims, beam tops"""
     from mathutils import Vector
+
     a, c = Vector(p), Vector(q)
     d = c - a
     b.cone(tuple((a + c) / 2), r, r, d.length, m, seg=seg, rot=d.to_track_quat("Z", "Y").to_euler(), cap=False)
@@ -141,7 +187,7 @@ def rrect_path(x0, x1, y0, y1, z, rc, step=0.05):
     C = [(x1 - rc, y0 + rc, -math.pi / 2), (x1 - rc, y1 - rc, 0.0), (x0 + rc, y1 - rc, math.pi / 2), (x0 + rc, y0 + rc, math.pi)]
     out, s = [], 0.0
     for k, (cx, cy, a0) in enumerate(C):
-        for i in range(5):                                                       # quarter arc
+        for i in range(5):  # quarter arc
             a = a0 + (math.pi / 2) * i / 5
             out.append(((cx + rc * math.cos(a), cy + rc * math.sin(a), z), (math.cos(a), math.sin(a))))
         a = a0 + math.pi / 2
@@ -149,7 +195,7 @@ def rrect_path(x0, x1, y0, y1, z, rc, step=0.05):
         nx, ny, _ = C[(k + 1) % 4]
         q = (nx + rc * math.cos(a), ny + rc * math.sin(a))
         n = max(1, int(math.dist(p, q) / step))
-        for i in range(n):                                                       # straight run to the next corner
+        for i in range(n):  # straight run to the next corner
             t = i / n
             out.append(((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, z), (math.cos(a), math.sin(a))))
     res = []
@@ -168,13 +214,13 @@ def snow_roll(path, m, rnd, w=0.12, h=0.075, out=0.0, K=12):
     V, F, lip = [], [], []
     for pt, (nx, ny), s in path:
         f = 1 + 0.17 * math.sin(s * 4.3 + ph[0]) + 0.1 * math.sin(s * 9.7 + ph[1]) + 0.05 * math.sin(s * 21.0 + ph[2])
-        a, b = w * (1 + 0.5 * (f - 1)), h * f                                       # height wanders more than reach
+        a, b = w * (1 + 0.5 * (f - 1)), h * f  # height wanders more than reach
         cx, cy, cz = pt[0] + nx * out, pt[1] + ny * out, pt[2] + b * 0.3
         for k in range(K):
             th = 2 * math.pi * k / K
             u, v = math.cos(th), math.sin(th)
             if v < 0:
-                v *= 0.3 + 0.6 * max(0.0, u)                                        # flat seat inside, drooping lip outside
+                v *= 0.3 + 0.6 * max(0.0, u)  # flat seat inside, drooping lip outside
             V.append((cx + nx * a * u, cy + ny * a * u, cz + b * v))
         lip.append((cx + nx * a * 0.8, cy + ny * a * 0.8, cz - b * 0.5))
     n = len(path)
@@ -196,7 +242,7 @@ def loco(v):
     pr = v.get("paint_rough", 0.32)
     boiler, cab, wheelm = M(v["boiler"], pr, 0.25), M(darken(v["cab"], 0.76), pr, 0.25), M(v["wheel"], 0.4, 0.2)
     frame, roof, trim = M(v["frame"], 0.55, 0.3), M(v["roof"], 0.62, 0.15), M(**v["trim"])
-    black, steel, glass = M("#141517", 0.42, 0.35), M(**STEEL), M("#0f151b", 0.12, 0.3)     # dark cab glass (no sky-white disc)
+    black, steel, _glass = M("#141517", 0.42, 0.35), M(**STEEL), M("#0f151b", 0.12, 0.3)  # dark cab glass (no sky-white disc)
     letter = M(**v.get("letter", v["trim"]))
     smoke = M(v.get("smoke", "#17181b"), 0.38, 0.45)
     copper = M(v.get("copper", "#c4683c"), 0.3, 0.85)
@@ -204,10 +250,10 @@ def loco(v):
     red = M(v.get("pilot", "#6e211c"), 0.42, 0.1)
     sand = M(v.get("sand", "#ecd9a6"), 0.34, 0.12)
     inside = M("#0b0c0f", 0.92)
-    plate = M(darken(v["cab"], 0.7), 0.62, 0.2)          # satin: no clear-coat sky veil on the big flat front
+    plate = M(darken(v["cab"], 0.7), 0.62, 0.2)  # satin: no clear-coat sky veil on the big flat front
     rnd = __import__("random").Random(5)
     P = []
-    BZ, BR = 1.8, 0.6            # boiler centre height + radius
+    BZ, BR = 1.8, 0.6  # boiler centre height + radius
     # ---- frame, running boards, buffer beams ----
     P.append(lib.box((6.3, 1.1, 0.24), (0.45, 0, 0.9), frame, 0.03))
     for y in (-1, 1):
@@ -224,7 +270,7 @@ def loco(v):
     for x in (-0.7, -0.05, 0.6, 1.25, 1.9, 2.55):
         P.append(lib.cyl(BR + 0.012, 0.045, (x, 0, BZ), trim, rot=R90, seg=48, bevel=0.006))
     P.append(ring_x(-0.86 + 0.02, BZ, BR + 0.01, 40, 0.018, boiler))
-    P.append(lib.box((0.9, 1.25, 0.9), (-1.25, 0, 1.45), boiler, 0.08))          # firebox (inside the cab)
+    P.append(lib.box((0.9, 1.25, 0.9), (-1.25, 0, 1.45), boiler, 0.08))  # firebox (inside the cab)
     # ---- smokebox: black barrel, rivet rings, door with hinges, number plate ----
     P.append(lib.cyl(BR + 0.05, 0.95, (3.3, 0, BZ), smoke, rot=R90, seg=48, bevel=0.02))
     P.append(ring_x(2.88, BZ, BR + 0.055, 44, 0.02, smoke))
@@ -237,8 +283,15 @@ def loco(v):
     P.append(lib.box((0.025, 0.42, 0.16), (3.93, 0, BZ - 0.38), trim, 0.02))
     # ---- stack: tall, straight, flared cap with a gold ring, clear of the headlamp ----
     sz = BZ + BR - 0.04
-    P.append(lib.lathe([(0.26, 0), (0.22, 0.05), (0.18, 0.12), (0.17, 0.92), (0.2, 1.03), (0.27, 1.16), (0.28, 1.24),
-                        (0.24, 1.26), (0.2, 1.18), (0.15, 0.7)], (3.3, 0, sz), smoke, seg=36, cap=False))
+    P.append(
+        lib.lathe(
+            [(0.26, 0), (0.22, 0.05), (0.18, 0.12), (0.17, 0.92), (0.2, 1.03), (0.27, 1.16), (0.28, 1.24), (0.24, 1.26), (0.2, 1.18), (0.15, 0.7)],
+            (3.3, 0, sz),
+            smoke,
+            seg=36,
+            cap=False,
+        )
+    )
     P.append(lib.torus(0.275, 0.025, (3.3, 0, sz + 1.2), trim, seg=36, mseg=6))
     P.append(lib.torus(0.18, 0.022, (3.3, 0, sz + 0.9), trim, seg=28, mseg=6))
     # ---- sand dome (hero prop, mid boiler): cream body, gold saddle, gold bands, gold lid rim, hinged lid ----
@@ -249,8 +302,8 @@ def loco(v):
         P.append(lib.lathe(_ring(0.35, 0.377, hb), (sx, 0, s0 + zb), trim, seg=40, cap=False))
     P.append(lib.lathe([(0.25, 0.9), (0.275, 0.91), (0.275, 0.955), (0.25, 0.965)], (sx, 0, s0), trim, seg=40, cap=False))
     P.append(lib.lathe([(0.25, 0.95), (0.24, 0.975), (0.15, 0.995), (0, 1.0)], (sx, 0, s0), sand, seg=40))
-    P.append(lib.torus(0.05, 0.012, (sx, 0, s0 + 1.01), trim, rot=RY, seg=14, mseg=5))       # lid ring handle
-    P.append(box1((0.08, 0.14, 0.04), (sx - 0.26, 0, s0 + 0.95), trim, 0.01))                # lid hinge
+    P.append(lib.torus(0.05, 0.012, (sx, 0, s0 + 1.01), trim, rot=RY, seg=14, mseg=5))  # lid ring handle
+    P.append(box1((0.08, 0.14, 0.04), (sx - 0.26, 0, s0 + 0.95), trim, 0.01))  # lid hinge
     # ---- steam dome: boiler paint, gold base ring and gold cap ----
     tx_, t0 = 0.35, BZ + BR - 0.17
     P.append(lib.lathe([(0.4, 0), (0.38, 0.05), (0.33, 0.13), (0.31, 0.19), (0.305, 0.22)], (tx_, 0, t0), trim, seg=40, cap=False))
@@ -262,26 +315,40 @@ def loco(v):
     for y in (-0.2, 0.2):
         P.append(lib.box((0.06, 0.05, 0.42), (bx, y, BZ + BR + 0.17), trim, 0.01))
     P.append(lib.box((0.08, 0.46, 0.05), (bx, 0, BZ + BR + 0.38), trim, 0.01))
-    P.append(lib.lathe([(0.0, 0.38), (0.04, 0.37), (0.08, 0.33), (0.1, 0.24), (0.12, 0.13), (0.16, 0.05), (0.17, 0.0), (0.15, 0.0), (0.1, 0.1), (0.07, 0.3)],
-                       (bx, 0, BZ + BR - 0.02), trim, seg=32, cap=False))
+    P.append(
+        lib.lathe(
+            [(0.0, 0.38), (0.04, 0.37), (0.08, 0.33), (0.1, 0.24), (0.12, 0.13), (0.16, 0.05), (0.17, 0.0), (0.15, 0.0), (0.1, 0.1), (0.07, 0.3)],
+            (bx, 0, BZ + BR - 0.02),
+            trim,
+            seg=32,
+            cap=False,
+        )
+    )
     # ---- whistle ----
     P.append(lib.lathe([(0.04, 0), (0.04, 0.22), (0.06, 0.25), (0.06, 0.38), (0.035, 0.42), (0, 0.44)], (-0.6, 0, BZ + BR - 0.03), trim, seg=16))
     # ---- copper sand pipes: two parallel per side, from the sand-dome saddle down the boiler flank to the rail ahead
     #      of the front driver; gold clamps on the boiler ----
     for s in (-1, 1):
         for dx in (0.0, 0.085):
-            pts = [(1.6 + dx, s * 0.43, 2.22), (1.52 + dx, s * 0.585, 2.0), (1.43 + dx, s * 0.632, 1.75),
-                   (1.33 + dx, s * 0.6, 1.45), (1.22 + dx, s * 0.635, 1.12), (1.12 + dx, s * 0.655, 0.6), (1.06 + dx, s * 0.69, 0.2)]
+            pts = [
+                (1.6 + dx, s * 0.43, 2.22),
+                (1.52 + dx, s * 0.585, 2.0),
+                (1.43 + dx, s * 0.632, 1.75),
+                (1.33 + dx, s * 0.6, 1.45),
+                (1.22 + dx, s * 0.635, 1.12),
+                (1.12 + dx, s * 0.655, 0.6),
+                (1.06 + dx, s * 0.69, 0.2),
+            ]
             P.append(lib.pipe(pts, 0.021, copper, seg=8, res=5))
-            P.append(lib.cyl(0.03, 0.06, (1.06 + dx, s * 0.69, 0.17), copper, seg=10, bevel=0.004))     # nozzle
-        P.append(box1((0.2, 0.05, 0.05), (1.47, s * 0.64, 1.77), trim, 0.01, rot=(0, 0.35, 0)))        # clamp
-        P.append(box1((0.2, 0.05, 0.05), (1.27, s * 0.645, 1.2), frame, 0.01))                        # running-board bracket
+            P.append(lib.cyl(0.03, 0.06, (1.06 + dx, s * 0.69, 0.17), copper, seg=10, bevel=0.004))  # nozzle
+        P.append(box1((0.2, 0.05, 0.05), (1.47, s * 0.64, 1.77), trim, 0.01, rot=(0, 0.35, 0)))  # clamp
+        P.append(box1((0.2, 0.05, 0.05), (1.27, s * 0.645, 1.2), frame, 0.01))  # running-board bracket
     # ---- headlamp: box lamp on its own bracket at the smokebox front, ahead of the stack ----
     lx, lz = 3.86, 2.72
-    P.append(box1((0.2, 0.32, 0.08), (3.68, 0, 2.47), frame, 0.015))                                  # saddle on the smokebox
-    P.append(box1((0.56, 0.38, 0.04), (3.86, 0, 2.5), frame, 0.01))                                   # platform
+    P.append(box1((0.2, 0.32, 0.08), (3.68, 0, 2.47), frame, 0.015))  # saddle on the smokebox
+    P.append(box1((0.56, 0.38, 0.04), (3.86, 0, 2.5), frame, 0.01))  # platform
     for y in (-0.15, 0.15):
-        P.append(lib.rod((4.08, y, 2.48), (3.9, y, 2.12), 0.02, frame, square=True))                  # struts to the door ring
+        P.append(lib.rod((4.08, y, 2.48), (3.9, y, 2.12), 0.02, frame, square=True))  # struts to the door ring
     P.append(lib.box((0.46, 0.4, 0.42), (lx, 0, lz), cab, 0.04))
     P.append(box1((0.5, 0.44, 0.04), (lx, 0, lz + 0.23), trim, 0.01))
     P.append(box1((0.48, 0.42, 0.03), (lx, 0, lz - 0.205), trim, 0.008))
@@ -290,7 +357,7 @@ def loco(v):
     P.append(lib.cyl(0.05, 0.14, (lx - 0.08, 0, lz + 0.31), black, seg=12, bevel=0.005))
     P.append(lib.cyl(0.08, 0.03, (lx - 0.08, 0, lz + 0.395), black, seg=12, bevel=0.005))
     for s in (-1, 1):
-        P.append(box1((0.2, 0.012, 0.14), (lx + 0.04, s * 0.205, lz), trim, 0.0))                     # side number plates
+        P.append(box1((0.2, 0.012, 0.14), (lx + 0.04, s * 0.205, lz), trim, 0.0))  # side number plates
     # ---- handrails on stanchions (both sides) + front rail ----
     for y in (-1, 1):
         P.append(lib.rod((-0.8, y * 0.7, BZ + 0.22), (3.55, y * 0.73, BZ + 0.22), 0.016, trim))
@@ -303,23 +370,24 @@ def loco(v):
         for x in (2.3, 3.26):
             P.append(lib.cyl(0.285, 0.06, (x, y * 0.82, 1.0), trim, rot=R90, seg=36, bevel=0.008))
             P.append(ring_x(x + (0.035 if x > 3 else -0.035), 1.0, 0.24, 12, 0.014, trim, cy=y * 0.82))
-        P.append(lib.lathe([(0.27, 0), (0.265, 0.03), (0.24, 0.06), (0.17, 0.095), (0.08, 0.11), (0, 0.113)], (3.29, y * 0.82, 1.0),
-                           trim, seg=36, rot=R90))                                                   # domed gold front head
+        P.append(
+            lib.lathe([(0.27, 0), (0.265, 0.03), (0.24, 0.06), (0.17, 0.095), (0.08, 0.11), (0, 0.113)], (3.29, y * 0.82, 1.0), trim, seg=36, rot=R90)
+        )  # domed gold front head
         P.append(lib.sphere(0.03, (3.405, y * 0.82, 1.0), trim, 12, 6))
         P.append(lib.box((0.8, 0.34, 0.36), (2.78, y * 0.78, 1.42), cab, 0.05))
         P.append(lib.box((0.82, 0.36, 0.04), (2.78, y * 0.78, 1.61), trim, 0.01))
-        P.append(lib.box((1.1, 0.05, 0.05), (1.75, y * 0.95, 1.07), steel, 0.01))       # crosshead guides
+        P.append(lib.box((1.1, 0.05, 0.05), (1.75, y * 0.95, 1.07), steel, 0.01))  # crosshead guides
         P.append(lib.box((1.1, 0.05, 0.05), (1.75, y * 0.95, 0.93), steel, 0.01))
     # ---- cab: tall, boiler paint, real arched openings with gold surrounds, dark interior, arched roof, numeral ----
-    CXR, CXF, CZ, CT, CY = -2.78, -0.83, 1.15, 3.1, 0.95       # rear, front, floor, eave, half width
+    CXR, CXF, CZ, CT, CY = -2.78, -0.83, 1.15, 3.1, 0.95  # rear, front, floor, eave, half width
     CX = (CXR + CXF) / 2
     wins = [(-2.3, 0.3, 2.05, 2.58), (-1.42, 0.3, 2.05, 2.58)]
     b = lib.Bm()
-    b.cube((CX, 0, (CZ + CT) / 2), (CXF - CXR - 0.12, 2 * CY - 0.3, CT - CZ - 0.08), inside)        # dark interior
-    for s in (-1, 1):                                                                                 # rear posts (open back)
+    b.cube((CX, 0, (CZ + CT) / 2), (CXF - CXR - 0.12, 2 * CY - 0.3, CT - CZ - 0.08), inside)  # dark interior
+    for s in (-1, 1):  # rear posts (open back)
         b.cube((CXR + 0.03, s * (CY - 0.16), (CZ + CT) / 2), (0.06, 0.32, CT - CZ), cab)
-    b.cube((CXR + 0.03, 0, CT - 0.21), (0.06, 2 * CY, 0.42), cab)                                    # rear header
-    b.cube((CXF - 0.03, 0, (CZ + CT) / 2), (0.06, 2 * CY, CT - CZ), plate)                             # spectacle plate
+    b.cube((CXR + 0.03, 0, CT - 0.21), (0.06, 2 * CY, 0.42), cab)  # rear header
+    b.cube((CXF - 0.03, 0, (CZ + CT) / 2), (0.06, 2 * CY, CT - CZ), plate)  # spectacle plate
     P.append(b.obj("cabbox"))
     for s in (-1, 1):
         P += arch_wall(s * (CY - 0.06), s * CY, CXR, CXF, CZ, CT, wins, cab)
@@ -334,29 +402,30 @@ def loco(v):
             P.append(box1((0.022, 0.012, pz1 - pz0), (x, yy, (pz0 + pz1) / 2), trim, 0.0))
             for z in (pz0, pz1):
                 P.append(lib.sphere(0.028, (x, yy, z), trim, 10, 6, scale=(1, 0.5, 1)))
-        P.append(text_mesh(v.get("number", "1"), (CX, s * (CY + 0.012), 1.58), 1.25, (math.pi / 2, 0, 0 if s < 0 else math.pi),
-                           letter, depth=0.012, font=serif()))
-        for x in (CXR + 0.035, CXF - 0.035):                                                          # corner rivet rows
+        P.append(
+            text_mesh(v.get("number", "1"), (CX, s * (CY + 0.012), 1.58), 1.25, (math.pi / 2, 0, 0 if s < 0 else math.pi), letter, depth=0.012, font=serif())
+        )
+        for x in (CXR + 0.035, CXF - 0.035):  # corner rivet rows
             P.append(rivets((x, s * (CY + 0.002), CZ + 0.08), (x, s * (CY + 0.002), CT - 0.08), 14, 0.016, cab, normal=(0, s, 0)))
-        P.append(box1((CXF - CXR + 0.02, 0.05, 0.06), (CX, s * (CY + 0.012), CZ + 0.03), frame, 0.01))   # bottom sill
+        P.append(box1((CXF - CXR + 0.02, 0.05, 0.06), (CX, s * (CY + 0.012), CZ + 0.03), frame, 0.01))  # bottom sill
         P.append(rivets((CXR + 0.1, s * (CY + 0.037), CZ + 0.03), (CXF - 0.1, s * (CY + 0.037), CZ + 0.03), 12, 0.014, frame, normal=(0, s, 0)))
     # front spectacle plate: round windows in gold rings
     for y in (-0.5, 0.5):
-        P.append(lib.cyl(0.19, 0.02, (CXF + 0.005, y, 2.62), inside, rot=R90, seg=24, bevel=0))     # dark porthole (no sky glare)
+        P.append(lib.cyl(0.19, 0.02, (CXF + 0.005, y, 2.62), inside, rot=R90, seg=24, bevel=0))  # dark porthole (no sky glare)
         P.append(lib.torus(0.2, 0.024, (CXF + 0.012, y, 2.62), trim, rot=R90, seg=24, mseg=6))
-    for s in (-1, 1):                                                                                 # corner beads
+    for s in (-1, 1):  # corner beads
         for x in (CXR, CXF):
             P.append(box1((0.05, 0.05, CT - CZ), (x, s * CY, (CZ + CT) / 2), cab, 0.018))
-        P.append(box1((CXF - CXR + 0.04, 0.06, 0.07), (CX, s * (CY + 0.005), CT - 0.035), cab, 0.02))   # eave rail
+        P.append(box1((CXF - CXR + 0.04, 0.06, 0.07), (CX, s * (CY + 0.005), CT - 0.035), cab, 0.02))  # eave rail
     # roof: dark arched shell overhanging the sides, gold drip rails, gold eave edges, vent hatch
     RW, RISE = 1.1, 0.2
     ro, rtop = arch_roof(CXR - 0.075, CXF + 0.05, RW, CT - 0.04, RISE, 0.05, roof)
     P.append(ro)
     for s in (-1, 1):
-        P.append(lib.rod((CXR - 0.075, s * RW, CT - 0.045), (CXF + 0.05, s * RW, CT - 0.045), 0.018, trim))   # eave edge
+        P.append(lib.rod((CXR - 0.075, s * RW, CT - 0.045), (CXF + 0.05, s * RW, CT - 0.045), 0.018, trim))  # eave edge
         yd = s * 0.98
         zd = CT - 0.04 + RISE * (1 - (yd / RW) ** 2)
-        P.append(lib.rod((CXR - 0.03, yd, zd + 0.012), (CXF + 0.02, yd, zd + 0.012), 0.014, trim))        # drip rail
+        P.append(lib.rod((CXR - 0.03, yd, zd + 0.012), (CXF + 0.02, yd, zd + 0.012), 0.014, trim))  # drip rail
     crown = CT - 0.04 + RISE
     P.append(box1((0.5, 0.4, 0.1), (CX, 0, crown + 0.05), roof, 0.02))
     P.append(box1((0.56, 0.46, 0.03), (CX, 0, crown + 0.11), trim, 0.008))
@@ -378,15 +447,15 @@ def loco(v):
         rot = (0, math.atan2(xb - xa, zb - za) + math.pi, 0)
         b.cube(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (0.045, 0.03, d), red, rot=rot)
     P.append(b.obj("slats"))
-    P.append(box1((0.09, 1.98, 0.07), (3.82, 0, 0.8), red, 0.015))                                     # top rail
+    P.append(box1((0.09, 1.98, 0.07), (3.82, 0, 0.8), red, 0.015))  # top rail
     P.append(box1((0.1, 2.0, 0.02), (3.82, 0, 0.84), trim, 0.004))
     mids = [((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2) for (xa, ya, za), (xb, yb, zb) in zip(tops, bots)]
     for chain, rr in ((bots, 0.03), (mids, 0.02)):
         for p, q in ((chain[0], chain[NS // 2]), (chain[NS // 2], chain[-1])):
             P.append(lib.rod(p, q, rr, red, square=True))
-    P.append(lib.rod((4.31, 0, 0.15), (3.86, 0, 0.8), 0.03, red, square=True))                           # nose post
+    P.append(lib.rod((4.31, 0, 0.15), (3.86, 0, 0.8), 0.03, red, square=True))  # nose post
     P.append(lib.sphere(0.045, (4.32, 0, 0.16), trim, 12, 6))
-    P.append(box1((0.3, 0.14, 0.14), (3.92, 0, 0.98), black, 0.02))                                 # coupler
+    P.append(box1((0.3, 0.14, 0.14), (3.92, 0, 0.98), black, 0.02))  # coupler
     P.append(lib.cyl(0.02, 0.2, (3.98, 0, 1.0), steel, seg=10, bevel=0))
     # ---- wheels: drivers with counterweights + truck wheels, rods ----
     for y in (-0.8, 0.8):
@@ -399,12 +468,12 @@ def loco(v):
         cx0, cz0 = -1.28 + math.cos(ph) * 0.3, 0.66 + math.sin(ph) * 0.3
         cx1 = 0.32 + math.cos(ph) * 0.3
         yr = y + s * 0.17
-        P.append(lib.box((cx1 - cx0 + 0.2, 0.04, 0.1), ((cx0 + cx1) / 2, yr, cz0), steel, 0.02))      # coupling rod
-        P.append(lib.rod((cx1, yr + s * 0.04, cz0), (2.25, yr + s * 0.04, 1.0), 0.045, steel, square=True))   # main rod
+        P.append(lib.box((cx1 - cx0 + 0.2, 0.04, 0.1), ((cx0 + cx1) / 2, yr, cz0), steel, 0.02))  # coupling rod
+        P.append(lib.rod((cx1, yr + s * 0.04, cz0), (2.25, yr + s * 0.04, 1.0), 0.045, steel, square=True))  # main rod
         for x in (cx0, cx1):
             P.append(lib.cyl(0.07, 0.07, (x, yr + s * 0.07, cz0), trim, rot=(math.pi / 2, 0, 0), seg=16, bevel=0.01))
-        P.append(lib.box((0.22, 0.1, 0.16), (2.22, yr + s * 0.02, 1.0), steel, 0.02))     # crosshead
-    for x in (2.35, 3.05):                                                                   # truck axles + frame
+        P.append(lib.box((0.22, 0.1, 0.16), (2.22, yr + s * 0.02, 1.0), steel, 0.02))  # crosshead
+    for x in (2.35, 3.05):  # truck axles + frame
         P.append(lib.rod((x, -0.75, 0.31), (x, 0.75, 0.31), 0.04, black, seg=10))
     for s in (-1, 1):
         P.append(box1((1.05, 0.06, 0.12), (2.7, s * 0.6, 0.42), frame, 0.015))
@@ -421,12 +490,15 @@ def loco(v):
         P.append(box1((0.56, 0.46, 0.06), (CX, 0, crown + 0.15), snow, 0.025))
         pts = [(x, s * (RW + 0.005), CT - 0.06) for s in (-1, 1) for x in [CXR + 0.02 + i * 0.13 for i in range(15)]]
         P.append(icicles(pts, ice, rnd, 0.05, 0.2, 0.017))
+
         # boiler + smokebox blankets (continuous caps that meet the barrel at their borders)
         def cap(R, t, xa, xb, yw):
             def fz(x, y):
                 e = max(0.0, min(1.0, (x - xa) / 0.25, (xb - x) / 0.25))
-                return BZ + math.sqrt(max(0.0, R * R - y * y)) + t * max(0.0, 1 - (y / yw) ** 2) ** 0.8 * e ** 0.6
+                return BZ + math.sqrt(max(0.0, R * R - y * y)) + t * max(0.0, 1 - (y / yw) ** 2) ** 0.8 * e**0.6
+
             return snow_cap(fz, xa, xb, -yw, yw, 28, 10, snow)
+
         P.append(cap(BR + 0.014, 0.1, -0.82, 2.78, 0.44))
         P.append(cap(BR + 0.052, 0.08, 2.84, 3.74, 0.46))
         # running boards, valve chests, pilot beam, lamp, cab sills: rounded snow rolls + icicles under the edges
@@ -444,8 +516,8 @@ def loco(v):
 
 
 # ---------------- rolling-stock helpers (tender + coaches): one wheelset / truck vocabulary for both ----------------
-RY = (math.pi / 2, 0, 0)     # axis along Y (wheels, axles, rings seen from the side)
-RX = (0, math.pi / 2, 0)     # axis along X
+RY = (math.pi / 2, 0, 0)  # axis along Y (wheels, axles, rings seen from the side)
+RX = (0, math.pi / 2, 0)  # axis along X
 
 
 def box1(size, loc, m, bevel=0.02, rot=(0, 0, 0)):
@@ -459,6 +531,7 @@ def box1(size, loc, m, bevel=0.02, rot=(0, 0, 0)):
 def rivets(p1, p2, n, r, m, normal=(0, 0, 1)):
     """light rivet row (6-sided domes, a quarter of lib.rivet_row's triangles)"""
     from mathutils import Vector
+
     b = lib.Bm()
     q = Vector(normal).to_track_quat("Z", "Y").to_euler()
     for i in range(n):
@@ -472,7 +545,7 @@ def _ring(r0, r1, h):
 
 def darken(h, k):
     h = h.lstrip("#")
-    return "#" + "".join(f"{min(255, int(int(h[i:i + 2], 16) * k)):02x}" for i in (0, 2, 4))
+    return "#" + "".join(f"{min(255, int(int(h[i : i + 2], 16) * k)):02x}" for i in (0, 2, 4))
 
 
 def car_wheel(r, w, loc, paint, tyre, hub, spokes=9, disc=False, bolt=None, seg=28):
@@ -480,25 +553,34 @@ def car_wheel(r, w, loc, paint, tyre, hub, spokes=9, disc=False, bolt=None, seg=
     wheels) or a dished 'paper' disc with two bolt circles (coach). No hub cap: the axle runs on into a journal box."""
     x, y, z = loc
     s = 1 if y >= 0 else -1
-    P = [lib.lathe(_ring(r * 0.86, r, w), (x, y, z), tyre, seg=seg, rot=RY, cap=False),
-         lib.lathe(_ring(r * 0.95, r * 1.07, w * 0.3), (x, y - s * w * 0.35, z), tyre, seg=seg, rot=RY, cap=False),
-         lib.torus(r * 0.845, r * 0.06, (x, y + s * w * 0.12, z), paint, rot=RY, seg=seg, mseg=5)]
+    P = [
+        lib.lathe(_ring(r * 0.86, r, w), (x, y, z), tyre, seg=seg, rot=RY, cap=False),
+        lib.lathe(_ring(r * 0.95, r * 1.07, w * 0.3), (x, y - s * w * 0.35, z), tyre, seg=seg, rot=RY, cap=False),
+        lib.torus(r * 0.845, r * 0.06, (x, y + s * w * 0.12, z), paint, rot=RY, seg=seg, mseg=5),
+    ]
     b = lib.Bm()
     if disc:
         b.cone((x, y + s * w * 0.05, z), r * 0.86, r * 0.86, w * 0.36, paint, seg=seg, rot=RY)
-        b.cone((x, y + s * w * 0.22, z), r * 0.5, r * 0.46, w * 0.12, paint, seg=seg, rot=RY)      # raised centre plate
+        b.cone((x, y + s * w * 0.22, z), r * 0.5, r * 0.46, w * 0.12, paint, seg=seg, rot=RY)  # raised centre plate
         for n, rr in ((10, 0.68), (6, 0.33)):
             for i in range(n):
                 a = 2 * math.pi * (i + 0.5) / n
-                b.uvs((x + math.cos(a) * r * rr, y + s * w * (0.24 if rr < 0.5 else 0.2), z + math.sin(a) * r * rr), 0.022,
-                      bolt or hub, seg=6, rings=3, scale=(1, 1, 0.6), rot=RY)
+                b.uvs(
+                    (x + math.cos(a) * r * rr, y + s * w * (0.24 if rr < 0.5 else 0.2), z + math.sin(a) * r * rr),
+                    0.022,
+                    bolt or hub,
+                    seg=6,
+                    rings=3,
+                    scale=(1, 1, 0.6),
+                    rot=RY,
+                )
     else:
         for i in range(spokes):
             a = 2 * math.pi * i / spokes
             mid = (x + math.cos(a) * r * 0.5, y + s * w * 0.1, z + math.sin(a) * r * 0.5)
             b.cone(mid, r * 0.07, r * 0.042, r * 0.72, paint, seg=6, rot=(0, math.pi / 2 - a, 0))
-    b.cone((x, y + s * w * 0.2, z), r * 0.24, r * 0.21, w * 1.15, paint, seg=18, rot=RY)          # boss
-    b.cone((x, y + s * w * 0.8, z), r * 0.12, r * 0.08, w * 0.25, hub, seg=14, rot=RY)            # bright axle end
+    b.cone((x, y + s * w * 0.2, z), r * 0.24, r * 0.21, w * 1.15, paint, seg=18, rot=RY)  # boss
+    b.cone((x, y + s * w * 0.8, z), r * 0.12, r * 0.08, w * 0.25, hub, seg=14, rot=RY)  # bright axle end
     P.append(b.obj("wheelparts"))
     return P
 
@@ -510,9 +592,11 @@ def coil(x, y, z0, z1, R, m, n=4):
 
 def journal_box(x, s, z, body, lid, hinge):
     """axle box at the frame side (y = s*0.94): dark iron lid with a small dull-brass hinge pin, ribs"""
-    P = [box1((0.21, 0.15, 0.22), (x, s * 0.94, z), body, 0.025),
-         box1((0.15, 0.03, 0.15), (x, s * 1.02, z - 0.01), lid, 0.01),
-         lib.cyl(0.016, 0.1, (x, s * 1.03, z + 0.075), hinge, rot=RX, seg=10, bevel=0)]
+    P = [
+        box1((0.21, 0.15, 0.22), (x, s * 0.94, z), body, 0.025),
+        box1((0.15, 0.03, 0.15), (x, s * 1.02, z - 0.01), lid, 0.01),
+        lib.cyl(0.016, 0.1, (x, s * 1.03, z + 0.075), hinge, rot=RX, seg=10, bevel=0),
+    ]
     b = lib.Bm()
     for dx in (-0.06, 0.06):
         b.cube((x + dx, s * 0.94, z + 0.115), (0.025, 0.13, 0.02), body)
@@ -527,7 +611,7 @@ def wheelsets(tx, dx, r, paint, tyre, hub, iron, steel, disc):
         for s in (-1, 1):
             P += car_wheel(r, 0.1, (wx, s * 0.78, r), paint, tyre, hub, disc=disc, bolt=steel)
             P += journal_box(wx, s, r, iron, lid, brass)
-        P.append(lib.rod((wx, -0.95, r), (wx, 0.95, r), 0.045, iron, seg=12))                     # axle
+        P.append(lib.rod((wx, -0.95, r), (wx, 0.95, r), 0.045, iron, seg=12))  # axle
         # brake shoe on the outer side of each wheel + brake beam across
         ox = wx + (0.36 if wx > tx else -0.36)
         for s in (-1, 1):
@@ -543,23 +627,23 @@ def archbar_truck(tx, mt):
     P = wheelsets(tx, dx, r, mt["paint"], mt["tyre"], mt["hub"], mt["iron"], mt["steel"], disc=False)
     for s in (-1, 1):
         y = s * 0.955
-        P.append(box1((2 * dx + 0.26, 0.05, 0.055), (tx, y, r + 0.14), mt["iron"], 0.012))       # top arch bar
+        P.append(box1((2 * dx + 0.26, 0.05, 0.055), (tx, y, r + 0.14), mt["iron"], 0.012))  # top arch bar
         pts = [(tx - dx - 0.1, r - 0.12), (tx - 0.2, 0.12), (tx + 0.2, 0.12), (tx + dx + 0.1, r - 0.12)]
-        for (xa, za), (xb, zb) in zip(pts, pts[1:]):                                                  # inverted arch bar
+        for (xa, za), (xb, zb) in zip(pts, pts[1:]):  # inverted arch bar
             P.append(lib.rod((xa, y, za), (xb, y, zb), 0.026, mt["iron"], square=True))
         P.append(lib.rod((tx - dx + 0.1, y, r - 0.12), (tx + dx - 0.1, y, r - 0.12), 0.02, mt["iron"], square=True))  # tie bar
-        for cx in (tx - 0.17, tx + 0.17):                                                             # columns
+        for cx in (tx - 0.17, tx + 0.17):  # columns
             P.append(box1((0.055, 0.06, 0.36), (cx, y, 0.29), mt["iron"], 0.01))
         for cx in (tx - 0.065, tx + 0.065):
             P += coil(cx, y, 0.13, 0.31, 0.05, mt["steel"], n=4)
-        P.append(box1((0.3, 0.16, 0.09), (tx, y - s * 0.02, 0.355), mt["frame"], 0.015))          # bolster end
-        for cx in (tx - 0.17, tx + 0.17):                                                             # bolt heads
+        P.append(box1((0.3, 0.16, 0.09), (tx, y - s * 0.02, 0.355), mt["frame"], 0.015))  # bolster end
+        for cx in (tx - 0.17, tx + 0.17):  # bolt heads
             P.append(lib.sphere(0.022, (cx, y + s * 0.035, r + 0.14), mt["iron"], 8, 4))
-    P.append(box1((0.22, 1.72, 0.1), (tx, 0, 0.36), mt["frame"], 0.02))                           # truck bolster
-    P.append(lib.cyl(0.2, 0.36, (tx, 0, 0.59), mt["frame"], seg=20, bevel=0.015))                    # centre plate
-    P.append(box1((0.3, 1.74, 0.1), (tx, 0, 0.77), mt["frame"], 0.02))                            # body bolster
+    P.append(box1((0.22, 1.72, 0.1), (tx, 0, 0.36), mt["frame"], 0.02))  # truck bolster
+    P.append(lib.cyl(0.2, 0.36, (tx, 0, 0.59), mt["frame"], seg=20, bevel=0.015))  # centre plate
+    P.append(box1((0.3, 1.74, 0.1), (tx, 0, 0.77), mt["frame"], 0.02))  # body bolster
     for s in (-1, 1):
-        P.append(box1((0.14, 0.12, 0.2), (tx, s * 0.6, 0.62), mt["frame"], 0.015))                # side bearings
+        P.append(box1((0.14, 0.12, 0.2), (tx, s * 0.6, 0.62), mt["frame"], 0.015))  # side bearings
     return P
 
 
@@ -571,35 +655,36 @@ def passenger_truck(tx, mt):
     b = lib.Bm()
     for s in (-1, 1):
         y = s * 0.95
-        P.append(box1((2 * dx + 0.42, 0.11, 0.16), (tx, y, 0.56), mt["wood"], 0.025))            # wooden side frame
-        for wx in (tx - dx, tx + dx):                                                                 # pedestal jaws
+        P.append(box1((2 * dx + 0.42, 0.11, 0.16), (tx, y, 0.56), mt["wood"], 0.025))  # wooden side frame
+        for wx in (tx - dx, tx + dx):  # pedestal jaws
             for jx in (-0.125, 0.125):
                 b.cube((wx + jx, y, 0.37), (0.035, 0.12, 0.34), mt["iron"])
-        P.append(rivets((tx - dx - 0.15, y + s * 0.056, 0.6), (tx + dx + 0.15, y + s * 0.056, 0.6), 10, 0.016,
-                               mt["iron"], normal=(0, s, 0)))
+        P.append(rivets((tx - dx - 0.15, y + s * 0.056, 0.6), (tx + dx + 0.15, y + s * 0.056, 0.6), 10, 0.016, mt["iron"], normal=(0, s, 0)))
         pts = [(tx - dx, 0.2), (tx - dx + 0.16, 0.12), (tx + dx - 0.16, 0.12), (tx + dx, 0.2)]
-        for (xa, za), (xb, zb) in zip(pts, pts[1:]):                                                  # equalizer bar
+        for (xa, za), (xb, zb) in zip(pts, pts[1:]):  # equalizer bar
             P.append(lib.rod((xa, y, za), (xb, y, zb), 0.026, mt["iron"], square=True))
-        for cx in (tx - 0.24, tx + 0.24):                                                             # equalizer springs
+        for cx in (tx - 0.24, tx + 0.24):  # equalizer springs
             P += coil(cx, y, 0.15, 0.47, 0.05, mt["steel"], n=5)
-        for R in (0.15, 0.12, 0.09):                                                                  # elliptic springs
+        for R in (0.15, 0.12, 0.09):  # elliptic springs
             o = lib.torus(R, 0.02, (tx, y, 0.31), mt["steel"], rot=RY, seg=20, mseg=5)
             o.scale = (1, 1, 0.42)
             P.append(o)
-        P.append(box1((0.16, 0.12, 0.05), (tx, y, 0.22), mt["iron"], 0.01))                     # spring seat
+        P.append(box1((0.16, 0.12, 0.05), (tx, y, 0.22), mt["iron"], 0.01))  # spring seat
         P.append(box1((0.16, 0.12, 0.05), (tx, y, 0.4), mt["iron"], 0.01))
     P.append(b.obj("jaws"))
-    P.append(box1((0.36, 1.84, 0.05), (tx, 0, 0.2), mt["iron"], 0.01))                            # spring plank
-    P.append(box1((0.24, 2.0, 0.1), (tx, 0, 0.47), mt["wood"], 0.02))                             # truck bolster
-    P.append(lib.cyl(0.2, 0.34, (tx, 0, 0.67), mt["iron"], seg=20, bevel=0.015))                     # centre plate
+    P.append(box1((0.36, 1.84, 0.05), (tx, 0, 0.2), mt["iron"], 0.01))  # spring plank
+    P.append(box1((0.24, 2.0, 0.1), (tx, 0, 0.47), mt["wood"], 0.02))  # truck bolster
+    P.append(lib.cyl(0.2, 0.34, (tx, 0, 0.67), mt["iron"], seg=20, bevel=0.015))  # centre plate
     return P
 
 
 def coupler(x, s, z, iron, steel):
     """link-and-pin drawhead pointing s (+1 = +X): body, mouth, pin, short link"""
-    P = [box1((0.12, 0.2, 0.15), (x + s * 0.06, 0, z), iron, 0.025),
-         box1((0.03, 0.12, 0.08), (x + s * 0.125, 0, z), M_dark(), 0.0),
-         lib.cyl(0.018, 0.24, (x + s * 0.06, 0, z + 0.02), steel, seg=10, bevel=0)]
+    P = [
+        box1((0.12, 0.2, 0.15), (x + s * 0.06, 0, z), iron, 0.025),
+        box1((0.03, 0.12, 0.08), (x + s * 0.125, 0, z), M_dark(), 0.0),
+        lib.cyl(0.018, 0.24, (x + s * 0.06, 0, z + 0.02), steel, seg=10, bevel=0),
+    ]
     o = lib.torus(0.045, 0.014, (x + s * 0.1, 0, z), steel, seg=16, mseg=6)
     o.scale = (1.3, 0.8, 1)
     P.append(o)
@@ -650,21 +735,21 @@ def tender(v):
     hose = M("#1a1a1a", 0.8)
     mt = dict(paint=M(v["wheel"], 0.4, 0.2), tyre=M("#141517", 0.42, 0.35), hub=trim, iron=iron, steel=steel, frame=frame)
     P = []
-    X0, X1, TW, Z0, Z1 = -1.68, 1.52, 0.93, 1.04, 2.02          # tank box
+    X0, X1, TW, Z0, Z1 = -1.68, 1.52, 0.93, 1.04, 2.02  # tank box
     XC = (X0 + X1) / 2
     # ---- underframe: deck, riveted sills, red end beams, steps, couplers ----
     P.append(lib.box((3.5, 1.9, 0.2), (0, 0, 0.92), frame, 0.03))
     for s in (-1, 1):
         P.append(rivets((-1.6, s * 0.955, 0.92), (1.6, s * 0.955, 0.92), 22, 0.022, frame, normal=(0, s, 0)))
-        P.append(lib.box((0.12, 2.0, 0.3), (s * 1.76, 0, 0.9), red, 0.03))                          # end beams
+        P.append(lib.box((0.12, 2.0, 0.3), (s * 1.76, 0, 0.9), red, 0.03))  # end beams
         P.append(rivets((s * 1.825, -0.85, 0.98), (s * 1.825, 0.85, 0.98), 9, 0.02, red, normal=(s, 0, 0)))
         P += coupler(s * 1.8, s, 0.86, iron, steel)
-        for t in (-1, 1):                                                                             # stirrup steps
+        for t in (-1, 1):  # stirrup steps
             sx, sy = s * 1.8, t * 0.92
             P.append(lib.rod((sx - 0.1, sy, 0.78), (sx - 0.1, sy, 0.44), 0.016, iron, square=True))
             P.append(lib.rod((sx + 0.1, sy, 0.78), (sx + 0.1, sy, 0.44), 0.016, iron, square=True))
             P.append(box1((0.24, 0.13, 0.035), (sx, sy, 0.44), iron, 0.008))
-    P.append(box1((0.22, 1.84, 0.03), (1.64, 0, 1.035), steel, 0.006))                          # fireman's apron
+    P.append(box1((0.22, 1.84, 0.03), (1.64, 0, 1.035), steel, 0.006))  # fireman's apron
     # ---- tank: rounded body, gold bands top + bottom, rivet seams ----
     P.append(lib.box((X1 - X0, 2 * TW, Z1 - Z0), (XC, 0, (Z0 + Z1) / 2), body, 0.07))
     for z in (1.1, 1.955):
@@ -689,14 +774,12 @@ def tender(v):
             for z in (pz0, pz1):
                 P.append(lib.sphere(0.03, (x, yy, z), trim, 10, 6, scale=(1, 0.5, 1)))
         rot = (math.pi / 2, 0, 0 if s < 0 else math.pi)
-        P.append(text_mesh(v.get("road", "SAND CREEK"), (XC, s * (TW + 0.012), 1.63), 0.42, rot, letter, depth=0.01,
-                           font=serif(), fit=px1 - px0 - 0.3, res=2))
-        P.append(box1((1.1, 0.012, 0.016), (XC, yy, 1.47), trim, 0.0))                              # underline rule
+        P.append(text_mesh(v.get("road", "SAND CREEK"), (XC, s * (TW + 0.012), 1.63), 0.42, rot, letter, depth=0.01, font=serif(), fit=px1 - px0 - 0.3, res=2))
+        P.append(box1((1.1, 0.012, 0.016), (XC, yy, 1.47), trim, 0.0))  # underline rule
         for dx in (-0.62, 0.62):
             P.append(lib.sphere(0.022, (XC + dx, yy, 1.47), trim, 10, 6, scale=(1, 0.5, 1)))
-        P.append(text_mesh("No. " + v.get("number", "1"), (XC, s * (TW + 0.012), 1.35), 0.3, rot, letter, depth=0.01,
-                           font=serif()))
-    xr = X0 - 0.008                                                                                  # rear-sheet gold panel
+        P.append(text_mesh("No. " + v.get("number", "1"), (XC, s * (TW + 0.012), 1.35), 0.3, rot, letter, depth=0.01, font=serif()))
+    xr = X0 - 0.008  # rear-sheet gold panel
     for z in (1.24, 1.82):
         P.append(box1((0.016, 0.98, 0.022), (xr, -0.26, z), trim, 0.0))
     for y in (-0.75, 0.23):
@@ -704,14 +787,15 @@ def tender(v):
     for y in (-0.75, 0.23):
         for z in (1.24, 1.82):
             P.append(lib.sphere(0.03, (xr, y, z), trim, 10, 6, scale=(0.5, 1, 1)))
-    P.append(text_mesh(v.get("number", "1"), (X0 - 0.012, -0.26, 1.53), 0.62, (math.pi / 2, 0, -math.pi / 2), letter,
-                       depth=0.01, font=serif()))
-    for x, s in ((X0, -1), (X1, 1)):                                                                 # end-face rivets
-        for z in ((1.15, 1.91) if s < 0 else (1.15,)):
+    P.append(text_mesh(v.get("number", "1"), (X0 - 0.012, -0.26, 1.53), 0.62, (math.pi / 2, 0, -math.pi / 2), letter, depth=0.01, font=serif()))
+    for x, s in ((X0, -1), (X1, 1)):  # end-face rivets
+        for z in (1.15, 1.91) if s < 0 else (1.15,):
             P.append(rivets((x + s * 0.004, -TW + 0.12, z), (x + s * 0.004, TW - 0.12, z), 16, 0.017, body, normal=(s, 0, 0)))
+
     # ---- flared coping round the top + gold rim; the top is a recessed deck ----
     def loop(dx, z):
         return [(X0 - dx, -TW - dx, z), (X1 + dx, -TW - dx, z), (X1 + dx, TW + dx, z), (X0 - dx, TW + dx, z)]
+
     V = loop(0.006, 1.965) + loop(0.085, 2.16) + loop(0.055, 2.16) + loop(-0.025, 1.965)
     F = []
     for a, b2 in ((0, 4), (4, 8), (8, 12), (12, 0)):
@@ -727,31 +811,45 @@ def tender(v):
     # ---- coal well (front) behind a bulkhead; heap of faceted lumps ----
     P.append(box1((0.05, 2 * TW - 0.02, 0.13), (0.02, 0, 2.085), body, 0.012))
     import random
+
     rnd = random.Random(11)
 
     def heap(x, y):
         u = ((x - 0.8) / 0.78) ** 2 + (y / 0.9) ** 2
         return 2.04 + 0.42 * max(0.0, 1 - u) ** 0.55 + 0.015 * math.sin(9 * x) * math.cos(7 * y)
+
     b = lib.Bm()
     b.grid(heap, 0.05, X1 - 0.02, -TW + 0.02, TW - 0.02, 16, 14, coalbed)
     for i in range(470):
         x, y = rnd.uniform(0.07, X1 - 0.06), rnd.uniform(-TW + 0.06, TW - 0.06)
         rr = rnd.uniform(0.032, 0.07)
-        b.ico((x, y, heap(x, y) + rr * 0.25), rr, coalm if i % 3 else coalm2, sub=0,
-              scale=(1, rnd.uniform(0.75, 1.1), rnd.uniform(0.6, 0.9)),
-              rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3)), smooth=False)
+        b.ico(
+            (x, y, heap(x, y) + rr * 0.25),
+            rr,
+            coalm if i % 3 else coalm2,
+            sub=0,
+            scale=(1, rnd.uniform(0.75, 1.1), rnd.uniform(0.6, 0.9)),
+            rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3)),
+            smooth=False,
+        )
     P.append(b.obj("coal"))
     # coal gate in the front sheet, gold framed; two tank valves; hoses to the engine
     P.append(box1((0.03, 0.6, 0.34), (X1 + 0.006, 0, 1.78), M_dark(), 0.0))
-    P.append(box1((0.16, 0.7, 0.03), (X1 + 0.07, 0, 1.6), steel, 0.008))                            # shovel plate
+    P.append(box1((0.16, 0.7, 0.03), (X1 + 0.07, 0, 1.6), steel, 0.008))  # shovel plate
     for k in range(3):
         P.append(box1((0.03, 0.03, 0.05), (X1 + 0.12, -0.3 + 0.3 * k, 1.57), iron, 0.0))
     b = lib.Bm()
     for i in range(16):
         x, y = rnd.uniform(X1 + 0.0, X1 + 0.12), rnd.uniform(-0.26, 0.26)
         rr = rnd.uniform(0.04, 0.07)
-        b.ico((x, y, 1.62 + rr * 0.5 + max(0, 0.12 - (x - X1)) * 0.6), rr, coalm, sub=0,
-              rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3)), smooth=False)
+        b.ico(
+            (x, y, 1.62 + rr * 0.5 + max(0, 0.12 - (x - X1)) * 0.6),
+            rr,
+            coalm,
+            sub=0,
+            rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3)),
+            smooth=False,
+        )
     P.append(b.obj("coalspill"))
     for z in (1.6, 1.96):
         P.append(box1((0.03, 0.66, 0.035), (X1 + 0.012, 0, z), trim, 0.006))
@@ -761,7 +859,7 @@ def tender(v):
         P.append(lib.cyl(0.05, 0.1, (X1 + 0.05, s * 0.56, 1.3), trim, rot=RX, seg=14, bevel=0.008))
         P.append(lib.torus(0.07, 0.012, (X1 + 0.11, s * 0.56, 1.3), trim, rot=RX, seg=16, mseg=5))
         P.append(lib.pipe([(X1 + 0.1, s * 0.56, 1.24), (X1 + 0.2, s * 0.6, 1.08), (1.78, s * 0.5, 0.98), (1.9, s * 0.42, 0.94)], 0.035, hose))
-        P.append(lib.rod((X1 + 0.03, s * 0.98, 1.22), (X1 + 0.03, s * 0.98, 1.88), 0.016, trim))     # grab irons
+        P.append(lib.rod((X1 + 0.03, s * 0.98, 1.22), (X1 + 0.03, s * 0.98, 1.88), 0.016, trim))  # grab irons
         for z in (1.25, 1.85):
             P.append(lib.rod((X1 - 0.04, s * 0.98, z), (X1 + 0.04, s * 0.98, z), 0.012, trim))
     # brake staff + wheel at the front corner
@@ -772,8 +870,8 @@ def tender(v):
         a = 2 * math.pi * i / 5
         P.append(lib.rod((bx, by, 2.22), (bx + math.cos(a) * 0.14, by + math.sin(a) * 0.14, 2.22), 0.011, iron))
     P.append(lib.sphere(0.035, (bx, by, 2.24), trim, 12, 6))
-    P.append(lib.cyl(0.06, 0.05, (bx, by, 1.12), iron, seg=14, bevel=0.008))                          # ratchet
-    P.append(box1((0.14, 0.05, 0.05), (bx - 0.07, by, 1.9), iron, 0.01))                            # staff bracket
+    P.append(lib.cyl(0.06, 0.05, (bx, by, 1.12), iron, seg=14, bevel=0.008))  # ratchet
+    P.append(box1((0.14, 0.05, 0.05), (bx - 0.07, by, 1.9), iron, 0.01))  # staff bracket
     # ---- rear deck: water filler hatch, tool boxes, back-up lamp ----
     hx = -0.72
     P.append(lib.cyl(0.27, 0.1, (hx, 0, 2.07), body, seg=32, bevel=0.015))
@@ -788,8 +886,8 @@ def tender(v):
         P.append(box1((0.46, 0.54, 0.05), (tx_, ty, 2.285), frame, 0.018))
         P.append(box1((0.44, 0.52, 0.02), (tx_, ty, 2.04), trim, 0.004))
         for hy in (-0.14, 0.14):
-            P.append(box1((0.06, 0.05, 0.08), (tx_ - 0.22, ty + hy, 2.25), trim, 0.008))           # hinges
-        P.append(box1((0.04, 0.06, 0.1), (tx_ + 0.225, ty, 2.24), trim, 0.008))                     # hasp
+            P.append(box1((0.06, 0.05, 0.08), (tx_ - 0.22, ty + hy, 2.25), trim, 0.008))  # hinges
+        P.append(box1((0.04, 0.06, 0.1), (tx_ + 0.225, ty, 2.24), trim, 0.008))  # hasp
     lx = X0 + 0.16
     P.append(box1((0.2, 0.2, 0.22), (lx, 0, 2.15), iron, 0.03))
     P.append(box1((0.24, 0.24, 0.03), (lx, 0, 2.275), trim, 0.008))
@@ -814,28 +912,26 @@ def tender(v):
     if v.get("snow"):
         sn, ice = M("#eef3f8", 0.72), M("#cfe4f2", 0.15)
         # soft blanket over the coal (dark lumps peek through), deck blanket inside the coping, rounded rim rolls
-        P.append(snow_cap(lambda x, y: heap(x, y) + 0.045 * max(0.0, 1 - (abs(y) / TW) ** 8), 0.05, X1 - 0.02,
-                          -TW + 0.02, TW - 0.02, 18, 14, sn))
+        P.append(snow_cap(lambda x, y: heap(x, y) + 0.045 * max(0.0, 1 - (abs(y) / TW) ** 8), 0.05, X1 - 0.02, -TW + 0.02, TW - 0.02, 18, 14, sn))
         P.append(lib.box((0.02 - X0 - 0.03, 2 * TW - 0.04, 0.12), ((X0 + 0.02) / 2, 0, 2.06), sn, 0.05))
         # coping: one soft, uneven roll riding the rim all round, overhanging the outside in a drooping lip
-        ro, lip = snow_roll(rrect_path(X0 - 0.075, X1 + 0.075, -TW - 0.075, TW + 0.075, 2.17, 0.1, 0.05), sn, rnd,
-                            w=0.095, h=0.11, out=-0.01)
+        ro, lip = snow_roll(rrect_path(X0 - 0.075, X1 + 0.075, -TW - 0.075, TW + 0.075, 2.17, 0.1, 0.05), sn, rnd, w=0.095, h=0.11, out=-0.01)
         P.append(ro)
         b = lib.Bm()
-        for s in (-1, 1):                                                                             # end beams, steps
+        for s in (-1, 1):  # end beams, steps
             snow_rod(b, (s * 1.76, -0.98, 1.075), (s * 1.76, 0.98, 1.075), 0.05, sn)
             for t in (-1, 1):
                 b.uvs((s * 1.76, t * 0.98, 1.075), 0.05, sn, seg=10, rings=5)
                 b.cube((s * 1.8, t * 0.92, 0.47), (0.22, 0.12, 0.03), sn)
                 b.uvs((s * 1.8, t * 0.92, 0.47), 0.06, sn, seg=10, rings=5, scale=(1.8, 1.0, 0.4))
-            b.uvs((-1.36, s * 0.58, 2.31), 0.3, sn, seg=16, rings=8, scale=(0.82, 0.98, 0.22))     # tool box caps
-            for tx in (-1.05, 1.05):                                                                  # truck tops
+            b.uvs((-1.36, s * 0.58, 2.31), 0.3, sn, seg=16, rings=8, scale=(0.82, 0.98, 0.22))  # tool box caps
+            for tx in (-1.05, 1.05):  # truck tops
                 snow_rod(b, (tx - 0.53, s * 0.955, 0.5), (tx + 0.53, s * 0.955, 0.5), 0.032, sn, seg=10)
                 for ex in (tx - 0.53, tx + 0.53):
                     b.uvs((ex, s * 0.955, 0.5), 0.032, sn, seg=8, rings=4)
-        b.uvs((hx, 0, 2.2), 0.3, sn, seg=16, rings=8, scale=(1, 1, 0.25))                           # hatch cap
-        b.uvs((lx, 0, 2.29), 0.14, sn, seg=12, rings=6, scale=(1, 1, 0.35))                         # lamp cap
-        b.uvs((1.64, 0, 1.05), 0.12, sn, seg=14, rings=6, scale=(0.95, 7.2, 0.3))                   # drift on the front deck
+        b.uvs((hx, 0, 2.2), 0.3, sn, seg=16, rings=8, scale=(1, 1, 0.25))  # hatch cap
+        b.uvs((lx, 0, 2.29), 0.14, sn, seg=12, rings=6, scale=(1, 1, 0.35))  # lamp cap
+        b.uvs((1.64, 0, 1.05), 0.12, sn, seg=14, rings=6, scale=(0.95, 7.2, 0.3))  # drift on the front deck
         P.append(b.obj("snowrolls"))
         # icicles: from the coping lip (uneven, with gaps), under the end beams and the frame sills
         pts = [q for i, q in enumerate(lip) if i % 2 == 0]
@@ -860,13 +956,13 @@ def coach(c):
     wood = M("#8a6744", 0.84)
     iron, steel = M("#17181b", 0.45, 0.45), M("#3b3f45", 0.38, 0.85)
     glass = M("#4f6a80", 0.06, 0.8)
-    glass_lo, glass_hi = M("#2b3d4e", 0.06, 0.8), M("#6d8ca6", 0.05, 0.8)     # day glass: dark lower sash, sky-lit upper sash
+    glass_lo, glass_hi = M("#2b3d4e", 0.06, 0.8), M("#6d8ca6", 0.05, 0.8)  # day glass: dark lower sash, sky-lit upper sash
     groove = M(darken(c["body"], 0.3), 0.9)
     board = M(darken(c["body"], 0.38), 0.5, 0.05)
     LIT = c.get("lit")
-    lit = M("#ffe0a0", 0.35, emit="#ffc867", strength=1.25) if LIT else glass       # warm interior: mid band
+    lit = M("#ffe0a0", 0.35, emit="#ffc867", strength=1.25) if LIT else glass  # warm interior: mid band
     litlo, lithi = M("#e8a85c", 0.5, emit="#e88a3c", strength=0.75), M("#f4cf90", 0.4, emit="#f0b060", strength=0.95)
-    deckm = M("#cf9d5a", 0.45, emit="#d39048", strength=0.55) if LIT else glass_hi   # clerestory: dimmer than the windows
+    deckm = M("#cf9d5a", 0.45, emit="#d39048", strength=0.55) if LIT else glass_hi  # clerestory: dimmer than the windows
     seat = M("#3a2016", 0.8)
 
     def endpane(b, x, y, z, w, h, s):
@@ -881,11 +977,11 @@ def coach(c):
             b.cube((x, y, z0 + h * (f0 + f1) / 2), (0.012, w, h * (f1 - f0)), mm)
         b.cube((x + s * 0.007, y, z0 + h * 0.13), (0.006, w, h * 0.26), seat)
         b.cube((x + s * 0.008, y, z0 + h * 0.27), (0.006, w, 0.018), seat)
+
     lampm = M("#fff1c4", 0.2, emit="#ffc46b", strength=3.0 if LIT else 2.5)
-    mt = dict(paint=M(c.get("wheel", "#2a2c31"), 0.42, 0.3), tyre=M("#141517", 0.42, 0.35), hub=trim, iron=iron,
-              steel=steel, wood=bdark)
+    mt = dict(paint=M(c.get("wheel", "#2a2c31"), 0.42, 0.3), tyre=M("#141517", 0.42, 0.35), hub=trim, iron=iron, steel=steel, wood=bdark)
     P = []
-    BX, BW, Z0, Z1 = 2.8, 1.0, 1.02, 2.86              # body half-length, half-width, bottom, top
+    BX, BW, Z0, Z1 = 2.8, 1.0, 1.02, 2.86  # body half-length, half-width, bottom, top
     # ---- underframe, truss rods + queen posts, underbody box ----
     P.append(box1((2 * BX + 0.1, 1.9, 0.16), (0, 0, 0.94), iron, 0.02))
     for s in (-1, 1):
@@ -895,14 +991,13 @@ def coach(c):
             P.append(lib.rod((xa, y, za), (xb, y, zb), 0.02, iron))
         for x in (-0.85, 0.85):
             P.append(lib.rod((x, y, 0.86), (x, y, 0.49), 0.03, iron, square=True))
-        P.append(lib.lathe([(0.0, -0.13), (0.03, -0.12), (0.045, -0.08), (0.045, 0.08), (0.03, 0.12), (0.0, 0.13)], (0, y, 0.5),
-                           iron, seg=12, rot=RX))
+        P.append(lib.lathe([(0.0, -0.13), (0.03, -0.12), (0.045, -0.08), (0.045, 0.08), (0.03, 0.12), (0.0, 0.13)], (0, y, 0.5), iron, seg=12, rot=RX))
     P.append(box1((0.9, 0.7, 0.26), (0, 0, 0.72), iron, 0.03))
     P.append(box1((0.94, 0.74, 0.03), (0, 0, 0.86), bdark, 0.006))
     # ---- car body: box, planked wainscot, mouldings, gold pinstripes ----
     P.append(lib.box((2 * BX, 2 * BW, Z1 - Z0), (0, 0, (Z0 + Z1) / 2), body, 0.04))
     b = lib.Bm()
-    for s in (-1, 1):                                                         # board joints: matte dark shadow lines
+    for s in (-1, 1):  # board joints: matte dark shadow lines
         y = s * (BW + 0.002)
         x = -BX + 0.14
         while x < BX - 0.1:
@@ -910,7 +1005,7 @@ def coach(c):
             x += 0.11
     P.append(b.obj("planks"))
     for z, h, k in ((1.07, 0.07, 0.06), (1.87, 0.07, 0.07), (2.6, 0.045, 0.05), (2.84, 0.06, 0.12)):
-        P.append(box1((2 * BX + k, 2 * BW + k, h), (0, 0, z), bdark, 0.012))                      # sill, belt, top rail, cornice
+        P.append(box1((2 * BX + k, 2 * BW + k, h), (0, 0, z), bdark, 0.012))  # sill, belt, top rail, cornice
     for z in (1.815, 1.135):
         P.append(box1((2 * BX - 0.08, 2 * BW + 0.02, 0.016), (0, 0, z), trim, 0.0))
     # ---- side windows: sash frames, meeting rail, sill + brackets, header; pilasters between ----
@@ -920,12 +1015,12 @@ def coach(c):
         yf = s * BW
         for i in range(NW):
             x = (i - (NW - 1) / 2) * PITCH
-            if LIT:      # interior glow in three bands (ceiling, lamp-lit middle, dim lower) + seat backs in silhouette
+            if LIT:  # interior glow in three bands (ceiling, lamp-lit middle, dim lower) + seat backs in silhouette
                 for z0w, z1w, mm in ((1.96, 2.2, litlo), (2.2, 2.42, lit), (2.42, 2.48, lithi)):
                     b.cube((x, yf + s * 0.004, (z0w + z1w) / 2), (0.36, 0.012, z1w - z0w), mm)
-                b.cube((x, yf + s * 0.011, 2.015), (0.36, 0.006, 0.11), seat)                       # bench backs
+                b.cube((x, yf + s * 0.011, 2.015), (0.36, 0.006, 0.11), seat)  # bench backs
                 b.cube((x, yf + s * 0.012, 2.075), (0.36, 0.006, 0.018), seat)
-                if (i + (s > 0)) % 3 == 1:                                                        # a passenger
+                if (i + (s > 0)) % 3 == 1:  # a passenger
                     px = x + (0.07 if i % 2 else -0.07)
                     b.sector((px, yf + s * 0.012, 2.07), 0.004, 0.085, 0.0, math.pi, 0.006, seat, seg=10)
                     b.sector((px, yf + s * 0.012, 2.21), 0.004, 0.048, 0.0, 2 * math.pi, 0.006, seat, seg=14)
@@ -936,26 +1031,37 @@ def coach(c):
                 b.cube((x + dx, yf + s * 0.012, 2.22), (0.04, 0.022, 0.56), sash)
             for z in (1.955, 2.485, 2.3):
                 b.cube((x, yf + s * 0.012, z), (0.38, 0.022, 0.035 if z != 2.3 else 0.028), sash)
-            b.cube((x, yf + s * 0.016, 2.39), (0.012, 0.014, 0.17), sash)                            # upper muntin
+            b.cube((x, yf + s * 0.016, 2.39), (0.012, 0.014, 0.17), sash)  # upper muntin
             for dx in (-0.15, 0.15):
-                b.cube((x + dx, yf + s * 0.03, 1.895), (0.03, 0.04, 0.05), bdark)                    # sill brackets
+                b.cube((x + dx, yf + s * 0.03, 1.895), (0.03, 0.04, 0.05), bdark)  # sill brackets
             if i < NW - 1:
-                b.cube((x + PITCH / 2, yf + s * 0.012, 2.22), (0.075, 0.025, 0.6), bdark)            # pilaster
-                b.cube((x + PITCH / 2, yf + s * 0.026, 2.22), (0.02, 0.006, 0.44), trim)             # gold line on it
+                b.cube((x + PITCH / 2, yf + s * 0.012, 2.22), (0.075, 0.025, 0.6), bdark)  # pilaster
+                b.cube((x + PITCH / 2, yf + s * 0.026, 2.22), (0.02, 0.006, 0.44), trim)  # gold line on it
         for i in range(NW):
             x = (i - (NW - 1) / 2) * PITCH
-            P.append(box1((0.48, 0.07, 0.04), (x, yf + s * 0.03, 1.93), sash, 0.01))              # sill
-            P.append(box1((0.48, 0.05, 0.07), (x, yf + s * 0.022, 2.535), bdark, 0.012))          # header
-            P.append(box1((0.12, 0.03, 0.035), (x, yf + s * 0.05, 2.57), trim, 0.006))            # keystone
+            P.append(box1((0.48, 0.07, 0.04), (x, yf + s * 0.03, 1.93), sash, 0.01))  # sill
+            P.append(box1((0.48, 0.05, 0.07), (x, yf + s * 0.022, 2.535), bdark, 0.012))  # header
+            P.append(box1((0.12, 0.03, 0.035), (x, yf + s * 0.05, 2.57), trim, 0.006))  # keystone
         # letter board: dark proud board, gold border, road name in gold serif capitals
         b.cube((0, s * (BW + 0.006), 2.715), (2 * BX - 0.4, 0.012, 0.172), board)
         for z in (2.636, 2.794):
             b.cube((0, s * (BW + 0.013), z), (2 * BX - 0.44, 0.006, 0.014), trim)
         for x in (-BX + 0.22, BX - 0.22):
             b.cube((x, s * (BW + 0.013), 2.715), (0.014, 0.006, 0.172), trim)
-        P.append(text_mesh(c.get("road", "SAND CREEK"), (0, s * (BW + 0.018), 2.712), 0.3,
-                           (math.pi / 2, 0, 0 if s < 0 else math.pi), trim, depth=0.006, font=serif(), fit=2 * BX - 1.4, res=2))
-    for s in (-1, 1):                                                                                 # corner posts
+        P.append(
+            text_mesh(
+                c.get("road", "SAND CREEK"),
+                (0, s * (BW + 0.018), 2.712),
+                0.3,
+                (math.pi / 2, 0, 0 if s < 0 else math.pi),
+                trim,
+                depth=0.006,
+                font=serif(),
+                fit=2 * BX - 1.4,
+                res=2,
+            )
+        )
+    for s in (-1, 1):  # corner posts
         for x in (-BX + 0.07, BX - 0.07):
             b.cube((x, s * (BW + 0.012), 1.95), (0.09, 0.026, 1.78), bdark)
             b.cube((x, s * (BW + 0.026), 2.22), (0.02, 0.006, 0.44), trim)
@@ -964,16 +1070,16 @@ def coach(c):
     b = lib.Bm()
     for s in (-1, 1):
         xf = s * BX
-        b.cube((xf + s * 0.01, 0, 1.8), (0.02, 0.66, 1.56), bdark)                                   # door
+        b.cube((xf + s * 0.01, 0, 1.8), (0.02, 0.66, 1.56), bdark)  # door
         endpane(b, xf + s * 0.022, 0, 2.2, 0.36, 0.48, s)
         for dz in (-0.255, 0.255):
             b.cube((xf + s * 0.03, 0, 2.2 + dz), (0.02, 0.42, 0.035), sash)
         for dy in (-0.195, 0.195):
             b.cube((xf + s * 0.03, dy, 2.2), (0.02, 0.035, 0.54), sash)
-        b.cube((xf + s * 0.032, 0, 2.25), (0.02, 0.38, 0.028), sash)                                # meeting rail
-        b.cube((xf + s * 0.034, 0, 2.355), (0.016, 0.016, 0.2), sash)                               # upper muntin
+        b.cube((xf + s * 0.032, 0, 2.25), (0.02, 0.38, 0.028), sash)  # meeting rail
+        b.cube((xf + s * 0.034, 0, 2.355), (0.016, 0.016, 0.2), sash)  # upper muntin
         for dz in (1.3, 1.65):
-            b.cube((xf + s * 0.026, 0, dz), (0.012, 0.44, 0.26), body)                              # door panels
+            b.cube((xf + s * 0.026, 0, dz), (0.012, 0.44, 0.26), body)  # door panels
         for t in (-1, 1):
             yc = t * 0.66
             endpane(b, xf + s * 0.006, yc, 2.2, 0.26, 0.46, s)
@@ -981,7 +1087,7 @@ def coach(c):
                 b.cube((xf + s * 0.016, yc, 2.2 + dz), (0.02, 0.32, 0.035), sash)
             for dy in (-0.145, 0.145):
                 b.cube((xf + s * 0.016, yc + dy, 2.2), (0.02, 0.035, 0.52), sash)
-            b.cube((xf + s * 0.018, yc, 2.25), (0.02, 0.28, 0.028), sash)                           # meeting rail
+            b.cube((xf + s * 0.018, yc, 2.25), (0.02, 0.28, 0.028), sash)  # meeting rail
         P.append(lib.sphere(0.03, (xf + s * 0.05, 0.24, 1.72), trim, 12, 6))
         for t in (-1, 1):
             P.append(box1((0.32, 0.06, 0.035), (xf + s * 0.002, t * 0.66, 1.94), sash, 0.008))
@@ -1003,7 +1109,7 @@ def coach(c):
         for i in range(n):
             x = s * (PX0 + (PX1 - PX0) * (i + 0.5) / n)
             P.append(box1(((PX1 - PX0) / n - 0.01, 2.0, 0.04), (x, 0, 1.02), wood, 0.006))
-        P.append(box1((0.12, 2.04, 0.26), (s * (PX1 + 0.02), 0, 0.89), bdark, 0.025))           # end sill
+        P.append(box1((0.12, 2.04, 0.26), (s * (PX1 + 0.02), 0, 0.89), bdark, 0.025))  # end sill
         P.append(box1((0.13, 2.05, 0.02), (s * (PX1 + 0.02), 0, 0.96), trim, 0.0))
         for t in (-1, 1):
             P.append(box1((PX1 - PX0, 0.1, 0.16), (s * (PX0 + PX1) / 2, t * 0.95, 0.93), iron, 0.015))
@@ -1018,19 +1124,31 @@ def coach(c):
             for k in range(4):
                 y = t * (0.53 + k * 0.11)
                 P.append(lib.rod((rx, y, 1.22), (rx, y, 1.96), 0.011, iron, seg=8))
-            P.append(lib.torus(0.06, 0.011, (rx, t * 0.695, 1.41), trim, rot=RX, seg=16, mseg=4))       # gold ring ornament
+            P.append(lib.torus(0.06, 0.011, (rx, t * 0.695, 1.41), trim, rot=RX, seg=16, mseg=4))  # gold ring ornament
             # steps at the platform side
             for z in (0.74, 0.46):
                 P.append(box1((0.42, 0.26, 0.035), (s * (PX0 + PX1) / 2, t * 0.86, z), wood, 0.006))
             for x in (PX0 + 0.04, PX1 - 0.04):
                 P.append(box1((0.03, 0.26, 0.6), (s * x, t * 0.86, 0.74), iron, 0.006))
             # roof brackets from the body corner to the overhang
-            P.append(lib.pipe([(s * (BX + 0.02), t * 0.98, 2.55), (s * (BX + 0.2), t * 0.99, 2.74), (s * (BX + 0.5), t * 1.0, 2.84)],
-                              0.018, iron, seg=8, res=4))
+            P.append(
+                lib.pipe([(s * (BX + 0.02), t * 0.98, 2.55), (s * (BX + 0.2), t * 0.99, 2.74), (s * (BX + 0.5), t * 1.0, 2.84)], 0.018, iron, seg=8, res=4)
+            )
         P.append(lib.pipe([(rx, -0.42, 1.78), (rx, -0.2, 1.68), (rx, 0, 1.65), (rx, 0.2, 1.68), (rx, 0.42, 1.78)], 0.014, iron, seg=8, res=4))
     # ---- roof: lower deck + clerestory + upper deck as one extruded profile, bonnet (duckbill) ends ----
-    half = [(1.16, 2.83), (1.18, 2.9), (1.06, 2.97), (0.88, 3.05), (0.66, 3.1), (0.6, 3.105), (0.6, 3.28), (0.7, 3.285),
-            (0.7, 3.325), (0.52, 3.38), (0.27, 3.415)]
+    half = [
+        (1.16, 2.83),
+        (1.18, 2.9),
+        (1.06, 2.97),
+        (0.88, 3.05),
+        (0.66, 3.1),
+        (0.6, 3.105),
+        (0.6, 3.28),
+        (0.7, 3.285),
+        (0.7, 3.325),
+        (0.52, 3.38),
+        (0.27, 3.415),
+    ]
     prof = half + [(0.0, 3.425)] + [(-y, z) for y, z in reversed(half)]
     RXE, RXC = 3.48, 2.95
 
@@ -1039,6 +1157,7 @@ def coach(c):
             return z
         t = max(0.14, min(1.0, (RXE - abs(x)) / (RXE - RXC)))
         return 3.105 + (z - 3.105) * t
+
     xs = [-RXE, -RXC, RXC, RXE]
     V, F = [], []
     n = len(prof)
@@ -1066,7 +1185,7 @@ def coach(c):
         P.append(lib.lathe([(0.035, 0), (0.035, 0.04), (0.075, 0.05), (0.08, 0.07), (0.055, 0.09), (0, 0.095)], (x, 0, 3.415), iron, seg=16))
     P.append(lib.lathe([(0.06, 0), (0.06, 0.09), (0.1, 0.1), (0.11, 0.13), (0.06, 0.16), (0, 0.165)], (2.2, 0, 3.41), iron, seg=18))
     for s in (-1, 1):
-        P.append(box1((2 * BX + 0.3, 0.03, 0.03), (0, s * 1.15, 2.89), bdark, 0.006))           # rain gutter
+        P.append(box1((2 * BX + 0.3, 0.03, 0.03), (0, s * 1.15, 2.89), bdark, 0.006))  # rain gutter
     # ---- trucks ----
     for tx in (-2.1, 2.1):
         P += passenger_truck(tx, mt)
@@ -1076,7 +1195,15 @@ def coach(c):
 COACHES = {
     "coach_wood_red": dict(body="#8e2f22", roof="#3a2a22", road="SAND CREEK RAILROAD", tags=["day", "station", "track"], what="maroon wooden passenger coach"),
     "coach_wood_green": dict(body="#2e5e3c", roof="#2a2a26", road="HILLTOP LINE RAILWAY", tags=["day", "countryside"], what="green wooden passenger coach"),
-    "coach_night_lit": dict(body="#6b2a24", roof="#2a221e", lit=True, sash="#3b2519", road="SNOW VALLEY RAILROAD", tags=["night", "dusk", "snow"], what="coach at night, warm lit windows"),
+    "coach_night_lit": dict(
+        body="#6b2a24",
+        roof="#2a221e",
+        lit=True,
+        sash="#3b2519",
+        road="SNOW VALLEY RAILROAD",
+        tags=["night", "dusk", "snow"],
+        what="coach at night, warm lit windows",
+    ),
 }
 
 
@@ -1088,8 +1215,14 @@ def main():
     for vid, v in LOCOS.items():
         jobs.append((vid, lambda v=v: loco(v), v, {"thing": "locomotive", "words": ["locomotive", "engine", "train", "steam engine", "rail engine"]}))
         tid = vid.replace("loco_440", "tender")
-        jobs.append((tid, lambda v=v: tender(v), dict(v, what="coal tender for the " + v["what"]),
-                     {"thing": "tender", "words": ["tender", "coal car", "coal wagon", "coal"]}))
+        jobs.append(
+            (
+                tid,
+                lambda v=v: tender(v),
+                dict(v, what="coal tender for the " + v["what"]),
+                {"thing": "tender", "words": ["tender", "coal car", "coal wagon", "coal"]},
+            )
+        )
     for cid, c in COACHES.items():
         jobs.append((cid, lambda c=c: coach(c), c, {"thing": "coach", "words": ["coach", "carriage", "train car", "passenger car", "bogie", "dibba"]}))
     recs = []
@@ -1102,9 +1235,10 @@ def main():
         vs = [o.matrix_world @ p.co for p in o.data.vertices]
         mx, mn = [max(p[i] for p in vs) for i in range(3)], [min(p[i] for p in vs) for i in range(3)]
         print("OK bbox", vid, [round(v, 3) for v in mn], [round(v, 3) for v in mx])
-        if not vid.startswith("loco"):     # rolling stock must be symmetric about its centre (floor_origin centres the bbox)
-            if abs(mx[0] + mn[0]) > 0.06 or abs(mx[1] + mn[1]) > 0.04:
-                print("Error asymmetric", vid, [round(v, 3) for v in mn], [round(v, 3) for v in mx])
+        if not vid.startswith("loco") and (
+            abs(mx[0] + mn[0]) > 0.06 or abs(mx[1] + mn[1]) > 0.04
+        ):  # rolling stock must be symmetric about its centre (floor_origin centres the bbox)
+            print("Error asymmetric", vid, [round(v, 3) for v in mn], [round(v, 3) for v in mx])
         meta = dict(meta, what=v["what"], tags=v["tags"], hand=False)
         recs.append(lib.export(o, "rail", vid, meta))
         if prev:

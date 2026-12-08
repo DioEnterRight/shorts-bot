@@ -4,22 +4,23 @@ strakes with real laps (row boats), painted waterline / boot-top / sheer stripes
 warship), bulwarks + cambered deck, raked stem. Details (ribs, thwarts, rails, portholes, turrets, nets...) are swept
 ribbons / tubes / lathes on top. X = length (bow +X), Y = beam, Z = up; floor origin = the keel (lib.export).
 """
+
 import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-import lib  # noqa: E402
-from mathutils import Vector  # noqa: E402
+import bpy
+import lib
+from mathutils import Vector
 
 M = lib.mat
 PI, HP = math.pi, math.pi / 2
 R90X, R90Y = (HP, 0, 0), (0, HP, 0)
 DARK, STEEL, GLASS = dict(color="#24262a", rough=0.6, metal=0.3), dict(color="#b9bcc0", rough=0.3, metal=0.9), dict(color="#101b27", rough=0.08, metal=0.1)
 BRASS = dict(color="#d4a24a", rough=0.3, metal=0.85)
-TINT = dict(color="#5a7489", rough=0.06, metal=0.6)          # window glass: blue-grey, mirror-smooth -> catches the sky
-SHINE = dict(color="#dcebf3", rough=0.08)                    # painted-on sky highlight streak on window glass
+TINT = dict(color="#5a7489", rough=0.06, metal=0.6)  # window glass: blue-grey, mirror-smooth -> catches the sky
+SHINE = dict(color="#dcebf3", rough=0.08)  # painted-on sky highlight streak on window glass
 
 
 def lamp_mat(col, tags, strength=1.2):
@@ -137,7 +138,7 @@ def spline(pts, n=6):
         p0, p1, p2, p3 = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
         for k in range(n):
             t = k / n
-            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t**3))
     out.append(P[-1])
     return [tuple(p) for p in out]
 
@@ -148,6 +149,7 @@ def wrap_text(s, size, m, place, ext=0.008, step=0.035, vstep=None):
     is mapped with place(u, v, w) -> (x, y, z). place must keep the frame right-handed (det > 0) so the winding of
     the flat text still points out of the surface"""
     import bmesh
+
     bpy.ops.object.text_add(location=(0, 0, 0))
     t = bpy.context.object
     t.data.body, t.data.size, t.data.extrude, t.data.align_x, t.data.align_y = s, size, ext, "CENTER", "CENTER"
@@ -171,7 +173,7 @@ def wrap_text(s, size, m, place, ext=0.008, step=0.035, vstep=None):
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
     for v in bm.verts:
         v.co = Vector(place(v.co.x, v.co.y, v.co.z))
-    bm.to_mesh(t.data)          # no normal recalc: the cap islands are open, recalc flips some (culled in the kit)
+    bm.to_mesh(t.data)  # no normal recalc: the cap islands are open, recalc flips some (culled in the kit)
     bm.free()
     t.data.materials.clear()
     t.data.materials.append(m)
@@ -185,8 +187,10 @@ def wflag(b, p, L, Hh, bands, d=1, amp=0.035, waves=1.3, droop=0.025, t=0.012, n
     k = max(2, int(n * (u[1] - u[0]) + 0.5))
     us = [u[0] + (u[1] - u[0]) * i / k for i in range(k + 1)]
     for f0, f1, mm in bands:
-        pts = [(p[0] + d * L * q, p[1] + amp * math.sin(2 * PI * waves * q - 0.3) * min(1.0, 2.5 * q) + amp * 0.3 * q,
-                p[2] - droop * q * q - Hh * (f0 + f1) / 2) for q in us]
+        pts = [
+            (p[0] + d * L * q, p[1] + amp * math.sin(2 * PI * waves * q - 0.3) * min(1.0, 2.5 * q) + amp * 0.3 * q, p[2] - droop * q * q - Hh * (f0 + f1) / 2)
+            for q in us
+        ]
         b.ribbon(pts, (0, 0, 1), t, Hh * (f1 - f0), mm, center=True)
 
 
@@ -304,7 +308,7 @@ def mirror(pts):
 def shade(h, k):
     """hex colour scaled by k (k < 1 darker)"""
     h = h.lstrip("#")
-    return "#" + "".join(f"{min(255, int(int(h[i:i + 2], 16) * k)):02x}" for i in (0, 2, 4))
+    return "#" + "".join(f"{min(255, int(int(h[i : i + 2], 16) * k)):02x}" for i in (0, 2, 4))
 
 
 def seams(b, H, zs_, x0, x1, m, below=0.15, step=0.15, w=0.014):
@@ -328,7 +332,7 @@ def seams(b, H, zs_, x0, x1, m, below=0.15, step=0.15, w=0.014):
 def mix(h1, h2, t):
     """hex colour blended t of the way from h1 to h2"""
     a, c = h1.lstrip("#"), h2.lstrip("#")
-    return "#" + "".join(f"{int(int(a[i:i + 2], 16) * (1 - t) + int(c[i:i + 2], 16) * t):02x}" for i in (0, 2, 4))
+    return "#" + "".join(f"{int(int(a[i : i + 2], 16) * (1 - t) + int(c[i : i + 2], 16) * t):02x}" for i in (0, 2, 4))
 
 
 def side_pt(H, x, z, off):
@@ -377,16 +381,18 @@ def rowboat(v):
 
     def beam(x):
         t = x / L2
-        b = 0.88 * max(0.0, 1 - t ** 2.3) ** 0.55 if t >= 0 else 0.88 * (1 - 0.42 * (-t) ** 2.6)
+        b = 0.88 * max(0.0, 1 - t**2.3) ** 0.55 if t >= 0 else 0.88 * (1 - 0.42 * (-t) ** 2.6)
         return max(b, 0.028)
 
-    H = Hull(beam,
-             lambda x: 0.05 + (0.3 * (x / L2) ** 4 if x > 0 else 0.13 * (-x / L2) ** 3),
-             lambda x: 0.53 + (0.13 if x > 0 else 0.07) * (x / L2) ** 2,
-             lambda x: 0.9 * (x / L2) ** 1.6 if x > 0 else 0.3 * (x / L2) ** 2,
-             lambda x, s: 0.15 * sstep(0.78 * L2, L2, x) * s ** 1.3 - 0.09 * sstep(-0.85 * L2, -L2, x) * s)
+    H = Hull(
+        beam,
+        lambda x: 0.05 + (0.3 * (x / L2) ** 4 if x > 0 else 0.13 * (-x / L2) ** 3),
+        lambda x: 0.53 + (0.13 if x > 0 else 0.07) * (x / L2) ** 2,
+        lambda x: 0.9 * (x / L2) ** 1.6 if x > 0 else 0.3 * (x / L2) ** 2,
+        lambda x, s: 0.15 * sstep(0.78 * L2, L2, x) * s**1.3 - 0.09 * sstep(-0.85 * L2, -L2, x) * s,
+    )
     nS, lap, th = 6, 0.022, 0.03
-    SC = [bottom, hull, trim, hull, hull, trim]                  # two hull strakes together at the bow: room for the name
+    SC = [bottom, hull, trim, hull, hull, trim]  # two hull strakes together at the bow: room for the name
     xs = stations(-L2, L2, 36)
     R = []
     for x in xs:
@@ -400,7 +406,7 @@ def rowboat(v):
     b = B()
     loft(b, R, caps=(None, hull))
     # transom board (covers the open stern ring), raked with the hull
-    O0 = [p[:3] for p in R[0][:2 * nS]]
+    O0 = [p[:3] for p in R[0][: 2 * nS]]
     poly = O0 + mirror(list(reversed(O0)))[:-1]
     b.prism([(x - 0.02, y, z) for x, y, z in poly], (0.05, 0, 0), hull)
     xt = R[0][2 * nS - 1][0]
@@ -441,8 +447,11 @@ def rowboat(v):
     zseat = 0.37
     for s in (1, -1):
         rx = [-1.75 + 0.3 * i for i in range(12)]
-        pts = [(H.pt(x, H.phi_z(x, zseat + H.keel(x) - 0.065))[0], s * (H.y_at(x, zseat + H.keel(x) - 0.065, -th) - 0.008), zseat + H.keel(x) - 0.065) for x in rx]
+        pts = [
+            (H.pt(x, H.phi_z(x, zseat + H.keel(x) - 0.065))[0], s * (H.y_at(x, zseat + H.keel(x) - 0.065, -th) - 0.008), zseat + H.keel(x) - 0.065) for x in rx
+        ]
         b.ribbon(pts, (0, -s, 0), 0.05, 0.022, ribm, center=True)
+
     # seats and decks cut to the inner skin (boards follow the hull curve, nothing pokes through or floats short)
     def board(x0, x1, ztop, t, side=0, wdt=0.2, inset=0.008, n=6):
         xx = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
@@ -458,17 +467,17 @@ def rowboat(v):
         yt = H.y_at(x, ztop + up, -th) - 0.006
         b.prism([(x - d / 2, side * (yi - run), ztop), (x - d / 2, side * yi, ztop), (x - d / 2, side * yt, ztop + up)], (d, 0, 0), wood)
 
-    for xc, wd in ((-0.2, 0.24), (0.78, 0.22)):                # thwarts + hanging knees
+    for xc, wd in ((-0.2, 0.24), (0.78, 0.22)):  # thwarts + hanging knees
         z = zseat + H.keel(xc)
         board(xc - wd / 2, xc + wd / 2, z, 0.04, n=2)
         for s in (1, -1):
             knee(xc, s, z)
-    z = zseat + H.keel(-1.6)                                  # stern sheets (U: transom bench + two side benches)
+    z = zseat + H.keel(-1.6)  # stern sheets (U: transom bench + two side benches)
     board(-1.88, -1.37, z, 0.04, n=4)
     for s in (1, -1):
         board(-1.37, -0.9, z, 0.04, side=s, wdt=0.2, n=4)
         knee(-1.0, s, z, up=0.11, run=0.12)
-    zb = zseat + H.keel(1.6) + 0.02                           # little bow deck (zb = its mid-thickness)
+    zb = zseat + H.keel(1.6) + 0.02  # little bow deck (zb = its mid-thickness)
     board(1.43, 1.86, zb + 0.0175, 0.035, n=4)
     # breasthook at the stem, quarter knees at the transom corners (under the cap rail)
     zh = H.sheer(1.8) - 0.04
@@ -482,7 +491,9 @@ def rowboat(v):
     xle = lambda z: -2.04 - 0.09 * min(1.0, max(0.0, (z - 0.18) / 0.42))
     rud = [(xle(0.12), 0.12), (xle(0.68), 0.68), (xle(0.68) - 0.1, 0.68), (xle(0.45) - 0.19, 0.42), (xle(0.2) - 0.22, 0.2), (xle(0.12) - 0.15, 0.1)]
     b.prism([(x, -0.016, z) for x, z in rud], (0, 0.032, 0), trim)
-    b.prism([(xle(0.6) - 0.005, -0.02, 0.6), (xle(0.68) - 0.005, -0.02, 0.68), (xle(0.68) - 0.1, -0.02, 0.68), (xle(0.6) - 0.09, -0.02, 0.6)], (0, 0.04, 0), keelm)
+    b.prism(
+        [(xle(0.6) - 0.005, -0.02, 0.6), (xle(0.68) - 0.005, -0.02, 0.68), (xle(0.68) - 0.1, -0.02, 0.68), (xle(0.6) - 0.09, -0.02, 0.6)], (0, 0.04, 0), keelm
+    )
     for zp in (0.24, 0.5):
         b.cube((xle(zp) + 0.015, 0, zp), (0.05, 0.07, 0.035), brass)
         b.cone((xle(zp) - 0.005, 0, zp + 0.03), 0.012, 0.012, 0.1, brass, seg=8)
@@ -520,16 +531,34 @@ def rowboat(v):
         P.append(lib.torus(r, 0.013, (1.62, 0.05, zb + 0.032 + z), rope, seg=24, mseg=6))
     b3 = B()
     zt = H.sheer(xs[-1])
-    b3.tube(spline([(xs_ + 0.07, 0, zt - 0.085), (xs_ + 0.1, 0, zt - 0.01), (xs_ + 0.02, 0.03, zt + 0.09), (1.92, 0.06, zt + 0.02),
-                    (1.78, 0.08, zb + 0.06), (1.68, 0.1, zb + 0.04)], 5), 0.011, rope, seg=6)
+    b3.tube(
+        spline(
+            [
+                (xs_ + 0.07, 0, zt - 0.085),
+                (xs_ + 0.1, 0, zt - 0.01),
+                (xs_ + 0.02, 0.03, zt + 0.09),
+                (1.92, 0.06, zt + 0.02),
+                (1.78, 0.08, zb + 0.06),
+                (1.68, 0.1, zb + 0.04),
+            ],
+            5,
+        ),
+        0.011,
+        rope,
+        seg=6,
+    )
     P.append(b3.obj("painter"))
     zf = H.pt(-1.3, H.phi_y(-1.3, 0.25), -th)[2] + 0.042
-    P.append(lib.lathe([(0.0, 0.0), (0.075, 0.0), (0.09, 0.14), (0.094, 0.15), (0.084, 0.15), (0.07, 0.012), (0.0, 0.012)], (-1.3, 0.25, zf), zinc, seg=20, cap=False))
+    P.append(
+        lib.lathe(
+            [(0.0, 0.0), (0.075, 0.0), (0.09, 0.14), (0.094, 0.15), (0.084, 0.15), (0.07, 0.012), (0.0, 0.012)], (-1.3, 0.25, zf), zinc, seg=20, cap=False
+        )
+    )
     b4 = B()
     b4.tube(spline([(-1.3, 0.16, zf + 0.15), (-1.3, 0.2, zf + 0.25), (-1.3, 0.3, zf + 0.25), (-1.3, 0.34, zf + 0.15)], 4), 0.006, zinc, seg=6)
     # grab line: rope festoons along both sides under the rubbing strake, brass eyes at each hitch
     for s in (1, -1):
-        hx = [-1.55 + 0.38 * i for i in range(7)]                 # stops short of the bow quarters (the name)
+        hx = [-1.55 + 0.38 * i for i in range(7)]  # stops short of the bow quarters (the name)
         pts = []
         for i, x in enumerate(hx):
             zh = H.sheer(x) - 0.06
@@ -545,18 +574,44 @@ def rowboat(v):
     for k in range(4):
         a = HP * k + 0.4
         cy, cz = math.cos(a), math.sin(a) * 0.5
-        b4.tube(spline([(ga[0] + 0.11, ga[1], ga[2]), (ga[0] + 0.16, ga[1] + 0.07 * cy, ga[2] + 0.07 * cz),
-                        (ga[0] + 0.12, ga[1] + 0.11 * cy, ga[2] + 0.11 * cz), (ga[0] + 0.07, ga[1] + 0.11 * cy, ga[2] + 0.1 * cz)], 3), 0.011, keelm, seg=6)
-    b4.tube(spline([(ga[0] - 0.19, ga[1], ga[2]), (ga[0] - 0.05, ga[1] + 0.12, ga[2] - 0.01), (1.45, 0.02, zb + 0.03), (1.6, 0.03, zb + 0.04)], 4), 0.009, rope, seg=5)
+        b4.tube(
+            spline(
+                [
+                    (ga[0] + 0.11, ga[1], ga[2]),
+                    (ga[0] + 0.16, ga[1] + 0.07 * cy, ga[2] + 0.07 * cz),
+                    (ga[0] + 0.12, ga[1] + 0.11 * cy, ga[2] + 0.11 * cz),
+                    (ga[0] + 0.07, ga[1] + 0.11 * cy, ga[2] + 0.1 * cz),
+                ],
+                3,
+            ),
+            0.011,
+            keelm,
+            seg=6,
+        )
+    b4.tube(
+        spline([(ga[0] - 0.19, ga[1], ga[2]), (ga[0] - 0.05, ga[1] + 0.12, ga[2] - 0.01), (1.45, 0.02, zb + 0.03), (1.6, 0.03, zb + 0.04)], 4),
+        0.009,
+        rope,
+        seg=5,
+    )
     P.append(b4.obj("bail"))
     P.append(lib.torus(0.03, 0.007, (ga[0] - 0.19, ga[1], ga[2]), keelm, rot=R90X, seg=12, mseg=5))
-    if v.get("name"):          # name painted big on both bow quarters across the two hull strakes, wrapped onto the hull
+    if v.get("name"):  # name painted big on both bow quarters across the two hull strakes, wrapped onto the hull
         nm = M(v.get("name_col", "#f4f1ea"), 0.4)
         xn = 1.2
         zn = (H.sec(xn, HP * 3 / nS)[1] + H.sec(xn, HP * 5 / nS)[1]) / 2
         for s in (1, -1):
-            P.append(wrap_text(v["name"], 0.2, nm, lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, lap + 0.004) + 0.005 + w), z))(xn - s * u, zn + vv),
-                               ext=0.005, step=0.035, vstep=0.04))
+            P.append(
+                wrap_text(
+                    v["name"],
+                    0.2,
+                    nm,
+                    lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, lap + 0.004) + 0.005 + w), z))(xn - s * u, zn + vv),
+                    ext=0.005,
+                    step=0.035,
+                    vstep=0.04,
+                )
+            )
     return lib.join(P, "boat")
 
 
@@ -592,14 +647,25 @@ def buoy(v):
     bands = v.get("bands", ((0.0, 0.065, black), (0.065, 0.4, col), (0.4, 0.6, white), (0.6, ZT, col)))
     for z0, z1, m in bands:
         band(z0, z1, m)
-    P.append(lib.torus(r_at(0.08) + 0.004, 0.02, (0, 0, 0.08), col, seg=48, mseg=8))              # thin rubbing lip
-    P.append(lib.torus(r_at(ZT - 0.015) + 0.002, 0.016, (0, 0, ZT - 0.015), col, seg=40, mseg=6))           # rolled top edge
-    P.append(lib.lathe([(0.205, 0), (0.205, 0.025), (0.19, 0.035), (0.0, 0.04)], (0, 0, ZT), steel, seg=40))   # top plate
+    P.append(lib.torus(r_at(0.08) + 0.004, 0.02, (0, 0, 0.08), col, seg=48, mseg=8))  # thin rubbing lip
+    P.append(lib.torus(r_at(ZT - 0.015) + 0.002, 0.016, (0, 0, ZT - 0.015), col, seg=40, mseg=6))  # rolled top edge
+    P.append(lib.lathe([(0.205, 0), (0.205, 0.025), (0.19, 0.035), (0.0, 0.04)], (0, 0, ZT), steel, seg=40))  # top plate
     P.append(lib.rivet_ring((0, 0, ZT + 0.03), "z", 0.175, 16, 0.01, steel))
     b = B()
-    for a in (PI / 3, PI, 5 * PI / 3):                          # lifting eyes on the top plate
-        b.tube(spline([(0.16 * math.cos(a - 0.16), 0.16 * math.sin(a - 0.16), ZT + 0.03), (0.16 * math.cos(a), 0.16 * math.sin(a), ZT + 0.09),
-                       (0.16 * math.cos(a + 0.16), 0.16 * math.sin(a + 0.16), ZT + 0.03)], 4), 0.011, steel, seg=6)
+    for a in (PI / 3, PI, 5 * PI / 3):  # lifting eyes on the top plate
+        b.tube(
+            spline(
+                [
+                    (0.16 * math.cos(a - 0.16), 0.16 * math.sin(a - 0.16), ZT + 0.03),
+                    (0.16 * math.cos(a), 0.16 * math.sin(a), ZT + 0.09),
+                    (0.16 * math.cos(a + 0.16), 0.16 * math.sin(a + 0.16), ZT + 0.03),
+                ],
+                4,
+            ),
+            0.011,
+            steel,
+            seg=6,
+        )
     # staff straight out of the middle, braced by three light struts (foot pads on the plate)
     b.cone((0, 0, ZT + 0.08), 0.05, 0.04, 0.08, staffm, seg=14)
     b.tube([(0, 0, ZT + 0.04), (0, 0, 2.13)], [0.022, 0.016], staffm, seg=10)
@@ -610,7 +676,7 @@ def buoy(v):
         b.tube([p0, p1], 0.011, grey, seg=6)
         b.cube(tuple(p0), (0.05, 0.05, 0.016), grey, rot=(0, 0, a))
         struts.append((a, p0, p1))
-    b.cone((0, 0, 1.305), 0.04, 0.04, 0.03, grey, seg=12)        # strut collar on the staff
+    b.cone((0, 0, 1.305), 0.04, 0.04, 0.03, grey, seg=12)  # strut collar on the staff
     # lantern collar on the staff: dark base, lens, dark hood with a vent knob
     b.cone((0, 0, 1.34), 0.07, 0.06, 0.04, black, seg=20)
     b.cone((0, 0, 1.405), 0.058, 0.058, 0.09, lens, seg=20)
@@ -623,7 +689,7 @@ def buoy(v):
     # two small solar panels on the struts (grey frame, 2 x 2 blue cells, a glint bar), tilted to the sky
     for a, p0, p1 in struts[1:]:
         c = p0 + (p1 - p0) * 0.55
-        e = math.atan2(0.9, 1.0)                                  # panel normal: outward, 42 deg up
+        e = math.atan2(0.9, 1.0)  # panel normal: outward, 42 deg up
         n_ = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
         t_ = Vector((-math.sin(a), math.cos(a), 0))
         u_ = Vector((-math.sin(e) * math.cos(a), -math.sin(e) * math.sin(a), math.cos(e)))
@@ -661,6 +727,7 @@ def buoy(v):
     def onto(a0):
         r0 = r_at(zc)
         return lambda u, vv, w: (lambda a, z, rr: (rr * math.cos(a), rr * math.sin(a), z))(a0 + u / r0, zc + vv, r_at(zc + vv) + 0.006 + w)
+
     for k in range(4):
         P.append(wrap_text(v.get("num", "4"), 0.28, numm, onto(PI / 4 + k * HP), ext=0.005, step=0.03, vstep=0.06))
     return lib.join(P, "buoy")
@@ -678,7 +745,7 @@ def decked(H, xs, wl, bh, sh, bw, camber, th, m, zrows=None):
         end = min(max(H.phi_z(x, zs - sh), fb + 0.1), HP - 0.04) if sh else HP
         O = [(*H.pt(x, fw * j / 4), m["anti"], False) for j in range(4)]
         O.append((*H.pt(x, fw), m["boot"], False))
-        if zrows:   # topsides rows at fixed heights (equal on both sides of a deck break: no twisted slivers)
+        if zrows:  # topsides rows at fixed heights (equal on both sides of a deck break: no twisted slivers)
             ph = [fb]
             for z in zrows:
                 ph.append(min(max(H.phi_z(x, min(z, H.sheer(x) - 0.03)), ph[-1] + 0.01), HP - 0.04 * (len(zrows) - len(ph) + 1)))
@@ -697,14 +764,20 @@ def decked(H, xs, wl, bh, sh, bw, camber, th, m, zrows=None):
 
         def rk(z):
             return x + H.rake(x, min(1.0, max(0.0, (z - zk) / max(zs - zk, 1e-6))))
-        I = [(rk(zs), yt - te, zs, m["bulw"], False), (rk(zd), yde, zd, m["deck"], True),
-             (rk(zd), 0.5 * yde, zd + 0.75 * camber, m["deck"], True), (rk(zd), 0.0, zd + camber, m["deck"], True)]
+
+        I = [
+            (rk(zs), yt - te, zs, m["bulw"], False),
+            (rk(zd), yde, zd, m["deck"], True),
+            (rk(zd), 0.5 * yde, zd + 0.75 * camber, m["deck"], True),
+            (rk(zd), 0.0, zd + camber, m["deck"], True),
+        ]
         R.append(ring(O, I))
     return R
 
 
 def deck_of(H, bw, camber, th):
     """deck surface helpers matching decked(): z(x, y) on the deck, half(x) = deck half-width"""
+
     def half(x):
         zd = H.top(x) - bw(x)
         yd = H.y_at(x, zd)
@@ -716,6 +789,7 @@ def deck_of(H, bw, camber, th):
         if a >= 0.5 * h:
             return zd + 0.75 * camber * max(0.0, h - a) / (0.5 * h)
         return zd + 0.75 * camber + 0.25 * camber * (0.5 * h - a) / (0.5 * h)
+
     return z, half
 
 
@@ -738,6 +812,7 @@ def life_ring(P, loc, axis_rot, R, r, orange, white):
     o = lib.torus(R, r, loc, orange, rot=axis_rot, seg=32, mseg=8)
     P.append(o)
     from mathutils import Euler
+
     rm = Euler(axis_rot).to_matrix()
     for k in range(4):
         a = PI / 4 + k * HP
@@ -795,7 +870,7 @@ def drum_net(b, xd, zc, yl, R, netm, base, fl, rope, pitch=0.085):
         r = R + 0.018 * math.sin(3 * a + 9 * y) + 0.01 * math.sin(7 * a + 1.3)
         pts.append((xd + r * math.cos(a), y, zc + r * math.sin(a)))
     b.tube(pts, 0.046, netm, seg=8)
-    lp, k = [], 0
+    lp = []
     nt2 = (2 * yl - 0.16) / 0.3
     for i in range(int(nt2 * 24) + 1):
         t = i / 24
@@ -828,11 +903,13 @@ def fishing(v):
     tint, shine = M(**TINT), M(**SHINE)
     crate1, crate2 = M(v.get("crate", "#2f74c0"), 0.5), M("#d8452f", 0.5)
     L2 = 3.25
-    H = Hull(lambda x: max(0.03, 1.18 * max(0.0, 1 - (x / L2) ** 2.4) ** 0.5 if x >= 0 else 1.18 * (1 - 0.25 * (-x / L2) ** 2.5)),
-             lambda x: 0.05 + (0.55 * (x / L2) ** 5 if x > 0 else 0.32 * (-x / L2) ** 2.8),
-             lambda x: 1.02 + (0.42 * (x / L2) ** 2.2 if x > 0 else 0.12 * (x / L2) ** 2),
-             lambda x: 0.25 + (0.65 * (x / L2) ** 1.5 if x > 0 else 0.15 * (x / L2) ** 2),
-             lambda x, s: 0.3 * sstep(0.75 * L2, L2, x) * s ** 1.2 - 0.06 * sstep(-0.85 * L2, -L2, x) * s)
+    H = Hull(
+        lambda x: max(0.03, 1.18 * max(0.0, 1 - (x / L2) ** 2.4) ** 0.5 if x >= 0 else 1.18 * (1 - 0.25 * (-x / L2) ** 2.5)),
+        lambda x: 0.05 + (0.55 * (x / L2) ** 5 if x > 0 else 0.32 * (-x / L2) ** 2.8),
+        lambda x: 1.02 + (0.42 * (x / L2) ** 2.2 if x > 0 else 0.12 * (x / L2) ** 2),
+        lambda x: 0.25 + (0.65 * (x / L2) ** 1.5 if x > 0 else 0.15 * (x / L2) ** 2),
+        lambda x, s: 0.3 * sstep(0.75 * L2, L2, x) * s**1.2 - 0.06 * sstep(-0.85 * L2, -L2, x) * s,
+    )
     bw = lambda x: 0.26 + 0.1 * max(0.0, x / L2) ** 2
     camber, th = 0.05, 0.07
     xs = stations(-L2, L2, 46)
@@ -880,7 +957,7 @@ def fishing(v):
     P.append(lib.box((lw + 0.03, 2 * hw + 0.03, 0.26), (xw, 0, z0 + 0.13), hullm, 0.025))
     P.append(lib.box((lw + 0.03, 2 * hw + 0.03, 0.04), (xw, 0, z0 + 0.9), hullm, 0.01))
     xf = xw + lw / 2
-    bwn = B()                                                  # windows: tinted glass, sky streak, thick frame, sill
+    bwn = B()  # windows: tinted glass, sky streak, thick frame, sill
     for y in (-0.5, 0.0, 0.5):
         pwin(bwn, (xf, y, z0 + 1.13), "+x", 0.4, 0.38, tint, hullm, shine)
     for s in (1, -1):
@@ -896,8 +973,15 @@ def fishing(v):
     life_ring(P, (xw - lw / 2 - 0.06, -0.32, z0 + 0.95), (0, HP, 0), 0.19, 0.05, floatm, M("#f4f2ec", 0.45))
     # brass ship's bell on a bracket at the wheelhouse front
     P.append(lib.box((0.16, 0.04, 0.04), (xf + 0.08, -0.25, z0 + 0.86), dark, 0.01))
-    P.append(lib.lathe([(0.0, 0.16), (0.03, 0.155), (0.055, 0.13), (0.06, 0.07), (0.075, 0.015), (0.08, 0.0), (0.07, 0.0), (0.05, 0.06), (0.04, 0.14)],
-                       (xf + 0.14, -0.25, z0 + 0.68), brass, seg=24, cap=False))
+    P.append(
+        lib.lathe(
+            [(0.0, 0.16), (0.03, 0.155), (0.055, 0.13), (0.06, 0.07), (0.075, 0.015), (0.08, 0.0), (0.07, 0.0), (0.05, 0.06), (0.04, 0.14)],
+            (xf + 0.14, -0.25, z0 + 0.68),
+            brass,
+            seg=24,
+            cap=False,
+        )
+    )
     # roof, front visor, roof rail, searchlight, horn, radar, aerials, side lights
     P.append(lib.box((lw + 0.24, 2 * hw + 0.24, 0.1), (xw + 0.04, 0, z1 + 0.05), hullm, 0.04))
     P.append(lib.box((0.3, 2 * hw + 0.24, 0.035), (xf + 0.22, 0, z1 - 0.03), hullm, 0.012, rot=(0, 0.28, 0)))
@@ -906,25 +990,44 @@ def fishing(v):
     bb.tube(rr, 0.016, steel, seg=6, caps=False)
     for p in rr[:-1] + [(xw, 0.9, z1 + 0.32), (xw, -0.9, z1 + 0.32)]:
         bb.cone((p[0], p[1], z1 + 0.21), 0.012, 0.012, 0.22, steel, seg=6)
-    bb.cone((xw + 0.45, 0.45, z1 + 0.17), 0.04, 0.04, 0.14, dark, seg=10)                 # searchlight post
-    bb.cone((xw + 0.35, -0.45, z1 + 0.16), 0.03, 0.03, 0.12, dark, seg=8)                 # horn post
-    bb.cone((xw + 0.45, -0.45, z1 + 0.25), 0.035, 0.1, 0.22, brass, seg=14, rot=R90Y)     # horn
-    bb.cone((xw - 0.25, 0, z1 + 0.18), 0.07, 0.06, 0.16, dark, seg=12)                    # radar pedestal
+    bb.cone((xw + 0.45, 0.45, z1 + 0.17), 0.04, 0.04, 0.14, dark, seg=10)  # searchlight post
+    bb.cone((xw + 0.35, -0.45, z1 + 0.16), 0.03, 0.03, 0.12, dark, seg=8)  # horn post
+    bb.cone((xw + 0.45, -0.45, z1 + 0.25), 0.035, 0.1, 0.22, brass, seg=14, rot=R90Y)  # horn
+    bb.cone((xw - 0.25, 0, z1 + 0.18), 0.07, 0.06, 0.16, dark, seg=12)  # radar pedestal
     bb.cube((xw - 0.25, 0, z1 + 0.3), (0.1, 0.95, 0.07), M("#e9ebec", 0.35), rot=(0, 0, 0.5))
     for y in (-0.6, 0.6):
         bb.tube([(xw - 0.6, y, z1 + 0.1), (xw - 0.6, y, 2.78)], [0.015, 0.008], dark, seg=6)
         bb.uvs((xw - 0.6, y, 2.79), 0.018, dark, seg=8, rings=4)
-    for s, lm in ((1, red_l), (-1, green_l)):                                              # side light boards: red port (+y), green starboard
+    for s, lm in ((1, red_l), (-1, green_l)):  # side light boards: red port (+y), green starboard
         bb.cube((xf - 0.2, s * (hw + 0.04), z1 - 0.2), (0.32, 0.02, 0.16), dark)
         bb.cube((xf - 0.08, s * (hw + 0.065), z1 - 0.2), (0.08, 0.03, 0.09), lm)
     P.append(bb.obj("wh_parts"))
-    P.append(lib.lathe([(0.0, -0.11), (0.09, -0.1), (0.12, -0.02), (0.12, 0.05), (0.13, 0.07), (0.0, 0.07)], (xw + 0.45, 0.45, z1 + 0.33), dark, seg=24, rot=R90Y))
-    P.append(lib.cyl(0.115, 0.02, (xw + 0.52, 0.45, z1 + 0.33), lamp_mat("#e9eef0", v["tags"]) if "dusk" in v["tags"] else M("#7d8e9a", 0.08, 0.4), rot=R90Y, seg=24, bevel=0))
+    P.append(
+        lib.lathe([(0.0, -0.11), (0.09, -0.1), (0.12, -0.02), (0.12, 0.05), (0.13, 0.07), (0.0, 0.07)], (xw + 0.45, 0.45, z1 + 0.33), dark, seg=24, rot=R90Y)
+    )
+    P.append(
+        lib.cyl(
+            0.115,
+            0.02,
+            (xw + 0.52, 0.45, z1 + 0.33),
+            lamp_mat("#e9eef0", v["tags"]) if "dusk" in v["tags"] else M("#7d8e9a", 0.08, 0.4),
+            rot=R90Y,
+            seg=24,
+            bevel=0,
+        )
+    )
     P.append(lib.torus(0.118, 0.012, (xw + 0.535, 0.45, z1 + 0.33), dark, rot=R90Y, seg=24, mseg=5))
     # life-raft canister in its cradle on the wheelhouse roof (straps, hydrostatic release)
     xl = xw - 0.6
-    P.append(lib.lathe([(0.0, -0.3), (0.07, -0.296), (0.12, -0.275), (0.14, -0.23), (0.14, 0.23), (0.12, 0.275), (0.07, 0.296), (0.0, 0.3)],
-                       (xl, 0, z1 + 0.33), M("#f2f0ea", 0.38), seg=28, rot=R90X))
+    P.append(
+        lib.lathe(
+            [(0.0, -0.3), (0.07, -0.296), (0.12, -0.275), (0.14, -0.23), (0.14, 0.23), (0.12, 0.275), (0.07, 0.296), (0.0, 0.3)],
+            (xl, 0, z1 + 0.33),
+            M("#f2f0ea", 0.38),
+            seg=28,
+            rot=R90X,
+        )
+    )
     for y in (-0.15, 0.15):
         P.append(lib.torus(0.142, 0.012, (xl, y, z1 + 0.33), dark, rot=R90X, seg=28, mseg=5))
         P.append(lib.box((0.34, 0.06, 0.1), (xl, y, z1 + 0.15), dark, 0.01))
@@ -932,12 +1035,23 @@ def fishing(v):
     P.append(lib.box((0.07, 0.05, 0.08), (xl + 0.17, 0.24, z1 + 0.17), M("#d64a2a", 0.45), 0.01))
     # exhaust stack behind the wheelhouse: pipe, black top, rain cap, bracket
     xe, ye = xw - lw / 2 - 0.14, 0.45
-    P.append(lib.lathe([(0.1, 0), (0.1, z1 + 0.18 - z0), (0.12, z1 + 0.21 - z0), (0.12, z1 + 0.36 - z0), (0.1, z1 + 0.39 - z0)], (xe, ye, z0), hullm, seg=20, cap=True))
+    P.append(
+        lib.lathe(
+            [(0.1, 0), (0.1, z1 + 0.18 - z0), (0.12, z1 + 0.21 - z0), (0.12, z1 + 0.36 - z0), (0.1, z1 + 0.39 - z0)], (xe, ye, z0), hullm, seg=20, cap=True
+        )
+    )
     P.append(lib.lathe([(0.105, 0), (0.105, 0.14), (0.0, 0.14)], (xe, ye, z1 + 0.39), M("#1a1b1d", 0.55), seg=20))
     P.append(lib.cyl(0.16, 0.03, (xe, ye, z1 + 0.6), M("#1a1b1d", 0.55), seg=20, bevel=0.008))
     for k in range(3):
         a = 2 * PI * k / 3
-        P.append(lib.rod((xe + 0.08 * math.cos(a), ye + 0.08 * math.sin(a), z1 + 0.52), (xe + 0.12 * math.cos(a), ye + 0.12 * math.sin(a), z1 + 0.59), 0.008, M("#1a1b1d", 0.55)))
+        P.append(
+            lib.rod(
+                (xe + 0.08 * math.cos(a), ye + 0.08 * math.sin(a), z1 + 0.52),
+                (xe + 0.12 * math.cos(a), ye + 0.12 * math.sin(a), z1 + 0.59),
+                0.008,
+                M("#1a1b1d", 0.55),
+            )
+        )
     P.append(lib.box((0.16, 0.05, 0.05), (xe + 0.08, ye, z1 - 0.2), steel, 0.01))
     # ---- mast, crosstree, lamps, boom, rigging ----
     xm = 0.95
@@ -946,16 +1060,20 @@ def fishing(v):
     bm.tube([(xm, 0, zm), (xm, 0, 2.8)], [0.065, 0.04], M("#e9e6df", 0.4), seg=12)
     bm.cone((xm, 0, zm + 0.05), 0.11, 0.085, 0.1, dark, seg=14)
     bm.tube([(xm, -0.45, 2.4), (xm, 0.45, 2.4)], 0.03, M("#e9e6df", 0.4), seg=8)
-    for zl, lm in ((2.6, green_l), (2.25, white_l)):          # mast lamps: bracket, dark housing, lens, hood
+    for zl, lm in ((2.6, green_l), (2.25, white_l)):  # mast lamps: bracket, dark housing, lens, hood
         bm.cube((xm + 0.06, 0, zl - 0.06), (0.08, 0.03, 0.025), dark)
         bm.cone((xm + 0.1, 0, zl - 0.04), 0.045, 0.045, 0.02, dark, seg=12)
         bm.cone((xm + 0.1, 0, zl + 0.005), 0.038, 0.038, 0.07, lm, seg=14)
         bm.cone((xm + 0.1, 0, zl + 0.05), 0.05, 0.02, 0.03, dark, seg=12)
-    bm.tube([(xm - 0.06, 0, 1.22), (-0.05, 0, 1.98)], [0.045, 0.03], M("#e9e6df", 0.4), seg=10)   # cargo boom
+    bm.tube([(xm - 0.06, 0, 1.22), (-0.05, 0, 1.98)], [0.045, 0.03], M("#e9e6df", 0.4), seg=10)  # cargo boom
     bm.cone((xm - 0.03, 0, 1.2), 0.06, 0.06, 0.1, dark, seg=10)
     rig = M("#3a3b3d", 0.7)
-    for a_, b_ in (((xm, 0, 2.76), (3.48, 0, H.sheer(L2) + 0.03)), ((xm, 0, 2.76), (xf - 0.02, 0, z1 + 0.1)), ((xm, 0, 2.72), (-0.05, 0, 1.98)),
-                   ((-0.05, 0, 1.98), (-0.05, 0, 1.55))):
+    for a_, b_ in (
+        ((xm, 0, 2.76), (3.48, 0, H.sheer(L2) + 0.03)),
+        ((xm, 0, 2.76), (xf - 0.02, 0, z1 + 0.1)),
+        ((xm, 0, 2.72), (-0.05, 0, 1.98)),
+        ((-0.05, 0, 1.98), (-0.05, 0, 1.55)),
+    ):
         bm.tube([a_, b_], 0.008, rig, seg=5)
     for s in (1, -1):
         for xx in (xm - 0.3, xm + 0.3):
@@ -963,7 +1081,7 @@ def fishing(v):
     bm.cube((-0.05, 0, 1.5), (0.06, 0.05, 0.1), dark)
     bm.tube(spline([(-0.05, 0, 1.45), (-0.05, 0, 1.38), (-0.02, 0, 1.35), (0.0, 0, 1.39)], 3), 0.012, steel, seg=6)
     P.append(bm.obj("mast"))
-    P.append(lib.lathe([(0.0, 0), (0.055, 0.0), (0.055, 0.025), (0.045, 0.03)], (xm, 0, 2.78), dark, seg=16))       # masthead lantern
+    P.append(lib.lathe([(0.0, 0), (0.055, 0.0), (0.055, 0.025), (0.045, 0.03)], (xm, 0, 2.78), dark, seg=16))  # masthead lantern
     P.append(lib.lathe([(0.045, 0), (0.05, 0.02), (0.05, 0.075), (0.045, 0.09)], (xm, 0, 2.81), white_l, seg=16, cap=False))
     P.append(lib.lathe([(0.058, 0), (0.058, 0.012), (0.04, 0.04), (0.012, 0.055), (0.012, 0.075), (0.0, 0.078)], (xm, 0, 2.9), dark, seg=16))
     for k in range(3):
@@ -982,9 +1100,23 @@ def fishing(v):
     P.append(lib.box((0.34, 0.6, 0.16), (xwl, 0, zwl + 0.07), dark, 0.03))
     P.append(lib.cyl(0.1, 0.5, (xwl, 0, zwl + 0.27), hullm, rot=R90X, seg=20, bevel=0.01))
     for y in (-0.31, 0.31):
-        P.append(lib.lathe([(0.0, -0.04), (0.16, -0.04), (0.17, -0.02), (0.13, 0.0), (0.17, 0.02), (0.16, 0.04), (0.0, 0.04)], (xwl, y, zwl + 0.27), steel, seg=20, rot=R90X))
+        P.append(
+            lib.lathe(
+                [(0.0, -0.04), (0.16, -0.04), (0.17, -0.02), (0.13, 0.0), (0.17, 0.02), (0.16, 0.04), (0.0, 0.04)],
+                (xwl, y, zwl + 0.27),
+                steel,
+                seg=20,
+                rot=R90X,
+            )
+        )
     hx = 3.05
-    chain(P, [(xwl + 0.08 + (hx - xwl - 0.1) * i / 9, 0.31, zwl + 0.12 - 0.08 * math.sin(PI * i / 9) + (dz(hx) - zwl) * i / 9) for i in range(10)], steel, r=0.026, wire=0.009)
+    chain(
+        P,
+        [(xwl + 0.08 + (hx - xwl - 0.1) * i / 9, 0.31, zwl + 0.12 - 0.08 * math.sin(PI * i / 9) + (dz(hx) - zwl) * i / 9) for i in range(10)],
+        steel,
+        r=0.026,
+        wire=0.009,
+    )
     ya = H.y_at(2.6, 0.95) + 0.03
     ba = B()
     ang = -math.atan2(H.y_at(2.75, 0.95) - H.y_at(2.45, 0.95), 0.3)
@@ -1001,7 +1133,6 @@ def fishing(v):
     net_pile(bn, 1.55, -0.48, 0.38, 0.25, 3, net, floatm, rope, lambda x, y: dz(x, y) - 0.02)
     P.append(bn.obj("netpile"))
     for xb_, ys in ((2.85, 0.38), (-2.95, 0.62)):
-
         for y in (ys, -ys):
             P.append(lib.lathe([(0.07, 0), (0.06, 0.03), (0.055, 0.16), (0.08, 0.18), (0.08, 0.21), (0.0, 0.215)], (xb_, y, dz(xb_, y) - 0.01), dark, seg=14))
     bp = B()
@@ -1032,21 +1163,32 @@ def fishing(v):
     for y in (0.27, 0.93):
         bf.cube((xr_, y, zr - 0.04), (0.16, 0.04, 0.16), dark)
     a0 = math.radians(205)
-    tail = [(xd + 0.4 * math.cos(a0), 0.6, zc + 0.4 * math.sin(a0)), (-3.12, 0.6, zr + 0.1), (xr_ - 0.02, 0.6, zr + 0.075),
-            (xr_ - 0.075, 0.6, zr + 0.02), (xr_ - 0.1, 0.6, zr - 0.12), (xr_ - 0.09, 0.6, zr - 0.25), (xr_ - 0.11, 0.6, zr - 0.36)]
+    tail = [
+        (xd + 0.4 * math.cos(a0), 0.6, zc + 0.4 * math.sin(a0)),
+        (-3.12, 0.6, zr + 0.1),
+        (xr_ - 0.02, 0.6, zr + 0.075),
+        (xr_ - 0.075, 0.6, zr + 0.02),
+        (xr_ - 0.1, 0.6, zr - 0.12),
+        (xr_ - 0.09, 0.6, zr - 0.25),
+        (xr_ - 0.11, 0.6, zr - 0.36),
+    ]
     tail = spline(tail, 3)
-    for k in range(4):                                         # the tail as a bundle of net folds, floats on the outer one
+    for k in range(4):  # the tail as a bundle of net folds, floats on the outer one
         yk = 0.44 + 0.1 * k
-        bf.tube([(x - 0.008 * math.sin(0.7 * i + 1.7 * k), yk + 0.018 * math.sin(0.55 * i + 2 * k), z)
-                 for i, (x, _, z) in enumerate(tail)], [0.055 + 0.008 * math.sin(0.9 * i + k) for i in range(len(tail))], net, seg=8)
+        bf.tube(
+            [(x - 0.008 * math.sin(0.7 * i + 1.7 * k), yk + 0.018 * math.sin(0.55 * i + 2 * k), z) for i, (x, _, z) in enumerate(tail)],
+            [0.055 + 0.008 * math.sin(0.9 * i + k) for i in range(len(tail))],
+            net,
+            seg=8,
+        )
     for i in range(4, len(tail), 3):
         bf.uvs((tail[i][0] - 0.02, 0.8, tail[i][2]), 0.042, floatm, seg=8, rings=5, scale=(1, 1, 1.3))
-    for k in range(5):                                         # floats hung on the aft bulwark (-y side)
+    for k in range(5):  # floats hung on the aft bulwark (-y side)
         xx = -2.25 + 0.22 * k
         yy = -(H.pt(xx, HP)[1] + 0.05)
         bf.uvs((xx, yy, H.sheer(xx) - 0.22), 0.075, floatm, seg=12, rings=8)
         bf.tube([(xx, yy + 0.04, H.sheer(xx) + 0.035), (xx, yy, H.sheer(xx) - 0.15)], 0.006, rope, seg=5)
-    for k, (xx, yy) in enumerate(((-2.05, 0.45), (-2.1, -0.5))):                     # dhan buoys: pole, float, flag
+    for k, (xx, yy) in enumerate(((-2.05, 0.45), (-2.1, -0.5))):  # dhan buoys: pole, float, flag
         bf.tube([(xx, yy, dz(xx, yy)), (xx + 0.12, yy, 2.45)], 0.018, dark, seg=6)
         bf.uvs((xx + 0.02, yy, dz(xx, yy) + 0.2), 0.13, floatm, seg=14, rings=8)
         wflag(bf, (xx + 0.12, yy, 2.43), 0.3, 0.2, [(0.0, 1.0, crate2 if k else M("#202226", 0.6))], d=1, amp=0.03)
@@ -1063,14 +1205,27 @@ def fishing(v):
             yt_ = H.y_at(xx, zt) + 0.06
             P.append(lib.torus(0.15, 0.055, (xx, s * yt_, zt), rubber, rot=R90X, seg=24, mseg=8))
             br = B()
-            br.tube([(xx, s * (H.pt(xx, HP)[1] - 0.02), H.sheer(xx) + 0.04), (xx, s * (H.pt(xx, HP)[1] + 0.04), H.sheer(xx) + 0.02), (xx, s * yt_, zt + 0.16)], 0.009, rope, seg=5)
+            br.tube(
+                [(xx, s * (H.pt(xx, HP)[1] - 0.02), H.sheer(xx) + 0.04), (xx, s * (H.pt(xx, HP)[1] + 0.04), H.sheer(xx) + 0.02), (xx, s * yt_, zt + 0.16)],
+                0.009,
+                rope,
+                seg=5,
+            )
             P.append(br.obj("tyre_rope"))
         # registration painted big on the bow topsides, under the rubbing strake, wrapped onto the hull flare
         xn = 2.0
         zn = 0.655
-        P.append(wrap_text(v.get("reg", "BF 27"), 0.3, M("#f6f4ee", 0.4),
-                           lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, 0.004) + 0.006 + w), z))(xn - s * u, zn + vv),
-                           ext=0.006, step=0.04, vstep=0.05))
+        P.append(
+            wrap_text(
+                v.get("reg", "BF 27"),
+                0.3,
+                M("#f6f4ee", 0.4),
+                lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, 0.004) + 0.006 + w), z))(xn - s * u, zn + vv),
+                ext=0.006,
+                step=0.04,
+                vstep=0.05,
+            )
+        )
     xt_ = -L2 - 0.06 * 0.5 - 0.025
     P.append(text(v.get("name", "MARIA"), (xt_, 0, 0.78), (HP, 0, -HP), 0.2, M("#f6f4ee", 0.4), 0.01))
     return lib.join(P, "fishing")
@@ -1121,7 +1276,7 @@ def wband(b, c, face, L, h, n, glass, frame, visor=None, fw=0.045, mull=0.03):
         b.cube(tuple(c + N * 0.02 + ZV * k * (h / 2 + fw / 2 - 0.006)), (0.04, L + 2 * fw, fw), frame, rot=(0, 0, a))
     for k in range(n + 1):
         b.cube(tuple(c + N * 0.02 + T * (-L / 2 + L * k / n)), (0.04, fw if k in (0, n) else mull, h), frame, rot=(0, 0, a))
-    b.cube(tuple(c + N * 0.045 + ZV * (-h / 2 - fw + 0.012)), (0.07, L + 2 * fw + 0.04, 0.025), frame, rot=(0, 0, a))     # sill
+    b.cube(tuple(c + N * 0.045 + ZV * (-h / 2 - fw + 0.012)), (0.07, L + 2 * fw + 0.04, 0.025), frame, rot=(0, 0, a))  # sill
     if visor:
         b.cube(tuple(c + N * 0.08 + ZV * (h / 2 + fw + 0.012)), (0.16, L + 2 * fw + 0.06, 0.022), visor, rot=(0, 0.22, a))
 
@@ -1151,7 +1306,7 @@ def door(b, c, face, w, h, slab, frame, dog, hinge=1, port=None, rim=None):
     r = (0, 0, a)
     b.cube(tuple(c + N * 0.012 + ZV * (h / 2 + 0.02)), (0.024, w + 0.1, h + 0.1), frame, rot=r)
     b.cube(tuple(c + N * 0.035 + ZV * (h / 2 + 0.02)), (0.03, w, h), slab, rot=r)
-    for k in (-1, 1):                          # top + bottom stiffener bars on the slab
+    for k in (-1, 1):  # top + bottom stiffener bars on the slab
         b.cube(tuple(c + N * 0.055 + ZV * (h / 2 + 0.02 + k * h * 0.36)), (0.015, w * 0.86, 0.035), slab, rot=r)
     for t, z in ((-hinge, 0.2), (-hinge, 0.5), (-hinge, 0.8), (hinge, 0.35), (hinge, 0.65)):
         p = c + N * 0.06 + T * (t * (w / 2 - 0.05)) + ZV * (0.02 + h * z)
@@ -1178,7 +1333,7 @@ def louvre(b, c, face, L, h, n, frame, slat, back):
 
 def wport(b, c, face, r, rim, pane):
     """round port light on a flat wall"""
-    N, T, a = _fr(face)
+    N, _T, a = _fr(face)
     c = Vector(c)
     b.cone(tuple(c + N * 0.01), r + 0.018, r + 0.018, 0.03, rim, seg=14, rot=(HP, 0, a + HP))
     b.cone(tuple(c + N * 0.018), r, r, 0.03, pane, seg=14, rot=(HP, 0, a + HP))
@@ -1249,10 +1404,17 @@ def turret(g, dark, canvas, steel, kz=1.4, kb=1.5, kl=1.3, elev=0.07):
     blast bags, sighting hoods, roof hatch, vent, rivet rows, rear ladder. The house is stretched kz tall (its plan
     already fills the forecastle), the barrels are kb thicker and kl longer and elevated a little, so the guns
     register in the side silhouette at fleet distance (reel v14). Origin = world origin, barbette foot at z = 0."""
-    P = [lib.cyl(0.78, 0.28, (0, 0, 0.14), dark, seg=40, bevel=0.03),
-         lib.cyl(0.8, 0.05, (0, 0, 0.27), g, seg=40, bevel=0.012)]
-    v = [(-0.72, -0.62, 0.27), (0.55, -0.5, 0.27), (0.55, 0.5, 0.27), (-0.72, 0.62, 0.27),
-         (-0.72, -0.6, 0.95), (0.22, -0.46, 0.95), (0.22, 0.46, 0.95), (-0.72, 0.6, 0.95)]
+    P = [lib.cyl(0.78, 0.28, (0, 0, 0.14), dark, seg=40, bevel=0.03), lib.cyl(0.8, 0.05, (0, 0, 0.27), g, seg=40, bevel=0.012)]
+    v = [
+        (-0.72, -0.62, 0.27),
+        (0.55, -0.5, 0.27),
+        (0.55, 0.5, 0.27),
+        (-0.72, 0.62, 0.27),
+        (-0.72, -0.6, 0.95),
+        (0.22, -0.46, 0.95),
+        (0.22, 0.46, 0.95),
+        (-0.72, 0.6, 0.95),
+    ]
     P.append(lib.mesh_from(v, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], g, "house", bevel=0.05, smooth=True))
     b = B()
     for y in (-0.42, 0.42):
@@ -1293,9 +1455,14 @@ def turret(g, dark, canvas, steel, kz=1.4, kb=1.5, kl=1.3, elev=0.07):
 def funnel(P, x, z0, h, r, g, black, steel, brass, rake=-0.12, sy=0.62):
     """raked oval funnel: body, black cap band, dark top, two steam pipes + whistle up the aft side"""
     from mathutils import Matrix
-    parts = [lib.lathe([(r, 0), (r * 0.985, h - 0.26), (r * 0.985, h)], (x, 0, z0), g, seg=36, cap=False),
-             lib.lathe([(r * 1.0, h - 0.27), (r * 1.01, h - 0.26), (r * 1.01, h + 0.03), (r * 0.93, h + 0.05), (r * 0.9, h + 0.02)], (x, 0, z0), black, seg=36, cap=False),
-             lib.lathe([(r * 0.92, h - 0.05), (0.0, h - 0.05)], (x, 0, z0), M("#101112", 0.7), seg=36, cap=False)]
+
+    parts = [
+        lib.lathe([(r, 0), (r * 0.985, h - 0.26), (r * 0.985, h)], (x, 0, z0), g, seg=36, cap=False),
+        lib.lathe(
+            [(r * 1.0, h - 0.27), (r * 1.01, h - 0.26), (r * 1.01, h + 0.03), (r * 0.93, h + 0.05), (r * 0.9, h + 0.02)], (x, 0, z0), black, seg=36, cap=False
+        ),
+        lib.lathe([(r * 0.92, h - 0.05), (0.0, h - 0.05)], (x, 0, z0), M("#101112", 0.7), seg=36, cap=False),
+    ]
     for o in parts:
         o.scale = (1, sy, 1)
         o.rotation_euler = (0, -rake * -1 if False else rake, 0)
@@ -1311,7 +1478,7 @@ def funnel(P, x, z0, h, r, g, black, steel, brass, rake=-0.12, sy=0.62):
     b.cone(tuple(w), 0.05, 0.04, 0.22, brass, seg=10, rot=(0, rake, 0))
     # top grille (bars across the mouth), pipe clamps, foot ring + rivets at the casing
     for k in (-1, 0, 1):
-        f = 0.97 if k == 0 else 0.85                           # off-centre bars shorter: the mouth is an oval
+        f = 0.97 if k == 0 else 0.85  # off-centre bars shorter: the mouth is an oval
         b.cube(tuple(Vector((x, 0, z0)) + rm @ Vector((k * r * 0.42, 0, h - 0.02))), (0.035, 2 * r * sy * f, 0.03), steel, rot=(0, rake, 0))
         b.cube(tuple(Vector((x, 0, z0)) + rm @ Vector((0, k * r * sy * 0.42, h - 0.035))), (2 * r * f, 0.035, 0.03), steel, rot=(0, rake, 0))
     for zc in (0.9, h - 0.6):
@@ -1339,15 +1506,17 @@ def warship(v):
     lit = v.get("lit")
     pane = M("#ffd98a", 0.2, emit="#ffcf6b", strength=2.2) if lit else M("#1b232c", 0.08, 0.3)
     lamp = lamp_mat("#fff1c4", v["tags"], strength=2.5)
-    prim = brass if lit else M(shade(v["hull"], 0.72), 0.42)       # port light rims: painted grey by day, brass when lit
-    railm = M(shade(v.get("sup", v["hull"]), 1.12), 0.42, 0.15)     # painted rails (bare steel sparkles at distance)
+    prim = brass if lit else M(shade(v["hull"], 0.72), 0.42)  # port light rims: painted grey by day, brass when lit
+    railm = M(shade(v.get("sup", v["hull"]), 1.12), 0.42, 0.15)  # painted rails (bare steel sparkles at distance)
     L2, xb = 8.8, 2.4
-    H = Hull(lambda x: max(0.03, 1.38 * max(0.0, 1 - (x / L2) ** 2.1) ** 0.55 if x >= 0 else 1.38 * (1 - 0.36 * (-x / L2) ** 2.4)),
-             lambda x: 0.45 * sstep(0.82 * L2, L2, x) ** 1.5 if x > 0 else 0.5 * (-x / L2) ** 4,
-             lambda x: 1.5 + (1.06 * sstep(0.3 * L2, L2, x) ** 1.2 if x > 0 else 0.08 * (x / L2) ** 2),
-             lambda x: 0.12 + 0.8 * (x / L2) ** 2.2 if x > 0 else 0.08,
-             lambda x, s: 0.6 * sstep(0.8 * L2, L2, x) * s ** 1.5 - 0.12 * sstep(-0.9 * L2, -L2, x) * s,
-             top=lambda x: 2.2 + 0.36 * ((x - xb) / (L2 - xb)) ** 2 if x > xb else 0.0)
+    H = Hull(
+        lambda x: max(0.03, 1.38 * max(0.0, 1 - (x / L2) ** 2.1) ** 0.55 if x >= 0 else 1.38 * (1 - 0.36 * (-x / L2) ** 2.4)),
+        lambda x: 0.45 * sstep(0.82 * L2, L2, x) ** 1.5 if x > 0 else 0.5 * (-x / L2) ** 4,
+        lambda x: 1.5 + (1.06 * sstep(0.3 * L2, L2, x) ** 1.2 if x > 0 else 0.08 * (x / L2) ** 2),
+        lambda x: 0.12 + 0.8 * (x / L2) ** 2.2 if x > 0 else 0.08,
+        lambda x, s: 0.6 * sstep(0.8 * L2, L2, x) * s**1.5 - 0.12 * sstep(-0.9 * L2, -L2, x) * s,
+        top=lambda x: 2.2 + 0.36 * ((x - xb) / (L2 - xb)) ** 2 if x > xb else 0.0,
+    )
     bw = lambda x: 0.24 if x > xb else 0.05
     camber, th = 0.06, 0.05
     xs = sorted([x for x in stations(-L2, L2, 64) if abs(x - xb) > 0.08] + [xb - 0.012, xb + 0.012])
@@ -1362,7 +1531,7 @@ def warship(v):
     seams(b, H, (1.02, 1.3), -8.6, 8.9, M(shade(v["hull"], 0.8), 0.45), below=0.05, step=0.3, w=0.018)
     seams(b, H, (1.62, 2.0), xb + 0.05, 8.9, M(shade(v["hull"], 0.8), 0.45), below=0.1, step=0.3, w=0.018)
     seamm = M(shade(v["hull"], 0.8), 0.45)
-    for s in (1, -1):              # the horizontal seams carried up the vertical forecastle side (above the shape sheer)
+    for s in (1, -1):  # the horizontal seams carried up the vertical forecastle side (above the shape sheer)
         for z in (1.62, 2.0):
             run = [(x, s * (H.pt(x, HP)[1] + 0.002), z) for x in [xb + 0.12 + 0.3 * i for i in range(17)] if H.sheer(x) < z - 0.02 and z < H.top(x) - 0.1]
             if len(run) > 1:
@@ -1382,7 +1551,7 @@ def warship(v):
         for dx, ln in ((-0.09, 0.55), (0.07, 0.4)):
             vstripe(b, H, 8.0 + dx, 1.5 - ln, 1.5, s, rust, [0.012, 0.03, 0.045, 0.05], n=4)
     for s in (1, -1):
-        portholes(b, H, [2.9 + 0.42 * i for i in range(9)], 1.82, prim, pane, s)       # stop short of the hull number
+        portholes(b, H, [2.9 + 0.42 * i for i in range(9)], 1.82, prim, pane, s)  # stop short of the hull number
         portholes(b, H, [-7.6 + 0.45 * i for i in range(15)], 1.18, prim, pane, s)
     # railings: main deck edges + stern, forecastle bulwark tops
     for s in (1, -1):
@@ -1406,7 +1575,14 @@ def warship(v):
     for x0_, x1_ in ((-8.45, xb - 0.08), (xb + 0.08, 8.2)):
         n_ = int((x1_ - x0_) / 0.25)
         for yy in (-0.5, 0.5):
-            b.ribbon([(x0_ + (x1_ - x0_) * i / n_, yy, dz(x0_ + (x1_ - x0_) * i / n_, yy) + 0.003) for i in range(n_ + 1)], (0, 0, 1), 0.02, 0.004, dseam, center=True)
+            b.ribbon(
+                [(x0_ + (x1_ - x0_) * i / n_, yy, dz(x0_ + (x1_ - x0_) * i / n_, yy) + 0.003) for i in range(n_ + 1)],
+                (0, 0, 1),
+                0.02,
+                0.004,
+                dseam,
+                center=True,
+            )
         for xx in [x0_ + 0.5 + 1.1 * i for i in range(int((x1_ - x0_ - 0.5) / 1.1) + 1)]:
             hh = half(xx) - 0.08
             b.ribbon([(xx, -hh + 2 * hh * j / 8, dz(xx, -hh + 2 * hh * j / 8) + 0.003) for j in range(9)], (0, 0, 1), 0.02, 0.004, dseam, center=True)
@@ -1434,7 +1610,7 @@ def warship(v):
         b.cone((-6.9, s * 1.02, dz(-6.9) + 0.3), 0.07, 0.07, 0.4, dark, seg=12, rot=(s * -0.7, 0, 0))
     xe = xs0 - 0.05
     b.tube([(xe, 0, H.top(xs0)), (xe - 0.03, 0, H.top(xs0) + 1.25)], [0.028, 0.016], steel, seg=6)
-    ens_r, ens_b = M("#c8302a", 0.6), M("#24407a", 0.6)          # naval ensign: white field, red cross, blue canton
+    ens_r, ens_b = M("#c8302a", 0.6), M("#24407a", 0.6)  # naval ensign: white field, red cross, blue canton
     wflag(b, (xe - 0.03, 0, H.top(xs0) + 1.24), 0.6, 0.36, [(0.0, 1.0, white)], d=-1, amp=0.05, droop=0.03)
     wflag(b, (xe - 0.03, 0, H.top(xs0) + 1.24), 0.6, 0.36, [(0.4, 0.6, ens_r)], d=-1, amp=0.05, droop=0.03, t=0.018)
     wflag(b, (xe - 0.03, 0, H.top(xs0) + 1.24), 0.6, 0.36, [(0.0, 1.0, ens_r)], d=-1, amp=0.05, droop=0.03, t=0.018, u=(0.44, 0.56))
@@ -1448,7 +1624,7 @@ def warship(v):
         za, xa = 1.78, 8.05
         ya = H.y_at(xa, za)
         yaw = math.atan((H.y_at(xa + 0.1, za) - H.y_at(xa - 0.1, za)) / 0.2) * s
-        zc = za + 0.14              # hawse plate laid on the flared bow at its own height, tilted with the flare
+        zc = za + 0.14  # hawse plate laid on the flared bow at its own height, tilted with the flare
         pc = side_pt(H, xa, zc, 0.012)
         fl = math.atan((side_pt(H, xa, zc + 0.1, 0)[1] - side_pt(H, xa, zc - 0.1, 0)[1]) / 0.2)
         rp = (HP - s * fl, 0, yaw)
@@ -1457,12 +1633,12 @@ def warship(v):
         P.append(lib.torus(0.13, 0.03, (pp[0], s * pp[1], za + 0.18), hplate, rot=rp, seg=20, mseg=6))
         P.append(lib.cyl(0.11, 0.02, (pp[0], s * (pp[1] - 0.006), za + 0.18), black, rot=rp, seg=16, bevel=0))
         ba = B()
-        ba.cube((xa, s * (ya + 0.06), za), (0.07, 0.05, 0.42), anc, rot=(0, 0, yaw))                 # shank
-        ba.cube((xa, s * (ya + 0.06), za - 0.2), (0.36, 0.06, 0.07), anc, rot=(0, 0, yaw))           # crown
+        ba.cube((xa, s * (ya + 0.06), za), (0.07, 0.05, 0.42), anc, rot=(0, 0, yaw))  # shank
+        ba.cube((xa, s * (ya + 0.06), za - 0.2), (0.36, 0.06, 0.07), anc, rot=(0, 0, yaw))  # crown
         for k in (-1, 1):
-            ba.cube((xa + k * 0.16, s * (ya + 0.06), za - 0.12), (0.08, 0.07, 0.19), anc, rot=(0, k * 0.45, yaw))   # flukes
+            ba.cube((xa + k * 0.16, s * (ya + 0.06), za - 0.12), (0.08, 0.07, 0.19), anc, rot=(0, k * 0.45, yaw))  # flukes
         P.append(ba.obj("anchor"))
-    bn = B()                    # navel pipes on the forecastle + the cable to the capstans (kept inside the deck edge)
+    bn = B()  # navel pipes on the forecastle + the cable to the capstans (kept inside the deck edge)
     for s in (1, -1):
         bn.cone((8.17, s * 0.27, dz(8.17) + 0.025), 0.075, 0.065, 0.05, dark, seg=14)
         bn.cone((8.17, s * 0.27, dz(8.17) + 0.05), 0.05, 0.05, 0.012, black, seg=14)
@@ -1560,10 +1736,12 @@ def warship(v):
             bw_.tube(spline([(xx, y0, H.top(xx)), (xx, y0, zm + 1.25), (xx, s * 1.18, zm + 1.5), (xx, s * 1.0, zm + 1.45)], 4), 0.032, sup, seg=8)
             bw_.tube([(xx, s * 1.0, zm + 1.43), (xx, s * 1.0, zm + 1.1)], 0.008, M("#d9c391", 0.9), seg=4)
         for xx in (2.05, -0.1):
-            bw_.tube(spline([(xx, s * 0.5, zm), (xx, s * 0.5, zm + 0.5), (xx + 0.08, s * 0.5, zm + 0.64), (xx + 0.22, s * 0.5, zm + 0.66)], 4), 0.07, sup, seg=12)
+            bw_.tube(
+                spline([(xx, s * 0.5, zm), (xx, s * 0.5, zm + 0.5), (xx + 0.08, s * 0.5, zm + 0.64), (xx + 0.22, s * 0.5, zm + 0.66)], 4), 0.07, sup, seg=12
+            )
             bw_.cone((xx + 0.27, s * 0.5, zm + 0.66), 0.09, 0.14, 0.12, sup, seg=14, rot=R90Y)
             bw_.cone((xx + 0.33, s * 0.5, zm + 0.66), 0.115, 0.115, 0.01, black, seg=14, rot=R90Y)
-    for s in (1, -1):                                          # 20 mm singles just aft of the break
+    for s in (1, -1):  # 20 mm singles just aft of the break
         xa = 1.95
         bw_.cone((xa, s * 0.92, zm + 0.25), 0.06, 0.05, 0.5, dark, seg=10)
         bw_.cube((xa + 0.05, s * 0.92, zm + 0.55), (0.18, 0.12, 0.12), dark)
@@ -1594,7 +1772,13 @@ def warship(v):
     bk.tube([(xh - 0.45, 0, 4.2), (xh - 1.05, 0, 4.45)], 0.02, sup, seg=6)
     bk.tube([(xh - 0.45, -0.6, 4.35), (xh - 0.45, 0.6, 4.35)], 0.02, sup, seg=6)
     bk.cone((xh - 0.45, 0, 4.73), 0.03, 0.03, 0.06, lamp, seg=8)
-    railing(bk, [(xh - 0.65, -0.72, zt), (xh + 0.65, -0.72, zt), (xh + 0.65, 0.72, zt), (xh - 0.65, 0.72, zt), (xh - 0.65, -0.72, zt)], railm, hs=(0.25, 0.45), spacing=0.4)
+    railing(
+        bk,
+        [(xh - 0.65, -0.72, zt), (xh + 0.65, -0.72, zt), (xh + 0.65, 0.72, zt), (xh - 0.65, 0.72, zt), (xh - 0.65, -0.72, zt)],
+        railm,
+        hs=(0.25, 0.45),
+        spacing=0.4,
+    )
     P.append(bk.obj("aft"))
     # carley floats (life rafts) on the deckhouse sides, ready-use lockers
     for s in (1, -1):
@@ -1607,11 +1791,19 @@ def warship(v):
         P.append(lib.box((0.36, 0.28, 0.26), (-4.6, s * 0.8, dz(-4.6, 0.8) + 0.13), sup, 0.025))
     # hull number on both bow sides
 
-    for s in (1, -1):           # painted onto the flared bow (flat text sank into the flare)
+    for s in (1, -1):  # painted onto the flared bow (flat text sank into the flare)
         xn, zn = 6.95, 1.62
-        P.append(wrap_text(v.get("number", "27"), 0.62, white,
-                           lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, 0.004) + 0.006 + w), z))(xn - s * u, zn + vv),
-                           ext=0.008, step=0.06, vstep=0.08))
+        P.append(
+            wrap_text(
+                v.get("number", "27"),
+                0.62,
+                white,
+                lambda u, vv, w, s=s: (lambda x, z: (x, s * (H.y_off(x, z, 0.004) + 0.006 + w), z))(xn - s * u, zn + vv),
+                ext=0.008,
+                step=0.06,
+                vstep=0.08,
+            )
+        )
     return lib.join(P, "ship")
 
 
@@ -1619,10 +1811,12 @@ def whaler(b, c, L, Bw, D, hullm, cover, wood):
     """small pulling boat (lifeboat) as one closed loft: white clinker-less hull, wooden gunwale, crowned canvas cover"""
     cx, cy, cz = c
     l2 = L / 2
-    H = Hull(lambda x: max(0.015, Bw * max(0.0, 1 - abs(x / l2) ** 2.2) ** 0.6),
-             lambda x: cz + 0.07 * abs(x / l2) ** 3,
-             lambda x: cz + D + 0.06 * (x / l2) ** 2,
-             lambda x: 0.2 + 0.5 * abs(x / l2) ** 2)
+    H = Hull(
+        lambda x: max(0.015, Bw * max(0.0, 1 - abs(x / l2) ** 2.2) ** 0.6),
+        lambda x: cz + 0.07 * abs(x / l2) ** 3,
+        lambda x: cz + D + 0.06 * (x / l2) ** 2,
+        lambda x: 0.2 + 0.5 * abs(x / l2) ** 2,
+    )
     R = []
     for x in stations(-l2, l2, 16):
         O = [(*H.pt(x, HP * j / 5), hullm, False) for j in range(5)] + [(*H.pt(x, HP), wood, True)]
@@ -1633,24 +1827,84 @@ def whaler(b, c, L, Bw, D, hullm, cover, wood):
 
 
 SEA = {
-    "boat_row_white": (rowboat, dict(hull="#ece8de", trim="#2b5c8a", bottom="#a8352c", name="PIP", name_col="#1a2638", tags=["day", "sea", "harbour"], what="small white rowing boat with oars")),
-    "boat_row_red": (rowboat, dict(hull="#b8352c", trim="#f1efe8", bottom="#2c3f45", name="ROSA", tags
-=["day", "lake", "sea"], what="red rowing boat")),
-    "boat_fishing_blue": (fishing, dict(hull="#2f5f9a", trim="#f3f0e8", reg="BF 27", name="MARIA", tags=["day", "sea", "harbour", "golden"], what="blue fishing boat with a little wheelhouse")),
-    "boat_fishing_green": (fishing, dict(hull="#3b6b4a", trim="#e8d9b0", stripe="#f3ecd6", reg="GR 12", name="ANNA", crate="#e0a52a", net="#2c5f92", tags=["day", "sea"], what="green fishing boat")),
-    "warship_grey": (warship, dict(hull="#7d858c", sup="#8b939a", deck="#4d5359", number="27", tags=["sea", "day", "fleet"], what="grey navy ship with two gun turrets")),
-    "warship_dark": (warship, dict(hull="#3c4756", sup="#475362", deck="#272c33", dark="#2a3039", number="41", lit=True, tags=["sea", "dusk", "night", "fleet"], what="dark grey destroyer")),
+    "boat_row_white": (
+        rowboat,
+        dict(
+            hull="#ece8de",
+            trim="#2b5c8a",
+            bottom="#a8352c",
+            name="PIP",
+            name_col="#1a2638",
+            tags=["day", "sea", "harbour"],
+            what="small white rowing boat with oars",
+        ),
+    ),
+    "boat_row_red": (rowboat, dict(hull="#b8352c", trim="#f1efe8", bottom="#2c3f45", name="ROSA", tags=["day", "lake", "sea"], what="red rowing boat")),
+    "boat_fishing_blue": (
+        fishing,
+        dict(
+            hull="#2f5f9a",
+            trim="#f3f0e8",
+            reg="BF 27",
+            name="MARIA",
+            tags=["day", "sea", "harbour", "golden"],
+            what="blue fishing boat with a little wheelhouse",
+        ),
+    ),
+    "boat_fishing_green": (
+        fishing,
+        dict(
+            hull="#3b6b4a",
+            trim="#e8d9b0",
+            stripe="#f3ecd6",
+            reg="GR 12",
+            name="ANNA",
+            crate="#e0a52a",
+            net="#2c5f92",
+            tags=["day", "sea"],
+            what="green fishing boat",
+        ),
+    ),
+    "warship_grey": (
+        warship,
+        dict(hull="#7d858c", sup="#8b939a", deck="#4d5359", number="27", tags=["sea", "day", "fleet"], what="grey navy ship with two gun turrets"),
+    ),
+    "warship_dark": (
+        warship,
+        dict(
+            hull="#3c4756",
+            sup="#475362",
+            deck="#272c33",
+            dark="#2a3039",
+            number="41",
+            lit=True,
+            tags=["sea", "dusk", "night", "fleet"],
+            what="dark grey destroyer",
+        ),
+    ),
     "buoy_red": (buoy, dict(color="#c8302a", light="#d8241a", num="4", tags=["sea", "day"], what="red buoy with a little yellow flag")),
     "buoy_yellow": (buoy, dict(color="#f0c030", flag="#c8302a", light="#f2b51e", num="Y1", num_col="#22252a", tags=["sea", "day"], what="yellow marker buoy")),
 }
 
 
 FAMILIES = {"sea": SEA}
-WORDS = {"tank": ["tank", "tanks", "panzer", "armour", "armored"], "plane": ["plane", "aeroplane", "airplane", "biplane", "triplane", "aircraft", "fighter", "jahaz"],
-         "car": ["car", "cars", "gaadi", "automobile", "taxi", "police"], "van": ["van", "truck", "delivery"], "bus": ["bus", "coach"],
-         "bike": ["bicycle", "bike", "cycle", "saikil"], "boat": ["boat", "boats", "naav", "fishing"], "warship": ["ship", "warship", "navy", "destroyer", "fleet"],
-         "buoy": ["buoy", "marker"], "capsule": ["capsule", "spaceship", "space"], "rocket": ["rocket", "launch"], "heli": ["helicopter", "chopper"],
-         "bomber": ["bomber", "plane", "aircraft"], "czech": ["hedgehog", "barrier", "obstacle"], "field": ["cannon", "gun", "artillery"]}
+WORDS = {
+    "tank": ["tank", "tanks", "panzer", "armour", "armored"],
+    "plane": ["plane", "aeroplane", "airplane", "biplane", "triplane", "aircraft", "fighter", "jahaz"],
+    "car": ["car", "cars", "gaadi", "automobile", "taxi", "police"],
+    "van": ["van", "truck", "delivery"],
+    "bus": ["bus", "coach"],
+    "bike": ["bicycle", "bike", "cycle", "saikil"],
+    "boat": ["boat", "boats", "naav", "fishing"],
+    "warship": ["ship", "warship", "navy", "destroyer", "fleet"],
+    "buoy": ["buoy", "marker"],
+    "capsule": ["capsule", "spaceship", "space"],
+    "rocket": ["rocket", "launch"],
+    "heli": ["helicopter", "chopper"],
+    "bomber": ["bomber", "plane", "aircraft"],
+    "czech": ["hedgehog", "barrier", "obstacle"],
+    "field": ["cannon", "gun", "artillery"],
+}
 
 
 def main():

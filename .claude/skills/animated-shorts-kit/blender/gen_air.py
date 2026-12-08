@@ -9,16 +9,18 @@ Generator option spin=True (no catalog id): props / rotors become translucent sp
 Matte parts use roughness >= 0.6 (the kit adds a clear coat below that).
 Frame: X = front, Y = left side (the kit camera sees the -Y side), Z = up; lib.export puts the floor origin.
 """
+
+import contextlib
 import math
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-import bmesh  # noqa: E402
-from mathutils import Matrix, Vector  # noqa: E402
-import lib  # noqa: E402
+import bmesh
+import bpy
+import lib
+from mathutils import Matrix, Vector
 
 M = lib.mat
 V = Vector
@@ -41,8 +43,8 @@ def frange(a, b, n):
 
 
 def mix(h1, h2, t):
-    a = [int(h1.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-    c = [int(h2.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    a = [int(h1.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
+    c = [int(h2.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, c))
 
 
@@ -62,8 +64,7 @@ def pchip(xs, ys, x):
             m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
     k = max(i for i in range(n - 1) if xs[i] <= x)
     t = (x - xs[k]) / h[k]
-    return ((2 * t ** 3 - 3 * t ** 2 + 1) * ys[k] + (t ** 3 - 2 * t ** 2 + t) * h[k] * m[k]
-            + (-2 * t ** 3 + 3 * t ** 2) * ys[k + 1] + (t ** 3 - t ** 2) * h[k] * m[k + 1])
+    return (2 * t**3 - 3 * t**2 + 1) * ys[k] + (t**3 - 2 * t**2 + t) * h[k] * m[k] + (-2 * t**3 + 3 * t**2) * ys[k + 1] + (t**3 - t**2) * h[k] * m[k + 1]
 
 
 class Curve:
@@ -292,10 +293,8 @@ def cut(o, cutter):
     md.operation = "DIFFERENCE"
     md.object = cutter
     for k, val in (("solver", "EXACT"), ("material_mode", "TRANSFER")):
-        try:
+        with contextlib.suppress(Exception):  # attribute or enum value missing in this Blender version
             setattr(md, k, val)
-        except Exception:
-            pass
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = o
     o.select_set(True)
@@ -356,17 +355,17 @@ class Body:
         zs, ht, hb, hw, nt, nb = self.sec(x)
         n, h, d = (nt, ht, z - zs) if z >= zs else (nb, hb, zs - z)
         f = min(1.0, max(0.0, d / h))
-        y = hw * max(0.0, 1 - f ** n) ** (1 / n)
+        y = hw * max(0.0, 1 - f**n) ** (1 / n)
         gy, gz = (y / hw) ** (n - 1) / hw, f ** (n - 1) / h * sgn(z - zs)
         L = math.hypot(gy, gz) or 1.0
         return V((x, self.yo + s * (y + off * gy / L), z + off * gz / L))
 
     def top(self, x, y=0.0):
-        zs, ht, hb, hw, nt, nb = self.sec(x)
+        zs, ht, _hb, hw, nt, _nb = self.sec(x)
         return zs + ht * max(0.0, 1 - min(1.0, abs(y - self.yo) / hw) ** nt) ** (1 / nt)
 
     def bot(self, x, y=0.0):
-        zs, ht, hb, hw, nt, nb = self.sec(x)
+        zs, _ht, hb, hw, _nt, nb = self.sec(x)
         return zs - hb * max(0.0, 1 - min(1.0, abs(y - self.yo) / hw) ** nb) ** (1 / nb)
 
     def loft(self, b, xs, ths, m=None, mat=None, off=None, capm=None):
@@ -381,11 +380,11 @@ class Body:
 
 
 def naca(u, t, cam, p=0.4):
-    yt = 5 * t * (0.2969 * math.sqrt(max(u, 0.0)) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4)
+    yt = 5 * t * (0.2969 * math.sqrt(max(u, 0.0)) - 0.126 * u - 0.3516 * u * u + 0.2843 * u**3 - 0.1036 * u**4)
     if cam == 0:
         yc = 0.0
     elif u < p:
-        yc = cam / p ** 2 * (2 * p * u - u * u)
+        yc = cam / p**2 * (2 * p * u - u * u)
     else:
         yc = cam / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * u - u * u)
     return yc + yt, yc - yt
@@ -429,6 +428,7 @@ class Wing:
             (u0, s0), (u1, s1) = self.ring_u[i], self.ring_u[(i + 1) % n]
             side = s0 if s0 == s1 else 1
             return matfn((ss[j] + ss[j + 1]) / 2, (u0 + u1) / 2, side)
+
         return b.loft([self.sec(s) for s in ss], None, mat=mat, capm=matfn(ss[-1], 0.5, 1))
 
     def ribs(self, b, ss, m, w=0.026, grow=0.006):
@@ -438,6 +438,7 @@ class Wing:
 
 def planform(half, le0, c0, tip, rake=0.3, cut=None, sc=0.0, sp=1.0):
     """straight wing with rounded tips (elliptic over the last 'tip'), optional centre cut-out and scalloped trailing edge"""
+
     def k(y):
         s = abs(y) - (half - tip)
         return 1.0 if s <= 0 else math.sqrt(max(0.0, 1 - (s / tip) ** 2))
@@ -453,11 +454,13 @@ def planform(half, le0, c0, tip, rake=0.3, cut=None, sc=0.0, sp=1.0):
         if sc and abs(y) < half - tip:
             c -= sc * math.sin(math.pi * (((y + half - tip) / sp) % 1.0)) ** 2
         return max(c, 0.012)
+
     return le, ch
 
 
 def planform_sq(half, le0, c0, r, cut=None):
     """toy slab wing: straight, square-ish tips (corner radius r front and back), optional centre cut-out"""
+
     def off(y):
         d = abs(y) - (half - r)
         return 0.0 if d <= 0 else r - math.sqrt(max(0.0, r * r - d * d))
@@ -471,6 +474,7 @@ def planform_sq(half, le0, c0, r, cut=None):
             w, dep = cut
             c -= dep * math.sqrt(max(0.0, 1 - (y / w) ** 2))
         return max(c, 0.012)
+
     return le, ch
 
 
@@ -483,10 +487,8 @@ def alpha_mat(color, alpha, rough=0.5):
     p.inputs["Roughness"].default_value = rough
     p.inputs["Alpha"].default_value = alpha
     for k, val in (("blend_method", "BLEND"), ("surface_render_method", "BLENDED")):
-        try:
+        with contextlib.suppress(Exception):  # attribute or enum value missing in this Blender version
             setattr(m, k, val)
-        except Exception:
-            pass
     return m
 
 
@@ -559,7 +561,7 @@ def iron_cross(b, F, cu, cv, S, white, black, off, hint):
     w0, w1, L = 0.17 * S, 0.42 * S, 0.88 * S
     polys = [((cu - w0, cv - w0), (cu + w0, cv - w0), (cu + w0, cv + w0), (cu - w0, cv + w0))]
     for ax, ay in ((1, 0), (0, 1), (-1, 0), (0, -1)):
-        px, py = -ay, ax   # perpendicular
+        px, py = -ay, ax  # perpendicular
         p = lambda r, w: (cu + ax * r + px * w, cv + ay * r + py * w)
         polys.append((p(w0, -w0), p(L, -w1), p(L, w1), p(w0, w0)))
     b.decal(F, polys, black, off + 0.01, hint, 3, 3)
@@ -580,6 +582,7 @@ def us_star(b, F, cu, cv, R, blue, white, red, off, hint, up=(0.0, 1.0)):
     def q(a0, a1, c0, c1):
         pt = lambda a, c: (cu + rx * a + ux * c, cv + ry * a + uy * c)
         return (pt(a0, c0), pt(a1, c0), pt(a1, c1), pt(a0, c1))
+
     b.disc(F, cu, cv, 0, R, blue, off, hint, seg=40, nr=2)
     for s in (-1, 1):
         b.decal(F, [q(s * 0.7 * R, s * 2.05 * R, -0.34 * R, 0.34 * R)], blue, off, hint, 6, 2)
@@ -611,9 +614,19 @@ def wheel(b, P, c, r, tyre, rimm, hubm, spokem, cover=None, ns=16):
 # =====================================================================================================================
 # WW1 biplanes / triplane
 # =====================================================================================================================
-FUS = Curve([(-2.28, 1.86, 1.62, 0.075, .5, 3.0, 5.0), (-2.18, 1.87, 1.58, 0.1, .52, 3.0, 5.0), (-1.8, 1.91, 1.42, 0.19, .56, 3.0, 5.5),
-             (-1.2, 1.95, 1.24, 0.3, .6, 3.0, 6.0), (-0.5, 2.0, 1.08, 0.38, .62, 3.0, 6.0), (0.2, 2.03, 1.0, 0.41, .62, 3.0, 6.0),
-             (0.9, 2.03, 0.96, 0.43, .6, 2.8, 4.5), (1.35, 2.0, 0.95, 0.47, .55, 2.4, 2.6), (1.56, 1.97, 0.95, 0.51, .5, 2.0, 2.0)])
+FUS = Curve(
+    [
+        (-2.28, 1.86, 1.62, 0.075, 0.5, 3.0, 5.0),
+        (-2.18, 1.87, 1.58, 0.1, 0.52, 3.0, 5.0),
+        (-1.8, 1.91, 1.42, 0.19, 0.56, 3.0, 5.5),
+        (-1.2, 1.95, 1.24, 0.3, 0.6, 3.0, 6.0),
+        (-0.5, 2.0, 1.08, 0.38, 0.62, 3.0, 6.0),
+        (0.2, 2.03, 1.0, 0.41, 0.62, 3.0, 6.0),
+        (0.9, 2.03, 0.96, 0.43, 0.6, 2.8, 4.5),
+        (1.35, 2.0, 0.95, 0.47, 0.55, 2.4, 2.6),
+        (1.56, 1.97, 0.95, 0.51, 0.5, 2.0, 2.0),
+    ]
+)
 
 
 def biplane(v):
@@ -660,6 +673,7 @@ def biplane(v):
         if x < -0.9 and math.sin(th) > 0.7:
             return 0.006 * (0.5 + 0.5 * math.cos(10 * (th - math.pi / 2))) * min(1.0, (-0.9 - x) / 0.25)
         return 0.0
+
     fus.loft(bf, xs, ths, mat=fmat, off=foff, capm=paint)
     fo = bf.obj("fuselage")
     cx, ca, cb = -0.45, 0.33, 0.235
@@ -668,11 +682,25 @@ def biplane(v):
     ell = lambda z: [V((cx + ca * math.cos(TAU * i / 32), cb * math.sin(TAU * i / 32), z)) for i in range(32)]
     bc.loft([ell(dz - 0.42), ell(dz + 0.4)], hole)
     P.append(cut(fo, bc.obj("cutter")))
-    b.tube([V((cx + (ca + 0.025) * math.cos(TAU * k / 44), (cb + 0.025) * math.sin(TAU * k / 44),
-               fus.top(cx + (ca + 0.025) * math.cos(TAU * k / 44), (cb + 0.025) * math.sin(TAU * k / 44)) + 0.022)) for k in range(44)],
-           0.048, leather, seg=10, loop=True, up=Z)
-    P.append(lib.box((0.22, 0.36, 0.34), (cx - 0.17, 0, dz - 0.27), M("#8a6a3a", 0.8), 0.04))   # wicker seat
-    b.tube([V((cx + 0.14, 0, dz - 0.42)), V((cx + 0.1, 0, dz - 0.06))], 0.014, dark, seg=6)        # stick
+    b.tube(
+        [
+            V(
+                (
+                    cx + (ca + 0.025) * math.cos(TAU * k / 44),
+                    (cb + 0.025) * math.sin(TAU * k / 44),
+                    fus.top(cx + (ca + 0.025) * math.cos(TAU * k / 44), (cb + 0.025) * math.sin(TAU * k / 44)) + 0.022,
+                )
+            )
+            for k in range(44)
+        ],
+        0.048,
+        leather,
+        seg=10,
+        loop=True,
+        up=Z,
+    )
+    P.append(lib.box((0.22, 0.36, 0.34), (cx - 0.17, 0, dz - 0.27), M("#8a6a3a", 0.8), 0.04))  # wicker seat
+    b.tube([V((cx + 0.14, 0, dz - 0.42)), V((cx + 0.1, 0, dz - 0.06))], 0.014, dark, seg=6)  # stick
     b.uvs((cx + 0.1, 0, dz - 0.05), 0.03, dark, seg=8, rings=5)
     # nose: screw row at the panel line, louvres, foot step, filler cap
     for s in (-1, 1):
@@ -683,15 +711,33 @@ def biplane(v):
             x = 1.08 + k * 0.1
             p = fus.side(x, 1.22, s, 0.004)
             b.plate(p, fus.side(x, 1.22, s, 0.01) - p, (0.07, 0.02, 0.016), hole)
-        p = fus.side(-0.9, 1.34, s, 0.002)   # kick-in foot step: dark recess + a short dark grab bar over it
+        p = fus.side(-0.9, 1.34, s, 0.002)  # kick-in foot step: dark recess + a short dark grab bar over it
         b.plate(p, fus.side(-0.9, 1.34, s, 0.01) - p, (0.15, 0.08, 0.012), hole)
-        b.tube([fus.side(-0.97, 1.4, s, -0.005), fus.side(-0.96, 1.4, s, 0.022), fus.side(-0.84, 1.4, s, 0.022), fus.side(-0.83, 1.4, s, -0.005)],
-               0.009, gunm, seg=6)
+        b.tube(
+            [fus.side(-0.97, 1.4, s, -0.005), fus.side(-0.96, 1.4, s, 0.022), fus.side(-0.84, 1.4, s, 0.022), fus.side(-0.83, 1.4, s, -0.005)],
+            0.009,
+            gunm,
+            seg=6,
+        )
     b.lathe([(0, 0), (0.05, 0), (0.05, 0.02), (0.035, 0.035), (0, 0.04)], (-1.05, 0, fus.top(-1.05) - 0.01), Z, brass, seg=16)
 
     # ---------- cowl: one drum, deep dark open mouth, rotary engine recessed inside (a hint of cylinder heads) ----------
-    cprof = [(0.5, 1.47), (0.53, 1.55), (0.553, 1.67), (0.556, 1.8), (0.538, 1.93), (0.5, 2.01), (0.452, 2.055), (0.412, 2.07),
-             (0.386, 2.062), (0.372, 2.03), (0.364, 1.95), (0.355, 1.82), (0.3, 1.74), (0, 1.72)]
+    cprof = [
+        (0.5, 1.47),
+        (0.53, 1.55),
+        (0.553, 1.67),
+        (0.556, 1.8),
+        (0.538, 1.93),
+        (0.5, 2.01),
+        (0.452, 2.055),
+        (0.412, 2.07),
+        (0.386, 2.062),
+        (0.372, 2.03),
+        (0.364, 1.95),
+        (0.355, 1.82),
+        (0.3, 1.74),
+        (0, 1.72),
+    ]
     b.lathe(cprof, (0, 0, NZ), X, cowl_m, seg=48, mat=lambda j, i: hole if j >= 9 else cowl_m)
     e1, e2, _ = frame(X)
     bm_ = brass if v.get("cowl_metal", True) else M(mix(v["cowl"], "#000000", 0.35), 0.5)
@@ -711,7 +757,7 @@ def biplane(v):
             z += 0.024
         prof += [(0.05, 0.28), (0.045, 0.3), (0.025, 0.31), (0, 0.312)]
         b.lathe(prof, V((EX, 0, NZ)), dr, eng, seg=8)
-    b.lathe([(0, -0.02), (0.045, -0.02), (0.045, 0.3), (0, 0.3)], V((EX + 0.08, 0, NZ)), X, steel, seg=12)   # shaft to the hub
+    b.lathe([(0, -0.02), (0.045, -0.02), (0.045, 0.3), (0, 0.3)], V((EX + 0.08, 0, NZ)), X, steel, seg=12)  # shaft to the hub
 
     # ---------- varnished walnut prop on a bolted hub (or a faint spin disc) ----------
     PX = 2.16
@@ -729,18 +775,22 @@ def biplane(v):
     # ---------- wings: matte slabs, square-ish tips, one clean rounded leading edge, faint flush rib tapes ----------
     RT = 0.14
     if tri:
-        specs = [dict(half=2.85, le0=0.95, c0=1.04, zc=lambda y: 1.0, t=0.16, ail=False),
-                 dict(half=3.1, le0=1.05, c0=1.04, zc=lambda y: 2.06, t=0.16, ail=False),
-                 dict(half=3.6, le0=1.15, c0=1.04, zc=lambda y: 2.6, t=0.16, ail=True)]
+        specs = [
+            dict(half=2.85, le0=0.95, c0=1.04, zc=lambda y: 1.0, t=0.16, ail=False),
+            dict(half=3.1, le0=1.05, c0=1.04, zc=lambda y: 2.06, t=0.16, ail=False),
+            dict(half=3.6, le0=1.15, c0=1.04, zc=lambda y: 2.6, t=0.16, ail=True),
+        ]
     else:
-        specs = [dict(half=3.65, le0=0.98, c0=1.2, zc=lambda y: 1.0 + abs(y) * 0.0524, t=0.135, ail=True),
-                 dict(half=4.0, le0=1.22, c0=1.3, zc=lambda y: 2.42, t=0.135, ail=True, cut=(0.45, 0.34))]
+        specs = [
+            dict(half=3.65, le0=0.98, c0=1.2, zc=lambda y: 1.0 + abs(y) * 0.0524, t=0.135, ail=True),
+            dict(half=4.0, le0=1.22, c0=1.3, zc=lambda y: 2.42, t=0.135, ail=True, cut=(0.45, 0.34)),
+        ]
     W = []
     TW = 0.013
     for sp in specs:
         half, ail = sp["half"], sp["ail"]
         extra = [round(0.05 * k * s, 3) for k in range(1, 10) for s in (-1, 1)] if sp.get("cut") else [0.0]
-        ss0, ribs, rsp = wing_stations(half, RT, 0.3, extra)
+        ss0, ribs, _rsp = wing_stations(half, RT, 0.3, extra)
         tapes = [r for r in ribs if abs(r) < half - 0.25 and (not sp.get("cut") or abs(r) > 0.5)]
         ss = sorted(set(ss0) | {round(r + d, 4) for r in tapes for d in (-TW, TW)})
         le, ch = planform_sq(half, sp["le0"], sp["c0"], RT, cut=sp.get("cut"))
@@ -752,6 +802,7 @@ def biplane(v):
             if 0.02 < u < 0.97 and any(abs(s - r) < TW for r in tapes):
                 return tape_m if side > 0 else tape_u
             return wing_m if side > 0 else under_m
+
         w.build(b, wm)
         W.append(w)
     low, up = W[0], W[-1]
@@ -789,28 +840,32 @@ def biplane(v):
                 fitting(p)
                 fitting(q)
             ry = s * 0.47
-            wires = [(low.at(wx(low, ry, 0.2), ry, 1), fu), (low.at(wx(low, ry, 0.72), ry, 1), ru),       # flying wires
-                     (up.at(wx(up, ry, 0.18), ry, -1), fl), (up.at(wx(up, ry, 0.7), ry, -1), rl)]         # landing wires
+            wires = [
+                (low.at(wx(low, ry, 0.2), ry, 1), fu),
+                (low.at(wx(low, ry, 0.72), ry, 1), ru),  # flying wires
+                (up.at(wx(up, ry, 0.18), ry, -1), fl),
+                (up.at(wx(up, ry, 0.7), ry, -1), rl),
+            ]  # landing wires
             for p, q in wires:
                 b.tube([p, q], wr, wire, seg=5, cap=False)
                 dd = (q - p).normalized()
                 tb = p + (q - p) * 0.12
                 b.tube([tb - dd * 0.035, tb + dd * 0.035], 0.014, brass, seg=6)
-            for xf, xu in ((1.08, 1.02), (0.38, 0.3)):                                    # cabane
+            for xf, xu in ((1.08, 1.02), (0.38, 0.3)):  # cabane
                 b.strut(V((xf, s * 0.3, fus.top(xf, 0.3) - 0.03)), up.at(xu, s * 0.42, -1) + Z * 0.02, 0.04, 0.02, strut_m)
-            b.tube([up.at(wx(up, s * 3.2, 0.8), s * 3.2, -1), low.at(wx(low, s * 3.0, 0.8), s * 3.0, 1)], 0.014, strut_m, seg=6)   # aileron link
+            b.tube([up.at(wx(up, s * 3.2, 0.8), s * 3.2, -1), low.at(wx(low, s * 3.0, 0.8), s * 3.0, 1)], 0.014, strut_m, seg=6)  # aileron link
 
     # ---------- undercarriage ----------
     ax, az, wrad = 0.92, 0.4, 0.4
     for s in (-1, 1):
         for xf in (1.3, 0.48):
             b.strut(V((xf, s * 0.33, fus.bot(xf, 0.33) + 0.05)), V((ax + (0.03 if xf > 1 else -0.03), s * 0.62, az + 0.02)), 0.045, 0.02, strut_m)
-        for k in range(5):   # shock-cord turns binding the axle to the V apex
+        for k in range(5):  # shock-cord turns binding the axle to the V apex
             b.lathe([(0.03, -0.012), (0.044, -0.012), (0.05, 0.0), (0.044, 0.012), (0.03, 0.012)], (ax, s * (0.56 + 0.026 * k), az), Y, cord, seg=14, ring=True)
         b.cube((ax, s * 0.62, az + 0.06), (0.16, 0.05, 0.05), steel)
     b.tube([V((ax, -0.93, az)), V((ax, 0.93, az))], 0.022, steel, seg=10)
-    if tri:   # Fokker axle wing
-        aw = Wing(frange(-0.72, 0.72, 6), lambda y: ax + 0.17, lambda y: 0.42, lambda y: az, t=0.16, cam=0.03, us=[1, .8, .6, .4, .25, .12, .05, 0])
+    if tri:  # Fokker axle wing
+        aw = Wing(frange(-0.72, 0.72, 6), lambda y: ax + 0.17, lambda y: 0.42, lambda y: az, t=0.16, cam=0.03, us=[1, 0.8, 0.6, 0.4, 0.25, 0.12, 0.05, 0])
         aw.build(b, lambda s, u, side: paint if side > 0 else under_m)
     else:
         b.strut(V((ax, -0.62, az + 0.03)), V((ax, 0.62, az + 0.03)), 0.05, 0.02, strut_m)
@@ -822,14 +877,22 @@ def biplane(v):
     TZ = 1.74
     tl, tc = planform_sq(1.28, -1.6, 0.74, 0.3, cut=(0.14, 0.12))
     tss0, _, _ = wing_stations(1.28, 0.3, 0.26, [round(0.035 * k * s, 3) for k in range(1, 5) for s in (-1, 1)])
-    tail = Wing(tss0, tl, tc, lambda y: TZ, t=0.11, cam=0.0, gap=0.006, us=[1, .85, .7, .63, .6, .5, .38, .26, .15, .07, .03, 0])
+    tail = Wing(tss0, tl, tc, lambda y: TZ, t=0.11, cam=0.0, gap=0.006, us=[1, 0.85, 0.7, 0.63, 0.6, 0.5, 0.38, 0.26, 0.15, 0.07, 0.03, 0])
     tail.build(b, lambda s, u, side: seam if 0.6 < u < 0.63 and abs(s) > 0.16 else wing_m)
     hx, a = -2.25, 0.36
     if not tri:
         fss = [1.8, 1.9, 2.0, 2.1, 2.2, 2.28, 2.34, 2.38, 2.405]
         fle = lambda z: -1.88 - (z - 1.8) / 0.6 * 0.3
-        fin = Wing(fss, fle, lambda z: max((fle(z) - hx - 0.01) * (1.0 if z < 2.3 else max(0.08, math.sqrt(max(0.0, 1 - ((z - 2.3) / 0.11) ** 2)))), 0.012),
-                   lambda z: 0.0, t=0.12, cam=0.0, vert=True, us=[1, .7, .45, .25, .1, .03, 0])
+        fin = Wing(
+            fss,
+            fle,
+            lambda z: max((fle(z) - hx - 0.01) * (1.0 if z < 2.3 else max(0.08, math.sqrt(max(0.0, 1 - ((z - 2.3) / 0.11) ** 2)))), 0.012),
+            lambda z: 0.0,
+            t=0.12,
+            cam=0.0,
+            vert=True,
+            us=[1, 0.7, 0.45, 0.25, 0.1, 0.03, 0],
+        )
         fin.build(b, lambda s, u, side: paint)
     ztop = 2.6 if not tri else 2.56
     rt = lambda x: min(1.0, max(0.0, (hx - x) / a))
@@ -839,9 +902,9 @@ def biplane(v):
     stripes = v.get("rudder")
     rud_m = [M(c, 0.62) for c in stripes] if stripes else [white_d] * 3
     plate_x(b, rx, zb, zt, 0.026, lambda x: rud_m[min(2, int(rt(x) * 3))])
-    b.tube([V((hx + 0.012, 0, 1.58)), V((hx + 0.012, 0, ztop + 0.03))], 0.018, steel, seg=6)   # hinge post
+    b.tube([V((hx + 0.012, 0, 1.58)), V((hx + 0.012, 0, ztop + 0.03))], 0.018, steel, seg=6)  # hinge post
     for k in range(3):
-        b.cube((hx + 0.012, 0, 1.75 + k * 0.32), (0.05, 0.06, 0.03), steel)                     # hinges
+        b.cube((hx + 0.012, 0, 1.75 + k * 0.32), (0.05, 0.06, 0.03), steel)  # hinges
     for s in (-1, 1):
         horn = V((hx - 0.06, s * 0.1, 1.68))
         b.cube(tuple(horn), (0.1, 0.012, 0.12), steel)
@@ -850,7 +913,7 @@ def biplane(v):
         b.cube(tuple(eh), (0.08, 0.012, 0.12), steel)
         b.tube([eh - Z * 0.05, fus.side(-1.5, 1.4, s, 0.004)], 0.008, wire, seg=5, cap=False)
         if not tri:
-            b.tube([tail.at(-1.95, s * 0.75, 1), V((-2.12, 0, 2.3))], 0.008, wire, seg=5, cap=False)   # bracing
+            b.tube([tail.at(-1.95, s * 0.75, 1), V((-2.12, 0, 2.3))], 0.008, wire, seg=5, cap=False)  # bracing
     p0 = V((-1.95, 0, fus.bot(-1.95) + 0.03))
     p1 = V((-2.18, 0, p0.z - 0.32))
     b.strut(p0, p1, 0.045, 0.025, wood)
@@ -862,8 +925,23 @@ def biplane(v):
     gx0, gx1 = (0.42, 1.22) if tri else (0.62, 1.38)
     for s in (-1, 1):
         y = s * 0.13
-        b.lathe([(0, gx0), (0.05, gx0), (0.053, gx0 + 0.02), (0.053, gx1 - 0.06), (0.043, gx1 - 0.04), (0.043, gx1), (0.032, gx1 + 0.025),
-                 (0.022, gx1 + 0.06), (0, gx1 + 0.06)], (0, y, gz), X, gunm, seg=16)
+        b.lathe(
+            [
+                (0, gx0),
+                (0.05, gx0),
+                (0.053, gx0 + 0.02),
+                (0.053, gx1 - 0.06),
+                (0.043, gx1 - 0.04),
+                (0.043, gx1),
+                (0.032, gx1 + 0.025),
+                (0.022, gx1 + 0.06),
+                (0, gx1 + 0.06),
+            ],
+            (0, y, gz),
+            X,
+            gunm,
+            seg=16,
+        )
         for k in range(8):
             x = gx0 + 0.09 + k * (gx1 - gx0 - 0.22) / 7
             for th in (0.0, 0.85):
@@ -876,19 +954,23 @@ def biplane(v):
             for x in (gx0 - 0.25, gx0 + 0.3):
                 b.tube([V((x, y, 2.05)), V((x, y, gz - 0.03))], 0.014, steel, seg=6)
     if not tri:
-        P.append(lib.sphere(1, (gx0 - 0.15, 0, fus.top(gx0 - 0.15) - 0.02), panel_m, 24, 12, scale=(0.5, 0.27, 0.11)))   # hump
+        P.append(lib.sphere(1, (gx0 - 0.15, 0, fus.top(gx0 - 0.15) - 0.02), panel_m, 24, 12, scale=(0.5, 0.27, 0.11)))  # hump
     b.tube([V((gx1 - 0.3, 0, gz + 0.05)), V((gx1 - 0.3, 0, gz + 0.13))], 0.008, steel, seg=4)
     P.append(lib.torus(0.06, 0.007, (gx1 - 0.3, 0, gz + 0.19), steel, rot=(0, math.pi / 2, 0), seg=24, mseg=6))
     wsx = -0.06 if not tri else -0.02
     wz = fus.top(wsx) + 0.08
     P.append(lib.box((0.012, 0.3, 0.14), (wsx, 0, wz), glass, 0.0, rot=(0, -0.45, 0)))
-    b.tube([V((wsx + 0.03, -0.155, wz - 0.07)), V((wsx - 0.03, -0.155, wz + 0.065)), V((wsx - 0.03, 0.155, wz + 0.065)),
-            V((wsx + 0.03, 0.155, wz - 0.07))], 0.012, steel, seg=6)
+    b.tube(
+        [V((wsx + 0.03, -0.155, wz - 0.07)), V((wsx - 0.03, -0.155, wz + 0.065)), V((wsx - 0.03, 0.155, wz + 0.065)), V((wsx + 0.03, 0.155, wz - 0.07))],
+        0.012,
+        steel,
+        seg=6,
+    )
 
     # ---------- markings (painted on the surfaces) ----------
-    WT = lambda w: (lambda u, s, o: w.at(u, s, 1, o))
-    WB = lambda w: (lambda u, s, o: w.at(u, s, -1, o))
-    FS = lambda s: (lambda u, z, o: fus.side(u, z, s, o))
+    WT = lambda w: lambda u, s, o: w.at(u, s, 1, o)
+    WB = lambda w: lambda u, s, o: w.at(u, s, -1, o)
+    FS = lambda s: lambda u, z, o: fus.side(u, z, s, o)
     if tri:
         for s in (-1, 1):
             yy = s * 2.55
@@ -936,17 +1018,18 @@ def bomber(v):
             r = R * math.sqrt(max(0.0, 1 - ((x - 5.45) / 1.0) ** 2))
         elif x < -2.6:
             t = min(1.0, (-2.6 - x) / 3.15)
-            r = R * (1 - 0.6 * t ** 1.25)
+            r = R * (1 - 0.6 * t**1.25)
             zc = 2.95 - 0.1 * t * t - r
             if x < -5.75:
                 r *= math.sqrt(max(0.0, 1 - ((x + 5.75) / 0.27) ** 2))
         else:
             r = R
         return (zc + r, zc - r, r, 0.5, 2.0, 2.0)
+
     fus = Body(ff)
     seams_x = [4.6, 3.2, 1.95, -0.9, -2.6, -4.1]
     seam_th = [33.75 * D2R, 146.25 * D2R, 213.75 * D2R, 326.25 * D2R]
-    xs = set(round(x, 4) for x in frange(-2.6, 5.45, 24))
+    xs = {round(x, 4) for x in frange(-2.6, 5.45, 24)}
     xs |= {round(5.45 + 1.0 * math.sin(math.pi / 2 * k / 12), 4) for k in range(13)}
     xs |= {round(x, 4) for x in frange(-5.75, -2.6, 14)} | {round(-5.75 - 0.27 * math.sin(math.pi / 2 * k / 8), 4) for k in range(9)}
     xs |= {5.3, 5.62, 5.95, 6.2, -5.55} | {round(x + d, 4) for x in seams_x for d in (-0.012, 0.012)}
@@ -972,6 +1055,7 @@ def bomber(v):
         if x1 - x0 < 0.03 or t1 - t0 < 0.03:
             return seam
         return metal
+
     fus.loft(b, xs, ths, mat=fmat)
     FR = 0.014
 
@@ -980,6 +1064,7 @@ def bomber(v):
 
     def fr_mer(th, x0, x1):
         b.tube([fus.pt(x0 + (x1 - x0) * k / 14, th * D2R, 0.005) for k in range(15)], FR, frame_m, seg=6)
+
     fr_ring(5.3, 22.5, 157.5)
     fr_ring(5.62, 22.5, 157.5)
     fr_ring(5.95, -55, 235)
@@ -1013,8 +1098,15 @@ def bomber(v):
     for s in (-1, 1):
         ys |= {round(s * x, 4) for x in frange(0, 8.5, 34)}
         ys |= {round(s * (8.5 + 0.5 * math.sin(math.pi / 2 * k / 7)), 4) for k in range(1, 8)}
-    wing = Wing(sorted(ys), wle, wch, wzc, t=lambda y: 0.15 - 0.06 * min(abs(y), half) / half, cam=0.02,
-                us=[1, .92, .84, .76, .745, .73, .64, .54, .44, .34, .25, .17, .1, .085, .05, .02, 0])
+    wing = Wing(
+        sorted(ys),
+        wle,
+        wch,
+        wzc,
+        t=lambda y: 0.15 - 0.06 * min(abs(y), half) / half,
+        cam=0.02,
+        us=[1, 0.92, 0.84, 0.76, 0.745, 0.73, 0.64, 0.54, 0.44, 0.34, 0.25, 0.17, 0.1, 0.085, 0.05, 0.02, 0],
+    )
 
     def wmat(s, u, side):
         a = abs(s)
@@ -1025,6 +1117,7 @@ def bomber(v):
         if u > 0.745 and 6.3 < a < 8.4:
             return metal2
         return metal
+
     wing.build(b, wmat)
     for s, lm in ((1, lred), (-1, lgreen)):
         b.uvs(tuple(wing.at(wle(s * 8.95) - 0.05, s * 8.95, 1, 0.0) - Z * 0.02), 0.045, lm, seg=10, rings=6)
@@ -1037,9 +1130,10 @@ def bomber(v):
 
         def nf(x, xf=xf, tw=tw, zn=zn, zw=zw):
             t = 0.0 if x > xf - 0.9 else min(1.0, (xf - 0.9 - x) / (xf - 0.9 - (tw - 0.35)))
-            r = 0.44 * max(0.0, 1 - t ** 1.7) ** 0.6
+            r = 0.44 * max(0.0, 1 - t**1.7) ** 0.6
             z = lerp(zn, zw + 0.02, t)
             return (z + r, z - r, r, 0.5, 2.0, 2.0)
+
         nac = Body(nf, yo=yn)
         nxs = sorted(set([round(x, 4) for x in frange(tw - 0.35, xf - 0.9, 14)] + [round(x, 4) for x in frange(xf - 0.9, xf, 5)]))
         nac.loft(b, nxs, angles(32), m=metal, capm=dark)
@@ -1054,32 +1148,45 @@ def bomber(v):
         if v.get("spin"):
             spin_disc(b, (xf + 0.16, yn, zn), X, 1.28, alpha_mat("#5a5f66", 0.2), r0=0.18)
         else:
-            propeller(b, (xf + 0.16, yn, zn), X, 1.28, 4, blade, yellow, phase=math.pi / 4, chord=0.27, root=0.14, beta=(1.0, 0.45),
-                      thick=(0.08, 0.022), tipf=0.9)
+            propeller(
+                b, (xf + 0.16, yn, zn), X, 1.28, 4, blade, yellow, phase=math.pi / 4, chord=0.27, root=0.14, beta=(1.0, 0.45), thick=(0.08, 0.022), tipf=0.9
+            )
         for k in range(16):
             a = TAU * k / 16
             n = e1 * math.cos(a) + e2 * math.sin(a)
-            b.cube(tuple(V((xf - 0.85, yn, zn)) + n * 0.445), (0.2, 0.16, 0.014), metal2, rot=(a - math.pi / 2, 0, 0))   # cowl flaps
+            b.cube(tuple(V((xf - 0.85, yn, zn)) + n * 0.445), (0.2, 0.16, 0.014), metal2, rot=(a - math.pi / 2, 0, 0))  # cowl flaps
         sy = sgn(yn)
         b.tube([V((xf - 0.7, yn + sy * 0.32, zn - 0.28)), V((xf - 1.7, yn + sy * 0.34, zn - 0.3))], 0.05, exh, seg=10)
-        b.lathe([(0, -0.06), (0.12, -0.06), (0.13, 0.0), (0.12, 0.06), (0, 0.06)], (xf - 1.75, yn + sy * 0.34, zn - 0.3), Y, steel, seg=20)   # turbo
+        b.lathe([(0, -0.06), (0.12, -0.06), (0.13, 0.0), (0.12, 0.06), (0, 0.06)], (xf - 1.75, yn + sy * 0.34, zn - 0.3), Y, steel, seg=20)  # turbo
 
     # ---------- tail: fin with fillet, rudder, stabiliser, letter ----------
     def fle0(z):
         return -1.75 - (z - 2.8) / 0.32 * 1.25 if z < 3.12 else -3.0 - (z - 3.12) / 1.25 * 1.62
+
     fte = lambda z: -5.95 + (z - 2.8) * 0.13
     fk = lambda z: 1.0 if z <= 4.12 else math.sqrt(max(0.0, 1 - ((z - 4.12) / 0.28) ** 2))
     fle = lambda z: fle0(z) - (1 - fk(z)) * (fle0(z) - fte(z)) * 0.4
     fch = lambda z: max((fle0(z) - fte(z)) * fk(z), 0.015)
-    fzs = sorted(set([2.8, 2.9, 3.0, 3.12] + [round(x, 4) for x in frange(3.12, 4.12, 8)] + [round(4.12 + 0.28 * math.sin(math.pi / 2 * k / 7), 4) for k in range(8)]))
-    fin = Wing(fzs, fle, fch, lambda z: 0.0, t=lambda z: min(0.11, 0.14 / fch(z)), cam=0.0, vert=True, tf=lambda p: V((p.x, p.y, 2.8 + (p.z - 2.8) * 0.875)),
-               us=[1, .9, .8, .7, .675, .66, .55, .44, .33, .22, .12, .06, .05, .02, 0])
+    fzs = sorted(
+        set([2.8, 2.9, 3.0, 3.12] + [round(x, 4) for x in frange(3.12, 4.12, 8)] + [round(4.12 + 0.28 * math.sin(math.pi / 2 * k / 7), 4) for k in range(8)])
+    )
+    fin = Wing(
+        fzs,
+        fle,
+        fch,
+        lambda z: 0.0,
+        t=lambda z: min(0.11, 0.14 / fch(z)),
+        cam=0.0,
+        vert=True,
+        tf=lambda p: V((p.x, p.y, 2.8 + (p.z - 2.8) * 0.875)),
+        us=[1, 0.9, 0.8, 0.7, 0.675, 0.66, 0.55, 0.44, 0.33, 0.22, 0.12, 0.06, 0.05, 0.02, 0],
+    )
     fin.build(b, lambda s, u, side: boot if (u < 0.055 and s > 3.15) else seam if (0.66 < u < 0.675 and s > 2.95) else metal2 if u > 0.675 else metal)
     hss = sorted({round(s * 2.5 * (k / 10 if k < 8 else 0.8 + 0.2 * math.sin(math.pi / 2 * (k - 8) / 2)), 4) for k in range(11) for s in (-1, 1)})
     hk = lambda y: 1.0 if abs(y) <= 2.0 else math.sqrt(max(0.0, 1 - ((abs(y) - 2.0) / 0.5) ** 2))
     hle = lambda y: -4.25 - 0.5 * abs(y) / 2.5 - (1 - hk(y)) * 0.3
     hch = lambda y: max((1.3 - 0.45 * abs(y) / 2.5) * hk(y), 0.015)
-    hst = Wing(hss, hle, hch, lambda y: 2.62, t=0.1, cam=0.0, us=[1, .85, .66, .64, .5, .35, .2, .1, .065, .05, .02, 0])
+    hst = Wing(hss, hle, hch, lambda y: 2.62, t=0.1, cam=0.0, us=[1, 0.85, 0.66, 0.64, 0.5, 0.35, 0.2, 0.1, 0.065, 0.05, 0.02, 0])
     hst.build(b, lambda s, u, side: boot if (u < 0.06 and abs(s) > 0.35) else seam if 0.64 < u < 0.66 else metal2 if u > 0.66 else metal)
     for s in (-1, 1):
         F = lambda u, z, o, s=s: fin.at(u, z, s, o)
@@ -1121,21 +1228,55 @@ def bomber(v):
     b.path_on(FSm, [(-4.03, 2.2), (-4.03, 2.3)], 0.03, 0.012, steel, seg=5)
 
     # ---------- landing gear (down): twin-wheel mains under the inboard nacelles, twin-wheel nose leg, open doors ----------
-    GZ = 0.92                                   # ground (floor) level
+    GZ = 0.92  # ground (floor) level
 
     def tyre_wheel(c, r, w):
         hw = w / 2
-        b.lathe([(r * 0.62, -hw * 0.78), (r * 0.82, -hw), (r * 0.96, -hw * 0.82), (r, -hw * 0.35), (r, hw * 0.35), (r * 0.96, hw * 0.82),
-                 (r * 0.82, hw), (r * 0.62, hw * 0.78)], c, Y, tyre, seg=24, ring=True)
-        b.lathe([(0, -hw * 0.9), (r * 0.22, -hw * 0.9), (r * 0.3, -hw * 0.7), (r * 0.64, -hw * 0.66), (r * 0.64, hw * 0.66), (r * 0.3, hw * 0.7),
-                 (r * 0.22, hw * 0.9), (0, hw * 0.9)], c, Y, metal2, seg=20)
+        b.lathe(
+            [
+                (r * 0.62, -hw * 0.78),
+                (r * 0.82, -hw),
+                (r * 0.96, -hw * 0.82),
+                (r, -hw * 0.35),
+                (r, hw * 0.35),
+                (r * 0.96, hw * 0.82),
+                (r * 0.82, hw),
+                (r * 0.62, hw * 0.78),
+            ],
+            c,
+            Y,
+            tyre,
+            seg=24,
+            ring=True,
+        )
+        b.lathe(
+            [
+                (0, -hw * 0.9),
+                (r * 0.22, -hw * 0.9),
+                (r * 0.3, -hw * 0.7),
+                (r * 0.64, -hw * 0.66),
+                (r * 0.64, hw * 0.66),
+                (r * 0.3, hw * 0.7),
+                (r * 0.22, hw * 0.9),
+                (0, hw * 0.9),
+            ],
+            c,
+            Y,
+            metal2,
+            seg=20,
+        )
 
     def leg(top, axle, r_up, r_lo):
         mid = top.lerp(axle, 0.55)
         b.lathe([(0, 0), (r_up, 0), (r_up, (mid - top).length), (0, (mid - top).length)], top, (mid - top).normalized(), steel, seg=12)
-        b.lathe([(0, 0), (r_lo, 0), (r_lo, (axle - mid).length + 0.02), (0, (axle - mid).length + 0.02)], mid - (axle - mid).normalized() * 0.05,
-                (axle - mid).normalized(), chrome, seg=12)
-        b.lathe([(0, -0.03), (r_up * 1.25, -0.03), (r_up * 1.25, 0.03), (0, 0.03)], mid, (axle - mid).normalized(), steel, seg=12)   # gland nut
+        b.lathe(
+            [(0, 0), (r_lo, 0), (r_lo, (axle - mid).length + 0.02), (0, (axle - mid).length + 0.02)],
+            mid - (axle - mid).normalized() * 0.05,
+            (axle - mid).normalized(),
+            chrome,
+            seg=12,
+        )
+        b.lathe([(0, -0.03), (r_up * 1.25, -0.03), (r_up * 1.25, 0.03), (0, 0.03)], mid, (axle - mid).normalized(), steel, seg=12)  # gland nut
 
     for yn in (-2.7, 2.7):
         zn = wzc(yn) - 0.12
@@ -1143,13 +1284,13 @@ def bomber(v):
         xm, rw = 0.55, 0.36
         ax_ = V((xm, yn, GZ + rw))
         leg(V((xm, yn, zb + 0.15)), ax_ + Z * 0.06, 0.085, 0.062)
-        b.lathe([(0, -0.34), (0.05, -0.34), (0.05, 0.34), (0, 0.34)], ax_, Y, steel, seg=10)                    # axle
+        b.lathe([(0, -0.34), (0.05, -0.34), (0.05, 0.34), (0, 0.34)], ax_, Y, steel, seg=10)  # axle
         for dy in (-0.21, 0.21):
             tyre_wheel(ax_ + Y * dy, rw, 0.2)
-        b.tube([V((xm, yn, GZ + rw + 0.45)), V((xm + 0.75, yn, zb + 0.08))], 0.04, steel, seg=8)              # drag brace
-        b.tube([V((xm - 0.06, yn, GZ + rw + 0.12)), V((xm - 0.16, yn, GZ + rw + 0.24)), V((xm - 0.05, yn, GZ + rw + 0.36))], 0.022, steel, seg=6)   # torque link
-        b.cube((xm + 0.05, yn, zb + 0.03), (1.3, 0.56, 0.04), dark)                                             # open wheel well
-        for s in (-1, 1):                                                                                      # doors hanging open
+        b.tube([V((xm, yn, GZ + rw + 0.45)), V((xm + 0.75, yn, zb + 0.08))], 0.04, steel, seg=8)  # drag brace
+        b.tube([V((xm - 0.06, yn, GZ + rw + 0.12)), V((xm - 0.16, yn, GZ + rw + 0.24)), V((xm - 0.05, yn, GZ + rw + 0.36))], 0.022, steel, seg=6)  # torque link
+        b.cube((xm + 0.05, yn, zb + 0.03), (1.3, 0.56, 0.04), dark)  # open wheel well
+        for s in (-1, 1):  # doors hanging open
             b.cube((xm + 0.05, yn + s * 0.32, zb - 0.16), (1.2, 0.035, 0.36), metal2)
             b.tube([V((xm + 0.4, yn + s * 0.3, zb - 0.02)), V((xm + 0.4, yn + s * 0.12, zb - 0.28))], 0.014, steel, seg=5)
     xn = 4.55
@@ -1178,14 +1319,34 @@ def bomber(v):
 # =====================================================================================================================
 # rescue helicopter
 # =====================================================================================================================
-HELI = Curve([(2.02, 1.3, 1.1, 0.06, .5, 2, 2), (1.95, 1.58, 0.82, 0.4, .5, 2.2, 2.2), (1.75, 1.82, 0.66, 0.6, .5, 2.4, 2.4),
-              (1.4, 1.98, 0.57, 0.7, .52, 2.8, 2.8), (0.9, 2.08, 0.55, 0.74, .55, 3.0, 3.2), (0.0, 2.1, 0.55, 0.75, .55, 3.0, 3.4),
-              (-0.7, 2.06, 0.6, 0.72, .55, 3.0, 3.2), (-1.25, 2.0, 0.85, 0.57, .58, 2.8, 2.8), (-1.8, 1.98, 1.3, 0.36, .55, 2.5, 2.5),
-              (-2.5, 1.98, 1.52, 0.25, .5, 2.3, 2.3), (-3.4, 1.97, 1.63, 0.19, .5, 2.2, 2.2), (-4.15, 1.98, 1.7, 0.15, .5, 2.2, 2.2),
-              (-4.3, 1.98, 1.72, 0.14, .5, 2.2, 2.2)])
-HUMP = Curve([(-1.45, 2.0, 1.96, 0.05, .5, 2, 2), (-1.35, 2.12, 1.96, 0.2, .2, 2.2, 2), (-1.0, 2.32, 1.96, 0.4, .15, 2.8, 2),
-              (-0.4, 2.38, 1.96, 0.46, .15, 3, 2), (0.6, 2.36, 1.96, 0.44, .15, 2.8, 2), (0.85, 2.25, 1.96, 0.36, .2, 2.5, 2),
-              (1.0, 2.04, 1.98, 0.06, .5, 2, 2)])
+HELI = Curve(
+    [
+        (2.02, 1.3, 1.1, 0.06, 0.5, 2, 2),
+        (1.95, 1.58, 0.82, 0.4, 0.5, 2.2, 2.2),
+        (1.75, 1.82, 0.66, 0.6, 0.5, 2.4, 2.4),
+        (1.4, 1.98, 0.57, 0.7, 0.52, 2.8, 2.8),
+        (0.9, 2.08, 0.55, 0.74, 0.55, 3.0, 3.2),
+        (0.0, 2.1, 0.55, 0.75, 0.55, 3.0, 3.4),
+        (-0.7, 2.06, 0.6, 0.72, 0.55, 3.0, 3.2),
+        (-1.25, 2.0, 0.85, 0.57, 0.58, 2.8, 2.8),
+        (-1.8, 1.98, 1.3, 0.36, 0.55, 2.5, 2.5),
+        (-2.5, 1.98, 1.52, 0.25, 0.5, 2.3, 2.3),
+        (-3.4, 1.97, 1.63, 0.19, 0.5, 2.2, 2.2),
+        (-4.15, 1.98, 1.7, 0.15, 0.5, 2.2, 2.2),
+        (-4.3, 1.98, 1.72, 0.14, 0.5, 2.2, 2.2),
+    ]
+)
+HUMP = Curve(
+    [
+        (-1.45, 2.0, 1.96, 0.05, 0.5, 2, 2),
+        (-1.35, 2.12, 1.96, 0.2, 0.2, 2.2, 2),
+        (-1.0, 2.32, 1.96, 0.4, 0.15, 2.8, 2),
+        (-0.4, 2.38, 1.96, 0.46, 0.15, 3, 2),
+        (0.6, 2.36, 1.96, 0.44, 0.15, 2.8, 2),
+        (0.85, 2.25, 1.96, 0.36, 0.2, 2.5, 2),
+        (1.0, 2.04, 1.98, 0.06, 0.5, 2, 2),
+    ]
+)
 
 
 def heli(v):
@@ -1195,7 +1356,7 @@ def heli(v):
     white = M("#f1f1ed", 0.4)
     glass = M("#2b3e50", 0.05, 0.35)
     dark, steel, hole = M("#25272b", 0.5, 0.4), M("#a9afb6", 0.3, 0.9), M("#121314", 0.9)
-    blade, rubber, yellow = M("#80868e", 0.48, 0.35), M("#1c1c1f", 0.85), M("#f2c230", 0.4)
+    blade, _rubber, yellow = M("#80868e", 0.48, 0.35), M("#1c1c1f", 0.85), M("#f2c230", 0.4)
     exh = M("#7a7f86", 0.45, 0.6)
     frame_r = M(mix(v["body"], "#000000", 0.25), 0.4)
     lamp = M("#efe6cf", 0.3, emit="#ffe9b0", strength=1.5)
@@ -1222,11 +1383,23 @@ def heli(v):
         if xm > -0.72 and in_arc(tm, 215 * D2R, 325 * D2R):
             return white
         return red
+
     fus.loft(b, xs, ths, mat=fmat)
     for x, a0, a1 in ((1.2, -11.25, 191.25), (1.62, -45, 225), (1.93, -45, 225)):
         b.tube([fus.pt(x, (a0 + (a1 - a0) * k / 24) * D2R, 0.006) for k in range(25)], 0.017, red, seg=6)
-    for th, x0, x1 in ((30, 1.2, 1.93), (60, 1.2, 1.93), (90, 1.2, 1.93), (120, 1.2, 1.93), (150, 1.2, 1.93), (-11.25, 1.2, 1.62),
-                       (191.25, 1.2, 1.62), (-45, 1.62, 1.93), (225, 1.62, 1.93), (0, 1.62, 1.93), (180, 1.62, 1.93)):
+    for th, x0, x1 in (
+        (30, 1.2, 1.93),
+        (60, 1.2, 1.93),
+        (90, 1.2, 1.93),
+        (120, 1.2, 1.93),
+        (150, 1.2, 1.93),
+        (-11.25, 1.2, 1.62),
+        (191.25, 1.2, 1.62),
+        (-45, 1.62, 1.93),
+        (225, 1.62, 1.93),
+        (0, 1.62, 1.93),
+        (180, 1.62, 1.93),
+    ):
         b.tube([fus.pt(x0 + (x1 - x0) * k / 10, th * D2R, 0.006) for k in range(11)], 0.017, red, seg=6)
     # wipers
     for th in (60, 120):
@@ -1238,11 +1411,12 @@ def heli(v):
 
     def rrect(u0, u1, v0, v1, r, n=6):
         pts = []
-        for (cu, cv, a0) in ((u1 - r, v0 + r, -90), (u1 - r, v1 - r, 0), (u0 + r, v1 - r, 90), (u0 + r, v0 + r, 180)):
+        for cu, cv, a0 in ((u1 - r, v0 + r, -90), (u1 - r, v1 - r, 0), (u0 + r, v1 - r, 90), (u0 + r, v0 + r, 180)):
             for k in range(n + 1):
                 a = (a0 + 90 * k / n) * D2R
                 pts.append((cu + r * math.cos(a), cv + r * math.sin(a)))
         return pts
+
     b.path_on(FSm, rrect(-0.62, 0.22, 0.72, 1.82, 0.08), 0.006, 0.013, dark, loop=True)
     b.decal(FSm, [((-0.48, 1.3), (0.08, 1.3), (0.08, 1.66), (-0.48, 1.66))], glass, 0.005, -Y, 6, 2)
     b.path_on(FSm, rrect(-0.48, 0.08, 1.3, 1.66, 0.05), 0.008, 0.016, white, loop=True)
@@ -1259,7 +1433,7 @@ def heli(v):
         b.tube([p + Y * (-s * 0.06) - X * 0.12, fus.side(-0.32, 0.7, s)], 0.012, steel, seg=4)
     # ---------- engine hump: intake, louvres, exhausts, beacon ----------
     hump = Body(HUMP)
-    hump.loft(b, sorted(set(round(x, 4) for x in frange(-1.45, 1.0, 22))), angles(32), m=red)
+    hump.loft(b, sorted({round(x, 4) for x in frange(-1.45, 1.0, 22)}), angles(32), m=red)
     b.cube((0.9, 0, 2.15), (0.05, 0.56, 0.14), hole, rot=(0, -0.5, 0))
     for k in range(5):
         b.cube((0.93, 0, 2.1 + k * 0.025), (0.02, 0.58, 0.01), steel, rot=(0, -0.5, 0))
@@ -1268,10 +1442,16 @@ def heli(v):
             x = -0.15 - k * 0.15
             p = hump.side(x, 2.2, s, 0.004)
             b.plate(p, hump.side(x, 2.2, s, 0.02) - p, (0.05, 0.16, 0.014), hole)
-        ed = V((-0.55, s * 0.8, -0.12)).normalized()            # short stubby exhaust stack out of the hump side
+        ed = V((-0.55, s * 0.8, -0.12)).normalized()  # short stubby exhaust stack out of the hump side
         ep = hump.side(-0.85, 2.12, s, -0.04)
-        b.lathe([(0, -0.02), (0.08, -0.02), (0.08, 0.22), (0.095, 0.235), (0.095, 0.29), (0.068, 0.29), (0.068, 0.2), (0, 0.19)], ep, ed, exh, seg=20,
-                mat=lambda j, i: hole if j >= 5 else exh)
+        b.lathe(
+            [(0, -0.02), (0.08, -0.02), (0.08, 0.22), (0.095, 0.235), (0.095, 0.29), (0.068, 0.29), (0.068, 0.2), (0, 0.19)],
+            ep,
+            ed,
+            exh,
+            seg=20,
+            mat=lambda j, i: hole if j >= 5 else exh,
+        )
         b.lathe([(0.083, 0.06), (0.092, 0.07), (0.092, 0.1), (0.083, 0.11)], ep, ed, steel, seg=20, ring=True)
     b.uvs((-1.05, 0, hump.top(-1.05) + 0.02), 0.05, lred, seg=10, rings=6)
     b.uvs((-0.55, 0, fus.bot(-0.55) - 0.02), 0.045, lred, seg=10, rings=6)
@@ -1291,10 +1471,16 @@ def heli(v):
         if v.get("spin"):
             continue
         bch = lambda r: 0.4 + 0.15 * min(1.0, (r - 0.5) / 0.4)
-        bl = Wing(sorted({0.5, 0.7, 0.9, 1.2, 1.6, 2.0, 2.4, 2.8, 3.1, 3.15, 3.25, 3.33, 3.39, 3.43, 3.46, 3.48}), lambda r: bch(r) / 2,
-                  lambda r: bch(r) if r < 3.3 else max(bch(r) * math.sqrt(max(0.0, 1 - ((r - 3.3) / 0.18) ** 2)), 0.03),
-                  lambda r: 2.8 - 0.045 * (r - 0.5), t=0.1, cam=0.02, us=[1, .85, .65, .45, .3, .18, .09, .04, 0],
-                  tf=lambda p, ar=ar: V((p.x * math.sin(ar) + p.y * math.cos(ar), -p.x * math.cos(ar) + p.y * math.sin(ar), p.z)))
+        bl = Wing(
+            sorted({0.5, 0.7, 0.9, 1.2, 1.6, 2.0, 2.4, 2.8, 3.1, 3.15, 3.25, 3.33, 3.39, 3.43, 3.46, 3.48}),
+            lambda r: bch(r) / 2,
+            lambda r: bch(r) if r < 3.3 else max(bch(r) * math.sqrt(max(0.0, 1 - ((r - 3.3) / 0.18) ** 2)), 0.03),
+            lambda r: 2.8 - 0.045 * (r - 0.5),
+            t=0.1,
+            cam=0.02,
+            us=[1, 0.85, 0.65, 0.45, 0.3, 0.18, 0.09, 0.04, 0],
+            tf=lambda p, ar=ar: V((p.x * math.sin(ar) + p.y * math.cos(ar), -p.x * math.cos(ar) + p.y * math.sin(ar), p.z)),
+        )
         bl.build(b, lambda r, u, side: white if 2.95 < r < 3.15 else blade)
     if v.get("spin"):
         spin_disc(b, (0, 0, 2.76), Z, 3.48, alpha_mat("#9aa0a8", 0.18), r0=0.3, seg=64)
@@ -1302,20 +1488,40 @@ def heli(v):
     fzs = [1.85, 2.0, 2.15, 2.3, 2.45, 2.58, 2.68, 2.76, 2.82, 2.86, 2.88]
     tfle = lambda z: -3.72 - (z - 1.85) * 0.58
     tfch = lambda z: max((0.86 - (z - 1.85) * 0.32) * (1.0 if z < 2.68 else math.sqrt(max(0.0, 1 - ((z - 2.68) / 0.2) ** 2))), 0.02)
-    tfin = Wing(fzs, tfle, tfch, lambda z: 0.0, t=0.15, cam=0.0, vert=True, us=[1, .75, .5, .3, .15, .05, 0])
+    tfin = Wing(fzs, tfle, tfch, lambda z: 0.0, t=0.15, cam=0.0, vert=True, us=[1, 0.75, 0.5, 0.3, 0.15, 0.05, 0])
     tfin.build(b, lambda z, u, side: white)
-    for z in (2.05, 2.35):   # fin stripes in the body colour
-        b.decal(lambda u, zz, o: tfin.at(u, zz, -1, o), [((tfle(z) - 0.02, z), (tfle(z) - tfch(z) + 0.03, z), (tfle(z + 0.12) - tfch(z + 0.12) + 0.03, z + 0.12),
-                (tfle(z + 0.12) - 0.02, z + 0.12))], red, 0.003, -Y, 6, 1)
-        b.decal(lambda u, zz, o: tfin.at(u, zz, 1, o), [((tfle(z) - 0.02, z), (tfle(z) - tfch(z) + 0.03, z), (tfle(z + 0.12) - tfch(z + 0.12) + 0.03, z + 0.12),
-                (tfle(z + 0.12) - 0.02, z + 0.12))], red, 0.003, Y, 6, 1)
+    for z in (2.05, 2.35):  # fin stripes in the body colour
+        b.decal(
+            lambda u, zz, o: tfin.at(u, zz, -1, o),
+            [((tfle(z) - 0.02, z), (tfle(z) - tfch(z) + 0.03, z), (tfle(z + 0.12) - tfch(z + 0.12) + 0.03, z + 0.12), (tfle(z + 0.12) - 0.02, z + 0.12))],
+            red,
+            0.003,
+            -Y,
+            6,
+            1,
+        )
+        b.decal(
+            lambda u, zz, o: tfin.at(u, zz, 1, o),
+            [((tfle(z) - 0.02, z), (tfle(z) - tfch(z) + 0.03, z), (tfle(z + 0.12) - tfch(z + 0.12) + 0.03, z + 0.12), (tfle(z + 0.12) - 0.02, z + 0.12))],
+            red,
+            0.003,
+            Y,
+            6,
+            1,
+        )
     TRC = V((-4.47, -0.11, 2.48))
     b.lathe([(0, 0), (0.09, 0), (0.1, 0.05), (0.07, 0.11), (0, 0.13)], TRC + Y * 0.05, -Y, dark, seg=20)
     propeller(b, TRC - Y * 0.1, -Y, 0.56, 3, blade, white, phase=0.4, chord=0.15, root=0.06, beta=(0.5, 0.18), thick=(0.035, 0.014), tipf=0.82)
     b.lathe([(0, 0.0), (0.05, 0.0), (0.05, 0.05), (0, 0.07)], TRC - Y * 0.08, -Y, red, seg=16)
-    hs = Wing(sorted({round(s * x, 4) for x in (0, 0.2, 0.4, 0.6, 0.75, 0.82, 0.88, 0.92, 0.95, 0.97) for s in (-1, 1)}), lambda y: -3.3,
-              lambda y: max(0.5 * (1.0 if abs(y) < 0.75 else math.sqrt(max(0.0, 1 - ((abs(y) - 0.75) / 0.22) ** 2))), 0.02),
-              lambda y: 1.8, t=0.15, cam=0.0, us=[1, .75, .5, .3, .15, .05, 0])
+    hs = Wing(
+        sorted({round(s * x, 4) for x in (0, 0.2, 0.4, 0.6, 0.75, 0.82, 0.88, 0.92, 0.95, 0.97) for s in (-1, 1)}),
+        lambda y: -3.3,
+        lambda y: max(0.5 * (1.0 if abs(y) < 0.75 else math.sqrt(max(0.0, 1 - ((abs(y) - 0.75) / 0.22) ** 2))), 0.02),
+        lambda y: 1.8,
+        t=0.15,
+        cam=0.0,
+        us=[1, 0.75, 0.5, 0.3, 0.15, 0.05, 0],
+    )
     hs.build(b, lambda y, u, side: white if abs(y) > 0.72 else red)
     b.uvs((-3.52, 0.96, 1.8), 0.032, lred, seg=8, rings=5)
     b.uvs((-3.52, -0.96, 1.8), 0.032, lgreen, seg=8, rings=5)
@@ -1326,11 +1532,17 @@ def heli(v):
     b.tube([V((1.98, 0, 1.3)), V((2.25, 0, 1.3))], 0.012, steel, seg=6)
     # ---------- skids + cross tubes ----------
     for s in (-1, 1):
-        P.append(lib.pipe([(-1.2, s * 0.85, 0.06), (0.4, s * 0.85, 0.06), (1.12, s * 0.85, 0.07), (1.38, s * 0.85, 0.16), (1.5, s * 0.85, 0.32)], 0.05, steel, seg=10))
+        P.append(
+            lib.pipe(
+                [(-1.2, s * 0.85, 0.06), (0.4, s * 0.85, 0.06), (1.12, s * 0.85, 0.07), (1.38, s * 0.85, 0.16), (1.5, s * 0.85, 0.32)], 0.05, steel, seg=10
+            )
+        )
         for x in (-0.9, 0.0, 0.9):
             b.cube((x, s * 0.85, 0.012), (0.2, 0.07, 0.024), dark)
     for x in (0.75, -0.6):
-        P.append(lib.pipe([(x, -0.85, 0.08), (x, -0.84, 0.3), (x, -0.64, 0.5), (x, 0, 0.6), (x, 0.64, 0.5), (x, 0.84, 0.3), (x, 0.85, 0.08)], 0.045, steel, seg=10))
+        P.append(
+            lib.pipe([(x, -0.85, 0.08), (x, -0.84, 0.3), (x, -0.64, 0.5), (x, 0, 0.6), (x, 0.64, 0.5), (x, 0.84, 0.3), (x, 0.85, 0.08)], 0.045, steel, seg=10)
+        )
     # ---------- rescue: winch davit + hook, searchlight ----------
     wxp = -0.2
     b.tube([V((wxp, -0.66, 1.98)), V((wxp, -0.74, 2.18)), V((wxp, -1.04, 2.18))], 0.03, yellow, seg=8)
@@ -1366,7 +1578,7 @@ def capsule(v):
     glass = M("#3f5a68", 0.08, 0.15) if not sc else M("#2e3438", 0.25, 0.3)
     hole = M("#0f0f10", 0.95)
     steel = M("#5d6167", 0.5, 0.6)
-    HS = dirv(165, -38)                      # heat-shield side (soot is heaviest there)
+    HS = dirv(165, -38)  # heat-shield side (soot is heaviest there)
     chars = [M(mix("#0b0908", "#1d1713", k / 7), 0.9 - 0.005 * k) for k in range(8)]
     streak = M("#211a15", 0.88)
     NB = 14
@@ -1407,6 +1619,7 @@ def capsule(v):
         if f1 == 0.06 or f0 == 0.94:
             return groove
         return shell
+
     bs.loft(rings, shell, mat=qmat)
     ball = bs.obj("ball")
 
@@ -1429,7 +1642,7 @@ def capsule(v):
         cutter.lathe([(0, R - 0.5), (0.45, R - 0.5), (0.45, R + 0.4), (0, R + 0.4)], C, dH, hole, seg=40)
         cut(ball, cutter.obj("hatch_cut"))
         b.lathe([(0.42, zR(0.42, -0.07)), (0.55, zR(0.55, -0.01)), (0.55, zR(0.55, 0.045)), (0.42, zR(0.42, 0.045))], C, dH, gunm, seg=40, ring=True)
-        up = (Z - dH * dH.z).normalized()   # the padded ejection seat seen through the open hatch
+        up = (Z - dH * dH.z).normalized()  # the padded ejection seat seen through the open hatch
         rt = up.cross(dH)
         rot = Matrix((rt, up, dH)).transposed().to_euler()
         pad, strap, frm = M("#5d564c", 0.84), M("#a9552b", 0.72), M("#3a3c40", 0.5, 0.6)
@@ -1445,17 +1658,22 @@ def capsule(v):
         bolt_ring(dH, 0.505, 0.047, 20, 0.016, gunm)
     else:
         # bevelled frame ring, the door recessed inside it (a dark gap round it), raised lever handle on posts, hinges
-        b.lathe([(0.6, zR(0.6) - 0.04), (0.6, zR(0.6, 0.03)), (0.575, zR(0.575, 0.06)), (0.52, zR(0.52, 0.065)), (0.495, zR(0.495, 0.05)),
-                 (0.49, zR(0.49, 0.01))], C, dH, trim, seg=48)
+        b.lathe(
+            [(0.6, zR(0.6) - 0.04), (0.6, zR(0.6, 0.03)), (0.575, zR(0.575, 0.06)), (0.52, zR(0.52, 0.065)), (0.495, zR(0.495, 0.05)), (0.49, zR(0.49, 0.01))],
+            C,
+            dH,
+            trim,
+            seg=48,
+        )
         b.lathe([(0.49, zR(0.49, 0.01)), (0.475, zR(0.475, 0.012)), (0.475, zR(0.475, 0.03))], C, dH, hole, seg=48)
         b.lathe([(0.475, zR(0.475, 0.03)), (0.46, zR(0.46, 0.042)), (0.3, zR(0.3, 0.046)), (0, R + 0.048)], C, dH, shell, seg=48)
         bolt_ring(dH, 0.548, 0.068, 20, 0.016, gunm)
-        e1, e2, dd = frame(dH)
-        for rho in (0.1, 0.34):                                  # horizontal grab bar on two posts
+        e1, e2, _dd = frame(dH)
+        for rho in (0.1, 0.34):  # horizontal grab bar on two posts
             p0 = hp(dH, rho, 0.0, 0.04)
             b.tube([p0, p0 + (p0 - C).normalized() * 0.1], 0.026, gunm, seg=8)
         b.tube([hp(dH, 0.08, 0.0, 0.135), hp(dH, 0.36, 0.0, 0.135)], 0.03, gunm, seg=8)
-        for k, ph in enumerate((math.pi - 0.45, math.pi + 0.45)):   # hinge knuckles + straps across the door
+        for k, ph in enumerate((math.pi - 0.45, math.pi + 0.45)):  # hinge knuckles + straps across the door
             pk = hp(dH, 0.5, ph, 0.075)
             tg = (hp(dH, 0.5, ph + 0.05, 0.075) - pk).normalized()
             b.lathe([(0, -0.07), (0.035, -0.07), (0.035, 0.07), (0, 0.07)], pk, tg, gunm, seg=12)
@@ -1464,13 +1682,27 @@ def capsule(v):
     # ---------- portholes: thick dark gunmetal frames, bolt rings, domed glass ----------
     rim_m = gunm if not sc else bronze
     for d, rr in ((dirv(0, 7), 0.32), (dirv(48, 30), 0.2)):
-        prof = [(rr + 0.15, zR(rr + 0.15) - 0.05), (rr + 0.15, zR(rr + 0.15, 0.035)), (rr + 0.13, zR(rr + 0.13, 0.08)), (rr + 0.07, zR(rr + 0.07, 0.1)),
-                (rr + 0.02, zR(rr + 0.02, 0.085)), (rr, zR(rr, 0.04)), (rr * 0.6, zR(rr * 0.6, 0.046)), (rr * 0.3, zR(rr * 0.3, 0.049)), (0, R + 0.05)]
+        prof = [
+            (rr + 0.15, zR(rr + 0.15) - 0.05),
+            (rr + 0.15, zR(rr + 0.15, 0.035)),
+            (rr + 0.13, zR(rr + 0.13, 0.08)),
+            (rr + 0.07, zR(rr + 0.07, 0.1)),
+            (rr + 0.02, zR(rr + 0.02, 0.085)),
+            (rr, zR(rr, 0.04)),
+            (rr * 0.6, zR(rr * 0.6, 0.046)),
+            (rr * 0.3, zR(rr * 0.3, 0.049)),
+            (0, R + 0.05),
+        ]
         b.lathe(prof, C, d, rim_m, seg=48, mat=lambda j, i: glass if j >= 5 else rim_m)
         bolt_ring(d, rr + 0.1, 0.098, 12 if rr > 0.25 else 8, 0.017, rim_m)
     # ---------- top (parachute) hatch in the body colour + lifting eye, aerials, mast ----------
-    b.lathe([(0.4, zR(0.4) - 0.04), (0.4, zR(0.4, 0.035)), (0.37, zR(0.37, 0.05)), (0.33, zR(0.33, 0.052)), (0, R + 0.055)], C, Z,
-            trim if not sc else chars[5], seg=40)
+    b.lathe(
+        [(0.4, zR(0.4) - 0.04), (0.4, zR(0.4, 0.035)), (0.37, zR(0.37, 0.05)), (0.33, zR(0.33, 0.052)), (0, R + 0.055)],
+        C,
+        Z,
+        trim if not sc else chars[5],
+        seg=40,
+    )
     bolt_ring(Z, 0.375, 0.05, 14, 0.015, gunm)
     P.append(lib.torus(0.07, 0.02, (0, 0, 2 * R + 0.12), gunm, rot=(math.pi / 2, 0, 0), seg=20, mseg=6))
     b.tube([V((0, 0, 2 * R + 0.03)), V((0, 0, 2 * R + 0.06))], 0.03, gunm, seg=10)
@@ -1512,6 +1744,7 @@ def capsule(v):
                 dd = (a * math.cos(u) + bd * math.sin(u) + cd * vv).normalized()
                 la = math.asin(max(-1.0, min(1.0, dd.z)))
                 return C + dd * (band_r(la) + off)
+
             b.decal(F, [((th0, -w0), (th1, -w1), (th1, w1), (th0, w0))], streak, 0.006, lambda p: p - C, 8, 1)
     return lib.join([ball] + P + [b.obj("capsule_parts")], "capsule")
 
@@ -1536,6 +1769,7 @@ def rocket(v):
     def Rz(z):
         t = min(1.0, max(0.0, (z - Z0) / (Z1 - Z0)))
         return RB * (1 + 0.045 * math.sin(math.pi * t))
+
     seams = [1.55, 4.2, 5.9]
     special = [1.65, 2.2, 2.75, 2.95, 3.35, 6.3, 6.75]
     prof = [(0, 1.02), (0.7, 1.02), (0.87, 1.06), (0.98, 1.18), (1.08, 1.36), (RB, Z0)]
@@ -1560,11 +1794,12 @@ def rocket(v):
             return seam
         if zm < Z0:
             return eng
-        if 1.65 < zm < 2.75:   # red / white roll-pattern band (quadrants line up with the fins)
+        if 1.65 < zm < 2.75:  # red / white roll-pattern band (quadrants line up with the fins)
             return red if (zm > 2.2) ^ ((i // 6) % 2 == 1) else w
         if zm > Z1 or 2.95 < zm < 3.35 or 6.3 < zm < 6.75:
             return red
         return w
+
     b.lathe(prof, V((0, 0, 0)), Z, w, seg=48, mat=bmat)
     e1, e2, _ = frame(Z)
     for z in seams + [Z1]:
@@ -1577,8 +1812,26 @@ def rocket(v):
     b.lathe([(RB - 0.006, Z1 - 0.012), (RB + 0.012, Z1 - 0.008), (RB + 0.012, Z1 + 0.008), (RB - 0.006, Z1 + 0.012)], V((0, 0, 0)), Z, steel, seg=48, ring=True)
     # nozzle bell (wall thickness) + cooling rings + gimbal rods
     K = 1.32
-    b.lathe([(0.22 * K, 1.08), (0.25 * K, 0.92), (0.33 * K, 0.7), (0.44 * K, 0.48), (0.53 * K, 0.3), (0.565 * K, 0.3), (0.575 * K, 0.34), (0.47 * K, 0.5),
-             (0.36 * K, 0.72), (0.29 * K, 0.92), (0.3 * K, 1.08)], V((0, 0, 0)), Z, eng, seg=40, mat=lambda j, i: soot if j < 4 else eng)
+    b.lathe(
+        [
+            (0.22 * K, 1.08),
+            (0.25 * K, 0.92),
+            (0.33 * K, 0.7),
+            (0.44 * K, 0.48),
+            (0.53 * K, 0.3),
+            (0.565 * K, 0.3),
+            (0.575 * K, 0.34),
+            (0.47 * K, 0.5),
+            (0.36 * K, 0.72),
+            (0.29 * K, 0.92),
+            (0.3 * K, 1.08),
+        ],
+        V((0, 0, 0)),
+        Z,
+        eng,
+        seg=40,
+        mat=lambda j, i: soot if j < 4 else eng,
+    )
     for z, r in ((0.45, 0.5), (0.62, 0.43), (0.8, 0.355)):
         b.lathe([(r * K, z - 0.02), (r * K + 0.03, z - 0.014), (r * K + 0.03, z + 0.014), (r * K, z + 0.02)], V((0, 0, 0)), Z, steel, seg=40, ring=True)
     for a in (45, 225):
@@ -1594,8 +1847,17 @@ def rocket(v):
     for az in (0, 90, 180, 270):
         ar = az * D2R
         tf = lambda p, ar=ar: V((p.y * math.cos(ar) - p.z * math.sin(ar), p.y * math.sin(ar) + p.z * math.cos(ar), p.x))
-        fin = Wing(fss, fle, fch, lambda s: 0.0, t=lambda s: min(0.16, 0.19 / fch(s)), cam=0.0, gap=0.014,
-                   us=[1, .9, .78, .62, .45, .3, .18, .1, .07, .05, .025, 0], tf=tf)
+        fin = Wing(
+            fss,
+            fle,
+            fch,
+            lambda s: 0.0,
+            t=lambda s: min(0.16, 0.19 / fch(s)),
+            cam=0.0,
+            gap=0.014,
+            us=[1, 0.9, 0.78, 0.62, 0.45, 0.3, 0.18, 0.1, 0.07, 0.05, 0.025, 0],
+            tf=tf,
+        )
         fin.build(b, lambda s, u, side: steel if u < 0.07 else red)
         d = dirv(az, 0)
         b.lathe([(0, 0.0), (0.16, 0.0), (0.17, 0.05), (0.12, 0.14), (0, 0.16)], d * 1.68, Z, dark, seg=20)
@@ -1608,7 +1870,7 @@ def rocket(v):
                 b.bolt(p, (fin.at(z, 1.2, side, 0.02) - p), 0.014, seam)
     CY = lambda u, z, o: V((math.cos(u / RB) * (Rz(z) + o), math.sin(u / RB) * (Rz(z) + o), z))
     for az, spans in ((0, [(1.56, 8.28)]), (90, [(1.56, 8.28)]), (180, [(1.56, 8.28)]), (270, [(1.56, 4.28), (5.76, 7.08), (8.02, 8.28)])):
-        for za, zb_ in spans:   # longitudinal seams (broken round the hatch and the porthole on the camera side)
+        for za, zb_ in spans:  # longitudinal seams (broken round the hatch and the porthole on the camera side)
             b.path_on(CY, [(az * D2R * RB, za), (az * D2R * RB, zb_)], 0.0, 0.008, seam, seg=5, step=0.4)
     # cable raceway following the bulge, crew windows (big, thick bolted rims), hatch, aerials, pitot, umbilical plate
     ra = 45 * D2R * RB
@@ -1617,7 +1879,7 @@ def rocket(v):
         b.cube(tuple(CY(ra, zc, 0.05)), (0.14, 0.18, 0.14), seam, rot=(0, 0, 45 * D2R))
     for az in (-90, 30, 150):
         u = az * D2R * RB
-        hint = (lambda p: V((p.x, p.y, 0)))
+        hint = lambda p: V((p.x, p.y, 0))
         b.disc(CY, u, 7.55, 0, 0.3, glass, 0.006, hint, seg=40, nr=3)
         b.ring_on(CY, u, 7.55, 0.345, 0.345, 0.03, 0.065, rim, seg=10, n=44)
         b.ring_on(CY, u, 7.55, 0.3, 0.3, 0.012, 0.022, rim, seg=8, n=40)
@@ -1634,17 +1896,30 @@ def rocket(v):
         pts = [(a0 + (a1 - a0) * k / n, b0) for k in range(n)] + [(a1, b0 + (b1 - b0) * k / n) for k in range(n)]
         pts += [(a1 - (a1 - a0) * k / n, b1) for k in range(n)] + [(a0, b1 - (b1 - b0) * k / n) for k in range(n)]
         return [CY(p, q, off) for p, q in pts]
+
     b._orient(b.loft([rect_ring(0.04, 0.04, 0.003), rect_ring(0.0, 0.0, 0.045)], w, cap=False), lambda p: V((p.x, p.y, 0)))
     b.decal(CY, [((u - hu, v0), (u + hu, v0), (u + hu, v1), (u - hu, v1))], w, 0.045, lambda p: V((p.x, p.y, 0)), 10, 10)
-    b.path_on(CY, [(u - hu - 0.07, v0 - 0.07), (u + hu + 0.07, v0 - 0.07), (u + hu + 0.07, v1 + 0.07), (u - hu - 0.07, v1 + 0.07)], 0.0, 0.012, dark,
-              seg=5, loop=True, step=0.08)
+    b.path_on(
+        CY,
+        [(u - hu - 0.07, v0 - 0.07), (u + hu + 0.07, v0 - 0.07), (u + hu + 0.07, v1 + 0.07), (u - hu - 0.07, v1 + 0.07)],
+        0.0,
+        0.012,
+        dark,
+        seg=5,
+        loop=True,
+        step=0.08,
+    )
     for z in (v0 + 0.2, v1 - 0.2):
         p = CY(u - hu - 0.02, z, 0.06)
         b.lathe([(0, -0.1), (0.035, -0.1), (0.035, 0.1), (0, 0.1)], p, Z, steel, seg=12)
         b.plate(CY(u - hu + 0.08, z, 0.05), V((p.x, p.y, 0)), (0.06, 0.22, 0.02), steel)
     hz = (v0 + v1) / 2
-    b.tube([CY(u + hu - 0.12, hz - 0.14, 0.045), CY(u + hu - 0.12, hz - 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.045)],
-           0.022, steel, seg=8)
+    b.tube(
+        [CY(u + hu - 0.12, hz - 0.14, 0.045), CY(u + hu - 0.12, hz - 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.045)],
+        0.022,
+        steel,
+        seg=8,
+    )
     for az in (135, -135):
         d = dirv(az, 0)
         b.tube([d * 1.06 + Z * 8.9, d * 1.32 + Z * 9.45], 0.012, steel, seg=4)
@@ -1657,21 +1932,75 @@ def rocket(v):
 
 
 AIR = {
-    "plane_triplane_red": (biplane, dict(body="#b8211d", wing="#c4241f", cowl="#a51c18", cowl_metal=False, strut="#2a2a2c", wings=3,
-                                         wheel_cover="#b8211d", roundel=("#000000", "#ffffff"),
-                                         tags=["day", "sky", "golden"], what="red WW1 triplane (the Red Baron's), three red wings")),
-    "plane_biplane_green": (biplane, dict(body="#5a6534", wing="#6c7640", under="#d8cfa4", under_body=True, cowl="#c8cbd0", panel="#c3c7cc",
-                                          rings=["#1d3f8c", "#ffffff", "#c8202a"], rudder=["#1d3f8c", "#ffffff", "#c8202a"], letter=("B", "#f1efe8"), wheel_cover="#e8e2cf",
-                                          roundel=("#c8202a", "#1d3f8c"), tags=["day", "sky", "airfield"],
-                                          what="olive British biplane with red-white-blue roundels")),
-    "plane_biplane_tan": (biplane, dict(body="#b59f6e", wing="#c4b07c", under="#ddd2ae", cowl="#b59f6e", cowl_metal=False,
-                                        wheel_cover="#e8dfc6", rings=["#c8202a", "#ffffff", "#1d3f8c"],
-                                        rudder=["#1d3f8c", "#ffffff", "#c8202a"], letter=("7", "#1c1c1e"), roundel=("#c8202a", "#1d3f8c"), tail="#1d3f8c",
-                                        tags=["day", "sky", "sunset"], what="tan French biplane, tricolour roundels")),
-    "plane_biplane_blue": (biplane, dict(body="#2d4f86", wing="#e7d9a8", under="#e7d9a8", cowl="#c8cbd0", panel="#c3c7cc", strut="#d9cba0",
-                                         rings=["#c8202a", "#1d3f8c", "#ffffff"], rudder=["#c8202a", "#ffffff", "#1d3f8c"], letter=("3", "#f1efe8"), wheel_cover="#e7d9a8",
-                                         roundel=("#ffffff", "#c8202a"), tags=["day", "sky", "airshow"],
-                                         what="blue and cream biplane")),
+    "plane_triplane_red": (
+        biplane,
+        dict(
+            body="#b8211d",
+            wing="#c4241f",
+            cowl="#a51c18",
+            cowl_metal=False,
+            strut="#2a2a2c",
+            wings=3,
+            wheel_cover="#b8211d",
+            roundel=("#000000", "#ffffff"),
+            tags=["day", "sky", "golden"],
+            what="red WW1 triplane (the Red Baron's), three red wings",
+        ),
+    ),
+    "plane_biplane_green": (
+        biplane,
+        dict(
+            body="#5a6534",
+            wing="#6c7640",
+            under="#d8cfa4",
+            under_body=True,
+            cowl="#c8cbd0",
+            panel="#c3c7cc",
+            rings=["#1d3f8c", "#ffffff", "#c8202a"],
+            rudder=["#1d3f8c", "#ffffff", "#c8202a"],
+            letter=("B", "#f1efe8"),
+            wheel_cover="#e8e2cf",
+            roundel=("#c8202a", "#1d3f8c"),
+            tags=["day", "sky", "airfield"],
+            what="olive British biplane with red-white-blue roundels",
+        ),
+    ),
+    "plane_biplane_tan": (
+        biplane,
+        dict(
+            body="#b59f6e",
+            wing="#c4b07c",
+            under="#ddd2ae",
+            cowl="#b59f6e",
+            cowl_metal=False,
+            wheel_cover="#e8dfc6",
+            rings=["#c8202a", "#ffffff", "#1d3f8c"],
+            rudder=["#1d3f8c", "#ffffff", "#c8202a"],
+            letter=("7", "#1c1c1e"),
+            roundel=("#c8202a", "#1d3f8c"),
+            tail="#1d3f8c",
+            tags=["day", "sky", "sunset"],
+            what="tan French biplane, tricolour roundels",
+        ),
+    ),
+    "plane_biplane_blue": (
+        biplane,
+        dict(
+            body="#2d4f86",
+            wing="#e7d9a8",
+            under="#e7d9a8",
+            cowl="#c8cbd0",
+            panel="#c3c7cc",
+            strut="#d9cba0",
+            rings=["#c8202a", "#1d3f8c", "#ffffff"],
+            rudder=["#c8202a", "#ffffff", "#1d3f8c"],
+            letter=("3", "#f1efe8"),
+            wheel_cover="#e7d9a8",
+            roundel=("#ffffff", "#c8202a"),
+            tags=["day", "sky", "airshow"],
+            what="blue and cream biplane",
+        ),
+    ),
     "capsule_vostok": (capsule, dict(body="#3e5838", tags=["space", "snow", "orbit"], what="round green space capsule with a porthole")),
     "capsule_scorched": (capsule, dict(body="#5a5f60", scorched=True, tags=["snow", "landing", "field"], what="landed capsule, scorched heat shield")),
     "rocket_white_red": (rocket, dict(body="#eef0f2", trim="#c42a22", tags=["launch", "space", "day"], what="white and red space rocket with fins")),
@@ -1681,11 +2010,23 @@ AIR = {
 
 
 FAMILIES = {"air": AIR}
-WORDS = {"tank": ["tank", "tanks", "panzer", "armour", "armored"], "plane": ["plane", "aeroplane", "airplane", "biplane", "triplane", "aircraft", "fighter", "jahaz"],
-         "car": ["car", "cars", "gaadi", "automobile", "taxi", "police"], "van": ["van", "truck", "delivery"], "bus": ["bus", "coach"],
-         "bike": ["bicycle", "bike", "cycle", "saikil"], "boat": ["boat", "boats", "naav", "fishing"], "warship": ["ship", "warship", "navy", "destroyer", "fleet"],
-         "buoy": ["buoy", "marker"], "capsule": ["capsule", "spaceship", "space"], "rocket": ["rocket", "launch"], "heli": ["helicopter", "chopper"],
-         "bomber": ["bomber", "plane", "aircraft"], "czech": ["hedgehog", "barrier", "obstacle"], "field": ["cannon", "gun", "artillery"]}
+WORDS = {
+    "tank": ["tank", "tanks", "panzer", "armour", "armored"],
+    "plane": ["plane", "aeroplane", "airplane", "biplane", "triplane", "aircraft", "fighter", "jahaz"],
+    "car": ["car", "cars", "gaadi", "automobile", "taxi", "police"],
+    "van": ["van", "truck", "delivery"],
+    "bus": ["bus", "coach"],
+    "bike": ["bicycle", "bike", "cycle", "saikil"],
+    "boat": ["boat", "boats", "naav", "fishing"],
+    "warship": ["ship", "warship", "navy", "destroyer", "fleet"],
+    "buoy": ["buoy", "marker"],
+    "capsule": ["capsule", "spaceship", "space"],
+    "rocket": ["rocket", "launch"],
+    "heli": ["helicopter", "chopper"],
+    "bomber": ["bomber", "plane", "aircraft"],
+    "czech": ["hedgehog", "barrier", "obstacle"],
+    "field": ["cannon", "gun", "artillery"],
+}
 
 
 def main():

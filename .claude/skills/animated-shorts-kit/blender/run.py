@@ -4,6 +4,7 @@ Generators: gen_rail gen_military gen_air gen_road gen_sea gen_nature gen_buildi
 or headless:  blender -b -P blender/gen_rail.py -- [--preview DIR] [--only ids]
 Prints are swallowed (short MCP replies); the return value lists what was made.
 """
+
 import contextlib
 import importlib
 import io
@@ -20,6 +21,7 @@ def run(gen, *args):
     if d not in sys.path:
         sys.path.insert(0, d)
     import lib
+
     importlib.reload(lib)
     sys.argv = ["blender", "--", *args]
     logging.disable(logging.INFO)
