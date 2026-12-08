@@ -19,7 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import blender_render, branding, casting, farm, freellm, sound
+from . import blender_render, brain, branding, casting, farm, freellm, sound
 from .common import DATA, KIT, log, run
 
 # every mistake already made on this channel: the director reads it first, the judge checks it first
@@ -118,7 +118,7 @@ def beat_table(script, beats):
 def _section(path, heading):
     """one '## heading' section of a reference file (the skill stays the single source of the rules)"""
     text = (KIT / path).read_text(encoding="utf-8")
-    m = re.search(r"^## " + re.escape(heading) + r".*?$(.*?)(?=^## |\Z)", text, re.S | re.M)
+    m = re.search(r"^## " + re.escape(heading) + r".*?$(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
     return m.group(1).strip() if m else ""
 
 
@@ -143,7 +143,7 @@ DIRECTOR_RULES = ("R4", "R5", "R11", "R20", "R22", "R24", "R34", "R35")  # brief
 def blueprint_rules():
     """DIRECTOR_RULES lines from references/13_REFERENCE_BLUEPRINT.md section 9 (the file stays the single source)"""
     text = _section("references/13_REFERENCE_BLUEPRINT.md", "9. RULES")
-    got = {r: " ".join(body.split()) for r, body in re.findall(r"^(R\d+) (.*?)(?=^R\d+ |\Z)", text, re.S | re.M)}
+    got = {r: " ".join(body.split()) for r, body in re.findall(r"^(R\d+) (.*?)(?=^R\d+ |\Z)", text, re.DOTALL | re.MULTILINE)}
     missing = [r for r in DIRECTOR_RULES if r not in got]
     if missing:
         raise RuntimeError(f"13_REFERENCE_BLUEPRINT.md lost rules {missing}")
@@ -154,10 +154,10 @@ def model_mistakes(director=False):
     """11_MISTAKES.md for the judge (and the director): without section F (how the humans' own work went wrong:
     render.bat, compiling, re-plans), which no plan or judgement can act on. The director also skips section E (voice and
     music: code makes them) and the judge's checklist (the judge's job; the list above it says the same)"""
-    text = re.sub(r"\n## F\. .*?(?=\n## G\. )", "", MISTAKES.read_text(encoding="utf-8"), flags=re.S)
+    text = re.sub(r"\n## F\. .*?(?=\n## G\. )", "", MISTAKES.read_text(encoding="utf-8"), flags=re.DOTALL)
     if director:
-        text = re.sub(r"\n## E\. .*?(?=\n## G\. )", "", text, flags=re.S)
-        text = re.sub(r"\n## JUDGE CHECKLIST.*", "\n", text, flags=re.S)
+        text = re.sub(r"\n## E\. .*?(?=\n## G\. )", "", text, flags=re.DOTALL)
+        text = re.sub(r"\n## JUDGE CHECKLIST.*", "\n", text, flags=re.DOTALL)
     return text
 
 
@@ -174,7 +174,7 @@ def _cast_rows(lang):
 
 
 def _section_md(text, title):
-    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
     return m.group(1) if m else ""
 
 
@@ -291,6 +291,13 @@ def directors(cfg, budget, call_claude):
     return chain
 
 
+def _author(director, free_before):
+    """who really wrote a plan: brain.call_claude hands the prompt to the free models when Claude is out (usage limit),
+    so the log must name them, not the Claude model that was asked. free_before = brain.USED["free"] before the call"""
+    who = director[0] + (f":{director[1]}" if director[1] else "")
+    return "freellm, Claude out" if director[0] == "claude" and brain.USED["free"] > free_before else who
+
+
 # ---------------------------------------------------------------- 3. checks
 def _env(vid):
     return dict(os.environ, VIDEO=vid)
@@ -354,8 +361,9 @@ GATE_HELP = {
     "CAMIN": "the camera is inside a wall/prop: smaller size, other angle or height",
     "CAMFACE": "the camera is too close to a face: bigger size",
     "CROP": "a face is cut by the frame: bigger size or other angle",
-    "OCCL": "the subject is hidden behind something: other angle",
+    "OCCL": "a face or the framed prop is hidden behind something: other angle, a higher camera, other slots for the person or prop; behind a wall: a closer camera or a wider lens",
     "FGBLOCK": "someone in front covers the subject: other angle or slots",
+    "EMPTY": "nobody is in the frame: frame a person (arms:X, not a lone hand:X); a prop close-up only as a held key",
 }
 
 # deterministic camera repairs, tried in order, each from the director's original key:
@@ -396,10 +404,13 @@ OVER = [_T(dh=12), _T(dh=22), _T(da=30, dh=12), _T(da=-30, dh=12)]
 
 
 def _cam_tries(f):
-    """-> (list name, variations) for one gate failure"""
-    if f["kind"] == "OCCL" and any(w in f["msg"] for w in LOW):
+    """-> (list name, variations) for one gate failure. OCCL goes by what hides the subject (the text after " behind "),
+    never by the subject's own name: "prop:sand behind facade X" is a wall case; matching "prop" in it gave only the
+    4 OVER heights and then a director call (Trash King, 12-07)"""
+    hid = f["msg"].split(" behind ", 1)[-1] if f["kind"] == "OCCL" else ""
+    if any(w in hid for w in LOW):
         return "over", OVER
-    kind = "CAMIN" if f["kind"] == "OCCL" and any(w in f["msg"] for w in WALLS) else f["kind"]
+    kind = "CAMIN" if any(w in hid for w in WALLS) else f["kind"]
     return kind, CAM_TRIES.get(kind, []) + CAM_FALLBACK
 
 
@@ -417,6 +428,25 @@ def _move_person(plan, beat, person, tries, bn):
         k.append(nxt)
         person["at"] = nxt
     return bool(nxt)
+
+
+def _insert(key):
+    """a key framing only props and / or a hand: nobody's head, shoulders or hips need be in it"""
+    return bool(key["on"]) and all(str(x).startswith(("prop:", "hand:")) for x in key["on"])
+
+
+def _show_person(key, beat):
+    """EMPTY (nobody in frame for >= 8 frames) next to an insert: no camera variation helps (2026-12-06 Makes: the
+    count stayed flat until a director call). The insert frames its person too: hand:X -> arms:X (X's head and both
+    hands), props -> + the beat's first person. -> True when the key changed"""
+    on = [("arms:" + x[5:]) if str(x).startswith("hand:") else x for x in key["on"]]
+    if on == key["on"]:
+        if not beat["people"]:
+            return False
+        on = [*key["on"], beat["people"][0]["role"]]
+    key["on"] = on
+    key["height"] = min(key.get("height", 4), 45)  # a top-down prop insert (up to 80) cannot hold a person
+    return True
 
 
 def autofix(plan, fails, tries, spots, timing=None):
@@ -462,6 +492,16 @@ def autofix(plan, fails, tries, spots, timing=None):
             beat["cut"] = True
             changed = True
             continue
+        emp = next((f for f in fl if f["kind"] == "EMPTY"), None)
+        if emp and ("show", bn, cn) not in tries:  # nobody in frame: the insert at either end of it frames its person too
+            tries[("show", bn, cn)] = True
+            before = beat["camera"][cn - 2] if cn > 1 and emp["key"].endswith("~") else None  # a travel: the key it leaves
+            ins = key if _insert(key) else before if before and _insert(before) else None
+            if ins is not None and _show_person(ins, beat):
+                for k_ in [k_ for k_ in tries if k_[0] in ("n", "best") and k_[1:3] in ((bn, cn), (bn, cn - 1))]:
+                    del tries[k_]
+                changed = True
+                continue
         state = {k: key[k] for k in ("size", "angle", "height", "fov", "on")}
         best = tries.get(("best", bn, cn))
         if best is None or frames < best[0]:
@@ -508,6 +548,16 @@ def autofix(plan, fails, tries, spots, timing=None):
 FRAMING = {"CAMIN", "CROP", "OCCL", "EMPTY", "FGBLOCK"}  # hard gates of check_framing.ts: every 2nd real frame
 
 
+def _kinds(fails):
+    """the gate failures by kind for the log, e.g. "OCCL 3 (1 not the subject), CROP 1": shows which check costs the
+    repair rounds (M61 added faces that are not the subject to OCCL)"""
+    out = {}
+    for f in fails:
+        out[f["kind"]] = out.get(f["kind"], 0) + 1
+    side = sum(1 for f in fails if f["kind"] == "OCCL" and "not the subject" in f["msg"])
+    return ", ".join(f"{k} {n}" + (f" ({side} not the subject)" if k == "OCCL" and side else "") for k, n in sorted(out.items())) or "none"
+
+
 def _frames(f):
     """distinct checked frames a gate failure covers. The gate prints one entry per failing point, and a face has six
     (top, chin, cheeks, eyes, mouth), so "CROP x12 f1012-1014" is 2 frames, not 12. Only the framing gates check every
@@ -545,14 +595,15 @@ def solve(cfg, vid, vdir, plan, label):
                 continue
         if r == int(st.get("autofix_rounds", 24)) or not autofix(plan, fails, tries, planc.SPOTS, timing):
             break
-        log(f"studio: {label} autofix {r + 1}: {len(fails)} gate failure(s), {frames} frames")
+        log(f"studio: {label} autofix {r + 1}: {len(fails)} gate failure(s), {frames} frames ({_kinds(fails)})")
     if not best["ok"] and best is not cur:
         planc.write(best["files"], vdir)
     return best
 
 
-def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work, offline=False):
-    """plan (or None: the first director drafts it) -> a plan whose files pass the gates.
+def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work, offline=False, author=None):
+    """plan (or None: the first director drafts it) -> a plan whose files pass the gates. author = who wrote a plan
+    passed in (the round log names it).
     Free director rounds, then Claude rescue rounds; every round is saved in <work>/versions/<label>/rounds/."""
     rd = Path(work) / "versions" / label / "rounds"
     rd.mkdir(parents=True, exist_ok=True)
@@ -589,7 +640,7 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         nfix = sum(1 for w in res["warnings"] if w.startswith("FIX "))
         log(
             f"studio: {label} round {n} ({who}): "
-            + ("PASS" if res["ok"] else f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s)")
+            + ("PASS" if res["ok"] else f"{len(res['problems'])} plan problem(s), {len(res['fails'])} gate failure(s) ({_kinds(res['fails'])})")
             + f", {nfix} auto-fixes"
         )
         return res
@@ -599,24 +650,29 @@ def build(cfg, script, beats, vid, vdir, budget, call_claude, plan, label, work,
         if res["ok"]:
             return res
         raise RuntimeError(f"studio: {label} sample plan fails: {(res['problems'] + [f['text'] for f in res['fails']])[:5]}")
+
+    def ask(director, *fix):
+        """direct() -> (plan, who really wrote it)"""
+        free = brain.USED["free"]
+        return direct(cfg, script, beats, director, budget, call_claude, work, *fix), _author(director, free)
+
     last = None
     for director, rounds in chain:
         who = director[0] + (f":{director[1]}" if director[1] else "")
+        by, author = author or who, None  # a plan passed in: whoever wrote it (v2: the judge's fixes, written in make())
         try:
             if plan is None:
-                plan = direct(cfg, script, beats, director, budget, call_claude, work)
+                plan, by = ask(director)
             elif last is not None:  # a new director starts by fixing the best failed plan so far
-                plan = direct(
-                    cfg, script, beats, director, budget, call_claude, work, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                )
+                plan, by = ask(director, last["plan"], last["problems"][:25] + [f["text"] for f in last["fails"][:25]])
             for r in range(rounds + 1):
-                last = attempt(plan, who)
+                last = attempt(plan, by)
                 if last["ok"]:
                     return last
                 if r == rounds:
                     break
                 notes = last["problems"][:25] + [f["text"] for f in last["fails"][:25]]
-                plan = direct(cfg, script, beats, director, budget, call_claude, work, last["plan"], notes)
+                plan, by = ask(director, last["plan"], notes)
         except (RuntimeError, ValueError) as e:
             log(f"studio: {label}: director {who} failed ({str(e)[:200]})", "WARN")
         if last is not None:
@@ -755,7 +811,7 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
 
 def known_mistakes(res):
     """the judge's checklist hits that name a real mistake id from 11_MISTAKES.md"""
-    ids = set(re.findall(r"^- (M\d{2}) ", MISTAKES.read_text(encoding="utf-8"), re.M))
+    ids = set(re.findall(r"^- (M\d{2}) ", MISTAKES.read_text(encoding="utf-8"), re.MULTILINE))
     return [m for m in res.get("mistakes") or [] if isinstance(m, dict) and m.get("id") in ids]
 
 
@@ -784,10 +840,12 @@ def make(cfg, script, timeline, voice_wav, work, call_claude=None, plan=None):
     def version(n, plan, notes=None):
         d = versions / f"v{n}"
         d.mkdir(parents=True, exist_ok=True)
+        author = None
         if notes is not None:  # the judge's fixes go to the best director available, then the same checks
-            director = directors(cfg, budget, call_claude)[0][0]
+            director, free = directors(cfg, budget, call_claude)[0][0], brain.USED["free"]
             plan = direct(cfg, script, beats, director, budget, call_claude, work, plan, notes)
-        res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline)
+            author = _author(director, free)
+        res = build(cfg, script, beats, vid, vdir, budget, call_claude, plan, f"v{n}", work, offline, author)
         (d / "plan.json").write_text(json.dumps(res["plan"], indent=1, ensure_ascii=False), encoding="utf-8")
         (d / "gates.txt").write_text(res["report"] + "\n" + "\n".join("WARNING " + w for w in res["warnings"]), encoding="utf-8")
         preview = render_any(cfg, vid, vdir, "Preview", d / "preview.mp4", timeout)

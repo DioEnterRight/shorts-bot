@@ -72,10 +72,12 @@ def test_offline_end_to_end(tmp_state, monkeypatch, tmp_path):
 
     monkeypatch.setattr(produce, "OUT", tmp_path / "out")
     cfg = produce.load_config()
-    work, meta, script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True, language="en", theme="story")
+    work, meta, _script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True, language="en", theme="story")
     final = work / "final.mp4"
     info = json.loads(
-        subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(final)], capture_output=True, text=True).stdout
+        subprocess.run(
+            ["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(final)], capture_output=True, text=True, check=False
+        ).stdout
     )
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     a = next(s for s in info["streams"] if s["codec_type"] == "audio")

@@ -17,7 +17,6 @@ import sys
 
 import numpy as np
 import soundfile as sf
-
 from common import load
 
 SR = 48000
@@ -167,7 +166,10 @@ def main(a):
     import json as _json
 
     r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True
+        ["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     meas = _json.loads(r.stderr[r.stderr.rindex("{") : r.stderr.rindex("}") + 1])
     gain = -14.0 - float(meas["input_i"])

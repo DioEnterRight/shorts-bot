@@ -3,7 +3,12 @@
 Ported from shorts-bot pipeline/studio.py (same rules) so any caller - the bot or a skill - gets the same solver.
 usage: python3 solve.py <plan.json> <src/videos/<id>>   -> writes the story files of the best plan, prints the gate report"""
 
-import json, os, pathlib, re, subprocess, sys
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import plan as planc

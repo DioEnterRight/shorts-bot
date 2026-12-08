@@ -2,8 +2,11 @@
 Flat cel-shaded round-head puppets with one uniform ink line, navy night lighting,
 bloom, vignette. Everything is drawn with skia-python."""
 
-import math, os, random
-import numpy as np, skia
+import math
+import os
+
+import numpy as np
+import skia
 
 W, H, FPS = 1920, 1080, 30  # world design space: sets are drawn in 1920x1080 coordinates
 # shorts-bot: RM_ASPECT=9:16 views the same world through a vertical 1080x1920 frame (portrait layouts in shots.py).
@@ -38,7 +41,7 @@ LIME = '#B8F04A'
 CREAM = '#FFF6DC'
 SKY = '#7FC8F8'
 PINK = '#FF6FA0'
-NAMED = dict(lime=LIME, cream=CREAM, red=RED, gold=GOLD, sky=SKY, pink=PINK, white='#FFFFFF', green='#5FCB72', orange='#FF9A3C')
+NAMED = {"lime": LIME, "cream": CREAM, "red": RED, "gold": GOLD, "sky": SKY, "pink": PINK, "white": '#FFFFFF', "green": '#5FCB72', "orange": '#FF9A3C'}
 
 
 # ---------------------------------------------------------------- colour + easing
@@ -66,7 +69,7 @@ def shade(h, k):  # k<1 darker, k>1 lighter
         r, g, b = r * k, g * k, b * k
     else:
         r, g, b = r + (255 - r) * (k - 1), g + (255 - g) * (k - 1), b + (255 - b) * (k - 1)
-    return '#%02X%02X%02X' % (int(min(255, r)), int(min(255, g)), int(min(255, b)))
+    return f'#{int(min(255, r)):02X}{int(min(255, g)):02X}{int(min(255, b)):02X}'
 
 
 def radial(cx, cy, r, colors, pos=None):
@@ -432,25 +435,25 @@ ARM = {  # left arm: (elbow, hand, show_hand); the right arm is mirrored
     'head': ((-150, -380), (-86, -470), True),
     'point': ((-150, -300), (-236, -306), True),
 }
-POSES = dict(
-    idle=('down', 'down'),
-    present=('down', 'present'),
-    explain=('gesture', 'down'),
-    think=('down', 'chin'),
-    pockets=('pocket', 'pocket'),
-    celebrate=('up', 'up'),
-    shrug=('shrug', 'shrug'),
-    point=('down', 'point'),
-    hips=('hip', 'hip'),
-    hold=('hold', 'hold'),
-    tiphat=('down', 'hat'),
-    wave=('down', 'wave'),
-    arms_crossed=('cross', 'cross'),
-    facepalm=('down', 'head'),
-    stressed=('head', 'head'),
-    push=('down', 'push'),
-    present_left=('present', 'down'),
-)
+POSES = {
+    "idle": ('down', 'down'),
+    "present": ('down', 'present'),
+    "explain": ('gesture', 'down'),
+    "think": ('down', 'chin'),
+    "pockets": ('pocket', 'pocket'),
+    "celebrate": ('up', 'up'),
+    "shrug": ('shrug', 'shrug'),
+    "point": ('down', 'point'),
+    "hips": ('hip', 'hip'),
+    "hold": ('hold', 'hold'),
+    "tiphat": ('down', 'hat'),
+    "wave": ('down', 'wave'),
+    "arms_crossed": ('cross', 'cross'),
+    "facepalm": ('down', 'head'),
+    "stressed": ('head', 'head'),
+    "push": ('down', 'push'),
+    "present_left": ('present', 'down'),
+}
 EMOTIONS = {  # eyes, mouth, brow, brow_tilt, extras
     'neutral': ('dot', 'smile', 0.0, 0.0, {}),
     'calm': ('dot', 'flat', 0.0, 0.0, {}),
@@ -469,14 +472,14 @@ EMOTIONS = {  # eyes, mouth, brow, brow_tilt, extras
     'embarrassed': ('half', 'flat', 0.0, -0.9, {'sweat': True}),
     'greedy': ('half', 'smirk', 0.9, 0.3, {'sparkle': True}),
 }
-SKINS = dict(
-    light=('#F1CFA8', '#D6AE84'),
-    fair=('#EBC79C', '#CFA677'),
-    tan=('#E6BE8E', '#C99F70'),
-    olive=('#C99C6E', '#A97E52'),
-    brown=('#A8754D', '#8A5C38'),
-    dark=('#7A4E32', '#603B24'),
-)
+SKINS = {
+    "light": ('#F1CFA8', '#D6AE84'),
+    "fair": ('#EBC79C', '#CFA677'),
+    "tan": ('#E6BE8E', '#C99F70'),
+    "olive": ('#C99C6E', '#A97E52'),
+    "brown": ('#A8754D', '#8A5C38'),
+    "dark": ('#7A4E32', '#603B24'),
+}
 
 
 def make_look(d):

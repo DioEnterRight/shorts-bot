@@ -7,7 +7,13 @@ The plan is the director's shot list in data form (references/09_PLAN_FORMAT.md)
 writing code. It compiles 1:1 onto the kit's own API: people = PersonP + seq(), camera = continuous TAKES of K() keys
 (03_CAMERA_GRAMMAR), sets = kits/grocery + kits/downtown + KayKit models. The kit's gates (06_CHECKS) still decide."""
 
-import json, math, os, pathlib, re, sys, unicodedata
+import json
+import math
+import os
+import pathlib
+import re
+import sys
+import unicodedata
 
 CODE = pathlib.Path(__file__).resolve().parents[3]  # .../code
 SKILL = CODE.parent  # .../animated-shorts-kit
@@ -45,7 +51,7 @@ PACK_SCALE = {
 def _union(path, name):
     """string-union members of `export type <name> = 'a' | 'b' ...` in a TS file (the engine stays the single source)"""
     src = (ENGINE / path).read_text(encoding='utf-8')
-    m = re.search(r'export type ' + name + r' = (.*?);', src, re.S)
+    m = re.search(r'export type ' + name + r' = (.*?);', src, re.DOTALL)
     return re.findall(r"'(\w+)'", m.group(1))
 
 
@@ -849,7 +855,6 @@ class Plan:
 
     def _fail(self, msg):
         self.problems.append(msg)
-        return None
 
     # ---------- writers ----------
     def _stage(self, cases):
@@ -1500,7 +1505,7 @@ def normalize(plan, beats):
             if SIZES.index(size) > mx:
                 fix(where, f'{size} does not fit at {spot}: {SPOTS[spot]["max"]}')
                 size = SIZES[mx]
-            num = lambda k, d, lo, hi: min(hi, max(lo, float(c.get(k, d)) if isinstance(c.get(k, d), (int, float)) else d))
+            num = lambda k, d, lo, hi, c=c: min(hi, max(lo, float(c.get(k, d)) if isinstance(c.get(k, d), (int, float)) else d))
             k2 = {
                 'at': _fix_time(c.get('at', 'start'), beats[i], fix, where),
                 'on': on,

@@ -10,13 +10,18 @@ kit actions, props from the beat's `props` field or - when a model left it out -
 light per shot, edits (Hindi: hard cuts; English: dissolves / whips / travel). The kit's gates + the deterministic solver
 (solve.py) then repair framing. Nothing here invents story: it only stages what the script says."""
 
-import json, os, pathlib, re, subprocess, sys
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import acting as director
 import plan as planc
 import solve as solver
-import acting as director
 
 CODE = planc.CODE
 

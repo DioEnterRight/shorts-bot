@@ -69,7 +69,7 @@ def test_skill_is_the_single_head_skill():
 
 
 def test_sample_plan_compiles_in_both_languages(vdir, plan):
-    files, problems, warnings = planc.compile_plan(plan, vdir)
+    files, problems, _warnings = planc.compile_plan(plan, vdir)
     assert problems == [] and files
     assert set(files) >= {"stage.ts", "takes.ts", "set.tsx", "solids.ts", "look.ts", "tsconfig.json", "keymap.json", "sfx.json"}
     km = json.loads(files["keymap.json"])
@@ -109,7 +109,7 @@ def test_give_is_shown_hand_to_hand(vdir, plan):
     a, b = (q["role"] for q in p["beats"][i]["people"][:2])
     p["beats"][i]["give"] = {"from": a, "to": b, "item": "money", "at": "start"}  # a word, not an id: mapped to cash
     p["beats"][i]["props"] = [{"name": "cash", "model": "thing/cash", "at": "back"}]
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [] and files
     clean = json.loads(files["plan.json"])["beats"][i]
     assert clean["give"]["item"] == "cash" and clean["props"] == []
@@ -241,6 +241,111 @@ def test_autofix_changes_only_failing_keys_and_climbs_from_the_best_state():
     assert plan["beats"][0]["people"][0]["at"] != "left"
 
 
+def test_a_face_behind_a_prop_looks_over_it_then_moves_the_person():
+    """M61 (popcorn video 2026-12-05): the shot framed the machine and the vendor's face sat behind its hopper. The gate
+    now names that face; the repair looks over the prop first, and when that is used up the hidden person moves."""
+    plan = {
+        "cast": {"vendor": "woman"},
+        "beats": [
+            {
+                "spot": "grocery_front",
+                "people": [{"role": "vendor", "at": "left"}],
+                "props": [{"name": "popper", "model": "thing/machine", "at": "front_left"}],
+                "camera": [{"at": "start", "on": ["prop:popper"], "size": "MS", "angle": 0, "height": 2, "fov": 40}],
+            }
+        ],
+    }
+    f = {"kind": "OCCL", "key": "b010", "beat": 1, "cam": 1, "n": 71, "msg": "woman face behind prop popper (in the frame, not the subject)"}
+    assert studio._cam_tries(f)[0] == "over"
+    tries = {}
+    assert studio.autofix(plan, [f], tries, planc.SPOTS)
+    key = plan["beats"][0]["camera"][0]
+    assert key["height"] == 14 and key["on"] == ["prop:popper"]  # first try: the camera looks over the hopper
+    for _ in range(10):
+        studio.autofix(plan, [f], tries, planc.SPOTS)
+    assert plan["beats"][0]["people"][0]["at"] not in ("left", "front_left")  # tries used up: the vendor steps aside
+
+
+def test_a_prop_hidden_behind_a_building_gets_the_wall_tries():
+    """Trash King (2026-12-07): "prop:sand behind facade ..." matched "prop" in the low-prop list, so a beat with
+    nobody in it got only the 4 OVER heights, then a director call and the 2D fallback. OCCL goes by what hides the
+    subject: a facade is a wall case (smaller size, wider lens); a face behind a prop still looks over it (M61)."""
+    plan = {
+        "cast": {},
+        "beats": [
+            {
+                "spot": "workshop",
+                "people": [],
+                "props": [{"name": "sand", "thing": "pile", "at": "center"}],
+                "camera": [{"at": "start", "on": ["prop:sand"], "size": "MS", "angle": 0, "height": 8, "fov": 40}],
+            }
+        ],
+    }
+    f = {"kind": "OCCL", "key": "b080", "beat": 1, "cam": 1, "n": 34, "msg": "prop:sand behind facade THE OKLAHOMA NEWS"}
+    assert studio._cam_tries(f)[0] == "CAMIN"
+    assert studio._cam_tries({**f, "msg": "woman face behind prop popper (in the frame, not the subject)"})[0] == "over"
+    assert studio._cam_tries({**f, "msg": "cart 0 behind counter"})[0] == "over"
+    assert studio._cam_tries({**f, "msg": "man face behind woman"})[0] == "OCCL"
+    tries, seen = {}, set()
+    for rounds in range(30):
+        if not studio.autofix(plan, [f], tries, planc.SPOTS):
+            break
+        k = plan["beats"][0]["camera"][0]
+        seen.add((k["size"], k["fov"]))
+    assert rounds > 4 and any(s != "MS" or v != 40 for s, v in seen)  # sizes and lenses, not only 4 heights
+    assert "prop" in studio.GATE_HELP["OCCL"]
+
+
+def test_nobody_in_frame_next_to_an_insert_frames_its_person():
+    """EMPTY (2026-12-06 Makes: the count stayed flat through every camera try, then a director call): a held hand
+    close-up frames the person's gesture box; a travel into a prop insert frames the beat's person with the prop; a
+    travel out of one puts the person into the insert it leaves. Once per key, then the camera tries as before."""
+
+    def plan(cams):
+        return {
+            "cast": {"shopper": "shopper"},
+            "beats": [
+                {
+                    "spot": "grocery_inside",
+                    "people": [{"role": "shopper", "at": "far_right"}],
+                    "props": [{"name": "basket", "model": "thing/basket", "at": "back_left"}],
+                    "camera": [{"at": "start", "size": "MCU", "angle": 10, "height": 6, "fov": 40, **c} for c in cams],
+                }
+            ],
+        }
+
+    def empty(key, cam):
+        return {"kind": "EMPTY", "key": key, "beat": 1, "cam": cam, "n": 28, "f0": 284, "f1": 338, "msg": "nobody in frame (1 people in the beat)"}
+
+    held = plan([{"on": ["shopper"]}, {"on": ["hand:shopper"]}])
+    tries = {}
+    assert studio.autofix(held, [empty("b031", 2)], tries, planc.SPOTS)
+    assert held["beats"][0]["camera"][1]["on"] == ["arms:shopper"]
+    studio.autofix(held, [empty("b031", 2)], tries, planc.SPOTS)  # still empty: the camera variations take over
+    assert held["beats"][0]["camera"][1]["on"] == ["arms:shopper"]
+    into = plan([{"on": ["shopper"]}, {"on": ["prop:basket"], "height": 60}])
+    assert studio.autofix(into, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert into["beats"][0]["camera"][1]["on"] == ["prop:basket", "shopper"] and into["beats"][0]["camera"][1]["height"] == 45
+    out = plan([{"on": ["prop:basket"], "height": 60}, {"on": ["shopper"]}])
+    assert studio.autofix(out, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert out["beats"][0]["camera"][0]["on"] == ["prop:basket", "shopper"] and out["beats"][0]["camera"][1]["on"] == ["shopper"]
+    people = plan([{"on": ["shopper"]}, {"on": ["shopper"]}])  # no insert: nothing to give a person, the camera tries run
+    assert studio.autofix(people, [empty("b031~", 2)], {}, planc.SPOTS)
+    assert all(k["on"] == ["shopper"] for k in people["beats"][0]["camera"])
+    assert "EMPTY" in studio.GATE_HELP
+
+
+def test_the_log_names_the_failing_gate_kinds():
+    """the autofix and repair-round log lines say which checks failed, so a rise in repair rounds can be traced (M61)"""
+    fails = [
+        {"kind": "OCCL", "msg": "woman face behind prop popper (in the frame, not the subject)"},
+        {"kind": "OCCL", "msg": "man face behind cart 0"},
+        {"kind": "CROP", "msg": "man top out"},
+    ]
+    assert studio._kinds(fails) == "CROP 1, OCCL 2 (1 not the subject)"
+    assert studio._kinds([]) == "none"
+
+
 def test_logic_failures_move_the_person():
     plan = {
         "cast": {"a": "man", "b": "kid"},
@@ -343,7 +448,7 @@ def test_gate_report_becomes_failures(tmp_path, monkeypatch):
 
 def test_waiver_counts_checked_frames_not_points():
     """the gate prints one entry per failing face point: "CROP x12 f1012-1014" is 2 checked frames, a glitch"""
-    f = lambda kind, n, f0, f1: {"kind": kind, "n": n, "f0": f0, "f1": f1}  # noqa: E731
+    f = lambda kind, n, f0, f1: {"kind": kind, "n": n, "f0": f0, "f1": f1}
     assert studio._frames(f("CROP", 12, 1012, 1014)) == 2  # framing gates check every 2nd frame
     assert studio._frames(f("CROP", 12, 1000, 1040)) == 12  # a long stretch is never a glitch
     assert studio._frames(f("FLOOR", 3, 0, 2)) == 3  # FLOOR checks every frame
@@ -362,7 +467,7 @@ def test_sample_plan_passes_the_kit_gates(tmp_path, sample, plan):
         files, problems, _ = planc.compile_plan(plan, vdir)
         assert not problems
         planc.write(files, vdir)
-        ok, report, fails = studio.gates(vid, vdir)
+        ok, _report, fails = studio.gates(vid, vdir)
         assert ok, fails
     finally:
         import shutil
@@ -410,6 +515,42 @@ def test_build_escalates_from_free_model_to_claude(tmp_path, monkeypatch):
     assert len(list((tmp_path / "versions" / "v1" / "rounds").glob("round_*.json"))) >= 2
 
 
+def test_the_round_log_says_when_the_free_models_wrote_the_plan(tmp_path, monkeypatch, capsys):
+    """Claude out (usage limit): brain.call_claude hands the director prompt to the free models, so the round log names
+    them, not the Claude model that was asked (2026-12-06 logs said claude:opus for free-model plans)"""
+    from pipeline import brain
+
+    cfg = {"studio": {"director": "claude", "claude_model": "sonnet", "repair_rounds": 1, "rescue": False}}
+    calls = []
+
+    def solve(cfg_, vid, vdir, plan, label):
+        ok = plan["n"] == 2
+        return {"ok": ok, "plan": plan, "files": {}, "fails": [], "warnings": [], "problems": [] if ok else ["beat 1: bad"], "report": ""}
+
+    def direct(cfg_, script, beats, director, budget, call_claude, work, plan=None, notes=None):
+        calls.append(director)
+        if len(calls) == 2:
+            brain.USED["free"] += 1  # the repair call: Claude hit its limit, a free model answered
+        return {"n": len(calls)}
+
+    monkeypatch.setitem(brain.USED, "free", 0)
+    monkeypatch.setattr(studio, "solve", solve)
+    monkeypatch.setattr(studio, "direct", direct)
+    assert studio.build(cfg, {}, [], "v", tmp_path, None, lambda *a, **k: "", None, "v1", tmp_path)["ok"]
+    out = capsys.readouterr().out
+    assert "v1 round 1 (claude:sonnet): 1 plan problem(s)" in out
+    assert "v1 round 2 (freellm, Claude out): PASS" in out
+    assert json.loads((tmp_path / "versions" / "v1" / "rounds" / "round_02.json").read_text())["director"] == "freellm, Claude out"
+    # v2: make() writes the judge's fixes itself and passes the plan in, with who wrote it
+    free = brain.USED["free"]
+    brain.USED["free"] += 1
+    assert studio._author(("claude", "sonnet"), free) == "freellm, Claude out"
+    assert studio._author(("claude", "sonnet"), brain.USED["free"]) == "claude:sonnet"
+    assert studio._author(("freellm", None), free) == "freellm"
+    studio.build(cfg, {}, [], "v", tmp_path, None, lambda *a, **k: "", {"n": 2}, "v2", tmp_path, author="freellm, Claude out")
+    assert "v2 round 1 (freellm, Claude out): PASS" in capsys.readouterr().out
+
+
 def test_the_named_place_is_the_place_we_see():
     assert planc.place_named("He walked into a bank with a plan")["en"][0] == "bank_lobby"
     assert planc.place_named("the bank vault would not open")["en"][0] == "bank_vault"
@@ -440,7 +581,7 @@ def test_top_down_inserts_are_for_props_only(vdir, plan):
     cam = p["beats"][2]["camera"]
     cam[0].update({"on": ["prop:basket"], "size": "CU", "height": 75})
     cam[1].update({"height": 75})  # on the shopper: clamped
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == []
     takes = files["takes.ts"]
     assert "'prop:basket', 'CU', " in takes.replace('"', "'") and ", 75.0, " in takes
@@ -481,7 +622,7 @@ def test_lying_down_is_an_action_framed_from_above(vdir, plan):
     assert "lie" in planc.ACTS
     p = copy.deepcopy(plan)
     p["beats"][2]["people"][0]["acts"] = [["start", "lie", "closed"]]
-    files, problems, warnings = planc.compile_plan(p, vdir)
+    files, problems, _warnings = planc.compile_plan(p, vdir)
     assert problems == [] and "'lie', 'closed'" in files["stage.ts"]
     keys = [l for l in files["takes.ts"].splitlines() if "K(R.b03" in l]
     assert keys and all(", 12.0, " in k for k in keys)

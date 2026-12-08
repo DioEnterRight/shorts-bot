@@ -24,7 +24,7 @@ def test_mistake_ids_are_unique_and_models_skip_the_process_section():
     director or judge, so their prompts leave it out and keep the room for the cast and the world"""
     import re
 
-    ids = re.findall(r"^- (M\d{2}) ", studio.MISTAKES.read_text(encoding="utf-8"), re.M)
+    ids = re.findall(r"^- (M\d{2}) ", studio.MISTAKES.read_text(encoding="utf-8"), re.MULTILINE)
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     text = studio.model_mistakes()
     assert "render.bat" not in text and "## F." not in text and "M42" in text and "M60" in text and "JUDGE CHECKLIST" in text

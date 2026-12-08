@@ -11,16 +11,14 @@ Fonts: Poppins-ExtraBold.ttf in --fonts DIR (OFL, github.com/google/fonts).
 
 import math
 import subprocess
-
-import face_avoid
-import outro as outro_card
 import sys
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
+import face_avoid
+import outro as outro_card
 from common import load
+from PIL import Image, ImageDraw, ImageFont
 
 INK = (20, 20, 24)
 

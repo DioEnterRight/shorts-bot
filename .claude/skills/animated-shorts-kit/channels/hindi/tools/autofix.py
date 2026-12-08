@@ -17,7 +17,7 @@ import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import PROFILES, PUNCT, schema, tokens  # noqa: E402
+from common import PROFILES, PUNCT, schema, tokens
 
 DISCLAIMER = "Kalpanik business kahani · aankde udaharan"
 SYN = {  # common free-model synonyms -> the vocabulary (both skills; unknown keys are ignored)
@@ -69,7 +69,7 @@ SYN = {  # common free-model synonyms -> the vocabulary (both skills; unknown ke
 def extract_json(text):
     """the first complete JSON object in a model reply (fences, prose, trailing commas, smart quotes tolerated)"""
     t = text.strip().lstrip("﻿")
-    t = re.sub(r"^```(?:json)?\s*|\s*```\s*$", "", t, flags=re.M)
+    t = re.sub(r"^```(?:json)?\s*|\s*```\s*$", "", t, flags=re.MULTILINE)
     t = t.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
     start = t.find("{")
     if start < 0:

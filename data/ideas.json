@@ -1695,6 +1695,582 @@
       "video_id": "20261205-075051-en-why-cards-hurt-less-than-cas",
       "status": "produced",
       "created": "2026-12-05T09:58+05:30"
+    },
+    {
+      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
+      "question": "How did a pile of bird droppings make a man incredibly wealthy?",
+      "hook": "He spent his life savings on a tiny island covered in bird poop.",
+      "angle": "Focuses on the extreme ridicule he faced from locals, escalating to his ultimate victory as the island became the world's most valuable fertilizer source.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-100055-en-the-guano-fortune-behind-tyn",
+      "status": "produced",
+      "created": "2026-12-05T12:52+05:30"
+    },
+    {
+      "canonical_en": "Why cinemas make so much of their money from popcorn, not tickets",
+      "question": "Why is cinema popcorn so expensive?",
+      "hook": "Your movie ticket mostly pays the studio, not the cinema.",
+      "angle": "It begins in the 1930s Depression, when theatres first banned the messy snack and then began to depend on it. The costs are shown through the ticket booth and the snack stand.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "cold_open_rewind",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-125449-en-why-cinemas-profit-from-popc",
+      "status": "produced",
+      "created": "2026-12-05T14:30+05:30"
+    },
+    {
+      "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
+      "question": "How did a pile of useless blue mud turn out to be a billion-dollar treasure?",
+      "hook": "He paid angry gold miners for the useless blue mud they kept throwing away.",
+      "angle": "Focuses on the Comstock Lode where miners were furious about 'sticky blue clay' clogging their equipment, while one smart analyst realized it was high-grade silver.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-165539-en-the-comstock-blue-mud",
+      "status": "produced",
+      "created": "2026-12-05T18:36+05:30"
+    },
+    {
+      "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
+      "question": "How did a rejected harvest become a trendy, high-priced gourmet chip?",
+      "hook": "He paid farmers for the ugly, twisted potatoes that supermarkets threw in the garbage.",
+      "angle": "Focuses on the creation of a 'rustic' or 'kettle-cooked' brand identity that framed the food's physical imperfections as proof of authenticity.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261205-195503-en-the-ugly-potato-millionaire",
+      "status": "produced",
+      "created": "2026-12-05T22:15+05:30"
+    },
+    {
+      "canonical_en": "Why a baker's dozen is thirteen: the old English bread-weight laws",
+      "question": "Why does a baker's dozen mean thirteen?",
+      "hook": "Medieval bakers gave away a free loaf out of fear.",
+      "angle": "The motive was fear of punishment for short-weight loaves, not generosity. It is told as the fear that drove a baker's day, with the origin framed honestly as the most likely explanation.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261205-221735-en-why-a-baker-s-dozen-is-thirt",
+      "status": "produced",
+      "created": "2026-12-06T00:13+05:30"
+    },
+    {
+      "canonical_en": "Myth: Gillette gave away razors to sell blades; the real early model was different",
+      "question": "Did Gillette really give away razors to sell blades?",
+      "hook": "Gillette never gave away its first razors for free.",
+      "angle": "It flips a business-class cliché by showing the early, pricey $5 razor next to an ordinary worker's pay. It frames the free-razor idea as a later tactic. This one needs a search to confirm the specifics before scripting.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "versus",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-001537-en-the-gillette-free-razor-myth",
+      "status": "produced",
+      "created": "2026-12-06T01:16+05:30"
+    },
+    {
+      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
+      "question": "Kyun ek chhota sa bag ₹50,000 ka hota hai, jabki bada ₹30,000 ka?",
+      "hook": "Jitna chhota hai, utna mehnga hai. Yeh physics nahi, psychology hai.",
+      "angle": "Explains the Veblen Effect and 'scarcity value' in the context of Indian luxury consumption, showing how size inversely correlates with perceived exclusivity.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
+      "status": "produced",
+      "created": "2026-12-06T02:46+05:30"
+    },
+    {
+      "canonical_en": "Why a waiter handing you two mints with the check raises tips (Strohmetz et al. 2002)",
+      "question": "Why do waiters leave mints with the check?",
+      "hook": "Two small mints made diners tip noticeably more.",
+      "angle": "It is a tiny diner story: same food, same waiter, one change on the saucer. The study shows one mint lifted tips a little and two lifted them much more.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-024752-en-the-two-mint-tip-trick",
+      "status": "produced",
+      "created": "2026-12-06T03:58+05:30"
+    },
+    {
+      "canonical_en": "Why falling prices can wreck an economy: people wait for cheaper prices and stop buying (deflation spiral)",
+      "question": "Why would falling prices make a shop go broke?",
+      "hook": "If prices will fall next month, why would you buy today?",
+      "angle": "A single shopper waits outside a shop as the price sign drops every week, and the whole street copies them. It makes deflation visible without graphs.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-045600-en-the-deflation-spiral",
+      "status": "produced",
+      "created": "2026-12-06T06:41+05:30"
+    },
+    {
+      "canonical_en": "The Roman law of debt and 'An Arm and a Leg'",
+      "question": "In ancient Rome, what happened if you couldn't pay back a loan?",
+      "hook": "In ancient Rome, if you couldn't pay your debt, your creditors were legally allowed to cut you into pieces.",
+      "angle": "Explains the literal origin of the phrase 'an arm and a leg' through the Twelve Tables of Roman Law.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-075543-en-roman-debt-law",
+      "status": "produced",
+      "created": "2026-12-06T09:22+05:30"
+    },
+    {
+      "canonical_en": "The Green Goods Scam (Sawdust Swindle) of the 19th century",
+      "question": "How did scammers sell bags of 'counterfeit' money that turned into sawdust?",
+      "hook": "He sold bags of 'perfect' fake money that turned into sawdust the moment you got home.",
+      "angle": "Focuses on the 'double-bind'—victims couldn't report the crime because they were trying to buy illegal money.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-095459-en-the-green-goods-scam-sawdust",
+      "status": "produced",
+      "created": "2026-12-06T12:07+05:30"
+    },
+    {
+      "canonical_en": "The Red Flag Act and the stifling of British car innovation",
+      "question": "Why did the first cars have to move slower than a walking man?",
+      "hook": "British law once forced every car to be led by a man waving a red flag.",
+      "angle": "Explains how a single law (The Locomotives Act) destroyed an entire industry's lead to protect horse-drawn carriages.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-121003-en-the-red-flag-act",
+      "status": "produced",
+      "created": "2026-12-06T14:11+05:30"
+    },
+    {
+      "canonical_en": "Why the 1920s 'Bucket Shop' traders lost everything on fake stock tickers",
+      "question": "How did thousands of people trade stocks in offices that never actually bought a single share?",
+      "hook": "He sold you shares in a company that didn't exist, using a ticker tape that was always ten minutes late.",
+      "angle": "Focuses on the mechanism of 'bucket shops' where the house bet against the customer, rather than traditional fraud.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-165518-en-1920s-bucket-shops",
+      "status": "produced",
+      "created": "2026-12-06T18:26+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Pigeon Drop' con and why it still works",
+      "question": "How do scammers use a 'found' wallet to steal your entire life savings?",
+      "hook": "You find a bag of money on the street, and that's exactly how you lose your own.",
+      "angle": "Explains the 'Pigeon Drop'—the con where the victim thinks they are stealing from the scammer.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_loophole",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-195500-en-the-pigeon-drop-con",
+      "status": "produced",
+      "created": "2026-12-06T21:58+05:30"
+    },
+    {
+      "canonical_en": "The story of the 'Bank of England' gold reserves during the Blitz",
+      "question": "Where did the UK hide its entire gold reserve when the city was being bombed?",
+      "hook": "The world's largest pile of gold wasn't in a bank—it was under a subway station.",
+      "angle": "Focuses on the logistics and secrecy of the 'Operation Bedrock' move.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261206-215947-en-operation-fish-britain-s-gol",
+      "status": "produced",
+      "created": "2026-12-06T23:06+05:30"
+    },
+    {
+      "canonical_en": "A boy collects old quilts and refills them with fresh cotton in winter, netting ₹17,400 in 45 days",
+      "question": "पुरानी, चपटी रजाइयों से कोई सर्दी में कितना कमा सकता है?",
+      "hook": "इस लड़के ने पुरानी रजाइयों से 45 दिन में ₹17,400 कमा लिए!",
+      "angle": "Winter service business: dhunai/re-filling instead of selling new quilts. Reference R2 (evening/seasonal) with R1 waste-to-product feel.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261206-230858-hi-re-filling-old-quilts-in-win",
+      "status": "produced",
+      "created": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
+      "question": "Why did a man spend months making paper trees that smelled like pine?",
+      "hook": "He spent his winter soaking paper pine trees in chemicals while his neighbors mocked him.",
+      "angle": "The story of the Little Trees car freshener, starting from an encounter with a smelly milk truck to a global empire.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-000932-en-little-trees-car-freshener",
+      "status": "produced",
+      "created": "2026-12-07T02:15+05:30"
+    },
+    {
+      "canonical_en": "Why businesses use 'anchor pricing' to make you buy the middle option",
+      "question": "Why do stores put a ridiculously expensive item next to a moderately priced one?",
+      "hook": "You think you're getting a deal, but the store chose your purchase before you even walked in.",
+      "angle": "Explains the 'Decoy Effect' in a simple, visual retail environment.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "the_loophole",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-025504-en-anchor-pricing-and-the-decoy",
+      "status": "produced",
+      "created": "2026-12-07T04:46+05:30"
+    },
+    {
+      "canonical_en": "The psychology of why we overspend when using digital wallets vs cash",
+      "question": "Why does spending $50 on your phone feel like nothing, but handing over $50 in cash feels like a tragedy?",
+      "hook": "You feel a physical pinch when you hand over cash, but your phone is a silent thief.",
+      "angle": "Explains the 'pain of paying' neuro-psychology in the era of contactless payments.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-044850-en-the-pain-of-paying-cash-vs-p",
+      "status": "produced",
+      "created": "2026-12-07T06:19+05:30"
+    },
+    {
+      "canonical_en": "Why does the UK Premium Bonds scheme pay prizes instead of interest, and how does ERNIE choose winners?",
+      "question": "How can a savings product pay you with a lottery instead of interest?",
+      "hook": "Britain runs a savings scheme where a machine picks who gets paid.",
+      "angle": "The mechanism: the interest from everyone's savings is pooled into a monthly prize draw by a random number generator called ERNIE. Explained as a visual pot of coins.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-072311-en-uk-premium-bonds-and-ernie",
+      "status": "produced",
+      "created": "2026-12-07T08:25+05:30"
+    },
+    {
+      "canonical_en": "Why do airlines sell more seats than the plane has?",
+      "question": "Why do airlines knowingly sell more tickets than there are seats?",
+      "hook": "The airline sold a hundred and ten seats on a plane with a hundred.",
+      "angle": "Told as a simple numbers story: no-shows are predictable like weather, so the empty seat is the real cost. Shown with a counter at a gate.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-095450-en-airline-overbooking",
+      "status": "produced",
+      "created": "2026-12-07T11:44+05:30"
+    },
+    {
+      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
+      "question": "Why did a man spend his fortune buying snapped wires after a war?",
+      "hook": "He bought thousands of miles of broken wires that everyone else was throwing into trenches.",
+      "angle": "Focuses on the strategic play of buying infrastructure on the cheap when others see it as ruined clutter, knowing it would be rebuilt or repurposed.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-125551-en-the-wire-man-who-outlasted-h",
+      "status": "produced",
+      "created": "2026-12-07T14:49+05:30"
+    },
+    {
+      "canonical_en": "Why do gas stations price fuel with a 9/10 of a cent at the end?",
+      "question": "Why does a gallon of gas end in nine tenths of a cent?",
+      "hook": "Every gas station in America charges you for a cent that doesn't exist.",
+      "angle": "The habit is traced to early fuel taxes that were set in fractions of a cent, so stations began advertising fractions. Explained with a 1930s pump sign.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-165512-en-fraction-of-a-cent-on-gas-pr",
+      "status": "produced",
+      "created": "2026-12-07T19:04+05:30"
+    },
+    {
+      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
+      "question": "How did a man turn London's discarded broken glass into a massive business?",
+      "hook": "He hired a dozen horse carriages to haul away the broken glass people threw at his head.",
+      "angle": "The story of an early recycler who turned massive glass refuse into a valuable manufacturing supply chain, proving trash is just misplaced resource.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261207-195516-en-the-trash-king-of-london",
+      "status": "produced",
+      "created": "2026-12-07T20:17+05:30"
+    },
+    {
+      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
+      "question": "क्या चुनाव और शादियों के पुराने बैनर बारिश में किसी का सहारा बन सकते हैं?",
+      "hook": "इस 23 साल के लड़के ने शादी के फेंके हुए बैनरों से 30 दिनों में ₹45,000 कमा लिए!",
+      "angle": "R5 seasonal demand model: Collecting torn heavy-duty PVC flex banners after events, washing off graphics, and stitching durable waterproof tarpaulins before the rainy season.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261207-201909-hi-flex-banners-turned-into-mon",
+      "status": "produced",
+      "created": "2026-12-07T21:57+05:30"
+    },
+    {
+      "canonical_en": "Why did Sweden invent paper banknotes in 1661 because copper coins were too heavy to carry?",
+      "question": "Why did Sweden's first banknotes appear because coins weighed as much as a person?",
+      "hook": "Swedish money once weighed nineteen kilos. One coin.",
+      "angle": "Banknotes as a fix for a weight problem: copper plate money, a wheelbarrow of cash for a small purchase, then a receipt that replaced it.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "impossible_object",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261207-215908-en-sweden-s-heavy-copper-money",
+      "status": "produced",
+      "created": "2026-12-08T01:16+05:30"
+    },
+    {
+      "canonical_en": "How does check kiting let money exist in two banks at once, because of the delay in clearing checks (the float)?",
+      "question": "How could the same money sit in two banks at once?",
+      "hook": "For three days, one hundred dollars was in two banks at once.",
+      "angle": "The float explained with two accounts and a messenger on a bicycle: the gap between a check being written and cleared becomes free money for a con, and why banks closed it.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "rise_and_fall",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-011825-en-check-kiting-and-the-float",
+      "status": "produced",
+      "created": "2026-12-08T03:03+05:30"
+    },
+    {
+      "canonical_en": "What does the 'Twelve Days of Christmas' gift list really cost, and how does the PNC Christmas Price Index track it every year?",
+      "question": "What would all the gifts in the Twelve Days of Christmas cost today?",
+      "hook": "Your true love sent you 364 gifts. That's a very big bill.",
+      "angle": "A cozy count-up: each day's gifts add up (a total of 364 items), and the index since 1984 shows swans costing far more than partridges.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-030544-en-the-price-of-the-twelve-days",
+      "status": "produced",
+      "created": "2026-12-08T05:39+05:30"
+    },
+    {
+      "canonical_en": "Why does a 'free shipping over $35' threshold make people add items they don't need?",
+      "question": "Why do you add something you don't need just to get free shipping?",
+      "hook": "You spent eleven extra dollars to save six.",
+      "angle": "A cart that goes from $24 to $35: a store makes people pay more to avoid a smaller fee, and the tiny loss feels bigger than the gain.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-054216-en-the-free-shipping-trap",
+      "status": "produced",
+      "created": "2026-12-08T06:48+05:30"
+    },
+    {
+      "canonical_en": "After the 1919 Boston molasses flood, how did the company try to blame anarchists, and how did an auditor prove the tank was at fault?",
+      "question": "How did a company escape blame for a wave of molasses?",
+      "hook": "Two million gallons of molasses hit Boston, and the company blamed a bomb.",
+      "angle": "The story is told as a court case and money trail. The company's bomb claim lost to engineering evidence, which showed the tank was never properly tested. It is a story about liability, not just a freak disaster.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "outrage_justice",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-072515-en-the-boston-molasses-flood-bl",
+      "status": "produced",
+      "created": "2026-12-08T09:14+05:30"
+    },
+    {
+      "canonical_en": "Why did the Phoebus cartel deliberately shorten the lifespan of light bulbs in the 1920s?",
+      "question": "Did light bulb makers once agree to make bulbs die sooner?",
+      "hook": "Light bulb makers once fined each other for making bulbs last too long.",
+      "angle": "It's a real cartel with a tested limit and fines, shown through one bulb factory and its test lab. It is a clear example of a documented, deliberate design decision.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "two_timelines",
+        "hook": "result_first",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
+      "status": "produced",
+      "created": "2026-12-08T10:34+05:30"
+    },
+    {
+      "canonical_en": "How did Charles Ponzi use international reply coupons for his scheme, and why did the real trick fall apart?",
+      "question": "How could a stamp coupon make a man rich in 1920, until it didn't?",
+      "hook": "A man bought stamps in Spain and swore they would make him rich.",
+      "angle": "The mechanism few people know: postal reply coupons really were cheaper in one country than in another, but the paperwork and volume made it impossible. The real money came from new investors, not the stamps.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-125541-en-ponzi-and-the-reply-coupon-t",
+      "status": "produced",
+      "created": "2026-12-08T14:07+05:30"
     }
   ],
   "backlog": [
@@ -1879,36 +2455,6 @@
       "added": "2026-11-26T09:39+05:30"
     },
     {
-      "canonical_en": "How a 23-year-old collected discarded wedding flex banners to make monsoon covers for vendors",
-      "title": "Flex Banner Wala 🎪",
-      "question": "क्या चुनाव और शादियों के पुराने बैनर बारिश में किसी का सहारा बन सकते हैं?",
-      "hook": "इस 23 साल के लड़के ने शादी के फेंके हुए बैनरों से 30 दिनों में ₹45,000 कमा लिए!",
-      "angle": "R5 seasonal demand model: Collecting torn heavy-duty PVC flex banners after events, washing off graphics, and stitching durable waterproof tarpaulins before the rainy season.",
-      "why_care": "Thousands of massive plastic flex banners are thrown into landfills right after a 1-day marriage or political rally.",
-      "payoff": "जिस बैनर पर किसी की फोटो छपी थी, वही अब बारिश में गरीब का सामान बचा रहा है!",
-      "visual_moments": [
-        "Rahul pulling down giant discarded event banners off bamboo scaffolding",
-        "Washing flex sheets with water jets and cutting them into uniform rectangular tarps",
-        "Street vendor pulling a heavy waterproof sheet over his fruit cart just as rain starts pouring"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Waste to Wealth India",
-      "hook_type": "paradox",
-      "research_basis": "Upcycling PVC flex hoardings into protective waterproof covers in Indian markets",
-      "scores": {
-        "curiosity": 9,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "hi",
-      "theme": "story",
-      "added": "2026-12-03T17:53+05:30"
-    },
-    {
       "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
       "title": "Nimbu Peel Wala 🍋",
       "question": "क्या सड़कों पर फेंके गए नींबू के छिलके किसी की किस्मत बदल सकते हैं?",
@@ -2089,204 +2635,475 @@
       "added": "2026-12-03T17:53+05:30"
     },
     {
-      "canonical_en": "How a man bought a mountain of useless, smelly bird droppings (guano) and became the richest man in his town",
-      "title": "The Man Who Bought Literal Bird Poop",
-      "question": "How did a pile of bird droppings make a man incredibly wealthy?",
-      "hook": "He spent his life savings on a tiny island covered in bird poop.",
-      "angle": "Focuses on the extreme ridicule he faced from locals, escalating to his ultimate victory as the island became the world's most valuable fertilizer source.",
-      "why_care": "It shows that what looks like worthless waste to others can be an untapped goldmine if you understand its true value.",
-      "payoff": "Those who laughed at him for buying dirt ended up paying him fortunes just to grow their own food.",
+      "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
+      "title": "Amla Wali 🟢",
+      "question": "जो आंवला खेत में ₹12 किलो बिकता है, वही दुकान में इतना महँगा क्यों?",
+      "hook": "इस लड़के ने सस्ते आंवले से 40 दिन में ₹31,000 कमा लिए!",
+      "angle": "Buys at the December harvest glut, turns it into candy for kirana and sweet shops. Reference R1 (waste to product).",
+      "why_care": "Amla is cheap right now and shows up as a pricey candy on every counter.",
+      "payoff": "जिसने आंवला 'कड़वा फल' कहा था, उसी ने अपनी चाय के साथ उसकी कैंडी माँगी।",
       "visual_moments": [
-        "A man on a tiny, white-stained island pointing proudly at a massive pile of white droppings while townspeople laugh holding their noses.",
-        "The man bagging the droppings as gold coins fall out of the bags into his hands.",
-        "The laughing townspeople groveling in a dead garden, holding empty plates and begging him for bags of 'poop'."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "The Crazy Risk",
-      "hook_type": "paradox",
-      "research_basis": "Chincha Islands Guano War and early 19th-century guano trade booms.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "How a gold miner bought a massive pile of useless blue mud that other miners threw away",
-      "title": "The Man Who Kept the Mud",
-      "question": "How did a pile of useless blue mud turn out to be a billion-dollar treasure?",
-      "hook": "He paid angry gold miners for the useless blue mud they kept throwing away.",
-      "angle": "Focuses on the Comstock Lode where miners were furious about 'sticky blue clay' clogging their equipment, while one smart analyst realized it was high-grade silver.",
-      "why_care": "It illustrates how the very obstacle holding everyone else back might actually be the real prize.",
-      "payoff": "The miners who threw the heavy mud at his feet ended up buying it back as refined silver bars.",
-      "visual_moments": [
-        "Frustrated miners throwing heavy blue mud balls at a man who is gladly catching them and stacking them in a cart.",
-        "The man scraping the blue mud to reveal a brilliant, blinding silver glow underneath.",
-        "The same miners staring open-mouthed as the man drives a silver-plated car through the town."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Hidden in Plain Sight",
-      "hook_type": "paradox",
-      "research_basis": "The discovery of silver in the Comstock Lode by Ethan Allen Grosh or James Finney.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "How a farmer bought thousands of crates of ugly, misshapen potatoes that grocery stores rejected and made them a premium snack",
-      "title": "The Ugly Potato Millionaire",
-      "question": "How did a rejected harvest become a trendy, high-priced gourmet chip?",
-      "hook": "He paid farmers for the ugly, twisted potatoes that supermarkets threw in the garbage.",
-      "angle": "Focuses on the creation of a 'rustic' or 'kettle-cooked' brand identity that framed the food's physical imperfections as proof of authenticity.",
-      "why_care": "It shows that marketing can turn a product's biggest weakness into its greatest selling point.",
-      "payoff": "The supermarkets had to buy back those same 'ugly' potatoes, packaged in fancy bags, for triple the normal price.",
-      "visual_moments": [
-        "Supermarket clerks throwing weirdly shaped, bumpy potatoes into a giant trash bin while a farmer collects them.",
-        "The man cooking the misshapen potatoes in a rustic iron pot, generating a golden, crispy glow.",
-        "Customers in a high-end store lining up to buy expensive designer bags with drawings of 'rustic' potatoes on them."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "story",
-      "series": "Marketing Magic",
-      "hook_type": "paradox",
-      "research_basis": "The history of specialty potato chips (like Cape Cod Kettle Chips or similar) turning rejects into premium products.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
-    },
-    {
-      "canonical_en": "How Harry Cole bought thousands of ugly, smelly pine-tree-shaped papers and made a fortune",
-      "title": "The Invention of the Little Tree Car Freshener",
-      "question": "Why did a man spend months making paper trees that smelled like pine?",
-      "hook": "He spent his winter soaking paper pine trees in chemicals while his neighbors mocked him.",
-      "angle": "The story of the Little Trees car freshener, starting from an encounter with a smelly milk truck to a global empire.",
-      "why_care": "It demonstrates how solving a very specific, everyday annoyance can lead to a massive business empire.",
-      "payoff": "Today, those same neighbors have his cardboard trees hanging in almost every car they own.",
-      "visual_moments": [
-        "A milk truck driver complaining to a chemist about spilled milk, surrounded by a green cartoon stink cloud.",
-        "The chemist dipping small cardboard trees into test tubes while others laugh at his 'paper forest'.",
-        "A busy 1950s street where every single car has a bright little tree hanging from the rearview mirror."
+        "Sacks of green amla in a mandi",
+        "Boiling pan and sugar syrup",
+        "Candy jars lined on a kirana counter"
       ],
       "fact_status": "documented",
       "category": "business",
       "format": "story",
-      "series": "The Accidental Empire",
+      "series": "Ignored Thing Wala",
       "hook_type": "story",
-      "research_basis": "History of Julius Sämann and the Car-Freshner Corporation.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 250,
+            "unit": "kg candy",
+            "unit_price": 180,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "kirana and sweet shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 4800,
+            "why": "400 kg amla at ₹12"
+          },
+          {
+            "kind": "cost",
+            "amount": 6750,
+            "why": "150 kg sugar at ₹45"
+          },
+          {
+            "kind": "cost",
+            "amount": 2450,
+            "why": "jars and packing"
+          }
+        ],
+        "net": 31000,
+        "context": [
+          {
+            "amount": 12,
+            "why": "mandi price of amla per kg at harvest glut"
+          }
+        ],
+        "stock": {
+          "unit": "kg candy",
+          "total": 250,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen",
       "scores": {
-        "curiosity": 8,
-        "originality": 9,
+        "curiosity": 7,
+        "originality": 7,
         "visual": 8,
         "clarity": 9,
-        "twist": 8
+        "twist": 6
       },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
     },
     {
-      "canonical_en": "How a man bought thousands of miles of 'dead' and ruined telegraph lines after the American Civil War and became a tech tycoon",
-      "title": "The Man Who Bought Broken Wires",
-      "question": "Why did a man spend his fortune buying snapped wires after a war?",
-      "hook": "He bought thousands of miles of broken wires that everyone else was throwing into trenches.",
-      "angle": "Focuses on the strategic play of buying infrastructure on the cheap when others see it as ruined clutter, knowing it would be rebuilt or repurposed.",
-      "why_care": "Teaches the value of seeing the long-term infrastructure trend during a time of short-term crisis.",
-      "payoff": "The very companies that sold him their 'worthless' wire had to pay him tenfold to use his rebuilt network.",
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "title": "Santre ke Chhilke Wali 🍊",
+      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
+      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
+      "why_care": "Orange season is on, and peels are thrown out of every juice stall.",
+      "payoff": "जिसने कहा था 'कूड़ा उठाएगा', उसी की दुकान से अब छिलके का पाउडर जाता है।",
       "visual_moments": [
-        "Soldiers throwing tangled, broken black wires into dirty ditches while a smiling man pays them with copper coins.",
-        "The man using a giant hand-cranked machine to spool the wires back up, good as new.",
-        "A shiny new city street where the same wires connect huge offices, sending high-speed telegraphs."
+        "Peels piled outside a juice stall",
+        "Rooftop sheets of drying orange peel",
+        "Herbal-shop shelf filling with packs"
       ],
       "fact_status": "documented",
       "category": "business",
       "format": "story",
-      "series": "Rags to Riches",
+      "series": "Ignored Thing Wala",
       "hook_type": "story",
-      "research_basis": "The post-war rise of Western Union and independent telegraph speculators.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 250,
+            "unit": "kg dried peel",
+            "unit_price": 120,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "herbal and ayurvedic shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "sacks, labour, transport"
+          }
+        ],
+        "net": 24000,
+        "context": []
+      },
+      "research_basis": "evergreen",
       "scores": {
-        "curiosity": 8,
-        "originality": 9,
+        "curiosity": 7,
+        "originality": 7,
         "visual": 8,
         "clarity": 9,
-        "twist": 8
+        "twist": 6
       },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
     },
     {
-      "canonical_en": "How a man tricked a city into paying him to collect their useless, broken glass and made bottles out of them",
-      "title": "The Trash King of London",
-      "question": "How did a man turn London's discarded broken glass into a massive business?",
-      "hook": "He hired a dozen horse carriages to haul away the broken glass people threw at his head.",
-      "angle": "The story of an early recycler who turned massive glass refuse into a valuable manufacturing supply chain, proving trash is just misplaced resource.",
-      "why_care": "It teaches the concept of circular economy and seeing value in waste before anyone else.",
-      "payoff": "The people who paid him to take their trash had to buy it back from him as shiny new wine bottles.",
+      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
+      "title": "Khali Tin Dabba Wali 🪴",
+      "question": "मिठाई की दुकान के खाली तेल के डब्बे का क्या होता है?",
+      "hook": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
+      "angle": "Buys empties from sweet shops, paints them in bright colours, sells to terrace gardeners. Reference R1.",
+      "why_care": "Empty tins pile up behind every sweet shop and halwai.",
+      "payoff": "जिसने कहा था 'कबाड़ी बनेगा', उसी की छत पर आज उसी का रंगा डब्बा लगा है।",
       "visual_moments": [
-        "Angry residents throwing broken bottles out of windows at a man who is happily holding a wooden basket to catch them.",
-        "A huge kiln melting the jagged shards into a beautiful glowing stream of liquid glass.",
-        "A wealthy gentleman buying a bottle of expensive wine, not realizing he's holding his own recycled trash."
+        "Stack of tins behind a sweet shop",
+        "Brush painting bright colours",
+        "Row of planters on a terrace"
       ],
       "fact_status": "documented",
-      "category": "money_cons",
+      "category": "business",
       "format": "story",
-      "series": "The Garbage Kings",
+      "series": "Ignored Thing Wala",
       "hook_type": "story",
-      "research_basis": "Early industrial recycling history and the emergence of scavengers turned industrialists.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
       },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-03T19:06+05:30"
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 300,
+            "unit": "planter",
+            "unit_price": 150,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "terrace gardeners"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "300 empty tins at ₹40"
+          },
+          {
+            "kind": "cost",
+            "amount": 4500,
+            "why": "paint and brushes"
+          }
+        ],
+        "net": 28500,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
     },
     {
-      "canonical_en": "Why do luxury brands charge more for smaller, less useful items?",
-      "title": "Chhota Bag, Bada Bill",
-      "question": "Kyun ek chhota sa bag ₹50,000 ka hota hai, jabki bada ₹30,000 ka?",
-      "hook": "Jitna chhota hai, utna mehnga hai. Yeh physics nahi, psychology hai.",
-      "angle": "Explains the Veblen Effect and 'scarcity value' in the context of Indian luxury consumption, showing how size inversely correlates with perceived exclusivity.",
-      "why_care": "Helps viewers understand the hidden logic behind luxury pricing, which is increasingly relevant as aspirational spending rises in India.",
-      "payoff": "Aap bag nahi khareedte, aap apni status khareedte hain.",
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "title": "Chai Patti Wali ☕",
+      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
+      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
+      "why_care": "Chai stalls throw away the leaves every day, and rooftop gardens have become common.",
+      "payoff": "जिसने कहा था 'कचरा बेचेगा', उसी के पैकेट में आज उसकी बालकनी का गुलाब खिला है।",
       "visual_moments": [
-        "Two bags on a shelf: one tiny, one huge. The tiny one has a price tag of ₹50,000, the huge one ₹30,000.",
-        "A crowd of people pointing at the tiny bag, their eyes turning into dollar signs.",
-        "A split screen: Left shows the tiny bag being carried by a model, Right shows the huge bag being used to carry groceries, looking 'uncool'."
+        "Pile of wet leaves behind a chai stall",
+        "Sun-drying on a sheet",
+        "Packets going to a nursery"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "packet",
+            "unit_price": 30,
+            "amount": 15000,
+            "seller": "hero",
+            "buyer": "nurseries and terrace gardeners"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "packets and labels"
+          }
+        ],
+        "net": 12000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
+      "title": "Sherwani Kiraye Wali 🤵",
+      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
+      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
+      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
+      "why_care": "Wedding season is on right now, and everyone needs one outfit for a single evening.",
+      "payoff": "जिसने कहा था 'किराये के कपड़े कौन पहनेगा', उसी का भाई उसकी शेरवानी में नाच रहा था।",
+      "visual_moments": [
+        "Row of sherwanis on a rack with price tags",
+        "Cousins in a wedding hall in rented sherwanis",
+        "Calendar pages flipping with ticks"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 40,
+            "unit": "rental",
+            "unit_price": 1200,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "wedding guests"
+          },
+          {
+            "kind": "cost",
+            "amount": 24000,
+            "why": "8 second-hand sherwanis at ₹3,000"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "dry cleaning 40 × ₹100"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 10000,
+            "why": "price of a new sherwani"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A woman turns old sarees into cloth bags for sweet shops, netting ₹16,000 in 50 days",
+      "title": "Purani Saree Wali 👜",
+      "question": "घर की अलमारी में पड़ी पुरानी साड़ियाँ किसके काम आ सकती हैं?",
+      "hook": "इस लड़की ने पुरानी साड़ियों से 50 दिन में ₹16,000 कमा लिए!",
+      "angle": "Sells to sweet shops that want cloth bags in place of plastic. Reference R1.",
+      "why_care": "Everyone has old sarees at home, and shops need an alternative to plastic bags.",
+      "payoff": "जिसने साड़ी को 'पुराना कपड़ा' कहा, उसी ने उसी के थैले में मिठाई घर ले गया।",
+      "visual_moments": [
+        "Sarees piled on a bed",
+        "Tailor machine stitching rows of bags",
+        "Shop counter with a bag stack"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 800,
+            "unit": "bag",
+            "unit_price": 50,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "sweet shops and kirana"
+          },
+          {
+            "kind": "cost",
+            "amount": 16000,
+            "why": "400 old sarees at ₹40"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "stitching 800 × ₹10"
+          }
+        ],
+        "net": 16000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "A young man rents room heaters to PG students in winter, netting ₹16,000 in 60 days",
+      "title": "Heater Kiraye Wali 🔥",
+      "question": "सर्दी में PG के बच्चे हीटर खरीदने की जगह किराये पर क्यों लेते हैं?",
+      "hook": "बिना एक भी हीटर बेचे, 60 दिन में ₹16,000!",
+      "angle": "Rental of second-hand heaters to students who go home in spring and don't want to carry them. Reference R3.",
+      "why_care": "Winter is here and every student in a PG feels the cold.",
+      "payoff": "जिसने कहा था 'हीटर कौन किराये पर लेगा', उसी के कमरे में अब हीटर की वेटिंग लिस्ट है।",
+      "visual_moments": [
+        "Cold student in a PG room",
+        "Rack of glowing heaters",
+        "Rental register with names ticked"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Ignored Thing Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 30,
+            "unit": "heater-month",
+            "unit_price": 1000,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "PG students"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "15 second-hand heaters at ₹800"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "repairs and coils"
+          }
+        ],
+        "net": 16000,
+        "context": []
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "Why did Roman emperors shrink the silver in coins, and why did prices rise anyway?",
+      "title": "The Silver Coin That Slowly Stopped Being Silver",
+      "question": "What happens when a ruler quietly puts less silver in every coin?",
+      "hook": "The same Roman coin got lighter on silver while keeping the same name.",
+      "angle": "A versus of two coins, an old one and a new one. A baker sees the same face and the same size, then slowly raises the price of bread.",
+      "why_care": "It is the plainest explanation of inflation you can show with two coins.",
+      "payoff": "Nobody ever changed the price of bread. The coin just stopped being worth what it said.",
+      "visual_moments": [
+        "Two denarii side by side, one bright and one dull copper showing through",
+        "A baker scrapes the coin with a knife and frowns",
+        "A bread loaf that grows pricier by the scene"
       ],
       "fact_status": "documented",
       "category": "money_explained",
       "format": "versus",
-      "series": "Price Puzzles",
-      "hook_type": "paradox",
-      "research_basis": "Economic concepts of Veblen goods and perceived value in luxury markets.",
+      "series": "Money Through History",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen (debasement of the Roman denarius from Nero onward, silver content falling from about 90% to near zero by the 3rd century)",
       "scores": {
         "curiosity": 7,
         "originality": 6,
@@ -2294,9 +3111,83 @@
         "clarity": 9,
         "twist": 7
       },
-      "language": "hi",
+      "language": "en",
       "theme": "explainer",
-      "added": "2026-12-03T22:44+05:30"
+      "added": "2026-12-08T14:07+05:30"
+    },
+    {
+      "canonical_en": "What is the 'money circulation parable' where one 100-euro note pays off a whole town's debts, and what does it show about how money moves?",
+      "title": "The One Bill That Paid Everybody",
+      "question": "How can one banknote settle a whole town's debts?",
+      "hook": "One bill walked through a town and cleared every debt on its way.",
+      "angle": "A hotel guest leaves a 100 note as a deposit, and the owner pays the butcher, who pays the farmer, who pays the hotel back. It is a parable, not a true event, and the video should say so.",
+      "why_care": "It makes velocity of money and debt chains clear in one minute.",
+      "payoff": "The bill never bought anything. It just proved everybody could trust each other for one afternoon.",
+      "visual_moments": [
+        "A single note passing hand to hand down the street",
+        "Debt IOU slips vanishing one by one",
+        "The guest returns to take his note back and walks away"
+      ],
+      "fact_status": "legend",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Parables",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen (circulating money parable told widely; frame clearly as a parable)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-08T14:07+05:30"
+    },
+    {
+      "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
+      "title": "The Man Who Shouted Gold in the Street",
+      "question": "Who really got rich first in the gold rush?",
+      "hook": "He ran through the streets yelling 'Gold!' while holding a bottle of it.",
+      "angle": "Brannan bought up the shovels and pans first, then announced the discovery. His story shows the order of moves, not luck.",
+      "why_care": "It is the oldest 'sell to the crowd' trick, and still how trends pay.",
+      "payoff": "The gold ran out for most. His store never did.",
+      "visual_moments": [
+        "A man waving a small bottle of gold dust in a muddy street",
+        "A shelf of shovels with the price sign flipped upward",
+        "A crowd of miners with empty pockets"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Made a Fortune",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (Sam Brannan, San Francisco 1848, often called California's first millionaire; some details are embellished, so keep claims to the documented ones)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-08T14:07+05:30"
     }
   ]
 }

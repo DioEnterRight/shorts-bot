@@ -119,6 +119,7 @@ Each entry: what went wrong -> the rule now.
   code keeps only props a line of the scene names; small things stand on a table; the place dresses the room.
 - M59 "He gave her the money" showed money lying on the floor -> a hand-over is a beat `give`: in one hand, across on
   the verb, into the other hand; a handing line without it fails the plan.
+- M61 A machine's hopper hid the vendor's face (the gate now checks every face, mouth too) -> no face behind a prop.
 
 ## Who enforces what (a free model is never the only check)
 - CODE, every real video, before upload: schema + validator (ids, counts, names, plurals, object beats, languages),
@@ -131,7 +132,7 @@ Each entry: what went wrong -> the rule now.
 2. Does any shot happen somewhere other than where the line says (M09, M60)? Is any object line showing a person (M11)?
 3. Are plurals/counts wrong on screen (M10)? Is a named prop missing (M13)? Is a place empty / one-object (M08)?
 4. Is anyone inside a wall, counter, prop or another person (M14)?
-5. Is a face covered by any pop-up, label, sticker, bubble or the end card (M23, M24, M28)? Is a head cut by the frame (M22)?
+5. Is a face covered by any pop-up, label, sticker, bubble, the end card or a prop (M23, M24, M28, M61)? Is a head cut by the frame (M22)?
 6. Does a bubble sit away from its speaker or stay frozen while the speaker/camera moves (M25)?
 7. Is any text outside x 10-90 %, y 15-85 %, or is there a corner disclaimer (M26, M27)?
 8. Does a mouth move when that person is not speaking, or flap in silence (M05)? Wrong-time or spammed animation (M04)?

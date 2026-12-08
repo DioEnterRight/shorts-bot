@@ -62,12 +62,12 @@ class Timeline:
                 t0 = vcur + G
                 self.gaps.append((vcur, d))
                 G += d
-                self.shots.append(dict(k=k, spec=sh, t0=t0, t1=t0 + d, sents=[], silent=True))
+                self.shots.append({"k": k, "spec": sh, "t0": t0, "t1": t0 + d, "sents": [], "silent": True})
                 continue
             v0 = cut[k]
             nxt = next((cut[j] for j in spoken if j > k), None)
             v1 = nxt if nxt is not None else timing["duration"] + TAIL
-            self.shots.append(dict(k=k, spec=sh, t0=v0 + G, t1=None, v1=v1, sents=list(range(r[0], r[1] + 1)), silent=False))
+            self.shots.append({"k": k, "spec": sh, "t0": v0 + G, "t1": None, "v1": v1, "sents": list(range(r[0], r[1] + 1)), "silent": False})
             vcur = v1
         for i, s in enumerate(self.shots):
             if s["t1"] is None:

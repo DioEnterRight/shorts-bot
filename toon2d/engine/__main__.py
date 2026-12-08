@@ -12,7 +12,11 @@ final     <P> [--title T]     mux -> P/out/<title>.mp4
 all       <P>                 align (if needed), plan, render, audio, final
 """
 
-import json, os, sys, time
+import json
+import os
+import sys
+import time
+from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,7 +41,7 @@ def main():
     cmd, P = sys.argv[1], os.path.abspath(sys.argv[2])
     if arg("--res"):
         os.environ["RM_RES"] = arg("--res")  # must be set before the kit is imported (workers inherit it)
-    from .timing import sentences, align
+    from .timing import align, sentences
 
     if cmd == "join":  # join numbered voice parts into P/voice.wav with 0.45 s pauses
         import subprocess
@@ -60,7 +64,7 @@ def main():
         print("joined", len(parts), "parts ->", os.path.join(P, "voice.wav"))
         return
     if cmd == "sentences":
-        ss = sentences(open(os.path.join(P, "script.txt"), encoding="utf-8").read())
+        ss = sentences(Path(os.path.join(P, "script.txt")).read_text(encoding="utf-8"))
         nw = sum(len(s.split()) for s in ss)
         for i, s in enumerate(ss):
             print(f"{i:3d}  {s}")
@@ -69,10 +73,10 @@ def main():
     if cmd in ("align", "all") and (cmd == "align" or not os.path.exists(os.path.join(P, "timing.json"))):
         from .render import voice_path
 
-        ss = sentences(open(os.path.join(P, "script.txt"), encoding="utf-8").read())
+        ss = sentences(Path(os.path.join(P, "script.txt")).read_text(encoding="utf-8"))
         t = time.time()
         T = align(ss, voice_path(P))
-        json.dump(T, open(os.path.join(P, "timing.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        Path(os.path.join(P, "timing.json")).write_text(json.dumps(T, indent=1, ensure_ascii=False), encoding="utf-8")
         print(
             f"aligned {len(T['sentences'])} sentences, {T['duration']:.1f} s of voice, method={T['method']} matched={T['matched']:.0%} ({time.time() - t:.0f}s)"
         )
@@ -86,7 +90,7 @@ def main():
     if cmd in ("plan", "all"):
         from .render import load_project, whip_flags
 
-        story, tl, cast = load_project(P)
+        story, tl, _cast = load_project(P)
         wh = whip_flags(tl)
         for s, w in zip(tl.shots, wh):
             sp = s["spec"]
@@ -98,7 +102,7 @@ def main():
         for w in tl.warn:
             print("WARNING:", w)
         # build every shot once so cue warnings and bad params surface before rendering
-        from .render import setup, _G
+        from .render import _G, setup
         from .shots import build
 
         setup(P)
@@ -132,7 +136,7 @@ def main():
     if cmd in ("final", "all"):
         from .audio import mux
 
-        story = json.load(open(os.path.join(P, "story.json"), encoding="utf-8"))
+        story = json.loads(Path(os.path.join(P, "story.json")).read_text(encoding="utf-8"))
         mux(P, arg("--title", story.get("title", "final")))
         return
     if cmd not in ("all",):

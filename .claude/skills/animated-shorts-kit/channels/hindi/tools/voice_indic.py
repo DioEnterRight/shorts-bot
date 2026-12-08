@@ -18,10 +18,9 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-
 from common import load, ref, tokens
-from tts_text import tts_text
 from hindi_numbers import speak_numbers
+from tts_text import tts_text
 
 
 def synth_factory(model_dir):

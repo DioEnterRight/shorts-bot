@@ -67,7 +67,7 @@ def produce_one(cfg, history, stats, test, language, theme=None):
         final = studio.make(cfg, script, timeline, voice_path, work, call_claude=None if test else brain.call_claude, plan=plan)
         qc.check(final, fps=cfg["video"]["fps"])
         storyboard = "kit"
-    except Exception as e:  # noqa: BLE001 - the day's Short still ships, drawn by the emergency 2D engine
+    except Exception as e:
         if test:
             raise
         studio_error = f"{type(e).__name__}: {e}"[-900:]  # the tail holds the tool's own message (Remotion, gates)
@@ -148,7 +148,7 @@ def main():
                 queue(history, work, meta, script, idea)
             made += 1
             log(f"Done: {work / 'final.mp4'}")
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if args.test:
                 raise
             failed.append(language)

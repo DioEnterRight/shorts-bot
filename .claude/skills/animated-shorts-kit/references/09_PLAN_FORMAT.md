@@ -50,7 +50,7 @@ Exactly one beat per script line, in order.
 | `people[].talk` | optional `true`: the mouth moves (quoted lines). |
 | `props[]` | `{"name": "chest", "model": "<pack/model>", "at": slot, "turn": degrees, "scale": 1}`. Models: `library/environments/MODELS.md`. A prop belongs to its **scene** (the run of beats at one spot): it is there from the scene's first beat until the camera cuts to another spot. Need it again later? Declare it again in that scene. Big props (> 1.5 m) only in back slots. **Only objects a line of that scene names** (code drops the rest: no filler). Small things stand on a small table by themselves. |
 | `give` | a hand-over the line states ("gave", "handed", "thamaya"): `{"from": role, "to": role, "item": hand item, "at": "word:<verb>"}`. Both must be in the beat; code writes their acting. Never also a prop. Hand items: cash banknote coin envelope key gift_box packet ticket bank_card garland chai_glass book phone money_bag padlock file_stack basket bucket clock. A handing line without `give` is a plan problem. |
-| `camera[]` | keys of the take. `on`: what to frame — roles, `"arms:<role>"` (gesture framing), `"hand:<role>"`, `"prop:<name>"`. `size`: ECU CU MCU MS FS WS EWS (not wider than the spot allows). `angle`: -75..75 degrees around the subject (0 = straight on, + = camera swings right). `height`: -10..45 degrees (4 = eye level, 8-15 = looking down, negative = low angle hero shot); up to 80 = top-down insert when `on` is props only (desk, bowl, grave). Optional: `fov` 25-60 (default 40), `push` 1.0-1.2 (creep-in, default 1.05), `move` arc / pullpush / pan / dolly / whip (how the camera travels INTO this key, default arc), `roll` degrees (drama only). |
+| `camera[]` | keys of the take. `on`: what to frame — roles, `"arms:<role>"` (gesture framing), `"hand:<role>"` (never alone: a lone hand leaves nobody in frame, EMPTY), `"prop:<name>"`. `size`: ECU CU MCU MS FS WS EWS (not wider than the spot allows). `angle`: -75..75 degrees around the subject (0 = straight on, + = camera swings right). `height`: -10..45 degrees (4 = eye level, 8-15 = looking down, negative = low angle hero shot); up to 80 = top-down insert when `on` is props only (desk, bowl, grave). Optional: `fov` 25-60 (default 40), `push` 1.0-1.2 (creep-in, default 1.05), `move` arc / pullpush / pan / dolly / whip (how the camera travels INTO this key, default arc), `roll` degrees (drama only). |
 | time | `"start"` (beat start), `"word:<word>"` (when that word is spoken; `"word:it#2"` = its 2nd time in the beat) or seconds from the beat start (`1.5`). Words must be words of THAT beat. |
 | `relight` | optional `{"light": <light>, "at": time}`: the light changes inside the beat ("by nightfall"), then stays. |
 | `weather` | optional `"snow"` or `"rain"`: falls from this beat on at outdoor spots (`"none"` stops it). `storm` light already rains. |
@@ -67,7 +67,7 @@ Exactly one beat per script line, in order.
 5. **Vary sizes**: hook MS/MCU → FS/WS reveal → two-shot → MCU reaction → close on the key prop. Groups of 3+ people: FS, not WS (WS makes them tiny).
 6. **Frame props with a person** (`"on": ["hero", "prop:gold"]`) unless the prop IS the hero object; a prop alone at MS fills the frame.
 7. **Continuity inside a take**: a person who stays at the same spot keeps the slot where they ended (after a walk, their new slot). Add new people in free slots, not on top of others.
-8. **Faces**: nobody in front of the subject (front slots block people behind them), no face cut by the frame, camera never inside walls — indoors (grocery_inside, workshop) stay at MS/MCU for groups, FS only for one person.
+8. **Faces**: nobody and no prop in front of a face (front slots block people behind them; a machine, press, sign or board in a front slot hides the face of whoever stands behind it, M61), no face cut by the frame, camera never inside walls — indoors (grocery_inside, workshop) stay at MS/MCU for groups, FS only for one person.
 9. **Hook beat**: the strangest image of the story, framed MS or MCU, someone looks at the camera or does the strange action.
 10. **Last beat**: the payoff lands on the final word (a push-in, a sting, the twist prop).
 11. Cartoon magic is fine (a chair becomes a cart). Original characters only; no real logos.
@@ -76,12 +76,12 @@ Exactly one beat per script line, in order.
 ## v2 additions (Cons & Coins skills; all optional, old plans compile unchanged)
 | field | values |
 |---|---|
-| `spot` | also any place in `library/environments/places.json` (all in the Spots list) |
+| `spot` | also any place in the Spots list (`library/environments/places.json`) |
 | `props[].thing` | a parametric object from `library/environments/things.json` (pile, sacks, crates, thela, stall, machine, press, pots, tarp, tempo, bricks, cash, board, sign, scale, tandoor, desk...) with `color` and a short Roman `label` instead of `model` |
 | `light` | per beat: day golden dusk sunset night festive_night interior storm neon_night candle |
 | `edit` | `dissolve` (+ `edit_frames` 2-8) / `cut` / `whip` / `through` (push through into the next place) |
 | `people[].talk` | `[[from s, to s]]`: the mouth moves only inside these windows (the quoted speaker), not the whole beat |
 | `costumes` | `{role: {outfit, hat, main, second, accent, pants, hatCol, glasses, mustache, apron, mask, hairStyle}}`: same character design, theme clothes; `mask: true` = black eye mask (any robber/thief, M06) |
 | `scene_on_cut` | `true`: a hard cut at the same spot starts a new prop scene |
-| `props[].act` | `[{"do", "at": time}]`: `drive` + `m` (moves forward, wheels roll), `aim` + `deg`, `pitch` (turret, barrel), `open`/`close` + `part` (door, lid, hatch), `spin` (rotor, fan), `turn` + `part`, `deg`. Only parts the model has. |
-| `props[].make` | no library model for the named object: make one, `{"id", "what", "shapes": [{"s": box/cyl/cone/sphere/torus/capsule/wedge, "at": [x,y,z], "size": [w,h,d], "rot", "color": "#hex", "rough", "metal", "part"}], "parts": {name: {"kind": hinge/spin/turn/slide, "pivot", "axis", "lo", "hi"}}}`. Metres, y up, front +z; ≥ 3 shapes, ≥ 2 materials, real parts move. Logged and kept: reuse `"model": "made/<id>"`. |
+| `props[].act` | `[{"do", "at"}]`: drive + `m`, aim + `deg`, `pitch`, open/close + `part`, spin, turn + `part`, `deg`. Its own parts only. |
+| `props[].make` | no model: make one, `{"id", "shapes": [{"s": box/cyl/cone/sphere/torus/capsule/wedge, "at", "size", "rot", "color", "rough", "metal", "part"}], "parts": {name: {"kind": hinge/spin/turn/slide, "pivot", "axis", "lo", "hi"}}}`. Metres, y up, front +z; ≥ 3 shapes. Reuse: `made/<id>`. |

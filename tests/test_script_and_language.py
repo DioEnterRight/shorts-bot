@@ -1,4 +1,5 @@
 import json
+
 import pytest
 
 from pipeline import brain, languages, voice
@@ -60,15 +61,18 @@ def test_script_prompt_has_language_rules(cfg, lps):
     assert "Language: English" in p_en and "Hinglish" not in p_en
 
 
-def test_playbook_never_overrules_the_mix(cfg, lps, monkeypatch):
+def test_playbook_never_overrules_the_mix(cfg, lps, monkeypatch, tmp_path):
     """the model-written playbook once said 'music -10..-15 dB under the voice'; code mixes it 20-25 dB under (M33,
     pipeline/sound.py), so the prompt says code sets levels and review day writes no dB rules"""
     import datetime as dt
 
+    monkeypatch.setattr(brain, "DATA", tmp_path)  # not the live data/playbook.md: once it says "reviewed <that Sunday>" it is no review day
     idea = {"canonical_en": "Why do we yawn?", "hook": "h"}
     p = brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
     assert "20-25 dB under the voice" in p
-    monkeypatch.setattr(brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0))  # a Sunday: review day
+    monkeypatch.setattr(
+        brain, "now_ist", lambda: dt.datetime(2026, 12, 6, 10, 0, tzinfo=dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    )  # a Sunday: review day
     assert "never sound levels" in brain.build_prompt(cfg, idea, lps["en"], "explainer", "No data yet.")
 
 

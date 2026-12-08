@@ -9,7 +9,6 @@ windows where the voice speaks, against the voice in the same windows (median of
 import sys
 
 import numpy as np
-
 from mix import SR, load_mono, voice_activity
 
 
