@@ -715,6 +715,12 @@
       "video_id": "Qql2NC__w5g",
       "local_id": "20261208-011825-en-check-kiting-and-the-float",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T02:18:41+00:00",
+      "video_id": "VX3sQdyu-Hk",
+      "local_id": "20261208-030544-en-the-price-of-the-twelve-days",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1093,6 +1099,10 @@
     {
       "ts": "2026-12-07T23:43:16+00:00",
       "local_id": "20261208-011825-en-check-kiting-and-the-float"
+    },
+    {
+      "ts": "2026-12-08T02:18:41+00:00",
+      "local_id": "20261208-030544-en-the-price-of-the-twelve-days"
     }
   ],
   "attempts": [
@@ -1565,6 +1575,11 @@
       "ts": "2026-12-07T23:43:16+00:00",
       "local_id": "20261208-011825-en-check-kiting-and-the-float",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T02:18:41+00:00",
+      "local_id": "20261208-030544-en-the-price-of-the-twelve-days",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1845,5 +1860,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T02:06:41+00:00"
+  "last_reconcile": "2026-12-08T02:18:41+00:00"
 }
