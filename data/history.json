@@ -446,7 +446,8 @@
       "ig_state": "posted",
       "yt_video_id": "BCm9YV1KHDg",
       "yt_state": "posted",
-      "published_at": "2026-11-24T16:15+05:30"
+      "published_at": "2026-11-24T16:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261124-181038-en-d-b-cooper-s-untraceable-the",
@@ -4582,7 +4583,11 @@
       },
       "tag": "vid-20261208-125541-en-ponzi-and-the-reply-coupon-t",
       "status": "queued",
-      "created": "2026-12-08T14:07+05:30"
+      "created": "2026-12-08T14:07+05:30",
+      "slot": "2026-12-08 16:48",
+      "ig_media_id": "18117050234154254",
+      "ig_link": "https://www.instagram.com/reel/Dgr4ft1Bf6F/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
