@@ -751,6 +751,12 @@
       "video_id": "zc0iMPJc8Q8",
       "local_id": "20261207-201909-hi-flex-banners-turned-into-mon",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T16:51:02+00:00",
+      "video_id": "JVKOyS9u9dg",
+      "local_id": "20261208-165534-en-roman-coin-debasement-and-in",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1153,6 +1159,10 @@
     {
       "ts": "2026-12-08T14:09:14+00:00",
       "local_id": "20261207-201909-hi-flex-banners-turned-into-mon"
+    },
+    {
+      "ts": "2026-12-08T16:51:02+00:00",
+      "local_id": "20261208-165534-en-roman-coin-debasement-and-in"
     }
   ],
   "attempts": [
@@ -1655,6 +1665,11 @@
       "ts": "2026-12-08T14:09:14+00:00",
       "local_id": "20261207-201909-hi-flex-banners-turned-into-mon",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T16:51:02+00:00",
+      "local_id": "20261208-165534-en-roman-coin-debasement-and-in",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1935,5 +1950,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T14:09:14+00:00"
+  "last_reconcile": "2026-12-08T16:51:02+00:00"
 }
