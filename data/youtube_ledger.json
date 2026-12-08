@@ -733,6 +733,12 @@
       "video_id": "ZZhtpATpVBE",
       "local_id": "20261208-072515-en-the-boston-molasses-flood-bl",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-08T09:19:59+00:00",
+      "video_id": "ZaFe3plOa8c",
+      "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1123,6 +1129,10 @@
     {
       "ts": "2026-12-08T06:54:54+00:00",
       "local_id": "20261208-072515-en-the-boston-molasses-flood-bl"
+    },
+    {
+      "ts": "2026-12-08T09:19:59+00:00",
+      "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte"
     }
   ],
   "attempts": [
@@ -1610,6 +1620,11 @@
       "ts": "2026-12-08T06:54:54+00:00",
       "local_id": "20261208-072515-en-the-boston-molasses-flood-bl",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-08T09:19:59+00:00",
+      "local_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1890,5 +1905,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-08T09:08:03+00:00"
+  "last_reconcile": "2026-12-08T09:19:59+00:00"
 }
