@@ -2235,6 +2235,24 @@
       "video_id": "20261208-072515-en-the-boston-molasses-flood-bl",
       "status": "produced",
       "created": "2026-12-08T09:14+05:30"
+    },
+    {
+      "canonical_en": "Why did the Phoebus cartel deliberately shorten the lifespan of light bulbs in the 1920s?",
+      "question": "Did light bulb makers once agree to make bulbs die sooner?",
+      "hook": "Light bulb makers once fined each other for making bulbs last too long.",
+      "angle": "It's a real cartel with a tested limit and fines, shown through one bulb factory and its test lab. It is a clear example of a documented, deliberate design decision.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "two_timelines",
+        "hook": "result_first",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-095536-en-the-phoebus-light-bulb-carte",
+      "status": "produced",
+      "created": "2026-12-08T10:34+05:30"
     }
   ],
   "backlog": [
@@ -3041,43 +3059,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why did the Phoebus cartel deliberately shorten the lifespan of light bulbs in the 1920s?",
-      "title": "The Cartel That Shortened Light Bulbs",
-      "question": "Did light bulb makers once agree to make bulbs die sooner?",
-      "hook": "Light bulb makers once fined each other for making bulbs last too long.",
-      "angle": "It's a real cartel with a tested limit and fines, shown through one bulb factory and its test lab. It is a clear example of a documented, deliberate design decision.",
-      "why_care": "Everyone has cursed a dead bulb, and now they learn the paperwork behind it.",
-      "payoff": "The bulb wasn't failing, it was following the rule.",
-      "visual_moments": [
-        "A lab worker tests a bulb and a bell rings at 1,000 hours",
-        "An inspector slaps a fine on a factory with a longer-lasting bulb",
-        "A pile of dead bulbs under a 'quota' sign"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Rules Behind Ordinary Things",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_detective",
-        "structure": "two_timelines",
-        "hook": "result_first",
-        "tone": "outrage_justice",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "The Phoebus cartel (1924) set a 1,000-hour standard and fined members, and its documents and later antitrust actions are well recorded. Verify the exact fine system before scripting.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T09:14+05:30"
     }
   ]
 }

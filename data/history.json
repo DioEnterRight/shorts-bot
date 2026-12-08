@@ -4517,6 +4517,32 @@
       "tag": "vid-20261208-072515-en-the-boston-molasses-flood-bl",
       "status": "queued",
       "created": "2026-12-08T09:14+05:30"
+    },
+    {
+      "id": "20261208-095536-en-the-phoebus-light-bulb-carte",
+      "title": "The Cartel That Shortened Light Bulbs",
+      "topic": "The Phoebus light bulb cartel",
+      "canonical_en": "Why did the Phoebus cartel deliberately shorten the lifespan of light bulbs in the 1920s?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Light bulb makers once fined each other for making bulbs last too long.",
+      "duration": 71.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "two_timelines",
+        "hook": "result_first",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261208-095536-en-the-phoebus-light-bulb-carte",
+      "status": "queued",
+      "created": "2026-12-08T10:34+05:30"
     }
   ],
   "version": 2,
