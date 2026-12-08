@@ -2181,6 +2181,24 @@
       "video_id": "20261208-011825-en-check-kiting-and-the-float",
       "status": "produced",
       "created": "2026-12-08T03:03+05:30"
+    },
+    {
+      "canonical_en": "What does the 'Twelve Days of Christmas' gift list really cost, and how does the PNC Christmas Price Index track it every year?",
+      "question": "What would all the gifts in the Twelve Days of Christmas cost today?",
+      "hook": "Your true love sent you 364 gifts. That's a very big bill.",
+      "angle": "A cozy count-up: each day's gifts add up (a total of 364 items), and the index since 1984 shows swans costing far more than partridges.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-030544-en-the-price-of-the-twelve-days",
+      "status": "produced",
+      "created": "2026-12-08T05:39+05:30"
     }
   ],
   "backlog": [
@@ -2987,43 +3005,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "What does the 'Twelve Days of Christmas' gift list really cost, and how does the PNC Christmas Price Index track it every year?",
-      "title": "The Price of Twelve Days of Christmas",
-      "question": "What would all the gifts in the Twelve Days of Christmas cost today?",
-      "hook": "Your true love sent you 364 gifts. That's a very big bill.",
-      "angle": "A cozy count-up: each day's gifts add up (a total of 364 items), and the index since 1984 shows swans costing far more than partridges.",
-      "why_care": "Seasonal fun with a real inflation lesson: watch which gifts cost more than the rest.",
-      "payoff": "The partridge was never the expensive part.",
-      "visual_moments": [
-        "A pile of gifts growing day by day on a doorstep",
-        "Seven swans swimming in a bank-vault bathtub",
-        "A price tag stuck on a pear tree"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Holiday Money Math",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "countdown_three",
-        "hook": "giant_number",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen and seasonal: the PNC Christmas Price Index, run since 1984; the 364-gift count is arithmetic; current-year prices must be checked at scripting",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T01:16+05:30"
     },
     {
       "canonical_en": "Why does a 'free shipping over $35' threshold make people add items they don't need?",

@@ -4425,6 +4425,32 @@
       "yt_video_id": "Qql2NC__w5g",
       "yt_state": "posted",
       "published_at": "2026-12-08T05:13+05:30"
+    },
+    {
+      "id": "20261208-030544-en-the-price-of-the-twelve-days",
+      "title": "The Price of Twelve Days of Christmas",
+      "topic": "The price of the Twelve Days of Christmas",
+      "canonical_en": "What does the 'Twelve Days of Christmas' gift list really cost, and how does the PNC Christmas Price Index track it every year?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your true love sent you 364 gifts. That's a very big bill.",
+      "duration": 67.65,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261208-030544-en-the-price-of-the-twelve-days",
+      "status": "queued",
+      "created": "2026-12-08T05:39+05:30"
     }
   ],
   "version": 2,
