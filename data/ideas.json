@@ -2343,6 +2343,24 @@
       "video_id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
       "status": "produced",
       "created": "2026-12-09T02:23+05:30"
+    },
+    {
+      "canonical_en": "Why did the US print a $100,000 bill that no ordinary person could ever spend?",
+      "question": "Why did America print a hundred-thousand-dollar bill that nobody could use?",
+      "hook": "The biggest bill America ever printed was never allowed in a wallet.",
+      "angle": "It was a bookkeeping tool for moving gold value between banks. Told as a clerk carrying one note in place of a mountain of gold bars. It pairs with the $100 bill video, which did well.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-022558-en-the-100-000-bill",
+      "status": "produced",
+      "created": "2026-12-09T03:18+05:30"
     }
   ],
   "backlog": [
@@ -3072,6 +3090,80 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
+    },
+    {
+      "canonical_en": "What was the Spanish Prisoner letter con, and how is it the ancestor of the modern advance-fee scam?",
+      "title": "The Prisoner Letter That Began Every Email Scam",
+      "question": "What was the Spanish Prisoner scam, and why is it still around?",
+      "hook": "A stranger wrote that a rich prisoner needed your help, and thousands said yes.",
+      "angle": "The scam is centuries old, and the letter's skeleton has barely changed. It runs as a short story of one gullible mark's letter box, with a before and after beside a modern inbox. The content explains the pattern only, not a how-to.",
+      "why_care": "It shows that every email scam you've seen is an old idea in new clothes.",
+      "payoff": "The prisoner never changed. Only the stamp became an email.",
+      "visual_moments": [
+        "A letter slides under a door and a mark reads it with greedy eyes",
+        "Coins leave a purse one small fee at a time",
+        "A modern inbox shown next to an old letter, identical in shape"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "explainer",
+      "series": "Greatest Cons",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen. Described in 19th-century reports and widely tied to modern advance-fee fraud. Check details before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T03:18+05:30"
+    },
+    {
+      "canonical_en": "Why do hotels and gas pumps put a temporary hold on your card bigger than your bill (authorization holds)?",
+      "title": "Why the Gas Pump Freezes More Than You Spend",
+      "question": "Why does a hotel hold more money on your card than you owe?",
+      "hook": "You can spend forty dollars and still lose a hundred.",
+      "angle": "Imagine you at a pump or a hotel desk: your money is frozen for days, with a before and after of your balance. It explains that the money was never taken, only reserved, and the hold drops off later. No advice is given.",
+      "why_care": "Almost everyone has seen their balance dip for no reason and wondered where it went.",
+      "payoff": "Your money was never gone, only held hostage for a few days.",
+      "visual_moments": [
+        "A balance bar drops, then climbs back over a calendar",
+        "A hotel clerk puts a glowing padlock on a stack of coins",
+        "A pump meter stops at forty while a bigger number floats beside it"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Where Your Money Goes",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen. The mechanism of card authorization holds is standard and documented by card networks; not re-verified by search.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T03:18+05:30"
     }
   ]
 }
