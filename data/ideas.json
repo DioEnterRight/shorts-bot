@@ -2289,6 +2289,24 @@
       "video_id": "20261208-165534-en-roman-coin-debasement-and-in",
       "status": "produced",
       "created": "2026-12-08T19:01+05:30"
+    },
+    {
+      "canonical_en": "What is the 'money circulation parable' where one 100-euro note pays off a whole town's debts, and what does it show about how money moves?",
+      "question": "How can one banknote settle a whole town's debts?",
+      "hook": "One bill walked through a town and cleared every debt on its way.",
+      "angle": "A hotel guest leaves a 100 note as a deposit, and the owner pays the butcher, who pays the farmer, who pays the hotel back. It is a parable, not a true event, and the video should say so.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-202435-en-the-money-circulation-parabl",
+      "status": "produced",
+      "created": "2026-12-08T21:30+05:30"
     }
   ],
   "backlog": [
@@ -3095,43 +3113,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "What is the 'money circulation parable' where one 100-euro note pays off a whole town's debts, and what does it show about how money moves?",
-      "title": "The One Bill That Paid Everybody",
-      "question": "How can one banknote settle a whole town's debts?",
-      "hook": "One bill walked through a town and cleared every debt on its way.",
-      "angle": "A hotel guest leaves a 100 note as a deposit, and the owner pays the butcher, who pays the farmer, who pays the hotel back. It is a parable, not a true event, and the video should say so.",
-      "why_care": "It makes velocity of money and debt chains clear in one minute.",
-      "payoff": "The bill never bought anything. It just proved everybody could trust each other for one afternoon.",
-      "visual_moments": [
-        "A single note passing hand to hand down the street",
-        "Debt IOU slips vanishing one by one",
-        "The guest returns to take his note back and walks away"
-      ],
-      "fact_status": "legend",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Parables",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "why_mechanism",
-        "hook": "strange_action",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen (circulating money parable told widely; frame clearly as a parable)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T14:07+05:30"
     },
     {
       "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
