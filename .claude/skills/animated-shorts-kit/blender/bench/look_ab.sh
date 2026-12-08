@@ -1,7 +1,8 @@
 #!/bin/bash
 # look_ab.sh <tag> <family> <id> [id...] -> code/out/qa/ab/<tag>.jpg : before | after for each id at rest pose, HEAD's GLB
 # (git show HEAD:...) left, the working GLB right, one EEVEE render each (look_ab.py), stacked into one sheet.
-# env: AB_REF (git ref for "before", default HEAD), AB_YAW (camera yaw degrees, default -35).
+# env: AB_REF (git ref for "before", default HEAD), AB_YAW (camera yaw degrees, default -35), AB_UP (camera height
+# as a share of its distance, default 0.32; 1.0+ looks down on roofs).
 source "$(dirname "$0")/env.sh"
 T=$1; F=$2; shift 2
 OUT="$CODE/out/qa/ab"; TMP="$OUT/tmp"; mkdir -p "$TMP"

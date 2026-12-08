@@ -2,6 +2,7 @@
 sky, ground and a camera framed on the larger one), at rest pose (no part moved). Rule 6 proof: an old asset is replaced
 only when the side-by-side shows the new one is better. A = before (e.g. `git show HEAD:<glb>`), B = after."""
 import math
+import os
 import sys
 
 import bpy
@@ -54,7 +55,8 @@ s.camera = cam
 cam.data.lens = 50
 d = max(gap * 2.9, height * 2.6) * 1.15                          # both models whole in frame
 tgt = Vector((0, 0, height * 0.45))
-cam.location = tgt + Vector((math.sin(yaw) * d * 0.35, -math.cos(yaw) * d, d * 0.32))
+up = float(os.environ.get("AB_UP", "0.32"))   # camera height as a share of its distance (1.0+ looks down on roofs)
+cam.location = tgt + Vector((math.sin(yaw) * d * 0.35, -math.cos(yaw) * d, d * up))
 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 s.render.filepath = out
 bpy.ops.render.render(write_still=True)

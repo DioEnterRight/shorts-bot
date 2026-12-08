@@ -1425,7 +1425,7 @@ def shop(v):
     glass = gm["glass"]
     base = M("#55524e", 0.85)
     coping = M("#c9cbcd", 0.3, 0.7)
-    gravel = M("#8a8781", 0.95)
+    tar, seam = M("#2f2d2b", 0.92), M("#3b3835", 0.86)      # bitumen membrane roof (the reels' shops: dark flat roofs)
     unit = M("#c7c9c6", 0.4, 0.4)
     dark = M("#26292d", 0.6)
     white = M("#fbfbf7", 0.35)
@@ -1479,7 +1479,20 @@ def shop(v):
         for a, b in _subtract(u0 - 0.06, u1 + 0.06, [(h[0] - h[2] / 2, h[0] + h[2] / 2) for h in holes if h[1] - h[3] / 2 < 0.4]):
             F.box(k, (a + b) / 2, 0.2, b - a, 0.4, -0.02, 0.06, base, ch=0.02)
         F.box(k, (u0 + u1) / 2, H + 0.12, u1 - u0 + 0.16, 0.24, -0.25, 0.08, coping, ch=0.025)
-    k.box((0, 0, H - 0.25), (W - 0.4, D - 0.4, 0.1), gravel)
+    # flat roof: bitumen membrane on the deck, lapped seams every metre, upstands turned up the parapet, two repair
+    # patches and a drain (own random stream: the facade's random draws stay as they were)
+    k.box((0, 0, H - 0.25), (W - 0.4, D - 0.4, 0.1), tar)
+    for i in range(1, int(W - 0.4)):
+        k.box((-(W - 0.4) / 2 + i, 0, H - 0.195), (0.07, D - 0.5, 0.012), seam)
+    for sx in (-1, 1):
+        k.box((sx * (W / 2 - 0.23), 0, H - 0.08), (0.05, D - 0.4, 0.26), tar)
+    for sy in (-1, 1):
+        k.box((0, sy * (D / 2 - 0.23), H - 0.08), (W - 0.4, 0.05, 0.26), tar)
+    rr = random.Random(int(W * 10) + len(style))
+    for _ in range(2):
+        k.box((rr.uniform(-W / 3, W / 3), rr.uniform(-D / 3, D / 3), H - 0.196), (rr.uniform(0.6, 1.1), rr.uniform(0.5, 0.9), 0.01),
+              M(rr.choice(["#242220", "#3d3a36"]), 0.9))
+    k.tube((-W / 2 + 0.6, D / 2 - 0.6, H - 0.199), (-W / 2 + 0.6, D / 2 - 0.6, H - 0.185), 0.12, M("#1c1d1f", 0.5, 0.6), seg=12)
     units = [(-W * 0.25, 1.5), (W * 0.1, 2.2), (W * 0.32, 0.4)][: 3 if style == "super" else (2 if style == "market" else 1)]
     sk = 0.17 if style == "super" else 0.0                      # tall box: plant sits below the parapet line
     for x, y in units:
