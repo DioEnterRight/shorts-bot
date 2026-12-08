@@ -2199,6 +2199,24 @@
       "video_id": "20261208-030544-en-the-price-of-the-twelve-days",
       "status": "produced",
       "created": "2026-12-08T05:39+05:30"
+    },
+    {
+      "canonical_en": "Why does a 'free shipping over $35' threshold make people add items they don't need?",
+      "question": "Why do you add something you don't need just to get free shipping?",
+      "hook": "You spent eleven extra dollars to save six.",
+      "angle": "A cart that goes from $24 to $35: a store makes people pay more to avoid a smaller fee, and the tiny loss feels bigger than the gain.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261208-054216-en-the-free-shipping-trap",
+      "status": "produced",
+      "created": "2026-12-08T06:48+05:30"
     }
   ],
   "backlog": [
@@ -3005,43 +3023,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why does a 'free shipping over $35' threshold make people add items they don't need?",
-      "title": "The Free Shipping Trap",
-      "question": "Why do you add something you don't need just to get free shipping?",
-      "hook": "You spent eleven extra dollars to save six.",
-      "angle": "A cart that goes from $24 to $35: a store makes people pay more to avoid a smaller fee, and the tiny loss feels bigger than the gain.",
-      "why_care": "December shopping: it names a trick everyone has fallen for at least once.",
-      "payoff": "You didn't save six dollars. You bought a candle.",
-      "visual_moments": [
-        "A shopper's cart rising on a progress bar toward the free-shipping line",
-        "A shelf of small cheap 'add-on' items near the till",
-        "Side-by-side receipts: two fees avoided versus the extra cost"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks in Your Cart",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "myth_bust",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen and seasonal; consumer research on free-shipping thresholds and loss aversion (Kahneman and Tversky); cite a real study at scripting",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T01:16+05:30"
     }
   ]
 }

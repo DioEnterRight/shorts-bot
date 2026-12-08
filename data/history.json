@@ -4451,6 +4451,32 @@
       "tag": "vid-20261208-030544-en-the-price-of-the-twelve-days",
       "status": "queued",
       "created": "2026-12-08T05:39+05:30"
+    },
+    {
+      "id": "20261208-054216-en-the-free-shipping-trap",
+      "title": "The Free Shipping Trap: Why You Add Things You Don't Need",
+      "topic": "The free shipping trap",
+      "canonical_en": "Why does a 'free shipping over $35' threshold make people add items they don't need?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "You spent eleven extra dollars to save six. Look closely, and you'll see how.",
+      "duration": 78.69,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261208-054216-en-the-free-shipping-trap",
+      "status": "queued",
+      "created": "2026-12-08T06:48+05:30"
     }
   ],
   "version": 2,
