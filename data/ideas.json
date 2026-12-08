@@ -2307,6 +2307,24 @@
       "video_id": "20261208-202435-en-the-money-circulation-parabl",
       "status": "produced",
       "created": "2026-12-08T21:30+05:30"
+    },
+    {
+      "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
+      "question": "जो आंवला खेत में ₹12 किलो बिकता है, वही दुकान में इतना महँगा क्यों?",
+      "hook": "इस लड़के ने सस्ते आंवले से 40 दिन में ₹31,000 कमा लिए!",
+      "angle": "Buys at the December harvest glut, turns it into candy for kirana and sweet shops. Reference R1 (waste to product).",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261208-213242-hi-amla-candy-from-glut-season",
+      "status": "produced",
+      "created": "2026-12-09T00:35+05:30"
     }
   ],
   "backlog": [
@@ -2669,83 +2687,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
-      "title": "Amla Wali 🟢",
-      "question": "जो आंवला खेत में ₹12 किलो बिकता है, वही दुकान में इतना महँगा क्यों?",
-      "hook": "इस लड़के ने सस्ते आंवले से 40 दिन में ₹31,000 कमा लिए!",
-      "angle": "Buys at the December harvest glut, turns it into candy for kirana and sweet shops. Reference R1 (waste to product).",
-      "why_care": "Amla is cheap right now and shows up as a pricey candy on every counter.",
-      "payoff": "जिसने आंवला 'कड़वा फल' कहा था, उसी ने अपनी चाय के साथ उसकी कैंडी माँगी।",
-      "visual_moments": [
-        "Sacks of green amla in a mandi",
-        "Boiling pan and sugar syrup",
-        "Candy jars lined on a kirana counter"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 250,
-            "unit": "kg candy",
-            "unit_price": 180,
-            "amount": 45000,
-            "seller": "hero",
-            "buyer": "kirana and sweet shops"
-          },
-          {
-            "kind": "cost",
-            "amount": 4800,
-            "why": "400 kg amla at ₹12"
-          },
-          {
-            "kind": "cost",
-            "amount": 6750,
-            "why": "150 kg sugar at ₹45"
-          },
-          {
-            "kind": "cost",
-            "amount": 2450,
-            "why": "jars and packing"
-          }
-        ],
-        "net": 31000,
-        "context": [
-          {
-            "amount": 12,
-            "why": "mandi price of amla per kg at harvest glut"
-          }
-        ],
-        "stock": {
-          "unit": "kg candy",
-          "total": 250,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
     },
     {
       "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
