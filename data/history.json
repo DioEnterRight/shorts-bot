@@ -4662,6 +4662,32 @@
       "ig_media_id": "18138573523787448",
       "ig_link": "https://www.instagram.com/reel/DgspycaBQIy/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261208-213242-hi-amla-candy-from-glut-season",
+      "title": "Amla Wali 🟢 ₹12 kilo ka aanwla, ₹31,000 ka profit",
+      "topic": "Amla candy from glut-season amla",
+      "canonical_en": "A youth buys cheap glut-season amla and makes amla candy, netting ₹31,000 in 40 days",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने सस्ते आंवले से 40 दिन में ₹31,000 कमा लिए!",
+      "duration": 59.77,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261208-213242-hi-amla-candy-from-glut-season",
+      "status": "queued",
+      "created": "2026-12-09T00:35+05:30"
     }
   ],
   "version": 2,
