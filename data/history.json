@@ -485,7 +485,8 @@
       "ig_state": "posted",
       "yt_video_id": "EaDGiCM0X7c",
       "yt_state": "posted",
-      "published_at": "2026-11-24T23:47+05:30"
+      "published_at": "2026-11-24T23:47+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-005148-hi-the-gulf-rupee-of-1959",
@@ -4656,7 +4657,11 @@
       },
       "tag": "vid-20261208-202435-en-the-money-circulation-parabl",
       "status": "queued",
-      "created": "2026-12-08T21:30+05:30"
+      "created": "2026-12-08T21:30+05:30",
+      "slot": "2026-12-09 00:00",
+      "ig_media_id": "18138573523787448",
+      "ig_link": "https://www.instagram.com/reel/DgspycaBQIy/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
