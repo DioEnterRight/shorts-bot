@@ -2325,6 +2325,24 @@
       "video_id": "20261208-213242-hi-amla-candy-from-glut-season",
       "status": "produced",
       "created": "2026-12-09T00:35+05:30"
+    },
+    {
+      "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
+      "question": "Who really got rich first in the gold rush?",
+      "hook": "He ran through the streets yelling 'Gold!' while holding a bottle of it.",
+      "angle": "Brannan bought up the shovels and pans first, then announced the discovery. His story shows the order of moves, not luck.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
+      "status": "produced",
+      "created": "2026-12-09T02:23+05:30"
     }
   ],
   "backlog": [
@@ -3054,43 +3072,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
-      "title": "The Man Who Shouted Gold in the Street",
-      "question": "Who really got rich first in the gold rush?",
-      "hook": "He ran through the streets yelling 'Gold!' while holding a bottle of it.",
-      "angle": "Brannan bought up the shovels and pans first, then announced the discovery. His story shows the order of moves, not luck.",
-      "why_care": "It is the oldest 'sell to the crowd' trick, and still how trends pay.",
-      "payoff": "The gold ran out for most. His store never did.",
-      "visual_moments": [
-        "A man waving a small bottle of gold dust in a muddy street",
-        "A shelf of shovels with the price sign flipped upward",
-        "A crowd of miners with empty pockets"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "One Decision That Made a Fortune",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_rival",
-        "structure": "laughed_at_then_right",
-        "hook": "strange_action",
-        "tone": "triumphant_underdog",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen (Sam Brannan, San Francisco 1848, often called California's first millionaire; some details are embellished, so keep claims to the documented ones)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-08T14:07+05:30"
     }
   ]
 }

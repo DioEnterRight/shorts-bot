@@ -4691,6 +4691,32 @@
       "tag": "vid-20261208-213242-hi-amla-candy-from-glut-season",
       "status": "queued",
       "created": "2026-12-09T00:35+05:30"
+    },
+    {
+      "id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
+      "title": "The Man Who Shouted Gold in the Street",
+      "topic": "Sam Brannan and the gold rush shovels",
+      "canonical_en": "Why did the cheapest wagon wheel and shovel seller in the California Gold Rush, Sam Brannan, shout about gold before he had sold a shovel?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Sam Brannan ran through San Francisco, waving a bottle of gold dust and shouting.",
+      "duration": 65.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261209-003716-en-sam-brannan-and-the-gold-rus",
+      "status": "queued",
+      "created": "2026-12-09T02:23+05:30"
     }
   ],
   "version": 2,
