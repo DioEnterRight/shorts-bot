@@ -4591,6 +4591,32 @@
       "yt_video_id": "DL5747zCSTw",
       "yt_state": "posted",
       "published_at": "2026-12-08T17:01+05:30"
+    },
+    {
+      "id": "20261208-165534-en-roman-coin-debasement-and-in",
+      "title": "The Silver Coin That Slowly Stopped Being Silver",
+      "topic": "Roman coin debasement and inflation",
+      "canonical_en": "Why did Roman emperors shrink the silver in coins, and why did prices rise anyway?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "Roman emperors kept the coin's name, and quietly took the silver out of it.",
+      "duration": 66.73,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261208-165534-en-roman-coin-debasement-and-in",
+      "status": "queued",
+      "created": "2026-12-08T19:01+05:30"
     }
   ],
   "version": 2,
