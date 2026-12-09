@@ -2541,6 +2541,24 @@
       "video_id": "20261210-001611-en-the-store-that-was-always-cl",
       "status": "produced",
       "created": "2026-12-10T01:35+05:30"
+    },
+    {
+      "canonical_en": "Why do people keep buying at a loss because of the sunk cost fallacy, shown through a man who finishes a bad movie ticket he paid for?",
+      "question": "Why do we sit through a bad film just because we paid?",
+      "hook": "You hate the film, and you're still in your seat.",
+      "angle": "One ticket, one cinema seat and one clock ticking. The cost is already gone, and only the time remains. Shown as a ledger of two choices.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-025525-en-sunk-cost-fallacy-at-the-cin",
+      "status": "produced",
+      "created": "2026-12-10T05:11+05:30"
     }
   ],
   "backlog": [
@@ -3351,43 +3369,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why do people keep buying at a loss because of the sunk cost fallacy, shown through a man who finishes a bad movie ticket he paid for?",
-      "title": "Why You Finish the Bad Movie",
-      "question": "Why do we sit through a bad film just because we paid?",
-      "hook": "You hate the film, and you're still in your seat.",
-      "angle": "One ticket, one cinema seat and one clock ticking. The cost is already gone, and only the time remains. Shown as a ledger of two choices.",
-      "why_care": "It applies to food, subscriptions and jobs.",
-      "payoff": "The ticket money was gone before the film began, so only your evening was still yours.",
-      "visual_moments": [
-        "A man checking his watch in a cinema while a ticket stub glows",
-        "Split screen: leave and go home versus stay and lose another hour",
-        "A pile of coins disappearing through the floor"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Brain Money Traps",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "what_if_you",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Evergreen. Sunk cost effect is a well-studied bias (Arkes and Blumer 1985). Keep it general with no personal financial advice.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T16:02+05:30"
     },
     {
       "canonical_en": "Why does the first price you see in a haggle shape the final price (anchoring), shown by a street market stall?",
