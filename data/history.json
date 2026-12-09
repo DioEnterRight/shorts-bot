@@ -602,7 +602,8 @@
       "ig_state": "posted",
       "yt_video_id": "EVGPkqlZS3E",
       "yt_state": "posted",
-      "published_at": "2026-11-25T20:16+05:30"
+      "published_at": "2026-11-25T20:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-181047-en-the-great-stock-exchange-fra",
@@ -4984,7 +4985,11 @@
       },
       "tag": "vid-20261209-174416-en-why-banks-chained-their-pens",
       "status": "queued",
-      "created": "2026-12-09T19:19+05:30"
+      "created": "2026-12-09T19:19+05:30",
+      "slot": "2026-12-09 21:36",
+      "ig_media_id": "18122865581085504",
+      "ig_link": "https://www.instagram.com/reel/Dgu-S-_harU/",
+      "ig_state": "posted"
     },
     {
       "id": "20261209-192206-en-seward-s-purchase-of-alaska",
