@@ -4985,6 +4985,32 @@
       "tag": "vid-20261209-174416-en-why-banks-chained-their-pens",
       "status": "queued",
       "created": "2026-12-09T19:19+05:30"
+    },
+    {
+      "id": "20261209-192206-en-seward-s-purchase-of-alaska",
+      "title": "The Two-Cent Acre Everyone Mocked",
+      "topic": "Seward's purchase of Alaska",
+      "canonical_en": "Seward's purchase of Alaska in 1867 was mocked as folly until gold was found",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "A country bought a frozen wasteland for two cents an acre.",
+      "duration": 77.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261209-192206-en-seward-s-purchase-of-alaska",
+      "status": "queued",
+      "created": "2026-12-09T20:20+05:30"
     }
   ],
   "version": 2,

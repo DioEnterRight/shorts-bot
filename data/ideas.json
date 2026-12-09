@@ -2487,6 +2487,24 @@
       "video_id": "20261209-174416-en-why-banks-chained-their-pens",
       "status": "produced",
       "created": "2026-12-09T19:19+05:30"
+    },
+    {
+      "canonical_en": "Seward's purchase of Alaska in 1867 was mocked as folly until gold was found",
+      "question": "What happened to the country that bought a frozen wasteland for two cents an acre?",
+      "hook": "A country bought a frozen wasteland for two cents an acre.",
+      "angle": "Told from the newspaper cartoons and nicknames that mocked the deal, and the gold rush that arrived about 30 years later.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261209-192206-en-seward-s-purchase-of-alaska",
+      "status": "produced",
+      "created": "2026-12-09T20:20+05:30"
     }
   ],
   "backlog": [
@@ -3223,43 +3241,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Seward's purchase of Alaska in 1867 was mocked as folly until gold was found",
-      "title": "The Two-Cent Acre Everyone Mocked",
-      "question": "What happened to the country that bought a frozen wasteland for two cents an acre?",
-      "hook": "A country bought a frozen wasteland for two cents an acre.",
-      "angle": "Told from the newspaper cartoons and nicknames that mocked the deal, and the gold rush that arrived about 30 years later.",
-      "why_care": "It shows how bad a judgment can look on the day and how much it can change with time.",
-      "payoff": "The wasteland they laughed at paid the bill many times over.",
-      "visual_moments": [
-        "Newspaper front page mocking the purchase as an icebox",
-        "A check for seven million dollars being slid across a desk",
-        "Prospectors scooping gold from a snowy creek"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "the_loophole",
-        "hook": "myth_flip",
-        "tone": "absurd_deadpan",
-        "ending": "karma_payback"
-      },
-      "research_basis": "evergreen ($7.2M, 1867; gold in the Klondike 1896 and Nome 1899)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
     },
     {
       "canonical_en": "Emperor Norton's self-printed money was accepted by San Francisco businesses",
