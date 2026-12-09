@@ -793,6 +793,12 @@
       "video_id": "eEwTcs5rXxc",
       "local_id": "20261209-084121-en-the-lost-dies-behind-canada",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T09:31:02+00:00",
+      "video_id": "RWTZV-K_4VI",
+      "local_id": "20261208-213242-hi-amla-candy-from-glut-season",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1223,6 +1229,10 @@
     {
       "ts": "2026-12-09T06:55:31+00:00",
       "local_id": "20261209-084121-en-the-lost-dies-behind-canada"
+    },
+    {
+      "ts": "2026-12-09T09:31:02+00:00",
+      "local_id": "20261208-213242-hi-amla-candy-from-glut-season"
     }
   ],
   "attempts": [
@@ -1760,6 +1770,11 @@
       "ts": "2026-12-09T06:55:31+00:00",
       "local_id": "20261209-084121-en-the-lost-dies-behind-canada",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T09:31:02+00:00",
+      "local_id": "20261208-213242-hi-amla-candy-from-glut-season",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2040,5 +2055,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T09:19:03+00:00"
+  "last_reconcile": "2026-12-09T09:31:02+00:00"
 }
