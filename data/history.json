@@ -650,7 +650,8 @@
       "ig_state": "posted",
       "yt_video_id": "84t4epRpYHo",
       "yt_state": "posted",
-      "published_at": "2026-11-26T00:06+05:30"
+      "published_at": "2026-11-26T00:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-221704-en-the-real-origin-of-the-name",
