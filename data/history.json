@@ -4891,6 +4891,32 @@
       "tag": "vid-20261209-125433-en-hungary-s-1946-hyperinflatio",
       "status": "queued",
       "created": "2026-12-09T15:01+05:30"
+    },
+    {
+      "id": "20261209-150319-en-tulip-mania-myth",
+      "title": "The Tulip Crash That Barely Happened",
+      "topic": "Tulip mania myth",
+      "canonical_en": "Tulip mania: what really happened in 1637, since historians found almost no one went bankrupt and the trade was in paper contracts",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Historians can't find one person ruined by the great tulip crash.",
+      "duration": 72.17,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "roles_reversed"
+      },
+      "tag": "vid-20261209-150319-en-tulip-mania-myth",
+      "status": "queued",
+      "created": "2026-12-09T16:02+05:30"
     }
   ],
   "version": 2,

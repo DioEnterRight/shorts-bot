@@ -2433,6 +2433,24 @@
       "video_id": "20261209-125433-en-hungary-s-1946-hyperinflatio",
       "status": "produced",
       "created": "2026-12-09T15:01+05:30"
+    },
+    {
+      "canonical_en": "Tulip mania: what really happened in 1637, since historians found almost no one went bankrupt and the trade was in paper contracts",
+      "question": "Did tulip mania really ruin the Dutch, or is the famous story mostly a myth?",
+      "hook": "Nobody can find a single person ruined by the great tulip crash.",
+      "angle": "A myth-bust built on Anne Goldgar's archive work. The story survived because of 1840s writers and Calvinist sermons, not because of the records.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-150319-en-tulip-mania-myth",
+      "status": "produced",
+      "created": "2026-12-09T16:02+05:30"
     }
   ],
   "backlog": [
@@ -3347,6 +3365,154 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "Why did banks chain pens to the counter, and why did they later switch to giving pens away by the million?",
+      "title": "Why Banks Chained Their Pens Down",
+      "question": "Why did banks chain their pens to the counter, then start giving them away by the million?",
+      "hook": "The bank trusted you with your life savings, but not with a pen.",
+      "angle": "A tiny object shows a trade-off. A chained pen stops theft, while a free branded pen is advertising that goes home in your pocket. Framing it as a cost comparison shows how banks think about cheap things versus trust.",
+      "why_care": "You've used a chained pen. This explains the quiet logic behind it.",
+      "payoff": "The bank trusted you with your life savings, and the pen was never the point.",
+      "visual_moments": [
+        "A customer walks off with a pen and the bank manager chases them out the door",
+        "A worker nails a chain to the counter, then the split screen flips to a basket of free logo pens",
+        "A pen travels from desk to desk across town carrying the bank's name"
+      ],
+      "fact_status": "disputed",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Tiny Things Banks Do",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "Search found the chain is documented as theft prevention (Wikipedia 'Counter pen'). American Banker reports that banks still give away millions of pens a year. The origin date is not documented, so the script should say the origin is unclear.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why does a shop's 'closing down sale' sign stay up for years, and how do such sales run on a loophole?",
+      "title": "The Store That Was Always Closing",
+      "question": "Why do some shops hold a closing-down sale for years?",
+      "hook": "The shop has been closing for six years.",
+      "angle": "A sign on the door drives the story. The sale works on urgency, and some places have laws on how long it can run and what stock can be brought in.",
+      "why_care": "Anyone who has rushed in for a bargain wants to know if it was real.",
+      "payoff": "The shop has been closing for six years, and the shoppers keep coming.",
+      "visual_moments": [
+        "A faded 'LAST DAYS' sign with a spider web growing over it",
+        "A delivery truck bringing in new crates at night while the sign glows",
+        "A crowd rushing the doors"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Shop Tricks Explained",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen. Many places regulate going-out-of-business sales and bringing in new stock. The video must name one jurisdiction's rule before it is used. Needs a fact check.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why do people keep buying at a loss because of the sunk cost fallacy, shown through a man who finishes a bad movie ticket he paid for?",
+      "title": "Why You Finish the Bad Movie",
+      "question": "Why do we sit through a bad film just because we paid?",
+      "hook": "You hate the film, and you're still in your seat.",
+      "angle": "One ticket, one cinema seat and one clock ticking. The cost is already gone, and only the time remains. Shown as a ledger of two choices.",
+      "why_care": "It applies to food, subscriptions and jobs.",
+      "payoff": "The ticket money was gone before the film began, so only your evening was still yours.",
+      "visual_moments": [
+        "A man checking his watch in a cinema while a ticket stub glows",
+        "Split screen: leave and go home versus stay and lose another hour",
+        "A pile of coins disappearing through the floor"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Brain Money Traps",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Evergreen. Sunk cost effect is a well-studied bias (Arkes and Blumer 1985). Keep it general with no personal financial advice.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 4,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why does the first price you see in a haggle shape the final price (anchoring), shown by a street market stall?",
+      "title": "The First Number Wins the Haggle",
+      "question": "Why does whoever names the price first usually win?",
+      "hook": "Say a number first, and the whole conversation bends around it.",
+      "angle": "Told at a market stall with two buyers. One names a price and the other waits. Based on negotiation studies on first offers.",
+      "why_care": "You can spot it in a salary talk or a car lot.",
+      "payoff": "Say a number first, and now you know why the shopkeeper never does.",
+      "visual_moments": [
+        "Two buyers at a stall, with a price tag in a bubble pulling the final price toward it",
+        "A tug-of-war rope between two numbers, with a flag in the middle",
+        "A shopkeeper smiling at a low first offer"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Brain Money Traps",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen. First-offer anchoring is documented in negotiation research (Galinsky and Mussweiler, 2001). It is close to the earlier anchor-pricing pitch, so differentiate by focusing on haggling and not on menus. The ending reverses the claim, so check it against the studies, because the claim 'the shopkeeper never names first' is unsupported.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 4,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-09T16:02+05:30"
     }
   ]
 }
