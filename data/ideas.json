@@ -2505,6 +2505,24 @@
       "video_id": "20261209-192206-en-seward-s-purchase-of-alaska",
       "status": "produced",
       "created": "2026-12-09T20:20+05:30"
+    },
+    {
+      "canonical_en": "Emperor Norton's self-printed money was accepted by San Francisco businesses",
+      "question": "How did a bankrupt man who called himself an emperor get shops to take his homemade money?",
+      "hook": "A broke man printed his own money, and shops took it.",
+      "angle": "A gentle case where trust works as money: businesses accepted his scrip, and a whole city loved him anyway.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
+      "status": "produced",
+      "created": "2026-12-10T00:13+05:30"
     }
   ],
   "backlog": [
@@ -3241,43 +3259,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Emperor Norton's self-printed money was accepted by San Francisco businesses",
-      "title": "The Emperor Whose Fake Money Worked",
-      "question": "How did a bankrupt man who called himself an emperor get shops to take his homemade money?",
-      "hook": "A broke man printed his own money, and shops took it.",
-      "angle": "A gentle case where trust works as money: businesses accepted his scrip, and a whole city loved him anyway.",
-      "why_care": "It shows money works only when people agree it does.",
-      "payoff": "When he died, thousands lined the street, and not one of them asked for change.",
-      "visual_moments": [
-        "A man in a battered uniform handing a paper note to a diner owner",
-        "A restaurant sign that says 'By appointment to the Emperor'",
-        "A huge funeral procession through the street"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Money That Shouldn't Work",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "the_loophole",
-        "hook": "myth_flip",
-        "tone": "bittersweet",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (Joshua Norton, scrip in 1870s San Francisco, funeral 1880; some crowd numbers are disputed)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
     },
     {
       "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
