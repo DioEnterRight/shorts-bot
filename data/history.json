@@ -746,7 +746,8 @@
       "ig_state": "posted",
       "yt_video_id": "kVpn1MF2JxE",
       "yt_state": "posted",
-      "published_at": "2026-11-26T05:00+05:30"
+      "published_at": "2026-11-26T05:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-043124-en-menus-without-dollar-signs",
