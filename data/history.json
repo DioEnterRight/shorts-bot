@@ -4925,6 +4925,32 @@
       "tag": "vid-20261209-150319-en-tulip-mania-myth",
       "status": "queued",
       "created": "2026-12-09T16:02+05:30"
+    },
+    {
+      "id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
+      "title": "Nimbu Peel Wala 🍋",
+      "topic": "Lemon peel bio-enzyme cleaner business",
+      "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "22 साल के रोहित ने कचरे के छिलकों से 45 दिनों में ₹38,000 कमा लिए!",
+      "duration": 56.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "tag": "vid-20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
+      "status": "queued",
+      "created": "2026-12-09T17:42+05:30"
     }
   ],
   "version": 2,

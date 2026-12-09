@@ -2451,6 +2451,24 @@
       "video_id": "20261209-150319-en-tulip-mania-myth",
       "status": "produced",
       "created": "2026-12-09T16:02+05:30"
+    },
+    {
+      "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
+      "question": "क्या सड़कों पर फेंके गए नींबू के छिलके किसी की किस्मत बदल सकते हैं?",
+      "hook": "इस 22 साल के लड़के ने फेंके हुए नींबू के छिलकों से 45 दिनों में ₹38,000 कमा लिए!",
+      "angle": "R1 waste-to-product model: Transforming discarded citrus waste from roadside juice stalls into natural bio-enzyme cleaning solution for local restaurants.",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
+      "status": "produced",
+      "created": "2026-12-09T17:42+05:30"
     }
   ],
   "backlog": [
@@ -2633,36 +2651,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-11-26T09:39+05:30"
-    },
-    {
-      "canonical_en": "How a 22-year-old built a bio-cleaner business collecting squeezed lemon peels from juice stalls",
-      "title": "Nimbu Peel Wala 🍋",
-      "question": "क्या सड़कों पर फेंके गए नींबू के छिलके किसी की किस्मत बदल सकते हैं?",
-      "hook": "इस 22 साल के लड़के ने फेंके हुए नींबू के छिलकों से 45 दिनों में ₹38,000 कमा लिए!",
-      "angle": "R1 waste-to-product model: Transforming discarded citrus waste from roadside juice stalls into natural bio-enzyme cleaning solution for local restaurants.",
-      "why_care": "Everyone sees juice vendors dumping mountains of lemon skins daily without realizing citrus oil extracts command high value.",
-      "payoff": "जो लोग छिलके फेंकने पर हंसते थे, आज वही उससे क्लीनर खरीद रहे हैं!",
-      "visual_moments": [
-        "Rohit collecting heavy sacks of crushed lemons while juice vendor chuckles",
-        "Fermenting jars with jaggery bubbling up on a garage shelf",
-        "Splashing sparkling clean tiles in a restaurant kitchen with spray bottle"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Waste to Wealth India",
-      "hook_type": "paradox",
-      "research_basis": "Citrus peel bio-enzyme fermentation micro-enterprises in urban India",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "hi",
-      "theme": "story",
-      "added": "2026-12-03T17:53+05:30"
     },
     {
       "canonical_en": "How a 24-year-old crushed discarded clay tea cups into Surkhi powder for plant nurseries",
