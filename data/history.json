@@ -4815,12 +4815,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261209-063248-en-the-spanish-prisoner-letter",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T08:39+05:30",
       "slot": "2026-12-09 09:36",
       "ig_media_id": "18048389027836172",
       "ig_link": "https://www.instagram.com/reel/DgtryMEhcqM/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "k5eXLJYElhw",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T10:00+05:30"
     }
   ],
   "version": 2,
