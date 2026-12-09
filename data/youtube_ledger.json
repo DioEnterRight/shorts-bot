@@ -823,6 +823,12 @@
       "video_id": "V6QKWsIXnXw",
       "local_id": "20261209-192206-en-seward-s-purchase-of-alaska",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T21:43:13+00:00",
+      "video_id": "dl3L_w8RSjg",
+      "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1273,6 +1279,10 @@
     {
       "ts": "2026-12-09T19:19:49+00:00",
       "local_id": "20261209-192206-en-seward-s-purchase-of-alaska"
+    },
+    {
+      "ts": "2026-12-09T21:43:13+00:00",
+      "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo"
     }
   ],
   "attempts": [
@@ -1835,6 +1845,11 @@
       "ts": "2026-12-09T19:19:49+00:00",
       "local_id": "20261209-192206-en-seward-s-purchase-of-alaska",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T21:43:13+00:00",
+      "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2115,5 +2130,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T21:31:04+00:00"
+  "last_reconcile": "2026-12-09T21:43:13+00:00"
 }

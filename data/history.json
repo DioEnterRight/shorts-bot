@@ -698,7 +698,8 @@
       "ig_state": "posted",
       "yt_video_id": "fyB4QnEOBZA",
       "yt_state": "posted",
-      "published_at": "2026-11-26T03:07+05:30"
+      "published_at": "2026-11-26T03:07+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-023244-en-victor-lustig-s-money-printi",
@@ -5053,12 +5054,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261209-215520-en-emperor-norton-s-homemade-mo",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T00:13+05:30",
       "slot": "2026-12-10 02:24",
       "ig_media_id": "18395654671229671",
       "ig_link": "https://www.instagram.com/reel/DgvfJMdqQ1J/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "dl3L_w8RSjg",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T03:13+05:30"
     },
     {
       "id": "20261210-001611-en-the-store-that-was-always-cl",
