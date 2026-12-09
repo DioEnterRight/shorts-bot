@@ -2379,6 +2379,24 @@
       "video_id": "20261209-032055-en-the-day-america-banned-slice",
       "status": "produced",
       "created": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "What was the Spanish Prisoner letter con, and how is it the ancestor of the modern advance-fee scam?",
+      "question": "What was the Spanish Prisoner scam, and why is it still around?",
+      "hook": "A stranger wrote that a rich prisoner needed your help, and thousands said yes.",
+      "angle": "The scam is centuries old, and the letter's skeleton has barely changed. It runs as a short story of one gullible mark's letter box, with a before and after beside a modern inbox. The content explains the pattern only, not a how-to.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-063248-en-the-spanish-prisoner-letter",
+      "status": "produced",
+      "created": "2026-12-09T08:39+05:30"
     }
   ],
   "backlog": [
@@ -3108,43 +3126,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "What was the Spanish Prisoner letter con, and how is it the ancestor of the modern advance-fee scam?",
-      "title": "The Prisoner Letter That Began Every Email Scam",
-      "question": "What was the Spanish Prisoner scam, and why is it still around?",
-      "hook": "A stranger wrote that a rich prisoner needed your help, and thousands said yes.",
-      "angle": "The scam is centuries old, and the letter's skeleton has barely changed. It runs as a short story of one gullible mark's letter box, with a before and after beside a modern inbox. The content explains the pattern only, not a how-to.",
-      "why_care": "It shows that every email scam you've seen is an old idea in new clothes.",
-      "payoff": "The prisoner never changed. Only the stamp became an email.",
-      "visual_moments": [
-        "A letter slides under a door and a mark reads it with greedy eyes",
-        "Coins leave a purse one small fee at a time",
-        "A modern inbox shown next to an old letter, identical in shape"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "explainer",
-      "series": "Greatest Cons",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "the_crowd",
-        "structure": "ticking_clock",
-        "hook": "how_question",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen. Described in 19th-century reports and widely tied to modern advance-fee fraud. Check details before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T03:18+05:30"
     },
     {
       "canonical_en": "Why do hotels and gas pumps put a temporary hold on your card bigger than your bill (authorization holds)?",
