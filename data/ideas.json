@@ -2469,6 +2469,24 @@
       "video_id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
       "status": "produced",
       "created": "2026-12-09T17:42+05:30"
+    },
+    {
+      "canonical_en": "Why did banks chain pens to the counter, and why did they later switch to giving pens away by the million?",
+      "question": "Why did banks chain their pens to the counter, then start giving them away by the million?",
+      "hook": "The bank trusted you with your life savings, but not with a pen.",
+      "angle": "A tiny object shows a trade-off. A chained pen stops theft, while a free branded pen is advertising that goes home in your pocket. Framing it as a cost comparison shows how banks think about cheap things versus trust.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-174416-en-why-banks-chained-their-pens",
+      "status": "produced",
+      "created": "2026-12-09T19:19+05:30"
     }
   ],
   "backlog": [
@@ -3353,43 +3371,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why did banks chain pens to the counter, and why did they later switch to giving pens away by the million?",
-      "title": "Why Banks Chained Their Pens Down",
-      "question": "Why did banks chain their pens to the counter, then start giving them away by the million?",
-      "hook": "The bank trusted you with your life savings, but not with a pen.",
-      "angle": "A tiny object shows a trade-off. A chained pen stops theft, while a free branded pen is advertising that goes home in your pocket. Framing it as a cost comparison shows how banks think about cheap things versus trust.",
-      "why_care": "You've used a chained pen. This explains the quiet logic behind it.",
-      "payoff": "The bank trusted you with your life savings, and the pen was never the point.",
-      "visual_moments": [
-        "A customer walks off with a pen and the bank manager chases them out the door",
-        "A worker nails a chain to the counter, then the split screen flips to a basket of free logo pens",
-        "A pen travels from desk to desk across town carrying the bank's name"
-      ],
-      "fact_status": "disputed",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Tiny Things Banks Do",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_loophole",
-        "hook": "paradox_fact",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "Search found the chain is documented as theft prevention (Wikipedia 'Counter pen'). American Banker reports that banks still give away millions of pens a year. The origin date is not documented, so the script should say the origin is unclear.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T16:02+05:30"
     },
     {
       "canonical_en": "Why does a shop's 'closing down sale' sign stay up for years, and how do such sales run on a loophole?",
