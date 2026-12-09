@@ -5025,6 +5025,32 @@
       "ig_media_id": "18137844487804549",
       "ig_link": "https://www.instagram.com/reel/DgvOvDUt_yE/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261209-215520-en-emperor-norton-s-homemade-mo",
+      "title": "The Emperor Whose Fake Money Worked",
+      "topic": "Emperor Norton's homemade money",
+      "canonical_en": "Emperor Norton's self-printed money was accepted by San Francisco businesses",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "A broke man printed his own money, and shops took it.",
+      "duration": 58.61,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_loophole",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "tag": "vid-20261209-215520-en-emperor-norton-s-homemade-mo",
+      "status": "queued",
+      "created": "2026-12-10T00:13+05:30"
     }
   ],
   "version": 2,
