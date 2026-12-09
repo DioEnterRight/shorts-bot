@@ -2415,6 +2415,24 @@
       "video_id": "20261209-084121-en-the-lost-dies-behind-canada",
       "status": "produced",
       "created": "2026-12-09T10:56+05:30"
+    },
+    {
+      "canonical_en": "Why in 1946 Hungary workers were paid twice a day and ran to spend the money, as prices doubled every 15 hours (record hyperinflation)",
+      "question": "What do you do when your wages lose half their value by tomorrow?",
+      "hook": "In 1946, Hungarians sprinted from the pay window to the shops.",
+      "angle": "Follows one ordinary worker on payday, minute by minute, as prices rise while he stands in line. It shows the mechanism, which is that a currency people won't hold becomes a hot potato, without a lecture.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261209-125433-en-hungary-s-1946-hyperinflatio",
+      "status": "produced",
+      "created": "2026-12-09T15:01+05:30"
     }
   ],
   "backlog": [
@@ -3329,43 +3347,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why in 1946 Hungary workers were paid twice a day and ran to spend the money, as prices doubled every 15 hours (record hyperinflation)",
-      "title": "The Workers Who Ran To Spend Their Pay",
-      "question": "What do you do when your wages lose half their value by tomorrow?",
-      "hook": "In 1946, Hungarians sprinted from the pay window to the shops.",
-      "angle": "Follows one ordinary worker on payday, minute by minute, as prices rise while he stands in line. It shows the mechanism, which is that a currency people won't hold becomes a hot potato, without a lecture.",
-      "why_care": "It makes inflation something you can feel. It shows why people stop trusting money.",
-      "payoff": "By the end the money was worth less than the paper, so the baker wanted bread swapped for bread.",
-      "visual_moments": [
-        "a worker holding a wad of notes and sprinting past a sign whose price has been crossed out and rewritten",
-        "a shopkeeper with a chalkboard being rubbed out and rewritten every minute",
-        "a street swept by clerks pushing carts of bills like trash"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "When Money Breaks",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "strange_action",
-        "tone": "wonder",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Evergreen and not searched. From memory: Hungary's 1946 hyperinflation is the worst on record, with prices doubling about every 15 hours at the peak. Check the figure and the 'paid twice a day' claim against a reputable source (an IMF or economic-history paper) before scripting. If the 'bread for bread' payoff can't be sourced, change it.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T10:56+05:30"
     }
   ]
 }
