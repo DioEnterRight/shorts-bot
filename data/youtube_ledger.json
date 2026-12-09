@@ -811,6 +811,12 @@
       "video_id": "7ItdvWyFYno",
       "local_id": "20261209-150319-en-tulip-mania-myth",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T16:55:17+00:00",
+      "video_id": "8BUoLBspPWg",
+      "local_id": "20261209-174416-en-why-banks-chained-their-pens",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1253,6 +1259,10 @@
     {
       "ts": "2026-12-09T14:19:25+00:00",
       "local_id": "20261209-150319-en-tulip-mania-myth"
+    },
+    {
+      "ts": "2026-12-09T16:55:17+00:00",
+      "local_id": "20261209-174416-en-why-banks-chained-their-pens"
     }
   ],
   "attempts": [
@@ -1805,6 +1815,11 @@
       "ts": "2026-12-09T14:19:25+00:00",
       "local_id": "20261209-150319-en-tulip-mania-myth",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T16:55:17+00:00",
+      "local_id": "20261209-174416-en-why-banks-chained-their-pens",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2085,5 +2100,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T16:43:07+00:00"
+  "last_reconcile": "2026-12-09T16:55:17+00:00"
 }

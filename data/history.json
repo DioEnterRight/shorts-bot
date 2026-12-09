@@ -4984,12 +4984,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261209-174416-en-why-banks-chained-their-pens",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T19:19+05:30",
       "slot": "2026-12-09 21:36",
       "ig_media_id": "18122865581085504",
       "ig_link": "https://www.instagram.com/reel/Dgu-S-_harU/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "8BUoLBspPWg",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T22:25+05:30"
     },
     {
       "id": "20261209-192206-en-seward-s-purchase-of-alaska",
