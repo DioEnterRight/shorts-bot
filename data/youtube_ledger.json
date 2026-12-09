@@ -781,6 +781,12 @@
       "video_id": "KVsKwqDLC9Q",
       "local_id": "20261209-032055-en-the-day-america-banned-slice",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T04:30:41+00:00",
+      "video_id": "k5eXLJYElhw",
+      "local_id": "20261209-063248-en-the-spanish-prisoner-letter",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1203,6 +1209,10 @@
     {
       "ts": "2026-12-09T02:19:19+00:00",
       "local_id": "20261209-032055-en-the-day-america-banned-slice"
+    },
+    {
+      "ts": "2026-12-09T04:30:41+00:00",
+      "local_id": "20261209-063248-en-the-spanish-prisoner-letter"
     }
   ],
   "attempts": [
@@ -1730,6 +1740,11 @@
       "ts": "2026-12-09T02:19:19+00:00",
       "local_id": "20261209-032055-en-the-day-america-banned-slice",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T04:30:41+00:00",
+      "local_id": "20261209-063248-en-the-spanish-prisoner-letter",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2010,5 +2025,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T04:18:45+00:00"
+  "last_reconcile": "2026-12-09T04:30:41+00:00"
 }
