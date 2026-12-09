@@ -5095,6 +5095,32 @@
       "ig_media_id": "18051265286831526",
       "ig_link": "https://www.instagram.com/reel/DgvvoddvKck/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261210-025525-en-sunk-cost-fallacy-at-the-cin",
+      "title": "Why You Finish the Bad Movie",
+      "topic": "Sunk cost fallacy at the cinema",
+      "canonical_en": "Why do people keep buying at a loss because of the sunk cost fallacy, shown through a man who finishes a bad movie ticket he paid for?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "What if you hated the film, and still wouldn't leave your seat?",
+      "duration": 63.73,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261210-025525-en-sunk-cost-fallacy-at-the-cin",
+      "status": "queued",
+      "created": "2026-12-10T05:11+05:30"
     }
   ],
   "version": 2,
