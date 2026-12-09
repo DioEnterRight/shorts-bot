@@ -2523,6 +2523,24 @@
       "video_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
       "status": "produced",
       "created": "2026-12-10T00:13+05:30"
+    },
+    {
+      "canonical_en": "Why does a shop's 'closing down sale' sign stay up for years, and how do such sales run on a loophole?",
+      "question": "Why do some shops hold a closing-down sale for years?",
+      "hook": "The shop has been closing for six years.",
+      "angle": "A sign on the door drives the story. The sale works on urgency, and some places have laws on how long it can run and what stock can be brought in.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-001611-en-the-store-that-was-always-cl",
+      "status": "produced",
+      "created": "2026-12-10T01:35+05:30"
     }
   ],
   "backlog": [
@@ -3333,43 +3351,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why does a shop's 'closing down sale' sign stay up for years, and how do such sales run on a loophole?",
-      "title": "The Store That Was Always Closing",
-      "question": "Why do some shops hold a closing-down sale for years?",
-      "hook": "The shop has been closing for six years.",
-      "angle": "A sign on the door drives the story. The sale works on urgency, and some places have laws on how long it can run and what stock can be brought in.",
-      "why_care": "Anyone who has rushed in for a bargain wants to know if it was real.",
-      "payoff": "The shop has been closing for six years, and the shoppers keep coming.",
-      "visual_moments": [
-        "A faded 'LAST DAYS' sign with a spider web growing over it",
-        "A delivery truck bringing in new crates at night while the sign glows",
-        "A crowd rushing the doors"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Shop Tricks Explained",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "the_loophole",
-        "hook": "paradox_fact",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen. Many places regulate going-out-of-business sales and bringing in new stock. The video must name one jurisdiction's rule before it is used. Needs a fact check.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T16:02+05:30"
     },
     {
       "canonical_en": "Why do people keep buying at a loss because of the sunk cost fallacy, shown through a man who finishes a bad movie ticket he paid for?",
