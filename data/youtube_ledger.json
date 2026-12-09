@@ -775,6 +775,12 @@
       "video_id": "C3GM4nFRDkE",
       "local_id": "20261209-022558-en-the-100-000-bill",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T02:19:19+00:00",
+      "video_id": "KVsKwqDLC9Q",
+      "local_id": "20261209-032055-en-the-day-america-banned-slice",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1193,6 +1199,10 @@
     {
       "ts": "2026-12-08T23:54:52+00:00",
       "local_id": "20261209-022558-en-the-100-000-bill"
+    },
+    {
+      "ts": "2026-12-09T02:19:19+00:00",
+      "local_id": "20261209-032055-en-the-day-america-banned-slice"
     }
   ],
   "attempts": [
@@ -1715,6 +1725,11 @@
       "ts": "2026-12-08T23:54:52+00:00",
       "local_id": "20261209-022558-en-the-100-000-bill",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T02:19:19+00:00",
+      "local_id": "20261209-032055-en-the-day-america-banned-slice",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -1995,5 +2010,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T02:07:23+00:00"
+  "last_reconcile": "2026-12-09T02:19:19+00:00"
 }
