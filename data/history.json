@@ -4890,12 +4890,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261209-125433-en-hungary-s-1946-hyperinflatio",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T15:01+05:30",
       "slot": "2026-12-09 16:48",
       "ig_media_id": "18396672721239152",
       "ig_link": "https://www.instagram.com/reel/DgudT3MhJ58/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "sn8W_kc_MEs",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T17:12+05:30"
     },
     {
       "id": "20261209-150319-en-tulip-mania-myth",
