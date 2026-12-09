@@ -4924,12 +4924,15 @@
         "ending": "roles_reversed"
       },
       "tag": "vid-20261209-150319-en-tulip-mania-myth",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T16:02+05:30",
       "slot": "2026-12-09 19:12",
       "ig_media_id": "18103736972213093",
       "ig_link": "https://www.instagram.com/reel/DgutvPiw12U/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "7ItdvWyFYno",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T19:49+05:30"
     },
     {
       "id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",

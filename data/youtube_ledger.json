@@ -805,6 +805,12 @@
       "video_id": "sn8W_kc_MEs",
       "local_id": "20261209-125433-en-hungary-s-1946-hyperinflatio",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T14:19:25+00:00",
+      "video_id": "7ItdvWyFYno",
+      "local_id": "20261209-150319-en-tulip-mania-myth",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1243,6 +1249,10 @@
     {
       "ts": "2026-12-09T11:42:41+00:00",
       "local_id": "20261209-125433-en-hungary-s-1946-hyperinflatio"
+    },
+    {
+      "ts": "2026-12-09T14:19:25+00:00",
+      "local_id": "20261209-150319-en-tulip-mania-myth"
     }
   ],
   "attempts": [
@@ -1790,6 +1800,11 @@
       "ts": "2026-12-09T11:42:41+00:00",
       "local_id": "20261209-125433-en-hungary-s-1946-hyperinflatio",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T14:19:25+00:00",
+      "local_id": "20261209-150319-en-tulip-mania-myth",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2070,5 +2085,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T14:07:06+00:00"
+  "last_reconcile": "2026-12-09T14:19:25+00:00"
 }
