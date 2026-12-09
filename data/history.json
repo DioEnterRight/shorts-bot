@@ -626,7 +626,8 @@
       "ig_state": "posted",
       "yt_video_id": "LP6klnBsDUI",
       "yt_state": "posted",
-      "published_at": "2026-11-25T23:33+05:30"
+      "published_at": "2026-11-25T23:33+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-215007-hi-great-hanoi-rat-massacre-of",
@@ -5018,7 +5019,11 @@
       },
       "tag": "vid-20261209-192206-en-seward-s-purchase-of-alaska",
       "status": "queued",
-      "created": "2026-12-09T20:20+05:30"
+      "created": "2026-12-09T20:20+05:30",
+      "slot": "2026-12-10 00:00",
+      "ig_media_id": "18137844487804549",
+      "ig_link": "https://www.instagram.com/reel/DgvOvDUt_yE/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
