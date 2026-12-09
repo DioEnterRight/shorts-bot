@@ -5054,6 +5054,32 @@
       "tag": "vid-20261209-215520-en-emperor-norton-s-homemade-mo",
       "status": "queued",
       "created": "2026-12-10T00:13+05:30"
+    },
+    {
+      "id": "20261210-001611-en-the-store-that-was-always-cl",
+      "title": "The Store That Was Always Closing",
+      "topic": "The store that was always closing",
+      "canonical_en": "Why does a shop's 'closing down sale' sign stay up for years, and how do such sales run on a loophole?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "The shop has been closing for six years.",
+      "duration": 76.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-001611-en-the-store-that-was-always-cl",
+      "status": "queued",
+      "created": "2026-12-10T01:35+05:30"
     }
   ],
   "version": 2,
