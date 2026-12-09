@@ -4824,6 +4824,32 @@
       "yt_video_id": "k5eXLJYElhw",
       "yt_state": "posted",
       "published_at": "2026-12-09T10:00+05:30"
+    },
+    {
+      "id": "20261209-084121-en-the-lost-dies-behind-canada",
+      "title": "The Lost Dies That Made The Loonie",
+      "topic": "The lost dies behind Canada's loonie",
+      "canonical_en": "Why Canada's loonie has a loon: the original voyageur coin dies were lost in transit in 1986 and the design was swapped",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Canada's new dollar coin was supposed to show a canoe. It shows a bird.",
+      "duration": 66.99,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "before_after",
+        "hook": "myth_flip",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261209-084121-en-the-lost-dies-behind-canada",
+      "status": "queued",
+      "created": "2026-12-09T10:56+05:30"
     }
   ],
   "version": 2,
