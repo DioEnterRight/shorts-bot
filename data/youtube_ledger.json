@@ -787,6 +787,12 @@
       "video_id": "k5eXLJYElhw",
       "local_id": "20261209-063248-en-the-spanish-prisoner-letter",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-09T06:55:31+00:00",
+      "video_id": "eEwTcs5rXxc",
+      "local_id": "20261209-084121-en-the-lost-dies-behind-canada",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1213,6 +1219,10 @@
     {
       "ts": "2026-12-09T04:30:41+00:00",
       "local_id": "20261209-063248-en-the-spanish-prisoner-letter"
+    },
+    {
+      "ts": "2026-12-09T06:55:31+00:00",
+      "local_id": "20261209-084121-en-the-lost-dies-behind-canada"
     }
   ],
   "attempts": [
@@ -1745,6 +1755,11 @@
       "ts": "2026-12-09T04:30:41+00:00",
       "local_id": "20261209-063248-en-the-spanish-prisoner-letter",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-09T06:55:31+00:00",
+      "local_id": "20261209-084121-en-the-lost-dies-behind-canada",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2025,5 +2040,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T06:43:30+00:00"
+  "last_reconcile": "2026-12-09T06:55:31+00:00"
 }

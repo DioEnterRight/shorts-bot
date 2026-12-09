@@ -4849,12 +4849,15 @@
         "ending": "open_question"
       },
       "tag": "vid-20261209-084121-en-the-lost-dies-behind-canada",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-09T10:56+05:30",
       "slot": "2026-12-09 12:00",
       "ig_media_id": "18074454398790028",
       "ig_link": "https://www.instagram.com/reel/Dgt8VovI2iP/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "eEwTcs5rXxc",
+      "yt_state": "posted",
+      "published_at": "2026-12-09T12:25+05:30"
     }
   ],
   "version": 2,
