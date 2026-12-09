@@ -531,7 +531,8 @@
       "ig_state": "posted",
       "yt_video_id": "pK6RBtngBhw",
       "yt_state": "posted",
-      "published_at": "2026-11-25T10:36+05:30"
+      "published_at": "2026-11-25T10:36+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261125-045516-en-the-great-diamond-hoax-of-18",
@@ -4849,7 +4850,11 @@
       },
       "tag": "vid-20261209-084121-en-the-lost-dies-behind-canada",
       "status": "queued",
-      "created": "2026-12-09T10:56+05:30"
+      "created": "2026-12-09T10:56+05:30",
+      "slot": "2026-12-09 12:00",
+      "ig_media_id": "18074454398790028",
+      "ig_link": "https://www.instagram.com/reel/Dgt8VovI2iP/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
