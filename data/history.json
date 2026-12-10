@@ -1006,7 +1006,8 @@
       "ig_link": "https://www.instagram.com/reel/DgNshIBB622/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-26T23:29+05:30"
+      "published_at": "2026-11-26T23:29+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-224737-en-the-town-that-taxed-its-own",
@@ -5364,7 +5365,11 @@
       },
       "tag": "vid-20261210-191950-en-why-free-trials-ask-for-your",
       "status": "queued",
-      "created": "2026-12-10T21:37+05:30"
+      "created": "2026-12-10T21:37+05:30",
+      "slot": "2026-12-11 00:00",
+      "ig_media_id": "17893253007620806",
+      "ig_link": "https://www.instagram.com/reel/DgxzendBAxS/",
+      "ig_state": "posted"
     },
     {
       "id": "20261210-213930-en-bank-toasters-and-regulation",
