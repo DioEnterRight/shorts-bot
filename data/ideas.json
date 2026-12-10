@@ -2721,6 +2721,24 @@
       "video_id": "20261211-005526-en-how-a-coffee-chain-holds-you",
       "status": "produced",
       "created": "2026-12-11T02:40+05:30"
+    },
+    {
+      "canonical_en": "Why did the US government order citizens to hand in their gold in 1933 (Executive Order 6102)?",
+      "question": "Why did America order its citizens to surrender their gold in 1933?",
+      "hook": "In 1933, owning gold coins could send you to prison.",
+      "angle": "A single shopkeeper hands his coins over a bank counter and gets paper in return. The explainer shows why banks needed gold, and how the price changed afterward.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "two_timelines",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-024335-en-executive-order-6102-the-193",
+      "status": "produced",
+      "created": "2026-12-11T03:50+05:30"
     }
   ],
   "backlog": [
@@ -3474,6 +3492,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "Why is a falling-price auction called a Dutch auction?",
+      "title": "The Auction Where the Price Falls",
+      "question": "Why does a Dutch auction start high and fall?",
+      "hook": "At this auction, the price falls, and the first bidder wins.",
+      "angle": "Tulip and flower clocks: the price falls on a dial and you hit the buzzer. Waiting costs you the flowers, and bidding costs you money.",
+      "why_care": "It shows how a clock beats haggling.",
+      "payoff": "The world's biggest flower auctions still run this way every morning.",
+      "visual_moments": [
+        "a giant clock dial with a falling price",
+        "a crowd of buyers with their hands over the buzzers",
+        "a buyer slamming the buzzer and flowers sliding past"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Weird Ways Prices Get Set",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "cold_open_rewind",
+        "hook": "giant_number",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen (Dutch flower auction clock; confirm Aalsmeer practice before scripting)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-11T03:50+05:30"
     }
   ]
 }

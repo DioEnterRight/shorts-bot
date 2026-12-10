@@ -5435,6 +5435,32 @@
       "tag": "vid-20261211-005526-en-how-a-coffee-chain-holds-you",
       "status": "queued",
       "created": "2026-12-11T02:40+05:30"
+    },
+    {
+      "id": "20261211-024335-en-executive-order-6102-the-193",
+      "title": "The Day You Had to Hand In Your Gold",
+      "topic": "Executive Order 6102: the 1933 gold surrender",
+      "canonical_en": "Why did the US government order citizens to hand in their gold in 1933 (Executive Order 6102)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "In 1933, owning gold coins could send you to prison.",
+      "duration": 71.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "two_timelines",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261211-024335-en-executive-order-6102-the-193",
+      "status": "queued",
+      "created": "2026-12-11T03:50+05:30"
     }
   ],
   "version": 2,
