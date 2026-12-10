@@ -2613,6 +2613,24 @@
       "video_id": "20261210-125524-en-why-a-healthy-bank-can-colla",
       "status": "produced",
       "created": "2026-12-10T14:25+05:30"
+    },
+    {
+      "canonical_en": "Why do people who pay for a monthly gym membership often pay more than if they paid per visit?",
+      "question": "Why do gym memberships cost more than going pay-per-visit?",
+      "hook": "People paid for a gym and went four times a month.",
+      "angle": "A cartoon bar chart with a free-spirited customer who wildly overestimates his own future visits. It is based on a real economics study of gym members, not a vague claim.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "status": "produced",
+      "created": "2026-12-10T16:08+05:30"
     }
   ],
   "backlog": [
@@ -3423,6 +3441,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
+      "title": "Why Your Chip Bag Is Half Empty",
+      "question": "Why is a bag of chips full of air?",
+      "hook": "You paid for a bag that is mostly air.",
+      "angle": "A tiny cartoon chip rides a conveyor belt into a bag. The air turns out to be a gas that stops crumbs and spoilage, plus the cushion that protects the chips.",
+      "why_care": "Everyone has felt cheated by a bag of chips. There is a real, surprising reason.",
+      "payoff": "The gas isn't there to cheat you, it's there so the chips arrive whole.",
+      "visual_moments": [
+        "A bag is opened and a few chips tumble out of a huge puff of air",
+        "A conveyor fills a bag with gas before sealing it",
+        "Two bags of crushed chips and whole chips side by side"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Everyday Things With Secret Jobs",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (nitrogen flushing and cushioning are standard packaging explanations; slack-fill rules exist, so some bags really are overfilled with air). Present both sides honestly.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-10T16:08+05:30"
+    },
+    {
+      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
+      "title": "The Free Trial That Wasn't Free",
+      "question": "Why does a free trial ask for your card?",
+      "hook": "The product was free, but the card was not.",
+      "angle": "A man signs up for a seven-day trial and the story follows the calendar and the card. It explains inertia: the business expects you to do nothing.",
+      "why_care": "Anyone with a forgotten subscription will recognise it, and the story shows the mechanism, not a rule.",
+      "payoff": "On day eight the store does nothing, and that is exactly how it earns.",
+      "visual_moments": [
+        "A calendar flips seven pages as a card stays on the counter",
+        "A ghost-like subscription fee appears on a statement",
+        "The man reaches for the cancel button but it hides behind a stack of forms"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Why We Overpay",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (default-bias and subscription inertia are well documented; the exact conversion figures vary by company, so avoid a single figure).",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-10T16:08+05:30"
     }
   ]
 }
