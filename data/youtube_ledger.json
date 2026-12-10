@@ -865,6 +865,12 @@
       "video_id": "XFm-oh65MC4",
       "local_id": "20261210-125524-en-why-a-healthy-bank-can-colla",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-10T14:31:12+00:00",
+      "video_id": "HOC8w4YLQ2U",
+      "local_id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1343,6 +1349,10 @@
     {
       "ts": "2026-12-10T11:43:27+00:00",
       "local_id": "20261210-125524-en-why-a-healthy-bank-can-colla"
+    },
+    {
+      "ts": "2026-12-10T14:31:12+00:00",
+      "local_id": "20261210-142737-en-gym-memberships-vs-pay-per-v"
     }
   ],
   "attempts": [
@@ -1940,6 +1950,11 @@
       "ts": "2026-12-10T11:43:27+00:00",
       "local_id": "20261210-125524-en-why-a-healthy-bank-can-colla",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-10T14:31:12+00:00",
+      "local_id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2220,5 +2235,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-10T14:19:17+00:00"
+  "last_reconcile": "2026-12-10T14:31:12+00:00"
 }

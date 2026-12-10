@@ -937,7 +937,8 @@
       "ig_state": "posted",
       "yt_attempts": 2,
       "yt_state": "manual_notified",
-      "published_at": "2026-11-26T19:54+05:30"
+      "published_at": "2026-11-26T19:54+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-173933-en-yap-rai-stones-and-money-as",
@@ -5268,12 +5269,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261210-142737-en-gym-memberships-vs-pay-per-v",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T16:08+05:30",
       "slot": "2026-12-10 19:12",
       "ig_media_id": "18114158945228833",
       "ig_link": "https://www.instagram.com/reel/DgxSfzNOAqC/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "HOC8w4YLQ2U",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T20:01+05:30"
     },
     {
       "id": "20261210-161022-hi-orange-peel-business-from-ju",
