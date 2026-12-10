@@ -847,6 +847,12 @@
       "video_id": "L-aC6lwjCZ0",
       "local_id": "20261210-051436-en-first-offer-anchoring-in-hag",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-10T07:07:13+00:00",
+      "video_id": "P9p8rnQHnKE",
+      "local_id": "20261210-075548-en-the-endowment-effect-and-the",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1313,6 +1319,10 @@
     {
       "ts": "2026-12-10T04:30:51+00:00",
       "local_id": "20261210-051436-en-first-offer-anchoring-in-hag"
+    },
+    {
+      "ts": "2026-12-10T07:07:13+00:00",
+      "local_id": "20261210-075548-en-the-endowment-effect-and-the"
     }
   ],
   "attempts": [
@@ -1895,6 +1905,11 @@
       "ts": "2026-12-10T04:30:51+00:00",
       "local_id": "20261210-051436-en-first-offer-anchoring-in-hag",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-10T07:07:13+00:00",
+      "local_id": "20261210-075548-en-the-endowment-effect-and-the",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2175,5 +2190,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-10T06:55:07+00:00"
+  "last_reconcile": "2026-12-10T07:07:13+00:00"
 }

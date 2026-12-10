@@ -5193,12 +5193,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261210-075548-en-the-endowment-effect-and-the",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T09:45+05:30",
       "slot": "2026-12-10 12:00",
       "ig_media_id": "17972781834210250",
       "ig_link": "https://www.instagram.com/reel/DgwhEM3h-2l/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "P9p8rnQHnKE",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T12:37+05:30"
     }
   ],
   "version": 2,
