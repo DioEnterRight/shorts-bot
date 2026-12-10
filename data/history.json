@@ -5365,6 +5365,32 @@
       "tag": "vid-20261210-191950-en-why-free-trials-ask-for-your",
       "status": "queued",
       "created": "2026-12-10T21:37+05:30"
+    },
+    {
+      "id": "20261210-213930-en-bank-toasters-and-regulation",
+      "title": "Why Banks Used to Hand Out Toasters",
+      "topic": "Bank toasters and Regulation Q",
+      "canonical_en": "Why did banks give away toasters to new customers in the 1950s to 1970s? (Regulation Q interest caps)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Banks weren't allowed to pay you, so they paid you in toasters.",
+      "duration": 66.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261210-213930-en-bank-toasters-and-regulation",
+      "status": "queued",
+      "created": "2026-12-10T23:15+05:30"
     }
   ],
   "version": 2,
