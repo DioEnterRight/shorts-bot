@@ -829,6 +829,12 @@
       "video_id": "dl3L_w8RSjg",
       "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-10T00:06:45+00:00",
+      "video_id": "_BZu2eM0rrU",
+      "local_id": "20261210-001611-en-the-store-that-was-always-cl",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1283,6 +1289,10 @@
     {
       "ts": "2026-12-09T21:43:13+00:00",
       "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo"
+    },
+    {
+      "ts": "2026-12-10T00:06:45+00:00",
+      "local_id": "20261210-001611-en-the-store-that-was-always-cl"
     }
   ],
   "attempts": [
@@ -1850,6 +1860,11 @@
       "ts": "2026-12-09T21:43:13+00:00",
       "local_id": "20261209-215520-en-emperor-norton-s-homemade-mo",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-10T00:06:45+00:00",
+      "local_id": "20261210-001611-en-the-store-that-was-always-cl",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2130,5 +2145,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-09T23:54:39+00:00"
+  "last_reconcile": "2026-12-10T00:06:45+00:00"
 }
