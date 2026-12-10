@@ -960,7 +960,8 @@
       "ig_link": "https://www.instagram.com/reel/DgNXcJrO9Jo/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-26T20:25+05:30"
+      "published_at": "2026-11-26T20:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-204012-en-han-van-meegeren-the-forger",
@@ -5329,7 +5330,11 @@
       },
       "tag": "vid-20261210-173207-en-why-chip-bags-are-full-of-ai",
       "status": "queued",
-      "created": "2026-12-10T19:17+05:30"
+      "created": "2026-12-10T19:17+05:30",
+      "slot": "2026-12-10 21:36",
+      "ig_media_id": "18018486023760737",
+      "ig_link": "https://www.instagram.com/reel/Dgxi-Ejh8yT/",
+      "ig_state": "posted"
     },
     {
       "id": "20261210-191950-en-why-free-trials-ask-for-your",
