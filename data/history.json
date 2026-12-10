@@ -770,7 +770,8 @@
       "ig_state": "posted",
       "yt_video_id": "wjaE3_JtPss",
       "yt_state": "posted",
-      "published_at": "2026-11-26T05:59+05:30"
+      "published_at": "2026-11-26T05:59+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-052654-en-the-end-of-the-us-penny",
@@ -5123,7 +5124,11 @@
       },
       "tag": "vid-20261210-025525-en-sunk-cost-fallacy-at-the-cin",
       "status": "queued",
-      "created": "2026-12-10T05:11+05:30"
+      "created": "2026-12-10T05:11+05:30",
+      "slot": "2026-12-10 07:12",
+      "ig_media_id": "18113224052187033",
+      "ig_link": "https://www.instagram.com/reel/DgwBd5wBQ4S/",
+      "ig_state": "posted"
     },
     {
       "id": "20261210-051436-en-first-offer-anchoring-in-hag",
