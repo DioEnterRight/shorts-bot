@@ -2577,6 +2577,24 @@
       "video_id": "20261210-051436-en-first-offer-anchoring-in-hag",
       "status": "produced",
       "created": "2026-12-10T07:07+05:30"
+    },
+    {
+      "canonical_en": "Why do people value a mug more once it's theirs? (endowment effect, Kahneman, Knetsch and Thaler 1990)",
+      "question": "Why do we value things more once we own them?",
+      "hook": "Give someone a mug, and it becomes priceless.",
+      "angle": "The classroom mug study as a two-person market: sellers asked about twice what buyers would pay, so trades barely happened. Ties it to haggling and garage sales.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-075548-en-the-endowment-effect-and-the",
+      "status": "produced",
+      "created": "2026-12-10T09:45+05:30"
     }
   ],
   "backlog": [
@@ -3387,6 +3405,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "How can a healthy bank fail just because people line up to withdraw (bank run mechanics)?",
+      "title": "Why a Healthy Bank Can Still Collapse",
+      "question": "Why can a perfectly healthy bank fail in a single afternoon?",
+      "hook": "The bank had your money. Just not all of it, at once.",
+      "angle": "Shows a bank lending out most deposits and keeping little cash. Imagine you hear a rumour, queue up, and watch the counter run dry. Explains why deposit insurance exists. Keeps it educational.",
+      "why_care": "Explains the basics of how banks hold your money.",
+      "payoff": "A rumour can empty a vault faster than a robber could.",
+      "visual_moments": [
+        "A line of people stretching around a 1930s bank block",
+        "A teller's drawer emptying coin by coin while the vault shelves show loans in folders",
+        "A doorway sign closing the doors"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "What Happens to Your Money",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "why_mechanism",
+        "hook": "you_did_this",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen; fractional reserve banking and bank runs are textbook material.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-10T09:45+05:30"
     }
   ]
 }
