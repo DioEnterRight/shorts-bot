@@ -5330,12 +5330,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261210-173207-en-why-chip-bags-are-full-of-ai",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T19:17+05:30",
       "slot": "2026-12-10 21:36",
       "ig_media_id": "18018486023760737",
       "ig_link": "https://www.instagram.com/reel/Dgxi-Ejh8yT/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "wNhEICPDlJQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T22:36+05:30"
     },
     {
       "id": "20261210-191950-en-why-free-trials-ask-for-your",
