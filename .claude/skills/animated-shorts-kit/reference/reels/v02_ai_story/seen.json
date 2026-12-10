@@ -1,0 +1,1668 @@
+{
+ "id": "v02",
+ "segments": [
+  {
+   "i": 1,
+   "t": 0.22,
+   "size": "WS",
+   "angle": "worm",
+   "height_m_est": 1.5,
+   "lens_mm_est": 24,
+   "move": "fast push-in up at the vortex in the sky",
+   "speed": "fast",
+   "focus": "red vortex eye in the storm clouds",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "apocalyptic city sky",
+    "sun": "none; red-orange glow from the vortex",
+    "fog": "dark storm and smoke clouds",
+    "bloom": "strong on the vortex core",
+    "grade": "red-orange on dark teal"
+   }
+  },
+  {
+   "i": 2,
+   "t": 0.77,
+   "size": "MS",
+   "angle": "worm",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "push-in on the vortex from a new angle as red lightning strikes",
+   "speed": "medium",
+   "focus": "vortex core and lightning",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "apocalyptic city sky",
+    "sun": "none; vortex glow plus lightning flashes",
+    "fog": "dark storm and smoke clouds",
+    "bloom": "strong on the lightning",
+    "grade": "red-orange on dark teal"
+   }
+  },
+  {
+   "i": 3,
+   "t": 1.38,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 28,
+   "move": "slow push-in on the line of robots",
+   "speed": "slow",
+   "focus": "war robots and the small bystanders",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "burning city street at night",
+    "sun": "none; orange explosion glow and firelight from behind",
+    "fog": "thick brown cartoon smoke clouds",
+    "bloom": "soft on fires and embers",
+    "grade": "orange-brown, warm"
+   }
+  },
+  {
+   "i": 4,
+   "t": 3.7,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.8,
+   "lens_mm_est": 28,
+   "move": "arc right past the scared kid onto the robots firing",
+   "speed": "medium",
+   "focus": "robot firing red lasers",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "burning city street at night",
+    "sun": "none; orange firelight and red laser light",
+    "fog": "thick brown smoke",
+    "bloom": "strong on the red lasers",
+    "grade": "orange-brown, warm"
+   }
+  },
+  {
+   "i": 5,
+   "t": 6.23,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 24,
+   "move": "push-in down a moonlit avenue",
+   "speed": "medium",
+   "focus": "the avenue and the tiny kid far down it",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; big full moon backlight, warm windows",
+    "fog": "light street haze",
+    "bloom": "strong on the moon and street lamps",
+    "grade": "deep blue night, warm yellow windows"
+   }
+  },
+  {
+   "i": 6,
+   "t": 7.48,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the phone in hand (POV)",
+   "speed": "slow",
+   "focus": "phone screen",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city street at night",
+    "sun": "none; phone screen glow, street lamps",
+    "fog": "none",
+    "bloom": "soft on the orb on the screen",
+    "grade": "navy blues, mustard sleeve"
+   }
+  },
+  {
+   "i": 7,
+   "t": 8.55,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "slow push-in up at the billboard with a slow roll",
+   "speed": "slow",
+   "focus": "billboard panel",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; the billboard panel glows, warm windows",
+    "fog": "none",
+    "bloom": "soft on the billboard panel",
+    "grade": "navy sky, warm windows, white panel"
+   }
+  },
+  {
+   "i": 8,
+   "t": 9.48,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "slow push-in down the rack aisle",
+   "speed": "medium",
+   "focus": "two workers at the wall socket",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright white data center",
+    "sun": "none; white ceiling strips, glow at the far end",
+    "fog": "none",
+    "bloom": "soft on the far-end glow",
+    "grade": "clean cool whites, blue rack LEDs"
+   }
+  },
+  {
+   "i": 9,
+   "t": 10.67,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the worker",
+   "speed": "slow",
+   "focus": "worker in a hard hat holding a chip tray",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright white data center",
+    "sun": "none; white ceiling strips, glow at the far end",
+    "fog": "none",
+    "bloom": "soft on the far-end glow",
+    "grade": "clean cool whites, blue rack LEDs"
+   }
+  },
+  {
+   "i": 10,
+   "t": 11.52,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "slow push-in as the rubber stamp slams down",
+   "speed": "slow",
+   "focus": "stamp and permit sheet",
+   "dof": "shallow",
+   "motion_blur": "some",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "white office desk",
+    "sun": "none; soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "bright neutral white"
+   }
+  },
+  {
+   "i": 11,
+   "t": 12.87,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 28,
+   "move": "hold on the billboard and the woman below",
+   "speed": "static",
+   "focus": "billboard panel and the woman under it",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; the billboard panel glows, warm windows",
+    "fog": "none",
+    "bloom": "soft on the billboard panel",
+    "grade": "navy sky, warm windows, white panel"
+   }
+  },
+  {
+   "i": 12,
+   "t": 14.47,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the patient",
+   "speed": "slow",
+   "focus": "cheering patient with the doctor behind",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "warm hospital room at night",
+    "sun": "none; warm ceiling lamp, night city in the window",
+    "fog": "none",
+    "bloom": "soft on the ceiling lamp",
+    "grade": "warm cream and wood, blue window"
+   }
+  },
+  {
+   "i": 13,
+   "t": 15.4,
+   "size": "WS",
+   "angle": "top",
+   "height_m_est": 30,
+   "lens_mm_est": 35,
+   "move": "push-in straight down onto a busy crossing",
+   "speed": "medium",
+   "focus": "cars flowing through the crossing",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night from above",
+    "sun": "none; headlight pools and street lamps",
+    "fog": "none",
+    "bloom": "soft on the headlight cones",
+    "grade": "navy streets, warm headlights"
+   }
+  },
+  {
+   "i": 14,
+   "t": 16.35,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 50,
+   "move": "push-in on a hang tag in a shop window",
+   "speed": "medium",
+   "focus": "price tag",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "shop window interior",
+    "sun": "none; warm shop light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "lilac shelves, cream tag"
+   }
+  },
+  {
+   "i": 15,
+   "t": 17.63,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 28,
+   "move": "slow push-in up at the billboard",
+   "speed": "slow",
+   "focus": "billboard and three cheering people at the bottom",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; the billboard panel glows, warm windows",
+    "fog": "none",
+    "bloom": "soft on the billboard panel",
+    "grade": "navy sky, warm windows, white panel"
+   }
+  },
+  {
+   "i": 16,
+   "t": 20.03,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 2.0,
+   "lens_mm_est": 28,
+   "move": "hold on the glass-roof fab hall",
+   "speed": "static",
+   "focus": "kid at a desk among robot arms",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright glass-roof factory hall",
+    "sun": "daylight through the glass roof",
+    "fog": "light white haze down the hall",
+    "bloom": "strong on the glass roof",
+    "grade": "near white, pale blue"
+   }
+  },
+  {
+   "i": 17,
+   "t": 22.05,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "slow push-in up at the billboard with a slow roll",
+   "speed": "slow",
+   "focus": "billboard panel",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; the billboard panel glows, warm windows",
+    "fog": "none",
+    "bloom": "soft on the billboard panel",
+    "grade": "navy sky, warm windows, white panel"
+   }
+  },
+  {
+   "i": 18,
+   "t": 23.38,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 24,
+   "move": "slow push-in down a one-point corridor of robot arms",
+   "speed": "slow",
+   "focus": "vanishing point of the robot-arm lines",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "blue-lit factory corridor",
+    "sun": "none; white skylight strips converging",
+    "fog": "soft blue haze at the far end",
+    "bloom": "soft on the arm joint lights",
+    "grade": "monochrome blue"
+   }
+  },
+  {
+   "i": 19,
+   "t": 25.83,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "hold on the cafe terrace",
+   "speed": "static",
+   "focus": "three people laughing under the umbrella",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "warm street cafe at night",
+    "sun": "none; warm string lights, table lamp, pink neon sign",
+    "fog": "none",
+    "bloom": "soft on the string lights and neon",
+    "grade": "warm amber pavement, navy sky"
+   }
+  },
+  {
+   "i": 20,
+   "t": 27.9,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "slow push-in up at the billboard with a slow roll",
+   "speed": "slow",
+   "focus": "billboard panel",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm city night",
+    "sun": "none; the billboard panel glows, warm windows",
+    "fog": "none",
+    "bloom": "soft on the billboard panel",
+    "grade": "navy sky, warm windows, white panel"
+   }
+  },
+  {
+   "i": 21,
+   "t": 29.52,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 120,
+   "lens_mm_est": 35,
+   "move": "slow push-in over the skyline",
+   "speed": "slow",
+   "focus": "the lit skyline",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night skyline",
+    "sun": "none; thousands of warm and cold windows",
+    "fog": "faint distance haze",
+    "bloom": "soft on the window lights",
+    "grade": "blue night, white-yellow windows"
+   }
+  },
+  {
+   "i": 22,
+   "t": 32.37,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the phone in hand (POV)",
+   "speed": "slow",
+   "focus": "lock screen and notification card",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city street at night",
+    "sun": "none; phone screen glow, street lamps",
+    "fog": "none",
+    "bloom": "soft on the orb on the screen",
+    "grade": "navy blues, mustard sleeve"
+   }
+  },
+  {
+   "i": 23,
+   "t": 34.88,
+   "size": "WS",
+   "angle": "worm",
+   "height_m_est": 1.5,
+   "lens_mm_est": 24,
+   "move": "slow push-in up the hospital tower as its windows go dark",
+   "speed": "slow",
+   "focus": "hospital facade and rooftop sign",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night, power failing",
+    "sun": "none; window lights switch off floor by floor",
+    "fog": "none",
+    "bloom": "soft on the entrance canopy",
+    "grade": "dark red brick, warm windows to black"
+   }
+  },
+  {
+   "i": 24,
+   "t": 35.9,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1.5,
+   "lens_mm_est": 24,
+   "move": "hold on the apartment block",
+   "speed": "static",
+   "focus": "apartment windows and the blue neon sign",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night, homes going dark",
+    "sun": "none; warm windows, blue neon, street lamp",
+    "fog": "none",
+    "bloom": "soft on the street lamp and neon",
+    "grade": "navy and warm amber"
+   }
+  },
+  {
+   "i": 25,
+   "t": 36.93,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 150,
+   "lens_mm_est": 35,
+   "move": "hold over the skyline as it blacks out",
+   "speed": "static",
+   "focus": "the whole city",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night, blackout spreading",
+    "sun": "none; window lights then dark",
+    "fog": "faint distance haze",
+    "bloom": "soft on the windows before the blackout",
+    "grade": "blue night, warm windows to dark blue"
+   }
+  },
+  {
+   "i": 26,
+   "t": 38.03,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 28,
+   "move": "hold down the empty avenue",
+   "speed": "static",
+   "focus": "empty road to the vanishing point",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark empty city night",
+    "sun": "none; dim moonlight, a few signals",
+    "fog": "steam from a manhole",
+    "bloom": "none",
+    "grade": "desaturated navy"
+   }
+  },
+  {
+   "i": 27,
+   "t": 38.87,
+   "size": "WS",
+   "angle": "worm",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "hold up at the moon between towers",
+   "speed": "static",
+   "focus": "full moon",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "moonlit night",
+    "sun": "full moon high in frame",
+    "fog": "thin cloud wisps",
+    "bloom": "strong glow around the moon",
+    "grade": "cold blue"
+   }
+  },
+  {
+   "i": 28,
+   "t": 39.6,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "hold on the empty crossing",
+   "speed": "static",
+   "focus": "blinking amber traffic lights",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark empty street",
+    "sun": "none; amber signal glow, dim street lights",
+    "fog": "none",
+    "bloom": "soft on the amber signals",
+    "grade": "navy, amber accents"
+   }
+  },
+  {
+   "i": 29,
+   "t": 40.7,
+   "size": "MS",
+   "angle": "high",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "push-in down on the open book lying on the road",
+   "speed": "medium",
+   "focus": "open book beside the phone",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark road at night",
+    "sun": "none; soft moonlight, phone screen glow",
+    "fog": "none",
+    "bloom": "soft on the phone screen",
+    "grade": "navy road, cream pages, yellow line"
+   }
+  },
+  {
+   "i": 30,
+   "t": 42.82,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 0.5,
+   "lens_mm_est": 50,
+   "move": "slow push-in on the page as a red underline draws in",
+   "speed": "slow",
+   "focus": "underlined line on the page",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "book page under soft light",
+    "sun": "none; soft even light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm cream, red underline"
+   }
+  },
+  {
+   "i": 31,
+   "t": 45.58,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the worker (sepia replay of earlier shots)",
+   "speed": "slow",
+   "focus": "worker in the rack aisle",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "flashback replay of the data center",
+    "sun": "none; white ceiling strips",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "desaturated sepia, near black and white"
+   }
+  },
+  {
+   "i": 32,
+   "t": 47.43,
+   "size": "MS",
+   "angle": "high",
+   "height_m_est": 2.0,
+   "lens_mm_est": 35,
+   "move": "slow push-in with a slight roll over the assembly line",
+   "speed": "slow",
+   "focus": "glowing robot arm joints",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark factory line",
+    "sun": "none; cold blue joint lights and strips",
+    "fog": "none",
+    "bloom": "strong on the blue joint lights",
+    "grade": "deep blue"
+   }
+  },
+  {
+   "i": 33,
+   "t": 48.88,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.0,
+   "lens_mm_est": 28,
+   "move": "slow push-in past the kids to the robot in the smoke",
+   "speed": "slow",
+   "focus": "giant robot with a red eye",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "burning city street at night",
+    "sun": "none; orange explosion glow and firelight from behind",
+    "fog": "thick brown cartoon smoke clouds",
+    "bloom": "soft on fires and embers",
+    "grade": "orange-brown, warm"
+   }
+  },
+  {
+   "i": 34,
+   "t": 50.92,
+   "size": "EWS",
+   "angle": "eye",
+   "height_m_est": 10000000,
+   "lens_mm_est": 35,
+   "move": "fast pull-out from the night side to the whole globe",
+   "speed": "fast",
+   "focus": "glowing network arcs over the globe",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "Earth from space",
+    "sun": "sunlight from the upper left on the day side",
+    "fog": "none",
+    "bloom": "strong on the atmosphere rim and network lines",
+    "grade": "saturated blue"
+   }
+  },
+  {
+   "i": 35,
+   "t": 52.62,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "push-in on the phone in hand (POV)",
+   "speed": "medium",
+   "focus": "phone screen with the no-signal line",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city street at night",
+    "sun": "none; phone screen glow, street lamps",
+    "fog": "none",
+    "bloom": "soft on the orb on the screen",
+    "grade": "navy blues, mustard sleeve"
+   }
+  },
+  {
+   "i": 36,
+   "t": 53.62,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the man at the socket",
+   "speed": "slow",
+   "focus": "sweating man holding the cable at the socket",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright white data center",
+    "sun": "none; white ceiling strips, glow at the far end",
+    "fog": "none",
+    "bloom": "soft on the far-end glow",
+    "grade": "clean cool whites, blue rack LEDs"
+   }
+  },
+  {
+   "i": 37,
+   "t": 54.22,
+   "size": "WS",
+   "angle": "top",
+   "height_m_est": 30,
+   "lens_mm_est": 35,
+   "move": "push-in straight down onto a near-empty crossing",
+   "speed": "slow",
+   "focus": "the few cars left at the crossing",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city night from above",
+    "sun": "none; street lamps, few headlights",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "navy streets"
+   }
+  },
+  {
+   "i": 38,
+   "t": 55.03,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 80,
+   "lens_mm_est": 28,
+   "move": "slow push-in down on the glowing block",
+   "speed": "slow",
+   "focus": "glowing white data-center block",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark city with one glowing building",
+    "sun": "none; the block glows white-blue",
+    "fog": "none",
+    "bloom": "strong on the block and the light streams",
+    "grade": "dark navy, hot white-blue"
+   }
+  },
+  {
+   "i": 39,
+   "t": 56.18,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "slow push-in on a two-panel split screen",
+   "speed": "slow",
+   "focus": "robots on top, the kid on the road below",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "split: burning city over a calm night street",
+    "sun": "none; firelight on top, street lamps below",
+    "fog": "smoke in the top panel",
+    "bloom": "soft on fires and lasers",
+    "grade": "orange top panel, navy bottom panel"
+   }
+  },
+  {
+   "i": 40,
+   "t": 57.15,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 50,
+   "move": "push-in with a slight roll on the tap",
+   "speed": "medium",
+   "focus": "tap and its thinning water stream",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "plain bathroom",
+    "sun": "none; soft flat light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "cool grey-white"
+   }
+  },
+  {
+   "i": 41,
+   "t": 57.67,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 50,
+   "move": "push-in on the patient monitor",
+   "speed": "medium",
+   "focus": "heart-rate monitor screen",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "hospital room, green curtain",
+    "sun": "none; monitor glow",
+    "fog": "none",
+    "bloom": "soft on the green screen",
+    "grade": "teal-green"
+   }
+  },
+  {
+   "i": 42,
+   "t": 58.1,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 50,
+   "move": "slow push-in on the monitor as it switches off",
+   "speed": "slow",
+   "focus": "the black monitor",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "hospital room, monitor dead",
+    "sun": "none; only small status LEDs",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "darker teal"
+   }
+  },
+  {
+   "i": 43,
+   "t": 59.42,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "pan right with a slight roll as the kid walks",
+   "speed": "slow",
+   "focus": "kid walking the empty road",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dark empty city night",
+    "sun": "none; dim street lamps",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "navy, mustard hoodie"
+   }
+  },
+  {
+   "i": 44,
+   "t": 61.07,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "push-in on the phone in hand (POV)",
+   "speed": "medium",
+   "focus": "phone screen",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "city street at night",
+    "sun": "none; phone screen glow, street lamps",
+    "fog": "none",
+    "bloom": "soft on the orb on the screen",
+    "grade": "navy blues, mustard sleeve"
+   }
+  },
+  {
+   "i": 45,
+   "t": 62.28,
+   "size": "WS",
+   "angle": "worm",
+   "height_m_est": 1.5,
+   "lens_mm_est": 24,
+   "move": "push-in up at the moon between towers, the kid's head at the frame edge",
+   "speed": "medium",
+   "focus": "moon and towers",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "calm moonlit night",
+    "sun": "full moon behind the towers",
+    "fog": "none",
+    "bloom": "soft glow around the moon",
+    "grade": "cold blue, warm windows"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "kid in a mustard hoodie (lead)",
+   "seen_t": [
+    1.9,
+    7.48,
+    20.03,
+    59.42,
+    62.28
+   ],
+   "body": "stick limbs, short pear torso in a hoodie",
+   "head": "big round white head",
+   "face": "dot eyes; wide-eyed scream with a sweat drop, later a flat half-lid stare",
+   "hair": "spiky brown hair",
+   "outfit": "mustard-yellow hoodie with drawstrings and a front pocket",
+   "accessories": "smartphone, shown POV in a white mitten hand with a mustard sleeve",
+   "moves": "screams at the robots, sits at a desk, is smeared out of frame, walks the empty road, looks up",
+   "basis": "seen"
+  },
+  {
+   "who": "bearded engineer in a white hard hat",
+   "seen_t": [
+    9.48,
+    11.0,
+    53.62
+   ],
+   "body": "stick limbs, pear torso",
+   "head": "round white head",
+   "face": "round glasses, brown beard and moustache, sweat drop when tense",
+   "hair": "hidden under the hard hat",
+   "outfit": "blue suit, white shirt, red tie",
+   "accessories": "white hard hat, thick black power cable",
+   "moves": "holds the plug at the wall socket, plugs and pulls it",
+   "basis": "seen"
+  },
+  {
+   "who": "worker in an orange vest",
+   "seen_t": [
+    9.48,
+    10.67,
+    45.58
+   ],
+   "body": "stick limbs, pear torso",
+   "head": "round white head",
+   "face": "round glasses, small smile",
+   "hair": "hidden under the hard hat",
+   "outfit": "orange vest over a white shirt and dark tie",
+   "accessories": "yellow hard hat, tray of chips",
+   "moves": "stands in the rack aisle, shows the tray",
+   "basis": "seen"
+  },
+  {
+   "who": "woman with a blonde bun",
+   "seen_t": [
+    12.87,
+    17.63,
+    25.83
+   ],
+   "body": "stick limbs, pear torso",
+   "head": "round white head",
+   "face": "closed-eye smile, open laugh",
+   "hair": "blonde bun",
+   "outfit": "teal-green coat",
+   "accessories": "none",
+   "moves": "stands under the billboard, cheers, laughs at a cafe table",
+   "basis": "seen"
+  },
+  {
+   "who": "doctor",
+   "seen_t": [
+    14.47,
+    17.63
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "round glasses, calm smile",
+   "hair": "short dark hair",
+   "outfit": "white coat",
+   "accessories": "none",
+   "moves": "stands behind the patient, cheers with the crowd",
+   "basis": "seen"
+  },
+  {
+   "who": "patient in a pale-blue hoodie",
+   "seen_t": [
+    14.47
+   ],
+   "body": "stick limbs",
+   "head": "big round white head",
+   "face": "closed-eye grin, huge open mouth",
+   "hair": "spiky dark hair",
+   "outfit": "pale-blue hoodie, red slippers",
+   "accessories": "none",
+   "moves": "throws both arms up in joy",
+   "basis": "seen"
+  },
+  {
+   "who": "bystanders in coloured hoodies",
+   "seen_t": [
+    1.38,
+    48.88
+   ],
+   "body": "small stick figures",
+   "head": "round white heads",
+   "face": "dot eyes, worried with sweat drops, later big laughing mouths",
+   "hair": "short dark hair, one bald",
+   "outfit": "red, green, purple, white hoodies",
+   "accessories": "none",
+   "moves": "stand frozen before the robots, cheer at the explosion",
+   "basis": "seen"
+  },
+  {
+   "who": "cafe friend in red",
+   "seen_t": [
+    25.83
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "open laugh",
+   "hair": "dark bob",
+   "outfit": "red coat",
+   "accessories": "none",
+   "moves": "laughs at the table",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "giant war robot (spindly legs, red eye)",
+   "seen_t": [
+    1.4,
+    3.7,
+    48.88
+   ],
+   "size_vs_person": 3.1,
+   "size_basis": "at 1.4 (frame scaled to 360x640): centre robot ~185 px head to feet vs the green-hoodie bystander beside it ~60 px",
+   "moving_parts": [
+    "legs walk",
+    "red eye glows",
+    "arm guns fire red lasers"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "red vortex eye in the sky",
+   "seen_t": [
+    0.22,
+    0.77
+   ],
+   "size_vs_person": null,
+   "size_basis": "sky object, no person at its depth",
+   "moving_parts": [
+    "vortex spins",
+    "lightning"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "billboard panel on a tower (white screen, glowing blue orb)",
+   "seen_t": [
+    8.55,
+    12.87,
+    22.05,
+    27.9
+   ],
+   "size_vs_person": null,
+   "size_basis": "people below stand far nearer the camera",
+   "moving_parts": [
+    "screen label changes",
+    "glitches to red"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "smartphone in a white mitten hand (POV)",
+   "seen_t": [
+    7.48,
+    32.37,
+    52.62,
+    61.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "POV insert, no full person",
+   "moving_parts": [
+    "screen UI animates"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "server racks with blue LEDs",
+   "seen_t": [
+    9.48,
+    10.67,
+    53.62
+   ],
+   "size_vs_person": 1.4,
+   "size_basis": "at 9.48 (360x640): near-left rack ~230 px vs the orange-vest worker ~165 px",
+   "moving_parts": [
+    "LEDs"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wall power socket box with a thick black cable",
+   "seen_t": [
+    53.62,
+    11.0
+   ],
+   "size_vs_person": 0.55,
+   "size_basis": "at 53.62 (360x640): socket plate ~170 px vs the man ~310 px",
+   "moving_parts": [
+    "plug pulled out",
+    "spark at the plug"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "rubber stamp over a permit sheet",
+   "seen_t": [
+    11.52
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "stamp slams down"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "hospital bed with IV stand",
+   "seen_t": [
+    14.47
+   ],
+   "size_vs_person": null,
+   "size_basis": "patient stands well in front of the bed",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "hang tag in a shop window",
+   "seen_t": [
+    16.35
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "tag flips to a new price"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "white industrial robot arms in a glass-roof fab",
+   "seen_t": [
+    20.03,
+    23.38
+   ],
+   "size_vs_person": null,
+   "size_basis": "only a seated person near them",
+   "moving_parts": [
+    "arms swing"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "office desk with monitor and a blue swivel chair",
+   "seen_t": [
+    20.03
+   ],
+   "size_vs_person": null,
+   "size_basis": "person seated",
+   "moving_parts": [
+    "chair spins after the kid is smeared away"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "cafe umbrella over a small table",
+   "seen_t": [
+    25.83
+   ],
+   "size_vs_person": 2.7,
+   "size_basis": "at 25.83 (360x640): umbrella ~270 px top to pole base vs the woman in red ~100 px",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "glowing data-center block with light streams",
+   "seen_t": [
+    55.03
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "light streams flow in along the streets"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "Earth globe with glowing network arcs",
+   "seen_t": [
+    50.92
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "arcs light up"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "bathroom sink tap",
+   "seen_t": [
+    57.15
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "water stream thins to a drip"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "patient monitor",
+   "seen_t": [
+    57.67,
+    58.1
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "ECG trace",
+    "screen switches off"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "city traffic seen from above",
+   "seen_t": [
+    15.4,
+    54.22
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "cars drive",
+    "headlight pools"
+   ],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 0.22,
+   "kind": "sky vortex",
+   "note": "spinning red-orange vortex eye ringed by dark clouds",
+   "basis": "seen"
+  },
+  {
+   "t": 0.5,
+   "kind": "lightning",
+   "note": "red forked bolts strike through the vortex",
+   "basis": "seen"
+  },
+  {
+   "t": 1.38,
+   "kind": "smoke and embers",
+   "note": "puffy brown cartoon smoke wall with floating sparks behind the robots",
+   "basis": "seen"
+  },
+  {
+   "t": 3.05,
+   "kind": "laser beams",
+   "note": "red beams with glow from the robot guns, sparks on the road",
+   "basis": "seen"
+  },
+  {
+   "t": 4.2,
+   "kind": "explosion debris",
+   "note": "car flips through brown blast clouds under the vortex",
+   "basis": "seen"
+  },
+  {
+   "t": 11.03,
+   "kind": "spark",
+   "note": "yellow glow flash at the plug",
+   "basis": "seen"
+  },
+  {
+   "t": 20.9,
+   "kind": "smear exit",
+   "note": "the kid is whisked out of frame with a heavy motion smear, chair left spinning",
+   "basis": "seen"
+  },
+  {
+   "t": 28.43,
+   "kind": "screen glitch",
+   "note": "billboard turns pink-red with RGB split and torn lines",
+   "basis": "seen"
+  },
+  {
+   "t": 34.88,
+   "kind": "lights out",
+   "note": "hospital windows switch off in steps",
+   "basis": "seen"
+  },
+  {
+   "t": 36.1,
+   "kind": "lights out",
+   "note": "apartment windows dim and go dark",
+   "basis": "seen"
+  },
+  {
+   "t": 37.4,
+   "kind": "blackout",
+   "note": "whole skyline goes dark blue",
+   "basis": "seen"
+  },
+  {
+   "t": 38.03,
+   "kind": "steam",
+   "note": "white steam rising from a manhole on the empty road",
+   "basis": "seen"
+  },
+  {
+   "t": 49.8,
+   "kind": "fireball",
+   "note": "orange fireball with sparks behind the cheering kids",
+   "basis": "seen"
+  },
+  {
+   "t": 51.4,
+   "kind": "glow lines",
+   "note": "glowing white network arcs wrap the globe",
+   "basis": "seen"
+  },
+  {
+   "t": 55.03,
+   "kind": "energy streams",
+   "note": "white-blue light lines flow along the streets into the glowing block",
+   "basis": "seen"
+  },
+  {
+   "t": 56.76,
+   "kind": "laser beams",
+   "note": "red laser shots in the top split panel",
+   "basis": "seen"
+  },
+  {
+   "t": 57.15,
+   "kind": "water stream stops",
+   "note": "stream thins to one drop, then nothing",
+   "basis": "seen"
+  },
+  {
+   "t": 57.9,
+   "kind": "screen off",
+   "note": "monitor goes black, only small LEDs stay lit",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.09,
+   "kind": "opening boom",
+   "note": "percussive onset 0.82 on the first frame of the vortex",
+   "basis": "estimated"
+  },
+  {
+   "t": 5.8,
+   "kind": "whoosh / boom",
+   "note": "percussive onset 0.99 on the cut to the calm moonlit avenue",
+   "basis": "estimated"
+  },
+  {
+   "t": 8.96,
+   "kind": "hit",
+   "note": "percussive onset 0.91 on the cut into the data center",
+   "basis": "estimated"
+  },
+  {
+   "t": 11.43,
+   "kind": "stamp thud",
+   "note": "near onset 0.57 at 10.80 and the stamp slam; estimated from the picture",
+   "basis": "estimated"
+  },
+  {
+   "t": 15.07,
+   "kind": "traffic whoosh",
+   "note": "percussive onset 0.81 on the cut to the top-down crossing",
+   "basis": "estimated"
+  },
+  {
+   "t": 15.86,
+   "kind": "tag flip / pop",
+   "note": "percussive onset 0.99 as the shop tag appears and flips",
+   "basis": "estimated"
+  },
+  {
+   "t": 17.72,
+   "kind": "cheer hit",
+   "note": "percussive onset 0.77 on the cheering people",
+   "basis": "estimated"
+  },
+  {
+   "t": 28.63,
+   "kind": "glitch hit",
+   "note": "percussive onset 0.89 right after the billboard glitch",
+   "basis": "estimated"
+  },
+  {
+   "t": 31.32,
+   "kind": "notification ping",
+   "note": "percussive onset 0.73 as the lock-screen card appears",
+   "basis": "estimated"
+  },
+  {
+   "t": 37.71,
+   "kind": "power-down hit",
+   "note": "percussive onset 0.73 on the cut to the empty street",
+   "basis": "estimated"
+  },
+  {
+   "t": 49.34,
+   "kind": "explosion",
+   "note": "percussive onset 0.90 as the fireball goes up",
+   "basis": "estimated"
+  },
+  {
+   "t": 54.64,
+   "kind": "electric hum hit",
+   "note": "percussive onset 0.82 on the cut to the glowing block",
+   "basis": "estimated"
+  },
+  {
+   "t": 57.26,
+   "kind": "water drip",
+   "note": "percussive onset 0.80 as the tap stops",
+   "basis": "estimated"
+  },
+  {
+   "t": 58.37,
+   "kind": "flatline / hit",
+   "note": "percussive onset 0.75 right after the monitor dies",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 8.55,
+   "kind": "in-world billboard",
+   "note": "white panel in a black frame, bold navy label with a number, glowing blue orb at the right; recurs as a time marker",
+   "basis": "seen"
+  },
+  {
+   "t": 7.48,
+   "kind": "phone UI",
+   "note": "navy screen, glowing blue orb, white chat text, pill input bar with a blue dot",
+   "basis": "seen"
+  },
+  {
+   "t": 11.52,
+   "kind": "in-world permit + stamp mark",
+   "note": "white sheet with grey rule lines and a red rubber-stamp mark",
+   "basis": "seen"
+  },
+  {
+   "t": 16.35,
+   "kind": "in-world price tag",
+   "note": "cream hang tag on a string, red price swaps to a lower green one",
+   "basis": "seen"
+  },
+  {
+   "t": 20.03,
+   "kind": "in-world chart screen",
+   "note": "dark monitor with a rising blue line chart",
+   "basis": "seen"
+  },
+  {
+   "t": 23.38,
+   "kind": "in-world plate labels",
+   "note": "small white plates with a blue dot hanging over the robot-arm lines",
+   "basis": "seen"
+  },
+  {
+   "t": 25.83,
+   "kind": "in-world neon sign",
+   "note": "vertical pink neon box sign on the cafe wall",
+   "basis": "seen"
+  },
+  {
+   "t": 32.37,
+   "kind": "phone lock screen",
+   "note": "large white clock and a frosted rounded notification card",
+   "basis": "seen"
+  },
+  {
+   "t": 34.88,
+   "kind": "in-world hospital signs",
+   "note": "red cross with red rooftop lettering; white canopy with red lettering over the entrance",
+   "basis": "seen"
+  },
+  {
+   "t": 35.9,
+   "kind": "in-world neon sign",
+   "note": "vertical cyan neon tube sign on the block",
+   "basis": "seen"
+  },
+  {
+   "t": 42.82,
+   "kind": "in-world book page",
+   "note": "cream page with grey rule lines, one bold black serif line underlined in red as it draws on",
+   "basis": "seen"
+  },
+  {
+   "t": 52.62,
+   "kind": "phone status",
+   "note": "white status line with a red slash icon on the navy screen",
+   "basis": "seen"
+  },
+  {
+   "t": 53.62,
+   "kind": "in-world warning signs",
+   "note": "brass socket plate and a yellow warning triangle on the grey wall",
+   "basis": "seen"
+  },
+  {
+   "t": 57.67,
+   "kind": "monitor UI",
+   "note": "black screen with green ECG trace, cyan and green vital numbers",
+   "basis": "seen"
+  },
+  {
+   "t": 55.53,
+   "kind": "split screen",
+   "note": "frame split into two stacked panels with a thin seam",
+   "basis": "seen"
+  },
+  {
+   "t": 60.3,
+   "kind": "end-card overlay",
+   "note": "large title block over the live last shots; the shots keep playing under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 0.22,
+   "kind": "motion blur on a fast push-in",
+   "note": "speed 130 %w/s, motion_blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 1.85,
+   "kind": "hidden hard cut",
+   "note": "wide of the robots cuts to the kid in the foreground; the detector missed it",
+   "basis": "seen"
+  },
+  {
+   "t": 2.9,
+   "kind": "fast arc with blur",
+   "note": "camera swings past the kid onto the lasers, peak 383 %w/s",
+   "basis": "measured"
+  },
+  {
+   "t": 3.8,
+   "kind": "hidden hard cut",
+   "note": "close robots cut to a tilted wide of the vortex street with a flipping car",
+   "basis": "seen"
+  },
+  {
+   "t": 8.55,
+   "kind": "dutch roll on push-in",
+   "note": "billboard shots roll ~4-5 deg/s while pushing in (also 22.05, 27.9)",
+   "basis": "measured"
+  },
+  {
+   "t": 20.5,
+   "kind": "hidden hard cut",
+   "note": "fab hall wide cuts to a lower angle on the desk",
+   "basis": "seen"
+  },
+  {
+   "t": 28.43,
+   "kind": "glitch",
+   "note": "RGB split and colour flip on the billboard shot",
+   "basis": "seen"
+  },
+  {
+   "t": 40.7,
+   "kind": "deep background blur",
+   "note": "dof_ratio 6.89: book sharp, road soft",
+   "basis": "measured"
+  },
+  {
+   "t": 44.13,
+   "kind": "sepia replay",
+   "note": "desaturated rapid recap of four earlier shots (billboard, worker, socket, permit) with hidden cuts, peak 937 %w/s",
+   "basis": "seen"
+  },
+  {
+   "t": 50.92,
+   "kind": "crash pull-out",
+   "note": "zoom -49 %/s, speed 118 %w/s, motion_blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 55.53,
+   "kind": "split screen",
+   "note": "two live panels stacked, both pushing in",
+   "basis": "seen"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.4 LUFS in the first 5 s, -15.1..-16.7 from 5 to 60 s with a dip to -18.0 at 35-40 s, falls to -28.5 in the last 3 s; LRA 2.0 LU",
+  "basis": "measured"
+ },
+ "notes": "Rapid montage (45 shots, median 1.1 s) where almost every shot is a slow push-in; a recurring billboard with a changing number marks time, pushed in with a slow dutch roll. Lights and screens switching off on camera (hospital, homes, skyline, monitor) replace cuts as the beat, and a sepia replay of earlier shots marks the look back."
+}
