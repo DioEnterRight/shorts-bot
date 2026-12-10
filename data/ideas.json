@@ -2649,6 +2649,24 @@
       "video_id": "20261210-161022-hi-orange-peel-business-from-ju",
       "status": "produced",
       "created": "2026-12-10T17:29+05:30"
+    },
+    {
+      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
+      "question": "Why is a bag of chips full of air?",
+      "hook": "You paid for a bag that is mostly air.",
+      "angle": "A tiny cartoon chip rides a conveyor belt into a bag. The air turns out to be a gas that stops crumbs and spoilage, plus the cushion that protects the chips.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "status": "produced",
+      "created": "2026-12-10T19:17+05:30"
     }
   ],
   "backlog": [
@@ -3402,43 +3420,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
-      "title": "Why Your Chip Bag Is Half Empty",
-      "question": "Why is a bag of chips full of air?",
-      "hook": "You paid for a bag that is mostly air.",
-      "angle": "A tiny cartoon chip rides a conveyor belt into a bag. The air turns out to be a gas that stops crumbs and spoilage, plus the cushion that protects the chips.",
-      "why_care": "Everyone has felt cheated by a bag of chips. There is a real, surprising reason.",
-      "payoff": "The gas isn't there to cheat you, it's there so the chips arrive whole.",
-      "visual_moments": [
-        "A bag is opened and a few chips tumble out of a huge puff of air",
-        "A conveyor fills a bag with gas before sealing it",
-        "Two bags of crushed chips and whole chips side by side"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Everyday Things With Secret Jobs",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "versus",
-        "hook": "why_question",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (nitrogen flushing and cushioning are standard packaging explanations; slack-fill rules exist, so some bags really are overfilled with air). Present both sides honestly.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-10T16:08+05:30"
     },
     {
       "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",

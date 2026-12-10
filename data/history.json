@@ -5300,6 +5300,32 @@
       "tag": "vid-20261210-161022-hi-orange-peel-business-from-ju",
       "status": "queued",
       "created": "2026-12-10T17:29+05:30"
+    },
+    {
+      "id": "20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "title": "Why Your Chip Bag Is Half Empty",
+      "topic": "Why chip bags are full of air",
+      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "You paid for a bag that is mostly air.",
+      "duration": 63.17,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "status": "queued",
+      "created": "2026-12-10T19:17+05:30"
     }
   ],
   "version": 2,
