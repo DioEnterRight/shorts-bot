@@ -883,6 +883,12 @@
       "video_id": "0MBuZXqYNns",
       "local_id": "20261210-191950-en-why-free-trials-ask-for-your",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-10T21:55:03+00:00",
+      "video_id": "13J_es0MjfU",
+      "local_id": "20261210-213930-en-bank-toasters-and-regulation",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1373,6 +1379,10 @@
     {
       "ts": "2026-12-10T19:20:58+00:00",
       "local_id": "20261210-191950-en-why-free-trials-ask-for-your"
+    },
+    {
+      "ts": "2026-12-10T21:55:03+00:00",
+      "local_id": "20261210-213930-en-bank-toasters-and-regulation"
     }
   ],
   "attempts": [
@@ -1985,6 +1995,11 @@
       "ts": "2026-12-10T19:20:58+00:00",
       "local_id": "20261210-191950-en-why-free-trials-ask-for-your",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-10T21:55:03+00:00",
+      "local_id": "20261210-213930-en-bank-toasters-and-regulation",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2265,5 +2280,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-10T21:42:51+00:00"
+  "last_reconcile": "2026-12-10T21:55:03+00:00"
 }

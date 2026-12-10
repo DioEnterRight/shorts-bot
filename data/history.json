@@ -5400,12 +5400,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261210-213930-en-bank-toasters-and-regulation",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T23:15+05:30",
       "slot": "2026-12-11 02:24",
       "ig_media_id": "17919163557559446",
       "ig_link": "https://www.instagram.com/reel/DgyEAtgskX_/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "13J_es0MjfU",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T03:25+05:30"
     },
     {
       "id": "20261211-005526-en-how-a-coffee-chain-holds-you",
