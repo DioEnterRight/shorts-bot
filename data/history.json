@@ -5124,6 +5124,32 @@
       "tag": "vid-20261210-025525-en-sunk-cost-fallacy-at-the-cin",
       "status": "queued",
       "created": "2026-12-10T05:11+05:30"
+    },
+    {
+      "id": "20261210-051436-en-first-offer-anchoring-in-hag",
+      "title": "The First Number Wins the Haggle",
+      "topic": "First offer anchoring in haggling",
+      "canonical_en": "Why does the first price you see in a haggle shape the final price (anchoring), shown by a street market stall?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "What if you said one number, and the whole stall bent around it?",
+      "duration": 64.53,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-051436-en-first-offer-anchoring-in-hag",
+      "status": "queued",
+      "created": "2026-12-10T07:07+05:30"
     }
   ],
   "version": 2,

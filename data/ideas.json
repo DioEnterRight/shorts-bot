@@ -2559,6 +2559,24 @@
       "video_id": "20261210-025525-en-sunk-cost-fallacy-at-the-cin",
       "status": "produced",
       "created": "2026-12-10T05:11+05:30"
+    },
+    {
+      "canonical_en": "Why does the first price you see in a haggle shape the final price (anchoring), shown by a street market stall?",
+      "question": "Why does whoever names the price first usually win?",
+      "hook": "Say a number first, and the whole conversation bends around it.",
+      "angle": "Told at a market stall with two buyers. One names a price and the other waits. Based on negotiation studies on first offers.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-051436-en-first-offer-anchoring-in-hag",
+      "status": "produced",
+      "created": "2026-12-10T07:07+05:30"
     }
   ],
   "backlog": [
@@ -3369,43 +3387,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why does the first price you see in a haggle shape the final price (anchoring), shown by a street market stall?",
-      "title": "The First Number Wins the Haggle",
-      "question": "Why does whoever names the price first usually win?",
-      "hook": "Say a number first, and the whole conversation bends around it.",
-      "angle": "Told at a market stall with two buyers. One names a price and the other waits. Based on negotiation studies on first offers.",
-      "why_care": "You can spot it in a salary talk or a car lot.",
-      "payoff": "Say a number first, and now you know why the shopkeeper never does.",
-      "visual_moments": [
-        "Two buyers at a stall, with a price tag in a bubble pulling the final price toward it",
-        "A tug-of-war rope between two numbers, with a flag in the middle",
-        "A shopkeeper smiling at a low first offer"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Brain Money Traps",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_experiment",
-        "hook": "what_if_you",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen. First-offer anchoring is documented in negotiation research (Galinsky and Mussweiler, 2001). It is close to the earlier anchor-pricing pitch, so differentiate by focusing on haggling and not on menus. The ending reverses the claim, so check it against the studies, because the claim 'the shopkeeper never names first' is unsupported.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-09T16:02+05:30"
     }
   ]
 }
