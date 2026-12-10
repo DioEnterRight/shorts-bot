@@ -5164,6 +5164,32 @@
       "ig_media_id": "18139677979681821",
       "ig_link": "https://www.instagram.com/reel/DgwQnv8CyNL/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261210-075548-en-the-endowment-effect-and-the",
+      "title": "Why Your Mug Is Suddenly Worth More",
+      "topic": "The endowment effect and the mug study",
+      "canonical_en": "Why do people value a mug more once it's theirs? (endowment effect, Kahneman, Knetsch and Thaler 1990)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "Hand a stranger a plain coffee mug, and it quietly becomes priceless.",
+      "duration": 58.34,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261210-075548-en-the-endowment-effect-and-the",
+      "status": "queued",
+      "created": "2026-12-10T09:45+05:30"
     }
   ],
   "version": 2,
