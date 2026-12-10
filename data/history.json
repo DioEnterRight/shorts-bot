@@ -1030,7 +1030,8 @@
       "ig_state": "posted",
       "yt_video_id": "f6U6yHApXf4",
       "yt_state": "posted",
-      "published_at": "2026-11-27T00:33+05:30"
+      "published_at": "2026-11-27T00:33+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-003518-en-the-ikea-effect",
