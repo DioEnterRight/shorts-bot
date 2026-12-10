@@ -1101,7 +1101,8 @@
       "ig_state": "posted",
       "yt_video_id": "jlavjGsRAds",
       "yt_state": "posted",
-      "published_at": "2026-11-27T04:03+05:30"
+      "published_at": "2026-11-27T04:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-033132-en-the-pet-rock-craze-of-1975",
@@ -5434,7 +5435,11 @@
       },
       "tag": "vid-20261211-005526-en-how-a-coffee-chain-holds-you",
       "status": "queued",
-      "created": "2026-12-11T02:40+05:30"
+      "created": "2026-12-11T02:40+05:30",
+      "slot": "2026-12-11 04:48",
+      "ig_media_id": "18117633601896425",
+      "ig_link": "https://www.instagram.com/reel/DgyUdidvtaX/",
+      "ig_state": "posted"
     },
     {
       "id": "20261211-024335-en-executive-order-6102-the-193",
