@@ -865,7 +865,8 @@
       "ig_state": "posted",
       "yt_video_id": "rD37aFswx7U",
       "yt_state": "posted",
-      "published_at": "2026-11-26T10:46+05:30"
+      "published_at": "2026-11-26T10:46+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-104724-en-the-legend-behind-the-99-pri",
@@ -5192,7 +5193,11 @@
       },
       "tag": "vid-20261210-075548-en-the-endowment-effect-and-the",
       "status": "queued",
-      "created": "2026-12-10T09:45+05:30"
+      "created": "2026-12-10T09:45+05:30",
+      "slot": "2026-12-10 12:00",
+      "ig_media_id": "17972781834210250",
+      "ig_link": "https://www.instagram.com/reel/DgwhEM3h-2l/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
