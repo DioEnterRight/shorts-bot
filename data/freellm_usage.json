@@ -25,14 +25,14 @@
     }
   },
   "2026-12": {
-    "calls": 211,
-    "prompt_tokens": 2452938,
-    "completion_tokens": 338275,
+    "calls": 213,
+    "prompt_tokens": 2476670,
+    "completion_tokens": 339534,
     "by_model": {
-      "google/gemini-3.5-flash": 40,
+      "google/gemini-3.5-flash": 41,
       "google/gemini-3.6-flash": 22,
       "google/gemini-3-flash-preview": 15,
-      "google/gemini-robotics-er-2-preview": 21,
+      "google/gemini-robotics-er-2-preview": 22,
       "google/gemini-3.1-flash-lite-preview": 12,
       "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 6,
       "google/gemini-3.7-flash": 4,
