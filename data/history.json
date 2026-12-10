@@ -5089,12 +5089,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261210-001611-en-the-store-that-was-always-cl",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T01:35+05:30",
       "slot": "2026-12-10 04:48",
       "ig_media_id": "18051265286831526",
       "ig_link": "https://www.instagram.com/reel/DgvvoddvKck/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "_BZu2eM0rrU",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T05:36+05:30"
     },
     {
       "id": "20261210-025525-en-sunk-cost-fallacy-at-the-cin",
