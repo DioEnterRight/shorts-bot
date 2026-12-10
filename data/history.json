@@ -5330,6 +5330,32 @@
       "tag": "vid-20261210-173207-en-why-chip-bags-are-full-of-ai",
       "status": "queued",
       "created": "2026-12-10T19:17+05:30"
+    },
+    {
+      "id": "20261210-191950-en-why-free-trials-ask-for-your",
+      "title": "The Free Trial That Wasn't Free",
+      "topic": "Why free trials ask for your card",
+      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "If a store gives you seven free days, it still wants your card.",
+      "duration": 67.67,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-191950-en-why-free-trials-ask-for-your",
+      "status": "queued",
+      "created": "2026-12-10T21:37+05:30"
     }
   ],
   "version": 2,

@@ -2667,6 +2667,24 @@
       "video_id": "20261210-173207-en-why-chip-bags-are-full-of-ai",
       "status": "produced",
       "created": "2026-12-10T19:17+05:30"
+    },
+    {
+      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
+      "question": "Why does a free trial ask for your card?",
+      "hook": "The product was free, but the card was not.",
+      "angle": "A man signs up for a seven-day trial and the story follows the calendar and the card. It explains inertia: the business expects you to do nothing.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-191950-en-why-free-trials-ask-for-your",
+      "status": "produced",
+      "created": "2026-12-10T21:37+05:30"
     }
   ],
   "backlog": [
@@ -3420,43 +3438,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
-      "title": "The Free Trial That Wasn't Free",
-      "question": "Why does a free trial ask for your card?",
-      "hook": "The product was free, but the card was not.",
-      "angle": "A man signs up for a seven-day trial and the story follows the calendar and the card. It explains inertia: the business expects you to do nothing.",
-      "why_care": "Anyone with a forgotten subscription will recognise it, and the story shows the mechanism, not a rule.",
-      "payoff": "On day eight the store does nothing, and that is exactly how it earns.",
-      "visual_moments": [
-        "A calendar flips seven pages as a card stays on the counter",
-        "A ghost-like subscription fee appears on a statement",
-        "The man reaches for the cancel button but it hides behind a stack of forms"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why We Overpay",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (default-bias and subscription inertia are well documented; the exact conversion figures vary by company, so avoid a single figure).",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-10T16:08+05:30"
     }
   ]
 }
