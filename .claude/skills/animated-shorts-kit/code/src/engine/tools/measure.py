@@ -68,5 +68,77 @@ def stats(fr):
     }
 
 
+# ---- per-frame look metrics (reel specs, compare tool): numpy only, one definition for refs and our renders ----
+REEL_MASK = ((0.04, 0.60), (0.77, 1.0))  # picture rows used (fractions of height): skip top brand strip + caption band
+
+
+def picture(a, keep=REEL_MASK):
+    """the picture rows that carry the look (brand strip and caption band cut out) -> (h, w, 3) uint8"""
+    h = a.shape[0]
+    return np.concatenate([a[int(h * y0) : int(h * y1)] for y0, y1 in keep], axis=0)
+
+
+def _luma(a):
+    a = a.astype(np.float32)
+    return 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+
+
+def _lap_var(g):
+    """variance of the 4-neighbour Laplacian = sharpness (blur lowers it)"""
+    lap = -4 * g[1:-1, 1:-1] + g[:-2, 1:-1] + g[2:, 1:-1] + g[1:-1, :-2] + g[1:-1, 2:]
+    return float(lap.var())
+
+
+def cct_kelvin(a):
+    """correlated colour temperature of the mid tones (McCamy, sRGB -> XYZ), clamped to 1500-20000 K; None when there
+    are too few mid tones"""
+    f = a.reshape(-1, 3).astype(np.float32) / 255
+    y = f @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    f = f[(y > 0.08) & (y < 0.92)]
+    if len(f) < 100:
+        return None
+    lin = np.where(f <= 0.04045, f / 12.92, ((f + 0.055) / 1.055) ** 2.4).mean(0)
+    X, Y, Z = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]) @ lin
+    if X + Y + Z <= 0:
+        return None
+    x, yy = X / (X + Y + Z), Y / (X + Y + Z)
+    n = (x - 0.3320) / (0.1858 - yy)
+    return float(min(20000.0, max(1500.0, 449 * n**3 + 3525 * n**2 + 6823.3 * n + 5520.33)))  # McCamy is valid ~2000-12500 K
+
+
+def frame_metrics(a):
+    """one RGB frame (already cut with picture(), any size; compare at the same width) -> look numbers"""
+    g = _luma(a)
+    s, v = hsv(a)
+    h, w = g.shape
+    gy, gx = np.gradient(g)
+    mag = np.hypot(gx, gy)
+    cy0, cy1, cx0, cx1 = int(h * 0.3), int(h * 0.7), int(w * 0.3), int(w * 0.7)
+    centre = g[cy0:cy1, cx0:cx1]
+    ring = np.concatenate([g[: int(h * 0.15)].ravel(), g[int(h * 0.85) :].ravel()])
+    border = np.concatenate([g[: int(h * 0.2)], g[int(h * 0.8) :]], axis=0)
+    hi = g > 240
+    corners = np.concatenate([g[: h // 6, : w // 6].ravel(), g[: h // 6, -w // 6 :].ravel(), g[-h // 6 :, : w // 6].ravel(), g[-h // 6 :, -w // 6 :].ravel()])
+    return {
+        'luma_mean': round(float(g.mean()), 1),
+        'luma_p05': round(float(np.percentile(g, 5)), 1),
+        'luma_p95': round(float(np.percentile(g, 95)), 1),
+        'luma_contrast_std': round(float(g.std()), 1),
+        'sat_mean': round(float(s.mean()), 3),
+        'value_mean': round(float(v.mean()), 3),
+        'sat_p90': round(float(np.percentile(s, 90)), 3),
+        'luma_hist16': [round(float(x), 4) for x in np.histogram(g, 16, (0, 256))[0] / g.size],
+        'sat_hist16': [round(float(x), 4) for x in np.histogram(s, 16, (0, 1))[0] / s.size],
+        'cct_k': (round(c) if (c := cct_kelvin(a)) else None),
+        'warm_cool': round(float((a[..., 0].astype(np.float32).mean() - a[..., 2].astype(np.float32).mean()) / 255), 3),
+        'edge_density': round(float((mag > 24).mean()), 4),
+        'sharpness': round(_lap_var(g), 1),
+        'dof_ratio': round(_lap_var(centre) / max(1.0, _lap_var(border)), 2),  # > 1: the middle is sharper than top/bottom
+        'highlight_frac': round(float(hi.mean()), 4),  # bloom / sun / lamp share
+        'vignette': round(float(corners.mean() / max(1.0, centre.mean())), 3),  # < 1: darker corners
+        'haze': round(float(ring.std() / max(1.0, g.std())), 3),  # low: flat, foggy top/bottom
+    }
+
+
 if __name__ == '__main__':
     print(json.dumps({p: stats(frames(p)) for p in sys.argv[1:]}, indent=1))
