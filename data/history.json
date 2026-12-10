@@ -842,7 +842,8 @@
       "ig_state": "posted",
       "yt_attempts": 2,
       "yt_state": "manual_notified",
-      "published_at": "2026-11-26T14:39+05:30"
+      "published_at": "2026-11-26T14:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-094036-en-gift-card-breakage",
