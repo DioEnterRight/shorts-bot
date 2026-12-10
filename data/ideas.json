@@ -2703,6 +2703,24 @@
       "video_id": "20261210-213930-en-bank-toasters-and-regulation",
       "status": "produced",
       "created": "2026-12-10T23:15+05:30"
+    },
+    {
+      "canonical_en": "How does Starbucks hold over a billion dollars of customers' prepaid card and app money that works like an interest-free loan?",
+      "question": "How does Starbucks keep your money?",
+      "hook": "Starbucks holds over a billion dollars of other people's money.",
+      "angle": "Your top-up becomes a free loan: you pay now, they deliver coffee later, and unused balances sit there.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "impossible_object",
+        "tone": "wonder",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-005526-en-how-a-coffee-chain-holds-you",
+      "status": "produced",
+      "created": "2026-12-11T02:40+05:30"
     }
   ],
   "backlog": [
@@ -3456,43 +3474,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
-    },
-    {
-      "canonical_en": "How does Starbucks hold over a billion dollars of customers' prepaid card and app money that works like an interest-free loan?",
-      "title": "The Coffee Shop That Acts Like a Bank",
-      "question": "How does Starbucks keep your money?",
-      "hook": "Starbucks holds over a billion dollars of other people's money.",
-      "angle": "Your top-up becomes a free loan: you pay now, they deliver coffee later, and unused balances sit there.",
-      "why_care": "It reframes a gift card as something you hand to a company for free.",
-      "payoff": "Your five-dollar top-up is a loan you gave a coffee chain, and it never paid you interest.",
-      "visual_moments": [
-        "A cashier moves money from a customer's wallet into a giant vault of cards",
-        "A map of cards waiting unspent",
-        "A lined-up row of cups with price tags of unspent balance"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Businesses Use Your Money",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "myth_bust",
-        "hook": "impossible_object",
-        "tone": "wonder",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen; Starbucks 10-K stored value card liability (verify latest figure)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-10T23:15+05:30"
     }
   ]
 }
