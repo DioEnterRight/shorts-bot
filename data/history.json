@@ -818,7 +818,8 @@
       "ig_state": "posted",
       "yt_video_id": "I4cqNjcP3DM",
       "yt_state": "posted",
-      "published_at": "2026-11-26T08:29+05:30"
+      "published_at": "2026-11-26T08:29+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-083101-hi-lizzie-magie-and-the-landlor",
@@ -5158,7 +5159,11 @@
       },
       "tag": "vid-20261210-051436-en-first-offer-anchoring-in-hag",
       "status": "queued",
-      "created": "2026-12-10T07:07+05:30"
+      "created": "2026-12-10T07:07+05:30",
+      "slot": "2026-12-10 09:36",
+      "ig_media_id": "18139677979681821",
+      "ig_link": "https://www.instagram.com/reel/DgwQnv8CyNL/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
