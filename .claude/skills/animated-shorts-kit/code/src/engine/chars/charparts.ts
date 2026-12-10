@@ -32,10 +32,14 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'robber' | 'robber2' | 'robber3' | 'detective' | 'scientist' | 'reporter' | 'teller' | 'chef' | 'executive' | 'waiter'
   | 'pirate' | 'tycoon' | 'girl'
   | 'firefighter' | 'soldier' | 'mailman' | 'lawyer' | 'accountant' | 'businessman' | 'mayor' | 'miner' | 'fisherman' | 'builder'
-  | 'artist' | 'librarian' | 'guard' | 'bartender' | 'taxi_driver' | 'farmer';
+  | 'artist' | 'librarian' | 'guard' | 'bartender' | 'taxi_driver' | 'farmer'
+  // reel cast (14_REEL_LOOK §5): WW2 / rail / space people with the reel hats
+  | 'ww2_soldier' | 'ww2_soldier_green' | 'tank_crew' | 'officer' | 'soviet_soldier' | 'finn_sniper' | 'pilot' | 'train_driver' | 'conductor'
+  | 'pow' | 'camp_guard' | 'astronaut' | 'kid_beanie';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'gandhi' | 'pagdi' | 'tophat' | 'chef' | 'tricorn' | 'hardhat' | 'bandana' | 'beret';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'gandhi' | 'pagdi' | 'tophat' | 'chef' | 'tricorn' | 'hardhat' | 'bandana' | 'beret'
+  | 'helmet' | 'padded' | 'ushanka' | 'furhat' | 'peaked' | 'pilot' | 'engineer' | 'beanie' | 'astronaut';   // REEL hats (14_REEL_LOOK §5)
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'kurta' | 'saree' | 'shirt' | 'hustle';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
@@ -131,6 +135,20 @@ export const LOOKS: Record<Who, Look> = {
   bartender: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'slick', outfit: 'vest', main: '#7a2a2a', second: '#f8f4ea', accent: '#1e1e26', pants: '#1e1e26', shoe: '#16161c'},
   taxi_driver: {skin: '#dcae8c', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#e8c030', outfit: 'shirt', main: '#e8d8b8', second: '#e8d8b8', accent: '#2a2630', check: '#e8c030', pants: '#3a3a48', mustache: true, shoe: '#2a1d1a'},
   farmer: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'boater', hatCol: '#e8c878', hatBand: '#7a3b22', outfit: 'overalls', main: '#d0532f', second: '#4f7fa0', accent: '#e8c878', bigArms: true, wide: 1.08, shoe: '#5a3a22'},
+  // ---- reel cast (12-06, 14_REEL_LOOK §5): costume = hat + uniform; tunics/smocks/jackets are the shirt outfit (collar, placket, belt) ----
+  ww2_soldier: {skin: '#f0d2b6', hair: '#5a3a26', hairStyle: 'part', hat: 'helmet', hatCol: '#6c716f', outfit: 'shirt', main: '#6e7363', second: '#5c6152', accent: '#3a3c34', check: '#686d5d', pants: '#55594c', shoe: '#2a221c'},
+  ww2_soldier_green: {skin: '#e8c4a4', hair: '#2a1f1a', hairStyle: 'part', hat: 'helmet', hatCol: '#5e6a3c', outfit: 'shirt', main: '#6a7444', second: '#58622f', accent: '#3a4428', check: '#646e3f', pants: '#545c36', wide: 1.05, shoe: '#3a2a1e'},
+  tank_crew: {skin: '#f4dcc6', hair: '#2a1f1a', hairStyle: 'part', hat: 'padded', hatCol: '#222228', outfit: 'shirt', main: '#2c2c33', second: '#3c3c45', accent: '#1e1e24', check: '#323239', pants: '#25252b', shoe: '#16161c'},
+  officer: {skin: '#f4dcc6', hair: '#6a5040', hairStyle: 'slick', hat: 'peaked', hatCol: '#5d6452', hatBand: '#2a3326', outfit: 'suit', main: '#5f6655', second: '#e8e0c8', accent: '#2a3326', pants: '#4a5042', glasses: true, mustache: true, wide: 1.06, shoe: '#16161c'},
+  soviet_soldier: {skin: '#f0d2b6', hair: '#6a4a2a', hairStyle: 'part', hat: 'ushanka', hatCol: '#8a7f70', outfit: 'shirt', main: '#8c8a5c', second: '#76744a', accent: '#5a3a24', check: '#848254', pants: '#5c5a3e', wide: 1.08, shoe: '#2a221c'},
+  finn_sniper: {skin: '#f2d6bd', hair: '#8a6a44', hairStyle: 'part', hat: 'furhat', hatCol: '#f1efe8', hatBand: '#3a6ab0', outfit: 'shirt', main: '#eeece4', second: '#dddbd0', accent: '#8a6a44', check: '#e4e2d8', pants: '#e6e4dc', mustache: true, shoe: '#4a3a2a'},
+  pilot: {skin: '#f2d6bd', hair: '#6a4a2a', hairStyle: 'part', hat: 'pilot', hatCol: '#7a4a2a', outfit: 'kurta', main: '#6e4a30', second: '#5a3a24', accent: '#c9a24a', pants: '#5a4a3a', dupatta: '#f4f1ea', shoe: '#2a1d1a'},
+  train_driver: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'part', hat: 'engineer', hatCol: '#3a5a9a', hatBand: '#e8eef8', outfit: 'overalls', main: '#e8dcc0', second: '#4a6aa8', accent: '#e8c040', wide: 1.05, shoe: '#2a1d1a'},
+  conductor: {skin: '#f0d8c2', hair: '#2a2024', hairStyle: 'part', hat: 'peaked', hatCol: '#2a3350', hatBand: '#c9a23a', outfit: 'suit', main: '#2c3654', second: '#f8f4ea', accent: '#b2391f', pants: '#252d46', mustache: true, glasses: true, shoe: '#16161c'},
+  pow: {skin: '#f2d6bd', hair: '#5a3a26', hairStyle: 'part', hat: 'cap', hatCol: '#4a5a7e', outfit: 'shirt', main: '#5a6e9c', second: '#4a5a84', accent: '#2a2a36', check: '#52668f', pants: '#4a4a56', scale: 0.97, shoe: '#2a1d1a'},
+  camp_guard: {skin: '#e8c4a4', hair: '#1c1418', hairStyle: 'part', hat: 'gandhi', hatCol: '#62675a', outfit: 'shirt', main: '#666b5c', second: '#56594c', accent: '#3a3c34', check: '#5f6456', pants: '#4c5044', mustache: true, wide: 1.14, shoe: '#16161c'},
+  astronaut: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'slick', hat: 'astronaut', hatCol: '#e8ebef', hatBand: '#3a78c0', outfit: 'shirt', main: '#eef0f2', second: '#d6dbe2', accent: '#3a78c0', check: '#e2e6ea', pants: '#e4e7eb', wide: 1.1, shoe: '#b8bcc4'},
+  kid_beanie: {skin: '#f8e6d6', hair: '#3a2a22', hairStyle: 'kid', hat: 'beanie', hatCol: '#c8322a', hatBand: '#f4f1ea', outfit: 'kid', main: '#3a78c0', second: '#4a4a58', accent: '#e8c040', scale: 0.64, headK: 1.12, shoe: '#2a1d1a'},
   // ---- 15 more Hindi (12-03 goal): everyday India, same character design ----
   pandit: {skin: '#b07448', hair: '#1c1418', hairStyle: 'part', outfit: 'kurta', main: '#ef8a2a', second: '#f4f1ea', accent: '#c9372a', lungi: '#f4f1ea', check: '#f4f1ea', wide: 1.08, shoe: '#5a3a24'},
   masterji: {skin: '#b4764a', hair: '#d8d4dc', hairStyle: 'part', outfit: 'shirt', main: '#f4f1ea', second: '#f4f1ea', accent: '#5a4a3a', check: '#d8d0c0', pants: '#5a4a3a', glasses: true, mustache: true, shoe: '#3a2620'},

@@ -17,3 +17,12 @@ ignore = ["SIM905", "RUF046"]
 
 [format]
 quote-style = "preserve"
+
+[lint.per-file-ignores]
+# The kit's Blender generators (headless bpy scripts, generated geometry):
+# C408: variant tables are written dict(wall=..., tags=[...]) like keyword arguments, hundreds of entries.
+# B023: geometry helpers built inside a loop are called in the same iteration, never later.
+# RUF007: zip(pts, pts[1:]) is the polyline idiom shared with the bmesh code.
+# PLC3002: an inner lambda called at once binds warped coordinates (a "let") inside a one-line mapping.
+".claude/skills/animated-shorts-kit/blender/gen_*.py" = ["C408", "B023", "RUF007", "PLC3002"]
+".claude/skills/animated-shorts-kit/blender/lib.py" = ["C408", "RUF007"]

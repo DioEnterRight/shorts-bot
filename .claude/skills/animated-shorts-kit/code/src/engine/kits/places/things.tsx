@@ -4,6 +4,9 @@ import React from 'react';
 import * as THREE from 'three';
 import {Box, BoxC, Cyl, CylC, Cone, Sph, Hemi, Torus, Card, signTex, canvasTex, R, shade, INK, type V3} from './prims';
 import {MORE} from './things_more';
+import {Model, type Pose} from '../models/Model';
+import {STYLE} from '../../look/style';
+import THING_MODELS from '../../../../public/models/thing_models.json';
 
 export const COLORS: Record<string, string> = {
   red: '#d0432f', orange: '#ef8a2a', yellow: '#f2c23a', green: '#5aa04a', darkgreen: '#2f6a3a', blue: '#3a78c0', brown: '#7a4a2a',
@@ -12,7 +15,7 @@ export const COLORS: Record<string, string> = {
 };
 export const col = (c: string | undefined, d: string) => (!c ? d : c.startsWith('#') ? c : COLORS[c.toLowerCase()] ?? d);
 
-export type ThingP = {kind: string; p: V3; ry?: number; s?: number; color?: string; label?: string; count?: number; seed?: number; glow?: number};
+export type ThingP = {kind: string; p: V3; ry?: number; s?: number; color?: string; label?: string; count?: number; seed?: number; glow?: number; pose?: Pose};
 
 const Label: React.FC<{text?: string; p: V3; w?: number; h?: number; bg?: string}> = ({text, p, w = 0.7, h = 0.22, bg = '#f6e7b4'}) =>
   text ? <Card p={p} w={w} h={h} tex={signTex(text.slice(0, 18), bg)} /> : null;
@@ -187,10 +190,25 @@ const BUILD: Record<string, (t: ThingP) => React.ReactNode> = {
 };
 export const THING_KINDS = Object.keys(BUILD);
 
-export const Thing: React.FC<{t: ThingP}> = ({t}) => {
+/** 'reel' look: a thing with Blender variants (blender/gen_things.py) is drawn by its model. The variant is the one whose
+ *  name (after '__') equals the thing's colour word; no colour = the first variant; a colour no variant has (a hex, 'tan')
+ *  keeps the procedural build so the director's colour is never lost. Labelled / counted things and things whose
+ *  procedural origin is their centre (wall / ceiling mounted) stay procedural too. */
+const CENTRED = new Set(['ceiling_fan', 'calendar', 'pooja_shelf', 'blackboard']);
+function blendOf(t: ThingP): string | null {
+  const vs = (THING_MODELS as Record<string, string[]>)[t.kind];
+  if (STYLE !== 'reel' || !vs || !vs.length || t.label || (t.count ?? 1) > 1 || CENTRED.has(t.kind)) return null;
+  const c = (t.color ?? '').trim().toLowerCase();
+  if (!c) return vs[0];
+  return vs.find((n) => n.split('__')[1]?.toLowerCase() === c) ?? null;
+}
+
+export const Thing: React.FC<{t: ThingP; f?: number}> = ({t, f}) => {
+  const bl = blendOf(t);
+  if (bl) return <Model m={{name: bl, p: t.p, ry: t.ry, s: t.s, pose: t.pose}} f={f} />;
   const b = BUILD[t.kind] ?? MORE[t.kind]; if (!b) throw new Error(`unknown thing ${t.kind} (library/environments/things.json)`);
   const s = t.s ?? 1;
   return <group position={t.p} rotation={[0, t.ry ?? 0, 0]} scale={[s, s, s]}>{b(t)}</group>;
 };
-export const Things: React.FC<{list: ThingP[]}> = ({list}) => <>{list.map((t, i) => <Thing key={i + t.kind} t={t} />)}</>;
+export const Things: React.FC<{list: ThingP[]; f?: number}> = ({list, f}) => <>{list.map((t, i) => <Thing key={i + t.kind} t={t} f={f} />)}</>;
 export {INK};

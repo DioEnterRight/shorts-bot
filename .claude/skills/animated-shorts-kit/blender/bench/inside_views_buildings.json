@@ -1,0 +1,8 @@
+{
+ "barracks_wood": {"cam": [3.4, -0.5, 2.3], "tgt": [-4.6, 1.3, 1.5], "lens": 16, "open": {"window": 1, "shutter": 1}},
+ "supermarket_red": {"cam": [-4.8, -2.6, 1.9], "tgt": [3.2, 4.0, 1.1], "lens": 16, "open": {"door_back": 1}},
+ "shop_green_market": {"cam": [-3.2, 2.8, 1.9], "tgt": [4.6, -1.5, 1.1], "lens": 16, "open": {"window": 1, "shutter": 1}},
+ "shop_night_bar": {"cam": [-1.2, 2.9, 1.9], "tgt": [1.4, -4.3, 1.3], "lens": 16, "open": {"window": 1}},
+ "station_wood_blue": {"cam": [0.9, -1.7, 1.9], "tgt": [-1.8, 2.3, 1.7], "lens": 16, "open": {}},
+ "sentry_box_czech": {"cam": [0.15, -2.3, 1.45], "tgt": [0.1, 0.0, 0.9], "lens": 28, "open": {}}
+}

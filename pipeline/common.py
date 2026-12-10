@@ -6,6 +6,8 @@ import json
 import os
 import pathlib
 import re
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -84,13 +86,56 @@ def run(cmd, check=True, capture=False, **kw):
     """Run a command. Prints it (minus long args) for the log."""
     short = " ".join(str(c) if len(str(c)) < 120 else str(c)[:60] + "..." for c in cmd)
     log(f"$ {short}")
-    res = subprocess.run([str(c) for c in cmd], check=False, text=True, capture_output=capture, **kw)
+    args = [str(c) for c in cmd]
+    if os.name == "nt":  # Windows only: npx / npm are .cmd shims that CreateProcess cannot find by bare name
+        args[0] = shutil.which(args[0]) or args[0]
+    if kw.get("timeout") is None:
+        res = subprocess.run(args, check=False, text=True, capture_output=capture, **kw)
+    else:
+        res = _run_bounded(args, capture, **kw)
     if check and res.returncode != 0:
         if capture:
             print(redact(res.stdout[-4000:] if res.stdout else ""), redact(res.stderr[-4000:] if res.stderr else ""))
         why = redact((res.stderr or res.stdout or "").strip()[-600:]) if capture else ""
         raise RuntimeError(f"Command failed ({res.returncode}): {short}" + (f"\n{why}" if why else ""))
     return res
+
+
+def _kill_tree(p):
+    """stop a process and everything it started (npx -> node -> Chrome renderers, ffmpeg)"""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, check=False)
+    else:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)  # the child leads its own process group (start_new_session)
+        except (ProcessLookupError, PermissionError):
+            pass
+    p.kill()
+
+
+def _run_bounded(args, capture, timeout, **kw):
+    """subprocess.run(timeout=...) that stops the WHOLE process tree when time runs out. subprocess.run kills only the
+    direct child: a Remotion render (npx -> node -> Chrome) kept rendering on, and on Windows the read of its output
+    pipes then waited for the orphans, so a 60-minute render limit never fired. Raises subprocess.TimeoutExpired."""
+    pipe = subprocess.PIPE if capture else None
+    if os.name == "nt":
+        kw["creationflags"] = kw.get("creationflags", 0) | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kw["start_new_session"] = True
+    with subprocess.Popen(args, text=True, stdout=pipe, stderr=pipe, **kw) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            _kill_tree(p)
+            try:
+                out, err = p.communicate(timeout=30)
+            except subprocess.TimeoutExpired:  # an orphan outside the tree still holds a pipe: give up on its output
+                out = err = None
+            raise subprocess.TimeoutExpired(args, timeout, output=out, stderr=err) from None
+        except BaseException:
+            _kill_tree(p)
+            raise
+    return subprocess.CompletedProcess(args, p.returncode, out, err)
 
 
 def ffprobe(path):

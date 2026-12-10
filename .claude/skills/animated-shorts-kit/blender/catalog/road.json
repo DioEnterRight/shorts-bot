@@ -1,0 +1,1517 @@
+[
+ {
+  "name": "blend/car_hatch_red",
+  "file": "blend/road/car_hatch_red.glb",
+  "family": "road",
+  "size": [
+   3.62,
+   1.63,
+   1.96
+  ],
+  "tris": 36734,
+  "kb": 477.8,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     75
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "small red hatchback car",
+  "tags": [
+   "day",
+   "town",
+   "street"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "hatch",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/car_hatch_teal",
+  "file": "blend/road/car_hatch_teal.glb",
+  "family": "road",
+  "size": [
+   3.62,
+   1.63,
+   1.96
+  ],
+  "tris": 38754,
+  "kb": 494.6,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     75
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "teal hatchback car",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "hatch",
+   "teal"
+  ]
+ },
+ {
+  "name": "blend/car_sedan_blue",
+  "file": "blend/road/car_sedan_blue.glb",
+  "family": "road",
+  "size": [
+   4.52,
+   1.54,
+   2.0
+  ],
+  "tris": 37616,
+  "kb": 474.2,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "blue sedan car",
+  "tags": [
+   "day",
+   "city",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "sedan",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/car_taxi_yellow",
+  "file": "blend/road/car_taxi_yellow.glb",
+  "family": "road",
+  "size": [
+   4.42,
+   1.79,
+   2.0
+  ],
+  "tris": 39088,
+  "kb": 491.4,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "yellow taxi with roof sign",
+  "tags": [
+   "city",
+   "night",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "taxi",
+   "yellow"
+  ]
+ },
+ {
+  "name": "blend/car_police",
+  "file": "blend/road/car_police.glb",
+  "family": "road",
+  "size": [
+   4.62,
+   1.71,
+   2.0
+  ],
+  "tris": 36676,
+  "kb": 486.0,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_rr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "white police car, blue stripe, siren lights",
+  "tags": [
+   "city",
+   "night",
+   "chase"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "police"
+  ]
+ },
+ {
+  "name": "blend/car_vintage_red",
+  "file": "blend/road/car_vintage_red.glb",
+  "family": "road",
+  "size": [
+   4.37,
+   1.71,
+   1.9
+  ],
+  "tris": 34514,
+  "kb": 378.6,
+  "parts": [
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet_l",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     80
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "bonnet_r",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     80
+    ]
+   },
+   {
+    "name": "boot",
+    "kind": "hinge",
+    "group": "boot",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "car",
+  "what": "1930s-40s rounded red car",
+  "tags": [
+   "snow",
+   "town",
+   "1940s"
+  ],
+  "hand": false,
+  "words": [
+   "car",
+   "cars",
+   "gaadi",
+   "automobile",
+   "taxi",
+   "police",
+   "car",
+   "vintage",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/van_white",
+  "file": "blend/road/van_white.glb",
+  "family": "road",
+  "size": [
+   4.92,
+   2.23,
+   1.98
+  ],
+  "tris": 35352,
+  "kb": 454.9,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_side",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.0
+    ]
+   },
+   {
+    "name": "door_back_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "door_back_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "van",
+  "what": "white delivery van",
+  "tags": [
+   "day",
+   "town",
+   "delivery"
+  ],
+  "hand": false,
+  "words": [
+   "van",
+   "truck",
+   "delivery",
+   "van",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/van_yellow",
+  "file": "blend/road/van_yellow.glb",
+  "family": "road",
+  "size": [
+   4.92,
+   2.23,
+   1.98
+  ],
+  "tris": 35738,
+  "kb": 458.0,
+  "parts": [
+   {
+    "name": "door_fl",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_fr",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "door_side",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.0
+    ]
+   },
+   {
+    "name": "door_back_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "door_back_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bonnet",
+    "kind": "hinge",
+    "group": "bonnet",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "van",
+  "what": "yellow work van",
+  "tags": [
+   "day",
+   "construction"
+  ],
+  "hand": false,
+  "words": [
+   "van",
+   "truck",
+   "delivery",
+   "van",
+   "yellow"
+  ]
+ },
+ {
+  "name": "blend/bus_red",
+  "file": "blend/road/bus_red.glb",
+  "family": "road",
+  "size": [
+   9.45,
+   3.21,
+   2.81
+  ],
+  "tris": 39534,
+  "kb": 439.7,
+  "parts": [
+   {
+    "name": "door_fa",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_fb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_ma",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_mb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "bus",
+  "what": "red city bus with lit destination sign",
+  "tags": [
+   "day",
+   "town",
+   "city"
+  ],
+  "hand": false,
+  "words": [
+   "bus",
+   "coach",
+   "bus",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/bus_blue",
+  "file": "blend/road/bus_blue.glb",
+  "family": "road",
+  "size": [
+   9.45,
+   3.21,
+   2.81
+  ],
+  "tris": 39422,
+  "kb": 438.5,
+  "parts": [
+   {
+    "name": "door_fa",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_fb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_ma",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_mb",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "steer_fr",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fr"
+   },
+   {
+    "name": "steer_fl",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "wheel_fl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer_fl"
+   },
+   {
+    "name": "wheel_rr",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_rl",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "bus",
+  "what": "blue bus",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "bus",
+   "coach",
+   "bus",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/bike_black",
+  "file": "blend/road/bike_black.glb",
+  "family": "road",
+  "size": [
+   1.86,
+   0.99,
+   0.5
+  ],
+  "tris": 11750,
+  "kb": 165.6,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "steer",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "name": "wheel_f",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer"
+   },
+   {
+    "name": "pedal",
+    "kind": "spin",
+    "group": "pedal",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "chain",
+    "kind": "track",
+    "group": "chain",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "bike",
+  "what": "black city bicycle",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "bicycle",
+   "bike",
+   "cycle",
+   "saikil",
+   "bike",
+   "black"
+  ]
+ },
+ {
+  "name": "blend/bike_basket",
+  "file": "blend/road/bike_basket.glb",
+  "family": "road",
+  "size": [
+   1.86,
+   0.99,
+   0.5
+  ],
+  "tris": 15058,
+  "kb": 206.0,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "steer",
+    "kind": "turn",
+    "group": "steer",
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "name": "wheel_f",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "steer"
+   },
+   {
+    "name": "pedal",
+    "kind": "spin",
+    "group": "pedal",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "chain",
+    "kind": "track",
+    "group": "chain",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
+  "thing": "bike",
+  "what": "green bicycle with a front basket",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "bicycle",
+   "bike",
+   "cycle",
+   "saikil",
+   "bike",
+   "basket"
+  ]
+ }
+]

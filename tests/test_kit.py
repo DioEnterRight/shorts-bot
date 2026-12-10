@@ -140,6 +140,21 @@ def test_props_are_only_what_the_lines_name(vdir, plan):
     assert "kind: 'table'" not in files["set.tsx"] or "prop phone" in files["solids.ts"]
 
 
+def test_blender_library_models_are_props_with_words_and_reel_style(vdir, plan, monkeypatch):
+    """the Blender library (skill blender/ -> library/assets/ASSETS.json) is placeable by name like any model; its words
+    come from ASSETS.json, and plan style 'reel' reaches look.ts (no world ink, PBR library models)"""
+    assert planc.ASSETS and "blend/loco_440_teal" in planc.MODEL_INDEX
+    assert planc._stem("locomotive") in planc._words_of("blend/loco_440_teal")
+    monkeypatch.setitem(planc.ASSETS, "blend/loco_440_teal", dict(planc.ASSETS["blend/loco_440_teal"], words=["basket"]))
+    p = copy.deepcopy(plan)
+    p["style"] = "reel"
+    p["beats"][2]["props"] = [{"name": "engine", "model": "blend/loco_440_teal", "at": "back_left"}]
+    files, problems, warnings = planc.compile_plan(p, vdir)
+    assert problems == [] and any("blend/loco_440_teal" in t for t in files.values()), warnings
+    assert "export const STYLE = 'reel';" in files["look.ts"]
+    assert "export const STYLE = 'kit';" in planc.compile_plan(plan, vdir)[0]["look.ts"]
+
+
 def test_director_mistakes_are_repaired_not_rejected(vdir, plan):
     """every mistake type the free models made on 25 Nov 2026 gets a FIX, not a rejected plan"""
     bad = copy.deepcopy(plan)
@@ -632,3 +647,33 @@ def test_back_view_action_and_expression_decals(vdir, plan):
     assert problems == [] and "'away', 'neutral'" in files["stage.ts"]
     src = (planc.ENGINE / "chars" / "card" / "CardChar.tsx").read_text(encoding="utf-8")
     assert "e3 === 'fake'" in src and "e3 === 'shock' || e3 === 'surprised'" in src
+
+
+def test_reel_brain_skills_have_packets_and_real_library_ids():
+    """the 4 reel skills (brains/: free = strict, claude = principles; en + hi) carry the packets the pipeline copies
+    into prompts, and every id their menus name exists in the model index or things.json"""
+    idx = json.loads((KIT / "code" / "public" / "models" / "index.json").read_text(encoding="utf-8"))
+    things = json.loads((KIT / "library" / "environments" / "things.json").read_text(encoding="utf-8"))
+    for who in ("free-en", "free-hi", "claude-en", "claude-hi"):
+        text = (KIT / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
+        assert re.match(rf"---\nname: reel-{who}\ndescription: .+\n---\n", text), who
+        packets = dict(re.findall(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", text, re.DOTALL))
+        assert {"reel_script", "reel_director", "reel_menu"} <= set(packets), who
+        assert '"style": "reel"' in text, who
+        ids = set(re.findall(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+(?:__[a-z_]+)?)\b", packets["reel_menu"]))
+        missing = [i for i in ids if f"blend/{i}" not in idx and i.split("__")[0] not in things]
+        assert not missing, (who, missing)
+    assert (
+        len(
+            re.findall(
+                r"^\d\.",
+                dict(
+                    re.findall(
+                        r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", (KIT / "brains" / "free-en" / "SKILL.md").read_text(encoding="utf-8"), re.DOTALL
+                    )
+                )["reel_director"],
+                re.MULTILINE,
+            )
+        )
+        >= 8
+    )  # free = strict

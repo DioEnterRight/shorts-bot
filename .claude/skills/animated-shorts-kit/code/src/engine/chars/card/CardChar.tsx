@@ -41,7 +41,7 @@ const tintOf = (m: THREE.MeshBasicMaterial, k: string) => { const far = k.endsWi
 /** the scene's light colour on the drawn characters (faces keep 80 % paper white, like the kit / Ricks Clips) */
 export function setCardTint(c: THREE.ColorRepresentation) { TINT.set(c); mats.forEach((m, k) => tintOf(m, k)); }
 const BRIM: Record<string, {y: number; R: number}> = {fedora: {y: 0.58, R: 1.42}, boater: {y: 0.58, R: 1.34}, cap: {y: 0.36, R: 1.28}, cloche: {y: 0.32, R: 1.15},
-  tophat: {y: 0.58, R: 1.3}, hardhat: {y: 0.58, R: 1.3}};
+  tophat: {y: 0.58, R: 1.3}, hardhat: {y: 0.58, R: 1.3}, helmet: {y: 0.46, R: 1.27}, peaked: {y: 0.44, R: 1.2}, engineer: {y: 0.36, R: 1.28}};
 function faceDims(p: PartTex): FaceDims | null {
   const m = /^(head|hat):([a-z0-9_]+):(front|side|back)(\|inkM)?$/.exec(p.key); if (!m) return null;
   const who = m[2], L = LOOKS[who], k = L.headK ?? 1, S = SHAPES[who];

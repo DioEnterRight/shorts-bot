@@ -1,0 +1,2733 @@
+[
+ {
+  "name": "blend/house_dutch_brick",
+  "file": "blend/buildings/house_dutch_brick.glb",
+  "family": "buildings",
+  "size": [
+   5.25,
+   13.32,
+   7.46
+  ],
+  "tris": 41660,
+  "kb": 684.6,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_6",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "Dutch brick townhouse, white windows, front gable",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "dutch",
+   "brick"
+  ]
+ },
+ {
+  "name": "blend/house_dutch_brown",
+  "file": "blend/buildings/house_dutch_brown.glb",
+  "family": "buildings",
+  "size": [
+   5.25,
+   16.42,
+   7.46
+  ],
+  "tris": 54960,
+  "kb": 833.9,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_6",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_7",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_8",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_9",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "tall brown brick townhouse",
+  "tags": [
+   "day",
+   "town",
+   "city"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "dutch",
+   "brown"
+  ]
+ },
+ {
+  "name": "blend/house_dutch_cream",
+  "file": "blend/buildings/house_dutch_cream.glb",
+  "family": "buildings",
+  "size": [
+   5.25,
+   13.32,
+   7.46
+  ],
+  "tris": 45338,
+  "kb": 715.6,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_6",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "cream townhouse with red shop awning",
+  "tags": [
+   "day",
+   "town",
+   "street"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "dutch",
+   "cream"
+  ]
+ },
+ {
+  "name": "blend/house_dutch_white_lit",
+  "file": "blend/buildings/house_dutch_white_lit.glb",
+  "family": "buildings",
+  "size": [
+   5.25,
+   13.32,
+   7.1
+  ],
+  "tris": 41664,
+  "kb": 623.7,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_6",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_7",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_8",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "white townhouse at night, warm lit windows",
+  "tags": [
+   "night",
+   "dusk",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "dutch",
+   "white",
+   "lit"
+  ]
+ },
+ {
+  "name": "blend/house_dutch_snow",
+  "file": "blend/buildings/house_dutch_snow.glb",
+  "family": "buildings",
+  "size": [
+   5.61,
+   13.32,
+   7.27
+  ],
+  "tris": 39304,
+  "kb": 580.6,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_6",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_7",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_8",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "brick townhouse with snow on the roof",
+  "tags": [
+   "snow",
+   "winter",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "dutch",
+   "snow"
+  ]
+ },
+ {
+  "name": "blend/town_hall_brick",
+  "file": "blend/buildings/town_hall_brick.glb",
+  "family": "buildings",
+  "size": [
+   14.88,
+   17.69,
+   10.41
+  ],
+  "tris": 57378,
+  "kb": 895.4,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "town",
+  "what": "brick town hall with white trim and clock tower",
+  "tags": [
+   "day",
+   "town",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "town hall",
+   "hall",
+   "clock tower",
+   "city hall",
+   "town",
+   "hall",
+   "brick"
+  ]
+ },
+ {
+  "name": "blend/town_hall_night",
+  "file": "blend/buildings/town_hall_night.glb",
+  "family": "buildings",
+  "size": [
+   14.88,
+   17.69,
+   10.41
+  ],
+  "tris": 55974,
+  "kb": 861.8,
+  "parts": [
+   {
+    "name": "window_1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "town",
+  "what": "town hall at night, lit windows",
+  "tags": [
+   "night",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "town hall",
+   "hall",
+   "clock tower",
+   "city hall",
+   "town",
+   "hall",
+   "night"
+  ]
+ },
+ {
+  "name": "blend/supermarket_red",
+  "file": "blend/buildings/supermarket_red.glb",
+  "family": "buildings",
+  "size": [
+   15.16,
+   5.78,
+   10.46
+  ],
+  "tris": 22220,
+  "kb": 398.1,
+  "parts": [
+   {
+    "name": "door_l",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.13
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     1.13
+    ]
+   },
+   {
+    "name": "shutter",
+    "kind": "slide",
+    "group": "shutter",
+    "range": [
+     0,
+     2.35
+    ]
+   },
+   {
+    "name": "door_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "supermarket",
+  "what": "supermarket with red sign band",
+  "tags": [
+   "day",
+   "town",
+   "parking"
+  ],
+  "hand": false,
+  "words": [
+   "supermarket",
+   "store",
+   "shop",
+   "supermarket",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/shop_green_market",
+  "file": "blend/buildings/shop_green_market.glb",
+  "family": "buildings",
+  "size": [
+   10.9,
+   5.41,
+   10.43
+  ],
+  "tris": 27948,
+  "kb": 401.8,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "window_r1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_r1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_r2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_r2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_l1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_l1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_l2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_l2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "door_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "shop",
+  "what": "small green market shop",
+  "tags": [
+   "day",
+   "street"
+  ],
+  "hand": false,
+  "words": [
+   "shop",
+   "store",
+   "market",
+   "bar",
+   "dukaan",
+   "shop",
+   "green",
+   "market"
+  ]
+ },
+ {
+  "name": "blend/shop_night_bar",
+  "file": "blend/buildings/shop_night_bar.glb",
+  "family": "buildings",
+  "size": [
+   8.91,
+   5.41,
+   10.5
+  ],
+  "tris": 23124,
+  "kb": 326.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "window_f1a",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f1b",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f2a",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f2b",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_r1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_r2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_l1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_l2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "shop",
+  "what": "night bar, lit window",
+  "tags": [
+   "night",
+   "city",
+   "neon"
+  ],
+  "hand": false,
+  "words": [
+   "shop",
+   "store",
+   "market",
+   "bar",
+   "dukaan",
+   "shop",
+   "night",
+   "bar"
+  ]
+ },
+ {
+  "name": "blend/cabin_log",
+  "file": "blend/buildings/cabin_log.glb",
+  "family": "buildings",
+  "size": [
+   7.38,
+   5.3,
+   6.43
+  ],
+  "tris": 20944,
+  "kb": 395.7,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "window_f",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_fl",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_fr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_r",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_rl",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_rr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_l",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_ll",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_lr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   }
+  ],
+  "thing": "cabin",
+  "what": "log cabin with stone chimney",
+  "tags": [
+   "day",
+   "forest",
+   "camp"
+  ],
+  "hand": false,
+  "words": [
+   "cabin",
+   "hut",
+   "lodge",
+   "cabin",
+   "log"
+  ]
+ },
+ {
+  "name": "blend/cabin_log_snow_lit",
+  "file": "blend/buildings/cabin_log_snow_lit.glb",
+  "family": "buildings",
+  "size": [
+   7.38,
+   5.53,
+   6.43
+  ],
+  "tris": 15696,
+  "kb": 297.2,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "window_f",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_fl",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_fr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_r",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_rl",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_rr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_l",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_ll",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_lr",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   }
+  ],
+  "thing": "cabin",
+  "what": "snowy log cabin, warm lit window",
+  "tags": [
+   "snow",
+   "winter",
+   "night",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "cabin",
+   "hut",
+   "lodge",
+   "cabin",
+   "log",
+   "snow",
+   "lit"
+  ]
+ },
+ {
+  "name": "blend/house_red_wood",
+  "file": "blend/buildings/house_red_wood.glb",
+  "family": "buildings",
+  "size": [
+   7.62,
+   6.56,
+   6.53
+  ],
+  "tris": 20604,
+  "kb": 432.9,
+  "parts": [
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "red Scandinavian wooden house, white trim",
+  "tags": [
+   "day",
+   "countryside",
+   "farm"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "red",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/house_red_wood_snow",
+  "file": "blend/buildings/house_red_wood_snow.glb",
+  "family": "buildings",
+  "size": [
+   7.7,
+   6.64,
+   6.53
+  ],
+  "tris": 14508,
+  "kb": 310.5,
+  "parts": [
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "red wooden house with snowy roof",
+  "tags": [
+   "snow",
+   "winter"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "red",
+   "wood",
+   "snow"
+  ]
+ },
+ {
+  "name": "blend/house_yellow_wood",
+  "file": "blend/buildings/house_yellow_wood.glb",
+  "family": "buildings",
+  "size": [
+   7.62,
+   6.56,
+   6.53
+  ],
+  "tris": 20604,
+  "kb": 432.8,
+  "parts": [
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_f2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "house",
+  "what": "yellow wooden house",
+  "tags": [
+   "day",
+   "countryside",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "house",
+   "home",
+   "building",
+   "ghar",
+   "house",
+   "yellow",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/barracks_wood",
+  "file": "blend/buildings/barracks_wood.glb",
+  "family": "buildings",
+  "size": [
+   12.8,
+   5.78,
+   7.08
+  ],
+  "tris": 17632,
+  "kb": 397.6,
+  "parts": [
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f3l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f3r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f4l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f4r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b3l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b3r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b4l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b4r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b5l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b5r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "barracks",
+  "what": "long wooden barracks hut with green shutters",
+  "tags": [
+   "day",
+   "camp",
+   "pow"
+  ],
+  "hand": false,
+  "words": [
+   "barracks",
+   "hut",
+   "camp",
+   "prison camp",
+   "barracks",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/barracks_grey",
+  "file": "blend/buildings/barracks_grey.glb",
+  "family": "buildings",
+  "size": [
+   12.8,
+   5.78,
+   7.08
+  ],
+  "tris": 17632,
+  "kb": 397.4,
+  "parts": [
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f3l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f3r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_f4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_f4l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_f4r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b2l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b2r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b3",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b3l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b3r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b4",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b4l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b4r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "window_b5",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "shutter_b5l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_b5r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l1l",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l1r",
+    "kind": "hinge",
+    "group": "shutter",
+    "range": [
+     -180,
+     0
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "barracks",
+  "what": "grey barracks hut",
+  "tags": [
+   "day",
+   "camp",
+   "winter"
+  ],
+  "hand": false,
+  "words": [
+   "barracks",
+   "hut",
+   "camp",
+   "prison camp",
+   "barracks",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/watchtower_wood",
+  "file": "blend/buildings/watchtower_wood.glb",
+  "family": "buildings",
+  "size": [
+   4.28,
+   9.28,
+   4.43
+  ],
+  "tris": 9092,
+  "kb": 196.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   }
+  ],
+  "thing": "watchtower",
+  "what": "wooden guard tower with ladder",
+  "tags": [
+   "day",
+   "camp",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "tower",
+   "watchtower",
+   "guard tower",
+   "watchtower",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/watchtower_lamp",
+  "file": "blend/buildings/watchtower_lamp.glb",
+  "family": "buildings",
+  "size": [
+   4.28,
+   9.28,
+   4.43
+  ],
+  "tris": 9436,
+  "kb": 208.4,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "searchlight",
+    "kind": "turn",
+    "group": "searchlight",
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "name": "searchlight_tilt",
+    "kind": "turn",
+    "group": "tilt",
+    "range": [
+     -25,
+     45
+    ],
+    "parent": "searchlight"
+   }
+  ],
+  "thing": "watchtower",
+  "what": "guard tower with a searchlight",
+  "tags": [
+   "night",
+   "dusk",
+   "camp",
+   "escape"
+  ],
+  "hand": false,
+  "words": [
+   "tower",
+   "watchtower",
+   "guard tower",
+   "watchtower",
+   "lamp"
+  ]
+ },
+ {
+  "name": "blend/station_wood_blue",
+  "file": "blend/buildings/station_wood_blue.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.97,
+   10.6
+  ],
+  "tris": 24830,
+  "kb": 498.0,
+  "parts": [
+   {
+    "name": "door_office",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "station",
+  "what": "wooden country railway station, blue boards, name board 'PINE CREEK'",
+  "tags": [
+   "day",
+   "railway",
+   "station",
+   "countryside"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/station_wood_red",
+  "file": "blend/buildings/station_wood_red.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.97,
+   10.6
+  ],
+  "tris": 24390,
+  "kb": 493.8,
+  "parts": [
+   {
+    "name": "door_office",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "station",
+  "what": "red wooden railway station, name board 'RED HILL'",
+  "tags": [
+   "day",
+   "railway",
+   "station",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/station_wood_snow",
+  "file": "blend/buildings/station_wood_snow.glb",
+  "family": "buildings",
+  "size": [
+   12.0,
+   5.97,
+   10.6
+  ],
+  "tris": 17934,
+  "kb": 340.6,
+  "parts": [
+   {
+    "name": "door_office",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "window_f1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b1",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "window_b2",
+    "kind": "hinge",
+    "group": "window",
+    "range": [
+     0,
+     78
+    ]
+   },
+   {
+    "name": "door_l",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "station",
+  "what": "snowy wooden station at dusk, lit windows",
+  "tags": [
+   "snow",
+   "winter",
+   "railway",
+   "station",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "station",
+   "depot",
+   "railway station",
+   "platform",
+   "station",
+   "wood",
+   "snow"
+  ]
+ },
+ {
+  "name": "blend/hangar_grey",
+  "file": "blend/buildings/hangar_grey.glb",
+  "family": "buildings",
+  "size": [
+   17.09,
+   6.84,
+   13.0
+  ],
+  "tris": 19830,
+  "kb": 286.4,
+  "parts": [
+   {
+    "name": "door_l",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     2.4
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     2.4
+    ]
+   },
+   {
+    "name": "door_w1",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_w2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "hangar",
+  "what": "arched metal hangar",
+  "tags": [
+   "day",
+   "airfield",
+   "base"
+  ],
+  "hand": false,
+  "words": [
+   "hangar",
+   "shed",
+   "airfield",
+   "hangar",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/hangar_green",
+  "file": "blend/buildings/hangar_green.glb",
+  "family": "buildings",
+  "size": [
+   17.09,
+   6.84,
+   13.0
+  ],
+  "tris": 19818,
+  "kb": 286.6,
+  "parts": [
+   {
+    "name": "door_l",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     2.4
+    ]
+   },
+   {
+    "name": "door_r",
+    "kind": "slide",
+    "group": "door",
+    "range": [
+     0,
+     2.4
+    ]
+   },
+   {
+    "name": "door_w1",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_w2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   }
+  ],
+  "thing": "hangar",
+  "what": "olive arched hangar",
+  "tags": [
+   "day",
+   "airfield",
+   "military"
+  ],
+  "hand": false,
+  "words": [
+   "hangar",
+   "shed",
+   "airfield",
+   "hangar",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/sentry_box_czech",
+  "file": "blend/buildings/sentry_box_czech.glb",
+  "family": "buildings",
+  "size": [
+   1.42,
+   3.26,
+   1.42
+  ],
+  "tris": 4586,
+  "kb": 109.7,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     90,
+     0
+    ]
+   }
+  ],
+  "thing": "sentry",
+  "what": "striped border sentry box",
+  "tags": [
+   "border",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "sentry box",
+   "guard post",
+   "checkpoint",
+   "sentry",
+   "box",
+   "czech"
+  ]
+ },
+ {
+  "name": "blend/sentry_box_red",
+  "file": "blend/buildings/sentry_box_red.glb",
+  "family": "buildings",
+  "size": [
+   1.42,
+   3.26,
+   1.42
+  ],
+  "tris": 4586,
+  "kb": 109.7,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     90,
+     0
+    ]
+   }
+  ],
+  "thing": "sentry",
+  "what": "red and white sentry box",
+  "tags": [
+   "border",
+   "palace"
+  ],
+  "hand": false,
+  "words": [
+   "sentry box",
+   "guard post",
+   "checkpoint",
+   "sentry",
+   "box",
+   "red"
+  ]
+ }
+]

@@ -8,7 +8,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {ContactShadows} from '@react-three/drei';
 import * as THREE from 'three';
-import {LOOK_LIGHTS, LOOK_SKY, CHAR_TINT, type Tod} from '../look/look';
+import {LOOK_LIGHTS, LOOK_SKY, REEL_SKY, CHAR_TINT, type Tod} from '../look/look';
 import {PostFX} from '../look/inkPass';
 import {PREM, patchToon} from '../look/premium';
 import {TOD, DISSOLVES, CAPTIONS} from '@story/look';
@@ -22,6 +22,8 @@ import * as STORY_SET from '@story/set';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {SCENE_DUMP, SceneDump} from './sceneDump';
 import {skipRef} from './blenderFrame';
+import {STYLE} from '../look/style';
+import {ReelEnv} from '../look/reelEnv';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live on a separate layer (NOINK)
@@ -30,11 +32,11 @@ const Rig: React.FC<{c: Cam; tod: Tod}> = ({c, tod}) => {   // characters live o
   // card characters (kit Full tier): body paint takes the set's light colour, faces get the kit's per-frame face light
   setCardTint(CHAR_TINT[tod] ?? '#ffffff');
   premiumWorld(scene, tod, L.sunOff);
-  const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle'].includes(tod) ? 1 : 0;
+  const nightK = ['night', 'neon_night', 'festive_night', 'storm', 'candle', 'moon_snow', 'space'].includes(tod) ? 1 : 0;
   // night body light (G11): the warm night key sits right of the subject (Lights below): which screen side is it on?
   camera.updateMatrixWorld(); const kd = new THREE.Vector3(2.2, 2.8, 1.6).transformDirection(camera.matrixWorldInverse);
   setBodyLight(0.35 * nightK, kd.x < 0 ? -1 : 1);
-  setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
+  setFaceLight(tod === 'golden' || tod === 'sunset' || tod === 'dusk' || tod === 'fire' ? 'golden' : tod === 'interior' || tod === 'workshop' || tod === 'candle' ? 'workshop' : tod === 'indoor' ? 'indoor' : 'day',
     nightK, new THREE.Vector3(...L.sunOff));
   return null;
 };
@@ -52,18 +54,20 @@ function premiumWorld(scene: THREE.Scene, tod: string, sunOff: [number, number, 
 }
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
+/** 'reel' style (look/style.ts): image-based sky light (look/reelEnv) replaces most of the flat fill */
+const REEL = STYLE === 'reel';
 const Lights: React.FC<{at: THREE.Vector3; tod: Tod}> = ({at, tod}) => {
   const L = LOOK_LIGHTS[tod] ?? LOOK_LIGHTS.day, target = React.useMemo(() => new THREE.Object3D(), []);
   target.position.set(at.x, 0, at.z);
   return (<>
     <primitive object={target} />
-    <ambientLight intensity={L.ambI} color={L.amb} />
-    <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI]} />
+    <ambientLight intensity={L.ambI * (REEL ? 0.3 : 1)} color={L.amb} />
+    <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI * (REEL ? 0.45 : 1)]} />
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} shadow-radius={4} />
     {/* night / neon / candle: the references keep one warm practical glow (lamp, window, lantern) near the action */}
-    {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk') &&
-      <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : 7} distance={11} decay={1.6} color="#ffb366" />}
+    {(tod === 'night' || tod === 'neon_night' || tod === 'festive_night' || tod === 'candle' || tod === 'dusk' || tod === 'moon_snow' || tod === 'fire') &&
+      <pointLight position={[at.x + 2.2, 2.8, at.z + 1.6]} intensity={tod === 'candle' ? 9 : tod === 'fire' ? 14 : 7} distance={11} decay={1.6} color="#ffb366" />}
     {/* rim / back light (kit: cool in the day) + warm floor bounce toward the camera (kit day / golden rigs) */}
     <directionalLight position={[at.x - L.sunOff[0] * 0.6, 6, at.z - 9]} intensity={L.rimI ?? L.sunI * 0.55} color={L.rim ?? L.skyFill} />
     {L.bounceI ? <directionalLight position={[at.x, -2, at.z + 6]} intensity={L.bounceI} color={L.bounce} /> : null}
@@ -101,9 +105,10 @@ const Scene: React.FC<{rt: number; width: number; height: number}> = ({rt, width
   return (
     <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.25, far: 450}}>
       <color attach="background" args={[LOOK_SKY[tod]?.cap ?? LOOK_SKY.day.cap]} />
-      {L.fog && <fog attach="fog" args={L.fog} />}
+      {L.fog && <fog attach="fog" args={REEL ? [REEL_SKY[tod]?.[2] ?? L.fog[0], L.fog[1] * 4, L.fog[2] * 5] : L.fog} />}   {/* reel: light distance haze, not a white-out */}
       <Rig c={cc} tod={tod} />
       <Lights at={cc.anchor} tod={tod} />
+      {REEL && <React.Suspense fallback={null}><ReelEnv tod={tod} /></React.Suspense>}
       {/* soft grounding shadow under people and props at the subject (references: every foot and object sits in a soft pool) */}
       <group ref={skipRef}><ContactShadows position={[cc.anchor.x, 0.04, cc.anchor.z]} scale={22} resolution={1024} blur={2.0} far={3.2} opacity={0.8} color="#24152a" /></group>
       <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />

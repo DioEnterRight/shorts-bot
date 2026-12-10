@@ -1,0 +1,429 @@
+{
+ "safe": [
+  "blend/safe__green",
+  "blend/safe__black",
+  "blend/safe__red"
+ ],
+ "vault_door": [
+  "blend/vault_door__steel",
+  "blend/vault_door__gold",
+  "blend/vault_door__dark"
+ ],
+ "deposit_wall": [
+  "blend/deposit_wall__steel",
+  "blend/deposit_wall__brass",
+  "blend/deposit_wall__dark"
+ ],
+ "teller_counter": [
+  "blend/teller_counter__wood",
+  "blend/teller_counter__marble",
+  "blend/teller_counter__modern"
+ ],
+ "money_bag": [
+  "blend/money_bag__jute",
+  "blend/money_bag__rupee",
+  "blend/money_bag__gold"
+ ],
+ "padlock": [
+  "blend/padlock__brass",
+  "blend/padlock__steel",
+  "blend/padlock__red"
+ ],
+ "bolt": [
+  "blend/bolt__iron",
+  "blend/bolt__brass",
+  "blend/bolt__rust"
+ ],
+ "cash": [
+  "blend/cash__rupee",
+  "blend/cash__dollar",
+  "blend/cash__gold"
+ ],
+ "coin": [
+  "blend/coin__gold",
+  "blend/coin__silver",
+  "blend/coin__copper"
+ ],
+ "key": [
+  "blend/key__gold",
+  "blend/key__steel",
+  "blend/key__rust"
+ ],
+ "banknote": [
+  "blend/banknote__green",
+  "blend/banknote__pink",
+  "blend/banknote__blue"
+ ],
+ "bank_card": [
+  "blend/bank_card__blue",
+  "blend/bank_card__black",
+  "blend/bank_card__gold"
+ ],
+ "crates": [
+  "blend/crates__wood",
+  "blend/crates__parcel",
+  "blend/crates__army",
+  "blend/crates__fruit"
+ ],
+ "drum": [
+  "blend/drum__red",
+  "blend/drum__blue",
+  "blend/drum__rust",
+  "blend/drum__green"
+ ],
+ "barrel_oil": [
+  "blend/barrel_oil__red",
+  "blend/barrel_oil__blue",
+  "blend/barrel_oil__rust",
+  "blend/barrel_oil__green"
+ ],
+ "pile": [
+  "blend/pile__grain",
+  "blend/pile__coal",
+  "blend/pile__flowers",
+  "blend/pile__scrap"
+ ],
+ "sacks": [
+  "blend/sacks__jute",
+  "blend/sacks__white",
+  "blend/sacks__green",
+  "blend/sacks__flour"
+ ],
+ "basket": [
+  "blend/basket__fruit",
+  "blend/basket__veg",
+  "blend/basket__flowers"
+ ],
+ "thela": [
+  "blend/thela__fruit",
+  "blend/thela__veg",
+  "blend/thela__chaat"
+ ],
+ "stall": [
+  "blend/stall__red",
+  "blend/stall__blue",
+  "blend/stall__green",
+  "blend/stall__yellow"
+ ],
+ "machine": [
+  "blend/machine__green",
+  "blend/machine__blue",
+  "blend/machine__orange",
+  "blend/machine__grey"
+ ],
+ "press": [
+  "blend/press__cast",
+  "blend/press__green",
+  "blend/press__red"
+ ],
+ "pots": [
+  "blend/pots__clay",
+  "blend/pots__brass",
+  "blend/pots__steel"
+ ],
+ "tarp": [
+  "blend/tarp__blue",
+  "blend/tarp__green",
+  "blend/tarp__orange"
+ ],
+ "table": [
+  "blend/table__wood",
+  "blend/table__light",
+  "blend/table__white",
+  "blend/table__dark"
+ ],
+ "tempo": [
+  "blend/tempo__yellow",
+  "blend/tempo__blue",
+  "blend/tempo__green"
+ ],
+ "bricks": [
+  "blend/bricks__red",
+  "blend/bricks__yellow",
+  "blend/bricks__grey"
+ ],
+ "board": [
+  "blend/board__white",
+  "blend/board__green",
+  "blend/board__black"
+ ],
+ "sign": [
+  "blend/sign__yellow",
+  "blend/sign__blue",
+  "blend/sign__green",
+  "blend/sign__red"
+ ],
+ "scale": [
+  "blend/scale__brass",
+  "blend/scale__steel",
+  "blend/scale__black"
+ ],
+ "tandoor": [
+  "blend/tandoor__clay",
+  "blend/tandoor__white",
+  "blend/tandoor__drum"
+ ],
+ "charpai": [
+  "blend/charpai__rope",
+  "blend/charpai__blue",
+  "blend/charpai__red"
+ ],
+ "bucket": [
+  "blend/bucket__steel",
+  "blend/bucket__red",
+  "blend/bucket__blue",
+  "blend/bucket__wood"
+ ],
+ "shelf": [
+  "blend/shelf__shop",
+  "blend/shelf__pantry",
+  "blend/shelf__steel"
+ ],
+ "truck": [
+  "blend/truck__orange",
+  "blend/truck__army",
+  "blend/truck__blue",
+  "blend/truck__red"
+ ],
+ "desk": [
+  "blend/desk__wood",
+  "blend/desk__office",
+  "blend/desk__dark"
+ ],
+ "lamp": [
+  "blend/lamp__brass",
+  "blend/lamp__black",
+  "blend/lamp__green"
+ ],
+ "bell": [
+  "blend/bell__brass",
+  "blend/bell__iron",
+  "blend/bell__temple"
+ ],
+ "rope": [
+  "blend/rope__jute",
+  "blend/rope__blue",
+  "blend/rope__red"
+ ],
+ "clock": [
+  "blend/clock__wood",
+  "blend/clock__red",
+  "blend/clock__gold"
+ ],
+ "wheel": [
+  "blend/wheel__wood",
+  "blend/wheel__red",
+  "blend/wheel__iron"
+ ],
+ "coffin": [
+  "blend/coffin__dark",
+  "blend/coffin__black",
+  "blend/coffin__pine"
+ ],
+ "phone": [
+  "blend/phone__black",
+  "blend/phone__white",
+  "blend/phone__gold"
+ ],
+ "auto_rickshaw": [
+  "blend/auto_rickshaw__green",
+  "blend/auto_rickshaw__yellow",
+  "blend/auto_rickshaw__black"
+ ],
+ "platform_bench": [
+  "blend/platform_bench__green",
+  "blend/platform_bench__wood",
+  "blend/platform_bench__steel"
+ ],
+ "plastic_chair": [
+  "blend/plastic_chair__white",
+  "blend/plastic_chair__red",
+  "blend/plastic_chair__blue",
+  "blend/plastic_chair__green"
+ ],
+ "water_tank": [
+  "blend/water_tank__black",
+  "blend/water_tank__blue",
+  "blend/water_tank__white"
+ ],
+ "clothesline": [
+  "blend/clothesline__colour",
+  "blend/clothesline__white",
+  "blend/clothesline__saree"
+ ],
+ "rangoli": [
+  "blend/rangoli__diwali",
+  "blend/rangoli__green",
+  "blend/rangoli__pink"
+ ],
+ "sofa": [
+  "blend/sofa__blue",
+  "blend/sofa__red",
+  "blend/sofa__green",
+  "blend/sofa__brown"
+ ],
+ "tv": [
+  "blend/tv__retro",
+  "blend/tv__grey",
+  "blend/tv__red"
+ ],
+ "ceiling_fan": [
+  "blend/ceiling_fan__white",
+  "blend/ceiling_fan__brown",
+  "blend/ceiling_fan__steel"
+ ],
+ "calendar": [
+  "blend/calendar__red",
+  "blend/calendar__god",
+  "blend/calendar__blue"
+ ],
+ "pooja_shelf": [
+  "blend/pooja_shelf__wood",
+  "blend/pooja_shelf__white"
+ ],
+ "almirah": [
+  "blend/almirah__steel",
+  "blend/almirah__green",
+  "blend/almirah__wood",
+  "blend/almirah__cream"
+ ],
+ "gas_stove": [
+  "blend/gas_stove__steel",
+  "blend/gas_stove__black",
+  "blend/gas_stove__glass"
+ ],
+ "steel_rack": [
+  "blend/steel_rack__kitchen",
+  "blend/steel_rack__shop",
+  "blend/steel_rack__lab"
+ ],
+ "matka": [
+  "blend/matka__clay",
+  "blend/matka__black",
+  "blend/matka__painted"
+ ],
+ "sweets_counter": [
+  "blend/sweets_counter__pink",
+  "blend/sweets_counter__glass",
+  "blend/sweets_counter__wood"
+ ],
+ "kadhai": [
+  "blend/kadhai__iron",
+  "blend/kadhai__brass"
+ ],
+ "file_stack": [
+  "blend/file_stack__office",
+  "blend/file_stack__red",
+  "blend/file_stack__blue"
+ ],
+ "blackboard": [
+  "blend/blackboard__green",
+  "blend/blackboard__black",
+  "blend/blackboard__blue"
+ ],
+ "school_bench": [
+  "blend/school_bench__wood",
+  "blend/school_bench__green",
+  "blend/school_bench__blue"
+ ],
+ "hospital_bed": [
+  "blend/hospital_bed__white",
+  "blend/hospital_bed__green",
+  "blend/hospital_bed__blue"
+ ],
+ "fridge": [
+  "blend/fridge__retro_mint",
+  "blend/fridge__white",
+  "blend/fridge__red",
+  "blend/fridge__steel"
+ ],
+ "kitchen_counter": [
+  "blend/kitchen_counter__cream",
+  "blend/kitchen_counter__mint",
+  "blend/kitchen_counter__wood"
+ ],
+ "bookshelf": [
+  "blend/bookshelf__wood",
+  "blend/bookshelf__white"
+ ],
+ "bar_counter": [
+  "blend/bar_counter__wood",
+  "blend/bar_counter__neon"
+ ],
+ "diner_booth": [
+  "blend/diner_booth__red",
+  "blend/diner_booth__teal",
+  "blend/diner_booth__mustard"
+ ],
+ "envelope": [
+  "blend/envelope__white",
+  "blend/envelope__brown",
+  "blend/envelope__red"
+ ],
+ "gift_box": [
+  "blend/gift_box__red",
+  "blend/gift_box__blue",
+  "blend/gift_box__green",
+  "blend/gift_box__gold"
+ ],
+ "packet": [
+  "blend/packet__red",
+  "blend/packet__blue",
+  "blend/packet__yellow"
+ ],
+ "ticket": [
+  "blend/ticket__pink",
+  "blend/ticket__yellow",
+  "blend/ticket__blue"
+ ],
+ "garland": [
+  "blend/garland__marigold",
+  "blend/garland__rose",
+  "blend/garland__white"
+ ],
+ "chai_glass": [
+  "blend/chai_glass__chai",
+  "blend/chai_glass__coffee",
+  "blend/chai_glass__water"
+ ],
+ "book": [
+  "blend/book__red",
+  "blend/book__blue",
+  "blend/book__green",
+  "blend/book__brown"
+ ],
+ "shopping_cart": [
+  "blend/shopping_cart__steel",
+  "blend/shopping_cart__red",
+  "blend/shopping_cart__blue"
+ ],
+ "pachinko": [
+  "blend/pachinko__pink",
+  "blend/pachinko__gold",
+  "blend/pachinko__blue"
+ ],
+ "cubicle": [
+  "blend/cubicle__grey",
+  "blend/cubicle__blue",
+  "blend/cubicle__beige"
+ ],
+ "vending_machine": [
+  "blend/vending_machine__red",
+  "blend/vending_machine__blue"
+ ],
+ "maneki_neko": [
+  "blend/maneki_neko__white",
+  "blend/maneki_neko__gold",
+  "blend/maneki_neko__black"
+ ],
+ "car": [
+  "blend/car_hatch_red",
+  "blend/car_sedan_blue",
+  "blend/car_taxi_yellow",
+  "blend/car_vintage_red"
+ ],
+ "cycle": [
+  "blend/bike_black",
+  "blend/bike_basket"
+ ]
+}

@@ -1,0 +1,1422 @@
+[
+ {
+  "name": "blend/tank_panzer_grey",
+  "file": "blend/military/tank_panzer_grey.glb",
+  "family": "military",
+  "size": [
+   6.16,
+   4.04,
+   2.94
+  ],
+  "tris": 52050,
+  "kb": 772.7,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hatch_brake_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     14
+    ]
+   },
+   {
+    "name": "hatch_brake_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_engine_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_engine_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "lid_bin_fender",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     20
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_r_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_r_front",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_l_back",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "door_turret_l_front",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     110
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "lid_bin_turret",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     100
+    ],
+    "parent": "turret"
+   }
+  ],
+  "thing": "tank",
+  "what": "grey WW2 medium tank, short gun, number on side",
+  "tags": [
+   "day",
+   "countryside",
+   "border",
+   "autumn"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "panzer",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/tank_t34_green",
+  "file": "blend/military/tank_t34_green.glb",
+  "family": "military",
+  "size": [
+   6.94,
+   3.99,
+   3.03
+  ],
+  "tris": 46020,
+  "kb": 616.7,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     70
+    ]
+   },
+   {
+    "name": "hatch_engine",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "hatch_rear",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_turret_r",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_turret_l",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   }
+  ],
+  "thing": "tank",
+  "what": "green Soviet tank, round turret, sloped front",
+  "tags": [
+   "day",
+   "snow",
+   "battle",
+   "factory"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "t34",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/tank_tiger_camo",
+  "file": "blend/military/tank_tiger_camo.glb",
+  "family": "military",
+  "size": [
+   7.34,
+   4.04,
+   3.57
+  ],
+  "tris": 59806,
+  "kb": 784.1,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l7",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hatch_engine",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     15
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_loader",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "lid_bin",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     80
+    ],
+    "parent": "turret"
+   }
+  ],
+  "thing": "tank",
+  "what": "big sand-yellow heavy tank with green camo blotches, muzzle brake",
+  "tags": [
+   "day",
+   "golden",
+   "field"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "tiger",
+   "camo"
+  ]
+ },
+ {
+  "name": "blend/tank_light_crate",
+  "file": "blend/military/tank_light_crate.glb",
+  "family": "military",
+  "size": [
+   5.16,
+   4.03,
+   2.51
+  ],
+  "tris": 43300,
+  "kb": 612.7,
+  "parts": [
+   {
+    "name": "track_r",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "track_l",
+    "kind": "track",
+    "group": "track",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "sprocket_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "idler_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l0",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "roller_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hatch_radio",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "hatch_driver",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "turret",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -8,
+     20
+    ],
+    "parent": "turret"
+   },
+   {
+    "name": "hatch_cupola",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     105
+    ],
+    "parent": "turret"
+   }
+  ],
+  "thing": "tank",
+  "what": "small olive light tank carrying a wooden crate",
+  "tags": [
+   "snow",
+   "winter",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "tank",
+   "tanks",
+   "panzer",
+   "armour",
+   "armored",
+   "tank",
+   "light",
+   "crate"
+  ]
+ },
+ {
+  "name": "blend/czech_hedgehog",
+  "file": "blend/military/czech_hedgehog.glb",
+  "family": "military",
+  "size": [
+   1.67,
+   1.16,
+   1.6
+  ],
+  "tris": 9944,
+  "kb": 143.6,
+  "thing": "czech",
+  "what": "anti-tank hedgehog of three crossed steel beams",
+  "tags": [
+   "border",
+   "road",
+   "beach"
+  ],
+  "hand": false,
+  "words": [
+   "hedgehog",
+   "barrier",
+   "obstacle",
+   "czech",
+   "hedgehog"
+  ]
+ },
+ {
+  "name": "blend/czech_hedgehog_gold",
+  "file": "blend/military/czech_hedgehog_gold.glb",
+  "family": "military",
+  "size": [
+   1.57,
+   1.16,
+   1.49
+  ],
+  "tris": 1944,
+  "kb": 28.4,
+  "thing": "czech",
+  "what": "golden hedgehog for a close-up insert",
+  "tags": [
+   "insert",
+   "explainer"
+  ],
+  "hand": false,
+  "words": [
+   "hedgehog",
+   "barrier",
+   "obstacle",
+   "czech",
+   "hedgehog",
+   "gold"
+  ]
+ },
+ {
+  "name": "blend/field_gun_olive",
+  "file": "blend/military/field_gun_olive.glb",
+  "family": "military",
+  "size": [
+   4.93,
+   1.71,
+   1.76
+  ],
+  "tris": 11428,
+  "kb": 157.9,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ]
+   },
+   {
+    "name": "flap_apron",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0,
+     50
+    ]
+   }
+  ],
+  "thing": "field",
+  "what": "WW2 field gun on two wooden spoked wheels",
+  "tags": [
+   "day",
+   "snow",
+   "battle"
+  ],
+  "hand": false,
+  "words": [
+   "cannon",
+   "gun",
+   "artillery",
+   "field",
+   "gun",
+   "olive"
+  ]
+ },
+ {
+  "name": "blend/field_gun_grey",
+  "file": "blend/military/field_gun_grey.glb",
+  "family": "military",
+  "size": [
+   4.93,
+   1.71,
+   1.76
+  ],
+  "tris": 11428,
+  "kb": 157.9,
+  "parts": [
+   {
+    "name": "wheel_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "barrel",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     25
+    ]
+   },
+   {
+    "name": "flap_apron",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0,
+     50
+    ]
+   }
+  ],
+  "thing": "field",
+  "what": "grey field cannon on spoked wheels",
+  "tags": [
+   "day",
+   "border"
+  ],
+  "hand": false,
+  "words": [
+   "cannon",
+   "gun",
+   "artillery",
+   "field",
+   "gun",
+   "grey"
+  ]
+ }
+]

@@ -7,6 +7,7 @@ import {Uniform, Color} from 'three';
 import {Effect, EffectAttribute, BlendFunction, NormalPass, DepthPass} from 'postprocessing';
 import * as THREE from 'three';
 import {withoutCards} from '../chars/card/CardChar';
+import {STYLE} from './style';
 
 const frag = /* glsl */ `
 uniform vec3 inkColor;
@@ -51,7 +52,8 @@ import {useThree, useFrame} from '@react-three/fiber';
 import {EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect, ToneMappingEffect, ToneMappingMode, NoiseEffect} from 'postprocessing';
 import {AOPass} from './premium';
 const SV = new THREE.Vector3();
-import {GradeEffect, ColourEffect, KIT_GRADE, KIT_GRADE_NIGHT, KIT_COLOUR, KIT_BLACK, KIT_BLOOM, KIT_NOISE, kitTod} from './kitGrade';
+import {GradeEffect, ColourEffect, KIT_GRADE as KG, KIT_GRADE_NIGHT, KIT_COLOUR as KC, REEL_GRADE, REEL_COLOUR, KIT_BLACK, KIT_BLOOM, KIT_NOISE, kitTod} from './kitGrade';
+const KIT_GRADE = STYLE === 'reel' ? REEL_GRADE : KG, KIT_COLOUR = STYLE === 'reel' ? REEL_COLOUR : KC;   // reel: lighter grade
 import {BLENDER_URL, BlenderMixEffect, useBlenderFrame} from '../render/blenderFrame';
 /** fid: the scene's frame number (the Blender renderer's picture of it replaces the world colour, render/blenderFrame.tsx) */
 export type LookFx = {focus: THREE.Vector3; width: number; tod?: string; fid?: number};
@@ -65,7 +67,8 @@ export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day', fid = 0}) =
     const mix = BLENDER_URL ? new BlenderMixEffect(scene, camera) : null;   // studio.renderer blender: Blender's world colour
     if (mix) c.addPass(new EffectPass(camera, mix));
     // kit premium AO: contact darkness in corners / bases / under awnings + a soft light pool on the subject (LOOK_PREM.ao)
-    const ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: 0.9, strength: 1.0, bias: 0.004, color: '#2a2440', scale: 0.5, gain: 6});
+    const ao = new AOPass(camera as THREE.PerspectiveCamera, STYLE === 'reel' ? {radius: 0.7, strength: 0.85, bias: 0.004, color: '#1a1c24', scale: 0.5, gain: 5}   // reel: neutral contact darkness
+      : {radius: 0.9, strength: 1.0, bias: 0.004, color: '#2a2440', scale: 0.5, gain: 6});
     c.addPass(ao);
     const np = new NormalPass(scene, camera);
     { const r0 = np.render.bind(np);   // drawn character cards are not world geometry: keep them out of the crease normals
@@ -76,7 +79,7 @@ export const PostFX: React.FC<LookFx> = ({focus, width, tod = 'day', fid = 0}) =
     { const r1 = dp.render.bind(dp); dp.render = (...a: Parameters<typeof dp.render>) => withoutCards(() => r1(...a)); }
     c.addPass(dp);
     const ink = new InkEffect({thickness: 1.5 * width / 540, normals: np.texture, depth: dp.texture});
-    c.addPass(new EffectPass(camera, ink));
+    if (STYLE !== 'reel') c.addPass(new EffectPass(camera, ink));   // 'reel' look: no world ink (style.ts)
     const dof = new DepthOfFieldEffect(camera, {worldFocusDistance: 5, worldFocusRange: 3, bokehScale: 2.6});
     c.addPass(new EffectPass(camera, dof));
     const bloom = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: KIT_BLOOM.intensity, luminanceThreshold: KIT_BLOOM.threshold, luminanceSmoothing: KIT_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: KIT_BLOOM.radius});

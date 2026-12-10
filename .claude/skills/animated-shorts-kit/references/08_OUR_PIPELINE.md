@@ -70,3 +70,30 @@ good_enough, sfx_db, render_timeout_minutes, render_chunks, renderer + blender_*
 ## Rules that stay
 Original stories and characters only, no real living people as targets, no logos/brands, facts checked, money talk is
 education not advice. The user is the final judge.
+
+## Reel look wiring (2026-12-05, skill side done; pipeline side TODO, owner rule "skill only" for now)
+- Skill side: plan `"style": "reel"` → look.ts `STYLE` → no world ink, Blender library models PBR-lite, things drawn by
+  their Blender variant (`look/style.ts`, `inkPass.tsx`, `Model.tsx`, `things.tsx`); library in `blender/` +
+  `library/assets/`; skills in `brains/`.
+- Pipeline TODO: (1) `brain.py`: when the free models answer, add `brains/free-<lang>` packets `reel_script` /
+  `reel_director` / `reel_menu` / `reel_check` to the script + director prompts; when Claude answers, the
+  `brains/claude-<lang>` packets (load with `languages.PACKET`). (2) `config.yaml` switch `studio.style: reel` that
+  makes the director brief ask for `"style": "reel"`. (3) DONE 2026-12-08: `tools/blender_look.py --shade auto` (the farm's
+  default) reads the dump's `style`: reel -> pbr (materials as the kit made them, clearcoat kept) + the plan's HDRI
+  turned onto the key light; kit -> toon. Proof: 3 frames, SSIM vs Remotion 0.90-0.92 (toon 0.86-0.90). (4) `MODELS.md` stays the
+  director's model menu; the reel menus live in the brains packets, not in MODELS.md (prompt size).
+
+
+## Reel SFX library (2026-12-06, skill only)
+`library/sfx/` = 19 CC0 Kenney sounds (SFX.md), one WAV per sfx event name (boom thud pop ding tick step cash + explosion metal door engine thruster laser page cloth click confirm error knife). TODO (repo): pipeline/sound.py `A.SFX[name]` -> use `library/sfx/<name>.wav` when present, synth otherwise.
+
+Skill videos do not write plans by hand: `code/src/engine/tools/skill_render.py` builds them from a skill's timeline.json,
+`acting.py` decides acting, `solve.py` repairs framing (same rules as pipeline/studio.py). Plan `captions: false` = a skill
+composites its own caption layer.
+
+Moving parts and made models (owner rule 2026-12-06, `blender/PARTS.md`): props `act` compiles to Model.tsx pose keyframes;
+props `make` is a clamped primitive spec (plan.py `made_spec`; Claude up to 160 shapes / 12 parts, free models 48 / 6). Every
+library miss is appended FIRST to `data/missing_models.jsonl` (bot; saved by tools/save_state.sh) or
+`library/assets/MISSING.jsonl` (plan.py run by hand), then the model may be made; made specs are kept in `data/made_models/`
+(bot) or `library/assets/made/` and reused by name `made/<id>`. Review the log to promote frequent misses into a real
+Blender generator (blender/gen_*.py, with parts and interior).

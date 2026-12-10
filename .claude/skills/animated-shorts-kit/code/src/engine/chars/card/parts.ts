@@ -32,7 +32,8 @@ import {LOOKS as CAST, type Look as CastLook} from '../charparts';
 export type Who = string;
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'pagdi' | 'gandhi' | 'tophat' | 'hardhat' | 'chef' | 'beret';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'pagdi' | 'gandhi' | 'tophat' | 'hardhat' | 'chef' | 'beret'
+  | 'helmet' | 'padded' | 'ushanka' | 'furhat' | 'peaked' | 'pilot' | 'engineer' | 'beanie' | 'astronaut';   // REEL hats (14_REEL_LOOK §5)
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'kurta' | 'saree' | 'shirt';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
@@ -43,7 +44,8 @@ export type Look = {
 /** our cast -> drawing families: the kit's five + kurta / saree / shirt drawn here in the kit's style; hustle = suit;
  *  tricorn -> fedora, bandana -> cap */
 const OUTFIT: Record<string, Outfit> = {suit: 'suit', vest: 'vest', overalls: 'overalls', dress: 'dress', kid: 'kid', kurta: 'kurta', saree: 'saree', shirt: 'shirt', hustle: 'suit'};
-const HAT: Record<string, HatKind> = {fedora: 'fedora', cloche: 'cloche', cap: 'cap', boater: 'boater', tricorn: 'fedora', bandana: 'cap', pagdi: 'pagdi', gandhi: 'gandhi', tophat: 'tophat', hardhat: 'hardhat', chef: 'chef', beret: 'beret'};
+const HAT: Record<string, HatKind> = {fedora: 'fedora', cloche: 'cloche', cap: 'cap', boater: 'boater', tricorn: 'fedora', bandana: 'cap', pagdi: 'pagdi', gandhi: 'gandhi', tophat: 'tophat', hardhat: 'hardhat', chef: 'chef', beret: 'beret',
+  helmet: 'helmet', padded: 'padded', ushanka: 'ushanka', furhat: 'furhat', peaked: 'peaked', pilot: 'pilot', engineer: 'engineer', beanie: 'beanie', astronaut: 'astronaut'};
 const LK = new Map<string, Look>();
 const cardLook = (who: string): Look => {
   let L = LK.get(who); if (L) return L;
@@ -663,8 +665,11 @@ export function hatTex(who: Who, view: View): PartTex | null {
   const sd = view === 'side' ? 1 : 0;
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
   // up-turned tips (was flat ellipses), crowns are tapered with a pinch (was rounded domes)
-  const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt;
-  return mk(`hat:${who}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
+  // REEL hats sit snug (helmets, hoods, fur): a smaller share of the per-character tilt; the glass bubble never tilts
+  const tk = ({astronaut: 0, helmet: 0.35, padded: 0.3, pilot: 0.3, ushanka: 0.4, furhat: 0.4, beanie: 0.55, peaked: 0.45, engineer: 0.8} as Partial<Record<HatKind, number>>)[L.hat] ?? 1;
+  const tilt = (view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt) * tk;
+  const tall = L.hat === 'astronaut' ? 3.7 : 2.6;   // the bubble + neck ring reach below the chin
+  return mk(`hat:${who}:${view}`, rx * 3.2, ry * tall, rx * 1.6, ry * 1.85, 1100, (g) => {
     const by = L.hat === 'cloche' ? by0 - 0.025 : L.hat === 'cap' ? by0 + 0.01 : by0;
     g.translate(0, by); g.rotate(tilt); g.translate(0, -by);
     /** brim lens: pointed tips lifted by `up`; half = front (lower) half only */
@@ -752,8 +757,197 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const C = () => { g.moveTo(-rx * 1.05, by + 0.0); g.bezierCurveTo(-rx * 1.3, by - 0.16, rx * 0.9, by - 0.22, rx * 1.15, by - 0.04); g.quadraticCurveTo(0, by + 0.04, -rx * 1.05, by + 0.0); g.closePath(); };
       inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill(); dynBand(g, C, 0.04, 0.02, '#c8bccf'); g.beginPath(); C(); inkS(g);
       g.beginPath(); g.moveTo(rx * 0.1, by - 0.15); g.lineTo(rx * 0.14, by - 0.2); inkS(g, OUT * 0.6);
-    }
+    } else reelHat(g, L, view, rx, ry, by);
   });
+}
+/** closed outline pushed outward in scallops (fur): |sin| bumps every `step` m along the path */
+function fuzz(pts: Pt[], amp: number, step = 0.024): Pt[] {
+  const P = resample(pts, true, 0.003), n = P.length; let area = 0;
+  for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
+  const sg = area > 0 ? 1 : -1, out: Pt[] = []; let s = 0;
+  for (let i = 0; i < n; i++) {
+    const a = P[(i + n - 1) % n], b = P[(i + 1) % n], p = P[i]; if (i) s += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]);
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    const k = Math.abs(Math.sin(Math.PI * s / step)); out.push([p[0] + ty * sg * amp * k, p[1] - tx * sg * amp * k]);
+  }
+  return out;
+}
+/** superellipse outline (n = 2 ellipse, larger = boxier) */
+function sePts(cx: number, cy: number, hw: number, hh: number, n = 3, N = 72): Pt[] {
+  const o: Pt[] = [];
+  for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); o.push([cx + hw * Math.sign(c) * Math.abs(c) ** (2 / n), cy + hh * Math.sign(s) * Math.abs(s) ** (2 / n)]); }
+  return o;
+}
+/** REEL hats (14_REEL_LOOK §5): WW2 steel helmet, tank-crew padded helmet, ushanka, white fur hat, officer's peaked cap, pilot's
+ *  leather cap with goggles, striped railway cap, knit beanie, astronaut bubble. Same language as the kit's hats: flat fill +
+ *  ribbon ink (heavy lower right), thin interior lines, opaque details only (hat cards are alpha-tested: no translucent glass).
+ *  Ear flaps / goggles stay outside the feature zone (|x| < 0.85 rx between brows and mouth). */
+function reelHat(g: G, L: Look, view: View, rx: number, ry: number, by: number) {
+  const kind = L.hat, col = L.hatCol ?? '#5a5a62', band = L.hatBand, sd = view === 'side', back = view === 'back';
+  const shape = (C: () => void, fill: string, w = OUT) => { inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = fill; g.fill(); g.beginPath(); C(); inkS(g, w); };
+  const of = (P: Pt[]) => () => poly(g, P);
+  const HI = 'rgba(255,255,255,.3)', SEAM = 'rgba(36,23,38,.42)';
+  /** thick strap (open stroke = geometry): ink under, colour on top */
+  const strap = (p: Pt[], w: number, c: string) => { for (const [lw, sc] of [[w + 0.012, INK], [w, c]] as [number, string][]) { g.beginPath(); g.moveTo(...p[0]); for (const q of p.slice(1)) g.lineTo(...q); g.lineWidth = lw; g.strokeStyle = sc; g.stroke(); } };
+  /** fur patch: scalloped outline + short tufts in a darker tone */
+  const fur = (P: Pt[], fill: string, amp = 0.0065, tk = 0.74) => {
+    const F = fuzz(P, amp, amp > 0.008 ? 0.03 : 0.024); shape(of(F), fill, OUT * 0.85);
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const [x, y] of P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    g.save(); g.beginPath(); poly(g, F); g.clip(); rs = 11 + Math.round(Math.abs(x0 * 977 + y0 * 631));
+    const n = Math.round((x1 - x0) * (y1 - y0) / 0.0011), tc = shade(fill, tk);
+    for (let i = 0; i < n; i++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), a = (rnd() - 0.5) * 1.2;
+      brush(g, [x, y], [x + Math.sin(a) * 0.008, y - 0.009], [x + Math.sin(a) * 0.016, y - 0.017], 0.001, 0.0055, 0.001, tc); }
+    g.restore();
+  };
+  /** goggles: brass rim, blue glass, white glint (sx < 1 = seen from the side) */
+  const lens = (cx: number, cy: number, r: number, sx = 1) => {
+    g.beginPath(); ell(g, cx, cy, r * sx, r); fillInk(g, '#c9a24a', 0.008);
+    g.beginPath(); ell(g, cx, cy, r * 0.66 * sx, r * 0.66); fillInk(g, '#86c2d6', 0.005);
+    brush(g, [cx - r * 0.42 * sx, cy - r * 0.05], [cx - r * 0.38 * sx, cy - r * 0.36], [cx - r * 0.1 * sx, cy - r * 0.44], 0.002, 0.007, 0.001, '#ffffff');
+  };
+  const goggles = (cy: number, r: number, gap: number) => {
+    if (sd) { strap([[rx * 0.9, cy], [rx * 0.2, cy - 0.03], [-rx * 1.0, cy + 0.05]], 0.016, '#3a2a1e'); lens(rx * 0.9, cy, r, 0.48); return; }
+    if (back) { strap([[-rx * 1.08, cy + 0.02], [0, cy - 0.01], [rx * 1.08, cy + 0.02]], 0.016, '#3a2a1e'); return; }
+    strap([[-rx * 1.1, cy + 0.025], [-gap - r, cy], [gap + r, cy], [rx * 1.1, cy + 0.025]], 0.016, '#3a2a1e');
+    g.beginPath(); g.rect(-gap * 0.6, cy - 0.008, gap * 1.2, 0.016); fillInk(g, '#8a6a2a', 0.005);
+    for (const s of [-1, 1]) lens(s * gap, cy, r);
+  };
+  const star = (cx: number, cy: number, r: number, sx = 1) => {
+    g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; const x = cx + Math.cos(a) * q * sx, y = cy + Math.sin(a) * q; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.closePath(); fillInk(g, '#d8302a', 0.006);
+  };
+  /** hood (padded / pilot): covers crown + ears to `fb` (head units below centre), front opening edge at `op` rx, forehead at hb */
+  const hood = (hb: number, fb: number, op: number, top: number) => sd
+    ? () => { g.moveTo(rx * 0.95, hb); g.bezierCurveTo(rx * 1.14, -ry * top, -rx * 1.32, -ry * top, -rx * 1.14, -ry * 0.1); g.quadraticCurveTo(-rx * 1.1, ry * (fb + 0.1), -rx * 0.76, ry * (fb + 0.1));
+      g.lineTo(-rx * 0.3, ry * fb); g.quadraticCurveTo(-rx * 0.13, ry * fb * 0.5, -rx * 0.13, 0); g.quadraticCurveTo(-rx * 0.11, hb + 0.012, rx * 0.3, hb + 0.004);   // face edge at the ear line
+      g.quadraticCurveTo(rx * 0.7, hb - 0.004, rx * 0.95, hb); g.closePath(); }
+    : back ? () => { g.moveTo(-rx * 1.12, ry * fb); g.lineTo(-rx * 1.13, -ry * 0.2); g.bezierCurveTo(-rx * 1.16, -ry * top, rx * 1.16, -ry * top, rx * 1.13, -ry * 0.2); g.lineTo(rx * 1.12, ry * fb);
+      g.quadraticCurveTo(0, ry * (fb + 0.14), -rx * 1.12, ry * fb); g.closePath(); }
+    : () => { g.moveTo(-rx * 1.12, ry * fb); g.lineTo(-rx * 1.13, -ry * 0.2); g.bezierCurveTo(-rx * 1.16, -ry * top, rx * 1.16, -ry * top, rx * 1.13, -ry * 0.2); g.lineTo(rx * 1.12, ry * fb);
+      g.quadraticCurveTo(rx * 1.0, ry * (fb + 0.08), rx * op, ry * fb); g.lineTo(rx * op, -ry * 0.25); g.quadraticCurveTo(rx * (op - 0.02), hb + 0.012, rx * 0.5, hb); g.quadraticCurveTo(0, hb - 0.02, -rx * 0.5, hb);
+      g.quadraticCurveTo(-rx * (op - 0.02), hb + 0.012, -rx * op, -ry * 0.25); g.lineTo(-rx * op, ry * fb); g.quadraticCurveTo(-rx * 1.0, ry * (fb + 0.08), -rx * 1.12, ry * fb); g.closePath(); };
+  /** cap crown that puffs forward over a peak (same as the kit's cap) */
+  const capC = sd ? () => { g.moveTo(-rx * 1.06, by + 0.02); g.bezierCurveTo(-rx * 1.2, by - 0.2, rx * 1.0, by - 0.23, rx * 1.22, by - 0.01); g.quadraticCurveTo(0, by + 0.05, -rx * 1.06, by + 0.02); g.closePath(); }
+    : () => { g.moveTo(-rx * 1.08, by + 0.02); g.bezierCurveTo(-rx * 1.24, by - 0.17, rx * 1.1, by - 0.21, rx * 1.14, by - 0.0); g.quadraticCurveTo(0, by + 0.05, -rx * 1.08, by + 0.02); g.closePath(); };
+
+  if (kind === 'helmet') {
+    // WW2 steel helmet: a deep dome over a low flared rim (front lens over the dome edge), chin strap down the jaw
+    const hb = by + 0.04, cx = sd ? -rx * 0.05 : 0, hw = rx * (sd ? 1.34 : 1.27);
+    const rim = (half: boolean) => { g.beginPath(); g.moveTo(cx - hw, hb - 0.014); g.quadraticCurveTo(cx, half ? hb + 0.004 : hb - 0.05, cx + hw, hb - 0.014);
+      g.quadraticCurveTo(cx, hb + 0.044, cx - hw, hb - 0.014); g.closePath(); fillInk(g, shade(col, 0.9)); };
+    rim(false);
+    const D = sd ? () => { g.moveTo(-rx * 1.14, hb + 0.02); g.bezierCurveTo(-rx * 1.2, hb - 0.3, rx * 1.12, hb - 0.29, rx * 1.06, hb); g.quadraticCurveTo(0, hb + 0.02, -rx * 1.14, hb + 0.02); g.closePath(); }
+      : () => { g.moveTo(-rx * 1.08, hb); g.bezierCurveTo(-rx * 1.1, hb - 0.29, rx * 1.1, hb - 0.29, rx * 1.08, hb); g.quadraticCurveTo(0, hb + 0.014, -rx * 1.08, hb); g.closePath(); };
+    shape(D, col);
+    brush(g, [-rx * 0.72, hb - 0.07], [-rx * 0.64, hb - 0.19], [-rx * 0.2, hb - 0.22], 0.003, 0.014, 0.002, HI);   // dome highlight
+    if (!back) { g.beginPath(); g.arc(sd ? -rx * 0.55 : rx * 0.74, hb - 0.07, 0.009, 0, 7); fillInk(g, shade(col, 0.7), 0.004); }   // vent rivet
+    rim(true);
+    if (sd) strap([[-rx * 0.15, hb + 0.03], [rx * 0.0, ry * 0.5], [rx * 0.5, ry * 0.92]], 0.006, '#4a3a2a');
+    else if (!back) for (const s of [-1, 1]) strap([[s * rx * 0.97, hb + 0.03], [s * rx * 0.96, ry * 0.5], [s * rx * 0.5, ry * 0.93]], 0.006, '#4a3a2a');
+  } else if (kind === 'padded' || kind === 'pilot') {
+    // tank crew: black padded hood (forehead roll, ribbed crown, headphones); pilot: leather flying cap + goggles + chin straps
+    const pad = kind === 'padded', hb = by + 0.03, H = hood(hb, pad ? 0.26 : 0.34, 0.9, pad ? 1.42 : 1.36);
+    shape(H, col);
+    g.save(); g.beginPath(); H(); g.clip();
+    if (pad) {   // padding rolls: black leather reads by its highlights; a dark seam beside each
+      const rolls: [Pt, Pt, Pt][] = sd ? [0.15, 0.45, 0.75].map((k) => [[rx * (0.85 - k * 0.2), hb - 0.02 - k * 0.07], [-rx * 0.2, -ry * (1.25 - k * 0.45)], [-rx * 1.05, -ry * (0.55 - k * 0.5)]] as [Pt, Pt, Pt])
+        : [-0.55, 0, 0.55].map((x) => [[x * rx * 0.95, back ? ry * 0.15 : hb - 0.025], [x * rx * 1.12, -ry * 0.75], [x * rx * 0.45, -ry * 1.12]] as [Pt, Pt, Pt]);
+      for (const [p0, c, p1] of rolls) { brush(g, p0, c, p1, 0.004, 0.022, 0.004, 'rgba(255,255,255,.17)'); brush(g, [p0[0] + 0.026, p0[1]], [c[0] + 0.026, c[1]], [p1[0] + 0.016, p1[1]], 0.002, 0.008, 0.002, 'rgba(0,0,0,.55)'); }
+    } else {     // leather seams
+      if (sd) brush(g, [rx * 0.8, hb - 0.03], [-rx * 0.1, -ry * 1.25], [-rx * 1.05, -ry * 0.3], 0.001, 0.006, 0.001, SEAM);
+      else brush(g, [0, back ? ry * 0.2 : hb - 0.02], [0, -ry * 0.7], [0, -ry * 1.12], 0.001, 0.006, 0.001, SEAM);
+      brush(g, [-rx * 0.7, -ry * 0.75], [-rx * 0.62, -ry * 0.95], [-rx * 0.3, -ry * 1.05], 0.003, 0.012, 0.002, HI);
+    }
+    g.restore();
+    if (pad && !back) {   // forehead roll
+      const R = sd ? () => { g.moveTo(rx * 0.35, hb + 0.02); g.quadraticCurveTo(rx * 0.6, hb - 0.05, rx * 1.0, hb - 0.03); g.quadraticCurveTo(rx * 1.02, hb + 0.0, rx * 0.95, hb + 0.012); g.quadraticCurveTo(rx * 0.6, hb - 0.004, rx * 0.35, hb + 0.02); g.closePath(); }
+        : () => { g.moveTo(-rx * 0.92, hb + 0.01); g.quadraticCurveTo(0, hb - 0.06, rx * 0.92, hb + 0.01); g.quadraticCurveTo(0, hb - 0.004, -rx * 0.92, hb + 0.01); g.closePath(); };
+      shape(R, col, OUT * 0.8); brush(g, [-rx * (sd ? -0.45 : 0.6), hb - 0.022], [rx * (sd ? 0.7 : 0), hb - 0.04], [rx * (sd ? 0.95 : 0.6), hb - 0.022], 0.002, 0.009, 0.002, 'rgba(255,255,255,.22)');
+    }
+    if (pad) {   // headphones over the ears
+      const ph = (x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, 7); fillInk(g, '#3e3e46', 0.009); g.beginPath(); g.arc(x, y, r * 0.5, 0, 7); fillInk(g, '#6a6a74', 0.005); };
+      if (sd) ph(-rx * 0.34, ry * 0.06, 0.05); else for (const s of [-1, 1]) ph(s * rx * (back ? 1.08 : 1.05), ry * 0.04, 0.05);
+    } else {
+      goggles(hb - 0.062, 0.05, 0.088);
+      if (sd) strap([[-rx * 0.24, ry * 0.36], [-rx * 0.06, ry * 0.62]], 0.016, shade(col, 0.8));
+      else if (!back) for (const s of [-1, 1]) strap([[s * rx * 1.0, ry * 0.4], [s * rx * 0.93, ry * 0.64]], 0.016, shade(col, 0.8));
+    }
+  } else if (kind === 'ushanka') {
+    // fur hat with ear flaps, cloth crown, fold-up fur front and a red star
+    const hb = by + 0.02;
+    if (sd) fur(sePts(-rx * 0.36, hb + 0.11, 0.07, 0.14, 3.2), col);   // flap over the ear, behind the eyes else for (const s of [-1, 1]) fur(sePts(s * rx * 1.06, hb + 0.11, 0.062, 0.14, 3.2), col);
+    const CR = sePts(sd ? -rx * 0.06 : 0, hb - 0.125, rx * (sd ? 1.04 : 0.98), 0.1, 3.6);
+    shape(of(CR), shade(col, 0.66)); brush(g, [-rx * 0.55, hb - 0.2], [0, hb - 0.235], [rx * 0.55, hb - 0.2], 0.001, 0.006, 0.001, SEAM);
+    fur(sePts(0, hb - 0.035, rx * (sd ? 1.16 : 1.15), 0.062, 3.4), col);
+    if (!back) star(sd ? rx * 0.98 : 0, hb - 0.04, 0.036, sd ? 0.5 : 1);
+  } else if (kind === 'furhat') {
+    // tall round white fur hat (Finnish), optional roundel badge (hatBand)
+    const hb = by + 0.015;
+    fur(sePts(sd ? -rx * 0.03 : 0, hb - 0.115, rx * (sd ? 1.14 : 1.1), 0.142, 2.6), col, 0.01, 0.6);
+    brush(g, [-rx * 0.9, hb - 0.05], [0, hb - 0.075], [rx * 0.9, hb - 0.05], 0.001, 0.007, 0.001, 'rgba(36,23,38,.25)');   // fold
+    if (band && !back) { const bx = sd ? rx * 1.02 : 0, sx = sd ? 0.5 : 1; g.beginPath(); ell(g, bx, hb - 0.11, 0.03 * sx, 0.03); fillInk(g, band, 0.006);
+      g.beginPath(); ell(g, bx, hb - 0.11, 0.016 * sx, 0.016); fillInk(g, '#f4f1ea', 0.004); g.beginPath(); ell(g, bx, hb - 0.11, 0.007 * sx, 0.007); g.fillStyle = band; g.fill(); }
+  } else if (kind === 'peaked') {
+    // officer's / conductor's peaked cap: band, wide crown with a raised front, gold badge, shiny black visor
+    const pb = by + 0.005, bc = band ?? shade(col, 0.55), GOLD = '#e2bc4a';
+    const C = sd ? () => { g.moveTo(-rx * 0.86, pb); g.lineTo(-rx * 0.9, pb - 0.06); g.quadraticCurveTo(-rx * 1.16, pb - 0.1, -rx * 1.06, pb - 0.14); g.quadraticCurveTo(0, pb - 0.17, rx * 1.0, pb - 0.24);
+        g.quadraticCurveTo(rx * 1.2, pb - 0.235, rx * 1.06, pb - 0.16); g.quadraticCurveTo(rx * 0.93, pb - 0.08, rx * 0.9, pb - 0.04); g.lineTo(rx * 0.88, pb); g.closePath(); }
+      : () => { g.moveTo(-rx * 0.84, pb - 0.04); g.quadraticCurveTo(-rx * 1.05, pb - 0.07, -rx * 1.27, pb - 0.13); g.quadraticCurveTo(-rx * 1.32, pb - 0.168, -rx * 1.1, pb - 0.178);
+        g.quadraticCurveTo(-rx * 0.5, pb - (back ? 0.19 : 0.2), 0, pb - (back ? 0.19 : 0.228)); g.quadraticCurveTo(rx * 0.5, pb - (back ? 0.19 : 0.2), rx * 1.1, pb - 0.178);
+        g.quadraticCurveTo(rx * 1.32, pb - 0.168, rx * 1.27, pb - 0.13); g.quadraticCurveTo(rx * 1.05, pb - 0.07, rx * 0.84, pb - 0.04); g.lineTo(rx * 0.84, pb + 0.004); g.lineTo(-rx * 0.84, pb + 0.004); g.closePath(); };
+    shape(C, col);
+    g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = bc; g.fillRect(-rx * 1.5, pb - 0.052, rx * 3, 0.06); brush(g, [-rx * 1.4, pb - 0.052], [0, pb - 0.054], [rx * 1.4, pb - 0.052], 0.002, 0.005, 0.002, SEAM);
+    brush(g, [-rx * 0.9, pb - 0.15], [-rx * 0.4, pb - 0.2], [rx * 0.1, pb - 0.205], 0.002, 0.01, 0.002, HI); g.restore();
+    g.beginPath(); C(); inkS(g);
+    if (!back) {
+      const bx = sd ? rx * 0.86 : 0, sx = sd ? 0.5 : 1;   // badge: wings + cockade
+      for (const s of sd ? [1] : [-1, 1]) brush(g, [bx, pb - 0.11], [bx + s * 0.03 * sx, pb - 0.13], [bx + s * 0.06 * sx, pb - 0.11], 0.004, 0.013, 0.002, GOLD);
+      g.beginPath(); ell(g, bx, pb - 0.112, 0.014 * sx, 0.016); fillInk(g, GOLD, 0.004);
+      g.beginPath(); ell(g, bx, pb - 0.026, 0.014 * sx, 0.014); fillInk(g, GOLD, 0.004);
+      const V = sd ? () => { g.moveTo(rx * 0.5, pb - 0.008); g.lineTo(rx * 1.44, pb + 0.045); g.quadraticCurveTo(rx * 1.0, pb + 0.052, rx * 0.5, pb + 0.03); g.closePath(); }
+        : () => { g.moveTo(-rx * 0.84, pb - 0.004); g.quadraticCurveTo(0, pb + 0.012, rx * 0.84, pb - 0.004); g.quadraticCurveTo(rx * 0.68, pb + 0.058, 0, pb + 0.064); g.quadraticCurveTo(-rx * 0.68, pb + 0.058, -rx * 0.84, pb - 0.004); g.closePath(); };
+      g.beginPath(); V(); fillInk(g, '#18171d');
+      brush(g, [sd ? rx * 0.7 : -rx * 0.5, pb + 0.022], [sd ? rx * 1.0 : -rx * 0.1, pb + (sd ? 0.025 : 0.038)], [sd ? rx * 1.25 : rx * 0.3, pb + (sd ? 0.035 : 0.034)], 0.002, 0.008, 0.001, 'rgba(255,255,255,.45)');
+    }
+  } else if (kind === 'engineer') {
+    // striped railway cap (hickory stripes), button, goggles on the crown, plain peak
+    const sc = band ?? '#f4f1ea';
+    inkUnder(g, capC, 0.6); g.beginPath(); capC(); g.fillStyle = col; g.fill();
+    g.save(); g.beginPath(); capC(); g.clip();
+    for (let i = -11; i <= 11; i++) { const x = i * 0.026; brush(g, [x * 0.5 + (sd ? rx * 0.1 : 0), by - 0.2], [x * 0.85 + (sd ? rx * 0.05 : 0), by - 0.1], [x * 1.05, by + 0.05], 0.004, 0.0055, 0.004, sc + 'dd'); }
+    g.restore();
+    g.beginPath(); capC(); inkS(g);
+    g.beginPath(); g.arc(sd ? rx * 0.1 : 0, by - 0.13, 0.016, 0, 7); fillInk(g, col, 0.006);
+    goggles(by - 0.05, 0.042, 0.078);
+    if (!back) { g.beginPath();
+      if (sd) { g.moveTo(rx * 0.2, by + 0.015); g.lineTo(rx * 1.5, by + 0.07); g.quadraticCurveTo(rx * 1.0, by + 0.075, rx * 0.25, by + 0.05); g.closePath(); }
+      else { g.moveTo(-rx * 0.8, by + 0.02); g.quadraticCurveTo(0, by - 0.005, rx * 0.8, by + 0.02); g.lineTo(rx * 0.66, by + 0.06); g.quadraticCurveTo(0, by + 0.09, -rx * 0.66, by + 0.06); g.closePath(); }
+      fillInk(g, shade(col, 0.78)); }
+  } else if (kind === 'beanie') {
+    // knit cap: ribbed dome, fold-up cuff, pompom (hatBand)
+    const lean = sd ? -rx * 0.12 : 0;
+    const D = () => { g.moveTo(-rx * 1.06, by + 0.0); g.bezierCurveTo(-rx * 1.12 + lean, by - 0.25, rx * 1.12 + lean, by - 0.25, rx * 1.06, by + 0.0); g.closePath(); };
+    shape(D, col);
+    g.save(); g.beginPath(); D(); g.clip(); for (let i = -6; i <= 6; i++) { const x = i * 0.04; brush(g, [x * 1.05, by], [x * 1.0 + lean * 0.5, by - 0.12], [x * 0.55 + lean, by - 0.19], 0.002, 0.006, 0.001, 'rgba(36,23,38,.22)'); }
+    brush(g, [-rx * 0.75, by - 0.1], [-rx * 0.6, by - 0.17], [-rx * 0.25, by - 0.19], 0.003, 0.012, 0.002, HI); g.restore();
+    const CF = () => { g.moveTo(-rx * 1.12, by - 0.045); g.quadraticCurveTo(0, by - 0.075, rx * 1.12, by - 0.045); g.quadraticCurveTo(rx * 1.16, by - 0.01, rx * 1.1, by + 0.03); g.quadraticCurveTo(0, by + 0.0, -rx * 1.1, by + 0.03); g.quadraticCurveTo(-rx * 1.16, by - 0.01, -rx * 1.12, by - 0.045); g.closePath(); };
+    shape(CF, shade(col, 0.9));
+    g.save(); g.beginPath(); CF(); g.clip(); for (let x = -rx * 1.1; x < rx * 1.1; x += 0.024) brush(g, [x, by - 0.06], [x, by - 0.02], [x, by + 0.03], 0.002, 0.005, 0.002, 'rgba(36,23,38,.3)'); g.restore();
+    fur(sePts(lean * 1.3, by - 0.205, 0.05, 0.048, 2), band ?? '#f4f1ea', 0.006);
+  } else if (kind === 'astronaut') {
+    // glass bubble round the whole head: an EMPTY ring (face stays visible), pale rim + white glints, white neck ring on the suit
+    const R = Math.max(rx, ry) * 1.32, cy = -ry * 0.04;
+    rawInk++; g.beginPath(); g.arc(0, cy, R - 0.011, 0, 7); g.lineWidth = 0.014; g.strokeStyle = '#d6ecf8'; g.stroke(); rawInk--;   // pale glass rim (plain)
+    g.beginPath(); g.arc(0, cy, R, 0, 7); g.lineWidth = OUT; g.strokeStyle = INK; g.stroke();                                         // ink ring (heavy lower right)
+    if (!back) { brush(g, [-R * 0.8, cy - R * 0.3], [-R * 0.74, cy - R * 0.72], [-R * 0.3, cy - R * 0.9], 0.006, 0.032, 0.004, '#ffffff');
+      brush(g, [-R * 0.62, cy - R * 0.3], [-R * 0.56, cy - R * 0.5], [-R * 0.42, cy - R * 0.62], 0.003, 0.014, 0.002, '#ffffff');
+      brush(g, [R * 0.46, cy - R * 0.8], [R * 0.64, cy - R * 0.68], [R * 0.76, cy - R * 0.5], 0.003, 0.016, 0.002, '#ffffff');
+      brush(g, [R * 0.82, cy + R * 0.12], [R * 0.84, cy + R * 0.26], [R * 0.78, cy + R * 0.38], 0.002, 0.008, 0.002, '#ffffffcc'); }
+    const CO = () => { g.moveTo(-R * 0.74, cy + R * 0.8); g.quadraticCurveTo(0, cy + R * 0.97, R * 0.74, cy + R * 0.8); g.quadraticCurveTo(R * 0.84, cy + R * 0.9, R * 0.78, cy + R * 1.0);
+      g.quadraticCurveTo(0, cy + R * 1.17, -R * 0.78, cy + R * 1.0); g.quadraticCurveTo(-R * 0.84, cy + R * 0.9, -R * 0.74, cy + R * 0.8); g.closePath(); };
+    shape(CO, col);
+    if (band) brush(g, [-R * 0.7, cy + R * 0.92], [0, cy + R * 1.06], [R * 0.7, cy + R * 0.92], 0.006, 0.014, 0.006, band);
+  }
 }
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------

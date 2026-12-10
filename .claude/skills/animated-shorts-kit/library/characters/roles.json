@@ -1,6 +1,6 @@
 {
   "_doc": "Words a narration uses for a person -> the cast id(s) that must play them (pipeline/casting.py). Whole words only (M12). 'one' = singular forms, 'many' = plural forms; a plural takes as many ids as the number said before it ('three robbers'), else the row's 'plural' (default 2; robbers 3, M10). 'crowd' rows (shoppers, workers, kids...) are enforced only when ONE is named: a plural crowd is the scene's extras. English rows match the English script; Hindi rows match the Roman captions and the Devanagari voice line. Ids must exist in CHARACTERS.md under the same language. Only unambiguous words: a word that could mean several people (boss in English, beta, ladki = girl or young woman, son) is left to the director. 'needs_article': words that are also verbs ('judge', 'cook') count only after the/a/his...",
-  "needs_article": {"en": ["judge", "cook", "guard", "nurse", "minister", "inspector", "officer"], "hi": []},
+  "needs_article": {"en": ["judge", "cook", "guard", "nurse", "minister", "inspector", "officer", "pilot"], "hi": []},
   "en": [
     {"one": ["robber", "thief", "burglar", "bandit", "crook", "outlaw", "mugger"], "many": ["robbers", "thieves", "burglars", "bandits", "crooks", "outlaws", "gang"], "ids": ["robber", "robber2", "robber3"], "plural": 3},
     {"one": ["cop", "policeman", "police officer", "sheriff", "constable"], "many": ["cops", "policemen", "police officers"], "ids": ["cop"]},
@@ -31,9 +31,9 @@
     {"one": ["widow"], "many": ["widows"], "ids": ["widow"]},
     {"one": ["grandma", "grandmother", "granny", "old woman", "old lady"], "many": ["grandmothers"], "ids": ["grandma"]},
     {"one": ["grandpa", "grandfather", "old man"], "many": ["grandfathers"], "ids": ["oldman"]},
-    {"one": ["boy", "schoolboy"], "many": ["boys", "schoolboys"], "ids": ["kid", "paperboy"]},
+    {"one": ["boy", "schoolboy"], "many": ["boys", "schoolboys"], "ids": ["kid", "paperboy", "kid_beanie"]},
     {"one": ["girl", "schoolgirl"], "many": ["girls", "schoolgirls"], "ids": ["girl"]},
-    {"one": ["kid", "child"], "many": ["kids", "children"], "ids": ["kid", "girl"], "crowd": true},
+    {"one": ["kid", "child"], "many": ["kids", "children"], "ids": ["kid", "girl", "kid_beanie"], "crowd": true},
     {"one": ["paperboy", "newsboy"], "many": ["paperboys"], "ids": ["paperboy"]},
     {"one": ["office worker", "employee", "salaryman"], "many": ["office workers", "employees"], "ids": ["salaryman"], "crowd": true},
     {"one": ["worker", "laborer", "labourer"], "many": ["workers", "laborers", "labourers"], "ids": ["man"], "crowd": true},
@@ -41,7 +41,7 @@
     {"one": ["shopkeeper", "store owner", "grocer", "merchant"], "many": ["shopkeepers", "merchants"], "ids": ["goldman"]},
     {"one": ["shopper", "customer"], "many": ["shoppers", "customers"], "ids": ["shopper", "shopper2", "woman"], "crowd": true},
     {"one": ["firefighter", "fireman"], "many": ["firefighters", "firemen"], "ids": ["firefighter"]},
-    {"one": ["soldier"], "many": ["soldiers", "troops"], "ids": ["soldier"]},
+    {"one": ["soldier", "infantryman", "rifleman"], "many": ["soldiers", "troops", "infantrymen", "riflemen"], "ids": ["ww2_soldier_green", "soldier", "ww2_soldier"]},
     {"one": ["mailman", "postman", "mail carrier"], "many": ["mailmen", "postmen"], "ids": ["mailman"]},
     {"one": ["accountant", "auditor", "bookkeeper"], "many": ["accountants", "auditors"], "ids": ["accountant"]},
     {"one": ["mayor", "politician", "senator"], "many": ["politicians", "senators"], "ids": ["mayor"]},
@@ -52,7 +52,17 @@
     {"one": ["librarian"], "many": ["librarians"], "ids": ["librarian"]},
     {"one": ["guard", "security guard", "bodyguard", "watchman"], "many": ["guards", "bodyguards"], "ids": ["guard"]},
     {"one": ["bartender", "barman"], "many": ["bartenders"], "ids": ["bartender"]},
-    {"one": ["taxi driver", "cab driver", "cabbie"], "many": ["taxi drivers", "cab drivers"], "ids": ["taxi_driver"]}
+    {"one": ["taxi driver", "cab driver", "cabbie"], "many": ["taxi drivers", "cab drivers"], "ids": ["taxi_driver"]},
+    {"one": ["tank crew", "tank commander", "tank driver", "tank gunner", "tankman"], "many": ["tank crews", "tankmen"], "ids": ["tank_crew"]},
+    {"one": ["officer", "colonel", "lieutenant", "commander", "commandant"], "many": ["officers", "colonels", "lieutenants", "commanders"], "ids": ["officer"]},
+    {"one": ["soviet soldier", "red army soldier", "russian soldier"], "many": ["soviet soldiers", "red army soldiers", "russian soldiers"], "ids": ["soviet_soldier"]},
+    {"one": ["sniper", "finnish soldier", "ski trooper", "marksman"], "many": ["snipers", "finnish soldiers", "ski troopers"], "ids": ["finn_sniper"]},
+    {"one": ["pilot", "aviator", "airman", "flying ace", "fighter pilot"], "many": ["pilots", "aviators", "airmen"], "ids": ["pilot"]},
+    {"one": ["train driver", "engine driver", "locomotive driver", "railroad engineer", "railway engineer", "stoker"], "many": ["train drivers", "engine drivers"], "ids": ["train_driver"]},
+    {"one": ["conductor", "ticket collector", "ticket inspector", "stationmaster", "station master"], "many": ["conductors", "ticket collectors"], "ids": ["conductor"]},
+    {"one": ["prisoner of war", "prisoner", "captive"], "many": ["prisoners of war", "prisoners", "captives"], "ids": ["pow"]},
+    {"one": ["prison guard", "camp guard", "border guard", "sentry", "sentinel", "jailer"], "many": ["prison guards", "camp guards", "border guards", "sentries", "jailers"], "ids": ["camp_guard"]},
+    {"one": ["astronaut", "cosmonaut", "spaceman"], "many": ["astronauts", "cosmonauts", "spacemen"], "ids": ["astronaut"]}
   ],
   "hi": [
     {"one": ["chaiwala", "chai wala", "chaiwale", "chai wale", "चायवाला", "चायवाले", "चाय वाला"], "many": [], "ids": ["chaiwala"]},

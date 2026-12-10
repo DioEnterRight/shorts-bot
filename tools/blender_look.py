@@ -5,12 +5,14 @@ the kit (engine/render/sceneDump.tsx -> scene.glb + scene.json: camera, lights, 
 camera and the same light rig, so a Remotion still and a Blender still of the same frame can be compared side by side.
 Drawn people stay flat unlit cards (M01/M02); only the world is shaded by Blender.
 
-  blender -b -P tools/blender_look.py -- --dump DIR --out OUT.png [--engine eevee|cycles] [--shade toon|pbr]
+  blender -b -P tools/blender_look.py -- --dump DIR --out OUT.png [--engine eevee|cycles] [--shade auto|toon|pbr]
          [--samples 32] [--percent 100] [--exposure 0] [--ink] [--repeat 1]
 
 Blender renders linear light (Standard, no look) to a float EXR; the kit's own tone curve (scene.json gl: three.js
 ACESFilmicToneMapping, copied from three's tonemapping_pars_fragment) and the sRGB encode are applied here, so the two
 renderers are judged through the same curve. --repeat N renders N times and reports each (the first one compiles shaders).
+--shade auto (default): a reel plan's dump (scene.json style "reel") renders pbr, any other toon. pbr keeps the kit's
+own materials (reel PBR, clearcoat, metal) and lights them with the plan's HDRI too (scene.json env, look/reelEnv).
 """
 
 import argparse
@@ -24,6 +26,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
+KIT_HDRI = pathlib.Path(__file__).resolve().parents[1] / ".claude/skills/animated-shorts-kit/code/public/textures/hdri"
 INK = (0.0273, 0.0091, 0.0194)  # the kit's ink #241726 (linear)
 Y_UP_TO_Z_UP = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))  # the glTF importer's axis change
 
@@ -36,7 +39,7 @@ def args():
     p.add_argument("--exr-dir", default="", help="renderer: where f<frame>.exr (linear, half float) go")
     p.add_argument("--clean", action="store_true", help="renderer: delete each dump once its frame is rendered")
     p.add_argument("--engine", default="eevee")
-    p.add_argument("--shade", default="toon")
+    p.add_argument("--shade", default="auto", choices=["auto", "toon", "pbr"])
     p.add_argument("--samples", type=int, default=32)
     p.add_argument("--percent", type=int, default=100)
     p.add_argument("--exposure", type=float, default=0.0)
@@ -135,7 +138,37 @@ def light(kind, name, loc, energy, color, aim=None, **kw):
     return o
 
 
+_SUN_AZ = {}
+
+
+def shade_for(shade, side):
+    """--shade auto: a reel plan's dump (sidecar style "reel") -> pbr, any other -> toon; toon / pbr as given"""
+    return shade if shade != "auto" else ("pbr" if side.get("style") == "reel" else "toon")
+
+
+def hdri(nt, env, key_az):
+    """the reel HDRI as a world Background (look/reelEnv): same file, same strength, turned about the vertical so its
+    sun sits on the kit's key light (key_az = the key's azimuth in Blender, radians) -> the Background node"""
+    img = bpy.data.images.load(str(KIT_HDRI / f"{env['hdri']}.hdr"), check_existing=True)
+    if env["hdri"] not in _SUN_AZ:  # the brightest texel of the upper half = the sun, like reelEnv.sunAzimuth
+        w, h = img.size
+        px = np.empty(w * h * 4, np.float32)
+        img.pixels.foreach_get(px)
+        lum = (px.reshape(h, w, 4)[h // 2 :, :, :3] @ np.array([0.2126, 0.7152, 0.0722], np.float32)).max(axis=0)
+        _SUN_AZ[env["hdri"]] = (0.5 - int(lum.argmax()) / w) * 2 * math.pi  # Blender equirect: u = 0.5 - atan2(y, x) / 2pi
+    tc, mp, tex, bg = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeMapping", "ShaderNodeTexEnvironment", "ShaderNodeBackground"))
+    mp.inputs["Rotation"].default_value[2] = _SUN_AZ[env["hdri"]] - key_az  # the Mapping turns the lookup: world az = tex az - rot
+    tex.image = img
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = float(env["intensity"])
+    return bg
+
+
 def build(a, side, glb):
+    shade = shade_for(a.shade, side)
+    reel = side.get("style") == "reel"
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=str(glb))
@@ -147,9 +180,9 @@ def build(a, side, glb):
             continue
         if hasattr(m, "surface_render_method"):
             m.surface_render_method = "DITHERED"
-        if a.shade == "toon" and not is_unlit(m):
+        if shade == "toon" and not is_unlit(m):
             toon(m)
-        elif a.shade == "pbr" and not is_unlit(m):
+        elif shade == "pbr" and not reel and not is_unlit(m):  # look test on a kit plan: toon-ish matte; reel: as made
             b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
             if b:
                 b.inputs["Roughness"].default_value = max(0.6, b.inputs["Roughness"].default_value)
@@ -165,7 +198,7 @@ def build(a, side, glb):
     sc.camera = cam
     # light rig from the kit (look/look.ts LOOK_LIGHTS): three.js physical units -> Blender (sun W/m2 = lux-like I,
     # point W = 4 pi I, ambient / hemisphere = world radiance I / pi)
-    amb, sky, ground = (0, 0, 0), (0, 0, 0), (0, 0, 0)
+    amb, sky, ground, key = (0, 0, 0), (0, 0, 0), (0, 0, 0), None
     for i, L in enumerate(side["lights"]):
         col = lin(L["color"])
         if L["type"] == "AmbientLight":
@@ -175,6 +208,8 @@ def build(a, side, glb):
             ground = tuple(x * L["intensity"] / math.pi for x in lin(L["ground"]))
         elif L["type"] == "DirectionalLight":
             o = light("SUN", f"sun{i}", v3(L["pos"]), L["intensity"], col, v3(L["target"]), angle=math.radians(2.5 if L["shadow"] else 8))
+            if L["shadow"] and key is None:  # the key light (the one sun with shadows)
+                key = v3(L["pos"]) - v3(L["target"])
             o.data.use_shadow = bool(L["shadow"])
         elif L["type"] == "PointLight":
             o = light("POINT", f"lamp{i}", v3(L["pos"]), 4 * math.pi * L["intensity"], col, shadow_soft_size=0.25)
@@ -197,10 +232,16 @@ def build(a, side, glb):
     nt.links.new(mr.outputs[0], hemi.inputs[0])
     lit, seen = nt.nodes.new("ShaderNodeBackground"), nt.nodes.new("ShaderNodeBackground")
     nt.links.new(hemi.outputs[2], lit.inputs[0])
+    light_out = lit.outputs[0]
+    if shade == "pbr" and side.get("env"):  # reel: the HDRI adds its sky light and reflections, like scene.environment
+        add = nt.nodes.new("ShaderNodeAddShader")
+        nt.links.new(lit.outputs[0], add.inputs[0])
+        nt.links.new(hdri(nt, side["env"], math.atan2(key.y, key.x) if key else 0.0).outputs[0], add.inputs[1])
+        light_out = add.outputs[0]
     seen.inputs[0].default_value = (*lin(side["background"] or "#4a86d8"), 1)
     lp, mix, out = nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeOutputWorld")
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
-    nt.links.new(lit.outputs[0], mix.inputs[1])
+    nt.links.new(light_out, mix.inputs[1])
     nt.links.new(seen.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs[0])
     # fog: the kit's linear fog via the mist pass in the compositor
@@ -340,7 +381,7 @@ def main():
     setup = round(time.perf_counter() - t0, 1)
     rep = {
         "engine": sc.render.engine,
-        "shade": a.shade,
+        "shade": shade_for(a.shade, side),
         "ink": a.ink,
         "samples": a.samples,
         "blender": bpy.app.version_string,

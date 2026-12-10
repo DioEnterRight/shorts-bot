@@ -25,6 +25,10 @@ the measured reference numbers, the DO / DO NOT rules and the JSON templates for
 | `references/10_JUDGE.md` | The judge brief + its JSON reply | Scoring a preview |
 | `references/12_TOOLS.md` | Free tools and packs in use / worth trying | Upgrading the kit |
 | `references/13_REFERENCE_BLUEPRINT.md` | The 4 reference Shorts measured: 36 testable rules (R1-R36), gap table, asset list | Directing, judging, upgrading the look |
+| `references/14_REEL_LOOK.md` | The 2026-12 REEL look (15 reels): scene types + light, camera grammar, props, characters, VFX | Making a reel-style video |
+| `brains/` | The 4 reel skills: `free-en`, `free-hi` (strict: closed lists, numbers, template) and `claude-en`, `claude-hi` (principles + gates) | Writing / directing a reel video (free models vs Claude) |
+| `library/assets/` | The Blender library index (`LIBRARY.md` by scene type, `ASSETS.json`) | Building a reel set |
+| `blender/` | Blender generators of the library (headless or Blender MCP), register + QA | Adding / improving 3D models |
 | `library/characters/` | The cast | Casting |
 | `library/environments/` | Places (`places.json`), props (`things.json`, KayKit `MODELS.md`), named spots, palette | Building the set |
 | `library/style_spec.json` | Measured look of the reference reels | Checking a render |
@@ -44,3 +48,7 @@ the measured reference numbers, the DO / DO NOT rules and the JSON templates for
 2. The picture shows what the narrator says, where it says it, with the right number of people and the named object.
 3. Code checks first (validators, gates, `validate_render.py`); the judge model only judges what code cannot see.
 4. The user is the final judge.
+5. Models are real (`blender/PARTS.md`): interiors behind real openings, every movable part a pivoted part (doors, lids,
+   hatches), and they animate like the real thing (props `act`: drive, aim, open, spin). A model the library lacks is
+   logged first (`data/missing_models.jsonl` / `library/assets/MISSING.jsonl`), then made (props `make`, or a Blender
+   generator in a Claude session). Claude has wide freedom; free models follow the stricter rules in `brains/free-*`.

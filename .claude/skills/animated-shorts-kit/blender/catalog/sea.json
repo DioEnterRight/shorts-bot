@@ -1,0 +1,227 @@
+[
+ {
+  "name": "blend/boat_row_white",
+  "file": "blend/sea/boat_row_white.glb",
+  "family": "sea",
+  "size": [
+   4.52,
+   0.77,
+   3.83
+  ],
+  "tris": 14052,
+  "kb": 195.8,
+  "thing": "boat",
+  "what": "small white rowing boat with oars",
+  "tags": [
+   "day",
+   "sea",
+   "harbour"
+  ],
+  "hand": false,
+  "words": [
+   "boat",
+   "boats",
+   "naav",
+   "fishing",
+   "boat",
+   "row",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/boat_row_red",
+  "file": "blend/sea/boat_row_red.glb",
+  "family": "sea",
+  "size": [
+   4.52,
+   0.77,
+   3.83
+  ],
+  "tris": 17172,
+  "kb": 257.1,
+  "thing": "boat",
+  "what": "red rowing boat",
+  "tags": [
+   "day",
+   "lake",
+   "sea"
+  ],
+  "hand": false,
+  "words": [
+   "boat",
+   "boats",
+   "naav",
+   "fishing",
+   "boat",
+   "row",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/boat_fishing_blue",
+  "file": "blend/sea/boat_fishing_blue.glb",
+  "family": "sea",
+  "size": [
+   7.06,
+   2.98,
+   2.5
+  ],
+  "tris": 43610,
+  "kb": 522.1,
+  "thing": "boat",
+  "what": "blue fishing boat with a little wheelhouse",
+  "tags": [
+   "day",
+   "sea",
+   "harbour",
+   "golden"
+  ],
+  "hand": false,
+  "words": [
+   "boat",
+   "boats",
+   "naav",
+   "fishing",
+   "boat",
+   "fishing",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/boat_fishing_green",
+  "file": "blend/sea/boat_fishing_green.glb",
+  "family": "sea",
+  "size": [
+   7.06,
+   2.98,
+   2.5
+  ],
+  "tris": 44414,
+  "kb": 538.6,
+  "thing": "boat",
+  "what": "green fishing boat",
+  "tags": [
+   "day",
+   "sea"
+  ],
+  "hand": false,
+  "words": [
+   "boat",
+   "boats",
+   "naav",
+   "fishing",
+   "boat",
+   "fishing",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/warship_grey",
+  "file": "blend/sea/warship_grey.glb",
+  "family": "sea",
+  "size": [
+   18.77,
+   7.0,
+   2.76
+  ],
+  "tris": 54084,
+  "kb": 657.4,
+  "thing": "warship",
+  "what": "grey navy ship with two gun turrets",
+  "tags": [
+   "sea",
+   "day",
+   "fleet"
+  ],
+  "hand": false,
+  "words": [
+   "ship",
+   "warship",
+   "navy",
+   "destroyer",
+   "fleet",
+   "warship",
+   "grey"
+  ]
+ },
+ {
+  "name": "blend/warship_dark",
+  "file": "blend/sea/warship_dark.glb",
+  "family": "sea",
+  "size": [
+   18.77,
+   7.0,
+   2.76
+  ],
+  "tris": 52884,
+  "kb": 635.3,
+  "thing": "warship",
+  "what": "dark grey destroyer",
+  "tags": [
+   "sea",
+   "dusk",
+   "night",
+   "fleet"
+  ],
+  "hand": false,
+  "words": [
+   "ship",
+   "warship",
+   "navy",
+   "destroyer",
+   "fleet",
+   "warship",
+   "dark"
+  ]
+ },
+ {
+  "name": "blend/buoy_red",
+  "file": "blend/sea/buoy_red.glb",
+  "family": "sea",
+  "size": [
+   1.01,
+   2.18,
+   0.91
+  ],
+  "tris": 7920,
+  "kb": 98.6,
+  "thing": "buoy",
+  "what": "red buoy with a little yellow flag",
+  "tags": [
+   "sea",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "buoy",
+   "marker",
+   "buoy",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/buoy_yellow",
+  "file": "blend/sea/buoy_yellow.glb",
+  "family": "sea",
+  "size": [
+   1.01,
+   2.18,
+   0.91
+  ],
+  "tris": 7792,
+  "kb": 97.1,
+  "thing": "buoy",
+  "what": "yellow marker buoy",
+  "tags": [
+   "sea",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "buoy",
+   "marker",
+   "buoy",
+   "yellow"
+  ]
+ }
+]

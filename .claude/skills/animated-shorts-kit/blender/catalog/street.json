@@ -1,0 +1,652 @@
+[
+ {
+  "name": "blend/lamp_post_iron",
+  "file": "blend/street/lamp_post_iron.glb",
+  "family": "street",
+  "size": [
+   0.62,
+   4.9,
+   0.6
+  ],
+  "tris": 6234,
+  "kb": 61.9,
+  "thing": "lamp",
+  "what": "classic iron street lamp, warm glow",
+  "tags": [
+   "night",
+   "town",
+   "street",
+   "dusk"
+  ],
+  "hand": false,
+  "words": [
+   "lamp",
+   "street light",
+   "lamppost",
+   "lamp",
+   "post",
+   "iron"
+  ]
+ },
+ {
+  "name": "blend/lamp_post_green",
+  "file": "blend/street/lamp_post_green.glb",
+  "family": "street",
+  "size": [
+   0.62,
+   4.9,
+   0.6
+  ],
+  "tris": 6234,
+  "kb": 61.8,
+  "thing": "lamp",
+  "what": "green park lamp post",
+  "tags": [
+   "day",
+   "park",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "lamp",
+   "street light",
+   "lamppost",
+   "lamp",
+   "post",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/telegraph_pole",
+  "file": "blend/street/telegraph_pole.glb",
+  "family": "street",
+  "size": [
+   2.21,
+   8.0,
+   0.29
+  ],
+  "tris": 8586,
+  "kb": 91.3,
+  "thing": "telegraph",
+  "what": "wooden telegraph pole with two cross-arms",
+  "tags": [
+   "day",
+   "countryside",
+   "railway",
+   "border"
+  ],
+  "hand": false,
+  "words": [
+   "pole",
+   "telegraph",
+   "wires",
+   "telegraph",
+   "pole"
+  ]
+ },
+ {
+  "name": "blend/traffic_light_red",
+  "file": "blend/street/traffic_light_red.glb",
+  "family": "street",
+  "size": [
+   0.38,
+   4.09,
+   0.34
+  ],
+  "tris": 4116,
+  "kb": 56.9,
+  "thing": "traffic",
+  "what": "traffic light on red",
+  "tags": [
+   "city",
+   "town",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "traffic light",
+   "signal",
+   "traffic",
+   "light",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/traffic_light_green",
+  "file": "blend/street/traffic_light_green.glb",
+  "family": "street",
+  "size": [
+   0.38,
+   4.09,
+   0.34
+  ],
+  "tris": 4116,
+  "kb": 57.0,
+  "thing": "traffic",
+  "what": "traffic light on green",
+  "tags": [
+   "city",
+   "town",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "traffic light",
+   "signal",
+   "traffic",
+   "light",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/bench_wood",
+  "file": "blend/street/bench_wood.glb",
+  "family": "street",
+  "size": [
+   1.8,
+   0.94,
+   0.59
+  ],
+  "tris": 4036,
+  "kb": 48.9,
+  "thing": "bench",
+  "what": "wooden park bench, iron legs",
+  "tags": [
+   "day",
+   "park",
+   "station",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "bench",
+   "bench",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/bench_green",
+  "file": "blend/street/bench_green.glb",
+  "family": "street",
+  "size": [
+   1.8,
+   0.94,
+   0.59
+  ],
+  "tris": 3952,
+  "kb": 45.1,
+  "thing": "bench",
+  "what": "green station bench",
+  "tags": [
+   "day",
+   "station"
+  ],
+  "hand": false,
+  "words": [
+   "bench",
+   "bench",
+   "green"
+  ]
+ },
+ {
+  "name": "blend/border_barrier_red",
+  "file": "blend/street/border_barrier_red.glb",
+  "family": "street",
+  "size": [
+   4.6,
+   1.12,
+   0.32
+  ],
+  "tris": 3758,
+  "kb": 54.0,
+  "thing": "border",
+  "what": "red and white striped border boom barrier",
+  "tags": [
+   "border",
+   "day",
+   "checkpoint"
+  ],
+  "hand": false,
+  "words": [
+   "barrier",
+   "border",
+   "checkpoint",
+   "boom",
+   "border",
+   "barrier",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/border_barrier_black",
+  "file": "blend/street/border_barrier_black.glb",
+  "family": "street",
+  "size": [
+   4.6,
+   1.12,
+   0.32
+  ],
+  "tris": 3758,
+  "kb": 54.0,
+  "thing": "border",
+  "what": "black and white boom barrier",
+  "tags": [
+   "border",
+   "rail"
+  ],
+  "hand": false,
+  "words": [
+   "barrier",
+   "border",
+   "checkpoint",
+   "boom",
+   "border",
+   "barrier",
+   "black"
+  ]
+ },
+ {
+  "name": "blend/flag_czech",
+  "file": "blend/street/flag_czech.glb",
+  "family": "street",
+  "size": [
+   2.01,
+   6.14,
+   0.2
+  ],
+  "tris": 4184,
+  "kb": 43.0,
+  "thing": "flag",
+  "what": "flag pole with the Czech flag (white-red with a blue wedge)",
+  "tags": [
+   "border",
+   "day"
+  ],
+  "hand": false,
+  "words": [
+   "flag",
+   "jhanda",
+   "flag",
+   "czech"
+  ]
+ },
+ {
+  "name": "blend/flag_tricolour_v",
+  "file": "blend/street/flag_tricolour_v.glb",
+  "family": "street",
+  "size": [
+   2.01,
+   6.14,
+   0.2
+  ],
+  "tris": 4176,
+  "kb": 42.4,
+  "thing": "flag",
+  "what": "flag pole, blue-white-red vertical tricolour",
+  "tags": [
+   "day",
+   "france"
+  ],
+  "hand": false,
+  "words": [
+   "flag",
+   "jhanda",
+   "flag",
+   "tricolour"
+  ]
+ },
+ {
+  "name": "blend/flag_tricolour_h",
+  "file": "blend/street/flag_tricolour_h.glb",
+  "family": "street",
+  "size": [
+   2.01,
+   6.14,
+   0.2
+  ],
+  "tris": 4272,
+  "kb": 43.6,
+  "thing": "flag",
+  "what": "flag pole, red-white-blue horizontal flag",
+  "tags": [
+   "day",
+   "netherlands"
+  ],
+  "hand": false,
+  "words": [
+   "flag",
+   "jhanda",
+   "flag",
+   "tricolour"
+  ]
+ },
+ {
+  "name": "blend/flag_saffron",
+  "file": "blend/street/flag_saffron.glb",
+  "family": "street",
+  "size": [
+   2.01,
+   6.14,
+   0.2
+  ],
+  "tris": 6124,
+  "kb": 57.6,
+  "thing": "flag",
+  "what": "flag pole, saffron-white-green flag",
+  "tags": [
+   "day",
+   "india"
+  ],
+  "hand": false,
+  "words": [
+   "flag",
+   "jhanda",
+   "flag",
+   "saffron"
+  ]
+ },
+ {
+  "name": "blend/fence_picket_white",
+  "file": "blend/street/fence_picket_white.glb",
+  "family": "street",
+  "size": [
+   5.01,
+   1.07,
+   0.09
+  ],
+  "tris": 4056,
+  "kb": 42.2,
+  "thing": "fence",
+  "what": "white picket fence, 5 m",
+  "tags": [
+   "day",
+   "town",
+   "garden"
+  ],
+  "hand": false,
+  "words": [
+   "fence",
+   "wire",
+   "barbed wire",
+   "fence",
+   "picket",
+   "white"
+  ]
+ },
+ {
+  "name": "blend/fence_rail_wood",
+  "file": "blend/street/fence_rail_wood.glb",
+  "family": "street",
+  "size": [
+   5.06,
+   1.2,
+   0.15
+  ],
+  "tris": 2016,
+  "kb": 38.9,
+  "thing": "fence",
+  "what": "wooden rail fence, 5 m",
+  "tags": [
+   "day",
+   "farm",
+   "countryside"
+  ],
+  "hand": false,
+  "words": [
+   "fence",
+   "wire",
+   "barbed wire",
+   "fence",
+   "rail",
+   "wood"
+  ]
+ },
+ {
+  "name": "blend/fence_barbed",
+  "file": "blend/street/fence_barbed.glb",
+  "family": "street",
+  "size": [
+   5.01,
+   1.79,
+   0.13
+  ],
+  "tris": 18716,
+  "kb": 329.2,
+  "thing": "fence",
+  "what": "barbed wire fence on wooden posts, 5 m",
+  "tags": [
+   "camp",
+   "border",
+   "trench",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "fence",
+   "wire",
+   "barbed wire",
+   "fence",
+   "barbed"
+  ]
+ },
+ {
+  "name": "blend/rail_track",
+  "file": "blend/street/rail_track.glb",
+  "family": "street",
+  "size": [
+   8.1,
+   0.42,
+   4.2
+  ],
+  "tris": 18148,
+  "kb": 515.2,
+  "thing": "rail",
+  "what": "railway track segment 8 m, sleepers on ballast",
+  "tags": [
+   "day",
+   "railway",
+   "countryside"
+  ],
+  "hand": false,
+  "words": [
+   "track",
+   "tracks",
+   "railway",
+   "rail",
+   "signal",
+   "rail",
+   "track"
+  ]
+ },
+ {
+  "name": "blend/rail_track_snow",
+  "file": "blend/street/rail_track_snow.glb",
+  "family": "street",
+  "size": [
+   9.0,
+   0.42,
+   4.52
+  ],
+  "tris": 21988,
+  "kb": 547.1,
+  "thing": "rail",
+  "what": "snowy railway track segment 8 m",
+  "tags": [
+   "snow",
+   "winter",
+   "railway"
+  ],
+  "hand": false,
+  "words": [
+   "track",
+   "tracks",
+   "railway",
+   "rail",
+   "signal",
+   "rail",
+   "track",
+   "snow"
+  ]
+ },
+ {
+  "name": "blend/rail_signal",
+  "file": "blend/street/rail_signal.glb",
+  "family": "street",
+  "size": [
+   1.35,
+   5.0,
+   0.21
+  ],
+  "tris": 2440,
+  "kb": 36.5,
+  "thing": "rail",
+  "what": "railway semaphore signal with green light",
+  "tags": [
+   "railway",
+   "day",
+   "night"
+  ],
+  "hand": false,
+  "words": [
+   "track",
+   "tracks",
+   "railway",
+   "rail",
+   "signal",
+   "rail",
+   "signal"
+  ]
+ },
+ {
+  "name": "blend/mailbox_red",
+  "file": "blend/street/mailbox_red.glb",
+  "family": "street",
+  "size": [
+   0.48,
+   1.63,
+   0.38
+  ],
+  "tris": 3110,
+  "kb": 41.2,
+  "thing": "mailbox",
+  "what": "red mailbox on a post",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "mailbox",
+   "letter box",
+   "post",
+   "mailbox",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/mailbox_blue",
+  "file": "blend/street/mailbox_blue.glb",
+  "family": "street",
+  "size": [
+   0.48,
+   1.63,
+   0.38
+  ],
+  "tris": 3110,
+  "kb": 41.2,
+  "thing": "mailbox",
+  "what": "blue mailbox on a post",
+  "tags": [
+   "day",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "mailbox",
+   "letter box",
+   "post",
+   "mailbox",
+   "blue"
+  ]
+ },
+ {
+  "name": "blend/hydrant_red",
+  "file": "blend/street/hydrant_red.glb",
+  "family": "street",
+  "size": [
+   0.43,
+   0.78,
+   0.43
+  ],
+  "tris": 5950,
+  "kb": 77.1,
+  "thing": "hydrant",
+  "what": "red fire hydrant",
+  "tags": [
+   "day",
+   "city",
+   "town"
+  ],
+  "hand": false,
+  "words": [
+   "hydrant",
+   "hydrant",
+   "red"
+  ]
+ },
+ {
+  "name": "blend/bunting_party",
+  "file": "blend/street/bunting_party.glb",
+  "family": "street",
+  "size": [
+   6.05,
+   0.47,
+   0.11
+  ],
+  "tris": 4062,
+  "kb": 39.5,
+  "thing": "bunting",
+  "what": "string of triangle party flags 6 m",
+  "tags": [
+   "day",
+   "race",
+   "fair",
+   "festival"
+  ],
+  "hand": false,
+  "words": [
+   "flags",
+   "bunting",
+   "decorations",
+   "bunting",
+   "party"
+  ]
+ },
+ {
+  "name": "blend/bunting_india",
+  "file": "blend/street/bunting_india.glb",
+  "family": "street",
+  "size": [
+   6.05,
+   0.47,
+   0.11
+  ],
+  "tris": 4062,
+  "kb": 39.2,
+  "thing": "bunting",
+  "what": "saffron-white-green bunting 6 m",
+  "tags": [
+   "day",
+   "festival",
+   "india"
+  ],
+  "hand": false,
+  "words": [
+   "flags",
+   "bunting",
+   "decorations",
+   "bunting",
+   "india"
+  ]
+ }
+]
