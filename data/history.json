@@ -5158,12 +5158,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261210-051436-en-first-offer-anchoring-in-hag",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T07:07+05:30",
       "slot": "2026-12-10 09:36",
       "ig_media_id": "18139677979681821",
       "ig_link": "https://www.instagram.com/reel/DgwQnv8CyNL/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "L-aC6lwjCZ0",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T10:00+05:30"
     },
     {
       "id": "20261210-075548-en-the-endowment-effect-and-the",
