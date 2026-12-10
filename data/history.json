@@ -914,7 +914,8 @@
       "ig_state": "posted",
       "yt_attempts": 2,
       "yt_state": "manual_notified",
-      "published_at": "2026-11-26T17:02+05:30"
+      "published_at": "2026-11-26T17:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-144444-en-hetty-green-and-the-panic-of",
@@ -5234,12 +5235,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261210-125524-en-why-a-healthy-bank-can-colla",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T14:25+05:30",
       "slot": "2026-12-10 16:48",
       "ig_media_id": "18422694769085485",
       "ig_link": "https://www.instagram.com/reel/DgxCOzKuncd/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "XFm-oh65MC4",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T17:13+05:30"
     },
     {
       "id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
