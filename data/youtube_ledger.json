@@ -853,6 +853,12 @@
       "video_id": "P9p8rnQHnKE",
       "local_id": "20261210-075548-en-the-endowment-effect-and-the",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-10T09:42:48+00:00",
+      "video_id": "UjjFCnvaVWE",
+      "local_id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1323,6 +1329,10 @@
     {
       "ts": "2026-12-10T07:07:13+00:00",
       "local_id": "20261210-075548-en-the-endowment-effect-and-the"
+    },
+    {
+      "ts": "2026-12-10T09:42:48+00:00",
+      "local_id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane"
     }
   ],
   "attempts": [
@@ -1910,6 +1920,11 @@
       "ts": "2026-12-10T07:07:13+00:00",
       "local_id": "20261210-075548-en-the-endowment-effect-and-the",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-10T09:42:48+00:00",
+      "local_id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2190,5 +2205,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-10T09:30:52+00:00"
+  "last_reconcile": "2026-12-10T09:42:48+00:00"
 }
