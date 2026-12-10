@@ -5124,12 +5124,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261210-025525-en-sunk-cost-fallacy-at-the-cin",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T05:11+05:30",
       "slot": "2026-12-10 07:12",
       "ig_media_id": "18113224052187033",
       "ig_link": "https://www.instagram.com/reel/DgwBd5wBQ4S/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "KIv-PxLtK3Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T08:02+05:30"
     },
     {
       "id": "20261210-051436-en-first-offer-anchoring-in-hag",
