@@ -5365,12 +5365,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261210-191950-en-why-free-trials-ask-for-your",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-10T21:37+05:30",
       "slot": "2026-12-11 00:00",
       "ig_media_id": "17893253007620806",
       "ig_link": "https://www.instagram.com/reel/DgxzendBAxS/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "0MBuZXqYNns",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T00:51+05:30"
     },
     {
       "id": "20261210-213930-en-bank-toasters-and-regulation",
