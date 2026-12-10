@@ -5270,6 +5270,32 @@
       "tag": "vid-20261210-142737-en-gym-memberships-vs-pay-per-v",
       "status": "queued",
       "created": "2026-12-10T16:08+05:30"
+    },
+    {
+      "id": "20261210-161022-hi-orange-peel-business-from-ju",
+      "title": "Santre ke chhilke se ₹24,000 🍊",
+      "topic": "Orange peel business from juice stalls",
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "duration": 61.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261210-161022-hi-orange-peel-business-from-ju",
+      "status": "queued",
+      "created": "2026-12-10T17:29+05:30"
     }
   ],
   "version": 2,

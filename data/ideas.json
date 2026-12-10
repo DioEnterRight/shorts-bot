@@ -2631,6 +2631,24 @@
       "video_id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
       "status": "produced",
       "created": "2026-12-10T16:08+05:30"
+    },
+    {
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
+      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261210-161022-hi-orange-peel-business-from-ju",
+      "status": "produced",
+      "created": "2026-12-10T17:29+05:30"
     }
   ],
   "backlog": [
@@ -2963,63 +2981,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
-      "title": "Santre ke Chhilke Wali 🍊",
-      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
-      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
-      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
-      "why_care": "Orange season is on, and peels are thrown out of every juice stall.",
-      "payoff": "जिसने कहा था 'कूड़ा उठाएगा', उसी की दुकान से अब छिलके का पाउडर जाता है।",
-      "visual_moments": [
-        "Peels piled outside a juice stall",
-        "Rooftop sheets of drying orange peel",
-        "Herbal-shop shelf filling with packs"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 250,
-            "unit": "kg dried peel",
-            "unit_price": 120,
-            "amount": 30000,
-            "seller": "hero",
-            "buyer": "herbal and ayurvedic shops"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "sacks, labour, transport"
-          }
-        ],
-        "net": 24000,
-        "context": []
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
     },
     {
       "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
