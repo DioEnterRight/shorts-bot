@@ -1,0 +1,1166 @@
+{
+ "id": "v06",
+ "segments": [
+  {
+   "i": 1,
+   "t": 2.05,
+   "size": "ECU",
+   "angle": "low",
+   "height_m_est": 0.4,
+   "lens_mm_est": 50,
+   "move": "slow-motion brass casing tumbles past the lens, then a fast pull-back down the rifle bolt to the prone sniper",
+   "speed": "fast",
+   "focus": "the ejected casing, then the rifle bolt",
+   "dof": "shallow",
+   "motion_blur": "strong",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "bright winter day in a snowy forest",
+    "sun": "soft, high, cool white",
+    "fog": "light haze",
+    "bloom": "none",
+    "grade": "cool blue-white snow, warm brass and wood"
+   }
+  },
+  {
+   "i": 2,
+   "t": 5.52,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "POV down the iron sights, fast push-in toward the small hut far across the field",
+   "speed": "fast",
+   "focus": "the front sight post over the tiny hut",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "winter afternoon field",
+    "sun": "low, warm, from the back right",
+    "fog": "soft haze over the far pines",
+    "bloom": "none",
+    "grade": "peach-lit snow, dark gun silhouette"
+   }
+  },
+  {
+   "i": 3,
+   "t": 7.93,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 35,
+   "move": "bullet-cam: rides with the glowing round over the snow into the hut door",
+   "speed": "fast",
+   "focus": "the round and the hut door",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "winter afternoon field",
+    "sun": "low, warm, from the back right",
+    "fog": "snow haze",
+    "bloom": "soft glow on the hot round",
+    "grade": "pale warm snow, orange tracer"
+   }
+  },
+  {
+   "i": 4,
+   "t": 9.93,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "fast push-in through the open hut door onto the seated soldier and into his newspaper",
+   "speed": "fast",
+   "focus": "the newspaper front page",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "inside the wooden hut",
+    "sun": "warm light from the open door",
+    "fog": "none",
+    "bloom": "soft on the paper",
+    "grade": "amber wood, cream paper, olive coat"
+   }
+  },
+  {
+   "i": 5,
+   "t": 12.05,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 28,
+   "move": "hold after the newspaper drawing gives way to the matching 3D farm",
+   "speed": "static",
+   "focus": "the red log barn, the farmer and the cow",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "match",
+   "light": {
+    "scene_type": "bright winter day at a farm",
+    "sun": "low, warm, from the left, long soft shadows",
+    "fog": "light haze on the pines",
+    "bloom": "soft on the clouds",
+    "grade": "golden sky, red barn, blue-white snow"
+   }
+  },
+  {
+   "i": 6,
+   "t": 14.17,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back with a slight roll over the map board",
+   "speed": "slow",
+   "focus": "the map with the red region and curved arrow",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "lamp-lit table insert",
+    "sun": "warm oil lamp from the top left",
+    "fog": "none",
+    "bloom": "strong on the lamp glass",
+    "grade": "amber wood, red and cream map"
+   }
+  },
+  {
+   "i": 7,
+   "t": 17.5,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "pull-back rises off the table into a slow arc round the two men",
+   "speed": "slow",
+   "focus": "the two men at the lamp-lit table",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "log cabin interior",
+    "sun": "warm table lamp plus cold window light",
+    "fog": "none",
+    "bloom": "soft on the lamp",
+    "grade": "amber wood, blue window glow"
+   }
+  },
+  {
+   "i": 8,
+   "t": 20.88,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 50,
+   "move": "slow push-in on the moustached man holding a rifle",
+   "speed": "slow",
+   "focus": "the moustached man and the rifle",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "log cabin interior",
+    "sun": "warm table lamp plus cold window light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "amber wood, blue window glow"
+   }
+  },
+  {
+   "i": 9,
+   "t": 23.17,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "tracking pan right with the rifleman walking through the trees",
+   "speed": "medium",
+   "focus": "the walking rifleman",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast winter forest",
+    "sun": "soft diffuse cool light",
+    "fog": "light haze between the pines",
+    "bloom": "none",
+    "grade": "cold blue snow, grey-green pines"
+   }
+  },
+  {
+   "i": 10,
+   "t": 26.85,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "opens past a thermometer post, slow push-in on the sniper lying in the snow",
+   "speed": "slow",
+   "focus": "the prone sniper and his rifle under the fir",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast winter forest",
+    "sun": "soft diffuse cool light",
+    "fog": "light haze between the pines",
+    "bloom": "none",
+    "grade": "cold blue-white, brown wood"
+   }
+  },
+  {
+   "i": 11,
+   "t": 32.03,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow arc with a roll as the column marches along the ski track",
+   "speed": "slow",
+   "focus": "the marching column",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "pale overcast snow field",
+    "sun": "diffuse, flat",
+    "fog": "white haze on the far forest",
+    "bloom": "none",
+    "grade": "desaturated white and olive"
+   }
+  },
+  {
+   "i": 12,
+   "t": 35.23,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "slow push-in along the row of rifles in the snow",
+   "speed": "slow",
+   "focus": "rifles stuck in the snow with helmets on top",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "dusk over the snow field",
+    "sun": "set, pink afterglow behind the far hills",
+    "fog": "violet haze far",
+    "bloom": "none",
+    "grade": "pink sky, blue-violet snow, long shadows"
+   }
+  },
+  {
+   "i": 13,
+   "t": 36.12,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "the same slow push-in as night falls",
+   "speed": "slow",
+   "focus": "the row of rifles with helmets",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "moonlit night snow field",
+    "sun": "none; cool moonlight from the right",
+    "fog": "light",
+    "bloom": "none",
+    "grade": "deep blue snow, navy sky"
+   }
+  },
+  {
+   "i": 14,
+   "t": 38.1,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 28,
+   "move": "static on the group at the campfire",
+   "speed": "static",
+   "focus": "the soldiers round the campfire",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "moonlit night camp",
+    "sun": "full moon high in the back, warm firelight key from the left",
+    "fog": "none",
+    "bloom": "on the moon and the fire",
+    "grade": "navy night, warm orange on the faces, long shadows to camera"
+   }
+  },
+  {
+   "i": 15,
+   "t": 40.67,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow push-in toward the white figure at the forest edge",
+   "speed": "slow",
+   "focus": "the white-clad sniper beside upright skis",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "moonlit night forest edge",
+    "sun": "moon behind, cool rim light",
+    "fog": "faint",
+    "bloom": "none",
+    "grade": "dark navy, cold white snow"
+   }
+  },
+  {
+   "i": 16,
+   "t": 42.8,
+   "size": "MFS",
+   "angle": "low",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "static on the officer with binoculars",
+   "speed": "static",
+   "focus": "the officer, a field gun behind",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright overcast day",
+    "sun": "soft, high, cool",
+    "fog": "far haze on the tree line",
+    "bloom": "none",
+    "grade": "cool blue-white, brown uniforms"
+   }
+  },
+  {
+   "i": 17,
+   "t": 48.08,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "from the firing battery, a fast travel to the sniper's fir as shells throw up snow, then an arc round the tree onto the fur-hat marksman",
+   "speed": "fast",
+   "focus": "the prone sniper under the fir in bursts of snow",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright winter day",
+    "sun": "high, cool white",
+    "fog": "snow dust and haze from the blasts",
+    "bloom": "soft on the snow columns",
+    "grade": "pale blue-white, low saturation"
+   }
+  },
+  {
+   "i": 18,
+   "t": 53.15,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "static on the sniper lying under the fir",
+   "speed": "static",
+   "focus": "the prone sniper",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright winter day",
+    "sun": "high, cool white",
+    "fog": "light far haze",
+    "bloom": "none",
+    "grade": "pale blue-white, low saturation"
+   }
+  },
+  {
+   "i": 19,
+   "t": 55.82,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "static as the fur-hat marksman rises behind a snowy log",
+   "speed": "static",
+   "focus": "the fur-hat marksman",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late afternoon sun on snow",
+    "sun": "low, warm, from the left, long blue shadows",
+    "fog": "light haze on the far pines",
+    "bloom": "none",
+    "grade": "warm cream snow, blue shadows, tan fur"
+   }
+  },
+  {
+   "i": 20,
+   "t": 59.18,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 50,
+   "move": "slow push-in to his face; the scope glints at the end",
+   "speed": "slow",
+   "focus": "the fur-hat marksman and his scope",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon sun on snow",
+    "sun": "low, warm, from the left, long blue shadows",
+    "fog": "light haze on the far pines",
+    "bloom": "small glint on the scope",
+    "grade": "warm cream snow, blue shadows, tan fur"
+   }
+  },
+  {
+   "i": 21,
+   "t": 61.75,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "POV down the iron sights at the far tree line, held",
+   "speed": "static",
+   "focus": "the far tree line through the sights",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late sun over a snow field",
+    "sun": "low, behind the far forest",
+    "fog": "warm haze over the far forest",
+    "bloom": "none",
+    "grade": "pink-lilac sky, gold forest, blue snow"
+   }
+  },
+  {
+   "i": 22,
+   "t": 63.15,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "the same POV kicks with recoil, a smoke puff drifts up",
+   "speed": "fast",
+   "focus": "the rear sight and the far tree line",
+   "dof": "shallow",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late sun over a snow field",
+    "sun": "low, behind the far forest",
+    "fog": "muzzle smoke puff over the sight",
+    "bloom": "none",
+    "grade": "pink-lilac sky, gold forest, blue snow"
+   }
+  },
+  {
+   "i": 23,
+   "t": 65.2,
+   "size": "CU",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "push-in with a slight roll on the scope as a star glint flares",
+   "speed": "medium",
+   "focus": "the glinting scope lens",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "low sun on snow",
+    "sun": "low, warm, hitting the scope lens",
+    "fog": "none",
+    "bloom": "big star flare on the scope",
+    "grade": "warm gold highlights, blue snow shadows"
+   }
+  },
+  {
+   "i": 24,
+   "t": 67.42,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.6,
+   "lens_mm_est": 200,
+   "move": "POV through the scope: slow pan left over the snow mound to the peeking head",
+   "speed": "slow",
+   "focus": "the head peeking over the mound in the crosshair",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "scope view by day",
+    "sun": "soft, from the left",
+    "fog": "light",
+    "bloom": "none",
+    "grade": "black mask, cool white snow, blue-pink sky"
+   }
+  },
+  {
+   "i": 25,
+   "t": 69.13,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "static POV down the rifle barrel at the sunset field",
+   "speed": "static",
+   "focus": "the front sight",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "sunset field",
+    "sun": "low, a sun glint on the horizon ahead",
+    "fog": "warm haze",
+    "bloom": "sun glint",
+    "grade": "pink-lilac sky, gold field, blue ice"
+   }
+  },
+  {
+   "i": 26,
+   "t": 70.7,
+   "size": "ECU",
+   "angle": "low",
+   "height_m_est": 0.2,
+   "lens_mm_est": 85,
+   "move": "static macro on a brass casing standing in the snow",
+   "speed": "static",
+   "focus": "the brass casing",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "low sun macro",
+    "sun": "low, warm, from behind",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm brass, cool white snow"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "white-camouflage sniper",
+   "seen_t": [
+    3.9,
+    15.6,
+    23.17,
+    26.85,
+    40.67,
+    48.08
+   ],
+   "body": "pill-shaped torso, stick limbs",
+   "head": "round white head",
+   "face": "dot eyes, flat mouth; glowing red eyes in the opening, puffed red cheeks when holding still",
+   "hair": "hidden under the cap or hood",
+   "outfit": "light grey tunic and grey dome cap when walking; white snow suit and white helmet cover when lying in the snow",
+   "accessories": "iron-sight rifle, belt pouches, upright skis",
+   "moves": "walks the forest, lies prone and aims, holds still under a snowy fir",
+   "basis": "seen"
+  },
+  {
+   "who": "moustached instructor",
+   "seen_t": [
+    17.5,
+    20.88
+   ],
+   "body": "pill-shaped torso, stick limbs",
+   "head": "round white head",
+   "face": "blond handlebar moustache, dot eyes, raised brows",
+   "hair": "blond, under the hat",
+   "outfit": "light grey belted tunic with a bandolier",
+   "accessories": "grey fur hat with a round cockade, rifle",
+   "moves": "stands at the table, lifts and shows the rifle",
+   "basis": "seen"
+  },
+  {
+   "who": "seated soldier in the hut",
+   "seen_t": [
+    8.6,
+    9.93
+   ],
+   "body": "pill-shaped torso, stick legs",
+   "head": "round white head",
+   "face": "round O eyes, small open mouth (shock)",
+   "hair": "hidden",
+   "outfit": "olive greatcoat",
+   "accessories": "khaki pointed cloth cap with a red star, newspaper, rifle leaning by the door",
+   "moves": "sits reading, freezes",
+   "basis": "seen"
+  },
+  {
+   "who": "rank-and-file soldiers",
+   "seen_t": [
+    32.03,
+    38.1,
+    44.1
+   ],
+   "body": "pill-shaped torsos, stick limbs",
+   "head": "round white heads",
+   "face": "dot eyes, worried brows, sweat drops",
+   "hair": "hidden",
+   "outfit": "olive tunics; some in orange-tan coats at the camp",
+   "accessories": "khaki pointed caps with red stars, grey fur hats, helmets, rifles",
+   "moves": "march in a line on the ski track, huddle at the fire, crew the field guns",
+   "basis": "seen"
+  },
+  {
+   "who": "officer with binoculars",
+   "seen_t": [
+    42.8
+   ],
+   "body": "pill-shaped torso, long stick legs",
+   "head": "round white head",
+   "face": "one squinting eye, sweat drop, then wide open mouth",
+   "hair": "hidden",
+   "outfit": "brown belted greatcoat",
+   "accessories": "peaked cap with a red band and black visor, binoculars",
+   "moves": "scans with the binoculars, then shouts",
+   "basis": "seen"
+  },
+  {
+   "who": "fur-hat marksman",
+   "seen_t": [
+    51.6,
+    55.82,
+    59.18
+   ],
+   "body": "pill-shaped torso, stick limbs",
+   "head": "round white head",
+   "face": "smug half-lid smile, small brows",
+   "hair": "hidden under the hat",
+   "outfit": "olive-brown buttoned tunic with a belt",
+   "accessories": "tan fur hat with ear flaps and a red star, scoped rifle",
+   "moves": "grins beside the fir, lies behind a log, rises and aims",
+   "basis": "seen"
+  },
+  {
+   "who": "farmer",
+   "seen_t": [
+    12.05
+   ],
+   "body": "small pill torso, stick limbs",
+   "head": "round white head",
+   "face": "dot eyes",
+   "hair": "under a grey cap",
+   "outfit": "blue patterned knit sweater",
+   "accessories": "hay bundle",
+   "moves": "feeds the cow by the barn",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "wooden outhouse hut with a snowy roof",
+   "seen_t": [
+    8.6,
+    7.93
+   ],
+   "size_vs_person": 2.3,
+   "size_basis": "at 8.6 (270x480 frame): hut ~415 px roof to sill vs the seated soldier inside ~180 px cap to boots",
+   "moving_parts": [
+    "door swings open"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "red log farmhouse with a snow-loaded roof",
+   "seen_t": [
+    12.05
+   ],
+   "size_vs_person": 2.2,
+   "size_basis": "at 12.05 (360x640 frame): house ~190 px roof peak to ground vs the farmer ~88 px",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "brown-and-white spotted cow",
+   "seen_t": [
+    12.05
+   ],
+   "size_vs_person": 1.05,
+   "size_basis": "at 12.05 (360x640 frame): cow ~93 px ears to hooves vs the farmer ~88 px",
+   "moving_parts": [
+    "head eats hay"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden sleigh loaded with hay",
+   "seen_t": [
+    12.05
+   ],
+   "size_vs_person": 0.97,
+   "size_basis": "at 12.05 (360x640 frame): sleigh with hay ~85 px vs the farmer ~88 px",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "map board on a wooden table with an oil lamp",
+   "seen_t": [
+    14.17
+   ],
+   "size_vs_person": null,
+   "size_basis": "top-down insert, no person",
+   "moving_parts": [
+    "lamp flame"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "green ammo crate in the log cabin (table, lamp, rifle rack, frosted window)",
+   "seen_t": [
+    15.6,
+    17.5
+   ],
+   "size_vs_person": 0.25,
+   "size_basis": "at 15.6 (270x480 frame): crate ~80 px vs the man beside it ~330 px",
+   "moving_parts": [],
+   "basis": "estimated"
+  },
+  {
+   "what": "iron-sight bolt-action rifle with a wooden stock",
+   "seen_t": [
+    5.52,
+    61.75
+   ],
+   "size_vs_person": null,
+   "size_basis": "POV, no person",
+   "moving_parts": [
+    "bolt",
+    "recoil kick"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "scoped bolt-action rifle",
+   "seen_t": [
+    51.6,
+    65.2
+   ],
+   "size_vs_person": null,
+   "size_basis": "held by a person cut off at the chest",
+   "moving_parts": [
+    "scope glint"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "rifles stuck in the snow with helmets on top",
+   "seen_t": [
+    35.23,
+    36.12
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "campfire under a stick tepee with a lantern",
+   "seen_t": [
+    38.1
+   ],
+   "size_vs_person": 1.27,
+   "size_basis": "at 38.1 (360x640 frame): tepee ~165 px vs the soldiers beside it ~130 px",
+   "moving_parts": [
+    "flames"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "snow-laden fir tree",
+   "seen_t": [
+    38.1,
+    48.08
+   ],
+   "size_vs_person": 2.35,
+   "size_basis": "at 38.1 (360x640 frame): tree ~305 px vs the soldiers ~130 px",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "two-wheeled field gun with a shield and box trail",
+   "seen_t": [
+    44.1,
+    42.8
+   ],
+   "size_vs_person": 1.0,
+   "size_basis": "at 44.1 (360x640 frame): gun ~140 px shield top to wheel bottom vs the soldier beside it ~140 px",
+   "moving_parts": [
+    "barrel recoil",
+    "muzzle smoke"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "thermometer on a wooden post",
+   "seen_t": [
+    24.47
+   ],
+   "size_vs_person": null,
+   "size_basis": "foreground prop, the prone sniper far behind",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "snowy log as a firing rest",
+   "seen_t": [
+    55.82
+   ],
+   "size_vs_person": null,
+   "size_basis": "person crouched behind it",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "brass cartridge casing",
+   "seen_t": [
+    0.4,
+    70.7
+   ],
+   "size_vs_person": null,
+   "size_basis": "macro, no person",
+   "moving_parts": [
+    "tumbles in slow motion"
+   ],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 3.9,
+   "kind": "eye glow",
+   "note": "red glowing eyes under the white hood",
+   "basis": "seen"
+  },
+  {
+   "t": 3.9,
+   "kind": "falling snow",
+   "note": "fine snow flecks drifting across the sniper",
+   "basis": "seen"
+  },
+  {
+   "t": 6.73,
+   "kind": "tracer",
+   "note": "glowing orange round with a long light streak over the snow",
+   "basis": "seen"
+  },
+  {
+   "t": 7.0,
+   "kind": "shockwave rings",
+   "note": "thin concentric rings ripple out around the round",
+   "basis": "seen"
+  },
+  {
+   "t": 7.93,
+   "kind": "impact glow",
+   "note": "orange hot spot on the hut door as the round arrives",
+   "basis": "seen"
+  },
+  {
+   "t": 36.12,
+   "kind": "falling snow",
+   "note": "sparse flakes over the night snow field",
+   "basis": "seen"
+  },
+  {
+   "t": 38.1,
+   "kind": "fire",
+   "note": "campfire flames and lantern light throwing long shadows toward camera",
+   "basis": "seen"
+  },
+  {
+   "t": 45.0,
+   "kind": "muzzle smoke",
+   "note": "grey smoke from the field gun, a small burst on the far hill",
+   "basis": "seen"
+  },
+  {
+   "t": 46.5,
+   "kind": "snow blasts",
+   "note": "tall white snow columns with orange cores around the fir",
+   "basis": "seen"
+  },
+  {
+   "t": 48.08,
+   "kind": "snow spray",
+   "note": "snow kicks up around the prone sniper",
+   "basis": "seen"
+  },
+  {
+   "t": 60.6,
+   "kind": "scope glint",
+   "note": "small white star on the scope lens",
+   "basis": "seen"
+  },
+  {
+   "t": 62.9,
+   "kind": "muzzle smoke",
+   "note": "white smoke puff rises over the sights after the recoil",
+   "basis": "seen"
+  },
+  {
+   "t": 65.2,
+   "kind": "lens flare",
+   "note": "large gold-white star flare with a ring on the scope lens",
+   "basis": "seen"
+  },
+  {
+   "t": 68.1,
+   "kind": "sun glint",
+   "note": "star glint on the horizon beyond the front sight",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "opening hit",
+   "note": "percussive onset 0.51 on the first frame, casing in the air",
+   "basis": "estimated"
+  },
+  {
+   "t": 2.3,
+   "kind": "rifle bolt clack",
+   "note": "percussive onset 0.53 on the bolt close-up",
+   "basis": "estimated"
+  },
+  {
+   "t": 5.34,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.51 during the POV push toward the hut",
+   "basis": "estimated"
+  },
+  {
+   "t": 13.28,
+   "kind": "whoosh / thud",
+   "note": "percussive onset 0.52 on the cut to the map board",
+   "basis": "estimated"
+  },
+  {
+   "t": 15.6,
+   "kind": "whoosh",
+   "note": "percussive onset 0.57 as the camera rises off the table",
+   "basis": "estimated"
+  },
+  {
+   "t": 24.71,
+   "kind": "sting hit",
+   "note": "percussive onset 0.63 on the cut to the thermometer",
+   "basis": "estimated"
+  },
+  {
+   "t": 31.37,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.61 while the column marches",
+   "basis": "estimated"
+  },
+  {
+   "t": 34.41,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.71 as the rifles-and-helmets row appears",
+   "basis": "estimated"
+  },
+  {
+   "t": 35.46,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.66 during the dusk relight",
+   "basis": "estimated"
+  },
+  {
+   "t": 36.06,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.81 as the row turns to night",
+   "basis": "estimated"
+  },
+  {
+   "t": 37.78,
+   "kind": "fire crackle / hit",
+   "note": "percussive onset 0.61 at the campfire",
+   "basis": "estimated"
+  },
+  {
+   "t": 39.87,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.75 on the cut to the night forest edge",
+   "basis": "estimated"
+  },
+  {
+   "t": 41.94,
+   "kind": "stinger hit",
+   "note": "strongest percussive onset 0.93 on the cut to the officer",
+   "basis": "estimated"
+  },
+  {
+   "t": 43.19,
+   "kind": "shout / hit",
+   "note": "percussive onset 0.63 as the officer shouts",
+   "basis": "estimated"
+  },
+  {
+   "t": 45.49,
+   "kind": "field gun boom",
+   "note": "percussive onset 0.59 as the battery fires",
+   "basis": "estimated"
+  },
+  {
+   "t": 49.44,
+   "kind": "shell blast",
+   "note": "percussive onset 0.60 among the snow columns by the fir",
+   "basis": "estimated"
+  },
+  {
+   "t": 57.28,
+   "kind": "snow crunch",
+   "note": "percussive onset 0.51 as the marksman rises",
+   "basis": "estimated"
+  },
+  {
+   "t": 63.3,
+   "kind": "rifle shot",
+   "note": "percussive onset 0.49 just after the POV recoil",
+   "basis": "estimated"
+  },
+  {
+   "t": 65.11,
+   "kind": "glint ping",
+   "note": "percussive onset 0.48 on the scope star flare",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 2.05,
+   "kind": "word captions",
+   "note": "white heavy sans words with a dark outline, centre-low, one to three words at a time",
+   "basis": "seen"
+  },
+  {
+   "t": 9.93,
+   "kind": "in-world newspaper",
+   "note": "cream broadsheet: red banner masthead, huge black condensed headline, red subline, pen-ink drawing of a hooded figure over a farm",
+   "basis": "seen"
+  },
+  {
+   "t": 14.17,
+   "kind": "in-world map board",
+   "note": "cream country shape on a grey-blue sea, red neighbour block with a gold star, curved red arrow, black labels; tally scratches on the wood edge",
+   "basis": "seen"
+  },
+  {
+   "t": 24.47,
+   "kind": "in-world thermometer",
+   "note": "white tube scale on a dark wooden post, red column down to a red-marked reading",
+   "basis": "seen"
+  },
+  {
+   "t": 66.6,
+   "kind": "magnifier ring",
+   "note": "screen-space red magnifying-glass ring with a handle circling the scope glint",
+   "basis": "seen"
+  },
+  {
+   "t": 68.2,
+   "kind": "end-card overlay",
+   "note": "title block in the top third: small white bold line, large orange-gradient bold word, white two-line subline; the shot keeps playing under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 0.4,
+   "kind": "slow motion",
+   "note": "ejected casing tumbles past the lens in slow motion, background smeared",
+   "basis": "seen"
+  },
+  {
+   "t": 2.05,
+   "kind": "motion blur and vignette",
+   "note": "motion_blur flagged, vignette 1.88 on the fast pull-back",
+   "basis": "measured"
+  },
+  {
+   "t": 6.8,
+   "kind": "bullet-cam",
+   "note": "camera rides beside the round from the shot to the hut door",
+   "basis": "seen"
+  },
+  {
+   "t": 7.93,
+   "kind": "motion blur",
+   "note": "peak 1347 %w/s as the round reaches the hut",
+   "basis": "measured"
+  },
+  {
+   "t": 10.9,
+   "kind": "push into a picture",
+   "note": "push-in fills the frame with the newspaper drawing; by 12.05 it has become the matching 3D farm",
+   "basis": "seen"
+  },
+  {
+   "t": 17.5,
+   "kind": "deep background blur",
+   "note": "dof_ratio 31.7 in the cabin",
+   "basis": "measured"
+  },
+  {
+   "t": 34.77,
+   "kind": "dissolve then relight",
+   "note": "pale day frame with a few rifles dissolves to a long dusk row; at 35.7 the same camera relights to night",
+   "basis": "seen"
+  },
+  {
+   "t": 46.5,
+   "kind": "long travel in one shot",
+   "note": "battery to the fir and round to the marksman without a cut, peak 268 %w/s",
+   "basis": "measured"
+  },
+  {
+   "t": 48.08,
+   "kind": "motion blur",
+   "note": "motion_blur flagged among the snow blasts",
+   "basis": "measured"
+  },
+  {
+   "t": 61.75,
+   "kind": "deep background blur",
+   "note": "dof_ratio 31.6, far tree line sharp, near sight soft",
+   "basis": "measured"
+  },
+  {
+   "t": 62.77,
+   "kind": "recoil shake",
+   "note": "one smeared frame as the POV kicks, then a smoke puff",
+   "basis": "seen"
+  },
+  {
+   "t": 66.87,
+   "kind": "scope mask",
+   "note": "black frame with a circular scope view and thin black crosshair",
+   "basis": "seen"
+  },
+  {
+   "t": 70.7,
+   "kind": "macro shallow focus",
+   "note": "casing sharp, background soft, dof_ratio 5.56",
+   "basis": "measured"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.0..-14.3 LUFS in the first 10 s, -15.4..-17.2 from 10 to 70 s, -17.7 in the last second; p90 -11.1..-14.1; LRA 2.1 LU",
+  "basis": "measured"
+ },
+ "notes": "A prop-driven snow-war short told through POVs: slow-motion brass, iron sights and a scope view, a bullet-cam into a hut and a push into a newspaper drawing that becomes the matching 3D farm. Time passes by relighting one held camera from day to dusk to night instead of cutting."
+}
