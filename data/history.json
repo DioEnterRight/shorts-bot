@@ -5514,6 +5514,32 @@
       "yt_video_id": "gLn9Kk_615w",
       "yt_state": "posted",
       "published_at": "2026-12-11T10:01+05:30"
+    },
+    {
+      "id": "20261211-075551-en-dutch-auction",
+      "title": "The Auction Where the Price Falls",
+      "topic": "Dutch auction",
+      "canonical_en": "Why is a falling-price auction called a Dutch auction?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "At this auction, the price only falls, and the first bidder wins.",
+      "duration": 70.11,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "cold_open_rewind",
+        "hook": "giant_number",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261211-075551-en-dutch-auction",
+      "status": "queued",
+      "created": "2026-12-11T10:27+05:30"
     }
   ],
   "version": 2,
