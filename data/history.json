@@ -1385,7 +1385,8 @@
       "ig_link": "https://www.instagram.com/reel/DgP8_XbgUeD/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T20:31+05:30"
+      "published_at": "2026-11-27T20:31+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-203344-en-the-ben-franklin-effect",
@@ -1407,7 +1408,8 @@
       "ig_link": "https://www.instagram.com/reel/DgQEebKKnG1/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T21:37+05:30"
+      "published_at": "2026-11-27T21:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-214030-en-the-gamble-that-saved-fedex",
@@ -5676,8 +5678,14 @@
         "ending": "callback"
       },
       "tag": "vid-20261211-174231-en-wrigley-s-free-gum-mailing",
-      "status": "queued",
-      "created": "2026-12-11T19:30+05:30"
+      "status": "published",
+      "created": "2026-12-11T19:30+05:30",
+      "slot": "2026-12-11 21:36",
+      "ig_media_id": "18404938378164895",
+      "ig_link": "https://www.instagram.com/reel/Dg0H2NsSiGh/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-11T21:39+05:30"
     }
   ],
   "version": 2,
