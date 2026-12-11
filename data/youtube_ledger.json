@@ -925,6 +925,12 @@
       "video_id": "ZJ8DjXAtEMo",
       "local_id": "20261211-125521-en-costco-hot-dog-price",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T14:31:30+00:00",
+      "video_id": "9hBjaxBQ2ZM",
+      "local_id": "20261211-151957-en-the-fake-was-price-on-a-sale",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1443,6 +1449,10 @@
     {
       "ts": "2026-12-11T11:45:39+00:00",
       "local_id": "20261211-125521-en-costco-hot-dog-price"
+    },
+    {
+      "ts": "2026-12-11T14:31:30+00:00",
+      "local_id": "20261211-151957-en-the-fake-was-price-on-a-sale"
     }
   ],
   "attempts": [
@@ -2090,6 +2100,11 @@
       "ts": "2026-12-11T11:45:39+00:00",
       "local_id": "20261211-125521-en-costco-hot-dog-price",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T14:31:30+00:00",
+      "local_id": "20261211-151957-en-the-fake-was-price-on-a-sale",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2370,5 +2385,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T14:19:31+00:00"
+  "last_reconcile": "2026-12-11T14:31:30+00:00"
 }

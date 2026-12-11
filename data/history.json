@@ -5617,12 +5617,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261211-151957-en-the-fake-was-price-on-a-sale",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-11T16:08+05:30",
       "slot": "2026-12-11 19:12",
       "ig_media_id": "17918829111372643",
       "ig_link": "https://www.instagram.com/reel/Dgz3T4AhH2Z/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "9hBjaxBQ2ZM",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T20:01+05:30"
     },
     {
       "id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
