@@ -5,6 +5,7 @@ warship), bulwarks + cambered deck, raked stem. Details (ribs, thwarts, rails, p
 ribbons / tubes / lathes on top. X = length (bow +X), Y = beam, Z = up; floor origin = the keel (lib.export).
 """
 
+import contextlib
 import math
 import sys
 from pathlib import Path
@@ -487,43 +488,51 @@ def rowboat(v):
         zq = H.sheer(-1.9) - 0.04
         y0 = H.y_at(-1.94, zq, -th) - 0.005
         b.prism([(-1.94, s * y0, zq), (-1.94, s * (y0 - 0.2), zq), (-1.72, s * (H.y_at(-1.72, zq, -th) - 0.005), zq)], (0, 0, 0.03), wood)
-    # transom-hung rudder on pintles + tiller over the stern sheets
+    # transom-hung rudder on pintles + tiller over the stern sheets. The blade + tiller are a turn part 'rudder' about
+    # the raked pintle line (positive = blade to port = steer left); the brass gudgeons + pins stay on the transom
     xle = lambda z: -2.04 - 0.09 * min(1.0, max(0.0, (z - 0.18) / 0.42))
-    rud = [(xle(0.12), 0.12), (xle(0.68), 0.68), (xle(0.68) - 0.1, 0.68), (xle(0.45) - 0.19, 0.42), (xle(0.2) - 0.22, 0.2), (xle(0.12) - 0.15, 0.1)]
-    b.prism([(x, -0.016, z) for x, z in rud], (0, 0.032, 0), trim)
-    b.prism(
-        [(xle(0.6) - 0.005, -0.02, 0.6), (xle(0.68) - 0.005, -0.02, 0.68), (xle(0.68) - 0.1, -0.02, 0.68), (xle(0.6) - 0.09, -0.02, 0.6)], (0, 0.04, 0), keelm
-    )
+    with lib.part("rudder", kind="turn", pivot=(xle(0.24) - 0.005, 0, 0.24), axis=(xle(0.24) - xle(0.5), 0, -0.26), lo=-35, hi=35):
+        rud = [(xle(0.12), 0.12), (xle(0.68), 0.68), (xle(0.68) - 0.1, 0.68), (xle(0.45) - 0.19, 0.42), (xle(0.2) - 0.22, 0.2), (xle(0.12) - 0.15, 0.1)]
+        b.prism([(x, -0.016, z) for x, z in rud], (0, 0.032, 0), trim)
+        b.prism(
+            [(xle(0.6) - 0.005, -0.02, 0.6), (xle(0.68) - 0.005, -0.02, 0.68), (xle(0.68) - 0.1, -0.02, 0.68), (xle(0.6) - 0.09, -0.02, 0.6)],
+            (0, 0.04, 0),
+            keelm,
+        )
+        b.tube([(xle(0.68) - 0.045, 0, 0.665), (-1.9, 0, 0.69), (-1.6, 0, 0.715)], [0.024, 0.021, 0.017], wood, seg=10)
+        b.uvs((-1.59, 0, 0.716), 0.024, keelm, seg=10, rings=6)
     for zp in (0.24, 0.5):
         b.cube((xle(zp) + 0.015, 0, zp), (0.05, 0.07, 0.035), brass)
         b.cone((xle(zp) - 0.005, 0, zp + 0.03), 0.012, 0.012, 0.1, brass, seg=8)
-    b.tube([(xle(0.68) - 0.045, 0, 0.665), (-1.9, 0, 0.69), (-1.6, 0, 0.715)], [0.024, 0.021, 0.017], wood, seg=10)
-    b.uvs((-1.59, 0, 0.716), 0.024, keelm, seg=10, rings=6)
     o = b.obj("rowhull")
     P = [o]
-    # ring rowlocks on brass sockets + oars out (painted tips), leather sleeves at the rowlock
+    # ring rowlocks on brass sockets + oars out (painted tips), leather sleeves at the rowlock. Each ring swivels in its
+    # socket about the vertical pin with its oar: turn part 'oar_l' (+y) / 'oar_r' (-y), group oar, positive = blades
+    # sweep aft (the drive stroke; the axes are mirrored so one value rows both sides); the oar itself pivots in the
+    # ring: nested turn part 'lift_*' (positive = blade lifts out of the water)
     xr = -0.5
     zr = H.sheer(xr) + 0.022
     d = Vector((0.24, 1.0, -0.2)).normalized()
     b2 = B()
-    for s in (1, -1):
+    for s, sd in ((1, "l"), (-1, "r")):
         yr = beam(xr) - th / 2
         b2.cone((xr, s * yr, zr + 0.03), 0.02, 0.016, 0.06, brass, seg=10)
         c = Vector((xr, s * yr, zr + 0.095))
-        ds = Vector((d.x, s * d.y, d.z))
-        tip = c + ds * ((1.9 - yr) / d.y)
-        hand = c - ds * 0.45
-        root = tip - ds * 0.62
-        b2.tube([hand, hand + ds * 0.13], 0.019, wood, seg=10)
-        b2.tube([hand + ds * 0.13, c - ds * 0.12], 0.024, wood, seg=10, caps=False)
-        b2.tube([c - ds * 0.12, c + ds * 0.12], 0.03, leather, seg=10)
-        b2.tube([c + ds * 0.12, root, root + ds * 0.08], [0.024, 0.021, 0.016], wood, seg=10)
-        up = Vector((0, 0, 1))
-        b2.ribbon([root, root + ds * 0.42], up, [0.05, 0.14], 0.012, wood, center=True)
-        b2.ribbon([root + ds * 0.42, tip], up, 0.14, 0.012, trim, center=True)
-    P.append(b2.obj("oars"))
-    for s in (1, -1):
-        P.append(lib.torus(0.045, 0.009, (xr, s * (beam(xr) - th / 2), zr + 0.095), brass, rot=R90X, seg=20, mseg=6))
+        with lib.part(f"oar_{sd}", kind="turn", pivot=tuple(c), axis=(0, 0, s), lo=-35, hi=35, group="oar"):
+            P.append(lib.torus(0.045, 0.009, tuple(c), brass, rot=R90X, seg=20, mseg=6))
+            with lib.part(f"lift_{sd}", kind="turn", pivot=tuple(c), axis=(s, -0.24, 0), lo=-12, hi=20, group="lift"):
+                ds = Vector((d.x, s * d.y, d.z))
+                tip = c + ds * ((1.9 - yr) / d.y)
+                hand = c - ds * 0.45
+                root = tip - ds * 0.62
+                b2.tube([hand, hand + ds * 0.13], 0.019, wood, seg=10)
+                b2.tube([hand + ds * 0.13, c - ds * 0.12], 0.024, wood, seg=10, caps=False)
+                b2.tube([c - ds * 0.12, c + ds * 0.12], 0.03, leather, seg=10)
+                b2.tube([c + ds * 0.12, root, root + ds * 0.08], [0.024, 0.021, 0.016], wood, seg=10)
+                up = Vector((0, 0, 1))
+                b2.ribbon([root, root + ds * 0.42], up, [0.05, 0.14], 0.012, wood, center=True)
+                b2.ribbon([root + ds * 0.42, tip], up, 0.14, 0.012, trim, center=True)
+    P.append(b2.obj("sockets"))
     # painter: ring bolt on the stem head, rope run down to a coil on the bow deck; bailer by the stern sheets
     xs_ = xs[-1] + H.rake(xs[-1], 0.85)
     P.append(lib.torus(0.035, 0.008, (xs_ + 0.04, 0, H.sheer(xs[-1]) - 0.05), brass, rot=R90X, seg=16, mseg=6))
@@ -941,22 +950,64 @@ def fishing(v):
     sk = [(x, 0.0, H.keel(x) + 0.03) for x in (-1.6, -2.0, -2.4, -2.8)]
     poly = [(x, -0.04, z) for x, _, z in sk] + [(-2.8, -0.04, 0.02), (-1.6, -0.04, 0.02)]
     b.prism(poly, (0, 0.08, 0), anti)
-    b.prism([(-3.08, -0.025, H.keel(-3.1) + 0.03), (-3.4, -0.025, H.keel(-3.1) + 0.03), (-3.4, -0.025, 0.08), (-3.12, -0.025, 0.04)], (0, 0.05, 0), anti)
+    # rudder blade: turn part about its stock (positive = trailing edge to port); prop: spin part (group prop, turns)
+    with lib.part("rudder", kind="turn", pivot=(-3.1, 0, (H.keel(-3.1) + 0.07) / 2), axis=(0, 0, -1), lo=-35, hi=35):
+        b.prism([(-3.08, -0.025, H.keel(-3.1) + 0.03), (-3.4, -0.025, H.keel(-3.1) + 0.03), (-3.4, -0.025, 0.08), (-3.12, -0.025, 0.04)], (0, 0.05, 0), anti)
     b.tube([(-2.6, 0, 0.21), (-3.0, 0, 0.21)], 0.025, steel, seg=10)
-    b.cone((-2.97, 0, 0.21), 0.055, 0.03, 0.12, brass, seg=12, rot=R90Y)
-    for k in range(3):
-        a = 2 * PI * k / 3
-        b.cube((-2.96, 0.1 * math.cos(a), 0.21 + 0.1 * math.sin(a)), (0.03, 0.09, 0.15), brass, rot=(a - HP, 0.5, 0))
+    with lib.part("prop", kind="spin", pivot=(-2.97, 0, 0.21), axis=(1, 0, 0)):
+        b.cone((-2.97, 0, 0.21), 0.055, 0.03, 0.12, brass, seg=12, rot=R90Y)
+        for k in range(3):
+            a = 2 * PI * k / 3
+            b.cube((-2.96, 0.1 * math.cos(a), 0.21 + 0.1 * math.sin(a)), (0.03, 0.09, 0.15), brass, rot=(a - HP, 0.5, 0))
     o_h = b.obj("hull")
     P = [o_h]
     # ---- wheelhouse ----
     xw, lw, hw, Hh = -1.1, 1.4, 0.8, 1.36
     z0 = dz(xw, hw)
     z1 = z0 + Hh
-    P.append(lib.box((lw, 2 * hw, Hh), (xw, 0, z0 + Hh / 2), cab, 0.05))
-    P.append(lib.box((lw + 0.03, 2 * hw + 0.03, 0.26), (xw, 0, z0 + 0.13), hullm, 0.025))
-    P.append(lib.box((lw + 0.03, 2 * hw + 0.03, 0.04), (xw, 0, z0 + 0.9), hullm, 0.01))
+    # hollow wheelhouse (walls T thick; outside = the old box), a door opening in the -y wall over a 0.26 m sill
+    T = 0.05
+    xd0, xd1, zd1 = xw - 0.6, xw - 0.1, z0 + 1.1
+    for x, w in ((xw + lw / 2 - T / 2, T), (xw - lw / 2 + T / 2, T)):  # front + back walls
+        P.append(lib.box((w, 2 * hw, Hh), (x, 0, z0 + Hh / 2), cab, 0.02))
+    P.append(lib.box((lw - 2 * T, T, Hh), (xw, hw - T / 2, z0 + Hh / 2), cab, 0.01))  # +y wall
+    for x0_, x1_, za, zb_ in ((xw - lw / 2 + T, xd0, z0, z1), (xd1, xw + lw / 2 - T, z0, z1), (xd0, xd1, zd1, z1), (xd0, xd1, z0, z0 + 0.26)):
+        P.append(lib.box((x1_ - x0_, T, zb_ - za), ((x0_ + x1_) / 2, -hw + T / 2, (za + zb_) / 2), cab, 0.005))  # -y wall round the door
+    P.append(lib.box((lw - 2 * T, 2 * hw - 2 * T, 0.03), (xw, 0, max(z0, dz(xw, 0)) + 0.04), M("#6a4c33", 0.85), 0.0))  # floor
+    for z, hh in ((z0 + 0.13, 0.26), (z0 + 0.9, 0.04)):  # the old bands, now a frame round the outside
+        for sx in (-1, 1):
+            P.append(lib.box((0.015 + T, 2 * hw + 0.03, hh), (xw + sx * (lw / 2 + 0.0075 - T / 2), 0, z), hullm, 0.008))
+        P.append(lib.box((lw + 0.03, 0.015 + T, hh), (xw, hw + 0.0075 - T / 2, z), hullm, 0.008))
+        for x0_, x1_ in (
+            ((xw - lw / 2 - 0.015, xd0 - 0.01), (xd1 + 0.01, xw + lw / 2 + 0.015)) if z > z0 + 0.5 else ((xw - lw / 2 - 0.015, xw + lw / 2 + 0.015),)
+        ):
+            P.append(lib.box((x1_ - x0_, 0.015 + T, hh), ((x0_ + x1_) / 2, -hw - 0.0075 + T / 2, z), hullm, 0.008))
     xf = xw + lw / 2
+    # inside: console under the front windows with a compass and a throttle lever (part 'throttle'), the spoked helm
+    # (spin part 'helm', value = turns) on its pedestal, a stool, a chart table with a chart, a lamp
+    xi = xf - T
+    P.append(lib.box((0.34, 1.3, 0.82), (xi - 0.17, 0, z0 + 0.44), dark, 0.03))
+    P.append(lib.box((0.36, 1.32, 0.03), (xi - 0.17, 0, z0 + 0.86), M("#7a5a3c", 0.6), 0.01))
+    P.append(lib.lathe([(0, 0), (0.07, 0), (0.08, 0.06), (0.06, 0.11), (0, 0.12)], (xi - 0.18, 0.35, z0 + 0.87), brass, seg=18))
+    with lib.part("throttle", kind="turn", pivot=(xi - 0.2, -0.4, z0 + 0.88), axis=(0, -1, 0), lo=0, hi=60):
+        P.append(lib.rod((xi - 0.2, -0.4, z0 + 0.88), (xi - 0.26, -0.4, z0 + 1.08), 0.012, steel))
+        P.append(lib.sphere(0.03, (xi - 0.26, -0.4, z0 + 1.1), M("#b3261e", 0.5), 12, 6))
+    P.append(lib.cyl(0.04, 0.3, (xi - 0.42, 0, z0 + 0.75), steel, rot=R90Y, seg=12, bevel=0.005))  # helm shaft
+    with lib.part("helm", kind="spin", pivot=(xi - 0.58, 0, z0 + 0.75), axis=(-1, 0, 0)):
+        P.append(lib.torus(0.24, 0.022, (xi - 0.58, 0, z0 + 0.75), M("#7a5032", 0.6), rot=(0, HP, 0), seg=28, mseg=8))
+        bh = B()
+        for k in range(8):
+            a = 2 * PI * k / 8
+            bh.tube([(xi - 0.58, 0, z0 + 0.75), (xi - 0.58, 0.32 * math.cos(a), z0 + 0.75 + 0.32 * math.sin(a))], 0.012, M("#7a5032", 0.6), seg=6)
+        bh.cone((xi - 0.58, 0, z0 + 0.75), 0.06, 0.06, 0.06, brass, seg=14, rot=R90Y)
+        P.append(bh.obj("helm"))
+    P.append(lib.cyl(0.13, 0.04, (xi - 0.85, 0, z0 + 0.55), M("#3d2a1c", 0.7), seg=18, bevel=0.01))  # stool behind the helm
+    P.append(lib.cyl(0.03, 0.52, (xi - 0.85, 0, z0 + 0.29), steel, seg=10, bevel=0))
+    xc = xw - lw / 2 + T + 0.16  # chart table in the back corner (+y)
+    P.append(lib.box((0.32, 0.4, 0.04), (xc, hw - T - 0.21, z0 + 0.82), M("#7a5a3c", 0.6), 0.008))
+    P.append(lib.box((0.24, 0.3, 0.004), (xc, hw - T - 0.21, z0 + 0.842), M("#e9dfc2", 0.8), 0.0))  # chart
+    P.append(lib.box((0.04, 0.34, 0.78), (xc + 0.13, hw - T - 0.21, z0 + 0.42), M("#5a3f2a", 0.7), 0.008))  # table leg panel
+    P.append(lib.lathe([(0, 0), (0.07, 0.01), (0.08, 0.06), (0, 0.09)], (xw, 0, z1 - 0.12), M("#fff0c8", 0.3, emit="#ffd690", strength=1.5), seg=14))
     bwn = B()  # windows: tinted glass, sky streak, thick frame, sill
     for y in (-0.5, 0.0, 0.5):
         pwin(bwn, (xf, y, z0 + 1.13), "+x", 0.4, 0.38, tint, hullm, shine)
@@ -965,11 +1016,15 @@ def fishing(v):
     pwin(bwn, (xw - 0.3, hw, z0 + 1.13), "+y", 0.36, 0.38, tint, hullm, shine)
     pwin(bwn, (xw - lw / 2, 0.25, z0 + 1.13), "-x", 0.36, 0.34, tint, hullm, shine)
     P.append(bwn.obj("windows"))
-    # door on the -y side: panel, frame, porthole, brass handle; back window
-    P.append(lib.box((0.52, 0.03, 1.02), (xw - 0.35, -hw - 0.01, z0 + 0.6), hullm, 0.01))
-    P.append(lib.cyl(0.1, 0.035, (xw - 0.35, -hw - 0.02, z0 + 0.88), glass, rot=R90X, seg=20, bevel=0))
-    P.append(lib.torus(0.1, 0.018, (xw - 0.35, -hw - 0.035, z0 + 0.88), brass, rot=R90X, seg=20, mseg=6))
-    P.append(lib.cyl(0.018, 0.06, (xw - 0.13, -hw - 0.04, z0 + 0.55), brass, rot=R90X, seg=10, bevel=0))
+    # door on the -y side: panel in the opening, porthole, brass handles: hinge part 'door' on its -X edge, swings in
+    # (0 shut .. 1 open 90 deg; outward it would hit the bulwark); it rests on the 0.26 m sill
+    dpiv = (xd0 + 0.005, -hw + 0.03, z0 + 0.685)
+    with lib.part("door", pivot=dpiv, axis=axis_for((0, 0, 1), dpiv, (xw - 0.35, -hw + 0.03, z0 + 0.685), (0, 1, 0)), lo=0, hi=90):
+        P.append(lib.box((0.49, 0.03, 0.82), (xw - 0.35, -hw + 0.015, z0 + 0.685), hullm, 0.008))
+        P.append(lib.cyl(0.1, 0.034, (xw - 0.35, -hw + 0.012, z0 + 0.88), glass, rot=R90X, seg=20, bevel=0))
+        P.append(lib.torus(0.1, 0.018, (xw - 0.35, -hw - 0.005, z0 + 0.88), brass, rot=R90X, seg=20, mseg=6))
+        P.append(lib.cyl(0.018, 0.06, (xw - 0.15, -hw - 0.02, z0 + 0.6), brass, rot=R90X, seg=10, bevel=0))
+        P.append(lib.cyl(0.018, 0.06, (xw - 0.15, -hw + 0.05, z0 + 0.6), brass, rot=R90X, seg=10, bevel=0))
     life_ring(P, (xw - lw / 2 - 0.06, -0.32, z0 + 0.95), (0, HP, 0), 0.19, 0.05, floatm, M("#f4f2ec", 0.45))
     # brass ship's bell on a bracket at the wheelhouse front
     P.append(lib.box((0.16, 0.04, 0.04), (xf + 0.08, -0.25, z0 + 0.86), dark, 0.01))
@@ -1072,14 +1127,14 @@ def fishing(v):
         ((xm, 0, 2.76), (3.48, 0, H.sheer(L2) + 0.03)),
         ((xm, 0, 2.76), (xf - 0.02, 0, z1 + 0.1)),
         ((xm, 0, 2.72), (-0.05, 0, 1.98)),
-        ((-0.05, 0, 1.98), (-0.05, 0, 1.55)),
+        ((-0.05, 0, 1.98), (-0.05, 0, 1.77)),
     ):
         bm.tube([a_, b_], 0.008, rig, seg=5)
     for s in (1, -1):
         for xx in (xm - 0.3, xm + 0.3):
             bm.tube([(xm, s * 0.05, 2.38), (xx, s * (H.pt(xx, HP)[1] - th / 2), H.sheer(xx) + 0.035)], 0.007, rig, seg=5)
-    bm.cube((-0.05, 0, 1.5), (0.06, 0.05, 0.1), dark)
-    bm.tube(spline([(-0.05, 0, 1.45), (-0.05, 0, 1.38), (-0.02, 0, 1.35), (0.0, 0, 1.39)], 3), 0.012, steel, seg=6)
+    bm.cube((-0.05, 0, 1.72), (0.06, 0.05, 0.1), dark)  # cargo block + hook, hauled up clear of the hatch cover
+    bm.tube(spline([(-0.05, 0, 1.67), (-0.05, 0, 1.6), (-0.02, 0, 1.57), (0.0, 0, 1.61)], 3), 0.012, steel, seg=6)
     P.append(bm.obj("mast"))
     P.append(lib.lathe([(0.0, 0), (0.055, 0.0), (0.055, 0.025), (0.045, 0.03)], (xm, 0, 2.78), dark, seg=16))  # masthead lantern
     P.append(lib.lathe([(0.045, 0), (0.05, 0.02), (0.05, 0.075), (0.045, 0.09)], (xm, 0, 2.81), white_l, seg=16, cap=False))
@@ -1090,11 +1145,15 @@ def fishing(v):
     # ---- hatch, windlass + chain + anchor, bollards, bow pulpit ----
     xh = 0.2
     P.append(lib.box((0.78, 0.96, 0.22), (xh, 0, dz(xh) + 0.1), cab, 0.03))
-    P.append(lib.box((0.86, 1.04, 0.06), (xh, 0, dz(xh) + 0.24), hullm, 0.025))
-    for y in (-0.3, 0.3):
-        bh_ = B()
-        bh_.tube(spline([(xh - 0.12, y, dz(xh) + 0.27), (xh, y, dz(xh) + 0.33), (xh + 0.12, y, dz(xh) + 0.27)], 3), 0.014, steel, seg=6)
-        P.append(bh_.obj("hdl"))
+    P.append(lib.box((0.64, 0.82, 0.004), (xh, 0, dz(xh) + 0.212), M("#0b0c0e", 0.95), 0.0))  # the dark hold under the lid
+    # the hatch cover slides off sideways onto its +y runners (0 shut .. 1 = 0.5 m aside; a hinged lid would hit the
+    # cargo fall that hangs over the hatch)
+    with lib.part("hatch", kind="slide", pivot=(xh, 0, dz(xh) + 0.246), axis=(0, 1, 0), lo=0, hi=0.5):
+        P.append(lib.box((0.86, 1.04, 0.06), (xh, 0, dz(xh) + 0.246), hullm, 0.025))
+        for y in (-0.3, 0.3):
+            bh_ = B()
+            bh_.tube(spline([(xh - 0.12, y, dz(xh) + 0.27), (xh, y, dz(xh) + 0.33), (xh + 0.12, y, dz(xh) + 0.27)], 3), 0.014, steel, seg=6)
+            P.append(bh_.obj("hdl"))
     xwl = 2.4
     zwl = dz(xwl)
     P.append(lib.box((0.34, 0.6, 0.16), (xwl, 0, zwl + 0.07), dark, 0.03))
@@ -1151,11 +1210,12 @@ def fishing(v):
     for y in (-0.76, 0.76):
         P.append(lib.box((0.14, 0.08, 0.6), (xd - 0.1, y, dz(xd) + 0.28), hullm, 0.02, rot=(0, 0.3, 0)))
         P.append(lib.box((0.14, 0.08, 0.6), (xd + 0.1, y, dz(xd) + 0.28), hullm, 0.02, rot=(0, -0.3, 0)))
-    for y in (-0.68, 0.68):
-        P.append(lib.lathe([(0.0, -0.02), (0.48, -0.02), (0.5, 0.0), (0.48, 0.02), (0.0, 0.02)], (xd, y, zc), hullm, seg=36, rot=R90X))
     P.append(lib.cyl(0.07, 1.62, (xd, 0, zc), steel, rot=R90X, seg=16, bevel=0.01))
     bf = B()
-    drum_net(bf, xd, zc, 0.655, 0.36, net, M(shade(v.get("net", "#2f6b52"), 0.6), 0.9), floatm, rope)
+    with lib.part("drum", kind="spin", pivot=(xd, 0, zc), axis=(0, 1, 0)):
+        for y in (-0.68, 0.68):
+            P.append(lib.lathe([(0.0, -0.02), (0.48, -0.02), (0.5, 0.0), (0.48, 0.02), (0.0, 0.02)], (xd, y, zc), hullm, seg=36, rot=R90X))
+        drum_net(bf, xd, zc, 0.655, 0.36, net, M(shade(v.get("net", "#2f6b52"), 0.6), 0.9), floatm, rope)
     # stern roller on the transom cap, net tail running off the drum, over the roller and down the transom
     zr = H.sheer(-L2) + 0.035 + 0.06
     xr_ = -L2 - 0.03
@@ -1380,10 +1440,20 @@ def mushroom(b, x, y, z, m, r=0.09):
     b.cone((x, y, z + 0.185), r, r, 0.012, m, seg=14)
 
 
-def hatch(b, x, y, z, lx, ly, m, dog):
-    """raised deck hatch with coaming, lid and dogs"""
+def axis_for(axis, pivot, pt, want):
+    """the hinge axis signed so that a small POSITIVE turn moves pt along 'want' (right-hand rule)"""
+    a = Vector(axis).normalized()
+    return tuple(a if a.cross(Vector(pt) - Vector(pivot)).dot(Vector(want)) >= 0 else -a)
+
+
+def hatch(b, x, y, z, lx, ly, m, dog, name=None):
+    """raised deck hatch with coaming, lid and dogs; name = the lid is a hinge part on its -X edge (0 shut .. 1 open
+    90 deg) over a dark hold opening"""
     b.cube((x, y, z + 0.05), (lx + 0.06, ly + 0.06, 0.1), m)
-    b.cube((x, y, z + 0.115), (lx, ly, 0.03), m)
+    if name:
+        b.cube((x, y, z + 0.1005), (lx - 0.06, ly - 0.06, 0.002), M("#0b0c0e", 0.95))
+    with lib.part(name, pivot=(x - lx / 2, y, z + 0.13), axis=(0, -1, 0), lo=0, hi=90, group="hatch") if name else contextlib.nullcontext():
+        b.cube((x, y, z + 0.115), (lx, ly, 0.03), m)
     for k in (-1, 1):
         for t in (-0.3, 0.3):
             b.cube((x + t * lx, y + k * (ly / 2 + 0.035), z + 0.09), (0.05, 0.02, 0.04), dog)
@@ -1399,11 +1469,18 @@ def _applied(o):
     return o
 
 
-def turret(g, dark, canvas, steel, kz=1.4, kb=1.5, kl=1.3, elev=0.07):
+def turret(g, dark, canvas, steel, kz=1.4, kb=1.5, kl=1.3, elev=0.07, name=None, at=(0, 0, 0), face=0.0):
     """twin gun house at the origin facing +X: barbette, sloped-front house, tapered barrels with muzzle swell and
     blast bags, sighting hoods, roof hatch, vent, rivet rows, rear ladder. The house is stretched kz tall (its plan
     already fills the forecastle), the barrels are kb thicker and kl longer and elevated a little, so the guns
-    register in the side silhouette at fleet distance (reel v14). Origin = world origin, barbette foot at z = 0."""
+    register in the side silhouette at fleet distance (reel v14). Built at the origin, then baked to 'at' turned by
+    'face'. name: the house is turn part 'turret_<name>' (traverse, positive = left), the guns nested turn part
+    'barrel_<name>' (positive = elevate)."""
+    from mathutils import Matrix
+
+    M4 = Matrix.Translation(at) @ Matrix.Rotation(face, 4, "Z")
+    tb = lib.part(f"turret_{name}", kind="turn", pivot=tuple(at), axis=(0, 0, 1), lo=-150, hi=150) if name else contextlib.nullcontext()
+    tb.__enter__()
     P = [lib.cyl(0.78, 0.28, (0, 0, 0.14), dark, seg=40, bevel=0.03), lib.cyl(0.8, 0.05, (0, 0, 0.27), g, seg=40, bevel=0.012)]
     v = [
         (-0.72, -0.62, 0.27),
@@ -1446,10 +1523,24 @@ def turret(g, dark, canvas, steel, kz=1.4, kb=1.5, kl=1.3, elev=0.07):
     Q = [h]
     zb = 0.56 * kz
     prof = [(0.1, 0), (0.1, 0.22), (0.08, 0.28), (0.068, 0.7), (0.058, 1.75), (0.067, 1.82), (0.067, 1.92), (0.04, 1.92), (0.035, 1.86)]
-    for y in (-0.24, 0.24):
-        Q.append(lib.lathe([(r * kb, z * kl) for r, z in prof], (0.34, y, zb), g, seg=20, rot=(0, HP - elev, 0)))
-        Q.append(lib.lathe([(0.105 * kb, 0), (0.145 * kb, 0.05), (0.15 * kb, 0.12), (0.115 * kb, 0.2)], (0.34, y, zb), canvas, seg=20, rot=(0, HP - elev, 0)))
-    return lib.join(Q, "turret")
+    trun = M4 @ Vector((0.34, 0, zb))
+    gb = (
+        lib.part(f"barrel_{name}", kind="turn", pivot=tuple(trun), axis=(math.sin(face), -math.cos(face), 0), lo=-5, hi=30)
+        if name
+        else contextlib.nullcontext()
+    )
+    with gb:
+        for y in (-0.24, 0.24):
+            Q.append(lib.lathe([(r * kb, z * kl) for r, z in prof], (0.34, y, zb), g, seg=20, rot=(0, HP - elev, 0)))
+            Q.append(
+                lib.lathe([(0.105 * kb, 0), (0.145 * kb, 0.05), (0.15 * kb, 0.12), (0.115 * kb, 0.2)], (0.34, y, zb), canvas, seg=20, rot=(0, HP - elev, 0))
+            )
+    for o in Q:  # bake the placement (parts keep their tags)
+        o.matrix_world = M4 @ o.matrix_world
+        _applied(o)
+    t = h if name else lib.join(Q, "turret")  # named: the barrels stay their own part node
+    tb.__exit__(None, None, None)
+    return t
 
 
 def funnel(P, x, z0, h, r, g, black, steel, brass, rake=-0.12, sy=0.62):
@@ -1570,8 +1661,8 @@ def warship(v):
             bitts(b, xx, yy, dz(xx, yy) - 0.01, dark, black)
         for xx, yy in ((5.3, 0.4), (-4.3, 0.45)):
             mushroom(b, xx, s * yy, dz(xx, yy) - 0.01, dark)
-    for xx, lx, ly in ((4.95, 0.4, 0.5), (-4.45, 0.4, 0.45), (-7.15, 0.4, 0.4)):
-        hatch(b, xx, 0, dz(xx) - 0.01, lx, ly, g, black)
+    for k, (xx, lx, ly) in enumerate(((4.95, 0.4, 0.5), (-4.45, 0.4, 0.45), (-7.15, 0.4, 0.4))):
+        hatch(b, xx, 0, dz(xx) - 0.01, lx, ly, g, black, name=f"hatch_{k + 1}")
     for x0_, x1_ in ((-8.45, xb - 0.08), (xb + 0.08, 8.2)):
         n_ = int((x1_ - x0_) / 0.25)
         for yy in (-0.5, 0.5):
@@ -1646,11 +1737,8 @@ def warship(v):
     for s in (1, -1):
         chain(P, [(8.13 - 0.07 * i, s * (0.28 + 0.004 * i), dz(8.0) + 0.04) for i in range(4)], black, r=0.035, wire=0.011)
     # turrets: A on the forecastle, Y aft (facing astern)
-    for xt, face in ((6.3, 0.0), (-5.7, PI)):
-        t = turret(g, dark, canvas, steel)
-        t.location = (xt, 0, dz(xt) - 0.2)
-        t.rotation_euler = (0, 0, face)
-        P.append(t)
+    for tag, xt, face in (("a", 6.3, 0.0), ("y", -5.7, PI)):
+        P.append(turret(g, dark, canvas, steel, name=tag, at=(xt, 0, dz(xt) - 0.2), face=face))
     # bridge: deckhouse, bridge with windows + wings, compass platform with dodger, director + rangefinder
     zf = dz(3.6, 1.0)
     P.append(lib.box((2.2, 2.0, 0.9), (3.6, 0, zf + 0.45), sup, 0.05))
