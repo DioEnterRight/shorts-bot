@@ -914,7 +914,8 @@
       "ig_state": "posted",
       "yt_attempts": 2,
       "yt_state": "manual_notified",
-      "published_at": "2026-11-26T17:02+05:30"
+      "published_at": "2026-11-26T17:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-144444-en-hetty-green-and-the-panic-of",
@@ -936,7 +937,8 @@
       "ig_state": "posted",
       "yt_attempts": 2,
       "yt_state": "manual_notified",
-      "published_at": "2026-11-26T19:54+05:30"
+      "published_at": "2026-11-26T19:54+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-173933-en-yap-rai-stones-and-money-as",
@@ -958,7 +960,8 @@
       "ig_link": "https://www.instagram.com/reel/DgNXcJrO9Jo/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-26T20:25+05:30"
+      "published_at": "2026-11-26T20:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-204012-en-han-van-meegeren-the-forger",
@@ -980,7 +983,8 @@
       "ig_link": "https://www.instagram.com/reel/DgNkCc6K9Nw/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-26T22:15+05:30"
+      "published_at": "2026-11-26T22:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-214248-en-the-cash-register-was-built",
@@ -1002,7 +1006,8 @@
       "ig_link": "https://www.instagram.com/reel/DgNshIBB622/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-26T23:29+05:30"
+      "published_at": "2026-11-26T23:29+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261126-224737-en-the-town-that-taxed-its-own",
@@ -1025,7 +1030,8 @@
       "ig_state": "posted",
       "yt_video_id": "f6U6yHApXf4",
       "yt_state": "posted",
-      "published_at": "2026-11-27T00:33+05:30"
+      "published_at": "2026-11-27T00:33+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-003518-en-the-ikea-effect",
@@ -1047,7 +1053,8 @@
       "ig_link": "https://www.instagram.com/reel/DgN7l9Ih4me/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T01:41+05:30"
+      "published_at": "2026-11-27T01:41+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-014156-en-the-man-who-bought-london-br",
@@ -1070,7 +1077,8 @@
       "ig_state": "posted",
       "yt_video_id": "Yz-C4_g_rtc",
       "yt_state": "posted",
-      "published_at": "2026-11-27T03:01+05:30"
+      "published_at": "2026-11-27T03:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-023327-en-the-cake-mix-egg-legend",
@@ -1093,7 +1101,8 @@
       "ig_state": "posted",
       "yt_video_id": "jlavjGsRAds",
       "yt_state": "posted",
-      "published_at": "2026-11-27T04:03+05:30"
+      "published_at": "2026-11-27T04:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-033132-en-the-pet-rock-craze-of-1975",
@@ -1116,7 +1125,8 @@
       "ig_state": "posted",
       "yt_video_id": "hAVtgnkDmao",
       "yt_state": "posted",
-      "published_at": "2026-11-27T05:02+05:30"
+      "published_at": "2026-11-27T05:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-043518-en-the-pet-rock-craze",
@@ -1139,7 +1149,8 @@
       "ig_state": "posted",
       "yt_video_id": "hAVtgnkDmao",
       "yt_state": "posted",
-      "published_at": "2026-11-27T06:04+05:30"
+      "published_at": "2026-11-27T06:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-053207-en-the-goldsmith-who-lent-other",
@@ -1162,7 +1173,8 @@
       "ig_state": "posted",
       "yt_video_id": "thmlyaOTWVE",
       "yt_state": "posted",
-      "published_at": "2026-11-27T07:29+05:30"
+      "published_at": "2026-11-27T07:29+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-065623-en-kodak-buried-the-digital-cam",
@@ -1185,7 +1197,8 @@
       "ig_state": "posted",
       "yt_video_id": "97ogeZO-y5s",
       "yt_state": "posted",
-      "published_at": "2026-11-27T08:30+05:30"
+      "published_at": "2026-11-27T08:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-083245-hi-why-atm-pins-have-4-digits",
@@ -1208,7 +1221,8 @@
       "ig_state": "posted",
       "yt_video_id": "lsqUgrBnTyM",
       "yt_state": "posted",
-      "published_at": "2026-11-27T09:38+05:30"
+      "published_at": "2026-11-27T09:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-094033-en-the-window-tax",
@@ -1231,7 +1245,8 @@
       "ig_state": "posted",
       "yt_video_id": "0bbtMzeKgkk",
       "yt_state": "posted",
-      "published_at": "2026-11-27T10:48+05:30"
+      "published_at": "2026-11-27T10:48+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-104819-en-the-bank-holiday-of-1933",
@@ -1254,7 +1269,8 @@
       "ig_state": "posted",
       "yt_video_id": "SpZrxDWlkso",
       "yt_state": "posted",
-      "published_at": "2026-11-27T12:05+05:30"
+      "published_at": "2026-11-27T12:05+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-125625-en-the-decoy-effect",
@@ -1277,7 +1293,8 @@
       "ig_state": "posted",
       "yt_video_id": "zJWSudQ_Jso",
       "yt_state": "posted",
-      "published_at": "2026-11-27T14:41+05:30"
+      "published_at": "2026-11-27T14:41+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-144522-en-cyber-monday",
@@ -1299,7 +1316,8 @@
       "ig_link": "https://www.instagram.com/reel/DgPemHDOMvd/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T16:06+05:30"
+      "published_at": "2026-11-27T16:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-163036-en-roman-salary-myth",
@@ -1321,7 +1339,8 @@
       "ig_link": "https://www.instagram.com/reel/DgPlBPFhE54/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T17:02+05:30"
+      "published_at": "2026-11-27T17:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-173321-en-why-casinos-use-chips",
@@ -5234,8 +5253,397 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261210-125524-en-why-a-healthy-bank-can-colla",
+      "status": "published",
+      "created": "2026-12-10T14:25+05:30",
+      "slot": "2026-12-10 16:48",
+      "ig_media_id": "18422694769085485",
+      "ig_link": "https://www.instagram.com/reel/DgxCOzKuncd/",
+      "ig_state": "posted",
+      "yt_video_id": "XFm-oh65MC4",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T17:13+05:30"
+    },
+    {
+      "id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "title": "Why Gyms Want You To Never Show Up",
+      "topic": "Gym memberships vs pay-per-visit",
+      "canonical_en": "Why do people who pay for a monthly gym membership often pay more than if they paid per visit?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "Thousands of people paid for a gym membership, and went about four times a month.",
+      "duration": 66.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "status": "published",
+      "created": "2026-12-10T16:08+05:30",
+      "slot": "2026-12-10 19:12",
+      "ig_media_id": "18114158945228833",
+      "ig_link": "https://www.instagram.com/reel/DgxSfzNOAqC/",
+      "ig_state": "posted",
+      "yt_video_id": "HOC8w4YLQ2U",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T20:01+05:30"
+    },
+    {
+      "id": "20261210-161022-hi-orange-peel-business-from-ju",
+      "title": "Santre ke chhilke se ₹24,000 🍊",
+      "topic": "Orange peel business from juice stalls",
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "duration": 61.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261210-161022-hi-orange-peel-business-from-ju",
+      "status": "published",
+      "created": "2026-12-10T17:29+05:30",
+      "slot": "2026-12-11 14:24",
+      "ig_media_id": "18080303396468485",
+      "ig_link": "https://www.instagram.com/reel/DgzXOxOOjs9/",
+      "ig_state": "posted",
+      "yt_video_id": "o9RcX6vICUk",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T15:18+05:30"
+    },
+    {
+      "id": "20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "title": "Why Your Chip Bag Is Half Empty",
+      "topic": "Why chip bags are full of air",
+      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "You paid for a bag that is mostly air.",
+      "duration": 63.17,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "status": "published",
+      "created": "2026-12-10T19:17+05:30",
+      "slot": "2026-12-10 21:36",
+      "ig_media_id": "18018486023760737",
+      "ig_link": "https://www.instagram.com/reel/Dgxi-Ejh8yT/",
+      "ig_state": "posted",
+      "yt_video_id": "wNhEICPDlJQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-10T22:36+05:30"
+    },
+    {
+      "id": "20261210-191950-en-why-free-trials-ask-for-your",
+      "title": "The Free Trial That Wasn't Free",
+      "topic": "Why free trials ask for your card",
+      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "If a store gives you seven free days, it still wants your card.",
+      "duration": 67.67,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261210-191950-en-why-free-trials-ask-for-your",
+      "status": "published",
+      "created": "2026-12-10T21:37+05:30",
+      "slot": "2026-12-11 00:00",
+      "ig_media_id": "17893253007620806",
+      "ig_link": "https://www.instagram.com/reel/DgxzendBAxS/",
+      "ig_state": "posted",
+      "yt_video_id": "0MBuZXqYNns",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T00:51+05:30"
+    },
+    {
+      "id": "20261210-213930-en-bank-toasters-and-regulation",
+      "title": "Why Banks Used to Hand Out Toasters",
+      "topic": "Bank toasters and Regulation Q",
+      "canonical_en": "Why did banks give away toasters to new customers in the 1950s to 1970s? (Regulation Q interest caps)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Banks weren't allowed to pay you, so they paid you in toasters.",
+      "duration": 66.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261210-213930-en-bank-toasters-and-regulation",
+      "status": "published",
+      "created": "2026-12-10T23:15+05:30",
+      "slot": "2026-12-11 02:24",
+      "ig_media_id": "17919163557559446",
+      "ig_link": "https://www.instagram.com/reel/DgyEAtgskX_/",
+      "ig_state": "posted",
+      "yt_video_id": "13J_es0MjfU",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T03:25+05:30"
+    },
+    {
+      "id": "20261211-005526-en-how-a-coffee-chain-holds-you",
+      "title": "The Coffee Shop That Acts Like a Bank",
+      "topic": "How a coffee chain holds your prepaid money",
+      "canonical_en": "How does Starbucks hold over a billion dollars of customers' prepaid card and app money that works like an interest-free loan?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A coffee chain is holding over a billion dollars of strangers' money.",
+      "duration": 62.47,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "impossible_object",
+        "tone": "wonder",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261211-005526-en-how-a-coffee-chain-holds-you",
+      "status": "published",
+      "created": "2026-12-11T02:40+05:30",
+      "slot": "2026-12-11 04:48",
+      "ig_media_id": "18117633601896425",
+      "ig_link": "https://www.instagram.com/reel/DgyUdidvtaX/",
+      "ig_state": "posted",
+      "yt_video_id": "l6w887QdxdQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T05:38+05:30"
+    },
+    {
+      "id": "20261211-024335-en-executive-order-6102-the-193",
+      "title": "The Day You Had to Hand In Your Gold",
+      "topic": "Executive Order 6102: the 1933 gold surrender",
+      "canonical_en": "Why did the US government order citizens to hand in their gold in 1933 (Executive Order 6102)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "In 1933, owning gold coins could send you to prison.",
+      "duration": 71.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "two_timelines",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261211-024335-en-executive-order-6102-the-193",
+      "status": "published",
+      "created": "2026-12-11T03:50+05:30",
+      "slot": "2026-12-11 07:12",
+      "ig_media_id": "18138552214753673",
+      "ig_link": "https://www.instagram.com/reel/Dgyk5zshk0k/",
+      "ig_state": "posted",
+      "yt_video_id": "Z72TapJavX8",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T08:13+05:30"
+    },
+    {
+      "id": "20261211-045707-en-john-harrison-and-the-longit",
+      "title": "The Clockmaker the Experts Ignored",
+      "topic": "John Harrison and the longitude prize",
+      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "A carpenter's clock beat the nation's astronomers, and they still wouldn't pay him.",
+      "duration": 82.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261211-045707-en-john-harrison-and-the-longit",
+      "status": "published",
+      "created": "2026-12-11T06:11+05:30",
+      "slot": "2026-12-11 09:36",
+      "ig_media_id": "18117304547463453",
+      "ig_link": "https://www.instagram.com/reel/Dgy1bnrz6SV/",
+      "ig_state": "posted",
+      "yt_video_id": "gLn9Kk_615w",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T10:01+05:30"
+    },
+    {
+      "id": "20261211-075551-en-dutch-auction",
+      "title": "The Auction Where the Price Falls",
+      "topic": "Dutch auction",
+      "canonical_en": "Why is a falling-price auction called a Dutch auction?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "At this auction, the price only falls, and the first bidder wins.",
+      "duration": 70.11,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "cold_open_rewind",
+        "hook": "giant_number",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261211-075551-en-dutch-auction",
+      "status": "published",
+      "created": "2026-12-11T10:27+05:30",
+      "slot": "2026-12-11 12:00",
+      "ig_media_id": "18461324983134261",
+      "ig_link": "https://www.instagram.com/reel/DgzF4ryhH7g/",
+      "ig_state": "posted",
+      "yt_video_id": "rboBk4SQmxw",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T12:37+05:30"
+    },
+    {
+      "id": "20261211-125521-en-costco-hot-dog-price",
+      "title": "The Hot Dog a Giant Store Won't Reprice",
+      "topic": "Costco hot dog price",
+      "canonical_en": "Why does Costco still sell its hot dog and soda combo for $1.50, the price it set in 1985?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "A hot dog and a soda have cost one dollar fifty since 1985.",
+      "duration": 67.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261211-125521-en-costco-hot-dog-price",
+      "status": "published",
+      "created": "2026-12-11T15:17+05:30",
+      "slot": "2026-12-11 16:48",
+      "ig_media_id": "18047390813838509",
+      "ig_link": "https://www.instagram.com/reel/Dgzm0rGBlci/",
+      "ig_state": "posted",
+      "yt_video_id": "ZJ8DjXAtEMo",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T17:15+05:30"
+    },
+    {
+      "id": "20261211-151957-en-the-fake-was-price-on-a-sale",
+      "title": "The 'Was' Price That Never Existed",
+      "topic": "The fake 'was' price on a sale tag",
+      "canonical_en": "Why does a store's 'was $100, now $60' sign make you feel you saved, and how did one law end fake 'was' prices? (reference pricing)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "The 'was one hundred dollars' price on that jacket tag may never have been charged.",
+      "duration": 73.09,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261211-151957-en-the-fake-was-price-on-a-sale",
       "status": "queued",
-      "created": "2026-12-10T14:25+05:30"
+      "created": "2026-12-11T16:08+05:30"
+    },
+    {
+      "id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "title": "Khali Tin Dabba Wali 🪴",
+      "topic": "Painted oil tins sold as terrace planters",
+      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
+      "duration": 59.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "status": "queued",
+      "created": "2026-12-11T17:40+05:30"
     }
   ],
   "version": 2,

@@ -2613,6 +2613,222 @@
       "video_id": "20261210-125524-en-why-a-healthy-bank-can-colla",
       "status": "produced",
       "created": "2026-12-10T14:25+05:30"
+    },
+    {
+      "canonical_en": "Why do people who pay for a monthly gym membership often pay more than if they paid per visit?",
+      "question": "Why do gym memberships cost more than going pay-per-visit?",
+      "hook": "People paid for a gym and went four times a month.",
+      "angle": "A cartoon bar chart with a free-spirited customer who wildly overestimates his own future visits. It is based on a real economics study of gym members, not a vague claim.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
+      "status": "produced",
+      "created": "2026-12-10T16:08+05:30"
+    },
+    {
+      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
+      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
+      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
+      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261210-161022-hi-orange-peel-business-from-ju",
+      "status": "produced",
+      "created": "2026-12-10T17:29+05:30"
+    },
+    {
+      "canonical_en": "Why are chip bags half empty, and what is the air in them actually for?",
+      "question": "Why is a bag of chips full of air?",
+      "hook": "You paid for a bag that is mostly air.",
+      "angle": "A tiny cartoon chip rides a conveyor belt into a bag. The air turns out to be a gas that stops crumbs and spoilage, plus the cushion that protects the chips.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-173207-en-why-chip-bags-are-full-of-ai",
+      "status": "produced",
+      "created": "2026-12-10T19:17+05:30"
+    },
+    {
+      "canonical_en": "Why do free trials ask for your card up front even though many people forget to cancel?",
+      "question": "Why does a free trial ask for your card?",
+      "hook": "The product was free, but the card was not.",
+      "angle": "A man signs up for a seven-day trial and the story follows the calendar and the card. It explains inertia: the business expects you to do nothing.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-191950-en-why-free-trials-ask-for-your",
+      "status": "produced",
+      "created": "2026-12-10T21:37+05:30"
+    },
+    {
+      "canonical_en": "Why did banks give away toasters to new customers in the 1950s to 1970s? (Regulation Q interest caps)",
+      "question": "Why did banks give away free toasters?",
+      "hook": "Banks weren't allowed to pay you, so they paid you in toasters.",
+      "angle": "Interest-rate caps (Regulation Q) pushed banks to compete with gifts instead of rates, shown as one customer walking out with an armful of appliances.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261210-213930-en-bank-toasters-and-regulation",
+      "status": "produced",
+      "created": "2026-12-10T23:15+05:30"
+    },
+    {
+      "canonical_en": "How does Starbucks hold over a billion dollars of customers' prepaid card and app money that works like an interest-free loan?",
+      "question": "How does Starbucks keep your money?",
+      "hook": "Starbucks holds over a billion dollars of other people's money.",
+      "angle": "Your top-up becomes a free loan: you pay now, they deliver coffee later, and unused balances sit there.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "impossible_object",
+        "tone": "wonder",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-005526-en-how-a-coffee-chain-holds-you",
+      "status": "produced",
+      "created": "2026-12-11T02:40+05:30"
+    },
+    {
+      "canonical_en": "Why did the US government order citizens to hand in their gold in 1933 (Executive Order 6102)?",
+      "question": "Why did America order its citizens to surrender their gold in 1933?",
+      "hook": "In 1933, owning gold coins could send you to prison.",
+      "angle": "A single shopkeeper hands his coins over a bank counter and gets paper in return. The explainer shows why banks needed gold, and how the price changed afterward.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "two_timelines",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-024335-en-executive-order-6102-the-193",
+      "status": "produced",
+      "created": "2026-12-11T03:50+05:30"
+    },
+    {
+      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
+      "question": "How did a carpenter's clock beat the best astronomers at the biggest prize in Britain?",
+      "hook": "A carpenter beat the nation's scientists with a clock.",
+      "angle": "The prize committee kept moving the finish line while sailors died for lack of an answer. The turn comes when the king stepped in.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-045707-en-john-harrison-and-the-longit",
+      "status": "produced",
+      "created": "2026-12-11T06:11+05:30"
+    },
+    {
+      "canonical_en": "Why is a falling-price auction called a Dutch auction?",
+      "question": "Why does a Dutch auction start high and fall?",
+      "hook": "At this auction, the price falls, and the first bidder wins.",
+      "angle": "Tulip and flower clocks: the price falls on a dial and you hit the buzzer. Waiting costs you the flowers, and bidding costs you money.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "cold_open_rewind",
+        "hook": "giant_number",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-075551-en-dutch-auction",
+      "status": "produced",
+      "created": "2026-12-11T10:27+05:30"
+    },
+    {
+      "canonical_en": "Why does Costco still sell its hot dog and soda combo for $1.50, the price it set in 1985?",
+      "question": "Why has a Costco hot dog cost $1.50 for forty years?",
+      "hook": "One hot dog has cost $1.50 since 1985, and the store would rather lose money than change it.",
+      "angle": "A loss leader seen from the stockroom. The hot dog is the promise that gets you through the door, and the rest of the cart pays for it.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-125521-en-costco-hot-dog-price",
+      "status": "produced",
+      "created": "2026-12-11T15:17+05:30"
+    },
+    {
+      "canonical_en": "Why does a store's 'was $100, now $60' sign make you feel you saved, and how did one law end fake 'was' prices? (reference pricing)",
+      "question": "What was the 'was' price on the sale tag, and did anyone ever pay it?",
+      "hook": "The 'was $100' price on that tag may never have been charged to anyone.",
+      "angle": "A shopper follows one jacket tag from the day it is printed, showing that the high price lasted a few days at most (rules like the FTC's former-price guidance require a real earlier price). It stays on the shopper's side, with no store named.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-151957-en-the-fake-was-price-on-a-sale",
+      "status": "produced",
+      "created": "2026-12-11T16:08+05:30"
+    },
+    {
+      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
+      "question": "मिठाई की दुकान के खाली तेल के डब्बे का क्या होता है?",
+      "hook": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
+      "angle": "Buys empties from sweet shops, paints them in bright colours, sells to terrace gardeners. Reference R1.",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "status": "produced",
+      "created": "2026-12-11T17:40+05:30"
     }
   ],
   "backlog": [
@@ -2947,125 +3163,6 @@
       "added": "2026-12-03T17:53+05:30"
     },
     {
-      "canonical_en": "A boy collects orange peels from juice stalls in winter, dries them, and sells them to herbal shops, netting ₹24,000",
-      "title": "Santre ke Chhilke Wali 🍊",
-      "question": "संतरे का जूस बनने के बाद जो छिलका फेंका जाता है, वह कहाँ बिकता है?",
-      "hook": "इस लड़के ने संतरे के छिलकों से 45 दिन में ₹24,000 कमा लिए!",
-      "angle": "Seasonal peel business; dried peel sold to herbal and ayurvedic shops for face packs and tea. Reference R2 (seasonal).",
-      "why_care": "Orange season is on, and peels are thrown out of every juice stall.",
-      "payoff": "जिसने कहा था 'कूड़ा उठाएगा', उसी की दुकान से अब छिलके का पाउडर जाता है।",
-      "visual_moments": [
-        "Peels piled outside a juice stall",
-        "Rooftop sheets of drying orange peel",
-        "Herbal-shop shelf filling with packs"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 250,
-            "unit": "kg dried peel",
-            "unit_price": 120,
-            "amount": 30000,
-            "seller": "hero",
-            "buyer": "herbal and ayurvedic shops"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "sacks, labour, transport"
-          }
-        ],
-        "net": 24000,
-        "context": []
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
-    },
-    {
-      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
-      "title": "Khali Tin Dabba Wali 🪴",
-      "question": "मिठाई की दुकान के खाली तेल के डब्बे का क्या होता है?",
-      "hook": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
-      "angle": "Buys empties from sweet shops, paints them in bright colours, sells to terrace gardeners. Reference R1.",
-      "why_care": "Empty tins pile up behind every sweet shop and halwai.",
-      "payoff": "जिसने कहा था 'कबाड़ी बनेगा', उसी की छत पर आज उसी का रंगा डब्बा लगा है।",
-      "visual_moments": [
-        "Stack of tins behind a sweet shop",
-        "Brush painting bright colours",
-        "Row of planters on a terrace"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "taane_wala",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 300,
-            "unit": "planter",
-            "unit_price": 150,
-            "amount": 45000,
-            "seller": "hero",
-            "buyer": "terrace gardeners"
-          },
-          {
-            "kind": "cost",
-            "amount": 12000,
-            "why": "300 empty tins at ₹40"
-          },
-          {
-            "kind": "cost",
-            "amount": 4500,
-            "why": "paint and brushes"
-          }
-        ],
-        "net": 28500,
-        "context": []
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
-    },
-    {
       "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
       "title": "Chai Patti Wali ☕",
       "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
@@ -3349,43 +3446,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
-      "title": "The Clockmaker the Experts Ignored",
-      "question": "How did a carpenter's clock beat the best astronomers at the biggest prize in Britain?",
-      "hook": "A carpenter beat the nation's scientists with a clock.",
-      "angle": "The prize committee kept moving the finish line while sailors died for lack of an answer. The turn comes when the king stepped in.",
-      "why_care": "It's a story about stubborn proof against institutions.",
-      "payoff": "After forty years of waiting, the carpenter finally collected the money, because the king stepped in.",
-      "visual_moments": [
-        "A ship drifting lost in a storm",
-        "A big pocket-watch clock ticking on a velvet cushion",
-        "Stuffy judges shaking their heads in a row"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "ticking_clock",
-        "hook": "myth_flip",
-        "tone": "bittersweet",
-        "ending": "karma_payback"
-      },
-      "research_basis": "evergreen (Longitude Act 1714, £20,000; H4 sea trial 1761-62; George III intervention 1773)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
     },
     {
       "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",

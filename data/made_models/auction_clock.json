@@ -1,0 +1,125 @@
+{
+ "id": "auction_clock",
+ "what": "auction clock",
+ "words": [
+  "auction",
+  "clock",
+  "auction",
+  "clock",
+  "auction",
+  "clock"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    1.4,
+    0.0
+   ],
+   "size": [
+    1.7,
+    0.12,
+    1.7
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.8,
+   "metal": 0
+  },
+  {
+   "s": "torus",
+   "at": [
+    0.0,
+    1.4,
+    0.05
+   ],
+   "size": [
+    1.7,
+    1.7,
+    0.15
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.6,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    1.75,
+    0.1
+   ],
+   "size": [
+    0.06,
+    0.7,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.7,
+   "metal": 0,
+   "part": "hand"
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    2.1,
+    0.12
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.3,
+   "metal": 0.4,
+   "part": "hand"
+  }
+ ],
+ "parts": {
+  "hand": {
+   "kind": "spin",
+   "pivot": [
+    0.0,
+    1.4,
+    0.1
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": -120.0,
+   "hi": 120.0,
+   "group": "hand",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  1.7,
+  1.7,
+  1.7
+ ]
+}
