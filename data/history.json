@@ -5754,6 +5754,32 @@
       "yt_video_id": "-TCDOG1VCw4",
       "yt_state": "posted",
       "published_at": "2026-12-12T02:27+05:30"
+    },
+    {
+      "id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "title": "The Day the BBC Grew Spaghetti",
+      "topic": "The BBC spaghetti harvest hoax",
+      "canonical_en": "The BBC's 1957 April Fools spaghetti harvest broadcast, after which viewers asked how to grow spaghetti trees",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "The BBC showed a family picking spaghetti from trees, and people believed it.",
+      "duration": 73.81,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "status": "queued",
+      "created": "2026-12-12T02:52+05:30"
     }
   ],
   "version": 2,
