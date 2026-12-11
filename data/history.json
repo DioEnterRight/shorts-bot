@@ -1316,7 +1316,8 @@
       "ig_link": "https://www.instagram.com/reel/DgPemHDOMvd/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T16:06+05:30"
+      "published_at": "2026-11-27T16:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-163036-en-roman-salary-myth",
@@ -5582,7 +5583,11 @@
       },
       "tag": "vid-20261211-125521-en-costco-hot-dog-price",
       "status": "queued",
-      "created": "2026-12-11T15:17+05:30"
+      "created": "2026-12-11T15:17+05:30",
+      "slot": "2026-12-11 16:48",
+      "ig_media_id": "18047390813838509",
+      "ig_link": "https://www.instagram.com/reel/Dgzm0rGBlci/",
+      "ig_state": "posted"
     },
     {
       "id": "20261211-151957-en-the-fake-was-price-on-a-sale",
