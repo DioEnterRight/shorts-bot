@@ -2847,6 +2847,24 @@
       "video_id": "20261211-174231-en-wrigley-s-free-gum-mailing",
       "status": "produced",
       "created": "2026-12-11T19:30+05:30"
+    },
+    {
+      "canonical_en": "Why do coins have ridged edges, and what crime were they designed to stop?",
+      "question": "Why do some coins have grooves on the edge?",
+      "hook": "Coin edges have grooves because people used to shave them.",
+      "angle": "Coin clipping, where people trimmed silver from smooth edges and spent the lighter coin at full value, is the cause. The edge pattern was the fix, because a shaved coin showed at a glance. It is tied to the English recoinage of the 1690s under Isaac Newton at the Mint, though ridged edges were used earlier.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-193241-en-why-coins-have-ridged-edges",
+      "status": "produced",
+      "created": "2026-12-11T22:22+05:30"
     }
   ],
   "backlog": [
@@ -3464,6 +3482,117 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
+    },
+    {
+      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
+      "title": "Why Your PIN Has Four Digits",
+      "question": "Why is your bank PIN only four digits long?",
+      "hook": "Your PIN is four digits because one man's wife couldn't remember six.",
+      "angle": "An origin story told by the inventor himself. John Shepherd-Barron wanted six digits for the first cash machine in 1967, but his wife could only remember four. It is the inventor's own account, and the video says so.",
+      "why_care": "It is one small human detail behind a code you use every week.",
+      "payoff": "A number you type every week was decided by one wife's memory.",
+      "visual_moments": [
+        "A woman trying to recall six digits and giving up",
+        "A cash machine dropping coins",
+        "A keypad with four glowing digits"
+      ],
+      "fact_status": "disputed",
+      "category": "business",
+      "format": "explainer",
+      "series": "Origin of Everyday Things",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (the inventor's own account; verify the details)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-11T22:22+05:30"
+    },
+    {
+      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
+      "title": "Three Golden Balls and a Banker's Legend",
+      "question": "Why is a pawnshop sign three golden balls?",
+      "hook": "Legend says a giant's club made the pawnshop sign.",
+      "angle": "Legend and documented history side by side. One story ties the sign to the Medici coat of arms, which had balls on it. Another story says Saint Nicholas gave three bags of gold to three sisters. The video frames them as legend, since the origin is disputed.",
+      "why_care": "It is a sign you've seen forever with a story you never knew.",
+      "payoff": "Nobody can say which story is true, yet the sign still hangs over pawnshops.",
+      "visual_moments": [
+        "Three gold bags landing on a windowsill",
+        "A crest turning into a pawnshop sign",
+        "A customer trading a watch for coins"
+      ],
+      "fact_status": "legend",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Signs You Never Questioned",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "triumphant_underdog",
+        "ending": "legend_says"
+      },
+      "research_basis": "evergreen (origin disputed)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-11T22:22+05:30"
+    },
+    {
+      "canonical_en": "What does the rule of 72 show about how fast money doubles?",
+      "title": "The Number That Doubles Your Money",
+      "question": "How long does it take your money to double?",
+      "hook": "One number tells you when your money doubles.",
+      "angle": "Imagine you with one coin. Divide 72 by the interest rate to get the doubling time, shown as stacks of coins doubling in a row at different rates. It is a rule of thumb, and the video says so. It is an explanation, not advice to buy anything.",
+      "why_care": "It is a quick mental tool for loans and savings.",
+      "payoff": "At nine percent you wait eight years, and the same math makes debt double just as fast.",
+      "visual_moments": [
+        "A coin stack doubling again and again",
+        "Two stacks racing at different rates",
+        "A debt tower doubling next to a savings stack"
+      ],
+      "fact_status": "documented",
+      "category": "self_improvement",
+      "format": "explainer",
+      "series": "Money Math in One Minute",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-11T22:22+05:30"
     }
   ]
 }
