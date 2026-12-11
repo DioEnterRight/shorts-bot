@@ -2901,6 +2901,24 @@
       "video_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
       "status": "produced",
       "created": "2026-12-12T02:52+05:30"
+    },
+    {
+      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
+      "question": "Why is your bank PIN only four digits long?",
+      "hook": "Your PIN is four digits because one man's wife couldn't remember six.",
+      "angle": "An origin story told by the inventor himself. John Shepherd-Barron wanted six digits for the first cash machine in 1967, but his wife could only remember four. It is the inventor's own account, and the video says so.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-025448-en-why-pins-have-four-digits",
+      "status": "produced",
+      "created": "2026-12-12T04:38+05:30"
     }
   ],
   "backlog": [
@@ -3518,43 +3536,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
-      "title": "Why Your PIN Has Four Digits",
-      "question": "Why is your bank PIN only four digits long?",
-      "hook": "Your PIN is four digits because one man's wife couldn't remember six.",
-      "angle": "An origin story told by the inventor himself. John Shepherd-Barron wanted six digits for the first cash machine in 1967, but his wife could only remember four. It is the inventor's own account, and the video says so.",
-      "why_care": "It is one small human detail behind a code you use every week.",
-      "payoff": "A number you type every week was decided by one wife's memory.",
-      "visual_moments": [
-        "A woman trying to recall six digits and giving up",
-        "A cash machine dropping coins",
-        "A keypad with four glowing digits"
-      ],
-      "fact_status": "disputed",
-      "category": "business",
-      "format": "explainer",
-      "series": "Origin of Everyday Things",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "before_after",
-        "hook": "paradox_fact",
-        "tone": "cozy_clever",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen (the inventor's own account; verify the details)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-11T22:22+05:30"
     },
     {
       "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",

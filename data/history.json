@@ -5780,6 +5780,32 @@
       "tag": "vid-20261212-015448-en-the-bbc-spaghetti-harvest-ho",
       "status": "queued",
       "created": "2026-12-12T02:52+05:30"
+    },
+    {
+      "id": "20261212-025448-en-why-pins-have-four-digits",
+      "title": "Why Your PIN Has Four Digits",
+      "topic": "Why PINs have four digits",
+      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Your PIN is four digits because one man's wife couldn't remember six.",
+      "duration": 57.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261212-025448-en-why-pins-have-four-digits",
+      "status": "queued",
+      "created": "2026-12-12T04:38+05:30"
     }
   ],
   "version": 2,
