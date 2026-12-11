@@ -5583,12 +5583,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261211-125521-en-costco-hot-dog-price",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-11T15:17+05:30",
       "slot": "2026-12-11 16:48",
       "ig_media_id": "18047390813838509",
       "ig_link": "https://www.instagram.com/reel/Dgzm0rGBlci/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ZJ8DjXAtEMo",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T17:15+05:30"
     },
     {
       "id": "20261211-151957-en-the-fake-was-price-on-a-sale",
