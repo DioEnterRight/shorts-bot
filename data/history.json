@@ -5618,6 +5618,32 @@
       "tag": "vid-20261211-151957-en-the-fake-was-price-on-a-sale",
       "status": "queued",
       "created": "2026-12-11T16:08+05:30"
+    },
+    {
+      "id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "title": "Khali Tin Dabba Wali 🪴",
+      "topic": "Painted oil tins sold as terrace planters",
+      "canonical_en": "A young man buys empty 15 kg oil tins from sweet shops, paints them, and sells them as planters, netting ₹28,500",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने खाली डब्बों से 50 दिन में ₹28,500 कमा लिए!",
+      "duration": 59.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "status": "queued",
+      "created": "2026-12-11T17:40+05:30"
     }
   ],
   "version": 2,
