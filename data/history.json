@@ -1269,7 +1269,8 @@
       "ig_state": "posted",
       "yt_video_id": "SpZrxDWlkso",
       "yt_state": "posted",
-      "published_at": "2026-11-27T12:05+05:30"
+      "published_at": "2026-11-27T12:05+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-125625-en-the-decoy-effect",
