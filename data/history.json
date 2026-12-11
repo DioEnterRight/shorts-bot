@@ -5649,6 +5649,32 @@
       "tag": "vid-20261211-161047-hi-painted-oil-tins-sold-as-ter",
       "status": "queued",
       "created": "2026-12-11T17:40+05:30"
+    },
+    {
+      "id": "20261211-174231-en-wrigley-s-free-gum-mailing",
+      "title": "The Gum Maker Who Mailed Free Samples",
+      "topic": "Wrigley's free gum mailing",
+      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "William Wrigley the Gum Maker mailed free gum to every name in the phone book.",
+      "duration": 63.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "tag": "vid-20261211-174231-en-wrigley-s-free-gum-mailing",
+      "status": "queued",
+      "created": "2026-12-11T19:30+05:30"
     }
   ],
   "version": 2,

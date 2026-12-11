@@ -2829,6 +2829,24 @@
       "video_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
       "status": "produced",
       "created": "2026-12-11T17:40+05:30"
+    },
+    {
+      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
+      "question": "Why did a man mail free gum to everyone in the phone book?",
+      "hook": "He mailed free gum to every name in the phone book.",
+      "angle": "Mail four sticks to strangers who never asked, and wait. The unusual part is the patience.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-174231-en-wrigley-s-free-gum-mailing",
+      "status": "produced",
+      "created": "2026-12-11T19:30+05:30"
     }
   ],
   "backlog": [
@@ -3446,43 +3464,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
-      "title": "The Gum Maker Who Mailed Free Samples",
-      "question": "Why did a man mail free gum to everyone in the phone book?",
-      "hook": "He mailed free gum to every name in the phone book.",
-      "angle": "Mail four sticks to strangers who never asked, and wait. The unusual part is the patience.",
-      "why_care": "Giving away a little sample looks like waste, until you see what the crowd does next.",
-      "payoff": "The people who called him wasteful were the ones asking shops for more.",
-      "visual_moments": [
-        "Mail carrier with sacks of tiny packets walking door to door",
-        "A shopkeeper facing a line of customers asking for gum",
-        "A map of the whole country covered with envelopes"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "wonder",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (1915 phone-book sampling campaign, widely documented; verify exact counts before scripting)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
     }
   ]
 }
