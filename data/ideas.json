@@ -2775,6 +2775,24 @@
       "video_id": "20261211-075551-en-dutch-auction",
       "status": "produced",
       "created": "2026-12-11T10:27+05:30"
+    },
+    {
+      "canonical_en": "Why does Costco still sell its hot dog and soda combo for $1.50, the price it set in 1985?",
+      "question": "Why has a Costco hot dog cost $1.50 for forty years?",
+      "hook": "One hot dog has cost $1.50 since 1985, and the store would rather lose money than change it.",
+      "angle": "A loss leader seen from the stockroom. The hot dog is the promise that gets you through the door, and the rest of the cart pays for it.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-125521-en-costco-hot-dog-price",
+      "status": "produced",
+      "created": "2026-12-11T15:17+05:30"
     }
   ],
   "backlog": [
@@ -3491,6 +3509,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-09T04:33+05:30"
+    },
+    {
+      "canonical_en": "Why does a store's 'was $100, now $60' sign make you feel you saved, and how did one law end fake 'was' prices? (reference pricing)",
+      "title": "The 'Was' Price That Never Existed",
+      "question": "What was the 'was' price on the sale tag, and did anyone ever pay it?",
+      "hook": "The 'was $100' price on that tag may never have been charged to anyone.",
+      "angle": "A shopper follows one jacket tag from the day it is printed, showing that the high price lasted a few days at most (rules like the FTC's former-price guidance require a real earlier price). It stays on the shopper's side, with no store named.",
+      "why_care": "The viewer has just seen hundreds of sale tags and can check one next time.",
+      "payoff": "The jacket wasn't marked down, you were marked up.",
+      "visual_moments": [
+        "A price tag where the old price is stamped on right before the sale sign goes up",
+        "A jacket on the rack with a calendar showing it at $100 for only three days",
+        "A shopper holding the receipt with a smug grin, then a look of doubt"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Tricks on the Price Tag",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen and seasonal (holiday sales). Fake reference pricing is a documented practice and has led to lawsuits and regulator action. Overlaps loosely with the 'department store that banned fake sales' video, so make it about the shopper's tag, not the store.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-11T15:17+05:30"
     }
   ]
 }

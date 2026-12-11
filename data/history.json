@@ -5554,6 +5554,32 @@
       "yt_video_id": "rboBk4SQmxw",
       "yt_state": "posted",
       "published_at": "2026-12-11T12:37+05:30"
+    },
+    {
+      "id": "20261211-125521-en-costco-hot-dog-price",
+      "title": "The Hot Dog a Giant Store Won't Reprice",
+      "topic": "Costco hot dog price",
+      "canonical_en": "Why does Costco still sell its hot dog and soda combo for $1.50, the price it set in 1985?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "A hot dog and a soda have cost one dollar fifty since 1985.",
+      "duration": 67.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "why_mechanism",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261211-125521-en-costco-hot-dog-price",
+      "status": "queued",
+      "created": "2026-12-11T15:17+05:30"
     }
   ],
   "version": 2,
