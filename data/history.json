@@ -5470,6 +5470,32 @@
       "tag": "vid-20261211-024335-en-executive-order-6102-the-193",
       "status": "queued",
       "created": "2026-12-11T03:50+05:30"
+    },
+    {
+      "id": "20261211-045707-en-john-harrison-and-the-longit",
+      "title": "The Clockmaker the Experts Ignored",
+      "topic": "John Harrison and the longitude prize",
+      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "A carpenter's clock beat the nation's astronomers, and they still wouldn't pay him.",
+      "duration": 82.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261211-045707-en-john-harrison-and-the-longit",
+      "status": "queued",
+      "created": "2026-12-11T06:11+05:30"
     }
   ],
   "version": 2,

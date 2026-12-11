@@ -2739,6 +2739,24 @@
       "video_id": "20261211-024335-en-executive-order-6102-the-193",
       "status": "produced",
       "created": "2026-12-11T03:50+05:30"
+    },
+    {
+      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
+      "question": "How did a carpenter's clock beat the best astronomers at the biggest prize in Britain?",
+      "hook": "A carpenter beat the nation's scientists with a clock.",
+      "angle": "The prize committee kept moving the finish line while sailors died for lack of an answer. The turn comes when the king stepped in.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "bittersweet",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-045707-en-john-harrison-and-the-longit",
+      "status": "produced",
+      "created": "2026-12-11T06:11+05:30"
     }
   ],
   "backlog": [
@@ -3418,43 +3436,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "John Harrison built a clock to solve longitude and was snubbed by the experts",
-      "title": "The Clockmaker the Experts Ignored",
-      "question": "How did a carpenter's clock beat the best astronomers at the biggest prize in Britain?",
-      "hook": "A carpenter beat the nation's scientists with a clock.",
-      "angle": "The prize committee kept moving the finish line while sailors died for lack of an answer. The turn comes when the king stepped in.",
-      "why_care": "It's a story about stubborn proof against institutions.",
-      "payoff": "After forty years of waiting, the carpenter finally collected the money, because the king stepped in.",
-      "visual_moments": [
-        "A ship drifting lost in a storm",
-        "A big pocket-watch clock ticking on a velvet cushion",
-        "Stuffy judges shaking their heads in a row"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "ticking_clock",
-        "hook": "myth_flip",
-        "tone": "bittersweet",
-        "ending": "karma_payback"
-      },
-      "research_basis": "evergreen (Longitude Act 1714, £20,000; H4 sea trial 1761-62; George III intervention 1773)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
     },
     {
       "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",

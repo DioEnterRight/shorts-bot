@@ -1,3 +1,9 @@
 {"ts": "2026-12-10T16:11:27Z", "video": "20261210-213930-en-bank-toasters-and-regulation", "by": "claude", "asked": "toaster", "then": "made/toaster", "where": "beat 7 prop 1"}
 {"ts": "2026-12-10T19:40:54Z", "video": "20261211-005526-en-how-a-coffee-chain-holds-you", "by": "claude", "asked": "wallet_card", "then": "made/wallet_card", "where": "beat 3 prop 1"}
 {"ts": "2026-12-10T19:40:54Z", "video": "20261211-005526-en-how-a-coffee-chain-holds-you", "by": "claude", "asked": "wall_clock_big", "then": "made/wall_clock_big", "where": "beat 11 prop 1"}
+{"ts": "2026-12-10T23:29:00Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "clock", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 2"}
+{"ts": "2026-12-10T23:29:09Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "wall clock big", "then": "made/wall_clock_big", "where": "beat 6 prop 1"}
+{"ts": "2026-12-10T23:44:47Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "h4_watch_cushion", "then": "made/h4_watch_cushion", "where": "beat 7 prop 1"}
+{"ts": "2026-12-10T23:44:47Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "watch_home", "then": "made/watch_home", "where": "beat 10 prop 1"}
+{"ts": "2026-12-10T23:44:47Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "watch_local", "then": "made/watch_local", "where": "beat 10 prop 2"}
+{"ts": "2026-12-10T23:44:47Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "nautical_chart", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 10 prop 3"}
