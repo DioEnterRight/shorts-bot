@@ -1339,7 +1339,8 @@
       "ig_link": "https://www.instagram.com/reel/DgPlBPFhE54/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T17:02+05:30"
+      "published_at": "2026-11-27T17:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-173321-en-why-casinos-use-chips",
