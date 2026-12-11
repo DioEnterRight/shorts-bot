@@ -78,6 +78,7 @@ FIXED = {
     "s": ("#bfe9f7", 0.3, 0.0, "#7fd6f0", 1.1),
     "wh": ("#f2f0ea", 0.45),
     "pp": ("#f3eee0", 0.8),
+    "cash": ("#86a97c", 0.82),
     "gd": ("#d9a441", 0.26, 0.95),
     "br": ("#c9a44a", 0.3, 0.9),
     "cu": ("#c4683c", 0.3, 0.9),
@@ -205,6 +206,13 @@ def G(parts, loc=(0, 0, 0), rot=(0, 0, 0), sc=1.0):
     return ("grp", dict(parts=parts, loc=loc, rot=rot, sc=sc))
 
 
+def Part(name, parts, pivot=(0, 0, 0), axis=(0, 0, 1), kind="hinge", lo=0.0, hi=90.0, group=None, radius=None):
+    """a movable part (blender/PARTS.md): everything built inside is its own node. pivot/axis are in the current frame
+    (a G() around it moves them too); a repeated name gets _2, _3 ..; hinge 0 = as built .. 1 = hi deg, turn = deg,
+    slide = 0..1 x hi metres, spin = turns"""
+    return ("part", dict(name=name, parts=parts, pivot=pivot, axis=axis, kind=kind, lo=lo, hi=hi, group=group, radius=radius))
+
+
 def mx(loc=(0, 0, 0), rot=(0, 0, 0), sc=(1, 1, 1)):
     return Matrix.Translation(loc) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((*sc, 1))
 
@@ -240,11 +248,36 @@ def catmull(pts, n=4, closed=False):
 class Build:
     def __init__(self):
         self.b = lib.Bm()
-        self.bm = self.b.bm
         self.M = Matrix.Identity(4)
         self.k = 1.0
         self.extra = []
         self.ph = {}
+
+    @property
+    def bm(self):  # inside a lib.part block this is that part's own bmesh (lib.Bm routes it)
+        return self.b.bm
+
+    def op_part(self, name, parts, pivot, axis, kind, lo, hi, group, radius):
+        base = lib._pname(name)
+        used = {q["name"] for q in lib.PARTS}
+        nm, n = base, 2
+        while nm in used:
+            nm, n = f"{base}_{n}", n + 1
+        m3 = self.M.to_3x3()
+        ax = m3 @ Vector(axis)
+        if kind != "slide" and m3.determinant() < 0:  # a mirrored frame turns the other way about the mapped axis
+            ax = -ax
+        with lib.part(
+            nm,
+            kind=kind,
+            pivot=tuple(self.M @ Vector(pivot)),
+            axis=tuple(ax),
+            lo=lo,
+            hi=hi * self.k if kind == "slide" else hi,
+            group=group or base.split("_")[0],
+            radius=radius * self.k if radius else None,
+        ):
+            self.run(parts)
 
     def mat(self, role):
         if role not in self.ph:
@@ -613,13 +646,29 @@ def plate(x, y, z, w, h, r="wh", rb="gd", t=0.008, scr="m", text=None, tr="k", t
     return P
 
 
-def drawer(x, y, z, w, h, r, hr="m", t=0.024, card=None, hw=None):
-    """drawer front proud of a carcass face at plane y: rounded front + pull handle (+ brass card holder)"""
+def drawer(x, y, z, w, h, r, hr="m", t=0.024, card=None, hw=None, out=0.28, part=True, fill="pp", recess=True):
+    """drawer front proud of a carcass face at plane y: rounded front + pull handle (+ brass card holder). part: the
+    front and a drawer box behind it (light wood sides, back and bottom, papers inside) are slide part 'drawer' (0 shut
+    .. 1 = out m pulled toward -Y); a dark opening plate on the carcass face shows behind it"""
     P = [B((w - 0.016, t, h - 0.016), (x, y - t / 2, z), r, b=min(0.012, t * 0.4), s=2)]
     P += handle(x, y - t, z + (h * 0.12 if card else 0), hw or min(w * 0.42, 0.16), hr, rad=0.009, stand=0.028)
     if card:
         P.append(B((min(w * 0.3, 0.09), 0.006, h * 0.22), (x, y - t - 0.003, z - h * 0.22), card, b=0.002))
-    return P
+    if not part:
+        return P
+    dd, bh = out + 0.02, max(0.025, h * 0.5)
+    z0 = z - h / 2 + 0.02
+    zb = z0 + bh / 2
+    P += [
+        B((w - 0.07, dd, 0.01), (x, y + dd / 2, z0 + 0.005), "wl", b=0),
+        B((0.012, dd, bh), (x - w / 2 + 0.041, y + dd / 2, zb), "wl", b=0.002),
+        B((0.012, dd, bh), (x + w / 2 - 0.041, y + dd / 2, zb), "wl", b=0.002),
+        B((w - 0.094, 0.012, bh), (x, y + dd - 0.006, zb), "wl", b=0.002),
+    ]
+    if fill and bh > 0.05:
+        P.append(B((min(w * 0.55, 0.3), dd * 0.7, 0.012), (x + w * 0.06, y + dd * 0.5, z0 + 0.016), fill, b=0.002, rot=(0, 0, 0.06)))
+    rc = [B((w - 0.03, 0.003, h - 0.03), (x, y - 0.0015, z), "k", b=0)] if recess else []
+    return rc + [Part("drawer", P, pivot=(x, y, z), axis=(0, -1, 0), kind="slide", hi=out)]
 
 
 def hinge(x, y, z, h, r="m", rad=0.014):
@@ -630,8 +679,10 @@ def hinge(x, y, z, h, r="m", rad=0.014):
     ]
 
 
-def door(x, y, z, w, h, r, hr="m", side=1, t=0.024, panel=True, rp=None, hinges="m", hand="bar"):
-    """cabinet door proud of a carcass face: slab + raised inner panel + handle at the free edge + two hinges at the other"""
+def door(x, y, z, w, h, r, hr="m", side=1, t=0.024, panel=True, rp=None, hinges="m", hand="bar", part=True, recess=True, extra=(), open_=100):
+    """cabinet door proud of a carcass face: slab + raised inner panel + handle at the free edge + two hinges at the other.
+    part: hinge part 'door' about its hinge edge on the front face (0 shut .. 1 open 'open_' deg, swings out); extra =
+    more geometry that rides on the door; recess = a dark opening plate on the carcass face behind it (solid carcass)"""
     P = [B((w - 0.014, t, h - 0.014), (x, y - t / 2, z), r, b=min(0.01, t * 0.4), s=2)]
     if panel and w > 0.18 and h > 0.18:
         P.append(B((w - 0.1, 0.012, h - 0.1), (x, y - t - 0.004, z), rp or r, b=0.008, s=2))
@@ -640,10 +691,29 @@ def door(x, y, z, w, h, r, hr="m", side=1, t=0.024, panel=True, rp=None, hinges=
         P += handle(hx, y - t, z, min(h * 0.3, 0.2), hr, vertical=True, rad=0.009, stand=0.028)
     elif hand == "knob":
         P.append(knob(hx, y - t, z, 0.022, hr))
+    H = []
     if hinges:
         for zz in (z - h * 0.36, z + h * 0.36):
-            P += hinge(x - side * (w / 2 - 0.004), y - t * 0.2, zz, min(0.08, h * 0.12), hinges)
-    return P
+            H += hinge(x - side * (w / 2 - 0.004), y - t * 0.2, zz, min(0.08, h * 0.12), hinges)
+    P += list(extra)
+    if not part:
+        return P + H
+    pv = (x - side * (w / 2 - 0.007), y - t, z)
+    rc = [B((w - 0.03, 0.003, h - 0.03), (x, y - 0.0015, z), "k", b=0)] if recess else []
+    return rc + [Part("door", P + H, pivot=pv, axis=(0, 0, -side), hi=open_)]
+
+
+def shell(w, d, h, loc, r, t=0.02, ri="k", b=0.008):
+    """open-fronted carcass (front = -Y): back, sides, top and bottom walls t thick + a lining on the inside of the back"""
+    x, y, z = loc
+    return [
+        B((w, t, h), (x, y + d / 2 - t / 2, z), r, b=b),
+        B((t, d, h), (x - w / 2 + t / 2, y, z), r, b=b),
+        B((t, d, h), (x + w / 2 - t / 2, y, z), r, b=b),
+        B((w - 2 * t, d - t, t), (x, y - t / 2, z - h / 2 + t / 2), r, b=b / 2),
+        B((w - 2 * t, d - t, t), (x, y - t / 2, z + h / 2 - t / 2), r, b=b / 2),
+        B((w - 2 * t, 0.004, h - 2 * t), (x, y + d / 2 - t - 0.002, z), ri, b=0),
+    ]
 
 
 def turned_leg(x, y, z0, z1, rad, r, foot=None):
@@ -729,7 +799,17 @@ def tyre(rad, w, loc, ax="y", rub="k", rim="m", hub="ch", bolts=5, rimc=None, se
     )
     if bolts:
         P.append(Ring(tuple(hl), "y" if out > 0 else "-y", rad * 0.38, bolts, rad * 0.04, hub))
-    return P
+    return [
+        Part(
+            "wheel",
+            P,
+            pivot=loc,
+            axis={"y": (0, 1, 0), "-y": (0, 1, 0), "x": (1, 0, 0), "-x": (1, 0, 0)}.get(ax, (0, 0, 1)),
+            kind="spin",
+            group="wheel",
+            radius=rad,
+        )
+    ]
 
 
 def bottle(x, y, z, h, rad, rg, rl=None, rc="m", kind="wine"):
@@ -902,27 +982,32 @@ S = {}  # kind -> (parts function, {variant: {role: colour}}[, {role: finish}])
 
 # ---------- bank / money ----------
 def k_safe():
-    P = [
-        B((0.74, 0.66, 0.86), (0, 0.02, 0.52), "a", b=0.05, s=3),
+    fy = 0.02 - 0.33  # body front face
+    P = shell(0.74, 0.66, 0.86, (0, 0.02, 0.52), "a", t=0.07, ri="k", b=0.03)
+    P += [
+        B((0.6, 0.07, 0.04), (0, fy + 0.035, 0.86), "a", b=0.006),  # strip over the door opening
         B((0.78, 0.7, 0.08), (0, 0.02, 0.05), "d", b=0.014, s=2),
         B((0.76, 0.68, 0.035), (0, 0.02, 0.965), "b", b=0.012, s=2),
     ]
     P += [C(0.035, 0.02, (sx * 0.31, sy * 0.27, 0.005), "k", seg=10) for sx in (-1, 1) for sy in (-1, 1)]
-    fy = 0.02 - 0.33  # body front face
-    P.append(B((0.6, 0.04, 0.68), (0, fy - 0.01, 0.5), "b", b=0.022, s=2))  # door slab
-    for zz in (0.18, 0.82):  # gold pinstripe frame
-        P.append(B((0.5, 0.006, 0.008), (0, fy - 0.032, zz), "gd", b=0.001))
-    for xx in (-0.25, 0.25):
-        P.append(B((0.008, 0.006, 0.64), (xx, fy - 0.032, 0.5), "gd", b=0.001))
-    for zz in (0.3, 0.7):  # barrel hinges, left
-        P += [C(0.026, 0.13, (-0.305, fy - 0.03, zz), "m", seg=12, b=0.004), C(0.012, 0.03, (-0.305, fy - 0.03, zz + 0.08), "m", seg=8)]
-    # combination dial: gold ring, white face, ticks, knob
+    # inside: steel shelf, banknote bundles with paper bands, gold bars
+    P.append(B((0.58, 0.5, 0.014), (0, 0.05, 0.5), "ms", b=0.003))
+    for x, y, zb, n in ((-0.15, 0.08, 0.16, 3), (0.12, 0.12, 0.16, 2), (-0.1, 0.1, 0.507, 2)):
+        for k in range(n):
+            P += [
+                B((0.17, 0.08, 0.045), (x, y, zb + 0.0225 + k * 0.046), "cash", b=0.004),
+                B((0.03, 0.082, 0.047), (x, y, zb + 0.0225 + k * 0.046), "wh", b=0.002),
+            ]
+    for k, (x, z) in enumerate(((0.12, 0.525), (0.2, 0.525), (0.16, 0.56))):
+        P.append(L([(0.0, 0.0), (0.035, 0.0), (0.028, 0.035), (0.0, 0.035)], (x, 0.12, z - 0.018), "gd", seg=4, sc=(1.0, 2.0, 1.0), rot=(0, 0, PI / 4)))
+    # the door (hinge part, barrels on its left edge): slab, gold pinstripes, combination dial (spin part 'dial'),
+    # three-spoke handle (turn part 'handle'), keyhole
     dx, dz = 0.08, 0.6
-    P.append(L([(0.1, 0), (0.112, 0.008), (0.112, 0.022), (0.1, 0.03), (0.09, 0.03)], (dx, fy - 0.025, dz), "gd", ax="-y", seg=32, closed=True))
-    P.append(C(0.092, 0.012, (dx, fy - 0.034, dz), "wh", ax="-y", seg=32))
+    dial = [L([(0.1, 0), (0.112, 0.008), (0.112, 0.022), (0.1, 0.03), (0.09, 0.03)], (dx, fy - 0.025, dz), "gd", ax="-y", seg=32, closed=True)]
+    dial.append(C(0.092, 0.012, (dx, fy - 0.034, dz), "wh", ax="-y", seg=32))
     for j in range(20):
         a = 2 * PI * j / 20
-        P.append(
+        dial.append(
             B(
                 (0.006, 0.006, 0.022 if j % 5 == 0 else 0.012),
                 (dx + 0.075 * math.cos(a), fy - 0.041, dz + 0.075 * math.sin(a)),
@@ -931,20 +1016,28 @@ def k_safe():
                 rot=(0, PI / 2 - a, 0),
             )
         )
-    P.append(knob(dx, fy - 0.04, dz, 0.042, "gd"))
-    # three-spoke brass handle wheel
+    dial.append(knob(dx, fy - 0.04, dz, 0.042, "gd"))
     hx, hz = 0.08, 0.36
-    P.append(C(0.035, 0.05, (hx, fy - 0.05, hz), "gd", ax="-y", seg=16, b=0.008))
+    wheel = [C(0.035, 0.05, (hx, fy - 0.05, hz), "gd", ax="-y", seg=16, b=0.008)]
     for j in range(3):
         a = PI / 2 + 2 * PI * j / 3
         e = (hx + 0.12 * math.cos(a), fy - 0.07, hz + 0.12 * math.sin(a))
-        P += [Rd((hx, fy - 0.07, hz), e, 0.013, "gd"), Sp(0.026, e, "gd")]
-    # keyhole escutcheon
-    P += [
+        wheel += [Rd((hx, fy - 0.07, hz), e, 0.013, "gd"), Sp(0.026, e, "gd")]
+    dr = [B((0.6, 0.04, 0.68), (0, fy - 0.01, 0.5), "b", b=0.022, s=2)]
+    for zz in (0.18, 0.82):
+        dr.append(B((0.5, 0.006, 0.008), (0, fy - 0.032, zz), "gd", b=0.001))
+    for xx in (-0.25, 0.25):
+        dr.append(B((0.008, 0.006, 0.64), (xx, fy - 0.032, 0.5), "gd", b=0.001))
+    for zz in (0.3, 0.7):
+        dr += [C(0.026, 0.13, (-0.305, fy - 0.03, zz), "m", seg=12, b=0.004), C(0.012, 0.03, (-0.305, fy - 0.03, zz + 0.08), "m", seg=8)]
+    dr += [
         L([(0.035, 0), (0.035, 0.006), (0.028, 0.01), (0, 0.011)], (-0.15, fy - 0.03, 0.6), "gd", ax="-y", seg=16),
         Poly([(-0.007, -0.022), (0.007, -0.022), (0.004, 0.0), (-0.004, 0.0)], 0.004, (-0.15, fy - 0.042, 0.6), "k"),
         C(0.009, 0.004, (-0.15, fy - 0.042, 0.603), "k", ax="-y", seg=10),
+        Part("dial", dial, pivot=(dx, fy, dz), axis=(0, 1, 0), kind="spin"),
+        Part("handle", wheel, pivot=(hx, fy, hz), axis=(0, 1, 0), kind="turn", lo=-90, hi=90),
     ]
+    P.append(Part("door", dr, pivot=(-0.305, fy - 0.03, 0.5), axis=(0, 0, -1), hi=100))
     P += plate(0, fy, 0.9, 0.3, 0.06, r="gd", rb="d", scr=None)
     for zz in (0.13, 0.87):  # rivets round the door
         P.append(Dots((-0.34, fy - 0.003, zz), (0.34, fy - 0.003, zz), 12, 0.012, "b"))
@@ -968,6 +1061,7 @@ def k_vault_door():
         P.append(B((2.62, 0.04, 0.12), (0, fy - 0.012, zz), "b", b=0.012, s=2))
     P.append(L([(1.12, 0), (1.26, 0), (1.3, 0.04), (1.26, 0.08), (1.12, 0.08)], (0, fy, 1.4), "b", ax="-y", seg=48, closed=True))  # frame ring
     P.append(Ring((0, fy - 0.08, 1.4), "-y", 1.2, 28, 0.026, "m"))
+    i0 = len(P)
     door = [(0, 0), (1.04, 0), (1.08, 0.04), (1.08, 0.22), (1.03, 0.28), (0.92, 0.3), (0.9, 0.33), (0.0, 0.33)]
     P.append(L(door, (0, fy - 0.02, 1.4), "b", ax="-y", seg=56))
     for R, rr in ((0.97, 0.018), (0.74, 0.022), (0.32, 0.03)):
@@ -978,12 +1072,16 @@ def k_vault_door():
         P.append(Rd((1.02 * math.cos(a), fy - 0.15, 1.4 + 1.02 * math.sin(a)), (1.2 * math.cos(a), fy - 0.15, 1.4 + 1.2 * math.sin(a)), 0.05, "ch", seg=16))
     # spoked wheel handle
     hz = 1.4
+    i1 = len(P)
     P.append(L([(0.16, 0), (0.17, 0.05), (0.14, 0.12), (0.1, 0.16), (0, 0.18)], (0, fy - 0.35, hz), "gd", ax="-y", seg=24))
     P.append(T(0.46, 0.03, (0, fy - 0.41, hz), "gd", ax="-y", seg=40, mseg=10))
     for j in range(4):
         a = PI / 4 + j * PI / 2
         e = (0.56 * math.cos(a), fy - 0.41, hz + 0.56 * math.sin(a))
         P += [Rd((0, fy - 0.41, hz), e, 0.026, "gd", seg=12), Sp(0.05, e, "gd")]
+    whl = P[i1:]
+    del P[i1:]
+    P.append(Part("handle", whl, pivot=(0, fy - 0.35, hz), axis=(0, 1, 0), kind="spin"))
     # combination dial
     P += [
         L([(0.18, 0), (0.19, 0.03), (0.17, 0.05), (0, 0.05)], (0.0, fy - 0.35, 2.06), "gd", ax="-y", seg=32),
@@ -993,14 +1091,15 @@ def k_vault_door():
         a = 2 * PI * j / 24
         P.append(B((0.01, 0.01, 0.04 if j % 6 == 0 else 0.02), (0.125 * math.cos(a), fy - 0.415, 2.06 + 0.125 * math.sin(a)), "k", b=0, rot=(0, PI / 2 - a, 0)))
     P.append(knob(0, fy - 0.415, 2.06, 0.06, "gd"))
-    # massive hinge
+    # massive hinge: barrels on the wall, arms on the door; the door (hinge part) swings out about the barrels onto a
+    # dark round opening
+    dr = P[i0:]
+    del P[i0:]
     for zz in (0.95, 1.85):
-        P += [
-            C(0.11, 0.34, (1.18, fy - 0.22, zz), "m", seg=24, b=0.02),
-            C(0.05, 0.08, (1.18, fy - 0.22, zz + 0.21), "ch", seg=12),
-            B((0.42, 0.12, 0.2), (0.98, fy - 0.24, zz), "b", b=0.02, s=2),
-        ]
-        P.append(Dots((0.84, fy - 0.3, zz), (1.06, fy - 0.3, zz), 3, 0.022, "m"))
+        P += [C(0.11, 0.34, (1.18, fy - 0.22, zz), "m", seg=24, b=0.02), C(0.05, 0.08, (1.18, fy - 0.22, zz + 0.21), "ch", seg=12)]
+        dr += [B((0.42, 0.12, 0.2), (0.98, fy - 0.24, zz), "b", b=0.02, s=2), Dots((0.84, fy - 0.3, zz), (1.06, fy - 0.3, zz), 3, 0.022, "m")]
+    P.append(C(1.1, 0.006, (0, fy - 0.004, 1.4), "k", ax="-y", seg=48))
+    P.append(Part("door", dr, pivot=(1.18, fy - 0.22, 1.4), axis=(0, 0, 1), hi=100))
     P += plate(-0.75, fy, 0.42, 0.5, 0.14, r="gd", rb="d", scr="m")
     return P
 
@@ -1024,11 +1123,18 @@ def k_deposit_wall():
     for i in range(8):
         for j in range(7):
             x, z = -1.2425 + i * 0.355, 0.32 + j * 0.3
-            P.append(B((0.33, 0.026, 0.27), (x, -0.013, z), "b", b=0.008, s=1))
-            P.append(B((0.07, 0.005, 0.03), (x - 0.11, -0.028, z + 0.09), "pp", b=0.001))
-            for dx in (0.07, 0.11):
-                P.append(C(0.013, 0.012, (x + dx, -0.03, z - 0.02), "gd", ax="-y", seg=8))
-            P.append(B((0.004, 0.006, 0.18), (x - 0.155, -0.028, z), "m", b=0))
+            lk = [B((0.33, 0.026, 0.27), (x, -0.013, z), "b", b=0.008, s=1), B((0.07, 0.005, 0.03), (x - 0.11, -0.028, z + 0.09), "pp", b=0.001)]
+            lk += [C(0.013, 0.012, (x + dx, -0.03, z - 0.02), "gd", ax="-y", seg=8) for dx in (0.07, 0.11)]
+            lk.append(B((0.004, 0.006, 0.18), (x - 0.155, -0.028, z), "m", b=0))
+            if (i, j) in ((1, 2), (3, 5), (5, 1), (6, 4)):  # these open: a dark slot with the steel deposit box's end
+                P += [
+                    B((0.31, 0.003, 0.25), (x, -0.0015, z), "k", b=0),
+                    B((0.24, 0.004, 0.13), (x, -0.004, z - 0.03), "ms", b=0.002),
+                    Rd((x - 0.04, -0.008, z - 0.03), (x + 0.04, -0.008, z - 0.03), 0.004, "m", seg=6),
+                ]
+                P.append(Part("door", lk, pivot=(x - 0.165, -0.026, z), axis=(0, 0, -1), hi=90))
+            else:
+                P += lk
     P += plate(0, 0.0, 2.24, 0.7, 0.07, r="gd", rb="d", scr=None)
     return P
 
@@ -1151,11 +1257,20 @@ def k_padlock():
         P.append(B((0.425, 0.165, 0.008), (0, 0, zz), "a2", b=0.003))
     P += [
         B((0.32, 0.012, 0.24), (0, -0.082, 0.19), "a3", b=0.01, s=2),
-        T(0.13, 0.034, (0, 0, 0.44), "m", ax="-y", arc=(0, PI), seg=24, mseg=10),
-        Rd((-0.13, 0, 0.44), (-0.13, 0, 0.33), 0.034, "m", seg=12),
-        Rd((0.13, 0, 0.44), (0.13, 0, 0.33), 0.034, "m", seg=12),
-        C(0.05, 0.02, (-0.13, 0, 0.36), "a2", seg=14),
-        C(0.05, 0.02, (0.13, 0, 0.36), "a2", seg=14),
+        Part(
+            "shackle",
+            [
+                T(0.13, 0.034, (0, 0, 0.44), "m", ax="-y", arc=(0, PI), seg=24, mseg=10),
+                Rd((-0.13, 0, 0.44), (-0.13, 0, 0.33), 0.034, "m", seg=12),
+                Rd((0.13, 0, 0.44), (0.13, 0, 0.33), 0.034, "m", seg=12),
+            ],
+            pivot=(0, 0, 0.44),
+            axis=(0, 0, 1),
+            kind="slide",
+            hi=0.07,
+        ),
+        T(0.048, 0.01, (-0.13, 0, 0.36), "a2", seg=16, mseg=6),
+        T(0.048, 0.01, (0.13, 0, 0.36), "a2", seg=16, mseg=6),
     ]
     P += [
         T(0.035, 0.008, (0, -0.09, 0.17), "gd", ax="-y", seg=16, mseg=6),
@@ -1305,6 +1420,7 @@ def k_key():
             loc=(-0.042, -0.002, 0.148),
             rot=(0, 0.25, 0),
         ),
+        T(0.016, 0.0022, (-0.03, 0, 0.214), "m", ax="x", seg=16, mseg=5),  # steel split ring through the bow
     ]
     return P
 
@@ -1371,8 +1487,10 @@ S["bank_card"] = (
 
 
 # ---------- containers ----------
-def crate(w, d, h, lid=True, txt=None):
-    P = [B((w - 0.05, d - 0.05, h - 0.04), (0, 0, h / 2), "a2", b=0)]
+def crate(w, d, h, lid=True, txt=None, lid_part=False, hollow=False):
+    """slatted crate; hollow = a floor instead of the solid core (seen through the slat gaps); lid_part = the lid is
+    hinge part 'lid' on its back edge (0 shut .. 1 open 110 deg)"""
+    P = [B((w - 0.05, d - 0.05, 0.02), (0, 0, 0.02), "a2", b=0) if hollow else B((w - 0.05, d - 0.05, h - 0.04), (0, 0, h / 2), "a2", b=0)]
     n, gap = 3, 0.014
     sh = (h - 0.02 - gap * (n - 1)) / n
     for j in range(n):
@@ -1382,7 +1500,8 @@ def crate(w, d, h, lid=True, txt=None):
         for sx in (-1, 1):
             P.append(B((0.024, d - 0.05, sh), (sx * (w / 2 - 0.012), 0, z), "a", b=0.006, s=1))
     if lid:
-        P += planks(w - 0.01, d - 0.01, h - 0.012, 0.024, "a", 3, along="x", gap=0.01, b=0.006)
+        lp = planks(w - 0.01, d - 0.01, h - 0.012, 0.024, "a", 3, along="x", gap=0.01, b=0.006)
+        P += [Part("lid", lp, pivot=(0, d / 2 + 0.018, h), axis=(-1, 0, 0), hi=110)] if lid_part else lp
     for sy in (-1, 1):  # frame battens + diagonal brace
         for sx in (-1, 1):
             P.append(B((0.07, 0.028, h), (sx * (w / 2 - 0.035), sy * (d / 2 + 0.002), h / 2), "b", b=0.008, s=1))
@@ -1404,8 +1523,8 @@ def crate(w, d, h, lid=True, txt=None):
 
 def k_crates():
     P = [crate(0.78, 0.66, 0.52, lid=True, txt="FRAGILE")]
-    top = crate(0.6, 0.5, 0.38, lid=False)
-    top += lumps_on(26, 0.5, 0.42, 0.08, 0.33, (0.04, 0.06), ["x", "x2", "x"], seed=3, sm=True, flat=0.9)
+    top = crate(0.6, 0.5, 0.38, lid=True, lid_part=True, hollow=True)
+    top += lumps_on(26, 0.48, 0.4, 0.12, 0.1, (0.04, 0.06), ["x", "x2", "x"], seed=3, sm=True, flat=0.9)
     P.append(G(top, loc=(0.03, 0.02, 0.52), rot=(0, 0, 0.12)))
     return P
 
@@ -1635,6 +1754,7 @@ def k_basket():
     for j in range(4):
         a = j * PI / 2 + 0.4
         P.append(Sp(0.05, (0.15 * math.cos(a), 0.15 * math.sin(a), 0.36), "gr", sc=(1.4, 0.6, 0.18), rot=(0, 0.3, a)))
+    P += [B((0.06, 0.002, 0.04), (0.0, -0.296, 0.255), "m", b=0.001), Rd((0.0, -0.288, 0.302), (0.0, -0.296, 0.276), 0.0015, "m", seg=4)]  # tin price tag
     return P
 
 
@@ -1660,7 +1780,17 @@ def spoked(r, w, loc, rub="k", rim="m", n=12, ax="y"):
         else:
             e = (x, y + (r - 0.03) * math.cos(a), z + (r - 0.03) * math.sin(a))
         P.append(Rd(loc, e, 0.005, rim, seg=5))
-    return P
+    return [
+        Part(
+            "wheel",
+            P,
+            pivot=loc,
+            axis={"y": (0, 1, 0), "-y": (0, 1, 0), "x": (1, 0, 0), "-x": (1, 0, 0)}.get(ax, (0, 0, 1)),
+            kind="spin",
+            group="wheel",
+            radius=r,
+        )
+    ]
 
 
 def k_thela():
@@ -1838,7 +1968,17 @@ def k_press():
         B((0.006, 0.006, 0.05), (0.23, -0.21, 1.61), "rd", b=0, rot=(0, -0.6, 0)),
     ]
     P += [Tu([(0.4, 0.05, 1.52), (0.43, 0.05, 1.3), (0.42, 0.1, 0.7), (0.38, 0.15, 0.25)], 0.018, "k", n=4)]
-    P += [Rd((-0.35, -0.2, 0.22), (-0.4, -0.22, 0.7), 0.02, "m"), Sp(0.04, (-0.4, -0.22, 0.72), "rd")]
+    P.append(
+        Part(
+            "lever",
+            [Rd((-0.35, -0.2, 0.22), (-0.4, -0.22, 0.7), 0.02, "m"), Sp(0.04, (-0.4, -0.22, 0.72), "rd")],
+            pivot=(-0.35, -0.2, 0.22),
+            axis=(1, 0, 0),
+            kind="turn",
+            lo=-20,
+            hi=40,
+        )
+    )
     return P
 
 
@@ -1954,7 +2094,8 @@ S["tarp"] = (
 def k_table():
     P = planks(1.4, 0.8, 0.765, 0.05, "a", 4, along="x", gap=0.006, b=0.012)
     P += [
-        B((1.26, 0.03, 0.1), (0, -0.345, 0.69), "a2", b=0.008),
+        B((0.41, 0.03, 0.1), (-0.425, -0.345, 0.69), "a2", b=0.008),  # front apron, open for the drawer
+        B((0.41, 0.03, 0.1), (0.425, -0.345, 0.69), "a2", b=0.008),
         B((1.26, 0.03, 0.1), (0, 0.345, 0.69), "a2", b=0.008),
         B((0.03, 0.66, 0.1), (-0.63, 0, 0.69), "a2", b=0.008),
         B((0.03, 0.66, 0.1), (0.63, 0, 0.69), "a2", b=0.008),
@@ -1965,7 +2106,7 @@ def k_table():
         B((0.035, 0.66, 0.035), (-0.62, 0, 0.16), "a2", b=0.008),
         B((0.035, 0.66, 0.035), (0.62, 0, 0.16), "a2", b=0.008),
     ]
-    P += drawer(0, -0.36, 0.69, 0.44, 0.085, "a", "gd", t=0.018, hw=0.08)
+    P += drawer(0, -0.36, 0.69, 0.44, 0.085, "a", "gd", t=0.018, hw=0.08, out=0.24, recess=False)
     for j in range(6):
         P.append(B((0.21, 0.29, 0.004), (-0.35 + 0.01 * (j % 2), -0.05, 0.792 + j * 0.005), "pp", b=0.001, rot=(0, 0, 0.12 * ((j * 7) % 3 - 1))))
     for j, (c, t) in enumerate((("rd", 0.045), ("bl", 0.04), ("gr", 0.038))):
@@ -2500,10 +2641,23 @@ def k_truck():
             T(0.135, 0.02, (2.71, sy * 0.8, 1.12), "ch", ax="x", seg=20, mseg=6),
             B((0.03, 0.14, 0.07), (2.69, sy * 0.8, 1.34), "yl", b=0.01),
             B((0.05, 1.0, 0.62), (2.665, sy * 0.53, 1.95), "g", b=0.02),
-            B((0.6, 0.03, 0.5), (1.95, sy * 1.16, 1.95), "g", b=0.02),
             B((0.02, 0.012, 0.9), (1.5, sy * 1.152, 1.35), "a2", b=0),
             B((0.02, 0.012, 0.9), (2.42, sy * 1.152, 1.35), "a2", b=0),
-            Rd((2.3, sy * 1.16, 1.5), (2.3, sy * 1.16, 1.6), 0.015, "ch"),
+            B((0.86, 0.006, 1.2), (1.96, sy * 1.153, 1.58), "k", b=0),  # dark cab opening behind the door
+            Part(  # cab door: panel, window, handle; hinged on its front edge, swings out (0 shut .. 1 open 70 deg)
+                "door",
+                [
+                    B((0.9, 0.03, 0.74), (1.96, sy * 1.168, 1.33), "a", b=0.012),
+                    B((0.9, 0.03, 0.06), (1.96, sy * 1.168, 2.2), "a", b=0.01),
+                    B((0.12, 0.03, 0.47), (1.57, sy * 1.168, 1.935), "a", b=0.008),
+                    B((0.14, 0.03, 0.47), (2.34, sy * 1.168, 1.935), "a", b=0.008),
+                    B((0.6, 0.02, 0.48), (1.95, sy * 1.168, 1.935), "g", b=0.01),
+                    Rd((2.3, sy * 1.19, 1.5), (2.3, sy * 1.19, 1.6), 0.015, "ch"),
+                ],
+                pivot=(2.41, sy * 1.183, 1.6),
+                axis=(0, 0, -sy),
+                hi=70,
+            ),
             Rd((2.55, sy * 1.12, 2.0), (2.72, sy * 1.28, 2.0), 0.02, "ch"),
             B((0.05, 0.14, 0.34), (2.72, sy * 1.28, 1.9), "d", b=0.02),
             B((0.4, 0.15, 0.04), (1.95, sy * 1.12, 0.78), "ms", b=0.01),
@@ -2565,15 +2719,15 @@ def k_desk():
     P = [
         B((1.56, 0.74, 0.05), (0, 0, 0.75), "a", b=0.015, s=2),
         B((1.5, 0.7, 0.02), (0, 0, 0.716), "a2", b=0.004),
-        B((0.46, 0.66, 0.7), (-0.53, 0.02, 0.36), "a", b=0.012, s=2),
+        *shell(0.46, 0.66, 0.7, (-0.53, 0.02, 0.36), "a", t=0.02, ri="k", b=0.008),
         B((0.47, 0.64, 0.05), (-0.53, 0.02, 0.025), "a2", b=0.008),
         B((0.04, 0.66, 0.72), (0.74, 0.02, 0.36), "a", b=0.01, s=2),
         B((0.07, 0.66, 0.05), (0.74, 0.02, 0.025), "a2", b=0.008),
         B((1.04, 0.03, 0.45), (0.2, 0.32, 0.48), "a2", b=0.008),
     ]
     for j in range(3):
-        P += drawer(-0.53, -0.31, 0.135 + j * 0.215, 0.42, 0.2, "a", "b", card="b")
-    P += drawer(0.2, -0.36, 0.69, 0.56, 0.06, "a", "b", t=0.016, hw=0.12)
+        P += drawer(-0.53, -0.31, 0.135 + j * 0.215, 0.42, 0.2, "a", "b", card="b", recess=False)
+    P += drawer(0.2, -0.36, 0.68, 0.56, 0.06, "a", "b", t=0.016, hw=0.12, out=0.26, recess=False)
     P.append(On("+x", (0.76, 0.02, 0.38), fpanel(0.6, 0.6, "a", rp="a3", rail=0.07, t=0.012)))
     P.append(On("-x", (-0.76, 0.02, 0.38), fpanel(0.6, 0.6, "a", rp="a3", rail=0.07, t=0.012)))
     P.append(On("-y", (0.2, 0.305, 0.48), fpanel(1.0, 0.43, "a", rp="a3", rail=0.06, t=0.01)))
@@ -2677,15 +2831,28 @@ def k_bell():
         P.append(B((0.96, 0.34, 0.03), (0, sy * 0.13, 1.99), "a2", b=0.008, rot=(sy * 0.6, 0, 0)))
     P += [B((0.98, 0.04, 0.04), (0, 0, 2.08), "a2", b=0.01), B((0.16, 0.1, 0.08), (0, 0, 1.76), "a2", b=0.015)]
     bell = [(0, 0.36), (0.06, 0.355), (0.1, 0.32), (0.12, 0.24), (0.135, 0.14), (0.17, 0.05), (0.19, 0.012), (0.19, 0.0), (0.15, 0.0), (0, 0.03)]
-    P += [
-        L(bell, (0, 0, 1.36), "b", seg=32),
-        T(0.19, 0.012, (0, 0, 1.365), "b", seg=32, mseg=6),
-        T(0.13, 0.006, (0, 0, 1.52), "b2", seg=28, mseg=4),
+    clapper = [
         Rd((0, 0, 1.38), (0, 0, 1.25), 0.008, "d"),
         Sp(0.03, (0, 0, 1.24), "d", seg=10),
         Tu([(0, 0, 1.22), (0.02, -0.02, 1.05), (-0.01, -0.03, 0.9)], 0.012, "rp", mseg=6),
         Sp(0.025, (-0.01, -0.03, 0.88), "rp", seg=8),
     ]
+    P.append(
+        Part(
+            "bell",
+            [
+                L(bell, (0, 0, 1.36), "b", seg=32),
+                T(0.19, 0.012, (0, 0, 1.365), "b", seg=32, mseg=6),
+                T(0.13, 0.006, (0, 0, 1.52), "b2", seg=28, mseg=4),
+                Part("clapper", clapper, pivot=(0, 0, 1.38), axis=(1, 0, 0), kind="turn", lo=-25, hi=25),
+            ],
+            pivot=(0, 0, 1.76),
+            axis=(1, 0, 0),
+            kind="turn",
+            lo=-30,
+            hi=30,
+        )
+    )
     return P
 
 
@@ -2735,10 +2902,18 @@ def k_clock():
     for j in range(12):
         a = 2 * PI * j / 12
         P.append(B((0.008, 0.006, 0.028 if j % 3 == 0 else 0.016), (0.16 * math.cos(a), -0.067, cz + 0.16 * math.sin(a)), "k", b=0, rot=(0, PI / 2 - a, 0)))
+    hp = (0, -0.07, cz)
     P += [
-        B((0.012, 0.006, 0.1), (0.0, -0.07, cz + 0.045), "k", b=0.002),
-        B((0.13, 0.006, 0.01), (0.055, -0.071, cz - 0.02), "k", b=0.002, rot=(0, 0.35, 0)),
-        Rd((0, -0.073, cz), (-0.03, -0.073, cz - 0.13), 0.002, "rd", seg=4),
+        Part("hand_hour", [B((0.012, 0.006, 0.1), (0.0, -0.07, cz + 0.045), "k", b=0.002)], pivot=hp, axis=(0, 1, 0), kind="spin", group="hand"),
+        Part(
+            "hand_minute",
+            [B((0.13, 0.006, 0.01), (0.055, -0.071, cz - 0.02), "k", b=0.002, rot=(0, 0.35, 0))],
+            pivot=hp,
+            axis=(0, 1, 0),
+            kind="spin",
+            group="hand",
+        ),
+        Part("hand_second", [Rd((0, -0.073, cz), (-0.03, -0.073, cz - 0.13), 0.002, "rd", seg=4)], pivot=hp, axis=(0, 1, 0), kind="spin", group="hand"),
         C(0.014, 0.012, (0, -0.075, cz), "gd", ax="-y", seg=12),
     ]
     dome = [(0.0, 0.0), (0.075, 0.0), (0.072, 0.03), (0.06, 0.055), (0.035, 0.072), (0, 0.078)]
@@ -2797,7 +2972,7 @@ def k_wheel():
         a = 2 * PI * j / 8
         P.append(L(spoke, (0.08 * math.sin(a), cy, cz + 0.08 * math.cos(a)), "a", seg=10, rot=(0, a, 0)))
     P.append(Ring((0, cy - 0.036, cz), "-y", 0.36, 16, 0.009, "gd"))
-    return P
+    return P[:4] + [Part("wheel", P[4:], pivot=(0, cy, cz), axis=(0, 1, 0), kind="spin", group="wheel", radius=0.42)]
 
 
 S["wheel"] = (
@@ -2813,10 +2988,13 @@ def k_coffin():
     P = [
         Poly(sc(1.02), 0.05, (0, 0, 0.025), "b", plane="xy", b=0.012),
         Poly(pts, 0.4, (0, 0, 0.25), "a", plane="xy", b=0.012),
+    ]
+    lid = [
         Poly(sc(1.04), 0.07, (0, 0, 0.485), "b", plane="xy", b=0.015),
         Poly(sc(0.86), 0.04, (0, 0, 0.54), "b2", plane="xy", b=0.01),
+        B((0.32, 0.045, 0.02), (0.3, 0, 0.57), "c", b=0.006),
+        B((0.045, 0.17, 0.02), (0.38, 0, 0.57), "c", b=0.006),
     ]
-    P += [B((0.32, 0.045, 0.02), (0.3, 0, 0.57), "c", b=0.006), B((0.045, 0.17, 0.02), (0.38, 0, 0.57), "c", b=0.006)]
     for (x0, y0), (x1, y1) in ((pts[1], pts[2]), (pts[5], pts[6])):
         ln = math.hypot(x1 - x0, y1 - y0)
         dx, dy = (x1 - x0) / ln, (y1 - y0) / ln
@@ -2833,11 +3011,13 @@ def k_coffin():
                 Rd((b_[0] - nx * 0.04, b_[1] - ny * 0.04, 0.28), b_, 0.01, "c"),
             ]
     for x, y in pts:
-        P.append(Dots((x * 0.95, y * 0.95, 0.522), (x * 0.95, y * 0.95, 0.522), 1, 0.012, "c", nrm=(0, 0, 1)))
-    P += [Poly(sc(0.74), 0.02, (0, 0, 0.565), "b", plane="xy", b=0.008), Poly(sc(0.66), 0.012, (0, 0, 0.578), "b2", plane="xy", b=0.005)]  # raised lid panel
-    P += [B((0.16, 0.06, 0.01), (-0.45, 0, 0.588), "c", b=0.003), B((0.13, 0.04, 0.012), (-0.45, 0, 0.59), "b", b=0.002)]  # name plate
+        lid.append(Dots((x * 0.95, y * 0.95, 0.522), (x * 0.95, y * 0.95, 0.522), 1, 0.012, "c", nrm=(0, 0, 1)))
+    lid += [Poly(sc(0.74), 0.02, (0, 0, 0.565), "b", plane="xy", b=0.008), Poly(sc(0.66), 0.012, (0, 0, 0.578), "b2", plane="xy", b=0.005)]  # raised lid panel
+    lid += [B((0.16, 0.06, 0.01), (-0.45, 0, 0.588), "c", b=0.003), B((0.13, 0.04, 0.012), (-0.45, 0, 0.59), "b", b=0.002)]  # name plate
     for x, y in pts[1:]:
-        P.append(C(0.03, 0.42, (x * 1.0, y * 1.0, 0.25), "c", seg=8, b=0.004))  # brass corner posts
+        P.append(C(0.03, 0.4, (x * 1.0, y * 1.0, 0.248), "c", seg=8, b=0.004))  # brass corner posts (stop under the lid)
+    P.append(Poly(sc(0.9), 0.003, (0, 0, 0.4535), "wh", plane="xy", b=0.0))  # satin lining
+    P.append(Part("lid", lid, pivot=(0, 0.275, 0.45), axis=(-1, 0, 0), hi=100))
     return P
 
 
@@ -2846,7 +3026,7 @@ S["coffin"] = (
     {
         "dark": dict(a="#4a3020", b="#3a2418", c=("#c9a44a", 0.3, 0.9)),
         "black": dict(a="#1d1d1f", b="#26292d", c=("#c9a44a", 0.3, 0.9)),
-        "pine": dict(a="#b5874a", b="#9a6e3a", c="#3a2418"),
+        "pine": dict(a="#b5874a", b="#9a6e3a", c=("#3a3e44", 0.4, 0.75)),
     },
     {"a": "wood", "b": "wood", "b2": "wood"},
 )
@@ -3305,9 +3485,10 @@ def k_ceiling_fan():
         B((0.12, 0.06, 0.01), (0.27, 0, 0.1), "c", b=0.004),
     ]
     iron += [Dots((0.24 + k * 0.05, -0.015, 0.106), (0.24 + k * 0.05, 0.015, 0.106), 2, 0.007, "c", nrm=(0, 0, 1)) for k in range(2)]
-    P += Rad(
+    fan = Rad(
         iron + [G([Poly(blade, 0.012, (0, 0, 0), "b", plane="xy", b=0.004)], loc=(0.2, 0, 0.085), rot=(0.12, 0, 0))], 3, "z", a0=PI / 2, a1=PI / 2 + 2 * PI
     )
+    P.append(Part("fan", fan, pivot=(0, 0, 0.1), axis=(0, 0, -1), kind="spin", group="fan"))
     return P
 
 
@@ -3407,6 +3588,22 @@ def k_pooja_shelf():
             L([(0, 0.06), (0.012, 0.058), (0.02, 0.04), (0.026, 0.005), (0.03, 0.0), (0.022, 0.0), (0, 0.01)], (x, -0.12, 0.74), "gd", seg=12),
             Sp(0.006, (x, -0.12, 0.735), "gd", seg=6),
         ]
+    P += shell(0.5, 0.3, 0.1, (0, -0.01, 0.425), "a", t=0.012, ri="k", b=0.004)  # cupboard under the shelf
+    P += [B((0.1, 0.05, 0.018), (-0.12, 0.0, 0.392), "rd", b=0.003), B((0.16, 0.04, 0.03), (0.06, 0.02, 0.398), "yl", b=0.004)]
+    P += [L([(0, 0), (0.03, 0), (0.035, 0.012), (0.0, 0.008)], (0.17, -0.05, 0.383), "cl", seg=10)]
+    P.append(
+        Part(
+            "door",
+            [
+                B((0.48, 0.012, 0.09), (0, -0.166, 0.425), "c", b=0.004),
+                B((0.44, 0.004, 0.06), (0, -0.173, 0.425), "gd", b=0.002),
+                Sp(0.012, (0, -0.178, 0.44), "gd", seg=8),
+            ],
+            pivot=(0, -0.172, 0.38),
+            axis=(1, 0, 0),
+            hi=95,
+        )
+    )
     P += [L([(0, 0), (0.025, 0), (0.03, 0.015), (0.02, 0.03), (0, 0.03)], (0.12, -0.1, 0.525), "gd", seg=10)]  # incense stand + glowing sticks
     for j, a in enumerate((-0.15, 0.0, 0.18)):
         P += [
@@ -3425,22 +3622,36 @@ S["pooja_shelf"] = (k_pooja_shelf, {"wood": dict(a="#8a5a34", b="#ff9933", c="#c
 
 
 def k_almirah():
-    P = [
-        B((0.98, 0.58, 1.78), (0, 0.02, 0.97), "a", b=0.04, s=3),
+    P = shell(0.98, 0.58, 1.78, (0, 0.02, 0.97), "a", t=0.02, ri="a2")
+    P += [
         B((1.0, 0.6, 0.08), (0, 0.02, 0.04), "d", b=0.012, s=2),
         B((1.02, 0.62, 0.04), (0, 0.02, 1.88), "a2", b=0.012, s=2),
     ]
+    rnd = random.Random(11)
+    for zs in (0.62, 1.06, 1.5):  # shelves with stacks of folded clothes
+        P.append(B((0.94, 0.52, 0.018), (0, 0.04, zs), "a3", b=0.004))
+        for sx in (-1, 1):
+            zc = zs + 0.009
+            for j in range(rnd.randint(3, 5)):
+                hh = rnd.uniform(0.04, 0.06)
+                P.append(
+                    B(
+                        (0.32, 0.3, hh),
+                        (sx * 0.22 + rnd.uniform(-0.02, 0.02), 0.02, zc + hh / 2),
+                        ("rd", "bl", "yl", "gr", "wh")[rnd.randrange(5)],
+                        b=0.015,
+                        s=2,
+                    )
+                )
+                zc += hh
+    P += [B((0.62, 0.4, 0.26), (0, 0.05, 0.22), "d", b=0.02, s=2), B((0.64, 0.42, 0.02), (0, 0.05, 0.3), "ms", b=0.006)]  # steel trunk
     for sx in (-1, 1):
         x = sx * 0.245
-        P += door(x, -0.27, 0.97, 0.48, 1.7, "a", hr="ch", side=-sx, panel=True, rp="a3", hinges="ch", hand=None)
-        for zz in (1.65, 0.3):
-            for j in range(4):
-                P.append(B((0.3, 0.012, 0.012), (x, -0.312, zz + j * 0.03), "d", b=0.002))
-    P += [
-        B((0.05, 0.03, 0.36), (0.0, -0.31, 1.0), "ch", b=0.012, s=2),
-        C(0.018, 0.01, (0.0, -0.328, 1.1), "k", ax="-y", seg=10),
-        B((0.12, 0.006, 0.03), (0, -0.282, 1.82), "gd", b=0.002),
-    ]
+        trim = [B((0.3, 0.012, 0.012), (x, -0.312, zz + j * 0.03), "d", b=0.002) for zz in (1.65, 0.3) for j in range(4)]
+        if sx > 0:  # the lock bar on the right door's free edge
+            trim += [B((0.05, 0.03, 0.36), (0.0, -0.31, 1.0), "ch", b=0.012, s=2), C(0.018, 0.01, (0.0, -0.328, 1.1), "k", ax="-y", seg=10)]
+        P += door(x, -0.27, 0.97, 0.48, 1.7, "a", hr="ch", side=-sx, panel=True, rp="a3", hinges="ch", hand=None, recess=False, extra=trim, open_=105)
+    P += [B((0.12, 0.006, 0.03), (0, -0.282, 1.82), "gd", b=0.002)]
     for sx in (-1, 1):
         f = "+x" if sx > 0 else "-x"
         P += [
@@ -3829,6 +4040,9 @@ def k_file_stack():
         B((0.21, 0.29, 0.004), (0.05, 0.0, z + 0.004), "pp", b=0.001, rot=(0, 0, 0.25)),
         B((0.08, 0.04, 0.03), (0.15, 0.1, z + 0.02), "w", b=0.008),
         C(0.02, 0.06, (0.15, 0.1, z + 0.065), "w", seg=10),
+        B((0.05, 0.03, 0.02), (-0.18, -0.16, z - 0.008), "ms", b=0.004),  # steel binder clip on the top file
+        Rd((-0.195, -0.175, z + 0.002), (-0.195, -0.19, z + 0.03), 0.0018, "m", seg=4),
+        Rd((-0.165, -0.175, z + 0.002), (-0.165, -0.19, z + 0.03), 0.0018, "m", seg=4),
     ]
     return P
 
@@ -3971,7 +4185,14 @@ def k_hospital_bed():
             P += [
                 C(0.022, 0.42, (sx * 0.43, sy * 0.88, 0.29), "m", seg=10),
                 C(0.03, 0.03, (sx * 0.43, sy * 0.88, 0.075), "m", seg=10),
-                C(0.05, 0.03, (sx * 0.43, sy * 0.88, 0.05), "k", ax="x", seg=14),
+                Part(
+                    "wheel",
+                    [C(0.05, 0.03, (sx * 0.43, sy * 0.88, 0.05), "k", ax="x", seg=14)],
+                    pivot=(sx * 0.43, sy * 0.88, 0.05),
+                    axis=(1, 0, 0),
+                    kind="spin",
+                    radius=0.05,
+                ),
                 B((0.05, 0.05, 0.02), (sx * 0.43, sy * 0.88, 0.1), "m", b=0.004),
             ]
         P += [
@@ -4039,22 +4260,40 @@ S["hospital_bed"] = (
 
 
 def k_fridge():
-    P = [B((0.74, 0.62, 1.72), (0, 0.04, 0.9), "a", b=0.09, s=3), B((0.68, 0.56, 0.06), (0, 0.05, 0.03), "d", b=0.01)]
+    P = shell(0.74, 0.62, 1.72, (0, 0.04, 0.9), "a", t=0.04, ri="wh", b=0.02)
+    P += [B((0.66, 0.54, 0.004), (0, 0.06, zz), "wh", b=0) for zz in (0.061, 1.739)]  # white liner floor + ceiling
+    P += [B((0.004, 0.54, 1.6), (sx * 0.328, 0.06, 0.9), "wh", b=0) for sx in (-1, 1)]
+    P += [B((0.68, 0.56, 0.06), (0, 0.05, 0.03), "d", b=0.01)]
+    # inside: freezer floor at the belt, glass shelves, milk, jars, a box of eggs, fruit, ice trays, the light
+    P += [B((0.66, 0.56, 0.03), (0, 0.06, 1.285), "wh", b=0.006)] + [B((0.64, 0.5, 0.008), (0, 0.07, z), "gc", b=0.002) for z in (0.45, 0.78, 1.05)]
+    P += [C(0.045, 0.2, (-0.2, 0.12, 0.555), "wh", seg=14, b=0.01), C(0.03, 0.03, (-0.2, 0.12, 0.67), "bl", seg=12)]
+    P += [C(0.05, 0.1, (x, 0.1, 0.835), c, seg=14, b=0.008) for x, c in ((0.0, "rd"), (0.14, "yl"))]
+    P += [B((0.22, 0.12, 0.06), (0.15, 0.05, 1.085), "wh", b=0.012)] + [Sp(0.022, (0.07 + k * 0.05, 0.05, 1.12), "pp", sc=(1, 1, 1.3), seg=8) for k in range(4)]
+    P += [Sp(0.04, (-0.18 + k * 0.08, 0.15, 0.08 + 0.038), "rd" if k % 2 else "gr", seg=10) for k in range(4)]
+    P += [B((0.26, 0.12, 0.035), (-0.1 + k * 0.05, 0.1, 1.32 + k * 0.036), "gc", b=0.008) for k in range(2)]
+    P.append(Sp(0.022, (0.0, 0.25, 1.22), "l", seg=10))
     P += [C(0.03, 0.04, (sx * 0.3, sy * 0.24, 0.02), "k", seg=10) for sx in (-1, 1) for sy in (-1, 1)]
     P.append(On("-y", (0, -0.27, 0.09), louvre(0.56, 0.09, 4, "ch", rf="d2")))  # kick-plate grille
     # doors: rubber gasket outline behind each, rounded slab, raised inner panel line, chrome belt between them
-    for zc, h in ((1.5, 0.42), (0.71, 1.14)):
-        P += [
-            B((0.712, 0.008, h + 0.012), (0, -0.273, zc), "k", b=0.004),
+    DR = {}
+    for nm, zc, h in (("top", 1.5, 0.42), ("main", 0.71, 1.14)):
+        DR[nm] = [
+            B((0.712, 0.008, 0.02), (0, -0.273, zc + h / 2 - 0.004), "k", b=0.003),  # rubber gasket frame
+            B((0.712, 0.008, 0.02), (0, -0.273, zc - h / 2 + 0.004), "k", b=0.003),
+            B((0.02, 0.008, h + 0.012), (-0.346, -0.273, zc), "k", b=0.003),
+            B((0.02, 0.008, h + 0.012), (0.346, -0.273, zc), "k", b=0.003),
+            B((0.64, 0.006, h - 0.06), (0, -0.268, zc), "wh", b=0.004),  # white inner liner of the door
             B((0.7, 0.04, h), (0, -0.29, zc), "a", b=0.045, s=3),
             B((0.6, 0.006, h - 0.1), (0, -0.311, zc), "a3", b=0.02, s=2),
         ]
+    DR["main"] += [B((0.56, 0.05, 0.07), (0, -0.244, z), "gc", b=0.006) for z in (0.55, 0.95)]  # door bins + bottles
+    DR["main"] += [C(0.022, 0.2, (x, -0.244, 1.07), "gr", seg=10, b=0.006) for x in (-0.15, -0.09)]
     P += [B((0.74, 0.012, 0.03), (0, -0.276, 1.285), "ch", b=0.006, s=2)]
     for sx in (-1, 1):  # the belt runs round the sides
         P.append(B((0.012, 0.6, 0.03), (sx * 0.372, 0.04, 1.285), "ch", b=0.005, s=2))
         P.append(On("+x" if sx > 0 else "-x", (sx * 0.37, 0.04, 0.68), outline(0.42, 1.0, "a2", w=0.016, t=0.006)))  # pressed side panel
-    for z0, z1 in ((1.38, 1.62), (0.86, 1.2)):  # chrome pull handles with back plates
-        P += [
+    for nm, z0, z1 in (("top", 1.38, 1.62), ("main", 0.86, 1.2)):  # chrome pull handles with back plates
+        DR[nm] += [
             B((0.05, 0.008, z1 - z0 + 0.06), (0.29, -0.314, (z0 + z1) / 2), "ch", b=0.004, s=2),
             Rd((0.29, -0.35, z0), (0.29, -0.35, z1), 0.016, "ch", seg=10),
             Rd((0.29, -0.31, z0 + 0.02), (0.29, -0.35, z0 + 0.02), 0.012, "ch"),
@@ -4062,11 +4301,11 @@ def k_fridge():
             Sp(0.02, (0.29, -0.35, z0), "ch", seg=8),
             Sp(0.02, (0.29, -0.35, z1), "ch", seg=8),
         ]
-    for zz in (0.13, 1.27, 1.71):  # hinge covers + pins
-        P += [B((0.05, 0.05, 0.04), (-0.33, -0.3, zz), "ch", b=0.012, s=2), C(0.012, 0.05, (-0.345, -0.32, zz), "ch", seg=8)]
-    P.append(On("-y", (-0.1, -0.314, 1.6), badge(0.22, 0.06, "ch", rb="d")))  # maker's script badge
-    P.append(On("-y", (0.1, -0.314, 1.13), badge(0.16, 0.035, "ch")))
-    P += [
+    for zz, hh in ((0.115, 0.025), (1.285, 0.008), (1.725, 0.025)):  # hinge covers + pins in the gaps between the doors
+        P += [B((0.05, 0.05, hh), (-0.33, -0.3, zz), "ch", b=min(0.01, hh * 0.4), s=2), C(0.01, hh, (-0.35, -0.322, zz), "ch", seg=8)]
+    DR["top"].append(On("-y", (-0.1, -0.314, 1.6), badge(0.22, 0.06, "ch", rb="d")))  # maker's script badge
+    DR["main"].append(On("-y", (0.1, -0.314, 1.13), badge(0.16, 0.035, "ch")))
+    DR["main"] += [
         G(
             [
                 B((0.1, 0.004, 0.13), (0, 0, 0), "pp", b=0.001),
@@ -4080,11 +4319,11 @@ def k_fridge():
     ]
     for x, z, r, sh in ((0.1, 0.85, "yl", "c"), (-0.2, 0.7, "bl", "b"), (0.05, 0.55, "rd", "s"), (-0.15, 1.05, "gr", "c")):  # fridge magnets
         if sh == "c":
-            P.append(C(0.022, 0.012, (x, -0.316, z), r, ax="-y", seg=12, b=0.004))
+            DR["main"].append(C(0.022, 0.012, (x, -0.316, z), r, ax="-y", seg=12, b=0.004))
         elif sh == "b":
-            P.append(B((0.05, 0.012, 0.035), (x, -0.317, z), r, b=0.006, s=2))
+            DR["main"].append(B((0.05, 0.012, 0.035), (x, -0.317, z), r, b=0.006, s=2))
         else:
-            P.append(
+            DR["main"].append(
                 Poly(
                     [
                         (0.0, 0.03),
@@ -4104,6 +4343,8 @@ def k_fridge():
                     b=0.002,
                 )
             )
+    for nm, zc in (("top", 1.5), ("main", 0.71)):  # both doors hinge on the left (0 shut .. 1 open 110 deg)
+        P.append(Part(f"door_{nm}", DR[nm], pivot=(-0.35, -0.31, zc), axis=(0, 0, -1), hi=110, group="door"))
     P += [B((0.6, 0.03, 0.018), (0, -0.27, 1.745), "ch", b=0.006, s=2)]  # top front chrome cap
     for k in range(7):  # condenser coil on the back
         P.append(Rd((-0.28, 0.36, 0.3 + k * 0.18), (0.28, 0.36, 0.3 + k * 0.18), 0.008, "ms", seg=6))
@@ -4120,11 +4361,17 @@ S["fridge"] = (
 
 
 def k_kitchen_counter():
-    P = [B((2.4, 0.6, 0.82), (0, 0.03, 0.47), "a", b=0.012, s=2), B((2.36, 0.56, 0.06), (0, 0.06, 0.03), "d", b=0.008)]
+    P = shell(2.4, 0.6, 0.82, (0, 0.03, 0.47), "a", t=0.02, ri="k", b=0.008) + [B((2.36, 0.56, 0.06), (0, 0.06, 0.03), "d", b=0.008)]
+    P += [B((0.02, 0.56, 0.78), (x, 0.05, 0.47), "a", b=0.003) for x in (-0.6, 0.0, 0.6)]  # bay dividers
+    P += [B((2.36, 0.56, 0.02), (0, 0.05, 0.69), "a", b=0.003), B((2.36, 0.5, 0.015), (0, 0.08, 0.37), "a", b=0.003)]  # drawer rail, shelf
+    for k in range(4):  # a pot and a stack of plates on the shelf, a tin on the floor, per bay
+        x = -0.9 + k * 0.6
+        P += [C(0.09, 0.12, (x - 0.1, 0.1, 0.4375), "m", seg=16, b=0.01), C(0.1, 0.05, (x + 0.12, 0.12, 0.4025), "wh", seg=16, b=0.006)]
+        P.append(C(0.07, 0.14, (x, 0.12, 0.15), "rd" if k % 2 else "yl", seg=14, b=0.008))
     for k in range(4):
         x = -0.9 + k * 0.6
-        P += drawer(x, -0.27, 0.77, 0.58, 0.14, "c", "m", hw=0.14)
-        P += door(x, -0.27, 0.36, 0.58, 0.62, "c", hr="m", side=1 if k % 2 else -1, panel=True, rp="c3", hinges="m", hand="knob")
+        P += drawer(x, -0.27, 0.77, 0.58, 0.14, "c", "m", hw=0.14, recess=False)
+        P += door(x, -0.27, 0.36, 0.58, 0.62, "c", hr="m", side=1 if k % 2 else -1, panel=True, rp="c3", hinges="m", hand="knob", recess=False)
     P += [B((2.46, 0.66, 0.05), (0, 0.0, 0.905), "b", b=0.012, s=2)]
     sx0 = 0.5
     P += [
@@ -4336,40 +4583,52 @@ S["diner_booth"] = (
 def k_envelope():
     P = [
         B((0.26, 0.004, 0.17), (0, 0, 0.085), "a", b=0.001),
-        Poly([(-0.13, 0.17), (0.13, 0.17), (0.0, 0.06)], 0.002, (0, -0.0025, 0), "a2"),
         Poly([(-0.13, 0.0), (-0.13, 0.17), (-0.02, 0.085)], 0.0015, (0, -0.0022, 0), "a3"),
         Poly([(0.13, 0.0), (0.13, 0.17), (0.02, 0.085)], 0.0015, (0, -0.0022, 0), "a3"),
+    ]
+    flap = [
+        Poly([(-0.13, 0.17), (0.13, 0.17), (0.0, 0.06)], 0.002, (0, -0.0025, 0), "a2"),
         L([(0, 0), (0.024, 0), (0.026, 0.002), (0.022, 0.004), (0, 0.0045)], (0, -0.0035, 0.07), "b", ax="-y", seg=16),
         T(0.014, 0.0015, (0, -0.0075, 0.07), "b2", ax="-y", seg=12, mseg=4),
     ]
     for j in range(5):
         a = 2 * PI * j / 5
-        P.append(Sp(0.006, (0.026 * math.cos(a), -0.004, 0.07 + 0.026 * math.sin(a)), "b", sc=(1, 0.5, 1), seg=6))
+        flap.append(Sp(0.006, (0.026 * math.cos(a), -0.004, 0.07 + 0.026 * math.sin(a)), "b", sc=(1, 0.5, 1), seg=6))
+    P.append(Part("flap", flap, pivot=(0, -0.0025, 0.17), axis=(-1, 0, 0), hi=170))
     return P
 
 
 S["envelope"] = (
     k_envelope,
     {"white": dict(a="#f2f0ea", b="#c8302a"), "brown": dict(a="#c9a46a", b="#8a5a34"), "red": dict(a="#c8302a", b="#d9a441")},
-    {"a": "paper", "a2": "paper", "a3": "paper", "b": "gloss"},
+    {"a": "paper", "a2": "paper", "a3": "paper", "b": "brass"},
 )
 
 
 def k_gift_box():
-    P = [
-        B((0.28, 0.24, 0.19), (0, 0, 0.095), "a", b=0.006),
-        B((0.3, 0.26, 0.05), (0, 0, 0.21), "a", b=0.008, s=2),
-        B((0.282, 0.242, 0.006), (0, 0, 0.183), "a2", b=0),
-    ]
-    P += [B((0.04, 0.264, 0.238), (0, 0, 0.118), "b", b=0.003), B((0.304, 0.04, 0.238), (0, 0, 0.118), "b", b=0.003)]
+    P = [B((0.28, 0.24, 0.012), (0, 0, 0.006), "a", b=0.003)]  # hollow box: floor + four walls
+    P += [B((0.28, 0.012, 0.184), (0, sy * 0.114, 0.092), "a", b=0.003) for sy in (-1, 1)]
+    P += [B((0.012, 0.216, 0.184), (sx * 0.134, 0, 0.092), "a", b=0.003) for sx in (-1, 1)]
+    P += [B((0.282, 0.012, 0.006), (0, sy * 0.115, 0.183), "a2", b=0) for sy in (-1, 1)]  # dark joint line under the lid
+    P += [B((0.012, 0.242, 0.006), (sx * 0.135, 0, 0.183), "a2", b=0) for sx in (-1, 1)]
+    P += [B((0.04, 0.004, 0.185), (0, sy * 0.122, 0.0925), "b", b=0.001) for sy in (-1, 1)]  # ribbon round the outside
+    P += [B((0.004, 0.04, 0.185), (sx * 0.142, 0, 0.0925), "b", b=0.001) for sx in (-1, 1)]
+    P += [B((0.04, 0.244, 0.004), (0, 0, 0.002), "b", b=0.001), B((0.284, 0.04, 0.004), (0, 0, 0.0025), "b", b=0.001)]
+    P += [Ico(0.05, (x, y, 0.15), "pp", sc=(1.2, 1.0, 0.6), sub=1) for x, y in ((-0.07, -0.05), (0.07, 0.05), (-0.06, 0.06), (0.07, -0.06))]  # tissue
+    P += [B((0.09, 0.07, 0.05), (0.0, 0.0, 0.14), "k", b=0.012, s=2), B((0.06, 0.002, 0.02), (0.0, -0.036, 0.15), "gd", b=0.0)]  # jewel box
+    lid = [B((0.3, 0.26, 0.05), (0, 0, 0.21), "a", b=0.008, s=2)]
+    lid += [B((0.04, 0.264, 0.052), (0, 0, 0.211), "b", b=0.003), B((0.304, 0.04, 0.052), (0, 0, 0.211), "b", b=0.003)]
     for sx in (-1, 1):
-        P.append(T(0.05, 0.014, (sx * 0.045, 0, 0.27), "b", rot=(PI / 2, sx * 0.5, 0), seg=16, mseg=6, sc=(1, 1.4, 1)))
-    P += [
+        lid.append(T(0.05, 0.014, (sx * 0.045, 0, 0.27), "b", rot=(PI / 2, sx * 0.5, 0), seg=16, mseg=6, sc=(1, 1.4, 1)))
+    lid += [
         Sp(0.02, (0, 0, 0.245), "b", seg=10),
         Poly([(0, 0), (0.025, -0.08), (0.045, -0.07), (0.02, 0)], 0.004, (0.0, -0.02, 0.24), "b", plane="xy"),
         Poly([(0, 0), (-0.035, -0.07), (-0.015, -0.085), (0.01, 0)], 0.004, (0.0, -0.02, 0.24), "b", plane="xy"),
-        G([B((0.05, 0.003, 0.035), (0, 0, 0), "pp", b=0.001), C(0.004, 0.004, (0.0, 0, 0.012), "b", ax="-y", seg=6)], loc=(0.1, -0.132, 0.16), rot=(0, 0.3, 0)),
     ]
+    P.append(Part("lid", lid, pivot=(0, 0.13, 0.185), axis=(-1, 0, 0), hi=110))
+    P.append(
+        G([B((0.05, 0.003, 0.035), (0, 0, 0), "pp", b=0.001), C(0.005, 0.004, (0.0, 0, 0.012), "gd", ax="-y", seg=8)], loc=(0.1, -0.132, 0.16), rot=(0, 0.3, 0))
+    )
     return P
 
 
@@ -4470,26 +4729,27 @@ S["chai_glass"] = (k_chai_glass, {"chai": dict(a=("#b5763a", 0.12)), "coffee": d
 
 
 def k_book():
+    cov = [B((0.22, 0.006, 0.29), (0, -0.022, 0.145), "a", b=0.003)]
     P = [
-        B((0.22, 0.006, 0.29), (0, -0.022, 0.145), "a", b=0.003),
         B((0.22, 0.006, 0.29), (0, 0.022, 0.145), "a", b=0.003),
         B((0.014, 0.05, 0.29), (-0.105, 0, 0.145), "a", b=0.006, s=2),
         B((0.205, 0.038, 0.28), (0.006, 0, 0.145), "pp", b=0.002),
     ]
     for zz in (0.04, 0.25):
         P.append(B((0.016, 0.052, 0.008), (-0.106, 0, zz), "gd", b=0.001))
-    P += [
+    cov += [
         B((0.12, 0.003, 0.03), (0.015, -0.026, 0.215), "gd", b=0.001),
         C(0.022, 0.003, (0.015, -0.026, 0.13), "gd", ax="-y", seg=16),
         T(0.03, 0.002, (0.015, -0.026, 0.13), "gd", ax="-y", seg=16, mseg=4),
-        B((0.012, 0.003, 0.03), (0.04, 0.0, 0.3), "rd", b=0.001),
     ]
+    P.append(B((0.012, 0.003, 0.03), (0.04, 0.0, 0.3), "rd", b=0.001))
     for sz in (1, -1):
-        P.append(Poly([(0.11, 0.29 if sz > 0 else 0.0), (0.08, 0.29 if sz > 0 else 0.0), (0.11, 0.26 if sz > 0 else 0.03)], 0.003, (0, -0.026, 0), "gd"))
+        cov.append(Poly([(0.11, 0.29 if sz > 0 else 0.0), (0.08, 0.29 if sz > 0 else 0.0), (0.11, 0.26 if sz > 0 else 0.03)], 0.003, (0, -0.026, 0), "gd"))
     P.append(B((0.002, 0.034, 0.27), (0.1095, 0, 0.145), "pp2", b=0))
     P += [B((0.003, 0.036, 0.004), (0.11, 0, 0.145 + dz), "pp2", b=0) for dz in (-0.1, -0.05, 0.0, 0.05, 0.1)]  # page-block lines
     P += [B((0.018, 0.04, 0.006), (-0.094, 0, zz), "rd", b=0.001) for zz in (0.006, 0.284)]  # headbands
     P += [T(0.026, 0.004, (-0.105, 0, zz), "a2", ax="z", arc=(PI / 2 + 0.6, 3 * PI / 2 - 0.6), seg=10, mseg=4, sc=(0.45, 1, 1)) for zz in (0.1, 0.145, 0.19)]
+    P.append(Part("cover", cov, pivot=(-0.112, -0.025, 0.145), axis=(0, 0, -1), hi=170))
     return P
 
 
@@ -4542,8 +4802,14 @@ def k_shopping_cart():
             P += [
                 C(0.03, 0.012, (x, sy * 0.22, 0.1), "m", seg=10),
                 B((0.03, 0.05, 0.05), (x, sy * 0.22, 0.07), "m", b=0.006),
-                C(0.05, 0.035, (x, sy * 0.22, 0.05), "k", ax="y", seg=16, b=0.008),
-                C(0.02, 0.04, (x, sy * 0.22, 0.05), "m", ax="y", seg=8),
+                Part(
+                    "wheel",
+                    [C(0.05, 0.035, (x, sy * 0.22, 0.05), "k", ax="y", seg=16, b=0.008), C(0.02, 0.04, (x, sy * 0.22, 0.05), "m", ax="y", seg=8)],
+                    pivot=(x, sy * 0.22, 0.05),
+                    axis=(0, 1, 0),
+                    kind="spin",
+                    radius=0.05,
+                ),
             ]
     return P
 
@@ -4630,9 +4896,9 @@ def k_cubicle():
         B((1.58, 0.012, 0.035), (0.02, -0.352, 0.74), "d", b=0.004),
         B((0.04, 0.66, 0.72), (0.78, 0.02, 0.36), "m", b=0.008),
     ]
-    P += [B((0.4, 0.55, 0.62), (-0.55, 0.06, 0.31), "gy", b=0.012, s=2)]
+    P += shell(0.4, 0.55, 0.62, (-0.55, 0.06, 0.31), "gy", t=0.018, ri="k", b=0.008)
     for j in range(3):
-        P += drawer(-0.55, -0.215, 0.12 + j * 0.2, 0.38, 0.18, "gy", "m")
+        P += drawer(-0.55, -0.215, 0.12 + j * 0.2, 0.38, 0.18, "gy", "m", recess=False)
     P += [
         L([(0, 0), (0.1, 0), (0.1, 0.01), (0.03, 0.02), (0, 0.02)], (0.1, 0.22, 0.757), "d", seg=16),
         B((0.05, 0.03, 0.16), (0.1, 0.24, 0.85), "d", b=0.01),
@@ -4694,7 +4960,13 @@ def k_vending_machine():
         B((0.88, 0.68, 0.04), (0, 0.02, 0.02), "k", b=0.01),
         B((0.05, 0.18, 1.8), (-0.435, -0.25, 0.92), "a", b=0.02, s=2),  # left stile
         B((0.27, 0.18, 1.8), (0.325, -0.25, 0.92), "a", b=0.02, s=2),  # right control column
-        B((0.6, 0.18, 0.48), (wx, -0.25, 0.26), "a", b=0.02, s=2),  # base under the window
+        B((0.6, 0.18, 0.23), (wx, -0.25, 0.135), "a", b=0.02, s=2),  # base under the window, round the delivery bin
+        B((0.6, 0.18, 0.13), (wx, -0.25, 0.435), "a", b=0.02, s=2),
+        B((0.07, 0.18, 0.12), (wx - 0.265, -0.25, 0.31), "a", b=0.006),
+        B((0.07, 0.18, 0.12), (wx + 0.265, -0.25, 0.31), "a", b=0.006),
+        B((0.46, 0.006, 0.12), (wx, -0.184, 0.31), "k", b=0),
+        B((0.46, 0.16, 0.006), (wx, -0.26, 0.253), "k", b=0),
+        C(0.033, 0.13, (wx + 0.05, -0.25, 0.29), "x", ax="x", seg=14, b=0.006),  # a can that just dropped
         B((0.6, 0.18, 0.16), (wx, -0.25, 1.74), "a", b=0.02, s=2),
     ]  # head over the window
     P += [
@@ -4749,10 +5021,21 @@ def k_vending_machine():
     P += [
         B((0.86, 0.03, 0.14), (0, -0.345, 1.75), "x", b=0.012, s=2),
         Poly([(-0.38, -0.02), (0.38, 0.02), (0.38, 0.04), (-0.38, 0.0)], 0.006, (0, -0.362, 1.75), "wh"),
-        B((0.5, 0.03, 0.16), (wx, -0.345, 0.3), "k", b=0.012),
-        B((0.46, 0.012, 0.11), (wx, -0.362, 0.31), "d2", b=0.006, s=2),
-        B((0.4, 0.02, 0.02), (wx, -0.37, 0.365), "ch", b=0.005),
-        Tx("PUSH", (wx, -0.369, 0.3), 0.035, "wh", depth=0.002, res=3),
+        B((0.5, 0.03, 0.025), (wx, -0.34, 0.3675), "k", b=0.006),  # black frame round the bin mouth
+        B((0.5, 0.03, 0.03), (wx, -0.34, 0.235), "k", b=0.006),
+        B((0.025, 0.03, 0.16), (wx - 0.2375, -0.34, 0.3), "k", b=0.006),
+        B((0.025, 0.03, 0.16), (wx + 0.2375, -0.34, 0.3), "k", b=0.006),
+        Part(
+            "flap",
+            [
+                B((0.44, 0.012, 0.11), (wx, -0.362, 0.31), "d2", b=0.006, s=2),
+                B((0.4, 0.02, 0.02), (wx, -0.37, 0.355), "ch", b=0.005),
+                Tx("PUSH", (wx, -0.369, 0.3), 0.035, "wh", depth=0.002, res=3),
+            ],
+            pivot=(wx, -0.356, 0.365),
+            axis=(1, 0, 0),
+            hi=70,
+        ),
     ]
     for sx in (-1, 1):
         f = "+x" if sx > 0 else "-x"
@@ -4797,9 +5080,19 @@ def k_maneki_neko():
         Sp(0.01, (0, -0.103, 0.35), "pk", seg=6),
         T(0.09, 0.012, (0, 0, 0.27), "rd", seg=20, mseg=6, sc=(1, 0.85, 1)),
         Sp(0.018, (0, -0.085, 0.255), "gd", seg=10),
-        Tu([(0.08, -0.03, 0.22), (0.12, -0.05, 0.3), (0.13, -0.05, 0.38)], 0.032, "a", mseg=8),
-        Sp(0.04, (0.13, -0.05, 0.4), "a", seg=12),
-        Sp(0.02, (0.13, -0.085, 0.4), "pk", sc=(1, 0.4, 1), seg=8),
+        Part(
+            "arm",
+            [
+                Tu([(0.08, -0.03, 0.22), (0.12, -0.05, 0.3), (0.13, -0.05, 0.38)], 0.032, "a", mseg=8),
+                Sp(0.04, (0.13, -0.05, 0.4), "a", seg=12),
+                Sp(0.02, (0.13, -0.085, 0.4), "pk", sc=(1, 0.4, 1), seg=8),
+            ],
+            pivot=(0.085, -0.03, 0.23),
+            axis=(1, 0, 0),
+            kind="turn",
+            lo=-25,
+            hi=25,
+        ),
         G(
             [
                 L([(0, 0), (0.05, 0), (0.05, 0.008), (0, 0.008)], (0, 0, 0), "gd", ax="-y", seg=16, sc=(0.65, 1, 1)),
@@ -4829,6 +5122,31 @@ REUSE = {
     "cycle": ["blend/bike_black", "blend/bike_basket"],
 }
 S["boat"] = S["car"] = S["train_coach"] = None
+
+
+def build_fit(fn, thh):
+    """build one kind and scale it to the catalogue height (body + part nodes together); part pivots, radii and slide
+    lengths scale with it. Returns (body, [body + part objects], placeholder material name -> role, k)"""
+    lib.reset()
+    bd = Build()
+    bd.run(fn() if callable(fn) else fn)
+    o = bd.finish()
+    lib._sync()
+    allo = [o] + [x for x in bpy.context.scene.objects if x.type == "MESH" and x.get("kit_part")]
+    bpy.context.view_layer.update()
+    zs = [(x.matrix_world @ v.co).z for x in allo for v in x.data.vertices]
+    k = thh / max(max(zs) - min(zs), 1e-4)
+    for x in allo:
+        x.matrix_world = Matrix.Scale(k, 4) @ x.matrix_world
+    for q in lib.PARTS:
+        if q["pivot"] is not None:
+            q["pivot"] = tuple(c * k for c in q["pivot"])
+        if q["radius"]:
+            q["radius"] *= k
+        if q["kind"] == "slide":
+            q["hi"] *= k
+    bpy.context.view_layer.update()
+    return o, allo, {m.name: r for r, m in bd.ph.items()}, k
 
 
 def main():
@@ -4865,21 +5183,16 @@ def main():
         fin = spec[2] if len(spec) > 2 else {}
         th = things.get(kind, {})
         thh = th.get("size", [1, 1, 1])[1]
-        lib.reset()
-        bd = Build()
-        bd.run(fn() if callable(fn) else fn)
-        o = bd.finish()
-        role_of = {m.name: r for r, m in bd.ph.items()}
-        roles = [role_of[m.name] for m in o.data.materials]
-        bpy.context.view_layer.update()
-        raw = o.dimensions.copy()
-        k = thh / max(raw.z, 1e-4)
-        o.scale = (k, k, k)
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         links[kind] = []
+        o = None
         for var, pal in pals.items():
-            for i, rl in enumerate(roles):
-                o.data.materials[i] = role_mat(rl, pal, fin)
+            if o is None or lib.PARTS:  # a kind with parts is rebuilt per variant (export re-parents its part nodes)
+                o, allo, role_of, k = build_fit(fn, thh)
+                slots = [[role_of.get(m.name) if m else None for m in x.data.materials] for x in allo]  # roles per slot
+            for x, roles in zip(allo, slots):
+                for i, rl in enumerate(roles):
+                    if rl:
+                        x.data.materials[i] = role_mat(rl, pal, fin)
             vid = f"{kind}__{var}"
             rec = lib.export(
                 o,

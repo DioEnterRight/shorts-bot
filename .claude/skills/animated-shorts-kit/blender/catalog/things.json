@@ -8,8 +8,39 @@
    1.0,
    0.78
   ],
-  "tris": 5076,
-  "kb": 66.2,
+  "tris": 5872,
+  "kb": 99.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "dial",
+    "kind": "spin",
+    "group": "dial",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   },
+   {
+    "name": "handle",
+    "kind": "turn",
+    "group": "handle",
+    "range": [
+     -90,
+     90
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "safe",
   "variant": "green",
   "what": "green safe (iron safe / strongbox)",
@@ -33,8 +64,39 @@
    1.0,
    0.78
   ],
-  "tris": 5076,
-  "kb": 66.2,
+  "tris": 5872,
+  "kb": 99.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "dial",
+    "kind": "spin",
+    "group": "dial",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   },
+   {
+    "name": "handle",
+    "kind": "turn",
+    "group": "handle",
+    "range": [
+     -90,
+     90
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "safe",
   "variant": "black",
   "what": "black safe (iron safe / strongbox)",
@@ -58,8 +120,39 @@
    1.0,
    0.78
   ],
-  "tris": 5076,
-  "kb": 66.2,
+  "tris": 5872,
+  "kb": 99.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "dial",
+    "kind": "spin",
+    "group": "dial",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   },
+   {
+    "name": "handle",
+    "kind": "turn",
+    "group": "handle",
+    "range": [
+     -90,
+     90
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "safe",
   "variant": "red",
   "what": "red safe (iron safe / strongbox)",
@@ -83,8 +176,29 @@
    2.8,
    0.93
   ],
-  "tris": 8830,
-  "kb": 87.3,
+  "tris": 9018,
+  "kb": 96.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "handle",
+    "kind": "spin",
+    "group": "handle",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "vault_door",
   "variant": "steel",
   "what": "steel vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -106,8 +220,29 @@
    2.8,
    0.93
   ],
-  "tris": 8830,
-  "kb": 87.3,
+  "tris": 9018,
+  "kb": 96.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "handle",
+    "kind": "spin",
+    "group": "handle",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "vault_door",
   "variant": "gold",
   "what": "gold vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -129,8 +264,29 @@
    2.8,
    0.93
   ],
-  "tris": 8830,
-  "kb": 87.3,
+  "tris": 9018,
+  "kb": 96.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "handle",
+    "kind": "spin",
+    "group": "handle",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "door"
+   }
+  ],
   "thing": "vault_door",
   "variant": "dark",
   "what": "dark vault door (huge round steel bank-vault door with a spoked wheel handle, dial and locking bolts)",
@@ -152,8 +308,46 @@
    2.4,
    0.36
   ],
-  "tris": 9408,
-  "kb": 159.5,
+  "tris": 9712,
+  "kb": 184.2,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   }
+  ],
   "thing": "deposit_wall",
   "variant": "steel",
   "what": "steel deposit wall (wall of numbered safe-deposit boxes)",
@@ -176,8 +370,46 @@
    2.4,
    0.36
   ],
-  "tris": 9408,
-  "kb": 159.5,
+  "tris": 9712,
+  "kb": 183.4,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   }
+  ],
   "thing": "deposit_wall",
   "variant": "brass",
   "what": "brass deposit wall (wall of numbered safe-deposit boxes)",
@@ -200,8 +432,46 @@
    2.4,
    0.36
   ],
-  "tris": 9408,
-  "kb": 159.5,
+  "tris": 9712,
+  "kb": 183.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     90
+    ]
+   }
+  ],
   "thing": "deposit_wall",
   "variant": "dark",
   "what": "dark deposit wall (wall of numbered safe-deposit boxes)",
@@ -398,8 +668,19 @@
    0.6,
    0.18
   ],
-  "tris": 1360,
-  "kb": 23.6,
+  "tris": 1640,
+  "kb": 26.4,
+  "parts": [
+   {
+    "name": "shackle",
+    "kind": "slide",
+    "group": "shackle",
+    "range": [
+     0.0,
+     0.07191781111118907
+    ]
+   }
+  ],
   "thing": "padlock",
   "variant": "brass",
   "what": "brass padlock (big padlock / lock)",
@@ -425,8 +706,19 @@
    0.6,
    0.18
   ],
-  "tris": 1360,
-  "kb": 23.3,
+  "tris": 1640,
+  "kb": 26.2,
+  "parts": [
+   {
+    "name": "shackle",
+    "kind": "slide",
+    "group": "shackle",
+    "range": [
+     0.0,
+     0.07191781111118907
+    ]
+   }
+  ],
   "thing": "padlock",
   "variant": "steel",
   "what": "steel padlock (big padlock / lock)",
@@ -452,8 +744,19 @@
    0.6,
    0.18
   ],
-  "tris": 1360,
-  "kb": 23.5,
+  "tris": 1640,
+  "kb": 26.3,
+  "parts": [
+   {
+    "name": "shackle",
+    "kind": "slide",
+    "group": "shackle",
+    "range": [
+     0.0,
+     0.07191781111118907
+    ]
+   }
+  ],
   "thing": "padlock",
   "variant": "red",
   "what": "red padlock (big padlock / lock)",
@@ -603,7 +906,7 @@
    0.4
   ],
   "tris": 6068,
-  "kb": 86.9,
+  "kb": 87.0,
   "thing": "cash",
   "variant": "dollar",
   "what": "dollar cash (stacks of banknotes)",
@@ -654,7 +957,7 @@
    0.4
   ],
   "tris": 6068,
-  "kb": 86.9,
+  "kb": 87.0,
   "thing": "cash",
   "variant": "gold",
   "what": "gold cash (stacks of banknotes)",
@@ -801,10 +1104,10 @@
   "size": [
    0.12,
    0.25,
-   0.03
+   0.04
   ],
-  "tris": 1258,
-  "kb": 16.9,
+  "tris": 1418,
+  "kb": 19.3,
   "thing": "key",
   "variant": "gold",
   "what": "gold key (key)",
@@ -828,10 +1131,10 @@
   "size": [
    0.12,
    0.25,
-   0.03
+   0.04
   ],
-  "tris": 1258,
-  "kb": 16.9,
+  "tris": 1418,
+  "kb": 19.1,
   "thing": "key",
   "variant": "steel",
   "what": "steel key (key)",
@@ -855,10 +1158,10 @@
   "size": [
    0.12,
    0.25,
-   0.03
+   0.04
   ],
-  "tris": 1258,
-  "kb": 16.9,
+  "tris": 1418,
+  "kb": 19.3,
   "thing": "key",
   "variant": "rust",
   "what": "rust key (key)",
@@ -1051,12 +1354,23 @@
   "file": "blend/things/crates__wood.glb",
   "family": "things",
   "size": [
-   0.9,
+   0.96,
    1.0,
-   0.73
+   0.78
   ],
-  "tris": 6492,
-  "kb": 121.7,
+  "tris": 6624,
+  "kb": 125.4,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "crates",
   "variant": "wood",
   "what": "wood crates (stacked crates full of goods (colour = the goods))",
@@ -1079,12 +1393,23 @@
   "file": "blend/things/crates__parcel.glb",
   "family": "things",
   "size": [
-   0.9,
+   0.96,
    1.0,
-   0.73
+   0.78
   ],
-  "tris": 6492,
-  "kb": 121.7,
+  "tris": 6624,
+  "kb": 125.4,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "crates",
   "variant": "parcel",
   "what": "parcel crates (stacked crates full of goods (colour = the goods))",
@@ -1107,12 +1432,23 @@
   "file": "blend/things/crates__army.glb",
   "family": "things",
   "size": [
-   0.9,
+   0.96,
    1.0,
-   0.73
+   0.78
   ],
-  "tris": 6492,
-  "kb": 121.7,
+  "tris": 6624,
+  "kb": 125.4,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "crates",
   "variant": "army",
   "what": "army crates (stacked crates full of goods (colour = the goods))",
@@ -1135,12 +1471,23 @@
   "file": "blend/things/crates__fruit.glb",
   "family": "things",
   "size": [
-   0.9,
+   0.96,
    1.0,
-   0.73
+   0.78
   ],
-  "tris": 6492,
-  "kb": 121.7,
+  "tris": 6624,
+  "kb": 125.4,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "crates",
   "variant": "fruit",
   "what": "fruit crates (stacked crates full of goods (colour = the goods))",
@@ -1216,7 +1563,7 @@
    0.65
   ],
   "tris": 4572,
-  "kb": 45.5,
+  "kb": 45.6,
   "thing": "drum",
   "variant": "rust",
   "what": "rust drum (metal drum / barrel)",
@@ -1671,8 +2018,8 @@
    0.45,
    0.61
   ],
-  "tris": 2880,
-  "kb": 30.9,
+  "tris": 2936,
+  "kb": 33.3,
   "thing": "basket",
   "variant": "fruit",
   "what": "fruit basket (wide woven basket heaped with goods)",
@@ -1696,8 +2043,8 @@
    0.45,
    0.61
   ],
-  "tris": 2880,
-  "kb": 30.9,
+  "tris": 2936,
+  "kb": 33.3,
   "thing": "basket",
   "variant": "veg",
   "what": "veg basket (wide woven basket heaped with goods)",
@@ -1721,8 +2068,8 @@
    0.45,
    0.61
   ],
-  "tris": 2880,
-  "kb": 30.9,
+  "tris": 2936,
+  "kb": 33.3,
   "thing": "basket",
   "variant": "flowers",
   "what": "flowers basket (wide woven basket heaped with goods)",
@@ -1747,7 +2094,45 @@
    1.13
   ],
   "tris": 10934,
-  "kb": 105.0,
+  "kb": 117.7,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "thela",
   "variant": "fruit",
   "what": "fruit thela (street handcart with a pyramid of goods and a big umbrella)",
@@ -1773,7 +2158,45 @@
    1.13
   ],
   "tris": 10934,
-  "kb": 105.0,
+  "kb": 117.7,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "thela",
   "variant": "veg",
   "what": "veg thela (street handcart with a pyramid of goods and a big umbrella)",
@@ -1799,7 +2222,45 @@
    1.13
   ],
   "tris": 10934,
-  "kb": 105.0,
+  "kb": 117.6,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "thela",
   "variant": "chaat",
   "what": "chaat thela (street handcart with a pyramid of goods and a big umbrella)",
@@ -1825,7 +2286,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.3,
+  "kb": 87.4,
   "thing": "stall",
   "variant": "red",
   "what": "red stall (small roadside stall: counter, striped awning, goods on top)",
@@ -1852,7 +2313,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.3,
+  "kb": 87.4,
   "thing": "stall",
   "variant": "blue",
   "what": "blue stall (small roadside stall: counter, striped awning, goods on top)",
@@ -1879,7 +2340,7 @@
    1.21
   ],
   "tris": 4230,
-  "kb": 87.3,
+  "kb": 87.4,
   "thing": "stall",
   "variant": "green",
   "what": "green stall (small roadside stall: counter, striped awning, goods on top)",
@@ -2053,7 +2514,18 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 39.9,
+  "kb": 42.5,
+  "parts": [
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     -20,
+     40
+    ]
+   }
+  ],
   "thing": "press",
   "variant": "cast",
   "what": "cast press (hydraulic press / moulding frame with a block under it)",
@@ -2077,7 +2549,18 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 39.9,
+  "kb": 42.5,
+  "parts": [
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     -20,
+     40
+    ]
+   }
+  ],
   "thing": "press",
   "variant": "green",
   "what": "green press (hydraulic press / moulding frame with a block under it)",
@@ -2101,7 +2584,18 @@
    0.61
   ],
   "tris": 2724,
-  "kb": 39.9,
+  "kb": 42.5,
+  "parts": [
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     -20,
+     40
+    ]
+   }
+  ],
   "thing": "press",
   "variant": "red",
   "what": "red press (hydraulic press / moulding frame with a block under it)",
@@ -2125,7 +2619,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.1,
+  "kb": 51.2,
   "thing": "pots",
   "variant": "clay",
   "what": "clay pots (group of terracotta pots with green plants)",
@@ -2153,7 +2647,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.1,
+  "kb": 51.2,
   "thing": "pots",
   "variant": "brass",
   "what": "brass pots (group of terracotta pots with green plants)",
@@ -2181,7 +2675,7 @@
    1.06
   ],
   "tris": 4808,
-  "kb": 51.1,
+  "kb": 51.2,
   "thing": "pots",
   "variant": "steel",
   "what": "steel pots (group of terracotta pots with green plants)",
@@ -2298,8 +2792,19 @@
    0.9,
    0.8
   ],
-  "tris": 2372,
-  "kb": 44.3,
+  "tris": 2560,
+  "kb": 51.2,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.23658269762661222
+    ]
+   }
+  ],
   "thing": "table",
   "variant": "wood",
   "what": "wood table (table with goods / papers on it)",
@@ -2324,8 +2829,19 @@
    0.9,
    0.8
   ],
-  "tris": 2372,
-  "kb": 44.3,
+  "tris": 2560,
+  "kb": 51.2,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.23658269762661222
+    ]
+   }
+  ],
   "thing": "table",
   "variant": "light",
   "what": "light table (table with goods / papers on it)",
@@ -2350,8 +2866,19 @@
    0.9,
    0.8
   ],
-  "tris": 2372,
-  "kb": 44.3,
+  "tris": 2560,
+  "kb": 51.2,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.23658269762661222
+    ]
+   }
+  ],
   "thing": "table",
   "variant": "white",
   "what": "white table (table with goods / papers on it)",
@@ -2376,8 +2903,19 @@
    0.9,
    0.8
   ],
-  "tris": 2372,
-  "kb": 44.3,
+  "tris": 2560,
+  "kb": 51.2,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.23658269762661222
+    ]
+   }
+  ],
   "thing": "table",
   "variant": "dark",
   "what": "dark table (table with goods / papers on it)",
@@ -2403,7 +2941,36 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 136.7,
+  "kb": 144.2,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tempo",
   "variant": "yellow",
   "what": "yellow tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2427,7 +2994,36 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 136.9,
+  "kb": 143.7,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tempo",
   "variant": "blue",
   "what": "blue tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2451,7 +3047,36 @@
    1.59
   ],
   "tris": 9886,
-  "kb": 136.9,
+  "kb": 143.8,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "tempo",
   "variant": "green",
   "what": "green tempo (three-wheeler goods tempo / delivery van, back full of goods)",
@@ -2742,7 +3367,7 @@
    0.36
   ],
   "tris": 2048,
-  "kb": 30.0,
+  "kb": 30.1,
   "thing": "scale",
   "variant": "brass",
   "what": "brass scale (hanging balance / weighing scale)",
@@ -2769,7 +3394,7 @@
    0.36
   ],
   "tris": 2048,
-  "kb": 30.0,
+  "kb": 30.1,
   "thing": "scale",
   "variant": "steel",
   "what": "steel scale (hanging balance / weighing scale)",
@@ -2796,7 +3421,7 @@
    0.36
   ],
   "tris": 2048,
-  "kb": 29.9,
+  "kb": 30.1,
   "thing": "scale",
   "variant": "black",
   "what": "black scale (hanging balance / weighing scale)",
@@ -3167,8 +3792,82 @@
    2.6,
    2.79
   ],
-  "tris": 13840,
-  "kb": 175.1,
+  "tris": 14216,
+  "kb": 203.5,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "truck",
   "variant": "orange",
   "what": "orange truck (goods truck)",
@@ -3192,8 +3891,82 @@
    2.6,
    2.79
   ],
-  "tris": 13840,
-  "kb": 175.2,
+  "tris": 14216,
+  "kb": 202.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "truck",
   "variant": "army",
   "what": "army truck (goods truck)",
@@ -3217,8 +3990,82 @@
    2.6,
    2.79
   ],
-  "tris": 13840,
-  "kb": 175.1,
+  "tris": 14216,
+  "kb": 202.8,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "truck",
   "variant": "blue",
   "what": "blue truck (goods truck)",
@@ -3242,8 +4089,82 @@
    2.6,
    2.79
   ],
-  "tris": 13840,
-  "kb": 174.9,
+  "tris": 14216,
+  "kb": 203.0,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     70
+    ]
+   },
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_5",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_6",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "truck",
   "variant": "red",
   "what": "red truck (goods truck)",
@@ -3267,8 +4188,46 @@
    1.2,
    0.82
   ],
-  "tris": 5230,
-  "kb": 74.2,
+  "tris": 6062,
+  "kb": 109.4,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.2724890875085737
+    ]
+   }
+  ],
   "thing": "desk",
   "variant": "wood",
   "what": "wood desk (office desk with papers, phone and lamp)",
@@ -3299,8 +4258,46 @@
    1.2,
    0.82
   ],
-  "tris": 5230,
-  "kb": 74.2,
+  "tris": 6062,
+  "kb": 109.4,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.2724890875085737
+    ]
+   }
+  ],
   "thing": "desk",
   "variant": "office",
   "what": "office desk (office desk with papers, phone and lamp)",
@@ -3331,8 +4328,46 @@
    1.2,
    0.82
   ],
-  "tris": 5230,
-  "kb": 74.2,
+  "tris": 6062,
+  "kb": 107.9,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.29344978654769477
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.2724890875085737
+    ]
+   }
+  ],
   "thing": "desk",
   "variant": "dark",
   "what": "dark desk (office desk with papers, phone and lamp)",
@@ -3442,7 +4477,28 @@
    0.52
   ],
   "tris": 2344,
-  "kb": 32.6,
+  "kb": 33.5,
+  "parts": [
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "clapper",
+    "kind": "turn",
+    "group": "clapper",
+    "range": [
+     -25,
+     25
+    ],
+    "parent": "bell"
+   }
+  ],
   "thing": "bell",
   "variant": "brass",
   "what": "brass bell (bell hanging from a small post)",
@@ -3466,7 +4522,28 @@
    0.52
   ],
   "tris": 2344,
-  "kb": 32.6,
+  "kb": 33.6,
+  "parts": [
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "clapper",
+    "kind": "turn",
+    "group": "clapper",
+    "range": [
+     -25,
+     25
+    ],
+    "parent": "bell"
+   }
+  ],
   "thing": "bell",
   "variant": "iron",
   "what": "iron bell (bell hanging from a small post)",
@@ -3490,7 +4567,28 @@
    0.52
   ],
   "tris": 2344,
-  "kb": 32.6,
+  "kb": 33.5,
+  "parts": [
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "clapper",
+    "kind": "turn",
+    "group": "clapper",
+    "range": [
+     -25,
+     25
+    ],
+    "parent": "bell"
+   }
+  ],
   "thing": "bell",
   "variant": "temple",
   "what": "temple bell (bell hanging from a small post)",
@@ -3589,7 +4687,36 @@
    0.16
   ],
   "tris": 2280,
-  "kb": 30.9,
+  "kb": 34.2,
+  "parts": [
+   {
+    "name": "hand_hour",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_minute",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_second",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "clock",
   "variant": "wood",
   "what": "wood clock (round clock / clockwork timer (on a stand))",
@@ -3617,7 +4744,36 @@
    0.16
   ],
   "tris": 2280,
-  "kb": 30.7,
+  "kb": 33.9,
+  "parts": [
+   {
+    "name": "hand_hour",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_minute",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_second",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "clock",
   "variant": "red",
   "what": "red clock (round clock / clockwork timer (on a stand))",
@@ -3645,7 +4801,36 @@
    0.16
   ],
   "tris": 2280,
-  "kb": 30.9,
+  "kb": 34.2,
+  "parts": [
+   {
+    "name": "hand_hour",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_minute",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "hand_second",
+    "kind": "spin",
+    "group": "hand",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "clock",
   "variant": "gold",
   "what": "gold clock (round clock / clockwork timer (on a stand))",
@@ -3673,7 +4858,18 @@
    0.41
   ],
   "tris": 4016,
-  "kb": 35.4,
+  "kb": 39.3,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "wheel",
   "variant": "wood",
   "what": "wood wheel (ship's steering wheel on a post)",
@@ -3697,7 +4893,18 @@
    0.41
   ],
   "tris": 4016,
-  "kb": 35.4,
+  "kb": 39.3,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "wheel",
   "variant": "red",
   "what": "red wheel (ship's steering wheel on a post)",
@@ -3721,7 +4928,18 @@
    0.41
   ],
   "tris": 4016,
-  "kb": 35.4,
+  "kb": 39.3,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "wheel",
   "variant": "iron",
   "what": "iron wheel (ship's steering wheel on a post)",
@@ -3744,8 +4962,19 @@
    0.6,
    0.62
   ],
-  "tris": 1880,
-  "kb": 33.6,
+  "tris": 1904,
+  "kb": 38.3,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "coffin",
   "variant": "dark",
   "what": "dark coffin (wooden coffin)",
@@ -3768,8 +4997,19 @@
    0.6,
    0.62
   ],
-  "tris": 1880,
-  "kb": 33.6,
+  "tris": 1904,
+  "kb": 38.3,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "coffin",
   "variant": "black",
   "what": "black coffin (wooden coffin)",
@@ -3792,8 +5032,19 @@
    0.6,
    0.62
   ],
-  "tris": 1880,
-  "kb": 33.6,
+  "tris": 1904,
+  "kb": 38.3,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "coffin",
   "variant": "pine",
   "what": "pine coffin (wooden coffin)",
@@ -3895,7 +5146,36 @@
    1.4
   ],
   "tris": 10252,
-  "kb": 132.2,
+  "kb": 139.8,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "auto_rickshaw",
   "variant": "green",
   "what": "green auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -3919,7 +5199,36 @@
    1.4
   ],
   "tris": 10252,
-  "kb": 132.1,
+  "kb": 139.6,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "auto_rickshaw",
   "variant": "yellow",
   "what": "yellow auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -3943,7 +5252,36 @@
    1.4
   ],
   "tris": 10252,
-  "kb": 132.3,
+  "kb": 139.9,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "auto_rickshaw",
   "variant": "black",
   "what": "black auto rickshaw (Indian auto rickshaw: yellow canopy, green body, three wheels (label = slogan on the back))",
@@ -4523,7 +5861,18 @@
    1.17
   ],
   "tris": 3632,
-  "kb": 53.3,
+  "kb": 54.8,
+  "parts": [
+   {
+    "name": "fan",
+    "kind": "spin",
+    "group": "fan",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "ceiling_fan",
   "variant": "white",
   "what": "white ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -4547,7 +5896,18 @@
    1.17
   ],
   "tris": 3632,
-  "kb": 53.3,
+  "kb": 54.8,
+  "parts": [
+   {
+    "name": "fan",
+    "kind": "spin",
+    "group": "fan",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "ceiling_fan",
   "variant": "brown",
   "what": "brown ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -4571,7 +5931,18 @@
    1.17
   ],
   "tris": 3632,
-  "kb": 53.3,
+  "kb": 54.8,
+  "parts": [
+   {
+    "name": "fan",
+    "kind": "spin",
+    "group": "fan",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "ceiling_fan",
   "variant": "steel",
   "what": "steel ceiling fan (ceiling fan (hangs from the ceiling: place with y = room height))",
@@ -4663,8 +6034,19 @@
    1.0,
    0.36
   ],
-  "tris": 3436,
-  "kb": 47.7,
+  "tris": 3948,
+  "kb": 60.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     95
+    ]
+   }
+  ],
   "thing": "pooja_shelf",
   "variant": "wood",
   "what": "wood pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -4689,8 +6071,19 @@
    1.0,
    0.36
   ],
-  "tris": 3436,
-  "kb": 47.9,
+  "tris": 3948,
+  "kb": 61.1,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     95
+    ]
+   }
+  ],
   "thing": "pooja_shelf",
   "variant": "white",
   "what": "white pooja shelf (small home shrine shelf with idol, diyas and marigold garland (place with y about 1.2))",
@@ -4715,8 +6108,28 @@
    1.9,
    0.66
   ],
-  "tris": 3860,
-  "kb": 73.0,
+  "tris": 6780,
+  "kb": 119.7,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   }
+  ],
   "thing": "almirah",
   "variant": "steel",
   "what": "steel almirah (steel cupboard (almirah))",
@@ -4740,8 +6153,28 @@
    1.9,
    0.66
   ],
-  "tris": 3860,
-  "kb": 72.9,
+  "tris": 6780,
+  "kb": 119.6,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   }
+  ],
   "thing": "almirah",
   "variant": "green",
   "what": "green almirah (steel cupboard (almirah))",
@@ -4765,8 +6198,28 @@
    1.9,
    0.66
   ],
-  "tris": 3860,
-  "kb": 72.9,
+  "tris": 6780,
+  "kb": 119.6,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   }
+  ],
   "thing": "almirah",
   "variant": "wood",
   "what": "wood almirah (steel cupboard (almirah))",
@@ -4790,8 +6243,28 @@
    1.9,
    0.66
   ],
-  "tris": 3860,
-  "kb": 72.9,
+  "tris": 6780,
+  "kb": 119.6,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     105
+    ]
+   }
+  ],
   "thing": "almirah",
   "variant": "cream",
   "what": "cream almirah (steel cupboard (almirah))",
@@ -4815,8 +6288,28 @@
    1.35,
    0.73
   ],
-  "tris": 8384,
-  "kb": 128.8,
+  "tris": 8408,
+  "kb": 134.2,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "gas_stove",
   "variant": "steel",
   "what": "steel gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -4842,8 +6335,28 @@
    1.35,
    0.73
   ],
-  "tris": 8384,
-  "kb": 128.8,
+  "tris": 8408,
+  "kb": 134.2,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "gas_stove",
   "variant": "black",
   "what": "black gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -4869,8 +6382,28 @@
    1.35,
    0.73
   ],
-  "tris": 8384,
-  "kb": 129.0,
+  "tris": 8408,
+  "kb": 134.4,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "gas_stove",
   "variant": "glass",
   "what": "glass gas stove (kitchen platform with gas stove, pressure cooker, kadhai and red gas cylinder)",
@@ -5044,7 +6577,7 @@
    0.76
   ],
   "tris": 13936,
-  "kb": 171.1,
+  "kb": 171.2,
   "thing": "sweets_counter",
   "variant": "pink",
   "what": "pink sweets counter (halwai glass counter with trays of colourful mithai (label = shop name))",
@@ -5174,10 +6707,10 @@
   "size": [
    0.57,
    0.9,
-   0.4
+   0.41
   ],
-  "tris": 1900,
-  "kb": 47.8,
+  "tris": 1968,
+  "kb": 51.5,
   "thing": "file_stack",
   "variant": "office",
   "what": "office file stack (stacks of government files tied with red tape)",
@@ -5201,10 +6734,10 @@
   "size": [
    0.57,
    0.9,
-   0.4
+   0.41
   ],
-  "tris": 1900,
-  "kb": 47.8,
+  "tris": 1968,
+  "kb": 51.5,
   "thing": "file_stack",
   "variant": "red",
   "what": "red file stack (stacks of government files tied with red tape)",
@@ -5228,10 +6761,10 @@
   "size": [
    0.57,
    0.9,
-   0.4
+   0.41
   ],
-  "tris": 1900,
-  "kb": 47.8,
+  "tris": 1968,
+  "kb": 51.5,
   "thing": "file_stack",
   "variant": "blue",
   "what": "blue file stack (stacks of government files tied with red tape)",
@@ -5330,7 +6863,7 @@
    0.87
   ],
   "tris": 3130,
-  "kb": 48.8,
+  "kb": 48.7,
   "thing": "school_bench",
   "variant": "wood",
   "what": "wood school bench (school desk-bench with a book and pencil box)",
@@ -5399,7 +6932,45 @@
    2.07
   ],
   "tris": 3568,
-  "kb": 54.2,
+  "kb": 59.1,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "hospital_bed",
   "variant": "white",
   "what": "white hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -5423,7 +6994,45 @@
    2.07
   ],
   "tris": 3568,
-  "kb": 54.2,
+  "kb": 59.1,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "hospital_bed",
   "variant": "green",
   "what": "green hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -5447,7 +7056,45 @@
    2.07
   ],
   "tris": 3568,
-  "kb": 54.2,
+  "kb": 59.1,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "hospital_bed",
   "variant": "blue",
   "what": "blue hospital bed (hospital bed with rails, pillow, blanket and drip stand)",
@@ -5470,8 +7117,28 @@
    1.8,
    0.76
   ],
-  "tris": 4508,
-  "kb": 74.0,
+  "tris": 6772,
+  "kb": 125.6,
+  "parts": [
+   {
+    "name": "door_top",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   },
+   {
+    "name": "door_main",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "fridge",
   "variant": "retro_mint",
   "what": "retro_mint fridge (refrigerator with a note on the door)",
@@ -5494,8 +7161,28 @@
    1.8,
    0.76
   ],
-  "tris": 4508,
-  "kb": 73.9,
+  "tris": 6772,
+  "kb": 125.4,
+  "parts": [
+   {
+    "name": "door_top",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   },
+   {
+    "name": "door_main",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "fridge",
   "variant": "white",
   "what": "white fridge (refrigerator with a note on the door)",
@@ -5518,8 +7205,28 @@
    1.8,
    0.76
   ],
-  "tris": 4508,
-  "kb": 73.8,
+  "tris": 6772,
+  "kb": 125.3,
+  "parts": [
+   {
+    "name": "door_top",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   },
+   {
+    "name": "door_main",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "fridge",
   "variant": "red",
   "what": "red fridge (refrigerator with a note on the door)",
@@ -5542,8 +7249,28 @@
    1.8,
    0.76
   ],
-  "tris": 4508,
-  "kb": 74.0,
+  "tris": 6772,
+  "kb": 125.6,
+  "parts": [
+   {
+    "name": "door_top",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   },
+   {
+    "name": "door_main",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "fridge",
   "variant": "steel",
   "what": "steel fridge (refrigerator with a note on the door)",
@@ -5566,8 +7293,118 @@
    2.2,
    0.67
   ],
-  "tris": 11540,
-  "kb": 157.7,
+  "tris": 14844,
+  "kb": 243.3,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_5",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_6",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_7",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_8",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "kitchen_counter",
   "variant": "cream",
   "what": "cream kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -5589,8 +7426,118 @@
    2.2,
    0.67
   ],
-  "tris": 11540,
-  "kb": 157.7,
+  "tris": 14844,
+  "kb": 245.2,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_5",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_6",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_7",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_8",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "kitchen_counter",
   "variant": "mint",
   "what": "mint kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -5612,8 +7559,118 @@
    2.2,
    0.67
   ],
-  "tris": 11540,
-  "kb": 157.8,
+  "tris": 14844,
+  "kb": 244.7,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_2",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_3",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "drawer_4",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.27999999393116365
+    ]
+   },
+   {
+    "name": "door_4",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_5",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_6",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_7",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   },
+   {
+    "name": "door_8",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0.0,
+     100
+    ]
+   }
+  ],
   "thing": "kitchen_counter",
   "variant": "wood",
   "what": "wood kitchen counter (kitchen counter with sink, cabinets and tiled backsplash)",
@@ -5732,7 +7789,7 @@
    1.99
   ],
   "tris": 8484,
-  "kb": 102.6,
+  "kb": 102.7,
   "thing": "diner_booth",
   "variant": "red",
   "what": "red diner booth (diner booth: two red benches and a table)",
@@ -5755,7 +7812,7 @@
    1.99
   ],
   "tris": 8484,
-  "kb": 102.6,
+  "kb": 102.7,
   "thing": "diner_booth",
   "variant": "teal",
   "what": "teal diner booth (diner booth: two red benches and a table)",
@@ -5778,7 +7835,7 @@
    1.99
   ],
   "tris": 8484,
-  "kb": 102.8,
+  "kb": 102.9,
   "thing": "diner_booth",
   "variant": "mustard",
   "what": "mustard diner booth (diner booth: two red benches and a table)",
@@ -5801,7 +7858,18 @@
    0.01
   ],
   "tris": 500,
-  "kb": 11.9,
+  "kb": 12.1,
+  "parts": [
+   {
+    "name": "flap",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "envelope",
   "variant": "white",
   "what": "white envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -5834,7 +7902,18 @@
    0.01
   ],
   "tris": 500,
-  "kb": 12.0,
+  "kb": 12.2,
+  "parts": [
+   {
+    "name": "flap",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "envelope",
   "variant": "brown",
   "what": "brown envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -5867,7 +7946,18 @@
    0.01
   ],
   "tris": 500,
-  "kb": 12.0,
+  "kb": 12.2,
+  "parts": [
+   {
+    "name": "flap",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "envelope",
   "variant": "red",
   "what": "red envelope (envelope / letter / cheque / contract papers (label = what it is))",
@@ -5899,8 +7989,19 @@
    0.32,
    0.24
   ],
-  "tris": 804,
-  "kb": 15.1,
+  "tris": 1488,
+  "kb": 34.6,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "gift_box",
   "variant": "red",
   "what": "red gift box (wrapped gift box with a ribbon)",
@@ -5927,8 +8028,19 @@
    0.32,
    0.24
   ],
-  "tris": 804,
-  "kb": 15.1,
+  "tris": 1488,
+  "kb": 34.6,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "gift_box",
   "variant": "blue",
   "what": "blue gift box (wrapped gift box with a ribbon)",
@@ -5955,8 +8067,19 @@
    0.32,
    0.24
   ],
-  "tris": 804,
-  "kb": 15.1,
+  "tris": 1488,
+  "kb": 34.5,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "gift_box",
   "variant": "green",
   "what": "green gift box (wrapped gift box with a ribbon)",
@@ -5983,8 +8106,19 @@
    0.32,
    0.24
   ],
-  "tris": 804,
-  "kb": 15.1,
+  "tris": 1488,
+  "kb": 34.5,
+  "parts": [
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0.0,
+     110
+    ]
+   }
+  ],
   "thing": "gift_box",
   "variant": "gold",
   "what": "gold gift box (wrapped gift box with a ribbon)",
@@ -6366,7 +8500,18 @@
    0.05
   ],
   "tris": 864,
-  "kb": 22.2,
+  "kb": 24.7,
+  "parts": [
+   {
+    "name": "cover",
+    "kind": "hinge",
+    "group": "cover",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "book",
   "variant": "red",
   "what": "red book (book / ledger / diary (label = title))",
@@ -6397,7 +8542,18 @@
    0.05
   ],
   "tris": 864,
-  "kb": 22.2,
+  "kb": 24.7,
+  "parts": [
+   {
+    "name": "cover",
+    "kind": "hinge",
+    "group": "cover",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "book",
   "variant": "blue",
   "what": "blue book (book / ledger / diary (label = title))",
@@ -6428,7 +8584,18 @@
    0.05
   ],
   "tris": 864,
-  "kb": 22.2,
+  "kb": 24.7,
+  "parts": [
+   {
+    "name": "cover",
+    "kind": "hinge",
+    "group": "cover",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "book",
   "variant": "green",
   "what": "green book (book / ledger / diary (label = title))",
@@ -6459,7 +8626,18 @@
    0.05
   ],
   "tris": 864,
-  "kb": 22.2,
+  "kb": 24.7,
+  "parts": [
+   {
+    "name": "cover",
+    "kind": "hinge",
+    "group": "cover",
+    "range": [
+     0.0,
+     170
+    ]
+   }
+  ],
   "thing": "book",
   "variant": "brown",
   "what": "brown book (book / ledger / diary (label = title))",
@@ -6490,7 +8668,45 @@
    0.6
   ],
   "tris": 2664,
-  "kb": 42.6,
+  "kb": 50.0,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "shopping_cart",
   "variant": "steel",
   "what": "steel shopping cart (shopping cart / trolley)",
@@ -6517,7 +8733,45 @@
    0.6
   ],
   "tris": 2664,
-  "kb": 42.8,
+  "kb": 50.6,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "shopping_cart",
   "variant": "red",
   "what": "red shopping cart (shopping cart / trolley)",
@@ -6544,7 +8798,45 @@
    0.6
   ],
   "tris": 2664,
-  "kb": 42.8,
+  "kb": 50.6,
+  "parts": [
+   {
+    "name": "wheel",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "shopping_cart",
   "variant": "blue",
   "what": "blue shopping cart (shopping cart / trolley)",
@@ -6621,7 +8913,7 @@
    0.71
   ],
   "tris": 6114,
-  "kb": 86.3,
+  "kb": 86.2,
   "thing": "pachinko",
   "variant": "blue",
   "what": "blue pachinko (pachinko machine with a stool, pins and coloured balls)",
@@ -6645,8 +8937,37 @@
    1.35,
    0.9
   ],
-  "tris": 2800,
-  "kb": 52.5,
+  "tris": 3488,
+  "kb": 79.1,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   }
+  ],
   "thing": "cubicle",
   "variant": "grey",
   "what": "grey cubicle (office cubicle: partition walls, desk, computer)",
@@ -6669,8 +8990,37 @@
    1.35,
    0.9
   ],
-  "tris": 2800,
-  "kb": 52.5,
+  "tris": 3488,
+  "kb": 79.1,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   }
+  ],
   "thing": "cubicle",
   "variant": "blue",
   "what": "blue cubicle (office cubicle: partition walls, desk, computer)",
@@ -6693,8 +9043,37 @@
    1.35,
    0.9
   ],
-  "tris": 2800,
-  "kb": 52.5,
+  "tris": 3488,
+  "kb": 79.1,
+  "parts": [
+   {
+    "name": "drawer",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_2",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   },
+   {
+    "name": "drawer_3",
+    "kind": "slide",
+    "group": "drawer",
+    "range": [
+     0.0,
+     0.28208954521212365
+    ]
+   }
+  ],
   "thing": "cubicle",
   "variant": "beige",
   "what": "beige cubicle (office cubicle: partition walls, desk, computer)",
@@ -6717,8 +9096,19 @@
    1.85,
    0.77
   ],
-  "tris": 13212,
-  "kb": 175.8,
+  "tris": 13728,
+  "kb": 181.2,
+  "parts": [
+   {
+    "name": "flap",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0.0,
+     70
+    ]
+   }
+  ],
   "thing": "vending_machine",
   "variant": "red",
   "what": "red vending machine (glowing drinks vending machine)",
@@ -6740,8 +9130,19 @@
    1.85,
    0.77
   ],
-  "tris": 13212,
-  "kb": 175.6,
+  "tris": 13728,
+  "kb": 181.4,
+  "parts": [
+   {
+    "name": "flap",
+    "kind": "hinge",
+    "group": "flap",
+    "range": [
+     0.0,
+     70
+    ]
+   }
+  ],
   "thing": "vending_machine",
   "variant": "blue",
   "what": "blue vending machine (glowing drinks vending machine)",
@@ -6764,7 +9165,18 @@
    0.27
   ],
   "tris": 2352,
-  "kb": 27.6,
+  "kb": 30.6,
+  "parts": [
+   {
+    "name": "arm",
+    "kind": "turn",
+    "group": "arm",
+    "range": [
+     -25,
+     25
+    ]
+   }
+  ],
   "thing": "maneki_neko",
   "variant": "white",
   "what": "white maneki neko (lucky waving cat figurine)",
@@ -6788,7 +9200,18 @@
    0.27
   ],
   "tris": 2352,
-  "kb": 27.4,
+  "kb": 30.3,
+  "parts": [
+   {
+    "name": "arm",
+    "kind": "turn",
+    "group": "arm",
+    "range": [
+     -25,
+     25
+    ]
+   }
+  ],
   "thing": "maneki_neko",
   "variant": "gold",
   "what": "gold maneki neko (lucky waving cat figurine)",
@@ -6812,7 +9235,18 @@
    0.27
   ],
   "tris": 2352,
-  "kb": 27.6,
+  "kb": 30.6,
+  "parts": [
+   {
+    "name": "arm",
+    "kind": "turn",
+    "group": "arm",
+    "range": [
+     -25,
+     25
+    ]
+   }
+  ],
   "thing": "maneki_neko",
   "variant": "black",
   "what": "black maneki neko (lucky waving cat figurine)",

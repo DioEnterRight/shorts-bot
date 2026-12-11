@@ -22,6 +22,14 @@ A helper that makes its own `lib.Bm()` may run inside a part block: `Bm.obj()` t
 per entry from one fixed camera (rods, props, rudders, sashes judged in place); `REMOTION_LINEUP_PERSON=<cast id>` puts
 a character beside the model in `posestrip.sh` (mini scene: real size next to a person).
 
+gen_things.py (spec language): `Part(name, parts, pivot, axis, kind, lo, hi, group, radius)` wraps spec parts into a
+part block; pivot/axis follow the enclosing `G()` frame (a mirrored frame flips the turn sense), the fit scale reaches
+pivots, radii and slide lengths, and a kind with parts is rebuilt per palette (export re-parents part nodes). The
+macros carry their parts: `tyre` / `spoked` = spin 'wheel'; `door(...)` = hinge 'door' about its hinge edge on the
+front face (recess=True puts a dark opening plate on a solid carcass); `drawer(...)` = slide 'drawer' with a drawer
+box behind the front (recess=False in a hollow carcass); `shell(...)` = an open-fronted carcass to put contents in.
+A door or drawer box must never sweep through a solid body: hollow the carcass (`shell`) or open the rail it passes.
+
 ## How a generator makes a part (blender/lib.py)
 
 ```python
