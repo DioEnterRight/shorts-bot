@@ -937,6 +937,12 @@
       "video_id": "Iry9rO2GLpg",
       "local_id": "20261211-193241-en-why-coins-have-ridged-edges",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T20:57:05+00:00",
+      "video_id": "-TCDOG1VCw4",
+      "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1463,6 +1469,10 @@
     {
       "ts": "2026-12-11T18:32:11+00:00",
       "local_id": "20261211-193241-en-why-coins-have-ridged-edges"
+    },
+    {
+      "ts": "2026-12-11T20:57:05+00:00",
+      "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l"
     }
   ],
   "attempts": [
@@ -2120,6 +2130,11 @@
       "ts": "2026-12-11T18:32:11+00:00",
       "local_id": "20261211-193241-en-why-coins-have-ridged-edges",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T20:57:05+00:00",
+      "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2407,5 +2422,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T18:32:11+00:00"
+  "last_reconcile": "2026-12-11T20:57:05+00:00"
 }

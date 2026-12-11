@@ -5745,8 +5745,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261211-222430-en-valfierno-and-the-six-mona-l",
-      "status": "queued",
-      "created": "2026-12-12T00:43+05:30"
+      "status": "published",
+      "created": "2026-12-12T00:43+05:30",
+      "slot": "2026-12-12 02:24",
+      "ig_media_id": "18147205069612816",
+      "ig_link": "https://www.instagram.com/reel/Dg0oyc7pVyy/",
+      "ig_state": "posted",
+      "yt_video_id": "-TCDOG1VCw4",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T02:27+05:30"
     }
   ],
   "version": 2,
