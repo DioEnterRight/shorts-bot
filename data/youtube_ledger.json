@@ -901,6 +901,12 @@
       "video_id": "Z72TapJavX8",
       "local_id": "20261211-024335-en-executive-order-6102-the-193",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T04:31:26+00:00",
+      "video_id": "gLn9Kk_615w",
+      "local_id": "20261211-045707-en-john-harrison-and-the-longit",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1403,6 +1409,10 @@
     {
       "ts": "2026-12-11T02:42:58+00:00",
       "local_id": "20261211-024335-en-executive-order-6102-the-193"
+    },
+    {
+      "ts": "2026-12-11T04:31:26+00:00",
+      "local_id": "20261211-045707-en-john-harrison-and-the-longit"
     }
   ],
   "attempts": [
@@ -2030,6 +2040,11 @@
       "ts": "2026-12-11T02:42:58+00:00",
       "local_id": "20261211-024335-en-executive-order-6102-the-193",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T04:31:26+00:00",
+      "local_id": "20261211-045707-en-john-harrison-and-the-longit",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2310,5 +2325,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T04:19:21+00:00"
+  "last_reconcile": "2026-12-11T04:31:26+00:00"
 }
