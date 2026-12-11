@@ -149,6 +149,12 @@ def B(size, loc, r, b=0.012, s=1, rot=(0, 0, 0)):
     return ("box", dict(size=size, loc=loc, r=r, b=b, s=s, rot=rot))
 
 
+def HB(size, loc, r, b=0.012, s=1, t=0.02, ri="k"):
+    """rounded box open at its front (-Y): the bevelled box keeps its rounded edges and lip, loses its flat front face and
+    is made t thick inward (inner faces role ri) - a carcass you can put contents in"""
+    return ("hbox", dict(size=size, loc=loc, r=r, b=b, s=s, t=t, ri=ri))
+
+
 def C(rad, h, loc, r, ax="z", r2=None, seg=None, b=0.0):
     return ("cyl", dict(rad=rad, h=h, loc=loc, r=r, ax=ax, r2=r2, seg=seg, b=b))
 
@@ -319,6 +325,34 @@ class Build:
             es = list({e for v in vs for e in v.link_edges})
             out = bmesh.ops.bevel(self.bm, geom=es, offset=b, offset_type="OFFSET", segments=s, profile=0.5, affect="EDGES", clamp_overlap=True)
             self._paint(out["faces"], r, s > 1)
+
+    def op_hbox(self, size, loc, r, b, s, t, ri):
+        bm = self.bm
+        M = self.M @ mx(loc, (0, 0, 0), size)
+        vs = bmesh.ops.create_cube(bm, size=1.0, matrix=M)["verts"]
+        fs = self._faces(vs)
+        self._paint(fs, r, False)
+        es = list({e for v in vs for e in v.link_edges})
+        out = bmesh.ops.bevel(
+            bm, geom=es, offset=min(b, 0.42 * min(size)) * self.k, offset_type="OFFSET", segments=s, profile=0.5, affect="EDGES", clamp_overlap=True
+        )
+        self._paint(out["faces"], r, s > 1)
+        comp, stack = {out["faces"][0]}, [out["faces"][0]]  # this box's faces (connected component)
+        while stack:
+            f = stack.pop()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g not in comp:
+                        comp.add(g)
+                        stack.append(g)
+        fwd = self.M.to_3x3() @ Vector((0, -1, 0))
+        fwd.normalize()
+        for f in comp:
+            f.normal_update()
+        bmesh.ops.delete(bm, geom=[f for f in comp if f.normal.dot(fwd) > 0.999], context="FACES_ONLY")
+        rest = [f for f in comp if f.is_valid]
+        new = [g for g in bmesh.ops.solidify(bm, geom=rest, thickness=t * self.k)["geom"] if isinstance(g, bmesh.types.BMFace)]
+        self._paint(new, ri, s > 1)
 
     def op_cyl(self, rad, h, loc, r, ax, r2, seg, b):
         seg = seg or nseg(max(rad, r2 or 0))
@@ -3622,7 +3656,7 @@ S["pooja_shelf"] = (k_pooja_shelf, {"wood": dict(a="#8a5a34", b="#ff9933", c="#c
 
 
 def k_almirah():
-    P = shell(0.98, 0.58, 1.78, (0, 0.02, 0.97), "a", t=0.02, ri="a2")
+    P = [HB((0.98, 0.58, 1.78), (0, 0.02, 0.97), "a", b=0.04, s=3, t=0.02, ri="a2")]
     P += [
         B((1.0, 0.6, 0.08), (0, 0.02, 0.04), "d", b=0.012, s=2),
         B((1.02, 0.62, 0.04), (0, 0.02, 1.88), "a2", b=0.012, s=2),
@@ -4260,9 +4294,7 @@ S["hospital_bed"] = (
 
 
 def k_fridge():
-    P = shell(0.74, 0.62, 1.72, (0, 0.04, 0.9), "a", t=0.04, ri="wh", b=0.02)
-    P += [B((0.66, 0.54, 0.004), (0, 0.06, zz), "wh", b=0) for zz in (0.061, 1.739)]  # white liner floor + ceiling
-    P += [B((0.004, 0.54, 1.6), (sx * 0.328, 0.06, 0.9), "wh", b=0) for sx in (-1, 1)]
+    P = [HB((0.74, 0.62, 1.72), (0, 0.04, 0.9), "a", b=0.09, s=3, t=0.04, ri="wh")]  # white-lined cabinet
     P += [B((0.68, 0.56, 0.06), (0, 0.05, 0.03), "d", b=0.01)]
     # inside: freezer floor at the belt, glass shelves, milk, jars, a box of eggs, fruit, ice trays, the light
     P += [B((0.66, 0.56, 0.03), (0, 0.06, 1.285), "wh", b=0.006)] + [B((0.64, 0.5, 0.008), (0, 0.07, z), "gc", b=0.002) for z in (0.45, 0.78, 1.05)]
@@ -4286,7 +4318,7 @@ def k_fridge():
             B((0.7, 0.04, h), (0, -0.29, zc), "a", b=0.045, s=3),
             B((0.6, 0.006, h - 0.1), (0, -0.311, zc), "a3", b=0.02, s=2),
         ]
-    DR["main"] += [B((0.56, 0.05, 0.07), (0, -0.244, z), "gc", b=0.006) for z in (0.55, 0.95)]  # door bins + bottles
+    DR["main"] += [B((0.48, 0.05, 0.07), (0, -0.244, z), "gc", b=0.006) for z in (0.55, 0.95)]  # door bins + bottles
     DR["main"] += [C(0.022, 0.2, (x, -0.244, 1.07), "gr", seg=10, b=0.006) for x in (-0.15, -0.09)]
     P += [B((0.74, 0.012, 0.03), (0, -0.276, 1.285), "ch", b=0.006, s=2)]
     for sx in (-1, 1):  # the belt runs round the sides
