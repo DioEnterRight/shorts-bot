@@ -436,6 +436,59 @@ class Wing:
             b.loft([self.sec(s - w / 2, grow), self.sec(s + w / 2, grow)], m)
 
 
+def axis_for(axis, pivot, pt, want):
+    """the hinge axis signed so that a small POSITIVE turn moves pt along 'want' (right-hand rule)"""
+    a = V(axis).normalized()
+    return tuple(a if a.cross(V(pt) - V(pivot)).dot(V(want)) >= 0 else -a)
+
+
+def hinge_pt(w, s, u):
+    """point on the camber line of wing w at station s, chord fraction u (0 = leading edge, 1 = trailing edge)"""
+    return (w._p(s, u, 1) + w._p(s, u, -1)) / 2
+
+
+def chord_part(w, uc, rear):
+    """the same wing over part of its chord: rear=False = leading edge back to uc (ends in a spar face), rear=True = uc
+    to the trailing edge (a control surface, its nose face at uc)"""
+    n = Wing.__new__(Wing)
+    n.__dict__.update(w.__dict__)
+    us = {u for u, _ in w.ring_u}
+    keep = sorted({u for u in us if (u >= uc if rear else u <= uc)} | {uc}, reverse=True)
+    n.ring_u = [(u, 1) for u in keep] + [(u, -1) for u in (reversed(keep) if rear else reversed(keep[:-1]))]
+    return n
+
+
+def wing_flaps(b, w, matfn, bays, uc, want, lo=-25, hi=25, group=None, gap=0.012):
+    """build wing w with control surfaces (blender/PARTS.md): inside each bay (name, s0, s1) the chord stops at uc and the
+    rest is its own turn part 'name', hinged on the camber line at uc; a positive value moves its trailing edge along
+    'want' (ailerons / elevators: down = (0, 0, -1); rudders: to the left = (0, 1, 0)). Elsewhere the full chord."""
+    edges = {round(x, 4) for _, a, c in bays for x in (a, c)}
+    ss = sorted({round(x, 4) for x in w.ss} | edges)
+    pieces, cur = [], [ss[0]]
+    for x in ss[1:]:
+        cur.append(x)
+        if x in edges:
+            pieces.append(cur)
+            cur = [x]
+    if len(cur) > 1:
+        pieces.append(cur)
+    front, rear = chord_part(w, uc, False), chord_part(w, uc, True)
+    for pc in pieces:
+        m = (pc[0] + pc[-1]) / 2
+        bay = next((bb for bb in bays if min(bb[1], bb[2]) < m < max(bb[1], bb[2])), None)
+        if bay is None:
+            w.build(b, matfn, ss=pc)
+            continue
+        front.build(b, matfn, ss=pc)
+        a0, a1 = pc[0] + gap, pc[-1] - gap
+        fs = [a0] + [x for x in pc if a0 + 0.004 < x < a1 - 0.004] + [a1]
+        p0, p1 = hinge_pt(w, a0, uc), hinge_pt(w, a1, uc)
+        piv = (p0 + p1) / 2
+        te = hinge_pt(w, (a0 + a1) / 2, 1.0)
+        with lib.part(bay[0], kind="turn", pivot=tuple(piv), axis=axis_for(p1 - p0, piv, te, want), lo=lo, hi=hi, group=group):
+            rear.build(b, matfn, ss=fs)
+
+
 def planform(half, le0, c0, tip, rake=0.3, cut=None, sc=0.0, sp=1.0):
     """straight wing with rounded tips (elliptic over the last 'tip'), optional centre cut-out and scalloped trailing edge"""
 
@@ -761,16 +814,17 @@ def biplane(v):
 
     # ---------- varnished walnut prop on a bolted hub (or a faint spin disc) ----------
     PX = 2.16
-    b.lathe([(0, -0.1), (0.1, -0.1), (0.125, -0.06), (0.125, 0.06), (0.1, 0.09), (0, 0.095)], (PX, 0, NZ), X, walnut, seg=28)
-    b.lathe([(0, 0.08), (0.09, 0.08), (0.09, 0.115), (0.07, 0.125), (0, 0.13)], (PX, 0, NZ), X, steel, seg=28)
-    for k in range(6):
-        a = TAU * k / 6
-        b.bolt(V((PX + 0.125, 0, NZ)) + (e1 * math.cos(a) + e2 * math.sin(a)) * 0.062, X, 0.014, brass)
-    b.lathe([(0, 0.125), (0.035, 0.125), (0.03, 0.15), (0, 0.16)], (PX, 0, NZ), X, brass, seg=16)
-    if v.get("spin"):
-        spin_disc(b, (PX, 0, NZ), X, 1.12, alpha_mat("#5a3a24", 0.2))
-    else:
-        propeller(b, (PX, 0, NZ), X, 1.12, 2, walnut, brass, phase=math.pi / 2 + 0.3, chord=0.21, tipf=0.9, streak=laminate)
+    with lib.part("prop", kind="spin", pivot=(PX, 0, NZ), axis=(1, 0, 0)) if not v.get("spin") else contextlib.nullcontext():
+        b.lathe([(0, -0.1), (0.1, -0.1), (0.125, -0.06), (0.125, 0.06), (0.1, 0.09), (0, 0.095)], (PX, 0, NZ), X, walnut, seg=28)
+        b.lathe([(0, 0.08), (0.09, 0.08), (0.09, 0.115), (0.07, 0.125), (0, 0.13)], (PX, 0, NZ), X, steel, seg=28)
+        for k in range(6):
+            a = TAU * k / 6
+            b.bolt(V((PX + 0.125, 0, NZ)) + (e1 * math.cos(a) + e2 * math.sin(a)) * 0.062, X, 0.014, brass)
+        b.lathe([(0, 0.125), (0.035, 0.125), (0.03, 0.15), (0, 0.16)], (PX, 0, NZ), X, brass, seg=16)
+        if v.get("spin"):
+            spin_disc(b, (PX, 0, NZ), X, 1.12, alpha_mat("#5a3a24", 0.2))
+        else:
+            propeller(b, (PX, 0, NZ), X, 1.12, 2, walnut, brass, phase=math.pi / 2 + 0.3, chord=0.21, tipf=0.9, streak=laminate)
 
     # ---------- wings: matte slabs, square-ish tips, one clean rounded leading edge, faint flush rib tapes ----------
     RT = 0.14
@@ -803,7 +857,12 @@ def biplane(v):
                 return tape_m if side > 0 else tape_u
             return wing_m if side > 0 else under_m
 
-        w.build(b, wm)
+        if ail:  # ailerons: turn parts 'aileron_<l|r><wing>' from the seam (u 0.76) back, positive = trailing edge down
+            k = len(W) + 1
+            bays = [(f"aileron_l{k}", half * 0.45, half - 0.3), (f"aileron_r{k}", -(half - 0.3), -half * 0.45)]
+            wing_flaps(b, w, wm, bays, 0.76, (0, 0, -1), group="aileron")
+        else:
+            w.build(b, wm)
         W.append(w)
     low, up = W[0], W[-1]
     wx = lambda w, y, u: w.le(y) - u * w.ch(y)
@@ -870,15 +929,25 @@ def biplane(v):
     else:
         b.strut(V((ax, -0.62, az + 0.03)), V((ax, 0.62, az + 0.03)), 0.05, 0.02, strut_m)
     hubc = M(v.get("wheel_cover", "#e6dcc2"), 0.6)
-    for s in (-1, 1):
-        wheel(b, P, (ax, s * 0.8, wrad), wrad, rubber, dark, steel, steel, cover=hubc)
+    for s in (-1, 1):  # wheels: spin parts (group wheel) rolling forward for a positive drive
+        with lib.part(f"wheel_{'l' if s > 0 else 'r'}", kind="spin", pivot=(ax, s * 0.8, wrad), axis=(0, 1, 0), radius=wrad, group="wheel"):
+            wheel(b, P, (ax, s * 0.8, wrad), wrad, rubber, dark, steel, steel, cover=hubc)
 
     # ---------- tail: tailplane in the wing colours, small fin, big livery rudder on a squared tail post ----------
     TZ = 1.74
     tl, tc = planform_sq(1.28, -1.6, 0.74, 0.3, cut=(0.14, 0.12))
     tss0, _, _ = wing_stations(1.28, 0.3, 0.26, [round(0.035 * k * s, 3) for k in range(1, 5) for s in (-1, 1)])
     tail = Wing(tss0, tl, tc, lambda y: TZ, t=0.11, cam=0.0, gap=0.006, us=[1, 0.85, 0.7, 0.63, 0.6, 0.5, 0.38, 0.26, 0.15, 0.07, 0.03, 0])
-    tail.build(b, lambda s, u, side: seam if 0.6 < u < 0.63 and abs(s) > 0.16 else wing_m)
+    # elevators: turn parts 'elevator_<l|r>' behind the seam (u 0.63), positive = trailing edge down
+    wing_flaps(
+        b,
+        tail,
+        lambda s, u, side: seam if 0.6 < u < 0.63 and abs(s) > 0.16 else wing_m,
+        [("elevator_l", 0.16, 0.98), ("elevator_r", -0.98, -0.16)],
+        0.63,
+        (0, 0, -1),
+        group="elevator",
+    )
     hx, a = -2.25, 0.36
     if not tri:
         fss = [1.8, 1.9, 2.0, 2.1, 2.2, 2.28, 2.34, 2.38, 2.405]
@@ -901,13 +970,16 @@ def biplane(v):
     rx = [hx + 0.02] + [hx - a * math.sin(math.pi / 2 * k / 14) for k in range(15)]
     stripes = v.get("rudder")
     rud_m = [M(c, 0.62) for c in stripes] if stripes else [white_d] * 3
-    plate_x(b, rx, zb, zt, 0.026, lambda x: rud_m[min(2, int(rt(x) * 3))])
+    # rudder: turn part about the hinge post, positive = trailing edge to the left (+Y); its horns ride with it
+    with lib.part("rudder", kind="turn", pivot=(hx + 0.012, 0, (1.58 + ztop) / 2), axis=(0, 0, -1), lo=-30, hi=30):
+        plate_x(b, rx, zb, zt, 0.026, lambda x: rud_m[min(2, int(rt(x) * 3))])
+        for s in (-1, 1):
+            b.cube((hx - 0.06, s * 0.1, 1.68), (0.1, 0.012, 0.12), steel)
     b.tube([V((hx + 0.012, 0, 1.58)), V((hx + 0.012, 0, ztop + 0.03))], 0.018, steel, seg=6)  # hinge post
     for k in range(3):
         b.cube((hx + 0.012, 0, 1.75 + k * 0.32), (0.05, 0.06, 0.03), steel)  # hinges
     for s in (-1, 1):
         horn = V((hx - 0.06, s * 0.1, 1.68))
-        b.cube(tuple(horn), (0.1, 0.012, 0.12), steel)
         b.tube([horn + Z * 0.05, fus.side(-1.45, 1.55, s, 0.004)], 0.008, wire, seg=5, cap=False)
         eh = V((-2.12, s * 0.5, TZ - 0.05))
         b.cube(tuple(eh), (0.08, 0.012, 0.12), steel)
@@ -1118,12 +1190,13 @@ def bomber(v):
             return metal2
         return metal
 
-    wing.build(b, wmat)
+    # ailerons (outboard, u > 0.745): turn parts 'aileron_<l|r>', positive = trailing edge down
+    wing_flaps(b, wing, wmat, [("aileron_l", 6.3, 8.4), ("aileron_r", -8.4, -6.3)], 0.745, (0, 0, -1), group="aileron")
     for s, lm in ((1, lred), (-1, lgreen)):
         b.uvs(tuple(wing.at(wle(s * 8.95) - 0.05, s * 8.95, 1, 0.0) - Z * 0.02), 0.045, lm, seg=10, rings=6)
 
     # ---------- nacelles, cowls, engines, props ----------
-    for yn in (-5.2, -2.7, 2.7, 5.2):
+    for ki, yn in enumerate((-5.2, -2.7, 2.7, 5.2)):
         zw, lw, tw = wzc(yn), wle(yn), wle(yn) - wch(yn)
         xf = lw + 1.05
         zn = zw - 0.12
@@ -1144,13 +1217,17 @@ def bomber(v):
             a = TAU * k / 12
             n = e1 * math.cos(a) + e2 * math.sin(a)
             b.uvs(tuple(V((xf + 0.01, yn, zn)) + n * 0.28), 0.07, steel, seg=6, rings=3, scale=(1, 1, 0.7), rot=tuple(X.to_track_quat("Z", "Y").to_euler()))
-        b.lathe([(0.17, xf + 0.02), (0.168, xf + 0.15), (0.125, xf + 0.3), (0.055, xf + 0.38), (0, xf + 0.4)], c, X, metal, seg=28)
-        if v.get("spin"):
-            spin_disc(b, (xf + 0.16, yn, zn), X, 1.28, alpha_mat("#5a5f66", 0.2), r0=0.18)
-        else:
-            propeller(
-                b, (xf + 0.16, yn, zn), X, 1.28, 4, blade, yellow, phase=math.pi / 4, chord=0.27, root=0.14, beta=(1.0, 0.45), thick=(0.08, 0.022), tipf=0.9
-            )
+        # spinner + prop: spin part 'prop_<1..4>' (right outer to left outer), group prop
+        with (
+            lib.part(f"prop_{ki + 1}", kind="spin", pivot=(xf + 0.16, yn, zn), axis=(1, 0, 0), group="prop") if not v.get("spin") else contextlib.nullcontext()
+        ):
+            b.lathe([(0.17, xf + 0.02), (0.168, xf + 0.15), (0.125, xf + 0.3), (0.055, xf + 0.38), (0, xf + 0.4)], c, X, metal, seg=28)
+            if v.get("spin"):
+                spin_disc(b, (xf + 0.16, yn, zn), X, 1.28, alpha_mat("#5a5f66", 0.2), r0=0.18)
+            else:
+                propeller(
+                    b, (xf + 0.16, yn, zn), X, 1.28, 4, blade, yellow, phase=math.pi / 4, chord=0.27, root=0.14, beta=(1.0, 0.45), thick=(0.08, 0.022), tipf=0.9
+                )
         for k in range(16):
             a = TAU * k / 16
             n = e1 * math.cos(a) + e2 * math.sin(a)
@@ -1181,13 +1258,32 @@ def bomber(v):
         tf=lambda p: V((p.x, p.y, 2.8 + (p.z - 2.8) * 0.875)),
         us=[1, 0.9, 0.8, 0.7, 0.675, 0.66, 0.55, 0.44, 0.33, 0.22, 0.12, 0.06, 0.05, 0.02, 0],
     )
-    fin.build(b, lambda s, u, side: boot if (u < 0.055 and s > 3.15) else seam if (0.66 < u < 0.675 and s > 2.95) else metal2 if u > 0.675 else metal)
+    # rudder (u > 0.675 above z 2.95): turn part 'rudder', positive = trailing edge to the left (+Y)
+    wing_flaps(
+        b,
+        fin,
+        lambda s, u, side: boot if (u < 0.055 and s > 3.15) else seam if (0.66 < u < 0.675 and s > 2.95) else metal2 if u > 0.675 else metal,
+        [("rudder", 2.95, 4.1)],
+        0.675,
+        (0, 1, 0),
+        lo=-30,
+        hi=30,
+    )
     hss = sorted({round(s * 2.5 * (k / 10 if k < 8 else 0.8 + 0.2 * math.sin(math.pi / 2 * (k - 8) / 2)), 4) for k in range(11) for s in (-1, 1)})
     hk = lambda y: 1.0 if abs(y) <= 2.0 else math.sqrt(max(0.0, 1 - ((abs(y) - 2.0) / 0.5) ** 2))
     hle = lambda y: -4.25 - 0.5 * abs(y) / 2.5 - (1 - hk(y)) * 0.3
     hch = lambda y: max((1.3 - 0.45 * abs(y) / 2.5) * hk(y), 0.015)
     hst = Wing(hss, hle, hch, lambda y: 2.62, t=0.1, cam=0.0, us=[1, 0.85, 0.66, 0.64, 0.5, 0.35, 0.2, 0.1, 0.065, 0.05, 0.02, 0])
-    hst.build(b, lambda s, u, side: boot if (u < 0.06 and abs(s) > 0.35) else seam if 0.64 < u < 0.66 else metal2 if u > 0.66 else metal)
+    # elevators (u > 0.66): turn parts 'elevator_<l|r>', positive = trailing edge down
+    wing_flaps(
+        b,
+        hst,
+        lambda s, u, side: boot if (u < 0.06 and abs(s) > 0.35) else seam if 0.64 < u < 0.66 else metal2 if u > 0.66 else metal,
+        [("elevator_l", 0.45, 2.0), ("elevator_r", -2.0, -0.45)],
+        0.66,
+        (0, 0, -1),
+        group="elevator",
+    )
     for s in (-1, 1):
         F = lambda u, z, o, s=s: fin.at(u, z, s, o)
         b.disc(F, -4.95, 3.72, 0.33, 0.4, black, 0.003, Y * s, seg=40, nr=1)
@@ -1246,7 +1342,7 @@ def bomber(v):
             c,
             Y,
             tyre,
-            seg=24,
+            seg=20,
             ring=True,
         )
         b.lathe(
@@ -1285,12 +1381,13 @@ def bomber(v):
         ax_ = V((xm, yn, GZ + rw))
         leg(V((xm, yn, zb + 0.15)), ax_ + Z * 0.06, 0.085, 0.062)
         b.lathe([(0, -0.34), (0.05, -0.34), (0.05, 0.34), (0, 0.34)], ax_, Y, steel, seg=10)  # axle
-        for dy in (-0.21, 0.21):
-            tyre_wheel(ax_ + Y * dy, rw, 0.2)
+        for k, dy in enumerate((-0.21, 0.21)):  # spin parts 'wheel_<l|r><1|2>' (group wheel)
+            with lib.part(f"wheel_{'l' if yn > 0 else 'r'}{k + 1}", kind="spin", pivot=tuple(ax_ + Y * dy), axis=(0, 1, 0), radius=rw, group="wheel"):
+                tyre_wheel(ax_ + Y * dy, rw, 0.2)
         b.tube([V((xm, yn, GZ + rw + 0.45)), V((xm + 0.75, yn, zb + 0.08))], 0.04, steel, seg=8)  # drag brace
         b.tube([V((xm - 0.06, yn, GZ + rw + 0.12)), V((xm - 0.16, yn, GZ + rw + 0.24)), V((xm - 0.05, yn, GZ + rw + 0.36))], 0.022, steel, seg=6)  # torque link
         b.cube((xm + 0.05, yn, zb + 0.03), (1.3, 0.56, 0.04), dark)  # open wheel well
-        for s in (-1, 1):  # doors hanging open
+        for s in (-1, 1):  # doors hanging open (static: with the gear down they cannot shut past the tyres)
             b.cube((xm + 0.05, yn + s * 0.32, zb - 0.16), (1.2, 0.035, 0.36), metal2)
             b.tube([V((xm + 0.4, yn + s * 0.3, zb - 0.02)), V((xm + 0.4, yn + s * 0.12, zb - 0.28))], 0.014, steel, seg=5)
     xn = 4.55
@@ -1298,8 +1395,9 @@ def bomber(v):
     axn = V((xn, 0, GZ + 0.21))
     leg(V((xn, 0, zbn + 0.1)), axn + Z * 0.04, 0.06, 0.045)
     b.lathe([(0, -0.2), (0.035, -0.2), (0.035, 0.2), (0, 0.2)], axn, Y, steel, seg=10)
-    for dy in (-0.13, 0.13):
-        tyre_wheel(axn + Y * dy, 0.21, 0.12)
+    for k, dy in enumerate((-0.13, 0.13)):  # nose wheels: spin parts 'wheel_n<1|2>'
+        with lib.part(f"wheel_n{k + 1}", kind="spin", pivot=tuple(axn + Y * dy), axis=(0, 1, 0), radius=0.21, group="wheel"):
+            tyre_wheel(axn + Y * dy, 0.21, 0.12)
     b.tube([V((xn, 0, GZ + 0.42)), V((xn - 0.45, 0, zbn + 0.02))], 0.03, steel, seg=8)
     for s in (-1, 1):
         p = fus.pt(xn - 0.05, 3 * math.pi / 2 + s * 0.42)
@@ -1459,6 +1557,8 @@ def heli(v):
     O = V((0, 0, 0))
     b.lathe([(0, 2.3), (0.09, 2.3), (0.08, 2.45), (0.07, 2.74), (0, 2.74)], O, Z, steel, seg=20)
     b.lathe([(0.1, 2.47), (0.23, 2.47), (0.24, 2.5), (0.23, 2.53), (0.1, 2.53)], O, Z, dark, seg=28, ring=True)
+    rotor = lib.part("rotor", kind="spin", pivot=(0, 0, 2.8), axis=(0, 0, 1))  # hub, grips, links, blades (value = turns)
+    rotor.__enter__()
     b.lathe([(0, 2.72), (0.2, 2.72), (0.22, 2.76), (0.22, 2.83), (0.18, 2.86), (0, 2.87)], O, Z, steel, seg=28)
     b.lathe([(0.12, 2.86), (0.1, 2.9), (0.05, 2.925), (0, 2.93)], O, Z, red, seg=20)
     for a in (15, 105, 195, 285):
@@ -1484,6 +1584,7 @@ def heli(v):
         bl.build(b, lambda r, u, side: white if 2.95 < r < 3.15 else blade)
     if v.get("spin"):
         spin_disc(b, (0, 0, 2.76), Z, 3.48, alpha_mat("#9aa0a8", 0.18), r0=0.3, seg=64)
+    rotor.__exit__(None, None, None)
     # ---------- tail: fin, tail rotor, stabilisers, bumper, lights, aerials ----------
     fzs = [1.85, 2.0, 2.15, 2.3, 2.45, 2.58, 2.68, 2.76, 2.82, 2.86, 2.88]
     tfle = lambda z: -3.72 - (z - 1.85) * 0.58
@@ -1511,8 +1612,9 @@ def heli(v):
         )
     TRC = V((-4.47, -0.11, 2.48))
     b.lathe([(0, 0), (0.09, 0), (0.1, 0.05), (0.07, 0.11), (0, 0.13)], TRC + Y * 0.05, -Y, dark, seg=20)
-    propeller(b, TRC - Y * 0.1, -Y, 0.56, 3, blade, white, phase=0.4, chord=0.15, root=0.06, beta=(0.5, 0.18), thick=(0.035, 0.014), tipf=0.82)
-    b.lathe([(0, 0.0), (0.05, 0.0), (0.05, 0.05), (0, 0.07)], TRC - Y * 0.08, -Y, red, seg=16)
+    with lib.part("rotor_tail", kind="spin", pivot=tuple(TRC - Y * 0.1), axis=(0, 1, 0), group="rotor"):
+        propeller(b, TRC - Y * 0.1, -Y, 0.56, 3, blade, white, phase=0.4, chord=0.15, root=0.06, beta=(0.5, 0.18), thick=(0.035, 0.014), tipf=0.82)
+        b.lathe([(0, 0.0), (0.05, 0.0), (0.05, 0.05), (0, 0.07)], TRC - Y * 0.08, -Y, red, seg=16)
     hs = Wing(
         sorted({round(s * x, 4) for x in (0, 0.2, 0.4, 0.6, 0.75, 0.82, 0.88, 0.92, 0.95, 0.97) for s in (-1, 1)}),
         lambda y: -3.3,
@@ -1637,12 +1739,11 @@ def capsule(v):
 
     # ---------- main side hatch (camera side) ----------
     dH = dirv(-62, 14)
-    if sc:
-        cutter = B()
-        cutter.lathe([(0, R - 0.5), (0.45, R - 0.5), (0.45, R + 0.4), (0, R + 0.4)], C, dH, hole, seg=40)
-        cut(ball, cutter.obj("hatch_cut"))
-        b.lathe([(0.42, zR(0.42, -0.07)), (0.55, zR(0.55, -0.01)), (0.55, zR(0.55, 0.045)), (0.42, zR(0.42, 0.045))], C, dH, gunm, seg=40, ring=True)
-        up = (Z - dH * dH.z).normalized()  # the padded ejection seat seen through the open hatch
+    cutter = B()
+    cutter.lathe([(0, R - 0.5), (0.45, R - 0.5), (0.45, R + 0.4), (0, R + 0.4)], C, dH, hole, seg=40)
+    cut(ball, cutter.obj("hatch_cut"))
+    if True:  # the padded ejection seat behind the hatch (seen through the opening)
+        up = (Z - dH * dH.z).normalized()
         rt = up.cross(dH)
         rot = Matrix((rt, up, dH)).transposed().to_euler()
         pad, strap, frm = M("#5d564c", 0.84), M("#a9552b", 0.72), M("#3a3c40", 0.5, 0.6)
@@ -1655,6 +1756,8 @@ def capsule(v):
         b.uvs(at(0, 0.38, 0.81), 1.0, pad, seg=12, rings=6, scale=(0.15, 0.075, 0.06), rot=rot)
         b.uvs(at(0, -0.36, 0.86), 1.0, pad, seg=12, rings=6, scale=(0.24, 0.06, 0.12), rot=rot)
         b.cube(at(0, -0.06, 0.865), (0.1, 0.1, 0.03), steel, rot=rot)
+    if sc:  # blown hatch: a bare gunmetal rim round the opening
+        b.lathe([(0.42, zR(0.42, -0.07)), (0.55, zR(0.55, -0.01)), (0.55, zR(0.55, 0.045)), (0.42, zR(0.42, 0.045))], C, dH, gunm, seg=40, ring=True)
         bolt_ring(dH, 0.505, 0.047, 20, 0.016, gunm)
     else:
         # bevelled frame ring, the door recessed inside it (a dark gap round it), raised lever handle on posts, hinges
@@ -1666,19 +1769,24 @@ def capsule(v):
             seg=48,
         )
         b.lathe([(0.49, zR(0.49, 0.01)), (0.475, zR(0.475, 0.012)), (0.475, zR(0.475, 0.03))], C, dH, hole, seg=48)
-        b.lathe([(0.475, zR(0.475, 0.03)), (0.46, zR(0.46, 0.042)), (0.3, zR(0.3, 0.046)), (0, R + 0.048)], C, dH, shell, seg=48)
         bolt_ring(dH, 0.548, 0.068, 20, 0.016, gunm)
         e1, e2, _dd = frame(dH)
-        for rho in (0.1, 0.34):  # horizontal grab bar on two posts
-            p0 = hp(dH, rho, 0.0, 0.04)
-            b.tube([p0, p0 + (p0 - C).normalized() * 0.1], 0.026, gunm, seg=8)
-        b.tube([hp(dH, 0.08, 0.0, 0.135), hp(dH, 0.36, 0.0, 0.135)], 0.03, gunm, seg=8)
-        for k, ph in enumerate((math.pi - 0.45, math.pi + 0.45)):  # hinge knuckles + straps across the door
-            pk = hp(dH, 0.5, ph, 0.075)
-            tg = (hp(dH, 0.5, ph + 0.05, 0.075) - pk).normalized()
+        k0, k1 = hp(dH, 0.5, math.pi - 0.45, 0.075), hp(dH, 0.5, math.pi + 0.45, 0.075)
+        for pk in (k0, k1):  # hinge knuckles stay on the frame
+            tg = (k1 - k0).normalized()
             b.lathe([(0, -0.07), (0.035, -0.07), (0.035, 0.07), (0, 0.07)], pk, tg, gunm, seg=12)
-            n = (pk - C).normalized()
-            b.plate(hp(dH, 0.38, ph, 0.05), n, (0.06, 0.24, 0.016), trim)
+        # the door: hinge part 'hatch' on the knuckle line, positive swings it out (0 shut .. 1 open 110 deg)
+        piv = (k0 + k1) / 2
+        door_c = C + dH * (R + 0.046)
+        with lib.part("hatch", pivot=tuple(piv), axis=axis_for(k1 - k0, piv, door_c, dH), lo=0, hi=110):
+            b.lathe([(0.475, zR(0.475, 0.03)), (0.46, zR(0.46, 0.042)), (0.3, zR(0.3, 0.046)), (0, R + 0.048)], C, dH, shell, seg=48)
+            b.lathe([(0, R - 0.02), (0.47, zR(0.47, -0.02)), (0.47, zR(0.47, 0.03))], C, dH, gunm, seg=40)  # inner skin
+            for rho in (0.1, 0.34):  # horizontal grab bar on two posts
+                p0 = hp(dH, rho, 0.0, 0.04)
+                b.tube([p0, p0 + (p0 - C).normalized() * 0.1], 0.026, gunm, seg=8)
+            b.tube([hp(dH, 0.08, 0.0, 0.135), hp(dH, 0.36, 0.0, 0.135)], 0.03, gunm, seg=8)
+            for ph in (math.pi - 0.45, math.pi + 0.45):  # straps from the knuckles across the door
+                b.plate(hp(dH, 0.38, ph, 0.05), (hp(dH, 0.5, ph, 0.075) - C).normalized(), (0.06, 0.24, 0.016), trim)
     # ---------- portholes: thick dark gunmetal frames, bolt rings, domed glass ----------
     rim_m = gunm if not sc else bronze
     for d, rr in ((dirv(0, 7), 0.32), (dirv(48, 30), 0.2)):
@@ -1897,6 +2005,19 @@ def rocket(v):
         pts += [(a1 - (a1 - a0) * k / n, b1) for k in range(n)] + [(a0, b1 - (b1 - b0) * k / n) for k in range(n)]
         return [CY(p, q, off) for p, q in pts]
 
+    b.decal(
+        CY,
+        [((u - hu + 0.03, v0 + 0.03), (u + hu - 0.03, v0 + 0.03), (u + hu - 0.03, v1 - 0.03), (u - hu + 0.03, v1 - 0.03))],
+        dark,
+        0.002,
+        lambda p: V((p.x, p.y, 0)),
+        6,
+        6,
+    )
+    hz = (v0 + v1) / 2
+    hpiv = CY(u - hu - 0.02, hz, 0.06)
+    hatch = lib.part("hatch", pivot=tuple(hpiv), axis=axis_for((0, 0, 1), hpiv, CY(u, hz, 0.06), V((hpiv.x, hpiv.y, 0))), lo=0, hi=105)
+    hatch.__enter__()  # 0 shut .. 1 swung open on its two hinge pins (the panel, its plates and the handle)
     b._orient(b.loft([rect_ring(0.04, 0.04, 0.003), rect_ring(0.0, 0.0, 0.045)], w, cap=False), lambda p: V((p.x, p.y, 0)))
     b.decal(CY, [((u - hu, v0), (u + hu, v0), (u + hu, v1), (u - hu, v1))], w, 0.045, lambda p: V((p.x, p.y, 0)), 10, 10)
     b.path_on(
@@ -1911,15 +2032,16 @@ def rocket(v):
     )
     for z in (v0 + 0.2, v1 - 0.2):
         p = CY(u - hu - 0.02, z, 0.06)
-        b.lathe([(0, -0.1), (0.035, -0.1), (0.035, 0.1), (0, 0.1)], p, Z, steel, seg=12)
         b.plate(CY(u - hu + 0.08, z, 0.05), V((p.x, p.y, 0)), (0.06, 0.22, 0.02), steel)
-    hz = (v0 + v1) / 2
     b.tube(
         [CY(u + hu - 0.12, hz - 0.14, 0.045), CY(u + hu - 0.12, hz - 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.12), CY(u + hu - 0.12, hz + 0.14, 0.045)],
         0.022,
         steel,
         seg=8,
     )
+    hatch.__exit__(None, None, None)
+    for z in (v0 + 0.2, v1 - 0.2):  # hinge pins stay on the hull
+        b.lathe([(0, -0.1), (0.035, -0.1), (0.035, 0.1), (0, 0.1)], CY(u - hu - 0.02, z, 0.06), Z, steel, seg=12)
     for az in (135, -135):
         d = dirv(az, 0)
         b.tube([d * 1.06 + Z * 8.9, d * 1.32 + Z * 9.45], 0.012, steel, seg=4)
