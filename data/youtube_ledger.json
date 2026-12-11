@@ -907,6 +907,12 @@
       "video_id": "gLn9Kk_615w",
       "local_id": "20261211-045707-en-john-harrison-and-the-longit",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T07:07:23+00:00",
+      "video_id": "rboBk4SQmxw",
+      "local_id": "20261211-075551-en-dutch-auction",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1413,6 +1419,10 @@
     {
       "ts": "2026-12-11T04:31:26+00:00",
       "local_id": "20261211-045707-en-john-harrison-and-the-longit"
+    },
+    {
+      "ts": "2026-12-11T07:07:23+00:00",
+      "local_id": "20261211-075551-en-dutch-auction"
     }
   ],
   "attempts": [
@@ -2045,6 +2055,11 @@
       "ts": "2026-12-11T04:31:26+00:00",
       "local_id": "20261211-045707-en-john-harrison-and-the-longit",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T07:07:23+00:00",
+      "local_id": "20261211-075551-en-dutch-auction",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2325,5 +2340,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T06:54:57+00:00"
+  "last_reconcile": "2026-12-11T07:07:23+00:00"
 }
