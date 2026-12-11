@@ -1197,7 +1197,8 @@
       "ig_state": "posted",
       "yt_video_id": "97ogeZO-y5s",
       "yt_state": "posted",
-      "published_at": "2026-11-27T08:30+05:30"
+      "published_at": "2026-11-27T08:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-083245-hi-why-atm-pins-have-4-digits",
@@ -1220,7 +1221,8 @@
       "ig_state": "posted",
       "yt_video_id": "lsqUgrBnTyM",
       "yt_state": "posted",
-      "published_at": "2026-11-27T09:38+05:30"
+      "published_at": "2026-11-27T09:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-094033-en-the-window-tax",
@@ -5504,7 +5506,11 @@
       },
       "tag": "vid-20261211-045707-en-john-harrison-and-the-longit",
       "status": "queued",
-      "created": "2026-12-11T06:11+05:30"
+      "created": "2026-12-11T06:11+05:30",
+      "slot": "2026-12-11 09:36",
+      "ig_media_id": "18117304547463453",
+      "ig_link": "https://www.instagram.com/reel/Dgy1bnrz6SV/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
