@@ -1,0 +1,2103 @@
+{
+ "id": "v12",
+ "topic": "hedgehog",
+ "measured_with": "code/src/engine/tools/measure_ref.py spec (OpenCV 4.12.0, ffmpeg)",
+ "duration_s": 64.2,
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30.0,
+ "edit": {
+  "hard_cuts_t": [],
+  "dissolve_like_t": [
+   43.43,
+   43.67,
+   44.87,
+   48.47,
+   55.0,
+   55.17,
+   55.33
+  ],
+  "shots": 8,
+  "median_shot_s": 2.4,
+  "cuts_per_10s": 0.0,
+  "ffmpeg_scene_changes_04": 1,
+  "ffmpeg_scene_changes_04_per_10s": 0.16
+ },
+ "camera": {
+  "moving_gt10pct_share": 0.79,
+  "fast_gt60pct_share": 0.25,
+  "median_pct_w_s": 24.5
+ },
+ "audio": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 1.5,
+  "true_peak_dbfs": -2.3,
+  "momentary_1s_lufs": [
+   -45.0,
+   -13.1,
+   -13.6,
+   -15.1,
+   -13.8,
+   -15.9,
+   -13.5,
+   -14.7,
+   -13.5,
+   -15.5,
+   -15.1,
+   -14.9,
+   -14.2,
+   -14.2,
+   -14.0,
+   -13.1,
+   -15.4,
+   -13.6,
+   -14.3,
+   -12.6,
+   -15.9,
+   -14.3,
+   -15.0,
+   -18.2,
+   -12.8,
+   -14.2,
+   -14.4,
+   -13.8,
+   -13.2,
+   -14.8,
+   -14.8,
+   -12.8,
+   -16.8,
+   -14.4,
+   -14.9,
+   -15.4,
+   -13.6,
+   -12.9,
+   -13.5,
+   -15.3,
+   -14.3,
+   -14.8,
+   -13.6,
+   -15.3,
+   -14.6,
+   -15.6,
+   -14.2,
+   -15.4,
+   -17.2,
+   -14.0,
+   -14.8,
+   -15.5,
+   -13.3,
+   -15.8,
+   -14.8,
+   -14.7,
+   -14.4,
+   -13.9,
+   -13.7,
+   -13.5,
+   -15.6,
+   -11.7,
+   -16.1,
+   -15.1
+  ],
+  "bed_per_5s": [
+   {
+    "t": 0,
+    "p20_lufs": -14.8,
+    "p90_lufs": -12.4
+   },
+   {
+    "t": 5,
+    "p20_lufs": -15.7,
+    "p90_lufs": -12.2
+   },
+   {
+    "t": 10,
+    "p20_lufs": -15.4,
+    "p90_lufs": -13.0
+   },
+   {
+    "t": 15,
+    "p20_lufs": -14.9,
+    "p90_lufs": -12.4
+   },
+   {
+    "t": 20,
+    "p20_lufs": -16.7,
+    "p90_lufs": -12.6
+   },
+   {
+    "t": 25,
+    "p20_lufs": -15.0,
+    "p90_lufs": -13.0
+   },
+   {
+    "t": 30,
+    "p20_lufs": -16.1,
+    "p90_lufs": -12.8
+   },
+   {
+    "t": 35,
+    "p20_lufs": -15.4,
+    "p90_lufs": -12.2
+   },
+   {
+    "t": 40,
+    "p20_lufs": -15.4,
+    "p90_lufs": -12.8
+   },
+   {
+    "t": 45,
+    "p20_lufs": -16.7,
+    "p90_lufs": -13.0
+   },
+   {
+    "t": 50,
+    "p20_lufs": -16.3,
+    "p90_lufs": -13.2
+   },
+   {
+    "t": 55,
+    "p20_lufs": -15.1,
+    "p90_lufs": -12.6
+   },
+   {
+    "t": 60,
+    "p20_lufs": -16.8,
+    "p90_lufs": -11.8
+   }
+  ],
+  "note": "every reel sits at about -14 LUFS (platform loudness normalisation): use LRA, the 1 s curve and the bed, not I",
+  "onsets_per_s": 6.16,
+  "percussive_onsets_top": [
+   {
+    "t": 0.07,
+    "strength": 0.583
+   },
+   {
+    "t": 0.91,
+    "strength": 0.599
+   },
+   {
+    "t": 1.53,
+    "strength": 0.56
+   },
+   {
+    "t": 3.6,
+    "strength": 0.708
+   },
+   {
+    "t": 4.74,
+    "strength": 0.563
+   },
+   {
+    "t": 8.34,
+    "strength": 0.589
+   },
+   {
+    "t": 8.57,
+    "strength": 0.622
+   },
+   {
+    "t": 9.38,
+    "strength": 0.657
+   },
+   {
+    "t": 10.19,
+    "strength": 0.607
+   },
+   {
+    "t": 11.31,
+    "strength": 0.647
+   },
+   {
+    "t": 11.66,
+    "strength": 0.557
+   },
+   {
+    "t": 12.21,
+    "strength": 0.668
+   },
+   {
+    "t": 13.14,
+    "strength": 0.59
+   },
+   {
+    "t": 13.26,
+    "strength": 0.667
+   },
+   {
+    "t": 15.05,
+    "strength": 0.672
+   },
+   {
+    "t": 17.14,
+    "strength": 0.871
+   },
+   {
+    "t": 17.44,
+    "strength": 0.773
+   },
+   {
+    "t": 18.07,
+    "strength": 0.627
+   },
+   {
+    "t": 18.78,
+    "strength": 0.705
+   },
+   {
+    "t": 19.6,
+    "strength": 0.646
+   },
+   {
+    "t": 23.03,
+    "strength": 0.563
+   },
+   {
+    "t": 24.24,
+    "strength": 0.559
+   },
+   {
+    "t": 29.3,
+    "strength": 0.714
+   },
+   {
+    "t": 31.81,
+    "strength": 0.583
+   },
+   {
+    "t": 32.74,
+    "strength": 0.646
+   },
+   {
+    "t": 36.64,
+    "strength": 0.813
+   },
+   {
+    "t": 40.75,
+    "strength": 0.606
+   },
+   {
+    "t": 43.4,
+    "strength": 0.747
+   },
+   {
+    "t": 43.86,
+    "strength": 0.772
+   },
+   {
+    "t": 44.28,
+    "strength": 0.89
+   },
+   {
+    "t": 44.51,
+    "strength": 0.646
+   },
+   {
+    "t": 45.28,
+    "strength": 0.892
+   },
+   {
+    "t": 45.72,
+    "strength": 0.802
+   },
+   {
+    "t": 46.67,
+    "strength": 0.885
+   },
+   {
+    "t": 47.79,
+    "strength": 0.748
+   },
+   {
+    "t": 51.2,
+    "strength": 0.573
+   },
+   {
+    "t": 56.29,
+    "strength": 0.592
+   },
+   {
+    "t": 57.56,
+    "strength": 0.772
+   },
+   {
+    "t": 58.93,
+    "strength": 0.868
+   },
+   {
+    "t": 60.88,
+    "strength": 1.0
+   }
+  ],
+  "rms_1s_dbfs": [
+   -16.3,
+   -12.5,
+   -13.3,
+   -15.1,
+   -14.5,
+   -14.1,
+   -16.0,
+   -13.6,
+   -12.8,
+   -15.4,
+   -15.1,
+   -15.3,
+   -14.2,
+   -14.2,
+   -14.3,
+   -12.4,
+   -16.2,
+   -15.0,
+   -13.2,
+   -13.4,
+   -15.0,
+   -14.0,
+   -15.0,
+   -15.3,
+   -14.0,
+   -13.0,
+   -14.3,
+   -14.4,
+   -13.8,
+   -14.7,
+   -15.7,
+   -13.5,
+   -15.0,
+   -15.3,
+   -14.7,
+   -14.0,
+   -15.2,
+   -14.0,
+   -14.2,
+   -14.8,
+   -15.6,
+   -13.8,
+   -13.9,
+   -13.6,
+   -16.0,
+   -14.9,
+   -13.9,
+   -14.9,
+   -18.3,
+   -14.4,
+   -14.2,
+   -15.4,
+   -14.5,
+   -15.2,
+   -16.1,
+   -14.6,
+   -16.0,
+   -14.8,
+   -12.6,
+   -13.4,
+   -15.3,
+   -14.0,
+   -15.6,
+   -14.0,
+   -18.6
+  ],
+  "onset_tool": "librosa 1.0.1 (onset_strength on the HPSS percussive part)"
+ },
+ "source": {
+  "file": "v12.mp4",
+  "sha256": "d825d590ad1fd37d1ee11958756904d52dbd51bc617f310449d4ca4b662acaa4",
+  "bytes": 18464136
+ },
+ "segments": [
+  {
+   "in": 0.0,
+   "out": 5.5,
+   "dur_s": 5.5,
+   "key_t": 2.75,
+   "move": "arc_or_complex",
+   "speed_pct_w_s": 14.1,
+   "pan_pct_w_s": -0.6,
+   "tilt_pct_h_s": -1.5,
+   "zoom_pct_s": 1.03,
+   "roll_deg_s": 0.91,
+   "speed_peak_pct_w_s": 123.1,
+   "look": {
+    "luma_mean": 135.6,
+    "luma_p05": 38.7,
+    "luma_p95": 198.6,
+    "luma_contrast_std": 49.9,
+    "sat_mean": 0.341,
+    "value_mean": 0.611,
+    "sat_p90": 0.541,
+    "luma_hist16": [
+     0.0012,
+     0.0232,
+     0.0558,
+     0.0464,
+     0.046,
+     0.0622,
+     0.0633,
+     0.059,
+     0.0839,
+     0.1731,
+     0.1963,
+     0.1139,
+     0.0468,
+     0.0094,
+     0.0126,
+     0.0069
+    ],
+    "sat_hist16": [
+     0.0325,
+     0.0517,
+     0.0779,
+     0.0647,
+     0.0859,
+     0.3894,
+     0.0907,
+     0.0589,
+     0.0696,
+     0.0364,
+     0.0202,
+     0.0156,
+     0.0044,
+     0.0011,
+     0.0003,
+     0.0007
+    ],
+    "cct_k": 4581,
+    "warm_cool": 0.16,
+    "edge_density": 0.0734,
+    "sharpness": 266.8,
+    "dof_ratio": 3.13,
+    "highlight_frac": 0.0069,
+    "vignette": 0.902,
+    "haze": 0.811,
+    "motion_blur": false
+   },
+   "i": 1,
+   "starts_with": "start",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 1,
+    "t": 2.75,
+    "size": "MFS",
+    "angle": "eye",
+    "height_m_est": 1.3,
+    "lens_mm_est": 35,
+    "move": "slow drift and push toward two soldiers dropping the hedgehog on the road",
+    "speed": "slow",
+    "focus": "the two soldiers and the steel hedgehog",
+    "dof": "shallow",
+    "motion_blur": "none",
+    "transition_in": "start",
+    "light": {
+     "scene_type": "bright summer day at a border post",
+     "sun": "high, warm white, from the front right",
+     "fog": "light haze on the far hills",
+     "bloom": "soft on the sky and clouds",
+     "grade": "saturated grass greens, warm cream dirt road, clean blue sky"
+    }
+   }
+  },
+  {
+   "in": 5.5,
+   "out": 10.2,
+   "dur_s": 4.7,
+   "key_t": 7.85,
+   "move": "pull_out",
+   "speed_pct_w_s": 34.8,
+   "pan_pct_w_s": -2.3,
+   "tilt_pct_h_s": 0.7,
+   "zoom_pct_s": -3.91,
+   "roll_deg_s": 0.43,
+   "speed_peak_pct_w_s": 260.3,
+   "look": {
+    "luma_mean": 124.8,
+    "luma_p05": 51.8,
+    "luma_p95": 188.3,
+    "luma_contrast_std": 40.9,
+    "sat_mean": 0.372,
+    "value_mean": 0.546,
+    "sat_p90": 0.606,
+    "luma_hist16": [
+     0.0046,
+     0.013,
+     0.0235,
+     0.0472,
+     0.0656,
+     0.0777,
+     0.1181,
+     0.1469,
+     0.1643,
+     0.145,
+     0.0871,
+     0.0719,
+     0.0307,
+     0.0031,
+     0.0006,
+     0.0008
+    ],
+    "sat_hist16": [
+     0.0461,
+     0.0885,
+     0.0763,
+     0.0864,
+     0.0869,
+     0.0998,
+     0.0913,
+     0.0969,
+     0.1488,
+     0.1096,
+     0.0618,
+     0.0061,
+     0.001,
+     0.0003,
+     0.0001,
+     0.0001
+    ],
+    "cct_k": 5075,
+    "warm_cool": 0.134,
+    "edge_density": 0.0079,
+    "sharpness": 50.6,
+    "dof_ratio": 1.11,
+    "highlight_frac": 0.0008,
+    "vignette": 1.028,
+    "haze": 1.214,
+    "motion_blur": true
+   },
+   "i": 2,
+   "starts_with": "continuous",
+   "kind": "move",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 2,
+    "t": 7.85,
+    "size": "WS",
+    "angle": "eye",
+    "height_m_est": 2.5,
+    "lens_mm_est": 28,
+    "move": "pull-out up the road, then a whip down past the sentry box into the timber trench",
+    "speed": "whip",
+    "focus": "the striped sentry box (smeared)",
+    "dof": "medium",
+    "motion_blur": "strong",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "bright summer day at a border post",
+     "sun": "high, warm white, from the front right",
+     "fog": "light haze on the far hills",
+     "bloom": "soft on the sky and clouds",
+     "grade": "saturated grass greens, warm cream dirt road, clean blue sky"
+    }
+   }
+  },
+  {
+   "in": 10.2,
+   "out": 20.1,
+   "dur_s": 9.9,
+   "key_t": 15.15,
+   "move": "push_in",
+   "speed_pct_w_s": 13.5,
+   "pan_pct_w_s": -1.5,
+   "tilt_pct_h_s": -1.6,
+   "zoom_pct_s": 6.45,
+   "roll_deg_s": 0.71,
+   "speed_peak_pct_w_s": 291.0,
+   "look": {
+    "luma_mean": 96.5,
+    "luma_p05": 24.8,
+    "luma_p95": 183.2,
+    "luma_contrast_std": 47.3,
+    "sat_mean": 0.366,
+    "value_mean": 0.436,
+    "sat_p90": 0.613,
+    "luma_hist16": [
+     0.0023,
+     0.1121,
+     0.0845,
+     0.0801,
+     0.0832,
+     0.1214,
+     0.1397,
+     0.1207,
+     0.109,
+     0.0732,
+     0.014,
+     0.0228,
+     0.0254,
+     0.0064,
+     0.0022,
+     0.003
+    ],
+    "sat_hist16": [
+     0.0362,
+     0.0599,
+     0.0601,
+     0.0799,
+     0.1496,
+     0.1983,
+     0.0822,
+     0.0682,
+     0.0968,
+     0.0885,
+     0.0696,
+     0.0079,
+     0.0016,
+     0.0005,
+     0.0002,
+     0.0004
+    ],
+    "cct_k": 5538,
+    "warm_cool": 0.03,
+    "edge_density": 0.0518,
+    "sharpness": 260.0,
+    "dof_ratio": 2.35,
+    "highlight_frac": 0.003,
+    "vignette": 1.244,
+    "haze": 0.814,
+    "motion_blur": false
+   },
+   "i": 3,
+   "starts_with": "continuous",
+   "kind": "move",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 3,
+    "t": 15.15,
+    "size": "MS",
+    "angle": "eye",
+    "height_m_est": 2,
+    "lens_mm_est": 35,
+    "move": "rise out of the trench, fly low over the hedgehog field to the tank, slow push-in on the crew",
+    "speed": "slow",
+    "focus": "the two crew in the turret hatch",
+    "dof": "medium",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "bright summer day by a spruce wood",
+     "sun": "high, warm white, from the front left",
+     "fog": "light haze over the far fields",
+     "bloom": "soft on the sky",
+     "grade": "cool spruce greens, neutral grey steel, white flowers"
+    }
+   }
+  },
+  {
+   "in": 20.1,
+   "out": 22.87,
+   "dur_s": 2.77,
+   "key_t": 21.48,
+   "move": "pan_right",
+   "speed_pct_w_s": 142.3,
+   "pan_pct_w_s": -94.9,
+   "tilt_pct_h_s": 23.1,
+   "zoom_pct_s": -3.87,
+   "roll_deg_s": -9.97,
+   "speed_peak_pct_w_s": 234.0,
+   "look": {
+    "luma_mean": 123.7,
+    "luma_p05": 50.9,
+    "luma_p95": 189.2,
+    "luma_contrast_std": 41.0,
+    "sat_mean": 0.462,
+    "value_mean": 0.552,
+    "sat_p90": 0.643,
+    "luma_hist16": [
+     0.0004,
+     0.0178,
+     0.0262,
+     0.0406,
+     0.0678,
+     0.0743,
+     0.0958,
+     0.2228,
+     0.1726,
+     0.1022,
+     0.0928,
+     0.0439,
+     0.0177,
+     0.0084,
+     0.0105,
+     0.0061
+    ],
+    "sat_hist16": [
+     0.0066,
+     0.0163,
+     0.0354,
+     0.0534,
+     0.1192,
+     0.1106,
+     0.0704,
+     0.0764,
+     0.1454,
+     0.1743,
+     0.1825,
+     0.0081,
+     0.0007,
+     0.0002,
+     0.0002,
+     0.0002
+    ],
+    "cct_k": 4771,
+    "warm_cool": 0.183,
+    "edge_density": 0.022,
+    "sharpness": 69.5,
+    "dof_ratio": 0.81,
+    "highlight_frac": 0.0061,
+    "vignette": 0.816,
+    "haze": 0.914,
+    "motion_blur": true
+   },
+   "i": 4,
+   "starts_with": "continuous",
+   "kind": "move",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 4,
+    "t": 21.48,
+    "size": "WS",
+    "angle": "high",
+    "height_m_est": 4,
+    "lens_mm_est": 24,
+    "move": "whip pan right with a roll from the workshop to the hedgehog field and pillbox",
+    "speed": "whip",
+    "focus": "rows of hedgehogs, the pillbox, the gunner at the bottom",
+    "dof": "deep",
+    "motion_blur": "strong",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "bright summer day over open fields",
+     "sun": "high, warm white, from the front right",
+     "fog": "light haze on the far tree line",
+     "bloom": "soft on the muzzle flash",
+     "grade": "very saturated greens, warm dirt track"
+    }
+   }
+  },
+  {
+   "in": 22.87,
+   "out": 43.43,
+   "dur_s": 20.57,
+   "key_t": 33.15,
+   "move": "arc_or_complex",
+   "speed_pct_w_s": 24.2,
+   "pan_pct_w_s": 3.4,
+   "tilt_pct_h_s": -1.2,
+   "zoom_pct_s": 0.58,
+   "roll_deg_s": 0.95,
+   "speed_peak_pct_w_s": 169.5,
+   "look": {
+    "luma_mean": 128.4,
+    "luma_p05": 60.7,
+    "luma_p95": 206.4,
+    "luma_contrast_std": 44.2,
+    "sat_mean": 0.27,
+    "value_mean": 0.567,
+    "sat_p90": 0.61,
+    "luma_hist16": [
+     0.0,
+     0.0,
+     0.0086,
+     0.0625,
+     0.0905,
+     0.1155,
+     0.1154,
+     0.0837,
+     0.1543,
+     0.1363,
+     0.0703,
+     0.0744,
+     0.0415,
+     0.0293,
+     0.017,
+     0.0006
+    ],
+    "sat_hist16": [
+     0.0781,
+     0.1232,
+     0.1856,
+     0.2435,
+     0.1103,
+     0.0472,
+     0.034,
+     0.0216,
+     0.0287,
+     0.0374,
+     0.0327,
+     0.0379,
+     0.0181,
+     0.0016,
+     0.0002,
+     0.0001
+    ],
+    "cct_k": 4950,
+    "warm_cool": 0.113,
+    "edge_density": 0.0403,
+    "sharpness": 276.2,
+    "dof_ratio": 2.33,
+    "highlight_frac": 0.0006,
+    "vignette": 1.535,
+    "haze": 0.855,
+    "motion_blur": false
+   },
+   "i": 5,
+   "starts_with": "continuous",
+   "kind": "move",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 5,
+    "t": 33.15,
+    "size": "FS",
+    "angle": "low",
+    "height_m_est": 1,
+    "lens_mm_est": 35,
+    "move": "long take: descends from the high wide to the gate, settles low on the road and drifts as the tank rides the hedgehog",
+    "speed": "slow",
+    "focus": "the tank stuck on the hedgehog and its commander",
+    "dof": "medium",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "golden autumn afternoon at the gate",
+     "sun": "low, warm, behind the tank; long shadows run toward the lens",
+     "fog": "soft haze over the far fields",
+     "bloom": "soft on the pale sky",
+     "grade": "orange-gold foliage, grey road, muted greens"
+    }
+   }
+  },
+  {
+   "in": 43.43,
+   "out": 43.67,
+   "dur_s": 0.23,
+   "key_t": 43.55,
+   "move": "roll",
+   "speed_pct_w_s": 4663.6,
+   "pan_pct_w_s": 2085.2,
+   "tilt_pct_h_s": 1151.9,
+   "zoom_pct_s": -564.63,
+   "roll_deg_s": 2662.79,
+   "speed_peak_pct_w_s": 8799.2,
+   "look": {
+    "luma_mean": 1.5,
+    "luma_p05": 0.0,
+    "luma_p95": 3.0,
+    "luma_contrast_std": 4.9,
+    "sat_mean": 0.148,
+    "value_mean": 0.007,
+    "sat_p90": 1.0,
+    "luma_hist16": [
+     0.9978,
+     0.0003,
+     0.0002,
+     0.0002,
+     0.0002,
+     0.0002,
+     0.0002,
+     0.0002,
+     0.0005,
+     0.0002,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sat_hist16": [
+     0.8159,
+     0.0004,
+     0.0001,
+     0.0001,
+     0.0002,
+     0.0065,
+     0.011,
+     0.0001,
+     0.0185,
+     0.0008,
+     0.0396,
+     0.0002,
+     0.0045,
+     0.0007,
+     0.0001,
+     0.1014
+    ],
+    "cct_k": 6742,
+    "warm_cool": 0.001,
+    "edge_density": 0.0025,
+    "sharpness": 28.3,
+    "dof_ratio": 0.0,
+    "highlight_frac": 0.0,
+    "vignette": 1.918,
+    "haze": 1.793,
+    "motion_blur": true
+   },
+   "i": 6,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 6,
+    "t": 43.55,
+    "size": "CU",
+    "angle": "low",
+    "height_m_est": 0.3,
+    "lens_mm_est": 24,
+    "move": "the low close-up of the hedgehog under the tank belly fades to black",
+    "speed": "static",
+    "focus": "none (black frame)",
+    "dof": "medium",
+    "motion_blur": "none",
+    "transition_in": "dissolve",
+    "light": {
+     "scene_type": "black frame (dip to black)",
+     "sun": "none",
+     "fog": "none",
+     "bloom": "none",
+     "grade": "pure black"
+    }
+   }
+  },
+  {
+   "in": 43.67,
+   "out": 44.87,
+   "dur_s": 1.2,
+   "key_t": 44.27,
+   "move": "push_in",
+   "speed_pct_w_s": 12.9,
+   "pan_pct_w_s": -4.8,
+   "tilt_pct_h_s": -1.3,
+   "zoom_pct_s": 6.43,
+   "roll_deg_s": -1.65,
+   "speed_peak_pct_w_s": 45.0,
+   "look": {
+    "luma_mean": 75.7,
+    "luma_p05": 20.3,
+    "luma_p95": 148.2,
+    "luma_contrast_std": 40.9,
+    "sat_mean": 0.265,
+    "value_mean": 0.351,
+    "sat_p90": 0.429,
+    "luma_hist16": [
+     0.0001,
+     0.2003,
+     0.1247,
+     0.1003,
+     0.1128,
+     0.0653,
+     0.2333,
+     0.0359,
+     0.0598,
+     0.056,
+     0.011,
+     0.0003,
+     0.0001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sat_hist16": [
+     0.0001,
+     0.0214,
+     0.3554,
+     0.1414,
+     0.1384,
+     0.1685,
+     0.0838,
+     0.0441,
+     0.0404,
+     0.0032,
+     0.0013,
+     0.0007,
+     0.0006,
+     0.0003,
+     0.0001,
+     0.0002
+    ],
+    "cct_k": 5360,
+    "warm_cool": 0.024,
+    "edge_density": 0.0116,
+    "sharpness": 89.7,
+    "dof_ratio": 3.4,
+    "highlight_frac": 0.0,
+    "vignette": 0.888,
+    "haze": 0.751,
+    "motion_blur": false
+   },
+   "i": 7,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 7,
+    "t": 44.27,
+    "size": "MS",
+    "angle": "low",
+    "height_m_est": 0.05,
+    "lens_mm_est": 35,
+    "move": "floor-level slow push-in on the gold toy",
+    "speed": "slow",
+    "focus": "the small gold caltrop-shaped toy on the floorboards",
+    "dof": "shallow",
+    "motion_blur": "none",
+    "transition_in": "cut",
+    "light": {
+     "scene_type": "dim bedroom interior",
+     "sun": "warm lamp pool raking across the boards; night window out of view",
+     "fog": "none",
+     "bloom": "none",
+     "grade": "muted purple-brown, low saturation"
+    }
+   }
+  },
+  {
+   "in": 44.87,
+   "out": 48.47,
+   "dur_s": 3.6,
+   "key_t": 46.67,
+   "move": "push_in",
+   "speed_pct_w_s": 285.3,
+   "pan_pct_w_s": -28.4,
+   "tilt_pct_h_s": -13.4,
+   "zoom_pct_s": 15.67,
+   "roll_deg_s": -6.7,
+   "speed_peak_pct_w_s": 1152.7,
+   "look": {
+    "luma_mean": 56.2,
+    "luma_p05": 23.9,
+    "luma_p95": 125.0,
+    "luma_contrast_std": 30.2,
+    "sat_mean": 0.352,
+    "value_mean": 0.318,
+    "sat_p90": 0.907,
+    "luma_hist16": [
+     0.0047,
+     0.1036,
+     0.4579,
+     0.1965,
+     0.0622,
+     0.0191,
+     0.0688,
+     0.0449,
+     0.034,
+     0.0073,
+     0.0009,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sat_hist16": [
+     0.0005,
+     0.103,
+     0.187,
+     0.1976,
+     0.1187,
+     0.1351,
+     0.0605,
+     0.014,
+     0.0083,
+     0.0043,
+     0.0031,
+     0.0041,
+     0.007,
+     0.0128,
+     0.1428,
+     0.0012
+    ],
+    "cct_k": 12563,
+    "warm_cool": -0.079,
+    "edge_density": 0.006,
+    "sharpness": 57.9,
+    "dof_ratio": 0.02,
+    "highlight_frac": 0.0,
+    "vignette": 1.416,
+    "haze": 0.884,
+    "motion_blur": true
+   },
+   "i": 8,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 8,
+    "t": 46.67,
+    "size": "WS",
+    "angle": "low",
+    "height_m_est": 0.2,
+    "lens_mm_est": 24,
+    "move": "the sleeper's legs sweep past the lens, then a fast low push along the floor toward the toy",
+    "speed": "fast",
+    "focus": "the floor and the tiny toy below the window",
+    "dof": "deep",
+    "motion_blur": "some",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "night bedroom",
+     "sun": "cold blue night window behind, warm lamp glow at the side",
+     "fog": "none",
+     "bloom": "soft glow around the lamp",
+     "grade": "deep blue window, dark brown wood, low key"
+    }
+   }
+  },
+  {
+   "in": 48.47,
+   "out": 55.0,
+   "dur_s": 6.53,
+   "key_t": 51.73,
+   "move": "roll",
+   "speed_pct_w_s": 39.2,
+   "pan_pct_w_s": -2.7,
+   "tilt_pct_h_s": 3.6,
+   "zoom_pct_s": -2.51,
+   "roll_deg_s": -3.67,
+   "speed_peak_pct_w_s": 147.5,
+   "look": {
+    "luma_mean": 132.5,
+    "luma_p05": 41.3,
+    "luma_p95": 204.1,
+    "luma_contrast_std": 55.6,
+    "sat_mean": 0.217,
+    "value_mean": 0.557,
+    "sat_p90": 0.416,
+    "luma_hist16": [
+     0.0,
+     0.0085,
+     0.0664,
+     0.0536,
+     0.0662,
+     0.1162,
+     0.0799,
+     0.1112,
+     0.1068,
+     0.0362,
+     0.0107,
+     0.102,
+     0.22,
+     0.0073,
+     0.0059,
+     0.0091
+    ],
+    "sat_hist16": [
+     0.0314,
+     0.3757,
+     0.1182,
+     0.2472,
+     0.0751,
+     0.0378,
+     0.0218,
+     0.0155,
+     0.0126,
+     0.0147,
+     0.0195,
+     0.0188,
+     0.01,
+     0.0013,
+     0.0002,
+     0.0002
+    ],
+    "cct_k": 5518,
+    "warm_cool": 0.07,
+    "edge_density": 0.0461,
+    "sharpness": 348.5,
+    "dof_ratio": 1.19,
+    "highlight_frac": 0.0091,
+    "vignette": 1.566,
+    "haze": 0.746,
+    "motion_blur": false
+   },
+   "i": 9,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 9,
+    "t": 51.73,
+    "size": "MS",
+    "angle": "low",
+    "height_m_est": 0.8,
+    "lens_mm_est": 35,
+    "move": "slow drift with a gentle roll past the tank as the officer walks across the foreground",
+    "speed": "slow",
+    "focus": "the tank on the hedgehog and the officer passing in front",
+    "dof": "medium",
+    "motion_blur": "none",
+    "transition_in": "flash",
+    "light": {
+     "scene_type": "pale bright autumn day",
+     "sun": "soft, high, from the left",
+     "fog": "pale haze, washed-out sky",
+     "bloom": "soft on the white sky",
+     "grade": "desaturated grey steel, olive greens"
+    }
+   }
+  },
+  {
+   "in": 55.0,
+   "out": 55.17,
+   "dur_s": 0.17,
+   "key_t": 55.08,
+   "move": "roll",
+   "speed_pct_w_s": 38.4,
+   "pan_pct_w_s": 22.1,
+   "tilt_pct_h_s": 7.1,
+   "zoom_pct_s": 1.48,
+   "roll_deg_s": 13.98,
+   "speed_peak_pct_w_s": 53.6,
+   "look": {
+    "luma_mean": 120.2,
+    "luma_p05": 46.8,
+    "luma_p95": 196.1,
+    "luma_contrast_std": 50.5,
+    "sat_mean": 0.174,
+    "value_mean": 0.507,
+    "sat_p90": 0.299,
+    "luma_hist16": [
+     0.0,
+     0.0003,
+     0.0582,
+     0.1127,
+     0.0604,
+     0.159,
+     0.1066,
+     0.0925,
+     0.0949,
+     0.032,
+     0.0386,
+     0.1552,
+     0.0774,
+     0.0068,
+     0.0018,
+     0.0037
+    ],
+    "sat_hist16": [
+     0.2744,
+     0.1424,
+     0.1953,
+     0.2137,
+     0.0801,
+     0.0184,
+     0.0092,
+     0.0083,
+     0.0157,
+     0.0259,
+     0.0143,
+     0.0022,
+     0.0002,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cct_k": 5878,
+    "warm_cool": 0.026,
+    "edge_density": 0.0433,
+    "sharpness": 276.7,
+    "dof_ratio": 0.24,
+    "highlight_frac": 0.0037,
+    "vignette": 1.857,
+    "haze": 0.779,
+    "motion_blur": false
+   },
+   "i": 10,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 10,
+    "t": 55.08,
+    "size": "MS",
+    "angle": "low",
+    "height_m_est": 0.4,
+    "lens_mm_est": 28,
+    "move": "near-static low shot with a slight roll as the see-through tint fades off",
+    "speed": "slow",
+    "focus": "the tank front riding up on the hedgehog",
+    "dof": "deep",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "pale bright autumn day",
+     "sun": "soft, warm, from the back right",
+     "fog": "pale sky haze",
+     "bloom": "soft on the sky",
+     "grade": "cool desaturated steel, muted greens"
+    }
+   }
+  },
+  {
+   "in": 55.17,
+   "out": 55.33,
+   "dur_s": 0.17,
+   "key_t": 55.25,
+   "move": "pull_out",
+   "speed_pct_w_s": 27.7,
+   "pan_pct_w_s": 12.2,
+   "tilt_pct_h_s": 3.0,
+   "zoom_pct_s": -10.5,
+   "roll_deg_s": 10.49,
+   "speed_peak_pct_w_s": 33.0,
+   "look": {
+    "luma_mean": 119.7,
+    "luma_p05": 44.4,
+    "luma_p95": 195.2,
+    "luma_contrast_std": 50.7,
+    "sat_mean": 0.168,
+    "value_mean": 0.504,
+    "sat_p90": 0.31,
+    "luma_hist16": [
+     0.0,
+     0.0016,
+     0.0655,
+     0.0759,
+     0.0543,
+     0.2305,
+     0.1209,
+     0.0771,
+     0.0401,
+     0.025,
+     0.0556,
+     0.1776,
+     0.0628,
+     0.0067,
+     0.0023,
+     0.0041
+    ],
+    "sat_hist16": [
+     0.3077,
+     0.1294,
+     0.1744,
+     0.207,
+     0.0827,
+     0.0201,
+     0.0105,
+     0.0062,
+     0.0085,
+     0.0183,
+     0.0249,
+     0.0093,
+     0.0008,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cct_k": 6181,
+    "warm_cool": 0.01,
+    "edge_density": 0.0537,
+    "sharpness": 422.0,
+    "dof_ratio": 0.5,
+    "highlight_frac": 0.0041,
+    "vignette": 1.663,
+    "haze": 0.866,
+    "motion_blur": false
+   },
+   "i": 11,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 11,
+    "t": 55.25,
+    "size": "MS",
+    "angle": "low",
+    "height_m_est": 0.4,
+    "lens_mm_est": 28,
+    "move": "the same low shot starts to pull back",
+    "speed": "slow",
+    "focus": "the tank front and the shocked commander",
+    "dof": "deep",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "pale bright autumn day",
+     "sun": "soft, warm, from the back right",
+     "fog": "pale sky haze",
+     "bloom": "soft on the sky",
+     "grade": "cool desaturated steel, muted greens"
+    }
+   }
+  },
+  {
+   "in": 55.33,
+   "out": 59.0,
+   "dur_s": 3.67,
+   "key_t": 57.17,
+   "move": "pull_out",
+   "speed_pct_w_s": 41.4,
+   "pan_pct_w_s": 11.7,
+   "tilt_pct_h_s": 4.8,
+   "zoom_pct_s": -17.66,
+   "roll_deg_s": 2.39,
+   "speed_peak_pct_w_s": 121.2,
+   "look": {
+    "luma_mean": 141.5,
+    "luma_p05": 34.9,
+    "luma_p95": 233.4,
+    "luma_contrast_std": 67.6,
+    "sat_mean": 0.276,
+    "value_mean": 0.626,
+    "sat_p90": 0.643,
+    "luma_hist16": [
+     0.0016,
+     0.04,
+     0.0419,
+     0.0381,
+     0.1082,
+     0.1304,
+     0.0455,
+     0.0517,
+     0.0446,
+     0.0733,
+     0.0633,
+     0.0289,
+     0.038,
+     0.1488,
+     0.1425,
+     0.0032
+    ],
+    "sat_hist16": [
+     0.0312,
+     0.2089,
+     0.2422,
+     0.0928,
+     0.1103,
+     0.1253,
+     0.0435,
+     0.0167,
+     0.0149,
+     0.0108,
+     0.0135,
+     0.0201,
+     0.0156,
+     0.0187,
+     0.0301,
+     0.0053
+    ],
+    "cct_k": 4967,
+    "warm_cool": 0.125,
+    "edge_density": 0.0461,
+    "sharpness": 382.4,
+    "dof_ratio": 3.48,
+    "highlight_frac": 0.0032,
+    "vignette": 1.848,
+    "haze": 0.858,
+    "motion_blur": false
+   },
+   "i": 12,
+   "starts_with": "dissolve",
+   "kind": "shot",
+   "in_end_card_tail": false,
+   "seen": {
+    "i": 12,
+    "t": 57.17,
+    "size": "FS",
+    "angle": "low",
+    "height_m_est": 0.5,
+    "lens_mm_est": 28,
+    "move": "pull-out and drift right off the tank perched on the hedgehog",
+    "speed": "medium",
+    "focus": "the tank tilted on the hedgehog",
+    "dof": "shallow",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "bright autumn day, backlit sky",
+     "sun": "warm, from the back right",
+     "fog": "light haze behind the trees",
+     "bloom": "soft on the bright sky",
+     "grade": "orange foliage, blue-grey steel, warm road"
+    }
+   }
+  },
+  {
+   "in": 59.0,
+   "out": 64.07,
+   "dur_s": 5.07,
+   "key_t": 61.53,
+   "move": "push_in",
+   "speed_pct_w_s": 16.4,
+   "pan_pct_w_s": -4.2,
+   "tilt_pct_h_s": -0.4,
+   "zoom_pct_s": 4.94,
+   "roll_deg_s": -0.77,
+   "speed_peak_pct_w_s": 37.3,
+   "look": {
+    "luma_mean": 134.5,
+    "luma_p05": 31.4,
+    "luma_p95": 222.0,
+    "luma_contrast_std": 62.4,
+    "sat_mean": 0.286,
+    "value_mean": 0.6,
+    "sat_p90": 0.66,
+    "luma_hist16": [
+     0.0141,
+     0.0384,
+     0.0565,
+     0.0483,
+     0.1084,
+     0.0755,
+     0.0354,
+     0.0415,
+     0.0593,
+     0.0789,
+     0.1177,
+     0.1658,
+     0.0541,
+     0.0623,
+     0.0167,
+     0.0272
+    ],
+    "sat_hist16": [
+     0.0579,
+     0.1814,
+     0.2261,
+     0.0768,
+     0.0996,
+     0.1323,
+     0.0538,
+     0.0153,
+     0.0137,
+     0.0112,
+     0.0588,
+     0.0171,
+     0.0238,
+     0.0114,
+     0.0098,
+     0.011
+    ],
+    "cct_k": 4591,
+    "warm_cool": 0.142,
+    "edge_density": 0.1008,
+    "sharpness": 1091.6,
+    "dof_ratio": 4.02,
+    "highlight_frac": 0.0272,
+    "vignette": 1.637,
+    "haze": 0.764,
+    "motion_blur": false
+   },
+   "i": 13,
+   "starts_with": "continuous",
+   "kind": "move",
+   "in_end_card_tail": true,
+   "seen": {
+    "i": 13,
+    "t": 61.53,
+    "size": "MFS",
+    "angle": "eye",
+    "height_m_est": 1,
+    "lens_mm_est": 35,
+    "move": "slow push-in as the officer walks toward the lens, column of tanks behind",
+    "speed": "slow",
+    "focus": "the cap officer walking out with his suitcase",
+    "dof": "shallow",
+    "motion_blur": "none",
+    "transition_in": "continuous",
+    "light": {
+     "scene_type": "golden autumn afternoon at the gate",
+     "sun": "low, warm, behind the column; long shadows toward the lens",
+     "fog": "soft haze over the far fields",
+     "bloom": "soft on the bright sky",
+     "grade": "orange-gold foliage, grey road, warm highlights"
+    }
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "cap officer at the gate",
+   "seen_t": [
+    0.1,
+    4.6,
+    51.73,
+    61.53
+   ],
+   "body": "rounded olive coat torso, thin dark stick legs",
+   "head": "big round white head",
+   "face": "half-lid calm eyes, thin flat mouth",
+   "hair": "short brown, under the cap",
+   "outfit": "olive long coat with a small flag patch on the chest, olive peaked cap with a dark brim",
+   "accessories": "brown leather suitcase (end)",
+   "moves": "sets and bolts the hedgehog, walks past the stuck tank, walks out toward the lens",
+   "basis": "seen"
+  },
+  {
+   "who": "helmeted border soldier",
+   "seen_t": [
+    0.1,
+    4.6,
+    21.48
+   ],
+   "body": "rounded olive coat torso, thin stick legs",
+   "head": "big round white head",
+   "face": "wide round eyes, small worried mouth",
+   "hair": "brown, under the helmet",
+   "outfit": "olive coat, olive round helmet with a small flag decal, light scarf",
+   "accessories": "machine gun at the field post",
+   "moves": "crouches and bolts the hedgehog down, fires a machine gun by the pillbox",
+   "basis": "seen"
+  },
+  {
+   "who": "workshop soldiers",
+   "seen_t": [
+    19.9,
+    20.4
+   ],
+   "body": "rounded olive bodies, stick legs",
+   "head": "round white heads",
+   "face": "dot eyes, one behind dark goggles",
+   "hair": "brown, mostly under caps and helmets",
+   "outfit": "olive coats, olive caps and helmets",
+   "accessories": "welding torch, sawhorses, steel beams, buckets",
+   "moves": "weld and grind beams on sawhorses, look up",
+   "basis": "seen"
+  },
+  {
+   "who": "tank commander",
+   "seen_t": [
+    15.15,
+    30.0,
+    42.0,
+    55.08
+   ],
+   "body": "black tunic, only the upper body in the hatch",
+   "head": "round white head",
+   "face": "closed-eye wide grin; later wide eyes, open shocked mouth, head flushes red",
+   "hair": "hidden under the helmet",
+   "outfit": "black tunic",
+   "accessories": "black padded tank helmet with ear pads",
+   "moves": "rides in the turret hatch, laughs, grips the hatch, shouts as the tank tips",
+   "basis": "seen"
+  },
+  {
+   "who": "black-uniform officers",
+   "seen_t": [
+    12.5,
+    30.0,
+    58.5
+   ],
+   "body": "tall black coat bodies, thin stick legs",
+   "head": "round white heads",
+   "face": "half-lid smug eyes, small square moustache on some",
+   "hair": "hidden under caps",
+   "outfit": "black long coats, black peaked caps and berets",
+   "accessories": "none",
+   "moves": "stand beside the tank, line the road, march with the column",
+   "basis": "seen"
+  },
+  {
+   "who": "sleeper in a nightshirt",
+   "seen_t": [
+    45.15,
+    45.3
+   ],
+   "body": "long body in a nightshirt, bare stick legs",
+   "head": "round white head",
+   "face": "grimace, squinting eyes",
+   "hair": "hidden under the nightcap",
+   "outfit": "blue-grey striped long nightshirt, white nightcap",
+   "accessories": "none",
+   "moves": "climbs off the bed and shuffles across the dark floor toward the toy",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "steel hedgehog obstacle (three crossed rusty I-beams with bolt plates)",
+   "seen_t": [
+    0.1,
+    30.0,
+    43.2
+   ],
+   "size_vs_person": 0.61,
+   "size_basis": "at 0.10 (270 px wide tile, x2.67 to 720x1280): hedgehog ~95 px vs the helmeted soldier beside it ~155 px",
+   "moving_parts": [
+    "dropped and bolted down",
+    "tips under the tank"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "grey medium tank with a short gun, cupola and hatch crew",
+   "seen_t": [
+    30.0,
+    15.15,
+    55.08
+   ],
+   "size_vs_person": 1.49,
+   "size_basis": "at 30.0 (720x1280): tank track bottom to cupola ~330 px (y 375-705, crew excluded) vs the black-coat officer beside it ~222 px (y 478-700)",
+   "moving_parts": [
+    "tracks",
+    "hatch with crew",
+    "hull rides up and tilts on the hedgehog"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "sentry box with diagonal stripes and a pitched roof",
+   "seen_t": [
+    30.0,
+    7.0,
+    25.5
+   ],
+   "size_vs_person": 1.28,
+   "size_basis": "at 30.0: box ~285 px roof to base (y 395-680, base partly hidden) vs the officer beside it ~222 px",
+   "moving_parts": [],
+   "basis": "estimated"
+  },
+  {
+   "what": "red-white striped barrier boom and tall flagpole",
+   "seen_t": [
+    0.1,
+    25.5,
+    30.0
+   ],
+   "size_vs_person": null,
+   "size_basis": "boom crosses the frame edge; pole runs out of frame",
+   "moving_parts": [
+    "boom lifts",
+    "flag waves"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "concrete pillbox with a grass roof",
+   "seen_t": [
+    21.48,
+    24.3
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person beside it",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "trench with timber shoring",
+   "seen_t": [
+    8.2,
+    10.4
+   ],
+   "size_vs_person": null,
+   "size_basis": "soldier only at the rim, far",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "workshop bench: sawhorses, stacked steel beams, buckets",
+   "seen_t": [
+    19.9
+   ],
+   "size_vs_person": null,
+   "size_basis": "soldiers stand behind it, partly hidden",
+   "moving_parts": [
+    "sparks from the welding"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "small gold six-point caltrop-shaped toy",
+   "seen_t": [
+    44.27,
+    48.27
+   ],
+   "size_vs_person": null,
+   "size_basis": "no full person at the same depth",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "night bedroom: bed, window, plank walls and floor",
+   "seen_t": [
+    46.67,
+    45.15
+   ],
+   "size_vs_person": null,
+   "size_basis": "the sleeper passes close to the lens",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 2.75,
+   "kind": "dust puffs",
+   "note": "soft tan dust clouds kick up as the hedgehog hits the road",
+   "basis": "seen"
+  },
+  {
+   "t": 19.9,
+   "kind": "sparks",
+   "note": "big yellow-white spark burst from the welding at the bench",
+   "basis": "seen"
+  },
+  {
+   "t": 21.48,
+   "kind": "muzzle flash",
+   "note": "bright flash from the gunner's machine gun at the bottom of frame",
+   "basis": "seen"
+  },
+  {
+   "t": 32.0,
+   "kind": "sparks",
+   "note": "small spark burst where the tank strikes the hedgehog",
+   "basis": "seen"
+  },
+  {
+   "t": 42.0,
+   "kind": "red face flush",
+   "note": "the commander's head turns solid red",
+   "basis": "seen"
+  },
+  {
+   "t": 48.27,
+   "kind": "star glint",
+   "note": "four-point white star glint on the gold toy",
+   "basis": "seen"
+  },
+  {
+   "t": 52.5,
+   "kind": "x-ray see-through",
+   "note": "tank turns translucent cyan with visible inner outlines, hedgehog glows gold; fades off by 55.1",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "opening hit",
+   "note": "percussive onset 0.58 on the first frame",
+   "basis": "estimated"
+  },
+  {
+   "t": 3.6,
+   "kind": "metal clank",
+   "note": "percussive onset 0.71 as the hedgehog drops in a dust puff",
+   "basis": "estimated"
+  },
+  {
+   "t": 8.57,
+   "kind": "whoosh",
+   "note": "percussive onset 0.62 as the whip lands in the trench",
+   "basis": "estimated"
+  },
+  {
+   "t": 11.31,
+   "kind": "whoosh",
+   "note": "percussive onset 0.65 on the fly over the hedgehog field",
+   "basis": "estimated"
+  },
+  {
+   "t": 17.14,
+   "kind": "comic sting / laugh",
+   "note": "strong percussive onset 0.87 on the laughing tank crew",
+   "basis": "estimated"
+  },
+  {
+   "t": 18.78,
+   "kind": "binocular click",
+   "note": "percussive onset 0.71 on the binocular mask",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.6,
+   "kind": "welding crackle",
+   "note": "percussive onset 0.65 at the sparking bench",
+   "basis": "estimated"
+  },
+  {
+   "t": 29.3,
+   "kind": "track clank / engine",
+   "note": "percussive onset 0.71 as the tank nears the hedgehog",
+   "basis": "estimated"
+  },
+  {
+   "t": 32.74,
+   "kind": "metal scrape",
+   "note": "percussive onset 0.65 after the sparks at the hedgehog",
+   "basis": "estimated"
+  },
+  {
+   "t": 36.64,
+   "kind": "metal crunch",
+   "note": "percussive onset 0.81 as the tank rides up and tips",
+   "basis": "estimated"
+  },
+  {
+   "t": 43.4,
+   "kind": "low hit",
+   "note": "percussive onset 0.75 on the fade to black",
+   "basis": "estimated"
+  },
+  {
+   "t": 44.28,
+   "kind": "floor creak",
+   "note": "percussive onset 0.89 on the gold toy at floor level",
+   "basis": "estimated"
+  },
+  {
+   "t": 45.28,
+   "kind": "footstep",
+   "note": "percussive onset 0.89 as the sleeper shuffles past",
+   "basis": "estimated"
+  },
+  {
+   "t": 46.67,
+   "kind": "whoosh",
+   "note": "percussive onset 0.89 on the fast floor push",
+   "basis": "estimated"
+  },
+  {
+   "t": 47.79,
+   "kind": "hit",
+   "note": "percussive onset 0.75 before the glint and white flash; frame not viewed",
+   "basis": "estimated"
+  },
+  {
+   "t": 57.56,
+   "kind": "metal creak",
+   "note": "percussive onset 0.77 on the tilted tank",
+   "basis": "estimated"
+  },
+  {
+   "t": 58.93,
+   "kind": "whoosh",
+   "note": "percussive onset 0.87 on the move to the road wide",
+   "basis": "estimated"
+  },
+  {
+   "t": 60.88,
+   "kind": "end-card hit",
+   "note": "strongest percussive onset 1.0 as the end-card block lands",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 0.1,
+   "kind": "in-world flag",
+   "note": "white-over-red horizontal flag with a blue hoist triangle on a tall white pole",
+   "basis": "seen"
+  },
+  {
+   "t": 0.1,
+   "kind": "uniform patches",
+   "note": "small flag patches on chests and helmet decals",
+   "basis": "seen"
+  },
+  {
+   "t": 2.75,
+   "kind": "captions",
+   "note": "one or two words at a time, bold white sans with a dark outline, just below mid-frame",
+   "basis": "seen"
+  },
+  {
+   "t": 7.0,
+   "kind": "in-world sentry box and boom",
+   "note": "sentry box painted in diagonal red-white-blue stripes; red-white striped barrier boom",
+   "basis": "seen"
+  },
+  {
+   "t": 12.5,
+   "kind": "in-world hull emblem",
+   "note": "small white outlined cross on the tank hull side",
+   "basis": "estimated"
+  },
+  {
+   "t": 52.5,
+   "kind": "up arrow",
+   "note": "thick yellow arrow pointing up over the see-through hull",
+   "basis": "seen"
+  },
+  {
+   "t": 61.0,
+   "kind": "end-card overlay",
+   "note": "large title block in white and orange type at the top over the live last shot; the shot keeps playing under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 7.85,
+   "kind": "whip",
+   "note": "whip down past the sentry box into the trench, peak 260 %w/s, motion blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 11.0,
+   "kind": "fly-through",
+   "note": "camera rises out of the trench and races low over the hedgehog field to the tank",
+   "basis": "seen"
+  },
+  {
+   "t": 18.6,
+   "kind": "binocular mask",
+   "note": "black double-circle binocular vignette, POV onto the workshop",
+   "basis": "seen"
+  },
+  {
+   "t": 21.48,
+   "kind": "whip pan",
+   "note": "pan right 142 %w/s with -10 deg/s roll, motion blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 24.3,
+   "kind": "summer to autumn",
+   "note": "inside one descending move the greens turn to orange autumn leaves by 24.5",
+   "basis": "seen"
+  },
+  {
+   "t": 43.43,
+   "kind": "fade to black",
+   "note": "low hedgehog close-up dips to full black in ~0.3 s",
+   "basis": "seen"
+  },
+  {
+   "t": 43.74,
+   "kind": "graphic match",
+   "note": "steel hedgehog X matched to the gold toy X across the black frame",
+   "basis": "seen"
+  },
+  {
+   "t": 44.94,
+   "kind": "foreground wipe",
+   "note": "the sleeper's leg sweeps across the lens and reveals the night room",
+   "basis": "seen"
+  },
+  {
+   "t": 46.67,
+   "kind": "motion blur on a fast push",
+   "note": "285 %w/s, peak 1153 %w/s, motion blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 48.4,
+   "kind": "flash",
+   "note": "white frame after the star glint, out to the hedgehog under the tank",
+   "basis": "seen"
+  },
+  {
+   "t": 58.0,
+   "kind": "pull-out to the road wide",
+   "note": "zoom -17.7 %/s over 3.7 s carries the tilted-tank shot back to the road wide with the column by 58.5",
+   "basis": "measured"
+  },
+  {
+   "t": 61.53,
+   "kind": "deep background blur",
+   "note": "dof_ratio 4.02: walking officer sharp, column behind soft",
+   "basis": "measured"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.8..-16.8 LUFS and p90 -11.8..-13.2 the whole reel, no build or drop; LRA 1.5 LU",
+  "basis": "measured"
+ },
+ "notes": "One summer-to-autumn border world stitched almost entirely by camera travel: a whip into a trench, a fly over the hedgehog field, a binocular mask and a whip pan, with the season turning inside one move. The only clear edits are a dip to black that graphic-matches the steel hedgehog to a gold caltrop-shaped toy in a night bedroom and a white flash back out; a cyan x-ray tint with a gold obstacle and an up arrow works as an in-shot diagram.",
+ "basis": {
+  "measured": "computed from the video by measure_ref.py (numbers, no frames kept)",
+  "seen": "a person looked at the timecode-burned frame at t",
+  "estimated": "judged from the picture (lens, camera height, sun angle, sizes): +-30 %"
+ }
+}

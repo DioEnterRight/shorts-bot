@@ -11,8 +11,10 @@ Every later prompt scores its pictures with this tool (references/14_REEL_LOOK.m
      (DIR default: code/out/compare, gitignored: reel frames never go into the repo)
 
 Metrics are measure.frame_metrics (the same definition the reel specs use) on both frames at 540 px width, picture rows
-only (brand strip and caption band cut out of both). The score (0-100) is the share of the look numbers that sit inside
-the 15 reels' p10-p90 band (library/style_spec.json "reels_2026_12"), with partial credit up to one band width outside.
+only (brand strip and caption band cut out of both). Two scores (0-100): the band score is the share of the look numbers that sit inside
+the 15 reels' p10-p90 band (library/style_spec.json "reels_2026_12"), with partial credit up to one band width outside
+(a wide net: any plausible frame passes); the match score is how close each number is to the matched reel frame, in
+band widths (1 - |delta| / width). Loops should drive the match score up.
 numpy + PIL + ffmpeg only (runs in CI).
 """
 
@@ -90,6 +92,18 @@ def score(ours, spec_block):
         det[k] = {"ours": v, "reel_p10": [lo, b[2]], "reel_p90": [hi, b[3]], "points": round(s, 3)}
         got.append(s)
     return (round(100 * float(np.mean(got)), 1) if got else None), det
+
+
+def match(ours, reel, spec_block):
+    """per metric: 1 when ours equals the matched reel frame, falling to 0 one reel band width (p10-p90) away -> (0-100, points).
+    The band score above only asks 'inside the 15 reels' range'; this one asks 'how close to THIS frame'."""
+    pts = {}
+    for k in SCORED:
+        b, v, r = band(spec_block, k), ours.get(k), reel.get(k)
+        if b is None or v is None or r is None:
+            continue
+        pts[k] = round(max(0.0, 1 - abs(v - r) / max(1e-6, b[1] - b[0])), 3)
+    return (round(100 * float(np.mean(list(pts.values()))), 1) if pts else None), pts
 
 
 def hist_l1(a, b):
@@ -185,6 +199,7 @@ def main(argv=None):
     mo, mr = measure.frame_metrics(measure.picture(ours)), measure.frame_metrics(measure.picture(reel))
     deltas = {k: round(mo[k] - mr[k], 4) for k in mo if isinstance(mo.get(k), (int, float)) and isinstance(mr.get(k), (int, float))}
     sc, det = score(mo, spec_block)
+    mt, mpts = match(mo, mr, spec_block)
     video = {"cuts_per_10s": "n/a", "integrated_lufs": "n/a", "lra_lu": "n/a"}
     if a.our_video:
         cr, n, dur = cuts_per_10s(a.our_video)
@@ -208,6 +223,9 @@ def main(argv=None):
         "score_0_100": sc,
         "score_rule": "share of look numbers inside the 15 reels' p10-p90 band (style_spec reels_2026_12), partial credit up to one band width outside",
         "score_detail": det,
+        "match_0_100": mt,
+        "match_rule": "closeness to the matched reel frame: per look number 1 - |ours - reel| / reels' p10-p90 width (floor 0), averaged",
+        "match_points": mpts,
         "metrics": {"ours": {k: v for k, v in mo.items() if "hist" not in k}, "reel": {k: v for k, v in mr.items() if "hist" not in k}},
         "deltas_ours_minus_reel": deltas,
         "hist_l1": {"luma": hist_l1(mo["luma_hist16"], mr["luma_hist16"]), "sat": hist_l1(mo["sat_hist16"], mr["sat_hist16"])},
@@ -217,20 +235,20 @@ def main(argv=None):
     (out / f"{name}.json").write_text(json.dumps(rep, indent=1))
     lines = [
         f"# compare {name}",
-        f"ours `{a.ours}` vs reel `{ref_at}` ({how}); score **{sc}** / 100",
+        f"ours `{a.ours}` vs reel `{ref_at}` ({how}); band score **{sc}** / 100 (inside the 15 reels' range), match **{mt}** / 100 (close to this frame)",
         "",
-        "| metric | ours | reel | delta | reels p10-p90 | points |",
-        "|---|---|---|---|---|---|",
+        "| metric | ours | reel | delta | reels p10-p90 | band points | match points |",
+        "|---|---|---|---|---|---|---|",
     ]
     for k in [*SCORED, "warm_cool", "value_mean", "luma_p05", "luma_p95", "sat_p90"]:
         if k in deltas:
             b = det.get(k)
             lines.append(
-                f"| {k} | {mo[k]} | {mr[k]} | {deltas[k]:+g} | {f'{b["reel_p10"][0]}-{b["reel_p90"][0]}' if b else '-'} | {b['points'] if b else '-'} |"
+                f"| {k} | {mo[k]} | {mr[k]} | {deltas[k]:+g} | {f'{b["reel_p10"][0]}-{b["reel_p90"][0]}' if b else '-'} | {b['points'] if b else '-'} | {mpts.get(k, '-')} |"
             )
     lines += ["", f"histogram L1 (0 same, 1 disjoint): luma {rep['hist_l1']['luma']}, saturation {rep['hist_l1']['sat']}", f"video: {json.dumps(video)}"]
     (out / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"compare_ref: score {sc} vs {ref_at} -> {out / (name + '.md')}")
+    print(f"compare_ref: band score {sc}, match {mt} vs {ref_at} -> {out / (name + '.md')}")
     return rep
 
 
