@@ -5435,12 +5435,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261211-005526-en-how-a-coffee-chain-holds-you",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-11T02:40+05:30",
       "slot": "2026-12-11 04:48",
       "ig_media_id": "18117633601896425",
       "ig_link": "https://www.instagram.com/reel/DgyUdidvtaX/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "l6w887QdxdQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T05:38+05:30"
     },
     {
       "id": "20261211-024335-en-executive-order-6102-the-193",

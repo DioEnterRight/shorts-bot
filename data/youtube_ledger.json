@@ -889,6 +889,12 @@
       "video_id": "13J_es0MjfU",
       "local_id": "20261210-213930-en-bank-toasters-and-regulation",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T00:08:03+00:00",
+      "video_id": "l6w887QdxdQ",
+      "local_id": "20261211-005526-en-how-a-coffee-chain-holds-you",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1383,6 +1389,10 @@
     {
       "ts": "2026-12-10T21:55:03+00:00",
       "local_id": "20261210-213930-en-bank-toasters-and-regulation"
+    },
+    {
+      "ts": "2026-12-11T00:08:03+00:00",
+      "local_id": "20261211-005526-en-how-a-coffee-chain-holds-you"
     }
   ],
   "attempts": [
@@ -2000,6 +2010,11 @@
       "ts": "2026-12-10T21:55:03+00:00",
       "local_id": "20261210-213930-en-bank-toasters-and-regulation",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T00:08:03+00:00",
+      "local_id": "20261211-005526-en-how-a-coffee-chain-holds-you",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2280,5 +2295,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-10T23:55:29+00:00"
+  "last_reconcile": "2026-12-11T00:08:03+00:00"
 }
