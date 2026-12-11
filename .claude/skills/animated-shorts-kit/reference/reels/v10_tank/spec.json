@@ -2700,8 +2700,8 @@
    "seen_t": [
     1.0
    ],
-   "size_vs_person": 1.9,
-   "size_basis": "at 1.0: hull ~420 px vs the mechanic in front ~220 px (he is nearer: overstated)",
+   "size_vs_person": null,
+   "size_basis": "the mechanic stands well in front of the hull: no person at the same depth",
    "moving_parts": [
     "open turret ring"
    ],
@@ -2962,10 +2962,10 @@
    "basis": "measured"
   },
   {
-   "t": 0.0,
+   "t": 33.33,
    "kind": "one camera",
-   "note": "no hard cut in 68 s: only relights, a whip and a veil",
-   "basis": "measured"
+   "note": "0 ffmpeg scene changes in 68 s; the one detector cut (33.33) is a relight on the same camera",
+   "basis": "seen"
   }
  ],
  "music": {

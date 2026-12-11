@@ -519,13 +519,13 @@
     1.32,
     30.42
    ],
-   "size_vs_person": 0.45,
-   "size_basis": "at 52.33: bomb body ~60 px tall (sheet tile) vs the men behind it ~130 px",
+   "size_vs_person": null,
+   "size_basis": "the men stand behind the bomb: no person at the same depth",
    "moving_parts": [
     "hook cable",
     "parachute"
    ],
-   "basis": "estimated"
+   "basis": "seen"
   },
   {
    "what": "wooden fishing boat with a mast, blue and white hull",

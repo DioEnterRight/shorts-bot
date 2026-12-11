@@ -1344,7 +1344,7 @@
     12,
     "v01@55.3"
    ],
-   "n": 65
+   "n": 62
   },
   "model_size_vs_person_samples": [
    [
@@ -1384,18 +1384,8 @@
    ],
    [
     0.45,
-    "v07@43.92",
-    "red hatchback car"
-   ],
-   [
-    0.45,
     "v10@39.68",
     "tank road wheels (stacked piles, numbered, some cracked and glowing)"
-   ],
-   [
-    0.45,
-    "v14@52.33",
-    "nuclear bomb (green casing, yellow bands, radiation emblem, tail fins)"
    ],
    [
     0.5,
@@ -1566,11 +1556,6 @@
     1.8,
     "v15@28.05",
     "wooden lab door with a glowing window and a door plate"
-   ],
-   [
-    1.9,
-    "v10@1",
-    "turretless tank hull with an open turret ring"
    ],
    [
     2.0,

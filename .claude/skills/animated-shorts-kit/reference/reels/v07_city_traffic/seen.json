@@ -464,8 +464,8 @@
     43.92,
     37.97
    ],
-   "size_vs_person": 0.45,
-   "size_basis": "at 43.92: car ~195 px tall vs the old woman ~465 px (she stands nearer the camera: understated)",
+   "size_vs_person": null,
+   "size_basis": "no person at the same depth (at 43.92 the woman stands well in front of the car)",
    "moving_parts": [
     "wheels",
     "door",
