@@ -8,6 +8,20 @@ Every model is real, not a facade:
 - **Animation**: every model moves the way the real thing moves: wheels and tracks roll when it drives, a turret yaws
   and a barrel pitches when it aims, propellers and rotors spin, doors swing.
 
+## Real-object checklist per family (5th prompt, 2026-12-11)
+
+| family | parts every model of that kind gets | inside |
+|---|---|---|
+| rail | wheels (spin, group wheel) incl. drivers + pony truck; side rods ride the crank (nested counter-spin, see gen_rail.py); bogies (turn); couplers (turn); doors (hinge); coach lower sashes (slide); cab regulator + reverser (turn), fire door, smokebox door, bell; tender filler + tool box lids | cab backhead + gauges + seats; coach saloon (benches, runner, lamps, stove) |
+| air | props / rotors (spin, group prop / rotor, value = turns); wheels (spin, group wheel); ailerons, elevator, rudder (turn, cut from the wing at a hinge station); canopy / doors / hatches (hinge or slide) | cockpit seat + stick + panel; cabin seats behind doors |
+| sea | oars (turn, nested lift), rudder (turn), props (spin), hatches (hinge), turrets + barrels (turn) | cabin / wheelhouse behind its door |
+| street / things | the part that moves on the real thing: drawers (slide), lids / doors / flaps (hinge), knobs, levers, dials (turn), wheels (spin), screens (hinge) | a shelf, a drawer box, a cabinet back behind every door |
+
+A helper that makes its own `lib.Bm()` may run inside a part block: `Bm.obj()` there tags the object with the block
+(lib.py), so `lib.driver_wheel`, `car_wheel` etc. can be wrapped as they are. `bench/posecam.sh` renders a GLB posed
+per entry from one fixed camera (rods, props, rudders, sashes judged in place); `REMOTION_LINEUP_PERSON=<cast id>` puts
+a character beside the model in `posestrip.sh` (mini scene: real size next to a person).
+
 ## How a generator makes a part (blender/lib.py)
 
 ```python

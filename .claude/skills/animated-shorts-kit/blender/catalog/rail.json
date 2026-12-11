@@ -8,8 +8,160 @@
    3.66,
    2.4
   ],
-  "tris": 51326,
-  "kb": 609.7,
+  "tris": 54866,
+  "kb": 715.3,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "door_fire",
+    "kind": "hinge",
+    "group": "door_fire",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "reverser",
+    "kind": "turn",
+    "group": "reverser",
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_r2"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_l2"
+   },
+   {
+    "name": "bogie",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   }
+  ],
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -36,8 +188,153 @@
    2.56,
    2.09
   ],
-  "tris": 46758,
-  "kb": 713.9,
+  "tris": 46890,
+  "kb": 762.4,
+  "parts": [
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lid_r",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "lid_l",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "tender",
   "words": [
    "tender",
@@ -63,8 +360,160 @@
    3.66,
    2.4
   ],
-  "tris": 51326,
-  "kb": 609.7,
+  "tris": 54866,
+  "kb": 715.3,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "door_fire",
+    "kind": "hinge",
+    "group": "door_fire",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "reverser",
+    "kind": "turn",
+    "group": "reverser",
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_r2"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_l2"
+   },
+   {
+    "name": "bogie",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   }
+  ],
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -91,8 +540,153 @@
    2.56,
    2.09
   ],
-  "tris": 47966,
-  "kb": 727.0,
+  "tris": 48098,
+  "kb": 775.5,
+  "parts": [
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lid_r",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "lid_l",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "tender",
   "words": [
    "tender",
@@ -118,8 +712,160 @@
    3.66,
    2.4
   ],
-  "tris": 51694,
-  "kb": 613.5,
+  "tris": 55234,
+  "kb": 718.9,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "door_fire",
+    "kind": "hinge",
+    "group": "door_fire",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "reverser",
+    "kind": "turn",
+    "group": "reverser",
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_r2"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_l2"
+   },
+   {
+    "name": "bogie",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   }
+  ],
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -145,8 +891,153 @@
    2.56,
    2.09
   ],
-  "tris": 47006,
-  "kb": 716.6,
+  "tris": 47138,
+  "kb": 765.0,
+  "parts": [
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lid_r",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "lid_l",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "tender",
   "words": [
    "tender",
@@ -171,8 +1062,160 @@
    3.66,
    2.4
   ],
-  "tris": 55250,
-  "kb": 654.4,
+  "tris": 58790,
+  "kb": 760.0,
+  "parts": [
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "bell",
+    "kind": "turn",
+    "group": "bell",
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "name": "door_fire",
+    "kind": "hinge",
+    "group": "door_fire",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lever",
+    "kind": "turn",
+    "group": "lever",
+    "range": [
+     0,
+     50
+    ]
+   },
+   {
+    "name": "reverser",
+    "kind": "turn",
+    "group": "reverser",
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_r",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_r2"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "rod_l",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "wheel_l2"
+   },
+   {
+    "name": "bogie",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie"
+   }
+  ],
   "thing": "locomotive",
   "words": [
    "locomotive",
@@ -199,8 +1242,153 @@
    2.56,
    2.2
   ],
-  "tris": 56910,
-  "kb": 793.8,
+  "tris": 57042,
+  "kb": 848.7,
+  "parts": [
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "lid",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "lid_r",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "lid_l",
+    "kind": "hinge",
+    "group": "lid",
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "tender",
   "words": [
    "tender",
@@ -226,8 +1414,306 @@
    3.6,
    2.36
   ],
-  "tris": 46902,
-  "kb": 576.2,
+  "tris": 50742,
+  "kb": 734.3,
+  "parts": [
+   {
+    "name": "window_r1",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r2",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r3",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r4",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r5",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r6",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r7",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r8",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r9",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l1",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l2",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l3",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l4",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l5",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l6",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l7",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l8",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l9",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "door_b",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_f",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "coach",
   "words": [
    "coach",
@@ -254,8 +1740,306 @@
    3.6,
    2.36
   ],
-  "tris": 46070,
-  "kb": 568.7,
+  "tris": 49910,
+  "kb": 726.5,
+  "parts": [
+   {
+    "name": "window_r1",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r2",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r3",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r4",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r5",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r6",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r7",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r8",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_r9",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l1",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l2",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l3",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l4",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l5",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l6",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l7",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l8",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "window_l9",
+    "kind": "slide",
+    "group": "window",
+    "range": [
+     0,
+     0.17
+    ]
+   },
+   {
+    "name": "door_b",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_f",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "coach",
   "words": [
    "coach",
@@ -281,8 +2065,144 @@
    3.6,
    2.36
   ],
-  "tris": 48678,
-  "kb": 603.9,
+  "tris": 52518,
+  "kb": 733.8,
+  "parts": [
+   {
+    "name": "door_b",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "door_f",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     95
+    ]
+   },
+   {
+    "name": "coupler_b",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "coupler_f",
+    "kind": "turn",
+    "group": "coupler",
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "name": "bogie_b",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l1",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_r2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "wheel_l2",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_b"
+   },
+   {
+    "name": "bogie_f",
+    "kind": "turn",
+    "group": "bogie",
+    "range": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "wheel_r3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l3",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_r4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   },
+   {
+    "name": "wheel_l4",
+    "kind": "spin",
+    "group": "wheel",
+    "range": [
+     0.0,
+     90.0
+    ],
+    "parent": "bogie_f"
+   }
+  ],
   "thing": "coach",
   "words": [
    "coach",

@@ -275,12 +275,25 @@ def loco(v):
     P.append(lib.cyl(BR + 0.05, 0.95, (3.3, 0, BZ), smoke, rot=R90, seg=48, bevel=0.02))
     P.append(ring_x(2.88, BZ, BR + 0.055, 44, 0.02, smoke))
     P.append(ring_x(3.72, BZ, BR + 0.055, 44, 0.02, smoke))
-    P.append(lib.lathe([(0.6, 0), (0.6, 0.03), (0.57, 0.07), (0.45, 0.12), (0.2, 0.14), (0, 0.145)], (3.77, 0, BZ), smoke, seg=48, rot=R90))
-    P.append(lib.torus(0.6, 0.02, (3.79, 0, BZ), trim, rot=R90, seg=48, mseg=6))
-    for z in (0.28, -0.28):
-        P.append(lib.box((0.03, 0.75, 0.06), (3.93, 0.18, BZ + z), black, 0.01))
-    P.append(lib.lathe([(0.07, 0), (0.06, 0.05), (0.03, 0.09), (0, 0.1)], (3.92, 0, BZ), trim, seg=20, rot=R90))
-    P.append(lib.box((0.025, 0.42, 0.16), (3.93, 0, BZ - 0.38), trim, 0.02))
+    # inside the smokebox: front tube sheet with flue ends + the petticoat pipe (seen when the door opens)
+    P.append(lib.cyl(0.58, 0.02, (3.765, 0, BZ), M("#2a2725", 0.9), rot=R90, seg=40, bevel=0))
+    b = lib.Bm()
+    flue = M("#0a0a0b", 0.95)
+    for iy in range(-3, 4):
+        for iz in range(-3, 3):
+            if iy * iy + (iz + 0.5) ** 2 < 10:
+                b.cone((3.776, iy * 0.11, BZ - 0.12 + iz * 0.1), 0.035, 0.035, 0.006, flue, seg=10, rot=R90)
+    P.append(b.obj("flues"))
+    P.append(lib.cyl(0.16, 0.3, (3.6, 0, BZ + 0.26), M("#1a1918", 0.8), seg=20, bevel=0))
+    # door: dished plate, gold ring, two hinge straps toward the hinge side (+Y), dart handle, number plate; hinge
+    # part 'door' about the vertical line at y +0.6, swings out to +X (0 shut .. 1 open 100 deg)
+    with lib.part("door", pivot=(3.79, 0.6, BZ), axis=(0, 0, 1), lo=0, hi=100):
+        P.append(lib.lathe([(0.6, 0), (0.6, 0.03), (0.57, 0.07), (0.45, 0.12), (0.2, 0.14), (0, 0.145)], (3.77, 0, BZ), smoke, seg=48, rot=R90))
+        P.append(lib.torus(0.6, 0.02, (3.79, 0, BZ), trim, rot=R90, seg=48, mseg=6))
+        for z in (0.28, -0.28):
+            P.append(lib.box((0.03, 0.75, 0.06), (3.93, 0.18, BZ + z), black, 0.01))
+        P.append(lib.lathe([(0.07, 0), (0.06, 0.05), (0.03, 0.09), (0, 0.1)], (3.92, 0, BZ), trim, seg=20, rot=R90))
+        P.append(lib.box((0.025, 0.42, 0.16), (3.93, 0, BZ - 0.38), trim, 0.02))
     # ---- stack: tall, straight, flared cap with a gold ring, clear of the headlamp ----
     sz = BZ + BR - 0.04
     P.append(
@@ -315,15 +328,17 @@ def loco(v):
     for y in (-0.2, 0.2):
         P.append(lib.box((0.06, 0.05, 0.42), (bx, y, BZ + BR + 0.17), trim, 0.01))
     P.append(lib.box((0.08, 0.46, 0.05), (bx, 0, BZ + BR + 0.38), trim, 0.01))
-    P.append(
-        lib.lathe(
-            [(0.0, 0.38), (0.04, 0.37), (0.08, 0.33), (0.1, 0.24), (0.12, 0.13), (0.16, 0.05), (0.17, 0.0), (0.15, 0.0), (0.1, 0.1), (0.07, 0.3)],
-            (bx, 0, BZ + BR - 0.02),
-            trim,
-            seg=32,
-            cap=False,
+    with lib.part("bell", kind="turn", pivot=(bx, 0, BZ + BR + 0.36), axis=(0, 1, 0), lo=-30, hi=30):  # rings: swing it
+        P.append(
+            lib.lathe(
+                [(0.0, 0.38), (0.04, 0.37), (0.08, 0.33), (0.1, 0.24), (0.12, 0.13), (0.16, 0.05), (0.17, 0.0), (0.15, 0.0), (0.1, 0.1), (0.07, 0.3)],
+                (bx, 0, BZ + BR - 0.02),
+                trim,
+                seg=32,
+                cap=False,
+            )
         )
-    )
+        P.append(lib.sphere(0.035, (bx, 0, BZ + BR + 0.06), trim, 10, 6))  # clapper
     # ---- whistle ----
     P.append(lib.lathe([(0.04, 0), (0.04, 0.22), (0.06, 0.25), (0.06, 0.38), (0.035, 0.42), (0, 0.44)], (-0.6, 0, BZ + BR - 0.03), trim, seg=16))
     # ---- copper sand pipes: two parallel per side, from the sand-dome saddle down the boiler flank to the rail ahead
@@ -383,7 +398,38 @@ def loco(v):
     CX = (CXR + CXF) / 2
     wins = [(-2.3, 0.3, 2.05, 2.58), (-1.42, 0.3, 2.05, 2.58)]
     b = lib.Bm()
-    b.cube((CX, 0, (CZ + CT) / 2), (CXF - CXR - 0.12, 2 * CY - 0.3, CT - CZ - 0.08), inside)  # dark interior
+    # cab interior (seen through the open back and the arched openings): plank floor, dark lining on the walls and
+    # under the roof, the firebox backhead with a hinged fire door (part 'door_fire'), gauges, water glass, the
+    # regulator (part 'lever', pulled back = open) and the reverser (part 'reverser'), two seat boxes
+    planks = M("#5a3e28", 0.85)
+    b.cube((CX, 0, CZ + 0.02), (CXF - CXR - 0.1, 2 * CY - 0.12, 0.04), planks)
+    for s in (-1, 1):
+        b.cube((CX, s * (CY - 0.075), (CZ + CT) / 2), (CXF - CXR - 0.12, 0.012, CT - CZ - 0.1), inside)
+    b.cube((CX, 0, CT - 0.06), (CXF - CXR - 0.12, 2 * CY - 0.14, 0.012), inside)
+    b.cube((CXF - 0.075, 0, (CZ + CT) / 2), (0.012, 2 * CY - 0.14, CT - CZ - 0.1), inside)
+    for s in (-1, 1):
+        b.cube((-2.45, s * 0.6, CZ + 0.3), (0.42, 0.42, 0.56), frame)  # seat boxes
+        b.cube((-2.45, s * 0.6, CZ + 0.6), (0.44, 0.44, 0.04), planks)
+    P.append(b.obj("cabinside"))
+    bh = M("#1b1b1d", 0.6, 0.5)
+    P.append(lib.box((0.06, 1.2, 0.95), (-1.73, 0, 1.6), bh, 0.02))  # backhead plate on the firebox
+    P.append(lib.box((0.02, 0.36, 0.3), (-1.765, 0, 1.4), M("#ff7a2a", 0.5, emit="#ff5a14", strength=4.0), 0.0))  # fire
+    with lib.part("door_fire", pivot=(-1.78, 0.2, 1.4), axis=(0, 0, -1), lo=0, hi=110, group="door_fire"):
+        P.append(lib.box((0.04, 0.4, 0.34), (-1.78, 0, 1.4), M("#2c2b2a", 0.55, 0.6), 0.02))
+        P.append(lib.cyl(0.03, 0.08, (-1.82, -0.13, 1.4), trim, rot=RY, seg=10, bevel=0.004))
+    for gy in (-0.3, 0.3):  # pressure gauges: brass rims, white faces, black needles
+        P.append(lib.cyl(0.09, 0.05, (-1.78, gy, 1.93), trim, rot=(0, math.pi / 2, 0), seg=24, bevel=0.008))
+        P.append(lib.cyl(0.075, 0.01, (-1.81, gy, 1.93), M("#f2ead6", 0.5), rot=(0, math.pi / 2, 0), seg=24, bevel=0))
+        P.append(lib.box((0.006, 0.01, 0.06), (-1.817, gy + 0.01, 1.95), black, 0.0))
+    P.append(lib.cyl(0.02, 0.36, (-1.77, -0.48, 1.62), M("#9fc6d8", 0.08, 0.2), seg=10, bevel=0))  # water glass
+    with lib.part("lever", kind="turn", pivot=(-1.78, 0.05, 2.0), axis=(0, 1, 0), lo=0, hi=50):  # regulator
+        P.append(lib.rod((-1.78, 0.05, 2.0), (-1.82, 0.05, 1.68), 0.018, steel))
+        P.append(lib.cyl(0.03, 0.12, (-1.82, 0.05, 1.66), M("#3a2216", 0.7), rot=RX, seg=10, bevel=0.005))
+    with lib.part("reverser", kind="turn", pivot=(-1.9, 0.62, CZ + 0.05), axis=(0, 1, 0), lo=-25, hi=25):
+        P.append(lib.rod((-1.9, 0.62, CZ + 0.05), (-1.9, 0.62, CZ + 0.85), 0.02, steel))
+        P.append(lib.cyl(0.028, 0.1, (-1.9, 0.62, CZ + 0.88), trim, rot=RX, seg=10, bevel=0.004))
+    P.append(lib.box((0.2, 0.06, 0.08), (-1.9, 0.62, CZ + 0.06), frame, 0.01))  # quadrant
+    b = lib.Bm()
     for s in (-1, 1):  # rear posts (open back)
         b.cube((CXR + 0.03, s * (CY - 0.16), (CZ + CT) / 2), (0.06, 0.32, CT - CZ), cab)
     b.cube((CXR + 0.03, 0, CT - 0.21), (0.06, 2 * CY, 0.42), cab)  # rear header
@@ -458,25 +504,37 @@ def loco(v):
     P.append(box1((0.3, 0.14, 0.14), (3.92, 0, 0.98), black, 0.02))  # coupler
     P.append(lib.cyl(0.02, 0.2, (3.98, 0, 1.0), steel, seg=10, bevel=0))
     # ---- wheels: drivers with counterweights + truck wheels, rods ----
+    # Parts (blender/PARTS.md): drivers wheel_<l|r>1 (rear) / 2 (front), pony wheels 3 / 4, all spin (group wheel,
+    # radius = tread). The coupling rod, main rod and crank-pin caps of a side are part 'rod_<l|r>' nested in the front
+    # driver, spinning back by the same angle (axis -Y): the rods keep level and ride the crank circle (parallel
+    # motion). The crosshead stays on the guides; the main rod's front end orbits with the crank (no slide kind is
+    # driven by 'drive'), so it leaves the crosshead by up to the crank radius at half a turn.
     for y in (-0.8, 0.8):
-        for x, ph in ((-1.28, 0.0), (0.32, 0.0)):
-            P += lib.driver_wheel(0.66, 0.13, (x, y, 0.66), wheelm, black, trim, spokes=14, crank=ph + (0 if y > 0 else math.pi / 2))
-        for x in (2.35, 3.05):
-            P += car_wheel(0.31, 0.1, (x, y, 0.31), wheelm, black, trim, spokes=10, seg=32)
         s = 1 if y > 0 else -1
+        sd = "l" if y > 0 else "r"
         ph = 0 if y > 0 else math.pi / 2
-        cx0, cz0 = -1.28 + math.cos(ph) * 0.3, 0.66 + math.sin(ph) * 0.3
-        cx1 = 0.32 + math.cos(ph) * 0.3
-        yr = y + s * 0.17
-        P.append(lib.box((cx1 - cx0 + 0.2, 0.04, 0.1), ((cx0 + cx1) / 2, yr, cz0), steel, 0.02))  # coupling rod
-        P.append(lib.rod((cx1, yr + s * 0.04, cz0), (2.25, yr + s * 0.04, 1.0), 0.045, steel, square=True))  # main rod
-        for x in (cx0, cx1):
-            P.append(lib.cyl(0.07, 0.07, (x, yr + s * 0.07, cz0), trim, rot=(math.pi / 2, 0, 0), seg=16, bevel=0.01))
-        P.append(lib.box((0.22, 0.1, 0.16), (2.22, yr + s * 0.02, 1.0), steel, 0.02))  # crosshead
-    for x in (2.35, 3.05):  # truck axles + frame
-        P.append(lib.rod((x, -0.75, 0.31), (x, 0.75, 0.31), 0.04, black, seg=10))
-    for s in (-1, 1):
-        P.append(box1((1.05, 0.06, 0.12), (2.7, s * 0.6, 0.42), frame, 0.015))
+        for k, x in enumerate((-1.28, 0.32)):
+            with lib.part(f"wheel_{sd}{k + 1}", pivot=(x, y, 0.66), radius=0.66, **SPIN):
+                P += lib.driver_wheel(0.66, 0.13, (x, y, 0.66), wheelm, black, trim, spokes=14, crank=ph)
+                if k == 1:
+                    cx0, cz0 = -1.28 + math.cos(ph) * 0.3, 0.66 + math.sin(ph) * 0.3
+                    cx1 = 0.32 + math.cos(ph) * 0.3
+                    yr = y + s * 0.17
+                    with lib.part(f"rod_{sd}", kind="spin", pivot=(cx1, yr, cz0), axis=(0, -1, 0), radius=0.66, group="wheel"):
+                        P.append(lib.box((cx1 - cx0 + 0.2, 0.04, 0.1), ((cx0 + cx1) / 2, yr, cz0), steel, 0.02))  # coupling rod
+                        P.append(lib.rod((cx1, yr + s * 0.04, cz0), (2.25, yr + s * 0.04, 1.0), 0.045, steel, square=True))  # main rod
+                        for xx in (cx0, cx1):
+                            P.append(lib.cyl(0.07, 0.07, (xx, yr + s * 0.07, cz0), trim, rot=(math.pi / 2, 0, 0), seg=16, bevel=0.01))
+        P.append(lib.box((0.22, 0.1, 0.16), (2.22, y + s * 0.19, 1.0), steel, 0.02))  # crosshead
+    with lib.part("bogie", kind="turn", pivot=(2.7, 0, 0.42), axis=(0, 0, 1), lo=-12, hi=12):  # pony truck swivels
+        for y in (-0.8, 0.8):
+            for k, x in enumerate((2.35, 3.05)):
+                with lib.part(f"wheel_{'l' if y > 0 else 'r'}{k + 3}", pivot=(x, y, 0.31), radius=0.31, **SPIN):
+                    P += car_wheel(0.31, 0.1, (x, y, 0.31), wheelm, black, trim, spokes=10, seg=32)
+        for x in (2.35, 3.05):  # truck axles + frame
+            P.append(lib.rod((x, -0.75, 0.31), (x, 0.75, 0.31), 0.04, black, seg=10))
+        for s in (-1, 1):
+            P.append(box1((1.05, 0.06, 0.12), (2.7, s * 0.6, 0.42), frame, 0.015))
     if v.get("snow"):
         snow = M("#eef3f8", 0.72)
         ice = M("#cfe4f2", 0.15, 0.0)
@@ -604,12 +662,19 @@ def journal_box(x, s, z, body, lid, hinge):
     return P
 
 
+SPIN = dict(kind="spin", axis=(0, 1, 0), group="wheel")  # rolls forward (+X) for a positive drive
+
+
 def wheelsets(tx, dx, r, paint, tyre, hub, iron, steel, disc):
+    """two wheelsets of a truck; every wheel is a spin part (group wheel, radius = tread on the rail), named
+    wheel_<l|r><1..4> rear to front over both trucks; axle, journal boxes and brake gear ride on the truck"""
     P = []
     lid, brass = lib.mat("#2b2d31", 0.5, 0.6), lib.mat("#8a6a3a", 0.45, 0.7)
     for wx in (tx - dx, tx + dx):
         for s in (-1, 1):
-            P += car_wheel(r, 0.1, (wx, s * 0.78, r), paint, tyre, hub, disc=disc, bolt=steel)
+            n = 2 * (tx > 0) + (wx > tx) + 1
+            with lib.part(f"wheel_{'l' if s > 0 else 'r'}{n}", pivot=(wx, s * 0.78, r), radius=r, **SPIN):
+                P += car_wheel(r, 0.1, (wx, s * 0.78, r), paint, tyre, hub, disc=disc, bolt=steel)
             P += journal_box(wx, s, r, iron, lid, brass)
         P.append(lib.rod((wx, -0.95, r), (wx, 0.95, r), 0.045, iron, seg=12))  # axle
         # brake shoe on the outer side of each wheel + brake beam across
@@ -743,7 +808,8 @@ def tender(v):
         P.append(rivets((-1.6, s * 0.955, 0.92), (1.6, s * 0.955, 0.92), 22, 0.022, frame, normal=(0, s, 0)))
         P.append(lib.box((0.12, 2.0, 0.3), (s * 1.76, 0, 0.9), red, 0.03))  # end beams
         P.append(rivets((s * 1.825, -0.85, 0.98), (s * 1.825, 0.85, 0.98), 9, 0.02, red, normal=(s, 0, 0)))
-        P += coupler(s * 1.8, s, 0.86, iron, steel)
+        with lib.part(f"coupler_{'f' if s > 0 else 'b'}", kind="turn", pivot=(s * 1.8, 0, 0.86), axis=(0, 0, 1), lo=-20, hi=20, group="coupler"):
+            P += coupler(s * 1.8, s, 0.86, iron, steel)
         for t in (-1, 1):  # stirrup steps
             sx, sy = s * 1.8, t * 0.92
             P.append(lib.rod((sx - 0.1, sy, 0.78), (sx - 0.1, sy, 0.44), 0.016, iron, square=True))
@@ -876,18 +942,25 @@ def tender(v):
     hx = -0.72
     P.append(lib.cyl(0.27, 0.1, (hx, 0, 2.07), body, seg=32, bevel=0.015))
     P.append(lib.rivet_ring((hx, 0, 2.07), "z", 0.272, 14, 0.016, body))
-    P.append(lib.lathe([(0.3, 0), (0.3, 0.025), (0.27, 0.05), (0.17, 0.08), (0, 0.09)], (hx, 0, 2.12), trim, seg=32))
+    P.append(lib.cyl(0.21, 0.012, (hx, 0, 2.117), M("#0d1a22", 0.1, 0.1), seg=28, bevel=0))  # the water under the lid
     P.append(lib.cyl(0.028, 0.22, (hx - 0.31, 0, 2.14), trim, rot=RY, seg=12, bevel=0.004))
-    o = lib.torus(0.05, 0.012, (hx + 0.24, 0, 2.18), trim, rot=RY, seg=14, mseg=5)
-    P.append(o)
+    with lib.part("lid", pivot=(hx - 0.31, 0, 2.14), axis=(0, -1, 0), lo=0, hi=110):  # filler lid lifts on its hinge
+        P.append(lib.lathe([(0.3, 0), (0.3, 0.025), (0.27, 0.05), (0.17, 0.08), (0, 0.09)], (hx, 0, 2.12), trim, seg=32))
+        P.append(lib.torus(0.05, 0.012, (hx + 0.24, 0, 2.18), trim, rot=RY, seg=14, mseg=5))
+        if v.get("snow"):  # the snow cap rides the lid
+            P.append(lib.sphere(0.3, (hx, 0, 2.2), M("#eef3f8", 0.72), 16, 8, scale=(1, 1, 0.25)))
     for s in (-1, 1):
         tx_, ty = -1.36, s * 0.58
         P.append(lib.box((0.42, 0.5, 0.25), (tx_, ty, 2.14), body, 0.03))
-        P.append(box1((0.46, 0.54, 0.05), (tx_, ty, 2.285), frame, 0.018))
+        P.append(box1((0.36, 0.44, 0.01), (tx_, ty, 2.262), M("#101113", 0.9), 0.0))  # the dark inside under the lid
         P.append(box1((0.44, 0.52, 0.02), (tx_, ty, 2.04), trim, 0.004))
         for hy in (-0.14, 0.14):
             P.append(box1((0.06, 0.05, 0.08), (tx_ - 0.22, ty + hy, 2.25), trim, 0.008))  # hinges
-        P.append(box1((0.04, 0.06, 0.1), (tx_ + 0.225, ty, 2.24), trim, 0.008))  # hasp
+        with lib.part(f"lid_{'l' if s > 0 else 'r'}", pivot=(tx_ - 0.23, ty, 2.285), axis=(0, -1, 0), lo=0, hi=105, group="lid"):
+            P.append(box1((0.46, 0.54, 0.05), (tx_, ty, 2.285), frame, 0.018))
+            P.append(box1((0.04, 0.06, 0.1), (tx_ + 0.225, ty, 2.24), trim, 0.008))  # hasp
+            if v.get("snow"):  # the snow cap rides the lid
+                P.append(lib.sphere(0.3, (tx_, ty, 2.31), M("#eef3f8", 0.72), 16, 8, scale=(0.82, 0.98, 0.22)))
     lx = X0 + 0.16
     P.append(box1((0.2, 0.2, 0.22), (lx, 0, 2.15), iron, 0.03))
     P.append(box1((0.24, 0.24, 0.03), (lx, 0, 2.275), trim, 0.008))
@@ -907,8 +980,9 @@ def tender(v):
         z = 1.14 + i * 0.16
         P.append(lib.rod((X0 - 0.11, ly - 0.15, z), (X0 - 0.11, ly + 0.15, z), 0.013, iron))
     # ---- trucks ----
-    for tx in (-1.05, 1.05):
-        P += archbar_truck(tx, mt)
+    for tx in (-1.05, 1.05):  # each truck swivels on its centre plate (turn part 'bogie_<b|f>', positive = nose left)
+        with lib.part(f"bogie_{'f' if tx > 0 else 'b'}", kind="turn", pivot=(tx, 0, 0.59), axis=(0, 0, 1), lo=-12, hi=12, group="bogie"):
+            P += archbar_truck(tx, mt)
     if v.get("snow"):
         sn, ice = M("#eef3f8", 0.72), M("#cfe4f2", 0.15)
         # soft blanket over the coal (dark lumps peek through), deck blanket inside the coping, rounded rim rolls
@@ -924,12 +998,10 @@ def tender(v):
                 b.uvs((s * 1.76, t * 0.98, 1.075), 0.05, sn, seg=10, rings=5)
                 b.cube((s * 1.8, t * 0.92, 0.47), (0.22, 0.12, 0.03), sn)
                 b.uvs((s * 1.8, t * 0.92, 0.47), 0.06, sn, seg=10, rings=5, scale=(1.8, 1.0, 0.4))
-            b.uvs((-1.36, s * 0.58, 2.31), 0.3, sn, seg=16, rings=8, scale=(0.82, 0.98, 0.22))  # tool box caps
             for tx in (-1.05, 1.05):  # truck tops
                 snow_rod(b, (tx - 0.53, s * 0.955, 0.5), (tx + 0.53, s * 0.955, 0.5), 0.032, sn, seg=10)
                 for ex in (tx - 0.53, tx + 0.53):
                     b.uvs((ex, s * 0.955, 0.5), 0.032, sn, seg=8, rings=4)
-        b.uvs((hx, 0, 2.2), 0.3, sn, seg=16, rings=8, scale=(1, 1, 0.25))  # hatch cap
         b.uvs((lx, 0, 2.29), 0.14, sn, seg=12, rings=6, scale=(1, 1, 0.35))  # lamp cap
         b.uvs((1.64, 0, 1.05), 0.12, sn, seg=14, rings=6, scale=(0.95, 7.2, 0.3))  # drift on the front deck
         P.append(b.obj("snowrolls"))
@@ -995,7 +1067,51 @@ def coach(c):
     P.append(box1((0.9, 0.7, 0.26), (0, 0, 0.72), iron, 0.03))
     P.append(box1((0.94, 0.74, 0.03), (0, 0, 0.86), bdark, 0.006))
     # ---- car body: box, planked wainscot, mouldings, gold pinstripes ----
-    P.append(lib.box((2 * BX, 2 * BW, Z1 - Z0), (0, 0, (Z0 + Z1) / 2), body, 0.04))
+    # hollow body: side walls, end walls with the door openings, floor and ceiling slabs (outside = the old box)
+    T, DW, DZ = 0.06, 0.33, 2.58  # wall thickness, half door width, door head
+    for s in (-1, 1):
+        P.append(lib.box((2 * BX, T, Z1 - Z0), (0, s * (BW - T / 2), (Z0 + Z1) / 2), body, 0.02))
+        for t in (-1, 1):  # end wall beside the door
+            P.append(lib.box((T, BW - T - DW, Z1 - Z0), (s * (BX - T / 2), t * (DW + (BW - T - DW) / 2), (Z0 + Z1) / 2), body, 0.01))
+        P.append(lib.box((T, 2 * DW, Z1 - DZ), (s * (BX - T / 2), 0, (DZ + Z1) / 2), body, 0.01))  # lintel
+    P.append(lib.box((2 * BX - 0.02, 2 * BW - 0.02, 0.05), (0, 0, Z0 + 0.025), body, 0.0))  # floor
+    P.append(lib.box((2 * BX - 0.02, 2 * BW - 0.02, 0.05), (0, 0, Z1 - 0.025), body, 0.0))  # ceiling slab
+    # saloon: varnished lining, cream ceiling, plank floor + red runner, walkover benches in red plush between the
+    # windows, inner window panes, two oil lamps (lit only in 'lit' variants), a stove in a corner
+    lining, ceil = M("#6e4126", 0.5, 0.05), M("#e6d9bb", 0.75)
+    plank, runner = M("#5e4029", 0.85), M("#7d1f1c", 0.92)
+    plush, bwood = M("#6a2219", 0.95), M("#4a2c18", 0.6)
+    IY, IF, IC = BW - T - 0.004, Z0 + 0.05, Z1 - 0.05  # inner wall face, floor top, ceiling underside
+    NW_IN, PITCH_IN = 9, 0.6  # the side windows (built below)
+    b = lib.Bm()
+    for s in (-1, 1):
+        b.cube((0, s * IY, (IF + IC) / 2), (2 * BX - 2 * T - 0.02, 0.006, IC - IF - 0.01), lining)
+        b.cube((0, s * (IY - 0.01), 1.87), (2 * BX - 2 * T - 0.02, 0.02, 0.05), bwood)  # inside belt moulding
+        for i in range(NW_IN):
+            x = (i - (NW_IN - 1) / 2) * PITCH_IN
+            b.cube((x, s * (IY - 0.005), 2.21), (0.34, 0.004, 0.5), lit if LIT else glass_hi)  # inner pane
+    b.cube((0, 0, IC - 0.004), (2 * BX - 2 * T - 0.02, 2 * IY - 0.01, 0.008), ceil)
+    b.cube((0, 0, IF + 0.004), (2 * BX - 2 * T - 0.02, 2 * IY - 0.01, 0.008), plank)
+    b.cube((0, 0, IF + 0.01), (2 * BX - 2 * T - 0.1, 0.5, 0.006), runner)
+    for i in range(NW_IN - 1):  # walkover benches between the windows, both sides of the aisle
+        x = (i - (NW_IN - 2) / 2) * PITCH_IN
+        if abs(x) > BX - 0.85:  # keep the end vestibules clear for the doors' swing
+            continue
+        for s in (-1, 1):
+            yc = s * (IY - 0.42)
+            b.cube((x, yc, IF + 0.42), (0.42, 0.78, 0.09), plush)  # seat cushion
+            b.cube((x - 0.17, yc, IF + 0.7), (0.07, 0.78, 0.42), plush)  # back
+            b.cube((x, yc, IF + 0.35), (0.4, 0.74, 0.05), bwood)  # seat frame
+            for dy in (-0.36, 0.36):
+                b.cube((x, yc + dy, IF + 0.18), (0.05, 0.04, 0.34), bwood)  # end standard
+                b.cube((x - 0.02, yc + dy, IF + 0.62), (0.3, 0.035, 0.03), bwood)  # arm rest
+    P.append(b.obj("saloon"))
+    for lx in (-1.2, 1.2):  # oil lamps hanging from the ceiling
+        P.append(lib.rod((lx, 0, IC), (lx, 0, IC - 0.22), 0.01, trim))
+        P.append(lib.lathe([(0.0, 0.0), (0.07, 0.02), (0.09, 0.08), (0.06, 0.16), (0.0, 0.18)], (lx, 0, IC - 0.42), lampm if LIT else glass_hi, seg=16))
+        P.append(lib.torus(0.09, 0.012, (lx, 0, IC - 0.34), trim, seg=16, mseg=4))
+    P.append(lib.cyl(0.16, 0.6, (BX - 0.45, -(IY - 0.25), IF + 0.3), iron, seg=18, bevel=0.02))  # stove
+    P.append(lib.cyl(0.05, IC - IF - 0.6, (BX - 0.45, -(IY - 0.25), (IF + 0.6 + IC) / 2), iron, seg=12, bevel=0))  # flue
     b = lib.Bm()
     for s in (-1, 1):  # board joints: matte dark shadow lines
         y = s * (BW + 0.002)
@@ -1004,12 +1120,23 @@ def coach(c):
             b.cube((x, y, 1.49), (0.018, 0.004, 0.66), groove)
             x += 0.11
     P.append(b.obj("planks"))
-    for z, h, k in ((1.07, 0.07, 0.06), (1.87, 0.07, 0.07), (2.6, 0.045, 0.05), (2.84, 0.06, 0.12)):
-        P.append(box1((2 * BX + k, 2 * BW + k, h), (0, 0, z), bdark, 0.012))  # sill, belt, top rail, cornice
+    for z, h, k in ((1.07, 0.07, 0.06), (1.87, 0.07, 0.07), (2.6, 0.045, 0.05), (2.84, 0.06, 0.12)):  # sill, belt, top rail, cornice
+        d = k / 2 + 0.03  # depth: k/2 proud of the wall + 0.03 into it
+        for s in (-1, 1):
+            P.append(box1((2 * BX + k, d, h), (0, s * (BW + k / 2 - d / 2), z), bdark, 0.012))
+            if z > DZ:  # over the door head: right across the end
+                P.append(box1((d, 2 * BW + k, h), (s * (BX + k / 2 - d / 2), 0, z), bdark, 0.012))
+            else:  # stops at the door posts
+                for t in (-1, 1):
+                    w = BW + k / 2 - DW - 0.02
+                    P.append(box1((d, w, h), (s * (BX + k / 2 - d / 2), t * (DW + 0.02 + w / 2), z), bdark, 0.012))
     for z in (1.815, 1.135):
-        P.append(box1((2 * BX - 0.08, 2 * BW + 0.02, 0.016), (0, 0, z), trim, 0.0))
+        for s in (-1, 1):
+            P.append(box1((2 * BX - 0.08, 0.04, 0.016), (0, s * (BW - 0.01), z), trim, 0.0))
     # ---- side windows: sash frames, meeting rail, sill + brackets, header; pilasters between ----
     NW, PITCH = 9, 0.6
+    # ---- side windows: the lower sash of each (day variants) is a slide part 'window_<l|r><n>' (group window) that
+    #      lifts 0.17 m in front of the upper sash; lit variants keep fixed glowing panes ----
     b = lib.Bm()
     for s in (-1, 1):
         yf = s * BW
@@ -1025,11 +1152,14 @@ def coach(c):
                     b.sector((px, yf + s * 0.012, 2.07), 0.004, 0.085, 0.0, math.pi, 0.006, seat, seg=10)
                     b.sector((px, yf + s * 0.012, 2.21), 0.004, 0.048, 0.0, 2 * math.pi, 0.006, seat, seg=14)
             else:
-                b.cube((x, yf + s * 0.004, 2.13), (0.36, 0.012, 0.35), glass_lo)
+                with lib.part(f"window_{'l' if s > 0 else 'r'}{i + 1}", kind="slide", axis=(0, 0, 1), lo=0, hi=0.17, group="window"):
+                    b.cube((x, yf + s * 0.03, 2.13), (0.34, 0.012, 0.35), glass_lo)  # proud of the fixed sash bars
+                    for z in (1.955, 2.3):
+                        b.cube((x, yf + s * 0.038, z), (0.34, 0.014, 0.035 if z != 2.3 else 0.028), sash)
                 b.cube((x, yf + s * 0.004, 2.395), (0.36, 0.012, 0.18), glass_hi)
             for dx in (-0.195, 0.195):
                 b.cube((x + dx, yf + s * 0.012, 2.22), (0.04, 0.022, 0.56), sash)
-            for z in (1.955, 2.485, 2.3):
+            for z in (1.955, 2.485, 2.3) if LIT else (2.485,):
                 b.cube((x, yf + s * 0.012, z), (0.38, 0.022, 0.035 if z != 2.3 else 0.028), sash)
             b.cube((x, yf + s * 0.016, 2.39), (0.012, 0.014, 0.17), sash)  # upper muntin
             for dx in (-0.15, 0.15):
@@ -1070,16 +1200,20 @@ def coach(c):
     b = lib.Bm()
     for s in (-1, 1):
         xf = s * BX
-        b.cube((xf + s * 0.01, 0, 1.8), (0.02, 0.66, 1.56), bdark)  # door
-        endpane(b, xf + s * 0.022, 0, 2.2, 0.36, 0.48, s)
-        for dz in (-0.255, 0.255):
-            b.cube((xf + s * 0.03, 0, 2.2 + dz), (0.02, 0.42, 0.035), sash)
-        for dy in (-0.195, 0.195):
-            b.cube((xf + s * 0.03, dy, 2.2), (0.02, 0.035, 0.54), sash)
-        b.cube((xf + s * 0.032, 0, 2.25), (0.02, 0.38, 0.028), sash)  # meeting rail
-        b.cube((xf + s * 0.034, 0, 2.355), (0.016, 0.016, 0.2), sash)  # upper muntin
-        for dz in (1.3, 1.65):
-            b.cube((xf + s * 0.026, 0, dz), (0.012, 0.44, 0.26), body)  # door panels
+        b.cube((xf + s * 0.01, 0, 1.055), (0.02, 0.66, 0.07), iron)  # threshold plate
+        with lib.part(f"door_{'f' if s > 0 else 'b'}", pivot=(xf, -0.32, 1.835), axis=(0, 0, s), lo=0, hi=95, group="door"):
+            b.cube((xf + s * 0.01, 0, 1.835), (0.02, 0.64, 1.46), bdark)  # door (1.105..2.565: clears floor and head)
+            endpane(b, xf + s * 0.022, 0, 2.2, 0.36, 0.48, s)
+            for dz in (-0.255, 0.255):
+                b.cube((xf + s * 0.03, 0, 2.2 + dz), (0.02, 0.42, 0.035), sash)
+            for dy in (-0.195, 0.195):
+                b.cube((xf + s * 0.03, dy, 2.2), (0.02, 0.035, 0.54), sash)
+            b.cube((xf + s * 0.032, 0, 2.25), (0.02, 0.38, 0.028), sash)  # meeting rail
+            b.cube((xf + s * 0.034, 0, 2.355), (0.016, 0.016, 0.2), sash)  # upper muntin
+            for dz in (1.3, 1.65):
+                b.cube((xf + s * 0.026, 0, dz), (0.012, 0.44, 0.26), body)  # door panels
+            P.append(lib.sphere(0.03, (xf + s * 0.05, 0.24, 1.72), trim, 12, 6))  # knob
+            P.append(lib.sphere(0.03, (xf - s * 0.01, 0.24, 1.72), trim, 12, 6))  # inside knob
         for t in (-1, 1):
             yc = t * 0.66
             endpane(b, xf + s * 0.006, yc, 2.2, 0.26, 0.46, s)
@@ -1088,7 +1222,6 @@ def coach(c):
             for dy in (-0.145, 0.145):
                 b.cube((xf + s * 0.016, yc + dy, 2.2), (0.02, 0.035, 0.52), sash)
             b.cube((xf + s * 0.018, yc, 2.25), (0.02, 0.28, 0.028), sash)  # meeting rail
-        P.append(lib.sphere(0.03, (xf + s * 0.05, 0.24, 1.72), trim, 12, 6))
         for t in (-1, 1):
             P.append(box1((0.32, 0.06, 0.035), (xf + s * 0.002, t * 0.66, 1.94), sash, 0.008))
             P.append(lib.rod((xf + s * 0.06, t * (BW + 0.03), 1.15), (xf + s * 0.06, t * (BW + 0.03), 2.35), 0.017, trim))
@@ -1113,7 +1246,8 @@ def coach(c):
         P.append(box1((0.13, 2.05, 0.02), (s * (PX1 + 0.02), 0, 0.96), trim, 0.0))
         for t in (-1, 1):
             P.append(box1((PX1 - PX0, 0.1, 0.16), (s * (PX0 + PX1) / 2, t * 0.95, 0.93), iron, 0.015))
-        P += coupler(s * (PX1 + 0.06), s, 0.86, iron, steel)
+        with lib.part(f"coupler_{'f' if s > 0 else 'b'}", kind="turn", pivot=(s * (PX1 + 0.06), 0, 0.86), axis=(0, 0, 1), lo=-20, hi=20, group="coupler"):
+            P += coupler(s * (PX1 + 0.06), s, 0.86, iron, steel)
         rx = s * (PX1 - 0.04)
         for t in (-1, 1):
             for y in (t * 0.97, t * 0.42):
@@ -1187,8 +1321,9 @@ def coach(c):
     for s in (-1, 1):
         P.append(box1((2 * BX + 0.3, 0.03, 0.03), (0, s * 1.15, 2.89), bdark, 0.006))  # rain gutter
     # ---- trucks ----
-    for tx in (-2.1, 2.1):
-        P += passenger_truck(tx, mt)
+    for tx in (-2.1, 2.1):  # each truck swivels on its centre plate (turn part 'bogie_<b|f>', positive = nose left)
+        with lib.part(f"bogie_{'f' if tx > 0 else 'b'}", kind="turn", pivot=(tx, 0, 0.67), axis=(0, 0, 1), lo=-12, hi=12, group="bogie"):
+            P += passenger_truck(tx, mt)
     return lib.join(P, "coach")
 
 
