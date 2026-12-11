@@ -943,6 +943,12 @@
       "video_id": "-TCDOG1VCw4",
       "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-11T23:32:58+00:00",
+      "video_id": "dcieoqL3BZE",
+      "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1473,6 +1479,10 @@
     {
       "ts": "2026-12-11T20:57:05+00:00",
       "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l"
+    },
+    {
+      "ts": "2026-12-11T23:32:58+00:00",
+      "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho"
     }
   ],
   "attempts": [
@@ -2135,6 +2145,11 @@
       "ts": "2026-12-11T20:57:05+00:00",
       "local_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-11T23:32:58+00:00",
+      "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2422,5 +2437,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T20:57:05+00:00"
+  "last_reconcile": "2026-12-11T23:32:58+00:00"
 }

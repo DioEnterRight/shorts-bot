@@ -1478,7 +1478,8 @@
       "ig_state": "posted",
       "yt_video_id": "8QLh_zhX_yY",
       "yt_state": "posted",
-      "published_at": "2026-11-28T02:30+05:30"
+      "published_at": "2026-11-28T02:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-013531-en-the-bank-that-printed-mistak",
@@ -1501,7 +1502,8 @@
       "ig_state": "posted",
       "yt_video_id": "7FsOjzUJMlk",
       "yt_state": "posted",
-      "published_at": "2026-11-28T03:30+05:30"
+      "published_at": "2026-11-28T03:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-033130-en-invoice-fraud",
@@ -1524,7 +1526,8 @@
       "ig_state": "posted",
       "yt_video_id": "yEoyLRrkY9s",
       "yt_state": "posted",
-      "published_at": "2026-11-28T04:31+05:30"
+      "published_at": "2026-11-28T04:31+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-043316-en-mental-accounting-and-pain-o",
@@ -5778,8 +5781,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261212-015448-en-the-bbc-spaghetti-harvest-ho",
-      "status": "queued",
-      "created": "2026-12-12T02:52+05:30"
+      "status": "published",
+      "created": "2026-12-12T02:52+05:30",
+      "slot": "2026-12-12 04:48",
+      "ig_media_id": "18135890818749638",
+      "ig_link": "https://www.instagram.com/reel/Dg06nxvKINA/",
+      "ig_state": "posted",
+      "yt_video_id": "dcieoqL3BZE",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T05:03+05:30"
     },
     {
       "id": "20261212-025448-en-why-pins-have-four-digits",
