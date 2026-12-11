@@ -5721,6 +5721,32 @@
       "yt_video_id": "Iry9rO2GLpg",
       "yt_state": "posted",
       "published_at": "2026-12-12T00:02+05:30"
+    },
+    {
+      "id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "title": "The Con Behind the Mona Lisa Theft",
+      "topic": "Valfierno and the six Mona Lisas",
+      "canonical_en": "The legend of Eduardo de Valfierno, who allegedly sold six forged Mona Lisas to buyers before the 1911 theft, so each buyer believed they had the real one",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "Six rich men each paid for the Mona Lisa, and none of them got it.",
+      "duration": 70.11,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261211-222430-en-valfierno-and-the-six-mona-l",
+      "status": "queued",
+      "created": "2026-12-12T00:43+05:30"
     }
   ],
   "version": 2,

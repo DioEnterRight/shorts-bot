@@ -2865,6 +2865,24 @@
       "video_id": "20261211-193241-en-why-coins-have-ridged-edges",
       "status": "produced",
       "created": "2026-12-11T22:22+05:30"
+    },
+    {
+      "canonical_en": "The legend of Eduardo de Valfierno, who allegedly sold six forged Mona Lisas to buyers before the 1911 theft, so each buyer believed they had the real one",
+      "question": "Did a con man arrange the Mona Lisa theft so he could sell fakes?",
+      "hook": "Six rich men each paid for the Mona Lisa, and none of them got it.",
+      "angle": "A legend told as legend: the theft was the proof that made every fake look real.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "status": "produced",
+      "created": "2026-12-12T00:43+05:30"
     }
   ],
   "backlog": [
@@ -3593,6 +3611,80 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-11T22:22+05:30"
+    },
+    {
+      "canonical_en": "The BBC's 1957 April Fools spaghetti harvest broadcast, after which viewers asked how to grow spaghetti trees",
+      "title": "The Day the BBC Grew Spaghetti",
+      "question": "How did a three-minute news clip make people try to grow pasta?",
+      "hook": "The BBC showed a family picking spaghetti from trees, and people believed it.",
+      "angle": "A story about crowd trust in a serious voice, and how the BBC's reported answer fed the joke.",
+      "why_care": "It shows how a calm voice and a nice picture can make anything feel true.",
+      "payoff": "The BBC reportedly told them to put a sprig of spaghetti in a tin of tomato sauce and hope for the best.",
+      "visual_moments": [
+        "A TV screen showing noodles hanging from branches",
+        "Living rooms full of families nodding at the news",
+        "Phone switchboard lighting up with calls"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Hoaxes People Believed",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (broadcast on 1 April 1957 on Panorama; the reply line is widely reported, so say 'reportedly')",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-12T00:43+05:30"
+    },
+    {
+      "canonical_en": "The 1950 Great Brink's robbery in Boston: thieves agreed to wait six years before spending the loot, and were caught days before the statute of limitations ran out",
+      "title": "The Heist They Had to Wait Six Years For",
+      "question": "How did a perfect robbery fall apart just before the deadline?",
+      "hook": "How do you steal over two million dollars and then wait six years to spend it?",
+      "angle": "Told as a countdown: one rule, wait, that made the plan clever and then killed it.",
+      "why_care": "It's a heist with no violence, and the twist is that patience was both the plan and the downfall.",
+      "payoff": "Most of the money was never found, so where is it now?",
+      "visual_moments": [
+        "Masked men in rubber Halloween masks sliding through a vault door",
+        "Calendar pages falling away year by year",
+        "A detective closing in on the last day before the deadline"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Heists That Almost Worked",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "suspense",
+        "ending": "open_question"
+      },
+      "research_basis": "evergreen (Jan 17, 1950 Brink's robbery, about $2.7 million; arrests came just before the 15-year/6-year limit window in Jan 1956; most of the cash was never recovered; keep violence out)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-12T00:43+05:30"
     }
   ]
 }
