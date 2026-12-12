@@ -21,6 +21,8 @@ import datetime as dt
 import json
 import math
 import subprocess
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,6 +38,13 @@ LEDGER = DATA / "render_hosts.json"
 
 class Preempted(Exception):
     """the host lost the chunk (interruptible GPU taken back, session killed); the chunk may be retried"""
+
+
+@dataclass
+class Rendered:
+    """a backend's result when it knows what the chunk really cost (quota hours, cold start included)"""
+    path: Path
+    used_h: float | None = None
 
 
 class HostUnavailable(Exception):
@@ -169,7 +178,7 @@ def render_video(job, backends, hosts=HOSTS, ledger=None, now=None, retries=2, j
     next host; HostUnavailable moves on at once. Returns (out path, host name)."""
     ledger = ledger or Ledger()
     now = now or dt.datetime.now(dt.UTC)
-    skip = set()
+    skip, lock = set(), threading.Lock()
     while True:
         host = pick_host(job["frames"], hosts, ledger, now, skip)
         if host is None:
@@ -179,23 +188,31 @@ def render_video(job, backends, hosts=HOSTS, ledger=None, now=None, retries=2, j
         if run is None:
             skip.add(host.name)
             continue
-        def one(chunk, host=host, run=run):
+        chunks = split(job["frames"], host.gpus)   # one chunk per GPU session; procs_per_gpu run inside it
+        est = host.quota_cost_h(job["frames"]) / len(chunks)
+
+        def one(chunk, host=host, run=run, est=est):
+            # every attempt is charged, a lost one too (credits were burned): the hours the backend reports
+            # (Rendered / Preempted.used_h), else the estimate for a whole chunk
             for attempt in range(retries + 1):
                 try:
-                    return run(job, chunk, host)
+                    r = run(job, chunk, host)
                 except Preempted as e:
+                    with lock:
+                        ledger.charge(host, getattr(e, "used_h", None) or est, now)
                     log(f"render_hosts: {host.name} chunk {chunk} preempted ({e}), try {attempt + 1}", "WARN")
                     if attempt == retries:
                         raise
+                    continue
+                with lock:
+                    ledger.charge(host, r.used_h if isinstance(r, Rendered) and r.used_h else est, now)
+                return r.path if isinstance(r, Rendered) else r
             return None
 
         try:
-            # one chunk per GPU session; the backend runs host.procs_per_gpu render processes inside it
-            chunks = split(job["frames"], host.gpus)
             with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
                 parts = list(pool.map(one, chunks))
             out = join(parts, job["out"], job["frames"])
-            ledger.charge(host, host.quota_cost_h(job["frames"]), now)
             return out, host.name
         except (Preempted, HostUnavailable) as e:
             log(f"render_hosts: {host.name} gave up on {job['id']} ({e}); next host", "WARN")
@@ -240,14 +257,17 @@ def modal_backend(job, chunk, host, ws=None, fn=None):
         except Exception as e:  # no modal package, no token, app not deployed
             raise HostUnavailable(f"modal: {type(e).__name__}") from e
     a, b = chunk
+    t = time.time()
     try:
         res = fn.remote(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
     except Exception as e:
-        raise Preempted(f"modal chunk {chunk}: {type(e).__name__}: {str(e)[:200]}") from e
+        lost = Preempted(f"modal chunk {chunk}: {type(e).__name__}: {str(e)[:200]}")
+        lost.used_h = (time.time() - t) / 3600 * host.gpu_h_per_session_h   # billed until it failed
+        raise lost from e
     out = Path(job["out"]).with_name(f"{Path(job['out']).stem}_c{a:05d}.mp4")
     out.write_bytes(res["mp4"])
     log(f"render_hosts: modal chunk {chunk} {res.get('seconds')} s, {res.get('renderer')}")
-    return out
+    return Rendered(out, (time.time() - t) / 3600 * host.gpu_h_per_session_h)   # wall incl. cold start
 
 
 BACKENDS = {"pc": pc_backend, "modal": modal_backend}
@@ -285,18 +305,40 @@ def table(rows, total):
 
 # ---------------------------------------------------------------- secrets
 
-SECRET_FILES = {"KAGGLE_API_TOKEN": Path.home() / ".kaggle" / "access_token"}
+def _file(path):
+    return lambda: Path(path).read_bytes() if Path(path).exists() else None
 
 
-def set_secrets(repo="DioEnterRight/shorts-bot", files=SECRET_FILES, runner=subprocess.run):
-    """each token file -> a GitHub Actions secret through gh's stdin; the value is never printed or logged"""
+def _modal(key, path=None):
+    """token_id / token_secret of the active profile in ~/.modal.toml"""
+    def get():
+        import tomllib
+        f = Path(path) if path else Path.home() / ".modal.toml"
+        if not f.exists():
+            return None
+        prof = tomllib.loads(f.read_text())
+        act = next((v for v in prof.values() if isinstance(v, dict) and v.get("active")), None) or \
+            next((v for v in prof.values() if isinstance(v, dict)), {})
+        v = act.get(key)
+        return v.encode() if v else None
+    return get
+
+
+SECRETS = {"KAGGLE_API_TOKEN": _file(Path.home() / ".kaggle" / "access_token"),
+           "MODAL_TOKEN_ID": _modal("token_id"), "MODAL_TOKEN_SECRET": _modal("token_secret")}
+
+
+def set_secrets(repo="DioEnterRight/shorts-bot", sources=SECRETS, names=None, runner=subprocess.run):
+    """token files -> GitHub Actions secrets through gh's stdin; the value is never printed, logged or put in argv"""
     done = []
-    for name, path in files.items():
-        if not Path(path).exists():
-            log(f"render_hosts: {name}: no token file", "WARN")
+    for name, get in sources.items():
+        if names and name not in names:
             continue
-        with open(path, "rb") as f:
-            runner(["gh", "secret", "set", name, "-R", repo], stdin=f, check=True, capture_output=True)
+        val = get()
+        if not val:
+            log(f"render_hosts: {name}: no token found", "WARN")
+            continue
+        runner(["gh", "secret", "set", name, "-R", repo], input=val, check=True, capture_output=True)
         done.append(name)
     return done
 
@@ -305,11 +347,12 @@ def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("cmd", choices=["capacity", "set-secrets"])
     a.add_argument("--seconds", type=int, default=60)
+    a.add_argument("--names", nargs="*", help="only these secrets (default: all found)")
     x = a.parse_args(argv)
     if x.cmd == "capacity":
         print(table(*capacity(seconds=x.seconds)))
     else:
-        print("secrets set:", ", ".join(set_secrets()) or "none")
+        print("secrets set:", ", ".join(set_secrets(names=x.names)) or "none")
 
 
 if __name__ == "__main__":

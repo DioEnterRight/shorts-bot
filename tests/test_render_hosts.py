@@ -88,7 +88,8 @@ def test_preempted_too_often_moves_to_next_host(tmp_path):
         raise rh.Preempted("gone")
     _, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"},
                                 {"kaggle": always, "modal": lambda j, c, h: "m"}, hosts(), led, NOW, join=fake_join)
-    assert name == "modal" and led.used(hosts()[0], NOW) == 0
+    k = hosts()[0]   # lost kaggle attempts are charged too: 2 chunks x 3 attempts x half a video's estimate
+    assert name == "modal" and led.used(k, NOW) == pytest.approx(3 * k.quota_cost_h(1800), abs=1e-3)
 
 
 def test_no_host_left_raises(tmp_path):
@@ -109,16 +110,38 @@ def test_capacity_counts_quota_and_wall_limit():
     assert total == sum(r["videos_month"] for r in rows)
 
 
-def test_set_secrets_reads_file_into_stdin_never_argv(tmp_path):
+def test_set_secrets_sends_values_by_stdin_never_argv(tmp_path):
     tok = tmp_path / "tok"
     tok.write_text("SECRET-VALUE")
+    toml = tmp_path / "modal.toml"
+    toml.write_text('[p1]\ntoken_id = "ak-ID"\ntoken_secret = "as-SEC"\nactive = true\n')
     seen = []
 
-    def runner(cmd, stdin, **kw):
-        seen.append((cmd, stdin.read()))
-    assert rh.set_secrets(files={"KAGGLE_API_TOKEN": tok, "MISSING": tmp_path / "no"}, runner=runner) == ["KAGGLE_API_TOKEN"]
-    cmd, data = seen[0]
-    assert data == b"SECRET-VALUE" and not any("SECRET-VALUE" in c for c in cmd)
+    def runner(cmd, input, **kw):
+        seen.append((cmd, input))
+    src = {"KAGGLE_API_TOKEN": rh._file(tok), "MISSING": rh._file(tmp_path / "no"),
+           "MODAL_TOKEN_ID": rh._modal("token_id", toml), "MODAL_TOKEN_SECRET": rh._modal("token_secret", toml)}
+    assert rh.set_secrets(sources=src, runner=runner) == ["KAGGLE_API_TOKEN", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET"]
+    assert [i for _, i in seen] == [b"SECRET-VALUE", b"ak-ID", b"as-SEC"]
+    assert not any(v in " ".join(c) for c, _ in seen for v in ("SECRET-VALUE", "ak-ID", "as-SEC"))
+    assert rh.set_secrets(sources=src, names=["MODAL_TOKEN_ID"], runner=runner) == ["MODAL_TOKEN_ID"]
+
+
+def test_every_attempt_is_charged_even_lost_ones(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    n = {"x": 0}
+
+    def flaky(job, ch, h):
+        if n["x"] == 0:
+            n["x"] = 1
+            e = rh.Preempted("lost")
+            e.used_h = 0.1
+            raise e
+        return rh.Rendered("c.mp4", 0.25)
+    hs = hosts(kaggle={"gpus": 1})
+    out, _ = rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"kaggle": flaky}, hs, led, NOW,
+                                join=fake_join)
+    assert out == ["c.mp4"] and led.used(hs[0], NOW) == pytest.approx(0.35)
 
 
 def test_final_settings_full_and_pc_backend_uses_them(tmp_path):
@@ -157,15 +180,16 @@ def test_modal_backend_sends_page_and_procs_and_maps_failures(tmp_path):
             got.update(page=page, a=a, b=b, tar=len(tar), procs=procs)
             return {"mp4": b"mp4", "seconds": 1, "renderer": ["NVIDIA"]}
     h = next(x for x in rh.HOSTS if x.name == "modal")
-    out = rh.modal_backend({"page": "episodes/e1/index.html", "out": str(tmp_path / "v.mp4")}, (0, 900), h, ws=tmp_path,
-                           fn=Fn())
-    assert out.read_bytes() == b"mp4" and got["procs"] == h.procs_per_gpu and got["tar"] > 0 and got["b"] == 900
+    r = rh.modal_backend({"page": "episodes/e1/index.html", "out": str(tmp_path / "v.mp4")}, (0, 900), h, ws=tmp_path,
+                         fn=Fn())
+    assert isinstance(r, rh.Rendered) and r.used_h is not None and r.path.read_bytes() == b"mp4" and got["procs"] == h.procs_per_gpu and got["tar"] > 0 and got["b"] == 900
 
     class Lost:
         def remote(self, *a):
             raise RuntimeError("container lost")
-    with pytest.raises(rh.Preempted):
+    with pytest.raises(rh.Preempted) as lost:
         rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "w.mp4")}, (0, 9), h, ws=tmp_path, fn=Lost())
+    assert lost.value.used_h is not None
 
 
 def test_capacity_from_measured_numbers_reaches_150():
