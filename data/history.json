@@ -1621,7 +1621,8 @@
       "ig_state": "posted",
       "yt_video_id": "YjLhm-8ExMM",
       "yt_state": "posted",
-      "published_at": "2026-11-28T10:09+05:30"
+      "published_at": "2026-11-28T10:09+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-093136-en-the-serum-run-hero",
@@ -1644,7 +1645,8 @@
       "ig_state": "posted",
       "yt_video_id": "T1J25sxlOh0",
       "yt_state": "posted",
-      "published_at": "2026-11-28T11:33+05:30"
+      "published_at": "2026-11-28T11:33+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-103702-en-the-schlitz-cost-cutting-col",
@@ -5883,8 +5885,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261212-075523-en-the-rule-of-72",
-      "status": "queued",
-      "created": "2026-12-12T10:31+05:30"
+      "status": "published",
+      "created": "2026-12-12T10:31+05:30",
+      "slot": "2026-12-12 12:00",
+      "ig_media_id": "18442875358145688",
+      "ig_link": "https://www.instagram.com/reel/Dg1qpaFOs-q/",
+      "ig_state": "posted",
+      "yt_video_id": "UdVO3lbylXk",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T12:02+05:30"
     }
   ],
   "version": 2,

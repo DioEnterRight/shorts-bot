@@ -961,6 +961,12 @@
       "video_id": "e6xb4DnL40M",
       "local_id": "20261212-045657-en-why-pawnshops-use-three-gold",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T06:32:34+00:00",
+      "video_id": "UdVO3lbylXk",
+      "local_id": "20261212-075523-en-the-rule-of-72",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1503,6 +1509,10 @@
     {
       "ts": "2026-12-12T04:09:25+00:00",
       "local_id": "20261212-045657-en-why-pawnshops-use-three-gold"
+    },
+    {
+      "ts": "2026-12-12T06:32:34+00:00",
+      "local_id": "20261212-075523-en-the-rule-of-72"
     }
   ],
   "attempts": [
@@ -2180,6 +2190,11 @@
       "ts": "2026-12-12T04:09:25+00:00",
       "local_id": "20261212-045657-en-why-pawnshops-use-three-gold",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T06:32:34+00:00",
+      "local_id": "20261212-075523-en-the-rule-of-72",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2467,5 +2482,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T04:09:25+00:00"
+  "last_reconcile": "2026-12-12T06:32:34+00:00"
 }
