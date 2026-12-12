@@ -144,3 +144,32 @@ def test_measured_hosts_meet_owner_limits():
     assert pc.usable() and pc.wall_h(1800) <= rh.WALL_LIMIT_H
     for h in rh.HOSTS:
         assert h.usable() or h.blocked       # a host is either measured or carries its blocker
+
+
+def test_modal_backend_sends_page_and_procs_and_maps_failures(tmp_path):
+    ep = tmp_path / "episodes" / "e1"
+    ep.mkdir(parents=True)
+    (ep / "index.html").write_text("x")
+    got = {}
+
+    class Fn:
+        def remote(self, page, a, b, tar, procs, fps):
+            got.update(page=page, a=a, b=b, tar=len(tar), procs=procs)
+            return {"mp4": b"mp4", "seconds": 1, "renderer": ["NVIDIA"]}
+    h = next(x for x in rh.HOSTS if x.name == "modal")
+    out = rh.modal_backend({"page": "episodes/e1/index.html", "out": str(tmp_path / "v.mp4")}, (0, 900), h, ws=tmp_path,
+                           fn=Fn())
+    assert out.read_bytes() == b"mp4" and got["procs"] == h.procs_per_gpu and got["tar"] > 0 and got["b"] == 900
+
+    class Lost:
+        def remote(self, *a):
+            raise RuntimeError("container lost")
+    with pytest.raises(rh.Preempted):
+        rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "w.mp4")}, (0, 9), h, ws=tmp_path, fn=Lost())
+
+
+def test_capacity_from_measured_numbers_reaches_150():
+    rows, total = rh.capacity()
+    by = {r["host"]: r for r in rows}
+    assert by["modal"]["wall_h"] <= rh.WALL_LIMIT_H and by["pc"]["wall_h"] <= rh.WALL_LIMIT_H
+    assert total >= 150

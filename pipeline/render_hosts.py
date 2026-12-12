@@ -21,6 +21,7 @@ import datetime as dt
 import json
 import math
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -72,6 +73,7 @@ class Host:
 
 
 # Owner's order. Numbers are the 12 Dec measurements (proof/2026-12-12_gpufarm/REPORT.md); None = not measured.
+# Lightning: its CLI login (official binary, github.com/Lightning-AI/sdk releases) waited 15 min for the owner's sign-in.
 # PC: GTX 1650 via render_gpu.mjs (--force_high_performance_gpu), 1 process (2 or 3 in parallel were slower),
 # 1.339 s/frame full final on the demo shot, ~55 s page load before the first frame. hours_per_day is the time the PC
 # is on and free for renders [A]: 150 videos/month at 60 s need about 3.5 h a day.
@@ -79,10 +81,14 @@ HOSTS = [
     Host("kaggle", gpus=2, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=30, period="week",
          blocked="Kaggle terms: personal non-commercial use only, AUP bans server farming and non-ML work; "
                  "and the account's sessions get no GPU and no internet (owner: phone verification)"),
-    Host("modal", gpus=1, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=50, period="month",
-         blocked="owner: Modal account + token (modal token new needs the owner's sign-in)"),
+    # Modal T4 (deployed app sz-render, sz/ours/gpu/modal_render.py): ANGLE Vulkan on the T4, 3 render processes per
+    # GPU = 1.105 s/frame each (0.374 s/frame per GPU; 1 process 0.769), ~110 s cold start + GPU test + page load.
+    # Quota: Starter credits USD 30/month [A: USD 5 without a card] / USD 0.86 per container hour (T4 0.54 + 4 CPU
+    # + 16 GiB, modal billing rates 12 Dec) = 34.9 h.
+    Host("modal", gpus=1, procs_per_gpu=3, s_per_frame=1.105, startup_s=110, quota_h=round(30 / 0.86, 1),
+         period="month"),
     Host("lightning", gpus=1, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=80, period="month",
-         preemptible=True, blocked="owner: Lightning account + token (lightning login needs the owner's sign-in)"),
+         preemptible=True, blocked="owner: Lightning account + token (lightning login needs the owner's sign-in); terms: free plan, commercial activity needs consent"),
     Host("pc", gpus=1, procs_per_gpu=1, s_per_frame=1.339, startup_s=60, quota_h=None, period="month",
          hours_per_day=4),
 ]
@@ -157,7 +163,8 @@ def concat(parts, out, expect_frames):
 
 
 def render_video(job, backends, hosts=HOSTS, ledger=None, now=None, retries=2, join=concat):
-    """job = {"id", "frames", "out"}; backends = {host name: callable(job, chunk (a, b), host) -> chunk file}.
+    """job = {"id", "frames", "out", "page"}; backends = {host name: callable(job, chunk (a, b), host) -> chunk file}.
+    The frames are split into one chunk per GPU of the host, rendered in parallel, joined in order.
     A Preempted chunk is retried on the same host up to `retries` times, then the whole remaining work moves to the
     next host; HostUnavailable moves on at once. Returns (out path, host name)."""
     ledger = ledger or Ledger()
@@ -172,17 +179,21 @@ def render_video(job, backends, hosts=HOSTS, ledger=None, now=None, retries=2, j
         if run is None:
             skip.add(host.name)
             continue
+        def one(chunk, host=host, run=run):
+            for attempt in range(retries + 1):
+                try:
+                    return run(job, chunk, host)
+                except Preempted as e:
+                    log(f"render_hosts: {host.name} chunk {chunk} preempted ({e}), try {attempt + 1}", "WARN")
+                    if attempt == retries:
+                        raise
+            return None
+
         try:
-            parts = []
-            for chunk in split(job["frames"], host.slots):
-                for attempt in range(retries + 1):
-                    try:
-                        parts.append(run(job, chunk, host))
-                        break
-                    except Preempted as e:
-                        log(f"render_hosts: {host.name} chunk {chunk} preempted ({e}), try {attempt + 1}", "WARN")
-                        if attempt == retries:
-                            raise
+            # one chunk per GPU session; the backend runs host.procs_per_gpu render processes inside it
+            chunks = split(job["frames"], host.gpus)
+            with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
+                parts = list(pool.map(one, chunks))
             out = join(parts, job["out"], job["frames"])
             ledger.charge(host, host.quota_cost_h(job["frames"]), now)
             return out, host.name
@@ -203,6 +214,43 @@ def pc_backend(job, chunk, host, ws=None, runner=subprocess.run):
     if res.returncode != 0:
         raise HostUnavailable(f"pc render {chunk} rc {res.returncode}: {(res.stderr or res.stdout)[-300:]}")
     return out
+
+
+def _page_tar(page, ws):
+    """the page's own folder (an episode under episodes/) as tar.gz bytes; the engine demo needs nothing"""
+    import io
+    import tarfile
+    rel = Path(page).parent
+    if rel.parts[:1] != ("episodes",):
+        return b""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        tf.add(Path(ws) / rel, arcname=rel.as_posix())
+    return buf.getvalue()
+
+
+def modal_backend(job, chunk, host, ws=None, fn=None):
+    """render frames [a, b) on one Modal T4 container (sz/ours/gpu/modal_render.py, deployed as app sz-render) with
+    host.procs_per_gpu processes; a lost container counts as preempted (retried), a missing deploy/token as unavailable"""
+    ws = Path(ws or ROOT / "sz" / "ws")
+    if fn is None:
+        try:
+            import modal
+            fn = modal.Function.from_name("sz-render", "render_chunk")
+        except Exception as e:  # no modal package, no token, app not deployed
+            raise HostUnavailable(f"modal: {type(e).__name__}") from e
+    a, b = chunk
+    try:
+        res = fn.remote(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
+    except Exception as e:
+        raise Preempted(f"modal chunk {chunk}: {type(e).__name__}: {str(e)[:200]}") from e
+    out = Path(job["out"]).with_name(f"{Path(job['out']).stem}_c{a:05d}.mp4")
+    out.write_bytes(res["mp4"])
+    log(f"render_hosts: modal chunk {chunk} {res.get('seconds')} s, {res.get('renderer')}")
+    return out
+
+
+BACKENDS = {"pc": pc_backend, "modal": modal_backend}
 
 
 # ---------------------------------------------------------------- capacity
