@@ -2937,6 +2937,24 @@
       "video_id": "20261212-045657-en-why-pawnshops-use-three-gold",
       "status": "produced",
       "created": "2026-12-12T06:52+05:30"
+    },
+    {
+      "canonical_en": "What does the rule of 72 show about how fast money doubles?",
+      "question": "How long does it take your money to double?",
+      "hook": "One number tells you when your money doubles.",
+      "angle": "Imagine you with one coin. Divide 72 by the interest rate to get the doubling time, shown as stacks of coins doubling in a row at different rates. It is a rule of thumb, and the video says so. It is an explanation, not advice to buy anything.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-075523-en-the-rule-of-72",
+      "status": "produced",
+      "created": "2026-12-12T10:31+05:30"
     }
   ],
   "backlog": [
@@ -3554,43 +3572,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "What does the rule of 72 show about how fast money doubles?",
-      "title": "The Number That Doubles Your Money",
-      "question": "How long does it take your money to double?",
-      "hook": "One number tells you when your money doubles.",
-      "angle": "Imagine you with one coin. Divide 72 by the interest rate to get the doubling time, shown as stacks of coins doubling in a row at different rates. It is a rule of thumb, and the video says so. It is an explanation, not advice to buy anything.",
-      "why_care": "It is a quick mental tool for loans and savings.",
-      "payoff": "At nine percent you wait eight years, and the same math makes debt double just as fast.",
-      "visual_moments": [
-        "A coin stack doubling again and again",
-        "Two stacks racing at different rates",
-        "A debt tower doubling next to a savings stack"
-      ],
-      "fact_status": "documented",
-      "category": "self_improvement",
-      "format": "explainer",
-      "series": "Money Math in One Minute",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "before_after",
-        "hook": "what_if_you",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-11T22:22+05:30"
     },
     {
       "canonical_en": "The 1950 Great Brink's robbery in Boston: thieves agreed to wait six years before spending the loot, and were caught days before the statute of limitations ran out",
