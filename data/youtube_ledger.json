@@ -985,6 +985,12 @@
       "video_id": "J7t6eskHnao",
       "local_id": "20261212-161552-en-free-samples-and-reciprocity",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T16:10:11+00:00",
+      "video_id": "I8Ps3_viZSo",
+      "local_id": "20261212-173530-en-check-posting-order-overdraf",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1543,6 +1549,10 @@
     {
       "ts": "2026-12-12T13:45:58+00:00",
       "local_id": "20261212-161552-en-free-samples-and-reciprocity"
+    },
+    {
+      "ts": "2026-12-12T16:10:11+00:00",
+      "local_id": "20261212-173530-en-check-posting-order-overdraf"
     }
   ],
   "attempts": [
@@ -2240,6 +2250,11 @@
       "ts": "2026-12-12T13:45:58+00:00",
       "local_id": "20261212-161552-en-free-samples-and-reciprocity",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T16:10:11+00:00",
+      "local_id": "20261212-173530-en-check-posting-order-overdraf",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2527,5 +2542,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T13:45:58+00:00"
+  "last_reconcile": "2026-12-12T16:10:11+00:00"
 }

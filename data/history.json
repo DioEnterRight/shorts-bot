@@ -1832,7 +1832,8 @@
       "ig_link": "https://www.instagram.com/reel/DgShB0HB-MI/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T20:25+05:30"
+      "published_at": "2026-11-28T20:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-194045-en-hotelling-s-law",
@@ -1854,7 +1855,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSnmuzTL3i/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T21:22+05:30"
+      "published_at": "2026-11-28T21:22+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-202725-en-grocery-store-music-trick",
@@ -5998,8 +6000,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261212-173530-en-check-posting-order-overdraf",
-      "status": "queued",
-      "created": "2026-12-12T19:01+05:30"
+      "status": "published",
+      "created": "2026-12-12T19:01+05:30",
+      "slot": "2026-12-12 21:36",
+      "ig_media_id": "18120191933519737",
+      "ig_link": "https://www.instagram.com/reel/Dg2svTSB3Jr/",
+      "ig_state": "posted",
+      "yt_video_id": "I8Ps3_viZSo",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T21:40+05:30"
     },
     {
       "id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
