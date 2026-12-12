@@ -3009,6 +3009,24 @@
       "video_id": "20261212-173530-en-check-posting-order-overdraf",
       "status": "produced",
       "created": "2026-12-12T19:01+05:30"
+    },
+    {
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
+      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "status": "produced",
+      "created": "2026-12-12T20:08+05:30"
     }
   ],
   "backlog": [
@@ -3341,63 +3359,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
-      "title": "Chai Patti Wali ☕",
-      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
-      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
-      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
-      "why_care": "Chai stalls throw away the leaves every day, and rooftop gardens have become common.",
-      "payoff": "जिसने कहा था 'कचरा बेचेगा', उसी के पैकेट में आज उसकी बालकनी का गुलाब खिला है।",
-      "visual_moments": [
-        "Pile of wet leaves behind a chai stall",
-        "Sun-drying on a sheet",
-        "Packets going to a nursery"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 500,
-            "unit": "packet",
-            "unit_price": 30,
-            "amount": 15000,
-            "seller": "hero",
-            "buyer": "nurseries and terrace gardeners"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "packets and labels"
-          }
-        ],
-        "net": 12000,
-        "context": []
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
     },
     {
       "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",

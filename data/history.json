@@ -6000,6 +6000,32 @@
       "tag": "vid-20261212-173530-en-check-posting-order-overdraf",
       "status": "queued",
       "created": "2026-12-12T19:01+05:30"
+    },
+    {
+      "id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "title": "Chai Patti Wali ☕",
+      "topic": "Used chai leaves sold as garden manure",
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "duration": 73.2,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "status": "queued",
+      "created": "2026-12-12T20:08+05:30"
     }
   ],
   "version": 2,
