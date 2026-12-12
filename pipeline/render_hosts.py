@@ -476,25 +476,26 @@ def capacity(hosts=None, seconds=60, days=30, film_class=None):
         hours = (h.hours_per_day or 0) * days if h.quota_h is None else \
             h.quota_h * CAP * (days / 7 if h.period == "week" else 1)
         n = int(hours // cost)
+        usd = round(cost * MODAL_RATE, 2) if h.name == "modal" else None
         rows.append({"host": h.name, "videos_month": n, "wall_h": round(h.wall_h(frames, film_class, k), 2),
-                     "containers": k, "cost_h": round(cost, 3), "note": ""})
+                     "containers": k, "cost_h": round(cost, 3), "usd": usd, "note": ""})
         total += n
     return rows, total
 
 
 def table(rows, total, title=""):
     out = ([f"**{title}**", ""] if title else []) + [
-        "| host | videos/month (<= 80 % quota) | containers / video | wall h / video | quota h / video | note |",
-        "|---|---|---|---|---|---|"]
+        "| host | videos/month (<= 80 % quota) | containers / video | wall h / video | quota h / video | USD / video | note |",
+        "|---|---|---|---|---|---|---|"]
     f = lambda v: "-" if v is None else v
     out += [f"| {r['host']} | {r['videos_month']} | {f(r['containers'])} | {f(r['wall_h'])} | {f(r['cost_h'])} | "
-            f"{r['note']} |" for r in rows]
-    out.append(f"| **total** | **{total}** | | | | target 150 |")
+            f"{f(r.get('usd'))} | {r['note']} |" for r in rows]
+    out.append(f"| **total** | **{total}** | | | | | owner: 2 a day |")
     return "\n".join(out)
 
 
 CASES = [("demo-like (the pack's demo shot)", "demo"), ("town-square-like (example film)", "town"),
-         ("golden-spike-like (example film, slices weighted by its sub-frame histogram)", "golden"),
+         ("golden-spike-like (heavy example film)", "golden"),
          ("worst case (golden-spike, every frame forced to 32 sub-frames)", "golden32")]
 
 

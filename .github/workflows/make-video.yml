@@ -108,9 +108,10 @@ jobs:
           python -m pipeline.fetch_models
 
       # The Segment Zero final render runs only on cloud GPUs (owner, 12 Dec: no PC in the daily loop):
-      # pipeline/render_hosts.py picks the host (Modal -> Lightning), splits the frames over containers, retries a lost
+      # pipeline/render_hosts.py renders on Modal (the only default host), splits the frames over containers, retries a lost
       # chunk, joins and charges the quota ledger. A test Make proves the path end to end with one chunk of the pack's
       # demo shot (30 frames, FULL final settings) on a Modal T4; its own ledger, so data/ never counts test credits.
+      # The credit guard (pipeline/modal_credits.py) reads Modal's own billing first and refuses at 80 % of the credit.
       - name: Cloud GPU render check (one chunk on Modal, test mode)
         if: env.TEST == 'true'
         env:
@@ -119,7 +120,7 @@ jobs:
         run: |
           pip install -q modal==1.7.0
           python -m pipeline.render_hosts render --page engine/index.html --class demo --frames 30 \
-            --out out/cloud_check/demo_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json"
+            --out out/cloud_check/demo_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json" --credits-ledger none
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames -of csv=p=0 out/cloud_check/demo_30f.mp4
 
       - name: Show me the cloud render check
