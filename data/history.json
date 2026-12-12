@@ -6137,6 +6137,32 @@
       "ig_media_id": "17887642650628307",
       "ig_link": "https://www.instagram.com/reel/Dg3eBArBuwx/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261213-031603-en-the-promise-printed-on-bankn",
+      "title": "The Promise Printed on Your Money",
+      "topic": "The promise printed on banknotes",
+      "canonical_en": "Why do Bank of England banknotes still say 'I promise to pay the bearer on demand the sum of'? What was the promise?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your banknote promises to pay you. It has been making that promise for centuries.",
+      "duration": 63.5,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "what_if",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261213-031603-en-the-promise-printed-on-bankn",
+      "status": "queued",
+      "created": "2026-12-13T05:07+05:30"
     }
   ],
   "version": 2,
