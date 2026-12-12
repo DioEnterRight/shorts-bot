@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: sz-cloud-render-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false   # repo rule: never cancel a running job (its Modal calls would be billed anyway)
 
 jobs:
   render:
