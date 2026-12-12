@@ -6131,12 +6131,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261213-020004-en-salad-oil-swindle-and-ira-ha",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-13T03:14+05:30",
       "slot": "2026-12-13 04:48",
       "ig_media_id": "17887642650628307",
       "ig_link": "https://www.instagram.com/reel/Dg3eBArBuwx/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "4W-n_NEC5T4",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T05:07+05:30"
     },
     {
       "id": "20261213-031603-en-the-promise-printed-on-bankn",
