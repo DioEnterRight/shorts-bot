@@ -2955,6 +2955,24 @@
       "video_id": "20261212-075523-en-the-rule-of-72",
       "status": "produced",
       "created": "2026-12-12T10:31+05:30"
+    },
+    {
+      "canonical_en": "Why do we call a dollar a buck?",
+      "question": "Why is a dollar called a buck?",
+      "hook": "A dollar is called a buck, and that comes from a deer.",
+      "angle": "On the frontier, deer skins were counted as money. The story follows a trader who is paid in skins and spends them at the general store.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "why_mechanism",
+        "hook": "conditional_promise",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "status": "produced",
+      "created": "2026-12-12T14:12+05:30"
     }
   ],
   "backlog": [
@@ -3609,6 +3627,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-12T00:43+05:30"
+    },
+    {
+      "canonical_en": "Why do some stores pay you to take a free sample when it seems to cost them money?",
+      "title": "Why the Free Sample Isn't Free",
+      "question": "Why does a free sample make you buy?",
+      "hook": "A man gave away a free cracker, and you owe him one.",
+      "angle": "The reciprocity effect is shown by a grocer who hands out a sample and a shopper who suddenly feels in debt. The Cialdini work is well documented, and the video should keep to how the mechanism works.",
+      "why_care": "The grocery store trick is one you can see in action this week.",
+      "payoff": "The cracker was free. The guilt wasn't.",
+      "visual_moments": [
+        "A shopper with a toothpick snack and a rising pile in the cart",
+        "A glowing invisible 'debt' cord linking shopper and grocer",
+        "A before-and-after cart"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Quirks of the Mind That Sell",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen. Cialdini's work on reciprocity, plus Regan's 1971 Coke experiment. It is similar in spirit to the earlier Wrigley free gum idea, so keep the framing focused on the guilt mechanism.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-12T14:12+05:30"
     }
   ]
 }

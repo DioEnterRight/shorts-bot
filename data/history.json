@@ -5894,6 +5894,32 @@
       "yt_video_id": "UdVO3lbylXk",
       "yt_state": "posted",
       "published_at": "2026-12-12T12:02+05:30"
+    },
+    {
+      "id": "20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "title": "The Animal Skin That Became Money",
+      "topic": "Why a dollar is called a buck",
+      "canonical_en": "Why do we call a dollar a buck?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "what_if",
+      "hook_line": "If you pay someone a buck, you're paying them a deer.",
+      "duration": 73.47,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "why_mechanism",
+        "hook": "conditional_promise",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "tag": "vid-20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "status": "queued",
+      "created": "2026-12-12T14:12+05:30"
     }
   ],
   "version": 2,
