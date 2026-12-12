@@ -15,12 +15,13 @@ Every SZ frame is a pure function of its time (RULES 10), so chunks may run anyw
 
 Cost model: MEASURED seconds per frame per GPU container (all its render processes together) for each film class
 the proof runs rendered at FULL final settings on that host: the pack's demo shot, the town-square example, the
-golden-spike example (its slices weighted by its own sub-frame histogram) and golden-spike with every frame forced to
-32 sub-frames (the worst case). Cost does not follow the sub-frame count alone (town-square at 13.4 sub-frames per
+golden-spike example (the heaviest real film measured) and golden-spike with every frame forced to 32 sub-frames
+(a stress bound, `STRESS` classes). Cost does not follow the sub-frame count alone (town-square at 13.4 sub-frames per
 frame renders far faster than golden-spike at 10.6), so the planner never extrapolates: a job names its class
-(`film_class`) when it is known, and without one it is planned as the worst measured class. Containers per video come
-from that class, so the wall limit holds for the worst case. Proof: C:/Users/Asus/shorts-bot-local/proof/
-2026-12-12_cloudfarm/REPORT.md.
+(`film_class`) when it is known, and without one it is planned as the heaviest real film (DEFAULT_CLASS). The stress
+bound is planned only when a job names it: on Modal it needs more than 10 T4s for 2.5 h and more than the per-video
+credit cap, so such a film is refused, not rendered slowly. Proof: C:/Users/Asus/shorts-bot-local/proof/
+2026-12-13_modal1c/REPORT.md (and 2026-12-12_cloudfarm).
 
 Spend guards (Modal): each call gets a timeout from its own estimate, only a lost container or connection is retried
 (a render error or a timeout fails at once), and a call still running when this process ends is cancelled (a dead
@@ -60,6 +61,8 @@ WALL_TARGET_H = 2.5          # owner (13 Dec): the fewest T4s that finish a vide
 PLAN_MARGIN = 1.2            # [A] plan with 20 % head-room on the measured s/frame, so a chunk planned at the limit
                              # still ends inside it and inside Modal's 3 h function timeout
 LEDGER = DATA / "render_hosts.json"
+DEFAULT_CLASS = "golden"     # a film with no measured class is planned as the heaviest real film measured
+STRESS = {"golden32", "demo32"}   # stress bounds (every frame forced to 32 sub-frames): planned only when named
 DEV_PC_ENV = "SZ_RENDER_DEV_PC"   # "1" = the PC may render too (dev / tests only, never the daily loop)
 
 
@@ -100,8 +103,10 @@ class Host:
         return not self.blocked and bool(self.spf)
 
     def s_frame(self, film_class=None):
-        """measured s/frame per container for a film class; unknown or None = the worst measured class"""
-        return self.spf.get(film_class) or max(self.spf.values())
+        """measured s/frame per container for a film class; unknown or None = the heaviest real film measured
+        (DEFAULT_CLASS), else the slowest class that is not a stress bound"""
+        real = [v for c, v in self.spf.items() if c not in STRESS] or list(self.spf.values())
+        return self.spf.get(film_class) or self.spf.get(DEFAULT_CLASS) or max(real)
 
     def wall_h(self, frames, film_class=None, k=1):
         """wall hours for one video on k containers: frames split over the containers, plus start-up"""
@@ -128,9 +133,10 @@ HOSTS = [
     # GPU idles at <= 20 %: the cost sits in Chrome's GPU process on the CPU, so more processes scale; 16 processes
     # broke WebGL programs on 12 Dec). s/frame per container at 8 processes, FULL final: demo 0.727 (139 frames),
     # town-square 0.789 (375), golden-spike = the heaviest measured slice until the whole-film run (gs 80-140: 8.793),
-    # golden-spike with every frame at 32 sub-frames = the worst case.
+    # golden-spike frames 380-396 with every frame at 32 sub-frames 81.2 (3 of 8 processes failed and were re-run
+    # alone: the stress bound as it really ran).
     # Quota: USD 30 credits a month (owner) / MODAL_RATE container hours; the credit guard checks Modal's own figure.
-    Host("modal", procs_per_gpu=8, spf={"demo": 0.727, "town": 0.789, "golden": 8.793, "golden32": 26.0},
+    Host("modal", procs_per_gpu=8, spf={"demo": 0.727, "town": 0.789, "golden": 8.793, "golden32": 81.2},
          startup_s=110, quota_h=round(MONTH_CREDIT_USD / MODAL_RATE, 1), period="month", max_sessions=10),
 ]
 # In code but off (owner, 13 Dec): never picked by the daily loop.

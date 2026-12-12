@@ -65,12 +65,14 @@ def test_fewest_containers_that_finish_in_2_5_h_with_margin():
     assert slow.sessions(1800) is None                      # 7.5 h even on 2 containers > 2.5 h limit
 
 
-def test_cost_per_measured_class_and_unknown_is_worst():
+def test_cost_per_measured_class_and_unknown_is_the_heaviest_real_film():
     h = rh.Host("m", procs_per_gpu=8, spf={"demo": 0.2, "golden": 5.0, "golden32": 20.0}, startup_s=0, quota_h=None,
                 max_sessions=10)
-    assert h.s_frame("demo") == 0.2 and h.s_frame("golden") == 5.0
-    assert h.s_frame(None) == 20.0 and h.s_frame("never-measured") == 20.0      # plan as the worst measured class
-    assert h.sessions(1800, "demo") == 1 and h.sessions(1800) > h.sessions(1800, "golden")
+    assert h.s_frame("demo") == 0.2 and h.s_frame("golden") == 5.0 and h.s_frame("golden32") == 20.0
+    assert h.s_frame(None) == 5.0 and h.s_frame("never-measured") == 5.0     # heaviest real film, not the stress bound
+    assert h.sessions(1800, "demo") == 1 and h.sessions(1800, "golden32") > h.sessions(1800)
+    other = rh.Host("m", procs_per_gpu=1, spf={"demo": 0.2, "town": 0.9, "demo32": 9.0}, startup_s=0, quota_h=None)
+    assert other.s_frame(None) == 0.9                                         # no golden: slowest non-stress class
 
 
 def test_blocked_unmeasured_and_too_slow_hosts_skipped(tmp_path):
@@ -212,10 +214,12 @@ def test_measured_hosts_carry_numbers_or_blocker():
     modal = rh.HOSTS[0]
     assert modal.name == "modal" and modal.usable()
     assert set(modal.spf) >= {"demo", "town", "golden", "golden32"} and all(v and v > 0 for v in modal.spf.values())
-    # the cloud alone keeps every class, worst case included, inside the owner's wall limit for a 60 s film
-    for cls in modal.spf:
-        k = modal.sessions(60 * rh.FPS, cls)
-        assert k is not None and modal.wall_h(60 * rh.FPS, cls, k) <= rh.WALL_LIMIT_H
+    # every real film class of a 45 s video (owner: 1,350 frames) finishes inside 2.5 h on Modal, unknown included
+    for cls in [c for c in modal.spf if c not in rh.STRESS] + [None]:
+        k = modal.sessions(45 * rh.FPS, cls)
+        assert k is not None and modal.wall_h(45 * rh.FPS, cls, k) * rh.PLAN_MARGIN <= rh.WALL_LIMIT_H
+    # the stress bound (every frame at 32 sub-frames) does not fit 10 T4s: refused, never planned by default
+    assert modal.sessions(45 * rh.FPS, "golden32") is None
 
 
 class FakeCall:
@@ -295,9 +299,9 @@ def test_cancel_live_cancels_calls_still_running():
 
 
 def test_chunk_timeout_follows_the_estimate():
-    h = rh.Host("m", procs_per_gpu=8, spf={"demo": 0.2, "golden32": 20.0}, startup_s=100, quota_h=None)
+    h = rh.Host("m", procs_per_gpu=8, spf={"demo": 0.2, "golden": 20.0, "golden32": 80.0}, startup_s=100, quota_h=None)
     assert rh.chunk_timeout_s(h, 100, "demo", 1) == 1200                    # floor 20 min
-    assert rh.chunk_timeout_s(h, 300, None, 1) == int(1.5 * (300 * 20 + 100))   # worst class when unknown
+    assert rh.chunk_timeout_s(h, 300, None, 1) == int(1.5 * (300 * 20 + 100))   # heaviest real film when unknown
     assert rh.chunk_timeout_s(h, 9000, None, 1) == 3 * 3600                 # Modal function cap
 
 
