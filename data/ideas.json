@@ -3063,6 +3063,24 @@
       "video_id": "20261212-232235-en-the-left-digit-effect-in-pri",
       "status": "produced",
       "created": "2026-12-13T01:58+05:30"
+    },
+    {
+      "canonical_en": "Why did Tino De Angelis's collapse also take down the brokerage firm Ira Haupt and Co. in 1963?",
+      "question": "How can a lie about oil bankrupt a stock brokerage?",
+      "hook": "A brokerage collapsed because of a lie about salad oil.",
+      "angle": "A second-order effect: the cartoon chain of dominoes from tank to lender to broker. Documented in the salad oil episode coverage; verify Haupt details.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "suspense",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-020004-en-salad-oil-swindle-and-ira-ha",
+      "status": "produced",
+      "created": "2026-12-13T03:14+05:30"
     }
   ],
   "backlog": [
@@ -3660,43 +3678,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-12T00:43+05:30"
-    },
-    {
-      "canonical_en": "Why did Tino De Angelis's collapse also take down the brokerage firm Ira Haupt and Co. in 1963?",
-      "title": "The Oil Lie That Sank a Wall Street Firm",
-      "question": "How can a lie about oil bankrupt a stock brokerage?",
-      "hook": "A brokerage collapsed because of a lie about salad oil.",
-      "angle": "A second-order effect: the cartoon chain of dominoes from tank to lender to broker. Documented in the salad oil episode coverage; verify Haupt details.",
-      "why_care": "A small lie spreads through a chain of trust.",
-      "payoff": "No one stole from the brokerage. They just trusted the same tank.",
-      "visual_moments": [
-        "Dominoes labeled tank, lender, broker",
-        "Brokerage doors closing",
-        "Ticker tape spilling onto the street"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Greatest Money Blowups",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "rise_and_fall",
-        "hook": "impossible_object",
-        "tone": "suspense",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "wikipedia.org salad oil swindle; verify Haupt specifics",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 7,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-12T21:08+05:30"
     }
   ]
 }

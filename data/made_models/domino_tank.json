@@ -1,0 +1,103 @@
+{
+ "id": "domino_tank",
+ "what": "domino TANK",
+ "words": [
+  "tank",
+  "domino",
+  "domino",
+  "tank"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "size": [
+    0.3,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#c9a227",
+   "rough": 0.8,
+   "metal": 0,
+   "part": "fall"
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.4,
+    0.06
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.02
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "color": "#8a8a8a",
+   "rough": 0.7,
+   "metal": 0,
+   "part": "fall"
+  },
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.12,
+    0.06
+   ],
+   "size": [
+    0.22,
+    0.05,
+    0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffffff",
+   "rough": 0.8,
+   "metal": 0,
+   "part": "fall"
+  }
+ ],
+ "parts": {
+  "fall": {
+   "kind": "hinge",
+   "pivot": [
+    0.15,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lo": -90.0,
+   "hi": 0.0,
+   "group": "fall",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  0.3,
+  0.6,
+  0.12
+ ]
+}
