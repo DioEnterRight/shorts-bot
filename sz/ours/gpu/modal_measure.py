@@ -48,11 +48,14 @@ def main():
         opts["memory"] = opts.pop("mem")
     if opts:
         fn = fn.with_options(**opts)
+    def one(c):   # each case is saved the moment it returns (a lost client keeps the finished ones)
+        r = run(fn, out, c)
+        (out / f"{r['case']}.json").write_text(json.dumps(r, indent=1))
+        print(json.dumps(r), flush=True)
+        return r
     with ThreadPoolExecutor(len(sys.argv) - 2) as pool:
-        res = list(pool.map(lambda c: run(fn, out, c), sys.argv[2:]))
+        res = list(pool.map(one, sys.argv[2:]))
     (out / "results.json").write_text(json.dumps(res, indent=1))
-    for r in res:
-        print(json.dumps(r))
 
 
 if __name__ == "__main__":

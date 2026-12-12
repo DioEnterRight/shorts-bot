@@ -118,7 +118,7 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           pip install -q modal==1.7.0
-          python -m pipeline.render_hosts render --page engine/index.html --frames 30 \
+          python -m pipeline.render_hosts render --page engine/index.html --class demo --frames 30 \
             --out out/cloud_check/demo_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames -of csv=p=0 out/cloud_check/demo_30f.mp4
 

@@ -10,25 +10,34 @@ the PC is a dev host only (SZ_RENDER_DEV_PC=1).
 
 Every SZ frame is a pure function of its time (RULES 10), so chunks may run anywhere in any order.
 
-Cost model: the engine's adaptive motion blur draws 6..32 sub-frames per frame (camera speed, film mbMin/mbMax,
-dissolves). s/frame per render process is MEASURED at 6 sub-frames (every demo frame) and at 32 (every frame forced to
-32: the worst case) and taken as linear in between (draw ~ sub-frames, capture ~ constant). A job may carry its mean
-sub-frames per frame (sz/ours/gpu/subframes.mjs counts them exactly without drawing); without it the measured mean of
-the real example films is used. Proof: C:/Users/Asus/shorts-bot-local/proof/2026-12-12_cloudfarm/REPORT.md.
+Cost model: MEASURED seconds per frame per GPU container (all its render processes together) for each film class
+the proof runs rendered at FULL final settings on that host: the pack's demo shot, the town-square example, the
+golden-spike example (its slices weighted by its own sub-frame histogram) and golden-spike with every frame forced to
+32 sub-frames (the worst case). Cost does not follow the sub-frame count alone (town-square at 13.4 sub-frames per
+frame renders far faster than golden-spike at 10.6), so the planner never extrapolates: a job names its class
+(`film_class`) when it is known, and without one it is planned as the worst measured class. Containers per video come
+from that class, so the wall limit holds for the worst case. Proof: C:/Users/Asus/shorts-bot-local/proof/
+2026-12-12_cloudfarm/REPORT.md.
+
+Spend guards (Modal): each call gets a timeout from its own estimate, only a lost container or connection is retried
+(a render error or a timeout fails at once), and a call still running when this process ends is cancelled (a dead
+client does not stop a Modal input: Modal re-runs it).
 
 Quota ledger: data/render_hosts.json (bot data; tests and test Makes pass their own path). Tokens: from files into
 GitHub secrets (set_secrets), never printed.
 
-  python -m pipeline.render_hosts capacity          # capacity per sub-frame case (demo-like, real mix, worst)
-  python -m pipeline.render_hosts render --page engine/index.html --frames 30 --out out/x.mp4 --ledger /tmp/l.json
+  python -m pipeline.render_hosts capacity          # capacity per measured film class (demo ... golden-spike at 32)
+  python -m pipeline.render_hosts render --page engine/index.html --frames 30 --class demo --out out/x.mp4 --ledger /tmp/l.json
   python -m pipeline.render_hosts set-secrets       # Modal token (~/.modal.toml) -> GitHub secrets
 """
 
 import argparse
+import atexit
 import datetime as dt
 import json
 import math
 import os
+import signal
 import subprocess
 import threading
 import time
@@ -40,14 +49,12 @@ from .common import DATA, ROOT, log
 
 FPS = 30
 FINAL_Q = "s=2&mb=6&mbmax=32&sh=.7"   # owner: final settings stay FULL, never reduced
-MB_MIN, MB_MAX = 6, 32       # sub-frames per frame the final settings allow (adaptive motion blur)
 CAP = 0.80                   # use at most 80 % of each free quota
 WALL_LIMIT_H = 2.5           # owner: each video done in <= 2.5 h, worst case included
 WALL_TARGET_H = 1.0          # [A] aim: render wall <= 1 h, so one Make (serial, 330 min job cap, Modal function
                              # timeout 3 h) stays short; an extra Modal container only adds its start-up to the bill
 LEDGER = DATA / "render_hosts.json"
 DEV_PC_ENV = "SZ_RENDER_DEV_PC"   # "1" = the PC may render too (dev / tests only, never the daily loop)
-REAL_MIX_SUB = 6.0           # mean sub-frames per frame of the real example films (set from the measurement)
 
 
 class Preempted(Exception):
@@ -65,15 +72,18 @@ class HostUnavailable(Exception):
     """the host cannot take work now (no token, quota gone, offline)"""
 
 
+class RenderFailed(Exception):
+    """the render itself failed (page error, timeout): retrying the same chunk would only burn credits again"""
+
+
 @dataclass
 class Host:
     name: str
-    procs_per_gpu: int              # parallel Chrome render processes on one GPU (measured best)
-    s_per_frame: float | None       # measured s/frame of ONE process at that parallelism, 6 sub-frames per frame
+    procs_per_gpu: int              # parallel Chrome render processes in one GPU container (measured best)
+    spf: dict                       # film class -> measured s/frame per container (all its processes together)
     startup_s: float                # measured container start + GPU test + page load before the first frame
-    quota_h: float | None           # free GPU-container hours per period (None = no quota, e.g. the PC)
+    quota_h: float | None           # free container hours per period (None = no quota, e.g. the PC)
     period: str = "month"           # "week" or "month"
-    s_per_frame_32: float | None = None   # same, every frame at 32 sub-frames (worst case); None = scale draw only
     max_sessions: int = 1           # GPU containers one video may use at once
     gpu_h_per_session_h: float = 1  # quota charged per container hour
     hours_per_day: float | None = None   # only for the PC: hours it is on per day
@@ -81,46 +91,47 @@ class Host:
     blocked: str = ""               # non-empty = not usable now, and why
 
     def usable(self):
-        return not self.blocked and self.s_per_frame is not None
+        return not self.blocked and bool(self.spf)
 
-    def s_frame(self, sub=MB_MIN):
-        """s/frame of one process at `sub` mean sub-frames per frame (linear between the 6 and 32 measurements)"""
-        s32 = self.s_per_frame_32 if self.s_per_frame_32 is not None else self.s_per_frame * MB_MAX / MB_MIN
-        return self.s_per_frame + (s32 - self.s_per_frame) * (sub - MB_MIN) / (MB_MAX - MB_MIN)
+    def s_frame(self, film_class=None):
+        """measured s/frame per container for a film class; unknown or None = the worst measured class"""
+        return self.spf.get(film_class) or max(self.spf.values())
 
-    def wall_h(self, frames, sub=MB_MIN, k=1):
-        """wall hours for one video on k containers: frames split over all processes, plus start-up"""
-        return (math.ceil(frames / (k * self.procs_per_gpu)) * self.s_frame(sub) + self.startup_s) / 3600
+    def wall_h(self, frames, film_class=None, k=1):
+        """wall hours for one video on k containers: frames split over the containers, plus start-up"""
+        return (math.ceil(frames / k) * self.s_frame(film_class) + self.startup_s) / 3600
 
-    def quota_cost_h(self, frames, sub=MB_MIN, k=1):
-        """container hours billed: every container's start-up + the render shared by k * procs processes"""
-        return (k * self.startup_s + frames * self.s_frame(sub) / self.procs_per_gpu) / 3600 * self.gpu_h_per_session_h
+    def quota_cost_h(self, frames, film_class=None, k=1):
+        """container hours billed: every container's start-up + all frames"""
+        return (k * self.startup_s + frames * self.s_frame(film_class)) / 3600 * self.gpu_h_per_session_h
 
-    def sessions(self, frames, sub=MB_MIN, target=WALL_TARGET_H):
+    def sessions(self, frames, film_class=None, target=WALL_TARGET_H):
         """fewest containers that meet the wall target; else the fewest that meet the owner's limit; else None"""
         for lim in (target, WALL_LIMIT_H):
             for k in range(1, self.max_sessions + 1):
-                if self.wall_h(frames, sub, k) <= lim:
+                if self.wall_h(frames, film_class, k) <= lim:
                     return k
         return None
 
 
-# Owner's order for the daily loop. Numbers: 12 Dec measurements (proof/2026-12-12_gpufarm and _cloudfarm).
+# Owner's order for the daily loop. Numbers: 12-13 Dec measurements (proof/2026-12-12_gpufarm and _cloudfarm).
 # Kaggle is gone for good (its terms: personal non-commercial use, no server farming; owner: never use it).
+MODAL_RATE = 0.856   # USD per container hour: T4 0.54 + 4 physical cores x 0.0473 + 16 GiB x 0.008 (modal billing rates)
 HOSTS = [
-    # Modal T4 (deployed app sz-render, sz/ours/gpu/modal_render.py): ANGLE Vulkan on the T4, 3 render processes per
-    # GPU. Quota: USD 30 credits a month (owner) / USD 0.86 per container hour (T4 + 4 CPU + 16 GiB) = 34.9 h.
-    Host("modal", procs_per_gpu=3, s_per_frame=1.105, s_per_frame_32=None, startup_s=110,
-         quota_h=round(30 / 0.86, 1), period="month", max_sessions=10),
+    # Modal T4 (deployed app sz-render, sz/ours/gpu/modal_render.py): ANGLE Vulkan, PROCS render processes per T4 (the
+    # GPU idles at <= 20 %: the cost sits in Chrome's GPU process on the CPU, so more processes scale).
+    # Quota: USD 30 credits a month (owner) / MODAL_RATE = 35 container hours.
+    Host("modal", procs_per_gpu=8, spf={"demo": None, "town": None, "golden": None, "golden32": None}, startup_s=110,
+         quota_h=round(30 / MODAL_RATE, 1), period="month", max_sessions=10),
     # Lightning: CLI login works (12 Dec), but the free account has no credits (a T4 job was refused: "organization ran
     # out of credits") and its terms 2.5(iv) need Lightning's prior written consent for commercial activities.
-    Host("lightning", procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=None, period="month", preemptible=True,
+    Host("lightning", procs_per_gpu=1, spf={}, startup_s=0, quota_h=None, period="month", preemptible=True,
          blocked="Lightning: free account has 0 credits (T4 job refused 12 Dec) and its terms need written consent for "
                  "commercial use (owner: credits/phone verification + consent)"),
 ]
-# Dev only: the PC (GTX 1650 via render_gpu.mjs, 1 process, 1.339 s/frame at 6 sub-frames, ~7.75 at 32).
+# Dev only: the PC (GTX 1650 via render_gpu.mjs, 1 process): demo 1.339 s/frame, demo forced to 32 ~7.75.
 DEV_HOSTS = [
-    Host("pc", procs_per_gpu=1, s_per_frame=1.339, s_per_frame_32=7.75, startup_s=60, quota_h=None, hours_per_day=4),
+    Host("pc", procs_per_gpu=1, spf={"demo": 1.339, "demo32": 7.75}, startup_s=60, quota_h=None, hours_per_day=4),
 ]
 
 
@@ -168,15 +179,15 @@ def split(frames, n):
     return [(frames * i // n, frames * (i + 1) // n) for i in range(n)]
 
 
-def pick_host(frames, hosts, ledger, now, skip=(), sub=REAL_MIX_SUB):
+def pick_host(frames, hosts, ledger, now, skip=(), film_class=None):
     """first host in order that is usable, fits the wall limit with its containers and has quota left: (host, k)"""
     for h in hosts:
         if h.name in skip or not h.usable():
             continue
-        k = h.sessions(frames, sub)
+        k = h.sessions(frames, film_class)
         if k is None:
             continue
-        if ledger.left(h, now) < h.quota_cost_h(frames, sub, k):
+        if ledger.left(h, now) < h.quota_cost_h(frames, film_class, k):
             continue
         return h, k
     return None
@@ -200,7 +211,7 @@ def concat(parts, out, expect_frames):
 
 
 def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, join=concat):
-    """job = {"id", "frames", "out", "page", optional "subframes" (mean per frame)};
+    """job = {"id", "frames", "out", "page", optional "film_class" (a measured class; none = plan as the worst)};
     backends = {host name: callable(job, chunk (a, b), host) -> chunk file or Rendered}.
     The frames are split into one chunk per container of the host, rendered in parallel, joined in order.
     A Preempted chunk is retried on the same host up to `retries` times, then the whole video moves to the next host;
@@ -208,10 +219,10 @@ def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, jo
     hosts = daily_hosts() if hosts is None else hosts
     ledger = ledger or Ledger()
     now = now or dt.datetime.now(dt.UTC)
-    sub = job.get("subframes") or REAL_MIX_SUB
+    cls = job.get("film_class")
     skip, lock = set(), threading.Lock()
     while True:
-        pick = pick_host(job["frames"], hosts, ledger, now, skip, sub)
+        pick = pick_host(job["frames"], hosts, ledger, now, skip, cls)
         if pick is None:
             raise HostUnavailable(f"{job['id']}: no host with quota left and wall <= {WALL_LIMIT_H} h "
                                   f"(tried {sorted(skip) or 'none usable'})")
@@ -221,14 +232,18 @@ def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, jo
             skip.add(host.name)
             continue
         chunks = split(job["frames"], k)
-        est = host.quota_cost_h(job["frames"], sub, k) / len(chunks)
+        est = host.quota_cost_h(job["frames"], cls, k) / len(chunks)
         log(f"render_hosts: {job['id']} -> {host.name}, {len(chunks)} container(s), est. wall "
-            f"{host.wall_h(job['frames'], sub, len(chunks)):.2f} h")
+            f"{host.wall_h(job['frames'], cls, len(chunks)):.2f} h (class {cls or 'worst'})")
 
         def one(chunk, host=host, run=run, est=est):
             for attempt in range(retries + 1):
                 try:
                     r = run(job, chunk, host)
+                except RenderFailed as e:
+                    with lock:
+                        ledger.charge(host, getattr(e, "used_h", None) or est, now)
+                    raise
                 except Preempted as e:
                     with lock:
                         ledger.charge(host, getattr(e, "used_h", None) or est, now)
@@ -278,28 +293,72 @@ def _page_tar(page, ws):
     return buf.getvalue()
 
 
+LOST = {"ConnectionError", "InternalFailure", "ClientClosed", "InputCancellation", "ServiceError"}   # retry these
+TIMED_OUT = {"FunctionTimeoutError", "TimeoutError", "OutputExpiredError"}
+_LIVE, _LIVE_LOCK = set(), threading.Lock()   # Modal calls in flight from this process
+
+
+def cancel_live():
+    """cancel every Modal call this process still waits for (a dead client does not stop an input: Modal re-runs it)"""
+    with _LIVE_LOCK:
+        calls = list(_LIVE)
+        _LIVE.clear()
+    for c in calls:
+        try:
+            c.cancel()
+            log(f"render_hosts: cancelled Modal call {getattr(c, 'object_id', '?')}", "WARN")
+        except Exception as e:
+            log(f"render_hosts: could not cancel a Modal call ({type(e).__name__})", "WARN")
+
+
+atexit.register(cancel_live)
+
+
+def chunk_timeout_s(host, frames, cls, k):
+    """per-call Modal timeout: 1.5 x this chunk's estimated wall (worst class when unknown), 20 min .. 3 h"""
+    return int(min(3 * 3600, max(1200, 1.5 * host.wall_h(frames, cls, k) * 3600)))
+
+
 def modal_backend(job, chunk, host, ws=None, fn=None):
     """render frames [a, b) on one Modal T4 container (sz/ours/gpu/modal_render.py, deployed as app sz-render) with
-    host.procs_per_gpu processes; a lost container counts as preempted (retried), a missing deploy/token as unavailable"""
+    host.procs_per_gpu processes. A lost container or connection = Preempted (retried); a render error or a timeout =
+    RenderFailed (no retry: it would burn the same credits again); a missing deploy/token = HostUnavailable."""
     ws = Path(ws or ROOT / "sz" / "ws")
+    a, b = chunk
+    timeout = chunk_timeout_s(host, b - a, job.get("film_class"), 1)
     if fn is None:
         try:
             import modal
-            fn = modal.Function.from_name("sz-render", "render_chunk")
+            fn = modal.Function.from_name("sz-render", "render_chunk").with_options(timeout=timeout)
         except Exception as e:  # no modal package, no token, app not deployed
             raise HostUnavailable(f"modal: {type(e).__name__}") from e
-    a, b = chunk
     t = time.time()
+    call = fn.spawn(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
+    with _LIVE_LOCK:
+        _LIVE.add(call)
     try:
-        res = fn.remote(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
+        res = call.get(timeout=timeout + 600)
     except Exception as e:
-        lost = Preempted(f"modal chunk {chunk}: {type(e).__name__}: {str(e)[:200]}")
-        lost.used_h = (time.time() - t) / 3600 * host.gpu_h_per_session_h   # billed until it failed
+        used = (time.time() - t) / 3600 * host.gpu_h_per_session_h   # billed until it failed
+        name = type(e).__name__
+        if name not in LOST:
+            try:
+                call.cancel()
+            except Exception:
+                pass
+            err = RenderFailed(f"modal chunk {chunk}: {name}: {str(e)[:300]}")
+            err.used_h = used
+            raise err from e
+        lost = Preempted(f"modal chunk {chunk}: {name}: {str(e)[:200]}")
+        lost.used_h = used
         raise lost from e
+    finally:
+        with _LIVE_LOCK:
+            _LIVE.discard(call)
     out = Path(job["out"]).with_name(f"{Path(job['out']).stem}_c{a:05d}.mp4")
     out.write_bytes(res["mp4"])
     log(f"render_hosts: modal chunk {chunk} {res.get('seconds')} s (set-up {res.get('setup_s')} s, render "
-        f"{res.get('render_s')} s, peak {res.get('peak_mem_mib')} MiB), {res.get('renderer')}")
+        f"{res.get('render_s')} s), {res.get('renderer')}")
     return Rendered(out, (time.time() - t) / 3600 * host.gpu_h_per_session_h)   # wall incl. cold start
 
 
@@ -308,8 +367,8 @@ BACKENDS = {"pc": pc_backend, "modal": modal_backend}
 
 # ---------------------------------------------------------------- capacity
 
-def capacity(hosts=None, seconds=60, days=30, sub=REAL_MIX_SUB):
-    """videos per month per host at <= 80 % quota for films of `sub` mean sub-frames; returns (rows, total)"""
+def capacity(hosts=None, seconds=60, days=30, film_class=None):
+    """videos per month per host at <= 80 % quota for films of one measured class; returns (rows, total)"""
     hosts = HOSTS if hosts is None else hosts
     frames = seconds * FPS
     rows, total = [], 0
@@ -318,17 +377,17 @@ def capacity(hosts=None, seconds=60, days=30, sub=REAL_MIX_SUB):
             rows.append({"host": h.name, "videos_month": 0, "wall_h": None, "containers": None,
                          "cost_h": None, "note": h.blocked or "not measured"})
             continue
-        k = h.sessions(frames, sub)
+        k = h.sessions(frames, film_class)
         if k is None:
-            rows.append({"host": h.name, "videos_month": 0, "wall_h": round(h.wall_h(frames, sub, h.max_sessions), 2),
+            rows.append({"host": h.name, "videos_month": 0, "wall_h": round(h.wall_h(frames, film_class, h.max_sessions), 2),
                          "containers": h.max_sessions, "cost_h": None,
                          "note": f"wall > {WALL_LIMIT_H} h even on {h.max_sessions} container(s)"})
             continue
-        cost = h.quota_cost_h(frames, sub, k)
+        cost = h.quota_cost_h(frames, film_class, k)
         hours = (h.hours_per_day or 0) * days if h.quota_h is None else \
             h.quota_h * CAP * (days / 7 if h.period == "week" else 1)
         n = int(hours // cost)
-        rows.append({"host": h.name, "videos_month": n, "wall_h": round(h.wall_h(frames, sub, k), 2),
+        rows.append({"host": h.name, "videos_month": n, "wall_h": round(h.wall_h(frames, film_class, k), 2),
                      "containers": k, "cost_h": round(cost, 3), "note": ""})
         total += n
     return rows, total
@@ -345,8 +404,9 @@ def table(rows, total, title=""):
     return "\n".join(out)
 
 
-CASES = [("demo-like (every frame 6 sub-frames)", MB_MIN), ("real mix (example films' mean)", None),
-         ("worst case (every frame 32 sub-frames)", MB_MAX)]
+CASES = [("demo-like (the pack's demo shot)", "demo"), ("town-square-like (example film)", "town"),
+         ("golden-spike-like (example film, slices weighted by its sub-frame histogram)", "golden"),
+         ("worst case (golden-spike, every frame forced to 32 sub-frames)", "golden32")]
 
 
 # ---------------------------------------------------------------- secrets
@@ -395,19 +455,20 @@ def main(argv=None):
     a.add_argument("--names", nargs="*", help="only these secrets (default: all found)")
     a.add_argument("--page", default="engine/index.html", help="page in sz/ws (render)")
     a.add_argument("--frames", type=int, help="frames to render from t=0 (render)")
-    a.add_argument("--subframes", type=float, help="mean sub-frames per frame of the page (render)")
+    a.add_argument("--class", dest="film_class", help="measured film class of the page (render; default: worst)")
     a.add_argument("--out", help="output MP4 (render)")
     a.add_argument("--ledger", help="quota ledger path (render; default data/render_hosts.json)")
     x = a.parse_args(argv)
     if x.cmd == "capacity":
-        for title, sub in CASES:
-            print(table(*capacity(seconds=x.seconds, sub=sub or REAL_MIX_SUB), title=f"{title}, {x.seconds} s film"))
+        for title, cls in CASES:
+            print(table(*capacity(seconds=x.seconds, film_class=cls), title=f"{title}, {x.seconds} s film"))
             print()
     elif x.cmd == "render":
         if not (x.frames and x.out):
             a.error("render needs --frames and --out")
         Path(x.out).parent.mkdir(parents=True, exist_ok=True)
-        job = {"id": Path(x.out).stem, "frames": x.frames, "out": x.out, "page": x.page, "subframes": x.subframes}
+        job = {"id": Path(x.out).stem, "frames": x.frames, "out": x.out, "page": x.page, "film_class": x.film_class}
+        signal.signal(signal.SIGTERM, lambda *_: (cancel_live(), os._exit(143)))   # a cancelled Make stops its calls
         t = time.time()
         out, host = render_video(job, BACKENDS, ledger=Ledger(x.ledger) if x.ledger else None)
         print(f"rendered {out} on {host}: {x.frames} frames in {time.time() - t:.1f} s wall")

@@ -28,6 +28,7 @@ REF = "0e985ace09d39a1089aa937300a8107cec57693a"   # pinned shorts-bot commit fo
 FINAL_Q = "s=2&mb=6&mbmax=32&sh=.7"
 FLAGS = "--use-angle=vulkan --enable-features=Vulkan"
 WS = "/sz/shorts-bot/sz/ws"
+STAGGER_S = 12   # seconds between render process starts in one container
 image = (modal.Image.from_registry("ubuntu:24.04", add_python="3.12")
          .apt_install("curl", "git", "ca-certificates", "xz-utils", "ffmpeg", "kmod", "libvulkan1", "libegl1", "libgl1",
                       "libgles2", "libglvnd0", "fonts-liberation", "gnupg")
@@ -86,18 +87,29 @@ def render_chunk(page: str, a: int, b: int, page_tar: bytes = b"", procs: int = 
     t_ready = time.time()
     n = max(1, min(procs, b - a))
     cuts = [a + (b - a) * i // n for i in range(n + 1)]
-    ps = [subprocess.Popen(["node", "tools/render.mjs", page, "--q", q, "--t0", f"{cuts[i] / fps:.6f}",
-                            "--t1", f"{cuts[i + 1] / fps:.6f}", "--out", f"/tmp/c{i}.mp4"], cwd=WS, env=env,
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(n)]
+
+    def start(i):
+        return subprocess.Popen(["node", "tools/render.mjs", page, "--q", q, "--t0", f"{cuts[i] / fps:.6f}",
+                                 "--t1", f"{cuts[i + 1] / fps:.6f}", "--out", f"/tmp/c{i}.mp4"], cwd=WS, env=env,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    ps = []
+    for i in range(n):   # staggered: the pack's render.mjs gives a page 120 s to get READY, and n heavy pages
+        ps.append(start(i))   # loading at once on 4 cores can miss it
+        if i < n - 1:
+            time.sleep(STAGGER_S)
     logs = [p.communicate()[0] for p in ps]
-    if any(p.returncode for p in ps):
-        raise RuntimeError("render failed: " + " | ".join(x[-300:] for x in logs))
+    redo = [i for i, p in enumerate(ps) if p.returncode]
+    for i in redo:       # a failed sub-range runs once more on its own (no load contention), then fails the call
+        p = start(i)
+        logs[i] = "[retried alone] " + p.communicate()[0]
+        if p.returncode:
+            raise RuntimeError("render failed: " + " | ".join(x[-300:] for x in logs))
     t_done = time.time()
     Path("/tmp/list.txt").write_text("".join(f"file '/tmp/c{i}.mp4'\n" for i in range(n)))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "/tmp/list.txt", "-c", "copy",
                     "/tmp/chunk.mp4"], check=True)
     return {"mp4": Path("/tmp/chunk.mp4").read_bytes(), "renderer": [x for x in gpu.splitlines() if "renderer" in x],
-            "logs": [x.strip().splitlines()[-2:] for x in logs], "seconds": round(time.time() - t0, 1),
+            "logs": [x.strip().splitlines()[-2:] for x in logs], "retried": redo, "seconds": round(time.time() - t0, 1),
             "setup_s": round(t_ready - t0, 1), "render_s": round(t_done - t_ready, 1), "peak_mem_mib": peak_mem_mib()}
 
 
