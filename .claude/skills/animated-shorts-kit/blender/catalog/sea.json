@@ -9,7 +9,56 @@
    3.83
   ],
   "tris": 14052,
-  "kb": 195.8,
+  "kb": 208.7,
+  "parts": [
+   {
+    "name": "rudder",
+    "kind": "turn",
+    "group": "rudder",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "oar_l",
+    "kind": "turn",
+    "group": "oar",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "lift_l",
+    "kind": "turn",
+    "group": "lift",
+    "range": [
+     -12,
+     20
+    ],
+    "parent": "oar_l"
+   },
+   {
+    "name": "oar_r",
+    "kind": "turn",
+    "group": "oar",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "lift_r",
+    "kind": "turn",
+    "group": "lift",
+    "range": [
+     -12,
+     20
+    ],
+    "parent": "oar_r"
+   }
+  ],
   "thing": "boat",
   "what": "small white rowing boat with oars",
   "tags": [
@@ -38,7 +87,56 @@
    3.83
   ],
   "tris": 17172,
-  "kb": 257.1,
+  "kb": 270.1,
+  "parts": [
+   {
+    "name": "rudder",
+    "kind": "turn",
+    "group": "rudder",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "oar_l",
+    "kind": "turn",
+    "group": "oar",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "lift_l",
+    "kind": "turn",
+    "group": "lift",
+    "range": [
+     -12,
+     20
+    ],
+    "parent": "oar_l"
+   },
+   {
+    "name": "oar_r",
+    "kind": "turn",
+    "group": "oar",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "lift_r",
+    "kind": "turn",
+    "group": "lift",
+    "range": [
+     -12,
+     20
+    ],
+    "parent": "oar_r"
+   }
+  ],
   "thing": "boat",
   "what": "red rowing boat",
   "tags": [
@@ -66,8 +164,73 @@
    2.98,
    2.5
   ],
-  "tris": 43610,
-  "kb": 522.1,
+  "tris": 46878,
+  "kb": 606.1,
+  "parts": [
+   {
+    "name": "rudder",
+    "kind": "turn",
+    "group": "rudder",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "prop",
+    "kind": "spin",
+    "group": "prop",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "throttle",
+    "kind": "turn",
+    "group": "throttle",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "helm",
+    "kind": "spin",
+    "group": "helm",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch",
+    "kind": "slide",
+    "group": "hatch",
+    "range": [
+     0,
+     0.5
+    ]
+   },
+   {
+    "name": "drum",
+    "kind": "spin",
+    "group": "drum",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "boat",
   "what": "blue fishing boat with a little wheelhouse",
   "tags": [
@@ -96,8 +259,73 @@
    2.98,
    2.5
   ],
-  "tris": 44414,
-  "kb": 538.6,
+  "tris": 47682,
+  "kb": 622.8,
+  "parts": [
+   {
+    "name": "rudder",
+    "kind": "turn",
+    "group": "rudder",
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "name": "prop",
+    "kind": "spin",
+    "group": "prop",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "throttle",
+    "kind": "turn",
+    "group": "throttle",
+    "range": [
+     0,
+     60
+    ]
+   },
+   {
+    "name": "helm",
+    "kind": "spin",
+    "group": "helm",
+    "range": [
+     0.0,
+     90.0
+    ]
+   },
+   {
+    "name": "door",
+    "kind": "hinge",
+    "group": "door",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch",
+    "kind": "slide",
+    "group": "hatch",
+    "range": [
+     0,
+     0.5
+    ]
+   },
+   {
+    "name": "drum",
+    "kind": "spin",
+    "group": "drum",
+    "range": [
+     0.0,
+     90.0
+    ]
+   }
+  ],
   "thing": "boat",
   "what": "green fishing boat",
   "tags": [
@@ -124,8 +352,75 @@
    7.0,
    2.76
   ],
-  "tris": 54084,
-  "kb": 657.4,
+  "tris": 54120,
+  "kb": 682.7,
+  "parts": [
+   {
+    "name": "hatch_1",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch_2",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch_3",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "turret_a",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -150,
+     150
+    ]
+   },
+   {
+    "name": "barrel_a",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     30
+    ],
+    "parent": "turret_a"
+   },
+   {
+    "name": "turret_y",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -150,
+     150
+    ]
+   },
+   {
+    "name": "barrel_y",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     30
+    ],
+    "parent": "turret_y"
+   }
+  ],
   "thing": "warship",
   "what": "grey navy ship with two gun turrets",
   "tags": [
@@ -153,8 +448,75 @@
    7.0,
    2.76
   ],
-  "tris": 52884,
-  "kb": 635.3,
+  "tris": 52920,
+  "kb": 660.6,
+  "parts": [
+   {
+    "name": "hatch_1",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch_2",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "hatch_3",
+    "kind": "hinge",
+    "group": "hatch",
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "turret_a",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -150,
+     150
+    ]
+   },
+   {
+    "name": "barrel_a",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     30
+    ],
+    "parent": "turret_a"
+   },
+   {
+    "name": "turret_y",
+    "kind": "turn",
+    "group": "turret",
+    "range": [
+     -150,
+     150
+    ]
+   },
+   {
+    "name": "barrel_y",
+    "kind": "turn",
+    "group": "barrel",
+    "range": [
+     -5,
+     30
+    ],
+    "parent": "turret_y"
+   }
+  ],
   "thing": "warship",
   "what": "dark grey destroyer",
   "tags": [

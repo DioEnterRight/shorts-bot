@@ -1,0 +1,855 @@
+{
+ "id": "v10",
+ "segments": [
+  {
+   "i": 1,
+   "t": 1.0,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 5,
+   "lens_mm_est": 28,
+   "move": "push-in over the depot yard down to the mechanic by a turretless hull",
+   "speed": "medium",
+   "focus": "the mechanic and the empty hull",
+   "dof": "medium",
+   "motion_blur": "light",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "late afternoon depot yard",
+    "sun": "low, warm, from the right, long fence shadows on the mud",
+    "fog": "none",
+    "bloom": "soft on the brick sheds",
+    "grade": "warm brick, olive tanks, deep shadow"
+   }
+  },
+  {
+   "i": 2,
+   "t": 3.0,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 5,
+   "lens_mm_est": 28,
+   "move": "slow pull-out keeping the hull and the mechanic",
+   "speed": "slow",
+   "focus": "the mechanic below the hull",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon depot yard",
+    "sun": "low, warm, from the right",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "warm brick, olive tanks"
+   }
+  },
+  {
+   "i": 3,
+   "t": 5.75,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.7,
+   "lens_mm_est": 28,
+   "move": "slow push-in along the cobbles to the white workshop and crane",
+   "speed": "slow",
+   "focus": "the inspector on a stone step beside the tank",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "high, warm white, from the left",
+    "fog": "none",
+    "bloom": "soft on the white walls and sky",
+    "grade": "saturated greens, warm brick, clean blue sky"
+   }
+  },
+  {
+   "i": 4,
+   "t": 8.63,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "push-in down the fence line to the inspector",
+   "speed": "medium",
+   "focus": "the inspector at the fence, the mechanic behind",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "high, warm white, from the left",
+    "fog": "none",
+    "bloom": "soft on the white walls and sky",
+    "grade": "saturated greens, warm brick, clean blue sky"
+   }
+  },
+  {
+   "i": 5,
+   "t": 11.15,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "slow pull-out under the crane",
+   "speed": "slow",
+   "focus": "heavy tank hanging from the crane chain over the inspector's desk",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "high, warm white, from the left",
+    "fog": "none",
+    "bloom": "soft on the white walls and sky",
+    "grade": "saturated greens, warm brick, clean blue sky"
+   }
+  },
+  {
+   "i": 6,
+   "t": 13.72,
+   "size": "MFS",
+   "angle": "low",
+   "height_m_est": 1.0,
+   "lens_mm_est": 40,
+   "move": "slow arc round the laughing inspector",
+   "speed": "slow",
+   "focus": "the inspector, mechanic soft behind",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "high, warm white, from the left",
+    "fog": "none",
+    "bloom": "soft on the white walls and sky",
+    "grade": "saturated greens, warm brick, clean blue sky"
+   }
+  },
+  {
+   "i": 7,
+   "t": 16.58,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 50,
+   "move": "pan right onto the mechanic",
+   "speed": "slow",
+   "focus": "the mechanic's face, depot soft behind",
+   "dof": "medium",
+   "motion_blur": "light",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day, shaded side",
+    "sun": "high, from behind left",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "olive and brick, cool shade on the face"
+   }
+  },
+  {
+   "i": 8,
+   "t": 19.27,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 40,
+   "move": "whip pan left onto a teapot and a cup on a crate",
+   "speed": "whip",
+   "focus": "the blue teapot and orange cup",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "early morning depot",
+    "sun": "low, golden, from the right",
+    "fog": "light morning haze",
+    "bloom": "warm glow on the crate",
+    "grade": "amber wood, cobalt pot"
+   }
+  },
+  {
+   "i": 9,
+   "t": 21.27,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 28,
+   "move": "fast push through a sepia dust veil across the workshop wall",
+   "speed": "fast",
+   "focus": "the workshop window through the dust",
+   "dof": "deep",
+   "motion_blur": "light",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "dust cloud in daylight",
+    "sun": "diffuse, warm",
+    "fog": "thick sepia dust",
+    "bloom": "whole frame lifted",
+    "grade": "sepia, low contrast"
+   }
+  },
+  {
+   "i": 10,
+   "t": 23.27,
+   "size": "CU",
+   "angle": "low",
+   "height_m_est": 0.4,
+   "lens_mm_est": 24,
+   "move": "fast push along the rolling road wheels and track",
+   "speed": "fast",
+   "focus": "the road wheels passing the lens",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "golden day",
+    "sun": "low, warm, from the right",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "golden olive, dark track"
+   }
+  },
+  {
+   "i": 11,
+   "t": 25.27,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 24,
+   "move": "slow push past the gun barrel over a wheat field and dirt road",
+   "speed": "slow",
+   "focus": "the barrel and the tracer arc",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright summer field",
+    "sun": "high, warm white, from the left",
+    "fog": "light far haze",
+    "bloom": "soft on the sky",
+    "grade": "yellow wheat, green verge, pale blue sky"
+   }
+  },
+  {
+   "i": 12,
+   "t": 28.55,
+   "size": "MS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 35,
+   "move": "slow arc above the tank firing on the field road",
+   "speed": "slow",
+   "focus": "the turret and the green tracer arcs",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright summer field",
+    "sun": "high, warm, from the left",
+    "fog": "light far haze",
+    "bloom": "glow on the tracers",
+    "grade": "yellow wheat, camouflage tan"
+   }
+  },
+  {
+   "i": 13,
+   "t": 31.7,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "slow push to the officer on the wet road; the light turns to rain",
+   "speed": "slow",
+   "focus": "the officer, burning tank column soft behind",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "overcast rain, burning column",
+    "sun": "hidden, flat grey",
+    "fog": "smoke haze over the fields",
+    "bloom": "orange fire glow",
+    "grade": "desaturated greens, grey sky, orange fires"
+   }
+  },
+  {
+   "i": 14,
+   "t": 32.95,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "hold on the same road; night falls",
+   "speed": "static",
+   "focus": "the road and the lamp-lit wrecks",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "moonlit night rain",
+    "sun": "moon high behind, cool; warm lamp at the wrecks",
+    "fog": "steam from the wrecks",
+    "bloom": "glow round the lamp and moon",
+    "grade": "deep blue, warm lamp accent"
+   }
+  },
+  {
+   "i": 15,
+   "t": 34.63,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "slow push; back to a grey rainy day with tank columns in the field",
+   "speed": "slow",
+   "focus": "the officer on the road, columns beyond",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "overcast rain, autumn field",
+    "sun": "hidden, flat grey",
+    "fog": "light rain haze",
+    "bloom": "none",
+    "grade": "olive and ochre, grey sky"
+   }
+  },
+  {
+   "i": 16,
+   "t": 36.93,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "pan left past haystacks to the officer in the rain",
+   "speed": "medium",
+   "focus": "the officer by the barrel",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast rain, autumn field",
+    "sun": "hidden, flat grey",
+    "fog": "rain haze",
+    "bloom": "none",
+    "grade": "ochre hay, grey-blue road"
+   }
+  },
+  {
+   "i": 17,
+   "t": 39.68,
+   "size": "ECU",
+   "angle": "low",
+   "height_m_est": 0.3,
+   "lens_mm_est": 85,
+   "move": "fast push into a road wheel glowing with cracks",
+   "speed": "fast",
+   "focus": "the cracked road wheel",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast, cool",
+    "sun": "diffuse, cool; warm glow from the cracks",
+    "fog": "none",
+    "bloom": "bloom on the glowing cracks",
+    "grade": "cool violet, hot orange cracks"
+   }
+  },
+  {
+   "i": 18,
+   "t": 41.5,
+   "size": "ECU",
+   "angle": "low",
+   "height_m_est": 0.3,
+   "lens_mm_est": 85,
+   "move": "crash zoom out through a pale frame",
+   "speed": "whip",
+   "focus": "the cracked wheel",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "overcast, cool",
+    "sun": "diffuse, cool",
+    "fog": "pale veil frame",
+    "bloom": "whole frame white for one frame",
+    "grade": "cool violet"
+   }
+  },
+  {
+   "i": 19,
+   "t": 43.1,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 40,
+   "move": "fast pan right as the officer falls among flying wheels",
+   "speed": "fast",
+   "focus": "the falling officer and a gold wheel",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast, cool",
+    "sun": "diffuse, cool",
+    "fog": "none",
+    "bloom": "glints on the wheels",
+    "grade": "cool violet, gold glints"
+   }
+  },
+  {
+   "i": 20,
+   "t": 45.63,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "crash pull-out from the officer in headphones on a heap of wheels",
+   "speed": "fast",
+   "focus": "the officer on the wheel pile",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast winter light",
+    "sun": "diffuse, cool",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "cool lilac, silver wheels"
+   }
+  },
+  {
+   "i": 21,
+   "t": 48.87,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 5,
+   "lens_mm_est": 28,
+   "move": "pull-out over a snowy field with flatcars of tanks",
+   "speed": "medium",
+   "focus": "the flatcars and the wheel piles",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "winter day, snow",
+    "sun": "low, soft, pinkish, from the right",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the snow",
+    "grade": "pastel lilac snow, olive tanks"
+   }
+  },
+  {
+   "i": 22,
+   "t": 54.33,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 8,
+   "lens_mm_est": 28,
+   "move": "pan right along rows of tanks in the snow",
+   "speed": "medium",
+   "focus": "the rows of tanks with equals signs between",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "winter day, snow",
+    "sun": "low, soft, pinkish",
+    "fog": "haze on far tank rows",
+    "bloom": "soft on the snow",
+    "grade": "pastel lilac, dark tank silhouettes"
+   }
+  },
+  {
+   "i": 23,
+   "t": 61.5,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow arc round the angry mechanic in front of the tanks",
+   "speed": "slow",
+   "focus": "the mechanic with a hammer, tank behind",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "winter day, snow",
+    "sun": "low, soft, from the right",
+    "fog": "light haze",
+    "bloom": "soft",
+    "grade": "lilac snow, olive tanks, red tunic"
+   }
+  },
+  {
+   "i": 24,
+   "t": 66.85,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 28,
+   "move": "slow push under the end card",
+   "speed": "slow",
+   "focus": "the line-up under the end card",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "winter day, snow",
+    "sun": "low, soft",
+    "fog": "light haze",
+    "bloom": "soft",
+    "grade": "lilac snow"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "depot inspector",
+   "seen_t": [
+    5.75,
+    8.63,
+    13.72
+   ],
+   "body": "tall thin stick body",
+   "head": "big round white head",
+   "face": "monocle on one eye, wide grin, round dark eyes",
+   "hair": "blond side-parted",
+   "outfit": "long grey-blue buttoned coat",
+   "accessories": "monocle",
+   "moves": "stands on a step, leans on the fence, laughs with the head thrown back",
+   "basis": "seen"
+  },
+  {
+   "who": "tank mechanic",
+   "seen_t": [
+    1.0,
+    16.58,
+    61.5
+   ],
+   "body": "short stick body",
+   "head": "big round white head",
+   "face": "thick black moustache, angry brows",
+   "hair": "under a padded tanker helmet with goggles",
+   "outfit": "blue tunic with red collar and trim",
+   "accessories": "hammer, goggles",
+   "moves": "stands by the hull, shouts, waves a hammer",
+   "basis": "seen"
+  },
+  {
+   "who": "panzer officer",
+   "seen_t": [
+    31.7,
+    36.93,
+    45.63
+   ],
+   "body": "thin stick body",
+   "head": "big round white head",
+   "face": "monocle, smug half-lid eyes",
+   "hair": "hidden under a black peaked cap",
+   "outfit": "black uniform",
+   "accessories": "monocle, radio headphones in the later shots",
+   "moves": "stands in the rain, then tumbles among flying wheels",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "medium tank with sloped turret (red star)",
+   "seen_t": [
+    5.75,
+    1.0,
+    61.5
+   ],
+   "size_vs_person": 1.8,
+   "size_basis": "at 5.75: tank ~330 px tall (720x1280) vs the inspector beside it ~180 px",
+   "moving_parts": [
+    "turret",
+    "barrel",
+    "tracks and road wheels"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "turretless tank hull with an open turret ring",
+   "seen_t": [
+    1.0
+   ],
+   "size_vs_person": null,
+   "size_basis": "the mechanic stands well in front of the hull: no person at the same depth",
+   "moving_parts": [
+    "open turret ring"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "heavy tank hanging from a gantry crane on a chain",
+   "seen_t": [
+    11.15
+   ],
+   "size_vs_person": null,
+   "size_basis": "the inspector sits behind a desk below it",
+   "moving_parts": [
+    "chain hoist",
+    "turret",
+    "barrel"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "camouflaged heavy tank in a wheat field",
+   "seen_t": [
+    28.55,
+    31.7
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person near",
+   "moving_parts": [
+    "turret",
+    "barrel recoil",
+    "tracks"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "tank road wheels (stacked piles, numbered, some cracked and glowing)",
+   "seen_t": [
+    39.68,
+    45.63,
+    48.87
+   ],
+   "size_vs_person": 0.45,
+   "size_basis": "at 45.63: wheel ~190 px across vs the officer ~420 px",
+   "moving_parts": [
+    "roll",
+    "fly and bounce"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "brick depot sheds and white workshop with arched windows",
+   "seen_t": [
+    1.0,
+    5.75
+   ],
+   "size_vs_person": null,
+   "size_basis": "background",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "blue teapot and orange cup on a wooden crate",
+   "seen_t": [
+    19.27
+   ],
+   "size_vs_person": null,
+   "size_basis": "prop close-up, no person",
+   "moving_parts": [
+    "steam"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "railway flatcars loaded with tanks",
+   "seen_t": [
+    48.87
+   ],
+   "size_vs_person": null,
+   "size_basis": "far",
+   "moving_parts": [
+    "wheels"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "telegraph poles and wires along the road",
+   "seen_t": [
+    25.27,
+    31.7
+   ],
+   "size_vs_person": null,
+   "size_basis": "background",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 21.27,
+   "kind": "dust cloud",
+   "note": "sepia dust veil fills the frame, camera flies through it",
+   "basis": "seen"
+  },
+  {
+   "t": 25.27,
+   "kind": "tracer",
+   "note": "white tracer arc from the barrel over the field",
+   "basis": "seen"
+  },
+  {
+   "t": 28.55,
+   "kind": "tracer shells",
+   "note": "glowing green balls arc from the turret with a white swoosh ring",
+   "basis": "seen"
+  },
+  {
+   "t": 31.7,
+   "kind": "fire and smoke",
+   "note": "orange fires on the wrecked column, dark smoke columns",
+   "basis": "seen"
+  },
+  {
+   "t": 31.7,
+   "kind": "rain",
+   "note": "long rain streaks and puddle sheen start with the relight",
+   "basis": "seen"
+  },
+  {
+   "t": 32.95,
+   "kind": "steam",
+   "note": "white steam from the wrecks under the moon",
+   "basis": "seen"
+  },
+  {
+   "t": 39.68,
+   "kind": "glowing cracks",
+   "note": "hot orange cracks spread over a road wheel with bloom",
+   "basis": "seen"
+  },
+  {
+   "t": 43.1,
+   "kind": "debris burst",
+   "note": "road wheels fly and tumble with the officer",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "opening hit",
+   "note": "percussive onset 0.63 on the first frame",
+   "basis": "estimated"
+  },
+  {
+   "t": 2.37,
+   "kind": "metal clank",
+   "note": "onset 0.71 as the hull is shown",
+   "basis": "estimated"
+  },
+  {
+   "t": 8.54,
+   "kind": "thud",
+   "note": "onset 0.79 on the push to the inspector",
+   "basis": "estimated"
+  },
+  {
+   "t": 12.54,
+   "kind": "chain rattle",
+   "note": "onset 0.60 under the hanging tank",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.53,
+   "kind": "whoosh",
+   "note": "onset 0.59 on the whip pan",
+   "basis": "estimated"
+  },
+  {
+   "t": 24.87,
+   "kind": "cannon shot",
+   "note": "strongest onset 1.0 as the barrel fires over the field",
+   "basis": "estimated"
+  },
+  {
+   "t": 32.81,
+   "kind": "thunder",
+   "note": "onset 0.65 on the relight to night",
+   "basis": "estimated"
+  },
+  {
+   "t": 42.82,
+   "kind": "metal crack",
+   "note": "onset 0.71 after the cracked wheel",
+   "basis": "estimated"
+  },
+  {
+   "t": 52.11,
+   "kind": "impact",
+   "note": "onset 0.73 over the snowy rows",
+   "basis": "estimated"
+  },
+  {
+   "t": 55.57,
+   "kind": "pop",
+   "note": "onsets 0.71 at 55.57 and 56.49 as the equals signs land",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 54.33,
+   "kind": "equals signs",
+   "note": "white flat equals signs placed between the tanks in a row",
+   "basis": "seen"
+  },
+  {
+   "t": 61.5,
+   "kind": "check mark",
+   "note": "green tick hovering above a tank",
+   "basis": "seen"
+  },
+  {
+   "t": 1.0,
+   "kind": "in-world markings",
+   "note": "red stars and white turret numbers on the tanks",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 18.27,
+   "kind": "whip",
+   "note": "whip pan left, peak 855 %w/s, heavy motion blur, lands in the morning",
+   "basis": "measured"
+  },
+  {
+   "t": 21.27,
+   "kind": "fly-through veil",
+   "note": "dust veil washes the frame to sepia",
+   "basis": "seen"
+  },
+  {
+   "t": 41.37,
+   "kind": "flash",
+   "note": "one pale frame inside the crash zoom on the wheel",
+   "basis": "seen"
+  },
+  {
+   "t": 41.43,
+   "kind": "crash zoom",
+   "note": "zoom -193 %/s with radial blur",
+   "basis": "measured"
+  },
+  {
+   "t": 44.63,
+   "kind": "crash pull-out",
+   "note": "zoom -123 %/s off the officer",
+   "basis": "measured"
+  },
+  {
+   "t": 33.33,
+   "kind": "one camera",
+   "note": "0 ffmpeg scene changes in 68 s; the one detector cut (33.33) is a relight on the same camera",
+   "basis": "seen"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.1..-16.8 LUFS 0-60 s, a dip to -18.1 at 35 s (night relight), -28.3 in the last 5 s; LRA 1.9 LU",
+  "basis": "measured"
+ },
+ "notes": "One unbroken camera through a tank depot, a summer field, a rain road and a snow field: place and time change by relights, a whip and a dust veil, never a plain cut. Close passes on wheels and tracks with heavy motion blur carry the energy."
+}

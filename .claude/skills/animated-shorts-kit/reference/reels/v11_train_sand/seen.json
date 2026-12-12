@@ -1,0 +1,838 @@
+{
+ "id": "v11",
+ "segments": [
+  {
+   "i": 1,
+   "t": 1.53,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 2.5,
+   "lens_mm_est": 35,
+   "move": "push-in with a small pan on the loco and driver",
+   "speed": "medium",
+   "focus": "the driver on the boiler holding a sack",
+   "dof": "shallow",
+   "motion_blur": "some",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "soft on the brass",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 2,
+   "t": 4.07,
+   "size": "CU",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 35,
+   "move": "fast dive down to the drive wheel",
+   "speed": "fast",
+   "focus": "the drive wheel, rods and the glowing sand pipe",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "soft on the glowing pipe",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 3,
+   "t": 6.07,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "pan right across the yard to the shed and water tower",
+   "speed": "medium",
+   "focus": "the wagon load inside a glowing box",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "soft on the hologram box",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 4,
+   "t": 8.07,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 2.5,
+   "lens_mm_est": 35,
+   "move": "slow push-in as the loco turns x-ray",
+   "speed": "slow",
+   "focus": "the sand dome and the glowing pipe to the wheels",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "glow on the x-ray pipe",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 5,
+   "t": 10.07,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 3,
+   "lens_mm_est": 28,
+   "move": "slow pull-out to the loco at the station platform",
+   "speed": "slow",
+   "focus": "the teal loco, red loco behind",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "soft on the brass",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 6,
+   "t": 13.57,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 2.5,
+   "lens_mm_est": 50,
+   "move": "slow push-in, then along to the x-ray tender",
+   "speed": "slow",
+   "focus": "the cat in the sand dome and the driver",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "late afternoon forest valley station",
+    "sun": "low, warm, from the left; hill in soft shade",
+    "fog": "light haze on the forested slope",
+    "bloom": "soft on the brass",
+    "grade": "teal and gold loco, muted greens"
+   }
+  },
+  {
+   "i": 7,
+   "t": 18.07,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 35,
+   "move": "fast pan right along an open sunny line to the tender",
+   "speed": "medium",
+   "focus": "a train coming round the curve, then the cab",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "bright day on an open line",
+    "sun": "high, white, from the left",
+    "fog": "soft haze on the far hills",
+    "bloom": "soft on the clouds",
+    "grade": "clean blue sky, fresh greens"
+   }
+  },
+  {
+   "i": 8,
+   "t": 20.28,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 40,
+   "lens_mm_est": 35,
+   "move": "slow pull-out inside the white",
+   "speed": "slow",
+   "focus": "none; whiteout",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "whiteout between places",
+    "sun": "none",
+    "fog": "full white mist, next place faint inside it",
+    "bloom": "whole frame blown to white",
+    "grade": "near white, slightly cool"
+   }
+  },
+  {
+   "i": 9,
+   "t": 22.37,
+   "size": "EWS",
+   "angle": "top",
+   "height_m_est": 40,
+   "lens_mm_est": 35,
+   "move": "slow pull-out over the valley",
+   "speed": "slow",
+   "focus": "two trains side by side on parallel tracks",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the steam",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 10,
+   "t": 24.43,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "hold inside the white",
+   "speed": "static",
+   "focus": "none; whiteout with the next loco ghosted",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "whiteout between places",
+    "sun": "none",
+    "fog": "full white mist, next place faint inside it",
+    "bloom": "whole frame blown to white",
+    "grade": "near white, slightly cool"
+   }
+  },
+  {
+   "i": 11,
+   "t": 26.48,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "push-in tracking alongside the red loco cab",
+   "speed": "medium",
+   "focus": "the red-loco driver in the cab window",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the brass",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 12,
+   "t": 28.53,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1,
+   "lens_mm_est": 28,
+   "move": "slow pull-out inside the white",
+   "speed": "slow",
+   "focus": "none; whiteout with hills faint",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "whiteout between places",
+    "sun": "none",
+    "fog": "full white mist, next place faint inside it",
+    "bloom": "whole frame blown to white",
+    "grade": "near white, slightly cool"
+   }
+  },
+  {
+   "i": 13,
+   "t": 29.73,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 28,
+   "move": "slow push-in down the line, tracking with the trains",
+   "speed": "slow",
+   "focus": "the red train on the right track, rival far left",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the steam",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 14,
+   "t": 32.97,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "hold, tracking alongside the cab",
+   "speed": "static",
+   "focus": "the red-loco driver laughing, sparks below",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the sparks",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 15,
+   "t": 38.27,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 28,
+   "move": "slow push-in at wheel height, tracking",
+   "speed": "slow",
+   "focus": "the red loco's sparking drive wheels",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "strong on the spark fountains",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 16,
+   "t": 43.05,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1,
+   "lens_mm_est": 28,
+   "move": "slow push-in on the kitchen",
+   "speed": "slow",
+   "focus": "a man sliding on the tiles in socks",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright kitchen interior",
+    "sun": "daylight through the window from the right",
+    "fog": "none",
+    "bloom": "soft on the window",
+    "grade": "cream walls, teal-white checker floor, yellow curtains"
+   }
+  },
+  {
+   "i": 17,
+   "t": 46.93,
+   "size": "CU",
+   "angle": "low",
+   "height_m_est": 0.3,
+   "lens_mm_est": 24,
+   "move": "slow push-in on the spinning wheels",
+   "speed": "slow",
+   "focus": "red drive wheels throwing sparks",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "strong on the sparks",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 18,
+   "t": 50.1,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.8,
+   "lens_mm_est": 28,
+   "move": "fast push-in with a pan as the teal loco surges past",
+   "speed": "medium",
+   "focus": "the teal loco charging up",
+   "dof": "deep",
+   "motion_blur": "some",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the steam",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 19,
+   "t": 52.2,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "slow pan right along the x-ray loco",
+   "speed": "slow",
+   "focus": "glowing sand pipes from the dome to the rails",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "glow on the pipes",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 20,
+   "t": 56.43,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 28,
+   "move": "slow push-in as the teal loco overtakes",
+   "speed": "slow",
+   "focus": "the teal loco passing the red one",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "rain haze",
+    "bloom": "soft on the steam",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  },
+  {
+   "i": 21,
+   "t": 60.63,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 2,
+   "lens_mm_est": 50,
+   "move": "hold on the cat in the sand dome",
+   "speed": "static",
+   "focus": "the cat and the brass bell",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "overcast autumn valley, light drizzle",
+    "sun": "none; flat overcast",
+    "fog": "grey mist down the valley",
+    "bloom": "soft on the brass bell",
+    "grade": "muted grey-blue with saturated orange-red foliage"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "teal-loco driver",
+   "seen_t": [
+    9.29,
+    1.53,
+    13.57,
+    19.3
+   ],
+   "body": "stick limbs, small torso",
+   "head": "big round white head",
+   "face": "sleepy half-lid eyes, small flat mouth",
+   "hair": "hidden under the cap",
+   "outfit": "denim-blue bib overalls, yellow neckerchief",
+   "accessories": "navy engineer cap with brass goggles, a sack",
+   "moves": "stands on the boiler, shrugs, leans out of the cab",
+   "basis": "seen"
+  },
+  {
+   "who": "red-loco driver",
+   "seen_t": [
+    11.5,
+    26.48,
+    32.97,
+    39.5
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "huge open laughing grin, squeezed eyes; later wide-eyed shock",
+   "hair": "hidden under the cap",
+   "outfit": "dark red jacket",
+   "accessories": "dark red conductor cap with a black peak and gold band",
+   "moves": "leans out of the cab window, laughs, gapes",
+   "basis": "seen"
+  },
+  {
+   "who": "tuxedo cat",
+   "seen_t": [
+    13.57,
+    19.3,
+    60.63
+   ],
+   "body": "small black-and-white cat",
+   "head": "round with pointed ears",
+   "face": "big eyes, small smile",
+   "hair": "black and white fur",
+   "outfit": "none",
+   "accessories": "none",
+   "moves": "sits in the sand dome and the cab, turns its head",
+   "basis": "seen"
+  },
+  {
+   "who": "man in a kitchen (aside)",
+   "seen_t": [
+    43.05
+   ],
+   "body": "thin black-outlined stick limbs",
+   "head": "round white head with a few spiky hair strands",
+   "face": "big worried eyes, small round mouth",
+   "hair": "few spiky dark strands",
+   "outfit": "green button shirt",
+   "accessories": "red-white striped socks",
+   "moves": "slides across the tiles in socks, arms out",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "teal 4-4-0 steam loco with gold trim, brass sand dome and bell, red cowcatcher",
+   "seen_t": [
+    10.07,
+    1.53,
+    52.2
+   ],
+   "size_vs_person": 3.3,
+   "size_basis": "at 10.07: loco ~400 px rail to stack top vs the driver standing on the boiler ~120 px (720x1280)",
+   "moving_parts": [
+    "drive wheels and rods",
+    "sand pipes glow",
+    "bell",
+    "smoke"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "red-black steam loco with a gold numeral on the cab",
+   "seen_t": [
+    26.48,
+    32.97,
+    39.5
+   ],
+   "size_vs_person": 3.3,
+   "size_basis": "same build as the teal loco; driver at the window about a third of its height",
+   "moving_parts": [
+    "drive wheels and rods",
+    "spark fountains",
+    "smoke"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "red engine shed with arched door and a wooden water tower",
+   "seen_t": [
+    6.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden station building with a hanging name board",
+   "seen_t": [
+    10.07,
+    9.29
+   ],
+   "size_vs_person": 2.5,
+   "size_basis": "at 10.07: building ~150 px eaves to ground vs the driver ~60 px at a similar depth (360x640)",
+   "moving_parts": [],
+   "basis": "estimated"
+  },
+  {
+   "what": "freight wagon carrying a gold sand load",
+   "seen_t": [
+    6.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "load highlighted in a glowing box"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "tender with coal and water compartments (x-ray view)",
+   "seen_t": [
+    15.3
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "compartments revealed through a translucent body"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "kitchen set: cream cabinets, cooker, fridge, table and chairs, checker floor",
+   "seen_t": [
+    43.05
+   ],
+   "size_vs_person": null,
+   "size_basis": "furniture far behind the person, not at the same depth",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 3.3,
+   "kind": "glowing pipe trace",
+   "note": "orange glow with light beads running along the sand pipe down to the wheels",
+   "basis": "seen"
+  },
+  {
+   "t": 6.07,
+   "kind": "hologram box",
+   "note": "translucent cyan box outline around the wagon load",
+   "basis": "seen"
+  },
+  {
+   "t": 8.07,
+   "kind": "x-ray body",
+   "note": "loco body turns translucent cyan, inner pipe glows gold",
+   "basis": "seen"
+  },
+  {
+   "t": 15.3,
+   "kind": "x-ray tender",
+   "note": "tender shell turns cyan glass; coal and water compartments glow orange and blue",
+   "basis": "seen"
+  },
+  {
+   "t": 22.37,
+   "kind": "steam plumes",
+   "note": "two thick white plumes from the side-by-side trains in the misty valley",
+   "basis": "seen"
+  },
+  {
+   "t": 29.73,
+   "kind": "drizzle",
+   "note": "fine rain streaks over the autumn line",
+   "basis": "seen"
+  },
+  {
+   "t": 32.97,
+   "kind": "sparks",
+   "note": "spark spray from the red loco's wheels on the rails",
+   "basis": "seen"
+  },
+  {
+   "t": 46.93,
+   "kind": "spark fountains and speed lines",
+   "note": "yellow spark sprays and streak lines off the spinning wheels; leaves on the ballast",
+   "basis": "seen"
+  },
+  {
+   "t": 52.2,
+   "kind": "glowing sand pipes",
+   "note": "bright cream glowing tubes from the dome down to the rails",
+   "basis": "seen"
+  },
+  {
+   "t": 56.43,
+   "kind": "steam and rain",
+   "note": "white steam bursts from both locos in light rain",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 6.25,
+   "kind": "cash ding",
+   "note": "percussive onset 0.77 as the paid pill pops in",
+   "basis": "estimated"
+  },
+  {
+   "t": 7.73,
+   "kind": "scan whoosh",
+   "note": "percussive onsets 0.78 at 7.73 and 7.96 as the loco turns x-ray",
+   "basis": "estimated"
+  },
+  {
+   "t": 9.29,
+   "kind": "pop",
+   "note": "strongest percussive onset 0.93 as the zero-cost pill pops in",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.3,
+   "kind": "knock",
+   "note": "percussive onset 0.76 on the cab close-up",
+   "basis": "estimated"
+  },
+  {
+   "t": 25.73,
+   "kind": "whistle / chuff",
+   "note": "percussive onset 0.78 on the red loco charging",
+   "basis": "estimated"
+  },
+  {
+   "t": 37.55,
+   "kind": "metal screech",
+   "note": "percussive onset 0.73 with the wheel sparks",
+   "basis": "estimated"
+  },
+  {
+   "t": 39.5,
+   "kind": "metal screech",
+   "note": "percussive onset 0.79 with the spark fountains",
+   "basis": "estimated"
+  },
+  {
+   "t": 43.31,
+   "kind": "sock squeak / slide",
+   "note": "percussive onset 0.88 as the man slides on the tiles",
+   "basis": "estimated"
+  },
+  {
+   "t": 54.43,
+   "kind": "whoosh",
+   "note": "percussive onset 0.73 as the teal loco overtakes",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 1.53,
+   "kind": "in-world signs",
+   "note": "hanging name board on the station and a labelled sack in the driver's hand",
+   "basis": "seen"
+  },
+  {
+   "t": 6.07,
+   "kind": "price pill",
+   "note": "green rounded pill with a gold coin icon and white bold word, floats over the wagon",
+   "basis": "seen"
+  },
+  {
+   "t": 8.07,
+   "kind": "weight pill",
+   "note": "dark navy rounded pill with a cyan rim, small sand-pile icon and white bold text",
+   "basis": "seen"
+  },
+  {
+   "t": 9.29,
+   "kind": "cost pill",
+   "note": "dark rounded pill with a red rim, crossed-coin icon and a red number",
+   "basis": "seen"
+  },
+  {
+   "t": 15.3,
+   "kind": "resource pills",
+   "note": "dark rounded pills with icons (coal lump, water drop) beside each glowing compartment",
+   "basis": "seen"
+  },
+  {
+   "t": 24.03,
+   "kind": "numbered markers",
+   "note": "three dark circles with white rims and numbers over the hills ahead",
+   "basis": "seen"
+  },
+  {
+   "t": 24.03,
+   "kind": "progress panel",
+   "note": "dark navy rounded panel top centre: hill profile line, three numbered stops, a train marker moving along, yellow fill for the part done; stays to the end",
+   "basis": "seen"
+  },
+  {
+   "t": 24.7,
+   "kind": "stage pill",
+   "note": "yellow-rimmed dark navy pill with white bold word and number, upper middle; a second one at 28.8",
+   "basis": "seen"
+  },
+  {
+   "t": 53.2,
+   "kind": "check pill",
+   "note": "dark pill with a green rim and a green check mark slides in bottom left",
+   "basis": "seen"
+  },
+  {
+   "t": 57.0,
+   "kind": "end-card overlay",
+   "note": "large title block over the live last shot; the shot keeps playing under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 4.07,
+   "kind": "fast dive",
+   "note": "peak 1310 %w/s tilt down to the wheel, frames smeared in between",
+   "basis": "measured"
+  },
+  {
+   "t": 15.85,
+   "kind": "dip to white",
+   "note": "cream whiteout ~0.3 s; the next place fades up out of the white",
+   "basis": "seen"
+  },
+  {
+   "t": 20.2,
+   "kind": "dip to white",
+   "note": "cool whiteout ~0.4 s with faint mountains, resolves to the valley aerial",
+   "basis": "seen"
+  },
+  {
+   "t": 24.35,
+   "kind": "dip to white",
+   "note": "whiteout ~0.4 s, the next loco ghosted inside it",
+   "basis": "seen"
+  },
+  {
+   "t": 28.45,
+   "kind": "dip to white",
+   "note": "whiteout ~0.4 s, resolves to the low track view",
+   "basis": "seen"
+  },
+  {
+   "t": 35.3,
+   "kind": "dip to white",
+   "note": "whiteout ~0.3 s, resolves to the sparking wheels",
+   "basis": "seen"
+  },
+  {
+   "t": 41.33,
+   "kind": "hard cut out to an aside",
+   "note": "cut to an unrelated kitchen gag and a hard cut back at 44.77",
+   "basis": "seen"
+  },
+  {
+   "t": 50.1,
+   "kind": "motion blur on the surge",
+   "note": "teal loco smeared as the camera pushes in with it",
+   "basis": "measured"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.0 LUFS in the first 5 s, -15.3..-16.6 from 5 to 60 s, drops to -31.3 in the last 2 s; LRA 1.4 LU",
+  "basis": "measured"
+ },
+ "notes": "Signature move is the dip to white: five short whiteouts carry the camera from the station yard to the misty autumn race, each new place fading up out of the white. Inside places it is one gliding camera with x-ray cutaways and floating pills; the only hard cuts are a kitchen gag and back."
+}

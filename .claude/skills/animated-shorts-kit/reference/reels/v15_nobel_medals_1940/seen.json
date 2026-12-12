@@ -1,0 +1,1508 @@
+{
+ "id": "v15",
+ "segments": [
+  {
+   "i": 1,
+   "t": 0.83,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 2.5,
+   "lens_mm_est": 28,
+   "move": "slow drift with a slight roll along the quay as the column marches in",
+   "speed": "slow",
+   "focus": "the front soldiers of a long marching column",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "hazy daylight harbour street",
+    "sun": "low warm sun behind the houses, soft",
+    "fog": "light haze down the street",
+    "bloom": "soft on the peach sky",
+    "grade": "peach sky, pastel gabled houses, grey cobbles"
+   }
+  },
+  {
+   "i": 2,
+   "t": 2.28,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 6,
+   "lens_mm_est": 35,
+   "move": "whip lands on a facade window, then a fast push-in",
+   "speed": "fast",
+   "focus": "the chemist peeking from the window",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "sunlit cream facade",
+    "sun": "soft frontal daylight",
+    "fog": "slight haze",
+    "bloom": "soft on the cream wall",
+    "grade": "warm cream, low saturation"
+   }
+  },
+  {
+   "i": 3,
+   "t": 3.3,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "slow push-in straight down on open medal boxes",
+   "speed": "slow",
+   "focus": "the gold medal on red velvet",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "dark slate tabletop",
+    "sun": "none; soft top light",
+    "fog": "none",
+    "bloom": "faint on the gold",
+    "grade": "saturated red velvet on dark slate"
+   }
+  },
+  {
+   "i": 4,
+   "t": 4.68,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "slow push-in on the labelled jar",
+   "speed": "slow",
+   "focus": "the jar label and rising bubbles",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "lab close-up",
+    "sun": "none; soft lab light from behind",
+    "fog": "none",
+    "bloom": "glow through the amber liquid",
+    "grade": "warm amber, mint background"
+   }
+  },
+  {
+   "i": 5,
+   "t": 6.95,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "push-in on two men under a bright window",
+   "speed": "medium",
+   "focus": "the two physicists wearing medals",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "wood-panelled ceremony hall",
+    "sun": "bright window backlight behind the pair",
+    "fog": "light haze in the beam",
+    "bloom": "strong on the window",
+    "grade": "warm wood, red curtains, deep shadows"
+   }
+  },
+  {
+   "i": 6,
+   "t": 8.32,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "whip lands top-down on two medals and a magnifying glass",
+   "speed": "whip",
+   "focus": "the upper medal under the glass",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "dark wooden tabletop",
+    "sun": "none; warm soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm gold on maroon wood, soft vignette"
+   }
+  },
+  {
+   "i": 7,
+   "t": 8.67,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "near-hold top-down; the magnifier glides over the upper medal",
+   "speed": "slow",
+   "focus": "the engraved plate under the glass",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "dark wooden tabletop",
+    "sun": "none; warm soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm gold on maroon wood, soft vignette"
+   }
+  },
+  {
+   "i": 8,
+   "t": 9.0,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "near-hold; magnifier slides down-right off the upper medal",
+   "speed": "slow",
+   "focus": "the magnifier rim and the medal edge",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "dark wooden tabletop",
+    "sun": "none; warm soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm gold on maroon wood, soft vignette"
+   }
+  },
+  {
+   "i": 9,
+   "t": 9.37,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "near-hold; magnifier moves onto the lower medal",
+   "speed": "slow",
+   "focus": "the lower medal plate under the glass",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "dark wooden tabletop",
+    "sun": "none; warm soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm gold on maroon wood, soft vignette"
+   }
+  },
+  {
+   "i": 10,
+   "t": 9.78,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.6,
+   "lens_mm_est": 50,
+   "move": "hold; magnifier rests on the lower medal",
+   "speed": "static",
+   "focus": "the lower medal under the glass",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "dark wooden tabletop",
+    "sun": "none; warm soft top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "warm gold on maroon wood, soft vignette"
+   }
+  },
+  {
+   "i": 11,
+   "t": 10.78,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 28,
+   "move": "fast pan left along a forest road past a warning sign and a guard",
+   "speed": "fast",
+   "focus": "the sign on two posts",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright day forest road",
+    "sun": "high white daylight",
+    "fog": "slight haze on the far pines",
+    "bloom": "soft on the pale sky",
+    "grade": "saturated greens, pale sky, sandy road"
+   }
+  },
+  {
+   "i": 12,
+   "t": 12.48,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "whip lands on the worried chemist, slow push-in",
+   "speed": "medium",
+   "focus": "the chemist's sweating face",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "lab corridor",
+    "sun": "none; hot doorway glow behind him",
+    "fog": "none",
+    "bloom": "strong on the doorway",
+    "grade": "mint walls, warm doorway, white coat"
+   }
+  },
+  {
+   "i": 13,
+   "t": 13.92,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "push-in on the chemist in front of two framed portraits",
+   "speed": "medium",
+   "focus": "the chemist between the portraits",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "lab corridor with portraits",
+    "sun": "none; soft even interior light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "mint stripes, dark wood, white coat"
+   }
+  },
+  {
+   "i": 14,
+   "t": 15.53,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "high angle with a slow roll over soldiers spreading across the cobbles",
+   "speed": "medium",
+   "focus": "the marching soldiers",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "cobbled square, soft daylight",
+    "sun": "soft overcast top light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "grey cobbles, olive uniforms, low saturation"
+   }
+  },
+  {
+   "i": 15,
+   "t": 17.37,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "near-hold, slight push-in at the lab bench",
+   "speed": "slow",
+   "focus": "the chemist pouring from a brown bottle into the jar",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 16,
+   "t": 19.02,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "push-in on a wall clock while the hands spin",
+   "speed": "medium",
+   "focus": "the spinning clock hands",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "clock face close-up",
+    "sun": "flat soft light",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "cream face, black numerals"
+   }
+  },
+  {
+   "i": 17,
+   "t": 21.25,
+   "size": "ECU",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "slow push-in through the glass into the liquid",
+   "speed": "slow",
+   "focus": "the medal face fading in the acid",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "inside the acid",
+    "sun": "diffuse warm glow through the liquid",
+    "fog": "dense orange haze",
+    "bloom": "soft on the bubbles",
+    "grade": "peach-orange, very low contrast"
+   }
+  },
+  {
+   "i": 18,
+   "t": 23.58,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "push-in past the jar to the chemist's face",
+   "speed": "medium",
+   "focus": "the jar with the chemist beside it",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 19,
+   "t": 25.7,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "fast pull-out from the jar and date card on a shelf to the chemist at the shelves",
+   "speed": "fast",
+   "focus": "the jar beside the date card, then the chemist",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 20,
+   "t": 26.95,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "hold through a double exposure into the lab doorway",
+   "speed": "static",
+   "focus": "the doorway fading in over the chemist",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "pastel lab doorway",
+    "sun": "none; hot white glow through the door window",
+    "fog": "none",
+    "bloom": "strong on the door window",
+    "grade": "mint walls, red-white checker floor, warm wood"
+   }
+  },
+  {
+   "i": 21,
+   "t": 28.05,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 28,
+   "move": "hold on the doorway; door swings open and two soldiers step in",
+   "speed": "static",
+   "focus": "the soldiers by the opened door",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "pastel lab doorway",
+    "sun": "none; hot white glow through the door window",
+    "fog": "none",
+    "bloom": "strong on the door window",
+    "grade": "mint walls, red-white checker floor, warm wood"
+   }
+  },
+  {
+   "i": 22,
+   "t": 29.68,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "push-in on a soldier yanking open a filing cabinet",
+   "speed": "medium",
+   "focus": "the soldier and the open drawer",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 23,
+   "t": 30.68,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "whip lands, then hold as papers fly up",
+   "speed": "static",
+   "focus": "the soldier's gritted teeth and the flying papers",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 24,
+   "t": 31.78,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "hold on the shelf as a soldier walks past in the foreground",
+   "speed": "static",
+   "focus": "the jar on the shelf behind the passing soldier",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 25,
+   "t": 33.07,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "hold on two men at a deck rail at night",
+   "speed": "static",
+   "focus": "the chemist and the captain at the rail",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "night on a boat deck",
+    "sun": "cold moonlight from top right, a bright deck lamp below",
+    "fog": "slight mist over the water",
+    "bloom": "strong on the moon and the deck lamp",
+    "grade": "deep navy blue, cool"
+   }
+  },
+  {
+   "i": 26,
+   "t": 34.83,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "push-in on the jar and the date card on the shelf",
+   "speed": "medium",
+   "focus": "the jar label and the date card",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 27,
+   "t": 36.48,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 28,
+   "move": "push-in on the chemist standing in the doorway",
+   "speed": "medium",
+   "focus": "the chemist in the glowing doorway",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "pastel lab doorway",
+    "sun": "none; hot white glow through the door window",
+    "fog": "none",
+    "bloom": "strong on the door window",
+    "grade": "mint walls, red-white checker floor, warm wood"
+   }
+  },
+  {
+   "i": 28,
+   "t": 37.75,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "hold, then a fast push into the jar label at the end",
+   "speed": "static",
+   "focus": "the grinning chemist pointing at the shelf",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 29,
+   "t": 39.53,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "slow push-in over a sea of sleeping gold spheres",
+   "speed": "slow",
+   "focus": "the sphere sea and the two coloured balls at the top",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "micro world of atoms",
+    "sun": "none; warm even top light",
+    "fog": "none",
+    "bloom": "soft speculars on every sphere",
+    "grade": "saturated gold-orange"
+   }
+  },
+  {
+   "i": 30,
+   "t": 44.43,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 0.8,
+   "lens_mm_est": 35,
+   "move": "long slow travel in among the spheres",
+   "speed": "slow",
+   "focus": "the green ball pulling at a gold sphere",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "micro world of atoms",
+    "sun": "none; warm even top light",
+    "fog": "none",
+    "bloom": "soft speculars on every sphere",
+    "grade": "saturated gold-orange"
+   }
+  },
+  {
+   "i": 31,
+   "t": 49.05,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "zoom-blur landing, then hold at the bench",
+   "speed": "static",
+   "focus": "the chemist adding drops into the jar",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "zoom_cut",
+   "light": {
+    "scene_type": "pastel lab interior",
+    "sun": "none; soft warm interior light, lit bottles glow",
+    "fog": "none",
+    "bloom": "soft on the backlit bottles",
+    "grade": "mint-green walls, warm wood, coloured glass"
+   }
+  },
+  {
+   "i": 32,
+   "t": 51.13,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "fast push-in through the glass",
+   "speed": "fast",
+   "focus": "gold dust settling to the bottom of the jar",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "inside the jar",
+    "sun": "diffuse warm glow",
+    "fog": "dense peach haze",
+    "bloom": "none",
+    "grade": "peach-orange, very soft"
+   }
+  },
+  {
+   "i": 33,
+   "t": 52.9,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 28,
+   "move": "landing from a blurred move, fast push-in on a building facade",
+   "speed": "fast",
+   "focus": "the building entrance under the flag",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright day town square",
+    "sun": "soft high daylight from the left",
+    "fog": "light haze",
+    "bloom": "soft on the cream facade",
+    "grade": "cream facade, navy roof, grey cobbles"
+   }
+  },
+  {
+   "i": 34,
+   "t": 54.53,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1,
+   "lens_mm_est": 35,
+   "move": "slow push-in on glowing moulds as molten gold pours",
+   "speed": "slow",
+   "focus": "the molten gold in the round mould",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "dark foundry",
+    "sun": "none; molten-gold glow and warm practicals",
+    "fog": "faint smoke",
+    "bloom": "strong on the pour and the hot mould",
+    "grade": "deep orange on brick red"
+   }
+  },
+  {
+   "i": 35,
+   "t": 56.57,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "slow push-in on a stage with three men raising medals",
+   "speed": "slow",
+   "focus": "the three medal winners",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "ceremony stage",
+    "sun": "warm stage spotlights from the front",
+    "fog": "none",
+    "bloom": "soft on the raised medals",
+    "grade": "saturated royal-blue curtain, warm wood floor"
+   }
+  },
+  {
+   "i": 36,
+   "t": 58.73,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "slow push-in on the dim shelf as a soldier passes in the foreground",
+   "speed": "slow",
+   "focus": "the jar on the shelf and the passing soldier",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "dim lab shelf",
+    "sun": "none; flat low light",
+    "fog": "light haze",
+    "bloom": "soft on the bottle highlights",
+    "grade": "desaturated grey-sepia, faded"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "young chemist",
+   "seen_t": [
+    2.28,
+    12.48,
+    17.37,
+    49.05
+   ],
+   "body": "stick limbs, white coat torso",
+   "head": "big round white head",
+   "face": "round black-rimmed glasses, wavy worried mouth, sweat drop, sly half-lid smirk, wide grin",
+   "hair": "black bowl cut with stray strands",
+   "outfit": "white lab coat, white shirt, red tie, pocket badge with a pen",
+   "accessories": "brown acid bottle, glass dropper",
+   "moves": "peeks from a window, pours, points at shelves, stands in a doorway",
+   "basis": "seen"
+  },
+  {
+   "who": "soldiers",
+   "seen_t": [
+    0.83,
+    15.53,
+    28.05,
+    29.68,
+    30.68
+   ],
+   "body": "round olive tunic bodies on stick legs",
+   "head": "round white heads",
+   "face": "slanted angry brows, flat mouth or gritted teeth",
+   "hair": "hidden under the helmet",
+   "outfit": "olive tunic with four pockets, black belt with a brass buckle",
+   "accessories": "olive steel helmet",
+   "moves": "march in tight columns, yank drawers open, fling papers, walk past",
+   "basis": "seen"
+  },
+  {
+   "who": "older physicist with a moustache",
+   "seen_t": [
+    6.95,
+    13.92
+   ],
+   "body": "stick limbs, bean-shaped body",
+   "head": "bald round head with dark side hair",
+   "face": "thick black moustache, closed eyes",
+   "hair": "bald with dark sides",
+   "outfit": "brown suit, white shirt",
+   "accessories": "gold medal on a red ribbon",
+   "moves": "stands beside his colleague, later a framed portrait",
+   "basis": "seen"
+  },
+  {
+   "who": "physicist with glasses",
+   "seen_t": [
+    6.95,
+    13.92
+   ],
+   "body": "stick limbs, bean-shaped body",
+   "head": "bald round head with grey side hair",
+   "face": "small round glasses, calm flat mouth",
+   "hair": "bald with grey sides",
+   "outfit": "blue suit, white shirt",
+   "accessories": "gold medal on a red ribbon",
+   "moves": "stands still, later a framed portrait",
+   "basis": "seen"
+  },
+  {
+   "who": "officer in a peaked cap",
+   "seen_t": [
+    8.03
+   ],
+   "body": "stick limbs, dark coat",
+   "head": "round white head",
+   "face": "angry brows, frown",
+   "hair": "hidden under the cap",
+   "outfit": "dark coat",
+   "accessories": "dark peaked cap with a red band",
+   "moves": "steps into the edge of frame",
+   "basis": "seen"
+  },
+  {
+   "who": "boat captain",
+   "seen_t": [
+    33.07
+   ],
+   "body": "stick limbs, slim torso",
+   "head": "round pale head in blue moonlight",
+   "face": "thick moustache, stern brows",
+   "hair": "hidden under the cap",
+   "outfit": "blue double-breasted coat with a tie",
+   "accessories": "dark peaked cap with a badge",
+   "moves": "stands at the rail",
+   "basis": "seen"
+  },
+  {
+   "who": "three medal winners",
+   "seen_t": [
+    56.57
+   ],
+   "body": "stick limbs, bean-shaped bodies",
+   "head": "round white heads",
+   "face": "two with round glasses and toothy grins, one with a closed-eye smile",
+   "hair": "two bald with grey sides, one blond",
+   "outfit": "dark navy suits, white shirts, red or gold ties",
+   "accessories": "gold medals held up",
+   "moves": "raise the medals overhead",
+   "basis": "seen"
+  },
+  {
+   "who": "atom characters",
+   "seen_t": [
+    39.53,
+    44.43
+   ],
+   "body": "shiny spheres, no limbs",
+   "head": "the sphere is the head",
+   "face": "closed sleepy eyes and small smiles; red ball angry, green ball scowling",
+   "hair": "none",
+   "outfit": "gold glossy skin; red and green for the two acid balls with white labels",
+   "accessories": "floating sleep letters",
+   "moves": "doze in a packed sea; the green ball pushes in and grabs one",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "glass jar of amber-orange acid with a cream paper label",
+   "seen_t": [
+    17.37,
+    25.7,
+    34.83,
+    49.05
+   ],
+   "size_vs_person": 0.2,
+   "size_basis": "at 17.37 (360x640 mosaic tile): jar ~105 px vs the chemist's head ~165 px; full body ~530 px estimated from the 1:3 head ratio",
+   "moving_parts": [
+    "liquid level",
+    "bubbles",
+    "dropper"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "tear-off date card on a small stand (red header, white page)",
+   "seen_t": [
+    25.7,
+    34.83
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person near; sits beside the jar, about half the jar height",
+   "moving_parts": [
+    "pages change"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "two gold medals with embossed name plates",
+   "seen_t": [
+    6.95,
+    8.67,
+    9.78
+   ],
+   "size_vs_person": 0.06,
+   "size_basis": "at 6.95 (360x640 mosaic tile): worn medal ~20 px vs the physicist ~318 px; shown giant in the top-down",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "magnifying glass with a black rim and brown handle",
+   "seen_t": [
+    8.67
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in the top-down; about the medal's width",
+   "moving_parts": [
+    "slides across the medals"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "dark medal boxes with red velvet lids",
+   "seen_t": [
+    3.3
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "lid open"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden lab door with a glowing window and a door plate",
+   "seen_t": [
+    28.05,
+    36.48
+   ],
+   "size_vs_person": 1.8,
+   "size_basis": "at 28.05 (360x640 mosaic tile): door ~540 px top to floor vs the front soldier ~295 px",
+   "moving_parts": [
+    "door swings open"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "tall shelf unit full of coloured bottles",
+   "seen_t": [
+    17.37,
+    37.75
+   ],
+   "size_vs_person": null,
+   "size_basis": "the chemist stands much nearer the lens; shelves fill the frame top",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "filing cabinet with three drawers",
+   "seen_t": [
+    29.68
+   ],
+   "size_vs_person": 0.65,
+   "size_basis": "at 29.68 the cabinet top reaches the soldier's chest; feet out of frame",
+   "moving_parts": [
+    "drawers pull out"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "row of tall pastel gabled houses on a quay with iron street lamps",
+   "seen_t": [
+    0.83
+   ],
+   "size_vs_person": 2.0,
+   "size_basis": "at 0.83 (360x640 mosaic tile): lamp ~185 px vs soldiers at the same depth ~95 px; houses taller and cut by the frame",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "cream facade with large lettering and white-framed windows",
+   "seen_t": [
+    2.28
+   ],
+   "size_vs_person": null,
+   "size_basis": "the chemist is seen waist-up inside the window only",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "ceremony hall with red curtains, a tall bright window and a chandelier",
+   "seen_t": [
+    6.95
+   ],
+   "size_vs_person": 0.7,
+   "size_basis": "at 6.95 (360x640 mosaic tile): window ~225 px vs the physicists ~318 px",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden warning sign on two posts beside a red barrier bar",
+   "seen_t": [
+    10.78
+   ],
+   "size_vs_person": null,
+   "size_basis": "the guard stands far behind the sign",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "round wall clock",
+   "seen_t": [
+    19.02
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "hands spin"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "green chalkboard with chalk equations",
+   "seen_t": [
+    28.05,
+    36.48
+   ],
+   "size_vs_person": 0.75,
+   "size_basis": "at 28.05: board ~220 px tall vs soldier ~295 px (mosaic tile)",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "boat deck rail with a long wooden pole and a small sign with a red lamp",
+   "seen_t": [
+    33.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "men seen waist-up behind the rail",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "sea of glossy gold spheres with faces",
+   "seen_t": [
+    39.53,
+    44.43
+   ],
+   "size_vs_person": null,
+   "size_basis": "micro world, no person",
+   "moving_parts": [
+    "spheres bob",
+    "one is pulled away"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "cream building with a navy roof and a blue flag with a yellow cross on a pole",
+   "seen_t": [
+    52.9
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "flag"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "foundry moulds before a red brick wall",
+   "seen_t": [
+    54.53
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [
+    "molten pour"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "stage with a blue curtain and dark podium blocks",
+   "seen_t": [
+    56.57
+   ],
+   "size_vs_person": null,
+   "size_basis": "winners stand far behind the near podiums",
+   "moving_parts": [
+    "none"
+   ],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 4.68,
+   "kind": "bubbles",
+   "note": "beads of gas rise through the amber liquid in the jar",
+   "basis": "seen"
+  },
+  {
+   "t": 17.37,
+   "kind": "liquid pour",
+   "note": "acid poured from a tilted brown bottle into the jar",
+   "basis": "seen"
+  },
+  {
+   "t": 19.02,
+   "kind": "time-lapse hands",
+   "note": "clock hands spin fast with faint ghost trails",
+   "basis": "seen"
+  },
+  {
+   "t": 21.25,
+   "kind": "dissolving object",
+   "note": "the medal face fades out inside the liquid among rising bubbles",
+   "basis": "seen"
+  },
+  {
+   "t": 30.68,
+   "kind": "flying papers",
+   "note": "cream sheets burst up and fan out over the soldier's helmet",
+   "basis": "seen"
+  },
+  {
+   "t": 33.07,
+   "kind": "moon and lamp glow",
+   "note": "large soft moon top right, bright glowing lamp spill on the deck",
+   "basis": "seen"
+  },
+  {
+   "t": 34.83,
+   "kind": "date card change",
+   "note": "the tear-off card shows a new page between shots of the same shelf",
+   "basis": "seen"
+  },
+  {
+   "t": 39.53,
+   "kind": "sleep letters",
+   "note": "small white Z letters drift above the dozing spheres",
+   "basis": "seen"
+  },
+  {
+   "t": 51.13,
+   "kind": "precipitate",
+   "note": "gold dust rains down and piles into a cone at the jar bottom",
+   "basis": "seen"
+  },
+  {
+   "t": 54.53,
+   "kind": "molten metal and embers",
+   "note": "glowing orange pour with floating ember dots over the brick wall",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 2.83,
+   "kind": "soft whoosh",
+   "note": "percussive onset 0.75 on the dissolve to the medal boxes",
+   "basis": "estimated"
+  },
+  {
+   "t": 5.83,
+   "kind": "hit",
+   "note": "strongest percussive onset 1.0 on the dissolve into the hall",
+   "basis": "estimated"
+  },
+  {
+   "t": 6.36,
+   "kind": "accent",
+   "note": "percussive onset 0.93 during the push-in on the pair",
+   "basis": "estimated"
+  },
+  {
+   "t": 6.92,
+   "kind": "accent",
+   "note": "percussive onset 0.94 during the push-in on the pair",
+   "basis": "estimated"
+  },
+  {
+   "t": 11.28,
+   "kind": "whoosh",
+   "note": "percussive onset 0.64 as the sign whips away",
+   "basis": "estimated"
+  },
+  {
+   "t": 13.4,
+   "kind": "hit",
+   "note": "percussive onset 0.84 on the cut to the portraits",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.23,
+   "kind": "clock tick",
+   "note": "percussive onset 0.79 while the clock hands spin",
+   "basis": "estimated"
+  },
+  {
+   "t": 20.39,
+   "kind": "fizz / bubble pop",
+   "note": "percussive onset 0.84 inside the acid",
+   "basis": "estimated"
+  },
+  {
+   "t": 27.05,
+   "kind": "door bang",
+   "note": "percussive onset 0.91 as the doorway fades in and the door opens",
+   "basis": "estimated"
+  },
+  {
+   "t": 30.6,
+   "kind": "paper flutter",
+   "note": "percussive onset 0.64 as the papers fly",
+   "basis": "estimated"
+  },
+  {
+   "t": 32.6,
+   "kind": "hit",
+   "note": "percussive onset 0.83 on the cut to the night deck",
+   "basis": "estimated"
+  },
+  {
+   "t": 34.09,
+   "kind": "page flip",
+   "note": "percussive onset 0.83 on the date-card shot",
+   "basis": "estimated"
+  },
+  {
+   "t": 41.52,
+   "kind": "pop",
+   "note": "percussive onset 0.82 in the sphere sea",
+   "basis": "estimated"
+  },
+  {
+   "t": 46.86,
+   "kind": "boing / grab",
+   "note": "percussive onset 0.92 as the green ball grabs a sphere",
+   "basis": "estimated"
+  },
+  {
+   "t": 53.87,
+   "kind": "metal clang / sizzle",
+   "note": "percussive onset 0.82 on the foundry pour",
+   "basis": "estimated"
+  },
+  {
+   "t": 59.4,
+   "kind": "end sting",
+   "note": "percussive onset 0.75 on the last shot",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 0.83,
+   "kind": "top hook line",
+   "note": "small white lowercase sans line with an emoji, pinned near the top, no box; gone after the first cut",
+   "basis": "seen"
+  },
+  {
+   "t": 2.28,
+   "kind": "in-world facade lettering",
+   "note": "large black serif capitals across the cream facade",
+   "basis": "seen"
+  },
+  {
+   "t": 4.68,
+   "kind": "in-world jar label",
+   "note": "cream rectangle with a black border, bold black sans title and a small formula line",
+   "basis": "seen"
+  },
+  {
+   "t": 8.67,
+   "kind": "in-world medal engraving",
+   "note": "raised rectangular name plates on the gold medals, a laurel border",
+   "basis": "seen"
+  },
+  {
+   "t": 10.78,
+   "kind": "in-world warning sign",
+   "note": "cream board in a wooden frame with dark serif capitals, red barrier bar beside it",
+   "basis": "seen"
+  },
+  {
+   "t": 12.48,
+   "kind": "in-world door plate",
+   "note": "small cream plate with dark sans text above the door",
+   "basis": "seen"
+  },
+  {
+   "t": 13.92,
+   "kind": "in-world portrait plates",
+   "note": "small yellow name plates under the two framed portraits",
+   "basis": "seen"
+  },
+  {
+   "t": 25.7,
+   "kind": "in-world date card",
+   "note": "white tear-off card with a red header strip and large black numerals",
+   "basis": "seen"
+  },
+  {
+   "t": 28.05,
+   "kind": "in-world chalkboard",
+   "note": "white chalk equations and a tiny jar sketch on a green board",
+   "basis": "seen"
+  },
+  {
+   "t": 33.07,
+   "kind": "in-world place sign",
+   "note": "small yellow sign on a post with a red lamp under it",
+   "basis": "seen"
+  },
+  {
+   "t": 39.53,
+   "kind": "in-world ball labels",
+   "note": "white formula text on the red and green balls",
+   "basis": "seen"
+  },
+  {
+   "t": 52.9,
+   "kind": "in-world facade lettering and flag",
+   "note": "dark serif letters over the door, blue flag with a yellow cross",
+   "basis": "seen"
+  },
+  {
+   "t": 57.17,
+   "kind": "end-card pill",
+   "note": "dark rounded pill with a red play icon and small white text, top centre, over the live last shots",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 1.6,
+   "kind": "whip",
+   "note": "the quay smears horizontally and lands on the facade",
+   "basis": "seen"
+  },
+  {
+   "t": 2.97,
+   "kind": "dissolve",
+   "note": "~0.15 s double exposure from the window to the medal boxes",
+   "basis": "seen"
+  },
+  {
+   "t": 4.68,
+   "kind": "soft-frame motion flag",
+   "note": "motion_blur flagged on a soft liquid close-up (sharpness 85)",
+   "basis": "measured"
+  },
+  {
+   "t": 8.16,
+   "kind": "whip",
+   "note": "hall smears sideways into the top-down medals",
+   "basis": "seen"
+  },
+  {
+   "t": 9.0,
+   "kind": "deep background blur",
+   "note": "dof_ratio 22.7: medal sharp, wood table soft",
+   "basis": "measured"
+  },
+  {
+   "t": 11.6,
+   "kind": "whip",
+   "note": "the sign smears horizontally into the lab corridor",
+   "basis": "seen"
+  },
+  {
+   "t": 15.53,
+   "kind": "roll",
+   "note": "roll 9.5 deg/s over the high-angle soldiers",
+   "basis": "measured"
+  },
+  {
+   "t": 21.25,
+   "kind": "soft focus through liquid",
+   "note": "sharpness 39.8, haze 1.31 inside the acid",
+   "basis": "measured"
+  },
+  {
+   "t": 25.7,
+   "kind": "fast pull-out",
+   "note": "pull-out peaking at 448 %w/s from the shelf to the chemist",
+   "basis": "measured"
+  },
+  {
+   "t": 26.95,
+   "kind": "dissolve",
+   "note": "~0.2 s double exposure from the shelves to the doorway",
+   "basis": "seen"
+  },
+  {
+   "t": 30.2,
+   "kind": "whip",
+   "note": "drawer shot smears into the flying-papers shot",
+   "basis": "seen"
+  },
+  {
+   "t": 31.17,
+   "kind": "dissolve",
+   "note": "~0.15 s double exposure from the papers to the shelf",
+   "basis": "seen"
+  },
+  {
+   "t": 32.54,
+   "kind": "landing blur",
+   "note": "slight blur on the first night frame after a hard cut",
+   "basis": "seen"
+  },
+  {
+   "t": 33.07,
+   "kind": "cold relit scene",
+   "note": "cct 9029 K moonlit blue against warm lab shots",
+   "basis": "measured"
+  },
+  {
+   "t": 38.46,
+   "kind": "push into the prop",
+   "note": "fast push into the jar label, then a double exposure into the sphere sea",
+   "basis": "seen"
+  },
+  {
+   "t": 38.5,
+   "kind": "speed spike",
+   "note": "s28 measured hold with a 2363 %w/s peak at the crash-in",
+   "basis": "measured"
+  },
+  {
+   "t": 48.4,
+   "kind": "zoom blur",
+   "note": "radial blur on the first frame back at the bench",
+   "basis": "seen"
+  },
+  {
+   "t": 51.13,
+   "kind": "soft-frame motion flag",
+   "note": "motion_blur flagged, sharpness 34.7, haze 1.6 in the jar",
+   "basis": "measured"
+  },
+  {
+   "t": 52.57,
+   "kind": "landing blur",
+   "note": "horizontal blur on the first frames of the building",
+   "basis": "seen"
+  },
+  {
+   "t": 54.53,
+   "kind": "soft-frame motion flag",
+   "note": "motion_blur flagged on the glowing pour (sharpness 22.9)",
+   "basis": "measured"
+  },
+  {
+   "t": 56.57,
+   "kind": "deep background blur",
+   "note": "dof_ratio 12.9: winners sharp, frame edges soft",
+   "basis": "measured"
+  },
+  {
+   "t": 57.44,
+   "kind": "dissolve to faded grade",
+   "note": "double exposure into a desaturated grey shelf shot (sat 0.18)",
+   "basis": "seen"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.9 LUFS in the first 5 s, -15.4..-17.6 from 5 to 60 s with dips at 15 s and 35 s; LRA 1.7 LU",
+  "basis": "measured"
+ },
+ "notes": "Fast stitch of ~1.6 s shots: most place changes are ~0.15 s double-exposure dissolves, with horizontal whips and a few hard cuts on beats. One hero prop (labelled jar plus a tear-off date card on the same shelf) recurs to mark time jumps, and a micro world of face-dotted gold spheres explains the chemistry."
+}

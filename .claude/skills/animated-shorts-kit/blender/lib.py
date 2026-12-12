@@ -802,9 +802,15 @@ class Bm:
 
     def obj(self, name):
         me = bpy.data.meshes.new(name)
-        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
-        self.bm.to_mesh(me)
-        self.bm.free()
+        bm = self.bm
+        pid = cur_part()
+        if pid and getattr(self, "route", True) and pid in getattr(self, "_pbm", {}):
+            # finished inside the open part block (a helper made its own builder there, e.g. driver_wheel): the object
+            # becomes part of that block (tagged by _sync); take its bmesh out so the block's exit does not emit it twice
+            self._pbm.pop(pid)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
         for m in self.mats:
             me.materials.append(m)
         o = bpy.data.objects.new(name, me)

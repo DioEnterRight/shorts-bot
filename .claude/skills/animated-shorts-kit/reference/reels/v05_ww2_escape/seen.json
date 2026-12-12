@@ -1,0 +1,1003 @@
+{
+ "id": "v05",
+ "segments": [
+  {
+   "i": 1,
+   "t": 0.2,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 28,
+   "move": "fast pull-out and tilt down past a prisoner mid-vault over the box",
+   "speed": "fast",
+   "focus": "the vaulting prisoner and the wooden box",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 2,
+   "t": 1.73,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.5,
+   "lens_mm_est": 28,
+   "move": "continues down into the ground cutaway at the buried listening box, then races up its cable to the tower cabin",
+   "speed": "fast",
+   "focus": "the buried listening box and its cable",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 3,
+   "t": 4.07,
+   "size": "FS",
+   "angle": "high",
+   "height_m_est": 3.5,
+   "lens_mm_est": 35,
+   "move": "whip lands high over the yard, slow push-in on the vaulting queue",
+   "speed": "slow",
+   "focus": "the box and the prisoners vaulting it",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 4,
+   "t": 9.12,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow push-in along the side of the box",
+   "speed": "slow",
+   "focus": "the stencilled box side and two prisoners beside it",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 5,
+   "t": 14.72,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow drift left; at ~15.5 the view jumps frontal and the box front is cut away",
+   "speed": "slow",
+   "focus": "the box and the bald prisoner beside it",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 6,
+   "t": 21.53,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 28,
+   "move": "slow crane down the cutaway shaft to the digger, then back out to show yard and tunnel together",
+   "speed": "slow",
+   "focus": "the digger in the tunnel under the box",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 7,
+   "t": 28.62,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 50,
+   "move": "pan left with the carriers as the cutaway fades back to solid sand",
+   "speed": "medium",
+   "focus": "the box and its carriers by the huts",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright clear day, camp yard",
+    "sun": "warm white, mid-high",
+    "fog": "none",
+    "bloom": "soft on the sky",
+    "grade": "clean whites, blue sky, warm wood"
+   }
+  },
+  {
+   "i": 8,
+   "t": 31.12,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.3,
+   "lens_mm_est": 35,
+   "move": "static",
+   "speed": "static",
+   "focus": "the guard tilting the box up on one edge",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "day in the hut's shade",
+    "sun": "behind the hut, soft skylight only",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "desaturated greys and browns, cool"
+   }
+  },
+  {
+   "i": 9,
+   "t": 32.8,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 50,
+   "move": "pan left with the grinning carriers",
+   "speed": "medium",
+   "focus": "the carriers and the box",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 10,
+   "t": 36.03,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 50,
+   "move": "tracking pan left with a slight roll past the hut, ends on a grinning guard",
+   "speed": "medium",
+   "focus": "the carriers straining under the box",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 11,
+   "t": 38.42,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "static over a double exposure of yard and cross-section",
+   "speed": "static",
+   "focus": "the shaft and the digger lying in the tunnel",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 12,
+   "t": 38.72,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "night, same sand cross-section",
+    "sun": "none; one warm bulb in the tunnel",
+    "fog": "none",
+    "bloom": "round glow on the bulb",
+    "grade": "deep blue-black, warm orange lamp pool"
+   }
+  },
+  {
+   "i": 13,
+   "t": 39.13,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 14,
+   "t": 39.5,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "night, same sand cross-section",
+    "sun": "none; one warm bulb in the tunnel",
+    "fog": "none",
+    "bloom": "round glow on the bulb",
+    "grade": "deep blue-black, warm orange lamp pool"
+   }
+  },
+  {
+   "i": 15,
+   "t": 39.87,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 16,
+   "t": 40.27,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "night, same sand cross-section",
+    "sun": "none; one warm bulb in the tunnel",
+    "fog": "none",
+    "bloom": "round glow on the bulb",
+    "grade": "deep blue-black, warm orange lamp pool"
+   }
+  },
+  {
+   "i": 17,
+   "t": 40.65,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "sand cross-section under a sunny yard",
+    "sun": "warm, flat fill on the cut face",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulb",
+    "grade": "flat saturated orange sand, brown shoring, blue sky strip"
+   }
+  },
+  {
+   "i": 18,
+   "t": 41.03,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-back and drift right along the tunnel",
+   "speed": "slow",
+   "focus": "the digger under the tunnel bulb",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "night, same sand cross-section",
+    "sun": "none; one warm bulb in the tunnel",
+    "fog": "none",
+    "bloom": "round glow on the bulb",
+    "grade": "deep blue-black, warm orange lamp pool"
+   }
+  },
+  {
+   "i": 19,
+   "t": 42.8,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "holds on the day cross-section, then a dissolve at ~42.1 to a static yard shot",
+   "speed": "static",
+   "focus": "four prisoners carrying a second stencilled box",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  },
+  {
+   "i": 20,
+   "t": 44.5,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "static, mid-blend between yard and evening cross-section",
+   "speed": "static",
+   "focus": "two men lying in the tunnel showing through the yard",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "day yard blending into evening underground",
+    "sun": "warm, mid-high, fading",
+    "fog": "none",
+    "bloom": "soft on the tunnel bulbs",
+    "grade": "warm sand fading to brown-violet"
+   }
+  },
+  {
+   "i": 21,
+   "t": 45.47,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 0.0,
+   "lens_mm_est": 35,
+   "move": "holds on the tunnel, then moves to a man climbing the exit shaft",
+   "speed": "static",
+   "focus": "two men lying head to foot in the tunnel",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "evening, sand cross-section",
+    "sun": "low, pink, behind the fence",
+    "fog": "none",
+    "bloom": "warm glow on two bulbs",
+    "grade": "brown-violet earth, orange lamp light, pink sky"
+   }
+  },
+  {
+   "i": 22,
+   "t": 48.32,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.4,
+   "lens_mm_est": 35,
+   "move": "low arc in to the escapee rising from the hole, then back out to the sentry and the hole",
+   "speed": "medium",
+   "focus": "the escapee's head at the hole, the sentry behind",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "dusk at the perimeter fence",
+    "sun": "set, pink sky glow from behind",
+    "fog": "violet haze in the distance",
+    "bloom": "soft on the searchlight beam",
+    "grade": "violet shadows, pink-orange sky, cool pale figures"
+   }
+  },
+  {
+   "i": 23,
+   "t": 51.52,
+   "size": "EWS",
+   "angle": "top",
+   "height_m_est": null,
+   "lens_mm_est": null,
+   "move": "held flat map with one slide to follow the red route",
+   "speed": "static",
+   "focus": "the red route line and the plane icon",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "flat 2D map graphic",
+    "sun": "none (flat graphic)",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "pale teal sea, cream-yellow land, red route"
+   }
+  },
+  {
+   "i": 24,
+   "t": 53.03,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.0,
+   "lens_mm_est": 28,
+   "move": "whip pan left out of the map blend, lands on the opening yard composition",
+   "speed": "whip",
+   "focus": "the box and a prisoner vaulting from the left",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright sunny day, camp yard",
+    "sun": "warm, mid-high, soft side light",
+    "fog": "light haze on the far pines",
+    "bloom": "soft on the sky",
+    "grade": "saturated sand orange, deep pine greens, clean blue sky"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "prisoner",
+   "seen_t": [
+    4.07,
+    9.12,
+    26.95,
+    32.8,
+    36.03,
+    42.8
+   ],
+   "body": "stick limbs, small round-bottomed torso",
+   "head": "big round white head",
+   "face": "dot eyes, wide toothy grins, gritted teeth when lifting",
+   "hair": "short dark or ginger hair",
+   "outfit": "white short-sleeve top, navy bloomer shorts",
+   "accessories": "none",
+   "moves": "queue and vault the box, carry it in pairs, strain under it",
+   "basis": "seen"
+  },
+  {
+   "who": "bald moustached prisoner",
+   "seen_t": [
+    4.07,
+    14.72
+   ],
+   "body": "stick limbs, small torso",
+   "head": "bald round white head with side tufts",
+   "face": "wide round eyes, thick dark moustache",
+   "hair": "bald, dark side tufts",
+   "outfit": "white top, navy bloomer shorts",
+   "accessories": "none",
+   "moves": "stands by the box while sand balls drop at his feet",
+   "basis": "seen"
+  },
+  {
+   "who": "digger",
+   "seen_t": [
+    16.0,
+    21.53,
+    39.13,
+    41.9
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "smug half-lid eyes, gritted teeth while digging",
+   "hair": "spiky brown",
+   "outfit": "white top, sand-stained brown shorts",
+   "accessories": "short digging tool; tunnel bulb above",
+   "moves": "crouches inside the box, digs, lies on his back in the tunnel",
+   "basis": "seen"
+  },
+  {
+   "who": "yard guard in navy",
+   "seen_t": [
+    30.23,
+    38.07
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "sleepy half-lid eyes, wide grin",
+   "hair": "under the cap",
+   "outfit": "navy tunic and trousers, belt",
+   "accessories": "navy peaked cap",
+   "moves": "stands by the hut, grins beside the box",
+   "basis": "seen"
+  },
+  {
+   "who": "guard in grey",
+   "seen_t": [
+    31.12
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "bored half-lid eyes, flat mouth",
+   "hair": "under the cap",
+   "outfit": "grey buttoned tunic with belt, grey trousers",
+   "accessories": "grey peaked cap",
+   "moves": "tilts the box up on one edge",
+   "basis": "seen"
+  },
+  {
+   "who": "tower listener",
+   "seen_t": [
+    2.87
+   ],
+   "body": "stick limbs, seen from the chest up",
+   "head": "round white head",
+   "face": "frowning eyes, thick black moustache",
+   "hair": "under the cap",
+   "outfit": "grey-blue tunic",
+   "accessories": "black headphones, dark peaked cap",
+   "moves": "sits listening in the tower cabin",
+   "basis": "seen"
+  },
+  {
+   "who": "escapees in dark clothes",
+   "seen_t": [
+    44.63,
+    45.47,
+    46.17,
+    48.32,
+    50.07
+   ],
+   "body": "stick limbs",
+   "head": "round white heads",
+   "face": "big round goggle eyes, toothy grins",
+   "hair": "dark brown, side-parted or spiky",
+   "outfit": "dark suits with ties",
+   "accessories": "none",
+   "moves": "lie head to foot in the tunnel, push up the exit shaft, peek out of the hole",
+   "basis": "seen"
+  },
+  {
+   "who": "perimeter sentry",
+   "seen_t": [
+    46.57,
+    48.32,
+    50.07
+   ],
+   "body": "stick limbs, tall",
+   "head": "round head, back-lit dark at dusk",
+   "face": "turned away from camera",
+   "hair": "under the cap",
+   "outfit": "pale grey-white greatcoat with dark belt",
+   "accessories": "white peaked cap, rifle sling across the back",
+   "moves": "stands still at the fence, back to the hole",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "wooden vaulting box with a padded leather top and stencilled sides",
+   "seen_t": [
+    26.95,
+    9.12,
+    42.45,
+    53.03
+   ],
+   "size_vs_person": 0.76,
+   "size_basis": "at 26.95 (360x640 frame): box ~97 px top to sand vs the prisoner standing beside it ~127 px",
+   "moving_parts": [
+    "front wall hides for the cutaway",
+    "lifted and carried"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "log barracks hut on short stilts, green shutters, white windows",
+   "seen_t": [
+    30.23,
+    31.12,
+    42.8
+   ],
+   "size_vs_person": 2.4,
+   "size_basis": "at 30.23 (360x640 frame): hut roof top ~135 to stilt base ~385 = ~250 px vs the guard at its base ~105 px",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden guard tower on lattice legs with a roofed cabin",
+   "seen_t": [
+    0.37,
+    2.87,
+    48.32
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person at its base; top out of frame beside the sentry",
+   "moving_parts": [
+    "searchlight at dusk"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "buried listening box on a cable, lantern-shaped",
+   "seen_t": [
+    0.47,
+    1.73,
+    38.72
+   ],
+   "size_vs_person": null,
+   "size_basis": "underground, no standing person near",
+   "moving_parts": [
+    "emits sound rings"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "shored tunnel and shaft with plank frames and a hanging bulb",
+   "seen_t": [
+    21.53,
+    39.13,
+    41.9,
+    45.47
+   ],
+   "size_vs_person": null,
+   "size_basis": "people only lie inside it",
+   "moving_parts": [
+    "tunnel grows frame by frame",
+    "bulb lit"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "barbed-wire perimeter fence with coiled wire on wooden posts",
+   "seen_t": [
+    46.57,
+    50.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "post tops out of frame above the sentry",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "escape hole in the ground with a ring of dirt clumps",
+   "seen_t": [
+    48.32,
+    50.07
+   ],
+   "size_vs_person": null,
+   "size_basis": "only a head shows in it",
+   "moving_parts": [
+    "dirt clumps"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "low-poly pine forest with one golden-leaf tree",
+   "seen_t": [
+    0.2,
+    14.72,
+    28.62
+   ],
+   "size_vs_person": null,
+   "size_basis": "background set dressing",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 0.47,
+   "kind": "sound rings",
+   "note": "white concentric arcs spreading through the sand from the buried box",
+   "basis": "seen"
+  },
+  {
+   "t": 4.07,
+   "kind": "sand puffs",
+   "note": "clusters of beige balls burst at the vault landing",
+   "basis": "seen"
+  },
+  {
+   "t": 14.72,
+   "kind": "sand balls",
+   "note": "little pile of sand balls dropping at a prisoner's feet",
+   "basis": "seen"
+  },
+  {
+   "t": 21.53,
+   "kind": "sound rings",
+   "note": "large white arcs around the digger in the cutaway; sand puffs above the box",
+   "basis": "seen"
+  },
+  {
+   "t": 38.72,
+   "kind": "lamp glow",
+   "note": "warm bulb glow with bloom, the only light in the night frames",
+   "basis": "seen"
+  },
+  {
+   "t": 46.57,
+   "kind": "dirt burst",
+   "note": "brown dirt clumps thrown up around the exit hole",
+   "basis": "seen"
+  },
+  {
+   "t": 48.32,
+   "kind": "searchlight beam",
+   "note": "pale pink beam from the tower top across the dusk sky",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "thud",
+   "note": "percussive onset 0.62 on the first frame, a prisoner mid-vault",
+   "basis": "estimated"
+  },
+  {
+   "t": 2.97,
+   "kind": "whoosh",
+   "note": "onset 0.46 as frames 3.00-3.14 smear into the whip",
+   "basis": "estimated"
+  },
+  {
+   "t": 13.24,
+   "kind": "thud",
+   "note": "onset 0.77; nearest seen frame 14.72 shows sand balls at a prisoner's feet",
+   "basis": "estimated"
+  },
+  {
+   "t": 16.37,
+   "kind": "hit",
+   "note": "strongest onset 0.94 just after a vault over the cut-away box (seen 15.7-16.5)",
+   "basis": "estimated"
+  },
+  {
+   "t": 27.63,
+   "kind": "thud",
+   "note": "onset 0.78 while the box is lifted and carried (seen 26.95, 28.62)",
+   "basis": "estimated"
+  },
+  {
+   "t": 43.82,
+   "kind": "thud",
+   "note": "onset 0.72 as the second box is carried (seen 42.45)",
+   "basis": "estimated"
+  },
+  {
+   "t": 44.47,
+   "kind": "whoosh",
+   "note": "onset 0.75 on the dissolve into the evening tunnel",
+   "basis": "estimated"
+  },
+  {
+   "t": 48.88,
+   "kind": "pop",
+   "note": "onset 0.70 as the escapee rises from the hole (seen 48.32)",
+   "basis": "estimated"
+  },
+  {
+   "t": 50.32,
+   "kind": "hit",
+   "note": "onset 0.75 as the map and end card dissolve in",
+   "basis": "estimated"
+  },
+  {
+   "t": 53.08,
+   "kind": "whoosh",
+   "note": "onset 0.89 on the closing whip pan back to the yard",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 9.12,
+   "kind": "in-world stencil lettering",
+   "note": "dark stencil block letters with an underline on the pale wooden box side",
+   "basis": "seen"
+  },
+  {
+   "t": 39.13,
+   "kind": "in-world number plates",
+   "note": "small dark-brown square plates with white numerals on the tunnel frames; the count rises with each relight",
+   "basis": "seen"
+  },
+  {
+   "t": 42.8,
+   "kind": "in-world stencil lettering",
+   "note": "same stencil style on the second box, a different word",
+   "basis": "seen"
+  },
+  {
+   "t": 50.47,
+   "kind": "map graphic",
+   "note": "flat vintage map: pale teal sea, cream-yellow land, dark city dots with small-caps labels, a thick red route line",
+   "basis": "seen"
+  },
+  {
+   "t": 50.47,
+   "kind": "end-card overlay",
+   "note": "large title block over the top half (small white line, big orange-gold word with dark outline, white subline); appears with the map, fades out in the last dissolve",
+   "basis": "seen"
+  },
+  {
+   "t": 52.57,
+   "kind": "route arrow and plane icon",
+   "note": "small white plane icon at the head of the red route as the map slides to a new area",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 0.4,
+   "kind": "motion-matched cut",
+   "note": "the pull-out carries across a one-frame swap from the solid yard to a sand cross-section of the same place; scene score only 0.04",
+   "basis": "seen"
+  },
+  {
+   "t": 1.73,
+   "kind": "fast travel blur",
+   "note": "peak 952 %w/s racing up the cable to the tower cabin",
+   "basis": "measured"
+  },
+  {
+   "t": 3.07,
+   "kind": "whip",
+   "note": "smeared frames 3.00-3.17 (scene score 0.26-0.30) land high over the yard",
+   "basis": "seen"
+  },
+  {
+   "t": 15.53,
+   "kind": "cutaway reveal",
+   "note": "scene score 0.20: framing jumps frontal and the box front is gone, digger visible inside (seen 15.7)",
+   "basis": "measured"
+  },
+  {
+   "t": 24.57,
+   "kind": "unseen change",
+   "note": "scene score 0.097 inside the long cutaway move; frame not looked at",
+   "basis": "measured"
+  },
+  {
+   "t": 26.8,
+   "kind": "cutaway fade-out",
+   "note": "the cross-section under the yard fades back to solid sand during the pan (26.70 vs 26.95)",
+   "basis": "seen"
+  },
+  {
+   "t": 30.43,
+   "kind": "dissolve",
+   "note": "~0.1 s double exposure into the guard at the hut",
+   "basis": "seen"
+  },
+  {
+   "t": 31.8,
+   "kind": "short dissolve",
+   "note": "2-frame blend (scene score 0.05, 0.04), same profile as the dissolve at 30.43",
+   "basis": "measured"
+  },
+  {
+   "t": 32.8,
+   "kind": "deep background blur",
+   "note": "dof_ratio 23.41: carriers sharp, huts and pines soft",
+   "basis": "measured"
+  },
+  {
+   "t": 36.03,
+   "kind": "roll",
+   "note": "roll 2.67 deg/s during the tracking pan",
+   "basis": "measured"
+  },
+  {
+   "t": 38.3,
+   "kind": "dissolve",
+   "note": "guard and box double-exposed over the cross-section",
+   "basis": "seen"
+  },
+  {
+   "t": 38.57,
+   "kind": "day-night strobe",
+   "note": "locked cross-section flips 8 times (4 nights) in 2.6 s (38.57-41.17): night cct 12300-19600 K, luma ~35; day ~3200 K, luma ~130; each state 0.2-0.5 s",
+   "basis": "measured"
+  },
+  {
+   "t": 42.1,
+   "kind": "dissolve",
+   "note": "cross-section blends into the yard inside s19; the segmenter missed it",
+   "basis": "seen"
+  },
+  {
+   "t": 44.45,
+   "kind": "dissolve",
+   "note": "yard double-exposed over the evening tunnel",
+   "basis": "seen"
+  },
+  {
+   "t": 46.4,
+   "kind": "dissolve",
+   "note": "exit shaft blends into the dusk fence shot",
+   "basis": "seen"
+  },
+  {
+   "t": 50.3,
+   "kind": "dissolve",
+   "note": "hole and sentry blend into the map with the end card",
+   "basis": "seen"
+  },
+  {
+   "t": 52.8,
+   "kind": "dissolve plus whip",
+   "note": "map blends into the yard while the camera whips left (187 %w/s, blur); lands on the opening composition so the reel loops",
+   "basis": "seen"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -15.0..-17.4 LUFS and p90 -12.2..-13.5 all the way; LRA 1.3 LU, no build or drop, slight sag after 45 s",
+  "basis": "measured"
+ },
+ "notes": "One sunny camp yard told in long continuous moves that drop into cutaway cross-sections of the ground; passing time is a locked-camera day-night relight strobe while tunnel number plates count up. Dissolves carry every place change in the second half, and the last shot whips back to the opening composition so the reel loops."
+}

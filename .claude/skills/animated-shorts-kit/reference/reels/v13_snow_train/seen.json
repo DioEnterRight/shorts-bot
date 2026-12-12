@@ -1,0 +1,1289 @@
+{
+ "id": "v13",
+ "segments": [
+  {
+   "i": 1,
+   "t": 2.53,
+   "size": "FS",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "drifting pull-out from above as the plow hand walks past the riveted plow car",
+   "speed": "medium",
+   "focus": "the plow hand in red plaid beside the dark car",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, cobalt-blue shadows, red accents"
+   }
+  },
+  {
+   "i": 2,
+   "t": 6.07,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 12,
+   "lens_mm_est": 28,
+   "move": "high pull-out over the train curving through the pines",
+   "speed": "medium",
+   "focus": "the rear platform with two small figures",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, cobalt-blue shadows, red accents"
+   }
+  },
+  {
+   "i": 3,
+   "t": 8.13,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 10,
+   "lens_mm_est": 28,
+   "move": "slow drift over parallel lines of engines, then a crash push-in down onto the rear platform (~8.2 s)",
+   "speed": "fast",
+   "focus": "the stout man on the rear platform",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, cobalt-blue shadows, red accents"
+   }
+  },
+  {
+   "i": 4,
+   "t": 10.47,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.8,
+   "lens_mm_est": 35,
+   "move": "near-locked hold on the rear deck after the crash push lands",
+   "speed": "static",
+   "focus": "the stout man and the helper with mugs",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, cobalt-blue shadows, red accents"
+   }
+  },
+  {
+   "i": 5,
+   "t": 12.1,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "quick push-in on the plow hand before the giant fan",
+   "speed": "medium",
+   "focus": "the plow hand holding a steaming cup",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "warm, from the front left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "red-black fan, warm skin, white snow"
+   }
+  },
+  {
+   "i": 6,
+   "t": 13.55,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 24,
+   "move": "locked low hold down the track at the plow front",
+   "speed": "static",
+   "focus": "the rotary fan with the small plow hand in front",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the sky and steam",
+    "grade": "deep blue sky, white snow, red fan"
+   }
+  },
+  {
+   "i": 7,
+   "t": 15.87,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 2,
+   "lens_mm_est": 35,
+   "move": "slow roll as the numbered engine drives into the snow cut",
+   "speed": "slow",
+   "focus": "the engine and the snow burst over the cut",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, from the upper left",
+    "fog": "dense snow cloud from the impact",
+    "bloom": "soft on the snow highlights",
+    "grade": "milky white, cool shadows, dark engine"
+   }
+  },
+  {
+   "i": 8,
+   "t": 17.77,
+   "size": "EWS",
+   "angle": "top",
+   "height_m_est": 120,
+   "lens_mm_est": 35,
+   "move": "slow aerial pull-out over the mountainside",
+   "speed": "slow",
+   "focus": "the long train on the diagonal line and the burst at its head",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "hard, high, raking across the slope",
+    "fog": "snow spray at the train head",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, cobalt-blue shadows, red accents"
+   }
+  },
+  {
+   "i": 9,
+   "t": 18.72,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "slow push-in on a locked line toward the sign",
+   "speed": "slow",
+   "focus": "the station master leaning on the tally board",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "overcast whiteout by the drift",
+    "sun": "none, flat cool skylight",
+    "fog": "thick white snow haze behind",
+    "bloom": "soft on the white wall",
+    "grade": "cool grey-blue, desaturated"
+   }
+  },
+  {
+   "i": 10,
+   "t": 19.38,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "same slow push-in continues; scene state dissolves underneath",
+   "speed": "slow",
+   "focus": "the station master and the growing drift",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "overcast whiteout by the drift",
+    "sun": "none, flat cool skylight",
+    "fog": "thick white snow haze behind",
+    "bloom": "soft on the white wall",
+    "grade": "cool grey-blue, desaturated"
+   }
+  },
+  {
+   "i": 11,
+   "t": 20.08,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "same slow push-in; cracked ice spreads over the background",
+   "speed": "slow",
+   "focus": "the station master and the drift turning to ice",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "whiteout turning ice blue",
+    "sun": "none, cold light from the ice wall",
+    "fog": "light snow haze",
+    "bloom": "soft on the ice cracks",
+    "grade": "saturated ice blue, white snow, warm brown coats"
+   }
+  },
+  {
+   "i": 12,
+   "t": 20.65,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "same slow push-in; plow car ghosts back in at the left",
+   "speed": "slow",
+   "focus": "the station master before the ice wall",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "ice-blue glow by the frozen drift",
+    "sun": "none, cold light from the ice wall",
+    "fog": "light snow haze",
+    "bloom": "soft on the ice cracks",
+    "grade": "saturated ice blue, white snow, warm brown coats"
+   }
+  },
+  {
+   "i": 13,
+   "t": 21.77,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.4,
+   "lens_mm_est": 35,
+   "move": "near-locked frame while the crew swing long tools through it",
+   "speed": "slow",
+   "focus": "two ice-crew figures striking the ice wall",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "ice-blue glow by the frozen drift",
+    "sun": "none, cold light from the ice wall",
+    "fog": "light snow haze",
+    "bloom": "soft on the ice cracks",
+    "grade": "saturated ice blue, white snow, warm brown coats"
+   }
+  },
+  {
+   "i": 14,
+   "t": 24.8,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "fast push-in and tilt along the lit coach windows",
+   "speed": "fast",
+   "focus": "passengers' faces in the arched windows",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "blizzard at dusk",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the lamps and windows",
+    "grade": "slate grey-blue, warm amber lamp glow"
+   }
+  },
+  {
+   "i": 15,
+   "t": 27.88,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 5,
+   "lens_mm_est": 28,
+   "move": "pull-out with a rolling drift above the engine front",
+   "speed": "medium",
+   "focus": "the stout man standing on the snow-filled plow front",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "blizzard at dusk",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the lamps and windows",
+    "grade": "slate grey-blue, warm amber lamp glow"
+   }
+  },
+  {
+   "i": 16,
+   "t": 29.63,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 2,
+   "lens_mm_est": 28,
+   "move": "locked hold",
+   "speed": "static",
+   "focus": "the stout man thrown into the air beside the ice wall",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast storm by the ice wall",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the lamps and windows",
+    "grade": "grey-blue, saturated ice-blue wall"
+   }
+  },
+  {
+   "i": 17,
+   "t": 31.05,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.7,
+   "lens_mm_est": 28,
+   "move": "slow push-in past the drive wheels",
+   "speed": "slow",
+   "focus": "the sparking wheels, the snow-coated man small before the ice",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast storm by the ice wall",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the warm cab light and sparks",
+    "grade": "slate grey-blue, warm amber lamp glow"
+   }
+  },
+  {
+   "i": 18,
+   "t": 32.13,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow roll",
+   "speed": "slow",
+   "focus": "the stout man caked in snow like a snowman",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "overcast storm by the ice wall",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the lamps and windows",
+    "grade": "cool grey-blue, saturated ice blue"
+   }
+  },
+  {
+   "i": 19,
+   "t": 33.22,
+   "size": "WS",
+   "angle": "top",
+   "height_m_est": 8,
+   "lens_mm_est": 35,
+   "move": "slow pull-out above the engine backing away",
+   "speed": "slow",
+   "focus": "the engine's lit headlamp and steam",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "blizzard at dusk",
+    "sun": "low and hidden, weak warm glow behind the cloud",
+    "fog": "heavy snowfall haze",
+    "bloom": "soft on the lamps and windows",
+    "grade": "slate grey-blue, warm amber lamp glow"
+   }
+  },
+  {
+   "i": 20,
+   "t": 35.53,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 4,
+   "lens_mm_est": 28,
+   "move": "pull-out from the spinning fan to the yard of parked engines",
+   "speed": "medium",
+   "focus": "the rotary plow throwing a snow swirl",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "bright clear winter day in the mountains",
+    "sun": "bright, soft, from above",
+    "fog": "light haze on the far slopes",
+    "bloom": "soft on the snow highlights",
+    "grade": "white snow, dark engines, red fan"
+   }
+  },
+  {
+   "i": 21,
+   "t": 38.52,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.4,
+   "lens_mm_est": 50,
+   "move": "slow push-in on the desk",
+   "speed": "medium",
+   "focus": "the old photo card under a brass magnifier held by a red glove",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "warm lamplit desk",
+    "sun": "warm brass desk lamp, top left",
+    "fog": "none",
+    "bloom": "soft on the lamp and brass rim",
+    "grade": "amber wood, sepia card, red glove"
+   }
+  },
+  {
+   "i": 22,
+   "t": 42.4,
+   "size": "CU",
+   "angle": "top",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "top-down push and tilt over the tabletop model",
+   "speed": "medium",
+   "focus": "the wooden wedge model pushed through bead snow by a red glove",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "soft tabletop studio light",
+    "sun": "soft, even, from above",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "neutral white beads, warm wood, ice-blue patch"
+   }
+  },
+  {
+   "i": 23,
+   "t": 47.58,
+   "size": "FS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "locked hold",
+   "speed": "static",
+   "focus": "the shoveler in an orange puffer with his dog",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright suburban winter day",
+    "sun": "hard, from the right",
+    "fog": "none",
+    "bloom": "soft on the snow highlights",
+    "grade": "deep blue sky, white snow, orange and red accents"
+   }
+  },
+  {
+   "i": 24,
+   "t": 50.27,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "none: the frame is a flat cream wash",
+   "speed": "static",
+   "focus": "none (blank cream frame)",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "cream wash-out frame",
+    "sun": "none",
+    "fog": "none",
+    "bloom": "whole frame washed to cream",
+    "grade": "flat warm cream"
+   }
+  },
+  {
+   "i": 25,
+   "t": 51.15,
+   "size": "CU",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 28,
+   "move": "fast push-in on the fan as it spins and shatters the ice",
+   "speed": "fast",
+   "focus": "the rotary fan head-on in a ring of light",
+   "dof": "shallow",
+   "motion_blur": "some",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "stylised ice-blue burst",
+    "sun": "none, glow from behind the fan",
+    "fog": "none",
+    "bloom": "strong radial rays behind the fan",
+    "grade": "electric blue, magenta-red fan"
+   }
+  },
+  {
+   "i": 26,
+   "t": 53.03,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 24,
+   "move": "slow push-in up the slope",
+   "speed": "slow",
+   "focus": "the rotary train throwing a tall plume of snow",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late afternoon to sunset in the mountains",
+    "sun": "low, warm, from behind the ridge",
+    "fog": "light haze on the far peaks",
+    "bloom": "soft on the snow spray and sky glow",
+    "grade": "deep blue sky, peach glow, warm-lit snow"
+   }
+  },
+  {
+   "i": 27,
+   "t": 55.82,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.8,
+   "lens_mm_est": 35,
+   "move": "slow push-in along the coach",
+   "speed": "slow",
+   "focus": "passengers in the arched windows as the plow passes",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dusk by the coach",
+    "sun": "low, warm, from behind the ridge",
+    "fog": "light haze on the far peaks",
+    "bloom": "soft on the snow spray and sky glow",
+    "grade": "lilac dusk, amber window glow"
+   }
+  },
+  {
+   "i": 28,
+   "t": 58.17,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 6,
+   "lens_mm_est": 28,
+   "move": "locked high hold down the line",
+   "speed": "static",
+   "focus": "the train blasting snow off the ice block ahead",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late afternoon to sunset in the mountains",
+    "sun": "low, warm, from behind the ridge",
+    "fog": "light haze on the far peaks",
+    "bloom": "soft on the snow spray and sky glow",
+    "grade": "deep blue sky, peach glow, warm-lit snow"
+   }
+  },
+  {
+   "i": 29,
+   "t": 60.68,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 30,
+   "lens_mm_est": 28,
+   "move": "locked; a snow wave buries the platform and clears to a high aerial of the train",
+   "speed": "static",
+   "focus": "the train on the curve under a rolling snow plume",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late afternoon to sunset in the mountains",
+    "sun": "low, warm, from behind the ridge",
+    "fog": "light haze on the far peaks",
+    "bloom": "soft on the snow spray and sky glow",
+    "grade": "deep blue sky, peach glow, warm-lit snow"
+   }
+  },
+  {
+   "i": 30,
+   "t": 63.18,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 24,
+   "move": "locked low hold on the plow front",
+   "speed": "static",
+   "focus": "the red fan under a tall curl of snow",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "late afternoon to sunset in the mountains",
+    "sun": "low, warm, from behind the ridge",
+    "fog": "light haze on the far peaks",
+    "bloom": "soft on the snow spray and sky glow",
+    "grade": "deep blue sky, peach glow, warm-lit snow"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "young plow hand in red plaid",
+   "seen_t": [
+    2.53,
+    12.1,
+    13.55
+   ],
+   "body": "round padded coat body on stick legs",
+   "head": "big round white head",
+   "face": "half-lid sleepy eyes, small flat mouth",
+   "hair": "blond bob at the sides under the cap",
+   "outfit": "red-black buffalo plaid coat, tan boots",
+   "accessories": "cream knit cap or aviator cap with brass goggles, orange-cream striped scarf, steaming tin cup",
+   "moves": "walks past the plow car, stands before the fan, holds out an arm",
+   "basis": "seen"
+  },
+  {
+   "who": "stout man in fur coat and bowler",
+   "seen_t": [
+    10.47,
+    6.07,
+    27.88,
+    29.63,
+    32.13,
+    58.94
+   ],
+   "body": "huge round shaggy coat body, stick legs",
+   "head": "round white head",
+   "face": "big ginger handlebar moustache, half-lid eyes",
+   "hair": "hidden under a black bowler",
+   "outfit": "brown shaggy fur coat over a dark waistcoat and tie",
+   "accessories": "blue enamel mug; later brass goggles and a green-yellow striped scarf",
+   "moves": "sips on the rear deck, rides the engine front, is thrown back from the ice wall, ends caked in snow, gestures from a platform",
+   "basis": "seen"
+  },
+  {
+   "who": "helper in a white coat",
+   "seen_t": [
+    10.47,
+    6.07
+   ],
+   "body": "tall narrow stick figure",
+   "head": "round white head",
+   "face": "flat calm half-lid eyes",
+   "hair": "hidden under a dark flat cap",
+   "outfit": "long white coat",
+   "accessories": "blue mug and a small jar",
+   "moves": "stands beside the stout man holding a mug, flinches",
+   "basis": "seen"
+  },
+  {
+   "who": "station master",
+   "seen_t": [
+    18.36,
+    18.72,
+    20.65
+   ],
+   "body": "thin stick figure",
+   "head": "round white head",
+   "face": "bored half-lid eyes, small mouth",
+   "hair": "hidden under a navy peaked cap with a gold band",
+   "outfit": "navy uniform tunic and trousers",
+   "accessories": "none",
+   "moves": "leans on the sign post, glances, barely moves",
+   "basis": "seen"
+  },
+  {
+   "who": "ice crew",
+   "seen_t": [
+    21.1,
+    21.77,
+    22.43
+   ],
+   "body": "round tan padded coat bodies, stick legs",
+   "head": "round white heads",
+   "face": "round goggle-like eyes, small mouths",
+   "hair": "hidden under dark wide-brim hats",
+   "outfit": "tan and brown padded coats",
+   "accessories": "long-handled tools with blue blades",
+   "moves": "swing the tools at the ice wall in a blur",
+   "basis": "seen"
+  },
+  {
+   "who": "coach passengers",
+   "seen_t": [
+    24.8,
+    55.82
+   ],
+   "body": "only heads and shoulders in the windows",
+   "head": "round white heads",
+   "face": "dot eyes, calm or worried",
+   "hair": "assorted caps and hats",
+   "outfit": "dark coats",
+   "accessories": "none",
+   "moves": "look out of the windows",
+   "basis": "seen"
+  },
+  {
+   "who": "homeowner shoveling",
+   "seen_t": [
+    47.58
+   ],
+   "body": "cylinder of an orange quilted puffer on stick legs",
+   "head": "big round white head",
+   "face": "wide round eyes, worried",
+   "hair": "hidden under a dark pompom beanie",
+   "outfit": "orange puffer jacket, dark trousers",
+   "accessories": "snow shovel with a blue blade; small dog in a red coat beside him",
+   "moves": "shovels the drive, looks up",
+   "basis": "seen"
+  },
+  {
+   "who": "demonstrator's hands",
+   "seen_t": [
+    38.52,
+    42.4
+   ],
+   "body": "hand and forearm only",
+   "head": "not shown",
+   "face": "not shown",
+   "hair": "not shown",
+   "outfit": "brown coat sleeve",
+   "accessories": "red knit glove, brass magnifier, small wooden spatula",
+   "moves": "holds the magnifier over the card, pushes the wedge model, scrapes the ice patch",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "rotary snowplow car (red-black fan blades, red hub, dark housing, brass headlamp)",
+   "seen_t": [
+    13.55,
+    12.1,
+    35.53,
+    51.15,
+    63.18
+   ],
+   "size_vs_person": 2.5,
+   "size_basis": "at 13.55: plow front ~250 px lamp to fan-housing foot vs the plow hand in front ~100 px (360x640 frame)",
+   "moving_parts": [
+    "fan spins",
+    "snow spray from the chute"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "black engine with a wedge plow on its nose",
+   "seen_t": [
+    27.88,
+    29.63,
+    31.05,
+    33.22
+   ],
+   "size_vs_person": null,
+   "size_basis": "at 27.88 the man stands on top of its front deck, not beside it; no clean pixel pair",
+   "moving_parts": [
+    "drive wheels and rods",
+    "sparks at the wheels",
+    "steam from the stack",
+    "headlamp"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "black steam engine with brass dome and a numbered wooden cab",
+   "seen_t": [
+    15.87,
+    14.43
+   ],
+   "size_vs_person": null,
+   "size_basis": "only a tiny figure far up on the snow cut",
+   "moving_parts": [
+    "drive wheels",
+    "steam"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "riveted dark plow car side",
+   "seen_t": [
+    2.53
+   ],
+   "size_vs_person": null,
+   "size_basis": "car runs out of frame; only its side next to the plow hand",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "red wooden caboose",
+   "seen_t": [
+    4.87
+   ],
+   "size_vs_person": 3.75,
+   "size_basis": "at 4.87: caboose ~150 px roof to frame vs the plow hand beside it ~40 px (180x320 strip tile); he stands a little behind",
+   "moving_parts": [],
+   "basis": "estimated"
+  },
+  {
+   "what": "coach with arched lit windows and gold lettering on the letterboard",
+   "seen_t": [
+    24.8,
+    55.82
+   ],
+   "size_vs_person": null,
+   "size_basis": "only passengers' heads in the windows",
+   "moving_parts": [
+    "wheels"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "tally sign board on two posts (dark board, red header plaque)",
+   "seen_t": [
+    18.36,
+    18.72,
+    20.65
+   ],
+   "size_vs_person": 1.17,
+   "size_basis": "at 18.36: board top to post foot ~225 px vs the station master leaning on it ~193 px (360x640 frame)",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "blue ice wall with white crack lines",
+   "seen_t": [
+    21.77,
+    29.63,
+    32.13
+   ],
+   "size_vs_person": null,
+   "size_basis": "wall runs out of frame above the crew",
+   "moving_parts": [
+    "cracks spread"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "long multi-engine train on a mountain line",
+   "seen_t": [
+    17.77,
+    60.68
+   ],
+   "size_vs_person": null,
+   "size_basis": "aerial, no readable person",
+   "moving_parts": [
+    "whole train rolls",
+    "snow burst at the head"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "tabletop wooden wedge model in a tray of bead snow",
+   "seen_t": [
+    42.4,
+    44.83
+   ],
+   "size_vs_person": null,
+   "size_basis": "only a gloved hand",
+   "moving_parts": [
+    "model slides forward",
+    "beads part"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "sepia photo card, brass magnifier and brass desk lamp on a wooden desk",
+   "seen_t": [
+    38.52
+   ],
+   "size_vs_person": null,
+   "size_basis": "only a gloved hand",
+   "moving_parts": [
+    "magnifier"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "vintage red car before a snowy garage",
+   "seen_t": [
+    47.58
+   ],
+   "size_vs_person": null,
+   "size_basis": "at 47.58: car ~105 px roof to tyre vs the shoveler ~180 px (360x640 frame); car parked a few metres behind him, so the pixel ratio 0.58 is a depth artefact",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "small dog in a red coat",
+   "seen_t": [
+    47.58
+   ],
+   "size_vs_person": 0.33,
+   "size_basis": "at 47.58: dog ~60 px sitting vs the shoveler ~180 px (360x640 frame)",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 5.14,
+   "kind": "snow cloud",
+   "note": "textured white snow cloud fills the frame between places",
+   "basis": "seen"
+  },
+  {
+   "t": 10.47,
+   "kind": "steam",
+   "note": "wisps rising from the two mugs",
+   "basis": "seen"
+  },
+  {
+   "t": 13.55,
+   "kind": "sparkle glints",
+   "note": "four-point white twinkles floating in the foreground air; recur often",
+   "basis": "seen"
+  },
+  {
+   "t": 13.55,
+   "kind": "snow plume",
+   "note": "white plume blowing sideways off the plow front",
+   "basis": "seen"
+  },
+  {
+   "t": 15.87,
+   "kind": "snow burst",
+   "note": "huge billowing snow explosion over the cut as the engine hits it",
+   "basis": "seen"
+  },
+  {
+   "t": 17.77,
+   "kind": "snow burst",
+   "note": "spray at the head of the train on the slope",
+   "basis": "seen"
+  },
+  {
+   "t": 19.84,
+   "kind": "ice cracks",
+   "note": "blue cracked-glass pattern spreads across the drift behind the sign",
+   "basis": "seen"
+  },
+  {
+   "t": 21.77,
+   "kind": "ice chips",
+   "note": "small blue and white chips fly off the struck wall",
+   "basis": "seen"
+  },
+  {
+   "t": 24.8,
+   "kind": "snowfall",
+   "note": "dense blizzard streaks across the coach",
+   "basis": "seen"
+  },
+  {
+   "t": 29.63,
+   "kind": "debris",
+   "note": "ice chunks and snow fly as the man is thrown back from the wall",
+   "basis": "seen"
+  },
+  {
+   "t": 31.05,
+   "kind": "sparks",
+   "note": "orange sparks at the drive wheels",
+   "basis": "seen"
+  },
+  {
+   "t": 33.22,
+   "kind": "steam plume",
+   "note": "white column from the stack, tall and soft",
+   "basis": "seen"
+  },
+  {
+   "t": 35.53,
+   "kind": "snow swirl",
+   "note": "spiral of snow thrown off the spinning fan",
+   "basis": "seen"
+  },
+  {
+   "t": 51.15,
+   "kind": "light rays",
+   "note": "radial blue rays and crack lines behind the fan",
+   "basis": "seen"
+  },
+  {
+   "t": 51.7,
+   "kind": "ice shatter",
+   "note": "blue ice breaks into flying shards around the fan",
+   "basis": "seen"
+  },
+  {
+   "t": 53.03,
+   "kind": "snow plume",
+   "note": "tall curving plume of snow thrown high off the slope",
+   "basis": "seen"
+  },
+  {
+   "t": 59.4,
+   "kind": "snow wave",
+   "note": "warm-lit snow wave rolls over the platform and fills the frame",
+   "basis": "seen"
+  },
+  {
+   "t": 60.68,
+   "kind": "snow plume",
+   "note": "rolling white plume beside the train on the curve",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 1.51,
+   "kind": "footstep crunch",
+   "note": "percussive onset 0.54 as the plow hand walks in the snow",
+   "basis": "estimated"
+  },
+  {
+   "t": 4.81,
+   "kind": "whoosh",
+   "note": "percussive onset 0.60 into the snow-cloud fly-through",
+   "basis": "estimated"
+  },
+  {
+   "t": 15.58,
+   "kind": "snow boom",
+   "note": "percussive onset 0.65 as the engine bursts the cut",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.57,
+   "kind": "drift impact",
+   "note": "percussive onset 0.61 on a time-lapse hit at the sign",
+   "basis": "estimated"
+  },
+  {
+   "t": 23.71,
+   "kind": "wheel clatter",
+   "note": "onsets 0.68 / 0.62 / 0.73 at 23.22-23.71 during the push along the coach",
+   "basis": "estimated"
+  },
+  {
+   "t": 26.98,
+   "kind": "impact hit",
+   "note": "strongest percussive onset 0.88 on the cut to the engine front in the blizzard",
+   "basis": "estimated"
+  },
+  {
+   "t": 28.93,
+   "kind": "thud",
+   "note": "percussive onset 0.66 as the man is thrown back from the ice",
+   "basis": "estimated"
+  },
+  {
+   "t": 32.35,
+   "kind": "snow pop",
+   "note": "percussive onset 0.78 on the snow-caked man",
+   "basis": "estimated"
+  },
+  {
+   "t": 40.66,
+   "kind": "bead scrape",
+   "note": "percussive onset 0.73 as the wedge model ploughs the beads",
+   "basis": "estimated"
+  },
+  {
+   "t": 45.12,
+   "kind": "shovel scrape",
+   "note": "percussive onset 0.63 on the cut to the shoveler",
+   "basis": "estimated"
+  },
+  {
+   "t": 50.76,
+   "kind": "ice crack",
+   "note": "percussive onset 0.64 as the fan spins up in the blue burst",
+   "basis": "estimated"
+  },
+  {
+   "t": 56.63,
+   "kind": "snow spray whoosh",
+   "note": "percussive onset 0.68 as the plow passes the coach",
+   "basis": "estimated"
+  },
+  {
+   "t": 61.63,
+   "kind": "pop",
+   "note": "percussive onset 0.58 as the end-card block settles",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 2.53,
+   "kind": "word captions",
+   "note": "one to three words at a time, heavy white rounded sans with a thin dark outline, centred low-middle; all reel",
+   "basis": "seen"
+  },
+  {
+   "t": 15.87,
+   "kind": "in-world cab number",
+   "note": "small cream number painted on the dark cab side",
+   "basis": "seen"
+  },
+  {
+   "t": 18.72,
+   "kind": "in-world tally board",
+   "note": "dark board on two posts, red plaque header with cream serif letters, rows of white tally marks that grow",
+   "basis": "seen"
+  },
+  {
+   "t": 24.8,
+   "kind": "in-world coach lettering",
+   "note": "gold serif letters on the dark letterboard above arched windows",
+   "basis": "seen"
+  },
+  {
+   "t": 38.52,
+   "kind": "in-world photo card",
+   "note": "sepia double-image card with a small printed line, cream border",
+   "basis": "seen"
+  },
+  {
+   "t": 55.82,
+   "kind": "in-world coach number",
+   "note": "small gold number on the coach side under the windows",
+   "basis": "seen"
+  },
+  {
+   "t": 60.9,
+   "kind": "end-card overlay",
+   "note": "big white and orange heavy title block, then a small white two-line subtitle, top centre over the live shot; the shots keep playing and cutting under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 5.14,
+   "kind": "snow-cloud fly-through",
+   "note": "~0.3 s of full-frame snow cloud carries the camera to the high view of the train",
+   "basis": "seen"
+  },
+  {
+   "t": 8.2,
+   "kind": "crash push-in",
+   "note": "motion-blurred dive from the high view onto the rear deck; peak 974 %w/s",
+   "basis": "measured"
+  },
+  {
+   "t": 12.47,
+   "kind": "punch-out",
+   "note": "cut from the close plow hand to the wide of the same fan",
+   "basis": "seen"
+  },
+  {
+   "t": 14.56,
+   "kind": "flash",
+   "note": "one or two flat cream frames between places",
+   "basis": "seen"
+  },
+  {
+   "t": 17.03,
+   "kind": "snow-cloud fly-through",
+   "note": "snow burst fills the frame and opens on the aerial",
+   "basis": "seen"
+  },
+  {
+   "t": 18.36,
+   "kind": "white veil",
+   "note": "cool white snow haze clears off the new shot of the sign",
+   "basis": "seen"
+  },
+  {
+   "t": 19.84,
+   "kind": "time-lapse dissolves",
+   "note": "three quick dissolves under one steady push-in (zoom ~7-10 %/s in each piece): plow car and drift ghost in and out, ice spreads",
+   "basis": "seen"
+  },
+  {
+   "t": 21.77,
+   "kind": "motion blur",
+   "note": "crew and tools smeared across the frame; motion_blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 22.7,
+   "kind": "snow-cloud fly-through",
+   "note": "full-frame snow texture into the blizzard coach shot",
+   "basis": "seen"
+  },
+  {
+   "t": 24.8,
+   "kind": "fast push with blur",
+   "note": "zoom 52 %/s with tilt -24 %h/s, motion_blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 27.88,
+   "kind": "roll",
+   "note": "pull-out with 6 deg/s roll above the engine front",
+   "basis": "measured"
+  },
+  {
+   "t": 33.87,
+   "kind": "snow-cloud fly-through",
+   "note": "snow cloud from the storm into the sunny engine yard",
+   "basis": "seen"
+  },
+  {
+   "t": 37.2,
+   "kind": "flash",
+   "note": "cream frame from the spinning fan into the lamplit desk",
+   "basis": "seen"
+  },
+  {
+   "t": 38.52,
+   "kind": "deep background blur",
+   "note": "dof_ratio 68.3: card sharp, desk edges very soft",
+   "basis": "measured"
+  },
+  {
+   "t": 39.7,
+   "kind": "flash",
+   "note": "cream wash over the card, opens on the top-down tabletop",
+   "basis": "seen"
+  },
+  {
+   "t": 50.2,
+   "kind": "dissolve to cream",
+   "note": "house shot fades into a cream frame, which opens on the glowing fan at 50.4",
+   "basis": "seen"
+  },
+  {
+   "t": 51.15,
+   "kind": "spin push",
+   "note": "fast push into the spinning fan, peak 676 %w/s",
+   "basis": "measured"
+  },
+  {
+   "t": 59.4,
+   "kind": "snow-wave wipe",
+   "note": "a snow wave covers the frame inside the locked shot and reveals the aerial",
+   "basis": "seen"
+  },
+  {
+   "t": 62.5,
+   "kind": "cut under overlay",
+   "note": "hard cut to the plow front while the end-card block stays",
+   "basis": "seen"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.4..-16.5 LUFS from 0 to 60 s, drops to -23.0 in the last 5 s while p90 holds about -13; LRA 2.0 LU",
+  "basis": "measured"
+ },
+ "notes": "Three light worlds carry the story: hard-sun blue-white day, grey-blue blizzard dusk with amber windows, then a warm sunset; full-frame snow clouds and flat cream frames do most of the place changes, with a warm lamplit tabletop cutaway (magnifier, hand-pushed wedge model in bead snow) as the explainer beat. One steady push-in on a sign carries a run of time-lapse dissolves as the drift grows and turns to ice."
+}

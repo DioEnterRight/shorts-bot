@@ -607,45 +607,54 @@ def bench(v):
 def barrier(v):
     """period border boom (reels v10/v12 'border', 'officer'): concrete footing, a plain timber pivot post (solid stock
     with two cheeks and rounded tops, iron straps with bolts, an iron pin with washers and nuts), a thick round boom with
-    long bold c1/c2 bands tapering to a domed tip, a cast-iron counterweight barrel on the short end, and a forked
-    timber rest post with an iron strap under the tip. Boom toward +X. 4.58 x 1.12 x 0.31 m."""
+    long bold c1/c2 bands tapering to a domed tip, a banded cast-iron counterweight block on the short end, and a forked
+    timber rest post with an iron strap under the tip. Boom toward +X. 4.58 x 1.12 x 0.31 m.
+    Moving part (blender/PARTS.md): the boom + counterweight is 'arm' (turn about the pin, positive raises the tip,
+    0..85 deg). The weight is narrower than the fork and the stock stops below its swing, so it drops between the
+    cheeks when the boom goes up."""
     c1, c2 = M(v["c1"], 0.36), M(v["c2"], 0.4)
     wood, wdark, grain = M("#6f6961", 0.85), M("#4a4540", 0.9), M("#56514a", 0.9)
     iron, steel, conc = M("#2b2d30", 0.55, 0.45), M("#7d8288", 0.3, 0.85), M("#9a958c", 0.9)
     Z = 0.95
     P = [lib.box((0.34, 0.3, 0.08), (0, 0, 0.04), conc, 0.015)]
-    P.append(lib.box((0.2, 0.2, 0.64), (0, 0, 0.4), wood, 0.02))  # stock between the cheeks
+    P.append(lib.box((0.2, 0.2, 0.39), (0, 0, 0.275), wood, 0.02))  # stock between the cheeks (below the weight's swing)
     for s in (-1, 1):
         P.append(lib.box((0.2, 0.042, 0.95), (0, s * 0.121, 0.555), wood, 0.012))  # cheeks with rounded tops
         P.append(lib.cyl(0.1, 0.042, (0, s * 0.121, 1.02), wood, rot=R90X, seg=24, bevel=0.01))
     b = lib.Bm()
-    for z in (0.22, 0.6):  # iron straps round the post, bolted through
+    for z in (0.22, 0.42):  # iron straps round the post (stock + cheeks), bolted through
         b.cube((0, 0, z), (0.212, 0.3, 0.035), iron)
         for s in (-1, 1):
             dome(b, (0.055, s * 0.151, z), 0.012, steel, rot=TO_PY if s > 0 else TO_NY)
             dome(b, (-0.055, s * 0.151, z), 0.012, steel, rot=TO_PY if s > 0 else TO_NY)
+    for s in (-1, 1):  # upper strap: one band round each cheek, the fork between them left open for the weight
+        b.cube((0, s * 0.1255, 0.68), (0.212, 0.051, 0.035), iron)
+        for x in (-0.055, 0.055):
+            dome(b, (x, s * 0.151, 0.68), 0.012, steel, rot=TO_PY if s > 0 else TO_NY)
     for s in (-1, 1):  # grain + a check on the cheeks
         for k, (x, z0, z1) in enumerate(((-0.06, 0.12, 0.9), (0.03, 0.28, 1.05), (0.07, 0.1, 0.55))):
             b.cube((x, s * 0.1425, (z0 + z1) / 2), (0.005, 0.003, z1 - z0), grain)
-        b.cube((-0.02, s * 0.1425, 0.75), (0.01, 0.004, 0.3), wdark)
+        b.cube((-0.02, s * 0.1425, 0.85), (0.01, 0.004, 0.25), wdark)
     for s in (-1, 1):  # pivot pin: washer + nut each side
         b.cone((0, s * 0.146, Z), 0.05, 0.05, 0.008, steel, seg=20, rot=R90X)
         nut(b, (0, s * 0.154, Z), 0.028, 0.012, iron, rot=TO_PY if s > 0 else TO_NY)
     b.cone((0, 0, Z), 0.024, 0.024, 0.32, iron, seg=12, rot=R90X)
-    # boom: long bold bands (tip band c1), tapering 0.095 -> 0.07 m radius
+    # boom: long bold bands (tip band c1), tapering 0.095 -> 0.07 m radius; raises about the pin (axis -Y: tip up)
     r = lambda x: 0.095 - 0.025 * max(0.0, x) / 4.1
     edges = [-0.36, 0.12, 0.72, 1.32, 1.92, 2.52, 3.12, 3.62, 4.1]
     nb = len(edges) - 1
-    for k in range(nb):
-        x0, x1 = edges[k], edges[k + 1]
-        m = c1 if (nb - 1 - k) % 2 == 0 else c2
-        b.cone(((x0 + x1) / 2, 0, Z), r(x0), r(x1), x1 - x0, m, seg=28, rot=TO_PX, cap=False)
-    P.append(lib.lathe([(r(4.1), 0), (r(4.1) * 0.94, 0.025), (r(4.1) * 0.7, 0.05), (0.0, 0.062)], (4.1, 0, Z), c1, seg=28, rot=TO_PX))
-    # counterweight barrel on the short end + end nut
-    P.append(lib.lathe([(0.096, 0), (0.13, 0.015), (0.14, 0.045), (0.14, 0.2), (0.13, 0.23), (0.096, 0.245)], (-0.42, 0, Z), iron, seg=32, rot=TO_PX))
-    for x in (-0.36, -0.235):
-        P.append(lib.torus(0.141, 0.007, (x, 0, Z), steel, rot=R90Y, seg=32, mseg=6))
-    nut(b, (-0.425, 0, Z), 0.03, 0.02, steel, rot=TO_NX)
+    with lib.part("arm", kind="turn", pivot=(0, 0, Z), axis=(0, -1, 0), lo=0, hi=85):
+        for k in range(nb):
+            x0, x1 = edges[k], edges[k + 1]
+            m = c1 if (nb - 1 - k) % 2 == 0 else c2
+            b.cone(((x0 + x1) / 2, 0, Z), r(x0), r(x1), x1 - x0, m, seg=28, rot=TO_PX, cap=False)
+        lib.lathe([(r(4.1), 0), (r(4.1) * 0.94, 0.025), (r(4.1) * 0.7, 0.05), (0.0, 0.062)], (4.1, 0, Z), c1, seg=28, rot=TO_PX)
+        # counterweight on the short end: a cast block 0.19 thick (fits the 0.2 fork), two steel bands, end nut
+        lib.box((0.245, 0.19, 0.29), (-0.2975, 0, Z), iron, 0.03)
+        for x in (-0.36, -0.235):
+            b.cube((x, 0, Z), (0.016, 0.194, 0.296), steel)
+        b.cone((-0.4225, 0, Z), 0.055, 0.055, 0.008, steel, seg=16, rot=TO_NX)
+        nut(b, (-0.43, 0, Z), 0.03, 0.02, steel, rot=TO_NX)
     # forked timber rest post under the boom tip, iron strap, dark damp foot
     fx = 3.85
     b.cone((fx, 0, 0.43), 0.062, 0.055, 0.86, wood, seg=8, smooth=False)
@@ -914,8 +923,11 @@ def signal(v):
     sqf(b, 4.75, 4.84, 0.082, 0.026, black)
     P.append(lib.lathe([(0.03, 4.83), (0.036, 4.86), (0.02, 4.88), (0.034, 4.905), (0.034, 4.93), (0.012, 4.955), (0, 4.96)], (0, 0, 0), black, seg=16))
     b.cone((0, 0, 4.98), 0.012, 0.0, 0.04, black, seg=8)
-    # arm: pivot on the post front, blade tapering toward the pivot, lowered th = -35 deg
+    # arm: pivot on the post front, blade tapering toward the pivot, lowered th = -35 deg. The arm, boss and spectacle
+    # casting are turn part 'arm' about the boss (positive raises the blade: 35 = level, 'on'); lamp + rod stay fixed
     Z, PY = 4.36, -0.098
+    armp = lib.part("arm", kind="turn", pivot=(0, PY, Z), axis=(0, -1, 0), lo=0, hi=35)
+    armp.__enter__()
     th = math.radians(-35)
     d, nn = (math.cos(th), math.sin(th)), (-math.sin(th), math.cos(th))
     W = lambda r, h: (r * d[0] + h * nn[0], Z + r * d[1] + h * nn[1])
@@ -955,6 +967,7 @@ def signal(v):
     (gx, gz), (rx, rz_) = cen["g"], cen["r"]
     u = Vector((rx - gx, 0, rz_ - gz)).normalized()
     tube(b, [Vector((gx, YS, gz)) + u * 0.062, Vector((rx, YS, rz_)) - u * 0.062], 0.012, iron, sides=5)
+    armp.__exit__(None, None, None)
     # lamp behind the green glass on a bracket from the post: body, lens barrel, chimney, handle
     LX, LY = gx, -0.015
     b.cone((LX, LY, gz), 0.052, 0.052, 0.21, black, seg=18)
@@ -995,7 +1008,9 @@ def signal(v):
 def mailbox(v):
     """enamel street mailbox on a post (reel v07 town): flanged post with collar, bracket plate, body with arched top and
     rim, plinth band, brass-framed mail slot under a rain hood, door outline with hinges and keyhole, collection-times
-    plate, posthorn badges on both sides, corner rivets. Slot faces -Y. 0.45 x 1.62 x 0.35 m."""
+    plate, posthorn badges on both sides, corner rivets. Slot faces -Y. 0.45 x 1.62 x 0.35 m.
+    Moving part: the front door is hinge part 'door' on its left hinges (0 shut .. 1 open 110 deg); behind it the box is
+    hollow: dark lining, letters on the floor."""
     paint, dark, slot = M(v["color"], 0.36), M("#2a2c2f", 0.45, 0.4), M("#0e0f10", 0.85)
     brass, enamel, ink = M("#d0a548", 0.26, 0.88), M("#f4f1e8", 0.3), M("#1d1f22", 0.5)
     P = [
@@ -1007,7 +1022,21 @@ def mailbox(v):
         )
     ]
     P.append(lib.box((0.3, 0.24, 0.025), (0, 0, 0.94), dark, 0.008))
-    P.append(lib.box((0.44, 0.34, 0.5), (0, 0, 1.2), paint, 0.03))
+    T = 0.02  # hollow body: back, sides, floor, roof, and a front frame round the door opening (x +-0.17, z 0.99..1.25)
+    P.append(lib.box((0.44, T, 0.5), (0, 0.17 - T / 2, 1.2), paint, 0.008))
+    for sx in (-1, 1):
+        P.append(lib.box((T, 0.34, 0.5), (sx * (0.22 - T / 2), 0, 1.2), paint, 0.008))
+        P.append(lib.box((0.05, T, 0.5), (sx * 0.195, -0.17 + T / 2, 1.2), paint, 0.006))
+    P.append(lib.box((0.44, 0.34, T), (0, 0, 0.95 + T / 2), paint, 0.006))
+    P.append(lib.box((0.44, 0.34, T), (0, 0, 1.45 - T / 2), paint, 0.006))
+    P.append(lib.box((0.34, T, 0.04), (0, -0.17 + T / 2, 0.97), paint, 0.004))
+    P.append(lib.box((0.34, T, 0.2), (0, -0.17 + T / 2, 1.35), paint, 0.004))
+    lin = M("#1a1b1d", 0.9)
+    P.append(lib.box((0.39, 0.004, 0.46), (0, 0.17 - T - 0.002, 1.2), lin, 0.0))  # dark lining, back + floor
+    P.append(lib.box((0.39, 0.29, 0.004), (0, 0, 0.95 + T + 0.002), lin, 0.0))
+    paper = M("#efe7d4", 0.8)
+    for k, (x, y, a) in enumerate(((-0.06, 0.02, 0.3), (0.07, -0.04, -0.4), (0.0, 0.06, 1.2))):  # letters in the box
+        P.append(lib.box((0.14, 0.09, 0.006), (x, y, 0.975 + 0.007 * k), paper, 0.0, rot=(0, 0, a)))
     P.append(lib.cyl(0.17, 0.44, (0, 0, 1.45), paint, rot=R90Y, seg=36, bevel=0.015))
     P.append(lib.box((0.46, 0.352, 0.045), (0, 0, 0.975), dark, 0.012))
     b = lib.Bm()
@@ -1020,17 +1049,19 @@ def mailbox(v):
         b.cube((0, -0.175, 1.36 + s * 0.022), (0.24, 0.006, 0.012), brass)
         b.cube((s * 0.116, -0.175, 1.36), (0.012, 0.006, 0.056), brass)
     b.cube((0, -0.183, 1.398), (0.27, 0.028, 0.012), paint, rot=(-0.3, 0, 0))
-    # door outline, hinges, keyhole, collection plate
-    for s in (-1, 1):
-        b.cube((0, -0.172, 1.12 + s * 0.13), (0.34, 0.006, 0.014), paint)
-        b.cube((s * 0.17, -0.172, 1.12), (0.014, 0.006, 0.274), paint)
+    # door (panel with its edge bead, keyhole, collection plate) on the hinge pins at x -0.17; fixed hinge knuckles
     for z in (1.02, 1.22):
         b.cone((-0.185, -0.17, z), 0.012, 0.012, 0.06, dark, seg=8)
-    b.cone((0.13, -0.175, 1.12), 0.018, 0.018, 0.008, brass, seg=14, rot=R90X)
-    b.cube((0.13, -0.18, 1.115), (0.005, 0.004, 0.018), slot)
-    b.cube((-0.02, -0.174, 1.12), (0.16, 0.006, 0.1), enamel)
-    for k in range(4):
-        b.cube((-0.02, -0.178, 1.15 - k * 0.02), (0.12 - (k % 2) * 0.03, 0.003, 0.008), ink)
+    with lib.part("door", pivot=(-0.17, -0.172, 1.12), axis=(0, 0, -1), lo=0, hi=110):
+        b.cube((0, -0.162, 1.12), (0.334, 0.016, 0.254), paint)
+        for s in (-1, 1):
+            b.cube((0, -0.172, 1.12 + s * 0.13), (0.34, 0.006, 0.014), paint)
+            b.cube((s * 0.17, -0.172, 1.12), (0.014, 0.006, 0.274), paint)
+        b.cone((0.13, -0.175, 1.12), 0.018, 0.018, 0.008, brass, seg=14, rot=R90X)
+        b.cube((0.13, -0.18, 1.115), (0.005, 0.004, 0.018), slot)
+        b.cube((-0.02, -0.174, 1.12), (0.16, 0.006, 0.1), enamel)
+        for k in range(4):
+            b.cube((-0.02, -0.178, 1.15 - k * 0.02), (0.12 - (k % 2) * 0.03, 0.003, 0.008), ink)
     # posthorn badges on both sides
     for s in (-1, 1):
         x = s * 0.222

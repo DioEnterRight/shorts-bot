@@ -1,0 +1,855 @@
+{
+ "id": "v08",
+ "segments": [
+  {
+   "i": 1,
+   "t": 1.85,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 8,
+   "lens_mm_est": 24,
+   "move": "fast crane up and back from the people at the station to a high wide of the line climbing the hill",
+   "speed": "medium",
+   "focus": "the station hut and the green loco climbing",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the sky",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 2,
+   "t": 7.18,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 2,
+   "lens_mm_est": 35,
+   "move": "push-in down the line to the loco front, then along to the coal tender",
+   "speed": "medium",
+   "focus": "the driver standing on the coal",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the brass and sky",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 3,
+   "t": 16.37,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 35,
+   "move": "low arc past the passing red train, then up the striped hill slope",
+   "speed": "slow",
+   "focus": "the lettering mown into the slope and the station on the crest",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the sky",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 4,
+   "t": 25.02,
+   "size": "WS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "arc left past the race stand to the signboard and crates",
+   "speed": "medium",
+   "focus": "the signboard and two coal crates",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the clouds",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 5,
+   "t": 30.32,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 0.6,
+   "lens_mm_est": 35,
+   "move": "fast push-in at grass level on the red loco",
+   "speed": "fast",
+   "focus": "the red loco's sparking drive wheels",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the sparks",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 6,
+   "t": 33.07,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "whip lands on the green loco, then a slow push-in",
+   "speed": "slow",
+   "focus": "the green loco and the man on its running board",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "light haze on the far mountains",
+    "bloom": "soft on the brass dome and clouds",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 7,
+   "t": 35.05,
+   "size": "MCU",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "pan right with a slight roll over the open tender",
+   "speed": "medium",
+   "focus": "the coal heap and the fireman shoveling",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "bright summer day, green valley",
+    "sun": "high, warm white, from the left",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "saturated grass greens, clean blue sky, warm wood"
+   }
+  },
+  {
+   "i": 8,
+   "t": 39.03,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 10,
+   "lens_mm_est": 28,
+   "move": "fast rise up and back from the tender to a high view behind the red train climbing",
+   "speed": "fast",
+   "focus": "the red train on the hill line",
+   "dof": "medium",
+   "motion_blur": "some",
+   "transition_in": "match",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the sky glow",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  },
+  {
+   "i": 9,
+   "t": 42.77,
+   "size": "WS",
+   "angle": "low",
+   "height_m_est": 1.2,
+   "lens_mm_est": 28,
+   "move": "cut to the owner on the roof, then fly up the slope past a fence to the hill station",
+   "speed": "medium",
+   "focus": "the green train at the hilltop station",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the sky glow",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  },
+  {
+   "i": 10,
+   "t": 45.02,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 50,
+   "move": "slow push-in with a small pan",
+   "speed": "slow",
+   "focus": "the driver reading a newspaper on the tender",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the church spire",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  },
+  {
+   "i": 11,
+   "t": 49.43,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 8,
+   "lens_mm_est": 28,
+   "move": "rolling arc with the coaster cars, then rise to an aerial of the valley",
+   "speed": "medium",
+   "focus": "the coaster cars and riders",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the far fields",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  },
+  {
+   "i": 12,
+   "t": 53.78,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 35,
+   "move": "low on the hill slope, then a whip tilt up and push-in onto the green loco",
+   "speed": "whip",
+   "focus": "the man in the boater on the loco (blurred)",
+   "dof": "shallow",
+   "motion_blur": "strong",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "dusk over the hill",
+    "sun": "low, behind the hill",
+    "fog": "pink-violet haze",
+    "bloom": "soft on the sky",
+    "grade": "pink-violet sky, deep greens"
+   }
+  },
+  {
+   "i": 13,
+   "t": 54.77,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 50,
+   "move": "push-in held while the frame washes out to cream",
+   "speed": "fast",
+   "focus": "the man in the boater",
+   "dof": "shallow",
+   "motion_blur": "some",
+   "transition_in": "flash",
+   "light": {
+    "scene_type": "golden interior-like close-up",
+    "sun": "warm, from the right",
+    "fog": "none",
+    "bloom": "whole frame washed to cream",
+    "grade": "milky, low contrast"
+   }
+  },
+  {
+   "i": 14,
+   "t": 55.07,
+   "size": "MCU",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 50,
+   "move": "push-in with a slight roll as the wash clears",
+   "speed": "fast",
+   "focus": "the man in the boater waving",
+   "dof": "shallow",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "golden close-up on the loco",
+    "sun": "warm, from the right",
+    "fog": "none",
+    "bloom": "soft on the brass",
+    "grade": "warm cream background, glossy green"
+   }
+  },
+  {
+   "i": 15,
+   "t": 55.55,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "crash pull-out with roll as a red shape streaks past behind",
+   "speed": "whip",
+   "focus": "the man in the boater on the moving loco",
+   "dof": "shallow",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the brass bell",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  },
+  {
+   "i": 16,
+   "t": 57.48,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1,
+   "lens_mm_est": 35,
+   "move": "static gate, the loco rolls in under it, slow push-in",
+   "speed": "slow",
+   "focus": "the green loco and the man in the boater under the finish gate",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "cut",
+   "light": {
+    "scene_type": "golden hour over the valley",
+    "sun": "low, warm orange, from the back right",
+    "fog": "warm haze over the far fields",
+    "bloom": "soft on the confetti and brass",
+    "grade": "gold-pink sky, warm saturated greens"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "green-loco driver",
+   "seen_t": [
+    7.24,
+    45.02
+   ],
+   "body": "stick limbs, small torso",
+   "head": "big round white head",
+   "face": "sleepy half-lid eyes, small flat mouth",
+   "hair": "curly blond mop",
+   "outfit": "light-blue shirt, dark trousers",
+   "accessories": "newspaper",
+   "moves": "stands on the coal, later sits and reads, barely moves",
+   "basis": "seen"
+  },
+  {
+   "who": "red-loco owner",
+   "seen_t": [
+    12.0,
+    35.05,
+    41.5
+   ],
+   "body": "stick limbs, short torso",
+   "head": "round white head",
+   "face": "monocle, wide toothy grin, small dark eyes",
+   "hair": "hidden under the hat",
+   "outfit": "black tailcoat, red waistcoat, gold cravat",
+   "accessories": "tall grey top hat with a dark band",
+   "moves": "stands on the cab and the roof, looks back, gloats",
+   "basis": "seen"
+  },
+  {
+   "who": "fireman",
+   "seen_t": [
+    35.05,
+    36.7,
+    37.6
+   ],
+   "body": "stick limbs",
+   "head": "round white head",
+   "face": "angry clenched teeth, squinting eyes",
+   "hair": "red-white striped cap",
+   "outfit": "dark work shirt",
+   "accessories": "coal shovel",
+   "moves": "shovels coal fast, leans over the heap",
+   "basis": "seen"
+  },
+  {
+   "who": "man in a straw boater",
+   "seen_t": [
+    0.07,
+    6.0,
+    33.1,
+    55.07,
+    57.48
+   ],
+   "body": "stick limbs, slim torso",
+   "head": "round white head, ginger hair at the sides",
+   "face": "smug half-lid eyes, wide toothy grin",
+   "hair": "short ginger",
+   "outfit": "red-white vertical striped jacket, navy trousers",
+   "accessories": "straw boater with a navy-red band",
+   "moves": "stands on the platform, rides the loco running board, waves",
+   "basis": "seen"
+  },
+  {
+   "who": "two elderly villagers",
+   "seen_t": [
+    0.07,
+    6.0
+   ],
+   "body": "short stick figures",
+   "head": "round white heads",
+   "face": "dot eyes, one grey moustache, one with glasses",
+   "hair": "white hair; grey flat cap",
+   "outfit": "mustard jacket; dark green jacket",
+   "accessories": "none",
+   "moves": "stand by the track, step in front of the loco",
+   "basis": "seen"
+  },
+  {
+   "who": "race spectators and starter",
+   "seen_t": [
+    22.22,
+    23.06
+   ],
+   "body": "tiny seated stick figures",
+   "head": "round white heads",
+   "face": "dot eyes",
+   "hair": "assorted dark hair and caps",
+   "outfit": "mixed colours",
+   "accessories": "starter holds a checkered flag",
+   "moves": "sit and cheer, flag held up",
+   "basis": "seen"
+  },
+  {
+   "who": "coaster riders",
+   "seen_t": [
+    46.0,
+    47.5
+   ],
+   "body": "seated stick figures",
+   "head": "round white heads",
+   "face": "open-mouth thrill faces",
+   "hair": "mixed",
+   "outfit": "mixed colours",
+   "accessories": "none",
+   "moves": "ride, arms up",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "green 4-4-0 steam loco (brass dome, big headlamp, red cowcatcher)",
+   "seen_t": [
+    33.1,
+    6.0,
+    57.48
+   ],
+   "size_vs_person": 3.75,
+   "size_basis": "at 33.1: loco ~450 px rail to stack top vs the man on its running board ~120 px (720x1280)",
+   "moving_parts": [
+    "drive wheels and rods",
+    "smoke from the stack",
+    "bell"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "red steam loco with a numbered cab",
+   "seen_t": [
+    30.32,
+    12.0,
+    39.03
+   ],
+   "size_vs_person": 3.5,
+   "size_basis": "same build as the green loco; owner beside the cab is about a quarter of its height",
+   "moving_parts": [
+    "drive wheels and rods",
+    "sparks at the wheels",
+    "smoke"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "green coal tender with gold lettering",
+   "seen_t": [
+    7.24,
+    45.02
+   ],
+   "size_vs_person": 2.3,
+   "size_basis": "at 7.24: tender ~230 px coal to rail vs the driver ~100 px incl. hidden legs (270x480 strip)",
+   "moving_parts": [
+    "coal heap"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "red open tender with a coal heap",
+   "seen_t": [
+    35.05,
+    36.7
+   ],
+   "size_vs_person": null,
+   "size_basis": "seen from above; fireman stands inside it",
+   "moving_parts": [
+    "coal heap level drops and refills"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "green passenger coach with arched windows",
+   "seen_t": [
+    21.87
+   ],
+   "size_vs_person": null,
+   "size_basis": "only faces in the windows",
+   "moving_parts": [
+    "wheels"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden station hut with a red flag on a tall pole",
+   "seen_t": [
+    0.07,
+    42.17
+   ],
+   "size_vs_person": 1.5,
+   "size_basis": "at 0.07: hut ~120 px roof to platform vs the man on the platform ~80 px (270x480 strip); pole ~3x the hut",
+   "moving_parts": [
+    "flag"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "two arched ticket booths (green, red)",
+   "seen_t": [
+    18.5
+   ],
+   "size_vs_person": 2.5,
+   "size_basis": "at 18.5: booth ~115 px vs queuing people ~45 px (270x480 strip)",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "race grandstand with banner, bunting and striped front",
+   "seen_t": [
+    22.22,
+    23.06
+   ],
+   "size_vs_person": 5,
+   "size_basis": "at 22.22: stand ~265 px banner top to ground vs seated spectators ~40 px",
+   "moving_parts": [
+    "bunting",
+    "checkered flag"
+   ],
+   "basis": "estimated"
+  },
+  {
+   "what": "signboard on two posts with two labelled coal crates",
+   "seen_t": [
+    25.02
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person in frame",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden roller coaster with red cars",
+   "seen_t": [
+    47.5,
+    49.43
+   ],
+   "size_vs_person": null,
+   "size_basis": "riders seated only",
+   "moving_parts": [
+    "cars run the track"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden finish gate over the track with a checkered banner",
+   "seen_t": [
+    55.94,
+    57.48
+   ],
+   "size_vs_person": null,
+   "size_basis": "no standing person beside it",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "village church with a white spire and red-brick terraces",
+   "seen_t": [
+    45.02,
+    7.24
+   ],
+   "size_vs_person": null,
+   "size_basis": "background set dressing",
+   "moving_parts": [],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 1.85,
+   "kind": "sparks",
+   "note": "spark burst at the rails as the loco climbs to the station",
+   "basis": "seen"
+  },
+  {
+   "t": 3.3,
+   "kind": "steam plume",
+   "note": "soft white smoke column from the loco stack, drifts and fades; recurs all reel",
+   "basis": "seen"
+  },
+  {
+   "t": 5.0,
+   "kind": "sparks",
+   "note": "spark shower under the loco front at the platform",
+   "basis": "seen"
+  },
+  {
+   "t": 30.32,
+   "kind": "sparks",
+   "note": "orange sparks spraying from the red loco's drive wheels",
+   "basis": "seen"
+  },
+  {
+   "t": 40.15,
+   "kind": "steam plume",
+   "note": "grey-white smoke trailing back from the climbing red train",
+   "basis": "seen"
+  },
+  {
+   "t": 58.0,
+   "kind": "confetti",
+   "note": "multicolour flakes falling over the finish gate",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "opening hit",
+   "note": "percussive onset 0.66 on the first frame",
+   "basis": "estimated"
+  },
+  {
+   "t": 7.24,
+   "kind": "coin clink",
+   "note": "percussive onset 0.75 as the coin pill pops in",
+   "basis": "estimated"
+  },
+  {
+   "t": 10.75,
+   "kind": "whoosh",
+   "note": "percussive onset 0.84 on the whip down to the grass",
+   "basis": "estimated"
+  },
+  {
+   "t": 23.06,
+   "kind": "crowd / fanfare hit",
+   "note": "percussive onset 0.88 on the race stand reveal",
+   "basis": "estimated"
+  },
+  {
+   "t": 24.2,
+   "kind": "pop",
+   "note": "percussive onset 0.87 as the signboard lands in frame",
+   "basis": "estimated"
+  },
+  {
+   "t": 27.49,
+   "kind": "loco chuff / whistle",
+   "note": "percussive onset 0.86 as the red train passes the stand",
+   "basis": "estimated"
+  },
+  {
+   "t": 35.22,
+   "kind": "shovel scrape",
+   "note": "percussive onset 0.83 while the fireman shovels",
+   "basis": "estimated"
+  },
+  {
+   "t": 36.78,
+   "kind": "coal crash",
+   "note": "strongest percussive onset 0.92 on the jump cut",
+   "basis": "estimated"
+  },
+  {
+   "t": 40.15,
+   "kind": "loco chuff",
+   "note": "percussive onset 0.87 on the red train climbing",
+   "basis": "estimated"
+  },
+  {
+   "t": 42.17,
+   "kind": "whoosh",
+   "note": "percussive onset 0.92 on the fly up to the hill station",
+   "basis": "estimated"
+  },
+  {
+   "t": 51.71,
+   "kind": "whoosh",
+   "note": "percussive onset 0.79 as the camera rises over the valley",
+   "basis": "estimated"
+  },
+  {
+   "t": 55.03,
+   "kind": "whoosh",
+   "note": "percussive onset 0.76 on the whiteout and crash pull-out",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 7.24,
+   "kind": "coin pill",
+   "note": "screen-space copper coin icon beside a red minus number in a dark rounded pill, top left",
+   "basis": "seen"
+  },
+  {
+   "t": 7.24,
+   "kind": "in-world lettering",
+   "note": "gold serif lettering painted on the green tender side",
+   "basis": "seen"
+  },
+  {
+   "t": 12.0,
+   "kind": "in-world hill lettering",
+   "note": "giant white serif letters mown into the striped grass slope; a second word on the crest later",
+   "basis": "seen"
+  },
+  {
+   "t": 18.5,
+   "kind": "in-world booth signs",
+   "note": "green and red arched booth headers with gold lettering",
+   "basis": "seen"
+  },
+  {
+   "t": 22.22,
+   "kind": "in-world race banner",
+   "note": "cream banner with red serif letters on two posts, primary-colour triangle bunting, red-white-blue striped stand front",
+   "basis": "seen"
+  },
+  {
+   "t": 25.02,
+   "kind": "in-world signboard",
+   "note": "cream board in a brown wooden frame: title, a row of numbered station dots with a small loco icon, start and end marks",
+   "basis": "seen"
+  },
+  {
+   "t": 35.05,
+   "kind": "in-world line plate and gauge",
+   "note": "red enamel plate with a white rim and a circled number; white vertical gauge card with a black level bar",
+   "basis": "seen"
+  },
+  {
+   "t": 45.02,
+   "kind": "in-world newspaper",
+   "note": "cream broadsheet with red and black headline blocks and a small picture",
+   "basis": "seen"
+  },
+  {
+   "t": 55.94,
+   "kind": "in-world finish banner",
+   "note": "dark wooden gate with a checkered black-white banner, red lettering and small hanging emblems",
+   "basis": "seen"
+  },
+  {
+   "t": 57.0,
+   "kind": "end-card overlay",
+   "note": "large title block over the live last shot; the shot keeps playing under it",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 10.67,
+   "kind": "whip",
+   "note": "whip down onto the grass with heavy motion blur, lands on the field",
+   "basis": "seen"
+  },
+  {
+   "t": 16.37,
+   "kind": "foreground motion blur",
+   "note": "red train streaks past close to the lens at the bottom of frame; motion_blur flagged",
+   "basis": "measured"
+  },
+  {
+   "t": 22.1,
+   "kind": "dissolve",
+   "note": "~0.15 s double exposure from the coach to the race stand",
+   "basis": "seen"
+  },
+  {
+   "t": 25.02,
+   "kind": "deep background blur",
+   "note": "dof_ratio 30.2: board sharp, trees soft",
+   "basis": "measured"
+  },
+  {
+   "t": 28.0,
+   "kind": "foreground wipe",
+   "note": "camera passes behind a green bush, ~0.1 s fully green frame, comes out at a new angle on the train",
+   "basis": "seen"
+  },
+  {
+   "t": 32.0,
+   "kind": "whip",
+   "note": "whip across the grass past a white fence, lands on the green loco by 32.7",
+   "basis": "seen"
+  },
+  {
+   "t": 36.63,
+   "kind": "jump cut",
+   "note": "identical top-down framing of the tender; coal heap and fireman pose change",
+   "basis": "seen"
+  },
+  {
+   "t": 38.0,
+   "kind": "day to golden hour",
+   "note": "light turns warm gold during the rise over the red train and stays gold to the end",
+   "basis": "seen"
+  },
+  {
+   "t": 53.78,
+   "kind": "motion blur on a whip tilt",
+   "note": "peak speed 1847 %w/s, frame almost fully smeared",
+   "basis": "measured"
+  },
+  {
+   "t": 54.75,
+   "kind": "flash",
+   "note": "frame washes to cream for ~0.25 s over the unchanged close-up",
+   "basis": "seen"
+  },
+  {
+   "t": 55.4,
+   "kind": "crash pull-out",
+   "note": "zoom -177 %/s with roll, red streak behind the subject",
+   "basis": "measured"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -13.4 LUFS in the first 5 s, -14.8..-16.4 from 5 to 55 s, falls to -22.1 in the last 5 s; LRA 2.6 LU",
+  "basis": "measured"
+ },
+ "notes": "One sunny toy-railway valley stitched by camera travel: whips over the grass, a foreground bush wipe and a single true dissolve in the first half, then hard cuts as day turns to golden hour. Ends on a cream whiteout, a crash pull-out and a cut to the finish gate."
+}

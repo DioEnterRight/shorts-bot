@@ -14,6 +14,11 @@ on:
         description: "Blender samples per pixel"
         type: string
         default: "4"
+      style:
+        description: "Plan style: kit (toon) or reel (pbr + HDRI, 14_REEL_LOOK)"
+        type: choice
+        options: [kit, reel]
+        default: kit
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ jobs:
     env:
       FRAMES: ${{ inputs.frames || '480-509' }}
       SAMPLES: ${{ inputs.samples || '4' }}
+      STYLE: ${{ inputs.style || 'kit' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,6 +71,7 @@ jobs:
         run: |
           python - <<'EOF'
           import json
+          import os
           from pipeline import studio
           from pipeline.common import ROOT
           from tests.test_kit import _timeline
@@ -73,6 +80,8 @@ jobs:
           _timeline(vdir, json.loads((ROOT / "prompts/sample_script_en.json").read_text()))
           plan = json.loads((ROOT / "prompts/sample_plan.json").read_text())
           plan["beats"][4].update(edit="dissolve", edit_frames=6)   # b05 starts at frame ~483: a dissolve inside 480-509
+          if os.environ["STYLE"] == "reel":   # the reel look: the Blender final renders it pbr + the plan's HDRI (--shade auto)
+              plan["style"] = "reel"
           files, problems, _ = studio.planc.compile_plan(plan, vdir)
           studio.planc.write(files, vdir)
           print("plan problems:", problems)
@@ -100,7 +109,7 @@ jobs:
           # SSIM of the whole range: same picture = Blender was not used; far off = a black / broken Blender frame.
           # Dev box (same sample, 4 spp, day / candle / night / dissolve): 0.968-0.987.
           ssim=$(ffmpeg -v info -i out/check/remotion.mp4 -i out/check/blender.mp4 -lavfi ssim -f null - 2>&1 | grep -oE "All:[0-9.]+" | tail -1 | cut -d: -f2)
-          line="Blender check: frames $FRAMES, $SAMPLES spp; SSIM vs Remotion $ssim; Blender job $(cat out/check/blender_wall.txt), Remotion job $(cat out/check/remotion_wall.txt)"
+          line="Blender check ($STYLE): frames $FRAMES, $SAMPLES spp; SSIM vs Remotion $ssim; Blender job $(cat out/check/blender_wall.txt), Remotion job $(cat out/check/remotion_wall.txt)"
           echo "$line"
           grep -o 'blender: .*' out/check/blender.log || true
           # the side-by-side as text in the log (artifacts are not readable everywhere): base64 JPEG between the markers

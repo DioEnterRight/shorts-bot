@@ -35,7 +35,7 @@ Scale 1 = kit metres (person card 1.5 m). Sizes are W x H x D. 454 models.
 - `plane_biplane_green` 4.93x2.63x8.0 — olive British biplane with red-white-blue roundels
 - `plane_biplane_tan` 4.93x2.63x8.0 — tan French biplane, tricolour roundels
 - `plane_biplane_blue` 4.93x2.63x8.0 — blue and cream biplane
-- `capsule_vostok` 2.61x3.17x2.61 — round green space capsule with a porthole
+- `capsule_vostok` 2.61x3.17x2.62 — round green space capsule with a porthole
 - `capsule_scorched` 2.61x3.16x2.55 — landed capsule, scorched heat shield
 - `rocket_white_red` 3.72x11.24x3.72 — white and red space rocket with fins
 - `heli_red_white` 8.36x2.93x6.87 — red rescue helicopter

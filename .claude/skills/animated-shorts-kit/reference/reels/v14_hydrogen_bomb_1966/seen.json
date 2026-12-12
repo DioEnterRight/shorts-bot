@@ -1,0 +1,773 @@
+{
+ "id": "v14",
+ "segments": [
+  {
+   "i": 1,
+   "t": 1.32,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "slow pull-out from the bomb lying on the seabed",
+   "speed": "slow",
+   "focus": "the bomb and its radiation emblem",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "start",
+   "light": {
+    "scene_type": "underwater, sunlit shallows",
+    "sun": "from above, broken into caustics",
+    "fog": "blue-green water haze",
+    "bloom": "soft light shafts",
+    "grade": "teal-green, low contrast"
+   }
+  },
+  {
+   "i": 2,
+   "t": 3.53,
+   "size": "MS",
+   "angle": "low",
+   "height_m_est": 1.0,
+   "lens_mm_est": 35,
+   "move": "hold on the fisherman standing in his boat",
+   "speed": "static",
+   "focus": "the fisherman in the boat",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "through",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 3,
+   "t": 5.43,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 30,
+   "lens_mm_est": 24,
+   "move": "near-locked wide of two big jets colliding over the coast",
+   "speed": "slow",
+   "focus": "the fireball between the planes",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright hazy day over the coast",
+    "sun": "high, warm, from the left",
+    "fog": "haze over the sand",
+    "bloom": "bloom round the fireball",
+    "grade": "sand yellow, pale sky, orange fire"
+   }
+  },
+  {
+   "i": 4,
+   "t": 8.52,
+   "size": "WS",
+   "angle": "top",
+   "height_m_est": 40,
+   "lens_mm_est": 24,
+   "move": "push down over parachuted bombs dropping onto a white village",
+   "speed": "medium",
+   "focus": "the bombs under orange parachutes",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day over a village",
+    "sun": "high, warm, from the left",
+    "fog": "none",
+    "bloom": "soft",
+    "grade": "white walls, red roofs, ochre ground"
+   }
+  },
+  {
+   "i": 5,
+   "t": 11.32,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 10,
+   "lens_mm_est": 28,
+   "move": "whip down to the sea, then a slow push to a splash",
+   "speed": "slow",
+   "focus": "the splash and its white ring",
+   "dof": "medium",
+   "motion_blur": "strong",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 6,
+   "t": 13.77,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "slow push to two sailors and the fisherman on a wooden pier",
+   "speed": "slow",
+   "focus": "the fisherman pointing out to sea",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 7,
+   "t": 18.5,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 8,
+   "lens_mm_est": 28,
+   "move": "pull-out from a crane barge and buoy to the fleet behind",
+   "speed": "medium",
+   "focus": "the crane arm and the red buoy",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "whip",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 8,
+   "t": 21.63,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 25,
+   "lens_mm_est": 28,
+   "move": "slow push over the anchored fleet as the light drops",
+   "speed": "slow",
+   "focus": "the grey warships",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "time-lapse, light dropping",
+    "sun": "sun hidden",
+    "fog": "deep blue",
+    "bloom": "none",
+    "grade": "dark navy sea"
+   }
+  },
+  {
+   "i": 9,
+   "t": 22.3,
+   "size": "EWS",
+   "angle": "high",
+   "height_m_est": 25,
+   "lens_mm_est": 28,
+   "move": "hold on the fleet, light back",
+   "speed": "static",
+   "focus": "the grey warships",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 10,
+   "t": 23.73,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "push to villagers in front of a white house with a painted sign",
+   "speed": "medium",
+   "focus": "the worried farmer in a straw hat",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright day in a village",
+    "sun": "high, warm, from the left",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "white walls, ochre hills, black dresses"
+   }
+  },
+  {
+   "i": 11,
+   "t": 26.27,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 1.2,
+   "lens_mm_est": 35,
+   "move": "slow push to a smiling swimmer waist-deep, men in hats on the beach",
+   "speed": "slow",
+   "focus": "the swimmer",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 12,
+   "t": 30.42,
+   "size": "CU",
+   "angle": "high",
+   "height_m_est": 1.5,
+   "lens_mm_est": 35,
+   "move": "slow push to the bomb on the seabed among sea grass",
+   "speed": "slow",
+   "focus": "the bomb",
+   "dof": "medium",
+   "motion_blur": "light",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "underwater, sunlit shallows",
+    "sun": "from above, broken into caustics",
+    "fog": "blue-green water haze",
+    "bloom": "soft light shafts",
+    "grade": "teal-green, low contrast"
+   }
+  },
+  {
+   "i": 13,
+   "t": 33.98,
+   "size": "CU",
+   "angle": "low",
+   "height_m_est": 0.5,
+   "lens_mm_est": 35,
+   "move": "fast tilt up with the bomb hooked on a cable under a small yellow sub",
+   "speed": "fast",
+   "focus": "the hooked bomb",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "deep underwater",
+    "sun": "from above, dim",
+    "fog": "dark blue water haze",
+    "bloom": "none",
+    "grade": "deep navy, olive bomb"
+   }
+  },
+  {
+   "i": 14,
+   "t": 35.77,
+   "size": "MS",
+   "angle": "high",
+   "height_m_est": 2,
+   "lens_mm_est": 28,
+   "move": "fast push after the bomb sliding down the slope into a canyon",
+   "speed": "fast",
+   "focus": "the sliding bomb",
+   "dof": "deep",
+   "motion_blur": "strong",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "deep underwater",
+    "sun": "dim, from above",
+    "fog": "dark blue haze, silt",
+    "bloom": "none",
+    "grade": "grey-blue silt"
+   }
+  },
+  {
+   "i": 15,
+   "t": 36.68,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "slow push on the barge deck, crane cable over the buoy; the light flickers",
+   "speed": "slow",
+   "focus": "the cable and the buoy",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "time-lapse on the barge",
+    "sun": "high, warm, from the left",
+    "fog": "none",
+    "bloom": "none",
+    "grade": "navy hull, yellow crane, turquoise sea"
+   }
+  },
+  {
+   "i": 16,
+   "t": 37.33,
+   "size": "MS",
+   "angle": "eye",
+   "height_m_est": 3,
+   "lens_mm_est": 35,
+   "move": "hold as a white parachute bundle surfaces at the buoy",
+   "speed": "static",
+   "focus": "the surfacing bundle",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "relight",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  },
+  {
+   "i": 17,
+   "t": 39.73,
+   "size": "WS",
+   "angle": "high",
+   "height_m_est": 3,
+   "lens_mm_est": 28,
+   "move": "slow push to the official at a table with a sea map",
+   "speed": "slow",
+   "focus": "the official and the map",
+   "dof": "deep",
+   "motion_blur": "light",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright day on a deck",
+    "sun": "high, soft",
+    "fog": "none",
+    "bloom": "soft on the table",
+    "grade": "pale blue map, ochre hills"
+   }
+  },
+  {
+   "i": 18,
+   "t": 42.67,
+   "size": "MS",
+   "angle": "top",
+   "height_m_est": 2,
+   "lens_mm_est": 35,
+   "move": "locked top-down on the map table as a grid of odds fades in",
+   "speed": "static",
+   "focus": "the grid and its hot cell",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "flat, soft",
+    "fog": "none",
+    "bloom": "warm glow round the table edge",
+    "grade": "pale cyan grid, salmon hot cell"
+   }
+  },
+  {
+   "i": 19,
+   "t": 46.62,
+   "size": "MS",
+   "angle": "top",
+   "height_m_est": 2,
+   "lens_mm_est": 35,
+   "move": "locked top-down as a path, arrows and a highlighted cell appear",
+   "speed": "static",
+   "focus": "the highlighted cell with a face icon",
+   "dof": "deep",
+   "motion_blur": "none",
+   "transition_in": "continuous",
+   "light": {
+    "scene_type": "bright day",
+    "sun": "flat, soft",
+    "fog": "none",
+    "bloom": "warm glow round the table edge",
+    "grade": "pale cyan grid, red cell"
+   }
+  },
+  {
+   "i": 20,
+   "t": 52.33,
+   "size": "MFS",
+   "angle": "eye",
+   "height_m_est": 1.6,
+   "lens_mm_est": 35,
+   "move": "hold on men on a deck with the bomb, the coast behind",
+   "speed": "static",
+   "focus": "the three men and the sign",
+   "dof": "medium",
+   "motion_blur": "none",
+   "transition_in": "dissolve",
+   "light": {
+    "scene_type": "bright Mediterranean day",
+    "sun": "high, warm white, from the left, a big soft sun disc in the sky",
+    "fog": "light haze on the horizon",
+    "bloom": "soft on the sun and the water glints",
+    "grade": "turquoise sea, sand yellow, clean sky"
+   }
+  }
+ ],
+ "people": [
+  {
+   "who": "fisherman",
+   "seen_t": [
+    3.53,
+    13.77,
+    52.33
+   ],
+   "body": "thin stick body",
+   "head": "big round white head",
+   "face": "thick black moustache, worried brows",
+   "hair": "under a black beret",
+   "outfit": "blue work jacket and trousers",
+   "accessories": "beret",
+   "moves": "stands in his boat, points out to sea",
+   "basis": "seen"
+  },
+  {
+   "who": "navy sailors",
+   "seen_t": [
+    13.77
+   ],
+   "body": "stick bodies",
+   "head": "big round white heads",
+   "face": "stern flat mouths",
+   "hair": "under navy peaked caps",
+   "outfit": "navy uniforms with gold buttons",
+   "accessories": "clipboard",
+   "moves": "stand on the pier, listen",
+   "basis": "seen"
+  },
+  {
+   "who": "official in a suit",
+   "seen_t": [
+    39.73,
+    52.33
+   ],
+   "body": "thin stick body",
+   "head": "big round white head, bald top",
+   "face": "round glasses, calm",
+   "hair": "grey at the sides",
+   "outfit": "grey suit, tie",
+   "accessories": "",
+   "moves": "stands at the map table",
+   "basis": "seen"
+  },
+  {
+   "who": "village women in black",
+   "seen_t": [
+    23.73
+   ],
+   "body": "stick bodies",
+   "head": "big round white heads",
+   "face": "wide worried eyes",
+   "hair": "under black hoods",
+   "outfit": "long black dresses",
+   "accessories": "",
+   "moves": "stand together, stare",
+   "basis": "seen"
+  },
+  {
+   "who": "farmer",
+   "seen_t": [
+    23.73
+   ],
+   "body": "stick body",
+   "head": "big round white head",
+   "face": "moustache, sweat drop, wide eyes",
+   "hair": "under a wide straw hat",
+   "outfit": "olive work coat",
+   "accessories": "straw hat",
+   "moves": "stands, sweats",
+   "basis": "seen"
+  },
+  {
+   "who": "swimmer",
+   "seen_t": [
+    26.27
+   ],
+   "body": "stick body, bare chest",
+   "head": "big round white head",
+   "face": "wide open laughing mouth",
+   "hair": "short grey",
+   "outfit": "swim trunks",
+   "accessories": "",
+   "moves": "waves from waist-deep water",
+   "basis": "seen"
+  }
+ ],
+ "models": [
+  {
+   "what": "nuclear bomb (green casing, yellow bands, radiation emblem, tail fins)",
+   "seen_t": [
+    52.33,
+    1.32,
+    30.42
+   ],
+   "size_vs_person": null,
+   "size_basis": "the men stand behind the bomb: no person at the same depth",
+   "moving_parts": [
+    "hook cable",
+    "parachute"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "wooden fishing boat with a mast, blue and white hull",
+   "seen_t": [
+    3.53
+   ],
+   "size_vs_person": null,
+   "size_basis": "the fisherman stands inside it",
+   "moving_parts": [
+    "bobs on the water"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "two large jets: a bomber and a tanker",
+   "seen_t": [
+    5.43
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "collide, break apart"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "anchored grey warships",
+   "seen_t": [
+    21.63,
+    22.3
+   ],
+   "size_vs_person": null,
+   "size_basis": "far",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "crane barge with a striped flag, cable and red buoy",
+   "seen_t": [
+    18.5,
+    36.68
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "crane arm",
+    "cable"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "small yellow submersible",
+   "seen_t": [
+    33.98
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "hook cable"
+   ],
+   "basis": "seen"
+  },
+  {
+   "what": "white village houses with red tile roofs",
+   "seen_t": [
+    8.52,
+    23.73
+   ],
+   "size_vs_person": null,
+   "size_basis": "background",
+   "moving_parts": [],
+   "basis": "seen"
+  },
+  {
+   "what": "orange and white parachutes",
+   "seen_t": [
+    8.52
+   ],
+   "size_vs_person": null,
+   "size_basis": "no person",
+   "moving_parts": [
+    "canopy sway"
+   ],
+   "basis": "seen"
+  }
+ ],
+ "vfx": [
+  {
+   "t": 5.43,
+   "kind": "explosion",
+   "note": "mid-air fireball between the two jets, soft smoke",
+   "basis": "seen"
+  },
+  {
+   "t": 11.32,
+   "kind": "splash",
+   "note": "white splash column with a flat white ring on the water",
+   "basis": "seen"
+  },
+  {
+   "t": 1.32,
+   "kind": "underwater",
+   "note": "caustics, drifting particles, sea grass",
+   "basis": "seen"
+  },
+  {
+   "t": 35.77,
+   "kind": "silt",
+   "note": "silt puffs as the bomb slides down the slope",
+   "basis": "seen"
+  },
+  {
+   "t": 37.33,
+   "kind": "splash and bubbles",
+   "note": "white bundle breaks the surface with bubbles",
+   "basis": "seen"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 1.23,
+   "kind": "bubbles",
+   "note": "onset 0.64 underwater",
+   "basis": "estimated"
+  },
+  {
+   "t": 4.44,
+   "kind": "whoosh",
+   "note": "onset 0.50 on the dissolve to the jets",
+   "basis": "estimated"
+  },
+  {
+   "t": 10.26,
+   "kind": "whoosh",
+   "note": "onset 0.66 on the whip down to the sea",
+   "basis": "estimated"
+  },
+  {
+   "t": 16.7,
+   "kind": "whoosh",
+   "note": "onset 0.90 on the whip to the barge",
+   "basis": "estimated"
+  },
+  {
+   "t": 19.44,
+   "kind": "crane clank",
+   "note": "onset 0.77 at the barge",
+   "basis": "estimated"
+  },
+  {
+   "t": 26.28,
+   "kind": "splash",
+   "note": "onset 0.73 with the swimmer",
+   "basis": "estimated"
+  },
+  {
+   "t": 35.34,
+   "kind": "rumble",
+   "note": "onset 0.82 as the bomb slides",
+   "basis": "estimated"
+  },
+  {
+   "t": 47.46,
+   "kind": "pop",
+   "note": "onset 0.96 as the grid cell lights red",
+   "basis": "estimated"
+  }
+ ],
+ "overlays": [
+  {
+   "t": 1.32,
+   "kind": "hook line",
+   "note": "white bold two-line hook text with an emoji at the top, first ~6 s only",
+   "basis": "seen"
+  },
+  {
+   "t": 42.67,
+   "kind": "odds grid",
+   "note": "pale cyan grid of percentage cells laid over the map table, one salmon hot cell",
+   "basis": "seen"
+  },
+  {
+   "t": 46.62,
+   "kind": "path, arrows and highlight",
+   "note": "red plane icon with a dashed path, blue arrows, one cell turns red with a small face icon",
+   "basis": "seen"
+  },
+  {
+   "t": 23.73,
+   "kind": "in-world sign",
+   "note": "white hand-painted board with red lettering on stakes",
+   "basis": "seen"
+  },
+  {
+   "t": 52.33,
+   "kind": "in-world sign",
+   "note": "small white paper sign with red lettering held on the deck",
+   "basis": "seen"
+  }
+ ],
+ "camera_fx": [
+  {
+   "t": 2.63,
+   "kind": "surface break",
+   "note": "camera rises from under the sea through the surface to the boat",
+   "basis": "seen"
+  },
+  {
+   "t": 10.53,
+   "kind": "whip",
+   "note": "whip down onto the sea, peak 1092 %w/s",
+   "basis": "measured"
+  },
+  {
+   "t": 15.57,
+   "kind": "whip",
+   "note": "blurred whip off the pier to open sea",
+   "basis": "seen"
+  },
+  {
+   "t": 21.57,
+   "kind": "time-lapse flicker",
+   "note": "the fleet shot drops to dark blue and back: days passing",
+   "basis": "seen"
+  },
+  {
+   "t": 36.43,
+   "kind": "time-lapse flicker",
+   "note": "dark-blue frames flicker over the barge shot",
+   "basis": "seen"
+  },
+  {
+   "t": 33.13,
+   "kind": "fast tilt",
+   "note": "tilt up with the hooked bomb, peak 3738 %w/s",
+   "basis": "measured"
+  }
+ ],
+ "music": {
+  "energy": "steady",
+  "note": "bed p20 -14.5..-16.4 LUFS through all 55 s, no fade; LRA 1.5 LU",
+  "basis": "measured"
+ },
+ "notes": "Nearly every change of place is a soft dissolve, with whips for the sea and quick dark-light flickers for days passing. Bright turquoise sea and sand alternate with teal underwater, ending on a flat top-down map-table graphic."
+}
