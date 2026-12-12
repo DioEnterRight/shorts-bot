@@ -1763,7 +1763,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSJOQCRR-H/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T16:57+05:30"
+      "published_at": "2026-11-28T16:57+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-162646-en-the-1784-british-hat-tax",
@@ -1785,7 +1786,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSQPT7BUHl/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T17:58+05:30"
+      "published_at": "2026-11-28T17:58+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-172443-en-the-hoover-free-flights-scan",
@@ -1807,7 +1809,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSY5r-MsuU/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T19:14+05:30"
+      "published_at": "2026-11-28T19:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-183534-en-the-1923-piggly-wiggly-stock",
@@ -5962,8 +5965,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261212-161552-en-free-samples-and-reciprocity",
-      "status": "queued",
-      "created": "2026-12-12T17:33+05:30"
+      "status": "published",
+      "created": "2026-12-12T17:33+05:30",
+      "slot": "2026-12-12 19:12",
+      "ig_media_id": "17893417686477378",
+      "ig_link": "https://www.instagram.com/reel/Dg2cOo5xqHU/",
+      "ig_state": "posted",
+      "yt_video_id": "J7t6eskHnao",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T19:16+05:30"
     },
     {
       "id": "20261212-173530-en-check-posting-order-overdraf",
