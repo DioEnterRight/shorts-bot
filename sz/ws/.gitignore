@@ -1,0 +1,15 @@
+# Regenerated from sz/pack by sz/ours/setup_ws.sh (install-engine.mjs): never edited here, never committed.
+engine/
+engine_*/
+tools/
+look_pack/
+packs/
+# Dependencies, renders, checks (sz-setup workspace.md)
+node_modules/
+.venv/
+qc/
+out/
+episodes/*/out/
+episodes/*/audio/music/
+episodes/*/audio/sfx_raw/
+*.mp4
