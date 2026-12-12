@@ -107,6 +107,30 @@ jobs:
           pip install -q -r requirements.txt
           python -m pipeline.fetch_models
 
+      # The Segment Zero final render runs only on cloud GPUs (owner, 12 Dec: no PC in the daily loop):
+      # pipeline/render_hosts.py picks the host (Modal -> Lightning), splits the frames over containers, retries a lost
+      # chunk, joins and charges the quota ledger. A test Make proves the path end to end with one chunk of the pack's
+      # demo shot (30 frames, FULL final settings) on a Modal T4; its own ledger, so data/ never counts test credits.
+      - name: Cloud GPU render check (one chunk on Modal, test mode)
+        if: env.TEST == 'true'
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          pip install -q modal==1.7.0
+          python -m pipeline.render_hosts render --page engine/index.html --frames 30 \
+            --out out/cloud_check/demo_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames -of csv=p=0 out/cloud_check/demo_30f.mp4
+
+      - name: Show me the cloud render check
+        if: env.TEST == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloud-render-check
+          path: out/cloud_check/demo_30f.mp4
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Install the kit studio (Remotion + Three.js + Remotion's pinned Chrome Headless Shell)
         run: |
           npm ci --no-audit --no-fund
