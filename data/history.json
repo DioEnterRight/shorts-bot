@@ -1597,7 +1597,8 @@
       "ig_state": "posted",
       "yt_video_id": "Dh1HGeGumMQ",
       "yt_state": "posted",
-      "published_at": "2026-11-28T08:06+05:30"
+      "published_at": "2026-11-28T08:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-082855-en-henry-ford-s-five-dollar-day",
@@ -5849,8 +5850,15 @@
         "ending": "legend_says"
       },
       "tag": "vid-20261212-045657-en-why-pawnshops-use-three-gold",
-      "status": "queued",
-      "created": "2026-12-12T06:52+05:30"
+      "status": "published",
+      "created": "2026-12-12T06:52+05:30",
+      "slot": "2026-12-12 09:36",
+      "ig_media_id": "18090127139319977",
+      "ig_link": "https://www.instagram.com/reel/Dg1aQzEOFON/",
+      "ig_state": "posted",
+      "yt_video_id": "e6xb4DnL40M",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T09:39+05:30"
     }
   ],
   "version": 2,

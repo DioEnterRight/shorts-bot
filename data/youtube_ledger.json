@@ -955,6 +955,12 @@
       "video_id": "GRG1fGfsQm4",
       "local_id": "20261212-025448-en-why-pins-have-four-digits",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T04:09:25+00:00",
+      "video_id": "e6xb4DnL40M",
+      "local_id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1493,6 +1499,10 @@
     {
       "ts": "2026-12-12T01:44:32+00:00",
       "local_id": "20261212-025448-en-why-pins-have-four-digits"
+    },
+    {
+      "ts": "2026-12-12T04:09:25+00:00",
+      "local_id": "20261212-045657-en-why-pawnshops-use-three-gold"
     }
   ],
   "attempts": [
@@ -2165,6 +2175,11 @@
       "ts": "2026-12-12T01:44:32+00:00",
       "local_id": "20261212-025448-en-why-pins-have-four-digits",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T04:09:25+00:00",
+      "local_id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2452,5 +2467,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T01:44:32+00:00"
+  "last_reconcile": "2026-12-12T04:09:25+00:00"
 }
