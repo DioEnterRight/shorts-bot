@@ -1717,7 +1717,8 @@
       "ig_state": "posted",
       "yt_video_id": "7pl9B94y7zg",
       "yt_state": "posted",
-      "published_at": "2026-11-28T14:59+05:30"
+      "published_at": "2026-11-28T14:59+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-142824-en-the-1970-irish-bank-strike",
@@ -1739,7 +1740,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSCvtUBtoN/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T16:00+05:30"
+      "published_at": "2026-11-28T16:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-152838-en-the-emperor-who-taxed-men-s",
@@ -5927,8 +5929,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261212-125514-en-why-a-dollar-is-called-a-buc",
-      "status": "queued",
-      "created": "2026-12-12T14:12+05:30"
+      "status": "published",
+      "created": "2026-12-12T14:12+05:30",
+      "slot": "2026-12-12 16:48",
+      "ig_media_id": "18029554997930017",
+      "ig_link": "https://www.instagram.com/reel/Dg2LwOohaz3/",
+      "ig_state": "posted",
+      "yt_video_id": "dvPos9_2mOQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T16:52+05:30"
     }
   ],
   "version": 2,
