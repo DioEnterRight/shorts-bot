@@ -1,0 +1,10 @@
+{
+  "name": "cons-and-coins-sz",
+  "private": true,
+  "type": "module",
+  "description": "Cons & Coins channel workspace on the Segment Zero style engine (sz-setup). engine/, tools/ and look_pack/ are regenerated from sz/pack by sz/ours/setup_ws.sh.",
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

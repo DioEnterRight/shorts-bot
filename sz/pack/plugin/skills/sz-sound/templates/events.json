@@ -1,0 +1,5 @@
+[
+  { "i": 0, "dt": 0.0, "sfx": "place_ambience_name", "db": -22, "kind": "bed", "event": "ambience of the first place", "dur": 6.0, "fade": 0.4 },
+  { "i": 3, "dt": 0.0, "sfx": "proposed_hit_name", "db": -10, "kind": "hit", "event": "what happens on screen on word 3" },
+  { "i": 3, "dt": 0.0, "sfx": "proposed_bass_name", "db": -15, "kind": "hit", "event": "bass under the hit on word 3" }
+]

@@ -1,0 +1,7 @@
+# gitleaks (Checks → secrets): the default rules, plus one allowlisted file.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Segment Zero pack: engine-history.json maps engine file paths to their sha256 per release (no secrets); a file name like props/old_key.js trips generic-api-key"
+paths = ['''^sz/pack/plugin/skills/sz-setup/scripts/engine-history\.json$''']
