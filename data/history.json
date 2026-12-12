@@ -1878,7 +1878,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSupQNPLfZ/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T22:24+05:30"
+      "published_at": "2026-11-28T22:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-222620-en-cardiff-giant-hoax",
@@ -1900,7 +1901,8 @@
       "ig_link": "https://www.instagram.com/reel/DgS1EmGB6Zu/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T23:20+05:30"
+      "published_at": "2026-11-28T23:20+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-232256-en-the-movie-that-sold-more-car",
@@ -6059,8 +6061,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261212-201012-en-the-hunt-brothers-and-silver",
-      "status": "queued",
-      "created": "2026-12-12T21:08+05:30"
+      "status": "published",
+      "created": "2026-12-12T21:08+05:30",
+      "slot": "2026-12-13 00:00",
+      "ig_media_id": "18510684592099683",
+      "ig_link": "https://www.instagram.com/reel/Dg29BzWBQCi/",
+      "ig_state": "posted",
+      "yt_video_id": "z9-u1s8WTCw",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T00:02+05:30"
     }
   ],
   "version": 2,

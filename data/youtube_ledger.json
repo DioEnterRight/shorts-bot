@@ -991,6 +991,12 @@
       "video_id": "I8Ps3_viZSo",
       "local_id": "20261212-173530-en-check-posting-order-overdraf",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T18:32:35+00:00",
+      "video_id": "z9-u1s8WTCw",
+      "local_id": "20261212-201012-en-the-hunt-brothers-and-silver",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1553,6 +1559,10 @@
     {
       "ts": "2026-12-12T16:10:11+00:00",
       "local_id": "20261212-173530-en-check-posting-order-overdraf"
+    },
+    {
+      "ts": "2026-12-12T18:32:35+00:00",
+      "local_id": "20261212-201012-en-the-hunt-brothers-and-silver"
     }
   ],
   "attempts": [
@@ -2255,6 +2265,11 @@
       "ts": "2026-12-12T16:10:11+00:00",
       "local_id": "20261212-173530-en-check-posting-order-overdraf",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T18:32:35+00:00",
+      "local_id": "20261212-201012-en-the-hunt-brothers-and-silver",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2542,5 +2557,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T16:10:11+00:00"
+  "last_reconcile": "2026-12-12T18:32:35+00:00"
 }
