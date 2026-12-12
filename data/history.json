@@ -1550,7 +1550,8 @@
       "ig_state": "posted",
       "yt_video_id": "NIIJw3hUamA",
       "yt_state": "posted",
-      "published_at": "2026-11-28T05:26+05:30"
+      "published_at": "2026-11-28T05:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-052854-en-the-day-blockbuster-laughed",
@@ -1572,7 +1573,8 @@
       "ig_link": "https://www.instagram.com/reel/DgRDVEohZ3k/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T06:46+05:30"
+      "published_at": "2026-11-28T06:46+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-065034-en-the-500-toy-that-isn-t-real",
@@ -5814,8 +5816,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261212-025448-en-why-pins-have-four-digits",
-      "status": "queued",
-      "created": "2026-12-12T04:38+05:30"
+      "status": "published",
+      "created": "2026-12-12T04:38+05:30",
+      "slot": "2026-12-12 07:12",
+      "ig_media_id": "18035756816881391",
+      "ig_link": "https://www.instagram.com/reel/Dg1JrpINFQb/",
+      "ig_state": "posted",
+      "yt_video_id": "GRG1fGfsQm4",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T07:14+05:30"
     },
     {
       "id": "20261212-045657-en-why-pawnshops-use-three-gold",

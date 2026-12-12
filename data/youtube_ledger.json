@@ -949,6 +949,12 @@
       "video_id": "dcieoqL3BZE",
       "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T01:44:32+00:00",
+      "video_id": "GRG1fGfsQm4",
+      "local_id": "20261212-025448-en-why-pins-have-four-digits",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1483,6 +1489,10 @@
     {
       "ts": "2026-12-11T23:32:58+00:00",
       "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho"
+    },
+    {
+      "ts": "2026-12-12T01:44:32+00:00",
+      "local_id": "20261212-025448-en-why-pins-have-four-digits"
     }
   ],
   "attempts": [
@@ -2150,6 +2160,11 @@
       "ts": "2026-12-11T23:32:58+00:00",
       "local_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T01:44:32+00:00",
+      "local_id": "20261212-025448-en-why-pins-have-four-digits",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2437,5 +2452,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-11T23:32:58+00:00"
+  "last_reconcile": "2026-12-12T01:44:32+00:00"
 }
