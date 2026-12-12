@@ -6026,6 +6026,32 @@
       "tag": "vid-20261212-190338-hi-used-chai-leaves-sold-as-gar",
       "status": "queued",
       "created": "2026-12-12T20:08+05:30"
+    },
+    {
+      "id": "20261212-201012-en-the-hunt-brothers-and-silver",
+      "title": "The Brothers Who Cornered Silver and Crashed",
+      "topic": "The Hunt brothers and Silver Thursday",
+      "canonical_en": "How did the Hunt brothers lose a fortune in one day when silver prices fell, and why did a margin call break them?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Two brothers owned a mountain of silver, and still went broke in one day.",
+      "duration": 73.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261212-201012-en-the-hunt-brothers-and-silver",
+      "status": "queued",
+      "created": "2026-12-12T21:08+05:30"
     }
   ],
   "version": 2,
