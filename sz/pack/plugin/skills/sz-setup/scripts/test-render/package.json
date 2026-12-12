@@ -1,0 +1,10 @@
+{
+  "name": "my-channel",
+  "private": true,
+  "type": "module",
+  "description": "Channel workspace for Segment Zero style Shorts. Copy this file to the workspace root as package.json, then run npm install.",
+  "dependencies": {
+    "three": "0.170.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

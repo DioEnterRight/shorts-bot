@@ -1,0 +1,214 @@
+{
+ "dur": 10.25,
+ "film_dur": 12.5,
+ "estimated": true,
+ "note": "Estimated timeline (no voice): about 240 words per minute. Replace it with the real voice timeline; the film follows the word times.",
+ "lines": [
+  {
+   "id": "l1",
+   "text": "This little town had twelve traffic lights, and every evening its crossing was jammed."
+  },
+  {
+   "id": "l2",
+   "text": "Then the town took every light away, and the traffic simply started to flow."
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "This",
+   "t0": 0.25,
+   "t1": 0.532,
+   "line": "l1"
+  },
+  {
+   "i": 1,
+   "w": "little",
+   "t0": 0.562,
+   "t1": 0.9,
+   "line": "l1"
+  },
+  {
+   "i": 2,
+   "w": "town",
+   "t0": 0.93,
+   "t1": 1.212,
+   "line": "l1"
+  },
+  {
+   "i": 3,
+   "w": "had",
+   "t0": 1.242,
+   "t1": 1.496,
+   "line": "l1"
+  },
+  {
+   "i": 4,
+   "w": "twelve",
+   "t0": 1.526,
+   "t1": 1.864,
+   "line": "l1"
+  },
+  {
+   "i": 5,
+   "w": "traffic",
+   "t0": 1.894,
+   "t1": 2.26,
+   "line": "l1"
+  },
+  {
+   "i": 6,
+   "w": "lights,",
+   "t0": 2.29,
+   "t1": 2.628,
+   "line": "l1"
+  },
+  {
+   "i": 7,
+   "w": "and",
+   "t0": 2.748,
+   "t1": 3.002,
+   "line": "l1"
+  },
+  {
+   "i": 8,
+   "w": "every",
+   "t0": 3.032,
+   "t1": 3.342,
+   "line": "l1"
+  },
+  {
+   "i": 9,
+   "w": "evening",
+   "t0": 3.372,
+   "t1": 3.738,
+   "line": "l1"
+  },
+  {
+   "i": 10,
+   "w": "its",
+   "t0": 3.768,
+   "t1": 4.022,
+   "line": "l1"
+  },
+  {
+   "i": 11,
+   "w": "crossing",
+   "t0": 4.052,
+   "t1": 4.446,
+   "line": "l1"
+  },
+  {
+   "i": 12,
+   "w": "was",
+   "t0": 4.476,
+   "t1": 4.73,
+   "line": "l1"
+  },
+  {
+   "i": 13,
+   "w": "jammed.",
+   "t0": 4.76,
+   "t1": 5.098,
+   "line": "l1"
+  },
+  {
+   "i": 14,
+   "w": "Then",
+   "t0": 5.478,
+   "t1": 5.76,
+   "line": "l2"
+  },
+  {
+   "i": 15,
+   "w": "the",
+   "t0": 5.79,
+   "t1": 6.044,
+   "line": "l2"
+  },
+  {
+   "i": 16,
+   "w": "town",
+   "t0": 6.074,
+   "t1": 6.356,
+   "line": "l2"
+  },
+  {
+   "i": 17,
+   "w": "took",
+   "t0": 6.386,
+   "t1": 6.668,
+   "line": "l2"
+  },
+  {
+   "i": 18,
+   "w": "every",
+   "t0": 6.698,
+   "t1": 7.008,
+   "line": "l2"
+  },
+  {
+   "i": 19,
+   "w": "light",
+   "t0": 7.038,
+   "t1": 7.348,
+   "line": "l2"
+  },
+  {
+   "i": 20,
+   "w": "away,",
+   "t0": 7.378,
+   "t1": 7.66,
+   "line": "l2"
+  },
+  {
+   "i": 21,
+   "w": "and",
+   "t0": 7.78,
+   "t1": 8.034,
+   "line": "l2"
+  },
+  {
+   "i": 22,
+   "w": "the",
+   "t0": 8.064,
+   "t1": 8.318,
+   "line": "l2"
+  },
+  {
+   "i": 23,
+   "w": "traffic",
+   "t0": 8.348,
+   "t1": 8.714,
+   "line": "l2"
+  },
+  {
+   "i": 24,
+   "w": "simply",
+   "t0": 8.744,
+   "t1": 9.082,
+   "line": "l2"
+  },
+  {
+   "i": 25,
+   "w": "started",
+   "t0": 9.112,
+   "t1": 9.478,
+   "line": "l2"
+  },
+  {
+   "i": 26,
+   "w": "to",
+   "t0": 9.508,
+   "t1": 9.734,
+   "line": "l2"
+  },
+  {
+   "i": 27,
+   "w": "flow.",
+   "t0": 9.764,
+   "t1": 10.046,
+   "line": "l2"
+  }
+ ]
+}

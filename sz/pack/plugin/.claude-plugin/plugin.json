@@ -1,0 +1,18 @@
+{
+  "name": "segment-zero-style",
+  "version": "1.2.0",
+  "description": "Make faceless story Shorts in the Segment Zero style with Claude Code: a true story with a twist, an AI narrator, a stylised 3D world written in three.js code, captions, music and dense sound, rendered to a 1080x1920 MP4. Start with /sz-start.",
+  "author": {
+    "name": "Coded Shorts",
+    "url": "https://codedshorts.com",
+    "email": "hello@codedshorts.com"
+  },
+  "homepage": "https://codedshorts.com",
+  "keywords": [
+    "youtube-shorts",
+    "three.js",
+    "storytelling",
+    "video",
+    "animation"
+  ]
+}

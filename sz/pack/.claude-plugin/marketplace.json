@@ -1,0 +1,13 @@
+{
+  "name": "segment-zero-style",
+  "owner": { "name": "Coded Shorts", "url": "https://codedshorts.com", "email": "hello@codedshorts.com" },
+  "metadata": { "description": "Local marketplace for the Coded Shorts – Segment Zero style skill pack (installed from your own unzipped copy)." },
+  "plugins": [
+    {
+      "name": "segment-zero-style",
+      "source": "./plugin",
+      "description": "Make faceless story Shorts in the Segment Zero style with Claude Code: a true story with a twist, an AI narrator and a stylised 3D world written in code.",
+      "version": "1.2.0"
+    }
+  ]
+}

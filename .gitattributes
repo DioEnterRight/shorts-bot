@@ -1,1 +1,3 @@
 data/*.json merge=jsonstate
+# The Segment Zero pack (sz/pack) is kept byte for byte as shipped: no line-ending conversion.
+sz/pack/** -text
