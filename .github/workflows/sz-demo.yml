@@ -1,0 +1,67 @@
+name: SZ demo render
+
+# The Segment Zero engine (sz/pack, as shipped) on a free runner: the channel workspace is built from sz/pack the same
+# way as on the PC (sz/ours/setup_ws.sh = the sz-setup skill), then 1 s of the engine's demo shot renders at preview
+# quality (s=1). Seconds per frame go to the step summary, the MP4 to an artifact. Read-only: no video, queue or data/.
+# A pull_request job, because a new workflow_dispatch workflow only runs once it is on main.
+on:
+  pull_request:
+    paths:
+      - "sz/**"
+      - ".github/workflows/sz-demo.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sz-demo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          google-chrome --version
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: "Workspace from sz/pack (sz-setup: npm ci, install-engine --font, doctor)"
+        run: bash sz/ours/setup_ws.sh
+      - name: GPU test (sz-setup 5a)
+        working-directory: sz/ws
+        run: |
+          mkdir -p qc/demo
+          node tools/test-render/render.mjs --out qc/demo/test_render.mp4 2>&1 | tee qc/demo/gpu_test.txt
+      - name: Demo shot, first second at s=1
+        working-directory: sz/ws
+        run: |
+          set -o pipefail
+          start=$(date +%s)
+          node tools/render.mjs engine/index.html --q "s=1" --t1 1 --out qc/demo/demo_ci_s1.mp4 2>&1 | tee qc/demo/render.txt
+          ffprobe -v error -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of csv=p=0 qc/demo/demo_ci_s1.mp4 | tee qc/demo/probe.txt
+          {
+            echo "## SZ demo render (s=1, t 0-1 s)"
+            echo '```'
+            grep -h "WebGL renderer" qc/demo/gpu_test.txt || true
+            grep -h "s/frame" qc/demo/render.txt
+            echo "probe (w,h,fps,frames): $(cat qc/demo/probe.txt)"
+            echo "wall clock incl. Chrome start: $(( $(date +%s) - start )) s"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sz-demo-${{ github.run_id }}
+          path: |
+            sz/ws/qc/demo/
+            sz/ws/qc/doctor_report.md
+          retention-days: 14
