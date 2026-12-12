@@ -6070,6 +6070,32 @@
       "yt_video_id": "z9-u1s8WTCw",
       "yt_state": "posted",
       "published_at": "2026-12-13T00:02+05:30"
+    },
+    {
+      "id": "20261212-232235-en-the-left-digit-effect-in-pri",
+      "title": "Why Stores Hate Round Prices",
+      "topic": "The left-digit effect in prices",
+      "canonical_en": "Why do people trust a price more when it ends in .99, and what did early retailers do before it?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "You paid two ninety-nine today, and your brain filed it under two.",
+      "duration": 68.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261212-232235-en-the-left-digit-effect-in-pri",
+      "status": "queued",
+      "created": "2026-12-13T01:58+05:30"
     }
   ],
   "version": 2,

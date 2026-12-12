@@ -3045,6 +3045,24 @@
       "video_id": "20261212-201012-en-the-hunt-brothers-and-silver",
       "status": "produced",
       "created": "2026-12-12T21:08+05:30"
+    },
+    {
+      "canonical_en": "Why do people trust a price more when it ends in .99, and what did early retailers do before it?",
+      "question": "Why does a price ending in .99 feel cheaper than a whole dollar?",
+      "hook": "You paid ninety-nine cents today, and your brain thought it was ninety.",
+      "angle": "Left-digit effect shown with two shelf tags side by side, and a clerk handing change back. Verify the left-digit studies before scripting.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-232235-en-the-left-digit-effect-in-pri",
+      "status": "produced",
+      "created": "2026-12-13T01:58+05:30"
     }
   ],
   "backlog": [
@@ -3642,43 +3660,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-12T00:43+05:30"
-    },
-    {
-      "canonical_en": "Why do people trust a price more when it ends in .99, and what did early retailers do before it?",
-      "title": "Why Stores Hate Round Prices",
-      "question": "Why does a price ending in .99 feel cheaper than a whole dollar?",
-      "hook": "You paid ninety-nine cents today, and your brain thought it was ninety.",
-      "angle": "Left-digit effect shown with two shelf tags side by side, and a clerk handing change back. Verify the left-digit studies before scripting.",
-      "why_care": "Everyone sees it daily.",
-      "payoff": "The penny was never the point. The first digit was.",
-      "visual_moments": [
-        "Two price tags comparing $1.00 and $0.99",
-        "Shopper's brain showing only the left digit",
-        "Clerk handing back a single cent"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Weird Brain Rules",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "versus",
-        "hook": "you_did_this",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen; left-digit bias research, verify specific study before scripting",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-12T21:08+05:30"
     },
     {
       "canonical_en": "Why did Tino De Angelis's collapse also take down the brokerage firm Ira Haupt and Co. in 1963?",
