@@ -1,0 +1,268 @@
+"""FREE GPU RENDER HOSTS: one Segment Zero final render (full settings, never reduced) sent to the free GPU host that
+still has quota, in the owner's order Kaggle -> Modal -> Lightning -> PC.
+
+  queue -> pick host (quota left after the 80 % cap, fits the per-video wall limit) -> split the frame range into chunks
+  (one per GPU process of that host) -> render each chunk (a preempted chunk is retried, then moved to the next host)
+  -> ffmpeg concat (stream copy) -> frame count checked -> GPU hours charged to the host's quota ledger.
+
+Every SZ frame is a pure function of its time (RULES 10), so chunks may run anywhere in any order.
+
+Host numbers (s/frame per process, processes per GPU, set-up time) are MEASURED values from the proof runs
+(C:/Users/Asus/shorts-bot-local/proof/2026-12-12_gpufarm/REPORT.md); a host without a measurement is not used.
+Quota ledger: data/render_hosts.json (bot data; tests pass their own path). Tokens: from files into GitHub secrets
+(set_secrets), never printed.
+
+  python -m pipeline.render_hosts capacity          # the capacity table from the measured numbers
+  python -m pipeline.render_hosts set-secrets       # Kaggle token file -> GitHub secret (value never printed)
+"""
+
+import argparse
+import datetime as dt
+import json
+import math
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+from .common import DATA, ROOT, log
+
+FPS = 30
+FINAL_Q = "s=2&mb=6&mbmax=32&sh=.7"   # owner: final settings stay FULL, never reduced
+CAP = 0.80                 # use at most 80 % of each free quota
+WALL_LIMIT_H = 2.5         # owner: each video done in <= 2.5 h
+LEDGER = DATA / "render_hosts.json"
+
+
+class Preempted(Exception):
+    """the host lost the chunk (interruptible GPU taken back, session killed); the chunk may be retried"""
+
+
+class HostUnavailable(Exception):
+    """the host cannot take work now (no token, quota gone, offline)"""
+
+
+@dataclass
+class Host:
+    name: str
+    gpus: int                       # GPUs one session gets
+    procs_per_gpu: int              # parallel Chrome render processes per GPU (measured best)
+    s_per_frame: float | None       # measured full-final seconds per frame of ONE process at that parallelism
+    startup_s: float                # measured session start + set-up before the first frame
+    quota_h: float | None           # free GPU-hours per period (None = no quota, e.g. the PC)
+    period: str = "week"            # "week" (Kaggle) or "month"
+    gpu_h_per_session_h: int = 1    # quota charged per session hour (Kaggle T4 x2 charges 1 h per wall hour)
+    max_session_h: float = 12.0
+    hours_per_day: float | None = None   # only for the PC: hours it is on per day
+    preemptible: bool = False
+    blocked: str = ""               # non-empty = not usable now, and why
+
+    @property
+    def slots(self):
+        return self.gpus * self.procs_per_gpu
+
+    def usable(self):
+        return not self.blocked and self.s_per_frame is not None
+
+    def wall_h(self, frames):
+        """wall hours for one video on this host: frames split over all slots, plus set-up"""
+        return (math.ceil(frames / self.slots) * self.s_per_frame + self.startup_s) / 3600
+
+    def quota_cost_h(self, frames):
+        return self.wall_h(frames) * self.gpu_h_per_session_h
+
+
+# Owner's order. Numbers are the 12 Dec measurements (proof/2026-12-12_gpufarm/REPORT.md); None = not measured.
+# PC: GTX 1650 via render_gpu.mjs (--force_high_performance_gpu), 1 process (2 or 3 in parallel were slower),
+# 1.339 s/frame full final on the demo shot, ~55 s page load before the first frame. hours_per_day is the time the PC
+# is on and free for renders [A]: 150 videos/month at 60 s need about 3.5 h a day.
+HOSTS = [
+    Host("kaggle", gpus=2, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=30, period="week",
+         blocked="Kaggle terms: personal non-commercial use only, AUP bans server farming and non-ML work; "
+                 "and the account's sessions get no GPU and no internet (owner: phone verification)"),
+    Host("modal", gpus=1, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=50, period="month",
+         blocked="owner: Modal account + token (modal token new needs the owner's sign-in)"),
+    Host("lightning", gpus=1, procs_per_gpu=1, s_per_frame=None, startup_s=0, quota_h=80, period="month",
+         preemptible=True, blocked="owner: Lightning account + token (lightning login needs the owner's sign-in)"),
+    Host("pc", gpus=1, procs_per_gpu=1, s_per_frame=1.339, startup_s=60, quota_h=None, period="month",
+         hours_per_day=4),
+]
+
+
+# ---------------------------------------------------------------- quota ledger
+
+def period_key(period, now):
+    if period == "week":   # Kaggle resets weekly (Saturday 00:00 UTC); ISO week is close enough as a bucket key
+        y, w, _ = now.isocalendar()
+        return f"{y}-W{w:02d}"
+    return now.strftime("%Y-%m")
+
+
+class Ledger:
+    def __init__(self, path=LEDGER):
+        self.path = Path(path)
+        self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+    def used(self, host, now):
+        return self.data.get(host.name, {}).get(period_key(host.period, now), 0.0)
+
+    def left(self, host, now):
+        if host.quota_h is None:
+            return math.inf
+        return max(0.0, host.quota_h * CAP - self.used(host, now))
+
+    def charge(self, host, hours, now):
+        k = period_key(host.period, now)
+        d = self.data.setdefault(host.name, {})
+        d[k] = round(d.get(k, 0.0) + hours, 4)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.data, indent=1, sort_keys=True))
+
+
+# ---------------------------------------------------------------- planning
+
+def split(frames, n):
+    """frame range 0..frames split into n contiguous [a, b) chunks, sizes differ by at most 1, none empty"""
+    n = max(1, min(n, frames))
+    return [(frames * i // n, frames * (i + 1) // n) for i in range(n)]
+
+
+def pick_host(frames, hosts, ledger, now, skip=()):
+    """first host in order that is usable, has quota left for this video and fits the wall limit"""
+    for h in hosts:
+        if h.name in skip or not h.usable():
+            continue
+        if h.wall_h(frames) > WALL_LIMIT_H:
+            continue
+        if ledger.left(h, now) < h.quota_cost_h(frames):
+            continue
+        return h
+    return None
+
+
+# ---------------------------------------------------------------- running
+
+def concat(parts, out, expect_frames):
+    """ffmpeg concat (stream copy) of the chunk files in order; the frame count must equal the planned total"""
+    out = Path(out)
+    lst = out.with_suffix(".txt")
+    lst.write_text("".join(f"file '{Path(p).resolve().as_posix()}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    str(out)], check=True)
+    n = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                            "stream=nb_read_frames", "-of", "csv=p=0", str(out)], check=True, capture_output=True,
+                           text=True).stdout.strip())
+    if n != expect_frames:
+        raise RuntimeError(f"concat: {n} frames, expected {expect_frames}")
+    return out
+
+
+def render_video(job, backends, hosts=HOSTS, ledger=None, now=None, retries=2, join=concat):
+    """job = {"id", "frames", "out"}; backends = {host name: callable(job, chunk (a, b), host) -> chunk file}.
+    A Preempted chunk is retried on the same host up to `retries` times, then the whole remaining work moves to the
+    next host; HostUnavailable moves on at once. Returns (out path, host name)."""
+    ledger = ledger or Ledger()
+    now = now or dt.datetime.now(dt.UTC)
+    skip = set()
+    while True:
+        host = pick_host(job["frames"], hosts, ledger, now, skip)
+        if host is None:
+            raise HostUnavailable(f"{job['id']}: no host with quota left and wall <= {WALL_LIMIT_H} h "
+                                  f"(tried {sorted(skip) or 'none usable'})")
+        run = backends.get(host.name)
+        if run is None:
+            skip.add(host.name)
+            continue
+        try:
+            parts = []
+            for chunk in split(job["frames"], host.slots):
+                for attempt in range(retries + 1):
+                    try:
+                        parts.append(run(job, chunk, host))
+                        break
+                    except Preempted as e:
+                        log(f"render_hosts: {host.name} chunk {chunk} preempted ({e}), try {attempt + 1}", "WARN")
+                        if attempt == retries:
+                            raise
+            out = join(parts, job["out"], job["frames"])
+            ledger.charge(host, host.quota_cost_h(job["frames"]), now)
+            return out, host.name
+        except (Preempted, HostUnavailable) as e:
+            log(f"render_hosts: {host.name} gave up on {job['id']} ({e}); next host", "WARN")
+            skip.add(host.name)
+
+
+def pc_backend(job, chunk, host, ws=None, runner=subprocess.run):
+    """render frames [a, b) of job["page"] (a page in sz/ws, e.g. episodes/<slug>/index.html) on this PC's NVIDIA GPU
+    with the pack's render.mjs through sz/ours/gpu/render_gpu.mjs, FULL final settings; returns the chunk file"""
+    ws = Path(ws or ROOT / "sz" / "ws")
+    a, b = chunk
+    out = Path(job["out"]).with_name(f"{Path(job['out']).stem}_c{a:05d}.mp4")
+    cmd = ["node", str(ROOT / "sz" / "ours" / "gpu" / "render_gpu.mjs"), job["page"], "--q", FINAL_Q,
+           "--t0", f"{a / FPS:.6f}", "--t1", f"{b / FPS:.6f}", "--out", str(out.resolve())]
+    res = runner(cmd, cwd=ws, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise HostUnavailable(f"pc render {chunk} rc {res.returncode}: {(res.stderr or res.stdout)[-300:]}")
+    return out
+
+
+# ---------------------------------------------------------------- capacity
+
+def capacity(hosts=HOSTS, seconds=60, days=30):
+    """videos per month per host at <= 80 % quota, wall hours per video; returns (rows, total)"""
+    frames = seconds * FPS
+    rows, total = [], 0
+    for h in hosts:
+        if not h.usable():
+            rows.append({"host": h.name, "videos_month": 0, "wall_h": None, "note": h.blocked or "not measured"})
+            continue
+        wall = h.wall_h(frames)
+        if h.quota_h is None:
+            hours = (h.hours_per_day or 0) * days
+        else:
+            hours = h.quota_h * CAP * (days / 7 if h.period == "week" else 1) / h.gpu_h_per_session_h
+        n = int(hours // wall) if wall <= WALL_LIMIT_H else 0
+        note = "" if wall <= WALL_LIMIT_H else f"wall {wall:.2f} h > {WALL_LIMIT_H} h limit"
+        rows.append({"host": h.name, "videos_month": n, "wall_h": round(wall, 2), "note": note})
+        total += n
+    return rows, total
+
+
+def table(rows, total):
+    out = ["| host | videos/month (<= 80 % quota) | wall h / video | note |", "|---|---|---|---|"]
+    out += [f"| {r['host']} | {r['videos_month']} | {r['wall_h'] if r['wall_h'] is not None else '-'} | {r['note']} |"
+            for r in rows]
+    out.append(f"| **total** | **{total}** | | target 150 |")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- secrets
+
+SECRET_FILES = {"KAGGLE_API_TOKEN": Path.home() / ".kaggle" / "access_token"}
+
+
+def set_secrets(repo="DioEnterRight/shorts-bot", files=SECRET_FILES, runner=subprocess.run):
+    """each token file -> a GitHub Actions secret through gh's stdin; the value is never printed or logged"""
+    done = []
+    for name, path in files.items():
+        if not Path(path).exists():
+            log(f"render_hosts: {name}: no token file", "WARN")
+            continue
+        with open(path, "rb") as f:
+            runner(["gh", "secret", "set", name, "-R", repo], stdin=f, check=True, capture_output=True)
+        done.append(name)
+    return done
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser()
+    a.add_argument("cmd", choices=["capacity", "set-secrets"])
+    a.add_argument("--seconds", type=int, default=60)
+    x = a.parse_args(argv)
+    if x.cmd == "capacity":
+        print(table(*capacity(seconds=x.seconds)))
+    else:
+        print("secrets set:", ", ".join(set_secrets()) or "none")
+
+
+if __name__ == "__main__":
+    main()

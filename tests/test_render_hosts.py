@@ -1,0 +1,146 @@
+"""Scheduler for the free GPU render hosts (pipeline/render_hosts.py): host order, quota ledger, chunk split,
+preemption retry, concat order. Offline: fake hosts and a fake join, no GPU, no network."""
+
+import datetime as dt
+
+import pytest
+
+from pipeline import render_hosts as rh
+
+NOW = dt.datetime(2026, 12, 12, 12, tzinfo=dt.UTC)
+
+
+def hosts(**over):
+    hs = [rh.Host("kaggle", gpus=2, procs_per_gpu=1, s_per_frame=3.0, startup_s=600, quota_h=30, period="week"),
+          rh.Host("modal", gpus=1, procs_per_gpu=1, s_per_frame=3.0, startup_s=60, quota_h=50, period="month"),
+          rh.Host("lightning", gpus=1, procs_per_gpu=1, s_per_frame=3.0, startup_s=60, quota_h=80, period="month",
+                  preemptible=True),
+          rh.Host("pc", gpus=1, procs_per_gpu=1, s_per_frame=3.0, startup_s=60, quota_h=None, hours_per_day=8)]
+    for h in hs:
+        for k, v in over.get(h.name, {}).items():
+            setattr(h, k, v)
+    return hs
+
+
+def fake_join(parts, out, n):
+    return list(parts)
+
+
+def test_split_covers_range_once():
+    for frames, n in [(1800, 2), (1800, 7), (139, 4), (5, 9)]:
+        ch = rh.split(frames, n)
+        assert ch[0][0] == 0 and ch[-1][1] == frames
+        assert all(a < b for a, b in ch) and all(ch[i][1] == ch[i + 1][0] for i in range(len(ch) - 1))
+        assert max(b - a for a, b in ch) - min(b - a for a, b in ch) <= 1
+
+
+def test_order_kaggle_first_then_next_when_quota_gone(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    hs = hosts()
+    assert rh.pick_host(1800, hs, led, NOW).name == "kaggle"
+    led.charge(hs[0], 30 * rh.CAP, NOW)                      # weekly cap used up
+    assert rh.pick_host(1800, hs, led, NOW).name == "modal"
+    assert rh.pick_host(1800, hs, led, NOW + dt.timedelta(days=7)).name == "kaggle"   # new week
+
+
+def test_blocked_unmeasured_and_too_slow_hosts_skipped(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    hs = hosts(kaggle={"blocked": "no token"}, modal={"s_per_frame": None}, lightning={"s_per_frame": 9.0})
+    assert rh.pick_host(1800, hs, led, NOW).name == "pc"     # lightning: 1800*9 s = 4.5 h > 2.5 h
+
+
+def test_ledger_persists_and_caps_at_80_percent(tmp_path):
+    p = tmp_path / "l.json"
+    h = hosts()[1]
+    rh.Ledger(p).charge(h, 10, NOW)
+    led = rh.Ledger(p)
+    assert led.used(h, NOW) == 10
+    assert led.left(h, NOW) == pytest.approx(50 * 0.8 - 10)
+
+
+def test_render_chunks_in_order_and_charges(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    calls = []
+    backends = {"kaggle": lambda job, ch, h: calls.append(ch) or f"c{ch[0]}.mp4"}
+    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o.mp4"}, backends, hosts(), led, NOW, join=fake_join)
+    assert name == "kaggle" and calls == [(0, 900), (900, 1800)] and out == ["c0.mp4", "c900.mp4"]
+    assert led.used(hosts()[0], NOW) == pytest.approx(hosts()[0].quota_cost_h(1800), abs=1e-3)
+
+
+def test_preempted_chunk_retried_then_succeeds(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    n = {"x": 0}
+
+    def flaky(job, ch, h):
+        if ch[0] == 900 and n["x"] < 2:
+            n["x"] += 1
+            raise rh.Preempted("taken back")
+        return f"c{ch[0]}"
+    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"kaggle": flaky}, hosts(), led, NOW,
+                                retries=2, join=fake_join)
+    assert name == "kaggle" and out == ["c0", "c900"] and n["x"] == 2
+
+
+def test_preempted_too_often_moves_to_next_host(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+
+    def always(job, ch, h):
+        raise rh.Preempted("gone")
+    _, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"},
+                                {"kaggle": always, "modal": lambda j, c, h: "m"}, hosts(), led, NOW, join=fake_join)
+    assert name == "modal" and led.used(hosts()[0], NOW) == 0
+
+
+def test_no_host_left_raises(tmp_path):
+    hs = hosts(kaggle={"blocked": "x"}, modal={"blocked": "x"}, lightning={"blocked": "x"}, pc={"blocked": "x"})
+    with pytest.raises(rh.HostUnavailable):
+        rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {}, hs, rh.Ledger(tmp_path / "l.json"), NOW)
+
+
+def test_capacity_counts_quota_and_wall_limit():
+    rows, total = rh.capacity(hosts(), seconds=60)
+    by = {r["host"]: r for r in rows}
+    # kaggle: 900 frames per slot * 3 s + 600 s = 3300 s; 24 GPU-h a week * 30/7 = 102.9 h -> 112 videos
+    assert by["kaggle"]["wall_h"] == round(3300 / 3600, 2) and by["kaggle"]["videos_month"] == 112
+    # pc: 1800 * 3 s + 60 s = 1.52 h <= 2.5 h; 8 h a day * 30 = 240 h -> 157 videos
+    assert by["pc"]["videos_month"] == int(240 // (5460 / 3600))
+    slow = hosts(pc={"s_per_frame": 8.74})
+    assert {r["host"]: r for r in rh.capacity(slow)[0]}["pc"]["videos_month"] == 0   # 4.4 h > 2.5 h
+    assert total == sum(r["videos_month"] for r in rows)
+
+
+def test_set_secrets_reads_file_into_stdin_never_argv(tmp_path):
+    tok = tmp_path / "tok"
+    tok.write_text("SECRET-VALUE")
+    seen = []
+
+    def runner(cmd, stdin, **kw):
+        seen.append((cmd, stdin.read()))
+    assert rh.set_secrets(files={"KAGGLE_API_TOKEN": tok, "MISSING": tmp_path / "no"}, runner=runner) == ["KAGGLE_API_TOKEN"]
+    cmd, data = seen[0]
+    assert data == b"SECRET-VALUE" and not any("SECRET-VALUE" in c for c in cmd)
+
+
+def test_final_settings_full_and_pc_backend_uses_them(tmp_path):
+    assert rh.FINAL_Q == "s=2&mb=6&mbmax=32&sh=.7"
+    seen = {}
+
+    class R:
+        returncode = 0
+        stdout = stderr = ""
+
+    def runner(cmd, **kw):
+        seen["cmd"] = cmd
+        return R()
+    out = rh.pc_backend({"id": "v", "page": "episodes/x/index.html", "out": str(tmp_path / "v.mp4")}, (900, 1800),
+                        rh.HOSTS[-1], ws=tmp_path, runner=runner)
+    c = seen["cmd"]
+    assert c[c.index("--q") + 1] == rh.FINAL_Q and c[c.index("--t0") + 1] == "30.000000" and c[c.index("--t1") + 1] == "60.000000"
+    assert c[1].endswith("render_gpu.mjs") and out.name == "v_c00900.mp4"
+
+
+def test_measured_hosts_meet_owner_limits():
+    pc = next(h for h in rh.HOSTS if h.name == "pc")
+    assert pc.usable() and pc.wall_h(1800) <= rh.WALL_LIMIT_H
+    for h in rh.HOSTS:
+        assert h.usable() or h.blocked       # a host is either measured or carries its blocker
