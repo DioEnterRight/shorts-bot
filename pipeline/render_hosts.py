@@ -272,6 +272,7 @@ def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, jo
         if run is None:
             skip.add(host.name)
             continue
+        k = min(max(k, job.get("min_containers") or 1), host.max_sessions)   # a caller may ask for more, never fewer
         chunks = split(job["frames"], k)
         done = {c: chunk_path(job, c[0]) for c in chunks if probe(chunk_path(job, c[0])) == c[1] - c[0]}
         todo = [c for c in chunks if c not in done]
@@ -546,6 +547,8 @@ def main(argv=None):
     a.add_argument("--class", dest="film_class", help="measured film class of the page (render; default: worst)")
     a.add_argument("--out", help="output MP4 (render)")
     a.add_argument("--ledger", help="quota ledger path (render; default data/render_hosts.json)")
+    a.add_argument("--min-containers", type=int, help="at least this many GPU containers (render; default: the fewest "
+                                                       "that finish inside 2.5 h)")
     a.add_argument("--credits-ledger", help="credit guard ledger (render; default data/modal_credits.json; 'none' = "
                                             "Modal's own figures only, e.g. on a CI runner)")
     x = a.parse_args(argv)
@@ -557,7 +560,8 @@ def main(argv=None):
         if not (x.frames and x.out):
             a.error("render needs --frames and --out")
         Path(x.out).parent.mkdir(parents=True, exist_ok=True)
-        job = {"id": Path(x.out).stem, "frames": x.frames, "out": x.out, "page": x.page, "film_class": x.film_class}
+        job = {"id": Path(x.out).stem, "frames": x.frames, "out": x.out, "page": x.page, "film_class": x.film_class,
+               "min_containers": x.min_containers}
         signal.signal(signal.SIGTERM, lambda *_: (cancel_live(), os._exit(143)))   # a cancelled Make stops its calls
         t = time.time()
         guard = Guard(None if x.credits_ledger == "none" else (x.credits_ledger or CREDITS_LEDGER))

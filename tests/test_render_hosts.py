@@ -377,3 +377,16 @@ def test_watchdog_stops_a_video_over_its_cap(tmp_path, monkeypatch):
         rh.render_video({"id": "v", "frames": 300, "out": str(tmp_path / "v.mp4")}, {"modal": slow}, hosts(),
                         rh.Ledger(tmp_path / "l.json"), NOW, join=fake_join, guard=g)
     assert released.is_set() and _t.time() - t < 4 and g.data["2026-12"][0]["ok"] is False
+
+
+def test_min_containers_raises_the_split_never_lowers_it(tmp_path):
+    calls = []
+    job = {"id": "v", "frames": 1800, "out": str(tmp_path / "v.mp4"), "min_containers": 4}
+    rh.render_video(job, {"modal": lambda j, c, h: calls.append(c) or "x"}, hosts(modal={"max_sessions": 10}),
+                    rh.Ledger(tmp_path / "l.json"), NOW, join=fake_join)
+    assert sorted(calls) == [(0, 450), (450, 900), (900, 1350), (1350, 1800)]
+    calls.clear()
+    job.update(min_containers=1, out=str(tmp_path / "w.mp4"))
+    rh.render_video(job, {"modal": lambda j, c, h: calls.append(c) or "x"}, hosts(modal={"spf": {"a": 6.0}}),
+                    rh.Ledger(tmp_path / "l2.json"), NOW, join=fake_join)
+    assert len(calls) == 2                       # the planner's 2 stay
