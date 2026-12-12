@@ -967,6 +967,12 @@
       "video_id": "UdVO3lbylXk",
       "local_id": "20261212-075523-en-the-rule-of-72",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-12T08:56:47+00:00",
+      "video_id": "VqiR42xt6V8",
+      "local_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1513,6 +1519,10 @@
     {
       "ts": "2026-12-12T06:32:34+00:00",
       "local_id": "20261212-075523-en-the-rule-of-72"
+    },
+    {
+      "ts": "2026-12-12T08:56:47+00:00",
+      "local_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter"
     }
   ],
   "attempts": [
@@ -2195,6 +2205,11 @@
       "ts": "2026-12-12T06:32:34+00:00",
       "local_id": "20261212-075523-en-the-rule-of-72",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-12T08:56:47+00:00",
+      "local_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2482,5 +2497,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T06:32:34+00:00"
+  "last_reconcile": "2026-12-12T08:56:47+00:00"
 }

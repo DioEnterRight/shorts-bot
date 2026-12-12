@@ -1669,7 +1669,8 @@
       "ig_state": "posted",
       "yt_video_id": "eqj6Abi_yVI",
       "yt_state": "posted",
-      "published_at": "2026-11-28T12:47+05:30"
+      "published_at": "2026-11-28T12:47+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-113546-en-the-marble-lie",
@@ -1692,7 +1693,8 @@
       "ig_state": "posted",
       "yt_video_id": "t__laczQzwQ",
       "yt_state": "posted",
-      "published_at": "2026-11-28T14:03+05:30"
+      "published_at": "2026-11-28T14:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-125014-en-swedish-copper-plate-money",
@@ -5662,8 +5664,15 @@
         "ending": "taana_palat"
       },
       "tag": "vid-20261211-161047-hi-painted-oil-tins-sold-as-ter",
-      "status": "queued",
-      "created": "2026-12-11T17:40+05:30"
+      "status": "published",
+      "created": "2026-12-11T17:40+05:30",
+      "slot": "2026-12-12 14:24",
+      "ig_media_id": "18138716071786341",
+      "ig_link": "https://www.instagram.com/reel/Dg17JoKBKQL/",
+      "ig_state": "posted",
+      "yt_video_id": "VqiR42xt6V8",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T14:26+05:30"
     },
     {
       "id": "20261211-174231-en-wrigley-s-free-gum-mailing",
