@@ -5964,6 +5964,32 @@
       "tag": "vid-20261212-161552-en-free-samples-and-reciprocity",
       "status": "queued",
       "created": "2026-12-12T17:33+05:30"
+    },
+    {
+      "id": "20261212-173530-en-check-posting-order-overdraf",
+      "title": "The Check Order Trick",
+      "topic": "Check posting order overdraft fees",
+      "canonical_en": "Why did some banks process the largest check first and rack up more overdraft fees?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "how",
+      "hook_line": "Your bank once paid your biggest check first, and it did that on purpose.",
+      "duration": 61.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261212-173530-en-check-posting-order-overdraf",
+      "status": "queued",
+      "created": "2026-12-12T19:01+05:30"
     }
   ],
   "version": 2,

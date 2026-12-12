@@ -2991,6 +2991,24 @@
       "video_id": "20261212-161552-en-free-samples-and-reciprocity",
       "status": "produced",
       "created": "2026-12-12T17:33+05:30"
+    },
+    {
+      "canonical_en": "Why did some banks process the largest check first and rack up more overdraft fees?",
+      "question": "Why did banks pay your biggest check first?",
+      "hook": "Your bank may have paid your biggest bill first on purpose.",
+      "angle": "Re-ordering high-to-low turns one overdraft into several fees. It was the subject of US lawsuits and settlements against several banks, so it is documented.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-173530-en-check-posting-order-overdraf",
+      "status": "produced",
+      "created": "2026-12-12T19:01+05:30"
     }
   ],
   "backlog": [
