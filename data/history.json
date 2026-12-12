@@ -5816,6 +5816,32 @@
       "tag": "vid-20261212-025448-en-why-pins-have-four-digits",
       "status": "queued",
       "created": "2026-12-12T04:38+05:30"
+    },
+    {
+      "id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "title": "Three Golden Balls and a Banker's Legend",
+      "topic": "Why pawnshops use three golden balls",
+      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "why",
+      "hook_line": "Why is a pawnshop sign always three golden balls?",
+      "duration": 59.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "triumphant_underdog",
+        "ending": "legend_says"
+      },
+      "tag": "vid-20261212-045657-en-why-pawnshops-use-three-gold",
+      "status": "queued",
+      "created": "2026-12-12T06:52+05:30"
     }
   ],
   "version": 2,

@@ -2919,6 +2919,24 @@
       "video_id": "20261212-025448-en-why-pins-have-four-digits",
       "status": "produced",
       "created": "2026-12-12T04:38+05:30"
+    },
+    {
+      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
+      "question": "Why is a pawnshop sign three golden balls?",
+      "hook": "Legend says a giant's club made the pawnshop sign.",
+      "angle": "Legend and documented history side by side. One story ties the sign to the Medici coat of arms, which had balls on it. Another story says Saint Nicholas gave three bags of gold to three sisters. The video frames them as legend, since the origin is disputed.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "triumphant_underdog",
+        "ending": "legend_says"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "status": "produced",
+      "created": "2026-12-12T06:52+05:30"
     }
   ],
   "backlog": [
@@ -3536,43 +3554,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
-      "title": "Three Golden Balls and a Banker's Legend",
-      "question": "Why is a pawnshop sign three golden balls?",
-      "hook": "Legend says a giant's club made the pawnshop sign.",
-      "angle": "Legend and documented history side by side. One story ties the sign to the Medici coat of arms, which had balls on it. Another story says Saint Nicholas gave three bags of gold to three sisters. The video frames them as legend, since the origin is disputed.",
-      "why_care": "It is a sign you've seen forever with a story you never knew.",
-      "payoff": "Nobody can say which story is true, yet the sign still hangs over pawnshops.",
-      "visual_moments": [
-        "Three gold bags landing on a windowsill",
-        "A crest turning into a pawnshop sign",
-        "A customer trading a watch for coins"
-      ],
-      "fact_status": "legend",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Signs You Never Questioned",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "chain_reaction",
-        "hook": "why_question",
-        "tone": "triumphant_underdog",
-        "ending": "legend_says"
-      },
-      "research_basis": "evergreen (origin disputed)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-11T22:22+05:30"
     },
     {
       "canonical_en": "What does the rule of 72 show about how fast money doubles?",
