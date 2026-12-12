@@ -1,0 +1,77 @@
+name: SZ cloud render
+
+# The daily cloud render path on a pull request: pipeline/render_hosts.py renders one second (30 frames) of a pack
+# example episode (town-square) at FULL final settings on a Modal T4, through the credit guard
+# (pipeline/modal_credits.py: Modal's own billing figures before and after; a runner has no local ledger, so an
+# unreadable figure or any billed cost fails the job before a render starts). About USD 0.03 a run, from the free
+# credits. Read-only: no video, queue or data/. Cancelling the job cancels its Modal calls (render_hosts SIGTERM).
+on:
+  pull_request:
+    paths:
+      - "pipeline/render_hosts.py"
+      - "pipeline/modal_credits.py"
+      - "sz/ours/gpu/**"
+      - ".github/workflows/sz-cloud-render.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sz-cloud-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    # pull requests from forks get no Modal secrets
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q modal==1.7.0 pyyaml
+      - name: "Episode from sz/pack (sz-setup install-engine, new-episode --example town-square); nothing renders here"
+        working-directory: sz/ws
+        run: |
+          npm ci --no-audit --no-fund
+          mkdir -p tools
+          cp -R ../pack/plugin/skills/sz-setup/scripts/test-render tools/
+          node ../pack/plugin/skills/sz-setup/scripts/install-engine.mjs --font
+          node tools/new-episode.mjs town-square --example town-square
+      - name: 30 frames on a Modal T4 through render_hosts and the credit guard
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -o pipefail
+          python -m pipeline.modal_credits | tee out_credits_before.txt
+          python -m pipeline.render_hosts render --page episodes/town-square/index.html --class town --frames 30 \
+            --out out/cloud_pr/town_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json" --credits-ledger none \
+            2>&1 | tee out_render.txt
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames -of csv=p=0 \
+            out/cloud_pr/town_30f.mp4 | tee out_probe.txt
+          {
+            echo "## SZ cloud render (Modal T4, town-square 30 frames, FULL final)"
+            echo '```'
+            cat out_credits_before.txt
+            grep -hE "render_hosts|modal_credits|rendered" out_render.txt || true
+            echo "probe (w,h,frames): $(cat out_probe.txt)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sz-cloud-render-${{ github.run_id }}
+          path: |
+            out/cloud_pr/
+            out_*.txt
+          if-no-files-found: ignore
+          retention-days: 7

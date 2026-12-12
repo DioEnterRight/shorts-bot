@@ -6,6 +6,7 @@ import datetime as dt
 
 import pytest
 
+from pipeline import modal_credits as mc
 from pipeline import render_hosts as rh
 
 NOW = dt.datetime(2026, 12, 12, 12, tzinfo=dt.UTC)
@@ -33,10 +34,11 @@ def test_split_covers_range_once():
         assert max(b - a for a, b in ch) - min(b - a for a, b in ch) <= 1
 
 
-def test_daily_hosts_cloud_only_pc_behind_dev_flag():
-    assert [h.name for h in rh.daily_hosts({})] == ["modal", "lightning"]           # owner order, no PC
-    assert "pc" not in [h.name for h in rh.HOSTS] and "kaggle" not in [h.name for h in rh.HOSTS + rh.DEV_HOSTS]
-    assert [h.name for h in rh.daily_hosts({rh.DEV_PC_ENV: "1"})][-1] == "pc"
+def test_daily_hosts_modal_only_others_in_code_but_off():
+    assert [h.name for h in rh.daily_hosts({})] == ["modal"]                         # owner 13 Dec: Modal only
+    off = {h.name: h for h in rh.OFF_HOSTS}
+    assert set(off) == {"lightning", "kaggle"} and all(h.blocked and not h.usable() for h in off.values())
+    assert [h.name for h in rh.daily_hosts({rh.DEV_PC_ENV: "1"})][-1] == "pc"        # PC: dev flag only
     assert "KAGGLE_API_TOKEN" not in rh.SECRETS
 
 
@@ -49,11 +51,14 @@ def test_order_modal_first_then_next_when_quota_gone(tmp_path):
     assert rh.pick_host(1800, hs, led, NOW + dt.timedelta(days=31))[0].name == "modal"   # new month
 
 
-def test_fewest_containers_that_meet_the_wall_target():
-    h = rh.Host("m", procs_per_gpu=1, spf={"a": 3.0}, startup_s=60, quota_h=50, max_sessions=10)
-    # 1800 frames x 3 s = 1.5 h on one container > 1 h target -> 2 containers (0.77 h)
-    assert h.sessions(1800) == 2 and h.wall_h(1800, k=2) <= rh.WALL_TARGET_H
+def test_fewest_containers_that_finish_in_2_5_h_with_margin():
+    assert rh.WALL_TARGET_H == rh.WALL_LIMIT_H == 2.5
+    h = rh.Host("m", procs_per_gpu=1, spf={"a": 6.0}, startup_s=60, quota_h=50, max_sessions=10)
+    # 1800 frames x 6 s = 3 h > 2.5 h -> 2 containers: 1.52 h, x 1.2 margin = 1.82 h <= 2.5 h
+    assert h.sessions(1800) == 2 and h.wall_h(1800, k=2) * rh.PLAN_MARGIN <= rh.WALL_TARGET_H
     assert h.sessions(600) == 1
+    # 1350 frames x 6 s = 2.25 h fits 2.5 h, but not with the margin (2.72 h) -> 2 containers
+    assert h.sessions(1350) == 2
     # more containers cost only their start-up
     assert h.quota_cost_h(1800, k=2) == pytest.approx(h.quota_cost_h(1800, k=1) + 60 / 3600)
     slow = rh.Host("s", procs_per_gpu=1, spf={"a": 30.0}, startup_s=60, quota_h=50, max_sessions=2)
@@ -88,9 +93,10 @@ def test_render_chunks_in_order_and_charges(tmp_path):
     led = rh.Ledger(tmp_path / "l.json")
     calls = []
     backends = {"modal": lambda job, ch, h: calls.append(ch) or f"c{ch[0]}.mp4"}
-    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o.mp4"}, backends, hosts(), led, NOW, join=fake_join)
+    hs = hosts(modal={"spf": {"a": 6.0}})
+    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o.mp4"}, backends, hs, led, NOW, join=fake_join)
     assert name == "modal" and sorted(calls) == [(0, 900), (900, 1800)] and out == ["c0.mp4", "c900.mp4"]
-    assert led.used(hosts()[0], NOW) == pytest.approx(hosts()[0].quota_cost_h(1800, None, 2), abs=1e-3)
+    assert led.used(hs[0], NOW) == pytest.approx(hs[0].quota_cost_h(1800, None, 2), abs=1e-3)
 
 
 def test_preempted_chunk_retried_then_succeeds(tmp_path):
@@ -102,8 +108,8 @@ def test_preempted_chunk_retried_then_succeeds(tmp_path):
             n["x"] += 1
             raise rh.Preempted("taken back")
         return f"c{ch[0]}"
-    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"modal": flaky}, hosts(), led, NOW,
-                                retries=2, join=fake_join)
+    out, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"modal": flaky}, hosts(modal={"spf": {"a": 6.0}}),
+                                led, NOW, retries=2, join=fake_join)
     assert name == "modal" and out == ["c0", "c900"] and n["x"] == 2
 
 
@@ -112,9 +118,10 @@ def test_preempted_too_often_moves_to_next_host(tmp_path):
 
     def always(job, ch, h):
         raise rh.Preempted("gone")
+    hs = hosts(modal={"spf": {"a": 6.0}})
     _, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"},
-                              {"modal": always, "lightning": lambda j, c, h: "m"}, hosts(), led, NOW, join=fake_join)
-    m = hosts()[0]   # lost attempts are charged too: 2 chunks x 3 attempts x half a video's estimate
+                              {"modal": always, "lightning": lambda j, c, h: "m"}, hs, led, NOW, join=fake_join)
+    m = hs[0]   # lost attempts are charged too: 2 chunks x 3 attempts x half a video's estimate
     assert name == "lightning" and led.used(m, NOW) == pytest.approx(3 * m.quota_cost_h(1800, None, 2), abs=1e-3)
 
 
@@ -127,9 +134,9 @@ def test_no_host_left_raises(tmp_path):
 def test_capacity_counts_quota_containers_and_wall_limit():
     rows, total = rh.capacity(hosts(), seconds=60)
     by = {r["host"]: r for r in rows}
-    # modal: 2 containers, 900 frames x 3 s + 60 s = 0.77 h wall; cost 2 x 60 s + 1800 x 3 s = 1.53 h; 40 h -> 26
-    assert by["modal"]["containers"] == 2 and by["modal"]["wall_h"] == round(2760 / 3600, 2)
-    assert by["modal"]["videos_month"] == int(40 // ((120 + 5400) / 3600))
+    # modal: 1 container (1800 x 3 s + 60 s = 1.52 h, x 1.2 = 1.82 h <= 2.5 h); cost 1.52 h; 40 h -> 26
+    assert by["modal"]["containers"] == 1 and by["modal"]["wall_h"] == round(5460 / 3600, 2)
+    assert by["modal"]["videos_month"] == int(40 // (5460 / 3600))
     # pc: one container 1.52 h <= 2.5 h; 8 h a day * 30 = 240 h -> 156 videos
     assert by["pc"]["containers"] == 1 and by["pc"]["videos_month"] == int(240 // (5460 / 3600))
     slow = hosts(pc={"spf": {"a": 8.74}})
@@ -200,7 +207,7 @@ def test_modal_app_refuses_lower_settings():
 
 
 def test_measured_hosts_carry_numbers_or_blocker():
-    for h in rh.HOSTS + rh.DEV_HOSTS:
+    for h in rh.HOSTS + rh.OFF_HOSTS + rh.DEV_HOSTS:
         assert h.usable() or h.blocked       # a host is either measured or carries its blocker
     modal = rh.HOSTS[0]
     assert modal.name == "modal" and modal.usable()
@@ -244,9 +251,10 @@ def test_modal_backend_sends_page_and_procs_and_maps_failures(tmp_path):
                          fn=ok)
     page, a, b, tar, procs, fps = ok.args
     assert isinstance(r, rh.Rendered) and r.used_h is not None and r.path.read_bytes() == b"mp4"
+    assert page == "episodes/e1/index.html" and fps == rh.FPS
     assert procs == h.procs_per_gpu and len(tar) > 0 and (a, b) == (0, 900) and not rh._LIVE
 
-    class ConnectionError(Exception):   # noqa: A001 - named like Modal's: a lost connection / container
+    class ConnectionError(Exception):   # named like Modal's: a lost connection / container
         pass
     lost = FakeFn(FakeCall(exc=ConnectionError("container lost")))
     with pytest.raises(rh.Preempted) as e:
@@ -296,10 +304,76 @@ def test_chunk_timeout_follows_the_estimate():
 def test_render_cli_runs_the_scheduler(tmp_path, monkeypatch):
     seen = {}
 
-    def fake(job, backends, ledger=None, **kw):
-        seen.update(job=job, ledger=ledger.path)
+    def fake(job, backends, ledger=None, guard=None, **kw):
+        seen.update(job=job, ledger=ledger.path, guard=guard)
         return job["out"], "modal"
     monkeypatch.setattr(rh, "render_video", fake)
-    rh.main(["render", "--frames", "30", "--out", str(tmp_path / "x.mp4"), "--ledger", str(tmp_path / "l.json")])
+    rh.main(["render", "--frames", "30", "--out", str(tmp_path / "x.mp4"), "--ledger", str(tmp_path / "l.json"),
+             "--credits-ledger", "none"])
     assert seen["job"]["frames"] == 30 and seen["job"]["page"] == "engine/index.html" and seen["job"]["film_class"] is None
     assert seen["ledger"] == tmp_path / "l.json"
+    assert isinstance(seen["guard"], mc.Guard) and seen["guard"].path is None     # CI: Modal's own figures only
+
+    def refused(job, backends, **kw):
+        raise mc.CreditsLow(mc.BLOCKED + " (room USD 0.10)")
+    monkeypatch.setattr(rh, "render_video", refused)
+    with pytest.raises(SystemExit) as e:
+        rh.main(["render", "--frames", "30", "--out", str(tmp_path / "y.mp4"), "--credits-ledger", "none"])
+    assert e.value.code == 3
+
+
+def test_chunks_already_on_disk_are_kept_not_rendered_again(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    job = {"id": "v", "frames": 1800, "out": str(tmp_path / "v.mp4")}
+    have = {str(rh.chunk_path(job, 0)): 900, str(rh.chunk_path(job, 900)): 17}   # second chunk cut short
+    calls = []
+    out, _ = rh.render_video(job, {"modal": lambda j, c, h: calls.append(c) or f"new{c[0]}"}, hosts(modal={"spf": {"a": 6.0}}),
+                             led, NOW, join=fake_join, probe=lambda p: have.get(str(p)))
+    assert calls == [(900, 1800)] and out == [rh.chunk_path(job, 0), "new900"]
+    assert job["stats"]["chunks_kept"] == 1 and job["stats"]["containers"] == 2
+
+
+def fake_guard(tmp_path, metered=7.0, video_cap=4.0):
+    return mc.Guard(tmp_path / "c.json", reader=lambda: mc.Billing(metered, metered, 0.0), video_cap=video_cap)
+
+
+def test_guard_refuses_before_anything_renders(tmp_path):
+    calls = []
+    g = fake_guard(tmp_path, metered=23.9)       # 80 % of USD 30 = 24: no room for a 1800-frame render
+    with pytest.raises(mc.CreditsLow, match="Modal credits low: run 1d"):
+        rh.render_video({"id": "v", "frames": 1800, "out": str(tmp_path / "v.mp4")},
+                        {"modal": lambda j, c, h: calls.append(c)}, hosts(), rh.Ledger(tmp_path / "l.json"), NOW,
+                        join=fake_join, guard=g)
+    assert calls == [] and g.data == {}
+
+
+def test_guard_logs_the_run_in_usd_and_inr(tmp_path):
+    g = fake_guard(tmp_path)
+    job = {"id": "v", "frames": 1800, "out": str(tmp_path / "v.mp4")}
+    rh.render_video(job, {"modal": lambda j, c, h: rh.Rendered(f"c{c[0]}", 0.5)}, hosts(modal={"spf": {"a": 6.0}}),
+                    rh.Ledger(tmp_path / "l.json"), NOW, join=fake_join, guard=g)
+    e = g.data["2026-12"][0]
+    assert e["id"] == "v" and e["own_usd"] == pytest.approx(1.0 * rh.MODAL_RATE, abs=1e-3)
+    assert e["own_inr"] == pytest.approx(e["own_usd"] * mc.USD_INR, abs=0.1) and e["containers"] == 2 and e["ok"]
+
+
+def test_watchdog_stops_a_video_over_its_cap(tmp_path, monkeypatch):
+    import threading
+    import time as _t
+    released = threading.Event()
+    monkeypatch.setattr(rh, "cancel_live", released.set)          # the watchdog's stop cancels the Modal calls
+
+    def slow(job, chunk, host):
+        released.wait(5)                                          # a call that only ends when it is cancelled
+        raise rh.Preempted("cancelled")
+
+    class FastDog(mc.Watchdog):
+        def __init__(self, cap, cost_now, stop, every=0.01):
+            super().__init__(cap, lambda: cost_now() + 99.0, stop, every=0.01)   # cost already past any cap
+    monkeypatch.setattr(rh, "Watchdog", FastDog)
+    g = fake_guard(tmp_path)
+    t = _t.time()
+    with pytest.raises(mc.CreditsLow, match="per-video cap"):
+        rh.render_video({"id": "v", "frames": 300, "out": str(tmp_path / "v.mp4")}, {"modal": slow}, hosts(),
+                        rh.Ledger(tmp_path / "l.json"), NOW, join=fake_join, guard=g)
+    assert released.is_set() and _t.time() - t < 4 and g.data["2026-12"][0]["ok"] is False
