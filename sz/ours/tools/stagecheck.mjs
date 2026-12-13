@@ -17,7 +17,9 @@
 //                (a two-hand hold with one hand in view, a thin prop, or a prop mostly behind the holder's body, does not count; support under a prop is
 //                searched from its top, so a spike driven into a tie rests on the tie)
 //   hand-in-prop a hand is inside a moving prop (palm centre > 1 cm inside its box): the drawn hand sinks into it ("the hand clips into what it holds")
-//   grip-place   a held box is held by a hand pressed on a face, > 6 cm from every edge and not under it ("not holding it like a person")
+//   grip-place   a hand on a held box is pressed on a face, > 6 cm from every edge and not under it (also, while it is set down, a hand pressed
+//                on its top), or a prop
+//                declared grip 'handle' is held away from its part named handle ("not holding it like a person")
 //   hand-gap     the hand nearest a carried prop is > 4.5 cm off its surface (a visible gap between hand and prop)
 //                (all three in the prop's own box; thin or long props held round a handle and parts of a bigger prop are left out of the first two)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
@@ -112,8 +114,12 @@ async function pageInit() {
   for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
   // thin or long, in the prop's own frame (a tilted hammer's world box looks fat): its oriented box, measured once at build time
   sc.updateMatrixWorld(true);
-  for (const it of items) { const inv = it.o.matrixWorld.clone().invert(), ob = new THREE.Box3(), m4 = new THREE.Matrix4();
-    it.o.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); ob.union(m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld))); });
+  for (const it of items) { const inv = it.o.matrixWorld.clone().invert(), ob = new THREE.Box3(), obB = new THREE.Box3(), m4 = new THREE.Matrix4();
+    // a prop declared grip 'handle' (lib/staging.js track) with a part named handle: the hand is measured at that part, the body box without it
+    it.hdl = it.o.userData && it.o.userData.szGrip === 'handle' ? (() => { let h = null; it.o.traverse(m => { if (!h && m !== it.o && /handle|bail|grip/i.test(m.name || '')) h = m; }); return h; })() : null;
+    it.o.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld)); ob.union(b);
+      let inH = false; for (let q = m; q && q !== it.o; q = q.parent) if (q === it.hdl) inH = true; if (!inH) obB.union(b); });
+    it.obB = it.hdl && !obB.isEmpty() ? obB.clone() : null;
     it.ob = ob.isEmpty() ? null : ob.clone();   // its own box, for the hand rules
     const sz = ob.isEmpty() ? null : ob.getSize(new THREE.Vector3()), sw = it.o.getWorldScale(new THREE.Vector3()); const d = sz ? [sz.x * sw.x, sz.y * sw.y, sz.z * sw.z].sort((a, b) => a - b) : null; it.osz = d ? d.map(v => +v.toFixed(3)) : null;
     it.thin = !!d && (d[1] < .15 || d[2] >= 3 * d[1]); }   // two small sides (a bottle, a spike) or rod-like (a sledgehammer 3.4×, a rifle); a flat box (a board game) can cover a hand
@@ -191,20 +197,25 @@ async function pageInit() {
       // (its centre and 8 points 3.5 cm round it, across the view); at least 7 of 9 hidden. A hand on a thin handle (a bucket, a lantern) shows round it.
       const covered = q => { if (!(I.gap > .08 && I.gap < 90)) return false; const f = q.p.clone().sub(cpz).normalize(), u = V().crossVectors(f, V().set(0, 1, 0)).normalize(), w = V().crossVectors(u, f).normalize();
         let n = 0; for (let k = 0; k < 9; k++) { const a = k * Math.PI / 4, r = k === 8 ? 0 : .035, pt = q.p.clone().addScaledVector(u, r * Math.cos(a)).addScaledVector(w, r * Math.sin(a));
-          const d = pt.sub(cpz), l = d.length(); rc.set(cpz, d.normalize()); rc.near = 0; rc.far = Math.max(0, l - .02); rc.firstHitOnly = true; if (rc.intersectObject(it.o, true).length) n++; } return n >= 7; };
+          const d = pt.sub(cpz), l = d.length(); rc.set(cpz, d.normalize()); rc.near = 0; rc.far = Math.max(0, l - .02); rc.firstHitOnly = true; rc.camera = cam; if (rc.intersectObject(it.o, true).length) n++; } return n >= 7; };   // camera: a Sprite in the prop needs it
       I.hh = near.length && !thin ? near.every(q => covered(q) || (q.hid && !armSeen(q) && !(overlapFrac(pr, q.rect) >= .6 && zc > q.zb))) : false; if (I.hh) I.hw = near.map(q => q.who).join(', ');
       // the hands on the prop, measured in its own box (owner: "the hand clips into what it holds and does not hold it like a person"):
       // sd = palm centre to the box surface (negative inside), ed = to the nearest of its 12 edges, under = below its bottom inside the footprint
-      if (it.ob && near.length) { const inv = it.o.matrixWorld.clone().invert(), sc3 = it.o.getWorldScale(V()), mn = it.ob.min, mx = it.ob.max, ax = ['x', 'y', 'z'];
-        const ms = near.map(q => { const L = q.p.clone().applyMatrix4(inv), out = ax.map(k => Math.max(mn[k] - L[k], 0, L[k] - mx[k]) * sc3[k]), ins = out.every(v => v === 0);
+      if (it.ob && near.length) { const inv = it.o.matrixWorld.clone().invert(), sc3 = it.o.getWorldScale(V()), ax = ['x', 'y', 'z'];
+        const meas = (B, q) => { const mn = B.min, mx = B.max, L = q.p.clone().applyMatrix4(inv), out = ax.map(k => Math.max(mn[k] - L[k], 0, L[k] - mx[k]) * sc3[k]), ins = out.every(v => v === 0);
           const sd = ins ? -Math.min(...ax.map(k => Math.min(L[k] - mn[k], mx[k] - L[k]) * sc3[k])) : Math.hypot(...out); let ed = 99;
           for (const [k, a2, b2] of [['x', 'y', 'z'], ['y', 'x', 'z'], ['z', 'x', 'y']]) for (const ba of [mn[a2], mx[a2]]) for (const bb of [mn[b2], mx[b2]]) ed = Math.min(ed, Math.hypot((L[a2] - ba) * sc3[a2], (L[b2] - bb) * sc3[b2], out[ax.indexOf(k)]));
           const under = L.y < mn.y && (mn.y - L.y) * sc3.y < .06 && L.x > mn.x - .02 / sc3.x && L.x < mx.x + .02 / sc3.x && L.z > mn.z - .02 / sc3.z && L.z < mx.z + .02 / sc3.z;
-          return { who: q.who, sd, ed, under }; });
+          const top = L.y > mx.y - .01 / sc3.y && L.x > mn.x && L.x < mx.x && L.z > mn.z && L.z < mx.z;   // over its top face
+          return { who: q.who, sd, ed, under, top }; };
+        const ms = near.map(q => meas(it.ob, q)), hb = it.hdl ? new THREE.Box3().setFromObject(it.hdl) : null;
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
+        if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
+          const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
+          const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
         const on = ms.filter(m => m.sd <= .05).map(m => m.who); if (on.length) { I.hon = on; I.pr = pr.map(v => +v.toFixed(3)); }   // hands on it, and where it is on screen (the grip sheet)
-        if (!thin && !it.nested) { const inP = ms.filter(m => m.sd < -.01); if (inP.length) I.hip = inP.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
-          const off = ms.filter(m => m.sd >= -.01 && m.sd <= .05 && !(m.ed <= .06 || m.under)); if (off.length) I.gpl = off.map(m => `${m.who} ${Math.round(m.ed * 100)} cm from any edge`).join(', '); } }
+        if (!thin && !it.nested && !it.hdl) { const inP = ms.filter(m => m.sd < -.01); if (inP.length) I.hip = inP.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
+          const off = ms.filter(m => m.sd >= -.01 && m.sd <= .05 && !(m.ed <= .06 || m.under)); if (off.length) { I.gpl = off.map(m => `${m.who} ${Math.round(m.ed * 100)} cm from any edge`).join(', '); I.gtop = off.some(m => m.top); } } }
       if (I.inF) I.occ = occluded(c, skip);
       const pi = prev && prev.I[i]; if (!cutBetween && pi && pi.v && pi.c) I.thr = through(new THREE.Vector3(...pi.c), c, skip); });
     prev = row; return row;
@@ -332,7 +343,7 @@ for (const i of smallIdx) {
     if (I.hd <= HAND && I.hh && I.gap > .08 && I.gap < 90) hhK.push(k);
     // hands on a prop that moves: never inside it; on a held box at an edge or under it; the carrying hand on it, not beside it
     if (moved.has(i) && I.hip) hipK.push(k);
-    if (moved.has(i) && I.gpl && I.gap > .03 && I.gap < 90) gpK.push(k);
+    if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
     if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });

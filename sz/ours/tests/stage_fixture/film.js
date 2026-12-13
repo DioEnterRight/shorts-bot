@@ -14,6 +14,12 @@ import { stool } from './props/guard_post.js';
 import * as ST from './lib/staging.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// a tin bucket built for one hand: its origin at the top of the handle (the grip), the handle a part named 'handle'
+const bucket = () => { const g = new THREE.Group(); g.name = 'bucket'; const tin = new THREE.MeshStandardMaterial({ color: '#8f9aa3', metalness: .6, roughness: .45, side: THREE.DoubleSide });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.13, .105, .26, 20, 1, true), tin); body.position.y = -.255; body.castShadow = true;
+  const base = new THREE.Mesh(new THREE.CircleGeometry(.105, 20).rotateX(-Math.PI / 2), tin); base.position.y = -.385;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.125, .007, 6, 18, Math.PI), new THREE.MeshStandardMaterial({ color: '#3a3a3a', roughness: .6 })); handle.name = 'handle'; handle.position.y = -.125;
+  g.add(body, base, handle); return g; };
 const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); m.name = name; m.castShadow = m.receiveShadow = true; return m; };
 
 // ?scene=van: a mail sack is thrown out of the mail van's doorway onto the ground (declared free). With the door open it passes the doorway;
@@ -23,6 +29,7 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=covered: the palm inside the parcel (its origin at its centre: the old lib/staging.js grip): it must fail 'hand-in-prop'.
 //   ?bad=midface: the palm pressed on the middle of a face, the owner's green_put.jpg (4.6 s): it must fail 'grip-place'.
 //   ?bad=gap: the parcel hangs 9 cm under the hand that carries it: it must fail 'hand-gap'.
+//   ?bad=bucket: not a mistake: a bucket carried by its handle (grip 'handle', a part named handle, origin at its top): it must PASS.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -51,9 +58,10 @@ export async function build(ctx) {
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
   crate1.position.copy(at(.8, 0, -.55)); crate2.position.copy(at(.8, 0, .45)); ctx.scene.add(crate1, crate2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
-  const one = ['farhand', 'covered', 'midface', 'gap'].includes(bad);   // the planted hand mistakes carry it in one hand
+  const one = ['farhand', 'covered', 'midface', 'gap', 'bucket'].includes(bad);   // the planted hand mistakes (and the bucket) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
-  const parcel = new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 })); parcel.name = 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
+  const parcel = bad === 'bucket' ? bucket() : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
+  if (bad !== 'bucket') parcel.name = 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
   const pA = at(1.2, 0, -.55), pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
