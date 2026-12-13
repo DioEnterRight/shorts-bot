@@ -62,8 +62,48 @@ def load(path: Path, default=None):
         return default
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _say(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _say(n % 100))
+    if n < 1_000_000:
+        return _say(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _say(n % 1000))
+    return str(n)
+
+
 def norm_words(text: str) -> list[str]:
-    return [w for w in re.sub(r"[^a-z0-9' ]+", " ", text.lower().replace("’", "'")).split() if w]
+    """Lower case, punctuation stripped, numbers spoken ("2.6" -> "two point six", "27" -> "twenty seven"): sz-story timeline.md alignment."""
+    t = text.lower().replace("’", "'")
+    t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    t = re.sub(r"(\d)\.(\d)", r"\1 point \2", t)
+    t = re.sub(r"\d+", lambda m: " " + _say(int(m.group(0))) + " ", t)
+    return [w for w in re.sub(r"[^a-z' ]+", " ", t).split() if w]
+
+
+def similarity(want: list[str], heard: list[str], accept: list[dict] | None = None) -> tuple[float, list[dict]]:
+    """Word-sequence similarity; a difference only in spacing ("banknotes" / "bank notes") or one the episode accepted after reading it
+    (audio/transcript_accept.json: [{script, heard, why}], e.g. an ASR homophone) counts as equal. Returns (ratio, remaining differences)."""
+    import difflib
+    acc = {(a.get("script", "").lower(), a.get("heard", "").lower()) for a in (accept or []) if a.get("why")}
+    sm = difflib.SequenceMatcher(a=want, b=heard, autojunk=False)
+    match, diffs = 0, []
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        A, B = " ".join(want[a0:a1]), " ".join(heard[b0:b1])
+        if op == "equal":
+            match += a1 - a0
+        elif A.replace(" ", "") == B.replace(" ", "") or (A, B) in acc:
+            match += ((a1 - a0) + (b1 - b0)) / 2
+        else:
+            diffs.append({"op": op, "script": A, "heard": B})
+    total = len(want) + len(heard)
+    return (round(2 * match / total, 4) if total else 1.0), diffs
 
 
 def lines_of(ep: Path) -> tuple[list[dict], dict]:
@@ -212,15 +252,24 @@ def transcribe(ep: Path) -> int:
     except ImportError:
         print("faster-whisper is not installed: pip install -r sz/ours/requirements-sz.txt")
         return 1
-    import difflib
-    model = WhisperModel(os.environ.get("SZ_WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(vo), language="en", beam_size=5, word_timestamps=False)
+    model = WhisperModel(os.environ.get("SZ_WHISPER_MODEL", "base.en"), device="cpu", compute_type="int8")
+    # decode with soundfile + scipy (bot dependencies) and hand faster-whisper 16 kHz mono floats: no PyAV version coupling
+    import numpy as np
+    import soundfile as sf
+    from scipy.signal import resample_poly
+    audio, sr = sf.read(str(vo), dtype="float32", always_2d=True)
+    audio = audio.mean(axis=1)
+    if sr != 16000:
+        from math import gcd
+        g = gcd(sr, 16000)
+        audio = resample_poly(audio, 16000 // g, sr // g).astype(np.float32)
+    segs, _ = model.transcribe(audio, language="en", beam_size=5, word_timestamps=False)
     heard = norm_words(" ".join(s.text for s in segs))
     lines, _ = lines_of(ep)
     want = norm_words(" ".join(x.get("text", "") for x in lines))
-    sm = difflib.SequenceMatcher(a=want, b=heard, autojunk=False)
-    diffs = [{"op": op, "script": " ".join(want[a0:a1]), "heard": " ".join(heard[b0:b1])} for op, a0, a1, b0, b1 in sm.get_opcodes() if op != "equal"]
-    res = {"similarity": round(sm.ratio(), 4), "diffs": diffs, "wav_sha": sha(vo), "model": os.environ.get("SZ_WHISPER_MODEL", "small.en"), "at": now()}
+    accept = load(ep / "audio" / "transcript_accept.json", []) or []
+    sim, diffs = similarity(want, heard, accept)
+    res = {"similarity": sim, "diffs": diffs, "accepted": accept, "wav_sha": sha(vo), "model": os.environ.get("SZ_WHISPER_MODEL", "base.en"), "at": now()}
     (ep / "audio" / "transcript_check.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"similarity {res['similarity']}")
     for d in diffs:

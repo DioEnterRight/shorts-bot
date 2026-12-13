@@ -138,3 +138,13 @@ def test_pipeline_gate_runs_the_rules_and_reports_failures(tmp_path):
     ok, rep = sz_gate.run(ep, "story")
     fails = sz_gate.failures(rep)
     assert not ok and any("first words" in f for f in fails) and any("every line shows" in f for f in fails)
+
+
+def test_transcript_similarity_normalises_numbers_spacing_and_accepted_differences():
+    want = R.norm_words("Two point six million pounds, twenty seven miles, banknotes and mail.")
+    heard = R.norm_words("2.6 million pounds, 27 miles, bank notes and male.")
+    sim, diffs = R.similarity(want, heard)
+    assert diffs == [{"op": "replace", "script": "mail", "heard": "male"}] and sim < 0.99
+    sim, diffs = R.similarity(want, heard, [{"script": "mail", "heard": "male", "why": "ASR homophone; the take says mail"}])
+    assert sim == 1.0 and not diffs
+    assert R.similarity(want, heard, [{"script": "mail", "heard": "male"}])[1]   # an acceptance without a reason does not count
