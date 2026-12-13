@@ -92,7 +92,9 @@ export async function build(ctx) {
   const cam3 = spline([
     [S3,         ...BC(-7.5, 2.6, -21),  ...BC(.0, 1.4, -4), 54],                 // the barn and the yard, the gang carries sacks in
     [T(64),      ...BC(-4.2, 2.0, -12),  ...BC(-.2, 1.3, -3), 50],
-    [T(68),      ...BC(.08, 1.65, -5.2), ...BC(-.5, 1.0, .5), 48],                // through the doors
+    [T(68),      ...BC(-1.3, 1.9, -8.6), ...BC(.0, 1.3, -3.6), 49]], true);    // the gang goes in through the doors, away from the camera
+  const cam3b = spline([                                                              // inside, days later (listed cut)
+    [T(68),      ...BC(.4, 1.65, -2.5),  ...BC(-.72, .85, .15), 47],
     [T(77),      ...BC(.1, 1.55, -2.0),  ...BC(-.75, .75, .2), 44],               // the crate table and the game
     [S4,         ...BC(.45, 1.3, -1.25), ...BC(-.7, .72, .12), 36]], true);
   const cam4 = spline([
@@ -103,7 +105,7 @@ export async function build(ctx) {
     [T(108),     ...BC(.3, 1.6, 1.05),   ...BC(-.72, .68, .05), 46],              // the prints
     [T(124) - .2, ...BC(-.3, 1.45, .95), ...BC(-.74, .64, .05), 41],            // lands 0.2 s before "money"
     [FD,         ...BC(-.6, 1.38, .82),  ...BC(-.74, .64, .05), 39]], true);
-  const camAt = t => t < T(26) ? cam1(t) : t < S2 ? cam1b(t) : t < S3 ? cam2(t) : t < S4 ? cam3(t) : cam4(t);
+  const camAt = t => t < T(26) ? cam1(t) : t < S2 ? cam1b(t) : t < S3 ? cam2(t) : t < T(68) ? cam3(t) : t < S4 ? cam3b(t) : cam4(t);
   // ── focus track ──
   const gloveP = () => SG.glove.getWorldPosition(V());
   const FT = focusTrack([
@@ -134,6 +136,7 @@ export async function build(ctx) {
     dur: FD, camAt,
     cuts: [{ t: T(26), why: 'reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)' },
       { t: S2, why: 'from the signal to the mail coach 40 m back along the stopped train' }, { t: S3, why: 'the farm hideout 27 miles away, days later (place and time change)' },
+      { t: T(68), why: 'inside the barn on "For days they hid": time passes (days), the gang is already sitting' },
       { t: S4, why: 'reverse angle on "When they fled": from the table to the doors they run out of' }],
     noDof: [],
     mbMin: t => (t > T(26) && t < S2) ? 6 : 4,
