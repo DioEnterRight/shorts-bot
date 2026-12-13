@@ -6,8 +6,10 @@
 // Differences, all for measuring (the pack stays unedited):
 //   - Puppeteer's 180 s protocol timeout and render.mjs's 120 s READY wait are off: a final frame on a runner can take
 //     far longer, and render.mjs would die on it with a protocol error instead of a measurement.
-//   - every motion-blur sub-frame (ctx.render) is followed by gl.finish and reported to this tool's own server with a
-//     synchronous beacon, so a frame cut at the time limit still shows how many sub-frames it finished and how long each took.
+//   - every motion-blur sub-frame call (ctx.render) is reported to this tool's own server with a synchronous beacon.
+//     That counts SUBMITTED sub-frames only: Chrome queues the WebGL work and SwiftShader rasterises it when the frame is
+//     read back (grab), so a frame's time sits in "grab" and a cut frame says nothing about how far the raster got
+//     (smoke run 49126434069: submit 0.02-0.1 s, grab 4.8-21 s per frame).
 //   - main.js draws the frame ?t= before READY, so the page load is a cold frame (shader compile included); the tool
 //     loads at the first frame it times and records that cold load separately.
 // Run from the workspace root (sz/ws):
@@ -48,12 +50,12 @@ if (opt.summary) {
   if (rend) console.log(`WebGL renderer: \`${rend}\``);
   const c = docs.find(d => d.stage === 'count');
   if (c) console.log(`\nfinal query \`${c.q}\`: ${c.frames} frames (${fmt(c.dur, 2)} s), sub-frames mean ${fmt(c.mean, 2)}, min ${c.min}, max ${c.max}; picked light ${c.pick.light} (${c.counts[c.pick.light]}), mean ${c.pick.mean} (${c.counts[c.pick.mean]}), heavy ${c.pick.heavy} (${c.counts[c.pick.heavy]}); count pass ${fmt(c.seconds)} s`);
-  console.log('\n| stage | query | frame | sub-frames | status | s/frame | draw s | grab s | xfer s | page load s | peak RAM GiB | note |');
+  console.log('\n| stage | query | frame | sub-frames | status | s/frame | submit s | raster+grab s | xfer s | page load s | peak RAM GiB | note |');
   console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const d of docs.filter(x => x.stage !== 'count')) {
     for (const f of d.frames) {
       const s = f.status === 'ok' ? fmt(f.s) : f.status === 'timeout' ? `> ${fmt(f.limit_s / 3600, 2)} h` : '-';
-      console.log(`| ${d.stage} | \`${d.q}\` | ${f.frame} | ${f.mbn ?? f.of ?? '-'}${f.status === 'timeout' ? ` (${f.subs_done} done)` : ''} | ${f.status}${f.cold ? ' (cold)' : ''} | ${s} | ${fmt(f.draw)} | ${fmt(f.grab, 2)} | ${fmt(f.xfer, 2)} | ${fmt(d.load?.ready_s)} | ${fmt(d.mem_peak_used_gib, 2)} | ${(f.note || '').replace(/\|/g, '/')} |`);
+      console.log(`| ${d.stage} | \`${d.q}\` | ${f.frame} | ${f.mbn ?? f.of ?? '-'}${f.status === 'timeout' ? ` (${f.subs_done} submitted)` : ''} | ${f.status}${f.cold ? ' (cold)' : ''} | ${s} | ${fmt(f.submit ?? f.draw, 2)} | ${fmt(f.grab, 2)} | ${fmt(f.xfer, 2)} | ${fmt(d.load?.ready_s)} | ${fmt(d.mem_peak_used_gib, 2)} | ${(f.note || '').replace(/\|/g, '/')} |`);
     }
   }
   process.exit(0);
@@ -91,9 +93,8 @@ const hook = mode => {
     try {
       const ctx = x.ctx, orig = ctx.render;
       if (mode === 'count') { window.__SZC = 0; ctx.render = () => { window.__SZC++; }; return; }
-      const gl = ctx.renderer.getContext();
       ctx.render = function (...a) {
-        const r = orig.apply(this, a); gl.finish();
+        const r = orig.apply(this, a);
         try { const q = new XMLHttpRequest(); q.open('GET', `/__szsub?i=${a[1] ?? 0}&n=${a[2] ?? 1}`, false); q.send(); } catch {}
         return r;
       };
@@ -183,8 +184,7 @@ res.load = { frame: frames[0], ready_s: +o.ready_s.toFixed(1), status: o.w.statu
 if (o.w.status !== 'ok' || o.errors.length) {
   const n = o.loadSubs[0]?.n ?? counts?.[frames[0]] ?? null, k = o.loadSubs.length;
   const f = { frame: frames[0], cold: true, status: o.w.status === 'ok' ? 'error' : o.w.status, limit_s: lim0 / 1000, subs_done: k, of: n,
-    note: o.w.status === 'timeout' ? `page load (= this frame drawn cold) not done after ${(lim0 / 3600000).toFixed(2)} h; ${k} of ${n ?? '?'} sub-frames finished` +
-      (k && n ? ` → est. ${((o.loadSubs.at(-1).at - o.a) / 1000 / k * n / 3600).toFixed(2)} h incl. load [D]` : '')
+    note: o.w.status === 'timeout' ? `page load (= this frame drawn cold) not done after ${(lim0 / 3600000).toFixed(2)} h (${k} of ${n ?? '?'} sub-frames submitted)`
       : (o.errors.join(' | ') || o.w.err || '').slice(0, 400) };
   res.errors = o.errors;
   res.frames.push(f); notRun(1, `frame ${frames[0]} already over the limit or failed`);
@@ -209,24 +209,23 @@ for (let k = 0; k < frames.length; k++) {
   subs.length = 0;
   const a = Date.now();
   const p = o.tab.evaluate(t => {
-    const gl = window.SZ.ctx.renderer.getContext(); window.MBN = 1;
-    const a = performance.now(); window.render(t); gl.finish(); const b = performance.now();
+    window.MBN = 1;
+    const a = performance.now(); window.render(t); const b = performance.now();
     const u = window.grab(); const c = performance.now();
-    return { draw: (b - a) / 1000, grab: (c - b) / 1000, mbn: window.MBN, u };
+    return { submit: (b - a) / 1000, grab: (c - b) / 1000, mbn: window.MBN, u };
   }, f / FPS);
   const w = await race(p, ms);
   const got = subs.splice(0);
   if (w.status !== 'ok') {
     const n = got[0]?.n ?? counts?.[f] ?? null, kk = got.length, el = (Date.now() - a) / 1000;
     const r = { frame: f, status: w.status, limit_s: ms / 1000, subs_done: kk, of: n, sub_s: subTimes(got, a),
-      note: w.status === 'timeout' ? `cut at ${(ms / 3600000).toFixed(2)} h: ${kk} of ${n ?? '?'} sub-frames done` +
-        (kk && n ? ` → est. ${((el / kk) * n / 3600).toFixed(2)} h [D]` : '') : w.err };
+      note: w.status === 'timeout' ? `cut at ${(ms / 3600000).toFixed(2)} h (${kk} of ${n ?? '?'} sub-frames submitted, ${el.toFixed(0)} s)` : w.err };
     res.frames.push(r); line(r);
     notRun(k + 1, `frame ${f} already over the limit or failed`);
     await kill(o.browser); await done(w.status === 'timeout' ? 0 : 1);
   }
   const total = (Date.now() - a) / 1000, v = w.v;
-  const r = { frame: f, status: 'ok', s: +total.toFixed(2), draw: +v.draw.toFixed(2), grab: +v.grab.toFixed(3), xfer: +Math.max(0, total - v.draw - v.grab).toFixed(3),
+  const r = { frame: f, status: 'ok', s: +total.toFixed(2), submit: +v.submit.toFixed(2), grab: +v.grab.toFixed(3), xfer: +Math.max(0, total - v.submit - v.grab).toFixed(3),
     mbn: v.mbn, jpeg_kb: Math.round(v.u.length * 3 / 4 / 1024), sub_s: subTimes(got, a) };
   res.frames.push(r); line(r); await save();
 }

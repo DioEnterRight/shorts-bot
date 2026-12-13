@@ -7,7 +7,7 @@ name: SZ runner bench
 #   mid    preview quality (s=1), mean frame; mid2 the cheaper-path rest (s=1.5&mb=4&mbmax=16), mean frame
 #   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
 # train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.
-# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything.
+# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything; off = measured, no run.
 # Read-only: no video, queue, data/ or secrets.
 on:
   pull_request:
@@ -23,12 +23,23 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: smoke
+  BENCH_MODE: full
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 
 jobs:
+  # every push to the PR re-runs path-filtered workflows (GitHub matches paths against the whole PR diff), so the bench
+  # is switched off (BENCH_MODE: off) once measured: then only this tiny job runs
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - id: m
+        run: echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
   bench:
+    needs: gate
+    if: needs.gate.outputs.mode != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 358
     strategy:
