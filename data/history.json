@@ -6254,6 +6254,32 @@
       "yt_video_id": "KnByxFqq0wY",
       "yt_state": "posted",
       "published_at": "2026-12-13T12:02+05:30"
+    },
+    {
+      "id": "20261213-142446-en-yap-island-stone-money",
+      "title": "The Money Nobody Could Carry",
+      "topic": "Yap Island stone money",
+      "canonical_en": "How did Yap Island stone money keep its owner even after one giant stone sank at sea?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "On one island, money weighed more than a car, and nobody ever moved it.",
+      "duration": 75.61,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261213-142446-en-yap-island-stone-money",
+      "status": "queued",
+      "created": "2026-12-13T15:30+05:30"
     }
   ],
   "version": 2,

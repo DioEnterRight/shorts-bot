@@ -35,3 +35,7 @@
 {"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "cell_bars", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}
 {"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "made/wall_clock", "where": "beat 11 prop 1"}
 {"ts": "2026-12-13T02:45:04Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 1"}
+{"ts": "2026-12-13T08:57:20Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "stone_disc", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T08:57:31Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "tin sauce", "then": "made/tin_sauce", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T09:17:40Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "giant limestone disc with a hole", "then": "made/stone_disc", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T09:17:40Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "raft of lashed logs", "then": "made/raft_logs", "where": "beat 8 prop 1"}
