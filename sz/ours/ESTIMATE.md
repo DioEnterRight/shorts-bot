@@ -39,3 +39,14 @@ Measured reference: the train-robbery session (no gates, several rules skipped) 
 - What the fix rounds taught (green test film): the hard part is staging for a flat puppet (which hand faces the camera, what stands
   between the camera and a seat, keeping two people in a moving frame), not running the checks. `lib/staging.js camSide`, the
   needs list and the camera simulator idea (distance change ≥ 5 % per 1.5 s, worked out before rendering) cut the rounds.
+
+## Two heavy Shorts a day on free GitHub runners? (owner's question, 2026-12-13)
+
+**No.** The 1e session measured it on free runners (PR #89, `sz/ours/DECISION_RENDER.md`, runs 49126434069 and
+49128964422; 4 vCPU, no GPU, SwiftShader): a FULL final frame costs 310–635 s on average (golden-spike 410 s, train-robbery
+310 s) [M], so one heavy 45 s Short with every stage needs 363–525 runner-hours, 32–43 h of wall clock on the free plan's
+20 concurrent jobs [D, 1e], and those 20 jobs are shared by three repos (GitHub limits page: 20 concurrent standard jobs on
+Free, 6 h per job, no GPU runners on Free; public repos run free). Rough and mid renders fit on GitHub (18–42 runner-hours
+per Short [D, 1e]); the hook and the final need a GPU host (Modal: a heavy 45 s final 1.53 h on 2 T4s, USD 2.63 [M]).
+The second limit is Claude's time: a heavy Short with every rule is 7–12 h of build and fix work [D/A above], so two a
+day is 14–24 h of agent time every day, against a weekly Claude limit the bot already hit at ~4 kit videos a day [M].
