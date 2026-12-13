@@ -1,0 +1,141 @@
+name: SZ runner bench
+
+# Prompt 1e: can free GitHub runners render the Segment Zero pipeline? One job per film on ubuntu-latest (no GPU,
+# Chrome on SwiftShader) measures seconds per frame with sz/ours/ci/runner_bench.mjs (the pack's render path, unedited):
+#   count  sub-frames per frame at FULL final for the whole film (nothing drawn) -> a light, a mean and a heavy frame
+#   rough  the animatic (sz-visual camera.md: s=.6&sm=2048), mean frame
+#   mid    preview quality (s=1), mean frame; mid2 the cheaper-path rest (s=1.5&mb=4&mbmax=16), mean frame
+#   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
+# train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.
+# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything.
+# Read-only: no video, queue, data/ or secrets.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/sz-runner-bench.yml"
+      - "sz/ours/ci/runner_bench.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sz-runner-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BENCH_MODE: smoke
+  FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
+  JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        film: [demo, town-square, golden-spike, train-robbery]
+    steps:
+      - name: Start time
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: bash sz/ours/setup_ws.sh
+      - name: Episode ${{ matrix.film }}
+        id: ep
+        continue-on-error: ${{ matrix.film == 'train-robbery' }}
+        working-directory: sz/ws
+        run: |
+          set -euo pipefail
+          case "${{ matrix.film }}" in
+            demo) echo "page=engine/index.html" >> "$GITHUB_OUTPUT" ;;
+            town-square|golden-spike)
+              node tools/new-episode.mjs "${{ matrix.film }}" --example "${{ matrix.film }}" > /dev/null
+              echo "page=episodes/${{ matrix.film }}/index.html" >> "$GITHUB_OUTPUT" ;;
+            train-robbery)
+              # read-only copy of the episode from PR #90's branch (owned by the "Video continuity" session)
+              git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 origin \
+                "+refs/heads/Dio/suspicious-tereshkova-329bbd:refs/remotes/origin/pr90"
+              git -C "$GITHUB_WORKSPACE" checkout refs/remotes/origin/pr90 -- sz/ws/episodes/train-robbery
+              git -C "$GITHUB_WORKSPACE" log -1 --format='train-robbery from PR #90 at %H' refs/remotes/origin/pr90 \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+              node tools/new-episode.mjs train-robbery --full > /dev/null
+              echo "page=episodes/train-robbery/index.html" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Skipped
+        if: steps.ep.outcome != 'success'
+        run: |
+          echo "**${{ matrix.film }} skipped** (episode not reachable on a pushed branch)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Host
+        run: |
+          {
+            echo "### ${{ matrix.film }}: runner"
+            echo '```'
+            echo "nproc $(nproc)"
+            lscpu | grep -E '^(Model name|CPU\(s\)|Thread|Core|Socket)' || true
+            free -m
+            lsb_release -ds 2>/dev/null || true
+            google-chrome --version
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bench, cheap stages (sub-frame counts, rough, mid)
+        if: steps.ep.outcome == 'success'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -euo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          left() { echo $(( DL - $(date +%s) + 120 )); }
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --count --q "$FINAL_Q" --json "$D/count.json"
+          MEAN=$(jq -r .pick.mean "$D/count.json")
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage rough --q "s=.6&sm=2048" --frames "$MEAN" \
+            --deadline "$DL" --json "$D/rough.json"
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid --q "s=1" --frames "$MEAN" \
+            --deadline "$DL" --json "$D/mid.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.ep.outcome == 'success'
+        with:
+          name: sz-runner-bench-cheap-${{ matrix.film }}-${{ github.run_id }}
+          path: sz/ws/qc/bench/
+          retention-days: 30
+      - name: Bench, FULL final frames (light, mean, heavy), then mid2
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'full'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -euo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          left() { echo $(( DL - $(date +%s) + 120 )); }
+          F=$(jq -r '[.pick.light, .pick.mean, .pick.heavy] | map(tostring) | join(",")' "$D/count.json")
+          MEAN=$(jq -r .pick.mean "$D/count.json")
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage final --q "$FINAL_Q" --frames "$F" \
+            --counts "$D/count.json" --limit 7200 --deadline "$DL" --json "$D/final.json" || echo "final: exit $?"
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid2 --q "s=1.5&mb=4&mbmax=16" --frames "$MEAN" \
+            --limit 7200 --deadline "$DL" --json "$D/mid2.json" || echo "mid2: exit $?"
+      - name: Summary
+        if: always() && steps.ep.outcome == 'success'
+        working-directory: sz/ws
+        run: |
+          pkill -f -- '--enable-unsafe-swiftshader' || true
+          { echo "### ${{ matrix.film }}: s/frame"; node ../ours/ci/runner_bench.mjs --summary qc/bench/*.json; } \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.ep.outcome == 'success'
+        with:
+          name: sz-runner-bench-${{ matrix.film }}-${{ github.run_id }}
+          path: sz/ws/qc/bench/
+          retention-days: 30
