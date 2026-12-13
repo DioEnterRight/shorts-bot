@@ -57,6 +57,21 @@ def sha(path: Path) -> str:
     return h.hexdigest()[:16]
 
 
+FILM_SKIP = {"out", "audio", "refs", "node_modules"}
+
+
+def film_sha(ep: Path) -> str:
+    """One hash of everything that makes the picture: film.js, index.html, lines.json, timeline.json and every .js/.json module of the episode
+    (props/, sets/, cast/, lib/, world/, core/, kit/ …; not out/, audio/, refs/). A sack lives in props/: changing it reopens the gates too."""
+    h = hashlib.sha256()
+    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
+    mods = sorted(p for p in ep.rglob("*") if p.is_file() and p.suffix in (".js", ".mjs", ".json") and len(p.relative_to(ep).parts) > 1
+                  and p.relative_to(ep).parts[0] not in FILM_SKIP)
+    for p in top + mods:
+        h.update(p.relative_to(ep).as_posix().encode() + b"\0" + (p.read_bytes() if p.is_file() else b"missing") + b"\0")
+    return h.hexdigest()[:16]
+
+
 def load(path: Path, default=None):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -327,6 +342,19 @@ def key_times(ep: Path) -> list[float]:
     return out
 
 
+def method_body(src: str, name: str) -> str | None:
+    """The body of `name(t) { … }` in film.js (brace matched), or None."""
+    m = re.search(rf"\b{name}\s*\(\s*t\s*\)\s*\{{", src) or re.search(rf"\b{name}\s*:\s*(?:\(?\s*t\s*\)?)\s*=>\s*\{{", src)
+    if not m:
+        return None
+    i, d = m.end(), 1
+    for j in range(i, len(src)):
+        d += {"{": 1, "}": -1}.get(src[j], 0)
+        if d == 0:
+            return src[i:j]
+    return src[i:]
+
+
 def stage_animatic(ep: Path, R: Report):
     S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
     qc = ws_root(ep) / "qc" / slug
@@ -334,6 +362,16 @@ def stage_animatic(ep: Path, R: Report):
     film = (ep / "film.js").read_text(encoding="utf-8") if (ep / "film.js").exists() else ""
     direct_sit = re.findall(r"\bR6\.sit\(", film)
     R.add(S, "seats via sitOn", not direct_sit, f"{len(direct_sit)} direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)" if direct_sit else "no direct R6.sit")
+    # acting.js give/drink blend from the base pose for u < .04: called right after A.hold, u = 0 drops the arm to rest for a frame (the prop falls). Clamp u ≥ .04.
+    drop = re.findall(r"\bA\.(?:give|drink)\(\s*(?!Math\.max\(\s*\.0?4)", film)
+    R.add(S, "hold → give without a dropped frame", not drop, f"{len(drop)} A.give/A.drink calls start at u = 0 (the arm drops to rest for one frame): pass Math.max(.04, u)" if drop else "give/drink start at u ≥ .04")
+    cm = method_body(film, "contacts")
+    loose = [float(x) for x in re.findall(r"max\s*:\s*([0-9]*\.?[0-9]+)", cm)] if cm else []
+    carries = bool(re.search(r"\bST\.track\(|\bA\.inHand\(", film))
+    R.add(S, "contacts at the grip", (not carries or bool(cm)) and all(x <= .05 for x in loose),
+          ("no contacts(t) although props are carried (ST.track / A.inHand): list hand ↔ grip with max ≤ .01 (trk.contacts(t))" if carries and not cm else
+           f"contacts tolerances {loose}: the pack allows 1 cm (hand ↔ handle) to 5 mm (impact); max > .05 m hides an unheld prop" if any(x > .05 for x in loose) else
+           f"contacts max {max(loose)} m" if loose else "contacts from trk.contacts (1 cm)" if cm and "trk.contacts" in cm else "no carried props"))
     shutil.rmtree(qc / "stagecheck", ignore_errors=True)
     shutil.rmtree(qc / "key", ignore_errors=True)
     rc, out = node(ep, str(HERE / "stagecheck.mjs"), page, "--json", f"qc/{slug}/stagecheck.json", "--stills", f"qc/{slug}/stagecheck")
@@ -384,10 +422,19 @@ def stage_animatic(ep: Path, R: Report):
 
 def checker(ep: Path, stage: str, R: Report):
     v = load(ws_root(ep) / "qc" / ep.name / f"checker_{stage}.json", None)
-    fresh = bool(v and v.get("film_sha") == sha(ep / "film.js"))
+    fresh = bool(v and v.get("film_sha") == film_sha(ep))
+    src = f" [checker: {v.get('source', 'unknown')}]" if v else ""
     R.add(stage, "independent checker", bool(v and fresh and v.get("pass") is True and not v.get("findings")),
-          ("pass, " if v and v.get("pass") else "findings: " + "; ".join(str(f) for f in (v or {}).get("findings", [])[:4]) + " ") + ("" if fresh else "(not run for this film.js: sz_rules.py <ep> review --for " + stage + ")") if v else f"not run: sz_rules.py <ep> review --for {stage}",
+          (("pass" if v.get("pass") else "findings: " + "; ".join(str(f) for f in v.get("findings", [])[:4])) + ("" if fresh else " (not run for this film: sz_rules.py <ep> review --for " + stage + ")") + src) if v else f"not run: sz_rules.py <ep> review --for {stage}",
           f"qc/{ep.name}/checker_{stage}.json")
+
+
+def checker_prompt(packet: Path) -> str:
+    """The checker's whole instruction: it gets the packet path and nothing about how the film was made."""
+    return ("You are the independent checker of a Segment Zero style Short (sz-visual habit 9). You did not make it. Open every image file listed in "
+            f"{packet} with the Read tool, read the sentences, then answer every question with specifics (times, names). "
+            "A finding is anything a viewer would read as a mistake. Reply with ONLY a JSON object: "
+            '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": ["<time> <what> <fix>", ...]}. pass is true only with no findings.')
 
 
 def review(ep: Path, stage: str, verdict: str | None = None) -> int:
@@ -412,20 +459,17 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
             files.append(str(mute))
     qs = QUESTIONS_FINAL if stage == "final" else QUESTIONS
     lines, _ = lines_of(ep)
-    packet = {"episode": slug, "stage": stage, "film_sha": sha(ep / "film.js"), "files": files, "questions": qs,
+    packet = {"episode": slug, "stage": stage, "film_sha": film_sha(ep), "files": files, "questions": qs,
               "lines": [{"id": x["id"], "text": x.get("text"), "shows": x.get("shows")} for x in lines],
               "checklist": str(root.parent / "pack" / "plugin" / "skills" / "sz-visual" / "references" / "notes-checklist.md")}
     (pk / "packet.json").write_text(json.dumps(packet, indent=1), encoding="utf-8")
-    prompt = ("You are the independent checker of a Segment Zero style Short (sz-visual habit 9). You did not make it. Open every image file listed in "
-              f"{pk / 'packet.json'} with the Read tool, read the sentences, then answer every question with specifics (times, names). "
-              "A finding is anything a viewer would read as a mistake. Reply with ONLY a JSON object: "
-              '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": ["<time> <what> <fix>", ...]}. pass is true only with no findings.')
+    prompt = checker_prompt(pk / "packet.json")
     cmd = os.environ.get("SZ_CHECKER_CMD")
-    if verdict:   # the answer of a checker run outside this tool (a separate agent that read the same packet)
-        txt = Path(verdict).read_text(encoding="utf-8")
+    if verdict:   # the raw answer of a checker run outside this tool (a separate agent given only packet.json); the gate row names this source
+        txt, source = Path(verdict).read_text(encoding="utf-8"), f"verdict file {Path(verdict).name} (outside agent, packet only)"
     elif cmd:
         p = subprocess.run([*cmd.split(), str(pk / "packet.json")], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
-        txt = p.stdout
+        txt, source = p.stdout, f"SZ_CHECKER_CMD {cmd.split()[0]}"
     else:
         sys.path.insert(0, str(HERE.parents[2]))
         try:
@@ -433,10 +477,18 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
         except ImportError:
             print("no checker: set SZ_CHECKER_CMD or run inside shorts-bot (pipeline.brain)")
             return 1
-        txt = brain.call_claude(prompt, tools="Read", max_turns=30, cwd=str(root))
+        free0 = brain.USED.get("free", 0)
+        try:
+            txt, source = brain.call_claude(prompt, tools="Read", max_turns=30, cwd=str(root)), "pipeline.brain call_claude (Read only)"
+        except RuntimeError as e:
+            print(f"checker not run: {e}")
+            return 1
+        if brain.USED.get("free", 0) > free0:   # Claude was unavailable and a text-only free model answered: it saw no image, so it cannot pass anything
+            txt, source = json.dumps({"pass": False, "findings": ["checker not run: Claude was unavailable and the text-only fallback cannot read the stills"]}), "pipeline.brain fallback (rejected)"
+    (qc / f"checker_{stage}_raw.txt").write_text(txt or "", encoding="utf-8")   # the checker's own words, kept as they came
     m = re.search(r"\{.*\}", txt or "", re.DOTALL)
     v = json.loads(m.group(0)) if m else {"pass": False, "findings": ["checker gave no JSON"]}
-    v["film_sha"], v["at"], v["questions"] = packet["film_sha"], now(), qs
+    v["film_sha"], v["at"], v["questions"], v["source"], v["raw"] = packet["film_sha"], now(), qs, source, f"qc/{slug}/checker_{stage}_raw.txt"
     (qc / f"checker_{stage}.json").write_text(json.dumps(v, indent=1), encoding="utf-8")
     print(json.dumps({k: v[k] for k in ("pass", "findings") if k in v}, indent=1))
     return 0 if v.get("pass") and not v.get("findings") else 1
@@ -470,8 +522,8 @@ def lock_stills(ep: Path, out_dir: str) -> int:
 
 def gate_b_ok(ep: Path) -> tuple[bool, str]:
     an = status_get(ep, "Animatic") or ""
-    if f"film.js {sha(ep / 'film.js')}" not in an:
-        return False, "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)"
+    if f"film {film_sha(ep)}" not in an:
+        return False, "the animatic stage has not passed for the current film (film.js and its modules) (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)"
     rec = status_get(ep, "Gate B")
     if not rec or "pass" not in rec:
         return False, "no Gate B record: the hook must pass first (sz_rules.py <ep> --upto hook)"
@@ -577,11 +629,12 @@ RUN = {"story": stage_story, "voice": stage_voice, "look": stage_look, "animatic
 def gate_records(ep: Path, R: Report, stage: str):
     ran = {r["stage"] for r in R.rows}
     if stage == "animatic" and "animatic" in ran and R.stage_ok("animatic"):
-        status_line(ep, "Animatic", f"auto-pass {now()} (sz_rules animatic; film.js {sha(ep / 'film.js')})")
+        v = load(ws_root(ep) / "qc" / ep.name / "checker_animatic.json", {}) or {}
+        status_line(ep, "Animatic", f"auto-pass {now()} (sz_rules animatic; film {film_sha(ep)}; checker: {v.get('source', 'unknown')})")
     if stage == "voice" and {"story", "voice"} <= ran and R.stage_ok("story") and R.stage_ok("voice"):
         status_line(ep, "Gate A", f"auto-pass {now()} (sz_rules story+voice; lines.json {sha(ep / 'lines.json')}, timeline.json {sha(ep / 'timeline.json')})")
     if stage == "hook" and {"animatic", "hook"} <= ran and R.stage_ok("hook") and R.stage_ok("animatic") and lock_stills(ep, f"episodes/{ep.name}/out/hook_lock") == 0:
-        status_line(ep, "Gate B", f"auto-pass {now()} (sz_rules animatic+hook; film.js {sha(ep / 'film.js')}, hook.mp4 {sha(ep / 'out' / 'hook.mp4')})")
+        status_line(ep, "Gate B", f"auto-pass {now()} (sz_rules animatic+hook; film {film_sha(ep)}, hook.mp4 {sha(ep / 'out' / 'hook.mp4')})")
     if stage == "final" and "final" in ran and R.stage_ok("final"):
         status_line(ep, "Gate C", f"auto-pass {now()} (sz_rules final; final.mp4 {sha(ep / 'out' / 'final.mp4')})")
 

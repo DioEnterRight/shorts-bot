@@ -9,15 +9,15 @@
   },
   {
    "id": "l2",
-   "text": "He handed it to the fireman."
+   "text": "He handed it to the nurse."
   },
   {
    "id": "l3",
-   "text": "The fireman set it on the second crate."
+   "text": "The nurse set it on the second crate."
   },
   {
    "id": "l4",
-   "text": "Then he sat down on the stool."
+   "text": "Then she sat down on the stool."
   }
  ],
  "words": [
@@ -114,7 +114,7 @@
   },
   {
    "i": 13,
-   "w": "fireman",
+   "w": "nurse",
    "t0": 3.85,
    "t1": 4.075,
    "line": "l2"
@@ -128,7 +128,7 @@
   },
   {
    "i": 15,
-   "w": "fireman",
+   "w": "nurse",
    "t0": 4.4,
    "t1": 4.58,
    "line": "l3"
@@ -184,7 +184,7 @@
   },
   {
    "i": 23,
-   "w": "he",
+   "w": "she",
    "t0": 6.129,
    "t1": 6.334,
    "line": "l4"

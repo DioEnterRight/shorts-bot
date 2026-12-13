@@ -18,6 +18,8 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 
 // ?scene=van: a mail sack is thrown out of the mail van's doorway onto the ground (declared free). With the door open it passes the doorway;
 // with ?bad=closed the door stays shut and the sack goes through it: the check must fail 'through' (the owner's "there was no open door").
+// ?bad=farhand (kitchen): the clerk carries the parcel in the hand away from the camera: it must fail 'hidden-hand'.
+// ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
   const van = await MV.build(ctx, { parent: ctx.scene, sacks: 12 }); van.group.position.set(0, L.RAIL_TOP, 0); TR.track(ctx, { x0: -14, x1: 14, ballast: true });
@@ -27,7 +29,7 @@ async function vanScene(ctx, bad) {
   const sack = van.sacks[8], W = v => van.group.localToWorld(v.clone());
   const start = sack.getWorldPosition(new THREE.Vector3()), door = W(van.anchors.doorSill).add(new THREE.Vector3(0, .55, .05)), land = W(van.anchors.doorSill).add(new THREE.Vector3(.3, 0, 1.6)).setY(0);
   const camAt = t => [ ...W(new THREE.Vector3(1.2 - t * .15, 1.6, 7.5)).toArray(), ...W(new THREE.Vector3(1.2, 1.4, 1)).toArray(), 46 ];
-  return { dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5, free: [{ match: 'mail sack 9', t0: 2.0, t1: 3.4, why: 'fixture: thrown out of the doorway' }] },
+  return { dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5, free: bad === 'nofree' ? [] : [{ match: 'mail sack 9', t0: 2.0, t1: 3.4, why: 'fixture: thrown out of the doorway' }] },
     update(ts, tc) { const t = tc; place(ctx, camAt(ts)); van.set({ door: bad === 'closed' ? 0 : ss(seg(t, .4, 1.4)) });
       const up = start.clone().add(new THREE.Vector3(0, .75, 0)), u = seg(t, 2.0, 3.2);   // lifted clear of the other sacks, then out through the doorway
       const p = u < .25 ? start.clone().lerp(up, ss(u / .25)) : u < .5 ? up.clone().lerp(door, ss((u - .25) / .25)) : door.clone().lerp(land, (u - .5) * 2).add(new THREE.Vector3(0, .6 * Math.sin(Math.PI * (u - .5) * 2), 0));
@@ -40,17 +42,20 @@ export async function build(ctx) {
   ctx.setRange(.1, 400);
   const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
   const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);
+  const turn = (y0, y1, u) => y0 + ((((y1 - y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * u;   // the short way round
   // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
-  crate1.position.copy(at(1.45, 0, -.85)); crate2.position.copy(at(1.0, 0, .75)); ctx.scene.add(crate1, crate2);
-  const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.85, 0, .2)); if (bad !== 'sit') ctx.scene.add(st.group);
+  crate1.position.copy(at(.8, 0, -.55)); crate2.position.copy(at(.8, 0, .45)); ctx.scene.add(crate1, crate2);
+  const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
   const parcel = box(.34, .22, .26, '#c9a46a', 'parcel'); ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
-  const pA = at(1.0, 0, -.4), pB = at(1.6, 0, .2), pC = at(-2.0, 0, -1.4);
+  const pA = at(1.2, 0, -.55), pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
-  // the parcel's life: on crate 1 → A's right hand (1.1 s) → B's right hand (3.0 s) → on crate 2 (4.5 s)
-  const keys = [{ t: 0, rest: at(1.45, .62, -.85) }, { t: 1.1, hand: [a, 'R'] }, { t: 3.0, hand: [b, 'R'] }, { t: 4.5, rest: at(1.0, .62, .75) }];
+  // the parcel's life: on crate 1 → A's right hand (1.1 s) → B's left hand (3.0 s) → on crate 2 (4.5 s). Each holds it in the hand on the camera side (ST.camSide):
+  // a prop in the far hand is drawn behind the body and reads as hanging in the air ('hidden-hand')
+  const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
+  const keys = [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }];
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name) });
   const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
@@ -65,25 +70,25 @@ export async function build(ctx) {
       // A: takes the parcel (0.7–1.5 s, closes the hand at 1.1), holds it, gives it to B (2.6–3.4 s, lets go at 3.0)
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = yawTo(pA, crate1.position) + (yawTo(pA, pB) - yawTo(pA, crate1.position)) * ss(seg(t, 1.6, 2.4));   // turns from the crate to B over 0.8 s
+      const yA = turn(yawTo(pA, crate1.position), yawTo(pA, pB), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
-      const r1 = trk.reach(Math.min(t, 1.05)) || at(1.45, .72, -.85);
-      if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: at(1.45, .72, -.85), side: 'R' }));
-      else if (t < 2.6) SA = A.over(SA, A.hold({ side: 'R' }));
-      else SA = A.over(SA, A.give(seg(t, 2.6, 3.4), { to: mid, side: 'R' }));
+            if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: at(.8, .72, -.55), side: sA }));
+      else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
+      else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
       a.draw(SA, { t });
       // B: takes the parcel from A (2.6–3.4 s), holds it, puts it on crate 2 (4.1–4.9 s, lets go at 4.5), sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
-      const yB = yawTo(pB, at(-2.6, 0, .1));
+      const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.4, 3.8))) : turn(yP, yC, ss(seg(t, 4.7, 5.0)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
-      if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: 'R' }));
-      else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: 'R' }));
-      else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(seg(t, 4.1, 4.9), { to: at(1.0, .72, .75), side: 'R' }));
-      if (t >= 5.0) { const sit = bad === 'sit' ? R6.sit(b.G, pB.toArray(), yB, .46) : ST.sitOn(b.G, sitAt, yB, { groundY: pB.y }); SB = R6.mixS(SB, sit, ss(seg(t, 5.0, 5.6))); }
+      if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
+      else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
+      else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: at(.8, .72, .45), side: sB }));
+      if (t >= 5.0) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.0, 5.8), { groundY: pB.y });
       b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
-      if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(1.45, .62, -.85).lerp(at(1.0, .62, .75), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
+      if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
       if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
       cup.position.copy(at(.3, 0, -.25)); cup.visible = (bad === 'pop' && t >= 2.0) || (bad === 'cutpop' && t >= cutT);
     },

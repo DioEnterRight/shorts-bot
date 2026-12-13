@@ -11,6 +11,8 @@
 //   float        a standing figure's feet are off every surface for more than 0.4 s
 //   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
 //   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
+//   hidden-hand  a prop is held off every surface by a hand the puppet draws behind its own body: the viewer sees a box hanging in the air
+//                (the far arm of a cast/figure.js puppet is drawn behind the body; carry on the camera side or in both hands)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
@@ -143,7 +145,10 @@ async function pageInit() {
       const head = c[0].position.clone(), hipL = sh[2][0], kneeL = sh[2][1], ankL = sh[3][1], hipR = sh[6][0], kneeR = sh[6][1], ankR = sh[7][1];
       const palmL = c[13].visible ? c[13].position.clone() : sh[1][1], palmR = c[14].visible ? c[14].position.clone() : sh[5][1];
       const pel = hipL.clone().add(hipR).multiplyScalar(.5); F.pel = pel.toArray(); F.head = head.toArray();
-      if (ex) { palms.push(palmL, palmR);
+      if (ex) { const cp0 = V().setFromMatrixPosition(cam.matrixWorld), cf0 = V().set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), dz = q => q.clone().sub(cp0).dot(cf0);
+        // cast/figure.js draws an arm behind the body when its elbow-hand midpoint is > 3 cm deeper than the body (its 'back' list): that hand and what it holds are covered
+        const zMid = dz(c[1].position), behind = (el, ha) => (dz(el) + dz(ha)) / 2 > zMid + .03;
+        palms.push({ p: palmL, hid: behind(sh[0][1], sh[1][1]) }, { p: palmR, hid: behind(sh[4][1], sh[5][1]) });
         const dn = q => { const h = castRay(q.clone().add(V().set(0, .02, 0)), DOWN, 6, null); return h ? h.distance - .02 : 99; };
         F.dP = dn(pel); F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
         const fp = inFramePt(head) || inFramePt(pel); F.fr = fp; F.inF = !!fp;
@@ -152,7 +157,7 @@ async function pageInit() {
       row.F.push(F); });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
     items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
-      let hd = 99; for (const p of palms) hd = Math.min(hd, bx.distanceToPoint(p)); I.hd = hd;
+      let hd = 99, hh = false; for (const q of palms) { const d = bx.distanceToPoint(q.p); if (d < hd) { hd = d; hh = q.hid; } } I.hd = hd; I.hh = hh;
       const h = castRay(V().set(c.x, bx.min.y + .02, c.z), DOWN, 6, skip); I.gap = h ? h.distance - .02 : 99;
       if (I.inF) I.occ = occluded(c, skip);
       const pi = prev && prev.I[i]; if (!cutBetween && pi && pi.v && pi.c) I.thr = through(new THREE.Vector3(...pi.c), c, skip); });
@@ -199,6 +204,7 @@ rows.forEach((r, k) => { if (k > 0) { const s = sig(r); if (skipAt[k] || jac(s, 
 const shot = []; let sid = 0; rows.forEach((r, k) => { if (cutAt[k]) sid++; shot.push(sid); });
 const out = [];
 const add = (rule, t, who, msg) => out.push({ rule, t: +t.toFixed(2), who, msg });
+const HAND = .15;
 const smallIdx = info.items.map((x, i) => i).filter(i => rows.some(r => r.I[i].v && r.I[i].d < 3.5));
 const moved = new Set(); for (const i of smallIdx) { let first = null; for (const r of rows) { const I = r.I[i]; if (!I.v || !I.c) continue; if (!first) first = I.c; else if (sub3(first, I.c) > .05) { moved.add(i); break; } } }
 // vehicles: big objects that move; a prop moving with one rides along (not self-moving, not through)
@@ -269,16 +275,19 @@ for (let i = 0; i < info.figs.length; i++) {
   span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
 }
 for (const i of smallIdx) {
-  const it = info.items[i]; if (it.fx) continue; const nm = it.name, mvK = [], flK = [], thK = [];
+  const it = info.items[i]; if (it.fx) continue; const nm = it.name, mvK = [], flK = [], thK = [], hhK = [];
   rows.forEach((r, k) => { const I = r.I[i]; if (!I.v || !I.c || k === 0 || cutAt[k]) return; const P = rows[k - 1].I[i]; if (!P.v || !P.c) return;
     const vm0 = vehMove(k).some(v => v && Math.hypot(I.c[0] - P.c[0] - v[0], I.c[1] - P.c[1] - v[1], I.c[2] - P.c[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
     if (I.thr && !vm0 && (I.inF || P.inF)) thK.push(k); if (!I.inF || I.occ) return;
     const d = [I.c[0] - P.c[0], I.c[1] - P.c[1], I.c[2] - P.c[2]], sp = Math.hypot(...d) / dt;
     const vm = vehMove(k).some(v => v && Math.hypot(d[0] - v[0], d[1] - v[1], d[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
-    if (sp > .2 && !vm && !it.nested && I.hd > .35 && (P.hd ?? 99) > .35 && !allowed(ST.free, nm, r.t)) mvK.push(k);
+    // a nested prop (a sack inside the van) is checked like any other: mechanisms (doors, wheels, rods) are already left out by name. HAND = .15 m from the prop's box
+    if (sp > .2 && !vm && I.hd > HAND && (P.hd ?? 99) > HAND && !allowed(ST.free, nm, r.t)) mvK.push(k);
+    if (I.hd <= HAND && I.hh && I.gap > .08 && I.gap < 90) hhK.push(k);
     if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
+  span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand drawn behind the body (the far arm): it reads as hanging in the air. Carry it in the hand on the camera side, in both hands, or turn the holder`);
   span('floating', nm, flK, s => `rests ${rows[s].I[i].gap.toFixed(2)} m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown)`);
   span('through', nm, thK, s => `passes through solid geometry (${rows[s].I[i].thr.trim()}): bring it out through an open door or opening`);
 }

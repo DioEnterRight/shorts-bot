@@ -130,11 +130,12 @@ def test_gate_lines_are_written_only_by_the_tool(tmp_path):
     ok, why = R.gate_b_ok(ep)
     assert not ok and "animatic" in why                    # the whole film must pass the animatic stage for the current film.js
     (ep / "film.js").write_text("// film", encoding="utf-8")
-    R.status_line(ep, "Animatic", f"auto-pass x (sz_rules animatic; film.js {R.sha(ep / 'film.js')})")
+    R.status_line(ep, "Animatic", f"auto-pass x (sz_rules animatic; film {R.film_sha(ep)})")
     ok, why = R.gate_b_ok(ep)
     assert not ok and "hook_lock" in why                   # a record alone is not enough: the lock stills must exist and match
-    (ep / "film.js").write_text("// film changed after Gate B", encoding="utf-8")
-    assert "animatic" in R.gate_b_ok(ep)[1]                # any change to film.js closes the gate until the animatic stage passes again
+    (ep / "props").mkdir(exist_ok=True)
+    (ep / "props" / "sack.js").write_text("// a prop module changed after Gate B", encoding="utf-8")
+    assert "animatic" in R.gate_b_ok(ep)[1]                # any change to film.js or a module (props/, sets/, cast/, lib/) closes the gate again
 
 
 def test_pipeline_gate_runs_the_rules_and_reports_failures(tmp_path):
@@ -154,3 +155,20 @@ def test_transcript_similarity_normalises_numbers_spacing_and_accepted_differenc
     sim, diffs = R.similarity(want, heard, [{"script": "mail", "heard": "male", "why": "ASR homophone; the take says mail"}])
     assert sim == 1.0 and not diffs
     assert R.similarity(want, heard, [{"script": "mail", "heard": "male"}])[1]   # an acceptance without a reason does not count
+
+
+def test_animatic_lints_loose_contacts_and_dropped_give(tmp_path, monkeypatch):
+    ep = episode(tmp_path, GOOD)
+    monkeypatch.setattr(R, "node", lambda *a, **k: (1, "STAGECHECK: skipped in this test"))
+    monkeypatch.setattr(R, "ff", lambda *a, **k: 1)
+    bad = ("const trk = ST.track(ctx, parcel, keys);\n  const api = { update(ts, tc) { SA = A.over(SA, A.give(seg(t, 2.8, 3.6), { to: mid })); },\n"
+           "    contacts(t) { this.update(t, t); return [{ name: 'hand', a: a.J.paR, b: pc, max: .2 }]; },\n  };\n")
+    (ep / "film.js").write_text(bad, encoding="utf-8")
+    r = rows(ep, "animatic")
+    assert not r["hold → give without a dropped frame"]["ok"] and not r["contacts at the grip"]["ok"]
+    good = bad.replace("A.give(seg(", "A.give(Math.max(.04, seg(").replace("), { to: mid }", ")), { to: mid }").replace("max: .2", "max: .01")
+    (ep / "film.js").write_text(good, encoding="utf-8")
+    r = rows(ep, "animatic")
+    assert r["hold → give without a dropped frame"]["ok"] and r["contacts at the grip"]["ok"], r["contacts at the grip"]
+    (ep / "film.js").write_text("const trk = ST.track(ctx, parcel, keys);\n", encoding="utf-8")
+    assert not rows(ep, "animatic")["contacts at the grip"]["ok"]      # carried props need contacts(t)
