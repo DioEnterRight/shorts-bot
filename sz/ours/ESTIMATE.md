@@ -6,11 +6,11 @@
 
 | step | light Short (35–45 s, 1–2 places, ≤ 4 figures, catalog models) | heavy Short (45–60 s, 2–3 places, new models, a crowd) |
 |---|---|---|
-| story + voice + transcript check | 10–20 min [A] (voice ~1 min, faster-whisper small.en ~1–2 min on CPU [A]) | same |
+| story + voice + transcript check | 10–20 min [A] (transcript check 7.5 s for a 40 s take, faster-whisper base.en on the PC CPU [M]) | same |
 | look targets (pack-only route) | < 1 min [M: look-auto is a file copy] | same |
 | build `film.js` (Claude) | 1.5–3 h [A; the train-robbery session built 4 shots in ~4 h without the rules, M below] | 4–8 h [A] incl. 1–3 new models |
 | staging check (`stagecheck.mjs`) per run | 40 s for 12.5 s of film (town-square) [M], ~4.6 min for 38.7 s (train-robbery, 7 figures, 67 objects) [M] | ~2–3 min per 17 s with 19 figures (golden-spike) [M] → 6–10 min per 50 s [D] |
-| other animatic checks (framecheck, camcheck, holes, key stills, lookcheck) | see `sz_rules` timing below | same |
+| whole animatic stage (`sz_rules --stage animatic`: staging check, framecheck, camcheck, holes + key stills at 14 sentences, lookcheck, grid) | **12 min** for the 38.7 s train-robbery on the PC [M] | ~15–20 min per 50 s [D] |
 | fix rounds (≤ 3 per stage, sz-visual habit 3) | 1–3 extra check runs [A] | 2–3 [A] |
 | independent checker (3 calls: animatic, hook, final) | 10–20 min [A] | same |
 | hook render, final quality, ~3 s | PC GTX 1650: 1.8–6.1 s/frame → 3–9 min [M: LEDGER 2026-12-13 train-robbery] | same |
