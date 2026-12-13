@@ -1,0 +1,24 @@
+# Segment Zero rules packet (for the bot's own prompt: the bot's Claude never loads the skills)
+
+Paste this block into any prompt that writes a Segment Zero episode (`lines.json`, `design.md`, `film.js`). The gate
+`sz/ours/tools/sz_rules.py` checks every line; a failing rule stops the video.
+
+<!-- packet:sz-rules -->
+STORY (lines.json, design.md)
+- First words: never a year, "In", "Did you know" or a question. No years or personal names in the voice. No [tags].
+- Every line has "shows": the figure/object names that prove the sentence on screen on its words (the names you give obj.name or the cast).
+- Top level: "plant": {line, object} in the first third of the film, "payoff": {line, object} (same object), "twist": line at 60-80 %. At most 5 s after the payoff.
+- design.md has a needs list: for every action the source, the OPENING it passes through (and when it opens), the surface it ends on, the seat under every sitting figure, the door of every entrance, the hand holding each prop.
+VOICE: 230-250 wpm; transcript of vo.wav must match lines.json at >= 0.99.
+FILM (film.js, built from the pack engine; import './lib/staging.js' as ST)
+- One continuous camera. A hard cut only where the place or the time changes (at most 2), listed in cuts with why; a time jump says so ("days later") or skip: true.
+- Everyone at a place is in the first 1.5 s of that place, or walks in on screen. Never reveal people by a cut.
+- Props: ST.track(ctx, obj, [{t, rest}, {t, hand: [puppet, 'R']}, ..., {t, rest}]) - always on a surface, in a hand, or passing hand to hand. Pose the holder toward ST.track.reach(t) (A.take / A.give). Never set a prop's position or visibility in view.
+- Things come out of a container through an open opening: the door/hatch is a modelled part that opens first (ST.doorGate).
+- Sitting: ST.sitOn(G, seatObject, yaw) only (a chair, stool, bench, crate, sack). Never R6.sit.
+- Feet on surfaces; no body or prop through a wall, a closed door, a vehicle or a table.
+- api: subjects(t), contacts(t), cuts, noDof, staging { enters, pops, free, air } (each exception with why). Name every prop (obj.name).
+- Missing model: build it (moving/opening parts = a three.js module copied from the closest catalog module; complex static = Blender GLB); never fake an action without its object.
+SOUND: a real track cut to the story (music_plan.json: downbeat on the hook's key word, ~1.4 s hole under the twist, final hit on the last word); ~1 cue per second, >= 3 in the first 5 s; mix -14 LUFS, true peak <= -2 dBTP.
+ORDER: story -> voice -> look -> animatic -> hook (final quality, Gate B) -> full film -> sound -> final (Gate C) -> publish (thumbnail, UPLOAD.md, meta.json). Gates are written only by sz_rules.py.
+<!-- /packet:sz-rules -->

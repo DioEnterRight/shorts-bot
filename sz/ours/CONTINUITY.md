@@ -1,0 +1,73 @@
+# Cons & Coins on the Segment Zero engine: every rule, every video
+
+The pack's skills (`sz/pack/plugin/skills/sz-*`) are the standard. This file adds what the first Short (train-robbery,
+2026-12-13) showed is needed on top, and the gate that makes every rule a machine check. **Nothing reaches a render,
+the user or the bot's Post without `sz/ours/tools/sz_rules.py` passing the stage before it.** The bot's Claude never sees
+the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PACKET.md` carry the rules into the pipeline.
+
+## 1. The order (one command per stage; it stops at the first failing rule)
+
+| stage | what must exist | gate | command (from the repo root) |
+|---|---|---|---|
+| story | `design.md`, `lines.json` with `shows` per line, `plant`, `payoff` (and `twist`) | Gate A (with voice) | `python sz/ours/tools/sz_rules.py sz/ws/episodes/<slug> --upto story` |
+| voice | `audio/vo.wav`, `timeline.json` at 230–250 wpm, `audio/transcript_check.json` ≥ 0.99 | Gate A | `… transcribe` then `… --upto voice` |
+| look | `refs/` style anchor + `REVIEW.md`; without an image tool: `… look-auto` (pack-only route, said honestly) | pack `gate.mjs` | `… --upto look` |
+| animatic | `film.js` with `subjects(t)`, `contacts(t)`, `cuts`, `staging`; built with `lib/staging.js` | staging check, proofs, one camera, framecheck, camcheck, holes, lookcheck, independent checker | `… review --for animatic` then `… --upto animatic` |
+| hook | `out/hook.mp4` in final quality (`render_hook.sh`), `audio/mix_hook.wav` | **Gate B** (+ hook lock stills) | `bash sz/ours/tools/render_hook.sh <slug> <s>`, `… review --for hook`, `… --upto hook` |
+| full film | refused without Gate B and an unchanged hook | `--assert gate-b` (built into `render_chunks.sh`) | `bash sz/ours/tools/render_chunks.sh <slug>` |
+| sound | `audio/music_plan.json` (a real track cut to the story), `audio/events.json`, `audio/mix.wav` | loudness, density, plan | `… --stage sound` (built into `finish_episode.py`) |
+| final | `out/final.mp4` | **Gate C**: format, −14 LUFS, no dark stretch, no glitch, hook unchanged, checker incl. mute test | built into `finish_episode.py` |
+| publish | `out/thumb.png`, `UPLOAD.md` filled, `meta.json` = the winner | package | built into `finish_episode.py` |
+
+Gate lines in `STATUS.md` are written **only** by `sz_rules.py`, as `auto-pass` with the hashes it checked. Never type
+"approved" to open a gate. A failing rule is fixed and the stage is run again, at most 3 rounds (sz-visual habit 3); what
+still fails is reported as open, never hidden.
+
+## 2. Staging and continuity (the train-robbery notes, now `tools/stagecheck.mjs`)
+
+| owner's note | rule | check |
+|---|---|---|
+| "two people at the signal, then suddenly four" | everyone at a place is in the establishing frame (first 1.5 s), or walks in on screen; a reverse-angle cut never reveals people who stood there unseen | `reveal`, `same-place-cut` |
+| "the sacks appeared from the air in a second" | a prop comes out of a container or vehicle **through an opening that is open** (a door slides open first, `lib/staging.js doorGate`); it is always on a surface, in a hand, or moving from one hand to the next (`track`) | `pop`, `cut-pop`, `teleport`, `self-moving`, `through` |
+| "there was no open train door" | the opening is a modelled, animated part (a sliding door, a hatch, a lid) | `through`, independent checker Q2 |
+| "it vanished from their hand and was placed" | putting down = the hand lowers the prop onto the surface, then opens (`track` hand → rest) | `pop`, `teleport`, `floating` |
+| "they sat but there was no chair" | sitting only through `sitOn(G, seat)`: no seat object → it throws. Never `R6.sit` directly | `sit-on-air`, film lint |
+| (same class) | feet on a surface, no body or prop through solids, no prop at rest in the air | `float`, `through`, `floating` |
+
+Declared exceptions (`staging: { enters, pops, free, air }`) need a `why` each; the report prints them.
+
+## 3. The needs list (write it in `design.md` before building)
+
+For **every action** in the script, name the thing that makes it physically possible: the source (a container, a
+vehicle, a shelf), the **opening** it passes through (door, hatch, lid, window) and its open time, the **surface** it ends
+on, the **seat** under every sitting figure, the **door** every entrance uses, and the **hand** that holds each prop at
+every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. A missing one is **built, never faked**:
+
+- Anything that moves, opens or carries text: a three.js module copied from the closest catalog module, in the episode's
+  `props/` or `sets/` (pack `assets.md` §8: code is the default). Example: a mail van = a copy of `props/coach.js` with a
+  sliding side door as its own part (`set({ door })`) and sacks inside.
+- A one-off complex **static** model: Blender (headless `bpy`, or the Blender MCP), exported as GLB, recoloured with the
+  kit's materials in a module wrapper (pack `assets.md` §8). Blender never renders the film.
+- Seats in the catalog: `props/guard_post.js stool`, `props/office_chair.js`, the kitchen's and the board room's chairs;
+  a crate or a sack works as a seat when the shot says so.
+
+## 4. The skipped steps of train-robbery, now enforced
+
+| skipped | now |
+|---|---|
+| look targets before building | `look` stage (pack `gate.mjs`); `look-auto` records the pack-only route honestly when no image tool runs |
+| twist object planted in the first third | `plant` in `lines.json`; `voice` (timing) and `animatic` (on screen) stages |
+| one continuous camera | `same-place-cut` + at most 2 cuts, and only at a change of place or time |
+| framecheck, holes, lookcheck, grid, notes checklist | `animatic` stage runs each; grid + notes go to the independent checker |
+| transcript ≥ 0.99, pace 230–250 wpm | `voice` stage (`transcribe` uses faster-whisper, `sz/ours/requirements-sz.txt`) |
+| music cut to the story | `sound` stage: `music_plan.json` with a real track, downbeat on the key word, hole under the twist, final hit on the last word |
+| Gates A/B/C and the hook-only render first | gate lines by the tool; the full render refuses without Gate B |
+| thumbnail and `UPLOAD.md` | `publish` stage |
+| picture proves narration | `shows` for every line, each in the frame on ≥ 50 % of its words (`not-shown`) |
+
+## 5. Tests
+
+- `python -m pytest -q tests/test_sz_rules.py` (offline rules).
+- `bash sz/ours/tests/stage_fixture.sh` (browser): the fixture passes clean and fails each planted mistake (CI: `sz-stagecheck.yml`).
+- `node ../ours/tools/stagecheck.mjs episodes/train-robbery/index.html` (from `sz/ws`) must keep failing on the 2026-12-13
+  version: it is the regression record of the owner's notes.

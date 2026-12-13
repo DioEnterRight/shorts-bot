@@ -4,6 +4,8 @@
 set -euo pipefail
 SLUG=$1; CH=${2:-3}; cd "$(dirname "$0")/../../ws"
 EP=episodes/$SLUG; OUT=$EP/out/chunks; mkdir -p "$OUT"
+# the full film renders only after Gate B: the hook passed every rule and is unchanged since (sz_rules.py)
+python ../ours/tools/sz_rules.py "$EP" --assert gate-b || { echo "full render refused: Gate B is closed (sz_rules.py $EP --upto hook)"; exit 1; }
 DUR=$(node -e "const t=require('./$EP/timeline.json'); console.log(t.film_dur ?? (t.words.at(-1).t1 + .2))")
 N=$(python -c "import math;print(math.ceil($DUR/$CH))")
 LIST=()

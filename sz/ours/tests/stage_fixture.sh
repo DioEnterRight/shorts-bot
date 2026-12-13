@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Regression test of tools/stagecheck.mjs: the staging fixture must pass clean and fail each planted mistake with its rule.
+#   bash sz/ours/tests/stage_fixture.sh [mode …]      (default: every mode; needs the workspace sz/ws from sz/ours/setup_ws.sh)
+set -uo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$HERE/../../ws"
+EP=episodes/stage-fixture
+[ -f "$EP/main.js" ] || node tools/new-episode.mjs stage-fixture --with sets/kitchen.js,props/guard_post.js >/dev/null
+cp "$HERE/stage_fixture/film.js" "$HERE/stage_fixture/timeline.json" "$EP/"
+node ../ours/tools/add-ours.mjs stage-fixture --force >/dev/null
+declare -A RULE=([clean]=pass [pop]=pop [cutpop]=cut-pop [reveal]=reveal [sit]=sit-on-air [float]=float [selfmove]=self-moving [floating]=floating [through]=through [teleport]=teleport)
+MODES=("$@"); [ ${#MODES[@]} -eq 0 ] && MODES=(clean pop cutpop reveal sit float selfmove floating through teleport)
+mkdir -p qc/stage-fixture; bad=0
+for m in "${MODES[@]}"; do
+  q="s=.25"; [ "$m" != clean ] && q="s=.25&bad=$m"
+  node ../ours/tools/stagecheck.mjs "$EP/index.html" --q "$q" > "qc/stage-fixture/$m.log" 2>&1; rc=$?
+  if [ "$m" = clean ]; then ok=$([ $rc -eq 0 ] && grep -q "STAGECHECK: pass" "qc/stage-fixture/$m.log" && echo 1 || echo 0)
+  else ok=$([ $rc -ne 0 ] && grep -q "^FAIL ${RULE[$m]} " "qc/stage-fixture/$m.log" && echo 1 || echo 0); fi
+  extra=$(grep "^FAIL" "qc/stage-fixture/$m.log" | awk '{print $2}' | sort | uniq -c | tr '\n' ' ')
+  if [ "$ok" = 1 ]; then echo "ok   $m (expects ${RULE[$m]}) · findings: ${extra:-none}"; else echo "FAIL $m (expects ${RULE[$m]}) · findings: ${extra:-none} · log qc/stage-fixture/$m.log"; bad=1; fi
+done
+exit $bad

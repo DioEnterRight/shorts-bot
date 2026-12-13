@@ -1,0 +1,131 @@
+"""Offline tests of the Segment Zero rules gate (sz/ours/tools/sz_rules.py): the story, voice, sound and publish rules that need no
+browser. The browser rules (staging, proofs, camera) are tested by sz/ours/tests/stage_fixture.sh."""
+
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("sz_rules", ROOT / "sz" / "ours" / "tools" / "sz_rules.py")
+R = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(R)
+
+
+def episode(tmp_path, lines, words_per_s=4.0, plant=None, payoff=None, twist=None, film_dur=None):
+    ep = tmp_path / "ws" / "episodes" / "ep"
+    ep.mkdir(parents=True)
+    (ep / "design.md").write_text("design", encoding="utf-8")
+    meta = {"lines": lines}
+    if plant:
+        meta["plant"] = plant
+    if payoff:
+        meta["payoff"] = payoff
+    if twist:
+        meta["twist"] = twist
+    (ep / "lines.json").write_text(json.dumps(meta), encoding="utf-8")
+    words, t, i = [], 0.2, 0
+    for ln in lines:
+        for w in ln["text"].split():
+            words.append({"i": i, "w": w.strip(",.!?"), "t0": round(t, 3), "t1": round(t + 0.9 / words_per_s, 3), "line": ln["id"]})
+            t += 1 / words_per_s
+            i += 1
+    tl = {"dur": t, "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": words}
+    if film_dur:
+        tl["film_dur"] = film_dur
+    (ep / "timeline.json").write_text(json.dumps(tl), encoding="utf-8")
+    return ep
+
+
+GOOD = [
+    {"id": "l1", "text": "A gang stopped a mail train with a glove and a battery.", "shows": ["mail train", "glove"]},
+    {"id": "l2", "text": "They played a board game with the stolen money.", "shows": ["board game"]},
+    {"id": "l3", "text": "The board game kept their fingerprints.", "shows": ["board game", "constable"]},
+]
+
+
+def rows(ep, stage):
+    rep = R.Report(ep)
+    R.RUN[stage](ep, rep)
+    return {r["rule"]: r for r in rep.rows}
+
+
+def test_story_good(tmp_path):
+    ep = episode(tmp_path, GOOD, plant={"line": "l2", "object": "board game"}, payoff={"line": "l3", "object": "board game"})
+    r = rows(ep, "story")
+    assert all(x["ok"] for x in r.values()), r
+
+
+def test_story_catches_the_train_robbery_mistakes(tmp_path):
+    bad = [{"id": "l1", "text": "In 1963, a gang stopped a mail train.", "shows": []}, {"id": "l2", "text": "Almost."}]
+    r = rows(episode(tmp_path, bad), "story")
+    assert not r["first words"]["ok"]            # "In 1963" opens the voice
+    assert not r["no years in voice"]["ok"]
+    assert not r["every line shows"]["ok"]       # picture proves narration: every line names its proof
+    assert not r["plant and payoff"]["ok"]       # twist object never declared
+
+
+def test_voice_pace_and_plant(tmp_path):
+    ep = episode(tmp_path, GOOD, words_per_s=3.5, plant={"line": "l2", "object": "board game"}, payoff={"line": "l3", "object": "board game"})
+    r = rows(ep, "voice")
+    assert r["timeline = script"]["ok"]
+    assert not r["pace"]["ok"]                   # 210 wpm: below the pack's 230-250
+    assert not r["plant in first third"]["ok"]   # l2 starts after a third of the film (the board game at ~22 s of 38 s)
+    assert not r["transcript check"]["ok"]       # not run yet
+
+
+def test_plant_after_first_third_fails(tmp_path):
+    lines = GOOD[:1] + [{"id": "lx", "text": " ".join(["word"] * 30), "shows": ["x"]}] + GOOD[1:]
+    ep = episode(tmp_path, lines, words_per_s=4.0, plant={"line": "l2", "object": "board game"}, payoff={"line": "l3", "object": "board game"})
+    assert not rows(ep, "voice")["plant in first third"]["ok"]
+
+
+def test_payoff_tail(tmp_path):
+    ep = episode(tmp_path, GOOD, plant={"line": "l2", "object": "board game"}, payoff={"line": "l2", "object": "board game"}, film_dur=30)
+    assert not rows(ep, "voice")["payoff tail"]["ok"]
+
+
+def test_transcript_check_must_match_the_current_take(tmp_path):
+    ep = episode(tmp_path, GOOD, words_per_s=4.0, plant={"line": "l2", "object": "board game"}, payoff={"line": "l3", "object": "board game"})
+    (ep / "audio").mkdir()
+    (ep / "audio" / "vo.wav").write_bytes(b"RIFF....fake")
+    (ep / "audio" / "transcript_check.json").write_text(json.dumps({"similarity": 0.995, "diffs": [], "wav_sha": R.sha(ep / "audio" / "vo.wav")}), encoding="utf-8")
+    assert rows(ep, "voice")["transcript check"]["ok"]
+    (ep / "audio" / "vo.wav").write_bytes(b"RIFF....new take")
+    assert not rows(ep, "voice")["transcript check"]["ok"]   # stale: the take changed after the check
+
+
+def test_music_plan_rules(tmp_path):
+    ep = episode(tmp_path, GOOD, twist="l3")
+    (ep / "audio").mkdir()
+    tl = json.loads((ep / "timeline.json").read_text())
+    w = tl["words"]
+    plan = {"track": "kit loop", "key_word": 4, "downbeat_t": w[4]["t0"], "twist_hole": [w[-6]["t0"] - 0.2, w[-6]["t0"] + 1.3], "final_hit_t": w[-1]["t1"]}
+    (ep / "audio" / "music_plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    assert not rows(ep, "sound")["music plan"]["ok"]       # a generic loop is not music cut to the story
+    plan["track"] = "epic_heist_A.mp3"
+    (ep / "audio" / "music_plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    r = rows(ep, "sound")
+    assert r["music plan"]["ok"] and r["downbeat on key word"]["ok"] and r["final hit on last word"]["ok"]
+    assert not r["mix loudness"]["ok"]                     # no mix yet
+    assert not r["cue density"]["ok"]                      # no events yet
+
+
+def test_publish_package(tmp_path):
+    ep = episode(tmp_path, GOOD)
+    (ep / "UPLOAD.md").write_text("# Upload\n## Title (winner)\n<title>\n", encoding="utf-8")
+    r = rows(ep, "publish")
+    assert not r["thumbnail"]["ok"] and not r["UPLOAD.md"]["ok"] and not r["bot meta.json"]["ok"]
+    (ep / "UPLOAD.md").write_text("# Upload\n## Title (winner)\nThe board game that caught a gang\n## Description\nx #heist #history #money\n## Pinned comment\nWhich clue?\n", encoding="utf-8")
+    (ep / "meta.json").write_text(json.dumps({"title": "The board game that caught a gang", "description": "x", "hashtags": ["#heist"]}), encoding="utf-8")
+    r = rows(ep, "publish")
+    assert r["UPLOAD.md"]["ok"] and r["bot meta.json"]["ok"]
+
+
+def test_gate_lines_are_written_only_by_the_tool(tmp_path):
+    ep = episode(tmp_path, GOOD)
+    R.status_line(ep, "Gate B", "auto-pass test")
+    R.status_line(ep, "Gate B", "auto-pass again")
+    st = (ep / "STATUS.md").read_text(encoding="utf-8")
+    assert st.count("Gate B:") == 1 and "auto-pass again" in st
+    ok, why = R.gate_b_ok(ep)
+    assert not ok and "hook_lock" in why                   # a record alone is not enough: the lock stills must exist and match

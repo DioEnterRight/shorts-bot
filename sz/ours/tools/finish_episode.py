@@ -18,6 +18,11 @@ from pipeline.common import load_config
 
 ep = Path(sys.argv[1]).resolve()
 meta = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+RULES = [sys.executable, str(Path(__file__).with_name("sz_rules.py")), str(ep)]
+# the Segment Zero rules gate: nothing is finished without Gate B (hook passed and unchanged) and the sound stage (sz_rules.py)
+for args in (["--assert", "gate-b"], ["--stage", "sound"]):
+    if subprocess.run([*RULES, *args], check=False).returncode != 0:
+        sys.exit(f"finish refused: sz_rules {' '.join(args)} failed (see above)")
 out = ep / "out"
 pic, mix = out / "picture.mp4", ep / "audio" / "mix.wav"
 muxed = out / "muxed.mp4"
@@ -69,3 +74,7 @@ shutil.move(branded, final)
 caption = f"{meta['title']}\n\n{meta['description']}\n\n{' '.join(meta['hashtags'])}".strip()
 (out / "meta.json").write_text(json.dumps({**meta, "duration": round(dur, 2), "caption": caption}, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"final {final} {dur:.2f} s")
+# Gate C and the upload package: the final checks (format, loudness, dark stretches, glitches, the independent checker's mute test) and publish
+bad = [st for st in ("final", "publish") if subprocess.run([*RULES, "--stage", st, "--json", str(out / f"rules_{st}.json")], check=False).returncode != 0]
+if bad:
+    sys.exit(f"final.mp4 written but NOT releasable: sz_rules stage(s) {bad} failed (out/rules_*.json)")

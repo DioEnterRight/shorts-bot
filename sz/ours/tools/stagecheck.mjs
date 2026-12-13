@@ -1,0 +1,322 @@
+#!/usr/bin/env node
+// tools/stagecheck.mjs (Cons & Coins, on the Segment Zero engine): the staging / continuity check. Run from the workspace root (sz/ws):
+//   node ../ours/tools/stagecheck.mjs episodes/<slug>/index.html [--fps 10] [--q "s=.25"] [--t0 0 --t1 12] [--json qc/<slug>/stagecheck.json] [--stills qc/<slug>/stagecheck]
+// It plays the film at --fps (no video is written), reads the scene graph after every frame and fails (exit 1) on what a viewer reads as a mistake:
+//   pop          a character or a prop appears or vanishes while it is in the frame (not at a listed cut)
+//   cut-pop      a character or a prop appears or vanishes across a cut that keeps the same place and time (a reverse angle, "40 m back along the train")
+//   teleport     a character or a prop jumps between two frames of one shot
+//   reveal       a character who is at the place is first seen long after the place's establishing frame, standing still (no entrance):
+//                "only two people, then suddenly four"
+//   sit-on-air   a figure sits (hips low, no knee on the ground) with nothing under the hips: "they sat, but there was no chair"
+//   float        a standing figure's feet are off every surface for more than 0.4 s
+//   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
+//   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
+//   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
+// With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
+//   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
+//   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
+//   hook-growth            the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (the hook pushes in)
+//   same-place-cut         a hard cut inside one place and time: one continuous camera; cut only where the place or the time changes
+// A reveal by a continuous camera move (a pull-back on a crowd) is allowed and printed as a note; a reveal right after a cut fails.
+// The film (the object film.js build returns) may declare exceptions, each with a reason (they print in the report):
+//   staging: { establish: 1.5,                                   seconds after a place starts in which everyone there must be in the frame once
+//              enters: [{ who, t, why }],                        a late reveal that is wanted (who = figure name or regex, t = time of the reveal ± 1 s)
+//              pops:   [{ match, t0, t1, why }],                 objects allowed to appear/vanish in view (FX bursts); match = object name or regex
+//              free:   [{ match, t0, t1, why }],                 props allowed to move without a hand (thrown, falling, blown, on a belt)
+//              air:    [{ who, t0, t1, why }] }                  figures allowed off the ground (a jump, a climb on a rope)
+//   cuts: [{ t, why, skip }] (the pack's field): skip: true, or a why with "later", "days", "next morning"…, marks a cut that jumps in time.
+// Name the props (obj.name = 'mail sack 3'): the report uses names; unnamed objects are reported by type, size and position.
+// Rules and helpers: sz/ours/CONTINUITY.md, sz/ours/lib/staging.js. Exit 0 = STAGECHECK: pass.
+import http from 'node:http';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import os from 'node:os';
+
+const argv = process.argv.slice(2), page = argv[0];
+const opt = {}; for (let i = 1; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
+if (!page || page.startsWith('--')) { console.error('usage: node ../ours/tools/stagecheck.mjs episodes/<slug>/index.html [--fps 10] [--q "s=.25"] [--t0 a --t1 b] [--json f] [--stills dir]'); process.exit(2); }
+const ROOT = process.cwd(), FPS = +(opt.fps || 10);
+let puppeteer;
+for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(ROOT, 'node_modules', 'puppeteer-core', ...p); if (!puppeteer && existsSync(f)) try { puppeteer = (await import(pathToFileURL(f).href)).default; } catch {} }
+if (!puppeteer) puppeteer = (await import('puppeteer-core')).default;
+const chrome = process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH) ? process.env.CHROME_PATH
+  : (process.platform === 'darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+    : process.platform === 'win32' ? [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean).map(b => path.join(b, 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    : ['/usr/bin/google-chrome', '/usr/bin/chromium']).find(existsSync);
+if (!chrome) { console.error('Chrome not found; set CHROME_PATH.'); process.exit(1); }
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.wav': 'audio/wav' };
+const server = http.createServer(async (q, r) => {
+  try { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
+    const b = await readFile(p); r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); } catch { r.writeHead(404); r.end(); }
+});
+await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+const flags = process.platform === 'darwin' ? ['--use-angle=metal'] : process.platform === 'win32' ? ['--use-angle=d3d11'] : [];
+const browser = await puppeteer.launch({ executablePath: chrome, headless: true, protocolTimeout: 900000, args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run'] });
+const tab = await browser.newPage(), errors = [];
+tab.on('pageerror', e => errors.push(String(e))); tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
+await tab.setViewport({ width: 1080, height: 1920 });
+await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?${opt.q || 's=.25'}`);
+await tab.waitForFunction('window.READY === true', { timeout: 300000 }).catch(() => errors.push('timeout waiting for READY'));
+const bye = async code => { await browser.close(); server.close(); process.exit(code); };
+if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); await bye(1); }
+
+// ───────────────────────── page side: sampling (runs in the browser) ─────────────────────────
+async function pageInit() {
+  const THREE = await import('three');
+  // three-mesh-bvh (MIT, sz/ws dependency): bounding-volume trees make the many raycasts per frame cheap on big terrains
+  let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); THREE.Mesh.prototype.raycast = bvh.acceleratedRaycast; } catch (e) { console.warn('stagecheck: no three-mesh-bvh, slow raycasts'); }
+  const built = new WeakSet(), tree = m => { const g = m.geometry; if (!bvh || !g || built.has(g) || !g.attributes?.position) return; built.add(g); try { g.boundsTree = new bvh.MeshBVH(g); } catch {} };
+  const { ctx, api } = window.SZ, sc = ctx.scene, cam = ctx.camera;
+  const FX = /spark|smoke|steam|dust|puff|fx|flash|glow|ray|beam|fog|rain|snow|flake|leaf|leaves|cloud|sky|halo|flare|shadow|decal|caption|ember|fire|flame|bubble|splash/i;
+  const SOFT = /grass|hay|straw|foliage|leaf|leaves|bush|reed|weed|flower|fern|card|billboard|fog|smoke|steam|dust|glow|beam|ray|light ?cone|halo|sky|cloud|water|shadow|decal|haze|mist/i;
+  const V = () => new THREE.Vector3(), box = new THREE.Box3(), rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0);
+  const mat0 = m => Array.isArray(m.material) ? m.material[0] : m.material;
+  const chainName = o => { let s = ''; for (let q = o; q && q !== sc; q = q.parent) s += ' ' + (q.name || ''); return s; };
+  // figures: the card mesh 'figure:<name>' followed by its shadow proxy group (cast/figure.js make())
+  const figs = [], names = {};
+  sc.children.forEach((c, i) => { if (c.isMesh && /^figure:/.test(c.name)) { const prox = sc.children[i + 1]; if (prox && prox.isGroup && prox.children.length >= 15) {
+    const base = c.name.slice(7) || '?'; names[base] = (names[base] || 0) + 1; figs.push({ mesh: c, prox, name: names[base] > 1 ? `${base}#${names[base]}` : base }); } } });
+  const figSet = new Set(figs.flatMap(f => [f.mesh, f.prox]));
+  const underFig = o => { for (let q = o; q; q = q.parent) if (figSet.has(q)) return true; return false; };
+  // tracked items: the scene's top-level objects (sets, vehicles, props) and the children of top-level prop groups (crowdProps …)
+  const items = []; const addItem = (o, label) => items.push({ o, label, id: items.length });
+  sc.children.forEach((c, i) => { if (figSet.has(c) || c.isLight || c.isCamera || (!c.isMesh && !c.isGroup && !c.isObject3D)) return; if (c.type === 'Scene') return;
+    if (c.isGroup && /props/i.test(c.name) && c.children.length) c.children.forEach((k, j) => addItem(k, `${c.name}[${j}]`)); else addItem(c, `#${i}`); });
+  const meshCount = o => { let n = 0; o.traverse(m => { if (m.isMesh) n++; }); return n; };
+  const solid = m => { if (!m.isMesh || m.isInstancedMesh && mat0(m)?.alphaTest > 0) return false; const a = mat0(m); if (!a || a.visible === false || a.colorWrite === false || a.depthWrite === false) return false;
+    if (a.transparent && (a.opacity ?? 1) < .6) return false; if (a.blending === THREE.AdditiveBlending) return false;
+    if (a.isMeshBasicMaterial && a.color && Math.max(a.color.r, a.color.g, a.color.b) > 1.2) return false; /* HDR flashes and glows (impact stars, muzzle fire) */ if ((a.alphaTest || 0) > 0) return false; if (m.isPoints || m.isLine || m.isSprite) return false; return !SOFT.test(chainName(m)); };
+  for (const it of items) { it.nm = meshCount(it.o); let nm = it.o.name; if (!nm) it.o.traverse(m => { if (!nm && m.name && m !== it.o) nm = m.name; }); it.name = it.o.name || (nm ? `${nm} (${it.label})` : `${it.o.type} ${it.label}`); let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && !m.isPoints && !m.isSprite && solid(m)) solidAny = true; }); it.fx = FX.test(chainName(it.o) + ' ' + it.name) || !solidAny; }
+  const visOf = o => { if (!o.visible) return false; let any = false; o.traverseVisible(m => { if (!any && m.isMesh && (mat0(m)?.visible !== false)) any = true; }); return any; };
+  // camera projection (after render(t) the camera of the frame is set)
+  const inFrameBox = b => { cam.updateMatrixWorld(); const p = V(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
+    for (let k = 0; k < 8; k++) { p.set(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z); const d = p.clone().applyMatrix4(cam.matrixWorldInverse); if (d.z > -.15) continue; any = true;
+      p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    _h = any ? (Math.min(1, y1) - Math.max(-1, y0)) / 2 : 0; return any && x1 > -1 && x0 < 1 && y1 > -1 && y0 < 1; };
+  let _h = 0;
+  const inFramePt = q => { const d = q.clone().applyMatrix4(cam.matrixWorldInverse); if (d.z > -.2) return null; const p = q.clone().project(cam); return Math.abs(p.x) <= .98 && Math.abs(p.y) <= .98 ? [(p.x + 1) / 2, (1 - p.y) / 2] : null; };
+  let solids = [], statics = [];
+  const castRay = (o, dir, far, skip, list = solids) => { rc.set(o, dir); rc.near = 0; rc.far = far; rc.firstHitOnly = true; const hs = rc.intersectObjects(list, false); for (const h of hs) if (!skip || !skip(h.object)) return h; return null; };
+  const occluded = (q, skip) => { const cp = V().setFromMatrixPosition(cam.matrixWorld), d = q.clone().sub(cp), l = d.length(); const h = castRay(cp, d.normalize(), l - .25, skip); return !!h; };
+  const through = (a, b, skip) => { const d = b.clone().sub(a), l = d.length(); if (l < .02 || l > 3) return null; const n = d.clone().normalize();
+    const h = castRay(a, n, l, skip, statics) || castRay(b, n.clone().negate(), l, skip, statics); if (!h) return null;
+    const m = h.object, mt = mat0(m), side = mt.side; mt.side = THREE.DoubleSide; rc.set(b, n); rc.near = 0; rc.far = 50; const g = rc.intersectObject(m, false)[0]; mt.side = side;
+    const inside = !!(g && g.face && g.face.normal.clone().transformDirection(m.matrixWorld).dot(n) > 0);
+    return ((inside ? 'ends inside ' : 'crosses ') + (m.name || m.parent?.name || m.type) + chainName(m)).trim().slice(0, 90); };
+  const segOf = (m, out) => { const d = V().set(0, 1, 0).applyQuaternion(m.quaternion), l = m.scale.y / 2; out[0] = m.position.clone().addScaledVector(d, -l); out[1] = m.position.clone().addScaledVector(d, l); return out; };
+  const under = (o, root) => { for (let q = o; q; q = q.parent) if (q === root) return true; return false; };
+  let prev = null;
+  const sample = (t, cutBetween) => {
+    // the film's update(t, t) places the camera and poses everything without drawing a frame (no GL, no post); films with layers (dissolves) are drawn
+    if (api.update && !api.layers) api.update(t, t); else window.render(t); sc.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+    solids = []; sc.traverseVisible(m => { if (m.isMesh && !underFig(m) && solid(m)) { tree(m); solids.push(m); } });
+    const cp = V().setFromMatrixPosition(cam.matrixWorld), cf = V().set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion()));
+    const row = { t, cam: [cp.x, cp.y, cp.z, cf.x, cf.y, cf.z, cam.fov], F: [], I: [] };
+    // items, pass A: visibility, box, motion
+    const boxes = [], movers = [];
+    for (const it of items) { const vis = visOf(it.o), I = { v: vis }; let bx = null;
+      if (vis) { box.setFromObject(it.o); if (!box.isEmpty()) { bx = box.clone(); const c = bx.getCenter(V()), sz = bx.getSize(V()); I.c = c.toArray(); I.d = sz.length(); I.lo = bx.min.y; I.inF = inFrameBox(bx); I.sh = +_h.toFixed(4);
+          const pi = prev && prev.I[it.id]; if (!cutBetween && pi && pi.v && pi.c && Math.hypot(c.x - pi.c[0], c.y - pi.c[1], c.z - pi.c[2]) > .002) movers.push(it.o); } }
+      boxes.push(bx); row.I.push(I); }
+    statics = solids.filter(m => !movers.some(o => under(m, o)));
+    // figures (joints from the shadow proxy of cast/figure.js: head, body, hat, 8 limb segments, 2 feet, 2 palms)
+    const palms = [];
+    figs.forEach((f, fi) => {
+      const ex = f.prox.visible || f.mesh.visible, c = f.prox.children, F = { ex };
+      const sh = [3, 4, 5, 6, 7, 8, 9, 10].map(j => segOf(c[j], []));
+      const head = c[0].position.clone(), hipL = sh[2][0], kneeL = sh[2][1], ankL = sh[3][1], hipR = sh[6][0], kneeR = sh[6][1], ankR = sh[7][1];
+      const palmL = c[13].visible ? c[13].position.clone() : sh[1][1], palmR = c[14].visible ? c[14].position.clone() : sh[5][1];
+      const pel = hipL.clone().add(hipR).multiplyScalar(.5); F.pel = pel.toArray(); F.head = head.toArray();
+      if (ex) { palms.push(palmL, palmR);
+        const dn = q => { const h = castRay(q.clone().add(V().set(0, .02, 0)), DOWN, 6, null); return h ? h.distance - .02 : 99; };
+        F.dP = dn(pel); F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
+        const fp = inFramePt(head) || inFramePt(pel); F.fr = fp; F.inF = !!fp;
+        { const a = head.clone().add(V().set(0, .27, 0)).project(cam), b = V().set((ankL.x + ankR.x) / 2, Math.min(ankL.y, ankR.y) - .06, (ankL.z + ankR.z) / 2).project(cam); F.sh = +(Math.abs(a.y - b.y) / 2).toFixed(4); } F.occ = F.inF ? occluded(pel.clone().lerp(head, .5)) : false;
+        const pf = prev && !cutBetween && prev.F[fi]; if (pf && pf.ex) F.thr = through(new THREE.Vector3(...pf.pel), pel, null) || through(new THREE.Vector3(...pf.head), head, null); }
+      row.F.push(F); });
+    // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
+    items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
+      let hd = 99; for (const p of palms) hd = Math.min(hd, bx.distanceToPoint(p)); I.hd = hd;
+      const h = castRay(V().set(c.x, bx.min.y + .02, c.z), DOWN, 6, skip); I.gap = h ? h.distance - .02 : 99;
+      if (I.inF) I.occ = occluded(c, skip);
+      const pi = prev && prev.I[i]; if (!cutBetween && pi && pi.v && pi.c) I.thr = through(new THREE.Vector3(...pi.c), c, skip); });
+    prev = row; return row;
+  };
+  // big moving items (vehicles) must not count as walls for a prop that rides along: marked per row in node; here only static info
+  const run = (ts, cutFlags) => ts.map((t, k) => sample(t, cutFlags[k]));
+  const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
+  // JSON-safe copy of declarations (regexes as strings)
+  const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  return true;
+}
+
+await tab.evaluate(pageInit);
+const info = await tab.evaluate(() => window.__SC.info());
+const D = info.decl, ST = D.staging || {}, DUR = D.dur;
+const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
+const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
+const SKIPRE = /\blater\b|\bdays?\b|\bweeks?\b|\bmonths?\b|\byears?\b|\bhours?\b|time pass|next (morning|day|night|week)|meanwhile|flash ?back|years? (ago|before)/i;
+const cuts = (D.cuts || []).map(c => ({ t: +c.t, why: c.why || '', skip: !!c.skip || SKIPRE.test(c.why || '') }));
+const cutIn = (a, b) => cuts.find(c => c.t > a + 1e-6 && c.t <= b + 1e-6);
+const cutFlags = ts.map((t, k) => k > 0 && !!cutIn(ts[k - 1], t));
+const rows = [];
+const CH = 25; process.stdout.write(`stagecheck: ${info.figs.length} figures, ${info.items.length} objects, ${ts.length} frames at ${FPS} fps `);
+for (let k = 0; k < ts.length; k += CH) { rows.push(...await tab.evaluate((a, b) => window.__SC.run(a, b), ts.slice(k, k + CH), cutFlags.slice(k, k + CH))); process.stdout.write('.'); }
+console.log('');
+if (errors.length) { console.error('Page errors while sampling:\n' + errors.join('\n')); await bye(1); }
+
+// ───────────────────────── analysis (node) ─────────────────────────
+const asRe = m => m == null ? null : typeof m === 'object' && m.re != null ? new RegExp(m.re, m.fl) : new RegExp(String(m).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+const allowed = (list, nm, t) => (list || []).find(a => { const re = asRe(a.match ?? a.who); return re && re.test(nm) && (a.t == null || Math.abs(+a.t - t) <= 1) && (a.t0 == null || t >= +a.t0 - dt) && (a.t1 == null || t <= +a.t1 + dt); });
+const sub3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+// camera jumps that the film does not list (render.mjs --camcheck fails those; here they only split shots)
+const camJump = k => { if (k === 0) return false; const a = rows[k - 1].cam, b = rows[k].cam; const mv = sub3(a, b), ang = Math.acos(Math.max(-1, Math.min(1, a[3] * b[3] + a[4] * b[4] + a[5] * b[5]))) * 180 / Math.PI; return mv > 2.5 || ang > 35; };
+const cutAt = rows.map((r, k) => k > 0 && (cutFlags[k] || camJump(k)));
+const skipAt = rows.map((r, k) => k > 0 && cutFlags[k] && cutIn(ts[k - 1], ts[k]).skip);
+// places: the set of large visible objects (sets, terrain, vehicles); a new place where the set changes or a cut jumps in time
+const bigIds = new Set(); rows.forEach(r => r.I.forEach((I, i) => { if (I.v && I.d > 15) bigIds.add(i); }));
+const sig = r => [...bigIds].filter(i => r.I[i].v);
+const jac = (a, b) => { const A = new Set(a), B = new Set(b); const n = [...A].filter(x => B.has(x)).length; return n / Math.max(1, new Set([...a, ...b]).size); };
+const place = []; let pid = 0, psig = sig(rows[0]); const pStart = [rows[0].t];
+rows.forEach((r, k) => { if (k > 0) { const s = sig(r); if (skipAt[k] || jac(s, psig) < .5) { pid++; psig = s; pStart.push(r.t); } } place.push(pid); });
+const shot = []; let sid = 0; rows.forEach((r, k) => { if (cutAt[k]) sid++; shot.push(sid); });
+const out = [];
+const add = (rule, t, who, msg) => out.push({ rule, t: +t.toFixed(2), who, msg });
+const smallIdx = info.items.map((x, i) => i).filter(i => rows.some(r => r.I[i].v && r.I[i].d < 3.5));
+const moved = new Set(); for (const i of smallIdx) { let first = null; for (const r of rows) { const I = r.I[i]; if (!I.v || !I.c) continue; if (!first) first = I.c; else if (sub3(first, I.c) > .05) { moved.add(i); break; } } }
+// vehicles: big objects that move; a prop moving with one rides along (not self-moving, not through)
+const vehMove = k => rows[k].I.map((I, i) => (bigIds.has(i) && k > 0 && I.v && rows[k - 1].I[i].v && I.c && rows[k - 1].I[i].c) ? [I.c[0] - rows[k - 1].I[i].c[0], I.c[1] - rows[k - 1].I[i].c[1], I.c[2] - rows[k - 1].I[i].c[2]] : null);
+// pop / cut-pop
+const vis1 = (k, isFig, i) => isFig ? rows[k].F[i].ex : rows[k].I[i].v;
+const seen = (k, isFig, i) => { const X = isFig ? rows[k].F[i] : rows[k].I[i]; return !!X && !!X.inF && !X.occ; };
+for (let k = 1; k < rows.length; k++) {
+  const samePlaceCut = cutAt[k] && !skipAt[k] && place[k] === place[k - 1];
+  if (cutAt[k] && !samePlaceCut) continue;
+  for (const [isFig, n] of [[true, info.figs.length], [false, info.items.length]]) for (let i = 0; i < n; i++) {
+    const a = vis1(k - 1, isFig, i), b = vis1(k, isFig, i); if (a === b) continue;
+    const nm = isFig ? info.figs[i] : info.items[i].name; if (!isFig && (info.items[i].fx || (rows[b ? k : k - 1].I[i].d || 0) > 15)) continue;
+    const kk = b ? k : k - 1; if (!seen(kk, isFig, i)) continue;
+    if (allowed(ST.pops, nm, rows[kk].t)) continue;
+    const what = isFig ? 'figure' : 'object';
+    add(samePlaceCut ? 'cut-pop' : 'pop', rows[kk].t, nm, samePlaceCut ? `${what} ${b ? 'appears' : 'vanishes'} across the cut at ${rows[k].t.toFixed(2)} s although the place and time go on: it must already be there (or still be there) on the other side`
+      : `${what} ${b ? 'appears' : 'vanishes'} in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first`);
+  }
+}
+// teleport
+const posOf = (k, isFig, i) => isFig ? (rows[k].F[i].ex ? rows[k].F[i].pel : null) : (rows[k].I[i].v ? rows[k].I[i].c : null);
+for (const [isFig, n] of [[true, info.figs.length], [false, info.items.length]]) for (let i = 0; i < n; i++) {
+  if (!isFig && (info.items[i].fx)) continue;
+  for (let k = 1; k < rows.length; k++) { if (cutAt[k]) continue; const a = posOf(k - 1, isFig, i), b = posOf(k, isFig, i); if (!a || !b) continue; const d = sub3(a, b); if (d < .3) continue;
+    const nb = []; if (k > 1 && !cutAt[k - 1]) { const z = posOf(k - 2, isFig, i); if (z) nb.push(sub3(z, a)); } if (k + 1 < rows.length && !cutAt[k + 1]) { const z = posOf(k + 1, isFig, i); if (z) nb.push(sub3(b, z)); }
+    const ref = nb.length ? Math.max(...nb) : 0; if (d < 4 * Math.max(ref, .03)) continue;
+    if (!(seen(k - 1, isFig, i) || seen(k, isFig, i))) continue;
+    const nm = isFig ? info.figs[i] : info.items[i].name; if (!isFig && (rows[k].I[i].d || 0) > 15) continue;
+    add('teleport', rows[k].t, nm, `jumps ${d.toFixed(2)} m in one frame step (neighbours move ${ref.toFixed(2)} m): carry or walk it there, never set a new position`);
+  }
+}
+// reveal: everyone at a place is seen in its establishing window, or enters
+const EST = +(ST.establish ?? 1.5);
+for (let p = 0; p <= pid; p++) {
+  const ks = rows.map((r, k) => k).filter(k => place[k] === p); if (!ks.length) continue; const tp = rows[ks[0]].t;
+  for (let i = 0; i < info.figs.length; i++) {
+    if (!ks.some(k => rows[k].F[i].ex)) continue;
+    const kSeen = ks.find(k => rows[k].F[i].ex && seen(k, true, i)); if (kSeen == null) continue;
+    const ts0 = rows[kSeen].t; if (ts0 - tp <= EST + 1e-6) continue;
+    // an entrance: the figure moves when it first shows (walks in), or did not exist at the place a moment before (comes through a door)
+    const kBack = ks.filter(k => k < kSeen && rows[kSeen].t - rows[k].t <= .35 && rows[k].F[i].ex);
+    const sp = kBack.length ? sub3(rows[kBack[0]].F[i].pel, rows[kSeen].F[i].pel) / Math.max(dt, rows[kSeen].t - rows[kBack[0]].t) : 0;
+    const existedBefore = ks.some(k => k < kSeen && rows[k].F[i].ex && rows[kSeen].t - rows[k].t > 1);
+    if (sp > .3 && !cutAt[kSeen]) continue;
+    if (!existedBefore && !cutAt[kSeen] && sp > .2) continue;
+    const nm = info.figs[i]; if (allowed(ST.enters, nm, ts0)) continue;
+    // a continuous camera move that discovers people (a pull-back on a crowd) is the pack's reveal; a cut that shows someone who stood there unseen is the mistake
+    const cutBefore = rows.some((r, k) => cutAt[k] && r.t <= ts0 + 1e-6 && ts0 - r.t <= .6);
+    if (!cutBefore) { info.notes = (info.notes || []).concat(`reveal by camera move: ${nm} first seen at ${ts0.toFixed(2)} s (allowed: no cut)`); continue; }
+    const nIn = new Set(); ks.filter(k => rows[k].t - tp <= EST).forEach(k => rows[k].F.forEach((F, j) => { if (F.ex && seen(k, true, j)) nIn.add(j); }));
+    add('reveal', ts0, nm, `is at this place from ${tp.toFixed(2)} s but is first seen at ${ts0.toFixed(2)} s${cutAt[kSeen] ? ' (after a cut)' : ''}, standing, with no entrance; the establishing frame showed ${nIn.size} figure(s): the viewer counts ${nIn.size}, then more. Show everyone in the first ${EST} s of the place, or let them walk in`);
+  }
+}
+// spans: consecutive frames of one rule/who become one finding
+const span = (rule, who, ks, msg) => { if (!ks.length) return; let s = ks[0], l = ks[0]; const flush = () => add(rule, rows[s].t, who, `${msg(s, l)} (${rows[s].t.toFixed(2)}–${rows[l].t.toFixed(2)} s)`);
+  for (const k of ks.slice(1)) { if (k === l + 1) { l = k; continue; } flush(); s = l = k; } flush(); };
+for (let i = 0; i < info.figs.length; i++) {
+  const nm = info.figs[i], sitK = [], flK = [], thK = [];
+  rows.forEach((r, k) => { const F = r.F[i]; if (!F.ex) return; if (F.thr && (F.inF || (k > 0 && rows[k - 1].F[i].inF))) thK.push(k); if (!F.inF || F.occ) return; const footY = Math.min(...F.ank) - .06, hh = F.pel[1] - footY, low = hh < .75 * (F.leg + .06) || (F.ff > .22 && hh < .8 * (F.leg + .06));
+    const kneel = Math.min(...F.dK) < .16;
+    if (low && !kneel && F.dP > .2 && F.dP < 90) sitK.push(k);
+    if (!low && Math.min(...F.dA) > .25 && Math.min(...F.dA) < 90 && !allowed(ST.air, nm, r.t)) flK.push(k);
+  });
+  const held3 = ks => ks.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1));   // at least 0.3 s: not a frame of a sit-down move
+  span('sit-on-air', nm, held3(sitK), (s) => `sits with nothing under the hips: the nearest surface is ${rows[s].F[i].dP.toFixed(2)} m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn)`);
+  span('float', nm, flK.filter((k, j, a) => (a[j + 3] === k + 3) || (a[j - 3] === k - 3) || (a[j - 1] === k - 1 && a[j + 2] === k + 2) || (a[j - 2] === k - 2 && a[j + 1] === k + 1)), s => `both feet ${Math.min(...rows[s].F[i].dA).toFixed(2)} m above the nearest surface`);
+  span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
+}
+for (const i of smallIdx) {
+  const it = info.items[i]; if (it.fx) continue; const nm = it.name, mvK = [], flK = [], thK = [];
+  rows.forEach((r, k) => { const I = r.I[i]; if (!I.v || !I.c || k === 0 || cutAt[k]) return; const P = rows[k - 1].I[i]; if (!P.v || !P.c) return;
+    const vm0 = vehMove(k).some(v => v && Math.hypot(I.c[0] - P.c[0] - v[0], I.c[1] - P.c[1] - v[1], I.c[2] - P.c[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
+    if (I.thr && !vm0 && (I.inF || P.inF)) thK.push(k); if (!I.inF || I.occ) return;
+    const d = [I.c[0] - P.c[0], I.c[1] - P.c[1], I.c[2] - P.c[2]], sp = Math.hypot(...d) / dt;
+    const vm = vehMove(k).some(v => v && Math.hypot(d[0] - v[0], d[1] - v[1], d[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
+    if (sp > .2 && !vm && I.hd > .35 && (P.hd ?? 99) > .35 && !allowed(ST.free, nm, r.t)) mvK.push(k);
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+  });
+  span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
+  span('floating', nm, flK, s => `rests ${rows[s].I[i].gap.toFixed(2)} m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown)`);
+  span('through', nm, thK, s => `passes through solid geometry (${rows[s].I[i].thr.trim()}): bring it out through an open door or opening`);
+}
+
+// ── picture proves narration: every line of lines.json names what proves it (shows), the plant and payoff objects are seen on their lines ──
+const linesF = opt.lines || path.join(path.dirname(page), 'lines.json'); let LJ = null;
+if (existsSync(linesF)) { try { const j = JSON.parse(await readFile(linesF, 'utf8')); LJ = Array.isArray(j) ? { lines: j } : j; } catch (e) { add('no-proof', 0, 'lines.json', `cannot read ${linesF}: ${e.message}`); } }
+const proofs = [];
+const ents = nm => { const re = asRe(nm), f = info.figs.map((n, i) => re.test(n) ? ['F', i] : null).filter(Boolean), it = info.items.map((x, i) => re.test(x.name) ? ['I', i] : null).filter(Boolean); return [...f, ...it]; };
+const seenE = (k, e) => { const X = e[0] === 'F' ? rows[k].F[e[1]] : rows[k].I[e[1]]; return !!X && (e[0] === 'F' ? X.ex : X.v) && X.inF && !X.occ; };
+const span0 = id => { const w = info.words.filter(w => w[2] === id); return w.length ? [w[0][0], w[w.length - 1][1]] : null; };
+if (LJ && !opt['no-proofs']) {
+  for (const ln of LJ.lines || []) { const sp = span0(ln.id); if (!sp) continue; if (sp[1] < t0 || sp[0] > t1) continue;
+    const shows = ln.shows || []; if (!shows.length) { add('no-proof', sp[0], ln.id, `"${ln.text}" names nothing that proves it on screen: add shows: ["object or figure name", …] to lines.json and put that thing in the frame on these words`); continue; }
+    const ks = rows.map((r, k) => k).filter(k => rows[k].t >= sp[0] - 1e-6 && rows[k].t <= sp[1] + 1e-6); if (!ks.length) continue;
+    for (const nm of shows) { const E = ents(nm); const n = ks.filter(k => E.some(e => seenE(k, e))).length, fr = n / ks.length; proofs.push({ line: ln.id, show: nm, matched: E.length, seen: +fr.toFixed(2) });
+      if (!E.length) add('not-shown', sp[0], ln.id, `"${nm}" (shows of "${ln.text}") matches no figure or named object in the scene: name the object (obj.name) or fix the shows entry`);
+      else if (fr < .5) add('not-shown', sp[0], ln.id, `"${nm}" is in the frame on only ${(fr * 100).toFixed(0)} % of "${ln.text}" (${sp[0].toFixed(2)}–${sp[1].toFixed(2)} s): the picture must prove the sentence on its words`); } }
+  const filmEnd = D.dur, third = filmEnd / 3;
+  if (LJ.plant) { const P = typeof LJ.plant === 'string' ? { line: LJ.plant } : LJ.plant, sp = span0(P.line);
+    if (!sp) add('plant-late', 0, 'plant', `plant line ${P.line} is not in the timeline`);
+    else { if (sp[0] > third + 1e-6) add('plant-late', sp[0], P.line, `the twist is planted at ${sp[0].toFixed(2)} s, after the first third (${third.toFixed(2)} s of ${filmEnd.toFixed(2)} s): move the planting sentence earlier`);
+      if (P.object) { const E = ents(P.object), k0 = rows.findIndex(r => r.t >= sp[0]), ok = E.length && rows.some((r, k) => r.t <= Math.min(sp[1], third) + 1e-6 && E.some(e => seenE(k, e)));
+        if (!ok) add('plant-not-shown', sp[0], P.object, `the plant object "${P.object}" is not seen in the frame by the end of its sentence within the first third`); } } }
+  else if (LJ.lines) add('plant-late', 0, 'lines.json', 'no "plant": { line, object } in lines.json: the twist must be planted as an object in the first third');
+  if (LJ.payoff) { const P = typeof LJ.payoff === 'string' ? { line: LJ.payoff } : LJ.payoff, sp = span0(P.line);
+    if (sp && P.object) { const E = ents(P.object); if (!E.length || !rows.some((r, k) => r.t >= sp[0] - 1e-6 && E.some(e => seenE(k, e)))) add('payoff-not-shown', sp[0], P.object, `the payoff object "${P.object}" is not in the frame on or after the payoff sentence`); }
+    if (sp && filmEnd - sp[1] > 5) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–5 s after it`); }
+  // hook growth: the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (sz-publish final checks)
+  const L0 = (LJ.lines || [])[0]; if (L0 && (L0.shows || []).length && t0 === 0) { const E = ents(L0.shows[0]); const hAt = tt => { const k = rows.findIndex(r => r.t >= tt - 1e-6); const e = E.find(e => seenE(k, e)); if (!e) return 0; const X = e[0] === 'F' ? rows[k].F[e[1]] : rows[k].I[e[1]]; return X.sh || 0; };
+    const h0 = hAt(0), h1 = hAt(1); proofs.push({ hook: L0.shows[0], h0, h1 });
+    if (!(h0 > 0 && h1 >= 1.15 * h0)) add('hook-growth', 0, L0.shows[0], h0 > 0 ? `grows ${(h1 / h0).toFixed(2)}× in the first second (needs ≥ 1.15×: push in)` : 'the subject of the first sentence is not in the first frame'); }
+}
+// camera: one continuous camera; a hard cut only where the place or the time changes
+const cutRep = cuts.map(c => { const k = rows.findIndex(r => r.t >= c.t - 1e-6); const same = k > 0 && place[k] === place[k - 1]; return { ...c, samePlace: same && !c.skip }; });
+for (const c of cutRep) if (c.samePlace) add('same-place-cut', c.t, 'camera', `hard cut inside one place and time ("${c.why}"): do it as one continuous camera move (an arc, a pan with a brake, a push past a foreground) — cuts only where the place or the time changes`);
+out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
+const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;
+for (const n of info.notes || []) console.log('note: ' + n);
+console.log(`places: ${pStart.map((t, p) => `P${p}@${t.toFixed(2)}s`).join(' ')} · shots: ${sid + 1} · cuts listed: ${cuts.length} (${cuts.filter(c => c.skip).length} jump in time)`);
+const declN = ['enters', 'pops', 'free', 'air'].map(k => (ST[k] || []).length).reduce((a, b) => a + b, 0);
+if (declN) { console.log('declared exceptions:'); for (const k of ['enters', 'pops', 'free', 'air']) for (const a of ST[k] || []) console.log(`  ${k}: ${typeof (a.match ?? a.who) === 'object' ? '/' + (a.match ?? a.who).re + '/' : (a.match ?? a.who)} ${a.t != null ? '@' + a.t : (a.t0 ?? '') + '–' + (a.t1 ?? '')} · ${a.why || 'NO REASON GIVEN'}`); }
+for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padStart(6)} s  ${o.who}: ${o.msg}`);
+const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
+if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
+console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), places: pStart, cuts: cutRep, proofs, findings: out }, null, 1)); }
+if (opt.stills && out.length) {
+  await mkdir(opt.stills, { recursive: true }); const done = new Set();
+  for (const o of out) { const key = o.t.toFixed(1); if (done.has(key) || done.size >= 24) continue; done.add(key);
+    const b64 = await tab.evaluate(t => { window.render(t); return window.grab(); }, o.t); const f = path.join(opt.stills, `t${o.t.toFixed(2)}_${o.rule}.jpg`); await writeFile(f, Buffer.from(b64.split(',')[1], 'base64')); }
+  console.log(`stills of the findings: ${opt.stills}`);
+}
+await bye(out.length || noWhy.length ? 1 : 0);

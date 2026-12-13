@@ -1,0 +1,14 @@
+---
+name: sz-rules
+description: Cons & Coins rules gate for every Segment Zero style Short - use together with the pack's sz-* skills whenever a Segment Zero episode is written, staged, built, checked, rendered or packaged (lines.json, film.js, animatic, hook, final, UPLOAD.md). It enforces staging continuity (no people revealed by a cut, no props from the air, no sitting on nothing, no props vanishing from hands, real open doors) and every pack rule as machine checks with sz/ours/tools/sz_rules.py.
+---
+
+# sz-rules: every Segment Zero rule, checked, for every video
+
+Read `sz/ours/CONTINUITY.md` before the first step of any episode, then follow the pack's skill for the step.
+
+1. Story: `lines.json` gets `shows` per line, `plant`, `payoff`, `twist`; `design.md` gets the **needs list** (source, opening, surface, seat, door, hand for every action). Missing models are built (three.js module for moving parts, Blender GLB for a complex static one), never faked.
+2. Build with `sz/ours/lib/staging.js` (`node ../ours/tools/add-ours.mjs <slug>` from `sz/ws`): `track` for props, `sitOn` for seats, `doorGate` for openings, `named` for every prop.
+3. Before showing anything and before every render: `python sz/ours/tools/sz_rules.py sz/ws/episodes/<slug> --upto <stage>`; fix every FAIL (at most 3 rounds), then show it with the report.
+4. The hook first (`sz/ours/tools/render_hook.sh`), Gate B, then the full film (`render_chunks.sh` refuses without Gate B), then `finish_episode.py` (Gate C + publish).
+5. A new kind of mistake: a line in `sz/ws/LESSONS.md` and, when cheap, a rule in `stagecheck.mjs` or `sz_rules.py` with a fixture mode in `sz/ours/tests/stage_fixture`.

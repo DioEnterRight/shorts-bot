@@ -1,0 +1,1 @@
+faster-whisper==1.2.1   # transcript check (sz_rules.py transcribe), MIT; model Systran/faster-whisper-small.en (MIT) from Hugging Face
