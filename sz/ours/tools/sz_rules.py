@@ -529,7 +529,8 @@ def fmt_finding(f) -> str:
 def checker_prompt(packet: Path) -> str:
     """The checker's whole instruction: it gets the packet path and nothing about how the film was made."""
     return ("You are the independent checker of a Segment Zero style Short (sz-visual habit 9). You did not make it. Open every image file listed in "
-            f"{packet} with the Read tool, read the sentences, then answer every question with specifics (times, names). "
+            f"{packet} with the Read tool (also read the packet's \"lines\", \"questions\" and \"grips\" entries; each grips entry names a cropped image, its time, "
+            "the prop, the moment and the hands), read the sentences, then answer every question with specifics (times, names). "
             "A finding is anything a viewer would read as a mistake. Mark each finding blocking or note. BLOCKING = " + BLOCKING_CLASSES + ". "
             "NOTE = taste and polish (a costume detail, a prop half in the caption band, a pose that could be stronger). Reply with ONLY a JSON object: "
             '{"film_sha": "<copy film_sha from packet.json>", "pass": true|false, "answers": {"<question number>": "..."}, '
