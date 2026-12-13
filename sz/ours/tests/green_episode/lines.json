@@ -1,6 +1,6 @@
 {
  "lines": [
-  { "id": "l1", "text": "A clerk lifted the parcel off the crate.", "shows": ["hero", "parcel"] },
+  { "id": "l1", "text": "A lumberjack lifted the parcel off the crate.", "shows": ["hero", "parcel"] },
   { "id": "l2", "text": "He handed it to the nurse.", "shows": ["nurse", "parcel"] },
   { "id": "l3", "text": "The nurse set it on the second crate.", "shows": ["crate 2", "parcel"] },
   { "id": "l4", "text": "Then she sat down on the stool.", "shows": ["stool", "nurse"] }

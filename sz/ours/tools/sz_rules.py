@@ -479,7 +479,8 @@ def blocking(v: dict) -> list:
 
 
 def fmt_finding(f) -> str:
-    return " ".join(str(f.get(k, "")) for k in ("time", "what", "fix")).strip() if isinstance(f, dict) else str(f)
+    t = " ".join(str(f.get(k, "")) for k in ("time", "what")).strip() if isinstance(f, dict) else str(f)
+    return t if len(t) <= 200 else t[:197] + "..."   # the full text stays in checker_<stage>.json and the raw file
 
 
 def checker_prompt(packet: Path) -> str:
