@@ -429,3 +429,19 @@ def test_lost_connection_while_waiting_asks_the_same_call_again(tmp_path, monkey
     r = rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "v.mp4")}, (0, 9), rh.HOSTS[0], ws=tmp_path,
                          fn=fn)
     assert r.path.read_bytes() == b"ok" and Flaky.n == 4 and not fn.call.cancelled
+
+
+def test_a_call_that_never_started_charges_nothing(tmp_path):
+    led = rh.Ledger(tmp_path / "l.json")
+    n = {"x": 0}
+
+    def flaky(job, ch, h):
+        n["x"] += 1
+        if n["x"] == 1:
+            e = rh.Preempted("spawn lost")
+            e.used_h = 0.0
+            raise e
+        return rh.Rendered("c.mp4", 0.25)
+    hs = hosts(modal={"max_sessions": 1, "spf": {"a": 1.0}})
+    rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"modal": flaky}, hs, led, NOW, join=fake_join)
+    assert led.used(hs[0], NOW) == pytest.approx(0.25)

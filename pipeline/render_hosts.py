@@ -252,6 +252,11 @@ def frame_count(path):
         return None
 
 
+def _used(hours, est):
+    """hours a backend reported (0.0 = nothing ran, e.g. a call that never started); the estimate only when unknown"""
+    return est if hours is None else hours
+
+
 def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, join=concat, guard=None,
                  probe=frame_count):
     """job = {"id", "frames", "out", "page", optional "film_class" (a measured class; none = plan as the worst)};
@@ -311,10 +316,10 @@ def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, jo
                 try:
                     r = run(job, chunk, host)
                 except RenderFailed as e:
-                    charge(getattr(e, "used_h", None) or est)
+                    charge(_used(getattr(e, "used_h", None), est))
                     raise
                 except Preempted as e:
-                    charge(getattr(e, "used_h", None) or est)
+                    charge(_used(getattr(e, "used_h", None), est))
                     log(f"render_hosts: {host.name} chunk {chunk} preempted ({e}), try {attempt + 1}", "WARN")
                     if attempt == retries or stop.is_set():
                         raise
@@ -322,7 +327,7 @@ def render_video(job, backends, hosts=None, ledger=None, now=None, retries=2, jo
                 finally:
                     with lock:
                         live.pop(chunk, None)
-                charge(r.used_h if isinstance(r, Rendered) and r.used_h else est)
+                charge(_used(r.used_h if isinstance(r, Rendered) else None, est))
                 return r.path if isinstance(r, Rendered) else r
             return None
 
