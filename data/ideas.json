@@ -3243,6 +3243,24 @@
       "video_id": "20261213-221726-en-the-1913-monte-carlo-streak",
       "status": "produced",
       "created": "2026-12-14T02:16+05:30"
+    },
+    {
+      "canonical_en": "In 1992 a shipping container spilled 28,800 bath toys into the Pacific, and scientists used the floating ducks to map ocean currents",
+      "question": "How did 28,800 lost rubber ducks help scientists map the sea?",
+      "hook": "Twenty-eight thousand rubber ducks fell into the sea, and scientists thanked the shipping company.",
+      "angle": "A lost cargo turns into a free experiment, followed by the ducks over years, which makes it a story about luck and patience instead of a list of facts.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "status": "produced",
+      "created": "2026-12-14T04:37+05:30"
     }
   ],
   "backlog": [
@@ -3736,43 +3754,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "In 1992 a shipping container spilled 28,800 bath toys into the Pacific, and scientists used the floating ducks to map ocean currents",
-      "title": "The Lost Ducks That Mapped the Ocean",
-      "question": "How did 28,800 lost rubber ducks help scientists map the sea?",
-      "hook": "Twenty-eight thousand rubber ducks fell into the sea, and scientists thanked the shipping company.",
-      "angle": "A lost cargo turns into a free experiment, followed by the ducks over years, which makes it a story about luck and patience instead of a list of facts.",
-      "why_care": "It is a funny, true case of an expensive accident that became useful, and it makes ocean currents easy to picture.",
-      "payoff": "The shipping company lost its cargo, and the ocean kept the data.",
-      "visual_moments": [
-        "A container tumbles off a ship and cracks open, spilling yellow ducks",
-        "Ducks drifting past icebergs and tropical beaches",
-        "A scientist at a desk pinning a map with duck stickers"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Lucky Accidents",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "cold_open_rewind",
-        "hook": "why_question",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: documented January 1992 spill (about 28,800 toys), tracked by oceanographers including Curtis Ebbesmeyer. Verify how far the ducks traveled before scripting.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-13T22:15+05:30"
     },
     {
       "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",

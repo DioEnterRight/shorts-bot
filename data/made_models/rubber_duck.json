@@ -1,0 +1,86 @@
+{
+ "id": "rubber_duck",
+ "what": "rubber duck",
+ "words": [
+  "rubber",
+  "duck",
+  "rubber",
+  "duck",
+  "rubber",
+  "duck",
+  "rubber",
+  "duck"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.06,
+    0.0
+   ],
+   "size": [
+    0.14,
+    0.1,
+    0.18
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffd600",
+   "rough": 0.5,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.14,
+    0.06
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffd600",
+   "rough": 0.5,
+   "metal": 0
+  },
+  {
+   "s": "cone",
+   "at": [
+    0.0,
+    0.14,
+    0.12
+   ],
+   "size": [
+    0.04,
+    0.05,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ff8f00",
+   "rough": 0.6,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.14,
+  0.175,
+  0.23
+ ]
+}

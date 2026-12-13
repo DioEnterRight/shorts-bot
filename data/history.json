@@ -6456,6 +6456,32 @@
       "yt_video_id": "iLBVf4RDuGo",
       "yt_state": "posted",
       "published_at": "2026-12-14T02:38+05:30"
+    },
+    {
+      "id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "title": "The Lost Ducks That Mapped the Ocean",
+      "topic": "The Lost Ducks That Mapped the Ocean",
+      "canonical_en": "In 1992 a shipping container spilled 28,800 bath toys into the Pacific, and scientists used the floating ducks to map ocean currents",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Nearly twenty-nine thousand bath toys vanished at sea, and scientists called it a gift.",
+      "duration": 70.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "status": "queued",
+      "created": "2026-12-14T04:37+05:30"
     }
   ],
   "version": 2,

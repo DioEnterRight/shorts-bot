@@ -47,3 +47,11 @@
 {"ts": "2026-12-13T14:41:47Z", "video": "20261213-194300-en-the-cardiff-giant-and-barnum", "by": "claude", "asked": "giant_oath", "then": "made/giant_oath", "where": "beat 13 prop 1"}
 {"ts": "2026-12-13T16:49:37Z", "video": "20261213-221726-en-the-1913-monte-carlo-streak", "by": "claude", "asked": "roulette_wheel", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
 {"ts": "2026-12-13T16:49:37Z", "video": "20261213-221726-en-the-1913-monte-carlo-streak", "by": "claude", "asked": "roulette_wheel", "then": "make failed: make needs at least 3 shapes (a real object has parts: body, trim, handle...)", "where": "beat 9 prop 1"}
+{"ts": "2026-12-13T20:49:50Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "duck", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T21:02:45Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "rubber_duck", "then": "made/rubber_duck", "where": "beat 4 prop 1"}
+{"ts": "2026-12-13T21:02:45Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "red_beaver", "then": "made/red_beaver", "where": "beat 4 prop 2"}
+{"ts": "2026-12-13T21:02:45Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "blue_turtle", "then": "made/blue_turtle", "where": "beat 4 prop 3"}
+{"ts": "2026-12-13T21:02:45Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "leaf", "then": "made/leaf", "where": "beat 10 prop 1"}
+{"ts": "2026-12-13T21:02:52Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "rubber duck", "then": "made/rubber_duck", "where": "beat 4 prop 1"}
+{"ts": "2026-12-13T21:02:52Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "red beaver", "then": "made/red_beaver", "where": "beat 4 prop 2"}
+{"ts": "2026-12-13T21:02:52Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "blue turtle", "then": "made/blue_turtle", "where": "beat 4 prop 3"}
