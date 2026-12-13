@@ -2394,7 +2394,8 @@
       "ig_link": "https://www.instagram.com/reel/DgVhfS8PgiK/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-30T00:27+05:30"
+      "published_at": "2026-11-30T00:27+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-232502-en-the-man-who-sold-a-ghost-tow",
@@ -2416,7 +2417,8 @@
       "ig_link": "https://www.instagram.com/reel/DgVounwBraC/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-30T01:30+05:30"
+      "published_at": "2026-11-30T01:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-002857-en-the-match-king-s-fraud",
@@ -2438,7 +2440,8 @@
       "ig_link": "https://www.instagram.com/reel/DgVvDR7RpuJ/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-30T02:25+05:30"
+      "published_at": "2026-11-30T02:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-022659-en-george-c-parker-s-brooklyn-b",
@@ -6444,8 +6447,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261213-221726-en-the-1913-monte-carlo-streak",
-      "status": "queued",
-      "created": "2026-12-14T02:16+05:30"
+      "status": "published",
+      "created": "2026-12-14T02:16+05:30",
+      "slot": "2026-12-14 02:24",
+      "ig_media_id": "18077066909499509",
+      "ig_link": "https://www.instagram.com/reel/Dg5zqHvBXRo/",
+      "ig_state": "posted",
+      "yt_video_id": "iLBVf4RDuGo",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T02:38+05:30"
     }
   ],
   "version": 2,
