@@ -2233,7 +2233,8 @@
       "ig_state": "posted",
       "yt_video_id": "rhLcF0Cx8o4",
       "yt_state": "posted",
-      "published_at": "2026-11-29T17:00+05:30"
+      "published_at": "2026-11-29T17:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-163012-en-the-free-bread-trap",
@@ -6279,12 +6280,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261213-142446-en-yap-island-stone-money",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-13T15:30+05:30",
       "slot": "2026-12-13 16:48",
       "ig_media_id": "18152352265575853",
       "ig_link": "https://www.instagram.com/reel/Dg4wdO-JWhF/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "OX6VDwGc9IU",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T17:01+05:30"
     }
   ],
   "version": 2,

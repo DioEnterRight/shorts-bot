@@ -1033,6 +1033,12 @@
       "video_id": "kiH2VpJ6d-Y",
       "local_id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-13T11:31:11+00:00",
+      "video_id": "OX6VDwGc9IU",
+      "local_id": "20261213-142446-en-yap-island-stone-money",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1623,6 +1629,10 @@
     {
       "ts": "2026-12-13T08:56:50+00:00",
       "local_id": "20261212-190338-hi-used-chai-leaves-sold-as-gar"
+    },
+    {
+      "ts": "2026-12-13T11:31:11+00:00",
+      "local_id": "20261213-142446-en-yap-island-stone-money"
     }
   ],
   "attempts": [
@@ -2360,6 +2370,11 @@
       "ts": "2026-12-13T08:56:50+00:00",
       "local_id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-13T11:31:11+00:00",
+      "local_id": "20261213-142446-en-yap-island-stone-money",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2647,5 +2662,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-13T11:21:04+00:00"
+  "last_reconcile": "2026-12-13T11:31:11+00:00"
 }
