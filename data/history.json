@@ -2066,7 +2066,8 @@
       "ig_state": "posted",
       "yt_video_id": "WIUGIOY1a84",
       "yt_state": "posted",
-      "published_at": "2026-11-29T08:05+05:30"
+      "published_at": "2026-11-29T08:05+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-064619-en-the-veblen-effect-and-luxury",
@@ -2089,7 +2090,8 @@
       "ig_state": "posted",
       "yt_video_id": "_I6mvUT1Nxg",
       "yt_state": "posted",
-      "published_at": "2026-11-29T09:04+05:30"
+      "published_at": "2026-11-29T09:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-093213-en-bystander-effect-in-a-diner",
@@ -6200,7 +6202,11 @@
       },
       "tag": "vid-20261213-051149-en-default-tip-buttons",
       "status": "queued",
-      "created": "2026-12-13T06:54+05:30"
+      "created": "2026-12-13T06:54+05:30",
+      "slot": "2026-12-13 09:36",
+      "ig_media_id": "18144516769622230",
+      "ig_link": "https://www.instagram.com/reel/Dg3-7f2MNKu/",
+      "ig_state": "posted"
     },
     {
       "id": "20261213-075529-en-the-great-brink-s-robbery-an",
