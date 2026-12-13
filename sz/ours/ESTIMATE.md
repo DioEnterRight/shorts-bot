@@ -1,0 +1,38 @@
+# How long a Segment Zero Short takes when every rule is followed (2026-12-13)
+
+[M] = measured (source named) · [D] = derived from measured numbers · [A] = assumption (no measurement yet).
+
+## Machine time per step
+
+| step | light Short (35–45 s, 1–2 places, ≤ 4 figures, catalog models) | heavy Short (45–60 s, 2–3 places, new models, a crowd) |
+|---|---|---|
+| story + voice + transcript check | 10–20 min [A] (voice ~1 min, faster-whisper small.en ~1–2 min on CPU [A]) | same |
+| look targets (pack-only route) | < 1 min [M: look-auto is a file copy] | same |
+| build `film.js` (Claude) | 1.5–3 h [A; the train-robbery session built 4 shots in ~4 h without the rules, M below] | 4–8 h [A] incl. 1–3 new models |
+| staging check (`stagecheck.mjs`) per run | 40 s for 12.5 s of film (town-square) [M], ~4.6 min for 38.7 s (train-robbery, 7 figures, 67 objects) [M] | ~2–3 min per 17 s with 19 figures (golden-spike) [M] → 6–10 min per 50 s [D] |
+| other animatic checks (framecheck, camcheck, holes, key stills, lookcheck) | see `sz_rules` timing below | same |
+| fix rounds (≤ 3 per stage, sz-visual habit 3) | 1–3 extra check runs [A] | 2–3 [A] |
+| independent checker (3 calls: animatic, hook, final) | 10–20 min [A] | same |
+| hook render, final quality, ~3 s | PC GTX 1650: 1.8–6.1 s/frame → 3–9 min [M: LEDGER 2026-12-13 train-robbery] | same |
+| full final render | PC GTX 1650 ~1.5 h for 40 s [M]; Modal 4×T4 8.02 s/frame/T4 → ~40 min for 40 s [D: golden-spike 523 frames in 20.2 min on 4 T4, USD 1.00, M]; light 45 s on Modal USD 0.26–0.28 [M] | Modal 2×T4 1.53 h, USD 2.63 for a heavy 45 s [M]; PC Intel iGPU 8.74 s/frame → 4.4 h per 60 s [M: CHANNEL.md] |
+| sound (music plan, events, mix) + final + publish checks | 20–40 min [A] | 30–60 min [A] |
+
+Measured reference: the train-robbery session (no gates, several rules skipped) ran 06:59–12:45 UTC = **5.8 h** for a
+40 s Short including ~1.5 h of PC GPU render [M: session record + LEDGER].
+
+## Per video, every rule on
+
+| | light | heavy |
+|---|---|---|
+| wall clock, one session, cloud render | **~3–5 h** [D/A] | **~7–12 h** [D/A] |
+| of which render | ~0.7 h Modal (or ~1.5 h PC GTX 1650) | ~1.5 h Modal 2×T4 |
+| render cost | USD 0.3 (Modal, light) [M] | USD 2.6 (Modal, heavy) [M] |
+
+## What it means against 10 posts a day
+
+- 10 Segment Zero Shorts a day with every rule is **not reachable**: 10 × 3–5 h of Claude work is 30–50 h of agent
+  time a day, and the bot's Claude already ran out of its weekly limit at ~4 kit videos a day (napkin, 2026-12-02) [M].
+- Render money: the free Modal credit (USD 30/month, 80 % cap) covers ~9 heavy or ~90 light Shorts a month [M/D].
+- Realistic with every rule: **1–2 Segment Zero Shorts a day** (mostly light, packs reused so later episodes in one world
+  get cheaper, sz-visual `assets.md` §9), the other slots from the existing kit pipeline, or fewer daily posts.
+- The numbers marked [A] get measured on the first full gated episode; this file is updated then.

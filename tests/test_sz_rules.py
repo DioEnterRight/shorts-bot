@@ -129,3 +129,12 @@ def test_gate_lines_are_written_only_by_the_tool(tmp_path):
     assert st.count("Gate B:") == 1 and "auto-pass again" in st
     ok, why = R.gate_b_ok(ep)
     assert not ok and "hook_lock" in why                   # a record alone is not enough: the lock stills must exist and match
+
+
+def test_pipeline_gate_runs_the_rules_and_reports_failures(tmp_path):
+    from pipeline import sz_gate
+    assert "sitOn" in sz_gate.rules_packet() and "packet:sz-rules" not in sz_gate.rules_packet()
+    ep = episode(tmp_path, [{"id": "l1", "text": "In 1963, a gang stopped a train."}, {"id": "l2", "text": "Almost."}])
+    ok, rep = sz_gate.run(ep, "story")
+    fails = sz_gate.failures(rep)
+    assert not ok and any("first words" in f for f in fails) and any("every line shows" in f for f in fails)

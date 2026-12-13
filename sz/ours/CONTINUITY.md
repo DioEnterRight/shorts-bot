@@ -44,8 +44,8 @@ on, the **seat** under every sitting figure, the **door** every entrance uses, a
 every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. A missing one is **built, never faked**:
 
 - Anything that moves, opens or carries text: a three.js module copied from the closest catalog module, in the episode's
-  `props/` or `sets/` (pack `assets.md` §8: code is the default). Example: a mail van = a copy of `props/coach.js` with a
-  sliding side door as its own part (`set({ door })`) and sacks inside.
+  `props/` or `sets/` (pack `assets.md` §8: code is the default). Built so far: `sz/ours/props/mail_van.js` (a mail van with
+  a sliding door on each side, `set({ door })`, `doorOpen('R')`, named sacks inside, `anchors.handOut`); `add-ours.mjs` copies it.
 - A one-off complex **static** model: Blender (headless `bpy`, or the Blender MCP), exported as GLB, recoloured with the
   kit's materials in a module wrapper (pack `assets.md` §8). Blender never renders the film.
 - Seats in the catalog: `props/guard_post.js stool`, `props/office_chair.js`, the kitchen's and the board room's chairs;
