@@ -489,8 +489,8 @@ def checker_prompt(packet: Path) -> str:
             f"{packet} with the Read tool, read the sentences, then answer every question with specifics (times, names). "
             "A finding is anything a viewer would read as a mistake. Mark each finding blocking or note. BLOCKING = " + BLOCKING_CLASSES + ". "
             "NOTE = taste and polish (a costume detail, a prop half in the caption band, a pose that could be stronger). Reply with ONLY a JSON object: "
-            '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": [{"severity": "blocking"|"note", "time": "...", "what": "...", "fix": "..."}, ...]}. '
-            "pass is true only with no blocking finding.")
+            '{"film_sha": "<copy film_sha from packet.json>", "pass": true|false, "answers": {"<question number>": "..."}, '
+            '"findings": [{"severity": "blocking"|"note", "time": "...", "what": "...", "fix": "..."}, ...]}. pass is true only with no blocking finding.')
 
 
 def review(ep: Path, stage: str, verdict: str | None = None) -> int:
@@ -553,6 +553,9 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
         v = None
     if not isinstance(v, dict):   # an empty or broken answer is a checker that did not run, never a pass
         v = {"pass": False, "not_run": True, "findings": [{"severity": "blocking", "what": "checker not run: no JSON answer (see the raw file)"}]}
+    elif v.get("film_sha") != packet["film_sha"]:   # the answer must name the packet it read: an old verdict cannot pass new stills
+        v = {"pass": False, "not_run": True, "answered_film_sha": v.get("film_sha"),
+             "findings": [{"severity": "blocking", "what": f"checker answer is for film {v.get('film_sha')}, the packet is {packet['film_sha']}: not this film's verdict"}]}
     v["film_sha"], v["at"], v["questions"], v["source"], v["raw"] = packet["film_sha"], now(), qs, source, f"qc/{slug}/checker_{stage}_raw.txt"
     (qc / f"checker_{stage}.json").write_text(json.dumps(v, indent=1), encoding="utf-8")
     print(json.dumps({k: v[k] for k in ("pass", "findings") if k in v}, indent=1))

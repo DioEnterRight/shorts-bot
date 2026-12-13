@@ -182,14 +182,14 @@ def test_checker_verdict_is_tied_to_the_stills_and_gates_on_blocking_only(tmp_pa
     key.mkdir(parents=True)
     (key / "t1.00.jpg").write_bytes(b"jpg")
     vf = tmp_path / "v.json"
-    vf.write_text('{"pass": true, "findings": [{"severity": "note", "what": "brow shape"}]}', encoding="utf-8")
+    vf.write_text(json.dumps({"film_sha": R.film_sha(ep), "pass": True, "findings": [{"severity": "note", "what": "brow shape"}]}), encoding="utf-8")
     assert R.review(ep, "animatic", str(vf)) == 1                       # stills not stamped for this film: refused
     (key / "film_sha.txt").write_text(R.film_sha(ep), encoding="utf-8")
     assert R.review(ep, "animatic", str(vf)) == 0                       # a note alone does not block
     rep = R.Report(ep)
     R.checker(ep, "animatic", rep)
     assert rep.rows[-1]["ok"] and "1 notes" in rep.rows[-1]["detail"] and "verdict file" in rep.rows[-1]["detail"]
-    vf.write_text('{"pass": false, "findings": [{"severity": "blocking", "time": "1.4 s", "what": "parcel floats"}, "an old-style finding"]}', encoding="utf-8")
+    vf.write_text(json.dumps({"film_sha": R.film_sha(ep), "pass": False, "findings": [{"severity": "blocking", "time": "1.4 s", "what": "parcel floats"}, "an old-style finding"]}), encoding="utf-8")
     assert R.review(ep, "animatic", str(vf)) == 1
     rep = R.Report(ep)
     R.checker(ep, "animatic", rep)
@@ -245,3 +245,25 @@ def test_hindi_voice_rejects_latin_years_and_devanagari_captions(tmp_path):
 
 def test_norm_words_hindi_keeps_devanagari():
     assert R.norm_words("डाक गाड़ी रुकी। १९६३", "hi") == ["डाक", "गाड़ी", "रुकी", "1963"]
+
+
+def test_a_verdict_names_its_packet_and_the_gate_opens_up_to_the_hook_lock(tmp_path):
+    ep = episode(tmp_path, GOOD)
+    (ep / "film.js").write_text("// film", encoding="utf-8")
+    key = R.ws_root(ep) / "qc" / ep.name / "key"
+    key.mkdir(parents=True)
+    (key / "t1.00.jpg").write_bytes(b"jpg")
+    (key / "film_sha.txt").write_text(R.film_sha(ep), encoding="utf-8")
+    vf = tmp_path / "v.json"
+    vf.write_text(json.dumps({"film_sha": "0123456789abcdef", "pass": True, "findings": []}), encoding="utf-8")
+    assert R.review(ep, "animatic", str(vf)) == 1                       # an answer for another packet is refused
+    vf.write_text(json.dumps({"film_sha": R.film_sha(ep), "pass": True, "findings": [{"severity": "note", "what": "bare ceiling"}]}), encoding="utf-8")
+    assert R.review(ep, "animatic", str(vf)) == 0
+    rep = R.Report(ep)
+    rep.add("animatic", "staging + proofs", True)                       # every machine row ok (as on the green test episode)
+    R.checker(ep, "animatic", rep)
+    assert rep.stage_ok("animatic")
+    R.gate_records(ep, rep, "animatic")
+    assert f"film {R.film_sha(ep)}" in R.status_get(ep, "Animatic") and "verdict file" in R.status_get(ep, "Animatic")
+    ok, why = R.gate_b_ok(ep)
+    assert not ok and "hook must pass" in why and "animatic" not in why  # the animatic gate is open: next is the hook render and Gate B
