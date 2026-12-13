@@ -1063,6 +1063,12 @@
       "video_id": "iLBVf4RDuGo",
       "local_id": "20261213-221726-en-the-1913-monte-carlo-streak",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-13T23:43:26+00:00",
+      "video_id": "AwyNBp_yhSs",
+      "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1673,6 +1679,10 @@
     {
       "ts": "2026-12-13T21:08:19+00:00",
       "local_id": "20261213-221726-en-the-1913-monte-carlo-streak"
+    },
+    {
+      "ts": "2026-12-13T23:43:26+00:00",
+      "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t"
     }
   ],
   "attempts": [
@@ -2435,6 +2445,11 @@
       "ts": "2026-12-13T21:08:19+00:00",
       "local_id": "20261213-221726-en-the-1913-monte-carlo-streak",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-13T23:43:26+00:00",
+      "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2722,5 +2737,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-13T23:21:43+00:00"
+  "last_reconcile": "2026-12-13T23:43:26+00:00"
 }

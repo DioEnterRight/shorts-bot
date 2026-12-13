@@ -6481,12 +6481,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261214-021825-en-the-lost-ducks-that-mapped-t",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-14T04:37+05:30",
       "slot": "2026-12-14 04:48",
       "ig_media_id": "18125757263063132",
       "ig_link": "https://www.instagram.com/reel/Dg6C2DAMxs2/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "AwyNBp_yhSs",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T05:13+05:30"
     },
     {
       "id": "20261214-044135-en-the-1872-diamond-hoax",
