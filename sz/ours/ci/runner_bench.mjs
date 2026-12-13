@@ -20,6 +20,8 @@
 //        [--limit 7200] [--deadline <epoch s>] [--cold-only-after 1200] --json qc/bench/final.json
 //       times the frames in the order given (light -> heavy); a frame past min(limit, deadline) is cut and its browser
 //       killed, the heavier frames after it are marked not run; the JSON is rewritten after every frame
+//   extra: --chrome-args "<flags>" (appended to the launch flags, e.g. another WebGL backend), --require-renderer <regex>
+//          (stop before timing when the WebGL renderer string does not match), --save <dir> (keep each timed frame's JPEG)
 //   node ../ours/ci/runner_bench.mjs --summary qc/bench/*.json      markdown tables of the stage files
 // Read-only measurement: it never writes a video.
 import http from 'node:http';
@@ -115,8 +117,9 @@ const kill = async b => {
 };
 
 async function open(q, mode, t, ms) {
+  const extra = typeof opt['chrome-args'] === 'string' ? opt['chrome-args'].split(' ').filter(Boolean) : [];
   const browser = await puppeteer.launch({ executablePath: chrome, headless: true, protocolTimeout: 0,
-    args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run'] });
+    args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run', ...extra] });
   const tab = await browser.newPage();
   tab.setDefaultTimeout(0);
   const errors = [];
@@ -193,8 +196,12 @@ if (o.w.status !== 'ok' || o.errors.length) {
 const hookErr = await o.tab.evaluate(() => window.__SZHOOK || null);
 if (hookErr) { res.errors.push('hook: ' + hookErr); await kill(o.browser); await done(1); }
 res.renderer = await rendererOf(o.tab);
+res.chrome_args = typeof opt['chrome-args'] === 'string' ? opt['chrome-args'] : '';
 console.log(`${res.stage}: ${page} ?${res.q} renderer ${res.renderer}; page load (frame ${frames[0]} cold) ${o.ready_s.toFixed(1)} s`);
 await save();
+if (typeof opt['require-renderer'] === 'string' && !new RegExp(opt['require-renderer'], 'i').test(res.renderer || '')) {
+  notRun(0, `renderer is not /${opt['require-renderer']}/: ${res.renderer}`); res.frames.forEach(line); await kill(o.browser); await done(0);
+}
 
 for (let k = 0; k < frames.length; k++) {
   const f = frames[k];
@@ -227,6 +234,7 @@ for (let k = 0; k < frames.length; k++) {
   const total = (Date.now() - a) / 1000, v = w.v;
   const r = { frame: f, status: 'ok', s: +total.toFixed(2), submit: +v.submit.toFixed(2), grab: +v.grab.toFixed(3), xfer: +Math.max(0, total - v.submit - v.grab).toFixed(3),
     mbn: v.mbn, jpeg_kb: Math.round(v.u.length * 3 / 4 / 1024), sub_s: subTimes(got, a) };
+  if (typeof opt.save === 'string') { await mkdir(opt.save, { recursive: true }); r.jpeg = path.join(opt.save, `f${String(f).padStart(5, '0')}.jpg`); await writeFile(r.jpeg, Buffer.from(v.u.split(',')[1], 'base64')); }
   res.frames.push(r); line(r); await save();
 }
 await kill(o.browser);

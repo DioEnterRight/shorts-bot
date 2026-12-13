@@ -8,7 +8,9 @@ name: SZ runner bench
 #   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
 # train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.
 # BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything; off = measured, no run;
-# procs = throughput with 1, 2 and 4 Chrome processes on ONE runner (same frame, same CPU), CPU use sampled by vmstat.
+# procs = throughput with 1, 2 and 4 Chrome processes on ONE runner (same frame, same CPU), CPU use sampled by vmstat;
+# backends = the same FULL final frame on SwiftShader, Mesa lavapipe (ANGLE Vulkan) and Mesa llvmpipe (ANGLE GL / EGL) on
+# ONE runner: renderer string, s/frame, SHA-256 and SSIM of each frame against the SwiftShader one.
 # Read-only: no video, queue, data/ or secrets.
 on:
   pull_request:
@@ -24,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: procs
+  BENCH_MODE: backends
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 
@@ -40,7 +42,7 @@ jobs:
       - id: m
         run: |
           echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
-          if [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
+          if [ "$BENCH_MODE" = procs ] || [ "$BENCH_MODE" = backends ]; then f='["town-square","golden-spike"]'
           else f='["demo","town-square","golden-spike","train-robbery"]'; fi
           echo "films=$f" >> "$GITHUB_OUTPUT"
   bench:
@@ -106,7 +108,7 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bench, cheap stages (sub-frame counts, rough, mid)
-        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
         working-directory: sz/ws
         env:
           PAGE: ${{ steps.ep.outputs.page }}
@@ -122,7 +124,7 @@ jobs:
           timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid --q "s=1" --frames "$MEAN" \
             --deadline "$DL" --json "$D/mid.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
         with:
           name: sz-runner-bench-cheap-${{ matrix.film }}-${{ github.run_id }}
           path: sz/ws/qc/bench/
@@ -181,8 +183,42 @@ jobs:
           ' | tee -a "$D/procs.txt"
           { echo "### ${{ matrix.film }}: Chrome processes per runner (frame $FRAME, FULL final)"; echo '```'; cat "$D/procs.txt"; echo '```'; } \
             >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, WebGL backends (SwiftShader, lavapipe, llvmpipe) on the same FULL final frame
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'backends'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          FRAME: ${{ matrix.film == 'golden-spike' && '211' || '0' }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)
+          echo "lavapipe ICD: ${LVP:-none}; mesa: $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers 2>/dev/null)" | tee "$D/backends.txt"
+          G=/usr/bin/google-chrome
+          run() {   # name, chrome path, renderer regex, chrome args, env...
+            local n=$1 cp=$2 re=$3 args=$4; shift 4
+            env "$@" CHROME_PATH="$cp" timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage "backend_$n" \
+              --q "$FINAL_Q" --frames "$FRAME" --chrome-args "$args" --require-renderer "$re" --save "$D/frames_$n" \
+              --limit 3600 --deadline "$DL" --json "$D/backend_$n.json" 2>&1 | tail -3 | tee -a "$D/backends.txt"
+          }
+          run swiftshader "$CHROME_PATH" swiftshader ""
+          run lavapipe "$G" "llvmpipe|lavapipe" "--no-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan" \
+            VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)"
+          run llvmpipe_angle_gl_egl "$G" "llvmpipe" "--no-sandbox --use-gl=angle --use-angle=gl-egl" \
+            LP_NUM_THREADS="$(nproc)" EGL_PLATFORM=surfaceless
+          run llvmpipe_egl "$G" "llvmpipe" "--no-sandbox --use-gl=egl" LP_NUM_THREADS="$(nproc)" EGL_PLATFORM=surfaceless
+          REF=$(ls "$D"/frames_swiftshader/*.jpg 2>/dev/null | head -1)
+          for f in "$D"/frames_*/*.jpg; do
+            s=$(sha256sum "$f" | cut -c1-16)
+            q=$( [ -n "$REF" ] && ffmpeg -hide_banner -loglevel info -i "$REF" -i "$f" -lavfi ssim -f null - 2>&1 | grep -o 'All:[0-9.]*' )
+            echo "$f sha256 $s ssim_vs_swiftshader ${q:-?}" | tee -a "$D/backends.txt"
+          done
+          { echo "### ${{ matrix.film }}: WebGL backends (frame $FRAME, FULL final)"; echo '```'; cat "$D/backends.txt"; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
       - name: Summary
-        if: always() && steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
+        if: always() && steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
         working-directory: sz/ws
         run: |
           pkill -f -- '--enable-unsafe-swiftshader' || true
