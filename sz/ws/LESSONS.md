@@ -6,3 +6,4 @@
 - 2026-12-13 train-robbery skipped pack steps (look targets, plant in the first third, one camera, framecheck/holes/lookcheck/grid/notes, transcript 0.99 and 230-250 wpm, music plan, gates A/B/C, hook first, thumbnail + UPLOAD.md, picture proves narration) → all in sz_rules.py stages.
 - 2026-12-12 setup: GitHub's Ubuntu runners have no GPU and the pack's render.mjs passes no Linux GPU flags → CI points CHROME_PATH at sz/ours/ci/chrome.sh (SwiftShader opted in), never edits sz/pack.
 - 2026-12-12 setup: core.autocrlf is on for this repo on the PC → sz/pack is marked `-text` so install-engine --extras hash checks keep matching.
+- 2026-12-13: Turning a figure to full profile hides its costume front (the rig draws apron, buttons and badges on the front only); the checker reads it as the costume popping. Stage handoffs and sits at 3/4 to the camera. Name characters by what their costume shows (the hero's toque and plaid read as a lumberjack, not a clerk).
