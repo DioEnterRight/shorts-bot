@@ -31,11 +31,19 @@ VIDEO_S = 45                 # owner: 45 s videos
 HOOK_S = 3.0                 # [A] Gate B hook length (sz/ours/ESTIMATE.md: "hook render, final quality, ~3 s")
 SLOTS = 15                   # owner: at most 15 of the 20 concurrent jobs (the bot's own jobs need the rest)
 JOB_H = 6.0                  # GitHub: a job ends after 6 h
-SETUP_H = 0.15               # [A] per chunk job: runner start, checkout, npm ci + engine install (~5-9 min in the bench)
+SETUP_H = 0.05               # per chunk job: set-up 0.5-0.6 min to the first render step + page load, measured in the
+                             # smoke bench (run 49126434069), rounded up to 3 min; each chunk also draws one extra frame
+                             # at page load (main.js draws ?t= before READY), counted in stage_cost
 RENDERS_PER_STAGE = 2        # the render + one fix re-render
 DIRECTOR_H = 1.0             # [A] per stage: Claude director check + fix + re-check
 DAY_H = 24.0
 STAGES = ("hook", "rough", "mid", "final")
+# Runner CPUs differ: s/frame relative to the AMD EPYC 9V74, from the same frame (rough and mid) measured on two CPUs in
+# the smoke and full bench runs (49126434069, 49128964422): 8370C/9V74 1.46 & 1.41 (golden-spike), 7763/9V74 1.29 &
+# 1.25 (town-square), 8370C/6975P-C 1.74 & 1.64 (demo), 7763/6975P-C 1.56 & 1.55 (train-robbery) [D]. A chunk farm gets
+# whatever CPU each job lands on, so the slowest one seen sets the planning case. Unknown CPUs count as the slowest.
+CPU_SPEED = {"EPYC 9V74": 1.0, "EPYC 7763": 1.27, "6975P-C": 0.83, "Platinum 8370C": 1.435}
+SLOWEST = max(CPU_SPEED.values())
 
 
 @dataclass
@@ -53,6 +61,8 @@ def _ok(frames):
 def final_rate(final, count):
     """mean s/frame at FULL final from the timed frames and the film's sub-frame counts"""
     mean_sub = count["mean"]
+    if not final.get("frames"):
+        return Rate(None, None, "not measured")
     ok = [(f.get("mbn") or count["counts"][f["frame"]], f["s"]) for f in _ok(final.get("frames", []))]
     cut = [f for f in final.get("frames", []) if f.get("status") == "timeout"]
     lo = max([f["limit_s"] for f in cut], default=None)
@@ -65,9 +75,9 @@ def final_rate(final, count):
         if a < 0:
             a, b = 0.0, sum(s for _, s in ok) / sum(m for m, _ in ok)
         return Rate(a + b * mean_sub, lo, f"fit a {a:.0f} s + {b:.0f} s x sub-frames over {n} frames [D]")
-    if ok:
-        m, s = ok[0]
-        return Rate(s * mean_sub / m, lo, f"frame at {m} sub-frames scaled to the mean {mean_sub:.2f} [D]")
+    if ok:   # one sub-frame count only (the demo shot: 6 everywhere): their mean, scaled to the film's mean count
+        m, s = ok[0][0], sum(v for _, v in ok) / len(ok)
+        return Rate(s * mean_sub / m, lo, f"mean of {len(ok)} frame(s) at {m} sub-frames, scaled to {mean_sub:.2f} [D]")
     # nothing finished: a frame of m sub-frames past the limit puts the mean frame past limit x mean / m [D]
     # (the raster runs at read-back, so a cut frame shows no progress to extrapolate from)
     bounds = [f["limit_s"] * mean_sub / max(f.get("of") or count["counts"][f["frame"]], 1) for f in cut]
@@ -75,6 +85,16 @@ def final_rate(final, count):
     if load.get("status") == "timeout" and not bounds:
         bounds = [load.get("ready_s") or 0]
     return Rate(None, max(bounds, default=lo), "no frame finished inside the limit: lower bound only [D]")
+
+
+def cpu_factor(cpu):
+    """relative s/frame of a runner CPU (1.0 = EPYC 9V74); unknown = the slowest seen"""
+    return next((v for k, v in CPU_SPEED.items() if k in (cpu or "")), SLOWEST)
+
+
+def _scaled(r, k):
+    return Rate(None if r.s is None else r.s * k, None if r.lo is None else r.lo * k,
+                r.how + (f"; x{k:.2f} to the slowest runner CPU [D]" if k != 1 else ""))
 
 
 def stage_rate(doc):
@@ -86,7 +106,9 @@ def stage_rate(doc):
     return Rate(None, max([f["limit_s"] for f in cut], default=None), "cut at the limit" if cut else "not measured")
 
 
-def load_film(folder):
+def load_film(folder, slowest=False):
+    """one film's rates from its bench folder; slowest=True scales each stage from the CPU it ran on to the slowest
+    runner CPU seen (the planning case for a chunk farm)"""
     folder = Path(folder)
     docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")}
     if "count" not in docs:
@@ -95,20 +117,26 @@ def load_film(folder):
     for st in ("rough", "mid", "mid2"):
         if st in docs:
             rates[st] = stage_rate(docs[st])
+    if slowest:
+        rates = {k: _scaled(v, SLOWEST / cpu_factor(docs[k].get("host", {}).get("cpu"))) if k in docs else v
+                 for k, v in rates.items()}
     rates["hook"] = rates["final"]
-    return {"name": folder.name, "count": docs["count"], "rates": rates, "docs": docs}
+    cpus = {k: d.get("host", {}).get("cpu") for k, d in docs.items()}
+    return {"name": folder.name, "count": docs["count"], "rates": rates, "docs": docs, "cpus": cpus}
 
 
 def stage_cost(frames, s, slots=SLOTS, job_h=JOB_H, setup_h=SETUP_H):
     """(runner hours, wall hours) to render `frames` at s s/frame on up to `slots` concurrent jobs of <= job_h each.
-    None when one frame does not fit in a job."""
+    Each job pays set-up + one extra frame (the page draws a frame before it is ready). None when one frame does not
+    fit in a job."""
     s_h = s / 3600
+    setup_h = setup_h + s_h
     fpc = math.floor((job_h - setup_h) / s_h)   # frames that fit in one job
     if fpc < 1:
         return None
-    chunks = max(min(slots, frames), math.ceil(frames / fpc))   # use every slot, never a chunk past the job limit
+    waves = math.ceil(math.ceil(frames / fpc) / slots)   # fewest waves of jobs that keep every chunk inside a job
+    chunks = min(frames, waves * slots)                  # then every slot busy in every wave
     per = math.ceil(frames / chunks)
-    waves = math.ceil(chunks / slots)
     return chunks * setup_h + frames * s_h, waves * (setup_h + per * s_h)
 
 
@@ -128,7 +156,8 @@ def video_plan(rates, stages=STAGES, mid="mid", seconds=VIDEO_S, slots=SLOTS, re
             blocked.append(st)
             rows.append({"stage": st, "s_frame": r.s, "lo": r.lo, "runner_h": None, "wall_h": None})
             continue
-        rh, wh = c[0] * renders, (c[1] + director_h) * renders
+        n = renders.get(st, RENDERS_PER_STAGE) if isinstance(renders, dict) else renders
+        rh, wh = c[0] * n, (c[1] + director_h) * n
         runner_h += rh
         wall_h += wh
         rows.append({"stage": st, "s_frame": r.s, "lo": r.lo, "runner_h": rh, "wall_h": wh})
@@ -144,10 +173,12 @@ def _n(v, d=1):
 def report(films, scenarios=None):
     """markdown: per film the measured rates, then videos a day for each scenario (which stages run on GitHub)"""
     scenarios = scenarios or [
-        ("every stage on GitHub (mid = s=1)", STAGES, "mid"),
-        ("every stage on GitHub (mid = s=1.5&mb=4&mbmax=16)", STAGES, "mid2"),
-        ("rough + mid on GitHub, hook + final elsewhere", ("rough", "mid"), "mid"),
-        ("rough only on GitHub", ("rough",), "mid"),
+        ("every stage on GitHub (mid = s=1)", STAGES, "mid", RENDERS_PER_STAGE),
+        ("every stage on GitHub (mid = s=1.5&mb=4&mbmax=16)", STAGES, "mid2", RENDERS_PER_STAGE),
+        ("every stage on GitHub, final rendered once (its fix re-renders only the changed shots, not counted)", STAGES,
+         "mid", {"final": 1}),
+        ("rough + mid on GitHub, hook + final elsewhere", ("rough", "mid"), "mid", RENDERS_PER_STAGE),
+        ("rough only on GitHub", ("rough",), "mid", RENDERS_PER_STAGE),
     ]
     out = [(f"45 s video = {VIDEO_S * FPS} frames, hook {HOOK_S:g} s; each stage rendered {RENDERS_PER_STAGE}x; "
            f"{SLOTS} concurrent jobs x {DAY_H:g} h = {SLOTS * DAY_H:g} runner-h a day; job <= {JOB_H:g} h incl. "
@@ -160,15 +191,15 @@ def report(films, scenarios=None):
                                                    if r[k].lo else "unknown")
         out.append(f"| {f['name']} | {f['count']['mean']:.2f} | {g('rough')} | {g('mid')} | {g('mid2')} | {g('final')} | "
                    f"{r['final'].how} |")
-    for title, stages, mid in scenarios:
+    for title, stages, mid, renders in scenarios:
         out += ["", f"**{title}**", "",
                 "| film | " + " | ".join(f"{s} runner-h" for s in stages) + " | runner-h / video | wall h / video | videos a day |",
                 "|---|" + "---|" * (len(stages) + 3)]
         for f in films:
-            p = video_plan(f["rates"], stages, mid)
+            p = video_plan(f["rates"], stages, mid, renders=renders)
             cells = [_n(row["runner_h"]) if row["runner_h"] is not None else
                      (f"> {_n((row['lo'] or row['s_frame'] or 0) * (HOOK_S if row['stage'] == 'hook' else VIDEO_S) * FPS / 3600 * RENDERS_PER_STAGE, 0)}"
-                      if (row["lo"] or row["s_frame"]) else "no frame finished") for row in p["rows"]]
+                      if (row["lo"] or row["s_frame"]) else "not measured") for row in p["rows"]]
             out.append(f"| {f['name']} | " + " | ".join(cells) + f" | {_n(p['runner_h'])} | {_n(p['wall_h'])} | "
                        f"{p['per_day'] if not p['blocked'] else '0 (' + ', '.join(p['blocked']) + ' cannot run)'} |")
     return "\n".join(out)
@@ -177,8 +208,13 @@ def report(films, scenarios=None):
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     root = Path(argv[0]) if argv else Path("qc/bench")
-    films = [f for f in (load_film(d) for d in sorted(p for p in root.iterdir() if p.is_dir())) if f]
-    print(report(films))
+    dirs = sorted(p for p in root.iterdir() if p.is_dir())
+    for slowest, title in ((False, "as measured (each film on the runner CPU it got)"),
+                           (True, f"planning case: every stage on the slowest runner CPU seen (x{SLOWEST} vs EPYC 9V74)")):
+        films = [f for f in (load_film(d, slowest) for d in dirs) if f]
+        print(f"## {title}\n")
+        print(report(films))
+        print()
 
 
 if __name__ == "__main__":

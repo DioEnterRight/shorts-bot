@@ -57,16 +57,22 @@ def test_no_finished_frame_is_unknown_and_blocks_the_stage(tmp_path):
 
 
 def test_stage_cost_chunks_inside_the_job_limit():
-    # 1350 frames at 60 s: 22.5 runner-h of frames; 15 chunks of 90 frames = 1.5 h + set-up each
+    # 1350 frames at 60 s: 22.5 runner-h of frames; 15 chunks of 90 frames, each + set-up + one page-load frame
     rh, wall = rc.stage_cost(1350, 60, slots=15, job_h=6, setup_h=0.15)
-    assert rh == pytest.approx(15 * 0.15 + 22.5)
-    assert wall == pytest.approx(0.15 + 90 * 60 / 3600)
-    # 1350 frames at 1800 s: 11 frames per job -> 123 chunks in 9 waves of 15
+    o = 0.15 + 60 / 3600
+    assert rh == pytest.approx(15 * o + 22.5)
+    assert wall == pytest.approx(o + 90 * 60 / 3600)
+    # 1350 frames at 1800 s: 10 frames per job ((6 - 0.65) / 0.5) -> 135 chunks in 9 waves of 15
     rh, wall = rc.stage_cost(1350, 1800, slots=15, job_h=6, setup_h=0.15)
-    assert rh == pytest.approx(123 * 0.15 + 1350 * 0.5)
-    assert wall == pytest.approx(9 * (0.15 + 11 * 0.5))
-    # a frame longer than a job cannot run at all
-    assert rc.stage_cost(10, 6 * 3600, job_h=6) is None
+    assert rh == pytest.approx(135 * 0.65 + 1350 * 0.5)
+    assert wall == pytest.approx(9 * (0.65 + 10 * 0.5))
+    # 1350 frames at 310 s: at most 68 per job -> 20 chunks need 2 waves, so 30 chunks of 45 keep both waves full
+    rh, wall = rc.stage_cost(1350, 310, slots=15, job_h=6, setup_h=0.05)
+    o = 0.05 + 310 / 3600
+    assert rh == pytest.approx(30 * o + 1350 * 310 / 3600)
+    assert wall == pytest.approx(2 * (o + 45 * 310 / 3600))
+    # a frame longer than half a job cannot run (page-load frame + the frame itself)
+    assert rc.stage_cost(10, 3.1 * 3600, job_h=6) is None
 
 
 def test_videos_a_day_from_runner_hours_and_the_24_h_wall(tmp_path):
@@ -87,3 +93,19 @@ def test_report_names_every_film_and_scenario(tmp_path):
     films = [rc.load_film(tmp_path / "demo")]
     md = rc.report(films)
     assert "| demo |" in md and "every stage on GitHub" in md and "rough + mid on GitHub" in md
+
+
+def test_slowest_runner_scales_each_stage_from_its_own_cpu(tmp_path):
+    d = write_film(tmp_path, "film", [{"frame": 0, "status": "ok", "s": 100, "mbn": 6}], mean=6.0, rough=10.0)
+    for name, cpu in (("final", "AMD EPYC 9V74 80-Core Processor"), ("rough", "Intel(R) Xeon(R) Platinum 8370C CPU"),
+                      ("mid", "some new CPU"), ("count", "AMD EPYC 9V74 80-Core Processor")):
+        p = d / f"{name}.json"
+        doc = json.loads(p.read_text())
+        doc["host"] = {"cpu": cpu}
+        p.write_text(json.dumps(doc))
+    r = rc.load_film(d, slowest=True)["rates"]
+    assert r["final"].s == pytest.approx(100 * rc.SLOWEST)   # measured on the fastest CPU class
+    assert r["rough"].s == pytest.approx(10.0)               # already on the slowest
+    assert r["mid"].s == pytest.approx(20.0)                 # unknown CPU counts as the slowest: unchanged
+    assert r["hook"].s == r["final"].s
+    assert rc.load_film(d)["rates"]["final"].s == pytest.approx(100)
