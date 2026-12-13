@@ -6350,6 +6350,32 @@
       "tag": "vid-20261213-172651-en-why-banks-closed-at-3pm",
       "status": "queued",
       "created": "2026-12-13T18:31+05:30"
+    },
+    {
+      "id": "20261213-183325-hi-renting-used-wedding-sherwan",
+      "title": "Sherwani Kiraye Wali 🤵",
+      "topic": "Renting used wedding sherwanis to guests",
+      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने बिना दुकान खोले, 8 शेरवानियों से ₹20,000 कमा लिए!",
+      "duration": 70.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261213-183325-hi-renting-used-wedding-sherwan",
+      "status": "queued",
+      "created": "2026-12-13T19:41+05:30"
     }
   ],
   "version": 2,

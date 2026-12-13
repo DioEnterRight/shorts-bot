@@ -3189,6 +3189,24 @@
       "video_id": "20261213-172651-en-why-banks-closed-at-3pm",
       "status": "produced",
       "created": "2026-12-13T18:31+05:30"
+    },
+    {
+      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
+      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
+      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
+      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261213-183325-hi-renting-used-wedding-sherwan",
+      "status": "produced",
+      "created": "2026-12-13T19:41+05:30"
     }
   ],
   "backlog": [
@@ -3521,73 +3539,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-03T17:53+05:30"
-    },
-    {
-      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
-      "title": "Sherwani Kiraye Wali 🤵",
-      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
-      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
-      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
-      "why_care": "Wedding season is on right now, and everyone needs one outfit for a single evening.",
-      "payoff": "जिसने कहा था 'किराये के कपड़े कौन पहनेगा', उसी का भाई उसकी शेरवानी में नाच रहा था।",
-      "visual_moments": [
-        "Row of sherwanis on a rack with price tags",
-        "Cousins in a wedding hall in rented sherwanis",
-        "Calendar pages flipping with ticks"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "taane_wala",
-        "structure": "kiraye_ka_dhandha",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 40,
-            "unit": "rental",
-            "unit_price": 1200,
-            "amount": 48000,
-            "seller": "hero",
-            "buyer": "wedding guests"
-          },
-          {
-            "kind": "cost",
-            "amount": 24000,
-            "why": "8 second-hand sherwanis at ₹3,000"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "dry cleaning 40 × ₹100"
-          }
-        ],
-        "net": 20000,
-        "context": [
-          {
-            "amount": 10000,
-            "why": "price of a new sherwani"
-          }
-        ]
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
     },
     {
       "canonical_en": "A woman turns old sarees into cloth bags for sweet shops, netting ₹16,000 in 50 days",
