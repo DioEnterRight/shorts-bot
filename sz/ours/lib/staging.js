@@ -2,6 +2,7 @@
 //   node ../ours/tools/add-ours.mjs <slug>          (puts it at episodes/<slug>/lib/staging.js; import it as './lib/staging.js')
 // Every helper is a pure function of t (the renderer jumps in time and splits the film between machines). Rules: sz/ours/CONTINUITY.md.
 //   sitOn(G, seat, yaw)            sit ON a real object: seat = { top: [x, y, z] } or an Object3D (its top centre is used). No seat → throws. Never call R6.sit yourself.
+//   sitDown(G, S0, seat, yaw, u)   the move from standing (S0) onto the seat: hips back over it first, then down
 //   restOn(ctx, obj, at, o)        put obj on the first solid surface under the point `at` (ground, a table, the pile): no prop rests in the air. Returns the rest position.
 //   track(ctx, obj, keys, o)       the whole life of one prop: resting → picked up → handed on → put down. update(t) after the puppets are drawn; reach(t) = where the
 //                                  holder's hand must go (feed A.take / A.give). The prop is always on a surface, in a hand, or moving from one hand to the next.
@@ -29,10 +30,19 @@ export function sitOn(G, seat, yaw, o = {}) {
   return R6.sit(G, pos.toArray(), yaw, h);
 }
 
+// sit down onto a seat over u 0-1 from a standing state S0: the hips move back over the seat first (0-45 %), then lower onto it (35-100 %), never sitting on air
+export function sitDown(G, S0, seat, yaw, u, o = {}) {
+  const S1 = sitOn(G, seat, yaw, o), uu = Math.max(0, Math.min(1, u)), back = ss(uu / .45), down = ss((uu - .35) / .65);
+  const S = R6.mixS(S0, S1, ss(uu)); const p0 = V3(S0.pos), p1 = V3(S1.pos); S.pos = p0.lerp(p1, back).toArray();
+  const h0 = S0.hipY ?? R6.standY(G) * (S0.crouch ?? 1); S.hipY = h0 + (S1.hipY - h0) * down; delete S.crouch; return S;
+}
+
 const _rc = new THREE.Raycaster(), _dn = new THREE.Vector3(0, -1, 0);
 const solidMeshes = (ctx, skip) => { const out = []; ctx.scene.traverseVisible(m => { if (!m.isMesh || /^figure:/.test(m.name) || (skip && skip(m))) return; const a = Array.isArray(m.material) ? m.material[0] : m.material;
   if (!a || a.colorWrite === false || a.depthWrite === false || (a.alphaTest || 0) > 0 || (a.transparent && (a.opacity ?? 1) < .6)) return; out.push(m); }); return out; };
 const under = (o, root) => { for (let q = o; q; q = q.parent) if (q === root) return true; return false; };
+// place obj at a WORLD point whatever its parent is (a sack inside a van is a child of the van)
+export const setWorld = (obj, w) => { if (obj.parent) { obj.parent.updateMatrixWorld(true); obj.position.copy(obj.parent.worldToLocal(w.clone())); } else obj.position.copy(w); return obj; };
 // the bottom of obj below its origin (in its current rotation and scale)
 const bottomOffset = obj => { obj.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(obj); return obj.getWorldPosition(new THREE.Vector3()).y - b.min.y; };
 
@@ -42,8 +52,8 @@ export function restOn(ctx, obj, at, o = {}) {
   ctx.scene.updateMatrixWorld(true); _rc.set(p.clone().setY(p.y + from), _dn); _rc.near = 0; _rc.far = from + (o.below ?? 3);
   const h = _rc.intersectObjects(solidMeshes(ctx, skip), false)[0];
   if (!h) throw new Error(`restOn: nothing solid under ${p.toArray().map(x => x.toFixed(2))} for ${obj.name || 'the object'}`);
-  const off = bottomOffset(obj); obj.position.set(p.x, h.point.y + off + (o.lift ?? 0), p.z); obj.updateMatrixWorld(true);
-  return obj.position.clone();
+  const off = bottomOffset(obj); setWorld(obj, new THREE.Vector3(p.x, h.point.y + off + (o.lift ?? 0), p.z)); obj.updateMatrixWorld(true);
+  return obj.getWorldPosition(new THREE.Vector3());
 }
 
 export function doorGate(door, t, min = .6) {
@@ -77,14 +87,14 @@ export function track(ctx, obj, keys, o = {}) {
     holder(t) { const i = keyAt(t); const cur = K[i]; return cur && cur.hand ? cur.hand[0] : null; },
     // call after the puppets are drawn (their J are for time t)
     update(t) {
-      const i = keyAt(t); if (i < 0) { const f = K[0]; if (f.rest) { obj.visible = true; obj.position.copy(f.at); } else obj.visible = false; return api; }
+      const i = keyAt(t); if (i < 0) { const f = K[0]; if (f.rest) { obj.visible = true; setWorld(obj, f.at); } else obj.visible = false; return api; }
       const k = K[i], n = K[i + 1]; obj.visible = !k.hidden;
       if (k.hidden) return api;
-      if (k.rest) { obj.position.copy(k.at); return api; }
+      if (k.rest) { setWorld(obj, k.at); return api; }
       if (k.hand) { const a = palm(k.hand); if (!a) return api; const lift = k.lift ?? -.12, off = new THREE.Vector3(0, lift, 0);
-        if (n && n.hand && t > n.t - PASS) { const b = palm(n.hand); if (b) { obj.position.copy(a.lerp(b, ss((t - (n.t - PASS)) / PASS))).add(off); return api; } }
-        if (n && n.rest && t > n.t - PUT) { const u = ss((t - (n.t - PUT)) / PUT); obj.position.copy(a.add(off).lerp(n.at, u)); return api; }
-        obj.position.copy(a).add(off); }
+        if (n && n.hand && t > n.t - PASS) { const b = palm(n.hand); if (b) { setWorld(obj, a.lerp(b, ss((t - (n.t - PASS)) / PASS)).add(off)); return api; } }
+        if (n && n.rest && t > n.t - PUT) { const u = ss((t - (n.t - PUT)) / PUT); setWorld(obj, a.add(off).lerp(n.at, u)); return api; }
+        setWorld(obj, a.clone().add(off)); }
       return api; },
   };
   return api;

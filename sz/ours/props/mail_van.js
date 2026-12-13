@@ -62,7 +62,7 @@ export async function build(ctx, o = {}) {
   const lamp = new THREE.PointLight('#ffcf86', 0, 7, 1.6); lamp.position.set(DOOR_X - .3, WALLT - .3, 0); group.add(lamp);
   const sacks = []; const n = o.sacks ?? 12;
   for (let i = 0; i < n; i++) { const g = sackGeo(i * 1.7 + 1), m = add(g, i % 3 ? canvas : canvasD); m.name = `mail sack ${i + 1}`;
-    const row = Math.floor(i / 4), col = i % 4; m.position.set(DOOR_X - .6 + col * .42 + (row % 2) * .2, FLOOR + row * .34, HW - .7 - row * .32 - (col % 2) * .1); m.rotation.set(row ? .55 : .12, i * 1.3, row ? (col % 2 ? .3 : -.25) : .05);
+    const row = Math.floor(i / 4), col = i % 4; m.position.set(DOOR_X - .66 + col * .44 + (row % 2) * .18, FLOOR, HW - .55 - row * .5); m.rotation.set(0, i * 1.3, (col % 2 ? .05 : -.04));   // one layer on the floor: every sack rests on the floor
     const tie = add(new THREE.TorusGeometry(.045, .012, 6, 12).rotateX(PI / 2).translate(0, .55, 0), rope, m); tie.castShadow = false; sacks.push(m); }
   // ── frame, buffers, bogies (as props/coach.js) ──
   for (const s of [-1, 1]) { box(BL + .4, .22, .14, 0, FLOOR - .22, s * (HW - .3), dark); for (const z of [-.6, .6]) { add(new THREE.CylinderGeometry(.16, .16, .1, 16).rotateZ(PI / 2).translate(s * (HL + .5), .98, z), steel); box(.4, .12, .12, s * (HL + .3), .98, z, iron, .02); } }

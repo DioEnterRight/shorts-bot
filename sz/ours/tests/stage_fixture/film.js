@@ -16,8 +16,27 @@ import * as ST from './lib/staging.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); m.name = name; m.castShadow = m.receiveShadow = true; return m; };
 
+// ?scene=van: a mail sack is thrown out of the mail van's doorway onto the ground (declared free). With the door open it passes the doorway;
+// with ?bad=closed the door stays shut and the sack goes through it: the check must fail 'through' (the owner's "there was no open door").
+async function vanScene(ctx, bad) {
+  const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
+  const van = await MV.build(ctx, { parent: ctx.scene, sacks: 12 }); van.group.position.set(0, L.RAIL_TOP, 0); TR.track(ctx, { x0: -14, x1: 14, ballast: true });
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(60, .2, 60).translate(0, -.1, 0), new THREE.MeshStandardMaterial({ color: '#6f8a4a', roughness: .95 })); ground.name = 'ground'; ground.receiveShadow = true; ctx.scene.add(ground);
+  ctx.setState && ctx.setState('summer', false, true);
+  van.group.updateMatrixWorld(true);
+  const sack = van.sacks[8], W = v => van.group.localToWorld(v.clone());
+  const start = sack.getWorldPosition(new THREE.Vector3()), door = W(van.anchors.doorSill).add(new THREE.Vector3(0, .55, .05)), land = W(van.anchors.doorSill).add(new THREE.Vector3(.3, 0, 1.6)).setY(0);
+  const camAt = t => [ ...W(new THREE.Vector3(1.2 - t * .15, 1.6, 7.5)).toArray(), ...W(new THREE.Vector3(1.2, 1.4, 1)).toArray(), 46 ];
+  return { dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5, free: [{ match: 'mail sack 9', t0: 2.0, t1: 3.4, why: 'fixture: thrown out of the doorway' }] },
+    update(ts, tc) { const t = tc; place(ctx, camAt(ts)); van.set({ door: bad === 'closed' ? 0 : ss(seg(t, .4, 1.4)) });
+      const up = start.clone().add(new THREE.Vector3(0, .75, 0)), u = seg(t, 2.0, 3.2);   // lifted clear of the other sacks, then out through the doorway
+      const p = u < .25 ? start.clone().lerp(up, ss(u / .25)) : u < .5 ? up.clone().lerp(door, ss((u - .25) / .25)) : door.clone().lerp(land, (u - .5) * 2).add(new THREE.Vector3(0, .6 * Math.sin(Math.PI * (u - .5) * 2), 0));
+      ST.setWorld(sack, u <= 0 ? start : u >= 1 ? land : p); } };
+}
+
 export async function build(ctx) {
   const bad = ctx.Q.get('bad') || '';
+  if (ctx.Q.get('scene') === 'van') return vanScene(ctx, bad);
   ctx.setRange(.1, 400);
   const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
   const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);

@@ -128,7 +128,13 @@ def test_gate_lines_are_written_only_by_the_tool(tmp_path):
     st = (ep / "STATUS.md").read_text(encoding="utf-8")
     assert st.count("Gate B:") == 1 and "auto-pass again" in st
     ok, why = R.gate_b_ok(ep)
+    assert not ok and "animatic" in why                    # the whole film must pass the animatic stage for the current film.js
+    (ep / "film.js").write_text("// film", encoding="utf-8")
+    R.status_line(ep, "Animatic", f"auto-pass x (sz_rules animatic; film.js {R.sha(ep / 'film.js')})")
+    ok, why = R.gate_b_ok(ep)
     assert not ok and "hook_lock" in why                   # a record alone is not enough: the lock stills must exist and match
+    (ep / "film.js").write_text("// film changed after Gate B", encoding="utf-8")
+    assert "animatic" in R.gate_b_ok(ep)[1]                # any change to film.js closes the gate until the animatic stage passes again
 
 
 def test_pipeline_gate_runs_the_rules_and_reports_failures(tmp_path):

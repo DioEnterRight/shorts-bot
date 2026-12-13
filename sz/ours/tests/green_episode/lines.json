@@ -1,0 +1,10 @@
+{
+ "lines": [
+  { "id": "l1", "text": "A clerk lifted the parcel off the crate.", "shows": ["hero", "parcel"] },
+  { "id": "l2", "text": "He handed it to the fireman.", "shows": ["fireman", "parcel"] },
+  { "id": "l3", "text": "The fireman set it on the second crate.", "shows": ["crate 2", "parcel"] },
+  { "id": "l4", "text": "Then he sat down on the stool.", "shows": ["stool", "fireman"] }
+ ],
+ "plant": { "line": "l1", "object": "parcel" },
+ "payoff": { "line": "l3", "object": "parcel" }
+}

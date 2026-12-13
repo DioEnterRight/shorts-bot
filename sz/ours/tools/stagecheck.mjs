@@ -90,6 +90,17 @@ async function pageInit() {
     if (a.transparent && (a.opacity ?? 1) < .6) return false; if (a.blending === THREE.AdditiveBlending) return false;
     if (a.isMeshBasicMaterial && a.color && Math.max(a.color.r, a.color.g, a.color.b) > 1.2) return false; /* HDR flashes and glows (impact stars, muzzle fire) */ if ((a.alphaTest || 0) > 0) return false; if (m.isPoints || m.isLine || m.isSprite) return false; return !SOFT.test(chainName(m)); };
   for (const it of items) { it.nm = meshCount(it.o); let nm = it.o.name; if (!nm) it.o.traverse(m => { if (!nm && m.name && m !== it.o) nm = m.name; }); it.name = it.o.name || (nm ? `${nm} (${it.label})` : `${it.o.type} ${it.label}`); let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && !m.isPoints && !m.isSprite && solid(m)) solidAny = true; }); it.fx = FX.test(chainName(it.o) + ' ' + it.name) || !solidAny; }
+  // nested props: children of a set or vehicle whose local position or visibility changes during the film (a sack taken out of a van). Probed at 7 times.
+  // Mechanism parts (doors, wheels, rods …) and animals move by themselves and are not props.
+  { const MECH = /door|hatch|lid|gate|shutter|wheel|axle|rod|piston|lever|valve|crank|gear|rotor|blade|propeller|flag|hen|chicken|bird|dog|cat|horse|cow|sheep|pig|duck|fish|gull|crow|smoke|steam|flame|cloud/i;
+    const cand = []; for (const it of items) it.o.traverse(o => { if (o !== it.o && (o.isMesh || o.isGroup) && !underFig(o)) cand.push([o, it]); });
+    if (cand.length && cand.length < 60000 && api.update && !api.layers) {
+      const snaps = [0, .15, .3, .45, .6, .75, .9].map(f => { api.update(f * window.DUR, f * window.DUR); return cand.map(([o]) => [o.position.x, o.position.y, o.position.z, o.visible ? 1 : 0]); });
+      const dyn = new Set(cand.filter(([o], i) => snaps.some(sn => Math.abs(sn[i][0] - snaps[0][i][0]) + Math.abs(sn[i][1] - snaps[0][i][1]) + Math.abs(sn[i][2] - snaps[0][i][2]) > .01 || sn[i][3] !== snaps[0][i][3])).map(([o]) => o));
+      for (const [o, it] of cand) { if (!dyn.has(o)) continue; let up = false; for (let q = o.parent; q && q !== it.o; q = q.parent) if (dyn.has(q)) up = true; if (up) continue;
+        if (MECH.test(chainName(o))) continue; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
+        addItem(o, `${it.name} > ${o.name || o.type}`); items[items.length - 1].nested = true; it.hasNested = true; } } }
+  for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
   const visOf = o => { if (!o.visible) return false; let any = false; o.traverseVisible(m => { if (!any && m.isMesh && (mat0(m)?.visible !== false)) any = true; }); return any; };
   // camera projection (after render(t) the camera of the frame is set)
   const inFrameBox = b => { cam.updateMatrixWorld(); const p = V(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
@@ -119,7 +130,9 @@ async function pageInit() {
     const boxes = [], movers = [];
     for (const it of items) { const vis = visOf(it.o), I = { v: vis }; let bx = null;
       if (vis) { box.setFromObject(it.o); if (!box.isEmpty()) { bx = box.clone(); const c = bx.getCenter(V()), sz = bx.getSize(V()); I.c = c.toArray(); I.d = sz.length(); I.lo = bx.min.y; I.inF = inFrameBox(bx); I.sh = +_h.toFixed(4);
-          const pi = prev && prev.I[it.id]; if (!cutBetween && pi && pi.v && pi.c && Math.hypot(c.x - pi.c[0], c.y - pi.c[1], c.z - pi.c[2]) > .002) movers.push(it.o); } }
+          // a set or vehicle whose own transform did not change is not moving just because a prop inside it moves (its walls and doors stay walls)
+          const mw = it.o.matrixWorld.elements, moved = it.mw && mw.some((x, j) => Math.abs(x - it.mw[j]) > 1e-4); it.mw = [...mw];
+          const pi = prev && prev.I[it.id]; if (!cutBetween && pi && pi.v && pi.c && (moved || (!it.hasNested && Math.hypot(c.x - pi.c[0], c.y - pi.c[1], c.z - pi.c[2]) > .002))) movers.push(it.o); } }
       boxes.push(bx); row.I.push(I); }
     statics = solids.filter(m => !movers.some(o => under(m, o)));
     // figures (joints from the shadow proxy of cast/figure.js: head, body, hat, 8 limb segments, 2 feet, 2 palms)
@@ -150,7 +163,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -262,7 +275,7 @@ for (const i of smallIdx) {
     if (I.thr && !vm0 && (I.inF || P.inF)) thK.push(k); if (!I.inF || I.occ) return;
     const d = [I.c[0] - P.c[0], I.c[1] - P.c[1], I.c[2] - P.c[2]], sp = Math.hypot(...d) / dt;
     const vm = vehMove(k).some(v => v && Math.hypot(d[0] - v[0], d[1] - v[1], d[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
-    if (sp > .2 && !vm && I.hd > .35 && (P.hd ?? 99) > .35 && !allowed(ST.free, nm, r.t)) mvK.push(k);
+    if (sp > .2 && !vm && !it.nested && I.hd > .35 && (P.hd ?? 99) > .35 && !allowed(ST.free, nm, r.t)) mvK.push(k);
     if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);

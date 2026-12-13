@@ -48,6 +48,8 @@ QUESTIONS_FINAL = QUESTIONS + ["Mute test: from the twist to the end without sou
 
 # ───────────────────────── small helpers ─────────────────────────
 def sha(path: Path) -> str:
+    if not path.exists():
+        return "missing"
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for b in iter(lambda: f.read(1 << 20), b""):
@@ -222,11 +224,17 @@ def stage_voice(ep: Path, R: Report):
     wpm = len(words) / speech * 60 if speech > 0 else 0
     R.add(S, "pace", WPM[0] <= wpm <= WPM[1], f"{wpm:.0f} wpm (target {WPM[0]}-{WPM[1]}; sz-story tempo ~240)")
     vo = ep / "audio" / "vo.wav"
-    tc = load(ep / "audio" / "transcript_check.json", None)
+    if tl.get("estimated") and not vo.exists():
+        R.add(S, "transcript check", True, "estimated timeline (picture only, sz-visual): the check runs when the voice arrives; sound/final need the real take")
+        tc = None
+    else:
+        tc = load(ep / "audio" / "transcript_check.json", None)
     fresh = bool(tc and vo.exists() and tc.get("wav_sha") == sha(vo))
-    R.add(S, "transcript check", bool(fresh and tc.get("similarity", 0) >= SIMILARITY),
-          (f"similarity {tc.get('similarity')} ({len(tc.get('diffs', []))} differences printed in the file)" if tc else "not run: sz_rules.py <ep> transcribe") + ("" if fresh or not tc else "; stale (vo.wav changed)"),
-          "audio/transcript_check.json")
+    if not (tl.get("estimated") and not vo.exists()):
+        R.add(S, "transcript check", bool(fresh and tc.get("similarity", 0) >= SIMILARITY),
+            (f"similarity {tc.get('similarity')} ({len(tc.get('diffs', []))} open differences; accepted after reading: "
+            + ("; ".join(f"{a.get('script')}->{a.get('heard')} ({a.get('why')})" for a in tc.get("accepted", [])) or "none") + ")" if tc else "not run: sz_rules.py <ep> transcribe") + ("" if fresh or not tc else "; stale (vo.wav changed)"),
+            "audio/transcript_check.json")
     dur = film_dur(tl)
     pl = meta.get("plant")
     pl = pl if isinstance(pl, dict) else {"line": pl} if pl else None
@@ -252,7 +260,7 @@ def transcribe(ep: Path) -> int:
     except ImportError:
         print("faster-whisper is not installed: pip install -r sz/ours/requirements-sz.txt")
         return 1
-    model = WhisperModel(os.environ.get("SZ_WHISPER_MODEL", "base.en"), device="cpu", compute_type="int8")
+    model = WhisperModel(os.environ.get("SZ_WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8")
     # decode with soundfile + scipy (bot dependencies) and hand faster-whisper 16 kHz mono floats: no PyAV version coupling
     import numpy as np
     import soundfile as sf
@@ -269,7 +277,7 @@ def transcribe(ep: Path) -> int:
     want = norm_words(" ".join(x.get("text", "") for x in lines))
     accept = load(ep / "audio" / "transcript_accept.json", []) or []
     sim, diffs = similarity(want, heard, accept)
-    res = {"similarity": sim, "diffs": diffs, "accepted": accept, "wav_sha": sha(vo), "model": os.environ.get("SZ_WHISPER_MODEL", "base.en"), "at": now()}
+    res = {"similarity": sim, "diffs": diffs, "accepted": accept, "wav_sha": sha(vo), "model": os.environ.get("SZ_WHISPER_MODEL", "small.en"), "at": now()}
     (ep / "audio" / "transcript_check.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"similarity {res['similarity']}")
     for d in diffs:
@@ -283,13 +291,13 @@ def stage_look(ep: Path, R: Report):
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
 
 
-def look_auto(ep: Path) -> int:
+def look_auto(ep: Path, anchor: str | None = None) -> int:
     """No image tool in the bot: the skill's honest route 'none (pack only)'. A pack look-pack frame is the anchor; the cast is the engine rig."""
     if status_get(ep, "Style anchor"):
         print("Style anchor already set; nothing changed")
         return 0
     lp = ws_root(ep) / "look_pack"
-    pick = next((p for p in sorted(lp.glob("*.jpg")) if not p.name.startswith("char_")), None) if lp.exists() else None
+    pick = (lp / anchor) if anchor and (lp / anchor).exists() else next((p for p in sorted(lp.glob("*.jpg")) if not p.name.startswith("char_")), None) if lp.exists() else None
     if not pick:
         print("no look_pack images in the workspace (run sz/ours/setup_ws.sh)")
         return 1
@@ -326,6 +334,8 @@ def stage_animatic(ep: Path, R: Report):
     film = (ep / "film.js").read_text(encoding="utf-8") if (ep / "film.js").exists() else ""
     direct_sit = re.findall(r"\bR6\.sit\(", film)
     R.add(S, "seats via sitOn", not direct_sit, f"{len(direct_sit)} direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)" if direct_sit else "no direct R6.sit")
+    shutil.rmtree(qc / "stagecheck", ignore_errors=True)
+    shutil.rmtree(qc / "key", ignore_errors=True)
     rc, out = node(ep, str(HERE / "stagecheck.mjs"), page, "--json", f"qc/{slug}/stagecheck.json", "--stills", f"qc/{slug}/stagecheck")
     (qc / "stagecheck.log").write_text(out, encoding="utf-8")
     last = [x for x in out.splitlines() if x.startswith("STAGECHECK")]
@@ -349,7 +359,7 @@ def stage_animatic(ep: Path, R: Report):
         anchor = status_get(ep, "Style anchor")
         ap = (anchor or "").split()[0] if anchor else ""
         ref = ep / ap if ap and (ep / ap).exists() else None
-        stills = sorted(str(p.relative_to(ws_root(ep))) for p in (qc / "key").glob("t*.jpg"))
+        stills = sorted(str(p.relative_to(ws_root(ep))) for p in (qc / "key").glob("t*.jpg") if "_grid" not in p.name)
         if ref and stills:
             rc, out = node(ep, "tools/lookcheck.mjs", *stills, "--ref", str(ref.relative_to(ws_root(ep))))
             (qc / "lookcheck.log").write_text(out, encoding="utf-8")
@@ -358,6 +368,17 @@ def stage_animatic(ep: Path, R: Report):
             R.add(S, "lookcheck", False, "no style anchor or no key stills (look stage first)")
         rc, out = node(ep, "tools/grid.mjs", *stills)
         R.add(S, "grid stills", rc == 0, "3x3 grid drawn on the key stills for the checker", f"qc/{slug}/key")
+        # motion strip for the checker (sz-visual checks.md "motion": a strip of a caption-free render), 4 fps
+        dur = film_dur(load(ep / "timeline.json", {}))
+        shutil.rmtree(qc / "strip", ignore_errors=True)
+        ts = ",".join(f"{k / 4:.2f}" for k in range(int(dur * 4)))
+        rc, _ = node(ep, "tools/render.mjs", page, "--q", "s=.5&nocap=1", "--stills", ts, "--dir", f"qc/{slug}/strip")
+        n = len(list((qc / "strip").glob("t*.jpg")))
+        if rc == 0 and n:
+            frames = sorted((qc / "strip").glob("t*.jpg"), key=lambda p: float(p.stem[1:]))
+            (qc / "strip" / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in frames), encoding="utf-8")
+            ff("-y", "-f", "concat", "-safe", "0", "-i", str(qc / "strip" / "list.txt"), "-vf", f"scale=150:-1,tile={min(12, n)}x{(n + 11) // 12}", "-frames:v", "1", str(qc / "strip_4fps.jpg"))
+        R.add(S, "motion strip", rc == 0 and (qc / "strip_4fps.jpg").exists(), f"{n} frames at 4 fps for the checker", f"qc/{slug}/strip_4fps.jpg")
     checker(ep, "animatic", R)
 
 
@@ -369,14 +390,17 @@ def checker(ep: Path, stage: str, R: Report):
           f"qc/{ep.name}/checker_{stage}.json")
 
 
-def review(ep: Path, stage: str) -> int:
+def review(ep: Path, stage: str, verdict: str | None = None) -> int:
     """Independent checker: a separate Claude call (no shared context) answers the fixed questions on the stills and strips. Command:
     SZ_CHECKER_CMD (gets the packet path as its argument, prints JSON) or pipeline.brain.call_claude with the Read tool."""
     root, slug = ws_root(ep), ep.name
     qc = root / "qc" / slug
     pk = qc / f"packet_{stage}"
     pk.mkdir(parents=True, exist_ok=True)
-    files = [str(p) for p in sorted((qc / "key").glob("*.jpg"))]
+    files = [str(p) for p in sorted((qc / "key").glob("*.jpg")) if not p.name.endswith("_grid_grid.jpg")] + ([str(qc / "strip_4fps.jpg")] if (qc / "strip_4fps.jpg").exists() else [])
+    if not files:
+        print(f"no key stills in qc/{slug}/key: run the animatic stage first (sz_rules.py <ep> --stage animatic)")
+        return 1
     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
     if vid and vid.exists():
         strip = pk / "strip_6fps.jpg"
@@ -397,7 +421,9 @@ def review(ep: Path, stage: str) -> int:
               "A finding is anything a viewer would read as a mistake. Reply with ONLY a JSON object: "
               '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": ["<time> <what> <fix>", ...]}. pass is true only with no findings.')
     cmd = os.environ.get("SZ_CHECKER_CMD")
-    if cmd:
+    if verdict:   # the answer of a checker run outside this tool (a separate agent that read the same packet)
+        txt = Path(verdict).read_text(encoding="utf-8")
+    elif cmd:
         p = subprocess.run([*cmd.split(), str(pk / "packet.json")], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         txt = p.stdout
     else:
@@ -443,6 +469,9 @@ def lock_stills(ep: Path, out_dir: str) -> int:
 
 
 def gate_b_ok(ep: Path) -> tuple[bool, str]:
+    an = status_get(ep, "Animatic") or ""
+    if f"film.js {sha(ep / 'film.js')}" not in an:
+        return False, "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)"
     rec = status_get(ep, "Gate B")
     if not rec or "pass" not in rec:
         return False, "no Gate B record: the hook must pass first (sz_rules.py <ep> --upto hook)"
@@ -547,6 +576,8 @@ RUN = {"story": stage_story, "voice": stage_voice, "look": stage_look, "animatic
 
 def gate_records(ep: Path, R: Report, stage: str):
     ran = {r["stage"] for r in R.rows}
+    if stage == "animatic" and "animatic" in ran and R.stage_ok("animatic"):
+        status_line(ep, "Animatic", f"auto-pass {now()} (sz_rules animatic; film.js {sha(ep / 'film.js')})")
     if stage == "voice" and {"story", "voice"} <= ran and R.stage_ok("story") and R.stage_ok("voice"):
         status_line(ep, "Gate A", f"auto-pass {now()} (sz_rules story+voice; lines.json {sha(ep / 'lines.json')}, timeline.json {sha(ep / 'timeline.json')})")
     if stage == "hook" and {"animatic", "hook"} <= ran and R.stage_ok("hook") and R.stage_ok("animatic") and lock_stills(ep, f"episodes/{ep.name}/out/hook_lock") == 0:
@@ -564,14 +595,16 @@ def main(argv=None) -> int:
     ap.add_argument("--for", dest="for_", choices=["animatic", "hook", "final"])
     ap.add_argument("--assert", dest="assert_", choices=["gate-b"])
     ap.add_argument("--json")
+    ap.add_argument("--verdict", help="review: the JSON answer of a checker that ran outside this tool on the packet (pass, answers, findings)")
+    ap.add_argument("--anchor", help="look-auto: the look_pack image closest to the episode's place and light (e.g. world_02_kitchen.jpg)")
     a = ap.parse_args(argv)
     ep = Path(a.episode).resolve()
     if a.cmd == "transcribe":
         return transcribe(ep)
     if a.cmd == "review":
-        return review(ep, a.for_ or "animatic")
+        return review(ep, a.for_ or "animatic", a.verdict)
     if a.cmd == "look-auto":
-        return look_auto(ep)
+        return look_auto(ep, a.anchor)
     if a.assert_ == "gate-b":
         ok, why = gate_b_ok(ep)
         print(("GATE B: ok " if ok else "GATE B: closed ") + why)
