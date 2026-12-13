@@ -11,6 +11,9 @@ name: SZ runner bench
 # procs = throughput with 1, 2 and 4 Chrome processes on ONE runner (same frame, same CPU), CPU use sampled by vmstat;
 # backends = the same FULL final frame on SwiftShader, Mesa lavapipe (ANGLE Vulkan) and Mesa llvmpipe (ANGLE GL / EGL) on
 # ONE runner: renderer string, s/frame, SHA-256 and SSIM of each frame against the SwiftShader one.
+# lavapipe = per film, the full run's light / mean (+ the 2 next frames) / heavy FULL final frames on SwiftShader and on
+# Mesa lavapipe (headless ANGLE Vulkan) on the same runner, rough + mid at the mean frame on both, and town-square
+# frame 0 on lavapipe in every job (is lavapipe's picture the same on every runner CPU?). Frames kept for the picture check.
 # Read-only: no video, queue, data/ or secrets.
 on:
   pull_request:
@@ -26,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: backends
+  BENCH_MODE: lavapipe
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 
@@ -43,6 +46,7 @@ jobs:
         run: |
           echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
           if [ "$BENCH_MODE" = backends ]; then f='["town-square"]'
+          elif [ "$BENCH_MODE" = lavapipe ]; then f='["demo","town-square","golden-spike","train-robbery"]'
           elif [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
           else f='["demo","town-square","golden-spike","train-robbery"]'; fi
           echo "films=$f" >> "$GITHUB_OUTPUT"
@@ -109,7 +113,7 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bench, cheap stages (sub-frame counts, rough, mid)
-        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
+        if: steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
         working-directory: sz/ws
         env:
           PAGE: ${{ steps.ep.outputs.page }}
@@ -125,7 +129,7 @@ jobs:
           timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid --q "s=1" --frames "$MEAN" \
             --deadline "$DL" --json "$D/mid.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
+        if: steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
         with:
           name: sz-runner-bench-cheap-${{ matrix.film }}-${{ github.run_id }}
           path: sz/ws/qc/bench/
@@ -250,8 +254,54 @@ jobs:
           done
           { echo "### ${{ matrix.film }}: WebGL backends (frame $FRAME, FULL final)"; echo '```'; cat "$D/backends.txt"; echo '```'; } \
             >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, SwiftShader vs lavapipe (paired, same runner)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'lavapipe'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          FILM: ${{ matrix.film }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          # light, mean, mean+1, mean+2, heavy: the frames of full run 49128964422 (count.json picks)
+          case "$FILM" in
+            demo) L=0; M=69; H=138 ;; town-square) L=0; M=139; H=238 ;;
+            golden-spike) L=0; M=211; H=123 ;; train-robbery) L=0; M=777; H=296 ;;
+          esac
+          FR="$L,$M,$((M + 1)),$((M + 2)),$H"
+          LVA="--no-sandbox --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface"
+          G=/usr/bin/google-chrome
+          ss()  { timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$@" --deadline "$DL" 2>&1 | tail -8 | tee -a "$D/lavapipe.txt"; }
+          lvp() { env VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)" CHROME_PATH="$G" \
+                    timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$@" --chrome-args "$LVA" \
+                    --require-renderer llvmpipe --deadline "$DL" 2>&1 | tail -8 | tee -a "$D/lavapipe.txt"; }
+          {
+            echo "film $FILM, frames $FR; mesa $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers); $(google-chrome --version)"
+            echo "cpu: $(lscpu | sed -n 's/^Model name: *//p')"
+          } | tee "$D/lavapipe.txt"
+          lvp "$PAGE" --stage lvp_final --q "$FINAL_Q" --frames "$FR" --limit 3600 --save "$D/frames_lvp" --json "$D/lvp_final.json"
+          lvp "$PAGE" --stage lvp_rough --q "s=.6&sm=2048" --frames "$M" --limit 1800 --json "$D/lvp_rough.json"
+          lvp "$PAGE" --stage lvp_mid --q "s=1" --frames "$M" --limit 1800 --json "$D/lvp_mid.json"
+          ss "$PAGE" --stage ss_rough --q "s=.6&sm=2048" --frames "$M" --limit 1800 --json "$D/ss_rough.json"
+          ss "$PAGE" --stage ss_mid --q "s=1" --frames "$M" --limit 1800 --json "$D/ss_mid.json"
+          ss "$PAGE" --stage ss_final --q "$FINAL_Q" --frames "$FR" --limit 3600 --save "$D/frames_ss" --json "$D/ss_final.json"
+          # the same town-square frame on lavapipe in every job: the picture must not depend on the runner's CPU
+          if [ "$FILM" != town-square ]; then node tools/new-episode.mjs town-square --example town-square > /dev/null; fi
+          lvp episodes/town-square/index.html --stage lvp_town0 --q "$FINAL_Q" --frames 0 --limit 1800 --save "$D/frames_lvp_town0" \
+            --json "$D/lvp_town0.json"
+          for f in "$D"/frames_lvp/*.jpg; do
+            r="$D/frames_ss/$(basename "$f")"; s=$(sha256sum "$f" | cut -c1-16)
+            q=$( [ -f "$r" ] && ffmpeg -hide_banner -loglevel info -i "$r" -i "$f" -lavfi ssim -f null - 2>&1 | grep -o 'All:[0-9.]*' )
+            echo "$(basename "$f") lavapipe sha256 $s ssim_vs_swiftshader ${q:-?}" | tee -a "$D/lavapipe.txt"
+          done
+          echo "town-square frame 0 on lavapipe: sha256 $(sha256sum "$D"/frames_lvp_town0/*.jpg | cut -c1-16) (run 49171659109: 566d309ef1948c63)" \
+            | tee -a "$D/lavapipe.txt"
+          { echo "### $FILM: SwiftShader vs lavapipe"; echo '```'; cat "$D/lavapipe.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Summary
-        if: always() && steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs' && env.BENCH_MODE != 'backends'
+        if: always() && steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
         working-directory: sz/ws
         run: |
           pkill -f -- '--enable-unsafe-swiftshader' || true
