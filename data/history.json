@@ -6350,12 +6350,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261213-172651-en-why-banks-closed-at-3pm",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-13T18:31+05:30",
       "slot": "2026-12-13 21:36",
       "ig_media_id": "17942782842403252",
       "ig_link": "https://www.instagram.com/reel/Dg5RZXlN_n3/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "S8dDlQYQux4",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T21:49+05:30"
     },
     {
       "id": "20261213-183325-hi-renting-used-wedding-sherwan",
