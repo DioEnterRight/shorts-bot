@@ -428,7 +428,14 @@ def modal_backend(job, chunk, host, ws=None, fn=None):
         except Exception as e:  # no modal package, no token, app not deployed
             raise HostUnavailable(f"modal: {type(e).__name__}") from e
     t = time.time()
-    call = fn.spawn(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
+    try:
+        call = fn.spawn(job["page"], a, b, _page_tar(job["page"], ws), host.procs_per_gpu, FPS)
+    except Exception as e:  # mapped below: nothing ran yet, so nothing was billed
+        if type(e).__name__ in LOST:   # network / DNS lost before the call started: retried like a lost container
+            lost = Preempted(f"modal chunk {chunk}: spawn {type(e).__name__}: {str(e)[:200]}")
+            lost.used_h = 0.0
+            raise lost from e
+        raise HostUnavailable(f"modal spawn: {type(e).__name__}: {str(e)[:200]}") from e
     with _LIVE_LOCK:
         _LIVE.add(call)
     try:

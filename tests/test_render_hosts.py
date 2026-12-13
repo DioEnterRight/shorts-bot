@@ -394,3 +394,16 @@ def test_min_containers_raises_the_split_never_lowers_it(tmp_path):
     rh.render_video(job, {"modal": lambda j, c, h: calls.append(c) or "x"}, hosts(modal={"spf": {"a": 6.0}}),
                     rh.Ledger(tmp_path / "l2.json"), NOW, join=fake_join)
     assert len(calls) == 2                       # the planner's 2 stay
+
+
+def test_modal_spawn_lost_connection_is_retried_not_a_crash(tmp_path):
+    class ConnectionError(Exception):   # named like Modal's: DNS / network lost before the call starts
+        pass
+
+    class BadSpawn:
+        def spawn(self, *a):
+            raise ConnectionError("getaddrinfo failed")
+    with pytest.raises(rh.Preempted) as e:
+        rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "v.mp4")}, (0, 9), rh.HOSTS[0], ws=tmp_path,
+                         fn=BadSpawn())
+    assert e.value.used_h == 0.0 and not rh._LIVE
