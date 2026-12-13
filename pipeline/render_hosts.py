@@ -132,11 +132,12 @@ HOSTS = [
     # Modal T4 (deployed app sz-render, sz/ours/gpu/modal_render.py): ANGLE Vulkan, PROCS render processes per T4 (the
     # GPU idles at <= 20 %: the cost sits in Chrome's GPU process on the CPU, so more processes scale; 16 processes
     # broke WebGL programs on 12 Dec). s/frame per container at 8 processes, FULL final: demo 0.727 (139 frames),
-    # town-square 0.789 (375), golden-spike = the heaviest measured slice until the whole-film run (gs 80-140: 8.793),
+    # town-square 0.789 (375), golden-spike whole film 8.02 (523 frames on 4 T4s, 13 Dec: chunks 7.1-9.3; the 1.2
+    # planning margin covers the slowest chunk),
     # golden-spike frames 380-396 with every frame at 32 sub-frames 81.2 (3 of 8 processes failed and were re-run
     # alone: the stress bound as it really ran).
     # Quota: USD 30 credits a month (owner) / MODAL_RATE container hours; the credit guard checks Modal's own figure.
-    Host("modal", procs_per_gpu=8, spf={"demo": 0.727, "town": 0.789, "golden": 8.793, "golden32": 81.2},
+    Host("modal", procs_per_gpu=8, spf={"demo": 0.727, "town": 0.789, "golden": 8.02, "golden32": 81.2},
          startup_s=110, quota_h=round(MONTH_CREDIT_USD / MODAL_RATE, 1), period="month", max_sessions=10),
 ]
 # In code but off (owner, 13 Dec): never picked by the daily loop.
