@@ -2256,7 +2256,8 @@
       "ig_link": "https://www.instagram.com/reel/DgU1OnYTxFA/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T18:00+05:30"
+      "published_at": "2026-11-29T18:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-172637-en-the-clock-tax-of-1797",
@@ -2278,7 +2279,8 @@
       "ig_link": "https://www.instagram.com/reel/DgU90WFtBu-/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T19:15+05:30"
+      "published_at": "2026-11-29T19:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-183605-en-the-pratfall-effect",
@@ -6314,7 +6316,11 @@
       },
       "tag": "vid-20261213-153215-en-willie-sutton-s-famous-bank",
       "status": "queued",
-      "created": "2026-12-13T17:24+05:30"
+      "created": "2026-12-13T17:24+05:30",
+      "slot": "2026-12-13 19:12",
+      "ig_media_id": "17989469505129364",
+      "ig_link": "https://www.instagram.com/reel/Dg5A5xvttcT/",
+      "ig_state": "posted"
     },
     {
       "id": "20261213-172651-en-why-banks-closed-at-3pm",
