@@ -1,0 +1,67 @@
+{
+ "lines": [
+  {
+   "id": "l1",
+   "text": "In 1963, a gang stopped a mail train with a glove and a battery."
+  },
+  {
+   "id": "l2",
+   "text": "The glove hid the green signal. The battery lit the red one."
+  },
+  {
+   "id": "l3",
+   "text": "At three in the morning, the driver braked."
+  },
+  {
+   "id": "l4",
+   "text": "Inside were more than a hundred sacks of banknotes."
+  },
+  {
+   "id": "l5",
+   "text": "Two point six million pounds, passed up the bank in a human chain."
+  },
+  {
+   "id": "l6",
+   "text": "Then the gang vanished to a lonely farm, twenty seven miles away."
+  },
+  {
+   "id": "l7",
+   "text": "For days they hid, and waited, and got bored."
+  },
+  {
+   "id": "l8",
+   "text": "So they played a board game. With the stolen cash."
+  },
+  {
+   "id": "l9",
+   "text": "When they fled, they wiped the farm clean."
+  },
+  {
+   "id": "l10",
+   "text": "Almost."
+  },
+  {
+   "id": "l11",
+   "text": "On the game board and a ketchup bottle, police found their fingerprints."
+  },
+  {
+   "id": "l12",
+   "text": "Seven of them got thirty years in prison."
+  },
+  {
+   "id": "l13",
+   "text": "Britain's biggest robbery, undone by a game about money."
+  },
+  {
+   "id": "l14",
+   "text": "Follow Cons and Coins, and at out rich guy!",
+   "outro": true
+  }
+ ],
+ "pauses": {
+  "l10": 0.3,
+  "l11": 0.25,
+  "l13": 0.2,
+  "l14": 0.25
+ }
+}
