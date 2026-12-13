@@ -7,7 +7,8 @@ name: SZ runner bench
 #   mid    preview quality (s=1), mean frame; mid2 the cheaper-path rest (s=1.5&mb=4&mbmax=16), mean frame
 #   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
 # train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.
-# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything; off = measured, no run.
+# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything; off = measured, no run;
+# procs = throughput with 1, 2 and 4 Chrome processes on ONE runner (same frame, same CPU), CPU use sampled by vmstat.
 # Read-only: no video, queue, data/ or secrets.
 on:
   pull_request:
@@ -23,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: off
+  BENCH_MODE: procs
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 
@@ -34,9 +35,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.m.outputs.mode }}
+      films: ${{ steps.m.outputs.films }}
     steps:
       - id: m
-        run: echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
+          if [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
+          else f='["demo","town-square","golden-spike","train-robbery"]'; fi
+          echo "films=$f" >> "$GITHUB_OUTPUT"
   bench:
     needs: gate
     if: needs.gate.outputs.mode != 'off'
@@ -45,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        film: [demo, town-square, golden-spike, train-robbery]
+        film: ${{ fromJSON(needs.gate.outputs.films) }}
     steps:
       - name: Start time
         run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
@@ -100,7 +106,7 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bench, cheap stages (sub-frame counts, rough, mid)
-        if: steps.ep.outcome == 'success'
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
         working-directory: sz/ws
         env:
           PAGE: ${{ steps.ep.outputs.page }}
@@ -116,7 +122,7 @@ jobs:
           timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid --q "s=1" --frames "$MEAN" \
             --deadline "$DL" --json "$D/mid.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.ep.outcome == 'success'
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
         with:
           name: sz-runner-bench-cheap-${{ matrix.film }}-${{ github.run_id }}
           path: sz/ws/qc/bench/
@@ -137,8 +143,46 @@ jobs:
             --counts "$D/count.json" --limit 7200 --deadline "$DL" --json "$D/final.json" || echo "final: exit $?"
           timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid2 --q "s=1.5&mb=4&mbmax=16" --frames "$MEAN" \
             --limit 7200 --deadline "$DL" --json "$D/mid2.json" || echo "mid2: exit $?"
+      - name: Bench, Chrome processes per runner (P = 1, 2, 4 on the same FULL final frame)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'procs'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          # a 6-sub-frame frame of town-square (195 s on one process), the mean frame of golden-spike (11, 435 s)
+          FRAME: ${{ matrix.film == 'golden-spike' && '211' || '0' }}
+        run: |
+          set -uo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          for P in 1 2 4; do
+            vmstat -n 5 > "$D/vmstat_P$P.txt" & VM=$!
+            start=$(date +%s.%N); pids=()
+            for i in $(seq 1 "$P"); do
+              timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage "procs_P${P}_$i" --q "$FINAL_Q"                 --frames "$FRAME" --limit 5400 --deadline "$DL" --json "$D/procs_P${P}_$i.json" > "$D/procs_P${P}_$i.log" 2>&1 &
+              pids+=($!)
+            done
+            for p in "${pids[@]}"; do wait "$p" || echo "P=$P: a process exited $?"; done
+            wall=$(awk -v s="$start" -v e="$(date +%s.%N)" 'BEGIN{printf "%.1f", e-s}')
+            kill "$VM" 2>/dev/null || true
+            # CPU busy % (100 - idle) while the processes ran, vmstat's own samples after the first line
+            busy=$(awk 'NR>3 && NF>=15 {n++; b+=100-$15} END{if(n) printf "%.0f", b/n; else print "?"}' "$D/vmstat_P$P.txt")
+            echo "P=$P wall_s=$wall cpu_busy_pct=$busy" | tee -a "$D/procs.txt"
+          done
+          node -e '
+            const fs = require("fs"), D = "qc/bench", r = [];
+            for (const P of [1, 2, 4]) { const s = [];
+              for (let i = 1; i <= P; i++) { try { const j = JSON.parse(fs.readFileSync(`${D}/procs_P${P}_${i}.json`)); const f = j.frames[0];
+                s.push(f.status === "ok" ? f.s : null); } catch { s.push(null); } }
+              r.push({ P, s }); }
+            const one = r[0].s[0];
+            for (const x of r) { const ok = x.s.filter(v => v != null), m = ok.reduce((a, b) => a + b, 0) / (ok.length || 1);
+              console.log(`P=${x.P}: frame s per process ${x.s.map(v => v == null ? "failed" : v.toFixed(1)).join(", ")}; ` +
+                `throughput gain vs P=1 = P x t1 / mean tP = ${ok.length === x.P && one ? (x.P * one / m).toFixed(2) : "-"}`); }
+          ' | tee -a "$D/procs.txt"
+          { echo "### ${{ matrix.film }}: Chrome processes per runner (frame $FRAME, FULL final)"; echo '```'; cat "$D/procs.txt"; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
       - name: Summary
-        if: always() && steps.ep.outcome == 'success'
+        if: always() && steps.ep.outcome == 'success' && env.BENCH_MODE != 'procs'
         working-directory: sz/ws
         run: |
           pkill -f -- '--enable-unsafe-swiftshader' || true

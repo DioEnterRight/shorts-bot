@@ -177,6 +177,7 @@ def report(films, scenarios=None):
         ("every stage on GitHub (mid = s=1.5&mb=4&mbmax=16)", STAGES, "mid2", RENDERS_PER_STAGE),
         ("every stage on GitHub, final rendered once (its fix re-renders only the changed shots, not counted)", STAGES,
          "mid", {"final": 1}),
+        ("hook (Gate B) + rough + mid on GitHub, final elsewhere", ("hook", "rough", "mid"), "mid", RENDERS_PER_STAGE),
         ("rough + mid on GitHub, hook + final elsewhere", ("rough", "mid"), "mid", RENDERS_PER_STAGE),
         ("rough only on GitHub", ("rough",), "mid", RENDERS_PER_STAGE),
     ]
