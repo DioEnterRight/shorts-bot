@@ -6047,12 +6047,15 @@
         "ending": "taana_palat"
       },
       "tag": "vid-20261212-190338-hi-used-chai-leaves-sold-as-gar",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-12T20:08+05:30",
       "slot": "2026-12-13 14:24",
       "ig_media_id": "18293204248294056",
       "ig_link": "https://www.instagram.com/reel/Dg4f3zozPwa/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "kiH2VpJ6d-Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T14:26+05:30"
     },
     {
       "id": "20261212-201012-en-the-hunt-brothers-and-silver",
