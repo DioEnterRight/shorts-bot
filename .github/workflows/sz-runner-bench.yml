@@ -42,7 +42,8 @@ jobs:
       - id: m
         run: |
           echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
-          if [ "$BENCH_MODE" = procs ] || [ "$BENCH_MODE" = backends ]; then f='["town-square","golden-spike"]'
+          if [ "$BENCH_MODE" = backends ]; then f='["town-square"]'
+          elif [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
           else f='["demo","town-square","golden-spike","train-robbery"]'; fi
           echo "films=$f" >> "$GITHUB_OUTPUT"
   bench:
@@ -184,6 +185,9 @@ jobs:
           { echo "### ${{ matrix.film }}: Chrome processes per runner (frame $FRAME, FULL final)"; echo '```'; cat "$D/procs.txt"; echo '```'; } \
             >> "$GITHUB_STEP_SUMMARY"
       - name: Bench, WebGL backends (SwiftShader, lavapipe, llvmpipe) on the same FULL final frame
+        # run 49144889716: every Mesa flag set gave no WebGL context and the bench waited 1 h on each; so first a
+        # seconds-long probe of several flag sets (headless and a windowed Chrome on Xvfb), then the frame is timed
+        # only on a flag set whose renderer really is Mesa, cut at 20 min
         if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'backends'
         working-directory: sz/ws
         env:
@@ -191,24 +195,53 @@ jobs:
           FRAME: ${{ matrix.film == 'golden-spike' && '211' || '0' }}
         run: |
           set -uo pipefail
-          sudo apt-get install -y -qq mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri > /dev/null
+          sudo apt-get install -y -qq mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri xvfb > /dev/null
           B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
           DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
           LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)
           echo "lavapipe ICD: ${LVP:-none}; mesa: $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers 2>/dev/null)" | tee "$D/backends.txt"
           G=/usr/bin/google-chrome
-          run() {   # name, chrome path, renderer regex, chrome args, env...
-            local n=$1 cp=$2 re=$3 args=$4; shift 4
-            env "$@" CHROME_PATH="$cp" timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage "backend_$n" \
-              --q "$FINAL_Q" --frames "$FRAME" --chrome-args "$args" --require-renderer "$re" --save "$D/frames_$n" \
-              --limit 3600 --deadline "$DL" --json "$D/backend_$n.json" 2>&1 | tail -3 | tee -a "$D/backends.txt"
+          NS="--no-sandbox --disable-gpu-sandbox"
+          VKF="--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan"
+          export LP_NUM_THREADS="$(nproc)"
+          XV=(xvfb-run -a -s "-screen 0 1280x2000x24")
+          # name | headful (1/0) | chrome args | extra env
+          RECIPES=(
+            "h_vk|0|$NS $VKF|VK_ICD_FILENAMES=$LVP"
+            "h_vk_nosurface|0|$NS $VKF --disable-vulkan-surface|VK_ICD_FILENAMES=$LVP"
+            "h_gl_egl|0|$NS --use-gl=angle --use-angle=gl-egl|EGL_PLATFORM=surfaceless"
+            "h_gl|0|$NS --use-gl=angle --use-angle=gl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_gl|1|$NS --ozone-platform=x11 --use-gl=angle --use-angle=gl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_gl_egl|1|$NS --ozone-platform=x11 --use-gl=angle --use-angle=gl-egl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_vk|1|$NS --ozone-platform=x11 $VKF|VK_ICD_FILENAMES=$LVP"
+          )
+          GL=""; VK=""
+          for r in "${RECIPES[@]}"; do
+            IFS='|' read -r n hf args ev <<< "$r"
+            pre=(); hflag=""; [ "$hf" = 1 ] && { pre=("${XV[@]}"); hflag="--headful"; }
+            env $ev CHROME_PATH="$G" timeout --signal=KILL 120 "${pre[@]}" node "$B" --probe --stage "$n" $hflag \
+              --chrome-args "$args" --json "$D/probe_$n.json" > "$D/probe_$n.log" 2>&1
+            rend=$(jq -r '.renderer // "none"' "$D/probe_$n.json" 2>/dev/null || echo "none")
+            echo "probe $n (headful $hf): $rend" | tee -a "$D/backends.txt"
+            grep -m3 -E 'ERROR|FATAL|WARNING:.*(gpu|angle|vulkan|egl)' "$D/probe_$n.log" | cut -c1-240 | sed 's/^/    /' >> "$D/backends.txt" || true
+            if echo "$rend" | grep -qi llvmpipe; then
+              if echo "$rend" | grep -qi vulkan; then [ -z "$VK" ] && VK="$r"; else [ -z "$GL" ] && GL="$r"; fi
+            fi
+          done
+          time_frame() {   # name, headful, chrome path, chrome args, renderer regex, extra env
+            local n=$1 hf=$2 cp=$3 args=$4 re=$5 ev=$6; local pre=() hflag=""
+            [ "$hf" = 1 ] && { pre=("${XV[@]}"); hflag="--headful"; }
+            env $ev CHROME_PATH="$cp" timeout --signal=KILL $(( DL - $(date +%s) + 120 )) "${pre[@]}" node "$B" "$PAGE" $hflag \
+              --stage "backend_$n" --q "$FINAL_Q" --frames "$FRAME" --chrome-args "$args" --require-renderer "$re" \
+              --save "$D/frames_$n" --limit 1200 --deadline "$DL" --json "$D/backend_$n.json" 2>&1 | tail -3 | tee -a "$D/backends.txt"
           }
-          run swiftshader "$CHROME_PATH" swiftshader ""
-          run lavapipe "$G" "llvmpipe|lavapipe" "--no-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan" \
-            VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)"
-          run llvmpipe_angle_gl_egl "$G" "llvmpipe" "--no-sandbox --use-gl=angle --use-angle=gl-egl" \
-            LP_NUM_THREADS="$(nproc)" EGL_PLATFORM=surfaceless
-          run llvmpipe_egl "$G" "llvmpipe" "--no-sandbox --use-gl=egl" LP_NUM_THREADS="$(nproc)" EGL_PLATFORM=surfaceless
+          time_frame swiftshader 0 "$CHROME_PATH" "" swiftshader ""
+          for pick in "$GL" "$VK"; do
+            [ -z "$pick" ] && continue
+            IFS='|' read -r n hf args ev <<< "$pick"
+            time_frame "$n" "$hf" "$G" "$args" llvmpipe "$ev"
+          done
+          [ -z "$GL$VK" ] && echo "no flag set gave a Mesa (llvmpipe/lavapipe) WebGL context: nothing timed" | tee -a "$D/backends.txt"
           REF=$(ls "$D"/frames_swiftshader/*.jpg 2>/dev/null | head -1)
           for f in "$D"/frames_*/*.jpg; do
             s=$(sha256sum "$f" | cut -c1-16)

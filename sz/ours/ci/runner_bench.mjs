@@ -21,7 +21,11 @@
 //       times the frames in the order given (light -> heavy); a frame past min(limit, deadline) is cut and its browser
 //       killed, the heavier frames after it are marked not run; the JSON is rewritten after every frame
 //   extra: --chrome-args "<flags>" (appended to the launch flags, e.g. another WebGL backend), --require-renderer <regex>
-//          (stop before timing when the WebGL renderer string does not match), --save <dir> (keep each timed frame's JPEG)
+//          (stop before timing when the WebGL renderer string does not match), --save <dir> (keep each timed frame's JPEG),
+//          --headful (a windowed Chrome, e.g. under xvfb-run, for GL backends that headless Chrome cannot open)
+//   node ../ours/ci/runner_bench.mjs --probe --json qc/bench/probe.json [--chrome-args ...] [--headful]
+//       seconds-long check of one Chrome flag set: a blank WebGL2 canvas, its unmasked renderer string and the errors;
+//       no episode needed. Chrome's own stderr goes to this tool's stderr.
 //   node ../ours/ci/runner_bench.mjs --summary qc/bench/*.json      markdown tables of the stage files
 // Read-only measurement: it never writes a video.
 import http from 'node:http';
@@ -32,9 +36,16 @@ import os from 'node:os';
 import { pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2), opt = {}, pos = [];
+// values that are themselves Chrome flags ("--use-angle=vulkan ...") or may be empty: always take the next argument.
+// (Without this, run 49144889716 read "--chrome-args --no-sandbox ..." as a bare switch and Chrome got none of the flags.)
+const VALUE = new Set(['chrome-args', 'require-renderer']);
 for (let i = 0; i < argv.length; i++) {
-  if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
-  else pos.push(argv[i]);
+  const eq = argv[i].startsWith('--') ? argv[i].indexOf('=') : -1;
+  if (eq > 2) opt[argv[i].slice(2, eq)] = argv[i].slice(eq + 1);
+  else if (argv[i].startsWith('--')) {
+    const k = argv[i].slice(2);
+    opt[k] = VALUE.has(k) && i + 1 < argv.length ? argv[++i] : argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
+  } else pos.push(argv[i]);
 }
 const FPS = 30, ROOT = process.cwd();
 const fmt = (v, d = 1) => v == null || Number.isNaN(v) ? '-' : (+v).toFixed(d);
@@ -65,6 +76,38 @@ if (opt.summary) {
 
 // ---------------------------------------------------------------- browser
 const page = pos[0];
+const chromeExtra = () => typeof opt['chrome-args'] === 'string' ? opt['chrome-args'].split(' ').filter(Boolean) : [];
+const CTX_FAIL = /WebGL context could not be created|Error creating WebGL context|could not create a WebGL/i;
+if (opt.probe && opt.json) {
+  // which WebGL the flag set gives, in seconds (the backends bench of run 49144889716 waited 1 h on a page with none)
+  let pp;
+  for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(process.cwd(), 'node_modules', 'puppeteer-core', ...p); if (!pp && existsSync(f)) try { pp = (await import(pathToFileURL(f).href)).default; } catch {} }
+  const exe = process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH) ? process.env.CHROME_PATH : '/usr/bin/google-chrome';
+  const out = { probe: opt.stage || 'probe', chrome: exe, headful: !!opt.headful, chrome_args: opt['chrome-args'] || '', renderer: null, vendor: null, version: null, errors: [] };
+  const t0 = Date.now();
+  try {
+    const b = await pp.launch({ executablePath: exe, headless: !opt.headful, protocolTimeout: 60_000, dumpio: true,
+      args: ['--ignore-gpu-blocklist', '--enable-gpu', '--no-first-run', ...chromeExtra()] });
+    out.spawnargs = b.process()?.spawnargs?.slice(1) ?? null;
+    const tab = await b.newPage();
+    tab.on('console', m => { if (m.type() === 'error') out.errors.push(m.text()); });
+    const r = await tab.evaluate(() => {
+      const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return null;
+      const e = gl.getExtension('WEBGL_debug_renderer_info');
+      return { renderer: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+        vendor: e ? gl.getParameter(e.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), version: gl.getParameter(gl.VERSION) };
+    });
+    if (r) Object.assign(out, r); else out.errors.push('no WebGL context');
+    await Promise.race([b.close().catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
+    try { b.process()?.kill('SIGKILL'); } catch {}
+  } catch (e) { out.errors.push(String(e).slice(0, 400)); }
+  out.seconds = (Date.now() - t0) / 1000;
+  await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true });
+  await writeFile(opt.json, JSON.stringify(out, null, 1));
+  console.log(`probe ${out.probe}: renderer ${out.renderer} (${out.version}) in ${out.seconds.toFixed(1)} s${out.errors.length ? '; errors: ' + out.errors.join(' | ').slice(0, 300) : ''}`);
+  process.exit(0);
+}
 if (!page || !opt.json) { console.error('usage: runner_bench.mjs <page> (--count | --stage <name> --frames a,b,c) --q "<query>" --json out.json'); process.exit(2); }
 let puppeteer;
 for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(ROOT, 'node_modules', 'puppeteer-core', ...p); if (!puppeteer && existsSync(f)) try { puppeteer = (await import(pathToFileURL(f).href)).default; } catch {} }
@@ -117,9 +160,8 @@ const kill = async b => {
 };
 
 async function open(q, mode, t, ms) {
-  const extra = typeof opt['chrome-args'] === 'string' ? opt['chrome-args'].split(' ').filter(Boolean) : [];
-  const browser = await puppeteer.launch({ executablePath: chrome, headless: true, protocolTimeout: 0,
-    args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run', ...extra] });
+  const browser = await puppeteer.launch({ executablePath: chrome, headless: !opt.headful, protocolTimeout: 0,
+    args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run', ...chromeExtra()] });
   const tab = await browser.newPage();
   tab.setDefaultTimeout(0);
   const errors = [];
@@ -131,7 +173,12 @@ async function open(q, mode, t, ms) {
   subs.length = 0;
   const a = Date.now();
   await tab.goto(`http://127.0.0.1:${server.address().port}/${page}?${q}${t == null ? '' : `&t=${t.toFixed(6)}`}`, { waitUntil: 'domcontentloaded', timeout: 0 });
-  const w = await race(tab.waitForFunction('window.READY === true', { timeout: 0, polling: 1000 }), ms);
+  // READY, or stop at once when the page reports it got no WebGL context (it would never get READY)
+  let stopWatch;
+  const noCtx = new Promise((_, no) => { const iv = setInterval(() => { if (errors.some(e => CTX_FAIL.test(e))) { clearInterval(iv); no(new Error('no WebGL context')); } }, 1000); stopWatch = () => clearInterval(iv); });
+  noCtx.catch(() => {});
+  const w = await race(Promise.race([tab.waitForFunction('window.READY === true', { timeout: 0, polling: 1000 }), noCtx]), ms);
+  stopWatch();
   const loadSubs = subs.splice(0);
   return { browser, tab, errors, w, ready_s: (Date.now() - a) / 1000, loadSubs, a };
 }
@@ -184,6 +231,7 @@ if (budget() < 60_000) { notRun(0, 'job budget used up before this stage'); res.
 const lim0 = budget();
 const o = await open(res.q, 'time', frames[0] / FPS, lim0);
 res.load = { frame: frames[0], ready_s: +o.ready_s.toFixed(1), status: o.w.status, sub_s: subTimes(o.loadSubs, o.a), subs_done: o.loadSubs.length };
+res.spawnargs = o.browser.process()?.spawnargs?.slice(1) ?? null;   // the flags Chrome really got
 if (o.w.status !== 'ok' || o.errors.length) {
   const n = o.loadSubs[0]?.n ?? counts?.[frames[0]] ?? null, k = o.loadSubs.length;
   const f = { frame: frames[0], cold: true, status: o.w.status === 'ok' ? 'error' : o.w.status, limit_s: lim0 / 1000, subs_done: k, of: n,
