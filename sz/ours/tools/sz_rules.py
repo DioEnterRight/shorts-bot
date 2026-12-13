@@ -52,7 +52,9 @@ QUESTIONS = [               # the independent checker's fixed questions (sz-visu
     "For every sitting figure: what is under the hips (chair, stool, bench, crate, sack)? For every opening something passes through: is it open?",
     "For every sentence: what in the frame proves it, on its words? Name the sentence if nothing does.",
     "Camera and framing: one continuous camera inside a place; anything cut off at the edges, in the caption band (62-76 % of the height), or hidden behind a foreground?",
-    "Acting: is anyone frozen, sliding, or with hands in mid-air instead of on their prop?",
+    "Acting and hands: is anyone frozen or sliding? " + "For every hand that holds or touches something: no clipping into it, no gap, grip like a real person. "
+    "For each one: does any part of the hand sink into the object, is there a gap between hand and object, and is it held where a person holds it "
+    "(a box at its sides' bottom edges or corners in both hands, a jug by its handle), staying on it from the pick-up to the let-go?",
     "World and light: any bare cell in the 3x3 grid, a large single-material surface, a plain sky, or geometry seen through?",
 ]
 QUESTIONS_FINAL = QUESTIONS + ["Mute test: from the twist to the end without sound, is the trick understood from the picture alone?"]
@@ -451,7 +453,43 @@ def stage_animatic(ep: Path, R: Report):
             (qc / "strip" / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in frames), encoding="utf-8")
             ff("-y", "-f", "concat", "-safe", "0", "-i", str(qc / "strip" / "list.txt"), "-vf", f"scale=150:-1,tile={min(12, n)}x{(n + 11) // 12}", "-frames:v", "1", str(qc / "strip_4fps.jpg"))
         R.add(S, "motion strip", rc == 0 and (qc / "strip_4fps.jpg").exists(), f"{n} frames at 4 fps for the checker", f"qc/{slug}/strip_4fps.jpg")
+    grip_sheet(ep, sj, R)
     checker(ep, "animatic", R)
+
+
+def grip_sheet(ep: Path, sj: dict, R: Report):
+    """Full-resolution crops of every moment a hand takes, passes, carries, sets down or lets go of a moving prop (stagecheck.json "grips"),
+    for the checker's hands question (owner: no clipping into it, no gap, grip like a real person)."""
+    S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
+    qc = ws_root(ep) / "qc" / slug
+    for d in ("grips", "grips_full"):
+        shutil.rmtree(qc / d, ignore_errors=True)
+    gs, seen = [], set()
+    for g in sj.get("grips") or []:
+        k = f"{float(g['t']):.2f}"
+        if k not in seen and len(gs) < 16:
+            seen.add(k)
+            gs.append({**g, "t": float(k)})
+    if not gs:
+        R.add(S, "grip sheet", True, "no prop is held: nothing to crop")
+        return
+    rc, _ = node(ep, "tools/render.mjs", page, "--q", "s=1&nocap=1", "--stills", ",".join(f"{g['t']:.2f}" for g in gs), "--dir", f"qc/{slug}/grips_full")
+    (qc / "grips").mkdir(parents=True, exist_ok=True)
+    out = []
+    for j, g in enumerate(gs):
+        src = qc / "grips_full" / f"t{g['t']:.2f}.jpg"
+        x0, x1, y0, y1 = g["rect"]   # NDC of the prop's box: x right, y up
+        cx, cy, w, h = (x0 + x1) / 4 + .5, .5 - (y0 + y1) / 4, (x1 - x0) / 2, (y1 - y0) / 2
+        w = min(1.0, max(.34, w * 2.4))
+        h = min(1.0, max(.2, h * 2.4))
+        fx, fy = min(max(0.0, cx - w / 2), 1 - w), min(max(0.0, cy - h / 2), 1 - h)
+        dst = qc / "grips" / f"g{j:02d}_t{g['t']:.2f}.jpg"
+        if src.exists():
+            ff("-y", "-i", str(src), "-vf", f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale=720:-2", str(dst))
+        if dst.exists():
+            out.append({"file": str(dst), "t": g["t"], "prop": g["prop"], "moment": g["ev"], "hands": g["hands"]})
+    (qc / "grips" / "grips.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    R.add(S, "grip sheet", rc == 0 and len(out) == len(gs), f"{len(out)} hand moments cropped at full size for the checker (take, carry, pass, set down, let go)", f"qc/{slug}/grips")
 
 
 def checker(ep: Path, stage: str, R: Report):
@@ -459,15 +497,20 @@ def checker(ep: Path, stage: str, R: Report):
     fresh = bool(v and v.get("film_sha") == film_sha(ep))
     src = f" [checker: {v.get('source', 'unknown')}]" if v else ""
     bl, notes = (blocking(v), [f for f in v.get("findings", []) if not is_blocking(f)]) if v else ([], [])
-    R.add(stage, "independent checker", bool(v and fresh and not v.get("not_run") and not bl),
+    if v and not fresh:   # a verdict on an older film says nothing about this one: do not show its findings as if they were current
+        R.add(stage, "independent checker", False, f"not run for this film (the last verdict is for film {v.get('film_sha', 'unknown')}): sz_rules.py <ep> review --for {stage}{src}",
+              f"qc/{ep.name}/checker_{stage}.json")
+        return
+    R.add(stage, "independent checker", bool(v and not v.get("not_run") and not bl),
           ((("no blocking findings" + (f"; {len(notes)} notes: " + "; ".join(fmt_finding(f) for f in notes[:3]) if notes else "")) if not bl
-            else "blocking: " + "; ".join(fmt_finding(f) for f in bl[:4])) + ("" if fresh else " (not run for this film: sz_rules.py <ep> review --for " + stage + ")") + src) if v else f"not run: sz_rules.py <ep> review --for {stage}",
+            else "blocking: " + "; ".join(fmt_finding(f) for f in bl[:4])) + src) if v else f"not run: sz_rules.py <ep> review --for {stage}",
           f"qc/{ep.name}/checker_{stage}.json")
 
 
 BLOCKING_CLASSES = ("something appears, vanishes, floats or moves with no hand on it; a prop that reads as unheld; sitting on nothing; passing through "
                     "a closed door or a wall; a person who is suddenly there; a sentence whose words the picture does not prove; a character who does "
-                    "not look like the one the sentence names; a key person cut off by the frame edge or hidden; a broken render (holes, black frames)")
+                    "not look like the one the sentence names; a key person cut off by the frame edge or hidden; a broken render (holes, black frames); "
+                    "a hand that clips into what it holds, a gap between a hand and what it carries, or a grip no real person would use")
 
 
 def is_blocking(f) -> bool:
@@ -501,6 +544,8 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
     pk = qc / f"packet_{stage}"
     pk.mkdir(parents=True, exist_ok=True)
     files = [str(p) for p in sorted((qc / "key").glob("*.jpg")) if not p.name.endswith("_grid_grid.jpg")] + ([str(qc / "strip_4fps.jpg")] if (qc / "strip_4fps.jpg").exists() else [])
+    grips = load(qc / "grips" / "grips.json", []) or []
+    files += [g["file"] for g in grips]
     if not files:
         print(f"no key stills in qc/{slug}/key: run the animatic stage first (sz_rules.py <ep> --stage animatic)")
         return 1
@@ -521,6 +566,7 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
     lines, _ = lines_of(ep)
     packet = {"episode": slug, "stage": stage, "film_sha": shot, "files": files, "questions": qs,
               "lines": [{"id": x["id"], "text": x.get("text"), "shows": x.get("shows")} for x in lines],
+              "grips": [{k: g[k] for k in ("file", "t", "prop", "moment", "hands")} for g in grips],   # answer question 6 on each of these crops
               "checklist": str(root.parent / "pack" / "plugin" / "skills" / "sz-visual" / "references" / "notes-checklist.md")}
     (pk / "packet.json").write_text(json.dumps(packet, indent=1), encoding="utf-8")
     prompt = checker_prompt(pk / "packet.json")

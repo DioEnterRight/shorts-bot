@@ -18,7 +18,11 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 
 // ?scene=van: a mail sack is thrown out of the mail van's doorway onto the ground (declared free). With the door open it passes the doorway;
 // with ?bad=closed the door stays shut and the sack goes through it: the check must fail 'through' (the owner's "there was no open door").
-// ?bad=farhand (kitchen): the clerk carries the parcel in the hand away from the camera: it must fail 'hidden-hand'.
+// Hand modes (kitchen; the parcel in ONE hand, grip 'handle', instead of both hands on its sides):
+//   ?bad=farhand: on the palm of the hand away from the camera (drawn behind the body): it must fail 'hidden-hand'.
+//   ?bad=covered: the palm inside the parcel (its origin at its centre: the old lib/staging.js grip): it must fail 'hand-in-prop'.
+//   ?bad=midface: the palm pressed on the middle of a face, the owner's green_put.jpg (4.6 s): it must fail 'grip-place'.
+//   ?bad=gap: the parcel hangs 9 cm under the hand that carries it: it must fail 'hand-gap'.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -47,16 +51,19 @@ export async function build(ctx) {
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
   crate1.position.copy(at(.8, 0, -.55)); crate2.position.copy(at(.8, 0, .45)); ctx.scene.add(crate1, crate2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
-  const parcel = box(.34, .22, .26, '#c9a46a', 'parcel'); ctx.scene.add(parcel);
+  const one = ['farhand', 'covered', 'midface', 'gap'].includes(bad);   // the planted hand mistakes carry it in one hand
+  const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
+  const parcel = new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 })); parcel.name = 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
   const pA = at(1.2, 0, -.55), pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
-  // the parcel's life: on crate 1 → A's right hand (1.1 s) → B's left hand (3.0 s) → on crate 2 (4.5 s). Each holds it in the hand on the camera side (ST.camSide):
-  // a prop in the far hand is drawn behind the body and reads as hanging in the air ('hidden-hand')
+  // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
+  // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
-  const keys = [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }];
-  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name) });
+  const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
+    : [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, by: a }, { t: 3.0, by: b }, { t: 4.5, rest: at(.8, .62, .45) }];
+  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : 'sides' });
   const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
@@ -67,25 +74,27 @@ export async function build(ctx) {
     dur: L.DUR, camAt, cuts: useCut ? [{ t: cutT, why: 'fixture: reverse angle in the same room (no time jump)' }] : [], noDof: [],
     staging: { establish: 1.5 },
     update(ts, tc) { const t = tc; place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 });
-      // A: takes the parcel (0.7–1.5 s, closes the hand at 1.1), holds it, gives it to B (2.6–3.4 s, lets go at 3.0)
+      // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
       const yA = turn(yawTo(pA, crate1.position), yawTo(pA, pB), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
-            if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: at(.8, .72, -.55), side: sA }));
-      else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
-      else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
-      a.draw(SA, { t });
-      // B: takes the parcel from A (2.6–3.4 s), holds it, puts it on crate 2 (4.1–4.9 s, lets go at 4.5), sits on the stool (5.0–5.6 s)
+      // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.4, 3.8))) : turn(yP, yC, ss(seg(t, 4.7, 5.0)));
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 4.8, 5.0)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
-      if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
-      else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
-      else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: at(.8, .72, .45), side: sB }));
+      if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
+              if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
+        else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
+        else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
+        else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
+        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
+      }
       if (t >= 5.0) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.0, 5.8), { groundY: pB.y });
-      b.draw(SB, { t });
+      if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }   // the parcel moves, both hands of its holder grip its sides
+      a.draw(SA, { t }); b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
       if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));

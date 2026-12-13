@@ -13,8 +13,9 @@ VOICE: 230-250 wpm (English; Hindi: the Hindi block below); transcript of vo.wav
 FILM (film.js, built from the pack engine; import './lib/staging.js' as ST)
 - One continuous camera. A hard cut only where the place or the time changes (at most 2), listed in cuts with why; a time jump says so ("days later") or skip: true.
 - Everyone at a place is in the first 1.5 s of that place, or walks in on screen. Never reveal people by a cut.
-- Props: ST.track(ctx, obj, [{t, rest}, {t, hand: [puppet, side]}, ..., {t, rest}]) - always on a surface, in a hand, or passing hand to hand. Pose the holder toward ST.track.reach(t) (A.take / A.give). Never set a prop's position or visibility in view. contacts(t) returns trk.contacts(t) (hand to grip, 1 cm).
-- Carry in the hand on the camera side: side = ST.camSide(pos, yaw, cameraPos). The puppet draws its far arm behind the body, so a prop in that hand hangs in the air. Take and set down facing the camera, within reach (the hand within 15 cm of the prop). Start A.give / A.drink at Math.max(.04, u).
+- Props: ST.track(ctx, obj, keys, { grip }) - always on a surface, in hands, or passing between hands; never set a prop's position yourself. A box, crate, parcel or sack: grip 'sides', keys [{t, rest}, {t, by: puppet}, ..., {t, rest}], and each frame before drawing H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA) (the prop moves, both hands grip its sides at the bottom edge). A small thing with a handle (a jug, a lantern, a tool, built with its origin at the handle): grip 'handle', keys {t, hand: [puppet, side]}, pose A.take / A.give toward trk.reach(t).
+- HANDS (owner): For every hand that holds or touches something: no clipping into it, no gap, grip like a real person. No hand inside a prop or pressed flat on the middle of a face; a box is held at its sides' bottom edges, its corners or from underneath, in both hands; the hand stays on it from the pick-up to the let-go (stagecheck hand-in-prop, grip-place, hand-gap; checker question 6).
+- A one-hand carry ('handle') is in the hand on the camera side: side = ST.camSide(pos, yaw, cameraPos). The puppet draws its far arm behind the body, so a prop in that hand hangs in the air. Take and set down facing the camera, within reach (the hand within 15 cm of the prop). Start A.give / A.drink at Math.max(.04, u).
 - Things come out of a container through an open opening: the door/hatch is a modelled part that opens first (ST.doorGate).
 - Sitting: ST.sitOn(G, seatObject, yaw) only (a chair, stool, bench, crate, sack). Never R6.sit.
 - Feet on surfaces; no body or prop through a wall, a closed door, a vehicle or a table.
@@ -32,4 +33,5 @@ HINDI EPISODE (lines.json "lang": "hi"; the Cons & Coins Hindi channel rules on 
 - Screen text is Roman Hinglish only: every timeline word carries "roman" (its Roman spelling); captions show the Roman words, word by word with the voice.
 - Transcript check with the multilingual Whisper model, language hi.
 - "shows" keep the scene's object names (English obj.name); the staging and film rules are the same as English.
+- Hands, the same as English: For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.
 <!-- /packet:sz-rules-hi -->

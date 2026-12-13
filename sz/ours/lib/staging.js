@@ -4,9 +4,10 @@
 //   sitOn(G, seat, yaw)            sit ON a real object: seat = { top: [x, y, z] } or an Object3D (its top centre is used). No seat → throws. Never call R6.sit yourself.
 //   sitDown(G, S0, seat, yaw, u)   the move from standing (S0) onto the seat: hips back over it first, then down
 //   restOn(ctx, obj, at, o)        put obj on the first solid surface under the point `at` (ground, a table, the pile): no prop rests in the air. Returns the rest position.
-//   track(ctx, obj, keys, o)       the whole life of one prop: resting → picked up → handed on → put down. update(t) after the puppets are drawn; reach(t) = where the
-//                                  holder's hand must go (feed A.take / A.give). The prop is always on a surface, in a hand, or moving from one hand to the next.
-//   trk.contacts(t)                hand ↔ grip pairs while held, for api.contacts(t) (framecheck: ≤ 1 cm)
+//   track(ctx, obj, keys, o)       the whole life of one prop: resting → picked up → handed on → put down, held the way a person holds it (o.grip 'sides':
+//                                  both hands on a box's sides, the prop drives the hands through trk.pose; 'handle': one hand at its handle). Always on a
+//                                  surface, in hands, or moving between them; never a hand inside it or pressed flat on a face.
+//   trk.contacts(t)                hand ↔ grip pairs while held, for api.contacts(t) (framecheck: ≤ 1 cm on a bar)
 //   doorGate(door, t, min)         assert that a door/hatch/lid is open (door.open(t) ≥ min) before anything goes through it; throws otherwise.
 //   roster(list)                   who is at a place, and how each one gets into the frame: { place, t0, people: [{ who, from: 'start' | 'enters', t }] }; staging() → api.staging.
 //   named(obj, name)               names an object for tools/stagecheck.mjs reports.
@@ -14,6 +15,7 @@
 //                                  hangs in the air on screen (stagecheck 'hidden-hand'): carry in camSide(...) or turn the holder toward the camera.
 import * as THREE from 'three';
 import * as R6 from '../cast/figure.js';
+import * as A from '../cast/acting.js';
 
 const V3 = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(a[0], a[1], a[2]);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -68,46 +70,128 @@ export function doorGate(door, t, min = .6) {
   return k;
 }
 
-// track(ctx, obj, keys, o): keys sorted by t, each one of
-//   { t, rest: [x, y, z] }                       resting there (snapped onto the surface below once, at build time)
-//   { t, hand: [puppet, 'R' | 'L'], lift?, out? } in that hand from t on (the hand must already be at the prop: reach(t) tells the film where to send it)
-//   { t, hidden: true, why }                    gone (only out of frame or inside a closed container; tools/stagecheck.mjs checks the frame)
-// Between keys: rest → hand: the prop stays until t, then follows the palm. hand → hand: handoff over o.pass s (default .25) from palm A to palm B.
-// hand → rest: put down over o.put s (default .35) from the palm to the rest point, landing on the surface. rest → rest is refused (a prop never moves by itself).
+// track(ctx, obj, keys, o): the whole life of one prop, keys sorted by t, each one of
+//   { t, rest: [x, y, z], yaw? }       resting there (snapped onto the surface below once, at build time; yaw = its turn, default its own)
+//   { t, by: puppet }                  grip 'sides': held in both hands from t on (the hands reach it during the o.reach s, default .6, before t)
+//   { t, hand: [puppet, 'L' | 'R'] }   grip 'handle': in that hand from t on (send the hand to reach(t) first)
+//   { t, hidden: true, why }           gone (only out of frame or inside a closed container; tools/stagecheck.mjs checks the frame)
+// o.grip is REQUIRED for a prop that is ever held: how a real person holds it (owner rule: the hand rests ON the prop, never inside it, no gap, a real grip;
+// tools/stagecheck.mjs 'hand-in-prop', 'hand-gap', 'grip-place'):
+//   'sides'  a box, a crate, a parcel, a sack: both hands, one fist on each side face AT ITS BOTTOM EDGE (o.gripUp 3 cm up: the fingers under the
+//            box, as a person lifts a box; seen face-on a fist higher up reads as a hand stuck on the face), wrapped round a bar along that edge
+//            (the pack's crate grip in A.load; the rig draws a gripping fist in front of the bar, so it never sinks into the face). THE PROP DRIVES
+//            THE HANDS: it moves on its own path (rest → lifted to the chest → passed between the two holders → set down on its rest point) and gives
+//            each holder's hand targets. Per frame, before drawing: const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB).
+//   'handle' a small prop with a handle or a neck (a jug, a lantern, a bottle, a tool) built with its origin at the grip (the pack's A.inHand
+//            convention): one hand, the prop follows the palm; send the hand to reach(t) with A.take / A.give and call update(t) after drawing.
+// Never put a palm inside a box-shaped prop or press it flat on a face: that is the "hand clipping into the parcel" the owner saw.
+// rest → rest is refused (a prop never moves by itself). Timing: o.reach .6 s, o.lift .5 s, o.pass .9 s, o.put .7 s, o.release .35 s.
 export function track(ctx, obj, keys, o = {}) {
-  const K = keys.map(k => ({ ...k })).sort((a, b) => a.t - b.t), PASS = o.pass ?? .25, PUT = o.put ?? .35;
+  const K = keys.map(k => ({ ...k })).sort((a, b) => a.t - b.t), GRIP = o.grip;
+  const REACH = o.reach ?? .6, LIFT = o.lift ?? .5, PASS = o.pass ?? .9, PUT = o.put ?? .7, REL = o.release ?? .35;
+  if (K.some(k => k.hand || k.by) && GRIP !== 'sides' && GRIP !== 'handle') throw new Error(`track ${obj.name}: a held prop needs o.grip 'sides' (a box, a crate, a sack: both hands on its sides) or 'handle' (origin at its handle): how does a person hold it?`);
+  if (GRIP === 'sides' && K.some(k => k.hand)) throw new Error(`track ${obj.name}: grip 'sides' is held { by: puppet } with both hands, not { hand }`);
+  if (GRIP === 'handle' && K.some(k => k.by)) throw new Error(`track ${obj.name}: grip 'handle' is held { hand: [puppet, side] }, not { by }`);
+  // the prop's own box (its rotation taken out), in world units: size S, centre C relative to its origin
+  obj.updateMatrixWorld(true);
+  const inv = obj.matrixWorld.clone().invert(), LB = new THREE.Box3(), m4 = new THREE.Matrix4(), sw = obj.getWorldScale(new THREE.Vector3());
+  obj.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); LB.union(m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld))); });
+  if (LB.isEmpty()) throw new Error(`track ${obj.name}: no geometry`);
+  const S = LB.getSize(new THREE.Vector3()).multiply(sw), C = LB.getCenter(new THREE.Vector3()).multiply(sw), Y = new THREE.Vector3(0, 1, 0), yaw0 = obj.rotation.y;
+  const rotY = (v, a) => new THREE.Vector3(v.x * Math.cos(a) + v.z * Math.sin(a), v.y, -v.x * Math.sin(a) + v.z * Math.cos(a));
+  const placeC = (c, a) => { obj.rotation.set(0, a, 0); setWorld(obj, c.clone().sub(rotY(C, a))); };   // put the box centre at c, turned by a
   for (let i = 0; i < K.length; i++) { const k = K[i];
-    if (k.rest) k.at = restOn(ctx, obj, k.rest, { skip: o.skip });
+    if (k.rest) { k.yaw = k.yaw ?? yaw0; obj.rotation.set(0, k.yaw, 0); k.at = restOn(ctx, obj, k.rest, { skip: o.skip }); k.c = k.at.clone().add(rotY(C, k.yaw)); }
     if (i && K[i - 1].rest && k.rest) throw new Error(`track ${obj.name}: rest → rest at ${k.t}: a prop never moves by itself; give it to a hand in between`);
     if (k.hidden && !k.why) throw new Error(`track ${obj.name}: hidden at ${k.t} needs a why`); }
-  const palm = (h) => { const [p, side] = h; const J = p.J; return J ? J['pa' + side].clone() : null; };
+  if (GRIP === 'sides' && !(K[0].rest || K[0].hidden)) throw new Error(`track ${obj.name}: grip 'sides' starts at rest (or hidden)`);
   const keyAt = t => { let i = -1; for (let j = 0; j < K.length; j++) if (K[j].t <= t) i = j; return i; };
+  const palm = h => { const J = h[0].J; return J ? J['pa' + h[1]].clone() : null; };
+  const near = (a, ref) => a + Math.PI * Math.round((ref - a) / Math.PI);   // a box looks the same turned half round: the turn closest to ref
+  const lerpA = (a, b, u) => a + (near(b, a) - a) * u;
+  const lastRestYaw = i => { for (let j = i; j >= 0; j--) if (K[j].rest) return K[j].yaw; return yaw0; };
+  let last = null;
+
+  if (GRIP === 'sides') {
+    const F = yaw => new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw)), Lf = yaw => new THREE.Vector3(Math.sin(yaw), 0, -Math.cos(yaw));
+    // the box turned so its long side is across the holder's body (cast/figure.js: forward (cos yaw, 0, sin yaw))
+    const turnFor = yaw => S.x >= S.z ? Math.PI / 2 - yaw : -yaw;
+    const depthAlong = (yaw, a) => { const f = F(yaw); return Math.abs(f.dot(rotY(new THREE.Vector3(1, 0, 0), a))) * S.x + Math.abs(f.dot(rotY(new THREE.Vector3(0, 0, 1), a))) * S.z; };
+    // the carry point in front of the chest (A.load's hold: hip height + half the torso, a body width and half the box forward)
+    const holdAt = (p, Sx, a) => { const G = p.G, yaw = Sx.yaw || 0, P = V3(Sx.pos);
+      return P.addScaledVector(Y, (Sx.hipY ?? R6.standY(G) * (Sx.crouch ?? .96)) + G.TL * .5 - S.y * .12).addScaledVector(F(yaw), G.BW * .95 + depthAlong(yaw, a) / 2); };
+    // the pack's crate grip for hand k of a holder facing yaw, on the box at centre c turned by a: the side faces across the holder, a bar along the
+    // bottom edge (o.gripUp up), the fist at `share` of the half-edge toward the holder (.45 carrying: the near corner, .5 while two people hold it)
+    const gripFor = (yaw, c, a, k, share) => { const Lv = Lf(yaw), Fv = F(yaw), ex = rotY(new THREE.Vector3(1, 0, 0), a), ez = rotY(new THREE.Vector3(0, 0, 1), a);
+      const [n, half, e, eh] = Math.abs(Lv.dot(ex)) >= Math.abs(Lv.dot(ez)) ? [ex, S.x / 2, ez, S.z / 2] : [ez, S.z / 2, ex, S.x / 2];
+      const sg = k === 'L' ? 1 : -1, s = (Math.sign(Lv.dot(n)) || 1) * sg, side = c.clone().addScaledVector(n, s * (half + .005)).addScaledVector(Y, -S.y / 2 + (o.gripUp ?? .03));
+      const tw = -(Math.sign(Fv.dot(e)) || 0);
+      return { bar: { a: side.clone().addScaledVector(e, -eh * .8), b: side.clone().addScaledVector(e, eh * .8) }, p: side.clone().addScaledVector(e, tw * eh * share), kind: 'grip', palmB: [0, -.6, 1] }; };
+    // where the box is and who holds it at t; poses = [[puppet, S], ...] (base poses, before the hands)
+    const state = (t, poses) => { const pm = new Map(poses), need = p => { const s = pm.get(p); if (!s) throw new Error(`track ${obj.name}: pose(${t.toFixed(2)}) needs the pose of ${p.def?.name || 'the holder'}`); return s; };
+      const i = keyAt(t), cur = K[Math.max(0, i)], nx = K[i + 1], pv = K[i - 1], H = [];
+      if (i < 0 || cur.rest) { const r = i < 0 ? K[0] : cur; if (r.hidden) return { vis: false, H };
+        let c = r.c.clone(), a = r.yaw;
+        if (i >= 0 && pv && pv.by && t < cur.t + REL) H.push({ p: pv.by, w: 1 - ss((t - cur.t) / REL), share: .45 });   // lets go after setting it down
+        if (nx && nx.by && t > nx.t - REACH) H.push({ p: nx.by, w: ss((t - (nx.t - REACH)) / REACH), share: .45 });     // reaches for it
+        return { vis: true, c, a, H }; }
+      if (cur.hidden) return { vis: false, H };
+      const P = cur.by, SP = need(P), aP = near(turnFor(SP.yaw || 0), lastRestYaw(i)), hP = holdAt(P, SP, aP);
+      let c = hP.clone(), a = aP;
+      if (pv && pv.rest && t < cur.t + LIFT) { const u = ss((t - cur.t) / LIFT); c = pv.c.clone().lerp(hP, u).addScaledVector(Y, .04 * Math.sin(Math.PI * u)); a = lerpA(pv.yaw, aP, u); }
+      if (pv && pv.by && t < cur.t + PASS * .6) { const Q = pv.by, SQ = need(Q), aQ = near(turnFor(SQ.yaw || 0), lastRestYaw(i)), hQ = holdAt(Q, SQ, aQ), M = hQ.clone().lerp(hP, .5).setY(Math.min(hQ.y, hP.y)), u = ss((t - cur.t) / (PASS * .6));
+        c = M.lerp(hP, u); a = lerpA(aQ, aP, u); H.push({ p: Q, w: 1 - ss((t - cur.t) / REL), share: .5 }); }     // the giver lets go once the taker holds it
+      let share = pv && pv.by && t < cur.t + REL ? .5 : .45;
+      if (nx && nx.by && t > nx.t - PASS) { const Q = nx.by, SQ = need(Q), aQ = near(turnFor(SQ.yaw || 0), lastRestYaw(i)), hQ = holdAt(Q, SQ, aQ), M = hP.clone().lerp(hQ, .5).setY(Math.min(hQ.y, hP.y)), w = (t - (nx.t - PASS)) / PASS;
+        c = c.clone().lerp(M, ss(Math.min(1, w / .6))); H.push({ p: Q, w: ss((w - .25) / .6), share: .5 }); share = .5; }   // held out between them; the taker's hands arrive
+      if (nx && nx.rest && t > nx.t - PUT) { const u = ss((t - (nx.t - PUT)) / PUT); c = c.clone().lerp(nx.c, u).addScaledVector(Y, .05 * Math.sin(Math.PI * u)); a = lerpA(a, nx.yaw, u); }   // set down on its rest point
+      H.unshift({ p: P, w: 1, share });
+      return { vis: true, c, a, H }; };
+    const api = {
+      obj, keys: K, grip: 'sides',
+      // places the prop for time t and returns apply(puppet, S): S with both hands on the prop (a mix from the base hands while reaching or letting go)
+      pose(t, poses) { const st = state(t, poses); obj.visible = st.vis; if (st.vis) placeC(st.c, st.a); obj.updateMatrixWorld(true);
+        const pm = new Map(poses); st.hands = new Map();
+        for (const h of st.H) { const Sx = pm.get(h.p); if (!Sx) continue; const yaw = Sx.yaw || 0, g = {}; for (const k of ['L', 'R']) g[k] = gripFor(yaw, st.c, st.a, k, h.share);
+          const low = Math.max(0, holdAt(h.p, Sx, st.a).y - st.c.y - .08); st.hands.set(h.p, { w: h.w, g, low }); }   // low: how far below the carry point the box is (bend to it)
+        last = { t, st };
+        return { apply(p, Sx) { const h = st.hands.get(p); if (!h || h.w <= 0) return Sx; const hands = { ...(Sx.hands || {}) };
+          for (const k of ['L', 'R']) hands[k] = h.w >= 1 ? h.g[k] : { mix: [(Sx.hands && Sx.hands[k]) || A.REST, h.g[k], h.w] };
+          const b = Math.min(1, h.w * 1.5);   // a box below the carry point: lean in from the hips and bend the knees a little, as a person does
+          return { ...Sx, hands, lean: Math.max(Sx.lean || 0, Math.min(.6, h.low * 1.8) * b), crouch: (Sx.crouch ?? .972) - Math.min(.07, h.low * .25) * b }; } }; },
+      update() { return api; },   // pose() already placed it
+      holder(t) { const i = keyAt(t); return i >= 0 && K[i].by ? K[i].by : null; },
+      // hand ↔ its bar (the pack's framecheck: ≤ 1 cm) for every hand that fully holds the prop at t. Call after drawing.
+      contacts(t, max = .01) { if (!last || Math.abs(last.t - t) > 1e-6) return []; const out = [];
+        for (const [p, h] of last.st.hands) { if (h.w < 1 || !p.J) continue; for (const k of ['L', 'R']) { const pa = p.J['pa' + k], b = h.g[k].bar, ab = b.b.clone().sub(b.a), u = clamp(pa.clone().sub(b.a).dot(ab) / ab.lengthSq());
+          out.push({ name: `${p.def?.name || 'figure'} ${k} ↔ ${obj.name || 'prop'}`, a: pa.clone(), b: b.a.clone().addScaledVector(ab, u), max }); } }
+        return out; },
+    };
+    return api;
+  }
+
+  // grip 'handle' (or a prop that is never held): the prop's origin is its grip, set at the palm (1.5 cm out, as A.inHand) and following it
+  const off = h => { const J = h[0].J, n = J && J['hn' + h[1]]; return n ? n.clone().multiplyScalar(.015) : new THREE.Vector3(); };
   const api = {
-    obj, keys: K,
-    // where the holder's hand must be at t (to take the prop from its rest place, or to put it down / hand it on)
-    reach(t) { const i = keyAt(t), n = K[i + 1]; const cur = K[i];
-      if (n && n.hand && cur && cur.rest) return cur.at.clone();      // going to pick it up
-      if (n && n.rest) return n.at.clone().add(new THREE.Vector3(0, .05, 0));    // going to put it down there
-      if (n && n.hand && cur && cur.hand) return null;                 // a handoff: the two hands meet (the film poses them toward each other)
+    obj, keys: K, grip: GRIP || null,
+    reach(t) { const i = keyAt(t), n = K[i + 1], cur = K[i];
+      if (n && n.hand && cur && cur.rest) return cur.at.clone();                         // going to pick it up: its grip
+      if (n && n.rest) return n.at.clone().add(new THREE.Vector3(0, .02, 0));           // going to put it down there
       return null; },
-    holder(t) { const i = keyAt(t); const cur = K[i]; return cur && cur.hand ? cur.hand[0] : null; },
-    // for api.contacts (tools/framecheck.mjs): hand ↔ grip while the prop is firmly in a hand (not in a handoff or put-down move). The grip is the point of the
-    // prop that sits at the palm (its origin raised by -lift); max 1 cm, the pack's hand ↔ handle tolerance. Call after update(t).
-    contacts(t, max = .01) { const i = keyAt(t), k = K[i], n = K[i + 1]; if (!k || !k.hand || !k.hand[0].J) return [];
+    holder(t) { const i = keyAt(t), cur = K[i]; return cur && cur.hand ? cur.hand[0] : null; },
+    contacts(t, max = .02) { const i = keyAt(t), k = K[i], n = K[i + 1]; if (!k || !k.hand || !k.hand[0].J) return [];
       if (n && ((n.hand && t > n.t - PASS) || (n.rest && t > n.t - PUT))) return [];
       if (t < k.t + .05) return [];
-      const g = obj.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, -(k.lift ?? -.12), 0));
-      return [{ name: `${k.hand[0].def?.name || 'figure'} ${k.hand[1]} ↔ ${obj.name || 'prop'}`, a: palm(k.hand), b: g, max }]; },
-    // call after the puppets are drawn (their J are for time t)
+      return [{ name: `${k.hand[0].def?.name || 'figure'} ${k.hand[1]} ↔ ${obj.name || 'prop'}`, a: palm(k.hand), b: obj.getWorldPosition(new THREE.Vector3()), max }]; },
     update(t) {
-      const i = keyAt(t); if (i < 0) { const f = K[0]; if (f.rest) { obj.visible = true; setWorld(obj, f.at); } else obj.visible = false; return api; }
+      const i = keyAt(t); if (i < 0) { const f = K[0]; if (f.rest) { obj.visible = true; obj.rotation.y = f.yaw; setWorld(obj, f.at); } else obj.visible = false; return api; }
       const k = K[i], n = K[i + 1]; obj.visible = !k.hidden;
       if (k.hidden) return api;
-      if (k.rest) { setWorld(obj, k.at); return api; }
-      if (k.hand) { const a = palm(k.hand); if (!a) return api; const lift = k.lift ?? -.12, off = new THREE.Vector3(0, lift, 0);
-        if (n && n.hand && t > n.t - PASS) { const b = palm(n.hand); if (b) { setWorld(obj, a.lerp(b, ss((t - (n.t - PASS)) / PASS)).add(off)); return api; } }
-        if (n && n.rest && t > n.t - PUT) { const u = ss((t - (n.t - PUT)) / PUT); setWorld(obj, a.add(off).lerp(n.at, u)); return api; }
-        setWorld(obj, a.clone().add(off)); }
+      if (k.rest) { obj.rotation.y = k.yaw; setWorld(obj, k.at); return api; }
+      if (k.hand) { const a = palm(k.hand); if (!a) return api; const A0 = a.add(off(k.hand));
+        if (n && n.hand && t > n.t - PASS * .3) { const b = palm(n.hand); if (b) { setWorld(obj, A0.lerp(b.add(off(n.hand)), ss((t - (n.t - PASS * .3)) / (PASS * .3)))); return api; } }
+        if (n && n.rest && t > n.t - PUT * .5) { setWorld(obj, A0.lerp(n.at, ss((t - (n.t - PUT * .5)) / (PUT * .5)))); return api; }
+        setWorld(obj, A0); }
       return api; },
   };
   return api;

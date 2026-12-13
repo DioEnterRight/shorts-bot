@@ -18,7 +18,7 @@ English rule goes into `sz-rules`, a staging rule into `CONTINUITY.md` (both use
 5. Transcript check: `sz_rules.py <ep> transcribe` uses the multilingual Whisper model with language `hi` (an `.en` model is
    never used for Hindi). Accepted ASR differences go in `audio/transcript_accept.json`, each with a why.
 6. Everything else is the English skill's steps 1–5 (`.claude/skills/sz-rules/SKILL.md`): shows, plant and payoff, the needs
-   list, `lib/staging.js` (camera-side carries, `track`, `sitOn`, `doorGate`), `--upto <stage>` before showing anything,
+   list, `lib/staging.js` (`track` with grip `'sides'` or `'handle'`, `sitOn`, `doorGate`; For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.), `--upto <stage>` before showing anything,
    the hook and Gate B first, then the full film, Gate C and publish (title and description in Roman Hinglish).
 7. The bot's prompt gets the same rules as text: `pipeline/sz_gate.rules_packet("hi")`.
 
