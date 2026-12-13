@@ -1051,6 +1051,12 @@
       "video_id": "S8dDlQYQux4",
       "local_id": "20261213-172651-en-why-banks-closed-at-3pm",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-13T18:32:52+00:00",
+      "video_id": "B4RcjXYpxmg",
+      "local_id": "20261213-194300-en-the-cardiff-giant-and-barnum",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1653,6 +1659,10 @@
     {
       "ts": "2026-12-13T16:19:03+00:00",
       "local_id": "20261213-172651-en-why-banks-closed-at-3pm"
+    },
+    {
+      "ts": "2026-12-13T18:32:52+00:00",
+      "local_id": "20261213-194300-en-the-cardiff-giant-and-barnum"
     }
   ],
   "attempts": [
@@ -2405,6 +2415,11 @@
       "ts": "2026-12-13T16:19:03+00:00",
       "local_id": "20261213-172651-en-why-banks-closed-at-3pm",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-13T18:32:52+00:00",
+      "local_id": "20261213-194300-en-the-cardiff-giant-and-barnum",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2692,5 +2707,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-13T16:19:03+00:00"
+  "last_reconcile": "2026-12-13T18:32:52+00:00"
 }
