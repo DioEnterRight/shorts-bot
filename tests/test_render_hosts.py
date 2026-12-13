@@ -245,7 +245,8 @@ class FakeFn:
         return self.call
 
 
-def test_modal_backend_sends_page_and_procs_and_maps_failures(tmp_path):
+def test_modal_backend_sends_page_and_procs_and_maps_failures(tmp_path, monkeypatch):
+    monkeypatch.setattr(rh, "GET_BACKOFF_S", 0)
     ep = tmp_path / "episodes" / "e1"
     ep.mkdir(parents=True)
     (ep / "index.html").write_text("x")
@@ -407,3 +408,24 @@ def test_modal_spawn_lost_connection_is_retried_not_a_crash(tmp_path):
         rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "v.mp4")}, (0, 9), rh.HOSTS[0], ws=tmp_path,
                          fn=BadSpawn())
     assert e.value.used_h == 0.0 and not rh._LIVE
+
+
+def test_lost_connection_while_waiting_asks_the_same_call_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(rh, "GET_BACKOFF_S", 0)
+    monkeypatch.setattr(rh.time, "sleep", lambda s: None)
+
+    class ConnectionError(Exception):   # named like Modal's
+        pass
+
+    class Flaky(FakeCall):
+        n = 0
+
+        def get(self, timeout=None):
+            Flaky.n += 1
+            if Flaky.n < 4:
+                raise ConnectionError("getaddrinfo failed")
+            return {"mp4": b"ok"}
+    fn = FakeFn(Flaky())
+    r = rh.modal_backend({"page": "engine/index.html", "out": str(tmp_path / "v.mp4")}, (0, 9), rh.HOSTS[0], ws=tmp_path,
+                         fn=fn)
+    assert r.path.read_bytes() == b"ok" and Flaky.n == 4 and not fn.call.cancelled

@@ -388,6 +388,8 @@ def _page_tar(page, ws):
     return buf.getvalue()
 
 
+CLIENT_LOST = {"ConnectionError", "ClientClosed"}   # this machine lost Modal, the call itself still runs: get again
+GET_TRIES, GET_BACKOFF_S = 12, 30
 LOST = {"ConnectionError", "InternalFailure", "ClientClosed", "InputCancellation", "ServiceError"}   # retry these
 TIMED_OUT = {"FunctionTimeoutError", "TimeoutError", "OutputExpiredError"}
 _LIVE, _LIVE_LOCK = set(), threading.Lock()   # Modal calls in flight from this process
@@ -407,6 +409,21 @@ def cancel_live():
 
 
 atexit.register(cancel_live)
+
+
+def _get(call, timeout):
+    """the call's result; a lost connection on this side (DNS, network) asks again with back-off instead of giving the
+    chunk up, because the render keeps running (and billing) on Modal"""
+    end = time.time() + timeout
+    for i in range(GET_TRIES):
+        try:
+            return call.get(timeout=max(1, end - time.time()))
+        except Exception as e:
+            if type(e).__name__ not in CLIENT_LOST or i == GET_TRIES - 1 or time.time() >= end:
+                raise
+            log(f"render_hosts: lost Modal while waiting ({type(e).__name__}); asking again, try {i + 2}", "WARN")
+            time.sleep(min(GET_BACKOFF_S, 2 ** i))
+    return None
 
 
 def chunk_timeout_s(host, frames, cls, k):
@@ -438,8 +455,9 @@ def modal_backend(job, chunk, host, ws=None, fn=None):
         raise HostUnavailable(f"modal spawn: {type(e).__name__}: {str(e)[:200]}") from e
     with _LIVE_LOCK:
         _LIVE.add(call)
+    log(f"render_hosts: modal chunk {chunk} call {getattr(call, 'object_id', '?')}")   # FunctionCall.from_id recovers it
     try:
-        res = call.get(timeout=timeout + 600)
+        res = _get(call, timeout + 600)
     except Exception as e:
         used = (time.time() - t) / 3600 * host.gpu_h_per_session_h   # billed until it failed
         name = type(e).__name__
