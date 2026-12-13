@@ -6385,6 +6385,32 @@
       "tag": "vid-20261213-183325-hi-renting-used-wedding-sherwan",
       "status": "queued",
       "created": "2026-12-13T19:41+05:30"
+    },
+    {
+      "id": "20261213-194300-en-the-cardiff-giant-and-barnum",
+      "title": "The Fake Giant Buried in a Field",
+      "topic": "The Cardiff Giant and Barnum's copy",
+      "canonical_en": "How the Cardiff Giant, a fake stone giant buried in a farmer's field in 1869, made its maker rich, and how P.T. Barnum's copy beat him in court",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "George Hull spent twenty-six hundred dollars on a fake giant, then sold a share for twenty-three thousand.",
+      "duration": 69.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261213-194300-en-the-cardiff-giant-and-barnum",
+      "status": "queued",
+      "created": "2026-12-13T22:15+05:30"
     }
   ],
   "version": 2,

@@ -3207,6 +3207,24 @@
       "video_id": "20261213-183325-hi-renting-used-wedding-sherwan",
       "status": "produced",
       "created": "2026-12-13T19:41+05:30"
+    },
+    {
+      "canonical_en": "How the Cardiff Giant, a fake stone giant buried in a farmer's field in 1869, made its maker rich, and how P.T. Barnum's copy beat him in court",
+      "question": "How did a man make money by burying a fake giant, and why couldn't he sue the man who copied it?",
+      "hook": "A man buried a fake giant, then sold it for nearly nine times what it cost.",
+      "angle": "Told through the rivalry. The copycat's fake beat the original fake, and the court wouldn't help because the original was a fraud too.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261213-194300-en-the-cardiff-giant-and-barnum",
+      "status": "produced",
+      "created": "2026-12-13T22:15+05:30"
     }
   ],
   "backlog": [
@@ -3700,6 +3718,154 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
+    },
+    {
+      "canonical_en": "In 1992 a shipping container spilled 28,800 bath toys into the Pacific, and scientists used the floating ducks to map ocean currents",
+      "title": "The Lost Ducks That Mapped the Ocean",
+      "question": "How did 28,800 lost rubber ducks help scientists map the sea?",
+      "hook": "Twenty-eight thousand rubber ducks fell into the sea, and scientists thanked the shipping company.",
+      "angle": "A lost cargo turns into a free experiment, followed by the ducks over years, which makes it a story about luck and patience instead of a list of facts.",
+      "why_care": "It is a funny, true case of an expensive accident that became useful, and it makes ocean currents easy to picture.",
+      "payoff": "The shipping company lost its cargo, and the ocean kept the data.",
+      "visual_moments": [
+        "A container tumbles off a ship and cracks open, spilling yellow ducks",
+        "Ducks drifting past icebergs and tropical beaches",
+        "A scientist at a desk pinning a map with duck stickers"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Lucky Accidents",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: documented January 1992 spill (about 28,800 toys), tracked by oceanographers including Curtis Ebbesmeyer. Verify how far the ducks traveled before scripting.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",
+      "title": "The Diamond Field Made of Lies",
+      "question": "How did two miners fool San Francisco's richest bankers with a bag of diamonds, and who caught them?",
+      "hook": "Two miners fooled the richest bankers in San Francisco with one bag of stones.",
+      "angle": "Follows the one skeptic, the surveyor who noticed the gems were scattered by hand and the rocks were wrong for diamond country.",
+      "why_care": "It shows how greed switches off doubt, and how one person who checked the ground beat a room of experts.",
+      "payoff": "The only real thing in the diamond field was the money the investors lost.",
+      "visual_moments": [
+        "A miner pours rough stones into a banker's hands under a gas lamp",
+        "Men on a hillside quietly scattering gems on an anthill",
+        "A surveyor holds up a cut stone that glitters in a rock where no rock like that should be"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: documented 1872 Arnold and Slack hoax, exposed by Clarence King; investors included prominent bankers, and Tiffany's jeweler valued the stones. Verify the dollar figures.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "The 1835 New York Sun 'Great Moon Hoax' that said bat-men lived on the moon, and how it sold papers",
+      "title": "The Newspaper That Put Bat-Men on the Moon",
+      "question": "How did a newspaper make readers believe in bat-men on the moon, and did it work?",
+      "hook": "A newspaper said bat-men lived on the moon, and readers bought every copy.",
+      "angle": "Told as a circulation war. The cheap penny paper beat the rivals, who then tried to steal the story.",
+      "why_care": "It is an early case of a fake story that sold, and it shows why a shocking headline spreads faster than a correction.",
+      "payoff": "When the paper admitted it, readers kept buying anyway.",
+      "visual_moments": [
+        "A newsboy shouting while the crowd grabs the paper out of his hands",
+        "A giant telescope sketch showing winged men on the moon",
+        "Rival editors reading the same paper and copying it"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird Headlines",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: documented August 1835 series in the New York Sun, attributed to the writer Richard Adams Locke and falsely credited to astronomer John Herschel. Verify circulation claims before scripting.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "Why Henry Ford doubled his workers' pay to $5 a day in 1914: the popular belief says it was so they could buy cars, but the real reason was that 370% of the staff quit every year",
+      "title": "Why Ford Doubled His Workers' Pay",
+      "question": "Why did Henry Ford double the pay of his workers, and was it really so they could buy his cars?",
+      "hook": "Why did a car boss double his workers' pay on purpose?",
+      "angle": "A myth-bust. The famous story is about customers, but the numbers show the real problem was constant quitting and the cost of training new men.",
+      "why_care": "It shows that paying people more can cost less, and that the famous version of a story is not always the true one.",
+      "payoff": "Companies still pay above the going rate for the same reason: a man who stays is cheaper than a new one every week.",
+      "visual_moments": [
+        "A factory gate with a long line of new hires walking in while others walk out",
+        "A sign in a window reading $5 a Day, and a crowd packing the street",
+        "A split screen: a stack of training costs against a stack of wages"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Decisions That Made a Company",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "research_basis": "evergreen: Ford's 1914 $5 day is documented; the staff turnover figure of around 370% in 1913 is widely cited by historians, and the 'to buy cars' motive is the disputed myth. Verify before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-13T22:15+05:30"
     }
   ]
 }
