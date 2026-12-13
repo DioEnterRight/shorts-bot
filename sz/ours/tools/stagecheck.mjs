@@ -13,6 +13,8 @@
 //   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
 //   hidden-hand  a prop is held off every surface by a hand the puppet draws behind its own body: the viewer sees a box hanging in the air
 //                (the far arm of a cast/figure.js puppet is drawn behind the body; carry on the camera side or in both hands)
+//                (a two-hand hold with one hand in view, a thin prop, or a prop mostly behind the holder's body, does not count; support under a prop is
+//                searched from its top, so a spike driven into a tie rests on the tie)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
@@ -103,6 +105,12 @@ async function pageInit() {
         if (MECH.test(chainName(o))) continue; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
         addItem(o, `${it.name} > ${o.name || o.type}`); items[items.length - 1].nested = true; it.hasNested = true; } } }
   for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
+  // thin or long, in the prop's own frame (a tilted hammer's world box looks fat): its oriented box, measured once at build time
+  sc.updateMatrixWorld(true);
+  for (const it of items) { const inv = it.o.matrixWorld.clone().invert(), ob = new THREE.Box3(), m4 = new THREE.Matrix4();
+    it.o.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); ob.union(m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld))); });
+    const sz = ob.isEmpty() ? null : ob.getSize(new THREE.Vector3()), sw = it.o.getWorldScale(new THREE.Vector3()); const d = sz ? [sz.x * sw.x, sz.y * sw.y, sz.z * sw.z].sort((a, b) => a - b) : null; it.osz = d ? +d[0].toFixed(3) : null;
+    it.thin = !!d && (d[0] < .15 || d[2] >= 3.5 * d[0]); }
   const visOf = o => { if (!o.visible) return false; let any = false; o.traverseVisible(m => { if (!any && m.isMesh && (mat0(m)?.visible !== false)) any = true; }); return any; };
   // camera projection (after render(t) the camera of the frame is set)
   const inFrameBox = b => { cam.updateMatrixWorld(); const p = V(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
@@ -119,6 +127,8 @@ async function pageInit() {
     const m = h.object, mt = mat0(m), side = mt.side; mt.side = THREE.DoubleSide; rc.set(b, n); rc.near = 0; rc.far = 50; const g = rc.intersectObject(m, false)[0]; mt.side = side;
     const inside = !!(g && g.face && g.face.normal.clone().transformDirection(m.matrixWorld).dot(n) > 0);
     return ((inside ? 'ends inside ' : 'crosses ') + (m.name || m.parent?.name || m.type) + chainName(m)).trim().slice(0, 90); };
+  const projRect = b => { const q = V(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = 0; k < 8; k++) { q.set(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); } return [x0, x1, y0, y1]; };
+  const overlapFrac = (a, b) => { const w = Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])), h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[2], b[2])); return w * h / Math.max(1e-9, (a[1] - a[0]) * (a[3] - a[2])); };
   const segOf = (m, out) => { const d = V().set(0, 1, 0).applyQuaternion(m.quaternion), l = m.scale.y / 2; out[0] = m.position.clone().addScaledVector(d, -l); out[1] = m.position.clone().addScaledVector(d, l); return out; };
   const under = (o, root) => { for (let q = o; q; q = q.parent) if (q === root) return true; return false; };
   let prev = null;
@@ -147,8 +157,8 @@ async function pageInit() {
       const pel = hipL.clone().add(hipR).multiplyScalar(.5); F.pel = pel.toArray(); F.head = head.toArray();
       if (ex) { const cp0 = V().setFromMatrixPosition(cam.matrixWorld), cf0 = V().set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), dz = q => q.clone().sub(cp0).dot(cf0);
         // cast/figure.js draws an arm behind the body when its elbow-hand midpoint is > 3 cm deeper than the body (its 'back' list): that hand and what it holds are covered
-        const zMid = dz(c[1].position), behind = (el, ha) => (dz(el) + dz(ha)) / 2 > zMid + .03;
-        palms.push({ p: palmL, hid: behind(sh[0][1], sh[1][1]) }, { p: palmR, hid: behind(sh[4][1], sh[5][1]) });
+        const zMid = dz(c[1].position), behind = (el, ha) => (dz(el) + dz(ha)) / 2 > zMid + .03, rect = projRect(new THREE.Box3().setFromObject(c[1]));
+        palms.push({ p: palmL, el: sh[0][1], hid: behind(sh[0][1], sh[1][1]), rect, zb: zMid, who: f.name + ' L' }, { p: palmR, el: sh[4][1], hid: behind(sh[4][1], sh[5][1]), rect, zb: zMid, who: f.name + ' R' });
         const dn = q => { const h = castRay(q.clone().add(V().set(0, .02, 0)), DOWN, 6, null); return h ? h.distance - .02 : 99; };
         F.dP = dn(pel); F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
         const fp = inFramePt(head) || inFramePt(pel); F.fr = fp; F.inF = !!fp;
@@ -157,8 +167,21 @@ async function pageInit() {
       row.F.push(F); });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
     items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
-      let hd = 99, hh = false; for (const q of palms) { const d = bx.distanceToPoint(q.p); if (d < hd) { hd = d; hh = q.hid; } } I.hd = hd; I.hh = hh;
-      const h = castRay(V().set(c.x, bx.min.y + .02, c.z), DOWN, 6, skip); I.gap = h ? h.distance - .02 : 99;
+      // hidden: every hand at the prop (within 15 cm, or the nearest) is drawn behind its body; a two-hand hold with one hand in view reads as held
+      let hd = 99, near = []; for (const q of palms) { const d = bx.distanceToPoint(q.p); if (d < hd) hd = d; if (d <= .15) near.push(q); } I.hd = hd;
+      // a prop that sits behind the holder's body (most of its outline inside the body's) is hidden, not hanging in the air
+      // (behind = the prop's centre is also deeper than the body: a prop in front of the body with no hand in view is not excused)
+      const pr = projRect(bx), cpz = V().setFromMatrixPosition(cam.matrixWorld), cfz = V().set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), zc = c.clone().sub(cpz).dot(cfz);
+      // a far arm that swings out past the body outline is still seen holding: count the forearm (elbow → palm) that shows outside the body;
+      // a thin or long prop (a spike, a bottle: thinnest side of its own box < 15 cm; a hammer, a rifle: length ≥ 3.5 × its thickness, gripped at its handle)
+      // cannot cover the hand that holds it; a box or a sack held at its middle can; a prop tucked behind the body
+      // (most of it inside the body outline, and deeper) is hidden, not hanging
+      const armSeen = q => { const a = q.el.clone().project(cam), b = q.p.clone().project(cam), R = q.rect, mx = (R[1] - R[0]) * .1, my = (R[3] - R[2]) * .1; let n = 0;
+        for (let k = 0; k < 10; k++) { const u = (k + .5) / 10, x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u; if (!(x > R[0] - mx && x < R[1] + mx && y > R[2] - my && y < R[3] + my)) n++; } return n >= 3; };
+      const grow = (R, k) => { const mx = (R[1] - R[0]) * k, my = (R[3] - R[2]) * k; return [R[0] - mx, R[1] + mx, R[2] - my, R[3] + my]; }, thin = !!it.thin;
+      I.hh = near.length && !thin ? near.every(q => q.hid && !armSeen(q) && !(overlapFrac(pr, q.rect) >= .6 && zc > q.zb)) : false; if (I.hh) I.hw = near.map(q => q.who).join(', ');
+      // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
+      const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99;
       if (I.inF) I.occ = occluded(c, skip);
       const pi = prev && prev.I[i]; if (!cutBetween && pi && pi.v && pi.c) I.thr = through(new THREE.Vector3(...pi.c), c, skip); });
     prev = row; return row;
@@ -168,7 +191,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -287,7 +310,7 @@ for (const i of smallIdx) {
     if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
-  span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand drawn behind the body (the far arm): it reads as hanging in the air. Carry it in the hand on the camera side, in both hands, or turn the holder`);
+  span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand drawn behind the body (${rows[s].I[i].hw || 'the far arm'}): it reads as hanging in the air. Carry it in the hand on the camera side, in both hands, or turn the holder`);
   span('floating', nm, flK, s => `rests ${rows[s].I[i].gap.toFixed(2)} m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown)`);
   span('through', nm, thK, s => `passes through solid geometry (${rows[s].I[i].thr.trim()}): bring it out through an open door or opening`);
 }
@@ -334,7 +357,7 @@ for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padSta
 const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
-if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), places: pStart, cuts: cutRep, proofs, findings: out }, null, 1)); }
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, findings: out }, null, 1)); }
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();
   for (const o of out) { const key = o.t.toFixed(1); if (done.has(key) || done.size >= 24) continue; done.add(key);

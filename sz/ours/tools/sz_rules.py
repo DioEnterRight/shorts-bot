@@ -30,6 +30,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STAGES = ["story", "voice", "look", "animatic", "hook", "sound", "final", "publish"]
 WPM = (230, 250)            # sz-story timeline.md: tempo ~240 wpm
+# Language profiles: lines.json top-level "lang" ("en" default, "hi"). English = the pack (sz-story); Hindi = the Cons & Coins Hindi
+# channel rules (.claude/skills/animated-shorts-kit/channels/hindi: Devanagari-only voice, Roman Hinglish screen text, 2.78-2.97 words/s).
+PROFILES = {
+    "en": {"wpm": WPM, "whisper": "small.en", "asr_lang": "en", "openers": ("in", "did"), "openers_text": '"In", "Did you know"'},
+    "hi": {"wpm": (160, 185), "whisper": "small", "asr_lang": "hi", "openers": ("सन्", "सन", "क्या"), "openers_text": '"सन् …", "क्या आप जानते हैं"'},
+}
+
+
+def lang_of(ep: Path) -> str:
+    _, meta = lines_of(ep)
+    lang = str(meta.get("lang", "en")).lower()
+    return lang if lang in PROFILES else "en"
 SIMILARITY = 0.99           # sz-story timeline.md: transcript check
 LUFS, LUFS_TOL, TP_MAX = -14.0, 0.5, -2.0
 PAYOFF_TAIL = 5.0           # sz-story script.md: at most 3-5 s after the payoff
@@ -95,8 +107,12 @@ def _say(n: int) -> str:
     return str(n)
 
 
-def norm_words(text: str) -> list[str]:
-    """Lower case, punctuation stripped, numbers spoken ("2.6" -> "two point six", "27" -> "twenty seven"): sz-story timeline.md alignment."""
+def norm_words(text: str, lang: str = "en") -> list[str]:
+    """Lower case, punctuation stripped, numbers spoken ("2.6" -> "two point six", "27" -> "twenty seven"): sz-story timeline.md alignment.
+    Hindi: Devanagari words kept as written (danda and punctuation dropped, Devanagari digits as ASCII digits)."""
+    if lang == "hi":
+        t = text.translate(str.maketrans("०१२३४५६७८९", "0123456789")).replace("।", " ").replace("॥", " ").lower()
+        return [w for w in re.sub(r"[^\u0900-\u0963\u0966-\u097Fa-z0-9' ]+", " ", t).split() if w]
     t = text.lower().replace("’", "'")
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
     t = re.sub(r"(\d)\.(\d)", r"\1 point \2", t)
@@ -204,11 +220,17 @@ def stage_story(ep: Path, R: Report):
         return
     R.add(S, "design.md", (ep / "design.md").exists(), "video design before the script (sz-story step 2)")
     text = " ".join(x.get("text", "") for x in lines)
+    lang = lang_of(ep)
+    P = PROFILES[lang]
     first = lines[0].get("text", "").strip()
-    fw = (first.split() or [""])[0].strip(",.").lower()
-    bad_open = re.match(r"^\d{4}$", fw) or fw in ("in", "did") or first.rstrip().endswith("?")
-    R.add(S, "first words", not bad_open, f'"{first[:60]}": not a year, "In", "Did you know" or a question')
-    years = re.findall(r"\b1[5-9]\d\d\b|\b20\d\d\b", text)
+    fw = (first.split() or [""])[0].strip(",.।").lower()
+    bad_open = re.match(r"^[\d०-९]{4}$", fw) or fw in P["openers"] or first.rstrip().rstrip("।").endswith("?")
+    R.add(S, "first words", not bad_open, f'"{first[:60]}": not a year, {P["openers_text"]} or a question ({lang})')
+    years = re.findall(r"\b1[5-9]\d\d\b|\b20\d\d\b|[१][५-९][०-९]{2}|२०[०-९]{2}", text)
+    if lang == "hi":   # channels/hindi rule 2: the voice line is Devanagari only (no Latin letters, no ₹, no decimal numbers) or Hindi TTS spells it out
+        latin = re.findall(r"[A-Za-z]+", text)
+        R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
+              f"Latin words {latin[:6]} / ₹ / decimals in the Hindi voice text: write them as said (मशीन, 48000 रुपये)" if latin or "₹" in text else "voice text is Devanagari only")
     R.add(S, "no years in voice", not years, f"years in the voice text: {years}" if years else "none (years go into the description or a sign)")
     R.add(S, "no tags in voice", not re.search(r"\[[^\]]*\]", text), "no [delivery tags] anywhere in the voice text")
     no_show = [x["id"] for x in lines if not x.get("shows")]
@@ -232,12 +254,17 @@ def stage_voice(ep: Path, R: Report):
     lines, meta = lines_of(ep)
     if not R.add(S, "timeline.json", bool(words), f"{len(words)} words", "timeline.json"):
         return
-    want = norm_words(" ".join(x.get("text", "") for x in lines))
-    got = norm_words(" ".join(w.get("w", "") for w in words))
+    lang = lang_of(ep)
+    P = PROFILES[lang]
+    want = norm_words(" ".join(x.get("text", "") for x in lines), lang)
+    got = norm_words(" ".join(w.get("w", "") for w in words), lang)
     R.add(S, "timeline = script", want == got, "word sequence of timeline.json equals lines.json" if want == got else f"{len(got)} timeline words vs {len(want)} script words")
     speech = words[-1]["t1"] - words[0]["t0"]
     wpm = len(words) / speech * 60 if speech > 0 else 0
-    R.add(S, "pace", WPM[0] <= wpm <= WPM[1], f"{wpm:.0f} wpm (target {WPM[0]}-{WPM[1]}; sz-story tempo ~240)")
+    R.add(S, "pace", P["wpm"][0] <= wpm <= P["wpm"][1], f"{wpm:.0f} wpm (target {P['wpm'][0]}-{P['wpm'][1]} for {lang}; " + ("sz-story tempo ~240)" if lang == "en" else "Hindi channel 2.78-2.97 words/s)"))
+    if lang == "hi":   # channels/hindi rule 1+3: screen text is Roman Hinglish, the caption is the voice line word by word
+        roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’.,!?\- ]+", str(w.get("roman", "")) or "")]
+        R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")
     vo = ep / "audio" / "vo.wav"
     if tl.get("estimated") and not vo.exists():
         R.add(S, "transcript check", True, "estimated timeline (picture only, sz-visual): the check runs when the voice arrives; sound/final need the real take")
@@ -275,7 +302,12 @@ def transcribe(ep: Path) -> int:
     except ImportError:
         print("faster-whisper is not installed: pip install -r sz/ours/requirements-sz.txt")
         return 1
-    model = WhisperModel(os.environ.get("SZ_WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8")
+    lang = lang_of(ep)
+    P = PROFILES[lang]
+    mname = os.environ.get("SZ_WHISPER_MODEL") or P["whisper"]
+    if lang != "en" and mname.endswith(".en"):
+        mname = P["whisper"]   # an English-only model cannot hear Hindi
+    model = WhisperModel(mname, device="cpu", compute_type="int8")
     # decode with soundfile + scipy (bot dependencies) and hand faster-whisper 16 kHz mono floats: no PyAV version coupling
     import numpy as np
     import soundfile as sf
@@ -286,13 +318,13 @@ def transcribe(ep: Path) -> int:
         from math import gcd
         g = gcd(sr, 16000)
         audio = resample_poly(audio, 16000 // g, sr // g).astype(np.float32)
-    segs, _ = model.transcribe(audio, language="en", beam_size=5, word_timestamps=False)
-    heard = norm_words(" ".join(s.text for s in segs))
+    segs, _ = model.transcribe(audio, language=P["asr_lang"], beam_size=5, word_timestamps=False)
+    heard = norm_words(" ".join(s.text for s in segs), lang)
     lines, _ = lines_of(ep)
-    want = norm_words(" ".join(x.get("text", "") for x in lines))
+    want = norm_words(" ".join(x.get("text", "") for x in lines), lang)
     accept = load(ep / "audio" / "transcript_accept.json", []) or []
     sim, diffs = similarity(want, heard, accept)
-    res = {"similarity": sim, "diffs": diffs, "accepted": accept, "wav_sha": sha(vo), "model": os.environ.get("SZ_WHISPER_MODEL", "small.en"), "at": now()}
+    res = {"similarity": sim, "diffs": diffs, "accepted": accept, "wav_sha": sha(vo), "model": mname, "lang": lang, "at": now()}
     (ep / "audio" / "transcript_check.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"similarity {res['similarity']}")
     for d in diffs:
@@ -394,6 +426,8 @@ def stage_animatic(ep: Path, R: Report):
         (qc / "holes.log").write_text(out, encoding="utf-8")
         R.add(S, "holes", rc == 0, "no see-through at the key stills" if rc == 0 else "see-through at a key still", f"qc/{slug}/holes")
         rc, out = node(ep, "tools/render.mjs", page, "--q", "s=1", "--stills", kt, "--dir", f"qc/{slug}/key")
+        (qc / "key").mkdir(parents=True, exist_ok=True)
+        (qc / "key" / "film_sha.txt").write_text(film_sha(ep), encoding="utf-8")   # the film these stills show: a verdict on them is for this film only
         anchor = status_get(ep, "Style anchor")
         ap = (anchor or "").split()[0] if anchor else ""
         ref = ep / ap if ap and (ep / ap).exists() else None
@@ -424,17 +458,38 @@ def checker(ep: Path, stage: str, R: Report):
     v = load(ws_root(ep) / "qc" / ep.name / f"checker_{stage}.json", None)
     fresh = bool(v and v.get("film_sha") == film_sha(ep))
     src = f" [checker: {v.get('source', 'unknown')}]" if v else ""
-    R.add(stage, "independent checker", bool(v and fresh and v.get("pass") is True and not v.get("findings")),
-          (("pass" if v.get("pass") else "findings: " + "; ".join(str(f) for f in v.get("findings", [])[:4])) + ("" if fresh else " (not run for this film: sz_rules.py <ep> review --for " + stage + ")") + src) if v else f"not run: sz_rules.py <ep> review --for {stage}",
+    bl, notes = (blocking(v), [f for f in v.get("findings", []) if not is_blocking(f)]) if v else ([], [])
+    R.add(stage, "independent checker", bool(v and fresh and not v.get("not_run") and not bl),
+          ((("no blocking findings" + (f"; {len(notes)} notes: " + "; ".join(fmt_finding(f) for f in notes[:3]) if notes else "")) if not bl
+            else "blocking: " + "; ".join(fmt_finding(f) for f in bl[:4])) + ("" if fresh else " (not run for this film: sz_rules.py <ep> review --for " + stage + ")") + src) if v else f"not run: sz_rules.py <ep> review --for {stage}",
           f"qc/{ep.name}/checker_{stage}.json")
+
+
+BLOCKING_CLASSES = ("something appears, vanishes, floats or moves with no hand on it; a prop that reads as unheld; sitting on nothing; passing through "
+                    "a closed door or a wall; a person who is suddenly there; a sentence whose words the picture does not prove; a character who does "
+                    "not look like the one the sentence names; a key person cut off by the frame edge or hidden; a broken render (holes, black frames)")
+
+
+def is_blocking(f) -> bool:
+    return not (isinstance(f, dict) and str(f.get("severity", "blocking")).lower() == "note")
+
+
+def blocking(v: dict) -> list:
+    return [f for f in (v or {}).get("findings", []) if is_blocking(f)]
+
+
+def fmt_finding(f) -> str:
+    return " ".join(str(f.get(k, "")) for k in ("time", "what", "fix")).strip() if isinstance(f, dict) else str(f)
 
 
 def checker_prompt(packet: Path) -> str:
     """The checker's whole instruction: it gets the packet path and nothing about how the film was made."""
     return ("You are the independent checker of a Segment Zero style Short (sz-visual habit 9). You did not make it. Open every image file listed in "
             f"{packet} with the Read tool, read the sentences, then answer every question with specifics (times, names). "
-            "A finding is anything a viewer would read as a mistake. Reply with ONLY a JSON object: "
-            '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": ["<time> <what> <fix>", ...]}. pass is true only with no findings.')
+            "A finding is anything a viewer would read as a mistake. Mark each finding blocking or note. BLOCKING = " + BLOCKING_CLASSES + ". "
+            "NOTE = taste and polish (a costume detail, a prop half in the caption band, a pose that could be stronger). Reply with ONLY a JSON object: "
+            '{"pass": true|false, "answers": {"<question number>": "..."}, "findings": [{"severity": "blocking"|"note", "time": "...", "what": "...", "fix": "..."}, ...]}. '
+            "pass is true only with no blocking finding.")
 
 
 def review(ep: Path, stage: str, verdict: str | None = None) -> int:
@@ -448,6 +503,10 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
     if not files:
         print(f"no key stills in qc/{slug}/key: run the animatic stage first (sz_rules.py <ep> --stage animatic)")
         return 1
+    shot = (qc / "key" / "film_sha.txt").read_text(encoding="utf-8").strip() if (qc / "key" / "film_sha.txt").exists() else "unknown"
+    if shot != film_sha(ep):
+        print(f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker")
+        return 1
     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
     if vid and vid.exists():
         strip = pk / "strip_6fps.jpg"
@@ -459,7 +518,7 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
             files.append(str(mute))
     qs = QUESTIONS_FINAL if stage == "final" else QUESTIONS
     lines, _ = lines_of(ep)
-    packet = {"episode": slug, "stage": stage, "film_sha": film_sha(ep), "files": files, "questions": qs,
+    packet = {"episode": slug, "stage": stage, "film_sha": shot, "files": files, "questions": qs,
               "lines": [{"id": x["id"], "text": x.get("text"), "shows": x.get("shows")} for x in lines],
               "checklist": str(root.parent / "pack" / "plugin" / "skills" / "sz-visual" / "references" / "notes-checklist.md")}
     (pk / "packet.json").write_text(json.dumps(packet, indent=1), encoding="utf-8")
@@ -487,11 +546,16 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
             txt, source = json.dumps({"pass": False, "findings": ["checker not run: Claude was unavailable and the text-only fallback cannot read the stills"]}), "pipeline.brain fallback (rejected)"
     (qc / f"checker_{stage}_raw.txt").write_text(txt or "", encoding="utf-8")   # the checker's own words, kept as they came
     m = re.search(r"\{.*\}", txt or "", re.DOTALL)
-    v = json.loads(m.group(0)) if m else {"pass": False, "findings": ["checker gave no JSON"]}
+    try:
+        v = json.loads(m.group(0)) if m else None
+    except ValueError:
+        v = None
+    if not isinstance(v, dict):   # an empty or broken answer is a checker that did not run, never a pass
+        v = {"pass": False, "not_run": True, "findings": [{"severity": "blocking", "what": "checker not run: no JSON answer (see the raw file)"}]}
     v["film_sha"], v["at"], v["questions"], v["source"], v["raw"] = packet["film_sha"], now(), qs, source, f"qc/{slug}/checker_{stage}_raw.txt"
     (qc / f"checker_{stage}.json").write_text(json.dumps(v, indent=1), encoding="utf-8")
     print(json.dumps({k: v[k] for k in ("pass", "findings") if k in v}, indent=1))
-    return 0 if v.get("pass") and not v.get("findings") else 1
+    return 0 if not blocking(v) else 1
 
 
 # ───────────────────────── stage: hook (Gate B) ─────────────────────────

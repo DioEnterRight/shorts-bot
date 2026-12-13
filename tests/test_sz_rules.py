@@ -141,6 +141,7 @@ def test_gate_lines_are_written_only_by_the_tool(tmp_path):
 def test_pipeline_gate_runs_the_rules_and_reports_failures(tmp_path):
     from pipeline import sz_gate
     assert "sitOn" in sz_gate.rules_packet() and "packet:sz-rules" not in sz_gate.rules_packet()
+    assert "Devanagari" in sz_gate.rules_packet("hi") and "Devanagari" not in sz_gate.rules_packet() and "camSide" in sz_gate.rules_packet()
     ep = episode(tmp_path, [{"id": "l1", "text": "In 1963, a gang stopped a train."}, {"id": "l2", "text": "Almost."}])
     ok, rep = sz_gate.run(ep, "story")
     fails = sz_gate.failures(rep)
@@ -172,3 +173,75 @@ def test_animatic_lints_loose_contacts_and_dropped_give(tmp_path, monkeypatch):
     assert r["hold → give without a dropped frame"]["ok"] and r["contacts at the grip"]["ok"], r["contacts at the grip"]
     (ep / "film.js").write_text("const trk = ST.track(ctx, parcel, keys);\n", encoding="utf-8")
     assert not rows(ep, "animatic")["contacts at the grip"]["ok"]      # carried props need contacts(t)
+
+
+def test_checker_verdict_is_tied_to_the_stills_and_gates_on_blocking_only(tmp_path):
+    ep = episode(tmp_path, GOOD)
+    (ep / "film.js").write_text("// film v1", encoding="utf-8")
+    key = R.ws_root(ep) / "qc" / ep.name / "key"
+    key.mkdir(parents=True)
+    (key / "t1.00.jpg").write_bytes(b"jpg")
+    vf = tmp_path / "v.json"
+    vf.write_text('{"pass": true, "findings": [{"severity": "note", "what": "brow shape"}]}', encoding="utf-8")
+    assert R.review(ep, "animatic", str(vf)) == 1                       # stills not stamped for this film: refused
+    (key / "film_sha.txt").write_text(R.film_sha(ep), encoding="utf-8")
+    assert R.review(ep, "animatic", str(vf)) == 0                       # a note alone does not block
+    rep = R.Report(ep)
+    R.checker(ep, "animatic", rep)
+    assert rep.rows[-1]["ok"] and "1 notes" in rep.rows[-1]["detail"] and "verdict file" in rep.rows[-1]["detail"]
+    vf.write_text('{"pass": false, "findings": [{"severity": "blocking", "time": "1.4 s", "what": "parcel floats"}, "an old-style finding"]}', encoding="utf-8")
+    assert R.review(ep, "animatic", str(vf)) == 1
+    rep = R.Report(ep)
+    R.checker(ep, "animatic", rep)
+    assert not rep.rows[-1]["ok"] and "parcel floats" in rep.rows[-1]["detail"]
+    vf.write_text("", encoding="utf-8")                                # an empty answer is a checker that did not run
+    assert R.review(ep, "animatic", str(vf)) == 1
+    (ep / "film.js").write_text("// film v2", encoding="utf-8")          # the film changed after the stills: the old verdict is stale
+    rep = R.Report(ep)
+    R.checker(ep, "animatic", rep)
+    assert not rep.rows[-1]["ok"]
+
+
+HINDI = [
+    {"id": "l1", "text": "एक गिरोह ने दस्ताने और बैटरी से डाक गाड़ी रोक दी।", "shows": ["mail train", "glove"]},
+    {"id": "l2", "text": "उन्होंने चोरी के पैसों से एक बोर्ड गेम खेला।", "shows": ["board game"]},
+    {"id": "l3", "text": "उसी बोर्ड गेम पर उनकी उंगलियों के निशान रह गए।", "shows": ["board game", "constable"]},
+]
+
+
+def hindi_episode(tmp_path, lines, words_per_s=2.85, roman=True):
+    ep = episode(tmp_path, lines, words_per_s=words_per_s, plant={"line": "l2", "object": "board game"}, payoff={"line": "l3", "object": "board game"})
+    meta = json.loads((ep / "lines.json").read_text(encoding="utf-8"))
+    meta["lang"] = "hi"
+    (ep / "lines.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    tl = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+    for w in tl["words"]:
+        w["w"] = w["w"].rstrip("।")
+        if roman:
+            w["roman"] = "shabd"
+    (ep / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False), encoding="utf-8")
+    return ep
+
+
+def test_hindi_profile_is_its_own_rules(tmp_path):
+    ep = hindi_episode(tmp_path, HINDI)
+    r = rows(ep, "story")
+    assert r["Devanagari voice"]["ok"] and r["first words"]["ok"]
+    r = rows(ep, "voice")
+    assert r["timeline = script"]["ok"], r["timeline = script"]
+    assert r["pace"]["ok"] and "hi" in r["pace"]["detail"]          # 171 wpm: right for Hindi (2.85 words/s), wrong for English
+    assert r["Roman captions"]["ok"]
+    en = episode(tmp_path / "en", GOOD, words_per_s=2.85)
+    assert not rows(en, "voice")["pace"]["ok"]
+
+
+def test_hindi_voice_rejects_latin_years_and_devanagari_captions(tmp_path):
+    bad = [dict(HINDI[0], text="सन् 1963 में एक gang ने डाक गाड़ी रोक दी।")] + HINDI[1:]
+    ep = hindi_episode(tmp_path, bad, roman=False)
+    r = rows(ep, "story")
+    assert not r["Devanagari voice"]["ok"] and not r["first words"]["ok"] and not r["no years in voice"]["ok"]
+    assert not rows(ep, "voice")["Roman captions"]["ok"]
+
+
+def test_norm_words_hindi_keeps_devanagari():
+    assert R.norm_words("डाक गाड़ी रुकी। १९६३", "hi") == ["डाक", "गाड़ी", "रुकी", "1963"]

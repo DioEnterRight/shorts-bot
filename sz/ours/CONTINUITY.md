@@ -83,3 +83,19 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
   world/ …): changing a sack in props/ reopens the gates like a change to film.js.
 - `node ../ours/tools/stagecheck.mjs episodes/train-robbery/index.html` (from `sz/ws`) must keep failing on the 2026-12-13
   version: it is the regression record of the owner's notes.
+
+## 6. English and Hindi, and the four skills (owner, 2026-12-13)
+
+- Two separate skills over one gate: `.claude/skills/sz-rules` (English) and `.claude/skills/sz-rules-hi` (Hindi). The
+  staging rules (this file, `stagecheck.mjs`, `lib/staging.js`) are shared; the language rules live in `sz_rules.py`
+  profiles chosen by `lines.json` `"lang"`: English = the pack (230–250 wpm, `small.en`); Hindi = the Hindi channel
+  (Devanagari-only voice, Roman Hinglish captions via a `roman` spelling on every timeline word, 160–185 wpm, multilingual
+  Whisper with language `hi`). The bot gets them as text: `pipeline/sz_gate.rules_packet("en" | "hi")`.
+- Next, as the owner planned (not built yet): four skills, Claude-English, Claude-Hindi, free-English, free-Hindi.
+  The free ones get many more worked examples and ready scripts and stricter instructions so free models reach Claude's
+  quality; on free runs Claude only builds the models the library lacks. Claude is the director and the judge at the three
+  stops (rough, mid, final) with its own large directing/judging skill: it compares the video with the reference images,
+  names what differs and what is weak, and the film is fixed. The director and the judge write every mistake (which brain
+  made it, what, where) to a file, and each new video's prompt carries the mistakes found so far. Today's pieces to build on:
+  the independent checker (`sz_rules.py review`, blocking vs note findings, raw answers kept), `LESSONS.md`, and
+  `rules_packet()` as the place where the mistake list joins the prompt.

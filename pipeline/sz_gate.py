@@ -22,11 +22,16 @@ PACKET = ROOT / "sz" / "ours" / "RULES_PACKET.md"
 STAGES = ("story", "voice", "look", "animatic", "hook", "sound", "final", "publish")
 
 
-def rules_packet() -> str:
-    """The block between <!-- packet:sz-rules --> markers of sz/ours/RULES_PACKET.md."""
+def _block(text: str, name: str) -> str:
+    a, b = text.index(f"<!-- packet:{name} -->"), text.index(f"<!-- /packet:{name} -->")
+    return text[a + len(f"<!-- packet:{name} -->"):b].strip()
+
+
+def rules_packet(lang: str = "en") -> str:
+    """The <!-- packet:sz-rules --> block of sz/ours/RULES_PACKET.md; a Hindi episode (lang "hi") gets the sz-rules-hi block too."""
     text = PACKET.read_text(encoding="utf-8")
-    a, b = text.index("<!-- packet:sz-rules -->"), text.index("<!-- /packet:sz-rules -->")
-    return text[a + len("<!-- packet:sz-rules -->"):b].strip()
+    out = _block(text, "sz-rules")
+    return out + "\n\n" + _block(text, "sz-rules-hi") if lang == "hi" else out
 
 
 def run(episode: Path | str, upto: str, timeout: int = 7200) -> tuple[bool, dict]:
