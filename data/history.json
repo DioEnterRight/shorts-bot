@@ -6166,6 +6166,32 @@
       "tag": "vid-20261213-031603-en-the-promise-printed-on-bankn",
       "status": "queued",
       "created": "2026-12-13T05:07+05:30"
+    },
+    {
+      "id": "20261213-051149-en-default-tip-buttons",
+      "title": "The Button That Picks Your Tip",
+      "topic": "Default tip buttons",
+      "canonical_en": "Why does a preset tip button on a payment screen raise tips, and what is the default effect?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "A customer paid for coffee and tipped twenty percent without ever deciding to.",
+      "duration": 63.38,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261213-051149-en-default-tip-buttons",
+      "status": "queued",
+      "created": "2026-12-13T06:54+05:30"
     }
   ],
   "version": 2,

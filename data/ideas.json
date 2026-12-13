@@ -3099,6 +3099,24 @@
       "video_id": "20261213-031603-en-the-promise-printed-on-bankn",
       "status": "produced",
       "created": "2026-12-13T05:07+05:30"
+    },
+    {
+      "canonical_en": "Why does a preset tip button on a payment screen raise tips, and what is the default effect?",
+      "question": "Why do you tip more when a screen suggests the amount?",
+      "hook": "A customer taps 20 percent without ever deciding to.",
+      "angle": "A coffee-shop story where three buttons quietly decide the tip, and the default effect is shown as a nudge you can see.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-051149-en-default-tip-buttons",
+      "status": "produced",
+      "created": "2026-12-13T06:54+05:30"
     }
   ],
   "backlog": [
@@ -3696,43 +3714,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-12T00:43+05:30"
-    },
-    {
-      "canonical_en": "Why does a preset tip button on a payment screen raise tips, and what is the default effect?",
-      "title": "The Button That Picks Your Tip",
-      "question": "Why do you tip more when a screen suggests the amount?",
-      "hook": "A customer taps 20 percent without ever deciding to.",
-      "angle": "A coffee-shop story where three buttons quietly decide the tip, and the default effect is shown as a nudge you can see.",
-      "why_care": "You'll spot it at the next counter, and it's about your own choices, not advice.",
-      "payoff": "You didn't choose the tip. The middle button did.",
-      "visual_moments": [
-        "A giant tablet with three glowing buttons looms over a customer",
-        "A hand hovers over a small 'custom' button hidden at the bottom",
-        "Tip coins pour in as the middle button pulses"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tiny Tricks That Move Your Wallet",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "laughed_at_then_right",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Evergreen. Default effects are well documented in behavioral economics. Find a specific tipping-default study before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-13T05:07+05:30"
     }
   ]
 }
