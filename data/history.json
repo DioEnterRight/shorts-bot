@@ -6201,12 +6201,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261213-051149-en-default-tip-buttons",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-13T06:54+05:30",
       "slot": "2026-12-13 09:36",
       "ig_media_id": "18144516769622230",
       "ig_link": "https://www.instagram.com/reel/Dg3-7f2MNKu/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "KzyV6L9MRJ8",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T09:49+05:30"
     },
     {
       "id": "20261213-075529-en-the-great-brink-s-robbery-an",
