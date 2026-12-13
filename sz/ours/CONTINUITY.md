@@ -14,7 +14,7 @@ the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PAC
 | look | `refs/` style anchor + `REVIEW.md`; without an image tool: `… look-auto` (pack-only route, said honestly) | pack `gate.mjs` | `… --upto look` |
 | animatic | `film.js` with `subjects(t)`, `contacts(t)`, `cuts`, `staging`; built with `lib/staging.js` | staging check, proofs, one camera, framecheck, camcheck, holes, lookcheck, independent checker | `… review --for animatic` then `… --upto animatic` |
 | hook | `out/hook.mp4` in final quality (`render_hook.sh`), `audio/mix_hook.wav` | **Gate B** (+ hook lock stills) | `bash sz/ours/tools/render_hook.sh <slug> <s>`, `… review --for hook`, `… --upto hook` |
-| full film | refused without Gate B and an unchanged hook | `--assert gate-b` (built into `render_chunks.sh`) | `bash sz/ours/tools/render_chunks.sh <slug>` |
+| full film | refused unless the animatic stage passed for the **current** `film.js` (the whole film is re-checked after every change) and Gate B's hook is unchanged | `--assert gate-b` (built into `render_chunks.sh`; the Modal path in PR #89 must call it too) | `bash sz/ours/tools/render_chunks.sh <slug>` |
 | sound | `audio/music_plan.json` (a real track cut to the story), `audio/events.json`, `audio/mix.wav` | loudness, density, plan | `… --stage sound` (built into `finish_episode.py`) |
 | final | `out/final.mp4` | **Gate C**: format, −14 LUFS, no dark stretch, no glitch, hook unchanged, checker incl. mute test | built into `finish_episode.py` |
 | publish | `out/thumb.png`, `UPLOAD.md` filled, `meta.json` = the winner | package | built into `finish_episode.py` |
@@ -31,7 +31,7 @@ still fails is reported as open, never hidden.
 | "the sacks appeared from the air in a second" | a prop comes out of a container or vehicle **through an opening that is open** (a door slides open first, `lib/staging.js doorGate`); it is always on a surface, in a hand, or moving from one hand to the next (`track`) | `pop`, `cut-pop`, `teleport`, `self-moving`, `through` |
 | "there was no open train door" | the opening is a modelled, animated part (a sliding door, a hatch, a lid) | `through`, independent checker Q2 |
 | "it vanished from their hand and was placed" | putting down = the hand lowers the prop onto the surface, then opens (`track` hand → rest) | `pop`, `teleport`, `floating` |
-| "they sat but there was no chair" | sitting only through `sitOn(G, seat)`: no seat object → it throws. Never `R6.sit` directly | `sit-on-air`, film lint |
+| "they sat but there was no chair" | sitting only through `sitOn(G, seat)` / `sitDown(G, S0, seat, yaw, u)` (hips back over the seat, then down): no seat object → it throws. Never `R6.sit` directly | `sit-on-air`, film lint |
 | (same class) | feet on a surface, no body or prop through solids, no prop at rest in the air | `float`, `through`, `floating` |
 
 Declared exceptions (`staging: { enters, pops, free, air }`) need a `why` each; the report prints them.
@@ -68,6 +68,10 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
 ## 5. Tests
 
 - `python -m pytest -q tests/test_sz_rules.py` (offline rules).
-- `bash sz/ours/tests/stage_fixture.sh` (browser): the fixture passes clean and fails each planted mistake (CI: `sz-stagecheck.yml`).
+- `bash sz/ours/tests/stage_fixture.sh` (browser): the fixture passes clean and fails each planted mistake, and a sack out of the mail
+  van passes with the door open and fails `through` with it shut (CI: `sz-stagecheck.yml`).
+- `bash sz/ours/tests/green_episode.sh`: a clean episode passes every machine rule through the animatic stage; the independent
+  checker (a separate agent; `review --for animatic`, or `--verdict <json>` for a checker run outside the tool) still found 8 notes
+  on 2026-12-13, so the gate stays closed until they are fixed: machines and a reviewer both have to pass.
 - `node ../ours/tools/stagecheck.mjs episodes/train-robbery/index.html` (from `sz/ws`) must keep failing on the 2026-12-13
   version: it is the regression record of the owner's notes.
