@@ -6201,6 +6201,32 @@
       "tag": "vid-20261213-051149-en-default-tip-buttons",
       "status": "queued",
       "created": "2026-12-13T06:54+05:30"
+    },
+    {
+      "id": "20261213-075529-en-the-great-brink-s-robbery-an",
+      "title": "The Heist They Had to Wait Six Years For",
+      "topic": "The Great Brink's robbery and the six-year wait",
+      "canonical_en": "The 1950 Great Brink's robbery in Boston: thieves agreed to wait six years before spending the loot, and were caught days before the statute of limitations ran out",
+      "language": "en",
+      "theme": "story",
+      "category": "true_crime",
+      "hook_type": "how",
+      "hook_line": "Eleven men stole millions in Boston, then promised not to spend one dollar.",
+      "duration": 76.35,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "suspense",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261213-075529-en-the-great-brink-s-robbery-an",
+      "status": "queued",
+      "created": "2026-12-13T08:58+05:30"
     }
   ],
   "version": 2,

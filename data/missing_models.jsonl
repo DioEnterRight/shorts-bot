@@ -32,3 +32,6 @@
 {"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino TANK", "then": "made/domino_tank", "where": "beat 10 prop 1"}
 {"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino LENDER", "then": "made/domino_lender", "where": "beat 10 prop 2"}
 {"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino BROKER", "then": "made/domino_broker", "where": "beat 10 prop 3"}
+{"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "cell_bars", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}
+{"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "made/wall_clock", "where": "beat 11 prop 1"}
+{"ts": "2026-12-13T02:45:04Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 1"}
