@@ -3,6 +3,7 @@ ledger, containers per video, chunk split, preemption retry, concat order, per-c
 Offline: fake hosts, fake Modal calls and a fake join, no GPU, no network."""
 
 import datetime as dt
+import subprocess
 
 import pytest
 
@@ -314,7 +315,7 @@ def test_render_cli_runs_the_scheduler(tmp_path, monkeypatch):
         return job["out"], "modal"
     monkeypatch.setattr(rh, "render_video", fake)
     rh.main(["render", "--frames", "30", "--out", str(tmp_path / "x.mp4"), "--ledger", str(tmp_path / "l.json"),
-             "--credits-ledger", "none"])
+             "--credits-ledger", "none"])                     # engine demo: no episode, no gate
     assert seen["job"]["frames"] == 30 and seen["job"]["page"] == "engine/index.html" and seen["job"]["film_class"] is None
     assert seen["ledger"] == tmp_path / "l.json"
     assert isinstance(seen["guard"], mc.Guard) and seen["guard"].path is None     # CI: Modal's own figures only
@@ -445,3 +446,26 @@ def test_a_call_that_never_started_charges_nothing(tmp_path):
     hs = hosts(modal={"max_sessions": 1, "spf": {"a": 1.0}})
     rh.render_video({"id": "v", "frames": 1800, "out": "o"}, {"modal": flaky}, hs, led, NOW, join=fake_join)
     assert led.used(hs[0], NOW) == pytest.approx(0.25)
+
+
+def test_rules_gate_b_before_an_episode_renders(tmp_path, monkeypatch):
+    script = tmp_path / "sz_rules.py"
+    script.write_text("x")
+    seen = []
+
+    def runner(cmd, **kw):
+        seen.append(cmd)
+        return subprocess.CompletedProcess(cmd, 1 if "bad" in cmd[2] else 0, "rule x failed", "")
+    assert rh.rules_gate("engine/index.html", tmp_path, script, runner) == (True, "no episode, no gate")
+    assert rh.rules_gate("episodes/good/index.html", tmp_path, script, runner)[0]
+    assert seen[-1][2:] == [str(tmp_path / "episodes" / "good"), "--assert", "gate-b"]
+    ok, why = rh.rules_gate("episodes/bad/index.html", tmp_path, script, runner)
+    assert not ok and "rule x failed" in why
+    assert not rh.rules_gate("episodes/good/index.html", tmp_path, tmp_path / "missing.py", runner)[0]
+
+    calls = []
+    monkeypatch.setattr(rh, "render_video", lambda *a, **k: calls.append(1))
+    monkeypatch.setattr(rh, "rules_gate", lambda page: (False, "story: no lines.json"))
+    with pytest.raises(SystemExit) as e:
+        rh.main(["render", "--page", "episodes/bad/index.html", "--frames", "30", "--out", str(tmp_path / "y.mp4")])
+    assert e.value.code == 4 and not calls                    # refused before any Modal call

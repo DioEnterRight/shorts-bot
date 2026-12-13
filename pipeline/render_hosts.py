@@ -43,6 +43,7 @@ import math
 import os
 import signal
 import subprocess
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -575,6 +576,24 @@ def set_secrets(repo="DioEnterRight/shorts-bot", sources=SECRETS, names=None, ru
     return done
 
 
+RULES_GATE = ROOT / "sz" / "ours" / "tools" / "sz_rules.py"   # Segment Zero rules gate (PR #90)
+
+
+def rules_gate(page, ws=None, script=RULES_GATE, runner=subprocess.run):
+    """Gate B before a full render of one of our episodes (as sz/ours/tools/render_chunks.sh does): sz_rules.py
+    <episode dir> --assert gate-b must pass. Returns (ok, why). Pages outside episodes/ (the engine demo) have no gate;
+    without the gate script installed the render is refused unless the caller turns the gate off."""
+    rel = Path(page).parent
+    if rel.parts[:1] != ("episodes",):
+        return True, "no episode, no gate"
+    if not Path(script).exists():
+        return False, f"rules gate {script} not installed"
+    ep = Path(ws or ROOT / "sz" / "ws") / rel
+    r = runner([sys.executable, str(script), str(ep), "--assert", "gate-b"], capture_output=True, text=True,
+               encoding="utf-8", errors="replace", check=False)
+    return r.returncode == 0, ((r.stdout or "") + (r.stderr or ""))[-600:]
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("cmd", choices=["capacity", "render", "set-secrets"])
@@ -587,6 +606,9 @@ def main(argv=None):
     a.add_argument("--ledger", help="quota ledger path (render; default data/render_hosts.json)")
     a.add_argument("--min-containers", type=int, help="at least this many GPU containers (render; default: the fewest "
                                                        "that finish inside 2.5 h)")
+    a.add_argument("--rules-gate", choices=["on", "off"], default="on",
+                   help="render: Gate B (sz_rules.py --assert gate-b) before an episode renders; 'off' only for the "
+                        "pack's own example films and measurements")
     a.add_argument("--credits-ledger", help="credit guard ledger (render; default data/modal_credits.json; 'none' = "
                                             "Modal's own figures only, e.g. on a CI runner)")
     x = a.parse_args(argv)
@@ -600,6 +622,11 @@ def main(argv=None):
         Path(x.out).parent.mkdir(parents=True, exist_ok=True)
         job = {"id": Path(x.out).stem, "frames": x.frames, "out": x.out, "page": x.page, "film_class": x.film_class,
                "min_containers": x.min_containers}
+        if x.rules_gate == "on":
+            ok, why = rules_gate(x.page)
+            if not ok:
+                print(f"full render refused: Gate B is closed for {x.page}: {why}")
+                raise SystemExit(4)
         signal.signal(signal.SIGTERM, lambda *_: (cancel_live(), os._exit(143)))   # a cancelled Make stops its calls
         t = time.time()
         guard = Guard(None if x.credits_ledger == "none" else (x.credits_ledger or CREDITS_LEDGER))

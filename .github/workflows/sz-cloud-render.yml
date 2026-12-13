@@ -4,7 +4,8 @@ name: SZ cloud render
 # example episode (town-square) at FULL final settings on a Modal T4, through the credit guard
 # (pipeline/modal_credits.py: Modal's own billing figures before and after; a runner has no local ledger, so an
 # unreadable figure or any billed cost fails the job before a render starts). About USD 0.03 a run, from the free
-# credits. Read-only: no video, queue or data/. Cancelling the job cancels its Modal calls (render_hosts SIGTERM).
+# credits. The pack's own example film is not one of our episodes, so Gate B (sz_rules.py) is off here; a real
+# episode render keeps it on. Read-only: no video, queue or data/. Cancelling the job cancels its Modal calls (render_hosts SIGTERM).
 on:
   pull_request:
     paths:
@@ -55,6 +56,7 @@ jobs:
           python -m pipeline.modal_credits | tee out_credits_before.txt
           python -m pipeline.render_hosts render --page episodes/town-square/index.html --class town --frames 30 \
             --out out/cloud_pr/town_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json" --credits-ledger none \
+            --rules-gate off \
             2>&1 | tee out_render.txt
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames -of csv=p=0 \
             out/cloud_pr/town_30f.mp4 | tee out_probe.txt
