@@ -2018,7 +2018,8 @@
       "ig_state": "posted",
       "yt_video_id": "bG71Bs-Otxg",
       "yt_state": "posted",
-      "published_at": "2026-11-29T05:16+05:30"
+      "published_at": "2026-11-29T05:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-042221-en-the-red-paperclip-trade",
@@ -2041,7 +2042,8 @@
       "ig_state": "posted",
       "yt_video_id": "N2JPYvMlIw8",
       "yt_state": "posted",
-      "published_at": "2026-11-29T06:42+05:30"
+      "published_at": "2026-11-29T06:42+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-051951-en-the-car-that-was-stolen-twic",
@@ -6164,8 +6166,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261213-031603-en-the-promise-printed-on-bankn",
-      "status": "queued",
-      "created": "2026-12-13T05:07+05:30"
+      "status": "published",
+      "created": "2026-12-13T05:07+05:30",
+      "slot": "2026-12-13 07:12",
+      "ig_media_id": "17923134378471382",
+      "ig_link": "https://www.instagram.com/reel/Dg3ufumO0Zs/",
+      "ig_state": "posted",
+      "yt_video_id": "363Da0jrL-I",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T07:14+05:30"
     },
     {
       "id": "20261213-051149-en-default-tip-buttons",

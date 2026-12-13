@@ -1009,6 +1009,12 @@
       "video_id": "4W-n_NEC5T4",
       "local_id": "20261213-020004-en-salad-oil-swindle-and-ira-ha",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-13T01:44:41+00:00",
+      "video_id": "363Da0jrL-I",
+      "local_id": "20261213-031603-en-the-promise-printed-on-bankn",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1583,6 +1589,10 @@
     {
       "ts": "2026-12-12T23:37:53+00:00",
       "local_id": "20261213-020004-en-salad-oil-swindle-and-ira-ha"
+    },
+    {
+      "ts": "2026-12-13T01:44:41+00:00",
+      "local_id": "20261213-031603-en-the-promise-printed-on-bankn"
     }
   ],
   "attempts": [
@@ -2300,6 +2310,11 @@
       "ts": "2026-12-12T23:37:53+00:00",
       "local_id": "20261213-020004-en-salad-oil-swindle-and-ira-ha",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-13T01:44:41+00:00",
+      "local_id": "20261213-031603-en-the-promise-printed-on-bankn",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2587,5 +2602,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-12T23:37:53+00:00"
+  "last_reconcile": "2026-12-13T01:44:41+00:00"
 }
