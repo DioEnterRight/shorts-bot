@@ -45,3 +45,5 @@
 {"ts": "2026-12-13T14:15:59Z", "video": "20261213-194300-en-the-cardiff-giant-and-barnum", "by": "claude", "asked": "giantstand", "then": "made/giantstand", "where": "beat 11 prop 1"}
 {"ts": "2026-12-13T14:41:47Z", "video": "20261213-194300-en-the-cardiff-giant-and-barnum", "by": "claude", "asked": "stonefoot", "then": "made/stonefoot", "where": "beat 4 prop 1"}
 {"ts": "2026-12-13T14:41:47Z", "video": "20261213-194300-en-the-cardiff-giant-and-barnum", "by": "claude", "asked": "giant_oath", "then": "made/giant_oath", "where": "beat 13 prop 1"}
+{"ts": "2026-12-13T16:49:37Z", "video": "20261213-221726-en-the-1913-monte-carlo-streak", "by": "claude", "asked": "roulette_wheel", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T16:49:37Z", "video": "20261213-221726-en-the-1913-monte-carlo-streak", "by": "claude", "asked": "roulette_wheel", "then": "make failed: make needs at least 3 shapes (a real object has parts: body, trim, handle...)", "where": "beat 9 prop 1"}

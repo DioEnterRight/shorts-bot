@@ -3225,6 +3225,24 @@
       "video_id": "20261213-194300-en-the-cardiff-giant-and-barnum",
       "status": "produced",
       "created": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "What happened at the Monte Carlo casino in 1913 when black came up 26 times in a row, and what is the gambler's fallacy?",
+      "question": "Why did gamblers lose millions betting against a streak?",
+      "hook": "Black came up twenty-six times in a row.",
+      "angle": "Told as one gambler at the table. Each loss feels like proof the next spin must flip. It builds a clear picture of why streaks fool us.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-221726-en-the-1913-monte-carlo-streak",
+      "status": "produced",
+      "created": "2026-12-14T02:16+05:30"
     }
   ],
   "backlog": [
@@ -3866,6 +3884,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "Why is the day after Thanksgiving called Black Friday, and why is the 'stores go into the black' story a myth?",
+      "title": "Black Friday Was Never About Profit",
+      "question": "Why is it called Black Friday, and what did the name mean before shops used it?",
+      "hook": "Shops love to say Black Friday made them profitable. The first people to say it were furious.",
+      "angle": "Shows the popular accounting story as wrong. The documented origin is Philadelphia police and bus drivers dreading the crowds in the 1960s. Shops then rebranded it.",
+      "why_care": "It is seasonal, and it is a story everyone has half-heard.",
+      "payoff": "Shops took a cop's complaint and turned it into a sale.",
+      "visual_moments": [
+        "A traffic jam of 1930s cars and shoppers around a department store",
+        "A tired cop with a whistle surrounded by a crowd",
+        "A shop owner painting 'Black' on a sale sign"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Name Origins",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "roles_reversed"
+      },
+      "research_basis": "evergreen. Philadelphia 1960s origin is documented. The 'in the black' accounting version is a later invention.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-14T02:16+05:30"
     }
   ]
 }
