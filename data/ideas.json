@@ -3153,6 +3153,24 @@
       "video_id": "20261213-142446-en-yap-island-stone-money",
       "status": "produced",
       "created": "2026-12-13T15:30+05:30"
+    },
+    {
+      "canonical_en": "Did bank robber Willie Sutton really say he robbed banks 'because that's where the money is'?",
+      "question": "Did the famous bank robber really say that line?",
+      "hook": "\"I rob banks because that's where the money is.\" He swore he never said it.",
+      "angle": "A myth-busting heist story: Sutton said a reporter made up the quote. Another twist is that he said he robbed banks because he loved it. Keep the tone light, nothing graphic.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "status": "produced",
+      "created": "2026-12-13T17:24+05:30"
     }
   ],
   "backlog": [
@@ -3713,44 +3731,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Did bank robber Willie Sutton really say he robbed banks 'because that's where the money is'?",
-      "title": "The Quote He Never Said",
-      "question": "Did the famous bank robber really say that line?",
-      "hook": "\"I rob banks because that's where the money is.\" He swore he never said it.",
-      "angle": "A myth-busting heist story: Sutton said a reporter made up the quote. Another twist is that he said he robbed banks because he loved it. Keep the tone light, nothing graphic.",
-      "why_care": "Many famous lines are invented, and this one has a reporter, a prison and a denial behind it.",
-      "payoff": "The most famous line about banks came from a man who said he never said it.",
-      "visual_moments": [
-        "A reporter scribbling in a notebook in a 1930s street",
-        "A sketch of a bank robber in a hat tipping it to a teller",
-        "A newspaper headline with the quote in big print",
-        "A split frame: 'Said' and 'Never Said' stamped on the quote"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Famous Lines That Never Happened",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_detective",
-        "structure": "ticking_clock",
-        "hook": "quote_open",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen. Sutton denied the line in his own memoir. Check the reporter story before scripting, because the account of who invented it is murky. Say 'he said it was a reporter'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-13T15:30+05:30"
     },
     {
       "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",

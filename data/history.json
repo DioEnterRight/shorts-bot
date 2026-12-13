@@ -6289,6 +6289,32 @@
       "yt_video_id": "OX6VDwGc9IU",
       "yt_state": "posted",
       "published_at": "2026-12-13T17:01+05:30"
+    },
+    {
+      "id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "title": "The Quote He Never Said",
+      "topic": "Willie Sutton's famous bank quote",
+      "canonical_en": "Did bank robber Willie Sutton really say he robbed banks 'because that's where the money is'?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "story",
+      "hook_line": "\"I rob banks because that's where the money is.\" Willie Sutton swore he never said it.",
+      "duration": 64.63,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261213-153215-en-willie-sutton-s-famous-bank",
+      "status": "queued",
+      "created": "2026-12-13T17:24+05:30"
     }
   ],
   "version": 2,
