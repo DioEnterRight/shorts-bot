@@ -2161,7 +2161,8 @@
       "ig_state": "posted",
       "yt_video_id": "qbpk36HS7JM",
       "yt_state": "posted",
-      "published_at": "2026-11-29T12:45+05:30"
+      "published_at": "2026-11-29T12:45+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-124849-en-the-man-who-sold-the-moon",
@@ -2184,7 +2185,8 @@
       "ig_state": "posted",
       "yt_video_id": "fkyrtn9lmqc",
       "yt_state": "posted",
-      "published_at": "2026-11-29T14:03+05:30"
+      "published_at": "2026-11-29T14:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-142815-en-the-1970s-invisible-dog-leas",
@@ -6046,7 +6048,11 @@
       },
       "tag": "vid-20261212-190338-hi-used-chai-leaves-sold-as-gar",
       "status": "queued",
-      "created": "2026-12-12T20:08+05:30"
+      "created": "2026-12-12T20:08+05:30",
+      "slot": "2026-12-13 14:24",
+      "ig_media_id": "18293204248294056",
+      "ig_link": "https://www.instagram.com/reel/Dg4f3zozPwa/",
+      "ig_state": "posted"
     },
     {
       "id": "20261212-201012-en-the-hunt-brothers-and-silver",
