@@ -6315,12 +6315,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261213-153215-en-willie-sutton-s-famous-bank",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-13T17:24+05:30",
       "slot": "2026-12-13 19:12",
       "ig_media_id": "17989469505129364",
       "ig_link": "https://www.instagram.com/reel/Dg5A5xvttcT/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "sUFYHfRHQtw",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T19:24+05:30"
     },
     {
       "id": "20261213-172651-en-why-banks-closed-at-3pm",

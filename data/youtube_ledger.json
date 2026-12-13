@@ -1039,6 +1039,12 @@
       "video_id": "OX6VDwGc9IU",
       "local_id": "20261213-142446-en-yap-island-stone-money",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-13T13:54:52+00:00",
+      "video_id": "sUFYHfRHQtw",
+      "local_id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1633,6 +1639,10 @@
     {
       "ts": "2026-12-13T11:31:11+00:00",
       "local_id": "20261213-142446-en-yap-island-stone-money"
+    },
+    {
+      "ts": "2026-12-13T13:54:52+00:00",
+      "local_id": "20261213-153215-en-willie-sutton-s-famous-bank"
     }
   ],
   "attempts": [
@@ -2375,6 +2385,11 @@
       "ts": "2026-12-13T11:31:11+00:00",
       "local_id": "20261213-142446-en-yap-island-stone-money",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-13T13:54:52+00:00",
+      "local_id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2662,5 +2677,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-13T13:44:59+00:00"
+  "last_reconcile": "2026-12-13T13:54:52+00:00"
 }
