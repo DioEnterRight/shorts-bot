@@ -6315,6 +6315,32 @@
       "tag": "vid-20261213-153215-en-willie-sutton-s-famous-bank",
       "status": "queued",
       "created": "2026-12-13T17:24+05:30"
+    },
+    {
+      "id": "20261213-172651-en-why-banks-closed-at-3pm",
+      "title": "What Bankers Did After Closing",
+      "topic": "Why banks closed at 3pm",
+      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "myth_busting",
+      "hook_line": "Banks used to lock their doors at three. And that's exactly when the work began.",
+      "duration": 75.23,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261213-172651-en-why-banks-closed-at-3pm",
+      "status": "queued",
+      "created": "2026-12-13T18:31+05:30"
     }
   ],
   "version": 2,

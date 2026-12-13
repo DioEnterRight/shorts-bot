@@ -3171,6 +3171,24 @@
       "video_id": "20261213-153215-en-willie-sutton-s-famous-bank",
       "status": "produced",
       "created": "2026-12-13T17:24+05:30"
+    },
+    {
+      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
+      "question": "Why did banks close so early, even when everyone was at work?",
+      "hook": "Banks closed at three o'clock, and the work was only starting.",
+      "angle": "Before computers, the day's money was counted, checked and balanced by hand, and the books had to match to the penny before anyone could go home. The tale follows one clerk who finds a missing nickel. It's an everyday mechanism with a human face. Mark as documented in general, but date details are loose, so avoid exact years.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-172651-en-why-banks-closed-at-3pm",
+      "status": "produced",
+      "created": "2026-12-13T18:31+05:30"
     }
   ],
   "backlog": [
@@ -3731,44 +3749,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
-      "title": "What Bankers Did After Closing",
-      "question": "Why did banks close so early, even when everyone was at work?",
-      "hook": "Banks closed at three o'clock, and the work was only starting.",
-      "angle": "Before computers, the day's money was counted, checked and balanced by hand, and the books had to match to the penny before anyone could go home. The tale follows one clerk who finds a missing nickel. It's an everyday mechanism with a human face. Mark as documented in general, but date details are loose, so avoid exact years.",
-      "why_care": "It explains an old habit most people never questioned, and where 'bankers' hours' came from.",
-      "payoff": "For the clerk, one missing nickel meant everyone stayed until it was found.",
-      "visual_moments": [
-        "A bank door locking at three while a clerk looks out",
-        "Clerks bent over giant ledgers under green lamps",
-        "A tall stack of coins being counted, with one stray nickel rolling away",
-        "A clock ticking past six with the lights still on"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Used to Work",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "why_mechanism",
-        "hook": "myth_flip",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen. The 'bankers' hours' account is common in banking histories, but sources differ on the details. Check one reliable source (Federal Reserve history pages) before scripting.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-13T15:30+05:30"
     }
   ]
 }
