@@ -3261,6 +3261,24 @@
       "video_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
       "status": "produced",
       "created": "2026-12-14T04:37+05:30"
+    },
+    {
+      "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",
+      "question": "How did two miners fool San Francisco's richest bankers with a bag of diamonds, and who caught them?",
+      "hook": "Two miners fooled the richest bankers in San Francisco with one bag of stones.",
+      "angle": "Follows the one skeptic, the surveyor who noticed the gems were scattered by hand and the rocks were wrong for diamond country.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261214-044135-en-the-1872-diamond-hoax",
+      "status": "produced",
+      "created": "2026-12-14T04:50+05:30"
     }
   ],
   "backlog": [
@@ -3754,43 +3772,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",
-      "title": "The Diamond Field Made of Lies",
-      "question": "How did two miners fool San Francisco's richest bankers with a bag of diamonds, and who caught them?",
-      "hook": "Two miners fooled the richest bankers in San Francisco with one bag of stones.",
-      "angle": "Follows the one skeptic, the surveyor who noticed the gems were scattered by hand and the rocks were wrong for diamond country.",
-      "why_care": "It shows how greed switches off doubt, and how one person who checked the ground beat a room of experts.",
-      "payoff": "The only real thing in the diamond field was the money the investors lost.",
-      "visual_moments": [
-        "A miner pours rough stones into a banker's hands under a gas lamp",
-        "Men on a hillside quietly scattering gems on an anthill",
-        "A surveyor holds up a cut stone that glitters in a rock where no rock like that should be"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "cold_open_rewind",
-        "hook": "result_first",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: documented 1872 Arnold and Slack hoax, exposed by Clarence King; investors included prominent bankers, and Tiffany's jeweler valued the stones. Verify the dollar figures.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-13T22:15+05:30"
     },
     {
       "canonical_en": "The 1835 New York Sun 'Great Moon Hoax' that said bat-men lived on the moon, and how it sold papers",

@@ -6482,6 +6482,32 @@
       "tag": "vid-20261214-021825-en-the-lost-ducks-that-mapped-t",
       "status": "queued",
       "created": "2026-12-14T04:37+05:30"
+    },
+    {
+      "id": "20261214-044135-en-the-1872-diamond-hoax",
+      "title": "The Diamond Field Made of Lies",
+      "topic": "The 1872 diamond hoax",
+      "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "Two miners fooled the richest bankers in San Francisco with one bag of stones.",
+      "duration": 64.73,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: farm: render job(s) failed: chunk_x.failed (see the Render chunks run)",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261214-044135-en-the-1872-diamond-hoax",
+      "status": "queued",
+      "created": "2026-12-14T04:50+05:30"
     }
   ],
   "version": 2,
