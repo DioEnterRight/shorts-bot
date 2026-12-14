@@ -154,7 +154,7 @@ if (opt.census || opt.count) {
   // drawn last. Every frame f > 0 is therefore drawn right after frame f - 1 (a lead-in draw when the list jumps), in
   // census and in render shards alike: keys and pictures are those of one contiguous render.
   const N0 = opt.n ? +opt.n : null;
-  const first = Math.min(...parseFrames(opt.frames, N0 || 1e6));
+  const first = !opt.frames || opt.frames === 'all' ? 0 : parseFrames(opt.frames, N0 || 0).reduce((a, b) => Math.min(a, b), Infinity);
   const o = await open(opt.count ? 'count' : 'census', Math.max(0, first - 1) / FPS);
   if (o.errors.length) { console.error('census: page errors: ' + o.errors.join(' | ')); await kill(o.browser); server.close(); process.exit(1); }
   const N = Math.round((await o.tab.evaluate(() => window.DUR)) * FPS);

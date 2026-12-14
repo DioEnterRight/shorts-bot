@@ -1,6 +1,6 @@
 {
  "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length).",
- "purpose": "1e2 smoke: pipeline end to end, determinism (two page loads), scene keys equal across rasterisers, fingerprint cost on the runner",
+ "purpose": "1e2 smoke (2): pipeline end to end, determinism (two page loads), scene keys equal across rasterisers, fingerprint cost on the runner",
  "max_parallel": 2,
  "renders": [
   {"label": "smoke-lvp", "film": "golden-spike", "arm": "lavapipe", "frames": "209-213", "repeat": true},
