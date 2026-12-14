@@ -6700,12 +6700,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261214-163746-hi-sankranti-rooftop-rental-bus",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-14T17:48+05:30",
       "slot": "2026-12-15 04:48",
       "ig_media_id": "18113130491255478",
       "ig_link": "https://www.instagram.com/reel/Dg8n0fcBKQF/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "kokMHoa_biI",
+      "yt_state": "posted",
+      "published_at": "2026-12-15T05:25+05:30"
     },
     {
       "id": "20261214-175004-en-why-banks-use-one-snaking-li",

@@ -1123,6 +1123,12 @@
       "video_id": "ue778eqPpnw",
       "local_id": "20261214-215521-en-counterfeit-detector-pen",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T23:55:47+00:00",
+      "video_id": "kokMHoa_biI",
+      "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1773,6 +1779,10 @@
     {
       "ts": "2026-12-14T21:08:45+00:00",
       "local_id": "20261214-215521-en-counterfeit-detector-pen"
+    },
+    {
+      "ts": "2026-12-14T23:55:47+00:00",
+      "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus"
     }
   ],
   "attempts": [
@@ -2585,6 +2595,11 @@
       "ts": "2026-12-14T21:08:45+00:00",
       "local_id": "20261214-215521-en-counterfeit-detector-pen",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T23:55:47+00:00",
+      "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2872,5 +2887,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T23:43:01+00:00"
+  "last_reconcile": "2026-12-14T23:55:47+00:00"
 }
