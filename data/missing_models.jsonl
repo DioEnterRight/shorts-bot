@@ -9,3 +9,33 @@
 {"ts": "2026-12-10T23:44:47Z", "video": "20261211-045707-en-john-harrison-and-the-longit", "by": "claude", "asked": "nautical_chart", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 10 prop 3"}
 {"ts": "2026-12-11T02:46:01Z", "video": "20261211-075551-en-dutch-auction", "by": "claude", "asked": "auction_clock", "then": "made/auction_clock", "where": "beat 1 prop 1"}
 {"ts": "2026-12-11T02:46:08Z", "video": "20261211-075551-en-dutch-auction", "by": "claude", "asked": "auction clock", "then": "made/auction_clock", "where": "beat 1 prop 1"}
+{"ts": "2026-12-11T14:05:00Z", "video": "20261211-193241-en-why-coins-have-ridged-edges", "by": "claude", "asked": "striped_scarf", "then": "made/striped_scarf", "where": "beat 8 prop 1"}
+{"ts": "2026-12-11T14:05:08Z", "video": "20261211-193241-en-why-coins-have-ridged-edges", "by": "claude", "asked": "striped scarf", "then": "made/striped_scarf", "where": "beat 8 prop 1"}
+{"ts": "2026-12-11T17:18:49Z", "video": "20261211-222430-en-valfierno-and-the-six-mona-l", "by": "claude", "asked": "hook_wall", "then": "made/hook_wall", "where": "beat 6 prop 1"}
+{"ts": "2026-12-11T17:18:59Z", "video": "20261211-222430-en-valfierno-and-the-six-mona-l", "by": "claude", "asked": "hook wall", "then": "made/hook_wall", "where": "beat 6 prop 1"}
+{"ts": "2026-12-11T20:26:07Z", "video": "20261212-015448-en-the-bbc-spaghetti-harvest-ho", "by": "claude", "asked": "thing/pot", "then": "thing/pots", "where": "beat 10 prop 1"}
+{"ts": "2026-12-11T20:42:56Z", "video": "20261212-015448-en-the-bbc-spaghetti-harvest-ho", "by": "claude", "asked": "tin_sauce", "then": "made/tin_sauce", "where": "beat 10 prop 1"}
+{"ts": "2026-12-11T20:43:02Z", "video": "20261212-015448-en-the-bbc-spaghetti-harvest-ho", "by": "claude", "asked": "tin sauce", "then": "made/tin_sauce", "where": "beat 10 prop 1"}
+{"ts": "2026-12-12T02:48:08Z", "video": "20261212-075523-en-the-rule-of-72", "by": "claude", "asked": "thumb_ruler", "then": "made/thumb_ruler", "where": "beat 8 prop 1"}
+{"ts": "2026-12-12T07:27:49Z", "video": "20261212-125514-en-why-a-dollar-is-called-a-buc", "by": "claude", "asked": "deer_head", "then": "made/deer_head", "where": "beat 1 prop 2"}
+{"ts": "2026-12-12T07:27:56Z", "video": "20261212-125514-en-why-a-dollar-is-called-a-buc", "by": "claude", "asked": "deer head", "then": "made/deer_head", "where": "beat 1 prop 2"}
+{"ts": "2026-12-12T11:10:52Z", "video": "20261212-161552-en-free-samples-and-reciprocity", "by": "claude", "asked": "umbrella", "then": "made/umbrella", "where": "beat 10 prop 1"}
+{"ts": "2026-12-12T13:54:04Z", "video": "20261212-190338-hi-used-chai-leaves-sold-as-gar", "by": "claude", "asked": "rose_pot", "then": "made/rose_pot", "where": "beat 7 prop 1"}
+{"ts": "2026-12-12T14:59:27Z", "video": "20261212-201012-en-the-hunt-brothers-and-silver", "by": "claude", "asked": "house_on_silver", "then": "made/house_on_silver", "where": "beat 6 prop 1"}
+{"ts": "2026-12-12T14:59:37Z", "video": "20261212-201012-en-the-hunt-brothers-and-silver", "by": "claude", "asked": "house on silver", "then": "made/house_on_silver", "where": "beat 6 prop 1"}
+{"ts": "2026-12-12T18:15:49Z", "video": "20261212-232235-en-the-left-digit-effect-in-pri", "by": "claude", "asked": "soap_bar", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 2 prop 3"}
+{"ts": "2026-12-12T20:32:07Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "oil_tank", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-12T20:32:07Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "long_pole", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 2"}
+{"ts": "2026-12-12T20:32:07Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "tank_cutaway", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 5 prop 1"}
+{"ts": "2026-12-12T20:32:07Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "three_dominoes", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 10 prop 1"}
+{"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "rose pot", "then": "made/rose_pot", "where": "beat 2 prop 1"}
+{"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino TANK", "then": "made/domino_tank", "where": "beat 10 prop 1"}
+{"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino LENDER", "then": "made/domino_lender", "where": "beat 10 prop 2"}
+{"ts": "2026-12-12T20:53:48Z", "video": "20261213-020004-en-salad-oil-swindle-and-ira-ha", "by": "claude", "asked": "domino BROKER", "then": "made/domino_broker", "where": "beat 10 prop 3"}
+{"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "cell_bars", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}
+{"ts": "2026-12-13T02:27:18Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "made/wall_clock", "where": "beat 11 prop 1"}
+{"ts": "2026-12-13T02:45:04Z", "video": "20261213-075529-en-the-great-brink-s-robbery-an", "by": "claude", "asked": "wall_clock", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 1"}
+{"ts": "2026-12-13T08:57:20Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "stone_disc", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T08:57:31Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "tin sauce", "then": "made/tin_sauce", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T09:17:40Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "giant limestone disc with a hole", "then": "made/stone_disc", "where": "beat 1 prop 1"}
+{"ts": "2026-12-13T09:17:40Z", "video": "20261213-142446-en-yap-island-stone-money", "by": "claude", "asked": "raft of lashed logs", "then": "made/raft_logs", "where": "beat 8 prop 1"}

@@ -1,0 +1,86 @@
+{
+ "id": "stone_disc",
+ "what": "giant limestone disc with a hole",
+ "words": [
+  "stone",
+  "disc",
+  "money",
+  "island",
+  "stone",
+  "disc",
+  "stone",
+  "disc"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "size": [
+    1.8,
+    0.3,
+    1.8
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "color": "#d8d2c0",
+   "rough": 0.9,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "size": [
+    0.35,
+    0.34,
+    0.35
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "color": "#2b2b2b",
+   "rough": 0.9,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.1,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#b8ad90",
+   "rough": 0.9,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  1.8,
+  1.12,
+  1.8
+ ]
+}

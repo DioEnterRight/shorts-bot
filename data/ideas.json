@@ -2829,6 +2829,348 @@
       "video_id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
       "status": "produced",
       "created": "2026-12-11T17:40+05:30"
+    },
+    {
+      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
+      "question": "Why did a man mail free gum to everyone in the phone book?",
+      "hook": "He mailed free gum to every name in the phone book.",
+      "angle": "Mail four sticks to strangers who never asked, and wait. The unusual part is the patience.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-174231-en-wrigley-s-free-gum-mailing",
+      "status": "produced",
+      "created": "2026-12-11T19:30+05:30"
+    },
+    {
+      "canonical_en": "Why do coins have ridged edges, and what crime were they designed to stop?",
+      "question": "Why do some coins have grooves on the edge?",
+      "hook": "Coin edges have grooves because people used to shave them.",
+      "angle": "Coin clipping, where people trimmed silver from smooth edges and spent the lighter coin at full value, is the cause. The edge pattern was the fix, because a shaved coin showed at a glance. It is tied to the English recoinage of the 1690s under Isaac Newton at the Mint, though ridged edges were used earlier.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261211-193241-en-why-coins-have-ridged-edges",
+      "status": "produced",
+      "created": "2026-12-11T22:22+05:30"
+    },
+    {
+      "canonical_en": "The legend of Eduardo de Valfierno, who allegedly sold six forged Mona Lisas to buyers before the 1911 theft, so each buyer believed they had the real one",
+      "question": "Did a con man arrange the Mona Lisa theft so he could sell fakes?",
+      "hook": "Six rich men each paid for the Mona Lisa, and none of them got it.",
+      "angle": "A legend told as legend: the theft was the proof that made every fake look real.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "status": "produced",
+      "created": "2026-12-12T00:43+05:30"
+    },
+    {
+      "canonical_en": "The BBC's 1957 April Fools spaghetti harvest broadcast, after which viewers asked how to grow spaghetti trees",
+      "question": "How did a three-minute news clip make people try to grow pasta?",
+      "hook": "The BBC showed a family picking spaghetti from trees, and people believed it.",
+      "angle": "A story about crowd trust in a serious voice, and how the BBC's reported answer fed the joke.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "status": "produced",
+      "created": "2026-12-12T02:52+05:30"
+    },
+    {
+      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
+      "question": "Why is your bank PIN only four digits long?",
+      "hook": "Your PIN is four digits because one man's wife couldn't remember six.",
+      "angle": "An origin story told by the inventor himself. John Shepherd-Barron wanted six digits for the first cash machine in 1967, but his wife could only remember four. It is the inventor's own account, and the video says so.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-025448-en-why-pins-have-four-digits",
+      "status": "produced",
+      "created": "2026-12-12T04:38+05:30"
+    },
+    {
+      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
+      "question": "Why is a pawnshop sign three golden balls?",
+      "hook": "Legend says a giant's club made the pawnshop sign.",
+      "angle": "Legend and documented history side by side. One story ties the sign to the Medici coat of arms, which had balls on it. Another story says Saint Nicholas gave three bags of gold to three sisters. The video frames them as legend, since the origin is disputed.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "triumphant_underdog",
+        "ending": "legend_says"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "status": "produced",
+      "created": "2026-12-12T06:52+05:30"
+    },
+    {
+      "canonical_en": "What does the rule of 72 show about how fast money doubles?",
+      "question": "How long does it take your money to double?",
+      "hook": "One number tells you when your money doubles.",
+      "angle": "Imagine you with one coin. Divide 72 by the interest rate to get the doubling time, shown as stacks of coins doubling in a row at different rates. It is a rule of thumb, and the video says so. It is an explanation, not advice to buy anything.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-075523-en-the-rule-of-72",
+      "status": "produced",
+      "created": "2026-12-12T10:31+05:30"
+    },
+    {
+      "canonical_en": "Why do we call a dollar a buck?",
+      "question": "Why is a dollar called a buck?",
+      "hook": "A dollar is called a buck, and that comes from a deer.",
+      "angle": "On the frontier, deer skins were counted as money. The story follows a trader who is paid in skins and spends them at the general store.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "why_mechanism",
+        "hook": "conditional_promise",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "status": "produced",
+      "created": "2026-12-12T14:12+05:30"
+    },
+    {
+      "canonical_en": "Why do some stores pay you to take a free sample when it seems to cost them money?",
+      "question": "Why does a free sample make you buy?",
+      "hook": "A man gave away a free cracker, and you owe him one.",
+      "angle": "The reciprocity effect is shown by a grocer who hands out a sample and a shopper who suddenly feels in debt. The Cialdini work is well documented, and the video should keep to how the mechanism works.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-161552-en-free-samples-and-reciprocity",
+      "status": "produced",
+      "created": "2026-12-12T17:33+05:30"
+    },
+    {
+      "canonical_en": "Why did some banks process the largest check first and rack up more overdraft fees?",
+      "question": "Why did banks pay your biggest check first?",
+      "hook": "Your bank may have paid your biggest bill first on purpose.",
+      "angle": "Re-ordering high-to-low turns one overdraft into several fees. It was the subject of US lawsuits and settlements against several banks, so it is documented.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-173530-en-check-posting-order-overdraf",
+      "status": "produced",
+      "created": "2026-12-12T19:01+05:30"
+    },
+    {
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
+      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "status": "produced",
+      "created": "2026-12-12T20:08+05:30"
+    },
+    {
+      "canonical_en": "How did the Hunt brothers lose a fortune in one day when silver prices fell, and why did a margin call break them?",
+      "question": "How can you own a mountain of silver and still go broke in a day?",
+      "hook": "They owned a fortune in silver, and one phone call made them broke.",
+      "angle": "Explained through the margin call as a simple cartoon 'pay more now or we take it all' moment, not a finance lecture. Uses the documented March 27, 1980 Silver Thursday, with the call figures shown as 'around $100 million' because sources differ.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-201012-en-the-hunt-brothers-and-silver",
+      "status": "produced",
+      "created": "2026-12-12T21:08+05:30"
+    },
+    {
+      "canonical_en": "Why do people trust a price more when it ends in .99, and what did early retailers do before it?",
+      "question": "Why does a price ending in .99 feel cheaper than a whole dollar?",
+      "hook": "You paid ninety-nine cents today, and your brain thought it was ninety.",
+      "angle": "Left-digit effect shown with two shelf tags side by side, and a clerk handing change back. Verify the left-digit studies before scripting.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261212-232235-en-the-left-digit-effect-in-pri",
+      "status": "produced",
+      "created": "2026-12-13T01:58+05:30"
+    },
+    {
+      "canonical_en": "Why did Tino De Angelis's collapse also take down the brokerage firm Ira Haupt and Co. in 1963?",
+      "question": "How can a lie about oil bankrupt a stock brokerage?",
+      "hook": "A brokerage collapsed because of a lie about salad oil.",
+      "angle": "A second-order effect: the cartoon chain of dominoes from tank to lender to broker. Documented in the salad oil episode coverage; verify Haupt details.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "suspense",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-020004-en-salad-oil-swindle-and-ira-ha",
+      "status": "produced",
+      "created": "2026-12-13T03:14+05:30"
+    },
+    {
+      "canonical_en": "Why do Bank of England banknotes still say 'I promise to pay the bearer on demand the sum of'? What was the promise?",
+      "question": "What does 'I promise to pay the bearer' on a banknote really promise?",
+      "hook": "Every British banknote still carries a promise nobody can collect.",
+      "angle": "Walk through an old customer who hands a note to a clerk and asks for gold. The promise outlived the gold.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "what_if",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-031603-en-the-promise-printed-on-bankn",
+      "status": "produced",
+      "created": "2026-12-13T05:07+05:30"
+    },
+    {
+      "canonical_en": "Why does a preset tip button on a payment screen raise tips, and what is the default effect?",
+      "question": "Why do you tip more when a screen suggests the amount?",
+      "hook": "A customer taps 20 percent without ever deciding to.",
+      "angle": "A coffee-shop story where three buttons quietly decide the tip, and the default effect is shown as a nudge you can see.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-051149-en-default-tip-buttons",
+      "status": "produced",
+      "created": "2026-12-13T06:54+05:30"
+    },
+    {
+      "canonical_en": "The 1950 Great Brink's robbery in Boston: thieves agreed to wait six years before spending the loot, and were caught days before the statute of limitations ran out",
+      "question": "How did a perfect robbery fall apart just before the deadline?",
+      "hook": "How do you steal over two million dollars and then wait six years to spend it?",
+      "angle": "Told as a countdown: one rule, wait, that made the plan clever and then killed it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "suspense",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261213-075529-en-the-great-brink-s-robbery-an",
+      "status": "produced",
+      "created": "2026-12-13T08:58+05:30"
+    },
+    {
+      "canonical_en": "How did Yap Island stone money keep its owner even after one giant stone sank at sea?",
+      "question": "How can you own money that sits at the bottom of the sea?",
+      "hook": "On one island, money weighed more than a car, and nobody ever moved it.",
+      "angle": "Yapese stone discs (rai) changed hands by public agreement, not by moving them. The story is a ledger with no paper. Cartoon version: a stone too big to lift, a crowd nodding, and a stone sunk at sea that was still counted.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-142446-en-yap-island-stone-money",
+      "status": "produced",
+      "created": "2026-12-13T15:30+05:30"
+    },
+    {
+      "canonical_en": "Did bank robber Willie Sutton really say he robbed banks 'because that's where the money is'?",
+      "question": "Did the famous bank robber really say that line?",
+      "hook": "\"I rob banks because that's where the money is.\" He swore he never said it.",
+      "angle": "A myth-busting heist story: Sutton said a reporter made up the quote. Another twist is that he said he robbed banks because he loved it. Keep the tone light, nothing graphic.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "status": "produced",
+      "created": "2026-12-13T17:24+05:30"
     }
   ],
   "backlog": [
@@ -3163,63 +3505,6 @@
       "added": "2026-12-03T17:53+05:30"
     },
     {
-      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
-      "title": "Chai Patti Wali ☕",
-      "question": "चाय बनने के बाद जो पत्ती फेंकी जाती है, उसे कौन खरीदेगा?",
-      "hook": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
-      "angle": "Waste from five stalls turned into packs for terrace gardeners. Reference R1.",
-      "why_care": "Chai stalls throw away the leaves every day, and rooftop gardens have become common.",
-      "payoff": "जिसने कहा था 'कचरा बेचेगा', उसी के पैकेट में आज उसकी बालकनी का गुलाब खिला है।",
-      "visual_moments": [
-        "Pile of wet leaves behind a chai stall",
-        "Sun-drying on a sheet",
-        "Packets going to a nursery"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 500,
-            "unit": "packet",
-            "unit_price": 30,
-            "amount": 15000,
-            "seller": "hero",
-            "buyer": "nurseries and terrace gardeners"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "packets and labels"
-          }
-        ],
-        "net": 12000,
-        "context": []
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
-    },
-    {
       "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
       "title": "Sherwani Kiraye Wali 🤵",
       "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
@@ -3448,41 +3733,42 @@
       "added": "2026-12-09T03:18+05:30"
     },
     {
-      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
-      "title": "The Gum Maker Who Mailed Free Samples",
-      "question": "Why did a man mail free gum to everyone in the phone book?",
-      "hook": "He mailed free gum to every name in the phone book.",
-      "angle": "Mail four sticks to strangers who never asked, and wait. The unusual part is the patience.",
-      "why_care": "Giving away a little sample looks like waste, until you see what the crowd does next.",
-      "payoff": "The people who called him wasteful were the ones asking shops for more.",
+      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
+      "title": "What Bankers Did After Closing",
+      "question": "Why did banks close so early, even when everyone was at work?",
+      "hook": "Banks closed at three o'clock, and the work was only starting.",
+      "angle": "Before computers, the day's money was counted, checked and balanced by hand, and the books had to match to the penny before anyone could go home. The tale follows one clerk who finds a missing nickel. It's an everyday mechanism with a human face. Mark as documented in general, but date details are loose, so avoid exact years.",
+      "why_care": "It explains an old habit most people never questioned, and where 'bankers' hours' came from.",
+      "payoff": "For the clerk, one missing nickel meant everyone stayed until it was found.",
       "visual_moments": [
-        "Mail carrier with sacks of tiny packets walking door to door",
-        "A shopkeeper facing a line of customers asking for gum",
-        "A map of the whole country covered with envelopes"
+        "A bank door locking at three while a clerk looks out",
+        "Clerks bent over giant ledgers under green lamps",
+        "A tall stack of coins being counted, with one stray nickel rolling away",
+        "A clock ticking past six with the lights still on"
       ],
       "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Used to Work",
+      "hook_type": "myth_busting",
       "variants": {
-        "perspective": "narrator_tale",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "wonder",
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "cautionary",
         "ending": "callback"
       },
-      "research_basis": "evergreen (1915 phone-book sampling campaign, widely documented; verify exact counts before scripting)",
+      "research_basis": "Evergreen. The 'bankers' hours' account is common in banking histories, but sources differ on the details. Check one reliable source (Federal Reserve history pages) before scripting.",
       "scores": {
         "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
         "twist": 6
       },
       "language": "en",
-      "theme": "story",
-      "added": "2026-12-09T04:33+05:30"
+      "theme": "explainer",
+      "added": "2026-12-13T15:30+05:30"
     }
   ]
 }

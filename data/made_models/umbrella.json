@@ -1,0 +1,87 @@
+{
+ "id": "umbrella",
+ "what": "umbrella",
+ "words": [
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella",
+  "umbrella"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "cone",
+   "at": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "size": [
+    1.1,
+    0.4,
+    1.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.8,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "size": [
+    0.04,
+    1.2,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  {
+   "s": "torus",
+   "at": [
+    0.1,
+    0.3,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#9a9a9a",
+   "rough": 0.7,
+   "metal": 0.1
+  }
+ ],
+ "parts": {},
+ "size": [
+  1.1,
+  1.5,
+  1.1
+ ]
+}

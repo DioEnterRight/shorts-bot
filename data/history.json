@@ -1362,7 +1362,8 @@
       "ig_link": "https://www.instagram.com/reel/DgPshb7yNHC/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T18:07+05:30"
+      "published_at": "2026-11-27T18:07+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-185254-en-the-reciprocity-trap",
@@ -1384,7 +1385,8 @@
       "ig_link": "https://www.instagram.com/reel/DgP8_XbgUeD/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T20:31+05:30"
+      "published_at": "2026-11-27T20:31+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-203344-en-the-ben-franklin-effect",
@@ -1406,7 +1408,8 @@
       "ig_link": "https://www.instagram.com/reel/DgQEebKKnG1/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T21:37+05:30"
+      "published_at": "2026-11-27T21:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-214030-en-the-gamble-that-saved-fedex",
@@ -1428,7 +1431,8 @@
       "ig_link": "https://www.instagram.com/reel/DgQMaDiuZIt/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T22:46+05:30"
+      "published_at": "2026-11-27T22:46+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261127-224655-en-the-1992-bankers-trust-compu",
@@ -1450,7 +1454,8 @@
       "ig_link": "https://www.instagram.com/reel/DgQUXdwvzMP/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-27T23:56+05:30"
+      "published_at": "2026-11-27T23:56+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-003407-en-gold-plated-coin-scam",
@@ -1473,7 +1478,8 @@
       "ig_state": "posted",
       "yt_video_id": "8QLh_zhX_yY",
       "yt_state": "posted",
-      "published_at": "2026-11-28T02:30+05:30"
+      "published_at": "2026-11-28T02:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-013531-en-the-bank-that-printed-mistak",
@@ -1496,7 +1502,8 @@
       "ig_state": "posted",
       "yt_video_id": "7FsOjzUJMlk",
       "yt_state": "posted",
-      "published_at": "2026-11-28T03:30+05:30"
+      "published_at": "2026-11-28T03:30+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-033130-en-invoice-fraud",
@@ -1519,7 +1526,8 @@
       "ig_state": "posted",
       "yt_video_id": "yEoyLRrkY9s",
       "yt_state": "posted",
-      "published_at": "2026-11-28T04:31+05:30"
+      "published_at": "2026-11-28T04:31+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-043316-en-mental-accounting-and-pain-o",
@@ -1542,7 +1550,8 @@
       "ig_state": "posted",
       "yt_video_id": "NIIJw3hUamA",
       "yt_state": "posted",
-      "published_at": "2026-11-28T05:26+05:30"
+      "published_at": "2026-11-28T05:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-052854-en-the-day-blockbuster-laughed",
@@ -1564,7 +1573,8 @@
       "ig_link": "https://www.instagram.com/reel/DgRDVEohZ3k/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T06:46+05:30"
+      "published_at": "2026-11-28T06:46+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-065034-en-the-500-toy-that-isn-t-real",
@@ -1587,7 +1597,8 @@
       "ig_state": "posted",
       "yt_video_id": "Dh1HGeGumMQ",
       "yt_state": "posted",
-      "published_at": "2026-11-28T08:06+05:30"
+      "published_at": "2026-11-28T08:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-082855-en-henry-ford-s-five-dollar-day",
@@ -1610,7 +1621,8 @@
       "ig_state": "posted",
       "yt_video_id": "YjLhm-8ExMM",
       "yt_state": "posted",
-      "published_at": "2026-11-28T10:09+05:30"
+      "published_at": "2026-11-28T10:09+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-093136-en-the-serum-run-hero",
@@ -1633,7 +1645,8 @@
       "ig_state": "posted",
       "yt_video_id": "T1J25sxlOh0",
       "yt_state": "posted",
-      "published_at": "2026-11-28T11:33+05:30"
+      "published_at": "2026-11-28T11:33+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-103702-en-the-schlitz-cost-cutting-col",
@@ -1656,7 +1669,8 @@
       "ig_state": "posted",
       "yt_video_id": "eqj6Abi_yVI",
       "yt_state": "posted",
-      "published_at": "2026-11-28T12:47+05:30"
+      "published_at": "2026-11-28T12:47+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-113546-en-the-marble-lie",
@@ -1679,7 +1693,8 @@
       "ig_state": "posted",
       "yt_video_id": "t__laczQzwQ",
       "yt_state": "posted",
-      "published_at": "2026-11-28T14:03+05:30"
+      "published_at": "2026-11-28T14:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-125014-en-swedish-copper-plate-money",
@@ -1702,7 +1717,8 @@
       "ig_state": "posted",
       "yt_video_id": "7pl9B94y7zg",
       "yt_state": "posted",
-      "published_at": "2026-11-28T14:59+05:30"
+      "published_at": "2026-11-28T14:59+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-142824-en-the-1970-irish-bank-strike",
@@ -1724,7 +1740,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSCvtUBtoN/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T16:00+05:30"
+      "published_at": "2026-11-28T16:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-152838-en-the-emperor-who-taxed-men-s",
@@ -1746,7 +1763,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSJOQCRR-H/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T16:57+05:30"
+      "published_at": "2026-11-28T16:57+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-162646-en-the-1784-british-hat-tax",
@@ -1768,7 +1786,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSQPT7BUHl/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T17:58+05:30"
+      "published_at": "2026-11-28T17:58+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-172443-en-the-hoover-free-flights-scan",
@@ -1790,7 +1809,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSY5r-MsuU/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T19:14+05:30"
+      "published_at": "2026-11-28T19:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-183534-en-the-1923-piggly-wiggly-stock",
@@ -1812,7 +1832,8 @@
       "ig_link": "https://www.instagram.com/reel/DgShB0HB-MI/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T20:25+05:30"
+      "published_at": "2026-11-28T20:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-194045-en-hotelling-s-law",
@@ -1834,7 +1855,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSnmuzTL3i/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T21:22+05:30"
+      "published_at": "2026-11-28T21:22+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-202725-en-grocery-store-music-trick",
@@ -1856,7 +1878,8 @@
       "ig_link": "https://www.instagram.com/reel/DgSupQNPLfZ/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T22:24+05:30"
+      "published_at": "2026-11-28T22:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-222620-en-cardiff-giant-hoax",
@@ -1878,7 +1901,8 @@
       "ig_link": "https://www.instagram.com/reel/DgS1EmGB6Zu/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-28T23:20+05:30"
+      "published_at": "2026-11-28T23:20+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261128-232256-en-the-movie-that-sold-more-car",
@@ -1900,7 +1924,8 @@
       "ig_link": "https://www.instagram.com/reel/DgS8dZPBBbI/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T00:24+05:30"
+      "published_at": "2026-11-29T00:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-002743-en-alves-dos-reis-portuguese-ba",
@@ -1922,7 +1947,8 @@
       "ig_link": "https://www.instagram.com/reel/DgTDzBVPCmq/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T01:29+05:30"
+      "published_at": "2026-11-29T01:29+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-012937-en-the-great-tea-heist",
@@ -1944,7 +1970,8 @@
       "ig_link": "https://www.instagram.com/reel/DgTKAePRuCW/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T02:23+05:30"
+      "published_at": "2026-11-29T02:23+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-022457-en-the-montana-bachelor-tax",
@@ -1967,7 +1994,8 @@
       "ig_state": "posted",
       "yt_video_id": "BaymXbafJXI",
       "yt_state": "posted",
-      "published_at": "2026-11-29T03:20+05:30"
+      "published_at": "2026-11-29T03:20+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-032247-en-the-osborne-effect",
@@ -1990,7 +2018,8 @@
       "ig_state": "posted",
       "yt_video_id": "bG71Bs-Otxg",
       "yt_state": "posted",
-      "published_at": "2026-11-29T05:16+05:30"
+      "published_at": "2026-11-29T05:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-042221-en-the-red-paperclip-trade",
@@ -2013,7 +2042,8 @@
       "ig_state": "posted",
       "yt_video_id": "N2JPYvMlIw8",
       "yt_state": "posted",
-      "published_at": "2026-11-29T06:42+05:30"
+      "published_at": "2026-11-29T06:42+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-051951-en-the-car-that-was-stolen-twic",
@@ -2036,7 +2066,8 @@
       "ig_state": "posted",
       "yt_video_id": "WIUGIOY1a84",
       "yt_state": "posted",
-      "published_at": "2026-11-29T08:05+05:30"
+      "published_at": "2026-11-29T08:05+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-064619-en-the-veblen-effect-and-luxury",
@@ -2059,7 +2090,8 @@
       "ig_state": "posted",
       "yt_video_id": "_I6mvUT1Nxg",
       "yt_state": "posted",
-      "published_at": "2026-11-29T09:04+05:30"
+      "published_at": "2026-11-29T09:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-093213-en-bystander-effect-in-a-diner",
@@ -2082,7 +2114,8 @@
       "ig_state": "posted",
       "yt_video_id": "nNaSveph5vs",
       "yt_state": "posted",
-      "published_at": "2026-11-29T10:13+05:30"
+      "published_at": "2026-11-29T10:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-104337-en-the-museum-of-nothing",
@@ -2104,7 +2137,8 @@
       "ig_link": "https://www.instagram.com/reel/DgUI0SwN1lc/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-11-29T11:31+05:30"
+      "published_at": "2026-11-29T11:31+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-113818-en-the-antwerp-diamond-heist",
@@ -2127,7 +2161,8 @@
       "ig_state": "posted",
       "yt_video_id": "qbpk36HS7JM",
       "yt_state": "posted",
-      "published_at": "2026-11-29T12:45+05:30"
+      "published_at": "2026-11-29T12:45+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-124849-en-the-man-who-sold-the-moon",
@@ -2150,7 +2185,8 @@
       "ig_state": "posted",
       "yt_video_id": "fkyrtn9lmqc",
       "yt_state": "posted",
-      "published_at": "2026-11-29T14:03+05:30"
+      "published_at": "2026-11-29T14:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-142815-en-the-1970s-invisible-dog-leas",
@@ -2173,7 +2209,8 @@
       "ig_state": "posted",
       "yt_video_id": "_zYCMRnQHQ4",
       "yt_state": "posted",
-      "published_at": "2026-11-29T15:00+05:30"
+      "published_at": "2026-11-29T15:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-152835-en-the-pac-man-defense",
@@ -2196,7 +2233,8 @@
       "ig_state": "posted",
       "yt_video_id": "rhLcF0Cx8o4",
       "yt_state": "posted",
-      "published_at": "2026-11-29T17:00+05:30"
+      "published_at": "2026-11-29T17:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261129-163012-en-the-free-bread-trap",
@@ -5616,8 +5654,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261211-151957-en-the-fake-was-price-on-a-sale",
-      "status": "queued",
-      "created": "2026-12-11T16:08+05:30"
+      "status": "published",
+      "created": "2026-12-11T16:08+05:30",
+      "slot": "2026-12-11 19:12",
+      "ig_media_id": "17918829111372643",
+      "ig_link": "https://www.instagram.com/reel/Dgz3T4AhH2Z/",
+      "ig_state": "posted",
+      "yt_video_id": "9hBjaxBQ2ZM",
+      "yt_state": "posted",
+      "published_at": "2026-12-11T20:01+05:30"
     },
     {
       "id": "20261211-161047-hi-painted-oil-tins-sold-as-ter",
@@ -5642,8 +5687,634 @@
         "ending": "taana_palat"
       },
       "tag": "vid-20261211-161047-hi-painted-oil-tins-sold-as-ter",
+      "status": "published",
+      "created": "2026-12-11T17:40+05:30",
+      "slot": "2026-12-12 14:24",
+      "ig_media_id": "18138716071786341",
+      "ig_link": "https://www.instagram.com/reel/Dg17JoKBKQL/",
+      "ig_state": "posted",
+      "yt_video_id": "VqiR42xt6V8",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T14:26+05:30"
+    },
+    {
+      "id": "20261211-174231-en-wrigley-s-free-gum-mailing",
+      "title": "The Gum Maker Who Mailed Free Samples",
+      "topic": "Wrigley's free gum mailing",
+      "canonical_en": "William Wrigley mailed free gum to every address in the phone books in 1915",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "William Wrigley the Gum Maker mailed free gum to every name in the phone book.",
+      "duration": 63.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "tag": "vid-20261211-174231-en-wrigley-s-free-gum-mailing",
+      "status": "published",
+      "created": "2026-12-11T19:30+05:30",
+      "slot": "2026-12-11 21:36",
+      "ig_media_id": "18404938378164895",
+      "ig_link": "https://www.instagram.com/reel/Dg0H2NsSiGh/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-11T21:39+05:30"
+    },
+    {
+      "id": "20261211-193241-en-why-coins-have-ridged-edges",
+      "title": "The Crime Hidden in a Coin's Edge",
+      "topic": "Why coins have ridged edges",
+      "canonical_en": "Why do coins have ridged edges, and what crime were they designed to stop?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Your coins have grooves because thieves once stole silver from them.",
+      "duration": 69.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261211-193241-en-why-coins-have-ridged-edges",
+      "status": "published",
+      "created": "2026-12-11T22:22+05:30",
+      "slot": "2026-12-12 00:00",
+      "ig_media_id": "17949647175376477",
+      "ig_link": "https://www.instagram.com/reel/Dg0YNG3onIo/",
+      "ig_state": "posted",
+      "yt_video_id": "Iry9rO2GLpg",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T00:02+05:30"
+    },
+    {
+      "id": "20261211-222430-en-valfierno-and-the-six-mona-l",
+      "title": "The Con Behind the Mona Lisa Theft",
+      "topic": "Valfierno and the six Mona Lisas",
+      "canonical_en": "The legend of Eduardo de Valfierno, who allegedly sold six forged Mona Lisas to buyers before the 1911 theft, so each buyer believed they had the real one",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "story",
+      "hook_line": "Six rich men each paid for the Mona Lisa, and none of them got it.",
+      "duration": 70.11,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "the_long_con",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261211-222430-en-valfierno-and-the-six-mona-l",
+      "status": "published",
+      "created": "2026-12-12T00:43+05:30",
+      "slot": "2026-12-12 02:24",
+      "ig_media_id": "18147205069612816",
+      "ig_link": "https://www.instagram.com/reel/Dg0oyc7pVyy/",
+      "ig_state": "posted",
+      "yt_video_id": "-TCDOG1VCw4",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T02:27+05:30"
+    },
+    {
+      "id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "title": "The Day the BBC Grew Spaghetti",
+      "topic": "The BBC spaghetti harvest hoax",
+      "canonical_en": "The BBC's 1957 April Fools spaghetti harvest broadcast, after which viewers asked how to grow spaghetti trees",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "The BBC showed a family picking spaghetti from trees, and people believed it.",
+      "duration": 73.81,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261212-015448-en-the-bbc-spaghetti-harvest-ho",
+      "status": "published",
+      "created": "2026-12-12T02:52+05:30",
+      "slot": "2026-12-12 04:48",
+      "ig_media_id": "18135890818749638",
+      "ig_link": "https://www.instagram.com/reel/Dg06nxvKINA/",
+      "ig_state": "posted",
+      "yt_video_id": "dcieoqL3BZE",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T05:03+05:30"
+    },
+    {
+      "id": "20261212-025448-en-why-pins-have-four-digits",
+      "title": "Why Your PIN Has Four Digits",
+      "topic": "Why PINs have four digits",
+      "canonical_en": "Why does an ATM PIN have four digits? (John Shepherd-Barron's story about his wife)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Your PIN is four digits because one man's wife couldn't remember six.",
+      "duration": 57.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261212-025448-en-why-pins-have-four-digits",
+      "status": "published",
+      "created": "2026-12-12T04:38+05:30",
+      "slot": "2026-12-12 07:12",
+      "ig_media_id": "18035756816881391",
+      "ig_link": "https://www.instagram.com/reel/Dg1JrpINFQb/",
+      "ig_state": "posted",
+      "yt_video_id": "GRG1fGfsQm4",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T07:14+05:30"
+    },
+    {
+      "id": "20261212-045657-en-why-pawnshops-use-three-gold",
+      "title": "Three Golden Balls and a Banker's Legend",
+      "topic": "Why pawnshops use three golden balls",
+      "canonical_en": "Why do pawnshops use three golden balls as their sign? (legend of the Medici)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "why",
+      "hook_line": "Why is a pawnshop sign always three golden balls?",
+      "duration": 59.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "triumphant_underdog",
+        "ending": "legend_says"
+      },
+      "tag": "vid-20261212-045657-en-why-pawnshops-use-three-gold",
+      "status": "published",
+      "created": "2026-12-12T06:52+05:30",
+      "slot": "2026-12-12 09:36",
+      "ig_media_id": "18090127139319977",
+      "ig_link": "https://www.instagram.com/reel/Dg1aQzEOFON/",
+      "ig_state": "posted",
+      "yt_video_id": "e6xb4DnL40M",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T09:39+05:30"
+    },
+    {
+      "id": "20261212-075523-en-the-rule-of-72",
+      "title": "The Number That Doubles Your Money",
+      "topic": "The rule of 72",
+      "canonical_en": "What does the rule of 72 show about how fast money doubles?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "self_improvement",
+      "hook_type": "what_if",
+      "hook_line": "One small number tells you roughly when your money will double.",
+      "duration": 67.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261212-075523-en-the-rule-of-72",
+      "status": "published",
+      "created": "2026-12-12T10:31+05:30",
+      "slot": "2026-12-12 12:00",
+      "ig_media_id": "18442875358145688",
+      "ig_link": "https://www.instagram.com/reel/Dg1qpaFOs-q/",
+      "ig_state": "posted",
+      "yt_video_id": "UdVO3lbylXk",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T12:02+05:30"
+    },
+    {
+      "id": "20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "title": "The Animal Skin That Became Money",
+      "topic": "Why a dollar is called a buck",
+      "canonical_en": "Why do we call a dollar a buck?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "what_if",
+      "hook_line": "If you pay someone a buck, you're paying them a deer.",
+      "duration": 73.47,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "why_mechanism",
+        "hook": "conditional_promise",
+        "tone": "absurd_deadpan",
+        "ending": "callback"
+      },
+      "tag": "vid-20261212-125514-en-why-a-dollar-is-called-a-buc",
+      "status": "published",
+      "created": "2026-12-12T14:12+05:30",
+      "slot": "2026-12-12 16:48",
+      "ig_media_id": "18029554997930017",
+      "ig_link": "https://www.instagram.com/reel/Dg2LwOohaz3/",
+      "ig_state": "posted",
+      "yt_video_id": "dvPos9_2mOQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T16:52+05:30"
+    },
+    {
+      "id": "20261212-161552-en-free-samples-and-reciprocity",
+      "title": "Why the Free Sample Isn't Free",
+      "topic": "Free samples and reciprocity",
+      "canonical_en": "Why do some stores pay you to take a free sample when it seems to cost them money?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "A grocer hands you a free cracker, and suddenly you owe him something.",
+      "duration": 72.29,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261212-161552-en-free-samples-and-reciprocity",
+      "status": "published",
+      "created": "2026-12-12T17:33+05:30",
+      "slot": "2026-12-12 19:12",
+      "ig_media_id": "17893417686477378",
+      "ig_link": "https://www.instagram.com/reel/Dg2cOo5xqHU/",
+      "ig_state": "posted",
+      "yt_video_id": "J7t6eskHnao",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T19:16+05:30"
+    },
+    {
+      "id": "20261212-173530-en-check-posting-order-overdraf",
+      "title": "The Check Order Trick",
+      "topic": "Check posting order overdraft fees",
+      "canonical_en": "Why did some banks process the largest check first and rack up more overdraft fees?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "how",
+      "hook_line": "Your bank once paid your biggest check first, and it did that on purpose.",
+      "duration": 61.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261212-173530-en-check-posting-order-overdraf",
+      "status": "published",
+      "created": "2026-12-12T19:01+05:30",
+      "slot": "2026-12-12 21:36",
+      "ig_media_id": "18120191933519737",
+      "ig_link": "https://www.instagram.com/reel/Dg2svTSB3Jr/",
+      "ig_state": "posted",
+      "yt_video_id": "I8Ps3_viZSo",
+      "yt_state": "posted",
+      "published_at": "2026-12-12T21:40+05:30"
+    },
+    {
+      "id": "20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "title": "Chai Patti Wali ☕",
+      "topic": "Used chai leaves sold as garden manure",
+      "canonical_en": "A student collects used tea leaves from chai stalls and sells them as garden manure, netting ₹12,000 in a month",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने फेंकी हुई चाय पत्ती से महीने में ₹12,000 कमा लिए!",
+      "duration": 73.2,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "taana_palat"
+      },
+      "tag": "vid-20261212-190338-hi-used-chai-leaves-sold-as-gar",
+      "status": "published",
+      "created": "2026-12-12T20:08+05:30",
+      "slot": "2026-12-13 14:24",
+      "ig_media_id": "18293204248294056",
+      "ig_link": "https://www.instagram.com/reel/Dg4f3zozPwa/",
+      "ig_state": "posted",
+      "yt_video_id": "kiH2VpJ6d-Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T14:26+05:30"
+    },
+    {
+      "id": "20261212-201012-en-the-hunt-brothers-and-silver",
+      "title": "The Brothers Who Cornered Silver and Crashed",
+      "topic": "The Hunt brothers and Silver Thursday",
+      "canonical_en": "How did the Hunt brothers lose a fortune in one day when silver prices fell, and why did a margin call break them?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Two brothers owned a mountain of silver, and still went broke in one day.",
+      "duration": 73.43,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261212-201012-en-the-hunt-brothers-and-silver",
+      "status": "published",
+      "created": "2026-12-12T21:08+05:30",
+      "slot": "2026-12-13 00:00",
+      "ig_media_id": "18510684592099683",
+      "ig_link": "https://www.instagram.com/reel/Dg29BzWBQCi/",
+      "ig_state": "posted",
+      "yt_video_id": "z9-u1s8WTCw",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T00:02+05:30"
+    },
+    {
+      "id": "20261212-232235-en-the-left-digit-effect-in-pri",
+      "title": "Why Stores Hate Round Prices",
+      "topic": "The left-digit effect in prices",
+      "canonical_en": "Why do people trust a price more when it ends in .99, and what did early retailers do before it?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "You paid two ninety-nine today, and your brain filed it under two.",
+      "duration": 68.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261212-232235-en-the-left-digit-effect-in-pri",
+      "status": "published",
+      "created": "2026-12-13T01:58+05:30",
+      "slot": "2026-12-13 02:24",
+      "ig_media_id": "17988040826901885",
+      "ig_link": "https://www.instagram.com/reel/Dg3NmFvNmjJ/",
+      "ig_state": "posted",
+      "yt_video_id": "kHojUqAY_Jc",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T02:27+05:30"
+    },
+    {
+      "id": "20261213-020004-en-salad-oil-swindle-and-ira-ha",
+      "title": "The Oil Lie That Sank a Wall Street Firm",
+      "topic": "Salad oil swindle and Ira Haupt",
+      "canonical_en": "Why did Tino De Angelis's collapse also take down the brokerage firm Ira Haupt and Co. in 1963?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "One storage tank was mostly water, and it helped bankrupt a Wall Street firm.",
+      "duration": 78.71,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "suspense",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261213-020004-en-salad-oil-swindle-and-ira-ha",
+      "status": "published",
+      "created": "2026-12-13T03:14+05:30",
+      "slot": "2026-12-13 04:48",
+      "ig_media_id": "17887642650628307",
+      "ig_link": "https://www.instagram.com/reel/Dg3eBArBuwx/",
+      "ig_state": "posted",
+      "yt_video_id": "4W-n_NEC5T4",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T05:07+05:30"
+    },
+    {
+      "id": "20261213-031603-en-the-promise-printed-on-bankn",
+      "title": "The Promise Printed on Your Money",
+      "topic": "The promise printed on banknotes",
+      "canonical_en": "Why do Bank of England banknotes still say 'I promise to pay the bearer on demand the sum of'? What was the promise?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your banknote promises to pay you. It has been making that promise for centuries.",
+      "duration": 63.5,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "what_if",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261213-031603-en-the-promise-printed-on-bankn",
+      "status": "published",
+      "created": "2026-12-13T05:07+05:30",
+      "slot": "2026-12-13 07:12",
+      "ig_media_id": "17923134378471382",
+      "ig_link": "https://www.instagram.com/reel/Dg3ufumO0Zs/",
+      "ig_state": "posted",
+      "yt_video_id": "363Da0jrL-I",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T07:14+05:30"
+    },
+    {
+      "id": "20261213-051149-en-default-tip-buttons",
+      "title": "The Button That Picks Your Tip",
+      "topic": "Default tip buttons",
+      "canonical_en": "Why does a preset tip button on a payment screen raise tips, and what is the default effect?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "story",
+      "hook_line": "A customer paid for coffee and tipped twenty percent without ever deciding to.",
+      "duration": 63.38,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261213-051149-en-default-tip-buttons",
+      "status": "published",
+      "created": "2026-12-13T06:54+05:30",
+      "slot": "2026-12-13 09:36",
+      "ig_media_id": "18144516769622230",
+      "ig_link": "https://www.instagram.com/reel/Dg3-7f2MNKu/",
+      "ig_state": "posted",
+      "yt_video_id": "KzyV6L9MRJ8",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T09:49+05:30"
+    },
+    {
+      "id": "20261213-075529-en-the-great-brink-s-robbery-an",
+      "title": "The Heist They Had to Wait Six Years For",
+      "topic": "The Great Brink's robbery and the six-year wait",
+      "canonical_en": "The 1950 Great Brink's robbery in Boston: thieves agreed to wait six years before spending the loot, and were caught days before the statute of limitations ran out",
+      "language": "en",
+      "theme": "story",
+      "category": "true_crime",
+      "hook_type": "how",
+      "hook_line": "Eleven men stole millions in Boston, then promised not to spend one dollar.",
+      "duration": 76.35,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "suspense",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261213-075529-en-the-great-brink-s-robbery-an",
+      "status": "published",
+      "created": "2026-12-13T08:58+05:30",
+      "slot": "2026-12-13 12:00",
+      "ig_media_id": "17969918625239514",
+      "ig_link": "https://www.instagram.com/reel/Dg4PdKfv6eb/",
+      "ig_state": "posted",
+      "yt_video_id": "KnByxFqq0wY",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T12:02+05:30"
+    },
+    {
+      "id": "20261213-142446-en-yap-island-stone-money",
+      "title": "The Money Nobody Could Carry",
+      "topic": "Yap Island stone money",
+      "canonical_en": "How did Yap Island stone money keep its owner even after one giant stone sank at sea?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "On one island, money weighed more than a car, and nobody ever moved it.",
+      "duration": 75.61,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261213-142446-en-yap-island-stone-money",
+      "status": "published",
+      "created": "2026-12-13T15:30+05:30",
+      "slot": "2026-12-13 16:48",
+      "ig_media_id": "18152352265575853",
+      "ig_link": "https://www.instagram.com/reel/Dg4wdO-JWhF/",
+      "ig_state": "posted",
+      "yt_video_id": "OX6VDwGc9IU",
+      "yt_state": "posted",
+      "published_at": "2026-12-13T17:01+05:30"
+    },
+    {
+      "id": "20261213-153215-en-willie-sutton-s-famous-bank",
+      "title": "The Quote He Never Said",
+      "topic": "Willie Sutton's famous bank quote",
+      "canonical_en": "Did bank robber Willie Sutton really say he robbed banks 'because that's where the money is'?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "story",
+      "hook_line": "\"I rob banks because that's where the money is.\" Willie Sutton swore he never said it.",
+      "duration": 64.63,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261213-153215-en-willie-sutton-s-famous-bank",
       "status": "queued",
-      "created": "2026-12-11T17:40+05:30"
+      "created": "2026-12-13T17:24+05:30"
     }
   ],
   "version": 2,
