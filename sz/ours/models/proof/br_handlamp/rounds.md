@@ -52,3 +52,7 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   that names fists, so it blocks: seen edge-on, the near leg of the bail ran up over the front of each fist). Fixture: the lamp
   stands with its bail in the plane facing the lens (the bar now runs into each fist from both sides); at the handover B's fist
   takes the bail 4.5 cm beside A's mitten. My table on the 7 crops (full size): all ok.
+- third hands fix (the judge on the fixture above: all 7 crops ok; one blocking finding: at 3.9 s the bail's far leg went into
+  the fireman's body, the lamp carried 0.27 m out from the chest; and a colour/handle note promoted because "carrying handle"
+  matched the hand words: the director's hand words now leave "carrying handle" alone). Fixture: both holders carry the lamp
+  0.40 m out and 0.14 m to the side. My table on the 7 crops (full size): all ok, both bail legs clear of the body.

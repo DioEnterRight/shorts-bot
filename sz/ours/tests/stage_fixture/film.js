@@ -118,20 +118,21 @@ export async function build(ctx) {
       const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
+        const LH = LAMPM ? { at: [.4, .14, -.27] } : {};   // the lamp is carried further out from the chest (at .27 m its bail's far leg went into the holder's body)
         if (LAMPM && t < 1.75) {   // the lamp: the hand closes as it comes onto the handle (A.take arrives open and closes at its pass: an open mitten on the bail)
-          const to = trk.reach(Math.min(t, 1.05)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sA }).hands[sA].mix[1];
+          const to = trk.reach(Math.min(t, 1.05)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sA, ...LH }).hands[sA].mix[1];
           const above = { ...fist, grip: to.clone().add(V(0, .15, 0)) }, up = { ...fist, grip: to.clone().add(V(.3, .1, 0)) };   // up at the holder's side, over, then down onto the handle (a straight reach from the hip passed through and behind the drum)
           SA = A.over(SA, { hands: { [sA]: t < .8 ? { mix: [A.REST, up, ss(seg(t, .6, .8))] } : t < .95 ? { mix: [up, above, ss(seg(t, .8, .95))] } : t < 1.1 ? { mix: [above, fist, ss(seg(t, .95, 1.1))] } : t < 1.25 ? fist : { mix: [fist, carry, ss(seg(t, 1.25, 1.75))] } }, holds: t >= 1.1, hand: sA, vessel: 0, ...(t < 1.3 ? { lookAt: to } : {}) }); }
-        else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
-        else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
-        else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.012, .045)) : mid, side: sB }));   // the lamp: B's fist beside A's on the bail, not round A's mitten
-        else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
+        else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
+        else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA, ...LH }));
+        else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA, ...LH }));
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.012, .045)) : mid, side: sB, ...LH }));   // the lamp: B's fist beside A's on the bail, not round A's mitten
+        else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB, ...LH }));
         else if (LAMPM && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
-          const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB }).hands[sB].mix[1];
+          const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];
           const open = { ...fist, kind: 'open', palmB: [0, -1, .3], grip: to.clone().add(V(0, .03, 0)) }, clear = { ...open, grip: to.clone().add(V(0, .1, 0)) }, off = { ...open, grip: to.clone().add(V(.12, .16, .12)) };   // opens as it rises off the bail, then up and back toward B, clear of the lamp
           SB = A.over(SB, { hands: { [sB]: t < 4.45 ? { mix: [carry, fist, ss(seg(t, 4.1, 4.45))] } : t < 4.55 ? fist : t < 4.65 ? { mix: [fist, open, ss(seg(t, 4.55, 4.65))] } : t < 4.75 ? { mix: [open, clear, ss(seg(t, 4.65, 4.75))] } : t < 5.0 ? { mix: [clear, off, ss(seg(t, 4.75, 5.0))] } : off }, holds: t < 4.5, hand: sB, vessel: 0 }); }
-        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
+        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB, ...LH }));
       }
       if (t >= (bad === 'sit' ? 5.0 : 5.3) && !lib) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
       if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend
