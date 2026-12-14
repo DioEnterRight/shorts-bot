@@ -648,28 +648,6 @@ def ask_claude(prompt: str, files: list[str], cwd: str | None = None) -> str:
     return out
 
 
-def ask_claude_cli(prompt: str, files: list[str], cwd: str | None = None) -> str:
-    """Claude through this machine's logged-in Claude Code CLI, for runs on the PC that have no bot token (CLAUDE_CODE_OAUTH_TOKEN
-    is the GitHub runner's): the same isolated one-shot call as brain.call_claude (user settings only, no slash commands, the
-    config's model) with the Read tool on the listed images, run from the repo so every image path is inside it. No fallback."""
-    import shutil
-    import subprocess
-
-    from pipeline import brain
-
-    res = subprocess.run([shutil.which("claude") or "claude", "-p", "--output-format", "json", "--setting-sources", "user", "--disable-slash-commands",
-                          *brain.claude_model_args(None, None), "--allowedTools", "Read", "--max-turns", "40"], capture_output=True, text=True,
-                         encoding="utf-8", errors="replace", check=False, cwd=cwd or str(ROOT), timeout=2400,
-                         input=prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files))
-    try:
-        w = json.loads(res.stdout or "{}")
-    except ValueError:
-        w = {}
-    if res.returncode != 0 or w.get("is_error"):
-        raise RuntimeError(f"claude CLI failed: {str(w.get('result') or res.stderr)[:300]}")
-    return str(w.get("result") or "")
-
-
 def ask_free(prompt: str, files: list[str]) -> str:
     """A free vision model through FreeLLMAPI (the images go in the message, at most 8: the grip sheet first)."""
     from pipeline import freellm
@@ -1195,7 +1173,7 @@ def model_rows(mid: str) -> list[dict]:
     good = []
     for n, txt in sorted(rd.items()):
         sp = load_json(pf / f"r{n}" / "spec.json") or load_json(pf / f"r{n}" / "round.json") or {}
-        if (pf / f"r{n}" / "sheet.jpg").exists() and int(sp.get("angles") or 0) >= 3 and re.search(r"(?im)^\s*-?\s*defects?:", txt):
+        if (pf / f"r{n}" / "sheet.jpg").exists() and int(sp.get("angles") or 0) >= 3 and re.search(r"(?im)^\s*-?\s*defects?\b[^:\n]*:", txt):
             good.append(n)
     add("rounds", len(good) >= 3, f"rounds with a sheet of >= 3 angles and a defect list: {good} (3 at least)")
     last = max(rd) if rd else 0
@@ -1274,7 +1252,7 @@ def main(argv=None) -> int:
         print(why)
         return 0 if ok else 1
     if len(argv) == 2 and argv[0] == "model":   # the director's pass on a library model (sz/ours/models/MODELS.md)
-        res = model_pass(argv[1], claude=ask_claude if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip() else ask_claude_cli)
+        res = model_pass(argv[1], claude=ask_claude)
         print(json.dumps({k: res.get(k) for k in ("id", "verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
         return 0 if res["verdict"] == "pass" else 1
     if len(argv) in (3, 4) and argv[0] == "run" and argv[2] in STEPS and (len(argv) == 3 or argv[3] in WORKERS):

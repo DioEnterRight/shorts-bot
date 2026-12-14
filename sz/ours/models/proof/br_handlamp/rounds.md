@@ -28,4 +28,5 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   overlapped the fist; at the take crop the hand was hidden behind the drum.
 - changed: a 13 mm strap (inside a closed fist) arched to 0.347 m so the chimney clears the hand; the origin moved with it.
   Fixture: a raised camera for the library models and a quicker reach for the lamp, so the hand comes onto the handle in view
-  (the take is now at 1.0 s, hand on the handle). Spec check ok: 0.19 x 0.455 x 0.221 m against the new target (0.35 m real).
+  (the take crop is now at 1.0 s; correction after the r6 pass: that frame is the OPEN hand arriving at the bail,
+  A.take closes the fist only at its pass, 1.1 s). Spec check ok: 0.19 x 0.455 x 0.221 m against the new target (0.35 m real).
