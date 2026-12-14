@@ -127,11 +127,11 @@ async function pageInit() {
     it.thin = !!d && (d[1] < .15 || d[2] >= 3 * d[1]);   // two small sides (a bottle, a spike) or rod-like (a sledgehammer 3.4×, a rifle); a flat box (a board game) can cover a hand
     // a ROUND prop (a sack, a ball, a barrel): most corners of its own box are empty, so the box hides a gap between a hand and the real surface
     // (and calls a hand at an empty corner "on it"). Its triangles (prop frame, metres) are kept so the hand rules measure the mesh itself.
-    if (it.ob && !it.thin && !it.hdl) { const sw3 = it.o.getWorldScale(new THREE.Vector3()), tris = [], pts = [], A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3();
+    if (it.ob && !it.thin && !it.hdl) { const sw3 = it.o.getWorldScale(new THREE.Vector3()), tris = [], A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3();
       let n = 0; it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count; n += k / 3; });
       if (n > 0 && n <= 8000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
           const vtx = (j, out) => out.fromBufferAttribute(pos, ix ? ix.getX(j) : j).applyMatrix4(M).multiply(sw3);
-          for (let j = 0; j + 2 < k; j += 3) { vtx(j, A3); vtx(j + 1, B3); vtx(j + 2, C3); tris.push(new THREE.Triangle(A3.clone(), B3.clone(), C3.clone())); } });
+          for (let j = 0; j + 2 < k; j += 3) { vtx(j, A3); vtx(j + 1, B3); vtx(j + 2, C3); const tr = new THREE.Triangle(A3.clone(), B3.clone(), C3.clone()); if (tr.getArea() > 1e-9) tris.push(tr); } });   // degenerate triangles (a lathe's axis) give NaN
         const mn = ob.min.clone().multiply(sw3), mx = ob.max.clone().multiply(sw3), cr = Math.max(.03, .12 * Math.min(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)); let empty = 0;
         for (let k = 0; k < 8; k++) { const q = new THREE.Vector3(k & 1 ? mx.x : mn.x, k & 2 ? mx.y : mn.y, k & 4 ? mx.z : mn.z); let best = 99; for (const tr of tris) best = Math.min(best, tr.closestPointToPoint(q, A3).distanceTo(q)); if (best > cr) empty++; }
         if (empty >= 6) { it.round = true; it.tris = tris; } } }
