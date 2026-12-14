@@ -1,8 +1,7 @@
 stagecheck: 2 figures, 8 objects, 60 frames at 10 fps ...
+note: reveal by camera move: hero first seen at 2.40 s (allowed: no cut)
 places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
-FAIL hand-in-prop    0.8 s  mail bag: has a hand inside it (hero R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle', origin at the handle) (0.80–4.80 s)
-FAIL grip-place     2.2 s  mail bag: is held by a hand pressed on a face (hero R not at its handle), not where a person holds a box: grip its sides at the bottom edge, its corners or from underneath (lib/staging.js track grip 'sides') (2.20–4.40 s)
-FAIL hidden-hand    2.2 s  mail bag: is held off the ground by a hand the viewer cannot see (hero L, hero R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder (2.20–2.60 s)
+FAIL hand-in-prop    0.8 s  mail bag: has a hand inside it (hero R 8 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle', origin at the handle) (0.80–4.80 s)
+FAIL grip-place     2.5 s  mail bag: is held by a hand pressed on a face (hero R not at its handle), not where a person holds a box: grip its sides at the bottom edge, its corners or from underneath (lib/staging.js track grip 'sides') (2.50–4.40 s)
 FAIL hidden-hand    2.8 s  mail bag: is held off the ground by a hand the viewer cannot see (hero R, fireman L: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder (2.80–4.30 s)
-FAIL hand-in-prop      5 s  mail bag: has a hand inside it (fireman L 5 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle', origin at the handle) (5.00–5.30 s)
-STAGECHECK: FAIL (hand-in-prop 2, grip-place 1, hidden-hand 2)
+STAGECHECK: FAIL (hand-in-prop 1, grip-place 1, hidden-hand 1)

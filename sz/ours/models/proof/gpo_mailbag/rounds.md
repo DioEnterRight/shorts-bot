@@ -46,3 +46,10 @@ narrow side); fixed before r1.
 - changed: the 'round' grip is 0.07 m (real) over the bottom, where the belly is still full (radius 0.224 of 0.226): the fists
   carry it from under the bulge; the knot is drawn. Crops looked at: at the handover the four fists are at the lower sides.
   Stagecheck pass (mailbag), the planted mailbagin fails. Spec check ok: 0.594 x 0.78 x 0.469 m, 7,800 triangles.
+- r8 director pass said fix, on the hands only (8 of 9 crops ok; the low grip ended the "fists on the front face" finding):
+  g01 the carry at 1.9 s showed one fist (the far one behind the bag, red mitten on the red plaid, seen from high and to the side);
+  g07 a "touch" at 5.0 s (B's hand passing the bag as B sat down). Fixture changed (the module did not): A takes and carries the
+  bag facing the lens and turns to B just before the pass; the bag modes use a lower camera (1.75 m, between the two crates)
+  so both fists show at the bag's lower sides; B does not sit in the library modes. grips.json ends set down, let go.
+  My table on the 8 crops (full size): g00 take ok (both fists), g01 ok, g02 carry ok (both fists), g03/g04 hands change ok,
+  g05 carry ok, g06 set down ok, g07 let go ok.
