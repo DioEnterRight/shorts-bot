@@ -1069,6 +1069,12 @@
       "video_id": "AwyNBp_yhSs",
       "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T01:49:58+00:00",
+      "video_id": "yFxo-dRT7JA",
+      "local_id": "20261214-044135-en-the-1872-diamond-hoax",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1683,6 +1689,10 @@
     {
       "ts": "2026-12-13T23:43:26+00:00",
       "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t"
+    },
+    {
+      "ts": "2026-12-14T01:49:58+00:00",
+      "local_id": "20261214-044135-en-the-1872-diamond-hoax"
     }
   ],
   "attempts": [
@@ -2450,6 +2460,11 @@
       "ts": "2026-12-13T23:43:26+00:00",
       "local_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T01:49:58+00:00",
+      "local_id": "20261214-044135-en-the-1872-diamond-hoax",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2737,5 +2752,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T01:44:13+00:00"
+  "last_reconcile": "2026-12-14T01:49:58+00:00"
 }

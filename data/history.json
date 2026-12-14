@@ -6516,12 +6516,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261214-044135-en-the-1872-diamond-hoax",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-14T04:50+05:30",
       "slot": "2026-12-14 07:12",
       "ig_media_id": "17914776897596789",
       "ig_link": "https://www.instagram.com/reel/Dg6TOumzBIf/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "yFxo-dRT7JA",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T07:20+05:30"
     },
     {
       "id": "20261214-045434-en-black-friday-name-origin",
