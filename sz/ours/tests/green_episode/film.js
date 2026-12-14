@@ -38,7 +38,7 @@ export async function build(ctx) {
   // the handoff faces are turned half way to the camera (3/4, not profile): the rig draws costume fronts (apron, buttons) only on the front,
   // so a full profile makes them vanish and a turn back makes them pop in again
   const camP = V(...camAt(2).slice(0, 3)), yA2 = turn(yawTo(pA, pB), yawTo(pA, camP), .5), yB1 = turn(yawTo(pB, pA), yawTo(pB, camP), .5);
-  const trk = ST.track(ctx, parcel, [{ t: 0, rest: at(.6, .62, -.65) }, { t: 1.1, by: a }, { t: 3.2, by: b }, { t: 4.9, rest: at(.6, .62, .05) }], { skip: m => /^figure/.test(m.name), grip: 'sides' });
+  const trk = ST.track(ctx, parcel, [{ t: 0, rest: at(.6, .62, -.65) }, { t: 1.1, by: a }, { t: 3.2, by: b, across: 'short' }, { t: 4.9, rest: at(.6, .62, .05) }], { skip: m => /^figure/.test(m.name), grip: 'sides' });
   const FT = focusTrack([[0, () => a.J ? a.J.Hc : pA], [2.6, () => b.J ? b.J.Hc : pB, { pull: .5 }], [4.4, () => c2.position.clone().add(V(0, .7, 0)), { pull: .4 }], [5.9, () => b.J ? b.J.Hc : pB, { pull: .4 }]]);
   // yaws: the clerk faces crate 1 (toward the camera), turns to the nurse for the handoff, back to the camera; the nurse faces the camera, turns to the clerk,
   // to crate 2, then back to the camera and sits (her front, with the apron, to the camera)

@@ -17,6 +17,8 @@
 //                (a two-hand hold with one hand in view, a thin prop, or a prop mostly behind the holder's body, does not count; support under a prop is
 //                searched from its top, so a spike driven into a tie rests on the tie)
 //   hand-in-prop a hand is inside a moving prop (palm centre > 1 cm inside its box): the drawn hand sinks into it ("the hand clips into what it holds")
+//                (a ROUND prop, a sack, a ball, a barrel: 6 of its 8 box corners empty, is measured against its own mesh, not its box: the box hides gaps)
+//   hand-jump    a hand stays on a held prop but jumps across it between two frames (> 8 cm, > 1.2 m/s in the prop's frame): the grip switching faces
 //   grip-place   a hand on a held box is pressed on a face, > 6 cm from every edge and not under it (also, while it is set down, a hand pressed
 //                on its top), or a prop
 //                declared grip 'handle' is held away from its part named handle ("not holding it like a person")
@@ -122,7 +124,23 @@ async function pageInit() {
     it.obB = it.hdl && !obB.isEmpty() ? obB.clone() : null;
     it.ob = ob.isEmpty() ? null : ob.clone();   // its own box, for the hand rules
     const sz = ob.isEmpty() ? null : ob.getSize(new THREE.Vector3()), sw = it.o.getWorldScale(new THREE.Vector3()); const d = sz ? [sz.x * sw.x, sz.y * sw.y, sz.z * sw.z].sort((a, b) => a - b) : null; it.osz = d ? d.map(v => +v.toFixed(3)) : null;
-    it.thin = !!d && (d[1] < .15 || d[2] >= 3 * d[1]); }   // two small sides (a bottle, a spike) or rod-like (a sledgehammer 3.4×, a rifle); a flat box (a board game) can cover a hand
+    it.thin = !!d && (d[1] < .15 || d[2] >= 3 * d[1]);   // two small sides (a bottle, a spike) or rod-like (a sledgehammer 3.4×, a rifle); a flat box (a board game) can cover a hand
+    // a ROUND prop (a sack, a ball, a barrel): most corners of its own box are empty, so the box hides a gap between a hand and the real surface
+    // (and calls a hand at an empty corner "on it"). Its triangles (prop frame, metres) are kept so the hand rules measure the mesh itself.
+    if (it.ob && !it.thin && !it.hdl) { const sw3 = it.o.getWorldScale(new THREE.Vector3()), tris = [], pts = [], A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3();
+      let n = 0; it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count; n += k / 3; });
+      if (n > 0 && n <= 8000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
+          const vtx = (j, out) => out.fromBufferAttribute(pos, ix ? ix.getX(j) : j).applyMatrix4(M).multiply(sw3);
+          for (let j = 0; j + 2 < k; j += 3) { vtx(j, A3); vtx(j + 1, B3); vtx(j + 2, C3); tris.push(new THREE.Triangle(A3.clone(), B3.clone(), C3.clone())); } });
+        const mn = ob.min.clone().multiply(sw3), mx = ob.max.clone().multiply(sw3), cr = Math.max(.03, .12 * Math.min(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)); let empty = 0;
+        for (let k = 0; k < 8; k++) { const q = new THREE.Vector3(k & 1 ? mx.x : mn.x, k & 2 ? mx.y : mn.y, k & 4 ? mx.z : mn.z); let best = 99; for (const tr of tris) best = Math.min(best, tr.closestPointToPoint(q, A3).distanceTo(q)); if (best > cr) empty++; }
+        if (empty >= 6) { it.round = true; it.tris = tris; } } }
+    if (it.ob) it.oc = it.ob.getCenter(new THREE.Vector3()).multiply(it.o.getWorldScale(new THREE.Vector3())).toArray(); }   // its own centre (metres), for the half-turn symmetry of hand-jump
+  // signed distance (metres, negative inside) from a point in the prop frame (metres) to a round prop's mesh: the nearest triangle, inside by ray parity on 3 axes
+  const ray3 = new THREE.Ray(), hitP = new THREE.Vector3(), cpt = new THREE.Vector3();
+  const meshSd = (tris, P) => { let d = 99; for (const tr of tris) d = Math.min(d, tr.closestPointToPoint(P, cpt).distanceTo(P)); let ins = 0;
+    for (const dir of [[1, .013, .007], [-.011, 1, .017], [.009, -.015, -1]]) { ray3.set(P, new THREE.Vector3(...dir).normalize()); let c = 0; for (const tr of tris) if (ray3.intersectTriangle(tr.a, tr.b, tr.c, false, hitP)) c++; if (c & 1) ins++; }
+    return ins >= 2 ? -d : d; };
   const visOf = o => { if (!o.visible) return false; let any = false; o.traverseVisible(m => { if (!any && m.isMesh && (mat0(m)?.visible !== false)) any = true; }); return any; };
   // camera projection (after render(t) the camera of the frame is set)
   const inFrameBox = b => { cam.updateMatrixWorld(); const p = V(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
@@ -209,13 +227,16 @@ async function pageInit() {
           const top = L.y > mx.y - .01 / sc3.y && L.x > mn.x && L.x < mx.x && L.z > mn.z && L.z < mx.z;   // over its top face
           return { who: q.who, sd, ed, under, top }; };
         const ms = near.map(q => meas(it.ob, q)), hb = it.hdl ? new THREE.Box3().setFromObject(it.hdl) : null;
+        if (it.round) ms.forEach((m, j) => { m.sd = meshSd(it.tris, near[j].p.clone().applyMatrix4(inv).multiply(sc3)); });   // a sack: the hand against its real surface, not its box
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
+        // where each hand on it sits in the prop's own frame (metres): a hand that jumps across the prop while holding it (hand-jump)
+        ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); } });
         if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
           const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
           const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
         const on = ms.filter(m => m.sd <= .05).map(m => m.who); if (on.length) { I.hon = on; I.pr = pr.map(v => +v.toFixed(3)); }   // hands on it, and where it is on screen (the grip sheet)
         if (!thin && !it.nested && !it.hdl) { const inP = ms.filter(m => m.sd < -.01); if (inP.length) I.hip = inP.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
-          const off = ms.filter(m => m.sd >= -.01 && m.sd <= .05 && !(m.ed <= .06 || m.under)); if (off.length) { I.gpl = off.map(m => `${m.who} ${Math.round(m.ed * 100)} cm from any edge`).join(', '); I.gtop = off.some(m => m.top); } } }
+          const off = it.round ? [] : ms.filter(m => m.sd >= -.01 && m.sd <= .05 && !(m.ed <= .06 || m.under)); if (off.length) { I.gpl = off.map(m => `${m.who} ${Math.round(m.ed * 100)} cm from any edge`).join(', '); I.gtop = off.some(m => m.top); } } }
       if (I.inF) I.occ = occluded(c, skip);
       const pi = prev && prev.I[i]; if (!cutBetween && pi && pi.v && pi.c) I.thr = through(new THREE.Vector3(...pi.c), c, skip); });
     prev = row; return row;
@@ -225,7 +246,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -332,7 +353,7 @@ for (let i = 0; i < info.figs.length; i++) {
   span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
 }
 for (const i of smallIdx) {
-  const it = info.items[i]; if (it.fx) continue; const nm = it.name, mvK = [], flK = [], thK = [], hhK = [], hipK = [], gpK = [], gapK = [];
+  const it = info.items[i]; if (it.fx) continue; const nm = it.name, mvK = [], flK = [], thK = [], hhK = [], hipK = [], gpK = [], gapK = [], jmK = [];
   rows.forEach((r, k) => { const I = r.I[i]; if (!I.v || !I.c || k === 0 || cutAt[k]) return; const P = rows[k - 1].I[i]; if (!P.v || !P.c) return;
     const vm0 = vehMove(k).some(v => v && Math.hypot(I.c[0] - P.c[0] - v[0], I.c[1] - P.c[1] - v[1], I.c[2] - P.c[2] - v[2]) / dt < .25 && Math.hypot(...v) > .001);
     if (I.thr && !vm0 && (I.inF || P.inF)) thK.push(k); if (!I.inF || I.occ) return;
@@ -343,6 +364,13 @@ for (const i of smallIdx) {
     if (I.hd <= HAND && I.hh && I.gap > .08 && I.gap < 90) hhK.push(k);
     // hands on a prop that moves: never inside it; on a held box at an edge or under it; the carrying hand on it, not beside it
     if (moved.has(i) && I.hip) hipK.push(k);
+    // a hand that stays on the prop but jumps across it between two frames (the grip switching faces mid-lift): > 8 cm and > 1.2 m/s in the prop's frame
+    // (only while it is carried: it moves in both steps; a box looks the same turned half round, so a hand that keeps its place in the world while the box
+    // snaps half a turn has not moved on it: the distance is the smaller of the plain one and the one across the half turn about its own centre)
+    const Q = rows[k - 2]?.I[i], carried = Q && Q.c && !cutAt[k - 1] && sub3(I.c, P.c) > .002 && sub3(P.c, Q.c) > .002, oc = it.oc;
+    if (carried && oc && I.hl && P.hl) { const half = v => [2 * oc[0] - v[0], v[1], 2 * oc[2] - v[2]];
+      const js = Object.keys(I.hl).filter(w => P.hl[w]).map(w => [w, Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w])))]).filter(([, d]) => d > .08 && d / dt > 1.2);
+      if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
     if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
@@ -352,6 +380,7 @@ for (const i of smallIdx) {
   const two = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);   // two frames in a row: not a one-frame touch
   span('hand-in-prop', nm, two(hipK), s => `has a hand inside it (${rows[s].I[i].hip}): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle', origin at the handle)`);
   span('grip-place', nm, two(gpK), s => `is held by a hand pressed on a face (${rows[s].I[i].gpl}), not where a person holds a box: grip its sides at the bottom edge, its corners or from underneath (lib/staging.js track grip 'sides')`);
+  span('hand-jump', nm, jmK, s => `is held by a hand that jumps across it in one frame (${rows[s].I[i].hj}): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces)`);
   span('hand-gap', nm, two(gapK), s => `is carried by a hand ${Math.round(rows[s].I[i].hsd * 100)} cm away from it: the hand must rest on it (≤ 4.5 cm palm centre to surface)`);
   span('floating', nm, flK, s => `rests ${rows[s].I[i].gap.toFixed(2)} m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown)`);
   span('through', nm, thK, s => `passes through solid geometry (${rows[s].I[i].thr.trim()}): bring it out through an open door or opening`);
@@ -408,7 +437,7 @@ for (const i of smallIdx) { if (!moved.has(i)) continue; const nm = info.items[i
     if (on && I.gap <= .03 && prevGap > .03 && k) at(k, 'set down', on); if (I && I.v) prevGap = I.gap ?? 99; });
   const ts = grips.filter(g => g.prop === nm); for (let j = 0; j + 1 < ts.length; j++) if (ts[j].ev === 'take' || ts[j].ev === 'hands change') { const m = rows.find(r => r.t >= (ts[j].t + ts[j + 1].t) / 2); const ii = m && rows.indexOf(m); if (m && m.I[i] && m.I[i].pr && ts[j + 1].t - ts[j].t > .6) grips.push({ t: +m.t.toFixed(3), prop: nm, ev: 'carry', hands: ts[j].hands, rect: m.I[i].pr }); } }
 grips.sort((a, b) => a.t - b.t);
-if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, findings: out }, null, 1)); }
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, findings: out }, null, 1)); }
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();
   for (const o of out) { const key = o.t.toFixed(1); if (done.has(key) || done.size >= 24) continue; done.add(key);
