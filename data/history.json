@@ -2560,7 +2560,8 @@
       "ig_state": "posted",
       "yt_video_id": "Q4-9CRBCCPE",
       "yt_state": "posted",
-      "published_at": "2026-11-30T11:22+05:30"
+      "published_at": "2026-11-30T11:22+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-083943-hi-how-the-diamond-engagement-r",
@@ -6583,8 +6584,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261214-072110-en-s-h-green-stamps",
-      "status": "queued",
-      "created": "2026-12-14T08:32+05:30"
+      "status": "published",
+      "created": "2026-12-14T08:32+05:30",
+      "slot": "2026-12-14 12:00",
+      "ig_media_id": "18118586156579619",
+      "ig_link": "https://www.instagram.com/reel/Dg60TXBNjgd/",
+      "ig_state": "posted",
+      "yt_video_id": "3g5YJljWSCg",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T12:03+05:30"
     }
   ],
   "version": 2,
