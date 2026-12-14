@@ -27,18 +27,18 @@ export async function build(ctx) {
   // the lumberjack (left) and the nurse (right) side by side; crate 1 in front of him, crate 2 between them toward the camera, the stool right behind
   // the nurse, clear of crate 2 in the camera's view (a stool hidden behind a crate does not prove "sat down on the stool")
   const pA = at(1.0, 0, -.55), pB = at(1.0, 0, .35);
-  const c1 = crate('crate 1', '#8a5a32'), c2 = crate('crate 2', '#7b4f2b'); c1.position.copy(at(.6, 0, -.65)); c2.position.copy(at(.6, 0, .05)); ctx.scene.add(c1, c2);
+  const c1 = crate('crate 1', '#8a5a32'), c2 = crate('crate 2', '#7b4f2b'); c1.position.copy(at(.44, 0, -.65)); c2.position.copy(at(.66, 0, .0)); ctx.scene.add(c1, c2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.3, 0, .35)); ctx.scene.add(st.group);
   const parcel = new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(0, .11, 0), crateM('#c9a46a')); parcel.name = 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.nurse);
-  // one continuous camera: a push-in in the first second, then a slow arc to the right and a small rise (the stool comes into view)
+  // one continuous camera (from the right of the line to the window: looking along the sun, its glint on the glossy floor read as a white glare blob at 0.5-3 s, MISTAKES SZ43): a push-in in the first second, then a slow arc to the right and a small rise (the stool comes into view)
   const C = (x, y, z, tx, ty, tz, f) => [...at(x, y, z).toArray(), ...at(tx, ty, tz).toArray(), f];
-  const camAt = spline([[0, ...C(-4.0, 1.3, -.4, 1.0, .95, -.2, 44)], [1.0, ...C(-3.05, 1.27, -.33, 1.0, .92, -.2, 44)], [2.6, ...C(-2.8, 1.35, -.1, 1.0, .9, -.15, 44)],
+  const camAt = spline([[0, ...C(-4.0, 1.4, .35, 1.0, .95, -.2, 44)], [1.0, ...C(-3.05, 1.4, .3, 1.0, .92, -.2, 44)], [2.6, ...C(-2.8, 1.42, .4, 1.0, .9, -.15, 44)],
     [4.5, ...C(-3.3, 1.45, .55, 1.0, .88, -.05, 44)], [8.0, ...C(-4.35, 1.6, 1.05, 1.0, .85, .1, 44)]], true);   // in on the clerk, then out and round to the right; both stay inside 10-90 %   // in on the clerk, then out and round to the right as the nurse takes over   // push-in, then arc right, rise and pull back: both stay in the frame
   // the handoff faces are turned half way to the camera (3/4, not profile): the rig draws costume fronts (apron, buttons) only on the front,
   // so a full profile makes them vanish and a turn back makes them pop in again
   const camP = V(...camAt(2).slice(0, 3)), yA2 = turn(yawTo(pA, pB), yawTo(pA, camP), .5), yB1 = turn(yawTo(pB, pA), yawTo(pB, camP), .5);
-  const trk = ST.track(ctx, parcel, [{ t: 0, rest: at(.6, .62, -.65) }, { t: 1.1, by: a }, { t: 3.2, by: b, across: 'short' }, { t: 4.9, rest: at(.6, .62, .05) }], { skip: m => /^figure/.test(m.name), grip: 'sides' });
+  const trk = ST.track(ctx, parcel, [{ t: 0, rest: at(.44, .62, -.65) }, { t: 1.1, by: a, across: 'short' }, { t: 3.2, by: b, across: 'long' }, { t: 4.9, rest: at(.74, .62, .1) }], { skip: m => /^figure/.test(m.name), grip: 'sides', reach: .8, release: .9, leave: [.3, .5] });
   const FT = focusTrack([[0, () => a.J ? a.J.Hc : pA], [2.6, () => b.J ? b.J.Hc : pB, { pull: .5 }], [4.4, () => c2.position.clone().add(V(0, .7, 0)), { pull: .4 }], [5.9, () => b.J ? b.J.Hc : pB, { pull: .4 }]]);
   // yaws: the clerk faces crate 1 (toward the camera), turns to the nurse for the handoff, back to the camera; the nurse faces the camera, turns to the clerk,
   // to crate 2, then back to the camera and sits (her front, with the apron, to the camera)

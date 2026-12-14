@@ -1,5 +1,5 @@
 {
- "about": "green test episode, rough step (good fixture): (GOOD: it passes when the judge sees nothing wrong): the green test episode through the animatic stage\n  (sz/ours/tests/green_episode.sh, 2026-12-14): rows = qc/green-test/rules.json, stagecheck = its stagecheck.json, grips = its grip crops\n  (file names only), checker_r3 = the real round-3 checker answer (2026-12-13, parcel read as unheld: a hand finding).",
+ "about": "green test episode, rough step (good fixture): (GOOD: it passes when the judge sees nothing wrong): the green test episode through the animatic stage\n  (sz/ours/tests/green_episode.sh, 2026-12-14): rows = qc/green-test/rules.json, stagecheck = its stagecheck.json, grips = its grip crops\n  (file names only), checker_r3 = the real round-3 checker answer (2026-12-13, parcel read as unheld: a hand finding).\n  Since 1f3 (2026-12-15) it is the FIXED film (green_episode/film.js with the current lib/staging.js; its rules.json, stagecheck.json and\n  grips.json copied to proof/2026-12-15_director1f3/green/).\ngreen_1f2.json (BAD on machine rows alone): the frozen 14 Dec film (green_1f2/, `green_episode.sh 1f2`): the 1f2 rows with the staging row\n  failing and the 1f3 stagecheck of that film (hand-in-surface, take-jump, hand-snap, hand-absent).\ngreen_rough_1f2_old.json: the 1f2 green fixture as it was (no 1f3 rules), with claude_work_1f2_verdicts.json (the 1f2 director's verdicts\n  on it and on train_robbery.json): Claude's work must still get exactly those.",
  "step": "rough",
  "round": 0,
  "done_steps": [
@@ -191,16 +191,23 @@
   },
   {
    "stage": "animatic",
+   "rule": "glare blob",
+   "ok": true,
+   "detail": "no glare blob on the floor (largest 5 cells, limit 100)",
+   "evidence": "qc/green-test/strip"
+  },
+  {
+   "stage": "animatic",
    "rule": "grip sheet",
    "ok": true,
-   "detail": "10 hand moments cropped at full size for the checker (take, carry, pass, set down, let go)",
+   "detail": "9 hand moments cropped at full size for the checker (take, carry, pass, set down, let go)",
    "evidence": "qc/green-test/grips"
   },
   {
    "stage": "animatic",
    "rule": "independent checker",
    "ok": false,
-   "detail": "not run: sz_rules.py <ep> review --for animatic",
+   "detail": "not run for this film (the last verdict is for film fdee50c9b011a934): sz_rules.py <ep> review --for animatic [checker: pipeline.director (claude)]",
    "evidence": "qc/green-test/checker_animatic.json"
   }
  ],
@@ -228,25 +235,25 @@
  "years": [],
  "grips": [
   {
-   "t": 0.9,
+   "t": 1.0,
    "prop": "parcel",
    "moment": "take",
-   "hands": "hero L",
-   "file": "g00_t0.90.jpg"
+   "hands": "hero R",
+   "file": "g00_t1.00.jpg"
   },
   {
-   "t": 1.0,
+   "t": 1.1,
    "prop": "parcel",
    "moment": "hands change",
    "hands": "hero L, hero R",
-   "file": "g01_t1.00.jpg"
+   "file": "g01_t1.10.jpg"
   },
   {
-   "t": 2.0,
+   "t": 2.1,
    "prop": "parcel",
    "moment": "carry",
    "hands": "hero L, hero R",
-   "file": "g02_t2.00.jpg"
+   "file": "g02_t2.10.jpg"
   },
   {
    "t": 3.0,
@@ -277,25 +284,18 @@
    "file": "g06_t4.80.jpg"
   },
   {
-   "t": 5.0,
+   "t": 4.9,
    "prop": "parcel",
-   "moment": "hands change",
-   "hands": "nurse R",
-   "file": "g07_t5.00.jpg"
+   "moment": "let go",
+   "hands": "nurse L, nurse R",
+   "file": "g07_t4.90.jpg"
   },
   {
-   "t": 6.0,
+   "t": 6.6,
    "prop": "parcel",
    "moment": "touch",
    "hands": "nurse R",
-   "file": "g08_t6.00.jpg"
-  },
-  {
-   "t": 6.1,
-   "prop": "parcel",
-   "moment": "let go",
-   "hands": "nurse R",
-   "file": "g09_t6.10.jpg"
+   "file": "g08_t6.60.jpg"
   }
  ],
  "checker_r3": {

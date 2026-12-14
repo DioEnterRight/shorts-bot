@@ -35,6 +35,11 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=sackgap: the sack held with the box grip (grip 'sides', at the bottom edge): the fists hang beside the round sack: it must fail 'hand-gap'.
 //   ?bad=sackin: the sack in one hand with the palm at its middle (its origin at its centre): it must fail 'hand-in-prop'.
 //   ?bad=jump: the parcel's two fists swap faces for 0.4 s mid-carry (the grip switching faces): it must fail 'hand-jump'.
+// The hands themselves (1f3, the live judge's findings on the green film that the box rules missed):
+//   ?bad=surface: A reaches for the parcel from under the crate top (approach [0, -.25]): it must fail 'hand-in-surface'.
+//   ?bad=takejump: A's two hands swap faces for 0.15 s while the parcel still rests on the crate (the take): it must fail 'take-jump'.
+//   ?bad=snap: B's sit pose takes its lap hands in one frame (the old lib/staging.js sitDown): it must fail 'hand-snap'.
+//   ?bad=brush: B's hand flicks onto the set-down parcel's top for one frame step: it must fail 'hand-absent' (a touch nobody sees).
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -61,7 +66,7 @@ export async function build(ctx) {
   const turn = (y0, y1, u) => y0 + ((((y1 - y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * u;   // the short way round
   // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
-  crate1.position.copy(at(.8, 0, -.55)); crate2.position.copy(at(.8, 0, .45)); ctx.scene.add(crate1, crate2);
+  crate1.position.copy(at(.6, 0, -.55)); crate2.position.copy(at(.86, 0, .45)); ctx.scene.add(crate1, crate2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
   const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
@@ -76,8 +81,8 @@ export async function build(ctx) {
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
-    : [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, by: a }, { t: 3.0, by: b }, { t: 4.5, rest: at(.8, .62, .45) }];
-  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : bad === 'sack' ? 'round' : 'sides' });
+    : [{ t: 0, rest: at(.6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: at(.94, .62, .5) }];
+  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : bad === 'sack' ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}) });
   const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
@@ -96,7 +101,7 @@ export async function build(ctx) {
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 4.8, 5.0)));
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
               if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
@@ -106,8 +111,11 @@ export async function build(ctx) {
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
         else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
       }
-      if (t >= 5.0) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.0, 5.8), { groundY: pB.y });
+      if (t >= (bad === 'sit' ? 5.0 : 5.3)) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
+      if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend
       if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }
+      if (bad === 'takejump' && t >= .95 && t < 1.1 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the hands swap faces at the take
+      if (bad === 'brush' && t >= 5.5 && t < 5.6) SB = { ...SB, hands: { ...(SB.hands || {}), [sB]: { grip: at(.94, .87, .5) } } };   // a flick onto the parcel's top
       if (bad === 'jump' && t >= 1.9 && t < 2.3 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the fists swap faces   // the parcel moves, both hands of its holder grip its sides
       a.draw(SA, { t }); b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });

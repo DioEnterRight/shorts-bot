@@ -1,0 +1,368 @@
+{
+ "about": "the frozen 14 Dec green film (green_1f2/) with the 1f3 rules: bad on machine rows alone",
+ "step": "rough",
+ "round": 0,
+ "done_steps": [
+  "script",
+  "look"
+ ],
+ "rules": [
+  {
+   "stage": "story",
+   "rule": "lines.json",
+   "ok": true,
+   "detail": "4 lines",
+   "evidence": "lines.json"
+  },
+  {
+   "stage": "story",
+   "rule": "design.md",
+   "ok": true,
+   "detail": "video design before the script (sz-story step 2)",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "first words",
+   "ok": true,
+   "detail": "\"A lumberjack lifted the parcel off the crate.\": not a year, \"In\", \"Did you know\" or a question (en)",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "no years in voice",
+   "ok": true,
+   "detail": "none (years go into the description or a sign)",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "no tags in voice",
+   "ok": true,
+   "detail": "no [delivery tags] anywhere in the voice text",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "every line shows",
+   "ok": true,
+   "detail": "every sentence names what proves it on screen",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "plant and payoff",
+   "ok": true,
+   "detail": "plant {'line': 'l1', 'object': 'parcel'} -> payoff {'line': 'l3', 'object': 'parcel'}: the twist's rule planted as a drawable object and paid off with it",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "plant object shown",
+   "ok": true,
+   "detail": "\"parcel\" in the shows of l1",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "timeline.json",
+   "ok": true,
+   "detail": "29 words",
+   "evidence": "timeline.json"
+  },
+  {
+   "stage": "voice",
+   "rule": "timeline = script",
+   "ok": true,
+   "detail": "word sequence of timeline.json equals lines.json",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "pace",
+   "ok": true,
+   "detail": "242 wpm (target 230-250 for en; sz-story tempo ~240)",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "transcript check",
+   "ok": true,
+   "detail": "estimated timeline (picture only, sz-visual): the check runs when the voice arrives; sound/final need the real take",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "plant in first third",
+   "ok": true,
+   "detail": "plant line starts 0.30 s, first third ends 2.67 s",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "payoff tail",
+   "ok": true,
+   "detail": "2.2 s after the payoff sentence (max 5)",
+   "evidence": ""
+  },
+  {
+   "stage": "look",
+   "rule": "look targets gate",
+   "ok": true,
+   "detail": "GATE: open. Style anchor refs/world_02_kitchen.jpg; route: none (pack only, paint-overs skipped)",
+   "evidence": "STATUS.md, refs/REVIEW.md"
+  },
+  {
+   "stage": "animatic",
+   "rule": "seats via sitOn",
+   "ok": true,
+   "detail": "no direct R6.sit",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "hold → give without a dropped frame",
+   "ok": true,
+   "detail": "give/drink start at u ≥ .04",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "contacts at the grip",
+   "ok": true,
+   "detail": "contacts from trk.contacts (1 cm)",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "staging + proofs",
+   "ok": false,
+   "detail": "STAGECHECK: FAIL (hand-in-surface 3, hand-absent 4, take-jump 2, hand-snap 2)",
+   "evidence": "qc/green-test/stagecheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "one continuous camera",
+   "ok": true,
+   "detail": "0 hard cuts (0 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "framecheck",
+   "ok": true,
+   "detail": "pass",
+   "evidence": "qc/green-test/framecheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "camcheck",
+   "ok": true,
+   "detail": "pass",
+   "evidence": "qc/green-test/camcheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "holes",
+   "ok": true,
+   "detail": "no see-through at the key stills",
+   "evidence": "qc/green-test/holes"
+  },
+  {
+   "stage": "animatic",
+   "rule": "lookcheck",
+   "ok": true,
+   "detail": "stills match the anchor's light and contrast",
+   "evidence": "qc/green-test/lookcheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "grid stills",
+   "ok": true,
+   "detail": "3x3 grid drawn on the key stills for the checker",
+   "evidence": "qc/green-test/key"
+  },
+  {
+   "stage": "animatic",
+   "rule": "motion strip",
+   "ok": true,
+   "detail": "32 frames at 4 fps for the checker",
+   "evidence": "qc/green-test/strip_4fps.jpg"
+  },
+  {
+   "stage": "animatic",
+   "rule": "grip sheet",
+   "ok": true,
+   "detail": "10 hand moments cropped at full size for the checker (take, carry, pass, set down, let go)",
+   "evidence": "qc/green-test/grips"
+  },
+  {
+   "stage": "animatic",
+   "rule": "independent checker",
+   "ok": false,
+   "detail": "not run: sz_rules.py <ep> review --for animatic",
+   "evidence": "qc/green-test/checker_animatic.json"
+  }
+ ],
+ "stagecheck": {
+  "findings": [
+   {
+    "rule": "hand-in-surface",
+    "t": 0.7,
+    "who": "hero L",
+    "msg": "the palm sinks into crate 1 (its centre 1 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the"
+   },
+   {
+    "rule": "hand-absent",
+    "t": 0.9,
+    "who": "parcel (take)",
+    "msg": "hero L is not seen on it at the take (moving 1.4 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+   },
+   {
+    "rule": "hand-in-surface",
+    "t": 0.9,
+    "who": "hero R",
+    "msg": "the palm sinks into crate 1 (its centre 2 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the"
+   },
+   {
+    "rule": "take-jump",
+    "t": 1,
+    "who": "parcel",
+    "msg": "a hand slides across it in one frame step (hero L 9 cm along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to t"
+   },
+   {
+    "rule": "hand-in-surface",
+    "t": 3.5,
+    "who": "hero R",
+    "msg": "the palm sinks into crate 1 (its centre 7 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the"
+   },
+   {
+    "rule": "hand-absent",
+    "t": 5,
+    "who": "parcel (let go)",
+    "msg": "nurse R is not seen on it at the let go (moving 2.1 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+   },
+   {
+    "rule": "take-jump",
+    "t": 5,
+    "who": "parcel",
+    "msg": "a hand slides across it in one frame step (nurse R 9 cm along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to "
+   },
+   {
+    "rule": "hand-absent",
+    "t": 6,
+    "who": "parcel (touch)",
+    "msg": "nurse R is not seen on it at the touch (moving 4.3 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+   },
+   {
+    "rule": "hand-snap",
+    "t": 6,
+    "who": "nurse L",
+    "msg": "the hand jumps 42 cm in one frame step: a pose switched with no blend; blend the hands too (lib/staging.js sitDown, A.over with a mix) (6.00–6.00 s)"
+   },
+   {
+    "rule": "hand-snap",
+    "t": 6,
+    "who": "nurse R",
+    "msg": "the hand jumps 43 cm in one frame step: a pose switched with no blend; blend the hands too (lib/staging.js sitDown, A.over with a mix) (6.00–6.00 s)"
+   },
+   {
+    "rule": "hand-absent",
+    "t": 6.1,
+    "who": "parcel (let go)",
+    "msg": "nurse R is not seen on it at the let go (moving 1.0 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+   }
+  ],
+  "cuts": []
+ },
+ "needs": [],
+ "modules": [
+  "guard_post",
+  "kitchen",
+  "fort_layout",
+  "lantern",
+  "fort_tunnel",
+  "fort_stone",
+  "vault_door",
+  "cellar_dress",
+  "fort_light",
+  "old_key"
+ ],
+ "direct": [
+  "guard_post",
+  "kitchen"
+ ],
+ "years": [],
+ "grips": [
+  {
+   "t": 0.9,
+   "prop": "parcel",
+   "moment": "take",
+   "hands": "hero L",
+   "file": "g00_t0.90.jpg"
+  },
+  {
+   "t": 1.0,
+   "prop": "parcel",
+   "moment": "hands change",
+   "hands": "hero L, hero R",
+   "file": "g01_t1.00.jpg"
+  },
+  {
+   "t": 2.0,
+   "prop": "parcel",
+   "moment": "carry",
+   "hands": "hero L, hero R",
+   "file": "g02_t2.00.jpg"
+  },
+  {
+   "t": 3.0,
+   "prop": "parcel",
+   "moment": "hands change",
+   "hands": "hero L, hero R, nurse L, nurse R",
+   "file": "g03_t3.00.jpg"
+  },
+  {
+   "t": 3.3,
+   "prop": "parcel",
+   "moment": "hands change",
+   "hands": "nurse L, nurse R",
+   "file": "g04_t3.30.jpg"
+  },
+  {
+   "t": 4.1,
+   "prop": "parcel",
+   "moment": "carry",
+   "hands": "nurse L, nurse R",
+   "file": "g05_t4.10.jpg"
+  },
+  {
+   "t": 4.8,
+   "prop": "parcel",
+   "moment": "set down",
+   "hands": "nurse L, nurse R",
+   "file": "g06_t4.80.jpg"
+  },
+  {
+   "t": 5.0,
+   "prop": "parcel",
+   "moment": "hands change",
+   "hands": "nurse R",
+   "file": "g07_t5.00.jpg"
+  },
+  {
+   "t": 6.0,
+   "prop": "parcel",
+   "moment": "touch",
+   "hands": "nurse R",
+   "file": "g08_t6.00.jpg"
+  },
+  {
+   "t": 6.1,
+   "prop": "parcel",
+   "moment": "let go",
+   "hands": "nurse R",
+   "file": "g09_t6.10.jpg"
+  }
+ ]
+}

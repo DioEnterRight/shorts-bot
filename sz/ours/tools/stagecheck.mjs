@@ -25,6 +25,7 @@
 //   hand-gap     the hand nearest a carried prop is > 4.5 cm off its surface (a visible gap between hand and prop)
 //                (all three in the prop's own box; thin or long props held round a handle and parts of a bigger prop are left out of the first two)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
+//   hand-in-surface, take-jump, hand-snap, hand-absent   the hands themselves (see the block above the narration rules); --strict = free-model work's tighter limits
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
 //   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
@@ -114,6 +115,8 @@ async function pageInit() {
         if (MECH.test(chainName(o))) continue; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
         addItem(o, `${it.name} > ${o.name || o.type}`); items[items.length - 1].nested = true; it.hasNested = true; } } }
   for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
+  // which tracked item a mesh belongs to (nested props come later in items, so they win): the hand rules name the surface a hand sinks into
+  const meshItem = new Map(); for (const it of items) it.o.traverse(m => { if (m.isMesh) meshItem.set(m, it.id); });
   // thin or long, in the prop's own frame (a tilted hammer's world box looks fat): its oriented box, measured once at build time
   sc.updateMatrixWorld(true);
   for (const it of items) { const inv = it.o.matrixWorld.clone().invert(), ob = new THREE.Box3(), obB = new THREE.Box3(), m4 = new THREE.Matrix4();
@@ -195,6 +198,11 @@ async function pageInit() {
         { const a = head.clone().add(V().set(0, .27, 0)).project(cam), b = V().set((ankL.x + ankR.x) / 2, Math.min(ankL.y, ankR.y) - .06, (ankL.z + ankR.z) / 2).project(cam); F.sh = +(Math.abs(a.y - b.y) / 2).toFixed(4); } F.occ = F.inF ? occluded(pel.clone().lerp(head, .5)) : false;
         const pf = prev && !cutBetween && prev.F[fi]; if (pf && pf.ex) F.thr = through(new THREE.Vector3(...pf.pel), pel, null) || through(new THREE.Vector3(...pf.head), head, null); }
       row.F.push(F); });
+    row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid ? 1 : 0]);   // every palm (the hand rules after the run; --rows dumps them)
+    // the surfaces under each palm in the frame (a ray down from 30 cm above it, every solid hit, nearest first): a palm whose centre is under or just
+    // above a surface sinks into it (the mitten into the crate under the parcel it takes). Node drops the hits on the prop the hand holds.
+    row.S = palms.map(q => { if (!inFramePt(q.p)) return null; rc.set(q.p.clone().add(V().set(0, .3, 0)), DOWN); rc.near = 0; rc.far = .9; rc.firstHitOnly = false;
+      return rc.intersectObjects(solids, false).slice(0, 6).map(h => [+h.point.y.toFixed(4), meshItem.get(h.object) ?? -1, String(h.object.name || h.object.parent?.name || h.object.type).slice(0, 40)]); });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
     items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
@@ -230,7 +238,7 @@ async function pageInit() {
         if (it.round) ms.forEach((m, j) => { m.sd = meshSd(it.tris, near[j].p.clone().applyMatrix4(inv).multiply(sc3)); });   // a sack: the hand against its real surface, not its box
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
         // where each hand on it sits in the prop's own frame (metres): a hand that jumps across the prop while holding it (hand-jump)
-        ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); } });
+        ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); I.hs = I.hs || {}; I.hs[m.who] = +m.sd.toFixed(4); } });
         if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
           const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
           const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
@@ -246,7 +254,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -386,6 +394,42 @@ for (const i of smallIdx) {
   span('through', nm, thK, s => `passes through solid geometry (${rows[s].I[i].thr.trim()}): bring it out through an open door or opening`);
 }
 
+// ── the hands themselves (1f3: the live judge saw what the prop-box rules miss) ──
+// hand-in-surface  a palm sinks into a surface that is not the prop it holds: its centre under, or less than SURF above, the first solid under it
+//                  (the mitten in the crate top while it takes the parcel off it; fingers in crate 2 at the set-down)
+// take-jump        a hand on a prop slides across it in one frame step (> TJ along its surface) while taking, setting down or letting go of it
+//                  (hand-jump covers the carry; the 'hands change' at the take was a jump from the side to the front face)
+// hand-snap        a palm in the frame jumps in one frame step (> SNAP m/s and 3x its neighbours): a pose switched with no blend
+// hand-absent      a 'touch', 'take' or 'let go' moment whose hand is hidden behind the body, flies through (faster than ABS m/s against the prop)
+//                  or touches for one frame only: the viewer sees no hand on the prop at that moment
+// --strict (or SZ_WORK=free: free-model work gets the stricter limits) tightens every hand limit.
+const STRICT = !!opt.strict || process.env.SZ_WORK === 'free';
+const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9;
+const two2 = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);
+const hn = (rows[0]?.P || []).map(p => p[0]);
+const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
+for (let h = 0; h < hn.length; h++) {
+  const w = hn[h], inK = [], snK = [];
+  rows.forEach((r, k) => { const S = r.S && r.S[h], P = r.P[h]; if (!S || !P) return;
+    // the first surface under the palm that is not a prop this hand holds (on it now) and not a carried prop (it moves)
+    const hit = S.find(([y, id]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)));
+    if (hit && P[2] - hit[0] < SURF && P[2] - hit[0] > -.5) inK.push(k);
+    if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = Math.hypot(P[1] - rows[k - 1].P[h][1], P[2] - rows[k - 1].P[h][2], P[3] - rows[k - 1].P[h][3]);
+      const nb = [k > 1 && !cutAt[k - 1] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
+        k + 1 < rows.length && !cutAt[k + 1] && rows[k + 1].P[h] ? Math.hypot(rows[k + 1].P[h][1] - P[1], rows[k + 1].P[h][2] - P[2], rows[k + 1].P[h][3] - P[3]) : 0];
+      if (d0 / dt > SNAP && d0 > .08 && d0 > 3 * Math.max(...nb, .01)) snK.push(k); } });
+  const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND))); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
+  span('hand-in-surface', w, two2(inK), s => { const [nm, cl] = surf(s); return `the palm sinks into ${nm} (its centre ${cl < 0 ? Math.round(-cl * 100) + ' cm under' : Math.round(cl * 100) + ' cm over'} its surface, needs ≥ ${(SURF * 100).toFixed(1)} cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface)`; });
+  span('hand-snap', w, snK, s => `the hand jumps ${Math.round(Math.hypot(rows[s].P[h][1] - rows[s - 1].P[h][1], rows[s].P[h][2] - rows[s - 1].P[h][2], rows[s].P[h][3] - rows[s - 1].P[h][3]) * 100)} cm in one frame step: a pose switched with no blend; blend the hands too (lib/staging.js sitDown, A.over with a mix)`);
+}
+for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name, oc = info.items[i].oc, tjK = [], tjW = {};
+  rows.forEach((r, k) => { if (!k || cutAt[k]) return; const I = r.I[i], P = rows[k - 1].I[i]; if (!I.v || !P.v || !I.hl || !P.hl || !I.hs || !P.hs || I.hj) return;
+    const half = v => oc ? [2 * oc[0] - v[0], v[1], 2 * oc[2] - v[2]] : v;
+    for (const w of Object.keys(I.hl)) { if (!P.hl[w] || P.hs[w] == null || I.hs[w] == null) continue; const dd = Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w]))), dn = I.hs[w] - P.hs[w], tg = Math.sqrt(Math.max(0, dd * dd - dn * dn));
+      if (tg > TJ) { tjK.push(k); tjW[k] = `${w} ${Math.round(tg * 100)} cm`; break; } } });
+  span('take-jump', nm, [...new Set(tjK)], s => `a hand slides across it in one frame step (${tjW[s]} along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to the grip, then hold)`);
+}
+
 // ── picture proves narration: every line of lines.json names what proves it (shows), the plant and payoff objects are seen on their lines ──
 const linesF = opt.lines || path.join(path.dirname(page), 'lines.json'); let LJ = null;
 if (existsSync(linesF)) { try { const j = JSON.parse(await readFile(linesF, 'utf8')); LJ = Array.isArray(j) ? { lines: j } : j; } catch (e) { add('no-proof', 0, 'lines.json', `cannot read ${linesF}: ${e.message}`); } }
@@ -418,6 +462,23 @@ if (LJ && !opt['no-proofs']) {
 // camera: one continuous camera; a hard cut only where the place or the time changes
 const cutRep = cuts.map(c => { const k = rows.findIndex(r => r.t >= c.t - 1e-6); const same = k > 0 && place[k] === place[k - 1]; return { ...c, samePlace: same && !c.skip }; });
 for (const c of cutRep) if (c.samePlace) add('same-place-cut', c.t, 'camera', `hard cut inside one place and time ("${c.why}"): do it as one continuous camera move (an arc, a pan with a brake, a push past a foreground) — cuts only where the place or the time changes`);
+// the grip sheet: every moment a hand takes, joins, sets down or lets go of a moving prop, with the prop's screen box (sz_rules.py crops these for the checker)
+const grips = [];
+for (const i of smallIdx) { if (!moved.has(i)) continue; const nm = info.items[i].name; let prev = '', prevGap = 99;
+  rows.forEach((r, k) => { const I = r.I[i]; const on = I && I.v && I.hon ? [...I.hon].sort().join(', ') : '';
+    const at = (kk, ev, hands) => { const R2 = rows[kk].I[i]; if (R2 && R2.pr) grips.push({ t: +rows[kk].t.toFixed(3), prop: nm, ev, hands, rect: R2.pr }); };
+    if (on !== prev) { if (on && !prev) { const c0 = I.c, mv = rows.slice(k + 1, k + 1 + Math.round(.6 / dt)).some(r2 => r2.I[i] && r2.I[i].c && sub3(r2.I[i].c, c0) > .02); at(k, mv ? 'take' : 'touch', on); } else if (on && prev) at(k, 'hands change', on); else if (!on && prev && k) at(k - 1, 'let go', prev); prev = on; }
+    if (on && I.gap <= .03 && prevGap > .03 && k) at(k, 'set down', on); if (I && I.v) prevGap = I.gap ?? 99; });
+  const ts = grips.filter(g => g.prop === nm); for (let j = 0; j + 1 < ts.length; j++) if (ts[j].ev === 'take' || ts[j].ev === 'hands change') { const m = rows.find(r => r.t >= (ts[j].t + ts[j + 1].t) / 2); const ii = m && rows.indexOf(m); if (m && m.I[i] && m.I[i].pr && ts[j + 1].t - ts[j].t > .6) grips.push({ t: +m.t.toFixed(3), prop: nm, ev: 'carry', hands: ts[j].hands, rect: m.I[i].pr }); } }
+grips.sort((a, b) => a.t - b.t);
+// hand-absent: at every touch, take and let go the hand is seen on the prop: in view (not behind the body; a let go of a prop already set down may be
+// behind it: the prop rests), arriving or leaving slowly, for more than one frame
+for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) continue; const i = info.items.findIndex(x => x.name === g.prop), k = rows.findIndex(r => Math.abs(r.t - g.t) < dt / 2); if (i < 0 || k < 0 || info.items[i].handle) continue;   // a handle prop rides the palm (A.take / A.give): grip-place checks its hand
+  for (const w of String(g.hands).split(', ')) { const h = hn.indexOf(w); if (h < 0) continue; const why = [], k2 = g.ev === 'let go' ? k + 1 : k - 1, P = rows[k].P[h], Q = rows[k2]?.P[h], c = rows[k].I[i].c, c2 = rows[k2]?.I[i]?.c;
+    if (P[4] && !(g.ev === 'let go' && rows[k].I[i].gap <= .03) && !Object.keys(rows[k].I[i].hs || {}).some(o => o !== w && hn.indexOf(o) >= 0 && !rows[k].P[hn.indexOf(o)][4])) why.push('behind the body');   // another hand in view on it still shows it held
+    if (Q && c && c2 && !cutAt[Math.max(k, k2)]) { const v = Math.hypot(P[1] - Q[1] - (c[0] - c2[0]), P[2] - Q[2] - (c[1] - c2[1]), P[3] - Q[3] - (c[2] - c2[2])) / dt; if (v > ABS) why.push(`moving ${v.toFixed(1)} m/s against it`); }
+    if (g.ev === 'touch' && !(onAt(k + 1, i, w) || onAt(k - 1, i, w))) why.push('for one frame');
+    if (why.length) add('hand-absent', g.t, `${g.prop} (${g.ev})`, `${w} is not seen on it at the ${g.ev} (${why.join(', ')}): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)`); } }
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;
 for (const n of info.notes || []) console.log('note: ' + n);
@@ -428,16 +489,8 @@ for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padSta
 const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
-// the grip sheet: every moment a hand takes, joins, sets down or lets go of a moving prop, with the prop's screen box (sz_rules.py crops these for the checker)
-const grips = [];
-for (const i of smallIdx) { if (!moved.has(i)) continue; const nm = info.items[i].name; let prev = '', prevGap = 99;
-  rows.forEach((r, k) => { const I = r.I[i]; const on = I && I.v && I.hon ? [...I.hon].sort().join(', ') : '';
-    const at = (kk, ev, hands) => { const R2 = rows[kk].I[i]; if (R2 && R2.pr) grips.push({ t: +rows[kk].t.toFixed(3), prop: nm, ev, hands, rect: R2.pr }); };
-    if (on !== prev) { if (on && !prev) { const c0 = I.c, mv = rows.slice(k + 1, k + 1 + Math.round(.6 / dt)).some(r2 => r2.I[i] && r2.I[i].c && sub3(r2.I[i].c, c0) > .02); at(k, mv ? 'take' : 'touch', on); } else if (on && prev) at(k, 'hands change', on); else if (!on && prev && k) at(k - 1, 'let go', prev); prev = on; }
-    if (on && I.gap <= .03 && prevGap > .03 && k) at(k, 'set down', on); if (I && I.v) prevGap = I.gap ?? 99; });
-  const ts = grips.filter(g => g.prop === nm); for (let j = 0; j + 1 < ts.length; j++) if (ts[j].ev === 'take' || ts[j].ev === 'hands change') { const m = rows.find(r => r.t >= (ts[j].t + ts[j + 1].t) / 2); const ii = m && rows.indexOf(m); if (m && m.I[i] && m.I[i].pr && ts[j + 1].t - ts[j].t > .6) grips.push({ t: +m.t.toFixed(3), prop: nm, ev: 'carry', hands: ts[j].hands, rect: m.I[i].pr }); } }
-grips.sort((a, b) => a.t - b.t);
 if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, findings: out }, null, 1)); }
+if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();
   for (const o of out) { const key = o.t.toFixed(1); if (done.has(key) || done.size >= 24) continue; done.add(key);

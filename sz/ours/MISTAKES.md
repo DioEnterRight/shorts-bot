@@ -16,6 +16,7 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ07 | kind: judge:flip | what: the checker called the same kind of problem blocking in one round and a note in the next (a hidden carrying hand: r3 blocking, r4 note) | where: green episode checker rounds 3-4 | fix: hands are answered per grip crop with closed words (ok, inside, gap, odd, jump) and code makes every non-ok blocking; a hand, grip or held-prop finding is blocking whatever the judge calls it; the same input judged again keeps the stricter verdict | check: director:judge:flip
 - SZ08 | kind: process:pc-judge-path | what: the PC judge never reached Claude (token guard without CLAUDE_CODE_OAUTH_TOKEN; a timed call had no stdin) | where: 1f2 | fix: token only on GitHub; _run_bounded passes input | check: eye
 - SZ09 | kind: process:bot-isolation | what: a PC bot call loaded the owner's MCP servers (USD 1.25 per image) and CLAUDE.md | where: 1f2 | fix: --strict-mcp-config, --tools, CLAUDE_CODE_DISABLE_CLAUDE_MDS | check: eye
+- SZ0A | kind: process:informed-judge | what: the judge saw the machine fixes and where each mistake was made, so its reject was not independent | where: 1f2 train-robbery | fix: blind judge mode, compared with the informed one | check: director:blind
 - SZ06 | kind: process:kill-all | what: `taskkill //IM chrome-headless-shell.exe` killed other sessions' renders | where: PC 2026-12-13 | fix: stop only your own processes, by PID | check: eye
 
 ## Story and voice (step script)
@@ -55,16 +56,18 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ39 | kind: stagecheck:hand-jump | what: a hand jumps to another face of the box it holds while the box turns (grip faces switched at 45 deg) | where: green episode 1.39 s, 3.5 s, 4.8 s (old lib/staging.js); train-robbery sacks (x60) | fix: one pair of faces per holder (track key across 'long' or 'short'; a taker at 90 deg to the giver takes it 'short') | check: stagecheck:hand-jump
 - SZ3A | kind: stagecheck:grip-place | what: a palm pressed on the middle of a box face, not where a person holds a box | where: green episode 4.6 s (owner's green_put.jpg) | fix: grip 'sides' (bottom edge) | check: stagecheck:grip-place
 - SZ3B | kind: judge:grip-id | what: grip ids started at g01, crop files at g00: a judge blamed the next grip | where: director 1f | fix: id = crop file prefix | check: eye
-- SZ3C | kind: hands:inside | what: a hand sinks into the crate or table under the prop (stagecheck checks hand vs prop only) | where: green-test take, set-down | fix: keep hands above every surface | check: director:hands:inside
-- SZ3D | kind: hands:jump | what: at the take the hand jumps from the prop's side to its front face (hand-jump measures carries only) | where: green-test lift | fix: start the take with the hands on the grip faces | check: director:hands:jump
-- SZ3E | kind: hands:gap | what: 'touch' and 'let go' moments with the hand nowhere on the prop | where: green-test end | fix: the hand on the prop's surface, or drop the moment | check: director:hands:gap
+- SZ3C | kind: hands:inside, stagecheck:hand-in-surface | what: a hand sinks into the crate or table under the prop | where: green-test take, set-down | fix: track reaches from outside and above (o.approach); keep hands clear of every surface | check: stagecheck:hand-in-surface
+- SZ3D | kind: hands:jump, stagecheck:take-jump | what: at the take the hand slides from the prop's side to its front face | where: green-test lift | fix: one hand per face for the whole hold (across 'short' when the holder stands at its end) | check: stagecheck:take-jump
+- SZ3E | kind: hands:gap, stagecheck:hand-absent | what: 'touch' and 'let go' moments with the hand nowhere on the prop (a hand flying past) | where: green-test end | fix: slow reach and release (o.reach, o.release, o.leave); no pass-by touches | check: stagecheck:hand-absent
+- SZ3G | kind: stagecheck:hand-snap | what: both hands jumped 40 cm in one frame (sitDown took the sit pose's hands at once; a release longer than the pass dropped them) | where: green-test 6 s, fixture | fix: lib/staging.js blends the hands | check: stagecheck:hand-snap
+- SZ3H | kind: work:example | what: free-model work judged like Claude's | where: (owner 14 Dec) | fix: worker tag per step; free work = stricter rules, worked example of its niche, more rounds | check: director:work
 - SZ3F | kind: judge:grip-flip | what: the same grip judged ok in one live run and odd in the next | where: green-test golden 1f2 | fix: stable() keeps the stricter answer; a lone such grip can flip pass/fix | check: director:stable
 
 ## Look (steps look, mid)
 - SZ40 | kind: rule:lookcheck | what: no style anchor and no look frame, the look was never compared | where: train-robbery | fix: look targets first (sz-visual look-targets; pack-only route when no image tool) | check: rule:lookcheck
 - SZ41 | kind: rule:look targets gate | what: the look stage was skipped | where: train-robbery | fix: gate.mjs look targets before any build | check: rule:look targets gate
 - SZ42 | kind: look:below | what: stills below the look frame's light and contrast | where: (rule since 1f) | fix: match light, contrast, colour to the look frame | check: rule:lookcheck (compare_ref's match score is recorded, not gated: its reel frames live only on the PC and its threshold is not calibrated)
-- SZ43 | kind: eye:glow blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: move or soften the sun glare | check: eye
+- SZ43 | kind: eye:glow blob, rule:glare blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: camera off the line to the sun (its glint on a glossy floor) | check: rule:glare blob
 
 ## Sound, final, publish (step final)
 - SZ50 | kind: rule:music plan | what: a generic music bed, no music plan cut to the story | where: train-robbery | fix: music_plan.json: downbeat on the hook word, a hole under the twist, hit on the last word | check: rule:music plan

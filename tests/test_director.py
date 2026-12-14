@@ -122,7 +122,7 @@ def test_hands_are_answered_per_grip_and_code_decides_they_block():
     bad = dict(hands_ok(ev), g01="inside")
     res = director.judge(packet(ev), m, claude=answer("pass", hands=bad), free=None)
     assert res["verdict"] == "fix" and "hands:inside" in kinds(res)   # the judge said pass; its own hand answer overrules it
-    assert next(f["where"] for f in res["fixes"] if f["kind"] == "hands:inside") == "1.0 s parcel (hands change, hero L, hero R)"   # g01 = the 1.00 s crop
+    assert next(f["where"] for f in res["fixes"] if f["kind"] == "hands:inside") == "1.1 s parcel (hands change, hero L, hero R)"   # g01 = the 1.10 s crop (the 1f3 film)
     res = director.judge(packet(ev), m, claude=answer("pass", hands={}), free=None)
     assert res["verdict"] == "fix" and "hands:unanswered" in kinds(res)   # nobody vouched for the hands: not a pass
     res = director.judge(packet(ev), m, claude=boom, free=answer("pass", answers=all_yes(), hands=dict(hands_ok(ev), g02="gap")))

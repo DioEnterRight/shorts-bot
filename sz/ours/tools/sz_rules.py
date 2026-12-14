@@ -174,6 +174,43 @@ def ff(*args: str, timeout: int = 1800) -> tuple[int, str]:
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
+GLARE = {"grid": (54, 96), "bright": 240, "chroma": 30, "floor": .55, "cells": 100}   # calibrated 14 Dec on the green film (1f3)
+
+
+def glare_cells(img: Path) -> int:
+    """The largest washed-out blob in the lower 45 % of a still (the floor), in cells of a 54 x 96 grid: cells whose brightest channel is
+    >= 240 and whose colour spread is <= 30 (a white glare over coloured tiles), joined 4-way. Calibrated 14 Dec 2026 (ffmpeg area scaling):
+    the green film's sun glare at 1.75-2.75 s 110-188 cells (63-94 while it grows from 0.5 s), its clean frames <= 2, the pack's look_pack
+    frames <= 79 (world_02_kitchen's sunlit tiles, a wanted light patch): the limit of 100 keeps that margin.
+    ffmpeg scales the still (no Python image library needed)."""
+    W, H = GLARE["grid"]
+    try:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(img), "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, timeout=120, check=False).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return -1
+    if len(raw) < W * H * 3:
+        return -1
+    on = set()
+    for y in range(int(H * GLARE["floor"]), H):
+        for x in range(W):
+            r, g, b = raw[(y * W + x) * 3:(y * W + x) * 3 + 3]
+            if max(r, g, b) >= GLARE["bright"] and max(r, g, b) - min(r, g, b) <= GLARE["chroma"]:
+                on.add((x, y))
+    best = 0
+    while on:
+        todo, n = [on.pop()], 0
+        while todo:
+            x, y = todo.pop()
+            n += 1
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q in on:
+                    on.remove(q)
+                    todo.append(q)
+        best = max(best, n)
+    return best
+
+
 def loudness(path: Path):
     _, out = ff("-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-")
     i = re.findall(r"I:\s*(-?[\d.]+) LUFS", out)
@@ -456,6 +493,13 @@ def stage_animatic(ep: Path, R: Report):
             (qc / "strip" / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in frames), encoding="utf-8")
             ff("-y", "-f", "concat", "-safe", "0", "-i", str(qc / "strip" / "list.txt"), "-vf", f"scale=150:-1,tile={min(12, n)}x{(n + 11) // 12}", "-frames:v", "1", str(qc / "strip_4fps.jpg"))
         R.add(S, "motion strip", rc == 0 and (qc / "strip_4fps.jpg").exists(), f"{n} frames at 4 fps for the checker", f"qc/{slug}/strip_4fps.jpg")
+        # a white glare blob on the floor reads as a render fault (MISTAKES SZ43; the live judge saw it on the green film at 0-3 s)
+        blobs = {p.stem[1:]: glare_cells(p) for p in sorted((qc / "strip").glob("t*.jpg"), key=lambda p: float(p.stem[1:]))}
+        bad = {t: c for t, c in blobs.items() if c >= GLARE["cells"]}
+        R.add(S, "glare blob", bool(blobs) and not bad and min(blobs.values()) >= 0,
+              (f"a white glare blob on the floor at {', '.join(f'{t} s ({c} cells)' for t, c in list(bad.items())[:6])} (>= {GLARE['cells']} of the 54x96 grid): move or soften the sun glare"
+               if bad else "no strip frames to measure" if not blobs else "ffmpeg could not read a strip frame" if min(blobs.values()) < 0
+               else f"no glare blob on the floor (largest {max(blobs.values())} cells, limit {GLARE['cells']})"), f"qc/{slug}/strip")
     grip_sheet(ep, sj, R)
     checker(ep, "animatic", R)
 
