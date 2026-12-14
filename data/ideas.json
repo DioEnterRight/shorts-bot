@@ -3351,6 +3351,24 @@
       "video_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
       "status": "produced",
       "created": "2026-12-14T16:35+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old rents six neighbours' rooftops before Makar Sankranti and sells kite-flying party passes, netting ₹27,000 in 30 days",
+      "question": "संक्रांति पर लोग छत के लिए पैसे क्यों देते हैं, और एक लड़की ने उससे कैसे कमाया?",
+      "hook": "इस लड़की ने दूसरों की खाली छतों से 30 दिन में ₹27,000 कमा लिए!",
+      "angle": "The roof is the product. Sankranti (14 Jan) creates a one-day demand spike for open terraces, which flat dwellers lack. This is R3 (asset rental) with a seasonal window. The date is 30 days from today, so it is timely.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "status": "produced",
+      "created": "2026-12-14T17:48+05:30"
     }
   ],
   "backlog": [
@@ -3918,6 +3936,388 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old leases an empty plot near wedding halls and charges for parking on wedding nights, netting ₹29,000 in 30 days",
+      "title": "Khali Plot Wala 🚗",
+      "question": "शादी के सीज़न में गाड़ी खड़ी करने की जगह इतनी महँगी क्यों हो जाती है?",
+      "hook": "इस लड़के ने एक खाली प्लॉट से 30 दिन में ₹29,000 कमा लिए!",
+      "angle": "R3, asset. A plot that earns nothing all year earns in the wedding season because guests have no place to park. This is a mohalla-style demand rush.",
+      "why_care": "Anyone who has circled a wedding hall hunting for parking will recognise it.",
+      "payoff": "मॉडल: खाली जगह, भीड़ वाली रात।",
+      "visual_moments": [
+        "A jam of cars outside a wedding hall",
+        "Taunt bubble: 'ज़मीन में पैसा कौन देता है?'",
+        "Plot full of parked cars at night"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 900,
+            "unit": "car",
+            "unit_price": 50,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "wedding guests"
+          },
+          {
+            "kind": "cost",
+            "amount": 10000,
+            "why": "one-month plot lease"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "two night guards and signboards"
+          }
+        ],
+        "net": 29000,
+        "context": []
+      },
+      "research_basis": "Evergreen, tied to winter wedding season. Prices and lease terms are estimates.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys tailors' fabric cutting scrap by the kilo and sells it to pouffe and cushion makers as stuffing, netting ₹26,000",
+      "title": "Katran Wali 🧵",
+      "question": "दर्ज़ी की दुकान में बची कतरन आखिर जाती कहाँ है?",
+      "hook": "इस लड़की ने दर्ज़ी की कतरन से 40 दिन में ₹26,000 कमा लिए!",
+      "angle": "R1 with an exact kilogram trade. Garment scrap becomes filling for pouffes and cushions. 200 kg turned out unusable, so it counts as lost.",
+      "why_care": "It makes you look at the bag of scrap in every tailor's corner.",
+      "payoff": "मॉडल: बचे टुकड़े, बड़ा हिसाब।",
+      "visual_moments": [
+        "Sacks of colourful scrap being weighed",
+        "Taunt bubble: 'चिंदियाँ बेचेगी?'",
+        "Cushion workshop stuffing its pillows"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1600,
+            "unit": "kg",
+            "unit_price": 30,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "pouffe, cushion and soft-toy makers"
+          },
+          {
+            "kind": "cost",
+            "amount": 18000,
+            "why": "buying 1,800 kg of scrap at ₹10 per kg"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "transport and sorting labour"
+          }
+        ],
+        "net": 26000,
+        "stock": {
+          "unit": "kg",
+          "total": 1800,
+          "lost": 200
+        },
+        "context": []
+      },
+      "research_basis": "Evergreen. Prices are rough estimates that need checking.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
+      "title": "Purana Tyre Wala 🛞",
+      "question": "पंक्चर वाले की दुकान के बाहर पड़े टायर का क्या होता है?",
+      "hook": "इस लड़के ने फेंके हुए टायर से 45 दिन में ₹28,000 कमा लिए!",
+      "angle": "R1 with a clear before-and-after: a black dirty tyre becomes a bright cafe seat. The stock has 20 unusable tyres as a lost line.",
+      "why_care": "People see tyres in every lane and never see a product in them.",
+      "payoff": "मॉडल: कबाड़ को रंग, रंग को दाम।",
+      "visual_moments": [
+        "Pile of tyres outside a puncture shop",
+        "Paint brush transforming a tyre",
+        "Cafe terrace full of tyre seats"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 100,
+            "unit": "tyre piece",
+            "unit_price": 450,
+            "amount": 45000,
+            "seller": "hero",
+            "buyer": "cafes, schools and housing societies"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "buying 120 tyres at ₹100 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 5000,
+            "why": "paint, brushes and cleaning"
+          }
+        ],
+        "net": 28000,
+        "stock": {
+          "unit": "tyre piece",
+          "total": 120,
+          "lost": 20
+        },
+        "context": []
+      },
+      "research_basis": "Evergreen. Tyre planters and seats are a common upcycling product. Prices are estimates.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",
+      "title": "Anda Tray Wala 🥚",
+      "question": "अंडे खत्म होते ही खाली ट्रे का क्या होता है?",
+      "hook": "इस लड़के ने अंडे की खाली ट्रे से 40 दिन में ₹17,000 कमा लिए!",
+      "angle": "R1 waste to product, with the buyer being the same trade (egg sellers and wholesalers always short of trays). No transformation is needed, only sorting and bundling.",
+      "why_care": "It shows that the 'garbage' of one shop is the raw material of another.",
+      "payoff": "मॉडल: एक दुकान का कचरा, दूसरे का सामान।",
+      "visual_moments": [
+        "Towers of trays on a cycle-rickshaw",
+        "Bystander mocks: 'ट्रे भी कोई खरीदता है?'",
+        "Bundled stacks handed over to a wholesaler"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 4000,
+            "unit": "tray",
+            "unit_price": 7,
+            "amount": 28000,
+            "seller": "hero",
+            "buyer": "egg wholesalers and small egg vendors"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "buying 4,000 used trays at ₹2 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "tempo transport"
+          }
+        ],
+        "net": 17000,
+        "context": []
+      },
+      "research_basis": "Evergreen. Prices are rough estimates that need a local check.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys used class-12 guides from seniors who have passed and resells them to board-exam students, netting ₹25,000 in 45 days",
+      "title": "Purani Kitab Wali 📚",
+      "question": "बोर्ड परीक्षा से पहले पुरानी गाइड की डिमांड क्यों बढ़ जाती है?",
+      "hook": "इस लड़की ने पास हो चुके बच्चों की पुरानी किताबों से 45 दिन में ₹25,000 कमा लिए!",
+      "angle": "R2, timing. Seniors sell for cheap after results. Juniors pay more right before the February boards. Her whole business is buying and selling at the right time.",
+      "why_care": "It is relatable for students and parents, and it teaches that timing is what makes the money.",
+      "payoff": "मॉडल: सही वक़्त पर, सही हाथ में।",
+      "visual_moments": [
+        "Piles of dusty guides in a seniors' hostel room",
+        "Tutor-shop board with a rush of students",
+        "Ledger stack"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 300,
+            "unit": "set",
+            "unit_price": 140,
+            "amount": 42000,
+            "seller": "hero",
+            "buyer": "board-exam students and parents"
+          },
+          {
+            "kind": "cost",
+            "amount": 15000,
+            "why": "buying 300 used sets at ₹50 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "covers, repair and printed previous-year question papers"
+          }
+        ],
+        "net": 25000,
+        "context": []
+      },
+      "research_basis": "Evergreen. The seasonal window is the February boards. Prices are estimates.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys used wooden pallets from godowns and makes them into racks and planters, netting ₹30,000",
+      "title": "Pallet Wala 🪵",
+      "question": "गोदाम के बाहर पड़े लकड़ी के पैलेट का क्या होता है?",
+      "hook": "इस लड़के ने गोदाम के टूटे पैलेट से 45 दिन में ₹30,000 कमा लिए!",
+      "angle": "R1 with a process shown in three steps: sand, cut, paint. The buyer is the flat or balcony owner.",
+      "why_care": "Cheap wood is everywhere, and so is the demand for balcony furniture.",
+      "payoff": "मॉडल: कचरे की लकड़ी, फर्नीचर का दाम।",
+      "visual_moments": [
+        "Pallet stacks outside a godown",
+        "Sanding and painting",
+        "Balcony racks lined up"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Everyday Asset Businesses (Wala/Wali)",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 100,
+            "unit": "rack",
+            "unit_price": 500,
+            "amount": 50000,
+            "seller": "hero",
+            "buyer": "flat owners and cafes"
+          },
+          {
+            "kind": "cost",
+            "amount": 15000,
+            "why": "buying 100 pallets at ₹150 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 5000,
+            "why": "paint, nails and sandpaper"
+          }
+        ],
+        "net": 30000,
+        "context": []
+      },
+      "research_basis": "Evergreen. Prices are estimates.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-14T17:48+05:30"
     }
   ]
 }

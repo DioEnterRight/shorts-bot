@@ -6662,6 +6662,32 @@
       "tag": "vid-20261214-144859-en-the-deadweight-loss-of-gifts",
       "status": "queued",
       "created": "2026-12-14T16:35+05:30"
+    },
+    {
+      "id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "title": "Chhat Wali 🪁",
+      "topic": "Sankranti rooftop rental business",
+      "canonical_en": "A 22-year-old rents six neighbours' rooftops before Makar Sankranti and sells kite-flying party passes, netting ₹27,000 in 30 days",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "इस लड़की ने दूसरों की खाली छतों से 30 दिन में ₹27,000 कमा लिए!",
+      "duration": 54.73,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "status": "queued",
+      "created": "2026-12-14T17:48+05:30"
     }
   ],
   "version": 2,
