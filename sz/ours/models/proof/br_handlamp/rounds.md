@@ -1,0 +1,25 @@
+# br_handlamp — inspect-fix rounds (sz/ours/models/MODELS.md)
+
+Brief: a British Railways paraffin hand lamp as train crews carried at night in the 1960s (the crew's lamp at Sears Crossing,
+3 a.m.; not named in the script's lines). Hand-held hero prop at 1.3x: real [A] drum 0.146 m across, 0.325 m to the top of the
+handle; tinned drum, domed top, vented chimney, bullseye in a brass rim with a red/green/clear shade, back door, strap handle.
+Held in one hand by its handle (track grip 'handle', origin at the handle top, a part named handle). The pack's hand_lantern is a
+railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wire bail): another type and era, so a build.
+
+## r1 (t0 front, t1 side, t2 back, t3 high three-quarter, t4 lens close-up)
+- defects: the brass rim is a saturated toy yellow; the lens is a milky white dome that hides the red shade; the tin is blue-grey;
+  the dome shoulder is bulky; the bullseye sits low on the drum; the aspect knob is oversized.
+- changed: darker brass, a thin clear lens, warmer tin, a lower dome profile, the bullseye 1 cm up, a small knob.
+## r2 (t0, t1, t2, t3, t4)
+- defects: a gap ring between the dome top and the chimney (t2, t3); the shade glares pink.
+- changed: a 5 cm chimney seated into the dome; the brass its own colour; the shade colour darkened.
+## r3 (t0, t1, t2, t3, t4)
+- defects: the chimney is seated; the handle is a round wire although the brief says a flat strap; the brass is still orange.
+- changed: a flat strap handle (21 x 6 mm); brass #a88a4a.
+## r4 (t0, t1, t2, t3, t4)
+- defects: none blocking. Still below the reference: the lens reads pink-red even unlit (the shade colour seen through the glass);
+  no maker's plate, dents or soot on the clean tin.
+## r5 (model_lib.py round: t0, t1, t2, t3, t4 + the spec check)
+- defects: the pink unlit lens of r4 (changed: shade colour 0.22 of the aspect, glass opacity 0.18): unlit it now reads dark
+  red; the close-up t4 is the lit view (bright red, as meant). Spec check ok: 0.19 x 0.423 x 0.221 m against 0.19 x 0.4225 x
+  0.22 (worst 0.5 %), 3,796 triangles (budget 25,000), grip 'handle' with the part named handle. Remaining: clean tin, no plate.

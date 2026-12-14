@@ -38,7 +38,7 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO' } = {}) {
     p.setXYZ(i, Math.cos(a) * r * lump * pleat * .76 * sag, y - .012 * Math.sin(a * 2 + seed) * Math.min(1, y / .1) * (y < .5 ? 1 : 0), Math.sin(a) * r * lump * pleat * sag); }   // thin across lathe x = the final Z (the stencil faces) after the -90° turn
   geo.computeVertexNormals(); const body = new THREE.Mesh(geo, cloth); body.name = 'mail bag body'; body.rotation.y = -PI / 2; body.castShadow = body.receiveShadow = true; inner.add(body);
   // the tie: two turns of cord round the neck, a knot, the lead seal on a short cord end and a brass label tag
-  const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = M.brass(.35);
+  const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = new THREE.MeshStandardMaterial({ color: '#9c8248', metalness: 1, roughness: .55, envMapIntensity: 1 });   // worn brass, not new gold
   for (const dy of [0, .012]) { const t = new THREE.Mesh(new THREE.TorusGeometry(.05, .006, 6, 24).rotateX(PI / 2).scale(1, 1, .8).translate(0, .552 + dy, 0), cord); t.castShadow = true; inner.add(t); }
   const knot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8).translate(0, .556, .044), cord); inner.add(knot);
   const end = new THREE.Mesh(G.tube([[0, .556, .046], [.008, .53, .06], [.006, .5, .084], [.004, .478, .099]], .004, 6), cord); inner.add(end);   // the cord end lies on the shoulder (front surface: z .076 at y .5, .095 at y .47)

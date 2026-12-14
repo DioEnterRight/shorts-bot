@@ -504,9 +504,10 @@ def stage_animatic(ep: Path, R: Report):
     checker(ep, "animatic", R)
 
 
-def grip_sheet(ep: Path, sj: dict, R: Report):
+def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
     """Full-resolution crops of every moment a hand takes, passes, carries, sets down or lets go of a moving prop (stagecheck.json "grips"),
-    for the checker's hands question (owner: no clipping into it, no gap, grip like a real person)."""
+    for the checker's hands question (owner: no clipping into it, no gap, grip like a real person). q: the page query of the film
+    (a fixture mode adds its own, e.g. "s=1&nocap=1&bad=mailbag")."""
     S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
     qc = ws_root(ep) / "qc" / slug
     for d in ("grips", "grips_full"):
@@ -520,7 +521,7 @@ def grip_sheet(ep: Path, sj: dict, R: Report):
     if not gs:
         R.add(S, "grip sheet", True, "no prop is held: nothing to crop")
         return
-    rc, _ = node(ep, "tools/render.mjs", page, "--q", "s=1&nocap=1", "--stills", ",".join(f"{g['t']:.2f}" for g in gs), "--dir", f"qc/{slug}/grips_full")
+    rc, _ = node(ep, "tools/render.mjs", page, "--q", q, "--stills", ",".join(f"{g['t']:.2f}" for g in gs), "--dir", f"qc/{slug}/grips_full")
     (qc / "grips").mkdir(parents=True, exist_ok=True)
     out = []
     for j, g in enumerate(gs):

@@ -16,8 +16,8 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   const group = new THREE.Group(); group.name = 'hand lamp';
   const inner = new THREE.Group(); inner.scale.setScalar(scale); inner.position.y = -.32 * scale; group.add(inner);   // real-size parts; the handle top lands on the origin
   const tin = new THREE.MeshStandardMaterial({ color: '#9a9a94', metalness: .7, roughness: .5, envMapIntensity: 1.1 }), dark = M.paint('#1c1d20', { rough: .55, coat: .2 }),
-    brass = new THREE.MeshStandardMaterial({ color: '#a88a4a', metalness: 1, roughness: .5, envMapIntensity: 1.2 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#dfe8ea', roughness: .04, transmission: 0, metalness: 0, clearcoat: 1, transparent: true, opacity: .28, depthWrite: false }),
-    shadeM = new THREE.MeshStandardMaterial({ color: new THREE.Color(ASPECT[aspect] || ASPECT.red).multiplyScalar(.45), emissive: new THREE.Color(ASPECT[aspect] || ASPECT.red), emissiveIntensity: 0, roughness: .3 });
+    brass = new THREE.MeshStandardMaterial({ color: '#a88a4a', metalness: 1, roughness: .5, envMapIntensity: 1.2 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#dfe8ea', roughness: .04, transmission: 0, metalness: 0, clearcoat: 1, transparent: true, opacity: .18, depthWrite: false }),
+    shadeM = new THREE.MeshStandardMaterial({ color: new THREE.Color(ASPECT[aspect] || ASPECT.red).multiplyScalar(.22), emissive: new THREE.Color(ASPECT[aspect] || ASPECT.red), emissiveIntensity: 0, roughness: .3 });
   const add = (geo, mat, par = inner) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
   // drum with a rolled bottom rim and a domed top, chimney and vented cap
   add(G.lathe([[0, 0], [.066, 0], [.07, .006], [.07, .205], [.068, .214], [.045, .228], [.024, .236], [.02, .238]], 40), tin).name = 'hand lamp body';
@@ -40,7 +40,7 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   add(G.rbox(.012, .02, .006, .002).translate(.036, .12, -.073), dark);
   add(new THREE.BoxGeometry(.003, .2, .003).translate(-.07, .105, 0), tin);
   const grips = [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0], note: 'one hand closes round the top of the handle (the origin)' }];
-  const set = (p = {}) => { if (p.aspect && ASPECT[p.aspect]) { shadeM.color.set(ASPECT[p.aspect]).multiplyScalar(.45); shadeM.emissive.set(ASPECT[p.aspect]); } if (p.lit != null) shadeM.emissiveIntensity = 2.6 * p.lit; return api; };
+  const set = (p = {}) => { if (p.aspect && ASPECT[p.aspect]) { shadeM.color.set(ASPECT[p.aspect]).multiplyScalar(.22); shadeM.emissive.set(ASPECT[p.aspect]); } if (p.lit != null) shadeM.emissiveIntensity = 2.6 * p.lit; return api; };
   const api = { group, grips, set, dims: { H: .32 * scale, D: .14 * scale } };
   return api;
 }

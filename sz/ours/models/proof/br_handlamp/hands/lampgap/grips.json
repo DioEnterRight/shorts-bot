@@ -1,0 +1,42 @@
+{
+ "mode": "lampgap",
+ "stagecheck_pass": false,
+ "fixture": "ok   lampgap (expects hand-gap) \u00b7 findings:       1 grip-place       2 hand-gap",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g00_t0.80.jpg",
+   "t": 0.8,
+   "prop": "hand lamp",
+   "moment": "take",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g01_t0.90.jpg",
+   "t": 0.9,
+   "prop": "hand lamp",
+   "moment": "let go",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g02_t3.10.jpg",
+   "t": 3.1,
+   "prop": "hand lamp",
+   "moment": "take",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g03_t3.20.jpg",
+   "t": 3.2,
+   "prop": "hand lamp",
+   "moment": "let go",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g04_t4.70.jpg",
+   "t": 4.7,
+   "prop": "hand lamp",
+   "moment": "touch",
+   "hands": "fireman L"
+  }
+ ]
+}

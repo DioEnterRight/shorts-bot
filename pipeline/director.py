@@ -1098,10 +1098,141 @@ def _with_work(work: str, runner, ep: Path, stage: str):
             os.environ["SZ_WORK"] = old
 
 
+# ───────────────────────── a library model's pass (sz/ours/models/MODELS.md) ─────────────────────────
+HELD_POLY, BIG_POLY = 25_000, 150_000   # triangle budgets: a hand-held hero prop, a vehicle or building
+SIZE_TOL = .03                          # measured size against the entry's target_m (real metres x scale), per axis
+GRIP_KINDS = ("round", "sides", "handle")
+
+
+def load_json(p: Path):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def held(e: dict) -> bool:
+    return bool(e.get("held")) or float((e.get("tags") or {}).get("scale") or 1) > 1
+
+
+def spec_check(e: dict, probe: dict, angles: int = 0) -> dict:
+    """The builder's spec check of one round: >= 3 angles rendered, the measured size within SIZE_TOL of target_m, the triangle
+    budget, complete tags, and for a held model its grip points (a 'handle' grip needs a part named handle)."""
+    rows, t = [], e.get("tags") or {}
+    add = lambda rule, ok, detail: rows.append({"rule": rule, "ok": bool(ok), "detail": detail})
+    add("angles", angles >= 3, f"{angles} angles rendered (3 at least)")
+    miss = [k for k in ("kind", "power", "era", "region", "scale") if t.get(k) in (None, "", [])]
+    add("tags", not miss and len(t.get("era") or []) == 2 and t["era"][0] <= t["era"][1], f"missing {miss}" if miss else f"{t}")
+    tgt, size = e.get("target_m"), probe.get("size") or []
+    if tgt and len(size) == 3:
+        off = [abs(a - b) / b for a, b in zip(size, tgt)]
+        add("size", max(off) <= SIZE_TOL, f"measured {size} m vs target {tgt} (worst {max(off):.1%}, tolerance {SIZE_TOL:.0%})")
+    else:
+        add("size", False, "no target_m in the entry or no measured size")
+    budget = HELD_POLY if held(e) else BIG_POLY
+    add("poly", 0 < int(probe.get("triangles") or 0) <= budget, f"{probe.get('triangles')} triangles (budget {budget})")
+    gs = probe.get("grips") or []
+    if held(e):
+        bad = [g for g in gs if g.get("kind") not in GRIP_KINDS]
+        need_h = any(g.get("kind") == "handle" for g in gs)
+        add("grips", gs and not bad and (not need_h or probe.get("handles")), f"{len(gs)} grip points {[g.get('kind') for g in gs]}" + (", part named handle present" if need_h and probe.get("handles") else ""))
+    else:
+        add("grips", True, f"{len(gs)} grip points (not hand-held)")
+    return {"ok": all(r["ok"] for r in rows), "rows": rows, "angles": angles, "size": size, "triangles": probe.get("triangles")}
+
+
+def module_sha(e: dict) -> str:
+    p = ROOT / e["module"]
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else "missing"
+
+
+def rounds_of(mid: str) -> dict:
+    """proof/<id>/rounds.md: '## r<n>' sections, each the defects the builder saw on that round's sheet and what it changed."""
+    text = (MODELS / "proof" / mid / "rounds.md").read_text(encoding="utf-8") if (MODELS / "proof" / mid / "rounds.md").exists() else ""
+    return {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"^## r(\d+)\b[^\n]*\n(.*?)(?=^## r\d|\Z)", text, re.MULTILINE | re.DOTALL)}
+
+
+def last_round(mid: str) -> int:
+    return max(rounds_of(mid) or {0: ""})
+
+
+def model_rows(mid: str) -> list[dict]:
+    """The machine rows of a library model (deterministic): tags, source + licence, >= 3 inspect-fix rounds each with a sheet of
+    >= 3 angles and a written defect list, the last round's spec check, the hands proof of a held model (the stage fixture with the
+    model in a hand passes stagecheck, grip crops exist), the director's pass on the current module, the saved GLB."""
+    e = next((x for x in library() if x["id"] == mid), None)
+    if e is None:
+        return [{"rule": "entry", "ok": False, "detail": f"{mid} is not in sz/ours/models/INDEX.json"}]
+    pf, rows = MODELS / "proof" / mid, []
+    add = lambda rule, ok, detail: rows.append({"rule": rule, "ok": bool(ok), "detail": detail})
+    t = e.get("tags") or {}
+    add("tags", all(t.get(k) not in (None, "", []) for k in ("kind", "power", "era", "region", "scale")), str(t))
+    add("source", bool(e.get("source")) and bool(e.get("licence")), f"{e.get('source')} / {e.get('licence')}")
+    rd = rounds_of(mid)
+    good = []
+    for n, txt in sorted(rd.items()):
+        sp = load_json(pf / f"r{n}" / "spec.json") or load_json(pf / f"r{n}" / "round.json") or {}
+        if (pf / f"r{n}" / "sheet.jpg").exists() and int(sp.get("angles") or 0) >= 3 and re.search(r"(?im)^\s*-?\s*defects?:", txt):
+            good.append(n)
+    add("rounds", len(good) >= 3, f"rounds with a sheet of >= 3 angles and a defect list: {good} (3 at least)")
+    last = max(rd) if rd else 0
+    sp = load_json(pf / f"r{last}" / "spec.json")
+    add("spec", bool(sp and sp.get("ok")), f"r{last}: " + ("; ".join(f"{r['rule']} {'ok' if r['ok'] else 'FAIL'}" for r in sp["rows"]) if sp else "no spec check (model_lib.py round)"))
+    if held(e):
+        hs = [load_json(f) or {} for f in sorted((pf / "hands").glob("*/grips.json"))]
+        ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips")]
+        add("hands", bool(ok), f"fixture modes that pass stagecheck with grip crops: {[h.get('mode') for h in ok]}")
+    v = load_json(pf / "director.json")
+    add("director", bool(v and v.get("verdict") == "pass" and v.get("module_sha") == module_sha(e)),
+        f"{(v or {}).get('verdict', 'not run')} ({(v or {}).get('judge', '')}) on module {(v or {}).get('module_sha')}, now {module_sha(e)}")
+    pr = load_json(pf / f"r{last}" / "probe.json") or {}
+    add("saved", bool(e.get("glb")) and (ROOT / str(e.get("glb"))).exists() and e.get("poly") == pr.get("triangles"),
+        f"GLB {e.get('glb')}, poly {e.get('poly')} (last round measured {pr.get('triangles')})")
+    return rows
+
+
+def model_questions(e: dict) -> list[str]:
+    t = e.get("tags") or {}
+    era = t.get("era") or ["?", "?"]
+    return [(f"Is this exactly a {e.get('type') or t.get('kind')} ({t.get('kind')}, power {t.get('power')}, era {era[0]}-{era[1]}, region {t.get('region')})? "
+             "Name every feature that belongs to another type, era or region."),
+            "Does any part float, pass through another part, show a hole or a seam, or look unfinished? Say where.",
+            "Is it the right size for what it is (real metres; a held hero prop 1.3-1.5x real size)? Use the figure where one stands beside it.",
+            "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?"]
+
+
+def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
+    """The director's pass on a library model: the machine rows (model_rows, without the two that need this pass), then Claude on
+    the last round's angles and every grip crop of the hands proof (the strict free judge when Claude cannot answer). The verdict
+    goes to proof/<id>/director.json, stamped with the module's hash (a changed module needs a new pass)."""
+    e = next(x for x in library() if x["id"] == mid)
+    pf = MODELS / "proof" / mid
+    rows = [r for r in model_rows(mid) if r["rule"] not in ("director", "saved")]
+    fixes = [{"kind": f"model-rule:{r['rule']}", "what": r["detail"][:300], "where": f"proof/{mid}", "fix": f"make the '{r['rule']}' row pass (sz/ours/models/MODELS.md)"} for r in rows if not r["ok"]]
+    machine = {"verdict": "pass" if not fixes else "fix", "fixes": _sorted(fixes), "strict": False}
+    last = last_round(mid)
+    files = [str(p.resolve()) for p in sorted((pf / f"r{last}").glob("t*.jpg"))]
+    grips = []
+    for gj in sorted((pf / "hands").glob("*/grips.json")):
+        h = load_json(gj) or {}
+        if h.get("stagecheck_pass"):
+            grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
+    packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e), "files": files, "grips": grips,
+              "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "lines": [], "needs": e.get("needs"),
+              "questions": model_questions(e), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
+    res = judge(dress(packet, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
+    out = {"id": mid, "module_sha": module_sha(e), "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
+           "answer": res.get("answer"), "files": [Path(f).name for f in files], "grips": len(grips)}
+    pf.mkdir(parents=True, exist_ok=True)
+    (pf / "director.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
 def main(argv=None) -> int:
     """`python -m pipeline.director packet <packet.json>`: SZ_CHECKER_CMD for sz_rules review (Claude, then the strict free
     judge; prints the answer JSON). `... may-post <episode>`: exit 0 only when posting is allowed. `... run <episode> <step>`:
-    one step with its machine rules and judge (no maker: the verdict and its named fixes are written to qc/)."""
+    one step with its machine rules and judge (no maker: the verdict and its named fixes are written to qc/). `... model <id>`: the
+    director's pass on a library model (sz/ours/models/MODELS.md) -> sz/ours/models/proof/<id>/director.json."""
     argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) == 2 and argv[0] == "packet":
         pk = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
@@ -1118,6 +1249,10 @@ def main(argv=None) -> int:
         ok, why = may_post(Path(argv[1]))
         print(why)
         return 0 if ok else 1
+    if len(argv) == 2 and argv[0] == "model":   # the director's pass on a library model (sz/ours/models/MODELS.md)
+        res = model_pass(argv[1])
+        print(json.dumps({k: res.get(k) for k in ("id", "verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
+        return 0 if res["verdict"] == "pass" else 1
     if len(argv) in (3, 4) and argv[0] == "run" and argv[2] in STEPS and (len(argv) == 3 or argv[3] in WORKERS):
         if argv[2] == "script":
             start_video(Path(argv[1]))
