@@ -1105,6 +1105,12 @@
       "video_id": "iv4-ftV_Pks",
       "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T16:32:00+00:00",
+      "video_id": "C8QieVTanSE",
+      "local_id": "20261214-175004-en-why-banks-use-one-snaking-li",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1743,6 +1749,10 @@
     {
       "ts": "2026-12-14T13:56:40+00:00",
       "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts"
+    },
+    {
+      "ts": "2026-12-14T16:32:00+00:00",
+      "local_id": "20261214-175004-en-why-banks-use-one-snaking-li"
     }
   ],
   "attempts": [
@@ -2540,6 +2550,11 @@
       "ts": "2026-12-14T13:56:40+00:00",
       "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T16:32:00+00:00",
+      "local_id": "20261214-175004-en-why-banks-use-one-snaking-li",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2827,5 +2842,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T16:18:56+00:00"
+  "last_reconcile": "2026-12-14T16:32:00+00:00"
 }
