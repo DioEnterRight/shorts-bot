@@ -87,7 +87,7 @@ export async function build(ctx) {
   if (bad !== 'bucket' && !BAGM && !LAMPM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
-  const pA = at(BAGM ? 1.4 : 1.2, 0, -.55),   // the bag: A stands back from crate 1 (carried at the chest, the full bag's bottom swept the crate top)
+  const pA = at(BAGM ? 1.3 : 1.2, 0, -.55),   // the bag: A stands back from crate 1 (carried at the chest, the full bag's bottom swept the crate top)
     pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
@@ -111,7 +111,7 @@ export async function build(ctx) {
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = LAMPM ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s (the lamp: faces B, takes it off the crate at the side; the bag: carried facing the lens it hung over crate 1, 'hand-in-surface')
+      const yA = LAMPM ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));

@@ -56,3 +56,5 @@ narrow side); fixed before r1.
 - after the rebase on 1f3 (new stagecheck rules): carried facing the lens, the full bag's bottom swept crate 1 (hand-in-surface).
   Fixture: A turns to B as in the 1f modes and stands 0.2 m further from crate 1; stagecheck pass. These crops have NOT been
   judged: the bag stays parked (built, not passed, not saved).
+- after the third rebase (1f3's 3/4 carry and stricter hand-absent): the bag mode failed (take-jump and hand-in-prop at the pass,
+  a take fist 4 cm off). Fixture: the bag keeps the profile turn to B, A 1.3 m from the crate; stagecheck pass. Not judged.
