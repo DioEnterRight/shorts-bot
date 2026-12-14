@@ -507,12 +507,12 @@ def test_new_kinds_are_logged_once(tmp_path, monkeypatch):
     assert str(tmp_path) in str(director.findings_log())   # tests never write data/
     # a judge's free-text kind is not a kind of mistake: each new finding is logged once (14 Dec: after the first run every
     # later "judge:blocking" finding was dropped as "already logged")
-    two = {"fixes": [{"kind": "rule:other-new", "what": "a"}, {"kind": "rule:other-new", "what": "b"}, {"kind": "judge:blocking", "what": "glow blob"}]}
-    assert [f["what"] for f in director.note_findings(ep, "rough", two)] == ["a", "glow blob"]
-    later = {"fixes": [{"kind": "judge:blocking", "what": "glow blob"}, {"kind": "judge:blocking", "what": "hand sunk into the crate"}]}
+    two = {"fixes": [{"kind": "rule:other-new", "what": "a"}, {"kind": "rule:other-new", "what": "b"}, {"kind": "judge:blocking", "what": "judge text zq7"}]}
+    assert [f["what"] for f in director.note_findings(ep, "rough", two)] == ["a", "judge text zq7"]
+    later = {"fixes": [{"kind": "judge:blocking", "what": "judge text zq7"}, {"kind": "judge:blocking", "what": "hand sunk into the crate"}]}
     assert [f["what"] for f in director.note_findings(ep, "rough", later)] == ["hand sunk into the crate"]
     # logged for curation, but never fed back into the next brief: the same film's next judge prompt must not change
-    assert "glow blob" not in director.mistakes_packet() and "rule:other-new" in director.mistakes_packet()
+    assert "judge text zq7" not in director.mistakes_packet() and "rule:other-new" in director.mistakes_packet()
 
 
 @pytest.mark.parametrize("who", ["claude-en", "claude-hi", "free-en", "free-hi"])
