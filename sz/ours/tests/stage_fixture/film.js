@@ -95,7 +95,7 @@ export async function build(ctx) {
   const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
     : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
-  const camMain = [...camP0.toArray(), ...at(1.15, .75, .05).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
+  const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
   const camAt = t => { const c0 = useCut && t >= cutT ? camRev : camMain, k = useCut && t >= cutT ? (t - cutT) * .02 : t * .015;   // slow drift
