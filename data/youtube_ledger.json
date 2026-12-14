@@ -1087,6 +1087,12 @@
       "video_id": "3g5YJljWSCg",
       "local_id": "20261214-072110-en-s-h-green-stamps",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T09:07:18+00:00",
+      "video_id": "kt9EFnRsQK8",
+      "local_id": "20261213-183325-hi-renting-used-wedding-sherwan",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1713,6 +1719,10 @@
     {
       "ts": "2026-12-14T06:33:06+00:00",
       "local_id": "20261214-072110-en-s-h-green-stamps"
+    },
+    {
+      "ts": "2026-12-14T09:07:18+00:00",
+      "local_id": "20261213-183325-hi-renting-used-wedding-sherwan"
     }
   ],
   "attempts": [
@@ -2495,6 +2505,11 @@
       "ts": "2026-12-14T06:33:06+00:00",
       "local_id": "20261214-072110-en-s-h-green-stamps",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T09:07:18+00:00",
+      "local_id": "20261213-183325-hi-renting-used-wedding-sherwan",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2782,5 +2797,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T08:56:42+00:00"
+  "last_reconcile": "2026-12-14T09:07:18+00:00"
 }
