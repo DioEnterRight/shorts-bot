@@ -61,6 +61,7 @@ VERDICTS = ("pass", "fix", "reject")
 MAX_ROUNDS = 3
 REJECT_AT = {"claude": 30, "free": 12}   # more named problems than this in one step = make the step again, not repair it
 YEAR_SLACK = 5                          # a model's era may miss the story year by this much
+JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
 HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
 HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
@@ -118,6 +119,62 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if needs:
         parts.append("MODELS THE SCRIPT NEEDS (type, traction, era, region; the picture must match):\n" + json.dumps(needs, ensure_ascii=False, indent=1))
     return "\n\n".join(parts)
+
+
+def first(work: str) -> str:
+    """Who does this work first: config `director.<work>` (judge or maker) = claude or free; the other side backs it up
+    (owner rule 14 Dec: backups cross both ways)."""
+    from pipeline.common import load_config
+
+    who = str((load_config().get("director") or {}).get(work, "claude")).lower()
+    return "free" if who == "free" else "claude"
+
+
+def _claude_only(prompt: str) -> str:
+    """Claude with no hidden hand-over: write_step hands over itself, so the free side gets its own brain's brief."""
+    from pipeline import brain
+
+    if brain.USED.get("limit"):
+        raise RuntimeError(f"Claude usage limit this run: {brain.USED['limit']}")
+    out = brain._call_claude(prompt, "WebSearch,WebFetch", 20, None, None, JUDGE_TIMEOUT, None, None)
+    brain.USED["claude"] += 1
+    return out
+
+
+def _free_only(prompt: str) -> str:
+    """The free models with no hidden hand-over (write_step hands over itself); the run's one free budget (brain._FREE)."""
+    from pipeline import brain, freellm
+    from pipeline.common import load_config
+
+    cfg = load_config()
+    if not freellm.configured(cfg):
+        raise RuntimeError("FreeLLMAPI is not configured")
+    if brain._FREE["budget"] is None:
+        brain._FREE["budget"] = freellm.Budget(cfg)
+    out = freellm.chat(cfg, [{"role": "user", "content": prompt}], brain._FREE["budget"])
+    brain.USED["free"] += 1
+    return out
+
+
+def write_step(step: str, task: str, lang: str = "en", primary: str | None = None, claude=_claude_only, free=_free_only, needs: list | None = None) -> tuple[str, str]:
+    """MAKE a step's text (the script, design.md, the fix notes) with crossed backups: the first side writes with its own brain's
+    brief (claude-en/hi or free-en/hi, step_brief); when it cannot answer, the other side writes it with ITS brain's brief (the
+    free brief is the stricter one, with worked examples and ready scripts). -> (text, "claude" | "free"); raises when both fail."""
+    primary = primary or first("maker")
+    errors = []
+    for who in (primary, "free" if primary == "claude" else "claude"):
+        call = claude if who == "claude" else free
+        if call is None:
+            continue
+        try:
+            out = call(step_brief(step, lang, who == "claude", needs) + "\n\nTASK:\n" + task)
+        except Exception as e:  # noqa: BLE001 - any failure hands over to the other side
+            errors.append(f"{who}: {str(e)[:200]}")
+            continue
+        if out and str(out).strip():
+            return out, who
+        errors.append(f"{who}: empty answer")
+    raise RuntimeError("no writer answered: " + " | ".join(errors))
 
 
 # ───────────────────────── model facts: does each model match the story? ─────────────────────────
@@ -376,9 +433,18 @@ QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no o
 ]
 
 
+GRIP_FILE = re.compile(r"^(g\d{2,})_")
+
+
 def grips_of(packet: dict) -> list[dict]:
-    """The packet's grip crops with stable ids g01, g02 ... (the order sz_rules wrote them in)."""
-    return [{**g, "id": g.get("id") or f"g{j + 1:02d}"} for j, g in enumerate(packet.get("grips") or [])]
+    """The packet's grip crops with stable ids: the crop's own file prefix (sz_rules writes g00_t0.90.jpg -> g00), else
+    g01, g02 ... in the order they came. One name per crop everywhere: file, grip sheet label and the judge's "hands" key
+    (14 Dec: ids counted from g01 while the files started at g00, so a judge naming a hand by its file blamed the next grip)."""
+    out = []
+    for j, g in enumerate(packet.get("grips") or []):
+        m = GRIP_FILE.match(Path(str(g.get("file", ""))).name)
+        out.append({**g, "id": g.get("id") or (m.group(1) if m else f"g{j + 1:02d}")})
+    return out
 
 
 def judge_prompt(packet: dict, strict: bool) -> str:
@@ -417,7 +483,8 @@ def ask_claude(prompt: str, files: list[str], cwd: str | None = None) -> str:
     if brain.USED.get("limit"):
         raise RuntimeError(f"Claude usage limit this run: {brain.USED['limit']}")
     free0 = brain.USED.get("free", 0)
-    out = brain.call_claude(prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files), tools="Read", max_turns=30, cwd=cwd)
+    out = brain.call_claude(prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files), tools="Read", max_turns=30, cwd=cwd,
+                            timeout=JUDGE_TIMEOUT)   # a hung call hands over to the backup judge
     if brain.USED.get("free", 0) > free0:
         raise RuntimeError("Claude was unavailable; a text-only model answered without seeing the images")
     return out
@@ -455,9 +522,11 @@ def input_key(packet: dict) -> str:
     return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
 
 
-def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_: int = 0, store: Path | dict | None = None) -> dict:
-    """Claude first; when Claude cannot answer (error, no JSON, an answer for another film) the strict free judge. The
-    verdict names who judged; store keeps every verdict on this input (stable()). -> combine() result + {"judge", "answer"}."""
+def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_: int = 0, store: Path | dict | None = None, primary: str | None = None) -> dict:
+    """primary "claude" (default: config director.judge): Claude first; when it cannot answer (error, no JSON, an answer for
+    another film, no sight proof) the strict free judge. primary "free": the strict free judge first and Claude backs it up
+    (backups cross both ways). The free judge is strict in either slot. The verdict names who judged; store keeps every
+    verdict on this input (stable()). -> combine() result + {"judge", "answer"}."""
     files = list(packet.get("files") or []) + list(packet.get("style_refs") or [])
     grips = grips_of(packet)
     result = None
@@ -469,7 +538,10 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
                                              "fix": "run the step's stage for the current film so its stills and strips exist, then judge again"}]
         out.update(verdict=worst(machine["verdict"], "fix"), judge="none")
         return out
-    for who, call, strict in (("claude", claude, False), ("free-strict", free, True)):
+    order = [("claude", claude, False), ("free-strict", free, True)]
+    if (primary or first("judge")) == "free":
+        order.reverse()
+    for who, call, strict in order:
         if call is None:
             continue
         try:
@@ -741,7 +813,7 @@ def write_checker(ep: Path, stage: str, result: dict) -> Path:
 
 
 # ───────────────────────── one step, with its fix rounds ─────────────────────────
-def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None) -> dict:
+def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None) -> dict:
     """DIRECT -> MACHINE -> JUDGE -> VERDICT, at most MAX_ROUNDS fix rounds. maker(step, brief, fixes) changes the
     episode (the bot's writer); runner(ep, stage) -> (ok, report) runs the machine rules (default sz_gate.run)."""
     ep = Path(ep)
@@ -762,7 +834,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         ev = evidence(ep, step, rows, rnd)
         machine = machine_verdict(ev)
         if machine["verdict"] == "pass":   # numbers first: the model judges a film whose machine rows pass
-            result = judge(step_packet(ep, step, ev, machine), machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl")
+            result = judge(step_packet(ep, step, ev, machine), machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl", primary)
         else:
             result = dict(machine, judge="machine")
         result["round"] = rnd

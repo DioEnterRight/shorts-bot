@@ -56,7 +56,7 @@ def test_skill_is_the_single_head_skill():
 
     assert (ROOT / ".claude" / "skills" / "animated-shorts-kit" / "SKILL.md").exists()
     src = re.sub(r"\s+", " ", inspect.getsource(__import__("pipeline.brain", fromlist=["_call_claude"])._call_claude))  # layout-proof
-    assert '"--setting-sources", "user"' in src and '"--disable-slash-commands"' in src
+    assert '"--setting-sources", "user"' in src and '"--disable-slash-commands"' in src and '"--strict-mcp-config"' in src
     for doc in ("AGENTS.md", "CLAUDE.md"):
         assert "animated-shorts-kit/SKILL.md" in (ROOT / doc).read_text(encoding="utf-8"), doc
     text = (KIT / "SKILL.md").read_text(encoding="utf-8")

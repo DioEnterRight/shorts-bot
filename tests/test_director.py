@@ -40,7 +40,7 @@ def packet(ev, film="abc123", sight=SIGHT):
 
 
 def hands_ok(ev, word="ok"):
-    return {f"g{j + 1:02d}": word for j in range(len(ev.get("grips", [])))}
+    return {g["id"]: word for g in director.grips_of(ev)}
 
 
 def answer(verdict="pass", film="abc123", answers=None, fixes=(), hands=None, findings=None, sight=SIGHT):
@@ -118,9 +118,11 @@ def test_green_passes_with_claude_when_every_hand_is_ok():
 def test_hands_are_answered_per_grip_and_code_decides_they_block():
     ev = load("green_rough.json")
     m = director.machine_verdict(ev)
+    assert list(hands_ok(ev))[:2] == ["g00", "g01"]   # the crop's own file name is its id (g00_t0.90.jpg -> g00)
     bad = dict(hands_ok(ev), g01="inside")
     res = director.judge(packet(ev), m, claude=answer("pass", hands=bad), free=None)
     assert res["verdict"] == "fix" and "hands:inside" in kinds(res)   # the judge said pass; its own hand answer overrules it
+    assert next(f["where"] for f in res["fixes"] if f["kind"] == "hands:inside").startswith("1.0 s")   # g01 is the 1.00 s crop, not 0.90 s
     res = director.judge(packet(ev), m, claude=answer("pass", hands={}), free=None)
     assert res["verdict"] == "fix" and "hands:unanswered" in kinds(res)   # nobody vouched for the hands: not a pass
     res = director.judge(packet(ev), m, claude=boom, free=answer("pass", answers=all_yes(), hands=dict(hands_ok(ev), g02="gap")))
@@ -158,6 +160,75 @@ def test_forced_claude_failure_falls_to_the_free_judge():
     res = twice(lambda: director.judge(packet(ev), director.machine_verdict(ev), claude=boom, free=free))
     assert res["judge"] == "free-strict" and res["verdict"] == "pass"
     assert "STRICT JUDGE" in seen[0] and "doubt" in seen[0].lower() and "HANDS" in seen[0] and "SIGHT CHECK" in seen[0]
+
+
+# ───────────────────────── backups cross both ways (owner 14 Dec) ─────────────────────────
+def test_forced_free_failure_falls_to_claude_when_the_free_judge_goes_first():
+    """Free models do the work -> Claude backs them up. The free judge stays strict in the first slot."""
+    ev = load("green_rough.json")
+    m = director.machine_verdict(ev)
+    asked = []
+
+    def claude(prompt, files):
+        asked.append(prompt)
+        return json.dumps({"film_sha": "abc123", "sight": SIGHT, "verdict": "pass", "hands": hands_ok(ev), "fixes": []})
+
+    res = twice(lambda: director.judge(packet(ev), m, claude=claude, free=boom, primary="free"))
+    assert res["judge"] == "claude" and res["verdict"] == "pass" and "STRICT JUDGE" not in asked[0]
+    first = director.judge(packet(ev), m, claude=claude, free=answer("pass", answers=all_yes(), hands=hands_ok(ev)), primary="free")
+    assert first["judge"] == "free-strict" and len(asked) == 2   # the free judge answered first: Claude was not asked
+    unsure = director.judge(packet(ev), m, claude=claude, free=answer("pass", answers=dict(all_yes(), **{"4": "unsure"}), hands=hands_ok(ev)), primary="free")
+    assert unsure["judge"] == "free-strict" and unsure["verdict"] == "reject"   # strict in the first slot too: doubt = reject
+
+
+@pytest.mark.parametrize("primary", ["claude", "free"])
+def test_train_robbery_is_rejected_whichever_side_fails(primary):
+    """Forced Claude failure -> free path; forced free failure -> Claude path: train-robbery is rejected either way."""
+    ev = load("train_robbery.json")
+    m = director.machine_verdict(ev)
+    ok = answer("pass", answers=all_yes())
+    claude, free = (boom, ok) if primary == "claude" else (ok, boom)
+    res = twice(lambda: director.judge(packet(ev), m, claude=claude, free=free, primary=primary))
+    assert res["judge"] == ("free-strict" if primary == "claude" else "claude")
+    assert res["verdict"] == "reject" and {"model:era", "stagecheck:hand-in-prop", "step:skipped"} <= kinds(res)
+
+
+def test_the_judge_order_comes_from_the_config(monkeypatch):
+    from pipeline import common
+
+    monkeypatch.setattr(common, "load_config", lambda: {"director": {"judge": "free", "maker": "claude"}})
+    assert director.first("judge") == "free" and director.first("maker") == "claude"
+    monkeypatch.setattr(common, "load_config", dict)
+    assert director.first("judge") == "claude"
+
+
+@pytest.mark.parametrize("primary", ["claude", "free"])
+def test_a_step_is_written_by_the_other_side_with_its_own_brain_when_one_fails(primary):
+    """The 4 brains cross too: when Claude cannot write, the free side writes with the free brain's brief (stricter, worked
+    examples, ready scripts); when the free side cannot, Claude writes with the Claude brain's brief."""
+    seen = {}
+
+    def writer(who):
+        def call(prompt):
+            seen[who] = prompt
+            if who == primary:
+                raise RuntimeError(f"{who} down (forced failure)")
+            return '{"lines": []}'
+        return call
+
+    text, who = director.write_step("script", "write the train story", "en", primary=primary, claude=writer("claude"), free=writer("free"))
+    other = "free" if primary == "claude" else "claude"
+    assert who == other and text == '{"lines": []}' and set(seen) == {"claude", "free"}
+    assert seen["free"].startswith(director.step_brief("script", "en", False)) and seen["claude"].startswith(director.step_brief("script", "en", True))
+    assert seen["free"] != seen["claude"] and seen[other].endswith("TASK:\nwrite the train story")
+    director.write_step("script", "x", "hi", primary=primary, claude=writer("claude"), free=writer("free"))
+    assert seen[other].startswith(director.step_brief("script", "hi", other == "claude"))   # Hindi brains cross the same way
+    with pytest.raises(RuntimeError, match="no writer answered"):
+        director.write_step("script", "x", primary=primary, claude=boom_text, free=boom_text)
+
+
+def boom_text(prompt):
+    raise RuntimeError("down (forced failure)")
 
 
 def test_a_judge_that_did_not_see_the_images_cannot_pass():
