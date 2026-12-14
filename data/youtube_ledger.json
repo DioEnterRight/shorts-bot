@@ -1111,6 +1111,12 @@
       "video_id": "C8QieVTanSE",
       "local_id": "20261214-175004-en-why-banks-use-one-snaking-li",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T18:34:52+00:00",
+      "video_id": "aLsR08Ut0DY",
+      "local_id": "20261214-193334-en-why-deposited-checks-are-hel",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1753,6 +1759,10 @@
     {
       "ts": "2026-12-14T16:32:00+00:00",
       "local_id": "20261214-175004-en-why-banks-use-one-snaking-li"
+    },
+    {
+      "ts": "2026-12-14T18:34:52+00:00",
+      "local_id": "20261214-193334-en-why-deposited-checks-are-hel"
     }
   ],
   "attempts": [
@@ -2555,6 +2565,11 @@
       "ts": "2026-12-14T16:32:00+00:00",
       "local_id": "20261214-175004-en-why-banks-use-one-snaking-li",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T18:34:52+00:00",
+      "local_id": "20261214-193334-en-why-deposited-checks-are-hel",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2842,5 +2857,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T16:32:00+00:00"
+  "last_reconcile": "2026-12-14T18:34:52+00:00"
 }
