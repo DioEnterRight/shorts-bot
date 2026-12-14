@@ -47,6 +47,33 @@ def run(episode: Path | str, upto: str, timeout: int = 7200) -> tuple[bool, dict
     return p.returncode == 0, data
 
 
+def render_ok(episode: Path | str, script: Path | str = RULES, runner=subprocess.run, director_ok=None) -> tuple[bool, str]:
+    """Before any full render of an episode (render_hosts.rules_gate, the Make's render path): Gate B (sz_rules.py <ep>
+    --assert gate-b: hook passed, film unchanged since) AND the director's passes for script, look, rough and mid, the mid
+    pass for the current film (no step is ever skipped). Returns (ok, why)."""
+    if not Path(script).exists():
+        return False, f"rules gate {script} not installed"
+    r = runner([sys.executable, str(script), str(episode), "--assert", "gate-b"], capture_output=True, text=True,
+               encoding="utf-8", errors="replace", check=False)
+    out = ((r.stdout or "") + (r.stderr or ""))[-600:]
+    if r.returncode != 0:
+        return False, out
+    if director_ok is None:
+        from pipeline import director
+
+        director_ok = lambda ep: director.passed_upto(Path(ep), "mid")
+    ok, why = director_ok(episode)
+    return ok, (out + "\n" + why).strip()[-800:]
+
+
+def post_ok(meta: dict) -> tuple[bool, str]:
+    """Before posting (publish.py): a Segment Zero video posts only with the director's passed final for its film; any other
+    video is not this gate's business."""
+    from pipeline import director
+
+    return director.post_allowed(meta)
+
+
 def failures(report: dict) -> list[str]:
     """One line per failing rule, for a repair prompt."""
     return [f"[{r['stage']}] {r['rule']}: {r['detail']}" for r in report.get("rows", []) if not r.get("ok")]

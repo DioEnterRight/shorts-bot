@@ -26,6 +26,17 @@ from pipeline import voice
 GAP = 0.12
 
 
+def roman_of(ln: dict, words: list[str]) -> list[str] | None:
+    """Hindi: the line's "roman" (Roman Hinglish, one word for each Devanagari word, as the script writer gives it) -> the caption spelling
+    of each word (timeline words keep "w" in Devanagari for the transcript and timeline checks; sz/ours/lib/roman.js draws "roman")."""
+    if "roman" not in ln:
+        return None
+    rom = str(ln["roman"]).split()
+    if len(rom) != len(words):
+        raise SystemExit(f"{ln['id']}: \"roman\" has {len(rom)} words, the Devanagari text {len(words)}: one Roman word for each word")
+    return rom
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -56,8 +67,9 @@ def main():
         words = ln["text"].split()
         spans = voice.align_words(words, [(m0 - lead, m1 - lead, txt) for m0, m1, txt in marks], dur)
         kw = []
-        for w, (w0, w1) in zip(words, spans):
-            words_out.append({"i": len(words_out), "w": w, "t0": round(t + w0, 3), "t1": round(t + w1, 3), "line": ln["id"]})
+        rom = roman_of(ln, words)
+        for j, (w, (w0, w1)) in enumerate(zip(words, spans)):
+            words_out.append({"i": len(words_out), "w": w, "t0": round(t + w0, 3), "t1": round(t + w1, 3), "line": ln["id"]} | ({"roman": rom[j]} if rom else {}))
             kw.append({"word": w, "start": round(t + w0, 3), "end": round(t + w1, 3)})
         kit.append({"start": round(t, 3), "end": round(t + dur, 3), "words": kw, "outro": bool(ln.get("outro"))})
         pieces.append(samples)

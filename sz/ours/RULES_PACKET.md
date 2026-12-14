@@ -30,7 +30,7 @@ HINDI EPISODE (lines.json "lang": "hi"; the Cons & Coins Hindi channel rules on 
 - Voice text in Devanagari only: no Latin letters, no ₹, no decimal numbers; English loanwords as said (मशीन, सप्लाई), amounts as said (48000 रुपये).
 - First words: never a year ("सन् 1963 में"), "क्या आप जानते हैं" or a question.
 - Pace 160-185 words a minute (the Hindi channel's 2.78-2.97 words/s), not the English 230-250.
-- Screen text is Roman Hinglish only: every timeline word carries "roman" (its Roman spelling); captions show the Roman words, word by word with the voice.
+- Screen text is Roman Hinglish only: every line has "roman" (one Roman word per Devanagari word; vo_edge.py copies it onto each timeline word); film.js calls romanCaptions(L) from lib/roman.js first in build, so the captions show the Roman words.
 - Transcript check with the multilingual Whisper model, language hi.
 - "shows" keep the scene's object names (English obj.name); the staging and film rules are the same as English.
 - Hands, the same as English: For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.

@@ -83,3 +83,77 @@ CHECK before you answer:
               {"at": "word:<शब्द>", "on": ["prop:<name>"], "size": "MS", "angle": -20, "height": 3, "move": "arc", "push": 1.06}]}
  ]}
 ```
+
+## Segment Zero steps (1f): STRICT rules for the free models, Hindi
+<!-- packet:sz_steps -->
+SEGMENT ZERO STEPS (HINDI, every video 45 s). Do them in this order. Never skip one. Never start the next step before the director says "pass".
+0. Read `sz/ours/MISTAKES.md`. Every line there is a mistake you must not make.
+1. script: lines.json ("lang": "hi") + design.md + voice + timeline.json with "roman" on every word (rules: sz_script;
+   copy a template from sz_templates).
+2. look frame: copy the closest look_pack frame's light state and palette. Indian people = same rig, Indian clothes.
+3. rough: animatic at s=.6. Fix every stagecheck finding before anything else.
+4. mid: preview at s=1 and the hook at final quality. lookcheck must pass.
+5. final: full render, sound, thumbnail, UPLOAD.md, meta.json.
+After each step the director answers pass, fix or reject. "fix" = change ONLY the named things, then run the step
+again (at most 3 times). "reject" = make the step again from the start. A final that is not "pass" is never posted.
+<!-- /packet -->
+
+<!-- packet:sz_script -->
+SZ SCRIPT (Hindi). Follow every rule exactly:
+1. 45 seconds at 160-185 words a minute: 120-139 words. 10-13 lines. Each line 5-17 words.
+2. Voice text: Devanagari ONLY. No Latin letters, no ₹, no decimal numbers. English words as said (म्यूज़ियम, ट्रेन).
+3. Line 1 = the hook: the main object doing the strange thing. Never a year ("सन् 1963 में"), never "क्या आप जानते हैं", never a question.
+4. No years, no dates, no personal names in the voice. Put them on a sign (Roman letters) or in the description.
+5. Every line gets "shows": 1-3 English object or figure names that are on screen while the line is said.
+6. "plant": {line, object} in lines 2-4. "twist": a line at 60-80 %. "payoff": {line, object} near the end, SAME object.
+7. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}
+   from the sources; module = a catalog id only if MODEL_FACTS.json matches kind, traction, region and era; else "build".
+8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (vo_edge.py gives every
+   timeline word its "roman"; the captions show it). film.js calls romanCaptions(L) (lib/roman.js) first in build.
+CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] every line has shows
+[ ] plant in lines 2-4, same object in payoff [ ] twist at 60-80 % [ ] every vehicle/machine/building in "models" [ ] roman on every word
+<!-- /packet -->
+
+<!-- packet:sz_film -->
+SZ FILM, STRICT (look, rough, mid, final). Same rules as English: catalog modules or a copy of the closest one only;
+ST.track for every moving prop with a grip: 'sides' (box, both hands), 'round' (sack, both hands at
+its widest), 'handle' (one hand); the hand ON the prop: never inside, no gap, no jump to another face; hand on the camera side; ST.sitOn on a real seat, everyone in the place's first 1.5 s
+or walking in, one camera per place (at most 2 cuts, only for a new place or time), things leave containers through
+an opened door (ST.doorGate), the model on screen matches "models", every line's "shows" in frame on its words.
+Indian story = Indian places, clothes and things; screen text Roman Hinglish only.
+<!-- /packet -->
+
+<!-- packet:sz_examples -->
+WORKED EXAMPLE (चोरी niche, 45 s; sources: NPR 2011 "The Theft That Made The Mona Lisa A Masterpiece"; Smithsonian Magazine).
+{"lang": "hi",
+ "lines": [
+  {"id": "l1", "text": "एक मज़दूर मोना लीसा को कोट के नीचे छिपाकर म्यूज़ियम से निकल गया।", "roman": "Ek mazdoor Mona Lisa ko coat ke neeche chhipakar museum se nikal gaya.", "shows": ["handyman", "mona_lisa", "smock"]},
+  {"id": "l2", "text": "उसी ने वहाँ काँच के डिब्बे बनाए थे, इसलिए वह हर दरवाज़ा जानता था।", "roman": "Usi ne wahan kaanch ke dibbe banaaye the, isliye woh har darwaaza jaanta tha.", "shows": ["handyman", "glass_case"]},
+  {"id": "l3", "text": "सुबह उसने तस्वीर को दीवार की चार लोहे की खूँटियों से उतार लिया।", "roman": "Subah usne tasveer ko deewar ki chaar lohe ki khoontiyon se utaar liya.", "shows": ["mona_lisa", "iron_pegs"]},
+  {"id": "l4", "text": "भारी फ्रेम उसने पीछे की सीढ़ियों पर छोड़ दिया।", "roman": "Bhaari frame usne peeche ki seedhiyon par chhod diya.", "shows": ["frame", "stairs"]},
+  {"id": "l5", "text": "पूरे एक दिन तक किसी ने खाली दीवार पर ध्यान ही नहीं दिया।", "roman": "Poore ek din tak kisi ne khaali deewar par dhyaan hi nahin diya.", "shows": ["iron_pegs", "guard"]},
+  {"id": "l6", "text": "दो साल पुलिस ढूँढती रही, तस्वीर उसके कमरे के संदूक में छिपी रही।", "roman": "Do saal police dhoondhti rahi, tasveer uske kamre ke sandook mein chhipi rahi.", "shows": ["trunk", "mona_lisa"]},
+  {"id": "l7", "text": "फिर उसने उसे फ़्लोरेंस में एक कला व्यापारी को बेचना चाहा।", "roman": "Phir usne use Florence mein ek kala vyapaari ko bechna chaaha.", "shows": ["handyman", "dealer"]},
+  {"id": "l8", "text": "व्यापारी ने म्यूज़ियम को खबर दी, और पुलिस उसके होटल पहुँच गई।", "roman": "Vyapaari ne museum ko khabar di, aur police uske hotel pahunch gayi.", "shows": ["dealer", "police"]},
+  {"id": "l9", "text": "लेकिन इस चोरी ने कुछ अजीब कर दिया था।", "roman": "Lekin is chori ne kuch ajeeb kar diya tha.", "shows": ["newspaper"]},
+  {"id": "l10", "text": "अख़बारों ने उसका चेहरा दुनिया भर में छापा, लोग खाली खूँटियाँ देखने आए।", "roman": "Akhbaaron ne uska chehra duniya bhar mein chhaapa, log khaali khoontiyan dekhne aaye.", "shows": ["newspaper", "crowd", "iron_pegs"]},
+  {"id": "l11", "text": "चोरी से पहले वह बस एक तस्वीर थी, चोरी के बाद दुनिया की सबसे मशहूर तस्वीर।", "roman": "Chori se pehle woh bas ek tasveer thi, chori ke baad duniya ki sabse mashhoor tasveer.", "shows": ["mona_lisa", "crowd"]}],
+ "plant": {"line": "l3", "object": "iron_pegs"}, "twist": "l9", "payoff": {"line": "l10", "object": "iron_pegs"},
+ "models": [{"what": "Louvre gallery, 1911", "kind": "museum", "traction": "none", "year": 1911, "region": "France", "module": "build"},
+            {"what": "a steamer trunk", "kind": "trunk", "traction": "none", "year": 1911, "region": "France", "module": "build"}]}
+WHY IT PASSES: Devanagari only in the voice, every line has its Roman "roman" (one Roman word for each word: the captions); line 1 is the object doing the strange thing; every line shows something; the plant
+(खूँटियाँ, l3) comes back in the payoff (l10); the twist (l9) sits in the 60-80 % band; no years or names in the voice.
+<!-- /packet -->
+
+<!-- packet:sz_templates -->
+READY SCRIPT TEMPLATES (Hindi; fill every [slot] in Devanagari; keep the line count; 120-139 words).
+चोरी (HEIST): l1 [चोर] ने [मामूली चीज़] से [इनाम] उड़ा लिया। | l2 वह कौन था / वहाँ पहरा क्यों था | l3-5 योजना, हर पंक्ति
+  में एक दिखने वाला काम (l3 में वह छोटी चीज़ PLANT करो जो उसे पकड़वाएगी) | l6-7 भागना + छिपना | l8 (TWIST) वही छोटी चीज़ लौटती है |
+  l9 पुलिस/मालिक देखते हैं | l10 PAYOFF: plant वाली चीज़ + कीमत।
+ठगी (SCAM): l1 [ठग] ने [जो उसका नहीं था] [शिकार] को बेच दिया। | l2-3 लालच (शिकार ने क्या देखा) | l4-6 ठगी के कदम (l4 में
+  कागज़/चीज़ PLANT) | l7 पैसा हाथ बदलता है | l8 ठग गायब | l9 (TWIST) यह चला क्यों / अगला कौन फँसा | l10-11 PAYOFF वही चीज़।
+जुगाड़ / धंधा (LOOPHOLE): l1 [दुकानदार/कंपनी] ने [पैसा बचाने] के लिए [अजीब काम] किया। | l2-3 नियम या खर्च | l4-6 जुगाड़, कदम दर
+  कदम (l4 में जुगाड़ की चीज़ PLANT) | l7-8 काम कर गया (आँकड़े साइनबोर्ड पर) | l9 (TWIST) जो किसी ने नहीं सोचा | l10 PAYOFF वही चीज़।
+पुरानी तरकीब (OLD TRICK): l1 [आविष्कारक] ने [सादी चीज़] से [मुसीबत] हराई। | l2-3 मुसीबत, दिखाकर | l4-5 नाकाम कोशिश + सादी
+  चीज़ (l4 में PLANT) | l6-8 यह कैसे काम करती है | l9 (TWIST) अनोखा इस्तेमाल / किसने नकल की | l10 PAYOFF वही चीज़, आज भी।
+<!-- /packet -->

@@ -1,0 +1,744 @@
+"""Segment Zero director/judge (1f): Claude directs and judges every SZ step of a video; a stricter free-model judge takes
+over when Claude cannot answer.
+
+Steps (owner 13 Dec; none is ever skipped, one-offs included): script -> look -> rough -> mid -> final, each mapped to the
+stages of sz/ours/tools/sz_rules.py (STEPS). At every step:
+  1. DIRECT: step_brief() gives the maker the step's rules (brains/<who> SZ packets, RULES_PACKET, MISTAKES.md, the models);
+  2. MACHINE: sz_gate.run() runs every machine rule of the step's stages (stagecheck with the hand rules, framecheck, lookcheck
+     ...); the model check (MODEL_FACTS.json: kind, traction, era, region against the script) comes with it. Numbers first:
+     a failing machine row is a named fix, and no model is asked about a film whose machine rows fail;
+  3. JUDGE: Claude answers the step's questions on the stills and on every grip crop (the sz_rules checker packet;
+     `python -m pipeline.director packet <packet.json>` is the SZ_CHECKER_CMD); when Claude cannot answer, the free judge
+     does, stricter: closed yes/no questions, any "unsure" or missing answer = reject (doubt = reject);
+  4. VERDICT: pass / fix (named fixes) / reject, written to qc/<slug>/director_<step>.json for the current film; at most
+     MAX_ROUNDS fix rounds, then reject. may_post() is true only after a passed final for the current film with every
+     earlier step passed: a failed final never posts.
+
+Hands (owner): every hand that holds or touches something rests ON it: no clipping into it, no gap, a real grip, no jumps.
+The machine rules measure it (stagecheck hand-in-prop, hand-gap, grip-place, hand-jump, hidden-hand; round props on their
+mesh); each judge answers every grip crop with one closed word (ok, inside, gap, odd, jump) and code turns every non-ok
+into a blocking fix, so the judge does not decide how serious a hand problem is.
+
+Stable verdicts: the machine part is deterministic (fixes sorted); a model's severity for a hand, grip or held-prop finding
+is overridden (always blocking); the same input judged again keeps the stricter verdict and the union of the fixes.
+
+The deterministic core (machine_verdict, model_check, combine) needs no model, so the golden tests run offline.
+Reel frames are for measuring only (rule 11): a judge sees the episode's own stills and the pack's look_pack, never a reel.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"
+BRAINS = KIT / "brains"
+OURS = ROOT / "sz" / "ours"
+FACTS = OURS / "MODEL_FACTS.json"
+MISTAKES = OURS / "MISTAKES.md"
+PACK_VISUAL = ROOT / "sz" / "pack" / "plugin" / "skills" / "sz-visual"
+CHECKLIST = PACK_VISUAL / "references" / "notes-checklist.md"
+LOOK_PACK = PACK_VISUAL / "look_pack"
+
+STEPS = {  # SZ step -> sz_rules stages it covers, in the pack's order
+    "script": ("story", "voice"),
+    "look": ("look",),
+    "rough": ("animatic",),
+    "mid": ("hook",),
+    "final": ("sound", "final", "publish"),
+}
+ORDER = tuple(STEPS)
+CHECKER_STAGE = {"rough": "animatic", "mid": "hook", "final": "final"}   # steps whose judge answers the sz_rules checker packet
+VERDICTS = ("pass", "fix", "reject")
+MAX_ROUNDS = 3
+REJECT_AT = {"claude": 30, "free": 12}   # more named problems than this in one step = make the step again, not repair it
+YEAR_SLACK = 5                          # a model's era may miss the story year by this much
+JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
+HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
+HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
+YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
+
+PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
+
+
+def findings_log() -> Path:
+    """Runtime findings of kinds MISTAKES.md does not list yet (bot state; curated into MISTAKES.md). SZ_FINDINGS_LOG moves it (tests)."""
+    return Path(os.environ.get("SZ_FINDINGS_LOG") or ROOT / "data" / "sz_findings.jsonl")
+
+
+# ───────────────────────── text the director and the judges read ─────────────────────────
+def packets(who: str) -> dict:
+    """The <!-- packet:x --> blocks of brains/<who>/SKILL.md (who: claude-en, claude-hi, free-en, free-hi, director)."""
+    return dict(PACKET.findall((BRAINS / who / "SKILL.md").read_text(encoding="utf-8")))
+
+
+def brain_of(lang: str, claude: bool) -> str:
+    return f"{'claude' if claude else 'free'}-{'hi' if lang == 'hi' else 'en'}"
+
+
+def mistakes_packet() -> str:
+    """MISTAKES.md (curated, one line per kind) + findings of new kinds logged by earlier runs. Read at the start of every video."""
+    text = MISTAKES.read_text(encoding="utf-8")
+    new = []
+    if findings_log().exists():
+        for line in findings_log().read_text(encoding="utf-8").splitlines():
+            try:
+                j = json.loads(line)
+            except ValueError:
+                continue
+            new.append(f"- NEW {j.get('kind')} | what: {str(j.get('what', ''))[:160]} | where: {j.get('episode')} {j.get('step')} | fix: {str(j.get('fix', ''))[:120]}")
+    return text + ("\n\n## New kinds from earlier runs (not curated yet)\n" + "\n".join(new[-30:]) if new else "")
+
+
+def known_kinds() -> set[str]:
+    """The kind keys MISTAKES.md lists (`kind:` field)."""
+    return set(re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")))
+
+
+def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None) -> str:
+    """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
+    mistakes log and the models the script needs."""
+    if step not in STEPS:
+        raise ValueError(f"unknown step {step}")
+    p = packets(brain_of(lang, claude))
+    keys = ["sz_steps", "sz_script" if step == "script" else "sz_film"] + (["sz_examples", "sz_templates"] if step == "script" and not claude else [])
+    parts = [p[k].strip() for k in keys if k in p]
+    from pipeline import sz_gate  # the rules packet lives with the gate
+
+    parts.append(sz_gate.rules_packet(lang))
+    parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + mistakes_packet())
+    if needs:
+        parts.append("MODELS THE SCRIPT NEEDS (type, traction, era, region; the picture must match):\n" + json.dumps(needs, ensure_ascii=False, indent=1))
+    return "\n\n".join(parts)
+
+
+# ───────────────────────── model facts: does each model match the story? ─────────────────────────
+def facts() -> dict:
+    return json.loads(FACTS.read_text(encoding="utf-8"))["modules"]
+
+
+def modules_of(ep: Path) -> list[str]:
+    """Module ids the film really uses: its imports (static and dynamic), followed from film.js through every imported file under
+    props/ or sets/ (./props/express.js -> express, ./props/mail_van.js -> mail_van). Engine copies the film never imports do not count."""
+    ep = Path(ep).resolve()
+    out, todo, seen = [], [ep / "film.js"], set()
+    while todo:
+        f = todo.pop(0)
+        if f in seen or not f.exists():
+            continue
+        seen.add(f)
+        for m in re.finditer(r"""(?:from\s*|import\s*\(\s*)['"](\.{1,2}/[^'"]+?\.js)['"]""", f.read_text(encoding="utf-8")):
+            dep = (f.parent / m.group(1)).resolve()
+            if dep.parent.name in ("props", "sets"):
+                if dep.stem not in out:
+                    out.append(dep.stem)
+                todo.append(dep)
+    return out
+
+
+def story_years(ep: Path) -> list[int]:
+    """Years the story names (the voice lines, design.md, the episode meta): when it happens."""
+    ep = Path(ep)
+    text = ""
+    for f in ("lines.json", "design.md", "meta.json"):
+        if (ep / f).exists():
+            text += " " + (ep / f).read_text(encoding="utf-8")
+    return sorted({int(y) for y in YEAR.findall(text)})
+
+
+def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None) -> list[dict]:
+    """Each need {what, kind, traction?, year?, region?, module?} against the module the film uses for it, and every dated model
+    the film uses against the story's years. A need with no module, a module with no facts row, a fact that differs (diesel vs
+    steam, UK vs US) or an era that misses the story year (an 1880s engine in 1963) is a named fix."""
+    table = facts() if table is None else table
+    out = []
+    if needs is None:
+        out.append({"kind": "model:no-needs", "what": "lines.json declares no \"models\" (what each vehicle, machine and building must be: kind, traction, era, region)",
+                    "where": "lines.json", "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script"})
+    used = set()
+    for n in needs or []:
+        mod = n.get("module") or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
+        if not mod or mod == "build":
+            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')})", "where": "film.js",
+                        "fix": "build it: copy the closest catalog module (sz-visual CATALOG.md) and model the real thing from photos"})
+            continue
+        used.add(mod)
+        f = table.get(mod)
+        if f is None:
+            out.append({"kind": "model:no-facts", "what": f"module {mod} has no facts row", "where": "sz/ours/MODEL_FACTS.json",
+                        "fix": f"add {mod} (kind, traction, era, region) from its header so the director can check it"})
+            continue
+        bad = []
+        for key in ("kind", "traction", "region"):
+            if n.get(key) and f.get(key) and str(n[key]).lower() != str(f[key]).lower() and not (key == "region" and f[key] == "any"):
+                bad.append(f"{key} {f[key]} (needs {n[key]})")
+        year, era = n.get("year"), f.get("era")
+        if year and era and not (era[0] - YEAR_SLACK <= int(year) <= era[1] + YEAR_SLACK):
+            bad.append(f"era {era[0]}-{era[1]} (needs {year})")
+        if bad:
+            out.append({"kind": "model:mismatch", "what": f"{mod} ({f.get('what', '')}) is the wrong {f.get('kind', 'model')} for {n.get('what')}: " + ", ".join(bad),
+                        "where": f"film.js module {mod}",
+                        "fix": re.sub(r"\s+", " ", f"build the right one: a {n.get('traction', '')} {n.get('kind')} of {n.get('region', '')} {n.get('year', '')}").strip()
+                        + f" (copy the closest module, {f.get('copy_for', mod)}, and model it from real photos)"})
+    for mod in modules:   # every dated model the film uses must fit the story's years, declared or not
+        f = table.get(mod)
+        if mod in used or not f or not f.get("era") or not years:
+            continue
+        lo, hi = f["era"]
+        if not any(lo - YEAR_SLACK <= y <= hi + YEAR_SLACK for y in years):
+            out.append({"kind": "model:era", "what": f"{mod} is a {f.get('what', f.get('kind'))} ({f.get('traction', '')}, {lo}-{hi}, {f.get('region', '')}) in a story set in {', '.join(map(str, years))}: the wrong {f.get('kind', 'model')} for its time",
+                        "where": f"film.js module {mod}",
+                        "fix": f"build the {f.get('kind', 'model')} the sources name for {years[0]} (its traction and region too; copy {f.get('copy_for', mod)}) and declare it in lines.json \"models\""})
+    return out
+
+
+# ───────────────────────── the deterministic verdict ─────────────────────────
+def _stagecheck_fixes(sc: dict | None) -> list[dict]:
+    """stagecheck findings grouped by rule: one named fix per kind, with its count and first time."""
+    groups: dict[str, list] = {}
+    for f in (sc or {}).get("findings", []):
+        groups.setdefault(f.get("rule", "?"), []).append(f)
+    out = []
+    for rule, fs in groups.items():
+        first = min(fs, key=lambda f: (float(f.get("t") or 0), str(f.get("who", ""))))
+        out.append({"kind": f"stagecheck:{rule}", "count": len(fs), "where": f"{first.get('t', '?')} s {first.get('who', '')}".strip(),
+                    "what": f"{rule} x{len(fs)}", "fix": re.sub(r"\s+", " ", first.get("msg", ""))[:240]})
+    return out
+
+
+def _sorted(fixes: list[dict]) -> list[dict]:
+    return sorted(fixes, key=lambda f: (str(f.get("kind", "")), str(f.get("where", "")), str(f.get("what", ""))))
+
+
+def machine_verdict(ev: dict, strict: bool = False) -> dict:
+    """Numbers first. ev = {step, round?, done_steps, rules: [sz_rules rows], stagecheck: {findings}, needs, modules, years}.
+    strict = the free judge's rules: missing evidence is doubt, and doubt = reject. Deterministic: same ev, same JSON."""
+    step = ev["step"]
+    fixes, doubts = [], []
+    skipped = [s for s in ORDER[: ORDER.index(step)] if s not in (ev.get("done_steps") or [])]
+    for s in skipped:
+        fixes.append({"kind": "step:skipped", "what": f"SZ step '{s}' was skipped (no director pass on record)", "where": "process",
+                      "fix": f"go back and walk step '{s}' with its director check; no step is ever skipped (rule 20)"})
+    stages = {st for s in ORDER[: ORDER.index(step) + 1] for st in STEPS[s]}
+    rows = [r for r in ev.get("rules") or [] if r.get("stage") in stages and r.get("rule") != "independent checker"]
+    for r in rows:
+        if not r.get("ok"):
+            fixes.append({"kind": f"rule:{r.get('rule')}", "what": f"[{r.get('stage')}] {r.get('rule')}: {r.get('detail', '')}"[:300],
+                          "where": r.get("evidence") or r.get("stage"), "fix": str(r.get("detail", ""))[:240]})
+    if not rows:
+        doubts.append("no machine rows for this step (sz_rules did not run)")
+    if step in ("rough", "mid", "final"):
+        if ev.get("stagecheck") is None:
+            doubts.append("no stagecheck result")
+        fixes += _stagecheck_fixes(ev.get("stagecheck"))
+    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"))
+    if strict:
+        fixes += [{"kind": "doubt", "what": d, "where": "evidence", "fix": "produce the evidence, then judge again"} for d in doubts]
+    fixes = _sorted(fixes)
+    n = sum(int(f.get("count", 1)) for f in fixes)
+    reject = bool(skipped) or n > REJECT_AT["free" if strict else "claude"] or (strict and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= MAX_ROUNDS)
+    verdict = "pass" if not fixes else "reject" if reject else "fix"
+    return {"verdict": verdict, "fixes": fixes, "problems": n, "doubts": doubts, "skipped": skipped, "strict": strict}
+
+
+def worst(*verdicts: str) -> str:
+    return max(verdicts, key=VERDICTS.index)
+
+
+def blocking(f) -> bool:
+    """A judge finding is blocking unless marked a note; a hand, grip or held-prop finding is ALWAYS blocking (the owner's hands
+    rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand)."""
+    if not isinstance(f, dict):
+        return True
+    return str(f.get("severity", "blocking")).lower() != "note" or bool(HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"))
+
+
+def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
+    """Each grip crop's closed answer -> fixes: any word but "ok" is blocking; a missing or unknown answer is "unsure"
+    (strict: doubt; Claude: a fix, since nobody vouched for that hand)."""
+    out = []
+    answers = answers or {}
+    for g in grips or []:
+        gid = g.get("id")
+        a = str(answers.get(gid, "unsure")).strip().lower()
+        a = a if a in HAND_WORDS else "unsure"
+        if a == "ok":
+            continue
+        where = f"{g.get('t')} s {g.get('prop', '')} ({g.get('moment', '')}, {', '.join(g.get('hands') or [])})".strip()
+        if a == "unsure":
+            out.append({"kind": "doubt" if strict else "hands:unanswered", "what": f"grip {gid}: the judge did not say whether this hand holds the prop like a person",
+                        "where": where, "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"})
+        else:
+            out.append({"kind": f"hands:{a}", "what": f"grip {gid}: " + {"inside": "the hand clips into the prop", "gap": "a gap between the hand and the prop",
+                                                                         "odd": "a grip no real person would use", "jump": "the hand jumps to another place on the prop"}[a],
+                        "where": where, "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"})
+    return out
+
+
+def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, grips: list | None = None) -> dict:
+    """The model can only add problems, never clear a machine one. Strict (free judge): every "unsure" or missing answer
+    is doubt -> reject; every "no" is a fix. Hands: per grip crop, mapped by code (hand_fixes)."""
+    out = dict(machine)
+    if model is None:   # nobody looked at the pictures: never a pass
+        out["verdict"] = "reject" if strict or machine["verdict"] == "reject" else worst(machine["verdict"], "fix")
+        out["fixes"] = machine["fixes"] + [{"kind": "judge:none", "what": "no judge answered (Claude and the free models failed)", "where": "judge",
+                                             "fix": "run the step's judge again when a model answers"}]
+        return out
+    mv = str(model.get("verdict", "")).lower()
+    extra = [f if isinstance(f, dict) else {"what": str(f)} for f in model.get("fixes") or []]
+    extra = [{"kind": f.get("kind", "judge"), "what": f.get("what", ""), "where": f.get("where", f.get("time", "")), "fix": f.get("fix", "")} for f in extra]
+    hands = hand_fixes(grips, model.get("hands"), strict)
+    extra += [f for f in hands if f["kind"] != "doubt"]
+    doubt = [f for f in hands if f["kind"] == "doubt"]
+    if strict:
+        ans = model.get("answers") or {}
+        qs = model.get("_questions") or []
+        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() not in ("yes", "no")]
+        noes = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() == "no"]
+        extra += [{"kind": "judge:no", "what": q, "where": "free judge", "fix": "fix what the question names"} for q in noes]
+        if unsure or doubt or mv not in VERDICTS:
+            extra.append({"kind": "doubt", "what": f"free judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)" + (" and no verdict" if mv not in VERDICTS else ""),
+                          "where": "free judge", "fix": "doubt = reject: make the problem visible or remove it"})
+            mv = "reject"
+        elif noes or hands:
+            mv = worst(mv, "fix")
+    elif mv not in VERDICTS:
+        mv = "fix"
+        extra.append({"kind": "judge:unclear", "what": "the judge gave no pass/fix/reject", "where": "judge", "fix": "judge again"})
+    if mv == "pass" and extra:
+        mv = "fix"
+    out["fixes"] = machine["fixes"] + _sorted(extra)
+    v = worst(machine["verdict"], mv)
+    if v == "fix" and round_ >= MAX_ROUNDS:
+        v = "reject"
+    out["verdict"] = v
+    return out
+
+
+def stable(result: dict, key: str, store: Path | dict | None) -> dict:
+    """Same input judged twice -> the same verdict: the stricter of every verdict recorded for this input, and the union of
+    their fixes. store: a JSONL file (qc/<slug>/director_<step>_answers.jsonl) or a dict (tests); None = no memory."""
+    if store is None:
+        return result
+    if isinstance(store, dict):
+        prior = list(store.get(key, []))
+        store.setdefault(key, []).append({"verdict": result["verdict"], "fixes": result["fixes"]})
+    else:
+        prior = []
+        if Path(store).exists():
+            for line in Path(store).read_text(encoding="utf-8").splitlines():
+                try:
+                    j = json.loads(line)
+                except ValueError:
+                    continue
+                if j.get("key") == key:
+                    prior.append(j)
+        Path(store).parent.mkdir(parents=True, exist_ok=True)
+        with Path(store).open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"key": key, "verdict": result["verdict"], "fixes": result["fixes"]}, ensure_ascii=False) + "\n")
+    if not prior:
+        return result
+    out = dict(result)
+    out["verdict"] = worst(result["verdict"], *[p["verdict"] for p in prior])
+    seen, fixes = set(), []
+    for f in list(result["fixes"]) + [f for p in prior for f in p.get("fixes", [])]:
+        k = (f.get("kind"), f.get("what"))
+        if k not in seen:
+            seen.add(k)
+            fixes.append(f)
+    out["fixes"] = _sorted(fixes)
+    if out["fixes"] and out["verdict"] == "pass":
+        out["verdict"] = "fix"
+    out["stable"] = {"key": key, "judged": len(prior) + 1, "verdicts": [p["verdict"] for p in prior] + [result["verdict"]]}
+    return out
+
+
+# ───────────────────────── the judges (model calls; injected in tests) ─────────────────────────
+QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no or unsure; numbers come from the machine
+    "Is every person who is at this place visible from the first second of the place, or seen walking in (nobody appears after a cut)?",
+    "Is every carried thing in a hand or resting on a surface in every image (nothing floats, nothing vanishes from a hand)?",
+    "Does every sitting person sit on a real seat (chair, stool, bench, crate, sack)?",
+    "Does every vehicle, machine and building look like what the script's MODELS list says (type, traction, era, region)?",
+    "Does every sentence have the thing it names in the frame while it is said?",
+    "Is everything important inside 10-90 % of the width and out of the caption band (62-76 % of the height)?",
+    "Is the light and colour like the look frame (not flat, not milky, not burnt)?",
+    "Does no body or prop pass through a wall, a closed door, a vehicle or a table?",
+]
+
+
+def grips_of(packet: dict) -> list[dict]:
+    """The packet's grip crops with stable ids g01, g02 ... (the order sz_rules wrote them in)."""
+    return [{**g, "id": g.get("id") or f"g{j + 1:02d}"} for j, g in enumerate(packet.get("grips") or [])]
+
+
+def judge_prompt(packet: dict, strict: bool) -> str:
+    """The judge's whole instruction: the director packet (Claude or strict free), the step block, the mistakes log, the
+    owner's-eye checklist (pack, Claude only) and the packet (stills, grips, sentences, needs, machine verdict). Fixed part
+    capped at JUDGE_BRIEF_CAP."""
+    d = packets("director")
+    head = d["judge_free" if strict else "judge_claude"].strip()
+    fixed = "\n\n".join([head, d.get(f"step_{packet.get('step')}", "").strip(), "MISTAKES (read first):\n" + mistakes_packet()])
+    if not strict and CHECKLIST.exists():   # the checklist fills what is left of the cap
+        room = JUDGE_BRIEF_CAP - len(fixed) - 60
+        fixed += "\n\nOWNER'S-EYE CHECKLIST (sz-visual notes-checklist.md):\n" + CHECKLIST.read_text(encoding="utf-8")[: max(0, room)]
+    fixed = fixed[:JUDGE_BRIEF_CAP]
+    qs = QUESTIONS_FREE if strict else packet.get("questions") or []
+    grips = grips_of(packet)
+    body = {k: packet.get(k) for k in ("episode", "step", "stage", "film_sha", "lines", "needs", "machine", "files", "style_refs")}
+    body["grips"] = [{k: g.get(k) for k in ("id", "file", "t", "prop", "moment", "hands")} for g in grips]
+    hands = ("\n\nHANDS: for EVERY grip in PACKET.grips open its crop and answer with ONE word: ok (the hand rests on the prop the way a "
+             "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
+             "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
+    tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
+            "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
+            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
+            "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"findings\": [{\"severity\": \"blocking|note\", \"time\": \"...\", \"what\": \"...\", \"fix\": \"...\"}], "
+            "\"fixes\": [{\"what\": \"...\", \"where\": \"...\", \"fix\": \"...\"}]}")
+    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + hands
+            + "\n\nPACKET:\n" + json.dumps(body, ensure_ascii=False, indent=1) + tail)
+
+
+def ask_claude(prompt: str, files: list[str], cwd: str | None = None) -> str:
+    """Claude with the Read tool on the listed images. No silent fallback: brain.call_claude raises when Claude cannot answer,
+    and an answer that came from a text-only free model (it saw no image) is refused here."""
+    from pipeline import brain
+
+    if brain.USED.get("limit"):
+        raise RuntimeError(f"Claude usage limit this run: {brain.USED['limit']}")
+    free0 = brain.USED.get("free", 0)
+    out = brain.call_claude(prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files), tools="Read", max_turns=30, cwd=cwd)
+    if brain.USED.get("free", 0) > free0:
+        raise RuntimeError("Claude was unavailable; a text-only model answered without seeing the images")
+    return out
+
+
+def ask_free(prompt: str, files: list[str]) -> str:
+    """A free vision model through FreeLLMAPI (the images go in the message, at most 8: the grip sheet first)."""
+    from pipeline import freellm
+    from pipeline.common import load_config
+
+    cfg = load_config()
+    if not freellm.configured(cfg):
+        raise RuntimeError("FreeLLMAPI is not configured")
+    content = [{"type": "text", "text": prompt}] + [
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(Path(f).read_bytes()).decode()}} for f in files[:8] if Path(f).exists()
+    ]
+    return freellm.chat(cfg, [{"role": "user", "content": content}], freellm.Budget(cfg))
+
+
+def _json(text: str | None) -> dict | None:
+    m = re.search(r"\{.*\}", text or "", re.DOTALL)
+    try:
+        v = json.loads(m.group(0)) if m else None
+    except ValueError:
+        return None
+    return v if isinstance(v, dict) else None
+
+
+def input_key(packet: dict) -> str:
+    """What the judge saw, as one hash: the film, the step, the stills and crops, the machine fixes."""
+    core = {k: packet.get(k) for k in ("film_sha", "step", "stage")}
+    core["files"] = [Path(f).name for f in packet.get("files") or []]
+    core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
+    core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
+    return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+
+
+def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_: int = 0, store: Path | dict | None = None) -> dict:
+    """Claude first; when Claude cannot answer (error, no JSON, an answer for another film) the strict free judge. The
+    verdict names who judged; store keeps every verdict on this input (stable()). -> combine() result + {"judge", "answer"}."""
+    files = list(packet.get("files") or []) + list(packet.get("style_refs") or [])
+    grips = grips_of(packet)
+    result = None
+    for who, call, strict in (("claude", claude, False), ("free-strict", free, True)):
+        if call is None:
+            continue
+        try:
+            v = _json(call(judge_prompt(packet, strict), files))
+        except Exception as e:  # noqa: BLE001 - any failure of a judge hands over to the next one
+            v, err = None, str(e)[:200]
+        else:
+            err = None if v else "no JSON answer"
+        if v and v.get("film_sha") not in (None, packet.get("film_sha")):
+            v, err = None, f"answer is for film {v.get('film_sha')}, not {packet.get('film_sha')}"
+        if v:
+            if strict:
+                v["_questions"] = QUESTIONS_FREE
+                m2 = machine_verdict(packet["ev"], strict=True) if packet.get("ev") else dict(machine, strict=True)
+            else:
+                m2 = machine
+                if "verdict" not in v and "pass" in v:   # a plain sz_rules checker answer
+                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f)] else "fix"
+                v["fixes"] = list(v.get("fixes") or []) + [
+                    {"kind": "judge:blocking", "what": f.get("what", ""), "where": f.get("time", ""), "fix": f.get("fix", "")}
+                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f)]
+            result = combine(m2, v, strict, round_, grips)
+            result.update(judge=who, answer={k: val for k, val in v.items() if not k.startswith("_")})
+            break
+        packet.setdefault("judge_errors", []).append(f"{who}: {err}")
+    if result is None:
+        result = combine(machine_verdict(packet["ev"], strict=True) if packet.get("ev") else machine, None, True, round_)
+        result.update(judge="none", errors=packet.get("judge_errors", []))
+    return stable(result, input_key(packet), store)
+
+
+# ───────────────────────── episode files: evidence, records, posting ─────────────────────────
+def _rules_mod():
+    spec = importlib.util.spec_from_file_location("sz_rules", OURS / "tools" / "sz_rules.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def film_sha(ep: Path) -> str:
+    """sz_rules.film_sha: one hash of everything that makes the picture."""
+    return _rules_mod().film_sha(Path(ep))
+
+
+def qc_dir(ep: Path) -> Path:
+    return Path(ep).resolve().parents[1] / "qc" / Path(ep).name
+
+
+def record_path(ep: Path, step: str) -> Path:
+    return qc_dir(ep) / f"director_{step}.json"
+
+
+def record(ep: Path, step: str) -> dict | None:
+    try:
+        return json.loads(record_path(ep, step).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def done_steps(ep: Path) -> list[str]:
+    """Steps with a director pass on record (a later fix re-opens the current step; the record of the walk stays)."""
+    return [s for s in ORDER if (record(ep, s) or {}).get("verdict") == "pass"]
+
+
+def needs_of(ep: Path) -> list | None:
+    j = json.loads((Path(ep) / "lines.json").read_text(encoding="utf-8")) if (Path(ep) / "lines.json").exists() else {}
+    return j.get("models") if isinstance(j, dict) else None
+
+
+def start_video(ep: Path) -> dict:
+    """Start of every video: the mistakes log is read (its hash is recorded; the script step needs this record)."""
+    qc = qc_dir(ep)
+    qc.mkdir(parents=True, exist_ok=True)
+    rec = {"mistakes_sha": hashlib.sha256(mistakes_packet().encode("utf-8")).hexdigest()[:16], "kinds": sorted(known_kinds())}
+    (qc / "director_start.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    return rec
+
+
+def evidence(ep: Path, step: str, rows: list, round_: int = 0) -> dict:
+    """Everything the verdict reads, from the episode's files (rows = the sz_rules report rows of this run)."""
+    ep = Path(ep)
+    qc = qc_dir(ep)
+    sc = None
+    if step in ("rough", "mid", "final") and (qc / "stagecheck.json").exists():
+        sc = json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))
+        sc = {"findings": sc.get("findings", []), "cuts": sc.get("cuts", [])}
+    ev = {"step": step, "round": round_, "done_steps": done_steps(ep), "rules": rows, "stagecheck": sc,
+          "needs": needs_of(ep), "modules": modules_of(ep), "years": story_years(ep)}
+    if not (qc / "director_start.json").exists():
+        ev["rules"] = list(rows) + [{"stage": "story", "rule": "mistakes read", "ok": False,
+                                     "detail": "MISTAKES.md was not read at the start of this video (director.start_video)", "evidence": "sz/ours/MISTAKES.md"}]
+    return ev
+
+
+def write_record(ep: Path, step: str, result: dict, film: str) -> Path:
+    p = record_path(ep, step)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(dict(result, step=step, film_sha=film), ensure_ascii=False, indent=1), encoding="utf-8")
+    return p
+
+
+def passed_upto(ep: Path, step: str) -> tuple[bool, str]:
+    """Every step up to `step` passed, the last of them for the current film (Gate B for a render = upto 'mid')."""
+    missing = [s for s in ORDER[: ORDER.index(step) + 1] if s not in done_steps(ep)]
+    if missing:
+        return False, f"director: steps without a pass: {missing}"
+    last = record(ep, step) or {}
+    film = film_sha(ep)
+    if last.get("film_sha") != film:
+        return False, f"director: the {step} pass is for film {last.get('film_sha')}, the episode is {film}"
+    return True, f"director: {', '.join(ORDER[: ORDER.index(step) + 1])} passed"
+
+
+def may_post(ep: Path) -> tuple[bool, str]:
+    """A failed final never posts: a passed final for the current film, and a passed record for every step."""
+    fin = record(ep, "final")
+    if fin is None:
+        return False, "no director verdict for the final"
+    if fin.get("verdict") != "pass":
+        return False, f"final verdict {fin.get('verdict')}: " + "; ".join(f.get("what", "") for f in fin.get("fixes", [])[:3])
+    return passed_upto(ep, "final")
+
+
+def stamp(ep: Path) -> dict:
+    """The director's record for the release's meta.json (the post job has only final.mp4 + meta.json)."""
+    ok, why = may_post(ep)
+    return {"may_post": ok, "why": why, "film_sha": film_sha(ep),
+            "steps": {s: {k: (record(ep, s) or {}).get(k) for k in ("verdict", "film_sha", "judge", "round")} for s in ORDER}}
+
+
+def post_allowed(meta: dict) -> tuple[bool, str]:
+    """publish.py: a Segment Zero video (meta engine 'sz') posts only with the director's passed final for its film."""
+    if meta.get("engine") != "sz":
+        return True, "not a Segment Zero video"
+    d = meta.get("sz_director") or {}
+    steps = d.get("steps") or {}
+    bad = [s for s in ORDER if (steps.get(s) or {}).get("verdict") != "pass"]
+    if bad:
+        return False, f"director: no pass for {bad}"
+    if (steps.get("final") or {}).get("film_sha") != d.get("film_sha"):
+        return False, "director: the final pass is for another film"
+    return (True, "director: every step passed") if d.get("may_post") else (False, f"director: {d.get('why', 'may_post false')}")
+
+
+def note_findings(ep: Path, step: str, result: dict) -> list[dict]:
+    """Every finding of a kind MISTAKES.md does not list yet goes to the findings log (read with the mistakes log next time)."""
+    known, log = known_kinds(), findings_log()
+    seen = set()
+    if log.exists():
+        seen = {json.loads(x).get("kind") for x in log.read_text(encoding="utf-8").splitlines() if x.strip().startswith("{")}
+    new = [f for f in result.get("fixes", []) if f.get("kind") and f["kind"] not in known and f["kind"] not in seen]
+    if new:
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with log.open("a", encoding="utf-8") as fh:
+            for f in new:
+                fh.write(json.dumps({"kind": f["kind"], "what": f.get("what"), "fix": f.get("fix"), "episode": Path(ep).name, "step": step}, ensure_ascii=False) + "\n")
+    return new
+
+
+def grip_sheet(grips: list, out: Path) -> Path | None:
+    """All grip crops tiled in one image (labelled by order), so a judge limited to a few images still sees every hand."""
+    files = [g["file"] for g in grips if Path(g.get("file", "")).exists()]
+    if not files:
+        return None
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cols = min(4, len(files))
+    args = []
+    for f in files:
+        args += ["-i", f]
+    filt = "".join(f"[{i}]scale=360:240:force_original_aspect_ratio=decrease,pad=360:240:(ow-iw)/2:(oh-ih)/2[v{i}];" for i in range(len(files)))
+    filt += "".join(f"[v{i}]" for i in range(len(files))) + f"xstack=inputs={len(files)}:layout=" + "|".join(
+        f"{(i % cols) * 360}_{(i // cols) * 240}" for i in range(len(files))) + ":fill=black" if len(files) > 1 else "[v0]null"
+    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", filt, "-frames:v", "1", str(out)], capture_output=True, check=False)
+    return out if p.returncode == 0 and out.exists() else None
+
+
+def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
+    """What a judge sees. rough/mid/final: the packet sz_rules review wrote (key stills, strips, every grip crop) when it is for
+    the current film; a tiled grip sheet goes first. look: the look frames. Never a reel frame."""
+    ep = Path(ep)
+    qc = qc_dir(ep)
+    film = film_sha(ep)
+    files, grips, questions = [], [], _rules_mod().QUESTIONS
+    if step in CHECKER_STAGE:
+        pk = qc / f"packet_{CHECKER_STAGE[step]}" / "packet.json"
+        j = json.loads(pk.read_text(encoding="utf-8")) if pk.exists() else {}
+        if j.get("film_sha") == film:
+            files, grips, questions = list(j.get("files") or []), list(j.get("grips") or []), j.get("questions") or questions
+        else:
+            files = [str(p) for p in sorted((qc / "key").glob("*.jpg"))] + ([str(qc / "strip_4fps.jpg")] if (qc / "strip_4fps.jpg").exists() else [])
+            g = qc / "grips" / "grips.json"
+            grips = json.loads(g.read_text(encoding="utf-8")) if g.exists() else []
+        sheet = grip_sheet(grips, qc / f"grip_sheet_{step}.jpg") if grips else None
+        if sheet:
+            files = [str(sheet)] + [f for f in files if f not in {x.get("file") for x in grips}] + [x["file"] for x in grips]
+    elif step == "look":
+        files = [str(p) for p in sorted((ep / "refs").glob("*.jpg"))[:4]]
+    j = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
+    lines = j.get("lines", j) if isinstance(j, dict) else j
+    styles = [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]] if step != "script" else []
+    return {"episode": ep.name, "step": step, "stage": CHECKER_STAGE.get(step), "film_sha": film, "files": files, "grips": grips,
+            "style_refs": styles, "lines": lines, "needs": ev.get("needs"), "questions": questions,
+            "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"][:40]}, "ev": ev}
+
+
+def write_checker(ep: Path, stage: str, result: dict) -> Path:
+    """The director's verdict is the sz_rules independent checker of this film (qc/<slug>/checker_<stage>.json): the gates
+    (Gate B before a render, the final stage) read it. Every fix of a verdict that is not a pass is a blocking finding."""
+    p = qc_dir(ep) / f"checker_{stage}.json"
+    ok = result.get("verdict") == "pass"
+    v = {"film_sha": film_sha(ep), "pass": ok, "verdict": result.get("verdict"), "judge": result.get("judge"),
+         "findings": [] if ok else [{"severity": "blocking", "time": f.get("where", ""), "what": f.get("what", ""), "fix": f.get("fix", "")} for f in result.get("fixes", [])],
+         "source": f"pipeline.director ({result.get('judge')})", "answer": result.get("answer")}
+    if not ok and not v["findings"]:
+        v["findings"] = [{"severity": "blocking", "what": f"director verdict {result.get('verdict')}"}]
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+    return p
+
+
+# ───────────────────────── one step, with its fix rounds ─────────────────────────
+def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None) -> dict:
+    """DIRECT -> MACHINE -> JUDGE -> VERDICT, at most MAX_ROUNDS fix rounds. maker(step, brief, fixes) changes the
+    episode (the bot's writer); runner(ep, stage) -> (ok, report) runs the machine rules (default sz_gate.run)."""
+    ep = Path(ep)
+    if runner is None:
+        from pipeline import sz_gate
+
+        runner = sz_gate.run
+    meta = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
+    lang = str(meta.get("lang", "en")) if isinstance(meta, dict) else "en"
+    result: dict = {}
+    for rnd in range(MAX_ROUNDS + 1):
+        _, rep = runner(ep, STEPS[step][-1])
+        ev = evidence(ep, step, rep.get("rows", []), rnd)
+        machine = machine_verdict(ev)
+        if machine["verdict"] == "pass":   # numbers first: the model judges a film whose machine rows pass
+            result = judge(step_packet(ep, step, ev, machine), machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl")
+        else:
+            result = dict(machine, judge="machine")
+        result["round"] = rnd
+        write_record(ep, step, result, film_sha(ep))
+        if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):
+            write_checker(ep, CHECKER_STAGE[step], result)
+        note_findings(ep, step, result)
+        if result["verdict"] != "fix" or maker is None:
+            return result
+        maker(step, step_brief(step, lang, result.get("judge") == "claude", ev.get("needs")), result["fixes"])
+    return result
+
+
+def main(argv=None) -> int:
+    """`python -m pipeline.director packet <packet.json>`: SZ_CHECKER_CMD for sz_rules review (Claude, then the strict free
+    judge; prints the answer JSON). `... may-post <episode>`: exit 0 only when posting is allowed. `... run <episode> <step>`:
+    one step with its machine rules and judge (no maker: the verdict and its named fixes are written to qc/)."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if len(argv) == 2 and argv[0] == "packet":
+        pk = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+        step = {v: k for k, v in CHECKER_STAGE.items()}.get(pk.get("stage"), "rough")
+        res = judge(dict(pk, step=step), {"verdict": "pass", "fixes": [], "strict": False}, store=Path(argv[1]).with_name("answers.jsonl"))
+        ans = dict(res.get("answer") or {})
+        ans.update(film_sha=pk.get("film_sha"), judge=res["judge"], verdict=res["verdict"], **{"pass": res["verdict"] == "pass"})
+        ans["findings"] = [f for f in ans.get("findings", []) if isinstance(f, dict)] + [
+            {"severity": "blocking", "time": f.get("where", ""), "what": f.get("what", ""), "fix": f.get("fix", "")}
+            for f in res["fixes"] if f.get("kind") != "judge:blocking"]
+        print(json.dumps(ans, ensure_ascii=False))
+        return 0
+    if len(argv) == 2 and argv[0] == "may-post":
+        ok, why = may_post(Path(argv[1]))
+        print(why)
+        return 0 if ok else 1
+    if len(argv) == 3 and argv[0] == "run" and argv[2] in STEPS:
+        if argv[2] == "script":
+            start_video(Path(argv[1]))
+        res = run_step(Path(argv[1]), argv[2])
+        print(json.dumps({k: res.get(k) for k in ("verdict", "judge", "round", "fixes")}, ensure_ascii=False, indent=1))
+        return 0 if res["verdict"] == "pass" else 1
+    print(main.__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

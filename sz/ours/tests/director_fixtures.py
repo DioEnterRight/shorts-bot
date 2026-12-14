@@ -1,0 +1,76 @@
+"""Build the director's golden fixtures (tests/fixtures/director/*.json) from real evidence; run from the repo root.
+
+train_robbery.json (BAD: every judge must reject it, with named fixes): the 2026-12-13 one-off as it is in sz/ws/episodes/train-robbery
+  rows = sz_rules story + voice (run 2026-12-14 on the episode) + animatic, sound, final, publish (the 2026-12-13 run, proof logs; the
+  'staging + proofs' row carries the 2026-12-14 stagecheck line); stagecheck = 2026-12-14 run with the hand rules (round sacks, hand-jump);
+  needs = what lines.json declares (nothing); years = what the story names (1963); modules = what film.js imports (props/express.js).
+green_rough.json (GOOD: it passes when the judge sees nothing wrong): the green test episode through the animatic stage
+  (sz/ours/tests/green_episode.sh, 2026-12-14): rows = qc/green-test/rules.json, stagecheck = its stagecheck.json, grips = its grip crops
+  (file names only), checker_r3 = the real round-3 checker answer (2026-12-13, parcel read as unheld: a hand finding).
+
+    python sz/ours/tests/director_fixtures.py
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from pipeline import director
+
+LOCAL = Path("C:/Users/Asus/shorts-bot-local/proof")
+OLD, NEW = LOCAL / "2026-12-13_szrules", LOCAL / "2026-12-14_director1f"
+WS = ROOT / "sz" / "ws"
+OUT = ROOT / "tests" / "fixtures" / "director"
+
+
+def log_rows(path: Path) -> list[dict]:
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^(ok  |FAIL) (\w+)\s+(.+?)\s{2,}(.*?)(?:\s+\[(.+)\])?$", line)
+        if m:
+            rows.append({"stage": m.group(2), "rule": m.group(3).strip(), "ok": m.group(1) == "ok  ", "detail": m.group(4).strip()[:300], "evidence": m.group(5) or ""})
+    return rows
+
+
+def slim_sc(sc: dict) -> dict:
+    return {"findings": [{"rule": f.get("rule"), "t": f.get("t"), "who": f.get("who"), "msg": re.sub(r"\s+", " ", f.get("msg", ""))[:200]} for f in sc["findings"]],
+            "cuts": sc.get("cuts", [])}
+
+
+def train():
+    ep = WS / "episodes" / "train-robbery"
+    sc = json.loads((NEW / "train" / "stagecheck.json").read_text(encoding="utf-8"))
+    line = [x for x in (NEW / "train" / "stagecheck.log").read_text(encoding="utf-8").splitlines() if x.startswith("STAGECHECK")][-1]
+    anim = log_rows(OLD / "train" / "rules_animatic.log")
+    for r in anim:
+        if r["rule"] == "staging + proofs":
+            r["detail"] = line
+    rows = (json.loads((NEW / "train" / "rules_story.json").read_text(encoding="utf-8"))["rows"]
+            + json.loads((NEW / "train" / "rules_voice.json").read_text(encoding="utf-8"))["rows"] + anim
+            + log_rows(OLD / "train" / "rules_sound_final_publish.txt"))
+    return {"about": __doc__.split("\n\n")[1].split("green_rough.json")[0].strip(), "step": "final", "round": 0, "done_steps": [],
+            "rules": rows, "stagecheck": slim_sc(sc), "needs": director.needs_of(ep), "modules": director.modules_of(ep), "years": director.story_years(ep)}
+
+
+def green():
+    ep = WS / "episodes" / "green-test"
+    qc = WS / "qc" / "green-test"
+    grips = json.loads((qc / "grips" / "grips.json").read_text(encoding="utf-8"))
+    return {"about": "green test episode, rough step (good fixture): " + __doc__.split("green_rough.json")[1].split("\n\n")[0].strip(),
+            "step": "rough", "round": 0, "done_steps": ["script", "look"],
+            "rules": json.loads((qc / "rules.json").read_text(encoding="utf-8"))["rows"],
+            "stagecheck": slim_sc(json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))),
+            "needs": director.needs_of(ep), "modules": director.modules_of(ep), "years": director.story_years(ep),
+            "grips": [{**{k: g[k] for k in ("t", "prop", "moment", "hands")}, "file": Path(g["file"]).name} for g in grips],
+            "checker_r3": json.loads((OLD / "green" / "verdict_animatic_r3.json").read_text(encoding="utf-8"))}
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, fn in (("train_robbery.json", train), ("green_rough.json", green)):
+        d = fn()
+        (OUT / name).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(name, len(d["rules"]), "rows,", len(d["stagecheck"]["findings"]), "stagecheck findings,", d["modules"], d["years"], d["needs"])

@@ -267,3 +267,27 @@ def test_a_verdict_names_its_packet_and_the_gate_opens_up_to_the_hook_lock(tmp_p
     assert f"film {R.film_sha(ep)}" in R.status_get(ep, "Animatic") and "verdict file" in R.status_get(ep, "Animatic")
     ok, why = R.gate_b_ok(ep)
     assert not ok and "hook must pass" in why and "animatic" not in why  # the animatic gate is open: next is the hook render and Gate B
+
+
+def test_hindi_captions_are_roman(tmp_path):
+    """Hindi: the voice stays Devanagari in timeline.json (the checks read `w`), each word carries its Roman `roman`
+    (vo_edge.py from the line's "roman"), and the film swaps it in before the pack's captions are made (lib/roman.js)."""
+    import subprocess
+
+    import pytest
+
+    vspec = importlib.util.spec_from_file_location("vo_edge", ROOT / "sz" / "ours" / "tools" / "vo_edge.py")
+    vo = importlib.util.module_from_spec(vspec)
+    vspec.loader.exec_module(vo)
+    assert vo.roman_of({"id": "l1", "text": "x"}, ["एक"]) is None
+    assert vo.roman_of({"id": "l1", "roman": "Ek mazdoor"}, ["एक", "मज़दूर"]) == ["Ek", "mazdoor"]
+    with pytest.raises(SystemExit):
+        vo.roman_of({"id": "l1", "roman": "Ek"}, ["एक", "मज़दूर"])   # one Roman word for each word, or the captions drift
+    js = tmp_path / "t.mjs"
+    js.write_text(f"import {{ romanCaptions }} from '{(ROOT / 'sz' / 'ours' / 'lib' / 'roman.js').as_uri()}';\n"
+                  "const L = { WORDS: [{ w: 'एक', roman: 'Ek' }, { w: 'x' }] }; const n = romanCaptions(L);\n"
+                  "console.log(JSON.stringify([n, L.WORDS[0].w, L.WORDS[0].dev, L.WORDS[1].w]));", encoding="utf-8")
+    out = subprocess.run(["node", str(js)], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    assert json.loads(out) == [1, "Ek", "एक", "x"]
+    src = (ROOT / "sz" / "ours" / "tools" / "sz_rules.py").read_text(encoding="utf-8")
+    assert '"Roman captions on screen", "romanCaptions(" in film' in src

@@ -6,5 +6,6 @@
   { "id": "l4", "text": "Then she sat down on the stool.", "shows": ["stool", "nurse"] }
  ],
  "plant": { "line": "l1", "object": "parcel" },
- "payoff": { "line": "l3", "object": "parcel" }
+ "payoff": { "line": "l3", "object": "parcel" },
+ "models": []
 }

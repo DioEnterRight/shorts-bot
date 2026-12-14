@@ -399,6 +399,9 @@ def stage_animatic(ep: Path, R: Report):
     # acting.js give/drink blend from the base pose for u < .04: called right after A.hold, u = 0 drops the arm to rest for a frame (the prop falls). Clamp u ≥ .04.
     drop = re.findall(r"\bA\.(?:give|drink)\(\s*(?!Math\.max\(\s*\.0?4)", film)
     R.add(S, "hold → give without a dropped frame", not drop, f"{len(drop)} A.give/A.drink calls start at u = 0 (the arm drops to rest for one frame): pass Math.max(.04, u)" if drop else "give/drink start at u ≥ .04")
+    if lang_of(ep) == "hi":   # the pack's captions draw each word's `w` (Devanagari): lib/roman.js swaps in the Roman spelling before they are made
+        R.add(S, "Roman captions on screen", "romanCaptions(" in film, "build() calls romanCaptions(L) (lib/roman.js): the captions show Roman Hinglish" if "romanCaptions(" in film
+              else "a Hindi film must call romanCaptions(L) from lib/roman.js first in build(ctx): the pack's captions would show Devanagari")
     cm = method_body(film, "contacts")
     loose = [float(x) for x in re.findall(r"max\s*:\s*([0-9]*\.?[0-9]+)", cm)] if cm else []
     carries = bool(re.search(r"\bST\.track\(|\bA\.inHand\(", film))

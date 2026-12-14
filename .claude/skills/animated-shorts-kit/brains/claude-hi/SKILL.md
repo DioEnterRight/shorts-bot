@@ -33,3 +33,36 @@ needs, its moving parts as `parts`, reused later as `made/<id>`.
 LIBRARY: `library/assets/LIBRARY.md` + every `thing/<kind>` and its variants. Desi heroes: auto_rickshaw, tempo,
 thela, sweets_counter, rail coaches + engines, Dutch/colonial town hall, flag_saffron, bunting_india.
 <!-- /packet -->
+
+## Segment Zero steps (1f): the bot's Hindi SZ videos
+<!-- packet:sz_steps -->
+SEGMENT ZERO STEPS (HINDI): every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step
+ends with the director's check (`pipeline/director.py`): pass = next step; fix = repair exactly the named fixes (at most 3
+rounds); reject = make the step again. A failed final never posts.
+1. script (sz-story): true story with 2+ sources -> lines.json with "lang": "hi" (Devanagari lines with "shows", "plant",
+   "payoff", "twist", "models") + design.md (needs) -> voice -> timeline.json (each line's "roman" = one Roman word per Devanagari word; film.js calls romanCaptions(L)). Gate A.
+2. look frame: house look from the pack's look_pack; Indian characters = the same rig and outline, Indian head tone,
+   clothes, hair, moustache, jewellery, headwear.
+3. rough (animatic s=.6): staging + camera; stagecheck, camcheck, framecheck, holes, grid.
+4. mid (preview s=1 + the hook at final quality): lookcheck. Gate B.
+5. final (full render, sound, Gate C, thumbnail, UPLOAD.md, meta.json).
+The gate (`sz/ours/RULES_PACKET.md`, Hindi block) checks every rule; the director adds the judge and the model check.
+<!-- /packet -->
+
+<!-- packet:sz_script -->
+SZ SCRIPT (Hindi, 45 s, 160-185 words a minute: 120-139 words, 10-13 lines). Voice text Devanagari only (no Latin
+letters, no ₹, no decimals; loanwords as said: मशीन, ट्रेन; amounts as said: 48000 रुपये). Screen text Roman Hinglish.
+A true micro-history with a twist on Cons & Coins ground (पैसा, ठगी, चोरी, धंधा, जुगाड़). Open on the hook object doing the
+strange thing: never a year ("सन् 1963 में"), never "क्या आप जानते हैं", never a question. Every line names what the
+camera shows ("shows" in English object names). Plant in the first third, twist at 60-80 %, payoff with the planted
+object, end at most 5 s later. "models": every vehicle, machine and building with kind, traction, year and region from
+the sources, and the module that plays it or "build". You may surprise; the gate and the director check the rest.
+<!-- /packet -->
+
+<!-- packet:sz_film -->
+SZ FILM (look, rough, mid, final): same engine and rules as English; drive the pack engine, never rebuild it; a new thing
+is a copy of the closest catalog module. Indian places and things when the story is in India. The world matches
+"models" (type, traction, era, region). One continuous camera, people in a place from its first 1.5 s, props in
+ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never
+inside, no gap, no jump), ST.sitOn seats, openings open before things pass. Captions Roman, word by word with the voice.
+<!-- /packet -->

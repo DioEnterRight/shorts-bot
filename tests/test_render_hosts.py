@@ -456,12 +456,15 @@ def test_rules_gate_b_before_an_episode_renders(tmp_path, monkeypatch):
     def runner(cmd, **kw):
         seen.append(cmd)
         return subprocess.CompletedProcess(cmd, 1 if "bad" in cmd[2] else 0, "rule x failed", "")
+    walked = lambda ep: (True, "director: script, look, rough, mid passed")
     assert rh.rules_gate("engine/index.html", tmp_path, script, runner) == (True, "no episode, no gate")
-    assert rh.rules_gate("episodes/good/index.html", tmp_path, script, runner)[0]
+    assert rh.rules_gate("episodes/good/index.html", tmp_path, script, runner, walked)[0]
     assert seen[-1][2:] == [str(tmp_path / "episodes" / "good"), "--assert", "gate-b"]
-    ok, why = rh.rules_gate("episodes/bad/index.html", tmp_path, script, runner)
+    ok, why = rh.rules_gate("episodes/good/index.html", tmp_path, script, runner, lambda ep: (False, "director: steps without a pass: ['mid']"))
+    assert not ok and "without a pass" in why   # Gate B alone does not render: the director walks every step first
+    ok, why = rh.rules_gate("episodes/bad/index.html", tmp_path, script, runner, walked)
     assert not ok and "rule x failed" in why
-    assert not rh.rules_gate("episodes/good/index.html", tmp_path, tmp_path / "missing.py", runner)[0]
+    assert not rh.rules_gate("episodes/good/index.html", tmp_path, tmp_path / "missing.py", runner, walked)[0]
 
     calls = []
     monkeypatch.setattr(rh, "render_video", lambda *a, **k: calls.append(1))

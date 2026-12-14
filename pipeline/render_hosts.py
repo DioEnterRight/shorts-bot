@@ -43,7 +43,6 @@ import math
 import os
 import signal
 import subprocess
-import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -583,19 +582,17 @@ def set_secrets(repo="DioEnterRight/shorts-bot", sources=SECRETS, names=None, ru
 RULES_GATE = ROOT / "sz" / "ours" / "tools" / "sz_rules.py"   # Segment Zero rules gate (PR #90)
 
 
-def rules_gate(page, ws=None, script=RULES_GATE, runner=subprocess.run):
-    """Gate B before a full render of one of our episodes (as sz/ours/tools/render_chunks.sh does): sz_rules.py
-    <episode dir> --assert gate-b must pass. Returns (ok, why). Pages outside episodes/ (the engine demo) have no gate;
-    without the gate script installed the render is refused unless the caller turns the gate off."""
+def rules_gate(page, ws=None, script=RULES_GATE, runner=subprocess.run, director_ok=None):
+    """Gate B before a full render of one of our episodes, through pipeline/sz_gate.py render_ok: sz_rules.py <episode dir>
+    --assert gate-b must pass AND the director (pipeline/director.py) must have passed script, look, rough and mid, the
+    last for the current film. Returns (ok, why). Pages outside episodes/ (the engine demo) have no gate; without the
+    gate script installed the render is refused unless the caller turns the gate off."""
+    from pipeline import sz_gate
+
     rel = Path(page).parent
     if rel.parts[:1] != ("episodes",):
         return True, "no episode, no gate"
-    if not Path(script).exists():
-        return False, f"rules gate {script} not installed"
-    ep = Path(ws or ROOT / "sz" / "ws") / rel
-    r = runner([sys.executable, str(script), str(ep), "--assert", "gate-b"], capture_output=True, text=True,
-               encoding="utf-8", errors="replace", check=False)
-    return r.returncode == 0, ((r.stdout or "") + (r.stderr or ""))[-600:]
+    return sz_gate.render_ok(Path(ws or ROOT / "sz" / "ws") / rel, script, runner, director_ok)
 
 
 def main(argv=None):

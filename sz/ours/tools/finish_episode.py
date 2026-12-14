@@ -78,3 +78,12 @@ print(f"final {final} {dur:.2f} s")
 bad = [st for st in ("final", "publish") if subprocess.run([*RULES, "--stage", st, "--json", str(out / f"rules_{st}.json")], check=False).returncode != 0]
 if bad:
     sys.exit(f"final.mp4 written but NOT releasable: sz_rules stage(s) {bad} failed (out/rules_*.json)")
+# the director's final (pipeline/director.py: machine rules + Claude, else the strict free judge): its record travels in meta.json,
+# and publish.py posts a Segment Zero video only with a passed final for this film (a failed final never posts)
+from pipeline import director
+
+res = director.run_step(ep, "final")
+m = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+(out / "meta.json").write_text(json.dumps({**m, "engine": "sz", "sz_director": director.stamp(ep)}, indent=2, ensure_ascii=False), encoding="utf-8")
+if res["verdict"] != "pass":
+    sys.exit(f"final.mp4 written but NOT releasable: director final verdict {res['verdict']}: " + "; ".join(f.get("what", "") for f in res["fixes"][:4]))

@@ -36,3 +36,35 @@ LIBRARY: `library/assets/LIBRARY.md` (blend/<id>, by scene type and family) + ev
 variants. Hero ideas: 4-4-0 engines in four liveries, tanks (grey, green, camo, light with crate), WW1 planes,
 capsule + rocket, Dutch town hall, log cabin, watchtower, hangar, warships, buses, police car.
 <!-- /packet -->
+
+## Segment Zero steps (1f): the bot's SZ videos
+<!-- packet:sz_steps -->
+SEGMENT ZERO STEPS: every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step ends with
+the director's check (`pipeline/director.py`): pass = next step; fix = repair exactly the named fixes (at most 3 rounds);
+reject = make the step again. A failed final never posts.
+1. script (sz-story): true story with 2+ sources -> lines.json (lines with "shows", "plant", "payoff", "twist", "models")
+   + design.md (needs: source, opening, surface, seat, door, hand) -> voice -> timeline.json. Gate A.
+2. look frame (sz-visual look-targets): house look from the pack's look_pack, light state, cast sheet, style anchor.
+3. rough (animatic s=.6): staging and camera with the real assets; stagecheck, camcheck, framecheck, holes, grid.
+4. mid (preview s=1 + the hook at final quality): lookcheck against the look frame. Gate B.
+5. final (full render, sound, Gate C, thumbnail, UPLOAD.md, meta.json).
+The gate (`sz/ours/RULES_PACKET.md`) checks every rule; the director adds the judge and the model check.
+<!-- /packet -->
+
+<!-- packet:sz_script -->
+SZ SCRIPT (English, 45 s, 230-250 words a minute: 172-188 words, 11-15 lines). A true micro-history with a twist on
+Cons & Coins ground (money, scams, heists, business). Open on the hook object doing the strange thing: no year, no
+"In", no "Did you know", no question. Every line is something the camera shows ("shows" names it). Plant the twist's
+object in the first third, turn at 60-80 %, pay off with the same object, end at most 5 s later. Years and names go on a
+sign or in the description, never the voice. "models": every vehicle, machine and building with kind, traction, year
+and region as the sources say (the 1963 British mail train was a diesel, not a steam express), and the catalog module
+that plays it or "build". You may surprise; the gate and the director check the rest.
+<!-- /packet -->
+
+<!-- packet:sz_film -->
+SZ FILM (look, rough, mid, final): drive the pack engine, never rebuild it; a new thing is a copy of the closest catalog
+module. Real metres; hand props 1.3-1.5x. The world matches "models" (type, traction, era, region): a wrong engine is a
+rebuild, not a note. One continuous camera, people in a place from its first 1.5 s, props in ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never inside,
+no gap, no jump), ST.sitOn seats,
+openings open before things pass. Every sentence shown on its words. Fix only what the director names, then re-run.
+<!-- /packet -->
