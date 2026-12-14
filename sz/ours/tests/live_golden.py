@@ -10,8 +10,10 @@ fix -> pass flip shows), with the sight number the image showed next to the numb
 
     python sz/ours/tests/live_golden.py <proof dir> [--judge claude|free] [--films green-test,train-robbery] [--runs 2] [--blind [--informed <summary.json>]]
 
---blind (1f3): the judge sees no machine verdict or fixes, no episode name and no MISTAKES "where:" (director.judge blind=True), so its
-verdict is its own; train-robbery must then be rejected by the judge ITSELF (judge_said), not by the machine rows. --informed compares
+--blind (1f3): the judge sees no machine verdict or fixes, no episode name, no mistakes log and no film paths (director.judge
+blind=True), so its verdict is its own; train-robbery must then be rejected on the judge's answer alone ("judge_only": its answer
+replayed through director.judge with the machine rows taken as passed: the rule set counts its named problems), not by the machine
+rows. Its raw word (judge_said) is kept in the summary. --replay re-scores recorded run files that way, with no model call. --informed compares
 each film with an informed run's summary and writes every disagreement (verdict, what the judge said, grips not ok) to
 golden_<judge>_blind_disagreements.json.
 
@@ -43,6 +45,16 @@ def evidence(ep: Path) -> dict:
     return ev
 
 
+def judge_only(pk: dict, answer: dict, who: str, blind: bool) -> str:
+    """The verdict of the judge's answer alone: replayed through director.judge (an injected callable, no tokens) with the machine rows
+    taken as passed. The recorded answer's judge:blocking copies of its own findings are dropped first (judge() adds them again)."""
+    raw = dict(answer, fixes=[f for f in answer.get("fixes") or [] if not (isinstance(f, dict) and f.get("kind") == "judge:blocking")])
+    call = lambda p, f: json.dumps(raw)
+    clean = {"verdict": "pass", "fixes": [], "problems": 0, "strict": who == "free"}
+    pk = dict(pk, ev=dict(pk.get("ev") or {}, rules=[], stagecheck={"findings": []}, done_steps=["script", "look"], needs=[], modules=[], years=[]))
+    return director.judge(pk, clean, claude=call if who == "claude" else None, free=call if who == "free" else None, store=None, primary=who, blind=blind)["verdict"]
+
+
 def one(ep: Path, who: str, n: int, out: Path, blind: bool = False) -> dict:
     ev = evidence(ep)
     machine = director.machine_verdict(ev)
@@ -57,7 +69,7 @@ def one(ep: Path, who: str, n: int, out: Path, blind: bool = False) -> dict:
            # what the model itself said (train-robbery's machine rows already reject it, so the combined verdict alone proves nothing)
            "judge_said": ans.get("verdict"), "judge_findings": len([f for f in res["fixes"] if f["kind"].startswith(("judge", "hands:"))]),
            "hands": ans.get("hands"), "answers": ans.get("answers"), "files": [Path(f).name for f in pk["files"]], "errors": res.get("errors"),
-           "result": res}
+           "result": res, "judge_only": judge_only(pk, ans, who, blind) if ans else None}
     (out / f"golden_{who}{'_blind' if blind else ''}_{ep.name}_run{n}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     return rec
 
@@ -71,10 +83,27 @@ def main() -> int:
     a.add_argument("--preflight", action="store_true", help="build each film's packet, print what the judge would see, call no model")
     a.add_argument("--blind", action="store_true", help="no machine fixes, episode name or MISTAKES where: in the judge's prompt")
     a.add_argument("--informed", help="an informed run's summary.json to compare the blind runs with (disagreements are logged)")
+    a.add_argument("--replay", action="store_true", help="re-score the recorded run files of <out> (judge_only), no model call")
     args = a.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     summary, ok = {}, True
+    if args.replay:   # the recorded answers re-scored with today's director, no tokens
+        tag = f"{args.judge}{'_blind' if args.blind else ''}"
+        rep = {}
+        for film in args.films.split(","):
+            ep = WS / "episodes" / film
+            ev = evidence(ep)
+            pk = director.step_packet(ep, STEP, ev, director.machine_verdict(ev))
+            for n in range(1, args.runs + 1):
+                f = out / f"golden_{tag}_{film}_run{n}.json"
+                if f.exists():
+                    r = json.loads(f.read_text(encoding="utf-8"))
+                    rep.setdefault(film, []).append({"run": n, "judge_said": r.get("judge_said"), "verdict": r.get("verdict"),
+                                                     "judge_only": judge_only(pk, r["result"].get("answer") or {}, args.judge, args.blind)})
+        (out / f"golden_{tag}_replay.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(rep, ensure_ascii=False))
+        return 0
     for film in args.films.split(","):
         ep = WS / "episodes" / film
         if args.preflight:
@@ -91,12 +120,12 @@ def main() -> int:
         bad = [sorted(k for k, w in (r["hands"] or {}).items() if w != "ok") for r in runs]
         flipped = sorted(set().union(*map(set, bad)) - set.intersection(*map(set, bad))) if bad else []   # ok in one run, not ok in another
         seen = all(r["judge"] != "none" and r["sight_shown"] and r["sight_answered"] == r["sight_shown"] for r in runs)
-        want = all(r["verdict"] == "reject" and (not args.blind or r["judge_said"] == "reject") for r in runs) if film == "train-robbery" else all(
+        want = all(r["verdict"] == "reject" and (not args.blind or r["judge_only"] == "reject") for r in runs) if film == "train-robbery" else all(
             r["verdict"] == "pass" or (r["verdict"] in ("fix", "reject") and r["named_fixes"] and all(f.get("fix") for f in r["result"]["fixes"])) for r in runs)
         summary[film] = {"verdicts": [r["verdict"] for r in runs], "judges": [r["judge"] for r in runs], "same_verdict": same,
                          "same_fix_kinds": len({tuple(r["fix_kinds"]) for r in runs}) == 1, "grips_not_ok": bad,
                          "grips_not_ok_in_every_run": sorted(set.intersection(*map(set, bad))) if bad else [], "grips_flipped_across_ok": flipped,
-                         "judge_said": [r["judge_said"] for r in runs], "judge_findings": [r["judge_findings"] for r in runs],
+                         "judge_said": [r["judge_said"] for r in runs], "judge_only": [r["judge_only"] for r in runs], "judge_findings": [r["judge_findings"] for r in runs],
                          "sight_proved": seen, "expected": want, "sights": [(r["sight_shown"], r["sight_answered"]) for r in runs],
                          "hands": [r["hands"] for r in runs], "fix_kinds": [r["fix_kinds"] for r in runs]}
         ok = ok and same and seen and want

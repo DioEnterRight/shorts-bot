@@ -213,6 +213,9 @@ def test_too_many_judge_findings_reject_whatever_the_judge_says():
     assert res["verdict"] == "reject"
     res = director.judge(packet(ev), m, claude=answer("fix", hands=hands_ok(ev), fixes=many[:5]), free=None)
     assert res["verdict"] == "fix"
+    told_twice = [{"severity": "blocking", "time": f["where"], "what": f["what"], "fix": "x"} for f in many[:20]]
+    res = director.judge(packet(ev), m, claude=answer("fix", hands=hands_ok(ev), fixes=many[:20], findings=told_twice), free=None)
+    assert res["verdict"] == "fix"   # 20 issues told as fixes and as findings count once
     res = director.judge(dict(packet(work(ev, "free")), work="free"), director.machine_verdict(work(ev, "free")),
                          claude=answer("fix", answers=free_answers(), hands=hands_ok(ev), fixes=many[:13]), free=None)
     assert res["verdict"] == "reject"   # free work: the free limit (12)

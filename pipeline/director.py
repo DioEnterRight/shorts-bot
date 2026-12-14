@@ -489,6 +489,14 @@ def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
     return out
 
 
+def named(extra: list[dict]) -> int:
+    """Problems a judge named, each once: its fixes and its blocking findings are the same issues told twice (judge() copies every
+    blocking finding in as judge:blocking), so the larger of the two lists counts; every grip that is not ok counts on top."""
+    mirrored = sum(1 for f in extra if f.get("kind") == "judge:blocking")
+    hands = sum(1 for f in extra if str(f.get("kind", "")).startswith("hands:"))
+    return max(len(extra) - mirrored - hands, mirrored) + hands
+
+
 def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, grips: list | None = None, work: str | None = None) -> dict:
     """The model can only add problems, never clear a machine one. Strict (free judge): every "unsure" or missing answer
     is doubt -> reject; every "no" is a fix. Hands: per grip crop, mapped by code (hand_fixes). work "free" (free-model work, any judge):
@@ -532,9 +540,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         extra.append({"kind": "judge:unclear", "what": "the judge gave no pass/fix/reject", "where": "judge", "fix": "judge again"})
     if mv == "pass" and extra:
         mv = "fix"
-    if mv in VERDICTS and int(machine.get("problems", 0)) + len(extra) > REJECT_AT["free" if strict or free_work else "claude"]:
-        mv = "reject"   # more named problems than the rule set's limit = make the step again, whatever the judge's own word (1f3: the blind
-        #                 judge said fix with 45 blocking findings on train-robbery in one run and reject in the next)
+    if mv in VERDICTS and int(machine.get("problems", 0)) + named(extra) > REJECT_AT["free" if strict or free_work else "claude"]:
+        mv = "reject"   # more named problems than the rule set's limit (the same REJECT_AT the machine rows use) = make the step again,
+        #                 whatever the judge's own word (1f3: the blind judge said fix on train-robbery in one run, reject in the next)
     out["fixes"] = machine["fixes"] + _sorted(extra)
     v = worst(machine["verdict"], mv)
     if v == "fix" and round_ >= rounds_for(work):
