@@ -92,7 +92,7 @@ export async function build(ctx) {
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const lib = !!(BAGM || LAMPM), camP0 = lib ? at(-2.2, 2.3, .1) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
-  const ly = LAMPM ? { yaw: -Math.PI / 2 } : {};   // the lamp: lens toward B, its handle across both holders' fists (they face each other, no turn while holding it)
+  const ly = LAMPM ? { yaw: 0 } : {};   // the lamp: its bail in the plane facing the lens (seen edge-on, the near leg of the bail ran up over the front of the fist), along the line between A and B
   const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
   const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: LAMPM ? at(.95, .62, .15) : at(lx, .62, .45), ...ly }]
     : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
@@ -110,7 +110,7 @@ export async function build(ctx) {
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = LAMPM ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s (the lamp: faces B, takes it off the crate at the side)
+      const yA = LAMPM ? yawTo(pA, pB) : BAGM ? turn(yawTo(pA, camP0), yawTo(pA, pB), ss(seg(t, 2.0, 2.6))) : turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // the bag: A takes and carries it facing the lens (both fists in view: from the crate's side the far fist hid behind the bag), turns to B just before the pass   // turns from the crate to B over 0.8 s (the lamp: faces B, takes it off the crate at the side)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
@@ -125,7 +125,7 @@ export async function build(ctx) {
         else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.012, .045)) : mid, side: sB }));   // the lamp: B's fist beside A's on the bail, not round A's mitten
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
         else if (LAMPM && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB }).hands[sB].mix[1];

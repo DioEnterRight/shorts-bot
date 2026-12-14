@@ -48,3 +48,7 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   rises 10 cm clear and stays by the chest (a hand dropped to rest beside the lamp was a 'touch'). Stepped 4.3-5.3 s at 0.05-0.1 s
   and looked. My own table on the 7 crops (full size): g00 take ok, g01 carry ok, g02 hands change ok, g03 ok, g04 carry ok,
   g05 set down ok, g06 let go ok (the fist opening on the bail). grips.json ends set down, let go.
+- second hands fix (the judge on the fixture above: 6 of 7 crops ok; g02 the taker's glove round the giver's mitten, and a note
+  that names fists, so it blocks: seen edge-on, the near leg of the bail ran up over the front of each fist). Fixture: the lamp
+  stands with its bail in the plane facing the lens (the bar now runs into each fist from both sides); at the handover B's fist
+  takes the bail 4.5 cm beside A's mitten. My table on the 7 crops (full size): all ok.

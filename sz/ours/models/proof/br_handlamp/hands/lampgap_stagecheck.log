@@ -1,6 +1,5 @@
 stagecheck: 2 figures, 8 objects, 60 frames at 10 fps ...
 places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
-FAIL hand-gap       1.5 s  hand lamp: is carried by a hand 7 cm away from it: the hand must rest on it (≤ 4.5 cm palm centre to surface) (1.50–3.00 s)
-FAIL grip-place     3.1 s  hand lamp: is held by a hand pressed on a face (hero R not at its handle), not where a person holds a box: grip its sides at the bottom edge, its corners or from underneath (lib/staging.js track grip 'sides') (3.10–3.20 s)
+FAIL hand-gap       1.6 s  hand lamp: is carried by a hand 7 cm away from it: the hand must rest on it (≤ 4.5 cm palm centre to surface) (1.60–3.10 s)
 FAIL hand-gap       3.3 s  hand lamp: is carried by a hand 7 cm away from it: the hand must rest on it (≤ 4.5 cm palm centre to surface) (3.30–4.30 s)
-STAGECHECK: FAIL (hand-gap 2, grip-place 1)
+STAGECHECK: FAIL (hand-gap 2)

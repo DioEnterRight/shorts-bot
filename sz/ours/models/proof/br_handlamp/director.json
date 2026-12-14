@@ -1,180 +1,98 @@
 {
  "id": "br_handlamp",
  "module_sha": "c3c5f29e3c7700f1",
+ "hands_sha": "c4efc5c8f95b2604",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "hands:gap",
-   "what": "grip g05: a gap between the hand and the prop",
-   "where": "4.5 s hand lamp (set down, fireman L)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "hands:gap",
-   "what": "grip g07: a gap between the hand and the prop",
-   "where": "4.8 s hand lamp (let go, fireman L)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
    "kind": "hands:odd",
-   "what": "grip g06: a grip no real person would use",
-   "where": "4.7 s hand lamp (touch, fireman L)",
+   "what": "grip g02: a grip no real person would use",
+   "where": "2.8 s hand lamp (hands change, fireman L, hero R)",
    "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
   },
   {
    "kind": "judge",
-   "what": "hand lamp grip has air under the fist at set-down",
-   "where": "g05, 4.50 s, fireman L",
-   "fix": "Hold the closed fist round the handle apex until the lamp is on the box."
-  },
-  {
-   "kind": "judge",
-   "what": "hand lamp handle crosses an open, splayed hand",
-   "where": "g06, 4.70 s, fireman L",
-   "fix": "Open the fingers just enough to clear the bar, then lift up and off."
-  },
-  {
-   "kind": "judge",
-   "what": "hand leaves the handle abruptly and ends up behind the lamp",
-   "where": "g07, 4.80 s, fireman L",
-   "fix": "Ease the release over 0.2-0.3 s on the camera side, keeping the elbow path continuous and the hand visible."
+   "what": "Hands overlap at the handover: the fireman's glove wraps the hero's mitten and does not visibly hold the handle (g02: odd)",
+   "where": "lamp fixture handover, 2.8 s",
+   "fix": "Put the fireman's fist on its own free part of the bail, beside the hero's mitten and in contact with the handle, then release the mitten. Re-render the grip crops."
   },
   {
    "kind": "judge:blocking",
-   "what": "The handle is drawn over the front of the red mitten and ends halfway up it, so the fist looks only partly closed round the bar.",
-   "where": "1.10-2.00 s (g00, g01)",
-   "fix": "Optional: draw a thumb or finger layer over the handle, matching the black glove's loop."
+   "what": "The top of the bail is drawn over the front of the fist and ends partway up the glove, so the fingers do not visibly close around it.",
+   "where": "1.1-4.4 s (g00, g01, g03, g04, g05)",
+   "fix": "Optionally draw the front of the fist or thumb over the bail apex."
   },
   {
    "kind": "judge:blocking",
-   "what": "The fireman's glove closes over the hero's mitten more than over the handle. It reads as an acceptable handover but is crowded.",
-   "where": "2.80 s (g02, hands change)",
-   "fix": "Optional: have the taker grip the handle just beside the giver's fist."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "SZ3E: the fireman's left fist sits on top of the handle tip and only brushes it. The fingers are not round the bar as they are in the carry (g03, g04).",
-   "where": "4.50 s (g05, set down)",
-   "fix": "Keep the g04 closed-fist grip, with the handle apex inside the fist, until the lamp is resting on the box."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The glove opens with splayed fingers beside the handle while the handle is drawn across the palm. It reads as the bar running through an open hand, not as a release.",
-   "where": "4.70 s (g06, touch)",
-   "fix": "Open the fingers only enough to clear the bar, then lift the hand up and off it, so the handle never crosses an open palm."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "SZ3E: at 4.80 s the hand is no longer on the handle. It has dropped behind the lamp, mostly hidden by the drum, and the arm has snapped from a bent elbow to nearly straight within 0.1 s.",
-   "where": "4.70-4.80 s (g06 to g07, let go)",
-   "fix": "Ease the release over 0.2-0.3 s. Lift the hand just clear of the handle, then withdraw it toward the camera side so it stays visible and never passes behind the lamp. If 'let go' stays a grip moment, sample it while the hand is still at the handle."
+   "what": "At the handover the hero's red mitten sits on the handle and the fireman's dark glove is wrapped around the mitten. The handle meets only the mitten, so the fireman seems to be holding the hero's hand, not the lamp.",
+   "where": "2.8 s (g02)",
+   "fix": "Give the two hands separate places on the bail: move the fireman's fist to the side of the apex the hero is not holding, so it touches the handle itself before the hero lets go, without covering the mitten."
   }
  ],
  "answer": {
-  "film_sha": "c3c5f29e3c7700f1",
-  "sight": "5690",
+  "film_sha": "c3c5f29e3c7700f1+c4efc5c8f95b2604",
+  "sight": "5807",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes. It reads as a British railway paraffin hand lamp: cylindrical drum, bail handle, vented chimney cap, side bull's-eye lens in a brass bezel, hinged rear door and a small brass knob on the shoulder. I see no feature of another power, era or region. The grey paint and fixed red lens are not sourced by the facts, so they are notes only.",
-   "2": "I see no hole and no floating part. The handle meets its two pivots, the base rim closes, and the thin vertical line on the drum reads as a sheet seam. The rear door and its hinges stand slightly proud of the drum (t1.00) but stay attached. The faults are in the hands: g05, g06 and g07 (4.50-4.80 s).",
-   "3": "Acceptable. Beside the figures it reads as a slightly enlarged held hero prop, and its proportions (tall drum, high bail) are close to the [A] figures of 0.146 m across and 0.35 m tall. The stylised figure gives no exact metre measurement.",
-   "4": "Yes. It has clean shading, bevelled rims that catch the light and a readable silhouette in the look_pack's style. It is plainer than the reference train, which is polish only."
+   "1": "Yes, it reads as a British paraffin railway hand lamp: a drum body, a bail handle on two pivots, a vented chimney with a cap, a bull's-eye lens and a hinged side door. I see no electric, battery, American-lantern or other clearly foreign-era feature. The facts source only the size, BR and the dates (all [A]), so the colour, brass bezel, red glass, top knob and door layout are unchecked against a source and are not faults.",
+   "2": "Nothing blocking. No hole or floating part is visible. The vertical line on the drum (t0.00 left, t1.00 centre) reads as a raised seam strip, not an open slit. The door (t1.00 left edge) stands very slightly proud of the drum on its hinges. The bail pivots sit on the body.",
+   "3": "About right for a held hero prop. Against the figure in the carry crops (g01 at 2.0 s, g04 at 3.9 s) it looks roughly 1.3-1.5x real size, an estimate because no full figure stands beside it at the same depth. On the turntable views the height to drum-width ratio is about 2.7, against 2.4 from the facts (0.35 / 0.146), so it is slightly tall or narrow.",
+   "4": "Yes. Clean soft shading, rounded drum shoulders and rims that catch the light, and a readable silhouette. It is plainer than the train look frame but not a stack of raw primitives."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
-   "g02": "ok",
+   "g02": "odd",
    "g03": "ok",
    "g04": "ok",
-   "g05": "gap",
-   "g06": "odd",
-   "g07": "gap"
+   "g05": "ok",
+   "g06": "ok"
   },
   "findings": [
    {
     "severity": "blocking",
-    "time": "4.50 s (g05, set down)",
-    "what": "SZ3E: the fireman's left fist sits on top of the handle tip and only brushes it. The fingers are not round the bar as they are in the carry (g03, g04).",
-    "fix": "Keep the g04 closed-fist grip, with the handle apex inside the fist, until the lamp is resting on the box."
-   },
-   {
-    "severity": "blocking",
-    "time": "4.70 s (g06, touch)",
-    "what": "The glove opens with splayed fingers beside the handle while the handle is drawn across the palm. It reads as the bar running through an open hand, not as a release.",
-    "fix": "Open the fingers only enough to clear the bar, then lift the hand up and off it, so the handle never crosses an open palm."
-   },
-   {
-    "severity": "blocking",
-    "time": "4.70-4.80 s (g06 to g07, let go)",
-    "what": "SZ3E: at 4.80 s the hand is no longer on the handle. It has dropped behind the lamp, mostly hidden by the drum, and the arm has snapped from a bent elbow to nearly straight within 0.1 s.",
-    "fix": "Ease the release over 0.2-0.3 s. Lift the hand just clear of the handle, then withdraw it toward the camera side so it stays visible and never passes behind the lamp. If 'let go' stays a grip moment, sample it while the hand is still at the handle."
+    "time": "2.8 s (g02)",
+    "what": "At the handover the hero's red mitten sits on the handle and the fireman's dark glove is wrapped around the mitten. The handle meets only the mitten, so the fireman seems to be holding the hero's hand, not the lamp.",
+    "fix": "Give the two hands separate places on the bail: move the fireman's fist to the side of the apex the hero is not holding, so it touches the handle itself before the hero lets go, without covering the mitten."
    },
    {
     "severity": "note",
-    "time": "2.80 s (g02, hands change)",
-    "what": "The fireman's glove closes over the hero's mitten more than over the handle. It reads as an acceptable handover but is crowded.",
-    "fix": "Optional: have the taker grip the handle just beside the giver's fist."
+    "time": "1.1-4.4 s (g00, g01, g03, g04, g05)",
+    "what": "The top of the bail is drawn over the front of the fist and ends partway up the glove, so the fingers do not visibly close around it.",
+    "fix": "Optionally draw the front of the fist or thumb over the bail apex."
    },
    {
     "severity": "note",
-    "time": "1.10-2.00 s (g00, g01)",
-    "what": "The handle is drawn over the front of the red mitten and ends halfway up it, so the fist looks only partly closed round the bar.",
-    "fix": "Optional: draw a thumb or finger layer over the handle, matching the black glove's loop."
+    "time": "model views",
+    "what": "The lamp is slightly tall for its width: about 2.7 against 2.4 from the [A] size in the facts.",
+    "fix": "Optionally widen the drum or shorten the bail a little."
    },
    {
     "severity": "note",
-    "time": "model turntable",
-    "what": "The grey body and the single fixed red lens are not sourced, and the lens reads pale pink.",
-    "fix": "Optional: confirm the paint and lens colours from a source."
+    "time": "t0.00, t2.00, t3.00",
+    "what": "The red glass looks flat and pale pink, and it nearly vanishes from the side.",
+    "fix": "Optionally deepen the red and add a clearer highlight on the lens dome."
    }
   ],
   "fixes": [
    {
-    "what": "hand lamp grip has air under the fist at set-down",
-    "where": "g05, 4.50 s, fireman L",
-    "fix": "Hold the closed fist round the handle apex until the lamp is on the box."
-   },
-   {
-    "what": "hand lamp handle crosses an open, splayed hand",
-    "where": "g06, 4.70 s, fireman L",
-    "fix": "Open the fingers just enough to clear the bar, then lift up and off."
-   },
-   {
-    "what": "hand leaves the handle abruptly and ends up behind the lamp",
-    "where": "g07, 4.80 s, fireman L",
-    "fix": "Ease the release over 0.2-0.3 s on the camera side, keeping the elbow path continuous and the hand visible."
+    "what": "Hands overlap at the handover: the fireman's glove wraps the hero's mitten and does not visibly hold the handle (g02: odd)",
+    "where": "lamp fixture handover, 2.8 s",
+    "fix": "Put the fireman's fist on its own free part of the bail, beside the hero's mitten and in contact with the handle, then release the mitten. Re-render the grip crops."
    },
    {
     "kind": "judge:blocking",
-    "what": "SZ3E: the fireman's left fist sits on top of the handle tip and only brushes it. The fingers are not round the bar as they are in the carry (g03, g04).",
-    "where": "4.50 s (g05, set down)",
-    "fix": "Keep the g04 closed-fist grip, with the handle apex inside the fist, until the lamp is resting on the box."
+    "what": "At the handover the hero's red mitten sits on the handle and the fireman's dark glove is wrapped around the mitten. The handle meets only the mitten, so the fireman seems to be holding the hero's hand, not the lamp.",
+    "where": "2.8 s (g02)",
+    "fix": "Give the two hands separate places on the bail: move the fireman's fist to the side of the apex the hero is not holding, so it touches the handle itself before the hero lets go, without covering the mitten."
    },
    {
     "kind": "judge:blocking",
-    "what": "The glove opens with splayed fingers beside the handle while the handle is drawn across the palm. It reads as the bar running through an open hand, not as a release.",
-    "where": "4.70 s (g06, touch)",
-    "fix": "Open the fingers only enough to clear the bar, then lift the hand up and off it, so the handle never crosses an open palm."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "SZ3E: at 4.80 s the hand is no longer on the handle. It has dropped behind the lamp, mostly hidden by the drum, and the arm has snapped from a bent elbow to nearly straight within 0.1 s.",
-    "where": "4.70-4.80 s (g06 to g07, let go)",
-    "fix": "Ease the release over 0.2-0.3 s. Lift the hand just clear of the handle, then withdraw it toward the camera side so it stays visible and never passes behind the lamp. If 'let go' stays a grip moment, sample it while the hand is still at the handle."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The fireman's glove closes over the hero's mitten more than over the handle. It reads as an acceptable handover but is crowded.",
-    "where": "2.80 s (g02, hands change)",
-    "fix": "Optional: have the taker grip the handle just beside the giver's fist."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The handle is drawn over the front of the red mitten and ends halfway up it, so the fist looks only partly closed round the bar.",
-    "where": "1.10-2.00 s (g00, g01)",
-    "fix": "Optional: draw a thumb or finger layer over the handle, matching the black glove's loop."
+    "what": "The top of the bail is drawn over the front of the fist and ends partway up the glove, so the fingers do not visibly close around it.",
+    "where": "1.1-4.4 s (g00, g01, g03, g04, g05)",
+    "fix": "Optionally draw the front of the fist or thumb over the bail apex."
    }
   ]
  },
@@ -184,5 +102,5 @@
   "t2.00.jpg",
   "t3.00.jpg"
  ],
- "grips": 8
+ "grips": 7
 }

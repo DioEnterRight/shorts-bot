@@ -1,1 +1,1 @@
-ok   lampgap (expects hand-gap) · findings:       1 grip-place       2 hand-gap 
+ok   lampgap (expects hand-gap) · findings:       2 hand-gap 
