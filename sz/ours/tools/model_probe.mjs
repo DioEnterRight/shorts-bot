@@ -4,7 +4,7 @@
 //   node ../ours/tools/model_probe.mjs episodes/<slug>/index.html props/<id> [--glb <file.glb>] [--max-tex 512] [--out <probe.json>]
 // It opens index.html?m=props/<id> (the module's demo, which returns { model: <the built group>, api }), puts the group at the origin with no
 // rotation, and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
-// grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170), textures capped at --max-tex px (default 512).
+// grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170; unindexed meshes welded, same triangles), textures capped at --max-tex px (default 512).
 // Exit 1 on page errors or when the demo returns no model.
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -50,8 +50,10 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
     if (o.name) names.add(o.name); if (/handle/i.test(o.name)) { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } });
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
     names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], spec: (api.api && api.api.spec) || null };
-  if (glb) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
-    const buf = await new GLTFExporter().parseAsync(g, { binary: true, onlyVisible: true, maxTextureSize: glb });
+  if (glb) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js');
+    // a welded copy for the file (extrusions and lathes come unindexed: the same corner stored once per triangle); the scene keeps its own geometry
+    const w = g.clone(true); w.traverse(m => { if (m.isMesh && m.geometry && !m.geometry.index) m.geometry = mergeVertices(m.geometry, 1e-5); });
+    const buf = await new GLTFExporter().parseAsync(w, { binary: true, onlyVisible: true, maxTextureSize: glb });
     let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); out.glb = btoa(s); }
   return out;
 }, opt.glb ? +(opt['max-tex'] || 512) : 0);

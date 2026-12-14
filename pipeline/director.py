@@ -1157,6 +1157,20 @@ def last_round(mid: str) -> int:
     return max(rounds_of(mid) or {0: ""})
 
 
+def glb_triangles(path: Path) -> int | None:
+    """Triangles drawn by a binary glTF (every node's mesh, triangle primitives), read from its JSON chunk; None = not a GLB."""
+    import struct
+
+    b = Path(path).read_bytes()
+    if b[:4] != b"glTF" or len(b) < 20:
+        return None
+    j = json.loads(b[20:20 + struct.unpack("<I", b[12:16])[0]])
+    acc = j.get("accessors") or []
+    per = [sum((acc[p["indices"]]["count"] if "indices" in p else acc[p["attributes"]["POSITION"]]["count"]) // 3
+               for p in m.get("primitives") or [] if p.get("mode", 4) == 4) for m in j.get("meshes") or []]
+    return sum(per[n["mesh"]] for n in j.get("nodes") or [] if "mesh" in n)
+
+
 def model_rows(mid: str) -> list[dict]:
     """The machine rows of a library model (deterministic): tags, source + licence, >= 3 inspect-fix rounds each with a sheet of
     >= 3 angles and a written defect list, the last round's spec check, the hands proof of a held model (the stage fixture with the
@@ -1187,8 +1201,10 @@ def model_rows(mid: str) -> list[dict]:
     add("director", bool(v and v.get("verdict") == "pass" and v.get("module_sha") == module_sha(e)),
         f"{(v or {}).get('verdict', 'not run')} ({(v or {}).get('judge', '')}) on module {(v or {}).get('module_sha')}, now {module_sha(e)}")
     pr = load_json(pf / f"r{last}" / "probe.json") or {}
-    add("saved", bool(e.get("glb")) and (ROOT / str(e.get("glb"))).exists() and e.get("poly") == pr.get("triangles"),
-        f"GLB {e.get('glb')}, poly {e.get('poly')} (last round measured {pr.get('triangles')})")
+    gf = ROOT / str(e.get("glb") or "")
+    gt = glb_triangles(gf) if e.get("glb") and gf.is_file() else None
+    add("saved", gt is not None and e.get("poly") == pr.get("triangles") == gt,
+        f"GLB {e.get('glb')}: {gt} triangles in the file, poly {e.get('poly')} in the entry (last round measured {pr.get('triangles')})")
     return rows
 
 
