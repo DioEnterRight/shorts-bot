@@ -56,3 +56,7 @@
 {"ts": "2026-12-13T21:02:52Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "red beaver", "then": "made/red_beaver", "where": "beat 4 prop 2"}
 {"ts": "2026-12-13T21:02:52Z", "video": "20261214-021825-en-the-lost-ducks-that-mapped-t", "by": "claude", "asked": "blue turtle", "then": "made/blue_turtle", "where": "beat 4 prop 3"}
 {"ts": "2026-12-14T01:53:39Z", "video": "20261214-072110-en-s-h-green-stamps", "by": "claude", "asked": "toaster", "then": "made/toaster", "where": "beat 9 prop 1"}
+{"ts": "2026-12-14T14:27:37Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "phone_balance", "then": "made/phone_balance", "where": "beat 1 prop 1"}
+{"ts": "2026-12-14T14:27:37Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "other_bank_building", "then": "made/other_bank_building", "where": "beat 5 prop 1"}
+{"ts": "2026-12-14T14:27:43Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "phone balance", "then": "made/phone_balance", "where": "beat 1 prop 1"}
+{"ts": "2026-12-14T14:27:43Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "other bank building", "then": "made/other_bank_building", "where": "beat 5 prop 1"}

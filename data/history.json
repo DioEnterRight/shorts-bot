@@ -6723,6 +6723,32 @@
       "tag": "vid-20261214-175004-en-why-banks-use-one-snaking-li",
       "status": "queued",
       "created": "2026-12-14T19:31+05:30"
+    },
+    {
+      "id": "20261214-193334-en-why-deposited-checks-are-hel",
+      "title": "Where Your Deposit Goes For Three Days",
+      "topic": "Why deposited checks are held",
+      "canonical_en": "Why do banks and shops hold your money for days after a deposit (the hold on checks)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "how",
+      "hook_line": "Your bank says the money is there. Your bank also says you can't spend it.",
+      "duration": 66.95,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261214-193334-en-why-deposited-checks-are-hel",
+      "status": "queued",
+      "created": "2026-12-14T20:37+05:30"
     }
   ],
   "version": 2,

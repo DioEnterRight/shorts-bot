@@ -3387,6 +3387,24 @@
       "video_id": "20261214-175004-en-why-banks-use-one-snaking-li",
       "status": "produced",
       "created": "2026-12-14T19:31+05:30"
+    },
+    {
+      "canonical_en": "Why do banks and shops hold your money for days after a deposit (the hold on checks)?",
+      "question": "Why does a deposited check show money but not let you spend it?",
+      "hook": "Your money is in the bank, and you still can't touch it.",
+      "angle": "A tiny story of one check physically traveling between banks, and why the hold exists.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-193334-en-why-deposited-checks-are-hel",
+      "status": "produced",
+      "created": "2026-12-14T20:37+05:30"
     }
   ],
   "backlog": [
@@ -4336,43 +4354,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why do banks and shops hold your money for days after a deposit (the hold on checks)?",
-      "title": "Where Your Deposit Goes For Three Days",
-      "question": "Why does a deposited check show money but not let you spend it?",
-      "hook": "Your money is in the bank, and you still can't touch it.",
-      "angle": "A tiny story of one check physically traveling between banks, and why the hold exists.",
-      "why_care": "Everyone has been blocked from money that looked like theirs.",
-      "payoff": "The money wasn't yours yet. It was only a promise on its way.",
-      "visual_moments": [
-        "Check carried by a courier between two bank buildings",
-        "Balance screen with a padlock",
-        "Clock ticking over the counter"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Really Works",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_loophole",
-        "hook": "how_question",
-        "tone": "cautionary",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-14T19:31+05:30"
     }
   ]
 }
