@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: crosscpu
+  BENCH_MODE: "off"
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 

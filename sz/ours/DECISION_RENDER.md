@@ -1,11 +1,17 @@
 # Render host decision: can free GitHub runners render 2 heavy 45 s videos a day? (prompt 1e, 2026-12-13/14)
 
-**Decision: No for the final.** Free GitHub runners cannot render 2 heavy 45 s Segment Zero videos a day at full final
-quality, and not even one heavy video in the planning case. **They can do the cheap stages: the Gate B hook, rough and
-mid for every video** (46-66 runner-h and 9-10 h wall per heavy 45 s video, 5-7 such videos a day of room). No
-`github` final backend is built; `render_hosts` is left as it is. A faster rasteriser (Mesa lavapipe) cuts a final
-frame 4.1-5.2x on the same runner but changes the picture (the sky clouds change shape), so it is not used. Paid hosts
-were not checked, timed or estimated in this prompt (owner: "only check the free run"; they will ask for the paid ones).
+**Decision: No for the final, as the rules stand.** On SwiftShader (what Chrome uses on a runner) free GitHub runners
+cannot render 2 heavy 45 s Segment Zero videos a day at full final quality, not even one heavy video in the planning
+case. **They can do the cheap stages: the Gate B hook, rough and mid for every video** (46-64 runner-h and 9-10 h wall
+per heavy 45 s video, 5-7 such videos a day of room). No `github` final backend is built; `render_hosts` is left as it is.
+
+Mesa lavapipe, a second CPU rasteriser, is 4.1-5.2x faster on a final frame on the same runner, and with it 2 heavy
+videos a day **would fit** (136 runner-h and 17 h per heavy video in the planning case). It is not used because it is
+not byte-identical to SwiftShader and the owner's fast-render brief allows hash-identical changes only. That is a
+rule-based No, not a capacity or a visible-quality one: its sky differs from SwiftShader's, but the real final on a
+T4 GPU draws a third, different sky, and lavapipe's picture is the same on every runner CPU (no chunk seams). **It flips
+to Yes if the owner drops the byte-identical rule for the rasteriser.** Paid hosts were not checked, timed or estimated
+in this prompt (owner: "only check the free run"; they will ask for the paid ones).
 
 [M] measured · [D] derived from measured numbers · [A] assumption.
 
@@ -14,11 +20,12 @@ were not checked, timed or estimated in this prompt (owner: "only check the free
 `.github/workflows/sz-runner-bench.yml` with `sz/ours/ci/runner_bench.mjs` (the pack's render path, unedited: the
 engine's own `window.render(t)` + `window.grab()`, same Chrome launch as `render.mjs`), one `ubuntu-latest` job per
 film. Runs 49126434069 (smoke), 49128964422 (full), 49139153675 (Chrome processes per runner), 49144889716,
-49171659109 and 49173611553 (WebGL rasterisers), 2026-12-13/14.
+49171659109, 49173611553 and 49183508363 (WebGL rasterisers), 2026-12-13/14. Every job of every run finished green
+except 49139153675's town-square job (lost its runner at 4 Chromes); 49144889716 ran green but measured nothing (see below).
 
 - Runner [M]: image `ubuntu-26.04` 20261129.15.1 (that is what `ubuntu-latest` is now), Google Chrome 158.0.8127.88,
   4 vCPU, 15.3-15.6 GiB RAM, no GPU. CPUs seen: AMD EPYC 9V74, AMD EPYC 7763, Intel Xeon 6975P-C, Intel Xeon Platinum
-  8370C and 8573C. WebGL: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`. Peak
+  8370C and 8573C, AMD EPYC 9V45. WebGL: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`. Peak
   RAM with one Chrome 2.1-7.0 GiB (train-robbery final the most).
 - Seconds per frame [M] (one job each; the final at FULL `s=2&mb=6&mbmax=32&sh=.7`; no frame came near the 2 h cut):
 
@@ -83,19 +90,36 @@ Run 49173611553, paired on the same runner (the same 5 FULL final frames per fil
 Final speed-up = the film's 5 SwiftShader frame times over its 5 lavapipe ones. Peak RAM 3.9-5.4 GiB on lavapipe,
 3.6-7.1 GiB on SwiftShader. Lavapipe page load 29-133 s.
 
-**The picture changes, so lavapipe is not used.** The pass rules were written before the run
-(`C:\Users\Asus\shorts-bot-local\proof\2026-12-13_github1e\lavapipe_pass_criteria.md`, result appended there):
-SSIM ≥ 0.99 on every frame fails on three films. It is not a glitch but a different picture: the procedural sky clouds
-change shape (golden-spike frames 0 and 211, the train-robbery night cloud at frame 296), and motion-blur streak edges
-differ (golden-spike frame 123, up to 48/255). Everything else differs only in anti-aliasing and 8-bit rounding (p99
-6-9/255). Lavapipe matches SwiftShader byte for byte on no frame. Across runners it is byte-identical only within one
-CPU model: town-square frame 0 is 553ece7dedc86dfc on both EPYC 9V74 jobs and 566d309ef1948c63 on all three Xeon 8573C
-jobs (SSIM 0.99987 between them, max 7/255); SwiftShader gives the same bytes on both CPUs (f687785d99dec2f7). Likely
-cause, not isolated: the sky noise hashes with `fract(sin(dot(p, ...)) * 43758.5453)` (`world/sky_desert.js:53`), and
-each rasteriser computes `sin` of large arguments differently. SwiftShader stays for every stage, so the hook, rough,
-mid and final the director sees are the same picture.
+**Picture.** The pass rules were written before the run
+(`C:\Users\Asus\shorts-bot-local\proof\2026-12-13_github1e\lavapipe_pass_criteria.md`, results and an addendum
+appended there). Against SwiftShader, SSIM ≥ 0.99 on every frame fails on three films: the procedural sky clouds take
+another shape (golden-spike frames 0 and 211, the train-robbery night cloud at frame 296) and motion-blur streak edges
+differ (golden-spike frame 123, up to 48/255); elsewhere only anti-aliasing and 8-bit rounding differ (p99 6-9/255).
+Lavapipe matches SwiftShader byte for byte on no frame. But SwiftShader is not the real final either: the golden-spike
+final rendered on a Tesla T4 GPU in prompt 1c (`ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)`)
+draws a third sky, and both CPU rasterisers miss it by the same margin (SSIM frame 0 / 211: SwiftShader 0.951 / 0.945,
+lavapipe 0.945 / 0.944; the sky-free frame 123 is 0.978 for both, the video codec's floor). Likely cause, not isolated:
+golden-spike's sky (preset `desert_day`, `world/sky_desert.js:53`) hashes with `fract(sin(dot(p, ...)) * 43758.5453)`,
+and each rasteriser computes `sin` of large arguments differently. Lavapipe's sky does not boil: frame-to-frame change in
+the sky band, and its high-frequency part, match SwiftShader within 3 % on all four films.
 
-For the record only, not adopted [D]: a heavy final pass on lavapipe would be about 38-56 runner-h (159-230 / 4.14).
+**Same picture on every runner CPU.** Run 49183508363 (golden-spike frames 0 and 211, 6 jobs): byte-identical on every AMD
+runner (EPYC 7763 x3, EPYC 9V45, and EPYC 9V74 in run 49173611553) and on both Intel Xeon 8573C runners; AMD vs Intel
+mean 0.004/255, max 6/255, SSIM 0.99998. The clouds are the same everywhere, so chunks rendered on mixed CPUs would not
+seam. SwiftShader is byte-identical across CPUs (town-square frame 0 f687785d99dec2f7 on EPYC 9V74 and Xeon 8573C).
+
+**Capacity on lavapipe** (`C:\Users\Asus\shorts-bot-local\proof\2026-12-13_github1e\capacity_lavapipe.md`, the same
+model with the paired rates; planning case scales by SwiftShader's CPU factors [A]):
+
+| per 45 s video, every stage on GitHub | lavapipe runner-h / wall h / a day, as measured | planning case | SwiftShader in the same paired run, planning case |
+|---|---|---|---|
+| heavy (golden-spike-like) | 96.7 / 14.4 / 3 | 136.2 / 17.1 / **2** | 530.1 / 43.3 / 0 |
+| town-like | 103.8 / 14.9 / 3 | 134.7 / 17.0 / 2 | 625.4 / 50.5 / 0 |
+| demo-like | 99.5 / 14.6 / 3 | 140.1 / 17.3 / 2 | 619.7 / 49.3 / 0 |
+| light (train-robbery-like) | 51.5 / 11.4 / 6 | 65.9 / 12.4 / 5 | 321.4 / 29.4 / 0 |
+
+So lavapipe is not turned down for speed, seams or a visible defect, but by the rule that a fast-render change must be
+byte-identical. SwiftShader stays the rasteriser on runners.
 
 ## Capacity per 45 s video (1350 frames)
 
@@ -134,26 +158,27 @@ video: 46.1 runner-h / 9.1 h as measured, 64.3 / 10.3 h planning.
 
 ## The owner's CPU-only fast-render ideas: do they help?
 
-**Answer: only one idea cuts real time, the rasteriser swap (4.1-5.2x on a final frame), and it changes the picture, so
-no. The rest save under 3 % each or were not measured.** The master prompt itself is not on disk; this answers the idea
+**Answer: one idea really helps, the rasteriser swap: Mesa lavapipe is 4.1-5.2x faster on a final frame, and with it
+2 heavy videos a day would fit on free runners. It is held back only by the brief's own rule (hash-identical changes
+only): its bytes differ from SwiftShader's, though no worse to the eye, the same on every CPU, and SwiftShader does not
+match the GPU final either. The other ideas save under 3 % each, nothing, or were not measured.** The master prompt itself is not on disk; this answers the idea
 list as relayed (the same 8 ideas the 14 Dec free-render research session was given). Rule kept: no quality cut;
 byte-identical, or checked against the SwiftShader frame.
 
 | idea | status | cuts runner time? | evidence |
 |---|---|---|---|
-| backend bake-off (SwiftShader / lavapipe / llvmpipe) | measured | yes, 4.1-5.2x final, 1.9-5.0x rough/mid, **but the picture changes: not used** | "Other WebGL rasterisers" above |
+| backend bake-off (SwiftShader / lavapipe / llvmpipe) | measured | **yes**: lavapipe 4.1-5.2x final, 1.9-5.0x rough/mid; 2 heavy a day fit | not byte-identical to SwiftShader, so held back by the rule below; "Other WebGL rasterisers" above |
 | more Chrome per runner | measured | no | 0.99x with 2, 0.95x with 4; 4 fill the RAM and can lose the runner [M] |
 | persistent browser, compile once + warm-up | bounded from measured numbers | ≤ 3 %, and already done | `render.mjs` keeps one browser per chunk; the page load (cold frame + shader compile) is 25-591 s once per chunk, ≤ 3 % of a 6 h chunk [M/D] |
 | raw pixels to ffmpeg instead of screenshots/PNG | bounded from measured numbers | < 0.02 % for the transfer | the engine already reads its own canvas (`grab()`), not a page screenshot; transfer 0.01-0.04 s of a 195-1517 s frame [M]; the JPEG encode inside `grab()` was not timed |
 | lossless intermediate (libx264rgb / FFV1) | not measured | not a speed item | drops one lossy JPEG generation: a quality item for the final encode; changes output bytes [A] |
 | sharding with a seam check | derived | wall time only | already how the farm works (chunks); runner-hours per video stay the same; the seam check is a QC step worth keeping |
 | pinned runner image | measured (image drift) | not a speed item | `ubuntu-latest` already moved to `ubuntu-26.04` (Chrome 158, Mesa 26.2.4) [M]; pin the bot's render jobs to the image that was measured |
-| hash-identical changes only | rule | - | kept; the rasteriser swap is the one idea that breaks it |
+| hash-identical changes only | rule | - | kept; it is the only thing that stops the rasteriser swap |
 
 The time sits in the rasteriser: a FULL final sub-frame is 36-47 s of SwiftShader work at 94 % CPU [M], and JS,
 page load, transfer and encode are each under a few percent. Only fewer pixels or sub-frames (a quality cut, not
-allowed) or a faster rasteriser with the same picture can cut it, and the one faster rasteriser on offer does not
-give the same picture.
+allowed) or a faster rasteriser can cut it; the one on offer gives a different byte stream, not a worse picture.
 
 ## Consequences
 
@@ -162,8 +187,10 @@ give the same picture.
   (6-35 s) render fine through `render.mjs` as shipped; a hook or final frame on a runner (195-1517 s) would hit
   Puppeteer's 180 s protocol timeout inside `render.mjs` (default `protocolTimeout` 180 000 ms in puppeteer-core
   24.43.1), so the hook needs the timeout lifted in our wrapper (the pack stays unedited).
-- Every stage keeps SwiftShader (`render.mjs` as shipped picks it on a runner), so the director checks the same
-  picture at every stage; pin the render jobs' runner image so Chrome and the rasteriser do not drift under them.
+- The sky depends on the rasteriser: a hook, rough or mid rendered on a runner (SwiftShader or lavapipe) never shows
+  the sky of a final rendered on a GPU. Which rasteriser the cheap stages use is open; SwiftShader stays (`render.mjs`
+  as shipped picks it on a runner). Lavapipe would cut hook + rough + mid of a heavy video from 64.3 to 23.8 runner-h
+  (planning case). Pin the render jobs' runner image so Chrome and Mesa do not drift under them.
 - The final has no free host that does 2 heavy a day at full quality. Paid hosts: not checked in this prompt; the
   owner will ask. `render_hosts` keeps its current final host until then.
 - The 15 slots assume the kit render farm (12 jobs at 15:40 UTC) retires when SZ replaces the kit pipeline. Until then
@@ -179,5 +206,5 @@ give the same picture.
 
 - The real hook length and the real fix re-render share of a gated episode (sz/ours/ESTIMATE.md [A] values used).
 - JPEG encode time inside `grab()` on its own.
-- Lavapipe across CPU models on a cloud-heavy frame (only town-square frame 0 was compared); not needed now that it is not used.
-- Which rasteriser matches a real GPU render of the same frame (both CPU rasterisers were only compared with each other).
+- A GPU render of town-square, train-robbery or the demo shot (only golden-spike's T4 final exists to compare).
+- Lavapipe on the train-robbery night sky across CPUs (golden-spike's day sky was checked).

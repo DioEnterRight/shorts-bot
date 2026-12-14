@@ -143,8 +143,8 @@ HOSTS = [
 ]
 # Free GitHub runners (4 vCPU, no GPU, SwiftShader) were measured in prompt 1e: FULL final 310-635 s for a film's mean
 # frame, so a heavy 45 s final is 159-230 runner-h a pass; they take the cheap stages, never a final. Mesa lavapipe
-# is 4.1-5.2x faster on the same runner but changes the picture (sky clouds), so SwiftShader stays for every stage
-# (sz/ours/DECISION_RENDER.md, pipeline/runner_capacity.py).
+# is 4.1-5.2x faster (2 heavy a day would fit) but not byte-identical to SwiftShader, which the fast-render rule
+# requires, so SwiftShader stays (sz/ours/DECISION_RENDER.md, pipeline/runner_capacity.py).
 # In code but off (owner, 13 Dec): never picked by the daily loop.
 OFF_HOSTS = [
     # Lightning: CLI login works (12 Dec), but the free account has no credits (a T4 job was refused: "organization ran
