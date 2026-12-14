@@ -19,7 +19,8 @@ DEST="${RUNNER_TEMP:-/tmp}/cft"; mkdir -p "$DEST"
 URL="https://storage.googleapis.com/chrome-for-testing-public/$CHROME_V/$PLAT/chrome-$PLAT.zip"
 curl -fsSL --retry 4 -o "$DEST/chrome.zip" "$URL"
 ZSHA=$(sha256sum "$DEST/chrome.zip" 2>/dev/null | cut -d' ' -f1 || shasum -a 256 "$DEST/chrome.zip" | cut -d' ' -f1)
-(cd "$DEST" && unzip -q -o chrome.zip)
+if command -v unzip > /dev/null; then (cd "$DEST" && unzip -q -o chrome.zip)   # keeps the symlinks a macOS .app needs
+else "$PY" -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$DEST/chrome.zip" "$DEST"; fi   # Windows runners: no unzip
 case "$PLAT" in
   linux*) CP="$DEST/chrome-$PLAT/chrome" ;;
   mac*) CP="$DEST/chrome-$PLAT/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" ;;
