@@ -94,7 +94,7 @@ export async function build(ctx) {
   const lib = !!(BAGM || LAMPM), camP0 = LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.75, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const ly = LAMPM ? { yaw: 0 } : {};   // the lamp: its bail in the plane facing the lens (seen edge-on, the near leg of the bail ran up over the front of the fist), along the line between A and B
   const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
-  const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: LAMPM ? at(.95, .62, .15) : at(lx, .62, .45), ...ly }]
+  const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: LAMPM ? at(.85, .62, .26) : at(lx, .62, .45), ...ly }]
     : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
   const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
@@ -126,7 +126,7 @@ export async function build(ctx) {
         else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA, ...LH }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA, ...LH }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.012, .045)) : mid, side: sB, ...LH }));   // the lamp: B's fist beside A's on the bail, not round A's mitten
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB, ...LH }));
         else if (LAMPM && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];

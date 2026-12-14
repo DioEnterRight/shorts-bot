@@ -84,7 +84,7 @@ MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts"
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
 HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
-HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)(?!\s+handles?\b)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
+HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
 YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
@@ -449,12 +449,21 @@ def worst(*verdicts: str) -> str:
     return max(verdicts, key=VERDICTS.index)
 
 
-def blocking(f) -> bool:
+GRIP_REF = re.compile(r"\bg\d{2,}\b|\bgrip|\b\d+(?:\.\d+)?\s*s\b|\bhands?\b(?!\s*lamp)", re.IGNORECASE)
+
+
+def blocking(f, step: str | None = None) -> bool:
     """A judge finding is blocking unless marked a note; a hand, grip or held-prop finding is ALWAYS blocking (the owner's hands
-    rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand)."""
+    rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand). Step "model" (a library model's
+    pass: turntable stills t0.00.. and the hands proof's grip crops): a note is promoted only when it points at a grip crop or the
+    fixture's timeline (a note on the stills about a "hand lamp" or a "carrying handle" is about the model, not a hand)."""
     if not isinstance(f, dict):
         return True
-    return str(f.get("severity", "blocking")).lower() != "note" or bool(HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"))
+    if str(f.get("severity", "blocking")).lower() != "note":
+        return True
+    if not HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"):
+        return False
+    return step != "model" or bool(GRIP_REF.search(f"{f.get('time', '')} {f.get('where', '')}"))
 
 
 def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
@@ -745,10 +754,10 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             else:
                 m2 = machine
                 if "verdict" not in v and "pass" in v:   # a plain sz_rules checker answer
-                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f)] else "fix"
+                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f, packet.get("step"))] else "fix"
                 v["fixes"] = list(v.get("fixes") or []) + [
                     {"kind": "judge:blocking", "what": f.get("what", ""), "where": f.get("time", ""), "fix": f.get("fix", "")}
-                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f)]
+                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f, packet.get("step"))]
             result = combine(m2, v, strict, round_, grips, packet.get("work"))
             result.update(judge=who, answer={k: val for k, val in v.items() if not k.startswith("_")})
             break

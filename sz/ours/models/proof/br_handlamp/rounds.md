@@ -56,3 +56,8 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   the fireman's body, the lamp carried 0.27 m out from the chest; and a colour/handle note promoted because "carrying handle"
   matched the hand words: the director's hand words now leave "carrying handle" alone). Fixture: both holders carry the lamp
   0.40 m out and 0.14 m to the side. My table on the 7 crops (full size): all ok, both bail legs clear of the body.
+- fourth hands fix (the judge's own verdict on the fixture above: pass, all 7 crops ok; two notes promoted by hand words: the two
+  fists overlap at the bail's apex at the handover, and the set-down point at the crate's edge; a third, on the turntable, was
+  promoted only because the model is a "hand lamp": a model-step note now blocks only when it points at a grip crop). Fixture:
+  B takes the bail on its shoulder, 6.5 cm along and 4 cm down from A's mitten; the lamp is set down 0.2 m inside the crate's
+  edge. My table on the 7 crops (full size): all ok.

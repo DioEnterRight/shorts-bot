@@ -1,39 +1,39 @@
 {
  "id": "br_handlamp",
  "module_sha": "c3c5f29e3c7700f1",
- "hands_sha": "3858005955ad22ee",
+ "hands_sha": "2394e477cd7fd29e",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "judge",
-   "what": "The right leg of the bail disappears while the fireman carries the lamp.",
-   "where": "Hand fixture 'lamp', t = 3.9 s (g04), fireman's left hand",
-   "fix": "Move the carry position forward or toward the camera so the fireman's body no longer hides or cuts the bail, then re-render the grip crops. The model itself shows both legs in all four turntable views."
+   "kind": "judge:blocking",
+   "what": "At the handover the two fists overlap on the narrow bail.",
+   "where": "2.80 s",
+   "fix": "Optionally offset the two fists a little more along the bail."
   },
   {
    "kind": "judge:blocking",
-   "what": "The held lamp's handle looks broken: only the left leg of the bail runs from the glove to the drum. The right leg is gone, leaving just the pivot stub at the right shoulder. It appears to be hidden inside or behind the fireman's body.",
-   "where": "3.9 s (g04, fireman L carry)",
-   "fix": "In the hand fixture, keep the whole lamp, including the far bail leg, on the camera side of the fireman's body through the carry. Re-shoot the crop at 3.9 s and check the frames between 3.3 s and 4.4 s."
+   "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
+   "where": "4.40 s",
+   "fix": "Optionally set the lamp down a few centimetres further in."
   },
   {
    "kind": "judge:blocking",
-   "what": "The grey paint, brass-coloured bezel and knob, and absence of a rear carrying handle are not sourced in the facts.",
-   "where": "model views",
-   "fix": "Check against a reference photo of the BR pattern. No build change is required by the facts."
+   "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
+   "where": "turntable, all angles",
+   "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
   }
  ],
  "answer": {
-  "film_sha": "c3c5f29e3c7700f1+3858005955ad22ee",
-  "sight": "9551",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "c3c5f29e3c7700f1+2394e477cd7fd29e",
+  "sight": "3951",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a BR-style paraffin hand lamp: a cylindrical drum, a vented chimney with a cap, a bull's-eye lens in a bezel, a hinged side door and a wire bail. I see no feature of another type, era or region. The red lens, brass-coloured bezel and knob, grey paint and the lack of a rear handle are not covered by the facts, so they are notes only.",
-   "2": "The turntable views (t0.00 to t3.00) show no hole, floating part or part passing through another. The thin vertical line down the drum below one bail pivot reads as a sheet joint. The lens glass is almost invisible in side view (t1.00). In the hand fixture at 3.9 s (g04), the bail's right leg is missing between the fireman's glove and its pivot on the drum, although it shows at 3.3 s and 4.4 s.",
-   "3": "The facts give 0.146 m across and 0.35 m to the handle top, or about 0.46 to 0.53 m tall as a held hero prop at 1.3 to 1.5x. The turntable proportions are slightly taller and slimmer than 0.146 x 0.35, but not clearly wrong. Beside the two figures it reads as a large, readable hand lamp.",
-   "4": "Yes. It has clean PBR surfaces, rounded shoulder, base rim and bezel edges that catch the light, and a clear silhouette. It does not look like a stack of raw primitives. It is plainer and more muted than the style frames."
+   "1": "Yes. It reads as a UK railway paraffin hand lamp: a round drum, a vented chimney with a cap, one bull's-eye lens and a wire bail. I saw no feature that clearly belongs to another type (no glass globe, no wire cage), era or region. The facts do not source the brass bezel, red glass, brass shoulder knob, rear hinged door, grey-cream paint or the lack of a fixed back handle, so these are notes only.",
+   "2": "Nothing clearly floats, passes through another part or shows a hole. A thin vertical body seam runs under one bail pivot (t0.00 left, t1.00 centre, t3.00 left) and reads as a sheet-metal joint. There is a sharp shading crease on the shoulder near that pivot (t0.00, t3.00). The rear door stands slightly proud of the drum (t1.00 left edge).",
+   "3": "Acceptable. The bail-top height to drum width ratio is about 2.4 to 2.7 in the turntable views, against 2.40 from the facts (0.35 / 0.146 m), with perspective adding some error. Beside the figures the drum is about one mitten wide, which reads correctly as an enlarged held hero prop.",
+   "4": "Yes. It has clean shading, a rounded shoulder and bezel, a beaded base rim that catches the light, and a readable silhouette. It is plainer than the look-pack locomotive but is not a stack of raw primitives."
   },
   "hands": {
    "g00": "ok",
@@ -46,47 +46,60 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "3.9 s (g04, fireman L carry)",
-    "what": "The held lamp's handle looks broken: only the left leg of the bail runs from the glove to the drum. The right leg is gone, leaving just the pivot stub at the right shoulder. It appears to be hidden inside or behind the fireman's body.",
-    "fix": "In the hand fixture, keep the whole lamp, including the far bail leg, on the camera side of the fireman's body through the carry. Re-shoot the crop at 3.9 s and check the frames between 3.3 s and 4.4 s."
+    "severity": "note",
+    "time": "grip crops 1.10-4.60 s",
+    "what": "The lens faces away from the camera the whole time, so on a phone the lamp can read as a small churn or gas bottle.",
+    "fix": "When an episode uses it, turn the lens at least three-quarters toward the camera."
    },
    {
     "severity": "note",
-    "time": "model t1.00",
-    "what": "The lens glass is a very faint halo in side view and barely reads as a bull's-eye dome.",
-    "fix": "Optionally give the glass a little more opacity or a highlight."
+    "time": "turntable t0.00, t1.00, t3.00",
+    "what": "The body seam reads as a thin dark slot or stray rod, and the shoulder has a shading crease next to the pivot.",
+    "fix": "Optionally soften the seam and smooth the shoulder normals."
    },
    {
     "severity": "note",
-    "time": "model t0.00, t3.00",
-    "what": "The fixed red lens is not sourced in the facts and could read as a tail lamp.",
-    "fix": "Confirm the lens colour from a source before a story depends on it."
+    "time": "turntable, all angles",
+    "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
+    "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
    },
    {
     "severity": "note",
-    "time": "model views",
-    "what": "The grey paint, brass-coloured bezel and knob, and absence of a rear carrying handle are not sourced in the facts.",
-    "fix": "Check against a reference photo of the BR pattern. No build change is required by the facts."
+    "time": "turntable t0.00-t2.00",
+    "what": "The bail may stand slightly tall against the assumed 0.35 m height and 0.146 m drum.",
+    "fix": "Optionally lower the bail arch a little."
+   },
+   {
+    "severity": "note",
+    "time": "2.80 s",
+    "what": "At the handover the two fists overlap on the narrow bail.",
+    "fix": "Optionally offset the two fists a little more along the bail."
+   },
+   {
+    "severity": "note",
+    "time": "4.40 s",
+    "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
+    "fix": "Optionally set the lamp down a few centimetres further in."
    }
   ],
   "fixes": [
    {
-    "what": "The right leg of the bail disappears while the fireman carries the lamp.",
-    "where": "Hand fixture 'lamp', t = 3.9 s (g04), fireman's left hand",
-    "fix": "Move the carry position forward or toward the camera so the fireman's body no longer hides or cuts the bail, then re-render the grip crops. The model itself shows both legs in all four turntable views."
+    "kind": "judge:blocking",
+    "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
+    "where": "turntable, all angles",
+    "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
    },
    {
     "kind": "judge:blocking",
-    "what": "The held lamp's handle looks broken: only the left leg of the bail runs from the glove to the drum. The right leg is gone, leaving just the pivot stub at the right shoulder. It appears to be hidden inside or behind the fireman's body.",
-    "where": "3.9 s (g04, fireman L carry)",
-    "fix": "In the hand fixture, keep the whole lamp, including the far bail leg, on the camera side of the fireman's body through the carry. Re-shoot the crop at 3.9 s and check the frames between 3.3 s and 4.4 s."
+    "what": "At the handover the two fists overlap on the narrow bail.",
+    "where": "2.80 s",
+    "fix": "Optionally offset the two fists a little more along the bail."
    },
    {
     "kind": "judge:blocking",
-    "what": "The grey paint, brass-coloured bezel and knob, and absence of a rear carrying handle are not sourced in the facts.",
-    "where": "model views",
-    "fix": "Check against a reference photo of the BR pattern. No build change is required by the facts."
+    "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
+    "where": "4.40 s",
+    "fix": "Optionally set the lamp down a few centimetres further in."
    }
   ]
  },

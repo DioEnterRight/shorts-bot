@@ -94,18 +94,29 @@ def test_every_held_model_has_grip_points_and_a_part_to_hold():
     assert len(lib()["class40"]["grips"]) == 8 and all(g["kind"] == "handle" for g in lib()["class40"]["grips"])   # the cab grab rails
 
 
-@pytest.mark.parametrize("mid", OURS)
-def test_the_models_built_by_the_method_carry_their_proof(mid):
-    rows = {r["rule"]: r for r in director.model_rows(mid)}
-    bad = {k: r["detail"] for k, r in rows.items() if not r["ok"]}
-    assert not bad, bad   # >= 3 rounds with sheets and defects, the last spec check, hands, the director's pass on this module, the GLB
-    e = lib()[mid]
-    assert (ROOT / e["glb"]).read_bytes()[:4] == b"glTF"
+def saved_builds():
+    """The library models built by MODELS.md that are saved (a GLB on disk: model_lib.py save needs the director's pass)."""
+    return [i for i, e in lib().items() if str(e.get("proof", "")).startswith("sz/ours/models/proof/") and e.get("glb") and (ROOT / e["glb"]).is_file()]
 
 
-def test_a_carrying_handle_is_a_part_not_a_hand():
-    assert not director.HANDY.search("the absence of a rear carrying handle is not sourced")   # a model note about a part stays a note
-    assert director.HANDY.search("the fireman carrying the lamp") and director.HANDY.search("carries it in one hand")
+def test_the_saved_builds_carry_their_proof():
+    saved = saved_builds()
+    assert len(saved) >= 2 and any(director.held(lib()[i]) for i in saved), saved   # the goal: two built models, one held in the hands proof
+    for mid in saved:
+        rows = {r["rule"]: r for r in director.model_rows(mid)}
+        bad = {k: r["detail"] for k, r in rows.items() if not r["ok"]}
+        assert not bad, (mid, bad)   # >= 3 rounds with sheets and defects, the last spec check, hands, the director's pass on this module and hands proof, the GLB
+        assert (ROOT / lib()[mid]["glb"]).read_bytes()[:4] == b"glTF"
+    for mid in set(OURS) - set(saved):   # a build that has not passed is never matched (director.facts)
+        assert mid not in director.facts()
+
+
+def test_a_model_note_blocks_only_when_it_points_at_a_grip_crop():
+    still = {"severity": "note", "time": "turntable, all angles", "what": "the brass bezel is not in the facts", "fix": "check a photo of a BR hand lamp"}
+    crop = {"severity": "note", "time": "2.80 s", "what": "at the handover the two fists overlap on the bail", "fix": "offset them"}
+    assert director.blocking(still) and not director.blocking(still, "model")   # "hand lamp" on the turntable stills is the model's name
+    assert director.blocking(crop, "model") and director.blocking({**crop, "time": "g02"}, "model")   # a hands note on a grip crop still blocks
+    assert not director.blocking({**crop, "what": "the label stands off the canvas", "fix": "lay it flat"}, "model")
 
 
 def test_spec_check_catches_a_wrong_size_and_missing_grips():
