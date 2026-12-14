@@ -1117,6 +1117,12 @@
       "video_id": "aLsR08Ut0DY",
       "local_id": "20261214-193334-en-why-deposited-checks-are-hel",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T21:08:45+00:00",
+      "video_id": "ue778eqPpnw",
+      "local_id": "20261214-215521-en-counterfeit-detector-pen",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1763,6 +1769,10 @@
     {
       "ts": "2026-12-14T18:34:52+00:00",
       "local_id": "20261214-193334-en-why-deposited-checks-are-hel"
+    },
+    {
+      "ts": "2026-12-14T21:08:45+00:00",
+      "local_id": "20261214-215521-en-counterfeit-detector-pen"
     }
   ],
   "attempts": [
@@ -2570,6 +2580,11 @@
       "ts": "2026-12-14T18:34:52+00:00",
       "local_id": "20261214-193334-en-why-deposited-checks-are-hel",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T21:08:45+00:00",
+      "local_id": "20261214-215521-en-counterfeit-detector-pen",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2857,5 +2872,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T21:00:03+00:00"
+  "last_reconcile": "2026-12-14T21:08:45+00:00"
 }
