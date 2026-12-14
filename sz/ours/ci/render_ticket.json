@@ -1,9 +1,75 @@
 {
- "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length).",
- "purpose": "1e2 smoke (2): pipeline end to end, determinism (two page loads), scene keys equal across rasterisers, fingerprint cost on the runner",
- "max_parallel": 2,
+ "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
+ "purpose": "1e2 full-video check (golden-spike, whole film: lavapipe vs the SwiftShader reference, sky masked) + backend bake-off arms on the same film (lavapipe and SwiftShader on free arm64 runners, Windows WARP, a short macOS GPU probe); determinism controls: SwiftShader and lavapipe drawn twice in two page loads, with and without the fingerprint hooks",
+ "max_parallel": 11,
  "renders": [
-  {"label": "smoke-lvp", "film": "golden-spike", "arm": "lavapipe", "frames": "209-213", "repeat": true},
-  {"label": "smoke-ss", "film": "golden-spike", "arm": "swiftshader", "frames": "209-213", "repeat": true}
+  {
+   "label": "bo-metal",
+   "film": "golden-spike",
+   "arm": "metal",
+   "frames": "0-1",
+   "deadline_min": 15,
+   "single": true
+  },
+  {
+   "label": "bo-lvp-arm64",
+   "film": "golden-spike",
+   "arm": "lavapipe-arm64",
+   "frames": "0-1,121-124,209-213",
+   "single": true
+  },
+  {
+   "label": "bo-ss-arm64",
+   "film": "golden-spike",
+   "arm": "swiftshader-arm64",
+   "frames": "0-1,121-124,209-213",
+   "single": true
+  },
+  {
+   "label": "bo-warp",
+   "film": "golden-spike",
+   "arm": "warp",
+   "frames": "0-1,121-124,209-213",
+   "single": true
+  },
+  {
+   "label": "gs-lvp",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "all",
+   "target_h": 3
+  },
+  {
+   "label": "gs-ss",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "frames": "all"
+  },
+  {
+   "label": "det-ss",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "frames": "209-211",
+   "repeat": true,
+   "single": true
+  },
+  {
+   "label": "det-ss-nofp",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "frames": "209-211",
+   "repeat": true,
+   "single": true,
+   "nofp": true
+  },
+  {
+   "label": "det-lvp-nofp",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "209-211",
+   "repeat": true,
+   "single": true,
+   "nofp": true
+  }
  ]
 }

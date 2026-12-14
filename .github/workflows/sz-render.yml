@@ -49,6 +49,8 @@ jobs:
           mkdir -p plan
           if [ -n "${TICKET_IN:-}" ]; then printf '%s' "$TICKET_IN" > plan/ticket.json; else cp sz/ours/ci/render_ticket.json plan/ticket.json; fi
           python3 -c "import json;t=json.load(open('plan/ticket.json'));print(json.dumps(t,indent=1))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Pinned renderer (census draws the 2D cards with the render's rasteriser)
+        run: bash sz/ours/ci/renderer_setup.sh lavapipe ubuntu-latest
       - name: Workspace + episodes
         run: |
           bash sz/ours/setup_ws.sh > /dev/null
@@ -60,21 +62,21 @@ jobs:
           python3 ../ours/ci/apply_patch.py . "$(python3 -c "import json;t=json.load(open('../../plan/ticket.json'));print(json.dumps(t.get('patch') or []))")"
       - name: Sub-frame counts (scene keys when the cache is on)
         working-directory: sz/ws
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
         run: |
           set -euo pipefail
           python3 - <<'PY' > ../../plan/films.txt
           import json
           t = json.load(open('../../plan/ticket.json'))
           seen = {}
-          for r in t['renders']:
-              seen.setdefault(r['film'], (r.get('q') or 's=2&mb=6&mbmax=32&sh=.7', seen.get(r['film'], ('', False))[1] or bool(r.get('cache'))))
-          for f, (q, c) in seen.items(): print(f, q, 'census' if c else 'count')
+          for r in t['renders']:   # scene keys need the cached render's own rasteriser (2D canvases are rastered by it too)
+              q, c, b = seen.get(r['film'], (r.get('q') or 's=2&mb=6&mbmax=32&sh=.7', False, 'swiftshader'))
+              if r.get('cache'): c, b = True, r['arm'].split('-')[0]
+              seen[r['film']] = (q, c, b)
+          for f, (q, c, b) in seen.items(): print(f, q, 'census' if c else 'count', b)
           PY
-          while read -r film q mode; do
+          while read -r film q mode be; do
             page="episodes/$film/index.html"; [ "$film" = demo ] && page="engine/index.html"
-            node ../ours/ci/film_render.mjs "$page" --$mode --backend swiftshader --chrome-args "--enable-unsafe-swiftshader" --q "$q" --frames all --json "../../plan/counts/$film.json"
+            node ../ours/ci/film_render.mjs "$page" --$mode --backend "$be" --q "$q" --frames all --json "../../plan/counts/$film.json"
           done < ../../plan/films.txt
       - name: Frame cache index (stored manifests)
         env:
@@ -86,7 +88,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          LIVE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=100" --jq '[.workflow_runs[] | select(.name == "Render chunks" or (.name == "SZ render" and .id != '"$GITHUB_RUN_ID"'))] | length')
+          LIVE=$(python3 -m pipeline.github_render live-renders --repo "$GITHUB_REPOSITORY" --exclude-run "$GITHUB_RUN_ID")
           python3 -m pipeline.github_render plan --ticket plan/ticket.json --counts plan/counts --index plan/index.json --rfp plan/rfp.json --live-renders "$LIVE" --out plan/plan.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo "shards=$(python3 -c "import json;print(json.dumps(json.load(open('plan/plan.json'))['shards']))")" >> "$GITHUB_OUTPUT"
           echo "maxp=$(python3 -c "import json;print(json.load(open('plan/plan.json'))['max_parallel'])")" >> "$GITHUB_OUTPUT"
@@ -148,7 +150,7 @@ jobs:
           page="episodes/${{ matrix.shard.film }}/index.html"; [ "${{ matrix.shard.film }}" = demo ] && page="engine/index.html"
           DL=$(( JOB_START + 345 * 60 ))
           if [ -n "${{ matrix.shard.deadline_min }}" ]; then DL=$(( JOB_START + ${{ matrix.shard.deadline_min || 0 }} * 60 )); fi
-          extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
+          extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.nofp }}" = true ] && extra="$extra --nofp"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
           node ../ours/ci/film_render.mjs "$page" --backend "${{ matrix.shard.backend }}" --arm "${{ matrix.shard.arm }}" --label "${{ matrix.shard.label }}" \
             --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" $extra
       - name: Shard manifest

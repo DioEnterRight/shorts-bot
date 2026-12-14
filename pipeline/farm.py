@@ -108,7 +108,7 @@ def queue_cap(repo=None):
     running now, so the kit farm and the SZ renders together never take the slots Post, Make and the tickers need"""
     from .github_render import render_cap
     repo = repo or os.environ.get("GITHUB_REPOSITORY", "DioEnterRight/shorts-bot")
-    q = '[.workflow_runs[] | select(.name == "SZ render")] | length'
+    q = '[.workflow_runs[] | select(.name | startswith("SZ render"))] | length'
     res = run(["gh", "api", f"repos/{repo}/actions/runs?status=in_progress&per_page=100", "--jq", q], capture=True, check=False)
     try:
         live_runs = int((res.stdout or "0").strip() or 0)
@@ -116,7 +116,7 @@ def queue_cap(repo=None):
         live_runs = 0
     live = 0
     if live_runs:
-        q2 = '[.workflow_runs[] | select(.name == "SZ render") | .id] | .[]'
+        q2 = '[.workflow_runs[] | select(.name | startswith("SZ render")) | .id] | .[]'
         ids = run(["gh", "api", f"repos/{repo}/actions/runs?status=in_progress&per_page=100", "--jq", q2], capture=True, check=False)
         for rid in (ids.stdout or "").split():
             j = run(["gh", "api", f"repos/{repo}/actions/runs/{rid}/jobs?per_page=100", "--jq",

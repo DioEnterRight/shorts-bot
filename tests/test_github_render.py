@@ -122,3 +122,19 @@ def test_kit_farm_takes_the_render_queue_cap_minus_live_sz_jobs(monkeypatch):
     assert farm.queue_cap("o/r") == gr.render_cap(3)
     monkeypatch.setattr(farm, "run", lambda *a, **k: SimpleNamespace(stdout="0"))
     assert farm.queue_cap("o/r") == gr.render_cap(0)
+
+
+def test_live_render_jobs_counts_jobs_of_render_runs_by_run_name(monkeypatch):
+    import json as _j
+    from types import SimpleNamespace
+    runs = {"in_progress": [{"id": 1, "name": "Render chunks render-v-x-video-blender"}, {"id": 2, "name": "Post video"},
+                            {"id": 3, "name": "SZ render ticket"}], "queued": []}
+    jobs = {1: [{"status": "in_progress"}] * 12, 2: [{"status": "in_progress"}], 3: [{"status": "in_progress"}] * 4}
+
+    def fake(cmd, **k):
+        p = cmd[2]
+        if "/jobs" in p:
+            return SimpleNamespace(returncode=0, stdout=_j.dumps({"jobs": jobs[int(p.split("/runs/")[1].split("/")[0])]}))
+        return SimpleNamespace(returncode=0, stdout=_j.dumps({"workflow_runs": runs[p.split("status=")[1].split("&")[0]]}))
+    assert gr.live_render_jobs("o/r", exclude_run=3, runner=fake) == 12
+    assert gr.live_render_jobs("o/r", runner=fake) == 16

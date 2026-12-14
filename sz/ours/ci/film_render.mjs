@@ -129,7 +129,9 @@ async function open(mode, t) {
   tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
   await tab.evaluateOnNewDocument(`window.__SZMODE=${JSON.stringify(mode)};window.__SZT0=${T0};`);
-  await tab.evaluateOnNewDocument(FP);
+  // --nofp: no fingerprint at all (control: the picture with the tool's hooks vs without), a stub keeps the frame calls
+  if (opt.nofp && mode === 'render') await tab.evaluateOnNewDocument('window.__SZFP={beginFrame(){},endFrame(){return {subs:[],extra:[],noReuse:["nofp"],fp_s:0}},seenTypes:new Set(),errors:[],prof:{}};');
+  else await tab.evaluateOnNewDocument(FP);
   await tab.setViewport({ width: 1080, height: 1920 });
   const a = Date.now();
   await tab.goto(`http://127.0.0.1:${server.address().port}/${page}?${opt.q || ''}${t == null ? '' : `&t=${t.toFixed(6)}`}`, { waitUntil: 'domcontentloaded', timeout: 0 });
@@ -182,7 +184,7 @@ const OUT = path.resolve(opt.out); await mkdir(OUT, { recursive: true });
 const deadline = opt.deadline ? +opt.deadline * 1000 : Infinity, limitMs = +(opt.limit || 7200) * 1000;
 const done = new Set(existsSync(path.join(OUT, 'manifest.jsonl')) ? readFileSync(path.join(OUT, 'manifest.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).frame) : []);
 const engineV = (() => { try { return readFileSync(path.join(ROOT, 'engine', 'VERSION'), 'utf8').trim(); } catch { return null; } })();
-const shard = { page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
+const shard = { nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
 const saveShard = () => writeFile(path.join(OUT, 'shard.json'), JSON.stringify(shard, null, 1));
 // in-page: composite exactly as grab() does, then SHA-256 of the RGBA (the picture before JPEG)
 const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {

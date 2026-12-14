@@ -169,12 +169,12 @@ def plan(ticket, counts_by_film, index=None, census=None, live_other_renders=0):
             shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
                            "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")),
-                           "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or []})
+                           "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or [], "nofp": bool(r.get("nofp"))})
         if spot:
             shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(spot),
                            "n": sum(counts[f] for f in spot), "q": r.get("q", FINAL_Q), "repeat": False,
-                           "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "spot": True})
+                           "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "nofp": False, "spot": True})
     maxp = min(int(ticket.get("max_parallel", HARD_MAX)), render_cap(live_other_renders))
     return {"shards": shards, "max_parallel": max(1, maxp), "reuse": reuse_out}
 
@@ -189,6 +189,17 @@ def gh_json(args, runner=subprocess.run):
 RENDER_WORKFLOWS = ("Render chunks", "SZ render")
 
 
+def live_render_jobs(repo, exclude_run=None, runner=subprocess.run):
+    """render jobs (kit farm, SZ renders) running or queued now in one repo, this run excluded"""
+    n = 0
+    for status in ("in_progress", "queued"):
+        for run in gh_json(["api", f"repos/{repo}/actions/runs?status={status}&per_page=100"], runner)["workflow_runs"]:
+            if run["name"].startswith(RENDER_WORKFLOWS) and str(run["id"]) != str(exclude_run):
+                jobs = gh_json(["api", f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100"], runner)["jobs"]
+                n += sum(1 for j in jobs if j["status"] in ("in_progress", "queued"))
+    return n
+
+
 def live_jobs(repos=ACCOUNT_REPOS, runner=subprocess.run):
     """{repo: {'render': n, 'other': n}} of queued + in-progress jobs right now (the token must read each repo)"""
     out = {}
@@ -199,7 +210,7 @@ def live_jobs(repos=ACCOUNT_REPOS, runner=subprocess.run):
                 runs = gh_json(["api", f"repos/{repo}/actions/runs?status={status}&per_page=100"], runner)["workflow_runs"]
                 for run in runs:
                     jobs = gh_json(["api", f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100"], runner)["jobs"]
-                    k = "render" if run["name"] in RENDER_WORKFLOWS else "other"
+                    k = "render" if run["name"].startswith(RENDER_WORKFLOWS) else "other"   # run names carry run-name suffixes
                     cnt[k] += sum(1 for j in jobs if j["status"] in ("in_progress", "queued"))
         except RuntimeError as e:
             cnt["error"] = str(e)
@@ -323,6 +334,9 @@ def main(argv=None):
     c = sub.add_parser("cap")
     c.add_argument("--live", type=int, default=0)
     sub.add_parser("slots")
+    lr = sub.add_parser("live-renders")
+    lr.add_argument("--repo", required=True)
+    lr.add_argument("--exclude-run")
     i = sub.add_parser("index")
     i.add_argument("--repo", required=True)
     i.add_argument("--work", required=True)
@@ -357,6 +371,12 @@ def main(argv=None):
         return 0 if all(not v["missing"] and v["cache_ok"] for v in res.values()) else 1
     if a.cmd == "cap":
         print(render_cap(a.live))
+        return 0
+    if a.cmd == "live-renders":
+        try:
+            print(live_render_jobs(a.repo, a.exclude_run))
+        except RuntimeError:
+            print(0)
         return 0
     if a.cmd == "slots":
         print(json.dumps(live_jobs(), indent=1))
