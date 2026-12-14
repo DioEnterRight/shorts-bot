@@ -202,3 +202,17 @@ def test_live_golden_has_a_blind_mode_that_logs_disagreements():
     src = (director.OURS / "tests" / "live_golden.py").read_text(encoding="utf-8")
     assert "--blind" in src and "disagree" in src
     assert SIGHT  # the shared helpers stay importable
+
+
+def test_too_many_judge_findings_reject_whatever_the_judge_says():
+    """1f3 blind live run: Claude said fix with 45 blocking findings on train-robbery once and reject the next time."""
+    ev = load("green_rough.json")
+    m = director.machine_verdict(ev)
+    many = [{"what": f"finding {i}", "where": f"{i} s", "fix": "x"} for i in range(31)]
+    res = director.judge(packet(ev), m, claude=answer("fix", hands=hands_ok(ev), fixes=many), free=None)
+    assert res["verdict"] == "reject"
+    res = director.judge(packet(ev), m, claude=answer("fix", hands=hands_ok(ev), fixes=many[:5]), free=None)
+    assert res["verdict"] == "fix"
+    res = director.judge(dict(packet(work(ev, "free")), work="free"), director.machine_verdict(work(ev, "free")),
+                         claude=answer("fix", answers=free_answers(), hands=hands_ok(ev), fixes=many[:13]), free=None)
+    assert res["verdict"] == "reject"   # free work: the free limit (12)

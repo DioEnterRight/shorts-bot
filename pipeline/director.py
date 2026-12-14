@@ -532,6 +532,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         extra.append({"kind": "judge:unclear", "what": "the judge gave no pass/fix/reject", "where": "judge", "fix": "judge again"})
     if mv == "pass" and extra:
         mv = "fix"
+    if mv in VERDICTS and int(machine.get("problems", 0)) + len(extra) > REJECT_AT["free" if strict or free_work else "claude"]:
+        mv = "reject"   # more named problems than the rule set's limit = make the step again, whatever the judge's own word (1f3: the blind
+        #                 judge said fix with 45 blocking findings on train-robbery in one run and reject in the next)
     out["fixes"] = machine["fixes"] + _sorted(extra)
     v = worst(machine["verdict"], mv)
     if v == "fix" and round_ >= rounds_for(work):
