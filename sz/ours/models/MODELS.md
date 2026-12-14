@@ -59,13 +59,22 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    copies the GLB to `glb/<id>.glb` and writes poly, size and grips into the entry. `python sz/ours/tools/model_lib.py check
    <id>` lists the machine rows.
 
-## 4. Honesty (from the owner's file)
+## 4. Known traps (each one cost a round here)
+
+- A mesh whose geometry is already translated rotates about the model's origin, not about itself: place a part with
+  `.position` and rotate it there (the mail bag's tag and seal, r3; the Class 40's louvre slats, r6: a 5.44 m wide model).
+- A `//` comment added after code on a line that goes on comments out the rest of it (`node --check`: "Unexpected token");
+  put the comment on its own line. Hit twice on the Class 40 (r8, r9) and once before in 1f.
+- A two-hand prop carried by its narrow neck puts its body in the rig's reach path (hand-in-prop at the take); grip it at
+  its widest (`round`, `across: 'short'` for a flattened body).
+
+## 5. Honesty (from the owner's file)
 
 Code that compiles is not done; a model is done when its stills were looked at and its director pass is on record. Label
 assumptions [A] in `facts` and `rounds.md`. A judge's demand that no source supports (an emblem, an unsourced colour) is
 answered in `rounds.md` with the reason, not built.
 
-## 5. Use it in a film
+## 6. Use it in a film
 
 `node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/props/*.js` into the episode; import `./props/<id>.js` in
 `film.js` and name it in the need: `{"what": "...", "kind": "locomotive", "traction": "diesel", "year": 1963, "region":
