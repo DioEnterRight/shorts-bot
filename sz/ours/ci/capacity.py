@@ -1,0 +1,127 @@
+"""Runner-hours per 45 s video on the github render backend (prompt 1e2), from a finished sz-render.yml run.
+
+  python sz/ours/ci/capacity.py --shards <dir of unpacked shard artifacts> --jobs <jobs.json from the API> --out cap.md
+
+Inputs measured in that run, per renderer arm: seconds per motion-blur sub-frame of the FULL final (frame time minus the
+fingerprint, by runner CPU), the fingerprint's cost per frame, the shard set-up (job time not spent on frames: checkout,
+pinned Chrome + Mesa, workspace, page load, lead-in frame, uploads). Rough and mid per frame from 1e's paired run
+(49173611553, one sub-frame each). Film classes by mean motion-blur sub-frames per frame (1e count pass): heavy =
+golden-spike 10.57 (the heaviest real film measured), light = train-robbery 6.59.
+
+Per video (1350 frames final, owner 45 s): rough, mid, hook (HOOK_S at final), final, each rendered, then a fix pass
+(1e assumed a full second render of every stage; here the frame cache re-renders only the changed share, FIX_SHARE
+[A] 20 % / 50 %, and the hook frames are reused by the final). Planning case: the slowest runner CPU seen on the arm.
+"""
+
+import argparse
+import json
+import statistics
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+FRAMES = 45 * 30
+HOOK_S = 3.0
+CLASSES = {"heavy (golden-spike class, 10.57 sub-frames)": 10.57, "light (train-robbery class, 6.59 sub-frames)": 6.59}
+# 1e paired run 49173611553, lavapipe, one sub-frame per frame: rough s=.6&sm=2048, mid s=1 (s/frame) on the CPU named
+ROUGH_MID = {"heavy": {"rough": 4.25, "mid": 5.62, "cpu": "EPYC 9V74"}, "light": {"rough": 1.61, "mid": 2.85, "cpu": "Xeon 8573C"}}
+FIX_SHARES = (0.2, 0.5)
+ACCOUNT_SLOT_H = 20 * 24
+RENDER_SLOT_H = 11 * 24       # the render queue cap (pipeline/github_render.render_cap with the measured non-render peak 9)
+TODAY_SZ_ROOM = 182           # research 14 Dec: runner-h/day left for SZ at today's account total once the kit farm retires and tickers wait off-runner
+
+
+def load(shards):
+    out = []
+    for d in sorted(Path(shards).iterdir()):
+        sj, mj = d / "shard.json", d / "manifest.jsonl"
+        if not (sj.exists() and mj.exists()):
+            continue
+        sh = json.loads(sj.read_text())
+        rows = [json.loads(x) for x in mj.read_text().splitlines() if x.strip()]
+        out.append((d.name, sh, rows))
+    return out
+
+
+def job_hours(jobs, name):
+    for j in jobs:
+        if name.split("szf-")[-1].split("-", 1)[-1] in j["name"] and j.get("completed_at") and j.get("started_at"):
+            P = lambda s: datetime.fromisoformat(s)
+            return (P(j["completed_at"]) - P(j["started_at"])).total_seconds() / 3600
+    return None
+
+
+def rates(shards, jobs):
+    """per arm: s per sub-frame by CPU, fingerprint s/frame, set-up h per shard"""
+    per = defaultdict(lambda: {"sub": defaultdict(list), "fp": [], "setup_h": [], "frames": 0})
+    for name, sh, rows in shards:
+        if sh.get("nofp") or name.endswith("-spot") or not rows:
+            continue
+        arm = sh.get("arm") or sh.get("backend")
+        cpu = sh["host"]["cpu"]
+        a = per[arm]
+        for r in rows:
+            a["sub"][cpu].append((r["s"] - (r.get("fp_s") or 0)) / r["n"])
+            a["fp"].append(r.get("fp_s") or 0)
+        a["frames"] += len(rows)
+        jh = job_hours(jobs, name)
+        if jh is not None:
+            a["setup_h"].append(max(0.0, jh - sum(r["s"] + (r.get("lead_s") or 0) for r in rows) / 3600))
+    res = {}
+    for arm, a in per.items():
+        by = {c: statistics.median(v) for c, v in a["sub"].items()}
+        res[arm] = {"s_per_sub_by_cpu": by, "s_per_sub_mean": statistics.mean(x for v in a["sub"].values() for x in v),
+                    "s_per_sub_slowest": max(by.values()), "fp_s_frame": statistics.median(a["fp"]) if a["fp"] else 0,
+                    "setup_h": statistics.median(a["setup_h"]) if a["setup_h"] else 0.25, "frames": a["frames"]}
+    return res
+
+
+def video(r, mean_sub, cls, fix, slowest):
+    sps = r["s_per_sub_slowest"] if slowest else r["s_per_sub_mean"]
+    cpu_k = r["s_per_sub_slowest"] / r["s_per_sub_mean"] if slowest else 1.0
+    final_f = mean_sub * sps + r["fp_s_frame"]
+    hook = int(HOOK_S * 30)
+    rm = ROUGH_MID[cls]
+    st = {
+        "rough": FRAMES * rm["rough"] * cpu_k * (1 + fix),
+        "mid": FRAMES * rm["mid"] * cpu_k * (1 + fix),
+        "hook": hook * final_f * (1 + fix),
+        "final": ((FRAMES - hook) + FRAMES * fix) * final_f,   # hook frames reused, fix pass = changed share only
+    }
+    shards_n = {k: max(1, round(v / 3600 / 3)) for k, v in st.items()}   # ~3 h shards
+    setup = sum(shards_n.values()) * r["setup_h"] * (1 + fix)
+    total_h = sum(st.values()) / 3600 + setup
+    return {k: round(v / 3600, 1) for k, v in st.items()} | {"setup": round(setup, 1), "total": round(total_h, 1)}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shards", required=True)
+    ap.add_argument("--jobs", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    R = rates(load(a.shards), json.loads(Path(a.jobs).read_text())["jobs"])
+    lines = ["# Runner-hours per 45 s video, github backend (measured rates)", "", "## Rates", ""]
+    for arm, r in sorted(R.items()):
+        lines.append(f"- **{arm}**: {r['frames']} frames; s per sub-frame mean {r['s_per_sub_mean']:.2f}, slowest CPU {r['s_per_sub_slowest']:.2f} "
+                     f"({', '.join(f'{c}: {v:.2f}' for c, v in r['s_per_sub_by_cpu'].items())}); fingerprint {r['fp_s_frame']:.1f} s/frame; set-up {r['setup_h']:.2f} h/shard")
+    lines += ["", "## Per video (runner-h)", "", "| arm | class | CPU case | fix share | rough | mid | hook | final | set-up | total | 2/day % of 480 slot-h | 2/day inside the render cap (238 h)? | 2/day inside today's load (182 h)? |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    verdict = {}
+    for arm in sorted(R):
+        for cname, ms in CLASSES.items():
+            cls = cname.split()[0]
+            for slow in (False, True):
+                for fix in FIX_SHARES:
+                    v = video(R[arm], ms, cls, fix, slow)
+                    day = 2 * v["total"]
+                    fits = day <= RENDER_SLOT_H * 0.9   # inside the render queue cap (11 of 20 slots), 10 % head-room for retries
+                    verdict[(arm, cls, slow, fix)] = (day, fits)
+                    lines.append(f"| {arm} | {cname} | {'slowest' if slow else 'measured mix'} | {int(fix * 100)} % | {v['rough']} | {v['mid']} | {v['hook']} | {v['final']} | {v['setup']} | {v['total']} | {day / ACCOUNT_SLOT_H * 100:.0f} % | {'yes' if fits else 'NO'} | {'yes' if day <= TODAY_SZ_ROOM else 'NO'} |")
+    Path(a.out).write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
