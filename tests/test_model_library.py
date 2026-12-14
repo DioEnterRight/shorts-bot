@@ -64,6 +64,14 @@ def test_a_miss_goes_to_the_build_path_and_is_logged(tmp_path):
     assert hit[0]["kind"] == "model:missing" and "class40" in hit[0]["fix"]
 
 
+def test_an_unsaved_build_is_never_a_hit(monkeypatch):
+    lamp = {"what": "a railwayman's hand lamp", "kind": "hand lamp", "power": "paraffin", "year": 1963, "region": "UK"}
+    e = dict(lib()["br_handlamp"], glb=None)   # built, but not saved (no director pass, no GLB)
+    monkeypatch.setattr(director, "library", lambda: [e])
+    assert "br_handlamp" not in director.facts() and director.match(lamp)["hit"] is None
+    assert [f["kind"] for f in director.model_check([dict(lamp, module="br_handlamp")], ["br_handlamp"], years=[1963], direct=["br_handlamp"])] == ["model:no-facts"]
+
+
 def test_the_director_rejects_a_shot_whose_model_differs_from_the_script():
     ev = {"step": "rough", "done_steps": ["script", "look"], "rules": [{"stage": "animatic", "rule": "x", "ok": True}], "stagecheck": {"findings": []},
           "needs": [TRAIN], "modules": ["loco"], "direct": ["loco"], "years": [1963]}

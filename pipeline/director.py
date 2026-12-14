@@ -207,9 +207,13 @@ def library() -> list[dict]:
 
 
 def facts() -> dict:
-    """The library as the model check's table: id -> {what, kind, power (alias traction), era, region, scale, type, copy_for}."""
+    """The library as the model check's table: id -> {what, kind, power (alias traction), era, region, scale, type, copy_for}.
+    A model built by MODELS.md (its proof under sz/ours/models/proof/) is in the table only once it is saved (its GLB on disk: model_lib.py save
+    refuses without the director's pass): an unfinished build is never a hit, and a film that uses it is rejected (model:no-facts)."""
     out = {}
     for e in library():
+        if str(e.get("proof", "")).startswith("sz/ours/models/proof/") and not (e.get("glb") and (ROOT / str(e["glb"])).is_file()):
+            continue
         t = e.get("tags") or {}
         out[e["id"]] = {"what": e.get("what", ""), **t, "traction": t.get("power"), "type": e.get("type"), "copy_for": e.get("copy_for") or e.get("module")}
     return out
