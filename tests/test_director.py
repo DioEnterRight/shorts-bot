@@ -35,7 +35,7 @@ SIGHT = "4321"   # the number on the sight image (director.dress makes it; here 
 
 
 def packet(ev, film="abc123", sight=SIGHT):
-    return {"episode": "x", "step": ev["step"], "film_sha": film, "files": [], "grips": ev.get("grips", []), "lines": [], "needs": ev.get("needs"),
+    return {"episode": "x", "step": ev["step"], "film_sha": film, "files": ["qc/x/key/t1.00.jpg"], "grips": ev.get("grips", []), "lines": [], "needs": ev.get("needs"),
             "questions": ["q1"], "machine": {}, "ev": ev, **({"sight": sight} if sight else {})}
 
 
@@ -292,23 +292,47 @@ def test_finish_runs_the_directors_final_before_gate_c():
     assert '"engine": "sz", "sz_director": director.stamp(ep)' in src
 
 
-def test_a_judged_step_is_the_films_independent_checker(tmp_path, monkeypatch):
+def test_a_judged_step_is_the_films_independent_checker_and_records_the_gate(tmp_path, monkeypatch):
+    """The director's pass becomes the film's checker; the stage then runs once more (with that checker row) and only that run,
+    with every row passing, records the gate (sz_rules gate_records). A stage that still fails turns the pass into a fix."""
+    from PIL import Image
+
     ep = _episode(tmp_path, monkeypatch)
     director.start_video(ep)
     for s in ("script", "look"):
         director.write_record(ep, s, {"verdict": "pass", "fixes": []}, "f1")
     (director.qc_dir(ep) / "stagecheck.json").write_text(json.dumps({"findings": [], "cuts": []}), encoding="utf-8")
-    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: ({"files": [], "grips": [], "questions": ["q"]}, ""))}))
-    runner = lambda ep_, stage: (True, {"rows": [{"stage": "animatic", "rule": "camcheck", "ok": True, "detail": "pass"}]})
+    still = tmp_path / "t1.00.jpg"
+    Image.new("RGB", (108, 192), "grey").save(still)
+    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: ({"files": [str(still)], "grips": [], "questions": ["q"]}, ""))}))
+    chk = director.qc_dir(ep) / "checker_animatic.json"
+    asked = []
+
+    def runner(ep_, stage, later_ok=True):   # the checker row reads checker_animatic.json, as sz_rules does
+        asked.append(stage)
+        seen = json.loads(chk.read_text(encoding="utf-8")) if chk.exists() else {}
+        return True, {"rows": [{"stage": "animatic", "rule": "camcheck", "ok": True, "detail": "pass"},
+                               {"stage": "animatic", "rule": "independent checker", "ok": bool(seen.get("pass")) and later_ok, "detail": "director"}]}
 
     def claude(prompt, files):
         code = re.search(r"sight_(\d{4})\.png", files[0]).group(1)   # Claude reads the number off the sight image
         return json.dumps({"film_sha": "f1", "sight": code, "verdict": "pass", "hands": {}})
 
     res = director.run_step(ep, "rough", claude=claude, free=None, runner=runner)
-    assert res["verdict"] == "pass" and res["judge"] == "claude"
-    chk = json.loads((director.qc_dir(ep) / "checker_animatic.json").read_text(encoding="utf-8"))
-    assert chk["pass"] and chk["film_sha"] == "f1" and "pipeline.director" in chk["source"]
+    assert res["verdict"] == "pass" and res["judge"] == "claude" and asked == ["animatic", "animatic"]   # judged, then the gate-recording run
+    v = json.loads(chk.read_text(encoding="utf-8"))
+    assert v["pass"] and v["film_sha"] == "f1" and "pipeline.director" in v["source"]
+    chk.unlink()
+    res = director.run_step(ep, "rough", claude=claude, free=None, runner=lambda e, st: runner(e, st, later_ok=chk.exists() and False))
+    assert res["verdict"] == "fix" and "rule:independent checker" in kinds(res) and not json.loads(chk.read_text(encoding="utf-8"))["pass"]
+
+
+def test_a_picture_step_without_pictures_is_never_a_pass():
+    ev = load("green_rough.json")
+    m = director.machine_verdict(ev)
+    for pk in (dict(packet(ev), files=[]), dict(packet(ev), files=["sight_4321.png", "grip_sheet_rough.jpg"]), dict(packet(ev), files=["k.jpg"], missing="no key stills")):
+        res = director.judge(pk, m, claude=answer("pass", hands=hands_ok(ev)), free=answer("pass", answers=all_yes(), hands=hands_ok(ev)))
+        assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res)
 
 
 def test_a_failed_final_never_posts(tmp_path, monkeypatch):

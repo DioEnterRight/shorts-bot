@@ -461,6 +461,14 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
     files = list(packet.get("files") or []) + list(packet.get("style_refs") or [])
     grips = grips_of(packet)
     result = None
+    own = [f for f in packet.get("files") or [] if not re.search(r"(sight_\d{4}\.png|grip_sheet_\w+\.jpg)$", str(f))]
+    if packet.get("step") in PICTURE_STEPS and (packet.get("missing") or not own):   # a picture step with no pictures of the film is never a pass
+        out = dict(machine)
+        out["fixes"] = machine["fixes"] + [{"kind": "judge:no-evidence", "where": "judge packet",
+                                             "what": f"no images of this film for the judge ({packet.get('missing') or 'the packet is empty'})",
+                                             "fix": "run the step's stage for the current film so its stills and strips exist, then judge again"}]
+        out.update(verdict=worst(machine["verdict"], "fix"), judge="none")
+        return out
     for who, call, strict in (("claude", claude, False), ("free-strict", free, True)):
         if call is None:
             continue
@@ -761,6 +769,17 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         write_record(ep, step, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):
             write_checker(ep, CHECKER_STAGE[step], result)
+            if result["verdict"] == "pass":   # the stage once more, now with the director's verdict as its checker: this run records the gate
+                st = CHECKER_STAGE[step]
+                _, rep = runner(ep, st)
+                again = [r for r in rep.get("rows", []) if r.get("stage") == st]
+                bad = [r for r in again if not r.get("ok")] or ([] if again else [{"rule": "stage reported", "detail": f"sz_rules stage {st} gave no rows on the run that records its gate"}])
+                if bad:
+                    result = dict(result, verdict="fix", fixes=result["fixes"] + [
+                        {"kind": f"rule:{r.get('rule')}", "what": f"[{st}] {r.get('rule')}: {r.get('detail', '')}"[:300], "where": r.get("evidence") or st,
+                         "fix": str(r.get("detail", ""))[:240]} for r in bad])
+                    write_record(ep, step, result, film_sha(ep))
+                    write_checker(ep, st, result)
         note_findings(ep, step, result)
         if result["verdict"] != "fix" or maker is None:
             return result
