@@ -6627,6 +6627,32 @@
       "tag": "vid-20261214-125504-en-the-end-of-the-us-penny",
       "status": "queued",
       "created": "2026-12-14T14:46+05:30"
+    },
+    {
+      "id": "20261214-144859-en-the-deadweight-loss-of-gifts",
+      "title": "Why Your Gift Is Worth Less Than It Cost",
+      "topic": "The deadweight loss of gifts",
+      "canonical_en": "Why do gifts lose value the moment they are given (the deadweight loss of Christmas, Waldfogel 1993)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "what_if",
+      "hook_line": "Imagine your aunt spends fifty dollars on you, and you'd have paid thirty-five.",
+      "duration": 60.07,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261214-144859-en-the-deadweight-loss-of-gifts",
+      "status": "queued",
+      "created": "2026-12-14T16:35+05:30"
     }
   ],
   "version": 2,
