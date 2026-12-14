@@ -164,16 +164,17 @@ def plan(ticket, counts_by_film, index=None, census=None, live_other_renders=0):
             reuse, todo, spot = plan_reuse(rows, index, r["rfp"], seed=r.get("seed", 0))
             reuse_out[r["label"]] = {"reuse": reuse, "spot": spot}
         budget = r.get("budget") or shard_budget(r["arm"], target_h=r.get("target_h"))
-        for i, sh in enumerate(plan_shards(todo, counts, budget)):
+        groups = [sorted(todo)] if r.get("single") and todo else plan_shards(todo, counts, budget)   # single: one job (bake-off arms)
+        for i, sh in enumerate(groups):
             shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
                            "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")),
-                           "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", "")})
+                           "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or []})
         if spot:
             shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(spot),
                            "n": sum(counts[f] for f in spot), "q": r.get("q", FINAL_Q), "repeat": False,
-                           "mask": r.get("mask", True), "deadline_min": "", "spot": True})
+                           "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "spot": True})
     maxp = min(int(ticket.get("max_parallel", HARD_MAX)), render_cap(live_other_renders))
     return {"shards": shards, "max_parallel": max(1, maxp), "reuse": reuse_out}
 
@@ -204,6 +205,12 @@ def live_jobs(repos=ACCOUNT_REPOS, runner=subprocess.run):
             cnt["error"] = str(e)
         out[repo] = cnt
     return out
+
+
+def vendor(cpu):
+    """CPU vendor class: lavapipe pictures are byte-identical within a vendor, not across (1e run 49183508363)"""
+    c = (cpu or "").upper()
+    return "amd" if "AMD" in c else "intel" if "INTEL" in c else "arm" if ("NEOVERSE" in c or "COBALT" in c or not c) else c
 
 
 def read_shard_dir(d):
@@ -282,12 +289,17 @@ def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.
             if src.exists():
                 shutil.copyfile(src, dst / f"f{f:05d}.jpg")
                 have[f] = {"frame": f, "reused_from": e["artifact"], **{k: e[k] for k in ("raw_sha", "jpg_sha", "cpu")}}
-        checks = [{"frame": r["frame"], "raw_equal": r["raw_sha"] == reuse.get(str(r["frame"]), reuse.get(r["frame"], {})).get("raw_sha"),
-                   "cpu_now": r.get("cpu"), "cpu_cached": reuse.get(str(r["frame"]), reuse.get(r["frame"], {})).get("cpu")} for r in spot]
+        checks = []
+        for r in spot:
+            e = reuse.get(str(r["frame"]), reuse.get(r["frame"], {}))
+            same = vendor(r.get("cpu")) == vendor(e.get("cpu"))
+            checks.append({"frame": r["frame"], "raw_equal": r["raw_sha"] == e.get("raw_sha"), "same_cpu_vendor": same,
+                           "cpu_now": r.get("cpu"), "cpu_cached": e.get("cpu")})
         missing = [f for f in range(n_frames[label]) if f not in have]
         cov = {"label": label, "frames": n_frames[label], "have": len(have), "missing": ranges(missing),
                "rendered": sum(1 for v in have.values() if "reused_from" not in v), "reused": sum(1 for v in have.values() if "reused_from" in v),
-               "spot": checks, "cache_ok": all(c["raw_equal"] for c in checks)}
+               "spot": checks, "cache_ok": all(c["raw_equal"] for c in checks if c["same_cpu_vendor"]),
+               "spot_byte_compared": sum(1 for c in checks if c["same_cpu_vendor"])}
         (out / label / "coverage.json").write_text(json.dumps(cov, indent=1), encoding="utf-8")
         (out / label / "fingerprints.json").write_text(json.dumps(fps, indent=1), encoding="utf-8")
         (out / label / "manifest.json").write_text(json.dumps([have[f] for f in sorted(have)], indent=0), encoding="utf-8")
@@ -340,7 +352,8 @@ def main(argv=None):
         res = assemble(pd, dirs, rd, a.out, n)
         for k, v in res.items():
             print(f"{k}: {v['have']}/{v['frames']} frames ({v['rendered']} rendered, {v['reused']} reused), missing [{v['missing']}], "
-                  f"spot {sum(c['raw_equal'] for c in v['spot'])}/{len(v['spot'])} equal")
+                  f"spot {sum(c['raw_equal'] for c in v['spot'])}/{len(v['spot'])} byte-equal "
+                  f"({v['spot_byte_compared']} on the same CPU vendor)")
         return 0 if all(not v["missing"] and v["cache_ok"] for v in res.values()) else 1
     if a.cmd == "cap":
         print(render_cap(a.live))

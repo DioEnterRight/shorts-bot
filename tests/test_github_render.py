@@ -105,3 +105,20 @@ def test_assemble_coverage_spot_and_video(tmp_path):
     assert calls and "libx264" in calls[0][0]
     res = gr.assemble(plan_doc, [d], {}, tmp_path / "out2", {"final": 4}, runner=lambda *a, **k: calls.append(a))
     assert res["final"]["missing"] == "0-1"                     # a lost cache source = missing frames, no video
+
+
+def test_single_shard_for_bake_off_arms():
+    t = {"renders": [{"label": "bo", "film": "f", "arm": "warp", "frames": "0-1,121-124,209-213", "single": True}]}
+    p = gr.plan(t, {"f": [6] * 300})
+    assert len(p["shards"]) == 1 and p["shards"][0]["frames"] == "0-1,121-124,209-213" and p["shards"][0]["runs_on"] == "windows-2025"
+
+
+def test_kit_farm_takes_the_render_queue_cap_minus_live_sz_jobs(monkeypatch):
+    from types import SimpleNamespace
+
+    from pipeline import farm
+    answers = iter(["1", "4242", "3"])   # one SZ render run in progress, 3 of its jobs running
+    monkeypatch.setattr(farm, "run", lambda *a, **k: SimpleNamespace(stdout=next(answers)))
+    assert farm.queue_cap("o/r") == gr.render_cap(3)
+    monkeypatch.setattr(farm, "run", lambda *a, **k: SimpleNamespace(stdout="0"))
+    assert farm.queue_cap("o/r") == gr.render_cap(0)

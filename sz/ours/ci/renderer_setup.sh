@@ -7,7 +7,8 @@
 set -euo pipefail
 BACKEND="$1"; LABEL="$2"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; PINS="$HERE/render_pins.json"
-pin() { python3 -c "import json,sys;d=json.load(open(sys.argv[1]));v=d$1;print('' if v is None else v)" "$PINS"; }
+PY=$(command -v python3 || command -v python)
+pin() { "$PY" -c "import json,sys;d=json.load(open(sys.argv[1]));v=d$1;print('' if v is None else v)" "$PINS"; }
 CHROME_V=$(pin "['chrome']")
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64) PLAT=linux64 ;; Linux-aarch64) PLAT=linux-arm64 ;;

@@ -56,6 +56,8 @@ jobs:
           for f in $(python3 -c "import json;print(' '.join(sorted({r['film'] for r in json.load(open('../../plan/ticket.json'))['renders'] if r['film']!='demo'})))"); do
             node tools/new-episode.mjs "$f" --example "$f" > /dev/null
           done
+          # a ticket's test edit (frame-cache proof): one edit set per ticket, applied before the census
+          python3 ../ours/ci/apply_patch.py . "$(python3 -c "import json;t=json.load(open('../../plan/ticket.json'));print(json.dumps(t.get('patch') or []))")"
       - name: Sub-frame counts (scene keys when the cache is on)
         working-directory: sz/ws
         env:
@@ -111,7 +113,9 @@ jobs:
       SHARD: ${{ matrix.shard.id }}
     steps:
       - name: Start time
-        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+        run: |
+          echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "PY=$(command -v python3 || command -v python)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -121,10 +125,13 @@ jobs:
       - name: Pinned renderer (Chrome for Testing + Mesa)
         run: bash sz/ours/ci/renderer_setup.sh "${{ matrix.shard.backend }}" "${{ matrix.shard.runs_on }}"
       - name: Workspace + episode
+        env:
+          PATCH: ${{ toJSON(matrix.shard.patch) }}
         run: |
           bash sz/ours/setup_ws.sh > /dev/null
           cd sz/ws
           if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
+          "$PY" ../ours/ci/apply_patch.py . "$PATCH"
       - name: GPU of the runner (macOS probe)
         if: runner.os == 'macOS'
         run: |
@@ -150,7 +157,7 @@ jobs:
         run: |
           mkdir -p "qc/m-$SHARD"; cp "qc/$SHARD/shard.json" "qc/$SHARD/caps.json" "qc/m-$SHARD/" 2>/dev/null || true
           cp "qc/$SHARD/manifest.jsonl" "qc/m-$SHARD/" 2>/dev/null || true
-          python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print('done',d.get('done'),'missing',len(d.get('missing') or []),'stopped',d.get('stopped'),'cpu',d['host']['cpu'],'renderer',d.get('renderer'))" "qc/$SHARD/shard.json" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          "$PY" -c "import json,sys;d=json.load(open(sys.argv[1]));print('done',d.get('done'),'missing',len(d.get('missing') or []),'stopped',d.get('stopped'),'cpu',d['host']['cpu'],'renderer',d.get('renderer'))" "qc/$SHARD/shard.json" | tee -a "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
