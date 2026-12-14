@@ -581,3 +581,13 @@ def test_the_claude_judge_has_a_turn_for_every_image(monkeypatch):
     monkeypatch.setattr(brain, "call_claude", lambda prompt, **k: seen.update(k) or "{}")
     director.ask_claude("judge", [f"g{j:02d}.jpg" for j in range(40)])
     assert seen["max_turns"] >= 41 and seen["tools"] == "Read" and seen["timeout"] == director.JUDGE_TIMEOUT
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_the_judge_brief_fits_before_the_slice(strict):
+    """judge_prompt slices the fixed brief at the cap, so the cap alone hides growth: the director packet, the step block and the
+    whole mistakes log must fit with room left for the owner's-eye checklist (1f2: the log grew 3.2k in one session)."""
+    d = director.packets("director")
+    for step in director.STEPS:
+        fixed = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
+        assert len(fixed) <= director.JUDGE_BRIEF_CAP - 5000, (step, len(fixed))
