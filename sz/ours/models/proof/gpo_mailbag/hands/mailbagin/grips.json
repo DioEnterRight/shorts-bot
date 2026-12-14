@@ -1,7 +1,7 @@
 {
  "mode": "mailbagin",
  "stagecheck_pass": false,
- "fixture": "ok   mailbagin (expects hand-in-prop) \u00b7 findings:       1 grip-place       1 hand-in-prop       1 hidden-hand",
+ "fixture": "ok   mailbagin (expects hand-in-prop) \u00b7 findings:       1 grip-place       1 hand-in-prop       2 hidden-hand",
  "grips": [
   {
    "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g00_t0.80.jpg",

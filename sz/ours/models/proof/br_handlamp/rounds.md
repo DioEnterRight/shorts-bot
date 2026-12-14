@@ -61,3 +61,7 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   promoted only because the model is a "hand lamp": a model-step note now blocks only when it points at a grip crop). Fixture:
   B takes the bail on its shoulder, 6.5 cm along and 4 cm down from A's mitten; the lamp is set down 0.2 m inside the crate's
   edge. My table on the 7 crops (full size): all ok.
+- after the rebase on 1f3 (new stagecheck rules hand-in-surface, take-jump, hand-snap, hand-absent): the lamp mode failed
+  hand-in-surface (A's hand at rest hung 8 cm into crate 1, which stood under A's side). Fixture: crate 1 at 1f3's place
+  (0.6 m) for the library modes too. Stagecheck pass under the 1f3 rules; my table on the 7 crops (full size): all ok
+  (the same moments and holds as above; only the crate moved).

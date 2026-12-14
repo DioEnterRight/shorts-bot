@@ -4,56 +4,70 @@
  "fixture": "ok   mailbag (expects pass) \u00b7 findings: none",
  "grips": [
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g00_t1.00.jpg",
-   "t": 1.0,
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g00_t1.30.jpg",
+   "t": 1.3,
    "prop": "mail bag",
    "moment": "take",
-   "hands": "hero R"
-  },
-  {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g01_t1.10.jpg",
-   "t": 1.1,
-   "prop": "mail bag",
-   "moment": "hands change",
    "hands": "hero L, hero R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g02_t2.00.jpg",
-   "t": 2.0,
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g01_t1.80.jpg",
+   "t": 1.8,
    "prop": "mail bag",
    "moment": "carry",
    "hands": "hero L, hero R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g03_t2.80.jpg",
-   "t": 2.8,
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g02_t2.10.jpg",
+   "t": 2.1,
+   "prop": "mail bag",
+   "moment": "hands change",
+   "hands": "fireman R, hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g03_t2.30.jpg",
+   "t": 2.3,
+   "prop": "mail bag",
+   "moment": "hands change",
+   "hands": "hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g04_t2.60.jpg",
+   "t": 2.6,
+   "prop": "mail bag",
+   "moment": "carry",
+   "hands": "hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g05_t2.90.jpg",
+   "t": 2.9,
    "prop": "mail bag",
    "moment": "hands change",
    "hands": "fireman L, fireman R, hero L, hero R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g04_t3.10.jpg",
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g06_t3.10.jpg",
    "t": 3.1,
    "prop": "mail bag",
    "moment": "hands change",
    "hands": "fireman L, fireman R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g05_t3.80.jpg",
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g07_t3.80.jpg",
    "t": 3.8,
    "prop": "mail bag",
    "moment": "carry",
    "hands": "fireman L, fireman R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g06_t4.40.jpg",
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g08_t4.40.jpg",
    "t": 4.4,
    "prop": "mail bag",
    "moment": "set down",
    "hands": "fireman L, fireman R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g07_t4.50.jpg",
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbag/g09_t4.50.jpg",
    "t": 4.5,
    "prop": "mail bag",
    "moment": "let go",

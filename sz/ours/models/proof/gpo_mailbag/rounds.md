@@ -53,3 +53,6 @@ narrow side); fixed before r1.
   so both fists show at the bag's lower sides; B does not sit in the library modes. grips.json ends set down, let go.
   My table on the 8 crops (full size): g00 take ok (both fists), g01 ok, g02 carry ok (both fists), g03/g04 hands change ok,
   g05 carry ok, g06 set down ok, g07 let go ok.
+- after the rebase on 1f3 (new stagecheck rules): carried facing the lens, the full bag's bottom swept crate 1 (hand-in-surface).
+  Fixture: A turns to B as in the 1f modes and stands 0.2 m further from crate 1; stagecheck pass. These crops have NOT been
+  judged: the bag stays parked (built, not passed, not saved).
