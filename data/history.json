@@ -6697,6 +6697,32 @@
       "tag": "vid-20261214-163746-hi-sankranti-rooftop-rental-bus",
       "status": "queued",
       "created": "2026-12-14T17:48+05:30"
+    },
+    {
+      "id": "20261214-175004-en-why-banks-use-one-snaking-li",
+      "title": "Why One Line Beats Five",
+      "topic": "Why banks use one snaking line",
+      "canonical_en": "Why do banks use one snaking line instead of one line per teller?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "The fastest bank line is the one with everyone in it.",
+      "duration": 62.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261214-175004-en-why-banks-use-one-snaking-li",
+      "status": "queued",
+      "created": "2026-12-14T19:31+05:30"
     }
   ],
   "version": 2,
