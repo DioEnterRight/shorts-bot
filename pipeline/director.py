@@ -84,7 +84,7 @@ MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts"
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
 HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
-HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
+HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)(?!\s+handles?\b)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
 YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)

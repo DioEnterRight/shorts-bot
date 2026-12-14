@@ -103,6 +103,11 @@ def test_the_models_built_by_the_method_carry_their_proof(mid):
     assert (ROOT / e["glb"]).read_bytes()[:4] == b"glTF"
 
 
+def test_a_carrying_handle_is_a_part_not_a_hand():
+    assert not director.HANDY.search("the absence of a rear carrying handle is not sourced")   # a model note about a part stays a note
+    assert director.HANDY.search("the fireman carrying the lamp") and director.HANDY.search("carries it in one hand")
+
+
 def test_spec_check_catches_a_wrong_size_and_missing_grips():
     e = dict(lib()["gpo_mailbag"])
     probe = {"size": [0.594, 0.78, 0.46], "triangles": 6000, "grips": [], "handles": []}

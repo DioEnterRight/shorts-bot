@@ -1,116 +1,76 @@
 {
  "id": "gpo_mailbag",
  "module_sha": "28c6575725d2c91a",
+ "hands_sha": "a906416e2a3886ee",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "hands:unanswered",
-   "what": "grip g01: the judge did not say whether this hand holds the prop like a person",
-   "where": "1.9 s mail bag (carry, hero L, hero R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip g07: the judge did not say whether this hand holds the prop like a person",
-   "where": "5.0 s mail bag (touch, fireman L)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "judge",
-   "what": "Second carrying hand hidden (g01 unsure)",
-   "where": "hands/mailbag/g01_t1.90, hero carry at 1.9 s",
-   "fix": "Stage the carry so both gloves are visible on the bag's sides."
-  },
-  {
-   "kind": "judge",
-   "what": "Touching hand not verifiably on the bag (g07 unsure)",
-   "where": "hands/mailbag/g07_t5.00, fireman left hand at 5.0 s",
-   "fix": "Seat the palm visibly on the canvas, or remove the touch moment."
-  },
-  {
    "kind": "judge:blocking",
-   "what": "Only one of the hero's two hands shows, a red glove low on the bag's left edge. The other is completely hidden, so the bag cannot be confirmed as held in both hands and can read as hanging off one.",
-   "where": "1.90 (g01, carry)",
-   "fix": "Turn the carry toward the camera, or move the holder or camera, so both gloves show on the bag's two sides. Then render the g01 crop again."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The fireman's left glove (viewer's right) is raised to mid height at the bag's right outline, partly behind it. From this view it cannot be told whether it rests on the canvas or floats behind it.",
-   "where": "5.00 (g07, touch)",
-   "fix": "Put the palm visibly on the bag's surface at its widest, with the fingers overlapping the canvas, or drop the 'touch' moment. Check it from a 3/4 view."
+   "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
+   "where": "g03, g04 (2.8-3.1 s)",
+   "fix": "No change required."
   }
  ],
  "answer": {
-  "film_sha": "28c6575725d2c91a",
-  "sight": "4021",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "28c6575725d2c91a+a906416e2a3886ee",
+  "sight": "1901",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. It reads as a UK GPO canvas mail bag: a cream canvas sack with a gathered neck, tied cord, label and black 'GPO' lettering. I see no feature from another type, era or region. It has no power source. The label and canvas colours are unsourced and not judged as errors.",
-   "2": "No hole or open seam in the bag body in t0.00-t3.00, and the side seam reads as stitching. The label is joined to the neck by its cord but stands stiffly off the shoulder (t1.00, side view). The 'GPO' lettering has small pale square speckles (t0.00, t2.00, t3.00) that can read as pixel noise. t2.00 shows the face without the knot and label. All three are notes or expected, not blocking.",
-   "3": "Acceptable. Beside the figures (g00-g08) the bag is a large two-handed load, clearly taller than a head, which fits a 1.3-1.5x hero prop (about 0.78-0.90 m). This is an estimate by eye: the figure's feet are hidden behind the box, so it is not a measurement.",
-   "4": "Yes. The soft lumpy form, fabric texture, gathered neck, rope rings and contact shadow give a readable, finished shape that fits the clean look of the style frames. It is not a stack of primitives."
+   "1": "Yes, it reads as a full GPO canvas mail bag: pale woven canvas, side seams, a gathered and tied neck and a dark GPO stencil. I see no feature from another type, era or region, and nothing powered. The cord knot, the brown card label, the grey seal and the lettering style are not in the facts, so they are noted only.",
+   "2": "I see no hole, no part passing through another and nothing clearly floating. In t1.00 the label's lower end stands slightly off the canvas like a stiff plate, but it stays tied by its cord. At t0.00 and t2.00 there are small stepped ledges on both shoulders where the seam panels meet. The side seam reads as a drawn dashed line. No straight top or underside view was supplied, so the underside is not verified.",
+   "3": "Yes. Against the puppets in g02 and g03 it is a little under half a figure's height, about 0.75 m by eye, or roughly 1.3x the 0.60 m real size. That is an estimate from the crops, within the held hero prop range.",
+   "4": "Yes. It is a soft rounded form with fabric texture, folds at the neck, clean light and shadow and a silhouette that reads on a phone. It does not look like stacked primitives and it matches the house look. The plain brown crates and the room belong to the test fixture, not the model."
   },
   "hands": {
    "g00": "ok",
-   "g01": "unsure",
+   "g01": "ok",
    "g02": "ok",
    "g03": "ok",
    "g04": "ok",
    "g05": "ok",
    "g06": "ok",
-   "g07": "unsure",
-   "g08": "ok"
+   "g07": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "1.90 (g01, carry)",
-    "what": "Only one of the hero's two hands shows, a red glove low on the bag's left edge. The other is completely hidden, so the bag cannot be confirmed as held in both hands and can read as hanging off one.",
-    "fix": "Turn the carry toward the camera, or move the holder or camera, so both gloves show on the bag's two sides. Then render the g01 crop again."
-   },
-   {
-    "severity": "blocking",
-    "time": "5.00 (g07, touch)",
-    "what": "The fireman's left glove (viewer's right) is raised to mid height at the bag's right outline, partly behind it. From this view it cannot be told whether it rests on the canvas or floats behind it.",
-    "fix": "Put the palm visibly on the bag's surface at its widest, with the fingers overlapping the canvas, or drop the 'touch' moment. Check it from a 3/4 view."
+    "severity": "note",
+    "time": "t1.00 (turntable), g00, g05-g07",
+    "what": "The label's lower end stands a little off the bag, so in side view it looks like a stiff plate.",
+    "fix": "Optional: tilt the label to follow the canvas surface."
    },
    {
     "severity": "note",
-    "time": "1.00 (model still)",
-    "what": "The label sticks out from the shoulder on a stiff cord instead of lying against the canvas.",
-    "fix": "Optionally let the label rest on the bag's surface."
+    "time": "t0.00, t2.00",
+    "what": "Small stepped ledges show on the shoulders where the seam meets the top of the bag.",
+    "fix": "Optional: smooth the shoulder vertices."
    },
    {
     "severity": "note",
-    "time": "0.00, 2.00, 3.00 (model stills)",
-    "what": "Pale square speckles inside the 'GPO' letters look like pixel blocks up close.",
-    "fix": "Optionally soften the stencil wear or raise the lettering texture resolution."
+    "time": "t0.00-t3.00",
+    "what": "The GPO ink has small pale square specks that can read as texture noise up close.",
+    "fix": "Optional: soften or remove the specks in the stencil texture."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00, t3.00",
+    "what": "The cord knot, brown label, grey seal and lettering style are not sourced in the facts.",
+    "fix": "No change required."
+   },
+   {
+    "severity": "note",
+    "time": "g03, g04 (2.8-3.1 s)",
+    "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
+    "fix": "No change required."
    }
   ],
   "fixes": [
    {
-    "what": "Second carrying hand hidden (g01 unsure)",
-    "where": "hands/mailbag/g01_t1.90, hero carry at 1.9 s",
-    "fix": "Stage the carry so both gloves are visible on the bag's sides."
-   },
-   {
-    "what": "Touching hand not verifiably on the bag (g07 unsure)",
-    "where": "hands/mailbag/g07_t5.00, fireman left hand at 5.0 s",
-    "fix": "Seat the palm visibly on the canvas, or remove the touch moment."
-   },
-   {
     "kind": "judge:blocking",
-    "what": "Only one of the hero's two hands shows, a red glove low on the bag's left edge. The other is completely hidden, so the bag cannot be confirmed as held in both hands and can read as hanging off one.",
-    "where": "1.90 (g01, carry)",
-    "fix": "Turn the carry toward the camera, or move the holder or camera, so both gloves show on the bag's two sides. Then render the g01 crop again."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The fireman's left glove (viewer's right) is raised to mid height at the bag's right outline, partly behind it. From this view it cannot be told whether it rests on the canvas or floats behind it.",
-    "where": "5.00 (g07, touch)",
-    "fix": "Put the palm visibly on the bag's surface at its widest, with the fingers overlapping the canvas, or drop the 'touch' moment. Check it from a 3/4 view."
+    "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
+    "where": "g03, g04 (2.8-3.1 s)",
+    "fix": "No change required."
    }
   ]
  },
@@ -120,5 +80,5 @@
   "t2.00.jpg",
   "t3.00.jpg"
  ],
- "grips": 9
+ "grips": 8
 }
