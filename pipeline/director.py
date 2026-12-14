@@ -1151,6 +1151,19 @@ def module_sha(e: dict) -> str:
     return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16] if p.exists() else "missing"
 
 
+def hands_sha(mid: str) -> str:
+    """The hands proof's content hash: every passing stage-fixture mode's grips.json and crops ("none" without a hands proof). The
+    fixture can change while the module does not: a pass is for the crops the judge saw."""
+    h, n = hashlib.sha256(), 0
+    for gj in sorted((MODELS / "proof" / mid / "hands").glob("*/grips.json")):
+        if not (load_json(gj) or {}).get("stagecheck_pass"):
+            continue
+        for f in [gj, *sorted(gj.parent.glob("g*.jpg"))]:
+            h.update(f.name.encode() + b"\0" + f.read_bytes().replace(b"\r\n", b"\n"))
+            n += 1
+    return h.hexdigest()[:16] if n else "none"
+
+
 def rounds_of(mid: str) -> dict:
     """proof/<id>/rounds.md: '## r<n>' sections, each the defects the builder saw on that round's sheet and what it changed."""
     text = (MODELS / "proof" / mid / "rounds.md").read_text(encoding="utf-8") if (MODELS / "proof" / mid / "rounds.md").exists() else ""
@@ -1202,8 +1215,9 @@ def model_rows(mid: str) -> list[dict]:
         ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips")]
         add("hands", bool(ok), f"fixture modes that pass stagecheck with grip crops: {[h.get('mode') for h in ok]}")
     v = load_json(pf / "director.json")
-    add("director", bool(v and v.get("verdict") == "pass" and v.get("module_sha") == module_sha(e)),
-        f"{(v or {}).get('verdict', 'not run')} ({(v or {}).get('judge', '')}) on module {(v or {}).get('module_sha')}, now {module_sha(e)}")
+    hs = hands_sha(mid)
+    add("director", bool(v and v.get("verdict") == "pass" and v.get("module_sha") == module_sha(e) and v.get("hands_sha", "none") == hs),
+        f"{(v or {}).get('verdict', 'not run')} ({(v or {}).get('judge', '')}) on module {(v or {}).get('module_sha')} / hands {(v or {}).get('hands_sha', 'none')}, now {module_sha(e)} / {hs}")
     pr = load_json(pf / f"r{last}" / "probe.json") or {}
     gf = ROOT / str(e.get("glb") or "")
     gt = glb_triangles(gf) if e.get("glb") and gf.is_file() else None
@@ -1238,12 +1252,13 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
         h = load_json(gj) or {}
         if h.get("stagecheck_pass"):
             grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
-    packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e), "files": files, "grips": grips,
+    hs = hands_sha(mid)
+    packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e) + ("" if hs == "none" else "+" + hs), "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
               "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
               "questions": model_questions(e), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     res = judge(dress(packet, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
-    out = {"id": mid, "module_sha": module_sha(e), "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
+    out = {"id": mid, "module_sha": module_sha(e), "hands_sha": hs, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
            "answer": res.get("answer"), "files": [Path(f).name for f in files], "grips": len(grips)}
     pf.mkdir(parents=True, exist_ok=True)
     (pf / "director.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
