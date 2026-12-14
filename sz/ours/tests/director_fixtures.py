@@ -52,7 +52,7 @@ def train():
             + json.loads((NEW / "train" / "rules_voice.json").read_text(encoding="utf-8"))["rows"] + anim
             + log_rows(OLD / "train" / "rules_sound_final_publish.txt"))
     return {"about": __doc__.split("\n\n")[1].split("green_rough.json")[0].strip(), "step": "final", "round": 0, "done_steps": [],
-            "rules": rows, "stagecheck": slim_sc(sc), "needs": director.needs_of(ep), "modules": director.modules_of(ep), "years": director.story_years(ep)}
+            "rules": rows, "stagecheck": slim_sc(sc), "needs": director.needs_of(ep), "modules": director.modules_of(ep), "direct": director.modules_of(ep, direct=True), "years": director.story_years(ep)}
 
 
 def green():
@@ -63,7 +63,7 @@ def green():
             "step": "rough", "round": 0, "done_steps": ["script", "look"],
             "rules": json.loads((qc / "rules.json").read_text(encoding="utf-8"))["rows"],
             "stagecheck": slim_sc(json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))),
-            "needs": director.needs_of(ep), "modules": director.modules_of(ep), "years": director.story_years(ep),
+            "needs": director.needs_of(ep), "modules": director.modules_of(ep), "direct": director.modules_of(ep, direct=True), "years": director.story_years(ep),
             "grips": [{**{k: g[k] for k in ("t", "prop", "moment", "hands")}, "file": Path(g["file"]).name} for g in grips],
             "checker_r3": json.loads((OLD / "green" / "verdict_animatic_r3.json").read_text(encoding="utf-8"))}
 
@@ -73,4 +73,4 @@ if __name__ == "__main__":
     for name, fn in (("train_robbery.json", train), ("green_rough.json", green)):
         d = fn()
         (OUT / name).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(name, len(d["rules"]), "rows,", len(d["stagecheck"]["findings"]), "stagecheck findings,", d["modules"], d["years"], d["needs"])
+        print(name, len(d["rules"]), "rows,", len(d["stagecheck"]["findings"]), "stagecheck findings, film.js imports", d["direct"], d["years"], d["needs"])

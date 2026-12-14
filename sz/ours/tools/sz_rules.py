@@ -540,9 +540,10 @@ def checker_prompt(packet: Path) -> str:
             '"findings": [{"severity": "blocking"|"note", "time": "...", "what": "...", "fix": "..."}, ...]}. pass is true only with no blocking finding.')
 
 
-def review(ep: Path, stage: str, verdict: str | None = None) -> int:
-    """Independent checker: a separate Claude call (no shared context) answers the fixed questions on the stills and strips. Command:
-    SZ_CHECKER_CMD (gets the packet path as its argument, prints JSON) or pipeline.brain.call_claude with the Read tool."""
+def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
+    """The checker's packet for a stage (qc/<slug>/packet_<stage>/packet.json): key stills, the 4 fps strip, every grip crop, the hook or
+    final render as a 6 fps strip (+ the 2 fps mute strip for the final), the questions (+ the mute test at the final) and the sentences.
+    -> (packet, "") or (None, why). Used by review() and by the director (pipeline/director.py) so both judges see the same evidence."""
     root, slug = ws_root(ep), ep.name
     qc = root / "qc" / slug
     pk = qc / f"packet_{stage}"
@@ -551,12 +552,10 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
     grips = load(qc / "grips" / "grips.json", []) or []
     files += [g["file"] for g in grips]
     if not files:
-        print(f"no key stills in qc/{slug}/key: run the animatic stage first (sz_rules.py <ep> --stage animatic)")
-        return 1
+        return None, f"no key stills in qc/{slug}/key: run the animatic stage first (sz_rules.py <ep> --stage animatic)"
     shot = (qc / "key" / "film_sha.txt").read_text(encoding="utf-8").strip() if (qc / "key" / "film_sha.txt").exists() else "unknown"
     if shot != film_sha(ep):
-        print(f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker")
-        return 1
+        return None, f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker"
     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
     if vid and vid.exists():
         strip = pk / "strip_6fps.jpg"
@@ -573,6 +572,20 @@ def review(ep: Path, stage: str, verdict: str | None = None) -> int:
               "grips": [{k: g[k] for k in ("file", "t", "prop", "moment", "hands")} for g in grips],   # answer question 6 on each of these crops
               "checklist": str(root.parent / "pack" / "plugin" / "skills" / "sz-visual" / "references" / "notes-checklist.md")}
     (pk / "packet.json").write_text(json.dumps(packet, indent=1), encoding="utf-8")
+    return packet, ""
+
+
+def review(ep: Path, stage: str, verdict: str | None = None) -> int:
+    """Independent checker: a separate Claude call (no shared context) answers the fixed questions on the stills and strips. Command:
+    SZ_CHECKER_CMD (gets the packet path as its argument, prints JSON) or pipeline.brain.call_claude with the Read tool."""
+    root, slug = ws_root(ep), ep.name
+    qc = root / "qc" / slug
+    pk = qc / f"packet_{stage}"
+    packet, why = build_packet(ep, stage)
+    if packet is None:
+        print(why)
+        return 1
+    qs = packet["questions"]
     prompt = checker_prompt(pk / "packet.json")
     cmd = os.environ.get("SZ_CHECKER_CMD")
     if verdict:   # the raw answer of a checker run outside this tool (a separate agent given only packet.json); the gate row names this source

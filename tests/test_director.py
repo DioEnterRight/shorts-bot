@@ -31,17 +31,20 @@ def kinds(res):
     return {f["kind"] for f in res["fixes"]}
 
 
-def packet(ev, film="abc123"):
+SIGHT = "4321"   # the number on the sight image (director.dress makes it; here the packets carry it directly)
+
+
+def packet(ev, film="abc123", sight=SIGHT):
     return {"episode": "x", "step": ev["step"], "film_sha": film, "files": [], "grips": ev.get("grips", []), "lines": [], "needs": ev.get("needs"),
-            "questions": ["q1"], "machine": {}, "ev": ev}
+            "questions": ["q1"], "machine": {}, "ev": ev, **({"sight": sight} if sight else {})}
 
 
 def hands_ok(ev, word="ok"):
     return {f"g{j + 1:02d}": word for j in range(len(ev.get("grips", [])))}
 
 
-def answer(verdict="pass", film="abc123", answers=None, fixes=(), hands=None, findings=None):
-    return lambda prompt, files: json.dumps({"film_sha": film, "verdict": verdict, "answers": answers or {}, "fixes": list(fixes),
+def answer(verdict="pass", film="abc123", answers=None, fixes=(), hands=None, findings=None, sight=SIGHT):
+    return lambda prompt, files: json.dumps({"film_sha": film, "sight": sight, "verdict": verdict, "answers": answers or {}, "fixes": list(fixes),
                                              "hands": hands or {}, **({"findings": findings} if findings is not None else {})})
 
 
@@ -93,6 +96,7 @@ def test_the_wrong_train_is_caught_by_the_facts_table_alone():
     assert director.model_check(None, ["express"])[0]["kind"] == "model:no-needs"
     assert director.model_check([], ["express"]) == []   # declared: nothing to check, no years named
     assert [f["kind"] for f in director.model_check([], ["express"], years=[1963])] == ["model:era"]   # undeclared, but the story says 1963
+    assert director.model_check([], ["town", "train", "cab"], years=[1963], direct=["town"]) == []   # helpers a module pulls in do not count
     assert director.model_check([], ["express"], years=[1890]) == []
     assert director.model_check([{"what": "a jet", "kind": "aircraft", "module": "concorde"}], [])[0]["kind"] == "model:no-facts"
 
@@ -137,7 +141,7 @@ def test_a_hand_finding_is_blocking_whatever_the_judge_calls_it():
 
 def test_green_gets_named_fixes_from_its_real_checker_answer():
     ev = load("green_rough.json")
-    real = dict(ev["checker_r3"], film_sha="abc123", hands=hands_ok(ev))   # round 3: the parcel reads as unheld at the lift
+    real = dict(ev["checker_r3"], film_sha="abc123", sight=SIGHT, hands=hands_ok(ev))   # round 3: the parcel reads as unheld at the lift
     res = twice(lambda: director.judge(packet(ev), director.machine_verdict(ev), claude=lambda p, f: json.dumps(real), free=None))
     assert res["verdict"] == "fix" and res["judge"] == "claude"
     assert any("parcel" in f["what"] for f in res["fixes"] if f["kind"] == "judge:blocking")
@@ -149,11 +153,44 @@ def test_forced_claude_failure_falls_to_the_free_judge():
 
     def free(prompt, files):
         seen.append(prompt)
-        return json.dumps({"film_sha": "abc123", "verdict": "pass", "answers": all_yes(), "hands": hands_ok(ev), "fixes": []})
+        return json.dumps({"film_sha": "abc123", "sight": SIGHT, "verdict": "pass", "answers": all_yes(), "hands": hands_ok(ev), "fixes": []})
 
     res = twice(lambda: director.judge(packet(ev), director.machine_verdict(ev), claude=boom, free=free))
     assert res["judge"] == "free-strict" and res["verdict"] == "pass"
-    assert "STRICT JUDGE" in seen[0] and "doubt" in seen[0].lower() and "HANDS" in seen[0]
+    assert "STRICT JUDGE" in seen[0] and "doubt" in seen[0].lower() and "HANDS" in seen[0] and "SIGHT CHECK" in seen[0]
+
+
+def test_a_judge_that_did_not_see_the_images_cannot_pass():
+    """The free router can pick a text-only model: it can answer yes to everything without seeing a picture (MISTAKES SZ04)."""
+    ev = load("green_rough.json")
+    m = director.machine_verdict(ev)
+    blind = answer("pass", answers=all_yes(), hands=hands_ok(ev), sight="")
+    res = director.judge(packet(ev), m, claude=boom, free=blind)
+    assert res["verdict"] == "reject" and res["judge"] == "none" and "did not prove it saw" in " ".join(res["errors"])
+    res = director.judge(packet(ev), m, claude=answer("pass", hands=hands_ok(ev), sight="9999"), free=answer("pass", answers=all_yes(), hands=hands_ok(ev)))
+    assert res["judge"] == "free-strict" and res["verdict"] == "pass"   # Claude's answer without the right number is thrown away
+    res = director.judge(packet(ev, sight=None), m, claude=boom, free=answer("pass", answers=all_yes(), hands=hands_ok(ev), sight=None))
+    assert res["verdict"] == "reject" and res["judge"] == "none"   # no sight image on a picture step: the free judge may not judge it blind
+    script = dict(load("green_rough.json"), step="script", grips=[])
+    ok = director.judge(packet(script, sight=None), director.machine_verdict(script), claude=boom, free=answer("pass", answers=all_yes(), sight=None))
+    assert ok["judge"] == "free-strict"   # the script step has no pictures: no sight check
+
+
+def test_dress_puts_the_sight_image_and_the_labelled_grip_sheet_first(tmp_path):
+    from PIL import Image
+
+    crops = []
+    for j in range(5):
+        f = tmp_path / f"g{j}.jpg"
+        Image.new("RGB", (720, 400), (40 * j, 90, 120)).save(f)
+        crops.append({"file": str(f), "t": j, "prop": "parcel", "moment": "carry", "hands": ["hero L"]})
+    pk = director.dress({"step": "rough", "film_sha": "f1", "files": [str(tmp_path / "key.jpg")], "grips": crops, "machine": {}}, tmp_path / "judge")
+    assert pk["sight"] and Path(pk["files"][0]).name == f"sight_{pk['sight']}.png" and "grip_sheet" in pk["files"][1]
+    assert [g["id"] for g in pk["grips"]] == ["g01", "g02", "g03", "g04", "g05"]
+    sheet = Image.open(pk["files"][1])
+    assert sheet.size == (4 * 480, 2 * 320)
+    assert pk["files"][2:] == [str(tmp_path / "key.jpg")] + [c["file"] for c in crops]
+    assert "sight" not in director.dress({"step": "script", "film_sha": "f1", "files": [], "grips": []}, tmp_path / "s")
 
 
 def test_free_judge_is_stricter_doubt_is_reject():
@@ -234,15 +271,41 @@ def test_run_step_repairs_at_most_three_rounds_then_rejects(tmp_path, monkeypatc
     assert director.record(ep, "rough")["verdict"] == "reject"
 
 
+def test_every_stage_of_a_step_must_report(tmp_path, monkeypatch):
+    ep = _episode(tmp_path, monkeypatch)
+    director.start_video(ep)
+    for s in ("script", "look", "rough", "mid"):
+        director.write_record(ep, s, {"verdict": "pass", "fixes": []}, "f1")
+    asked = []
+
+    def runner(ep_, stage):
+        asked.append(stage)
+        return (stage != "publish", {"rows": [] if stage == "publish" else [{"stage": stage, "rule": "x", "ok": True, "detail": "ok"}]})
+
+    res = director.run_step(ep, "final", claude=None, free=None, runner=runner)
+    assert asked == ["sound", "final", "publish"] and res["verdict"] == "fix" and "rule:stage reported" in kinds(res)
+
+
+def test_finish_runs_the_directors_final_before_gate_c():
+    src = (director.OURS / "tools" / "finish_episode.py").read_text(encoding="utf-8")
+    assert src.index('director.run_step(ep, "final")') < src.index("bad = [st for st in")   # the checker row is the director's verdict
+    assert '"engine": "sz", "sz_director": director.stamp(ep)' in src
+
+
 def test_a_judged_step_is_the_films_independent_checker(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
     director.start_video(ep)
     for s in ("script", "look"):
         director.write_record(ep, s, {"verdict": "pass", "fixes": []}, "f1")
     (director.qc_dir(ep) / "stagecheck.json").write_text(json.dumps({"findings": [], "cuts": []}), encoding="utf-8")
-    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"QUESTIONS": ["q"]}))
+    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: ({"files": [], "grips": [], "questions": ["q"]}, ""))}))
     runner = lambda ep_, stage: (True, {"rows": [{"stage": "animatic", "rule": "camcheck", "ok": True, "detail": "pass"}]})
-    res = director.run_step(ep, "rough", claude=answer("pass", film="f1"), free=None, runner=runner)
+
+    def claude(prompt, files):
+        code = re.search(r"sight_(\d{4})\.png", files[0]).group(1)   # Claude reads the number off the sight image
+        return json.dumps({"film_sha": "f1", "sight": code, "verdict": "pass", "hands": {}})
+
+    res = director.run_step(ep, "rough", claude=claude, free=None, runner=runner)
     assert res["verdict"] == "pass" and res["judge"] == "claude"
     chk = json.loads((director.qc_dir(ep) / "checker_animatic.json").read_text(encoding="utf-8"))
     assert chk["pass"] and chk["film_sha"] == "f1" and "pipeline.director" in chk["source"]
@@ -384,10 +447,12 @@ def test_free_skills_have_worked_examples_at_45_s_and_templates_per_niche(who, l
 @pytest.mark.parametrize("lang", ["en", "hi"])
 def test_director_briefs_stay_under_the_cap(step, lang):
     ev = dict(load("green_rough.json"), step=step)
+    d = director.packets("director")
     for strict in (False, True):
+        head = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
+        assert len(head) <= director.JUDGE_BRIEF_CAP - 2000, len(head)   # unsliced: the whole mistakes log fits, with room for it to grow
         fixed = director.judge_prompt(packet(ev), strict).split("\n\nQUESTIONS:")[0]
-        assert len(fixed) <= director.JUDGE_BRIEF_CAP
-        assert "SZ15" in fixed   # the mistakes log is in every judge brief
+        assert len(fixed) <= director.JUDGE_BRIEF_CAP and "SZ3A" in fixed   # the log's last hands line is in every judge brief
     for claude in (True, False):
         b = director.step_brief(step, lang, claude=claude, needs=[{"what": "train"}])
         assert len(b) <= 40000, (step, lang, claude, len(b))   # rule 15's cap: fits a free model's context with the episode on top
@@ -396,7 +461,7 @@ def test_director_briefs_stay_under_the_cap(step, lang):
 
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
-    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"QUESTIONS": ["q"]}))
+    monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))
     ev = director.evidence(ep, "rough", [])
     pk = director.step_packet(ep, "rough", ev, director.machine_verdict(ev))
     assert all("reel_ref" not in f and "segmentzerostories" not in f for f in pk["files"] + pk["style_refs"])

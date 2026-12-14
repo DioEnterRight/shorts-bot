@@ -1558,6 +1558,15 @@
   "guard_post",
   "old_key"
  ],
+ "direct": [
+  "heist",
+  "hill_line",
+  "hill_dress",
+  "hill_meadow",
+  "express",
+  "lantern",
+  "barn"
+ ],
  "years": [
   1963
  ]

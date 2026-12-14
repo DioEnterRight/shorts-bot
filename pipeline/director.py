@@ -34,7 +34,6 @@ import importlib.util
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -57,6 +56,7 @@ STEPS = {  # SZ step -> sz_rules stages it covers, in the pack's order
 }
 ORDER = tuple(STEPS)
 CHECKER_STAGE = {"rough": "animatic", "mid": "hook", "final": "final"}   # steps whose judge answers the sz_rules checker packet
+PICTURE_STEPS = ("look", "rough", "mid", "final")   # judged on images: a judge must prove it saw them (the sight check)
 VERDICTS = ("pass", "fix", "reject")
 MAX_ROUNDS = 3
 REJECT_AT = {"claude": 30, "free": 12}   # more named problems than this in one step = make the step again, not repair it
@@ -125,9 +125,10 @@ def facts() -> dict:
     return json.loads(FACTS.read_text(encoding="utf-8"))["modules"]
 
 
-def modules_of(ep: Path) -> list[str]:
+def modules_of(ep: Path, direct: bool = False) -> list[str]:
     """Module ids the film really uses: its imports (static and dynamic), followed from film.js through every imported file under
-    props/ or sets/ (./props/express.js -> express, ./props/mail_van.js -> mail_van). Engine copies the film never imports do not count."""
+    props/ or sets/ (./props/express.js -> express, ./props/mail_van.js -> mail_van). Engine copies the film never imports do not count.
+    direct=True: only what film.js itself imports (what the film puts on screen; helpers a module pulls in for its demo do not count)."""
     ep = Path(ep).resolve()
     out, todo, seen = [], [ep / "film.js"], set()
     while todo:
@@ -140,7 +141,8 @@ def modules_of(ep: Path) -> list[str]:
             if dep.parent.name in ("props", "sets"):
                 if dep.stem not in out:
                     out.append(dep.stem)
-                todo.append(dep)
+                if not direct:
+                    todo.append(dep)
     return out
 
 
@@ -154,7 +156,7 @@ def story_years(ep: Path) -> list[int]:
     return sorted({int(y) for y in YEAR.findall(text)})
 
 
-def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None) -> list[dict]:
+def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None, direct: list[str] | None = None) -> list[dict]:
     """Each need {what, kind, traction?, year?, region?, module?} against the module the film uses for it, and every dated model
     the film uses against the story's years. A need with no module, a module with no facts row, a fact that differs (diesel vs
     steam, UK vs US) or an era that misses the story year (an 1880s engine in 1963) is a named fix."""
@@ -188,7 +190,7 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
                         "where": f"film.js module {mod}",
                         "fix": re.sub(r"\s+", " ", f"build the right one: a {n.get('traction', '')} {n.get('kind')} of {n.get('region', '')} {n.get('year', '')}").strip()
                         + f" (copy the closest module, {f.get('copy_for', mod)}, and model it from real photos)"})
-    for mod in modules:   # every dated model the film uses must fit the story's years, declared or not
+    for mod in modules if direct is None else direct:   # every dated model film.js puts on screen must fit the story's years, declared or not
         f = table.get(mod)
         if mod in used or not f or not f.get("era") or not years:
             continue
@@ -239,7 +241,7 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         if ev.get("stagecheck") is None:
             doubts.append("no stagecheck result")
         fixes += _stagecheck_fixes(ev.get("stagecheck"))
-    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"))
+    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"))
     if strict:
         fixes += [{"kind": "doubt", "what": d, "where": "evidence", "fix": "produce the evidence, then judge again"} for d in doubts]
     fixes = _sorted(fixes)
@@ -397,12 +399,13 @@ def judge_prompt(packet: dict, strict: bool) -> str:
     hands = ("\n\nHANDS: for EVERY grip in PACKET.grips open its crop and answer with ONE word: ok (the hand rests on the prop the way a "
              "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
              "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
-    tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
+    tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
-            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
+            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"findings\": [{\"severity\": \"blocking|note\", \"time\": \"...\", \"what\": \"...\", \"fix\": \"...\"}], "
             "\"fixes\": [{\"what\": \"...\", \"where\": \"...\", \"fix\": \"...\"}]}")
-    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + hands
+    sight = ("\n\nSIGHT CHECK: the FIRST image shows a 4-digit number. Copy it into \"sight\". An answer without it is thrown away." if packet.get("sight") else "")
+    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + hands + sight
             + "\n\nPACKET:\n" + json.dumps(body, ensure_ascii=False, indent=1) + tail)
 
 
@@ -469,6 +472,10 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             err = None if v else "no JSON answer"
         if v and v.get("film_sha") not in (None, packet.get("film_sha")):
             v, err = None, f"answer is for film {v.get('film_sha')}, not {packet.get('film_sha')}"
+        if v and packet.get("sight") and str(v.get("sight", "")).strip() != str(packet["sight"]):
+            v, err = None, f"did not prove it saw the images (sight {v.get('sight')!r}, the image shows {packet['sight']})"
+        elif v and strict and packet.get("step") in PICTURE_STEPS and not packet.get("sight"):
+            v, err = None, "no sight check on a picture step: the free judge may not judge it blind"
         if v:
             if strict:
                 v["_questions"] = QUESTIONS_FREE
@@ -546,7 +553,7 @@ def evidence(ep: Path, step: str, rows: list, round_: int = 0) -> dict:
         sc = json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))
         sc = {"findings": sc.get("findings", []), "cuts": sc.get("cuts", [])}
     ev = {"step": step, "round": round_, "done_steps": done_steps(ep), "rules": rows, "stagecheck": sc,
-          "needs": needs_of(ep), "modules": modules_of(ep), "years": story_years(ep)}
+          "needs": needs_of(ep), "modules": modules_of(ep), "direct": modules_of(ep, direct=True), "years": story_years(ep)}
     if not (qc / "director_start.json").exists():
         ev["rules"] = list(rows) + [{"stage": "story", "rule": "mistakes read", "ok": False,
                                      "detail": "MISTAKES.md was not read at the start of this video (director.start_video)", "evidence": "sz/ours/MISTAKES.md"}]
@@ -618,50 +625,96 @@ def note_findings(ep: Path, step: str, result: dict) -> list[dict]:
     return new
 
 
+def _font(px: int):
+    from PIL import ImageFont
+
+    for f in (ROOT / "sz" / "ws" / "engine" / "core" / "Montserrat.ttf", PACK_VISUAL / "engine" / "core" / "Montserrat.ttf"):
+        if f.exists():
+            return ImageFont.truetype(str(f), px)
+    try:
+        return ImageFont.load_default(size=px)
+    except TypeError:   # Pillow < 10.1
+        return ImageFont.load_default()
+
+
 def grip_sheet(grips: list, out: Path) -> Path | None:
-    """All grip crops tiled in one image (labelled by order), so a judge limited to a few images still sees every hand."""
-    files = [g["file"] for g in grips if Path(g.get("file", "")).exists()]
-    if not files:
+    """All grip crops tiled in one image, each labelled with its id (g01 ...), so a judge limited to a few images still sees every
+    hand and can answer it by id."""
+    from PIL import Image, ImageDraw
+
+    tiles = [(g["id"], g["file"]) for g in grips if Path(g.get("file", "")).exists()]
+    if not tiles:
         return None
-    out.parent.mkdir(parents=True, exist_ok=True)
-    cols = min(4, len(files))
-    args = []
-    for f in files:
-        args += ["-i", f]
-    filt = "".join(f"[{i}]scale=360:240:force_original_aspect_ratio=decrease,pad=360:240:(ow-iw)/2:(oh-ih)/2[v{i}];" for i in range(len(files)))
-    filt += "".join(f"[v{i}]" for i in range(len(files))) + f"xstack=inputs={len(files)}:layout=" + "|".join(
-        f"{(i % cols) * 360}_{(i // cols) * 240}" for i in range(len(files))) + ":fill=black" if len(files) > 1 else "[v0]null"
-    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", filt, "-frames:v", "1", str(out)], capture_output=True, check=False)
-    return out if p.returncode == 0 and out.exists() else None
+    W, H, cols = 480, 320, min(4, len(tiles))
+    sheet = Image.new("RGB", (cols * W, ((len(tiles) + cols - 1) // cols) * H), "black")
+    draw, font = ImageDraw.Draw(sheet), _font(40)
+    for i, (gid, f) in enumerate(tiles):
+        im = Image.open(f).convert("RGB")
+        im.thumbnail((W, H))
+        x, y = (i % cols) * W, (i // cols) * H
+        sheet.paste(im, (x + (W - im.width) // 2, y + (H - im.height) // 2))
+        draw.rectangle([x, y, x + 100, y + 52], fill="black")
+        draw.text((x + 8, y + 2), gid, fill="yellow", font=font)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out, quality=92)
+    return Path(out)
+
+
+def canary(code: str, out_dir: Path) -> str | None:
+    """The sight check: an image of a 4-digit number that only a judge that SEES the images can copy. A text-only model (the free
+    router can pick one) cannot, so its answer cannot pass a picture step."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    img = Image.new("RGB", (520, 240), "white")
+    ImageDraw.Draw(img).text((40, 30), code, fill="black", font=_font(150))
+    p = Path(out_dir) / f"sight_{code}.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    img.save(p)
+    return str(p)
+
+
+def dress(packet: dict, out_dir: Path) -> dict:
+    """Ids on the grips, the labelled grip sheet and the sight image first (a judge limited to 8 images keeps them)."""
+    pk = dict(packet, grips=grips_of(packet))
+    crops = [g["file"] for g in pk["grips"]]
+    files = [f for f in pk.get("files") or [] if f not in crops] + crops
+    sheet = grip_sheet(pk["grips"], Path(out_dir) / f"grip_sheet_{pk.get('step')}.jpg") if pk["grips"] else None
+    if sheet:
+        files = [str(sheet), *files]
+    if pk.get("step") in PICTURE_STEPS:
+        code = str(1000 + int(input_key(pk), 16) % 9000)
+        img = canary(code, out_dir)
+        if img:
+            pk["sight"], files = code, [img, *files]
+    pk["files"] = files
+    return pk
 
 
 def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
-    """What a judge sees. rough/mid/final: the packet sz_rules review wrote (key stills, strips, every grip crop) when it is for
-    the current film; a tiled grip sheet goes first. look: the look frames. Never a reel frame."""
+    """What a judge sees. rough/mid/final: sz_rules build_packet (key stills, the 4 fps strip, every grip crop, the hook or final
+    render as strips, the questions, + the mute test at the final: the same evidence as the checker), dressed with the labelled grip
+    sheet and the sight image. look: the look frames. Never a reel frame."""
     ep = Path(ep)
-    qc = qc_dir(ep)
-    film = film_sha(ep)
-    files, grips, questions = [], [], _rules_mod().QUESTIONS
+    files, grips, questions, missing = [], [], [], None
     if step in CHECKER_STAGE:
-        pk = qc / f"packet_{CHECKER_STAGE[step]}" / "packet.json"
-        j = json.loads(pk.read_text(encoding="utf-8")) if pk.exists() else {}
-        if j.get("film_sha") == film:
-            files, grips, questions = list(j.get("files") or []), list(j.get("grips") or []), j.get("questions") or questions
+        pk, why = _rules_mod().build_packet(ep, CHECKER_STAGE[step])
+        if pk:
+            files, grips, questions = list(pk.get("files") or []), list(pk.get("grips") or []), pk.get("questions") or []
         else:
-            files = [str(p) for p in sorted((qc / "key").glob("*.jpg"))] + ([str(qc / "strip_4fps.jpg")] if (qc / "strip_4fps.jpg").exists() else [])
-            g = qc / "grips" / "grips.json"
-            grips = json.loads(g.read_text(encoding="utf-8")) if g.exists() else []
-        sheet = grip_sheet(grips, qc / f"grip_sheet_{step}.jpg") if grips else None
-        if sheet:
-            files = [str(sheet)] + [f for f in files if f not in {x.get("file") for x in grips}] + [x["file"] for x in grips]
+            missing = why
     elif step == "look":
         files = [str(p) for p in sorted((ep / "refs").glob("*.jpg"))[:4]]
     j = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
     lines = j.get("lines", j) if isinstance(j, dict) else j
     styles = [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]] if step != "script" else []
-    return {"episode": ep.name, "step": step, "stage": CHECKER_STAGE.get(step), "film_sha": film, "files": files, "grips": grips,
-            "style_refs": styles, "lines": lines, "needs": ev.get("needs"), "questions": questions,
-            "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"][:40]}, "ev": ev}
+    packet = {"episode": ep.name, "step": step, "stage": CHECKER_STAGE.get(step), "film_sha": film_sha(ep), "files": files, "grips": grips,
+              "style_refs": styles, "lines": lines, "needs": ev.get("needs"), "questions": questions,
+              "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"][:40]}, "ev": ev}
+    if missing:
+        packet["missing"] = missing
+    return dress(packet, qc_dir(ep) / f"judge_{step}")
 
 
 def write_checker(ep: Path, stage: str, result: dict) -> Path:
@@ -687,13 +740,18 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
     if runner is None:
         from pipeline import sz_gate
 
-        runner = sz_gate.run
+        runner = lambda e, st: sz_gate.run(e, st, only=True)
     meta = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
     lang = str(meta.get("lang", "en")) if isinstance(meta, dict) else "en"
     result: dict = {}
     for rnd in range(MAX_ROUNDS + 1):
-        _, rep = runner(ep, STEPS[step][-1])
-        ev = evidence(ep, step, rep.get("rows", []), rnd)
+        rows = []
+        for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
+            _, rep = runner(ep, st)
+            got = [r for r in rep.get("rows", []) if r.get("stage") == st]
+            rows += got or [{"stage": st, "rule": "stage reported", "ok": False, "evidence": "sz_rules.py",
+                             "detail": f"sz_rules stage {st} gave no rows (it stopped or crashed): run sz_rules.py <ep> --stage {st}"}]
+        ev = evidence(ep, step, rows, rnd)
         machine = machine_verdict(ev)
         if machine["verdict"] == "pass":   # numbers first: the model judges a film whose machine rows pass
             result = judge(step_packet(ep, step, ev, machine), machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl")
@@ -718,7 +776,7 @@ def main(argv=None) -> int:
     if len(argv) == 2 and argv[0] == "packet":
         pk = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
         step = {v: k for k, v in CHECKER_STAGE.items()}.get(pk.get("stage"), "rough")
-        res = judge(dict(pk, step=step), {"verdict": "pass", "fixes": [], "strict": False}, store=Path(argv[1]).with_name("answers.jsonl"))
+        res = judge(dress(dict(pk, step=step), Path(argv[1]).parent), {"verdict": "pass", "fixes": [], "strict": False}, store=Path(argv[1]).with_name("answers.jsonl"))
         ans = dict(res.get("answer") or {})
         ans.update(film_sha=pk.get("film_sha"), judge=res["judge"], verdict=res["verdict"], **{"pass": res["verdict"] == "pass"})
         ans["findings"] = [f for f in ans.get("findings", []) if isinstance(f, dict)] + [

@@ -34,13 +34,14 @@ def rules_packet(lang: str = "en") -> str:
     return out + "\n\n" + _block(text, "sz-rules-hi") if lang == "hi" else out
 
 
-def run(episode: Path | str, upto: str, timeout: int = 7200) -> tuple[bool, dict]:
-    """Run sz_rules.py --upto <stage>; returns (all rules passed, {"rows": [{stage, rule, ok, detail, evidence}], "log": text})."""
+def run(episode: Path | str, upto: str, timeout: int = 7200, only: bool = False) -> tuple[bool, dict]:
+    """Run sz_rules.py --upto <stage> (only=True: --stage <stage>, that stage alone); returns (all rules passed,
+    {"rows": [{stage, rule, ok, detail, evidence}], "log": text})."""
     if upto not in STAGES:
         raise ValueError(f"unknown stage {upto}")
     with tempfile.TemporaryDirectory() as td:
         rep = Path(td) / "rules.json"
-        p = subprocess.run([sys.executable, str(RULES), str(episode), "--upto", upto, "--json", str(rep)],
+        p = subprocess.run([sys.executable, str(RULES), str(episode), "--stage" if only else "--upto", upto, "--json", str(rep)],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
         data = json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {"rows": []}
     data["log"] = (p.stdout or "") + (p.stderr or "")

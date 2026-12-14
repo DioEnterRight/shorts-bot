@@ -221,6 +221,10 @@
   "fort_light",
   "old_key"
  ],
+ "direct": [
+  "guard_post",
+  "kitchen"
+ ],
  "years": [],
  "grips": [
   {
