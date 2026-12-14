@@ -65,3 +65,6 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   hand-in-surface (A's hand at rest hung 8 cm into crate 1, which stood under A's side). Fixture: crate 1 at 1f3's place
   (0.6 m) for the library modes too. Stagecheck pass under the 1f3 rules; my table on the 7 crops (full size): all ok
   (the same moments and holds as above; only the crate moved).
+- after the second rebase on 1f3 (rules hand-on-near-face and a stricter hand-absent): the lamp mode passes stagecheck; the
+  re-run gave the same 7 moments and grips.json, and crops that differ from the judged ones only by render noise (max 13/255
+  per channel; 11 pixels on the bail in g02). The judged crops stay the hands proof (the pass is stamped with their bytes).
