@@ -2536,7 +2536,8 @@
       "ig_state": "posted",
       "yt_video_id": "6nkEKRWc9zw",
       "yt_state": "posted",
-      "published_at": "2026-11-30T08:15+05:30"
+      "published_at": "2026-11-30T08:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-065351-en-the-invention-that-banned-sl",
@@ -6550,7 +6551,9 @@
       },
       "tag": "vid-20261214-045434-en-black-friday-name-origin",
       "status": "queued",
-      "created": "2026-12-14T07:19+05:30"
+      "created": "2026-12-14T07:19+05:30",
+      "slot": "2026-12-14 09:36",
+      "ig_attempts": 1
     },
     {
       "id": "20261214-072110-en-s-h-green-stamps",
