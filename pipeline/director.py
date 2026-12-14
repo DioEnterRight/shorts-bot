@@ -5,7 +5,8 @@ Steps (owner 13 Dec; none is ever skipped, one-offs included): script -> look ->
 stages of sz/ours/tools/sz_rules.py (STEPS). At every step:
   1. DIRECT: step_brief() gives the maker the step's rules (brains/<who> SZ packets, RULES_PACKET, MISTAKES.md, the models);
   2. MACHINE: sz_gate.run() runs every machine rule of the step's stages (stagecheck with the hand rules, framecheck, lookcheck
-     ...); the model check (MODEL_FACTS.json: kind, traction, era, region against the script) comes with it. Numbers first:
+     ...); the model check (the library sz/ours/models/INDEX.json: kind, power, era, region against the script, exact
+     type only: a near match is a miss) comes with it. Numbers first:
      a failing machine row is a named fix, and no model is asked about a film whose machine rows fail;
   3. JUDGE: Claude answers the step's questions on the stills and on every grip crop (the sz_rules checker packet;
      `python -m pipeline.director packet <packet.json>` is the SZ_CHECKER_CMD); when Claude cannot answer, the free judge
@@ -50,7 +51,9 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"
 BRAINS = KIT / "brains"
 OURS = ROOT / "sz" / "ours"
-FACTS = OURS / "MODEL_FACTS.json"
+MODELS = OURS / "models"                  # the model library: INDEX.json (exact type tags), MODELS.md (build method), proof/, glb/
+INDEX = MODELS / "INDEX.json"
+MISS_LOG = ROOT / "data" / "model_misses.jsonl"   # needs the library could not match (the CLI's default; tests pass their own path)
 MISTAKES = OURS / "MISTAKES.md"
 PACK_VISUAL = ROOT / "sz" / "pack" / "plugin" / "skills" / "sz-visual"
 CHECKLIST = PACK_VISUAL / "references" / "notes-checklist.md"
@@ -65,7 +68,7 @@ STEPS = {  # SZ step -> sz_rules stages it covers, in the pack's order
 }
 ORDER = tuple(STEPS)
 CHECKER_STAGE = {"rough": "animatic", "mid": "hook", "final": "final"}   # steps whose judge answers the sz_rules checker packet
-PICTURE_STEPS = ("look", "rough", "mid", "final")   # judged on images: a judge must prove it saw them (the sight check)
+PICTURE_STEPS = ("look", "rough", "mid", "final", "model")   # judged on images: a judge must prove it saw them (the sight check); "model" = a library model's pass
 VERDICTS = ("pass", "fix", "reject")
 MAX_ROUNDS = 3
 MAX_ROUNDS_FREE = 5                      # free-model work: more fix rounds (owner 14 Dec), each judged by the stricter rules
@@ -75,7 +78,9 @@ WORKERS = ("claude", "free")
 TEMPLATE_PLANT = {"heist": ("l4", "l5"), "scam": ("l4",), "loophole": ("l4",), "business": ("l4",), "invention": ("l4",), "trick": ("l4",)}
 TEMPLATE_LINES = 12
 TEMPLATE_WORDS = {"en": (172, 188), "hi": (120, 139)}
-YEAR_SLACK = 5                          # a model's era may miss the story year by this much
+YEAR_SLACK = 0                          # exact type (owner 13 Dec): the story year lies inside the model's era, no slack
+NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "models" need states (power may be written traction)
+MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
 HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
@@ -195,8 +200,75 @@ def write_step(step: str, task: str, lang: str = "en", primary: str | None = Non
 
 
 # ───────────────────────── model facts: does each model match the story? ─────────────────────────
+def library() -> list[dict]:
+    """The model library's entries (sz/ours/models/INDEX.json): id, module, tags {kind, power, era, region, scale}, type, size, poly,
+    grips, source + licence, proof, glb."""
+    return json.loads(INDEX.read_text(encoding="utf-8"))["entries"]
+
+
 def facts() -> dict:
-    return json.loads(FACTS.read_text(encoding="utf-8"))["modules"]
+    """The library as the model check's table: id -> {what, kind, power (alias traction), era, region, scale, type, copy_for}."""
+    out = {}
+    for e in library():
+        t = e.get("tags") or {}
+        out[e["id"]] = {"what": e.get("what", ""), **t, "traction": t.get("power"), "type": e.get("type"), "copy_for": e.get("copy_for") or e.get("module")}
+    return out
+
+
+def _power(d: dict):
+    return d.get("power", d.get("traction"))
+
+
+def need_gaps(need: dict) -> list[str]:
+    """The tags a need must state for an exact match (kind, power or traction, year, region): the ones it leaves out."""
+    return [f"states no {k}" for k in NEED_TAGS if (_power(need) if k == "power" else need.get(k)) in (None, "")]
+
+
+def tag_diffs(need: dict, have: dict) -> list[str]:
+    """Exact type (owner 13 Dec): kind, power and region equal, the story year inside the era (YEAR_SLACK 0), and a type or scale the
+    need states equal too. A tag the entry does not state is a miss; region "any" matches only a need whose region is "any". [] = exact."""
+    bad = []
+    for key in ("kind", "power", "region"):
+        a, b = (_power(need), _power(have)) if key == "power" else (need.get(key), have.get(key))
+        word = "traction" if key == "power" and "power" not in need else key   # the need's own word for it
+        if a in (None, ""):
+            continue   # need_gaps reports it
+        if b in (None, ""):
+            bad.append(f"no {word} tag (needs {a})")
+        elif str(a).strip().lower() != str(b).strip().lower():
+            bad.append(f"{word} {b} (needs {a})")
+    year, era = need.get("year"), have.get("era")
+    if year not in (None, ""):
+        if not era:
+            bad.append(f"no era tag (needs {year})")
+        elif not (era[0] - YEAR_SLACK <= int(year) <= era[1] + YEAR_SLACK):
+            bad.append(f"era {era[0]}-{era[1]} (needs {year})")
+    if need.get("type") not in (None, "") and str(need["type"]).strip().lower() != str(have.get("type") or "").strip().lower():
+        bad.append(f"type {have.get('type')} (needs {need['type']})")
+    if need.get("scale") not in (None, "") and abs(float(need["scale"]) - float(have.get("scale") or 0)) > 1e-6:
+        bad.append(f"scale {have.get('scale')} (needs {need['scale']})")
+    return bad
+
+
+def match(need: dict, table: dict | None = None, log: Path | str | None = None) -> dict:
+    """The library matcher: {"hit": id or None, "hits": [...]} on an exact tag match only (tag_diffs empty); a near match is a miss.
+    A miss names the build (sz/ours/models/MODELS.md) and the closest entry as the module to COPY FROM (rule 18), never as the model,
+    and appends the need to `log` (JSONL) when one is given."""
+    table = facts() if table is None else table
+    gaps = need_gaps(need)
+    hits = [] if gaps else sorted(i for i, f in table.items() if not tag_diffs(need, f))
+    res = {"need": need, "hit": hits[0] if hits else None, "hits": hits}
+    if gaps:
+        res["why"] = gaps
+    if not hits:
+        near = min(table, key=lambda i: (len(tag_diffs(need, table[i])) + (0 if table[i].get("kind") == need.get("kind") else 9), i)) if table else None
+        res["build"] = {"method": "sz/ours/models/MODELS.md", "copy_from": table[near].get("copy_for") if near else None,
+                        "closest": near, "differs": tag_diffs(need, table[near]) if near else []}
+        if log:
+            Path(log).parent.mkdir(parents=True, exist_ok=True)
+            with Path(log).open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"need": need, "why": gaps or res["build"]["differs"], "closest": near}, ensure_ascii=False) + "\n")
+    return res
 
 
 def modules_of(ep: Path, direct: bool = False) -> list[str]:
@@ -230,10 +302,13 @@ def story_years(ep: Path) -> list[int]:
     return sorted({int(y) for y in YEAR.findall(text)})
 
 
-def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None, direct: list[str] | None = None) -> list[dict]:
-    """Each need {what, kind, traction?, year?, region?, module?} against the module the film uses for it, and every dated model
-    the film uses against the story's years. A need with no module, a module with no facts row, a fact that differs (diesel vs
-    steam, UK vs US) or an era that misses the story year (an 1880s engine in 1963) is a named fix."""
+def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None, direct: list[str] | None = None,
+                misses: Path | str | None = None) -> list[dict]:
+    """Each need {what, kind, traction|power, year, region, module?, type?, scale?} against the module the film uses for it, exact type
+    only (tag_diffs), and every dated model the film puts on screen against the story's years. A need with no model in the film, a
+    module the library does not know, a tag that differs (diesel vs steam, UK vs US) or a year outside the era (an 1880s engine in
+    1963) is a named fix, and MODEL_REJECT makes the director reject the step. A need with no model is matched against the library
+    (use the hit, or build it; the miss goes to `misses`)."""
     table = facts() if table is None else table
     out = []
     if needs is None:
@@ -241,36 +316,41 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
                     "where": "lines.json", "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script"})
     used = set()
     for n in needs or []:
-        mod = n.get("module") or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
-        if not mod or mod == "build":
-            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')})", "where": "film.js",
-                        "fix": "build it: copy the closest catalog module (sz-visual CATALOG.md) and model the real thing from photos"})
+        mod = n.get("module")
+        if mod and mod != "build" and mod not in table:
+            out.append({"kind": "model:no-facts", "what": f"module {mod} is not in the model library", "where": "sz/ours/models/INDEX.json",
+                        "fix": f"a model is used only on an exact tag match: add {mod} to the library with the tags its module really shows, or build the exact model"})
+            used.add(mod)
+            continue
+        gaps = need_gaps(n)
+        if gaps:
+            out.append({"kind": "model:need-tags", "what": f"the need {n.get('what')} " + ", ".join(gaps), "where": "lines.json models",
+                        "fix": "state kind, traction, year and region from the sources: the library matches exact types only"})
+            continue
+        if not mod or mod == "build":   # the film's own module for it: an exact one, else one of the same kind (named as the wrong one below)
+            mod = next((m for m in modules if m in table and not tag_diffs(n, table[m])), None) or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
+        if not mod:
+            hit = match(n, table, log=misses)
+            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
+                        "fix": f"use the library model {hit['hit']} ({table[hit['hit']].get('copy_for')})" if hit["hit"] else
+                        f"build it (sz/ours/models/MODELS.md: brief, spec, blockout, 3 angles, 3 inspect-fix rounds, director pass; start by copying "
+                        f"{hit['build']['copy_from']}) and save it to the library with its tags"})
             continue
         used.add(mod)
-        f = table.get(mod)
-        if f is None:
-            out.append({"kind": "model:no-facts", "what": f"module {mod} has no facts row", "where": "sz/ours/MODEL_FACTS.json",
-                        "fix": f"add {mod} (kind, traction, era, region) from its header so the director can check it"})
-            continue
-        bad = []
-        for key in ("kind", "traction", "region"):
-            if n.get(key) and f.get(key) and str(n[key]).lower() != str(f[key]).lower() and not (key == "region" and f[key] == "any"):
-                bad.append(f"{key} {f[key]} (needs {n[key]})")
-        year, era = n.get("year"), f.get("era")
-        if year and era and not (era[0] - YEAR_SLACK <= int(year) <= era[1] + YEAR_SLACK):
-            bad.append(f"era {era[0]}-{era[1]} (needs {year})")
+        bad = tag_diffs(n, table[mod])
         if bad:
+            f = table[mod]
             out.append({"kind": "model:mismatch", "what": f"{mod} ({f.get('what', '')}) is the wrong {f.get('kind', 'model')} for {n.get('what')}: " + ", ".join(bad),
                         "where": f"film.js module {mod}",
-                        "fix": re.sub(r"\s+", " ", f"build the right one: a {n.get('traction', '')} {n.get('kind')} of {n.get('region', '')} {n.get('year', '')}").strip()
-                        + f" (copy the closest module, {f.get('copy_for', mod)}, and model it from real photos)"})
+                        "fix": re.sub(r"\s+", " ", f"use or build the exact one: a {_power(n) or ''} {n.get('kind')} of {n.get('region', '')} {n.get('year', '')}").strip()
+                        + f" (the library first; else copy the closest module, {f.get('copy_for', mod)}, and model it from real photos)"})
     for mod in modules if direct is None else direct:   # every dated model film.js puts on screen must fit the story's years, declared or not
         f = table.get(mod)
         if mod in used or not f or not f.get("era") or not years:
             continue
         lo, hi = f["era"]
         if not any(lo - YEAR_SLACK <= y <= hi + YEAR_SLACK for y in years):
-            out.append({"kind": "model:era", "what": f"{mod} is a {f.get('what', f.get('kind'))} ({f.get('traction', '')}, {lo}-{hi}, {f.get('region', '')}) in a story set in {', '.join(map(str, years))}: the wrong {f.get('kind', 'model')} for its time",
+            out.append({"kind": "model:era", "what": f"{mod} is a {f.get('what', f.get('kind'))} ({_power(f) or ''}, {lo}-{hi}, {f.get('region', '')}) in a story set in {', '.join(map(str, years))}: the wrong {f.get('kind', 'model')} for its time",
                         "where": f"film.js module {mod}",
                         "fix": f"build the {f.get('kind', 'model')} the sources name for {years[0]} (its traction and region too; copy {f.get('copy_for', mod)}) and declare it in lines.json \"models\""})
     return out
@@ -342,14 +422,14 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         if ev.get("stagecheck") is None:
             doubts.append("no stagecheck result")
         fixes += _stagecheck_fixes(ev.get("stagecheck"))
-    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"))
+    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"), ev.get("misses"))
     if free_work and step == "script":   # the script step: free work follows a worked example of its niche
         fixes += template_check(ev.get("script"), str((ev.get("script") or {}).get("lang", "en")) if isinstance(ev.get("script"), dict) else "en")
     if tight:
         fixes += [{"kind": "doubt", "what": d, "where": "evidence", "fix": "produce the evidence, then judge again"} for d in doubts]
     fixes = _sorted(fixes)
     n = sum(int(f.get("count", 1)) for f in fixes)
-    reject = bool(skipped) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
+    reject = bool(skipped) or any(f["kind"] in MODEL_REJECT for f in fixes) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
     verdict = "pass" if not fixes else "reject" if reject else "fix"
     out = {"verdict": verdict, "fixes": fixes, "problems": n, "doubts": doubts, "skipped": skipped, "strict": strict}
     if "work" in ev:
@@ -746,7 +826,7 @@ def evidence(ep: Path, step: str, rows: list, round_: int = 0, work: str | None 
         sc = json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))
         sc = {"findings": sc.get("findings", []), "cuts": sc.get("cuts", [])}
     ev = {"step": step, "round": round_, "done_steps": done_steps(ep), "rules": rows, "stagecheck": sc,
-          "needs": needs_of(ep), "modules": modules_of(ep), "direct": modules_of(ep, direct=True), "years": story_years(ep)}
+          "needs": needs_of(ep), "modules": modules_of(ep), "direct": modules_of(ep, direct=True), "years": story_years(ep), "misses": str(qc / "model_misses.jsonl")}   # needs the library missed
     if work:
         ev["work"] = work
         if work == "free" and (ep / "lines.json").exists():

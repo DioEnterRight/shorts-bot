@@ -3,14 +3,14 @@
 // the 1963 Glasgow–Euston TPO robbery (120 bags of banknotes passed up the bank). Hand-held hero prop: built at 1.3× real size (SZ rule: held props 1.3-1.5×);
 // real size [A] about 0.60 m tall full, 0.42 m wide, 0.32 m deep, so 0.78 × 0.55 × 0.42 m at the default scale.
 // Units: metres, Y up. Origin = the centre of the bottom (it stands on its origin); the 'GPO' faces are ±Z.
-// Grip: carried in both hands at its widest (lib/staging.js track grip 'round'; stagecheck measures it on its mesh, a round prop). grips: [{ kind: 'round', y }].
+// Grip: carried in both hands at its widest (lib/staging.js track grip 'round'; stagecheck measures it on its mesh, a round prop). grips: [{ kind: 'round', gripUp }] (the height of its widest, for track's o.gripUp).
 //   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO' }) → { group, grips, dims }
 // demo(ctx): ?m=props/gpo_mailbag — world/showcase.js sheet (studio light): front, three-quarter, side, back + a neck close-up.
+// Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
 import * as Lt from '../kit/letter.js';
 const { THREE, G } = M;
 const PI = Math.PI;
-export const SPEC = { kind: 'mail bag', power: 'none', era: [1950, 1975], region: 'UK', scale: 1.3, height_m: .78, width_m: .55, depth_m: .42 };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 function canvasTex(text) {   // canvas weave, dirt at the bottom, two seams, the stencil on both faces (u .25 and .75)
@@ -41,11 +41,11 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO' } = {}) {
   const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = M.brass(.35);
   for (const dy of [0, .012]) { const t = new THREE.Mesh(new THREE.TorusGeometry(.05, .006, 6, 24).rotateX(PI / 2).scale(1, 1, .8).translate(0, .552 + dy, 0), cord); t.castShadow = true; inner.add(t); }
   const knot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8).translate(0, .556, .044), cord); inner.add(knot);
-  const end = new THREE.Mesh(G.tube([[0, .556, .046], [.012, .535, .072], [.004, .5, .118]], .004, 6), cord); inner.add(end);   // the cord end hangs over the shoulder (body front at y .5: z ≈ .085)
-  const seal = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .008, 16).rotateX(PI / 2).translate(.004, .492, .122), lead); seal.castShadow = true; inner.add(seal);
-  const tag = new THREE.Mesh(G.rbox(.05, .07, .003, .004).translate(-.03, .47, .122), brass); tag.rotation.x = -.12; tag.castShadow = true; inner.add(tag);
-  const grips = [{ kind: 'round', name: 'widest', y: .215 * scale, note: 'both hands at its widest, one on each side (track grip "round")' }];
-  return { group, grips, spec: SPEC, dims: { H: .6 * scale, W: .43 * scale, D: .33 * scale } };
+  const end = new THREE.Mesh(G.tube([[0, .556, .046], [.008, .53, .06], [.006, .5, .084], [.004, .478, .099]], .004, 6), cord); inner.add(end);   // the cord end lies on the shoulder (front surface: z .076 at y .5, .095 at y .47)
+  const seal = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .008, 16).rotateX(PI / 2), lead); seal.position.set(.004, .468, .102); seal.rotation.x = -.6; seal.castShadow = true; inner.add(seal);   // resting on the shoulder slope (about 34° from upright)
+  const tag = new THREE.Mesh(G.rbox(.05, .07, .003, .004).translate(0, -.035, 0), brass); tag.position.set(-.026, .474, .1); tag.rotation.set(-.6, 0, .25); tag.castShadow = true; inner.add(tag);   // hangs from the tie, flat on the shoulder
+  const grips = [{ kind: 'round', name: 'widest', gripUp: +(.13 * scale).toFixed(3), note: 'both hands on its sides at its widest, .13 m (real) over the bottom: track grip "round" with gripUp' }];
+  return { group, grips, dims: { H: .6 * scale, W: .43 * scale, D: .33 * scale } };
 }
 
 export async function demo(ctx) {

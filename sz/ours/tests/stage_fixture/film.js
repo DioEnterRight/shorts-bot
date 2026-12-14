@@ -41,6 +41,9 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=snap: B's sit pose takes its lap hands in one frame (the old lib/staging.js sitDown): it must fail 'hand-snap'.
 //   ?bad=brush: B's hand flicks onto the set-down parcel's top for one frame step: it must fail 'hand-absent' (a touch nobody sees).
 //   ?bad=nearmiss: B's hand hovers 4 cm over the set-down parcel for 0.4 s and never lands (the green film's 'touch' at 6.6 s): 'hand-absent'.
+// Library models (sz/ours/models, built by MODELS.md): ?bad=mailbag the GPO mail bag (props/gpo_mailbag.js) in both hands at its widest: it must PASS;
+//   ?bad=mailbagin the bag in one hand with the palm at its middle: 'hand-in-prop'; ?bad=lamp the BR hand lamp (props/br_handlamp.js) in one hand by its
+//   handle: it must PASS; ?bad=lampgap the lamp hung 8 cm under the hand: 'hand-gap'.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -69,11 +72,18 @@ export async function build(ctx) {
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
   crate1.position.copy(at(.6, 0, -.55)); crate2.position.copy(at(.86, 0, .45)); ctx.scene.add(crate1, crate2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
-  const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket) are carried in one hand
+  const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
   const sackGeo = () => new THREE.SphereGeometry(.5, 24, 16).scale(.38, .3, .32).translate(0, bad === 'sackin' ? 0 : .15, 0);   // a full mail sack, .38 × .30 × .32 m
-  const parcel = bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
-  if (bad !== 'bucket') parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
+  // library models (sz/ours/models): the GPO mail bag in both hands at its widest (grip 'round', its own gripUp), the BR hand lamp in one hand by its handle
+  const BAGM = ['mailbag', 'mailbagin'].includes(bad) ? await import('./props/gpo_mailbag.js') : null, LAMPM = ['lamp', 'lampgap'].includes(bad) ? await import('./props/br_handlamp.js') : null;
+  let gripUp;
+  const libProp = () => { const inner = BAGM ? BAGM.build(ctx) : LAMPM.build(ctx), g = new THREE.Group();
+    if (BAGM) gripUp = inner.grips[0].gripUp;
+    inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : bad === 'lampgap' ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
+    g.add(inner.group); g.name = BAGM ? 'mail bag' : 'hand lamp'; return g; };
+  const parcel = BAGM || LAMPM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
+  if (bad !== 'bucket' && !BAGM && !LAMPM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
   const pA = at(1.2, 0, -.55), pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
@@ -82,8 +92,8 @@ export async function build(ctx) {
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
-    : [{ t: 0, rest: at(.6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: at(.94, .62, .5) }];
-  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : bad === 'sack' ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}) });
+    : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two flat (GPO) faces
+  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
   const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';

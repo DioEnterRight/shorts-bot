@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Measure one library model in a real browser and export it as GLB: the model builder's spec check (sz/ours/models/MODELS.md step 4).
 // Run from the workspace root (sz/ws), on an episode that has the module (node ../ours/tools/add-ours.mjs <slug> copies sz/ours/props):
-//   node ../ours/tools/model_probe.mjs episodes/<slug>/index.html props/<id> [--glb <file.glb>] [--out <probe.json>]
+//   node ../ours/tools/model_probe.mjs episodes/<slug>/index.html props/<id> [--glb <file.glb>] [--max-tex 512] [--out <probe.json>]
 // It opens index.html?m=props/<id> (the module's demo, which returns { model: <the built group>, api }), puts the group at the origin with no
 // rotation, and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
-// grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170).
+// grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170), textures capped at --max-tex px (default 512).
 // Exit 1 on page errors or when the demo returns no model.
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -51,10 +51,10 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
     names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], spec: (api.api && api.api.spec) || null };
   if (glb) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
-    const buf = await new GLTFExporter().parseAsync(g, { binary: true, onlyVisible: true });
+    const buf = await new GLTFExporter().parseAsync(g, { binary: true, onlyVisible: true, maxTextureSize: glb });
     let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); out.glb = btoa(s); }
   return out;
-}, !!opt.glb);
+}, opt.glb ? +(opt['max-tex'] || 512) : 0);
 await browser.close(); server.close();
 if (errors.length || !res || res.error) { console.error('model_probe:', [...errors, res && res.error].filter(Boolean).join('\n')); process.exit(1); }
 if (res.glb) { await writeFile(opt.glb, Buffer.from(res.glb, 'base64')); res.glb = { file: opt.glb.split(path.sep).join('/'), bytes: Buffer.from(res.glb, 'base64').length }; }

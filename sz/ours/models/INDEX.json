@@ -1,0 +1,1097 @@
+{
+ "about": "The Cons & Coins model library (sz/ours/models/MODELS.md). A model is used only on an EXACT type match: kind, power, region equal and the story year inside the era (pipeline/director.py tag_diffs, no slack; a tag an entry does not state is a miss; region 'any' matches only a need whose region is 'any'). A miss is built by MODELS.md and saved here with its tags, grip points, poly count, GLB and proof. One table: the director's model check reads it (MODEL_FACTS.json merged in, 2026-12-14).",
+ "tags": {
+  "kind": "what it is (locomotive, train, mail bag ...)",
+  "power": "what drives it (diesel, steam, petrol, paraffin, human, none); lines.json needs may write it traction",
+  "era": "[first, last] year it fits a story, from what the module shows",
+  "region": "country or area (UK, US, USSR, Europe, any, generic)",
+  "scale": "1.0 = real size; held hero props 1.3-1.5 (SZ rule)"
+ },
+ "entries": [
+  {
+   "id": "loco",
+   "what": "American 4-4-0 steam locomotive with tender",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/loco.js",
+   "episode_path": "props/loco.js",
+   "demo": "m=props/loco",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1870,
+     1905
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/loco.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "old_loco",
+   "what": "old sooty black American 4-4-0 with a lit cab",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/old_loco.js",
+   "episode_path": "props/old_loco.js",
+   "demo": "m=props/old_loco",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1880,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/old_loco.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "rival_loco",
+   "what": "American 2-8-0 Consolidation freight engine",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/rival_loco.js",
+   "episode_path": "props/rival_loco.js",
+   "demo": "m=props/rival_loco",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1880,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/rival_loco.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "express",
+   "what": "black and crimson American 4-4-0 express with coaches",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/express.js",
+   "episode_path": "props/express.js",
+   "demo": "m=props/express",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1885,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/express.js (consist, coaches, effects) with a new engine module",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "freight",
+   "what": "mountain-line freight train, 4-4-0s at both ends",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/freight.js",
+   "episode_path": "props/freight.js",
+   "demo": "m=props/freight",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1885,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/freight.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "train",
+   "what": "consist helper: an engine and boxcars on a track",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/train.js",
+   "episode_path": "props/train.js",
+   "demo": "m=props/train",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1880,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/train.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "cab",
+   "what": "steam locomotive cab interior",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/cab.js",
+   "episode_path": "props/cab.js",
+   "demo": "m=props/cab",
+   "tags": {
+    "kind": "train cab",
+    "power": "steam",
+    "era": [
+     1870,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/cab.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "coach",
+   "what": "1880s wooden passenger coach with passengers",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/coach.js",
+   "episode_path": "props/coach.js",
+   "demo": "m=props/coach",
+   "tags": {
+    "kind": "passenger coach",
+    "power": "none",
+    "era": [
+     1875,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/coach.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "car",
+   "what": "1880s American wooden boxcar",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/car.js",
+   "episode_path": "props/car.js",
+   "demo": "m=props/car",
+   "tags": {
+    "kind": "boxcar",
+    "power": "none",
+    "era": [
+     1875,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/car.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "mail_van",
+   "what": "fictional 1960s maroon railway mail van with sliding doors and sacks (ours): 12.4 m, coach.js-style bogies, 'MAIL' lettering",
+   "module": "sz/ours/props/mail_van.js",
+   "episode_path": "props/mail_van.js",
+   "demo": "m=props/mail_van",
+   "tags": {
+    "kind": "mail van",
+    "power": "none",
+    "era": [
+     1960,
+     1969
+    ],
+    "region": "generic",
+    "scale": 1.0
+   },
+   "copy_for": "sz/ours/props/mail_van.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "ours (Cons & Coins), module header",
+   "licence": "own work on the Segment Zero engine",
+   "proof": "sz/ours/props/mail_van.js",
+   "glb": null,
+   "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
+  },
+  {
+   "id": "cars",
+   "what": "modern town passenger cars (hatchbacks, compact, estate)",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/cars.js",
+   "episode_path": "props/cars.js",
+   "demo": "m=props/cars",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1995,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "copy_for": "props/cars.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "road_vehicles",
+   "what": "modern town traffic: cars, panel van, city bus, scooter, bicycles",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/road_vehicles.js",
+   "episode_path": "props/road_vehicles.js",
+   "demo": "m=props/road_vehicles",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1995,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "copy_for": "props/road_vehicles.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "staff_car",
+   "what": "1942 olive US army staff sedan",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/staff_car.js",
+   "episode_path": "props/staff_car.js",
+   "demo": "m=props/staff_car",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1940,
+     1946
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "props/staff_car.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "bicycle",
+   "what": "1905 safety bicycle",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/bicycle.js",
+   "episode_path": "props/bicycle.js",
+   "demo": "m=props/bicycle",
+   "tags": {
+    "kind": "bicycle",
+    "power": "human",
+    "era": [
+     1895,
+     1935
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "copy_for": "props/bicycle.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "crawler_tractor",
+   "what": "1930s Soviet crawler tractor",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/crawler_tractor.js",
+   "episode_path": "props/crawler_tractor.js",
+   "demo": "m=props/crawler_tractor",
+   "tags": {
+    "kind": "tractor",
+    "power": "engine",
+    "era": [
+     1930,
+     1945
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "copy_for": "props/crawler_tractor.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "kv2",
+   "what": "KV-2 heavy tank",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/kv2.js",
+   "episode_path": "props/kv2.js",
+   "demo": "m=props/kv2",
+   "tags": {
+    "kind": "tank",
+    "power": "diesel",
+    "era": [
+     1940,
+     1942
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "copy_for": "props/kv2.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "t34",
+   "what": "T-34/76 model 1941, SU-85, SU-122",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/t34.js",
+   "episode_path": "props/t34.js",
+   "demo": "m=props/t34",
+   "tags": {
+    "kind": "tank",
+    "power": "diesel",
+    "era": [
+     1941,
+     1945
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "copy_for": "props/t34.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "panzer4",
+   "what": "Panzer IV Ausf. F (short 75 mm gun)",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/panzer4.js",
+   "episode_path": "props/panzer4.js",
+   "demo": "m=props/panzer4",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1941,
+     1942
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "copy_for": "props/panzer4.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "tiger",
+   "what": "Tiger I heavy tank",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/tiger.js",
+   "episode_path": "props/tiger.js",
+   "demo": "m=props/tiger",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "copy_for": "props/tiger.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "tiger_workshop",
+   "what": "Tiger I being built in a factory",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/tiger_workshop.js",
+   "episode_path": "props/tiger_workshop.js",
+   "demo": "m=props/tiger_workshop",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "copy_for": "props/tiger_workshop.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "bismarck",
+   "what": "battleship Bismarck, May 1941",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/bismarck.js",
+   "episode_path": "props/bismarck.js",
+   "demo": "m=props/bismarck",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1940,
+     1941
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "copy_for": "props/bismarck.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "harbour_life",
+   "what": "steam harbour tug and gulls",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/harbour_life.js",
+   "episode_path": "props/harbour_life.js",
+   "demo": "m=props/harbour_life",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1880,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "copy_for": "props/harbour_life.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "fleet",
+   "what": "background warships and aircraft",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/fleet.js",
+   "episode_path": "props/fleet.js",
+   "demo": "m=props/fleet",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1939,
+     1945
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "copy_for": "props/fleet.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "swordfish",
+   "what": "Swordfish Mk I biplane torpedo bomber",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/swordfish.js",
+   "episode_path": "props/swordfish.js",
+   "demo": "m=props/swordfish",
+   "tags": {
+    "kind": "aircraft",
+    "power": "piston",
+    "era": [
+     1936,
+     1945
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "copy_for": "props/swordfish.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "soviet_kit",
+   "what": "Soviet winter-war field gun, vehicles, gear",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/soviet_kit.js",
+   "episode_path": "props/soviet_kit.js",
+   "demo": "m=props/soviet_kit",
+   "tags": {
+    "kind": "military kit",
+    "power": "engine",
+    "era": [
+     1939,
+     1941
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "copy_for": "props/soviet_kit.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "winter_gear",
+   "what": "Finnish winter-war field kit",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/props/winter_gear.js",
+   "episode_path": "props/winter_gear.js",
+   "demo": "m=props/winter_gear",
+   "tags": {
+    "kind": "military kit",
+    "power": "none",
+    "era": [
+     1939,
+     1941
+    ],
+    "region": "Finland",
+    "scale": 1.0
+   },
+   "copy_for": "props/winter_gear.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "depot",
+   "what": "1905 mountain railway depot",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/depot.js",
+   "episode_path": "sets/depot.js",
+   "demo": "m=sets/depot",
+   "tags": {
+    "kind": "railway depot",
+    "power": "none",
+    "era": [
+     1890,
+     1920
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "sets/depot.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "alpine_valley",
+   "what": "snowy railway valley 1905",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_valley_demo.js",
+   "episode_path": "sets/alpine_valley_demo.js",
+   "demo": "m=sets/alpine_valley_demo",
+   "tags": {
+    "kind": "railway line",
+    "power": "none",
+    "era": [
+     1890,
+     1920
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "copy_for": "sets/alpine_valley_demo.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "town",
+   "what": "small Dutch town around a crossroads",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/town.js",
+   "episode_path": "sets/town.js",
+   "demo": "m=sets/town",
+   "tags": {
+    "kind": "town",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "copy_for": "sets/town.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "town_square",
+   "what": "Dutch town crossroads and brick square",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/town_square.js",
+   "episode_path": "sets/town_square.js",
+   "demo": "m=sets/town_square",
+   "tags": {
+    "kind": "town",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "copy_for": "sets/town_square.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "desert_range",
+   "what": "1940s desert test range",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range.js",
+   "episode_path": "sets/desert_range.js",
+   "demo": "m=sets/desert_range",
+   "tags": {
+    "kind": "test range",
+    "power": "none",
+    "era": [
+     1940,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "copy_for": "sets/desert_range.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "lab",
+   "what": "1940s field laboratory",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/lab.js",
+   "episode_path": "sets/lab.js",
+   "demo": "m=sets/lab",
+   "tags": {
+    "kind": "laboratory",
+    "power": "none",
+    "era": [
+     1940,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "copy_for": "sets/lab.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "war_room",
+   "what": "1940s war room with a city model",
+   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room.js",
+   "episode_path": "sets/war_room.js",
+   "demo": "m=sets/war_room",
+   "tags": {
+    "kind": "war room",
+    "power": "none",
+    "era": [
+     1939,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "copy_for": "sets/war_room.js",
+   "grips": [],
+   "poly": null,
+   "size_m": null,
+   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
+   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "glb": null,
+   "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
+  },
+  {
+   "id": "class40",
+   "what": "British Railways English Electric Type 4 (Class 40) diesel-electric locomotive, BR green, small yellow panel, D326 (ours)",
+   "module": "sz/ours/props/class40.js",
+   "episode_path": "props/class40.js",
+   "demo": "m=props/class40",
+   "tags": {
+    "kind": "locomotive",
+    "power": "diesel",
+    "era": [
+     1960,
+     1967
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "English Electric Type 4 (Class 40)",
+   "copy_for": "sz/ours/props/class40.js",
+   "grips": [
+    {
+     "name": "handle cab1 La",
+     "part": "handle cab1 La",
+     "kind": "handle",
+     "at": [
+      6.17,
+      2.05,
+      -1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab1 Lb",
+     "part": "handle cab1 Lb",
+     "kind": "handle",
+     "at": [
+      7.029999999999999,
+      2.05,
+      -1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab1 Ra",
+     "part": "handle cab1 Ra",
+     "kind": "handle",
+     "at": [
+      6.17,
+      2.05,
+      1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab1 Rb",
+     "part": "handle cab1 Rb",
+     "kind": "handle",
+     "at": [
+      7.029999999999999,
+      2.05,
+      1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab2 La",
+     "part": "handle cab2 La",
+     "kind": "handle",
+     "at": [
+      -7.029999999999999,
+      2.05,
+      -1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab2 Lb",
+     "part": "handle cab2 Lb",
+     "kind": "handle",
+     "at": [
+      -6.17,
+      2.05,
+      -1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab2 Ra",
+     "part": "handle cab2 Ra",
+     "kind": "handle",
+     "at": [
+      -7.029999999999999,
+      2.05,
+      1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    },
+    {
+     "name": "handle cab2 Rb",
+     "part": "handle cab2 Rb",
+     "kind": "handle",
+     "at": [
+      -6.17,
+      2.05,
+      1.4260000000000002
+     ],
+     "note": "vertical grab rail beside the cab door: a hand closes round it"
+    }
+   ],
+   "poly": 71150,
+   "size_m": [
+    21.18,
+    3.926,
+    2.92
+   ],
+   "target_m": [
+    21.18,
+    3.91,
+    2.92
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/class40/",
+   "glb": "sz/ours/models/glb/class40.glb",
+   "facts": "Wikipedia 'British Rail Class 40' (read 2026-12-14): 21.18 m long, 2.74 m wide, 3.91 m high, 1Co-Co1, wheels 1.143 m driving / 0.914 m idling, wheelbase 18.67 m, built 1958-1962, BR diesel green; D325-D344 split headcode boxes. 'Great Train Robbery (1963)': D326 hauled the TPO Up Special. [A] era 1960-1967 = BR green with the small yellow panel (the model's look), width 2.92 m over the grab rails (body 2.74), driven-axle spacing, window and grille layout.",
+   "needs": [
+    {
+     "what": "the night mail's engine, Sears Crossing 1963 (train-robbery)",
+     "kind": "locomotive",
+     "traction": "diesel",
+     "year": 1963,
+     "region": "UK"
+    }
+   ]
+  },
+  {
+   "id": "gpo_mailbag",
+   "what": "1960s British General Post Office mail bag, full and tied: canvas, cord, lead seal, brass label, 'GPO' stencil (ours, 1.3x)",
+   "module": "sz/ours/props/gpo_mailbag.js",
+   "episode_path": "props/gpo_mailbag.js",
+   "demo": "m=props/gpo_mailbag",
+   "tags": {
+    "kind": "mail bag",
+    "power": "none",
+    "era": [
+     1940,
+     1969
+    ],
+    "region": "UK",
+    "scale": 1.3
+   },
+   "type": "GPO canvas mail bag",
+   "copy_for": "sz/ours/props/gpo_mailbag.js",
+   "grips": [
+    {
+     "kind": "round",
+     "name": "widest",
+     "gripUp": 0.169,
+     "note": "both hands on its sides at its widest, .13 m (real) over the bottom: track grip \"round\" with gripUp"
+    }
+   ],
+   "poly": 6840,
+   "size_m": [
+    0.5939,
+    0.78,
+    0.4692
+   ],
+   "target_m": [
+    0.594,
+    0.78,
+    0.46
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/gpo_mailbag/",
+   "glb": "sz/ours/models/glb/gpo_mailbag.glb",
+   "facts": "[A] real size about 0.46 x 0.60 x 0.35 m full; 'GPO' until the Post Office became a corporation in 1969; 120 bags taken in the 1963 robbery (Wikipedia 'Great Train Robbery (1963)').",
+   "held": true
+  },
+  {
+   "id": "br_handlamp",
+   "what": "British Railways paraffin hand lamp: tinned drum, bullseye with red/green/clear shade, strap handle (ours, 1.3x)",
+   "module": "sz/ours/props/br_handlamp.js",
+   "episode_path": "props/br_handlamp.js",
+   "demo": "m=props/br_handlamp",
+   "tags": {
+    "kind": "hand lamp",
+    "power": "paraffin",
+    "era": [
+     1948,
+     1980
+    ],
+    "region": "UK",
+    "scale": 1.3
+   },
+   "type": "BR paraffin hand lamp",
+   "copy_for": "sz/ours/props/br_handlamp.js",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand closes round the top of the handle (the origin)"
+    }
+   ],
+   "poly": 3796,
+   "size_m": [
+    0.1898,
+    0.423,
+    0.221
+   ],
+   "target_m": [
+    0.19,
+    0.4225,
+    0.22
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/br_handlamp/",
+   "glb": "sz/ours/models/glb/br_handlamp.glb",
+   "facts": "[A] real size: drum 0.146 m across, 0.325 m to the top of the handle; British Railways from 1948; this pattern in use into the 1980s.",
+   "held": true
+  }
+ ]
+}

@@ -107,7 +107,7 @@ SZ SCRIPT (Hindi). Follow every rule exactly:
 5. Every line gets "shows": 1-3 English object or figure names that are on screen while the line is said.
 6. "plant": {line, object} in lines 2-4. "twist": a line at 60-80 %. "payoff": {line, object} near the end, SAME object.
 7. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}
-   from the sources; module = a catalog id only if MODEL_FACTS.json matches kind, traction, region and era; else "build".
+   from the sources; module = a library id if models/INDEX.json matches kind, traction, region and era; else "build".
 8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (vo_edge.py gives every
    timeline word its "roman"; the captions show it). film.js calls romanCaptions(L) (lib/roman.js) first in build.
 CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] every line has shows

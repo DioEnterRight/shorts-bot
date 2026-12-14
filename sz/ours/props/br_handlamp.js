@@ -6,17 +6,17 @@
 // Grip: one hand on the handle (lib/staging.js track grip 'handle'; stagecheck measures the hand at the part named 'handle').
 //   const H = build(ctx, { scale = 1.3, aspect = 'red' | 'green' | 'clear' }) → { group, grips, set({ lit = 0..1, aspect }), dims }
 // demo(ctx): ?m=props/br_handlamp — world/showcase.js sheet (studio light): front, three-quarter, side, back + a lit close-up.
+// Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
 const { THREE, G } = M;
 const PI = Math.PI;
-export const SPEC = { kind: 'hand lamp', power: 'paraffin', era: [1948, 1980], region: 'UK', scale: 1.3, height_m: .416, width_m: .182 };
 const ASPECT = { red: '#e0301e', green: '#29b25a', clear: '#fff1c8' };
 
 export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   const group = new THREE.Group(); group.name = 'hand lamp';
   const inner = new THREE.Group(); inner.scale.setScalar(scale); inner.position.y = -.32 * scale; group.add(inner);   // real-size parts; the handle top lands on the origin
   const tin = new THREE.MeshStandardMaterial({ color: '#9a9a94', metalness: .7, roughness: .5, envMapIntensity: 1.1 }), dark = M.paint('#1c1d20', { rough: .55, coat: .2 }),
-    brass = new THREE.MeshStandardMaterial({ color: '#b8913f', metalness: 1, roughness: .45, envMapIntensity: 1.2 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#dfe8ea', roughness: .04, transmission: 0, metalness: 0, clearcoat: 1, transparent: true, opacity: .28, depthWrite: false }),
+    brass = new THREE.MeshStandardMaterial({ color: '#a88a4a', metalness: 1, roughness: .5, envMapIntensity: 1.2 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#dfe8ea', roughness: .04, transmission: 0, metalness: 0, clearcoat: 1, transparent: true, opacity: .28, depthWrite: false }),
     shadeM = new THREE.MeshStandardMaterial({ color: new THREE.Color(ASPECT[aspect] || ASPECT.red).multiplyScalar(.45), emissive: new THREE.Color(ASPECT[aspect] || ASPECT.red), emissiveIntensity: 0, roughness: .3 });
   const add = (geo, mat, par = inner) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
   // drum with a rolled bottom rim and a domed top, chimney and vented cap
@@ -26,7 +26,7 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   add(new THREE.CylinderGeometry(.032, .03, .008, 24).translate(0, .286, 0), tin);
   for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; add(new THREE.BoxGeometry(.012, .006, .004).translate(Math.cos(a) * .021, .272, Math.sin(a) * .021).rotateY(-a), dark); }   // chimney vents
   // the carrying handle: a flat strap arched over the top, riveted to the dome at both sides (the grip)
-  const handle = add(new THREE.TorusGeometry(.066, .0045, 8, 28, PI).scale(1, 1.6, 1).translate(0, .215, 0), tin); handle.name = 'handle';
+  const handle = add(new THREE.TorusGeometry(.066, .003, 6, 28, PI).scale(1, 1.6, 3.5).translate(0, .215, 0), tin); handle.name = 'handle';   // a flat strap: 21 mm wide, 6 mm thick
   for (const s of [-1, 1]) add(new THREE.SphereGeometry(.006, 8, 6).translate(s * .066, .217, 0), dark);
   // the bullseye at the front: brass rim, the lens, the coloured shade behind it
   add(new THREE.TorusGeometry(.046, .0042, 8, 32).translate(0, .13, .072), brass);
@@ -41,7 +41,7 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   add(new THREE.BoxGeometry(.003, .2, .003).translate(-.07, .105, 0), tin);
   const grips = [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0], note: 'one hand closes round the top of the handle (the origin)' }];
   const set = (p = {}) => { if (p.aspect && ASPECT[p.aspect]) { shadeM.color.set(ASPECT[p.aspect]).multiplyScalar(.45); shadeM.emissive.set(ASPECT[p.aspect]); } if (p.lit != null) shadeM.emissiveIntensity = 2.6 * p.lit; return api; };
-  const api = { group, grips, set, spec: SPEC, dims: { H: .32 * scale, D: .14 * scale } };
+  const api = { group, grips, set, dims: { H: .32 * scale, D: .14 * scale } };
   return api;
 }
 

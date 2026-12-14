@@ -4,7 +4,7 @@ description: The Segment Zero DIRECTOR and JUDGE of the Cons & Coins bot (1f). C
 ---
 # DIRECTOR + JUDGE · Segment Zero steps
 The code (`pipeline/director.py`) runs every machine rule first (`sz/ours/tools/sz_rules.py`, `stagecheck.mjs`, the model
-facts table `sz/ours/MODEL_FACTS.json`). You see the episode only after its machine rows pass; a failing machine row is
+library `sz/ours/models/INDEX.json`, exact type only). You see the episode only after its machine rows pass; a failing machine row is
 already a named fix and you cannot clear it. You read `sz/ours/MISTAKES.md` first, on every video.
 
 <!-- packet:judge_claude -->

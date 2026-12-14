@@ -6,9 +6,9 @@
 // the central gangway doors (D326 is in that range). Assumed [A], not in that source: driven-axle spacing 2.13 m, the small yellow warning panel
 // (option yellow, default on), number position on the cab side, the window and grille layout (stylised from the class's look).
 // Tell-tales kept: a long nose at each end below a two-window cab, gangway doors in the nose, disc wheels on long bogies with a small pony wheel.
-// Clean PBR 3D (kit/mat.js), bevelled edges, no outlines.
+// Clean PBR 3D (kit/mat.js), bevelled edges, no outlines. Library tags, size, poly count and proof: sz/ours/models/INDEX.json (id class40).
 // Local frame as props/mail_van.js: +X = nose 1 end, +Y up, y = 0 = top of the rail, centre at x = 0, track centre z = 0.
-//   const C = await build(ctx, { number = 'D326', yellow = true, parent }) → { group, dims, anchors, set, grips, spec }
+//   const C = await build(ctx, { number = 'D326', yellow = true, parent }) → { group, dims, anchors, set, grips }
 //   C.set({ wheel = radians (driven wheels; pony wheels turn faster by size), lit = 0..1 (marker lamps) })
 //   grips: the cab door grab rails, parts named 'handle cab<1|2> <L|R><a|b>' (vertical rails a hand closes round when climbing in), with their local mid points
 //   anchors (LOCAL): cabStep1 / cabStep2 (lower step under the +Z cab door at each end), buffer1 / buffer2 (buffer faces)
@@ -21,7 +21,6 @@ const PI = Math.PI;
 const LOB = 21.18, BODY_HL = 10.15, BW = 2.74, HW = BW / 2, SOLE = 1.12, EAVE = 3.5, ROOF = 3.91, NOSE_T = 2.78, CAB_X = 7.85, NOSE_X = 9.35;
 const BOG_C = 6.06, AX = [-3.275, -1.145, .985, 3.275], RD = 1.143 / 2, RP = .914 / 2, ZW = L.GAUGE / 2 + .0425;   // outer axles at ±9.335: wheelbase 18.67 m
 const DOOR_X = CAB_X - 1.25, DOOR_W = .7, SIDE_X = CAB_X - .45;   // cab door (back of the cab) and the fixed cab side window ahead of it
-export const SPEC = { kind: 'train', power: 'diesel', type: 'English Electric Type 4 (Class 40)', era: [1958, 1985], region: 'UK', length_m: LOB, width_m: BW, height_m: ROOF };
 
 // nose profile (x, y) from the cab line out to the buffer beam; the centre section is a plain box section from -CAB_X to CAB_X
 const NOSE = [[CAB_X, SOLE], [BODY_HL, SOLE], [BODY_HL, 1.95], [BODY_HL - .18, 2.42], [NOSE_X + .2, 2.72], [NOSE_X, NOSE_T], [CAB_X + .28, NOSE_T + .04], [CAB_X, EAVE - .08]];
@@ -40,7 +39,7 @@ function noseGeo(e) {   // the nose narrows and rounds in plan: full width at th
 const slopeX = y => BODY_HL - .18 * (y - 1.95) / .47 + .04 + .008;   // the nose front's upper slope (1.95-2.42 m) plus its bevel and 8 mm: where a flush part sits
 
 function roofGeo() {   // the curved roof over the whole cab-to-cab length; its last 0.4 m at each end rounds down onto the windscreen top
-  const sh = new THREE.Shape(); sh.moveTo(-HW, 0); sh.quadraticCurveTo(0, (ROOF - EAVE) * 2, HW, 0); sh.lineTo(HW, -.04); sh.lineTo(-HW, -.04); sh.closePath();
+  const sh = new THREE.Shape(); sh.moveTo(-HW, 0); sh.quadraticCurveTo(0, (ROOF - EAVE - .03) * 2, HW, 0);   // peak + the .03 bevel = ROOF sh.lineTo(HW, -.04); sh.lineTo(-HW, -.04); sh.closePath();
   const g = new THREE.ExtrudeGeometry(sh, { depth: 2 * CAB_X, steps: 60, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 18 }).rotateY(PI / 2).translate(-CAB_X, EAVE, 0), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), u = Math.max(0, (Math.abs(x) - (CAB_X - .4)) / .43); if (u <= 0) continue; const y = p.getY(i);
     p.setY(i, EAVE + (y - EAVE) * (1 - .55 * u * u)); p.setX(i, x - Math.sign(x) * .06 * u * u * Math.max(0, (y - EAVE) / (ROOF - EAVE))); }
@@ -85,9 +84,9 @@ export async function build(ctx, o = {}) {
       plane(.62, .48, glass, e * SIDE_X, 3.02, z, ry);
       const door = box(DOOR_W, 1.86, .02, e * DOOR_X, 2.2, z + s * .002, green, .008); door.name = `cab door ${n}${s > 0 ? 'R' : 'L'}`;
       plane(.42, .4, glass, e * DOOR_X, 2.84, z + s * .014, ry, 0, 2);
-      for (const h of [-1, 1]) { const hx = e * DOOR_X + h * (DOOR_W / 2 + .08), rail = add(G.tube([[hx, 1.48, z + s * .01], [hx, 1.5, z + s * .07], [hx, 2.6, z + s * .07], [hx, 2.62, z + s * .01]], .016, 8), steel);
+      for (const h of [-1, 1]) { const hx = e * DOOR_X + h * (DOOR_W / 2 + .08), rail = add(G.tube([[hx, 1.48, z + s * .01], [hx, 1.5, z + s * .05], [hx, 2.6, z + s * .05], [hx, 2.62, z + s * .01]], .016, 8), steel);
         rail.name = `handle cab${n} ${s > 0 ? 'R' : 'L'}${h > 0 ? 'b' : 'a'}`;
-        grips.push({ name: rail.name, part: rail.name, kind: 'handle', at: [hx, 2.05, z + s * .07], note: 'vertical grab rail beside the cab door: a hand closes round it' }); }
+        grips.push({ name: rail.name, part: rail.name, kind: 'handle', at: [hx, 2.05, z + s * .05], note: 'vertical grab rail beside the cab door: a hand closes round it' }); }
       for (const sy of [.62, .98]) box(.5, .04, .22, e * DOOR_X, sy, s * (HW - .02), iron, .01);
       const cv = Lt.canvas(512, 128), c = cv.getContext('2d'); Lt.type(c, o.number || 'D326', 256, 64, { size: 84, maxW: 480, sp: 6, fill: '#efe6cf', line: 'rgba(0,0,0,.35)', lw: .03 });
       plane(.8, .2, new THREE.MeshStandardMaterial({ map: Lt.tex(cv), transparent: true, roughness: .4 }), e * SIDE_X, 2.45, z + s * .004, ry, 0, 2); }
@@ -98,7 +97,8 @@ export async function build(ctx, o = {}) {
     for (const x of [-3.6, -2.8, 2.8, 3.6]) plane(.52, .44, glass, x, 2.95, z, ry);
     for (const x of [-5.9, -4.1, -2.3, 2.3, 4.1, 5.9]) box(.012, 2.1, .012, x, 2.3, z + s * .002, seamM, .004);
   }
-  for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(.34, .36, .12, 20).translate(-4.5 + i * 3, ROOF + .015, 0), roofM).name = 'roof fan';
+  for (let i = 0; i < 4; i++) { const x = -4.5 + i * 3; add(new THREE.CylinderGeometry(.34, .34, .03, 24).translate(x, ROOF - .03, 0), black).name = 'roof fan';   // flush fan grilles: their top stays under ROOF (3.91 m)
+    for (let k = 0; k < 6; k++) add(new THREE.BoxGeometry(.66, .012, .02).translate(x, ROOF - .012, -.25 + k * .1), roofM, group, false); }
   // ── underframe: fuel tank between the bogies, a pipe run ──
   box(4.4, .7, 1.9, 0, .74, 0, black, .06); add(new THREE.CylinderGeometry(.07, .07, 4.2, 10).rotateZ(PI / 2).translate(0, .42, .55), iron);
   // ── bogies: outside plate frames with an axlebox and leaf spring at every axle, three driven axles, the idling (pony) axle at the outer end ──
@@ -114,7 +114,7 @@ export async function build(ctx, o = {}) {
         add(new THREE.CylinderGeometry(.025, .025, .04, 8).rotateX(PI / 2).translate(r * .6, 0, s * (ZW + .06)), steel, a, false); }   // balance mark (shows the turn)
       group.add(a); axles.push(a); }); }
   const set = (p = {}) => { if (p.wheel != null) for (const a of axles) a.rotation.z = -p.wheel * RD / a.userData.r; if (p.lit != null) lampW.emissiveIntensity = 3 * p.lit; return api; };
-  const api = { group, set, grips, spec: SPEC,
+  const api = { group, set, grips,
     dims: { L: LOB, W: BW, H: ROOF, noseTop: NOSE_T, cabX: CAB_X, door: { x: DOOR_X, w: DOOR_W } },
     anchors: { cabStep1: new THREE.Vector3(DOOR_X, .62, HW), cabStep2: new THREE.Vector3(-DOOR_X, .62, HW), buffer1: new THREE.Vector3(LOB / 2, 1.04, 0), buffer2: new THREE.Vector3(-LOB / 2, 1.04, 0) } };
   return api;
