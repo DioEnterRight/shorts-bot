@@ -14,6 +14,8 @@ name: SZ runner bench
 # lavapipe = per film, the full run's light / mean (+ the 2 next frames) / heavy FULL final frames on SwiftShader and on
 # Mesa lavapipe (headless ANGLE Vulkan) on the same runner, rough + mid at the mean frame on both, and town-square
 # frame 0 on lavapipe in every job (is lavapipe's picture the same on every runner CPU?). Frames kept for the picture check.
+# crosscpu = golden-spike frames 0 and 211 (procedural sky clouds) on lavapipe in 6 jobs: do the clouds depend on the
+# runner's CPU model? (a lavapipe final would be split into chunks over mixed CPUs: a CPU-dependent sky would seam)
 # Read-only: no video, queue, data/ or secrets.
 on:
   pull_request:
@@ -29,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BENCH_MODE: "off"
+  BENCH_MODE: crosscpu
   FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
   JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
 
@@ -41,6 +43,7 @@ jobs:
     outputs:
       mode: ${{ steps.m.outputs.mode }}
       films: ${{ steps.m.outputs.films }}
+      reps: ${{ steps.m.outputs.reps }}
     steps:
       - id: m
         run: |
@@ -48,8 +51,10 @@ jobs:
           if [ "$BENCH_MODE" = backends ]; then f='["town-square"]'
           elif [ "$BENCH_MODE" = lavapipe ]; then f='["demo","town-square","golden-spike","train-robbery"]'
           elif [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
+          elif [ "$BENCH_MODE" = crosscpu ]; then f='["golden-spike"]'
           else f='["demo","town-square","golden-spike","train-robbery"]'; fi
           echo "films=$f" >> "$GITHUB_OUTPUT"
+          if [ "$BENCH_MODE" = crosscpu ]; then echo 'reps=[1,2,3,4,5,6]' >> "$GITHUB_OUTPUT"; else echo 'reps=[1]' >> "$GITHUB_OUTPUT"; fi
   bench:
     needs: gate
     if: needs.gate.outputs.mode != 'off'
@@ -59,6 +64,7 @@ jobs:
       fail-fast: false
       matrix:
         film: ${{ fromJSON(needs.gate.outputs.films) }}
+        rep: ${{ fromJSON(needs.gate.outputs.reps) }}
     steps:
       - name: Start time
         run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
@@ -300,6 +306,29 @@ jobs:
           echo "town-square frame 0 on lavapipe: sha256 $(sha256sum "$D"/frames_lvp_town0/*.jpg | cut -c1-16) (run 49171659109: 566d309ef1948c63)" \
             | tee -a "$D/lavapipe.txt"
           { echo "### $FILM: SwiftShader vs lavapipe"; echo '```'; cat "$D/lavapipe.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, lavapipe across runner CPUs (golden-spike sky)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'crosscpu'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          LVA="--no-sandbox --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface"
+          {
+            echo "rep ${{ matrix.rep }}; mesa $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers); $(google-chrome --version)"
+            echo "cpu: $(lscpu | sed -n 's/^Model name: *//p'); flags: $(grep -o -w -E 'avx512f|avx512_bf16|avx512_fp16|amx_tile|avx2|fma' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+          } | tee "$D/crosscpu.txt"
+          env VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)" CHROME_PATH=/usr/bin/google-chrome \
+            timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage lvp_cpu --q "$FINAL_Q" --frames 0,211 \
+            --limit 1800 --save "$D/frames_lvp" --json "$D/lvp_cpu.json" --chrome-args "$LVA" --require-renderer llvmpipe \
+            --deadline "$DL" 2>&1 | tail -6 | tee -a "$D/crosscpu.txt"
+          for f in "$D"/frames_lvp/*.jpg; do echo "$(basename "$f") lavapipe sha256 $(sha256sum "$f" | cut -c1-16)"; done \
+            | tee -a "$D/crosscpu.txt"
+          { echo "### golden-spike rep ${{ matrix.rep }}: lavapipe by CPU"; echo '```'; cat "$D/crosscpu.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Summary
         if: always() && steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
         working-directory: sz/ws
@@ -310,6 +339,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.ep.outcome == 'success'
         with:
-          name: sz-runner-bench-${{ matrix.film }}-${{ github.run_id }}
+          name: sz-runner-bench-${{ matrix.film }}-${{ matrix.rep }}-${{ github.run_id }}
           path: sz/ws/qc/bench/
           retention-days: 30
