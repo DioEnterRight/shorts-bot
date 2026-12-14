@@ -11,7 +11,7 @@ if [ "${1:-}" = 1f2 ]; then
   cp "$HERE/green_1f2/film.js" "$EP/film.js"; cp "$HERE/green_1f2/staging.js" "$EP/lib/staging.js"; mkdir -p qc/green-test
   node ../ours/tools/stagecheck.mjs "$EP/index.html" --json qc/green-test/stagecheck_1f2.json > qc/green-test/stagecheck_1f2.log 2>&1; rc=$?
   bad=0; for r in hand-in-surface take-jump hand-snap hand-absent; do grep -q "^FAIL $r " qc/green-test/stagecheck_1f2.log && echo "ok   1f2 fails $r" || { echo "FAIL 1f2 does not fail $r"; bad=1; }; done
-  node ../ours/tools/add-ours.mjs green-test --force >/dev/null   # the current lib back
+  cp "$HERE/green_episode/film.js" "$EP/film.js"; node ../ours/tools/add-ours.mjs green-test --force >/dev/null   # the current film and lib back
   [ $rc -ne 0 ] && exit $bad || exit 1
 fi
 cp "$HERE/green_episode/film.js" "$HERE/green_episode/lines.json" "$HERE/green_episode/timeline.json" "$HERE/green_episode/design.md" "$EP/"
