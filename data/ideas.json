@@ -3297,6 +3297,24 @@
       "video_id": "20261214-045434-en-black-friday-name-origin",
       "status": "produced",
       "created": "2026-12-14T07:19+05:30"
+    },
+    {
+      "canonical_en": "How did S&H Green Stamps work as the first loyalty points, and why did they vanish?",
+      "question": "What were Green Stamps, and where did they go?",
+      "hook": "Shoppers licked tiny stamps and traded them for toasters.",
+      "angle": "Explains the original loyalty-points idea through one housewife filling a stamp book. Shows why shops gave away the stamps and why the trend faded.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-072110-en-s-h-green-stamps",
+      "status": "produced",
+      "created": "2026-12-14T08:32+05:30"
     }
   ],
   "backlog": [
@@ -3864,6 +3882,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "Why did the US stop making pennies, and how do shops handle cash prices without them?",
+      "title": "The Coin That Cost Too Much",
+      "question": "Why did America stop making the penny?",
+      "hook": "Every penny the government made cost more than a penny.",
+      "angle": "Frames the end of the penny as a simple production-cost loss, then shows how rounding works at the till. Tied to the 2025 end of US penny production.",
+      "why_care": "Your cash totals and the coins in your drawer are changing.",
+      "payoff": "So a coin that cost more than it was worth was finally worth less than nothing.",
+      "visual_moments": [
+        "A 1930s mint worker stamps a coin while a giant price tag on it reads higher than one cent",
+        "A cashier rounds a bill to the nearest nickel while the card machine shows exact cents",
+        "A jar of forgotten pennies on a diner counter"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Mysteries Explained",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "before_after",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "Recalled from memory, not searched this run: the US Mint's final circulating pennies were struck in late 2025, and a penny cost more than one cent to make. Check the exact figures before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-14T08:32+05:30"
+    },
+    {
+      "canonical_en": "Why do gifts lose value the moment they are given (the deadweight loss of Christmas, Waldfogel 1993)?",
+      "title": "Why Your Gift Is Worth Less",
+      "question": "Why is a gift worth less to you than what it cost?",
+      "hook": "Imagine your aunt spends fifty dollars on you, and you'd have paid thirty-five.",
+      "angle": "Uses Waldfogel's study of students valuing gifts below what givers paid. Shows the gap as lost value, as a seasonal explainer.",
+      "why_care": "It explains the awkward sweater and why cash or gift cards feel safe.",
+      "payoff": "Next time, ask what they'd pay for it, because that gap is the real price of guessing.",
+      "visual_moments": [
+        "Aunt hands over a wrapped box with a $50 tag, and a speech bubble shows you valuing it at $35",
+        "A split scale: the giver's price on one side, the receiver's price on the other, with a gap between them",
+        "A pile of identical ugly sweaters in a shop window"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Hidden Cost of Everyday Things",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Recalled from memory, not searched this run: Joel Waldfogel's 1993 paper 'The Deadweight Loss of Christmas'. Recipients valued gifts at roughly 10-33% less than their price. Verify the exact percentage before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 6,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-14T08:32+05:30"
     }
   ]
 }

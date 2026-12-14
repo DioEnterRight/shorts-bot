@@ -6551,6 +6551,32 @@
       "tag": "vid-20261214-045434-en-black-friday-name-origin",
       "status": "queued",
       "created": "2026-12-14T07:19+05:30"
+    },
+    {
+      "id": "20261214-072110-en-s-h-green-stamps",
+      "title": "The Stamps That Were Money",
+      "topic": "S&H Green Stamps",
+      "canonical_en": "How did S&H Green Stamps work as the first loyalty points, and why did they vanish?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Shoppers licked tiny green stamps, then traded them for toasters.",
+      "duration": 72.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261214-072110-en-s-h-green-stamps",
+      "status": "queued",
+      "created": "2026-12-14T08:32+05:30"
     }
   ],
   "version": 2,
