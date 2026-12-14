@@ -1,39 +1,20 @@
 {
  "id": "br_handlamp",
  "module_sha": "c3c5f29e3c7700f1",
- "hands_sha": "2394e477cd7fd29e",
- "verdict": "fix",
+ "hands_sha": "1fe108cef71a7d72",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge:blocking",
-   "what": "At the handover the two fists overlap on the narrow bail.",
-   "where": "2.80 s",
-   "fix": "Optionally offset the two fists a little more along the bail."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
-   "where": "4.40 s",
-   "fix": "Optionally set the lamp down a few centimetres further in."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
-   "where": "turntable, all angles",
-   "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "c3c5f29e3c7700f1+2394e477cd7fd29e",
-  "sight": "3951",
+  "film_sha": "c3c5f29e3c7700f1+1fe108cef71a7d72",
+  "sight": "2087",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads as a UK railway paraffin hand lamp: a round drum, a vented chimney with a cap, one bull's-eye lens and a wire bail. I saw no feature that clearly belongs to another type (no glass globe, no wire cage), era or region. The facts do not source the brass bezel, red glass, brass shoulder knob, rear hinged door, grey-cream paint or the lack of a fixed back handle, so these are notes only.",
-   "2": "Nothing clearly floats, passes through another part or shows a hole. A thin vertical body seam runs under one bail pivot (t0.00 left, t1.00 centre, t3.00 left) and reads as a sheet-metal joint. There is a sharp shading crease on the shoulder near that pivot (t0.00, t3.00). The rear door stands slightly proud of the drum (t1.00 left edge).",
-   "3": "Acceptable. The bail-top height to drum width ratio is about 2.4 to 2.7 in the turntable views, against 2.40 from the facts (0.35 / 0.146 m), with perspective adding some error. Beside the figures the drum is about one mitten wide, which reads correctly as an enlarged held hero prop.",
-   "4": "Yes. It has clean shading, a rounded shoulder and bezel, a beaded base rim that catches the light, and a readable silhouette. It is plainer than the look-pack locomotive but is not a stack of raw primitives."
+   "1": "It reads as a British railway paraffin hand lamp: a cylindrical drum, domed shoulder, vented chimney with cap, tall bail on two pivots, one round bull's-eye lens in a rim, a hinged and latched door and a filler cap. No feature clearly belongs to another type, era or region. The facts give only size and dates (both [A]), so the grey finish, brass-coloured lens rim, red glass and door layout are unsourced and are not judged as errors.",
+   "2": "Nothing visibly floats, passes through another part or shows a hole. The bail ends seat on their pivots, the lens rim sits on the drum, the door and hinges sit on the back and the chimney joins the shoulder. The thin vertical line down the side of the drum (t0.00, t1.00) reads as a sheet-metal seam. In the side view (t1.00) the lens glass is so faint that it almost disappears.",
+   "3": "The drum-to-height proportion looks about right for 0.146 m across and 0.35 m to the top of the handle. In the hand crops the lamp is roughly torso height against the cartoon figures and reads as a large held hero prop, not clearly wrong. No full figure is in frame, so the 1.3-1.5x factor could not be measured.",
+   "4": "Yes. It has clean, smooth materials, rounded shoulder and base rims that catch the light, a soft shadow and a silhouette that reads at once on a phone. It is plainer and flatter in colour than the train in the look frames, but it is not a stack of raw primitives."
   },
   "hands": {
    "g00": "ok",
@@ -47,61 +28,18 @@
   "findings": [
    {
     "severity": "note",
-    "time": "grip crops 1.10-4.60 s",
-    "what": "The lens faces away from the camera the whole time, so on a phone the lamp can read as a small churn or gas bottle.",
-    "fix": "When an episode uses it, turn the lens at least three-quarters toward the camera."
+    "time": "t1.00",
+    "what": "Seen from the side, the lens glass is nearly invisible, leaving the rim looking empty.",
+    "fix": "Optionally make the glass more opaque or give its dome a highlight."
    },
    {
     "severity": "note",
-    "time": "turntable t0.00, t1.00, t3.00",
-    "what": "The body seam reads as a thin dark slot or stray rod, and the shoulder has a shading crease next to the pivot.",
-    "fix": "Optionally soften the seam and smooth the shoulder normals."
-   },
-   {
-    "severity": "note",
-    "time": "turntable, all angles",
-    "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
-    "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
-   },
-   {
-    "severity": "note",
-    "time": "turntable t0.00-t2.00",
-    "what": "The bail may stand slightly tall against the assumed 0.35 m height and 0.146 m drum.",
-    "fix": "Optionally lower the bail arch a little."
-   },
-   {
-    "severity": "note",
-    "time": "2.80 s",
-    "what": "At the handover the two fists overlap on the narrow bail.",
-    "fix": "Optionally offset the two fists a little more along the bail."
-   },
-   {
-    "severity": "note",
-    "time": "4.40 s",
-    "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
-    "fix": "Optionally set the lamp down a few centimetres further in."
+    "time": "t0.00-t3.00",
+    "what": "The body is one flat grey with little surface detail, so it looks a bit like a can beside the richer materials of the look frames.",
+    "fix": "Optionally add slight metal variation or a darker painted finish if a source supports the colour."
    }
   ],
-  "fixes": [
-   {
-    "kind": "judge:blocking",
-    "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.",
-    "where": "turntable, all angles",
-    "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "At the handover the two fists overlap on the narrow bail.",
-    "where": "2.80 s",
-    "fix": "Optionally offset the two fists a little more along the bail."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.",
-    "where": "4.40 s",
-    "fix": "Optionally set the lamp down a few centimetres further in."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

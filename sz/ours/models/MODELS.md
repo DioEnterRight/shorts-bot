@@ -42,7 +42,7 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building).
 3. **Blockout** at true scale, then **geometry**: lathes, bevelled extrusions, tubes, trims and seams; never a stack of raw
    boxes and spheres. Moving parts are their own named groups; the grip of a held prop is a part named `handle`, or its
-   widest for a `round` grip. A held prop's origin is its grip (lib/staging.js `track` grip `handle`).
+   sides for a `round` grip (`gripUp`, the height of the fists). A held prop's origin is its grip (lib/staging.js `track` grip `handle`).
 4. **Materials** from the pack's `kit/mat.js`: physical values, the look card over realism.
 5. **Rounds, at least three**: `python sz/ours/tools/model_lib.py round <id> <n> --stills 0,1,2,3` renders the module's
    demo (`world/showcase.js`: four angles, a light strip, its own close-ups), measures it (`model_probe.mjs`: size,
@@ -65,8 +65,17 @@ in Blender and exported as GLB only (never rendered there); everything here was 
   `.position` and rotate it there (the mail bag's tag and seal, r3; the Class 40's louvre slats, r6: a 5.44 m wide model).
 - A `//` comment added after code on a line that goes on comments out the rest of it (`node --check`: "Unexpected token");
   put the comment on its own line. Hit twice on the Class 40 (r8, r9) and once before in 1f.
-- A two-hand prop carried by its narrow neck puts its body in the rig's reach path (hand-in-prop at the take); grip it at
-  its widest (`round`, `across: 'short'` for a flattened body).
+- A two-hand prop carried by its narrow neck puts its body in the rig's reach path (hand-in-prop at the take); grip it low on
+  its sides (`round`, `gripUp` where the belly is still full, `across: 'short'` for a flattened body): fists up on a broad face
+  read as stuck on it. Seen in profile, each holder's far fist hides behind a big round prop at a hand-to-hand pass (the
+  mail bag's director pass stops there: see its rounds.md).
+- A one-hand handle prop (the lamp): `A.take` arrives with an OPEN hand and closes at its pass, so the take crop shows an open
+  mitten on the bail. Bring the hand over the handle and down already closed; set the bail in the plane facing the lens (seen
+  edge-on, its near leg runs up over the front of the fist); carry it 0.40 m out from the chest (`A.hold({ at })`), or a wide
+  prop goes into the holder's body; at a hand-to-hand pass the taker grips the bail's shoulder, not the apex next to the giver's
+  fist; set it down inside the support's edge and lift the open hand straight off, never drop it to rest beside the prop.
+- The director's hand words promote a judge's note to blocking. On a model's pass (step `model`) only a note that points at a
+  grip crop or the fixture's timeline counts: a turntable note about a "hand lamp" is the model's name, not a hand.
 
 ## 5. Honesty (from the owner's file)
 
