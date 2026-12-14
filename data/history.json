@@ -2680,7 +2680,8 @@
       "ig_state": "posted",
       "yt_video_id": "1njfPFJdsAc",
       "yt_state": "posted",
-      "published_at": "2026-11-30T17:38+05:30"
+      "published_at": "2026-11-30T17:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-174032-en-the-dollar-auction-trap",
@@ -2703,7 +2704,8 @@
       "ig_state": "posted",
       "yt_video_id": "utq0b376N4Y",
       "yt_state": "posted",
-      "published_at": "2026-11-30T18:58+05:30"
+      "published_at": "2026-11-30T18:58+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-185745-en-the-origin-of-coin-ridges",
@@ -6661,7 +6663,11 @@
       },
       "tag": "vid-20261214-144859-en-the-deadweight-loss-of-gifts",
       "status": "queued",
-      "created": "2026-12-14T16:35+05:30"
+      "created": "2026-12-14T16:35+05:30",
+      "slot": "2026-12-14 19:12",
+      "ig_media_id": "18199941853394942",
+      "ig_link": "https://www.instagram.com/reel/Dg7mztvCX5v/",
+      "ig_state": "posted"
     },
     {
       "id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
