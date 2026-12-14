@@ -1,0 +1,107 @@
+import json
+
+from pipeline import github_render as gr
+
+
+def test_render_cap_never_all_slots_and_at_most_15():
+    assert gr.render_cap(0) == min(15, 20 - gr.NONRENDER_PEAK)
+    assert gr.render_cap(0, nonrender_peak=2) == 15            # never above 15
+    assert gr.render_cap(5) == gr.render_cap(0) - 5            # the kit farm's live jobs come off the cap
+    assert gr.render_cap(99) == 1                               # a render always moves
+    assert gr.render_cap(0) + gr.NONRENDER_PEAK <= gr.TOTAL_SLOTS
+
+
+def test_shard_budget_fits_job_on_slowest_cpu():
+    b = gr.shard_budget("swiftshader")
+    per_sub = gr.SUBFRAME_S["swiftshader"] * gr.SLOWEST_CPU["swiftshader"]
+    assert b * per_sub + gr.SETUP_S <= gr.JOB_PLAN_H * 3600
+    assert gr.shard_budget("lavapipe") > 3 * b                  # lavapipe is ~4x faster per sub-frame
+    assert gr.shard_budget("lavapipe", target_h=1.5) < gr.shard_budget("lavapipe")
+    assert gr.backend_of("lavapipe-arm64") == "lavapipe"
+
+
+def test_plan_shards_contiguous_by_subframes():
+    counts = [6] * 10 + [32] * 4 + [6] * 10
+    sh = gr.plan_shards(range(24), counts, budget=70)
+    assert [f for s in sh for f in s] == list(range(24))       # every frame once, in order
+    assert all(s == list(range(s[0], s[-1] + 1)) for s in sh)  # contiguous
+    assert all(sum(counts[f] + .3 for f in s) <= 70 or len(s) == 1 for s in sh)
+    assert len(sh[1]) < len(sh[0])                             # heavy frames get shorter shards
+    assert gr.plan_shards([0, 1, 5, 6], [6] * 7, budget=1e9) == [[0, 1], [5, 6]]   # a gap starts a new shard
+
+
+def test_ranges():
+    assert gr.ranges([3, 4, 5, 9, 11, 12]) == "3-5,9,11-12"
+    assert gr.ranges([]) == ""
+
+
+def shard(arm="lavapipe", chrome="158.0.8127.88", mesa="26.2.4", label="lvp"):
+    return {"backend": arm, "arm": arm, "label": label, "chrome_version": f"HeadlessChrome/{chrome}", "renderer": "llvmpipe",
+            "engine": "1.2.0", "host": {"mesa": mesa, "cpu": "AMD EPYC 7763"}}
+
+
+def test_cache_key_depends_on_renderer_not_cpu():
+    a, b = shard(), shard()
+    b["host"]["cpu"] = "Intel Xeon 8573C"
+    assert gr.renderer_fp(a)[0] == gr.renderer_fp(b)[0]
+    assert gr.renderer_fp(a)[0] != gr.renderer_fp(shard(mesa="26.3.0"))[0]
+    assert gr.renderer_fp(a)[0] != gr.renderer_fp(shard(chrome="159.0.1.1"))[0]
+
+
+def test_index_skips_noreuse_and_plan_reuses_with_spot_checks():
+    rows = [{"frame": f, "key": f"k{f}", "raw_sha": f"r{f}", "jpg_sha": f"j{f}", "noreuse": [] if f != 3 else ["video texture"]}
+            for f in range(10)]
+    idx = gr.build_index([("szf-1-lvp-00", shard(), rows)])
+    assert len(idx) == 9
+    rfp = gr.renderer_fp(shard())[0]
+    census = [{"frame": f, "key": f"k{f}" if f < 6 else f"new{f}", "noreuse": []} for f in range(10)]
+    reuse, render, spot = gr.plan_reuse(census, idx, rfp)
+    assert sorted(reuse) == [0, 1, 2, 3, 4, 5] or sorted(reuse) == [0, 1, 2, 4, 5]
+    assert 3 not in reuse                                       # never indexed: no-reuse frame is rendered
+    assert render == [3, 6, 7, 8, 9]
+    assert len(spot) >= 2 and set(spot) <= set(reuse)
+    # another renderer build never reuses
+    assert gr.plan_reuse(census, idx, "otherfp")[0] == {}
+
+
+def test_plan_hook_frames_reused_in_final():
+    counts = [6] * 30
+    rows = [{"frame": f, "key": f"k{f}", "raw_sha": "r", "jpg_sha": "j", "noreuse": []} for f in range(9)]   # the hook: frames 0-8
+    idx = gr.build_index([("szf-7-hook-00", shard(), rows)])
+    census = {"f": [{"frame": f, "key": f"k{f}", "noreuse": []} for f in range(30)]}
+    t = {"renders": [{"label": "final", "film": "f", "arm": "lavapipe", "cache": True, "rfp": gr.renderer_fp(shard())[0]}], "max_parallel": 4}
+    p = gr.plan(t, {"f": counts}, index=idx, census=census)
+    rendered = sorted(f for s in p["shards"] if not s.get("spot") for p_ in s["frames"].split(",") for f in
+                      (range(int(p_.split("-")[0]), int(p_.split("-")[1]) + 1) if "-" in p_ else [int(p_)]))
+    assert rendered == list(range(9, 30))                       # only the frames after the hook are drawn
+    assert sorted(int(f) for f in p["reuse"]["final"]["reuse"]) == list(range(9))
+    assert any(s.get("spot") for s in p["shards"])
+    assert p["max_parallel"] <= 4
+
+
+def test_assemble_coverage_spot_and_video(tmp_path):
+    d = tmp_path / "szf-9-final-00"
+    d.mkdir()
+    sh = shard(label="final")
+    (d / "shard.json").write_text(json.dumps(sh))
+    (d / "manifest.jsonl").write_text("".join(json.dumps({"frame": f, "key": f"k{f}", "raw_sha": "r", "jpg_sha": "j", "cpu": "x"}) + "\n" for f in (2, 3)))
+    for f in (2, 3):
+        (d / f"f{f:05d}.jpg").write_bytes(b"jpg")
+    sp = tmp_path / "szf-9-final-spot"
+    sp.mkdir()
+    (sp / "shard.json").write_text(json.dumps(sh))
+    (sp / "manifest.jsonl").write_text(json.dumps({"frame": 0, "key": "k0", "raw_sha": "r0", "jpg_sha": "j0", "cpu": "x"}) + "\n")
+    src = tmp_path / "szf-1-hook-00"
+    src.mkdir()
+    for f in (0, 1):
+        (src / f"f{f:05d}.jpg").write_bytes(b"old")
+    plan_doc = {"reuse": {"final": {"reuse": {"0": {"artifact": "szf-1-hook-00", "frame": 0, "raw_sha": "r0", "jpg_sha": "j0", "cpu": "x"},
+                                              "1": {"artifact": "szf-1-hook-00", "frame": 1, "raw_sha": "r1", "jpg_sha": "j1", "cpu": "x"}}}}}
+    calls = []
+    res = gr.assemble(plan_doc, [d, sp], {"szf-1-hook-00": src}, tmp_path / "out", {"final": 4}, runner=lambda *a, **k: calls.append(a))
+    cov = res["final"]
+    assert cov["have"] == 4 and cov["missing"] == "" and cov["reused"] == 2 and cov["rendered"] == 2
+    assert cov["cache_ok"] and cov["spot"][0]["raw_equal"]
+    assert calls and "libx264" in calls[0][0]
+    res = gr.assemble(plan_doc, [d], {}, tmp_path / "out2", {"final": 4}, runner=lambda *a, **k: calls.append(a))
+    assert res["final"]["missing"] == "0-1"                     # a lost cache source = missing frames, no video
