@@ -1099,6 +1099,12 @@
       "video_id": "uPIMKxns9ks",
       "local_id": "20261214-125504-en-the-end-of-the-us-penny",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T13:56:40+00:00",
+      "video_id": "iv4-ftV_Pks",
+      "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1733,6 +1739,10 @@
     {
       "ts": "2026-12-14T11:49:25+00:00",
       "local_id": "20261214-125504-en-the-end-of-the-us-penny"
+    },
+    {
+      "ts": "2026-12-14T13:56:40+00:00",
+      "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts"
     }
   ],
   "attempts": [
@@ -2525,6 +2535,11 @@
       "ts": "2026-12-14T11:49:25+00:00",
       "local_id": "20261214-125504-en-the-end-of-the-us-penny",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T13:56:40+00:00",
+      "local_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2812,5 +2827,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T13:54:27+00:00"
+  "last_reconcile": "2026-12-14T13:56:40+00:00"
 }

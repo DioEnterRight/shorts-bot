@@ -6662,12 +6662,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261214-144859-en-the-deadweight-loss-of-gifts",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-14T16:35+05:30",
       "slot": "2026-12-14 19:12",
       "ig_media_id": "18199941853394942",
       "ig_link": "https://www.instagram.com/reel/Dg7mztvCX5v/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "iv4-ftV_Pks",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T19:26+05:30"
     },
     {
       "id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
