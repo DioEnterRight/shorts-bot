@@ -2819,7 +2819,8 @@
       "ig_link": "https://www.instagram.com/reel/DgYYEzSJ1ew/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-12-01T03:02+05:30"
+      "published_at": "2026-12-01T03:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-022617-en-gift-card-breakage",
@@ -6700,7 +6701,11 @@
       },
       "tag": "vid-20261214-163746-hi-sankranti-rooftop-rental-bus",
       "status": "queued",
-      "created": "2026-12-14T17:48+05:30"
+      "created": "2026-12-14T17:48+05:30",
+      "slot": "2026-12-15 04:48",
+      "ig_media_id": "18113130491255478",
+      "ig_link": "https://www.instagram.com/reel/Dg8n0fcBKQF/",
+      "ig_state": "posted"
     },
     {
       "id": "20261214-175004-en-why-banks-use-one-snaking-li",
