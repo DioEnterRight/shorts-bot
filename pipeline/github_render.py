@@ -120,18 +120,53 @@ def cache_key(scene_key, rfp):
     return hashlib.sha256(f"{scene_key}|{rfp}".encode()).hexdigest()
 
 
-def build_index(manifests):
+def film_of(shard_json):
+    """'episodes/<film>/index.html' -> film ('demo' for the engine page)"""
+    pg = (shard_json.get("page") or "").split("/")
+    return pg[1] if len(pg) > 2 and pg[0] == "episodes" else "demo"
+
+
+def build_index(manifests, census=None):
     """[(artifact, shard_json, rows)] -> {cache key: {artifact, frame, raw_sha, jpg_sha, cpu}}; frames marked no-reuse
-    are never indexed"""
+    are never indexed.
+    census {run: {(film, q): {frame: (census key, noreuse)}}}: a frame is indexed under the CENSUS key its run's plan
+    computed for it (same film source, same query), never under the key taken while drawing: the drawing leaves state
+    behind (onBeforeRender hooks, the shadow map, puppet-card 2D state) that a census cannot reproduce, so render-mode
+    keys only ever match other render-mode keys (logged in the manifest as a diagnostic). Without census, render keys
+    are used (tests, legacy)."""
     idx = {}
     for art, shard, rows in manifests:
         rfp, _ = renderer_fp(shard)
+        cmap = None
+        if census is not None:
+            run = art.split("-")[1] if art.count("-") >= 2 else ""
+            cmap = census.get(run, {}).get((film_of(shard), shard.get("q", "")))
+            if cmap is None:
+                continue   # no census for this run / film / query: not indexable
         for r in rows:
             if r.get("noreuse"):
                 continue
-            idx.setdefault(cache_key(r["key"], rfp), {"artifact": art, "frame": r["frame"], "raw_sha": r["raw_sha"],
-                                                       "jpg_sha": r["jpg_sha"], "cpu": r.get("cpu")})
+            if cmap is not None:
+                c = cmap.get(r["frame"])
+                if not c or c[1]:
+                    continue
+                key = c[0]
+            else:
+                key = r["key"]
+            idx.setdefault(cache_key(key, rfp), {"artifact": art, "frame": r["frame"], "raw_sha": r["raw_sha"],
+                                                 "jpg_sha": r["jpg_sha"], "cpu": r.get("cpu")})
     return idx
+
+
+def read_census_dir(d):
+    """an unpacked szplan artifact -> {(film, q): {frame: (key, noreuse)}} for its census-mode films"""
+    out = {}
+    for f in sorted(Path(d).glob("counts/*.json")):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        if doc.get("mode") != "census":
+            continue
+        out[(f.stem, doc.get("q", ""))] = {r["frame"]: (r["key"], bool(r.get("noreuse"))) for r in doc["rows"] if r.get("key")}
+    return out
 
 
 def plan_reuse(census_rows, index, rfp, spot_share=SPOT_SHARE, seed=0):
@@ -242,12 +277,25 @@ def fetch_index(repo, workdir, runner=subprocess.run):
     arts, page = [], 1
     while True:
         j = gh_json(["api", f"repos/{repo}/actions/artifacts?per_page=100&page={page}"], runner)
-        arts += [a for a in j["artifacts"] if a["name"].startswith("szm-") and not a["expired"]]
+        arts += [a for a in j["artifacts"] if a["name"].startswith(("szm-", "szplan-")) and not a["expired"]]
         if len(j["artifacts"]) < 100:
             break
         page += 1
-    manifests, rfps = [], {}
-    for a in sorted(arts, key=lambda x: x["created_at"]):
+    manifests, rfps, census = [], {}, {}
+    runs = {a["name"].split("-")[1] for a in arts if a["name"].startswith("szm-")}
+    for a in arts:
+        if not a["name"].startswith("szplan-") or a["name"].split("-")[1] not in runs:
+            continue
+        z = workdir / f"{a['name']}.zip"
+        r = runner(["gh", "api", f"repos/{repo}/actions/artifacts/{a['id']}/zip"], capture_output=True, timeout=300, check=False)
+        if r.returncode:
+            continue
+        z.write_bytes(r.stdout)
+        d = workdir / a["name"]
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(d)
+        census[a["name"].split("-")[1]] = read_census_dir(d)
+    for a in sorted((x for x in arts if x["name"].startswith("szm-")), key=lambda x: x["created_at"]):
         z = workdir / f"{a['name']}.zip"
         r = runner(["gh", "api", f"repos/{repo}/actions/artifacts/{a['id']}/zip"], capture_output=True, timeout=300, check=False)
         if r.returncode:
@@ -261,7 +309,7 @@ def fetch_index(repo, workdir, runner=subprocess.run):
             continue   # a shard whose spot check failed never feeds the cache
         manifests.append(("szf-" + a["name"][4:], shard, rows))
         rfps[shard.get("arm")] = renderer_fp(shard)[0]
-    return build_index(manifests), rfps
+    return build_index(manifests, census), rfps
 
 
 def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.run):

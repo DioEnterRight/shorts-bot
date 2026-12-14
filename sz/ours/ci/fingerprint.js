@@ -294,6 +294,9 @@
     tag('S'); value(scene.background); value(scene.environment); value(scene.fog); value(scene.backgroundBlurriness); value(scene.backgroundIntensity); value(scene.environmentIntensity); value(scene.backgroundRotation); value(scene.environmentRotation); value(scene.overrideMaterial);
     const rf = ctx.reflector; if (rf?.planes?.length) { tag('refl'); const pl = rf.planes[0]; num(typeof pl.y === 'function' ? pl.y() : pl.y); value(pl.clearAlpha); w((pl.hide || []).length); }
     if (DBG) { DBG.push(['pre-objects', h1, h2]); scene.traverseVisible(o => { object(o); DBG.push([o.type + ':' + (o.name || '') + ':' + (o.material?.type || ''), h1, h2]);
+      const m0 = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (m0 && window.__SZDEBUG > 1) { for (const k of Object.keys(m0).filter(k => !SKIP.has(k)).sort()) if (k !== 'uniforms') DBG.push(['  m.' + k, state.dbgValue(m0[k]), 0]);
+        if (m0.uniforms) for (const k of Object.keys(m0.uniforms).sort()) DBG.push(['  u.' + k, state.dbgValue(m0.uniforms[k]), 0]); }
       const mp = o.material?.uniforms?.map?.value; if (mp) DBG.push(['map v' + mp.version + ' ' + JSON.stringify(texContent(mp)), 0, 0]); }); }
     else scene.traverseVisible(object);
     return fin();

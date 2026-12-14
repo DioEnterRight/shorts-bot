@@ -138,3 +138,19 @@ def test_live_render_jobs_counts_jobs_of_render_runs_by_run_name(monkeypatch):
         return SimpleNamespace(returncode=0, stdout=_j.dumps({"workflow_runs": runs[p.split("status=")[1].split("&")[0]]}))
     assert gr.live_render_jobs("o/r", exclude_run=3, runner=fake) == 12
     assert gr.live_render_jobs("o/r", runner=fake) == 16
+
+
+def test_index_uses_the_runs_census_keys_not_render_keys(tmp_path):
+    # render-mode keys carry drawing leftovers; the index files each frame under its own run's census key
+    sh = {**shard(), "page": "episodes/gs/index.html", "q": "s=2"}
+    rows = [{"frame": f, "key": f"render{f}", "raw_sha": f"r{f}", "jpg_sha": f"j{f}", "noreuse": []} for f in range(4)]
+    (tmp_path / "counts").mkdir()
+    (tmp_path / "counts" / "gs.json").write_text(json.dumps({"mode": "census", "q": "s=2", "rows": [
+        {"frame": f, "key": f"c{f}", "noreuse": ["2d: x"] if f == 2 else []} for f in range(4)]}))
+    census = {"77": gr.read_census_dir(tmp_path)}
+    idx = gr.build_index([("szf-77-gs-00", sh, rows), ("szf-78-gs-00", sh, rows)], census)
+    rfp = gr.renderer_fp(sh)[0]
+    assert set(idx) == {gr.cache_key(f"c{f}", rfp) for f in (0, 1, 3)}   # run 78 has no census; census no-reuse skipped
+    assert idx[gr.cache_key("c1", rfp)]["raw_sha"] == "r1"
+    other_q = {"77": {("gs", "s=1"): {0: ("c0", False)}}}
+    assert gr.build_index([("szf-77-gs-00", sh, rows)], other_q) == {}

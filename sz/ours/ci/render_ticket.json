@@ -1,22 +1,15 @@
 {
  "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "1e2 frame-cache proof: the whole golden-spike film on lavapipe with the cache on, after one test edit (the cashier's last expression 'smug' -> 'grin' at T(46)+.1). Frames whose scene key + renderer fingerprint match the stored gs-lvp shards of run 49331793204 are reused; only changed frames (and first frames after a page load) render; a spot sample of reused frames renders again and must be raw-equal",
+ "purpose": "1e2 frame-cache proof, step A (base): hook frames 0-5 and frames 375-395 of the unedited film on lavapipe, cache on, so the plan stores census keys for them. Step B edits the cashier's last expression (T(46), ~frame 386) and must reuse 0-5 and 375-~385, re-render only the edited frames, and spot-check reused frames raw-equal. (Step 1: index by census key; render-mode keys carry drawing leftovers, see pipeline/github_render.build_index.)",
  "max_parallel": 11,
  "renders": [
   {
-   "label": "gs-cache",
+   "label": "gs-base",
    "film": "golden-spike",
    "arm": "lavapipe",
-   "frames": "all",
+   "frames": "0-5,375-395",
    "cache": true,
-   "target_h": 3
-  }
- ],
- "patch": [
-  {
-   "file": "episodes/golden-spike/film.js",
-   "find": "[T(46) + .1, 'smug']",
-   "replace": "[T(46) + .1, 'grin']"
+   "single": true
   }
  ]
 }

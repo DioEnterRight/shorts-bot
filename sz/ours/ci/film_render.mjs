@@ -129,6 +129,7 @@ async function open(mode, t) {
   tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
   await tab.evaluateOnNewDocument(`window.__SZMODE=${JSON.stringify(mode)};window.__SZT0=${T0};`);
+  if (opt.debug) await tab.evaluateOnNewDocument(`window.__SZDEBUG=${+opt.debug || 1};`);   // --debug: per-step key trace (fingerprint.js DBG) per frame, written as dbg<pass><frame>.json
   // --nofp: no fingerprint at all (control: the picture with the tool's hooks vs without), a stub keeps the frame calls
   if (opt.nofp && mode === 'render') await tab.evaluateOnNewDocument('window.__SZFP={beginFrame(){},endFrame(){return {subs:[],extra:[],noReuse:["nofp"],fp_s:0}},seenTypes:new Set(),errors:[],prof:{}};');
   else await tab.evaluateOnNewDocument(FP);
@@ -238,7 +239,7 @@ async function renderPass(frames, tag = '') {
       const FPx = window.__SZFP;
       let lead = 0;
       if (!atLoad) { if (f > 0 && last !== f - 1) { const a = performance.now(); FPx.beginFrame(); window.render((f - 1) / 30); window.SZ.ctx.renderer.getContext().finish(); lead = (performance.now() - a) / 1000; } FPx.beginFrame(); window.render(f / 30); }
-      return { ...FPx.endFrame(f / 30), lead };
+      return { ...FPx.endFrame(f / 30), lead, dbg: window.__SZDEBUG ? FPx.debug.splice(0) : undefined };
     }, f, atLoad, loaded);
     const tm = new Promise(r => setTimeout(() => r('timeout'), Math.max(1000, Math.min(limitMs, deadline - Date.now() - 60_000))));
     const rec = await Promise.race([job, tm]);
@@ -251,6 +252,7 @@ async function renderPass(frames, tag = '') {
       await writeFile(path.join(OUT, name + '.jpg'), jpg);
       if (g.m) await writeFile(path.join(OUT, 'm' + name.slice(1) + '.pgm'), Buffer.concat([Buffer.from('P5\n270 480\n255\n'), Buffer.from(g.m, 'base64')]));
     }
+    if (rec.dbg) await writeFile(path.join(OUT, `dbg${tag}${f}.json`), JSON.stringify(rec.dbg));
     const row = { frame: f, key: keyOf(rec, opt.q || ''), n: rec.subs.length, noreuse: rec.noReuse, s: +((Date.now() - a) / 1000 - (rec.lead || 0)).toFixed(2), lead_s: +(rec.lead || 0).toFixed(2), fp_s: rec.fp_s, jpg_sha: sha(jpg), raw_sha: g.raw, cpu: shard.host.cpu, ...(tag ? { pass: tag } : {}) };
     if (!tag) { await appendFile(path.join(OUT, 'manifest.jsonl'), JSON.stringify(row) + '\n'); done.add(f); }
     results.push(row);
