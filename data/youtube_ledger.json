@@ -1075,6 +1075,12 @@
       "video_id": "yFxo-dRT7JA",
       "local_id": "20261214-044135-en-the-1872-diamond-hoax",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-14T04:21:15+00:00",
+      "video_id": "ltSxH8TdvMQ",
+      "local_id": "20261214-045434-en-black-friday-name-origin",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1693,6 +1699,10 @@
     {
       "ts": "2026-12-14T01:49:58+00:00",
       "local_id": "20261214-044135-en-the-1872-diamond-hoax"
+    },
+    {
+      "ts": "2026-12-14T04:21:15+00:00",
+      "local_id": "20261214-045434-en-black-friday-name-origin"
     }
   ],
   "attempts": [
@@ -2465,6 +2475,11 @@
       "ts": "2026-12-14T01:49:58+00:00",
       "local_id": "20261214-044135-en-the-1872-diamond-hoax",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-14T04:21:15+00:00",
+      "local_id": "20261214-045434-en-black-friday-name-origin",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2752,5 +2767,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-14T04:11:10+00:00"
+  "last_reconcile": "2026-12-14T04:21:15+00:00"
 }
