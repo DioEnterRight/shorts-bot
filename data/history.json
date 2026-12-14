@@ -2488,7 +2488,8 @@
       "ig_state": "posted",
       "yt_video_id": "My8c2jGVNw0",
       "yt_state": "posted",
-      "published_at": "2026-11-30T05:21+05:30"
+      "published_at": "2026-11-30T05:21+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-042709-en-the-18th-century-pineapple-r",
@@ -2511,7 +2512,8 @@
       "ig_state": "posted",
       "yt_video_id": "xMumbTsm-vQ",
       "yt_state": "posted",
-      "published_at": "2026-11-30T06:49+05:30"
+      "published_at": "2026-11-30T06:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-052633-en-the-diderot-effect",
@@ -6515,7 +6517,11 @@
       },
       "tag": "vid-20261214-044135-en-the-1872-diamond-hoax",
       "status": "queued",
-      "created": "2026-12-14T04:50+05:30"
+      "created": "2026-12-14T04:50+05:30",
+      "slot": "2026-12-14 07:12",
+      "ig_media_id": "17914776897596789",
+      "ig_link": "https://www.instagram.com/reel/Dg6TOumzBIf/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
