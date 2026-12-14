@@ -3405,6 +3405,24 @@
       "video_id": "20261214-193334-en-why-deposited-checks-are-hel",
       "status": "produced",
       "created": "2026-12-14T20:37+05:30"
+    },
+    {
+      "canonical_en": "How does a counterfeit-detector pen work, and why can a clever forger fool it? (starch vs. cotton-linen paper)",
+      "question": "How does a pen tell a real bill from a fake?",
+      "hook": "A single pen mark can expose a fake twenty-dollar bill.",
+      "angle": "The pen detects starch in ordinary paper, so it tests the paper rather than the money. That gap explains how a forger can fool the pen with a bleached real bill.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-215521-en-counterfeit-detector-pen",
+      "status": "produced",
+      "created": "2026-12-15T00:56+05:30"
     }
   ],
   "backlog": [
@@ -4354,6 +4372,80 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "Why did Depression-era shops let people 'layaway' gifts, and how did the shop hold the toy while you paid? (layaway)",
+      "title": "The Toy Shop That Held Your Gift",
+      "question": "Why would a shop keep your toy in the back for months before you paid?",
+      "hook": "In the 1930s, shoppers paid for toys they weren't allowed to take home.",
+      "angle": "Layaway as a pre-credit-card solution: you pay in instalments, the shop holds the item, and nobody owes interest. Shows the reverse of today's 'buy now, pay later'.",
+      "why_care": "It's the original 'buy now, pay later' with the order reversed, and cheaper for your wallet.",
+      "payoff": "Today you get the toy first and pay later, and the interest you pay is the reason it works for the lender.",
+      "visual_moments": [
+        "A mother hands a coin to a shopkeeper each week as a wrapped toy sits on a shelf",
+        "A calendar flips while the toy waits behind the counter",
+        "On Christmas Eve the shopkeeper hands over the gift to a delighted child"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Before Credit",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen (layaway common in the Great Depression; I did not check details this run)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-15T00:56+05:30"
+    },
+    {
+      "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
+      "title": "The Coin That Costs More Than Itself",
+      "question": "Why does the Mint lose money on every nickel?",
+      "hook": "Making one five-cent coin costs the government nearly fourteen cents.",
+      "angle": "A coin that is worth less as money than as metal, shown as a tiny factory story. The US Mint reported about 13.8 cents per nickel in FY2024; confirm the current figure before scripting.",
+      "why_care": "It shows the metal in a coin can be worth more than the money it represents, which is why melting coins is a crime.",
+      "payoff": "The government pays fourteen cents to make a coin that buys five, and keeps making them.",
+      "visual_moments": [
+        "A coin press stamps nickels as a cost tag of 13.8 rises above the pile",
+        "A scale with one nickel on one side and three on the other",
+        "A man tries to melt a pile of nickels and a policeman taps his shoulder"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Gadgets Explained",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "research_basis": "evergreen (US Mint annual reports; the exact figure is not verified this run; the end-of-penny episode was already made, so keep the angle on the nickel's metal)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-15T00:56+05:30"
     }
   ]
 }

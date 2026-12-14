@@ -60,3 +60,8 @@
 {"ts": "2026-12-14T14:27:37Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "other_bank_building", "then": "made/other_bank_building", "where": "beat 5 prop 1"}
 {"ts": "2026-12-14T14:27:43Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "phone balance", "then": "made/phone_balance", "where": "beat 1 prop 1"}
 {"ts": "2026-12-14T14:27:43Z", "video": "20261214-193334-en-why-deposited-checks-are-hel", "by": "claude", "asked": "other bank building", "then": "made/other_bank_building", "where": "beat 5 prop 1"}
+{"ts": "2026-12-14T16:27:39Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "toy_dog", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
+{"ts": "2026-12-14T16:27:39Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "toy_cat", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 2"}
+{"ts": "2026-12-14T16:44:37Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "dog", "then": "made/dog", "where": "beat 8 prop 1"}
+{"ts": "2026-12-14T16:44:37Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "cat", "then": "made/cat", "where": "beat 8 prop 2"}
+{"ts": "2026-12-14T16:44:37Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "fox", "then": "made/fox", "where": "beat 8 prop 3"}
