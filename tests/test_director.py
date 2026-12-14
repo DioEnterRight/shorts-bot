@@ -122,7 +122,7 @@ def test_hands_are_answered_per_grip_and_code_decides_they_block():
     bad = dict(hands_ok(ev), g01="inside")
     res = director.judge(packet(ev), m, claude=answer("pass", hands=bad), free=None)
     assert res["verdict"] == "fix" and "hands:inside" in kinds(res)   # the judge said pass; its own hand answer overrules it
-    assert next(f["where"] for f in res["fixes"] if f["kind"] == "hands:inside").startswith("1.0 s")   # g01 is the 1.00 s crop, not 0.90 s
+    assert next(f["where"] for f in res["fixes"] if f["kind"] == "hands:inside") == "1.0 s parcel (hands change, hero L, hero R)"   # g01 = the 1.00 s crop
     res = director.judge(packet(ev), m, claude=answer("pass", hands={}), free=None)
     assert res["verdict"] == "fix" and "hands:unanswered" in kinds(res)   # nobody vouched for the hands: not a pass
     res = director.judge(packet(ev), m, claude=boom, free=answer("pass", answers=all_yes(), hands=dict(hands_ok(ev), g02="gap")))
@@ -505,6 +505,14 @@ def test_new_kinds_are_logged_once(tmp_path, monkeypatch):
     assert director.note_findings(ep, "rough", res) == []
     assert "rule:brand-new" in director.mistakes_packet()
     assert str(tmp_path) in str(director.findings_log())   # tests never write data/
+    # a judge's free-text kind is not a kind of mistake: each new finding is logged once (14 Dec: after the first run every
+    # later "judge:blocking" finding was dropped as "already logged")
+    two = {"fixes": [{"kind": "rule:other-new", "what": "a"}, {"kind": "rule:other-new", "what": "b"}, {"kind": "judge:blocking", "what": "glow blob"}]}
+    assert [f["what"] for f in director.note_findings(ep, "rough", two)] == ["a", "glow blob"]
+    later = {"fixes": [{"kind": "judge:blocking", "what": "glow blob"}, {"kind": "judge:blocking", "what": "hand sunk into the crate"}]}
+    assert [f["what"] for f in director.note_findings(ep, "rough", later)] == ["hand sunk into the crate"]
+    # logged for curation, but never fed back into the next brief: the same film's next judge prompt must not change
+    assert "glow blob" not in director.mistakes_packet() and "rule:other-new" in director.mistakes_packet()
 
 
 @pytest.mark.parametrize("who", ["claude-en", "claude-hi", "free-en", "free-hi"])
@@ -561,3 +569,15 @@ def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     pk = director.step_packet(ep, "rough", ev, director.machine_verdict(ev))
     assert all("reel_ref" not in f and "segmentzerostories" not in f for f in pk["files"] + pk["style_refs"])
     assert all("look_pack" in f for f in pk["style_refs"])
+
+
+def test_the_claude_judge_has_a_turn_for_every_image(monkeypatch):
+    """Live green rough (14 Dec): Claude opened the 23 images one per turn and answered on turn 24 of 30; a film with more
+    grip crops would have hit the turn cap and lost its judge."""
+    from pipeline import brain
+
+    seen = {}
+    monkeypatch.setattr(brain, "USED", {"claude": 0, "free": 0, "limit": None})
+    monkeypatch.setattr(brain, "call_claude", lambda prompt, **k: seen.update(k) or "{}")
+    director.ask_claude("judge", [f"g{j:02d}.jpg" for j in range(40)])
+    assert seen["max_turns"] >= 41 and seen["tools"] == "Read" and seen["timeout"] == director.JUDGE_TIMEOUT

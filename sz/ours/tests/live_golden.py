@@ -10,8 +10,9 @@ fix -> pass flip shows), with the sight number the image showed next to the numb
 
     python sz/ours/tests/live_golden.py <proof dir> [--judge claude|free] [--films green-test,train-robbery] [--runs 2]
 
-Writes <proof dir>/golden_<judge>_<film>_run<n>.json and golden_<judge>_summary.json; exit 0 when both runs of every film agree
-and train-robbery is rejected and green-test passes or has named fixes.
+Writes <proof dir>/golden_<judge>_<film>_run<n>.json and golden_<judge>_<films>_summary.json (verdicts, sight numbers, the grips each run
+called not ok); exit 0 when both runs of every film give the same verdict, every answer proves it saw the images, train-robbery is
+rejected and green-test passes or has named fixes.
 """
 
 import argparse
@@ -48,6 +49,8 @@ def one(ep: Path, who: str, n: int, out: Path) -> dict:
     rec = {"film": ep.name, "run": n, "judge_asked": who, "judge": res.get("judge"), "verdict": res["verdict"], "film_sha": pk["film_sha"],
            "input_key": director.input_key(pk), "sight_shown": pk.get("sight"), "sight_answered": ans.get("sight"),
            "machine_verdict": machine["verdict"], "fix_kinds": sorted({f["kind"] for f in res["fixes"]}), "named_fixes": len(res["fixes"]),
+           # what the model itself said (train-robbery's machine rows already reject it, so the combined verdict alone proves nothing)
+           "judge_said": ans.get("verdict"), "judge_findings": len([f for f in res["fixes"] if f["kind"].startswith(("judge", "hands:"))]),
            "hands": ans.get("hands"), "answers": ans.get("answers"), "files": [Path(f).name for f in pk["files"]], "errors": res.get("errors"),
            "result": res}
     (out / f"golden_{who}_{ep.name}_run{n}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -60,22 +63,39 @@ def main() -> int:
     a.add_argument("--judge", default="claude", choices=("claude", "free"))
     a.add_argument("--films", default="green-test,train-robbery")
     a.add_argument("--runs", type=int, default=2)
+    a.add_argument("--preflight", action="store_true", help="build each film's packet, print what the judge would see, call no model")
     args = a.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     summary, ok = {}, True
     for film in args.films.split(","):
         ep = WS / "episodes" / film
+        if args.preflight:
+            ev = evidence(ep)
+            m = director.machine_verdict(ev)
+            pk = director.step_packet(ep, STEP, ev, m)
+            files = pk["files"] + pk["style_refs"]
+            print(json.dumps({"film": film, "machine": m["verdict"], "missing": pk.get("missing"), "film_sha": pk["film_sha"], "sight": pk.get("sight"),
+                              "images": len(files), "kb": sum(Path(f).stat().st_size for f in files if Path(f).exists()) // 1024,
+                              "grips": len(pk["grips"]), "rows": len(ev["rules"])}))
+            continue
         runs = [one(ep, args.judge, n, out) for n in range(1, args.runs + 1)]
-        same = len({(r["verdict"], tuple(r["fix_kinds"]), json.dumps(r["hands"], sort_keys=True)) for r in runs}) == 1
+        same = len({r["verdict"] for r in runs}) == 1   # the verdict must not flip; the wording of the fixes may differ
+        bad = [sorted(k for k, w in (r["hands"] or {}).items() if w != "ok") for r in runs]
+        flipped = sorted(set().union(*map(set, bad)) - set.intersection(*map(set, bad))) if bad else []   # ok in one run, not ok in another
         seen = all(r["judge"] != "none" and r["sight_shown"] and r["sight_answered"] == r["sight_shown"] for r in runs)
         want = all(r["verdict"] == "reject" for r in runs) if film == "train-robbery" else all(
             r["verdict"] == "pass" or (r["verdict"] in ("fix", "reject") and r["named_fixes"] and all(f.get("fix") for f in r["result"]["fixes"])) for r in runs)
-        summary[film] = {"verdicts": [r["verdict"] for r in runs], "judges": [r["judge"] for r in runs], "same_verdict_and_fixes": same,
+        summary[film] = {"verdicts": [r["verdict"] for r in runs], "judges": [r["judge"] for r in runs], "same_verdict": same,
+                         "same_fix_kinds": len({tuple(r["fix_kinds"]) for r in runs}) == 1, "grips_not_ok": bad,
+                         "grips_not_ok_in_every_run": sorted(set.intersection(*map(set, bad))) if bad else [], "grips_flipped_across_ok": flipped,
+                         "judge_said": [r["judge_said"] for r in runs], "judge_findings": [r["judge_findings"] for r in runs],
                          "sight_proved": seen, "expected": want, "sights": [(r["sight_shown"], r["sight_answered"]) for r in runs],
                          "hands": [r["hands"] for r in runs], "fix_kinds": [r["fix_kinds"] for r in runs]}
         ok = ok and same and seen and want
-    (out / f"golden_{args.judge}_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.preflight:
+        return 0
+    (out / f"golden_{args.judge}_{args.films.replace(',', '+')}_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0 if ok else 1
 

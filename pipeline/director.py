@@ -95,6 +95,8 @@ def mistakes_packet() -> str:
                 j = json.loads(line)
             except ValueError:
                 continue
+            if str(j.get("kind", "")).startswith("judge"):   # a judge's free text stays in the log for curation, out of the next briefs:
+                continue                                    # fed back, it changed the next judge's prompt on the same film
             new.append(f"- NEW {j.get('kind')} | what: {str(j.get('what', ''))[:160]} | where: {j.get('episode')} {j.get('step')} | fix: {str(j.get('fix', ''))[:120]}")
     return text + ("\n\n## New kinds from earlier runs (not curated yet)\n" + "\n".join(new[-30:]) if new else "")
 
@@ -331,7 +333,8 @@ def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
         a = a if a in HAND_WORDS else "unsure"
         if a == "ok":
             continue
-        where = f"{g.get('t')} s {g.get('prop', '')} ({g.get('moment', '')}, {', '.join(g.get('hands') or [])})".strip()
+        hands = g.get("hands") or []   # sz_rules writes one string ("nurse L, nurse R"); a list joins the same way
+        where = f"{g.get('t')} s {g.get('prop', '')} ({g.get('moment', '')}, {hands if isinstance(hands, str) else ', '.join(hands)})".strip()
         if a == "unsure":
             out.append({"kind": "doubt" if strict else "hands:unanswered", "what": f"grip {gid}: the judge did not say whether this hand holds the prop like a person",
                         "where": where, "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"})
@@ -483,8 +486,9 @@ def ask_claude(prompt: str, files: list[str], cwd: str | None = None) -> str:
     if brain.USED.get("limit"):
         raise RuntimeError(f"Claude usage limit this run: {brain.USED['limit']}")
     free0 = brain.USED.get("free", 0)
-    out = brain.call_claude(prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files), tools="Read", max_turns=30, cwd=cwd,
-                            timeout=JUDGE_TIMEOUT)   # a hung call hands over to the backup judge
+    # one turn per image is what Claude does (the live green rough: 23 images, 24 turns): room for every image + the answer
+    out = brain.call_claude(prompt + "\n\nImage files (open each with the Read tool; open several in one turn when you can):\n" + "\n".join(files),
+                            tools="Read", max_turns=max(30, len(files) + 10), cwd=cwd, timeout=JUDGE_TIMEOUT)   # a hung call hands over to the backup judge
     if brain.USED.get("free", 0) > free0:
         raise RuntimeError("Claude was unavailable; a text-only model answered without seeing the images")
     return out
@@ -693,10 +697,18 @@ def post_allowed(meta: dict) -> tuple[bool, str]:
 def note_findings(ep: Path, step: str, result: dict) -> list[dict]:
     """Every finding of a kind MISTAKES.md does not list yet goes to the findings log (read with the mistakes log next time)."""
     known, log = known_kinds(), findings_log()
+
+    def key(f):   # a judge's free-text kinds (judge, judge:blocking ...) say nothing by themselves: those are new per finding
+        return (f.get("kind"), str(f.get("what", ""))[:160]) if str(f.get("kind", "")).startswith("judge") else (f.get("kind"), None)
+
     seen = set()
     if log.exists():
-        seen = {json.loads(x).get("kind") for x in log.read_text(encoding="utf-8").splitlines() if x.strip().startswith("{")}
-    new = [f for f in result.get("fixes", []) if f.get("kind") and f["kind"] not in known and f["kind"] not in seen]
+        seen = {key(json.loads(x)) for x in log.read_text(encoding="utf-8").splitlines() if x.strip().startswith("{")}
+    new = []
+    for f in result.get("fixes", []):
+        if f.get("kind") and f["kind"] not in known and key(f) not in seen:
+            seen.add(key(f))
+            new.append(f)
     if new:
         log.parent.mkdir(parents=True, exist_ok=True)
         with log.open("a", encoding="utf-8") as fh:
