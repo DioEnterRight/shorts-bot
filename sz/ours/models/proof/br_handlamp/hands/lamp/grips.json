@@ -4,15 +4,15 @@
  "fixture": "ok   lamp (expects pass) \u00b7 findings: none",
  "grips": [
   {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g00_t0.80.jpg",
-   "t": 0.8,
+   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g00_t1.00.jpg",
+   "t": 1.0,
    "prop": "hand lamp",
    "moment": "take",
    "hands": "hero R"
   },
   {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g01_t1.80.jpg",
-   "t": 1.8,
+   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g01_t1.90.jpg",
+   "t": 1.9,
    "prop": "hand lamp",
    "moment": "carry",
    "hands": "hero R"

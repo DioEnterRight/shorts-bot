@@ -648,6 +648,28 @@ def ask_claude(prompt: str, files: list[str], cwd: str | None = None) -> str:
     return out
 
 
+def ask_claude_cli(prompt: str, files: list[str], cwd: str | None = None) -> str:
+    """Claude through this machine's logged-in Claude Code CLI, for runs on the PC that have no bot token (CLAUDE_CODE_OAUTH_TOKEN
+    is the GitHub runner's): the same isolated one-shot call as brain.call_claude (user settings only, no slash commands, the
+    config's model) with the Read tool on the listed images, run from the repo so every image path is inside it. No fallback."""
+    import shutil
+    import subprocess
+
+    from pipeline import brain
+
+    res = subprocess.run([shutil.which("claude") or "claude", "-p", "--output-format", "json", "--setting-sources", "user", "--disable-slash-commands",
+                          *brain.claude_model_args(None, None), "--allowedTools", "Read", "--max-turns", "40"], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace", check=False, cwd=cwd or str(ROOT), timeout=2400,
+                         input=prompt + "\n\nImage files (open each with the Read tool):\n" + "\n".join(files))
+    try:
+        w = json.loads(res.stdout or "{}")
+    except ValueError:
+        w = {}
+    if res.returncode != 0 or w.get("is_error"):
+        raise RuntimeError(f"claude CLI failed: {str(w.get('result') or res.stderr)[:300]}")
+    return str(w.get("result") or "")
+
+
 def ask_free(prompt: str, files: list[str]) -> str:
     """A free vision model through FreeLLMAPI (the images go in the message, at most 8: the grip sheet first)."""
     from pipeline import freellm
@@ -1142,8 +1164,9 @@ def spec_check(e: dict, probe: dict, angles: int = 0) -> dict:
 
 
 def module_sha(e: dict) -> str:
+    """The module's content hash, line endings normalised (a Windows checkout has CRLF, the runners LF: the same module)."""
     p = ROOT / e["module"]
-    return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else "missing"
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16] if p.exists() else "missing"
 
 
 def rounds_of(mid: str) -> dict:
@@ -1218,7 +1241,8 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
         if h.get("stagecheck_pass"):
             grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
     packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e), "files": files, "grips": grips,
-              "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "lines": [], "needs": e.get("needs"),
+              "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
+              "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
               "questions": model_questions(e), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     res = judge(dress(packet, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     out = {"id": mid, "module_sha": module_sha(e), "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
@@ -1250,7 +1274,7 @@ def main(argv=None) -> int:
         print(why)
         return 0 if ok else 1
     if len(argv) == 2 and argv[0] == "model":   # the director's pass on a library model (sz/ours/models/MODELS.md)
-        res = model_pass(argv[1])
+        res = model_pass(argv[1], claude=ask_claude if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip() else ask_claude_cli)
         print(json.dumps({k: res.get(k) for k in ("id", "verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
         return 0 if res["verdict"] == "pass" else 1
     if len(argv) in (3, 4) and argv[0] == "run" and argv[2] in STEPS and (len(argv) == 3 or argv[3] in WORKERS):

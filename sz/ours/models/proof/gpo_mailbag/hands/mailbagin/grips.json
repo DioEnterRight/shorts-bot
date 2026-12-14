@@ -1,7 +1,7 @@
 {
  "mode": "mailbagin",
  "stagecheck_pass": false,
- "fixture": "ok   mailbagin (expects hand-in-prop) \u00b7 findings:       1 hand-in-prop       2 hidden-hand",
+ "fixture": "ok   mailbagin (expects hand-in-prop) \u00b7 findings:       1 grip-place       2 hand-in-prop       2 hidden-hand",
  "grips": [
   {
    "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g00_t0.80.jpg",
@@ -46,8 +46,8 @@
    "hands": "fireman L"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g06_t4.70.jpg",
-   "t": 4.7,
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g06_t4.80.jpg",
+   "t": 4.8,
    "prop": "mail bag",
    "moment": "let go",
    "hands": "fireman L"
@@ -57,13 +57,13 @@
    "t": 5.0,
    "prop": "mail bag",
    "moment": "touch",
-   "hands": "fireman L"
+   "hands": "fireman L, fireman R"
   },
   {
-   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g08_t5.20.jpg",
-   "t": 5.2,
+   "file": "sz/ours/models/proof/gpo_mailbag/hands/mailbagin/g08_t5.40.jpg",
+   "t": 5.4,
    "prop": "mail bag",
-   "moment": "let go",
+   "moment": "hands change",
    "hands": "fireman L"
   }
  ]

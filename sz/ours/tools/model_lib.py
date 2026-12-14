@@ -90,7 +90,7 @@ def round_(mid: str, n: int, stills: str) -> int:
     pr = proof(mid) / f"r{n}"
     shutil.rmtree(pr, ignore_errors=True)
     pr.mkdir(parents=True)
-    shots = sorted(qc.glob("t*.jpg"))
+    shots = sorted(qc.glob("t*.jpg"), key=lambda f: float(f.stem[1:]))
     montage(shots, pr / "sheet.jpg")
     for f in shots:   # each angle at half size: the judge's images
         from PIL import Image

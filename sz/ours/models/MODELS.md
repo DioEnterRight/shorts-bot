@@ -1,0 +1,72 @@
+# Models for Segment Zero episodes: the exact type from the library, or build it
+
+Owner (13 Dec 2026): a model is used only when it is **exactly** the type the video needs — kind, era, region, power. No
+near match: an American 1880s steam engine is not "close enough" to the 1963 British mail train's diesel. A missing model
+is built by the method below, checked, and saved to the library with its tags, so the next video (Claude's or a free
+model's, English or Hindi) can use it. One table: `INDEX.json` (it replaced `MODEL_FACTS.json` on 2026-12-14); the
+director's model check (`pipeline/director.py`) reads it.
+
+## 1. The library: `INDEX.json`
+
+Each entry: `id`, `module` (`sz/ours/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
+year it fits, from what the module shows], `region`, `scale` (1.0 real size; held hero props 1.3-1.5, the SZ rule)},
+`type` (the exact model, e.g. "English Electric Type 4 (Class 40)"), `size_m` and `target_m`, `poly` (triangles), `grips`
+(grip points: kind `round` | `sides` | `handle`, for lib/staging.js track), `source` + `licence`, `facts` (what the
+sources say; [A] = assumed), `proof` (this folder's `proof/<id>/`), `glb` (`glb/<id>.glb`).
+Pack entries carry the tags 1f read from the module headers and `CATALOG.md`; their poly, size and GLB are not measured.
+
+## 2. Exact match (`director.match`, `tag_diffs`)
+
+- The need (`lines.json` "models": `{what, kind, traction, year, region, module}`; `power` may stand for `traction`) states
+  kind, power, year and region. A need that leaves one out is `model:need-tags` (it cannot be matched).
+- An entry matches when kind, power and region are equal (case aside) and the year lies inside its era — no slack.
+  A need's `type` or `scale`, when stated, must be equal too. A tag the entry does not state is a miss.
+- Region `any` (a module with no regional tell-tales) matches only a need whose region is `any`; `generic` (our fictional
+  mail van) only `generic`. Decided 2026-12-14: the owner's rule is exact, so a region-neutral entry is not proof for a
+  named region.
+- A miss returns the build: this method, and the closest entry as the module to **copy from** (rule 18), never as the
+  model. `python sz/ours/tools/model_lib.py match '<need json>'` logs misses to `data/model_misses.jsonl`; the director
+  logs an episode's misses to `qc/<slug>/model_misses.jsonl`.
+- The director rejects a step whose film shows a model that differs from the script (`model:mismatch`, `model:era`), has
+  no model for a need (`model:missing`) or uses a module the library does not know (`model:no-facts`).
+
+## 3. Build it (the owner's "Blender-grade" method, kept to this engine)
+
+The engine is three.js 0.170 with the pack's WebGL renderer and look (not r187, no WebGPU/TSL, no 4K maps, no photoreal
+post). A new module starts as a copy of the closest catalog module (rule 18). Complex static organic shapes may be built
+in Blender and exported as GLB only (never rendered there); everything here was built in three.js code.
+
+1. **Brief** (top of `proof/<id>/rounds.md`): what the story needs it for, the real dimensions in metres, materials,
+   moving parts, what the camera sees; the facts from two sources (written into the entry's `facts`).
+2. **Spec**: part hierarchy, pivots, grip points, the size the entry's `target_m` states, a triangle budget
+   (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building).
+3. **Blockout** at true scale, then **geometry**: lathes, bevelled extrusions, tubes, trims and seams; never a stack of raw
+   boxes and spheres. Moving parts are their own named groups; the grip of a held prop is a part named `handle`, or its
+   widest for a `round` grip. A held prop's origin is its grip (lib/staging.js `track` grip `handle`).
+4. **Materials** from the pack's `kit/mat.js`: physical values, the look card over realism.
+5. **Rounds, at least three**: `python sz/ours/tools/model_lib.py round <id> <n> --stills 0,1,2,3` renders the module's
+   demo (`world/showcase.js`: four angles, a light strip, its own close-ups), measures it (`model_probe.mjs`: size,
+   triangles, parts, grips, GLB) and spec-checks it (`director.spec_check`: >= 3 angles, size within 3 % of `target_m`,
+   triangle budget, tags, grip points). Then **open the sheet** and write the round's `defects:` (and what changed) under
+   `## r<n>` in `rounds.md`. Never say a still was checked unless it was opened.
+6. **Hands** (held props): `python sz/ours/tools/model_lib.py hands <id> <mode>` runs the stage fixture with the model taken,
+   carried, passed and set down (`sz/ours/tests/stage_fixture`: `mailbag`, `lamp` must pass stagecheck's hand rules; the
+   planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size.
+7. **Director's pass**: `python -m pipeline.director model <id>`: the machine rows, then Claude on the last round's angles
+   and every grip crop (one word per crop: ok / inside / gap / odd / jump), the entry's facts in the packet. A `fix` names
+   what to change: make it, run a new round, judge again. The verdict is stamped with the module's hash.
+8. **Save**: `python sz/ours/tools/model_lib.py save <id>` (refused without a passed director verdict on the current module)
+   copies the GLB to `glb/<id>.glb` and writes poly, size and grips into the entry. `python sz/ours/tools/model_lib.py check
+   <id>` lists the machine rows.
+
+## 4. Honesty (from the owner's file)
+
+Code that compiles is not done; a model is done when its stills were looked at and its director pass is on record. Label
+assumptions [A] in `facts` and `rounds.md`. A judge's demand that no source supports (an emblem, an unsourced colour) is
+answered in `rounds.md` with the reason, not built.
+
+## 5. Use it in a film
+
+`node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/props/*.js` into the episode; import `./props/<id>.js` in
+`film.js` and name it in the need: `{"what": "...", "kind": "locomotive", "traction": "diesel", "year": 1963, "region":
+"UK", "module": "class40"}`.

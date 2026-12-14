@@ -75,11 +75,12 @@ export async function build(ctx) {
   const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
   const sackGeo = () => new THREE.SphereGeometry(.5, 24, 16).scale(.38, .3, .32).translate(0, bad === 'sackin' ? 0 : .15, 0);   // a full mail sack, .38 × .30 × .32 m
-  // library models (sz/ours/models): the GPO mail bag in both hands at its widest (grip 'round', its own gripUp), the BR hand lamp in one hand by its handle
-  const BAGM = ['mailbag', 'mailbagin'].includes(bad) ? await import('./props/gpo_mailbag.js') : null, LAMPM = ['lamp', 'lampgap'].includes(bad) ? await import('./props/br_handlamp.js') : null;
+  // library models (sz/ours/models): the GPO mail bag in both hands at its widest (grip 'round' at its own gripUp, hands on its two broad faces),
+  // the BR hand lamp in one hand by its handle (grip 'handle'). (Carried by the neck, the bag's 0.78 m body sits in the path of the rig's reach: hand-in-prop.)
   let gripUp;
+  const BAGM = ['mailbag', 'mailbagin'].includes(bad) ? await import('./props/gpo_mailbag.js') : null, LAMPM = ['lamp', 'lampgap'].includes(bad) ? await import('./props/br_handlamp.js') : null;
   const libProp = () => { const inner = BAGM ? BAGM.build(ctx) : LAMPM.build(ctx), g = new THREE.Group();
-    if (BAGM) gripUp = inner.grips[0].gripUp;
+    if (BAGM) gripUp = inner.grips.find(q => q.kind === 'round').gripUp;
     inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : bad === 'lampgap' ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
     g.add(inner.group); g.name = BAGM ? 'mail bag' : 'hand lamp'; return g; };
   const parcel = BAGM || LAMPM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
@@ -90,11 +91,11 @@ export async function build(ctx) {
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
-  const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
+  const lib = !!(BAGM || LAMPM), camP0 = lib ? at(-2.2, 2.3, .1) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
-    : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two flat (GPO) faces
+    : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
-  const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
+  const camMain = [...camP0.toArray(), ...at(1.15, .75, .05).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
   const camAt = t => { const c0 = useCut && t >= cutT ? camRev : camMain, k = useCut && t >= cutT ? (t - cutT) * .02 : t * .015;   // slow drift
@@ -115,7 +116,7 @@ export async function build(ctx) {
       const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
-              if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
+              if (t < 1.5) SA = A.over(SA, A.take(LAMPM ? seg(t, .85, 1.35) : seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));   // the lamp: a quicker reach, so the hand comes onto the handle in view (not behind the drum)
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
         if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));

@@ -28,3 +28,14 @@ narrow side); fixed before r1.
 - defects: the bright yellow label of r4 (changed: worn brass #9c8248, rougher). Now none blocking. Spec check ok:
   0.594 x 0.78 x 0.469 m against 0.594 x 0.78 x 0.46 (worst 2.0 %), 6,840 triangles (budget 25,000), grip 'round' at
   gripUp 0.169 m. Remaining: soft stencil edges.
+## r6 (the director's pass on r5 said fix; model_lib.py round: t0-t3 + the spec check)
+- defects (the judge on r5 and its grip crops): the tie cord poked through the neck cloth (a round cord on a neck flattened
+  to 0.76 of its width); in the hands fixture the carrying hands were hidden behind the bag and at the handover the palms lay
+  flat on its broad faces.
+- changed: the cord follows the neck's ellipse (0.057 m, 0.76 deep) with the knot on its front; the gathered neck is its own
+  part named 'handle' (a grip 'handle' option: origin 'neck'). Tried in the fixture: carried by the neck in one hand, the 0.78 m
+  body sat in the rig's reach path (stagecheck hand-in-prop 12-18 cm at the take and the put-down), so the fixture keeps the
+  two-hand grip at its widest; its camera is raised for the library models so the hands are in view. Spec check ok.
+## r7 (model_lib.py round: t0-t3 + the spec check)
+- defects: r6 printed the 'GPO' stencil on the neck too (the neck piece used the body's canvas).
+- changed: the neck's cloth is the same canvas without the stencil. Spec check ok: 0.594 x 0.78 x 0.469 m, 7,660 triangles.

@@ -1,0 +1,124 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "83015dc784352db9",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:gap",
+   "what": "grip g01: a gap between the hand and the prop",
+   "where": "0.8 s hand lamp (take, h, e, r, o,  , R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "No hand on the lamp at the take (g01: gap)",
+   "where": "hands/lamp/g00_t0.80.jpg, t=0.80 s",
+   "fix": "Have the hero's right palm resting on the bail at the take moment, then re-render the grip crop."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The take crop shows no hand on the lamp. Both of the hero's arms hang down, the right mitten sits low beside and behind the drum, and nothing touches the bail.",
+   "where": "0.80 (g01, take)",
+   "fix": "Put the hero's right palm on the bail at the take moment: start the reach earlier, or sample the take crop at the frame where the hand has arrived."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The bail is drawn in front of the mitten rather than wrapped by it, and the chimney cap overlaps the lower fist.",
+   "where": "0.80-4.70",
+   "fix": "If cheap, draw the finger or thumb side of the mitten in front of the bail."
+  }
+ ],
+ "answer": {
+  "film_sha": "83015dc784352db9",
+  "sight": "2249",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, it reads as a BR-style paraffin hand lamp: a round drum, a top bail, a ventilated chimney with a cap, a front bull's-eye lens, a rear hinged door and a top knob. I see no feature that clearly belongs to another type, era or region (no electric switch or battery case, no American wire-cage globe). The grey-beige paint, brass bezel, knob and red aspect are not sourced in the facts, so they are notes only.",
+   "2": "I see no clear floating part or hole. Notes: a vertical shading crease runs down the drum and shoulder near the lens (t3.00, t4.00). The flat rear door sits proud of the curved drum (t1.00, t2.00). Thin doubled seam strips show on the side (t1.00). The chimney vents are black blocks stuck on the outside (t0.00 to t3.00).",
+   "3": "The size is right. In the side view the height to drum width is about 2.4, against 2.23 from the facts (0.325 / 0.146 m), which perspective largely explains. Next to the figure it reads as a slightly enlarged hero prop, inside the 1.3-1.5x range.",
+   "4": "Yes. It has clean materials, a rolled base bead, a rounded bezel and a rounded bail that catch the light, and a readable silhouette. Detail is sparse but it fits the look_pack world."
+  },
+  "hands": {
+   "g01": "gap",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "0.80 (g01, take)",
+    "what": "The take crop shows no hand on the lamp. Both of the hero's arms hang down, the right mitten sits low beside and behind the drum, and nothing touches the bail.",
+    "fix": "Put the hero's right palm on the bail at the take moment: start the reach earlier, or sample the take crop at the frame where the hand has arrived."
+   },
+   {
+    "severity": "note",
+    "time": "3.00, 4.00",
+    "what": "A vertical two-tone crease runs down the shoulder and drum near the lens. It looks like a normal or lathe seam.",
+    "fix": "Merge the seam vertices and smooth the normals, or turn the seam to the back."
+   },
+   {
+    "severity": "note",
+    "time": "1.00, 2.00",
+    "what": "The rear door is a flat plate on a round drum and stands proud of it.",
+    "fix": "Curve the door to the drum radius."
+   },
+   {
+    "severity": "note",
+    "time": "0.00-3.00",
+    "what": "The chimney vents read as small black blocks stuck on the outside rather than openings.",
+    "fix": "Recess them into the chimney wall or make them flush slots."
+   },
+   {
+    "severity": "note",
+    "time": "0.80-4.70 (grip crops)",
+    "what": "The lens dome reads white or clear from the side in the film crops but red from the front in the turntable stills.",
+    "fix": "Confirm the intended aspect. Tint the dome if it should read red from three-quarter and side views."
+   },
+   {
+    "severity": "note",
+    "time": "0.80-4.70",
+    "what": "The bail is drawn in front of the mitten rather than wrapped by it, and the chimney cap overlaps the lower fist.",
+    "fix": "If cheap, draw the finger or thumb side of the mitten in front of the bail."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The paint colour, brass bezel and knob are not sourced. The grey-beige can read a little like a flask or churn.",
+    "fix": "Source the BR lamp colour, or keep it marked [A]."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "No hand on the lamp at the take (g01: gap)",
+    "where": "hands/lamp/g00_t0.80.jpg, t=0.80 s",
+    "fix": "Have the hero's right palm resting on the bail at the take moment, then re-render the grip crop."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The take crop shows no hand on the lamp. Both of the hero's arms hang down, the right mitten sits low beside and behind the drum, and nothing touches the bail.",
+    "where": "0.80 (g01, take)",
+    "fix": "Put the hero's right palm on the bail at the take moment: start the reach earlier, or sample the take crop at the frame where the hand has arrived."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The bail is drawn in front of the mitten rather than wrapped by it, and the chimney cap overlaps the lower fist.",
+    "where": "0.80-4.70",
+    "fix": "If cheap, draw the finger or thumb side of the mitten in front of the bail."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg"
+ ],
+ "grips": 7
+}

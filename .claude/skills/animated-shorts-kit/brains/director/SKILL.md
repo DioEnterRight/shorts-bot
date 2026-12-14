@@ -71,3 +71,12 @@ STEP final (full render, sound, Gate C, publish). The mute test: from the twist 
 understood from the picture. Sound -14 LUFS, true peak <= -2 dBTP, about one cue a second, at least 3 in the first 5 s;
 no glitch frames; thumbnail and UPLOAD.md ready. A final that is not a pass NEVER posts.
 <!-- /packet -->
+
+<!-- packet:step_model -->
+STEP model (one library model, sz/ours/models/MODELS.md; no film, no sentences). PACKET.lines holds the model's FACTS:
+what the sources say, [A] = assumed. Judge it as the exact type its tags name (kind, power, era, region), in the look_pack's
+world, on every angle. BLOCKING: a feature of another type, era or region; a part that floats, passes through another or
+shows a hole; a clearly wrong size or proportion; a part the facts name that is missing; a hand that clips into it or holds
+it on air (each grip crop: one word). NOTE, never blocking: polish and detail density beyond the facts, and anything the
+facts do not source (an emblem, a colour marked [A]): say it as a note, not a fix the builder must make.
+<!-- /packet -->

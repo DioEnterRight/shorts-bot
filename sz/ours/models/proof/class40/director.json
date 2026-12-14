@@ -1,0 +1,94 @@
+{
+ "id": "class40",
+ "module_sha": "72cfcea60ad50a88",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Floating cab-door footsteps",
+   "where": "sz/ours/props/class40.js, the step boxes at y 0.62 and 0.98 under each cab door (t9.00)",
+   "fix": "Add two vertical iron stirrup straps per door from the solebar down to the lower step, joined to both steps with no gap, then re-render the cab-door and bogie close-ups."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The air reservoirs sit 4 cm below the fuel tank with no straps, and the pipe runs stand clear of the tank with no clips.",
+   "where": "source: props/class40.js, underframe (too small to judge in these frames)",
+   "fix": "While fixing the steps, add two straps per reservoir and a few pipe clips."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The cab-door footsteps float. The lower step (y 0.62 m) has nothing joining it to the solebar or bogie, and the upper step (y 0.98 m) leaves a 2 cm gap under the solebar. This applies to all four cab doors.",
+   "where": "t9.00 (also t8.00)",
+   "fix": "Hang each pair of steps from the solebar with two thin iron stirrup straps at the step ends, running from the solebar down to the lower step and touching both steps."
+  }
+ ],
+ "answer": {
+  "film_sha": "72cfcea60ad50a88",
+  "sight": "2094",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. It reads as a UK BR English Electric Type 4 (Class 40) diesel-electric of the 1960s: a long nose at each end below a two-window cab, nose gangway doors, split headcode boxes reading 1M | 44, BR green with a small yellow panel, D326 on the cab side and four axles per bogie. The source confirms the outer pony wheels are built at 0.914 m and the driving wheels at 1.143 m. I found no feature of another type, era or region. The layout of the windows and grilles is [A].",
+   "2": "Yes. The lower cab-door step (t9.00, the thin plate across the wheel below the door) hangs in the air with no hanger. The source shows the upper step also stops 2 cm short of the solebar. The centre windscreen pillar (t10.00, t7.00) reads slightly like a loose rod. I saw no holes.",
+   "3": "Yes. The length to height ratio in the side view (t1.00, about 5.4:1) matches 21.18 m by 3.91 m. The figure in t0.00 stands about half the loco's height, which is plausible.",
+   "4": "Mostly yes. It has clean PBR surfaces, bevelled edges that catch light and readable shapes. The nose-on close-ups are backlit and dark, and the windscreens and roof look a little flat and faceted."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t9.00 (also t8.00)",
+    "what": "The cab-door footsteps float. The lower step (y 0.62 m) has nothing joining it to the solebar or bogie, and the upper step (y 0.98 m) leaves a 2 cm gap under the solebar. This applies to all four cab doors.",
+    "fix": "Hang each pair of steps from the solebar with two thin iron stirrup straps at the step ends, running from the solebar down to the lower step and touching both steps."
+   },
+   {
+    "severity": "note",
+    "time": "t10.00, t7.00",
+    "what": "The centre windscreen pillar is a thin black bar that pokes above the panes and reads a little like a stray rod.",
+    "fix": "Optional: match its length to the pane frames and add a rubber frame round both panes."
+   },
+   {
+    "severity": "note",
+    "time": "source: props/class40.js, underframe (too small to judge in these frames)",
+    "what": "The air reservoirs sit 4 cm below the fuel tank with no straps, and the pipe runs stand clear of the tank with no clips.",
+    "fix": "While fixing the steps, add two straps per reservoir and a few pipe clips."
+   },
+   {
+    "severity": "note",
+    "time": "t10.00, t7.00",
+    "what": "The nose front is very dark under backlight, so the green barely reads. This comes from the proof lighting; the lit side reads correctly.",
+    "fix": "Add a front-lit close-up to the proof sheet."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Floating cab-door footsteps",
+    "where": "sz/ours/props/class40.js, the step boxes at y 0.62 and 0.98 under each cab door (t9.00)",
+    "fix": "Add two vertical iron stirrup straps per door from the solebar down to the lower step, joined to both steps with no gap, then re-render the cab-door and bogie close-ups."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The cab-door footsteps float. The lower step (y 0.62 m) has nothing joining it to the solebar or bogie, and the upper step (y 0.98 m) leaves a 2 cm gap under the solebar. This applies to all four cab doors.",
+    "where": "t9.00 (also t8.00)",
+    "fix": "Hang each pair of steps from the solebar with two thin iron stirrup straps at the step ends, running from the solebar down to the lower step and touching both steps."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The air reservoirs sit 4 cm below the fuel tank with no straps, and the pipe runs stand clear of the tank with no clips.",
+    "where": "source: props/class40.js, underframe (too small to judge in these frames)",
+    "fix": "While fixing the steps, add two straps per reservoir and a few pipe clips."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t10.00.jpg",
+  "t2.00.jpg",
+  "t7.00.jpg",
+  "t8.00.jpg",
+  "t9.00.jpg"
+ ],
+ "grips": 0
+}

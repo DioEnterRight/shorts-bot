@@ -1,0 +1,179 @@
+{
+ "id": "gpo_mailbag",
+ "module_sha": "f3d52f622150fdf1",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:odd",
+   "what": "grip g04: a grip no real person would use",
+   "where": "2.8 s mail bag (hands change, f, i, r, e, m, a, n,  , L, ,,  , f, i, r, e, m, a, n,  , R, ,,  , h, e, r, o,  , L, ,,  , h, e, r, o,  , R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "hands:odd",
+   "what": "grip g05: a grip no real person would use",
+   "where": "3.1 s mail bag (hands change, f, i, r, e, m, a, n,  , L, ,,  , f, i, r, e, m, a, n,  , R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g01: the judge did not say whether this hand holds the prop like a person",
+   "where": "0.9 s mail bag (take, h, e, r, o,  , R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "where": "1.0 s mail bag (hands change, h, e, r, o,  , L, ,,  , h, e, r, o,  , R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g03: the judge did not say whether this hand holds the prop like a person",
+   "where": "1.9 s mail bag (carry, h, e, r, o,  , L, ,,  , h, e, r, o,  , R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "judge",
+   "what": "Hands not visibly gripping during take and carry",
+   "where": "g01, g02, g03 (0.90-1.90 s)",
+   "fix": "Turn the holder or move the grip so both hands show on the bag's sides or neck."
+  },
+  {
+   "kind": "judge",
+   "what": "Palms flat on the front face at the handover",
+   "where": "g04, g05 (2.80-3.10 s)",
+   "fix": "Use side, under-base or neck grips for both people."
+  },
+  {
+   "kind": "judge",
+   "what": "Tie cord pokes through the neck cloth inside the mouth",
+   "where": "model neck and mouth, r5 t3.00",
+   "fix": "Move the cord rings and knot fully outside the neck surface, or pull the inner wall in so nothing intersects."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The hero's gripping hands are mostly hidden behind the bag. Only a red glove edge shows at one side, so the grip cannot be seen, and in the 1.90 s carry the bag looks to hang in the air.",
+   "where": "0.90-1.90 s (g01-g03)",
+   "fix": "Stage the take and carry at 3/4 or with a side grip so that both hands visibly rest on the bag's sides or neck."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "During the handover the gloves lie flat on the front face of the bag, with nothing under or around it. No one holds a full mail bag like that.",
+   "where": "2.80-3.10 s (g04, g05)",
+   "fix": "Put the hands round the bag's widest sides or lower corners, or one on the tied neck and one under the base, for both giver and taker."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Two cord-coloured blobs show inside the open mouth of the bag at tie height: the tie cord passes through the neck cloth.",
+   "where": "r5 3.00 s",
+   "fix": "Fit the cord rings and knot to the outer radius of the pleated neck, including the inward folds, or narrow the inner neck wall so no cord geometry crosses it."
+  }
+ ],
+ "answer": {
+  "film_sha": "f3d52f622150fdf1",
+  "sight": "3254",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. It reads as a GPO canvas mail bag: cream canvas, gathered neck, double cord tie, side seam and black 'GPO' lettering. I see no feature of another type, era or region. The tag and grey disc seal are not in the facts, so they are a note only.",
+   "2": "In r5 t3.00 there are two cord-coloured blobs inside the open mouth at tie height, which looks like the tie cord poking through the neck cloth. No holes elsewhere on the body and no floating parts: the tag hangs from the cord and disc. The yellow tag and grey disc look like unfinished flat primitives (t4.00). The GPO print is blotchy and jagged in close-up.",
+   "3": "Plausible. At 3.80 s the bag, standing nearer the camera than the fireman, is a bit over half the fireman's visible height and about his torso's width. That fits an enlarged held hero prop of about 0.60 m real size ([A]).",
+   "4": "Mostly yes: soft rounded canvas with a weave, seam and folds, readable as a sack against the house look. The flat tag and disc are the weakest, most primitive-looking parts."
+  },
+  "hands": {
+   "g01": "unsure",
+   "g02": "unsure",
+   "g03": "unsure",
+   "g04": "odd",
+   "g05": "odd",
+   "g06": "ok",
+   "g07": "ok",
+   "g08": "ok",
+   "g09": "ok",
+   "g10": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "r5 3.00 s",
+    "what": "Two cord-coloured blobs show inside the open mouth of the bag at tie height: the tie cord passes through the neck cloth.",
+    "fix": "Fit the cord rings and knot to the outer radius of the pleated neck, including the inward folds, or narrow the inner neck wall so no cord geometry crosses it."
+   },
+   {
+    "severity": "blocking",
+    "time": "0.90-1.90 s (g01-g03)",
+    "what": "The hero's gripping hands are mostly hidden behind the bag. Only a red glove edge shows at one side, so the grip cannot be seen, and in the 1.90 s carry the bag looks to hang in the air.",
+    "fix": "Stage the take and carry at 3/4 or with a side grip so that both hands visibly rest on the bag's sides or neck."
+   },
+   {
+    "severity": "blocking",
+    "time": "2.80-3.10 s (g04, g05)",
+    "what": "During the handover the gloves lie flat on the front face of the bag, with nothing under or around it. No one holds a full mail bag like that.",
+    "fix": "Put the hands round the bag's widest sides or lower corners, or one on the tied neck and one under the base, for both giver and taker."
+   },
+   {
+    "severity": "note",
+    "time": "0.00 s, 3.00 s",
+    "what": "The tag and seal cover the 'P', so on that face the lettering reads poorly ('G O').",
+    "fix": "Shorten the cord or move the tag to the side of the lettering."
+   },
+   {
+    "severity": "note",
+    "time": "4.00 s",
+    "what": "The tag is a plain hard-edged yellow slab and the seal a flat grey disc.",
+    "fix": "Bevel them, mute the colour and add a tie hole or seal stamp."
+   },
+   {
+    "severity": "note",
+    "time": "1.00 s, 4.00 s",
+    "what": "The GPO print has pale speckles and pixelated edges. On side views the letters show only as cut fragments.",
+    "fix": "Use a higher-resolution print texture with softer wear."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Tie cord pokes through the neck cloth inside the mouth",
+    "where": "model neck and mouth, r5 t3.00",
+    "fix": "Move the cord rings and knot fully outside the neck surface, or pull the inner wall in so nothing intersects."
+   },
+   {
+    "what": "Hands not visibly gripping during take and carry",
+    "where": "g01, g02, g03 (0.90-1.90 s)",
+    "fix": "Turn the holder or move the grip so both hands show on the bag's sides or neck."
+   },
+   {
+    "what": "Palms flat on the front face at the handover",
+    "where": "g04, g05 (2.80-3.10 s)",
+    "fix": "Use side, under-base or neck grips for both people."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Two cord-coloured blobs show inside the open mouth of the bag at tie height: the tie cord passes through the neck cloth.",
+    "where": "r5 3.00 s",
+    "fix": "Fit the cord rings and knot to the outer radius of the pleated neck, including the inward folds, or narrow the inner neck wall so no cord geometry crosses it."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The hero's gripping hands are mostly hidden behind the bag. Only a red glove edge shows at one side, so the grip cannot be seen, and in the 1.90 s carry the bag looks to hang in the air.",
+    "where": "0.90-1.90 s (g01-g03)",
+    "fix": "Stage the take and carry at 3/4 or with a side grip so that both hands visibly rest on the bag's sides or neck."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "During the handover the gloves lie flat on the front face of the bag, with nothing under or around it. No one holds a full mail bag like that.",
+    "where": "2.80-3.10 s (g04, g05)",
+    "fix": "Put the hands round the bag's widest sides or lower corners, or one on the tied neck and one under the base, for both giver and taker."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg"
+ ],
+ "grips": 10
+}
