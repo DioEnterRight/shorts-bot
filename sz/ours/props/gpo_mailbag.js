@@ -47,12 +47,13 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', origin = 'bott
   // the tie: two turns of cord round the neck, a knot, the lead seal on a short cord end and a brass label tag
   const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = new THREE.MeshStandardMaterial({ color: '#9c8248', metalness: 1, roughness: .55, envMapIntensity: 1 });   // worn brass, not new gold
   for (const dy of [0, .012]) { const t = new THREE.Mesh(new THREE.TorusGeometry(.057, .006, 6, 24).rotateX(PI / 2).scale(1, 1, .76).translate(0, .552 + dy, 0), cord); t.castShadow = true; inner.add(t); }
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8).translate(0, .556, .046), cord);   // on the cord's front (the neck is .76 as deep as wide) inner.add(knot);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8).translate(0, .556, .046), cord);   // on the cord's front (the neck is .76 as deep as wide)
+  inner.add(knot);   // r8: this call sat inside the comment above, so the knot was never drawn
   const end = new THREE.Mesh(G.tube([[0, .556, .046], [.008, .53, .06], [.006, .5, .084], [.004, .478, .099]], .004, 6), cord); inner.add(end);   // the cord end lies on the shoulder (front surface: z .076 at y .5, .095 at y .47)
   const seal = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .008, 16).rotateX(PI / 2), lead); seal.position.set(.004, .468, .102); seal.rotation.x = -.6; seal.castShadow = true; inner.add(seal);   // resting on the shoulder slope (about 34° from upright)
   const tag = new THREE.Mesh(G.rbox(.05, .07, .003, .004).translate(0, -.035, 0), brass); tag.position.set(-.026, .474, .1); tag.rotation.set(-.6, 0, .25); tag.castShadow = true; inner.add(tag);   // hangs from the tie, flat on the shoulder
   const grips = [{ kind: 'handle', name: 'neck', part: 'handle', origin: 'neck', at: [0, 0, 0], note: 'one hand round the gathered neck above the tie (build with origin "neck"): track grip "handle"' },
-    { kind: 'round', name: 'widest', origin: 'bottom', gripUp: +(.13 * scale).toFixed(3), note: 'both hands on its sides at its widest, .13 m (real) over the bottom (origin "bottom"): track grip "round" with gripUp' }];
+    { kind: 'round', name: 'widest', origin: 'bottom', gripUp: +(.07 * scale).toFixed(3), note: 'both hands low on its sides, .07 m (real) over the bottom where the full belly still is (radius .224 of .226): the fists carry it from under the bulge, not flat on a face (r8). Origin "bottom": track grip "round" with gripUp' }];
   return { group, grips, dims: { H: .6 * scale, W: .43 * scale, D: .33 * scale, neck: NECK_Y * scale } };
 }
 

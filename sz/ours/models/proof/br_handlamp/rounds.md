@@ -30,3 +30,14 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   Fixture: a raised camera for the library models and a quicker reach for the lamp, so the hand comes onto the handle in view
   (the take crop is now at 1.0 s; correction after the r6 pass: that frame is the OPEN hand arriving at the bail,
   A.take closes the fist only at its pass, 1.1 s). Spec check ok: 0.19 x 0.455 x 0.221 m against the new target (0.35 m real).
+## r7 (the director's pass on r6 said fix; model_lib.py round: t0-t4 + the spec check)
+- defects (the judge on r6, checked on the r6 sheet and crops): the rear door was a flat plate on the round drum, its edges and
+  hinges standing off the body (t1, t2); the chimney vents read as cubes pushed into the tube; the side seam read as a crack;
+  in the hands proof the take crop was the open mitten arriving at the bail (A.take closes the fist only at its pass) and the
+  let-go hand passed behind the lamp's shoulder.
+- changed: the door is a 2.5 mm shell bent to the drum's radius, hinge knuckles and catch seated on the drum; flush dark vent
+  slots; a round soldered bead for the seam. The module is turned to the hand convention (lens to the holder's forward, the
+  handle across the fist: target_m now 0.22 x 0.455 x 0.19). Fixture: the lamp stands on the crate's far half, the hand rises
+  at the holder's side, comes over and down onto the handle already closed; the holders face each other (no turn while
+  holding); the open hand lifts straight off the handle after the set-down. Stagecheck pass (lamp), the planted lampgap fails.
+  Crops looked at: the take shows the fist round the bail top. Spec check ok: 0.217 x 0.459 x 0.19 m, 4,304 triangles.

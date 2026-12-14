@@ -4,8 +4,8 @@
  "fixture": "ok   lampgap (expects hand-gap) \u00b7 findings:       1 grip-place       2 hand-gap",
  "grips": [
   {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g00_t1.00.jpg",
-   "t": 1.0,
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g00_t0.70.jpg",
+   "t": 0.7,
    "prop": "hand lamp",
    "moment": "take",
    "hands": "hero R"
@@ -29,6 +29,13 @@
    "t": 4.7,
    "prop": "hand lamp",
    "moment": "touch",
+   "hands": "fireman L"
+  },
+  {
+   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g04_t4.80.jpg",
+   "t": 4.8,
+   "prop": "hand lamp",
+   "moment": "let go",
    "hands": "fireman L"
   }
  ]

@@ -92,7 +92,9 @@ export async function build(ctx) {
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const lib = !!(BAGM || LAMPM), camP0 = lib ? at(-2.2, 2.3, .1) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
-  const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
+  const ly = LAMPM ? { yaw: -Math.PI / 2 } : {};   // the lamp: lens toward B, its handle across both holders' fists (they face each other, no turn while holding it)
+  const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it
+  const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(lx, .62, .45), ...ly }]
     : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
   const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
@@ -108,20 +110,24 @@ export async function build(ctx) {
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B, at 3/4 to the camera (a profile hold shows the near fist pressed on the box face)
+      const yA = LAMPM ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s (the lamp: faces B, takes it off the crate at the side)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM ? (t < 4.8 ? yH : turn(yH, yC, ss(seg(t, 4.8, 5.0)))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
-              if (t < 1.5) SA = A.over(SA, A.take(LAMPM ? seg(t, .85, 1.35) : seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));   // the lamp: a quicker reach, so the hand comes onto the handle in view (not behind the drum)
+        if (LAMPM && t < 1.75) {   // the lamp: the hand closes as it comes onto the handle (A.take arrives open and closes at its pass: an open mitten on the bail)
+          const to = trk.reach(Math.min(t, 1.05)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sA }).hands[sA].mix[1];
+          const above = { ...fist, grip: to.clone().add(V(0, .15, 0)) }, up = { ...fist, grip: to.clone().add(V(.3, .1, 0)) };   // up at the holder's side, over, then down onto the handle (a straight reach from the hip passed through and behind the drum)
+          SA = A.over(SA, { hands: { [sA]: t < .8 ? { mix: [A.REST, up, ss(seg(t, .6, .8))] } : t < .95 ? { mix: [up, above, ss(seg(t, .8, .95))] } : t < 1.1 ? { mix: [above, fist, ss(seg(t, .95, 1.1))] } : t < 1.25 ? fist : { mix: [fist, carry, ss(seg(t, 1.25, 1.75))] } }, holds: t >= 1.1, hand: sA, vessel: 0, ...(t < 1.3 ? { lookAt: to } : {}) }); }
+        else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
         if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
-        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
+        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)).add(V(0, LAMPM ? .14 * ss(seg(t, 4.55, 4.8)) : 0, 0)), side: sB }));   // the lamp: the open hand lifts off the handle as it lets go
       }
       if (t >= (bad === 'sit' ? 5.0 : 5.3)) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
       if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend

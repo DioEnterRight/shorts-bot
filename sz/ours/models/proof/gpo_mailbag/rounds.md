@@ -39,3 +39,10 @@ narrow side); fixed before r1.
 ## r7 (model_lib.py round: t0-t3 + the spec check)
 - defects: r6 printed the 'GPO' stencil on the neck too (the neck piece used the body's canvas).
 - changed: the neck's cloth is the same canvas without the stencil. Spec check ok: 0.594 x 0.78 x 0.469 m, 7,660 triangles.
+## r8 (the director's pass on r7 said fix; model_lib.py round: t0-t3 + the spec check)
+- defects (the judge on r7, a note that names hands, so it blocks): in the handover the fists sat on the sack's broad front face
+  instead of carrying it from the sides or under; the knot at the cord never drew (its add() call sat inside a comment: the
+  same trap as MODELS.md section 4).
+- changed: the 'round' grip is 0.07 m (real) over the bottom, where the belly is still full (radius 0.224 of 0.226): the fists
+  carry it from under the bulge; the knot is drawn. Crops looked at: at the handover the four fists are at the lower sides.
+  Stagecheck pass (mailbag), the planted mailbagin fails. Spec check ok: 0.594 x 0.78 x 0.469 m, 7,800 triangles.
