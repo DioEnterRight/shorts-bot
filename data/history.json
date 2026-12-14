@@ -2632,7 +2632,8 @@
       "ig_state": "posted",
       "yt_video_id": "PGCHY8UBjn8",
       "yt_state": "posted",
-      "published_at": "2026-11-30T15:05+05:30"
+      "published_at": "2026-11-30T15:05+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-142324-en-the-peltzman-effect",
@@ -2655,7 +2656,8 @@
       "ig_state": "posted",
       "yt_video_id": "ojIo9r9awM4",
       "yt_state": "posted",
-      "published_at": "2026-11-30T16:23+05:30"
+      "published_at": "2026-11-30T16:23+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261130-160016-en-the-monroney-sticker",
