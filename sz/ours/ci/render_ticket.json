@@ -1,6 +1,6 @@
 {
  "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "1e2 full-video check (golden-spike, whole film: lavapipe vs the SwiftShader reference, sky masked) + backend bake-off arms on the same film (lavapipe and SwiftShader on free arm64 runners, Windows WARP, a short macOS GPU probe); determinism controls: SwiftShader and lavapipe drawn twice in two page loads, with and without the fingerprint hooks",
+ "purpose": "1e2 full-video check, run 2 (run 49295689647 stopped on a frame-key recursion in render mode; the no-hook controls there showed SwiftShader and lavapipe both draw identical pixels across page loads): golden-spike whole film, lavapipe vs the SwiftShader reference, sky masked; bake-off arms (arm64 lavapipe/SwiftShader, Windows WARP, macOS GPU probe); determinism with the fingerprint hooks on (SwiftShader, lavapipe)",
  "max_parallel": 11,
  "renders": [
   {
@@ -54,22 +54,12 @@
    "single": true
   },
   {
-   "label": "det-ss-nofp",
-   "film": "golden-spike",
-   "arm": "swiftshader",
-   "frames": "209-211",
-   "repeat": true,
-   "single": true,
-   "nofp": true
-  },
-  {
-   "label": "det-lvp-nofp",
+   "label": "det-lvp",
    "film": "golden-spike",
    "arm": "lavapipe",
    "frames": "209-211",
    "repeat": true,
-   "single": true,
-   "nofp": true
+   "single": true
   }
  ]
 }
