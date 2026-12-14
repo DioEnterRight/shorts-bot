@@ -2796,7 +2796,8 @@
       "ig_link": "https://www.instagram.com/reel/DgYOmWvMbnp/",
       "ig_state": "posted",
       "yt_state": "skipped_limit",
-      "published_at": "2026-12-01T01:39+05:30"
+      "published_at": "2026-12-01T01:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-004703-en-christmas-club-savings-accou",
@@ -6791,7 +6792,11 @@
       },
       "tag": "vid-20261214-215521-en-counterfeit-detector-pen",
       "status": "queued",
-      "created": "2026-12-15T00:56+05:30"
+      "created": "2026-12-15T00:56+05:30",
+      "slot": "2026-12-15 02:24",
+      "ig_media_id": "18162272521513289",
+      "ig_link": "https://www.instagram.com/reel/Dg8XfyxhYTE/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
