@@ -24,7 +24,7 @@ permissions:
   actions: read   # live job counts (slot cap) and the frame cache's stored manifests
 
 concurrency:
-  group: sz-render-${{ github.ref }}-${{ github.event_name }}
+  group: sz-render-${{ github.ref }}-${{ github.event_name }}-${{ github.sha }}   # one run per ticket commit; tickets run side by side (the plan's queue cap shares the slots)
   cancel-in-progress: false
 
 jobs:

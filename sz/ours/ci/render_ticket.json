@@ -1,64 +1,13 @@
 {
  "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "1e2 full-video check, run 2 (run 49295689647 stopped on a frame-key recursion in render mode; the no-hook controls there showed SwiftShader and lavapipe both draw identical pixels across page loads): golden-spike whole film, lavapipe vs the SwiftShader reference, sky masked; bake-off arms (arm64 lavapipe/SwiftShader, Windows WARP, macOS GPU probe); determinism with the fingerprint hooks on (SwiftShader, lavapipe)",
+ "purpose": "1e2 bake-off follow-up: the macOS GPU probe drew a final frame in ~3 s (Apple Metal through ANGLE, 0.5 s per sub-frame, 30x+ faster than lavapipe) with the same capability report; this renders the whole golden-spike film on one free macos-15 runner (public repo) for the same sky-masked picture check against the SwiftShader reference",
  "max_parallel": 11,
  "renders": [
   {
-   "label": "bo-metal",
+   "label": "gs-metal",
    "film": "golden-spike",
    "arm": "metal",
-   "frames": "0-1",
-   "deadline_min": 15,
-   "single": true
-  },
-  {
-   "label": "bo-lvp-arm64",
-   "film": "golden-spike",
-   "arm": "lavapipe-arm64",
-   "frames": "0-1,121-124,209-213",
-   "single": true
-  },
-  {
-   "label": "bo-ss-arm64",
-   "film": "golden-spike",
-   "arm": "swiftshader-arm64",
-   "frames": "0-1,121-124,209-213",
-   "single": true
-  },
-  {
-   "label": "bo-warp",
-   "film": "golden-spike",
-   "arm": "warp",
-   "frames": "0-1,121-124,209-213",
-   "single": true
-  },
-  {
-   "label": "gs-lvp",
-   "film": "golden-spike",
-   "arm": "lavapipe",
    "frames": "all",
-   "target_h": 3
-  },
-  {
-   "label": "gs-ss",
-   "film": "golden-spike",
-   "arm": "swiftshader",
-   "frames": "all"
-  },
-  {
-   "label": "det-ss",
-   "film": "golden-spike",
-   "arm": "swiftshader",
-   "frames": "209-211",
-   "repeat": true,
-   "single": true
-  },
-  {
-   "label": "det-lvp",
-   "film": "golden-spike",
-   "arm": "lavapipe",
-   "frames": "209-211",
-   "repeat": true,
    "single": true
   }
  ]
