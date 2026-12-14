@@ -6627,12 +6627,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261214-125504-en-the-end-of-the-us-penny",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-14T14:46+05:30",
       "slot": "2026-12-14 16:48",
       "ig_media_id": "18118959287590201",
       "ig_link": "https://www.instagram.com/reel/Dg7VJ5pBqBS/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "uPIMKxns9ks",
+      "yt_state": "posted",
+      "published_at": "2026-12-14T17:19+05:30"
     },
     {
       "id": "20261214-144859-en-the-deadweight-loss-of-gifts",
