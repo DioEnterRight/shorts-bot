@@ -231,8 +231,9 @@ async function renderPass(frames, tag = '') {
     const atLoad = fresh0 && f === 0; fresh0 = false;   // frame 0 drawn by the load itself: grabbed, not drawn again
     const job = o.tab.evaluate(async (f, atLoad, last) => {
       const FPx = window.__SZFP;
-      if (!atLoad) { if (f > 0 && last !== f - 1) { FPx.beginFrame(); window.render((f - 1) / 30); } FPx.beginFrame(); window.render(f / 30); }
-      return FPx.endFrame(f / 30);
+      let lead = 0;
+      if (!atLoad) { if (f > 0 && last !== f - 1) { const a = performance.now(); FPx.beginFrame(); window.render((f - 1) / 30); window.SZ.ctx.renderer.getContext().finish(); lead = (performance.now() - a) / 1000; } FPx.beginFrame(); window.render(f / 30); }
+      return { ...FPx.endFrame(f / 30), lead };
     }, f, atLoad, loaded);
     const tm = new Promise(r => setTimeout(() => r('timeout'), Math.max(1000, Math.min(limitMs, deadline - Date.now() - 60_000))));
     const rec = await Promise.race([job, tm]);
@@ -245,7 +246,7 @@ async function renderPass(frames, tag = '') {
       await writeFile(path.join(OUT, name + '.jpg'), jpg);
       if (g.m) await writeFile(path.join(OUT, 'm' + name.slice(1) + '.pgm'), Buffer.concat([Buffer.from('P5\n270 480\n255\n'), Buffer.from(g.m, 'base64')]));
     }
-    const row = { frame: f, key: keyOf(rec, opt.q || ''), n: rec.subs.length, noreuse: rec.noReuse, s: +((Date.now() - a) / 1000).toFixed(2), fp_s: rec.fp_s, jpg_sha: sha(jpg), raw_sha: g.raw, cpu: shard.host.cpu, ...(tag ? { pass: tag } : {}) };
+    const row = { frame: f, key: keyOf(rec, opt.q || ''), n: rec.subs.length, noreuse: rec.noReuse, s: +((Date.now() - a) / 1000 - (rec.lead || 0)).toFixed(2), lead_s: +(rec.lead || 0).toFixed(2), fp_s: rec.fp_s, jpg_sha: sha(jpg), raw_sha: g.raw, cpu: shard.host.cpu, ...(tag ? { pass: tag } : {}) };
     if (!tag) { await appendFile(path.join(OUT, 'manifest.jsonl'), JSON.stringify(row) + '\n'); done.add(f); }
     results.push(row);
     console.log(`${tag || 'frame'} ${f}: ${row.s} s, ${row.n} sub-frames, raw ${row.raw_sha.slice(0, 12)} key ${row.key.slice(0, 12)}${row.noreuse.length ? ' noreuse ' + row.noreuse.join(';') : ''}`);

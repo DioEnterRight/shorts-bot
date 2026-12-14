@@ -125,6 +125,10 @@ jobs:
           bash sz/ours/setup_ws.sh > /dev/null
           cd sz/ws
           if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
+      - name: GPU of the runner (macOS probe)
+        if: runner.os == 'macOS'
+        run: |
+          { echo "### $SHARD: system_profiler SPDisplaysDataType"; echo '```'; system_profiler SPDisplaysDataType; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Capability report (parity gate)
         working-directory: sz/ws
         run: |

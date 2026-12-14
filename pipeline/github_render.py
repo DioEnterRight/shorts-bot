@@ -168,12 +168,12 @@ def plan(ticket, counts_by_film, index=None, census=None, live_other_renders=0):
             shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
                            "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")),
-                           "mask": r.get("mask", True)})
+                           "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", "")})
         if spot:
             shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(spot),
                            "n": sum(counts[f] for f in spot), "q": r.get("q", FINAL_Q), "repeat": False,
-                           "mask": r.get("mask", True), "spot": True})
+                           "mask": r.get("mask", True), "deadline_min": "", "spot": True})
     maxp = min(int(ticket.get("max_parallel", HARD_MAX)), render_cap(live_other_renders))
     return {"shards": shards, "max_parallel": max(1, maxp), "reuse": reuse_out}
 

@@ -90,6 +90,8 @@ def test_ticker_workflow_queues_its_successor_and_keeps_least_privilege():
     assert "pull_request" not in wf[True] and "workflow_dispatch" in wf[True]
     job = wf["jobs"]["tick"]
     assert job["permissions"] == {"contents": "read", "actions": "write"} and job["timeout-minutes"] <= 360
+    # the wait happens on the environment's timer, without a runner; the job itself only makes one check
+    assert job["environment"] == "ticker-wait" and job["timeout-minutes"] <= 20
     assert "GH_TOKEN" not in (job.get("env") or {})
     steps = job["steps"]
     assert steps[0]["with"]["persist-credentials"] is False and "@" in steps[0]["uses"]
