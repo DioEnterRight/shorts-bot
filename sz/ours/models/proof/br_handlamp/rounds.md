@@ -41,3 +41,10 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   at the holder's side, comes over and down onto the handle already closed; the holders face each other (no turn while
   holding); the open hand lifts straight off the handle after the set-down. Stagecheck pass (lamp), the planted lampgap fails.
   Crops looked at: the take shows the fist round the bail top. Spec check ok: 0.217 x 0.459 x 0.19 m, 4,304 triangles.
+- r7 director pass said fix, on the hands only (the model's questions were answered yes; the door finding was gone): at the
+  set-down B's fist hovered 10-15 cm over the bail (crate 2 out of B's reach while B faced A), the open hand drifted across the
+  bail and the hand dropped to rest behind the lamp. Fixture changed (the module did not): crate 2 moved 0.15 m toward A for
+  the lamp so the set-down point is in front of B; the fist stays closed on the bail until the lamp stands, opens in place,
+  rises 10 cm clear and stays by the chest (a hand dropped to rest beside the lamp was a 'touch'). Stepped 4.3-5.3 s at 0.05-0.1 s
+  and looked. My own table on the 7 crops (full size): g00 take ok, g01 carry ok, g02 hands change ok, g03 ok, g04 carry ok,
+  g05 set down ok, g06 let go ok (the fist opening on the bail). grips.json ends set down, let go.

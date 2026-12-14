@@ -23,20 +23,6 @@
    "prop": "hand lamp",
    "moment": "let go",
    "hands": "hero R"
-  },
-  {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g03_t4.70.jpg",
-   "t": 4.7,
-   "prop": "hand lamp",
-   "moment": "touch",
-   "hands": "fireman L"
-  },
-  {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lampgap/g04_t4.80.jpg",
-   "t": 4.8,
-   "prop": "hand lamp",
-   "moment": "let go",
-   "hands": "fireman L"
   }
  ]
 }

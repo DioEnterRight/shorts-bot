@@ -70,7 +70,7 @@ export async function build(ctx) {
   const turn = (y0, y1, u) => y0 + ((((y1 - y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * u;   // the short way round
   // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
   const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
-  crate1.position.copy(at(.6, 0, -.55)); crate2.position.copy(at(.86, 0, .45)); ctx.scene.add(crate1, crate2);
+  crate1.position.copy(at(['mailbag', 'mailbagin', 'lamp', 'lampgap'].includes(bad) ? .8 : .6, 0, -.55)); crate2.position.copy(at(['mailbag', 'mailbagin', 'lamp', 'lampgap'].includes(bad) ? .8 : .86, 0, ['lamp', 'lampgap'].includes(bad) ? .3 : .45)); ctx.scene.add(crate1, crate2);
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
   const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
@@ -93,8 +93,8 @@ export async function build(ctx) {
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
   const lib = !!(BAGM || LAMPM), camP0 = lib ? at(-2.2, 2.3, .1) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const ly = LAMPM ? { yaw: -Math.PI / 2 } : {};   // the lamp: lens toward B, its handle across both holders' fists (they face each other, no turn while holding it)
-  const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it
-  const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(lx, .62, .45), ...ly }]
+  const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
+  const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: LAMPM ? at(.95, .62, .15) : at(lx, .62, .45), ...ly }]
     : [{ t: 0, rest: at(BAGM ? .8 : .6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
   const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
@@ -115,7 +115,7 @@ export async function build(ctx) {
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM ? (t < 4.8 ? yH : turn(yH, yC, ss(seg(t, 4.8, 5.0)))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
         if (LAMPM && t < 1.75) {   // the lamp: the hand closes as it comes onto the handle (A.take arrives open and closes at its pass: an open mitten on the bail)
@@ -127,9 +127,13 @@ export async function build(ctx) {
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
         if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
-        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)).add(V(0, LAMPM ? .14 * ss(seg(t, 4.55, 4.8)) : 0, 0)), side: sB }));   // the lamp: the open hand lifts off the handle as it lets go
+        else if (LAMPM && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
+          const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB }).hands[sB].mix[1];
+          const open = { ...fist, kind: 'open', palmB: [0, -1, .3], grip: to.clone().add(V(0, .03, 0)) }, clear = { ...open, grip: to.clone().add(V(0, .1, 0)) }, off = { ...open, grip: to.clone().add(V(.12, .16, .12)) };   // opens as it rises off the bail, then up and back toward B, clear of the lamp
+          SB = A.over(SB, { hands: { [sB]: t < 4.45 ? { mix: [carry, fist, ss(seg(t, 4.1, 4.45))] } : t < 4.55 ? fist : t < 4.65 ? { mix: [fist, open, ss(seg(t, 4.55, 4.65))] } : t < 4.75 ? { mix: [open, clear, ss(seg(t, 4.65, 4.75))] } : t < 5.0 ? { mix: [clear, off, ss(seg(t, 4.75, 5.0))] } : off }, holds: t < 4.5, hand: sB, vessel: 0 }); }
+        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
       }
-      if (t >= (bad === 'sit' ? 5.0 : 5.3)) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
+      if (t >= (bad === 'sit' ? 5.0 : 5.3) && !lib) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.3, 5.95), { groundY: pB.y });
       if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend
       if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }
       if (bad === 'takejump' && t >= .95 && t < 1.1 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the hands swap faces at the take

@@ -39,22 +39,15 @@
    "hands": "fireman L"
   },
   {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g05_t4.50.jpg",
-   "t": 4.5,
+   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g05_t4.40.jpg",
+   "t": 4.4,
    "prop": "hand lamp",
    "moment": "set down",
    "hands": "fireman L"
   },
   {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g06_t4.70.jpg",
-   "t": 4.7,
-   "prop": "hand lamp",
-   "moment": "touch",
-   "hands": "fireman L"
-  },
-  {
-   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g07_t4.80.jpg",
-   "t": 4.8,
+   "file": "sz/ours/models/proof/br_handlamp/hands/lamp/g06_t4.60.jpg",
+   "t": 4.6,
    "prop": "hand lamp",
    "moment": "let go",
    "hands": "fireman L"
