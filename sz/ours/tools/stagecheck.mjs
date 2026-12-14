@@ -25,7 +25,7 @@
 //   hand-gap     the hand nearest a carried prop is > 4.5 cm off its surface (a visible gap between hand and prop)
 //                (all three in the prop's own box; thin or long props held round a handle and parts of a bigger prop are left out of the first two)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
-//   hand-in-surface, take-jump, hand-snap, hand-absent   the hands themselves (see the block above the narration rules); --strict = free-model work's tighter limits
+//   hand-in-surface, take-jump, hand-snap, hand-absent, hand-on-near-face   the hands themselves (see the block above the narration rules); --strict = free-model work's tighter limits
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
 //   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
@@ -238,7 +238,12 @@ async function pageInit() {
         if (it.round) ms.forEach((m, j) => { m.sd = meshSd(it.tris, near[j].p.clone().applyMatrix4(inv).multiply(sc3)); });   // a sack: the hand against its real surface, not its box
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
         // where each hand on it sits in the prop's own frame (metres): a hand that jumps across the prop while holding it (hand-jump)
-        ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); I.hs = I.hs || {}; I.hs[m.who] = +m.sd.toFixed(4); } });
+        ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); I.hs = I.hs || {}; I.hs[m.who] = +m.sd.toFixed(4);
+          // the box face this hand is on, and how much it faces the camera (1 = straight at it): a glove on the face the viewer sees flat reads
+          // as a hand pressed on it (the rig draws the fist over the face); the grip faces must be seen edge-on (1f3, the green set-down)
+          if (!it.round && !thin && !it.hdl) { const L = near[j].p.clone().applyMatrix4(inv), B = it.ob; let best = 99, nk = 0, sg = 1;
+            ['x', 'y', 'z'].forEach((k, a) => { for (const [v, g] of [[B.min[k], -1], [B.max[k], 1]]) { const dd = Math.abs(L[k] - v) * sc3[k]; if (dd < best) { best = dd; nk = a; sg = g; } } });
+            if (nk !== 1) { const n = new THREE.Vector3(nk === 0 ? sg : 0, 0, nk === 2 ? sg : 0).transformDirection(it.o.matrixWorld), tc = cpz.clone().sub(near[j].p).normalize(); I.hf = I.hf || {}; I.hf[m.who] = +n.dot(tc).toFixed(3); } } } });
         if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
           const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
           const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
@@ -400,11 +405,13 @@ for (const i of smallIdx) {
 // take-jump        a hand on a prop slides across it in one frame step (> TJ along its surface) while taking, setting down or letting go of it
 //                  (hand-jump covers the carry; the 'hands change' at the take was a jump from the side to the front face)
 // hand-snap        a palm in the frame jumps in one frame step (> SNAP m/s and 3x its neighbours): a pose switched with no blend
-// hand-absent      a 'touch', 'take' or 'let go' moment whose hand is hidden behind the body, flies through (faster than ABS m/s against the prop)
-//                  or touches for one frame only: the viewer sees no hand on the prop at that moment
+// hand-absent      a 'touch', 'take' or 'let go' moment whose hand is hidden behind the body, flies through (faster than ABS m/s against the prop),
+//                  touches for one frame only, or never comes closer than ON to its surface: the viewer sees no hand on the prop at that moment
+// hand-on-near-face a hand on a box face the camera sees flat (FACE = cosine) while the box rests on a surface (taken, set down, let go): the rig's
+//                  fist lies pressed on the face (1f3 green set-down; carries in profile were judged ok in all four live runs)
 // --strict (or SZ_WORK=free: free-model work gets the stricter limits) tightens every hand limit.
 const STRICT = !!opt.strict || process.env.SZ_WORK === 'free';
-const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9;
+const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9, FACE = STRICT ? .75 : .82, ON = STRICT ? .012 : .015;
 const two2 = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);
 const hn = (rows[0]?.P || []).map(p => p[0]);
 const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
@@ -421,6 +428,10 @@ for (let h = 0; h < hn.length; h++) {
   const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND))); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
   span('hand-in-surface', w, two2(inK), s => { const [nm, cl] = surf(s); return `the palm sinks into ${nm} (its centre ${cl < 0 ? Math.round(-cl * 100) + ' cm under' : Math.round(cl * 100) + ' cm over'} its surface, needs ≥ ${(SURF * 100).toFixed(1)} cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface)`; });
   span('hand-snap', w, snK, s => `the hand jumps ${Math.round(Math.hypot(rows[s].P[h][1] - rows[s - 1].P[h][1], rows[s].P[h][2] - rows[s - 1].P[h][2], rows[s].P[h][3] - rows[s - 1].P[h][3]) * 100)} cm in one frame step: a pose switched with no blend; blend the hands too (lib/staging.js sitDown, A.over with a mix)`);
+}
+for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name, nfK = [], nfW = {};
+  rows.forEach((r, k) => { const I = r.I[i]; if (!I.v || !I.hf || !I.inF || !(I.gap <= .03)) return; const w = Object.keys(I.hf).find(x => I.hf[x] > FACE && !r.P[hn.indexOf(x)]?.[4]); if (w) { nfK.push(k); nfW[k] = `${w}, the face turned ${Math.round(Math.acos(Math.min(1, I.hf[w])) * 180 / Math.PI)}° from the lens`; } });
+  span('hand-on-near-face', nm, two2(nfK), s => `a hand holds it on the face the camera sees flat (${nfW[s]}): the drawn fist lies pressed on that face. Grip the faces the camera sees edge-on: turn the holder or the box (a rest key's yaw), or carry it across the view`);
 }
 for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name, oc = info.items[i].oc, tjK = [], tjW = {};
   rows.forEach((r, k) => { if (!k || cutAt[k]) return; const I = r.I[i], P = rows[k - 1].I[i]; if (!I.v || !P.v || !I.hl || !P.hl || !I.hs || !P.hs || I.hj) return;
@@ -478,6 +489,8 @@ for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) contin
     if (P[4] && !(g.ev === 'let go' && rows[k].I[i].gap <= .03) && !Object.keys(rows[k].I[i].hs || {}).some(o => o !== w && hn.indexOf(o) >= 0 && !rows[k].P[hn.indexOf(o)][4])) why.push('behind the body');   // another hand in view on it still shows it held
     if (Q && c && c2 && !cutAt[Math.max(k, k2)]) { const v = Math.hypot(P[1] - Q[1] - (c[0] - c2[0]), P[2] - Q[2] - (c[1] - c2[1]), P[3] - Q[3] - (c[2] - c2[2])) / dt; if (v > ABS) why.push(`moving ${v.toFixed(1)} m/s against it`); }
     if (g.ev === 'touch' && !(onAt(k + 1, i, w) || onAt(k - 1, i, w))) why.push('for one frame');
+    { let a = k, b = k; while (onAt(a - 1, i, w)) a--; while (onAt(b + 1, i, w)) b++; const on0 = info.items[i].round ? .035 : ON, near0 = Math.min(...Array.from({ length: b - a + 1 }, (_, j) => rows[a + j].I[i].hs[w]));
+      if (near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
     if (why.length) add('hand-absent', g.t, `${g.prop} (${g.ev})`, `${w} is not seen on it at the ${g.ev} (${why.join(', ')}): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)`); } }
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;

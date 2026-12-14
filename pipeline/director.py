@@ -512,19 +512,14 @@ def grips_of(packet: dict) -> list[dict]:
     return out
 
 
-BLIND_WHERE = re.compile(r" \| where: [^|\n]*")
-
-
 def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     """The judge's whole instruction: the director packet (Claude or strict free), the step block, the mistakes log, the
     owner's-eye checklist (pack, Claude only) and the packet (stills, grips, sentences, needs, machine verdict). Fixed part
-    capped at JUDGE_BRIEF_CAP. blind: no machine verdict or fixes, no episode name, no MISTAKES "where:" (which film it was seen in)."""
+    capped at JUDGE_BRIEF_CAP. blind: no machine verdict or fixes, no episode name and no mistakes log (its lines name the films they
+    were seen in and their faults); judge() also shows the images under neutral names."""
     d = packets("director")
     head = d["judge_free" if strict else "judge_claude"].strip()
-    mist = mistakes_packet()
-    if blind:
-        mist = BLIND_WHERE.sub("", mist)
-    fixed = "\n\n".join([head, d.get(f"step_{packet.get('step')}", "").strip(), "MISTAKES (read first):\n" + mist])
+    fixed = "\n\n".join([head, d.get(f"step_{packet.get('step')}", "").strip()] + ([] if blind else ["MISTAKES (read first):\n" + mistakes_packet()]))
     if not strict and CHECKLIST.exists():   # the checklist fills what is left of the cap
         room = JUDGE_BRIEF_CAP - len(fixed) - 60
         fixed += "\n\nOWNER'S-EYE CHECKLIST (sz-visual notes-checklist.md):\n" + CHECKLIST.read_text(encoding="utf-8")[: max(0, room)]
@@ -532,15 +527,18 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     qs = QUESTIONS_FREE if strict else packet.get("questions") or []
     grips = grips_of(packet)
     body = {k: packet.get(k) for k in ("episode", "step", "stage", "film_sha", "lines", "needs", "machine", "files", "style_refs")}
-    if blind:
+    body["grips"] = [{k: g.get(k) for k in ("id", "file", "t", "prop", "moment", "hands")} for g in grips]
+    if blind:   # no film name anywhere: no machine fixes, no episode, image names without their qc/<slug>/ folders
         body.pop("machine")
         body["episode"] = "film"
+        body["files"] = [Path(str(f)).name for f in body.get("files") or []]
+        body["style_refs"] = [Path(str(f)).name for f in body.get("style_refs") or []]
+        body["grips"] = [dict(g, file=Path(str(g.get("file") or "")).name) for g in body["grips"]]
     work = ""
     if packet.get("work") == "free" and not strict:   # Claude judging free-model work: the strict questions too, doubt = reject
         work = ("\n\nFREE-MODEL WORK: a free model made this step, so it is judged by the stricter rules: answer each W question with yes, no or unsure "
                 "in \"answers\" as \"w1\", \"w2\" ...; any unsure, and any hand you cannot call ok, rejects the step.\n"
                 + "\n".join(f"W{i}. {q}" for i, q in enumerate(QUESTIONS_FREE, 1)))
-    body["grips"] = [{k: g.get(k) for k in ("id", "file", "t", "prop", "moment", "hands")} for g in grips]
     hands = ("\n\nHANDS: for EVERY grip in PACKET.grips open its crop and answer with ONE word: ok (the hand rests on the prop the way a "
              "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
              "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
@@ -613,8 +611,22 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
     another film, no sight proof) the strict free judge. primary "free": the strict free judge first and Claude backs it up
     (backups cross both ways). The free judge is strict in either slot. The verdict names who judged; store keeps every
     verdict on this input (stable()). -> combine() result + {"judge", "answer"}."""
-    files = list(packet.get("files") or []) + list(packet.get("style_refs") or [])
     grips = grips_of(packet)
+    shown, tmp = packet, None
+    if blind:   # the images under neutral names: their paths named the film (qc/<slug>/...)
+        import shutil
+        import tempfile
+
+        tmp = Path(tempfile.mkdtemp(prefix="szjudge_"))
+        alias = {}
+        for j, f in enumerate(list(packet.get("files") or []) + list(packet.get("style_refs") or [])):
+            if f not in alias:
+                alias[f] = str(tmp / f"{j:02d}_{Path(f).name}")
+                if Path(f).exists():
+                    shutil.copyfile(f, alias[f])
+        shown = dict(packet, files=[alias[f] for f in packet.get("files") or []], style_refs=[alias[f] for f in packet.get("style_refs") or []],
+                     grips=[dict(g, file=alias.get(g.get("file"), Path(str(g.get("file", ""))).name)) for g in grips])
+    files = list(shown.get("files") or []) + list(shown.get("style_refs") or [])
     result = None
     own = [f for f in packet.get("files") or [] if not re.search(r"(sight_\d{4}\.png|grip_sheet_\w+\.jpg)$", str(f))]
     if packet.get("step") in PICTURE_STEPS and (packet.get("missing") or not own):   # a picture step with no pictures of the film is never a pass
@@ -631,7 +643,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         if call is None:
             continue
         try:
-            v = _json(call(judge_prompt(packet, strict, blind), files))
+            v = _json(call(judge_prompt(shown, strict, blind), files))
         except Exception as e:  # noqa: BLE001 - any failure of a judge hands over to the next one
             v, err = None, str(e)[:200]
         else:
@@ -662,6 +674,9 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         result.update(judge="none", errors=packet.get("judge_errors", []))
     if blind:
         result["blind"] = True
+        import shutil
+
+        shutil.rmtree(tmp, ignore_errors=True)
     return stable(result, input_key(packet, blind), store)
 
 
@@ -939,9 +954,9 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
     meta = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
     lang = str(meta.get("lang", "en")) if isinstance(meta, dict) else "en"
     result: dict = {}
-    rnd = 0
+    rnd, work, writers = 0, None, [worker]
     while True:
-        work = work_of(ep, step, worker)
+        work = "free" if work == "free" else work_of(ep, step, worker)   # sticky: once free work is in the step, a Claude fix round keeps the free rules
         rows = []
         for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
             _, rep = _with_work(work, runner, ep, st)
@@ -954,7 +969,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             result = judge(step_packet(ep, step, ev, machine), machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl", primary)
         else:
             result = dict(machine, judge="machine")
-        result.update(round=rnd, worker=worker, work=work)
+        result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
         write_record(ep, step, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):
             write_checker(ep, CHECKER_STAGE[step], result)
@@ -975,7 +990,16 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         who = maker(step, step_brief(step, lang, worker == "claude", ev.get("needs")), result["fixes"])
         if who in WORKERS:   # the side that wrote the fix (a backup swap) is now this step's worker
             worker = who
+            writers.append(who)
         rnd += 1
+
+
+def worker_since(before: dict) -> str:
+    """Who wrote through pipeline.brain since the snapshot `before` (a copy of brain.USED taken before the call): "free" when a free model
+    answered (brain's hidden hand-over to the free side included), else "claude". For callers that write a step through brain, not write_step."""
+    from pipeline import brain
+
+    return "free" if brain.USED.get("free", 0) > before.get("free", 0) else "claude"
 
 
 def _with_work(work: str, runner, ep: Path, stage: str):

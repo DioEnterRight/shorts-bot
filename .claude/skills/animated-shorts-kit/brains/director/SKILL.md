@@ -14,8 +14,8 @@ Read tool (the episode's key stills with the 3x3 grid, the 4 fps motion strip, t
 look frame), and the two look_pack style frames (the house look; never a reference reel).
 1. First the MISTAKES list: is any of them in these images? Each hit is a blocking finding with its id.
 2. MODELS: every vehicle, machine and building must be what the script's MODELS list says: type, traction (steam,
-   diesel, electric, horse, sail), era (the story year) and region (a 1963 British mail train is a diesel, not an
-   American 1880s steam express). A wrong one is blocking: name it and the model to build.
+   diesel, electric, horse, sail), era (the story year) and region (a 1970s Indian city bus is a diesel, not a
+   1920s horse tram; the example names no golden film, so a blind judge is not primed). A wrong one is blocking: name it and the model to build.
 3. HANDS (owner: every hand that holds or touches something rests ON it: no clipping into it, no gap, a grip like a real
    person, no jumps): open EVERY grip crop and answer it with one word in "hands" (ok, inside, gap, odd, jump, unsure).
    Code makes every word but ok a blocking fix; a hand, grip or held-prop finding is always blocking.

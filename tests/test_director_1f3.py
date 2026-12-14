@@ -151,6 +151,22 @@ def test_every_step_records_its_worker_through_a_backup_swap(tmp_path, monkeypat
     assert director.work_of(ep, "mid", "claude") == "free"        # free work earlier in the film: the next steps stay free
     assert director.work_of(ep, "rough", "claude") == "claude"
     assert "SZ_WORK" not in director.os.environ
+    assert res["workers"] == ["claude", "free"]
+    # sticky: a Claude fix round after free work keeps the free rules in that step
+    director.write_record(ep, "rough", {"verdict": "pass", "fixes": [], "worker": "claude"}, "f1")   # an all-Claude film so far
+    assert director.work_of(ep, "mid", "claude") == "claude"
+    turns = iter(["free", "claude", "claude", "claude", "claude"])
+    res = director.run_step(ep, "mid", maker=lambda *a: next(turns), claude=None, free=None, runner=runner, worker="claude")
+    assert res["work"] == "free" and res["worker"] == "claude"
+
+
+def test_the_worker_of_a_brain_call_is_who_answered(monkeypatch):
+    from pipeline import brain
+
+    before = dict(brain.USED)
+    assert director.worker_since(before) == "claude"
+    monkeypatch.setitem(brain.USED, "free", before["free"] + 1)   # brain's hidden hand-over: a free model answered
+    assert director.worker_since(before) == "free"
 
 
 def test_free_judge_prompt_unchanged_by_the_work_tag_of_claudes_work():
@@ -163,9 +179,18 @@ def test_the_blind_judge_sees_no_machine_fixes_no_episode_and_no_where():
     ev = load("train_robbery.json")
     m = director.machine_verdict(ev)
     pk = dict(packet(ev), episode="train-robbery", machine={"verdict": m["verdict"], "fixes": m["fixes"][:40]})
+    pk = dict(pk, files=["ws/qc/train-robbery/key/t1.39.jpg"], grips=[{"file": "ws/qc/train-robbery/grips/g00_t0.90.jpg", "t": .9, "prop": "sack"}])
     informed, blind = director.judge_prompt(pk, False), director.judge_prompt(pk, False, blind=True)
-    assert "train-robbery" in informed and '"machine"' in informed and "| where: " in informed
-    assert "train-robbery" not in blind and '"machine"' not in blind and "| where: " not in blind
+    assert "train-robbery" in informed and '"machine"' in informed and "1963" in informed   # the mistakes log names the film's faults
+    assert "train-robbery" not in blind and '"machine"' not in blind and "MISTAKES (read first)" not in blind and "1963" not in blind
+    seen = {}
+
+    def peek(prompt, files):   # what the blind judge is given: no film name in the prompt or in any image path
+        seen.update(prompt=prompt, files=files)
+        return answer("reject", hands=hands_ok(ev))(prompt, files)
+
+    director.judge(pk, m, claude=peek, free=None, blind=True)
+    assert "train-robbery" not in seen["prompt"] and not any("train-robbery" in f for f in seen["files"]) and "g00_t0.90.jpg" in seen["prompt"]
     assert director.input_key(pk) != director.input_key(pk, blind=True)   # never merged in stable()
     store = {}
     a = director.judge(pk, m, claude=answer("reject", hands=hands_ok(ev)), free=None, store=store)

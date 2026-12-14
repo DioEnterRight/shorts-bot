@@ -252,7 +252,7 @@
     "rule": "hand-absent",
     "t": 6,
     "who": "parcel (touch)",
-    "msg": "nurse R is not seen on it at the touch (moving 4.3 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+    "msg": "nurse R is not seen on it at the touch (moving 4.3 m/s against it, never on its surface: 2 cm off at the closest): the hand rests on its surface at that moment, in view, or the moment goes (a hand pas"
    },
    {
     "rule": "hand-snap",
@@ -270,7 +270,7 @@
     "rule": "hand-absent",
     "t": 6.1,
     "who": "parcel (let go)",
-    "msg": "nurse R is not seen on it at the let go (moving 1.0 m/s against it): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)"
+    "msg": "nurse R is not seen on it at the let go (moving 1.0 m/s against it, never on its surface: 2 cm off at the closest): the hand rests on its surface at that moment, in view, or the moment goes (a hand pa"
    }
   ],
   "cuts": []

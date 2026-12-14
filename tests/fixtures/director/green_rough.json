@@ -193,14 +193,14 @@
    "stage": "animatic",
    "rule": "glare blob",
    "ok": true,
-   "detail": "no glare blob on the floor (largest 5 cells, limit 100)",
+   "detail": "no glare blob on the floor (largest 7 cells, limit 100)",
    "evidence": "qc/green-test/strip"
   },
   {
    "stage": "animatic",
    "rule": "grip sheet",
    "ok": true,
-   "detail": "9 hand moments cropped at full size for the checker (take, carry, pass, set down, let go)",
+   "detail": "8 hand moments cropped at full size for the checker (take, carry, pass, set down, let go)",
    "evidence": "qc/green-test/grips"
   },
   {
@@ -289,13 +289,6 @@
    "moment": "let go",
    "hands": "nurse L, nurse R",
    "file": "g07_t4.90.jpg"
-  },
-  {
-   "t": 6.6,
-   "prop": "parcel",
-   "moment": "touch",
-   "hands": "nurse R",
-   "file": "g08_t6.60.jpg"
   }
  ],
  "checker_r3": {

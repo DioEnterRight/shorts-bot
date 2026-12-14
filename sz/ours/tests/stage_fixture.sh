@@ -7,8 +7,8 @@ EP=episodes/stage-fixture
 [ -f "$EP/main.js" ] || node tools/new-episode.mjs stage-fixture --with sets/kitchen.js,props/guard_post.js,props/train.js >/dev/null
 cp "$HERE/stage_fixture/film.js" "$HERE/stage_fixture/timeline.json" "$EP/"
 node ../ours/tools/add-ours.mjs stage-fixture --force >/dev/null
-declare -A RULE=([clean]=pass [pop]=pop [cutpop]=cut-pop [reveal]=reveal [sit]=sit-on-air [float]=float [selfmove]=self-moving [floating]=floating [through]=through [teleport]=teleport [vanopen]=pass [vanclosed]=through [vannofree]=self-moving [farhand]=hidden-hand [covered]=hand-in-prop [midface]=grip-place [gap]=hand-gap [bucket]=pass [sack]=pass [sackgap]=hand-gap [sackin]=hand-in-prop [jump]=hand-jump [surface]=hand-in-surface [takejump]=take-jump [snap]=hand-snap [brush]=hand-absent)
-MODES=("$@"); [ ${#MODES[@]} -eq 0 ] && MODES=(clean pop cutpop reveal sit float selfmove floating through teleport vanopen vanclosed vannofree farhand covered midface gap bucket sack sackgap sackin jump surface takejump snap brush)
+declare -A RULE=([clean]=pass [pop]=pop [cutpop]=cut-pop [reveal]=reveal [sit]=sit-on-air [float]=float [selfmove]=self-moving [floating]=floating [through]=through [teleport]=teleport [vanopen]=pass [vanclosed]=through [vannofree]=self-moving [farhand]=hidden-hand [covered]=hand-in-prop [midface]=grip-place [gap]=hand-gap [bucket]=pass [sack]=pass [sackgap]=hand-gap [sackin]=hand-in-prop [jump]=hand-jump [surface]=hand-in-surface [takejump]=take-jump [snap]=hand-snap [brush]=hand-absent [nearmiss]=hand-absent)
+MODES=("$@"); [ ${#MODES[@]} -eq 0 ] && MODES=(clean pop cutpop reveal sit float selfmove floating through teleport vanopen vanclosed vannofree farhand covered midface gap bucket sack sackgap sackin jump surface takejump snap brush nearmiss)
 mkdir -p qc/stage-fixture; bad=0
 for m in "${MODES[@]}"; do
   case $m in clean) q="s=.25";; vanopen) q="s=.25&scene=van";; vanclosed) q="s=.25&scene=van&bad=closed";; vannofree) q="s=.25&scene=van&bad=nofree";; *) q="s=.25&bad=$m";; esac

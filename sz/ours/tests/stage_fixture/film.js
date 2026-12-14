@@ -40,6 +40,7 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=takejump: A's two hands swap faces for 0.15 s while the parcel still rests on the crate (the take): it must fail 'take-jump'.
 //   ?bad=snap: B's sit pose takes its lap hands in one frame (the old lib/staging.js sitDown): it must fail 'hand-snap'.
 //   ?bad=brush: B's hand flicks onto the set-down parcel's top for one frame step: it must fail 'hand-absent' (a touch nobody sees).
+//   ?bad=nearmiss: B's hand hovers 4 cm over the set-down parcel for 0.4 s and never lands (the green film's 'touch' at 6.6 s): 'hand-absent'.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -96,7 +97,7 @@ export async function build(ctx) {
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = turn(yawTo(pA, crate1.position), yawTo(pA, pB), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s
+      const yA = turn(yawTo(pA, crate1.position), turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B, at 3/4 to the camera (a profile hold shows the near fist pressed on the box face)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
@@ -115,6 +116,7 @@ export async function build(ctx) {
       if (bad === 'snap' && t >= 5.5) SB = { ...SB, hands: { L: { a: [.5, .06, -.5] }, R: { a: [.5, .06, -.5] } } };   // the lap hands at once, no blend
       if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }
       if (bad === 'takejump' && t >= .95 && t < 1.1 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the hands swap faces at the take
+      if (bad === 'nearmiss' && t >= 5.4 && t < 6.0) SB = { ...SB, hands: { ...(SB.hands || {}), [sB]: { mix: [(SB.hands && SB.hands[sB]) || A.REST, { grip: at(.94, .9, .5) }, Math.sin(Math.PI * seg(t, 5.4, 6.0))] } } };   // hovers over it
       if (bad === 'brush' && t >= 5.5 && t < 5.6) SB = { ...SB, hands: { ...(SB.hands || {}), [sB]: { grip: at(.94, .87, .5) } } };   // a flick onto the parcel's top
       if (bad === 'jump' && t >= 1.9 && t < 2.3 && SA.hands) SA = { ...SA, hands: { ...SA.hands, L: SA.hands.R, R: SA.hands.L } };   // the fists swap faces   // the parcel moves, both hands of its holder grip its sides
       a.draw(SA, { t }); b.draw(SB, { t });
