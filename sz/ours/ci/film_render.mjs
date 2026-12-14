@@ -188,6 +188,8 @@ const shard = { nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 
 const saveShard = () => writeFile(path.join(OUT, 'shard.json'), JSON.stringify(shard, null, 1));
 // in-page: composite exactly as grab() does, then SHA-256 of the RGBA (the picture before JPEG)
 const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
+  window.__SZFP?.pause?.(true);   // the grab's own 2D drawing is not part of any frame's key
+  try {
   const u = window.grab();
   const O = document.createElement('canvas'); O.width = 1080; O.height = 1920;
   const g = O.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 1080, 1920);
@@ -209,6 +211,7 @@ const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
     let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); m = btoa(s);
   }
   return { u, raw: Array.from(raw, x => x.toString(16).padStart(2, '0')).join(''), m, n: window.MBN || 1 };
+  } finally { window.__SZFP?.pause?.(false); }
 }, !!mask);
 
 async function renderPass(frames, tag = '') {

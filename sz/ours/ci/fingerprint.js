@@ -61,7 +61,7 @@
     const one = x => {
       if (x == null) put(7); else if (typeof x === 'number') putN(x); else if (typeof x === 'string') putS(x); else if (typeof x === 'boolean') put(x ? 3 : 4);
       else if (OBJH.has(x)) { const h = OBJH.get(x); put(h[0]); put(h[1]); }
-      else if (x instanceof HTMLCanvasElement || (typeof OffscreenCanvas !== 'undefined' && x instanceof OffscreenCanvas)) { const c = CNV.get(x); if (c) { put(c.a); put(c.b); put(x.width); put(x.height); } else { put(9); const p = imgHash(x); if (!p) BAD2D.add('foreign canvas'); else { put(p[0]); put(p[1]); } } }
+      else if (x instanceof HTMLCanvasElement || (typeof OffscreenCanvas !== 'undefined' && x instanceof OffscreenCanvas)) { const c = CNV.get(x); if (c) { put(c.a); put(c.b); put(x.width); put(x.height); } else if (KIND.get(x) && KIND.get(x) !== '2d') { put(10); BAD2D.add('webgl canvas drawn'); } else { put(9); const p = imgHash(x); if (!p) BAD2D.add('foreign canvas'); else { put(p[0]); put(p[1]); } } }
       else if (x instanceof ImageData) { const p = bytesHash(x.data); put(p[0]); put(p[1]); put(x.width); put(x.height); }
       else if (x instanceof HTMLImageElement || (typeof ImageBitmap !== 'undefined' && x instanceof ImageBitmap)) { const p = imgHash(x); if (!p) BAD2D.add('image'); else { put(p[0]); put(p[1]); } }
       else if (x instanceof DOMMatrix || x instanceof DOMMatrixReadOnly) { for (const k of ['a', 'b', 'c', 'd', 'e', 'f']) putN(x[k]); }
@@ -73,6 +73,10 @@
   };
   const OBJH = new WeakMap(), CNV = new WeakMap(), BAD2D = new Set();
   const C2D = window.CanvasRenderingContext2D?.prototype, P2D = window.Path2D?.prototype;
+  // originals for the tool's own reads (imgHash), so reading an image never records or recurses into the recorder
+  const DI0 = C2D?.drawImage, GI0 = C2D?.getImageData;
+  // the frame grab (engine grab(), film_render's composite) draws the finished canvases into 2D canvases: paused, not recorded
+  let PAUSE = false;
   const SPROPS = ['fillStyle', 'strokeStyle', 'globalAlpha', 'globalCompositeOperation', 'lineWidth', 'lineCap', 'lineJoin', 'miterLimit', 'lineDashOffset',
     'shadowBlur', 'shadowColor', 'shadowOffsetX', 'shadowOffsetY', 'font', 'textAlign', 'textBaseline', 'direction', 'imageSmoothingEnabled', 'imageSmoothingQuality',
     'filter', 'letterSpacing', 'wordSpacing', 'fontKerning', 'fontStretch', 'fontVariantCaps', 'textRendering'];
@@ -84,7 +88,7 @@
   const DRAWOPS = ['fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'drawImage', 'putImageData', 'clearRect', 'drawFocusIfNeeded'];
   if (C2D) {
     for (const k of PATHOPS) { const f = C2D[k]; if (typeof f !== 'function') continue;
-      C2D[k] = function (...a) { const o = S(this); o.path = mixVal(mixVal(mixVal(o.path, k), a), this.getTransform()); return f.apply(this, a); }; }
+      C2D[k] = function (...a) { if (PAUSE) return f.apply(this, a); const o = S(this); o.path = mixVal(mixVal(mixVal(o.path, k), a), this.getTransform()); return f.apply(this, a); }; }
     const bp = C2D.beginPath; C2D.beginPath = function () { S(this).path = [1, 2]; return bp.call(this); };
     const sv = C2D.save, rs = C2D.restore;
     C2D.save = function () { const o = S(this); o.stack.push(o.clip); return sv.call(this); };
@@ -96,6 +100,7 @@
       return Math.min(x0, x1) <= 0 && Math.max(x0, x1) >= c.width && Math.min(y0, y1) <= 0 && Math.max(y0, y1) >= c.height; };
     for (const k of DRAWOPS) { const f = C2D[k]; if (typeof f !== 'function') continue;
       C2D[k] = function (...a) {
+        if (PAUSE) return f.apply(this, a);
         const o = cv2(this), sp = S(this);
         if (k === 'clearRect' && full(this, ...a)) { o.a = 21; o.b = 22; }   // a fully cleared canvas: history gone
         else if (k === 'fillRect' && this.globalCompositeOperation === 'source-over' && this.globalAlpha === 1 && typeof this.fillStyle === 'string' && /^#[0-9a-f]{6}$|^rgb\(/.test(this.fillStyle) && full(this, ...a)) { const h = mixVal([23, 24], [this.fillStyle, this.canvas.width, this.canvas.height]); o.a = h[0]; o.b = h[1]; }   // opaque full fill
@@ -123,8 +128,8 @@
   HTMLCanvasElement.prototype.getContext = function (type, ...rest) { const c = gc1.call(this, type, ...rest); if (c && type === '2d') { C2DOF.set(this, c); if (!CNV.has(this)) CNV.set(this, { a: 25, b: 26 }); } return c; };
   const imgHash = src => {   // a static image (or a canvas made before this tool loaded): its pixels, through the scratch canvas
     const W = src.width || src.naturalWidth, Hh = src.height || src.naturalHeight; if (!W || !Hh) return null;
-    scratch.width = W; scratch.height = Hh; sctx.globalCompositeOperation = 'copy'; sctx.drawImage(src, 0, 0);
-    return bytesHash(sctx.getImageData(0, 0, W, Hh).data);
+    scratch.width = W; scratch.height = Hh; sctx.globalCompositeOperation = 'copy'; DI0.call(sctx, src, 0, 0);
+    return bytesHash(GI0.call(sctx, 0, 0, W, Hh).data);
   };
   const noReuse = new Set();   // reasons the current frame cannot be reused
   const seenTypes = new Set();
@@ -294,6 +299,7 @@
     return fin();
   };
   const state = window.__SZFP = { frame: [], noReuse, seenTypes, errors: [], subs: 0, debug: [], prof,
+    pause(on) { PAUSE = !!on; },
     dbgValue(v) { const sa = h1, sb = h2; reset(); value(v); const r = fin(); h1 = sa; h2 = sb; return r; },
     beginFrame() { this.frame = []; noReuse.clear(); frameRT = new Map(); frameNo++; },
     // the frame's own extras after window.render(t): dissolve alphas and the 2D canvases (captions), in zIndex order
