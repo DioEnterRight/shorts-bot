@@ -1,9 +1,11 @@
-# Render host decision: can free GitHub runners render 2 heavy 45 s videos a day? (prompt 1e, 2026-12-13)
+# Render host decision: can free GitHub runners render 2 heavy 45 s videos a day? (prompt 1e, 2026-12-13/14)
 
-**Decision: No.** Free GitHub runners cannot render 2 heavy 45 s Segment Zero videos a day at full final quality,
-and not even one in the planning case. They stay in the pipeline for the cheap stages: **rough and mid on GitHub,
-hook (Gate B) and final on a GPU host**. Host order stays **GitHub → Modal (free credits) → Vast.ai (prompt 1d)**. No
-`github` final backend is built, and render_hosts keeps Modal as the final host.
+**Decision: No for the final.** Free GitHub runners cannot render 2 heavy 45 s Segment Zero videos a day at full final
+quality, and not even one heavy video in the planning case. **They can do the cheap stages: the Gate B hook, rough and
+mid for every video** (46-66 runner-h and 9-10 h wall per heavy 45 s video, 5-7 such videos a day of room). No
+`github` final backend is built; `render_hosts` is left as it is. A faster rasteriser (Mesa lavapipe) cuts a final
+frame 4.1-5.2x on the same runner but changes the picture (the sky clouds change shape), so it is not used. Paid hosts
+were not checked, timed or estimated in this prompt (owner: "only check the free run"; they will ask for the paid ones).
 
 [M] measured · [D] derived from measured numbers · [A] assumption.
 
@@ -11,11 +13,13 @@ hook (Gate B) and final on a GPU host**. Host order stays **GitHub → Modal (fr
 
 `.github/workflows/sz-runner-bench.yml` with `sz/ours/ci/runner_bench.mjs` (the pack's render path, unedited: the
 engine's own `window.render(t)` + `window.grab()`, same Chrome launch as `render.mjs`), one `ubuntu-latest` job per
-film, runs 49126434069 (smoke) and 49128964422 (full), 2026-12-13.
+film. Runs 49126434069 (smoke), 49128964422 (full), 49139153675 (Chrome processes per runner), 49144889716,
+49171659109 and 49173611553 (WebGL rasterisers), 2026-12-13/14.
 
-- Runner [M]: 4 vCPU, 15.3-15.6 GiB RAM, no GPU. CPUs seen: AMD EPYC 9V74, AMD EPYC 7763, Intel Xeon 6975P-C, Intel
-  Xeon Platinum 8370C. WebGL: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader
-  driver)`. Peak RAM 2.1-7.0 GiB (train-robbery final the most).
+- Runner [M]: image `ubuntu-26.04` 20261129.15.1 (that is what `ubuntu-latest` is now), Google Chrome 158.0.8127.88,
+  4 vCPU, 15.3-15.6 GiB RAM, no GPU. CPUs seen: AMD EPYC 9V74, AMD EPYC 7763, Intel Xeon 6975P-C, Intel Xeon Platinum
+  8370C and 8573C. WebGL: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`. Peak
+  RAM with one Chrome 2.1-7.0 GiB (train-robbery final the most).
 - Seconds per frame [M] (one job each; the final at FULL `s=2&mb=6&mbmax=32&sh=.7`; no frame came near the 2 h cut):
 
 | film (CPU of the full run) | rough `s=.6&sm=2048` | mid `s=1` | mid2 `s=1.5&mb=4&mbmax=16` | final: light / mean / heavy frame (sub-frames) | final mean frame of the film [D] |
@@ -26,15 +30,72 @@ film, runs 49126434069 (smoke) and 49128964422 (full), 2026-12-13.
 | train-robbery, PR #90 (EPYC 7763) | 7.5 | 17.0 | 153.4 | 241.2 (6) / 358.0 (7) / 1517.1 (32) | 309.9 |
 
 - A final frame costs about **36-47 s per motion-blur sub-frame** on the episode films and ~105 s on the demo shot
-  (a full-screen close-up: SwiftShader is pixel-bound, where the T4 was draw-call-bound) [M]. The film's mean frame =
-  a linear fit over its three frames read at its mean sub-frame count (6.0 / 13.36 / 10.57 / 6.59) [D].
+  (a full-screen close-up: SwiftShader is pixel-bound) [M]. The film's mean frame = a linear fit over its three frames
+  read at its mean sub-frame count (6.0 / 13.36 / 10.57 / 6.59) [D].
+- Repeatable [M]: town-square frame 0 took 195.4 s in the full run and 194.3 s in run 49144889716 (both EPYC 9V74);
+  golden-spike frame 211 (11 sub-frames) took 564.6 s on an EPYC 7763 and 369.1 s on a Xeon 6975P-C, in line with the
+  CPU factors below.
 - **Runner CPUs differ up to 1.73x** [D]: the same rough and mid frames on two CPUs give 8370C/9V74 1.46 and 1.41,
   7763/9V74 1.29 and 1.25, 8370C/6975P-C 1.74 and 1.64, 7763/6975P-C 1.56 and 1.55. A chunk farm gets whatever CPU
   each job lands on, so the **planning case** scales every stage to the slowest CPU seen (Xeon 8370C, x1.435 vs EPYC 9V74).
-- Set-up per job: 0.5-0.6 min to the first render step (npm ci + engine install from `sz/pack`) [M]; page load 25-253 s;
-  each chunk also draws one extra frame at page load (`main.js` draws `?t=` before READY) [M].
+- Set-up per job: 0.5-0.6 min to the first render step (npm ci + engine install from `sz/pack`) [M]; page load 25-591 s
+  (the cold first frame, shader compile included); each chunk also draws that one extra frame at page load (`main.js`
+  draws `?t=` before READY) [M].
 - Queueing [M]: the bench jobs waited 5-24 min for a slot. The account's 20 concurrent jobs are shared by shorts-bot,
-  FlatFrameDocs and roblox-stories-bot; at 15:40 UTC the kit render farm held 12 jobs, plus 2 Makes and 3 Tickers.
+  FlatFrameDocs and roblox-stories-bot; at 15:40 UTC on 13 Dec the kit render farm held 12 jobs, plus 2 Makes and 3 Tickers.
+
+### More Chrome processes per runner: no gain [M]
+
+Run 49139153675, golden-spike frame 211 (11 sub-frames), EPYC 7763, the same FULL final frame in P parallel Chromes:
+
+| Chromes on one runner | s per frame (each) | throughput vs one | CPU busy | peak RAM GiB |
+|---|---|---|---|---|
+| 1 | 564.6 | 1.00x | 94 % | 4.98 |
+| 2 | 1140.4 / 1135.3 | 0.99x | 99 % | 9.56 |
+| 4 | 2362.8-2450.0 | 0.95x | 100 % | 15.49 (of 15.6) |
+
+One Chrome already keeps the 4 vCPUs 94 % busy: SwiftShader is CPU-bound and splits its raster over every core. The
+town-square job of the same run lost its runner during the P = 4 step ("The hosted runner lost communication with the
+server"): four Chromes fill the RAM. One Chrome per runner stays.
+
+### Other WebGL rasterisers (Mesa llvmpipe / lavapipe) [M]
+
+How to get them on the runner (headless Chrome 158, Mesa 26.2.4, LLVM 22.1.2): apt `mesa-vulkan-drivers`, env
+`VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json LP_NUM_THREADS=4`, Chrome flags `--no-sandbox
+--disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan
+--disable-vulkan-surface` → `ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)`
+(lavapipe). Without `--disable-vulkan-surface` there is no context. llvmpipe over GL works only headful under Xvfb
+(`--ozone-platform=x11 --use-gl=angle --use-angle=gl`). Run 49144889716 got no context at all: the harness dropped the
+Chrome flags (fixed in 3d367ff; about 6 idle runner-h).
+
+Run 49171659109, town-square frame 0 at FULL final on a Xeon Platinum 8573C: SwiftShader 214.2 s, lavapipe 43.6 s
+(4.9x), llvmpipe GL 54.7 s (3.9x). Lavapipe went on to the paired test.
+
+Run 49173611553, paired on the same runner (the same 5 FULL final frames per film, plus one rough and one mid frame):
+
+| film (CPU) | final frame SwiftShader → lavapipe, s | final speed-up | rough | mid | SSIM vs SwiftShader, lowest frame | pixels off > 24/255, worst frame |
+|---|---|---|---|---|---|---|
+| demo (EPYC 9V74) | 460-483 → 100-104 | 4.63x | 2.46x | 3.44x | 0.991 | 0.009 % |
+| golden-spike (EPYC 9V74) | 228-1040 → 54-240 | 4.14x | 1.93x | 2.70x | **0.970** | **12.0 %** |
+| town-square (Xeon 8573C) | 213-1269 → 44-258 | 4.78x | 2.28x | 3.45x | **0.988** | 0.030 % |
+| train-robbery (Xeon 8573C) | 206-1303 → 42-270 | 5.22x | 4.19x | 5.00x | **0.981** | **6.6 %** |
+
+Final speed-up = the film's 5 SwiftShader frame times over its 5 lavapipe ones. Peak RAM 3.9-5.4 GiB on lavapipe,
+3.6-7.1 GiB on SwiftShader. Lavapipe page load 29-133 s.
+
+**The picture changes, so lavapipe is not used.** The pass rules were written before the run
+(`C:\Users\Asus\shorts-bot-local\proof\2026-12-13_github1e\lavapipe_pass_criteria.md`, result appended there):
+SSIM ≥ 0.99 on every frame fails on three films. It is not a glitch but a different picture: the procedural sky clouds
+change shape (golden-spike frames 0 and 211, the train-robbery night cloud at frame 296), and motion-blur streak edges
+differ (golden-spike frame 123, up to 48/255). Everything else differs only in anti-aliasing and 8-bit rounding (p99
+6-9/255). Lavapipe matches SwiftShader byte for byte on no frame. Across runners it is byte-identical only within one
+CPU model: town-square frame 0 is 553ece7dedc86dfc on both EPYC 9V74 jobs and 566d309ef1948c63 on all three Xeon 8573C
+jobs (SSIM 0.99987 between them, max 7/255); SwiftShader gives the same bytes on both CPUs (f687785d99dec2f7). Likely
+cause, not isolated: the sky noise hashes with `fract(sin(dot(p, ...)) * 43758.5453)` (`world/sky_desert.js:53`), and
+each rasteriser computes `sin` of large arguments differently. SwiftShader stays for every stage, so the hook, rough,
+mid and final the director sees are the same picture.
+
+For the record only, not adopted [D]: a heavy final pass on lavapipe would be about 38-56 runner-h (159-230 / 4.14).
 
 ## Capacity per 45 s video (1350 frames)
 
@@ -51,44 +112,72 @@ render [A]; at most 15 of the 20 concurrent jobs; jobs of ≤ 6 h incl. 3 min se
 | light (train-robbery-like), every stage on GitHub | 317.3 | 29.2 | 0 |
 | heavy, final rendered once (its fix re-renders only changed shots) | 294.4 | 26.6 | 0 |
 | light, final rendered once | 181.6 | 19.1 | 1 |
-| heavy, **rough + mid only** on GitHub | 28.5 | 5.9 | 12 |
-| light, **rough + mid only** on GitHub | 24.0 | 5.6 | 15 |
+| heavy, **hook + rough + mid** on GitHub | 64.3 | 10.3 | 5 |
+| light, **hook + rough + mid** on GitHub | 45.9 | 9.1 | 7 |
+| heavy, rough + mid only | 28.5 | 5.9 | 12 |
 
 As measured (each film on the CPU it got) the heavy video needs 363.3 runner-h and 32.2 h of wall with every stage on
 GitHub, and 204.7 runner-h / 20.6 h with the final rendered once: one heavy a day at best, never two (2 x 204.7 = 409 >
-360 runner-h), and the slowest runner breaks even that one.
+360 runner-h), and the slowest runner breaks even that one. A light video with the final rendered once is 161.4
+runner-h / 17.8 h as measured (2 a day) and 181.6 / 19.1 h in the planning case (1 a day). Hook + rough + mid of a heavy
+video: 46.1 runner-h / 9.1 h as measured, 64.3 / 10.3 h planning.
 
 ## What GitHub can do per day
 
-- **Rough + mid for every video**: 18-42 runner-h and 5-7 h wall per 45 s video (two renders each, director checks
-  included) → 8-20 videos a day of room; 2 a day use 15-23 % of the 360 runner-h. Mid at the skill's cheaper-path
-  quality (`s=1.5&mb=4&mbmax=16`) costs 7-17x `s=1` and does not pay on a runner.
+- **Hook (Gate B) + rough + mid for every video**: 41-80 runner-h and 9-11 h wall per 45 s video (two renders each,
+  director checks included) → 4-8 videos a day of room; 2 heavy a day use 26-36 % of the 360 runner-h.
+- **Rough + mid only**: 18-42 runner-h and 5-7 h wall → 8-20 videos a day. Mid at the skill's cheaper-path quality
+  (`s=1.5&mb=4&mbmax=16`) costs 7-17x `s=1` and does not pay on a runner.
 - **A whole light video** (≈ 6.6 sub-frames per frame, like train-robbery) only if the final renders once and its fix
-  re-renders only the changed shots: 1 a day, 19 h wall in the planning case, ~50 % of the day's slots.
-- **Hook and final of a heavy video: no**: the 3 s hook alone is 25-42 runner-h (two renders), the heavy final
-  159-230 runner-h per pass (as measured / planning case).
+  re-renders only the changed shots: 1 a day in the planning case (19 h wall, ~50 % of the day's slots).
+- **The final of a heavy video: no**: 159-230 runner-h per pass (as measured / planning case).
+
+## The owner's CPU-only fast-render ideas: do they help?
+
+**Answer: only one idea cuts real time, the rasteriser swap (4.1-5.2x on a final frame), and it changes the picture, so
+no. The rest save under 3 % each or were not measured.** The master prompt itself is not on disk; this answers the idea
+list as relayed (the same 8 ideas the 14 Dec free-render research session was given). Rule kept: no quality cut;
+byte-identical, or checked against the SwiftShader frame.
+
+| idea | status | cuts runner time? | evidence |
+|---|---|---|---|
+| backend bake-off (SwiftShader / lavapipe / llvmpipe) | measured | yes, 4.1-5.2x final, 1.9-5.0x rough/mid, **but the picture changes: not used** | "Other WebGL rasterisers" above |
+| more Chrome per runner | measured | no | 0.99x with 2, 0.95x with 4; 4 fill the RAM and can lose the runner [M] |
+| persistent browser, compile once + warm-up | bounded from measured numbers | ≤ 3 %, and already done | `render.mjs` keeps one browser per chunk; the page load (cold frame + shader compile) is 25-591 s once per chunk, ≤ 3 % of a 6 h chunk [M/D] |
+| raw pixels to ffmpeg instead of screenshots/PNG | bounded from measured numbers | < 0.02 % for the transfer | the engine already reads its own canvas (`grab()`), not a page screenshot; transfer 0.01-0.04 s of a 195-1517 s frame [M]; the JPEG encode inside `grab()` was not timed |
+| lossless intermediate (libx264rgb / FFV1) | not measured | not a speed item | drops one lossy JPEG generation: a quality item for the final encode; changes output bytes [A] |
+| sharding with a seam check | derived | wall time only | already how the farm works (chunks); runner-hours per video stay the same; the seam check is a QC step worth keeping |
+| pinned runner image | measured (image drift) | not a speed item | `ubuntu-latest` already moved to `ubuntu-26.04` (Chrome 158, Mesa 26.2.4) [M]; pin the bot's render jobs to the image that was measured |
+| hash-identical changes only | rule | - | kept; the rasteriser swap is the one idea that breaks it |
+
+The time sits in the rasteriser: a FULL final sub-frame is 36-47 s of SwiftShader work at 94 % CPU [M], and JS,
+page load, transfer and encode are each under a few percent. Only fewer pixels or sub-frames (a quality cut, not
+allowed) or a faster rasteriser with the same picture can cut it, and the one faster rasteriser on offer does not
+give the same picture.
 
 ## Consequences
 
-- Host order: rough and mid → GitHub (free, no GPU); hook (Gate B) and final → Modal T4 through `render_hosts`
-  (golden-spike 8.02 s/frame per T4, USD 2.63 per heavy 45 s final, 1c) → Vast.ai once Modal's credits run out (1d).
-- Money (for 1d): 2 heavy a day with the hook (≈ USD 0.20 a render: 90 frames x 8.02 s + 110 s start on one T4 [D]) and the final on Modal ≈ USD 340 a month with a
-  full fix re-render of the final, ≈ USD 180 with a single pass [D] — far above Modal's ~USD 24 of usable free credit
-  and the ₹4,000 (≈ USD 44 at ₹90) monthly cap. 2 heavy a day at full final need a GPU host about 4-8x cheaper per frame
-  than Modal's T4, or partial fix re-renders; 1d measures Vast.ai against this.
-- The cheap stages need a `github` backend for the whole-film rough and mid renders (chunks as matrix jobs, frames as
-  artifacts, concat): next step for the prompt that wires SZ into the Make (3rd prompt). Rough and mid frames (6-35 s)
-  render fine through `render.mjs` as shipped; a final or mid2 frame on a runner (150-1500 s) would hit Puppeteer's
-  180 s protocol timeout inside `render.mjs` (default `protocolTimeout` 180 000 ms in puppeteer-core 24.43.1).
+- Rough, mid and the Gate B hook can run on GitHub: they need a `github` backend for whole-film renders (chunks as
+  matrix jobs, frames as artifacts, concat), next step for the prompt that wires SZ into the Make. Rough and mid frames
+  (6-35 s) render fine through `render.mjs` as shipped; a hook or final frame on a runner (195-1517 s) would hit
+  Puppeteer's 180 s protocol timeout inside `render.mjs` (default `protocolTimeout` 180 000 ms in puppeteer-core
+  24.43.1), so the hook needs the timeout lifted in our wrapper (the pack stays unedited).
+- Every stage keeps SwiftShader (`render.mjs` as shipped picks it on a runner), so the director checks the same
+  picture at every stage; pin the render jobs' runner image so Chrome and the rasteriser do not drift under them.
+- The final has no free host that does 2 heavy a day at full quality. Paid hosts: not checked in this prompt; the
+  owner will ask. `render_hosts` keeps its current final host until then.
 - The 15 slots assume the kit render farm (12 jobs at 15:40 UTC) retires when SZ replaces the kit pipeline. Until then
   ~5 slots are free: rough + mid of a heavy 45 s video still fit in a day on 5 slots (28.5 runner-h ≈ 6 h + checks) [D].
 - Terms: GitHub's Actions terms forbid "Any activity that places a burden on our servers, where that burden is
   disproportionate to the benefits provided to users" and say "excessive usage may result in the restriction of access to
   GitHub-hosted runners from your account" (docs.github.com, Terms for Additional Products and Features, Actions,
   effective 2026-08-27). Hundreds of runner-hours of rendering a day on one account is the kind of use that clause
-  covers; rough and mid (~50 runner-h a day for 2 videos) are a small, steady load.
+  covers; hook + rough + mid (~90-130 runner-h a day for 2 videos) is a smaller, steady load. The 14 Dec free-render
+  research (`proof/2026-12-14_free-render-research/REPORT.md`) flags a further clause for the owner.
 
 ## Not measured
 
-- More than one Chrome per runner (RAM allows ~2; SwiftShader already uses the 4 vCPUs, so little gain is expected) [A].
 - The real hook length and the real fix re-render share of a gated episode (sz/ours/ESTIMATE.md [A] values used).
+- JPEG encode time inside `grab()` on its own.
+- Lavapipe across CPU models on a cloud-heavy frame (only town-square frame 0 was compared); not needed now that it is not used.
+- Which rasteriser matches a real GPU render of the same frame (both CPU rasterisers were only compared with each other).
