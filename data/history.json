@@ -6869,6 +6869,32 @@
       "tag": "vid-20261215-062036-en-the-nickel-that-costs-more-t",
       "status": "queued",
       "created": "2026-12-15T07:27+05:30"
+    },
+    {
+      "id": "20261215-072922-en-airline-overbooking-and-gate",
+      "title": "The Airline That Bids Against Itself",
+      "topic": "Airline overbooking and gate auctions",
+      "canonical_en": "How do airlines use a rising-price auction to get volunteers off overbooked flights?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "An airline sold the same seat twice on purpose.",
+      "duration": 61.03,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "tag": "vid-20261215-072922-en-airline-overbooking-and-gate",
+      "status": "queued",
+      "created": "2026-12-15T09:17+05:30"
     }
   ],
   "version": 2,

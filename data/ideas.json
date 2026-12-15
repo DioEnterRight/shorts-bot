@@ -3459,6 +3459,24 @@
       "video_id": "20261215-062036-en-the-nickel-that-costs-more-t",
       "status": "produced",
       "created": "2026-12-15T07:27+05:30"
+    },
+    {
+      "canonical_en": "How do airlines use a rising-price auction to get volunteers off overbooked flights?",
+      "question": "How does an airline get you to give up your seat on purpose?",
+      "hook": "An airline sold the same seat twice on purpose.",
+      "angle": "Shows overbooking as a math bet on no-shows. The gate bump is an auction in which the offer climbs until someone says yes.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-072922-en-airline-overbooking-and-gate",
+      "status": "produced",
+      "created": "2026-12-15T09:17+05:30"
     }
   ],
   "backlog": [
@@ -4408,6 +4426,43 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "Why is US money green? The ink was chosen in the 1860s to resist counterfeiting.",
+      "title": "Why Money Became Green",
+      "question": "Why is American money green?",
+      "hook": "Money turned green because crooks couldn't copy the color.",
+      "angle": "Links Civil War era counterfeiting to the green ink and the nickname greenback, and shows early photography as the forger's tool.",
+      "why_care": "It's a detail in your wallet with a good reason behind it.",
+      "payoff": "That's why every dollar you hold is green.",
+      "visual_moments": [
+        "a forger's camera in a dim workshop flashing at a note",
+        "a printing press pouring green ink over a bill",
+        "a crowd calling a bill a greenback"
+      ],
+      "fact_status": "disputed",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Odd Numbers Explained",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen. Counterfeiting in the Civil War era is documented. The green ink's chemical-resistance and photography reasons are commonly cited, so say 'the usual story says' and flag the uncertainty.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 7,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-15T09:17+05:30"
     }
   ]
 }
