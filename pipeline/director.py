@@ -725,6 +725,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["blind"] = True
     if packet.get("work") == "free":
         core["work"] = "free"
+    if packet.get("notes"):   # which notes block (blocking) decides the verdict: another rule, another judging
+        core["notes"] = packet["notes"]
     core["files"] = [Path(f).name for f in packet.get("files") or []]
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]

@@ -23,7 +23,7 @@ function canvasTex(text) {   // canvas weave, dirt at the bottom, two seams, the
   const gr = c.createLinearGradient(0, 512, 0, 0); gr.addColorStop(0, 'rgba(70,55,35,.45)'); gr.addColorStop(.25, 'rgba(70,55,35,0)'); c.fillStyle = gr; c.fillRect(0, 0, 1024, 512);
   c.strokeStyle = 'rgba(90,76,52,.32)'; c.lineWidth = 3; c.setLineDash([10, 8]); for (const x of [4, 512]) { c.beginPath(); c.moveTo(x, 20); c.lineTo(x, 500); c.stroke(); }
   c.setLineDash([]); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 96px Arial, Helvetica, sans-serif';
-  if (text) for (const x of [256, 768]) { c.fillStyle = 'rgba(28,28,30,.82)'; c.fillText(text, x, 250); for (let i = 0; i < 30; i++) { c.fillStyle = 'rgba(216,207,182,.5)'; c.fillRect(x - 100 + hash(i + x) * 200, 215 + hash(i * 2 + x) * 70, 5, 3); } }   // worn stencil
+  if (text) for (const x of [256, 768]) { c.fillStyle = 'rgba(28,28,30,.82)'; c.fillText(text, x, 250); for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(216,207,182,${.06 + hash(i + 5) * .1})`; c.fillRect(x - 115 + hash(i + x) * 200, 200 + hash(i * 2 + x) * 100, 18 + hash(i * 3 + x) * 30, 1.5); } }   // the ink a little thinner along the weave: no dots
   return Lt.tex(cv, { repeat: true });
 }
 
@@ -64,7 +64,8 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
           const nx = v[1] * t[2] - v[2] * t[1], ny = v[2] * t[0] - v[0] * t[2], nz = v[0] * t[1] - v[1] * t[0], l = Math.hypot(nx, ny, nz) || 1; if (u < .02) N.setXYZ(i, 0, -1, 0); else N.setXYZ(i, nx / l, ny / l, nz / l); } }
       P.needsUpdate = N.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); if (g.boundsTree) g.boundsTree.refit(); } };
   // the gathered folds that fill the tied neck (looking down the ruffle there is cloth, not a tube into the bag); they open out with the first pull on the cord
-  const folds = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, PI * 2, 0, PI / 2).scale(1, .35, 1), M.paint('#a99a78', { rough: 1, coat: 0 })); folds.name = 'neck folds'; folds.position.y = .565; inner.add(folds);
+  const folds = new THREE.Mesh(new THREE.SphereGeometry(1, SEG, 6, 0, PI * 2, 0, PI / 2), M.paint('#a99a78', { rough: 1, coat: 0 })); folds.name = 'neck folds'; inner.add(folds);
+  { const P = folds.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), s = Math.hypot(x, z) * .97, p = at(.82, Math.atan2(z, x), 0); P.setXYZ(i, p[0] * s, .566 + y * .009, p[2] * s); } folds.geometry.computeVertexNormals(); }   // its rim follows the pleats of the neck, just inside the cloth
   // ── inside: bundles of registered packets, standing in the bag; all of them below the tied shoulders, so nothing is hidden to shut it ──
   const paper = ['#e9e2cf', '#b98d56', '#dcd3bb', '#c49a63', '#efe9da', '#a97f4b', '#e2d8c0'], string = M.paint('#7a5a34', { rough: .9, coat: 0 }), wax = M.paint('#8f2418', { rough: .4, coat: .4 });
   const bed = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, PI * 2, 0, PI / 2).scale(.185, .05, .14).translate(0, .2, 0), M.paint('#b79a6a', { rough: .95, coat: 0 })); bed.name = 'packets below'; inner.add(bed);
@@ -79,7 +80,7 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
   put(new THREE.SphereGeometry(.012, 12, 8), cord); put(G.tube([[0, 0, .004], [.011, -.03, .006], [.014, -.062, .006]], .0035, 6), cord); put(G.tube([[0, 0, .004], [-.014, -.02, .006], [-.02, -.036, .006]], .0035, 6), cord);
   put(new THREE.CylinderGeometry(.016, .016, .008, 18).rotateX(PI / 2).translate(.014, -.074, .006), lead); { const t = put(G.rbox(.044, .062, .003, .004).translate(0, -.031, 0), brass); t.position.set(-.02, -.032, .006); t.rotation.z = -.18; }
   const st = { mouth: -1 };
-  const set = (p = {}) => { if (p.mouth != null) { const k = Math.max(0, Math.min(1, p.mouth)); if (k !== st.mouth) { st.mouth = k; shape(k); folds.scale.setScalar(Math.max(1e-4, .0265 * (1 - k * 7)));
+  const set = (p = {}) => { if (p.mouth != null) { const k = Math.max(0, Math.min(1, p.mouth)); if (k !== st.mouth) { st.mouth = k; shape(k); const f = Math.max(1e-4, 1 - k * 7); folds.scale.set(f, 1, f);
       turns.forEach((t, i) => { const u = (TIE - .25 + i * .42) / 12, pts = []; for (let j = 0; j < 28; j++) { const a = j / 28 * PI * 2, [x, y, z] = at(u, a, k), l = Math.hypot(x, z), f = (l + .0035) / l; pts.push(new THREE.Vector3(x * f, y + k * .012 * Math.sin(a * 2 + i * 2), z * f)); }
         t.geometry.dispose(); t.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 56, .0048, 6, true); });
       const [, y, z] = at((TIE - .1) / 12, PI / 2, k), [, y2, z2] = at((TIE - 2.3) / 12, PI / 2, k); hang.position.set(0, y, z + .009); hang.rotation.x = -Math.atan2(z2 - z, y - y2); } }

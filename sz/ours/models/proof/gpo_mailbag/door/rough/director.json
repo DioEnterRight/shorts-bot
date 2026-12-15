@@ -1,0 +1,54 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "rough",
+ "module_sha": "50fdb29682ad7297",
+ "film_sha": "51da1a038cb49423",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "50fdb29682ad7297+51da1a038cb49423+rough",
+  "sight": "6838",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 0.20 s the neck is a shut, gathered cloth column with a frilled top. By 1.60 s it flares. At 2.60 s the mouth is wider and the frill opens into a cup. At 3.40 s it is a full round mouth, and by 4.40, 6.00 and 8.20 s the camera is looking down into it. The mouth widens by its cloth and the tie cord opens with it. Nothing slides, shrinks or vanishes.",
+   "2": "Yes. I see a cream lining with a stitched hem, then a floor of cloth at depth. Resting on it are 3 white parcels tied with brown string crosses and 3 brown-paper parcels with string and red wax seals. They sit at different depths and have their own shapes. It is not an empty shell, a flat picture or a black hole.",
+   "3": "No gap, hole or see-through wall is visible. The rim has a rolled thickness, the lining shows its inner side, and the parcels sit inside the walls without poking through. The tie cord stays on the outside of the neck while it opens. The hanging tag and washer stay attached.",
+   "4": "Yes. The opening is bright and sharp, and the parcels read clearly from 4.40 s on. At 3.40 s only the tops of the parcels show, because of the camera angle. That is acceptable.",
+   "5": "Ours is as well made as the PACK money_bag. It has a rolled rim, stitched seam lines, a woven texture, a lettered GPO print with dotted stencil edges, a tag, a cord and real contents. Ours is plainer and paler, with a softer silhouette and less exaggerated bevels than the chunky PACK bag. Nothing in it is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.00-8.20 s",
+    "what": "The hanging paper tag and washer cover the left part of the G of 'GPO' once the camera is close.",
+    "fix": "Optional: move the tag a little round the neck so the G stays readable."
+   },
+   {
+    "severity": "note",
+    "time": "0.20-8.20 s",
+    "what": "The bag is pale cream on a cream and white kitchen test set, so it is lower in contrast than the look_pack frames. The tag colour and the GPO emblem are [A] in the facts.",
+    "fix": "None needed. In the film, place it against a darker or more saturated background."
+   },
+   {
+    "severity": "note",
+    "time": "3.40 s",
+    "what": "The parcels sit low, so the bag looks about half full when open.",
+    "fix": "Optional: raise the parcel pile a little, or add more parcels."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.20.jpg",
+  "t1.60.jpg",
+  "t2.60.jpg",
+  "t3.40.jpg",
+  "t4.40.jpg",
+  "t6.00.jpg",
+  "t8.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

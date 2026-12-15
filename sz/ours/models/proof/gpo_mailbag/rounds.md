@@ -71,3 +71,7 @@ narrow side); fixed before r1.
 - Spec check ok: 0.591 x 0.836 x 0.459 m, 14,862 triangles. opencheck pass (the planted empty and stuck fail). Fixture modes
   mailbag, mailbagleft, mailbagright pass stagecheck: one fist round the neck, one hand on the belly, both seen at take, carry,
   pass and set-down; the planted mailbagin fails.
+## r12 (the director's door test, rough: model_lib.py round: t0-t7)
+- defects (the judge, twice, as a note; seen on the sheet too): the worn spots in the 'GPO' stencil read as rivets or stitching.
+- changed: thin streaks of lighter ink along the weave instead of 5 x 3 pixel spots. Seen on this sheet (t4): the folds filling the
+  tied neck poked through its pleats as a row of brown dashes (since r10): their rim now follows the pleats. Spec check ok.

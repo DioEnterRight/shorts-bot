@@ -1,0 +1,54 @@
+{
+ "id": "br_handlamp",
+ "stage": "rough",
+ "module_sha": "4f1503b6d8375447",
+ "film_sha": "51da1a038cb49423",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f1503b6d8375447+51da1a038cb49423+rough",
+  "sight": "1105",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The door is shut at 0.20 s and 1.50 s. At 2.80 s it is ajar, hinged on the right edge. At 3.80 s it is open wider and the black hinge pins show. At 5.20, 6.60 and 8.20 s it is held open at about the same angle. It turns about the hinge: the leaf swings out and keeps its size. It does not slide, shrink or vanish. The lens side and handle stay put throughout.",
+   "2": "A real inside with parts at different depths: a curved red and green coloured glass screen behind the opening, a cream inner wall, a ring or cage band in front of the burner, a brass burner body with a side knob, a brass wick tube, a white wick and a teardrop flame with a glow. From 5.20 s the flame lights the red and green panels.",
+   "3": "No gap, hole or see-through wall that I could see. The opening is a clean cut with an inner rim. The body is solid when shut. At 6.60 s and 8.20 s a thin cream sliver shows above the glass, which is the inner wall and not a hole. The dark brown knob at the left of the burner is cut off by the window frame at 5.20 s. It reads as a wick-adjuster on the far side, so I treat it as a note.",
+   "4": "Yes. The opening faces the camera, is lit by the flame and in focus. The inside is not hidden by the door, which swings out to the right. The shut frames (0.20 s, 1.50 s) show the closed body and the bullseye lens.",
+   "5": "Ours looks better made than the PACK hand_lantern. It has a rolled base rim, a domed shoulder, a vented chimney cap, a brass-ringed lens, hinge pins, a latch tab and a detailed burner. The PACK model is a plain low-poly cage. Nothing in ours is clearly worse. The door leaf is a plain flat plate with no bevel or latch detail, which is a minor note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.20-8.20 s",
+    "what": "The dark brown knob beside the burner is partly hidden by the window frame and looks a little detached.",
+    "fix": "Optional: move it onto the burner side or make it clearly a wick-adjuster."
+   },
+   {
+    "severity": "note",
+    "time": "3.80-8.20 s",
+    "what": "The door leaf is a flat grey plate, plainer than the body.",
+    "fix": "Optional: add a rim or a curve matching the drum, and a latch."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts do not source the colours (grey-cream body, brass trim, red/green/white aspects). The 0.146 m by 0.35 m proportions look right, and the lamp reads as a British Railways three-aspect hand lamp.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.20.jpg",
+  "t1.50.jpg",
+  "t2.80.jpg",
+  "t3.80.jpg",
+  "t5.20.jpg",
+  "t6.60.jpg",
+  "t8.20.jpg",
+  "side_by_side.jpg"
+ ]
+}
