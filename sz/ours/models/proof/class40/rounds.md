@@ -74,3 +74,12 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
 - defects (the judge on the climb's crop g01, "gap"; the stills at full size show the fist on the bar): the grab rails ended exactly
   at the first hold, so no rail came out under the fist and it read as a hand beside the rail.
 - changed: the rails start 17 cm lower (y 0.99, fixed to the solebar) and pass visibly through the fist. Spec check ok.
+## r12 (the whole engine; model_lib.py round: t0-t3, t10-t13, t20-t24 + opencheck + walkcheck)
+- defects of r11 against the hard rule (MODEL_STANDARD.md section 0): only the cabs had an inside; the noses and the engine room were closed
+  boxes, the roof, sides and underframe were flat faces with lines on them, and only the four cab doors moved.
+- changed: five rooms (two noses, two cabs, the engine room with engine, generator, electrical compartment, boiler and bench) and 104 parts
+  on their pivots (doors, hatches, shutters, sliding windows, brake valves, controller, switches, pedals, handbrake, fans, bogies, wheels),
+  each with motion, limits and source. Parts with no source were taken out again (folding seats, desk cupboard, locker, panel lid).
+- seen on the 13 stills: both gangway doors, half and fully open cab door, desk and seats, fuses and contactors in the electrical compartment,
+  boiler with its burner door open, roof hatches up, shutters open, battery door down with the cells behind it. No empty shell, no flat door.
+- spec check ok: 237,370 triangles (budget 240,000 for five rooms).

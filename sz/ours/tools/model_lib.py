@@ -187,6 +187,9 @@ def side_by_side(mid: str) -> Path | None:
             raise SystemExit(out)
         shots += [(f"PACK {m}", f) for f in sorted(d.glob("t*.jpg"))]
     last = proof(mid) / f"r{director.last_round(mid)}"
+    newer = [d.name for d in proof(mid).glob("r[0-9]*") if int(d.name[1:]) > int(last.name[1:])]
+    if newer:   # rendered, but its defects are not written down: the sheet would show the older build
+        raise SystemExit(f"{', '.join(newer)} has no '## ' notes in {proof(mid) / 'rounds.md'}: write them first")
     shots += [("OURS", last / f"{n}.jpg") for n in mine]
     ims = [(t, Image.open(f).convert("RGB").resize((405, 720))) for t, f in shots]
     sheet = Image.new("RGB", (405 * len(ims), 750), "white")

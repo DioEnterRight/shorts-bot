@@ -1,0 +1,155 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "2d84880eaf60c85b",
+ "tool_sha": "e3c02eb1551391ef",
+ "ok": true,
+ "seconds": 9.6,
+ "worked": "5 of 5",
+ "starts": {
+  "back door": 2.3,
+  "filler cap": 5.5,
+  "wick winder": 4.3,
+  "aspect knob": 8,
+  "shade": 8
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "9.6 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "drum",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "looked into, 12 of 13 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "29 of 6615 rays meet the back of a face (lens tube \u00d729)"
+  },
+  {
+   "what": "back door",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.3,
+    3.2
+   ],
+   "box": [
+    [
+     -0.987,
+     -0.942,
+     -0.802,
+     -0.099
+    ],
+    [
+     -0.797,
+     -0.994,
+     -0.142,
+     -0.017
+    ]
+   ]
+  },
+  {
+   "what": "filler cap",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.5 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.5,
+    6.4
+   ],
+   "box": [
+    [
+     -0.64,
+     -0.336,
+     -0.36,
+     -0.14
+    ]
+   ]
+  },
+  {
+   "what": "wick winder",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.3,
+    5.2
+   ],
+   "box": [
+    [
+     -0.129,
+     -0.526,
+     0.163,
+     -0.244
+    ],
+    [
+     0.02,
+     -0.475,
+     0.398,
+     -0.111
+    ]
+   ]
+  },
+  {
+   "what": "aspect knob",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8,
+    8.9
+   ],
+   "box": [
+    [
+     -0.675,
+     0.641,
+     -0.415,
+     0.777
+    ],
+    [
+     -0.554,
+     0.525,
+     -0.362,
+     0.649
+    ]
+   ]
+  },
+  {
+   "what": "shade",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8,
+    8.9
+   ],
+   "box": [
+    [
+     -0.414,
+     -0.819,
+     0.449,
+     -0.36
+    ],
+    [
+     -0.585,
+     -0.82,
+     0.166,
+     -0.429
+    ]
+   ]
+  }
+ ]
+}

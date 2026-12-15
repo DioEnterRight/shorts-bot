@@ -75,3 +75,8 @@ narrow side); fixed before r1.
 - defects (the judge, twice, as a note; seen on the sheet too): the worn spots in the 'GPO' stencil read as rivets or stitching.
 - changed: thin streaks of lighter ink along the weave instead of 5 x 3 pixel spots. Seen on this sheet (t4): the folds filling the
   tied neck poked through its pleats as a row of brown dashes (since r10): their rim now follows the pleats. Spec check ok.
+## r13 (every opening part works; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects of r12 against the hard rule (MODEL_STANDARD.md section 0): only the mouth moved; the label was stuck to the cord.
+- changed: the label swings on its cord, both parts carry motion, limits and source. Seen on the 8 stills: shut neck with two turns of cord,
+  mouth opens to the folded rim, lining and tied packets inside, label and seal hang from the knot.
+- spec check ok: 0.591 x 0.836 x 0.459 m, 15,384 triangles, 2 parts at work.

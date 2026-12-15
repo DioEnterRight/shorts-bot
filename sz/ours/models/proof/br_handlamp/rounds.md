@@ -77,3 +77,10 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
 - defects: from far to the side the green pane's edge still shows as a thin line through the lens (right: the shade has three panes).
 - changed: a lens tube between glass and shade, a smooth flame that is gone when the lamp is out, the frame two-sided. Spec check
   ok: 0.218 x 0.459 x 0.19 m, 11,632 triangles. opencheck pass; the planted empty, centre, gap and stuck fail.
+## r10 (every opening part works; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects of r9 against the hard rule (MODEL_STANDARD.md section 0): only the door and the shade moved; the winder, the filler cap and the
+  knob that turns the shade were fixed or missing.
+- changed: winder, filler cap and shade knob each on a pivot with motion, limits and source. Seen on the 8 stills: door opens on its two
+  hinges, burner, winder and filler inside, red pane behind the lens, flame lit. At t4 the edge of the green pane shows left of the red
+  one: the shade really has three panes and the lens looks past the frame from the side; left as it is.
+- spec check ok: 0.218 x 0.459 x 0.19 m, 12,756 triangles, 5 parts at work.
