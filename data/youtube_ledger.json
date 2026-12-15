@@ -1153,6 +1153,12 @@
       "video_id": "CHPnYPdyz3g",
       "local_id": "20261215-091943-hi-parking-plot-business-near-w",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T11:55:03+00:00",
+      "video_id": "x22DWMDpeec",
+      "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1823,6 +1829,10 @@
     {
       "ts": "2026-12-15T09:19:03+00:00",
       "local_id": "20261215-091943-hi-parking-plot-business-near-w"
+    },
+    {
+      "ts": "2026-12-15T11:55:03+00:00",
+      "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835"
     }
   ],
   "attempts": [
@@ -2660,6 +2670,11 @@
       "ts": "2026-12-15T09:19:03+00:00",
       "local_id": "20261215-091943-hi-parking-plot-business-near-w",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T11:55:03+00:00",
+      "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2947,5 +2962,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T11:42:53+00:00"
+  "last_reconcile": "2026-12-15T11:55:03+00:00"
 }
