@@ -3531,6 +3531,24 @@
       "video_id": "20261215-145937-en-why-us-money-is-green",
       "status": "produced",
       "created": "2026-12-15T16:40+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys tailors' fabric cutting scrap by the kilo and sells it to pouffe and cushion makers as stuffing, netting ₹26,000",
+      "question": "दर्ज़ी की दुकान में बची कतरन आखिर जाती कहाँ है?",
+      "hook": "इस लड़की ने दर्ज़ी की कतरन से 40 दिन में ₹26,000 कमा लिए!",
+      "angle": "R1 with an exact kilogram trade. Garment scrap becomes filling for pouffes and cushions. 200 kg turned out unusable, so it counts as lost.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
+      "status": "produced",
+      "created": "2026-12-15T18:08+05:30"
     }
   ],
   "backlog": [
@@ -4061,73 +4079,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-13T22:15+05:30"
-    },
-    {
-      "canonical_en": "A 20-year-old buys tailors' fabric cutting scrap by the kilo and sells it to pouffe and cushion makers as stuffing, netting ₹26,000",
-      "title": "Katran Wali 🧵",
-      "question": "दर्ज़ी की दुकान में बची कतरन आखिर जाती कहाँ है?",
-      "hook": "इस लड़की ने दर्ज़ी की कतरन से 40 दिन में ₹26,000 कमा लिए!",
-      "angle": "R1 with an exact kilogram trade. Garment scrap becomes filling for pouffes and cushions. 200 kg turned out unusable, so it counts as lost.",
-      "why_care": "It makes you look at the bag of scrap in every tailor's corner.",
-      "payoff": "मॉडल: बचे टुकड़े, बड़ा हिसाब।",
-      "visual_moments": [
-        "Sacks of colourful scrap being weighed",
-        "Taunt bubble: 'चिंदियाँ बेचेगी?'",
-        "Cushion workshop stuffing its pillows"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "grahak",
-        "structure": "karz_season_galti",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 1600,
-            "unit": "kg",
-            "unit_price": 30,
-            "amount": 48000,
-            "seller": "hero",
-            "buyer": "pouffe, cushion and soft-toy makers"
-          },
-          {
-            "kind": "cost",
-            "amount": 18000,
-            "why": "buying 1,800 kg of scrap at ₹10 per kg"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "transport and sorting labour"
-          }
-        ],
-        "net": 26000,
-        "stock": {
-          "unit": "kg",
-          "total": 1800,
-          "lost": 200
-        },
-        "context": []
-      },
-      "research_basis": "Evergreen. Prices are rough estimates that need checking.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
