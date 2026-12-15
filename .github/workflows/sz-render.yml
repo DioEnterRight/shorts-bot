@@ -70,7 +70,7 @@ jobs:
           seen = {}
           for r in t['renders']:   # scene keys need the cached render's own rasteriser (2D canvases are rastered by it too)
               q, c, b = seen.get(r['film'], (r.get('q') or 's=2&mb=6&mbmax=32&sh=.7', False, 'swiftshader'))
-              if r.get('cache'): c, b = True, r['arm'].split('-')[0]
+              if r.get('cache'): q, c, b = r.get('q') or 's=2&mb=6&mbmax=32&sh=.7', True, r['arm'].split('-')[0]   # keys hold the query: the cached render's
               seen[r['film']] = (q, c, b)
           for f, (q, c, b) in seen.items(): print(f, q, 'census' if c else 'count', b)
           PY
