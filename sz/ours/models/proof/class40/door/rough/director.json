@@ -1,0 +1,88 @@
+{
+ "id": "class40",
+ "stage": "rough",
+ "module_sha": "580c8a7e701ed7f1",
+ "film_sha": "92132475ed8150ce",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:gap",
+   "what": "grip g01: a gap between the hand and the prop",
+   "where": "1.9 s handle cab1 Ra (grip, stoker L)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "g01 hand gap on rail Ra",
+   "where": "1.4-1.9 s, climb, stoker left hand",
+   "fix": "Place the grip on the rail's axis so the fist closes round the bar. Then re-run the hand crops."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "g01: the left fist on 'handle cab1 Ra' hangs about 25-40 px beside the rail. Air shows between the hand and the bar.",
+   "where": "1.9 s (also visible at 1.4 s)",
+   "fix": "Move the hand's grip point onto the rail's centreline at that height, so the fist wraps the bar. Slow the reach so it lands before the lean."
+  }
+ ],
+ "answer": {
+  "film_sha": "580c8a7e701ed7f1+92132475ed8150ce+rough",
+  "sight": "8447",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The door goes from shut (0.2 s) to a dark ajar leaf at 1.4 s, then a wide open leaf at 2.5 s. The leaf is a blue-grey slab that turns about its left hinge edge and shows its own small window. It does not slide, shrink or vanish. At 3.4 s it is swung back and the left hand rests on its edge. The right hand at 1.4-1.9 s is not on the pull handle: it is at the door edge, away from the rail (see g01).",
+   "2": "Yes, a real inside at several depths: ceiling lamp, cream walls, a rear bulkhead door with a window and a green view outside, a red fire extinguisher, a maroon pillar, two red bar-stool seats on pedestals, a desk with four brass gauges and a red-knobbed lever, a wooden plank floor, and a side window with hills.",
+   "3": "No gap, hole or see-through wall found, shut or moving. The hinge gap at 1.4 s shows a dark interior, which is plausible. At 2.5 s the open leaf and the frame meet cleanly.",
+   "4": "Yes. The opening and the inside are lit warm, sharp and unobstructed. The figure fills the doorway at 2.5-3.4 s but the interior stays readable.",
+   "5": "Ours is a different type (diesel against a steam PACK), so no type or colour comparison. Ours is a long, plain flat-sided body with thin panel lines and small window details. The PACK model has more bevels, trim and chunky detail. The cab interior is comparable and arguably richer. Our exterior is a bit flat in the side-by-side wide views. This is a note only."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "gap",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "1.9 s (also visible at 1.4 s)",
+    "what": "g01: the left fist on 'handle cab1 Ra' hangs about 25-40 px beside the rail. Air shows between the hand and the bar.",
+    "fix": "Move the hand's grip point onto the rail's centreline at that height, so the fist wraps the bar. Slow the reach so it lands before the lean."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "The exterior body is flat compared with the PACK model. The D326 number and the 1963 BR green with the small yellow panel are sourced or marked [A], and nothing in them is wrong.",
+    "fix": "Optional: add detail to the exterior panels."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "g01 hand gap on rail Ra",
+    "where": "1.4-1.9 s, climb, stoker left hand",
+    "fix": "Place the grip on the rail's axis so the fist closes round the bar. Then re-run the hand crops."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "g01: the left fist on 'handle cab1 Ra' hangs about 25-40 px beside the rail. Air shows between the hand and the bar.",
+    "where": "1.9 s (also visible at 1.4 s)",
+    "fix": "Move the hand's grip point onto the rail's centreline at that height, so the fist wraps the bar. Slow the reach so it lands before the lean."
+   }
+  ]
+ },
+ "files": [
+  "t0.20.jpg",
+  "t1.40.jpg",
+  "t2.50.jpg",
+  "t3.40.jpg",
+  "t4.60.jpg",
+  "t6.20.jpg",
+  "t8.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

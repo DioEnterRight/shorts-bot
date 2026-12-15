@@ -471,6 +471,9 @@ def worst(*verdicts: str) -> str:
 GRIP_REF = re.compile(r"\bg\d{2,}\b|\bgrip|\b\d+(?:\.\d+)?\s*s\b|\bhands?\b(?!\s*lamp)", re.IGNORECASE)
 
 
+NO_FIX = re.compile(r"^\s*(?:none|no (?:change|fix|action)|nothing)(?: (?:is )?(?:needed|required|necessary|to fix|to change))?\s*\.?\s*$", re.IGNORECASE)
+
+
 def blocking(f, step: str | None = None) -> bool:
     """A judge finding is blocking unless marked a note; a hand, grip or held-prop finding is ALWAYS blocking (the owner's hands
     rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand). Step "model" (a library model's
@@ -482,6 +485,8 @@ def blocking(f, step: str | None = None) -> bool:
     if str(f.get("severity", "blocking")).lower() != "note":
         return True
     if not HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"):
+        return False
+    if NO_FIX.match(str(f.get("fix", ""))):   # a note that says itself that nothing is to be changed names no fault
         return False
     if step == "no-hands":
         return False
@@ -725,8 +730,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["blind"] = True
     if packet.get("work") == "free":
         core["work"] = "free"
-    if packet.get("notes"):   # which notes block (blocking) decides the verdict: another rule, another judging
-        core["notes"] = packet["notes"]
+    if packet.get("notes"):   # the door-open test: which notes block (blocking) and what was asked decide the verdict: another rule or question, another judging
+        core["notes"], core["questions"] = packet["notes"], packet.get("questions")
     core["files"] = [Path(f).name for f in packet.get("files") or []]
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
@@ -1357,7 +1362,8 @@ SIDE_Q = ("side_by_side.jpg shows the engine's own closest model (labelled PACK)
 
 def door_questions(e: dict, stage: str) -> list[str]:
     what = {"rough": "half-size stills of the test film", "mid": "full-size stills and a strip every half second", "final": "the rendered film: strips at 4 frames a second and full frames"}[stage]
-    who = ("a figure climbs in: 1.3-1.9 s both hands on the grab rails, 2.2-2.8 s the right hand on the door's own pull handle (not the rail) pushing it in, then both rails again, "
+    who = ("a figure climbs in: 1.0-1.6 s both hands on the grab rails, then the left hand holds on while the right reaches for the door's own pull handle (not the rail) and pushes it in "
+           "(1.9-2.4 s), from 2.8 s both rails again, the fists running up them, "
            "8 s a hand on the brake lever; PACKET.grips holds the crops") if DOOR_PART.get(e["id"]) == "class40" else "it is opened by itself on purpose, to show the mechanism: no hand is expected"
     return [f"DOOR-OPEN TEST of one library model, stage {stage} ({what}); {who}. Does the part open, and does it turn about its hinge (a soft mouth: widen by its cloth), not slide, shrink or vanish?",
             "Open, is there a real inside (named things with their own shape at different depths), not an empty shell, a flat picture or a black hole? Name what you see inside.",

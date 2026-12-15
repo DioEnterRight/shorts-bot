@@ -32,13 +32,14 @@ export function boarding(G, cab, o = {}) {
   const onRail = (k, y) => ({ bar: { a: rail[k].a.clone(), b: rail[k].b.clone() }, p: rail[k].a.clone().setY(y), kind: 'grip', pole: Lv.clone().multiplyScalar(k === 'L' ? 1 : -1).addScaledVector(Y, -.7).addScaledVector(out, .3) });
   const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p, kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
 
-  // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it opens, swings out on an arc and closes again ──
+  // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it runs up the same rail, or opens, swings out on an arc and closes again ──
   const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.8, 4.3, () => onRail(holdK, g1 + .85), nameOf(holdK)]],
     [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.15, onPull, `cab door handle ${n}`], [2.5, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.5, 4.15, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
   const hand = (k, t) => { const L = H[k], u = (t - t0) / K; if (u <= .15) return A.REST;
     for (let i = 0; i < L.length; i++) { const [a, b, f] = L[i]; if (u >= a && u <= b) return f(t);
       const pb = i ? L[i - 1][1] : .15; if (u > pb && u < a) { const w = (u - pb) / (a - pb), B = f(T(a)), Bp = B.p.clone();
         if (!i) { const near = { grip: Bp.clone().addScaledVector(out, .1), kind: 'open', palmB: [1, 0, .2], pole: B.pole }; return w < .75 ? { mix: [A.REST, near, ss(w / .75)] } : { mix: [near, B, ss((w - .75) / .25)] }; }
+        if (L[i - 1][3] === L[i][3]) { const P = L[i - 1][2](T(pb)); return { ...B, p: P.p.clone().lerp(Bp, ss(w)) }; }   // the same rail, higher up: the fist stays round it and runs up the bar
         const P = L[i - 1][2](T(pb)), p = P.p.clone().lerp(Bp, ss(w)).addScaledVector(out, .1 * Math.sin(Math.PI * w)), mid = { grip: p, kind: 'open', palmB: [1, 0, .2], pole: B.pole };
         return w < .25 ? { mix: [P, mid, ss(w / .25)] } : w > .75 ? { mix: [mid, B, ss((w - .75) / .25)] } : mid; } }
     // letting go for good: the rail is outside the wall, the rest pose inside: the hand comes round the door post through the open doorway, never through the side

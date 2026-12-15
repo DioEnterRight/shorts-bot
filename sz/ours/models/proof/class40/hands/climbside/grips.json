@@ -1,0 +1,49 @@
+{
+ "mode": "climbside",
+ "stagecheck_pass": true,
+ "fixture": "door-test ready: episodes/door-test",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g00_t1.30.jpg",
+   "t": 1.3,
+   "prop": "handle cab1 Rb",
+   "moment": "grip",
+   "hands": "stoker R"
+  },
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g01_t2.20.jpg",
+   "t": 2.2,
+   "prop": "cab door handle 1R",
+   "moment": "grip",
+   "hands": "stoker R"
+  },
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g02_t3.10.jpg",
+   "t": 3.1,
+   "prop": "handle cab1 Rb",
+   "moment": "grip",
+   "hands": "stoker R"
+  },
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g03_t3.60.jpg",
+   "t": 3.6,
+   "prop": "handle cab1 Ra",
+   "moment": "grip",
+   "hands": "stoker L"
+  },
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g04_t4.10.jpg",
+   "t": 4.1,
+   "prop": "handle cab1 Rb",
+   "moment": "grip",
+   "hands": "stoker R"
+  },
+  {
+   "file": "sz/ours/models/proof/class40/hands/climbside/g05_t4.30.jpg",
+   "t": 4.3,
+   "prop": "handle cab1 Ra",
+   "moment": "grip",
+   "hands": "stoker L"
+  }
+ ]
+}

@@ -184,6 +184,9 @@ def test_a_hand_note_blocks_in_a_film_with_a_figure_and_not_in_one_without():
     note = {"severity": "note", "time": "2.50", "what": "the right hand is beside the grab rail", "fix": "put the fist round the rail"}
     assert director.blocking(note, "hands") and not director.blocking(note, "no-hands")
     assert director.blocking({**note, "severity": "blocking"}, "no-hands")
+    for fix, blocks in (("None needed.", False), ("No change needed", False), ("None", False), ("", True), ("None needed. Make sure the grip lands on the neck.", True), ("No gap: close the fist", True)):
+        assert director.blocking({**note, "fix": fix}) is blocks, fix   # every step: only a note that says nothing is to be changed is let go
+    assert director.blocking({**note, "severity": "blocking", "fix": "None needed."})
 
 
 def test_a_model_that_opens_nothing_has_no_opens_row(tmp_path, monkeypatch):

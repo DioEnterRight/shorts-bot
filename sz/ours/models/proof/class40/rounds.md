@@ -70,3 +70,7 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
   doors hinged at their rear edge (88 degrees inwards) with a pull, three steps and rails set out for the rig. First opencheck
   runs found the hinge knuckles in the rear pillar lining (fixed). Opencheck passes on all four doors; the planted faults
   (empty, centre, gap, stuck) fail. Spec check ok: 21.18 x 3.926 x 2.92 m, 138,178 triangles.
+## r11 (the director's door test, rough: model_lib.py round: t0-t3, t10-t13; opencheck)
+- defects (the judge on the climb's crop g01, "gap"; the stills at full size show the fist on the bar): the grab rails ended exactly
+  at the first hold, so no rail came out under the fist and it read as a hand beside the rail.
+- changed: the rails start 17 cm lower (y 0.99, fixed to the solebar) and pass visibly through the fist. Spec check ok.

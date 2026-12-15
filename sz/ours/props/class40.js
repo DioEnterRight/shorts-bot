@@ -33,7 +33,7 @@ const DOOR_X = 6.6, DOOR_W = .72, SIDE_X = 7.42;   // cab door (back of the cab)
 const SKIN = .06, BULK = 6.12, FLOOR = 1.24, HEAD = 3.22;   // side wall thickness, cab bulkhead face, cab floor top, top of the door opening
 const LEAF_W = .76, LEAF_T = .044, HX = DOOR_X - LEAF_W / 2, HZ = HW - SKIN - .002 - LEAF_T / 2, SWING = 88 * Math.PI / 180;   // the leaf laps the opening by 2 cm all round, behind the wall; hinge line at its rear edge
 const PULL = [1.5, 1.74];   // the door's pull, low on the leaf: a man on the second step reaches it [A]
-const STEPS = [.18, .53, .88], RAIL_DX = .46, RAIL_Z = HW + .074, RAIL_Y = [1.16, 2.72];   // step tops and grab rails, set out for the rig: .35 m rises, a rail it can reach from the ballast
+const STEPS = [.18, .53, .88], RAIL_DX = .46, RAIL_Z = HW + .074, RAIL_Y = [.99, 2.72];   // step tops and grab rails, set out for the rig: .35 m rises, a rail it can reach from the ballast
 const WS_T = 3.42, WS_B = NOSE_T + .04, WS_D = .28;   // windscreen: top, bottom, how far its foot stands out
 
 // nose profile (x, y) from the cab line out to the buffer beam; the centre section is a plain box section from -CAB_X to CAB_X

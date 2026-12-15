@@ -1,0 +1,563 @@
+{
+ "size": [
+  21.18,
+  3.926,
+  2.9213
+ ],
+ "min": [
+  -10.59,
+  -0.016,
+  -1.4607
+ ],
+ "max": [
+  10.59,
+  3.91,
+  1.4607
+ ],
+ "triangles": 138178,
+ "meshes": 189,
+ "names": [
+  "brake lever 1 arm",
+  "brake lever 1 base",
+  "brake lever 1 knob",
+  "brake lever 2 arm",
+  "brake lever 2 base",
+  "brake lever 2 knob",
+  "cab bulkhead 1",
+  "cab bulkhead 2",
+  "cab ceiling 1",
+  "cab ceiling 2",
+  "cab door glass 1L",
+  "cab door glass 1R",
+  "cab door glass 2L",
+  "cab door glass 2R",
+  "cab door handle 1L",
+  "cab door handle 1R",
+  "cab door handle 2L",
+  "cab door handle 2R",
+  "cab door hinges 1L",
+  "cab door hinges 1R",
+  "cab door hinges 2L",
+  "cab door hinges 2R",
+  "cab door inner pull 1L",
+  "cab door inner pull 1R",
+  "cab door inner pull 2L",
+  "cab door inner pull 2R",
+  "cab door lining 1L",
+  "cab door lining 1R",
+  "cab door lining 2L",
+  "cab door lining 2R",
+  "cab door plate 1L",
+  "cab door plate 1R",
+  "cab door plate 2L",
+  "cab door plate 2R",
+  "cab door skin 1L",
+  "cab door skin 1R",
+  "cab door skin 2L",
+  "cab door skin 2R",
+  "cab door trim 1L",
+  "cab door trim 1R",
+  "cab door trim 2L",
+  "cab door trim 2R",
+  "cab floor 1",
+  "cab floor 2",
+  "cab front wall 1",
+  "cab front wall 2",
+  "cab lamp 1",
+  "cab lamp 2",
+  "cab side window 1L",
+  "cab side window 1R",
+  "cab side window 2L",
+  "cab side window 2R",
+  "cab wall 1L",
+  "cab wall 1R",
+  "cab wall 2L",
+  "cab wall 2R",
+  "class 40 black",
+  "class 40 black fittings",
+  "class 40 body",
+  "class 40 bogie frames",
+  "class 40 brass",
+  "class 40 buffer heads",
+  "class 40 cab dado",
+  "class 40 green",
+  "class 40 grille backs",
+  "class 40 iron",
+  "class 40 nose 1",
+  "class 40 nose 2",
+  "class 40 parts",
+  "class 40 roof",
+  "class 40 roof trim",
+  "class 40 rubber",
+  "class 40 seams",
+  "dial 10",
+  "dial 11",
+  "dial 12",
+  "dial 13",
+  "dial 20",
+  "dial 21",
+  "dial 22",
+  "dial 23",
+  "dial rim 10",
+  "dial rim 11",
+  "dial rim 12",
+  "dial rim 13",
+  "dial rim 20",
+  "dial rim 21",
+  "dial rim 22",
+  "dial rim 23",
+  "driver's coat 1",
+  "driver's coat 2",
+  "driver's desk 1",
+  "driver's desk 2",
+  "driver's seat 1",
+  "driver's seat 2",
+  "engine-room door 1",
+  "engine-room door 2",
+  "engine-room panes",
+  "fire extinguisher 1",
+  "fire extinguisher 2",
+  "footrest 1",
+  "footrest 2",
+  "gangway pull 1L",
+  "gangway pull 1R",
+  "gangway pull 2L",
+  "gangway pull 2R",
+  "handbrake wheel 1",
+  "handbrake wheel 2",
+  "handle cab1 La",
+  "handle cab1 Lb",
+  "handle cab1 Ra",
+  "handle cab1 Rb",
+  "handle cab2 La",
+  "handle cab2 Lb",
+  "handle cab2 Ra",
+  "handle cab2 Rb",
+  "headcode 1L",
+  "headcode 1L frame",
+  "headcode 1R",
+  "headcode 1R frame",
+  "headcode 2L",
+  "headcode 2L frame",
+  "headcode 2R",
+  "headcode 2R frame",
+  "locker 1",
+  "locker 2",
+  "marker lamp 1L",
+  "marker lamp 1R",
+  "marker lamp 2L",
+  "marker lamp 2R",
+  "nose panel 1L",
+  "nose panel 1L frame",
+  "nose panel 1R",
+  "nose panel 1R frame",
+  "nose panel 2L",
+  "nose panel 2L frame",
+  "nose panel 2R",
+  "nose panel 2R frame",
+  "notice 1",
+  "notice 2",
+  "notice board 1",
+  "notice board 2",
+  "number 1L",
+  "number 1R",
+  "number 2L",
+  "number 2R",
+  "panel box 1",
+  "panel box 2",
+  "panel switches 1",
+  "panel switches 2",
+  "power lever 1 arm",
+  "power lever 1 base",
+  "power lever 1 knob",
+  "power lever 2 arm",
+  "power lever 2 base",
+  "power lever 2 knob",
+  "second man's seat 1",
+  "second man's seat 2",
+  "tea can 1",
+  "tea can 2",
+  "warning panel 1",
+  "warning panel 2",
+  "wheel centres",
+  "wheel discs",
+  "wheel tyres",
+  "windscreen 1",
+  "windscreen 2"
+ ],
+ "handles": [
+  {
+   "name": "cab door handle 1L",
+   "min": [
+    6.85,
+    1.47,
+    -1.3724
+   ],
+   "max": [
+    6.9,
+    1.77,
+    -1.307
+   ]
+  },
+  {
+   "name": "handle cab1 La",
+   "min": [
+    6.1248,
+    0.9546,
+    -1.4607
+   ],
+   "max": [
+    6.1552,
+    2.7554,
+    -1.365
+   ]
+  },
+  {
+   "name": "handle cab1 Lb",
+   "min": [
+    7.0448,
+    0.9546,
+    -1.4607
+   ],
+   "max": [
+    7.0752,
+    2.7554,
+    -1.365
+   ]
+  },
+  {
+   "name": "cab door handle 1R",
+   "min": [
+    6.85,
+    1.47,
+    1.307
+   ],
+   "max": [
+    6.9,
+    1.77,
+    1.3724
+   ]
+  },
+  {
+   "name": "handle cab1 Ra",
+   "min": [
+    6.1248,
+    0.9546,
+    1.365
+   ],
+   "max": [
+    6.1552,
+    2.7554,
+    1.4607
+   ]
+  },
+  {
+   "name": "handle cab1 Rb",
+   "min": [
+    7.0448,
+    0.9546,
+    1.365
+   ],
+   "max": [
+    7.0752,
+    2.7554,
+    1.4607
+   ]
+  },
+  {
+   "name": "cab door handle 2L",
+   "min": [
+    -6.9,
+    1.47,
+    -1.3724
+   ],
+   "max": [
+    -6.85,
+    1.77,
+    -1.307
+   ]
+  },
+  {
+   "name": "handle cab2 La",
+   "min": [
+    -7.0752,
+    0.9546,
+    -1.4607
+   ],
+   "max": [
+    -7.0448,
+    2.7554,
+    -1.365
+   ]
+  },
+  {
+   "name": "handle cab2 Lb",
+   "min": [
+    -6.1552,
+    0.9546,
+    -1.4607
+   ],
+   "max": [
+    -6.1248,
+    2.7554,
+    -1.365
+   ]
+  },
+  {
+   "name": "cab door handle 2R",
+   "min": [
+    -6.9,
+    1.47,
+    1.307
+   ],
+   "max": [
+    -6.85,
+    1.77,
+    1.3724
+   ]
+  },
+  {
+   "name": "handle cab2 Ra",
+   "min": [
+    -7.0752,
+    0.9546,
+    1.365
+   ],
+   "max": [
+    -7.0448,
+    2.7554,
+    1.4607
+   ]
+  },
+  {
+   "name": "handle cab2 Rb",
+   "min": [
+    -6.1552,
+    0.9546,
+    1.365
+   ],
+   "max": [
+    -6.1248,
+    2.7554,
+    1.4607
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "cab door handle 1L",
+   "part": "cab door handle 1L",
+   "kind": "handle",
+   "at": [
+    6.875,
+    1.62,
+    -1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab1 La",
+   "part": "handle cab1 La",
+   "kind": "handle",
+   "at": [
+    6.14,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab1 Lb",
+   "part": "handle cab1 Lb",
+   "kind": "handle",
+   "at": [
+    7.06,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 1R",
+   "part": "cab door handle 1R",
+   "kind": "handle",
+   "at": [
+    6.875,
+    1.62,
+    1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab1 Ra",
+   "part": "handle cab1 Ra",
+   "kind": "handle",
+   "at": [
+    6.14,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab1 Rb",
+   "part": "handle cab1 Rb",
+   "kind": "handle",
+   "at": [
+    7.06,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 2L",
+   "part": "cab door handle 2L",
+   "kind": "handle",
+   "at": [
+    -6.875,
+    1.62,
+    -1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab2 La",
+   "part": "handle cab2 La",
+   "kind": "handle",
+   "at": [
+    -7.06,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab2 Lb",
+   "part": "handle cab2 Lb",
+   "kind": "handle",
+   "at": [
+    -6.14,
+    1.95,
+    -1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "cab door handle 2R",
+   "part": "cab door handle 2R",
+   "kind": "handle",
+   "at": [
+    -6.875,
+    1.62,
+    1.36
+   ],
+   "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+  },
+  {
+   "name": "handle cab2 Ra",
+   "part": "handle cab2 Ra",
+   "kind": "handle",
+   "at": [
+    -7.06,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  },
+  {
+   "name": "handle cab2 Rb",
+   "part": "handle cab2 Rb",
+   "kind": "handle",
+   "at": [
+    -6.14,
+    1.95,
+    1.4440000000000002
+   ],
+   "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+  }
+ ],
+ "opens": [
+  {
+   "name": "cab door 1L",
+   "part": "cab door 1L",
+   "kind": "hinge",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "locker 1",
+    "tea can 1",
+    "power lever 1",
+    "brake lever 1",
+    "engine-room door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "cab wall 1R"
+   ]
+  },
+  {
+   "name": "cab door 1R",
+   "part": "cab door 1R",
+   "kind": "hinge",
+   "inside": [
+    "driver's seat 1",
+    "second man's seat 1",
+    "driver's desk 1",
+    "instrument panel 1",
+    "handbrake wheel 1",
+    "locker 1",
+    "tea can 1",
+    "power lever 1",
+    "brake lever 1",
+    "engine-room door 1",
+    "cab bulkhead 1",
+    "cab front wall 1",
+    "cab wall 1L"
+   ]
+  },
+  {
+   "name": "cab door 2L",
+   "part": "cab door 2L",
+   "kind": "hinge",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "locker 2",
+    "tea can 2",
+    "power lever 2",
+    "brake lever 2",
+    "engine-room door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "cab wall 2R"
+   ]
+  },
+  {
+   "name": "cab door 2R",
+   "part": "cab door 2R",
+   "kind": "hinge",
+   "inside": [
+    "driver's seat 2",
+    "second man's seat 2",
+    "driver's desk 2",
+    "instrument panel 2",
+    "handbrake wheel 2",
+    "locker 2",
+    "tea can 2",
+    "power lever 2",
+    "brake lever 2",
+    "engine-room door 2",
+    "cab bulkhead 2",
+    "cab front wall 2",
+    "cab wall 2L"
+   ]
+  }
+ ],
+ "spec": null
+}
