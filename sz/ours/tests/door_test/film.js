@@ -44,6 +44,7 @@ async function class40(ctx, bad) {
   ctx.setRange(.1, 4000);
   const { line, MD, C, X0, W } = await onTheLine(ctx), cab = C.cab[0];
   line.shadowAt(X0 + 6, { half: 13 });
+  ctx.scene.add(new THREE.HemisphereLight('#dfe9f2', '#b9ab92', 2.4));   // a soft fill: the green door turns into its own shade as it opens and must still read as green
   // the ground under the cab door: the first solid surface beside the steps
   const solid = []; ctx.scene.traverse(q => { if (!q.isMesh || q.isInstancedMesh || /^figure/.test(q.name)) return; for (let r = q; r; r = r.parent) if (r === C.group) return; solid.push(q); });
   const hit = new THREE.Raycaster(W(V(6.6, .5, 1.76)), V(0, -1, 0), 0, 3).intersectObjects(solid, false)[0], gy = hit ? hit.point.y : W(V(0, -L.RAIL_TOP, 0)).y;

@@ -1,0 +1,77 @@
+{
+ "id": "class40",
+ "stage": "rough",
+ "module_sha": "233902c1f5a2f8ac",
+ "film_sha": "b94aedef6ff7b22d",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The door leaf looks dark navy and possibly part-open before the push at 1.9 s. It is probably shadow, but at phone size it could read as the door opening by itself.",
+   "where": "1.4 s",
+   "fix": "Check that the door angle stays at 0 until the hand reaches the handle at about 1.9 s. If it is only shadow, lighten it so the door matches the green."
+  }
+ ],
+ "answer": {
+  "film_sha": "233902c1f5a2f8ac+b94aedef6ff7b22d+rough",
+  "sight": "3915",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cab door is shut at 0.2 s (green, pull handle and window visible). At 2.5 s it is open inwards, hinged on the left edge, with a dark leaf angled into the cab. At 3.4 s it is wide open. It turns about its hinge and does not slide, shrink or vanish. The hands match the brief: both on the grab rails at 1.3 s and 1.9 s, the right hand on the door's own pull handle at 2.2 s, both rails again from 3.1 s, and the right hand on the power lever at 8.0 s. One doubt: at 1.4 s the door leaf looks dark navy and part-open, before the 1.9-2.4 s push. I read this as shadow. If it really is ajar, the door opens before the hand reaches it, so the builder should confirm the door angle is 0 before 1.9 s.",
+   "2": "Yes, a real inside at several depths. Near: two red-brown swivel stools on black pedestals, a plank floor, and a ceiling lamp. Middle: the dark-green control desk with a four-dial gauge cluster, brass-topped levers and valves, a push-button panel, a red AWS-style indicator, a blue kettle, and a switch panel on the cream wall. Far: the rear engine-room door with a window and a green strip, and side windows showing trees and sky. It is not an empty shell or a black hole.",
+   "3": "No gap, hole, see-through wall or part passing through another is visible. The door frame is closed all round and the leaf stays inside the frame while it swings. The figure stands in the doorway at 3.4 s and sits on the stool at 4.6-8.2 s without clipping the seat back or the desk.",
+   "4": "Yes. The opening and the cab are warmly lit, in focus and unobstructed. The figure's head blocks part of the back wall at 3.4 s and 4.6 s, but the controls stay clear at 6.2 s and 8.2 s. D326 is readable on the body, which fits a 1963 UK diesel (BR green, Class 40 profile, split nose, radiator grille, and a plain body with no steam parts).",
+   "5": "Ours looks as well made as the PACK model. It has panel lines, door seams, drip rails, window frames with rubber seals, grab rails with standoffs, bogies, a radiator louvre, and a real cab interior with controls and wooden flooring. The PACK model is a glossy, rounder toy-style steam loco with bold brass trim. Ours is flatter and more matte, which suits a diesel. Nothing is clearly worse. As a note only, the full-length exterior shots in side_by_side.jpg look plain and low-detail at that distance."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.4 s",
+    "what": "The door leaf looks dark navy and possibly part-open before the push at 1.9 s. It is probably shadow, but at phone size it could read as the door opening by itself.",
+    "fix": "Check that the door angle stays at 0 until the hand reaches the handle at about 1.9 s. If it is only shadow, lighten it so the door matches the green."
+   },
+   {
+    "severity": "note",
+    "time": "3.4-4.6 s",
+    "what": "The figure's head covers the doorway and part of the back wall. This is a framing matter, not a model fault.",
+    "fix": "None needed for the model."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The window glass in the closed door at 0.2 s and 1.4 s shows a bright interior with a red light, which is fine. The nose and bogie detail is plain at distance. Detail beyond the facts is a note, not a fix.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The door leaf looks dark navy and possibly part-open before the push at 1.9 s. It is probably shadow, but at phone size it could read as the door opening by itself.",
+    "where": "1.4 s",
+    "fix": "Check that the door angle stays at 0 until the hand reaches the handle at about 1.9 s. If it is only shadow, lighten it so the door matches the green."
+   }
+  ]
+ },
+ "files": [
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t02.50.jpg",
+  "t03.40.jpg",
+  "t04.60.jpg",
+  "t06.20.jpg",
+  "t08.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

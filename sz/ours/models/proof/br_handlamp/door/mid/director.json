@@ -3,40 +3,17 @@
  "stage": "mid",
  "module_sha": "2d84880eaf60c85b",
  "film_sha": "1047a85ae6ed0fac",
- "verdict": "pass",
- "judge": "claude",
- "fixes": [],
- "answer": {
-  "film_sha": "2d84880eaf60c85b+1047a85ae6ed0fac+mid",
-  "sight": "8046",
-  "verdict": "pass",
-  "pass": true,
-  "answers": {
-   "1": "Yes. The back door turns about a vertical hinge on its left edge, with two black hinge barrels visible at 2.5-3.0 s. It swings out as a curved panel and reaches about 110 deg by 9.0-9.5 s. It does not slide, shrink or vanish. The aspect shade also rotates, so the red/green/clear sectors change between 4.4 s and 8.6 s.",
-   "2": "Yes, there is a real inside at several depths. Seen through the door: a curved coloured-glass shade (red, a green strip, a clear sector) with thin pillars, a ring rail, a flame on a white wick block, a brass conical wick tube, a toothed wick winder wheel with a dark pin, a small dark-capped filler cylinder, and a glowing brass oil reservoir. The back wall is open to the light, with no black hole.",
-   "3": "No gaps or passing-through that I can point at. The cream strip left of the red glass at 4.4-8.2 s is the clear sector of the shade, seen through the front lens. The door hinges sit flush on the drum edge, and the lens ring and the handle pivot knobs are attached.",
-   "4": "Yes. The flame and reservoir glow warmly, the red and green glass is bright and saturated, and the camera stays on the opening. The door edge at 6.0-7.0 s partly crowds the left of the frame but does not hide the inside.",
-   "5": "No part moves wrongly. The door and filler cap are hinged and swing. The wick winder is a wheel that turns about its axle. The aspect knob turns, and the shade rotates about the vertical axis. None of them slide. The aspect-knob pair is hard to read because the camera moves between the shut and open frames. The turn is visible only as the bar changing position. The filler-cap pair shows a dark disc shut and a bare opening open, which is fine.",
-   "6": "No hole, see-through wall, back of a face, floating part or part passing through another. The flame sits on its wick block, and the winder is mounted on the wick tube base. The flame is a plain opaque teardrop. That is a style choice, not a fault.",
-   "7": "Ours is at least as well made as the PACK lantern. It has bevelled shoulder and base rims, a seam line on the drum, a gold lens ring, a chimney with a vented cap, a door with hinges and a latch, and a real interior. Nothing is clearly worse. The only small weak spots are the faceted low-poly look on the brass reservoir and wick tube, and the flat unshaded colour on the glass shade."
-  },
-  "hands": {},
-  "findings": [
-   {
-    "severity": "note",
-    "time": "4.4-9.4 s",
-    "what": "The flame is an opaque flat-coloured teardrop and the glass shade is flat colour with no translucency. The reservoir and wick tube show visible facets.",
-    "fix": "Optional polish: a soft emissive halo on the flame, more segments on the brass parts."
-   },
-   {
-    "severity": "note",
-    "time": "motion_pairs, aspect knob",
-    "what": "The shut and open frames use different camera angles, so the 180 deg turn is hard to confirm by eye.",
-    "fix": "Optional: render the pair from a fixed camera."
-   }
-  ],
-  "fixes": []
- },
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:skipped",
+   "what": "the stage before it (rough) has no pass on this module and film",
+   "where": "proof/br_handlamp/door/mid",
+   "fix": "walk the stages in order"
+  }
+ ],
+ "answer": null,
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",

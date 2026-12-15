@@ -84,3 +84,6 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
   hinges, burner, winder and filler inside, red pane behind the lens, flame lit. At t4 the edge of the green pane shows left of the red
   one: the shade really has three panes and the lens looks past the frame from the side; left as it is.
 - spec check ok: 0.218 x 0.459 x 0.19 m, 12,756 triangles, 5 parts at work.
+## r11 (the director's door test on the shut/open pairs from one camera; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defect (the judge on the filler cap's pair): open, the cap swung out behind the edge of the doorway, so it looked as if it had vanished.
+- changed: its hinge sits on the burner's side; the open cap stands up beside the neck in full view. Spec check ok.

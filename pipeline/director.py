@@ -1389,7 +1389,7 @@ def walk_questions(e: dict, stage: str) -> list[str]:
     return [(f"FULL-MODEL WALK of one library model, stage {stage}: one camera goes through every room of the model and round the outside, and every door, lid, lever, switch, valve and wheel works by "
              "itself as the camera comes to it, on purpose: no hand and no figure is expected, and parts stay open behind the camera. The walk is cut into legs. A machine check has measured that the camera "
              "touches nothing. Is every room a real one (walls, floor, ceiling and things with their own shape), with no empty shell, no bare box and no black hole?"),
-            "PACKET.lines 'motions' lists how each part moves, how far and where that is known from (A = assumed). A machine check has measured every pivot and travel. In the sheet motion_pairs.jpg (walk_motion_pairs.jpg) each kind of part is shown shut (left) and at the end of its travel (right): is any of them wrong for the real type (a hinged thing that slides, a part that cannot move there)?",
+            "PACKET.lines 'motions' lists how each part moves, how far and where that is known from (A = assumed). A machine check has measured every pivot and travel. In the motion_pairs sheets each kind of part is shown twice from one camera, at rest (left) and moved (right): is any of them wrong for the real type (a hinged thing that slides, a part that cannot move there)?",
             "Is there any gap, hole, see-through wall, back of a face, flat picture that stands in for a part, floating part, or a part passing through another?", SIDE_Q]
 
 
@@ -1397,7 +1397,7 @@ def motions_text(opens: list[dict]) -> str:
     """One line per kind of part that works: 'cab door (x4): swing, 0-84 degrees, M'."""
     seen: dict[tuple, int] = {}
     for o in opens or []:
-        lim = " ".join(f"{v[0]}-{v[1]} {k}" for k, v in (o.get("limits") or {}).items())
+        lim = " ".join(f"{v[0]}-{v[1]} {k}" if isinstance(v, list) else f"{k}: no end" for k, v in (o.get("limits") or {}).items())
         key = (re.sub(r"\s+\d?[RLab]?$", "", str(o.get("name"))), str(o.get("motion")), lim, str(o.get("source")))
         seen[key] = seen.get(key, 0) + 1
     return "; ".join(f"{n}{f' (x{c})' if c > 1 else ''}: {m}, {lim}, {src}" for (n, m, lim, src), c in seen.items())

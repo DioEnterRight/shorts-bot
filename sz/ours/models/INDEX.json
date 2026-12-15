@@ -1020,17 +1020,33 @@
    "copy_for": "sz/ours/props/gpo_mailbag.js",
    "grips": [
     {
-     "kind": "round",
-     "name": "widest",
-     "gripUp": 0.091,
-     "note": "both hands low on its sides, .07 m (real) over the bottom where the full belly still is: track grip \"round\" with gripUp"
+     "kind": "neck",
+     "name": "neck",
+     "part": "handle",
+     "at": [
+      0,
+      0.67925,
+      0
+     ],
+     "note": "the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip \"neck\")"
+    },
+    {
+     "kind": "neck",
+     "name": "belly",
+     "part": "mail bag body",
+     "at": [
+      0,
+      0.29900000000000004,
+      0.22100000000000003
+     ],
+     "note": "the belly: the camera-side hand lies on it, toward the holder, and takes the weight"
     }
    ],
-   "poly": 6840,
+   "poly": 15636,
    "size_m": [
-    0.5939,
-    0.78,
-    0.4692
+    0.5905,
+    0.8364,
+    0.4591
    ],
    "target_m": [
     0.594,
@@ -1040,10 +1056,41 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/gpo_mailbag/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/gpo_mailbag.glb",
    "status": "built (8 rounds, hands 8/8 crops ok) but the director's pass is fix: not saved, never matched (MODELS.md section 4)",
    "facts": "[A] real size about 0.46 x 0.60 x 0.35 m full; 'GPO' until the Post Office became a corporation in 1969; 120 bags taken in the 1963 robbery (Wikipedia 'Great Train Robbery (1963)'). Lead bag seals from 1911, about 18 mm square (historydetector.com, read 2026-12-15): crimped on, so the seal itself does not open. [A] the gathered neck, the brass label on its cord, and how far they move. Carried by the gathered neck in one hand (a part named handle) with the other hand under the belly.",
-   "held": true
+   "held": true,
+   "sections": [
+    "inside the bag"
+   ],
+   "opens": [
+    {
+     "name": "mouth",
+     "part": "mail bag mouth",
+     "kind": "soft",
+     "motion": "gather",
+     "limits": {
+      "m": [
+       0.08,
+       0.26
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "brass label",
+     "part": "brass label",
+     "kind": "turn",
+     "motion": "flap",
+     "limits": {
+      "deg": [
+       0,
+       100.3
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "br_handlamp",
