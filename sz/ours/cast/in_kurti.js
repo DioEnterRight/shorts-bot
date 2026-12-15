@@ -1,7 +1,7 @@
 // cast/in_kurti.js (Cons & Coins): KURTI, a young woman in a kurti and jeans [pack SHOPPER / REPORTER: long hair, bell top]. CASUAL.
 // Turquoise printed kurti with a yoke, dark jeans, a yellow cotton dupatta round the neck with loose ends that flow behind (the one strong trait), a brown sling bag, long
-// open hair, small studs, tan sandals. Brown skin.
-import { OUT, GOLD, BRASS, BRASSD, TONE, inTone, sandals, blush, lashes, blob, nape, PARTED_LONG, ears, G_SLIM, area, edge, flowEnd, print, buti, strap, button, slit, lerp, clamp } from './in_kit.js';
+// open hair, small studs, tan slip-on shoes. Brown skin.
+import { OUT, GOLD, BRASS, BRASSD, TONE, inTone, slipOns, blush, lashes, blob, nape, PARTED_LONG, ears, G_SLIM, area, edge, flowEnd, print, buti, strap, button, slit, lerp, clamp } from './in_kit.js';
 const K = { t: '#1f9c98', tl: '#63cfc6', td: '#0b5050', y: '#f4c63d', yd: '#a87612', b: '#9a5a30', bl: '#c08350', bd: '#4c2812', w: '#fdf8ea', r: '#d2452f', h: '#231a1c', hl: '#6b5049' };
 const drape = p => .7 + .16 * (1 - Math.cos(clamp(p / 1.6, -1, 1) * Math.PI)) / 2;   // lower edge of the dupatta loop across the chest
 function kurtiCostume(B) {
@@ -25,7 +25,7 @@ const def = {
   G: { ...G_SLIM, BW: .18, TL: .6, th: .34, sh: .34, handL: .12, handW: .082 }, bodyW: 1.2, top: .78, flare: 1.2,
   face(c, E) { blush(c, TONE.brown); lashes(c, E); },
   extra(Hd, s) { flowEnd(Hd, s, { y0: -1.15, len: 1.95, w: .4, col: K.y, colD: K.yd, border: K.r, fringe: K.y, side: 1, seed: 2 }); },
-  costume: kurtiCostume, boot: sandals(TONE.brown, '#6a3a1c'),
+  costume: kurtiCostume, boot: slipOns('#b98249', '#5a3217'),
   EX: { calm: { open: .8, browA: 1, browY: .03, smile: .6, mw: .15 }, smile: { open: .72, browA: 1, smile: 1, mw: .21 }, angry: { open: .6, lidTilt: .7, browA: 1, browTilt: .8, browY: -.05, smile: -.6, mw: .13 } },
 };
 export const KURTI = inTone(def, TONE.brown, K.tl, .2);

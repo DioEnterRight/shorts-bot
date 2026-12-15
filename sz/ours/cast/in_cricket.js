@@ -1,7 +1,7 @@
 // cast/in_cricket.js (Cons & Coins): CRICKET_KID, a boy off to street cricket [pack KID: child proportions, striped tee, shorts]. CASUAL.
-// Sky-blue tee with plain orange side panels, navy shorts, a red cap worn back to front (the one strong trait), a bat carried on the back in a cloth loop, a red thread
+// Sky-blue tee with plain orange side panels, navy shorts, a red cap worn back to front (the one strong trait), a wooden bat upright on the back under a cloth loop, a red thread
 // bracelet (the cuff), worn white canvas shoes. Deep skin. Plain shirt: no team, no number, no lettering.
-import { OUT, TONE, inTone, sideHair, tufts, blush, G_KID, mkHat, area, wrap, LWH } from './in_kit.js';
+import { OUT, TONE, inTone, sideHair, tufts, blush, G_KID, mkHat, area, edge, wrap, clamp, LWH } from './in_kit.js';
 const R = { b: '#3f9fdc', bd: '#14507c', o: '#f28a2a', n: '#27335c', nd: '#111a38', c: '#cf3a34', cl: '#ea6d62', cd: '#7a1518', w: '#d8a868', wd: '#7a4f22', h: '#1e181a', hl: '#54474d' }, PI = Math.PI;
 // the pack's visor cap worn back to front: seams and button, the strap's opening over the forehead, the visor only from the side and from behind
 function capBack(c, A, F, h) {
@@ -22,18 +22,21 @@ function cricketCostume(B) {
   B.band(0, .25, R.n); B.vline(0, 0, .25, .011, R.nd); B.vline(PI, 0, .25, .01, R.nd); for (const sg of [-1, 1]) B.vline(sg * 1.57, 0, .24, .02, '#f4f1ea'); B.hline(.25, .011, OUT);   // shorts with a side stripe
   B.poly([[-.17, 1], [.17, 1], [0, .86]], TONE.deep.skin, OUT, .008); for (const sg of [-1, 1]) B.poly([[0, .845], [sg * .06, .85], [sg * .28, 1], [sg * .18, 1]], R.o, OUT, .006);       // V neck
   B.curve([[.1, .34], [.3, .37], [.48, .35]], .008, R.bd); B.curve([[-.5, .42], [-.3, .45], [-.12, .43]], .007, R.bd);
-  const p0 = PI - .5, p1 = PI + .42;   // the bat across his back: blade down, handle over the right shoulder
-  B.poly([[p0 - .34, .13], [p0 + .24, .07], [p1 + .0, .64], [p1 - .5, .69]], R.w, OUT, .012); B.curve([[p0, .1], [p0 + .25, .36], [p1 - .22, .66]], .008, R.wd);
-  B.poly([[p1 - .31, .68], [p1 - .15, .665], [p1 + .12, 1], [p1 - .04, 1]], '#2a2a30', OUT, .009); for (const v of [.74, .82, .9]) B.curve([[p1 - .27 + (v - .68) * .85, v], [p1 - .11 + (v - .68) * .85, v - .015]], .007, '#8b8b95');
-  const loop = [[-.95, .95], [-.3, .7], [.35, .45], [.95, .3]]; B.curve(loop, .034, OUT); B.curve(loop, .02, '#e9dcc0');                        // its cloth loop across the chest
+  // the bat upright on his back, blade down, under the cloth loop that runs round from the right shoulder to the left hip
+  B.poly([[PI - .34, .1], [PI + .34, .1], [PI + .4, .62], [PI + .16, .72], [PI - .16, .72], [PI - .4, .62]], R.w, OUT, .012); B.vline(PI, .12, .68, .009, R.wd);
+  B.poly([[PI - .13, .7], [PI + .13, .7], [PI + .16, .98], [PI - .16, .98]], R.c, OUT, .01); for (const v of [.77, .84, .91]) B.hline(v, .007, R.cd, PI - .13, PI + .13);
+  const loop = p => p < .95 ? .95 - .63 * (p + .95) / 1.9 : .32 + .63 * ((p - .95) / (2 * PI - 1.9)) ** 1.4;   // down across the chest, under the left arm, up the back over the blade
+  for (const [lw, col] of [[.036, OUT], [.021, '#e9dcc0']]) edge(B, -.95, 2 * PI - .95, loop, lw, col, 72);
 }
 const def = {
   name: 'cricket_kid', from: 'kid', casual: 1, base: R.b, hairCol: R.h, brow: R.h, browMin: 1, mouthY: -.5, stride: .6,
-  hat: mkHat({ e0: .56, h: .22, r0: 1.0, r1: .9, dome: .55, col: R.c, colD: R.cd, colL: R.cl, tilt: .1, k: .17 }, capBack),
-  hairBack(Hd) { if (Hd.back > .4 || Hd.fx > .3) return; Hd.frame(c => { c.save(); c.translate(-.72 + Hd.fx * .5, -1.06); c.rotate(.5); c.beginPath(); c.roundRect(-.085, -.05, .17, .82, .07); c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.stroke(); c.fillStyle = '#2f2f37'; c.fill();
-    c.strokeStyle = '#8b8b95'; c.lineWidth = .035; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-.08, .08 + i * .12); c.lineTo(.08, .03 + i * .12); c.stroke(); } c.restore(); }); },   // the bat's handle over the right shoulder
+  hat: mkHat({ e0: .64, h: .2, r0: .95, r1: .88, dome: .55, col: R.c, colD: R.cd, colL: R.cl, tilt: .1, k: .17 }, capBack),
   hair: sideHair(R.h, R.hl, { y0: -.2, k: .17 }), hairTop(Hd) { tufts(Hd, R.h, R.hl, .12); },
   G: { ...G_KID }, bodyW: 1.06, top: .86, flare: 1.02, face(c) { blush(c, TONE.deep); },
+  // from the side the blade stands out behind his back, edge on
+  extra(Hd) { const g = Hd.back > .6 ? 0 : clamp((Math.abs(Hd.fx) - .6) * 5); if (g < .05) return; const d = -Math.sign(Hd.fx), x = d * (.2 * 1.06 / .26 * .84); Hd.frame(c => { const w = .34 * g;
+    for (const [y0, y1, k, col] of [[-1.5, -.98, .6, R.c], [-2.45, -1.42, 1, R.w]]) { c.beginPath(); c.roundRect(d > 0 ? x : x - w * k, y0, w * k, y1 - y0, .05); c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); c.fillStyle = col; c.fill(); }
+    c.beginPath(); c.moveTo(x - d * .1, -1.95); c.lineTo(x + d * (w + .02), -1.95); c.lineWidth = .17; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .1; c.strokeStyle = '#e9dcc0'; c.stroke(); }); },
   costume: cricketCostume, boot: { col: '#f2eee4', sole: '#9b8f7a', lace: '#8a5a3a' },
   EX: { calm: { open: .82, browA: 1, smile: .65, mw: .16 }, smile: { open: .78, browA: 1, smile: 1, mw: .22 }, laugh: { squint: 1, browA: 1, smile: 1, mopen: 1, teeth: 1, tongue: 1, mw: .31 } },
 };

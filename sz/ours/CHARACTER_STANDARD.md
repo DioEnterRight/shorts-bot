@@ -52,7 +52,9 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 
 - **Skin**: `TONE` in `in_kit.js` (wheat, almond, brown, deep). The rig's head shade is a lavender made for white, so `inTone()` paints the same shade in the
   tone's own colour. The ink must keep 3.5 : 1 on the tone. Hands are the rig's five-finger glove in skin colour; its cuff is the sleeve end, the bangles
-  or a bracelet. Sandals are the rig's boot in skin colour with the straps as laces.
+  or a bracelet.
+- **Feet**: the rig draws one foot, a closed shoe. Sandals, jutti and bare feet cannot be drawn on it (the judge called skin-coloured boots with straps
+  boots, rightly), so no character claims them: plain slip-ons (`slipOns`), laced shoes or sneakers.
 - **Legs stay dark.** A limb has no outline, so a white pyjama or dhoti leg disappears on a light floor: show it on the body, and colour the leg
   with a dark version (`legCol`, as the pack's guards' navy trousers).
 - **What people wear and carry**, traditional, at work and casual. Most people in India wear casuals, so casual is the default for anyone whose
@@ -70,13 +72,13 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `kurta` | young man, kurta-pyjama | ENGINEER | folded handkerchief | buttoned waistcoat, side slits, embroidered hem |
 | `saree` | woman, silk saree | NURSE | bun with jasmine | pallu (flows), jhumkas, necklace, bangles |
 | `police` | officer in khaki | COMMANDER | whistle cord | peaked cap, belt, shoulder boards, name plate |
-| `chaiwala` | tea seller | COOK_CAMP | gamcha on the shoulder (flows) | apron, check lungi, sandals |
+| `chaiwala` | tea seller | COOK_CAMP | check gamcha round the neck | apron, check lungi |
 | `auto_driver` | auto-rickshaw driver | DRIVER_GREEN | ring of keys on the belt | khaki shirt over a tee, neck handkerchief, sunglasses |
-| `dhoti` | village elder | OLD | wound dotted turban with a tail (flows) | shawl, pleated dhoti, jutti |
+| `dhoti` | village elder | OLD | wound dotted turban with a tail (flows) | shawl, pleated dhoti |
 | `sherwani` | bridegroom | SHOWMAN | safa with brooch, plume and tail (flows) | stole, pearls, gold buttons |
 | `collegian` | student, **casual** | CYCLIST | earphones round the neck | open check shirt over a tee, jeans, backpack, sneakers |
 | `kurti` | young woman, **casual** | SHOPPER | yellow dupatta (flows) | printed kurti, jeans, sling bag, studs |
-| `uncle` | middle-aged man, **casual** | CASHIER | ring of house keys | sweater over a shirt, muffler (flows), pen, glasses |
+| `uncle` | middle-aged man, **casual** | CASHIER | ring of house keys | sweater over a shirt, muffler, pen, glasses |
 | `cricket_kid` | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
 
 Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x real size): `tiffin`, `kettle`, `chai_rack`, `jhola`.
@@ -103,6 +105,13 @@ kit: a changed file needs the final stage again (`cast_lib.py status` shows it).
 - `B.poly` across the silhouette draws its hidden points too: stray diagonals at 3/4. Use `area` / `edge` / `slit` for anything wider than .5 rad.
 - Cloth that fades in with the turn looks like a ghost. It grows out of the body's edge instead, or is not there.
 - A white hem band with a centre crease reads as underwear; a white moustache over the mouth reads as a grin (keep it above, `mouthY` lower).
+- A wide white moustache right under the eyes reads as a face mask: keep a gap to the eyes, a notch in the middle and thin tips past the mouth.
+- The rig's `Hd.side` hair is a square panel. Dark on brown skin it reads as a card over the cheek from the side: `inTone()` swaps in a sideburn that
+  curves back to the nape (`def.temple` = another colour there, for greying hair).
+- A loose end that starts outside the body floats. It starts at the neck, over the body, and leaves the outline only lower down.
+- A strong trait must show from the front, 3/4 and side: small metal such as keys goes at `phi` about -.7 at 1.5 x, not behind the far edge.
+- The FACTS are read literally: whatever the first comment lines of a costume file name must be visible.
+- A hat's rim dips with the camera's height: a low, wide rim (`e0` .5, `r0` .98) hides the eyes from a raised camera. A turban sits at `e0` .7, `r0` .78.
 - Round dark tufts at the ears of a bald man read as headphones: flat side hair inside the head circle.
 - `hairCol` paints the whole back of the head over `def.hair`: set it to `null` when the back has its own drawing.
 - The fixture's crates are as high as the figure's reach asks for; a short figure never stretches an arm (R1).

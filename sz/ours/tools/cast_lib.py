@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pipeline import director  # noqa: E402  (the judge, the sight check and the hands answers: one director)
+from pipeline import director  # (the judge, the sight check and the hands answers: one director)
 
 OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
 CAST, PROOF = OURS / "cast", OURS / "cast" / "proof"
@@ -32,7 +32,7 @@ BENCH, GRIP = "ex-cast", "ex-cast-grip"          # bench episodes (gitignored: e
 STAGES = ("rough", "mid", "final")
 MAX_ROUNDS = 5
 FULL = "s=2&mb=6&mbmax=32&sh=.7"                 # the engine's final settings (sz-visual SKILL.md)
-PHASES = "0.60,1.15,1.70,2.20,2.50,2.80,3.10,3.60,3.95,4.20,4.45,5.00"   # the fixture: reach, take, carry, four walk phases, set down, let go, stand
+PHASES = "0.60,1.15,1.70,2.20,2.50,2.80,3.10,3.60,3.95,4.25,4.60,6.20"   # the fixture: reach, take, carry, four walk phases, set down, let go, turned to the camera
 
 QUESTIONS = {
     "rough": ["Does the figure belong to the same cast as the pack character beside it: same head, ink outline width, stick limbs, flat colour areas, drawn hands and shoes? Name what differs.",
@@ -40,7 +40,7 @@ QUESTIONS = {
               "Does anything in the costume float, tear, cross the outline, or jump between the views (a seam, a drape, hair, headwear)? Say which view.",
               "Is it respectful: an ordinary person of today, no caricature, no deity look, no brand, no lettering, no real emblem?",
               "Walk phases: are the feet planted, the knees bending forward, and does the costume stay on the body in all eight?"],
-    "mid": ["In the room's light, does the character still read (face, skin, costume pieces), with no part lost against the background?",
+    "mid": ["(FINDINGS are only for what must change: say what a viewer would see wrong and the change. A neutral remark, praise or 'none needed' belongs in the answers, not in findings. rough_views.jpg is only the costume reference, already passed; a piece on the front or the left may be out of view while the person walks side-on, the last frame shows the front.) In the room's light, does the character still read (face, skin, costume pieces), with no part lost against the background?",
             "Strip: does the person take the prop, walk with it and set it down the way a person does (no slide, no pop, nothing passes through the body)?",
             "Does loose cloth, hair or headwear stay attached while walking?"],
     "final": ["Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
@@ -223,7 +223,9 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
             v = director.load_json(pf / f"director_{prev}.json")
             if not v or v["verdict"] != "pass":
                 raise SystemExit(f"{cid}: {prev} has not passed yet (stages are judged in order)")
-    names = {"rough": ["rough_views.jpg", "rough_side_by_side.jpg", "rough_walk.jpg", "rough_faces.jpg"], "mid": ["mid_strip.jpg"], "final": ["final_side_by_side.jpg", "final_scene.jpg", "final_phone.jpg"]}[stage]
+    names = {"rough": ["rough_views.jpg", "rough_side_by_side.jpg", "rough_walk.jpg", "rough_faces.jpg"], "mid": ["mid_strip.jpg", "rough_views.jpg"], "final": ["final_side_by_side.jpg", "final_scene.jpg", "final_phone.jpg"]}[stage]
+    if questions is not None:   # a prop: its views alone belong to the same call as the fixture strip
+        names = ["rough_views.jpg", "mid_strip.jpg"]
     files = [str((pf / n).resolve()) for n in names if (pf / n).exists()]
     grip_rows = []
     if stage in ("mid", "final"):
@@ -250,7 +252,7 @@ PROP_FACTS = {
     "tiffin": "A three-tier round stainless steel lunch carrier (tiffin, dabba) with a domed lid, side clamps and a carrying bail, as office workers in India carry. Built 1.4x real size.",
     "kettle": "A round aluminium tea kettle with a lid, a curved spout and a wire bail, as street tea sellers in India use. Built 1.4x real size.",
     "chai_rack": "A wire carrier with six small glasses of milk tea and a carrying bail, as tea boys in India carry to shops and offices. Built 1.4x real size.",
-    "jhola": "A cotton shoulder bag (jhola) with a red printed band, full and soft, carried by its two straps. Real size.",
+    "jhola": "A cotton shoulder bag (jhola) with a red printed band, full and soft, carried by its broad red strap. Real size.",
 }
 
 

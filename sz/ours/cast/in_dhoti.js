@@ -1,13 +1,17 @@
 // cast/in_dhoti.js (Cons & Coins): DHOTI, a village elder in a dhoti [pack OLD: round body, short bowed legs, big white moustache].
 // White cotton kurta, cream dhoti with a red border and a fan of pleats in front, a big wound saffron turban with bandhani dots (the one strong trait), an indigo
-// shawl over the shoulder, white moustache, tan jutti. Deep skin. Everyday rural wear, no marks on the forehead.
-import { OUT, TONE, inTone, G_STOUT, egg, button, ribs, turban, turbanTail, earTuft, area, edge, sideFar, nape } from './in_kit.js';
+// shawl over the shoulder, white moustache, tan leather shoes. Deep skin. Everyday rural wear, no marks on the forehead.
+import { OUT, TONE, inTone, G_STOUT, egg, button, ribs, turban, turbanTail, earTuft, area, edge, sideFar } from './in_kit.js';
 const D = { k: '#f3ecdc', kd: '#a0957c', d: '#eadfc3', dd: '#8d7d58', r: '#b8342b', t: '#ee8a1d', tl: '#f9a943', td: '#a64a08', s: '#31498c', sl: '#5f7bc0', sd: '#182552', w: '#f3f0ea', h: '#d9d3c8', wd: '#b9b3ab' };
 const tuft = earTuft(D.w, D.wd, .8);
-// a full white moustache brushed outward, tips turned up (face units, above the mouth): one bushy shape with grey strands, no middle line (two clean white halves read as teeth)
-const moochh = (c, E) => { const s = (E.smile || 0) * .03; c.beginPath(); c.moveTo(0, -.24); c.bezierCurveTo(.2, -.14, .42, -.28, .62, -.06 + s); c.bezierCurveTo(.66, -.3 + s, .5, -.5, .3, -.49); c.quadraticCurveTo(.12, -.5, 0, -.4); c.quadraticCurveTo(-.12, -.5, -.3, -.49); c.bezierCurveTo(-.5, -.5, -.66, -.3 + s, -.62, -.06 + s); c.bezierCurveTo(-.42, -.28, -.2, -.14, 0, -.24); c.closePath();
-  c.lineJoin = 'round'; c.lineWidth = .075; c.strokeStyle = OUT; c.stroke(); c.fillStyle = D.w; c.fill(); c.lineCap = 'round'; c.strokeStyle = '#9c948a'; c.lineWidth = .026;
-  for (const sg of [-1, 1]) for (const [x0, y0, x1, y1, x2, y2] of [[.06, -.28, .25, -.25, .42, -.32], [.07, -.35, .28, -.34, .52, -.24], [.12, -.42, .32, -.44, .5, -.36]]) { c.beginPath(); c.moveTo(sg * x0, y0); c.quadraticCurveTo(sg * x1, y1, sg * x2, y2 + s); c.stroke(); } };
+// a white drooping moustache: thick beside the nose, notched in the middle, thin tips hanging past the mouth corners (face units). It stays clear of the eyes: a wide
+// band right under them read as a face mask, two clean white halves as teeth.
+const moochh = (c, E) => { const s = (E.smile || 0) * .04; c.lineJoin = c.lineCap = 'round';
+  c.beginPath(); c.moveTo(0, -.375);
+  c.bezierCurveTo(.1, -.31, .24, -.32, .34, -.42); c.bezierCurveTo(.43, -.51, .47, -.64 + s, .46, -.8 + s); c.bezierCurveTo(.37, -.7 + s, .3, -.6, .2, -.57); c.quadraticCurveTo(.08, -.54, 0, -.475);
+  c.quadraticCurveTo(-.08, -.54, -.2, -.57); c.bezierCurveTo(-.3, -.6, -.37, -.7 + s, -.46, -.8 + s); c.bezierCurveTo(-.47, -.64 + s, -.43, -.51, -.34, -.42); c.bezierCurveTo(-.24, -.32, -.1, -.31, 0, -.375); c.closePath();
+  c.lineWidth = .07; c.strokeStyle = OUT; c.stroke(); c.fillStyle = D.w; c.fill(); c.strokeStyle = '#9c948a'; c.lineWidth = .024;
+  for (const sg of [-1, 1]) for (const [x0, y0, x1, y1, x2, y2] of [[.07, -.42, .24, -.4, .36, -.54], [.09, -.48, .24, -.48, .38, -.64]]) { c.beginPath(); c.moveTo(sg * x0, y0); c.quadraticCurveTo(sg * x1, y1, sg * x2, y2 + s); c.stroke(); } };
 function shawl(B, a, b, v) {   // one hanging end of the shawl between the angles a and b, down to v
   area(B, a, b, v, 1.05, D.s); for (const u of [.25, .5, .75]) B.vline(a + (b - a) * u, v + .02, .97, .008, D.sd);
   B.panel(a, b, v, v + .08, D.sl); B.hline(v + .08, .008, D.sd, a, b); B.hline(v, .011, OUT, a, b); B.vline(a, v, 1, .012, OUT); B.vline(b, v, 1, .012, OUT);
@@ -31,8 +35,8 @@ function dhotiCostume(B) {
 const def = {
   name: 'dhoti', from: 'old', base: D.k, hairCol: null, brow: D.w, browMin: 1, mouthY: -.66, bow: .4, stride: .62, amp: .85,
   G: { ...G_STOUT, TL: .68, th: .27, sh: .27 }, bodyW: 1.46, top: .66, flare: 1.0, wp: egg(.36, .68), arm: [.06, .52, -.74], sp: 1.04,
-  hat: turban(D.t, D.td, D.tl, { w: 1.3, top: 1.62, wraps: 5, dots: '#fff3d6', tilt: .05 }),
-  hair(Hd) { nape(Hd, D.h, -.35, { colL: D.wd, top: 1.0 }); },
+  hat: Object.assign(turban(D.t, D.td, D.tl, { w: 1.3, top: 1.62, wraps: 5, dots: '#fff3d6', tilt: .05 }), { e0: .7, h: .36, r0: .78 }),   // high rim: see in_sherwani.js
+  // from behind: his own skin under the turban, white tufts at the ears (any white area there read as a mask or a hood)
   hairBack(Hd) { for (const sg of [-1, 1]) if (sideFar(Hd, sg)) tuft(Hd, sg); },
   hairTop(Hd) { for (const sg of [-1, 1]) if (!sideFar(Hd, sg)) tuft(Hd, sg); },
   face: moochh,

@@ -1,6 +1,6 @@
 // cast/in_kurta.js (Cons & Coins): KURTA, a young man in a kurta-pyjama [pack ENGINEER: no hat, combed hair, open work coat → buttoned waistcoat].
 // Mustard cotton kurta to the knee with an ivory embroidered hem and side slits over a dark churidar pyjama (the legs); buttoned maroon bandhgala waistcoat with a welt pocket and a
-// folded white handkerchief (the one strong trait); side-parted black hair, tan jutti. Almond skin. Any adult man in town, office or at a festival, 1950s to today.
+// folded white handkerchief (the one strong trait); side-parted black hair, tan leather shoes. Almond skin. Any adult man in town, office or at a festival, 1950s to today.
 import { OUT, TONE, inTone, blush, hairDo, G_MID, button, ribs, zari, buti, print, slit } from './in_kit.js';
 const K = { k: '#e7a935', kl: '#f7cf78', kd: '#8f5a10', iv: '#f8f0dd', j: '#7d2136', jl: '#a5435a', jd: '#3d0d1a', ch: '#3b1822', h: '#221b20', hl: '#5b4f58' };
 function kurtaCostume(B) {

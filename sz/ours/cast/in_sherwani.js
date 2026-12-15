@@ -1,6 +1,6 @@
 // cast/in_sherwani.js (Cons & Coins): SHERWANI, a bridegroom in a long buttoned coat [pack SHOWMAN / MAYOR: long formal coat, chain, tall hat].
 // Ivory brocade sherwani to the knee with gold piping and buttons, stand collar, maroon stole with a gold border over the shoulder, two strings of pearls; maroon wound
-// safa with a gold thread, a brooch and a plume (the one strong trait) and its tail down the back; short trimmed beard; gold mojari. Almond skin. No crown, no deity look.
+// safa with a gold thread, a brooch and a plume (the one strong trait) and its tail down the back; short trimmed beard; gold shoes. Almond skin. No crown, no deity look.
 import { OUT, GOLD, GOLDD, TONE, inTone, sideHair, tache, G_MID, button, zari, print, pearls, turban, turbanTail, area, slit, lerp } from './in_kit.js';
 const W = { i: '#f3e6c8', id: '#b39a62', m: '#8c1c33', ml: '#b33c55', md: '#4a0a1a', h: '#1f191c', hl: '#5a4d53' };
 const ogee = c => { c.beginPath(); c.moveTo(0, .034); c.bezierCurveTo(.03, .012, .026, -.018, 0, -.034); c.bezierCurveTo(-.026, -.018, -.03, .012, 0, .034); c.lineWidth = .005; c.strokeStyle = 'rgba(190,140,40,.75)'; c.stroke();
@@ -27,7 +27,7 @@ const trim = (c, E) => { const s = (E.smile || 0) * .02; c.beginPath(); c.moveTo
 const def = {
   name: 'sherwani', from: 'showman', base: W.i, hairCol: W.h, brow: W.h, browMin: 1, mouthY: -.56, legCol: '#4a1420', stride: .72,
   G: { ...G_MID, TL: .72, th: .3, sh: .3 }, bodyW: 1.22, top: .86, flare: 1.14,
-  hat: turban(W.m, W.md, W.ml, { w: 1.2, top: 1.55, wraps: 5, line: GOLD, brooch: GOLD, plume: '#fff8ea', tilt: -.05 }),
+  hat: Object.assign(turban(W.m, W.md, W.ml, { w: 1.2, top: 1.55, wraps: 5, line: GOLD, brooch: GOLD, plume: '#fff8ea', tilt: -.05 }), { e0: .7, h: .36, r0: .78 }),   // a high, narrow rim: from a raised camera the lower edge must not come down over the eyes
   hair: sideHair(W.h, W.hl, { y0: -.35, k: .14 }), face(c, E) { trim(c, E); tache('full', W.h, W.hl, null, .95)(c, E); },
   extra(Hd, s) { turbanTail(Hd, s, W.m, W.md, { len: 1.7, w: .34, line: GOLD }); },
   costume: sherwaniCostume, boot: { col: '#d9a83c', sole: '#6b4415', lace: null },

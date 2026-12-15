@@ -1,5 +1,5 @@
 // film.js: CAST FIXTURE (Cons & Coins tests, not a Short). One character of cast/cast_in.js (?who=kurta; a pack character works too: ?who=hero) in the pack's kitchen: takes a
-// hand prop off crate 1 by its handle, walks 1.1 m with it and sets it down on crate 2. The hand code is the stage fixture's lamp mode (sz/ours/tests/stage_fixture), one person instead of two.
+// hand prop off crate 1 by its handle, walks 1.1 m with it, sets it down on crate 2 and turns to the camera. The hand code is the stage fixture's lamp mode (sz/ours/tests/stage_fixture), one person instead of two.
 //   ?prop=br_handlamp (default, the saved library lamp) | any module of sz/ours/props or cast/in_props.js key with its origin at the grip and a part named 'handle'
 //   ?bad=gap: the prop hangs 8 cm under the hand: tools/stagecheck.mjs must fail 'hand-gap' (the control of this fixture)
 // The crates are as high as the character's reach asks for (characters.md: build furniture around the figure's reach; limbs never stretch).
@@ -26,6 +26,7 @@ export async function build(ctx) {
   // the prop: its origin is the grip (the hand closes there), its handle a part named 'handle'
   let M; try { M = (await import('./cast/in_props.js')).IN_PROPS[propId]; } catch { M = null; }
   const inner = M ? M(ctx) : (await import(`./props/${propId}.js`)).build(ctx), prop = new THREE.Group(); inner.group.position.y = bad === 'gap' ? -.08 : 0; prop.add(inner.group); prop.name = propId.replace(/^br_/, '').replace(/_/g, ' '); ctx.scene.add(prop);
+  prop.traverse(m => { for (const x of [].concat(m.material || [])) if (x.roughness !== undefined) x.roughness = Math.max(x.roughness, .6); });   // no sun glint on the metal: a white blob beside the fist hides the grip this film is for
   prop.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(prop), drop = -bb.min.y - (bad === 'gap' ? .08 : 0), ch = Math.max(.3, Math.min(.9, neck - .285 - drop + .005));   // crate height: the grip 28 cm under the neck (.62 m for the pack hero and the lamp)
   const p1 = at(1.2, 0, -.6), p2 = at(1.2, 0, .5), yaw = yawTo(p1, p2);
   const crate1 = box(.5, ch, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, ch, .5, '#7b4f2b', 'crate 2'); crate1.position.copy(at(.6, 0, -.6)); crate2.position.copy(at(.8, 0, .65)); ctx.scene.add(crate1, crate2);
@@ -43,17 +44,19 @@ export async function build(ctx) {
     update(ts, tc) { const t = tc; place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 });
       // stands at crate 1, walks from crate 1 to crate 2 (short steps at both ends), stands there
       const u = seg(t, T0, T1), s = dist * ss(u), here = path(s);
-      let S = bow(R6.stand(G, here, yaw, t, { seed: 1 }));
+      const face = yawTo(p2, camP0), dy = Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw));   // at the end the person turns to the camera: the front of the costume in the room's light
+      let S = bow(R6.stand(G, here, yaw + dy * ss(seg(t, 4.9, 5.7)), t, { seed: 1 }));
       if (t > T0 && t < T1) { const W = bow(R6.walk(G, path, s, { stride: st, lean: .05, amp: def.amp ?? .9 })), w = Math.min(ss(seg(t, T0, T0 + .22)), 1 - ss(seg(t, T1 - .25, T1))), hands = W.hands; S = R6.mixS({ ...S, hands: { L: A.REST, R: A.REST } }, W, w); S.hands = { L: { mix: [A.REST, hands.L, w] }, R: { mix: [A.REST, hands.R, w] } }; }
       if (t < 1.75) {   // over the handle, down onto it already closed, lifts, to the chest (stage fixture, lamp)
         const to = trk.reach(Math.min(t, 1.05)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side, ...LH }).hands[side].mix[1];
         const above = { ...fist, grip: to.clone().add(V(0, .15, 0)) }, up = { ...fist, grip: to.clone().add(V(.3, .1, 0)) };
         S = A.over(S, { hands: { [side]: t < .8 ? { mix: [A.REST, up, ss(seg(t, .5, .8))] } : t < .95 ? { mix: [up, above, ss(seg(t, .8, .95))] } : t < 1.1 ? { mix: [above, fist, ss(seg(t, .95, 1.1))] } : t < 1.25 ? fist : { mix: [fist, carry, ss(seg(t, 1.25, 1.75))] } }, holds: t >= 1.1, hand: side, vessel: 0, ...(t < 1.3 ? { lookAt: to } : {}) }); }
       else if (t < 3.6) S = A.over(S, A.hold({ side, ...LH }));
-      else {   // down onto crate 2, the fist closed until the prop stands, then opens, rises off and comes back to the body in view
+      else {   // down onto crate 2, closed until the prop stands; the closed hand lifts straight off the handle, back to the chest, and hangs at the side once the person has turned (a spread hand here reads as a V sign)
         const to = trk.reach(Math.min(t, 3.95)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side, ...LH }).hands[side].mix[1];
-        const open = { ...fist, kind: 'open', palmB: [0, -1, .3], grip: to.clone().add(V(0, .03, 0)) }, clear = { ...open, grip: to.clone().add(V(0, .1, 0)) }, off = { ...open, grip: to.clone().add(V(.12, .16, -.12)) };
-        S = A.over(S, { hands: { [side]: t < 3.95 ? { mix: [carry, fist, ss(seg(t, 3.55, 3.95))] } : t < 4.05 ? fist : t < 4.15 ? { mix: [fist, open, ss(seg(t, 4.05, 4.15))] } : t < 4.25 ? { mix: [open, clear, ss(seg(t, 4.15, 4.25))] } : t < 4.5 ? { mix: [clear, off, ss(seg(t, 4.25, 4.5))] } : off }, holds: t < 4.0, hand: side, vessel: 0, ...(t > 3.6 && t < 4.3 ? { lookAt: to } : {}) }); }
+        const clear = { ...fist, grip: to.clone().add(V(0, .12, 0)) }, near = A.hold({ side, at: [.24, .16, -.1] }).hands[side].mix[1];   // near: in front of the chest until the turn is done, so the arm never swings through the crate
+        S = A.over(S, { hands: { [side]: t < 3.95 ? { mix: [carry, fist, ss(seg(t, 3.55, 3.95))] } : t < 4.05 ? fist : t < 4.3 ? { mix: [fist, clear, ss(seg(t, 4.05, 4.3))] } : t < 5.6 ? { mix: [clear, near, ss(seg(t, 4.3, 4.6))] } : { mix: [near, A.REST, ss(seg(t, 5.6, 6.0))] } }, holds: t < 4.0, hand: side, vessel: 0, ...(t > 3.6 && t < 4.3 ? { lookAt: to } : {}) }); }
+      if (t > 2.2 && t < 5.6) { const o = side === 'L' ? 'R' : 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
       S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
       a.draw(S, { t }); trk.update(t);
     },

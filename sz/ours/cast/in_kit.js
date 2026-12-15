@@ -297,13 +297,18 @@ export function skinWash(Hd, tone) {
     const gs = c.createRadialGradient(0, 0, R * .25, 0, 0, R * 1.2); gs.addColorStop(0, `rgba(${tone.shade},.5)`); gs.addColorStop(.6, `rgba(${tone.shade},.3)`); gs.addColorStop(1, `rgba(${tone.shade},0)`); c.fillStyle = gs; c.beginPath(); c.arc(0, 0, R * 1.2, 0, TAU); c.fill(); c.restore(); }
 }
 // a def in a skin tone: head, bare five-finger hands (the rig's glove in skin colour; the cuff = the sleeve end or the bangles). Wraps def.hair so the wash comes first.
+// The rig's own side hair (Hd.side) is cut off square below, and from the side it grows to the eye: with dark hair on brown skin that reads as a black card on the cheek.
+// Ours ends in a sideburn: the same sickle, narrower when the head turns, its lower edge curved back to the nape. def.temple = another colour there (greying hair).
+const softSide = (Hd, temple) => (sg, y0, y1, k, col) => Hd.frame(c => { const ke = clamp(k - sg * Hd.fx * .4, .03, .52), X = y => sg * (Math.sqrt(Math.max(0, 1 - y * y)) - ke), yk = y0 + .34, n = 12;
+  c.beginPath(); c.moveTo(sg * 1.4, y1); for (let i = 0; i <= n; i++) { const y = lerp(y1, yk, i / n); c.lineTo(X(y), y); }
+  c.bezierCurveTo(X(yk - .12), yk - .12, X(yk - .2) + sg * .02, y0 + .02, X(y0) + sg * ke * .5, y0 + .02); c.quadraticCurveTo(X(y0) + sg * ke * .85, y0 - .02, sg * 1.4, y0 - .34); c.closePath(); c.fillStyle = temple || col; c.fill(); });
 export function inTone(def, tone, sleeve, flare = .12) {
   const hair = def.hair;
-  return { ...def, tone, skin: tone.skin, hair(Hd) { skinWash(Hd, tone); if (hair) hair(Hd); }, hand: [tone.hand], glove: { col: tone.hand, cuff: sleeve, flare } };
+  return { ...def, tone, skin: tone.skin, hair(Hd) { skinWash(Hd, tone); if (hair) { const own = Hd.side; Hd.side = softSide(Hd, def.temple); hair(Hd); Hd.side = own; } }, hand: [tone.hand], glove: { col: tone.hand, cuff: sleeve, flare } };
 }
 export const blush = (c, tone, y = -.32) => { for (const sg of [-1, 1]) { c.beginPath(); c.ellipse(sg * .52, y, .13, .075, 0, 0, TAU); c.fillStyle = tone.blush; c.fill(); } };
-// bare feet in sandals (chappals): the rig's boot in skin colour, straps as the laces; closed shoes are plain boot colours
-export const sandals = (tone, strap = '#4a2a18') => ({ col: tone.hand, sole: strap, lace: strap });
+// plain slip-on shoes. The rig draws one foot shape, a closed boot: bare feet or sandals cannot be drawn on it, so no costume claims them
+export const slipOns = (col, sole = '#2a1a12') => ({ col, sole, lace: null });
 
 // woven border (zari): a gold band with a zigzag and dots between two lines
 export function zari(B, v0, v1, col, line, motif = '#8a1f2c', step = .2) {
@@ -356,7 +361,7 @@ export function turbanD(c, A, F, h, o) {
 export const turban = (col, colD, colL, o = {}) => mkHat({ e0: .5, h: .5, r0: .98, r1: .86, dome: .35, col, colD, colL, tilt: o.tilt || 0 }, turbanD, o);
 // the loose end of a turban down the back: over the back of the head from behind, at its edge from the side (call in hairTop)
 export function turbanTail(Hd, S, col, colD, o = {}) {
-  const rear = Hd.back > .6, g = rear ? 1 : clamp((Math.abs(Hd.fx) - .78) * 7); if (g < .05) return; const { len = 1.5, w = .3, line } = o, t = Hd.t || 0, wd = (S && S.wind) || 0, dir = rear ? 1 : -Math.sign(Hd.fx), x = rear ? .1 - Hd.fx * .7 : dir * .98, ww = w * (rear ? 1.15 : .85) * g, y1 = -len * (1 - .25 * wd);
+  const rear = Hd.back > .6, g = rear ? 1 : clamp((Math.abs(Hd.fx) - .78) * 7); if (g < .05) return; const { len = 1.5, w = .3, line } = o, t = Hd.t || 0, wd = (S && S.wind) || 0, dir = rear ? 1 : -Math.sign(Hd.fx), x = rear ? .1 - Hd.fx * .7 : dir * .76, ww = w * (rear ? 1.15 : .85) * g, y1 = -len * (1 - .25 * wd);
   const P = (u, e) => [x + dir * (wd * .9 * u * u) + (Math.sin(t * 2 + u * 2.4) * .045 * u) + e * ww * (.5 + .32 * u), lerp(.4, y1, u) + .05 * e * u];
   Hd.frame(c => { const path = () => { c.beginPath(); for (let i = 0; i <= 12; i++) { const q = P(i / 12, -1); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } for (let i = 12; i >= 0; i--) { const q = P(i / 12, 1); c.lineTo(q[0], q[1]); } c.closePath(); };
     path(); c.lineJoin = 'round'; c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = col; c.fill(); c.save(); path(); c.clip();
@@ -382,7 +387,7 @@ export function flowEnd(Hd, S, o = {}) {
   const t = Hd.t || 0, wd = (S && S.wind) || 0, rear = Hd.back > .6, g = rear ? (o.back ? 1 : 0) : clamp((Math.abs(Hd.fx) - .78) * 7); if (g < .05) return;
   const { y0 = -1.12, len = 2, w = .5, col, colD, border, fringe, side = 1, seed = 1 } = o, d = Hd.def, half = ((d.G && d.G.BW) || .2) * (d.bodyW || 1) / ((d.G && d.G.R) || .26), dir = rear ? side : -Math.sign(Hd.fx);
   const sw = (Math.sin(t * 2.1 + seed) * .05 + Math.sin(t * 3.7 + seed * 2) * .02) * (1 + 2 * wd), y1 = y0 - len * (1 - .3 * wd), ww = w * (rear ? 1 : .72) * g;
-  const P = (u, e) => { const cx = rear ? dir * .3 : dir * half * lerp(.74, 1.02, clamp(u * 1.5)), b = cx + dir * (wd * 1.1 * u * u + .05 * u) + sw * u * 2; return [b + e * ww * (.3 + .26 * Math.sqrt(u)) + .035 * Math.sin(u * 6 + t * 2 + seed) * (.35 + wd), lerp(y0, y1, u) - .04 * e * dir]; };
+  const P = (u, e) => { const cx = rear ? dir * .3 : dir * half * lerp(.4, 1.0, Math.sqrt(clamp(u * 1.25))), b = cx + dir * (wd * 1.1 * u * u + .05 * u) + sw * u * 2; return [b + e * ww * (.3 + .26 * Math.sqrt(u)) + .035 * Math.sin(u * 6 + t * 2 + seed) * (.35 + wd), lerp(y0, y1, u) - .04 * e * dir]; };
   Hd.frame(c => { c.save(); const path = () => { c.beginPath(); for (let i = 0; i <= 14; i++) { const q = P(i / 14, -1); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } for (let i = 14; i >= 0; i--) { const q = P(i / 14, 1); c.lineTo(q[0], q[1]); } c.closePath(); };
     if (fringe) { c.lineCap = 'round'; for (let i = 0; i <= 5; i++) { const q = P(1, -1 + i * .4); c.beginPath(); c.moveTo(q[0], q[1] + .04); c.lineTo(q[0] + sw, q[1] - .13); c.lineWidth = .075; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .035; c.strokeStyle = fringe; c.stroke(); } }
     path(); c.lineJoin = 'round'; c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = col; c.fill(); c.save(); path(); c.clip();
@@ -391,7 +396,7 @@ export function flowEnd(Hd, S, o = {}) {
 }
 // ── small things people wear ──
 // a ring of house keys on the belt: swings a little (time, S is not known to the costume painter)
-export const keyRing = (B, ph, v) => B.spot(ph, v, c => { const a = Math.sin((B.t || 0) * 2.3) * .1; c.save(); c.rotate(a); c.beginPath(); c.moveTo(0, .03); c.lineTo(0, 0); c.lineWidth = .012; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(0, -.022, .022, 0, TAU); c.lineWidth = .013; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .006; c.strokeStyle = SILV; c.stroke();
+export const keyRing = (B, ph, v, k = 1) => B.spot(ph, v, c => { const a = Math.sin((B.t || 0) * 2.3) * .1; c.save(); c.rotate(a); c.scale(k, k); c.beginPath(); c.moveTo(0, .03); c.lineTo(0, 0); c.lineWidth = .012; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(0, -.022, .022, 0, TAU); c.lineWidth = .013; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .006; c.strokeStyle = SILV; c.stroke();
   for (const [r, col, l] of [[-.5, BRASS, .062], [.02, SILV, .072], [.5, '#c98a3a', .058]]) { c.save(); c.translate(0, -.042); c.rotate(r); c.beginPath(); c.roundRect(-.0055, -l, .011, l, .003); c.rect(.004, -l + .006, .011, .009); c.rect(.004, -l + .022, .008, .007); c.lineWidth = .009; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); c.fillStyle = col; c.fill(); c.beginPath(); c.arc(0, 0, .0145, 0, TAU); c.lineWidth = .009; c.stroke(); c.fill(); c.restore(); } c.restore(); });
 // a pen in the shirt pocket
 export const pocketPen = (B, ph, v, col = '#2c63c9') => B.spot(ph, v, c => { c.beginPath(); c.roundRect(-.009, -.01, .018, .068, .005); c.lineWidth = .008; c.strokeStyle = OUT; c.stroke(); c.fillStyle = col; c.fill(); c.fillStyle = SILV; c.fillRect(.003, .012, .005, .04); });

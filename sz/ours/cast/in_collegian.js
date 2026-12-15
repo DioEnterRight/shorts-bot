@@ -1,6 +1,6 @@
 // cast/in_collegian.js (Cons & Coins): COLLEGIAN, a student in everyday clothes [pack CYCLIST / KID: slim, straps, sneakers]. CASUAL.
-// Open red check shirt over a white tee, blue jeans, a grey backpack on both shoulders, white earphones hanging from the neck (the one strong trait), a steel kada on the
-// wrist (the cuff), white sneakers; high messy fringe, light stubble. Almond skin. No logo anywhere.
+// Open red check shirt over a white tee, blue jeans, a grey backpack on both shoulders, white earphones hanging from the neck (the one strong trait), a plain steel band on each
+// wrist (the cuff), white sneakers; thick curly hair, light stubble. Almond skin. No logo anywhere.
 import { OUT, SILV, TONE, inTone, spiky, stubble, blush, nape, G_SLIM, SNEAK, button, area } from './in_kit.js';
 const C = { r: '#c43c3a', rl: '#e8746c', w: '#fbf8f0', wd: '#b3ab9c', j: '#4470ac', jd: '#1f3a66', b: '#5b6472', bl: '#8b95a5', bd: '#2b313b', h: '#1d181c', hl: '#584c55' }, PI = Math.PI;
 function backpack(B) {
@@ -36,4 +36,4 @@ const def = {
   costume: collegeCostume, boot: SNEAK,
   EX: { calm: { open: .72, browA: 1, smile: .5, mw: .15 }, smile: { open: .7, browA: 1, smile: 1, mw: .21 } },
 };
-export const COLLEGIAN = inTone(def, TONE.almond, SILV, .04);
+export const COLLEGIAN = inTone(def, TONE.almond, '#8d9aa8', .04);

@@ -1,7 +1,7 @@
 // cast/in_auto.js (Cons & Coins): AUTO_DRIVER, an auto-rickshaw driver [pack DRIVER_GREEN / CYCLIST: work shirt, slim].
 // Khaki uniform shirt worn open over a red tee, a blank round badge on the pocket, a blue handkerchief at the neck, a ring of keys on the belt (the one strong trait), dark
-// jeans, sandals; thick swept-back hair with sunglasses pushed up, thin moustache. Brown skin. No lettering, no brand on the badge, the tee or the glasses.
-import { OUT, BRASS, SILV, SILVD, TONE, inTone, sandals, hairDo, tache, stubble, G_SLIM, button, patchPocket, ribs, belt, keyRing, disc, area } from './in_kit.js';
+// jeans, black slip-on shoes; thick swept-back hair with sunglasses pushed up, thin moustache. Brown skin. No lettering, no brand on the badge, the tee or the glasses.
+import { OUT, BRASS, SILV, SILVD, TONE, inTone, slipOns, hairDo, tache, stubble, G_SLIM, button, patchPocket, ribs, belt, keyRing, disc, area } from './in_kit.js';
 const A = { k: '#c2a05c', kl: '#dcc084', kd: '#6f5628', t: '#c8372f', td: '#7c1714', j: '#2f4468', jd: '#16233c', b: '#2c6fb5', bl: '#eaf2fa', bd: '#143c68', h: '#1b1619', hl: '#574a52' };
 const glassesUp = Hd => { if (Hd.back > .5) return; Hd.frame(c => { c.save(); c.translate(Hd.fx * .3, .8); c.rotate(-.07);   // as the pack DRIVER_WOMAN's sunglasses
   for (const gx of [-.29, .29]) { c.beginPath(); c.moveTo(gx - .24, .11); c.lineTo(gx + .24, .11); c.bezierCurveTo(gx + .26, -.1, gx + .12, -.2, gx, -.19); c.bezierCurveTo(gx - .12, -.2, gx - .26, -.1, gx - .24, .11); c.closePath(); c.fillStyle = '#3a2a3c'; c.fill(); c.lineWidth = .075; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .03; c.strokeStyle = '#d9b45a'; c.stroke();
@@ -21,13 +21,13 @@ function autoCostume(B) {
   for (const sg of [-1, 1]) B.poly([[sg * .26, .84], [sg * .66, .9], [sg * .5, 1], [sg * .2, 1]], A.kl, OUT, .007);                     // collar
   B.band(.9, 1, A.b); B.hline(.9, .009, OUT); for (let p = -3; p < 3.1; p += .3) B.spot(p, .95, c => { c.beginPath(); c.arc(0, 0, .009, 0, 7); c.fillStyle = A.bl; c.fill(); });   // handkerchief round the neck
   B.poly([[-.2, .93], [.2, .93], [.04, .77], [-.04, .78]], A.b, OUT, .009); for (const [p, v] of [[-.07, .89], [.07, .89], [0, .84]]) B.spot(p, v, c => { c.beginPath(); c.arc(0, 0, .009, 0, 7); c.fillStyle = A.bl; c.fill(); });
-  keyRing(B, .86, .24); B.vline(Math.PI, .25, .9, .008, A.kd);
+  keyRing(B, -.72, .25, 1.7); B.vline(Math.PI, .25, .9, .008, A.kd);
 }
 const def = {
   name: 'auto_driver', from: 'driver_green', base: A.k, ...hairDo('swept', A.h, A.hl, { extra: glassesUp, hl: [[-.6, 1.1, .2, 1.2], [.1, 1.16, .7, 1.0]] }), brow: A.h, browMin: 1, mouthY: -.55, legCol: '#1f2c46',
   G: { ...G_SLIM, TL: .6 }, bodyW: 1.22, top: .86, flare: 1.02,
   face(c, E) { stubble(c); tache('full', A.h, A.hl, null, .8)(c, E); },
-  costume: autoCostume, boot: sandals(TONE.brown, '#2c1a10'),
+  costume: autoCostume, boot: slipOns('#3a3136', '#15101a'),
   EX: { calm: { open: .5, browA: 1, browAsym: .5, smile: .6, mouthX: .6, mw: .14 }, smile: { open: .55, browA: 1, smile: 1, mw: .2 } },
 };
 export const AUTO_DRIVER = inTone(def, TONE.brown, A.kl, .22);
