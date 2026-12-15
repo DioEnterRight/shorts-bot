@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+// tools/opencheck.mjs: the door-open test of a library model (sz/ours/MODEL_STANDARD.md §6). Run from the workspace root (sz/ws), on an episode
+// that has the module (node ../ours/tools/add-ours.mjs <slug>):
+//   node ../ours/tools/opencheck.mjs episodes/<slug>/index.html props/<id> [--out qc/<slug>/<id>/open.json] [--plant empty|centre|gap|stuck]
+// It opens the module's demo (?m=props/<id>, which returns { model, api }), reads api.opens and measures every opening with rays, without a render:
+//   api.opens = [{ name, part, kind: 'hinge' | 'slide' | 'soft', axis: [x, y, z], outline: [4 corners of the opening, model frame], eye: [x, y, z] (a point in front of it,
+//                  outside, model frame), inside: [names of the parts a viewer sees through it], set: k => … (k 0 shut … 1 open), min? (hinge: degrees, default 60) }]
+// Rows (all must pass):
+//   declared   the model says what opens            part       the moving part is in the model under its name, a group of its own
+//   pivot      the part's origin sits on its edge (a leaf that turns about its middle fails), and stays still while it turns
+//   moves      a hinge turns ≥ min degrees, a slide travels ≥ 70 % of the opening's width, a soft mouth widens ≥ 1.6×
+//   shut       shut, no ray through the opening reaches the inside or the far side: no gap (a ray that enters through the part's own window pane does not count)
+//   inside     open, rays through the opening meet ≥ 3 of the named inside parts, ≥ 35 % of the rays land on them, at ≥ 3 different depths
+//   no shell   open, no ray leaves the model without meeting a solid part (a pane of glass may be passed), and none meets the back of a face first
+//   no clip    while it moves, no point of the part passes through a fixed part
+// --plant breaks the model on purpose (the test of this test): empty = the inside parts are hidden, centre = the part's pivot is moved to its middle,
+// gap = the shut part is 6 cm short of its frame, stuck = set() does nothing. Exit 0 = OPENCHECK: pass.
+import http from 'node:http';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import os from 'node:os';
+
+const [page, mod, ...rest] = process.argv.slice(2);
+const opt = {}; for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) opt[rest[i].slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true;
+if (!page || !mod) { console.error('usage: opencheck.mjs episodes/<slug>/index.html props/<id> [--out open.json] [--plant empty|centre|gap|stuck]'); process.exit(2); }
+const ROOT = process.cwd();
+let puppeteer;
+for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(ROOT, 'node_modules', 'puppeteer-core', ...p); if (!puppeteer && existsSync(f)) try { puppeteer = (await import(pathToFileURL(f).href)).default; } catch {} }
+if (!puppeteer) puppeteer = (await import('puppeteer-core')).default;
+const chrome = process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH) ? process.env.CHROME_PATH
+  : (process.platform === 'darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', path.join(os.homedir(), 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome')]
+    : process.platform === 'win32' ? [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean).map(b => path.join(b, 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    : ['/usr/bin/google-chrome', '/usr/bin/chromium']).find(existsSync);
+if (!chrome) { console.error('Chrome not found; set CHROME_PATH.'); process.exit(1); }
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
+const server = http.createServer(async (q, r) => {
+  try { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
+    const b = await readFile(p); r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); } catch { r.writeHead(404); r.end(); }
+});
+await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+const flags = process.platform === 'darwin' ? ['--use-angle=metal'] : process.platform === 'win32' ? ['--use-angle=d3d11'] : [];
+const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', ...flags, '--no-first-run'], protocolTimeout: 600000 });
+const tab = await browser.newPage(), errors = [];
+tab.on('pageerror', e => errors.push(String(e)));
+tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+await tab.setViewport({ width: 540, height: 960 });
+await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.25`);
+await tab.waitForFunction('window.READY === true', { timeout: 180000 }).catch(() => errors.push('timeout waiting for READY'));
+const res = errors.length ? null : await tab.evaluate(async plant => {
+  const THREE = await import('three'), V = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(...a), api = window.SZ && window.SZ.api, g = api && api.model, A = api && api.api;
+  if (!g) return { error: 'the demo returned no model (return { model: group, api } from demo(ctx))' };
+  const rows = [], add = (opening, rule, ok, detail) => rows.push({ opening, rule, ok: !!ok, detail });
+  g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
+  const opens = (A && A.opens) || [];
+  add('-', 'declared', opens.length > 0, opens.length ? `${opens.length} openings: ${opens.map(o => o.name).join(', ')}` : 'the model declares no openings (api.opens): nothing opens, nothing can be looked into');
+  let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); } catch {}
+  const mat0 = m => Array.isArray(m.material) ? m.material[0] : m.material, under = (o, r) => { for (let q = o; q; q = q.parent) if (q === r) return true; return false; };
+  const clear = m => { const a = mat0(m); return !a || a.visible === false || (a.transparent && (a.opacity ?? 1) < .7); };   // glass, glow: a ray passes it
+  const meshes = []; g.traverse(m => { if (m.isMesh && m.geometry?.attributes?.position) { meshes.push(m); if (bvh && !m.isInstancedMesh && m.geometry.attributes.position.count > 300) { try { m.geometry.boundsTree = new bvh.MeshBVH(m.geometry); m.raycast = bvh.acceleratedRaycast; } catch {} } } });
+  const shown = m => { for (let q = m; q; q = q.parent) { if (!q.visible) return false; if (q === g) return true; } return true; };
+  const nameOf = m => { for (let q = m; q && q !== g; q = q.parent) if (q.name) return q.name; return '?'; }, named = (m, n) => { for (let q = m; q && q !== g; q = q.parent) if (q.name === n) return true; return false; };
+  const rc = new THREE.Raycaster();
+  // every hit along a ray, front or back face, in order: { d, m, back }
+  const all = (from, dir, far, list) => { const keep = []; for (const m of list) { const a = mat0(m); keep.push([a, a.side]); a.side = THREE.DoubleSide; }
+    rc.set(from, dir); rc.near = 0; rc.far = far; const hs = rc.intersectObjects(list, false); for (let i = keep.length - 1; i >= 0; i--) keep[i][0].side = keep[i][1];
+    return hs.map(h => { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return { d: h.distance, p: h.point, m: h.object, back: n.dot(dir) > 1e-4 && mat0(h.object).side !== THREE.DoubleSide, glass: clear(h.object) }; }); };
+  for (const o of opens) {
+    const part = (() => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; })(), set = plant === 'stuck' ? () => {} : k => { o.set(k); g.updateMatrixWorld(true); };
+    add(o.name, 'part', part && (!part.isMesh || o.kind === 'soft'), part ? `'${o.part}' ${part.isMesh ? 'is a mesh' : 'is a group of its own'}` : `no part named '${o.part}' in the model`);
+    if (!part) continue;
+    set(0); g.updateMatrixWorld(true);
+    const ax = V(o.axis || [0, 1, 0]).normalize(), Q = (o.outline || []).map(V), eye = V(o.eye || [0, 0, 0]);
+    if (Q.length !== 4) { add(o.name, 'declared', false, 'the opening has no outline of 4 corners'); continue; }
+    if (plant === 'centre') { const b = new THREE.Box3(); part.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(part.matrixWorld.clone().invert(), m.matrixWorld))); } });
+      const c = b.getCenter(new THREE.Vector3()); for (const ch of part.children) ch.position.sub(c); part.position.add(c.clone().applyQuaternion(part.quaternion)); g.updateMatrixWorld(true); }
+    if (plant === 'empty') g.traverse(m => { if ((o.inside || []).includes(m.name)) m.visible = false; });
+    if (plant === 'gap') part.scale.set(part.scale.x * .9, part.scale.y, part.scale.z * .9);
+    g.updateMatrixWorld(true);
+    const mine = meshes.filter(m => under(m, part) && shown(m)), fixed = meshes.filter(m => !under(m, part) && shown(m));
+    const inv = part.matrixWorld.clone().invert(), lb = new THREE.Box3(), m4 = new THREE.Matrix4(), p3 = new THREE.Vector3();
+    for (const m of mine) { m.geometry.computeBoundingBox(); lb.union(m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld))); }
+    const at = () => part.getWorldPosition(new THREE.Vector3()), o0 = at(), q0 = part.getWorldQuaternion(new THREE.Quaternion()), ls = lb.getSize(new THREE.Vector3());
+    const wide = Math.max(Q[0].distanceTo(Q[1]), .001), flat = Q[0].clone().add(Q[1]).add(Q[2]).add(Q[3]).multiplyScalar(.25);
+    // sample points of the moving part (its own frame)
+    const pts = []; for (const m of mine) { const pos = m.geometry.attributes.position, st = Math.max(1, Math.floor(pos.count / 160)), M = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld); for (let i = 0; i < pos.count; i += st) pts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(M)); }
+    const world = () => pts.map(p => p.clone().applyMatrix4(part.matrixWorld));
+    if (o.kind === 'hinge') {
+      // the hinge line through the part's origin: how far is it from the nearest edge of the part, across the axis
+      const la = ax.clone().transformDirection(inv), k = ['x', 'y', 'z'].filter(a => Math.abs(la[a]) < .7), big = k.sort((a, b) => ls[b] - ls[a])[0], edge = Math.min(Math.abs(lb.min[big]), Math.abs(lb.max[big]));
+      set(1); const moved = at().distanceTo(o0), ang = part.getWorldQuaternion(new THREE.Quaternion()).angleTo(q0) * 180 / Math.PI; set(0);
+      add(o.name, 'pivot', edge <= .06 && moved < .002, `the hinge line is ${(edge * 100).toFixed(1)} cm from the part's edge (6 at most), the pivot moved ${(moved * 100).toFixed(1)} cm`);
+      add(o.name, 'moves', ang >= (o.min || 60), `turns ${ang.toFixed(0)}° (${o.min || 60} at least)`);
+    } else if (o.kind === 'slide') {
+      set(1); const tr = at().distanceTo(o0), ang = part.getWorldQuaternion(new THREE.Quaternion()).angleTo(q0); set(0);
+      add(o.name, 'pivot', ang < .01, `a slide does not turn (${(ang * 180 / Math.PI).toFixed(1)}°)`); add(o.name, 'moves', tr >= .7 * wide, `travels ${tr.toFixed(2)} m of a ${wide.toFixed(2)} m opening`);
+    } else {   // soft: a mouth that widens by its shape
+      const r = () => { let best = 0; const b = new THREE.Box3(); part.traverse(m => { if (m.isMesh) { const pos = m.geometry.attributes.position; for (let i = 0; i < pos.count; i += 2) { p3.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); if (p3.y > flat.y - .02) best = Math.max(best, Math.hypot(p3.x - flat.x, p3.z - flat.z)); } } }); return best; };
+      set(0); const r0 = r(); set(1); const r1 = r(); set(0);
+      add(o.name, 'pivot', true, 'a soft part: it opens by its shape, no hinge'); add(o.name, 'moves', r1 >= 1.6 * r0, `its mouth widens from ${(r0 * 100).toFixed(1)} to ${(r1 * 100).toFixed(1)} cm radius`);
+    }
+    // a grid over the opening; a point (u, v) of it, e > 0 reaches over the edge
+    const N = 21, P = (u, v) => Q[0].clone().lerp(Q[1], u).lerp(Q[3].clone().lerp(Q[2], u), v), FAR = 40, inside = n => (o.inside || []).some(q => named(n, q));
+    const shoot = (u, v, list) => { const p = P(u, v), dir = p.clone().sub(eye).normalize(); const raw = all(eye, dir, FAR, list), f = raw[0]; return { p, pane: !!(f && f.glass), hs: raw.filter(h => !h.glass) }; };
+    // shut: the first solid face a ray meets lies at the opening, not behind it
+    { set(0); let gaps = 0, worst = 0, n = 0; const tol = o.tol || .14; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const s = shoot(.01 + .98 * i / (N - 1), .01 + .98 * j / (N - 1), o.kind === 'soft' ? meshes.filter(shown) : [...mine, ...fixed]); if (s.pane) continue; n++; const f = s.hs.find(h => !h.back), dp = s.p.distanceTo(eye);
+        if (!f || (f.d > dp + tol && !named(f.m, o.part)) || inside(f.m)) { gaps++; if (f) worst = Math.max(worst, f.d - dp); } }
+      add(o.name, 'shut', gaps === 0, gaps ? `${gaps} of ${n} rays pass the shut part (up to ${(worst * 100).toFixed(0)} cm behind it): a gap` : `no gap: ${n} rays stop at the shut part or its frame`); }
+    // open: what a viewer meets behind the opening
+    { set(1); let n = 0, leave = 0, shell = 0, on = 0; const met = new Set(), depth = new Set(), shells = new Set(), outs = []; const vis = meshes.filter(shown);
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const u = .08 + .84 * i / (N - 1), v = .08 + .84 * j / (N - 1), s = shoot(u, v, vis); n++; const f = s.hs.find(h => !h.back), b = s.hs.find(h => h.back);
+        if (!f && !s.hs.length) { const gl = all(eye, s.p.clone().sub(eye).normalize(), FAR, vis).some(h => h.glass); if (!gl) { leave++; outs.push([+u.toFixed(2), +v.toFixed(2)]); } continue; }
+        if (b && (!f || b.d < f.d - .004)) { shell++; shells.add(nameOf(b.m)); }
+        if (f) { if (inside(f.m)) { on++; for (const q of o.inside) if (named(f.m, q)) met.add(q); } depth.add(Math.round((f.d - s.p.distanceTo(eye)) * 10)); } }
+      add(o.name, 'inside', met.size >= Math.min(3, (o.inside || []).length) && (o.inside || []).length >= (o.kind === 'hinge' && wide < .2 ? 2 : 3) && on >= .35 * n && depth.size >= 3, `open, ${(100 * on / n).toFixed(0)} % of the rays land on ${met.size} inside parts (${[...met].join(', ') || 'none'}), ${depth.size} depths`);
+      add(o.name, 'no shell', leave === 0 && shell === 0, leave || shell ? `${leave} rays leave through the model, ${shell} meet the back of a face first (${[...shells].join(', ')}): an empty shell${outs.length ? ', e.g. at ' + JSON.stringify(outs.slice(0, 4)) : ''}` : `every ray meets a real face`); }
+    // moving: no point of the part crosses a fixed solid
+    if (o.kind !== 'soft') { let clip = 0; const who = {}, hard = fixed.filter(m => !clear(m) && !(o.seal || []).some(q => named(m, q))); set(0); let w0 = world(); const K = 16;
+      for (let k = 1; k <= K; k++) { set(k / K); const w1 = world(); w1.forEach((b, i) => { const a = w0[i], d = b.clone().sub(a), l = d.length(); if (l < 1e-4) return; const h = all(a, d.multiplyScalar(1 / l), l, hard)[0]; if (h) { clip++; const nm = nameOf(h.m); who[nm] = (who[nm] || 0) + 1; } }); w0 = w1; }
+      add(o.name, 'no clip', clip === 0, clip ? `${clip} points of it pass through ${Object.entries(who).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([a, b]) => `${a} ×${b}`).join(', ')}` : `${pts.length} points move clear of every fixed part`); }
+    set(0);
+  }
+  return { model: g.name, opens: opens.map(o => ({ name: o.name, part: o.part, kind: o.kind, inside: o.inside })), rows };
+}, opt.plant || '');
+await browser.close(); server.close();
+if (errors.length || !res || res.error) { console.error('opencheck:', [...errors, res && res.error].filter(Boolean).join('\n')); process.exit(1); }
+res.ok = res.rows.every(r => r.ok); if (opt.plant) res.plant = opt.plant;
+for (const r of res.rows) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.rule.padEnd(9)} ${r.opening}: ${r.detail}`);
+console.log(`OPENCHECK: ${res.ok ? 'pass' : 'FAIL'}`);
+if (opt.out) { await mkdir(path.dirname(path.resolve(opt.out)), { recursive: true }); await writeFile(opt.out, JSON.stringify(res, null, 1) + '\n'); }
+process.exit(res.ok ? 0 : 1);

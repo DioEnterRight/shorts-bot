@@ -63,3 +63,10 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
 - changed: the upper step under the solebar, two step hangers per door; reservoirs strapped up to the tank, pipe clips to the
   tank side and the battery boxes. One more build failed node --check first (again a comment added after code on a line that
   went on): fixed. Spec check ok: 21.18 x 3.926 x 2.92 m.
+## r10 (1g2: rebuilt to MODEL_STANDARD.md; model_lib.py round: t0-t3, t10-t13; opencheck on all four doors)
+- defects of r9 against the standard: the cabs were empty behind dark panes, the doors were drawn on the side and never opened,
+  the grab rails started out of the rig's reach from the ballast (15-25 cm too high).
+- changed: walls 6 cm thick with real door and window holes, two furnished cabs (desk, dials, levers, seats, locker, lamp), four
+  doors hinged at their rear edge (88 degrees inwards) with a pull, three steps and rails set out for the rig. First opencheck
+  runs found the hinge knuckles in the rear pillar lining (fixed). Opencheck passes on all four doors; the planted faults
+  (empty, centre, gap, stuck) fail. Spec check ok: 21.18 x 3.926 x 2.92 m, 138,178 triangles.
