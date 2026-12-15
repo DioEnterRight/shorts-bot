@@ -3567,6 +3567,24 @@
       "video_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
       "status": "produced",
       "created": "2026-12-15T20:04+05:30"
+    },
+    {
+      "canonical_en": "Why do chocolate bars shrink instead of getting more expensive (shrinkflation)?",
+      "question": "Why do bars shrink instead of costing more?",
+      "hook": "The price stayed the same, so why does the bar feel lighter?",
+      "angle": "The video follows one shopper at a corner grocery and compares two bars. It cites the 2016 Toblerone redesign, which widened the gaps between peaks after the weight was cut (documented), as the famous case. The 'oh, THAT's why' is loss aversion: shoppers notice a price change more than a weight change.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-201915-en-shrinkflation-and-the-tobler",
+      "status": "produced",
+      "created": "2026-12-15T22:53+05:30"
     }
   ],
   "backlog": [
@@ -4350,43 +4368,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why do chocolate bars shrink instead of getting more expensive (shrinkflation)?",
-      "title": "Why Your Chocolate Bar Got Gaps",
-      "question": "Why do bars shrink instead of costing more?",
-      "hook": "The price stayed the same, so why does the bar feel lighter?",
-      "angle": "The video follows one shopper at a corner grocery and compares two bars. It cites the 2016 Toblerone redesign, which widened the gaps between peaks after the weight was cut (documented), as the famous case. The 'oh, THAT's why' is loss aversion: shoppers notice a price change more than a weight change.",
-      "why_care": "It's a seasonal, everyday annoyance with a clear psychological reason.",
-      "payoff": "Prices get noticed, weights don't, and the company counts on you not reading the small print.",
-      "visual_moments": [
-        "Two identical-looking bars on a scale, one lighter",
-        "A price tag that stays still while the bar shrinks",
-        "Gaps opening between the peaks of a candy bar"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Prices Really Work",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "countdown_three",
-        "hook": "how_question",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Evergreen; the Toblerone 2016 redesign is well documented. Not web-checked today.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-15T20:04+05:30"
     },
     {
       "canonical_en": "Why did New Coke's failure end up boosting Coca-Cola sales in 1985?",
