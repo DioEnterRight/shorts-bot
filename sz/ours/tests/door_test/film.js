@@ -34,11 +34,10 @@ async function class40walk(ctx, bad) {
   const { line, MD, C, X0, W } = await onTheLine(ctx), K = walker(THREE, C), cuts = C.walk.legs.slice(1).map(l => l.keys[0][0]);
   const camAt = t => { const c = K.cam(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
   line.shadowAt(X0, { half: 15 }); C.set({ cabLight: 1.5, roomLight: 1.3, noseLight: 1.6 });
-  // the camera's own lamp: the walk looks at the side away from the sun and under the solebar too, and every part must be seen
-  const lamp = new THREE.DirectionalLight('#fff4e2', 1), out = C.walk.legs.at(-1).keys[0][0]; ctx.scene.add(lamp, lamp.target);
+  // a soft fill (no glint, no shadow) while the camera is outside: the walk looks at the side away from the sun and under the solebar too, and every part must be seen
+  const fill = new THREE.HemisphereLight('#dfe9f2', '#b9ab92', 0), out = C.walk.legs.at(-1).keys[0][0]; ctx.scene.add(fill);
   return { dur: K.dur, camAt, cuts, noDof: [], model: C, staging: { establish: 1.5 }, subjects: () => [],
-    update(ts, tc) { const c = camAt(ts); place(ctx, c); if (MD) MD.update(tc); if (bad !== 'shut') K.apply(tc); lamp.position.set(c[0], c[1] + .6, c[2]); lamp.target.position.set(c[3], c[4], c[5]); lamp.intensity = C.group.worldToLocal(V(c[0], c[1], c[2])).x > 10.2 || ts >= out || C.group.worldToLocal(V(c[0], c[1], c[2])).x < -10.2 ? 2.2 : .35;
-      ctx.setFocus(Math.max(.4, V(c[0], c[1], c[2]).distanceTo(V(c[3], c[4], c[5]))), { max: 1.2 }); } };
+    update(ts, tc) { const c = camAt(ts); place(ctx, c); if (MD) MD.update(tc); if (bad !== 'shut') K.apply(tc); fill.intensity = ts >= out || Math.abs(c[0]) > 10.2 ? 3.2 : .25; ctx.setFocus(Math.max(.4, V(c[0], c[1], c[2]).distanceTo(V(c[3], c[4], c[5]))), { max: 1.2 }); } };
 }
 
 async function class40(ctx, bad) {

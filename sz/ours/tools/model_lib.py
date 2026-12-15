@@ -212,6 +212,42 @@ def strip(files: list[Path], out: Path, cols: int = 9, w: int = 240) -> Path:
     return out
 
 
+def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
+    """Every kind of part that works, shut and at the end of its travel, cut out of the walk film (one of each: 'cab door', not its four sides) -> motion_pairs.jpg"""
+    import re
+
+    from PIL import Image, ImageDraw
+
+    part, seen, jobs = director.WALK_PART.get(mid, director.DOOR_PART[mid]), set(), []
+    for r in wk.get("rows") or []:
+        kind = re.sub(r"\s+\d?[RLab]?$", "", r.get("what", ""))
+        if r.get("rule") == "works" and r.get("t") and r.get("box") and kind not in seen:
+            seen.add(kind)
+            push = {"push", "pedal"} & {o.get("motion") for o in (director.load_json(proof(mid) / "open.json") or {}).get("opens") or [] if o.get("name") == r["what"]}
+            jobs.append((kind, max(0, r["t"][0] - .02), (sum(r["t"]) / 2) if push else r["t"][1] + .02, r["box"]))
+    qc = WS / "qc" / DOOR / part / f"{stage}_pairs"
+    shutil.rmtree(qc, ignore_errors=True)
+    ts = sorted({round(t, 2) for j in jobs for t in j[1:3]})
+    rc, out = run("node", "tools/render.mjs", f"episodes/{DOOR}/index.html", "--q", f"s=1&nocap=1&part={part}", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", qc.relative_to(WS).as_posix(), timeout=7200)
+    if rc:
+        raise SystemExit(out)
+    at = {round(float(f.stem[1:]), 2): f for f in qc.glob("t*.jpg")}
+    w, h, cols = 170, 200, 5
+    sheet = Image.new("RGB", (cols * (2 * w + 10), (len(jobs) + cols - 1) // cols * (h + 18)), "white")
+    for i, (kind, t0, t1, boxes) in enumerate(jobs):
+        x0, y0, x1, y1 = (f(b[k] for b in boxes) for f, k in ((min, 0), (min, 1), (max, 2), (max, 3)))
+        for k, t in enumerate((t0, t1)):
+            im = Image.open(at[round(t, 2)]).convert("RGB")
+            cx, cy = (x0 + x1 + 2) / 4 * im.width, (2 - y0 - y1) / 4 * im.height
+            half = min(im.width / 2, max(60, .9 * (x1 - x0) / 2 * im.width, .9 * (y1 - y0) / 2 * im.height * w / h))
+            cx, cy = min(max(cx, half), im.width - half), min(max(cy, half * h / w), im.height - half * h / w)
+            X, Y = i % cols * (2 * w + 10) + k * w, i // cols * (h + 18)
+            sheet.paste(im.crop((int(cx - half), int(cy - half * h / w), int(cx + half), int(cy + half * h / w))).resize((w, h)), (X, Y + 18))
+            if not k:
+                ImageDraw.Draw(sheet).text((X + 4, Y + 3), f"{kind}: shut | open", fill="black")
+    sheet.save(dst / ("walk_motion_pairs.jpg" if mid in director.WALK_PART else "motion_pairs.jpg"), quality=88)
+
+
 def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pre: str = "") -> tuple[bool, dict | None, list[str]]:
     """One film of the door test at one stage: stagecheck, then its pictures into dst (names prefixed with pre). -> (stagecheck passed, the rendered film's facts, files)"""
     from PIL import Image
@@ -275,6 +311,7 @@ def door(mid: str, stage: str) -> int:
     dst.mkdir(parents=True)
     ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "walkcheck": wk["ok"]}
     secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
+    motion_pairs(mid, wk, stage, dst)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
     if film:
         ev["film"] = film
@@ -324,7 +361,7 @@ def hands(mid: str, modes: list[str]) -> int:
             shutil.copy2(g["file"], f)
             rows.append({**g, "file": f.relative_to(ROOT).as_posix()})
         ok = rc2 == 0 and "STAGECHECK: pass" in log
-        (dst / "grips.json").write_text(json.dumps({"mode": mode, "stagecheck_pass": ok, "fixture": out.strip().splitlines()[-1] if out.strip() else "",
+        (dst / "grips.json").write_text(json.dumps({"mode": mode, "stagecheck_pass": ok, "module_sha": director.module_sha(entry(mid)), **({"film_sha": director.door_film_sha(mid)} if climb else {}), "fixture": out.strip().splitlines()[-1] if out.strip() else "",
                                                      "grips": rows}, indent=1) + "\n", encoding="utf-8")
         print(f"{mode}: stagecheck {'pass' if ok else 'FAIL'}, {len(rows)} grip crops -> {dst.relative_to(ROOT).as_posix()}")
         bad |= rc

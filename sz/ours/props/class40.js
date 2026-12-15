@@ -364,9 +364,9 @@ export async function build(ctx, o = {}) {
     AX.forEach((ax, k) => { const r = k === 3 ? RP : RD, a = new THREE.Group(); a.name = `axle ${e > 0 ? 1 : 2}${k}`; a.position.set(c + e * ax, r, 0); a.userData.r = r; bg.add(a); axles.push(a);
       part('wheel centres', [new THREE.CylinderGeometry(.065, .065, 1.52, 8).rotateX(PI / 2), ...[-1, 1].map(s => new THREE.CylinderGeometry(.13, .13, .05, 16).rotateX(PI / 2).translate(0, 0, s * (ZW + .07)))], iron, a);
       part('wheel discs', [-1, 1].map(s => new THREE.CylinderGeometry(r, r, .12, 32).rotateX(PI / 2).translate(0, 0, s * ZW)), black, a);
-      part('wheel tyres', [-1, 1].flatMap(s => [new THREE.TorusGeometry(r - .014, .03, 6, 32).translate(0, 0, s * (ZW + .035)), new THREE.CylinderGeometry(.025, .025, .04, 8).rotateX(PI / 2).translate(r * .6, 0, s * (ZW + .06))]), steel, a); });
+      part('wheel tyres', [-1, 1].flatMap(s => [new THREE.TorusGeometry(r - .014, .03, 5, 28).translate(0, 0, s * (ZW + .035)), new THREE.CylinderGeometry(.025, .025, .04, 8).rotateX(PI / 2).translate(r * .6, 0, s * (ZW + .06))]), steel, a); });
     for (const [mat, gs] of bn) part(`bogie ${mat === bogieM ? 'frame' : mat === black ? 'bolster' : 'springs and axleboxes'} ${nb}`, gs, mat, bg);
-    movers[`wheels ${nb}`] = k => { for (const a of axles) if (a.parent === bg) a.rotation.z = -k * PI; }; open({ name: `wheels ${nb}`, part: `axle ${nb}0`, kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 180], free: true }, source: 'W', axis: [0, 0, 1], min: 170 }); }
+    movers[`wheels ${nb}`] = k => { for (const a of axles) if (a.parent === bg) a.rotation.z = -k * PI; }; open({ name: `wheels ${nb}`, part: `axle ${nb}0`, behind: 'the bogie frame, as on the real one', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 180], free: true }, source: 'W', axis: [0, 0, 1], min: 170 }); }
 
   const label = new Map([[green, 'green'], [roofM, 'roof trim'], [seamM, 'seams'], [black, 'black'], [iron, 'iron'], [bogieM, 'fuel tank'], [bufM, 'buffer heads'], [rubber, 'rubber'], [lineM, 'cantrail line'], [beamRed, 'buffer beams'], [moss, 'cab dado'], [brass, 'brass'], [knobM, 'black fittings']]);
   for (const [mat, gs] of bins) part(`class 40 ${label.get(mat) || 'parts'}`, gs, mat);

@@ -1,13 +1,42 @@
 {
  "id": "gpo_mailbag",
- "module_sha": "360f9c47222e7026",
+ "module_sha": "3ac7aec1d850360a",
+ "tool_sha": "59e4d0c195b646e6",
  "ok": true,
+ "opens": [
+  {
+   "name": "mouth",
+   "part": "mail bag mouth",
+   "kind": "soft",
+   "motion": "gather",
+   "limits": {
+    "m": [
+     0.08,
+     0.26
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "brass label",
+   "part": "brass label",
+   "kind": "turn",
+   "motion": "flap",
+   "limits": {
+    "deg": [
+     0,
+     100.3
+    ]
+   },
+   "source": "A"
+  }
+ ],
  "rows": [
   {
    "opening": "-",
    "rule": "declared",
    "ok": true,
-   "detail": "1 openings: mouth"
+   "detail": "2 openings: mouth, brass label"
   },
   {
    "opening": "mouth",
@@ -29,6 +58,12 @@
   },
   {
    "opening": "mouth",
+   "rule": "limits",
+   "ok": true,
+   "detail": "gather: moves 26.5 cm, the real part 26.0 cm (source A)"
+  },
+  {
+   "opening": "mouth",
    "rule": "shut",
    "ok": true,
    "detail": "no gap: 441 rays stop at the shut part or its frame"
@@ -44,6 +79,60 @@
    "rule": "no shell",
    "ok": true,
    "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "brass label",
+   "rule": "part",
+   "ok": true,
+   "detail": "'brass label' is a group of its own"
+  },
+  {
+   "opening": "brass label",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 3.2 cm from the part's middle (half its size 3.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "brass label",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (80 at least)"
+  },
+  {
+   "opening": "brass label",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flap: moves 100.3\u00b0, the real part 100.3\u00b0 (source A)"
+  },
+  {
+   "opening": "brass label",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "515 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: inside the bag"
+  },
+  {
+   "opening": "inside the bag",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 8 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
   }
  ]
 }

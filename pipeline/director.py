@@ -1330,7 +1330,7 @@ def model_rows(mid: str) -> list[dict]:
     pr = load_json(pf / f"r{last}" / "probe.json") or {}
     if held(e) or pr.get("grips"):   # a hand-held model, and a vehicle that gives a figure something to hold (grab rails)
         hs = [load_json(f) or {} for f in sorted((pf / "hands").glob("*/grips.json"))]
-        ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips")]
+        ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips") and h.get("module_sha", module_sha(e)) == module_sha(e)]   # crops of an older module prove nothing
         add("hands", bool(ok), f"fixture modes that pass stagecheck with grip crops: {[h.get('mode') for h in ok]}")
     if pr.get("opens"):   # what opens is tested: opencheck on this module, and the door-open test film passed at every stage
         op = load_json(pf / "open.json") or {}
@@ -1381,7 +1381,7 @@ def walk_questions(e: dict, stage: str) -> list[str]:
     return [(f"FULL-MODEL WALK of one library model, stage {stage}: one camera goes through every room of the model and round the outside, and every door, lid, lever, switch, valve and wheel works by "
              "itself as the camera comes to it, on purpose: no hand and no figure is expected, and parts stay open behind the camera. The walk is cut into legs. A machine check has measured that the camera "
              "touches nothing. Is every room a real one (walls, floor, ceiling and things with their own shape), with no empty shell, no bare box and no black hole?"),
-            "PACKET.lines 'motions' lists how each part moves, how far and where that is known from (A = assumed). Does each part you see move that way, about the right point, and is any of it wrong for the real type?",
+            "PACKET.lines 'motions' lists how each part moves, how far and where that is known from (A = assumed). A machine check has measured every pivot and travel. In the sheet motion_pairs.jpg (walk_motion_pairs.jpg) each kind of part is shown shut (left) and at the end of its travel (right): is any of them wrong for the real type (a hinged thing that slides, a part that cannot move there)?",
             "Is there any gap, hole, see-through wall, back of a face, flat picture that stands in for a part, floating part, or a part passing through another?", SIDE_Q]
 
 
@@ -1455,14 +1455,16 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
     if (pf / "side_by_side.jpg").exists():
         files.append(str((pf / "side_by_side.jpg").resolve()))
     figure = DOOR_PART[mid] == "class40"   # the climb: its grip crops are judged too and every hand note blocks; the others open by themselves
-    grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in (load_json(pf / "hands" / "climb" / "grips.json") or {}).get("grips") or []] if figure else []
+    hp = load_json(pf / "hands" / "climb" / "grips.json") or {}
+    fresh = {k: hp.get(k) for k in now} == now and hp.get("stagecheck_pass")   # crops of another module or film prove nothing about this one
+    grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in hp.get("grips") or []] if figure and fresh else []
     if figure and not grips:
-        bad("hands", "no grip crops of the climb", f"model_lib.py hands {mid} climb")
+        bad("hands", "no passing grip crops of the climb on this module and film", f"model_lib.py hands {mid} climb")
         machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
     packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}", "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
               "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
-                        {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves"}],
+                        {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves; the letter is the source that the real type has this part and works it so, the degrees and metres are assumed"}],
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     walk = None

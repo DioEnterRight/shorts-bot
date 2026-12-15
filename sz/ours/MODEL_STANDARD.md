@@ -15,7 +15,8 @@ Every model in `sz/ours/props/` is built to this. The method (brief, rounds, jud
    (a windscreen, a riveted plate), and the module says so with the reason (`fixed: { name: why }`).
 3. **Every part moves the way the real one does** (owner, 15 December: "every single thing it shows should be workable"). Look the exact type up
    first: a slider slides, a hinge swings, a lever is pulled through its notches, a switch flips, a seat folds only if that type's seat
-   folds. Each entry of `opens` says `motion` (how), `limits` (how far, degrees or metres) and `source` (where that is known from; `A` = assumed).
+   folds. Each entry of `opens` says `motion` (how), `limits` (how far, degrees or metres) and `source` (who says the real type has this part
+   and works it so; `A` = assumed). A travel no source gives is assumed, and the entry's `facts` say so.
    **An invented motion is as wrong as a missing one:** what no source shows and no such thing does on the real type is taken out.
 4. **No fake flat face.** A door, window, grille or dial is never a picture or a plane laid on a solid: it has a hole, a depth, two sides.
    What is paint or paper on the real thing (a number, a notice, a dial's card) may be flat and is listed (`drawn: { name: what }`).
