@@ -223,3 +223,19 @@ allowed) or a faster rasteriser can cut it; the one on offer draws a different s
 - JPEG encode time inside `grab()` on its own.
 - A GPU render of town-square, train-robbery or the demo shot (only golden-spike's T4 final exists to compare).
 - Lavapipe on the train-robbery night sky across CPUs (golden-spike's day sky was checked).
+
+## Addendum: prompt 1e2 (14-15 Dec 2026)
+
+**Still No.** The `github` backend now exists (`sz/ours/ci/film_render.mjs`, `pipeline/github_render.py`,
+`.github/workflows/sz-render.yml`), but no free renderer is both fast enough and equal to SwiftShader's picture.
+
+- **Lavapipe failed the full-film check** (golden-spike, all 523 frames, sky masked, run 49331793204): p99 colour difference
+  above 8/255 on 432 frames, SSIM below 0.99 on 54. Flicker and the capability report pass. Shiny metal reflects lavapipe's
+  different clouds. It is not the default. Accepting those reflections, like the sky itself, is the owner's call.
+- **Runner-hours per heavy 45 s video** (every stage, 20 % of the frames redrawn once): SwiftShader 219, lavapipe 51.
+- **2 heavy videos a day: no-go.** The render queue may use 8 of the account's 20 slots, 173 slot-hours a day with 10 % kept
+  for retries, and the daily kit farm already uses 98 of them.
+- **The slot test failed.** While the full film rendered, Post waited up to 61 minutes (up to 12 without the kit farm running
+  beside it). The first cap, 11, had missed a fourth repo on the account.
+- **A frame depends on the frames before it.** A shard that loads the page just before its first frame draws ghost shadows of
+  figures that were never posed. Shards now load at the film's start and replay the skipped frames undrawn.

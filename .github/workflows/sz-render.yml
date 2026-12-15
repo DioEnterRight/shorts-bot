@@ -2,7 +2,7 @@ name: SZ render
 run-name: SZ render ${{ github.event_name == 'workflow_dispatch' && inputs.label || 'ticket' }}
 
 # The `github` render backend (prompt 1e2): Segment Zero frames on the account's free runners with a pinned CPU
-# rasteriser (Mesa lavapipe by default), planned by pipeline/github_render.py, drawn by sz/ours/ci/film_render.mjs.
+# rasteriser (named by the ticket; no default: lavapipe failed the full-film check), planned by pipeline/github_render.py, drawn by sz/ours/ci/film_render.mjs.
 #   plan      ticket -> sub-frame counts (or scene keys when the frame cache is on) -> shards balanced by motion-blur
 #             sub-frames, one renderer per shard; the render queue cap (never all 20 slots) from live use
 #   render    one job per shard: pinned Chrome for Testing + pinned Mesa (renderer_setup.sh, fails closed), capability

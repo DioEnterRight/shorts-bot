@@ -1,5 +1,6 @@
 """GITHUB RENDER BACKEND (prompt 1e2): Segment Zero frames rendered on the account's free GitHub runners with a CPU
-rasteriser (Mesa lavapipe by default; SwiftShader, Windows WARP and arm64 arms for the bake-off), planned here and run by
+rasteriser (the ticket names it: SwiftShader is the reference; Mesa lavapipe failed the full-film picture check, so it is no default;
+Windows WARP, macOS Metal and arm64 arms for the bake-off), planned here and run by
 .github/workflows/sz-render.yml with sz/ours/ci/film_render.mjs.
 
   ticket (JSON) -> plan: per render, frames split into contiguous shards by MOTION-BLUR SUB-FRAMES (a heavy frame costs
