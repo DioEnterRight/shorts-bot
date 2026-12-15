@@ -3441,6 +3441,24 @@
       "video_id": "20261215-012625-en-layaway",
       "status": "produced",
       "created": "2026-12-15T06:18+05:30"
+    },
+    {
+      "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
+      "question": "Why does the Mint lose money on every nickel?",
+      "hook": "Making one five-cent coin costs the government nearly fourteen cents.",
+      "angle": "A coin that is worth less as money than as metal, shown as a tiny factory story. The US Mint reported about 13.8 cents per nickel in FY2024; confirm the current figure before scripting.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-062036-en-the-nickel-that-costs-more-t",
+      "status": "produced",
+      "created": "2026-12-15T07:27+05:30"
     }
   ],
   "backlog": [
@@ -4390,43 +4408,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
-      "title": "The Coin That Costs More Than Itself",
-      "question": "Why does the Mint lose money on every nickel?",
-      "hook": "Making one five-cent coin costs the government nearly fourteen cents.",
-      "angle": "A coin that is worth less as money than as metal, shown as a tiny factory story. The US Mint reported about 13.8 cents per nickel in FY2024; confirm the current figure before scripting.",
-      "why_care": "It shows the metal in a coin can be worth more than the money it represents, which is why melting coins is a crime.",
-      "payoff": "The government pays fourteen cents to make a coin that buys five, and keeps making them.",
-      "visual_moments": [
-        "A coin press stamps nickels as a cost tag of 13.8 rises above the pile",
-        "A scale with one nickel on one side and three on the other",
-        "A man tries to melt a pile of nickels and a policeman taps his shoulder"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Gadgets Explained",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "why_mechanism",
-        "hook": "giant_number",
-        "tone": "satirical",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen (US Mint annual reports; the exact figure is not verified this run; the end-of-penny episode was already made, so keep the angle on the nickel's metal)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-15T00:56+05:30"
     }
   ]
 }

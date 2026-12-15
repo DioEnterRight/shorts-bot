@@ -6843,6 +6843,32 @@
       "yt_video_id": "7RSZOXjRHio",
       "yt_state": "posted",
       "published_at": "2026-12-15T07:24+05:30"
+    },
+    {
+      "id": "20261215-062036-en-the-nickel-that-costs-more-t",
+      "title": "The Coin That Costs More Than Itself",
+      "topic": "The nickel that costs more than five cents",
+      "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Making one five-cent coin costs the government nearly fourteen cents.",
+      "duration": 71.29,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261215-062036-en-the-nickel-that-costs-more-t",
+      "status": "queued",
+      "created": "2026-12-15T07:27+05:30"
     }
   ],
   "version": 2,
