@@ -1,7 +1,7 @@
 {
  "mode": "lampgap",
  "stagecheck_pass": false,
- "module_sha": "2d84880eaf60c85b",
+ "module_sha": "47dabe4228875ae2",
  "fixture": "ok   lampgap (expects hand-gap) \u00b7 findings:       3 hand-gap",
  "grips": [
   {

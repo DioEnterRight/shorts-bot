@@ -1,19 +1,54 @@
 {
  "id": "br_handlamp",
  "stage": "mid",
- "module_sha": "2d84880eaf60c85b",
+ "module_sha": "47dabe4228875ae2",
  "film_sha": "1047a85ae6ed0fac",
- "verdict": "fix",
- "judge": "machine",
- "fixes": [
-  {
-   "kind": "door:skipped",
-   "what": "the stage before it (rough) has no pass on this module and film",
-   "where": "proof/br_handlamp/door/mid",
-   "fix": "walk the stages in order"
-  }
- ],
- "answer": null,
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "47dabe4228875ae2+1047a85ae6ed0fac+mid",
+  "sight": "3732",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. From 1.5 s to 3.5 s the curved back door turns about its vertical edge on two black hinge barrels, ending at roughly 110 degrees (t02.00, t03.00, t03.50, motion_pairs). It does not slide, shrink or vanish, and it holds that angle from 4 s to 9.5 s. The door's inner face has a brass latch.",
+   "2": "Yes, there is a real inside. From the door I see the shade, a cylinder of red, green and clear glass panes that turns about its own axis (red at 4 s, green at 8.5 s, red at 9 s). Inside it are the flame on a square cream wick, the tapered brass burner, the toothed wick-winder wheel with its spindle, the dark filler cap and its brass neck, a brass oil reservoir below, and a metal gallery ring. A tan inner wall sits behind them. These are at different depths.",
+   "3": "No real gaps. The cream and background seen through the clear pane at 8.2 s and in the left strip at 4.4 s is the clear glass segment looking out through the front lens, which is consistent. The door seam is tight when shut (t01.40, t02.00). Note: the wick-winder wheel and the filler-cap neck both sit right on the gallery ring (t05.50, t06.50), so the ring crosses them in view. It reads as the ring being in front, not as a clip, so I did not make it blocking.",
+   "4": "Yes. The opening and inside are lit and in focus. The flame is clear and the warm glow on the reservoir is strong, though a little blown out at the reservoir. The camera orbits to the door side by 2.5 s and the door is never hidden. Frames t05.50 to t06.50 show the winder and cap in clear detail.",
+   "5": "All four moving parts match the real type. The back door is a hinged swing and rotates about its hinge. The filler cap is hinged and tilts open about 110 degrees. The wick winder is a wheel and its teeth rotate in place. The aspect knob turns about its vertical axis: the black bar moves from one side of the knob to the other. The shade rotates and brings red, then green, in front. Nothing slides that should hinge. Note: the knob's bar is off-centre and overhangs the knob on one side, which looks slightly odd.",
+   "6": "No floating parts, no see-through walls and no back-of-face artefacts found. The wheel and cap sit on the reservoir and neck and are not floating. The ring crossing noted in answer 3 is the only overlap. Note: the coloured glass panes are opaque flat colour. When a coloured pane turns in front of the flame it hides the flame entirely (right half of the shade pair, t08.20) instead of letting it glow through.",
+   "7": "Ours is better made than PACK's plain hand_lantern: it has the lens ring, vent cap, hinged door, shade and a full inner mechanism. Clearly worse: the flame is a smooth opaque teardrop with no glow. The burner, winder and cap are visibly faceted low-poly. The red and green panes are flat saturated colour with vertical banding, not glass. The reservoir is yellow-blown. All of this is note-level only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.5-9.5 s",
+    "what": "Coloured shade panes are opaque flat colour; when one turns in front of the flame the flame vanishes instead of glowing through.",
+    "fix": "Make the panes semi-transparent, or add a soft glow on the pane."
+   },
+   {
+    "severity": "note",
+    "time": "5.5-6.5 s",
+    "what": "The gallery ring passes through the wick-winder wheel and the filler-cap neck in view.",
+    "fix": "Lift the wheel and neck clear of the ring, or tuck the ring behind them."
+   },
+   {
+    "severity": "note",
+    "time": "0.2 s, aspect knob",
+    "what": "The black bar on the aspect knob is off-centre and overhangs one side.",
+    "fix": "Centre the bar on the knob."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Flame is faceted and opaque. Burner and winder are low-poly. The reservoir light is blown out.",
+    "fix": "Optional polish: more segments on the lathe parts, a softer flame, less light on the reservoir."
+   }
+  ],
+  "fixes": []
+ },
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",

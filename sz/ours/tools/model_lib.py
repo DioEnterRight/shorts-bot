@@ -396,6 +396,7 @@ def save(mid: str) -> int:
     data = json.loads(director.INDEX.read_text(encoding="utf-8"))
     for e in data["entries"]:
         if e["id"] == mid:
+            e.pop("status", None)   # a saved build has no "not saved yet" note any more
             e.update(poly=probe["triangles"], size_m=probe["size"], grips=probe["grips"], sections=probe.get("sections") or [], opens=[{k: o.get(k) for k in ("name", "part", "kind", "motion", "limits", "source")} for o in probe.get("opens") or []], glb=glb.relative_to(ROOT).as_posix(), proof=proof(mid).relative_to(ROOT).as_posix() + "/")
     director.INDEX.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"saved {mid}: {probe['triangles']} triangles, size {probe['size']} m, GLB {glb.stat().st_size} bytes")
