@@ -34,8 +34,8 @@ const def = {
   hair: sideHair(R.h, R.hl, { y0: -.2, k: .17 }), hairTop(Hd) { tufts(Hd, R.h, R.hl, .12); },
   G: { ...G_KID }, bodyW: 1.06, top: .86, flare: 1.02, face(c) { blush(c, TONE.deep); },
   // from the side the blade stands out behind his back, edge on
-  extra(Hd) { const g = Hd.back > .6 ? 0 : clamp((Math.abs(Hd.fx) - .6) * 5); if (g < .05) return; const d = -Math.sign(Hd.fx), x = d * (.2 * 1.06 / .26 * .84); Hd.frame(c => { const w = .34 * g;
-    for (const [y0, y1, k, col] of [[-1.5, -.98, .6, R.c], [-2.45, -1.42, 1, R.w]]) { c.beginPath(); c.roundRect(d > 0 ? x : x - w * k, y0, w * k, y1 - y0, .05); c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); c.fillStyle = col; c.fill(); }
+  extra(Hd) { const g = Hd.back > .6 ? 0 : clamp((Math.abs(Hd.fx) - .6) * 5); if (g < .05) return; const d = -Math.sign(Hd.fx), x = d * (.2 * 1.06 / .26 * .84); Hd.frame(c => { const w = .19 * g, X = k => x + d * w * k, sh = pts => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(X(q[0]), q[1]) : c.moveTo(X(q[0]), q[1])); c.closePath(); };   // a slim slab: thin at the shoulders, the spine's swell low down, a long red grip
+    for (const [pts, col] of [[[[.16, -.62], [.62, -.62], [.62, -1.3], [.16, -1.3]], R.c], [[[0, -1.24], [.72, -1.24], [1, -2.05], [.8, -2.45], [0, -2.45]], R.w]]) { sh(pts); c.lineWidth = LWH(Hd); c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); sh(pts); c.fillStyle = col; c.fill(); }
     c.beginPath(); c.moveTo(x - d * .1, -1.95); c.lineTo(x + d * (w + .02), -1.95); c.lineWidth = .17; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .1; c.strokeStyle = '#e9dcc0'; c.stroke(); }); },
   costume: cricketCostume, boot: { col: '#f2eee4', sole: '#9b8f7a', lace: '#8a5a3a' },
   EX: { calm: { open: .82, browA: 1, smile: .65, mw: .16 }, smile: { open: .78, browA: 1, smile: 1, mw: .22 }, laugh: { squint: 1, browA: 1, smile: 1, mopen: 1, teeth: 1, tongue: 1, mw: .31 } },

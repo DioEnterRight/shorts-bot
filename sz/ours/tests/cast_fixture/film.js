@@ -21,6 +21,7 @@ export async function build(ctx) {
   if (!def) throw new Error(`cast fixture: no character ${who}`);
   ctx.setRange(.1, 400);
   const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
+  kit.group.getObjectByName('outside').material.color.multiplyScalar(.4);   // the window right behind the heads: its glow spilled over dark hair as a white blob
   const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);
   const a = R6.make(ctx, def), G = a.G, neck = R6.standY(G) * .972 + G.TL;
   // the prop: its origin is the grip (the hand closes there), its handle a part named 'handle'
@@ -54,9 +55,9 @@ export async function build(ctx) {
         S = A.over(S, { hands: { [side]: t < .8 ? { mix: [ready, up, ss(seg(t, .5, .8))] } : t < .95 ? { mix: [up, above, ss(seg(t, .8, .95))] } : t < 1.1 ? { mix: [above, fist, ss(seg(t, .95, 1.1))] } : t < 1.25 ? fist : { mix: [fist, carry, ss(seg(t, 1.25, 1.75))] } }, holds: t >= 1.1, hand: side, vessel: 0, ...(t < 1.3 ? { lookAt: to } : {}) }); }
       else if (t < 3.6) S = A.over(S, A.hold({ side, ...LH }));
       else {   // down onto crate 2, closed until the prop stands; the closed hand lifts straight off the handle, back to the chest, and hangs at the side once the person has turned (a spread hand here reads as a V sign)
-        const to = trk.reach(Math.min(t, 3.95)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side, ...LH }).hands[side].mix[1];
-        const clear = { ...fist, grip: to.clone().addScaledVector(V(camP0.x - to.x, 0, camP0.z - to.z).normalize(), .12).add(V(0, .16, 0)) }, near = A.hold({ side, at: [.24, .16, -.1] }).hands[side].mix[1];   // near: in front of the chest until the turn is done, so the arm never swings through the crate
-        S = A.over(S, { hands: { [side]: t < 3.95 ? { mix: [carry, fist, ss(seg(t, 3.55, 3.95))] } : t < 3.97 ? fist : t < 4.3 ? { mix: [fist, clear, ss(seg(t, 3.97, 4.11))] } : t < 5.6 ? { mix: [clear, near, ss(seg(t, 4.3, 4.6))] } : { mix: [near, A.REST, ss(seg(t, 5.6, 6.0))] } }, holds: t < 4.16, hand: side, vessel: 0, ...(t > 3.6 && t < 4.3 ? { lookAt: to } : {}) }); }
+        const toCam = V(camP0.x, 0, camP0.z).sub(trk.reach(3.95).setY(0)).normalize(), to = trk.reach(Math.min(t, 3.95)).addScaledVector(toCam, .03 * ss(seg(t, 3.6, 3.85))).add(V(0, -.004, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side, ...LH }).hands[side].mix[1];
+        const clear = { ...fist, grip: to.clone().addScaledVector(toCam, .1).add(V(0, .16, 0)) }, near = A.hold({ side, at: [.24, .16, -.1] }).hands[side].mix[1];   // near: in front of the chest until the turn is done, so the arm never swings through the crate
+        S = A.over(S, { hands: { [side]: t < 3.95 ? { mix: [carry, fist, ss(seg(t, 3.55, 3.95))] } : t < 3.97 ? fist : t < 4.3 ? { mix: [fist, clear, ss(seg(t, 3.97, 4.11))] } : t < 5.6 ? { mix: [clear, near, ss(seg(t, 4.3, 4.6))] } : { mix: [near, A.REST, ss(seg(t, 5.6, 6.0))] } }, holds: t < 4.16, hand: side, vessel: 0, ...(t > 3.6 && t < 4.3 ? { lookAt: to.clone().add(V(0, .6, 0)) } : {}) }); }
       if (t > 2.2 && t < 5.6) { const o = side === 'L' ? 'R' : 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
       S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
       a.draw(S, { t }); trk.update(t);
