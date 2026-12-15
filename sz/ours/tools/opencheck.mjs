@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // tools/opencheck.mjs: the full-model test of a library model, without a render (sz/ours/MODEL_STANDARD.md §0 and §7). Run from the workspace root (sz/ws), on an episode
 // that has the module (node ../ours/tools/add-ours.mjs <slug>):
-//   node ../ours/tools/opencheck.mjs episodes/<slug>/index.html props/<id> [--out qc/<slug>/<id>/open.json] [--plant empty|centre|gap|stuck|undeclared|flat|hole] [--only <part of an opening's name>]
+//   node ../ours/tools/opencheck.mjs episodes/<slug>/index.html props/<id> [--out qc/<slug>/<id>/open.json] [--plant empty|centre|gap|stuck|short|undeclared|flat|hole] [--only <part of an opening's name>]
 // It opens the module's demo (?m=props/<id>, which returns { model, api }), reads api.opens and measures every opening with rays, without a render:
-//   api.opens = [{ name, part, kind: 'hinge' | 'slide' | 'soft' | 'turn', axis: [x, y, z], outline: [4 corners of the opening, model frame], eye: [x, y, z] (a point in front of it,
-//                  outside, model frame), inside: [names of the parts a viewer sees through it], set: k => … (k 0 shut … 1 open), min? (hinge: degrees, default 60) }]
+//   api.opens = [{ name, part, kind: 'hinge' | 'slide' | 'soft' | 'turn' | 'push', axis: [x, y, z], outline: [4 corners of the opening, model frame], eye: [x, y, z] (a point in front of it,
+//                  outside, model frame), inside: [names of the parts a viewer sees through it], set: k => … (k 0 shut … 1 open), min? (hinge: degrees, default 60),
+//                  motion (how the real part moves: swing, slide, lever, wheel, knob, flip, push, pedal, louvre …), limits: { deg | m: [from, to] }, source (where that is known from; 'A' = assumed) }]
 // Rows (all must pass):
 //   declared   the model says what opens            part       the moving part is in the model under its name, a group of its own
 //   pivot      the part's origin sits on its edge (a leaf that turns about its middle fails), and stays still while it turns
@@ -13,13 +14,14 @@
 //   inside     open, rays through the opening meet ≥ 3 of the named inside parts, ≥ 35 % of the rays land on them, at ≥ 3 different depths (an opening under 20 cm: 2 and 2)
 //   no shell   open, no ray leaves the model without meeting a solid part (a pane of glass may be passed), and none meets the back of a face first
 //   no clip    while it moves, no point of the part passes through a fixed part
-//   a 'turn' (wheel, lever, knob, bogie, fan: at 'middle' | 'end', min degrees) has part, pivot, moves and no clip only
+//   a 'turn' (wheel, lever, knob, bogie, fan: at 'middle' | 'end', min degrees) has part, pivot, moves, limits and no clip only; a 'push' (button) the same: it slides along its axis by its limit
+//   limits     the part moves as far as the model declares, no less and no more (± 4 %, 1.5° or 1 mm); motion, limits and source are declared
 // and for the whole model:
 //   section    per room of api.sections ({ name, box, eye | eyes, parts }): from inside, everything shut, no ray leaves but through glass, none meets the back of a face, ≥ 6 of its named parts are seen
 //   whole      every part named like something that works (door, hatch, lid, window, panel, wheel, lever, knob, cap, valve …) belongs to an opening, or api.fixed / api.drawn says why not
 //   flat face  no opaque plane stands in for a part, but for what api.drawn lists as paint or paper
 // --plant breaks the model on purpose (the test of this test): empty = the inside parts are hidden, centre = the part's pivot is moved to its middle,
-// gap = the shut part is 6 cm short of its frame, stuck = set() does nothing, undeclared = one opening is not declared,
+// gap = the shut part is 6 cm short of its frame, stuck = set() does nothing, short = it stops at three quarters of its way, undeclared = one opening is not declared,
 // flat = a plane hangs in the first room, hole = whatever stands behind one direction of the first room's view is missing. Exit 0 = OPENCHECK: pass.
 import http from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -30,7 +32,7 @@ import os from 'node:os';
 
 const [page, mod, ...rest] = process.argv.slice(2);
 const opt = {}; for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) opt[rest[i].slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true;
-if (!page || !mod) { console.error('usage: opencheck.mjs episodes/<slug>/index.html props/<id> [--out open.json] [--plant empty|centre|gap|stuck|undeclared|flat|hole]'); process.exit(2); }
+if (!page || !mod) { console.error('usage: opencheck.mjs episodes/<slug>/index.html props/<id> [--out open.json] [--plant empty|centre|gap|stuck|short|undeclared|flat|hole]'); process.exit(2); }
 const ROOT = process.cwd();
 let puppeteer;
 for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(ROOT, 'node_modules', 'puppeteer-core', ...p); if (!puppeteer && existsSync(f)) try { puppeteer = (await import(pathToFileURL(f).href)).default; } catch {} }
@@ -76,17 +78,18 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
   for (const o of opens) {
     if (only && !o.name.includes(only)) continue;
     if (['undeclared', 'flat', 'hole'].includes(plant)) break;
-    const part = (() => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; })(), set = plant === 'stuck' ? () => {} : k => { o.set(k); g.updateMatrixWorld(true); };
+    const part = (() => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; })(), set = plant === 'stuck' ? () => {} : k => { if (plant === 'short') k *= .75; o.set(k); g.updateMatrixWorld(true); };
     add(o.name, 'part', part && (!part.isMesh || o.kind === 'soft'), part ? `'${o.part}' ${part.isMesh ? 'is a mesh' : 'is a group of its own'}` : `no part named '${o.part}' in the model`);
     if (!part) continue;
     set(0); g.updateMatrixWorld(true);
     const ax = V(o.axis || [0, 1, 0]).normalize(), Q = (o.outline || []).map(V), eye = V(o.eye || [0, 0, 0]);
-    const turns = o.kind === 'turn';
+    const turns = o.kind === 'turn' || o.kind === 'push';
+    const lim = (v, u) => { const L = o.limits && o.limits[u], to = L && L[1], tol = Math.max(u === 'deg' ? 1.5 : .001, .04 * (to || 0)), f = u === 'deg' ? x => `${x.toFixed(1)}°` : x => `${(x * 100).toFixed(1)} cm`; add(o.name, 'limits', !!(o.motion && o.source && L) && Math.abs(v - to) <= tol, L && o.motion && o.source ? `${o.motion}: moves ${f(v)}, the real part ${f(to)} (source ${o.source})` : 'no motion, limits or source declared'); };
     if (!turns && Q.length !== 4) { add(o.name, 'declared', false, 'the opening has no outline of 4 corners'); continue; }
     if (plant === 'centre') { const b = new THREE.Box3(); part.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(part.matrixWorld.clone().invert(), m.matrixWorld))); } });
       const c = b.getCenter(new THREE.Vector3()); for (const ch of part.children) ch.position.sub(c); part.position.add(c.clone().applyQuaternion(part.quaternion)); g.updateMatrixWorld(true); }
     if (plant === 'empty') g.traverse(m => { if ((o.inside || []).includes(m.name)) m.visible = false; });
-    if (plant === 'gap') part.scale.set(part.scale.x * .9, part.scale.y, part.scale.z * .9);
+    if (plant === 'gap') { if (o.kind === 'soft') { const f = o.set; o.set = k => f(Math.max(k, .3)); set(0); } else part.scale.set(part.scale.x * .9, part.scale.y, part.scale.z * .9); }
     g.updateMatrixWorld(true);
     const mine = meshes.filter(m => under(m, part) && shown(m)), fixedM = meshes.filter(m => !under(m, part) && shown(m));
     const inv = part.matrixWorld.clone().invert(), lb = new THREE.Box3(), m4 = new THREE.Matrix4(), p3 = new THREE.Vector3();
@@ -96,7 +99,9 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
     // sample points of the moving part (its own frame)
     const pts = []; for (const m of mine) { const pos = m.geometry.attributes.position, st = Math.max(1, Math.floor(pos.count / 160)), M = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld); for (let i = 0; i < pos.count; i += st) pts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(M)); }
     const world = () => pts.map(p => p.clone().applyMatrix4(part.matrixWorld));
-    if (turns) {
+    if (o.kind === 'push') { set(1); const d = at().sub(o0), off = d.clone().addScaledVector(ax, -d.dot(ax)).length(), ang = part.getWorldQuaternion(new THREE.Quaternion()).angleTo(q0); set(0);
+      add(o.name, 'pivot', off < 5e-4 && ang < .01, `it slides along its axis (${(off * 1000).toFixed(1)} mm beside it)`); add(o.name, 'moves', d.length() >= .003, `goes in ${(d.length() * 1000).toFixed(1)} mm`); lim(d.length(), 'm'); }
+    else if (turns) {
       // the axis through the part's origin: a wheel's passes its middle, a lever's its foot (across the axis; the axis is given in the model's frame)
       const la = ax.clone().transformDirection(inv), c = lb.getCenter(new THREE.Vector3()), off = c.clone().addScaledVector(la, -c.dot(la)).length(), half = Math.max(...['x', 'y', 'z'].map(a => ls[a] * Math.sqrt(Math.max(0, 1 - la[a] * la[a])))) / 2;
       const w0 = world(), turnsBy = () => { let best = 0; const w1 = world(); w0.forEach((a, i) => { const p = a.clone().sub(o0), q = w1[i].clone().sub(o0); p.addScaledVector(ax, -p.dot(ax)); q.addScaledVector(ax, -q.dot(ax)); if (p.length() > .6 * half) best = Math.max(best, p.angleTo(q) * 180 / Math.PI); }); return best; };
@@ -104,20 +109,20 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
       const moved = at().distanceTo(o0); set(0);
       const okP = o.at === 'end' ? off > .35 * half : off < .12 * half + .01;
       add(o.name, 'pivot', okP && moved < .002, `the axis is ${(off * 100).toFixed(1)} cm from the part's middle (half its size ${(half * 100).toFixed(1)} cm; declared to turn about its ${o.at || 'middle'}), the pivot moved ${(moved * 100).toFixed(1)} cm`);
-      add(o.name, 'moves', ang >= (o.min || 30) && last > 1, `turns ${ang.toFixed(0)}° (${o.min || 30} at least)`);
+      add(o.name, 'moves', ang >= (o.min || 30) && last > 1, `turns ${ang.toFixed(0)}° (${o.min || 30} at least)`); lim(ang, 'deg');
     } else if (o.kind === 'hinge') {
       // the hinge line through the part's origin: how far is it from the nearest edge of the part, across the axis
       const la = ax.clone().transformDirection(inv), k = ['x', 'y', 'z'].filter(a => Math.abs(la[a]) < .7), big = k.sort((a, b) => ls[b] - ls[a])[0], edge = Math.min(Math.abs(lb.min[big]), Math.abs(lb.max[big]));
       set(1); const moved = at().distanceTo(o0), ang = part.getWorldQuaternion(new THREE.Quaternion()).angleTo(q0) * 180 / Math.PI; set(0);
       add(o.name, 'pivot', edge <= Math.min(.06, .15 * ls[big]) && moved < .002, `the hinge line is ${(edge * 100).toFixed(1)} cm from the part's edge (${(Math.min(.06, .15 * ls[big]) * 100).toFixed(1)} at most), the pivot moved ${(moved * 100).toFixed(1)} cm`);
-      add(o.name, 'moves', ang >= (o.min || 60), `turns ${ang.toFixed(0)}° (${o.min || 60} at least)`);
+      add(o.name, 'moves', ang >= (o.min || 60), `turns ${ang.toFixed(0)}° (${o.min || 60} at least)`); lim(ang, 'deg');
     } else if (o.kind === 'slide') {
       set(1); const tr = at().distanceTo(o0), ang = part.getWorldQuaternion(new THREE.Quaternion()).angleTo(q0); set(0);
-      add(o.name, 'pivot', ang < .01, `a slide does not turn (${(ang * 180 / Math.PI).toFixed(1)}°)`); add(o.name, 'moves', tr >= .7 * wide, `travels ${tr.toFixed(2)} m of a ${wide.toFixed(2)} m opening`);
+      add(o.name, 'pivot', ang < .01, `a slide does not turn (${(ang * 180 / Math.PI).toFixed(1)}°)`); add(o.name, 'moves', tr >= .7 * wide, `travels ${tr.toFixed(2)} m of a ${wide.toFixed(2)} m opening`); lim(tr, 'm');
     } else {   // soft: a mouth that widens by its shape
       const r = () => { let best = 0; const b = new THREE.Box3(); part.traverse(m => { if (m.isMesh) { const pos = m.geometry.attributes.position; for (let i = 0; i < pos.count; i += 2) { p3.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); if (p3.y > flat.y - .02) best = Math.max(best, Math.hypot(p3.x - flat.x, p3.z - flat.z)); } } }); return best; };
       set(0); const r0 = r(); set(1); const r1 = r(); set(0);
-      add(o.name, 'pivot', true, 'a soft part: it opens by its shape, no hinge'); add(o.name, 'moves', r1 >= 1.6 * r0, `its mouth widens from ${(r0 * 100).toFixed(1)} to ${(r1 * 100).toFixed(1)} cm radius`);
+      add(o.name, 'pivot', true, 'a soft part: it opens by its shape, no hinge'); add(o.name, 'moves', r1 >= 1.6 * r0, `its mouth widens from ${(r0 * 100).toFixed(1)} to ${(r1 * 100).toFixed(1)} cm radius`); lim(r1, 'm');
     }
     // a grid over the opening; a point (u, v) of it, e > 0 reaches over the edge
     const N = 21, P = (u, v) => Q[0].clone().lerp(Q[1], u).lerp(Q[3].clone().lerp(Q[2], u), v), FAR = 40, inside = n => (o.inside || []).some(q => named(n, q));
@@ -154,15 +159,15 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
           const fr = hs.find(h => !h.back && !h.glass); if (f.back && !(fr && fr.d < f.d + .004)) { back++; const k = nameOf(f.m); backs[k] = (backs[k] || 0) + 1; } else for (const h of fr && fr !== f ? [fr, f] : [f]) for (const p of q.parts || []) if (named(h.m, p)) met.add(p); } }
       const tops = Object.entries(backs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([a, b]) => `${a} ×${b}`).join(', ');
       add(q.name, 'section', !out && !leave && !back && met.size >= 6, `${n} rays from inside: ${leave} leave the model, ${back} meet the back of a face${tops ? ` (${tops})` : ''}, ${met.size} named things seen (6 at least)${out ? ', the eye stands outside its box' : ''}${ex.length ? ', e.g. towards ' + JSON.stringify(ex.slice(0, 3)) : ''}`); }
-    const WORKS = /\b(door|doors|hatch|lid|flap|window|windows|windscreen|pane|panes|panel|panels|louvre|grille|shutter|drawer|wheel|wheels|lever|handle|knob|crank|cap|valve|tap|fan|bogie|wiper|switch|switches|winder)\b/i;
-    const listed = (n, L) => Object.keys(L).some(k => n === k || n.startsWith(k)), part = o => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; }, works = opens.map(part).filter(Boolean), loose = new Set(), flats = new Set(), sz = new THREE.Vector3();
+    const WORKS = /\b(door|doors|hatch|lid|flap|window|windows|windscreen|pane|panes|panel|panels|louvre|grille|shutter|drawer|wheel|wheels|lever|handle|knob|crank|cap|valve|tap|fan|bogie|wiper|switch|switches|winder|button|pedal|key|shutter|shutters|grilles)\b/i;
+    const listed = (n, L) => Object.keys(L).some(k => n === k || n.startsWith(k)), part = o => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; }, works = opens.flatMap(o => [part(o), ...(o.linked || []).map(n => part({ part: n }))]).filter(Boolean), loose = new Set(), flats = new Set(), sz = new THREE.Vector3();
     for (const m of meshes) { const n = nameOf(m), chain = []; for (let q = m; q && q !== g; q = q.parent) if (q.name) chain.push(q.name); const dr = chain.some(c => listed(c, drawn));
       if (WORKS.test(n) && !works.some(w => under(m, w)) && !dr && !chain.some(c => listed(c, fixed))) loose.add(n);
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); m.geometry.boundingBox.getSize(sz); const d = sz.toArray().sort((a, b) => a - b); if (d[0] < .002 && d[1] * d[2] > .004 && !clear(m) && !dr) flats.add(n); }
     add('-', 'whole', loose.size === 0, loose.size ? `${loose.size} parts look as if they worked and do not: ${[...loose].slice(0, 12).join(', ')} (make them open, or say in api.fixed why the real one is fixed)` : `every part named like one that works does, or is listed: ${Object.keys(fixed).length} fixed, ${Object.keys(drawn).length} drawn`);
     add('-', 'flat face', flats.size === 0, flats.size ? `flat planes that stand in for a part: ${[...flats].slice(0, 12).join(', ')}` : 'no opaque plane but the listed paint and paper');
   }
-  return { model: g.name, sections: sections.map(q => q.name), opens: opens.map(o => ({ name: o.name, part: o.part, kind: o.kind, inside: o.inside })), rows };
+  return { model: g.name, sections: sections.map(q => q.name), opens: opens.map(o => ({ name: o.name, part: o.part, kind: o.kind, motion: o.motion, limits: o.limits, source: o.source, inside: o.inside })), rows };
 }, { plant: opt.plant || '', only: opt.only || '' });
 await browser.close(); server.close();
 if (errors.length || !res || res.error) { console.error('opencheck:', [...errors, res && res.error].filter(Boolean).join('\n')); process.exit(1); }

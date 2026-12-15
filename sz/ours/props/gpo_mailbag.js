@@ -8,6 +8,8 @@
 // camera), the camera-side hand lies on the belly: a full sack is carried like that. grips lists both places.
 //   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 }) → { group, set({ mouth: 0 tied … 1 open, label: 0 … 1 (the brass label lifted to be read) }), grips, opens, sections, fixed, drawn, walk, dims }
 // demo(ctx): ?m=props/gpo_mailbag — world/showcase.js sheet (studio light): front, three-quarter, side, back; then the neck, the mouth half open, open.
+// What moves and how (opens): the neck is let out of its cord and spread open, the label swings on its cord: 'A' = assumed, as with any tied canvas bag; the lead seal is crimped
+// on and only breaks (historydetector.com on GPO lead bag seals, read 2026-12-15), so it does not move by itself.
 // Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
 import * as Lt from '../kit/letter.js';
@@ -89,7 +91,7 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
     if (p.label != null) { st.label = Math.max(0, Math.min(1, p.label)); label.rotation.x = -1.75 * st.label; }
     return api; };
   const S3 = (x, y, z) => [x * scale, y * scale, z * scale], api = { group, set, state: st, dims: { H: .64 * scale, W: .46 * scale, D: .36 * scale, neck: { y0: NECK[0] * scale, y1: NECK[1] * scale }, belly: .23 * scale },
-    opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, set: k => set({ mouth: k }) }, { name: 'brass label', part: 'brass label', kind: 'turn', at: 'end', axis: [1, 0, 0], min: 80, seal: ['tie labels'], set: k => set({ label: k }) }],
+    opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, motion: 'gather', limits: { m: [.08, .26] }, source: 'A', set: k => set({ mouth: k }) }, { name: 'brass label', part: 'brass label', kind: 'turn', at: 'end', axis: [1, 0, 0], min: 80, seal: ['tie labels'], motion: 'flap', limits: { deg: [0, 100.3] }, source: 'A', set: k => set({ label: k }) }],
     sections: [{ name: 'inside the bag', box: [S3(-.2, .01, -.16), S3(.2, .46, .16)], eye: S3(0, .4, 0), parts: [...names, 'mail bag lining', 'neck folds'] }], fixed: {}, drawn: {},
     grips: [{ kind: 'neck', name: 'neck', part: 'handle', at: S3(0, (NECK[0] + NECK[1]) / 2, 0), note: 'the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip "neck")' },
       { kind: 'neck', name: 'belly', part: 'mail bag body', at: S3(0, .23, .17), note: 'the belly: the camera-side hand lies on it, toward the holder, and takes the weight' }] };

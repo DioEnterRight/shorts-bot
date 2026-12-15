@@ -7,6 +7,8 @@
 // Grip: one hand on the handle (lib/staging.js track grip 'handle'; stagecheck measures the hand at the part named 'handle').
 //   const H = build(ctx, { scale = 1.3, aspect = 'red' | 'green' | 'clear' }) → { group, grips, opens, sections, fixed, drawn, walk, set({ lit 0..1, aspect, door 0..1, turn = radians (the shade and its knob), wick 0..1 (the winder; half = as built), filler 0..1 (its cap) }), dims }
 // demo(ctx): ?m=props/br_handlamp — world/showcase.js sheet (studio light): front, three-quarter, side, back + a lit close-up.
+// What moves and how, source of each in opens: 'S' = the coloured glass turns in front of the flame (a paraffin three-aspect guard's lamp, culhamticketoffice.co.uk railwayana page,
+// read as a search summary 2026-12-15); 'A' = assumed, as on paraffin lamps of this kind (the back door, the wick winder, the filler cap, the knob that turns the glass).
 // Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
 const { THREE, G } = M;
@@ -96,9 +98,9 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   const P = (x, y, z) => [z * scale, (y - TOP) * scale, -x * scale], W = RO * Math.sin(DA), ZB = -RO * Math.cos(DA);
   const api = { group, grips, set, state: st, dims: { H: TOP * scale, D: .14 * scale },
     opens: [{ name: 'back door', part: 'hand lamp door', kind: 'hinge', axis: [0, 1, 0], min: 90, outline: [P(W * .96, D0 + .003, ZB), P(-W * .96, D0 + .003, ZB), P(-W * .96, D1 - .003, ZB), P(W * .96, D1 - .003, ZB)], eye: P(0, .16, -.42),
-      inside: ['oil reservoir', 'wick tube', 'wick winder', 'wick', 'flame', 'hand lamp shade', 'filler cap'], tol: .03, set: k => set({ door: k }) },
-      { name: 'filler cap', part: 'filler cap', kind: 'hinge', axis: [1, 0, 0], min: 90, outline: [P(FX - .003, FY, FZ - .003), P(FX + .003, FY, FZ - .003), P(FX + .003, FY, FZ + .003), P(FX - .003, FY, FZ + .003)], eye: P(FX - .003, .084, FZ - .003), inside: ['lamp oil', 'filler neck'], tol: .01, set: k => set({ filler: k }) },
-      { name: 'wick winder', part: 'wick winder', kind: 'turn', at: 'middle', axis: [1, 0, 0], min: 180, seal: ['wick tube', 'wick'], set: k => set({ wick: k }) }, { name: 'aspect knob', part: 'aspect knob', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, set: k => set({ turn: -PI * k }) }, { name: 'shade', part: 'hand lamp shade', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, set: k => set({ turn: -PI * k }) }],
+      inside: ['oil reservoir', 'wick tube', 'wick winder', 'wick', 'flame', 'hand lamp shade', 'filler cap'], tol: .03, motion: 'swing', limits: { deg: [0, 111.7] }, source: 'A', set: k => set({ door: k }) },
+      { name: 'filler cap', part: 'filler cap', kind: 'hinge', axis: [1, 0, 0], min: 90, outline: [P(FX - .003, FY, FZ - .003), P(FX + .003, FY, FZ - .003), P(FX + .003, FY, FZ + .003), P(FX - .003, FY, FZ + .003)], eye: P(FX - .003, .084, FZ - .003), inside: ['lamp oil', 'filler neck'], tol: .01, motion: 'swing', limits: { deg: [0, 111.7] }, source: 'A', set: k => set({ filler: k }) },
+      { name: 'wick winder', part: 'wick winder', kind: 'turn', at: 'middle', axis: [1, 0, 0], min: 180, seal: ['wick tube', 'wick'], motion: 'wheel', limits: { deg: [0, 270] }, source: 'A', set: k => set({ wick: k }) }, { name: 'aspect knob', part: 'aspect knob', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, motion: 'knob', limits: { deg: [0, 180] }, source: 'A', set: k => set({ turn: -PI * k }) }, { name: 'shade', part: 'hand lamp shade', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, motion: 'rotate', limits: { deg: [0, 180] }, source: 'S', set: k => set({ turn: -PI * k }) }],
     sections: [{ name: 'drum', box: [P(.066, .005, -.066), P(-.066, .205, .066)].reduce(([m, n], p) => [m.map((v, i) => Math.min(v, p[i])), n.map((v, i) => Math.max(v, p[i]))], [[9, 9, 9], [-9, -9, -9]]), eye: P(.026, .115, -.012), parts: ['oil reservoir', 'wick tube', 'wick', 'flame', 'red pane', 'green pane', 'clear pane', 'hand lamp shade', 'lens tube', 'door leaf', 'hand lamp body', 'filler cap', 'wick winder'] }],
     fixed: { handle: 'riveted to the dome: the grip', 'chimney cap': 'riveted on its legs, the smoke leaves under it', 'hand lamp lens': 'ground glass set in its brass rim' }, drawn: { 'lamp oil': "the oil's own surface" } };
   return set({ aspect: ASPECT[aspect] ? aspect : 'red', lit: 0, door: 0, wick: .5, filler: 0 });
@@ -108,7 +110,7 @@ export async function demo(ctx) {
   const { showcase } = await import('../world/showcase.js');
   const H = build(ctx); H.group.position.y = TOP * 1.3; ctx.scene.add(H.group);
   const back = { pos: [-.62, .42, .16], look: [0, .19, 0], fov: 32, state: 'studio' };
-  const views = [{ pos: [.55, .32, -.18], look: [0, .2, 0], fov: 30, state: 'studio', set: () => H.set({ lit: 1 }) }, { ...back, set: () => H.set({ door: .5 }) }, { ...back, set: () => H.set({ door: 1 }) }, { pos: [-.4, .3, .03], look: [0, .17, 0], fov: 30, state: 'studio', set: () => H.set({ door: 1, lit: 1 }) }, { pos: [-.3, .26, .05], look: [-.03, .1, .0], fov: 24, state: 'studio', set: () => H.set({ door: 1, filler: 1, wick: 1, lit: .9, turn: -PI }) }];
+  const views = [{ pos: [.55, .32, -.18], look: [0, .2, 0], fov: 30, state: 'studio', set: () => H.set({ lit: 1 }) }, { ...back, set: () => H.set({ door: .5 }) }, { ...back, set: () => H.set({ door: 1 }) }, { pos: [-.4, .3, .03], look: [0, .17, 0], fov: 30, state: 'studio', set: () => H.set({ door: 1, lit: 1 }) }, { pos: [-.34, .36, .1], look: [-.02, .12, .01], fov: 28, state: 'studio', set: () => H.set({ door: 1, filler: 1, wick: 1, lit: .9, turn: -PI }) }];
   const S = await showcase(ctx, H.group, { front: 'x', state: 'studio', figure: false, strip: [], views, onView: () => H.set({ lit: 0, door: 0, aspect: 'red', wick: .5, filler: 0 }) });
   return { ...S, model: H.group, api: H };
 }
