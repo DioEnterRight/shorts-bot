@@ -74,6 +74,7 @@ export class BlenderMixEffect extends Effect {
 }
 
 const CACHE = new Map<number, THREE.DataTexture>();
+let settled = false;   // this tab has drawn a Blender frame after its canvas got its final size
 const loader = new EXRLoader().setDataType(THREE.HalfFloatType);
 /** hold the frame until Blender's picture of scene frame `fid` is loaded into the effect, then redraw */
 export function useBlenderFrame(fx: BlenderMixEffect | null, fid: number) {
@@ -87,7 +88,11 @@ export function useBlenderFrame(fx: BlenderMixEffect | null, fid: number) {
       t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = false;
       t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
       for (const [k, v] of CACHE) if (Math.abs(k - fid) > 3) { v.dispose(); CACHE.delete(k); }   // keep the dissolve's held frame
-      CACHE.set(fid, t); fx.setFrame(t, fid); advance(performance.now()); continueRender(h);
+      CACHE.set(fid, t); fx.setFrame(t, fid); advance(performance.now());
+      if (settled) { continueRender(h); return; }
+      // a tab's first frame: the canvas can still be resized after this draw, which clears it (likely why frame 0 was black in 5 of 17 finals
+      // on 13-15 Dec 2026). Nothing redraws a held frame, so draw it again two animation frames later and only then go on.
+      requestAnimationFrame(() => requestAnimationFrame(() => { settled = true; advance(performance.now()); continueRender(h); }));
     }, undefined, (e) => { throw new Error(`Blender frame ${fid} missing: ${e}`); });
   }, [fx, fid]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
