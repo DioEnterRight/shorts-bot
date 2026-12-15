@@ -1,6 +1,8 @@
 {
  "mode": "climbhigh",
  "stagecheck_pass": true,
+ "module_sha": "233902c1f5a2f8ac",
+ "film_sha": "b94aedef6ff7b22d",
  "fixture": "door-test ready: episodes/door-test",
  "grips": [
   {
@@ -55,7 +57,7 @@
   {
    "file": "sz/ours/models/proof/class40/hands/climbhigh/g07_t8.00.jpg",
    "t": 8.0,
-   "prop": "brake lever 1",
+   "prop": "power lever 1",
    "moment": "grip",
    "hands": "stoker R"
   }

@@ -1,17 +1,20 @@
 {
  "id": "gpo_mailbag",
  "stage": "rough",
- "module_sha": "360f9c47222e7026",
- "film_sha": "51da1a038cb49423",
+ "module_sha": "04e7e2a3085d1002",
+ "film_sha": "1047a85ae6ed0fac",
  "opencheck": true,
- "stagecheck": true,
+ "walkcheck": true,
  "files": [
-  "t0.20.jpg",
-  "t1.60.jpg",
-  "t2.60.jpg",
-  "t3.40.jpg",
-  "t4.40.jpg",
-  "t6.00.jpg",
-  "t8.20.jpg"
- ]
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg"
+ ],
+ "stagecheck": true
 }

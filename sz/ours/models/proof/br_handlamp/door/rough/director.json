@@ -1,54 +1,59 @@
 {
  "id": "br_handlamp",
  "stage": "rough",
- "module_sha": "4f1503b6d8375447",
- "film_sha": "51da1a038cb49423",
+ "module_sha": "2d84880eaf60c85b",
+ "film_sha": "1047a85ae6ed0fac",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "4f1503b6d8375447+51da1a038cb49423+rough",
-  "sight": "1105",
+  "film_sha": "2d84880eaf60c85b+1047a85ae6ed0fac+rough",
+  "sight": "2704",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The door is shut at 0.20 s and 1.50 s. At 2.80 s it is ajar, hinged on the right edge. At 3.80 s it is open wider and the black hinge pins show. At 5.20, 6.60 and 8.20 s it is held open at about the same angle. It turns about the hinge: the leaf swings out and keeps its size. It does not slide, shrink or vanish. The lens side and handle stay put throughout.",
-   "2": "A real inside with parts at different depths: a curved red and green coloured glass screen behind the opening, a cream inner wall, a ring or cage band in front of the burner, a brass burner body with a side knob, a brass wick tube, a white wick and a teardrop flame with a glow. From 5.20 s the flame lights the red and green panels.",
-   "3": "No gap, hole or see-through wall that I could see. The opening is a clean cut with an inner rim. The body is solid when shut. At 6.60 s and 8.20 s a thin cream sliver shows above the glass, which is the inner wall and not a hole. The dark brown knob at the left of the burner is cut off by the window frame at 5.20 s. It reads as a wick-adjuster on the far side, so I treat it as a note.",
-   "4": "Yes. The opening faces the camera, is lit by the flame and in focus. The inside is not hidden by the door, which swings out to the right. The shut frames (0.20 s, 1.50 s) show the closed body and the bullseye lens.",
-   "5": "Ours looks better made than the PACK hand_lantern. It has a rolled base rim, a domed shoulder, a vented chimney cap, a brass-ringed lens, hinge pins, a latch tab and a detailed burner. The PACK model is a plain low-poly cage. Nothing in ours is clearly worse. The door leaf is a plain flat plate with no bevel or latch detail, which is a minor note."
+   "1": "Yes. The back door (t03.00) swings on two black vertical hinge barrels with its latch plate visible, and it keeps its curved shape. It does not slide, shrink or vanish. The aspect shade turns between t06.40 (red), t08.20 and t08.60 (green and red side by side) and t09.40 (red again). The wick winder and the aspect knob turn in motion_pairs.jpg.",
+   "2": "Yes. Through the open door (t04.40 to t06.40) I see a gold oil font, a stepped gold burner cone, a white wick block, a teardrop flame, a toothed wick-winder wheel with its spindle, a dark filler cap on the font, a perforated inner collar and a grey support ring. Behind the flame is the cylindrical coloured-glass shade (red, green and a clear segment). These sit at different depths and are lit by a warm glow.",
+   "3": "No holes or see-through walls that read as faults. The cream area beside the red glass at t03.00 to t08.20 is the clear glass segment. The pale sliver inside the front lens at t01.40 is the clear glass edge. The door edge is thin but closed, and no part passes through another.",
+   "4": "Yes. The opening is lit by the flame glow. The flame, burner, wheel and glass are in focus and nothing blocks them. The bottom of the font is slightly blown out to yellow at t05.20 and t06.40, which is a minor point.",
+   "5": "Nothing is wrong for the type. The door hinges on a vertical axis. The shade is a rotating glass cylinder and the wheel and knob rotate about their own axes. The filler cap is shown swinging aside, but its crops are too tight to see the hinge clearly. I mark it as a note.",
+   "6": "No gap, floating part or flat stand-in. The handle ends sit on black pivot knobs on the shoulder and the chimney cap sits on its struts. I saw no part passing through another.",
+   "7": "Ours looks better made than the PACK lantern: it has a real handle, chimney, hinged door, lens ring and interior mechanism. Nothing is clearly worse. The grey body is flat and plain with no seam or rivet detail, and the glass shade shows vertical banding, both polish only."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "5.20-8.20 s",
-    "what": "The dark brown knob beside the burner is partly hidden by the window frame and looks a little detached.",
-    "fix": "Optional: move it onto the burner side or make it clearly a wick-adjuster."
+    "time": "motion_pairs filler cap",
+    "what": "The filler cap crop is too tight to confirm that it turns about a hinge instead of just moving. Its 111.7 deg travel is assumed [A].",
+    "fix": "Optional: frame the filler cap wider in the next proof so the hinge and swing read."
    },
    {
     "severity": "note",
-    "time": "3.80-8.20 s",
-    "what": "The door leaf is a flat grey plate, plainer than the body.",
-    "fix": "Optional: add a rim or a curve matching the drum, and a latch."
+    "time": "t05.20-t06.40",
+    "what": "The glow on the font's lower half is overexposed to flat yellow, and the interior is lit stronger than a real lamp.",
+    "fix": "Optional: lower the emissive glow on the font."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The facts do not source the colours (grey-cream body, brass trim, red/green/white aspects). The 0.146 m by 0.35 m proportions look right, and the lamp reads as a British Railways three-aspect hand lamp.",
-    "fix": "None."
+    "what": "The body is plain grey with no seam, rivet or BR marking. The facts do not source an emblem.",
+    "fix": "None required."
    }
   ],
   "fixes": []
  },
  "files": [
-  "t0.20.jpg",
-  "t1.50.jpg",
-  "t2.80.jpg",
-  "t3.80.jpg",
-  "t5.20.jpg",
-  "t6.60.jpg",
-  "t8.20.jpg",
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t03.00.jpg",
+  "t04.40.jpg",
+  "t05.20.jpg",
+  "t06.40.jpg",
+  "t08.20.jpg",
+  "t08.60.jpg",
+  "t09.40.jpg",
   "side_by_side.jpg"
  ]
 }

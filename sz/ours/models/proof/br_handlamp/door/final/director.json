@@ -1,0 +1,62 @@
+{
+ "id": "br_handlamp",
+ "stage": "final",
+ "module_sha": "2d84880eaf60c85b",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2d84880eaf60c85b+1047a85ae6ed0fac+final",
+  "sight": "1626",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The back door swings about its left hinge from 2.25 s to 4.25 s. The two black hinge barrels stay on the drum edge, and the curved sheet keeps its shape and swings clear of the opening. It closes the same way from about 7.0 s to 8.0 s, then reopens slightly at 9.0 s. It does not slide, shrink or vanish. The front lens on its gold ring also swings aside at 0.5-2.0 s, but I took that to be the camera orbiting, not a part moving.",
+   "2": "There is a real inside, with named parts at different depths. It has a brass reservoir with a cream inner wall and a rim, a brass burner cone with a white wick block, a teardrop flame, a toothed wick winder wheel with its lever, a small dark filler cap on the reservoir shoulder, and a thin ring rail. Behind these stand the red and green coloured glass panels. The flame also lights the reservoir from below.",
+   "3": "I saw none. The door is a thin sheet, but its edges read as sheet metal. Through the opening at 3.0-3.5 s and 7.5 s the inside wall is cream, with no black hole or see-through wall. Nothing passes through anything else, shut or moving.",
+   "4": "Yes. From 4.0 s to 7.0 s the opening is lit by the flame glow, in focus and unobstructed, and the red and green glass read clearly. At 7.5-8.5 s the camera is low and the dome hides the flame, but the glass sliding from red to green and back is still visible. At 3.0 s the door and the drum edge are readable.",
+   "5": "Nothing is wrong for the type. The door is hinged and swings, and the filler cap is a hinged lid that lifts. The wick winder is a toothed wheel that turns. The aspect knob turns on its own axis. The shade/glass rotates about the flame, and the 7.5-8.75 s strip shows its red/green aspect change as a real lamp does. The filler cap pair is the least clear of the five crops, because the open frame is mostly the cap rim. It is plausible, not wrong.",
+   "6": "I saw none. I saw no gap, no back of a face, no flat picture standing in for a part, and no floating part. The glow banding is a note, not a hole.",
+   "7": "Ours is clearly better made than the PACK hand_lantern. Ours has a bevelled dome, a chimney with a vented cap, a gold-ringed lens, hinge barrels, a real interior and a proper lit flame. PACK is a simple glass cage. Nothing in ours looks worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.5-5.0 s",
+    "what": "The glow behind the flame on the red glass shows stepped, pixel-like banding, which looks like a rendering artefact on a phone.",
+    "fix": "Optional: soften the glow gradient or use a smooth radial sprite."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The body is flat grey with no markings or paint wear. The facts do not source an emblem, so this is only a polish note.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "4.5-6.5 s",
+    "what": "The flame sits on a square white wick block with a flat top, which looks a little like a candle. The facts name a wick winder, so a flat wick is plausible.",
+    "fix": "Optional: a thinner, rounder wick."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t03.00.jpg",
+  "t04.40.jpg",
+  "t05.20.jpg",
+  "t06.40.jpg",
+  "t08.20.jpg",
+  "t08.60.jpg",
+  "t09.40.jpg",
+  "side_by_side.jpg"
+ ]
+}

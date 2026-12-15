@@ -6,3 +6,7 @@
 {"key": "35ed950920f1be8b1e10", "verdict": "pass", "fixes": []}
 {"key": "3f7bef81f7f1536f13e6", "verdict": "pass", "fixes": []}
 {"key": "e181e0850464b7a558fb", "verdict": "pass", "fixes": []}
+{"key": "cd7df95e78a76740218d", "verdict": "pass", "fixes": []}
+{"key": "73f56e6a1d6cf3bfff8f", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Lead seal wrong size and shape", "where": "cord, grey disc", "fix": "An 18 mm square lead seal, crimped on"}, {"kind": "judge", "what": "Floating yellow cylinder above the neck", "where": "neck top, 0-2 s", "fix": "Remove it, or attach it and hide it in the render"}, {"kind": "judge:blocking", "what": "A yellow fluted cylinder sits above the bag's neck, cropped by the top of the frame, with a gap between it and the neck rim. It is not in the facts and it floats. It looks like the 'handle' marker or a debug part.", "where": "0.0-2.0 s", "fix": "Remove it or attach it. The sourced handle is the gathered neck itself, so no extra yellow part is needed. If it is a carry marker, hide it in the render."}, {"kind": "judge:blocking", "what": "The grey lead seal is a round disc about 1/6 of the bag's width, roughly 8 cm. The facts give a lead seal about 18 mm square, crimped on.", "where": "0.2-7.2 s", "fix": "Make it a small square lead seal about 18 mm, crimped on the cord."}]}
+{"key": "651d44c0108efbff2cff", "verdict": "pass", "fixes": []}
+{"key": "beb906409e8f369ad905", "verdict": "pass", "fixes": []}

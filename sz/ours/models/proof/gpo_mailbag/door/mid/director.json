@@ -1,0 +1,59 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "mid",
+ "module_sha": "04e7e2a3085d1002",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "04e7e2a3085d1002+1047a85ae6ed0fac+mid",
+  "sight": "9919",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The gathered neck (0-3 s) opens out of its tied funnel into a wide cloth mouth by 3.5-4 s. This is a soft mouth that widens, not a sliding or vanishing part. The brass label swings about its cord loop. It is face-on at 0.2 s, edge-on at about 2.0 s, and hangs flat and yellow by 4 s. It rotates and does not slide or shrink.",
+   "2": "Yes, a real inside. Seen at 4-7.2 s: the sack's lining wall in tan with a stitched hem and a drawstring rim, a round floor, and six tied parcels at different depths. Three are white with brown string, and three are brown paper with red wax seals. The back parcels stand behind the front ones. It is not an empty shell or a black hole.",
+   "3": "No gap, hole or see-through wall seen, shut or open. At 3.4 s the neck's front wall has a zigzag top edge while the back wall stays tall. It reads as rolled-down cloth, not a hole, and lasts under a second. Note only.",
+   "4": "Yes. The opening and inside are lit, in focus and unobstructed from 4 s on. The parcels are clear and the lining is readable. At 3.4 s the rim is brighter than the interior, but the interior is still readable.",
+   "5": "Both are right for the real type. The mouth in motion_pairs goes from a tied funnel to a wide open mouth showing parcels, which is correct for a drawstring mailbag. The brass label goes from hanging against the belly to swung out on its cord loop, which is a pivot, not a slide. Both are plausible for a tag on a cord. Nothing is wrong.",
+   "6": "None seen. The parcels rest on the bag floor, the cord ring sits at the rim, and nothing floats or passes through anything. The label hangs on its cord loop.",
+   "7": "Ours looks as well made as the pack's money_bag. It has soft folds, a gathered neck, a cord with a knot and lead seal, a legible GPO stencil, and a lined interior with distinct parcels. Slightly worse: the fabric weave shows as a fine grid in close-ups, and the open mouth rim is smoother and plainer than the pack's ragged cloth."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.4 s",
+    "what": "The neck's front wall shows a jagged, cut-looking top edge while the mouth opens.",
+    "fix": "Optional: soften the rim so it rolls down rather than reading as a slice."
+   },
+   {
+    "severity": "note",
+    "time": "3.0-3.5 s",
+    "what": "A brown pole stands in the background floor area. It is probably part of the door-test set and unrelated to the model.",
+    "fix": "None for the model. Keep it out of the film's frame."
+   },
+   {
+    "severity": "note",
+    "time": "4-7 s",
+    "what": "The parcels inside are not named in the facts (marked [A]). The parcels' colours and the red wax seals are unsourced.",
+    "fix": "None required. Source or mark them as assumed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

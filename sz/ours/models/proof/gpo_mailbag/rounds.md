@@ -80,3 +80,8 @@ narrow side); fixed before r1.
 - changed: the label swings on its cord, both parts carry motion, limits and source. Seen on the 8 stills: shut neck with two turns of cord,
   mouth opens to the folded rim, lining and tied packets inside, label and seal hang from the knot.
 - spec check ok: 0.591 x 0.836 x 0.459 m, 15,384 triangles, 2 parts at work.
+## r14 (the director's door test, mid: model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects (the judge on the mid stage): the lead seal was a round disc about twice the 18 mm square of the facts; the room's yellow curtain
+  stood right above the neck and read as a loose yellow part.
+- changed: a square pellet of 18 mm (times the model's scale) crimped on the cord, a line pressed into each face; the walk starts higher, so
+  the floor is behind the neck. Spec check ok.

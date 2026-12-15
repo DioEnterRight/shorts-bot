@@ -1,48 +1,52 @@
 {
  "id": "gpo_mailbag",
  "stage": "rough",
- "module_sha": "360f9c47222e7026",
- "film_sha": "51da1a038cb49423",
+ "module_sha": "04e7e2a3085d1002",
+ "film_sha": "1047a85ae6ed0fac",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "360f9c47222e7026+51da1a038cb49423+rough",
-  "sight": "8503",
+  "film_sha": "04e7e2a3085d1002+1047a85ae6ed0fac+rough",
+  "sight": "3613",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. From 0.2 s to 1.6 s the neck is a shut gathered tube with a frilled mouth. At 2.6 s the mouth flares open. At 3.4 s and 4.4 s the cloth rim rolls outward and the opening widens to a full round mouth. The tie cord and the tag stay on the neck throughout. This is the cloth mouth widening, not sliding, shrinking or vanishing.",
-   "2": "Yes. At 3.4 s the inside is a lined cloth wall with a visible inner seam. From 4.4 s to 8.2 s there is a pile of parcels at different depths. They are white parcels with crossed string and tan parcels with red wax seals, stacked unevenly with the rim in front of them.",
-   "3": "None seen. No see-through wall, no back-face and no hole. The cloth rim and the inner lining close up cleanly. The parcels sit inside the bag and do not poke through the wall. The cord rides on the neck in every frame.",
-   "4": "Yes. The opening and the parcels are lit and in focus in the 4.4, 6.0 and 8.2 s stills. At 3.4 s the angle is steep and the parcels are barely visible, so the inside looks nearly empty. This is only a note, because later stills show the contents clearly.",
-   "5": "Ours looks as well made as the pack bag. It has a woven cloth texture, a soft rolled rim, a stitched seam, a tag with a metal eyelet, a GPO stencil and a real inside, which the pack bag lacks. Nothing is clearly worse. The pack bag has more stylised shine, and ours is flatter and matte but fits the house look."
+   "1": "Yes. From 0.2 s to 3.4 s the gathered neck widens and the cloth flares open into a round mouth, with the cord loop riding up around the rim. It does not slide, shrink or vanish. The brass label is hinged at its cord loop and swings: edge-on at 2.4 s, flat again at 3.4 s. In the pairs sheet it goes from hanging flat to tilted out.",
+   "2": "Yes. There is a lit brown inner lining and a round golden floor disc. On it sit six tied parcels with their own shapes and depths: three white and three orange. Each has a cross of string, and the orange ones have red wax seals. The cord loop runs around the inside of the rim.",
+   "3": "No. The 2.4 s frame shows the cord ring through the open neck, which is the real back of the bag. I saw no holes, no see-through walls and no clipping. The parcels sit on the floor disc. Note: the torn-looking, faceted neck lip at 1.8-2.4 s is polygonal but closed.",
+   "4": "Yes. From 3.4 s to 7.2 s the opening and the parcels are well lit, in focus and unobstructed. The hanging label covers part of the GPO letters and the camera tilts down. That is acceptable.",
+   "5": "Both are correct for the real type. A drawstring mouth gathers and widens, and a label on a cord swings about its loop. Neither slides.",
+   "6": "No. There are no gaps, no flat pictures standing in for parts and no floating parts. The seam, cord, toggle, label and seal are all 3D.",
+   "7": "Ours is comparable. It has real cloth weave, a stitched seam, a cord with a toggle, and a real inside, where PACK's bag is a stuffed shape. PACK is more saturated and glossy. Ours is pale cream on a pale background, so it has lower contrast. Note only: the neck lip is a little low-poly."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "3.40",
-    "what": "At the top-down angle the parcels sit low and the inside reads as nearly empty.",
-    "fix": "Optional: raise the parcel pile slightly or hold a lower camera for the opening beat."
+    "time": "2.4-4.0 s",
+    "what": "A stray orange post shows in the background behind the bag. It looks like a set prop, not part of the model.",
+    "fix": "Optional: frame it out in the test film."
    },
    {
     "severity": "note",
-    "time": "0.20-1.60",
-    "what": "The closed neck is a long, narrow tube. A real mail bag has a gathered neck, and the facts say the bag is carried by it, so this is plausible. The [A] size is not sourced.",
-    "fix": "None required."
+    "time": "side_by_side",
+    "what": "The cream bag has low contrast against the cream backdrop. The label colour and size are [A], as the facts say.",
+    "fix": "Optional: a slightly darker backdrop for the sheet."
    }
   ],
   "fixes": []
  },
  "files": [
-  "t0.20.jpg",
-  "t1.60.jpg",
-  "t2.60.jpg",
-  "t3.40.jpg",
-  "t4.40.jpg",
-  "t6.00.jpg",
-  "t8.20.jpg",
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg",
   "side_by_side.jpg"
  ]
 }

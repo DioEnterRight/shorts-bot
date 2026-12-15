@@ -1,17 +1,21 @@
 {
  "id": "br_handlamp",
  "stage": "rough",
- "module_sha": "4f1503b6d8375447",
- "film_sha": "51da1a038cb49423",
+ "module_sha": "2d84880eaf60c85b",
+ "film_sha": "1047a85ae6ed0fac",
  "opencheck": true,
- "stagecheck": true,
+ "walkcheck": true,
  "files": [
-  "t0.20.jpg",
-  "t1.50.jpg",
-  "t2.80.jpg",
-  "t3.80.jpg",
-  "t5.20.jpg",
-  "t6.60.jpg",
-  "t8.20.jpg"
- ]
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t03.00.jpg",
+  "t04.40.jpg",
+  "t05.20.jpg",
+  "t06.40.jpg",
+  "t08.20.jpg",
+  "t08.60.jpg",
+  "t09.40.jpg"
+ ],
+ "stagecheck": true
 }

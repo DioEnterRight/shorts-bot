@@ -271,12 +271,13 @@ def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pr
 
     if stage == "final":
         mp4 = qc / f"{part}.mp4"
-        rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&mb=6&mbmax=32&sh=.7&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=28800)
+        blur = "mb=1" if long_ else "mb=6&mbmax=32&sh=.7"   # a walk film over 12 s: full size, but no motion blur (six passes a frame would take a working day)
+        rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&{blur}&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=28800)
         if rc or not mp4.exists():
             raise SystemExit(out)
         rc, info = run("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=width,height,nb_read_packets,duration", "-of", "json", str(mp4))
         v = json.loads(info)["streams"][0]
-        film = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "expect": seconds, "bytes": mp4.stat().st_size}
+        film = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "expect": seconds, "quality": f"s=2&{blur}", "bytes": mp4.stat().st_size}
         fps = 2 if long_ else 4
         run("ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"fps={fps},scale=480:-2", str(qc / "f%03d.jpg"))
         for i, f in enumerate(sorted(qc.glob("f*.jpg"))):

@@ -1,7 +1,7 @@
 {
  "mode": "mailbagleft",
  "stagecheck_pass": true,
- "module_sha": "3ac7aec1d850360a",
+ "module_sha": "04e7e2a3085d1002",
  "fixture": "ok   mailbagleft (expects pass) \u00b7 findings: none",
  "grips": [
   {
