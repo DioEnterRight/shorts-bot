@@ -2931,7 +2931,8 @@
       "ig_state": "posted",
       "yt_video_id": "63qDUYl4TKc",
       "yt_state": "posted",
-      "published_at": "2026-12-01T11:52+05:30"
+      "published_at": "2026-12-01T11:52+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-093716-en-why-stores-put-the-milk-at-t",
@@ -6902,7 +6903,11 @@
       },
       "tag": "vid-20261215-072922-en-airline-overbooking-and-gate",
       "status": "queued",
-      "created": "2026-12-15T09:17+05:30"
+      "created": "2026-12-15T09:17+05:30",
+      "slot": "2026-12-15 12:00",
+      "ig_media_id": "18480542374142798",
+      "ig_link": "https://www.instagram.com/reel/Dg9ZBhbBbK-/",
+      "ig_state": "posted"
     },
     {
       "id": "20261215-091943-hi-parking-plot-business-near-w",
