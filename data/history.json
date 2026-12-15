@@ -6868,12 +6868,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261215-062036-en-the-nickel-that-costs-more-t",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-15T07:27+05:30",
       "slot": "2026-12-15 09:36",
       "ig_media_id": "18461377375126334",
       "ig_link": "https://www.instagram.com/reel/Dg9IiLIpZ7m/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "LlriI3ZgB38",
+      "yt_state": "posted",
+      "published_at": "2026-12-15T10:01+05:30"
     },
     {
       "id": "20261215-072922-en-airline-overbooking-and-gate",
