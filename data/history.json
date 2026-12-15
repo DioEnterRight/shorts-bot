@@ -7038,6 +7038,32 @@
       "tag": "vid-20261215-164249-hi-tailor-scrap-sold-as-cushion",
       "status": "queued",
       "created": "2026-12-15T18:08+05:30"
+    },
+    {
+      "id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "title": "Why Scammers Want You to Spot the Typos",
+      "topic": "Why scam emails are sloppy on purpose",
+      "canonical_en": "Why do scam emails deliberately contain obvious typos and silly stories?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Scammers write terrible emails on purpose, so smart people will ignore them.",
+      "duration": 64.14,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "status": "queued",
+      "created": "2026-12-15T20:04+05:30"
     }
   ],
   "version": 2,

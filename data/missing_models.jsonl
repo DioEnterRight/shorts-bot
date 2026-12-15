@@ -71,3 +71,4 @@
 {"ts": "2026-12-15T09:46:45Z", "video": "20261215-145937-en-why-us-money-is-green", "by": "claude", "asked": "lock_small", "then": "made/lock_small", "where": "beat 10 prop 3"}
 {"ts": "2026-12-15T09:46:50Z", "video": "20261215-145937-en-why-us-money-is-green", "by": "claude", "asked": "box camera", "then": "made/box_camera", "where": "beat 10 prop 2"}
 {"ts": "2026-12-15T09:46:50Z", "video": "20261215-145937-en-why-us-money-is-green", "by": "claude", "asked": "lock small", "then": "made/lock_small", "where": "beat 10 prop 3"}
+{"ts": "2026-12-15T12:47:41Z", "video": "20261215-181114-en-why-scam-emails-are-sloppy-o", "by": "claude", "asked": "funnel", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 2"}

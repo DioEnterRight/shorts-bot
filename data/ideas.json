@@ -3549,6 +3549,24 @@
       "video_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
       "status": "produced",
       "created": "2026-12-15T18:08+05:30"
+    },
+    {
+      "canonical_en": "Why do scam emails deliberately contain obvious typos and silly stories?",
+      "question": "Why do scam emails look so sloppy on purpose?",
+      "hook": "Scammers write bad emails on purpose, so smart people will ignore them.",
+      "angle": "Microsoft researcher Cormac Herley's 2012 paper argued that obvious flaws filter out skeptics, so scammers only spend time on the most gullible targets. The video shows it as a funnel in a 1930s mail room.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "status": "produced",
+      "created": "2026-12-15T20:04+05:30"
     }
   ],
   "backlog": [
@@ -4332,6 +4350,80 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "Why do chocolate bars shrink instead of getting more expensive (shrinkflation)?",
+      "title": "Why Your Chocolate Bar Got Gaps",
+      "question": "Why do bars shrink instead of costing more?",
+      "hook": "The price stayed the same, so why does the bar feel lighter?",
+      "angle": "The video follows one shopper at a corner grocery and compares two bars. It cites the 2016 Toblerone redesign, which widened the gaps between peaks after the weight was cut (documented), as the famous case. The 'oh, THAT's why' is loss aversion: shoppers notice a price change more than a weight change.",
+      "why_care": "It's a seasonal, everyday annoyance with a clear psychological reason.",
+      "payoff": "Prices get noticed, weights don't, and the company counts on you not reading the small print.",
+      "visual_moments": [
+        "Two identical-looking bars on a scale, one lighter",
+        "A price tag that stays still while the bar shrinks",
+        "Gaps opening between the peaks of a candy bar"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Prices Really Work",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Evergreen; the Toblerone 2016 redesign is well documented. Not web-checked today.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-15T20:04+05:30"
+    },
+    {
+      "canonical_en": "Why did New Coke's failure end up boosting Coca-Cola sales in 1985?",
+      "title": "The Flop That Saved Coca-Cola",
+      "question": "How did Coca-Cola's worst mistake help it?",
+      "hook": "Coca-Cola changed its recipe, and people rioted for the old one.",
+      "angle": "In 1985 the company launched New Coke after taste tests, then brought back 'Coca-Cola Classic' about 79 days later. The video frames the backlash as proof of how people value what's taken away. The claim that it was a planned stunt is a legend, and the script should say the company denied it.",
+      "why_care": "A famous 'failure' that is really a story about loss aversion.",
+      "payoff": "They lost a recipe for 79 days, and gained a customer base that now felt it owned the drink.",
+      "visual_moments": [
+        "A crowd with signs outside a bottling plant",
+        "A shelf of new cans next to a jammed hotline switchboard",
+        "A giant bottle returning to a cheering shop window"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "The Decision That Changed a Company",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "research_basis": "Evergreen. New Coke launched April 1985 and Classic returned in July 1985. Not web-checked today.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-15T20:04+05:30"
     }
   ]
 }
