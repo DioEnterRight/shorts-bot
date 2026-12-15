@@ -60,3 +60,11 @@ def test_the_bundle_release_is_not_tagged_on_the_make_commit():
 
     src = inspect.getsource(farm.render)
     assert '"--target"' not in src and "ref: ${{ inputs.sha }}" in (farm.ROOT / ".github/workflows/render-chunks.yml").read_text()
+
+
+def test_the_farm_leaves_slots_for_posts_and_tickers():
+    """20 slots per account: with 8 busy rendering, two days of real Post / Make / ticker jobs never waited 2 min (1e3)"""
+    import yaml
+
+    wf = yaml.safe_load((farm.ROOT / ".github" / "workflows" / "render-chunks.yml").read_text(encoding="utf-8"))
+    assert wf["jobs"]["chunk"]["strategy"]["max-parallel"] == 8
