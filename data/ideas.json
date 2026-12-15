@@ -3513,6 +3513,24 @@
       "video_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
       "status": "produced",
       "created": "2026-12-15T14:57+05:30"
+    },
+    {
+      "canonical_en": "Why is US money green? The ink was chosen in the 1860s to resist counterfeiting.",
+      "question": "Why is American money green?",
+      "hook": "Money turned green because crooks couldn't copy the color.",
+      "angle": "Links Civil War era counterfeiting to the green ink and the nickname greenback, and shows early photography as the forger's tool.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-145937-en-why-us-money-is-green",
+      "status": "produced",
+      "created": "2026-12-15T16:40+05:30"
     }
   ],
   "backlog": [
@@ -4363,43 +4381,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why is US money green? The ink was chosen in the 1860s to resist counterfeiting.",
-      "title": "Why Money Became Green",
-      "question": "Why is American money green?",
-      "hook": "Money turned green because crooks couldn't copy the color.",
-      "angle": "Links Civil War era counterfeiting to the green ink and the nickname greenback, and shows early photography as the forger's tool.",
-      "why_care": "It's a detail in your wallet with a good reason behind it.",
-      "payoff": "That's why every dollar you hold is green.",
-      "visual_moments": [
-        "a forger's camera in a dim workshop flashing at a note",
-        "a printing press pouring green ink over a bill",
-        "a crowd calling a bill a greenback"
-      ],
-      "fact_status": "disputed",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Odd Numbers Explained",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "two_timelines",
-        "hook": "conditional_promise",
-        "tone": "wonder",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen. Counterfeiting in the Civil War era is documented. The green ink's chemical-resistance and photography reasons are commonly cited, so say 'the usual story says' and flag the uncertainty.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 7,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-15T09:17+05:30"
     }
   ]
 }
