@@ -168,6 +168,10 @@ def test_capacity_skips_the_load_frame_and_finds_the_job_of_a_manifest_dir():
     r = cap.rates([("szm-123-gs-lvp-00", {"arm": "lavapipe", "host": {"cpu": "c"}}, rows)], jobs)["lavapipe"]
     assert r["s_per_sub_mean"] == 300
     assert abs(r["setup_h"] - 0.5) < 0.001                      # measured, not the 0.25 h default
+    sh = {"arm": "lavapipe", "host": {"cpu": "c"}, "loads": [{"frame": 0, "load_s": 90}, {"replay": "1-385", "s": 900.0}]}
+    assert abs(cap.rates([("szm-123-gs-lvp-00", sh, rows)], jobs)["lavapipe"]["setup_h"] - 0.25) < 0.001   # replay counted on its own
+    v = cap.video({"s_per_sub_mean": 10, "s_per_sub_slowest": 10, "fp_s_frame": 0, "setup_h": 0}, 10, "heavy", 0.2, False)
+    assert v["setup"] > 5 and abs(v["total"] - sum(v[k] for k in ("rough", "mid", "hook", "final", "setup"))) < 0.3   # replay + plan jobs
 
 
 def test_frames_of_another_history_rule_are_never_reused(tmp_path):

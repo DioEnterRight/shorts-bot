@@ -232,7 +232,8 @@ allowed) or a faster rasteriser can cut it; the one on offer draws a different s
 - **Lavapipe failed the full-film check** (golden-spike, all 523 frames, sky masked, run 49331793204): p99 colour difference
   above 8/255 on 432 frames, SSIM below 0.99 on 54. Flicker and the capability report pass. Shiny metal reflects lavapipe's
   different clouds. It is not the default. Accepting those reflections, like the sky itself, is the owner's call.
-- **Runner-hours per heavy 45 s video** (every stage, 20 % of the frames redrawn once): SwiftShader 219, lavapipe 51.
+- **Runner-hours per heavy 45 s video** (every stage, 20 % of the frames redrawn once, with the replay below and the plan
+  jobs): SwiftShader 235, lavapipe 56.
 - **2 heavy videos a day: no-go.** The render queue may use 8 of the account's 20 slots, 173 slot-hours a day with 10 % kept
   for retries, and the daily kit farm already uses 98 of them.
 - **The slot test failed.** While the full film rendered, Post waited up to 61 minutes (up to 12 without the kit farm running
