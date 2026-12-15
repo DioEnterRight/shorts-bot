@@ -101,6 +101,7 @@ jobs:
 
   render:
     needs: plan
+    if: needs.plan.outputs.shards != '[]'   # an empty ticket (renders: []) plans nothing and renders nothing
     runs-on: ${{ matrix.shard.runs_on }}
     timeout-minutes: 358
     strategy:
@@ -175,7 +176,7 @@ jobs:
 
   assemble:
     needs: [plan, render]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.shards != '[]'
     runs-on: ubuntu-latest   # = ubuntu-26.04 on 14 Dec; renderer_setup.sh fails closed on any other image
     timeout-minutes: 60
     steps:

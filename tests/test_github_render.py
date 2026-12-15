@@ -168,3 +168,43 @@ def test_capacity_skips_the_load_frame_and_finds_the_job_of_a_manifest_dir():
     r = cap.rates([("szm-123-gs-lvp-00", {"arm": "lavapipe", "host": {"cpu": "c"}}, rows)], jobs)["lavapipe"]
     assert r["s_per_sub_mean"] == 300
     assert abs(r["setup_h"] - 0.5) < 0.001                      # measured, not the 0.25 h default
+
+
+def test_frames_of_another_history_rule_are_never_reused(tmp_path):
+    import io
+    import re
+    import zipfile
+    from pathlib import Path
+    js = (Path(__file__).parents[1] / "sz/ours/ci/film_render.mjs").read_text(encoding="utf-8")
+    assert re.search(r"const HISTORY = '([^']+)'", js).group(1) == gr.HISTORY      # renderer and index agree on the rule
+    assert gr.renderer_fp({**shard(), "history": gr.HISTORY})[0] != gr.renderer_fp(shard())[0]
+
+    def zipped(files):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            for n, t in files.items():
+                z.writestr(n, t)
+        return b.getvalue()
+
+    row = json.dumps({"frame": 0, "key": "render0", "raw_sha": "r0", "jpg_sha": "j0", "noreuse": []})
+    plan_zip = zipped({"counts/gs.json": json.dumps({"mode": "census", "q": "s=2", "rows": [{"frame": 0, "key": "c0", "noreuse": []}]})})
+
+    def fake(history):
+        sh = {**shard(), "page": "episodes/gs/index.html", "q": "s=2", "arm": "lavapipe", "history": history}
+        blobs = {1: plan_zip, 2: zipped({"shard.json": json.dumps(sh), "manifest.jsonl": row})}
+
+        def run(cmd, **kw):
+            class R:
+                returncode, stderr = 0, ""
+            r = R()
+            m = re.search(r"artifacts/(\d+)/zip", cmd[-1])
+            r.stdout = blobs[int(m.group(1))] if m else json.dumps({"artifacts": [
+                {"id": 1, "name": "szplan-77", "expired": False, "created_at": "1"},
+                {"id": 2, "name": "szm-77-gs-00", "expired": False, "created_at": "2"}]})
+            return r
+        return run
+
+    idx, rfps = gr.fetch_index("o/r", tmp_path / "new", runner=fake(gr.HISTORY))
+    assert len(idx) == 1 and "lavapipe" in rfps
+    assert gr.fetch_index("o/r", tmp_path / "old", runner=fake(None)) == ({}, {})   # a shard stored before the rule
+    assert gr.fetch_index("o/r", tmp_path / "prev", runner=fake("prev")) == ({}, {})

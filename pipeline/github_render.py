@@ -29,12 +29,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PINS = ROOT / "sz" / "ours" / "ci" / "render_pins.json"
 FINAL_Q = "s=2&mb=6&mbmax=32&sh=.7"   # owner: final settings stay FULL, never reduced
-ACCOUNT_REPOS = ("DioEnterRight/shorts-bot", "DioEnterRight/FlatFrameDocs", "DioEnterRight/roblox-stories-bot")
+ACCOUNT_REPOS = ("DioEnterRight/shorts-bot", "DioEnterRight/FlatFrameDocs", "DioEnterRight/roblox-stories-bot",
+                 "DioEnterRight/Couple-reels")
 TOTAL_SLOTS = 20                      # GitHub Free: 20 concurrent jobs per account (5 of them macOS)
 HARD_MAX = 15                         # owner: the render queue never takes more than 15
-# Non-render jobs that must always find a free slot, from the account's measured use (proof/2026-12-14_github1e2/
-# slots.txt, max concurrent non-render jobs over the measured days, rounded up): tickers, Make, Post, Checks.
-NONRENDER_PEAK = 9
+# Slots kept free for non-render jobs (tickers, Make, Post, Checks, Couple-reels): the 99th percentile of their
+# concurrent count per minute over all four repos on 13 Dec (proof/2026-12-14_github1e2/slots_budget.txt; the burst
+# maximum was 16). The first value, 9, missed Couple-reels: with a cap of 11 the account filled up and Post waited
+# up to 12 min with no other render running (slots_split.txt).
+NONRENDER_PEAK = 12
 JOB_H = 6.0                           # GitHub: a job ends after 6 h
 JOB_PLAN_H = 5.5                      # plan a shard to end inside this (set-up, artifact upload and margin after it)
 SETUP_S = 600                         # per shard: checkout, Chrome + Mesa install, workspace, page load + lead-in frame
@@ -106,13 +109,17 @@ def ranges(fs):
     return ",".join(out)
 
 
+# film_render.mjs HISTORY: how a shard rebuilds the frames before its first one. Shards of any other rule are not indexed.
+HISTORY = "replay-1"
+
+
 def renderer_fp(shard_json):
     """the renderer part of a frame's cache key: what decides the pixels besides the scene (backend, Chrome build,
     Mesa build, WebGL renderer string, engine version); the runner CPU is logged, not keyed (lavapipe is byte-identical
     within a CPU vendor and within 6/255 across vendors, 1e run 49183508363; SwiftShader is identical across CPUs)"""
     h = shard_json.get("host", {})
     parts = {"backend": shard_json.get("backend"), "chrome": shard_json.get("chrome_version"), "mesa": h.get("mesa"),
-             "renderer": shard_json.get("renderer"), "engine": shard_json.get("engine")}
+             "renderer": shard_json.get("renderer"), "engine": shard_json.get("engine"), "history": shard_json.get("history")}
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16], parts
 
 
@@ -307,6 +314,8 @@ def fetch_index(repo, workdir, runner=subprocess.run):
         shard, rows = read_shard_dir(d)
         if shard.get("cache_ok") is False:
             continue   # a shard whose spot check failed never feeds the cache
+        if shard.get("history") != HISTORY:
+            continue   # drawn without the film's history (or under an older rule): wrong shadows possible, never reused
         manifests.append(("szf-" + a["name"][4:], shard, rows))
         rfps[shard.get("arm")] = renderer_fp(shard)[0]
     return build_index(manifests, census), rfps

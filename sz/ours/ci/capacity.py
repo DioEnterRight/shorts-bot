@@ -28,8 +28,9 @@ CLASSES = {"heavy (golden-spike class, 10.57 sub-frames)": 10.57, "light (train-
 ROUGH_MID = {"heavy": {"rough": 4.25, "mid": 5.62, "cpu": "EPYC 9V74"}, "light": {"rough": 1.61, "mid": 2.85, "cpu": "Xeon 8573C"}}
 FIX_SHARES = (0.2, 0.5)
 ACCOUNT_SLOT_H = 20 * 24
-RENDER_SLOT_H = 11 * 24       # the render queue cap (pipeline/github_render.render_cap with the measured non-render peak 9)
-TODAY_SZ_ROOM = 182           # research 14 Dec: runner-h/day left for SZ at today's account total once the kit farm retires and tickers wait off-runner
+HEADROOM = 0.9                # 10 % of the render slots kept for retries
+RENDER_SLOT_H = 8 * 24 * HEADROOM          # the render queue cap (pipeline/github_render.render_cap: 20 - non-render p99 12)
+KIT_FARM_H = 98               # the kit farm's slot-hours on 13 Dec (proof/2026-12-14_github1e2/slots_budget.txt); it shares the cap
 
 
 def load(shards):
@@ -111,7 +112,7 @@ def main(argv=None):
         lines.append(f"- **{arm}**: {r['frames']} frames; s per sub-frame mean {r['s_per_sub_mean']:.2f}, slowest CPU {r['s_per_sub_slowest']:.2f} "
                      f"({', '.join(f'{c}: {v:.2f}' for c, v in r['s_per_sub_by_cpu'].items())}); fingerprint {r['fp_s_frame']:.1f} s/frame; set-up {r['setup_h']:.2f} h/shard")
     lines += ["", "Frame 0 is left out of the rates (drawn during the page load). Rough and mid use 1e's lavapipe rates on every arm.",
-              "", "## Per video (runner-h)", "", "| arm | class | CPU case | fix share | rough | mid | hook | final | set-up | total | 2/day % of 480 slot-h | 2/day inside the render cap (238 h)? | 2/day inside today's load (182 h)? |",
+              "", "## Per video (runner-h)", "", "| arm | class | CPU case | fix share | rough | mid | hook | final | set-up | total | 2/day % of 480 slot-h | 2/day, kit farm off (173 h)? | 2/day beside today's kit farm (75 h)? |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     verdict = {}
     for arm in sorted(R):
@@ -121,9 +122,9 @@ def main(argv=None):
                 for fix in FIX_SHARES:
                     v = video(R[arm], ms, cls, fix, slow)
                     day = 2 * v["total"]
-                    fits = day <= RENDER_SLOT_H * 0.9   # inside the render queue cap (11 of 20 slots), 10 % head-room for retries
+                    fits = day <= RENDER_SLOT_H
                     verdict[(arm, cls, slow, fix)] = (day, fits)
-                    lines.append(f"| {arm} | {cname} | {'slowest' if slow else 'measured mix'} | {int(fix * 100)} % | {v['rough']} | {v['mid']} | {v['hook']} | {v['final']} | {v['setup']} | {v['total']} | {day / ACCOUNT_SLOT_H * 100:.0f} % | {'yes' if fits else 'NO'} | {'yes' if day <= TODAY_SZ_ROOM else 'NO'} |")
+                    lines.append(f"| {arm} | {cname} | {'slowest' if slow else 'measured mix'} | {int(fix * 100)} % | {v['rough']} | {v['mid']} | {v['hook']} | {v['final']} | {v['setup']} | {v['total']} | {day / ACCOUNT_SLOT_H * 100:.0f} % | {'yes' if fits else 'NO'} | {'yes' if day <= RENDER_SLOT_H - KIT_FARM_H else 'NO'} |")
     Path(a.out).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0

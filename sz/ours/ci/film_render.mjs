@@ -154,22 +154,17 @@ if (opt.census || opt.count) {
   const t0 = Date.now();
   // history: a puppet card's canvas keeps 2D context state from the frame drawn before it (figure.js resizes the canvas,
   // which resets that state, only when the on-screen size step changes), so a frame's picture can depend on the frame
-  // drawn last. Every frame f > 0 is therefore drawn right after frame f - 1 (a lead-in draw when the list jumps), in
-  // census and in render shards alike: keys and pictures are those of one contiguous render.
-  const N0 = opt.n ? +opt.n : null;
-  const first = !opt.frames || opt.frames === 'all' ? 0 : parseFrames(opt.frames, N0 || 0).reduce((a, b) => Math.min(a, b), Infinity);
-  const o = await open(opt.count ? 'count' : 'census', Math.max(0, first - 1) / FPS);
+  // drawn last. Every frame f > 0 is therefore drawn right after frame f - 1 (a lead-in draw when the list jumps), and
+  // the frames before that are replayed undrawn (see replay): keys and pictures are those of one contiguous render.
+  const o = await open(opt.count ? 'count' : 'census', 0);   // always from the film's start, like the render's replay
   if (o.errors.length) { console.error('census: page errors: ' + o.errors.join(' | ')); await kill(o.browser); server.close(); process.exit(1); }
   const N = Math.round((await o.tab.evaluate(() => window.DUR)) * FPS);
   const frames = [...new Set(parseFrames(opt.frames, N))].sort((a, b) => a - b);   // frame 0 only ever as the load frame
-  const out = await o.tab.evaluate((fr, L) => { const res = []; let last = L;
-    for (const f of fr) {
-      if (f !== 0 || last !== 0 || res.length) {   // frame 0 right at load: the load draw is its record
-        if (f > 0 && last !== f - 1) { window.__SZFP.beginFrame(); window.render((f - 1) / 30); }
-        window.__SZFP.beginFrame(); window.render(f / 30);
-      }
-      const r = window.__SZFP.endFrame(f / 30); res.push({ f, ...r }); last = f; }
-    return { res, types: [...window.__SZFP.seenTypes], errors: window.__SZFP.errors, prof: window.__SZFP.prof }; }, frames, Math.max(0, frames[0] - 1));
+  const out = await o.tab.evaluate(fr => { const res = [], want = new Set(fr), last = fr.length ? fr[fr.length - 1] : -1;
+    for (let f = 0; f <= last; f++) {   // every frame up to the last one asked for, in order: keys are those of one contiguous render
+      if (f > 0) { window.__SZFP.beginFrame(); window.render(f / 30); }   // frame 0: the load draw is its record
+      const r = window.__SZFP.endFrame(f / 30); if (want.has(f)) res.push({ f, ...r }); }
+    return { res, types: [...window.__SZFP.seenTypes], errors: window.__SZFP.errors, prof: window.__SZFP.prof }; }, frames);
   await kill(o.browser);
   const rows = out.res.map(r => ({ frame: r.f, key: opt.count ? null : keyOf(r, opt.q || ''), n: r.subs.length, noreuse: r.noReuse }));
   const doc = { mode: opt.count ? 'count' : 'census', page, q: opt.q || '', frames: N, seconds: (Date.now() - t0) / 1000, prof: out.prof, unknown_types: out.types, errors: out.errors, rows };
@@ -185,7 +180,8 @@ const OUT = path.resolve(opt.out); await mkdir(OUT, { recursive: true });
 const deadline = opt.deadline ? +opt.deadline * 1000 : Infinity, limitMs = +(opt.limit || 7200) * 1000;
 const done = new Set(existsSync(path.join(OUT, 'manifest.jsonl')) ? readFileSync(path.join(OUT, 'manifest.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).frame) : []);
 const engineV = (() => { try { return readFileSync(path.join(ROOT, 'engine', 'VERSION'), 'utf8').trim(); } catch { return null; } })();
-const shard = { nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
+const HISTORY = 'replay-1';
+const shard = { history: opt.load === 'prev' ? 'prev' : HISTORY, nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
 const saveShard = () => writeFile(path.join(OUT, 'shard.json'), JSON.stringify(shard, null, 1));
 // in-page: composite exactly as grab() does, then SHA-256 of the RGBA (the picture before JPEG)
 const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
@@ -215,6 +211,25 @@ const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
   } finally { window.__SZFP?.pause?.(false); }
 }, !!mask);
 
+// A frame's picture depends on the frames before it, not only on t: a figure that is hidden at the page's load time has
+// never been posed, so its shadow parts stay at the origin, full size, and cast a ghost shadow (golden-spike 109-117,
+// run 49331793204: shards starting at 109 and at 104 drew different shadows). So every page loads at the film's start and
+// the frames before a drawn run are REPLAYED: their scene updates run (poses, 2D cards, preRender hooks), nothing is
+// drawn. A shard then has the history of one contiguous render, whatever its first frame. --load prev = the old way
+// (load at f - 1, no replay), kept for the proof.
+// HISTORY is written to shard.json and is part of the cache's renderer fingerprint (pipeline/github_render.py HISTORY):
+// frames drawn under another history rule are never reused. Bump both when the rule changes.
+const loadAt = f => (opt.load === 'prev' ? Math.max(0, f - 1) : 0);
+const replay = (tab, from, to) => (opt.load === 'prev' || to < from ? 0 : tab.evaluate((from, to) => {   // frames from..to, updates only
+  const a = performance.now(), ctx = window.SZ.ctx, own = ctx.render;
+  ctx.render = function (t) {   // ctx.render's own steps up to the draw (core/stage.js)
+    ctx.U.time.value = t; ctx.post.P.time = t; ctx.post.P.waterY = -1e3;
+    ctx.camera.updateMatrixWorld(); for (const f of ctx.preRender) f(t); ctx.scene.updateMatrixWorld();
+  };
+  try { for (let g = from; g <= to; g++) window.render(g / 30); } finally { ctx.render = own; }
+  return (performance.now() - a) / 1000;
+}, from, to));
+
 async function renderPass(frames, tag = '') {
   const results = [];
   let o = null, loaded = null, fresh0 = false;
@@ -225,14 +240,18 @@ async function renderPass(frames, tag = '') {
     if (Date.now() > deadline - 90_000) { shard.stopped = `deadline before frame ${f}`; break; }
     if (o && f === 0) { await kill(o.browser); o = null; }   // frame 0 has no frame before it: always the load frame of a fresh page
     if (!o) {
-      o = await open('render', Math.max(0, f - 1) / FPS);   // load at the frame before (lead-in, see census), frame 0 at itself
+      o = await open('render', loadAt(f) / FPS);   // see loadAt; frame 0 is always the load frame itself
       const rend = await o.tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
       shard.renderer = rend; shard.chrome_version = await o.browser.version();
-      shard.loads.push({ frame: Math.max(0, f - 1), load_s: +o.load_s.toFixed(1), tag });
+      shard.loads.push({ frame: loadAt(f), load_s: +o.load_s.toFixed(1), tag });
       if (!backend.re.test(rend || '')) { shard.errors.push(`renderer is not ${backend.re}: ${rend}`); await saveShard(); await kill(o.browser); server.close(); process.exit(3); }
       if (o.errors.length) { shard.errors.push(...o.errors); await saveShard(); await kill(o.browser); server.close(); process.exit(1); }
-      loaded = Math.max(0, f - 1); fresh0 = f === 0;
+      loaded = loadAt(f); fresh0 = f === 0;
     }
+    if (f > 0 && loaded < f - 1) {
+      const r_s = await replay(o.tab, loaded + 1, f - 2);
+      if (r_s) shard.loads.push({ replay: `${loaded + 1}-${f - 2}`, s: +r_s.toFixed(1), tag });
+    } else if (loaded > f - 1 && f > 0 && opt.load !== 'prev') { await kill(o.browser); o = null; k--; continue; }   // going back: a fresh page
     const a = Date.now();
     const atLoad = fresh0 && f === 0; fresh0 = false;   // frame 0 drawn by the load itself: grabbed, not drawn again
     const job = o.tab.evaluate(async (f, atLoad, last) => {
