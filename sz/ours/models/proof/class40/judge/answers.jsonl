@@ -14,3 +14,5 @@
 {"key": "475edcdc83b38f086c1b", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The door leaf looks dark navy and possibly part-open before the push at 1.9 s. It is probably shadow, but at phone size it could read as the door opening by itself.", "where": "1.4 s", "fix": "Check that the door angle stays at 0 until the hand reaches the handle at about 1.9 s. If it is only shadow, lighten it so the door matches the green."}]}
 {"key": "dc88ef018d9f6467b691", "verdict": "pass", "fixes": []}
 {"key": "6d2e25f8ff5cdce26539", "verdict": "pass", "fixes": []}
+{"key": "a357c10f23f3b785bc92", "verdict": "pass", "fixes": []}
+{"key": "c71692eaa8c76ec3bfaf", "verdict": "pass", "fixes": []}

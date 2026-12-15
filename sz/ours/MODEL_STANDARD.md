@@ -136,7 +136,9 @@ python -m pipeline.director door <id> rough|mid|final         # the director's c
   reason) and `flat face` (no opaque plane that is not listed as `drawn`).
 - **walkcheck.mjs** runs the film's camera without rendering it: `rooms` (it goes into every room and sees six of its things), `clear` (it
   touches nothing), `backs` (no back of a face on the way), `works` (every part of `opens` is in the picture while it moves, with nothing before it).
-- The planted faults must be caught: `opencheck --plant empty|centre|gap|stuck|short|undeclared|flat|hole`, `walkcheck --plant shut|aside|skip`.
+- **motion_pairs.mjs** draws each kind of part twice from one camera, at rest and moved, for the judge (two moments of the film do not show it: the
+  camera walks on in between). It found a filler cap that swung out of sight when it opened.
+- The planted faults must be caught: `opencheck --plant empty|centre|gap|stuck|short|undeclared|flat|hole`, `walkcheck --plant shut|aside|skip|blank`.
 - The films are `sz/ours/tests/door_test/film.js`: the **walk** of every model (`walk` in its module), and for a model a figure
   uses (the Class 40) the **climb** with its grips. **rough** = stills at half size and the checks, **mid** = full-size stills and strips,
   **final** = the rendered films. Each stage needs the one before it, on the same model.
