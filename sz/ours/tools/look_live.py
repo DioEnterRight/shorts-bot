@@ -1,7 +1,7 @@
 """The free path, live: a FREE model writes five scripts in three categories and chooses each film's look (1f4). Runs on GitHub
 (.github/workflows/test-freellm.yml, input looks) where FreeLLMAPI is; makes no video, posts nothing.
 
-  python sz/ours/tools/look_live.py out/look_live [scripts.json]     with scripts.json (a finished run): only the looks are planned again, the scripts stay
+  python sz/ours/tools/look_live.py out/look_live [scripts.json]     with scripts.json (a finished run): its scripts stay (one with findings goes back to the writer), the looks are planned again
                                                       -> scripts.json: per film the script, its scene, the rounds it took, the findings left, the LOOK PLAN
 
 Each script goes the way of every free script: director.write_step (free brief, another worked example each time), the free-work template check and the
@@ -43,6 +43,9 @@ def rules():
     return m
 
 
+HINT = " (put the payoff in line 11 or 12, and the twist in line 7 to 10: change the story's order, not only the numbers)"
+
+
 def findings(s: dict, ep: Path, R) -> list[str]:
     """What the script step would send back: the free-work template, the story rules, and the scene's own form."""
     from pipeline import director
@@ -53,7 +56,12 @@ def findings(s: dict, ep: Path, R) -> list[str]:
     out = [f"{f['what']}: {f['fix']}" for f in director.template_check(s, "en")]
     rep = R.Report(ep)
     R.RUN["story"](ep, rep)
-    out += [f"{r['rule']}: {r['detail']}" for r in rep.rows if not r["ok"]]
+    if not out and s.get("lines"):      # the timing rules on an estimated timeline, as the script step checks them
+        import look_film
+
+        (ep / "timeline.json").write_text(json.dumps(look_film.timeline([(x["id"], x["text"]) for x in s["lines"]]), ensure_ascii=False), encoding="utf-8")
+        R.RUN["voice"](ep, rep)
+    out += [f"{r['rule']}: {r['detail']}" + (HINT if r["rule"] in ("payoff tail", "twist position") else "") for r in rep.rows if not r["ok"]]
     sc = s.get("scene") if isinstance(s.get("scene"), dict) else {}
     cast, ls = sc.get("cast") or [], sc.get("lines") or []
     if len(cast) != 2 or len(set(cast)) != 2 or not set(cast) <= set(CAST):
@@ -65,6 +73,10 @@ def findings(s: dict, ep: Path, R) -> list[str]:
     return out
 
 
+def fix(task: str, s: dict, bad: list[str]) -> str:
+    return task + "\n\nYOUR LAST ANSWER:\n" + json.dumps(s, ensure_ascii=False) + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(bad[:12])
+
+
 def main(out: Path, old: Path | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     os.environ["SZ_LOOK_HISTORY"] = str((out / "look_history.json").resolve())   # its own history, never the channel's
@@ -73,21 +85,22 @@ def main(out: Path, old: Path | None = None) -> int:
     common.DATA = out / "data"          # the token ledger of a test run stays out of data/
     common.DATA.mkdir(exist_ok=True)
     R, done = rules(), []
-    for rec in json.loads(old.read_text(encoding="utf-8")) if old else []:
-        brain._FREE["budget"] = None
-        rec["plan"] = look.plan_look(rec["script"], rec["slug"], None, "free", choose=director._free_only)
-        look.remember(rec["slug"], rec["plan"], None, "free")
-        print(f"{rec['slug']} look ({rec['plan']['by']}):", look.ids(rec["plan"]), flush=True)
-        done.append(rec)
-    if old:
-        (out / "scripts.json").write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
-        return 0
+    before = {r["slug"]: r["script"] for r in json.loads(old.read_text(encoding="utf-8"))} if old else {}
     for slug, niche, topic in FILMS:
         brain._FREE["budget"] = None    # one video's call budget per film
         task = TASK.format(topic=topic, niche=niche, cast=", ".join(CAST), props=", ".join(PROPS))
         rec: dict = {"slug": slug, "niche": niche, "topic": topic, "rounds": 0, "findings": ["no answer"], "script": None}
         ask = task
         for rnd in range(director.MAX_ROUNDS_FREE + 1):
+            if rnd == 0 and slug in before:          # a recorded script: kept as it is, or sent back with what is still wrong in it
+                s = before[slug]
+                bad = findings(s, out / "episodes" / slug, R)
+                rec.update(findings=bad, script=s, writer="recorded")
+                print(f"{slug} recorded: {len(bad)} findings", *bad[:6], sep="\n  ", flush=True)
+                if not bad:
+                    break
+                ask = fix(task, s, bad)
+                continue
             try:
                 text, rec["writer"] = director.write_step("script", ask, "en", primary="free", claude=None, niche=niche)
                 s = freellm.extract_json(text)
@@ -98,7 +111,7 @@ def main(out: Path, old: Path | None = None) -> int:
             print(f"{slug} round {rnd}: {len(bad)} findings", *bad[:6], sep="\n  ", flush=True)
             if not bad:
                 break
-            ask = task + "\n\nYOUR LAST ANSWER:\n" + json.dumps(s, ensure_ascii=False) + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(bad[:12])
+            ask = fix(task, s, bad)
         if rec["script"] and not rec["findings"]:
             plan = look.plan_look(rec["script"], slug, None, "free", choose=director._free_only)
             rec["plan"] = plan

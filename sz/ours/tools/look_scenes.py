@@ -33,12 +33,15 @@ def walk(rec: dict, steps: list[str], judge) -> dict:
 
     s, sc = dict(rec["script"]), rec["script"]["scene"]
     s.pop("scene", None)
+    s["models_needed"], s["models"] = s.get("models", []), []      # the whole film's models: not built here, the key scene shows only its crates and its one thing
     thing, (a, b) = NAME.get(sc["prop"], sc["prop"]), sc["cast"]
     shows = [[a, thing], [b, thing], ["crate 2", thing], [thing, b]]
     lines = [(f"l{i}", t, w) for i, (t, w) in enumerate(zip(sc["lines"], shows), 1)]
     meta = {"lang": "en", "niche": s["niche"], "mood": s.get("mood", [])}
     out: dict = {"slug": rec["slug"], "look": look.ids(rec["plan"])}
     ep = film.setup(f"look-{rec['slug']}", look.ids(rec["plan"]), {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False)}, lines, meta)
+    f = ep / "film.js"
+    f.write_text("".join(x for x in f.read_text(encoding="utf-8").splitlines(True) if sc["prop"] == "lamp" or "br_handlamp" not in x), encoding="utf-8")   # only what the scene shows
     scene = {n: (ep / n).read_text(encoding="utf-8") for n in ("lines.json", "timeline.json")}
     put(ep, "look/plan.json", rec["plan"])
     (ep / "design.md").write_text(f"# {rec['topic']}\n\nKey scene: the {a} lifts the {thing} off crate 1, hands it to the {b}, who stands it on crate 2 (lib/handover.js). One continuous camera.\n", encoding="utf-8")
@@ -71,6 +74,7 @@ def main() -> int:
     opt = [x for x in sys.argv[1:] if x.startswith("--")]
     arg = [x for x in sys.argv[1:] if not x.startswith("--")]
     steps = next((x.split("=")[1].split(",") for x in opt if x.startswith("--steps=")), ["script", "look", "rough"])
+    os.environ["SZ_FINDINGS_LOG"] = str(WS / "qc" / "look_scenes_findings.jsonl")   # never data/
     os.environ["SZ_LOOK_HISTORY"] = str(WS / "qc" / "look_scenes_history.json")
     recs = [r for r in json.loads(Path(arg[0]).read_text(encoding="utf-8")) if r.get("plan") and (len(arg) < 2 or r["slug"] in arg[1:])]
     res, f = {}, WS / "qc" / "look_scenes.json"

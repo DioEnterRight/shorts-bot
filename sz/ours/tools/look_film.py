@@ -25,7 +25,7 @@ OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
 LIB = OURS / "look_library.json"
 FILM = OURS / "tests" / "look_film" / "film.js"
 BASE = {"camera": "arc_right", "framing": "high_view", "light": "day_kitchen", "motion": "calm_sure", "pacing": "steady"}
-WPM = 235
+WPM = 245
 LINES = [("l1", "The porter lifted the hand lamp off the crate.", ["hero", "hand lamp"]), ("l2", "He passed it to the fireman beside him.", ["fireman", "hand lamp"]),
          ("l3", "The fireman stood it on the second crate.", ["crate 2", "hand lamp"]), ("l4", "Nobody had looked inside the hand lamp.", ["hand lamp", "fireman"])]
 
@@ -78,7 +78,14 @@ def check(slug: str, scale: str = ".25") -> dict:
     out = r.stdout + r.stderr
     (qc / "stagecheck.log").write_text(out, encoding="utf-8")
     fails = re.findall(r"^FAIL (.*)$", out, re.MULTILINE)
-    return {"ok": r.returncode == 0 and "STAGECHECK: pass" in out, "findings": fails or ([] if r.returncode == 0 else [out.strip()[-300:]]), "secs": round(time.time() - t)}
+    fails = fails or ([] if r.returncode == 0 and "STAGECHECK: pass" in out else [out.strip()[-300:]])
+    for cmd, bad in ((["tools/framecheck.mjs", f"episodes/{slug}/index.html"], "a frame is badly framed"), (["tools/render.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--camcheck", "--strict"], "frame barely changes")):
+        r = subprocess.run(["node", *cmd], check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")   # the two camera checks of the animatic stage
+        out = r.stdout + r.stderr
+        hit = next((x for x in out.splitlines() if "barely changes" in x), None)
+        if r.returncode or hit:
+            fails.append(f"{cmd[0].split('/')[1]}{' camcheck' if '--camcheck' in cmd else ''}: {(hit or out.strip().splitlines()[-1] if out.strip() else bad)[:230]}")
+    return {"ok": not fails, "findings": fails, "secs": round(time.time() - t)}
 
 
 def stills(slug: str, times: str, scale: str = ".5", sub: str = "look") -> None:

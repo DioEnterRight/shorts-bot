@@ -11,7 +11,7 @@
 //   const tau = clock(P, dur, beats)                 film time → time of the action: slow, quick, or held back and then fast, never so fast that a hand jumps
 //   const B = body(P)                                the body language: B.base(role, S, t), B.gesture(role, S, t, tau, span, o), B.face(role, tau)
 import * as THREE from 'three';
-import { spline, ss, seg } from '../core/cam.js';
+import { ss, seg } from '../core/cam.js';
 import * as R6 from '../cast/figure.js';
 import * as A from '../cast/acting.js';
 
@@ -33,9 +33,9 @@ async function skyFill(ctx, st, center) {
   return sky;
 }
 export const PLACES = {
-  kitchen: { mark: [0, 0], yaw: 0, maxH: 2.4, async build(ctx) { const kit = await (await import('../sets/kitchen.js')).build(ctx); kit.state(); const o = kit.at(0, 0, 0); return { o: [o.x, o.y, o.z], flat: true }; } },
-  stone_office: { mark: [.33, 1.11], yaw: yawOf(-2.4, -1.95), maxH: 2.25, maxD: 2.55, async build(ctx) { const F = await import('../sets/fort_office.js'), b = await F.build(ctx); ctx.setState('fort_office'); return { o: [b.origin[0], b.origin[1], b.origin[2]], flat: true, update: t => b.update(t) }; } },
-  field_lab: { mark: [-.95, .78], yaw: yawOf(-.15, -1), maxH: 2.6, async build(ctx) { const b = await (await import('../sets/lab.js')).build(ctx); ctx.setState('lab', true); b.fitShadow(true); const K = await import('../sets/lab_kit.js'); return { o: K.ORIGIN, flat: true, update: t => b.update(t) }; } },
+  kitchen: { mark: [0, 0], yaw: 0, maxH: 2.4, maxD: 6, async build(ctx) { const kit = await (await import('../sets/kitchen.js')).build(ctx); kit.state(); const o = kit.at(0, 0, 0); return { o: [o.x, o.y, o.z], flat: true }; } },
+  stone_office: { mark: [.33, 1.11], yaw: yawOf(-2.4, -1.95), open: 1.5, room: [4.4, 5], lintel: 2.4, maxH: 2.3, maxD: 5.6, async build(ctx) { const F = await import('../sets/fort_office.js'), b = await F.build(ctx); ctx.setState('fort_office'); return { o: [b.origin[0], b.origin[1], b.origin[2]], flat: true, update: t => b.update(t) }; } },
+  field_lab: { mark: [-.95, .78], yaw: yawOf(-.15, -1), maxH: 2.6, maxD: 6, async build(ctx) { const b = await (await import('../sets/lab.js')).build(ctx); ctx.setState('lab', true); b.fitShadow(true); const K = await import('../sets/lab_kit.js'); return { o: K.ORIGIN, flat: true, update: t => b.update(t) }; } },
   barn_yard: { mark: [.1, -5.9], yaw: yawOf(6.1, 13.6), async build(ctx) { const b = await (await import('../sets/barn.js')).build(ctx); ctx.setState('fort_barn'); return { o: b.origin, update: t => b.update(t) }; } },
   snow_farm: { mark: [-.3, .2], yaw: yawOf(.89, 5.68), async build(ctx, st) { const F = await import('../sets/winter_farm.js'), b = await F.build(ctx); const sky = await skyFill(ctx, st, [F.FARM.x, F.FARM.z]);
     ctx.setShadow({ cx: F.FARM.x, cz: F.FARM.z, half: 28, dist: 110 }); return { o: [F.FARM.x, 0, F.FARM.z], update: t => { b.update(t); sky.update && sky.update(t); } }; } },
@@ -49,11 +49,24 @@ export const PLACES = {
   town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.1), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
     ctx.setState(st, false, true); sky.set(ctx.L.STATES[st].skyPreset || 'gold'); ctx.setShadow({ cx: 8, cz: 4, half: 30, dist: 160 }); return { o: [0, 0, 0], update: () => {} }; } },
 };
+// a room smaller than the move: the wall behind the camera is taken away, as on a film stage: every triangle of the set on the camera's side of the plane goes (its shadow with it), only the ceiling
+// (above y) and the floor stay, and the floor is laid on toward the camera (room = [x, z] metres of the floor)
+function openWall(ctx, plane, y, room) {
+  ctx.scene.updateMatrixWorld(true); const v = new THREE.Vector3(), M = []; ctx.scene.traverse(m => { if (m.isMesh && m.geometry) M.push(m); });
+  for (const m of M) {
+    if (m.isInstancedMesh) { const A = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, A); v.setFromMatrixPosition(A).applyMatrix4(m.matrixWorld); if (plane.distanceToPoint(v) < 0) m.setMatrixAt(i, A.makeScale(0, 0, 0)); } m.instanceMatrix.needsUpdate = true; continue; }
+    if (m.name === 'floor') { for (const [x, z] of [[1, 0], [0, 1], [1, 1], [-1, 1], [1, -1]]) { const q = m.clone(); q.position.x += x * room[0]; q.position.z += z * room[1]; m.parent.add(q); } continue; }
+    const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, keep = [];
+    for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q); if (k.every(q => v.fromBufferAttribute(P, q).applyMatrix4(m.matrixWorld) && (v.y > y || plane.distanceToPoint(v) >= -.2))) keep.push(...k); }
+    if (keep.length < n) { const h = g.clone(); h.setIndex(keep); h.clearGroups(); if (g.groups.length && Array.isArray(m.material)) continue; m.geometry = h; }
+  }
+}
 export async function place(ctx, light) {
   const D = PLACES[light.place]; if (!D) throw new Error(`look: no place ${light.place}; one of ${Object.keys(PLACES).join(', ')}`);
   ctx.setRange(.1, light.far || 4000);
   const b = await D.build(ctx, light.state), c = Math.cos(D.yaw), s = Math.sin(D.yaw), o = new THREE.Vector3(b.o[0] + D.mark[0], b.o[1], b.o[2] + D.mark[1]);
   if (light.fill) ctx.scene.add(new THREE.HemisphereLight(...light.fill));   // a dark state: a weak fill until the picture reads on a phone (tools/lookcheck.mjs: median luma .2)
+  if (D.open) openWall(ctx, new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(c, 0, s), new THREE.Vector3(o.x + (1.15 - D.open) * c, 0, o.z + (1.15 - D.open) * s)), o.y + (D.lintel || 99), D.room);
   ctx.scene.updateMatrixWorld(true);
   // the floor under a local point: the set's own ground, found once per point by a ray (a yard is not flat)
   const memo = new Map(), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0);
@@ -62,7 +75,7 @@ export async function place(ctx, light) {
     const h = rc.intersectObjects(M, false)[0]; memo.set(k, h ? h.point.y : b.floor ?? o.y); } return memo.get(k); };
   const at = (x, y, z) => { const wx = o.x + x * c - z * s, wz = o.z + x * s + z * c; return new THREE.Vector3(wx, o.y + y, wz); };
   const level = floorY(at(1.2, 0, 0).x, at(1.2, 0, 0).z) - o.y;   // one level floor for the scene: people and crates stand on the height at its middle
-  return { at: (x, y, z) => at(x, y + level, z), dir: (x, y, z) => new THREE.Vector3(x * c - z * s, y, x * s + z * c), yaw: D.yaw, level, maxH: D.maxH ?? 99, maxD: D.maxD ?? 99, update: t => b.update && b.update(t), id: light.place };
+  return { at: (x, y, z) => at(x, y + level, z), dir: (x, y, z) => new THREE.Vector3(x * c - z * s, y, x * s + z * c), yaw: D.yaw, level, maxH: D.maxH ?? 99, maxD: D.maxD ?? 14, update: t => b.update && b.update(t), id: light.place };
 }
 
 // ── the camera: a framing (distance, height, lens, where it looks) and a move over it. Numbers: plan.framing.p and plan.camera.p ──
@@ -70,14 +83,19 @@ export async function place(ctx, light) {
 //   move    [[u, { d, az, h, ty, z, f }], …]   u = 0 the first frame, then 0-1 over the film from the hook's end (1 s); d, f multiply the framing's distance and lens, the rest adds to it
 export function camera(P, W, o) {
   const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1;
-  const ease = { even: u => u, late: u => Math.pow(u, 1.6), early: u => 1 - Math.pow(1 - u, 1.6) }[P.pacing?.p?.camera || 'even'];
+  const ease = { even: u => u, late: u => .9 * u + .1 * u * u, early: u => 1.1 * u - .1 * u * u }[P.pacing?.p?.camera || 'even'];
+  // a room too small for the move: the whole move shrinks toward the hands and the lens widens by as much, so the picture keeps its change
+  const room = Math.min(1, W.maxD / (F.dist * Math.max(...K.map(k => k[1].d ?? 1))));
   // the arc is not mirrored with the people: every place is proven clear (no cupboard, no wall) for this side of it
-  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = Math.min(want, W.maxD), z0 = c[1] + (k.z || 0) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
+  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = want * room, z0 = c[1] + (k.z || 0) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
     const fov = Math.min(88, 2 * Math.atan(Math.tan(F.fov * (k.f ?? 1) * Math.PI / 360) * want / d) * 180 / Math.PI);
     const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0); return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
-  // between the keys the move is sampled on its own numbers (an arc stays an arc: the straight line between two camera points would cut the corner)
-  const S = spline(K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), k.d ?? 1, k.az || 0, k.h || 0, k.ty || 0, k.z || 0, k.f ?? 1, 0]), true);
-  return t => { const u = t <= T0 ? t : T0 + ease(clamp((t - T0) / (dur - T0))) * (dur - T0), q = S(u); return C({ d: q[0], az: q[1], h: q[2], ty: q[3], z: q[4], f: q[5] }); };
+  // between the keys the move runs evenly on its own numbers (an arc stays an arc), distance and lens by equal ratios; the corner between two keys is rounded over .8 s. It never eases to a
+  // stop: the film ends in mid-move. Every move changes the picture enough in every 1.5 s of a shot up to 11 s (the pack's camcheck rule: 5 % in distance or 3 % on screen); a longer film gets a new move per shot.
+  const V = K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), Math.log(k.d ?? 1), k.az || 0, k.h || 0, k.ty || 0, k.z || 0, Math.log(k.f ?? 1)]);
+  const raw = t => { const x = t <= T0 ? t : T0 + ease((t - T0) / (dur - T0)) * (dur - T0); let i = 0; while (i < V.length - 2 && V[i + 1][0] <= x) i++;
+    const a = V[i], b = V[i + 1], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, c) => v + (b[c] - v) * u); };
+  return t => { const q = new Array(7).fill(0); for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; }); return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]) }); };
 }
 
 // ── pacing: where the action's beats fall in the film. beats = the action's own times (s), plan.pacing.p.at = the same beats as shares of the film ──
