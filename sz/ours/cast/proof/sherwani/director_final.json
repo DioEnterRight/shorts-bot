@@ -1,0 +1,57 @@
+{
+ "id": "sherwani",
+ "stage": "final",
+ "round": 2,
+ "sha": "2a13eadf1451a985",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0917324852239b6c",
+  "sight": "1930",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing reads weaker than the pack cast. The line weight, black outline, flat-shaded body and gold-cuffed mitten hands match the pack. The turban stripes, plume, brooch, pearls, buttons and gold shoes are at least as detailed as the pack's best character. The only softness is in the scene frames, where the coat looks greyer and flatter than on the sheet (see 2).",
+   "2": "Yes for the face and the turban, which has a strong silhouette (maroon and gold stripes, white plume, brooch), a moustache and a beard. The costume reads as Indian formal wear. In the kitchen scene the coat looks pale lavender-white rather than ivory. The pearls, buttons and stole barely show in the 3/4 views because the arm and the lantern cover them, so at phone size it reads as 'turbaned man in a patterned coat', not clearly 'bridegroom'. The front and back sheet views show everything correctly.",
+   "3": "No hole, flicker or wrong overlap. The turban, safa tail and stole are solid in the back view. The side-view arm is drawn as a black line over the torso, the same way the pack does it. In the third scene still, a faint white glow sits on the turban's top-left edge and the face looks slightly different (the eyebrow is more tilted). Both are minor and not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene stills",
+    "what": "In the kitchen light the brocade coat looks lavender-white. The stole and pearls are mostly hidden, so the 'ivory, maroon stole, pearls' identity is weaker than on the sheet.",
+    "fix": "Optional: warm the coat tint under the scene light and keep the stole or pearls visible on the camera side when the character is staged."
+   },
+   {
+    "severity": "note",
+    "time": "scene still 3",
+    "what": "A faint white bloom on the turban's top-left rim.",
+    "fix": "Optional: check the light or rim setting on the turban; it is not blocking."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "The back of the head is a black hole",
+    "Headgear breaks when the head tilts down",
+    "The safa tail is in different places per angle and is not down the back",
+    "The headgear changes between frames 1-2 and 3. The side drape disappears, a black mass with a white glint appears at the turban's top-left edge, and a dark-maroon peak covers the forehead and eyes. It",
+    "The back of the head is a flat black disc with no turban wrap or sheen, which reads as a hole. The pack's back views always carry colour.",
+    "The facts say the safa tail goes down the back, but the drape hangs beside the face in the front view and in front of the shoulder in the 3/4 view. The back view shows a short side drape plus a long c"
+   ]
+  }
+ ]
+}

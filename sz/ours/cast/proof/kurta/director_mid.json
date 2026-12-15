@@ -1,0 +1,65 @@
+{
+ "id": "kurta",
+ "stage": "mid",
+ "round": 3,
+ "sha": "c1ecea051ee44392",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3821c118d9c94e93",
+  "sight": "5988",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, almond skin, side-parted black hair, maroon waistcoat with buttons and handkerchief, mustard kurta with hem embroidery, dark churidar and tan shoes all read against the cream and teal room. The handkerchief and buttons show only in the front view, which is expected side-on. The black hair outline against the pale wall is clean, and the maroon and mustard do not merge with the yellow curtains.",
+   "2": "Yes. The strip shows the take from the first box, a walk with the lamp hanging from the hand, and a set-down on the second box. The lamp rises from and lands on the box tops without popping. The feet are planted and the lamp leaves nothing through the body. The only doubt is the last frame, where the tan shoe sits over the box's left edge (a note).",
+   "3": "Yes. The kurta hem and side slit stay on the body through the whole walk, the hair holds its shape and side part, and there is no loose headwear to detach."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "last strip frame (set-down, facing camera)",
+    "what": "The tan shoe overlaps the near-left edge of the box, so the foot can read as in front of the box while the body is behind it.",
+    "fix": "Optional: move the standing spot about 10 cm left of the box or hide the foot behind the box's front face."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Kurta hem",
+    "Add the white handkerchief",
+    "Waistcoat details: buttons, collar, welt pocket",
+    "Let-go hand pose",
+    "At the let-go the hand opens into a V, like a peace sign, with two fingers spread, and floats above the handle. A viewer reads this as an odd gesture.",
+    "The kurta reads wrong. The facts say a mustard kurta to the knee with an ivory embroidered hem and side slits, worn under the waistcoat. Here the mustard shows only as a short band below the maroon, w",
+    "The waistcoat has no buttons and no welt pocket, and it reads as a plain maroon block. The facts say 'buttoned maroon bandhgala waistcoat with a welt pocket'.",
+    "The white folded handkerchief is missing. The facts call it the one strong trait of this character. The maroon waistcoat chest shows nothing in its place."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

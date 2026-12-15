@@ -1,0 +1,64 @@
+{
+ "id": "kettle",
+ "stage": "mid",
+ "round": 3,
+ "sha": "8e6bc2ec09cda6a8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e38062b37c6cbd01",
+  "sight": "6597",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a round aluminium tea kettle: grey-beige metal, a domed lid with a dark knob, a curved spout and a wire bail with side loops. The three rough views (front, three-quarter, side) show no missing, floating or hole-showing part, and the bail ends sit in the loops. In the grip crops the spout is mostly hidden behind the body; it shows as a narrow upright stub in g00 and g02, which is normal for a spout seen end-on. Nothing is missing against the facts.",
+   "2": "Yes. The kettle is clearly bigger than the fist, about 1.4x real size, and still reads as a street-tea kettle. It is a little over real size in the hand, as asked, and not toy-like.",
+   "3": "Yes. At 1.1 s the hand takes the bail at its apex with the kettle on the crate. At 2.5 s it carries the kettle hanging from the bail, clear of the legs and the crate. At 3.7 s it sets it on the crate top with the body behind the crate. At 4.0 s it lets go with the hand still above the bail. Nothing passes through the body or the crate in the 12-frame strip. The base sits slightly toward the crate's right edge at 3.7 s, but it stays supported."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "rough views",
+    "what": "The spout tip is cut off flat and slightly rough in the side and three-quarter views. It is small at phone size.",
+    "fix": "Optional: round or flare the spout mouth. It is not required by the facts."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 4,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "The hand is hidden or absent at the take",
+    "At the take, the right hand is not visible on the kettle. Only a pale-blue cuff shows beside the lid, hidden behind the torso and the kettle, and the bail stands untouched. The kettle sits on the box ",
+    "A second pale-blue cuff or arm end shows behind the kettle, below the holding fist. It is probably the other arm hanging.",
+    "At the let go, the fist floats just above the bail apex with a very small gap. This is acceptable for a release."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "Take grip has the hand in the air above the bail",
+    "The right hand is at the chest, about one hand-height above the bail. The kettle sits on the crate with air between hand and bail, so the grip moment has no contact."
+   ]
+  }
+ ]
+}

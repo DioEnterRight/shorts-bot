@@ -1,0 +1,73 @@
+{
+ "id": "tiffin",
+ "stage": "mid",
+ "round": 4,
+ "sha": "8e6bc2ec09cda6a8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "74f03928befd7002",
+  "sight": "8394",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a three-tier round steel tiffin. It has a domed lid with a knob, two side clamps with vertical rods, a carrying bail and a base frame. In the front, three-quarter and side views of rough_views.jpg nothing floats, nothing passes through another part and there is no hole. The side view shows the bail as a thin flat strap. That is correct for a bail seen edge-on. Notes only: the model is dark grey in rough_views and light grey in the scene, which is a lighting difference. At the 2.1 s carry (g01) the lid seen from above reads like a pale rim around a hollow, so the dome is not obvious from that angle.",
+   "2": "Yes. The tiffin is about a third of the torso height and the bail apex sits at the fist. This is a little over real size, consistent with the 1.4x build.",
+   "3": "Yes. In the mid strip he takes it from the crate at 1.1 s, carries it at 2.1 s and sets it back on the crate at 3.0-3.7 s. It lands on the crate top at 4.0 s with the fist still on the bail. Nothing passes through the body or the crates. Notes only: in the last strip frame he turns toward the camera and his sweater front shows argyle diamonds and a pocket that were not visible in profile (SZ34). That is a costume-reveal issue for the film, not the prop. His lifted leg also hangs beside the crate there."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.1 s",
+    "what": "Seen from above, the lid reads as a pale rim around a hollow, like an open pot, rather than a dome.",
+    "fix": "Optional: darken or raise the lid centre so the dome reads from above."
+   },
+   {
+    "severity": "note",
+    "time": "last mid_strip frame",
+    "what": "The uncle's argyle sweater front is revealed when he turns from profile (SZ34).",
+    "fix": "Stage the take and set-down at 3/4 to the camera so the costume front is visible throughout."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The bail apex goes behind the fist card, so the grip reads as hanging from the hand. The side clamps and rods are sourced in the facts, so they are fine."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "In the carry frame the tin is blown out to near-white by the sun glint, so it reads paler than the grey steel in the rough view. Nothing is wrong with the shape."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail tip touches the fist's lower-right edge instead of passing over or through the grip. At phone size it reads as held."
+   ]
+  }
+ ]
+}

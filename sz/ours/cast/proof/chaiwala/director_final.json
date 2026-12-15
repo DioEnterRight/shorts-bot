@@ -1,0 +1,50 @@
+{
+ "id": "chaiwala",
+ "stage": "final",
+ "round": 2,
+ "sha": "289cd939bb719209",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4428feca01164b12",
+  "sight": "3184",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Close to the pack cast. It has the same thick outline, mitten hands with cuffs, stick legs and lidded eyes. It is richer than the pack in colour and pattern (blue shirt, red/white gamcha, cream apron, check lungi). Slightly weaker points, none blocking: (a) the hair has side bulges that read like headphones or earmuffs rather than hair; (b) the grey temple is a flat, hard-edged grey patch on the face and reads like a sticker. The pack's hair shapes are rounder and softer. (c) The cheek blush and smile that the pack faces have are absent, but that suits an older man with a moustache.",
+   "2": "Yes. At phone size the dark hair, the moustache, the red/white gamcha and the blue shirt over the cream apron read at once, and the silver kettle reads as a tea-seller's prop. The lungi check and the apron stains are lost at that size but are not needed.",
+   "3": "No clear fault. The outline is clean in the front, side and back turnarounds. The gamcha ends sit on the chest, and the apron bow shows at the back. In the scene stills the legs and feet are hidden behind the boxes in two frames, which is staging and not a fault. The kettle overlaps the lower body in the third frame without clipping. I saw no hole, flicker or wrong overlap."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "turnaround and scene",
+    "what": "The side hair bulges read as headphones, and the grey temple is a flat hard-edged patch.",
+    "fix": "Optional: round the hair outline into the skull, and soften or blend the grey so it reads as hair rather than a sticker."
+   },
+   {
+    "severity": "note",
+    "time": "scene frame 1",
+    "what": "The cream apron is mostly hidden by the arm and kettle, so it reads as a small cream patch.",
+    "fix": "Optional: none needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

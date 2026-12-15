@@ -1,0 +1,50 @@
+{
+ "id": "saree",
+ "stage": "final",
+ "round": 2,
+ "sha": "e65259827c84a468",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b598b096ba6ae4c5",
+  "sight": "7953",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No. Side by side with the pack nurse, the saree woman matches the pack's line weight, flat cel colour, round head, cheek blush, lids and smile. She has more detail than the nurse: zari border, pleats, pallu, jhumkas, jasmine bun. The only weaker part is small: the wheat skin is a flat tan with no soft light gradient, where the nurse's white head has a gentle sheen. It reads as the same house style.",
+   "2": "Yes. On the phone strip the bindi, the jasmine bun, the crimson saree with the green blouse and the gold jhumka all read at once. The saree and blouse colours carry it even at that size. The jasmine ring shows in the left and middle frames only. In the right frame she faces away, so the bun is hidden.",
+   "3": "No hole, flicker, edge break or bad overlap on the figure. Two minor things: (a) a small white specular glint on the top right of the hair in the scene frames. It is strongest in the right frame, near the head's top edge, and could read as a smudge on the hair. (b) In the right frame the arm is drawn as a bent black line (a V) to the fist. It looks slightly odd but is not wrong."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene stills, strongest in the right frame",
+    "what": "A white glint or glare patch sits on the hair at the upper right of the head. It could read as a render smudge on a phone.",
+    "fix": "Turn the sun glint down on the hair, or move the key light a few degrees so it does not land on the crown."
+   },
+   {
+    "severity": "note",
+    "time": "side-by-side",
+    "what": "The skin is a flat tan, with no sheen like the pack nurse's white head. This is not blocking, because the facts do not source it.",
+    "fix": "Optional: add the same soft head gradient the pack heads use."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

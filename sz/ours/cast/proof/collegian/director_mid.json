@@ -1,0 +1,81 @@
+{
+ "id": "collegian",
+ "stage": "mid",
+ "round": 5,
+ "sha": "73e4611de643e6ea",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "899bb592bdd33f00",
+  "sight": "6170",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face, almond skin, stubble and the curly black hair with its side lock all read clearly against the cream wall, window and checkered floor. The red check shirt, blue jeans, white sneakers and steel wrist cuffs hold up against the teal and cream floor. The grey backpack and straps read as dark panels at the body's edge, matching the pack's cast in the same light. The white tee and earphones only show in the last frame, which the brief allows for side-on walking. Note only: a small white specular glint on the hair's upper-left edge in the walking frames reads as a faint glare, but it is not a lost part.",
+   "2": "Yes. He reaches to the handlamp on the first box (1.1 s), lifts it by the top handle and walks with it hanging at his side. The feet step and the lamp swings with the body. He then turns toward the camera, lowers the lamp onto the second box (3.1-3.7 s), and lets go at 4.0 s with the hand coming away open. No slide, no pop, and nothing passes through his body or the boxes. The lamp's base sits on the box top when set down.",
+   "3": "Yes. The open shirt flap, the side hair lock and the curly hair stay attached in every frame of the walk and the turn. No headwear or loose cloth detaches or flaps free."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk frames (strip 5-6, 8)",
+    "what": "A small white glint sits on the hair's upper-left edge. It is a light-catch, not a missing part.",
+    "fix": "Optional: soften the hair specular a little. Not blocking."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "70168703caf4a41b",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Odd open hand at let go",
+    "Earphones missing",
+    "The lamp hangs a little away from the fist. The handle top touches the fist, so it reads as held, but the swing is loose.",
+    "At let go the right hand opens into a two-finger V/peace-sign shape floating above the handle. No person uses that release.",
+    "The white earphones hanging from the neck are not visible anywhere. The facts name them as the one strong trait."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "70168703caf4a41b",
+   "verdict": "fix",
+   "fixes": [
+    "The mitten fist sits on top of the handle with no fingers wrapping it. This is the pack's hand style and the handle meets the fist in every crop."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "The fist sits on top of the lamp's handle loop instead of wrapping round it. It touches the handle with no gap and no clipping, and it reads as a loose hold in this puppet style."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "The white sneakers have little contrast against the cream tiles.",
+    "The mitten fist sits on top of the lamp's bail, and the bail ends at the underside of the fist. It reads as a hold, though it is not a wrapped finger grip."
+   ]
+  }
+ ]
+}

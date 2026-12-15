@@ -1,0 +1,66 @@
+{
+ "id": "uncle",
+ "stage": "final",
+ "round": 4,
+ "sha": "d139135369c02a6b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1f8eafd64e3ca33d",
+  "sight": "2581",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No real gap to the pack character. Line weight, outline, face template (half-lidded eyes, blush, small smile), body shape and cuffed hands all match the pack cashier, and the green sweater, maroon muffler and argyle have the same ribbed, shaded finish as the pack knits. The only difference is the shoes. The proof sheet shows brown laced boots, but the scene walk frame shows plain brown blobs with no laces. That is a note only, since laces are small detail beyond the facts.",
+   "2": "Yes. At phone size the bald head, square glasses, moustache, green sweater and maroon muffler read in half a second. The argyle, keys and pen do not read in the scene frames because the body is turned 3/4 and the can covers the front. Only the walk frame shows the keys, and they are tiny. They read clearly on the proof sheet front view.",
+   "3": "No fault found. The outline is clean and there are no holes or flicker. The muffler end sits correctly in front and behind. The dark side-hair patch is a solid half-disc on the viewer's left cheek, as on the pack's cashier. The can overlaps the torso in the right-hand frame with no clipping."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 2 (walk)",
+    "what": "Boots read as plain rounded blobs. The laces seen on the proof sheet are not visible.",
+    "fix": "Optional: keep the lace marks on the boots when the figure is small or walking."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The key ring (the one strong trait) and the argyle are hidden by the 3/4 turn and the can.",
+    "fix": "Optional: stage a beat with the belt side toward the camera so the keys show."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "kurti",
+ "stage": "mid",
+ "round": 3,
+ "sha": "1a04267b7eb92c83",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e2e58f4c0244b794",
+  "sight": "2470",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The brown face, black hair, turquoise printed kurti with its cuff, yellow dupatta and tan shoes all read against the cream and teal kitchen, and the cast matches the pack's cast in light and outline. The yellow dupatta against the yellow curtain is the weakest contrast, but the outline keeps it readable. The dark jeans against the teal tiles are the faintest part, though still readable. The sling bag only shows in the front view and the last strip frame. That is allowed, since she walks side-on and the last frame shows the front.",
+   "2": "Yes. She takes the lamp from the first box at about 1.1 s (g00), lifts it by the handle and walks with it hanging free of the floor (strip, 2.1 s). She then sets it on the second box at about 3.0-3.7 s and lets go at 4.1 s. Her steps are even, the lamp swings a little but never slides, nothing pops, and nothing passes through her body or the boxes. She walks behind the boxes, so the shoe and leg overlaps are correct occlusion.",
+   "3": "Yes. The dupatta ends stay attached and flow behind her. The long hair stays attached to the head and shoulders in every frame, with no gaps or floating pieces. No headwear is specified for her."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The dark navy jeans have little contrast against the teal floor tiles, so the legs are thin and faint on a phone.",
+    "fix": "Optional: lighten the jeans a little, or keep the camera on cream tiles behind the legs."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "fix",
+   "fixes": [
+    "A second light-blue cuff with no visible hand sticks out below the fist, near the lamp's bail. It is probably the far arm half hidden behind the lamp. The gripping right hand itself is fine."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "fix",
+   "fixes": [
+    "A second light-blue cuff with no visible hand sticks out below the fist, near the lamp's bail. It is probably the far arm half hidden behind the lamp. The gripping right hand itself is fine."
+   ]
+  }
+ ]
+}

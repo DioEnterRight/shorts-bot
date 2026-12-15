@@ -18,7 +18,7 @@ for (const f of ['costumes.js', 'costumes_civil.js', 'costumes_military.js']) cp
 const ours = readdirSync(path.join(OURS, 'cast')).filter(f => f.endsWith('.js')); for (const f of ours) cpSync(path.join(OURS, 'cast', f), path.join(tmp, f));
 const im = f => import(pathToFileURL(path.join(tmp, f)).href);
 const pack = { ...(await im('costumes_military.js')).CAST_MILITARY, ...(await im('costumes_civil.js')).CAST_CIVIL, ...(await im('costumes.js')).CAST };
-const { CAST_IN } = await im('cast_in.js'), { TONE } = await im('in_kit.js');
+const { CAST_IN: ACCEPTED, CAST_OPEN } = await im('cast_in.js'), CAST_IN = { ...ACCEPTED, ...CAST_OPEN }, { TONE } = await im('in_kit.js');
 rmSync(tmp, { recursive: true, force: true });
 
 const measure = d => { const G = { ...G0, ...(d.G || {}) }, hip = ((G.th + G.sh) * .985 + G.ankle) * .972, neck = hip + G.TL, top = neck + G.R * (G.neck + 1), r = x => Math.round(x * 1000) / 1000;

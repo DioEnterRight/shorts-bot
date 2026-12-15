@@ -1,0 +1,50 @@
+{
+ "id": "kurta",
+ "stage": "final",
+ "round": 2,
+ "sha": "c1ecea051ee44392",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "92c2e6c93ddb361f",
+  "sight": "1270",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Close to the pack. The line weight, outline, flat colour, face and mitt hands match the pack cast. Three things are weaker. (a) The hair is a heavy black dome with only one thin highlight, so it reads as a bowl cap next to the pack's shaped hair (the grey bun, the brown bob). The side parting only shows as a small wedge in the side view. (b) The embroidered zigzag hem, clear in the turnaround, is lost in the scene frames. The slits and the cross-motif cotton read well. The folded handkerchief is a tiny white tab, visible in the front view but not in the scene. (c) The legs are dark maroon where the pack's legs are black, a small inconsistency that does fit the churidar.",
+   "2": "Yes. At phone size the half-lidded face with cheek blush, the black hair, the maroon waistcoat over mustard kurta and the tan shoes read at once. The waistcoat/kurta colour split is the strongest read. The handkerchief and hem are not readable at that size.",
+   "3": "No hole, flicker or wrong overlap on the figure. One small fault: in the third scene frame (right) a white glint or bloom sits on top of the hair at the crown, and a viewer could read it as a render speck. The box correctly hides the legs in frames 1 and 3, and the can sits on the box top in frame 3."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 3 (right)",
+    "what": "A white glint or bloom sits on the crown of the hair. It looks like a speck, and the other two frames do not have it.",
+    "fix": "Tone down or remove the specular on the hair dome, or move the light off it."
+   },
+   {
+    "severity": "note",
+    "time": "all scene frames",
+    "what": "The ivory embroidered hem and the white handkerchief are not readable in the scene or at phone size. The hair is a heavy dome with a weak side parting.",
+    "fix": "Optional polish: make the hem band and handkerchief a bit bolder, and add a clearer parting line and a second highlight on the hair."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

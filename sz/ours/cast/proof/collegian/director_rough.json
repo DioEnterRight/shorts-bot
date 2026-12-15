@@ -1,0 +1,62 @@
+{
+ "id": "collegian",
+ "stage": "rough",
+ "round": 2,
+ "sha": "70168703caf4a41b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "70168703caf4a41b",
+  "sight": "3933",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast: round head with a thick ink outline, heavy-lidded face with blush, stick arms and legs, flat colour torso slab, drawn fists with a cuff, white sneakers. Differences are small. The hair is a big curly mass, larger and more textured than the pack's flat caps. The face is skin-toned where the pack faces are white (an intended skin tone), and it has stubble dots like the pack's workman.",
+   "2": "Readable as a student from the front, the side and the back. The front shows the open red check shirt over a white tee, the white earphone cord around the neck, the backpack straps and jeans. The side shows the grey pack on the back. The back shows the grey pack with a pocket. The kada reads as a grey cuff on the wrist. The hair reads as a round curly afro, not a 'high messy fringe'. Only the side-swept lock over the forehead hints at a fringe.",
+   "3": "Nothing floats or tears. In the 3/4 back view the red shirt shows as a sliver beside the pack, which is plausible. The hair is a solid black blob from the back, as the pack's heads are. No seams or jumps between views.",
+   "4": "Respectful. An ordinary young man in everyday clothes, no caricature, no deity look, no logo, no lettering, no emblem.",
+   "5": "The costume stays on the body in all eight frames: shirt, pack and jeans. The feet read as planted, and the back foot lifts on the passing frames. In the side frames the legs are near-straight sticks and the knee bend is slight. In the front 3/4 frames 3 and 7 the feet cross and overlap. This is a note, not a blocker."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "rough_views, hair",
+    "what": "The hair reads as a curly afro, while the facts say 'high messy fringe'.",
+    "fix": "Optionally make the hair spikier or swept up with a fringe. Fine to keep as is, since the face and costume carry the character."
+   },
+   {
+    "severity": "note",
+    "time": "rough_walk, side frames",
+    "what": "The knees barely bend forward. The legs read as straight sticks, and the forward hand is joined by a thin line.",
+    "fix": "Optionally add a slight forward knee bend on the swing leg. The pack's own walk is similar."
+   },
+   {
+    "severity": "note",
+    "time": "rough_walk, front frames 3 and 7",
+    "what": "The feet cross and overlap, so a sneaker briefly hides the other leg.",
+    "fix": "Optionally widen the stance a little on the passing frame."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "18986100976d84c2",
+   "verdict": "fix",
+   "fixes": [
+    "Steel kada missing from the wrist",
+    "The steel kada named in the facts (the wrist cuff, the character's second accessory) is missing. Both wrists show white cuffs and no steel-grey band."
+   ]
+  }
+ ]
+}

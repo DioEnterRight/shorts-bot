@@ -1,0 +1,47 @@
+{
+ "who": "saree",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "c3c5f29e3c7700f1",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/saree/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "saree R"
+  },
+  {
+   "file": "sz/ours/cast/proof/saree/grips/g01_t2.00.jpg",
+   "t": 2.0,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "saree R"
+  },
+  {
+   "file": "sz/ours/cast/proof/saree/grips/g02_t2.70.jpg",
+   "t": 2.7,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "saree R"
+  },
+  {
+   "file": "sz/ours/cast/proof/saree/grips/g03_t3.70.jpg",
+   "t": 3.7,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "saree R"
+  },
+  {
+   "file": "sz/ours/cast/proof/saree/grips/g04_t4.10.jpg",
+   "t": 4.1,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "saree R"
+  }
+ ]
+}

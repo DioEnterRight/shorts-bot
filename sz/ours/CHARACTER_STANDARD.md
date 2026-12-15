@@ -75,11 +75,11 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `chaiwala` | tea seller | COOK_CAMP | check gamcha round the neck | apron, check lungi |
 | `auto_driver` | auto-rickshaw driver | DRIVER_GREEN | ring of keys on the belt | khaki shirt over a tee, neck handkerchief, sunglasses |
 | `dhoti` | village elder | OLD | wound dotted turban with a tail (flows) | shawl, pleated dhoti |
-| `sherwani` | bridegroom | SHOWMAN | safa with brooch, plume and tail (flows) | stole, pearls, gold buttons |
+| `sherwani` | bridegroom | SHOWMAN | safa with brooch, plume and a tail down the back | stole, pearls, gold buttons |
 | `collegian` | student, **casual** | CYCLIST | earphones round the neck | open check shirt over a tee, jeans, backpack, sneakers |
 | `kurti` | young woman, **casual** | SHOPPER | yellow dupatta (flows) | printed kurti, jeans, sling bag, studs |
 | `uncle` | middle-aged man, **casual** | CASHIER | ring of house keys | sweater over a shirt, muffler, pen, glasses |
-| `cricket_kid` | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
+| `cricket_kid` (not accepted yet, `CAST_OPEN`) | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
 
 Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x real size): `tiffin`, `kettle`, `chai_rack`, `jhola`.
 
@@ -112,6 +112,12 @@ kit: a changed file needs the final stage again (`cast_lib.py status` shows it).
 - A strong trait must show from the front, 3/4 and side: small metal such as keys goes at `phi` about -.7 at 1.5 x, not behind the far edge.
 - The FACTS are read literally: whatever the first comment lines of a costume file name must be visible.
 - A hat's rim dips with the camera's height: a low, wide rim (`e0` .5, `r0` .98) hides the eyes from a raised camera. A turban sits at `e0` .7, `r0` .78.
+- A person who looks straight down at a prop bows the head so far that any hat covers the eyes: look at a point .6 m above it.
+- The back of the head needs a drawing of its own when the hat is strong: a plain black disc under a striped turban read as a hole.
+- A tail or cord that hangs down the back is painted on the back; drawn over the silhouette it jumps to the front shoulder in the 3/4 view.
+- A fist that goes down with a bailed prop passes 3 cm nearer the camera than the bail, or the bail shows through the fist. A prop on a bail hangs upright: never
+  let it copy the wrist's tilt. `stagecheck` measures distance, not what is in front: look at the set-down frame by frame.
+- Final stills are taken in the middle of a held view: the final settings' motion blur mixes two views on the frame of the cut.
 - Round dark tufts at the ears of a bald man read as headphones: flat side hair inside the head circle.
 - `hairCol` paints the whole back of the head over `def.hair`: set it to `null` when the back has its own drawing.
 - The fixture's crates are as high as the figure's reach asks for; a short figure never stretches an arm (R1).

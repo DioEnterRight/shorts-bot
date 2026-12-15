@@ -1,0 +1,47 @@
+{
+ "who": "collegian",
+ "prop": "jhola",
+ "prop_module": "sz/ours/cast/in_props.js",
+ "prop_sha": "8e6bc2ec09cda6a8",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/jhola/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "jhola",
+   "moment": "take",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/jhola/grips/g01_t2.10.jpg",
+   "t": 2.1,
+   "prop": "jhola",
+   "moment": "carry",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/jhola/grips/g02_t3.10.jpg",
+   "t": 3.1,
+   "prop": "jhola",
+   "moment": "set down",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/jhola/grips/g03_t3.70.jpg",
+   "t": 3.7,
+   "prop": "jhola",
+   "moment": "set down",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/jhola/grips/g04_t4.00.jpg",
+   "t": 4.0,
+   "prop": "jhola",
+   "moment": "let go",
+   "hands": "collegian R"
+  }
+ ]
+}

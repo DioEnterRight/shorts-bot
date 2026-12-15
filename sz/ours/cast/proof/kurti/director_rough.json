@@ -1,0 +1,62 @@
+{
+ "id": "kurti",
+ "stage": "rough",
+ "round": 2,
+ "sha": "1a04267b7eb92c83",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1a04267b7eb92c83",
+  "sight": "5585",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head shape, thick ink outline, stick limbs, flat colour with a soft sheen, mitten-style cuffed hands and boxy shoes all match the pack. Small differences: she has winged lashes and heavier lids that the pack faces lack, and her hair is longer and more solid black than the pack's bobs. Her legs are navy where the pack's are black. None of these breaks the family look.",
+   "2": "She reads as a young Indian woman in a turquoise tunic with a yellow dupatta and a brown sling bag. Front: the dupatta is a draped collar and the bag sits at the hip. Side: the dupatta ends hang in front of the body. Back: the two long ends with a red and orange border hang down the back, and the bag strap is visible. Weak points: the printed kurti reads closer to a snowflake sweater or tunic. The small white and red yoke patch at the chest reads as a badge or tag, not an embroidered yoke. The jeans are only thin navy sticks, so they read as jeans only by colour. The bag is not visible in the pure side view.",
+   "3": "Nothing floats or tears. The dupatta stays attached at the neck in all views. In the side view its ends hang in front and in the back view they hang behind, which is a plausible swing but is the biggest change between views, so check it in motion. The hair and the hem trim hold in every view. In the first top-row walk frame the far arm stretches long, with the cuff away from the body.",
+   "4": "Respectful: an ordinary modern young woman, no caricature, no deity look, no brand, no lettering and no real emblem. The yoke patch is only a small abstract red and white motif.",
+   "5": "Mostly yes. The feet are planted on the ground shadow and the dupatta and kurti stay on the body in all eight phases. The knees are not clearly drawn because the legs are plain sticks. The bend is slight and mostly forward. In the lower row, frame 1 shows the left boot rotated and lifted, and frame 3 shows the legs crossing with overlapping boots. Both read as walk contact poses, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk top row, frame 1",
+    "what": "The far arm looks stretched, with the cuff and hand well away from the body.",
+    "fix": "Optional: shorten the swing so the hand stays near the hip."
+   },
+   {
+    "severity": "note",
+    "time": "front/side views",
+    "what": "The yoke patch reads as a badge or tag, and the dot pattern reads as a snowflake sweater.",
+    "fix": "Optional: widen the yoke into a coloured neck panel and use a paisley or block print. These details are only [A] in the facts."
+   },
+   {
+    "severity": "note",
+    "time": "side view",
+    "what": "The sling bag is hidden in the pure profile.",
+    "fix": "Optional: show the bag at the hip in profile."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "54e5755ed51cf743",
+   "verdict": "fix",
+   "fixes": [
+    "Shoes read as lace-up boots, not tan sandals",
+    "The facts say tan sandals. The footwear is the pack's lace-up ankle boot, with crossed laces on the front view and a closed shaft."
+   ]
+  }
+ ]
+}

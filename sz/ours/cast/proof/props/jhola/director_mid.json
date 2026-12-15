@@ -1,0 +1,70 @@
+{
+ "id": "jhola",
+ "stage": "mid",
+ "round": 3,
+ "sha": "8e6bc2ec09cda6a8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "880e67d0c955483f",
+  "sight": "5750",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a rounded, full cotton shoulder bag with a red printed band and one red strap arching over the mouth from side to side. In the front, 3/4 and side views no part floats, passes through another part or shows a hole. The strap ends sit inside the rim and the mouth is open. Notes only: the strap reads slightly narrow from the front, though it is flat and broad in the side view. The blue pinstripes and the cream diamond are not in the facts.",
+   "2": "Yes. In every grip crop (1.1 s to 4.0 s) the bag hangs about a third of the torso width, a little over real size for the figure. It is not oversized and not tiny.",
+   "3": "Yes. At 1.1 s the figure takes the bag by the strap and lifts it off the box. At 2.1 s it carries it at the side with the strap taut and the bag hanging below the fist. From 3.1 s to 4.0 s it lowers the bag onto the box and lets go. The bag rests on the box top and no part of it, the arm or the body passes through the box. The legs stay clear of the crates."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "last frame of mid_strip",
+    "what": "In the last frame of the strip the figure's costume differs from the other 11 frames: an open jacket over a white top and different shoes. This is a fixture artefact, not the model.",
+    "fix": "None needed for the model. Check that the fixture's final frame does not leak into the film."
+   },
+   {
+    "severity": "note",
+    "time": "rough_views",
+    "what": "The blue pinstripes and cream diamond on the band are not in the facts (the facts say 'red printed band'). The strap is a handbag-length loop and reads narrow from the front.",
+    "fix": "Optional: widen the strap a little in the front view and keep the extra print marked [A]."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The tote-style thin double handles do not match the facts.",
+    "The body is too flat for 'full and soft'.",
+    "The mitten fist sits on top of the handle and the handle emerges from under it, so the grip reads fine. It will need rechecking after the strap becomes broad and flat.",
+    "The facts say 'carried by its broad red strap'. The model has two narrow round tube handles, like a tote, so the strap part is wrong.",
+    "The facts say 'full and soft'. In the side view the bag is a thin slab, narrow at the top and the bottom, so it reads as a flat tote rather than a full cotton bag."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "Strap shape and orientation do not match the facts",
+    "The strap does not match the facts, which call for one flat strap, broad from the side and edge-on from the front. The model has a loop in the front plane, broad from the front and a thin rod from the"
+   ]
+  }
+ ]
+}

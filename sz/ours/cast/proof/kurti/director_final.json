@@ -1,0 +1,66 @@
+{
+ "id": "kurti",
+ "stage": "final",
+ "round": 4,
+ "sha": "1a04267b7eb92c83",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c39b453bf2dec9f0",
+  "sight": "2903",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing is weaker than the pack cast. Line weight, flat colour and charm all match: same heavy black outline, same head and torso shapes, same heavy-lidded face and blush. The kurti is richer than the pack's, with a print, a yoke, a side slit, a hem trim, and a striped dupatta with red-and-gold ends. The hair is a deep black with a soft highlight. The tan slip-ons read as shoes. The one small difference is that the hands are brown fists with turquoise cuffs, where the pack uses black mitten hands. That fits her brown skin and does not look off.",
+   "2": "Yes. At phone size the face reads straight away: dark hair, brown skin, a half-lidded smirk and a gold stud. The costume reads as well. The turquoise kurti with white motifs and the yellow dupatta with red ends stand out against the cream and teal kitchen, and the yellow tone is not lost against the yellow curtains. The dupatta is the strongest trait and it is clear in all three frames and in the side and back views.",
+   "3": "No hole, flicker or wrong overlap that I can point at. The legs and shoes are hidden behind the crate in frames 1 and 3, which is correct occlusion. In frame 3 the dupatta tail over the torso looks slightly paler and more see-through than in frame 1, next to the arm. This is a possible note and I could not confirm a fault. The hair outline also looks a touch navy against the scene, where the pack's is pure black. Neither is blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 3",
+    "what": "The dupatta over the torso beside the near arm looks paler and slightly see-through compared with frame 1. It may be a layering or alpha issue on the cloth.",
+    "fix": "Check that the dupatta layer is opaque when it crosses the torso. Optional."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "No grip crops were supplied (grips is empty), so I could not give a per-grip word. In the stills the fist sits on the milk-can bail in frames 1 and 2 with no visible gap or clipping. In frame 3 the fist is on the bail as the can is set on the crate.",
+    "fix": "Supply grip crops if a per-grip answer is needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  }
+ ]
+}

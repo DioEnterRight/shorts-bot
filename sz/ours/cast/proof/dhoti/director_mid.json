@@ -1,0 +1,65 @@
+{
+ "id": "dhoti",
+ "stage": "mid",
+ "round": 3,
+ "sha": "73fe16b197e414f6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7730439bf3ff29d4",
+  "sight": "3697",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Mostly yes. The skin, the white moustache, the saffron bandhani turban and the tan shoes read clearly against the kitchen. The kurta turns lavender-grey under the room light and the cream dhoti sits close to it in value, so the waist line and the red border are faint, especially side-on (strip, top row, 2.5-3.5 s). The indigo shawl only shows in the last frame. At about 0-1 s, with the head tipped down, the turban rim shades the eyes and brows. Nothing is lost enough to block.",
+   "2": "Yes. He takes the lamp by its top handle (g00, 1.1 s), carries it with the arm bent and the lamp hanging clear of the floor and of the body (g01, 2.0 s), steps with a lifted foot and a swinging lamp, then lowers it onto the box (g02 at 2.8 s, g03 at 3.7 s) and lets go (g04 at 4.2 s). I saw no slide, no pop and nothing passing through the body. The legs and shoes stay beside the box rather than through it.",
+   "3": "Yes. The turban holds its wound shape and its tail in every frame, and the white ear tufts stay put. The kurta and dhoti hold their shape through the steps, with no cloth flying off or detaching. No hair is loose."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-1 s and 4-5 s (strip)",
+    "what": "The turban rim shadows the eyes and brows when the head tips down toward the lamp, so the face loses its expression for a moment. In the last frame the rear shoe looks paler than the tan shoes elsewhere.",
+    "fix": "Optional: tilt the head less, or look with the eyes rather than the head. Check the shoe tint against the light in the last frame."
+   },
+   {
+    "severity": "note",
+    "time": "2.5-3.5 s",
+    "what": "In the room light the cream dhoti and its red border barely separate from the lavender kurta, so the dhoti and its pleat fan are weak in profile. The facts mark the shoes and costume colours as sourced, so this is polish only.",
+    "fix": "Optional: a little more warmth or contrast on the dhoti border, or a stronger edge on the pleats."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "73fe16b197e414f6",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp lens at the top blows out to a white glare blob in the carry crop. It reads as a lit lamp but is bright against the soft look."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "73fe16b197e414f6",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp lens at the top blows out to a white glare blob in the carry crop. It reads as a lit lamp but is bright against the soft look."
+   ]
+  }
+ ]
+}

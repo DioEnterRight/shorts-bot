@@ -1,0 +1,62 @@
+{
+ "id": "collegian",
+ "stage": "final",
+ "round": 3,
+ "sha": "73e4611de643e6ea",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "100c6781756d4025",
+  "sight": "5691",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack character. The outline weight, flat cel colour, face line (heavy lids, smile, blush) and the stick limbs with mitten cuffs all match. Only small things are weaker. The stubble is dotted like freckles and reads as freckles. The white earphones, the one strong trait, show only in the front view of the turnaround. The backpack in 3/4 view reads as a dark vest edge, not a bag, because only the strap side shows.",
+   "2": "Yes. At phone size the black curly hair, the tan face with the sleepy-smile expression and the red check shirt read at once. The grey wrist cuffs and white sneakers read too. The earphones and the stubble do not read at that size.",
+   "3": "No render fault on the figure. The outline is clean, there are no holes or flicker, and the legs and feet sit correctly behind the boxes. The can handle sits in the fist in the scene stills. No grip crops were supplied, so I could not check the hands one by one."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene stills, 3/4 view",
+    "what": "The earphones are not visible when the shirt is turned 3/4. The one strong trait is lost in the scene, and the backpack reads as a vest edge.",
+    "fix": "Optional: let the earphone cord show on the camera-side shoulder in 3/4. Optionally widen the grey bag edge behind the shoulder."
+   },
+   {
+    "severity": "note",
+    "time": "face",
+    "what": "The stubble dots read as freckles. The facts only say light stubble, so this is a polish note.",
+    "fix": "Optional: put the dots denser around the jaw and chin and fewer on the cheeks."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "White glare blob on the hair",
+    "A white glare blob on the hair, a specular glint that sits on the character and looks like a render fault. The pack hair does not have it."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "Hair glare blob",
+    "A white glare blob on the top right of the hair reads as a render fault (SZ43 glare blob)."
+   ]
+  }
+ ]
+}

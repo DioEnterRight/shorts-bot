@@ -4,7 +4,8 @@
 //   face: per character six expressions · walk: per character eight phases of one walk cycle, seen from the side and at 3/4 · line: all chosen characters in a row with the pack hero at the left for scale
 // Frame order: character by character.
 import * as THREE from 'three';
-import { CAST_IN, exOf } from './cast_in.js';
+import { CAST_IN as ACCEPTED, CAST_OPEN, exOf } from './cast_in.js';
+const CAST_IN = { ...ACCEPTED, ...CAST_OPEN };
 import { CAST } from './costumes.js';
 import { CAST_CIVIL } from './costumes_civil.js';
 import { CAST_MILITARY } from './costumes_military.js';

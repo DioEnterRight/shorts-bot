@@ -1,0 +1,65 @@
+{
+ "id": "police",
+ "stage": "rough",
+ "round": 3,
+ "sha": "169a14f785df6922",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f6802f1bb44d13c",
+  "sight": "7466",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a round ball, the outline is thick and black, the limbs are stick lines, the colour areas are flat with the same soft shading, and the mitten fists and boots match the pack. The cap is a wide flat disc, broader than the head. The pack's hats sit closer to the head. It is a deliberate police-cap shape, so I count it as a note, not a break.",
+   "2": "Readable as an Indian police officer from the front, the side and the back. The front shows the khaki cap with a round cockade, the moustache, the two flap pockets, the buttons, the belt with a brass buckle and the navy cord. The side shows the cord running over the shoulder and the belt. The back shows the khaki cap, the black hair and the belt. Two small gaps: the red-and-blue ribbon on the shoulder boards reads as blue only, and the blank name plate is a tiny dark bar on one side of the chest. Neither changes who it is.",
+   "3": "Nothing floats, tears or crosses the outline. In the back and side views the cap sits cleanly on the head. The black hair dome is heavy in the back view but stays attached. The navy cord stays on the shoulder in the front, 3/4 and side views.",
+   "4": "Respectful. An ordinary officer with a neat moustache, a bored or serious face and the same proportions as the rest of the cast. No caricature, no deity look, no brand, no lettering and no real emblem. The cockade is plain.",
+   "5": "Feet are planted on the ground shadow in all eight phases. The knees bend forward and the legs cross naturally mid-stride. The costume stays on the body in every phase: the cap, cord, pockets and belt do not drift. In the top-left phase the far hand peeks out at the lower back edge of the torso, and the thin near-arm leaves a gap before the fist in the top-left and top-third phases. Both are small."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk phase 1 (top-left)",
+    "what": "The far hand peeks out at the lower back corner of the torso. The thin near-arm also looks slightly detached from its fist in phases 1 and 3.",
+    "fix": "Optional: keep the far hand hidden behind the torso, and shorten the forearm line so the fist sits on its end."
+   },
+   {
+    "severity": "note",
+    "time": "front and 3/4 views",
+    "what": "The red half of the shoulder-board ribbon and the name plate barely read at phone size. The facts source both.",
+    "fix": "Optional: make the red stripe wider, and make the name plate a bit larger or lighter."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The cap disc is wider than the pack's hats.",
+    "fix": "Optional: narrow the cap a few percent if it clashes next to the pack cast."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "a2eb60532fe3ea26",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

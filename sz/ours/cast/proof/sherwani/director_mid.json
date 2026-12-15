@@ -1,0 +1,76 @@
+{
+ "id": "sherwani",
+ "stage": "mid",
+ "round": 4,
+ "sha": "2a13eadf1451a985",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5668275673f63d6d",
+  "sight": "1265",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room light the face (almond skin, moustache, short beard), the striped maroon safa with its plume and brooch, the ivory brocade coat with its gold collar, and the gold cuffs and shoes all read against the cream wall and teal floor. The thick dark outline keeps the coat off the wall. The coat looks a little cooler, more lilac-grey, than in rough_views.jpg; that is a note, not a fault. In strip frames 1-2 (about 0-0.5 s) a dark maroon band sits between the safa and the eyes. It reads as the head bowed under the turban rim, and from frame 3 the eyes are fully clear, so I count it as a pose and not as headwear drawn over the face. The stole, pearls and buttons are only visible at the edge of frame 6 and in the last frame, as the brief allows for side-on walking. I saw no glare blob (SZ43). The small bright spots at the collar and beside the head, and the sunlit floor pools, read as sparkle or sunlight and not as a render fault.",
+   "2": "Yes, as far as the stills show. He takes the lamp from the box at 1.1 s with the fist above the bail, carries it at his side on the camera side with the legs stepping, and sets it on the second box. The lamp is lowered onto the box top with the bail still held, and at 4.0 s it stands on the box with the hand still on the bail. I saw no pop and no body part through the lamp or boxes. The toes point the way he travels, to the right. Three frames at 4 fps cannot prove there is no foot slide, so I claim only what I saw: no visible slide.",
+   "3": "Yes. The safa, plume and brooch stay attached in every frame. The safa tail was visible only in rough_views.jpg (back views), because the strip walks side-on and the camera is in front. Nothing floats off. The stole, pearls and buttons showing in the last frame as he turns to the front are not a pop, because the angle changes."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "strip frames 1-2 (0-0.5 s)",
+    "what": "The brow is shadowed by the safa rim, so the eyes are dark in the first two frames.",
+    "fix": "Optional: lift the head slightly or soften the rim shadow in the opening so the eyes read from frame 1."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The ivory coat reads cool lilac-grey in the room against the warmer ivory of the reference.",
+    "fix": "Optional: warm the brocade base slightly. Colours marked [A] in the facts are not a required fix."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "Stole missing",
+    "Eyes hidden by the safa brim",
+    "The facts name a maroon stole with a gold border over the shoulder, and it is missing. The coat is plain brocade from collar to hem with no maroon band anywhere on the shoulder or chest. The maroon st",
+    "The wound safa sits so low that its brim hides the eyes. The face reads as a moustache and mouth with no eyes, which a viewer sees as a faceless or flawed character.",
+    "At let-go the fingers open into a V or peace-sign shape above the handle.",
+    "The left hand and cuff sit against the lamp's left side behind the lamp body at 3.0 s, so it looks like a second partial grip or a clip. It is not listed as a grip."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand and cuff hang right behind the lamp's left edge during the set-down. It could read as touching the lamp, but the lamp is drawn in front of it and nothing clips."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

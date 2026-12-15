@@ -248,6 +248,8 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
               "lines": [{"id": "facts", "text": text or facts(cid), "note": "what this is meant to be; the style reference image is the pack's own cast in the same light"}],
               "questions": ask, "machine": {"verdict": machine["verdict"], "fixes": rows}}
     res = director.judge(director.dress(packet, WS / "qc" / "cast_judge" / cid / stage), machine, store=WS / "qc" / "cast_judge" / cid / stage / "answers.jsonl")
+    if any(f.get("kind") == "judge:none" for f in res["fixes"]) and not res.get("answer"):
+        raise SystemExit(f"{cid} {stage}: no judge answered (usage limit?); nothing recorded, this is not a round")
     old = director.load_json(pf / f"director_{stage}.json") or {}
     out = {"id": cid, "stage": stage, "round": int(old.get("round") or 0) + 1, "sha": sha, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"], "answer": res.get("answer"), "files": names, "grips": len(grip_rows),
            "history": (old.get("history") or []) + ([{k: old[k] for k in ("round", "sha", "verdict")} | {"fixes": [f.get("what", "")[:200] for f in old.get("fixes", [])]}] if old else [])}

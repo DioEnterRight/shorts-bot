@@ -1,0 +1,77 @@
+{
+ "id": "police",
+ "stage": "mid",
+ "round": 5,
+ "sha": "169a14f785df6922",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3ea6285c08021d44",
+  "sight": "5357",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the khaki coat, brown skin, black moustache, khaki cap with its round cockade, the navy whistle cord, the red and blue shoulder board, the brown belt and the pockets all read clearly against the cream wall and the teal and white floor. Nothing is lost. The olive stick legs and brown boots read fine. The khaki coat is close in value to the wall, but the thick dark outline separates them. The blank name plate shows in the last frame at the end of the strip.",
+   "2": "Yes. He reaches the lamp on the left box at 1.1 s with his fist over the bail. He carries it low at his side while walking at 2.1 s and in the strip frames 3 to 6, with the lamp hanging from the handle and swinging a little. He sets it on the right box at about 3.1 to 3.7 s and lets go at 4.0 s with the lamp standing on the box top. There is no slide, no pop, and nothing passes through his body. His feet go behind the box in the last frames, which is correct depth.",
+   "3": "Yes. The cap stays on in every frame and the cord stays on his chest. He has no loose cloth or hair, and the hair at the back and sides of the head stays put. Note only: in strip frames 1 and 2 the cap tips forward over the eyes with the head-down nod, and in frames 9 and 10 it tilts and looks slightly lifted from the head. It stays attached, so I am not asking for a fix."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-0.5 s, 3.3-3.8 s",
+    "what": "The cap tilts noticeably with head nods. At the start it hides the eyes, and later its brim tilts up on one side.",
+    "fix": "Optional polish: reduce the cap's pitch and roll so it follows the head more closely."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Let-go hand is a peace sign hovering above the lamp",
+    "Navy whistle cord missing",
+    "On let go the hand opens into a two-finger peace/scissor shape and hangs about a hand's height above the lamp handle, with air between hand and prop. No person lets go like that, and the pose is held ",
+    "The facts name a navy whistle cord (the one strong trait), but it is not visible on any angle."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

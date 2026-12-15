@@ -1,0 +1,73 @@
+{
+ "id": "chaiwala",
+ "stage": "mid",
+ "round": 4,
+ "sha": "289cd939bb719209",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ca92d08786780d92",
+  "sight": "8510",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face, deep skin, black hair with grey temples and moustache all read clearly against the cream wall and checked floor. The faded blue shirt, cream apron, blue check lungi and brown shoes are distinct, and the red and white gamcha stays strong at the neck with its ends down the chest. The grey lamp is slightly low in contrast against the cream tiles in g01, but it still reads. The blue check lungi and shirt sit close in value, but the apron and gamcha separate them. The side-on walking frames hide the apron pocket, which the last frame and rough_views show.",
+   "2": "Yes. He reaches to the handle, lifts, walks with a natural swing, and sets the lamp on the right-hand box in the last frames. His feet step in turn, with no slide and no pop. Nothing passes through his body. The lamp swings a little in front of the apron without clipping it. One note: at the set-down (about 3.7 s) the lamp base sits close to the box's right rear edge, and in g03 it may overhang by a few millimetres. It is still moving there, and in the later frames it sits on the top.",
+   "3": "Yes. The gamcha stays on the neck and chest in every frame, with its ends down the shirt front and none detached. The hair stays a solid cap with the grey temple patch, and no cloth or hair floats off. The lungi and apron stay in place on the body."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.7 s",
+    "what": "The lamp base sits very near the box's right rear edge during the set-down (g03), and it may overhang slightly. It settles on the top face in the later frames.",
+    "fix": "Optional: set the lamp about 5 cm further in from the box edge."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "The held prop is a handlamp (a can-like body with a bail handle), not the kettle or chai_rack the facts name as his own props. A fixture prop is fine for a grip test, but it is not his tea kit.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The prop in the grip test is a grey handlamp. The facts name the kettle and the chai_rack as his own held props, and neither is shown here.",
+    "The fist at 'let go' rests right at the top of the handle loop, with the lamp already standing on the box."
+   ]
+  }
+ ]
+}

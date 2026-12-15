@@ -1,0 +1,59 @@
+{
+ "id": "saree",
+ "stage": "mid",
+ "round": 3,
+ "sha": "e65259827c84a468",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8b0f7643b91418cc",
+  "sight": "2727",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, wheat skin, bindi, jhumkas, black bun with jasmine, bottle-green blouse, crimson saree with gold border and the pallu down the back all read. Nothing is lost against the cream wall, the yellow curtains or the teal and cream floor. The black hair and outline separate cleanly. The last frame shows the front pleats and the pallu over the shoulder.",
+   "2": "Yes. At about 1.1 s the fist reaches the handle's top and takes it. From about 2 s she walks with the lamp hanging clear of the floor and her body. At about 2.7 to 3.7 s she lowers it onto the second box and its base seats on the top face. At 4.1 s she lets go with her fist still on the handle. In the strip I saw no slide, no pop and no body or lamp passing through a box. The feet step in rhythm and the lamp swings a little.",
+   "3": "Yes. The pallu stays on the left shoulder and hangs down the back in every walking frame. The jasmine string and bun stay on the head. The bell skirt hem moves with the steps and stays attached. Nothing detaches."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The lamp is a grey cylinder with small black slots. The facts name only a hand lamp, so any lamp-type detail beyond that is unsourced.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "e65259827c84a468",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand shows as a small cuff and fist at the lamp's side while she sets it down. It does not touch the lamp."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "e65259827c84a468",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand shows as a small cuff and fist at the lamp's side while she sets it down. It does not touch the lamp."
+   ]
+  }
+ ]
+}
