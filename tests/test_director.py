@@ -216,13 +216,15 @@ def test_a_step_is_written_by_the_other_side_with_its_own_brain_when_one_fails(p
             return '{"lines": []}'
         return call
 
+    free_brief = director.step_brief("script", "en", False, seed="write the train story")   # with the worked example this task gets (1f4: the next script gets another one)
     text, who = director.write_step("script", "write the train story", "en", primary=primary, claude=writer("claude"), free=writer("free"))
     other = "free" if primary == "claude" else "claude"
     assert who == other and text == '{"lines": []}' and set(seen) == {"claude", "free"}
-    assert seen["free"].startswith(director.step_brief("script", "en", False)) and seen["claude"].startswith(director.step_brief("script", "en", True))
+    assert seen["free"].startswith(free_brief) and seen["claude"].startswith(director.step_brief("script", "en", True))
     assert seen["free"] != seen["claude"] and seen[other].endswith("TASK:\nwrite the train story")
+    hindi = director.step_brief("script", "hi", other == "claude", seed="x")
     director.write_step("script", "x", "hi", primary=primary, claude=writer("claude"), free=writer("free"))
-    assert seen[other].startswith(director.step_brief("script", "hi", other == "claude"))   # Hindi brains cross the same way
+    assert seen[other].startswith(hindi)   # Hindi brains cross the same way
     with pytest.raises(RuntimeError, match="no writer answered"):
         director.write_step("script", "x", primary=primary, claude=boom_text, free=boom_text)
 
@@ -531,17 +533,21 @@ def test_four_bot_skills_carry_the_sz_steps(who):
 
 @pytest.mark.parametrize("who,lo,hi", [("free-en", 172, 188), ("free-hi", 120, 139)])
 def test_free_skills_have_worked_examples_at_45_s_and_templates_per_niche(who, lo, hi):
+    from pipeline import look
+
     p = director.packets(who)
-    ex = json.loads(re.search(r"(\{.*\}\]\})", p["sz_examples"], re.DOTALL).group(1))
-    words = [len(x["text"].split()) for x in ex["lines"]]
-    assert lo <= sum(words) <= hi, sum(words)
-    ids = [x["id"] for x in ex["lines"]]
-    at = lambda lid: sum(words[: ids.index(lid)]) / sum(words)
-    assert at(ex["plant"]["line"]) <= 1 / 3 and 0.6 <= at(ex["twist"]) <= 0.8 and ex["plant"]["object"] == ex["payoff"]["object"]
-    assert all(x.get("shows") for x in ex["lines"]) and ex["models"]
-    if who == "free-hi":
-        assert not re.search(r"[A-Za-z]", " ".join(x["text"] for x in ex["lines"]))
-        assert all(len(x["roman"].split()) == len(x["text"].split()) for x in ex["lines"])   # Roman captions, one word per word
+    assert "sz/ours/examples/" in p["sz_examples"]   # 1f4: a pool, one per brief, another one each time
+    for ex in (e["script"] for e in look.examples(who[-2:])):
+        words = [len(x["text"].split()) for x in ex["lines"]]
+        assert lo <= sum(words) <= hi, sum(words)
+        ids = [x["id"] for x in ex["lines"]]
+        at = lambda lid, words=words, ids=ids: sum(words[: ids.index(lid)]) / sum(words)
+        where = (ex["lines"][0]["text"], at(ex["plant"]["line"]), at(ex["twist"]))
+        assert at(ex["plant"]["line"]) <= 1 / 3 and 0.6 <= at(ex["twist"]) <= 0.8 and ex["plant"]["object"] == ex["payoff"]["object"], where
+        assert all(x.get("shows") for x in ex["lines"]) and ex["models"]
+        if who == "free-hi":
+            assert not re.search(r"[A-Za-z]", " ".join(x["text"] for x in ex["lines"]))
+            assert all(len(x["roman"].split()) == len(x["text"].split()) for x in ex["lines"])   # Roman captions, one word per word
     assert len(re.findall(r"^\S.*?\(?[A-Z][A-Z /]+\)?:", p["sz_templates"], re.MULTILINE)) >= 4   # heist, scam, loophole, old trick
     assert len(director.packets(who)["sz_script"]) > len(director.packets(who.replace("free", "claude"))["sz_script"])   # stricter
 

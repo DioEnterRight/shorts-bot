@@ -44,6 +44,7 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -126,15 +127,22 @@ def known_kinds() -> set[str]:
     return {k.strip() for ks in re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")) for k in ks.split(", ")}   # a line may name the judge's and the machine's kind
 
 
-def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None) -> str:
+def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None) -> str:
     """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
-    mistakes log and the models the script needs."""
+    mistakes log and the models the script needs. Free script work also gets ONE worked example, another one each time (1f4: one fixed
+    example made every free script and film alike; seed = the video, niche = its niche); plan = the film's LOOK PLAN (look.plan_episode)."""
     if step not in STEPS:
         raise ValueError(f"unknown step {step}")
     p = packets(brain_of(lang, claude))
-    keys = ["sz_steps", "sz_script" if step == "script" else "sz_film"] + (["sz_examples", "sz_templates"] if step == "script" and not claude else [])
+    free_script = step == "script" and not claude
+    keys = ["sz_steps", "sz_script" if step == "script" else "sz_film"] + (["sz_templates"] if free_script else [])
     parts = [p[k].strip() for k in keys if k in p]
-    from pipeline import sz_gate  # the rules packet lives with the gate
+    from pipeline import look, sz_gate  # the rules packet lives with the gate
+
+    if free_script:
+        parts.insert(2, look.example_text(look.example_for(lang, seed or "", niche)))
+    if plan and step != "script":
+        parts.append(look.brief(plan))
 
     parts.append(sz_gate.rules_packet(lang))
     parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + mistakes_packet())
@@ -178,7 +186,8 @@ def _free_only(prompt: str) -> str:
     return out
 
 
-def write_step(step: str, task: str, lang: str = "en", primary: str | None = None, claude=_claude_only, free=_free_only, needs: list | None = None) -> tuple[str, str]:
+def write_step(step: str, task: str, lang: str = "en", primary: str | None = None, claude=_claude_only, free=_free_only, needs: list | None = None,
+               niche: str | None = None, plan: dict | None = None) -> tuple[str, str]:
     """MAKE a step's text (the script, design.md, the fix notes) with crossed backups: the first side writes with its own brain's
     brief (claude-en/hi or free-en/hi, step_brief); when it cannot answer, the other side writes it with ITS brain's brief (the
     free brief is the stricter one, with worked examples and ready scripts). -> (text, "claude" | "free"); raises when both fail."""
@@ -189,11 +198,15 @@ def write_step(step: str, task: str, lang: str = "en", primary: str | None = Non
         if call is None:
             continue
         try:
-            out = call(step_brief(step, lang, who == "claude", needs) + "\n\nTASK:\n" + task)
+            out = call(step_brief(step, lang, who == "claude", needs, seed=task, niche=niche, plan=plan) + "\n\nTASK:\n" + task)
         except Exception as e:  # noqa: BLE001 - any failure hands over to the other side
             errors.append(f"{who}: {str(e)[:200]}")
             continue
         if out and str(out).strip():
+            if step == "script" and who == "free":   # this example was shown: the next script gets another one
+                from pipeline import look
+
+                look.note_example(lang, look.example_for(lang, task, niche))
             return out, who
         errors.append(f"{who}: empty answer")
     raise RuntimeError("no writer answered: " + " | ".join(errors))
@@ -387,7 +400,7 @@ def template_check(script: dict | None, lang: str = "en") -> list[dict]:
     out = []
     if niche not in TEMPLATE_PLANT:
         out.append({"kind": "work:example", "what": f"free-model script names no template niche ({niche or 'none'}; one of {', '.join(TEMPLATE_PLANT)})", "where": "lines.json niche",
-                    "fix": "write it from the worked example and the ready template of its niche (brains/free-* sz_examples, sz_templates) and set \"niche\""})
+                    "fix": "write it from the worked example and the ready template of its niche (the one in the brief, from sz/ours/examples; brains/free-* sz_templates) and set \"niche\""})
     if len(lines) != TEMPLATE_LINES:
         out.append({"kind": "work:example", "what": f"free-model script has {len(lines)} lines, the template has {TEMPLATE_LINES}", "where": "lines.json",
                     "fix": "keep the template's line count (one visible action per line)"})
@@ -426,6 +439,10 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         if ev.get("stagecheck") is None:
             doubts.append("no stagecheck result")
         fixes += _stagecheck_fixes(ev.get("stagecheck"))
+    if ev.get("look"):   # 1f4: too close to one of the last 10 films = another look, every quality rule as it was
+        fixes += ev["look"].get("fixes") or []
+        if ev["look"].get("doubt"):
+            doubts.append(ev["look"]["doubt"])
     fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"), ev.get("misses"))
     if free_work and step == "script":   # the script step: free work follows a worked example of its niche
         fixes += template_check(ev.get("script"), str((ev.get("script") or {}).get("lang", "en")) if isinstance(ev.get("script"), dict) else "en")
@@ -855,10 +872,39 @@ def evidence(ep: Path, step: str, rows: list, round_: int = 0, work: str | None 
         ev["work"] = work
         if work == "free" and (ep / "lines.json").exists():
             ev["script"] = json.loads((ep / "lines.json").read_text(encoding="utf-8"))
+    lk = look_evidence(ep, step, work)
+    if lk is not None:
+        ev["look"] = lk
     if not (qc / "director_start.json").exists():
         ev["rules"] = list(rows) + [{"stage": "story", "rule": "mistakes read", "ok": False,
                                      "detail": "MISTAKES.md was not read at the start of this video (director.start_video)", "evidence": "sz/ours/MISTAKES.md"}]
     return ev
+
+
+def look_evidence(ep: Path, step: str, work: str | None) -> dict | None:
+    """Is this film's look new (1f4)? look step: the LOOK PLAN against the last 10 films; rough: the plan and the film's MEASURED look (camera
+    path, light, motion, framing, pacing). Free work needs a plan; Claude's work without one is judged as before (None). It only asks
+    which look was taken, never how well it is done: that stays with the rules, stagecheck and the judge."""
+    from pipeline import look
+
+    if step not in ("look", "rough"):
+        return None
+    plan = look.load_plan(ep)
+    if plan is None and work != "free":
+        return None
+    sig, doubt = None, None
+    if plan is not None and step == "rough":
+        try:
+            sig = look.signature_of(ep, film_sha(ep))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+            doubt = f"the film's look was not measured: {str(e)[:200]}"
+    last = [f for f in look.history() if f.get("slug") != ep.name]
+    out = look.novelty(plan, sig, last, work or "claude")
+    if doubt:
+        out["doubt"] = doubt
+    if step == "look":
+        out["compare_ref"] = look.reel_row(ep)   # a recorded number, never a verdict: the reels are for measuring only
+    return out
 
 
 def write_record(ep: Path, step: str, result: dict, film: str) -> Path:
@@ -1044,11 +1090,14 @@ def write_checker(ep: Path, stage: str, result: dict) -> Path:
 
 
 # ───────────────────────── one step, with its fix rounds ─────────────────────────
-def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None) -> dict:
+def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None, pick=None) -> dict:
     """DIRECT -> MACHINE -> JUDGE -> VERDICT, at most MAX_ROUNDS fix rounds (MAX_ROUNDS_FREE for free-model work). worker: who made the
     step ("claude" | "free", write_step's second value; default the config's first maker); maker(step, brief, fixes) changes the episode
     (the bot's writer) and may return who wrote the fix, so a backup swap carries its tag; runner(ep, stage) -> (ok, report) runs the machine
-    rules (default sz_gate.run). Free work runs the machine rules with SZ_WORK=free (stagecheck's tighter hand limits)."""
+    rules (default sz_gate.run). Free work runs the machine rules with SZ_WORK=free (stagecheck's tighter hand limits). The look step of free
+    work starts with its LOOK PLAN (1f4): three proven looks by code, pick(menu) -> a model's choice of one of them (none = the first)."""
+    from pipeline import look
+
     ep = Path(ep)
     worker = worker if worker in WORKERS else first("maker")
     if runner is None:
@@ -1061,6 +1110,8 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
     rnd, work, writers = 0, None, [worker]
     while True:
         work = "free" if work == "free" else work_of(ep, step, worker)   # sticky: once free work is in the step, a Claude fix round keeps the free rules
+        if step == "look" and work == "free" and look.load_plan(ep) is None:
+            look.plan_episode(ep, work, choose=pick)
         rows = []
         for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
             _, rep = _with_work(work, runner, ep, st)
@@ -1089,9 +1140,12 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
                     write_record(ep, step, result, film_sha(ep))
                     write_checker(ep, st, result)
         note_findings(ep, step, result)
+        plan = look.load_plan(ep)
+        if step == "final" and result["verdict"] == "pass":   # a finished film's look: the next ten keep away from it
+            look.remember_film(ep, plan, work, film_sha(ep))
         if result["verdict"] != "fix" or maker is None or rnd >= rounds_for(work):
             return result
-        who = maker(step, step_brief(step, lang, worker == "claude", ev.get("needs")), result["fixes"])
+        who = maker(step, step_brief(step, lang, worker == "claude", ev.get("needs"), seed=ep.name, niche=meta.get("niche") if isinstance(meta, dict) else None, plan=plan), result["fixes"])
         if who in WORKERS:   # the side that wrote the fix (a backup swap) is now this step's worker
             worker = who
             writers.append(who)

@@ -1,0 +1,119 @@
+// lib/look.js (Cons & Coins, on the Segment Zero engine): the LOOK PLAN of a film, applied. Copy into an episode with
+//   node ../ours/tools/add-ours.mjs <slug>          (puts it at episodes/<slug>/lib/look.js; import it as './lib/look.js')
+// The plan is episodes/<slug>/look/plan.json, written by the LOOK PLAN step (pipeline/look.py plan_look): one option per axis (camera move, framing and lens,
+// light, body language, pacing) with its numbers, picked from sz/ours/look_library.json by the script's mood and never the same combination as the last films.
+// Every option in the library has passed tools/stagecheck.mjs --strict in the look film (sz/ours/tests/look_film): use its numbers, do not invent others.
+// Every function is pure in t (the renderer jumps in time).
+//   const P = await plan(ctx)                        the plan (look/plan.json), or null
+//   const W = await place(ctx, P.light)              the place and its light (a shipped set with one of ITS OWN light states) → { at(x, y, z), dir(x, y, z), yaw, update(t) }
+//                                                    the film's own frame: the camera stands on -x and looks to +x, z = right in the picture, y = 0 on the floor (also outdoors)
+//   const camAt = camera(P, W, { dur, centre })      t → C: the hook push, then the plan's move, around `centre` (local: where the hands are)
+//   const tau = clock(P, dur, beats)                 film time → time of the action: slow, quick, or held back and then fast, never so fast that a hand jumps
+//   const B = body(P)                                the body language: B.base(role, S, t), B.gesture(role, S, t, tau, span, o), B.face(role, tau)
+import * as THREE from 'three';
+import { spline, ss, seg } from '../core/cam.js';
+import * as R6 from '../cast/figure.js';
+import * as A from '../cast/acting.js';
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u;
+
+export async function plan(ctx, url = './look/plan.json') {
+  const r = await fetch(new URL(url, document.baseURI)); return r.ok ? r.json() : null;
+}
+
+// ── places: shipped sets, each with the mark where a two-person scene has free floor, and the way the camera looks there (world yaw of local +x) ──
+// maxH = the highest the camera goes (a ceiling), maxD = the furthest from the hands (a wall): camera() keeps inside, and widens the lens for the metres it lacks
+const yawOf = (dx, dz) => Math.atan2(dz, dx);
+// the sky of a library state (the state's own preset), its baked light and its weak fill, as world/showcase.js does it
+async function skyFill(ctx, st, center) {
+  const S = ctx.L.STATES[st], K = S.skyModule ? await import(`../world/${S.skyModule}.js`) : await import('../world/sky_simple.js');
+  const sky = await K.build(ctx, S.skyModule ? undefined : { state: 'mid' }), SK = { yard: 'gold', summer: 'summer', grey: 'autumn', hill: 'spring', hillgold: 'gold', dawn: 'dawn', day: 'mid' };
+  ctx.setState(st, false, true); sky.set(S.skyPreset || SK[st] || 'mid'); ctx.scene.environment = null; sky.bake(st, S.env); if (sky.setCenter) sky.setCenter(center[0], center[1]);
+  const h = S.hemi || ['#c4ccff', '#8a6650', .34]; ctx.scene.add(new THREE.HemisphereLight(h[0], h[1], h[2]));
+  return sky;
+}
+export const PLACES = {
+  kitchen: { mark: [0, 0], yaw: 0, maxH: 2.4, async build(ctx) { const kit = await (await import('../sets/kitchen.js')).build(ctx); kit.state(); const o = kit.at(0, 0, 0); return { o: [o.x, o.y, o.z], flat: true }; } },
+  stone_office: { mark: [.33, 1.11], yaw: yawOf(-2.4, -1.95), maxH: 2.25, maxD: 2.55, async build(ctx) { const F = await import('../sets/fort_office.js'), b = await F.build(ctx); ctx.setState('fort_office'); return { o: [b.origin[0], b.origin[1], b.origin[2]], flat: true, update: t => b.update(t) }; } },
+  field_lab: { mark: [-.95, .78], yaw: yawOf(-.15, -1), maxH: 2.6, async build(ctx) { const b = await (await import('../sets/lab.js')).build(ctx); ctx.setState('lab', true); b.fitShadow(true); const K = await import('../sets/lab_kit.js'); return { o: K.ORIGIN, flat: true, update: t => b.update(t) }; } },
+  barn_yard: { mark: [.1, -5.9], yaw: yawOf(6.1, 13.6), async build(ctx) { const b = await (await import('../sets/barn.js')).build(ctx); ctx.setState('fort_barn'); return { o: b.origin, update: t => b.update(t) }; } },
+  snow_farm: { mark: [-.3, .2], yaw: yawOf(.89, 5.68), async build(ctx, st) { const F = await import('../sets/winter_farm.js'), b = await F.build(ctx); const sky = await skyFill(ctx, st, [F.FARM.x, F.FARM.z]);
+    ctx.setShadow({ cx: F.FARM.x, cz: F.FARM.z, half: 28, dist: 110 }); return { o: [F.FARM.x, 0, F.FARM.z], update: t => { b.update(t); sky.update && sky.update(t); } }; } },
+  factory_yard: { mark: [4.4, .6], yaw: yawOf(.28, -.96), async build(ctx, st) { await import('../world/states_war.js'); const b = await (await import('../sets/factory_yard.js')).build(ctx); await skyFill(ctx, st, [0, 0]);
+    ctx.setShadow({ cx: 4, cz: -4, half: 26, dist: 110 }); return { o: [0, 0, 0], update: t => b.set({ t }) }; } },
+  jetty: { mark: [1.2, 12], yaw: yawOf(.12, -1), async build(ctx, st) { const SEA = await import('../sets/sea.js'), W = await SEA.world(ctx, st, { center: [1, 10], half: 22, sunDist: 140, near: .05, shallow: SEA.HARBOUR_SHALLOW, origin: [0, 0] });
+    const H = await (await import('../sets/harbour.js')).build(ctx); ctx.scene.add(H.group); W.sea && W.sea.set({ state: st, t: 0 }); return { o: [0, 1.4, 0], floor: 1.4, update: t => { H.set({ t }); W.sea && W.sea.set({ state: st, t }); } }; } },
+  desert_pass: { mark: [0, 0], yaw: yawOf(-.22, .97), async build(ctx, st) { const b = await (await import('../sets/desert_cave.js')).build(ctx), { SKY_OF } = await import('../sets/desert_cave_layout.js'), O = b.group.position;
+    const fl = await (await import('../sets/desert_flora.js')).build(ctx, { cave: b, origin: O.toArray() }), S = await (await import('../world/skies.js')).build(ctx, { preset: SKY_OF[st], backdrop: true, center: [O.x, O.z] });
+    ctx.setState(st, false, true); S.set(SKY_OF[st]); S.bake(st); b.fitShadow(0, 0); return { o: O.toArray(), update: t => { b.update(t); fl.update(t); S.update && S.update(t); } }; } },
+  town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.1), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
+    ctx.setState(st, false, true); sky.set(ctx.L.STATES[st].skyPreset || 'gold'); ctx.setShadow({ cx: 8, cz: 4, half: 30, dist: 160 }); return { o: [0, 0, 0], update: () => {} }; } },
+};
+export async function place(ctx, light) {
+  const D = PLACES[light.place]; if (!D) throw new Error(`look: no place ${light.place}; one of ${Object.keys(PLACES).join(', ')}`);
+  ctx.setRange(.1, light.far || 4000);
+  const b = await D.build(ctx, light.state), c = Math.cos(D.yaw), s = Math.sin(D.yaw), o = new THREE.Vector3(b.o[0] + D.mark[0], b.o[1], b.o[2] + D.mark[1]);
+  ctx.scene.updateMatrixWorld(true);
+  // the floor under a local point: the set's own ground, found once per point by a ray (a yard is not flat)
+  const memo = new Map(), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0);
+  const floorY = (x, z) => { if (b.flat) return o.y; const k = `${x.toFixed(2)},${z.toFixed(2)}`; if (!memo.has(k)) {
+    rc.set(new THREE.Vector3(x, o.y + 1.2, z), dn); rc.near = 0; rc.far = 2.4; const M = []; ctx.scene.traverseVisible(m => { if (m.isMesh && !m.isInstancedMesh && m.geometry && !/^figure/.test(m.name)) { const a = Array.isArray(m.material) ? m.material[0] : m.material; if (a && !a.transparent && a.colorWrite !== false && !(a.alphaTest > 0)) M.push(m); } });
+    const h = rc.intersectObjects(M, false)[0]; memo.set(k, h ? h.point.y : b.floor ?? o.y); } return memo.get(k); };
+  const at = (x, y, z) => { const wx = o.x + x * c - z * s, wz = o.z + x * s + z * c; return new THREE.Vector3(wx, o.y + y, wz); };
+  const level = floorY(at(1.2, 0, 0).x, at(1.2, 0, 0).z) - o.y;   // one level floor for the scene: people and crates stand on the height at its middle
+  return { at: (x, y, z) => at(x, y + level, z), dir: (x, y, z) => new THREE.Vector3(x * c - z * s, y, x * s + z * c), yaw: D.yaw, level, maxH: D.maxH ?? 99, maxD: D.maxD ?? 99, update: t => b.update && b.update(t), id: light.place };
+}
+
+// ── the camera: a framing (distance, height, lens, where it looks) and a move over it. Numbers: plan.framing.p and plan.camera.p ──
+//   framing { dist, h, fov, ty, az }   metres from the centre, camera height over the floor, vertical lens angle, height of the look point, side angle (degrees, + = from the right)
+//   move    [[u, { d, az, h, ty, z, f }], …]   u = 0 the first frame, then 0-1 over the film from the hook's end (1 s); d, f multiply the framing's distance and lens, the rest adds to it
+export function camera(P, W, o) {
+  const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1;
+  const ease = { even: u => u, late: u => Math.pow(u, 1.6), early: u => 1 - Math.pow(1 - u, 1.6) }[P.pacing?.p?.camera || 'even'];
+  // the arc is not mirrored with the people: every place is proven clear (no cupboard, no wall) for this side of it
+  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = Math.min(want, W.maxD), z0 = c[1] + (k.z || 0) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
+    const fov = Math.min(88, 2 * Math.atan(Math.tan(F.fov * (k.f ?? 1) * Math.PI / 360) * want / d) * 180 / Math.PI);
+    const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0); return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
+  // between the keys the move is sampled on its own numbers (an arc stays an arc: the straight line between two camera points would cut the corner)
+  const S = spline(K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), k.d ?? 1, k.az || 0, k.h || 0, k.ty || 0, k.z || 0, k.f ?? 1, 0]), true);
+  return t => { const u = t <= T0 ? t : T0 + ease(clamp((t - T0) / (dur - T0))) * (dur - T0), q = S(u); return C({ d: q[0], az: q[1], h: q[2], ty: q[3], z: q[4], f: q[5] }); };
+}
+
+// ── pacing: where the action's beats fall in the film. beats = the action's own times (s), plan.pacing.p.at = the same beats as shares of the film ──
+export function clock(P, dur, beats) {
+  const at = P.pacing?.p?.at; if (!at) return t => t * beats[beats.length - 1] / dur;
+  const X = at.map(u => u * dur), Y = beats, n = X.length, d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((Y[i + 1] - Y[i]) / (X[i + 1] - X[i]));
+  for (let i = 0; i < n; i++) m.push(i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));   // monotone: time never runs back
+  return t => { t = clamp(t, X[0], X[n - 1]); let i = 0; while (i < n - 2 && X[i + 1] <= t) i++; const h = X[i + 1] - X[i], u = (t - X[i]) / h, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * Y[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * Y[i + 1] + (u3 - u2) * h * m[i + 1]; };
+}
+
+// ── body language: posture, idle sway, the free person's gesture, the faces. Numbers: plan.motion.p ──
+//   { crouch, lean, sway, rate, head, wait, after, face: { a: [[tau, name], …], b: … } }   wait / after = gesture of the person who waits / who is done
+const GEST = {
+  hips: (S, k) => A.over(S, A.hips({ k })),
+  pocket: (S, k, o) => A.over(S, A.pocket({ side: o.side, k })),
+  point: (S, k, o) => A.over(S, A.point(o.target, { side: o.side, k })),
+  wave: (S, k, o) => A.over(S, A.wave(o.t, { side: o.side, k, low: true, hz: 1.7 })),
+  salute: (S, k, o) => A.over(S, A.salute(o.u, { side: o.side })),
+  tip_hat: (S, k, o) => A.over(S, A.tipHat(o.u, { side: o.side })),
+  nod: (S, k, o) => A.over(S, A.nod(o.u, { n: 2, amp: .34 })),
+  arms_up: (S, k, o) => A.over(S, A.armsUp(o.u)),
+  cheer: (S, k, o) => A.react(S, 'cheer', o.u * 1.55, 0),
+  gasp: (S, k, o) => A.react(S, 'gasp', o.u * 1.1, 0),
+  none: S => S,
+};
+export function body(P) {
+  const M = P.motion.p, faces = {};
+  for (const r of ['a', 'b']) faces[r] = R6.exprTrack(((M.face || {})[r] || [[0, 'calm']]).map(([t, e]) => [t, e, .25]), r === 'a' ? 1 : 2);
+  return {
+    base(role, S, t, k = 1) { const w = 2 * Math.PI * (M.rate ?? .4), ph = role === 'a' ? 0 : 1.7, sw = M.sway ?? 0, c = lerp(.972, (M.crouch ?? .972) * (1 - (M.bounce || 0) * (.5 - .5 * Math.cos(w * t + ph))), k);   // k = how much of the posture (0 = upright)
+     
+      return { ...S, crouch: c, lean: (S.lean || 0) + (M.lean || 0) * k + .35 * sw * Math.sin(w * .5 * t + ph), roll: (S.roll || 0) + .5 * sw * Math.sin(w * .5 * t + ph * 2), head: { ...(S.head || {}), yaw: ((S.head || {}).yaw || 0) + (M.head || 0) * Math.sin(w * .7 * t + ph * 3), pitch: ((S.head || {}).pitch || 0) + (M.chin || 0) } }; },
+    // which = 'wait' (before this person holds the prop) or 'after' (once it is done with it); span = [t0, t1] film time
+    gesture(which, S, t, span, o) { const g = M[which]; if (!g || g === 'none' || t <= span[0] || t >= span[1]) return S; const u = seg(t, span[0], span[1]), r = Math.min(.45, .3 * (span[1] - span[0]));
+      return GEST[g](S, ss(seg(t, span[0], span[0] + r)) * (1 - ss(seg(t, span[1] - r, span[1]))), { ...o, t, u }); },
+    face: (role, tau) => faces[role](tau),
+  };
+}

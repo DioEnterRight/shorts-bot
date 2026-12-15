@@ -124,25 +124,9 @@ Indian story = Indian places, clothes and things; screen text Roman Hinglish onl
 <!-- /packet -->
 
 <!-- packet:sz_examples -->
-WORKED EXAMPLE (चोरी niche, 45 s; sources: NPR 2011 "The Theft That Made The Mona Lisa A Masterpiece"; Smithsonian Magazine).
-{"lang": "hi",
- "lines": [
-  {"id": "l1", "text": "एक मज़दूर मोना लीसा को कोट के नीचे छिपाकर म्यूज़ियम से निकल गया।", "roman": "Ek mazdoor Mona Lisa ko coat ke neeche chhipakar museum se nikal gaya.", "shows": ["handyman", "mona_lisa", "smock"]},
-  {"id": "l2", "text": "उसी ने वहाँ काँच के डिब्बे बनाए थे, इसलिए वह हर दरवाज़ा जानता था।", "roman": "Usi ne wahan kaanch ke dibbe banaaye the, isliye woh har darwaaza jaanta tha.", "shows": ["handyman", "glass_case"]},
-  {"id": "l3", "text": "सुबह उसने तस्वीर को दीवार की चार लोहे की खूँटियों से उतार लिया।", "roman": "Subah usne tasveer ko deewar ki chaar lohe ki khoontiyon se utaar liya.", "shows": ["mona_lisa", "iron_pegs"]},
-  {"id": "l4", "text": "भारी फ्रेम उसने पीछे की सीढ़ियों पर छोड़ दिया।", "roman": "Bhaari frame usne peeche ki seedhiyon par chhod diya.", "shows": ["frame", "stairs"]},
-  {"id": "l5", "text": "पूरे एक दिन तक किसी ने खाली दीवार पर ध्यान ही नहीं दिया।", "roman": "Poore ek din tak kisi ne khaali deewar par dhyaan hi nahin diya.", "shows": ["iron_pegs", "guard"]},
-  {"id": "l6", "text": "दो साल पुलिस ढूँढती रही, तस्वीर उसके कमरे के संदूक में छिपी रही।", "roman": "Do saal police dhoondhti rahi, tasveer uske kamre ke sandook mein chhipi rahi.", "shows": ["trunk", "mona_lisa"]},
-  {"id": "l7", "text": "फिर उसने उसे फ़्लोरेंस में एक कला व्यापारी को बेचना चाहा।", "roman": "Phir usne use Florence mein ek kala vyapaari ko bechna chaaha.", "shows": ["handyman", "dealer"]},
-  {"id": "l8", "text": "व्यापारी ने म्यूज़ियम को खबर दी, और पुलिस उसके होटल पहुँच गई।", "roman": "Vyapaari ne museum ko khabar di, aur police uske hotel pahunch gayi.", "shows": ["dealer", "police"]},
-  {"id": "l9", "text": "लेकिन इस चोरी ने कुछ अजीब कर दिया था।", "roman": "Lekin is chori ne kuch ajeeb kar diya tha.", "shows": ["newspaper"]},
-  {"id": "l10", "text": "अख़बारों ने उसका चेहरा दुनिया भर में छापा, लोग खाली खूँटियाँ देखने आए।", "roman": "Akhbaaron ne uska chehra duniya bhar mein chhaapa, log khaali khoontiyan dekhne aaye.", "shows": ["newspaper", "crowd", "iron_pegs"]},
-  {"id": "l11", "text": "चोरी से पहले वह बस एक तस्वीर थी, चोरी के बाद दुनिया की सबसे मशहूर तस्वीर।", "roman": "Chori se pehle woh bas ek tasveer thi, chori ke baad duniya ki sabse mashhoor tasveer.", "shows": ["mona_lisa", "crowd"]}],
- "plant": {"line": "l3", "object": "iron_pegs"}, "twist": "l9", "payoff": {"line": "l10", "object": "iron_pegs"},
- "models": [{"what": "Louvre gallery, 1911", "kind": "museum", "traction": "none", "year": 1911, "region": "France", "module": "build"},
-            {"what": "a steamer trunk", "kind": "trunk", "traction": "none", "year": 1911, "region": "France", "module": "build"}]}
-WHY IT PASSES: Devanagari only in the voice, every line has its Roman "roman" (one Roman word for each word: the captions); line 1 is the object doing the strange thing; every line shows something; the plant
-(खूँटियाँ, l3) comes back in the payoff (l10); the twist (l9) sits in the 60-80 % band; no years or names in the voice.
+WORKED EXAMPLES live in `sz/ours/examples/hi.json` (six, one per niche). The director puts ONE into each script brief and another one into the
+next (`pipeline/look.py` example_for: your niche first, never a recently shown one). One fixed example made every free script and film alike.
+Learn the FORM from it: 12 lines, the word count, one visible action per line, the plant and its payoff. Never its story, its object or its sentences.
 <!-- /packet -->
 
 <!-- packet:sz_templates -->
@@ -156,4 +140,6 @@ READY SCRIPT TEMPLATES (Hindi; fill every [slot] in Devanagari; keep the line co
   कदम (l4 में जुगाड़ की चीज़ PLANT) | l7-8 काम कर गया (आँकड़े साइनबोर्ड पर) | l9 (TWIST) जो किसी ने नहीं सोचा | l10 PAYOFF वही चीज़।
 पुरानी तरकीब (OLD TRICK): l1 [आविष्कारक] ने [सादी चीज़] से [मुसीबत] हराई। | l2-3 मुसीबत, दिखाकर | l4-5 नाकाम कोशिश + सादी
   चीज़ (l4 में PLANT) | l6-8 यह कैसे काम करती है | l9 (TWIST) अनोखा इस्तेमाल / किसने नकल की | l10 PAYOFF वही चीज़, आज भी।
+MOOD: also write "mood" into lines.json, one to three of calm serious tense sly shock sad grand hopeful curious intimate busy playful funny: the LOOK PLAN
+  picks this film's camera, light and acting by it (sz/ours/LOOK_LIBRARY.md), so name what THIS story feels like.
 <!-- /packet -->

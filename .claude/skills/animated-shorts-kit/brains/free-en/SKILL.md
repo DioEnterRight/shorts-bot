@@ -129,28 +129,9 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
 <!-- /packet -->
 
 <!-- packet:sz_examples -->
-WORKED EXAMPLE (heist niche, 45 s, 176 words; sources: Louvre / Smithsonian Magazine on the 1911 theft).
-{"lang": "en",
- "lines": [
-  {"id": "l1", "text": "A museum handyman walked out of the Louvre with the Mona Lisa under his smock.", "shows": ["handyman", "mona_lisa", "smock"]},
-  {"id": "l2", "text": "He had built the glass cases that guarded the paintings, so he knew every door.", "shows": ["handyman", "glass_case"]},
-  {"id": "l3", "text": "On Sunday night he hid in a storeroom, and waited for Monday, when the museum was shut.", "shows": ["handyman", "storeroom_door"]},
-  {"id": "l4", "text": "At dawn he lifted the painting off its four iron pegs.", "shows": ["mona_lisa", "iron_pegs"]},
-  {"id": "l5", "text": "He stripped off the heavy frame and left it on the back stairs.", "shows": ["frame", "stairs"]},
-  {"id": "l6", "text": "A plumber even opened a locked door for him.", "shows": ["plumber", "door"]},
-  {"id": "l7", "text": "For a whole day, nobody noticed the empty wall.", "shows": ["iron_pegs", "guard"]},
-  {"id": "l8", "text": "Police searched for two years. The thief kept it in a trunk in his room, under a false bottom.", "shows": ["trunk", "mona_lisa"]},
-  {"id": "l9", "text": "Then he tried to sell it to an art dealer in Florence.", "shows": ["handyman", "dealer", "mona_lisa"]},
-  {"id": "l10", "text": "The dealer called the museum, and the police came to his hotel.", "shows": ["dealer", "police"]},
-  {"id": "l11", "text": "But the theft had done something strange.", "shows": ["newspaper"]},
-  {"id": "l12", "text": "Newspapers printed her face around the world, and crowds queued just to stare at the empty pegs.", "shows": ["newspaper", "crowd", "iron_pegs"]},
-  {"id": "l13", "text": "Before it was stolen, the Mona Lisa was just one painting. After, it was the most famous one on Earth.", "shows": ["mona_lisa", "crowd"]}],
- "plant": {"line": "l4", "object": "iron_pegs"}, "twist": "l11", "payoff": {"line": "l12", "object": "iron_pegs"},
- "models": [{"what": "Louvre gallery, 1911", "kind": "museum", "traction": "none", "year": 1911, "region": "France", "module": "build"},
-            {"what": "a steamer trunk with a false bottom", "kind": "trunk", "traction": "none", "year": 1911, "region": "France", "module": "build"}]}
-WHY IT PASSES: line 1 is the object doing the strange thing; every line shows something; the plant (the iron pegs, l4)
-comes back in the payoff (l12); the twist (l11) sits at 75 %; no years or names in the voice; every building and
-machine is in "models" with the story's year and region.
+WORKED EXAMPLES live in `sz/ours/examples/en.json` (twelve, two per niche). The director puts ONE into each script brief and another one into the
+next (`pipeline/look.py` example_for: your niche first, never a recently shown one). One fixed example made every free script and film alike.
+Learn the FORM from it: 12 lines, the word count, one visible action per line, the plant and its payoff. Never its story, its object or its sentences.
 <!-- /packet -->
 
 <!-- packet:sz_templates -->
@@ -168,4 +149,6 @@ LOOPHOLE / BUSINESS DECISION: l1 [company/person] did [absurd thing] to [save/ma
 OLD TRICK / INVENTION: l1 [inventor] beat [problem] with [simple thing]. | l2-3 the problem, shown |
   l4-6 the try that failed + the simple thing (PLANT it in l4) | l7-9 how it works, one part per line |
   l10 (TWIST) the surprise use / who copied it | l11-12 PAYOFF: the simple thing, still in use.
+MOOD: also write "mood" into lines.json, one to three of calm serious tense sly shock sad grand hopeful curious intimate busy playful funny: the LOOK PLAN
+  picks this film's camera, light and acting by it (sz/ours/LOOK_LIBRARY.md), so name what THIS story feels like.
 <!-- /packet -->

@@ -17,6 +17,12 @@ def _offline_github(monkeypatch):
     monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
 
 
+@pytest.fixture(autouse=True)
+def _own_look_history(tmp_path, monkeypatch):
+    """The looks of the channel's last films (sz/ours/look_history.json) are never written, or read, by a test."""
+    monkeypatch.setenv("SZ_LOOK_HISTORY", str(tmp_path / "look_history.json"))
+
+
 @pytest.fixture
 def cfg():
     return common.load_config()
