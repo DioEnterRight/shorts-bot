@@ -3423,6 +3423,24 @@
       "video_id": "20261214-215521-en-counterfeit-detector-pen",
       "status": "produced",
       "created": "2026-12-15T00:56+05:30"
+    },
+    {
+      "canonical_en": "Why did Depression-era shops let people 'layaway' gifts, and how did the shop hold the toy while you paid? (layaway)",
+      "question": "Why would a shop keep your toy in the back for months before you paid?",
+      "hook": "In the 1930s, shoppers paid for toys they weren't allowed to take home.",
+      "angle": "Layaway as a pre-credit-card solution: you pay in instalments, the shop holds the item, and nobody owes interest. Shows the reverse of today's 'buy now, pay later'.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-012625-en-layaway",
+      "status": "produced",
+      "created": "2026-12-15T06:18+05:30"
     }
   ],
   "backlog": [
@@ -4372,43 +4390,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why did Depression-era shops let people 'layaway' gifts, and how did the shop hold the toy while you paid? (layaway)",
-      "title": "The Toy Shop That Held Your Gift",
-      "question": "Why would a shop keep your toy in the back for months before you paid?",
-      "hook": "In the 1930s, shoppers paid for toys they weren't allowed to take home.",
-      "angle": "Layaway as a pre-credit-card solution: you pay in instalments, the shop holds the item, and nobody owes interest. Shows the reverse of today's 'buy now, pay later'.",
-      "why_care": "It's the original 'buy now, pay later' with the order reversed, and cheaper for your wallet.",
-      "payoff": "Today you get the toy first and pay later, and the interest you pay is the reason it works for the lender.",
-      "visual_moments": [
-        "A mother hands a coin to a shopkeeper each week as a wrapped toy sits on a shelf",
-        "A calendar flips while the toy waits behind the counter",
-        "On Christmas Eve the shopkeeper hands over the gift to a delighted child"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Before Credit",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen (layaway common in the Great Depression; I did not check details this run)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-15T00:56+05:30"
     },
     {
       "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
