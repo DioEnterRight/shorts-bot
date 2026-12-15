@@ -6,3 +6,4 @@
 {"key": "63ae1ec86b333207efc6", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "At the handover the two fists overlap on the narrow bail.", "where": "2.80 s", "fix": "Optionally offset the two fists a little more along the bail."}, {"kind": "judge:blocking", "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.", "where": "4.40 s", "fix": "Optionally set the lamp down a few centimetres further in."}, {"kind": "judge:blocking", "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.", "where": "turntable, all angles", "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."}]}
 {"key": "3c43908c47ddd2ce5bd3", "verdict": "pass", "fixes": []}
 {"key": "3980c933b832ec647290", "verdict": "pass", "fixes": []}
+{"key": "0f1e1216bd3a98d99a18", "verdict": "pass", "fixes": []}

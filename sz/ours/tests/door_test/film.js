@@ -33,8 +33,10 @@ async function class40(ctx, bad) {
   const floor = W(V(0, cab.floorY, 0)).y, T1 = B.end.t, P0 = B.end.pos, inW = (x, z) => W(V(x, cab.floorY, z));
   // inside: three steps round the second man's seat to the gangway, then onto the driver's seat
   const way = new THREE.CatmullRomCurve3([P0, inW(6.58, .3), inW(6.74, .04), inW(7.04, -.02)], false, 'centripetal'), len = way.getLength(), at = s => way.getPointAt(Math.max(0, Math.min(1, s / len))), T2 = T1 + 1.15, T3 = T2 + .95;
-  const seat = { top: W(cab.seat).toArray() }, knob = W(V(0, 0, 0)), kn = (() => { let o = null; C.group.traverse(q => { if (q.name === 'brake lever 1 knob') o = q; }); o.geometry.computeBoundingSphere(); return o.localToWorld(o.geometry.boundingSphere.center.clone()); })();
-  const onKnob = { grip: kn, kind: 'fist', palmB: [.2, 0, -1], poleB: [-.3, .8, -.6] };
+  const seat = { top: W(cab.seat).toArray() };
+  // the brake lever: his fist round the top of its arm, the red knob standing out of it
+  const lev = C.group.getObjectByName('brake lever 1'), la = lev.localToWorld(V(0, .04, 0)), lb = lev.localToWorld(V(-.1, .215, 0));
+  const onKnob = { bar: { a: la, b: lb }, p: la.clone().lerp(lb, .7), kind: 'grip', poleB: [-.3, .8, -.6] };
   // the left hand lies on his thigh while he sits (hanging at his side it would go through the seat): blended in as he reaches the chair
   const lap = (S, t) => { const w = ss(seg(t, T2 - .45, T2 + .1)); if (!(w > 0)) return S; const p = S.pos.isVector3 ? S.pos : V(...S.pos), F = V(Math.cos(S.yaw), 0, Math.sin(S.yaw)), Lf = V(Math.sin(S.yaw), 0, -Math.cos(S.yaw));
     const g = p.clone().addScaledVector(F, .27).addScaledVector(Lf, .1); g.y += (S.hipY ?? R6.standY(G)) + .13; return A.over(S, { hands: { L: { mix: [null, { grip: g, kind: 'fist', palmB: [0, 0, -1] }, w] } } }); };
@@ -49,12 +51,12 @@ async function class40(ctx, bad) {
   const mv = path([[0, 11.0, 1.9, 7.9, 6.95, 1.5, .7, 39], [1.3, 9.2, 1.85, 5.9, 6.75, 1.3, 1.2, 41], [2.3, 8.2, 2.05, 5.1, 6.62, 1.6, 1.2, 42], [3.3, 7.0, 2.4, 4.7, 6.6, 2.05, 1.1, 41], [4.6, 6.2, 2.7, 4.0, 6.66, 2.3, .7, 41], [6.4, 6.12, 2.85, 2.9, 6.98, 2.32, -.1, 47], [8.6, 6.3, 2.92, 2.1, 7.2, 2.25, -.55, 52]]);
   const camAt = t => { const c = fixed ? [fixed[0] + t * .01, ...fixed.slice(1)] : mv(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
   // the fixed cameras show one side each: there only the touch is measured, the moving camera must show every grip
-  const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'brake lever 1 knob', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;
+  const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'brake lever 1 arm', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;
   return { dur: 8.6, camAt, cuts: [], noDof: [], railGrips: holds.map(h => ({ ...h, seen: !fixed })), model: C,
     staging: { establish: 1.5, air: [{ who: m.def.name, t0: 0, t1: 9, why: 'climbs the cab steps by the grab rails, then sits at the desk' }] },
     subjects: t => { const J = m.J; return J ? [{ name: 'the driver\'s mate', head: J.Hc, feet: J.pos, key: J.paR }] : []; },
     update(ts, tc) { const t = tc, c = camAt(ts); place(ctx, c); if (MD) MD.update(t);
-      const door = bad === 'shut' ? 0 : B.door(t); C.set({ door: { '1R': door }, cabLight: 1.15 });
+      const door = bad === 'shut' ? 0 : B.door(t); C.set({ door: { '1R': door }, cabLight: 1.5 });
       ctx.setFocus(Math.max(1.6, W(V(6.75, 2.1, t > 5 ? .1 : 1.3)).distanceTo(V(c[0], c[1], c[2]))), { max: 2.4 });
       let S = pose(t); if (off && t <= T1) { const h = {}; for (const k of ['L', 'R']) { const q = S.hands[k]; h[k] = q && q.bar ? { grip: q.p.clone().add(V(off, 0, 0)), kind: 'fist' } : q; } S = { ...S, hands: h }; }
       m.draw(S, { t }); } };

@@ -475,12 +475,15 @@ def blocking(f, step: str | None = None) -> bool:
     """A judge finding is blocking unless marked a note; a hand, grip or held-prop finding is ALWAYS blocking (the owner's hands
     rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand). Step "model" (a library model's
     pass: turntable stills t0.00.. and the hands proof's grip crops): a note is promoted only when it points at a grip crop or the
-    fixture's timeline (a note on the stills about a "hand lamp" or a "carrying handle" is about the model, not a hand)."""
+    fixture's timeline (a note on the stills about a "hand lamp" or a "carrying handle" is about the model, not a hand). Step "no-hands"
+    (the door-open test of a model that opens by itself: no figure in the film, PACKET.notes): hand words promote nothing."""
     if not isinstance(f, dict):
         return True
     if str(f.get("severity", "blocking")).lower() != "note":
         return True
     if not HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"):
+        return False
+    if step == "no-hands":
         return False
     return step != "model" or bool(GRIP_REF.search(f"{f.get('time', '')} {f.get('where', '')}"))
 
@@ -784,10 +787,10 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             else:
                 m2 = machine
                 if "verdict" not in v and "pass" in v:   # a plain sz_rules checker answer
-                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f, packet.get("step"))] else "fix"
+                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f, packet.get("notes", packet.get("step")))] else "fix"
                 v["fixes"] = list(v.get("fixes") or []) + [
                     {"kind": "judge:blocking", "what": f.get("what", ""), "where": f.get("time", ""), "fix": f.get("fix", "")}
-                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f, packet.get("step"))]
+                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f, packet.get("notes", packet.get("step")))]
             result = combine(m2, v, strict, round_, grips, packet.get("work"))
             result.update(judge=who, answer={k: val for k, val in v.items() if not k.startswith("_")})
             break
@@ -1352,7 +1355,8 @@ SIDE_Q = ("side_by_side.jpg shows the engine's own closest model (labelled PACK)
 
 def door_questions(e: dict, stage: str) -> list[str]:
     what = {"rough": "half-size stills of the test film", "mid": "full-size stills and a strip every half second", "final": "the rendered film: strips at 4 frames a second and full frames"}[stage]
-    who = "a figure climbs in by the grab rails and opens the cab door" if DOOR_PART.get(e["id"]) == "class40" else "it is opened by itself on purpose, to show the mechanism: no hand is expected"
+    who = ("a figure climbs in: 1.3-1.9 s both hands on the grab rails, 2.2-2.8 s the right hand on the door's own pull handle (not the rail) pushing it in, then both rails again, "
+           "8 s a hand on the brake lever; PACKET.grips holds the crops") if DOOR_PART.get(e["id"]) == "class40" else "it is opened by itself on purpose, to show the mechanism: no hand is expected"
     return [f"DOOR-OPEN TEST of one library model, stage {stage} ({what}); {who}. Does the part open, and does it turn about its hinge (a soft mouth: widen by its cloth), not slide, shrink or vanish?",
             "Open, is there a real inside (named things with their own shape at different depths), not an empty shell, a flat picture or a black hole? Name what you see inside.",
             "Is there any gap, hole, see-through wall, back of a face, or a part passing through another, shut or while it moves?",
@@ -1416,7 +1420,12 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
     files = [str((d / f).resolve()) for f in ev.get("files") or [] if (d / f).exists()]
     if (pf / "side_by_side.jpg").exists():
         files.append(str((pf / "side_by_side.jpg").resolve()))
-    packet = {"episode": mid, "step": "model", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}", "files": files, "grips": [],
+    figure = DOOR_PART[mid] == "class40"   # the climb: its grip crops are judged too and every hand note blocks; the others open by themselves
+    grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in (load_json(pf / "hands" / "climb" / "grips.json") or {}).get("grips") or []] if figure else []
+    if figure and not grips:
+        bad("hands", "no grip crops of the climb", f"model_lib.py hands {mid} climb")
+        machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
+    packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}", "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
               "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}

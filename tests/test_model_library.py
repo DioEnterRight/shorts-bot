@@ -180,6 +180,12 @@ def test_the_door_test_refuses_bad_evidence_without_a_judge(tmp_path, monkeypatc
     assert res["verdict"] == "fix" and kind in {x["kind"] for x in res["fixes"]}
 
 
+def test_a_hand_note_blocks_in_a_film_with_a_figure_and_not_in_one_without():
+    note = {"severity": "note", "time": "2.50", "what": "the right hand is beside the grab rail", "fix": "put the fist round the rail"}
+    assert director.blocking(note, "hands") and not director.blocking(note, "no-hands")
+    assert director.blocking({**note, "severity": "blocking"}, "no-hands")
+
+
 def test_a_model_that_opens_nothing_has_no_opens_row(tmp_path, monkeypatch):
     door_world(tmp_path, monkeypatch, opens=False)
     assert opens_row() is None
