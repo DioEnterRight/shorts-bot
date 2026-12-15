@@ -52,7 +52,7 @@ jobs:
                   o = [f"{ax}:{x}" for x in lib[ax]]
                   out += [{"name": f"{ax}-{i // 4}", "run": "python sz/ours/tools/look_film.py prove " + " ".join(o[i:i + 4])} for i in range(0, len(o), 4)]
           if f in ("scenes", "both"):
-              out += [{"name": "scene-" + r["slug"], "run": f"python sz/ours/tools/look_film.py frames {r['plan']['light']['id']}; python sz/ours/tools/look_scenes.py sz/ours/tests/look_scenes/scripts.json {r['slug']} --no-judge; cd sz/ws && node tools/render.mjs episodes/look-{r['slug']}/index.html --q s=1 --out qc/look-{r['slug']}/film.mp4"}
+              out[:0] = [{"name": "scene-" + r["slug"], "run": f"python sz/ours/tools/look_film.py frames {r['plan']['light']['id']}; python sz/ours/tools/look_scenes.py sz/ours/tests/look_scenes/scripts.json {r['slug']} --no-judge; cd sz/ws && node tools/render.mjs episodes/look-{r['slug']}/index.html --q s=1 --out qc/look-{r['slug']}/film.mp4"}
                       for r in json.load(open("sz/ours/tests/look_scenes/scripts.json"))]
           print("shards=" + json.dumps(out))
           PY
@@ -63,6 +63,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
+      max-parallel: 6      # the account's 20 runners also post and run the tickers: films never take them all
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
