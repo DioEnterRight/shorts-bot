@@ -15,6 +15,7 @@ Per video (1350 frames final, owner 45 s): rough, mid, hook (HOOK_S at final), f
 
 import argparse
 import json
+import re
 import statistics
 from collections import defaultdict
 from datetime import datetime
@@ -44,8 +45,10 @@ def load(shards):
 
 
 def job_hours(jobs, name):
+    """job wall hours of a shard dir ('szm-<run>-<shard>', 'szf-<run>-<shard>' or '<shard>'): its job is 'render (<shard>, ...)'"""
+    shard = re.sub(r"^sz[mf]-\d+-", "", name)
     for j in jobs:
-        if name.split("szf-")[-1].split("-", 1)[-1] in j["name"] and j.get("completed_at") and j.get("started_at"):
+        if re.search(rf"\({re.escape(shard)},", j["name"]) and j.get("completed_at") and j.get("started_at"):
             P = lambda s: datetime.fromisoformat(s)
             return (P(j["completed_at"]) - P(j["started_at"])).total_seconds() / 3600
     return None
@@ -61,6 +64,8 @@ def rates(shards, jobs):
         cpu = sh["host"]["cpu"]
         a = per[arm]
         for r in rows:
+            if r["frame"] == 0:
+                continue   # drawn by the page load itself (film_render atLoad): its "s" holds only the grab, not the drawing
             a["sub"][cpu].append((r["s"] - (r.get("fp_s") or 0)) / r["n"])
             a["fp"].append(r.get("fp_s") or 0)
         a["frames"] += len(rows)
@@ -89,7 +94,7 @@ def video(r, mean_sub, cls, fix, slowest):
         "final": ((FRAMES - hook) + FRAMES * fix) * final_f,   # hook frames reused, fix pass = changed share only
     }
     shards_n = {k: max(1, round(v / 3600 / 3)) for k, v in st.items()}   # ~3 h shards
-    setup = sum(shards_n.values()) * r["setup_h"] * (1 + fix)
+    setup = sum(shards_n.values()) * r["setup_h"]   # st already holds the fix pass
     total_h = sum(st.values()) / 3600 + setup
     return {k: round(v / 3600, 1) for k, v in st.items()} | {"setup": round(setup, 1), "total": round(total_h, 1)}
 
@@ -105,7 +110,8 @@ def main(argv=None):
     for arm, r in sorted(R.items()):
         lines.append(f"- **{arm}**: {r['frames']} frames; s per sub-frame mean {r['s_per_sub_mean']:.2f}, slowest CPU {r['s_per_sub_slowest']:.2f} "
                      f"({', '.join(f'{c}: {v:.2f}' for c, v in r['s_per_sub_by_cpu'].items())}); fingerprint {r['fp_s_frame']:.1f} s/frame; set-up {r['setup_h']:.2f} h/shard")
-    lines += ["", "## Per video (runner-h)", "", "| arm | class | CPU case | fix share | rough | mid | hook | final | set-up | total | 2/day % of 480 slot-h | 2/day inside the render cap (238 h)? | 2/day inside today's load (182 h)? |",
+    lines += ["", "Frame 0 is left out of the rates (drawn during the page load). Rough and mid use 1e's lavapipe rates on every arm.",
+              "", "## Per video (runner-h)", "", "| arm | class | CPU case | fix share | rough | mid | hook | final | set-up | total | 2/day % of 480 slot-h | 2/day inside the render cap (238 h)? | 2/day inside today's load (182 h)? |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     verdict = {}
     for arm in sorted(R):

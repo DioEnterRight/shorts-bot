@@ -154,3 +154,17 @@ def test_index_uses_the_runs_census_keys_not_render_keys(tmp_path):
     assert idx[gr.cache_key("c1", rfp)]["raw_sha"] == "r1"
     other_q = {"77": {("gs", "s=1"): {0: ("c0", False)}}}
     assert gr.build_index([("szf-77-gs-00", sh, rows)], other_q) == {}
+
+
+def test_capacity_skips_the_load_frame_and_finds_the_job_of_a_manifest_dir():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("capacity", Path(__file__).parents[1] / "sz/ours/ci/capacity.py")
+    cap = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cap)
+    jobs = [{"name": f"render (gs-lvp-{i:02d}, gs-lvp, film)", "started_at": "2026-12-14T10:00:00Z", "completed_at": f"2026-12-14T1{i + 1}:00:00Z"} for i in range(2)]
+    assert cap.job_hours(jobs, "szm-123-gs-lvp-01") == 2 and cap.job_hours(jobs, "gs-lvp-00") == 1
+    rows = [{"frame": 0, "n": 6, "s": 0.8, "fp_s": 1.2}, {"frame": 1, "n": 6, "s": 1800.0, "fp_s": 0.0}]   # frame 0: drawn at load
+    r = cap.rates([("szm-123-gs-lvp-00", {"arm": "lavapipe", "host": {"cpu": "c"}}, rows)], jobs)["lavapipe"]
+    assert r["s_per_sub_mean"] == 300
+    assert abs(r["setup_h"] - 0.5) < 0.001                      # measured, not the 0.25 h default
