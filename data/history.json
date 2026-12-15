@@ -3077,7 +3077,8 @@
       "ig_state": "posted",
       "yt_video_id": "LKl3s4mZi5Y",
       "yt_state": "posted",
-      "published_at": "2026-12-02T02:16+05:30"
+      "published_at": "2026-12-02T02:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261203-003903-en-term-deposits",
@@ -7131,8 +7132,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261215-225613-en-why-ford-doubled-his-workers",
-      "status": "queued",
-      "created": "2026-12-15T23:54+05:30"
+      "status": "published",
+      "created": "2026-12-15T23:54+05:30",
+      "slot": "2026-12-16 02:24",
+      "ig_media_id": "18062468093572070",
+      "ig_link": "https://www.instagram.com/reel/Dg-_pYNSfSf/",
+      "ig_state": "posted",
+      "yt_video_id": "Jg9uLlG8HC8",
+      "yt_state": "posted",
+      "published_at": "2026-12-16T02:59+05:30"
     }
   ],
   "version": 2,
