@@ -1159,6 +1159,12 @@
       "video_id": "x22DWMDpeec",
       "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T14:07:37+00:00",
+      "video_id": "gLewIX46-_c",
+      "local_id": "20261215-145937-en-why-us-money-is-green",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1833,6 +1839,10 @@
     {
       "ts": "2026-12-15T11:55:03+00:00",
       "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835"
+    },
+    {
+      "ts": "2026-12-15T14:07:37+00:00",
+      "local_id": "20261215-145937-en-why-us-money-is-green"
     }
   ],
   "attempts": [
@@ -2675,6 +2685,11 @@
       "ts": "2026-12-15T11:55:03+00:00",
       "local_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T14:07:37+00:00",
+      "local_id": "20261215-145937-en-why-us-money-is-green",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2962,5 +2977,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T13:55:29+00:00"
+  "last_reconcile": "2026-12-15T14:07:37+00:00"
 }
