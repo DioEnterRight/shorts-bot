@@ -9,9 +9,6 @@ GitHub's cron works, every check finds a run and the ticker starts nothing. Stan
 
   python3 tools/ticker.py [minutes]   # the loop (env GH_TOKEN, GITHUB_REPOSITORY, GITHUB_REF_NAME); default 345 min
   python3 tools/ticker.py --once      # one check, then exit
-  python3 tools/ticker.py --next      # hold only until the next Post time is handled, then exit (ticker.yml: the job before
-                                      # this waits on a timer without a runner, so a slot is held ~4 of every 12 minutes
-                                      # and Post still starts on its minute)
 """
 
 import datetime as dt
@@ -47,12 +44,6 @@ def last_due(now, mins):
     t = (now - GRACE).replace(second=0, microsecond=0)
     hour = t.replace(minute=0)
     return max(c for m in mins for c in (hour + dt.timedelta(minutes=m), hour + dt.timedelta(minutes=m - 60)) if c <= t)
-
-
-def next_due(now, mins):
-    """the first moment after now at which last_due() moves on: a cron time + GRACE"""
-    hour = now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=1)
-    return min(t for h in range(3) for m in mins if (t := hour + dt.timedelta(hours=h, minutes=m) + GRACE) > now)
 
 
 def gh(*args):
@@ -95,21 +86,17 @@ def main(argv):
     repo, ref = os.environ["GITHUB_REPOSITORY"], os.environ.get("GITHUB_REF_NAME") or "main"
     for wf in WORKFLOWS:
         print(f"{wf}: cron minutes {minutes(wf)}", flush=True)  # fails fast on a cron the ticker cannot read
-    once, to_next = argv[:1] == ["--once"], argv[:1] == ["--next"]
+    once = argv[:1] == ["--once"]
+    run_for = dt.timedelta(minutes=0 if once else float(argv[0]) if argv else 345)
     start, done = utcnow(), set()
-    if to_next:   # through the next Post time (a few seconds past it, so its check sees it as due)
-        run_for = next_due(start, minutes("post-video.yml")) + dt.timedelta(seconds=5) - start
-    else:
-        run_for = dt.timedelta(minutes=0 if once else float(argv[0]) if argv else 345)
     while True:
         try:
             check(repo, ref, utcnow(), done)
         except Exception as e:  # noqa: BLE001 - one bad minute (API hiccup) never ends the ticker
             print(f"::warning::check failed: {str(e)[:300]}", flush=True)
-        left = (run_for - (utcnow() - start)).total_seconds()
-        if left <= 0:
+        if utcnow() - start >= run_for:
             break
-        time.sleep(min(60, left) if to_next else 60)
+        time.sleep(60)
     print(f"ticker done after {(utcnow() - start).total_seconds() / 60:.0f} min; the queued ticker takes over", flush=True)
 
 

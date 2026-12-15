@@ -90,34 +90,15 @@ def test_ticker_workflow_queues_its_successor_and_keeps_least_privilege():
     assert "pull_request" not in wf[True] and "workflow_dispatch" in wf[True]
     job = wf["jobs"]["tick"]
     assert job["permissions"] == {"contents": "read", "actions": "write"} and job["timeout-minutes"] <= 360
-    # the wait happens on the environment's timer, without a runner; the job then holds one only until the next Post time
-    assert job["environment"] == "ticker-wait" and job["timeout-minutes"] <= 20
     assert "GH_TOKEN" not in (job.get("env") or {})
     steps = job["steps"]
     assert steps[0]["with"]["persist-credentials"] is False and "@" in steps[0]["uses"]
     assert "gh workflow run ticker.yml" in steps[1]["run"]  # successor queued first
     assert "python3 tools/ticker.py" in steps[2]["run"]
     assert steps[-1]["if"] == "always()" and "gh workflow run ticker.yml" in steps[-1]["run"]  # and again if lost
-    assert wf[True]["workflow_dispatch"]["inputs"]["minutes"]["default"] == "" and "--next" in steps[2]["run"]
-    post = ticker.minutes("post-video.yml")
-    longest = max((b - a) % 60 for a, b in zip(post, post[1:] + post[:1]))
-    assert longest + 5 <= job["timeout-minutes"]  # ends green before the timeout
+    default = int(wf[True]["workflow_dispatch"]["inputs"]["minutes"]["default"])
+    assert default + 10 <= job["timeout-minutes"]  # ends green before the timeout
     assert not any("pip install" in s.get("run", "") or "npm" in s.get("run", "") for s in steps)
-
-
-def test_next_mode_starts_post_on_its_minute_then_ends(monkeypatch):
-    """a ticker that comes back from its 8 min timer at 10:26:40 holds on and checks right after 10:30 (cron :20 + GRACE)"""
-    assert ticker.next_due(at(10, 26), [8, 20, 32, 44, 56]) == at(10, 30)
-    assert ticker.next_due(at(10, 30), [8, 20, 32, 44, 56]) == at(10, 42)
-    assert ticker.next_due(at(23, 55), [8, 20, 32, 44, 56]) == at(0, 6, 4)   # across midnight
-    clock = [at(10, 26) + dt.timedelta(seconds=40)]
-    checks = []
-    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
-    monkeypatch.setattr(ticker, "utcnow", lambda: clock[0])
-    monkeypatch.setattr(ticker.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + dt.timedelta(seconds=s)))
-    monkeypatch.setattr(ticker, "check", lambda repo, ref, now, done: checks.append(now))
-    ticker.main(["--next"])
-    assert checks[-1] == at(10, 30) + dt.timedelta(seconds=5) and len(checks) <= 6
 
 
 def test_make_and_post_restart_a_dead_ticker():

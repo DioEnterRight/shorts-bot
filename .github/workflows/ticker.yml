@@ -1,22 +1,18 @@
 name: Ticker
 
 # Stand-in for GitHub's own cron, which stalls for hours (2026-12-01: 19 h; from 2026-12-02 16:45 UTC: a day+ on every
-# repo of this account, while dispatched runs kept working). When a Make / Post cron time passes and nothing started that
-# workflow, tools/ticker.py starts it the way the cron would (Make chain=true, Post scheduled=true; their own gates
-# decide). While the cron works it starts nothing.
-# Each run first WAITS on the ticker-wait environment's wait timer (8 min): a job waiting on a timer gets no runner
-# (prompt 1e2, run 49269772212: status "waiting", runner none), so the ticker no longer holds a slot around the clock
-# (it held one of the account's 20 for ~23 runner-h a day). After the timer it queues its successor (which waits on the
-# concurrency group, then on the timer), then holds the runner only until the next Post time is handled (--next): Post
-# times are 12 min apart, so ~4 of every 12 min, and Post still starts on its minute (prompt 1e3). Manual loop: input minutes.
+# repo of this account, while dispatched runs kept working). tools/ticker.py runs ~5.75 h: when a Make / Post cron time
+# passes and nothing started that workflow, it starts it the way the cron would (Make chain=true, Post scheduled=true;
+# their own gates decide). While the cron works it starts nothing. It first queues its successor, which waits on the
+# concurrency group and takes over when this run ends, so the chain never stops by itself.
 # Stop it: gh workflow disable ticker.yml, then cancel the running + pending Ticker runs.
 on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "Empty = check until the next Post time is handled; a number = loop that many minutes"
+        description: "How long this ticker runs before its queued successor takes over"
         type: string
-        default: ""
+        default: "345"
   schedule:
     - cron: "41 */6 * * *"   # restarts the chain if it ever broke (only fires while GitHub's cron works)
 
@@ -29,8 +25,7 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    environment: ticker-wait   # wait timer: the job waits here without a runner
-    timeout-minutes: 20   # --next holds at most one Post interval (12 min)
+    timeout-minutes: 358
     permissions:
       contents: read
       actions: write   # gh workflow run (Make, Post, the next ticker)
@@ -50,8 +45,8 @@ jobs:
       - name: Stand in for the cron
         env:
           GH_TOKEN: ${{ github.token }}
-          MINUTES: ${{ inputs.minutes }}
-        run: python3 tools/ticker.py "${MINUTES:---next}"
+          MINUTES: ${{ inputs.minutes || '345' }}
+        run: python3 tools/ticker.py "$MINUTES"
 
       - name: Make sure a next ticker is queued
         if: always()
