@@ -17,20 +17,22 @@ const mesh = (g, m, name, y = 0) => { const q = new THREE.Mesh(g, m); q.name = n
 const crate = (name, col, dark, h = .62) => { const g = new THREE.Group(); g.name = name; g.add(mesh(new THREE.BoxGeometry(.5, h, .5).translate(0, h / 2, 0), mat(col), name));
   for (const y of [.1, h - .1]) g.add(mesh(new THREE.BoxGeometry(.52, .05, .52), mat(dark), name, y)); return g; };
 // props whose origin is the top of their handle (the grip). handle = half a ring a fist closes round
-const bail = (r, y, col) => { const h = mesh(new THREE.TorusGeometry(r, .009, 8, 22, Math.PI), mat(col, { metalness: .5, roughness: .5 }), 'handle', y); return h; };
+// and, where the body lies lower, two posts that stand on it (foot = the height they reach)
+const bail = (r, y, col, foot) => { const m = mat(col, { metalness: .5, roughness: .5 }), h = mesh(new THREE.TorusGeometry(r, .009, 8, 22, Math.PI), m, 'handle', y);
+  if (foot != null) for (const x of [-r, r]) h.add(mesh(new THREE.CylinderGeometry(.009, .009, y - foot, 8).translate(x, (foot - y) / 2, 0), m, 'handle')); return h; };
 const PROPS = {
   async lamp(ctx) { const M = await import('./props/br_handlamp.js'), g = new THREE.Group(); g.add(M.build(ctx).group); return g; },
   async bucket() { const g = new THREE.Group(), tin = mat('#8f9aa3', { metalness: .6, roughness: .45, side: THREE.DoubleSide });
     g.add(mesh(new THREE.CylinderGeometry(.125, .1, .25, 24, 1, true), tin, 'bucket', -.27), mesh(new THREE.CircleGeometry(.1, 24).rotateX(-Math.PI / 2), tin, 'bucket', -.394), mesh(new THREE.TorusGeometry(.125, .007, 6, 28).rotateX(Math.PI / 2), tin, 'bucket', -.145), bail(.125, -.134, '#3a3a3a')); return g; },
   async cashbox() { const g = new THREE.Group(), red = mat('#9c2f24', { metalness: .35, roughness: .42 }), br = mat('#c8a04a', { metalness: .8, roughness: .35 });
-    g.add(mesh(new THREE.BoxGeometry(.28, .17, .19), red, 'cash box', -.25), mesh(new THREE.BoxGeometry(.29, .018, .2), mat('#6d1e17', { metalness: .35, roughness: .5 }), 'cash box', -.207), mesh(new THREE.BoxGeometry(.05, .055, .012), br, 'cash box', -.235), bail(.115, -.124, '#2c2c30'));
+    g.add(mesh(new THREE.BoxGeometry(.28, .17, .19), red, 'cash box', -.25), mesh(new THREE.BoxGeometry(.29, .018, .2), mat('#6d1e17', { metalness: .35, roughness: .5 }), 'cash box', -.207), mesh(new THREE.BoxGeometry(.05, .055, .012), br, 'cash box', -.235), bail(.115, -.124, '#2c2c30', -.2));
     g.children[2].position.z = .1; return g; },
   async basket() { const g = new THREE.Group(), w = mat('#b98a4c', { roughness: .95 }), d = mat('#8c6431', { roughness: .95 });
     for (let i = 0; i < 6; i++) g.add(mesh(new THREE.TorusGeometry(.105 + .006 * i, .014, 8, 28).rotateX(Math.PI / 2), i % 2 ? w : d, 'basket', -.37 + .034 * i)); g.add(mesh(new THREE.CylinderGeometry(.105, .1, .02, 24), d, 'basket', -.376));
-    for (const [x, z, c] of [[0, .03, '#c23b2a'], [.05, -.04, '#d9a21f'], [-.05, -.03, '#b7352a'], [-.02, .06, '#d0622a']]) g.add(mesh(new THREE.SphereGeometry(.036, 14, 10), mat(c, { roughness: .4 }), 'basket', -.185).translateX(x).translateZ(z)); g.add(bail(.135, -.144, '#8c6431')); return g; },
+    for (const [x, z, c] of [[0, .03, '#c23b2a'], [.05, -.04, '#d9a21f'], [-.05, -.03, '#b7352a'], [-.02, .06, '#d0622a']]) g.add(mesh(new THREE.SphereGeometry(.036, 14, 10), mat(c, { roughness: .4 }), 'basket', -.185).translateX(x).translateZ(z)); g.add(bail(.135, -.144, '#8c6431', -.21)); return g; },
   async kettle() { const g = new THREE.Group(), c = mat('#b5652e', { metalness: .75, roughness: .3 });
     g.add(mesh(new THREE.SphereGeometry(.125, 28, 18).scale(1, .78, 1), c, 'kettle', -.29), mesh(new THREE.CylinderGeometry(.045, .055, .03, 20), c, 'kettle', -.19), mesh(new THREE.SphereGeometry(.014, 12, 8), mat('#2a1d16'), 'kettle', -.168), mesh(new THREE.CylinderGeometry(.1, .1, .012, 24), c, 'kettle', -.385));
-    const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); sp.position.x = .135; g.add(sp, bail(.11, -.119, '#2a1d16')); return g; },
+    const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); const turn = new THREE.Group(); turn.name = 'kettle'; sp.position.x = .135; turn.add(sp); turn.rotation.y = -1; g.add(turn, bail(.11, -.119, '#2a1d16', -.26));   // the spout off the line between the two people: a hand comes from there return g; },
 };
 const NAME = { lamp: 'hand lamp', bucket: 'bucket', cashbox: 'cash box', basket: 'basket', kettle: 'kettle' };
 
@@ -47,7 +49,7 @@ export async function build(ctx) {
   const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
   const camAt = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
   const FT = focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }]]);
-  const free = { wait: [.15, inv(H.free.b[1])], after: [inv(H.free.a[0]) + .1, dur - .05] }, other = s => s === 'L' ? 'R' : 'L';
+  const free = { wait: [.15, inv(H.free.b[1])], after: [inv(H.free.a[0]) + .1, dur + .6] }, other = s => s === 'L' ? 'R' : 'L';
   const api = {
     dur, camAt, cuts: [], noDof: [], staging: { establish: 1.5 }, plan: P,
     update(ts, tc) {

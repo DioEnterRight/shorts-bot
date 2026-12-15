@@ -52,7 +52,7 @@ jobs:
                   o = [f"{ax}:{x}" for x in lib[ax]]
                   out += [{"name": f"{ax}-{i // 4}", "run": "python sz/ours/tools/look_film.py prove " + " ".join(o[i:i + 4])} for i in range(0, len(o), 4)]
           if f in ("scenes", "both"):
-              out += [{"name": "scene-" + r["slug"], "run": f"python sz/ours/tools/look_film.py frames {r['plan']['light']['id']}; python sz/ours/tools/look_scenes.py sz/ours/tests/look_scenes/scripts.json {r['slug']} --no-judge"}
+              out += [{"name": "scene-" + r["slug"], "run": f"python sz/ours/tools/look_film.py frames {r['plan']['light']['id']}; python sz/ours/tools/look_scenes.py sz/ours/tests/look_scenes/scripts.json {r['slug']} --no-judge; cd sz/ws && node tools/render.mjs episodes/look-{r['slug']}/index.html --q s=1 --out qc/look-{r['slug']}/film.mp4"}
                       for r in json.load(open("sz/ours/tests/look_scenes/scripts.json"))]
           print("shards=" + json.dumps(out))
           PY
@@ -60,7 +60,7 @@ jobs:
   films:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +82,10 @@ jobs:
           chmod +x sz/ours/ci/chrome.sh
           echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
       - name: Workspace from sz/pack
-        run: bash sz/ours/setup_ws.sh
+        run: |
+          bash sz/ours/setup_ws.sh
+          # software WebGL is slow: more patience for a page and for one long measurement (this runner's copy only)
+          sed -i 's/puppeteer.launch({/puppeteer.launch({ protocolTimeout: 0,/; s/timeout: 120000/timeout: 900000/' sz/ws/tools/*.mjs sz/ours/tools/*.mjs
       - name: Film
         env:
           RUN: ${{ matrix.shard.run }}
