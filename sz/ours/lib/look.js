@@ -43,7 +43,7 @@ export const PLACES = {
     ctx.setShadow({ cx: 4, cz: -4, half: 26, dist: 110 }); return { o: [0, 0, 0], update: t => b.set({ t }) }; } },
   jetty: { mark: [1.2, 12], yaw: yawOf(.12, -1), async build(ctx, st) { const SEA = await import('../sets/sea.js'), W = await SEA.world(ctx, st, { center: [1, 10], half: 22, sunDist: 140, near: .05, shallow: SEA.HARBOUR_SHALLOW, origin: [0, 0] });
     const H = await (await import('../sets/harbour.js')).build(ctx); ctx.scene.add(H.group); W.sea && W.sea.set({ state: st, t: 0 }); return { o: [0, 1.4, 0], floor: 1.4, update: t => { H.set({ t }); W.sea && W.sea.set({ state: st, t }); } }; } },
-  desert_pass: { mark: [0, 0], yaw: yawOf(-.22, .97), async build(ctx, st) { const b = await (await import('../sets/desert_cave.js')).build(ctx), { SKY_OF } = await import('../sets/desert_cave_layout.js'), O = b.group.position;
+  desert_pass: { maxD: 8.5, mark: [0, 0], yaw: yawOf(-.22, .97), async build(ctx, st) { const b = await (await import('../sets/desert_cave.js')).build(ctx), { SKY_OF } = await import('../sets/desert_cave_layout.js'), O = b.group.position;
     const fl = await (await import('../sets/desert_flora.js')).build(ctx, { cave: b, origin: O.toArray() }), S = await (await import('../world/skies.js')).build(ctx, { preset: SKY_OF[st], backdrop: true, center: [O.x, O.z] });
     ctx.setState(st, false, true); S.set(SKY_OF[st]); S.bake(st); b.fitShadow(0, 0); return { o: O.toArray(), update: t => { b.update(t); fl.update(t); S.update && S.update(t); } }; } },
   town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.1), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
@@ -87,7 +87,7 @@ export function camera(P, W, o) {
   // a room too small for the move: the whole move shrinks toward the hands and the lens widens by as much, so the picture keeps its change
   const room = Math.min(1, W.maxD / (F.dist * Math.max(...K.map(k => k[1].d ?? 1))));
   // the arc is not mirrored with the people: every place is proven clear (no cupboard, no wall) for this side of it
-  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = want * room, z0 = c[1] + (k.z || 0) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
+  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = want * room, z0 = (c[1] + (k.z || 0)) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
     const fov = Math.min(88, 2 * Math.atan(Math.tan(F.fov * (k.f ?? 1) * Math.PI / 360) * want / d) * 180 / Math.PI);
     const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0); return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
   // between the keys the move runs evenly on its own numbers (an arc stays an arc), distance and lens by equal ratios; the corner between two keys is rounded over .8 s. It never eases to a

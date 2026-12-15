@@ -15,14 +15,14 @@
    "lines": [
     {
      "id": "l1",
-     "text": "A giant reserve of maple syrup vanished from a secure warehouse without anyone raising an alarm.",
+     "text": "A massive stockpile of maple syrup vanished from a warehouse without a single alarm sounding.",
      "shows": [
       "syrup_warehouse"
      ]
     },
     {
      "id": "l2",
-     "text": "Inside a quiet forest warehouse, the Federation stored many heavy white barrels of liquid gold.",
+     "text": "Inside a quiet forest warehouse, guarded stacks held thousands of heavy metal barrels filled with syrup.",
      "shows": [
       "warehouse_interior",
       "barrel"
@@ -30,14 +30,15 @@
     },
     {
      "id": "l3",
-     "text": "Security was very simple since the syrup was stored in an ordinary locked building.",
+     "text": "A band of thieves rented a small room next door and began their secret harvest.",
      "shows": [
+      "thief",
       "warehouse_door"
      ]
     },
     {
      "id": "l4",
-     "text": "A clever band of thieves rented space next door and started their quiet harvest.",
+     "text": "Every night, they rolled out a heavy metal barrel to drain the valuable sticky liquid inside.",
      "shows": [
       "thief",
       "barrel"
@@ -45,23 +46,15 @@
     },
     {
      "id": "l5",
-     "text": "Every night, they rolled a heavy white barrel out to drain the sticky liquid.",
-     "shows": [
-      "thief",
-      "barrel"
-     ]
-    },
-    {
-     "id": "l6",
-     "text": "They siphoned the sweet syrup into large trucks to sell it across the border.",
+     "text": "They siphoned the sweet syrup into big tank trucks and drove them across the border.",
      "shows": [
       "thief",
       "truck"
      ]
     },
     {
-     "id": "l7",
-     "text": "To keep the weight identical, they filled each empty barrel with plain tap water.",
+     "id": "l6",
+     "text": "To keep the weight exact, they refilled every empty container with plain tap water.",
      "shows": [
       "thief",
       "barrel",
@@ -69,16 +62,24 @@
      ]
     },
     {
-     "id": "l8",
-     "text": "They repeated this hundreds of times until the warehouse was full of useless water.",
+     "id": "l7",
+     "text": "They repeated the trick hundreds of times, replacing millions of dollars of syrup with water.",
      "shows": [
       "warehouse_interior",
       "barrel"
      ]
     },
     {
+     "id": "l8",
+     "text": "Months passed while buyers unknowingly paid for cheap water from the untouched rows.",
+     "shows": [
+      "buyer",
+      "barrel"
+     ]
+    },
+    {
      "id": "l9",
-     "text": "But the massive heist crumbled when an inspector climbed up a tall stack of barrels.",
+     "text": "But the secret crumbled when an inspector unexpectedly climbed up to audit the quiet warehouse.",
      "shows": [
       "inspector",
       "barrel"
@@ -86,7 +87,7 @@
     },
     {
      "id": "l10",
-     "text": "He grabbed a white barrel that nearly flew off because it was completely empty.",
+     "text": "He grabbed a top container that almost tipped over because it was unexpectedly light.",
      "shows": [
       "inspector",
       "barrel"
@@ -94,15 +95,15 @@
     },
     {
      "id": "l11",
-     "text": "In their rush to escape, the crew had forgotten to refill that last container.",
+     "text": "In their rush, the thieves had left behind an empty metal barrel without refilling it.",
      "shows": [
-      "truck",
-      "thief"
+      "inspector",
+      "barrel"
      ]
     },
     {
      "id": "l12",
-     "text": "The bold thieves had stolen a fortune, leaving behind a giant pile of wet steel.",
+     "text": "Their silent harvest was exposed, leaving behind empty shells where liquid gold had once rested.",
      "shows": [
       "warehouse_interior",
       "barrel"
@@ -115,7 +116,7 @@
    },
    "twist": "l9",
    "payoff": {
-    "line": "l10",
+    "line": "l11",
     "object": "barrel"
    },
    "models": [
@@ -153,39 +154,53 @@
   "writer": "free",
   "plan": {
    "camera": {
-    "id": "push_in",
-    "what": "pushes in on the hands through the whole film",
+    "id": "dolly_zoom",
+    "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 1.5
+        "d": 0.95,
+        "f": 1.45,
+        "ty": 0.2
        }
       ],
       [
        0,
        {
-        "d": 1.14
+        "d": 0.86,
+        "f": 1.15,
+        "ty": 0.05
+       }
+      ],
+      [
+       0.15,
+       {
+        "d": 0.95,
+        "f": 1.06,
+        "ty": -0.12
        }
       ],
       [
        1,
        {
-        "d": 0.97
+        "d": 1.6,
+        "f": 0.68,
+        "ty": -0.1
        }
       ]
      ]
     }
    },
    "framing": {
-    "id": "low_hero",
-    "what": "from waist height looking up: people stand tall against the sky or the roof",
+    "id": "long_lens",
+    "what": "far away with a long lens: flat, close background, calm",
     "p": {
-     "dist": 3.7,
-     "h": 0.95,
-     "fov": 50,
-     "ty": 1.1,
+     "dist": 7.25,
+     "h": 1.75,
+     "fov": 28,
+     "ty": 0.92,
      "az": 4
     }
    },
@@ -263,26 +278,26 @@
     }
    },
    "moods": [
-    "tense",
     "sly",
+    "tense",
     "shock",
-    "busy"
+    "curious"
    ],
    "seed": "syrup",
    "work": "free",
    "by": "model",
    "others": [
     {
-     "camera": "dolly_zoom",
-     "framing": "eye_normal",
+     "camera": "arc_left",
+     "framing": "high_view",
      "light": "lantern_night",
      "motion": "nervous_sly",
      "pacing": "hold_then_go"
     },
     {
      "camera": "dolly_zoom",
-     "framing": "long_lens",
-     "light": "desert_dusk",
+     "framing": "low_hero",
+     "light": "lantern_night",
      "motion": "nervous_sly",
      "pacing": "slow_burn"
     }
@@ -293,7 +308,7 @@
   "slug": "world-cup",
   "niche": "heist",
   "topic": "the football World Cup trophy stolen from a stamp show in London in 1966, and Pickles, the dog who found it under a hedge",
-  "rounds": 3,
+  "rounds": 0,
   "findings": [],
   "script": {
    "lang": "en",
@@ -442,45 +457,45 @@
     ]
    }
   },
-  "writer": "free",
+  "writer": "recorded",
   "plan": {
    "camera": {
-    "id": "dolly_zoom",
-    "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
+    "id": "track_side",
+    "what": "slides sideways with the object from one person to the other",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 1.0,
-        "f": 1.34
+        "d": 1.78,
+        "z": -0.28
        }
       ],
       [
        0,
        {
-        "d": 0.95,
-        "f": 1.05
+        "d": 1.45,
+        "z": -0.28
        }
       ],
       [
        1,
        {
-        "d": 1.55,
-        "f": 0.7
+        "d": 0.88,
+        "z": 0.2
        }
       ]
      ]
     }
    },
    "framing": {
-    "id": "long_lens",
-    "what": "far away with a long lens: flat, close background, calm",
+    "id": "low_hero",
+    "what": "from waist height looking up: people stand tall against the sky or the roof",
     "p": {
-     "dist": 6.6,
-     "h": 1.75,
-     "fov": 28,
-     "ty": 0.92,
+     "dist": 3.7,
+     "h": 0.95,
+     "fov": 50,
+     "ty": 1.1,
      "az": 4
     }
    },
@@ -493,54 +508,58 @@
     }
    },
    "motion": {
-    "id": "calm_sure",
-    "what": "quiet stance, a nod when it is done",
+    "id": "wide_eyed",
+    "what": "points at the thing, gasps, throws the arms up",
     "p": {
-     "sway": 0.02,
-     "rate": 0.35,
-     "wait": "none",
-     "after": "nod",
+     "sway": 0.04,
+     "rate": 0.55,
+     "wait": "point",
+     "after": "arms_up",
      "face": {
       "a": [
        [
         0,
-        "calm"
+        "think"
+       ],
+       [
+        1.4,
+        "surprise"
        ],
        [
         3.6,
-        "smile"
+        "laugh"
        ]
       ],
       "b": [
        [
         0,
-        "smile"
+        "surprise"
        ],
        [
-        2.2,
-        "calm"
+        3.4,
+        "grin"
        ],
        [
-        4.6,
-        "smile"
+        4.7,
+        "surprise"
        ]
       ]
      }
     }
    },
    "pacing": {
-    "id": "slow_burn",
-    "what": "a long look before the first move; the camera gathers speed",
+    "id": "quick_start",
+    "what": "hands move at once, then time to react",
     "p": {
-     "camera": "late",
+     "camera": "early",
      "at": [
       0,
-      0.15,
-      0.24,
-      0.5,
-      0.57,
-      0.82,
-      0.9,
+      0.03,
+      0.11,
+      0.33,
+      0.4,
+      0.63,
+      0.71,
       1
      ]
     }
@@ -556,18 +575,18 @@
    "by": "model",
    "others": [
     {
-     "camera": "dolly_zoom",
-     "framing": "long_lens",
-     "light": "lantern_night",
-     "motion": "nervous_sly",
-     "pacing": "quick_start"
-    },
-    {
-     "camera": "arc_left",
-     "framing": "long_lens",
+     "camera": "push_in",
+     "framing": "low_hero",
      "light": "lantern_night",
      "motion": "wide_eyed",
      "pacing": "slow_burn"
+    },
+    {
+     "camera": "arc_left",
+     "framing": "low_hero",
+     "light": "lantern_night",
+     "motion": "nervous_sly",
+     "pacing": "quick_start"
     }
    ]
   }
@@ -576,7 +595,7 @@
   "slug": "koepenick",
   "niche": "scam",
   "topic": "the shoemaker who put on a second-hand captain's uniform, took command of ten soldiers in the street and emptied a town's cash box (Koepenick, 1906)",
-  "rounds": 1,
+  "rounds": 0,
   "findings": [],
   "script": {
    "lang": "en",
@@ -733,7 +752,7 @@
     ]
    }
   },
-  "writer": "free",
+  "writer": "recorded",
   "plan": {
    "camera": {
     "id": "arc_left",
@@ -743,22 +762,33 @@
       [
        -1,
        {
-        "d": 1.38,
-        "az": 16
+        "d": 1.1,
+        "az": 18,
+        "ty": 0.2
        }
       ],
       [
        0,
        {
-        "d": 1.03,
-        "az": 18
+        "d": 0.84,
+        "az": 15,
+        "ty": 0.05
+       }
+      ],
+      [
+       0.15,
+       {
+        "d": 0.92,
+        "az": 12,
+        "ty": -0.13
        }
       ],
       [
        1,
        {
-        "d": 1.05,
-        "az": -14
+        "d": 1.45,
+        "az": -18,
+        "ty": -0.1
        }
       ]
      ]
@@ -768,7 +798,7 @@
     "id": "high_view",
     "what": "from above the heads, looking down on the table and the hands",
     "p": {
-     "dist": 3.35,
+     "dist": 3.6,
      "h": 2.3,
      "fov": 52,
      "ty": 0.75,
@@ -776,48 +806,47 @@
     }
    },
    "light": {
-    "id": "candle_evening",
-    "what": "candles in a stone room, dusk in the window",
+    "id": "grey_harbour",
+    "what": "flat grey day over the water",
     "p": {
-     "place": "stone_office",
-     "state": "fort_office"
+     "place": "jetty",
+     "state": "sea_grey"
     }
    },
    "motion": {
-    "id": "wide_eyed",
-    "what": "points at the thing, gasps, throws the arms up",
+    "id": "stiff_proud",
+    "what": "straight back, chin up, hands on the hips, a tip of the hat",
     "p": {
-     "sway": 0.04,
-     "rate": 0.55,
-     "wait": "point",
-     "after": "arms_up",
+     "crouch": 0.985,
+     "lean": -0.04,
+     "sway": 0.01,
+     "rate": 0.3,
+     "chin": -0.08,
+     "wait": "hips",
+     "after": "tip_hat",
      "face": {
       "a": [
        [
         0,
-        "think"
-       ],
-       [
-        1.4,
-        "surprise"
+        "deadpan"
        ],
        [
         3.6,
-        "laugh"
+        "proud"
        ]
       ],
       "b": [
        [
         0,
-        "surprise"
+        "smug"
        ],
        [
-        3.4,
-        "grin"
+        2.4,
+        "proud"
        ],
        [
-        4.7,
-        "surprise"
+        4.6,
+        "smug"
        ]
       ]
      }
@@ -855,14 +884,14 @@
      "framing": "high_view",
      "light": "lantern_night",
      "motion": "nervous_sly",
-     "pacing": "steady"
+     "pacing": "slow_burn"
     },
     {
      "camera": "pull_reveal",
      "framing": "high_view",
-     "light": "grey_harbour",
-     "motion": "wide_eyed",
-     "pacing": "steady"
+     "light": "candle_evening",
+     "motion": "nervous_sly",
+     "pacing": "hold_then_go"
     }
    ]
   }
@@ -883,7 +912,7 @@
    "lines": [
     {
      "id": "l1",
-     "text": "An engineer stood by a humming radar tube, and his chocolate bar suddenly melted fast.",
+     "text": "An engineer stood by a humming radar tube, and his chocolate bar melted very fast.",
      "shows": [
       "engineer",
       "radar_tube",
@@ -892,7 +921,7 @@
     },
     {
      "id": "l2",
-     "text": "He felt a sticky mess in his pocket, and he pulled the wrapper out slowly.",
+     "text": "He felt the sticky mess spreading in his pocket, and pulled the wrapper out slowly.",
      "shows": [
       "engineer",
       "chocolate_bar"
@@ -900,7 +929,7 @@
     },
     {
      "id": "l3",
-     "text": "The radar was meant to track distant planes, but it had a strange hidden side.",
+     "text": "The radar tracked distant planes, but it also held a strange, invisible heating power.",
      "shows": [
       "radar_tube",
       "screen"
@@ -908,7 +937,7 @@
     },
     {
      "id": "l4",
-     "text": "He placed a bag of dry popcorn kernels near the tube on a wooden crate.",
+     "text": "So he set a bag of popcorn kernels near the tube on a wooden crate.",
      "shows": [
       "engineer",
       "popcorn_bag",
@@ -917,7 +946,7 @@
     },
     {
      "id": "l5",
-     "text": "The invisible energy waves hit the kernels, and they began to pop very fast.",
+     "text": "The invisible waves hit the kernels, and they jumped and popped in mere seconds.",
      "shows": [
       "popcorn_bag",
       "radar_tube"
@@ -925,7 +954,7 @@
     },
     {
      "id": "l6",
-     "text": "He watched the kernels jump, and he knew he found a new way to cook.",
+     "text": "He watched them burst open, and knew he had found a new way to cook food.",
      "shows": [
       "engineer",
       "popcorn_bag"
@@ -933,7 +962,7 @@
     },
     {
      "id": "l7",
-     "text": "He built a metal box to trap the energy waves inside a very small space.",
+     "text": "He then built a metal box to trap the waves inside a very small space.",
      "shows": [
       "engineer",
       "metal_box"
@@ -941,7 +970,7 @@
     },
     {
      "id": "l8",
-     "text": "It cooked food in seconds, and he showed it to his very busy boss.",
+     "text": "The box cooked food in moments, and he showed it to his busy, doubtful boss.",
      "shows": [
       "metal_box",
       "boss"
@@ -949,7 +978,7 @@
     },
     {
      "id": "l9",
-     "text": "The bosses were skeptical, and they thought it was just a silly, useless toy.",
+     "text": "The boss laughed out loud, and called the machine a silly, useless toy.",
      "shows": [
       "boss",
       "metal_box"
@@ -957,7 +986,7 @@
     },
     {
      "id": "l10",
-     "text": "He put the popcorn bag inside, and it turned into a giant fluffy white snack.",
+     "text": "He placed the popcorn bag inside the box, and it swelled to a giant white cloud.",
      "shows": [
       "popcorn_bag",
       "metal_box"
@@ -965,18 +994,18 @@
     },
     {
      "id": "l11",
-     "text": "The radar tube had created a machine for every kitchen in the wide, busy world.",
+     "text": "That first bag of popcorn proved the real power of the invisible cooking waves.",
      "shows": [
-      "metal_box",
-      "kitchen_counter"
+      "popcorn_bag",
+      "metal_box"
      ]
     },
     {
      "id": "l12",
-     "text": "That first bag of popcorn proved the real power of the invisible, hot energy.",
+     "text": "The radar tube had quietly given every kitchen a machine that cooks in seconds.",
      "shows": [
-      "popcorn_bag",
-      "metal_box"
+      "metal_box",
+      "kitchen_counter"
      ]
     }
    ],
@@ -986,7 +1015,7 @@
    },
    "twist": "l9",
    "payoff": {
-    "line": "l10",
+    "line": "l11",
     "object": "popcorn_bag"
    },
    "models": [
@@ -1032,29 +1061,40 @@
   "writer": "free",
   "plan": {
    "camera": {
-    "id": "track_side",
-    "what": "slides sideways with the object from one person to the other",
+    "id": "crane_up",
+    "what": "starts low and rises over the scene",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 1.42,
-        "z": -0.3
+        "d": 1.12,
+        "h": -0.43,
+        "ty": 0.2
        }
       ],
       [
        0,
        {
-        "d": 1.08,
-        "z": -0.3
+        "d": 0.89,
+        "h": -0.27,
+        "ty": 0.1
+       }
+      ],
+      [
+       0.15,
+       {
+        "d": 0.95,
+        "h": -0.02,
+        "ty": -0.1
        }
       ],
       [
        1,
        {
-        "d": 1.08,
-        "z": 0.3
+        "d": 1.4,
+        "h": 1.26,
+        "ty": -0.2
        }
       ]
      ]
@@ -1064,7 +1104,7 @@
     "id": "wide_close",
     "what": "near with a wide lens: the front grows, lines run",
     "p": {
-     "dist": 2.75,
+     "dist": 2.92,
      "h": 1.65,
      "fov": 66,
      "ty": 0.82,
@@ -1080,57 +1120,58 @@
     }
    },
    "motion": {
-    "id": "stiff_proud",
-    "what": "straight back, chin up, hands on the hips, a tip of the hat",
+    "id": "wide_eyed",
+    "what": "points at the thing, gasps, throws the arms up",
     "p": {
-     "crouch": 0.985,
-     "lean": -0.04,
-     "sway": 0.01,
-     "rate": 0.3,
-     "chin": -0.08,
-     "wait": "hips",
-     "after": "tip_hat",
+     "sway": 0.04,
+     "rate": 0.55,
+     "wait": "point",
+     "after": "arms_up",
      "face": {
       "a": [
        [
         0,
-        "deadpan"
+        "think"
+       ],
+       [
+        1.4,
+        "surprise"
        ],
        [
         3.6,
-        "proud"
+        "laugh"
        ]
       ],
       "b": [
        [
         0,
-        "smug"
+        "surprise"
        ],
        [
-        2.4,
-        "proud"
+        3.4,
+        "grin"
        ],
        [
-        4.6,
-        "smug"
+        4.7,
+        "surprise"
        ]
       ]
      }
     }
    },
    "pacing": {
-    "id": "quick_start",
-    "what": "hands move at once, then time to react",
+    "id": "slow_burn",
+    "what": "a long look before the first move; the camera gathers speed",
     "p": {
-     "camera": "early",
+     "camera": "late",
      "at": [
       0,
-      0.03,
-      0.11,
-      0.33,
-      0.4,
-      0.63,
-      0.71,
+      0.15,
+      0.24,
+      0.5,
+      0.57,
+      0.82,
+      0.9,
       1
      ]
     }
@@ -1139,24 +1180,24 @@
     "curious",
     "playful",
     "hopeful",
-    "tense"
+    "busy"
    ],
    "seed": "microwave",
    "work": "free",
    "by": "model",
    "others": [
     {
-     "camera": "track_side",
+     "camera": "crane_up",
      "framing": "eye_normal",
      "light": "day_kitchen",
      "motion": "merry_bouncy",
      "pacing": "steady"
     },
     {
-     "camera": "crane_up",
+     "camera": "arc_right",
      "framing": "wide_close",
      "light": "day_kitchen",
-     "motion": "weary_heavy",
+     "motion": "calm_sure",
      "pacing": "steady"
     }
    ]
@@ -1166,7 +1207,7 @@
   "slug": "tea-bag",
   "niche": "invention",
   "topic": "the tea merchant who sent samples in little silk bags, and the customers who dropped the whole bag into the pot",
-  "rounds": 1,
+  "rounds": 0,
   "findings": [],
   "script": {
    "lang": "en",
@@ -1307,54 +1348,51 @@
     ]
    }
   },
-  "writer": "free",
+  "writer": "recorded",
   "plan": {
    "camera": {
-    "id": "arc_right",
-    "what": "circles to the right around the two people",
+    "id": "push_in",
+    "what": "pushes in on the hands through the whole film",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 1.38,
-        "az": -10
+        "d": 1.8
        }
       ],
       [
        0,
        {
-        "d": 1.03,
-        "az": -11
+        "d": 1.4
        }
       ],
       [
        1,
        {
-        "d": 1.05,
-        "az": 20
+        "d": 0.87
        }
       ]
      ]
     }
    },
    "framing": {
-    "id": "low_hero",
-    "what": "from waist height looking up: people stand tall against the sky or the roof",
+    "id": "eye_normal",
+    "what": "eye height, normal lens",
     "p": {
-     "dist": 3.7,
-     "h": 0.95,
-     "fov": 50,
-     "ty": 1.1,
-     "az": 4
+     "dist": 4.35,
+     "h": 1.5,
+     "fov": 44,
+     "ty": 0.95,
+     "az": 3
     }
    },
    "light": {
-    "id": "sea_morning",
-    "what": "harbour morning, light water, wide sky",
+    "id": "country_day",
+    "what": "blue sky, green yard, clear sun from the side",
     "p": {
-     "place": "jetty",
-     "state": "sea_day"
+     "place": "barn_yard",
+     "state": "fort_barn"
     }
    },
    "motion": {
@@ -1423,17 +1461,17 @@
    "by": "model",
    "others": [
     {
-     "camera": "crane_up",
+     "camera": "arc_right",
      "framing": "eye_normal",
-     "light": "work_lamp",
-     "motion": "merry_bouncy",
+     "light": "spring_yard",
+     "motion": "calm_sure",
      "pacing": "steady"
     },
     {
-     "camera": "arc_right",
+     "camera": "track_side",
      "framing": "eye_normal",
-     "light": "country_day",
-     "motion": "calm_sure",
+     "light": "sea_morning",
+     "motion": "weary_heavy",
      "pacing": "steady"
     }
    ]

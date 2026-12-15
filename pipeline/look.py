@@ -342,6 +342,15 @@ def shortlist(script: dict | None, seed: int | str, last: list[dict] | None = No
     return picked
 
 
+ANCHOR_VIEW = {"low_hero": "low", "eye_normal": "level", "long_lens": "level"}     # every other framing looks from above
+
+
+def anchor(plan: dict) -> str:
+    """The style anchor of a planned film for `sz_rules.py <ep> look-auto --anchor`: the proven look frame of its light at its camera height."""
+    look = ids(plan)
+    return f"look_frames/{look['light']}.{ANCHOR_VIEW.get(look['framing'], 'high')}.jpg"
+
+
 def _clash(c: dict, lib: dict) -> bool:
     """Options that cannot go together (the library's "never": a 7 m long lens in a 4 m room)."""
     for rule in lib.get("never") or []:
@@ -382,7 +391,8 @@ def brief(plan: dict) -> str:
     """The plan for the maker of the film (step_brief of the look and film steps)."""
     rows = [f"- {ax}: {plan[ax]['id']} ({plan[ax]['what']}) {json.dumps(plan[ax]['p'], ensure_ascii=False)}" for ax in AXES if plan.get(ax)]
     return ("LOOK PLAN OF THIS FILM (look/plan.json, used by lib/look.js; do not swap an option and do not change its numbers. Each has a worked run in "
-            "sz/ours/look_library.json; the hands, staging and quality rules stay exactly as they are):\n" + "\n".join(rows))
+            "sz/ours/look_library.json; the hands, staging and quality rules stay exactly as they are):\n" + "\n".join(rows)
+            + f"\nStyle anchor: sz_rules.py <episode> look-auto --anchor {anchor(plan)}")
 
 
 # ───────────────────────── the novelty gate ─────────────────────────

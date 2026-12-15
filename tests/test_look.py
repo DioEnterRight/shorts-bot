@@ -35,7 +35,7 @@ def test_the_library_gives_every_category_real_choices():
     for ax in look.AXES:
         for o, v in lib[ax].items():
             assert v["what"] and v["from"] and v["p"] and set(v["moods"]) <= set(look.MOODS), (ax, o)
-            assert v["worked"]["stagecheck"] == "pass --strict" and v["worked"]["look"][ax] == o, (ax, o)   # every option has a worked run that passed the hand rules of free work
+            assert v["worked"]["checks"].startswith("stagecheck --strict") and v["worked"]["look"][ax] == o, (ax, o)   # every option has a worked run that passed the hand rules of free work
         for niche in NICHES:
             got = lib["categories"][niche][ax]
             assert len(got) >= 4 - (ax == "pacing") and set(got) <= set(lib[ax]), (niche, ax)
@@ -239,3 +239,12 @@ def test_the_plan_is_in_the_film_briefs_only():
     for lang in ("en", "hi"):
         for step in director.ORDER:
             assert len(director.step_brief(step, lang, claude=False, plan=plan)) <= 40000
+
+
+def test_every_planned_film_has_a_proven_look_frame():
+    lib = look.library()
+    for light in lib["light"]:
+        for framing in lib["framing"]:
+            plan = {"camera": {"id": "push_in"}, "framing": {"id": framing}, "light": {"id": light}, "motion": {"id": "calm_sure"}, "pacing": {"id": "steady"}}
+            if not look._clash(look.ids(plan), lib):
+                assert (ROOT / "sz" / "ours" / look.anchor(plan)).is_file(), look.anchor(plan)
