@@ -1,0 +1,20 @@
+// cast/cast_in.js (Cons & Coins): the channel's Indian characters on the Segment Zero rig (cast/figure.js), one file per costume, collected in CAST_IN (also the default export).
+// Usage as for the pack cast: R6.make(ctx, CAST_IN.saree); expressions: R6.expr(exOf(CAST_IN.saree, 'calm', R6.EX)). Every def names the pack character it was copied from in `from`.
+// Loose cloth (pallu, dupatta, muffler, gamcha, turban tail) sways by itself; a film adds S.wind (0-1) when the figure runs or the wind blows.
+// The rules they follow and how each was checked: sz/ours/CHARACTER_STANDARD.md. Proof per character: sz/ours/cast/proof/<id>/. Hand props: cast/in_props.js.
+import { exOf } from './costumes.js';
+import { KURTA } from './in_kurta.js';
+import { SAREE } from './in_saree.js';
+import { POLICE } from './in_police.js';
+import { CHAIWALA } from './in_chaiwala.js';
+import { AUTO_DRIVER } from './in_auto.js';
+import { DHOTI } from './in_dhoti.js';
+import { SHERWANI } from './in_sherwani.js';
+import { COLLEGIAN } from './in_collegian.js';
+import { KURTI } from './in_kurti.js';
+import { UNCLE } from './in_uncle.js';
+import { CRICKET_KID } from './in_cricket.js';
+export { exOf };
+export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE, cricket_kid: CRICKET_KID };
+export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani'], work: ['police', 'chaiwala', 'auto_driver'], casual: ['collegian', 'kurti', 'uncle', 'cricket_kid'] };
+export default CAST_IN;

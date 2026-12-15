@@ -1,0 +1,113 @@
+# Character standard: new people on the Segment Zero rig
+
+How the pack builds its characters, why they look good, and what every character of ours must hold to. Written on 2026-12-15 from the
+pack's code and from renders of its cast (`cast/figure.js`, `costumes.js`, `costumes_civil.js`, `costumes_military.js`: 87 characters measured by
+`sz/ours/tools/cast_lint.mjs --table`). The pack's own words: `sz-visual/references/characters.md`, `sz-niche/references/character-style.md`.
+
+Ours live in `sz/ours/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
+
+## 1. The rig never changes
+
+`cast/figure.js` is driven, never edited or copied: a 3D skeleton in metres, redrawn every frame as a flat 2D puppet on a card that writes depth and
+takes the sun's shadow. A character is a **def**: numbers and drawing functions the rig calls. What stays the same for everyone:
+
+| part | value | why it works |
+|---|---|---|
+| head | a circle, radius .26-.27 m, the same for every adult and child | the face is a third of the figure: it reads on a phone |
+| outline | `wOut` .03 m, ink `#1d1722`, on head, body, hands, shoes, headwear | one bold line ties any costume to the same world |
+| limbs | `wLimb` .034 m, one dark stroke, no outline of its own | thin dark lines make the colour blocks pop |
+| face | frontal, slides with the turn; half-closed lids, one brow line, small mouth | deadpan is the pack's charm; the costume carries the role |
+| light | shade on the side away from the sun, a cream rim toward it | the flat puppet sits in the 3D light |
+
+## 2. Proportions: inside the pack's range
+
+A new def starts as a copy of the closest pack def (its name goes in `from`). Every measure stays between the pack's smallest and largest:
+
+| measure | pack range | typical | pack examples |
+|---|---|---|---|
+| height without hat | 1.41-2.11 m | 1.77 | KID, FIREMAN |
+| heads high | 2.7-4.1 | 3.4 | KID, FIREMAN |
+| hem over the ground | .39-.68 m | .60 | OLD (short legs), GUARD |
+| torso `TL` | .42-.90 m | .58 | KID, FIREMAN |
+| thigh, shin | .24-.39 m | .35 | OLD, GUARD |
+| arm (upper + fore) | .47-.70 m | .59 | KID, FIREMAN |
+| body width | .32-.74 m | .50 | WORKER_SMALL, FIREMAN |
+| `flare` (hem / chest) | .96-1.35 | 1.02 | GUARD, LADY_FLOWERS (skirt) |
+
+**Long clothes** (kurta, sherwani, saree) are the pack's way too: a longer torso on shorter legs (OLD .66 on .24), never a lower hem drawn past the body.
+**Build is character:** slim bell (HERO), egg (`wp: egg(m, top)`, FIREMAN, COOK), barrel (CAPTAIN), bowed legs (OLD `bow`).
+
+## 3. What makes the pack's costumes good (copy this)
+
+1. **Two or three big colour areas** that split the body (GRANNY: purple knit, grey skirt), each with one darker line where they meet.
+2. **One pattern, large** (DRIVER_WOMAN's dots, HERO's check). Fine texture only as hairlines at 10-30 % strength: it fades at phone size.
+3. **One strong trait** readable in silhouette: HERO's cap and compass, GUARD's shako, ENGINEER_SCARF's orange scarf. Ours: the turban, the bun with
+   jasmine, the keys on the belt, the bat on the back. One, not five.
+4. **Layers**: a collar over a shirt over a waistcoat, straps over a jacket. Each layer has an ink edge and one highlight colour.
+5. **Pieces are placed by angle** on the body cylinder (`phi`, `v`), so they slide round as the figure turns. The back is dressed too: a seam, a bow, a bag.
+6. **Small metal**: buttons, buckles, a watch chain, with a light dot. Real size (R8), never a big badge.
+7. **Headwear and hair break the circle** of the head: without them two characters look the same at 100 px.
+
+## 4. Ours: Indian people as they are today
+
+- **Skin**: `TONE` in `in_kit.js` (wheat, almond, brown, deep). The rig's head shade is a lavender made for white, so `inTone()` paints the same shade in the
+  tone's own colour. The ink must keep 3.5 : 1 on the tone. Hands are the rig's five-finger glove in skin colour; its cuff is the sleeve end, the bangles
+  or a bracelet. Sandals are the rig's boot in skin colour with the straps as laces.
+- **Legs stay dark.** A limb has no outline, so a white pyjama or dhoti leg disappears on a light floor: show it on the body, and colour the leg
+  with a dark version (`legCol`, as the pack's guards' navy trousers).
+- **What people wear and carry**, traditional, at work and casual. Most people in India wear casuals, so casual is the default for anyone whose
+  job, age or occasion does not ask for something else.
+- **Loose cloth** (pallu, dupatta, gamcha, muffler, turban tail): what lies on the body is painted on it (`area`, `edge`); the free end is `flowEnd` /
+  `turbanTail` in `def.extra`. It hangs past the body's edge from the side, sways with time, and lifts with `S.wind` (0-1).
+- **No** deity faces, caricature, brands, lettering, state emblem or force insignia, religious or caste marks. A bindi, a wedding turban and a pallu are
+  clothes. A police badge is a plain round cockade. Faces are the pack's calm faces with a moustache, a beard or glasses: no accent on a feature.
+- **Vary** tone, age, build and hair across a scene; tone never follows the role.
+
+## 5. The cast
+
+| id | who | copied from | strong trait | worn and carried |
+|---|---|---|---|---|
+| `kurta` | young man, kurta-pyjama | ENGINEER | folded handkerchief | buttoned waistcoat, side slits, embroidered hem |
+| `saree` | woman, silk saree | NURSE | bun with jasmine | pallu (flows), jhumkas, necklace, bangles |
+| `police` | officer in khaki | COMMANDER | whistle cord | peaked cap, belt, shoulder boards, name plate |
+| `chaiwala` | tea seller | COOK_CAMP | gamcha on the shoulder (flows) | apron, check lungi, sandals |
+| `auto_driver` | auto-rickshaw driver | DRIVER_GREEN | ring of keys on the belt | khaki shirt over a tee, neck handkerchief, sunglasses |
+| `dhoti` | village elder | OLD | wound dotted turban with a tail (flows) | shawl, pleated dhoti, jutti |
+| `sherwani` | bridegroom | SHOWMAN | safa with brooch, plume and tail (flows) | stole, pearls, gold buttons |
+| `collegian` | student, **casual** | CYCLIST | earphones round the neck | open check shirt over a tee, jeans, backpack, sneakers |
+| `kurti` | young woman, **casual** | SHOPPER | yellow dupatta (flows) | printed kurti, jeans, sling bag, studs |
+| `uncle` | middle-aged man, **casual** | CASHIER | ring of house keys | sweater over a shirt, muffler (flows), pen, glasses |
+| `cricket_kid` | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
+
+Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x real size): `tiffin`, `kettle`, `chai_rack`, `jhola`.
+
+## 6. The checks: rough, mid, final
+
+`python sz/ours/tools/cast_lib.py <step> <id>`; every image set is a round, at most 5 rounds, then the character is logged as not saved with the reason.
+
+| stage | images | machine rows | the judge answers |
+|---|---|---|---|
+| lint | none | proportions, rig widths, skin contrast, limbs, hands, shoes, no lettering, nothing random | |
+| rough | five views; the pack character beside ours at three angles; eight walk phases; six faces | lint | same cast? readable? respectful? nothing floats or jumps? |
+| mid | `tests/cast_fixture`: takes a prop, walks 1.1 m, sets it down, in the pack's kitchen | `stagecheck` (the 1f3 hand rules) | every grip crop in one word; the walk; the light |
+| final | full final settings: side by side, the scene, phone size | a grip run that passes | as good as the pack character beside it? what is weaker? |
+
+The judge is the director's (`pipeline.director.judge`, sight check, hands answers), shown the pack's own cast as the style reference. Before each call the
+builder opens every sheet and crop at full size and writes the defects in `proof/<id>/rounds.md`. A verdict is stamped with the hash of the costume and the
+kit: a changed file needs the final stage again (`cast_lib.py status` shows it).
+
+## 7. Known traps (each cost a round)
+
+- The body profile pinches to a point at `v` = 0 and 1: a shape drawn to `v` = 1 (or 0) collapses to the neck (or the hem's middle). `area()` follows the contour;
+  polygons stop at .03 and .98.
+- `B.poly` across the silhouette draws its hidden points too: stray diagonals at 3/4. Use `area` / `edge` / `slit` for anything wider than .5 rad.
+- Cloth that fades in with the turn looks like a ghost. It grows out of the body's edge instead, or is not there.
+- A white hem band with a centre crease reads as underwear; a white moustache over the mouth reads as a grin (keep it above, `mouthY` lower).
+- Round dark tufts at the ears of a bald man read as headphones: flat side hair inside the head circle.
+- `hairCol` paints the whole back of the head over `def.hair`: set it to `null` when the back has its own drawing.
+- The fixture's crates are as high as the figure's reach asks for; a short figure never stretches an arm (R1).
+
+## 8. In a film
+
+`node ../ours/tools/add-ours.mjs <slug>` copies the cast into `episodes/<slug>/cast/`. Then `import { CAST_IN, exOf } from './cast/cast_in.js'` and
+`R6.make(ctx, CAST_IN.saree)`, as for any pack character. A short stride is part of some defs (`stride`, `amp`: pass them to `R6.walk`).
