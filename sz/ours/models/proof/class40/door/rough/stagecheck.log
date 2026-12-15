@@ -2,4 +2,5 @@ stagecheck: 1 figures, 13 objects, 86 frames at 10 fps ....
 places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
 declared exceptions:
   air: stoker 0–9 · climbs the cab steps by the grab rails, then sits at the desk
-STAGECHECK: pass (no findings)
+FAIL hand-in-surface    7.4 s  stoker R: the palm sinks into brake lever 1 knob (its centre 6 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface) (7.40–8.50 s)
+STAGECHECK: FAIL (hand-in-surface 1)

@@ -2,9 +2,9 @@
  "id": "class40",
  "stage": "rough",
  "module_sha": "580c8a7e701ed7f1",
- "film_sha": "2c9b5b9466cc118d",
+ "film_sha": "95ae6b9b5777b6f4",
  "opencheck": true,
- "stagecheck": true,
+ "stagecheck": false,
  "files": [
   "t0.20.jpg",
   "t1.40.jpg",

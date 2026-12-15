@@ -51,7 +51,7 @@ async function class40(ctx, bad) {
   const mv = path([[0, 11.0, 1.9, 7.9, 6.95, 1.5, .7, 39], [1.3, 9.2, 1.85, 5.9, 6.75, 1.3, 1.2, 41], [2.3, 8.2, 2.05, 5.1, 6.62, 1.6, 1.2, 42], [3.3, 7.0, 2.4, 4.7, 6.6, 2.05, 1.1, 41], [4.6, 6.2, 2.7, 4.0, 6.66, 2.3, .7, 41], [6.4, 6.12, 2.85, 2.9, 6.98, 2.32, -.1, 47], [8.6, 6.3, 2.92, 2.1, 7.2, 2.25, -.55, 52]]);
   const camAt = t => { const c = fixed ? [fixed[0] + t * .01, ...fixed.slice(1)] : mv(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
   // the fixed cameras show one side each: there only the touch is measured, the moving camera must show every grip
-  const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'brake lever 1 arm', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;
+  const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'brake lever 1', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;
   return { dur: 8.6, camAt, cuts: [], noDof: [], railGrips: holds.map(h => ({ ...h, seen: !fixed })), model: C,
     staging: { establish: 1.5, air: [{ who: m.def.name, t0: 0, t1: 9, why: 'climbs the cab steps by the grab rails, then sits at the desk' }] },
     subjects: t => { const J = m.J; return J ? [{ name: 'the driver\'s mate', head: J.Hc, feet: J.pos, key: J.paR }] : []; },

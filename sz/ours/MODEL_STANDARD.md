@@ -92,12 +92,16 @@ Two-handed things therefore get one hand on a thin part and one under the belly 
 ## 7. The door-open test
 
 ```
-python sz/ours/tools/model_lib.py open <id>            # opencheck.mjs: every row above, on every opening
-python -m pipeline.director door <id> rough|mid|final  # the same, plus a short film of it opening, judged at each stage
+python sz/ours/tools/model_lib.py open <id>                   # opencheck.mjs: every row above, on every opening
+python sz/ours/tools/model_lib.py beside <id>                 # the pack's closest model beside ours
+python sz/ours/tools/model_lib.py door <id> rough|mid|final   # the evidence of one stage: opencheck, stagecheck, the pictures
+python -m pipeline.director door <id> rough|mid|final         # the director's check of that stage
 ```
 - `sz/ours/tools/opencheck.mjs` measures with rays, so it needs no render; `--plant empty|centre|gap|stuck` breaks the model on
   purpose and must fail (`inside`, `pivot`, `shut`, `moves`).
 - The film is `sz/ours/tests/door_test/film.js`: **rough** = stills at half size and the staging check, **mid** = full-size stills
   and a strip of the opening, **final** = the rendered film itself. Each stage needs the one before it, on the same model.
 - The judge sees our frames beside the pack's own closest module and answers whether ours looks as good, not only whether it works.
+- In a film with a figure (the Class 40's climb) every grip crop is judged and any note about a hand blocks; the lamp and the bag open by
+  themselves there, their hands are judged on the stage fixture (`model_lib.py hands`).
 - A model with `opens` is saved only with the test passed on its current file (`director.model_rows`, row `opens`).

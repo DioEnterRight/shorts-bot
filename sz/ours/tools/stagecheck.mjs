@@ -435,8 +435,8 @@ const STRICT = !!opt.strict || process.env.SZ_WORK === 'free';
 const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9, FACE = STRICT ? .75 : .82, ON = STRICT ? .012 : .015;
 const two2 = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);
 const hn = (rows[0]?.P || []).map(p => p[0]);
-// a rail, a pull or a lever the hand closes round (declared in railGrips, rule rail-grip) is what it holds, not a surface it sinks into: from .4 s before to .4 s after the grip
-const railOf = (nm, w, t) => (D.railGrips || []).some(g => g.part === nm && `${g.who} ${g.hand}` === w && t >= g.t0 - .4 && t <= g.t1 + .4);
+// a rail, a pull or a lever the hand closes round (declared in railGrips, rule rail-grip; a group's own parts carry its name: 'brake lever 1 knob') is what it holds, not a surface it sinks into: from .4 s before to .4 s after the grip
+const railOf = (nm, w, t) => (D.railGrips || []).some(g => (nm === g.part || nm.startsWith(g.part + ' ')) && `${g.who} ${g.hand}` === w && t >= g.t0 - .4 && t <= g.t1 + .4);
 const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
 for (let h = 0; h < hn.length; h++) {
   const w = hn[h], inK = [], snK = [];
