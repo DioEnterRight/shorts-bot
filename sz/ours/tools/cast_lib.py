@@ -129,8 +129,8 @@ def files_sha(cid: str, stage: str) -> str:
 
 
 def passed(cid: str, stage: str, v: dict | None) -> int:
-    """The last round in which the director passed this stage for the costume as it is now (0 = never). A later round on the same costume with another
-    fixture is a recheck: its remarks stay in the record and `status` shows them, but they do not undo the pass of an unchanged costume."""
+    """The last round in which the director passed this stage for the costume as it is now (0 = never). A later "fix" on the same costume does not undo
+    that pass here, so `status` prints the newest verdict of every stage next to it: read both columns."""
     good = {files_sha(cid, stage), files_sha(cid, "rough")}   # (verdicts up to 2026-12-15 carry the costume's stamp alone)
     return max([x["round"] for x in [*(v or {}).get("history", []), *([v] if v else [])] if x["verdict"] == "pass" and x["sha"] in good], default=0)
 
@@ -303,14 +303,15 @@ def prop_judge(name: str) -> dict:
 
 def status() -> int:
     data = lint([])
-    print(f"\n{'character':<14}{'from':<16}{'rough':<10}{'mid':<26}{'final':<26}accepted")
+    print(f"\n{'character':<14}{'from':<16}{'rough':<10}{'mid':<26}{'final':<26}{'passed once':<13}newest verdicts")
     bad = 0
     for cid, info in data["cast"].items():
         v = [director.load_json(PROOF / cid / f"director_{s}.json") for s in STAGES]
         ok = [passed(cid, s, x) for x, s in zip(v, STAGES, strict=True)]
         cell = ["-" if not x else f"pass r{n}" + (f", recheck {x['verdict']} r{x['round']}" if n != x["round"] else "") if n else f"{x['verdict']} r{x['round']}" for x, n in zip(v, ok, strict=True)]
+        late = [s for x, s in zip(v, STAGES, strict=True) if (x or {}).get("verdict") != "pass"]
         bad |= not all(ok)
-        print(f"{cid:<14}{info['from']:<16}{cell[0]:<10}{cell[1]:<26}{cell[2]:<26}{'yes' if all(ok) else 'NO'}")
+        print(f"{cid:<14}{info['from']:<16}{cell[0]:<10}{cell[1]:<26}{cell[2]:<26}{'yes' if all(ok) else 'NO':<13}{'all pass' if not late else 'fix: ' + ', '.join(late)}")
     for d in sorted((PROOF / "props").glob("*/director_mid.json")):
         x = director.load_json(d)
         cur = x["sha"] == bytes_sha(CAST / "in_props.js", *FIXTURE)

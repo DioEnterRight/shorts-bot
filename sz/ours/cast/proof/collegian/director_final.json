@@ -1,103 +1,43 @@
 {
  "id": "collegian",
  "stage": "final",
- "round": 4,
+ "round": 5,
  "sha": "0a61c6bc0589dada",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The backpack reads as a navy vest",
-   "where": "cast/in_collegian.js, backpack colour and shape",
-   "fix": "Use a grey pack body, with straps and a visible pack silhouette from 3/4. Keep it distinct from the shirt."
-  },
-  {
-   "kind": "judge",
-   "what": "Earphones and white tee are lost in the scene views",
-   "where": "cast/in_collegian.js, torso and shirt-open logic at 3/4 view",
-   "fix": "Keep the shirt open on the camera side at 3/4. Make the cord and earbuds readable on the white tee at phone size."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
-   "where": "scene stills, all 3 frames",
-   "fix": "Show the pack as grey with visible straps over the shoulders and a pack edge or top behind the shoulder at 3/4. Match the grey of the back view."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-front). On the front card the white cord on the white tee also barely reads at phone size.",
-   "where": "scene stills, all 3 frames; phone still",
-   "fix": "Make the earphones readable from 3/4 and at phone size. Keep the tee opening and the cord on the camera-facing side, or make the cord longer and thicker with a dark outline. Add a visible dark earbud or Y-split at the chest, or a contrasting cord, so it reads on the white tee."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "2cc964af49c6bf35",
-  "sight": "8965",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "98ba7930167ad04e",
+  "sight": "8398",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Line, outline weight, colour and charm match the pack figure beside it: same head and body shape, same smug half-lid face, same limbs. Weaker points: (a) in the scene stills the grey backpack reads as a navy vest, with two dark panels either side of the torso and no pack shape; (b) the white-tee and earphone cue from the front card is lost in the scene; (c) in the back view the plaid shows only as a strip at the left edge, so the figure looks lopsided next to the symmetric pack figure. The wrist cuffs are drawn as light stitched cuffs rather than plain steel bands (note only).",
-   "2": "Partly. Face: yes. The curly black hair, almond skin, stubble dots and half-lid smirk read at once, even in the small phone crop. Costume: the red plaid reads at once. The earphones, the one strong trait, do not. On the front card the thin white cord on the white tee is barely visible at that size. In all three scene frames and the phone image the torso is a solid plaid with no white tee and no cord, so he reads as a plaid shirt with a dark vest, not a student with a backpack and earphones.",
-   "3": "No flicker or temporal fault can be judged from stills. Edges: clean outlines, no holes or clipping seen. The black patch on the left cheek, in the side card and the middle scene frame, reads as an eyepatch or shadow over the eye region rather than hair. The pack figure has the same patch in yellow, so it follows the rig, but on black hair it is a stronger read. The fist on the can's bail looks sound: no gap, no clip. The can in the last frame sits on the crate top, not inside it. Hands could not be graded per grip because no grip crops were supplied."
+   "1": "Ours matches the pack character next to it in line weight, outline, flat colour, eye and mouth style and proportions. It is slightly richer, with plaid, stubble, blush and curly hair. Nothing is weaker. The only difference is the shoes: the pack's are plain white boots, ours are white sneakers with red lacing. That matches the facts. The facts are all present: open red check over white tee, jeans, grey backpack, white earphone cord on the chest, grey steel cuffs on both wrists, curly hair, stubble, almond skin, no logo.",
+   "2": "Yes. At phone size the curly black hair, red check shirt and grey-blue pack straps read at once. The face reads as a calm, heavy-lidded smirk. The white earphone cord and the tee are small at that size, but the red check carries the costume. In the scene frames the backpack reads a little like a navy vest or outline, because it is darker and bluer than the grey in the turnaround. That is a note only.",
+   "3": "No real faults. Small notes: (a) in the middle scene frame a small stray hair tuft or kink sticks out at the right of the hair; (b) in the right scene frame a sliver of leg or shoe peeks out beside the box edge; (c) the pack in the scene is drawn darker and bluer than the turnaround's grey. None of these is blocking."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "scene stills, all 3 frames; phone still",
-    "what": "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-front). On the front card the white cord on the white tee also barely reads at phone size.",
-    "fix": "Make the earphones readable from 3/4 and at phone size. Keep the tee opening and the cord on the camera-facing side, or make the cord longer and thicker with a dark outline. Add a visible dark earbud or Y-split at the chest, or a contrasting cord, so it reads on the white tee."
-   },
-   {
-    "severity": "blocking",
-    "time": "scene stills, all 3 frames",
-    "what": "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
-    "fix": "Show the pack as grey with visible straps over the shoulders and a pack edge or top behind the shoulder at 3/4. Match the grey of the back view."
+    "severity": "note",
+    "time": "scene frame 2",
+    "what": "A small stray kink in the hair outline on the right side reads as a slight edge glitch.",
+    "fix": "Optional: smooth that curl in the hair silhouette."
    },
    {
     "severity": "note",
-    "time": "back view",
-    "what": "The plaid shows only as a strip at the left edge. The backpack looks pushed to one side, unlike the symmetric pack figure.",
-    "fix": "Centre the pack, or show plaid on both sides."
+    "time": "scene frame 3",
+    "what": "A sliver of leg or foot shows at the lower left of the box, where the figure stands behind it.",
+    "fix": "Optional: hide it or step the figure clear of the box."
    },
    {
     "severity": "note",
-    "time": "side view and middle scene frame",
-    "what": "The black side-hair patch on the cheek reads as an eyepatch.",
-    "fix": "Shorten it or give it a visible hair edge or an ear."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The wrist cuffs read as stitched fabric, not plain steel bands. The red sneaker laces are unsourced. The back of the head is solid black with no interior line.",
-    "fix": "Optional: give the cuffs a metallic highlight. Treat the laces as an [A] choice. Add one curl line on the back of the head."
+    "time": "scene frames",
+    "what": "The backpack reads blue-navy in the scene lighting against grey in the turnaround.",
+    "fix": "Optional: lift the grey a little in the scene so it reads as grey."
    }
   ],
-  "fixes": [
-   {
-    "what": "Earphones and white tee are lost in the scene views",
-    "where": "cast/in_collegian.js, torso and shirt-open logic at 3/4 view",
-    "fix": "Keep the shirt open on the camera side at 3/4. Make the cord and earbuds readable on the white tee at phone size."
-   },
-   {
-    "what": "The backpack reads as a navy vest",
-    "where": "cast/in_collegian.js, backpack colour and shape",
-    "fix": "Use a grey pack body, with straps and a visible pack silhouette from 3/4. Keep it distinct from the shirt."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-front). On the front card the white cord on the white tee also barely reads at phone size.",
-    "where": "scene stills, all 3 frames; phone still",
-    "fix": "Make the earphones readable from 3/4 and at phone size. Keep the tee opening and the cord on the camera-facing side, or make the cord longer and thicker with a dark outline. Add a visible dark earbud or Y-split at the chest, or a contrasting cord, so it reads on the white tee."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
-    "where": "scene stills, all 3 frames",
-    "fix": "Show the pack as grey with visible straps over the shoulders and a pack edge or top behind the shoulder at 3/4. Match the grey of the back view."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -129,6 +69,17 @@
    "sha": "73e4611de643e6ea",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "0a61c6bc0589dada",
+   "verdict": "fix",
+   "fixes": [
+    "The backpack reads as a navy vest",
+    "Earphones and white tee are lost in the scene views",
+    "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
+    "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-fron"
+   ]
   }
  ]
 }

@@ -96,8 +96,8 @@ Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x r
 
 The judge is the director's (`pipeline.director.judge`, sight check, hands answers), shown the pack's own cast as the style reference. Before each call the
 builder opens every sheet and crop at full size and writes the defects in `proof/<id>/rounds.md`. A verdict is stamped with the hash of the costume and the
-kit, for mid and final also of the fixture. A changed costume needs its stages again; when only the fixture changed, a later round is a recheck: `cast_lib.py status`
-shows its verdict next to the pass. A character with a hand prop of its own is filmed with it: `final chaiwala --prop kettle`.
+kit, for mid and final also of the fixture. A changed costume needs its stages again. A pass of an unchanged costume is kept when a later
+round says fix ("passed once"); `cast_lib.py status` prints the newest verdict beside it, and a report names both. Judge full-size renders: shrink the proof images after the verdict. A character with a hand prop of its own is filmed with it: `final chaiwala --prop kettle`.
 
 ## 7. Known traps (each cost a round)
 
