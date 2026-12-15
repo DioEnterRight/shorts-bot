@@ -204,11 +204,13 @@ def plan(ticket, counts_by_film, index=None, census=None):
             reuse, todo, spot = plan_reuse(rows, index, fps[brand], seed=r.get("seed", 0))
             reuse_out[r["label"]] = {"reuse": reuse, "spot": spot}
         budget = r.get("budget") or shard_budget(r["arm"], target_h=r.get("target_h"))
+        if r.get("jump") and not (r.get("single") and not r.get("cache")):
+            raise ValueError(f"{r['label']}: jump needs single (the run without a gap and the restarts are one job) and no cache")
         groups = [sorted(todo)] if r.get("single") and todo else plan_shards(todo, counts, budget)   # single: one job (bake-off arms)
         for i, sh in enumerate(groups):
             shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
-                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")),
+                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")), "jump": r.get("jump", ""),
                            "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or [], "nofp": bool(r.get("nofp"))})
         if spot:
             shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],

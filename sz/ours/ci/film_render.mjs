@@ -185,6 +185,7 @@ if (opt.census || opt.count) {
 const OUT = path.resolve(opt.out); await mkdir(OUT, { recursive: true });
 const deadline = opt.deadline ? +opt.deadline * 1000 : Infinity, limitMs = +(opt.limit || 7200) * 1000;
 const done = new Set(existsSync(path.join(OUT, 'manifest.jsonl')) ? readFileSync(path.join(OUT, 'manifest.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).frame) : []);
+const resumed = done.size > 0;
 const engineV = (() => { try { return readFileSync(path.join(ROOT, 'engine', 'VERSION'), 'utf8').trim(); } catch { return null; } })();
 const HISTORY = 'replay-1';
 const shard = { history: opt.load === 'prev' ? 'prev' : HISTORY, nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
@@ -307,7 +308,23 @@ if (opt.repeat) {   // determinism: the same frames in a second page load
   shard.repeat = again.map(r => { const a = rows.find(x => x.frame === r.frame); return { frame: r.frame, raw_equal: !!a && a.raw_sha === r.raw_sha, key_equal: !!a && a.key === r.key, jpg_equal: !!a && a.jpg_sha === r.jpg_sha }; });
   console.log('repeat: ' + JSON.stringify(shard.repeat));
 }
+// mid-film starts: every range again from a fresh page, as a farm part starting there would draw it. Only a run drawn in
+// one go by this job is a reference; a stopped or resumed one has gaps of its own, so then nothing is compared
+let jumpBad = 0;
+if (opt.jump) {
+  shard.jump = { compared: 0, equal: 0, not_compared: null, frames: [] };
+  if (resumed) shard.jump.not_compared = 'this shard was resumed';
+  else if (shard.stopped) shard.jump.not_compared = `the run stopped: ${shard.stopped}`;
+  else for (const part of String(opt.jump).split(',')) for (const r of await renderPass(parseFrames(part, N), 'jump')) {
+    const a = rows.find(x => x.frame === r.frame);
+    if (a) { shard.jump.compared++; if (a.raw_sha === r.raw_sha && a.key === r.key) shard.jump.equal++; }
+    shard.jump.frames.push({ part, frame: r.frame, raw_equal: a ? a.raw_sha === r.raw_sha : null, key_equal: a ? a.key === r.key : null, raw: r.raw_sha, raw_full_run: a?.raw_sha ?? null });
+  }
+  const want = String(opt.jump).split(',').flatMap(p => parseFrames(p, N)).length;
+  jumpBad = shard.jump.compared !== want || shard.jump.equal !== want ? 1 : 0;
+  console.log(`jump: ${shard.jump.equal}/${want} frames byte-equal to the run without a gap${shard.jump.not_compared ? ' (not compared: ' + shard.jump.not_compared + ')' : ''}`);
+}
 shard.done = frames.filter(f => done.has(f)).length; shard.missing = frames.filter(f => !done.has(f)); shard.ended = new Date().toISOString();
 await saveShard();
 console.log(`shard: ${shard.done}/${frames.length} frames on ${shard.renderer}${shard.stopped ? ' (stopped: ' + shard.stopped + ')' : ''}`);
-server.close(); process.exit(laneStop ? 10 : 0);   // 10: gave way, the job shows failed and "re-run failed jobs" draws the rest
+server.close(); process.exit(laneStop ? 10 : jumpBad);   // 10: gave way, the job shows failed and "re-run failed jobs" draws the rest

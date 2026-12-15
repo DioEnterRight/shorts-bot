@@ -234,3 +234,14 @@ def test_frames_of_another_history_rule_are_never_reused(tmp_path):
     assert len(idx) == 1 and "lavapipe" in rfps
     assert gr.fetch_index("o/r", tmp_path / "old", runner=fake(None)) == ({}, {})   # a shard stored before the rule
     assert gr.fetch_index("o/r", tmp_path / "prev", runner=fake("prev")) == ({}, {})
+
+
+def test_jump_needs_one_job_without_the_cache():
+    """the run without a gap and its mid-film restarts must be one job, or there is nothing to compare with"""
+    r = {"label": "h", "film": "f", "arm": "lavapipe", "frames": "0-99", "jump": "64-90", "single": True}
+    counts = {"f": [6] * 100}
+    sh = gr.plan({"renders": [r]}, counts)["shards"]
+    assert len(sh) == 1 and sh[0]["jump"] == "64-90"
+    for bad in ({"single": False}, {"cache": True}):
+        with pytest.raises(ValueError, match="jump"):
+            gr.plan({"renders": [{**r, **bad}]}, counts)

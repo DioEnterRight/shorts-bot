@@ -161,6 +161,7 @@ jobs:
           DL=$(( JOB_START + 345 * 60 ))
           if [ -n "${{ matrix.shard.deadline_min }}" ]; then DL=$(( JOB_START + ${{ matrix.shard.deadline_min || 0 }} * 60 )); fi
           extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.nofp }}" = true ] && extra="$extra --nofp"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
+          [ -n "${{ matrix.shard.jump }}" ] && extra="$extra --jump ${{ matrix.shard.jump }}"   # frame ranges, no spaces
           node ../ours/ci/film_render.mjs "$page" --backend "${{ matrix.shard.backend }}" --arm "${{ matrix.shard.arm }}" --label "${{ matrix.shard.label }}" \
             --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" --lane "${{ strategy.job-index }}" $extra
       - name: Shard manifest

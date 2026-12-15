@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: ${{ inputs.renderer == 'blender' && 170 || 60 }}   # Blender: dump + EEVEE + final pass (~85 min for 120 frames)
     strategy:
       fail-fast: false
-      max-parallel: 8   # = RENDER_CAP (pipeline/github_render.py): renders never take more of the account's 20 slots, so Post, Make and the tickers always start at once (prompt 1e3)
+      max-parallel: 8   # renders never take more of the account's 20 slots, so Post, Make and the tickers start at once (1e3; the Segment Zero renders share this number)
       matrix:
         range: ${{ fromJSON(inputs.ranges) }}
     env:
