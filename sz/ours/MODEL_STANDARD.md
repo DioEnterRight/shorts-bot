@@ -4,14 +4,29 @@ Every model in `sz/ours/props/` is built to this. The method (brief, rounds, jud
 **what a finished model is**. Each rule was read off the pack's own modules (named in brackets; paths under
 `sz/pack/plugin/skills/sz-visual/engine/`) and each ends with the check that enforces it. Written 2026-12-15.
 
-Order of work: start with the parts a script would open or look into, then the rest.
+## 0. The hard rule: the whole model (owner, 15 December 2026)
+
+**Every model is built whole, as Segment Zero builds its own: never one room, never a shell.** It wins over every line below.
+
+1. **Every section has a whole inside.** A vehicle or a house is listed section by section (`sections`): each cab, the engine room, each
+   nose, each store. A figure or a camera can go into each one and finds walls, floor, ceiling, its own light and at least six things.
+2. **Everything a script could use works.** Each door, hatch, lid, window that opens on the real thing, panel, wheel, lever, knob and valve is
+   its own group and turns, slides or lifts on its real pivot (`opens`). "Fixed" is allowed only for what is fixed on the real object
+   (a windscreen, a riveted plate), and the module says so with the reason (`fixed: { name: why }`).
+3. **No fake flat face.** A door, window, grille or dial is never a picture or a plane laid on a solid: it has a hole, a depth, two sides.
+   What is paint or paper on the real thing (a number, a notice, a dial's card) may be flat and is listed (`drawn: { name: what }`).
+4. **The full-model test** (§7) runs on every model before it is saved: the camera goes through every section, every opening part is
+   opened in view, and the director judges it at rough, mid and final: no empty shell, no gap, no fake flat face.
+
+Order of work: start with the parts a script would open or look into, then the rest. All of it before the model is saved.
 
 ## 1. Insides
 
-1. **What opens has an inside; what never opens is a closed solid.** The boxcar's sheathing is one skin and its lining a second
+1. **Two skins, and an inside between every wall.** The boxcar's sheathing is one skin and its lining a second
    one 7 cm in, with a floor and a roof underside (`props/car.js`, `dims.inner`). The steam cab has floor boards, window sills,
-   gauges, levers, two seats, a lantern (`props/cab.js`). The coach's glazed doors never open, so they are a panel on the end wall
-   (`props/coach.js`). There is no third kind: a thin shell somebody can look into is a fault. *Check: opencheck `no shell`.*
+   gauges, levers, two seats, a lantern (`props/cab.js`). A thin shell somebody can look into is a fault; a solid block where the
+   real thing has a room is one too (the pack's coach door is a panel on its end wall: for our library that is not enough, §0).
+   *Check: opencheck `no shell`, `section`.*
 2. **Walls have real openings and a thickness.** A door or window is a hole in the wall's shape (`Shape.holes`), never a pane
    laid on a solid: `props/cab.js` cuts its arched windows out of a 6 cm wall, `props/coach.js` likewise, `sets/town_square.js`
    sets windows 17 cm deep in the wall (`RV = .17`). Frame, sill and glass sit in that depth. *Check: `inside`, `no shell`.*
@@ -20,8 +35,8 @@ Order of work: start with the parts a script would open or look into, then the r
    *Check: `inside`: three named parts or more seen through the opening, at three depths or more.*
 4. **The inside has its own light and colours.** Warm painted walls and a lamp, or it reads as a black hole in daylight
    (`props/cab.js`: cream dials, brass, a lantern with a small light; `sets/barn.js`: inside materials darker than the yard, but lit).
-5. **A hollow nobody can enter may be a short dark box:** `props/tiger.js` puts wall, floor and seats just under the turret ring;
-   `props/money_bag.js` closes its ruffled neck with a dark disc 4 cm down. Use this only where the film never goes closer.
+5. **A hollow too small for a camera still has its things in it:** cells in a battery box, a wick in a burner, a neck under a filler cap.
+   A dark disc or a black box (`props/money_bag.js`, `props/tiger.js`) is the pack's shortcut for a background prop, not for a library model.
 6. **Sized round the figure.** Rooms and vehicles in real metres; where a figure must fit or reach, the inside follows the figure,
    never the other way (`references/assets.md` §2). The rig: 1.84 m to the top of the head, hips .76 m, arms .57 m, so a hand
    standing on the ground reaches a grip up to 1.35 m at arm's length, about 1.6 m leaning close; a step rises .37 m at most.
@@ -42,7 +57,10 @@ Order of work: start with the parts a script would open or look into, then the r
 6. **Soft things open by their shape,** not by a hinge: a bag's mouth is one profile blended into another, with the cloth drawn on
    both sides (`props/money_bag.js`) and its contents inside. *Check: `moves`: the mouth widens ≥ 1.6×.*
 7. **Mechanism comes with the part:** hinges, latch, handle, rail. The hand goes to the handle (§4).
-8. **A part that does not open is listed as fixed** in the module header (the Class 40's nose doors), so no script counts on it.
+8. **Wheels, levers, knobs and bogies turn about their own axis:** a wheel, a fan, a bogie about its middle (the axle, the king pin), a
+   lever about its foot. Geometry moved to its place inside a group at 0, 0, 0 swings round the model's origin: build it round 0 and
+   place the group. *Check: kind `turn`: `pivot` (`at: 'middle' | 'end'`), `moves`, `no clip`.*
+9. **What is fixed on the real thing is listed with its reason** (`fixed`); nothing else may be fixed (§0). *Check: `whole`.*
 
 ## 3. Names, splits, the API
 
@@ -53,13 +71,18 @@ Order of work: start with the parts a script would open or look into, then the r
   meshes (`props/car.js`: five; `props/cab.js`: one per material); each moving part, control and grip is separate and named
   in plain words: `cab door 1R`, `driver's seat 1`, `handle cab1 Ra`. A name with door / hatch / lid tells stagecheck it is a
   mechanism; a held prop has exactly one part whose name holds `handle`.
-- **`opens`** lists each opening for the test: `{ name, part, kind: 'hinge' | 'slide' | 'soft', axis, outline (4 corners),
-  eye (a point outside), inside: [names], set: k => … }`, in the model's frame.
+- **`opens`** lists every part that works: `{ name, part, kind: 'hinge' | 'slide' | 'soft' | 'turn', axis, outline (4 corners),
+  eye (a point in front of it), inside: [names], set: k => … }`, in the model's frame; a `turn` (wheel, lever, knob, bogie, fan) has
+  `at: 'middle' | 'end'` and `min` degrees, and no outline.
+- **`sections`** lists every room: `{ name, box: [[x, y, z], [x, y, z]], eye, parts: [names] }`. **`fixed`** and **`drawn`**: see §0.
+- **`walk`** is the camera's way through all of it for the full-model test film: `{ dur, keys: [[t, x, y, z, look x, y, z, fov], …],
+  open: { name: [t0, t1, t2?, t3?] } }` (opens from t0 to t1, shuts again from t2 to t3).
 - **`grips`** lists where a hand goes: `{ name, part, kind, at }`. A rail has room for a fist behind it (≥ 4 cm) and starts low
   enough to reach from where the figure stands.
 - Two modules of one machine share their constants, and the double skin is dropped where they meet
   (`props/express.js cabPart`: the cab's walls and the engine's would flicker in the same plane).
-- Triangles: 25,000 for a held prop, 150,000 for a vehicle with its insides (`director.HELD_POLY`, `BIG_POLY`).
+- Triangles: 25,000 for a held prop, 150,000 for a vehicle or building, and 30,000 more for each section after the second
+  (`director.HELD_POLY`, `BIG_POLY`, `ROOM_POLY`): a whole inside costs triangles, and only the model on screen pays them.
 
 ## 4. Hands on the model
 
@@ -70,12 +93,12 @@ Two-handed things therefore get one hand on a thin part and one under the belly 
 
 ## 5. What the camera may see
 
-- The camera stays outside the walls, ≥ 25 cm from any surface (`references/camera.md` §7); to look in, it goes to the open door
-  or through the glass, or the roof comes off on purpose (`props/cab.js set({ roof: false })` with its `camTop` / `lookTop`).
+- The camera keeps ≥ 25 cm from any surface in a film shot (`references/camera.md` §7; ≥ 12 cm on the walk through a narrow gangway).
+  It may look in through an open door or the glass, **and it may go in**: every section has room for it.
 - Every face a film camera can reach is closed: undersides, the back of a leaf, the top of a step (`render.mjs --holes`, no red).
 - The module gives the look-in camera as `anchors.look<Opening>` / `eye`, as `props/cab.js` gives `cam` and `look`.
-- Glass is see-through enough to show the inside and dark enough to read as glass (`kit/mat.js glass`, opacity .62); a window with
-  nothing modelled behind it gets a dark blind 2 cm behind the pane and is listed as fixed.
+- Glass is see-through enough to show the inside and dark enough to read as glass (`kit/mat.js glass`, opacity .62). Behind every
+  window is the room it belongs to; a dark blind behind a pane is a fake face (§0).
 
 ## 6. Terrain and sets
 
@@ -89,19 +112,26 @@ Two-handed things therefore get one hand on a thin part and one under the belly 
   the corridor itself. Openings in a set follow §2 (`sets/barn.js`, `sets/fort_tunnel.js set({ open })`).
 - A model's demo may stand on a plain stage; **a judged film frame may not**.
 
-## 7. The door-open test
+## 7. The full-model test
 
 ```
-python sz/ours/tools/model_lib.py open <id>                   # opencheck.mjs: every row above, on every opening
+python sz/ours/tools/model_lib.py open <id>                   # opencheck.mjs: every row below, on every opening and every section
 python sz/ours/tools/model_lib.py beside <id>                 # the pack's closest model beside ours
-python sz/ours/tools/model_lib.py door <id> rough|mid|final   # the evidence of one stage: opencheck, stagecheck, the pictures
+python sz/ours/tools/model_lib.py door <id> rough|mid|final   # the evidence of one stage: opencheck, walkcheck, stagecheck, the pictures
 python -m pipeline.director door <id> rough|mid|final         # the director's check of that stage
 ```
-- `sz/ours/tools/opencheck.mjs` measures with rays, so it needs no render; `--plant empty|centre|gap|stuck` breaks the model on
-  purpose and must fail (`inside`, `pivot`, `shut`, `moves`).
-- The film is `sz/ours/tests/door_test/film.js`: **rough** = stills at half size and the staging check, **mid** = full-size stills
-  and a strip of the opening, **final** = the rendered film itself. Each stage needs the one before it, on the same model.
+- **opencheck.mjs** measures with rays, so it needs no render. Per opening: `part`, `pivot`, `moves`, `shut`, `inside`, `no shell`, `no clip`.
+  Per section: `section` (from inside it, with everything shut, no ray leaves and none meets the back of a face; six named things or more).
+  For the model: `whole` (every part named door, hatch, lid, window, panel, wheel, lever, knob, cap, valve … works or is `fixed` with a
+  reason) and `flat face` (no opaque plane that is not listed as `drawn`).
+- **walkcheck.mjs** runs the film's camera without rendering it: it is inside every section once, every opening is seen fully open, the
+  camera never goes through a surface, and no back of a face is seen on the way.
+- The planted faults must be caught: `opencheck --plant empty|centre|gap|stuck|undeclared|flat|hole`.
+- The films are `sz/ours/tests/door_test/film.js`: the **walk** of every model (`walk` in its module), and for a model a figure
+  uses (the Class 40) the **climb** with its grips. **rough** = stills at half size and the checks, **mid** = full-size stills and strips,
+  **final** = the rendered films. Each stage needs the one before it, on the same model.
 - The judge sees our frames beside the pack's own closest module and answers whether ours looks as good, not only whether it works.
-- In a film with a figure (the Class 40's climb) every grip crop is judged and any note about a hand blocks; the lamp and the bag open by
-  themselves there, their hands are judged on the stage fixture (`model_lib.py hands`).
-- A model with `opens` is saved only with the test passed on its current file (`director.model_rows`, row `opens`).
+- In the climb every grip crop is judged and any note about a hand blocks; the hands of the lamp and the bag are judged on the stage
+  fixture (`model_lib.py hands`).
+- A model is saved only with the test passed on its current file (`director.model_rows`, row `opens`). The models saved before this rule are
+  not touched here: they get it when they are next rebuilt (list: `models/MODELS.md` §6).

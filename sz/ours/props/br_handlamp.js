@@ -1,10 +1,11 @@
 // props/br_handlamp.js (Cons & Coins, on the Segment Zero engine): a British Railways HAND LAMP of the 1950s-60s, the paraffin signal lamp guards,
 // shunters and signalmen carried: a tinned-steel drum with a domed top and a vented chimney cap, a bullseye lens in a brass rim at the front, a knob on
-// the dome that turns the inner red / green / clear shade, a back door that opens on its hinge (inside: burner, wick, flame, shade) and a fixed carrying handle arched over the top.
+// the dome that turns the inner red / green / clear shade, a back door that opens on its hinge (inside: burner, wick, flame, shade), a winder that raises the wick, a filler cap on the oil
+// and a carrying handle riveted on, arched over the top. Built whole (sz/ours/MODEL_STANDARD.md section 0): every part that works on the real lamp works here.
 // Hand-held hero prop: built at 1.3× real size (SZ rule: held props 1.3-1.5×); real size [A] drum 0.14 m across, 0.35 m to the top of the handle.
 // Units: metres, Y up. Origin = the top of the handle (the grip: the hand closes there), so the lamp hangs below it; the lens faces +Z.
 // Grip: one hand on the handle (lib/staging.js track grip 'handle'; stagecheck measures the hand at the part named 'handle').
-//   const H = build(ctx, { scale = 1.3, aspect = 'red' | 'green' | 'clear' }) → { group, grips, opens, set({ lit 0..1, aspect, door 0..1, turn }), dims }
+//   const H = build(ctx, { scale = 1.3, aspect = 'red' | 'green' | 'clear' }) → { group, grips, opens, sections, fixed, drawn, walk, set({ lit 0..1, aspect, door 0..1, turn = radians (the shade and its knob), wick 0..1 (the winder; half = as built), filler 0..1 (its cap) }), dims }
 // demo(ctx): ?m=props/br_handlamp — world/showcase.js sheet (studio light): front, three-quarter, side, back + a lit close-up.
 // Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
@@ -37,9 +38,10 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   add(G.lathe([[0, 0], [.066, 0], [.07, .006], [.0675, .006], [.066, .0045], [0, .0045]], 40), tin, body);   // the bottom, its rolled edge
   add(G.lathe([[.0675, .203], [.07, .203], [.0695, .208], [.067, .214], [.045, .228], [.024, .236], [.0185, .238], [.0185, .2345], [.023, .233], [.044, .225], [.0655, .211], [.0675, .203]], 40), tin, body);   // the dome, inside and out
   add(new THREE.TorusGeometry(.069, .004, 6, 36).rotateX(PI / 2).translate(0, .004, 0), tin, body);
-  add(new THREE.CylinderGeometry(.02, .022, .05, 20).translate(0, .258, 0), tin, body);   // chimney, seated into the dome top
-  add(new THREE.CylinderGeometry(.032, .03, .008, 24).translate(0, .286, 0), tin, body);
-  for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; add(new THREE.BoxGeometry(.0012, .005, .011).translate(.0205, .272, 0).rotateY(a), dark, body); }   // chimney vents: flush dark slots (r7)
+  // the chimney: a tube seated into the dome top, open above; a baffle in it, the cap on four legs over it (the smoke leaves between them)
+  add(G.lathe([[.022, .233], [.02, .27], [.0192, .271], [.0184, .27], [.0192, .233]], 28), tin, body).name = 'chimney';
+  add(new THREE.CylinderGeometry(.0176, .0176, .0016, 24).translate(0, .262, 0), dark, body).name = 'chimney baffle'; for (const r of [.4, 1.97, 3.54, 5.11]) add(new THREE.BoxGeometry(.003, .014, .0014).translate(.0192, .277, 0).rotateY(r), tin, body);
+  add(G.lathe([[0, .2825], [.029, .2825], [.032, .2845], [.032, .288], [.026, .291], [0, .2945]], 30), tin, body).name = 'chimney cap';
   // the carrying handle: a flat strap arched over the top, riveted to the dome at both sides (the grip)
   const handle = add(new THREE.TorusGeometry(.066, .003, 6, 28, PI).scale(1, 2.0, 2.2).translate(0, .215, 0), tin); handle.name = 'handle';   // a flat strap, 13 mm wide (it stays inside a closed fist), arched high so the chimney clears the hand
   for (const s of [-1, 1]) add(new THREE.SphereGeometry(.006, 8, 6).translate(s * .066, .217, 0), dark, body);
@@ -50,12 +52,16 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   const lens = add(new THREE.SphereGeometry(.05, 28, 12, 0, PI * 2, 0, .9).rotateX(PI / 2).translate(0, LY, .044), glassM); lens.name = 'hand lamp lens'; lens.renderOrder = 2;
   // ── inside: the paraffin burner (reservoir, filler cap, wick tube, winder), the flame, and the shade: a drum of red, green and clear panes round it that the knob turns ──
   const flameM = new THREE.MeshStandardMaterial({ color: '#3a1c08', emissive: new THREE.Color('#ff9a2e'), emissiveIntensity: 0, roughness: .6 }), wickM = M.paint('#e8dfc8', { rough: 1, coat: 0 });
-  const burner = new THREE.Group(); burner.name = 'burner'; inner.add(burner);
+  const burner = new THREE.Group(); burner.name = 'burner'; inner.add(burner); const oilM = M.paint('#b8842e', { rough: .08, coat: 1, deep: .9 });
   add(G.lathe([[0, .0046], [.04, .0046], [.042, .01], [.042, .046], [.038, .053], [.014, .058], [.012, .062], [0, .062]], 32), brass, burner).name = 'oil reservoir';
-  add(new THREE.CylinderGeometry(.007, .007, .008, 14).translate(.024, .059, -.014), dark, burner).name = 'filler cap';
+  // the filler: a neck on the reservoir's shoulder, the oil in it, a cap hinged at its side
+  const FX = .025, FZ = -.018, FY = .0675; add(G.lathe([[.0052, .05], [.0064, .05], [.0064, .0675], [.0052, .0675], [.0052, .05]], 18).translate(FX, 0, FZ), brass, burner).name = 'filler neck'; add(new THREE.CircleGeometry(.0054, 16).rotateX(-PI / 2).translate(FX, .0562, FZ), oilM, burner).name = 'lamp oil';
+  const filler = new THREE.Group(); filler.name = 'filler cap'; filler.position.set(FX + .0082, FY + .0002, FZ); burner.add(filler); add(new THREE.CylinderGeometry(.0072, .0076, .0036, 20).translate(-.0082, .0019, 0), dark, filler).name = 'filler cap top'; add(new THREE.CylinderGeometry(.0026, .0026, .0022, 10).translate(-.0082, .0046, 0), dark, filler).name = 'filler cap pip'; add(new THREE.BoxGeometry(.003, .0016, .004).translate(-.0008, .0012, 0), dark, filler).name = 'filler cap hinge';
   add(new THREE.CylinderGeometry(.0095, .012, .03, 18).translate(0, .074, 0), brass, burner).name = 'wick tube';
-  add(new THREE.CylinderGeometry(.0016, .0016, .03, 8).rotateX(PI / 2).translate(0, .074, -.018), dark, burner); add(new THREE.CylinderGeometry(.007, .007, .003, 16).rotateX(PI / 2).translate(0, .074, -.034), brass, burner).name = 'wick winder';
-  add(G.rbox(.011, .012, .0035, .001).translate(0, .093, 0), wickM, burner).name = 'wick';
+  // the winder: a spindle through the wick tube with a milled wheel; turned, it raises the wick
+  const winder = new THREE.Group(); winder.name = 'wick winder'; winder.position.set(0, .074, -.034); burner.add(winder); add(new THREE.CylinderGeometry(.0016, .0016, .03, 8).rotateX(PI / 2).translate(0, 0, .016), dark, winder).name = 'winder spindle'; add(new THREE.CylinderGeometry(.007, .007, .003, 16).rotateX(PI / 2), brass, winder).name = 'winder wheel';
+  add(G.merge(Array.from({ length: 12 }, (_, i) => new THREE.BoxGeometry(.0012, .0012, .0034).translate(.0071, 0, 0).rotateZ(i * PI / 6))), brass, winder).name = 'winder milling'; add(new THREE.SphereGeometry(.0012, 8, 6).translate(.0042, 0, -.0016), dark, winder).name = 'winder mark';
+  const wick = add(G.rbox(.011, .02, .0035, .001).translate(0, .089, 0), wickM, burner); wick.name = 'wick';
   const flame = add(G.lathe(new THREE.SplineCurve([[.001, 0], [.0062, .005], [.008, .013], [.0062, .025], [.003, .037], [.0004, .047]].map(q => new THREE.Vector2(...q))).getPoints(22).map(q => [Math.max(0, q.x), q.y]), 22), flameM, burner); flame.name = 'flame'; flame.castShadow = false; flame.position.y = .097;
   const light = new THREE.PointLight('#ffb866', 0, 1.6, 2); light.position.set(0, .125, 0); inner.add(light);
   const shade = new THREE.Group(); shade.name = 'hand lamp shade'; inner.add(shade); const SR = .05, panes = {}, frame = tin.clone(); frame.side = THREE.DoubleSide;   // three panes 90° apart in a light tin frame; the fourth side is open (to the door while red shows)
@@ -65,7 +71,9 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   for (const a of [.785, 2.356, 3.927, 5.498]) add(new THREE.CylinderGeometry(.0016, .0016, .094, 6).translate(SR * Math.cos(a), .13, SR * Math.sin(a)), frame, shade);
   add(new THREE.CylinderGeometry(.0018, .0018, .054, 8).translate(0, .205, 0), frame, shade);   // its spindle up to the dome
   for (const a of [0, PI / 2]) add(new THREE.BoxGeometry(SR * 2, .002, .004).translate(0, .178, 0).rotateY(a), frame, shade);
-  add(new THREE.CylinderGeometry(.006, .006, .014, 12).translate(.034, .226, .02), brass, body).name = 'aspect knob';
+  // the aspect knob on the dome: geared to the shade's spindle, it turns with it; a pointer shows the aspect
+  const knob = new THREE.Group(); knob.name = 'aspect knob'; knob.position.set(.034, .2345, .02); inner.add(knob); add(new THREE.CylinderGeometry(.0046, .0052, .012, 16).translate(.034, .2282, .02), brass, body).name = 'spindle collar'; add(new THREE.CylinderGeometry(.006, .0066, .012, 18).translate(0, .006, 0), brass, knob).name = 'aspect knob body'; add(G.merge(Array.from({ length: 14 }, (_, i) => new THREE.BoxGeometry(.0011, .0075, .0011).translate(.0063, .0065, 0).rotateY(i * PI / 7))), brass, knob).name = 'aspect knob milling';
+  add(new THREE.BoxGeometry(.0105, .0016, .0022).translate(.0042, .0126, 0), dark, knob).name = 'aspect pointer';
   // ── the back door: a curved leaf a little wider than its opening, a group hinged at its left edge, with knuckles, a catch and a pull tab ──
   const HA = B + DA + .06, hx = (RO + .0035) * Math.cos(HA), hz = -(RO + .0035) * Math.sin(HA), door = new THREE.Group(); door.name = 'hand lamp door'; door.position.set(hx, 0, hz); inner.add(door);
   add(wall(B - DA - .06, B + DA + .05, D0 - .005, D1 + .005, RO + .0024, RO + .0002, 24).translate(-hx, 0, -hz), tin, door).name = 'door leaf';
@@ -75,9 +83,11 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   add(onDrum(G.rbox(.012, .02, .005, .0015), B - DA + .05, RO + .005, .12).translate(-hx, 0, -hz), brass, door).name = 'door catch';
   add(new THREE.CylinderGeometry(.0016, .0016, .2, 6).translate(-RO, .105, 0), tin, body);   // the soldered side seam: a round bead, even on both sides (r7)
   const grips = [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0], note: 'one hand closes round the top of the handle (the origin)' }];
-  const st = { door: 0, lit: 0, aspect: null }, TURN = { red: 0, green: -PI / 2, clear: PI / 2 };
+  const st = { door: 0, lit: 0, aspect: null, wick: .5, filler: 0 }, TURN = { red: 0, green: -PI / 2, clear: PI / 2 };
   const set = (p = {}) => {
-    if (p.aspect && ASPECT[p.aspect]) st.aspect = p.aspect; if (p.turn != null) shade.rotation.y = p.turn; else if (p.aspect) shade.rotation.y = TURN[st.aspect];   // turn: the shade at any angle, for a film that shows it turning
+    if (p.aspect && ASPECT[p.aspect]) st.aspect = p.aspect; if (p.turn != null) shade.rotation.y = p.turn; else if (p.aspect) shade.rotation.y = TURN[st.aspect]; knob.rotation.y = shade.rotation.y;
+    if (p.wick != null) { st.wick = Math.max(0, Math.min(1, p.wick)); winder.rotation.z = -PI * 1.5 * st.wick; wick.position.y = (st.wick - .5) * .009; flame.position.y = .097 + wick.position.y; } if (p.filler != null) { st.filler = Math.max(0, Math.min(1, p.filler)); filler.rotation.z = -1.95 * st.filler; }
+      // turn: the shade at any angle, for a film that shows it turning
     if (p.lit != null) { st.lit = p.lit; const f = Math.max(.02, Math.min(1, p.lit)); flameM.emissiveIntensity = 2.6 * p.lit; flame.scale.set(.4 * Math.sqrt(f) + .6 * f, f, .4 * Math.sqrt(f) + .6 * f);   // out: nothing but the wick; it grows from there
       light.intensity = .16 * p.lit * scale * scale; for (const n in panes) panes[n].emissiveIntensity = (n === 'clear' ? 1.1 : 2.2) * p.lit; }
     if (p.door != null) { st.door = Math.max(0, Math.min(1, p.door)); door.rotation.y = DOOR_SIGN * 1.95 * st.door; }
@@ -86,15 +96,19 @@ export function build(ctx, { scale = 1.3, aspect = 'red' } = {}) {
   const P = (x, y, z) => [z * scale, (y - TOP) * scale, -x * scale], W = RO * Math.sin(DA), ZB = -RO * Math.cos(DA);
   const api = { group, grips, set, state: st, dims: { H: TOP * scale, D: .14 * scale },
     opens: [{ name: 'back door', part: 'hand lamp door', kind: 'hinge', axis: [0, 1, 0], min: 90, outline: [P(W * .96, D0 + .003, ZB), P(-W * .96, D0 + .003, ZB), P(-W * .96, D1 - .003, ZB), P(W * .96, D1 - .003, ZB)], eye: P(0, .16, -.42),
-      inside: ['oil reservoir', 'wick tube', 'wick winder', 'wick', 'flame', 'hand lamp shade', 'filler cap'], tol: .03, set: k => set({ door: k }) }] };
-  return set({ aspect: ASPECT[aspect] ? aspect : 'red', lit: 0, door: 0 });
+      inside: ['oil reservoir', 'wick tube', 'wick winder', 'wick', 'flame', 'hand lamp shade', 'filler cap'], tol: .03, set: k => set({ door: k }) },
+      { name: 'filler cap', part: 'filler cap', kind: 'hinge', axis: [1, 0, 0], min: 90, outline: [P(FX - .003, FY, FZ - .003), P(FX + .003, FY, FZ - .003), P(FX + .003, FY, FZ + .003), P(FX - .003, FY, FZ + .003)], eye: P(FX - .003, .084, FZ - .003), inside: ['lamp oil', 'filler neck'], tol: .01, set: k => set({ filler: k }) },
+      { name: 'wick winder', part: 'wick winder', kind: 'turn', at: 'middle', axis: [1, 0, 0], min: 180, seal: ['wick tube', 'wick'], set: k => set({ wick: k }) }, { name: 'aspect knob', part: 'aspect knob', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, set: k => set({ turn: -PI * k }) }, { name: 'shade', part: 'hand lamp shade', kind: 'turn', at: 'middle', axis: [0, 1, 0], min: 90, set: k => set({ turn: -PI * k }) }],
+    sections: [{ name: 'drum', box: [P(.066, .005, -.066), P(-.066, .205, .066)].reduce(([m, n], p) => [m.map((v, i) => Math.min(v, p[i])), n.map((v, i) => Math.max(v, p[i]))], [[9, 9, 9], [-9, -9, -9]]), eye: P(.026, .115, -.012), parts: ['oil reservoir', 'wick tube', 'wick', 'flame', 'red pane', 'green pane', 'clear pane', 'hand lamp shade', 'lens tube', 'door leaf', 'hand lamp body', 'filler cap', 'wick winder'] }],
+    fixed: { handle: 'riveted to the dome: the grip', 'chimney cap': 'riveted on its legs, the smoke leaves under it', 'hand lamp lens': 'ground glass set in its brass rim' }, drawn: { 'lamp oil': "the oil's own surface" } };
+  return set({ aspect: ASPECT[aspect] ? aspect : 'red', lit: 0, door: 0, wick: .5, filler: 0 });
 }
 
 export async function demo(ctx) {
   const { showcase } = await import('../world/showcase.js');
   const H = build(ctx); H.group.position.y = TOP * 1.3; ctx.scene.add(H.group);
   const back = { pos: [-.62, .42, .16], look: [0, .19, 0], fov: 32, state: 'studio' };
-  const views = [{ pos: [.55, .32, -.18], look: [0, .2, 0], fov: 30, state: 'studio', set: () => H.set({ lit: 1 }) }, { ...back, set: () => H.set({ door: .5 }) }, { ...back, set: () => H.set({ door: 1 }) }, { pos: [-.4, .3, .03], look: [0, .17, 0], fov: 30, state: 'studio', set: () => H.set({ door: 1, lit: 1 }) }];
-  const S = await showcase(ctx, H.group, { front: 'x', state: 'studio', figure: false, strip: [], views, onView: () => H.set({ lit: 0, door: 0, aspect: 'red' }) });
+  const views = [{ pos: [.55, .32, -.18], look: [0, .2, 0], fov: 30, state: 'studio', set: () => H.set({ lit: 1 }) }, { ...back, set: () => H.set({ door: .5 }) }, { ...back, set: () => H.set({ door: 1 }) }, { pos: [-.4, .3, .03], look: [0, .17, 0], fov: 30, state: 'studio', set: () => H.set({ door: 1, lit: 1 }) }, { pos: [-.3, .26, .05], look: [-.03, .1, .0], fov: 24, state: 'studio', set: () => H.set({ door: 1, filler: 1, wick: 1, lit: .9, turn: -PI }) }];
+  const S = await showcase(ctx, H.group, { front: 'x', state: 'studio', figure: false, strip: [], views, onView: () => H.set({ lit: 0, door: 0, aspect: 'red', wick: .5, filler: 0 }) });
   return { ...S, model: H.group, api: H };
 }

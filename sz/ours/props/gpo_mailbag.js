@@ -6,7 +6,7 @@
 // Units: metres, Y up. Origin = the centre of the bottom (it stands on its origin); the 'GPO' faces are ±Z.
 // Grip: lib/staging.js track grip 'neck': the far hand closes round the gathered neck (the part named 'handle', under 7 cm thick, so the fist shows from any
 // camera), the camera-side hand lies on the belly: a full sack is carried like that. grips lists both places.
-//   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 }) → { group, set({ mouth: 0 tied … 1 open }), grips, opens, dims }
+//   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 }) → { group, set({ mouth: 0 tied … 1 open, label: 0 … 1 (the brass label lifted to be read) }), grips, opens, sections, fixed, drawn, walk, dims }
 // demo(ctx): ?m=props/gpo_mailbag — world/showcase.js sheet (studio light): front, three-quarter, side, back; then the neck, the mouth half open, open.
 // Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
@@ -64,8 +64,8 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
           const nx = v[1] * t[2] - v[2] * t[1], ny = v[2] * t[0] - v[0] * t[2], nz = v[0] * t[1] - v[1] * t[0], l = Math.hypot(nx, ny, nz) || 1; if (u < .02) N.setXYZ(i, 0, -1, 0); else N.setXYZ(i, nx / l, ny / l, nz / l); } }
       P.needsUpdate = N.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); if (g.boundsTree) g.boundsTree.refit(); } };
   // the gathered folds that fill the tied neck (looking down the ruffle there is cloth, not a tube into the bag); they open out with the first pull on the cord
-  const folds = new THREE.Mesh(new THREE.SphereGeometry(1, SEG, 6, 0, PI * 2, 0, PI / 2), M.paint('#a99a78', { rough: 1, coat: 0 })); folds.name = 'neck folds'; inner.add(folds);
-  { const P = folds.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), s = Math.hypot(x, z) * .97, p = at(.82, Math.atan2(z, x), 0); P.setXYZ(i, p[0] * s, .566 + y * .009, p[2] * s); } folds.geometry.computeVertexNormals(); }   // its rim follows the pleats of the neck, just inside the cloth
+  const folds = new THREE.Mesh(new THREE.SphereGeometry(1, SEG, 6, 0, PI * 2, 0, PI / 2), Object.assign(M.paint('#a99a78', { rough: 1, coat: 0 }).clone(), { side: THREE.DoubleSide })); folds.name = 'neck folds'; inner.add(folds);
+  { const P = folds.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), s = Math.hypot(x, z), p = at(.82, Math.atan2(z, x), 0); P.setXYZ(i, p[0] * s, .566 + y * .009, p[2] * s); } folds.geometry.computeVertexNormals(); }   // its rim is the neck's own line, pleat for pleat
   // ── inside: bundles of registered packets, standing in the bag; all of them below the tied shoulders, so nothing is hidden to shut it ──
   const paper = ['#e9e2cf', '#b98d56', '#dcd3bb', '#c49a63', '#efe9da', '#a97f4b', '#e2d8c0'], string = M.paint('#7a5a34', { rough: .9, coat: 0 }), wax = M.paint('#8f2418', { rough: .4, coat: .4 });
   const bed = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, PI * 2, 0, PI / 2).scale(.185, .05, .14).translate(0, .2, 0), M.paint('#b79a6a', { rough: .95, coat: 0 })); bed.name = 'packets below'; inner.add(bed);
@@ -78,18 +78,22 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
   const turns = [0, 1].map(i => { const t = new THREE.Mesh(new THREE.BufferGeometry(), cord); t.name = `tie cord ${i + 1}`; t.castShadow = true; inner.add(t); return t; });
   const hang = new THREE.Group(); hang.name = 'tie labels'; hang.userData.szFixed = true; inner.add(hang); const put = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; hang.add(m); return m; };
   put(new THREE.SphereGeometry(.012, 12, 8), cord); put(G.tube([[0, 0, .004], [.011, -.03, .006], [.014, -.062, .006]], .0035, 6), cord); put(G.tube([[0, 0, .004], [-.014, -.02, .006], [-.02, -.036, .006]], .0035, 6), cord);
-  put(new THREE.CylinderGeometry(.016, .016, .008, 18).rotateX(PI / 2).translate(.014, -.074, .006), lead); { const t = put(G.rbox(.044, .062, .003, .004).translate(0, -.031, 0), brass); t.position.set(-.02, -.032, .006); t.rotation.z = -.18; }
-  const st = { mouth: -1 };
+  put(new THREE.CylinderGeometry(.016, .016, .008, 18).rotateX(PI / 2).translate(.014, -.074, .006), lead); // the brass label: it hangs from its cord by a ring and swings up to be read, both sides stamped
+  const label = new THREE.Group(); label.name = 'brass label'; label.position.set(-.02, -.034, .006); label.rotation.set(0, 0, -.18); hang.add(label); { const m = (geo, mat, n) => { const q = new THREE.Mesh(geo, mat); q.name = n; q.castShadow = true; label.add(q); return q; }, stamp = M.paint('#3a3018', { rough: .8, coat: 0 });
+    m(G.rbox(.044, .062, .003, .004).translate(0, -.037, 0), brass, 'brass label plate'); m(new THREE.TorusGeometry(.005, .0012, 6, 16).translate(0, -.004, 0), brass, 'brass label ring'); for (const s of [1, -1]) m(G.merge([.012, .0, -.012].map((y, i) => new THREE.BoxGeometry([.026, .032, .02][i], .0035, .0006).translate(0, -.037 + y, s * .0016))), stamp, `label stamping ${s > 0 ? 'front' : 'back'}`); }
+  const st = { mouth: -1, label: 0 };
   const set = (p = {}) => { if (p.mouth != null) { const k = Math.max(0, Math.min(1, p.mouth)); if (k !== st.mouth) { st.mouth = k; shape(k); const f = Math.max(1e-4, 1 - k * 7); folds.scale.set(f, 1, f);
       turns.forEach((t, i) => { const u = (TIE - .25 + i * .42) / 12, pts = []; for (let j = 0; j < 28; j++) { const a = j / 28 * PI * 2, [x, y, z] = at(u, a, k), l = Math.hypot(x, z), f = (l + .0035) / l; pts.push(new THREE.Vector3(x * f, y + k * .012 * Math.sin(a * 2 + i * 2), z * f)); }
         t.geometry.dispose(); t.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 56, .0048, 6, true); });
       const [, y, z] = at((TIE - .1) / 12, PI / 2, k), [, y2, z2] = at((TIE - 2.3) / 12, PI / 2, k); hang.position.set(0, y, z + .009); hang.rotation.x = -Math.atan2(z2 - z, y - y2); } }
+    if (p.label != null) { st.label = Math.max(0, Math.min(1, p.label)); label.rotation.x = -1.75 * st.label; }
     return api; };
   const S3 = (x, y, z) => [x * scale, y * scale, z * scale], api = { group, set, state: st, dims: { H: .64 * scale, W: .46 * scale, D: .36 * scale, neck: { y0: NECK[0] * scale, y1: NECK[1] * scale }, belly: .23 * scale },
-    opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, set: k => set({ mouth: k }) }],
+    opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, set: k => set({ mouth: k }) }, { name: 'brass label', part: 'brass label', kind: 'turn', at: 'end', axis: [1, 0, 0], min: 80, seal: ['tie labels'], set: k => set({ label: k }) }],
+    sections: [{ name: 'inside the bag', box: [S3(-.2, .01, -.16), S3(.2, .46, .16)], eye: S3(0, .4, 0), parts: [...names, 'mail bag lining', 'neck folds'] }], fixed: {}, drawn: {},
     grips: [{ kind: 'neck', name: 'neck', part: 'handle', at: S3(0, (NECK[0] + NECK[1]) / 2, 0), note: 'the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip "neck")' },
       { kind: 'neck', name: 'belly', part: 'mail bag body', at: S3(0, .23, .17), note: 'the belly: the camera-side hand lies on it, toward the holder, and takes the weight' }] };
-  return set({ mouth });
+  return set({ mouth, label: 0 });
 }
 
 export async function demo(ctx) {
@@ -97,6 +101,6 @@ export async function demo(ctx) {
   const B = build(ctx); ctx.scene.add(B.group);
   const look = { pos: [.35, 1.6, .95], look: [0, .5, 0], fov: 34, state: 'studio' };
   const views = [{ pos: [.5, 1.05, .75], look: [0, .66, 0], fov: 32, state: 'studio' }, { ...look, set: () => B.set({ mouth: .5 }) }, { ...look, set: () => B.set({ mouth: 1 }) }, { pos: [.12, 1.35, .42], look: [0, .42, 0], fov: 40, state: 'studio', set: () => B.set({ mouth: 1 }) }];
-  const S = await showcase(ctx, B.group, { front: 'z', state: 'studio', figure: false, strip: [], views, onView: () => B.set({ mouth: 0 }) });
+  const S = await showcase(ctx, B.group, { front: 'z', state: 'studio', figure: false, strip: [], views, onView: () => B.set({ mouth: 0, label: 0 }) });
   return { ...S, model: B.group, api: B };
 }
