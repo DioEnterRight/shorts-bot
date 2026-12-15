@@ -92,7 +92,8 @@ def node(args: list[str], tries: int = 4) -> subprocess.CompletedProcess:
     """A workspace tool; a page that did not get READY in time (a busy PC) is tried again."""
     for n in range(tries):
         r = subprocess.run(["node", *args], check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if "timeout waiting for READY" not in r.stdout + r.stderr or n == tries - 1:
+        out = r.stdout + r.stderr
+        if "timeout waiting for READY" not in out or "SyntaxError" in out or n == tries - 1:      # broken code is never late
             break
     return r
 

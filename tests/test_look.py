@@ -3,6 +3,8 @@ time. Offline: no model, no browser."""
 
 import itertools
 import json
+import shutil
+import subprocess
 
 import pytest
 
@@ -248,3 +250,13 @@ def test_every_planned_film_has_a_proven_look_frame():
             plan = {"camera": {"id": "push_in"}, "framing": {"id": framing}, "light": {"id": light}, "motion": {"id": "calm_sure"}, "pacing": {"id": "steady"}}
             if not look._clash(look.ids(plan), lib):
                 assert (ROOT / "sz" / "ours" / look.anchor(plan)).is_file(), look.anchor(plan)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_look_films_code_parses(tmp_path):
+    """One comment that swallowed a line cost a whole night run on GitHub: the page only said READY never came."""
+    f = tmp_path / "m.mjs"
+    for js in [*(ROOT / "sz" / "ours" / "lib").glob("*.js"), *(ROOT / "sz" / "ours" / "tests" / "look_film").glob("*.js")]:
+        f.write_bytes(js.read_bytes())
+        r = subprocess.run(["node", "--check", str(f)], check=False, capture_output=True, text=True, encoding="utf-8")
+        assert r.returncode == 0, f"{js.name}: {r.stderr[:300]}"

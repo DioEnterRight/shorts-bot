@@ -32,7 +32,7 @@ const PROPS = {
     for (const [x, z, c] of [[0, .03, '#c23b2a'], [.05, -.04, '#d9a21f'], [-.05, -.03, '#b7352a'], [-.02, .06, '#d0622a']]) g.add(mesh(new THREE.SphereGeometry(.036, 14, 10), mat(c, { roughness: .4 }), 'basket', -.185).translateX(x).translateZ(z)); g.add(bail(.135, -.144, '#8c6431', -.21)); return g; },
   async kettle() { const g = new THREE.Group(), c = mat('#b5652e', { metalness: .75, roughness: .3 });
     g.add(mesh(new THREE.SphereGeometry(.125, 28, 18).scale(1, .78, 1), c, 'kettle', -.29), mesh(new THREE.CylinderGeometry(.045, .055, .03, 20), c, 'kettle', -.19), mesh(new THREE.SphereGeometry(.014, 12, 8), mat('#2a1d16'), 'kettle', -.168), mesh(new THREE.CylinderGeometry(.1, .1, .012, 24), c, 'kettle', -.385));
-    const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); const turn = new THREE.Group(); turn.name = 'kettle'; sp.position.x = .135; turn.add(sp); turn.rotation.y = -1; g.add(turn, bail(.11, -.119, '#2a1d16', -.26));   // the spout off the line between the two people: a hand comes from there return g; },
+    const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); const turn = new THREE.Group(); turn.name = 'kettle'; sp.position.x = .135; turn.add(sp); turn.rotation.y = -1; g.add(turn, bail(.11, -.119, '#2a1d16', -.26)); return g; },      // the spout is off the line between the two people: a hand comes from there
 };
 const NAME = { lamp: 'hand lamp', bucket: 'bucket', cashbox: 'cash box', basket: 'basket', kettle: 'kettle' };
 

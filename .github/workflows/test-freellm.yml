@@ -43,6 +43,7 @@ jobs:
         env:
           FILMS: ${{ inputs.films }}
         run: |
+          for f in sz/ours/lib/*.js sz/ours/tests/look_film/*.js; do cp "$f" /tmp/m.mjs; node --check /tmp/m.mjs; done      # before 24 machines find it out
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           lib, f, out = json.load(open("sz/ours/look_library.json")), os.environ["FILMS"], []
