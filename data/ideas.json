@@ -3585,6 +3585,24 @@
       "video_id": "20261215-201915-en-shrinkflation-and-the-tobler",
       "status": "produced",
       "created": "2026-12-15T22:53+05:30"
+    },
+    {
+      "canonical_en": "Why Henry Ford doubled his workers' pay to $5 a day in 1914: the popular belief says it was so they could buy cars, but the real reason was that 370% of the staff quit every year",
+      "question": "Why did Henry Ford double the pay of his workers, and was it really so they could buy his cars?",
+      "hook": "Why did a car boss double his workers' pay on purpose?",
+      "angle": "A myth-bust. The famous story is about customers, but the numbers show the real problem was constant quitting and the cost of training new men.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261215-225613-en-why-ford-doubled-his-workers",
+      "status": "produced",
+      "created": "2026-12-15T23:54+05:30"
     }
   ],
   "backlog": [
@@ -4078,43 +4096,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "Why Henry Ford doubled his workers' pay to $5 a day in 1914: the popular belief says it was so they could buy cars, but the real reason was that 370% of the staff quit every year",
-      "title": "Why Ford Doubled His Workers' Pay",
-      "question": "Why did Henry Ford double the pay of his workers, and was it really so they could buy his cars?",
-      "hook": "Why did a car boss double his workers' pay on purpose?",
-      "angle": "A myth-bust. The famous story is about customers, but the numbers show the real problem was constant quitting and the cost of training new men.",
-      "why_care": "It shows that paying people more can cost less, and that the famous version of a story is not always the true one.",
-      "payoff": "Companies still pay above the going rate for the same reason: a man who stays is cheaper than a new one every week.",
-      "visual_moments": [
-        "A factory gate with a long line of new hires walking in while others walk out",
-        "A sign in a window reading $5 a Day, and a crowd packing the street",
-        "A split screen: a stack of training costs against a stack of wages"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Decisions That Made a Company",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "cold_open_rewind",
-        "hook": "result_first",
-        "tone": "cozy_clever",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen: Ford's 1914 $5 day is documented; the staff turnover figure of around 370% in 1913 is widely cited by historians, and the 'to buy cars' motive is the disputed myth. Verify before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-13T22:15+05:30"
     },
     {
       "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
