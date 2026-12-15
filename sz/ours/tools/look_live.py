@@ -1,7 +1,8 @@
 """The free path, live: a FREE model writes five scripts in three categories and chooses each film's look (1f4). Runs on GitHub
 (.github/workflows/test-freellm.yml, input looks) where FreeLLMAPI is; makes no video, posts nothing.
 
-  python sz/ours/tools/look_live.py out/look_live     -> scripts.json: per film the script, its scene, the rounds it took, the findings left, the LOOK PLAN
+  python sz/ours/tools/look_live.py out/look_live [scripts.json]     with scripts.json (a finished run): only the looks are planned again, the scripts stay
+                                                      -> scripts.json: per film the script, its scene, the rounds it took, the findings left, the LOOK PLAN
 
 Each script goes the way of every free script: director.write_step (free brief, another worked example each time), the free-work template check and the
 story rules, at most MAX_ROUNDS_FREE fix rounds. Then the LOOK PLAN: three looks by code, the model chooses one. A passed film's look counts as posted for the next.
@@ -64,7 +65,7 @@ def findings(s: dict, ep: Path, R) -> list[str]:
     return out
 
 
-def main(out: Path) -> int:
+def main(out: Path, old: Path | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     os.environ["SZ_LOOK_HISTORY"] = str((out / "look_history.json").resolve())   # its own history, never the channel's
     from pipeline import brain, common, director, freellm, look
@@ -72,6 +73,15 @@ def main(out: Path) -> int:
     common.DATA = out / "data"          # the token ledger of a test run stays out of data/
     common.DATA.mkdir(exist_ok=True)
     R, done = rules(), []
+    for rec in json.loads(old.read_text(encoding="utf-8")) if old else []:
+        brain._FREE["budget"] = None
+        rec["plan"] = look.plan_look(rec["script"], rec["slug"], None, "free", choose=director._free_only)
+        look.remember(rec["slug"], rec["plan"], None, "free")
+        print(f"{rec['slug']} look ({rec['plan']['by']}):", look.ids(rec["plan"]), flush=True)
+        done.append(rec)
+    if old:
+        (out / "scripts.json").write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
     for slug, niche, topic in FILMS:
         brain._FREE["budget"] = None    # one video's call budget per film
         task = TASK.format(topic=topic, niche=niche, cast=", ".join(CAST), props=", ".join(PROPS))
@@ -102,4 +112,4 @@ def main(out: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "out/look_live")))
+    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "out/look_live"), Path(sys.argv[2]) if len(sys.argv) > 2 else None))

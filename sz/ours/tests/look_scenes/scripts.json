@@ -1,0 +1,1439 @@
+[
+ {
+  "slug": "syrup",
+  "niche": "heist",
+  "topic": "the thieves who drained Quebec's maple syrup reserve, barrel by barrel, and filled the barrels with water",
+  "rounds": 1,
+  "findings": [],
+  "script": {
+   "lang": "en",
+   "niche": "heist",
+   "mood": [
+    "tense",
+    "sly"
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "text": "A giant reserve of maple syrup vanished from a secure warehouse without anyone raising an alarm.",
+     "shows": [
+      "syrup_warehouse"
+     ]
+    },
+    {
+     "id": "l2",
+     "text": "Inside a quiet forest warehouse, the Federation stored many heavy white barrels of liquid gold.",
+     "shows": [
+      "warehouse_interior",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l3",
+     "text": "Security was very simple since the syrup was stored in an ordinary locked building.",
+     "shows": [
+      "warehouse_door"
+     ]
+    },
+    {
+     "id": "l4",
+     "text": "A clever band of thieves rented space next door and started their quiet harvest.",
+     "shows": [
+      "thief",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l5",
+     "text": "Every night, they rolled a heavy white barrel out to drain the sticky liquid.",
+     "shows": [
+      "thief",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l6",
+     "text": "They siphoned the sweet syrup into large trucks to sell it across the border.",
+     "shows": [
+      "thief",
+      "truck"
+     ]
+    },
+    {
+     "id": "l7",
+     "text": "To keep the weight identical, they filled each empty barrel with plain tap water.",
+     "shows": [
+      "thief",
+      "barrel",
+      "hose"
+     ]
+    },
+    {
+     "id": "l8",
+     "text": "They repeated this hundreds of times until the warehouse was full of useless water.",
+     "shows": [
+      "warehouse_interior",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l9",
+     "text": "But the massive heist crumbled when an inspector climbed up a tall stack of barrels.",
+     "shows": [
+      "inspector",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l10",
+     "text": "He grabbed a white barrel that nearly flew off because it was completely empty.",
+     "shows": [
+      "inspector",
+      "barrel"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "In their rush to escape, the crew had forgotten to refill that last container.",
+     "shows": [
+      "truck",
+      "thief"
+     ]
+    },
+    {
+     "id": "l12",
+     "text": "The bold thieves had stolen a fortune, leaving behind a giant pile of wet steel.",
+     "shows": [
+      "warehouse_interior",
+      "barrel"
+     ]
+    }
+   ],
+   "plant": {
+    "line": "l4",
+    "object": "barrel"
+   },
+   "twist": "l9",
+   "payoff": {
+    "line": "l10",
+    "object": "barrel"
+   },
+   "models": [
+    {
+     "what": "Quebec syrup warehouse",
+     "kind": "warehouse",
+     "traction": "none",
+     "year": 2011,
+     "region": "Canada",
+     "module": "build"
+    },
+    {
+     "what": "syrup transport truck",
+     "kind": "truck",
+     "traction": "wheel",
+     "year": 2011,
+     "region": "Canada",
+     "module": "build"
+    }
+   ],
+   "scene": {
+    "cast": [
+     "engineer",
+     "guard"
+    ],
+    "prop": "bucket",
+    "lines": [
+     "The engineer lifts the heavy bucket off a crate.",
+     "He hands the heavy bucket to the alert guard.",
+     "The guard stands the heavy bucket on another crate.",
+     "But the bucket only holds cold and clear water."
+    ]
+   }
+  },
+  "writer": "free",
+  "plan": {
+   "camera": {
+    "id": "dolly_zoom",
+    "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
+    "p": {
+     "keys": [
+      [
+       -1,
+       {
+        "d": 1.0,
+        "f": 1.34
+       }
+      ],
+      [
+       0,
+       {
+        "d": 0.95,
+        "f": 1.05
+       }
+      ],
+      [
+       1,
+       {
+        "d": 1.55,
+        "f": 0.7
+       }
+      ]
+     ]
+    }
+   },
+   "framing": {
+    "id": "eye_normal",
+    "what": "eye height, normal lens",
+    "p": {
+     "dist": 4.0,
+     "h": 1.5,
+     "fov": 44,
+     "ty": 0.95,
+     "az": 3
+    }
+   },
+   "light": {
+    "id": "lantern_night",
+    "what": "night in the desert, stars, one lantern by the hut",
+    "p": {
+     "place": "desert_pass",
+     "state": "desert_cave_night"
+    }
+   },
+   "motion": {
+    "id": "nervous_sly",
+    "what": "bent knees, leaning in, eyes around, hand into the pocket",
+    "p": {
+     "crouch": 0.935,
+     "lean": 0.06,
+     "sway": 0.05,
+     "rate": 0.8,
+     "head": 0.2,
+     "wait": "none",
+     "after": "pocket",
+     "face": {
+      "a": [
+       [
+        0,
+        "worry"
+       ],
+       [
+        1.6,
+        "gulp"
+       ],
+       [
+        3.6,
+        "smug"
+       ]
+      ],
+      "b": [
+       [
+        0,
+        "think"
+       ],
+       [
+        2.4,
+        "worry"
+       ],
+       [
+        4.6,
+        "smug"
+       ]
+      ]
+     }
+    }
+   },
+   "pacing": {
+    "id": "hold_then_go",
+    "what": "the object stays in the hand too long, then everything at once",
+    "p": {
+     "camera": "even",
+     "at": [
+      0,
+      0.07,
+      0.15,
+      0.53,
+      0.61,
+      0.83,
+      0.89,
+      1
+     ]
+    }
+   },
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "busy"
+   ],
+   "seed": "syrup",
+   "work": "free",
+   "by": "model",
+   "others": [
+    {
+     "camera": "push_in",
+     "framing": "low_hero",
+     "light": "desert_dusk",
+     "motion": "nervous_sly",
+     "pacing": "hold_then_go"
+    },
+    {
+     "camera": "dolly_zoom",
+     "framing": "long_lens",
+     "light": "desert_dusk",
+     "motion": "nervous_sly",
+     "pacing": "slow_burn"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "world-cup",
+  "niche": "heist",
+  "topic": "the football World Cup trophy stolen from a stamp show in London in 1966, and Pickles, the dog who found it under a hedge",
+  "rounds": 3,
+  "findings": [],
+  "script": {
+   "lang": "en",
+   "niche": "heist",
+   "mood": [
+    "tense",
+    "playful"
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "text": "A gold trophy vanished from a locked glass case at a busy stamp show.",
+     "shows": [
+      "trophy",
+      "glass_case"
+     ]
+    },
+    {
+     "id": "l2",
+     "text": "The guard walked his lonely beat, but the heavy hall doors stayed locked tight.",
+     "shows": [
+      "guard",
+      "door"
+     ]
+    },
+    {
+     "id": "l3",
+     "text": "Nobody saw the clever thief slip past the silent alarms in the dark night.",
+     "shows": [
+      "thief",
+      "alarm"
+     ]
+    },
+    {
+     "id": "l4",
+     "text": "The crook hid the stolen loot inside a simple wicker basket for his safety.",
+     "shows": [
+      "crook",
+      "basket"
+     ]
+    },
+    {
+     "id": "l5",
+     "text": "He left the building quickly, hoping to vanish into the crowded city streets outside.",
+     "shows": [
+      "crook",
+      "building"
+     ]
+    },
+    {
+     "id": "l6",
+     "text": "Police searched every dark corner, but the golden prize was nowhere to be found.",
+     "shows": [
+      "police",
+      "street"
+     ]
+    },
+    {
+     "id": "l7",
+     "text": "A small dog sniffed the damp air while walking with his owner nearby today.",
+     "shows": [
+      "dog",
+      "owner"
+     ]
+    },
+    {
+     "id": "l8",
+     "text": "He pulled hard on the leather leash, dragging his human toward a thick hedge.",
+     "shows": [
+      "dog",
+      "leash",
+      "hedge"
+     ]
+    },
+    {
+     "id": "l9",
+     "text": "The man reached down, pushing aside the thick green leaves and the dry twigs.",
+     "shows": [
+      "man",
+      "hedge"
+     ]
+    },
+    {
+     "id": "l10",
+     "text": "There sat the wicker basket, abandoned in the cold dirt and the tall weeds.",
+     "shows": [
+      "basket",
+      "hedge"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "The dog barked loudly, revealing the stolen treasure to the entire world below them.",
+     "shows": [
+      "dog",
+      "trophy"
+     ]
+    },
+    {
+     "id": "l12",
+     "text": "The crook got nothing for his trouble, just a wicker basket and total shame for his crime, and he served ten years for that basket.",
+     "shows": [
+      "crook",
+      "basket"
+     ]
+    }
+   ],
+   "plant": {
+    "line": "l4",
+    "object": "basket"
+   },
+   "twist": "l10",
+   "payoff": {
+    "line": "l12",
+    "object": "basket"
+   },
+   "models": [
+    {
+     "what": "exhibition hall",
+     "kind": "building",
+     "traction": "none",
+     "year": 1966,
+     "region": "London",
+     "module": "build"
+    },
+    {
+     "what": "wicker basket",
+     "kind": "basket",
+     "traction": "none",
+     "year": 1966,
+     "region": "London",
+     "module": "build"
+    }
+   ],
+   "scene": {
+    "cast": [
+     "guard",
+     "showman"
+    ],
+    "prop": "basket",
+    "lines": [
+     "The guard lifts the heavy basket off the wooden crate.",
+     "He hands the woven basket to the waiting showman now.",
+     "The showman stands the basket on the small display crate.",
+     "This empty basket held the prize that vanished from sight."
+    ]
+   }
+  },
+  "writer": "free",
+  "plan": {
+   "camera": {
+    "id": "push_in",
+    "what": "pushes in on the hands through the whole film",
+    "p": {
+     "keys": [
+      [
+       -1,
+       {
+        "d": 1.5
+       }
+      ],
+      [
+       0,
+       {
+        "d": 1.14
+       }
+      ],
+      [
+       1,
+       {
+        "d": 0.97
+       }
+      ]
+     ]
+    }
+   },
+   "framing": {
+    "id": "long_lens",
+    "what": "far away with a long lens: flat, close background, calm",
+    "p": {
+     "dist": 6.6,
+     "h": 1.75,
+     "fov": 28,
+     "ty": 0.92,
+     "az": 4
+    }
+   },
+   "light": {
+    "id": "gold_square",
+    "what": "golden late afternoon in a town square",
+    "p": {
+     "place": "town_square",
+     "state": "town_gold"
+    }
+   },
+   "motion": {
+    "id": "wide_eyed",
+    "what": "points at the thing, gasps, throws the arms up",
+    "p": {
+     "sway": 0.04,
+     "rate": 0.55,
+     "wait": "point",
+     "after": "arms_up",
+     "face": {
+      "a": [
+       [
+        0,
+        "think"
+       ],
+       [
+        1.4,
+        "surprise"
+       ],
+       [
+        3.6,
+        "laugh"
+       ]
+      ],
+      "b": [
+       [
+        0,
+        "surprise"
+       ],
+       [
+        3.4,
+        "grin"
+       ],
+       [
+        4.7,
+        "surprise"
+       ]
+      ]
+     }
+    }
+   },
+   "pacing": {
+    "id": "slow_burn",
+    "what": "a long look before the first move; the camera gathers speed",
+    "p": {
+     "camera": "late",
+     "at": [
+      0,
+      0.15,
+      0.24,
+      0.5,
+      0.57,
+      0.82,
+      0.9,
+      1
+     ]
+    }
+   },
+   "moods": [
+    "tense",
+    "playful",
+    "shock",
+    "sly"
+   ],
+   "seed": "world-cup",
+   "work": "free",
+   "by": "model",
+   "others": [
+    {
+     "camera": "arc_left",
+     "framing": "long_lens",
+     "light": "gold_square",
+     "motion": "nervous_sly",
+     "pacing": "quick_start"
+    },
+    {
+     "camera": "track_side",
+     "framing": "long_lens",
+     "light": "desert_dusk",
+     "motion": "wide_eyed",
+     "pacing": "quick_start"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "koepenick",
+  "niche": "scam",
+  "topic": "the shoemaker who put on a second-hand captain's uniform, took command of ten soldiers in the street and emptied a town's cash box (Koepenick, 1906)",
+  "rounds": 1,
+  "findings": [],
+  "script": {
+   "lang": "en",
+   "niche": "scam",
+   "mood": [
+    "sly",
+    "curious"
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "text": "An unemployed shoemaker wore a dusty captain's uniform and took over a whole town hall.",
+     "shows": [
+      "shoemaker",
+      "uniform"
+     ]
+    },
+    {
+     "id": "l2",
+     "text": "He walked out of a dusty second-hand shop with a brass-buttoned coat under his arm.",
+     "shows": [
+      "shoemaker",
+      "coat"
+     ]
+    },
+    {
+     "id": "l3",
+     "text": "He put it on in a public park and instantly became a powerful, respected officer.",
+     "shows": [
+      "shoemaker",
+      "uniform"
+     ]
+    },
+    {
+     "id": "l4",
+     "text": "He stopped a squad of ten soldiers and ordered them to guard a metal cashbox.",
+     "shows": [
+      "soldiers",
+      "cashbox"
+     ]
+    },
+    {
+     "id": "l5",
+     "text": "The young soldiers followed his commands without ever asking for his official identity papers.",
+     "shows": [
+      "soldiers",
+      "shoemaker"
+     ]
+    },
+    {
+     "id": "l6",
+     "text": "They all marched into the town hall where the mayor was busy at his desk.",
+     "shows": [
+      "soldiers",
+      "mayor",
+      "desk"
+     ]
+    },
+    {
+     "id": "l7",
+     "text": "The fake captain arrested the confused mayor for crooked record books and locked him up.",
+     "shows": [
+      "shoemaker",
+      "mayor"
+     ]
+    },
+    {
+     "id": "l8",
+     "text": "He demanded the key to the heavy treasury and called it a high military confiscation.",
+     "shows": [
+      "shoemaker",
+      "treasury_door"
+     ]
+    },
+    {
+     "id": "l9",
+     "text": "The terrified clerk handed over thousands of valuable marks in gold and silver coins.",
+     "shows": [
+      "clerk",
+      "coins"
+     ]
+    },
+    {
+     "id": "l10",
+     "text": "He signed a receipt and boarded a train, leaving the soldiers to guard the empty room.",
+     "shows": [
+      "shoemaker",
+      "train",
+      "receipt"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "Days later the police opened the cashbox and found only a few scrap papers.",
+     "shows": [
+      "police",
+      "cashbox"
+     ]
+    },
+    {
+     "id": "l12",
+     "text": "The proud empire had been brought to its knees by an old cheap uniform.",
+     "shows": [
+      "uniform"
+     ]
+    }
+   ],
+   "plant": {
+    "line": "l4",
+    "object": "cashbox"
+   },
+   "twist": "l9",
+   "payoff": {
+    "line": "l11",
+    "object": "cashbox"
+   },
+   "models": [
+    {
+     "what": "town hall building",
+     "kind": "townhall",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "Prussian train carriage",
+     "kind": "train",
+     "traction": "steam",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "town hall desk",
+     "kind": "office",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    }
+   ],
+   "scene": {
+    "cast": [
+     "captain",
+     "mayor"
+    ],
+    "prop": "cashbox",
+    "lines": [
+     "The captain lifts the cashbox off the first crate.",
+     "He hands the cashbox to the very confused mayor.",
+     "The mayor stands the cashbox on another wooden crate.",
+     "This simple metal cashbox held the entire town's fortune."
+    ]
+   }
+  },
+  "writer": "free",
+  "plan": {
+   "camera": {
+    "id": "pull_reveal",
+    "what": "in on the hands, then back until the whole place shows",
+    "p": {
+     "keys": [
+      [
+       -1,
+       {
+        "d": 1.36
+       }
+      ],
+      [
+       0,
+       {
+        "d": 0.98
+       }
+      ],
+      [
+       1,
+       {
+        "d": 1.75,
+        "h": 0.35
+       }
+      ]
+     ]
+    }
+   },
+   "framing": {
+    "id": "high_view",
+    "what": "from above the heads, looking down on the table and the hands",
+    "p": {
+     "dist": 3.35,
+     "h": 2.3,
+     "fov": 52,
+     "ty": 0.75,
+     "az": 3
+    }
+   },
+   "light": {
+    "id": "grey_harbour",
+    "what": "flat grey day over the water",
+    "p": {
+     "place": "jetty",
+     "state": "sea_grey"
+    }
+   },
+   "motion": {
+    "id": "nervous_sly",
+    "what": "bent knees, leaning in, eyes around, hand into the pocket",
+    "p": {
+     "crouch": 0.935,
+     "lean": 0.06,
+     "sway": 0.05,
+     "rate": 0.8,
+     "head": 0.2,
+     "wait": "none",
+     "after": "pocket",
+     "face": {
+      "a": [
+       [
+        0,
+        "worry"
+       ],
+       [
+        1.6,
+        "gulp"
+       ],
+       [
+        3.6,
+        "smug"
+       ]
+      ],
+      "b": [
+       [
+        0,
+        "think"
+       ],
+       [
+        2.4,
+        "worry"
+       ],
+       [
+        4.6,
+        "smug"
+       ]
+      ]
+     }
+    }
+   },
+   "pacing": {
+    "id": "hold_then_go",
+    "what": "the object stays in the hand too long, then everything at once",
+    "p": {
+     "camera": "even",
+     "at": [
+      0,
+      0.07,
+      0.15,
+      0.53,
+      0.61,
+      0.83,
+      0.89,
+      1
+     ]
+    }
+   },
+   "moods": [
+    "sly",
+    "tense",
+    "curious",
+    "busy"
+   ],
+   "seed": "koepenick",
+   "work": "free",
+   "by": "model",
+   "others": [
+    {
+     "camera": "arc_left",
+     "framing": "high_view",
+     "light": "desert_dusk",
+     "motion": "nervous_sly",
+     "pacing": "steady"
+    },
+    {
+     "camera": "arc_left",
+     "framing": "high_view",
+     "light": "candle_evening",
+     "motion": "stiff_proud",
+     "pacing": "hold_then_go"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "microwave",
+  "niche": "invention",
+  "topic": "the engineer whose chocolate bar melted in his pocket beside a radar tube, and the oven that came out of it",
+  "rounds": 2,
+  "findings": [],
+  "script": {
+   "lang": "en",
+   "niche": "invention",
+   "mood": [
+    "curious",
+    "playful"
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "text": "An engineer stood by a humming radar tube, and his chocolate bar suddenly melted fast.",
+     "shows": [
+      "engineer",
+      "radar_tube",
+      "chocolate_bar"
+     ]
+    },
+    {
+     "id": "l2",
+     "text": "He felt a sticky mess in his pocket, and he pulled the wrapper out slowly.",
+     "shows": [
+      "engineer",
+      "chocolate_bar"
+     ]
+    },
+    {
+     "id": "l3",
+     "text": "The radar was meant to track distant planes, but it had a strange hidden side.",
+     "shows": [
+      "radar_tube",
+      "screen"
+     ]
+    },
+    {
+     "id": "l4",
+     "text": "He placed a bag of dry popcorn kernels near the tube on a wooden crate.",
+     "shows": [
+      "engineer",
+      "popcorn_bag",
+      "crate"
+     ]
+    },
+    {
+     "id": "l5",
+     "text": "The invisible energy waves hit the kernels, and they began to pop very fast.",
+     "shows": [
+      "popcorn_bag",
+      "radar_tube"
+     ]
+    },
+    {
+     "id": "l6",
+     "text": "He watched the kernels jump, and he knew he found a new way to cook.",
+     "shows": [
+      "engineer",
+      "popcorn_bag"
+     ]
+    },
+    {
+     "id": "l7",
+     "text": "He built a metal box to trap the energy waves inside a very small space.",
+     "shows": [
+      "engineer",
+      "metal_box"
+     ]
+    },
+    {
+     "id": "l8",
+     "text": "It cooked food in seconds, and he showed it to his very busy boss.",
+     "shows": [
+      "metal_box",
+      "boss"
+     ]
+    },
+    {
+     "id": "l9",
+     "text": "The bosses were skeptical, and they thought it was just a silly, useless toy.",
+     "shows": [
+      "boss",
+      "metal_box"
+     ]
+    },
+    {
+     "id": "l10",
+     "text": "He put the popcorn bag inside, and it turned into a giant fluffy white snack.",
+     "shows": [
+      "popcorn_bag",
+      "metal_box"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "The radar tube had created a machine for every kitchen in the wide, busy world.",
+     "shows": [
+      "metal_box",
+      "kitchen_counter"
+     ]
+    },
+    {
+     "id": "l12",
+     "text": "That first bag of popcorn proved the real power of the invisible, hot energy.",
+     "shows": [
+      "popcorn_bag",
+      "metal_box"
+     ]
+    }
+   ],
+   "plant": {
+    "line": "l4",
+    "object": "popcorn_bag"
+   },
+   "twist": "l9",
+   "payoff": {
+    "line": "l10",
+    "object": "popcorn_bag"
+   },
+   "models": [
+    {
+     "what": "radar tube, 1940s",
+     "kind": "machine",
+     "traction": "none",
+     "year": 1945,
+     "region": "US",
+     "module": "build"
+    },
+    {
+     "what": "crate, 1940s",
+     "kind": "furniture",
+     "traction": "none",
+     "year": 1945,
+     "region": "US",
+     "module": "build"
+    },
+    {
+     "what": "metal box oven, 1940s",
+     "kind": "machine",
+     "traction": "none",
+     "year": 1945,
+     "region": "US",
+     "module": "build"
+    }
+   ],
+   "scene": {
+    "cast": [
+     "engineer",
+     "tycoon"
+    ],
+    "prop": "kettle",
+    "lines": [
+     "The engineer lifts the heavy kettle off the wooden crate.",
+     "He hands the warm steel kettle to the waiting tycoon.",
+     "The tycoon stands the metal kettle on the second crate.",
+     "This simple kettle now boils water with invisible radar waves."
+    ]
+   }
+  },
+  "writer": "free",
+  "plan": {
+   "camera": {
+    "id": "track_side",
+    "what": "slides sideways with the object from one person to the other",
+    "p": {
+     "keys": [
+      [
+       -1,
+       {
+        "d": 1.42,
+        "z": -0.3
+       }
+      ],
+      [
+       0,
+       {
+        "d": 1.08,
+        "z": -0.3
+       }
+      ],
+      [
+       1,
+       {
+        "d": 1.08,
+        "z": 0.3
+       }
+      ]
+     ]
+    }
+   },
+   "framing": {
+    "id": "wide_close",
+    "what": "near with a wide lens: the front grows, lines run",
+    "p": {
+     "dist": 2.75,
+     "h": 1.65,
+     "fov": 66,
+     "ty": 0.82,
+     "az": 2
+    }
+   },
+   "light": {
+    "id": "day_kitchen",
+    "what": "bright clean day through a window",
+    "p": {
+     "place": "kitchen",
+     "state": "kitchen"
+    }
+   },
+   "motion": {
+    "id": "merry_bouncy",
+    "what": "springs on the knees, waves hello, cheers at the end",
+    "p": {
+     "crouch": 0.97,
+     "bounce": 0.035,
+     "sway": 0.07,
+     "rate": 0.9,
+     "wait": "wave",
+     "after": "cheer",
+     "face": {
+      "a": [
+       [
+        0,
+        "grin"
+       ],
+       [
+        3.4,
+        "laugh"
+       ]
+      ],
+      "b": [
+       [
+        0,
+        "grin"
+       ],
+       [
+        2.4,
+        "surprise"
+       ],
+       [
+        3.4,
+        "grin"
+       ]
+      ]
+     }
+    }
+   },
+   "pacing": {
+    "id": "steady",
+    "what": "even beats, the camera at one speed",
+    "p": {
+     "camera": "even",
+     "at": [
+      0,
+      0.08,
+      0.16,
+      0.42,
+      0.49,
+      0.73,
+      0.81,
+      1
+     ]
+    }
+   },
+   "moods": [
+    "curious",
+    "playful",
+    "hopeful",
+    "tense"
+   ],
+   "seed": "microwave",
+   "work": "free",
+   "by": "model",
+   "others": [
+    {
+     "camera": "arc_left",
+     "framing": "wide_close",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "quick_start"
+    },
+    {
+     "camera": "arc_left",
+     "framing": "eye_normal",
+     "light": "day_kitchen",
+     "motion": "stiff_proud",
+     "pacing": "steady"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tea-bag",
+  "niche": "invention",
+  "topic": "the tea merchant who sent samples in little silk bags, and the customers who dropped the whole bag into the pot",
+  "rounds": 1,
+  "findings": [],
+  "script": {
+   "lang": "en",
+   "niche": "invention",
+   "mood": [
+    "playful",
+    "curious"
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "text": "A clever tea merchant changed how the world brews by packing leaves inside small silk bags.",
+     "shows": [
+      "merchant",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l2",
+     "text": "He shipped costly samples to his best clients in these tiny handmade pouches.",
+     "shows": [
+      "merchant",
+      "silk_bag",
+      "client"
+     ]
+    },
+    {
+     "id": "l3",
+     "text": "The merchant wanted wealthy buyers to taste his premium loose blend with total ease.",
+     "shows": [
+      "merchant",
+      "tea_leaves"
+     ]
+    },
+    {
+     "id": "l4",
+     "text": "Instead of opening the pouch, his customers found a completely new way to use the silk bag.",
+     "shows": [
+      "customer",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l5",
+     "text": "They never ripped open the fabric to pour out the dry tea leaves.",
+     "shows": [
+      "customer",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l6",
+     "text": "Instead they dropped the whole thing directly into their steaming hot water pot.",
+     "shows": [
+      "silk_bag",
+      "kettle"
+     ]
+    },
+    {
+     "id": "l7",
+     "text": "The fine woven silk held the leaves inside while rich dark flavor seeped through the mesh.",
+     "shows": [
+      "silk_bag",
+      "tea_water"
+     ]
+    },
+    {
+     "id": "l8",
+     "text": "It was the first time anyone had ever brewed loose leaves like this before.",
+     "shows": [
+      "customer",
+      "kettle"
+     ]
+    },
+    {
+     "id": "l9",
+     "text": "The stunned merchant saw the mistake and quickly turned it into a massive global business.",
+     "shows": [
+      "merchant",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l10",
+     "text": "Soon every busy kitchen featured these bags to save time and stop the messy cleanup.",
+     "shows": [
+      "kitchen",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "He sold millions of those simple inventions to thirsty people across the whole globe.",
+     "shows": [
+      "merchant",
+      "silk_bag"
+     ]
+    },
+    {
+     "id": "l12",
+     "text": "Next time you dunk your morning brew, thank that accidental little silk bag.",
+     "shows": [
+      "customer",
+      "silk_bag"
+     ]
+    }
+   ],
+   "plant": {
+    "line": "l4",
+    "object": "silk_bag"
+   },
+   "twist": "l10",
+   "payoff": {
+    "line": "l12",
+    "object": "silk_bag"
+   },
+   "models": [
+    {
+     "what": "tea merchant shop",
+     "kind": "building",
+     "traction": "none",
+     "year": 1908,
+     "region": "US",
+     "module": "build"
+    }
+   ],
+   "scene": {
+    "cast": [
+     "tycoon",
+     "engineer"
+    ],
+    "prop": "kettle",
+    "lines": [
+     "The tycoon lifts the heavy kettle off the wooden crate.",
+     "He hands the warm kettle to the waiting eager engineer.",
+     "The engineer stands the kettle on the second nearby crate.",
+     "This simple kettle brewed a fortune inside one silk bag."
+    ]
+   }
+  },
+  "writer": "free",
+  "plan": {
+   "camera": {
+    "id": "arc_left",
+    "what": "circles to the left around the two people",
+    "p": {
+     "keys": [
+      [
+       -1,
+       {
+        "d": 1.38,
+        "az": 16
+       }
+      ],
+      [
+       0,
+       {
+        "d": 1.03,
+        "az": 18
+       }
+      ],
+      [
+       1,
+       {
+        "d": 1.05,
+        "az": -14
+       }
+      ]
+     ]
+    }
+   },
+   "framing": {
+    "id": "eye_normal",
+    "what": "eye height, normal lens",
+    "p": {
+     "dist": 4.0,
+     "h": 1.5,
+     "fov": 44,
+     "ty": 0.95,
+     "az": 3
+    }
+   },
+   "light": {
+    "id": "day_kitchen",
+    "what": "bright clean day through a window",
+    "p": {
+     "place": "kitchen",
+     "state": "kitchen"
+    }
+   },
+   "motion": {
+    "id": "calm_sure",
+    "what": "quiet stance, a nod when it is done",
+    "p": {
+     "sway": 0.02,
+     "rate": 0.35,
+     "wait": "none",
+     "after": "nod",
+     "face": {
+      "a": [
+       [
+        0,
+        "calm"
+       ],
+       [
+        3.6,
+        "smile"
+       ]
+      ],
+      "b": [
+       [
+        0,
+        "smile"
+       ],
+       [
+        2.2,
+        "calm"
+       ],
+       [
+        4.6,
+        "smile"
+       ]
+      ]
+     }
+    }
+   },
+   "pacing": {
+    "id": "quick_start",
+    "what": "hands move at once, then time to react",
+    "p": {
+     "camera": "early",
+     "at": [
+      0,
+      0.03,
+      0.11,
+      0.33,
+      0.4,
+      0.63,
+      0.71,
+      1
+     ]
+    }
+   },
+   "moods": [
+    "curious",
+    "playful",
+    "hopeful",
+    "calm"
+   ],
+   "seed": "tea-bag",
+   "work": "free",
+   "by": "model",
+   "others": [
+    {
+     "camera": "crane_up",
+     "framing": "eye_normal",
+     "light": "day_kitchen",
+     "motion": "wide_eyed",
+     "pacing": "steady"
+    },
+    {
+     "camera": "arc_left",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "stiff_proud",
+     "pacing": "steady"
+    }
+   ]
+  }
+ }
+]

@@ -7,6 +7,7 @@ import json
 import pytest
 
 from pipeline import director, look
+from tests.conftest import ROOT
 from tests.test_director import _episode
 from tests.test_sz_rules import rows
 
@@ -57,6 +58,7 @@ def test_thirty_films_in_a_row_never_repeat_a_look(work):
         assert res["ok"], (i, res)
         for f in last[-look.WINDOW:]:
             assert len(look.shared(plan, f["look"])) < len(look.AXES)
+        assert all(plan["light"]["id"] != f["look"]["light"] for f in last[-3:]) and all(plan["camera"]["id"] != f["look"]["camera"] for f in last[-2:]), i
         last.append({"slug": f"film-{i}", "look": look.ids(plan)})
     for ax in look.AXES:
         assert len({f["look"][ax] for f in last}) >= 4, ax
@@ -125,6 +127,16 @@ def test_a_film_that_measures_like_another_is_a_fix_that_names_the_axes():
     assert [f["kind"] for f in res["fixes"]] == ["look:same"] and "old" in res["fixes"][0]["what"]
     far = sig(**{f"{ax}__{k}": 9 * u for ax, unit in look.SCALE.items() for k, u in unit.items()})
     assert look.novelty(plan, far, last, "free")["ok"]
+
+
+def test_the_gate_on_ten_real_films():
+    """Five plans, each filmed with two casts, props and sides (letter = the plan): another cast is not another look, another plan is."""
+    films = json.loads((ROOT / "tests" / "fixtures" / "look" / "ten_films.json").read_text(encoding="utf-8"))
+    plan = look.plan_look(script(), "x", [], "free")
+    for (a, sa), (b, sb) in itertools.combinations(films.items(), 2):
+        for work in ("claude", "free"):
+            res = look.novelty(plan, sa, [{"slug": b, "look": {}, "sig": sb}], work)
+            assert res["ok"] == (a[0] != b[0]), (a, b, res["nearest"])
 
 
 def test_only_the_last_ten_films_count():

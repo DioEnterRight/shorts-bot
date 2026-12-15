@@ -2,6 +2,7 @@
 
   python sz/ours/tools/look_film.py prove [axis[:option] ...]   every option (or the named ones) on the base look, with stagecheck --strict (the hand and
                                                                 staging rules of free work); writes sz/ws/qc/look-film/proof.json
+  python sz/ours/tools/look_film.py frames [light ...]         the look frame (style anchor) of every light, checked with the pack's lookcheck
   python sz/ours/tools/look_film.py record                      the passes go into look_library.json as each option's `worked` run, then LOOK_LIBRARY.md is written
   python sz/ours/tools/look_film.py run <slug> camera=arc_left light=lantern_night ... [--still=1,4,7] [--nocheck]   one combination
 
@@ -105,6 +106,24 @@ def prove(names: list[str]) -> int:
     return 1 if bad else 0
 
 
+def frames(names: list[str]) -> int:
+    """One clean look frame per light (sz/ours/look_frames/<light>.jpg): the style anchor of every film planned in that light. Each set of stills must pass the pack's lookcheck."""
+    lib, bad = json.loads(LIB.read_text(encoding="utf-8")), 0
+    (OURS / "look_frames").mkdir(exist_ok=True)
+    for light in names or lib["light"]:
+        setup("look-film", dict(BASE, light=light))
+        out = WS / "qc" / "look-film" / "frame"
+        shutil.rmtree(out, ignore_errors=True)
+        stills("look-film", "1.3,3.5,6.2,8.4", "1&nocap=1", "frame")
+        st = [f"qc/look-film/frame/{p.name}" for p in sorted(out.glob("t*.jpg"))]
+        r = subprocess.run(["node", "tools/lookcheck.mjs", *st], check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print("ok  " if r.returncode == 0 else "FAIL", light, next((x for x in r.stdout.splitlines() if x.startswith("MEAN")), ""), flush=True)
+        bad += r.returncode != 0
+        if r.returncode == 0:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(WS / st[1]), "-vf", "scale=540:-2", "-q:v", "4", str(OURS / "look_frames" / f"{light}.jpg")], check=True)
+    return 1 if bad else 0
+
+
 def record() -> int:
     """proof.json -> the library's `worked` runs (the worked example of every option) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
     lib, proof = json.loads(LIB.read_text(encoding="utf-8")), json.loads((WS / "qc" / "look-film" / "proof.json").read_text(encoding="utf-8"))
@@ -153,6 +172,8 @@ def markdown(lib: dict) -> str:
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "frames":
+        sys.exit(frames(a[1:]))
     if a and a[0] == "record":
         sys.exit(record())
     if a and a[0] == "prove":

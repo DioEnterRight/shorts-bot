@@ -377,13 +377,17 @@ def stage_look(ep: Path, R: Report):
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
 
 
+OURS_FRAMES = Path(__file__).resolve().parents[1] / "look_frames"
+
+
 def look_auto(ep: Path, anchor: str | None = None) -> int:
     """No image tool in the bot: the skill's honest route 'none (pack only)'. A pack look-pack frame is the anchor; the cast is the engine rig."""
     if status_get(ep, "Style anchor"):
         print("Style anchor already set; nothing changed")
         return 0
     lp = ws_root(ep) / "look_pack"
-    pick = (lp / anchor) if anchor and (lp / anchor).exists() else next((p for p in sorted(lp.glob("*.jpg")) if not p.name.startswith("char_")), None) if lp.exists() else None
+    own = OURS_FRAMES / Path(anchor).name if anchor and anchor.startswith("look_frames/") else None   # the proven look frame of a look-library light (1f4)
+    pick = own if own and own.exists() else (lp / anchor) if anchor and (lp / anchor).exists() else next((p for p in sorted(lp.glob("*.jpg")) if not p.name.startswith("char_")), None) if lp.exists() else None
     if not pick:
         print("no look_pack images in the workspace (run sz/ours/setup_ws.sh)")
         return 1
@@ -392,11 +396,11 @@ def look_auto(ep: Path, anchor: str | None = None) -> int:
     shutil.copy(pick, refs / pick.name)
     shutil.copy(lp / "char_01_hero.jpg", refs / "char_01_hero.jpg") if (lp / "char_01_hero.jpg").exists() else None
     (refs / "REVIEW.md").write_text(
-        f"# Look targets ({now()}, sz_rules look-auto)\n- refs/{pick.name}: the pack's look frame (light, materials, density)\n"
+        f"# Look targets ({now()}, sz_rules look-auto)\n- refs/{pick.name}: {'the look frame of the planned light (sz/ours/look_frames)' if pick == own else 'the pack' + chr(39) + 's look frame'} (light, materials, density)\n"
         "- refs/char_01_hero.jpg: the cast drawing (every figure is the engine rig cast/figure.js)\n"
         "Character check: pass (cast drawn by the engine rig, the pack's own puppet; no generated character images)\n", encoding="utf-8")
     status_line(ep, "Look targets route", "none (pack only, paint-overs skipped)")
-    status_line(ep, "Style anchor", f"refs/{pick.name} (approved {now()} by sz_rules look-auto: pack image, no image tool)")
+    status_line(ep, "Style anchor", f"refs/{pick.name} (approved {now()} by sz_rules look-auto: {'look library frame' if pick == own else 'pack image'}, no image tool)")
     print(f"pack-only look targets: refs/{pick.name}")
     return 0
 

@@ -571,7 +571,12 @@
    ],
    "p": {
     "place": "field_lab",
-    "state": "lab"
+    "state": "lab",
+    "fill": [
+     "#ffe6c4",
+     "#7a5a40",
+     0.55
+    ]
    },
    "worked": {
     "look": {
@@ -646,7 +651,12 @@
    ],
    "p": {
     "place": "factory_yard",
-    "state": "yard_spring"
+    "state": "yard_spring",
+    "fill": [
+     "#e6efff",
+     "#8a7a66",
+     0.25
+    ]
    },
    "worked": {
     "look": {
@@ -720,7 +730,12 @@
    ],
    "p": {
     "place": "desert_pass",
-    "state": "desert_cave_dusk"
+    "state": "desert_cave_dusk",
+    "fill": [
+     "#b9a2ff",
+     "#8a5a52",
+     0.9
+    ]
    },
    "worked": {
     "look": {
@@ -770,7 +785,12 @@
    ],
    "p": {
     "place": "desert_pass",
-    "state": "desert_cave_night"
+    "state": "desert_cave_night",
+    "fill": [
+     "#9fb4ff",
+     "#5d4a52",
+     0.6
+    ]
    },
    "worked": {
     "look": {

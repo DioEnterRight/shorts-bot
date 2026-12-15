@@ -294,6 +294,7 @@ def shared(a: dict, b: dict) -> list[str]:
 
 # ───────────────────────── the LOOK PLAN ─────────────────────────
 MAX_SHARED = {"claude": 3, "free": 2}     # axes a new look may share with any one of the last films (5 axes; free work: stricter)
+RESTS = {"light": 3, "camera": 2}         # what a viewer notices first: a light (and its place) rests for three films, a camera move for two
 
 
 def _rank(opts: dict, want: list[str], last: list[dict], ax: str, text: str) -> list[tuple[float, str]]:
@@ -328,11 +329,13 @@ def shortlist(script: dict | None, seed: int | str, last: list[dict] | None = No
         pools[ax] = [(s, o) for s, o in ranked if s >= cut]         # the best five (and their equals) of the axis
     combos = [dict(zip(AXES, (o for _, o in c)), _s=sum(s for s, _ in c) + 6 * rnd.random()) for c in itertools.product(*(pools[ax] for ax in AXES))]
     combos.sort(key=lambda c: (-c["_s"], [c[ax] for ax in AXES]))
-    fits = lambda c, limit: not _clash(c, lib) and all(len(shared(c, f.get("look") or {})) <= limit for f in last)
+    films = [f for f in last if f.get("look")]
+    fits = lambda c, limit: not _clash(c, lib) and all(len(shared(c, f["look"])) <= limit for f in films)
+    rested = lambda c: all(c[ax] != ids(f["look"]).get(ax) for ax, n_ in RESTS.items() for f in films[-n_:])
     picked: list[dict] = []
     for limit in range(MAX_SHARED.get(work, 2), len(AXES)):          # a full history can leave nothing at the strict limit: one axis looser, never the same combination
         for c in combos:
-            if len(picked) < n and fits(c, limit) and all(len(shared(c, p)) <= 2 for p in picked):
+            if len(picked) < n and fits(c, limit) and (rested(c) or limit > MAX_SHARED.get(work, 2)) and all(len(shared(c, p)) <= 2 for p in picked):
                 picked.append({ax: c[ax] for ax in AXES})
         if len(picked) >= n:
             break
@@ -383,7 +386,9 @@ def brief(plan: dict) -> str:
 
 
 # ───────────────────────── the novelty gate ─────────────────────────
-MIN_APART = {"claude": .35, "free": .5}    # the measured distance a new film keeps from each of the last 10
+# the measured distance a new film keeps from each of the last 10. Calibrated on ten look films (tests/fixtures/look/ten_films.json): one plan with other people,
+# another prop and mirrored measures .14-.25 from itself, two different plans .70-1.08; only the light changed .51 (the plan's own check stops that one)
+MIN_APART = {"claude": .35, "free": .5}
 
 
 def novelty(plan: dict | None, sig: dict | None, last: list[dict] | None = None, work: str = "claude") -> dict:
@@ -494,7 +499,7 @@ def remember_film(ep: Path, plan: dict | None, work: str, film: str) -> None:
 def reel_row(ep: Path) -> dict:
     """compare_ref.py on the episode's look frame: how near its light and colour numbers sit to the 15 reference reels (band score) and to the
     closest reel frame (match score). Recorded with the look step; skipped where the reels are not (they never leave the owner's PC)."""
-    frames = sorted((Path(ep) / "refs").glob("*.jpg")) or sorted((Path(ep) / "look").glob("*.jpg"))
+    frames = sorted((Path(ep) / "look").glob("*.jpg"))   # the film's own frame; refs/ holds the anchor, which is not our picture
     reels = Path(os.environ.get("REEL_REF_DIR", "C:/Users/Asus/shorts-bot-local/reel_ref/segmentzerostories"))
     if not frames or not reels.exists():
         return {"skipped": "no look frame" if not frames else "the reference reels are not on this machine"}

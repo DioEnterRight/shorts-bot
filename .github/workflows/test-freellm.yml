@@ -10,6 +10,10 @@ on:
         description: "also write five test scripts with a free model and let it choose each film's look"
         type: boolean
         default: false
+      replan:
+        description: "with looks: keep the recorded scripts (sz/ours/tests/look_scenes/scripts.json), only choose the looks again"
+        type: boolean
+        default: false
 
 concurrency:
   group: shorts-freellm-test
@@ -44,7 +48,7 @@ jobs:
 
       - name: Five free scripts and their looks
         if: inputs.looks
-        run: python sz/ours/tools/look_live.py out/look_live
+        run: python sz/ours/tools/look_live.py out/look_live ${{ inputs.replan && 'sz/ours/tests/look_scenes/scripts.json' || '' }}
 
       - name: Keep the scripts
         if: always() && inputs.looks

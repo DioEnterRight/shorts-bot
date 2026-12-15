@@ -53,6 +53,7 @@ export async function place(ctx, light) {
   const D = PLACES[light.place]; if (!D) throw new Error(`look: no place ${light.place}; one of ${Object.keys(PLACES).join(', ')}`);
   ctx.setRange(.1, light.far || 4000);
   const b = await D.build(ctx, light.state), c = Math.cos(D.yaw), s = Math.sin(D.yaw), o = new THREE.Vector3(b.o[0] + D.mark[0], b.o[1], b.o[2] + D.mark[1]);
+  if (light.fill) ctx.scene.add(new THREE.HemisphereLight(...light.fill));   // a dark state: a weak fill until the picture reads on a phone (tools/lookcheck.mjs: median luma .2)
   ctx.scene.updateMatrixWorld(true);
   // the floor under a local point: the set's own ground, found once per point by a ray (a yard is not flat)
   const memo = new Map(), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0);
