@@ -2883,7 +2883,8 @@
       "ig_state": "posted",
       "yt_video_id": "FUuUedT8K-Q",
       "yt_state": "posted",
-      "published_at": "2026-12-01T07:16+05:30"
+      "published_at": "2026-12-01T07:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-061610-en-the-cobra-effect",
@@ -6833,12 +6834,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261215-012625-en-layaway",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-15T06:18+05:30",
       "slot": "2026-12-15 07:12",
       "ig_media_id": "17924786790538017",
       "ig_link": "https://www.instagram.com/reel/Dg84CBpNmeY/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "7RSZOXjRHio",
+      "yt_state": "posted",
+      "published_at": "2026-12-15T07:24+05:30"
     }
   ],
   "version": 2,

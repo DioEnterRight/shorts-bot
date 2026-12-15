@@ -1129,6 +1129,12 @@
       "video_id": "kokMHoa_biI",
       "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T01:54:45+00:00",
+      "video_id": "7RSZOXjRHio",
+      "local_id": "20261215-012625-en-layaway",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1783,6 +1789,10 @@
     {
       "ts": "2026-12-14T23:55:47+00:00",
       "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus"
+    },
+    {
+      "ts": "2026-12-15T01:54:45+00:00",
+      "local_id": "20261215-012625-en-layaway"
     }
   ],
   "attempts": [
@@ -2600,6 +2610,11 @@
       "ts": "2026-12-14T23:55:47+00:00",
       "local_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T01:54:45+00:00",
+      "local_id": "20261215-012625-en-layaway",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2887,5 +2902,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T01:44:15+00:00"
+  "last_reconcile": "2026-12-15T01:54:45+00:00"
 }
