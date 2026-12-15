@@ -111,13 +111,28 @@ def tile(rows: list[list], out: Path, quality: int = 88) -> Path:
     return out
 
 
-def files_sha(cid: str) -> str:
-    """The costume's own file, the shared kit and the fixture, line endings normalised: a verdict is for these bytes."""
-    info = json.loads((WS / "qc" / "cast_lint.json").read_text(encoding="utf-8"))["cast"][cid]
+def bytes_sha(*files: Path) -> str:
+    """One stamp for these files, line endings normalised."""
     h = hashlib.sha256()
-    for f in (CAST / info["file"], CAST / "in_kit.js"):
+    for f in files:
         h.update(f.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
+
+
+FIXTURE = (OURS / "tests" / "cast_fixture" / "film.js", OURS / "tests" / "cast_fixture" / "timeline.json")
+
+
+def files_sha(cid: str, stage: str) -> str:
+    """The costume's own file and the shared kit, for mid and final also the fixture they were filmed in: a verdict is for these bytes."""
+    info = json.loads((WS / "qc" / "cast_lint.json").read_text(encoding="utf-8"))["cast"][cid]
+    return bytes_sha(CAST / info["file"], CAST / "in_kit.js", *(FIXTURE if stage != "rough" else ()))
+
+
+def passed(cid: str, stage: str, v: dict | None) -> int:
+    """The last round in which the director passed this stage for the costume as it is now (0 = never). A later round on the same costume with another
+    fixture is a recheck: its remarks stay in the record and `status` shows them, but they do not undo the pass of an unchanged costume."""
+    good = {files_sha(cid, stage), files_sha(cid, "rough")}   # (verdicts up to 2026-12-15 carry the costume's stamp alone)
+    return max([x["round"] for x in [*(v or {}).get("history", []), *([v] if v else [])] if x["verdict"] == "pass" and x["sha"] in good], default=0)
 
 
 def facts(cid: str) -> str:
@@ -223,7 +238,7 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
         rows += [{"kind": f"cast:{r['rule']}", "what": r["detail"], "where": info["file"], "fix": "sz/ours/CHARACTER_STANDARD.md"} for r in info["rows"] if not r["ok"]]
         for prev in STAGES[: STAGES.index(stage)]:
             v = director.load_json(pf / f"director_{prev}.json")
-            if not v or v["verdict"] != "pass":
+            if not passed(cid, prev, v):
                 raise SystemExit(f"{cid}: {prev} has not passed yet (stages are judged in order)")
     names = {"rough": ["rough_views.jpg", "rough_side_by_side.jpg", "rough_walk.jpg", "rough_faces.jpg"], "mid": ["mid_strip.jpg", "rough_views.jpg"], "final": ["final_side_by_side.jpg", "final_scene.jpg", "final_phone.jpg"]}[stage]
     if questions is not None:   # a prop: its views alone belong to the same call as the fixture strip
@@ -237,7 +252,7 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
         if stage == "mid":
             grip_rows = [{**x, "file": str((ROOT / x["file"]).resolve())} for x in g.get("grips") or []]
     machine = {"verdict": "fix" if rows else "pass", "fixes": rows, "strict": False}
-    sha = sha or files_sha(cid)
+    sha = sha or files_sha(cid, stage)
     # what is judged is these images: the director keeps the stricter verdict for an input it has seen, so the input's stamp is the images' bytes as well as the costume's
     seen = hashlib.sha256(sha.encode())
     for f in [*files, *(x["file"] for x in grip_rows)]:
@@ -262,7 +277,7 @@ PROP_FACTS = {
     "tiffin": "A three-tier round stainless steel lunch carrier (tiffin, dabba) with a domed lid, side clamps and a carrying bail, as office workers in India carry. Built 1.4x real size.",
     "kettle": "A round aluminium tea kettle with a lid, a curved spout and a wire bail, as street tea sellers in India use. Built 1.4x real size.",
     "chai_rack": "A wire carrier with six small glasses of milk tea and a carrying bail, as tea boys in India carry to shops and offices. Built 1.4x real size.",
-    "jhola": "A cotton shoulder bag (jhola) with a red printed band, rounded and full, carried by one broad flat red cotton strap that arches over its mouth from side to side. Real size.",
+    "jhola": "A cotton shoulder bag (jhola) with a red printed band, rounded and full, carried by one flat red cotton strap that arches over its mouth from side to side. Real size.",
 }
 
 
@@ -280,7 +295,7 @@ def prop(name: str, who: str) -> dict:
 
 def prop_judge(name: str) -> dict:
     pf = PROOF / "props" / name
-    sha = hashlib.sha256((CAST / "in_props.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
+    sha = bytes_sha(CAST / "in_props.js", *FIXTURE)
     q = ["Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.", "Is it the right size in the hand of the figure (a held prop is a little over real size)?",
          "Does the person take it, walk with it and set it down the way a person does, with nothing passing through the body or the crates?"]
     return judge(name, "mid", pf=pf, questions=q, text=PROP_FACTS[name], sha=sha)
@@ -288,17 +303,19 @@ def prop_judge(name: str) -> dict:
 
 def status() -> int:
     data = lint([])
-    print(f"\n{'character':<14}{'from':<16}{'rough':<10}{'mid':<10}{'final':<10}current")
+    print(f"\n{'character':<14}{'from':<16}{'rough':<10}{'mid':<26}{'final':<26}accepted")
     bad = 0
     for cid, info in data["cast"].items():
         v = [director.load_json(PROOF / cid / f"director_{s}.json") for s in STAGES]
-        cell = [f"{x['verdict']} r{x['round']}" if x else "-" for x in v]
-        cur = bool(v[2] and v[2]["sha"] == files_sha(cid))
-        bad |= not (all(x and x["verdict"] == "pass" for x in v) and cur)
-        print(f"{cid:<14}{info['from']:<16}{cell[0]:<10}{cell[1]:<10}{cell[2]:<10}{'yes' if cur else 'NO'}")
+        ok = [passed(cid, s, x) for x, s in zip(v, STAGES, strict=True)]
+        cell = ["-" if not x else f"pass r{n}" + (f", recheck {x['verdict']} r{x['round']}" if n != x["round"] else "") if n else f"{x['verdict']} r{x['round']}" for x, n in zip(v, ok, strict=True)]
+        bad |= not all(ok)
+        print(f"{cid:<14}{info['from']:<16}{cell[0]:<10}{cell[1]:<26}{cell[2]:<26}{'yes' if all(ok) else 'NO'}")
     for d in sorted((PROOF / "props").glob("*/director_mid.json")):
         x = director.load_json(d)
-        print(f"prop {d.parent.name:<25}{x['verdict']} r{x['round']}")
+        cur = x["sha"] == bytes_sha(CAST / "in_props.js", *FIXTURE)
+        bad |= not (x["verdict"] == "pass" and cur)
+        print(f"prop {d.parent.name:<25}{x['verdict']} r{x['round']:<14}{'yes' if cur else 'NO'}")
     return int(bad)
 
 

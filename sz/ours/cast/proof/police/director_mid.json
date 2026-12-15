@@ -1,20 +1,33 @@
 {
  "id": "police",
  "stage": "mid",
- "round": 5,
- "sha": "169a14f785df6922",
- "verdict": "pass",
+ "round": 6,
+ "sha": "4eba66f2c37337ad",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "See-through lower coat and trousers in the room render",
+   "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
+   "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+   "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+   "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+  }
+ ],
  "answer": {
-  "film_sha": "3ea6285c08021d44",
-  "sight": "5357",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "77087b8d9a75afe1",
+  "sight": "1883",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes. In the kitchen light the khaki coat, brown skin, black moustache, khaki cap with its round cockade, the navy whistle cord, the red and blue shoulder board, the brown belt and the pockets all read clearly against the cream wall and the teal and white floor. Nothing is lost. The olive stick legs and brown boots read fine. The khaki coat is close in value to the wall, but the thick dark outline separates them. The blank name plate shows in the last frame at the end of the strip.",
-   "2": "Yes. He reaches the lamp on the left box at 1.1 s with his fist over the bail. He carries it low at his side while walking at 2.1 s and in the strip frames 3 to 6, with the lamp hanging from the handle and swinging a little. He sets it on the right box at about 3.1 to 3.7 s and lets go at 4.0 s with the lamp standing on the box top. There is no slide, no pop, and nothing passes through his body. His feet go behind the box in the last frames, which is correct depth.",
-   "3": "Yes. The cap stays on in every frame and the cord stays on his chest. He has no loose cloth or hair, and the hair at the back and sides of the head stays put. Note only: in strip frames 1 and 2 the cap tips forward over the eyes with the head-down nod, and in frames 9 and 10 it tilts and looks slightly lifted from the head. It stays attached, so I am not asking for a fix."
+   "1": "Mostly yes. The face, brown skin, moustache, khaki cap with its plain cockade, navy whistle cord, shoulder board with ribbon, belt and boots all read against the kitchen. The exception is the lower coat and trousers, which turn glassy in the room light. In the mid strip (top row, frames 3-6) the coat below the belt is see-through and the legs and chair show through it. In g01 the tile lines run through the lower coat. In g04 the belt and coat edge near the fist fade into the chair. The rough_views stills are opaque, so this comes from the room render and not from the costume itself.",
+   "2": "Yes. The person takes the lamp, walks with it and sets it down as a person would. In the strip the fist comes to the handle top, lifts it, and the lamp hangs from the fist while they walk. The lamp then lands on the second crate, with the fist still on the handle until the let-go. There is no slide, no pop and nothing through the body. The legs scissor correctly. The only fault is the translucent lower body noted in answer 1.",
+   "3": "Yes. The cap stays on the head through every frame, with only a slight tilt. The side hair stays attached. The coat has no loose cloth to follow."
   },
   "hands": {
    "g00": "ok",
@@ -25,13 +38,25 @@
   },
   "findings": [
    {
-    "severity": "note",
-    "time": "0-0.5 s, 3.3-3.8 s",
-    "what": "The cap tilts noticeably with head nods. At the start it hides the eyes, and later its brim tilts up on one side.",
-    "fix": "Optional polish: reduce the cap's pitch and roll so it follows the head more closely."
+    "severity": "blocking",
+    "time": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "See-through lower coat and trousers in the room render",
+    "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
+    "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+    "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+   }
+  ]
  },
  "files": [
   "mid_strip.jpg",
@@ -70,6 +95,12 @@
   {
    "round": 4,
    "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "169a14f785df6922",
    "verdict": "pass",
    "fixes": []
   }

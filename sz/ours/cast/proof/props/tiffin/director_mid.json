@@ -1,20 +1,20 @@
 {
  "id": "tiffin",
  "stage": "mid",
- "round": 4,
- "sha": "8e6bc2ec09cda6a8",
+ "round": 5,
+ "sha": "b6641e645aeb2891",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "74f03928befd7002",
-  "sight": "8394",
+  "film_sha": "b1ff375774d6a9cd",
+  "sight": "6369",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, it reads as a three-tier round steel tiffin. It has a domed lid with a knob, two side clamps with vertical rods, a carrying bail and a base frame. In the front, three-quarter and side views of rough_views.jpg nothing floats, nothing passes through another part and there is no hole. The side view shows the bail as a thin flat strap. That is correct for a bail seen edge-on. Notes only: the model is dark grey in rough_views and light grey in the scene, which is a lighting difference. At the 2.1 s carry (g01) the lid seen from above reads like a pale rim around a hollow, so the dome is not obvious from that angle.",
-   "2": "Yes. The tiffin is about a third of the torso height and the bail apex sits at the fist. This is a little over real size, consistent with the 1.4x build.",
-   "3": "Yes. In the mid strip he takes it from the crate at 1.1 s, carries it at 2.1 s and sets it back on the crate at 3.0-3.7 s. It lands on the crate top at 4.0 s with the fist still on the bail. Nothing passes through the body or the crates. Notes only: in the last strip frame he turns toward the camera and his sweater front shows argyle diamonds and a pocket that were not visible in profile (SZ34). That is a costume-reveal issue for the film, not the prop. His lifted leg also hangs beside the crate there."
+   "1": "Yes. It reads at once as an Indian three-tier steel tiffin. It has three stacked tiers with rim ridges, a shallow domed lid with a knob, side clamps at the lid line, two side rods running to a base frame, and an arched carrying bail. In the three rough views no part floats, passes through another or shows a hole. Note only: seen from above at 2.1 s the lid's white rim and grey centre can read as an open pot. That is polish and not blocking.",
+   "2": "Yes. The tiffin is about 2.3 fist-widths wide and about 2 fist-heights tall in the figure's hand. That reads as a little over real size and matches the 1.4x in the facts. The grey metal sits fine in the pack's warm light and outlines.",
+   "3": "Yes. The strip shows the take at 1.1 s from the box, the carry at 2.1 s with the tiffin hanging clear of the legs, the set-down at 3.0 to 3.7 s over the box top, and the let-go at 4.0 s with the base resting on the box. Nothing passes through the body or the crates. The bail hangs from the fist the way a person carries a bucket-style tiffin."
   },
   "hands": {
    "g00": "ok",
@@ -27,14 +27,8 @@
    {
     "severity": "note",
     "time": "2.1 s",
-    "what": "Seen from above, the lid reads as a pale rim around a hollow, like an open pot, rather than a dome.",
-    "fix": "Optional: darken or raise the lid centre so the dome reads from above."
-   },
-   {
-    "severity": "note",
-    "time": "last mid_strip frame",
-    "what": "The uncle's argyle sweater front is revealed when he turns from profile (SZ34).",
-    "fix": "Stage the take and set-down at 3/4 to the camera so the costume front is visible throughout."
+    "what": "Seen from above the lid's white rim and grey centre can read as an open top rather than a domed lid.",
+    "fix": "Optional: darken or tint the rim so the lid reads as closed. Do not block on this."
    }
   ],
   "fixes": []
@@ -68,6 +62,12 @@
    "fixes": [
     "The bail tip touches the fist's lower-right edge instead of passing over or through the grip. At phone size it reads as held."
    ]
+  },
+  {
+   "round": 4,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

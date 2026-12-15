@@ -1,20 +1,20 @@
 {
  "id": "collegian",
  "stage": "mid",
- "round": 5,
- "sha": "73e4611de643e6ea",
+ "round": 6,
+ "sha": "0a61c6bc0589dada",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "899bb592bdd33f00",
-  "sight": "6170",
+  "film_sha": "8add5d57e50c565f",
+  "sight": "4288",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the room's light the face, almond skin, stubble and the curly black hair with its side lock all read clearly against the cream wall, window and checkered floor. The red check shirt, blue jeans, white sneakers and steel wrist cuffs hold up against the teal and cream floor. The grey backpack and straps read as dark panels at the body's edge, matching the pack's cast in the same light. The white tee and earphones only show in the last frame, which the brief allows for side-on walking. Note only: a small white specular glint on the hair's upper-left edge in the walking frames reads as a faint glare, but it is not a lost part.",
-   "2": "Yes. He reaches to the handlamp on the first box (1.1 s), lifts it by the top handle and walks with it hanging at his side. The feet step and the lamp swings with the body. He then turns toward the camera, lowers the lamp onto the second box (3.1-3.7 s), and lets go at 4.0 s with the hand coming away open. No slide, no pop, and nothing passes through his body or the boxes. The lamp's base sits on the box top when set down.",
-   "3": "Yes. The open shirt flap, the side hair lock and the curly hair stay attached in every frame of the walk and the turn. No headwear or loose cloth detaches or flaps free."
+   "1": "Yes. In the kitchen light the curly black hair, almond skin with stubble and cheek blush, red check shirt, blue jeans and white sneakers all read against the cream wall and teal floor. The dark outline keeps the silhouette clean. Walking side-on, the white tee and earphones are hidden by the shirt, which is allowed. They show in the last frame (about 4.5 s), where the open shirt, white tee, earphone cord and backpack straps are all visible. One note: side-on, the backpack reads as a navy-blue vest-like panel rather than the grey in rough_views.jpg. It stays attached and nothing is lost.",
+   "2": "Yes. The lamp is lifted by its top handle from the left box (g00, 1.1 s), carried on a swinging arm with the lamp hanging under the fist (g01, 2.1 s) and lowered onto the right box (g02 and g03, 3.1 to 3.7 s). It is released at 4.0 s with the lamp standing on the box. The feet step with a normal stride and nothing slides. The lamp does not pass through the body, leg or box, and no pop or jump is visible between strip frames.",
+   "3": "Yes. The curly hair holds its shape and stays on the head through the walk and turn. The open shirt and backpack straps stay on the torso with no flapping or detaching. The wrist cuffs stay on the wrists."
   },
   "hands": {
    "g00": "ok",
@@ -26,9 +26,9 @@
   "findings": [
    {
     "severity": "note",
-    "time": "walk frames (strip 5-6, 8)",
-    "what": "A small white glint sits on the hair's upper-left edge. It is a light-catch, not a missing part.",
-    "fix": "Optional: soften the hair specular a little. Not blocking."
+    "time": "1.1-4.5 s",
+    "what": "Side-on, the backpack looks navy-blue and vest-like, not the grey the facts name. A viewer may read it as a vest.",
+    "fix": "Optional: lighten or grey the pack's side tone so it matches the grey backpack in rough_views.jpg."
    }
   ],
   "fixes": []
@@ -76,6 +76,12 @@
     "The white sneakers have little contrast against the cream tiles.",
     "The mitten fist sits on top of the lamp's bail, and the bail ends at the underside of the fist. It reads as a hold, though it is not a wrapped finger grip."
    ]
+  },
+  {
+   "round": 5,
+   "sha": "73e4611de643e6ea",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

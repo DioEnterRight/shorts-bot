@@ -1,20 +1,20 @@
 {
  "id": "sherwani",
  "stage": "mid",
- "round": 4,
- "sha": "2a13eadf1451a985",
+ "round": 5,
+ "sha": "9d670b27d4afbf9f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "5668275673f63d6d",
-  "sight": "1265",
+  "film_sha": "922310fc14d0b34a",
+  "sight": "5071",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the room light the face (almond skin, moustache, short beard), the striped maroon safa with its plume and brooch, the ivory brocade coat with its gold collar, and the gold cuffs and shoes all read against the cream wall and teal floor. The thick dark outline keeps the coat off the wall. The coat looks a little cooler, more lilac-grey, than in rough_views.jpg; that is a note, not a fault. In strip frames 1-2 (about 0-0.5 s) a dark maroon band sits between the safa and the eyes. It reads as the head bowed under the turban rim, and from frame 3 the eyes are fully clear, so I count it as a pose and not as headwear drawn over the face. The stole, pearls and buttons are only visible at the edge of frame 6 and in the last frame, as the brief allows for side-on walking. I saw no glare blob (SZ43). The small bright spots at the collar and beside the head, and the sunlit floor pools, read as sparkle or sunlight and not as a render fault.",
-   "2": "Yes, as far as the stills show. He takes the lamp from the box at 1.1 s with the fist above the bail, carries it at his side on the camera side with the legs stepping, and sets it on the second box. The lamp is lowered onto the box top with the bail still held, and at 4.0 s it stands on the box with the hand still on the bail. I saw no pop and no body part through the lamp or boxes. The toes point the way he travels, to the right. Three frames at 4 fps cannot prove there is no foot slide, so I claim only what I saw: no visible slide.",
-   "3": "Yes. The safa, plume and brooch stay attached in every frame. The safa tail was visible only in rough_views.jpg (back views), because the strip walks side-on and the camera is in front. Nothing floats off. The stole, pearls and buttons showing in the last frame as he turns to the front are not a pop, because the angle changes."
+   "1": "Yes. The dark outline keeps the ivory sherwani, the maroon striped safa with plume and brooch, the beard, the moustache and the gold shoes readable against the cream wall and the teal and cream floor. In the front view the pearls, the gold buttons and the maroon stole all show. The back view shows the safa tail and the stole. On the side-on walk the stole is mostly out of view, which is allowed. Note only: the ivory coat sits close in value to the pale wall in the lit patches. The outline holds it.",
+   "2": "Yes. At about 1 s the right fist drops onto the lamp's bail and the lamp lifts straight up. The walk carries it at a steady height beside the hip, with no slide or pop and nothing through the body. At about 3 to 4 s it is set down on the second box and the lamp stays put as the hand lets go. The arm then hangs at the side with the bail still upright.",
+   "3": "Yes. The safa, its tail, the stole and the side hair stay attached in every frame of the strip, with no flicker or detachment. The stole only swings slightly at the end."
   },
   "hands": {
    "g00": "ok",
@@ -23,20 +23,7 @@
    "g03": "ok",
    "g04": "ok"
   },
-  "findings": [
-   {
-    "severity": "note",
-    "time": "strip frames 1-2 (0-0.5 s)",
-    "what": "The brow is shadowed by the safa rim, so the eyes are dark in the first two frames.",
-    "fix": "Optional: lift the head slightly or soften the rim shadow in the opening so the eyes read from frame 1."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The ivory coat reads cool lilac-grey in the room against the warmer ivory of the reference.",
-    "fix": "Optional: warm the brocade base slightly. Colours marked [A] in the facts are not a required fix."
-   }
-  ],
+  "findings": [],
   "fixes": []
  },
  "files": [
@@ -69,6 +56,12 @@
   {
    "round": 3,
    "sha": "b74b936fa604a1a9",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "2a13eadf1451a985",
    "verdict": "pass",
    "fixes": []
   }

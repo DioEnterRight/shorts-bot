@@ -1,20 +1,27 @@
 {
  "id": "kurti",
  "stage": "mid",
- "round": 3,
- "sha": "1a04267b7eb92c83",
- "verdict": "pass",
+ "round": 4,
+ "sha": "070ed6214d46e2c2",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The facts name the dupatta's loose ends flowing behind as the one strong trait. In the strip it mostly hangs down the front and side like a scarf, with little flow.",
+   "where": "2.1-3.7 s",
+   "fix": "Optional: add a trailing sway to the dupatta ends while she walks."
+  }
+ ],
  "answer": {
-  "film_sha": "e2e58f4c0244b794",
-  "sight": "2470",
+  "film_sha": "f7a6c7f64d8f7790",
+  "sight": "5076",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The brown face, black hair, turquoise printed kurti with its cuff, yellow dupatta and tan shoes all read against the cream and teal kitchen, and the cast matches the pack's cast in light and outline. The yellow dupatta against the yellow curtain is the weakest contrast, but the outline keeps it readable. The dark jeans against the teal tiles are the faintest part, though still readable. The sling bag only shows in the front view and the last strip frame. That is allowed, since she walks side-on and the last frame shows the front.",
-   "2": "Yes. She takes the lamp from the first box at about 1.1 s (g00), lifts it by the handle and walks with it hanging free of the floor (strip, 2.1 s). She then sets it on the second box at about 3.0-3.7 s and lets go at 4.1 s. Her steps are even, the lamp swings a little but never slides, nothing pops, and nothing passes through her body or the boxes. She walks behind the boxes, so the shoe and leg overlaps are correct occlusion.",
-   "3": "Yes. The dupatta ends stay attached and flow behind her. The long hair stays attached to the head and shoulders in every frame, with no gaps or floating pieces. No headwear is specified for her."
+   "1": "Yes. In the kitchen light the brown skin, long black hair with studs, turquoise kurti with its white print, yellow dupatta, navy jeans and tan shoes all read. Nothing is lost against the cream wall, the teal and cream floor or the yellow curtains, because the black outline holds each piece. The dupatta stays readable in every view. The sling bag shows only as a strap and a small pouch in the front and side stills of rough_views.jpg. In the mid strip it is mostly hidden by the body, apart from a strap at the last frame (about 4.3 s), which is acceptable.",
+   "2": "Yes. At about 1.1 s the fist closes on the lamp's handle while the lamp is still on the first box. She lifts and carries it with a free swing (about 2.1 s). She strides across with her legs apart and alternating, and sets it on the second box (about 3.0-3.7 s). She lets go at about 4.0 s with the hand above the handle and the lamp standing on the box. I saw no slide, no pop and no pass through the body or the boxes.",
+   "3": "Yes. The dupatta and the long hair stay attached to the shoulders and the head through the walk and the turns. The dupatta ends hang at her side and back and swing a little with the turn. They do not flow behind her as the facts describe (see the note)."
   },
   "hands": {
    "g00": "ok",
@@ -26,12 +33,25 @@
   "findings": [
    {
     "severity": "note",
-    "time": "all",
-    "what": "The dark navy jeans have little contrast against the teal floor tiles, so the legs are thin and faint on a phone.",
-    "fix": "Optional: lighten the jeans a little, or keep the camera on cream tiles behind the legs."
+    "time": "2.1-3.7 s",
+    "what": "The facts name the dupatta's loose ends flowing behind as the one strong trait. In the strip it mostly hangs down the front and side like a scarf, with little flow.",
+    "fix": "Optional: add a trailing sway to the dupatta ends while she walks."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The sling bag is barely visible while she carries the lamp, and the tan slip-ons read as short boots, like the pack's own shoes.",
+    "fix": "Optional: keep the bag on the camera side in one still. Neither point blocks."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The facts name the dupatta's loose ends flowing behind as the one strong trait. In the strip it mostly hangs down the front and side like a scarf, with little flow.",
+    "where": "2.1-3.7 s",
+    "fix": "Optional: add a trailing sway to the dupatta ends while she walks."
+   }
+  ]
  },
  "files": [
   "mid_strip.jpg",
@@ -54,6 +74,12 @@
    "fixes": [
     "A second light-blue cuff with no visible hand sticks out below the fist, near the lamp's bail. It is probably the far arm half hidden behind the lamp. The gripping right hand itself is fine."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

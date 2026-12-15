@@ -1,20 +1,27 @@
 {
  "id": "saree",
  "stage": "mid",
- "round": 3,
- "sha": "e65259827c84a468",
- "verdict": "pass",
+ "round": 4,
+ "sha": "ac971ab0af4ba391",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+   "where": "1.1-4.0 s",
+   "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+  }
+ ],
  "answer": {
-  "film_sha": "8b0f7643b91418cc",
-  "sight": "2727",
+  "film_sha": "8d01dfe4789b3fec",
+  "sight": "6091",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the kitchen light the face, wheat skin, bindi, jhumkas, black bun with jasmine, bottle-green blouse, crimson saree with gold border and the pallu down the back all read. Nothing is lost against the cream wall, the yellow curtains or the teal and cream floor. The black hair and outline separate cleanly. The last frame shows the front pleats and the pallu over the shoulder.",
-   "2": "Yes. At about 1.1 s the fist reaches the handle's top and takes it. From about 2 s she walks with the lamp hanging clear of the floor and her body. At about 2.7 to 3.7 s she lowers it onto the second box and its base seats on the top face. At 4.1 s she lets go with her fist still on the handle. In the strip I saw no slide, no pop and no body or lamp passing through a box. The feet step in rhythm and the lamp swings a little.",
-   "3": "Yes. The pallu stays on the left shoulder and hangs down the back in every walking frame. The jasmine string and bun stay on the head. The bell skirt hem moves with the steps and stays attached. Nothing detaches."
+   "1": "Yes. In the kitchen light the face, bindi, jhumkas, black hair with the jasmine bun, green blouse, crimson saree with gold border and pallu all read against the cream wall and teal floor. Dark hair and outline hold against the pale wall and the yellow curtains. The front pleats and the necklace show only in the last strip frame, as the brief allows. Nothing is lost.",
+   "2": "Yes. She reaches the lamp on the first box and lifts it by the handle, with the arm pose changing smoothly (about 1.1-2.0 s). She walks to the second box with the lamp hanging at her side, and her feet step rather than slide. She lowers it onto the box and lets go (about 2.7-4.0 s), then lifts the hand off it. The lamp does not pop and nothing passes through her body. The lamp rests on the box top.",
+   "3": "Yes. The pallu stays on the left shoulder and back, and the bun and jasmine stay on the head through the walk and turns. The skirt hem flares a little in the side-on walk frames and stays attached. The jhumkas stay on the ears."
   },
   "hands": {
    "g00": "ok",
@@ -26,12 +33,25 @@
   "findings": [
    {
     "severity": "note",
+    "time": "1.1-4.0 s",
+    "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+    "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+   },
+   {
+    "severity": "note",
     "time": "all",
-    "what": "The lamp is a grey cylinder with small black slots. The facts name only a hand lamp, so any lamp-type detail beyond that is unsourced.",
-    "fix": "None required."
+    "what": "The lamp is the grey test prop and her own hand prop is proved separately. The jasmine and the back pleats show only in the side and back views.",
+    "fix": "None needed."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+    "where": "1.1-4.0 s",
+    "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+   }
+  ]
  },
  "files": [
   "mid_strip.jpg",
@@ -54,6 +74,12 @@
    "fixes": [
     "The idle left hand shows as a small cuff and fist at the lamp's side while she sets it down. It does not touch the lamp."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

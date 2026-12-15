@@ -1,20 +1,20 @@
 {
  "id": "dhoti",
  "stage": "mid",
- "round": 3,
- "sha": "73fe16b197e414f6",
+ "round": 4,
+ "sha": "742968b213da4f3d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "7730439bf3ff29d4",
-  "sight": "3697",
+  "film_sha": "ea61726e5184ad53",
+  "sight": "8329",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Mostly yes. The skin, the white moustache, the saffron bandhani turban and the tan shoes read clearly against the kitchen. The kurta turns lavender-grey under the room light and the cream dhoti sits close to it in value, so the waist line and the red border are faint, especially side-on (strip, top row, 2.5-3.5 s). The indigo shawl only shows in the last frame. At about 0-1 s, with the head tipped down, the turban rim shades the eyes and brows. Nothing is lost enough to block.",
-   "2": "Yes. He takes the lamp by its top handle (g00, 1.1 s), carries it with the arm bent and the lamp hanging clear of the floor and of the body (g01, 2.0 s), steps with a lifted foot and a swinging lamp, then lowers it onto the box (g02 at 2.8 s, g03 at 3.7 s) and lets go (g04 at 4.2 s). I saw no slide, no pop and nothing passing through the body. The legs and shoes stay beside the box rather than through it.",
-   "3": "Yes. The turban holds its wound shape and its tail in every frame, and the white ear tufts stay put. The kurta and dhoti hold their shape through the steps, with no cloth flying off or detaching. No hair is loose."
+   "1": "Yes. In the room light the saffron bandhani turban (the one strong trait), the white moustache, the deep skin, the tan shoes and the round body all read clearly on a phone. The shawl is only seen in the last frame (front view), which is allowed. One weak spot: the kurta and the cream dhoti shade to nearly the same lilac-grey, so the red border and the pleat fan are barely visible in the room frames (strip frames 1-11). They show properly in rough_views. This is a note, not a fix.",
+   "2": "Yes. In frames 1-2 the hand takes the handle at the top while the lamp sits on the first box. In frames 3-6 he walks with it hanging from the fist, and the legs step with no slide and no pop. In frames 7-12 he sets it on the second box and lets go. The lamp rests on the box top at 2.8 s, 3.7 s and 4.0 s, and nothing passes through the body or the box. At 3.7 s the lamp base sits very close to the back-right corner of the box top. It looks supported, so this is a note only.",
+   "3": "Yes. The turban tail stays on the head and swings behind it as he turns. It hides behind the head in strip frame 6, as expected in a 3/4 turn, and is back in frame 7. The white side hair, the turban and the moustache show no detachment or popping, and no cloth passes through the body."
   },
   "hands": {
    "g00": "ok",
@@ -26,15 +26,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "0-1 s and 4-5 s (strip)",
-    "what": "The turban rim shadows the eyes and brows when the head tips down toward the lamp, so the face loses its expression for a moment. In the last frame the rear shoe looks paler than the tan shoes elsewhere.",
-    "fix": "Optional: tilt the head less, or look with the eyes rather than the head. Check the shoe tint against the light in the last frame."
+    "time": "1-11 in the strip",
+    "what": "The kurta and dhoti are close in tone in the room light, so the red border and the pleat fan are almost lost.",
+    "fix": "Optional: warm the dhoti cream a little, or strengthen the red border a touch, so the two pieces separate in the room light."
    },
    {
     "severity": "note",
-    "time": "2.5-3.5 s",
-    "what": "In the room light the cream dhoti and its red border barely separate from the lavender kurta, so the dhoti and its pleat fan are weak in profile. The facts mark the shoes and costume colours as sourced, so this is polish only.",
-    "fix": "Optional: a little more warmth or contrast on the dhoti border, or a stronger edge on the pleats."
+    "time": "3.7 s",
+    "what": "The lamp base sits very near the back-right corner of the set-down box.",
+    "fix": "Optional: nudge the set-down spot about 5 cm toward the box centre."
    }
   ],
   "fixes": []
@@ -60,6 +60,12 @@
    "fixes": [
     "The lamp lens at the top blows out to a white glare blob in the carry crop. It reads as a lit lamp but is bright against the soft look."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

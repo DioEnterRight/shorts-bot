@@ -62,7 +62,7 @@ function jhola() {
   skin(P.map(([y, a, b]) => ring(y, a, b)), cloth);
   const strip = (y0, y1, m, o = .0015) => skin([y0, (y0 + y1) / 2, y1].map(y => { const [a, b] = lerpP(y); return ring(y, a + o, b + o); }), m); strip(.085, .155, band); strip(.072, .08, ink); strip(.16, .168, ink); strip(.288, .3, band, .002);
   for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const m = F.add(new THREE.CircleGeometry(.013, 4), cloth); m.position.set(-.088 + i * .044, .12, s * (lerpP(.12)[1] * (1 - .12 * Math.abs(i - 2)) + .004)); if (s < 0) m.rotation.y = PI; }   // printed diamonds
-  F.add(new THREE.TorusGeometry(.1, .0032, 8, 36, PI).scale(1, .25 / .1, 6).translate(0, .29, 0), band, 'handle');   // one broad cotton strap, flat in the fist
+  F.add(new THREE.TorusGeometry(.1, .0032, 8, 36, PI).scale(1, .24 / .1, 3.6).translate(0, .29, 0), band, 'handle');   // one broad cotton strap, flat in the fist
   return F;
 }
 export const IN_PROPS = { tiffin, kettle, chai_rack: chaiRack, jhola };

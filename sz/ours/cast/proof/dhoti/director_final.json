@@ -1,34 +1,34 @@
 {
  "id": "dhoti",
  "stage": "final",
- "round": 4,
- "sha": "73fe16b197e414f6",
+ "round": 5,
+ "sha": "742968b213da4f3d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "031f246640eb9b66",
-  "sight": "5772",
+  "film_sha": "c546ca49bf74021b",
+  "sight": "5054",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "He holds up well next to the pack cast. The line weight, black outline, mitten hands, round head, tufted white ear hair and simple face all match. The turban (orange with white bandhani dots and a tail) is the strongest read and is at least as charming as the pack hats. Two things are slightly weaker. In the kitchen scene the kurta goes lavender-grey and flat, so it reads less as white cotton than in the turnaround. The dhoti's red border and pleat fan are strong in the front turnaround but nearly lost in the scene, where the lower body is a pale, low-contrast blob.",
-   "2": "Yes. At phone size the orange dotted turban, the big white moustache and the sleepy eyes read at once. The kurta and the dhoti are weaker: the dhoti border is not readable at that size and the kurta reads as pale grey. The shawl shows only as a thin blue strip in the scene, because it sits on the far shoulder.",
-   "3": "No hole, flicker or wrong overlap that a viewer would read as a fault. Minor: in the back view, a pale translucent streak on the lower dhoti edge looks like a faint shading artifact. In scene frames 1 and 3 the legs and feet are hidden behind the boxes, which is staging, not a fault. Frame 2's lower body looks slightly ghostly where the thin leg crosses the pale dhoti."
+   "1": "Our Dhoti matches the pack in line weight, outline, shading and gradient fill, and it has its own charm: orange bandhani turban with a tail, white moustache, and a kurta with buttons. Only small things are weaker. The cream dhoti's pleat fan is thin and faint beside the pack's bold patterns (dots, stripes, patches). The indigo shawl shows well in the turnaround but is hidden or tiny in the scene stills. The hands are plain white-cuffed fists, where the pack has chunky gloves.",
+   "2": "Yes. At phone size the orange dotted turban, white moustache and white kurta read at once. The sleepy brow and moustache give a clear grumpy-elder face. The red dhoti border and the shawl are too small to read at that size.",
+   "3": "No hole, flicker or bad overlap that I can point at. The turban tail hangs cleanly over the shoulder. In the scene stills the box hides the legs, and the walking frame's shoes connect to their legs. The grip on the can handle (frames 1 and 2) and the fist on the can top (frame 3) sit on the prop without clipping or a gap. No grip crops were supplied, so I judged these from the scene stills only."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frames 1-3",
-    "what": "The kurta lights to lavender-grey and the dhoti loses its red border and pleats, so the cream/white costume reads flatter than in the turnaround.",
-    "fix": "Optional: warm the kurta's scene tint and add a little contrast to the dhoti's border and pleat lines so they survive scene lighting."
+    "time": "scene stills",
+    "what": "The indigo shawl named in the facts is not visible in the scene views, only in the turnaround. The cream dhoti with its red border and pleat fan is weakly readable at phone size.",
+    "fix": "Optional: make the shawl cross the chest or hang lower on the camera side, and make the pleat fan and red border bolder. These are polish, not blocking."
    },
    {
     "severity": "note",
-    "time": "back turnaround",
-    "what": "A faint pale streak on the lower dhoti edge.",
-    "fix": "Optional: check the shading overlay on the dhoti hem."
+    "time": "turnaround",
+    "what": "The white side tufts by the ears look like the pack's OLD style, but they are smaller than the pack's. This is in line with the facts and is not a mistake.",
+    "fix": "None needed."
    }
   ],
   "fixes": []
@@ -61,6 +61,12 @@
    "fixes": [
     "no judge answered (Claude and the free models failed)"
    ]
+  },
+  {
+   "round": 4,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

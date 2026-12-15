@@ -1,34 +1,34 @@
 {
  "id": "sherwani",
  "stage": "final",
- "round": 2,
- "sha": "2a13eadf1451a985",
+ "round": 3,
+ "sha": "9d670b27d4afbf9f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "0917324852239b6c",
-  "sight": "1930",
+  "film_sha": "da834f83cd6db736",
+  "sight": "1399",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Nothing reads weaker than the pack cast. The line weight, black outline, flat-shaded body and gold-cuffed mitten hands match the pack. The turban stripes, plume, brooch, pearls, buttons and gold shoes are at least as detailed as the pack's best character. The only softness is in the scene frames, where the coat looks greyer and flatter than on the sheet (see 2).",
-   "2": "Yes for the face and the turban, which has a strong silhouette (maroon and gold stripes, white plume, brooch), a moustache and a beard. The costume reads as Indian formal wear. In the kitchen scene the coat looks pale lavender-white rather than ivory. The pearls, buttons and stole barely show in the 3/4 views because the arm and the lantern cover them, so at phone size it reads as 'turbaned man in a patterned coat', not clearly 'bridegroom'. The front and back sheet views show everything correctly.",
-   "3": "No hole, flicker or wrong overlap. The turban, safa tail and stole are solid in the back view. The side-view arm is drawn as a black line over the torso, the same way the pack does it. In the third scene still, a faint white glow sits on the turban's top-left edge and the face looks slightly different (the eyebrow is more tilted). Both are minor and not a fault."
+   "1": "Our sherwani character holds up next to the pack characters. The line weight, black outline, flat shading, face style (heavy lids, small smile) and cuffed mitt hands all match. Almond skin, maroon safa with gold thread, white plume and brooch, two strings of pearls, gold buttons and gold shoes read as a bridegroom and not as the boater showman. Slightly weaker: the brocade motif is small and low in contrast, so at a distance the coat reads as plain cream. The beard is mostly a dark band under the chin and the sideburn, so it reads a little like a collar. The stole is only a thin maroon sliver from the front. These are notes only.",
+   "2": "Yes. In the phone frame the maroon striped safa with the tall white plume is the first thing seen. The face reads as calm and sly (heavy lids, moustache). The pale patterned coat against the dark turban and the gold shoes make the costume read in half a second.",
+   "3": "No blocking render fault found. In the scene frames the coat reads cool lilac-grey because of the kitchen light, and the front sheet shows it ivory. The pale patches on the lower coat in the side and back views are the same gloss seen on the pack boater's trousers. Minor: at the left of the face at ear height there is a small pointed wedge where the hair meets the outline. It is visible only at full size and is not a fault at phone size. In frame 3 the crate edge hides the feet and legs, which is natural occlusion."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene stills",
-    "what": "In the kitchen light the brocade coat looks lavender-white. The stole and pearls are mostly hidden, so the 'ivory, maroon stole, pearls' identity is weaker than on the sheet.",
-    "fix": "Optional: warm the coat tint under the scene light and keep the stole or pearls visible on the camera side when the character is staged."
+    "time": "scene and phone frames",
+    "what": "All scene and phone frames show the right-side view only, so the pearls, buttons and stole never appear in the kitchen. The proof has no 3/4 angles either. The facts are present on the front and back sheet.",
+    "fix": "Optional: add a 3/4 front still so the pearls and the stole show in-world."
    },
    {
     "severity": "note",
-    "time": "scene still 3",
-    "what": "A faint white bloom on the turban's top-left rim.",
-    "fix": "Optional: check the light or rim setting on the turban; it is not blocking."
+    "time": "front view",
+    "what": "The stole is a thin sliver on the figure's right edge from the front, and the brocade motif is low in contrast.",
+    "fix": "Optional: widen the stole slightly or darken the brocade motif a little."
    }
   ],
   "fixes": []
@@ -52,6 +52,12 @@
     "The back of the head is a flat black disc with no turban wrap or sheen, which reads as a hole. The pack's back views always carry colour.",
     "The facts say the safa tail goes down the back, but the drape hangs beside the face in the front view and in front of the shoulder in the 3/4 view. The back view shows a short side drape plus a long c"
    ]
+  },
+  {
+   "round": 2,
+   "sha": "2a13eadf1451a985",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

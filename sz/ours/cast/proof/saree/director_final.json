@@ -1,34 +1,34 @@
 {
  "id": "saree",
  "stage": "final",
- "round": 2,
- "sha": "e65259827c84a468",
+ "round": 3,
+ "sha": "ac971ab0af4ba391",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b598b096ba6ae4c5",
-  "sight": "7953",
+  "film_sha": "9aa021c84baefa35",
+  "sight": "9292",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "No. Side by side with the pack nurse, the saree woman matches the pack's line weight, flat cel colour, round head, cheek blush, lids and smile. She has more detail than the nurse: zari border, pleats, pallu, jhumkas, jasmine bun. The only weaker part is small: the wheat skin is a flat tan with no soft light gradient, where the nurse's white head has a gentle sheen. It reads as the same house style.",
-   "2": "Yes. On the phone strip the bindi, the jasmine bun, the crimson saree with the green blouse and the gold jhumka all read at once. The saree and blouse colours carry it even at that size. The jasmine ring shows in the left and middle frames only. In the right frame she faces away, so the bun is hidden.",
-   "3": "No hole, flicker, edge break or bad overlap on the figure. Two minor things: (a) a small white specular glint on the top right of the hair in the scene frames. It is strongest in the right frame, near the head's top edge, and could read as a smudge on the hair. (b) In the right frame the arm is drawn as a bent black line (a V) to the fist. It looks slightly odd but is not wrong."
+   "1": "Our saree woman holds up next to the pack cast. She has the same thick black outline, the same flat shading with a soft gradient, and the same pill body, stick legs and mitten hands. Her face is as charming as the pack's: half-lidded eyes, blush, small smile. The costume is richer than the pack's, with the zari border, pleats, pallu, jasmine, jhumkas and boots all drawn cleanly from front, side and back. Slightly weaker points: in the kitchen scene her skin reads greyer and paler than the warm wheat tone on the turnaround sheet, and the gold bangles are only a thin yellow cuff on the fists, so they read as cuffs. Both are notes, not blockers.",
+   "2": "Yes. At phone size the face reads at once from the bindi, heavy-lidded eyes and smile. The costume reads from the crimson saree, bottle-green blouse, gold border stripe and the white jasmine ring. The pallu hangs down the front of her left side in the first two phone frames. In the third frame (back turned) the saree shows only as a red and green block, which is fine.",
+   "3": "No clear fault. Outlines are clean, with no holes, flicker or wrong overlap in the three scene frames or in the turnaround. In the third scene frame there is a small pale highlight patch on the upper right of the forehead. It reads as a specular sheen, not a hole. In frame 1 the legs are hidden behind the box, which is just staging."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene stills, strongest in the right frame",
-    "what": "A white glint or glare patch sits on the hair at the upper right of the head. It could read as a render smudge on a phone.",
-    "fix": "Turn the sun glint down on the hair, or move the key light a few degrees so it does not land on the crown."
+    "time": "scene frame 3 (can on box)",
+    "what": "The fist sits just above the can handle with a very slight gap. No grip crops were supplied, so I could not check it closely. It reads as resting on the handle at phone size.",
+    "fix": "If a grip crop shows daylight between fist and handle, lower the hand about 1 cm onto the handle."
    },
    {
     "severity": "note",
-    "time": "side-by-side",
-    "what": "The skin is a flat tan, with no sheen like the pack nurse's white head. This is not blocking, because the facts do not source it.",
-    "fix": "Optional: add the same soft head gradient the pack heads use."
+    "time": "scene frames",
+    "what": "The skin tone in the lit kitchen is paler and greyer than the wheat tone in the turnaround. The jasmine string is [A] styling beyond the sourced facts, and it reads well.",
+    "fix": "Optionally warm the skin by about 5% in the scene light."
    }
   ],
   "fixes": []
@@ -42,6 +42,12 @@
  "history": [
   {
    "round": 1,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
    "sha": "e65259827c84a468",
    "verdict": "pass",
    "fixes": []

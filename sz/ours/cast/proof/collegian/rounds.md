@@ -9,3 +9,5 @@ Mid (all characters): the faults were in the fixture, not the costumes. The hand
 (turns at the end now); the idle hand showed beside the prop (stays behind the body); the bail ended at the fist's edge (8 mm deeper in the grip now); at set-down the
 bail poked through the front of the fist on 7 of 11 characters, found by the builder in the finals, not by the judge (the fist passes 3 cm nearer the camera now).
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
+
+Recheck on the final fixture (final r4, costume unchanged since the pass in r3): side-on the earphones and the white tee are hidden and the pack reads as a navy vest. A fair remark, open: the round limit for mid is used up. In a film show him from the front or 3/4 when the earphones matter.

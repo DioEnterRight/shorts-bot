@@ -1,34 +1,28 @@
 {
  "id": "uncle",
  "stage": "final",
- "round": 4,
- "sha": "d139135369c02a6b",
+ "round": 5,
+ "sha": "304688642a07811f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1f8eafd64e3ca33d",
-  "sight": "2581",
+  "film_sha": "ced8012812b41bd9",
+  "sight": "7057",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "No real gap to the pack character. Line weight, outline, face template (half-lidded eyes, blush, small smile), body shape and cuffed hands all match the pack cashier, and the green sweater, maroon muffler and argyle have the same ribbed, shaded finish as the pack knits. The only difference is the shoes. The proof sheet shows brown laced boots, but the scene walk frame shows plain brown blobs with no laces. That is a note only, since laces are small detail beyond the facts.",
-   "2": "Yes. At phone size the bald head, square glasses, moustache, green sweater and maroon muffler read in half a second. The argyle, keys and pen do not read in the scene frames because the body is turned 3/4 and the can covers the front. Only the walk frame shows the keys, and they are tiny. They read clearly on the proof sheet front view.",
-   "3": "No fault found. The outline is clean and there are no holes or flicker. The muffler end sits correctly in front and behind. The dark side-hair patch is a solid half-disc on the viewer's left cheek, as on the pack's cashier. The can overlaps the torso in the right-hand frame with no clipping."
+   "1": "Nothing is weaker than the pack character. The uncle has the same thick black outline, the same soft shading and the same lidded-eye glasses look as the pack CASHIER. He carries more detail than the pack figure: argyle front, ribbed sweater, muffler with striped ends, key ring, pen, laced boots and a dark side-hair patch. Two small differences, neither a fault. He has no eyebrows, where the pack cashier has faint ones. His hands are a white cuff with a skin-coloured fist, where the pack uses white mitts. Both fit the house look.",
+   "2": "Yes. At phone size the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon muffler all read in half a second. The key ring and pen are too small to see in the scene frames. They do read in the front turnaround, and the facts mark the key ring as the one strong trait. That is a note, not a fix.",
+   "3": "No render fault on the figure. The outline is clean and there are no holes or flicker. The muffler tail shows behind the head and body in the side and back views. In the scene, the box hides the uncle's lower body in frames 1 and 3 and his thin leg reads as behind it. The can handle sits at his fist in all three frames."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frame 2 (walk)",
-    "what": "Boots read as plain rounded blobs. The laces seen on the proof sheet are not visible.",
-    "fix": "Optional: keep the lace marks on the boots when the figure is small or walking."
-   },
-   {
-    "severity": "note",
     "time": "scene frames 1-3",
-    "what": "The key ring (the one strong trait) and the argyle are hidden by the 3/4 turn and the can.",
-    "fix": "Optional: stage a beat with the belt side toward the camera so the keys show."
+    "what": "The key ring, the strong trait, is not visible in the scene frames. The sweater and box hide it.",
+    "fix": "Optional: in a film shot, turn him toward the camera for a beat so the keys show."
    }
   ],
   "fixes": []
@@ -61,6 +55,12 @@
    "fixes": [
     "no judge answered (Claude and the free models failed)"
    ]
+  },
+  {
+   "round": 4,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

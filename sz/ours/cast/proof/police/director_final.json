@@ -1,52 +1,34 @@
 {
  "id": "police",
  "stage": "final",
- "round": 2,
- "sha": "169a14f785df6922",
+ "round": 3,
+ "sha": "4eba66f2c37337ad",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "29e0e978bc74a144",
-  "sight": "6498",
+  "film_sha": "c4d7349a9be3c0fc",
+  "sight": "4324",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, it sits next to the pack character as one of the family. It has the same thick black outline, the same ribbed-fabric texture and soft gradient, the same round fists, and a peaked cap in the same style as the green commander's. The face reads as stern and charming, with heavy lids and a neat moustache. Small differences, all notes: (a) the whistle cord renders bright royal blue where the facts say navy; (b) the olive legs are thinner and lower in contrast than the pack's black legs, and the khaki trousers all but merge with the khaki body, so the belt and pockets carry the silhouette; (c) the shoulder boards are small and hard to see in the front turnaround.",
-   "2": "Yes. At phone size (final_phone.jpg) the tan peaked cap with its round cockade, the moustache and the heavy-lidded stern face, the khaki body and the blue cord loop all read at once as a police officer. The cord is the strongest cue. The tab on the left shoulder, with its red and blue ribbon, and the second pocket are too small to read at that size, but nothing depends on them.",
-   "3": "No render fault that I can point at. The pale arc at the left temple in the front view, and the pale arc at the rear of the head in scene frame 3, match the house convention. The pack's 3/4 and side turnarounds show the same pale face-and-hair panel, for example the green commander's left temple. The small white sparkles near the head in scene frames 2 and 3 look like a specular glint on a glossy cap or head, not a hole. The can is drawn in front of the body and the crate is drawn in front of the legs in scene frames 1 and 3 with clean overlaps. In frame 3 a tiny dark sliver of foot shows left of the crate, which is minor. The fist meets the can's bail in all three frames. The can rests on top of the crate in frame 3, not inside it. No flicker is visible in stills."
+   "1": "Ours matches the pack captain beside it in line weight, outline, flat colour and charm. The khaki has a pinstripe texture and a gradient like the pack coat. The cap is a richer tan with a cockade, and the face is readable. The moustache, heavy-lidded look and blue cord give it a clear identity. Two small notes, nothing weaker: the cap's gold band is a bit busy, and the lower body is slightly lighter than the pack's flat colour.",
+   "2": "Yes. At phone size the peaked cap, the moustache and the heavy-lidded face read as a police officer at once. The khaki body, the blue cord and the brown belt read straight away too. The cockade is a dot at that size, and that is fine.",
+   "3": "No hole, flicker or wrong overlap that I can point at. In the middle scene frame the lower coat looks very slightly see-through against the fridge edge. It is minor and shows at full size only. The can is drawn in front of the body in the right frame, and that is correct."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "turnaround",
-    "what": "Whistle cord renders bright royal blue; the facts say navy.",
-    "fix": "Optionally darken the cord toward navy."
+    "time": "scene frame 2 (walking)",
+    "what": "The lower coat and belt look faintly translucent over the background.",
+    "fix": "Optional: make the body fill opaque at the hem. Not blocking."
    },
    {
     "severity": "note",
-    "time": "turnaround",
-    "what": "Olive legs are thin and low in contrast against the khaki body, so the figure reads top-heavy compared with the pack's black legs.",
-    "fix": "Optionally deepen the trouser or leg colour so the legs separate from the body."
-   },
-   {
-    "severity": "note",
-    "time": "turnaround front",
-    "what": "The shoulder boards (the part the facts name) are small and low in contrast on the front view; I could only point at a dark tab with a pale stripe on the right shoulder.",
-    "fix": "Optionally enlarge the boards or the red and blue ribbon so they read on a phone."
-   },
-   {
-    "severity": "note",
-    "time": "scene frame 3",
-    "what": "A white glint sits near the left of the head, and a tiny foot sliver shows left of the crate.",
-    "fix": "Optionally move the light or the foot so neither draws the eye."
-   },
-   {
-    "severity": "note",
-    "time": "scene frames 1-3",
-    "what": "No grip crops were supplied, so hands are not scored per grip. In the frames, the fist rests on the can's bail with no visible gap or clipping.",
-    "fix": "None required."
+    "time": "all",
+    "what": "The shoulder boards with the red and blue ribbon are small and only read as a ribbon on the chest in the front view. No emblem or lettering appears, as the facts require.",
+    "fix": "Optional polish only."
    }
   ],
   "fixes": []
@@ -68,6 +50,12 @@
     "The cap crown and the torso hem render semi-transparent. The cap interior shows as a pale glassy bowl, and the legs and hem blend through. This is an overlap and render fault that a viewer reads as a ",
     "The navy whistle cord is missing on every view. The facts name it as the one strong trait."
    ]
+  },
+  {
+   "round": 2,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

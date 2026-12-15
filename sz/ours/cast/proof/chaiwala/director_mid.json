@@ -1,20 +1,27 @@
 {
  "id": "chaiwala",
  "stage": "mid",
- "round": 4,
- "sha": "289cd939bb719209",
- "verdict": "pass",
+ "round": 5,
+ "sha": "e78bdf634d93629f",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+   "where": "3.1-3.7 s",
+   "fix": "Optional: set the lamp's target a few cm further onto the box top."
+  }
+ ],
  "answer": {
-  "film_sha": "ca92d08786780d92",
-  "sight": "8510",
+  "film_sha": "0d5f4662426f3413",
+  "sight": "7533",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the room's light the face, deep skin, black hair with grey temples and moustache all read clearly against the cream wall and checked floor. The faded blue shirt, cream apron, blue check lungi and brown shoes are distinct, and the red and white gamcha stays strong at the neck with its ends down the chest. The grey lamp is slightly low in contrast against the cream tiles in g01, but it still reads. The blue check lungi and shirt sit close in value, but the apron and gamcha separate them. The side-on walking frames hide the apron pocket, which the last frame and rough_views show.",
-   "2": "Yes. He reaches to the handle, lifts, walks with a natural swing, and sets the lamp on the right-hand box in the last frames. His feet step in turn, with no slide and no pop. Nothing passes through his body. The lamp swings a little in front of the apron without clipping it. One note: at the set-down (about 3.7 s) the lamp base sits close to the box's right rear edge, and in g03 it may overhang by a few millimetres. It is still moving there, and in the later frames it sits on the top.",
-   "3": "Yes. The gamcha stays on the neck and chest in every frame, with its ends down the shirt front and none detached. The hair stays a solid cap with the grey temple patch, and no cloth or hair floats off. The lungi and apron stay in place on the body."
+   "1": "Yes. In the room's light the face, deep skin, grey temples, moustache and the check gamcha all stay clear against the cream wall and the teal/cream floor. The faded blue shirt with rolled cuffs, cream apron with stains, pocket and glass-cloth, blue check lungi and brown slip-on shoes all read in the strip and the views. The black outline keeps the body separate from the busy floor. The gamcha ends down the chest show in the front views, and the apron and lungi are visible from the side. No part is lost.",
+   "2": "Yes. In the strip he reaches the lamp on the box (frames 1-2), lifts it, walks with it swinging a little (frames 3-5), turns, lowers it onto the second box and lets go (last frames). Nothing slides or pops, and the lamp never passes through the body or the boxes. At the take (1.1 s) and the carry (2.1 s) the fist sits over the handle top. In the last frame the lamp stands on the box with the hand just released. One small note, not blocking: at 3.1-3.7 s the lamp's base overlaps the box's front edge while it is being lowered, but it settles fully on the top at 4.0 s.",
+   "3": "Yes. The gamcha ends stay on the chest, the hair stays on the head, and the apron and lungi hold their shape through the walk, turn and set-down. Nothing drifts off the body."
   },
   "hands": {
    "g00": "ok",
@@ -26,12 +33,19 @@
   "findings": [
    {
     "severity": "note",
-    "time": "3.7 s",
-    "what": "The lamp base sits very near the box's right rear edge during the set-down (g03), and it may overhang slightly. It settles on the top face in the later frames.",
-    "fix": "Optional: set the lamp about 5 cm further in from the box edge."
+    "time": "3.1-3.7 s",
+    "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+    "fix": "Optional: set the lamp's target a few cm further onto the box top."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+    "where": "3.1-3.7 s",
+    "fix": "Optional: set the lamp's target a few cm further onto the box top."
+   }
+  ]
  },
  "files": [
   "mid_strip.jpg",
@@ -68,6 +82,12 @@
     "The prop in the grip test is a grey handlamp. The facts name the kettle and the chai_rack as his own held props, and neither is shown here.",
     "The fist at 'let go' rests right at the top of the handle loop, with the lamp already standing on the box."
    ]
+  },
+  {
+   "round": 4,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

@@ -1,46 +1,34 @@
 {
  "id": "auto_driver",
  "stage": "final",
- "round": 4,
- "sha": "1a1f5ab48f3f2357",
+ "round": 5,
+ "sha": "ef89ae9608d3c834",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c8733c1f3902a09a",
-  "sight": "3239",
+  "film_sha": "3c9bfa48ad140a39",
+  "sight": "9286",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "He holds up next to the pack cast. The line weight, outline, face (heavy lids, moustache, stubble, smirk) and costume detail match, and he has more charm than most of the pack. Three things are slightly weaker. (a) His hair is a very large, solid black dome, bigger than the pack hairstyles, and has no strand detail except one tiny highlight. (b) His fists are a light tan-orange that doesn't match the darker brown face, where the pack gloves match their cuffs. (c) In the 3/4 scene frames the red tee and the open-shirt layering are almost hidden, so the costume reads as a khaki vest over a blue collar.",
-   "2": "Yes. At phone size the sunglasses on the hair, the heavy-lidded smirk with the moustache, the khaki top and the blue neck cloth all read at once. The red tee and the belt keys are small. The keys show as a tiny ring at the hem and only read in the front view.",
-   "3": "No hole, flicker or wrong overlap on the figure. Two small things a viewer might notice. (a) A pale grey-white patch at the right temple of the hair in scene frames 1 and 3 looks like a bare patch or glare, not hair. (b) In frame 3 a dark sliver of leg pokes out at the bottom left of the crate, where the legs are hidden behind it."
+   "1": "He holds up next to the pack cast. The outline weight, flat cel colour, droopy-lidded face and mitten-style hands match. He is slightly weaker in three places. (a) The hair is one flat black bowl with no highlight, and the back view is a solid black disc, while the pack hair has a sheen band and strands. (b) The khaki shirt has thin vertical rib lines, and the pack shirts have stitching and seam detail. (c) The back of the torso is a plain khaki slab with no yoke or seam. All three are polish only.",
+   "2": "Yes. At phone size the black hair, the sunglasses pushed up, the thin moustache and the heavy-lidded look read at once. The khaki shirt and blue neck cloth read as a work uniform. The red tee, the badge and the key ring are small at phone size. The keys show only as a tiny ring at the belt, and the red tee shows only in the front view, because the scene frames are 3/4 on.",
+   "3": "I see no render fault. The outline is clean. There is no hole and no flicker, and the sleeves and cuffs overlap the body correctly. In the scene frames the legs and shoes are drawn correctly, and the box hides them where it should. The can handle sits in the fist with no gap and no clipping, both while he carries it (left and middle frames) and when he sets it on the box (right frame)."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frames 1 and 3",
-    "what": "The pale patch at the right temple of the hair reads as a gap or glare, not a hair highlight.",
-    "fix": "Tint the highlight to dark grey-blue, or shrink it."
+    "time": "turnaround, front and back views",
+    "what": "The hair reads as a flat black bowl. The back view is a solid black disc with no highlight, unlike the pack hair.",
+    "fix": "Optional: add a soft sheen band and a few swept-back strand lines, as on the pack hair."
    },
    {
     "severity": "note",
-    "time": "side-by-side, all views",
-    "what": "The fist colour is lighter and more orange than the face skin.",
-    "fix": "Match the hand tone to the face brown. Optional."
-   },
-   {
-    "severity": "note",
-    "time": "scene 3/4 views",
-    "what": "The red tee and the keys are barely visible at 3/4 and in profile.",
-    "fix": "None required. If wanted, widen the open-shirt gap a little, or hang the key ring a bit lower on the camera side."
-   },
-   {
-    "severity": "note",
-    "time": "scene frame 3",
-    "what": "A sliver of dark leg shows beside the crate edge.",
-    "fix": "Shift the stance a few cm behind the crate, or accept it as a leg seen past the crate edge."
+    "time": "back view",
+    "what": "The khaki shirt back is a plain slab. The brief does not source any back detail, so this is not a required fix.",
+    "fix": "Optional: add a centre seam or a yoke line."
    }
   ],
   "fixes": []
@@ -73,6 +61,12 @@
    "fixes": [
     "no judge answered (Claude and the free models failed)"
    ]
+  },
+  {
+   "round": 4,
+   "sha": "1a1f5ab48f3f2357",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

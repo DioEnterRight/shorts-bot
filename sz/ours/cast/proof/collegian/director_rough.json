@@ -1,42 +1,36 @@
 {
  "id": "collegian",
  "stage": "rough",
- "round": 2,
- "sha": "70168703caf4a41b",
+ "round": 3,
+ "sha": "73e4611de643e6ea",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "70168703caf4a41b",
-  "sight": "3933",
+  "film_sha": "77ac20264a62c57d",
+  "sight": "8039",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast: round head with a thick ink outline, heavy-lidded face with blush, stick arms and legs, flat colour torso slab, drawn fists with a cuff, white sneakers. Differences are small. The hair is a big curly mass, larger and more textured than the pack's flat caps. The face is skin-toned where the pack faces are white (an intended skin tone), and it has stubble dots like the pack's workman.",
-   "2": "Readable as a student from the front, the side and the back. The front shows the open red check shirt over a white tee, the white earphone cord around the neck, the backpack straps and jeans. The side shows the grey pack on the back. The back shows the grey pack with a pocket. The kada reads as a grey cuff on the wrist. The hair reads as a round curly afro, not a 'high messy fringe'. Only the side-swept lock over the forehead hints at a fringe.",
-   "3": "Nothing floats or tears. In the 3/4 back view the red shirt shows as a sliver beside the pack, which is plausible. The hair is a solid black blob from the back, as the pack's heads are. No seams or jumps between views.",
-   "4": "Respectful. An ordinary young man in everyday clothes, no caricature, no deity look, no logo, no lettering, no emblem.",
-   "5": "The costume stays on the body in all eight frames: shirt, pack and jeans. The feet read as planted, and the back foot lifts on the passing frames. In the side frames the legs are near-straight sticks and the knee bend is slight. In the front 3/4 frames 3 and 7 the feet cross and overlap. This is a note, not a blocker."
+   "1": "Same cast. The head, the thick ink outline, the stick limbs, the flat colour areas and the heavy-lidded smirk match the pack, and the white sneakers with a few red lace marks fit the pack's simple boots. Small differences, all fine: the hands are skin-tone fists with a thumb, where the pack uses dark mitts, and the steel cuffs are plain grey, where the pack's cuffs are coloured. The curly hair is a bigger mass than any pack hair, but it uses the same flat black fill.",
+   "2": "Yes, from all three angles. Front: open red check shirt over a white tee, earphone cord hanging from the neck with a small plug, backpack straps on both shoulders, blue jeans, steel cuffs, stubble. Side: backpack on the back, shirt and jeans visible, sneakers pointing forward. Back: grey backpack with a zip pocket, hair as a solid dome. Nothing is missing. The earphones are thin and small, so on a phone the white cord could be mistaken for a shirt placket. Note only.",
+   "3": "No. The outlines hold in every view, and the shirt, straps and backpack stay on the torso. The only oddity is in the back views. The red shirt shows as a strip beside the backpack, and the strip changes side between the two back views (right in the 3/4 back, left in the full back). It reads as the shirt hem seen past the pack, so I treat it as a note.",
+   "4": "Yes. This is an ordinary student of today in everyday clothes. There is no logo, lettering, deity look or caricature. The skin is a plain almond tone and the hair is thick and curly, as the facts say. The red lace marks on the sneakers are not a brand mark.",
+   "5": "All eight phases hold. The sneakers stay on the floor line, and the lifted foot in each stride is a normal swing. The knees bend slightly forward in profile, as much as the stick legs of the pack allow. The shirt, backpack and straps stay on the body in every phase. The hands swing in front of and behind the hips without detaching from their cuffs."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "rough_views, hair",
-    "what": "The hair reads as a curly afro, while the facts say 'high messy fringe'.",
-    "fix": "Optionally make the hair spikier or swept up with a fringe. Fine to keep as is, since the face and costume carry the character."
+    "time": "views, back",
+    "what": "The red shirt strip beside the backpack changes side between the 3/4 back and the full back",
+    "fix": "Optional: keep the strip on one side in both back views"
    },
    {
     "severity": "note",
-    "time": "rough_walk, side frames",
-    "what": "The knees barely bend forward. The legs read as straight sticks, and the forward hand is joined by a thin line.",
-    "fix": "Optionally add a slight forward knee bend on the swing leg. The pack's own walk is similar."
-   },
-   {
-    "severity": "note",
-    "time": "rough_walk, front frames 3 and 7",
-    "what": "The feet cross and overlap, so a sneaker briefly hides the other leg.",
-    "fix": "Optionally widen the stance a little on the passing frame."
+    "time": "views, front",
+    "what": "The earphone cord is thin and small at phone size",
+    "fix": "Optional: thicken the cord a little so it reads as earphones"
    }
   ],
   "fixes": []
@@ -57,6 +51,12 @@
     "Steel kada missing from the wrist",
     "The steel kada named in the facts (the wrist cuff, the character's second accessory) is missing. Both wrists show white cuffs and no steel-grey band."
    ]
+  },
+  {
+   "round": 2,
+   "sha": "70168703caf4a41b",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

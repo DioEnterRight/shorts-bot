@@ -96,7 +96,8 @@ Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x r
 
 The judge is the director's (`pipeline.director.judge`, sight check, hands answers), shown the pack's own cast as the style reference. Before each call the
 builder opens every sheet and crop at full size and writes the defects in `proof/<id>/rounds.md`. A verdict is stamped with the hash of the costume and the
-kit: a changed file needs the final stage again (`cast_lib.py status` shows it).
+kit, for mid and final also of the fixture. A changed costume needs its stages again; when only the fixture changed, a later round is a recheck: `cast_lib.py status`
+shows its verdict next to the pass. A character with a hand prop of its own is filmed with it: `final chaiwala --prop kettle`.
 
 ## 7. Known traps (each cost a round)
 
@@ -118,6 +119,7 @@ kit: a changed file needs the final stage again (`cast_lib.py status` shows it).
 - A fist that goes down with a bailed prop passes 3 cm nearer the camera than the bail, or the bail shows through the fist. A prop on a bail hangs upright: never
   let it copy the wrist's tilt. `stagecheck` measures distance, not what is in front: look at the set-down frame by frame.
 - Final stills are taken in the middle of a held view: the final settings' motion blur mixes two views on the frame of the cut.
+- The fixture's room is darker than the pack's kitchen (window and bloom cut): in the full kitchen light the window's glow can still spill over dark hair in front of it.
 - Round dark tufts at the ears of a bald man read as headphones: flat side hair inside the head circle.
 - `hairCol` paints the whole back of the head over `def.hair`: set it to `null` when the back has its own drawing.
 - The fixture's crates are as high as the figure's reach asks for; a short figure never stretches an arm (R1).

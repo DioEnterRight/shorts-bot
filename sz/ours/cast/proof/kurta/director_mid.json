@@ -1,20 +1,20 @@
 {
  "id": "kurta",
  "stage": "mid",
- "round": 3,
- "sha": "c1ecea051ee44392",
+ "round": 4,
+ "sha": "8be887a6e7bd7168",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3821c118d9c94e93",
-  "sight": "5988",
+  "film_sha": "7e636ef62a38121d",
+  "sight": "1208",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the kitchen light the face, almond skin, side-parted black hair, maroon waistcoat with buttons and handkerchief, mustard kurta with hem embroidery, dark churidar and tan shoes all read against the cream and teal room. The handkerchief and buttons show only in the front view, which is expected side-on. The black hair outline against the pale wall is clean, and the maroon and mustard do not merge with the yellow curtains.",
-   "2": "Yes. The strip shows the take from the first box, a walk with the lamp hanging from the hand, and a set-down on the second box. The lamp rises from and lands on the box tops without popping. The feet are planted and the lamp leaves nothing through the body. The only doubt is the last frame, where the tan shoe sits over the box's left edge (a note).",
-   "3": "Yes. The kurta hem and side slit stay on the body through the whole walk, the hair holds its shape and side part, and there is no loose headwear to detach."
+   "1": "Yes. In the kitchen light the face, almond skin, side-parted black hair, maroon waistcoat, mustard kurta with white motifs and a red zigzag hem, and dark legs with tan shoes all read. The buttons and white handkerchief show in the front view (rough_views, last strip frame). The dark legs still read against the dark box at the end. The ivory hem comes out as a red zigzag and the welt pocket is not visible. These are notes, not fixes.",
+   "2": "Yes. He takes the lamp from the left box by its top handle (1.1 s), carries it hanging with a small swing and normal steps (about 2 s), and sets it on the right box (3.1-4.0 s). I saw no slide, no pop and no pass-through. The lamp sits on the box top, not inside it. The hand stays on the handle until the lamp rests, then lifts away.",
+   "3": "Yes. The hair stays attached and keeps its side parting, and the kurta hem and slit stay in place while he walks. The kurta slit shows the dark pyjama in g04. There is no loose cloth or headwear to detach."
   },
   "hands": {
    "g00": "ok",
@@ -26,9 +26,9 @@
   "findings": [
    {
     "severity": "note",
-    "time": "last strip frame (set-down, facing camera)",
-    "what": "The tan shoe overlaps the near-left edge of the box, so the foot can read as in front of the box while the body is behind it.",
-    "fix": "Optional: move the standing spot about 10 cm left of the box or hide the foot behind the box's front face."
+    "time": "whole",
+    "what": "The welt pocket from the facts is not visible in any view, and the handkerchief shows only in the front view. The hem is red zigzag, not ivory.",
+    "fix": "Optional: add a visible pocket edge, or make the hem ivory with a red trim, if the facts call for it."
    }
   ],
   "fixes": []
@@ -57,6 +57,12 @@
   },
   {
    "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
    "sha": "c1ecea051ee44392",
    "verdict": "pass",
    "fixes": []

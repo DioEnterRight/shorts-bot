@@ -2,7 +2,7 @@
  "who": "collegian",
  "prop": "jhola",
  "prop_module": "sz/ours/cast/in_props.js",
- "prop_sha": "8e6bc2ec09cda6a8",
+ "prop_sha": "21d7f9efd9946f89",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
@@ -37,8 +37,8 @@
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/props/jhola/grips/g04_t4.00.jpg",
-   "t": 4.0,
+   "file": "sz/ours/cast/proof/props/jhola/grips/g04_t3.90.jpg",
+   "t": 3.9,
    "prop": "jhola",
    "moment": "let go",
    "hands": "collegian R"

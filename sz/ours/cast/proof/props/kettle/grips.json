@@ -2,7 +2,7 @@
  "who": "chaiwala",
  "prop": "kettle",
  "prop_module": "sz/ours/cast/in_props.js",
- "prop_sha": "8e6bc2ec09cda6a8",
+ "prop_sha": "b0a4ce11a717a199",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
