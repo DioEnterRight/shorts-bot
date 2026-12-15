@@ -21,6 +21,17 @@ def test_kit_farm_and_sz_renders_share_one_cap():
     assert gr.plan(t, {"f": [6] * 30})["max_parallel"] == gr.RENDER_CAP   # a ticket cannot ask for more
 
 
+def test_every_matrix_job_has_a_cap():
+    """15 Dec 2026: one 24-job matrix without max-parallel held every free slot and a post waited over 20 minutes for a runner"""
+    for f in sorted((Path(__file__).parents[1] / ".github/workflows").glob("*.yml")):
+        for name, job in yaml.safe_load(f.read_text(encoding="utf-8"))["jobs"].items():
+            st = job.get("strategy") or {}
+            if "matrix" in st:
+                cap = st.get("max-parallel")
+                assert cap, f"{f.name} job {name}: a matrix needs max-parallel (at most {gr.RENDER_CAP})"
+                assert not isinstance(cap, int) or cap <= gr.RENDER_CAP, f"{f.name} job {name}: max-parallel {cap} > {gr.RENDER_CAP}"
+
+
 def lane(runs, rank=0):
     js = ("import { verdict } from %s; console.log(JSON.stringify(verdict(JSON.parse(process.argv[1]), Date.parse('2026-12-15T12:00:00Z'), %d)))"
           % (json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri()), rank))
