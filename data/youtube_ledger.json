@@ -1147,6 +1147,12 @@
       "video_id": "8p94MRpodXI",
       "local_id": "20261215-072922-en-airline-overbooking-and-gate",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T09:19:03+00:00",
+      "video_id": "CHPnYPdyz3g",
+      "local_id": "20261215-091943-hi-parking-plot-business-near-w",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1813,6 +1819,10 @@
     {
       "ts": "2026-12-15T06:42:40+00:00",
       "local_id": "20261215-072922-en-airline-overbooking-and-gate"
+    },
+    {
+      "ts": "2026-12-15T09:19:03+00:00",
+      "local_id": "20261215-091943-hi-parking-plot-business-near-w"
     }
   ],
   "attempts": [
@@ -2645,6 +2655,11 @@
       "ts": "2026-12-15T06:42:40+00:00",
       "local_id": "20261215-072922-en-airline-overbooking-and-gate",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T09:19:03+00:00",
+      "local_id": "20261215-091943-hi-parking-plot-business-near-w",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2932,5 +2947,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T09:07:07+00:00"
+  "last_reconcile": "2026-12-15T09:19:03+00:00"
 }

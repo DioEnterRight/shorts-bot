@@ -2955,7 +2955,8 @@
       "ig_state": "posted",
       "yt_video_id": "3-f8giio5JU",
       "yt_state": "posted",
-      "published_at": "2026-12-01T14:40+05:30"
+      "published_at": "2026-12-01T14:40+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-115502-en-sears-mail-order-houses",
@@ -6935,12 +6936,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261215-091943-hi-parking-plot-business-near-w",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-15T10:33+05:30",
       "slot": "2026-12-15 14:24",
       "ig_media_id": "17973579162233046",
       "ig_link": "https://www.instagram.com/reel/Dg9pjXiBCE4/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "CHPnYPdyz3g",
+      "yt_state": "posted",
+      "published_at": "2026-12-15T14:49+05:30"
     }
   ],
   "version": 2,
