@@ -11,3 +11,6 @@
 {"key": "6ec43b7f552e9b4bddf9", "verdict": "pass", "fixes": []}
 {"key": "37ff4ad3085ad202b946", "verdict": "pass", "fixes": []}
 {"key": "bd8704eb15ab4e600c3f", "verdict": "pass", "fixes": []}
+{"key": "2c2311a881b0c5e8f5db", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The lamp is not enlarged as a held hero prop, so it reads small on a phone.", "where": "g01-g06", "fix": "Optional: scale it 1.3x when it is held."}]}
+{"key": "2c2311a881b0c5e8f5db", "verdict": "pass", "fixes": []}
+{"key": "8ad179fabbcd851d43b7", "verdict": "pass", "fixes": []}

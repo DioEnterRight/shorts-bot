@@ -242,3 +242,17 @@ def test_rooms_add_to_the_triangle_budget_and_a_working_part_must_say_how_it_mov
 def test_motions_are_told_in_one_line_per_kind():
     o = {"motion": "swing", "limits": {"deg": [0, 84]}, "source": "M"}
     assert director.motions_text([{**o, "name": "cab door 1L"}, {**o, "name": "cab door 2R"}, {**o, "name": "lid"}]) == "cab door (x2): swing, 0-84 deg, M; lid: swing, 0-84 deg, M"
+
+
+def test_a_model_verdict_belongs_to_the_facts_the_judge_was_given():
+    """The lamp was sent back as "not enlarged" by a judge who was never told it is drawn at 1.3 times: the facts are part of the input.
+    The same packet judged twice still keeps the stricter verdict (no judging again until it passes)."""
+    e = next(x for x in director.library() if x["id"] == "br_handlamp")
+    assert "already 1.3 times the real size" in director.scale_text(e)
+    packet = {"episode": "br_handlamp", "step": "model", "film_sha": "x", "files": ["a.jpg"], "lines": [{"id": "facts", "text": "tin"}]}
+    told = dict(packet, lines=[{"id": "scale", "text": director.scale_text(e)}, *packet["lines"]])
+    assert director.input_key(packet) != director.input_key(told)
+    store, fix, ok = {}, {"verdict": "fix", "fixes": [{"kind": "judge", "what": "small"}]}, {"verdict": "pass", "fixes": []}
+    director.stable(fix, director.input_key(told), store)
+    assert director.stable(ok, director.input_key(dict(told)), store)["verdict"] == "fix"
+    assert director.input_key({"step": "final", "lines": [{"id": "a", "text": "b"}]}) == director.input_key({"step": "final"})

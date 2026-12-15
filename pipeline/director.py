@@ -732,6 +732,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["work"] = "free"
     if packet.get("notes"):   # the door-open test: which notes block (blocking) and what was asked decide the verdict: another rule or question, another judging
         core["notes"], core["questions"] = packet["notes"], packet.get("questions")
+    if packet.get("step") == "model":   # a library model: the facts it is held against (size, sources, motions) are part of the input
+        core["lines"] = [(x.get("id"), x.get("text")) for x in packet.get("lines") or []]
     core["files"] = [Path(f).name for f in packet.get("files") or []]
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
@@ -1287,6 +1289,12 @@ def rounds_of(mid: str) -> dict:
     return {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"^## r(\d+)\b[^\n]*\n(.*?)(?=^## r\d|\Z)", text, re.MULTILINE | re.DOTALL)}
 
 
+def scale_text(e: dict) -> str:
+    """The module's size against the real thing, in words the judge can hold a size note against."""
+    k, size = (e.get("tags") or {}).get("scale") or 1.0, " x ".join(f"{v:.2f}" for v in e.get("size_m") or e.get("target_m") or [])
+    return f"drawn {size} m: " + ("the real size" if k == 1 else f"already {k:g} times the real size (the style's size for a held hero prop is 1.3-1.5 times)")
+
+
 def last_round(mid: str) -> int:
     return max(rounds_of(mid) or {0: ""})
 
@@ -1417,7 +1425,7 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
         questions.append(SIDE_Q)
     packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e) + ("" if hs == "none" else "+" + hs), "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
-              "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
+              "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
               "questions": questions, "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     res = judge(dress(packet, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     out = {"id": mid, "module_sha": module_sha(e), "hands_sha": hs, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
@@ -1463,7 +1471,7 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
         machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
     packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}", "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
-              "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
+              "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
                         {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves; the letter is the source that the real type has this part and works it so, the degrees and metres are assumed"}],
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
