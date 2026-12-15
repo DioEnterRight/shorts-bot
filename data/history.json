@@ -6903,6 +6903,32 @@
       "tag": "vid-20261215-072922-en-airline-overbooking-and-gate",
       "status": "queued",
       "created": "2026-12-15T09:17+05:30"
+    },
+    {
+      "id": "20261215-091943-hi-parking-plot-business-near-w",
+      "title": "Khali Plot Wala 🚗",
+      "topic": "Parking plot business near wedding halls",
+      "canonical_en": "A 24-year-old leases an empty plot near wedding halls and charges for parking on wedding nights, netting ₹29,000 in 30 days",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "इस लड़के ने एक खाली प्लॉट से 30 दिन में ₹29,000 कमा लिए!",
+      "duration": 55.29,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261215-091943-hi-parking-plot-business-near-w",
+      "status": "queued",
+      "created": "2026-12-15T10:33+05:30"
     }
   ],
   "version": 2,

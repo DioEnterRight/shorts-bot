@@ -3477,6 +3477,24 @@
       "video_id": "20261215-072922-en-airline-overbooking-and-gate",
       "status": "produced",
       "created": "2026-12-15T09:17+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old leases an empty plot near wedding halls and charges for parking on wedding nights, netting ₹29,000 in 30 days",
+      "question": "शादी के सीज़न में गाड़ी खड़ी करने की जगह इतनी महँगी क्यों हो जाती है?",
+      "hook": "इस लड़के ने एक खाली प्लॉट से 30 दिन में ₹29,000 कमा लिए!",
+      "angle": "R3, asset. A plot that earns nothing all year earns in the wedding season because guests have no place to park. This is a mohalla-style demand rush.",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261215-091943-hi-parking-plot-business-near-w",
+      "status": "produced",
+      "created": "2026-12-15T10:33+05:30"
     }
   ],
   "backlog": [
@@ -4044,68 +4062,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-13T22:15+05:30"
-    },
-    {
-      "canonical_en": "A 24-year-old leases an empty plot near wedding halls and charges for parking on wedding nights, netting ₹29,000 in 30 days",
-      "title": "Khali Plot Wala 🚗",
-      "question": "शादी के सीज़न में गाड़ी खड़ी करने की जगह इतनी महँगी क्यों हो जाती है?",
-      "hook": "इस लड़के ने एक खाली प्लॉट से 30 दिन में ₹29,000 कमा लिए!",
-      "angle": "R3, asset. A plot that earns nothing all year earns in the wedding season because guests have no place to park. This is a mohalla-style demand rush.",
-      "why_care": "Anyone who has circled a wedding hall hunting for parking will recognise it.",
-      "payoff": "मॉडल: खाली जगह, भीड़ वाली रात।",
-      "visual_moments": [
-        "A jam of cars outside a wedding hall",
-        "Taunt bubble: 'ज़मीन में पैसा कौन देता है?'",
-        "Plot full of parked cars at night"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "mohalla",
-        "structure": "tyohaar_season",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 900,
-            "unit": "car",
-            "unit_price": 50,
-            "amount": 45000,
-            "seller": "hero",
-            "buyer": "wedding guests"
-          },
-          {
-            "kind": "cost",
-            "amount": 10000,
-            "why": "one-month plot lease"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "two night guards and signboards"
-          }
-        ],
-        "net": 29000,
-        "context": []
-      },
-      "research_basis": "Evergreen, tied to winter wedding season. Prices and lease terms are estimates.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A 20-year-old buys tailors' fabric cutting scrap by the kilo and sells it to pouffe and cushion makers as stuffing, netting ₹26,000",
