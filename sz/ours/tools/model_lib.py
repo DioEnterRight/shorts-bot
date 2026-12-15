@@ -10,6 +10,7 @@ folder sz/ours/models/proof/<id>/. Runs from anywhere; needs the workspace sz/ws
                                         hand-in-prop, hand-gap, grip-place, hand-jump) + full-size crops of every grip -> proof/<id>/hands/
                                         A vehicle (class40): mode climb | climbside | climbback | climbhigh = a figure climbs in by its grips (tests/door_test)
     python sz/ours/tools/model_lib.py open <id>       the door-open test without a render (opencheck.mjs on every opening) -> proof/<id>/open.json
+    python sz/ours/tools/model_lib.py walk <id>       the full-model walk without a render (walkcheck.mjs: every room, every part that works) -> proof/<id>/walk.json
     python sz/ours/tools/model_lib.py door <id> rough|mid|final   the evidence of one stage of the door-open test film (tests/door_test): opencheck,
                                         stagecheck, the stage's pictures -> proof/<id>/door/<stage>/. Judged by: python -m pipeline.director door <id> <stage>
     python sz/ours/tools/model_lib.py check <id>      the machine rows of the director's model pass (pipeline.director model_rows)
@@ -34,7 +35,8 @@ OURS = ROOT / "sz" / "ours"
 SLUG = "ex-models"                      # the bench episode (gitignored: episodes/ex-*)
 FIXTURE = "stage-fixture"
 DOOR = "door-test"                      # the door-open test film (sz/ours/tests/door_test)
-DOOR_STILLS = {"class40": "0.2,1.4,2.5,3.4,4.6,6.2,8.2", "br_handlamp": "0.2,1.5,2.8,3.8,5.2,6.6,8.2", "gpo_mailbag": "0.2,1.6,2.6,3.4,4.4,6,8.2"}
+DOOR_STILLS = {"class40": "0.2,1.4,2.5,3.4,4.6,6.2,8.2", "br_handlamp": "0.2,1.4,3,4.4,5.2,6.4,8.2,8.6,9.4", "gpo_mailbag": "0.2,1.8,2.4,3.4,4,5,6,7.2"}
+CLIMB_SECONDS, WALK_STILLS = 8.6, 24   # the climb film's length; stills spread over a walk film
 CLIMB = {"climb": "", "climbside": "side", "climbback": "back", "climbhigh": "high"}   # the climb from the moving camera and three fixed ones
 # the pack's own closest models, shown beside ours (MODEL_STANDARD.md section 7): (module, stills of its demo); ours = stills of our last round
 ORIGINAL = {"class40": ([("loco", "0,2"), ("cab", "0")], ["t0.00", "t1.00", "t12.00"]), "gpo_mailbag": ([("money_bag", "0,2")], ["t0.00", "t6.00"]),
@@ -123,16 +125,42 @@ def round_(mid: str, n: int, stills: str) -> int:
     return 0 if spec["ok"] else 1
 
 
+def tool_sha(*names: str) -> str:
+    return director.files_sha([OURS / n for n in names])
+
+
+def walking(mid: str) -> dict:
+    """walkcheck.mjs on the module: the camera through every room, every part at work in the picture -> proof/<id>/walk.json, stamped with the hashes."""
+    e, f = entry(mid), proof(mid) / "walk.json"
+    now = {"module_sha": director.module_sha(e), "tool_sha": tool_sha("tools/walkcheck.mjs", "lib/walk.js")}
+    old = director.load_json(f) or {}
+    if old.get("ok") and {k: old.get(k) for k in now} == now:
+        return old
+    bench()
+    out = WS / "qc" / SLUG / mid / "walk.json"
+    out.unlink(missing_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rc, log = run("node", "../ours/tools/walkcheck.mjs", f"episodes/{SLUG}/index.html", f"props/{mid}", "--out", out.relative_to(WS).as_posix())
+    print(log)
+    d = director.load_json(out) or {}
+    res = {"id": mid, **now, "ok": rc == 0 and "WALKCHECK: pass" in log, **{k: d.get(k) for k in ("seconds", "worked", "starts", "rows")}}
+    f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    return res
+
+
 def opening(mid: str) -> dict:
-    """opencheck.mjs on the module: every opening, every row -> proof/<id>/open.json, stamped with the module's hash."""
+    """opencheck.mjs on the module: every opening, every row -> proof/<id>/open.json, stamped with the module's hash (a pass on the same module and tool is kept)."""
     e = entry(mid)
+    now, old = {"module_sha": director.module_sha(e), "tool_sha": tool_sha("tools/opencheck.mjs")}, director.load_json(proof(mid) / "open.json") or {}
+    if old.get("ok") and {k: old.get(k) for k in now} == now:
+        return old
     bench()
     out = WS / "qc" / SLUG / mid / "open.json"
     out.unlink(missing_ok=True)
     rc, log = run("node", "../ours/tools/opencheck.mjs", f"episodes/{SLUG}/index.html", f"props/{mid}", "--out", out.relative_to(WS).as_posix())
     print(log)
-    rows = (json.loads(out.read_text(encoding="utf-8")).get("rows") if out.exists() else None) or []
-    res = {"id": mid, "module_sha": director.module_sha(e), "ok": rc == 0 and "OPENCHECK: pass" in log, "rows": rows}
+    d = director.load_json(out) or {}
+    res = {"id": mid, **now, "ok": rc == 0 and "OPENCHECK: pass" in log, "opens": [{k: o.get(k) for k in ("name", "part", "kind", "motion", "limits", "source")} for o in d.get("opens") or []], "rows": d.get("rows") or []}
     (proof(mid) / "open.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     return res
 
@@ -184,64 +212,82 @@ def strip(files: list[Path], out: Path, cols: int = 9, w: int = 240) -> Path:
     return out
 
 
-def door(mid: str, stage: str) -> int:
-    """One stage of the door-open test (MODEL_STANDARD.md section 7): rough = half-size stills, mid = full-size stills and a strip every half second,
-    final = the rendered film (4 frames a second of it as strips, and full frames). Every stage runs opencheck on the module and stagecheck on the film."""
+def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pre: str = "") -> tuple[bool, dict | None, list[str]]:
+    """One film of the door test at one stage: stagecheck, then its pictures into dst (names prefixed with pre). -> (stagecheck passed, the rendered film's facts, files)"""
     from PIL import Image
 
-    e = entry(mid)
-    part = director.DOOR_PART[mid]
-    op = opening(mid)
-    rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT)
-    if rc:
-        raise SystemExit(out)
     page, qc = f"episodes/{DOOR}/index.html", WS / "qc" / DOOR / part / stage
     shutil.rmtree(qc, ignore_errors=True)
     qc.mkdir(parents=True)
-    rel = qc.relative_to(WS).as_posix()
-    rc, log = run("node", "../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&part={part}", "--json", f"{rel}/stagecheck.json", timeout=3600)
-    sc_ok = rc == 0 and "STAGECHECK: pass" in log
-    dst = proof(mid) / "door" / stage
-    shutil.rmtree(dst, ignore_errors=True)
-    dst.mkdir(parents=True)
-    (dst / "stagecheck.log").write_text(log[-4000:], encoding="utf-8")
-    ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "stagecheck": sc_ok}
+    rel, long_ = qc.relative_to(WS).as_posix(), seconds > 12
+    rc, log = run("node", "../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&part={part}", "--json", f"{rel}/stagecheck.json", timeout=7200)
+    sc_ok, film, per = rc == 0 and "STAGECHECK: pass" in log, None, 36 if long_ else 18
+    (dst / f"{pre}stagecheck.log").write_text(log[-4000:], encoding="utf-8")
+    if not sc_ok:
+        print(log[-3000:])
+
+    def strips(files: list[Path]) -> None:
+        for k in range(0, len(files), per):
+            strip(files[k:k + per], dst / f"{pre}strip{k // per + 1}.jpg")
+
     if stage == "final":
         mp4 = qc / f"{part}.mp4"
-        rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&mb=6&mbmax=32&sh=.7&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=7200)
+        rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&mb=6&mbmax=32&sh=.7&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=28800)
         if rc or not mp4.exists():
             raise SystemExit(out)
         rc, info = run("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=width,height,nb_read_packets,duration", "-of", "json", str(mp4))
         v = json.loads(info)["streams"][0]
-        ev["film"] = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "bytes": mp4.stat().st_size}
-        run("ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", "fps=4,scale=480:-2", str(qc / "f%03d.jpg"))
-        frames = sorted(qc.glob("f*.jpg"))
-        for i, f in enumerate(frames):
-            f.rename(qc / f"t{i / 4:05.2f}.jpg")
-        small = sorted(qc.glob("t*.jpg"))
-        for k in range(0, len(small), 18):
-            strip(small[k:k + 18], dst / f"strip{k // 18 + 1}.jpg")
-        for t in DOOR_STILLS[mid].split(","):
-            run("ffmpeg", "-y", "-v", "error", "-ss", t, "-i", str(mp4), "-frames:v", "1", "-vf", "scale=720:-2", str(dst / f"t{float(t):.2f}.jpg"))
+        film = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "expect": seconds, "bytes": mp4.stat().st_size}
+        fps = 2 if long_ else 4
+        run("ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"fps={fps},scale=480:-2", str(qc / "f%03d.jpg"))
+        for i, f in enumerate(sorted(qc.glob("f*.jpg"))):
+            f.rename(qc / f"t{i / fps:05.2f}.jpg")
+        strips(sorted(qc.glob("t*.jpg")))
+        for t in stills.split(","):
+            run("ffmpeg", "-y", "-v", "error", "-ss", t, "-i", str(mp4), "-frames:v", "1", "-vf", "scale=720:-2", str(dst / f"{pre}t{float(t):05.2f}.jpg"))
     else:
-        s = ".5" if stage == "rough" else "1"
-        rc, out = run("node", "tools/render.mjs", page, "--q", f"s={s}&nocap=1&part={part}", "--stills", DOOR_STILLS[mid], "--dir", f"{rel}/stills", timeout=3600)
+        rc, out = run("node", "tools/render.mjs", page, "--q", f"s={'.5' if stage == 'rough' else '1'}&nocap=1&part={part}", "--stills", stills, "--dir", f"{rel}/stills", timeout=3600)
         if rc:
             raise SystemExit(out)
         for f in sorted((qc / "stills").glob("t*.jpg"), key=lambda f: float(f.stem[1:])):
             im = Image.open(f).convert("RGB")
             im.thumbnail((540, 960) if stage == "rough" else (720, 1280))
-            im.save(dst / f.name, quality=86)
+            im.save(dst / f"{pre}t{float(f.stem[1:]):05.2f}.jpg", quality=86)
         if stage == "mid":
-            ts = ",".join(f"{i / 2:.2f}" for i in range(18))
-            rc, out = run("node", "tools/render.mjs", page, "--q", f"s=.5&nocap=1&part={part}", "--stills", ts, "--dir", f"{rel}/strip", timeout=3600)
+            ts = ",".join(f"{i / 2:.2f}" for i in range(int(seconds * 2) + 1))
+            rc, out = run("node", "tools/render.mjs", page, "--q", f"s=.5&nocap=1&part={part}", "--stills", ts, "--dir", f"{rel}/strip", timeout=7200)
             if rc:
                 raise SystemExit(out)
-            strip(sorted((qc / "strip").glob("t*.jpg"), key=lambda f: float(f.stem[1:])), dst / "strip1.jpg")
-    ev["files"] = [f.name for f in sorted(dst.glob("*.jpg"))]
+            strips(sorted((qc / "strip").glob("t*.jpg"), key=lambda f: float(f.stem[1:])))
+    return sc_ok, film, [f.name for f in sorted(dst.glob("*.jpg")) if f.name.startswith(pre) and (pre or not f.name.startswith("walk_"))]
+
+
+def door(mid: str, stage: str) -> int:
+    """One stage of the door-open test (MODEL_STANDARD.md section 7): rough = half-size stills, mid = full-size stills and a strip every half second,
+    final = the rendered film (strips of it, and full frames). Every stage runs opencheck and walkcheck on the module and stagecheck on each film:
+    the opening film, and for a model with rooms to walk through (director.WALK_PART) the film of its full-model walk."""
+    e, op, wk = entry(mid), opening(mid), walking(mid)
+    rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT)
+    if rc:
+        raise SystemExit(out)
+    dst = proof(mid) / "door" / stage
+    shutil.rmtree(dst, ignore_errors=True)
+    dst.mkdir(parents=True)
+    ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "walkcheck": wk["ok"]}
+    secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
+    ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
+    if film:
+        ev["film"] = film
+    if two:
+        stills = ",".join(f"{(i + .5) * secs / WALK_STILLS:.2f}" for i in range(WALK_STILLS))
+        ok2, film, ev["walk_files"] = film_stage(director.WALK_PART[mid], stage, stills, dst, secs, "walk_")
+        ok = ok and ok2
+        if film:
+            ev["walk_film"] = film
+    ev["stagecheck"] = ok
     (dst / "evidence.json").write_text(json.dumps(ev, indent=1) + "\n", encoding="utf-8")
-    print(f"{mid} {stage}: opencheck {'pass' if op['ok'] else 'FAIL'}, stagecheck {'pass' if sc_ok else 'FAIL'}, {len(ev['files'])} pictures -> {dst.relative_to(ROOT).as_posix()}")
-    return 0 if op["ok"] and sc_ok else 1
+    print(f"{mid} {stage}: opencheck {'pass' if op['ok'] else 'FAIL'}, walkcheck {'pass' if wk['ok'] else 'FAIL'}, stagecheck {'pass' if ok else 'FAIL'}, {len(ev['files']) + len(ev.get('walk_files') or [])} pictures -> {dst.relative_to(ROOT).as_posix()}")
+    return 0 if op["ok"] and wk["ok"] and ok else 1
 
 
 def hands(mid: str, modes: list[str]) -> int:
@@ -302,7 +348,7 @@ def save(mid: str) -> int:
     data = json.loads(director.INDEX.read_text(encoding="utf-8"))
     for e in data["entries"]:
         if e["id"] == mid:
-            e.update(poly=probe["triangles"], size_m=probe["size"], grips=probe["grips"], opens=[{k: o.get(k) for k in ("name", "part", "kind")} for o in probe.get("opens") or []], glb=glb.relative_to(ROOT).as_posix(), proof=proof(mid).relative_to(ROOT).as_posix() + "/")
+            e.update(poly=probe["triangles"], size_m=probe["size"], grips=probe["grips"], sections=probe.get("sections") or [], opens=[{k: o.get(k) for k in ("name", "part", "kind", "motion", "limits", "source")} for o in probe.get("opens") or []], glb=glb.relative_to(ROOT).as_posix(), proof=proof(mid).relative_to(ROOT).as_posix() + "/")
     director.INDEX.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"saved {mid}: {probe['triangles']} triangles, size {probe['size']} m, GLB {glb.stat().st_size} bytes")
     return 0
@@ -320,6 +366,8 @@ def main(argv: list[str]) -> int:
         return hands(argv[1], argv[2:])
     if len(argv) == 2 and argv[0] == "open":
         return 0 if opening(argv[1])["ok"] else 1
+    if len(argv) == 2 and argv[0] == "walk":
+        return 0 if walking(argv[1])["ok"] else 1
     if len(argv) == 2 and argv[0] == "beside":
         print(side_by_side(argv[1]))
         return 0

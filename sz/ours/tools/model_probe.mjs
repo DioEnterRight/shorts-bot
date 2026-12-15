@@ -49,7 +49,7 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
   g.traverse(o => { if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
     if (o.name) names.add(o.name); if (/handle/i.test(o.name)) { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } });
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
-    names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], opens: ((api.api && api.api.opens) || []).map(({ name, part, kind, inside }) => ({ name, part, kind, inside })), spec: (api.api && api.api.spec) || null };
+    names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], opens: ((api.api && api.api.opens) || []).map(({ name, part, kind, inside, motion, limits, source }) => ({ name, part, kind, motion, limits, source, inside })), sections: ((api.api && api.api.sections) || []).map(q => q.name), spec: (api.api && api.api.spec) || null };
   if (glb) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js');
     // a welded copy for the file (extrusions and lathes come unindexed: the same corner stored once per triangle); the scene keeps its own geometry
     const w = g.clone(true); w.traverse(m => { if (m.isMesh && m.geometry && !m.geometry.index) m.geometry = mergeVertices(m.geometry, 1e-5); });

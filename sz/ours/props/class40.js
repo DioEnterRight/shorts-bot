@@ -32,6 +32,7 @@ import * as M from '../kit/mat.js';
 import * as L from '../core/layout.js';
 import * as Lt from '../kit/letter.js';
 import { engineRoom, noseRoom, roofOver, flip } from './class40_inside.js';
+import { WALK } from './class40_walk.js';
 const { THREE, G } = M;
 const PI = Math.PI;
 const LOB = 21.18, BODY_HL = 10.15, BW = 2.74, HW = BW / 2, SOLE = 1.12, EAVE = 3.5, ROOF = 3.91, NOSE_T = 2.78, CAB_X = 7.85, NOSE_X = 9.35;
@@ -221,7 +222,7 @@ export async function build(ctx, o = {}) {
         const cv = Lt.canvas(256, 64), c = cv.getContext('2d'); c.fillStyle = '#eee8d8'; c.fillRect(0, 0, 256, 64); Lt.type(c, 'NO SMOKING', 128, 33, { font: 'Arial', weight: 700, size: 34, maxW: 236, sp: 2, fill: '#a3271e', line: 'rgba(0,0,0,0)', lw: 0, drop: 0, sheen: 0 }); part(`no smoking plate ${n}`, new THREE.PlaneGeometry(.3, .075).rotateY(e * PI / 2).translate(e * .0195, 1.27, .33), new THREE.MeshStandardMaterial({ map: Lt.tex(cv), roughness: .5 }), g, false); drawn[`no smoking plate ${n}`] = 'a painted plate'; }
       part(`engine-room door knob ${n}`, [...[.07, -.07].map(x => new THREE.SphereGeometry(.028, 12, 8).translate(x, 1.02, .58)), new THREE.CylinderGeometry(.012, .012, .14, 8).rotateZ(PI / 2).translate(0, 1.02, .58)], brass, g);
       const x = e * (BULK + .014); open({ name, kind: 'hinge', source: 'M', axis: [0, 1, 0], outline: [[x, FLOOR + .02, -.29], [x, FLOOR + .02, .29], [x, DH - .02, .29], [x, DH - .02, -.29]], tol: .2, eye: [e * 7.3, 2.45, 0], inside: ENG }); }
-    part(`fire extinguisher ${n}`, [new THREE.CylinderGeometry(.052, .052, .34, 20), new THREE.SphereGeometry(.052, 20, 8, 0, PI * 2, 0, PI / 2).translate(0, .17, 0)].map(g => g.translate(e * (BULK + .085), FLOOR + 1.0, -.45)), redM);
+    part(`fire extinguisher ${n}`, [new THREE.CylinderGeometry(.052, .052, .34, 20), new THREE.SphereGeometry(.052, 20, 8, 0, PI * 2, 0, PI / 2).translate(0, .17, 0)].map(g => g.translate(e * (BULK + .085), FLOOR + .62, e * -.46)), redM);
     fix(knobM, new THREE.CylinderGeometry(.018, .018, .05, 10).translate(e * (BULK + .085), FLOOR + 1.24, -.45), bx(.1, .014, .018, e * (BULK + .115), FLOOR + 1.27, -.45, .004), raw(.03, .03, .12, e * (BULK + .03), FLOOR + 1.05, -.45));
     // ── the driver's side, on his left hand the two brake valves, on his right the controller: the vacuum-braked cab of the manual ──
     const DZ = ds * .62, DX = CAB_X - .07 - .15, DT = FLOOR + .84, FW = CAB_X - .067, E = x => e * x;   // FW: the cab's face of the front wall
@@ -230,7 +231,7 @@ export async function build(ctx, o = {}) {
     // a brake valve or controller: a drum with a slot under its cap; the handle in the slot turns about the drum's axis
     const sweep = (name, x, y, z, r, h, L, from, to, o2 = {}) => { const base = `${name.replace(/lever/, 'drum')}`; part(base, [new THREE.CylinderGeometry(r, r * 1.04, h, 26).translate(E(x), y + h / 2, z), new THREE.CylinderGeometry(r * 1.18, r * 1.2, .012, 26).translate(E(x), y + .006, z), new THREE.CylinderGeometry(r * .6, r * .6, .04, 18).translate(E(x), y + h + .015, z), G.lathe([[0, .034], [r * .8, .034], [r * 1.03, .03], [r * 1.03, .002], [0, .002]].reverse(), 26).translate(E(x), y + h + .028, z)], o2.body || iron);
       const cv = Lt.canvas(128, 128), c = cv.getContext('2d'); c.fillStyle = '#25282b'; c.fillRect(0, 0, 128, 128); c.strokeStyle = '#d9d6cc'; c.lineWidth = 4; for (let i = 0; i <= 6; i++) { const q = -PI / 2 + (i - 3) * .32; c.beginPath(); c.moveTo(64 + 34 * Math.cos(q), 64 + 34 * Math.sin(q)); c.lineTo(64 + 50 * Math.cos(q), 64 + 50 * Math.sin(q)); c.stroke(); } part(`${base} plate`, new THREE.CircleGeometry(r * .78, 24).rotateX(-PI / 2).rotateY(e * PI / 2).translate(E(x), y + h + .0635, z), new THREE.MeshStandardMaterial({ map: M.memo('c40notches', () => Lt.tex(cv)), roughness: .4 }), group, false); drawn[`${base} plate`] = 'the engraved notches';
-      const g = turn(name, [E(x), y + h + .014, z], 'y', to - from), q = from * PI / 180, D3 = k => [-e * k * Math.cos(q), 0, e * k * Math.sin(q)], P0 = D3(r * .62), P1 = D3(L); if (o2.ball) { const up = L * .3; P1[1] = up; part(`${name} arm`, tube([P0, D3(r * 1.15), P1], .009, 8, false, .3), brass, g); part(`${name} knob`, new THREE.SphereGeometry(o2.ball, 14, 9).translate(...P1), knobM, g); }
+      const g = turn(name, [E(x), y + h + .014, z], 'y', to - from), q = from * PI / 180, D3 = k => [-e * k * Math.cos(q), 0, e * k * Math.sin(q)], P0 = D3(r * .62), P1 = D3(L); if (o2.ball) { const up = L * .3; P1[1] = up; part(`${name} arm`, tube([P0, D3(r * 1.15), P1], .009, 8, false, .3), brass, g); part(`${name} knob`, new THREE.SphereGeometry(o2.ball, 14, 9).translate(...P1), knobM, g); g.userData.grip = { a: D3(r * 1.15), b: P1 }; }
       else { part(`${name} arm`, beam(P0, P1, .018, .024, .006), steel, g); part(`${name} grip`, G.lathe([[0, .012], [.013, .01], [.0155, -.02], [.014, -.09], [.0165, -.112], [.01, -.122], [0, -.124]].reverse(), 16).translate(...P1), knobM, g); g.userData.grip = { a: [P1[0], 0, P1[2]], b: [P1[0], -.12, P1[2]] }; }
       open({ name, kind: 'turn', at: 'end', motion: 'lever', axis: [0, 1, 0], min: 30, source: 'M', seal: [base] }); };
     sweep(`straight air brake lever ${n}`, DX - .3, DT - .04, ds * 1.17, .045, .1, .115, 0, 62, { body: steel }); sweep(`brake lever ${n}`, DX - .03, DT + .02, ds * 1.07, .078, .2, .17, -14, 58);
@@ -279,7 +280,7 @@ export async function build(ctx, o = {}) {
     const tc = [e * (CAB_X + .05), WS_B + .062, ds * .98];
     part(`tea can ${n}`, [G.lathe([[0, 0], [.06, 0], [.062, .01], [.062, .13], [.045, .15], [.04, .155], [0, .16]], 22).translate(...tc), new THREE.TorusGeometry(.05, .005, 6, 18, PI).translate(tc[0], tc[1] + .14, tc[2])], enamel);
     const px = e * (CAB_X - .1), pz = i => -ds * (1.2 + i * .035), PM = [M.copper(.3), steel, M.copper(.3)]; [0, 1, 2].forEach(i => fix(PM[i], tube([[px, FLOOR, pz(i)], [px, FLOOR + .4, pz(i)], [px, FLOOR + .8, pz(i)], [px, FLOOR + 1.36, pz(i)]], .011, 8)));
-    part(`driver's coat ${n}`, G.lathe([[.1, 0], [.115, .02], [.105, .3], [.09, .5], [.06, .6], [.02, .64], [0, .645]], 18).scale(.62, 1, 1.25).translate(e * (BULK + .1), FLOOR + .98, .43), M.matte('#2c3550', .95)); fix(brass, new THREE.CylinderGeometry(.008, .008, .09, 8).rotateZ(PI / 2).translate(e * (BULK + .06), FLOOR + 1.63, .43));
+    part(`driver's coat ${n}`, G.lathe([[.1, 0], [.115, .02], [.105, .3], [.09, .5], [.06, .6], [.02, .64], [0, .645]], 18).scale(.62, 1, 1.25).translate(e * (BULK + .1), FLOOR + .62, -ds * .43), M.matte('#2c3550', .95)); fix(brass, new THREE.CylinderGeometry(.008, .008, .09, 8).rotateZ(PI / 2).translate(e * (BULK + .06), FLOOR + 1.27, -ds * .43));
     // the cab lamp in the ceiling and its light
     part(`cab lamp ${n}`, new THREE.SphereGeometry(.09, 20, 10, 0, PI * 2, PI / 2, PI / 2).scale(1, .55, 1).translate(e * 6.95, EAVE - .046, 0), cabLampM, group, false); fix(brass, new THREE.TorusGeometry(.092, .01, 8, 26).rotateX(PI / 2).translate(e * 6.95, EAVE - .05, 0));
     if (o.cabLights !== false) { const l = new THREE.PointLight(new THREE.Color(1, .84, .58), 1, 2.6, 1.6); l.name = `cab light ${n}`; l.position.set(e * 6.95, EAVE - .3, 0); group.add(l); lights.cab.push(l); }
@@ -385,7 +386,7 @@ export async function build(ctx, o = {}) {
   // the middle of a door's outer pull with the door k open (world)
   const pullAt = (tag, k) => { const d = doors[tag], e = tag[0] === '1' ? 1 : -1, q = tag[1] === 'R' ? 1 : -1; group.updateMatrixWorld(true);
     return group.localToWorld(V(e * .655, (PULL[0] + PULL[1]) / 2, q * (LEAF_T / 2 + .052)).applyAxisAngle(V(0, 1, 0), d.dir * SWING * c01(k)).add(d.leaf.position)); };
-  const api = { group, set, grips, opens, cab, pullAt, sections, fixed, drawn, state: st,
+  const api = { group, set, grips, opens, cab, pullAt, sections, fixed, drawn, walk: WALK, state: st,
     dims: { L: LOB, W: BW, H: ROOF, noseTop: NOSE_T, cabX: CAB_X, floorY: FLOOR, door: { x: DOOR_X, w: DOOR_W, y0: FLOOR, y1: HEAD }, inner: { x0: BULK, x1: CAB_X - .07, y0: FLOOR, y1: EAVE - .045, z: HW - SKIN } },
     anchors: { cabStep1: V(DOOR_X, STEPS[0], HW), cabStep2: V(-DOOR_X, STEPS[0], HW), buffer1: V(LOB / 2, 1.04, 0), buffer2: V(-LOB / 2, 1.04, 0), lookDoor1R: V(5.5, 2.55, 3.4) } };
   return set({ door: o.door ?? 0, cabLight: o.cabLight ?? 1, roomLight: o.roomLight ?? 1, noseLight: o.noseLight ?? 1 });

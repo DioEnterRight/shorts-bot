@@ -13,9 +13,13 @@ Every model in `sz/ours/props/` is built to this. The method (brief, rounds, jud
 2. **Everything a script could use works.** Each door, hatch, lid, window that opens on the real thing, panel, wheel, lever, knob and valve is
    its own group and turns, slides or lifts on its real pivot (`opens`). "Fixed" is allowed only for what is fixed on the real object
    (a windscreen, a riveted plate), and the module says so with the reason (`fixed: { name: why }`).
-3. **No fake flat face.** A door, window, grille or dial is never a picture or a plane laid on a solid: it has a hole, a depth, two sides.
+3. **Every part moves the way the real one does** (owner, 15 December: "every single thing it shows should be workable"). Look the exact type up
+   first: a slider slides, a hinge swings, a lever is pulled through its notches, a switch flips, a seat folds only if that type's seat
+   folds. Each entry of `opens` says `motion` (how), `limits` (how far, degrees or metres) and `source` (where that is known from; `A` = assumed).
+   **An invented motion is as wrong as a missing one:** what no source shows and no such thing does on the real type is taken out.
+4. **No fake flat face.** A door, window, grille or dial is never a picture or a plane laid on a solid: it has a hole, a depth, two sides.
    What is paint or paper on the real thing (a number, a notice, a dial's card) may be flat and is listed (`drawn: { name: what }`).
-4. **The full-model test** (§7) runs on every model before it is saved: the camera goes through every section, every opening part is
+5. **The full-model test** (§7) runs on every model before it is saved: the camera goes through every section, every opening part is
    opened in view, and the director judges it at rough, mid and final: no empty shell, no gap, no fake flat face.
 
 Order of work: start with the parts a script would open or look into, then the rest. All of it before the model is saved.
@@ -59,8 +63,11 @@ Order of work: start with the parts a script would open or look into, then the r
 7. **Mechanism comes with the part:** hinges, latch, handle, rail. The hand goes to the handle (§4).
 8. **Wheels, levers, knobs and bogies turn about their own axis:** a wheel, a fan, a bogie about its middle (the axle, the king pin), a
    lever about its foot. Geometry moved to its place inside a group at 0, 0, 0 swings round the model's origin: build it round 0 and
-   place the group. *Check: kind `turn`: `pivot` (`at: 'middle' | 'end'`), `moves`, `no clip`.*
-9. **What is fixed on the real thing is listed with its reason** (`fixed`); nothing else may be fixed (§0). *Check: `whole`.*
+   place the group. *Check: kind `turn`: `pivot` (`at: 'middle' | 'end'`), `moves`, `no clip`.* A button, a pedal or a plunger is pushed
+   a few millimetres along its axis (kind `push`).
+9. **The declared travel is the real travel.** *Check: `limits`: the part must move exactly as far as its `limits` say (within 4 %, 1.5° or 1 mm).*
+   Parts that the real thing couples (a knob and the shade under it) name each other in `linked`.
+10. **What is fixed on the real thing is listed with its reason** (`fixed`); nothing else may be fixed (§0). *Check: `whole`.*
 
 ## 3. Names, splits, the API
 
@@ -71,12 +78,13 @@ Order of work: start with the parts a script would open or look into, then the r
   meshes (`props/car.js`: five; `props/cab.js`: one per material); each moving part, control and grip is separate and named
   in plain words: `cab door 1R`, `driver's seat 1`, `handle cab1 Ra`. A name with door / hatch / lid tells stagecheck it is a
   mechanism; a held prop has exactly one part whose name holds `handle`.
-- **`opens`** lists every part that works: `{ name, part, kind: 'hinge' | 'slide' | 'soft' | 'turn', axis, outline (4 corners),
-  eye (a point in front of it), inside: [names], set: k => … }`, in the model's frame; a `turn` (wheel, lever, knob, bogie, fan) has
+- **`opens`** lists every part that works: `{ name, part, kind: 'hinge' | 'slide' | 'soft' | 'turn' | 'push', axis, outline (4 corners),
+  eye (a point in front of it), inside: [names], motion, limits: { deg | m: [from, to] }, source, set: k => … }`, in the model's frame; a `turn` (wheel, lever, knob, bogie, fan) has
   `at: 'middle' | 'end'` and `min` degrees, and no outline.
 - **`sections`** lists every room: `{ name, box: [[x, y, z], [x, y, z]], eye, parts: [names] }`. **`fixed`** and **`drawn`**: see §0.
-- **`walk`** is the camera's way through all of it for the full-model test film: `{ dur, keys: [[t, x, y, z, look x, y, z, fov], …],
-  open: { name: [t0, t1, t2?, t3?] } }` (opens from t0 to t1, shuts again from t2 to t3).
+- **`walk`** is the camera's way through all of it for the full-model test: `{ for: seconds of one motion, legs: [{ name, keys: [[t, x, y, z,
+  look x, y, z, fov], …] }, …], at: { name: seconds } }` (a cut between two legs). `lib/walk.js` plays it, in the film and in the check; a part
+  not timed in `at` works when it stands largest in the picture; `walkcheck.mjs --plan` measures the best times.
 - **`grips`** lists where a hand goes: `{ name, part, kind, at }`. A rail has room for a fist behind it (≥ 4 cm) and starts low
   enough to reach from where the figure stands.
 - Two modules of one machine share their constants, and the double skin is dropped where they meet
@@ -93,7 +101,7 @@ Two-handed things therefore get one hand on a thin part and one under the belly 
 
 ## 5. What the camera may see
 
-- The camera keeps ≥ 25 cm from any surface in a film shot (`references/camera.md` §7; ≥ 12 cm on the walk through a narrow gangway).
+- The camera keeps ≥ 25 cm from any surface in a film shot (`references/camera.md` §7; ≥ 5 cm on the walk through a doorway or a narrow gangway, 2.5 cm round a hand-held model).
   It may look in through an open door or the glass, **and it may go in**: every section has room for it.
 - Every face a film camera can reach is closed: undersides, the back of a leaf, the top of a step (`render.mjs --holes`, no red).
 - The module gives the look-in camera as `anchors.look<Opening>` / `eye`, as `props/cab.js` gives `cam` and `look`.
@@ -116,22 +124,24 @@ Two-handed things therefore get one hand on a thin part and one under the belly 
 
 ```
 python sz/ours/tools/model_lib.py open <id>                   # opencheck.mjs: every row below, on every opening and every section
+python sz/ours/tools/model_lib.py walk <id>                   # walkcheck.mjs: the camera through every room, every part at work in the picture
 python sz/ours/tools/model_lib.py beside <id>                 # the pack's closest model beside ours
 python sz/ours/tools/model_lib.py door <id> rough|mid|final   # the evidence of one stage: opencheck, walkcheck, stagecheck, the pictures
 python -m pipeline.director door <id> rough|mid|final         # the director's check of that stage
 ```
-- **opencheck.mjs** measures with rays, so it needs no render. Per opening: `part`, `pivot`, `moves`, `shut`, `inside`, `no shell`, `no clip`.
+- **opencheck.mjs** measures with rays, so it needs no render. Per opening: `part`, `pivot`, `moves`, `limits`, `shut`, `inside`, `no shell`, `no clip`.
   Per section: `section` (from inside it, with everything shut, no ray leaves and none meets the back of a face; six named things or more).
   For the model: `whole` (every part named door, hatch, lid, window, panel, wheel, lever, knob, cap, valve … works or is `fixed` with a
   reason) and `flat face` (no opaque plane that is not listed as `drawn`).
-- **walkcheck.mjs** runs the film's camera without rendering it: it is inside every section once, every opening is seen fully open, the
-  camera never goes through a surface, and no back of a face is seen on the way.
-- The planted faults must be caught: `opencheck --plant empty|centre|gap|stuck|undeclared|flat|hole`.
+- **walkcheck.mjs** runs the film's camera without rendering it: `rooms` (it goes into every room and sees six of its things), `clear` (it
+  touches nothing), `backs` (no back of a face on the way), `works` (every part of `opens` is in the picture while it moves, with nothing before it).
+- The planted faults must be caught: `opencheck --plant empty|centre|gap|stuck|short|undeclared|flat|hole`, `walkcheck --plant shut|aside|skip`.
 - The films are `sz/ours/tests/door_test/film.js`: the **walk** of every model (`walk` in its module), and for a model a figure
   uses (the Class 40) the **climb** with its grips. **rough** = stills at half size and the checks, **mid** = full-size stills and strips,
   **final** = the rendered films. Each stage needs the one before it, on the same model.
 - The judge sees our frames beside the pack's own closest module and answers whether ours looks as good, not only whether it works.
 - In the climb every grip crop is judged and any note about a hand blocks; the hands of the lamp and the bag are judged on the stage
   fixture (`model_lib.py hands`).
+- `save` writes every part's motion, limits and source into `INDEX.json`, so a script can ask what a model can do.
 - A model is saved only with the test passed on its current file (`director.model_rows`, row `opens`). The models saved before this rule are
-  not touched here: they get it when they are next rebuilt (list: `models/MODELS.md` §6).
+  not touched here: they get it when they are next rebuilt (list: `models/MODELS.md` §7).

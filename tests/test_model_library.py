@@ -148,8 +148,8 @@ def door_world(tmp_path, monkeypatch, opens=True):
     (pf / "open.json").write_text(json.dumps({"ok": True, "module_sha": director.module_sha(e)}), encoding="utf-8")
     for s in director.DOOR_STAGES:
         (pf / "door" / s).mkdir(parents=True)
-        (pf / "door" / s / "evidence.json").write_text(json.dumps({"module_sha": director.module_sha(e), "film_sha": director.door_film_sha("box"), "opencheck": True,
-                                                                  "stagecheck": True, "files": [], "film": {"seconds": 8.6}}), encoding="utf-8")
+        (pf / "door" / s / "evidence.json").write_text(json.dumps({"module_sha": director.module_sha(e), "film_sha": director.door_film_sha("box"), "opencheck": True, "walkcheck": True,
+                                                                  "stagecheck": True, "files": [], "film": {"seconds": 8.6, "expect": 8.6}}), encoding="utf-8")
     return e, mod, pf
 
 
@@ -169,8 +169,8 @@ def test_the_door_test_walks_rough_mid_final_in_order(tmp_path, monkeypatch):
     assert "door:evidence" in {f["kind"] for f in director.door_pass("box", "rough")["fixes"]}
 
 
-@pytest.mark.parametrize("stage,change,kind", [("rough", {"opencheck": False}, "door:opencheck"), ("rough", {"stagecheck": False}, "door:stagecheck"),
-                                               ("rough", {"film_sha": "old"}, "door:evidence"), ("final", {"film": {"seconds": 2}}, "door:film")])
+@pytest.mark.parametrize("stage,change,kind", [("rough", {"opencheck": False}, "door:opencheck"), ("rough", {"stagecheck": False}, "door:stagecheck"), ("rough", {"walkcheck": False}, "door:walkcheck"),
+                                               ("rough", {"film_sha": "old"}, "door:evidence"), ("final", {"film": {"seconds": 2, "expect": 8.6}}, "door:film"), ("final", {"film": {"seconds": 2}}, "door:film")])
 def test_the_door_test_refuses_bad_evidence_without_a_judge(tmp_path, monkeypatch, stage, change, kind):
     _, _, pf = door_world(tmp_path, monkeypatch)
     f = pf / "door" / stage / "evidence.json"
@@ -185,8 +185,9 @@ def test_a_hand_note_blocks_in_a_film_with_a_figure_and_not_in_one_without():
     assert director.blocking(note, "hands") and not director.blocking(note, "no-hands")
     assert director.blocking({**note, "severity": "blocking"}, "no-hands")
     for fix, blocks in (("None needed.", False), ("No change needed", False), ("None", False), ("", True), ("None needed. Make sure the grip lands on the neck.", True), ("No gap: close the fist", True)):
-        assert director.blocking({**note, "fix": fix}) is blocks, fix   # every step: only a note that says nothing is to be changed is let go
+        assert director.blocking({**note, "fix": fix}, "hands") is blocks, fix   # a library model: only a note that says nothing is to be changed is let go
     assert director.blocking({**note, "severity": "blocking", "fix": "None needed."})
+    assert director.blocking({**note, "fix": "None needed."}, "rough")   # an episode's film keeps the owner's hands rule as it was
 
 
 def test_a_model_that_opens_nothing_has_no_opens_row(tmp_path, monkeypatch):
@@ -211,7 +212,33 @@ def test_the_module_hash_covers_every_file_of_the_model(tmp_path):
 
 
 def test_the_three_opening_models_declare_what_opens():
-    """1g2: the Class 40's four cab doors, the lamp's back door and the mail bag's mouth were measured by the last round."""
-    for mid, n in (("class40", 4), ("br_handlamp", 1), ("gpo_mailbag", 1)):
+    """1g2: every part that works was measured by the last round and says how the real one moves, how far and where that is known from; the library entry carries it."""
+    for mid, n, rooms in (("class40", 104, 5), ("br_handlamp", 5, 1), ("gpo_mailbag", 2, 1)):
         probe = director.load_json(director.MODELS / "proof" / mid / f"r{director.last_round(mid)}" / "probe.json")
-        assert len(probe["opens"]) == n, mid
+        assert (len(probe["opens"]), len(probe["sections"])) == (n, rooms), mid
+        e = lib()[mid]
+        assert [o["name"] for o in e["opens"]] == [o["name"] for o in probe["opens"]] and all(o["motion"] and o["limits"] and o["source"] for o in e["opens"]), mid
+
+
+def test_the_walk_film_is_judged_after_the_climb_and_a_failed_walk_fails_the_stage(tmp_path, monkeypatch):
+    door_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(director, "WALK_PART", {"box": "boxwalk"})
+    asked = []
+    monkeypatch.setattr(director, "dress", lambda pk, d: pk)
+    monkeypatch.setattr(director, "judge", lambda pk, m, **k: asked.append(pk["film_sha"]) or {"verdict": "fix" if pk["film_sha"].endswith("+walk") else "pass", "judge": "stub", "fixes": [{"kind": "x"}] if pk["film_sha"].endswith("+walk") else [], "answer": {}})
+    res = director.door_pass("box", "rough")
+    assert len(asked) == 2 and res["verdict"] == "fix" and res["fixes"] and res["walk"]["verdict"] == "fix"
+
+
+def test_rooms_add_to_the_triangle_budget_and_a_working_part_must_say_how_it_moves():
+    e = dict(lib()["class40"])
+    size = e["target_m"]
+    rows = lambda probe: {r["rule"]: r["ok"] for r in director.spec_check(e, {"size": size, "triangles": 230_000, **probe}, angles=4)["rows"]}
+    o = {"name": "lid", "motion": "swing", "limits": {"deg": [0, 90]}, "source": "A"}
+    assert not rows({})["poly"] and rows({"sections": list("abcde")})["poly"]
+    assert rows({"opens": [o]})["motions"] and not rows({"opens": [o, {**o, "source": None}]})["motions"]
+
+
+def test_motions_are_told_in_one_line_per_kind():
+    o = {"motion": "swing", "limits": {"deg": [0, 84]}, "source": "M"}
+    assert director.motions_text([{**o, "name": "cab door 1L"}, {**o, "name": "cab door 2R"}, {**o, "name": "lid"}]) == "cab door (x2): swing, 0-84 deg, M; lid: swing, 0-84 deg, M"

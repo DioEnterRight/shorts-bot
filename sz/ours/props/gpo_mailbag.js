@@ -93,6 +93,9 @@ export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = 
   const S3 = (x, y, z) => [x * scale, y * scale, z * scale], api = { group, set, state: st, dims: { H: .64 * scale, W: .46 * scale, D: .36 * scale, neck: { y0: NECK[0] * scale, y1: NECK[1] * scale }, belly: .23 * scale },
     opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, motion: 'gather', limits: { m: [.08, .26] }, source: 'A', set: k => set({ mouth: k }) }, { name: 'brass label', part: 'brass label', kind: 'turn', at: 'end', axis: [1, 0, 0], min: 80, seal: ['tie labels'], motion: 'flap', limits: { deg: [0, 100.3] }, source: 'A', set: k => set({ label: k }) }],
     sections: [{ name: 'inside the bag', box: [S3(-.2, .01, -.16), S3(.2, .46, .16)], eye: S3(0, .4, 0), parts: [...names, 'mail bag lining', 'neck folds'] }], fixed: {}, drawn: {},
+    // the full-model walk (lib/walk.js): to the label on its cord, then over the mouth as it opens and down towards the packets
+    walk: { for: 1.2, legs: [{ name: 'label, mouth, inside', keys: [[0, .45, .75, 1.15, 0, .36, 0, 34], [1.4, .2, .66, .66, 0, .5, .06, 30], [2.6, .1, .72, .55, 0, .5, .05, 32], [4.0, .02, 1.05, .46, 0, .48, 0, 36], [5.6, 0, 1.12, .24, 0, .36, 0, 38], [7.4, .03, .92, .13, 0, .24, -.01, 46]].map(k => [k[0], ...S3(k[1], k[2], k[3]), ...S3(k[4], k[5], k[6]), k[7]]) }],
+      at: { 'brass label': 1.2, mouth: 3.0 } },
     grips: [{ kind: 'neck', name: 'neck', part: 'handle', at: S3(0, (NECK[0] + NECK[1]) / 2, 0), note: 'the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip "neck")' },
       { kind: 'neck', name: 'belly', part: 'mail bag body', at: S3(0, .23, .17), note: 'the belly: the camera-side hand lies on it, toward the holder, and takes the weight' }] };
   return set({ mouth, label: 0 });

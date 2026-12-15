@@ -14,7 +14,7 @@ director's model check (`pipeline/director.py`) reads it.
 Each entry: `id`, `module` (`sz/ours/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
 year it fits, from what the module shows], `region`, `scale` (1.0 real size; held hero props 1.3-1.5, the SZ rule)},
 `type` (the exact model, e.g. "English Electric Type 4 (Class 40)"), `size_m` and `target_m`, `poly` (triangles), `grips`
-(grip points: kind `round` | `sides` | `handle` | `neck`, for lib/staging.js track), `opens` (what opens: name, part, kind), `source` + `licence`, `facts` (what the
+(grip points: kind `round` | `sides` | `handle` | `neck`, for lib/staging.js track), `sections` (its rooms), `opens` (every part that works: name, part, kind, `motion`, `limits`, `source`; written by `save`), `source` + `licence`, `facts` (what the
 sources say; [A] = assumed), `proof` (this folder's `proof/<id>/`), `glb` (`glb/<id>.glb`).
 Pack entries carry the tags 1f read from the module headers and `CATALOG.md`; their poly, size and GLB are not measured.
 
@@ -42,7 +42,7 @@ in Blender and exported as GLB only (never rendered there); everything here was 
 1. **Brief** (top of `proof/<id>/rounds.md`): what the story needs it for, the real dimensions in metres, materials,
    moving parts, what the camera sees; the facts from two sources (written into the entry's `facts`).
 2. **Spec**: part hierarchy, pivots, grip points, the size the entry's `target_m` states, a triangle budget
-   (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building).
+   (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building, `ROOM_POLY` 30k more for every room past the second).
 3. **Blockout** at true scale, then **geometry**: lathes, bevelled extrusions, tubes, trims and seams; never a stack of raw
    boxes and spheres. Moving parts are their own named groups; the grip of a held prop is a part named `handle`, or its
    sides for a `round` grip (`gripUp`, the height of the fists). A held prop's origin is its grip (lib/staging.js `track` grip `handle`).
@@ -56,7 +56,7 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    carried, passed and set down (`sz/ours/tests/stage_fixture`: `mailbag`, `lamp` must pass stagecheck's hand rules; the
    planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size. A vehicle with grab rails is climbed by a
    figure: modes `climb`, `climbside`, `climbback`, `climbhigh` (`sz/ours/tests/door_test`, stagecheck rule `rail-grip`).
-   **What opens** (a model with `opens`): `model_lib.py open <id>` (opencheck, rays, no render), then the door-open test film at
+   **What opens** (a model with `opens`): `model_lib.py open <id>` and `walk <id>` (opencheck, walkcheck: rays, no render), then the door-open test film at
    rough, mid and final: `model_lib.py door <id> <stage>` makes the evidence, `python -m pipeline.director door <id> <stage>` judges it;
    each stage needs the one before it on the same module. `model_lib.py beside <id>` puts the pack's closest model next to ours.
 7. **Director's pass**: `python -m pipeline.director model <id>`: the machine rows, then Claude on the last round's angles
@@ -95,3 +95,10 @@ answered in `rounds.md` with the reason, not built.
 `node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/props/*.js` into the episode; import `./props/<id>.js` in
 `film.js` and name it in the need: `{"what": "...", "kind": "locomotive", "traction": "diesel", "year": 1963, "region":
 "UK", "module": "class40"}`.
+
+## 7. Models older than the whole-model rule
+
+`MODEL_STANDARD.md` §0 (15 December 2026) holds for every model. Built to it: `class40`, `br_handlamp`, `gpo_mailbag`. Saved before it, so
+without `sections`, `opens` with motion data and a walk: `mail_van`, and the pack's modules the library lists (the pack itself
+is never edited: a pack model that must open gets its own copy here). Each is rebuilt the next time a script needs it to open or to be
+entered; until then a script may show it from outside only.

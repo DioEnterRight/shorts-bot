@@ -109,7 +109,7 @@ async function pageInit() {
   for (const it of items) { it.nm = meshCount(it.o); let nm = it.o.name; if (!nm) it.o.traverse(m => { if (!nm && m.name && m !== it.o) nm = m.name; }); it.name = it.o.name || (nm ? `${nm} (${it.label})` : `${it.o.type} ${it.label}`); let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && !m.isPoints && !m.isSprite && solid(m)) solidAny = true; }); it.fx = FX.test(chainName(it.o) + ' ' + it.name) || !solidAny; }
   // nested props: children of a set or vehicle whose local position or visibility changes during the film (a sack taken out of a van). Probed at 7 times.
   // Mechanism parts (doors, wheels, rods …) and animals move by themselves and are not props.
-  { const MECH = /door|hatch|lid|gate|shutter|wheel|axle|rod|piston|lever|valve|crank|gear|rotor|blade|propeller|flag|hen|chicken|bird|dog|cat|horse|cow|sheep|pig|duck|fish|gull|crow|smoke|steam|flame|cloud/i;
+  { const MECH = /door|hatch|lid|gate|shutter|wheel|axle|rod|piston|lever|valve|crank|gear|bogie|fan|flap|panel|\bcap\b|window|wiper|button|pedal|switch|knob|winder|sunflower|rotor|blade|propeller|flag|hen|chicken|bird|dog|cat|horse|cow|sheep|pig|duck|fish|gull|crow|smoke|steam|flame|cloud/i;
     const cand = []; for (const it of items) it.o.traverse(o => { if (o !== it.o && (o.isMesh || o.isGroup) && !underFig(o)) cand.push([o, it]); });
     if (cand.length && cand.length < 60000 && api.update && !api.layers) {
       const snaps = [0, .15, .3, .45, .6, .75, .9].map(f => { api.update(f * window.DUR, f * window.DUR); return cand.map(([o]) => [o.position.x, o.position.y, o.position.z, o.visible ? 1 : 0]); });
