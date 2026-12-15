@@ -1,42 +1,36 @@
 {
  "id": "gpo_mailbag",
  "stage": "rough",
- "module_sha": "50fdb29682ad7297",
+ "module_sha": "360f9c47222e7026",
  "film_sha": "51da1a038cb49423",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "50fdb29682ad7297+51da1a038cb49423+rough",
-  "sight": "6838",
+  "film_sha": "360f9c47222e7026+51da1a038cb49423+rough",
+  "sight": "8503",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. At 0.20 s the neck is a shut, gathered cloth column with a frilled top. By 1.60 s it flares. At 2.60 s the mouth is wider and the frill opens into a cup. At 3.40 s it is a full round mouth, and by 4.40, 6.00 and 8.20 s the camera is looking down into it. The mouth widens by its cloth and the tie cord opens with it. Nothing slides, shrinks or vanishes.",
-   "2": "Yes. I see a cream lining with a stitched hem, then a floor of cloth at depth. Resting on it are 3 white parcels tied with brown string crosses and 3 brown-paper parcels with string and red wax seals. They sit at different depths and have their own shapes. It is not an empty shell, a flat picture or a black hole.",
-   "3": "No gap, hole or see-through wall is visible. The rim has a rolled thickness, the lining shows its inner side, and the parcels sit inside the walls without poking through. The tie cord stays on the outside of the neck while it opens. The hanging tag and washer stay attached.",
-   "4": "Yes. The opening is bright and sharp, and the parcels read clearly from 4.40 s on. At 3.40 s only the tops of the parcels show, because of the camera angle. That is acceptable.",
-   "5": "Ours is as well made as the PACK money_bag. It has a rolled rim, stitched seam lines, a woven texture, a lettered GPO print with dotted stencil edges, a tag, a cord and real contents. Ours is plainer and paler, with a softer silhouette and less exaggerated bevels than the chunky PACK bag. Nothing in it is clearly worse."
+   "1": "Yes. From 0.2 s to 1.6 s the neck is a shut gathered tube with a frilled mouth. At 2.6 s the mouth flares open. At 3.4 s and 4.4 s the cloth rim rolls outward and the opening widens to a full round mouth. The tie cord and the tag stay on the neck throughout. This is the cloth mouth widening, not sliding, shrinking or vanishing.",
+   "2": "Yes. At 3.4 s the inside is a lined cloth wall with a visible inner seam. From 4.4 s to 8.2 s there is a pile of parcels at different depths. They are white parcels with crossed string and tan parcels with red wax seals, stacked unevenly with the rim in front of them.",
+   "3": "None seen. No see-through wall, no back-face and no hole. The cloth rim and the inner lining close up cleanly. The parcels sit inside the bag and do not poke through the wall. The cord rides on the neck in every frame.",
+   "4": "Yes. The opening and the parcels are lit and in focus in the 4.4, 6.0 and 8.2 s stills. At 3.4 s the angle is steep and the parcels are barely visible, so the inside looks nearly empty. This is only a note, because later stills show the contents clearly.",
+   "5": "Ours looks as well made as the pack bag. It has a woven cloth texture, a soft rolled rim, a stitched seam, a tag with a metal eyelet, a GPO stencil and a real inside, which the pack bag lacks. Nothing is clearly worse. The pack bag has more stylised shine, and ours is flatter and matte but fits the house look."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "6.00-8.20 s",
-    "what": "The hanging paper tag and washer cover the left part of the G of 'GPO' once the camera is close.",
-    "fix": "Optional: move the tag a little round the neck so the G stays readable."
+    "time": "3.40",
+    "what": "At the top-down angle the parcels sit low and the inside reads as nearly empty.",
+    "fix": "Optional: raise the parcel pile slightly or hold a lower camera for the opening beat."
    },
    {
     "severity": "note",
-    "time": "0.20-8.20 s",
-    "what": "The bag is pale cream on a cream and white kitchen test set, so it is lower in contrast than the look_pack frames. The tag colour and the GPO emblem are [A] in the facts.",
-    "fix": "None needed. In the film, place it against a darker or more saturated background."
-   },
-   {
-    "severity": "note",
-    "time": "3.40 s",
-    "what": "The parcels sit low, so the bag looks about half full when open.",
-    "fix": "Optional: raise the parcel pile a little, or add more parcels."
+    "time": "0.20-1.60",
+    "what": "The closed neck is a long, narrow tube. A real mail bag has a gathered neck, and the facts say the bag is carried by it, so this is plausible. The [A] size is not sourced.",
+    "fix": "None required."
    }
   ],
   "fixes": []

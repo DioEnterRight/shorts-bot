@@ -1,7 +1,7 @@
 {
  "id": "gpo_mailbag",
  "stage": "rough",
- "module_sha": "50fdb29682ad7297",
+ "module_sha": "360f9c47222e7026",
  "film_sha": "51da1a038cb49423",
  "opencheck": true,
  "stagecheck": true,

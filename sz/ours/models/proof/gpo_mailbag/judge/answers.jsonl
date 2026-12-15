@@ -5,3 +5,4 @@
 {"key": "35ed950920f1be8b1e10", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The closed neck is a narrow gathered funnel, and its drawcord sits a little high. This is fine for the 'carried by the gathered neck' handle and matches the facts.", "where": "0.2-2.6 s", "fix": "None needed. Make sure the carry grip lands on the neck, not the body."}]}
 {"key": "35ed950920f1be8b1e10", "verdict": "pass", "fixes": []}
 {"key": "3f7bef81f7f1536f13e6", "verdict": "pass", "fixes": []}
+{"key": "e181e0850464b7a558fb", "verdict": "pass", "fixes": []}
