@@ -3052,7 +3052,8 @@
       "ig_state": "posted",
       "yt_video_id": "2mDrUSnWX-E",
       "yt_state": "posted",
-      "published_at": "2026-12-02T00:06+05:30"
+      "published_at": "2026-12-02T00:06+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-233313-en-the-red-button-test",
@@ -7097,8 +7098,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261215-201915-en-shrinkflation-and-the-tobler",
-      "status": "queued",
-      "created": "2026-12-15T22:53+05:30"
+      "status": "published",
+      "created": "2026-12-15T22:53+05:30",
+      "slot": "2026-12-16 00:00",
+      "ig_media_id": "17972857344198895",
+      "ig_link": "https://www.instagram.com/reel/Dg-swrQzd3s/",
+      "ig_state": "posted",
+      "yt_video_id": "2fbNzaHWCWE",
+      "yt_state": "posted",
+      "published_at": "2026-12-16T00:14+05:30"
     },
     {
       "id": "20261215-225613-en-why-ford-doubled-his-workers",

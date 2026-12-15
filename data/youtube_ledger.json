@@ -1171,6 +1171,12 @@
       "video_id": "uhUVdVDxg6M",
       "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T18:44:15+00:00",
+      "video_id": "2fbNzaHWCWE",
+      "local_id": "20261215-201915-en-shrinkflation-and-the-tobler",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1853,6 +1859,10 @@
     {
       "ts": "2026-12-15T16:43:01+00:00",
       "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o"
+    },
+    {
+      "ts": "2026-12-15T18:44:15+00:00",
+      "local_id": "20261215-201915-en-shrinkflation-and-the-tobler"
     }
   ],
   "attempts": [
@@ -2705,6 +2715,11 @@
       "ts": "2026-12-15T16:43:01+00:00",
       "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T18:44:15+00:00",
+      "local_id": "20261215-201915-en-shrinkflation-and-the-tobler",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2992,5 +3007,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T16:43:01+00:00"
+  "last_reconcile": "2026-12-15T18:44:15+00:00"
 }
