@@ -3027,7 +3027,8 @@
       "ig_state": "posted",
       "yt_video_id": "uJfew1DLO1Y",
       "yt_state": "posted",
-      "published_at": "2026-12-01T22:03+05:30"
+      "published_at": "2026-12-01T22:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261201-205532-en-the-latin-monetary-union",
@@ -7063,12 +7064,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261215-181114-en-why-scam-emails-are-sloppy-o",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-15T20:04+05:30",
       "slot": "2026-12-15 21:36",
       "ig_media_id": "18002305815103124",
       "ig_link": "https://www.instagram.com/reel/Dg-bCoGBfk2/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "uhUVdVDxg6M",
+      "yt_state": "posted",
+      "published_at": "2026-12-15T22:13+05:30"
     }
   ],
   "version": 2,

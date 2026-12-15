@@ -1165,6 +1165,12 @@
       "video_id": "gLewIX46-_c",
       "local_id": "20261215-145937-en-why-us-money-is-green",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-15T16:43:01+00:00",
+      "video_id": "uhUVdVDxg6M",
+      "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1843,6 +1849,10 @@
     {
       "ts": "2026-12-15T14:07:37+00:00",
       "local_id": "20261215-145937-en-why-us-money-is-green"
+    },
+    {
+      "ts": "2026-12-15T16:43:01+00:00",
+      "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o"
     }
   ],
   "attempts": [
@@ -2690,6 +2700,11 @@
       "ts": "2026-12-15T14:07:37+00:00",
       "local_id": "20261215-145937-en-why-us-money-is-green",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-15T16:43:01+00:00",
+      "local_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -2977,5 +2992,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T16:31:21+00:00"
+  "last_reconcile": "2026-12-15T16:43:01+00:00"
 }
