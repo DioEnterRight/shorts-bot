@@ -119,8 +119,9 @@ const GEST = {
   tip_hat: (S, k, o) => A.over(S, A.tipHat(o.u, { side: o.side })),
   nod: (S, k, o) => A.over(S, A.nod(o.u, { n: 2, amp: .34 })),
   arms_up: (S, k, o) => A.over(S, A.armsUp(o.u)),
-  cheer: (S, k, o) => A.react(S, 'cheer', o.u * 1.55, 0),
-  gasp: (S, k, o) => A.react(S, 'gasp', o.u * 1.1, 0),
+  // a reaction comes up slowly and is held to the end of the film: at its own pace the hands flew 1.2 m in a tenth of a second, and on the way back they brushed the crate
+  cheer: (S, k, o) => A.react(S, 'cheer', o.u * .9, 0),
+  gasp: (S, k, o) => A.react(S, 'gasp', o.u * .4, 0),
   none: S => S,
 };
 export function body(P) {

@@ -146,12 +146,13 @@ def frames(names: list[str]) -> int:
                 stills("look-film", "1.3,3.5,6.2,8.4", ".5&nocap=1", f"frame/{n}")
             st = [p.relative_to(WS).as_posix() for p in sorted(out.glob("*/t*.jpg"))]
             r = node(["tools/lookcheck.mjs", *st])
-            med = [float(x) for x in re.findall(r"jpg\s+median ([\d.]+)", r.stdout)]
+            num = [[float(x) for x in m] for m in re.findall(r"jpg\s+median ([\d.]+) p95 ([\d.]+) clipped [\d.]+% sat ([\d.]+) local ([\d.]+)", r.stdout)]
+            med = [x[0] for x in num]
             print("ok  " if r.returncode == 0 else "FAIL", f"{light}.{view}", "medians", med, next((x for x in r.stdout.splitlines() if x.startswith("MEAN")), ""), flush=True)
             bad += r.returncode != 0
             if r.returncode == 0:
-                mid = (min(med) * max(med)) ** 0.5
-                pick = min(range(len(st)), key=lambda k: abs(med[k] - mid))
+                mid = [(min(c) * max(c)) ** 0.5 for c in zip(*num)]      # the middle of every number lookcheck compares, weighed by how far a film may be from it
+                pick = min(range(len(st)), key=lambda k: max(abs(num[k][i] / mid[i] - 1) / tol for i, tol in enumerate((0.2, 0.15, 0.2, 0.3))))
                 shutil.copy(WS / st[pick], OURS / "look_frames" / f"{light}.{view}.jpg")
     return 1 if bad else 0
 
