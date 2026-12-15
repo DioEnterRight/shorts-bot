@@ -1,36 +1,6 @@
 {
  "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "1e2 frame-cache proof on the fixed frame history, step B (the edit): the cashier's last expression 'smug' -> 'grin' (T(46)), same frames as step A (run 49541078508). gs-fix2 = cache on: must reuse 0-5, 109-117, 375-386 and draw only 387-395 (+ spot checks). gs-ctl-a / gs-ctl-b = the same edited frames drawn fresh without the cache, twice, because lavapipe is byte-equal only within one CPU vendor and the runner's CPU is luck.",
+ "purpose": "empty: nothing to render. Last use: 1e2 frame-cache proof, step A run 49541078508, step B run 49560681254 (27 frames reused, 9 drawn; all 27 byte-equal to a fresh uncached draw on the same CPU vendor).",
  "max_parallel": 11,
- "renders": [
-  {
-   "label": "gs-fix2",
-   "film": "golden-spike",
-   "arm": "lavapipe",
-   "frames": "0-5,109-117,375-395",
-   "cache": true,
-   "single": true
-  },
-  {
-   "label": "gs-ctl-a",
-   "film": "golden-spike",
-   "arm": "lavapipe",
-   "frames": "0-5,109-117,375-395",
-   "single": true
-  },
-  {
-   "label": "gs-ctl-b",
-   "film": "golden-spike",
-   "arm": "lavapipe",
-   "frames": "0-5,109-117,375-395",
-   "single": true
-  }
- ],
- "patch": [
-  {
-   "file": "episodes/golden-spike/film.js",
-   "find": "[T(46) + .1, 'smug']",
-   "replace": "[T(46) + .1, 'grin']"
-  }
- ]
+ "renders": []
 }

@@ -237,6 +237,10 @@ allowed) or a faster rasteriser can cut it; the one on offer draws a different s
   for retries, and the daily kit farm already uses 98 of them.
 - **The slot test failed.** While the full film rendered, Post waited up to 61 minutes (up to 12 without the kit farm running
   beside it). The first cap, 11, had missed a fourth repo on the account.
+- **The frame cache works, hash-proven on lavapipe** (one expression edited near the end of golden-spike, runs 49541078508 and
+  49560681254): of 36 frames, 27 were reused and 9 drawn. All 27 match a fresh uncached draw byte for byte on the same CPU
+  vendor (AMD), and the 9 new ones match the other uncached draw (Intel). Across vendors no frame is byte-equal, so a film
+  fixed with the cache can mix both. Not tested on SwiftShader.
 - **A frame depends on the frames before it.** A shard that loads the page just before its first frame draws ghost shadows of
   figures that were never posed. Shards now load at the film's start and replay the skipped frames undrawn. The Modal GPU
   final has the same fault (its processes also start mid-film), so it is no reference for shadows until that is fixed.
