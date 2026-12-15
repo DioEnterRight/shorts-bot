@@ -34,13 +34,14 @@ MAX_ROUNDS = 5
 FULL = "s=2&mb=6&mbmax=32&sh=.7"                 # the engine's final settings (sz-visual SKILL.md)
 PHASES = "0.60,1.15,1.70,2.20,2.50,2.80,3.10,3.60,3.95,4.25,4.60,6.20"   # the fixture: reach, take, carry, four walk phases, set down, let go, turned to the camera
 
+FINDINGS_RULE = "(FINDINGS are only for what must change: what a viewer would see wrong, and the change. A neutral remark, praise or 'none needed' belongs in the answers, not in findings.) "
 QUESTIONS = {
     "rough": ["Does the figure belong to the same cast as the pack character beside it: same head, ink outline width, stick limbs, flat colour areas, drawn hands and shoes? Name what differs.",
               "Is it at once readable as the person the FACTS describe, from the front, the side and the back? Name any piece that is missing, unclear or reads as something else.",
               "Does anything in the costume float, tear, cross the outline, or jump between the views (a seam, a drape, hair, headwear)? Say which view.",
               "Is it respectful: an ordinary person of today, no caricature, no deity look, no brand, no lettering, no real emblem?",
               "Walk phases: are the feet planted, the knees bending forward, and does the costume stay on the body in all eight?"],
-    "mid": ["(FINDINGS are only for what must change: say what a viewer would see wrong and the change. A neutral remark, praise or 'none needed' belongs in the answers, not in findings. rough_views.jpg is only the costume reference, already passed; a piece on the front or the left may be out of view while the person walks side-on, the last frame shows the front.) In the room's light, does the character still read (face, skin, costume pieces), with no part lost against the background?",
+    "mid": ["(rough_views.jpg is only the costume reference, already passed; a piece on the front or the left may be out of view while the person walks side-on, the last frame shows the front. The grey lamp is the same test prop for every person; hand props of their own are proved apart.) In the room's light, does the character still read (face, skin, costume pieces), with no part lost against the background?",
             "Strip: does the person take the prop, walk with it and set it down the way a person does (no slide, no pop, nothing passes through the body)?",
             "Does loose cloth, hair or headwear stay attached while walking?"],
     "final": ["Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
@@ -196,7 +197,8 @@ def mid(cid: str, prop: str) -> bool:
 def final(cid: str, prop: str) -> None:
     bench(BENCH)
     qc, pf = WS / "qc" / BENCH / cid, PROOF / cid
-    side = stills(BENCH, f"m=cast/cast_in_demo&{FULL}&who={cid}&set=side", "0,1,2", qc / "side_final", timeout=3600)
+    # the middle of each held view: on the second the demo changes view and the final settings' motion blur would mix two views
+    side = stills(BENCH, f"m=cast/cast_in_demo&{FULL}&who={cid}&set=side", "0.5,1.5,2.5", qc / "side_final", timeout=3600)
     tile([[(f, (0, .22, 1, .79), 720) for f in side]], pf / "final_side_by_side.jpg", 92)
     st = fixture(cid, prop, FULL, "1.70,2.50,3.95", "final")
     tile([[(f, (0, .12, 1, .86), 640) for f in st]], pf / "final_scene.jpg", 90)
@@ -236,9 +238,15 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
             grip_rows = [{**x, "file": str((ROOT / x["file"]).resolve())} for x in g.get("grips") or []]
     machine = {"verdict": "fix" if rows else "pass", "fixes": rows, "strict": False}
     sha = sha or files_sha(cid)
-    packet = {"episode": cid, "step": "model", "stage": stage, "film_sha": sha, "files": files, "grips": grip_rows, "style_refs": [str(pack_reference().resolve())], "needs": None,
+    # what is judged is these images: the director keeps the stricter verdict for an input it has seen, so the input's stamp is the images' bytes as well as the costume's
+    seen = hashlib.sha256(sha.encode())
+    for f in [*files, *(x["file"] for x in grip_rows)]:
+        seen.update(Path(f).read_bytes())
+    ask = [*(questions or QUESTIONS[stage])]
+    ask[0] = FINDINGS_RULE + ask[0]
+    packet = {"episode": cid, "step": "model", "stage": stage, "film_sha": seen.hexdigest()[:16], "files": files, "grips": grip_rows, "style_refs": [str(pack_reference().resolve())], "needs": None,
               "lines": [{"id": "facts", "text": text or facts(cid), "note": "what this is meant to be; the style reference image is the pack's own cast in the same light"}],
-              "questions": questions or QUESTIONS[stage], "machine": {"verdict": machine["verdict"], "fixes": rows}}
+              "questions": ask, "machine": {"verdict": machine["verdict"], "fixes": rows}}
     res = director.judge(director.dress(packet, WS / "qc" / "cast_judge" / cid / stage), machine, store=WS / "qc" / "cast_judge" / cid / stage / "answers.jsonl")
     old = director.load_json(pf / f"director_{stage}.json") or {}
     out = {"id": cid, "stage": stage, "round": int(old.get("round") or 0) + 1, "sha": sha, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"], "answer": res.get("answer"), "files": names, "grips": len(grip_rows),
@@ -252,7 +260,7 @@ PROP_FACTS = {
     "tiffin": "A three-tier round stainless steel lunch carrier (tiffin, dabba) with a domed lid, side clamps and a carrying bail, as office workers in India carry. Built 1.4x real size.",
     "kettle": "A round aluminium tea kettle with a lid, a curved spout and a wire bail, as street tea sellers in India use. Built 1.4x real size.",
     "chai_rack": "A wire carrier with six small glasses of milk tea and a carrying bail, as tea boys in India carry to shops and offices. Built 1.4x real size.",
-    "jhola": "A cotton shoulder bag (jhola) with a red printed band, full and soft, carried by its broad red strap. Real size.",
+    "jhola": "A cotton shoulder bag (jhola) with a red printed band, rounded and full, carried by one broad flat red cotton strap that arches over its mouth from side to side. Real size.",
 }
 
 

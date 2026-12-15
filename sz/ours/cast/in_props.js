@@ -16,7 +16,7 @@ const frame = (name, top, scale) => { const group = new THREE.Group(), inner = n
 const arch = (r, y0, h, t = .0034, w = 2.4) => new THREE.TorusGeometry(r, t, 8, 32, PI).scale(1, h / r, w).translate(0, y0, 0);
 
 function tiffin() {
-  const top = .30, F = frame('tiffin', top, 1.4), s = steel(), d = steel('#8d939a', .42), R = .07;
+  const top = .30, F = frame('tiffin', top, 1.4), s = steel('#9aa0a7', .5), d = steel('#777d84', .5), R = .07;
   const tier = y => { F.add(G.lathe([[0, y], [R - .006, y], [R, y + .006], [R, y + .056], [R + .003, y + .059], [R + .003, y + .064], [R - .001, y + .066], [0, y + .066]], 44), s); F.add(new THREE.TorusGeometry(R + .0012, .0016, 6, 44).rotateX(PI / 2).translate(0, y + .03, 0), d); };
   for (const y of [0, .066, .132]) tier(y);
   F.add(G.lathe([[0, .216], [.02, .2155], [.05, .209], [R, .2], [R + .004, .196], [R + .004, .19], [0, .19]], 44), s);                       // domed lid
@@ -48,7 +48,9 @@ function chaiRack() {
   for (const x of [-.054, 0, .054]) for (const z of [-.027, .027]) { const g = F.add(G.lathe([[0, .008], [.0165, .008], [.0185, .02], [.0215, .078], [.0205, .078], [.0175, .021], [0, .013]], 24).translate(x, 0, z), glass); g.renderOrder = 2;
     F.add(G.lathe([[0, .014], [.0165, .014], [.0198, .066], [0, .066]], 20).translate(x, 0, z), tea); F.add(new THREE.CylinderGeometry(.0199, .0199, .0015, 20).translate(x, .0668, z), foam); }
   for (const x of [-X, X]) wire([[x, .05, 0], [x, .12, 0]], .003);
-  F.add(arch(X, .12, .12, .0034, 2), w, 'handle');
+  // the bail of a wire carrier: straight sides, round shoulders, a level bar across the top that comes out on both sides of the fist
+  const bail = [[-X, .12], [-X, .19], [-X + .006, .222], [-X + .026, .2366], [0, .2366], [X - .026, .2366], [X - .006, .222], [X, .19], [X, .12]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+  F.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bail, false, 'centripetal'), 64, .0034, 8), w, 'handle');
   return F;
 }
 function jhola() {
@@ -56,11 +58,11 @@ function jhola() {
   // a soft full bag: an ellipse cross-section that bulges low and closes to a flat mouth
   const ring = (y, rx, rz, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const q = i / n * PI * 2, sx = Math.sign(Math.cos(q)) * Math.abs(Math.cos(q)) ** .62, sz = Math.sign(Math.sin(q)) * Math.abs(Math.sin(q)) ** .8; return [sx * rx, y, sz * rz]; });
   const skin = (rows, mat) => { const pos = [], idx = [], n = rows[0].length; rows.forEach(r => r.forEach(p => pos.push(...p))); for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return F.add(g, mat); };
-  const P = [[0, .0, .0], [.002, .11, .03], [.012, .142, .048], [.05, .16, .06], [.12, .162, .058], [.2, .158, .044], [.27, .155, .022], [.3, .154, .014]], lerpP = y => { let i = 0; while (i < P.length - 2 && y > P[i + 1][0]) i++; const u = (y - P[i][0]) / (P[i + 1][0] - P[i][0]); return [P[i][1] + (P[i + 1][1] - P[i][1]) * u, P[i][2] + (P[i + 1][2] - P[i][2]) * u]; };
+  const P = [[0, .0, .0], [.002, .1, .05], [.012, .135, .075], [.05, .162, .096], [.12, .168, .1], [.2, .16, .08], [.26, .15, .05], [.3, .146, .032]], lerpP = y => { let i = 0; while (i < P.length - 2 && y > P[i + 1][0]) i++; const u = (y - P[i][0]) / (P[i + 1][0] - P[i][0]); return [P[i][1] + (P[i + 1][1] - P[i][1]) * u, P[i][2] + (P[i + 1][2] - P[i][2]) * u]; };
   skin(P.map(([y, a, b]) => ring(y, a, b)), cloth);
   const strip = (y0, y1, m, o = .0015) => skin([y0, (y0 + y1) / 2, y1].map(y => { const [a, b] = lerpP(y); return ring(y, a + o, b + o); }), m); strip(.085, .155, band); strip(.072, .08, ink); strip(.16, .168, ink); strip(.288, .3, band, .002);
   for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const m = F.add(new THREE.CircleGeometry(.013, 4), cloth); m.position.set(-.088 + i * .044, .12, s * (lerpP(.12)[1] * (1 - .12 * Math.abs(i - 2)) + .004)); if (s < 0) m.rotation.y = PI; }   // printed diamonds
-  F.add(new THREE.TorusGeometry(.085, .0042, 8, 36, PI).scale(1, .24 / .085, 4.4).translate(0, .3, 0), band, 'handle');   // one broad cotton strap, flat in the fist
+  F.add(new THREE.TorusGeometry(.1, .0032, 8, 36, PI).scale(1, .25 / .1, 6).translate(0, .29, 0), band, 'handle');   // one broad cotton strap, flat in the fist
   return F;
 }
 export const IN_PROPS = { tiffin, kettle, chai_rack: chaiRack, jhola };
