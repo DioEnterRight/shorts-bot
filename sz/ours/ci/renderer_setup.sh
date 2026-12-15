@@ -19,6 +19,9 @@ DEST="${RUNNER_TEMP:-/tmp}/cft"; mkdir -p "$DEST"
 URL="https://storage.googleapis.com/chrome-for-testing-public/$CHROME_V/$PLAT/chrome-$PLAT.zip"
 curl -fsSL --retry 4 -o "$DEST/chrome.zip" "$URL"
 ZSHA=$(sha256sum "$DEST/chrome.zip" 2>/dev/null | cut -d' ' -f1 || shasum -a 256 "$DEST/chrome.zip" | cut -d' ' -f1)
+ZSHA=${ZSHA#\\}   # Windows: sha256sum marks an escaped file name with a leading backslash
+WANT=$(pin "['chrome_sha256'].get('$PLAT')")
+if [ "$ZSHA" != "$WANT" ]; then echo "::error::chrome-$PLAT.zip is not the pinned file: sha256 $ZSHA, pinned ${WANT:-none}"; exit 3; fi
 if command -v unzip > /dev/null; then (cd "$DEST" && unzip -q -o chrome.zip)   # keeps the symlinks a macOS .app needs
 else "$PY" -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$DEST/chrome.zip" "$DEST"; fi   # Windows runners: no unzip
 case "$PLAT" in

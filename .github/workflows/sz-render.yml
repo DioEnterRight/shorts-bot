@@ -24,12 +24,12 @@ permissions:
   actions: read   # live job counts (slot cap) and the frame cache's stored manifests
 
 concurrency:
-  group: sz-render-${{ github.ref }}-${{ github.event_name }}-${{ github.sha }}   # one run per ticket commit; tickets run side by side (the plan's queue cap shares the slots)
+  group: sz-render   # one render at a time on any branch, so max-parallel is the real cap (a 3rd ticket replaces the waiting 2nd)
   cancel-in-progress: false
 
 jobs:
   plan:
-    runs-on: ubuntu-latest   # = ubuntu-26.04 on 14 Dec; renderer_setup.sh fails closed on any other image
+    runs-on: ubuntu-26.04   # fixed image; renderer_setup.sh fails closed on any other
     timeout-minutes: 240
     outputs:
       shards: ${{ steps.p.outputs.shards }}
@@ -50,7 +50,7 @@ jobs:
           if [ -n "${TICKET_IN:-}" ]; then printf '%s' "$TICKET_IN" > plan/ticket.json; else cp sz/ours/ci/render_ticket.json plan/ticket.json; fi
           python3 -c "import json;t=json.load(open('plan/ticket.json'));print(json.dumps(t,indent=1))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Pinned renderer (census draws the 2D cards with the render's rasteriser)
-        run: bash sz/ours/ci/renderer_setup.sh lavapipe ubuntu-latest
+        run: bash sz/ours/ci/renderer_setup.sh lavapipe ubuntu-26.04
       - name: Workspace + episodes
         run: |
           bash sz/ours/setup_ws.sh > /dev/null
@@ -88,8 +88,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          LIVE=$(python3 -m pipeline.github_render live-renders --repo "$GITHUB_REPOSITORY" --exclude-run "$GITHUB_RUN_ID")
-          python3 -m pipeline.github_render plan --ticket plan/ticket.json --counts plan/counts --index plan/index.json --rfp plan/rfp.json --live-renders "$LIVE" --out plan/plan.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -m pipeline.github_render plan --ticket plan/ticket.json --counts plan/counts --index plan/index.json --rfp plan/rfp.json --out plan/plan.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo "shards=$(python3 -c "import json;print(json.dumps(json.load(open('plan/plan.json'))['shards']))")" >> "$GITHUB_OUTPUT"
           echo "maxp=$(python3 -c "import json;print(json.load(open('plan/plan.json'))['max_parallel'])")" >> "$GITHUB_OUTPUT"
           echo "run=$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
@@ -114,6 +113,7 @@ jobs:
         shell: bash
     env:
       SHARD: ${{ matrix.shard.id }}
+      GH_TOKEN: ${{ github.token }}   # read-only: lane.mjs lists the runs that may need this slot
     steps:
       - name: Start time
         run: |
@@ -125,6 +125,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
+      - name: Is the render lane free? (the kit farm and waiting jobs go first; a re-run draws what this shard leaves)
+        run: node sz/ours/ci/lane.mjs --rank "${{ strategy.job-index }}"
       - name: Pinned renderer (Chrome for Testing + Mesa)
         run: bash sz/ours/ci/renderer_setup.sh "${{ matrix.shard.backend }}" "${{ matrix.shard.runs_on }}"
       - name: Workspace + episode
@@ -135,6 +137,13 @@ jobs:
           cd sz/ws
           if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
           "$PY" ../ours/ci/apply_patch.py . "$PATCH"
+      - name: Frames this shard already drew (re-run of a shard that gave way or was cut)
+        if: github.run_attempt != '1'
+        continue-on-error: true   # nothing stored yet = draw all of them
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: szf-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
+          path: sz/ws/qc/${{ matrix.shard.id }}
       - name: GPU of the runner (macOS probe)
         if: runner.os == 'macOS'
         run: |
@@ -153,7 +162,7 @@ jobs:
           if [ -n "${{ matrix.shard.deadline_min }}" ]; then DL=$(( JOB_START + ${{ matrix.shard.deadline_min || 0 }} * 60 )); fi
           extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.nofp }}" = true ] && extra="$extra --nofp"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
           node ../ours/ci/film_render.mjs "$page" --backend "${{ matrix.shard.backend }}" --arm "${{ matrix.shard.arm }}" --label "${{ matrix.shard.label }}" \
-            --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" $extra
+            --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" --lane "${{ strategy.job-index }}" $extra
       - name: Shard manifest
         if: always()
         working-directory: sz/ws
@@ -165,19 +174,21 @@ jobs:
         if: always()
         with:
           name: szf-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
+          overwrite: true   # a re-run replaces this shard's earlier upload
           path: sz/ws/qc/${{ matrix.shard.id }}/
           retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: szm-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
+          overwrite: true   # a re-run replaces this shard's earlier upload
           path: sz/ws/qc/m-${{ matrix.shard.id }}/
           retention-days: 30
 
   assemble:
     needs: [plan, render]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.shards != '[]'
-    runs-on: ubuntu-latest   # = ubuntu-26.04 on 14 Dec; renderer_setup.sh fails closed on any other image
+    runs-on: ubuntu-26.04   # fixed image; renderer_setup.sh fails closed on any other
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

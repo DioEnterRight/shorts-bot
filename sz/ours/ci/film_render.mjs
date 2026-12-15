@@ -29,6 +29,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { watch as watchLane } from './lane.mjs';
 
 const argv = process.argv.slice(2), opt = {}, pos = [];
 for (let i = 0; i < argv.length; i++) {
@@ -50,6 +51,8 @@ if (!backend) { console.error('unknown --backend ' + opt.backend); process.exit(
 let puppeteer;
 for (const p of [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppeteer', 'puppeteer-core.js']]) { const f = path.join(ROOT, 'node_modules', 'puppeteer-core', ...p); if (!puppeteer && existsSync(f)) try { puppeteer = (await import(pathToFileURL(f).href)).default; } catch {} }
 if (!puppeteer) { console.error('film_render: puppeteer-core not found in ' + ROOT); process.exit(2); }
+// on a runner only the pinned build (renderer_setup.sh): the image's own Chrome changes under us every few weeks
+if (process.env.GITHUB_ACTIONS && !(process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH))) { console.error('film_render: CHROME_PATH (the pinned Chrome) is not set'); process.exit(2); }
 const chrome = process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH) ? process.env.CHROME_PATH
   : ['/usr/bin/google-chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 const extra = typeof opt['chrome-args'] === 'string' ? opt['chrome-args'].split(' ').filter(Boolean) : [];
@@ -119,6 +122,8 @@ const server = http.createServer(async (q, r) => {
 });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const FP = await readFile(path.join(HERE, 'fingerprint.js'), 'utf8');
+// every rasteriser but SwiftShader gets SwiftShader's sin() / cos() (glsl_sin.js); --own-sin = off, for the proof
+const GLSL = (opt.backend || 'swiftshader') === 'swiftshader' || opt['own-sin'] ? null : await readFile(path.join(HERE, 'glsl_sin.js'), 'utf8');
 const T0 = (() => { const m = /(?:^|&)t0=([0-9.]+)/.exec(opt.q || ''); return m ? +m[1] : 0; })();
 
 async function open(mode, t) {
@@ -129,6 +134,7 @@ async function open(mode, t) {
   tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
   await tab.evaluateOnNewDocument(`window.__SZMODE=${JSON.stringify(mode)};window.__SZT0=${T0};`);
+  if (GLSL) await tab.evaluateOnNewDocument(GLSL);
   if (opt.debug) await tab.evaluateOnNewDocument(`window.__SZDEBUG=${+opt.debug || 1};`);   // --debug: per-step key trace (fingerprint.js DBG) per frame, written as dbg<pass><frame>.json
   // --nofp: no fingerprint at all (control: the picture with the tool's hooks vs without), a stub keeps the frame calls
   if (opt.nofp && mode === 'render') await tab.evaluateOnNewDocument('window.__SZFP={beginFrame(){},endFrame(){return {subs:[],extra:[],noReuse:["nofp"],fp_s:0}},seenTypes:new Set(),errors:[],prof:{}};');
@@ -230,6 +236,9 @@ const replay = (tab, from, to) => (opt.load === 'prev' || to < from ? 0 : tab.ev
   return (performance.now() - a) / 1000;
 }, from, to));
 
+// --lane N: give the slot back when the kit farm renders or another job waits (lane.mjs), mid-frame if need be
+let laneStop = null; const laneClosed = new Promise(r => { if (opt.lane !== undefined) watchLane(+opt.lane || 0, why => { laneStop = why; r('lane'); }); });
+
 async function renderPass(frames, tag = '') {
   const results = [];
   let o = null, loaded = null, fresh0 = false;
@@ -237,11 +246,13 @@ async function renderPass(frames, tag = '') {
   if (!todo.length) return results;
   for (let k = 0; k < todo.length; k++) {
     const f = todo[k];
+    if (laneStop) { shard.stopped = `lane: ${laneStop} (before frame ${f})`; break; }
     if (Date.now() > deadline - 90_000) { shard.stopped = `deadline before frame ${f}`; break; }
     if (o && f === 0) { await kill(o.browser); o = null; }   // frame 0 has no frame before it: always the load frame of a fresh page
     if (!o) {
       o = await open('render', loadAt(f) / FPS);   // see loadAt; frame 0 is always the load frame itself
       const rend = await o.tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
+      shard.glsl = await o.tab.evaluate(() => window.__SZGLSL || null);
       shard.renderer = rend; shard.chrome_version = await o.browser.version();
       shard.loads.push({ frame: loadAt(f), load_s: +o.load_s.toFixed(1), tag });
       if (!backend.re.test(rend || '')) { shard.errors.push(`renderer is not ${backend.re}: ${rend}`); await saveShard(); await kill(o.browser); server.close(); process.exit(3); }
@@ -261,7 +272,9 @@ async function renderPass(frames, tag = '') {
       return { ...FPx.endFrame(f / 30), lead, dbg: window.__SZDEBUG ? FPx.debug.splice(0) : undefined };
     }, f, atLoad, loaded);
     const tm = new Promise(r => setTimeout(() => r('timeout'), Math.max(1000, Math.min(limitMs, deadline - Date.now() - 60_000))));
-    const rec = await Promise.race([job, tm]);
+    job.catch(() => {});   // a killed page rejects this promise after the race is over
+    const rec = await Promise.race([job, tm, laneClosed]);
+    if (rec === 'lane') { shard.stopped = `lane: ${laneStop} (in frame ${f})`; await kill(o.browser); o = null; break; }
     if (rec === 'timeout') { shard.stopped = `frame ${f} over the time limit`; await kill(o.browser); o = null; break; }
     const g = await grabFrame(o.tab, !!opt.mask);
     loaded = f;
@@ -297,4 +310,4 @@ if (opt.repeat) {   // determinism: the same frames in a second page load
 shard.done = frames.filter(f => done.has(f)).length; shard.missing = frames.filter(f => !done.has(f)); shard.ended = new Date().toISOString();
 await saveShard();
 console.log(`shard: ${shard.done}/${frames.length} frames on ${shard.renderer}${shard.stopped ? ' (stopped: ' + shard.stopped + ')' : ''}`);
-server.close(); process.exit(0);
+server.close(); process.exit(laneStop ? 10 : 0);   // 10: gave way, the job shows failed and "re-run failed jobs" draws the rest

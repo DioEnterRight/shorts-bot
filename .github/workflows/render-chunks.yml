@@ -16,7 +16,6 @@ on:
       ranges: {description: "JSON list of first-last frame ranges", required: true, type: string}
       renderer: {description: "remotion or blender", required: false, type: string, default: remotion}
       samples: {description: "Blender samples per pixel (renderer blender)", required: false, type: string, default: "4"}
-      max_parallel: {description: "render queue cap: at most this many chunk jobs at once (pipeline/github_render.py)", required: false, type: string, default: "8"}
 
 concurrency:
   group: render-${{ inputs.tag }}   # one farm per render; never queued behind Make or Post
@@ -31,7 +30,7 @@ jobs:
     timeout-minutes: ${{ inputs.renderer == 'blender' && 170 || 60 }}   # Blender: dump + EEVEE + final pass (~85 min for 120 frames)
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(inputs.max_parallel || '8') }}   # one capped render queue with the SZ renders: Post, Make, tickers keep slots
+      max-parallel: 8   # = RENDER_CAP (pipeline/github_render.py): renders never take more of the account's 20 slots, so Post, Make and the tickers always start at once (prompt 1e3)
       matrix:
         range: ${{ fromJSON(inputs.ranges) }}
     env:

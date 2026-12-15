@@ -4,7 +4,7 @@ name: Checks
 on:
   push:
     paths-ignore: ["data/**"]   # the bot's own state commits do not need a test run
-    branches-ignore: ["claude-state", "claude-state-*"]   # session-state branches (extra skills, never merged): not the bot
+    branches: [main]   # a branch with a PR is checked by pull_request; both events ran every check twice (6 slots at once, 1e3)
   pull_request: {}
 
 permissions:
