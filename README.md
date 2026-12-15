@@ -79,11 +79,14 @@ is a synthetic voice, so `instagram_ai_label: true` stays on.
 
 ```
 pip install -r requirements.txt pytest && python -m pipeline.fetch_models
-(cd .claude/skills/animated-shorts-kit/code && npm ci)
+(cd .claude/skills/animated-shorts-kit/code && npm ci)   # on the PC instead: node tools/link_node_modules.mjs
 pytest -m "not slow"                               # seconds, no keys
 pytest                                             # + kit gates and a full offline render (~30 min)
 python -m pipeline.produce --test                  # sample story -> out/*/final.mp4 (+ versions/)
 ```
+
+On the PC, `node tools/link_node_modules.mjs` links the kit's and `sz/ws`'s `node_modules` to one shared, read-only
+install in `shorts-bot-local/node_modules_store`, so a worktree no longer needs its own 1.1 GB copy (how and why: top of the script).
 
 ## 🗂 Bot memory (`data/`)
 

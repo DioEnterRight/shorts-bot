@@ -7,7 +7,7 @@ story formula, characters, sets, camera grammar, shot-plan format, checks, judge
 - Python orchestrates (`pipeline/`): Claude writes idea + script, the kit studio (`pipeline/studio.py`) directs, checks, renders, mixes.
 - Read `references/11_MISTAKES.md` first; every mistake there is already made once.
 - `toon2d/` is the emergency 2D engine only (used when the kit build fails). Keep it.
-- Tests: `python -m pytest -q -m "not slow"` (offline). `-m slow` = kit gates + full offline render (needs `npm ci` in the kit's `code/`).
+- Tests: `python -m pytest -q -m "not slow"` (offline). `-m slow` = kit gates + full offline render (needs the kit's `node_modules`: on the PC `node tools/link_node_modules.mjs`, never a 1 GB `npm ci` per worktree; elsewhere `npm ci` in the kit's `code/`).
 - Never post, push or touch `data/` while testing. Prefer the simplest change; fail fast.
 - Session state: `INSTRUCTIONS.md`, `STATE_NOW.md`, `LEDGER.md`, `HANDOFF.md`, `MEMORY.md` (+ `.claude/napkin.md`); read them first.
   State files are local only (owner rule): never commit or push them; old copies on main stay. The owner's toolkit
