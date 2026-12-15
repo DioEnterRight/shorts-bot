@@ -66,3 +66,4 @@
 {"ts": "2026-12-14T16:44:37Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "cat", "then": "made/cat", "where": "beat 8 prop 2"}
 {"ts": "2026-12-14T16:44:37Z", "video": "20261214-215521-en-counterfeit-detector-pen", "by": "claude", "asked": "fox", "then": "made/fox", "where": "beat 8 prop 3"}
 {"ts": "2026-12-15T04:05:09Z", "video": "20261215-091943-hi-parking-plot-business-near-w", "by": "claude", "asked": "umbrella", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 11 prop 1"}
+{"ts": "2026-12-15T07:44:23Z", "video": "20261215-125455-en-the-great-moon-hoax-of-1835", "by": "claude", "asked": "candy_tray", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 10 prop 1"}

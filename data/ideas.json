@@ -3495,6 +3495,24 @@
       "video_id": "20261215-091943-hi-parking-plot-business-near-w",
       "status": "produced",
       "created": "2026-12-15T10:33+05:30"
+    },
+    {
+      "canonical_en": "The 1835 New York Sun 'Great Moon Hoax' that said bat-men lived on the moon, and how it sold papers",
+      "question": "How did a newspaper make readers believe in bat-men on the moon, and did it work?",
+      "hook": "A newspaper said bat-men lived on the moon, and readers bought every copy.",
+      "angle": "Told as a circulation war. The cheap penny paper beat the rivals, who then tried to steal the story.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
+      "status": "produced",
+      "created": "2026-12-15T14:57+05:30"
     }
   ],
   "backlog": [
@@ -3988,43 +4006,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "The 1835 New York Sun 'Great Moon Hoax' that said bat-men lived on the moon, and how it sold papers",
-      "title": "The Newspaper That Put Bat-Men on the Moon",
-      "question": "How did a newspaper make readers believe in bat-men on the moon, and did it work?",
-      "hook": "A newspaper said bat-men lived on the moon, and readers bought every copy.",
-      "angle": "Told as a circulation war. The cheap penny paper beat the rivals, who then tried to steal the story.",
-      "why_care": "It is an early case of a fake story that sold, and it shows why a shocking headline spreads faster than a correction.",
-      "payoff": "When the paper admitted it, readers kept buying anyway.",
-      "visual_moments": [
-        "A newsboy shouting while the crowd grabs the paper out of his hands",
-        "A giant telescope sketch showing winged men on the moon",
-        "Rival editors reading the same paper and copying it"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Weird Headlines",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "the_rival",
-        "structure": "cold_open_rewind",
-        "hook": "why_question",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: documented August 1835 series in the New York Sun, attributed to the writer Richard Adams Locke and falsely credited to astronomer John Herschel. Verify circulation claims before scripting.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-13T22:15+05:30"
     },
     {
       "canonical_en": "Why Henry Ford doubled his workers' pay to $5 a day in 1914: the popular belief says it was so they could buy cars, but the real reason was that 370% of the staff quit every year",
