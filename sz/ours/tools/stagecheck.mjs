@@ -115,7 +115,8 @@ async function pageInit() {
       const snaps = [0, .15, .3, .45, .6, .75, .9].map(f => { api.update(f * window.DUR, f * window.DUR); return cand.map(([o]) => [o.position.x, o.position.y, o.position.z, o.visible ? 1 : 0]); });
       const dyn = new Set(cand.filter(([o], i) => snaps.some(sn => Math.abs(sn[i][0] - snaps[0][i][0]) + Math.abs(sn[i][1] - snaps[0][i][1]) + Math.abs(sn[i][2] - snaps[0][i][2]) > .01 || sn[i][3] !== snaps[0][i][3])).map(([o]) => o));
       for (const [o, it] of cand) { if (!dyn.has(o)) continue; let up = false; for (let q = o.parent; q && q !== it.o; q = q.parent) if (dyn.has(q)) up = true; if (up) continue;
-        if (MECH.test(chainName(o))) continue; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
+        if (MECH.test(chainName(o)) || o.userData.szFixed) continue;   // szFixed: tied to its model (a label on a bag's cord), it moves only as the model opens
+        const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
         addItem(o, `${it.name} > ${o.name || o.type}`); items[items.length - 1].nested = true; it.hasNested = true; } } }
   for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
   // which tracked item a mesh belongs to (nested props come later in items, so they win): the hand rules name the surface a hand sinks into
@@ -127,6 +128,7 @@ async function pageInit() {
     it.hdl = it.o.userData && it.o.userData.szGrip === 'handle' ? (() => { let h = null; it.o.traverse(m => { if (!h && m !== it.o && /handle|bail|grip/i.test(m.name || '')) h = m; }); return h; })() : null;
     it.o.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld)); ob.union(b);
       let inH = false; for (let q = m; q && q !== it.o; q = q.parent) if (q === it.hdl) inH = true; if (!inH) obB.union(b); });
+    it.neck = it.o.userData && it.o.userData.szGrip === 'neck' ? (() => { let h = null; it.o.traverse(m => { if (!h && m.isMesh && /handle/i.test(m.name || '')) h = m; }); return h; })() : null;   // grip 'neck': a hand may close round that thin part
     it.obB = it.hdl && !obB.isEmpty() ? obB.clone() : null;
     it.ob = ob.isEmpty() ? null : ob.clone();   // its own box, for the hand rules
     const sz = ob.isEmpty() ? null : ob.getSize(new THREE.Vector3()), sw = it.o.getWorldScale(new THREE.Vector3()); const d = sz ? [sz.x * sw.x, sz.y * sw.y, sz.z * sw.z].sort((a, b) => a - b) : null; it.osz = d ? d.map(v => +v.toFixed(3)) : null;
@@ -135,12 +137,12 @@ async function pageInit() {
     // (and calls a hand at an empty corner "on it"). Its triangles (prop frame, metres) are kept so the hand rules measure the mesh itself.
     if (it.ob && !it.thin && !it.hdl) { const sw3 = it.o.getWorldScale(new THREE.Vector3()), tris = [], A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3();
       let n = 0; it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count; n += k / 3; });
-      if (n > 0 && n <= 8000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
+      if (n > 0 && n <= 16000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh || mat0(m)?.side === THREE.BackSide) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
           const vtx = (j, out) => out.fromBufferAttribute(pos, ix ? ix.getX(j) : j).applyMatrix4(M).multiply(sw3);
           for (let j = 0; j + 2 < k; j += 3) { vtx(j, A3); vtx(j + 1, B3); vtx(j + 2, C3); const tr = new THREE.Triangle(A3.clone(), B3.clone(), C3.clone()); if (tr.getArea() > 1e-9) tris.push(tr); } });   // degenerate triangles (a lathe's axis) give NaN
         const mn = ob.min.clone().multiply(sw3), mx = ob.max.clone().multiply(sw3), cr = Math.max(.03, .12 * Math.min(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)); let empty = 0;
         for (let k = 0; k < 8; k++) { const q = new THREE.Vector3(k & 1 ? mx.x : mn.x, k & 2 ? mx.y : mn.y, k & 4 ? mx.z : mn.z); let best = 99; for (const tr of tris) best = Math.min(best, tr.closestPointToPoint(q, A3).distanceTo(q)); if (best > cr) empty++; }
-        if (empty >= 6) { it.round = true; it.tris = tris; } } }
+        if (empty >= 6 || it.neck) { it.round = true; it.tris = tris; } } }
     if (it.ob) it.oc = it.ob.getCenter(new THREE.Vector3()).multiply(it.o.getWorldScale(new THREE.Vector3())).toArray(); }   // its own centre (metres), for the half-turn symmetry of hand-jump
   // signed distance (metres, negative inside) from a point in the prop frame (metres) to a round prop's mesh: the nearest triangle, inside by ray parity on 3 axes
   const ray3 = new THREE.Ray(), hitP = new THREE.Vector3(), cpt = new THREE.Vector3();
@@ -206,7 +208,8 @@ async function pageInit() {
         { const a = head.clone().add(V().set(0, .27, 0)).project(cam), b = V().set((ankL.x + ankR.x) / 2, Math.min(ankL.y, ankR.y) - .06, (ankL.z + ankR.z) / 2).project(cam); F.sh = +(Math.abs(a.y - b.y) / 2).toFixed(4); } F.occ = F.inF ? occluded(pel.clone().lerp(head, .5)) : false;
         const pf = prev && !cutBetween && prev.F[fi]; if (pf && pf.ex) F.thr = through(new THREE.Vector3(...pf.pel), pel, null) || through(new THREE.Vector3(...pf.head), head, null); }
       row.F.push(F); });
-    row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid ? 1 : 0]);   // every palm (the hand rules after the run; --rows dumps them)
+    row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid && (() => { const n = q.p.clone().project(cam), [x0, x1, y0, y1] = q.rect; return n.x > x0 && n.x < x1 && n.y > y0 && n.y < y1; })() ? 1 : 0]);   // 'behind the body' = its arm is drawn behind the body AND the fist lies within the body's outline (held out beside it, the fist is seen)
+      // every palm (the hand rules after the run; --rows dumps them)
     // the surfaces under each palm in the frame (a ray down from 30 cm above it, every solid hit, nearest first): a palm whose centre is under or just
     // above a surface sinks into it (the mitten into the crate under the parcel it takes). Node drops the hits on the prop the hand holds.
     row.S = palms.map(q => { if (!inFramePt(q.p)) return null; rc.set(q.p.clone().add(V().set(0, .3, 0)), DOWN); rc.near = 0; rc.far = .9; rc.firstHitOnly = false;
@@ -252,6 +255,8 @@ async function pageInit() {
           return { who: q.who, sd, ed, under, top }; };
         const ms = near.map(q => meas(it.ob, q)), hb = it.hdl ? new THREE.Box3().setFromObject(it.hdl) : null;
         if (it.round) ms.forEach((m, j) => { m.sd = meshSd(it.tris, near[j].p.clone().applyMatrix4(inv).multiply(sc3)); });   // a sack: the hand against its real surface, not its box
+        // grip 'neck': a palm on the axis of the gathered neck (a part at most 8 cm thick) closes round it: that is contact, not a hand inside the prop
+        if (it.neck) { const nb = new THREE.Box3().setFromObject(it.neck); ms.forEach((m, j) => { const p = near[j].p, r = Math.hypot(p.x - (nb.min.x + nb.max.x) / 2, p.z - (nb.min.z + nb.max.z) / 2); if (p.y > nb.min.y - .02 && p.y < nb.max.y && r < .04) m.sd = Math.max(m.sd, 0); }); }
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
         // where each hand on it sits in the prop's own frame (metres): a hand that jumps across the prop while holding it (hand-jump)
         ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); I.hs = I.hs || {}; I.hs[m.who] = +m.sd.toFixed(4);
@@ -275,7 +280,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, railGrips: api.railGrips || [], dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -454,7 +459,7 @@ for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[
 for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name, oc = info.items[i].oc, tjK = [], tjW = {};
   rows.forEach((r, k) => { if (!k || cutAt[k]) return; const I = r.I[i], P = rows[k - 1].I[i]; if (!I.v || !P.v || !I.hl || !P.hl || !I.hs || !P.hs || I.hj) return;
     const half = v => oc ? [2 * oc[0] - v[0], v[1], 2 * oc[2] - v[2]] : v;
-    for (const w of Object.keys(I.hl)) { if (!P.hl[w] || P.hs[w] == null || I.hs[w] == null) continue; const dd = Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w]))), dn = I.hs[w] - P.hs[w], tg = Math.sqrt(Math.max(0, dd * dd - dn * dn));
+    for (const w of Object.keys(I.hl)) { if (!P.hl[w] || P.hs[w] == null || I.hs[w] == null) continue; if (info.items[i].neck && (I.hs[w] === 0) !== (P.hs[w] === 0)) continue; /* closing round the neck or opening off it: straight in or out, not a slide */ const dd = Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w]))), dn = I.hs[w] - P.hs[w], tg = Math.sqrt(Math.max(0, dd * dd - dn * dn));
       if (tg > TJ) { tjK.push(k); tjW[k] = `${w} ${Math.round(tg * 100)} cm`; break; } } });
   span('take-jump', nm, [...new Set(tjK)], s => `a hand slides across it in one frame step (${tjW[s]} along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to the grip, then hold)`);
 }

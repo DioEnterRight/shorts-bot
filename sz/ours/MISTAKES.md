@@ -72,6 +72,9 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ43 | kind: eye:glow blob, rule:glare blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: camera off the line to the sun (its glint on a glossy floor) | check: rule:glare blob
 - SZ44 | kind: look:no-plan, look:repeat, look:same | what: one safe look again | where: free films, 15 Dec | fix: follow look/plan.json; --again if it repeats | check: director:look
 
+- SZ44 | kind: model-rule:opens | what: a painted door on a solid, an empty or one-sided inside | where: class40, hand lamp, mail bag before 1g2 | fix: MODEL_STANDARD.md: a real opening, parts inside, the leaf a group on its hinge | check: director:door (opencheck.mjs, then the judged test film)
+- SZ45 | kind: stagecheck:rail-grip | what: a hand beside the rail or door pull it should hold | where: class40 climb | fix: lib/boarding.js: rails within reach (≤ 1.35 m from the ground), fist round the bar | check: stagecheck:rail-grip
+
 ## Sound, final, publish (step final)
 - SZ50 | kind: rule:music plan | what: a generic music bed, no music plan cut to the story | where: train-robbery | fix: music_plan.json: downbeat on the hook word, a hole under the twist, hit on the last word | check: rule:music plan
 - SZ51 | kind: rule:mix loudness | what: true peak -1.0 dBTP (needs <= -2) | where: train-robbery mix | fix: limiter to -2 dBTP at -14 LUFS | check: rule:mix loudness

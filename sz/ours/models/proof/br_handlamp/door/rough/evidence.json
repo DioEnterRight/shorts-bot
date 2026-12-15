@@ -1,0 +1,17 @@
+{
+ "id": "br_handlamp",
+ "stage": "rough",
+ "module_sha": "4f1503b6d8375447",
+ "film_sha": "51da1a038cb49423",
+ "opencheck": true,
+ "stagecheck": true,
+ "files": [
+  "t0.20.jpg",
+  "t1.50.jpg",
+  "t2.80.jpg",
+  "t3.80.jpg",
+  "t5.20.jpg",
+  "t6.60.jpg",
+  "t8.20.jpg"
+ ]
+}

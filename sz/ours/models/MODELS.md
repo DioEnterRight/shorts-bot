@@ -1,5 +1,8 @@
 # Models for Segment Zero episodes: the exact type from the library, or build it
 
+What a finished model **is** (real insides, opening parts on their hinges, names, grips, terrain): `sz/ours/MODEL_STANDARD.md`. This
+file is the method.
+
 Owner (13 Dec 2026): a model is used only when it is **exactly** the type the video needs — kind, era, region, power. No
 near match: an American 1880s steam engine is not "close enough" to the 1963 British mail train's diesel. A missing model
 is built by the method below, checked, and saved to the library with its tags, so the next video (Claude's or a free
@@ -11,7 +14,7 @@ director's model check (`pipeline/director.py`) reads it.
 Each entry: `id`, `module` (`sz/ours/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
 year it fits, from what the module shows], `region`, `scale` (1.0 real size; held hero props 1.3-1.5, the SZ rule)},
 `type` (the exact model, e.g. "English Electric Type 4 (Class 40)"), `size_m` and `target_m`, `poly` (triangles), `grips`
-(grip points: kind `round` | `sides` | `handle`, for lib/staging.js track), `source` + `licence`, `facts` (what the
+(grip points: kind `round` | `sides` | `handle` | `neck`, for lib/staging.js track), `opens` (what opens: name, part, kind), `source` + `licence`, `facts` (what the
 sources say; [A] = assumed), `proof` (this folder's `proof/<id>/`), `glb` (`glb/<id>.glb`).
 Pack entries carry the tags 1f read from the module headers and `CATALOG.md`; their poly, size and GLB are not measured.
 
@@ -51,7 +54,11 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    `## r<n>` in `rounds.md`. Never say a still was checked unless it was opened.
 6. **Hands** (held props): `python sz/ours/tools/model_lib.py hands <id> <mode>` runs the stage fixture with the model taken,
    carried, passed and set down (`sz/ours/tests/stage_fixture`: `mailbag`, `lamp` must pass stagecheck's hand rules; the
-   planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size.
+   planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size. A vehicle with grab rails is climbed by a
+   figure: modes `climb`, `climbside`, `climbback`, `climbhigh` (`sz/ours/tests/door_test`, stagecheck rule `rail-grip`).
+   **What opens** (a model with `opens`): `model_lib.py open <id>` (opencheck, rays, no render), then the door-open test film at
+   rough, mid and final: `model_lib.py door <id> <stage>` makes the evidence, `python -m pipeline.director door <id> <stage>` judges it;
+   each stage needs the one before it on the same module. `model_lib.py beside <id>` puts the pack's closest model next to ours.
 7. **Director's pass**: `python -m pipeline.director model <id>`: the machine rows, then Claude on the last round's angles
    and every grip crop (one word per crop: ok / inside / gap / odd / jump), the entry's facts in the packet. A `fix` names
    what to change: make it, run a new round, judge again. The verdict is stamped with the module's hash.
@@ -67,8 +74,8 @@ in Blender and exported as GLB only (never rendered there); everything here was 
   put the comment on its own line. Hit twice on the Class 40 (r8, r9) and once before in 1f.
 - A two-hand prop carried by its narrow neck puts its body in the rig's reach path (hand-in-prop at the take); grip it low on
   its sides (`round`, `gripUp` where the belly is still full, `across: 'short'` for a flattened body): fists up on a broad face
-  read as stuck on it. Seen in profile, each holder's far fist hides behind a big round prop at a hand-to-hand pass (the
-  mail bag's director pass stops there: see its rounds.md).
+  read as stuck on it. Seen in profile, each holder's far fist hides behind a big round prop: give it a part thin enough
+  for a fist (≤ 7 cm) and hold it there, the other hand on the belly on the camera side (grip `neck`, the mail bag since r9).
 - A one-hand handle prop (the lamp): `A.take` arrives with an OPEN hand and closes at its pass, so the take crop shows an open
   mitten on the bail. Bring the hand over the handle and down already closed; set the bail in the plane facing the lens (seen
   edge-on, its near leg runs up over the front of the fist); carry it 0.40 m out from the chest (`A.hold({ at })`), or a wide

@@ -58,3 +58,16 @@ narrow side); fixed before r1.
   judged: the bag stays parked (built, not passed, not saved).
 - after the third rebase (1f3's 3/4 carry and stricter hand-absent): the bag mode failed (take-jump and hand-in-prop at the pass,
   a take fist 4 cm off). Fixture: the bag keeps the profile turn to B, A 1.3 m from the crate; stagecheck pass. Not judged.
+## r9 (1g2: rebuilt to MODEL_STANDARD.md; model_lib.py round: t0-t7 + opencheck)
+- defects of r8 against the standard: the bag was a closed solid (nothing inside, no mouth to open) and 0.78 m tall with a short
+  neck, so from the side the far fist always lay behind the belly.
+- changed: one cloth profile blended from tied to open, a plain lining, packets inside, the cord and labels follow the mouth; a
+  neck long enough to grip (target_m height 0.832). Spec check FAIL: depth 3.9 % off, grip kind 'neck' unknown to the check.
+## r10 (model_lib.py round: t0-t7 + opencheck)
+- defects: the depth still 3.9 % under target; looking down the tied ruffle one saw a tube into the bag (opencheck `shut`: 4 of 441 rays).
+- changed: the belly 4 % deeper, gathered folds fill the tied neck. The name tag's brass was a flat yellow: darker, rougher.
+## r11 (model_lib.py round: t0-t7 + opencheck + the stage fixture from three angles)
+- defects: none left that I can name on the sheet; the dashed back seam is a drawn line, not a ridge (kept: it reads as a seam).
+- Spec check ok: 0.591 x 0.836 x 0.459 m, 14,862 triangles. opencheck pass (the planted empty and stuck fail). Fixture modes
+  mailbag, mailbagleft, mailbagright pass stagecheck: one fist round the neck, one hand on the belly, both seen at take, carry,
+  pass and set-down; the planted mailbagin fails.

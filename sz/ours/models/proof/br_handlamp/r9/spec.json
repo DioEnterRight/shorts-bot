@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "8 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'hand lamp', 'power': 'paraffin', 'era': [1948, 1980], 'region': 'UK', 'scale': 1.3}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.2176, 0.4589, 0.1898] m vs target [0.22, 0.455, 0.19] (worst 1.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "11632 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 8,
+ "size": [
+  0.2176,
+  0.4589,
+  0.1898
+ ],
+ "triangles": 11632
+}

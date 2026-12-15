@@ -1,0 +1,181 @@
+{
+ "id": "class40",
+ "module_sha": "580c8a7e701ed7f1",
+ "ok": true,
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "4 openings: cab door 1L, cab door 1R, cab door 2L, cab door 2R"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 1L' is a group of its own"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 393 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 37 % of the rays land on 9 inside parts (cab wall 1R, second man's seat 1, driver's seat 1, locker 1, tea can 1, cab front wall 1, handbrake wheel 1, driver's desk 1, brake lever 1), 24 depths"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 1L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1034 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 1R' is a group of its own"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 393 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 38 % of the rays land on 7 inside parts (cab wall 1L, driver's seat 1, second man's seat 1, driver's desk 1, instrument panel 1, cab front wall 1, brake lever 1), 23 depths"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 1R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1034 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 2L' is a group of its own"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 393 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 38 % of the rays land on 7 inside parts (cab wall 2R, driver's seat 2, second man's seat 2, driver's desk 2, instrument panel 2, cab front wall 2, power lever 2), 23 depths"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 2L",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1034 points move clear of every fixed part"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cab door 2R' is a group of its own"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.1 cm from the part's edge (6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (80 at least)"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 393 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 37 % of the rays land on 9 inside parts (cab wall 2L, second man's seat 2, driver's seat 2, locker 2, tea can 2, cab front wall 2, handbrake wheel 2, driver's desk 2, power lever 2), 24 depths"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cab door 2R",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1034 points move clear of every fixed part"
+  }
+ ]
+}

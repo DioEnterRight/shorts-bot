@@ -91,7 +91,7 @@ def test_every_held_model_has_grip_points_and_a_part_to_hold():
                 last = director.last_round(e["id"])
                 probe = json.loads((director.MODELS / "proof" / e["id"] / f"r{last}" / "probe.json").read_text(encoding="utf-8"))
                 assert any(h["name"] == "handle" for h in probe["handles"]), e["id"]
-    assert len(lib()["class40"]["grips"]) == 8 and all(g["kind"] == "handle" for g in lib()["class40"]["grips"])   # the cab grab rails
+    assert len(lib()["class40"]["grips"]) == 12 and all(g["kind"] == "handle" for g in lib()["class40"]["grips"])   # the cab grab rails
 
 
 def saved_builds():
@@ -121,7 +121,88 @@ def test_a_model_note_blocks_only_when_it_points_at_a_grip_crop():
 
 def test_spec_check_catches_a_wrong_size_and_missing_grips():
     e = dict(lib()["gpo_mailbag"])
-    probe = {"size": [0.594, 0.78, 0.46], "triangles": 6000, "grips": [], "handles": []}
+    probe = {"size": [0.594, 0.832, 0.46], "triangles": 6000, "grips": [], "handles": []}
     rows = {r["rule"]: r["ok"] for r in director.spec_check(e, probe, angles=2)["rows"]}
     assert rows == {"angles": False, "tags": True, "size": True, "poly": True, "grips": False}
     assert not director.spec_check(e, dict(probe, size=[0.594, 1.2, 0.46]), angles=4)["ok"]
+
+
+# ── MODEL_STANDARD.md: what opens is tested, at rough, mid and final ──
+def door_world(tmp_path, monkeypatch, opens=True):
+    """A library of one built model with the evidence of the door-open test on disk."""
+    mod = tmp_path / "sz" / "ours" / "props" / "box.js"
+    mod.parent.mkdir(parents=True)
+    mod.write_text("export const build = 1;\n", encoding="utf-8")
+    film = tmp_path / "sz" / "ours" / "tests" / "door_test" / "film_props.js"
+    film.parent.mkdir(parents=True)
+    film.write_text("film\n", encoding="utf-8")
+    e = {"id": "box", "module": "sz/ours/props/box.js", "tags": {"kind": "box", "scale": 1}, "facts": ""}
+    monkeypatch.setattr(director, "ROOT", tmp_path)
+    monkeypatch.setattr(director, "MODELS", tmp_path / "models")
+    monkeypatch.setattr(director, "library", lambda: [e])
+    monkeypatch.setattr(director, "DOOR_PART", {"box": "lamp"})
+    pf = tmp_path / "models" / "proof" / "box"
+    (pf / "r1").mkdir(parents=True)
+    (pf / "rounds.md").write_text("## r1\n- defects: none\n", encoding="utf-8")
+    (pf / "r1" / "probe.json").write_text(json.dumps({"opens": [{"name": "lid"}] if opens else []}), encoding="utf-8")
+    (pf / "open.json").write_text(json.dumps({"ok": True, "module_sha": director.module_sha(e)}), encoding="utf-8")
+    for s in director.DOOR_STAGES:
+        (pf / "door" / s).mkdir(parents=True)
+        (pf / "door" / s / "evidence.json").write_text(json.dumps({"module_sha": director.module_sha(e), "film_sha": director.door_film_sha("box"), "opencheck": True,
+                                                                  "stagecheck": True, "files": [], "film": {"seconds": 8.6}}), encoding="utf-8")
+    return e, mod, pf
+
+
+def opens_row():
+    return next((r for r in director.model_rows("box") if r["rule"] == "opens"), None)
+
+
+def test_the_door_test_walks_rough_mid_final_in_order(tmp_path, monkeypatch):
+    _, mod, _ = door_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(director, "dress", lambda pk, d: pk)
+    monkeypatch.setattr(director, "judge", lambda pk, m, **k: {"verdict": "pass", "judge": "stub", "fixes": [], "answer": {}})
+    res = director.door_pass("box", "mid")
+    assert res["verdict"] == "fix" and [f["kind"] for f in res["fixes"]] == ["door:skipped"]   # rough has not passed: no judge is asked
+    assert [director.door_pass("box", s)["verdict"] for s in director.DOOR_STAGES] == ["pass"] * 3 and opens_row()["ok"]
+    mod.write_text("export const build = 2;\n", encoding="utf-8")   # a changed model: every stage again
+    assert not opens_row()["ok"]
+    assert "door:evidence" in {f["kind"] for f in director.door_pass("box", "rough")["fixes"]}
+
+
+@pytest.mark.parametrize("stage,change,kind", [("rough", {"opencheck": False}, "door:opencheck"), ("rough", {"stagecheck": False}, "door:stagecheck"),
+                                               ("rough", {"film_sha": "old"}, "door:evidence"), ("final", {"film": {"seconds": 2}}, "door:film")])
+def test_the_door_test_refuses_bad_evidence_without_a_judge(tmp_path, monkeypatch, stage, change, kind):
+    _, _, pf = door_world(tmp_path, monkeypatch)
+    f = pf / "door" / stage / "evidence.json"
+    f.write_text(json.dumps({**json.loads(f.read_text(encoding="utf-8")), **change}), encoding="utf-8")
+    monkeypatch.setattr(director, "judge", lambda *a, **k: pytest.fail("a judge was asked"))
+    res = director.door_pass("box", stage)
+    assert res["verdict"] == "fix" and kind in {x["kind"] for x in res["fixes"]}
+
+
+def test_a_model_that_opens_nothing_has_no_opens_row(tmp_path, monkeypatch):
+    door_world(tmp_path, monkeypatch, opens=False)
+    assert opens_row() is None
+
+
+def test_a_vehicle_with_grips_needs_a_hands_proof(tmp_path, monkeypatch):
+    _, _, pf = door_world(tmp_path, monkeypatch)
+    (pf / "r1" / "probe.json").write_text(json.dumps({"grips": [{"kind": "handle"}]}), encoding="utf-8")
+    assert not next(r for r in director.model_rows("box") if r["rule"] == "hands")["ok"]
+
+
+def test_the_module_hash_covers_every_file_of_the_model(tmp_path):
+    (tmp_path / "a.js").write_text("import { b } from './b.js';\nimport * as T from 'three';\n", encoding="utf-8")
+    (tmp_path / "b.js").write_text("export const b = 1;\n", encoding="utf-8")
+    files = director.module_files(tmp_path / "a.js")
+    assert [f.name for f in files] == ["a.js", "b.js"]
+    one = director.files_sha(files)
+    (tmp_path / "b.js").write_text("export const b = 2;\n", encoding="utf-8")
+    assert director.files_sha(files) != one
+
+
+def test_the_three_opening_models_declare_what_opens():
+    """1g2: the Class 40's four cab doors, the lamp's back door and the mail bag's mouth were measured by the last round."""
+    for mid, n in (("class40", 4), ("br_handlamp", 1), ("gpo_mailbag", 1)):
+        probe = director.load_json(director.MODELS / "proof" / mid / f"r{director.last_round(mid)}" / "probe.json")
+        assert len(probe["opens"]) == n, mid

@@ -1,0 +1,55 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "4f1503b6d8375447",
+ "ok": true,
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: back door"
+  },
+  {
+   "opening": "back door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand lamp door' is a group of its own"
+  },
+  {
+   "opening": "back door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.3 cm from the part's edge (6 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "back door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (90 at least)"
+  },
+  {
+   "opening": "back door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "back door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 87 % of the rays land on 6 inside parts (filler cap, hand lamp shade, oil reservoir, wick tube, wick winder, wick), 3 depths"
+  },
+  {
+   "opening": "back door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "back door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "637 points move clear of every fixed part"
+  }
+ ]
+}

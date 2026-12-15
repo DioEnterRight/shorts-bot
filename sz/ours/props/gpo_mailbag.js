@@ -1,17 +1,18 @@
-// props/gpo_mailbag.js (Cons & Coins, on the Segment Zero engine): a 1960s British GENERAL POST OFFICE MAIL BAG, full and tied: off-white canvas, a gathered
-// neck tied with cord, a lead seal and a brass label tag on the tie, side seams, 'GPO' stencilled on both faces, lumpy from the packets inside. The bags of
-// the 1963 Glasgow–Euston TPO robbery (120 bags of banknotes passed up the bank). Hand-held hero prop: built at 1.3× real size (SZ rule: held props 1.3-1.5×);
-// real size [A] about 0.60 m tall full, 0.42 m wide, 0.32 m deep, so 0.78 × 0.55 × 0.42 m at the default scale.
+// props/gpo_mailbag.js (Cons & Coins, on the Segment Zero engine): a 1960s British GENERAL POST OFFICE MAIL BAG: off-white canvas, a gathered neck tied
+// with cord, a lead seal and a brass label tag on the tie, side seams, 'GPO' stencilled on both faces, and the packets inside it. The bags of the 1963
+// Glasgow–Euston TPO robbery (120 bags of banknotes passed up the bank). Built to sz/ours/MODEL_STANDARD.md: the mouth opens by its shape (set({ mouth })),
+// the cloth is drawn on both sides and the packets are really in there.
+// Hand-held hero prop: built at 1.3× real size (SZ rule: held props 1.3-1.5×); real size [A] about 0.64 m to the ruffle, 0.45 m wide, 0.35 m deep.
 // Units: metres, Y up. Origin = the centre of the bottom (it stands on its origin); the 'GPO' faces are ±Z.
-// Grip: by the gathered neck in one hand (build with origin 'neck': lib/staging.js track grip 'handle', the neck is the part named 'handle'), the way a
-// full sack is lifted and passed; or both hands at its widest (origin 'bottom', grip 'round' with o.gripUp). grips lists both.
-//   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO', origin = 'bottom' | 'neck' }) → { group, grips, dims }
-// demo(ctx): ?m=props/gpo_mailbag — world/showcase.js sheet (studio light): front, three-quarter, side, back + a neck close-up.
+// Grip: lib/staging.js track grip 'neck': the far hand closes round the gathered neck (the part named 'handle', under 7 cm thick, so the fist shows from any
+// camera), the camera-side hand lies on the belly: a full sack is carried like that. grips lists both places.
+//   const B = build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 }) → { group, set({ mouth: 0 tied … 1 open }), grips, opens, dims }
+// demo(ctx): ?m=props/gpo_mailbag — world/showcase.js sheet (studio light): front, three-quarter, side, back; then the neck, the mouth half open, open.
 // Library tags, size, poly count and proof: sz/ours/models/INDEX.json.
 import * as M from '../kit/mat.js';
 import * as Lt from '../kit/letter.js';
 const { THREE, G } = M;
-const PI = Math.PI;
+const PI = Math.PI, lerp = (a, b, u) => a + (b - a) * u;
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 function canvasTex(text) {   // canvas weave, dirt at the bottom, two seams, the stencil on both faces (u .25 and .75)
@@ -26,41 +27,75 @@ function canvasTex(text) {   // canvas weave, dirt at the bottom, two seams, the
   return Lt.tex(cv, { repeat: true });
 }
 
-const NECK_Y = .578;   // the grip: the gathered neck above the tie (real metres over the bottom)
+// the cloth as one profile [radius, height] (real metres), tied and open; row 8 of 12 is the tie: below it the body, above it the gathered neck
+const TIED = [[.02, 0], [.17, .006], [.212, .05], [.216, .15], [.207, .29], [.168, .375], [.105, .425], [.045, .448], [.0262, .468], [.0245, .52], [.0262, .572], [.044, .604], [.062, .636]];
+const OPEN = [[.02, 0], [.17, .006], [.212, .05], [.216, .15], [.212, .28], [.2, .36], [.19, .42], [.183, .46], [.178, .49], [.174, .52], [.176, .548], [.19, .556], [.2, .532]];   // the rim turned over, as a sack is held open
+const TIE = 8, ROWS = 60, SEG = 48, DEEP = .81, NECK = [.475, .57];   // NECK = the height of the part a hand closes round
+const smooth = (P, u) => { const x = Math.min(P.length - 1.0001, Math.max(0, u * (P.length - 1))), i = Math.floor(x), f = x - i, g = k => P[Math.max(0, Math.min(P.length - 1, k))];   // Catmull-Rom through the points
+  return [0, 1].map(c => { const a = g(i - 1)[c], b = g(i)[c], d = g(i + 1)[c], e = g(i + 2)[c]; return .5 * (2 * b + (d - a) * f + (2 * a - 5 * b + 4 * d - e) * f * f + (3 * b - a - 3 * d + e) * f * f * f); }); };
 
-export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', origin = 'bottom' } = {}) {
+export function build(ctx, { scale = 1.3, seed = 1, text = 'GPO', mouth = 0 } = {}) {
   const group = new THREE.Group(); group.name = 'mail bag';
   const inner = new THREE.Group(); inner.scale.setScalar(scale); group.add(inner);
-  if (origin === 'neck') inner.position.y = -NECK_Y * scale;   // carried by the neck: the origin is the grip (lib/staging.js grip 'handle'), the bag hangs below
   const mk = t => new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: .2, roughness: .94, metalness: 0, envMapIntensity: .5, side: THREE.DoubleSide });
   const cloth = mk(canvasTex(text)), neckCloth = mk(canvasTex(''));   // the neck: the same canvas without the stencil
-  // body (real size): a lathe with a flat-ish bottom, a full belly, a waist and a gathered neck that flares above the tie; flattened front-to-back,
-  // lumps from the packets inside, pleats at the neck
-  // two pieces of one cloth: the body up to the tie, and the gathered neck above it, a part named 'handle' (the hand holds it there)
-  const sack = (prof, n, name, mat = cloth) => { const geo = new THREE.LatheGeometry(new THREE.SplineCurve(prof.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(n), 60), p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z);
-      const lump = y < .48 ? 1 + .045 * Math.sin(a * 4 + y * 19 + seed) * Math.sin(y * 13 + a * 3) + .02 * Math.sin(a * 9 + y * 27) : 1, pleat = y > .53 ? 1 + .07 * Math.sin(a * 9) + .03 * Math.sin(a * 23) : 1, sag = 1 + .05 * Math.max(0, .3 - y) / .3 * Math.cos(a - seed);
-      p.setXYZ(i, Math.cos(a) * r * lump * pleat * .76 * sag, y - .012 * Math.sin(a * 2 + seed) * Math.min(1, y / .1) * (y < .5 ? 1 : 0), Math.sin(a) * r * lump * pleat * sag); }   // thin across lathe x = the final Z (the stencil faces) after the -90° turn
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); m.name = name; m.rotation.y = -PI / 2; m.castShadow = m.receiveShadow = true; inner.add(m); return m; };
-  sack([[.02, 0], [.17, .006], [.222, .05], [.226, .15], [.205, .3], [.17, .41], [.11, .49], [.055, .532], [.044, .556]], 40, 'mail bag body');   // a sack: widest low, slumping shoulders
-  sack([[.047, .538], [.044, .556], [.052, .58], [.064, .6]], 12, 'handle', neckCloth);   // the gathered neck: what a hand closes round
-  // the tie: two turns of cord round the neck, a knot, the lead seal on a short cord end and a brass label tag
-  const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = new THREE.MeshStandardMaterial({ color: '#9c8248', metalness: 1, roughness: .55, envMapIntensity: 1 });   // worn brass, not new gold
-  for (const dy of [0, .012]) { const t = new THREE.Mesh(new THREE.TorusGeometry(.057, .006, 6, 24).rotateX(PI / 2).scale(1, 1, .76).translate(0, .552 + dy, 0), cord); t.castShadow = true; inner.add(t); }
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8).translate(0, .556, .046), cord);   // on the cord's front (the neck is .76 as deep as wide)
-  inner.add(knot);   // r8: this call sat inside the comment above, so the knot was never drawn
-  const end = new THREE.Mesh(G.tube([[0, .556, .046], [.008, .53, .06], [.006, .5, .084], [.004, .478, .099]], .004, 6), cord); inner.add(end);   // the cord end lies on the shoulder (front surface: z .076 at y .5, .095 at y .47)
-  const seal = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .008, 16).rotateX(PI / 2), lead); seal.position.set(.004, .468, .102); seal.rotation.x = -.6; seal.castShadow = true; inner.add(seal);   // resting on the shoulder slope (about 34° from upright)
-  const tag = new THREE.Mesh(G.rbox(.05, .07, .003, .004).translate(0, -.035, 0), brass); tag.position.set(-.026, .474, .1); tag.rotation.set(-.6, 0, .25); tag.castShadow = true; inner.add(tag);   // hangs from the tie, flat on the shoulder
-  const grips = [{ kind: 'handle', name: 'neck', part: 'handle', origin: 'neck', at: [0, 0, 0], note: 'one hand round the gathered neck above the tie (build with origin "neck"): track grip "handle"' },
-    { kind: 'round', name: 'widest', origin: 'bottom', gripUp: +(.07 * scale).toFixed(3), note: 'both hands low on its sides, .07 m (real) over the bottom where the full belly still is (radius .224 of .226): the fists carry it from under the bulge, not flat on a face (r8). Origin "bottom": track grip "round" with gripUp' }];
-  return { group, grips, dims: { H: .6 * scale, W: .43 * scale, D: .33 * scale, neck: NECK_Y * scale } };
+  // ── the cloth: two meshes of one surface (body up to the tie, neck above it, the part named 'handle'); set({ mouth }) bends both from tied to open ──
+  const mouthG = new THREE.Group(); mouthG.name = 'mail bag mouth'; inner.add(mouthG);
+  const R0 = Math.round(ROWS * TIE / 12), W = SEG + 1;
+  const sheet = (r0, r1, mat, name) => { const n = r1 - r0 + 1, g = new THREE.BufferGeometry(), uv = [], ix = [];
+    for (let r = 0; r < n; r++) for (let k = 0; k < W; k++) uv.push(1 - k / SEG, (r0 + r) / R0);
+    for (let r = 0; r < n - 1; r++) for (let k = 0; k < SEG; k++) { const a = r * W + k, b = a + W; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * W * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * W * 3), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
+    const m = new THREE.Mesh(g, mat); m.name = name; m.castShadow = m.receiveShadow = true; mouthG.add(m); return { m, g, r0, n }; };
+  const parts = [sheet(0, R0, cloth, 'mail bag body'), sheet(R0, ROWS, neckCloth, 'handle')];
+  // the inside face of the body is plain canvas: the same surface seen from within (drawn with the outside's texture, the stencil read through it, mirrored)
+  cloth.side = THREE.FrontSide; const innerCloth = mk(canvasTex('')); innerCloth.side = THREE.BackSide; innerCloth.color.set('#d9d0bd');
+  const lining = new THREE.Mesh(parts[0].g, innerCloth); lining.name = 'mail bag lining'; lining.receiveShadow = true; mouthG.add(lining);
+  // a point of the cloth: row u 0-1 bottom to rim, a = angle (a = 90° is +Z, the stencil), k = how open
+  const at = (u, a, k) => { const [rT, yT] = smooth(TIED, u), [rO, yO] = smooth(OPEN, u), r = lerp(rT, rO, k), y = lerp(yT, yO, k), up = Math.max(0, u * 12 - 5.2);
+    const full = Math.max(0, 1 - Math.max(0, u * 12 - 4.6) / 1.6), g = Math.min(1, up / 2);   // g: how gathered the cloth is there
+    const lump = 1 + full * (.045 * Math.sin(a * 4 + y * 19 + seed) * Math.sin(y * 13 + a * 3) + .02 * Math.sin(a * 9 + y * 27));
+    const pleat = 1 + (1 - k) * g * (.075 * Math.sin(a * 9) + .03 * Math.sin(a * 23)) + k * g * .022 * Math.sin(a * 5 + seed), sag = 1 + .05 * Math.max(0, .3 - y) / .3 * Math.cos(a - seed);
+    const deep = lerp(lerp(DEEP, 1, g), .84, k * g), q = r * lump * pleat * sag;
+    return [Math.cos(a) * q, y + (u > .9 ? .006 * Math.sin(a * 7 + 1) * (u - .9) * 10 : 0) + (u < .1 ? -.004 * Math.sin(a * 2 + seed) * u * 10 : 0), Math.sin(a) * q * deep]; };
+  const shape = k => { const d = 1e-3; for (const { g, r0, n } of parts) { const P = g.attributes.position, N = g.attributes.normal;
+      for (let r = 0; r < n; r++) { const u = (r0 + r) / ROWS; for (let j = 0; j < W; j++) { const a = (j % SEG) / SEG * PI * 2, i = r * W + j, p = at(u, a, k), pa = at(u, a + d, k), p0 = at(Math.max(0, u - d), a, k), p1 = at(Math.min(1, u + d), a, k);
+          P.setXYZ(i, p[0], p[1], p[2]); const t = [pa[0] - p[0], pa[1] - p[1], pa[2] - p[2]], v = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];   // outward normal = up the cloth × round it
+          const nx = v[1] * t[2] - v[2] * t[1], ny = v[2] * t[0] - v[0] * t[2], nz = v[0] * t[1] - v[1] * t[0], l = Math.hypot(nx, ny, nz) || 1; if (u < .02) N.setXYZ(i, 0, -1, 0); else N.setXYZ(i, nx / l, ny / l, nz / l); } }
+      P.needsUpdate = N.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); if (g.boundsTree) g.boundsTree.refit(); } };
+  // the gathered folds that fill the tied neck (looking down the ruffle there is cloth, not a tube into the bag); they open out with the first pull on the cord
+  const folds = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, PI * 2, 0, PI / 2).scale(1, .35, 1), M.paint('#a99a78', { rough: 1, coat: 0 })); folds.name = 'neck folds'; folds.position.y = .565; inner.add(folds);
+  // ── inside: bundles of registered packets, standing in the bag; all of them below the tied shoulders, so nothing is hidden to shut it ──
+  const paper = ['#e9e2cf', '#b98d56', '#dcd3bb', '#c49a63', '#efe9da', '#a97f4b', '#e2d8c0'], string = M.paint('#7a5a34', { rough: .9, coat: 0 }), wax = M.paint('#8f2418', { rough: .4, coat: .4 });
+  const bed = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, PI * 2, 0, PI / 2).scale(.185, .05, .14).translate(0, .2, 0), M.paint('#b79a6a', { rough: .95, coat: 0 })); bed.name = 'packets below'; inner.add(bed);
+  const names = ['packets below']; [[-.1, .0, .07, .1, .13, .2], [-.02, .052, .075, .065, .15, -.15], [-.02, -.048, .085, .06, .145, .1], [.072, .035, .075, .075, .135, .35], [.065, -.05, .07, .06, .125, -.3], [.128, -.004, .04, .07, .1, .05]].forEach(([x, z, w, d, h, r], i) => {
+    const g = new THREE.Group(); g.name = `packet ${i + 1}`; names.push(g.name); g.position.set(x, .3, z); g.rotation.set(.1 * (hash(i) - .5), r, .16 * (hash(i + 5) - .5));
+    const b = new THREE.Mesh(G.rbox(w, h, d, .004), M.paint(paper[i % paper.length], { rough: .9, coat: 0 })); b.castShadow = b.receiveShadow = true; g.add(b);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(w + .003, h + .003, .004), string), new THREE.Mesh(new THREE.BoxGeometry(.004, h + .003, d + .003), string)); if (i % 2) g.add(new THREE.Mesh(new THREE.CylinderGeometry(.009, .01, .004, 12).translate(0, h / 2 + .003, 0), wax)); inner.add(g); });
+  // ── the tie: two turns of cord, a knot, the lead seal and a brass label tag on their cord ends; the cord runs wide with the mouth, the labels hang from it ──
+  const cord = M.paint('#8c7a58', { rough: .9, coat: 0 }), lead = new THREE.MeshStandardMaterial({ color: '#6f7377', metalness: .7, roughness: .45 }), brass = new THREE.MeshStandardMaterial({ color: '#86713f', metalness: .9, roughness: .72, envMapIntensity: .8 });   // worn brass, not new gold
+  const turns = [0, 1].map(i => { const t = new THREE.Mesh(new THREE.BufferGeometry(), cord); t.name = `tie cord ${i + 1}`; t.castShadow = true; inner.add(t); return t; });
+  const hang = new THREE.Group(); hang.name = 'tie labels'; hang.userData.szFixed = true; inner.add(hang); const put = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; hang.add(m); return m; };
+  put(new THREE.SphereGeometry(.012, 12, 8), cord); put(G.tube([[0, 0, .004], [.011, -.03, .006], [.014, -.062, .006]], .0035, 6), cord); put(G.tube([[0, 0, .004], [-.014, -.02, .006], [-.02, -.036, .006]], .0035, 6), cord);
+  put(new THREE.CylinderGeometry(.016, .016, .008, 18).rotateX(PI / 2).translate(.014, -.074, .006), lead); { const t = put(G.rbox(.044, .062, .003, .004).translate(0, -.031, 0), brass); t.position.set(-.02, -.032, .006); t.rotation.z = -.18; }
+  const st = { mouth: -1 };
+  const set = (p = {}) => { if (p.mouth != null) { const k = Math.max(0, Math.min(1, p.mouth)); if (k !== st.mouth) { st.mouth = k; shape(k); folds.scale.setScalar(Math.max(1e-4, .0265 * (1 - k * 7)));
+      turns.forEach((t, i) => { const u = (TIE - .25 + i * .42) / 12, pts = []; for (let j = 0; j < 28; j++) { const a = j / 28 * PI * 2, [x, y, z] = at(u, a, k), l = Math.hypot(x, z), f = (l + .0035) / l; pts.push(new THREE.Vector3(x * f, y + k * .012 * Math.sin(a * 2 + i * 2), z * f)); }
+        t.geometry.dispose(); t.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 56, .0048, 6, true); });
+      const [, y, z] = at((TIE - .1) / 12, PI / 2, k), [, y2, z2] = at((TIE - 2.3) / 12, PI / 2, k); hang.position.set(0, y, z + .009); hang.rotation.x = -Math.atan2(z2 - z, y - y2); } }
+    return api; };
+  const S3 = (x, y, z) => [x * scale, y * scale, z * scale], api = { group, set, state: st, dims: { H: .64 * scale, W: .46 * scale, D: .36 * scale, neck: { y0: NECK[0] * scale, y1: NECK[1] * scale }, belly: .23 * scale },
+    opens: [{ name: 'mouth', part: 'mail bag mouth', kind: 'soft', outline: [S3(-.12, .535, -.1), S3(.12, .535, -.1), S3(.12, .535, .1), S3(-.12, .535, .1)], eye: S3(0, 1.35, .28), inside: names, set: k => set({ mouth: k }) }],
+    grips: [{ kind: 'neck', name: 'neck', part: 'handle', at: S3(0, (NECK[0] + NECK[1]) / 2, 0), note: 'the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip "neck")' },
+      { kind: 'neck', name: 'belly', part: 'mail bag body', at: S3(0, .23, .17), note: 'the belly: the camera-side hand lies on it, toward the holder, and takes the weight' }] };
+  return set({ mouth });
 }
 
 export async function demo(ctx) {
   const { showcase } = await import('../world/showcase.js');
   const B = build(ctx); ctx.scene.add(B.group);
-  const views = [{ pos: [.5, 1.05, .75], look: [0, .68, 0], fov: 32, state: 'studio' }];
-  const S = await showcase(ctx, B.group, { front: 'z', state: 'studio', figure: false, strip: [], views });
+  const look = { pos: [.35, 1.6, .95], look: [0, .5, 0], fov: 34, state: 'studio' };
+  const views = [{ pos: [.5, 1.05, .75], look: [0, .66, 0], fov: 32, state: 'studio' }, { ...look, set: () => B.set({ mouth: .5 }) }, { ...look, set: () => B.set({ mouth: 1 }) }, { pos: [.12, 1.35, .42], look: [0, .42, 0], fov: 40, state: 'studio', set: () => B.set({ mouth: 1 }) }];
+  const S = await showcase(ctx, B.group, { front: 'z', state: 'studio', figure: false, strip: [], views, onView: () => B.set({ mouth: 0 }) });
   return { ...S, model: B.group, api: B };
 }

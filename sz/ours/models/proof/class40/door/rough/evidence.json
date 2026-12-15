@@ -1,0 +1,17 @@
+{
+ "id": "class40",
+ "stage": "rough",
+ "module_sha": "580c8a7e701ed7f1",
+ "film_sha": "2c9b5b9466cc118d",
+ "opencheck": true,
+ "stagecheck": true,
+ "files": [
+  "t0.20.jpg",
+  "t1.40.jpg",
+  "t2.50.jpg",
+  "t3.40.jpg",
+  "t4.60.jpg",
+  "t6.20.jpg",
+  "t8.20.jpg"
+ ]
+}

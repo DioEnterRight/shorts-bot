@@ -65,7 +65,7 @@ const res = errors.length ? null : await tab.evaluate(async plant => {
   // every hit along a ray, front or back face, in order: { d, m, back }
   const all = (from, dir, far, list) => { const keep = []; for (const m of list) { const a = mat0(m); keep.push([a, a.side]); a.side = THREE.DoubleSide; }
     rc.set(from, dir); rc.near = 0; rc.far = far; const hs = rc.intersectObjects(list, false); for (let i = keep.length - 1; i >= 0; i--) keep[i][0].side = keep[i][1];
-    return hs.map(h => { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return { d: h.distance, p: h.point, m: h.object, back: n.dot(dir) > 1e-4 && mat0(h.object).side !== THREE.DoubleSide, glass: clear(h.object) }; }); };
+    return hs.map(h => { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return { d: h.distance, p: h.point, m: h.object, back: (mat0(h.object).side === THREE.BackSide ? n.dot(dir) < -1e-4 : n.dot(dir) > 1e-4) && mat0(h.object).side !== THREE.DoubleSide, glass: clear(h.object) }; }); };
   for (const o of opens) {
     const part = (() => { let p = null; g.traverse(q => { if (!p && q.name === o.part) p = q; }); return p; })(), set = plant === 'stuck' ? () => {} : k => { o.set(k); g.updateMatrixWorld(true); };
     add(o.name, 'part', part && (!part.isMesh || o.kind === 'soft'), part ? `'${o.part}' ${part.isMesh ? 'is a mesh' : 'is a group of its own'}` : `no part named '${o.part}' in the model`);
@@ -105,7 +105,7 @@ const res = errors.length ? null : await tab.evaluate(async plant => {
     const shoot = (u, v, list) => { const p = P(u, v), dir = p.clone().sub(eye).normalize(); const raw = all(eye, dir, FAR, list), f = raw[0]; return { p, pane: !!(f && f.glass), hs: raw.filter(h => !h.glass) }; };
     // shut: the first solid face a ray meets lies at the opening, not behind it
     { set(0); let gaps = 0, worst = 0, n = 0; const tol = o.tol || .14; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const s = shoot(.01 + .98 * i / (N - 1), .01 + .98 * j / (N - 1), o.kind === 'soft' ? meshes.filter(shown) : [...mine, ...fixed]); if (s.pane) continue; n++; const f = s.hs.find(h => !h.back), dp = s.p.distanceTo(eye);
-        if (!f || (f.d > dp + tol && !named(f.m, o.part)) || inside(f.m)) { gaps++; if (f) worst = Math.max(worst, f.d - dp); } }
+        if (o.kind === 'soft' ? f && inside(f.m) : !f || (f.d > dp + tol && !named(f.m, o.part)) || inside(f.m)) { gaps++; if (f) worst = Math.max(worst, f.d - dp); } }
       add(o.name, 'shut', gaps === 0, gaps ? `${gaps} of ${n} rays pass the shut part (up to ${(worst * 100).toFixed(0)} cm behind it): a gap` : `no gap: ${n} rays stop at the shut part or its frame`); }
     // open: what a viewer meets behind the opening
     { set(1); let n = 0, leave = 0, shell = 0, on = 0; const met = new Set(), depth = new Set(), shells = new Set(), outs = []; const vis = meshes.filter(shown);

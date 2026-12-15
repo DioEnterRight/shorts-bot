@@ -1,0 +1,49 @@
+{
+ "id": "gpo_mailbag",
+ "module_sha": "50fdb29682ad7297",
+ "ok": true,
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: mouth"
+  },
+  {
+   "opening": "mouth",
+   "rule": "part",
+   "ok": true,
+   "detail": "'mail bag mouth' is a group of its own"
+  },
+  {
+   "opening": "mouth",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a soft part: it opens by its shape, no hinge"
+  },
+  {
+   "opening": "mouth",
+   "rule": "moves",
+   "ok": true,
+   "detail": "its mouth widens from 8.8 to 26.5 cm radius"
+  },
+  {
+   "opening": "mouth",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "mouth",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 55 % of the rays land on 7 inside parts (packet 1, packets below, packet 3, packet 2, packet 5, packet 4, packet 6), 5 depths"
+  },
+  {
+   "opening": "mouth",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  }
+ ]
+}
