@@ -1,22 +1,29 @@
 {
  "id": "class40",
  "stage": "mid",
- "module_sha": "233902c1f5a2f8ac",
- "film_sha": "f912e315f87bfae1",
- "verdict": "pass",
+ "module_sha": "945cf00a703631ac",
+ "film_sha": "3050601ad009f509",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
+   "where": "4.1-4.3 s",
+   "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
+  }
+ ],
  "answer": {
-  "film_sha": "233902c1f5a2f8ac+f912e315f87bfae1+mid",
-  "sight": "7717",
+  "film_sha": "945cf00a703631ac+3050601ad009f509+mid",
+  "sight": "6497",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The cab door is shut at 0.2-1.4 s and the figure takes both grab rails at 1.0-1.6 s. At 2.2 s the right fist is on the door's own pull handle, the left stays on its rail, and the door is already swinging inward. By 2.5 s it is about 40 deg open, a dark leaf with its window turned about the hinge edge. At 3.4-4.0 s it is wide open, and it keeps its size and shape and does not slide or shrink. From 3.1 s both fists run up the rails. At 8.0 s the right hand is on the power lever.",
-   "2": "Yes, a real inside. Seen through the doorway: two red-brown pedestal seats with backs, a dark teal control desk with a 4-dial gauge panel, two brass levers and two grey valve or controller units, a panel with red and blue lamps, a green-and-red switch plate, a grey fitting and a blue can on the shelf, side windows showing green hills, a cream rear door with a window and handle, a ceiling lamp, a wooden plank floor and a grab handle. These sit at different depths, so it is not an empty shell.",
-   "3": "None seen. The floor showing under the opening door at 1.9-2.5 s is the doorway itself. Nothing passes through the door frame or the rails, and the fists sit on the rails and handle without clipping.",
-   "4": "Yes. The opening and the cab are warm-lit and in focus from 3.4 s on, and the ceiling lamp, desk and gauges are readable at 6.2-8.2 s. Only the figure's own back blocks part of the view at 3.4-5.5 s. That is normal for someone climbing in, and the door is dark on its inner face but readable.",
-   "5": "Ours is a diesel, so type and colour are not compared. The cab interior is as well made as the PACK cab: bevelled seats, gauges, levers and a wood floor in the same soft house look. The exterior is plainer and flatter than the PACK loco, with big flat green panels and no trim. That suits BR green, so it is a note and not a defect. The wide shots in side_by_side.jpg show little surface detail on the body."
+   "1": "Yes. The cab door is shut at 0.2 s and 1.4 s, with the figure's hands on the two grab rails. At 2.5 s the right fist is on the door's own pull handle (the small vertical bar mid-door, not the rail) and a floor-coloured crack shows at the door's lower edge. By 3.4 s the door is open about 90 degrees. Its blue inner face shows as a narrow leaf on the left, hinged on that edge, so it swings inward about its hinge. It does not slide, shrink or vanish, and it stays open at 4.0-8.2 s. From 2.9 s both fists are back on the rails and run up them. At 8.0 s the right hand is on the power lever, which matches the brief.",
+   "2": "Yes, a real inside at different depths. It has a cream cab with a ceiling lamp. Behind the figure is a rear cab door with its own window and a lever handle, with a green landscape through the glass. There is a wood-plank floor with knots. Two red-brown swivel seats stand on black pedestals. A dark-teal desk holds a four-dial gauge panel, two grey brake valves and a brass lever. On the wall are a red/blue indicator strip, a switch panel with red and green lamps, a fan/vent, a pipe fitting and a blue kettle. A cab side window sits at the top right. It is not an empty shell.",
+   "3": "No gap, hole or see-through wall that I can point at. The door leaf and frame are solid, and the leaf stays attached while it turns. No part passes through another at 2.5-3.5 s. The seat in front of the figure is in front of it, not through it. Note only: the strip shows the left rail standing in front of the open leaf, which reads fine.",
+   "4": "Yes. The opening is lit warm against the dark-green body. The interior is well exposed and readable at phone size. The focus is on the figure and the cab, and nothing hides the opening. From 4.5 s the figure fills most of the doorway, but that is staging, not a model fault.",
+   "5": "Ours is a different type, a flat-sided diesel against a steam engine. Its interior holds up: the cab has real depth, and the gauges, valves, seats and floor are as well shaped as the pack's cab. The exterior is plainer than the pack's brass-trimmed engine. The wide shots show flat green panels, few bevels, a dark undercarriage and bare sand ground. Note only: the small yellow warning panel (era 1960-67) is not readable in these stills."
   },
   "hands": {
    "g00": "ok",
@@ -31,24 +38,25 @@
   "findings": [
    {
     "severity": "note",
-    "time": "0.2-1.4 s",
-    "what": "Model matches the NEEDS: diesel, locomotive, 1963, UK, with the D326 number and a green body. It shows the Class 40 split nose, side louvres and 1Co-Co1 bogies.",
-    "fix": "none"
+    "time": "wide shots",
+    "what": "The loco's exterior is flat-sided with few bevels next to the pack's model, and it stands on empty sand in the side-by-side. The BR small yellow panel is not visible at this size.",
+    "fix": "Optional polish: add a little edge bevel and detail on the body panels and check the yellow nose panel. Not required for this step."
    },
    {
     "severity": "note",
-    "time": "wide shot",
-    "what": "The body sides are flat with little relief beyond the facts. The yellow warning panel of the 1960-67 look is not visible on the shots seen.",
-    "fix": "optional polish only; the panel is [A] in the facts"
-   },
-   {
-    "severity": "note",
-    "time": "3.4-5.5 s",
-    "what": "The figure's head and back hide much of the open cab for a moment while climbing in.",
-    "fix": "none needed; the cab is clear from 6.2 s"
+    "time": "4.1-4.3 s",
+    "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
+    "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
+    "where": "4.1-4.3 s",
+    "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
+   }
+  ]
  },
  "files": [
   "strip1.jpg",
@@ -60,95 +68,5 @@
   "t06.20.jpg",
   "t08.20.jpg",
   "side_by_side.jpg"
- ],
- "walk": {
-  "verdict": "pass",
-  "judge": "claude",
-  "answer": {
-   "film_sha": "233902c1f5a2f8ac+f912e315f87bfae1+mid+walk",
-   "sight": "8868",
-   "verdict": "pass",
-   "pass": true,
-   "answers": {
-    "1": "Yes. Every space the camera enters is a real one: the nose compartment (0-4 s), the cab (5-17 s), the engine room (18-35 s) and the exterior walk. There is no black hole and no shell. Walls, floor, ceiling, lamps, pipes, the engine, the boiler, the cubicles and the tool table all have their own shape. Bare cream wall fills the frame at t4.5 and t40.0 (nose compartment) and the cab ceiling at 15-16 s and 50-51 s. These are short and read as plain walls, so they are notes only.",
-    "2": "No part is wrong for the real type. Doors, hatches and lids swing on a hinge (engine hatch, crankcase, cubicle, side, nose, gangway, cab doors, tool box lid, filler cap, battery door). The cab side window slides. Levers pivot, valves and wheels rotate, toggle switches flip, and the AWS sunflower turns from black to yellow. The wiper sweeps and the radiator shutters open. Push buttons (8 mm), the foot pedal (9 deg) and the bogie (3 deg) change too little to see at this crop. That matches the facts but proves nothing by eye. The fan, wheels and steam and cooling valves look the same left and right because they are symmetric rotations.",
-    "3": "No blocking fault found. Two notes. (a) The fuel cap pair shows the open disc hanging below the opening with no visible hinge, so it reads slightly detached. (b) The cubicle interior at 31.0 s shows a flat cream panel with a printed grid. It reads as a flat picture of a diagram, not a part. I saw no see-through walls, no back faces and nothing passing through another part. Doors that stay open behind the camera do not clip.",
-    "4": "Ours is comparable in finish. The cab has bevelled rings, gauges, the NO SMOKING sign, the wooden floor and seats, and the engine room has riveted casings and pipes. It is clearly plainer than PACK in three places. First, the exterior has large flat green panels with little trim or banding, and the loco is small in the wide shot. Second, the nose-compartment sand box and the walls around it are plain cuboids. Third, the underframe and bogies are dark with little detail. These are polish notes only."
-   },
-   "hands": {},
-   "findings": [
-    {
-     "severity": "note",
-     "time": "model",
-     "what": "Type, traction, era and region match the needs: a British Rail Class 40 diesel in BR green with D326 and the 1M headcode, 1Co-Co1, nose gangway door, a three-pane screen and the roof radiator grilles. It fits the 1963 UK night mail engine.",
-     "fix": "none"
-    },
-    {
-     "severity": "note",
-     "time": "pairs, fuel cap",
-     "what": "The open fuel cap shows no hinge and reads as floating below the opening.",
-     "fix": "Optional: add a visible hinge lug at the cap's edge."
-    },
-    {
-     "severity": "note",
-     "time": "31.0-32.0 s",
-     "what": "The cubicle back panel is a flat cream plate with a printed grid.",
-     "fix": "Optional: give it relief such as a rack or a real diagram board."
-    },
-    {
-     "severity": "note",
-     "time": "4.5 s, 40.0 s",
-     "what": "Bare cream wall fills the frame in the nose compartment.",
-     "fix": "Optional: add a conduit, a placard or a skirting detail."
-    },
-    {
-     "severity": "note",
-     "time": "pairs",
-     "what": "Push buttons (8 mm) and the foot pedal (9 deg) are invisible at rest versus moved.",
-     "fix": "Optional: a macro crop at a side angle."
-    },
-    {
-     "severity": "note",
-     "time": "side_by_side",
-     "what": "The exterior is flatter than PACK, with big plain panels and dark underframe detail.",
-     "fix": "Optional: add panel trim, beading and underframe equipment."
-    }
-   ],
-   "fixes": []
-  },
-  "files": [
-   "walk_motion_pairs1.jpg",
-   "walk_motion_pairs2.jpg",
-   "walk_motion_pairs3.jpg",
-   "walk_strip1.jpg",
-   "walk_strip2.jpg",
-   "walk_strip3.jpg",
-   "walk_strip4.jpg",
-   "walk_strip5.jpg",
-   "walk_t01.53.jpg",
-   "walk_t04.58.jpg",
-   "walk_t07.63.jpg",
-   "walk_t10.69.jpg",
-   "walk_t13.74.jpg",
-   "walk_t16.79.jpg",
-   "walk_t19.85.jpg",
-   "walk_t22.90.jpg",
-   "walk_t25.95.jpg",
-   "walk_t29.01.jpg",
-   "walk_t32.06.jpg",
-   "walk_t35.11.jpg",
-   "walk_t38.17.jpg",
-   "walk_t41.22.jpg",
-   "walk_t44.27.jpg",
-   "walk_t47.33.jpg",
-   "walk_t50.38.jpg",
-   "walk_t53.43.jpg",
-   "walk_t56.49.jpg",
-   "walk_t59.54.jpg",
-   "walk_t62.59.jpg",
-   "walk_t65.65.jpg",
-   "walk_t68.70.jpg",
-   "walk_t71.75.jpg"
-  ]
- }
+ ]
 }

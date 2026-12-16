@@ -521,7 +521,7 @@ const holds = [];   // every declared hold with the palm's largest measured dist
   const no = R2.find(r => r.no); if (no) return add('rail-grip', no.t, label, no.no === 'part' ? 'no part of that name in the scene' : 'no such figure in the scene');
   const worst = R2.reduce((a, b) => b.d > a.d ? b : a); holds.push({ who: g.who, hand: g.hand, part: g.part, t0: +g.t0.toFixed(2), t1: +g.t1.toFixed(2), off_mm: Math.round(worst.d * 1000) }); if (worst.d > .035) add('rail-grip', worst.t, label, `the palm is ${Math.round(worst.d * 100)} cm off it: the fist closes on air`);
   const seen = R2.filter(r => !r.hid); if (g.seen !== false && seen.length < .4 * R2.length) add('rail-grip', R2[0].t, label, `seen on ${seen.length} of ${R2.length} frames (${[...new Set(R2.map(r => r.hid).filter(Boolean))].join(', ')}): move the camera or use the other hand`);
-  const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr }); });
+  const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr, wide: true /* he climbs with both hands: the crop shows both */ }); });
 grips.sort((a, b) => a.t - b.t);
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;

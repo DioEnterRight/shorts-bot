@@ -1472,10 +1472,11 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
     hp = load_json(pf / "hands" / "climb" / "grips.json") or {}
     fresh = {k: hp.get(k) for k in now} == now and hp.get("stagecheck_pass")   # crops of another module or film prove nothing about this one
     grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in hp.get("grips") or []] if figure and fresh else []
+    crops = hashlib.sha256(b"".join(Path(g["file"]).read_bytes() for g in grips if Path(g["file"]).exists())).hexdigest()[:8] if grips else ""   # a pass is for the crops the judge saw
     if figure and not grips:
         bad("hands", "no passing grip crops of the climb on this module and film", f"model_lib.py hands {mid} climb")
         machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
-    packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}", "files": files, "grips": grips,
+    packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}" + (f"+{crops}" if crops else ""), "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
               "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
                         {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves; the letter is the source that the real type has this part and works it so, the degrees and metres are assumed"}],

@@ -14,6 +14,72 @@
   "t06.20.jpg",
   "t08.20.jpg"
  ],
+ "holds": [
+  {
+   "who": "stoker",
+   "hand": "L",
+   "part": "handle cab1 Ra",
+   "t0": 1,
+   "t1": 2.8,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "L",
+   "part": "handle cab1 Ra",
+   "t0": 3.1,
+   "t1": 3.8,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "L",
+   "part": "handle cab1 Ra",
+   "t0": 4.05,
+   "t1": 4.55,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "R",
+   "part": "handle cab1 Rb",
+   "t0": 1,
+   "t1": 1.6,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "R",
+   "part": "cab door handle 1R",
+   "t0": 1.95,
+   "t1": 2.57,
+   "off_mm": 11
+  },
+  {
+   "who": "stoker",
+   "hand": "R",
+   "part": "handle cab1 Rb",
+   "t0": 2.9,
+   "t1": 3.45,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "R",
+   "part": "handle cab1 Rb",
+   "t0": 3.75,
+   "t1": 4.4,
+   "off_mm": 15
+  },
+  {
+   "who": "stoker",
+   "hand": "R",
+   "part": "power lever 1",
+   "t0": 7.45,
+   "t1": 8.6,
+   "off_mm": 8
+  }
+ ],
  "walk_files": [
   "walk_motion_pairs1.jpg",
   "walk_motion_pairs2.jpg",
