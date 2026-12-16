@@ -60,8 +60,8 @@ async function class40(ctx, bad) {
   const lap = (S, t) => { const w = ss(seg(t, T2 - .45, T2 + .1)); if (!(w > 0)) return S; const p = S.pos.isVector3 ? S.pos : V(...S.pos), F = V(Math.cos(S.yaw), 0, Math.sin(S.yaw)), Lf = V(Math.sin(S.yaw), 0, -Math.cos(S.yaw));
     const g = p.clone().addScaledVector(F, .27).addScaledVector(Lf, .1); g.y += (S.hipY ?? R6.standY(G)) + .13; return A.over(S, { hands: { L: { mix: [null, { grip: g, kind: 'fist', palmB: [0, 0, -1] }, w] } } }); };
   const pose = t => { if (t <= T1) return B.S(t);
-    const S1 = B.S(T1); if (t < T2) { const u = seg(t, T1, T2), Sw = R6.walk(G, s => at(s), len * ss(u), { stride: .62, lean: .04, amp: .7 }); const M = R6.mixS({ ...S1, lookAt: undefined }, Sw, ss(Math.min(1, u * 4))), h = ss(u * 2.2); M.hands = Object.fromEntries(['L', 'R'].map(k => [k, { mix: [S1.hands[k], Sw.hands[k] || A.REST, h] }])); return lap(M, t); }
-    const p = at(len), S0 = R6.stand(G, [p.x, floor, p.z], Math.atan2(W(V(8, 0, 0)).z - W(V(7, 0, 0)).z, 1), t, { seed: 3 }), u = seg(t, T2, T3), Sw = R6.walk(G, s => at(s), len, { stride: .62, lean: .04, amp: .7 });
+    const S1 = B.S(T1); if (t < T2) { const u = seg(t, T1, T2), Sw = R6.walk(G, s => at(s), len * ss(u), { stride: .62, lean: .04, amp: 1 }); const M = R6.mixS({ ...S1, lookAt: undefined }, Sw, ss(Math.min(1, u * 4))), h = ss(u * 3); M.hands = Object.fromEntries(['L', 'R'].map(k => [k, { mix: [S1.hands[k], Sw.hands[k] || A.REST, h] }])); return lap(M, t); }
+    const p = at(len), S0 = R6.stand(G, [p.x, floor, p.z], Math.atan2(W(V(8, 0, 0)).z - W(V(7, 0, 0)).z, 1), t, { seed: 3 }), u = seg(t, T2, T3), Sw = R6.walk(G, s => at(s), len, { stride: .62, lean: .04, amp: 1 });
     let S = ST.sitDown(G, u < .2 ? R6.mixS({ ...Sw, yaw: S0.yaw + Math.atan2(Math.sin(Sw.yaw - S0.yaw), Math.cos(Sw.yaw - S0.yaw)) }, S0, ss(u / .2)) : S0, seat, S0.yaw, u);
     const g = ss(seg(t, T3 - .1, T3 + .5)); if (g > 0) S = A.over(S, { hands: { R: { mix: [null, onKnob, g] } } }); return lap(S, t); };
   // the camera (model frame): from the wide three-quarter to the open doorway, in one move

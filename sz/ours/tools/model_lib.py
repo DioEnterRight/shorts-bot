@@ -16,6 +16,7 @@ folder sz/ours/models/proof/<id>/. Runs from anywhere; needs the workspace sz/ws
     python sz/ours/tools/model_lib.py check <id>      the machine rows of the director's model pass (pipeline.director model_rows)
     python sz/ours/tools/model_lib.py save <id>       after the director's pass (python -m pipeline.director model <id>): the GLB, poly
                                         count, size and grips of the last round into the library entry (sz/ours/models/INDEX.json)
+    python sz/ours/tools/model_lib.py unsave <id> "<reason>"   the module changed and the new build has not passed: never matched until it is saved again
 The module is sz/ours/props/<id>.js with build(ctx) and a demo(ctx) that returns { model: <the built group>, api } (model_probe reads it).
 """
 from __future__ import annotations
@@ -380,6 +381,25 @@ def hands(mid: str, modes: list[str]) -> int:
     return bad
 
 
+def measured(probe: dict) -> dict:
+    """What the last round measured, as the library entry carries it."""
+    return {"poly": probe["triangles"], "size_m": probe["size"], "grips": probe["grips"], "sections": probe.get("sections") or [], "opens": [{k: o.get(k) for k in ("name", "part", "kind", "motion", "limits", "source")} for o in probe.get("opens") or []]}
+
+
+def unsave(mid: str, reason: str) -> int:
+    """The module moved on and its new build has not passed: the entry says so and carries the last round's measurements, and the old build's GLB goes
+    (a build without a GLB is never matched). `save` undoes it after a pass."""
+    probe = json.loads((proof(mid) / f"r{director.last_round(mid)}" / "probe.json").read_text(encoding="utf-8"))
+    data = json.loads(director.INDEX.read_text(encoding="utf-8"))
+    for e in data["entries"]:
+        if e["id"] == mid:
+            e.update(**measured(probe), glb=None, status=reason)
+    director.INDEX.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (director.MODELS / "glb" / f"{mid}.glb").unlink(missing_ok=True)
+    print(f"{mid}: {reason}")
+    return 0
+
+
 def save(mid: str) -> int:
     rows = director.model_rows(mid)
     failed = [r for r in rows if not r["ok"] and r["rule"] != "saved"]
@@ -398,7 +418,7 @@ def save(mid: str) -> int:
     for e in data["entries"]:
         if e["id"] == mid:
             e.pop("status", None)   # a saved build has no "not saved yet" note any more
-            e.update(poly=probe["triangles"], size_m=probe["size"], grips=probe["grips"], sections=probe.get("sections") or [], opens=[{k: o.get(k) for k in ("name", "part", "kind", "motion", "limits", "source")} for o in probe.get("opens") or []], glb=glb.relative_to(ROOT).as_posix(), proof=proof(mid).relative_to(ROOT).as_posix() + "/")
+            e.update(**measured(probe), glb=glb.relative_to(ROOT).as_posix(), proof=proof(mid).relative_to(ROOT).as_posix() + "/")
     director.INDEX.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"saved {mid}: {probe['triangles']} triangles, size {probe['size']} m, GLB {glb.stat().st_size} bytes")
     return 0
@@ -430,6 +450,8 @@ def main(argv: list[str]) -> int:
         return 0 if all(r["ok"] for r in rows) else 1
     if len(argv) == 2 and argv[0] == "save":
         return save(argv[1])
+    if len(argv) == 3 and argv[0] == "unsave":
+        return unsave(argv[1], argv[2])
     print(__doc__)
     return 2
 
