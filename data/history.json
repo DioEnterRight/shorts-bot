@@ -7431,7 +7431,11 @@
       },
       "tag": "vid-20261216-201758-en-the-1907-bank-panic",
       "status": "queued",
-      "created": "2026-12-16T23:10+05:30"
+      "created": "2026-12-16T23:10+05:30",
+      "slot": "2026-12-17 00:00",
+      "ig_media_id": "17927960883465202",
+      "ig_link": "https://www.instagram.com/reel/DhBQLj3INlt/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
