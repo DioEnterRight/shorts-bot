@@ -7439,6 +7439,32 @@
       "yt_video_id": "sn1aowD1sMs",
       "yt_state": "posted",
       "published_at": "2026-12-17T00:24+05:30"
+    },
+    {
+      "id": "20261216-231155-en-the-day-money-became-paper",
+      "title": "The Day Money Became Paper",
+      "topic": "The Day Money Became Paper",
+      "canonical_en": "How did the 1971 end of the gold standard change how money works?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "For decades, every paper dollar was actually a heavy piece of gold.",
+      "duration": 52.97,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261216-231155-en-the-day-money-became-paper",
+      "status": "queued",
+      "created": "2026-12-17T01:35+05:30"
     }
   ],
   "version": 2,

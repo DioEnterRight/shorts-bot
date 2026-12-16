@@ -3765,6 +3765,24 @@
       "video_id": "20261216-201758-en-the-1907-bank-panic",
       "status": "produced",
       "created": "2026-12-16T23:10+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 end of the gold standard change how money works?",
+      "question": "What happened when the US stopped backing dollars with gold?",
+      "hook": "In 1971, the US stopped backing its money with gold.",
+      "angle": "Explains the shift from commodity money to fiat money, and how this allowed for the massive inflation and debt expansion of the modern era.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-231155-en-the-day-money-became-paper",
+      "status": "produced",
+      "created": "2026-12-17T01:35+05:30"
     }
   ],
   "backlog": [
@@ -5043,44 +5061,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "How did the 1971 end of the gold standard change how money works?",
-      "title": "The Day Money Became Paper",
-      "question": "What happened when the US stopped backing dollars with gold?",
-      "hook": "In 1971, the US stopped backing its money with gold.",
-      "angle": "Explains the shift from commodity money to fiat money, and how this allowed for the massive inflation and debt expansion of the modern era.",
-      "why_care": "It explains why modern money can be printed infinitely and why inflation is a feature, not a bug, of the system.",
-      "payoff": "Money stopped being a promise of gold, and became a promise of trust.",
-      "visual_moments": [
-        "A bank vault full of gold bars, with a sign 'BACKED BY GOLD'.",
-        "A president (cartoon) signing a document, and the gold bars turning into paper.",
-        "A printer in a bank rapidly printing more and more paper money, the stacks growing taller.",
-        "A man trying to buy bread, but the price tag is going up every second, while his wallet is full of paper."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Rules",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "follow_the_money",
-        "structure": "chain_reaction",
-        "hook": "paradox_fact",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "The Nixon Shock (1971) ended the convertibility of the US dollar to gold, transitioning the global monetary system to fiat currency. This allowed central banks to control money supply without the constraint of gold reserves.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-16T20:15+05:30"
     },
     {
       "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
