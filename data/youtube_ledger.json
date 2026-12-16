@@ -1183,6 +1183,12 @@
       "video_id": "Jg9uLlG8HC8",
       "local_id": "20261215-225613-en-why-ford-doubled-his-workers",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-16T00:06:50+00:00",
+      "video_id": "THq4gJFgjeo",
+      "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1873,6 +1879,10 @@
     {
       "ts": "2026-12-15T21:29:13+00:00",
       "local_id": "20261215-225613-en-why-ford-doubled-his-workers"
+    },
+    {
+      "ts": "2026-12-16T00:06:50+00:00",
+      "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion"
     }
   ],
   "attempts": [
@@ -2735,6 +2745,11 @@
       "ts": "2026-12-15T21:29:13+00:00",
       "local_id": "20261215-225613-en-why-ford-doubled-his-workers",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-16T00:06:50+00:00",
+      "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3022,5 +3037,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-15T23:54:42+00:00"
+  "last_reconcile": "2026-12-16T00:06:50+00:00"
 }
