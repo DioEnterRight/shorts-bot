@@ -164,10 +164,13 @@ def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
     """Line by line; each line gets up to s["takes"] seeds and keeps the first one heard right (else the best heard)."""
     out = []
     for i, t in enumerate(lines):
-        best = None
-        for k in range(int(s.get("takes", 3))):
-            x = squeeze(trim(zonos_line(t, s, int(s.get("seed", 7)) + 101 * k)), float(s.get("inner_pause", .22)))
-            if len(x) < .2 * SR:
+        best, empty, k = None, 0, 0
+        while k < int(s.get("takes", 3)) + min(empty, 4):
+            x = zonos_line(t, dict(s, rate=float(s["rate"]) * .85 ** empty), int(s.get("seed", 7)) + 101 * k)
+            x = squeeze(trim(x), float(s.get("inner_pause", .22)))
+            k += 1
+            if len(x) < .2 * SR:        # a line of one word can come out empty at a quick rate: the next take is slower
+                empty += 1
                 continue
             marks = ear(x, lang)
             r = similar(t, marks, lang)

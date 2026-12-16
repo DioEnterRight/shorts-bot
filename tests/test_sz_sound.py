@@ -294,3 +294,18 @@ def test_when_the_quota_ends_the_next_voice_goes_on_from_that_line():
 def test_hindi_is_gemini_first_and_nothing_clones():
     assert sz_voice.settings("hi")["order"][0] == "gemini" and sz_voice.CLONE_SLOT is None
     assert "gemini" not in sz_voice.settings("en")["order"]
+
+
+def test_a_one_word_line_that_comes_out_empty_is_spoken_slower(monkeypatch):
+    rates = []
+
+    def line(text, s, seed):
+        rates.append(round(s["rate"], 2))
+        return take() if s["rate"] < 15 else np.zeros(SR // 10, np.float32)
+
+    monkeypatch.setattr(sz_voice, "zonos_line", line)
+    got = sz_voice.speak_zonos(["Almost."], {"rate": 18.0, "takes": 3}, "en", ear=lambda x, lang: [(0, .5, "Almost")])
+    assert len(got) == 1 and rates == [18.0, 15.3, 13.0]
+    monkeypatch.setattr(sz_voice, "zonos_line", lambda *a: np.zeros(SR // 10, np.float32))
+    with pytest.raises(RuntimeError, match="line 1 came out empty"):
+        sz_voice.speak_zonos(["Almost."], {"rate": 18.0}, "en", ear=lambda x, lang: [])
