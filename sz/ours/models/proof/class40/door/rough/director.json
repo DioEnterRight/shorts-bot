@@ -2,40 +2,28 @@
  "id": "class40",
  "stage": "rough",
  "module_sha": "945cf00a703631ac",
- "film_sha": "3050601ad009f509",
+ "film_sha": "e1baea972873930f",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "judge",
-   "what": "Right hand off the rail at 1.4 s (gap)",
-   "where": "stoker's right hand, rail Rb, hold 1.0-1.6 s",
-   "fix": "Keep the fist on the rail until the reach to the door pull begins. Check the still at 1.4 s."
-  },
-  {
    "kind": "judge:blocking",
-   "what": "The holds list says the right hand is on rail Rb until 1.6 s. In this still the right fist sits beside the door's pull handle, about 15 px (roughly 5 cm) left of the rail. It reads as the hand already reaching for the handle, with air between it and the rail. The left hand is on its rail.",
-   "where": "1.4 s (door/rough t01.40)",
-   "fix": "Keep the right fist on the rail's axis until the reach starts, around 1.6 s. Then lift it to the handle with a visible move. Re-render and check a still at 1.4 s."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A red lamp inside the cab shows through the door gap. In g03 it sits right on top of the stoker's hair and reads like a red nub on the head.",
-   "where": "2.5-3.1 s",
-   "fix": "Optional: move the lamp, or choose a camera so it is not behind the head."
+   "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
+   "where": "4.3-4.6 s",
+   "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
   }
  ],
  "answer": {
-  "film_sha": "945cf00a703631ac+3050601ad009f509+rough+782cecdd",
-  "sight": "2261",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "945cf00a703631ac+e1baea972873930f+rough+7d8f2a56",
+  "sight": "2631",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The cab door turns about its left-edge hinge and swings inward. It is shut at 1.4 s, and by 2.5 s it is open at an angle with its blue-grey inner face showing. At 3.4 s it is wide open. It does not slide, shrink or vanish. The pull handle is on the door itself (a vertical D-handle). At 2.2 s (g02) the right fist is on it, and the left fist stays on the left rail. The rail-to-rail climb at 3.1-4.3 s reads fine. One problem is at 1.4 s: the right fist is on the door pull, not the rail (see the findings).",
-   "2": "Yes, a real inside. I see a wooden plank floor, two red-brown swivel seats on black pedestals, a cream cab wall with a green stripe, a rear bulkhead door with its own window and handle, and a ceiling lamp. On the desk side there is a cabinet with a gauge cluster of 4 dials, a brass power lever on a black base, two grey cylinder valves, a blue-and-red indicator strip, a green button panel, a blue can on a shelf, a horn or fan unit, and a window with wipers. Fields are visible through the windows. Nothing is empty or flat, and nothing is a black hole.",
-   "3": "I see no hole, see-through wall or back-face, and no part passing through another, either shut or while the door moves. In the first three crops the fist is cut by the rail, but that is the rail in front of the hand, not clipping. At 2.5-3.4 s the open door's inner face and the frame stay solid.",
-   "4": "Yes. The opening and inside are warm-lit, sharp and not hidden. At 3.4 s and 4.6 s the stoker stands in the doorway and the cab is clearly readable behind. At 6.2 s and 8.2 s the front seat back covers part of the stoker, but the power lever and gauges stay visible.",
-   "5": "Ours holds up well, especially the cab. Clearly worse than the PACK engine's glossy bevelled brass and rolled edges: (a) the exterior is large flat green panels with little bevel or edge highlight, and (b) the underframe and bogies at 0.2-2.5 s are one near-black mass with almost no readable detail (wheels, rods, tanks are lost in shadow). In the side-on view, roof and body panels are sparse. The cab interior is as well made as the PACK cab or better."
+   "1": "Yes. The cab door swings inward about its left vertical hinge edge (blue inner face, with its own small window, visible at 2.5 s, 3.4 s and 4.6 s). It does not slide, shrink or vanish. It is shut at 0.2 and 1.4 s, ajar at 2.5 s and wide at 3.4-4.6 s. The pull handle on the door is the part the right fist takes at 1.9-2.4 s. The fists then run up the rails from 2.8 s (g03-g06) and the right hand is on the power lever at 8.0 s.",
+   "2": "Yes, a real inside. I see a cab ceiling lamp, a coat hook with a cap, a rear bulkhead door with a window to trees, side windows with trees outside, a wooden plank floor, two red swivel seats on black pedestals, a control desk with four gauges, a brass power lever, two sander/AWS-style knobs, a red/blue indicator panel, switch panels, a blue kettle on the shelf, and a windscreen with a wiper. Everything sits at different depths and has its own shape.",
+   "3": "No gap, hole or see-through wall. The door frame, the door leaf thickness and the blue inner face all read solid. The seat in front of the stoker at 6.2 s and 8.2 s overlaps his legs and lap, which is correct depth ordering and not a clip. The grass patch visible under the loco at 0.2 s is the ground showing between the bogies, not a hole.",
+   "4": "Yes. The opening is lit warm cream against the dark green body, the interior is in focus, the stoker does not hide the cab for long, and the control desk is clear at 6.2 s and 8.2 s.",
+   "5": "Ours looks as well made as PACK in shapes, materials and interior. PACK has more bevelled gold trim and a glowing firebox, but that is a different type and not a fault. Our overview shots (the first two OURS frames) are small and flat against a plain desert backdrop, which is a staging note and not a model fault."
   },
   "hands": {
    "g00": "ok",
@@ -49,47 +37,24 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "1.4 s (door/rough t01.40)",
-    "what": "The holds list says the right hand is on rail Rb until 1.6 s. In this still the right fist sits beside the door's pull handle, about 15 px (roughly 5 cm) left of the rail. It reads as the hand already reaching for the handle, with air between it and the rail. The left hand is on its rail.",
-    "fix": "Keep the right fist on the rail's axis until the reach starts, around 1.6 s. Then lift it to the handle with a visible move. Re-render and check a still at 1.4 s."
-   },
-   {
     "severity": "note",
-    "time": "2.5-3.1 s",
-    "what": "A red lamp inside the cab shows through the door gap. In g03 it sits right on top of the stoker's hair and reads like a red nub on the head.",
-    "fix": "Optional: move the lamp, or choose a camera so it is not behind the head."
-   },
-   {
-    "severity": "note",
-    "time": "0.2-2.5 s",
-    "what": "The underframe and bogies are lost in black. Nothing is wrong there, but it looks poorer than the cab.",
-    "fix": "Optional: add a rim light or lighter underframe colours."
+    "time": "4.3-4.6 s",
+    "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
+    "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
    },
    {
     "severity": "note",
     "time": "0.2 s",
-    "what": "D326 and the green body fit a 1963 UK diesel Class 40 (BR green, nose headcode boxes, 1Co-Co1 bogies). The model type is right. The cab-door swing direction and the headcode are [A] in the facts.",
-    "fix": "None."
+    "what": "The D326 number is drawn in cream on the cab side and the model carries no split headcode panel in frame. The facts mark the look as assumed [A], so this is not a required fix.",
+    "fix": "None required."
    }
   ],
   "fixes": [
    {
-    "what": "Right hand off the rail at 1.4 s (gap)",
-    "where": "stoker's right hand, rail Rb, hold 1.0-1.6 s",
-    "fix": "Keep the fist on the rail until the reach to the door pull begins. Check the still at 1.4 s."
-   },
-   {
     "kind": "judge:blocking",
-    "what": "The holds list says the right hand is on rail Rb until 1.6 s. In this still the right fist sits beside the door's pull handle, about 15 px (roughly 5 cm) left of the rail. It reads as the hand already reaching for the handle, with air between it and the rail. The left hand is on its rail.",
-    "where": "1.4 s (door/rough t01.40)",
-    "fix": "Keep the right fist on the rail's axis until the reach starts, around 1.6 s. Then lift it to the handle with a visible move. Re-render and check a still at 1.4 s."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A red lamp inside the cab shows through the door gap. In g03 it sits right on top of the stoker's hair and reads like a red nub on the head.",
-    "where": "2.5-3.1 s",
-    "fix": "Optional: move the lamp, or choose a camera so it is not behind the head."
+    "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
+    "where": "4.3-4.6 s",
+    "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
    }
   ]
  },

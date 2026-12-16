@@ -33,8 +33,8 @@ export function boarding(G, cab, o = {}) {
   const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p: p.clone().addScaledVector(Y, .03), kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
 
   // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it runs up the same rail, or opens, swings out on an arc and closes again ──
-  const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.8, 4.3, () => onRail(holdK, g1 + .85), nameOf(holdK)]],
-    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.32, onPull, `cab door handle ${n}`], [2.65, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.5, 4.15, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
+  const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.75, 4.08, () => onRail(holdK, g1 + .85), nameOf(holdK)]],
+    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.32, onPull, `cab door handle ${n}`], [2.65, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.45, 3.92, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
   const hand = (k, t) => { const L = H[k], u = (t - t0) / K; if (u <= .15) return A.REST;
     for (let i = 0; i < L.length; i++) { const [a, b, f] = L[i]; if (u >= a && u <= b) return f(t);
       const pb = i ? L[i - 1][1] : .15; if (u > pb && u < a) { const w = (u - pb) / (a - pb), B = f(T(a)), Bp = B.p.clone();
