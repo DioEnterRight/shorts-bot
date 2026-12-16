@@ -386,3 +386,45 @@ def test_continue_a_fitting_track_when_no_main_mood_is_available(lib, tmp_path, 
     monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: next(moods))
     plan = sz_sound.plan(ep, idx=idx, last=[])
     assert len(plan["scenes"]) >= 2 and plan["tracks"] == ["a"]
+
+
+def test_cache_must_match_measured_recording(tmp_path):
+    f = tmp_path / "example.mp3"
+    f.write_bytes(b"original")
+    row = {"file": f.name, "url": "https://example.invalid/example.mp3", "sha256": hashlib.sha256(b"original").hexdigest()}
+    assert sz_sound.have(row, tmp_path) == f
+    f.write_bytes(b"changed")
+    with pytest.raises(OSError, match="cached recording"):
+        sz_sound.have(row, tmp_path)
+
+
+def test_remote_music_is_only_a_reserve(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"local": dict(track, moods=["sly"]), "reserve": dict(track, moods=["calm"], url="https://example.invalid/test.mp3")}
+    calls = []
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: ["calm", "sly"])
+    monkeypatch.setattr(sz_sound, "usable", lambda m: calls.append(m["url"]) or True)
+    assert sz_sound.plan(ep, idx=idx, last=[])["tracks"] == ["local"]
+    assert not calls
+    assert sz_sound.plan(ep, idx=idx, last=[{"slug": "previous", "music": "local"}])["tracks"] == ["reserve"]
+    assert calls
+
+
+def test_reserve_tracks_are_distinct_measured_and_cannot_escape_cache():
+    idx = sz_sound.index()
+    music = idx["music"]
+    eligible = {m["sha256"] for m in music.values() if not sz_sound.noisy(m)
+                and set(m["moods"]).intersection(("calm", "tense", "playful"))}
+    assert len(eligible) > sz_sound.WINDOW
+    for tid, m in music.items():
+        if "url" not in m:
+            continue
+        number = int(tid.removeprefix("mixkit_"))
+        assert m["url"] == f"https://assets.mixkit.co/music/{number}/{number}.mp3"
+        assert m["file"] == f"music/mixkit/music_{number}.mp3"
+        assert m["sound"] and not sz_sound.noisy(m)
+        assert m["hits"] and m["downbeats"] and m["moods"]
+        assert all(0 <= t < m["seconds"] for t in m["downbeats"])
+        assert all(0 <= h["t"] < m["seconds"] for h in m["hits"])

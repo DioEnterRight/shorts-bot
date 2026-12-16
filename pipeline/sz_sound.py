@@ -65,7 +65,11 @@ def have(row: dict, base: Path = LIB) -> Path:
     import urllib.request
 
     p = Path(base) / row["file"]
-    if p.exists() or "url" not in row:
+    if "url" not in row:
+        return p
+    if p.exists():
+        if hashlib.sha256(p.read_bytes()).hexdigest() != row["sha256"]:
+            raise OSError(f"{row['file']}: cached recording differs from its measurements")
         return p
     req = urllib.request.Request(row["url"], headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=60) as f:
@@ -252,7 +256,8 @@ def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, 
     ago = {t: len(last) - 1 - k for k, f in enumerate(last) for t in heard(f)}
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
-    for tid, m in sorted(idx["music"].items()):
+    # Adding fallback recordings must not change the seeded order of local choices.
+    for tid, m in sorted(idx["music"].items(), key=lambda item: ("url" in item[1], item[0])):
         if tid in used or tid in tried or noisy(m):
             continue
         fit = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"])
@@ -387,7 +392,9 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
         moods = p["moods"][:3]
         ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods)
         fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
-        fits.sort(key=lambda t: (moods[0] not in idx["music"][t]["moods"], t not in gone))
+        # Only fetch a recording if the local library cannot cover this scene.
+        fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
+                                 moods[0] not in idx["music"][t]["moods"], t not in gone))
         for t in fits:
             m = idx["music"][t]
             try:
@@ -395,6 +402,8 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
             except ValueError as e:
                 errors.append(str(e))
                 continue
+            if "url" in m and cands:
+                break
             if "url" in m and not usable(m):
                 continue
             cands.append((t, cut))
