@@ -7173,12 +7173,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261216-025831-en-new-coke-and-loss-aversion",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-16T05:49+05:30",
       "slot": "2026-12-16 07:12",
       "ig_media_id": "17917878540482093",
       "ig_link": "https://www.instagram.com/reel/Dg_c3suCpxG/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "8GqpEkimgJU",
+      "yt_state": "posted",
+      "published_at": "2026-12-16T07:25+05:30"
     },
     {
       "id": "20261216-055331-en-the-drugstore-that-gave-away",

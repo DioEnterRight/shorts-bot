@@ -1189,6 +1189,12 @@
       "video_id": "THq4gJFgjeo",
       "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-16T01:55:33+00:00",
+      "video_id": "8GqpEkimgJU",
+      "local_id": "20261216-025831-en-new-coke-and-loss-aversion",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1883,6 +1889,10 @@
     {
       "ts": "2026-12-16T00:06:50+00:00",
       "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion"
+    },
+    {
+      "ts": "2026-12-16T01:55:33+00:00",
+      "local_id": "20261216-025831-en-new-coke-and-loss-aversion"
     }
   ],
   "attempts": [
@@ -2750,6 +2760,11 @@
       "ts": "2026-12-16T00:06:50+00:00",
       "local_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-16T01:55:33+00:00",
+      "local_id": "20261216-025831-en-new-coke-and-loss-aversion",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3037,5 +3052,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-16T01:44:48+00:00"
+  "last_reconcile": "2026-12-16T01:55:33+00:00"
 }
