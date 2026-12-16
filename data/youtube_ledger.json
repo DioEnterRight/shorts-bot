@@ -1219,6 +1219,12 @@
       "video_id": "USFX6DB_l8A",
       "local_id": "20261216-125513-en-why-cashiers-count-change-up",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-16T14:18:42+00:00",
+      "video_id": "9R7hdl3M11E",
+      "local_id": "20261216-143031-en-minimum-payments-on-store-cr",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1933,6 +1939,10 @@
     {
       "ts": "2026-12-16T12:07:10+00:00",
       "local_id": "20261216-125513-en-why-cashiers-count-change-up"
+    },
+    {
+      "ts": "2026-12-16T14:18:42+00:00",
+      "local_id": "20261216-143031-en-minimum-payments-on-store-cr"
     }
   ],
   "attempts": [
@@ -2825,6 +2835,11 @@
       "ts": "2026-12-16T12:07:10+00:00",
       "local_id": "20261216-125513-en-why-cashiers-count-change-up",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-16T14:18:42+00:00",
+      "local_id": "20261216-143031-en-minimum-payments-on-store-cr",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3112,5 +3127,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-16T14:06:37+00:00"
+  "last_reconcile": "2026-12-16T14:18:42+00:00"
 }
