@@ -128,6 +128,21 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
 7. Every line's "shows" objects are in frame on its words.
 <!-- /packet -->
 
+<!-- packet:sz_sound -->
+SZ SOUND, STRICT. Do these in order. Do not invent file names or levels.
+1. `python -m pipeline.sz_voice <ep>` -> audio/vo.wav + timeline.json (Zonos3-Mini stock voice, then edge-tts, then Kokoro). Never edit vo.wav. Never clone a real person.
+2. `python -m pipeline.sz_sound plan <ep> --work free` -> sound_plan.json, music_plan.json, a draft events.json. Keep the track it chose: it fits the
+   mood and none of the last ten films had it. If it says no track fits, run it with --again.
+3. lines.json must name "key_word" (the index of the hook's most important word), "twist" and, for a line at a new place, "place": one of amb_street
+   amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.
+4. Read events.json line by line next to the picture. Delete a cue when nothing on screen makes that sound. Add a cue when a hand, foot or prop
+   touches something and there is no cue. Form: {"i": word index, "dt": seconds after that word starts, "sfx": a name in library/SOUND_INDEX.json,
+   "db": -9 (close, heavy) to -17 (small, far), "kind": "hit" | "whoosh" | "riser" | "bed", "event": "what the viewer sees"}.
+5. rough: `sz_sound mix <ep> --stage rough`; mid: `--stage mid` and `--stage final --hook`; final: `--stage final --hear`.
+6. A line that says FAIL names its fix. Do only that fix and mix again. Never change a limit, never hide a cue in "ambience".
+CHECK: [ ] a sound on every visible contact [ ] no sound without a cause on screen [ ] no file twice [ ] every mix line says ok
+<!-- /packet -->
+
 <!-- packet:sz_examples -->
 WORKED EXAMPLES live in `sz/ours/examples/en.json` (twelve, two per niche). The director puts ONE into each script brief and another one into the
 next (`pipeline/look.py` example_for: your niche first, never a recently shown one). One fixed example made every free script and film alike.

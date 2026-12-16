@@ -743,6 +743,11 @@ def stage_sound(ep: Path, R: Report):
     mix = ep / "audio" / "mix.wav"
     i, tp = loudness(mix) if mix.exists() else (None, None)
     R.add(S, "mix loudness", i is not None and abs(i - LUFS) <= LUFS_TOL and tp is not None and tp <= TP_MAX, f"{i} LUFS (target {LUFS}±{LUFS_TOL}), true peak {tp} (≤ {TP_MAX})", "audio/mix.wav")
+    rep = load(ep / "audio" / "mix_report.json", None)
+    if R.add(S, "sound report", bool(rep and rep.get("stage") == "final" and rep.get("vo_sha") == sha(ep / "audio" / "vo.wav")[:16]),
+             f"stage {rep.get('stage') if rep else None}: the mixer's own checks, made on this voice (python -m pipeline.sz_sound mix <ep> --hear)", "audio/mix_report.json"):
+        for c in [*rep["checks"], *([] if any(c["check"] == "words heard" for c in rep["checks"]) else [{"check": "words heard", "ok": False, "got": "not checked", "want": "mix --hear"}])]:
+            R.add(S, f"mix: {c['check']}", bool(c["ok"]), f"{c['got']} (wants {c['want']})", "audio/mix_report.json")
     ev = load(ep / "audio" / "events.json", None) or load(ep / "events.json", None) or []
     ev = ev.get("events", ev) if isinstance(ev, dict) else ev
     n5 = sum(1 for e in ev if float(e.get("t", e.get("at", 99))) <= 5)

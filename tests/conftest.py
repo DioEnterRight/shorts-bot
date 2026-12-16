@@ -19,8 +19,9 @@ def _offline_github(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _own_look_history(tmp_path, monkeypatch):
-    """The looks of the channel's last films (sz/ours/look_history.json) are never written, or read, by a test."""
+    """The looks of the channel's last films (sz/ours/look_history.json) and their sounds (sz/ours/sound/history.json) are never written, or read, by a test."""
     monkeypatch.setenv("SZ_LOOK_HISTORY", str(tmp_path / "look_history.json"))
+    monkeypatch.setenv("SZ_SOUND_HISTORY", str(tmp_path / "sound_history.json"))
 
 
 @pytest.fixture

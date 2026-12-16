@@ -369,7 +369,8 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     audio = audio * min(1.0, .89 / max(1e-6, float(np.abs(audio).max())))
     (ep / "audio").mkdir(parents=True, exist_ok=True)
     sf.write(str(ep / "audio" / "vo.wav"), audio, SR, subtype="PCM_16")
-    tl = {"dur": round(len(audio) / SR, 3), "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": tw}
+    tl = {"dur": round(len(audio) / SR, 3), "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": tw,
+          "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (sz-sound mix.md): music tail, end card
     (ep / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     (ep / "kit_timeline.json").write_text(json.dumps(kitl, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = {"lang": lang, "engines": {x["id"]: b for x, b in zip(lines, by)}, "settings": {b: st[b] for b in dict.fromkeys(by)}, "wpm": round(wpm, 1), "tempo": round(f, 3),
