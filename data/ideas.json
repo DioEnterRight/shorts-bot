@@ -3603,6 +3603,24 @@
       "video_id": "20261215-225613-en-why-ford-doubled-his-workers",
       "status": "produced",
       "created": "2026-12-15T23:54+05:30"
+    },
+    {
+      "canonical_en": "Why did New Coke's failure end up boosting Coca-Cola sales in 1985?",
+      "question": "How did Coca-Cola's worst mistake help it?",
+      "hook": "Coca-Cola changed its recipe, and people rioted for the old one.",
+      "angle": "In 1985 the company launched New Coke after taste tests, then brought back 'Coca-Cola Classic' about 79 days later. The video frames the backlash as proof of how people value what's taken away. The claim that it was a planned stunt is a legend, and the script should say the company denied it.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-025831-en-new-coke-and-loss-aversion",
+      "status": "produced",
+      "created": "2026-12-16T05:49+05:30"
     }
   ],
   "backlog": [
@@ -4349,43 +4367,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why did New Coke's failure end up boosting Coca-Cola sales in 1985?",
-      "title": "The Flop That Saved Coca-Cola",
-      "question": "How did Coca-Cola's worst mistake help it?",
-      "hook": "Coca-Cola changed its recipe, and people rioted for the old one.",
-      "angle": "In 1985 the company launched New Coke after taste tests, then brought back 'Coca-Cola Classic' about 79 days later. The video frames the backlash as proof of how people value what's taken away. The claim that it was a planned stunt is a legend, and the script should say the company denied it.",
-      "why_care": "A famous 'failure' that is really a story about loss aversion.",
-      "payoff": "They lost a recipe for 79 days, and gained a customer base that now felt it owned the drink.",
-      "visual_moments": [
-        "A crowd with signs outside a bottling plant",
-        "A shelf of new cans next to a jammed hotline switchboard",
-        "A giant bottle returning to a cheering shop window"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "The Decision That Changed a Company",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "rise_and_fall",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "Evergreen. New Coke launched April 1985 and Classic returned in July 1985. Not web-checked today.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-15T20:04+05:30"
     }
   ]
 }
