@@ -7241,6 +7241,32 @@
       "tag": "vid-20261216-063605-hi-old-saree-dohar-quilts",
       "status": "queued",
       "created": "2026-12-16T08:55+05:30"
+    },
+    {
+      "id": "20261216-085757-en-madoff-s-too-smooth-returns",
+      "title": "Why Boring Returns Were the Biggest Red Flag",
+      "topic": "Madoff's too-smooth returns",
+      "canonical_en": "Why did Madoff's steady, boring returns fool thousands of investors, and how does a Ponzi scheme actually collapse?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "A fraud lasted for decades by never promising anything exciting.",
+      "duration": 64.8,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261216-085757-en-madoff-s-too-smooth-returns",
+      "status": "queued",
+      "created": "2026-12-16T11:03+05:30"
     }
   ],
   "version": 2,

@@ -3657,6 +3657,24 @@
       "video_id": "20261216-063605-hi-old-saree-dohar-quilts",
       "status": "produced",
       "created": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "Why did Madoff's steady, boring returns fool thousands of investors, and how does a Ponzi scheme actually collapse?",
+      "question": "Why did a fraud that promised no big wins last 17 years?",
+      "hook": "A fraud lasted decades by never promising anything exciting.",
+      "angle": "Hooked to the 18th anniversary of Madoff's December 11, 2008 arrest. Imagine you invest in a fund that pays a smooth return every month. The twist is that smooth returns were the red flag, and the scheme only died when enough people asked for their money back at once. Explained with a bucket and a hose: new money in, old money out.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-085757-en-madoff-s-too-smooth-returns",
+      "status": "produced",
+      "created": "2026-12-16T11:03+05:30"
     }
   ],
   "backlog": [
@@ -5002,6 +5020,80 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "Why do cashiers count change up from the price instead of just handing it over, and what does that stop?",
+      "title": "Why Cashiers Count Your Change Out Loud",
+      "question": "Why do old-school cashiers count your change upward?",
+      "hook": "A cashier who counts up from the price is guarding two people at once.",
+      "angle": "The 'counting up' habit lets both buyer and clerk verify the total, makes it harder to short-change a customer, and shows the customer everything before the till drawer is closed. Imagine you at a 1930s diner paying with a ten for a 65-cent meal. Each coin lands in your hand with a spoken total. Real tricks of 'change-raising' con artists are what it blocks. Needs a source check before scripting.",
+      "why_care": "A tiny habit hides a whole defence against a classic street con.",
+      "payoff": "The coins were never the point. The counting was.",
+      "visual_moments": [
+        "A diner counter with coins landing one by one in a palm",
+        "A con artist's 'change raising' trick shown as confused hands and swapped bills",
+        "The till drawer snapping shut only after the last count"
+      ],
+      "fact_status": "disputed",
+      "category": "money_cons",
+      "format": "explainer",
+      "series": "Why Everyday Objects Exist (anti-fraud origins)",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen, check sources before scripting",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T11:03+05:30"
+    },
+    {
+      "canonical_en": "Why does a store's 'minimum payment' on credit cards make a small purchase cost far more over time?",
+      "title": "The Couch That Cost Twice as Much",
+      "question": "How does a 1,000 dollar couch end up costing about 2,000?",
+      "hook": "Imagine you buy a thousand-dollar couch and pay for two.",
+      "angle": "Tell one buyer paying only the minimum each month. Show a split comparison: the couch on day one and the same couch years later with the pile of interest stacked beside it. Use clear illustrative numbers labelled as an example, not advice.",
+      "why_care": "It shows how time quietly multiplies a price.",
+      "payoff": "By the last payment, the couch had been sat on for years and paid for twice.",
+      "visual_moments": [
+        "Split screen: one couch, two price tags, one in dollars, one in years",
+        "Calendar pages flying while the coin pile beside the couch grows",
+        "The buyer finally pays the last coin, and the couch has a sagging dent"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Hidden Money Mechanics",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "before_after",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "research_basis": "evergreen (illustrative maths; label numbers as an example)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 4,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T11:03+05:30"
     }
   ]
 }
