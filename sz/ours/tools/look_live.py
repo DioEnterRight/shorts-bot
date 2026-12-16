@@ -27,8 +27,26 @@ FILMS = [("syrup", "heist", "the thieves who drained Quebec's maple syrup reserv
          ("microwave", "invention", "the engineer whose chocolate bar melted in his pocket beside a radar tube, and the oven that came out of it"),
          ("tea-bag", "invention", "the tea merchant who sent samples in little silk bags, and the customers who dropped the whole bag into the pot")]
 
+FACTS = {   # what the sources agree on (read 16 Dec 2026): the writer tells only these as fact, the judge checks the script against them
+    "syrup": (["Quebec's maple syrup reserve stood in a rented warehouse in Saint-Louis-de-Blandford, Canada, in 2011 and 2012", "the syrup was kept in white metal barrels of about 270 kilos, stacked high and inspected once a year",
+               "the thieves rented another part of the same warehouse, so they came and went without notice", "they drained the syrup out of the barrels over months, then filled barrels with water or left them empty",
+               "the syrup was sold on to buyers who did not know where it came from", "in July 2012 an inspector climbed a stack of barrels and nearly fell: a barrel he expected to be heavy was empty",
+               "nearly 3,000 tonnes were gone, 9,571 barrels, worth about 18 million Canadian dollars", "police arrested 17 men in December 2012"], ["The Canadian Encyclopedia", "Wikipedia: Great Canadian Maple Syrup Heist"]),
+    "world-cup": (["in March 1966 the World Cup trophy was shown at a stamp exhibition in Westminster Central Hall, London", "it was stolen from the public display on 20 March 1966", "a week later, on 27 March 1966, David Corbett walked his dog Pickles in south London",
+                   "the dog sniffed at a garden hedge; there lay a parcel wrapped in newspaper, and the trophy was inside", "England hosted the World Cup that summer", "the dog got a silver medal from the National Canine Defence League"], ["Wikipedia: 1966 theft of the Jules Rimet Trophy", "history.co.uk: Pickles the dog"]),
+    "koepenick": (["on 16 October 1906 the shoemaker Wilhelm Voigt, just out of prison some months before, dressed as a Prussian captain", "he stopped a group of soldiers in the street and they obeyed the uniform", "he took them to the town hall of Koepenick near Berlin and had the mayor arrested",
+                   "he took the money of the town treasury: 4,002 marks and 37 pfennigs", "he ordered the soldiers to keep holding the town hall, walked to the railway station and left by train", "he was caught soon after, went to prison, was pardoned by the Kaiser and became a folk hero"],
+                  ["berlin.de: Hauptmanngeschichte", "Wikipedia: Wilhelm Voigt"]),
+    "microwave": (["Percy Spencer was a radar engineer at the company Raytheon in the United States, in 1945", "standing near a running magnetron, the tube that makes radar waves, he found the candy bar in his pocket melted", "he tested an egg next; it burst its shell",
+                   "Raytheon filed a patent for cooking with microwaves in October 1945", "the first oven, the Radarange of 1947, was nearly six feet tall, weighed about 750 pounds and was cooled with water", "Spencer got a bonus of two dollars for it"], ["history.com: microwave oven invention", "Lemelson-MIT: Percy Spencer"]),
+    "tea-bag": (["the tea merchant Thomas Sullivan of New York sent tea samples to customers in June 1908", "to save money he put a few pinches of loose leaves in small silk pouches", "the customers were meant to pour the leaves into the pot; they dropped the whole pouch into hot water",
+                 "customers asked for more tea in bags, and Sullivan began to sell it so", "the story is told everywhere but thinly documented, and other people had patents for tea bags before him", "tea bags were made in masses only from the First World War on"], ["Smithsonian Magazine: Who Invented the Tea Bag", "Guinness World Records: First teabags"]),
+}
+
 TASK = """Write the script of a true story for a 45 second Short: {topic}.
-Niche: {niche}. Answer with ONE JSON object, no other text:
+FACTS (the sources say these; tell nothing else as a fact, nothing stronger, and let no two sentences contradict each other):
+- {facts}
+Niche: {niche}. "models" lists every vehicle, special machine and story building the sentences show: {{"what", "kind", "traction", "year", "region", "module": "build"}}. Answer with ONE JSON object, no other text:
 {{"lang": "en", "niche": "{niche}", "mood": [one to three moods], "lines": [{{"id": "l1", "text": "...", "shows": ["..."]}} ... exactly 12 lines, l1 to l12],
  "plant": {{"line": "l4", "object": "<a thing named in l4's shows>"}}, "twist": "<line id>", "payoff": {{"line": "<l10 to l12>", "object": "<the same thing>"}}, "models": [...],
  "scene": {{"cast": ["<first person>", "<second person>"], "prop": "<prop>", "lines": ["...", "...", "...", "..."]}}}}
@@ -85,16 +103,17 @@ def main(out: Path, old: Path | None = None) -> int:
     common.DATA = out / "data"          # the token ledger of a test run stays out of data/
     common.DATA.mkdir(exist_ok=True)
     R, done = rules(), []
-    before = {r["slug"]: r["script"] for r in json.loads(old.read_text(encoding="utf-8"))} if old else {}
+    recs = {r["slug"]: r for r in json.loads(old.read_text(encoding="utf-8"))} if old else {}
+    before = {k: r["script"] for k, r in recs.items()}
     for slug, niche, topic in FILMS:
         brain._FREE["budget"] = None    # one video's call budget per film
-        task = TASK.format(topic=topic, niche=niche, cast=", ".join(CAST), props=", ".join(PROPS))
+        task = TASK.format(topic=topic, niche=niche, facts="\n- ".join(FACTS[slug][0]), cast=", ".join(CAST), props=", ".join(PROPS))
         rec: dict = {"slug": slug, "niche": niche, "topic": topic, "rounds": 0, "findings": ["no answer"], "script": None}
         ask = task
         for rnd in range(director.MAX_ROUNDS_FREE + 1):
             if rnd == 0 and slug in before:          # a recorded script: kept as it is, or sent back with what is still wrong in it
                 s = before[slug]
-                bad = findings(s, out / "episodes" / slug, R)
+                bad = findings(s, out / "episodes" / slug, R) + list(recs[slug].get("judge") or [])      # "judge" = what the director's judge wants changed
                 rec.update(findings=bad, script=s, writer="recorded")
                 print(f"{slug} recorded: {len(bad)} findings", *bad[:6], sep="\n  ", flush=True)
                 if not bad:
@@ -112,7 +131,12 @@ def main(out: Path, old: Path | None = None) -> int:
             if not bad:
                 break
             ask = fix(task, s, bad)
-        if rec["script"] and not rec["findings"]:
+        if rec["script"]:
+            rec["script"].update(facts=FACTS[slug][0], sources=FACTS[slug][1])
+        if recs.get(slug, {}).get("judge") and recs[slug].get("plan"):      # a script sent back by the judge keeps its filmed key scene and its look
+            rec["script"]["scene"], rec["plan"] = before[slug]["scene"], recs[slug]["plan"]
+            look.remember(slug, rec["plan"], None, "free")
+        elif rec["script"] and not rec["findings"]:
             plan = look.plan_look(rec["script"], slug, None, "free", choose=director._free_only)
             rec["plan"] = plan
             look.remember(slug, plan, None, "free")

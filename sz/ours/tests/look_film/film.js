@@ -10,12 +10,12 @@ import * as A from './cast/acting.js';
 import { CAST } from './cast/costumes.js';
 import * as ST from './lib/staging.js';
 import * as LOOK from './lib/look.js';
-import { handover, crateY, BEATS } from './lib/handover.js';
+import { handover, crateY, CRATES, BEATS } from './lib/handover.js';
 
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
 const mesh = (g, m, name, y = 0) => { const q = new THREE.Mesh(g, m); q.name = name; q.position.y = y; q.castShadow = q.receiveShadow = true; return q; };
-const crate = (name, col, dark, h = .62) => { const g = new THREE.Group(); g.name = name; g.add(mesh(new THREE.BoxGeometry(.5, h, .5).translate(0, h / 2, 0), mat(col), name));
-  for (const y of [.1, h - .1]) g.add(mesh(new THREE.BoxGeometry(.52, .05, .52), mat(dark), name, y)); return g; };
+const crate = (name, col, dark, h = .62) => { const g = new THREE.Group(); g.name = name; g.add(mesh(new THREE.BoxGeometry(.4, h, .38).translate(0, h / 2, 0), mat(col), name));
+  for (const y of [.1, h - .1]) g.add(mesh(new THREE.BoxGeometry(.42, .05, .4), mat(dark), name, y)); return g; };
 // props whose origin is the top of their handle (the grip). handle = half a ring a fist closes round
 // and, where the body lies lower, two posts that stand on it (foot = the height they reach)
 const bail = (r, y, col, foot) => { const m = mat(col, { metalness: .5, roughness: .5 }), h = mesh(new THREE.TorusGeometry(r, .009, 8, 22, Math.PI), m, 'handle', y);
@@ -29,7 +29,7 @@ const PROPS = {
     g.children[2].position.z = .1; return g; },
   async basket() { const g = new THREE.Group(), w = mat('#b98a4c', { roughness: .95 }), d = mat('#8c6431', { roughness: .95 });
     for (let i = 0; i < 6; i++) g.add(mesh(new THREE.TorusGeometry(.105 + .006 * i, .014, 8, 28).rotateX(Math.PI / 2), i % 2 ? w : d, 'basket', -.37 + .034 * i)); g.add(mesh(new THREE.CylinderGeometry(.105, .1, .02, 24), d, 'basket', -.376));
-    for (const [x, z, c] of [[0, .03, '#c23b2a'], [.05, -.04, '#d9a21f'], [-.05, -.03, '#b7352a'], [-.02, .06, '#d0622a']]) g.add(mesh(new THREE.SphereGeometry(.036, 14, 10), mat(c, { roughness: .4 }), 'basket', -.185).translateX(x).translateZ(z)); g.add(bail(.135, -.144, '#8c6431', -.21)); return g; },
+    g.add(bail(.135, -.144, '#8c6431', -.21)); return g; },
   async kettle() { const g = new THREE.Group(), c = mat('#b5652e', { metalness: .75, roughness: .3 });
     g.add(mesh(new THREE.SphereGeometry(.125, 28, 18).scale(1, .78, 1), c, 'kettle', -.29), mesh(new THREE.CylinderGeometry(.045, .055, .03, 20), c, 'kettle', -.19), mesh(new THREE.SphereGeometry(.014, 12, 8), mat('#2a1d16'), 'kettle', -.168), mesh(new THREE.CylinderGeometry(.1, .1, .012, 24), c, 'kettle', -.385));
     const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); const turn = new THREE.Group(); turn.name = 'kettle'; sp.position.x = .135; turn.add(sp); turn.rotation.y = -1; g.add(turn, bail(.11, -.119, '#2a1d16', -.26)); return g; },      // the spout is off the line between the two people: a hand comes from there
@@ -42,10 +42,11 @@ export async function build(ctx) {
   const [ca, cb] = sc.cast || ['hero', 'fireman'], civ = sc.civil ? (await import('./cast/costumes_civil.js')) : {}, pickC = k => CAST[k] || (civ.CIVIL || civ.default || {})[k];
   const a = R6.make(ctx, pickC(ca)), b = R6.make(ctx, pickC(cb));
   const c1 = crate('crate 1', '#8a5a32', '#5e3a1c', crateY(a.G)), c2 = crate('crate 2', '#7b4f2b', '#54341a', crateY(b.G)), m = mir ? -1 : 1;
-  c1.position.copy(W.at(.6, 0, -.55 * m)); c2.position.copy(W.at(.8, 0, .3 * m)); for (const c of [c1, c2]) { c.rotation.y = -W.yaw; ctx.scene.add(c); }
+  [c1, c2].forEach((c, i) => c.position.copy(W.at(CRATES[i][0], 0, CRATES[i][1] * m))); for (const c of [c1, c2]) { c.rotation.y = -W.yaw; ctx.scene.add(c); }
   const made = await PROPS[sc.prop || 'lamp'](ctx), prop = new THREE.Group(); prop.add(made); if ((sc.prop || 'lamp') !== 'lamp') made.rotation.y = Math.PI / 2;   // the bail runs from A to B, so two fists fit side by side on it
   prop.name = NAME[sc.prop || 'lamp']; ctx.scene.add(prop); ctx.scene.updateMatrixWorld(true);
-  const H = handover(ctx, W, { a, b, prop, mirror: mir }), B = LOOK.body(P), beats = Object.values(BEATS);
+  const B = LOOK.body(P), H = handover(ctx, W, { a, b, prop, mirror: mir, idle: B.idle }),
+    beats = Object.values(BEATS);
   const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
   const camAt = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
   const FT = focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }]]);

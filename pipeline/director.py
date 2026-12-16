@@ -533,9 +533,10 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
     doubt = [f for f in hands if f["kind"] == "doubt"]
     if free_work and not strict:   # Claude judging free work: the strict questions on top of its own, doubt = reject
         ans = model.get("answers") or {}
-        unsure = [q for i, q in enumerate(QUESTIONS_FREE, 1) if str(ans.get(f"w{i}", "")).strip().lower() not in ("yes", "no")]
+        qs = model.get("_questions") or QUESTIONS_FREE
+        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() not in ("yes", "no")]
         extra += [{"kind": "judge:no", "what": q, "where": "judge (free work)", "fix": "fix what the question names"}
-                  for i, q in enumerate(QUESTIONS_FREE, 1) if str(ans.get(f"w{i}", "")).strip().lower() == "no"]
+                  for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() == "no"]
         if unsure or doubt:
             extra.append({"kind": "doubt", "what": f"free-model work: judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)", "where": "judge",
                           "fix": "doubt = reject for free-model work: make the problem visible or remove it"})
@@ -619,6 +620,22 @@ QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no o
 ]
 
 
+QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / unsure rule on what can be read (asked the picture questions, every free script was "unsure" = reject)
+    "Does the first sentence open on one odd thing a viewer can see, without a year, \"In\", \"Did you know\" or a question, and without giving the twist away?",
+    "Is STORY.plant's object named or shown in its line in the first third, and is the same object in STORY.payoff's line?",
+    "Does the twist come after the middle and before the payoff, with at most one sentence after the payoff line?",
+    "Does every sentence say something its \"shows\" list can prove on screen?",
+    "Do all sentences agree with each other (no cause, amount, object or order that another sentence contradicts)?",
+    "Is every claim in the script covered by STORY.facts, with nothing invented and nothing stated stronger than the facts say?",
+    "Does STORY.models list every vehicle, special machine and story building the sentences show, with kind, traction, year and region?",
+    "Can a viewer who hears it once retell who did what, with what, and how it ended?",
+]
+
+
+def questions_of(packet: dict) -> list[str]:
+    return QUESTIONS_SCRIPT if packet.get("step") == "script" else QUESTIONS_FREE
+
+
 GRIP_FILE = re.compile(r"^(g\d{2,})_")
 
 
@@ -645,10 +662,12 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
         room = JUDGE_BRIEF_CAP - len(fixed) - 60
         fixed += "\n\nOWNER'S-EYE CHECKLIST (sz-visual notes-checklist.md):\n" + CHECKLIST.read_text(encoding="utf-8")[: max(0, room)]
     fixed = fixed[:JUDGE_BRIEF_CAP]
-    qs = QUESTIONS_FREE if strict else packet.get("questions") or []
+    qs = questions_of(packet) if strict else packet.get("questions") or []
     grips = grips_of(packet)
     body = {k: packet.get(k) for k in ("episode", "step", "stage", "film_sha", "lines", "needs", "machine", "files", "style_refs")}
     body["grips"] = [{k: g.get(k) for k in ("id", "file", "t", "prop", "moment", "hands")} for g in grips]
+    if packet.get("story"):
+        body["story"] = packet["story"]
     if blind:   # no film name anywhere: no machine fixes, no episode, image names without their qc/<slug>/ folders
         body.pop("machine")
         body["episode"] = "film"
@@ -659,7 +678,10 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     if packet.get("work") == "free" and not strict:   # Claude judging free-model work: the strict questions too, doubt = reject
         work = ("\n\nFREE-MODEL WORK: a free model made this step, so it is judged by the stricter rules: answer each W question with yes, no or unsure "
                 "in \"answers\" as \"w1\", \"w2\" ...; any unsure, and any hand you cannot call ok, rejects the step.\n"
-                + "\n".join(f"W{i}. {q}" for i, q in enumerate(QUESTIONS_FREE, 1)))
+                + "\n".join(f"W{i}. {q}" for i, q in enumerate(questions_of(packet), 1)))
+    if packet.get("step") == "script":
+        work += ("\n\nTHIS STEP IS THE SCRIPT: no picture exists yet and none is missing. Judge the words and PACKET.story (plant, twist, payoff, models, facts); "
+                 "the pictures, hands, light and models on screen are judged at the look, rough, mid and final steps.")
     hands = ("\n\nHANDS: for EVERY grip in PACKET.grips open its crop and answer with ONE word: ok (the hand rests on the prop the way a "
              "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
              "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
@@ -776,8 +798,8 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         elif v and strict and packet.get("step") in PICTURE_STEPS and not packet.get("sight"):
             v, err = None, "no sight check on a picture step: the free judge may not judge it blind"
         if v:
+            v["_questions"] = questions_of(packet)
             if strict:
-                v["_questions"] = QUESTIONS_FREE
                 m2 = machine_verdict(packet["ev"], strict=True) if packet.get("ev") else dict(machine, strict=True)
             else:
                 m2 = machine
@@ -1069,6 +1091,8 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
               "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"][:40]}, "ev": ev}
     if ev.get("work") == "free":
         packet["work"] = "free"
+    if step == "script" and isinstance(j, dict):      # the judge read only the sentences: plant, payoff and models always looked "not declared"
+        packet["story"] = dict({k: j.get(k) for k in ("niche", "mood", "plant", "twist", "payoff", "facts", "sources")}, models=(j.get("models") or []) + (j.get("models_needed") or []))
     if missing:
         packet["missing"] = missing
     return dress(packet, qc_dir(ep) / f"judge_{step}")

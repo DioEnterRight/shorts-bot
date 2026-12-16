@@ -46,7 +46,7 @@ export const PLACES = {
   desert_pass: { maxD: 8.5, mark: [0, 0], yaw: yawOf(-.22, .97), async build(ctx, st) { const b = await (await import('../sets/desert_cave.js')).build(ctx), { SKY_OF } = await import('../sets/desert_cave_layout.js'), O = b.group.position;
     const fl = await (await import('../sets/desert_flora.js')).build(ctx, { cave: b, origin: O.toArray() }), S = await (await import('../world/skies.js')).build(ctx, { preset: SKY_OF[st], backdrop: true, center: [O.x, O.z] });
     ctx.setState(st, false, true); S.set(SKY_OF[st]); S.bake(st); b.fitShadow(0, 0); return { o: O.toArray(), update: t => { b.update(t); fl.update(t); S.update && S.update(t); } }; } },
-  town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.1), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
+  town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.32), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
     ctx.setState(st, false, true); sky.set(ctx.L.STATES[st].skyPreset || 'gold'); ctx.setShadow({ cx: 8, cz: 4, half: 30, dist: 160 }); return { o: [0, 0, 0], update: () => {} }; } },
 };
 // a room smaller than the move: the wall behind the camera is taken away, as on a film stage: every triangle of the set on the camera's side of the plane goes (its shadow with it), only the ceiling
@@ -120,14 +120,19 @@ const GEST = {
   nod: (S, k, o) => A.over(S, A.nod(o.u, { n: 2, amp: .34 })),
   arms_up: (S, k, o) => A.over(S, A.armsUp(o.u)),
   // a reaction comes up slowly and is held to the end of the film: at its own pace the hands flew 1.2 m in a tenth of a second, and on the way back they brushed the crate
-  cheer: (S, k, o) => A.react(S, 'cheer', o.u * .9, 0),
+  cheer: (S, k, o) => A.react(S, 'cheer', o.u * .9, 0),      // seen from the side, its near arm crosses the face: only where the person faces the camera
+  belly: (S, k, o) => A.over(S, A.laugh(o.t, { k, hz: 2.2, belly: true })),
   gasp: (S, k, o) => A.react(S, 'gasp', o.u * .4, 0),
   none: S => S,
 };
+// where a free hand rests (motion.idle): an arm that is seen, never a glove under the hem
+const IDLE = { hip: { chest: [-.02, .21, -.42], kind: 'fist', palmB: [-.3, -1, 0], poleB: [-.35, 1, .1] }, pocket: { chest: [.13, .13, -.5], kind: 'pocket', poleB: [-.6, 1, -.2] },
+  lapel: { chest: [.25, .05, -.14], kind: 'fist', palmB: [-1, 0, 0], poleB: [-.4, .9, -.5] } };
 export function body(P) {
   const M = P.motion.p, faces = {};
   for (const r of ['a', 'b']) faces[r] = R6.exprTrack(((M.face || {})[r] || [[0, 'calm']]).map(([t, e]) => [t, e, .25]), r === 'a' ? 1 : 2);
   return {
+    idle: IDLE[M.idle || 'hip'],
     base(role, S, t, k = 1) { const w = 2 * Math.PI * (M.rate ?? .4), ph = role === 'a' ? 0 : 1.7, sw = M.sway ?? 0, c = lerp(.972, (M.crouch ?? .972) * (1 - (M.bounce || 0) * (.5 - .5 * Math.cos(w * t + ph))), k);   // k = how much of the posture (0 = upright)
      
       return { ...S, crouch: c, lean: (S.lean || 0) + (M.lean || 0) * k + .35 * sw * Math.sin(w * .5 * t + ph), roll: (S.roll || 0) + .5 * sw * Math.sin(w * .5 * t + ph * 2), head: { ...(S.head || {}), yaw: ((S.head || {}).yaw || 0) + (M.head || 0) * Math.sin(w * .7 * t + ph * 3), pitch: ((S.head || {}).pitch || 0) + (M.chin || 0) } }; },

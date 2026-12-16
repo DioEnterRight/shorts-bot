@@ -302,7 +302,11 @@
      "pacing": "slow_burn"
     }
    ]
-  }
+  },
+  "judge": [
+   "tell the method clearly from the FACTS: the thieves rented another part of the same warehouse, drained the barrels there, and filled barrels with water or left them empty; cut \"without a single alarm\" and \"across the border\"",
+   "the logic contradicts itself: water keeping the weight exact (l6) and a light barrel (l10): make one clear cause explain why the barrel is light (it was left empty) so all sentences agree"
+  ]
  },
  {
   "slug": "world-cup",
@@ -589,7 +593,13 @@
      "pacing": "quick_start"
     }
    ]
-  }
+  },
+  "judge": [
+   "the planted object must be the one in the payoff line: plant the trophy, find the trophy",
+   "at most one short sentence after the payoff",
+   "no invented person or place: name the stamp exhibition in London, the dog Pickles, the parcel in newspaper under the hedge, from the FACTS",
+   "the script runs short: about 172 to 185 words"
+  ]
  },
  {
   "slug": "koepenick",
@@ -894,7 +904,12 @@
      "pacing": "hold_then_go"
     }
    ]
-  }
+  },
+  "judge": [
+   "the payoff (scrap papers in the cash box) is invented: the fake captain really took 4,002 marks and left by train; tell that",
+   "every claim from the FACTS only",
+   "the planted object must be in the payoff line too"
+  ]
  },
  {
   "slug": "microwave",
@@ -1201,7 +1216,11 @@
      "pacing": "steady"
     }
    ]
-  }
+  },
+  "judge": [
+   "the laughing boss and the popcorn bag are invented: use the FACTS (the candy bar melts, the egg bursts, the first oven was nearly six feet tall and weighed about 750 pounds, the bonus was two dollars)",
+   "the planted object must be in the payoff line too"
+  ]
  },
  {
   "slug": "tea-bag",
@@ -1475,6 +1494,11 @@
      "pacing": "steady"
     }
    ]
-  }
+  },
+  "judge": [
+   "the hook gives the whole twist away: open on the odd thing only",
+   "the twist (the customers drop the whole pouch into hot water) belongs in line 7 to 10",
+   "\"the first time anyone ever brewed\" is false: other people had patents before him; nothing stronger than the FACTS"
+  ]
  }
 ]
