@@ -3,7 +3,8 @@
 #   bash sz/ours/sound/zonos_setup.sh [dir = models/zonos3]     -> <dir>/bin/zonos3-cli, <dir>/gguf/...   (Linux; needs git, cmake, g++, cargo, curl)
 # Pinned commit and file hashes. Only the stock voices' shipped speaker embeddings are fetched: no speaker encoder, so nothing here can clone a voice.
 set -euo pipefail
-DIR=$(realpath -m "${1:-$(dirname "$0")/../../../models/zonos3}")
+HERE=$(cd "$(dirname "$0")" && pwd)
+DIR=$(realpath -m "${1:-$HERE/../../../models/zonos3}")
 COMMIT=77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
 HF=https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/main/gguf
 mkdir -p "$DIR/bin" "$DIR/gguf/voices"
@@ -21,5 +22,5 @@ get() { [ -s "$DIR/gguf/$2" ] || { curl -fsSL --retry 8 --retry-all-errors -o "$
 for f in backbone-ptq.gguf zac-keep2.gguf steer.gguf; do get "$f" "$f"; done
 VOICES="English/Cillian_en-Irish_M_1 English/Jett_en-energetic_M_1 English/Rupert_en-British_M_1 English/Thaddeus_en-announcervoice_M_1 English/Wyatt_en-American_M_1"
 for v in $VOICES; do get "voices/$v.embedding.npy" "voices/$(basename "$v" | cut -d_ -f1).npy"; done
-[ -f "$(dirname "$0")/zonos.sha256" ] && (cd "$DIR/gguf" && sha256sum -c --quiet "$(realpath "$(dirname "$0")/zonos.sha256")")
+(cd "$DIR/gguf" && sha256sum -c --quiet "$HERE/zonos.sha256")
 "$DIR/bin/zonos3-cli" 2>&1 | head -2 || true
