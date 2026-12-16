@@ -251,7 +251,9 @@ async function renderPass(frames, tag = '') {
     if (Date.now() > deadline - 90_000) { shard.stopped = `deadline before frame ${f}`; break; }
     if (o && f === 0) { await kill(o.browser); o = null; }   // frame 0 has no frame before it: always the load frame of a fresh page
     if (!o) {
-      o = await open('render', loadAt(f) / FPS);   // see loadAt; frame 0 is always the load frame itself
+      const op = open('render', loadAt(f) / FPS); op.catch(() => {});   // see loadAt; frame 0 is always the load frame itself
+      o = await Promise.race([op, laneClosed]);
+      if (o === 'lane') { o = null; shard.stopped = `lane: ${laneStop} (page load)`; break; }   // the browser ends with the process
       const rend = await o.tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
       shard.glsl = await o.tab.evaluate(() => window.__SZGLSL || null);
       shard.renderer = rend; shard.chrome_version = await o.browser.version();
@@ -261,7 +263,9 @@ async function renderPass(frames, tag = '') {
       loaded = loadAt(f); fresh0 = f === 0;
     }
     if (f > 0 && loaded < f - 1) {
-      const r_s = await replay(o.tab, loaded + 1, f - 2);
+      const rp = Promise.resolve(replay(o.tab, loaded + 1, f - 2)); rp.catch(() => {});
+      const r_s = await Promise.race([rp, laneClosed]);   // minutes long late in a film: the slot must not wait for it
+      if (r_s === 'lane') { shard.stopped = `lane: ${laneStop} (replay before frame ${f})`; await kill(o.browser); o = null; break; }
       if (r_s) shard.loads.push({ replay: `${loaded + 1}-${f - 2}`, s: +r_s.toFixed(1), tag });
     } else if (loaded > f - 1 && f > 0 && opt.load !== 'prev') { await kill(o.browser); o = null; k--; continue; }   // going back: a fresh page
     const a = Date.now();
