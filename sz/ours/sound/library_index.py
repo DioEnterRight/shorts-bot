@@ -26,12 +26,13 @@ from pipeline.sz_loud import SR, blocks, load, lufs
 from pipeline.sz_sound import INDEX, LIB, hit_offset
 
 LONGEST = 100.0
+SIGNATURE = "inventory/coin.wav"        # the channel's own sound on every end card: the end of this title
 
 
 def store(src: Path, dst: Path, a: float, b: float, gain: float, rate: str) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(src), "-af", f"volume={gain:.2f}dB", "-ar", str(SR), "-c:a", "libopus", "-b:a", rate,
-                    "-map_metadata", "-1", str(dst)], check=True)
+                    "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", str(dst)], check=True)
 
 
 def sounding(x: np.ndarray, floor: float = 45) -> tuple[float, float]:
@@ -123,6 +124,8 @@ def main(src: Path) -> int:
         else:
             row["peak"] = round(int(np.argmax(np.abs(y).max(1))) / SR, 4)
         out["music" if music else "sfx"][name] = row
+        if r["title"].endswith(SIGNATURE):
+            out["signature"] = name
         doc.append(f"| {row['file']} | {r['title']} | {r['author']} | {r['licence'].split(' (')[0]} | {r['source_page']} | {r['sha256'][:16]} | {row['sha256'][:16]} |")
         print(name, row["seconds"], row.get("bpm", row.get("peak")), len(row.get("hits", [])), flush=True)
     INDEX.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
