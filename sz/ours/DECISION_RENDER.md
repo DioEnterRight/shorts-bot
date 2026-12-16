@@ -245,3 +245,14 @@ allowed) or a faster rasteriser can cut it; the one on offer draws a different s
 - **A frame depends on the frames before it.** A shard that loads the page just before its first frame draws ghost shadows of
   figures that were never posed. Shards now load at the film's start and replay the skipped frames undrawn. The Modal GPU
   final has the same fault (its processes also start mid-film), so it is no reference for shadows until that is fixed.
+
+## Addendum: prompt 1e3 (15-16 Dec 2026)
+
+- **The sky was one function.** The engine's noise is `fract(sin(x) * 43758.5)`, which turns the last bits of `sin` into another
+  random pattern. With SwiftShader's own sine in every shader (`sz/ours/ci/glsl_sin.js`) lavapipe draws SwiftShader's clouds and
+  reflections. On a local PC 18 of 18 FULL frames spread over golden-spike pass without a sky mask (worst SSIM 0.9941, worst p99 7
+  of 255), and a blind judge calls the skies the same. The port costs no time.
+- **Posting comes first.** The kit farm and the Segment Zero renders share a cap of 8 of the account's 20 slots, and a Segment
+  Zero shard gives its slot back when the farm starts or another job waits. Every matrix in a workflow needs a cap (tested).
+- **2 heavy videos a day: still no on this account.** About 58 slot-hours a day are free beside the kit farm: 1 heavy video on
+  lavapipe (56 h), none on SwiftShader (235 h). A second account with its own 20 slots has 432: 7 on lavapipe, 1 on SwiftShader.

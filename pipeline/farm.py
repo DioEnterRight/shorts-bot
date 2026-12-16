@@ -103,28 +103,6 @@ def _cancel(tag):
         log(f"farm: cancelled render run {rid}")
 
 
-def queue_cap(repo=None):
-    """the render queue cap for this farm (pipeline/github_render.py): the account's render cap minus the SZ render jobs
-    running now, so the kit farm and the SZ renders together never take the slots Post, Make and the tickers need"""
-    from .github_render import render_cap
-    repo = repo or os.environ.get("GITHUB_REPOSITORY", "DioEnterRight/shorts-bot")
-    q = '[.workflow_runs[] | select(.name | startswith("SZ render"))] | length'
-    res = run(["gh", "api", f"repos/{repo}/actions/runs?status=in_progress&per_page=100", "--jq", q], capture=True, check=False)
-    try:
-        live_runs = int((res.stdout or "0").strip() or 0)
-    except ValueError:
-        live_runs = 0
-    live = 0
-    if live_runs:
-        q2 = '[.workflow_runs[] | select(.name | startswith("SZ render")) | .id] | .[]'
-        ids = run(["gh", "api", f"repos/{repo}/actions/runs?status=in_progress&per_page=100", "--jq", q2], capture=True, check=False)
-        for rid in (ids.stdout or "").split():
-            j = run(["gh", "api", f"repos/{repo}/actions/runs/{rid}/jobs?per_page=100", "--jq",
-                     '[.jobs[] | select(.status == "in_progress")] | length'], capture=True, check=False)
-            live += int((j.stdout or "0").strip() or 0) if (j.stdout or "").strip().isdigit() else 0
-    return render_cap(live)
-
-
 def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4):
     """render composition comp of video vid across `chunks` GitHub jobs -> out (silent mp4, same as studio.render).
     renderer blender: every job draws its frames with Blender at `samples` samples per pixel (blender_render.py)"""
@@ -186,8 +164,6 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
                 f"renderer={renderer}",
                 "-f",
                 f"samples={samples}",
-                "-f",
-                f"max_parallel={queue_cap()}",
             ]
         )
         want = {f"chunk_{i}.mp4" for i in range(len(ranges))}

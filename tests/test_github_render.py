@@ -1,14 +1,55 @@
 import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
 
 from pipeline import github_render as gr
 
 
-def test_render_cap_never_all_slots_and_at_most_15():
-    assert gr.render_cap(0) == min(15, 20 - gr.NONRENDER_PEAK)
-    assert gr.render_cap(0, nonrender_peak=2) == 15            # never above 15
-    assert gr.render_cap(5) == gr.render_cap(0) - 5            # the kit farm's live jobs come off the cap
-    assert gr.render_cap(99) == 1                               # a render always moves
-    assert gr.render_cap(0) + gr.NONRENDER_PEAK <= gr.TOTAL_SLOTS
+def test_kit_farm_and_sz_renders_share_one_cap():
+    """the cap is a number in two workflows: the same one, and it leaves Post, Make and the tickers the 12 slots that
+    proof/2026-12-15_github1e3/lane_sim2.txt says they need"""
+    wf = Path(__file__).parents[1] / ".github/workflows"
+    farm = yaml.safe_load((wf / "render-chunks.yml").read_text(encoding="utf-8"))["jobs"]["chunk"]["strategy"]["max-parallel"]
+    assert farm == gr.RENDER_CAP == 8 and gr.TOTAL_SLOTS - gr.RENDER_CAP >= 12
+    sz = yaml.safe_load((wf / "sz-render.yml").read_text(encoding="utf-8"))
+    assert sz["concurrency"]["group"] == "sz-render"            # one SZ render at a time, or two would add up past the cap
+    t = {"renders": [{"label": "l", "film": "f", "arm": "lavapipe"}], "max_parallel": 15}
+    assert gr.plan(t, {"f": [6] * 30})["max_parallel"] == gr.RENDER_CAP   # a ticket cannot ask for more
+
+
+def test_every_matrix_job_has_a_cap():
+    """15 Dec 2026: one 24-job matrix without max-parallel held every free slot and a post waited over 20 minutes for a runner"""
+    for f in sorted((Path(__file__).parents[1] / ".github/workflows").glob("*.yml")):
+        for name, job in yaml.safe_load(f.read_text(encoding="utf-8"))["jobs"].items():
+            st = job.get("strategy") or {}
+            if "matrix" in st:
+                cap = st.get("max-parallel")
+                assert cap, f"{f.name} job {name}: a matrix needs max-parallel (at most {gr.RENDER_CAP})"
+                assert not isinstance(cap, int) or cap <= gr.RENDER_CAP, f"{f.name} job {name}: max-parallel {cap} > {gr.RENDER_CAP}"
+
+
+def lane(runs, rank=0):
+    js = ("import { verdict } from %s; console.log(JSON.stringify(verdict(JSON.parse(process.argv[1]), Date.parse('2026-12-15T12:00:00Z'), %d)))"
+          % (json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri()), rank))
+    r = subprocess.run(["node", "--input-type=module", "-e", js, json.dumps(runs)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_sz_shards_give_way_to_the_kit_farm_and_to_waiting_jobs():
+    def run(name, status, at):
+        return {"name": name, "status": status, "created_at": f"2026-12-15T{at}Z"}
+    assert lane([run("SZ render ticket", "in_progress", "11:00:00"), run("Make video", "in_progress", "11:00:00")]) is None
+    assert "kit farm" in lane([run("Render chunks render-v-1", "in_progress", "11:59:59")], rank=7)   # every shard, at once
+    post = [run("Post video", "queued", "11:59:15")]            # 45 s in the queue
+    assert "Post video" in lane(post) and lane(post, rank=1) is None   # one shard first; the next only if it still waits
+    assert lane([run("Post video", "queued", "11:59:45")]) is None     # a normal start takes a few seconds
+    assert lane([run("SZ render x", "queued", "11:50:00")]) is None    # renders never make room for renders
+    assert lane([{"name": "Post video", "status": "queued", "created_at": "2026-12-07T19:18:42Z"}]) is None   # a run GitHub lost
 
 
 def test_shard_budget_fits_job_on_slowest_cpu():
@@ -40,12 +81,28 @@ def shard(arm="lavapipe", chrome="158.0.8127.88", mesa="26.2.4", label="lvp"):
             "engine": "1.2.0", "host": {"mesa": mesa, "cpu": "AMD EPYC 7763"}}
 
 
-def test_cache_key_depends_on_renderer_not_cpu():
-    a, b = shard(), shard()
-    b["host"]["cpu"] = "Intel Xeon 8573C"
-    assert gr.renderer_fp(a)[0] == gr.renderer_fp(b)[0]
+def test_cache_key_depends_on_renderer_and_cpu_brand():
+    a, b, c = shard(), shard(), shard()
+    b["host"]["cpu"], c["host"]["cpu"] = "Intel(R) Xeon(R) 6975P-C", "AMD EPYC 9V74 80-Core Processor"
+    assert gr.renderer_fp(a)[0] != gr.renderer_fp(b)[0]         # AMD and Intel pictures differ (0 of 315 equal in 1e2)
+    assert gr.renderer_fp(a)[0] == gr.renderer_fp(c)[0]         # two AMD models do not (109 of 109 equal)
     assert gr.renderer_fp(a)[0] != gr.renderer_fp(shard(mesa="26.3.0"))[0]
     assert gr.renderer_fp(a)[0] != gr.renderer_fp(shard(chrome="159.0.1.1"))[0]
+    assert gr.renderer_fp(a)[0] != gr.renderer_fp({**shard(), "glsl": "swsin-1"})[0]
+
+
+def test_plan_reuses_one_cpu_brand_only():
+    amd, intel = shard(), shard()
+    intel["host"]["cpu"] = "Intel(R) Xeon(R) 6975P-C"
+
+    def rows(fs):
+        return [{"frame": f, "key": f"k{f}", "raw_sha": "r", "jpg_sha": "j", "noreuse": []} for f in fs]
+    idx = gr.build_index([("szf-1-a-00", amd, rows(range(0, 4))), ("szf-1-a-01", intel, rows(range(4, 10)))])
+    census = {"f": [{"frame": f, "key": f"k{f}", "noreuse": []} for f in range(10)]}
+    t = {"renders": [{"label": "l", "film": "f", "arm": "lavapipe", "cache": True,
+                      "rfp": {"amd": gr.renderer_fp(amd)[0], "intel": gr.renderer_fp(intel)[0]}}]}
+    p = gr.plan(t, {"f": [6] * 10}, index=idx, census=census)
+    assert sorted(p["reuse"]["l"]["reuse"]) == [4, 5, 6, 7, 8, 9]   # Intel has more frames; the AMD ones are drawn again
 
 
 def test_index_skips_noreuse_and_plan_reuses_with_spot_checks():
@@ -103,6 +160,9 @@ def test_assemble_coverage_spot_and_video(tmp_path):
     assert cov["have"] == 4 and cov["missing"] == "" and cov["reused"] == 2 and cov["rendered"] == 2
     assert cov["cache_ok"] and cov["spot"][0]["raw_equal"]
     assert calls and "libx264" in calls[0][0]
+    (sp / "manifest.jsonl").write_text(json.dumps({"frame": 0, "key": "k0", "raw_sha": "rX", "jpg_sha": "jX", "cpu": "Intel y"}) + "\n")
+    cov = gr.assemble(plan_doc, [d, sp], {"szf-1-hook-00": src}, tmp_path / "out3", {"final": 4}, runner=lambda *a, **k: None)["final"]
+    assert not cov["cache_ok"] and cov["spot_byte_compared"] == 0   # the redraw landed on the other brand: not proven = fail
     res = gr.assemble(plan_doc, [d], {}, tmp_path / "out2", {"final": 4}, runner=lambda *a, **k: calls.append(a))
     assert res["final"]["missing"] == "0-1"                     # a lost cache source = missing frames, no video
 
@@ -111,33 +171,6 @@ def test_single_shard_for_bake_off_arms():
     t = {"renders": [{"label": "bo", "film": "f", "arm": "warp", "frames": "0-1,121-124,209-213", "single": True}]}
     p = gr.plan(t, {"f": [6] * 300})
     assert len(p["shards"]) == 1 and p["shards"][0]["frames"] == "0-1,121-124,209-213" and p["shards"][0]["runs_on"] == "windows-2025"
-
-
-def test_kit_farm_takes_the_render_queue_cap_minus_live_sz_jobs(monkeypatch):
-    from types import SimpleNamespace
-
-    from pipeline import farm
-    answers = iter(["1", "4242", "3"])   # one SZ render run in progress, 3 of its jobs running
-    monkeypatch.setattr(farm, "run", lambda *a, **k: SimpleNamespace(stdout=next(answers)))
-    assert farm.queue_cap("o/r") == gr.render_cap(3)
-    monkeypatch.setattr(farm, "run", lambda *a, **k: SimpleNamespace(stdout="0"))
-    assert farm.queue_cap("o/r") == gr.render_cap(0)
-
-
-def test_live_render_jobs_counts_jobs_of_render_runs_by_run_name(monkeypatch):
-    import json as _j
-    from types import SimpleNamespace
-    runs = {"in_progress": [{"id": 1, "name": "Render chunks render-v-x-video-blender"}, {"id": 2, "name": "Post video"},
-                            {"id": 3, "name": "SZ render ticket"}], "queued": []}
-    jobs = {1: [{"status": "in_progress"}] * 12, 2: [{"status": "in_progress"}], 3: [{"status": "in_progress"}] * 4}
-
-    def fake(cmd, **k):
-        p = cmd[2]
-        if "/jobs" in p:
-            return SimpleNamespace(returncode=0, stdout=_j.dumps({"jobs": jobs[int(p.split("/runs/")[1].split("/")[0])]}))
-        return SimpleNamespace(returncode=0, stdout=_j.dumps({"workflow_runs": runs[p.split("status=")[1].split("&")[0]]}))
-    assert gr.live_render_jobs("o/r", exclude_run=3, runner=fake) == 12
-    assert gr.live_render_jobs("o/r", runner=fake) == 16
 
 
 def test_index_uses_the_runs_census_keys_not_render_keys(tmp_path):
@@ -212,3 +245,14 @@ def test_frames_of_another_history_rule_are_never_reused(tmp_path):
     assert len(idx) == 1 and "lavapipe" in rfps
     assert gr.fetch_index("o/r", tmp_path / "old", runner=fake(None)) == ({}, {})   # a shard stored before the rule
     assert gr.fetch_index("o/r", tmp_path / "prev", runner=fake("prev")) == ({}, {})
+
+
+def test_jump_needs_one_job_without_the_cache():
+    """the run without a gap and its mid-film restarts must be one job, or there is nothing to compare with"""
+    r = {"label": "h", "film": "f", "arm": "lavapipe", "frames": "0-99", "jump": "64-90", "single": True}
+    counts = {"f": [6] * 100}
+    sh = gr.plan({"renders": [r]}, counts)["shards"]
+    assert len(sh) == 1 and sh[0]["jump"] == "64-90"
+    for bad in ({"single": False}, {"cache": True}):
+        with pytest.raises(ValueError, match="jump"):
+            gr.plan({"renders": [{**r, **bad}]}, counts)

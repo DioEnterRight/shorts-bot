@@ -7,14 +7,13 @@ Windows WARP, macOS Metal and arm64 arms for the bake-off), planned here and run
   up to 6x a light one; runner CPUs differ up to 1.73x), never by frame count; one renderer per shard and per shot (a
   shard never mixes renderers; a render names one renderer for the whole film) -> frame cache: frames whose scene key +
   renderer fingerprint are already stored (an earlier render, the hook, a run cut by the 6 h limit) are reused, a random
-  share of them is rendered again and must match byte for byte -> one capped render queue: at most RENDER_CAP render jobs
-  at once across the kit render farm and these renders, so Post, Make and the tickers always find free slots.
+  share of them is rendered again and must match byte for byte -> at most RENDER_CAP render jobs at once; shards give way to
+  the kit farm and to any waiting job (sz/ours/ci/lane.mjs), so Post, Make and the tickers always find free slots.
 
 Every frame is a pure function of its time (RULES 10) given the frame drawn before it: puppet cards keep 2D-canvas state
 from the frame before (sz/ours/ci/film_render.mjs), so each shard draws one lead-in frame first.
 
   python -m pipeline.github_render plan --ticket t.json --counts dir --index idx.json --out plan.json
-  python -m pipeline.github_render cap [--live N]          # the render queue cap now
   python -m pipeline.github_render slots                   # live jobs per repo of the account (needs gh)
 """
 
@@ -25,6 +24,7 @@ import math
 import random
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,12 +33,12 @@ FINAL_Q = "s=2&mb=6&mbmax=32&sh=.7"   # owner: final settings stay FULL, never r
 ACCOUNT_REPOS = ("DioEnterRight/shorts-bot", "DioEnterRight/FlatFrameDocs", "DioEnterRight/roblox-stories-bot",
                  "DioEnterRight/Couple-reels")
 TOTAL_SLOTS = 20                      # GitHub Free: 20 concurrent jobs per account (5 of them macOS)
-HARD_MAX = 15                         # owner: the render queue never takes more than 15
-# Slots kept free for non-render jobs (tickers, Make, Post, Checks, Couple-reels): the 99th percentile of their
-# concurrent count per minute over all four repos on 13 Dec (proof/2026-12-14_github1e2/slots_budget.txt; the burst
-# maximum was 16). The first value, 9, missed Couple-reels: with a cap of 11 the account filled up and Post waited
-# up to 12 min with no other render running (slots_split.txt).
-NONRENDER_PEAK = 12
+# Render slots, kit farm and SZ renders together (prompt 1e3). Replaying two days of real Post / Make / ticker jobs of all four
+# repos beside this many always-busy render slots gives no wait over 2 min at 8, some at 9 (proof/2026-12-15_github1e3/
+# lane_sim2.txt; it counts PR checks once, the on-time ticker, and Couple-reels' morning burst at 3 jobs: at its real 10 jobs
+# 7 of 821 jobs wait, up to 6 min, once a day around 08:50 UTC). At 6 the farm can no longer make 10 videos a day
+# (supply2.txt). render-chunks.yml has the same number; while the farm runs, SZ shards stop (sz/ours/ci/lane.mjs).
+RENDER_CAP = 8
 JOB_H = 6.0                           # GitHub: a job ends after 6 h
 JOB_PLAN_H = 5.5                      # plan a shard to end inside this (set-up, artifact upload and margin after it)
 SETUP_S = 600                         # per shard: checkout, Chrome + Mesa install, workspace, page load + lead-in frame
@@ -51,7 +51,7 @@ SLOWEST_CPU = {"swiftshader": 1.435, "lavapipe": 1.38}
 FINGERPRINT_S = 10.0                  # [A] per frame, until the runner measurement replaces it
 SPOT_SHARE = 0.03                     # share of reused frames rendered again and compared byte for byte (>= 2)
 ARMS = {   # renderer -> runner label (one renderer per shard; the bake-off adds the other arms)
-    "lavapipe": "ubuntu-latest", "swiftshader": "ubuntu-latest", "lavapipe-arm64": "ubuntu-24.04-arm",
+    "lavapipe": "ubuntu-26.04", "swiftshader": "ubuntu-26.04", "lavapipe-arm64": "ubuntu-24.04-arm",
     "swiftshader-arm64": "ubuntu-24.04-arm", "warp": "windows-2025", "metal": "macos-15",
 }
 
@@ -59,13 +59,6 @@ ARMS = {   # renderer -> runner label (one renderer per shard; the bake-off adds
 def backend_of(arm):
     """film_render.mjs --backend for a bake-off arm ('lavapipe-arm64' -> 'lavapipe')"""
     return arm.split("-")[0]
-
-
-def render_cap(live_other_renders=0, nonrender_peak=NONRENDER_PEAK, hard_max=HARD_MAX, total=TOTAL_SLOTS):
-    """max render jobs this render may run at once: the queue's cap (never all 20 slots, never above 15) minus the
-    render jobs already running (the kit farm or another SZ render); at least 1 so a render always moves"""
-    cap = min(hard_max, total - nonrender_peak)
-    return max(1, cap - max(0, live_other_renders))
 
 
 def shard_budget(arm, job_h=JOB_PLAN_H, setup_s=SETUP_S, fingerprint_s=FINGERPRINT_S, mean_n=10.6, target_h=None):
@@ -116,11 +109,13 @@ HISTORY = "replay-1"
 
 def renderer_fp(shard_json):
     """the renderer part of a frame's cache key: what decides the pixels besides the scene (backend, Chrome build,
-    Mesa build, WebGL renderer string, engine version); the runner CPU is logged, not keyed (lavapipe is byte-identical
-    within a CPU vendor and within 6/255 across vendors, 1e run 49183508363; SwiftShader is identical across CPUs)"""
+    Mesa build, WebGL renderer string, engine version, our shader patch, CPU brand). The brand and not the model: in 1e2's
+    runs lavapipe frames were byte-equal between AMD models (109 of 109 pairs, EPYC 7763 / 9V74) and between Intel models
+    (9 of 9, 8573C / 6975P-C), never between AMD and Intel (0 of 315)"""
     h = shard_json.get("host", {})
     parts = {"backend": shard_json.get("backend"), "chrome": shard_json.get("chrome_version"), "mesa": h.get("mesa"),
-             "renderer": shard_json.get("renderer"), "engine": shard_json.get("engine"), "history": shard_json.get("history")}
+             "renderer": shard_json.get("renderer"), "engine": shard_json.get("engine"), "history": shard_json.get("history"),
+             "glsl": shard_json.get("glsl"), "cpu": vendor(h.get("cpu"))}
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16], parts
 
 
@@ -192,7 +187,7 @@ def plan_reuse(census_rows, index, rfp, spot_share=SPOT_SHARE, seed=0):
     return reuse, sorted(render), spot
 
 
-def plan(ticket, counts_by_film, index=None, census=None, live_other_renders=0):
+def plan(ticket, counts_by_film, index=None, census=None):
     """ticket {renders: [{label, film, arm, frames ('all' | '0-89,...'), q, target_h, cache}], max_parallel} ->
     {shards: [...], max_parallel, reuse: {label: {...}}}"""
     shards, reuse_out = [], {}
@@ -204,21 +199,25 @@ def plan(ticket, counts_by_film, index=None, census=None, live_other_renders=0):
         todo, spot = fs, []
         if r.get("cache") and index is not None and census is not None and r.get("rfp"):
             rows = [x for x in census[r["film"]] if x["frame"] in set(fs)]
-            reuse, todo, spot = plan_reuse(rows, index, r["rfp"], seed=r.get("seed", 0))
+            fps = r["rfp"] if isinstance(r["rfp"], dict) else {"": r["rfp"]}   # {CPU brand: fingerprint}: one brand per film,
+            brand = max(sorted(fps), key=lambda b: len(plan_reuse(rows, index, fps[b])[0]))   # the one with the most frames
+            reuse, todo, spot = plan_reuse(rows, index, fps[brand], seed=r.get("seed", 0))
             reuse_out[r["label"]] = {"reuse": reuse, "spot": spot}
         budget = r.get("budget") or shard_budget(r["arm"], target_h=r.get("target_h"))
+        if r.get("jump") and not (r.get("single") and not r.get("cache")):
+            raise ValueError(f"{r['label']}: jump needs single (the run without a gap and the restarts are one job) and no cache")
         groups = [sorted(todo)] if r.get("single") and todo else plan_shards(todo, counts, budget)   # single: one job (bake-off arms)
         for i, sh in enumerate(groups):
             shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
-                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")),
+                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")), "jump": r.get("jump", ""),
                            "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or [], "nofp": bool(r.get("nofp"))})
         if spot:
             shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(spot),
                            "n": sum(counts[f] for f in spot), "q": r.get("q", FINAL_Q), "repeat": False,
                            "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "nofp": False, "spot": True})
-    maxp = min(int(ticket.get("max_parallel", HARD_MAX)), render_cap(live_other_renders))
+    maxp = min(int(ticket.get("max_parallel", RENDER_CAP)), RENDER_CAP)
     return {"shards": shards, "max_parallel": max(1, maxp), "reuse": reuse_out}
 
 
@@ -230,17 +229,6 @@ def gh_json(args, runner=subprocess.run):
 
 
 RENDER_WORKFLOWS = ("Render chunks", "SZ render")
-
-
-def live_render_jobs(repo, exclude_run=None, runner=subprocess.run):
-    """render jobs (kit farm, SZ renders) running or queued now in one repo, this run excluded"""
-    n = 0
-    for status in ("in_progress", "queued"):
-        for run in gh_json(["api", f"repos/{repo}/actions/runs?status={status}&per_page=100"], runner)["workflow_runs"]:
-            if run["name"].startswith(RENDER_WORKFLOWS) and str(run["id"]) != str(exclude_run):
-                jobs = gh_json(["api", f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100"], runner)["jobs"]
-                n += sum(1 for j in jobs if j["status"] in ("in_progress", "queued"))
-    return n
 
 
 def live_jobs(repos=ACCOUNT_REPOS, runner=subprocess.run):
@@ -277,7 +265,7 @@ def read_shard_dir(d):
 
 
 def fetch_index(repo, workdir, runner=subprocess.run):
-    """every stored shard manifest of the repo (artifacts named szm-<run>-<shard>) -> (index, {arm: rfp}); the
+    """every stored shard manifest of the repo (artifacts named szm-<run>-<shard>) -> (index, {arm: {CPU brand: rfp}}); the
     matching frames live in the artifact of the same name with szf- (frames are downloaded only when reused)"""
     import zipfile
     workdir = Path(workdir)
@@ -318,7 +306,7 @@ def fetch_index(repo, workdir, runner=subprocess.run):
         if shard.get("history") != HISTORY:
             continue   # drawn without the film's history (or under an older rule): wrong shadows possible, never reused
         manifests.append(("szf-" + a["name"][4:], shard, rows))
-        rfps[shard.get("arm")] = renderer_fp(shard)[0]
+        rfps.setdefault(shard.get("arm"), {})[vendor(shard.get("host", {}).get("cpu"))] = renderer_fp(shard)[0]
     return build_index(manifests, census), rfps
 
 
@@ -367,8 +355,11 @@ def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.
         missing = [f for f in range(n_frames[label]) if f not in have]
         cov = {"label": label, "frames": n_frames[label], "have": len(have), "missing": ranges(missing),
                "rendered": sum(1 for v in have.values() if "reused_from" not in v), "reused": sum(1 for v in have.values() if "reused_from" in v),
-               "spot": checks, "cache_ok": all(c["raw_equal"] for c in checks if c["same_cpu_vendor"]),
-               "spot_byte_compared": sum(1 for c in checks if c["same_cpu_vendor"])}
+               "brands": dict(Counter(vendor(v.get("cpu")) for v in have.values())),
+               "spot": checks, "spot_byte_compared": sum(1 for c in checks if c["same_cpu_vendor"])}
+        # reused frames count only once at least one was redrawn on the cached brand and came out byte-equal. No such redraw
+        # (the spot job landed on the other brand) = not proven = the run fails; re-run the spot job
+        cov["cache_ok"] = all(c["raw_equal"] for c in checks if c["same_cpu_vendor"]) and (not reuse or cov["spot_byte_compared"] > 0)
         (out / label / "coverage.json").write_text(json.dumps(cov, indent=1), encoding="utf-8")
         (out / label / "fingerprints.json").write_text(json.dumps(fps, indent=1), encoding="utf-8")
         (out / label / "manifest.json").write_text(json.dumps([have[f] for f in sorted(have)], indent=0), encoding="utf-8")
@@ -387,14 +378,8 @@ def main(argv=None):
     p.add_argument("--counts", required=True, help="dir with <film>.json census or count files")
     p.add_argument("--index", help="frame-cache index JSON (key -> entry)")
     p.add_argument("--rfp", help="renderer fingerprint per arm JSON {arm: fp}")
-    p.add_argument("--live-renders", type=int, default=0)
     p.add_argument("--out", required=True)
-    c = sub.add_parser("cap")
-    c.add_argument("--live", type=int, default=0)
     sub.add_parser("slots")
-    lr = sub.add_parser("live-renders")
-    lr.add_argument("--repo", required=True)
-    lr.add_argument("--exclude-run")
     i = sub.add_parser("index")
     i.add_argument("--repo", required=True)
     i.add_argument("--work", required=True)
@@ -427,15 +412,6 @@ def main(argv=None):
                   f"spot {sum(c['raw_equal'] for c in v['spot'])}/{len(v['spot'])} byte-equal "
                   f"({v['spot_byte_compared']} on the same CPU vendor)")
         return 0 if all(not v["missing"] and v["cache_ok"] for v in res.values()) else 1
-    if a.cmd == "cap":
-        print(render_cap(a.live))
-        return 0
-    if a.cmd == "live-renders":
-        try:
-            print(live_render_jobs(a.repo, a.exclude_run))
-        except RuntimeError:
-            print(0)
-        return 0
     if a.cmd == "slots":
         print(json.dumps(live_jobs(), indent=1))
         return 0
@@ -450,7 +426,7 @@ def main(argv=None):
     rfps = json.loads(Path(a.rfp).read_text(encoding="utf-8")) if a.rfp and Path(a.rfp).exists() else {}
     for r in ticket["renders"]:
         r.setdefault("rfp", rfps.get(r["arm"]))
-    out = plan(ticket, counts, index=index, census=census, live_other_renders=a.live_renders)
+    out = plan(ticket, counts, index=index, census=census)
     Path(a.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"plan: {len(out['shards'])} shards, max-parallel {out['max_parallel']}; " + "; ".join(
         f"{k}: reuse {len(v['reuse'])}, spot {len(v['spot'])}" for k, v in out["reuse"].items()))

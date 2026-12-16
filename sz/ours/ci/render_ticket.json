@@ -1,6 +1,56 @@
 {
- "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "empty: nothing to render. Last use: 1e2 frame-cache proof, step A run 49541078508, step B run 49560681254 (27 frames reused, 9 drawn; all 27 byte-equal to a fresh uncached draw on the same CPU vendor).",
- "max_parallel": 11,
- "renders": []
+ "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), jump ('64-90,109-117': draw these ranges again, each from a fresh page, and compare with the run without a gap), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
+ "purpose": "1e3 proof: the whole golden-spike film on lavapipe with SwiftShader's sine (picture check, cache step A) and mid-film starts on both renderers (criteria: proof/2026-12-15_github1e3/pass_criteria.md).",
+ "max_parallel": 8,
+ "renders": [
+  {
+   "label": "h1",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "frames": "0-117",
+   "q": "s=.25&mb=6&mbmax=32&sh=.7",
+   "jump": "64-90,109-117",
+   "single": true,
+   "mask": false
+  },
+  {
+   "label": "h2",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "0-117",
+   "q": "s=.25&mb=6&mbmax=32&sh=.7",
+   "jump": "64-90,109-117",
+   "single": true,
+   "mask": false
+  },
+  {
+   "label": "h3",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "60-90",
+   "q": "s=2&mb=6&mbmax=32&sh=.7",
+   "jump": "64-90",
+   "single": true,
+   "mask": false
+  },
+  {
+   "label": "h4",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "frames": "109-112",
+   "q": "s=2&mb=6&mbmax=32&sh=.7",
+   "jump": "111-112",
+   "single": true,
+   "mask": false
+  },
+  {
+   "label": "film",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "all",
+   "q": "s=2&mb=6&mbmax=32&sh=.7",
+   "cache": true,
+   "target_h": 2.0
+  }
+ ]
 }
