@@ -48,6 +48,12 @@ LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
 def index(path: Path | None = None) -> dict:
     """The library; without a path also the Mixkit list (sz/ours/sound/mixkit.json): those files are not in git (their licence: use in films, no sharing of the raw file)."""
     d = json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
+    if path is None:
+        # Measurements belong to the exact recording, even if a title is reused.
+        scores = json.loads((OURS / "music_texture.json").read_text(encoding="utf-8"))
+        for row in d["music"].values():
+            if row.get("sha256") in scores:
+                row["sound"] = scores[row["sha256"]]
     if path is None and MIXKIT.exists():
         m = json.loads(MIXKIT.read_text(encoding="utf-8"))
         d["music"], d["sfx"] = d["music"] | m["music"], d["sfx"] | m["sfx"]
@@ -247,11 +253,11 @@ def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, 
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
     for tid, m in sorted(idx["music"].items()):
-        if tid in tried or noisy(m):
+        if tid in used or tid in tried or noisy(m):
             continue
         fit = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"])
         s = fit + (1 if hi else -2) * ("indian" in m["tags"])
-        rows.append((not fit, tid in used, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
+        rows.append((not fit, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
     return [t for *_, t in sorted(rows)][:n]
 
 
@@ -316,7 +322,7 @@ class Picker:
 def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], seed: str) -> list[dict]:
     """A first event list from the words alone; the film's maker corrects it against the picture. An ambience under every place, a sound on each word
     that names a thing with a sound, weight under the hook's blow, a riser in the twist hole, small foley where nothing else sounds."""
-    pick, words, sp, ev = Picker(idx, last, seed), tl["words"], spans(tl), []
+    pick, words, ev = Picker(idx, last, seed), tl["words"], []
     end, at = film_end(tl), lambda e: words[e["i"]]["t0"] + e["dt"]
 
     def add(i, dt, sfx, level, kind, what, **more):
@@ -558,11 +564,7 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
     add("loudness", L["lufs"][0] <= il <= L["lufs"][1], round(il, 2), "-14 LUFS within .5", "run the mix again")
     add("true peak", tp <= L["true_peak"], round(tp, 2), f"<= {L['true_peak']} dBTP", "lower the limiter's ceiling")
     dead = blocks(sfx, .4, .1) < 10 ** ((lufs(vo) - 45) / 10)
-    run = best = 0
-    for d in dead:
-        run = run + 1 if d else 0
-        best = max(best, run)
-    gap = best * .1 + .3 if best else 0.0
+    gap = ambience_gap(dead)
     add("ambience everywhere", any(c["event"].startswith("ambience") for c in cues) and gap <= L["bed_gap_s"], f"longest dead stretch {gap:.1f} s", f"<= {L['bed_gap_s']} s", "add a bed (event \"ambience: ...\") under the dead stretch")
     if stage != "rough":
         mine = [c for c in cues if c["t"] <= dur]
@@ -613,6 +615,16 @@ def clear_voice(tl: dict, voice: np.ndarray, out: np.ndarray) -> tuple[float, fl
             got[ln] = float(stoi(voice[t0:t1].mean(1), out[t0:t1].mean(1), SR, extended=True))
     worst = min(got, key=got.get)
     return float(np.mean(list(got.values()))), got[worst], worst
+
+
+def ambience_gap(dead) -> float:
+    """Duration of the longest quiet run of 400 ms windows at 100 ms hops."""
+    run = best = 0
+    for quiet in dead:
+        run = run + 1 if quiet else 0
+        best = max(best, run)
+    # Count deciseconds before converting to avoid rounding 0.6 above the limit.
+    return (best + 3) / 10 if best else 0.0
 
 
 def hit_offset(x: np.ndarray, t: float, reach: float = .3) -> float | None:

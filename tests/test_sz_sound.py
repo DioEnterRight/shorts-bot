@@ -119,17 +119,26 @@ def test_a_hit_is_found_where_it_is():
 
 # ── the plan: variety ──
 def test_ten_films_in_a_row_never_share_a_track(lib, tmp_path):
-    idx = lib[1]
-    last, seen = [], []
+    # Each film can now use several tracks. Give each mood enough distinct
+    # choices for the entire rest window, without changing the shared fixture.
+    idx = dict(lib[1])
+    idx["music"] = {f"{tid}_{i}": m for tid, m in idx["music"].items() for i in range(12)}
+    last = []
     for k in range(12):
         ep = episode(tmp_path, f"film{k}")
         p = sz_sound.plan(ep, idx=idx, last=last)
         ev = json.loads((ep / "audio" / "events.json").read_text(encoding="utf-8"))
+        recent = {t for film in last[-10:] for t in film["tracks"]}
+        assert p["music"]["id"] in p["tracks"]
+        assert recent.isdisjoint(p["tracks"])
         last = sz_sound.remember(ep.name, p, ev)
-        seen.append(p["music"]["id"])
-    for k in range(len(seen)):
-        assert len(set(seen[max(0, k - 10): k + 1])) == len(seen[max(0, k - 10): k + 1]), seen
     assert last[0]["sfx"] != last[1]["sfx"]                       # the effects turn over too
+
+
+def test_exhausted_music_does_not_reuse_a_recent_scene(lib):
+    idx = lib[1]
+    last = [{"music": "t00", "tracks": list(idx["music"])}]
+    assert sz_sound.shortlist({"lang": "en"}, "seed", last, idx, want=["tense"]) == []
 
 
 def test_the_mood_and_the_language_choose_the_shortlist(lib):
@@ -163,7 +172,9 @@ def test_the_track_is_cut_to_the_story(film):
     w = tl["words"]
     tw = next(x for x in w if x["line"] == "l5")
     assert mp["downbeat_t"] == w[mp["key_word"]]["t0"] and mp["twist_hole"][0] <= tw["t0"] and mp["twist_hole"][1] - mp["twist_hole"][0] >= 1.399
-    assert mp["final_hit_t"] == w[-1]["t1"] and abs(mp["part_b_from"] + (mp["final_hit_t"] - mp["twist_hole"][1]) - 80.0) < .01
+    final = mp["parts"][-1]
+    assert mp["final_hit_t"] == w[-1]["t1"] and final["hit"] == 80.0
+    assert abs(final["from"] + (mp["final_hit_t"] - final["t0"]) - final["hit"]) < .01
 
 
 def test_short_word_stems_do_not_match_other_words():
@@ -212,9 +223,13 @@ def test_each_check_catches_its_fault(lib, tmp_path):
     bad["sfx"][hit["sfx"]]["peak"] += .06                        # the file's peak is not where the index says
     assert "on the word" in run(index=bad)
     assert "hole under the twist" in run(mus=dict(mp, twist_hole=[mp["twist_hole"][0], mp["twist_hole"][0] + .3]))
-    assert "last hit on the last word" in run(mus=dict(mp, final_hit_track_t=mp["final_hit_track_t"] + .22, part_b_from=mp["part_b_from"] + .22))
+    shifted = json.loads(json.dumps(mp))
+    shifted["parts"][-1]["from"] += .22
+    assert "last hit on the last word" in run(mus=shifted)
     assert "clear voice" in run([dict(e, db=e["db"] + 30) if e["event"].startswith("ambience") else e for e in good])
-    assert "downbeat on the key word" in run(mus=dict(mp, music_start=mp["music_start"] + .13))
+    early = json.loads(json.dumps(mp))
+    early["parts"][0]["from"] += .13
+    assert "downbeat on the key word" in run(mus=early)
 
 
 def test_the_report_asks_for_a_fix_the_director_can_give(film):
@@ -332,3 +347,18 @@ def test_a_line_that_loses_its_words_never_ships(monkeypatch):
         sz_voice.speak_zonos(["In 1963, a gang stopped a mail train with a glove and a battery."], {"rate": 17.0, "takes": 3}, "en",
                              ear=lambda x, lang: [(0, .5, w) for w in "a gang stopped".split()])
     assert rates == [17.0, 16.0, 15.0]
+
+
+def test_ambience_gap_at_the_exact_limit():
+    assert sz_sound.ambience_gap([False]) == 0
+    assert sz_sound.ambience_gap([True, True, False, True, True, True]) == .6
+    assert sz_sound.ambience_gap([True] * 4) == .7
+
+
+def test_track_measurements_are_used_before_the_mix():
+    idx = sz_sound.index()
+    local = [m for m in idx["music"].values() if "url" not in m]
+    assert local and all("sound" in m for m in local)
+    assert any(sz_sound.noisy(m) for m in local)
+    choices = sz_sound.shortlist({"lang": "hi"}, "test", [], idx, n=len(idx["music"]), want=["calm"])
+    assert choices and all(not sz_sound.noisy(idx["music"][t]) for t in choices)
