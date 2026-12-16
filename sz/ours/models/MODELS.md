@@ -81,8 +81,8 @@ in Blender and exported as GLB only (never rendered there); everything here was 
   edge-on, its near leg runs up over the front of the fist); carry it 0.40 m out from the chest (`A.hold({ at })`), or a wide
   prop goes into the holder's body; at a hand-to-hand pass the taker grips the bail's shoulder, not the apex next to the giver's
   fist; set it down inside the support's edge and lift the open hand straight off, never drop it to rest beside the prop.
-- The director's hand words promote a judge's note to blocking. On a model's pass (step `model`) only a note that points at a
-  grip crop or the fixture's timeline counts: a turntable note about a "hand lamp" is the model's name, not a hand.
+- The judge decides each finding: a real fault blocks, a note does not, whatever words it uses (owner, 16 Dec). Every grip crop still gets one
+  word, and only "ok" passes.
 
 ## 5. Honesty (from the owner's file)
 

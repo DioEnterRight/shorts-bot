@@ -111,12 +111,11 @@ def test_the_saved_builds_carry_their_proof():
         assert mid not in director.facts()
 
 
-def test_a_model_note_blocks_only_when_it_points_at_a_grip_crop():
-    still = {"severity": "note", "time": "turntable, all angles", "what": "the brass bezel is not in the facts", "fix": "check a photo of a BR hand lamp"}
-    crop = {"severity": "note", "time": "2.80 s", "what": "at the handover the two fists overlap on the bail", "fix": "offset them"}
-    assert director.blocking(still) and not director.blocking(still, "model")   # "hand lamp" on the turntable stills is the model's name
-    assert director.blocking(crop, "model") and director.blocking({**crop, "time": "g02"}, "model")   # a hands note on a grip crop still blocks
-    assert not director.blocking({**crop, "what": "the label stands off the canvas", "fix": "lay it flat"}, "model")
+def test_a_note_never_blocks_and_everything_else_does():
+    for what in ("the brass bezel of the hand lamp is not in the facts", "at the handover the two fists overlap on the bail", "grass shows through the gap above the bogie"):
+        note = {"severity": "note", "time": "g02", "what": what, "fix": "look again"}
+        assert not director.blocking(note) and director.blocking({**note, "severity": "blocking"}) and director.blocking({k: v for k, v in note.items() if k != "severity"}), what
+    assert director.blocking("a bare line")   # no severity at all: fail closed
 
 
 def test_spec_check_catches_a_wrong_size_and_missing_grips():
@@ -178,16 +177,6 @@ def test_the_door_test_refuses_bad_evidence_without_a_judge(tmp_path, monkeypatc
     monkeypatch.setattr(director, "judge", lambda *a, **k: pytest.fail("a judge was asked"))
     res = director.door_pass("box", stage)
     assert res["verdict"] == "fix" and kind in {x["kind"] for x in res["fixes"]}
-
-
-def test_a_hand_note_blocks_in_a_film_with_a_figure_and_not_in_one_without():
-    note = {"severity": "note", "time": "2.50", "what": "the right hand is beside the grab rail", "fix": "put the fist round the rail"}
-    assert director.blocking(note, "hands") and not director.blocking(note, "no-hands")
-    assert director.blocking({**note, "severity": "blocking"}, "no-hands")
-    for fix, blocks in (("None needed.", False), ("No change needed", False), ("None", False), ("", True), ("None needed. Make sure the grip lands on the neck.", True), ("No gap: close the fist", True)):
-        assert director.blocking({**note, "fix": fix}, "hands") is blocks, fix   # a library model: only a note that says nothing is to be changed is let go
-    assert director.blocking({**note, "severity": "blocking", "fix": "None needed."})
-    assert director.blocking({**note, "fix": "None needed."}, "rough")   # an episode's film keeps the owner's hands rule as it was
 
 
 def test_a_model_that_opens_nothing_has_no_opens_row(tmp_path, monkeypatch):
@@ -263,5 +252,3 @@ def test_the_judge_is_told_the_measured_holds():
     text = director.holds_text([{"who": "stoker", "hand": "R", "part": "handle cab1 Ra", "t0": 1.0, "t1": 1.6, "off_mm": 15}])
     assert text == "stoker's right hand on 'handle cab1 Ra' 1.00-1.60 s, palm at most 15 mm off it"
     assert director.holds_text(None) == ""
-    grip = {"kind": "grip", "what": "the fist is beside the rail", "where": "1.4 s", "fix": "Optional: hold it longer", "severity": "note"}
-    assert director.blocking(grip, "door") and director.blocking(grip, "final")   # the table informs the judge; a hand finding still blocks

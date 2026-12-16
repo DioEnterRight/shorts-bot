@@ -131,14 +131,35 @@ def test_hands_are_answered_per_grip_and_code_decides_they_block():
     assert res["verdict"] == "reject" and "doubt" in kinds(res)   # strict: an unanswered hand is doubt
 
 
-def test_a_hand_finding_is_blocking_whatever_the_judge_calls_it():
-    """The r3/r4 flip: the same hidden carrying hand was blocking in round 3 and a note in round 4."""
+def test_the_judge_decides_which_finding_blocks_not_its_words():
+    """Owner, 16 Dec: hands and grips stay on the judge's checklist and it decides each item; a word such as hand or gap in a note blocks nothing."""
     ev = load("green_rough.json")
-    note = [{"severity": "note", "time": "1.3 s", "what": "the far hand carrying the parcel is hidden behind the body", "fix": "turn the holder"}]
-    res = twice(lambda: director.judge(packet(ev), director.machine_verdict(ev), claude=answer("pass", hands=hands_ok(ev), findings=note), free=None))
-    assert res["verdict"] == "fix" and "judge:blocking" in kinds(res)
-    taste = [{"severity": "note", "time": "2 s", "what": "the apron could be a brighter white", "fix": "lighter fabric"}]
-    assert director.judge(packet(ev), director.machine_verdict(ev), claude=answer("pass", hands=hands_ok(ev), findings=taste), free=None)["verdict"] == "pass"
+    run = lambda sev, hands=None: director.judge(packet(ev), director.machine_verdict(ev), free=None, claude=answer("pass", hands=hands or hands_ok(ev), findings=[
+        {"time": "1.3 s", "what": "the far hand carrying the parcel: a gap", "fix": "turn the holder", **({"severity": sev} if sev else {})}]))
+    assert run("note")["verdict"] == "pass"
+    for sev in ("blocking", "Blocking", None, "minor"):   # a real fault, or a finding with no clear word: fails even when the judge wrote pass
+        assert run(sev)["verdict"] == "fix" and "judge:blocking" in kinds(run(sev)), sev
+    for word in ("inside", "gap", "odd", "jump", "unsure"):   # the grip crops: only ok passes, whatever else the judge says
+        assert run("note", dict(hands_ok(ev), g01=word))["verdict"] == "fix", word
+
+
+def test_open_or_broken_is_on_every_judges_checklist():
+    """Owner, 16 Dec: a see-through gap is fine where the design is really open (the meadow through a bogie frame) and a failure where a solid part is torn."""
+    d = director.packets("director")
+    for packet_name in ("judge_claude", "judge_free"):
+        text = " ".join(d[packet_name].split())
+        for words in ("OPEN OR BROKEN", "real open part of the design", "missing face", "tear", "clip"):
+            assert words in text, (packet_name, words)
+    e = next(x for x in director.library() if x["id"] == "class40")
+    for qs in (director.model_questions(e), director.door_questions(e, "rough"), director.walk_questions(e, "rough")):
+        assert sum(director.OPEN_Q in q for q in qs) == 1
+
+
+def test_a_verdict_under_another_rule_is_never_merged(monkeypatch):
+    pk = {"film_sha": "a", "step": "model", "stage": "rough"}
+    new = director.input_key(pk)
+    monkeypatch.setattr(director, "JUDGE_RULE", "older")
+    assert director.input_key(pk) != new
 
 
 def test_green_gets_named_fixes_from_its_real_checker_answer():

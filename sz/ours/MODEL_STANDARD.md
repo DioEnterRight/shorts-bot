@@ -143,8 +143,15 @@ python -m pipeline.director door <id> rough|mid|final         # the director's c
   uses (the Class 40) the **climb** with its grips. **rough** = stills at half size and the checks, **mid** = full-size stills and strips,
   **final** = the rendered films. Each stage needs the one before it, on the same model.
 - The judge sees our frames beside the pack's own closest module and answers whether ours looks as good, not only whether it works.
-- In the climb every grip crop is judged and any note about a hand blocks; the hands of the lamp and the bag are judged on the stage
+- In the climb every grip crop is judged with one word (only "ok" passes); any other finding blocks when the judge calls it a real fault, not
+  because it names a hand or a gap (owner, 16 Dec); the hands of the lamp and the bag are judged on the stage
   fixture (`model_lib.py hands`).
+- **Open or broken** (owner, 16 Dec; on the judge's checklist): a see-through gap is right only when it is a real open part of the
+  design: the background shows through it, its edges are clean, and it matches Segment Zero or the real thing (the meadow seen through
+  a bogie frame). It is a failure when a solid part has a missing face, a hole or a tear, or when something clips through it.
+- A hand that lets go drops past the hip with its back outwards; it never bends to the small of the back with the palm to the camera
+  (owner, 16 Dec). `hand_probe.mjs` gives the numbers of a hand that looks wrong: elbow and wrist bend, where the palm is and looks, and
+  its distance to the bar it holds.
 - `save` writes every part's motion, limits and source into `INDEX.json`, so a script can ask what a model can do.
 - A model is saved only with the test passed on its current file (`director.model_rows`, row `opens`). The models saved before this rule are
   not touched here: they get it when they are next rebuilt (list: `models/MODELS.md` §7).
