@@ -3729,6 +3729,24 @@
       "video_id": "20261216-144153-hi-discarded-tyres-painted-into",
       "status": "produced",
       "created": "2026-12-16T17:17+05:30"
+    },
+    {
+      "canonical_en": "Why did the US government ban the private ownership of gold in 1933?",
+      "question": "Why did the government force you to hand in your gold?",
+      "hook": "In 1933, it became a crime to own gold coins.",
+      "angle": "Focuses on the absurdity of the executive order and the physical act of surrendering the asset that was supposed to be the ultimate safe haven.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-171938-en-us-1933-gold-ban",
+      "status": "produced",
+      "created": "2026-12-16T20:15+05:30"
     }
   ],
   "backlog": [
@@ -5007,6 +5025,158 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "How did the 1907 Panic start with a single failed bank in New Jersey?",
+      "title": "The Bank Run That Broke New York",
+      "question": "How did one small bank failure crash the entire US economy?",
+      "hook": "A small bank in New Jersey failed, and New York froze.",
+      "angle": "Explains the 'contagion' effect of banking, where fear of one institution's failure causes runs on all others, even healthy ones.",
+      "why_care": "It explains the fragility of the banking system and why 'runs' are the biggest risk to money.",
+      "payoff": "The panic didn't come from bad loans; it came from bad trust.",
+      "visual_moments": [
+        "A small bank in a quiet town with a 'FAILED' sign, while people line up.",
+        "A fast-cut montage of newspapers in New York City with headlines screaming 'PANIC'.",
+        "A huge, healthy bank in NYC with a massive, snaking line of people, all holding bags of cash.",
+        "The bank vault door cracking open, but the inside is empty of gold, only paper promises."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Banking Crises",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "The Knickerbocker Trust Company failure in 1907 triggered a run on other banks. J.P. Morgan organized a pool of banks to provide liquidity, leading to the creation of the Federal Reserve in 1913.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T20:15+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 end of the gold standard change how money works?",
+      "title": "The Day Money Became Paper",
+      "question": "What happened when the US stopped backing dollars with gold?",
+      "hook": "In 1971, the US stopped backing its money with gold.",
+      "angle": "Explains the shift from commodity money to fiat money, and how this allowed for the massive inflation and debt expansion of the modern era.",
+      "why_care": "It explains why modern money can be printed infinitely and why inflation is a feature, not a bug, of the system.",
+      "payoff": "Money stopped being a promise of gold, and became a promise of trust.",
+      "visual_moments": [
+        "A bank vault full of gold bars, with a sign 'BACKED BY GOLD'.",
+        "A president (cartoon) signing a document, and the gold bars turning into paper.",
+        "A printer in a bank rapidly printing more and more paper money, the stacks growing taller.",
+        "A man trying to buy bread, but the price tag is going up every second, while his wallet is full of paper."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Money Rules",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "The Nixon Shock (1971) ended the convertibility of the US dollar to gold, transitioning the global monetary system to fiat currency. This allowed central banks to control money supply without the constraint of gold reserves.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T20:15+05:30"
+    },
+    {
+      "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
+      "title": "The Quarter That Broke the Market",
+      "question": "How did one bad earnings report crash the stock market?",
+      "hook": "One company's bad quarter started the Great Depression.",
+      "angle": "Explains the 'herding' behavior in markets, where one negative signal triggers a cascade of selling, even if the overall economy is still healthy.",
+      "why_care": "It shows how fragile market confidence is and how easily panic can spread.",
+      "payoff": "The market didn't crash because of the economy; it crashed because of fear.",
+      "visual_moments": [
+        "A newspaper with a headline 'COMPANY X REPORTS LOW PROFITS'.",
+        "A stock ticker tape rapidly changing from green to red.",
+        "A crowd of people in a stock exchange, all screaming and selling, the floor covered in papers.",
+        "A man looking at his portfolio, now worth a fraction of its value, while the economy outside is still running."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Business Crises",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "research_basis": "The 1929 crash was triggered by a combination of factors, including overvaluation, margin buying, and a loss of confidence. The 'Black Tuesday' crash on October 29, 1929, was the final trigger, but the decline had been building for months.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T20:15+05:30"
+    },
+    {
+      "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",
+      "title": "The Mortgage That Broke the World",
+      "question": "How did one bad loan crash the global economy?",
+      "hook": "One bad mortgage started the 2008 crisis.",
+      "angle": "Explains the 'securitization' of mortgages, where individual loans were bundled into complex financial products, spreading the risk (and the collapse) globally.",
+      "why_care": "It shows how financial products can obscure risk and how interconnected the global economy is.",
+      "payoff": "The loan was bad, but the system made it worse.",
+      "visual_moments": [
+        "A man signing a mortgage paper, smiling, while a bank officer looks nervous.",
+        "The mortgage paper being stuffed into a box, then the box into a truck, then the truck into a ship.",
+        "A giant financial building in a city, with a red 'RISK' sign flashing on it.",
+        "The building cracking and collapsing, with the mortgage paper flying out of the rubble."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Banking Crises",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "The 2008 financial crisis was triggered by the collapse of the US housing bubble, which was fueled by subprime mortgages. These mortgages were bundled into mortgage-backed securities (MBS) and collateralized debt obligations (CDOs), spreading the risk to investors worldwide.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-16T20:15+05:30"
     }
   ]
 }

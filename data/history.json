@@ -7373,6 +7373,32 @@
       "tag": "vid-20261216-144153-hi-discarded-tyres-painted-into",
       "status": "queued",
       "created": "2026-12-16T17:17+05:30"
+    },
+    {
+      "id": "20261216-171938-en-us-1933-gold-ban",
+      "title": "The Day America Banned Gold",
+      "topic": "US 1933 Gold Ban",
+      "canonical_en": "Why did the US government ban the private ownership of gold in 1933?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "America once made owning simple gold coins a federal crime.",
+      "duration": 61.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261216-171938-en-us-1933-gold-ban",
+      "status": "queued",
+      "created": "2026-12-16T20:15+05:30"
     }
   ],
   "version": 2,
