@@ -76,3 +76,4 @@
 {"ts": "2026-12-15T21:49:06Z", "video": "20261216-025831-en-new-coke-and-loss-aversion", "by": "claude", "asked": "mug", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
 {"ts": "2026-12-16T07:27:25Z", "video": "20261216-125513-en-why-cashiers-count-change-up", "by": "claude", "asked": "stairs", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 1"}
 {"ts": "2026-12-16T07:40:56Z", "video": "20261216-125513-en-why-cashiers-count-change-up", "by": "claude", "asked": "stairs", "then": "made/stairs", "where": "beat 6 prop 1"}
+{"ts": "2026-12-16T15:01:29Z", "video": "20261216-201758-en-the-1907-bank-panic", "by": "freellm", "asked": "dungeon/book_set", "then": "dungeon/box_stacked", "where": "beat 12 prop 2"}

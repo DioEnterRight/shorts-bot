@@ -3747,6 +3747,24 @@
       "video_id": "20261216-171938-en-us-1933-gold-ban",
       "status": "produced",
       "created": "2026-12-16T20:15+05:30"
+    },
+    {
+      "canonical_en": "How did the 1907 Panic start with a single failed bank in New Jersey?",
+      "question": "How did one small bank failure crash the entire US economy?",
+      "hook": "A small bank in New Jersey failed, and New York froze.",
+      "angle": "Explains the 'contagion' effect of banking, where fear of one institution's failure causes runs on all others, even healthy ones.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-201758-en-the-1907-bank-panic",
+      "status": "produced",
+      "created": "2026-12-16T23:10+05:30"
     }
   ],
   "backlog": [
@@ -5025,44 +5043,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "How did the 1907 Panic start with a single failed bank in New Jersey?",
-      "title": "The Bank Run That Broke New York",
-      "question": "How did one small bank failure crash the entire US economy?",
-      "hook": "A small bank in New Jersey failed, and New York froze.",
-      "angle": "Explains the 'contagion' effect of banking, where fear of one institution's failure causes runs on all others, even healthy ones.",
-      "why_care": "It explains the fragility of the banking system and why 'runs' are the biggest risk to money.",
-      "payoff": "The panic didn't come from bad loans; it came from bad trust.",
-      "visual_moments": [
-        "A small bank in a quiet town with a 'FAILED' sign, while people line up.",
-        "A fast-cut montage of newspapers in New York City with headlines screaming 'PANIC'.",
-        "A huge, healthy bank in NYC with a massive, snaking line of people, all holding bags of cash.",
-        "The bank vault door cracking open, but the inside is empty of gold, only paper promises."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Banking Crises",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_crowd",
-        "structure": "chain_reaction",
-        "hook": "countdown_tease",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "The Knickerbocker Trust Company failure in 1907 triggered a run on other banks. J.P. Morgan organized a pool of banks to provide liquidity, leading to the creation of the Federal Reserve in 1913.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-16T20:15+05:30"
     },
     {
       "canonical_en": "How did the 1971 end of the gold standard change how money works?",

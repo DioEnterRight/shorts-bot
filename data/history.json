@@ -7406,6 +7406,32 @@
       "yt_video_id": "PGkvd3DGwkU",
       "yt_state": "posted",
       "published_at": "2026-12-16T22:26+05:30"
+    },
+    {
+      "id": "20261216-201758-en-the-1907-bank-panic",
+      "title": "The Bank Run That Broke New York",
+      "topic": "The 1907 Bank Panic",
+      "canonical_en": "How did the 1907 Panic start with a single failed bank in New Jersey?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "A single closed door in New Jersey froze every bank in New York.",
+      "duration": 65.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261216-201758-en-the-1907-bank-panic",
+      "status": "queued",
+      "created": "2026-12-16T23:10+05:30"
     }
   ],
   "version": 2,
