@@ -3801,6 +3801,24 @@
       "video_id": "20261217-013731-en-the-1929-stock-market-crash",
       "status": "produced",
       "created": "2026-12-17T03:58+05:30"
+    },
+    {
+      "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",
+      "question": "How did one bad loan crash the global economy?",
+      "hook": "One bad mortgage started the 2008 crisis.",
+      "angle": "Explains the 'securitization' of mortgages, where individual loans were bundled into complex financial products, spreading the risk (and the collapse) globally.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-040036-en-the-2008-financial-crisis",
+      "status": "produced",
+      "created": "2026-12-17T04:23+05:30"
     }
   ],
   "backlog": [
@@ -5079,44 +5097,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",
-      "title": "The Mortgage That Broke the World",
-      "question": "How did one bad loan crash the global economy?",
-      "hook": "One bad mortgage started the 2008 crisis.",
-      "angle": "Explains the 'securitization' of mortgages, where individual loans were bundled into complex financial products, spreading the risk (and the collapse) globally.",
-      "why_care": "It shows how financial products can obscure risk and how interconnected the global economy is.",
-      "payoff": "The loan was bad, but the system made it worse.",
-      "visual_moments": [
-        "A man signing a mortgage paper, smiling, while a bank officer looks nervous.",
-        "The mortgage paper being stuffed into a box, then the box into a truck, then the truck into a ship.",
-        "A giant financial building in a city, with a red 'RISK' sign flashing on it.",
-        "The building cracking and collapsing, with the mortgage paper flying out of the rubble."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Banking Crises",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "follow_the_money",
-        "structure": "chain_reaction",
-        "hook": "countdown_tease",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "The 2008 financial crisis was triggered by the collapse of the US housing bubble, which was fueled by subprime mortgages. These mortgages were bundled into mortgage-backed securities (MBS) and collateralized debt obligations (CDOs), spreading the risk to investors worldwide.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-16T20:15+05:30"
     }
   ]
 }

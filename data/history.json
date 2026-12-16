@@ -7498,6 +7498,32 @@
       "tag": "vid-20261217-013731-en-the-1929-stock-market-crash",
       "status": "queued",
       "created": "2026-12-17T03:58+05:30"
+    },
+    {
+      "id": "20261217-040036-en-the-2008-financial-crisis",
+      "title": "The Mortgage That Broke the World",
+      "topic": "The 2008 Financial Crisis",
+      "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "One house in Florida broke the global economy.",
+      "duration": 62.87,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: studio: v1 still fails the checks: ['beat 1: needs at least one camera key']",
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261217-040036-en-the-2008-financial-crisis",
+      "status": "queued",
+      "created": "2026-12-17T04:23+05:30"
     }
   ],
   "version": 2,

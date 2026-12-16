@@ -83,3 +83,4 @@
 {"ts": "2026-12-16T20:32:56Z", "video": "20261217-013731-en-the-1929-stock-market-crash", "by": "freellm", "asked": "ticker_tape", "then": "made/ticker_tape", "where": "beat 8 prop 1"}
 {"ts": "2026-12-16T20:32:56Z", "video": "20261217-013731-en-the-1929-stock-market-crash", "by": "freellm", "asked": "card_bridge", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
 {"ts": "2026-12-16T20:33:03Z", "video": "20261217-013731-en-the-1929-stock-market-crash", "by": "freellm", "asked": "ticker tape", "then": "made/ticker_tape", "where": "beat 8 prop 1"}
+{"ts": "2026-12-16T22:36:29Z", "video": "20261217-040036-en-the-2008-financial-crisis", "by": "freellm", "asked": "village_house", "then": "dropped", "where": "beat 1 prop 1"}
