@@ -362,3 +362,27 @@ def test_track_measurements_are_used_before_the_mix():
     assert any(sz_sound.noisy(m) for m in local)
     choices = sz_sound.shortlist({"lang": "hi"}, "test", [], idx, n=len(idx["music"]), want=["calm"])
     assert choices and all(not sz_sound.noisy(idx["music"][t]) for t in choices)
+
+def test_scene_music_rejects_a_fourth_choice_before_mixing(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"wrong": dict(track, moods=["funny"])}
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: ["calm", "tense", "playful", "funny"])
+    with pytest.raises(ValueError, match="no track fits scene l1"):
+        sz_sound.plan(ep, idx=idx, last=[])
+    assert not (ep / "audio" / "music_plan.json").exists()
+    idx["music"]["right"] = dict(track, moods=["playful"])
+    plan = sz_sound.plan(ep, idx=idx, last=[], choose=lambda _: "2")
+    assert plan["tracks"] == ["right"] and not plan["others"]
+
+
+def test_continue_a_fitting_track_when_no_main_mood_is_available(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"a": dict(track, moods=["sly"]), "b": dict(track, moods=["tense"])}
+    moods = iter([["sly"]] + [["calm", "tense", "sly"]] * 10)
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: next(moods))
+    plan = sz_sound.plan(ep, idx=idx, last=[])
+    assert len(plan["scenes"]) >= 2 and plan["tracks"] == ["a"]

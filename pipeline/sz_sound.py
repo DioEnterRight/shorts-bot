@@ -382,8 +382,13 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
     parts, by, others = scenes(script, tl, tuple(mp["twist_hole"])), "code", []
     for p in parts:
         cands, errors, gone = [], [], {q["id"] for q in parts if "id" in q}
-        before = next((q for q in parts if "id" in q and p["moods"][0] in idx["music"][q["id"]]["moods"]), None)      # a track that also fits this scene goes on
-        for t in ([before["id"]] if before else []) + shortlist(script, ep.name, last, idx, len(idx["music"]), [*tried, *gone], p["moods"]):
+        # Match the final mix gate before offering a track to either chooser.
+        # Prefer the main mood, then continue a fitting cue over a needless cut.
+        moods = p["moods"][:3]
+        ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods)
+        fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
+        fits.sort(key=lambda t: (moods[0] not in idx["music"][t]["moods"], t not in gone))
+        for t in fits:
             m = idx["music"][t]
             try:
                 cut = cut_part(m, p, mp)
@@ -396,7 +401,8 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
             if len(cands) == 3 or t in gone:
                 break
         if not cands:
-            raise ValueError("no track of the library fits this film: " + "; ".join(errors[:3]))
+            detail = "; ".join(errors[:3]) or "no eligible track after noise, availability and rotation checks"
+            raise ValueError(f"no track fits scene {p['lines'][0]} ({', '.join(moods)}): {detail}")
         k = 0
         if choose is not None and len(cands) > 1:
             try:
