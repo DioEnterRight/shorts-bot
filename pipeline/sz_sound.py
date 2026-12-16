@@ -480,20 +480,33 @@ def hit_offset(x: np.ndarray, t: float, reach: float = .3) -> float | None:
     return (int(np.argmax(rise)) + 1) * k / SR + a / SR - t
 
 
-def words_heard(ep: Path, wav: str = "mix.wav") -> float:
-    """Is the narrator still understood? Whisper's words of the mix against Whisper's words of the voice alone."""
+def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
+    """Is the narrator still understood? Each line on its own (Whisper skips stretches of a long file): what it hears in the mix against what it hears
+    in the voice alone, or the script, letter by letter. -> (share of the letters, the worst line)"""
     import difflib
 
     import soundfile as sf
 
     from . import sz_voice
 
-    lang, got = str(script_of(ep).get("lang", "en")), []
-    end = sf.info(str(Path(ep) / "audio" / wav)).duration
+    ear, ep = ear or sz_voice.hear, Path(ep)
+    script, tl = script_of(ep), read(ep / "timeline.json")
+    tracks = []
     for name in ("vo.wav", wav):
-        x, sr = sf.read(str(Path(ep) / "audio" / name), dtype="float32", always_2d=True)
-        got.append([clean(w[2]) for w in sz_voice.hear(sz_voice.to_sr(x.mean(1)[: int(end * sr)], sr), lang)])
-    return round(difflib.SequenceMatcher(a=got[0], b=got[1], autojunk=False).ratio(), 3)
+        x, sr = sf.read(str(ep / "audio" / name), dtype="float32", always_2d=True)
+        tracks.append(sz_voice.to_sr(x.mean(1), sr))
+    same = lambda a, b: difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
+    got, n, worst = 0.0, 0, (1.0, "")
+    for ln in script["lines"]:
+        a, b = spans(tl)[ln["id"]]
+        t0, t1 = max(0.0, tl["words"][a]["t0"] - .15), tl["words"][b]["t1"] + .15
+        if t1 > len(tracks[1]) / SR + .2:
+            break               # the hook's mix ends here
+        alone, mixed = ("".join(clean(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], str(script.get("lang", "en")))) for x in tracks)
+        r = max(same(alone, mixed), same("".join(map(clean, ln["text"].split())), mixed))
+        size = len(ln["text"])
+        got, n, worst = got + r * size, n + size, min(worst, (round(r, 2), ln["id"]))
+    return round(got / max(1, n), 3), f"{worst[1]} {worst[0]}"
 
 
 def failures(rep: dict) -> list[dict]:
@@ -523,9 +536,9 @@ def main() -> int:
     f = audio / ("mix_report_hook.json" if a.hook else "mix_report.json")
     rep = mix(a.episode, a.stage, a.hook) if a.cmd == "mix" else read(f)
     if a.hear:
-        r = words_heard(a.episode, "mix_hook.wav" if a.hook else "mix.wav")
+        r, worst = words_heard(a.episode, "mix_hook.wav" if a.hook else "mix.wav")
         rep["checks"] = [c for c in rep["checks"] if c["check"] != "words heard"] + [
-            {"check": "words heard", "ok": r >= LIMITS["words_heard"], "got": r, "want": f">= {LIMITS['words_heard']}", "fix": "music or ambience down 1-2 dB"}]
+            {"check": "words heard", "ok": r >= LIMITS["words_heard"], "got": f"{r} (worst line {worst})", "want": f">= {LIMITS['words_heard']}", "fix": "music or ambience down 1-2 dB"}]
         dump(f, rep)
     for c in rep["checks"]:
         print("ok  " if c["ok"] else "FAIL", c["check"], "|", c["got"], "| wants", c["want"])

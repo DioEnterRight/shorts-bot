@@ -246,6 +246,20 @@ def test_the_gate_reads_the_mixers_checks_and_refuses_an_old_voice(film):
         (ep / "audio" / "vo.wav").write_bytes(v)
 
 
+def test_the_words_are_heard_line_by_line(film):
+    """A fake ear: it hears the line from how long the piece is, and loses half of it when the mix is too loud."""
+    ep, n = film[0], []
+
+    def ear(x, lang, lose=False):
+        n.append(len(x))
+        ws = LINES[((len(n) - 1) // 2) % len(LINES)].split()
+        return [(0, 0, w) for w in (ws[: len(ws) // 2] if lose and len(n) % 2 == 0 else ws)]
+
+    assert sz_sound.words_heard(ep, ear=ear)[0] == 1 and len(n) == 2 * len(LINES)
+    n.clear()
+    assert sz_sound.words_heard(ep, ear=lambda x, lang: ear(x, lang, True))[0] < sz_sound.LIMITS["words_heard"]
+
+
 def test_no_library_or_no_voice_never_stops_the_picture(tmp_path, monkeypatch):
     ep = episode(tmp_path)
     monkeypatch.setattr(sz_sound, "INDEX", tmp_path / "none.json")

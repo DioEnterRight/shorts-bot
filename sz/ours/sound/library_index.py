@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -78,7 +79,9 @@ def music_times(x: np.ndarray) -> dict:
 def main(src: Path) -> int:
     rows = json.loads((src / "LICENCES.json").read_text(encoding="utf-8"))
     out, doc, skipped = {"about": "Measured by sz/ours/sound/library_index.py; licences in SOUND_LICENCES.md.", "music": {}, "sfx": {}}, [], []
-    seen = set()
+    seen, count = set(), {}
+    for d in (LIB / "music", LIB / "sfx" / "sz"):
+        shutil.rmtree(d, ignore_errors=True)
     for r in sorted(rows, key=lambda r: r["file"]):
         f = src / r["file"]
         if not f.exists() or not r.get("redistribute") or "CC0" not in r["licence"]:
@@ -91,9 +94,13 @@ def main(src: Path) -> int:
         seen.add(r["sha256"])
         a, b = sounding(x)
         music = r["kind"] == "music"
-        name = re.sub(r"[^a-z0-9]+", "_", Path(r["file"]).stem.lower()).strip("_")[:48]
-        while name in out["music"] or name in out["sfx"]:
-            name += "_b"
+        if music:           # a track by its title; the gate refuses one that calls itself a loop
+            name = re.sub(r"(^|_)loop(s|able)?(?=_|$)", "", re.sub(r"[^a-z0-9]+", "_", r["title"].lower())).strip("_")[:40].strip("_")
+            while name in out["music"]:
+                name += "_b"
+        else:               # an effect by what it is: door_03
+            count[r["tags"][0]] = count.get(r["tags"][0], 0) + 1
+            name = f"{r['tags'][0]}_{count[r['tags'][0]]:02d}"
         if music:
             a = max(a, b - LONGEST)
             gain = -16 - lufs(x[int(a * SR): int(b * SR)])
@@ -102,7 +109,7 @@ def main(src: Path) -> int:
             b = min(b, a + (45 if amb else 12))
             gain = -3 - 20 * np.log10(np.abs(x[int(a * SR): int(b * SR)]).max())
         dst = (LIB / "music" if music else LIB / "sfx" / "sz") / f"{name}.opus"
-        store(f, dst, a, b, gain, "96k" if music else "80k")
+        store(f, dst, a, b, gain, "64k" if music else "80k")
         y = load(dst)
         row = {"file": dst.relative_to(LIB).as_posix(), "seconds": round(len(y) / SR, 2), "tags": r["tags"], "sha256": hashlib.sha256(dst.read_bytes()).hexdigest()}
         if music:

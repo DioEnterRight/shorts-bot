@@ -1,10 +1,11 @@
 {
- "about": "The narrators of the Segment Zero films (pipeline/sz_voice.py). gap = silence after a sentence (s). English is matched by numbers to the bakery reference; pace stays in the gate's band.",
+ "about": "The narrators of the Segment Zero films (pipeline/sz_voice.py). gap = silence after a sentence (s). English is matched by numbers to the bakery reference (American, median pitch 107 Hz, pitch spread 4.6 semitones; voice_score.py); pace stays in the gate's band.",
  "en": {
   "order": ["zonos", "edge", "kokoro"], "gap": 0.28,
-  "zonos": {"voice": "Wyatt", "rate": 17.0, "seed": 7, "takes": 3, "inner_pause": 0.2},
+  "zonos": {"voice": "Wyatt", "rate": 15.5, "seed": 7, "takes": 3, "inner_pause": 0.2,
+   "controls": {"pitch.pitch": 1.0, "pitch.pitch_range": 1.5, "delivery.conversational": 2.0}},
   "edge": {"voice": "en-US-AndrewNeural", "rate": "+18%"},
-  "kokoro": {"voice": "am_michael", "speed": 1.2}
+  "kokoro": {"voice": "am_puck", "speed": 1.15}
  },
  "hi": {
   "order": ["gemini", "edge", "kokoro"], "gap": 0.3,

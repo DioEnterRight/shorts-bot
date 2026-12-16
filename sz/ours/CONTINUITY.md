@@ -15,7 +15,7 @@ the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PAC
 | animatic | `film.js` with `subjects(t)`, `contacts(t)`, `cuts`, `staging`; built with `lib/staging.js` | staging check, proofs, one camera, framecheck, camcheck, holes, lookcheck, independent checker | `… review --for animatic` then `… --upto animatic` |
 | hook | `out/hook.mp4` in final quality (`render_hook.sh`), `audio/mix_hook.wav` | **Gate B** (+ hook lock stills) | `bash sz/ours/tools/render_hook.sh <slug> <s>`, `… review --for hook`, `… --upto hook` |
 | full film | refused unless the animatic stage passed for the **current** `film.js` (the whole film is re-checked after every change) and Gate B's hook is unchanged | `--assert gate-b` (built into `render_chunks.sh`; the Modal path in PR #89 must call it too) | `bash sz/ours/tools/render_chunks.sh <slug>` |
-| sound | `audio/music_plan.json` (a real track cut to the story), `audio/events.json`, `audio/mix.wav` | loudness, density, plan | `… --stage sound` (built into `finish_episode.py`) |
+| sound | `audio/music_plan.json` (a real track cut to the story), `audio/events.json`, `audio/mix.wav` | loudness, density, plan, the mixer's own report (music 13-15 LU under the voice, effects in the hook, hits on their words, no file twice, words heard) | `python -m pipeline.sz_voice <ep>`, `python -m pipeline.sz_sound plan <ep>` then `mix <ep> --hear`, then `… --stage sound` (built into `finish_episode.py`) |
 | final | `out/final.mp4` | **Gate C**: format, −14 LUFS, no dark stretch, no glitch, hook unchanged, checker incl. mute test | built into `finish_episode.py` |
 | publish | `out/thumb.png`, `UPLOAD.md` filled, `meta.json` = the winner | package | built into `finish_episode.py` |
 
