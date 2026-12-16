@@ -516,9 +516,10 @@ for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) contin
       if (near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
     if (why.length) add('hand-absent', g.t, `${g.prop} (${g.ev})`, `${w} is not seen on it at the ${g.ev} (${why.join(', ')}): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)`); } }
 // rail-grip: hands on fixed parts (grab rails, a door's pull, a lever), as the film declares them
+const holds = [];   // every declared hold with the palm's largest measured distance from the part (for the judge: what the film really does, and when)
 (D.railGrips || []).forEach((g, j) => { const R2 = rows.filter(r => r.H && r.H[j]).map(r => ({ t: r.t, ...r.H[j] })), label = `${g.who} ${g.hand} on ${g.part}`; if (!R2.length) return;
   const no = R2.find(r => r.no); if (no) return add('rail-grip', no.t, label, no.no === 'part' ? 'no part of that name in the scene' : 'no such figure in the scene');
-  const worst = R2.reduce((a, b) => b.d > a.d ? b : a); if (worst.d > .035) add('rail-grip', worst.t, label, `the palm is ${Math.round(worst.d * 100)} cm off it: the fist closes on air`);
+  const worst = R2.reduce((a, b) => b.d > a.d ? b : a); holds.push({ who: g.who, hand: g.hand, part: g.part, t0: +g.t0.toFixed(2), t1: +g.t1.toFixed(2), off_mm: Math.round(worst.d * 1000) }); if (worst.d > .035) add('rail-grip', worst.t, label, `the palm is ${Math.round(worst.d * 100)} cm off it: the fist closes on air`);
   const seen = R2.filter(r => !r.hid); if (g.seen !== false && seen.length < .4 * R2.length) add('rail-grip', R2[0].t, label, `seen on ${seen.length} of ${R2.length} frames (${[...new Set(R2.map(r => r.hid).filter(Boolean))].join(', ')}): move the camera or use the other hand`);
   const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr }); });
 grips.sort((a, b) => a.t - b.t);
@@ -532,7 +533,7 @@ for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padSta
 const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
-if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, findings: out }, null, 1)); }
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, findings: out }, null, 1)); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();

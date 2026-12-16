@@ -17,3 +17,4 @@
 {"key": "a357c10f23f3b785bc92", "verdict": "pass", "fixes": []}
 {"key": "c71692eaa8c76ec3bfaf", "verdict": "pass", "fixes": []}
 {"key": "ad0c056205db1307b36a", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The right fist on the cab door pull handle is slightly below and overlapping the handle in the small crop. It reads as holding it at full size (t02.50).", "where": "2.2-2.5 s", "fix": "Optional: raise the grip a few cm so the fist wraps the handle's centre."}]}
+{"key": "faaa9929e92630c8fd6b", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "In the 1.4 s still the right fist sits just inside the rail, near the door's pull handle, rather than clearly on the rail. The g00 crop at 1.3 s shows it on the rail. This is a possible timing drift between the rail grip and the handle reach.", "where": "1.4 s", "fix": "Optional: hold the right hand on the rail until 1.6 s before it moves to the pull."}]}

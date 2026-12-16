@@ -1,22 +1,29 @@
 {
  "id": "class40",
  "stage": "rough",
- "module_sha": "233902c1f5a2f8ac",
- "film_sha": "f912e315f87bfae1",
- "verdict": "pass",
+ "module_sha": "945cf00a703631ac",
+ "film_sha": "3050601ad009f509",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "In the 1.4 s still the right fist sits just inside the rail, near the door's pull handle, rather than clearly on the rail. The g00 crop at 1.3 s shows it on the rail. This is a possible timing drift between the rail grip and the handle reach.",
+   "where": "1.4 s",
+   "fix": "Optional: hold the right hand on the rail until 1.6 s before it moves to the pull."
+  }
+ ],
  "answer": {
-  "film_sha": "233902c1f5a2f8ac+f912e315f87bfae1+rough",
-  "sight": "6826",
+  "film_sha": "945cf00a703631ac+3050601ad009f509+rough",
+  "sight": "3493",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The door's own handle is pulled at 2.2 s. At 2.5 s the door is ajar and its blue inner face shows on the left. By 3.4 s it is wide open. It turns about a left-hand hinge and swings inward, as the facts say. It does not slide, shrink or vanish. The figure holds the rails at 1.4 s and 3.4 s and reaches the handle at 2.2 s. At 8.0 s the right hand is on the power lever.",
-   "2": "Yes, a real inside. Through the open door at 2.5-3.4 s: a cream cab wall, a ceiling lamp, a coat hook with a round cap, an inner door with a green-view window, and a wood-plank floor. By 4.6-8.2 s: two red pedestal seats at different depths, a dark-teal control desk with four gauges, two chrome lever bases, indicator lights, a switch panel, a blue water bottle, side windows showing trees, and a wiper on the windscreen. It has depth and its own shapes, and it is not an empty shell.",
-   "3": "No gap, hole or see-through wall. The shut door sits flush at 0.2-1.4 s. The open door leaves no sliver of void. The floor, walls and ceiling close the cab. No part passes through another. The hands rest on the rails.",
-   "4": "Yes. The doorway and cab are warmly lit and sharp from 2.5 s on. The figure's head covers part of the interior at 1.4-2.5 s, but that is a staging matter, not a fault in the model. At 8.2 s the desk and the lever are clear.",
-   "5": "Ours reads as well made: panel lines, door handles, grab rails, louvres, window frames and a lit interior. The pack's steam loco has brighter specular, gold trim and rounded bevels. Ours is flatter and has little weathering, which suits a BR diesel. Nothing is clearly worse. The wide shot (side_by_side) is small and the ground is bare, but that is the test stage, not the model."
+   "1": "Yes. The cab door is shut at 0.2 s and 1.4 s. At 2.5 s it is ajar. At 3.4 s it stands wide open, with its blue inner face visible and angled in from the hinge edge, and the green outer face is no longer in view. It turns about its hinge as a panel and does not slide, shrink or vanish. The right hand is on the door's own pull handle at 2.2 s (g02).",
+   "2": "Yes, there is a real inside. At 3.4-8.2 s I can see a cream cab with a ceiling lamp, a second bulkhead door with a green-tree window, and a front windscreen with a wiper. There are two red-brown driver stools on black pedestals at different depths, a dark-green control desk with a four-dial gauge panel, a power lever and brass-topped controllers, and a blue kettle on a shelf. There is also a red/blue indicator light bar, a switch panel, and a wooden plank floor with grain.",
+   "3": "I found no gap, hole, see-through wall or back-faced surface, either shut or while the door moves. The door panel swings clear of the frame and the cab walls are closed. The windows show cab interior or scenery as they should. One small thing: at 8.2 s the figure's torso sits close to the near stool back but does not visibly pass through it.",
+   "4": "Yes. The open doorway is lit warm and in focus from 3.4 s. The figure stands inside the opening but does not hide the interior at 4.6 s and 6.2 s. The 8.2 s view shows the desk and lever clearly.",
+   "5": "Ours looks as well made as the PACK model, and at least as detailed inside. It has panel lines, window frames, rail brackets, louvres, a door pull, a livery number and a lit interior. It is a diesel Class 40 (green, split nose, long body, 1Co-Co1-style bogies), so it matches the diesel, 1963, UK need. Nothing is clearly worse. It is flatter and less glossy than PACK, which is fine for the type."
   },
   "hands": {
    "g00": "ok",
@@ -31,24 +38,25 @@
   "findings": [
    {
     "severity": "note",
-    "time": "0.2 s, side view",
-    "what": "The model matches its tags: a green BR Class 40 diesel, D326, with a nose door, split-box front, radiator louvres and a long body on bogies. Nothing in it belongs to another traction type, era or region.",
-    "fix": "None."
+    "time": "1.4 s",
+    "what": "In the 1.4 s still the right fist sits just inside the rail, near the door's pull handle, rather than clearly on the rail. The g00 crop at 1.3 s shows it on the rail. This is a possible timing drift between the rail grip and the handle reach.",
+    "fix": "Optional: hold the right hand on the rail until 1.6 s before it moves to the pull."
    },
    {
     "severity": "note",
-    "time": "0.2 s, 2.5 s",
-    "what": "The D326 number and the yellow panel are marked [A] in the facts, so they are not sourced as fixed. The number does match the Great Train Robbery source.",
-    "fix": "Optional: add the 1M44 headcode box from the railforums posts, still marked [A]."
-   },
-   {
-    "severity": "note",
-    "time": "1.4 s, 4.6 s",
-    "what": "The head hides part of the open doorway and cab, and at 4.6 s the figure stands partly behind a seat back.",
-    "fix": "In the film, frame the door from a slightly higher or side angle so the interior reads. The model needs no change."
+    "time": "all",
+    "what": "The D326 number is a plain cream label. It is sourced (D326 hauled the TPO Up Special) but the lettering style is assumed. The cab-side windows and the ladder or step iron are simple.",
+    "fix": "None needed."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "In the 1.4 s still the right fist sits just inside the rail, near the door's pull handle, rather than clearly on the rail. The g00 crop at 1.3 s shows it on the rail. This is a possible timing drift between the rail grip and the handle reach.",
+    "where": "1.4 s",
+    "fix": "Optional: hold the right hand on the rail until 1.6 s before it moves to the pull."
+   }
+  ]
  },
  "files": [
   "t00.20.jpg",
@@ -59,78 +67,5 @@
   "t06.20.jpg",
   "t08.20.jpg",
   "side_by_side.jpg"
- ],
- "walk": {
-  "verdict": "pass",
-  "judge": "claude",
-  "answer": {
-   "film_sha": "233902c1f5a2f8ac+f912e315f87bfae1+rough+walk",
-   "sight": "2700",
-   "verdict": "pass",
-   "pass": true,
-   "answers": {
-    "1": "I opened 10 of the 27 walk frames (1.53, 10.69, 16.79, 25.95, 32.06, 41.22, 47.33, 56.49, 62.59, 68.70), and the 71.75 s frame did not load for me. In those frames the rooms are real. The engine-room passage has a curved ceiling, a planked floor, a blue cabinet, a boiler with gauges, a red valve and an open burner door, and a far door with a porthole. The cab has a gauge panel, a brake stand, a handbrake wheel, a switch panel, seats and a window with a sky view. The cab end has a NO SMOKING door with a fire extinguisher and a bell. I saw no empty shell, bare box or black hole. The undercarriage frames at 56.49 and 68.70 s are very dark, but the bogie, brake gear and ballast are visible there. One bare spot: the side-door panel at 68.70 s is only an outline on a flat green wall.",
-    "2": "No pair is wrong for the real type. Hinged parts swing: hatch, crankcase and cubicle doors, tool box lid, burner door, filler cap, nose and gangway doors, side and cab doors, and the battery door, which drops down as a ramp. Levers pivot, knobs and switches rotate, push buttons sink, the wiper sweeps, the cab window slides sideways, and the shutter louvres tilt. The foot pedal pair shows almost no change at 9 degrees, and the wheels pair shows no visible change because a rotation of a plain wheel does not show. The bogie pair at 3 degrees is also close to identical. All three are visually weak proof but not wrong.",
-    "3": "I found no see-through wall, back-of-face, flat picture standing in for a part, or part passing through another. One note: in the fuel cap pair, the opened red cap lies below the hole with no hinge I can see, so it reads as detached. The burner door at 25.95 s opens as a black slab with a dark interior; it reads as a firebox and is acceptable.",
-    "4": "Ours looks as well made as the pack's loco and cab in shape and modelling. It has bevels on the gauge housings, ring-bezel buttons, handles, grab rails, a stepped bogie and ballast. It is less glossy and more matt than PACK, and some surfaces are flat: the side panels, the underframe, and the dark lower body. These are polish notes only."
-   },
-   "hands": {},
-   "findings": [
-    {
-     "severity": "note",
-     "time": "fuel cap pair (motion_pairs2)",
-     "what": "The opened fuel cap lies below the hole and does not visibly connect to a hinge.",
-     "fix": "Add a visible hinge lug on the cap's edge (optional)."
-    },
-    {
-     "severity": "note",
-     "time": "56.49 s and 68.70 s",
-     "what": "The lower body and underframe are very dark and flat, and the side-door panel is only an outline line.",
-     "fix": "Lift the shadow fill under the body slightly and give the door panel a raised edge (optional)."
-    },
-    {
-     "severity": "note",
-     "time": "foot pedal, bogie and wheels pairs",
-     "what": "At rest and moved look nearly identical.",
-     "fix": "Use a closer camera or a marker so the motion shows (optional)."
-    },
-    {
-     "severity": "note",
-     "time": "facts",
-     "what": "Headcode 1M44, the yellow panel and D326 as the number are [A] (assumed, not sourced).",
-     "fix": "None required."
-    }
-   ],
-   "fixes": []
-  },
-  "files": [
-   "walk_motion_pairs1.jpg",
-   "walk_motion_pairs2.jpg",
-   "walk_motion_pairs3.jpg",
-   "walk_t01.53.jpg",
-   "walk_t04.58.jpg",
-   "walk_t07.63.jpg",
-   "walk_t10.69.jpg",
-   "walk_t13.74.jpg",
-   "walk_t16.79.jpg",
-   "walk_t19.85.jpg",
-   "walk_t22.90.jpg",
-   "walk_t25.95.jpg",
-   "walk_t29.01.jpg",
-   "walk_t32.06.jpg",
-   "walk_t35.11.jpg",
-   "walk_t38.17.jpg",
-   "walk_t41.22.jpg",
-   "walk_t44.27.jpg",
-   "walk_t47.33.jpg",
-   "walk_t50.38.jpg",
-   "walk_t53.43.jpg",
-   "walk_t56.49.jpg",
-   "walk_t59.54.jpg",
-   "walk_t62.59.jpg",
-   "walk_t65.65.jpg",
-   "walk_t68.70.jpg",
-   "walk_t71.75.jpg"
-  ]
- }
+ ]
 }

@@ -1295,6 +1295,12 @@ def scale_text(e: dict) -> str:
     return f"drawn {size} m: " + ("the real size" if k == 1 else f"already {k:g} times the real size (the style's size for a held hero prop is 1.3-1.5 times)")
 
 
+def holds_text(holds: list[dict] | None) -> str:
+    """stagecheck's own measure of every declared hold: which hand is on which part, from when to when, and how far the palm is off it."""
+    side = {"L": "left", "R": "right"}
+    return "; ".join(f"{h['who']}'s {side.get(h['hand'], h['hand'])} hand on '{h['part']}' {h['t0']:.2f}-{h['t1']:.2f} s, palm at most {h['off_mm']} mm off it" for h in holds or [])
+
+
 def last_round(mid: str) -> int:
     return max(rounds_of(mid) or {0: ""})
 
@@ -1474,6 +1480,8 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
               "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
                         {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves; the letter is the source that the real type has this part and works it so, the degrees and metres are assumed"}],
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
+    if ev.get("holds"):
+        packet["lines"].append({"id": "holds", "text": holds_text(ev["holds"]), "note": "measured on the film by stagecheck: between two holds the hand is opening, moving or closing. It says when a hand is on a part, not that the grip looks right: that is for the pictures"})
     ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     walk = None
     if fixes:   # a failed machine row is never sent to a judge

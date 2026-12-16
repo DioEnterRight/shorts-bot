@@ -324,6 +324,7 @@ def door(mid: str, stage: str) -> int:
     secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
     motion_pairs(mid, wk, stage, dst)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
+    ev["holds"] = json.loads((WS / "qc" / DOOR / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
     if film:
         ev["film"] = film
     if two:

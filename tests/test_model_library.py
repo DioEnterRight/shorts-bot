@@ -256,3 +256,12 @@ def test_a_model_verdict_belongs_to_the_facts_the_judge_was_given():
     director.stable(fix, director.input_key(told), store)
     assert director.stable(ok, director.input_key(dict(told)), store)["verdict"] == "fix"
     assert director.input_key({"step": "final", "lines": [{"id": "a", "text": "b"}]}) == director.input_key({"step": "final"})
+
+
+def test_the_judge_is_told_the_measured_holds():
+    """Class 40 r13: a half-size still was read as 'the fist left the rail early' although the palm was on it; the film's own hold table settles when."""
+    text = director.holds_text([{"who": "stoker", "hand": "R", "part": "handle cab1 Ra", "t0": 1.0, "t1": 1.6, "off_mm": 15}])
+    assert text == "stoker's right hand on 'handle cab1 Ra' 1.00-1.60 s, palm at most 15 mm off it"
+    assert director.holds_text(None) == ""
+    grip = {"kind": "grip", "what": "the fist is beside the rail", "where": "1.4 s", "fix": "Optional: hold it longer", "severity": "note"}
+    assert director.blocking(grip, "door") and director.blocking(grip, "final")   # the table informs the judge; a hand finding still blocks

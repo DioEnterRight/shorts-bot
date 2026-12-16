@@ -83,3 +83,8 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
 - seen on the 13 stills: both gangway doors, half and fully open cab door, desk and seats, fuses and contactors in the electrical compartment,
   boiler with its burner door open, roof hatches up, shutters open, battery door down with the cells behind it. No empty shell, no flat door.
 - spec check ok: 237,370 triangles (budget 240,000 for five rooms).
+## r13 (the director's final door test on r12; model_lib.py round + opencheck + walkcheck)
+- defect (the judge, final film at 2.50 s): the fist reads as sitting under the door's pull. Cause: he let go at 2.40 s, so the picture caught an open hand
+  below the handle; and the door post hid the fist's outer edge as the door swung in (85 mm from handle to post, the fist is 65 mm to each side).
+- changed: the pull is 3 cm further in from the door's free edge (PULL_X); he holds it 3 cm above its middle and pushes until 2.57 s (lib/boarding.js).
+  The whole fist stays in view round the handle. Nothing else in the model changed.
