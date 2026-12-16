@@ -67,7 +67,7 @@ async function class40(ctx, bad) {
   // the camera (model frame): from the wide three-quarter to the open doorway, in one move
   const fixed = { side: [9.6, 2.0, 4.2, 6.6, 1.95, 1.1, 40], back: [6.6, 2.3, 5.2, 6.6, 2.0, 1.2, 40], high: [5.0, 4.4, 4.3, 6.6, 1.9, 1.1, 40] }[ctx.Q.get('cam')];
   // in front of him while he takes the rails and the pull (both fists clear of his head), round behind him as the door swings in, up to the open doorway looking in
-  const mv = path([[0, 11.0, 1.9, 7.9, 6.95, 1.5, .7, 39], [1.3, 9.2, 1.85, 5.9, 6.75, 1.3, 1.2, 41], [2.3, 8.2, 2.05, 5.1, 6.62, 1.6, 1.2, 42], [3.3, 7.0, 2.4, 4.7, 6.6, 2.05, 1.1, 41], [4.6, 6.2, 2.7, 4.0, 6.66, 2.3, .7, 41], [6.4, 6.12, 2.85, 2.9, 6.98, 2.32, -.1, 47], [8.6, 6.3, 2.92, 2.1, 7.2, 2.25, -.55, 52]]);
+  const mv = path([[0, 9.2, 1.9, 8.4, 6.9, 1.5, .7, 39], [1.3, 7.5, 1.85, 6.3, 6.7, 1.3, 1.2, 41], [2.3, 7.9, 1.95, 5.2, 6.62, 1.6, 1.2, 42], [3.3, 6.9, 2.0, 4.8, 6.6, 2.05, 1.1, 41], [4.6, 6.2, 2.7, 4.0, 6.66, 2.3, .7, 41], [6.4, 6.12, 2.85, 2.9, 6.98, 2.32, -.1, 47], [8.6, 6.3, 2.92, 2.1, 7.2, 2.25, -.55, 52]]);
   const camAt = t => { const c = fixed ? [fixed[0] + t * .01, ...fixed.slice(1)] : mv(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
   // the fixed cameras show one side each: there only the touch is measured, the moving camera must show every grip
   const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'power lever 1', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;

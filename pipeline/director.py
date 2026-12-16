@@ -580,8 +580,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
 
 def stable(result: dict, key: str, store: Path | dict | None) -> dict:
     """Same input judged twice -> the same verdict: the stricter of every verdict recorded for this input, and the union of
-    their fixes. store: a JSONL file (qc/<slug>/director_<step>_answers.jsonl) or a dict (tests); None = no memory."""
-    if store is None:
+    their fixes. store: a JSONL file (qc/<slug>/director_<step>_answers.jsonl) or a dict (tests); None = no memory.
+    A run that no judge answered is a reject for that run only: it says nothing about the picture, so it is neither kept nor merged."""
+    if store is None or result.get("judge") == "none":
         return result
     if isinstance(store, dict):
         prior = list(store.get(key, []))
@@ -599,6 +600,7 @@ def stable(result: dict, key: str, store: Path | dict | None) -> dict:
         Path(store).parent.mkdir(parents=True, exist_ok=True)
         with Path(store).open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"key": key, "verdict": result["verdict"], "fixes": result["fixes"]}, ensure_ascii=False) + "\n")
+    prior = [p for p in prior if not any(f.get("kind") == "judge:none" for f in p.get("fixes") or [])]
     if not prior:
         return result
     out = dict(result)

@@ -597,3 +597,14 @@ def test_the_judge_brief_fits_before_the_slice(strict):
     for step in director.STEPS:
         fixed = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
         assert len(fixed) <= director.JUDGE_BRIEF_CAP - 5000, (step, len(fixed))
+
+
+def test_an_outage_is_not_a_verdict_that_sticks():
+    """No judge answered = reject for that run (fail closed), but the next real answer on the same input stands by itself."""
+    store, none = {}, {"verdict": "reject", "judge": "none", "fixes": [{"kind": "judge:none", "what": "no judge answered", "where": "judge", "fix": "run again"}]}
+    assert director.stable(dict(none), "k", store)["verdict"] == "reject" and not store
+    store["k"] = [{"verdict": "reject", "fixes": none["fixes"]}]   # kept by an older version
+    assert director.stable({"verdict": "pass", "judge": "claude", "fixes": []}, "k", store)["verdict"] == "pass"
+    real = {"verdict": "fix", "judge": "claude", "fixes": [{"kind": "judge:blocking", "what": "a gap", "where": "1 s", "fix": "close it"}]}
+    director.stable(dict(real), "k", store)
+    assert director.stable({"verdict": "pass", "judge": "claude", "fixes": []}, "k", store)["verdict"] == "fix"   # a real finding still sticks
