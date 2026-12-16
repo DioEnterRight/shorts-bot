@@ -26,25 +26,57 @@ import numpy as np
 
 from . import look
 from .common import ROOT, log
-from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, true_peak, voice_peak
+from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, soften, texture, true_peak, voice_peak
 
 LIB = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "library"
 INDEX = LIB / "SOUND_INDEX.json"
 OURS = ROOT / "sz" / "ours" / "sound"
+MIXKIT = OURS / "mixkit.json"
 WINDOW = 10             # a track rests for this many films
 KEEP = 30
 TAIL = 1.35             # the picture goes on this long after the last word
 STAGES = ("rough", "mid", "final")
 
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
-    "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (12.5, 15.5), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
+    "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (14.5, 18.0), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
     "cues_per_s": .8, "cues_first_5s": 3, "align_ms": 30, "hole_s": 1.0, "hole_db": -12.0, "words_heard": {"en": .95, "hi": .9}, "clear_voice": (.83, .6), "bed_gap_s": .6,
+    "noise": {"hiss": -15.0, "hum": .65, "swell": 12.0, "notes": 1.5},       # a drone, hiss or pumping is noise under a narrator (measured: the film the owner called noisy had hum .89)
 }
 
 
 # ───────────────────────── library and history ─────────────────────────
 def index(path: Path | None = None) -> dict:
-    return json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
+    """The library; without a path also the Mixkit list (sz/ours/sound/mixkit.json): those files are not in git (their licence: use in films, no sharing of the raw file)."""
+    d = json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
+    if path is None and MIXKIT.exists():
+        m = json.loads(MIXKIT.read_text(encoding="utf-8"))
+        d["music"], d["sfx"] = d["music"] | m["music"], d["sfx"] | m["sfx"]
+    return d
+
+
+def have(row: dict, base: Path = LIB) -> Path:
+    """The sound's file; a Mixkit file is fetched the first time a film uses it and kept on this computer."""
+    import urllib.request
+
+    p = Path(base) / row["file"]
+    if p.exists() or "url" not in row:
+        return p
+    req = urllib.request.Request(row["url"], headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != row["sha256"]:
+        raise OSError(f"{row['file']}: the file at {row['url']} is another one now")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+    return p
+
+
+def usable(row: dict) -> bool:
+    try:
+        return have(row).exists()
+    except OSError as e:
+        log(f"sound: {row['file']} left out ({str(e)[:100]})", "WARN")
+        return False
 
 
 def read(p: Path):
@@ -68,7 +100,7 @@ def history(path: Path | None = None) -> list[dict]:
 
 def remember(slug: str, plan: dict, events: list[dict], path: Path | None = None) -> list[dict]:
     p = Path(path or history_path())
-    films = [f for f in history(p) if f["slug"] != slug] + [{"slug": slug, "music": plan["music"]["id"], "sfx": sorted({e["sfx"] for e in events if not e["event"].startswith("signature")})}]
+    films = [f for f in history(p) if f["slug"] != slug] + [{"slug": slug, "music": plan["music"]["id"], "tracks": plan.get("tracks", [plan["music"]["id"]]), "sfx": sorted({e["sfx"] for e in events if not e["event"].startswith("signature")})}]
     dump(p, {"about": "The sounds of the last Segment Zero films, newest last (pipeline/sz_sound.py): a track rests ten films, an effect goes to the back of its queue.", "films": films[-KEEP:]})
     return films[-KEEP:]
 
@@ -90,6 +122,12 @@ PLACES = [  # words of a line -> the ambience under it; a line's own "place" in 
     ("rain storm बारिश तूफ़ान", "amb_rain"), ("farm field barn village forest खेत गाँव जंगल", "amb_birds"), ("factory machine works मशीन फ़ैक्टर फैक्ट्र", "amb_factory"), ("station train railway स्टेशन ट्रेन रेल", "amb_station"),
     ("kitchen bakery restaurant cook रसोई होटल", "amb_kitchen"), ("office bank museum court room बैंक दफ़्तर अदालत म्यूज़ियम कमर", "amb_room"), ("wind snow mountain desert पहाड़ बर्फ़", "amb_wind"),
 ]
+SCENE_MOODS = {"amb_market": "busy playful", "amb_street": "busy", "amb_harbour": "curious", "amb_night": "tense sly", "amb_rain": "sad tense", "amb_birds": "calm playful", "amb_factory": "busy",
+               "amb_station": "tense", "amb_kitchen": "playful calm", "amb_room": "", "amb_wind": "curious sad"}       # a place's own colour; the words weigh more
+HINDI_MOODS = {  # word starts, as look.MOOD_WORDS has them for English
+    "tense": "चोर चुर लूट लुट पुलिस छिप छुप भाग ताल जेल पकड़ ख़तर खतर बंदूक पीछा गिरफ़्तार गिरफ्तार", "sly": "ठग धोख चाल नकली झूठ राज़ चुपके बेवकूफ़ बेवकूफ", "shock": "अचानक गायब ग़ायब धमाक टूट",
+    "sad": "मर मौत अकेल गरीब ग़रीब रो उम्रकैद सज़ा सजा साल", "grand": "राजा महल सोन लाख करोड़ अरब", "hopeful": "जीत सपन नया कामयाब बचा", "curious": "कैसे क्यों अजीब सवाल", "serious": "अदालत कानून क़ानून जज टैक्स",
+    "busy": "दुकान बाज़ार बेच ख़रीद ग्राहक मशीन", "playful": "खेल खिलौन नाच मोनोपोली", "funny": "हँस मज़ाक मज़े बोर बकरी गधा", "intimate": "माँ बेट भाई बहन दोस्त पत्नी", "calm": "सुबह घर चाय गाँव खेत"}
 SMALL = ["cloth", "steps_one", "paper", "cloth", "thump", "steps_one", "rope", "paper"]     # foley that fills a silent stretch
 STOP = set("a an the of in on at to for and or but so it its his her their he she they was were had did not one with by from as that this there then who को का की के ने से में पर और था थी थे है हैं एक वह उस यह इस तो भी कर".split())
 
@@ -147,50 +185,110 @@ def hook_end(script: dict, tl: dict) -> float:
 
 
 # ───────────────────────── the SOUND PLAN ─────────────────────────
-def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=()) -> list[str]:
+def line_words(ln: dict) -> list[str]:
+    return re.split(r"[\s_,]+", ln["text"] + " " + " ".join(map(str, ln.get("shows") or [])))
+
+
+def places(script: dict, tl: dict) -> list[tuple[int, str]]:
+    """[(first word, ambience tag)] of the film's places: a line's own "place", else its words; a place from words holds 12 words at least."""
+    sp, here, cuts = spans(tl), None, []
+    for ln in script["lines"]:
+        tag = ln.get("place") or next((t for stems, t in PLACES if any(starts(w, stems) for w in line_words(ln))), None)
+        if tag and tag != here and (not cuts or ln.get("place") or sp[ln["id"]][0] - cuts[-1][0] >= 12):
+            here = tag
+            cuts.append((sp[ln["id"]][0], tag))
+    cuts = cuts or [(0, "amb_room")]
+    cuts[0] = (0, cuts[0][1])
+    return cuts
+
+
+def scene_moods(script: dict, lines: list[dict], tag: str = "") -> list[str]:
+    """How a scene feels, strongest first: its lines' own "mood", the words said and shown there (English and Hindi), the place, then the niche."""
+    words, score = [w for ln in lines for w in line_words(ln)], {}
+    for m in look.MOODS:
+        score[m] = sum(any(clean(w).startswith(clean(q)) for q in look.MOOD_WORDS[m].split()) for w in words if len(clean(w)) > 2) + sum(starts(w, HINDI_MOODS[m]) for w in words)
+        score[m] += 8 * sum(m == ln.get("mood") or m in (ln.get("mood") if isinstance(ln.get("mood"), list) else []) for ln in lines)
+        score[m] += 1.5 * (m in SCENE_MOODS.get(tag, "").split()) + .5 * (m in look.NICHE_MOODS.get(str(script.get("niche", "")).lower(), ()))
+    top = sorted((m for m in score if score[m] > 0), key=lambda m: (-score[m], look.MOODS.index(m)))
+    return (top or look.moods(script))[:4]
+
+
+def scenes(script: dict, tl: dict, hole: tuple[float, float]) -> list[dict]:
+    """The film's music scenes, 1 to 3: before the twist (cut once more where the place and its mood change, 7 s at least on both sides), and after it."""
+    lines, sp, words = script["lines"], spans(tl), tl["words"]
+    k = next((n for n, ln in enumerate(lines) if words[sp[ln["id"]][0]]["t0"] >= hole[0]), len(lines))
+    cuts = places(script, tl)
+    tag_at = lambda i: [t for a, t in cuts if a <= i][-1]
+    row = lambda a, b, t0, t1: {"t0": round(t0, 3), "t1": round(t1, 3), "lines": [x["id"] for x in lines[a:b]], "moods": scene_moods(script, lines[a:b], tag_at(sp[lines[a]["id"]][0]))}
+    out, best = [row(0, k, 0.0, hole[1])], None
+    for n in range(1, k):
+        i = sp[lines[n]["id"]][0]
+        t = words[i]["t0"] - .1
+        if t < 7 or hole[0] - t < 7 or not (any(a == i for a, _ in cuts) or lines[n].get("mood")):
+            continue
+        a, b = row(0, n, 0.0, t), row(n, k, t, hole[1])
+        if a["moods"][0] != b["moods"][0] and (best is None or abs(t - hole[0] / 2) < abs(best[0]["t1"] - hole[0] / 2)):
+            best = [a, b]
+    return (best or out) + ([row(k, len(lines), hole[1], film_end(tl))] if k < len(lines) else [])
+
+
+def noisy(m: dict) -> bool:
+    """Would this track be noise under a voice? (sz_loud.texture, measured when the library is built)"""
+    s, L = m.get("sound"), LIMITS["noise"]
+    return bool(s) and (s["hiss"] > L["hiss"] or s["hum"] > L["hum"] or s["swell"] > L["swell"] or s["notes"] < L["notes"])
+
+
+def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None) -> list[str]:
     """n tracks: the script's moods and language first, none of the last ten films', the longest rested first among equals."""
-    want, hi = look.moods(script), str(script.get("lang", "en")) == "hi"
-    used = {f["music"] for f in last[-WINDOW:]}
-    ago = {f["music"]: len(last) - 1 - k for k, f in enumerate(last)}
+    want, hi = want or look.moods(script), str(script.get("lang", "en")) == "hi"
+    heard = lambda f: f.get("tracks") or [f["music"]]
+    used = {t for f in last[-WINDOW:] for t in heard(f)}
+    ago = {t: len(last) - 1 - k for k, f in enumerate(last) for t in heard(f)}
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
     for tid, m in sorted(idx["music"].items()):
-        if tid in tried:
+        if tid in tried or noisy(m):
             continue
-        s = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"]) + (3 if hi else -2) * ("indian" in m["tags"])
-        rows.append((tid in used, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
-    return [t for _, _, t in sorted(rows)][:n]
+        fit = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"])
+        s = fit + (1 if hi else -2) * ("indian" in m["tags"])
+        rows.append((not fit, tid in used, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
+    return [t for *_, t in sorted(rows)][:n]
 
 
-def menu(cands: list[str], script: dict, idx: dict) -> str:
+def menu(cands: list[str], script: dict, idx: dict, scene: dict | None = None) -> str:
     rows = [f"{i}. {idx['music'][t]['what']} ({', '.join(idx['music'][t]['moods'])}; {idx['music'][t]['bpm']:.0f} beats a minute)" for i, t in enumerate(cands, 1)]
-    return (f"SOUND PLAN. Three tracks, none used in the last ten films. Choose the one that carries THIS story (its moods: {', '.join(look.moods(script))}). Answer with the number only.\n"
-            + "\n".join(rows) + "\n\nSCRIPT:\n" + "\n".join(str(x.get("text", "")) for x in script["lines"]))
+    return (f"SOUND PLAN. Three tracks, none used in the last ten films. Choose the one that carries {'THIS SCENE' if scene else 'THIS story'} (its moods: {', '.join(scene['moods'] if scene else look.moods(script))}). Answer with the number only.\n"
+            + "\n".join(rows) + "\n\nSCRIPT:\n" + "\n".join(str(x.get("text", "")) for x in script["lines"] if not scene or x["id"] in scene["lines"]))
 
 
-def cut_music(m: dict, tl: dict, script: dict, kw: int) -> dict:
-    """Where the track starts, stops and comes back: a strong downbeat of a full section on the hook's key word, a hole under the twist, one of the track's
-    own hits on the end of the last word. The track's times are measured (SOUND_INDEX.json); its tempo is never changed."""
+def moments(tl: dict, script: dict, kw: int) -> dict:
+    """The film's three music moments: the hook's key word, the hole under the twist, the end of the last word."""
     words, sp, lines = tl["words"], spans(tl), script["lines"]
-    t_key, t_end = words[kw]["t0"], words[-1]["t1"]
     tw = script.get("twist")
     tw = (tw.get("line") if isinstance(tw, dict) else tw) or lines[max(1, int(len(lines) * .7))]["id"]
     a = sp[tw][0]
     h0 = words[a - 1]["t1"]
-    h1 = max(h0 + 1.4, words[a]["t0"] + .9)
-    first = [d for d in m["downbeats"] if d >= t_key and d - t_key + h0 <= m["seconds"] - .5]
-    if not first:
-        raise ValueError(f"{m['file']}: too short for a first part of {h0:.0f} s")
+    return {"key_word": kw, "downbeat_t": round(words[kw]["t0"], 3), "twist_hole": [round(h0, 3), round(max(h0 + 1.4, words[a]["t0"] + .9), 3)], "final_hit_t": round(words[-1]["t1"], 3)}
+
+
+def cut_part(m: dict, part: dict, mp: dict) -> dict:
+    """Where a track starts for one scene: a strong downbeat of a full section on the hook's key word (first scene) or on the cut (a later one); the last
+    scene is cut from its end, one of the track's own hits on the film's last word. Times are measured; the tempo is never changed."""
     full = lambda t: any(x <= t <= y for x, y in m["full"])
     power = lambda d: max((h["power"] for h in m["hits"] if abs(h["t"] - d) < .06), default=0)
-    d0 = max(first[:40], key=lambda d: (full(d), power(d), -d))
-    need = t_end - h1
-    ends = [h for h in m["hits"] if h["t"] >= need + .05]
-    if not ends:
-        raise ValueError(f"{m['file']}: no hit of its own {need:.0f} s or more into the track")
-    last = max(ends, key=lambda h: (bool(h.get("final")), h["power"]))
-    return {"track": m["file"], "key_word": kw, "downbeat_t": round(t_key, 3), "music_start": round(d0 - t_key, 3), "twist_hole": [round(h0, 3), round(h1, 3)],
-            "part_b_from": round(last["t"] - need, 3), "final_hit_t": round(t_end, 3), "final_hit_track_t": round(last["t"], 3)}
+    if part["t1"] > mp["final_hit_t"]:
+        need = mp["final_hit_t"] - part["t0"]
+        ends = [h for h in m["hits"] if h["t"] >= need + .05]
+        if not ends:
+            raise ValueError(f"{m['file']}: no hit of its own {need:.0f} s or more into the track")
+        last = max(ends, key=lambda h: (bool(h.get("final")), h["power"]))
+        return {"from": round(last["t"] - need, 3), "hit": round(last["t"], 3)}
+    on = mp["downbeat_t"] if part["t0"] == 0 else part["t0"]
+    good = [d for d in m["downbeats"] if d >= on - part["t0"] and d - on + part["t1"] <= m["seconds"] - .5]
+    if not good:
+        raise ValueError(f"{m['file']}: too short for a scene of {part['t1'] - part['t0']:.0f} s")
+    d = max(good[:40], key=lambda d: (full(d), power(d), -d))
+    return {"from": round(d - on + part["t0"], 3), "hit": round(d, 3)}
 
 
 class Picker:
@@ -209,6 +307,8 @@ class Picker:
             if pool:
                 s = min(pool, key=lambda s: (-min(self.ago.get(s, KEEP), KEEP), self.rnd.random()))
                 self.used.add(self.sfx[s]["sha256"])
+                if "url" in self.sfx[s] and not usable(self.sfx[s]):
+                    return self(*tags)
                 return s
         return None
 
@@ -224,19 +324,11 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
             ev.append({"i": i, "dt": round(dt, 3), "sfx": sfx, "db": level, "kind": kind, "event": what, **more})
         return sfx
 
-    here, cuts = None, []
-    for ln in script["lines"]:
-        text = re.split(r"[\s_,]+", ln["text"] + " " + " ".join(map(str, ln.get("shows") or [])))
-        tag = ln.get("place") or next((t for stems, t in PLACES if any(starts(w, stems) for w in text)), None)
-        if tag and tag != here and (not cuts or ln.get("place") or sp[ln["id"]][0] - cuts[-1][0] >= 12):
-            here = tag
-            cuts.append((sp[ln["id"]][0], tag))
-    cuts = cuts or [(0, "amb_room")]
-    cuts[0] = (0, cuts[0][1])
+    cuts = places(script, tl)
     for n, (i, tag) in enumerate(cuts):
         t0 = words[i]["t0"] - .25 if n else 0.0
         t1 = words[cuts[n + 1][0]]["t0"] + .25 if n + 1 < len(cuts) else end
-        add(i, t0 - words[i]["t0"], pick(tag, "amb_room", "amb_street", "amb_wind"), -21, "bed", f"ambience: {tag[4:]}", dur=round(t1 - t0, 2), fade=.4)
+        add(i, t0 - words[i]["t0"], pick(tag, "amb_room", "amb_street", "amb_wind"), -24, "bed", f"ambience: {tag[4:]}", dur=round(t1 - t0, 2), fade=.4)
         if n:
             add(i, -.1, pick("whoosh"), -17, "whoosh", "the move to the next place")
     kw, prev = mp["key_word"], -9.0
@@ -279,27 +371,41 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
     script, tl, f = script_of(ep), read(ep / "timeline.json"), ep / "audio" / "sound_plan.json"
     last = [x for x in (history() if last is None else last) if x["slug"] != ep.name]
     old = read(f) if f.exists() else None
-    tried = [*old.get("tried", []), old["music"]["id"]] if again and old else []
-    kw, cands, errors = key_word(script, tl), [], []
-    for t in shortlist(script, ep.name, last, idx, len(idx["music"]), tried):
-        try:
-            cands.append((t, cut_music(idx["music"][t], tl, script, kw)))
-        except ValueError as e:
-            errors.append(str(e))
-        if len(cands) == 3:
-            break
-    if not cands:
-        raise ValueError("no track of the library fits this film: " + "; ".join(errors[:3]))
-    k, by = 0, "code"
-    if choose is not None and len(cands) > 1:
-        try:
-            m = re.search(r"[1-3]", str(choose(menu([t for t, _ in cands], script, idx))))
-            if m and int(m.group()) <= len(cands):
-                k, by = int(m.group()) - 1, "model"
-        except Exception as e:  # noqa: BLE001 - no answer: the code's first track stands
-            log(f"sound: no choice from the model ({str(e)[:120]}): the first track stands")
-    tid, mp = cands[k]
-    out = {"music": {"id": tid, "what": idx["music"][tid]["what"]}, "others": [t for t, _ in cands if t != tid], "by": by, "work": work, "moods": look.moods(script)}
+    tried = [*old.get("tried", []), *old.get("tracks", [old["music"]["id"]])] if again and old else []
+    mp = moments(tl, script, key_word(script, tl))
+    parts, by, others = scenes(script, tl, tuple(mp["twist_hole"])), "code", []
+    for p in parts:
+        cands, errors, gone = [], [], {q["id"] for q in parts if "id" in q}
+        before = next((q for q in parts if "id" in q and p["moods"][0] in idx["music"][q["id"]]["moods"]), None)      # a track that also fits this scene goes on
+        for t in ([before["id"]] if before else []) + shortlist(script, ep.name, last, idx, len(idx["music"]), [*tried, *gone], p["moods"]):
+            m = idx["music"][t]
+            try:
+                cut = cut_part(m, p, mp)
+            except ValueError as e:
+                errors.append(str(e))
+                continue
+            if "url" in m and not usable(m):
+                continue
+            cands.append((t, cut))
+            if len(cands) == 3 or t in gone:
+                break
+        if not cands:
+            raise ValueError("no track of the library fits this film: " + "; ".join(errors[:3]))
+        k = 0
+        if choose is not None and len(cands) > 1:
+            try:
+                m = re.search(r"[1-3]", str(choose(menu([t for t, _ in cands], script, idx, p))))
+                if m and int(m.group()) <= len(cands):
+                    k, by = int(m.group()) - 1, "model"
+            except Exception as e:  # noqa: BLE001 - no answer: the code's first track stands
+                log(f"sound: no choice from the model ({str(e)[:120]}): the first track stands")
+        t, cut = cands[k]
+        others += [q for q, _ in cands if q != t]
+        p.update(id=t, track=idx["music"][t]["file"], track_moods=idx["music"][t]["moods"], **cut)
+    tid, tracks = parts[0]["id"], list(dict.fromkeys(p["id"] for p in parts))
+    mp |= {"track": parts[0]["track"], "parts": parts}
+    out = {"music": {"id": tid, "what": idx["music"][tid]["what"]}, "tracks": tracks, "others": others, "by": by, "work": work, "moods": parts[0]["moods"],
+           "scenes": [{"lines": p["lines"], "moods": p["moods"], "music": idx["music"][p["id"]]["what"]} for p in parts]}
     if tried:
         out["tried"] = tried
     dump(f, out)
@@ -316,8 +422,9 @@ def resolve(ev: list[dict], tl: dict) -> list[dict]:
 def brief(ep: Path) -> str:
     """The plan in words for the film's maker."""
     p, mp = read(Path(ep) / "audio" / "sound_plan.json"), read(Path(ep) / "audio" / "music_plan.json")
-    return (f"SOUND PLAN (audio/; keep the track): {p['music']['what']}. Its downbeat falls on word {mp['key_word']} ({mp['downbeat_t']} s), it stops under the twist at "
-            f"{mp['twist_hole'][0]}-{mp['twist_hole'][1]} s, its hit lands at {mp['final_hit_t']} s: put the film's events on those three moments. audio/events.json is a draft from the words; correct it against the picture.")
+    each = "; ".join(f"{x['lines'][0]}-{x['lines'][-1]} ({', '.join(x['moods'][:2])}): {x['music']}" for x in p["scenes"])
+    return (f"SOUND PLAN (audio/; keep the tracks, one for each scene's mood): {each}. The first downbeat falls on word {mp['key_word']} ({mp['downbeat_t']} s), the music stops under the twist at "
+            f"{mp['twist_hole'][0]}-{mp['twist_hole'][1]} s, its last hit lands at {mp['final_hit_t']} s: put the film's events on those three moments. audio/events.json is a draft from the words; correct it against the picture.")
 
 
 def ensure(ep: Path, work: str = "claude", choose=None) -> str | None:
@@ -342,18 +449,22 @@ def remember_film(ep: Path) -> None:
 
 
 # ───────────────────────── the mix ─────────────────────────
-def music_bed(mp: dict, n: int, src: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """(the two parts of the track on the film's clock, the gain ride with the hole under the twist)"""
-    bed, (h0, h1), a0, b0 = np.zeros((n, 2)), mp["twist_hole"], mp["music_start"], mp["part_b_from"]
-    place(bed, fade(src[max(0, int(a0 * SR)): int((a0 + h1) * SR)], .01, h1 - h0), max(0.0, -a0))
-    pre = min(.06, b0)
-    place(bed, fade(src[int((b0 - pre) * SR): int((mp["final_hit_track_t"] + 1.3) * SR)], .05, 1.0), h1 - pre)
+def music_bed(mp: dict, n: int, get) -> tuple[np.ndarray, np.ndarray]:
+    """(each scene's track on the film's clock, all at one loudness, the gain ride with the hole under the twist). get(file) -> its samples."""
+    bed, (h0, h1) = np.zeros((n, 2)), mp["twist_hole"]
+    for p in mp["parts"]:
+        src, last = get(p["track"]), p["t1"] > mp["final_hit_t"]
+        pre = 0.0 if p["t0"] == 0 else min(.06, max(0.0, p["from"]))
+        stop = p["hit"] + 1.3 if last else p["from"] + p["t1"] - p["t0"] + (0 if p["t1"] == h1 else .5)
+        x = soften(src[max(0, int((p["from"] - pre) * SR)): int(stop * SR)])
+        x = x * 10 ** ((-20 - lufs(x)) / 20)
+        place(bed, fade(x, .01 if p["t0"] == 0 else .05, 1.0 if last else h1 - h0 if p["t1"] == h1 else .9), p["t0"] - pre + max(0.0, -p["from"]))
     return bed, ride(n, [(0, 0), (h0 - .12, 0), (h0 + .03, -18), (h1 - .08, -18), (h1, 0), (n / SR + 1, 0)])
 
 
 def cue_sound(e: dict, v: dict, base: Path, voice: float) -> tuple[np.ndarray, float]:
     """(the cue at its level against the voice, the seconds from its start to the moment that belongs on the word)"""
-    x, kind = load(base / v["file"]), e["kind"]
+    x, kind = load(have(v, base)), e["kind"]
     if kind == "bed":
         want, f = float(e.get("dur") or len(x) / SR), float(e.get("fade", .4))
         x = x[int(v.get("from", 0) * SR):]
@@ -409,12 +520,12 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     hits = soft_top(hits, top)
     music = np.zeros((n, 2))
     if stage == "final":
-        bed, hole = music_bed(mp, n, load(base / mp["track"]))
-        g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 2), (5, 2), (6.5, 0), (n / SR + 1, 0)])
+        bed, hole = music_bed(mp, n, lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base)))
+        g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 1), (5, 1), (6.5, 0), (n / SR + 1, 0)])
         for a, b in quiet_lines(script, tl):
             g = g * ride(n, [(0, 0), (a - .15, 0), (a, -10), (b - .05, -10), (b + .1, 0), (n / SR + 1, 0)])
         bed = make_room(bed) * g[:, None]
-        bed *= 10 ** ((vl - 14 - lufs(bed)) / 20)
+        bed *= 10 ** ((vl - 16 - lufs(bed)) / 20)
         music = bed * hole[:, None]
     end = int((hook_end(script, tl) if hook else n / SR) * SR)
     out = fade((voice + beds + hits + music)[:end], 0, .15 if hook else .02)
@@ -468,7 +579,13 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
         add("nothing startles", over <= .5, f"loudest effect {over:+.1f} dB against the voice's peaks", "<= 0 dB", "lower that cue")
     if stage == "final" and not hook:
         u = lufs(vo) - lufs(m)
-        add("music under the voice", L["music_under"][0] <= u <= L["music_under"][1], f"{u:.1f} LU", "13-15 LU", "change the music's level")
+        add("music under the voice", L["music_under"][0] <= u <= L["music_under"][1], f"{u:.1f} LU", "14.5-18 LU", "change the music's level")
+        t, N = texture(m), L["noise"]
+        bad = [k for k, v in t.items() if (v < N[k] if k == "notes" else v > N[k])]
+        add("music is not noise", not bad, ", ".join(f"{k} {v}" for k, v in t.items()), f"hiss <= {N['hiss']:.0f} dB, hum <= {N['hum']}, swell <= {N['swell']:.0f} dB, notes >= {N['notes']} a second", "take another track (plan --again)")
+        odd = [f"{p['lines'][0]}-{p['lines'][-1]} is {'/'.join(p['moods'][:2])}, its track {'/'.join(p['track_moods'])}" for p in mp.get("parts", []) if not set(p["moods"][:3]) & set(p["track_moods"])]
+        add("music fits each scene", bool(mp.get("parts")) and not odd, "; ".join(odd) or "; ".join(f"{p['lines'][0]}-{p['lines'][-1]} {p['moods'][0]}: {p['id']}" for p in mp.get("parts", [])) or "one track, no scenes",
+            "every scene's track carries one of its three strongest moods", "name the scene's mood in lines.json (\"mood\") and plan again")
         mean, low, line = clear_voice(tl, vo, out)
         add("clear voice", mean >= L["clear_voice"][0] and low >= L["clear_voice"][1], f"{mean:.2f}, worst line {line} {low:.2f}", f"ESTOI >= {L['clear_voice'][0]}, every line >= {L['clear_voice'][1]}",
             "lower the cues under that line 3 dB, or the music")

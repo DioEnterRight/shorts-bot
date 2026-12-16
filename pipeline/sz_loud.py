@@ -135,3 +135,36 @@ def soft_top(x: np.ndarray, top: float) -> np.ndarray:
 
     over = np.abs(x) > .7 * top
     return np.where(over, np.sign(x) * top * (.7 + .27 * erf((np.abs(x) / max(top, 1e-9) - .7) / .3)), x)
+
+
+def texture(x: np.ndarray) -> dict:
+    """What makes music noise under a narrator, in numbers: hiss (dB of its power above 4 kHz), hum (share below 200 Hz), notes (clear new sounds a second),
+    swell (dB between its loud and its quiet stretches)."""
+    from scipy.signal import stft
+
+    y = np.asarray(x, np.float64).reshape(len(x), -1).mean(1)
+    f, _, z = stft(y, SR, nperseg=2048, noverlap=1024)
+    p = np.abs(z) ** 2
+    t = p.sum(0)
+    on = t > t.max() * 1e-4
+    if t.max() <= 1e-14 or on.sum() < 20:
+        return {"hiss": -99.0, "hum": 0.0, "notes": 0.0, "swell": 0.0}
+    q = p[:, on]
+    edges = np.geomspace(60, 8000, 33)
+    bands = np.stack([q[(f >= a) & (f < b)].sum(0) if ((f >= a) & (f < b)).any() else np.zeros(q.shape[1]) for a, b in zip(edges, edges[1:])])
+    lv = 10 * np.log10(bands / bands.max() + 1e-5)
+    flux = np.maximum(0, lv[:, 2:] - lv[:, :-2]).mean(0)
+    hop = 1024 / SR
+    k = max(1, int(.08 / hop))
+    peaks = [i for i in range(k, len(flux) - k) if flux[i] == flux[i - k: i + k + 1].max() and flux[i] > np.median(flux) + 1.0]
+    b = 10 * np.log10(blocks(np.asarray(x).reshape(len(x), -1), 1.5, .5) + 1e-12)
+    b = b[b > b.max() - 30]
+    return {"hiss": round(float(10 * np.log10(q[f > 4000].sum() / q.sum() + 1e-10)), 1), "hum": round(float(q[f < 200].sum() / q.sum()), 2),
+            "notes": round(len(peaks) / (q.shape[1] * hop), 2), "swell": round(float(np.percentile(b, 95) - np.percentile(b, 15)), 1)}
+
+
+def soften(x: np.ndarray) -> np.ndarray:
+    """Music under a narrator: no rumble below 110 Hz, no hiss above 8 kHz."""
+    from scipy.signal import butter, sosfilt
+
+    return sosfilt(np.vstack([butter(2, 110, "high", fs=SR, output="sos"), butter(2, 8000, "low", fs=SR, output="sos")]), x, axis=0)
