@@ -252,3 +252,36 @@ def test_the_judge_is_told_the_measured_holds():
     text = director.holds_text([{"who": "stoker", "hand": "R", "part": "handle cab1 Ra", "t0": 1.0, "t1": 1.6, "off_mm": 15}])
     assert text == "stoker's right hand on 'handle cab1 Ra' 1.00-1.60 s, palm at most 15 mm off it"
     assert director.holds_text(None) == ""
+
+
+def test_climb_release_frames_are_required_visible_and_bound_to_review(tmp_path, monkeypatch):
+    from sz.ours.tools import model_lib
+
+    times = [float(t) for t in model_lib.DOOR_STILLS["class40"].split(",")]
+    assert times == sorted(set(times)) and {4.2, 4.3, 4.4} <= set(times)
+    e, _, pf = door_world(tmp_path, monkeypatch)
+    monkeypatch.setitem(director.DOOR_PART, "box", "class40")
+    d = pf / "door" / "rough"
+    ev = json.loads((d / "evidence.json").read_text())
+    ev["film_sha"] = director.door_film_sha("box")
+    ev["files"] = [f"t{t:05.2f}.jpg" for t in times]
+    (d / "evidence.json").write_text(json.dumps(ev))
+    for name in ev["files"]:
+        (d / name).write_bytes(name.encode())
+    hp = pf / "hands" / "climb"
+    hp.mkdir(parents=True)
+    crop = hp / "hand.jpg"
+    crop.write_bytes(b"grip")
+    (hp / "grips.json").write_text(json.dumps(dict(ev, stagecheck_pass=True, grips=[{"file": str(crop)}])))
+    packets = []
+    monkeypatch.setattr(director, "dress", lambda pk, d: pk)
+    monkeypatch.setattr(director, "judge", lambda pk, *a, **k: packets.append(pk) or {"verdict": "pass", "fixes": []})
+    assert director.door_pass("box", "rough")["verdict"] == "pass"
+    assert [Path(f).name for f in packets[0]["files"][:3]] == ["t04.20.jpg", "t04.30.jpg", "t04.40.jpg"]
+    assert "wrists" in director.door_questions(e, "rough")[0]
+    (d / "t04.30.jpg").write_bytes(b"changed")
+    director.door_pass("box", "rough")
+    assert packets[0]["film_sha"] != packets[1]["film_sha"]
+    (d / "t04.30.jpg").write_bytes(b"")
+    assert "door:release" in {f["kind"] for f in director.door_pass("box", "rough")["fixes"]}
+    assert len(packets) == 2

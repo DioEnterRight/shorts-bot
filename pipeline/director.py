@@ -1186,6 +1186,7 @@ GRIP_KINDS = ("round", "sides", "handle", "neck")
 DOOR_PART = {"class40": "class40", "br_handlamp": "lamp", "gpo_mailbag": "bag"}   # ?part= of the door-open test film (sz/ours/tests/door_test)
 WALK_PART = {"class40": "class40walk"}   # its full-model walk is a film of its own; the lamp's and the bag's door-open film is their walk
 DOOR_STAGES = ("rough", "mid", "final")
+RAIL_RELEASE = (4.2, 4.3, 4.4)  # between the last grip crop and the walk
 
 
 def load_json(p: Path):
@@ -1372,6 +1373,8 @@ def door_questions(e: dict, stage: str) -> list[str]:
     what = {"rough": "half-size stills of the test film", "mid": "full-size stills and a strip every half second", "final": "the rendered film: strips at 4 frames a second and full frames"}[stage]
     who = ("a figure climbs in: 1.0-1.6 s both hands on the grab rails, then the left hand holds on while the right reaches for the door's own pull handle (not the rail) and pushes it in "
            "(1.9-2.4 s), from 2.8 s both rails again, the fists running up them, "
+           "At 4.2, 4.3 and 4.4 s trace both wrists through the release. Do the hands leave the rails near hip height, drop past the thighs with backs outward, "
+           "and stay connected without crossing the cab wall? Distinguish temporary occlusion by the doorway from clipping. Flag uncertainty if the view cannot resolve it. "
            "8 s the right hand on the power lever; PACKET.grips holds the crops") if DOOR_PART.get(e["id"]) == "class40" else "it is opened by itself on purpose, to show the mechanism: no hand is expected"
     out = [f"DOOR-OPEN TEST of one library model, stage {stage} ({what}); {who}. Does the part open, and does it turn about its hinge (a soft mouth: widen by its cloth), not slide, shrink or vanish?",
            "Open, is there a real inside (named things with their own shape at different depths), not an empty shell, a flat picture or a black hole? Name what you see inside.",
@@ -1462,10 +1465,22 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
     hp = load_json(pf / "hands" / "climb" / "grips.json") or {}
     fresh = {k: hp.get(k) for k in now} == now and hp.get("stagecheck_pass")   # crops of another module or film prove nothing about this one
     grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in hp.get("grips") or []] if figure and fresh else []
-    crops = hashlib.sha256(b"".join(Path(g["file"]).read_bytes() for g in grips if Path(g["file"]).exists())).hexdigest()[:8] if grips else ""   # a pass is for the crops the judge saw
-    if figure and not grips:
-        bad("hands", "no passing grip crops of the climb on this module and film", f"model_lib.py hands {mid} climb")
-        machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
+    crops = hashlib.sha256(b"".join(Path(g["file"]).read_bytes() for g in grips if Path(g["file"]).is_file())).hexdigest()[:8] if grips else ""   # a pass is for the crops the judge saw
+    if figure:
+        if not grips or any(not Path(g["file"]).is_file() or not Path(g["file"]).stat().st_size for g in grips):
+            bad("hands", "missing climb grip evidence on this module and film", f"model_lib.py hands {mid} climb")
+        # Keep these frames within the eight-image limit after the grip sheet
+        # and sight check. The normal grip crops stop before the hands open.
+        release = [(d / f"t{t:05.2f}.jpg").resolve() for t in RAIL_RELEASE]
+        missing = [f.name for f in release if str(f) not in files or not f.is_file() or not f.stat().st_size]
+        if missing:
+            bad("release", "missing rail release frames: " + ", ".join(missing), f"model_lib.py door {mid} {stage}")
+        else:
+            first = [str(f) for f in release]
+            files = first + [f for f in files if f not in first]
+            crops += "+" + files_sha(release)
+        if fixes:
+            machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
     packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}" + (f"+{crops}" if crops else ""), "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
               "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
