@@ -3711,6 +3711,24 @@
       "video_id": "20261216-143031-en-minimum-payments-on-store-cr",
       "status": "produced",
       "created": "2026-12-16T14:39+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
+      "question": "पंक्चर वाले की दुकान के बाहर पड़े टायर का क्या होता है?",
+      "hook": "इस लड़के ने फेंके हुए टायर से 45 दिन में ₹28,000 कमा लिए!",
+      "angle": "R1 with a clear before-and-after: a black dirty tyre becomes a bright cafe seat. The stock has 20 unusable tyres as a lost line.",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261216-144153-hi-discarded-tyres-painted-into",
+      "status": "produced",
+      "created": "2026-12-16T17:17+05:30"
     }
   ],
   "backlog": [
@@ -4204,73 +4222,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
-      "title": "Purana Tyre Wala 🛞",
-      "question": "पंक्चर वाले की दुकान के बाहर पड़े टायर का क्या होता है?",
-      "hook": "इस लड़के ने फेंके हुए टायर से 45 दिन में ₹28,000 कमा लिए!",
-      "angle": "R1 with a clear before-and-after: a black dirty tyre becomes a bright cafe seat. The stock has 20 unusable tyres as a lost line.",
-      "why_care": "People see tyres in every lane and never see a product in them.",
-      "payoff": "मॉडल: कबाड़ को रंग, रंग को दाम।",
-      "visual_moments": [
-        "Pile of tyres outside a puncture shop",
-        "Paint brush transforming a tyre",
-        "Cafe terrace full of tyre seats"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "mohalla",
-        "structure": "karz_season_galti",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 100,
-            "unit": "tyre piece",
-            "unit_price": 450,
-            "amount": 45000,
-            "seller": "hero",
-            "buyer": "cafes, schools and housing societies"
-          },
-          {
-            "kind": "cost",
-            "amount": 12000,
-            "why": "buying 120 tyres at ₹100 each"
-          },
-          {
-            "kind": "cost",
-            "amount": 5000,
-            "why": "paint, brushes and cleaning"
-          }
-        ],
-        "net": 28000,
-        "stock": {
-          "unit": "tyre piece",
-          "total": 120,
-          "lost": 20
-        },
-        "context": []
-      },
-      "research_basis": "Evergreen. Tyre planters and seats are a common upcycling product. Prices are estimates.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",

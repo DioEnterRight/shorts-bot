@@ -7337,6 +7337,32 @@
       "tag": "vid-20261216-143031-en-minimum-payments-on-store-cr",
       "status": "queued",
       "created": "2026-12-16T14:39+05:30"
+    },
+    {
+      "id": "20261216-144153-hi-discarded-tyres-painted-into",
+      "title": "Purana Tyre Wala 🛞",
+      "topic": "Discarded tyres painted into cafe seats and planters",
+      "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "इस लड़के ने फेंके हुए टायर से 45 दिन में ₹28,000 कमा लिए!",
+      "duration": 69.73,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261216-144153-hi-discarded-tyres-painted-into",
+      "status": "queued",
+      "created": "2026-12-16T17:17+05:30"
     }
   ],
   "version": 2,
