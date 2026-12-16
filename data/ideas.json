@@ -3783,6 +3783,24 @@
       "video_id": "20261216-231155-en-the-day-money-became-paper",
       "status": "produced",
       "created": "2026-12-17T01:35+05:30"
+    },
+    {
+      "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
+      "question": "How did one bad earnings report crash the stock market?",
+      "hook": "One company's bad quarter started the Great Depression.",
+      "angle": "Explains the 'herding' behavior in markets, where one negative signal triggers a cascade of selling, even if the overall economy is still healthy.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-013731-en-the-1929-stock-market-crash",
+      "status": "produced",
+      "created": "2026-12-17T03:58+05:30"
     }
   ],
   "backlog": [
@@ -5061,44 +5079,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
-      "title": "The Quarter That Broke the Market",
-      "question": "How did one bad earnings report crash the stock market?",
-      "hook": "One company's bad quarter started the Great Depression.",
-      "angle": "Explains the 'herding' behavior in markets, where one negative signal triggers a cascade of selling, even if the overall economy is still healthy.",
-      "why_care": "It shows how fragile market confidence is and how easily panic can spread.",
-      "payoff": "The market didn't crash because of the economy; it crashed because of fear.",
-      "visual_moments": [
-        "A newspaper with a headline 'COMPANY X REPORTS LOW PROFITS'.",
-        "A stock ticker tape rapidly changing from green to red.",
-        "A crowd of people in a stock exchange, all screaming and selling, the floor covered in papers.",
-        "A man looking at his portfolio, now worth a fraction of its value, while the economy outside is still running."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Business Crises",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "chain_reaction",
-        "hook": "countdown_tease",
-        "tone": "suspense",
-        "ending": "karma_payback"
-      },
-      "research_basis": "The 1929 crash was triggered by a combination of factors, including overvaluation, margin buying, and a loss of confidence. The 'Black Tuesday' crash on October 29, 1929, was the final trigger, but the decline had been building for months.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-16T20:15+05:30"
     },
     {
       "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",

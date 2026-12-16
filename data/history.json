@@ -7472,6 +7472,32 @@
       "yt_video_id": "_bhZEsrwumc",
       "yt_state": "posted",
       "published_at": "2026-12-17T03:01+05:30"
+    },
+    {
+      "id": "20261217-013731-en-the-1929-stock-market-crash",
+      "title": "The Report Card That Broke Wall Street",
+      "topic": "The 1929 Stock Market Crash",
+      "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "The world’s biggest stock market collapsed because of one bad report card.",
+      "duration": 54.32,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261217-013731-en-the-1929-stock-market-crash",
+      "status": "queued",
+      "created": "2026-12-17T03:58+05:30"
     }
   ],
   "version": 2,
