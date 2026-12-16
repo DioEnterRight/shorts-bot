@@ -237,3 +237,21 @@ def test_reel_dumps_render_pbr_with_their_hdri_and_kit_dumps_toon(monkeypatch):
     assert hdri and all(f"'{h}'" in reel_env for h in hdri)  # Blender loads the very files the kit lights reels with
     dump = (ROOT / ".claude/skills/animated-shorts-kit/code/src/engine/render/sceneDump.tsx").read_text(encoding="utf-8")
     assert "style: STYLE" in dump and "hdriOf(" in dump  # the sidecar says which plan style and HDRI it came from
+
+
+def test_the_check_compares_by_frame_number_not_by_timestamp(tmp_path):
+    """16 Dec 2026: parts whose length is no whole number of microseconds (76 frames) join to timestamps one tick early. The ssim filter
+    pairs by time, so it compared with the sample 2 s before and two good 24-part finals were thrown away"""
+    enc = ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000"]
+    ff = ["ffmpeg", "-v", "error", "-y"]
+    n, k = 1809, 76
+    src = ["-f", "lavfi", "-i", "testsrc2=s=90x160:r=30"]
+    subprocess.run([*ff, *src, "-frames:v", str(n), *enc, tmp_path / "preview.mp4"], check=True)
+    rows = []
+    for a in range(0, n, k):
+        subprocess.run([*ff, *src, "-vf", f"trim=start_frame={a}:end_frame={min(a + k, n)},setpts=PTS-STARTPTS", "-frames:v", str(min(k, n - a)), *enc, tmp_path / f"c_{a}.mp4"], check=True)
+        rows.append(f"file 'c_{a}.mp4'\n")
+    (tmp_path / "list.txt").write_text("".join(rows))
+    subprocess.run([*ff, "-f", "concat", "-safe", "0", "-i", tmp_path / "list.txt", "-c", "copy", tmp_path / "picture.mp4"], check=True)
+    pairs = blender_render.compare(tmp_path / "picture.mp4", tmp_path / "preview.mp4")
+    assert len(pairs) == 31 and min(s for _, s in pairs) > 0.95, pairs
