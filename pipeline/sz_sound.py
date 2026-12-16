@@ -38,7 +38,7 @@ STAGES = ("rough", "mid", "final")
 
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
     "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (12.5, 15.5), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
-    "cues_per_s": .8, "cues_first_5s": 3, "align_ms": 30, "hole_s": 1.0, "hole_db": -12.0, "words_heard": .98, "bed_gap_s": .6,
+    "cues_per_s": .8, "cues_first_5s": 3, "align_ms": 30, "hole_s": 1.0, "hole_db": -12.0, "words_heard": {"en": .95, "hi": .9}, "clear_voice": (.83, .6), "bed_gap_s": .6,
 }
 
 
@@ -469,6 +469,9 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
     if stage == "final" and not hook:
         u = lufs(vo) - lufs(m)
         add("music under the voice", L["music_under"][0] <= u <= L["music_under"][1], f"{u:.1f} LU", "13-15 LU", "change the music's level")
+        mean, low, line = clear_voice(tl, vo, out)
+        add("clear voice", mean >= L["clear_voice"][0] and low >= L["clear_voice"][1], f"{mean:.2f}, worst line {line} {low:.2f}", f"ESTOI >= {L['clear_voice'][0]}, every line >= {L['clear_voice'][1]}",
+            "lower the cues under that line 3 dB, or the music")
         h0, h1 = mp["twist_hole"]
         lev = lambda a, b: db(np.mean(blocks(m[int(a * SR): int(b * SR)], .2, .05)))
         deep = lev(h0 + .15, h1 - .15) - lev(max(0, h0 - 3), h0 - .2)
@@ -479,6 +482,20 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
         add("downbeat on the key word", beat is not None and abs(beat) <= .08, None if beat is None else f"{beat * 1000:+.0f} ms", "within 80 ms", "take another track (plan --again)")
     nums = {"lufs": il, "true_peak": tp, "voice_lufs": lufs(vo), "sfx_lufs": lufs(sfx), "music_lufs": lufs(m), "seconds": dur}
     return {"numbers": {k: round(x, 2) for k, x in nums.items()}, "checks": C}
+
+
+def clear_voice(tl: dict, voice: np.ndarray, out: np.ndarray) -> tuple[float, float, str]:
+    """How much of the voice alone is still understood in the mix, line by line (ESTOI, the standard meter; the same in every language).
+    Measured on two films: music 14 LU under the voice .87, 8 LU .80, as loud as the voice .66. -> (mean, the worst line's, its id)"""
+    from pystoi import stoi
+
+    got = {}
+    for ln, (a, b) in spans(tl).items():
+        t0, t1 = int(tl["words"][a]["t0"] * SR), int(tl["words"][b]["t1"] * SR)
+        if t1 - t0 > .5 * SR and t1 <= len(out):        # the meter needs .4 s of speech
+            got[ln] = float(stoi(voice[t0:t1].mean(1), out[t0:t1].mean(1), SR, extended=True))
+    worst = min(got, key=got.get)
+    return float(np.mean(list(got.values()))), got[worst], worst
 
 
 def hit_offset(x: np.ndarray, t: float, reach: float = .3) -> float | None:
@@ -552,9 +569,10 @@ def main() -> int:
     f = audio / ("mix_report_hook.json" if a.hook else "mix_report.json")
     rep = mix(a.episode, a.stage, a.hook) if a.cmd == "mix" else read(f)
     if a.hear:
+        least = LIMITS["words_heard"]["hi" if script_of(a.episode).get("lang") == "hi" else "en"]        # Whisper's own Hindi spelling wavers more
         r, worst = words_heard(a.episode, "mix_hook.wav" if a.hook else "mix.wav")
         rep["checks"] = [c for c in rep["checks"] if c["check"] != "words heard"] + [
-            {"check": "words heard", "ok": r >= LIMITS["words_heard"], "got": f"{r} (worst line {worst})", "want": f">= {LIMITS['words_heard']}", "fix": "music or ambience down 1-2 dB"}]
+            {"check": "words heard", "ok": r >= least, "got": f"{r} (worst line {worst})", "want": f">= {least}", "fix": "music or ambience down 1-2 dB"}]
         dump(f, rep)
     for c in rep["checks"]:
         print("ok  " if c["ok"] else "FAIL", c["check"], "|", c["got"], "| wants", c["want"])

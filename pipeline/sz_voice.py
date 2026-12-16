@@ -33,7 +33,7 @@ SR = 48000
 OURS = ROOT / "sz" / "ours" / "sound"
 VOICES = OURS / "voices.json"
 ZONOS = Path(os.environ.get("ZONOS3_DIR") or MODELS / "zonos3")
-SPEED_LIMIT = 1.12      # atempo beyond this is heard as a chipmunk or a drawl: the pace is set by the engine, this only trims it
+SPEED_LIMIT = 1.16      # atempo beyond this is heard as a chipmunk or a drawl: the pace is set by the engine, this only trims it
 CLONE_SLOT = None       # a speaker file whose owner's terms allow cloning (voices.json "clone"); None = stock voices only
 _WHISPER: dict = {}
 

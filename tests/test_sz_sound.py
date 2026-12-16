@@ -60,6 +60,13 @@ LINES = ["A clerk paid for one glove and a map.", "He put the glove on the night
          "So the clerk kept the money and the key."]
 
 
+def syllable(k):
+    """Something a speech meter takes for speech: a buzz with its own colour in every word."""
+    r = np.random.default_rng(k)
+    x = sum(tone(140 * h, .22, float(a)) for h, a in enumerate(r.uniform(0, 1, 40) ** 3 / np.sqrt(np.arange(1, 41)), 1)) * np.hanning(int(.22 * SR)) ** .5
+    return x / np.abs(x).max() * .5
+
+
 def episode(tmp_path, name="ep", lang="en", **meta):
     ep = tmp_path / name
     (ep / "audio").mkdir(parents=True)
@@ -70,7 +77,7 @@ def episode(tmp_path, name="ep", lang="en", **meta):
         for w in ln["text"].split():
             words.append({"i": len(words), "w": w, "t0": round(t, 3), "t1": round(t + .22, 3), "line": ln["id"]})
             a = int(t * SR)
-            wav[a: a + int(.22 * SR)] += tone(140, .22, .4) + tone(900, .22, .12)
+            wav[a: a + int(.22 * SR)] += syllable(len(words))
             t += .25
         t += .28
     end = words[-1]["t1"]
@@ -206,6 +213,7 @@ def test_each_check_catches_its_fault(lib, tmp_path):
     assert "on the word" in run(index=bad)
     assert "hole under the twist" in run(mus=dict(mp, twist_hole=[mp["twist_hole"][0], mp["twist_hole"][0] + .3]))
     assert "last hit on the last word" in run(mus=dict(mp, final_hit_track_t=mp["final_hit_track_t"] + .22, part_b_from=mp["part_b_from"] + .22))
+    assert "clear voice" in run([dict(e, db=e["db"] + 30) if e["event"].startswith("ambience") else e for e in good])
     assert "downbeat on the key word" in run(mus=dict(mp, music_start=mp["music_start"] + .13))
 
 
@@ -257,7 +265,7 @@ def test_the_words_are_heard_line_by_line(film):
 
     assert sz_sound.words_heard(ep, ear=ear)[0] == 1 and len(n) == 2 * len(LINES)
     n.clear()
-    assert sz_sound.words_heard(ep, ear=lambda x, lang: ear(x, lang, True))[0] < sz_sound.LIMITS["words_heard"]
+    assert sz_sound.words_heard(ep, ear=lambda x, lang: ear(x, lang, True))[0] < sz_sound.LIMITS["words_heard"]["en"]
 
 
 def test_no_library_or_no_voice_never_stops_the_picture(tmp_path, monkeypatch):
