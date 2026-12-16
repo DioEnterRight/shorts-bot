@@ -309,3 +309,18 @@ def test_a_one_word_line_that_comes_out_empty_is_spoken_slower(monkeypatch):
     monkeypatch.setattr(sz_voice, "zonos_line", lambda *a: np.zeros(SR // 10, np.float32))
     with pytest.raises(RuntimeError, match="line 1 came out empty"):
         sz_voice.speak_zonos(["Almost."], {"rate": 18.0}, "en", ear=lambda x, lang: [])
+
+
+def test_digits_are_spoken_as_words():
+    say = sz_voice.say_numbers
+    assert say("In 1963, 27 men took 2.6 million.") == "In nineteen sixty three, twenty seven men took two point six million."
+    assert say("1905, 2000, 1,250") == "nineteen oh five, two thousand, one thousand two hundred fifty"
+
+
+def test_a_line_that_loses_its_words_never_ships(monkeypatch):
+    rates = []
+    monkeypatch.setattr(sz_voice, "zonos_line", lambda t, s, seed: (rates.append(round(s["rate"], 1)), take())[1])
+    with pytest.raises(RuntimeError, match="not what was written"):
+        sz_voice.speak_zonos(["In 1963, a gang stopped a mail train with a glove and a battery."], {"rate": 17.0, "takes": 3}, "en",
+                             ear=lambda x, lang: [(0, .5, w) for w in "a gang stopped".split()])
+    assert rates == [17.0, 16.0, 15.0]

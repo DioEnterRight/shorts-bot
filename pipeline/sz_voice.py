@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -110,6 +111,30 @@ def level(segs: list[np.ndarray]) -> list[np.ndarray]:
 
 
 # ───────────────────────── word times ─────────────────────────
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = ". . twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def say_number(n: int, year: bool = True) -> str:
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + (f" {ONES[n % 10]}" if n % 10 else "")
+    if year and 1100 <= n < 2000 and n % 100:            # a year: nineteen sixty three, nineteen oh five
+        return f"{say_number(n // 100)} {'oh ' if n % 100 < 10 else ''}{say_number(n % 100)}"
+    for size, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= size:
+            return f"{say_number(n // size)} {name}" + (f" {say_number(n % size)}" if n % size else "")
+    return ""
+
+
+def say_numbers(text: str) -> str:
+    """English digits as the words a narrator says. Zonos gives a line its time by its letters: "1963" got the time of four letters and ate the words after it."""
+    text = re.sub(r"\d{1,3}(?:,\d{3})+", lambda m: say_number(int(m[0].replace(",", "")), False), text)
+    text = re.sub(r"(\d+)\.(\d+)", lambda m: f"{say_number(int(m[1]))} point {' '.join(ONES[int(c)] for c in m[2])}", text)
+    return re.sub(r"\d+", lambda m: say_number(int(m[0])), text)
+
+
 def hear(x: np.ndarray, lang: str) -> list[tuple[float, float, str]]:
     """Whisper's words of one line: [(start, end, word)]."""
     from faster_whisper import WhisperModel
@@ -117,8 +142,12 @@ def hear(x: np.ndarray, lang: str) -> list[tuple[float, float, str]]:
     name = os.environ.get("SZ_WHISPER_WORDS") or ("small" if lang == "hi" else "base.en")
     if name not in _WHISPER:
         _WHISPER[name] = WhisperModel(name, device="cpu", compute_type="int8")
-    segs, _ = _WHISPER[name].transcribe(to_sr(x, SR, 16000), language="hi" if lang == "hi" else "en", beam_size=5, word_timestamps=True)
-    return [(float(w.start), float(w.end), w.word.strip()) for s in segs for w in s.words or []]
+    model = _WHISPER[name]
+    digits = [i for t, i in model.hf_tokenizer.get_vocab().items() if any(c.isdigit() for c in t) and not t.startswith("<|")]
+    x = np.pad(to_sr(x, SR, 16000), (3200, 8000))         # silence around the line: without it Whisper drops a last word
+    # no digits: what is said comes out as words, so a number is compared like every other word
+    segs, _ = model.transcribe(x, suppress_tokens=[-1, *digits], language="hi" if lang == "hi" else "en", beam_size=5, word_timestamps=True)
+    return [(max(0.0, float(w.start) - .2), max(0.0, float(w.end) - .2), w.word.strip()) for s in segs for w in s.words or []]
 
 
 def word_spans(text: str, x: np.ndarray, marks: list | None, lang: str, ear=hear) -> list[tuple[float, float]]:
@@ -156,30 +185,33 @@ def similar(text: str, heard: list, lang: str) -> float:
 
     from .common import norm_text
 
-    a, b = [norm_text(w) for w in text.split()], [norm_text(w[2]) for w in heard]
+    a, b = [norm_text(w) for w in (say_numbers(text) if lang == "en" else text).split()], [norm_text(w[2]) for w in heard]
     return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio() if a and b else 0.0
 
 
 def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
-    """Line by line; each line gets up to s["takes"] seeds and keeps the first one heard right (else the best heard)."""
+    """Line by line; each line gets up to s["takes"] seeds, each a little slower (a quick line can lose its last words), and keeps the first one heard
+    right, else the best heard. A line nobody can make out fails the engine: the next voice takes the film."""
     out = []
     for i, t in enumerate(lines):
         best, empty, k = None, 0, 0
         while k < int(s.get("takes", 3)) + min(empty, 4):
-            x = zonos_line(t, dict(s, rate=float(s["rate"]) * .85 ** empty), int(s.get("seed", 7)) + 101 * k)
+            x = zonos_line(say_numbers(t), dict(s, rate=float(s["rate"]) * .85 ** empty * .94 ** (k - empty)), int(s.get("seed", 7)) + 101 * k)
             x = squeeze(trim(x), float(s.get("inner_pause", .22)))
             k += 1
             if len(x) < .2 * SR:        # a line of one word can come out empty at a quick rate: the next take is slower
                 empty += 1
                 continue
             marks = ear(x, lang)
-            r = similar(t, marks, lang)
+            r = similar(t, marks, lang) - (0 if marks and similar(t.split()[-1], marks[-1:], lang) else .1)      # a lost last word is the usual fault
             if best is None or r > best[0]:
                 best = (r, x, marks)
             if r >= .97:
                 break
         if best is None:
             raise RuntimeError(f"zonos: line {i + 1} came out empty")
+        if best[0] < .7:
+            raise RuntimeError(f"zonos: line {i + 1} is not what was written (heard {best[0]:.2f}: {' '.join(w[2] for w in best[2])[:80]})")
         out.append((best[1], best[2]))
     return out
 

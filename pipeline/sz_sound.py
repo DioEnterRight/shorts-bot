@@ -79,7 +79,7 @@ CUES = [  # word starts (English, Hindi) -> the tag of the sound a viewer expect
     ("ship boat harbour harbor जहाज़ नाव बंदरगाह", "ship_horn", "bed", -16), ("door gate दरवाज़", "door", "hit", -9), ("lock key ताल चाबी", "lock", "hit", -10), ("chain ज़ंजीर", "chain", "hit", -12),
     ("money cash coin dollar pound rupee paid pay sold sell price पैस रुपय सिक्क नोट बेच दाम कीमत", "coins", "hit", -10), ("till shop दुकान", "till", "hit", -11),
     ("paper letter ticket map note page contract कागज़ चिट्ठी टिकट नक्श पर्च", "paper", "hit", -12), ("stamp seal मुहर", "stamp", "hit", -9), ("write wrote pen signed लिख कलम दस्तख़त", "writing", "hit", -13),
-    ("police prison jail judge पुलिस जेल", "metal", "hit", -10), ("box crate parcel sack basket बक्स डिब्ब बोर संदूक टोकर", "thump", "hit", -10), ("glass bottle काँच शीश बोतल", "glass", "hit", -12),
+    ("police prison jail judge पुलिस जेल", "metal", "hit", -10), ("box crate parcel sack basket बक्स डिब्ब बोरे बोरी बोरि बोरो संदूक टोकर", "thump", "hit", -10), ("glass bottle काँच शीश बोतल", "glass", "hit", -12),
     ("walk step ran run fled climbed चल भाग दौड़ सीढ़ि", "steps", "bed", -15), ("crowd people everyone भीड़ लोग", "crowd", "bed", -19), ("laugh joke हँस मज़ाक", "laugh", "hit", -13),
     ("shock gasp empty gone vanished गायब खाली", "gasp", "hit", -13), ("clock hour morning घड़ी सुबह घंट", "clock", "hit", -14), ("bell घंटी", "bell", "hit", -12),
     ("hammer nail broke हथौड़ कील तोड़", "hammer", "hit", -10), ("stone brick wall पत्थर ईंट दीवार", "stone", "hit", -11), ("rope tied रस्स बाँध", "rope", "hit", -13), ("cloth coat glove shirt कपड़ कोट दस्तान", "cloth", "hit", -13),
@@ -90,7 +90,7 @@ PLACES = [  # words of a line -> the ambience under it; a line's own "place" in 
     ("rain storm बारिश तूफ़ान", "amb_rain"), ("farm field barn village forest खेत गाँव जंगल", "amb_birds"), ("factory machine works मशीन फ़ैक्टर फैक्ट्र", "amb_factory"), ("station train railway स्टेशन ट्रेन रेल", "amb_station"),
     ("kitchen bakery restaurant cook रसोई होटल", "amb_kitchen"), ("office bank museum court room बैंक दफ़्तर अदालत म्यूज़ियम कमर", "amb_room"), ("wind snow mountain desert पहाड़ बर्फ़", "amb_wind"),
 ]
-SMALL = ["cloth", "steps_one", "paper", "gasp", "grunt", "thump", "sigh", "murmur", "coins", "rope", "clock", "glass", "stone", "lock"]     # foley that fills a silent stretch
+SMALL = ["cloth", "steps_one", "paper", "cloth", "thump", "steps_one", "rope", "paper"]     # foley that fills a silent stretch
 STOP = set("a an the of in on at to for and or but so it its his her their he she they was were had did not one with by from as that this there then who को का की के ने से में पर और था थी थे है हैं एक वह उस यह इस तो भी कर".split())
 
 
@@ -247,16 +247,18 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
     add(len(words) - 1, words[-1]["t1"] - words[-1]["t0"], pick("boom", "thump"), -12, "hit", "weight under the last hit")
     if idx.get("signature"):
         add(len(words) - 1, words[-1]["t1"] - words[-1]["t0"] + .22, idx["signature"], -12, "hit", "signature: the end card")
-    for k in range(60):
+    stuck = set()
+    for k in range(80):
         ts = [0.0, *sorted(at(e) for e in ev if not e["event"].startswith("ambience")), end - TAIL]
-        gap = next(((a, b) for a, b in pairwise(ts) if b - a > (.95 if a < 5 else 1.35)), None)
+        gap = next(((a, b) for a, b in pairwise(ts) if b - a > (.95 if a < 5 else 1.35) and (a, b) not in stuck), None)
         if gap is None:
             break
         mid = gap[0] + min(gap[1] - gap[0], 2.2) / 2
         w = min(words, key=lambda q: abs(q["t0"] - mid))
         got = pick(*SMALL[k % len(SMALL):], *SMALL[: k % len(SMALL)])
         if not got or min(abs(w["t0"] - t) for t in ts) < .2:
-            break
+            stuck.add(gap)
+            continue
         add(w["i"], 0.0, got, -15 if w["t0"] > 5 else -11, "hit", f"small foley: {got}")
     return sorted(ev, key=at)
 
@@ -482,7 +484,7 @@ def hit_offset(x: np.ndarray, t: float, reach: float = .3) -> float | None:
 
 def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
     """Is the narrator still understood? Each line on its own (Whisper skips stretches of a long file): what it hears in the mix against what it hears
-    in the voice alone, or the script, letter by letter. -> (share of the letters, the worst line)"""
+    in the voice alone, letter by letter; a line as near to the script in the mix as in the voice alone has lost nothing. -> (share, the worst line)"""
     import difflib
 
     import soundfile as sf
@@ -503,7 +505,8 @@ def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
         if t1 > len(tracks[1]) / SR + .2:
             break               # the hook's mix ends here
         alone, mixed = ("".join(clean(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], str(script.get("lang", "en")))) for x in tracks)
-        r = max(same(alone, mixed), same("".join(map(clean, ln["text"].split())), mixed))
+        text = "".join(map(clean, sz_voice.say_numbers(ln["text"]).split() if script.get("lang", "en") == "en" else ln["text"].split()))
+        r = max(same(alone, mixed), min(1.0, same(text, mixed) / max(.01, same(text, alone))))
         size = len(ln["text"])
         got, n, worst = got + r * size, n + size, min(worst, (round(r, 2), ln["id"]))
     return round(got / max(1, n), 3), f"{worst[1]} {worst[0]}"
