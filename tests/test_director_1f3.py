@@ -226,7 +226,7 @@ def test_the_script_step_is_judged_on_words_not_on_pictures():
     step asks eight questions about the words; doubt stays a reject, and every picture step keeps the picture questions."""
     ev = {"step": "script", "done_steps": [], "rules": [{"stage": "story", "rule": "x", "ok": True, "detail": ""}], "needs": [], "modules": [], "years": []}
     story = {"plant": {"line": "l4", "object": "barrel"}, "payoff": {"line": "l11", "object": "barrel"}, "facts": ["the barrel was empty"]}
-    pk = {"episode": "e", "step": "script", "film_sha": "f", "files": [], "grips": [], "lines": [], "needs": [], "work": "free", "story": story}
+    pk = {"episode": "e", "step": "script", "film_sha": "abc123", "files": [], "grips": [], "lines": [], "needs": [], "work": "free", "story": story}
     text = director.judge_prompt(pk, False)
     assert all(q in text for q in director.QUESTIONS_SCRIPT) and not any(q in text for q in director.QUESTIONS_FREE) and "the barrel was empty" in text
     assert len(director.QUESTIONS_SCRIPT) == len(director.QUESTIONS_FREE)
