@@ -16,3 +16,4 @@
 {"key": "6d2e25f8ff5cdce26539", "verdict": "pass", "fixes": []}
 {"key": "a357c10f23f3b785bc92", "verdict": "pass", "fixes": []}
 {"key": "c71692eaa8c76ec3bfaf", "verdict": "pass", "fixes": []}
+{"key": "ad0c056205db1307b36a", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The right fist on the cab door pull handle is slightly below and overlapping the handle in the small crop. It reads as holding it at full size (t02.50).", "where": "2.2-2.5 s", "fix": "Optional: raise the grip a few cm so the fist wraps the handle's centre."}]}

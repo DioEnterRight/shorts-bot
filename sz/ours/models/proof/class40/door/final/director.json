@@ -1,0 +1,79 @@
+{
+ "id": "class40",
+ "stage": "final",
+ "module_sha": "233902c1f5a2f8ac",
+ "film_sha": "f912e315f87bfae1",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The right fist on the cab door pull handle is slightly below and overlapping the handle in the small crop. It reads as holding it at full size (t02.50).",
+   "where": "2.2-2.5 s",
+   "fix": "Optional: raise the grip a few cm so the fist wraps the handle's centre."
+  }
+ ],
+ "answer": {
+  "film_sha": "233902c1f5a2f8ac+f912e315f87bfae1+final",
+  "sight": "7870",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cab door hinges inward and turns about its hinge edge, with no slide, shrink or vanish. Shut at 0-1.75 s, it is ajar at ~2.25 s and shows its dark inner face at 2.5 s, with its window foreshortened. By 3.0-3.5 s it is pushed back against the inside wall. Both fists sit on the grab rails from 1.0 to 1.6 s. At 1.75-2.0 s the left fist stays on the rail while the right hand goes to the door's own small pull handle, not the rail. Both rails are held again from 2.8 s and the fists run up them to 4.25 s. At 8.2 s the right glove rests on the power lever.",
+   "2": "Yes, a real furnished cab at several depths: ceiling lamp, a wall lamp and hook, a bulkhead door with its own window, red swivel stools on pedestals, a driver's desk with a four-dial gauge cluster, two valve or brake stands, brass levers, a blue kettle, a switch panel with red and blue lamps, a green fan or heater, cab windows showing trees, a wiper on the windscreen, and a plank floor with stains. It is not a shell or a flat picture.",
+   "3": "No gap, hole or see-through wall in any frame I opened. The door leaf has thickness and a window, and it stays inside the frame as it swings. The figure is partly behind the near stool at 6-8 s, but that is correct depth order, not a pass-through. The sit at 8 s puts the hips on the far stool.",
+   "4": "Yes. The opening is lit warm and in focus from 2.5 s, and nothing blocks it. The figure's head covers part of the interior at 3.4-4.6 s while it climbs, which is natural. The interior is clear from 6 s.",
+   "5": "Ours is a different type (a green diesel against a teal steam loco), so type and colour are not compared. The interior and the closed-door detail match the PACK for finish: rounded seats, gauges, planks, lamp glow. Clearly weaker: the far and side exterior views (side_by_side, panels 4-5) are flat, boxy slab sides with little relief, bevel or panel depth next to the PACK's brass trim and highlights. This is a note, not a blocker, since the facts do not call for more detail."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.2-2.5 s",
+    "what": "The right fist on the cab door pull handle is slightly below and overlapping the handle in the small crop. It reads as holding it at full size (t02.50).",
+    "fix": "Optional: raise the grip a few cm so the fist wraps the handle's centre."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side panels 4-5",
+    "what": "The exterior reads flat at distance next to the PACK model. The facts do not source more detail.",
+    "fix": "Optional: add bevels or panel relief to the body sides and louvres."
+   },
+   {
+    "severity": "note",
+    "time": "2.5 s",
+    "what": "The open door's inner face is quite dark compared with the cab.",
+    "fix": "Optional: lift the door's interior face colour or add fill light."
+   }
+  ],
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The right fist on the cab door pull handle is slightly below and overlapping the handle in the small crop. It reads as holding it at full size (t02.50).",
+    "where": "2.2-2.5 s",
+    "fix": "Optional: raise the grip a few cm so the fist wraps the handle's centre."
+   }
+  ]
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t02.50.jpg",
+  "t03.40.jpg",
+  "t04.60.jpg",
+  "t06.20.jpg",
+  "t08.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

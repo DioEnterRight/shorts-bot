@@ -20,7 +20,7 @@ export function boarding(G, cab, o = {}) {
   const s = (o.side || 'R') === 'R' ? 1 : -1, W = p => o.toW(p.clone()), K = o.k ?? 1, t0 = o.t0 ?? 0, T = x => t0 + x * K, gy = o.ground ?? 0, who = o.name || 'figure', n = o.tag || `1${o.side || 'R'}`;
   const cx = cab.sill.R.x, zs = cab.stepZ * s, out = W(V(cx, 0, 2 * s)).sub(W(V(cx, 0, 0))).setY(0).normalize(), along = W(V(cx + 1, 0, 0)).sub(W(V(cx, 0, 0))).setY(0).normalize();   // out of the cab's side; along the vehicle
   // the door: pushed the first third by his hand, then it swings on by itself and slows down
-  const D0 = 1.75, D1 = 2.15, D2 = 2.95, DK = .3, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 2; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
+  const D0 = 1.75, D1 = 2.32, D2 = 2.95, DK = .3, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 2; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
   const pull = t => o.pullAt(door(t));
   const yaw = Math.atan2(-out.z, -out.x), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));   // he faces the side of the cab; his left
   const base = W(V(cx, 0, zs)).setY(0), at = (a, up, off) => base.clone().addScaledVector(Lv, a).addScaledVector(out, off).setY(up);   // a = to his left, off = away from the steps
@@ -30,11 +30,11 @@ export function boarding(G, cab, o = {}) {
   const rail = { L: rails[0], R: rails[1] }, nameOf = k => `handle cab${n[0]} ${o.side || 'R'}${rail[k].x > cx === cx > 0 ? (cx > 0 ? 'b' : 'a') : (cx > 0 ? 'a' : 'b')}`;
   const pullK = rail.R.a.distanceTo(pull(t0)) < rail.L.a.distanceTo(pull(t0)) ? 'R' : 'L', holdK = pullK === 'R' ? 'L' : 'R';   // the hand next to the pull opens the door, the other one holds on
   const onRail = (k, y) => ({ bar: { a: rail[k].a.clone(), b: rail[k].b.clone() }, p: rail[k].a.clone().setY(y), kind: 'grip', pole: Lv.clone().multiplyScalar(k === 'L' ? 1 : -1).addScaledVector(Y, -.7).addScaledVector(out, .3) });
-  const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p, kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
+  const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p: p.clone().addScaledVector(Y, .03), kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
 
   // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it runs up the same rail, or opens, swings out on an arc and closes again ──
   const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.8, 4.3, () => onRail(holdK, g1 + .85), nameOf(holdK)]],
-    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.15, onPull, `cab door handle ${n}`], [2.5, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.5, 4.15, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
+    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.32, onPull, `cab door handle ${n}`], [2.65, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.5, 4.15, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
   const hand = (k, t) => { const L = H[k], u = (t - t0) / K; if (u <= .15) return A.REST;
     for (let i = 0; i < L.length; i++) { const [a, b, f] = L[i]; if (u >= a && u <= b) return f(t);
       const pb = i ? L[i - 1][1] : .15; if (u > pb && u < a) { const w = (u - pb) / (a - pb), B = f(T(a)), Bp = B.p.clone();
@@ -61,5 +61,5 @@ export function boarding(G, cab, o = {}) {
   return { yaw, door, holds, end: { pos: at(0, fl, -.66), yaw, t: T(4.6) }, hands: H,
     S(t) { const [h, off, lean] = hip(t), p = at(0, h - hy, off), u = (t - t0) / K, sway = u > 1 && u < 4 ? .02 * Math.sin((u - 1) * 2.6) : 0;
       const S = { pos: p.addScaledVector(Lv, sway), yaw, hipY: hy, lean, spine: .4, feet: { L: foot('L', t), R: foot('R', t) }, hands: { L: hand('L', t), R: hand('R', t) } };
-      const look = u > 1.45 && u < 2.4 ? pull(t) : at(0, (u > 3 ? fl : gy) + 1.5, -1.2); S.lookAt = look; return S; } };
+      const look = u > 1.45 && u < 2.45 ? pull(t) : at(0, (u > 3 ? fl : gy) + 1.5, -1.2); S.lookAt = look; return S; } };
 }

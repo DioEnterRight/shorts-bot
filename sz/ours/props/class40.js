@@ -40,7 +40,7 @@ const BOG_C = 6.06, AX = [-3.275, -1.145, .985, 3.275], RD = 1.143 / 2, RP = .91
 const DOOR_X = 6.6, DOOR_W = .72, SIDE_X = 7.42, SIDE_W = .66, SIDE_H = .54, SIDE_Y = 3.02;   // cab door (back of the cab) and the cab side window ahead of it
 const SKIN = .06, BULK = 6.12, FLOOR = 1.24, HEAD = 3.22;   // side wall thickness, cab bulkhead face, cab floor top, top of the door opening
 const LEAF_W = .76, LEAF_T = .044, HX = DOOR_X - LEAF_W / 2, HZ = HW - SKIN - .002 - LEAF_T / 2, SWING = 88 * Math.PI / 180;   // the leaf laps the opening by 2 cm all round, behind the wall; hinge line at its rear edge
-const PULL = [1.5, 1.74];   // the door's pull, low on the leaf: a man on the second step reaches it [A]
+const PULL = [1.5, 1.74], PULL_X = .625;   // the door's pull, low on the leaf: a man on the second step reaches it [A]
 const STEPS = [.18, .53, .88], RAIL_DX = .46, RAIL_Z = HW + .074, RAIL_Y = [.99, 2.72];   // step tops and grab rails, set out for the rig: .35 m rises, a rail it can reach from the ballast
 const WS_T = 3.42, WS_B = NOSE_T + .04, WS_D = .28;   // windscreen: top, bottom, how far its foot stands out
 
@@ -297,10 +297,10 @@ export async function build(ctx, o = {}) {
       part(`cab door trim ${tag}`, [gasket(at(wx), wy, outer, ww, wh, .06, .026, .016), gasket(at(wx), wy, inner, ww, wh, .06, .026, .012)], rubber, leaf);
       part(`cab door plate ${tag}`, [raw(LEAF_W - .12, .22, .006, at(wx), y0 + .17, inner - s * .004), raw(LEAF_W - .1, .035, .01, at(wx), 2.1, inner - s * .004)], moss, leaf);
       part(`cab door hinges ${tag}`, [1.5, 2.2, 3.0].map(y => new THREE.CylinderGeometry(.012, .012, .14, 10).translate(0, y, inner - s * .006)), iron, leaf);
-      const pull = (z0, d) => bar(at(.655), PULL[0], PULL[1], z0, z0 + d, .012, .02);
-      part(`cab door handle ${tag}`, [pull(outer, s * .052), bx(.05, PULL[1] - PULL[0] + .06, .008, at(.655), (PULL[0] + PULL[1]) / 2, outer + s * .003, .003)], railM, leaf, false);
+      const pull = (z0, d) => bar(at(PULL_X), PULL[0], PULL[1], z0, z0 + d, .012, .02);
+      part(`cab door handle ${tag}`, [pull(outer, s * .052), bx(.05, PULL[1] - PULL[0] + .06, .008, at(PULL_X), (PULL[0] + PULL[1]) / 2, outer + s * .003, .003)], railM, leaf, false);
       part(`cab door inner pull ${tag}`, pull(inner, -s * .035), railM, leaf, false);
-      grips.push({ name: `cab door handle ${tag}`, part: `cab door handle ${tag}`, kind: 'handle', at: [at(HX + .655), (PULL[0] + PULL[1]) / 2, s * (HZ + LEAF_T / 2 + .052)], note: 'the door pull, door shut: a hand closes round it and pushes the door in' });
+      grips.push({ name: `cab door handle ${tag}`, part: `cab door handle ${tag}`, kind: 'handle', at: [at(HX + PULL_X), (PULL[0] + PULL[1]) / 2, s * (HZ + LEAF_T / 2 + .052)], note: 'the door pull, door shut: a hand closes round it and pushes the door in' });
       for (const h of [-1, 1]) { const hx = at(DOOR_X) + h * RAIL_DX, y = RAIL_Y, rl = part(`handle cab${n} ${s > 0 ? 'R' : 'L'}${h > 0 ? 'b' : 'a'}`, bar(hx, y[0], y[1], s * (HW - .005), s * RAIL_Z, .016, .03), railM, group, false);
         for (const q of y) fix(iron, bx(.06, .06, .012, hx, q, s * (HW + .004), .004));
         grips.push({ name: rl.name, part: rl.name, kind: 'handle', at: [hx, 1.95, s * RAIL_Z], note: `vertical grab rail beside the cab door, y ${y[0]}-${y[1]}: a hand closes round it` }); }
@@ -385,7 +385,7 @@ export async function build(ctx, o = {}) {
     return api; }
   // the middle of a door's outer pull with the door k open (world)
   const pullAt = (tag, k) => { const d = doors[tag], e = tag[0] === '1' ? 1 : -1, q = tag[1] === 'R' ? 1 : -1; group.updateMatrixWorld(true);
-    return group.localToWorld(V(e * .655, (PULL[0] + PULL[1]) / 2, q * (LEAF_T / 2 + .052)).applyAxisAngle(V(0, 1, 0), d.dir * SWING * c01(k)).add(d.leaf.position)); };
+    return group.localToWorld(V(e * PULL_X, (PULL[0] + PULL[1]) / 2, q * (LEAF_T / 2 + .052)).applyAxisAngle(V(0, 1, 0), d.dir * SWING * c01(k)).add(d.leaf.position)); };
   const api = { group, set, grips, opens, cab, pullAt, sections, fixed, drawn, walk: WALK, state: st,
     dims: { L: LOB, W: BW, H: ROOF, noseTop: NOSE_T, cabX: CAB_X, floorY: FLOOR, door: { x: DOOR_X, w: DOOR_W, y0: FLOOR, y1: HEAD }, inner: { x0: BULK, x1: CAB_X - .07, y0: FLOOR, y1: EAVE - .045, z: HW - SKIN } },
     anchors: { cabStep1: V(DOOR_X, STEPS[0], HW), cabStep2: V(-DOOR_X, STEPS[0], HW), buffer1: V(LOB / 2, 1.04, 0), buffer2: V(-LOB / 2, 1.04, 0), lookDoor1R: V(5.5, 2.55, 3.4) } };
