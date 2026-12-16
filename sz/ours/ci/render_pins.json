@@ -1,0 +1,11 @@
+{
+ "_note": "Pinned render stack of the github backend (prompt 1e2). renderer_setup.sh installs exactly these and fails closed on any other version. Bump only after a capability-parity + picture check on the new build.",
+ "chrome": "158.0.8127.88",
+ "chrome_source": "https://storage.googleapis.com/chrome-for-testing-public/<version>/<platform>/chrome-<platform>.zip (Chrome for Testing, Google)",
+ "images": {
+  "ubuntu-latest": {"mesa": "26.2.4-1ubuntu1~26.04.1", "image_prefix": "ubuntu26/"},
+  "ubuntu-24.04-arm": {"mesa": null, "image_prefix": null, "_note": "bake-off arm: Mesa recorded, not pinned"},
+  "windows-2025": {"mesa": null, "image_prefix": null, "_note": "bake-off arm: WARP ships with Windows (recorded)"},
+  "macos-15": {"mesa": null, "image_prefix": null, "_note": "GPU probe only"}
+ }
+}

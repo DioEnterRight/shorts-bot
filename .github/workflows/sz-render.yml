@@ -1,0 +1,213 @@
+name: SZ render
+run-name: SZ render ${{ github.event_name == 'workflow_dispatch' && inputs.label || 'ticket' }}
+
+# The `github` render backend (prompt 1e2): Segment Zero frames on the account's free runners with a pinned CPU
+# rasteriser (named by the ticket; no default: lavapipe failed the full-film check), planned by pipeline/github_render.py, drawn by sz/ours/ci/film_render.mjs.
+#   plan      ticket -> sub-frame counts (or scene keys when the frame cache is on) -> shards balanced by motion-blur
+#             sub-frames, one renderer per shard; the render queue cap (never all 20 slots) from live use
+#   render    one job per shard: pinned Chrome for Testing + pinned Mesa (renderer_setup.sh, fails closed), capability
+#             report (the parity gate), frames one by one with scene key, raw-RGBA SHA-256 and the sky mask; uploaded even
+#             when the job is cut, so a re-run renders only what is missing
+#   assemble  coverage check, cache spot check, video, per-shard fingerprints (CPU, Chrome, Mesa, image, renderer)
+# Ticket: sz/ours/ci/render_ticket.json on a push of that file (a branch workflow cannot be dispatched before it is on
+# main), or the `ticket` input once dispatched from main. Read-only: no video is posted, no data/ or secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      ticket: {description: "render ticket JSON (see sz/ours/ci/render_ticket.json)", required: true, type: string}
+      label: {description: "name shown in the run list", required: false, type: string, default: ""}
+  push:
+    paths: ["sz/ours/ci/render_ticket.json"]
+
+permissions:
+  contents: read
+  actions: read   # live job counts (slot cap) and the frame cache's stored manifests
+
+concurrency:
+  group: sz-render-${{ github.ref }}-${{ github.event_name }}-${{ github.sha }}   # one run per ticket commit; tickets run side by side (the plan's queue cap shares the slots)
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest   # = ubuntu-26.04 on 14 Dec; renderer_setup.sh fails closed on any other image
+    timeout-minutes: 240
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      maxp: ${{ steps.p.outputs.maxp }}
+      run: ${{ steps.p.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Ticket
+        env:
+          TICKET_IN: ${{ inputs.ticket }}
+        run: |
+          mkdir -p plan
+          if [ -n "${TICKET_IN:-}" ]; then printf '%s' "$TICKET_IN" > plan/ticket.json; else cp sz/ours/ci/render_ticket.json plan/ticket.json; fi
+          python3 -c "import json;t=json.load(open('plan/ticket.json'));print(json.dumps(t,indent=1))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Pinned renderer (census draws the 2D cards with the render's rasteriser)
+        run: bash sz/ours/ci/renderer_setup.sh lavapipe ubuntu-latest
+      - name: Workspace + episodes
+        run: |
+          bash sz/ours/setup_ws.sh > /dev/null
+          cd sz/ws
+          for f in $(python3 -c "import json;print(' '.join(sorted({r['film'] for r in json.load(open('../../plan/ticket.json'))['renders'] if r['film']!='demo'})))"); do
+            node tools/new-episode.mjs "$f" --example "$f" > /dev/null
+          done
+          # a ticket's test edit (frame-cache proof): one edit set per ticket, applied before the census
+          python3 ../ours/ci/apply_patch.py . "$(python3 -c "import json;t=json.load(open('../../plan/ticket.json'));print(json.dumps(t.get('patch') or []))")"
+      - name: Sub-frame counts (scene keys when the cache is on)
+        working-directory: sz/ws
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > ../../plan/films.txt
+          import json
+          t = json.load(open('../../plan/ticket.json'))
+          seen = {}
+          for r in t['renders']:   # scene keys need the cached render's own rasteriser (2D canvases are rastered by it too)
+              q, c, b = seen.get(r['film'], (r.get('q') or 's=2&mb=6&mbmax=32&sh=.7', False, 'swiftshader'))
+              if r.get('cache'): c, b = True, r['arm'].split('-')[0]
+              seen[r['film']] = (q, c, b)
+          for f, (q, c, b) in seen.items(): print(f, q, 'census' if c else 'count', b)
+          PY
+          while read -r film q mode be; do
+            page="episodes/$film/index.html"; [ "$film" = demo ] && page="engine/index.html"
+            node ../ours/ci/film_render.mjs "$page" --$mode --backend "$be" --q "$q" --frames all --json "../../plan/counts/$film.json"
+          done < ../../plan/films.txt
+      - name: Frame cache index (stored manifests)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m pipeline.github_render index --repo "$GITHUB_REPOSITORY" --work "$RUNNER_TEMP/idx" --out plan/index.json --rfp-out plan/rfp.json || echo '{}' > plan/index.json
+      - name: Plan (shards, render queue cap)
+        id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LIVE=$(python3 -m pipeline.github_render live-renders --repo "$GITHUB_REPOSITORY" --exclude-run "$GITHUB_RUN_ID")
+          python3 -m pipeline.github_render plan --ticket plan/ticket.json --counts plan/counts --index plan/index.json --rfp plan/rfp.json --live-renders "$LIVE" --out plan/plan.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "shards=$(python3 -c "import json;print(json.dumps(json.load(open('plan/plan.json'))['shards']))")" >> "$GITHUB_OUTPUT"
+          echo "maxp=$(python3 -c "import json;print(json.load(open('plan/plan.json'))['max_parallel'])")" >> "$GITHUB_OUTPUT"
+          echo "run=$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: szplan-${{ github.run_id }}
+          path: plan/
+          retention-days: 30
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'   # an empty ticket (renders: []) plans nothing and renders nothing
+    runs-on: ${{ matrix.shard.runs_on }}
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.maxp) }}
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      SHARD: ${{ matrix.shard.id }}
+    steps:
+      - name: Start time
+        run: |
+          echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+          echo "PY=$(command -v python3 || command -v python)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Pinned renderer (Chrome for Testing + Mesa)
+        run: bash sz/ours/ci/renderer_setup.sh "${{ matrix.shard.backend }}" "${{ matrix.shard.runs_on }}"
+      - name: Workspace + episode
+        env:
+          PATCH: ${{ toJSON(matrix.shard.patch) }}
+        run: |
+          bash sz/ours/setup_ws.sh > /dev/null
+          cd sz/ws
+          if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
+          "$PY" ../ours/ci/apply_patch.py . "$PATCH"
+      - name: GPU of the runner (macOS probe)
+        if: runner.os == 'macOS'
+        run: |
+          { echo "### $SHARD: system_profiler SPDisplaysDataType"; echo '```'; system_profiler SPDisplaysDataType; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Capability report (parity gate)
+        working-directory: sz/ws
+        run: |
+          mkdir -p "qc/$SHARD"
+          node ../ours/ci/film_render.mjs --caps --backend "${{ matrix.shard.backend }}" --json "qc/$SHARD/caps.json"
+          { echo "### $SHARD (${{ matrix.shard.runs_on }})"; echo '```'; cat "qc/$SHARD/caps.json" | head -60; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Render frames ${{ matrix.shard.frames }}
+        working-directory: sz/ws
+        run: |
+          page="episodes/${{ matrix.shard.film }}/index.html"; [ "${{ matrix.shard.film }}" = demo ] && page="engine/index.html"
+          DL=$(( JOB_START + 345 * 60 ))
+          if [ -n "${{ matrix.shard.deadline_min }}" ]; then DL=$(( JOB_START + ${{ matrix.shard.deadline_min || 0 }} * 60 )); fi
+          extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.nofp }}" = true ] && extra="$extra --nofp"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
+          node ../ours/ci/film_render.mjs "$page" --backend "${{ matrix.shard.backend }}" --arm "${{ matrix.shard.arm }}" --label "${{ matrix.shard.label }}" \
+            --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" $extra
+      - name: Shard manifest
+        if: always()
+        working-directory: sz/ws
+        run: |
+          mkdir -p "qc/m-$SHARD"; cp "qc/$SHARD/shard.json" "qc/$SHARD/caps.json" "qc/m-$SHARD/" 2>/dev/null || true
+          cp "qc/$SHARD/manifest.jsonl" "qc/m-$SHARD/" 2>/dev/null || true
+          "$PY" -c "import json,sys;d=json.load(open(sys.argv[1]));print('done',d.get('done'),'missing',len(d.get('missing') or []),'stopped',d.get('stopped'),'cpu',d['host']['cpu'],'renderer',d.get('renderer'))" "qc/$SHARD/shard.json" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: szf-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
+          path: sz/ws/qc/${{ matrix.shard.id }}/
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: szm-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
+          path: sz/ws/qc/m-${{ matrix.shard.id }}/
+          retention-days: 30
+
+  assemble:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest   # = ubuntu-26.04 on 14 Dec; renderer_setup.sh fails closed on any other image
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: szf-${{ needs.plan.outputs.run }}-*
+          path: out/shards
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: szplan-${{ needs.plan.outputs.run }}
+          path: out/plan
+      - name: Reused frames (frame cache sources)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/reuse
+          for a in $(python3 -c "import json;p=json.load(open('out/plan/plan.json'));print(' '.join(sorted({e['artifact'] for v in p['reuse'].values() for e in v['reuse'].values()})))"); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$a" --jq '.artifacts[0].id')
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "out/reuse/$a.zip" && (mkdir -p "out/reuse/$a" && cd "out/reuse/$a" && unzip -q ../"$a".zip)
+          done
+      - name: Assemble (coverage, cache spot check, video, fingerprints)
+        run: python3 -m pipeline.github_render assemble --plan out/plan/plan.json --shards out/shards --reuse out/reuse --counts out/plan/counts --out out/video | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: szv-${{ needs.plan.outputs.run }}
+          path: |
+            out/video/*/video.mp4
+            out/video/*/*.json
+          retention-days: 30
