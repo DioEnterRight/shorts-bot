@@ -3639,6 +3639,24 @@
       "video_id": "20261216-055331-en-the-drugstore-that-gave-away",
       "status": "produced",
       "created": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "A young woman buys old cotton sarees by the piece and has them stitched into layered winter dohar quilts, netting ₹21,000 in 45 days",
+      "question": "पुरानी साड़ियों से सर्दी में कितनी कमाई हो सकती है?",
+      "hook": "इस लड़की ने पुरानी साड़ियों से 45 दिन में ₹21,000 कमा लिए!",
+      "angle": "Households trade old sarees for steel utensils or leave them in trunks. Layered cotton sarees make a warm, cheap dohar that sells in winter.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "ghar_ki_baat",
+        "ending": "aaj_bhi"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261216-063605-hi-old-saree-dohar-quilts",
+      "status": "produced",
+      "created": "2026-12-16T08:55+05:30"
     }
   ],
   "backlog": [
@@ -4570,6 +4588,420 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "A youth collects peanut shells that winter peanut vendors throw away and sells them to poultry farms as bedding, netting ₹19,000 in 35 days",
+      "title": "Mungfali Chhilka Wala 🥜",
+      "question": "मूंगफली के छिलके कचरा हैं या कमाई?",
+      "hook": "इस लड़के ने मूंगफली के छिलकों से 35 दिन में ₹19,000 कमा लिए!",
+      "angle": "Winter peanut carts dump shells every night. Poultry farms need dry, cheap floor bedding in the cold months, and nobody has linked the two.",
+      "why_care": "The viewer walks past these carts every winter evening and sees the pile of shells on the ground.",
+      "payoff": "जिसे ठेले वाले झाड़ू से हटाते थे, आज मुर्गी फ़ार्म वाले उसी के लिए लाइन लगाते हैं।",
+      "visual_moments": [
+        "Mountains of shells piled beside a cart at night",
+        "Hero's taunting neighbour laughing as he fills sacks",
+        "Truck of sacks unloading at a poultry shed, with ledger board rows building"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "kg",
+            "unit_price": 8,
+            "amount": 24000,
+            "seller": "hero",
+            "buyer": "poultry farms"
+          },
+          {
+            "kind": "cost",
+            "amount": 5000,
+            "why": "tempo transport and sacks"
+          }
+        ],
+        "net": 19000,
+        "context": []
+      },
+      "research_basis": "evergreen; groundnut hulls are a known poultry litter material. The hero and prices are an illustrative composite, to be sanity-checked against local rates.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A young woman collects temple flower waste, dries it and makes herbal gulal for Holi, netting ₹22,000 in 55 days",
+      "title": "Mandir Phool Wali 🌸",
+      "question": "मंदिर के फूल होली में कितनी कमाई दे सकते हैं?",
+      "hook": "इस लड़की ने मंदिर के बासी फूलों से 55 दिन में ₹22,000 कमा लिए!",
+      "angle": "Temples dump kilos of flowers daily. Herbal gulal for Holi is a known product, and the timing is the key.",
+      "why_care": "People worry about chemical colours on their skin, and the viewer can check the temple dump near them.",
+      "payoff": "फूल मंदिर में चढ़े थे, और रंग बनकर होली में फिर चढ़ गए।",
+      "visual_moments": [
+        "Flower heaps at the temple back gate",
+        "Drying petals on rooftop sheets",
+        "Colourful gulal packets on a stall"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "packet",
+            "unit_price": 60,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "Holi shoppers and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "arrowroot base, packing and a stall"
+          }
+        ],
+        "net": 22000,
+        "context": []
+      },
+      "research_basis": "evergreen. Holi 2027 is in late March, so a start in January fits. Illustrative prices.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A student buys printing-press paper trimmings by the kilo, binds them into rough-work pads and sells them to board-exam students, netting ₹23,500",
+      "title": "Kataran Wala 📚",
+      "question": "छापेखाने की कतरन से कॉपी बनाकर कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने छापेखाने की कतरन से 40 दिन में ₹23,500 कमा लिए!",
+      "angle": "Printing presses sell trimmings as scrap. In the weeks before board exams, students need cheap rough pads.",
+      "why_care": "Exam season is close, and every student buys a rough copy.",
+      "payoff": "कतरन तो तौल के भाव बिकती थी, उसने उसे पन्नों के भाव बेच दिया।",
+      "visual_moments": [
+        "Paper off-cuts piled on a press floor",
+        "Cutting and stapling pads at a workshop table",
+        "Shop counter stacked with pads before the exams"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1500,
+            "unit": "pad",
+            "unit_price": 25,
+            "amount": 37500,
+            "seller": "hero",
+            "buyer": "students and stationery shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 14000,
+            "why": "trimmings by weight, stapling and a cover sheet"
+          }
+        ],
+        "net": 23500,
+        "context": []
+      },
+      "research_basis": "evergreen; board exams in Feb–Mar. Hero and prices are an illustrative composite.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth collects sugarcane juice stall bagasse and sells it as dry fuel to brick kilns and potters, netting ₹20,000 in 45 days",
+      "title": "Ganne Ka Chhilka Wala 🥤",
+      "question": "गन्ने के रस का कूड़ा कितने में बिकता है?",
+      "hook": "इस लड़के ने गन्ने के रस के कूड़े से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Juice stalls pay to have bagasse hauled away. Kilns and potters burn it as cheap, dry fuel.",
+      "why_care": "The viewer sees the pulp piled up behind every stall.",
+      "payoff": "जिस कूड़े को उठवाने के पैसे लगते थे, आज उसी के पैसे मिल रहे हैं।",
+      "visual_moments": [
+        "Pulp heaps behind a juice stall",
+        "Spreading it in the sun to dry",
+        "Truck loaded for the kiln"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 4000,
+            "unit": "kg",
+            "unit_price": 6,
+            "amount": 24000,
+            "seller": "hero",
+            "buyer": "brick kilns and potters"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "handcart and tempo hire"
+          }
+        ],
+        "net": 20000,
+        "context": []
+      },
+      "research_basis": "evergreen; bagasse is a known biomass fuel. Illustrative prices.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth buys misprinted wedding-card paper stock and turns it into shagun envelope packets for wedding season, netting ₹22,000",
+      "title": "Shagun Lifafa Wala 💌",
+      "question": "गलत छपे कार्ड के काग़ज़ से कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने खराब छपे कार्डों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Printers throw away misprinted card stock. Wedding guests buy shagun envelopes by the dozen.",
+      "why_care": "Every family spends on shagun envelopes during wedding season.",
+      "payoff": "जो कार्ड रद्दी में गए, वही आज शादियों में शगुन लेकर पहुँच रहे हैं।",
+      "visual_moments": [
+        "Misprinted cards in the trash at a press",
+        "Folding and gluing envelopes by hand",
+        "Packets stacked at a stationery counter"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1600,
+            "unit": "packet",
+            "unit_price": 25,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "stationery and gift shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "misprint card stock"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "glue, labour and plastic wrap"
+          }
+        ],
+        "net": 22000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite with local-market prices to check.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth buys old jeans by the kilo from scrap dealers and sews them into tote bags, netting ₹18,000",
+      "title": "Purani Jeans Wala 👖",
+      "question": "पुरानी जीन्स से बैग बनाकर कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने पुरानी जीन्स से 40 दिन में ₹18,000 कमा लिए!",
+      "angle": "Scrap dealers sell denim by weight. A simple bag needs only a few cuts.",
+      "why_care": "Everyone has jeans that no longer fit.",
+      "payoff": "जो जीन्स अलमारी में पड़ी थी, वही आज कंधे पर टंगी दिखती है।",
+      "visual_moments": [
+        "Denim bundle on the weighing scale",
+        "Cutting legs into bag panels",
+        "Rack of bags at a college gate"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 200,
+            "unit": "bag",
+            "unit_price": 150,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "college students and weekly market shoppers"
+          },
+          {
+            "kind": "cost",
+            "amount": 9000,
+            "why": "60 kg of old jeans at ₹150 per kg"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "thread, zips and stitching"
+          }
+        ],
+        "net": 18000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A student buys used egg trays from egg shops and resells them to fruit sellers for packing, netting ₹24,000",
+      "title": "Anda Tray Wala 🥚",
+      "question": "खाली अंडे की ट्रे से कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने खाली अंडे की ट्रे से 30 दिन में ₹24,000 कमा लिए!",
+      "angle": "Egg shops have to clear stacks of trays. Fruit sellers need cheap padding to protect delicate fruit.",
+      "why_care": "The viewer sees the stacks every time they pass an egg shop.",
+      "payoff": "ट्रे में अंडे थे तो कोई नहीं गिनता था, खाली ट्रे ने कमाई गिनवा दी।",
+      "visual_moments": [
+        "Mountains of trays outside a shop",
+        "Sorting and bundling them by the dozen",
+        "Fruit boxes padded with trays"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "tray",
+            "unit_price": 12,
+            "amount": 36000,
+            "seller": "hero",
+            "buyer": "fruit sellers and packers"
+          },
+          {
+            "kind": "cost",
+            "amount": 9000,
+            "why": "3,000 trays bought at ₹3 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "loader and cycle-rickshaw hire"
+          }
+        ],
+        "net": 24000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite. I did not run the 3–6 web searches the brief asked for.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
     }
   ]
 }

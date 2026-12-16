@@ -7208,6 +7208,32 @@
       "tag": "vid-20261216-055331-en-the-drugstore-that-gave-away",
       "status": "queued",
       "created": "2026-12-16T06:34+05:30"
+    },
+    {
+      "id": "20261216-063605-hi-old-saree-dohar-quilts",
+      "title": "Purani Saree Wali",
+      "topic": "Old saree dohar quilts",
+      "canonical_en": "A young woman buys old cotton sarees by the piece and has them stitched into layered winter dohar quilts, netting ₹21,000 in 45 days",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़की ने पुरानी साड़ियों से 45 दिन में ₹21,000 कमा लिए!",
+      "duration": 70.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "ghar_ki_baat",
+        "ending": "aaj_bhi"
+      },
+      "tag": "vid-20261216-063605-hi-old-saree-dohar-quilts",
+      "status": "queued",
+      "created": "2026-12-16T08:55+05:30"
     }
   ],
   "version": 2,
