@@ -7278,6 +7278,32 @@
       "yt_video_id": "ubRNVnIBMQw",
       "yt_state": "posted",
       "published_at": "2026-12-16T12:12+05:30"
+    },
+    {
+      "id": "20261216-125513-en-why-cashiers-count-change-up",
+      "title": "Why Cashiers Count Your Change Out Loud",
+      "topic": "Why cashiers count change upward",
+      "canonical_en": "Why do cashiers count change up from the price instead of just handing it over, and what does that stop?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Counting your change out loud protects the cashier as much as it protects you.",
+      "duration": 63.02,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261216-125513-en-why-cashiers-count-change-up",
+      "status": "queued",
+      "created": "2026-12-16T14:28+05:30"
     }
   ],
   "version": 2,

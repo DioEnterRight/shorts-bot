@@ -74,3 +74,5 @@
 {"ts": "2026-12-15T12:47:41Z", "video": "20261215-181114-en-why-scam-emails-are-sloppy-o", "by": "claude", "asked": "funnel", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 4 prop 2"}
 {"ts": "2026-12-15T15:09:27Z", "video": "20261215-201915-en-shrinkflation-and-the-tobler", "by": "claude", "asked": "triangle_bar", "then": "made/triangle_bar", "where": "beat 7 prop 1"}
 {"ts": "2026-12-15T21:49:06Z", "video": "20261216-025831-en-new-coke-and-loss-aversion", "by": "claude", "asked": "mug", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
+{"ts": "2026-12-16T07:27:25Z", "video": "20261216-125513-en-why-cashiers-count-change-up", "by": "claude", "asked": "stairs", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 1"}
+{"ts": "2026-12-16T07:40:56Z", "video": "20261216-125513-en-why-cashiers-count-change-up", "by": "claude", "asked": "stairs", "then": "made/stairs", "where": "beat 6 prop 1"}
