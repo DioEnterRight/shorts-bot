@@ -3,7 +3,7 @@
  "en": {
   "order": ["zonos", "edge", "kokoro"], "gap": 0.28,
   "zonos": {"voice": "Wyatt", "rate": 18.0, "seed": 7, "takes": 3, "inner_pause": 0.2,
-   "controls": {"pitch.pitch": 1.0, "pitch.pitch_range": 1.5, "delivery.conversational": 2.0}},
+   "controls": {"pitch.pitch": 1.5, "pitch.pitch_range": 2.0, "delivery.conversational": 1.0, "expressive.expressive": 1.0}},
   "edge": {"voice": "en-US-AndrewNeural", "rate": "+18%"},
   "kokoro": {"voice": "am_puck", "speed": 1.15}
  },
