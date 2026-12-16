@@ -2,12 +2,15 @@
 
   python sz/ours/sound/voice_bench.py en out/voice_bench zonos kokoro edge [chatterbox]      English stock voices
   python sz/ours/sound/voice_bench.py hi out/voice_bench gemini:Achird,Sulafat edge kokoro   Hindi (Gemini: one request per voice)
+  a voice can carry settings: zonos:Wyatt+rate=15.5+pitch.pitch=2   gemini:Achird+style=chai
+  python sz/ours/sound/voice_bench.py film out/voice_bench en hi      the two test films of sz/ours/sound/films, through pipeline/sz_voice.py
 
 Writes <out>/<lang>/<engine>_<voice>.wav + .json. voice_score.py compares the English ones with the reference (measured, never an input here).
 """
 
 import json
 import os
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -31,6 +34,22 @@ MENU = {"zonos": ["Wyatt", "Jett", "Thaddeus", "Rupert", "Cillian"], "kokoro": [
         "edge": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-ChristopherNeural"], "chatterbox": ["stock"]}
 MENU_HI = {"edge": ["hi-IN-MadhurNeural"], "kokoro": ["hm_omega"], "gemini": ["Achird"]}
 
+STYLES = {"chai": "close to the microphone, telling a friend a true story over chai; a half smile in the voice, dry humour, natural spoken Hindi, lively but unhurried, small pauses before the funny part",
+          "wonder": "warm Indian storyteller, quietly amazed by every turn, eyes wide, natural spoken Hindi, quick and light, never an announcer"}
+
+
+def variant(spec: str, s: dict) -> dict:
+    """"Wyatt+rate=15.5+pitch.pitch=2" -> that voice with its settings changed; a key with a dot is a Zonos control, style=<name> a Gemini direction."""
+    voice, *sets = spec.split("+")
+    s = dict(s, voice=voice, controls=dict(s.get("controls") or {}))
+    for kv in sets:
+        k, v = kv.split("=")
+        if "." in k:
+            s["controls"][k] = float(v)
+        else:
+            s[k] = STYLES[v] if k == "style" else float(v)
+    return s
+
 
 def chatterbox(lines, s, lang, ear=None):
     """Resemble AI Chatterbox (MIT), its built-in voice."""
@@ -45,11 +64,16 @@ def chatterbox(lines, s, lang, ear=None):
 def main():
     lang, out, todo = sys.argv[1], Path(sys.argv[2]) / sys.argv[1], sys.argv[3:]
     out.mkdir(parents=True, exist_ok=True)
+    if lang == "film":
+        for f in todo:
+            shutil.copytree(ROOT / "sz" / "ours" / "sound" / "films" / f, out / f, dirs_exist_ok=True)
+            print(V.make(out / f), flush=True)
+        return
     st, gap, rows = V.settings(lang), np.zeros(int(.3 * V.SR), np.float32), []
     for item in todo:
         eng, _, names = item.partition(":")
         for voice in names.split(",") if names else (MENU_HI if lang == "hi" else MENU)[eng]:
-            s = dict(st.get(eng, {}), voice=voice)
+            s = variant(voice, st.get(eng, {}))
             t = time.time()
             try:
                 segs = chatterbox(TEXT[lang], s, lang) if eng == "chatterbox" else V.ENGINES[eng](TEXT[lang], s, lang)

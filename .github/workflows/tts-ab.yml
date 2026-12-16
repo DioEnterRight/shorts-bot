@@ -16,7 +16,7 @@ on:
         default: false
 
       bench:
-        description: "Instead: the Segment Zero voice bench (sz/ours/sound/voice_bench.py): en, hi or both, e.g. en"
+        description: "Instead: the Segment Zero voice bench (sz/ours/sound/voice_bench.py): en, hi, film or several of them"
         type: string
         default: ""
       bench_engines_en:
@@ -46,19 +46,19 @@ jobs:
           cache: pip
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg cmake g++ && pip install -q -r requirements.txt -r sz/ours/requirements-sz.txt && python -m pipeline.fetch_models
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: contains(inputs.bench, 'en')
+        if: contains(inputs.bench, 'en') || contains(inputs.bench, 'film')
         with:
           path: models/zonos3
           key: zonos3-${{ hashFiles('sz/ours/sound/zonos_setup.sh', 'sz/ours/sound/zonos.sha256') }}
       - name: Zonos3-Mini (pinned build, hashed weights)
-        if: contains(inputs.bench, 'en')
+        if: contains(inputs.bench, 'en') || contains(inputs.bench, 'film')
         run: time bash sz/ours/sound/zonos_setup.sh
       - name: English
         if: contains(inputs.bench, 'en')
         env:
           ENGINES: ${{ inputs.bench_engines_en }}
         run: |
-          case "$ENGINES" in *chatterbox*) pip install -q chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu ;; esac
+          case "$ENGINES" in *chatterbox*) pip install -q chatterbox-tts 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu ;; esac
           python sz/ours/sound/voice_bench.py en out/voice_bench $ENGINES
       - name: Hindi
         if: ${{ !cancelled() && contains(inputs.bench, 'hi') }}
@@ -66,6 +66,11 @@ jobs:
           ENGINES: ${{ inputs.bench_engines_hi }}
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
         run: python sz/ours/sound/voice_bench.py hi out/voice_bench $ENGINES
+      - name: Test films (the whole voice step, as the bot runs it)
+        if: contains(inputs.bench, 'film')
+        env:
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: python sz/ours/sound/voice_bench.py film out/voice_bench en hi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
