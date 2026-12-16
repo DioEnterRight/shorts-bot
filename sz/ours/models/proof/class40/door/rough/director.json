@@ -2,28 +2,21 @@
  "id": "class40",
  "stage": "rough",
  "module_sha": "945cf00a703631ac",
- "film_sha": "e1baea972873930f",
- "verdict": "fix",
+ "film_sha": "d9c36a32430795ec",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge:blocking",
-   "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
-   "where": "4.3-4.6 s",
-   "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "945cf00a703631ac+e1baea972873930f+rough+7d8f2a56",
-  "sight": "2631",
+  "film_sha": "945cf00a703631ac+d9c36a32430795ec+rough+5fd6fd86",
+  "sight": "7298",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The cab door swings inward about its left vertical hinge edge (blue inner face, with its own small window, visible at 2.5 s, 3.4 s and 4.6 s). It does not slide, shrink or vanish. It is shut at 0.2 and 1.4 s, ajar at 2.5 s and wide at 3.4-4.6 s. The pull handle on the door is the part the right fist takes at 1.9-2.4 s. The fists then run up the rails from 2.8 s (g03-g06) and the right hand is on the power lever at 8.0 s.",
-   "2": "Yes, a real inside. I see a cab ceiling lamp, a coat hook with a cap, a rear bulkhead door with a window to trees, side windows with trees outside, a wooden plank floor, two red swivel seats on black pedestals, a control desk with four gauges, a brass power lever, two sander/AWS-style knobs, a red/blue indicator panel, switch panels, a blue kettle on the shelf, and a windscreen with a wiper. Everything sits at different depths and has its own shape.",
-   "3": "No gap, hole or see-through wall. The door frame, the door leaf thickness and the blue inner face all read solid. The seat in front of the stoker at 6.2 s and 8.2 s overlaps his legs and lap, which is correct depth ordering and not a clip. The grass patch visible under the loco at 0.2 s is the ground showing between the bogies, not a hole.",
-   "4": "Yes. The opening is lit warm cream against the dark green body, the interior is in focus, the stoker does not hide the cab for long, and the control desk is clear at 6.2 s and 8.2 s.",
-   "5": "Ours looks as well made as PACK in shapes, materials and interior. PACK has more bevelled gold trim and a glowing firebox, but that is a different type and not a fault. Our overview shots (the first two OURS frames) are small and flat against a plain desert backdrop, which is a staging note and not a model fault."
+   "1": "Yes. The cab door is shut at 0.2 s and 1.4 s. At 1.9-2.5 s the right hand takes the door's own pull handle (the small vertical grip on the door, not a rail) while the left stays on rail Ra. By 3.4 s the door is open. Its blue inner leaf swings inward about a left-hand hinge, and it keeps its size and shape. It does not slide, shrink or vanish. From 2.9 s both fists are on the rails and run up them (3.1, 3.5, 3.9, 4.2 s). At 8.2 s the right hand is on the power lever.",
+   "2": "Yes, there is a real inside at several depths. Seen through the door: a cream cab wall and ceiling with a round light, a wood-plank floor, two red swivel seats on black pedestals, a bulkhead door with a green window, and a coat hook with a hat or lamp. At 6.2 and 8.2 s: a green-grey control desk with four dial gauges, a brass power lever and a brake handle, two chrome-topped valve units, a blue kettle, a switch panel with red and blue lights, a side window with a wiper, and an open window showing trees.",
+   "3": "No gap, hole or see-through wall, and nothing passes through anything, either shut or in motion. The door leaf is solid and hinged. The seats and desk sit on the floor. The opening is framed by a continuous door-frame lip. A small dark band at the door's lower edge at 2.5 s is the door's own sill and shadow.",
+   "4": "Yes. The opening is warmly lit, in focus and unobstructed. The figure's head partly covers the interior at 3.4 s and 4.6 s, but that is acting, and the interior is clear at 6.2 s and 8.2 s.",
+   "5": "Ours holds up. Its materials are consistent and its bevels are clean. The window frames, the rails with their stand-offs, the handle, the D326 numbers and the cab interior (seats, gauges, levers) are all detailed. The wood floor has grain and wear. The PACK steam loco is another type, so I did not compare type or colour. Nothing in ours is clearly worse. The only weaker area is the exterior underframe and bogie, which is very dark and low in detail at 0.2 s and 2.5 s. That is a note, not a defect."
   },
   "hands": {
    "g00": "ok",
@@ -38,25 +31,18 @@
   "findings": [
    {
     "severity": "note",
-    "time": "4.3-4.6 s",
-    "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
-    "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
+    "time": "0.2-2.5 s",
+    "what": "The bogie and underframe are almost black and show little shape.",
+    "fix": "Optional: lift the fill light on the undercarriage."
    },
    {
     "severity": "note",
-    "time": "0.2 s",
-    "what": "The D326 number is drawn in cream on the cab side and the model carries no split headcode panel in frame. The facts mark the look as assumed [A], so this is not a required fix.",
-    "fix": "None required."
+    "time": "1.3-4.2 s",
+    "what": "The fists are simple ovals that overlap the rail. At 1.9 s the right hand holds the door handle with a slightly bent wrist. It reads as a grip, so I do not count it as a defect.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "kind": "judge:blocking",
-    "what": "With the door wide the stoker's arms are partly hidden behind the blue door leaf and the rail. The fists still sit on the rails, but the arm-to-fist link is briefly not visible.",
-    "where": "4.3-4.6 s",
-    "fix": "Optional: a slightly wider camera or a small yaw so the near arm stays visible."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t00.20.jpg",
@@ -67,5 +53,78 @@
   "t06.20.jpg",
   "t08.20.jpg",
   "side_by_side.jpg"
- ]
+ ],
+ "walk": {
+  "verdict": "pass",
+  "judge": "claude",
+  "answer": {
+   "film_sha": "945cf00a703631ac+d9c36a32430795ec+rough+5fd6fd86+walk",
+   "sight": "9860",
+   "verdict": "pass",
+   "pass": true,
+   "answers": {
+    "1": "I opened 16 of the 26 walk frames (1.53, 4.58, 7.63, 13.74, 16.79, 19.85, 22.90, 29.01, 32.06, 38.17, 44.27, 50.38, 59.54, 65.65, 71.75) plus the three motion sheets. Every room I saw is a real one. The cab has walls with a dado, a plank floor, seats, gauges, a control desk, windows with a landscape outside, and a door with a knob. The engine room is a vaulted corridor with ceiling lamps, roof grilles, a V-engine with rods and cables, a radiator, pipes, a cubicle cabinet and a bulkhead door with a porthole. Frames at 22.90 and 38.17 are tight close-ups of a door interior and a window frame. They show no hole, black void or bare box. The black patch at 38.17 is a cab-roof box seen through a window, not a hole.",
+    "2": "None of the pairs is wrong for a Class 40. The hinged parts (engine hatch, crankcase and cubicle doors, tool box lid, burner door, filler cap, nose, gangway and side doors, sand box lids, fuel cap, battery door, cab doors) all swing about an edge. The cab side window slides, the wipers sweep, the radiator shutters tilt as louvres, and the levers, toggles, knobs and handbrake wheel turn on their own axes. The AWS sunflower flips from black to yellow, which is correct. The buttons (8 mm), bogie (3 deg) and wheels (symmetric spokes) barely differ at rest and moved. That is expected from their small travel or their symmetry, so it is not a fault.",
+    "3": "I saw no gap, hole, see-through wall, back-face, flat picture standing in for a part, floating part or pass-through in the frames I opened. At 16.79 the blue rounded shape with a brass stub in front of the brass pipe could not be identified. It is not a hand, because the holds end at 8.6 s. Note only.",
+    "4": "Ours is not clearly worse. The materials are solid and the detail is rich: bevelled seat cushions, ringed push buttons, brass fittings, a detailed engine, a plank floor and a lit interior. The outside is flatter, with large plain green body panels, and the exterior shots are dark with little surface texture. That is polish, not a defect."
+   },
+   "hands": {},
+   "findings": [
+    {
+     "severity": "note",
+     "time": "whole",
+     "what": "The packet has no grip crops, so no hand could be judged. The holds list says the hands stay within 15 mm of their handles and the power lever.",
+     "fix": "None needed."
+    },
+    {
+     "severity": "note",
+     "time": "50.38, 59.54",
+     "what": "The body sides are large plain dark-green panels with only a door outline and a handle. They read flat at night-lit angles.",
+     "fix": "Optional: panel-line or grille detail along the side. Not sourced, so not a requirement."
+    },
+    {
+     "severity": "note",
+     "time": "16.79",
+     "what": "An unidentified blue rounded part with a brass stub stands in front of the brass pipe.",
+     "fix": "Check that it is an intended air tank or fitting."
+    },
+    {
+     "severity": "note",
+     "time": "model",
+     "what": "The type matches the needs entry: a 1Co-Co1 diesel in BR green with the small yellow panel, nose gangway doors and an English Electric-style V-engine. Colour, the yellow panel and the headcode are marked [A] or unsourced.",
+     "fix": "None."
+    }
+   ],
+   "fixes": []
+  },
+  "files": [
+   "walk_motion_pairs1.jpg",
+   "walk_motion_pairs2.jpg",
+   "walk_motion_pairs3.jpg",
+   "walk_t01.53.jpg",
+   "walk_t04.58.jpg",
+   "walk_t07.63.jpg",
+   "walk_t10.69.jpg",
+   "walk_t13.74.jpg",
+   "walk_t16.79.jpg",
+   "walk_t19.85.jpg",
+   "walk_t22.90.jpg",
+   "walk_t25.95.jpg",
+   "walk_t29.01.jpg",
+   "walk_t32.06.jpg",
+   "walk_t35.11.jpg",
+   "walk_t38.17.jpg",
+   "walk_t41.22.jpg",
+   "walk_t44.27.jpg",
+   "walk_t47.33.jpg",
+   "walk_t50.38.jpg",
+   "walk_t53.43.jpg",
+   "walk_t56.49.jpg",
+   "walk_t59.54.jpg",
+   "walk_t62.59.jpg",
+   "walk_t65.65.jpg",
+   "walk_t68.70.jpg",
+   "walk_t71.75.jpg"
+  ]
+ }
 }

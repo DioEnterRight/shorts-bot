@@ -2,28 +2,21 @@
  "id": "class40",
  "stage": "mid",
  "module_sha": "945cf00a703631ac",
- "film_sha": "3050601ad009f509",
- "verdict": "fix",
+ "film_sha": "d9c36a32430795ec",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge:blocking",
-   "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
-   "where": "4.1-4.3 s",
-   "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "945cf00a703631ac+3050601ad009f509+mid",
-  "sight": "6497",
+  "film_sha": "945cf00a703631ac+d9c36a32430795ec+mid+5fd6fd86",
+  "sight": "5697",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The cab door is shut at 0.2 s and 1.4 s, with the figure's hands on the two grab rails. At 2.5 s the right fist is on the door's own pull handle (the small vertical bar mid-door, not the rail) and a floor-coloured crack shows at the door's lower edge. By 3.4 s the door is open about 90 degrees. Its blue inner face shows as a narrow leaf on the left, hinged on that edge, so it swings inward about its hinge. It does not slide, shrink or vanish, and it stays open at 4.0-8.2 s. From 2.9 s both fists are back on the rails and run up them. At 8.0 s the right hand is on the power lever, which matches the brief.",
-   "2": "Yes, a real inside at different depths. It has a cream cab with a ceiling lamp. Behind the figure is a rear cab door with its own window and a lever handle, with a green landscape through the glass. There is a wood-plank floor with knots. Two red-brown swivel seats stand on black pedestals. A dark-teal desk holds a four-dial gauge panel, two grey brake valves and a brass lever. On the wall are a red/blue indicator strip, a switch panel with red and green lamps, a fan/vent, a pipe fitting and a blue kettle. A cab side window sits at the top right. It is not an empty shell.",
-   "3": "No gap, hole or see-through wall that I can point at. The door leaf and frame are solid, and the leaf stays attached while it turns. No part passes through another at 2.5-3.5 s. The seat in front of the figure is in front of it, not through it. Note only: the strip shows the left rail standing in front of the open leaf, which reads fine.",
-   "4": "Yes. The opening is lit warm against the dark-green body. The interior is well exposed and readable at phone size. The focus is on the figure and the cab, and nothing hides the opening. From 4.5 s the figure fills most of the doorway, but that is staging, not a model fault.",
-   "5": "Ours is a different type, a flat-sided diesel against a steam engine. Its interior holds up: the cab has real depth, and the gauges, valves, seats and floor are as well shaped as the pack's cab. The exterior is plainer than the pack's brass-trimmed engine. The wide shots show flat green panels, few bevels, a dark undercarriage and bare sand ground. Note only: the small yellow warning panel (era 1960-67) is not readable in these stills."
+   "1": "Yes. The cab door is shut at 0.2-1.4 s. The stoker's right hand is on its own pull handle at 1.9-2.2 s, with the left hand low on the left rail. By 2.5 s the door has swung inward about its hinge: its blue inner face and window are visible at the left edge, and it keeps its size and shape. It does not slide, shrink or vanish. At 3.4-4.6 s it stands open at about 90 deg. The stoker's fists are on both rails again from 3.1 s and run up them.",
+   "2": "There is a real inside. Seen through the doorway: a ceiling lamp, a cream back wall with a bulkhead door and a green-view window, and a side window with a grass view. A wooden plank floor with knots. Two red-brown swivel seats on black pedestals. A dark-green desk with a four-dial gauge panel, two brass-topped control stands with the power lever, a blue water can, a switch panel, a light panel and a fan. A wall handle on the inner door. The items sit at clearly different depths.",
+   "3": "No gap, hole or see-through wall in the door, doorway, body or cab. Nothing passes through anything while the door opens. The stoker's torso is partly hidden by the front seat at 6.2-8.2 s, but that is perspective, not a clip. The seat backs sit in front of the figure, and nothing visible crosses a part.",
+   "4": "Yes. The doorway and the cab are warmly lit by the ceiling lamp and the daylight, in focus, and not hidden. The stoker's head blocks part of the view at 3.4-5.0 s, but it moves aside by 6.2 s and the controls stay readable at 8.2 s.",
+   "5": "Ours is a plain-shaded diesel and the PACK is a glossy steam toy, so type and colour are not compared. Ours is flatter on the outside: the long side in the distant view (side_by_side) has less bevel and highlight than the PACK's brass-and-paint trim. The inside is comparable, with rounded seats and desk, a lit lamp and a real floor. The distant wide view is the weakest one: flat walls and small windows. This is a note, not a fix."
   },
   "hands": {
    "g00": "ok",
@@ -38,25 +31,18 @@
   "findings": [
    {
     "severity": "note",
-    "time": "wide shots",
-    "what": "The loco's exterior is flat-sided with few bevels next to the pack's model, and it stands on empty sand in the side-by-side. The BR small yellow panel is not visible at this size.",
-    "fix": "Optional polish: add a little edge bevel and detail on the body panels and check the yellow nose panel. Not required for this step."
+    "time": "0.2-1.4 s",
+    "what": "The exterior has little bevel and highlight detail next to the PACK model.",
+    "fix": "Optional: add edge bevels and highlights to the body panels and the nose."
    },
    {
     "severity": "note",
-    "time": "4.1-4.3 s",
-    "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
-    "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
+    "time": "3.9-4.2 s",
+    "what": "The fists sit right at the rail edges, and the rail seems to pass close to the fist front. The grip reads as holding.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "kind": "judge:blocking",
-    "what": "On g05 and g06 the left hand's rail is mostly hidden by the open door leaf and frame, so the fist reads as touching the leaf edge. The strip at 4.0 and 4.5 s shows the fist on the rail.",
-    "where": "4.1-4.3 s",
-    "fix": "Optional: shift the camera slightly so the left rail stays visible at 4.1-4.3 s."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "strip1.jpg",
@@ -68,5 +54,77 @@
   "t06.20.jpg",
   "t08.20.jpg",
   "side_by_side.jpg"
- ]
+ ],
+ "walk": {
+  "verdict": "pass",
+  "judge": "claude",
+  "answer": {
+   "film_sha": "945cf00a703631ac+d9c36a32430795ec+mid+5fd6fd86+walk",
+   "sight": "6686",
+   "verdict": "pass",
+   "pass": true,
+   "answers": {
+    "1": "Yes. The walk goes from the nose door (t1-4) and through the cab (t5-17). It then goes down the engine room (t18-35: V-engine, boiler with gauges and valve, cubicles with switchgear, tool table, extinguisher) and back to the cab and exterior. After that it goes under the bogies and along the side (t54-73). Every room has walls, floor, ceiling, lights and fittings. There is no empty shell and no black hole. The cubicle at t30-32 is fitted out with switchgear. The only plain space is the empty cab wall at t4.5, which is a real cab bulkhead.",
+    "2": "None wrong for a BR Class 40. Hinged parts (hatches, doors, lids, fuel cap, battery door) swing on edges. Cab side windows slide. Levers and switches pivot on their bases. Buttons press in only a few mm, so those pairs look nearly the same. Wheels and fan spin freely, so rest and moved look the same. The bogie yaw of 3 deg is barely visible. Wipers sweep, the AWS sunflower turns, the shutters open and the handbrake wheel turns.",
+    "3": "None found. The engine hatch, side door and radiator grille show a real interior behind them. Parts sit on their mounts, with no floating part and no part passing through another. Lids and doors stay closed against their frames at rest.",
+    "4": "Ours looks a little plainer than the PACK. The exterior body is flat green with few bevels or highlights. The sand-box and cubicle interiors are fairly bare boxes with simple shapes. The cab, engine room and controls are well made, with bevelled rings, gauges, wood floor and readable signs. Nothing is clearly worse in a way that blocks."
+   },
+   "hands": {},
+   "findings": [
+    {
+     "severity": "note",
+     "time": "t2.0-4.0 and t38-39.5",
+     "what": "The sand box and its lid are a plain dark rectangular box with little detail inside.",
+     "fix": "Optional: add a rim or bevel and some interior detail."
+    },
+    {
+     "severity": "note",
+     "time": "side_by_side",
+     "what": "The exterior body is flat green with few bevels or highlights, so it looks plainer than the PACK locomotive.",
+     "fix": "Optional polish: bevels or panel relief on the body."
+    },
+    {
+     "severity": "note",
+     "time": "t0-1",
+     "what": "The headcode 'D326' and '1M' are sourced only from forum posts (marked [A] in the facts).",
+     "fix": "None needed."
+    }
+   ],
+   "fixes": []
+  },
+  "files": [
+   "walk_motion_pairs1.jpg",
+   "walk_motion_pairs2.jpg",
+   "walk_motion_pairs3.jpg",
+   "walk_strip1.jpg",
+   "walk_strip2.jpg",
+   "walk_strip3.jpg",
+   "walk_strip4.jpg",
+   "walk_strip5.jpg",
+   "walk_t01.53.jpg",
+   "walk_t04.58.jpg",
+   "walk_t07.63.jpg",
+   "walk_t10.69.jpg",
+   "walk_t13.74.jpg",
+   "walk_t16.79.jpg",
+   "walk_t19.85.jpg",
+   "walk_t22.90.jpg",
+   "walk_t25.95.jpg",
+   "walk_t29.01.jpg",
+   "walk_t32.06.jpg",
+   "walk_t35.11.jpg",
+   "walk_t38.17.jpg",
+   "walk_t41.22.jpg",
+   "walk_t44.27.jpg",
+   "walk_t47.33.jpg",
+   "walk_t50.38.jpg",
+   "walk_t53.43.jpg",
+   "walk_t56.49.jpg",
+   "walk_t59.54.jpg",
+   "walk_t62.59.jpg",
+   "walk_t65.65.jpg",
+   "walk_t68.70.jpg",
+   "walk_t71.75.jpg"
+  ]
+ }
 }

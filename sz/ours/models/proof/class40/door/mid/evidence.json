@@ -2,7 +2,7 @@
  "id": "class40",
  "stage": "mid",
  "module_sha": "945cf00a703631ac",
- "film_sha": "3050601ad009f509",
+ "film_sha": "d9c36a32430795ec",
  "opencheck": true,
  "walkcheck": true,
  "files": [
@@ -36,8 +36,8 @@
    "who": "stoker",
    "hand": "L",
    "part": "handle cab1 Ra",
-   "t0": 4.05,
-   "t1": 4.55,
+   "t0": 4,
+   "t1": 4.33,
    "off_mm": 15
   },
   {
@@ -68,9 +68,9 @@
    "who": "stoker",
    "hand": "R",
    "part": "handle cab1 Rb",
-   "t0": 3.75,
-   "t1": 4.4,
-   "off_mm": 15
+   "t0": 3.7,
+   "t1": 4.17,
+   "off_mm": 14
   },
   {
    "who": "stoker",

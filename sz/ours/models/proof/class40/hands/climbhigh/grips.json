@@ -2,7 +2,7 @@
  "mode": "climbhigh",
  "stagecheck_pass": true,
  "module_sha": "945cf00a703631ac",
- "film_sha": "e1baea972873930f",
+ "film_sha": "d9c36a32430795ec",
  "fixture": "door-test ready: episodes/door-test",
  "grips": [
   {
@@ -41,15 +41,15 @@
    "hands": "stoker L"
   },
   {
-   "file": "sz/ours/models/proof/class40/hands/climbhigh/g05_t4.10.jpg",
-   "t": 4.1,
+   "file": "sz/ours/models/proof/class40/hands/climbhigh/g05_t3.90.jpg",
+   "t": 3.9,
    "prop": "handle cab1 Rb",
    "moment": "grip",
    "hands": "stoker R"
   },
   {
-   "file": "sz/ours/models/proof/class40/hands/climbhigh/g06_t4.30.jpg",
-   "t": 4.3,
+   "file": "sz/ours/models/proof/class40/hands/climbhigh/g06_t4.20.jpg",
+   "t": 4.2,
    "prop": "handle cab1 Ra",
    "moment": "grip",
    "hands": "stoker L"
