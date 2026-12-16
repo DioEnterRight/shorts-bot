@@ -3621,6 +3621,24 @@
       "video_id": "20261216-025831-en-new-coke-and-loss-aversion",
       "status": "produced",
       "created": "2026-12-16T05:49+05:30"
+    },
+    {
+      "canonical_en": "Why did Ted Hustead put up hundreds of roadside signs offering free ice water in the South Dakota desert in 1936, and how did a failing drugstore become a landmark?",
+      "question": "Why did a failing drugstore give away free ice water on empty highways?",
+      "hook": "He nearly went broke, so he started giving away water.",
+      "angle": "The wife's idea, the mocked signs, and the 'free' item that sold everything else, told as a Depression underdog story.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261216-055331-en-the-drugstore-that-gave-away",
+      "status": "produced",
+      "created": "2026-12-16T06:34+05:30"
     }
   ],
   "backlog": [
@@ -4367,6 +4385,191 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "How did a shoemaker in 1906 put on a captain's uniform, take soldiers off the street, and seize a town hall's treasury (the Captain of Köpenick)?",
+      "title": "The Shoemaker Who Arrested a Town Hall",
+      "question": "How did a man in a secondhand uniform take over a town hall with soldiers?",
+      "hook": "A man in a secondhand uniform arrested the mayor.",
+      "angle": "A con powered by obedience to a uniform, with a happy-ish ending where the public loved him.",
+      "why_care": "It explains why we obey costumes, and it is a true heist with no violence.",
+      "payoff": "The mayor was arrested, the cash taken, and the only thing missing from the town hall's paperwork was a rubber stamp saying he could.",
+      "visual_moments": [
+        "Cartoon soldiers marching behind a man in an oversized uniform",
+        "Mayor being led away",
+        "Treasury box carried out the front door"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "research_basis": "evergreen (Wilhelm Voigt, Köpenick, October 1906; amount taken to check before scripting)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",
+      "title": "The Man Who Sold Rocks for Christmas",
+      "question": "How did a rock in a box become the hit gift of 1975?",
+      "hook": "He sold plain rocks for four dollars each.",
+      "angle": "Marketing the joke: the manual was the product. Fits the holiday season.",
+      "why_care": "It shows how packaging and a story can be worth more than the object.",
+      "payoff": "Four dollars each, a million and a half sold, and every customer got exactly what the box said: a rock.",
+      "visual_moments": [
+        "Shop shelves full of tiny cardboard pet boxes",
+        "A crowd of shoppers lining up for rocks",
+        "A manual teaching tricks like 'play dead'"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Fads That Printed Money",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "research_basis": "evergreen (Pet Rock, 1975; exact sales and profit figures to be checked before scripting)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "Why did Elisha Otis cut his own elevator rope in front of a crowd in 1854, and how did it change building heights?",
+      "title": "The Man Who Cut His Own Rope",
+      "question": "Why did a man stand on a platform and cut the cable himself?",
+      "hook": "He stood on a platform and had the rope cut.",
+      "angle": "A showman's stunt that sold a safety brake and enabled skyscrapers. One physical cause and effect.",
+      "why_care": "Trust, not technology, was the product.",
+      "payoff": "The platform dropped a few inches and stopped, and he said, 'All safe, gentlemen.'",
+      "visual_moments": [
+        "Platform raised in a crowded hall",
+        "The axe on the rope",
+        "Skyline of tall buildings growing"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Small Bets That Won",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (Otis demonstration, New York 1854; quote 'All safe, gentlemen' is widely reported, check source)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "What happened in 1973 when Johnny Carson joked about a toilet paper shortage, and why did people really empty the shelves?",
+      "title": "The Joke That Emptied the Shelves",
+      "question": "How did a late-night joke cause a toilet paper shortage?",
+      "hook": "There was no toilet paper shortage until a joke.",
+      "angle": "A real bank-run-style panic in a grocery aisle, with a funny and slightly dark twist.",
+      "why_care": "Explains why we hoard, with a story anyone remembers from recent years.",
+      "payoff": "It took weeks to restock, and the shortage was never real.",
+      "visual_moments": [
+        "TV host cracking a joke in a living room",
+        "Shoppers racing with carts of toilet paper",
+        "Empty shelf with a sign 'Sorry, none'"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "story",
+      "series": "Panics That Weren't Real",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (Carson monologue, December 1973; a supply cause was thought to be real but the panic made it worse; check)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
+      "title": "The Chocolate King Who Kept Building",
+      "question": "Why did a candy maker keep hiring builders during the Depression?",
+      "hook": "While banks were closing, he ordered more bricks.",
+      "angle": "A counter-intuitive business bet that paid back in loyalty and a town.",
+      "why_care": "A story about spending when everyone else is hoarding.",
+      "payoff": "The town survived, and his workers' children still sit in the same park.",
+      "visual_moments": [
+        "Closed bank doors beside a busy construction site",
+        "Workers carrying chocolate bars home",
+        "A hotel rising above a small town"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Business Rise and Fall",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (Hershey's Great Building Campaign, 1930s)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-16T06:34+05:30"
     }
   ]
 }

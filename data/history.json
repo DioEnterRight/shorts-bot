@@ -2751,7 +2751,8 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-11-30T21:41+05:30",
-      "release_deleted": true
+      "release_deleted": true,
+      "yt_video_id": "ltSxH8TdvMQ"
     },
     {
       "id": "20261130-214930-en-canada-s-penny",
@@ -7174,6 +7175,32 @@
       "tag": "vid-20261216-025831-en-new-coke-and-loss-aversion",
       "status": "queued",
       "created": "2026-12-16T05:49+05:30"
+    },
+    {
+      "id": "20261216-055331-en-the-drugstore-that-gave-away",
+      "title": "The Drugstore That Gave Away Ice Water",
+      "topic": "The drugstore that gave away ice water",
+      "canonical_en": "Why did Ted Hustead put up hundreds of roadside signs offering free ice water in the South Dakota desert in 1936, and how did a failing drugstore become a landmark?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Ted Hustead the Druggist nearly went broke, so he started giving away water.",
+      "duration": 74.99,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "tag": "vid-20261216-055331-en-the-drugstore-that-gave-away",
+      "status": "queued",
+      "created": "2026-12-16T06:34+05:30"
     }
   ],
   "version": 2,
