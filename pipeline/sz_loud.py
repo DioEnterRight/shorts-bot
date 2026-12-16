@@ -18,6 +18,16 @@ def k_weight(x: np.ndarray) -> np.ndarray:
     return lfilter([1.0, -2.0, 1.0], [1.0, -1.99004745483398, .99007225036621], x, axis=0)
 
 
+def make_room(x: np.ndarray, gain_db: float = -6.0, f: float = 2200.0, q: float = .7) -> np.ndarray:
+    """A wide dip where consonants are understood, for everything that lies under a voice."""
+    from scipy.signal import lfilter
+
+    a, w = 10 ** (gain_db / 40), 2 * np.pi * f / SR
+    al, c = np.sin(w) / (2 * q), np.cos(w)
+    d = 1 + al / a
+    return lfilter([(1 + al * a) / d, -2 * c / d, (1 - al * a) / d], [1.0, -2 * c / d, (1 - al / a) / d], x, axis=0)
+
+
 def blocks(x: np.ndarray, win: float = .4, hop: float = .1) -> np.ndarray:
     """K-weighted power of every block, channels summed (a mono file counts on both sides)."""
     x = np.asarray(x, np.float64)

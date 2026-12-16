@@ -26,7 +26,7 @@ import numpy as np
 
 from . import look
 from .common import ROOT, log
-from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, place, ride, soft_top, true_peak, voice_peak
+from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, true_peak, voice_peak
 
 LIB = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "library"
 INDEX = LIB / "SOUND_INDEX.json"
@@ -96,6 +96,16 @@ STOP = set("a an the of in on at to for and or but so it its his her their he sh
 
 def clean(w: str) -> str:
     return re.sub(r"[^\wऀ-ॿ]", "", w.lower())
+
+
+SOUNDS = str.maketrans("टठथडढधखघछझभफशषणञङवळ", "तततदददकगचजबपससनननबल", "़्ािीुूृेैोौंँःॅॉअआइईउऊएऐओऔह")
+
+
+def by_sound(w: str) -> str:
+    """Hindi as its bare consonants: Whisper spells the same sound now with one letter, now with its neighbour (त/ट, ब/भ), and that is no lost word."""
+    import unicodedata
+
+    return unicodedata.normalize("NFD", clean(w)).translate(SOUNDS)
 
 
 def starts(word: str, stems: str) -> bool:
@@ -391,6 +401,7 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
         place(beds if amb else hits, x, e["t"] - lead)
         off = peak_at(x) - lead if e["kind"] == "hit" else 0.0
         cues.append({"t": e["t"], "sfx": e["sfx"], "kind": e["kind"], "event": e["event"], "off_ms": round(off * 1000), "sha": s["sha256"]})
+    beds = make_room(beds)
     h, moved = int(5.5 * SR), 0.0
     if np.abs(hits[:h]).max() > 0:       # the first 5.5 s: the effects layer 5-6 LU under the voice
         moved = float(np.clip(lufs(voice[:h]) - lufs((hits + beds)[:h]) - 5.5, -4, 7))
@@ -402,7 +413,7 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
         g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 2), (5, 2), (6.5, 0), (n / SR + 1, 0)])
         for a, b in quiet_lines(script, tl):
             g = g * ride(n, [(0, 0), (a - .15, 0), (a, -10), (b - .05, -10), (b + .1, 0), (n / SR + 1, 0)])
-        bed *= g[:, None]
+        bed = make_room(bed) * g[:, None]
         bed *= 10 ** ((vl - 14 - lufs(bed)) / 20)
         music = bed * hole[:, None]
     end = int((hook_end(script, tl) if hook else n / SR) * SR)
@@ -497,6 +508,8 @@ def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
     for name in ("vo.wav", wav):
         x, sr = sf.read(str(ep / "audio" / name), dtype="float32", always_2d=True)
         tracks.append(sz_voice.to_sr(x.mean(1), sr))
+    hindi = script.get("lang", "en") == "hi"
+    plain = by_sound if hindi else clean
     same = lambda a, b: difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
     got, n, worst = 0.0, 0, (1.0, "")
     for ln in script["lines"]:
@@ -504,8 +517,8 @@ def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
         t0, t1 = max(0.0, tl["words"][a]["t0"] - .15), tl["words"][b]["t1"] + .15
         if t1 > len(tracks[1]) / SR + .2:
             break               # the hook's mix ends here
-        alone, mixed = ("".join(clean(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], str(script.get("lang", "en")))) for x in tracks)
-        text = "".join(map(clean, sz_voice.say_numbers(ln["text"]).split() if script.get("lang", "en") == "en" else ln["text"].split()))
+        alone, mixed = ("".join(plain(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], "hi" if hindi else "en")) for x in tracks)
+        text = "".join(map(plain, (ln["text"] if hindi else sz_voice.say_numbers(ln["text"])).split()))
         r = max(same(alone, mixed), min(1.0, same(text, mixed) / max(.01, same(text, alone))))
         size = len(ln["text"])
         got, n, worst = got + r * size, n + size, min(worst, (round(r, 2), ln["id"]))

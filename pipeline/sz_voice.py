@@ -143,7 +143,7 @@ def hear(x: np.ndarray, lang: str) -> list[tuple[float, float, str]]:
     if name not in _WHISPER:
         _WHISPER[name] = WhisperModel(name, device="cpu", compute_type="int8")
     model = _WHISPER[name]
-    digits = [i for t, i in model.hf_tokenizer.get_vocab().items() if any(c.isdigit() for c in t) and not t.startswith("<|")]
+    digits = [i for t, i in model.hf_tokenizer.get_vocab().items() if any(c in "0123456789" for c in t) and not t.startswith("<|")]
     x = np.pad(to_sr(x, SR, 16000), (3200, 8000))         # silence around the line: without it Whisper drops a last word
     # no digits: what is said comes out as words, so a number is compared like every other word
     segs, _ = model.transcribe(x, suppress_tokens=[-1, *digits], language="hi" if lang == "hi" else "en", beam_size=5, word_timestamps=True)
