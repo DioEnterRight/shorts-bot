@@ -1195,6 +1195,12 @@
       "video_id": "8GqpEkimgJU",
       "local_id": "20261216-025831-en-new-coke-and-loss-aversion",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-16T04:31:24+00:00",
+      "video_id": "xRU_gLjueJ0",
+      "local_id": "20261216-055331-en-the-drugstore-that-gave-away",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1893,6 +1899,10 @@
     {
       "ts": "2026-12-16T01:55:33+00:00",
       "local_id": "20261216-025831-en-new-coke-and-loss-aversion"
+    },
+    {
+      "ts": "2026-12-16T04:31:24+00:00",
+      "local_id": "20261216-055331-en-the-drugstore-that-gave-away"
     }
   ],
   "attempts": [
@@ -2765,6 +2775,11 @@
       "ts": "2026-12-16T01:55:33+00:00",
       "local_id": "20261216-025831-en-new-coke-and-loss-aversion",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-16T04:31:24+00:00",
+      "local_id": "20261216-055331-en-the-drugstore-that-gave-away",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3052,5 +3067,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-16T04:19:22+00:00"
+  "last_reconcile": "2026-12-16T04:31:24+00:00"
 }
