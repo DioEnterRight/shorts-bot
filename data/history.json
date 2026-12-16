@@ -7304,6 +7304,32 @@
       "tag": "vid-20261216-125513-en-why-cashiers-count-change-up",
       "status": "queued",
       "created": "2026-12-16T14:28+05:30"
+    },
+    {
+      "id": "20261216-143031-en-minimum-payments-on-store-cr",
+      "title": "The Couch That Cost Twice as Much",
+      "topic": "Minimum payments on store credit",
+      "canonical_en": "Why does a store's 'minimum payment' on credit cards make a small purchase cost far more over time?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "A one-thousand-dollar couch can end up costing you two thousand.",
+      "duration": 64.1,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: farm: render job(s) failed: chunk_x.failed (see the Render chunks run)",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "before_after",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261216-143031-en-minimum-payments-on-store-cr",
+      "status": "queued",
+      "created": "2026-12-16T14:39+05:30"
     }
   ],
   "version": 2,
