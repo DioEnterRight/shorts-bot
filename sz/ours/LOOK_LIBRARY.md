@@ -5,13 +5,16 @@
 Free-model films read alike because each of them is filmed the safe way. Measured on the films of 1-8 December 2026 (1f4 report): the camera stands square in front in 36 % of
 the free films' shots against 8 % of Claude's, holds or barely drifts 63 % of the time against 48 %, with 18 camera keys a film against 27; nine moves in ten are the same arc.
 (Their spread from film to film is NOT smaller than Claude's: the sameness is the default inside every film.) The cure is choice, not looser rules: every option here passed
-`stagecheck --strict` (the hand and staging rules of free work) on the look film, so a model may take any of them without risking the hands.
+`stagecheck --strict` (the hand and staging rules of free work), `framecheck` and `render --camcheck --strict` (heads at most 18 %, nobody seen from behind, no locked-off second, a push
+in the first second) on the look film, so a model may take any of them without risking the hands. Every light also passed the pack's `lookcheck`.
 
 ## How a film gets its look
 
 1. **LOOK PLAN** (`python -m pipeline.look plan <episode>`; `director.run_step` does it by itself for free work): code reads the script's `mood` and `niche`, ranks the options,
    leaves out what the last 10 films used (`sz/ours/look_history.json`) and writes three looks. A model may choose one of the three by number; it never invents a number.
    The plan is `<episode>/look/plan.json`. A free film shares at most 2 of the 5 axes with any of the last 10, a Claude film at most 3, and no film repeats a whole combination.
+   A light (with its place) rests for three films, a camera move for two.
+   Its style anchor is the proven look frame of that light and camera height: `sz_rules.py <episode> look-auto --anchor look_frames/<light>.<high|level|low>.jpg`.
 2. **Film it** with `sz/ours/lib/look.js`: `place(ctx, light)`, `camera(plan, place, …)`, `body(plan)`, `clock(plan, dur, beats)`. The look film
    (`sz/ours/tests/look_film/film.js`) is the worked use of all four.
 3. **NOVELTY GATE** (`director.look_evidence`): at the look step the plan, at the rough step the measured film (camera path, light, motion, framing, pacing) is compared with the
@@ -29,7 +32,7 @@ the free films' shots against 8 % of Claude's, holds or barely drifts 63 % of th
 | invention | arc_right, push_in, crane_up, arc_left, dolly_zoom, track_side | eye_normal, low_hero, wide_close, high_view | work_lamp, country_day, amber_dawn, spring_yard, day_kitchen, low_snow_sun, sea_morning | wide_eyed, calm_sure, merry_bouncy, weary_heavy, stiff_proud | steady, quick_start, slow_burn, hold_then_go |
 | trick | arc_left, crane_up, pull_reveal, track_side, arc_right, crane_down | wide_close, low_hero, eye_normal, high_view | country_day, gold_square, day_kitchen, desert_dusk, amber_dawn, lantern_night, sea_morning | merry_bouncy, wide_eyed, nervous_sly, stiff_proud, calm_sure | quick_start, hold_then_go, steady, slow_burn |
 
-Never together: framing long_lens/low_hero with light day_kitchen/candle_evening/work_lamp (no room for that camera indoors).
+Never together: framing long_lens/low_hero with light day_kitchen/candle_evening/work_lamp; camera crane_up/crane_down with framing low_hero; framing eye_normal/long_lens/low_hero with light grey_harbour; framing low_hero with light desert_dusk/lantern_night (no room for that camera indoors; a low camera that cranes is no low camera).
 
 ## Camera moves
 
@@ -96,4 +99,6 @@ Base look of the worked runs: camera=arc_right, framing=high_view, light=day_kit
 ## Adding an option
 
 Add it to `look_library.json` with numbers (`p`), its source (`from`) and moods, name it in the categories, then `look_film.py prove <axis>:<option>` and `look_film.py record`.
-An option that fails `stagecheck --strict` does not go in: fix its numbers or leave it out.
+An option that fails one of the three checks does not go in: fix its numbers or leave it out. A new light also needs `look_film.py frames <light>`.
+
+One move lasts up to about 11 s. A longer film is a chain of shots: each shot takes the plan's move again from its own start, or one sentence's own action; the light stays.

@@ -94,7 +94,7 @@ export function camera(P, W, o) {
   // stop: the film ends in mid-move. Every move changes the picture enough in every 1.5 s of a shot up to 11 s (the pack's camcheck rule: 5 % in distance or 3 % on screen); a longer film gets a new move per shot.
   const V = K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), Math.log(k.d ?? 1), k.az || 0, k.h || 0, k.ty || 0, k.z || 0, Math.log(k.f ?? 1)]);
   const raw = t => { const x = t <= T0 ? t : T0 + ease((t - T0) / (dur - T0)) * (dur - T0); let i = 0; while (i < V.length - 2 && V[i + 1][0] <= x) i++;
-    const a = V[i], b = V[i + 1], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, c) => c === 1 && b[1] < a[1] ? Math.log(lerp(Math.exp(a[1]), Math.exp(b[1]), u)) : v + (b[c] - v) * u); };   // coming nearer: even in metres (faster on screen toward the end, when people straighten up and draw back)
+    const a = V[i], b = V[i + 1], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, c) => c === 1 && b[1] < a[1] ? (Math.log(lerp(Math.exp(a[1]), Math.exp(b[1]), u)) + lerp(a[1], b[1], u)) / 2 : v + (b[c] - v) * u); };   // coming nearer: half way between even on screen and even in metres (a little faster toward the end, when people straighten up and draw back)
   return t => { const q = new Array(7).fill(0); for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; }); return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]) }); };
 }
 

@@ -33,7 +33,7 @@
      [
       1,
       {
-       "d": 0.87
+       "d": 0.85
       }
      ]
     ]
@@ -46,7 +46,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=push_in"
    }
   },
@@ -91,7 +91,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo "
    }
   },
@@ -147,7 +147,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=arc_left"
    }
   },
@@ -195,7 +195,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=crane_down framing=eye_normal"
    }
   },
@@ -251,7 +251,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=crane_up framing=eye_normal"
    }
   },
@@ -304,7 +304,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=pull_reveal"
    }
   },
@@ -349,7 +349,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=track_side"
    }
   },
@@ -405,7 +405,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=dolly_zoom"
    }
   }
@@ -436,7 +436,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo framing=eye_normal"
    }
   },
@@ -464,7 +464,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo "
    }
   },
@@ -492,7 +492,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo framing=long_lens light=country_day"
    }
   },
@@ -520,7 +520,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo framing=wide_close"
    }
   },
@@ -548,7 +548,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo framing=low_hero light=country_day"
    }
   }
@@ -575,7 +575,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo "
    }
   },
@@ -600,7 +600,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=candle_evening"
    }
   },
@@ -630,7 +630,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=work_lamp"
    }
   },
@@ -655,7 +655,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=country_day"
    }
   },
@@ -680,7 +680,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=low_snow_sun"
    }
   },
@@ -710,7 +710,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=spring_yard"
    }
   },
@@ -735,7 +735,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=sea_morning"
    }
   },
@@ -759,7 +759,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=grey_harbour"
    }
   },
@@ -778,7 +778,7 @@
     "fill": [
      "#b9a2ff",
      "#8a5a52",
-     0.9
+     0.7
     ]
    },
    "worked": {
@@ -789,7 +789,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=desert_dusk"
    }
   },
@@ -814,7 +814,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square"
    }
   },
@@ -833,7 +833,7 @@
     "fill": [
      "#9fb4ff",
      "#5d4a52",
-     0.6
+     1.15
     ]
    },
    "worked": {
@@ -844,7 +844,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=lantern_night"
    }
   },
@@ -869,7 +869,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=amber_dawn"
    }
   }
@@ -924,7 +924,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo "
    }
   },
@@ -983,7 +983,7 @@
      "motion": "nervous_sly",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo motion=nervous_sly"
    }
   },
@@ -1037,7 +1037,7 @@
      "motion": "merry_bouncy",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo motion=merry_bouncy"
    }
   },
@@ -1092,7 +1092,7 @@
      "motion": "stiff_proud",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo motion=stiff_proud"
    }
   },
@@ -1155,7 +1155,7 @@
      "motion": "weary_heavy",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo motion=weary_heavy"
    }
   },
@@ -1212,7 +1212,7 @@
      "motion": "wide_eyed",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo motion=wide_eyed"
    }
   }
@@ -1248,7 +1248,7 @@
      "motion": "calm_sure",
      "pacing": "steady"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo "
    }
   },
@@ -1282,7 +1282,7 @@
      "motion": "calm_sure",
      "pacing": "slow_burn"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo pacing=slow_burn"
    }
   },
@@ -1316,7 +1316,7 @@
      "motion": "calm_sure",
      "pacing": "quick_start"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo pacing=quick_start"
    }
   },
@@ -1350,7 +1350,7 @@
      "motion": "calm_sure",
      "pacing": "hold_then_go"
     },
-    "stagecheck": "pass --strict",
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo pacing=hold_then_go"
    }
   }
@@ -1604,6 +1604,25 @@
    ],
    "framing": [
     "low_hero"
+   ]
+  },
+  {
+   "framing": [
+    "eye_normal",
+    "long_lens",
+    "low_hero"
+   ],
+   "light": [
+    "grey_harbour"
+   ]
+  },
+  {
+   "framing": [
+    "low_hero"
+   ],
+   "light": [
+    "desert_dusk",
+    "lantern_night"
    ]
   }
  ]

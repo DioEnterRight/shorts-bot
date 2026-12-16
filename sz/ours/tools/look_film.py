@@ -116,6 +116,8 @@ def prove(names: list[str]) -> int:
             look["light"] = "country_day"          # the library's "never": these two are outdoor framings
         if o.startswith("crane"):
             look["framing"] = "eye_normal"         # a crane starts or ends at the eyes
+        if o == "grey_harbour":
+            look["framing"] = "high_view"          # at eye height the picture is mostly colourless sky (lookcheck): the library keeps this light above the eyes
         setup("look-film", look)
         r = check("look-film")
         proof[f"{ax}:{o}"] = {"look": look, **r}
@@ -130,7 +132,7 @@ VIEWS = {"high": ("high_view", "wide_close"), "level": ("eye_normal", "long_lens
 
 def frames(names: list[str]) -> int:
     """The look frames (sz/ours/look_frames/<light>.<view>.jpg): the style anchor of every film planned in that light and camera height (how much sky or floor is in the picture decides its
-    brightness). Two framings, moves and casts each; all stills together must pass the pack's lookcheck, and the still in the middle of their brightness is the anchor: a film may be 20 %
+    brightness). Two framings, moves and casts each; all stills together must pass the pack's lookcheck, and the still that fits both films best is the anchor: a film may be 20 %
     brighter or darker than it. names: light or light.view."""
     lib, bad = json.loads(LIB.read_text(encoding="utf-8")), 0
     (OURS / "look_frames").mkdir(exist_ok=True)
@@ -144,7 +146,7 @@ def frames(names: list[str]) -> int:
             second = pair[0] if never(light, pair[1]) else pair[1]
             for n, (fr, cam, scene) in enumerate(((pair[0], "push_in", None), (second, "pull_reveal", {"cast": ["engineer", "guard"], "prop": "bucket", "mirror": False}))):
                 setup("look-film", dict(BASE, light=light, framing=fr, camera=cam), scene)
-                stills("look-film", "1.3,3.5,6.2,8.4", ".5&nocap=1", f"frame/{n}")
+                stills("look-film", "1.3,2.3,3.5,4.4,5.3,6.2,7.3,8.4,9.4", ".5&nocap=1", f"frame/{n}")
             st = [p.relative_to(WS).as_posix() for p in sorted(out.glob("*/t*.jpg"))]
             r = node(["tools/lookcheck.mjs", *st])
             num = [[float(x) for x in m] for m in re.findall(r"jpg\s+median ([\d.]+) p95 ([\d.]+) clipped [\d.]+% sat ([\d.]+) local ([\d.]+)", r.stdout)]
@@ -152,8 +154,11 @@ def frames(names: list[str]) -> int:
             print("ok  " if r.returncode == 0 else "FAIL", f"{light}.{view}", "medians", med, next((x for x in r.stdout.splitlines() if x.startswith("MEAN")), ""), flush=True)
             bad += r.returncode != 0
             if r.returncode == 0:
-                mid = [(min(c) * max(c)) ** 0.5 for c in zip(*num)]      # the middle of every number lookcheck compares, weighed by how far a film may be from it
-                pick = min(range(len(st)), key=lambda k: max(abs(num[k][i] / mid[i] - 1) / tol for i, tol in enumerate((0.2, 0.15, 0.2, 0.3))))
+                films = [[sum(c) / len(c) for c in zip(*num[k:k + 9])] for k in (0, 9)]      # lookcheck compares a film's mean with its anchor: the still both films fit best
+                use = lambda f, x: max(abs(f[0] / x[0] - 1) / 0.2, (1 - f[1] / x[1]) / 0.15, (1 - f[2] / x[2]) / 0.2, (f[2] / x[2] - 1) / 0.25, (1 - f[3] / x[3]) / 0.3)      # lookcheck.mjs's own limits
+                far = [max(use(f, x) for f in films) for x in num]
+                pick = far.index(min(far))
+                print(f"     anchor still {pick}, the two films use {min(far) * 100:.0f} % of the allowed distance", flush=True)
                 shutil.copy(WS / st[pick], OURS / "look_frames" / f"{light}.{view}.jpg")
     return 1 if bad else 0
 
