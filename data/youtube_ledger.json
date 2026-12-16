@@ -1207,6 +1207,12 @@
       "video_id": "ubRNVnIBMQw",
       "local_id": "20261216-085757-en-madoff-s-too-smooth-returns",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-16T09:31:30+00:00",
+      "video_id": "GUKC_nKouas",
+      "local_id": "20261216-063605-hi-old-saree-dohar-quilts",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1913,6 +1919,10 @@
     {
       "ts": "2026-12-16T06:42:51+00:00",
       "local_id": "20261216-085757-en-madoff-s-too-smooth-returns"
+    },
+    {
+      "ts": "2026-12-16T09:31:30+00:00",
+      "local_id": "20261216-063605-hi-old-saree-dohar-quilts"
     }
   ],
   "attempts": [
@@ -2795,6 +2805,11 @@
       "ts": "2026-12-16T06:42:51+00:00",
       "local_id": "20261216-085757-en-madoff-s-too-smooth-returns",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-16T09:31:30+00:00",
+      "local_id": "20261216-063605-hi-old-saree-dohar-quilts",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3082,5 +3097,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-16T09:10:17+00:00"
+  "last_reconcile": "2026-12-16T09:31:30+00:00"
 }
