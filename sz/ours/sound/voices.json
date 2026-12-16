@@ -1,0 +1,16 @@
+{
+ "about": "The narrators of the Segment Zero films (pipeline/sz_voice.py). gap = silence after a sentence (s). English is matched by numbers to the bakery reference; pace stays in the gate's band.",
+ "en": {
+  "order": ["zonos", "edge", "kokoro"], "gap": 0.28,
+  "zonos": {"voice": "Wyatt", "rate": 17.0, "seed": 7, "takes": 3, "inner_pause": 0.2},
+  "edge": {"voice": "en-US-AndrewNeural", "rate": "+18%"},
+  "kokoro": {"voice": "am_michael", "speed": 1.2}
+ },
+ "hi": {
+  "order": ["gemini", "edge", "kokoro"], "gap": 0.3,
+  "gemini": {"model": "gemini-3.8-flash-tts", "voice": "Achird", "requests": 1, "inner_pause": 0.3,
+   "style": "warm, natural Indian storyteller talking to a friend; amused, curious, relaxed Hindi, lively pace, no announcer tone"},
+  "edge": {"voice": "hi-IN-MadhurNeural", "rate": "+8%"},
+  "kokoro": {"voice": "hm_omega", "speed": 1.1}
+ }
+}
