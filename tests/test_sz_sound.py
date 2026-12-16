@@ -428,3 +428,26 @@ def test_reserve_tracks_are_distinct_measured_and_cannot_escape_cache():
         assert m["hits"] and m["downbeats"] and m["moods"]
         assert all(0 <= t < m["seconds"] for t in m["downbeats"])
         assert all(0 <= h["t"] < m["seconds"] for h in m["hits"])
+
+
+def test_ambience_continuity_keeps_clean_cuts_and_crossfades_past_dropouts(monkeypatch, tmp_path):
+    source = np.random.default_rng(14).normal(0, .05, (10 * SR, 2))
+    source[3 * SR:5 * SR] = 0
+    assert sz_sound.continuous_ambience(source, 2.9, -24) is source
+    selected = sz_sound.continuous_ambience(source, 10, -24)
+    assert np.shares_memory(selected, source)
+    assert 4 * SR < len(selected) <= 5 * SR
+    monkeypatch.setattr(sz_sound, "load", lambda _: source)
+    cue = {"kind": "bed", "event": "ambience: night", "dur": 10, "db": -24}
+    audio, lead = sz_sound.cue_sound(cue, {"file": "night.wav"}, tmp_path, -16)
+    assert lead == 0 and audio.shape == source.shape
+    dead = sz_loud.blocks(sz_loud.make_room(audio), .4, .1) < 10 ** ((-16 - 45) / 10)
+    assert sz_sound.ambience_gap(dead) == 0
+    # A deliberate gap in an effect other than ambience must remain intact.
+    other, _ = sz_sound.cue_sound(dict(cue, event="passing train"), {"file": "train.wav"}, tmp_path, -16)
+    assert not other[3 * SR:5 * SR].any()
+
+
+def test_unusable_ambience_stays_silent_for_the_gate():
+    silent = np.zeros((5 * SR, 2))
+    assert sz_sound.continuous_ambience(silent, 5, -24) is silent

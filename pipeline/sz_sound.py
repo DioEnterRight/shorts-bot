@@ -483,12 +483,35 @@ def music_bed(mp: dict, n: int, get) -> tuple[np.ndarray, np.ndarray]:
     return bed, ride(n, [(0, 0), (h0 - .12, 0), (h0 + .03, -18), (h1 - .08, -18), (h1, 0), (n / SR + 1, 0)])
 
 
+def continuous_ambience(x: np.ndarray, seconds: float, gain_db: float) -> np.ndarray:
+    """Use a continuous stretch of the same recording if the requested cut has a dropout."""
+    cut = x[:int(seconds * SR)]
+    if len(cut) <= 2 * SR:
+        return x
+    reference = loudest(cut, min(3.0, len(cut) / SR / 2))
+    # Measure after the same voice-band EQ as the mix. The cue plays at
+    # gain_db relative to narration, and the final gate still checks the whole bed.
+    quiet = blocks(make_room(x), .4, .1) < 10 ** ((reference - gain_db - 45) / 10)
+    hop = SR // 10
+    count = 1 + (len(cut) - 4 * hop) // hop
+    if ambience_gap(quiet[:count]) <= LIMITS["bed_gap_s"]:
+        return x
+    edges = np.flatnonzero(np.diff(np.r_[False, ~quiet, False]))
+    # Leave 300 ms at the end of each window clear of the following quiet run.
+    start, stop = max(edges.reshape(-1, 2), key=lambda pair: pair[1] - pair[0], default=(0, 0))
+    if (stop - start) * hop <= 2 * SR:
+        return x
+    return x[start * hop:stop * hop]
+
+
 def cue_sound(e: dict, v: dict, base: Path, voice: float) -> tuple[np.ndarray, float]:
     """(the cue at its level against the voice, the seconds from its start to the moment that belongs on the word)"""
     x, kind = load(have(v, base)), e["kind"]
     if kind == "bed":
         want, f = float(e.get("dur") or len(x) / SR), float(e.get("fade", .4))
         x = x[int(v.get("from", 0) * SR):]
+        if e.get("event", "").startswith("ambience"):
+            x = continuous_ambience(x, want, float(e["db"]))
         while 2 * SR < len(x) < want * SR:          # a short ambience goes round, crossfaded into itself
             k = int(.8 * SR)
             x = np.concatenate([x[:-k], x[-k:] * np.linspace(1, 0, k)[:, None] + x[:k] * np.linspace(0, 1, k)[:, None], x[k:]])
