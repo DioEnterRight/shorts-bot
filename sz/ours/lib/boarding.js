@@ -33,8 +33,8 @@ export function boarding(G, cab, o = {}) {
   const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p: p.clone().addScaledVector(Y, .03), kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
 
   // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it runs up the same rail, or opens, swings out on an arc and closes again ──
-  const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.75, 4.0, () => onRail(holdK, g1 + .85), nameOf(holdK)]],
-    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.32, onPull, `cab door handle ${n}`], [2.65, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.45, 3.82, () => onRail(pullK, g1 + .85), nameOf(pullK)]] };
+  const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.75, 4.0, () => onRail(holdK, g1 + .65), nameOf(holdK)]],
+    [pullK]: [[.75, 1.35, () => onRail(pullK, g1), nameOf(pullK)], [1.7, 2.32, onPull, `cab door handle ${n}`], [2.65, 3.2, () => onRail(pullK, g1 + .45), nameOf(pullK)], [3.45, 3.82, () => onRail(pullK, g1 + .65), nameOf(pullK)]] };
   const SWING = { [holdK]: { a: [.34, .16, -.9] }, [pullK]: { a: [-.2, .18, -.94] } };   // where the arms end: mid-swing, elbows a little bent, one forward and one back, ready for the first step inside
   const hand = (k, t) => { const L = H[k], u = (t - t0) / K; if (u <= .15) return A.REST;
     for (let i = 0; i < L.length; i++) { const [a, b, f] = L[i]; if (u >= a && u <= b) return f(t);
@@ -43,8 +43,9 @@ export function boarding(G, cab, o = {}) {
         if (L[i - 1][3] === L[i][3]) { const P = L[i - 1][2](T(pb)); return { ...B, p: P.p.clone().lerp(Bp, ss(w)) }; }   // the same rail, higher up: the fist stays round it and runs up the bar
         const P = L[i - 1][2](T(pb)), p = P.p.clone().lerp(Bp, ss(w)).addScaledVector(out, .1 * Math.sin(Math.PI * w)), mid = { grip: p, kind: 'open', palmB: [1, 0, .2], pole: B.pole };
         return w < .25 ? { mix: [P, mid, ss(w / .25)] } : w > .75 ? { mix: [mid, B, ss((w - .75) / .25)] } : mid; } }
-    // letting go for good: the rail is outside the wall, the rest pose inside: the hand comes round the door post through the open doorway, never through the side
-    const last = L[L.length - 1], w = clamp((u - last[1]) / .6), P = last[2](T(last[1])), c = k === 'L' ? 1 : -1, gate = { grip: at(c * .25, fl + .92, -.06), kind: 'open', palmB: [1, 0, .2], pole: P.pole };
+    // letting go for good: the rail is outside the wall, the rest pose inside: the hand comes round the door post through the open doorway, never through the side,
+    // at hip height, the back of the hand out and the elbow behind (higher up it bent to the small of the back with the palm to the camera: owner, 16 Dec 2026)
+    const last = L[L.length - 1], w = clamp((u - last[1]) / .46), P = last[2](T(last[1])), c = k === 'L' ? 1 : -1, gate = { grip: at(c * .26, fl + .56, -.1), kind: 'open', palmB: [-.25, -1, 0], poleB: [-1, .2, 0] };
     return w < .42 ? { mix: [P, gate, ss(w / .42)] } : { mix: [gate, SWING[k], ss((w - .42) / .58)] }; };
 
   // ── feet: ground → step 1 (left) → step 2 (right) → step 3 (left) → floor (right) → floor (left); the ball of the foot on the step ──

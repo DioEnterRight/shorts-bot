@@ -2,7 +2,7 @@
  "mode": "climbside",
  "stagecheck_pass": true,
  "module_sha": "945cf00a703631ac",
- "film_sha": "bb5457a382de738b",
+ "film_sha": "56af146767fd6e9b",
  "fixture": "door-test ready: episodes/door-test",
  "grips": [
   {
