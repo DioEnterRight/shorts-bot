@@ -19,6 +19,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -164,7 +165,15 @@ class Quota(RuntimeError):
         self.at = at
 
 
+def zonos_ready() -> None:
+    """The engine is built on the first line a runner speaks (about 5 minutes, then cached by the job if it caches models/zonos3). Linux only."""
+    if not (ZONOS / "bin" / "zonos3-cli").exists() and sys.platform == "linux":
+        log("voice: building Zonos3-Mini for the first time")
+        subprocess.run(["bash", str(ROOT / "sz" / "ours" / "sound" / "zonos_setup.sh")], check=True, timeout=1500, cwd=ROOT)
+
+
 def zonos_line(text: str, s: dict, seed: int) -> np.ndarray:
+    zonos_ready()
     cli = ZONOS / "bin" / "zonos3-cli"
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "l.wav"
@@ -358,8 +367,6 @@ def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float
 
 def band_of(lang: str) -> tuple[float, float]:
     """The gate's pace band (sz_rules PROFILES): one place decides it."""
-    import sys
-
     sys.path.insert(0, str(ROOT / "sz" / "ours" / "tools"))
     import sz_rules
 
