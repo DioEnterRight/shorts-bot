@@ -3130,7 +3130,8 @@
       "ig_state": "posted",
       "yt_video_id": "1fxgoMQVamw",
       "yt_state": "posted",
-      "published_at": "2026-12-03T19:37+05:30"
+      "published_at": "2026-12-03T19:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261203-175546-en-the-fake-bank-that-became-re",
