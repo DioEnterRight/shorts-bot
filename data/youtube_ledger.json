@@ -1249,6 +1249,12 @@
       "video_id": "ySH4yahDyqs",
       "local_id": "20261217-013731-en-the-1929-stock-market-crash",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T02:07:28+00:00",
+      "video_id": "6tlkKBreFNQ",
+      "local_id": "20261217-040036-en-the-2008-financial-crisis",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1983,6 +1989,10 @@
     {
       "ts": "2026-12-17T00:07:15+00:00",
       "local_id": "20261217-013731-en-the-1929-stock-market-crash"
+    },
+    {
+      "ts": "2026-12-17T02:07:28+00:00",
+      "local_id": "20261217-040036-en-the-2008-financial-crisis"
     }
   ],
   "attempts": [
@@ -2900,6 +2910,11 @@
       "ts": "2026-12-17T00:07:15+00:00",
       "local_id": "20261217-013731-en-the-1929-stock-market-crash",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T02:07:28+00:00",
+      "local_id": "20261217-040036-en-the-2008-financial-crisis",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3187,5 +3202,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-17T01:49:21+00:00"
+  "last_reconcile": "2026-12-17T02:07:28+00:00"
 }
