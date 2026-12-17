@@ -451,3 +451,37 @@ def test_ambience_continuity_keeps_clean_cuts_and_crossfades_past_dropouts(monke
 def test_unusable_ambience_stays_silent_for_the_gate():
     silent = np.zeros((5 * SR, 2))
     assert sz_sound.continuous_ambience(silent, 5, -24) is silent
+
+
+@pytest.mark.parametrize("empty", ["voice", "mix", "both"])
+def test_empty_transcript_cannot_earn_a_pass(tmp_path, empty):
+    ep = episode(tmp_path)
+    audio = ep / "audio"
+    (audio / "mix.wav").write_bytes((audio / "vo.wav").read_bytes())
+    side = iter(["voice", "mix"] * len(LINES))
+
+    def ear(x, lang):
+        current = next(side)
+        return [] if empty in (current, "both") else [(0, .2, "a")]
+
+    score, why = sz_sound.words_heard(ep, ear=ear)
+    assert score == 0 and "l1" in why
+
+
+def test_only_a_planned_hook_may_omit_later_lines(tmp_path):
+    ep = episode(tmp_path)
+    audio = ep / "audio"
+    samples, rate = sf.read(audio / "vo.wav")
+    tl = sz_sound.read(ep / "timeline.json")
+    end = sz_sound.hook_end(sz_sound.script_of(ep), tl)
+    for file in ("mix_hook.wav", "mix.wav"):
+        sf.write(audio / file, samples[:int(end * rate)], rate)
+
+    def ear(x, lang):
+        return [(0, .2, "clerk")]
+
+    assert sz_sound.words_heard(ep, "mix_hook.wav", ear=ear)[0] == 1
+    score, why = sz_sound.words_heard(ep, ear=ear)
+    assert score == 0 and "truncated" in why
+    sf.write(audio / "mix_hook.wav", samples[:rate], rate)
+    assert sz_sound.words_heard(ep, "mix_hook.wav", ear=ear)[0] == 0

@@ -696,12 +696,29 @@ def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
     plain = by_sound if hindi else clean
     same = lambda a, b: difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
     got, n, worst = 0.0, 0, (1.0, "")
+    # Derive coverage from the planned edit. A truncated final must never be
+    # mistaken for an intentional hook, even if the surviving lines are clear.
+    limit = hook_end(script, tl) if Path(wav).name == "mix_hook.wav" else None
+    bounds = spans(tl)
+    windows = []
     for ln in script["lines"]:
-        a, b = spans(tl)[ln["id"]]
-        t0, t1 = max(0.0, tl["words"][a]["t0"] - .15), tl["words"][b]["t1"] + .15
-        if t1 > len(tracks[1]) / SR + .2:
-            break               # the hook's mix ends here
+        lid = ln["id"]
+        if lid not in bounds:
+            return 0.0, f"{lid} missing word times"
+        a, b = bounds[lid]
+        end = tl["words"][b]["t1"]
+        if limit is not None and end > limit:
+            continue
+        for name, track in zip(("voice", "mix"), tracks):
+            if end > len(track) / SR + .001:  # timeline timestamps round to milliseconds
+                return 0.0, f"{lid} truncated {name}"
+        windows.append((ln, max(0.0, tl["words"][a]["t0"] - .15), end + .15))
+    for ln, t0, t1 in windows:
         alone, mixed = ("".join(plain(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], "hi" if hindi else "en")) for x in tracks)
+        # Empty transcripts compare as identical. They provide no evidence of speech.
+        if not alone or not mixed:
+            missing = "voice" if not alone else "mix"
+            return 0.0, f"{ln['id']} empty {missing} transcript"
         text = "".join(map(plain, (ln["text"] if hindi else sz_voice.say_numbers(ln["text"])).split()))
         r = max(same(alone, mixed), min(1.0, same(text, mixed) / max(.01, same(text, alone))))
         size = len(ln["text"])
@@ -738,8 +755,13 @@ def main() -> int:
     if a.hear:
         least = LIMITS["words_heard"]["hi" if script_of(a.episode).get("lang") == "hi" else "en"]        # Whisper's own Hindi spelling wavers more
         r, worst = words_heard(a.episode, "mix_hook.wav" if a.hook else "mix.wav")
+        fix = "music or ambience down 1-2 dB"
+        if "truncated" in worst or "missing word times" in worst:
+            fix = "restore the complete voice, timeline and mix before checking the words"
+        elif "empty" in worst:
+            fix = "check the line for silence and verify the recognizer heard the narration"
         rep["checks"] = [c for c in rep["checks"] if c["check"] != "words heard"] + [
-            {"check": "words heard", "ok": r >= least, "got": f"{r} (worst line {worst})", "want": f">= {least}", "fix": "music or ambience down 1-2 dB"}]
+            {"check": "words heard", "ok": r >= least, "got": f"{r} (worst line {worst})", "want": f">= {least}", "fix": fix}]
         dump(f, rep)
     for c in rep["checks"]:
         print("ok  " if c["ok"] else "FAIL", c["check"], "|", c["got"], "| wants", c["want"])
