@@ -7772,12 +7772,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261217-225128-en-the-heist-that-used-wax-keys",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T01:22+05:30",
       "slot": "2026-12-18 02:24",
       "ig_media_id": "18122639300020577",
       "ig_link": "https://www.instagram.com/reel/DhEFlhOhdYB/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Cahzepf6PSc",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T03:13+05:30"
     }
   ],
   "version": 2,
