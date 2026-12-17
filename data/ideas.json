@@ -3873,6 +3873,24 @@
       "video_id": "20261217-125545-en-the-1920s-gold-brick-swindle",
       "status": "produced",
       "created": "2026-12-17T14:56+05:30"
+    },
+    {
+      "canonical_en": "How did a shoemaker in 1906 put on a captain's uniform, take soldiers off the street, and seize a town hall's treasury (the Captain of Köpenick)?",
+      "question": "How did a man in a secondhand uniform take over a town hall with soldiers?",
+      "hook": "A man in a secondhand uniform arrested the mayor.",
+      "angle": "A con powered by obedience to a uniform, with a happy-ish ending where the public loved him.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261217-145836-en-the-captain-of-k-penick-heis",
+      "status": "produced",
+      "created": "2026-12-17T17:17+05:30"
     }
   ],
   "backlog": [
@@ -4552,43 +4570,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "How did a shoemaker in 1906 put on a captain's uniform, take soldiers off the street, and seize a town hall's treasury (the Captain of Köpenick)?",
-      "title": "The Shoemaker Who Arrested a Town Hall",
-      "question": "How did a man in a secondhand uniform take over a town hall with soldiers?",
-      "hook": "A man in a secondhand uniform arrested the mayor.",
-      "angle": "A con powered by obedience to a uniform, with a happy-ish ending where the public loved him.",
-      "why_care": "It explains why we obey costumes, and it is a true heist with no violence.",
-      "payoff": "The mayor was arrested, the cash taken, and the only thing missing from the town hall's paperwork was a rubber stamp saying he could.",
-      "visual_moments": [
-        "Cartoon soldiers marching behind a man in an oversized uniform",
-        "Mayor being led away",
-        "Treasury box carried out the front door"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_witness",
-        "structure": "the_long_con",
-        "hook": "giant_number",
-        "tone": "dark_funny",
-        "ending": "open_question"
-      },
-      "research_basis": "evergreen (Wilhelm Voigt, Köpenick, October 1906; amount taken to check before scripting)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-16T06:34+05:30"
     },
     {
       "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",

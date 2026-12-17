@@ -7642,6 +7642,32 @@
       "ig_media_id": "18663058333034409",
       "ig_link": "https://www.instagram.com/reel/DhDDqdOhrCf/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261217-145836-en-the-captain-of-k-penick-heis",
+      "title": "The Shoemaker Who Arrested a Mayor",
+      "topic": "The Captain of Köpenick Heist",
+      "canonical_en": "How did a shoemaker in 1906 put on a captain's uniform, take soldiers off the street, and seize a town hall's treasury (the Captain of Köpenick)?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "A broke shoemaker arrested a mayor using four random soldiers.",
+      "duration": 59.33,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261217-145836-en-the-captain-of-k-penick-heis",
+      "status": "queued",
+      "created": "2026-12-17T17:17+05:30"
     }
   ],
   "version": 2,
