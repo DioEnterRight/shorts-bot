@@ -7738,12 +7738,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261217-200934-en-the-law-of-the-bloody-hands",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T22:49+05:30",
       "slot": "2026-12-18 00:00",
       "ig_media_id": "18079442996765194",
       "ig_link": "https://www.instagram.com/reel/DhD1EympyL1/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "f0Py_Frq59A",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T00:36+05:30"
     }
   ],
   "version": 2,

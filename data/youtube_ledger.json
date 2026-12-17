@@ -1291,6 +1291,12 @@
       "video_id": "WeIspgE2oCA",
       "local_id": "20261217-171948-en-the-origin-of-99-pricing",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T19:06:54+00:00",
+      "video_id": "f0Py_Frq59A",
+      "local_id": "20261217-200934-en-the-law-of-the-bloody-hands",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2053,6 +2059,10 @@
     {
       "ts": "2026-12-17T17:07:32+00:00",
       "local_id": "20261217-171948-en-the-origin-of-99-pricing"
+    },
+    {
+      "ts": "2026-12-17T19:06:54+00:00",
+      "local_id": "20261217-200934-en-the-law-of-the-bloody-hands"
     }
   ],
   "attempts": [
@@ -3005,6 +3015,11 @@
       "ts": "2026-12-17T17:07:32+00:00",
       "local_id": "20261217-171948-en-the-origin-of-99-pricing",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T19:06:54+00:00",
+      "local_id": "20261217-200934-en-the-law-of-the-bloody-hands",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3292,5 +3307,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-17T18:54:41+00:00"
+  "last_reconcile": "2026-12-17T19:06:54+00:00"
 }
