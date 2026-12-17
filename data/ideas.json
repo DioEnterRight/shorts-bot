@@ -3819,6 +3819,24 @@
       "video_id": "20261217-040036-en-the-2008-financial-crisis",
       "status": "produced",
       "created": "2026-12-17T04:23+05:30"
+    },
+    {
+      "canonical_en": "How the 1980s 'Lotto' craze led to a math teacher winning repeatedly",
+      "question": "How did Stefan Mandel win the lottery 14 times?",
+      "hook": "He didn't get lucky; he bought every single ticket in the store.",
+      "angle": "The math behind buying out the jackpot when the payout exceeds the cost of all combinations.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-045803-en-stefan-mandel-lottery-wins",
+      "status": "produced",
+      "created": "2026-12-17T07:18+05:30"
     }
   ],
   "backlog": [
@@ -5097,6 +5115,117 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "Why do companies use 'phantom' product sizes?",
+      "title": "Why Your Favorite Snacks Are Shrinking",
+      "question": "Why do companies shrink the product instead of raising the price?",
+      "hook": "You bought the same bag of chips, but it feels like you're holding a bag of air.",
+      "angle": "The psychology of 'loss aversion'—we notice a price hike more than we notice a smaller portion.",
+      "why_care": "It explains why your grocery bill stays the same but your pantry feels emptier.",
+      "payoff": "They aren't selling you less product; they're selling you the illusion of a stable price.",
+      "visual_moments": [
+        "A bag of chips shrinking in real-time",
+        "A price tag remaining at $2.99 while the bag gets smaller",
+        "A consumer looking confused at a half-empty bag"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "The Hidden Rules of Money",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "research_basis": "Economic studies on shrinkflation and consumer psychology",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-17T07:18+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Gold Brick' swindle",
+      "title": "The Man Who Sold Painted Lead",
+      "question": "How did scammers convince people they were buying solid gold bricks?",
+      "hook": "He showed them a real gold brick, then swapped it for a painted piece of lead.",
+      "angle": "The psychology of the 'bait and switch'—using one genuine item to validate a fake batch.",
+      "why_care": "It's the classic con that proves if it's too good to be true, it definitely is.",
+      "payoff": "The only thing that was gold was the one brick he let you test.",
+      "visual_moments": [
+        "A man drilling into a gold brick to find lead",
+        "A shiny brick being swapped behind a counter",
+        "A victim looking at a pile of lead bricks"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Historical 'Gold Brick' confidence tricks of the early 20th century",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-17T07:18+05:30"
+    },
+    {
+      "canonical_en": "Why do stores use 99-cent pricing?",
+      "title": "Why Prices Almost Always End In .99",
+      "question": "Why do stores insist on charging $9.99 instead of just $10?",
+      "hook": "He spent years pricing items at round numbers until he realized he was losing money.",
+      "angle": "Explaining the 'left-digit effect' through the lens of early 20th-century register theft prevention.",
+      "why_care": "Everyone shops, but few realize the psychological trick and the anti-theft history behind the decimal.",
+      "payoff": "You aren't paying for a deal; you're paying to stop the clerk from pocketing your change.",
+      "visual_moments": [
+        "A clerk pocketing a $1 bill from a $10 payment",
+        "A price tag changing from $10.00 to $9.99",
+        "A crowd of shoppers choosing the $9.99 item over the $10.00 one"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "The Hidden Rules of Money",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "research_basis": "Historical accounts of Macy's and early cash register anti-theft mechanisms",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-17T07:18+05:30"
     }
   ]
 }

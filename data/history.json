@@ -7535,6 +7535,32 @@
       "ig_media_id": "18111346712256628",
       "ig_link": "https://www.instagram.com/reel/DhCBuMBp0GB/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261217-045803-en-stefan-mandel-lottery-wins",
+      "title": "The Teacher Who Cracked The Lottery",
+      "topic": "Stefan Mandel lottery wins",
+      "canonical_en": "How the 1980s 'Lotto' craze led to a math teacher winning repeatedly",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "He bought every single lottery combination in Virginia.",
+      "duration": 58.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261217-045803-en-stefan-mandel-lottery-wins",
+      "status": "queued",
+      "created": "2026-12-17T07:18+05:30"
     }
   ],
   "version": 2,
