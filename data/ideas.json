@@ -3927,6 +3927,24 @@
       "video_id": "20261217-200934-en-the-law-of-the-bloody-hands",
       "status": "produced",
       "created": "2026-12-17T22:49+05:30"
+    },
+    {
+      "canonical_en": "The 1855 Great Gold Robbery using wax keys",
+      "question": "How did four men steal gold from a moving train without breaking a single lock?",
+      "hook": "Four men stole two hundred pounds of gold from a moving train without breaking a single lock.",
+      "angle": "Focuses on the technical 'hack' of using wax impressions of keys over several months.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "bittersweet",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-225128-en-the-heist-that-used-wax-keys",
+      "status": "produced",
+      "created": "2026-12-18T01:22+05:30"
     }
   ],
   "backlog": [
@@ -5168,43 +5186,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "The 1855 Great Gold Robbery using wax keys",
-      "title": "The Heist That Used Wax Keys",
-      "question": "How did four men steal gold from a moving train without breaking a single lock?",
-      "hook": "Four men stole two hundred pounds of gold from a moving train without breaking a single lock.",
-      "angle": "Focuses on the technical 'hack' of using wax impressions of keys over several months.",
-      "why_care": "It's a classic 'impossible' heist that relies on patience and physics rather than violence.",
-      "payoff": "The wax didn't just open the safe; it sealed their fate when one partner talked.",
-      "visual_moments": [
-        "A thief pressing a key into a soft slab of wax in a dark room.",
-        "Heavy gold chests being tossed from a speeding steam train into the night.",
-        "A pile of gold coins turning into a pair of handcuffs."
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Greatest Heists",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_con_artist",
-        "structure": "cold_open_rewind",
-        "hook": "result_first",
-        "tone": "bittersweet",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "The Great Gold Robbery (1855) historical records",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 10,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-17T22:49+05:30"
     },
     {
       "canonical_en": "The Money Illusion: why a raise can be a pay cut",
