@@ -3157,7 +3157,8 @@
       "ig_state": "posted",
       "yt_video_id": "8zbWbTel67s",
       "yt_state": "posted",
-      "published_at": "2026-12-03T22:01+05:30"
+      "published_at": "2026-12-03T22:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261203-193758-en-the-99-pricing-origin",
