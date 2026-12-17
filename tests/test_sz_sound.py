@@ -181,6 +181,31 @@ def test_short_word_stems_do_not_match_other_words():
     assert sz_sound.starts("cars.", "car truck") and not sz_sound.starts("carpet", "car truck") and sz_sound.starts("दरवाज़े", "door दरवाज़")
 
 
+@pytest.mark.parametrize("text,tags", [
+    ("Battery braked banknotes board game wiped human chain", ["metal", "metal", "paper", "piece", None, "cloth", None, "cloth"]),
+    ("बैटरी बजे ब्रेक नोटों गेम बोर्ड साफ़ कर पैसों।", ["metal", "clock", "metal", "paper", "piece", None, "cloth", None, "coins"]),
+    ("Board meeting game plan bracket", [None] * 5),
+])
+def test_action_contacts_respect_phrases_and_punctuation(text, tags):
+    words = [{"line": "a", "w": word} for word in text.split()]
+    assert [(sz_sound.action_hit(words, i) or (None,))[0] for i in range(len(words))] == tags
+    assert not sz_sound.action_hit([{"line": "a", "w": "game"}, {"line": "b", "w": "board"}], 0)
+
+
+def test_story_contacts_before_filler():
+    idx = sz_sound.index()
+    text = "Money sacks banknotes board game then गेम बोर्ड नोटों पैसों।"
+    words = [{"line": "a", "w": word, "i": i, "t0": i * .5, "t1": i * .5 + .4} for i, word in enumerate(text.split())]
+    tl = {"words": words}
+    script = {"lines": [{"id": "a", "text": text}]}
+    mp = {"twist_hole": [3.4, 4.8], "key_word": 0}
+    events = sz_sound.draft_events(script, tl, mp, idx, [], "test")
+    contacts = {e["i"]: e["sfx"] for e in events if ': "' in e["event"]}
+    for i, tag in [(0, "coins"), (2, "paper"), (3, "piece"), (6, "piece"), (8, "paper"), (9, "coins")]:
+        assert tag in idx["sfx"][contacts[i]]["tags"]
+    assert len({idx["sfx"][e["sfx"]]["sha256"] for e in events}) == len(events)
+
+
 # ── the mix and its checks ──
 def test_a_good_film_passes_every_check(film):
     ep, _, rep = film

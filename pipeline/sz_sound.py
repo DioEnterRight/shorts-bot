@@ -302,6 +302,35 @@ def cut_part(m: dict, part: dict, mp: dict) -> dict:
     return {"from": round(d - on + part["t0"], 3), "hit": round(d, 3)}
 
 
+def action_hit(words: list[dict], i: int) -> tuple[str, int] | None:
+    """Prefer the sound of the object in context to a generic word stem.
+
+    Exact forms keep 'board meeting', 'bracket' and unrelated Hindi stems silent.
+    Read adjacent words only within this line, never across a cut.
+    """
+    def token(j):
+        if 0 <= j < len(words) and words[j]["line"] == words[i]["line"]:
+            return clean(words[j]["w"]).rstrip("।॥")
+        return ""
+
+    prev, word, following = token(i - 1), token(i), token(i + 1)
+    if (word, following) in {("board", "game"), ("game", "board"), ("बोर्ड", "गेम"), ("गेम", "बोर्ड")}:
+        return "piece", -12
+    if word in {"banknote", "banknotes", "नोट", "नोटों"}:
+        return "paper", -12
+    if word in {"पैसों", "पाउंड", "रुपयों", "कॉइन्स"}:
+        return "coins", -11
+    if word in {"brake", "braked", "braking", "brakes", "ब्रेक", "battery", "batteries", "बैटरी"}:
+        return "metal", -13
+    if word == "बजे":
+        return "clock", -14
+    if word in {"wiped", "wiping"} or (word == "साफ़" and following in {"कर", "किया"}):
+        return "cloth", -13
+    if (prev, word) == ("human", "chain"):
+        return "cloth", -15
+    return None
+
+
 class Picker:
     """Effects by tag: the least recently used file first, no file twice in one film."""
 
@@ -345,6 +374,14 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
     kw, prev = mp["key_word"], -9.0
     blow = None
     for w in words:
+        action = action_hit(words, w["i"])
+        if action:
+            # A second contact (e.g. banknotes after a sack lands) can be
+            # closer than two long beds. Never substitute a different object.
+            tag, level = action
+            if w["t0"] - prev >= .35 and add(w["i"], 0.0, pick(tag), level, "hit", f"{tag}: \"{w['w']}\""):
+                prev, blow = w["t0"], blow or w["i"] == kw
+            continue
         for stems, tag, kind, level in CUES:
             if starts(w["w"], stems) and w["t0"] - prev >= (.45 if w["t0"] < 5 else .7):
                 got = pick(tag)
