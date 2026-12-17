@@ -7496,12 +7496,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261217-013731-en-the-1929-stock-market-crash",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T03:58+05:30",
       "slot": "2026-12-17 04:48",
       "ig_media_id": "18125492758746597",
       "ig_link": "https://www.instagram.com/reel/DhByksoBVA8/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ySH4yahDyqs",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T05:37+05:30"
     },
     {
       "id": "20261217-040036-en-the-2008-financial-crisis",

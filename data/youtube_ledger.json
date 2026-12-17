@@ -1243,6 +1243,12 @@
       "video_id": "_bhZEsrwumc",
       "local_id": "20261216-231155-en-the-day-money-became-paper",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T00:07:15+00:00",
+      "video_id": "ySH4yahDyqs",
+      "local_id": "20261217-013731-en-the-1929-stock-market-crash",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -1973,6 +1979,10 @@
     {
       "ts": "2026-12-16T21:31:34+00:00",
       "local_id": "20261216-231155-en-the-day-money-became-paper"
+    },
+    {
+      "ts": "2026-12-17T00:07:15+00:00",
+      "local_id": "20261217-013731-en-the-1929-stock-market-crash"
     }
   ],
   "attempts": [
@@ -2885,6 +2895,11 @@
       "ts": "2026-12-16T21:31:34+00:00",
       "local_id": "20261216-231155-en-the-day-money-became-paper",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T00:07:15+00:00",
+      "local_id": "20261217-013731-en-the-1929-stock-market-crash",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3172,5 +3187,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-16T23:54:55+00:00"
+  "last_reconcile": "2026-12-17T00:07:15+00:00"
 }
