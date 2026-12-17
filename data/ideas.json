@@ -3855,6 +3855,24 @@
       "video_id": "20261217-072009-en-why-your-favorite-snacks-are",
       "status": "produced",
       "created": "2026-12-17T10:12+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Gold Brick' swindle",
+      "question": "How did scammers convince people they were buying solid gold bricks?",
+      "hook": "He showed them a real gold brick, then swapped it for a painted piece of lead.",
+      "angle": "The psychology of the 'bait and switch'—using one genuine item to validate a fake batch.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-125545-en-the-1920s-gold-brick-swindle",
+      "status": "produced",
+      "created": "2026-12-17T14:56+05:30"
     }
   ],
   "backlog": [
@@ -5133,43 +5151,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "The 1920s 'Gold Brick' swindle",
-      "title": "The Man Who Sold Painted Lead",
-      "question": "How did scammers convince people they were buying solid gold bricks?",
-      "hook": "He showed them a real gold brick, then swapped it for a painted piece of lead.",
-      "angle": "The psychology of the 'bait and switch'—using one genuine item to validate a fake batch.",
-      "why_care": "It's the classic con that proves if it's too good to be true, it definitely is.",
-      "payoff": "The only thing that was gold was the one brick he let you test.",
-      "visual_moments": [
-        "A man drilling into a gold brick to find lead",
-        "A shiny brick being swapped behind a counter",
-        "A victim looking at a pile of lead bricks"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_detective",
-        "structure": "laughed_at_then_right",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Historical 'Gold Brick' confidence tricks of the early 20th century",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-17T07:18+05:30"
     },
     {
       "canonical_en": "Why do stores use 99-cent pricing?",
