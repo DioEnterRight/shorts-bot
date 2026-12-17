@@ -1279,6 +1279,12 @@
       "video_id": "VoDjHfDsFFY",
       "local_id": "20261217-125545-en-the-1920s-gold-brick-swindle",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T14:18:47+00:00",
+      "video_id": "UXK8u1Rkhq4",
+      "local_id": "20261217-145836-en-the-captain-of-k-penick-heis",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2033,6 +2039,10 @@
     {
       "ts": "2026-12-17T12:07:48+00:00",
       "local_id": "20261217-125545-en-the-1920s-gold-brick-swindle"
+    },
+    {
+      "ts": "2026-12-17T14:18:47+00:00",
+      "local_id": "20261217-145836-en-the-captain-of-k-penick-heis"
     }
   ],
   "attempts": [
@@ -2975,6 +2985,11 @@
       "ts": "2026-12-17T12:07:48+00:00",
       "local_id": "20261217-125545-en-the-1920s-gold-brick-swindle",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T14:18:47+00:00",
+      "local_id": "20261217-145836-en-the-captain-of-k-penick-heis",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3262,5 +3277,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-17T14:07:09+00:00"
+  "last_reconcile": "2026-12-17T14:18:47+00:00"
 }

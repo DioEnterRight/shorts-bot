@@ -7670,12 +7670,15 @@
         "ending": "open_question"
       },
       "tag": "vid-20261217-145836-en-the-captain-of-k-penick-heis",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T17:17+05:30",
       "slot": "2026-12-17 19:12",
       "ig_media_id": "18103841267537538",
       "ig_link": "https://www.instagram.com/reel/DhDUBzehosV/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "UXK8u1Rkhq4",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T19:48+05:30"
     }
   ],
   "version": 2,
