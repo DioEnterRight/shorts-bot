@@ -7636,12 +7636,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261217-125545-en-the-1920s-gold-brick-swindle",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T14:56+05:30",
       "slot": "2026-12-17 16:48",
       "ig_media_id": "18663058333034409",
       "ig_link": "https://www.instagram.com/reel/DhDDqdOhrCf/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "VoDjHfDsFFY",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T17:37+05:30"
     },
     {
       "id": "20261217-145836-en-the-captain-of-k-penick-heis",
