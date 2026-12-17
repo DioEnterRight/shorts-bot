@@ -3945,6 +3945,24 @@
       "video_id": "20261217-225128-en-the-heist-that-used-wax-keys",
       "status": "produced",
       "created": "2026-12-18T01:22+05:30"
+    },
+    {
+      "canonical_en": "The Money Illusion: why a raise can be a pay cut",
+      "question": "How can your salary go up while your bank account effectively goes down?",
+      "hook": "Your boss just gave you a five percent raise, but you're actually getting a pay cut.",
+      "angle": "Explains the 'Money Illusion'—the psychological tendency to look at nominal rather than real value.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-013525-en-the-money-illusion",
+      "status": "produced",
+      "created": "2026-12-18T04:07+05:30"
     }
   ],
   "backlog": [
@@ -5186,43 +5204,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "The Money Illusion: why a raise can be a pay cut",
-      "title": "The Raise That Made You Poorer",
-      "question": "How can your salary go up while your bank account effectively goes down?",
-      "hook": "Your boss just gave you a five percent raise, but you're actually getting a pay cut.",
-      "angle": "Explains the 'Money Illusion'—the psychological tendency to look at nominal rather than real value.",
-      "why_care": "It's a vital life lesson for anyone negotiating a salary in an inflationary economy.",
-      "payoff": "The numbers on your check grew by five percent, but the price of your milk grew by ten.",
-      "visual_moments": [
-        "A worker cheering as his paycheck physically grows larger in his hands.",
-        "The worker walking into a grocery store where the price tags are growing even faster.",
-        "A comparison of a full grocery cart in 'Year 1' vs. a half-empty cart in 'Year 2' for the same price."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money 101",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_numbers",
-        "structure": "the_experiment",
-        "hook": "paradox_fact",
-        "tone": "dark_funny",
-        "ending": "number_punch"
-      },
-      "research_basis": "Irving Fisher, 'The Money Illusion' (1928)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-17T22:49+05:30"
     }
   ]
 }
