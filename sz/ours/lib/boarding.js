@@ -29,8 +29,10 @@ export function boarding(G, cab, o = {}) {
   const rails = cab.rail.x.map(x => ({ x, a: W(V(x, cab.rail.y0 + .04, s * cab.rail.z)), b: W(V(x, cab.rail.y1 - .04, s * cab.rail.z)) })).sort((p, q) => q.a.clone().sub(base).dot(Lv) - p.a.clone().sub(base).dot(Lv));
   const rail = { L: rails[0], R: rails[1] }, nameOf = k => `handle cab${n[0]} ${o.side || 'R'}${rail[k].x > cx === cx > 0 ? (cx > 0 ? 'b' : 'a') : (cx > 0 ? 'a' : 'b')}`;
   const pullK = rail.R.a.distanceTo(pull(t0)) < rail.L.a.distanceTo(pull(t0)) ? 'R' : 'L', holdK = pullK === 'R' ? 'L' : 'R';   // the hand next to the pull opens the door, the other one holds on
-  const onRail = (k, y) => ({ bar: { a: rail[k].a.clone(), b: rail[k].b.clone() }, p: rail[k].a.clone().setY(y), kind: 'grip', pole: Lv.clone().multiplyScalar(k === 'L' ? 1 : -1).addScaledVector(Y, -.7).addScaledVector(out, .3) });
-  const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p: p.clone().addScaledVector(Y, .03), kind: 'grip', pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
+  // Point the elbows back and give the palms a stable facing. The rig's automatic
+  // grip normal can reverse when the wrist travels behind the rail or the pull.
+  const onRail = (k, y) => ({ bar: { a: rail[k].a.clone(), b: rail[k].b.clone() }, p: rail[k].a.clone().setY(y), kind: 'grip', palm: out.clone().negate().addScaledVector(Lv, k === 'L' ? -.6 : .6), pole: out.clone().addScaledVector(Lv, k === 'L' ? .3 : -.3).addScaledVector(Y, -.7) });
+  const onPull = t => { const p = pull(t); return { bar: { a: p.clone().addScaledVector(Y, -.09), b: p.clone().addScaledVector(Y, .09) }, p: p.clone().addScaledVector(Y, .03), kind: 'grip', palm: out.clone().negate(), pole: Lv.clone().multiplyScalar(pullK === 'L' ? 1 : -1).addScaledVector(Y, -.8) }; };
 
   // ── hands: each hand's life as holds [from, to, target(t), part]; between two holds it runs up the same rail, or opens, swings out on an arc and closes again ──
   const g1 = gy + 1.5, H = { [holdK]: [[.75, 2.55, () => onRail(holdK, g1), nameOf(holdK)], [2.85, 3.55, () => onRail(holdK, g1 + .5), nameOf(holdK)], [3.75, 4.0, () => onRail(holdK, g1 + .65), nameOf(holdK)]],
@@ -45,23 +47,29 @@ export function boarding(G, cab, o = {}) {
         return w < .25 ? { mix: [P, mid, ss(w / .25)] } : w > .75 ? { mix: [mid, B, ss((w - .75) / .25)] } : mid; } }
     // letting go for good: the rail is outside the wall, the rest pose inside: the hand comes round the door post through the open doorway, never through the side,
     // at hip height, the back of the hand out and the elbow behind (higher up it bent to the small of the back with the palm to the camera: owner, 16 Dec 2026)
-    const last = L[L.length - 1], w = clamp((u - last[1]) / .46), P = last[2](T(last[1])), c = k === 'L' ? 1 : -1, gate = { grip: at(c * .26, fl + .56, -.1), kind: 'open', palmB: [-.25, -1, 0], poleB: [-1, .2, 0] };
+    // Travel sideways outside the jamb before swinging in. Roll the palm in as the fingers open.
+    const last = L[L.length - 1], w = clamp((u - last[1]) / .46), P = last[2](T(last[1])), c = k === 'L' ? 1 : -1, gate = { grip: at(c * .22, fl + .56, .1), kind: 'open', palmB: [lerp(2, -.25, ss((w - .22) / .2)), -1, 0], poleB: [-1, .2, 0] };
     return w < .42 ? { mix: [P, gate, ss(w / .42)] } : { mix: [gate, SWING[k], ss((w - .42) / .58)] }; };
 
   // ── feet: ground → step 1 (left) → step 2 (right) → step 3 (left) → floor (right) → floor (left); the ball of the foot on the step ──
   const gnd = k => at(k === 'L' ? .12 : -.12, gy, .42), st = (k, i) => at(k === 'L' ? .1 : -.1, stepY[i], .05), inn = (k, d) => at(k === 'L' ? .1 : -.1, fl, -d);
-  const F = { L: [[.85, 1.3, gnd('L'), st('L', 0), .16], [2.6, 3.05, st('L', 0), st('L', 2), .18], [3.65, 4.15, st('L', 2), inn('L', .62), .16]], R: [[1.2, 1.6, gnd('R'), st('R', 1), .18], [3.1, 3.6, st('R', 1), inn('R', .34), .18], [4.15, 4.5, inn('R', .34), inn('R', .66), .06]] };
+  // Keep one foot planted. Rising before the other boot lands overextends the supporting leg.
+  const F = { L: [[.85, 1.3, gnd('L'), st('L', 0), .16], [2.6, 3.05, st('L', 0), st('L', 2), .18], [3.65, 4.15, st('L', 2), inn('L', .62), .16]], R: [[1.3, 1.7, gnd('R'), st('R', 1), .18], [3.1, 3.6, st('R', 1), inn('R', .34), .18], [4.15, 4.5, inn('R', .34), inn('R', .66), .06]] };
   const foot = (k, t) => { const u = (t - t0) / K, L = F[k]; let p = L[0][2], pitch = 0;
     for (const [a, b, from, to, lift] of L) { if (u <= a) break; const w = clamp((u - a) / (b - a)), e = ss(w); p = from.clone().lerp(to, e).addScaledVector(Y, lift * Math.sin(Math.PI * w)).addScaledVector(out, (to.y > from.y + .05 ? .16 : 0) * Math.sin(Math.PI * Math.min(1, w * 1.15))); pitch = .4 * Math.sin(Math.PI * w); }
     return { p, pitch, yaw: yaw - (k === 'L' ? 1 : -1) * .12, pole: out.clone().multiplyScalar(-1).addScaledVector(Lv, (k === 'L' ? 1 : -1) * .35).addScaledVector(Y, .35) }; };
 
   // ── hips: [u, height over the ground of the vehicle's side, distance from the steps, lean]; the weight goes over the standing leg ──
-  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .12, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy, .27, .12], [2.6, stepY[0] + hy + .04, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .09, -.4, .26], [4.6, fl + hy, -.66, .03]];
+  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .015, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy - .01, .27, .12], [2.6, stepY[0] + hy - .01, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .09, -.26, .26], [4.6, fl + hy, -.66, .03]];
   const hip = t => { const u = clamp((t - t0) / K, 0, 4.6); let i = 0; while (i < body.length - 2 && u > body[i + 1][0]) i++; const a = body[i], b = body[i + 1], w = clamp((u - a[0]) / (b[0] - a[0])), e = ss(w) * .6 + w * .4; return [1, 2, 3].map(j => lerp(a[j], b[j], e)); };
 
   const holds = []; for (const k of ['L', 'R']) for (const [a, b, , part] of H[k]) holds.push({ who, hand: k, part, t0: T(a), t1: T(b) });
   return { yaw, door, holds, end: { pos: at(0, fl, -.66), yaw, t: T(4.6) }, hands: H,
-    S(t) { const [h, off, lean] = hip(t), p = at(0, h - hy, off), u = (t - t0) / K, sway = u > 1 && u < 4 ? .02 * Math.sin((u - 1) * 2.6) : 0;
+    S(t) { const [h, off, lean] = hip(t), p = at(0, h - hy, off), u = (t - t0) / K, sway = u > 1 && u < 4 ? .02 * Math.sin((u - 1) * 2.6) * ss((4 - u) / .4) : 0;
       const S = { pos: p.addScaledVector(Lv, sway), yaw, hipY: hy, lean, spine: .4, feet: { L: foot('L', t), R: foot('R', t) }, hands: { L: hand('L', t), R: hand('R', t) } };
-      const look = u > 1.45 && u < 2.45 ? pull(t) : at(0, (u > 3 ? fl : gy) + 1.5, -1.2); S.lookAt = look; return S; } };
+      // Ease the gaze onto the pull and up into the cab without switching targets in a single frame.
+      const gaze = ss((u - 1.22) / .36) * ss((2.64 - u) / .36);
+      S.lookAt = at(0, lerp(gy, fl, ss((u - 2.72) / .56)) + 1.5, -1.2);
+      if (gaze > 0) S.lookAt.lerp(pull(t), gaze);
+      return S; } };
 }
