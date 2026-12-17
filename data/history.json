@@ -7371,12 +7371,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261216-144153-hi-discarded-tyres-painted-into",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-16T17:17+05:30",
       "slot": "2026-12-17 14:24",
       "ig_media_id": "18658305853036316",
       "ig_link": "https://www.instagram.com/reel/DhCzNEpMx58/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "iulKsRZPWeM",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T15:13+05:30"
     },
     {
       "id": "20261216-171938-en-us-1933-gold-ban",

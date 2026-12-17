@@ -1267,6 +1267,12 @@
       "video_id": "Pu1MNEF4bho",
       "local_id": "20261217-072009-en-why-your-favorite-snacks-are",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T09:43:17+00:00",
+      "video_id": "iulKsRZPWeM",
+      "local_id": "20261216-144153-hi-discarded-tyres-painted-into",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2013,6 +2019,10 @@
     {
       "ts": "2026-12-17T06:43:22+00:00",
       "local_id": "20261217-072009-en-why-your-favorite-snacks-are"
+    },
+    {
+      "ts": "2026-12-17T09:43:17+00:00",
+      "local_id": "20261216-144153-hi-discarded-tyres-painted-into"
     }
   ],
   "attempts": [
@@ -2945,6 +2955,11 @@
       "ts": "2026-12-17T06:43:22+00:00",
       "local_id": "20261217-072009-en-why-your-favorite-snacks-are",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T09:43:17+00:00",
+      "local_id": "20261216-144153-hi-discarded-tyres-painted-into",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3232,5 +3247,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-17T09:27:37+00:00"
+  "last_reconcile": "2026-12-17T09:43:17+00:00"
 }
