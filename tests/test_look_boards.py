@@ -44,3 +44,10 @@ def test_board_rejects_blank_and_landscape(boards, tmp_path):
         Image.new("RGB", size).save(path)
         with pytest.raises(ValueError, match="Flat or non-portrait"):
             boards.check_frame(path)
+
+
+def test_insert_tracks_landing_not_sentence_midpoint(boards):
+    plan = {"pacing": {"p": {"at": [0, .1, .2, .4, .5, .7, .8, 1]}}}
+    assert boards.insert_times(plan, {"film_dur": 10}) == [7.34, 8.15]
+    with pytest.raises(ValueError, match="No room"):
+        boards.insert_times(plan, {"film_dur": 3})

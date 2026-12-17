@@ -45,7 +45,17 @@ def compare(folder, times):
     return frames
 
 
-def main(slug):
+def insert_times(plan, timeline):
+    # BEATS.down is the sixth key of the action clock. The reaction varies by prop.
+    duration = round(timeline["film_dur"] * 30) / 30
+    down = duration * plan["pacing"]["p"]["at"][5]
+    ts = [round(down + offset, 2) for offset in (.34, 1.15)]
+    if not 0 < ts[0] < ts[1] < duration:
+        raise ValueError("No room for the set-down insert")
+    return ts
+
+
+def main(slug, insert=False):
     if os.getenv("GITHUB_ACTIONS") != "true" or sys.platform != "linux":
         raise SystemExit("Run only in the cloud proof job")
     records = json.loads((film.OURS / "tests/look_scenes/scripts.json").read_text(encoding="utf-8"))
@@ -56,7 +66,22 @@ def main(slug):
     config = json.loads((ep / "scene.json").read_text(encoding="utf-8"))
     if not config.get("detail"):
         raise ValueError("Story detail missing")
-    times = samples(json.loads((ep / "timeline.json").read_text(encoding="utf-8")))
+    timeline = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+    if insert:
+        plan = json.loads((ep / "look/plan.json").read_text(encoding="utf-8"))
+        times = insert_times(plan, timeline)
+        out = film.WS / "qc" / ep.name / "insert"
+        try:
+            scenes.put(ep, "scene.json", {**config, "insert": True})
+            film.stills(ep.name, ",".join(map(str, times)), "1&nocap=1", "insert")
+        finally:
+            scenes.put(ep, "scene.json", config)
+        frames = {f"t{t:.2f}.jpg": check_frame(out / f"t{t:.2f}.jpg") for t in times}
+        if len({v["sha256"] for v in frames.values()}) != len(times):
+            raise ValueError("Frozen insert")
+        scenes.put(out, "proof.json", {"slug": slug, "sha": os.environ["GITHUB_SHA"], "times": times, "frames": frames})
+        return
+    times = samples(timeline)
     out = film.WS / "qc" / ep.name / "boards"
     try:
         for mode, edit in (("plain", {"detail": None}), ("wide", {"compareWide": True}), ("story", {})):
@@ -71,4 +96,4 @@ def main(slug):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--insert" in sys.argv[2:])

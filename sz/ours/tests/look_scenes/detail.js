@@ -156,6 +156,25 @@ export function direct(sc, made, c1, c2, rig) {
   for (const c of [c1, c2]) dressCrate(c, trim, iron);
   const animate = build(made, brass, paper, ink);
   return {
+    // The item's rest is 4 cm behind the crate centre. Come from the open side,
+    // above the lip for contents, near level for details on the front panel.
+    insert(W, mirror, base, height, down) {
+      const [rise, tilt, side, lens] = {
+        syrup: [.20, .68, .23, 42],
+        'world-cup': [.235, .54, .37, 40],
+        microwave: [.22, .79, .32, 41],
+        koepenick: [.13, .25, .24, 43],
+        'tea-bag': [.145, .23, .40, 42],
+      }[sc.detail];
+      const target = base.clone().add(W.dir(.04, height + rise, 0));
+      return { target, camAt(t) {
+        const u = smooth(t - down, -.12, 1.22);
+        const angle = mirror * (side - .18 * u);
+        const d = 1.18 - .12 * u, r = d * Math.cos(tilt);
+        const pos = target.clone().add(W.dir(-r * Math.cos(angle), d * Math.sin(tilt), r * Math.sin(angle)));
+        return [...pos.toArray(), ...target.toArray(), lens];
+      } };
+    },
     camera(cam, u, W, mirror) {
       const k = smooth(u, .54, .94);
       const shift = W.dir(0, -.04 * k, .068 * mirror * k);

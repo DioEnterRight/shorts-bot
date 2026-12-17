@@ -51,8 +51,10 @@ export async function build(ctx) {
     beats = Object.values(BEATS);
   const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
   const wide = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
-  const camAt = detail && sc.compareWide !== true ? t => detail.camera(wide(t), t / dur, W, m) : wide;
-  const FT = focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }],
+  // A second unit can photograph the actual set-down from the same clock, without cutting the master.
+  const insert = detail && sc.insert === true ? detail.insert(W, m, H.spots.crate2, crateY(b.G), tDown) : null;
+  const camAt = insert ? insert.camAt : detail && sc.compareWide !== true ? t => detail.camera(wide(t), t / dur, W, m) : wide;
+  const FT = insert ? focusTrack([[0, insert.target]], 'close') : focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }],
     ...(detail ? [[tDown - .18, () => prop.getWorldPosition(new THREE.Vector3()), { pull: .38 }]] : [])]);
   const free = { wait: [.15, inv(H.free.b[1])], after: [inv(H.free.a[0]) + .1, dur + .6] }, other = s => s === 'L' ? 'R' : 'L';
   const api = {
