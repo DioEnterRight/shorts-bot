@@ -7595,12 +7595,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261217-072009-en-why-your-favorite-snacks-are",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T10:12+05:30",
       "slot": "2026-12-17 12:00",
       "ig_media_id": "18120540068029936",
       "ig_link": "https://www.instagram.com/reel/DhCisMrA1Am/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Pu1MNEF4bho",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T12:13+05:30"
     }
   ],
   "version": 2,

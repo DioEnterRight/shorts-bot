@@ -1261,6 +1261,12 @@
       "video_id": "hPANhtB7r8M",
       "local_id": "20261217-045803-en-stefan-mandel-lottery-wins",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-17T06:43:22+00:00",
+      "video_id": "Pu1MNEF4bho",
+      "local_id": "20261217-072009-en-why-your-favorite-snacks-are",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2003,6 +2009,10 @@
     {
       "ts": "2026-12-17T04:43:04+00:00",
       "local_id": "20261217-045803-en-stefan-mandel-lottery-wins"
+    },
+    {
+      "ts": "2026-12-17T06:43:22+00:00",
+      "local_id": "20261217-072009-en-why-your-favorite-snacks-are"
     }
   ],
   "attempts": [
@@ -2930,6 +2940,11 @@
       "ts": "2026-12-17T04:43:04+00:00",
       "local_id": "20261217-045803-en-stefan-mandel-lottery-wins",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-17T06:43:22+00:00",
+      "local_id": "20261217-072009-en-why-your-favorite-snacks-are",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3217,5 +3232,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-17T06:33:11+00:00"
+  "last_reconcile": "2026-12-17T06:43:22+00:00"
 }
