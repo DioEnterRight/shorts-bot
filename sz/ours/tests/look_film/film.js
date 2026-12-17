@@ -45,11 +45,17 @@ export async function build(ctx) {
   [c1, c2].forEach((c, i) => c.position.copy(W.at(CRATES[i][0], 0, CRATES[i][1] * m))); for (const c of [c1, c2]) { c.rotation.y = -W.yaw; ctx.scene.add(c); }
   const made = await PROPS[sc.prop || 'lamp'](ctx), prop = new THREE.Group(); prop.add(made); if ((sc.prop || 'lamp') !== 'lamp') made.rotation.y = Math.PI / 2;   // the bail runs from A to B, so two fists fit side by side on it
   prop.name = NAME[sc.prop || 'lamp']; ctx.scene.add(prop); ctx.scene.updateMatrixWorld(true);
+  // Only the five directed scenes opt in. The library proof and live scripts use the original two-shot.
+  const detail = sc.detail && (await import('./detail.js')).direct(sc, made, c1, c2, R6);
   const B = LOOK.body(P), H = handover(ctx, W, { a, b, prop, mirror: mir, idle: B.idle }),
     beats = Object.values(BEATS);
   const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
-  const camAt = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
-  const FT = focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }]]);
+  const wide = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
+  // A second unit can photograph the actual set-down from the same clock, without cutting the master.
+  const insert = detail && sc.insert === true ? detail.insert(W, m, H.spots.crate2, crateY(b.G), tDown) : null;
+  const camAt = insert ? insert.camAt : detail && sc.compareWide !== true ? t => detail.camera(wide(t), t / dur, W, m) : wide;
+  const FT = insert ? focusTrack([[0, insert.target]], 'close') : focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }],
+    ...(detail ? [[tDown - .18, () => prop.getWorldPosition(new THREE.Vector3()), { pull: .38 }]] : [])]);
   const free = { wait: [.15, inv(H.free.b[1])], after: [inv(H.free.a[0]) + .1, dur + .6] }, other = s => s === 'L' ? 'R' : 'L';
   const api = {
     dur, camAt, cuts: [], noDof: [], staging: { establish: 1.5 }, plan: P,
@@ -61,6 +67,7 @@ export async function build(ctx) {
       const eye = prop.getWorldPosition(new THREE.Vector3()), fa = B.face('a', u), fb = B.face('b', u);
       SA = { ...SA, E: { ...fa.E, ...(SA.E || {}) }, lookAt: SA.lookAt || (u < 1.7 ? eye : b.J ? b.J.Hc : null) };
       SB = { ...SB, E: { ...fb.E, ...(SB.E || {}) }, lookAt: SB.lookAt || (u < 1.9 && a.J ? a.J.Hc : u < 5 ? eye : a.J ? a.J.Hc : null) };
+      if (detail) detail.act(SA, SB, t - tDown, eye);
       a.draw(SA, { t }); b.draw(SB, { t }); H.after(u);
       focus(ctx, FT, tc, camAt(tc));
     },

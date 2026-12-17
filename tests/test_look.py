@@ -260,3 +260,11 @@ def test_the_look_films_code_parses(tmp_path):
         f.write_bytes(js.read_bytes())
         r = subprocess.run(["node", "--check", str(f)], check=False, capture_output=True, text=True, encoding="utf-8")
         assert r.returncode == 0, f"{js.name}: {r.stderr[:300]}"
+
+
+def test_the_hand_over_happens_on_its_own_sentence():
+    """Four sentences: lift, hand over, stand it down, the sting. The live judge saw every film's action one sentence late."""
+    lib = look.library()
+    for name, o in lib["pacing"].items():
+        start, reach, lift, offer, passed, down, clear, end = o["p"]["at"]
+        assert start == 0 and end == 1 and reach < lift < .25 < offer < passed <= .5 < down <= .75 and clear < .85, name
