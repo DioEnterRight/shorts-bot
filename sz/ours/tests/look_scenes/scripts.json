@@ -144,11 +144,12 @@
     ],
     "prop": "bucket",
     "lines": [
-     "The engineer lifts the heavy bucket off a crate.",
-     "He hands the heavy bucket to the alert guard.",
-     "The guard stands the heavy bucket on another crate.",
-     "But the bucket only holds cold and clear water."
-    ]
+     "The engineer lifts a bucket marked for maple syrup.",
+     "He passes it over, watching the guard's face.",
+     "The guard sets it down and something ripples inside.",
+     "The label says syrup, but the bucket holds water."
+    ],
+    "detail": "syrup"
    }
   },
   "writer": "free",
@@ -454,11 +455,12 @@
     ],
     "prop": "basket",
     "lines": [
-     "The guard lifts the heavy basket off the wooden crate.",
-     "He hands the woven basket to the waiting showman now.",
-     "The showman stands the basket on the small display crate.",
-     "This empty basket held the prize that vanished from sight."
-    ]
+     "The guard lifts a basket stuffed with old newspapers.",
+     "He passes it to the showman for inspection.",
+     "The showman sets it down and spots something gold.",
+     "That's the missing World Cup, wrapped in yesterday's news."
+    ],
+    "detail": "world-cup"
    }
   },
   "writer": "recorded",
@@ -750,16 +752,17 @@
    ],
    "scene": {
     "cast": [
-     "captain",
-     "mayor"
+     "mayor",
+     "captain"
     ],
     "prop": "cashbox",
     "lines": [
-     "The captain lifts the cashbox off the first crate.",
-     "He hands the cashbox to the very confused mayor.",
-     "The mayor stands the cashbox on another wooden crate.",
-     "This simple metal cashbox held the entire town's fortune."
-    ]
+     "The mayor lifts the town's little red cash box.",
+     "He hands it straight to the man in uniform.",
+     "The captain sets it down, looking rather pleased.",
+     "That uniform belongs to a shoemaker playing captain."
+    ],
+    "detail": "koepenick"
    }
   },
   "writer": "recorded",
@@ -1064,13 +1067,14 @@
      "engineer",
      "tycoon"
     ],
-    "prop": "kettle",
+    "prop": "basket",
     "lines": [
-     "The engineer lifts the heavy kettle off the wooden crate.",
-     "He hands the warm steel kettle to the waiting tycoon.",
-     "The tycoon stands the metal kettle on the second crate.",
-     "This simple kettle now boils water with invisible radar waves."
-    ]
+     "The engineer lifts a basket of ordinary corn kernels.",
+     "He passes it to his boss, who looks doubtful.",
+     "His boss sets it down just as something pops.",
+     "Radar waves cooked the corn without a flame."
+    ],
+    "detail": "microwave"
    }
   },
   "writer": "free",
@@ -1360,11 +1364,12 @@
     ],
     "prop": "kettle",
     "lines": [
-     "The tycoon lifts the heavy kettle off the wooden crate.",
-     "He hands the warm kettle to the waiting eager engineer.",
-     "The engineer stands the kettle on the second nearby crate.",
-     "This simple kettle brewed a fortune inside one silk bag."
-    ]
+     "The merchant lifts a kettle with a string dangling.",
+     "He passes it to his customer for a look.",
+     "The customer sets it down, the bag still sealed.",
+     "He brewed the tea without opening the sample."
+    ],
+    "detail": "tea-bag"
    }
   },
   "writer": "recorded",

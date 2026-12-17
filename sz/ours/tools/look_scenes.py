@@ -83,7 +83,12 @@ def walk(rec: dict, steps: list[str], judge, recorded: Path | None = None) -> di
         for x in (WS / "qc" / ep.name).glob("director_*"):
             x.unlink()
     else:
-        ep = film.setup(f"look-{rec['slug']}", look.ids(rec["plan"]), {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False)}, lines, meta)
+        config = {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False)}
+        if sc.get("detail"):
+            config["detail"] = sc["detail"]
+        ep = film.setup(f"look-{rec['slug']}", look.ids(rec["plan"]), config, lines, meta)
+        if sc.get("detail"):
+            shutil.copyfile(film.OURS / "tests/look_scenes/detail.js", ep / "detail.js")
         f = ep / "film.js"
         f.write_text("".join(x for x in f.read_text(encoding="utf-8").splitlines(True) if sc["prop"] == "lamp" or "br_handlamp" not in x), encoding="utf-8")   # only what the scene shows
         put(ep, "look/plan.json", {**rec["plan"], **film.resolve(look.ids(rec["plan"]))})      # the choice is the free model's, the numbers are the library's of today
