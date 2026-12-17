@@ -3891,6 +3891,24 @@
       "video_id": "20261217-145836-en-the-captain-of-k-penick-heis",
       "status": "produced",
       "created": "2026-12-17T17:17+05:30"
+    },
+    {
+      "canonical_en": "Why do stores use 99-cent pricing?",
+      "question": "Why do stores insist on charging $9.99 instead of just $10?",
+      "hook": "He spent years pricing items at round numbers until he realized he was losing money.",
+      "angle": "Explaining the 'left-digit effect' through the lens of early 20th-century register theft prevention.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-171948-en-the-origin-of-99-pricing",
+      "status": "produced",
+      "created": "2026-12-17T20:07+05:30"
     }
   ],
   "backlog": [
@@ -5132,43 +5150,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "Why do stores use 99-cent pricing?",
-      "title": "Why Prices Almost Always End In .99",
-      "question": "Why do stores insist on charging $9.99 instead of just $10?",
-      "hook": "He spent years pricing items at round numbers until he realized he was losing money.",
-      "angle": "Explaining the 'left-digit effect' through the lens of early 20th-century register theft prevention.",
-      "why_care": "Everyone shops, but few realize the psychological trick and the anti-theft history behind the decimal.",
-      "payoff": "You aren't paying for a deal; you're paying to stop the clerk from pocketing your change.",
-      "visual_moments": [
-        "A clerk pocketing a $1 bill from a $10 payment",
-        "A price tag changing from $10.00 to $9.99",
-        "A crowd of shoppers choosing the $9.99 item over the $10.00 one"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "The Hidden Rules of Money",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "why_mechanism",
-        "hook": "strange_action",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "Historical accounts of Macy's and early cash register anti-theft mechanisms",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-17T07:18+05:30"
     }
   ]
 }
