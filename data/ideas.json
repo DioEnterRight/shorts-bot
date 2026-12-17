@@ -3837,6 +3837,24 @@
       "video_id": "20261217-045803-en-stefan-mandel-lottery-wins",
       "status": "produced",
       "created": "2026-12-17T07:18+05:30"
+    },
+    {
+      "canonical_en": "Why do companies use 'phantom' product sizes?",
+      "question": "Why do companies shrink the product instead of raising the price?",
+      "hook": "You bought the same bag of chips, but it feels like you're holding a bag of air.",
+      "angle": "The psychology of 'loss aversion'—we notice a price hike more than we notice a smaller portion.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-072009-en-why-your-favorite-snacks-are",
+      "status": "produced",
+      "created": "2026-12-17T10:12+05:30"
     }
   ],
   "backlog": [
@@ -5115,43 +5133,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "Why do companies use 'phantom' product sizes?",
-      "title": "Why Your Favorite Snacks Are Shrinking",
-      "question": "Why do companies shrink the product instead of raising the price?",
-      "hook": "You bought the same bag of chips, but it feels like you're holding a bag of air.",
-      "angle": "The psychology of 'loss aversion'—we notice a price hike more than we notice a smaller portion.",
-      "why_care": "It explains why your grocery bill stays the same but your pantry feels emptier.",
-      "payoff": "They aren't selling you less product; they're selling you the illusion of a stable price.",
-      "visual_moments": [
-        "A bag of chips shrinking in real-time",
-        "A price tag remaining at $2.99 while the bag gets smaller",
-        "A consumer looking confused at a half-empty bag"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "The Hidden Rules of Money",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "ticking_clock",
-        "hook": "how_question",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "Economic studies on shrinkflation and consumer psychology",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-17T07:18+05:30"
     },
     {
       "canonical_en": "The 1920s 'Gold Brick' swindle",

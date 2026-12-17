@@ -7568,6 +7568,32 @@
       "ig_media_id": "18084171218405979",
       "ig_link": "https://www.instagram.com/reel/DhCSI4DS8YL/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261217-072009-en-why-your-favorite-snacks-are",
+      "title": "Why Your Favorite Snacks Are Shrinking",
+      "topic": "Why Your Favorite Snacks Are Shrinking",
+      "canonical_en": "Why do companies use 'phantom' product sizes?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "You bought the same bag of chips, but it feels like air.",
+      "duration": 56.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261217-072009-en-why-your-favorite-snacks-are",
+      "status": "queued",
+      "created": "2026-12-17T10:12+05:30"
     }
   ],
   "version": 2,
