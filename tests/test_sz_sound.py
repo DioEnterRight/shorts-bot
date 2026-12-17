@@ -510,3 +510,28 @@ def test_only_a_planned_hook_may_omit_later_lines(tmp_path):
     assert score == 0 and "truncated" in why
     sf.write(audio / "mix_hook.wav", samples[:rate], rate)
     assert sz_sound.words_heard(ep, "mix_hook.wav", ear=ear)[0] == 0
+
+@pytest.mark.parametrize("line", [
+    "The glove hid the green signal. The battery lit the red one.",
+    "Then the gang vanished to a lonely farm twenty-seven miles away.",
+])
+def test_zonos_never_accepts_a_missing_final_word(monkeypatch, line):
+    monkeypatch.setattr(sz_voice, "zonos_line", lambda *args: take())
+    marks = [(0, .5, w) for w in line.split()]
+    with pytest.raises(RuntimeError, match="not what was written"):
+        sz_voice.speak_zonos([line], {"rate": 17}, "en", ear=lambda *_: marks[:-1])
+    takes = iter([marks[:-1], marks])
+    assert sz_voice.speak_zonos([line], {"rate": 17}, "en", ear=lambda *_: next(takes))[0][1] == marks
+
+
+def test_english_tempo_preserves_final_consonant():
+    x = np.r_[tone(220, .7), tone(3100, .021)]
+    y = sz_voice.speed(x, 1.16)
+    assert np.max(np.abs(np.diff(y[-1800:]))) > .07
+    assert abs(len(y) - len(x)/1.16) < .04 * SR
+
+
+def test_ending_accepts_spoken_numbers_and_punctuation():
+    assert sz_voice.matches_ending("All 27.", [(0, 1, "twenty"), (1, 2, "seven!"), (2, 2, ".")])
+    assert sz_voice.matches_ending("The red one.", [(0, 1, "1")])
+    assert not sz_voice.matches_ending("The red one.", [])

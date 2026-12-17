@@ -198,6 +198,17 @@ def similar(text: str, heard: list, lang: str) -> float:
     return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio() if a and b else 0.0
 
 
+def matches_ending(text: str, marks: list) -> bool:
+    """Compare the last spoken word, ignoring punctuation and expanding digits."""
+    from .common import norm_text
+
+    def last(words):
+        return next((norm_text(w) for w in reversed(say_numbers(words).split()) if norm_text(w)), "")
+
+    expected = last(text)
+    return bool(expected and expected == last(" ".join(m[2] for m in marks)))
+
+
 def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
     """Line by line; each line gets up to s["takes"] seeds, each a little slower (a quick line can lose its last words), and keeps the first one heard
     right, else the best heard. A line nobody can make out fails the engine: the next voice takes the film."""
@@ -212,7 +223,11 @@ def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
                 empty += 1
                 continue
             marks = ear(x, lang)
-            r = similar(t, marks, lang) - (0 if marks and similar(t.split()[-1], marks[-1:], lang) else .1)      # a lost last word is the usual fault
+            # A high whole-line score can hide a missing final word. Retry
+            # slower and never let a clipped take win as the fallback.
+            r = similar(t, marks, lang)
+            if lang == "en" and not matches_ending(t, marks):
+                r = 0.0
             if best is None or r > best[0]:
                 best = (r, x, marks)
             if r >= .97:
