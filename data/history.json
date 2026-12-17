@@ -7562,12 +7562,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261217-045803-en-stefan-mandel-lottery-wins",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-17T07:18+05:30",
       "slot": "2026-12-17 09:36",
       "ig_media_id": "18084171218405979",
       "ig_link": "https://www.instagram.com/reel/DhCSI4DS8YL/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "hPANhtB7r8M",
+      "yt_state": "posted",
+      "published_at": "2026-12-17T10:13+05:30"
     },
     {
       "id": "20261217-072009-en-why-your-favorite-snacks-are",
