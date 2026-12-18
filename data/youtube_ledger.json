@@ -1333,6 +1333,12 @@
       "video_id": "9hxfDKLliDQ",
       "local_id": "20261218-112255-hi-peanut-shell-bedding-busines",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T12:19:51+00:00",
+      "video_id": "Pm0QtRaABA4",
+      "local_id": "20261218-135001-en-the-1877-phantom-stock-schem",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2123,6 +2129,10 @@
     {
       "ts": "2026-12-18T09:58:33+00:00",
       "local_id": "20261218-112255-hi-peanut-shell-bedding-busines"
+    },
+    {
+      "ts": "2026-12-18T12:19:51+00:00",
+      "local_id": "20261218-135001-en-the-1877-phantom-stock-schem"
     }
   ],
   "attempts": [
@@ -3110,6 +3120,11 @@
       "ts": "2026-12-18T09:58:33+00:00",
       "local_id": "20261218-112255-hi-peanut-shell-bedding-busines",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T12:19:51+00:00",
+      "local_id": "20261218-135001-en-the-1877-phantom-stock-schem",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3397,5 +3412,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T12:07:35+00:00"
+  "last_reconcile": "2026-12-18T12:19:51+00:00"
 }

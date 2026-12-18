@@ -7976,12 +7976,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261218-135001-en-the-1877-phantom-stock-schem",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T16:14+05:30",
       "slot": "2026-12-18 16:48",
       "ig_media_id": "18127343440946164",
       "ig_link": "https://www.instagram.com/reel/DhFobTwqKsV/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Pm0QtRaABA4",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T17:49+05:30"
     }
   ],
   "version": 2,
