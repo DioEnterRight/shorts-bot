@@ -7874,12 +7874,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261218-061523-en-the-black-tom-explosion",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T09:05+05:30",
       "slot": "2026-12-18 09:36",
       "ig_media_id": "18096658001263169",
       "ig_link": "https://www.instagram.com/reel/DhE3A5RsdXz/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "9WgecOqcdj0",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T10:25+05:30"
     }
   ],
   "version": 2,
