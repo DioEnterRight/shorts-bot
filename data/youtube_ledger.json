@@ -1339,6 +1339,12 @@
       "video_id": "Pm0QtRaABA4",
       "local_id": "20261218-135001-en-the-1877-phantom-stock-schem",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T14:18:49+00:00",
+      "video_id": "_DSQsCaw7bY",
+      "local_id": "20261218-161602-en-the-atm-handshake-fee",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2133,6 +2139,10 @@
     {
       "ts": "2026-12-18T12:19:51+00:00",
       "local_id": "20261218-135001-en-the-1877-phantom-stock-schem"
+    },
+    {
+      "ts": "2026-12-18T14:18:49+00:00",
+      "local_id": "20261218-161602-en-the-atm-handshake-fee"
     }
   ],
   "attempts": [
@@ -3125,6 +3135,11 @@
       "ts": "2026-12-18T12:19:51+00:00",
       "local_id": "20261218-135001-en-the-1877-phantom-stock-schem",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T14:18:49+00:00",
+      "local_id": "20261218-161602-en-the-atm-handshake-fee",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3412,5 +3427,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T14:06:59+00:00"
+  "last_reconcile": "2026-12-18T14:18:49+00:00"
 }

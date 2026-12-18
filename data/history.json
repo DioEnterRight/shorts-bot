@@ -8010,12 +8010,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261218-161602-en-the-atm-handshake-fee",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T18:30+05:30",
       "slot": "2026-12-18 19:12",
       "ig_media_id": "17960952414272471",
       "ig_link": "https://www.instagram.com/reel/DhF4zfHBEH8/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "_DSQsCaw7bY",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T19:48+05:30"
     }
   ],
   "version": 2,
