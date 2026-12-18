@@ -1327,6 +1327,12 @@
       "video_id": "8hIPVI0lKwY",
       "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T09:58:33+00:00",
+      "video_id": "9hxfDKLliDQ",
+      "local_id": "20261218-112255-hi-peanut-shell-bedding-busines",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2113,6 +2119,10 @@
     {
       "ts": "2026-12-18T06:43:49+00:00",
       "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope"
+    },
+    {
+      "ts": "2026-12-18T09:58:33+00:00",
+      "local_id": "20261218-112255-hi-peanut-shell-bedding-busines"
     }
   ],
   "attempts": [
@@ -3095,6 +3105,11 @@
       "ts": "2026-12-18T06:43:49+00:00",
       "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T09:58:33+00:00",
+      "local_id": "20261218-112255-hi-peanut-shell-bedding-busines",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3382,5 +3397,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T09:43:13+00:00"
+  "last_reconcile": "2026-12-18T09:58:33+00:00"
 }

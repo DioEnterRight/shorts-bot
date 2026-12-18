@@ -7942,12 +7942,15 @@
         "ending": "aaj_bhi"
       },
       "tag": "vid-20261218-112255-hi-peanut-shell-bedding-busines",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T13:48+05:30",
       "slot": "2026-12-18 14:24",
       "ig_media_id": "18135759457882099",
       "ig_link": "https://www.instagram.com/reel/DhFX4ojB4lJ/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "9hxfDKLliDQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T15:28+05:30"
     }
   ],
   "version": 2,
