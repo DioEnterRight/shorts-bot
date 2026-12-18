@@ -3981,6 +3981,24 @@
       "video_id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
       "status": "produced",
       "created": "2026-12-18T06:13+05:30"
+    },
+    {
+      "canonical_en": "How did the 1919 'Black Tom' explosion destroy a port and start a war?",
+      "question": "How did a warehouse explosion help end World War I?",
+      "hook": "A warehouse exploded, and the war got shorter.",
+      "angle": "Explains the Black Tom explosion as an act of sabotage by German agents that delayed US war supplies, inadvertently accelerating the war's end by causing chaos and accelerating mobilization.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-061523-en-the-black-tom-explosion",
+      "status": "produced",
+      "created": "2026-12-18T09:05+05:30"
     }
   ],
   "backlog": [
@@ -5185,6 +5203,191 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "How did the 1877 'Phantom Stock' scheme fool investors into buying shares of a company that didn't exist?",
+      "title": "The Company That Never Existed",
+      "question": "How can you buy stock in a company that isn't real?",
+      "hook": "He sold you a slice of a pie that was never baked.",
+      "angle": "Focuses on the 'Phantom Stock' era where brokers created fake prospectuses for non-existent firms, highlighting the lack of SEC-like regulation.",
+      "why_care": "It shows that 'paper' value only exists if the underlying asset is real, a lesson relevant to modern crypto/NFT hype.",
+      "payoff": "The stock price didn't crash. It just vanished, because the company was never there to fall.",
+      "visual_moments": [
+        "A broker handing a shiny stock certificate to a happy investor.",
+        "The investor trying to enter the 'factory' but finding only a cardboard box with a sign 'Coming Soon'.",
+        "The broker counting cash while the investor stares at the empty box."
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Historical records of 19th-century stock frauds, specifically the 'Phantom Stock' schemes documented in financial history texts like 'The Great Game' by John Steele Gordon.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why do banks charge you when you use another bank's ATM?",
+      "title": "The ATM That Costs You Extra",
+      "question": "Why does my bank charge me to use a machine that isn't theirs?",
+      "hook": "Your bank isn't charging you for the money. They're charging you for the handshake.",
+      "angle": "Explains the 'surcharge' vs 'interchange' fee dynamic using the analogy of a toll booth for a private road, rather than just 'it's a fee'.",
+      "why_care": "Everyone uses ATMs, but few know the invisible transaction happening between two banks behind the screen.",
+      "payoff": "The machine doesn't care whose bank it is. It just wants to keep the handshake fee.",
+      "visual_moments": [
+        "A cartoon coin with a tiny handshake icon flying from one bank tower to another.",
+        "A split screen: Bank A's vault opening, Bank B's vault closing, with a toll booth in the middle collecting a slice.",
+        "The user's card tapping the screen, and a red 'FEE' stamp appearing on the receipt."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Moves",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen banking mechanics; interchange fees are standard industry practice documented by NCUA and Federal Reserve.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos have no clocks or windows?",
+      "title": "The Casino That Has No Time",
+      "question": "Why can't you see the time in a casino?",
+      "hook": "The casino doesn't want you to know what time it is.",
+      "angle": "Explains the psychological manipulation of time perception in casinos, where the absence of clocks and windows keeps players in a 'timeless' state, increasing gambling duration.",
+      "why_care": "Gamblers can use this knowledge to set their own time limits and avoid the 'casino trance'.",
+      "payoff": "The clock isn't missing. It's just not yours to see.",
+      "visual_moments": [
+        "A cartoon casino interior with no clocks or windows, and a player looking confused at the ceiling.",
+        "A split screen: the player's watch showing 10:00, then 11:00, then 12:00, while the casino interior remains unchanged.",
+        "The player finally seeing a clock outside the casino, and the casino interior turning dark."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Store Tricks",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Casino design psychology, documented in studies on gambling behavior and environmental design.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "How did the 1920s 'Black Tom' explosion affect the stock market?",
+      "title": "The Explosion That Crashed the Market",
+      "question": "How did a warehouse explosion crash the stock market?",
+      "hook": "A warehouse exploded, and the stock market fell.",
+      "angle": "Explains the indirect effect of the Black Tom explosion on the stock market, where the chaos and uncertainty led to a sell-off in industrial stocks.",
+      "why_care": "It shows how physical events can have financial consequences, a lesson in the interconnectedness of the economy.",
+      "payoff": "The bomb didn't hit the stock exchange. It hit the confidence.",
+      "visual_moments": [
+        "A cartoon warehouse exploding, with a smoke cloud shaped like a stock chart falling.",
+        "A stock exchange floor with traders panicking and selling stocks.",
+        "A map of the world with a red line showing the stock market falling after the explosion."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird History",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "research_basis": "Historical records of the Black Tom explosion and its economic impact, documented in financial history texts.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for a product when it's placed higher on a shelf?",
+      "title": "The Shelf That Changes Your Price",
+      "question": "Why does the top shelf make you think it's better?",
+      "hook": "The product on the top shelf isn't better. It's just higher.",
+      "angle": "Explains 'vertical bias' in retail psychology, where height is subconsciously associated with status and quality, influencing price perception.",
+      "why_care": "Shoppers can use this to find better deals by ignoring the 'premium' placement of identical items.",
+      "payoff": "Your eyes go up, but your wallet should look down.",
+      "visual_moments": [
+        "A cartoon shopper looking up at a top shelf with a golden glow around the product.",
+        "A split screen: the top shelf item and the bottom shelf item, both identical, but the top one has a 'PREMIUM' tag.",
+        "The shopper reaching for the top item, then a thought bubble showing the bottom item with a 'SALE' tag."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Store Tricks",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Retail psychology studies on shelf placement and vertical bias, documented in consumer behavior research.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
     }
   ]
 }

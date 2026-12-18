@@ -7849,6 +7849,32 @@
       "yt_video_id": "aBIB7s27vnE",
       "yt_state": "posted",
       "published_at": "2026-12-18T07:50+05:30"
+    },
+    {
+      "id": "20261218-061523-en-the-black-tom-explosion",
+      "title": "The Sabotage That Backfired Globally",
+      "topic": "The Black Tom Explosion",
+      "canonical_en": "How did the 1919 'Black Tom' explosion destroy a port and start a war?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "Everyone thinks blowing up enemy weapons delays a war. It does the opposite.",
+      "duration": 65.95,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "tag": "vid-20261218-061523-en-the-black-tom-explosion",
+      "status": "queued",
+      "created": "2026-12-18T09:05+05:30"
     }
   ],
   "version": 2,
