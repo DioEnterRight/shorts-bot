@@ -8043,8 +8043,14 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261218-183208-en-casino-time-perception",
-      "status": "queued",
-      "created": "2026-12-18T20:05+05:30"
+      "status": "published",
+      "created": "2026-12-18T20:05+05:30",
+      "slot": "2026-12-18 21:36",
+      "ig_media_id": "17888234781528536",
+      "ig_link": "https://www.instagram.com/reel/DhGJXlEu4FS/",
+      "ig_state": "posted",
+      "yt_state": "skipped_limit",
+      "published_at": "2026-12-18T21:38+05:30"
     }
   ],
   "version": 2,
