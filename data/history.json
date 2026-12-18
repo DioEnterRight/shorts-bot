@@ -7840,12 +7840,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261218-041129-en-the-man-who-sold-rocks-for-c",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T06:13+05:30",
       "slot": "2026-12-18 07:12",
       "ig_media_id": "18120989411025840",
       "ig_link": "https://www.instagram.com/reel/DhEmhk3hxwe/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "aBIB7s27vnE",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T07:50+05:30"
     }
   ],
   "version": 2,

@@ -1309,6 +1309,12 @@
       "video_id": "TGc6K5wRDF4",
       "local_id": "20261218-013525-en-the-money-illusion",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T02:20:07+00:00",
+      "video_id": "aBIB7s27vnE",
+      "local_id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2083,6 +2089,10 @@
     {
       "ts": "2026-12-18T00:17:40+00:00",
       "local_id": "20261218-013525-en-the-money-illusion"
+    },
+    {
+      "ts": "2026-12-18T02:20:07+00:00",
+      "local_id": "20261218-041129-en-the-man-who-sold-rocks-for-c"
     }
   ],
   "attempts": [
@@ -3050,6 +3060,11 @@
       "ts": "2026-12-18T00:17:40+00:00",
       "local_id": "20261218-013525-en-the-money-illusion",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T02:20:07+00:00",
+      "local_id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3337,5 +3352,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T02:07:19+00:00"
+  "last_reconcile": "2026-12-18T02:20:07+00:00"
 }
