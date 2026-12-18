@@ -3963,6 +3963,24 @@
       "video_id": "20261218-013525-en-the-money-illusion",
       "status": "produced",
       "created": "2026-12-18T04:07+05:30"
+    },
+    {
+      "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",
+      "question": "How did a rock in a box become the hit gift of 1975?",
+      "hook": "He sold plain rocks for four dollars each.",
+      "angle": "Marketing the joke: the manual was the product. Fits the holiday season.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "status": "produced",
+      "created": "2026-12-18T06:13+05:30"
     }
   ],
   "backlog": [
@@ -4642,43 +4660,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",
-      "title": "The Man Who Sold Rocks for Christmas",
-      "question": "How did a rock in a box become the hit gift of 1975?",
-      "hook": "He sold plain rocks for four dollars each.",
-      "angle": "Marketing the joke: the manual was the product. Fits the holiday season.",
-      "why_care": "It shows how packaging and a story can be worth more than the object.",
-      "payoff": "Four dollars each, a million and a half sold, and every customer got exactly what the box said: a rock.",
-      "visual_moments": [
-        "Shop shelves full of tiny cardboard pet boxes",
-        "A crowd of shoppers lining up for rocks",
-        "A manual teaching tricks like 'play dead'"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Fads That Printed Money",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "laughed_at_then_right",
-        "hook": "giant_number",
-        "tone": "dark_funny",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen (Pet Rock, 1975; exact sales and profit figures to be checked before scripting)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-16T06:34+05:30"
     },
     {
       "canonical_en": "Why did Elisha Otis cut his own elevator rope in front of a crowd in 1854, and how did it change building heights?",

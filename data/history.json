@@ -7815,6 +7815,32 @@
       "yt_video_id": "TGc6K5wRDF4",
       "yt_state": "posted",
       "published_at": "2026-12-18T05:47+05:30"
+    },
+    {
+      "id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "title": "He sold rocks for four dollars each",
+      "topic": "The Man Who Sold Rocks for Christmas",
+      "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "He sold plain rocks for four dollars each.",
+      "duration": 47.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "status": "queued",
+      "created": "2026-12-18T06:13+05:30"
     }
   ],
   "version": 2,
