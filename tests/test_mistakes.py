@@ -44,3 +44,26 @@ def test_judge_hit_caps_the_score(monkeypatch):
     assert res["scores"]["overall"] == 4.0
     assert [m["id"] for m in res["mistakes"]] == ["M23"]
     assert res["fix"][0]["issue"].startswith("M23")
+
+
+def test_claude_backs_up_the_free_vision_judge(monkeypatch):
+    """Owner 14 Dec: backups cross both ways. The free vision judge failed -> no verdict at all; now Claude reads the sheets."""
+    from pipeline import brain
+
+    def down(*a, **k):
+        raise RuntimeError("FreeLLMAPI: every model failed")
+
+    monkeypatch.setattr(studio.freellm, "chat", down)
+    monkeypatch.setattr(brain, "USED", {"claude": 0, "free": 0, "limit": None})
+    asked = []
+    claude = lambda prompt, **k: asked.append(k.get("tools")) or '{"scores": {"overall": 8}, "fix": []}'
+    cfg = {"studio": {"judge": True}}
+    res = studio.judge(cfg, {"title": "t", "scenes": []}, [], [], "", budget=object(), call_claude=claude)
+    assert res["scores"]["overall"] == 8.0 and asked == ["Read"]
+    # a "Claude" answer that really came from a text-only free model (Claude out) saw no sheet: no verdict
+    def handed_over(prompt, **k):
+        brain.USED["free"] += 1
+        return '{"scores": {"overall": 9}, "fix": []}'
+
+    assert studio.judge(cfg, {"title": "t", "scenes": []}, [], [], "", budget=object(), call_claude=handed_over) is None
+    assert studio.judge(cfg, {"title": "t", "scenes": []}, [], [], "", budget=object(), call_claude=None) is None

@@ -1,0 +1,64 @@
+{
+ "id": "auto_driver",
+ "stage": "rough",
+ "round": 2,
+ "sha": "1a1f5ab48f3f2357",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1a1f5ab48f3f2357",
+  "sight": "1013",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. It has the same round head on a rounded-rectangle torso, a thick black outline, black stick arms and legs, flat colour with the pack's fine cloth-line texture, mitten hands with cuffs, and slip-on shoes. Small differences, none of them blocking: the head is brown with stubble dots and heavy half-lids where the pack heads are white and plain, and the hair is a much larger black mass than the pack's bobs and caps. The pack's sunglasses-on-hair detail (the girl) matches.",
+   "2": "Readable as the auto-rickshaw driver from the front and the 3/4 view. Khaki shirt open over a red tee, a pocket with a round badge, jeans, a key ring on the belt, black shoes, sunglasses pushed up and a moustache are all there. From the side the red tee is barely visible and the keys are a small ring. From the back it is a khaki torso under a black hair blob: no keys, no collar or handkerchief, so it is only identifiable by the colours. The hair reads as a big round afro or helmet with one side lock, not clearly 'swept-back'. The blue handkerchief reads more as a collar than a knotted neckerchief.",
+   "3": "Nothing floats or tears. The cuffs, the key ring and the glasses stay attached in the front, 3/4, side, back and walk views. In the walk, the top-row frames 2 and 4 cross the legs at the knee, which is slightly busy but stays on the body. The red tee edge shows as a thin strip at the back edge of the torso in top-row walk frame 3 only.",
+   "4": "Respectful: an ordinary working man, no deity look, no lettering, no brand. The badge is blank. The smirk and heavy half-lids with stubble lean slightly cool or sleepy, which is within the pack's deadpan style. The blue neckerchief has white dots or stars next to the red tee, and in the walk frames this could read as a flag pattern.",
+   "5": "Yes in all eight. Feet are planted, the toes point forward in the walk direction, the rear leg bends at the knee with the foot trailing, and the arms swing opposite the legs. The shirt, tee, keys and badge stay on the body in every phase."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk, views",
+    "what": "The handkerchief shows white stars or dots on blue beside the red tee. It could read as a flag, and the facts only say 'a blue handkerchief'.",
+    "fix": "Use plain blue, or a small paisley or neutral dot, and make it a visible knot at the neck."
+   },
+   {
+    "severity": "note",
+    "time": "views",
+    "what": "The hair is a round helmet or afro, not 'thick swept-back hair'. Stubble dots are also drawn, though the facts only name a thin moustache.",
+    "fix": "Optional: sweep the hair back with a visible side part, and drop or lighten the stubble."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The back is only khaki and black hair, with no collar or handkerchief knot.",
+    "fix": "Optional: add a blue knot or collar edge at the nape."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "2d0f497bf457cecf",
+   "verdict": "fix",
+   "fixes": [
+    "Key ring too small and missing in most views",
+    "Boots instead of sandals",
+    "The footwear is lace-up boots, where the facts say sandals.",
+    "The ring of keys, which the facts call the one strong trait, is almost invisible. It is a tiny speck at the belt in the front view only and is absent from the 3/4, side and back views. Part named in t"
+   ]
+  }
+ ]
+}

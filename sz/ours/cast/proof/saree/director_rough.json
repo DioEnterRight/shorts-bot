@@ -1,0 +1,71 @@
+{
+ "id": "saree",
+ "stage": "rough",
+ "round": 3,
+ "sha": "e65259827c84a468",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e65259827c84a468",
+  "sight": "2229",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is the same round shape with the same heavy ink outline, the eyes are half-lidded with the same smirk, and the limbs are the same stick lines. The body is the same bell shape with flat colour areas and a gradient shade. The boots and mitten hands match the pack, and the bangles colour the cuffs the way the pack's cuffs match the sleeves. The saree figure's hair is black with the same thin highlight strokes. Only the costume details are new, as intended.",
+   "2": "Readable as a woman in a crimson saree from every angle. The front shows the green blouse on her right, the diagonal pallu with its gold edge, the pleats, the bindi and the jhumkas. The side shows the pallu falling from the shoulder with a gold border, and the jasmine is visible. The back shows the loose pallu down the back, the bun and the jasmine ring. Nothing is missing. The necklace is only a small pendant at the shoulder. The jasmine does not show from the front, only from the side and back.",
+   "3": "Nothing floats or tears. The costume stays attached in all five views and in the walk. The pallu follows the body and keeps the same border and stripes between views. The back-view bun is a very large black ball with the jasmine ring on it, so the head reads about 1.5 times wide from behind. It is consistent between the two back views, so it is a note and not a fault.",
+   "4": "Respectful. She is an ordinary woman in everyday saree dress with a warm, calm expression. There is no caricature, no deity look, no lettering, no brand and no emblem. The bindi is small and plain.",
+   "5": "In the eight walk frames the feet alternate and look planted. The stick knees bend forward in the side-walk row. The saree, pallu, blouse and bun stay on the body in all eight frames. In the front-walk row the arms swing a little and the skirt stays whole."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back views",
+    "what": "The bun plus the jasmine ring read as a very large black ball, so the head looks oversized from behind.",
+    "fix": "Optional: shrink the bun by 10-15% or tuck the jasmine closer to it."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The jasmine, the one strong trait, is hidden in the front view. Only the side and back views show it.",
+    "fix": "Optional: let a short jasmine strand show at the temple in the front view. The facts do not require it."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The necklace is only a tiny pendant at the shoulder seam, and the bangles read as gold mitten cuffs.",
+    "fix": "Optional polish. The facts allow it as is."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "7d4f9120a02d4218",
+   "verdict": "fix",
+   "fixes": [
+    "Black rectangular hair panel on the face in 3/4 and side views, and in the walk",
+    "A hard-edged black rectangle (hair side panel) lies over the cheek and temple in every 3/4 and side view. It crosses the face outline and reads as a render fault or missing face piece."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "5a9d1ce7cfcdf56f",
+   "verdict": "fix",
+   "fixes": [
+    "The pallu is missing in the back-right 3/4 view, and a green tab sticks out at the waist.",
+    "The pallu that the facts say hangs loose down the back is missing from this angle. The back shows only green blouse, and the drape appears in the straight-back view and the side-by-side, so it jumps b"
+   ]
+  }
+ ]
+}

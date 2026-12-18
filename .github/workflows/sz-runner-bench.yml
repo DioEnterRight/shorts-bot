@@ -1,0 +1,344 @@
+name: SZ runner bench
+
+# Prompt 1e: can free GitHub runners render the Segment Zero pipeline? One job per film on ubuntu-latest (no GPU,
+# Chrome on SwiftShader) measures seconds per frame with sz/ours/ci/runner_bench.mjs (the pack's render path, unedited):
+#   count  sub-frames per frame at FULL final for the whole film (nothing drawn) -> a light, a mean and a heavy frame
+#   rough  the animatic (sz-visual camera.md: s=.6&sm=2048), mean frame
+#   mid    preview quality (s=1), mean frame; mid2 the cheaper-path rest (s=1.5&mb=4&mbmax=16), mean frame
+#   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
+# train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.
+# BENCH_MODE smoke = count, rough, mid only (a quick check of the harness); full = everything; off = measured, no run;
+# procs = throughput with 1, 2 and 4 Chrome processes on ONE runner (same frame, same CPU), CPU use sampled by vmstat;
+# backends = the same FULL final frame on SwiftShader, Mesa lavapipe (ANGLE Vulkan) and Mesa llvmpipe (ANGLE GL / EGL) on
+# ONE runner: renderer string, s/frame, SHA-256 and SSIM of each frame against the SwiftShader one.
+# lavapipe = per film, the full run's light / mean (+ the 2 next frames) / heavy FULL final frames on SwiftShader and on
+# Mesa lavapipe (headless ANGLE Vulkan) on the same runner, rough + mid at the mean frame on both, and town-square
+# frame 0 on lavapipe in every job (is lavapipe's picture the same on every runner CPU?). Frames kept for the picture check.
+# crosscpu = golden-spike frames 0 and 211 (procedural sky clouds) on lavapipe in 6 jobs: do the clouds depend on the
+# runner's CPU model? (a lavapipe final would be split into chunks over mixed CPUs: a CPU-dependent sky would seam)
+# Read-only: no video, queue, data/ or secrets.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/sz-runner-bench.yml"
+      - "sz/ours/ci/runner_bench.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sz-runner-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BENCH_MODE: "off"
+  FINAL_Q: "s=2&mb=6&mbmax=32&sh=.7"
+  JOB_MIN: 358          # job timeout; the bench's own deadline leaves room for the summary and the uploads
+
+jobs:
+  # every push to the PR re-runs path-filtered workflows (GitHub matches paths against the whole PR diff), so the bench
+  # is switched off (BENCH_MODE: off) once measured: then only this tiny job runs
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+      films: ${{ steps.m.outputs.films }}
+      reps: ${{ steps.m.outputs.reps }}
+    steps:
+      - id: m
+        run: |
+          echo "mode=$BENCH_MODE" >> "$GITHUB_OUTPUT"
+          if [ "$BENCH_MODE" = backends ]; then f='["town-square"]'
+          elif [ "$BENCH_MODE" = lavapipe ]; then f='["demo","town-square","golden-spike","train-robbery"]'
+          elif [ "$BENCH_MODE" = procs ]; then f='["town-square","golden-spike"]'
+          elif [ "$BENCH_MODE" = crosscpu ]; then f='["golden-spike"]'
+          else f='["demo","town-square","golden-spike","train-robbery"]'; fi
+          echo "films=$f" >> "$GITHUB_OUTPUT"
+          if [ "$BENCH_MODE" = crosscpu ]; then echo 'reps=[1,2,3,4,5,6]' >> "$GITHUB_OUTPUT"; else echo 'reps=[1]' >> "$GITHUB_OUTPUT"; fi
+  bench:
+    needs: gate
+    if: needs.gate.outputs.mode != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        film: ${{ fromJSON(needs.gate.outputs.films) }}
+        rep: ${{ fromJSON(needs.gate.outputs.reps) }}
+    steps:
+      - name: Start time
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: bash sz/ours/setup_ws.sh
+      - name: Episode ${{ matrix.film }}
+        id: ep
+        continue-on-error: ${{ matrix.film == 'train-robbery' }}
+        working-directory: sz/ws
+        run: |
+          set -euo pipefail
+          case "${{ matrix.film }}" in
+            demo) echo "page=engine/index.html" >> "$GITHUB_OUTPUT" ;;
+            town-square|golden-spike)
+              node tools/new-episode.mjs "${{ matrix.film }}" --example "${{ matrix.film }}" > /dev/null
+              echo "page=episodes/${{ matrix.film }}/index.html" >> "$GITHUB_OUTPUT" ;;
+            train-robbery)
+              # read-only copy of the episode from PR #90's branch (owned by the "Video continuity" session)
+              git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 origin \
+                "+refs/heads/Dio/suspicious-tereshkova-329bbd:refs/remotes/origin/pr90"
+              git -C "$GITHUB_WORKSPACE" checkout refs/remotes/origin/pr90 -- sz/ws/episodes/train-robbery
+              git -C "$GITHUB_WORKSPACE" log -1 --format='train-robbery from PR #90 at %H' refs/remotes/origin/pr90 \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+              node tools/new-episode.mjs train-robbery --full > /dev/null
+              echo "page=episodes/train-robbery/index.html" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Skipped
+        if: steps.ep.outcome != 'success'
+        run: |
+          echo "**${{ matrix.film }} skipped** (episode not reachable on a pushed branch)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Host
+        run: |
+          {
+            echo "### ${{ matrix.film }}: runner"
+            echo '```'
+            echo "nproc $(nproc)"
+            lscpu | grep -E '^(Model name|CPU\(s\)|Thread|Core|Socket)' || true
+            free -m
+            lsb_release -ds 2>/dev/null || true
+            google-chrome --version
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bench, cheap stages (sub-frame counts, rough, mid)
+        if: steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -euo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          left() { echo $(( DL - $(date +%s) + 120 )); }
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --count --q "$FINAL_Q" --json "$D/count.json"
+          MEAN=$(jq -r .pick.mean "$D/count.json")
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage rough --q "s=.6&sm=2048" --frames "$MEAN" \
+            --deadline "$DL" --json "$D/rough.json"
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid --q "s=1" --frames "$MEAN" \
+            --deadline "$DL" --json "$D/mid.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
+        with:
+          name: sz-runner-bench-cheap-${{ matrix.film }}-${{ github.run_id }}
+          path: sz/ws/qc/bench/
+          retention-days: 30
+      - name: Bench, FULL final frames (light, mean, heavy), then mid2
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'full'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -euo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          left() { echo $(( DL - $(date +%s) + 120 )); }
+          F=$(jq -r '[.pick.light, .pick.mean, .pick.heavy] | map(tostring) | join(",")' "$D/count.json")
+          MEAN=$(jq -r .pick.mean "$D/count.json")
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage final --q "$FINAL_Q" --frames "$F" \
+            --counts "$D/count.json" --limit 7200 --deadline "$DL" --json "$D/final.json" || echo "final: exit $?"
+          timeout --signal=KILL "$(left)" node "$B" "$PAGE" --stage mid2 --q "s=1.5&mb=4&mbmax=16" --frames "$MEAN" \
+            --limit 7200 --deadline "$DL" --json "$D/mid2.json" || echo "mid2: exit $?"
+      - name: Bench, Chrome processes per runner (P = 1, 2, 4 on the same FULL final frame)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'procs'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          # a 6-sub-frame frame of town-square (195 s on one process), the mean frame of golden-spike (11, 435 s)
+          FRAME: ${{ matrix.film == 'golden-spike' && '211' || '0' }}
+        run: |
+          set -uo pipefail
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          for P in 1 2 4; do
+            vmstat -n 5 > "$D/vmstat_P$P.txt" & VM=$!
+            start=$(date +%s.%N); pids=()
+            for i in $(seq 1 "$P"); do
+              timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage "procs_P${P}_$i" --q "$FINAL_Q"                 --frames "$FRAME" --limit 5400 --deadline "$DL" --json "$D/procs_P${P}_$i.json" > "$D/procs_P${P}_$i.log" 2>&1 &
+              pids+=($!)
+            done
+            for p in "${pids[@]}"; do wait "$p" || echo "P=$P: a process exited $?"; done
+            wall=$(awk -v s="$start" -v e="$(date +%s.%N)" 'BEGIN{printf "%.1f", e-s}')
+            kill "$VM" 2>/dev/null || true
+            # CPU busy % (100 - idle) while the processes ran, vmstat's own samples after the first line
+            busy=$(awk 'NR>3 && NF>=15 {n++; b+=100-$15} END{if(n) printf "%.0f", b/n; else print "?"}' "$D/vmstat_P$P.txt")
+            echo "P=$P wall_s=$wall cpu_busy_pct=$busy" | tee -a "$D/procs.txt"
+          done
+          node -e '
+            const fs = require("fs"), D = "qc/bench", r = [];
+            for (const P of [1, 2, 4]) { const s = [];
+              for (let i = 1; i <= P; i++) { try { const j = JSON.parse(fs.readFileSync(`${D}/procs_P${P}_${i}.json`)); const f = j.frames[0];
+                s.push(f.status === "ok" ? f.s : null); } catch { s.push(null); } }
+              r.push({ P, s }); }
+            const one = r[0].s[0];
+            for (const x of r) { const ok = x.s.filter(v => v != null), m = ok.reduce((a, b) => a + b, 0) / (ok.length || 1);
+              console.log(`P=${x.P}: frame s per process ${x.s.map(v => v == null ? "failed" : v.toFixed(1)).join(", ")}; ` +
+                `throughput gain vs P=1 = P x t1 / mean tP = ${ok.length === x.P && one ? (x.P * one / m).toFixed(2) : "-"}`); }
+          ' | tee -a "$D/procs.txt"
+          { echo "### ${{ matrix.film }}: Chrome processes per runner (frame $FRAME, FULL final)"; echo '```'; cat "$D/procs.txt"; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, WebGL backends (SwiftShader, lavapipe, llvmpipe) on the same FULL final frame
+        # run 49144889716: every Mesa flag set gave no WebGL context and the bench waited 1 h on each; so first a
+        # seconds-long probe of several flag sets (headless and a windowed Chrome on Xvfb), then the frame is timed
+        # only on a flag set whose renderer really is Mesa, cut at 20 min
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'backends'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          FRAME: ${{ matrix.film == 'golden-spike' && '211' || '0' }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri xvfb > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)
+          echo "lavapipe ICD: ${LVP:-none}; mesa: $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers 2>/dev/null)" | tee "$D/backends.txt"
+          G=/usr/bin/google-chrome
+          NS="--no-sandbox --disable-gpu-sandbox"
+          VKF="--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan"
+          export LP_NUM_THREADS="$(nproc)"
+          XV=(xvfb-run -a -s "-screen 0 1280x2000x24")
+          # name | headful (1/0) | chrome args | extra env
+          RECIPES=(
+            "h_vk|0|$NS $VKF|VK_ICD_FILENAMES=$LVP"
+            "h_vk_nosurface|0|$NS $VKF --disable-vulkan-surface|VK_ICD_FILENAMES=$LVP"
+            "h_gl_egl|0|$NS --use-gl=angle --use-angle=gl-egl|EGL_PLATFORM=surfaceless"
+            "h_gl|0|$NS --use-gl=angle --use-angle=gl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_gl|1|$NS --ozone-platform=x11 --use-gl=angle --use-angle=gl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_gl_egl|1|$NS --ozone-platform=x11 --use-gl=angle --use-angle=gl-egl|LIBGL_ALWAYS_SOFTWARE=1"
+            "x_vk|1|$NS --ozone-platform=x11 $VKF|VK_ICD_FILENAMES=$LVP"
+          )
+          GL=""; VK=""
+          for r in "${RECIPES[@]}"; do
+            IFS='|' read -r n hf args ev <<< "$r"
+            pre=(); hflag=""; [ "$hf" = 1 ] && { pre=("${XV[@]}"); hflag="--headful"; }
+            env $ev CHROME_PATH="$G" timeout --signal=KILL 120 "${pre[@]}" node "$B" --probe --stage "$n" $hflag \
+              --chrome-args "$args" --json "$D/probe_$n.json" > "$D/probe_$n.log" 2>&1
+            rend=$(jq -r '.renderer // "none"' "$D/probe_$n.json" 2>/dev/null || echo "none")
+            echo "probe $n (headful $hf): $rend" | tee -a "$D/backends.txt"
+            grep -m3 -E 'ERROR|FATAL|WARNING:.*(gpu|angle|vulkan|egl)' "$D/probe_$n.log" | cut -c1-240 | sed 's/^/    /' >> "$D/backends.txt" || true
+            if echo "$rend" | grep -qi llvmpipe; then
+              if echo "$rend" | grep -qi vulkan; then [ -z "$VK" ] && VK="$r"; else [ -z "$GL" ] && GL="$r"; fi
+            fi
+          done
+          time_frame() {   # name, headful, chrome path, chrome args, renderer regex, extra env
+            local n=$1 hf=$2 cp=$3 args=$4 re=$5 ev=$6; local pre=() hflag=""
+            [ "$hf" = 1 ] && { pre=("${XV[@]}"); hflag="--headful"; }
+            env $ev CHROME_PATH="$cp" timeout --signal=KILL $(( DL - $(date +%s) + 120 )) "${pre[@]}" node "$B" "$PAGE" $hflag \
+              --stage "backend_$n" --q "$FINAL_Q" --frames "$FRAME" --chrome-args "$args" --require-renderer "$re" \
+              --save "$D/frames_$n" --limit 1200 --deadline "$DL" --json "$D/backend_$n.json" 2>&1 | tail -3 | tee -a "$D/backends.txt"
+          }
+          time_frame swiftshader 0 "$CHROME_PATH" "" swiftshader ""
+          for pick in "$GL" "$VK"; do
+            [ -z "$pick" ] && continue
+            IFS='|' read -r n hf args ev <<< "$pick"
+            time_frame "$n" "$hf" "$G" "$args" llvmpipe "$ev"
+          done
+          [ -z "$GL$VK" ] && echo "no flag set gave a Mesa (llvmpipe/lavapipe) WebGL context: nothing timed" | tee -a "$D/backends.txt"
+          REF=$(ls "$D"/frames_swiftshader/*.jpg 2>/dev/null | head -1)
+          for f in "$D"/frames_*/*.jpg; do
+            s=$(sha256sum "$f" | cut -c1-16)
+            q=$( [ -n "$REF" ] && ffmpeg -hide_banner -loglevel info -i "$REF" -i "$f" -lavfi ssim -f null - 2>&1 | grep -o 'All:[0-9.]*' )
+            echo "$f sha256 $s ssim_vs_swiftshader ${q:-?}" | tee -a "$D/backends.txt"
+          done
+          { echo "### ${{ matrix.film }}: WebGL backends (frame $FRAME, FULL final)"; echo '```'; cat "$D/backends.txt"; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, SwiftShader vs lavapipe (paired, same runner)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'lavapipe'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+          FILM: ${{ matrix.film }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          # light, mean, mean+1, mean+2, heavy: the frames of full run 49128964422 (count.json picks)
+          case "$FILM" in
+            demo) L=0; M=69; H=138 ;; town-square) L=0; M=139; H=238 ;;
+            golden-spike) L=0; M=211; H=123 ;; train-robbery) L=0; M=777; H=296 ;;
+          esac
+          FR="$L,$M,$((M + 1)),$((M + 2)),$H"
+          LVA="--no-sandbox --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface"
+          G=/usr/bin/google-chrome
+          ss()  { timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$@" --deadline "$DL" 2>&1 | tail -8 | tee -a "$D/lavapipe.txt"; }
+          lvp() { env VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)" CHROME_PATH="$G" \
+                    timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$@" --chrome-args "$LVA" \
+                    --require-renderer llvmpipe --deadline "$DL" 2>&1 | tail -8 | tee -a "$D/lavapipe.txt"; }
+          {
+            echo "film $FILM, frames $FR; mesa $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers); $(google-chrome --version)"
+            echo "cpu: $(lscpu | sed -n 's/^Model name: *//p')"
+          } | tee "$D/lavapipe.txt"
+          lvp "$PAGE" --stage lvp_final --q "$FINAL_Q" --frames "$FR" --limit 3600 --save "$D/frames_lvp" --json "$D/lvp_final.json"
+          lvp "$PAGE" --stage lvp_rough --q "s=.6&sm=2048" --frames "$M" --limit 1800 --json "$D/lvp_rough.json"
+          lvp "$PAGE" --stage lvp_mid --q "s=1" --frames "$M" --limit 1800 --json "$D/lvp_mid.json"
+          ss "$PAGE" --stage ss_rough --q "s=.6&sm=2048" --frames "$M" --limit 1800 --json "$D/ss_rough.json"
+          ss "$PAGE" --stage ss_mid --q "s=1" --frames "$M" --limit 1800 --json "$D/ss_mid.json"
+          ss "$PAGE" --stage ss_final --q "$FINAL_Q" --frames "$FR" --limit 3600 --save "$D/frames_ss" --json "$D/ss_final.json"
+          # the same town-square frame on lavapipe in every job: the picture must not depend on the runner's CPU
+          if [ "$FILM" != town-square ]; then node tools/new-episode.mjs town-square --example town-square > /dev/null; fi
+          lvp episodes/town-square/index.html --stage lvp_town0 --q "$FINAL_Q" --frames 0 --limit 1800 --save "$D/frames_lvp_town0" \
+            --json "$D/lvp_town0.json"
+          for f in "$D"/frames_lvp/*.jpg; do
+            r="$D/frames_ss/$(basename "$f")"; s=$(sha256sum "$f" | cut -c1-16)
+            q=$( [ -f "$r" ] && ffmpeg -hide_banner -loglevel info -i "$r" -i "$f" -lavfi ssim -f null - 2>&1 | grep -o 'All:[0-9.]*' )
+            echo "$(basename "$f") lavapipe sha256 $s ssim_vs_swiftshader ${q:-?}" | tee -a "$D/lavapipe.txt"
+          done
+          echo "town-square frame 0 on lavapipe: sha256 $(sha256sum "$D"/frames_lvp_town0/*.jpg | cut -c1-16) (run 49171659109: 566d309ef1948c63)" \
+            | tee -a "$D/lavapipe.txt"
+          { echo "### $FILM: SwiftShader vs lavapipe"; echo '```'; cat "$D/lavapipe.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Bench, lavapipe across runner CPUs (golden-spike sky)
+        if: steps.ep.outcome == 'success' && env.BENCH_MODE == 'crosscpu'
+        working-directory: sz/ws
+        env:
+          PAGE: ${{ steps.ep.outputs.page }}
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq mesa-vulkan-drivers > /dev/null
+          B=../ours/ci/runner_bench.mjs; D=qc/bench; mkdir -p "$D"
+          DL=$(( JOB_START + (JOB_MIN - 13) * 60 ))
+          LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          LVA="--no-sandbox --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface"
+          {
+            echo "rep ${{ matrix.rep }}; mesa $(dpkg-query -W -f='${Version}' mesa-vulkan-drivers); $(google-chrome --version)"
+            echo "cpu: $(lscpu | sed -n 's/^Model name: *//p'); flags: $(grep -o -w -E 'avx512f|avx512_bf16|avx512_fp16|amx_tile|avx2|fma' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+          } | tee "$D/crosscpu.txt"
+          env VK_ICD_FILENAMES="$LVP" LP_NUM_THREADS="$(nproc)" CHROME_PATH=/usr/bin/google-chrome \
+            timeout --signal=KILL $(( DL - $(date +%s) + 120 )) node "$B" "$PAGE" --stage lvp_cpu --q "$FINAL_Q" --frames 0,211 \
+            --limit 1800 --save "$D/frames_lvp" --json "$D/lvp_cpu.json" --chrome-args "$LVA" --require-renderer llvmpipe \
+            --deadline "$DL" 2>&1 | tail -6 | tee -a "$D/crosscpu.txt"
+          for f in "$D"/frames_lvp/*.jpg; do echo "$(basename "$f") lavapipe sha256 $(sha256sum "$f" | cut -c1-16)"; done \
+            | tee -a "$D/crosscpu.txt"
+          { echo "### golden-spike rep ${{ matrix.rep }}: lavapipe by CPU"; echo '```'; cat "$D/crosscpu.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Summary
+        if: always() && steps.ep.outcome == 'success' && (env.BENCH_MODE == 'smoke' || env.BENCH_MODE == 'full')
+        working-directory: sz/ws
+        run: |
+          pkill -f -- '--enable-unsafe-swiftshader' || true
+          { echo "### ${{ matrix.film }}: s/frame"; node ../ours/ci/runner_bench.mjs --summary qc/bench/*.json; } \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.ep.outcome == 'success'
+        with:
+          name: sz-runner-bench-${{ matrix.film }}-${{ matrix.rep }}-${{ github.run_id }}
+          path: sz/ws/qc/bench/
+          retention-days: 30

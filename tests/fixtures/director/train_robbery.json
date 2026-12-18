@@ -1,0 +1,1573 @@
+{
+ "about": "train_robbery.json (BAD: every judge must reject it, with named fixes): the 2026-12-13 one-off as it is in sz/ws/episodes/train-robbery\n  rows = sz_rules story + voice (run 2026-12-14 on the episode) + animatic, sound, final, publish (the 2026-12-13 run, proof logs; the\n  'staging + proofs' row carries the 2026-12-14 stagecheck line); stagecheck = 2026-12-14 run with the hand rules (round sacks, hand-jump);\n  needs = what lines.json declares (nothing); years = what the story names (1963); modules = what film.js imports (props/express.js).",
+ "step": "final",
+ "round": 0,
+ "done_steps": [],
+ "rules": [
+  {
+   "stage": "story",
+   "rule": "lines.json",
+   "ok": true,
+   "detail": "14 lines",
+   "evidence": "lines.json"
+  },
+  {
+   "stage": "story",
+   "rule": "design.md",
+   "ok": false,
+   "detail": "video design before the script (sz-story step 2)",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "first words",
+   "ok": false,
+   "detail": "\"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "no years in voice",
+   "ok": false,
+   "detail": "years in the voice text: ['1963']",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "no tags in voice",
+   "ok": true,
+   "detail": "no [delivery tags] anywhere in the voice text",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "every line shows",
+   "ok": false,
+   "detail": "lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+   "evidence": ""
+  },
+  {
+   "stage": "story",
+   "rule": "plant and payoff",
+   "ok": false,
+   "detail": "plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "timeline.json",
+   "ok": true,
+   "detail": "134 words",
+   "evidence": "timeline.json"
+  },
+  {
+   "stage": "voice",
+   "rule": "timeline = script",
+   "ok": true,
+   "detail": "word sequence of timeline.json equals lines.json",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "pace",
+   "ok": false,
+   "detail": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "transcript check",
+   "ok": false,
+   "detail": "not run: sz_rules.py <ep> transcribe",
+   "evidence": "audio/transcript_check.json"
+  },
+  {
+   "stage": "voice",
+   "rule": "plant in first third",
+   "ok": false,
+   "detail": "no plant line in the timeline",
+   "evidence": ""
+  },
+  {
+   "stage": "voice",
+   "rule": "payoff tail",
+   "ok": false,
+   "detail": "no payoff line in the timeline",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "seats via sitOn",
+   "ok": false,
+   "detail": "1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "staging + proofs",
+   "ok": false,
+   "detail": "STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+   "evidence": "qc/train-robbery/stagecheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "one continuous camera",
+   "ok": false,
+   "detail": "5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "framecheck",
+   "ok": false,
+   "detail": "framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+   "evidence": "{ name, head: hero.J.head (world), feet: pos, key: true while this c  [qc/train-robbery/framecheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "camcheck",
+   "ok": true,
+   "detail": "pass",
+   "evidence": "qc/train-robbery/camcheck.log"
+  },
+  {
+   "stage": "animatic",
+   "rule": "holes",
+   "ok": true,
+   "detail": "no see-through at the key stills",
+   "evidence": "qc/train-robbery/holes"
+  },
+  {
+   "stage": "animatic",
+   "rule": "lookcheck",
+   "ok": false,
+   "detail": "no style anchor or no key stills (look stage first)",
+   "evidence": ""
+  },
+  {
+   "stage": "animatic",
+   "rule": "grid stills",
+   "ok": true,
+   "detail": "3x3 grid drawn on the key stills for the checker",
+   "evidence": "qc/train-robbery/key"
+  },
+  {
+   "stage": "animatic",
+   "rule": "independent checker",
+   "ok": false,
+   "detail": "not run: sz_rules.py <ep> review --for animatic",
+   "evidence": "qc/train-robbery/checker_animatic.json"
+  },
+  {
+   "stage": "sound",
+   "rule": "music plan",
+   "ok": false,
+   "detail": "track None: music cut to the story, not a generic loop",
+   "evidence": "audio/music_plan.json"
+  },
+  {
+   "stage": "sound",
+   "rule": "mix loudness",
+   "ok": false,
+   "detail": "-14.0 LUFS (target -14.0±0.5), true peak -1.0 (≤ -2.0)",
+   "evidence": "audio/mix.wav"
+  },
+  {
+   "stage": "sound",
+   "rule": "cue density",
+   "ok": false,
+   "detail": "49 cues in 38.5 s (1.27/s, target ≥ 0.8); 2 in the first 5 s",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "final.mp4",
+   "ok": true,
+   "detail": "out/final.mp4",
+   "evidence": "out/final.mp4"
+  },
+  {
+   "stage": "final",
+   "rule": "hook unchanged",
+   "ok": false,
+   "detail": "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "format",
+   "ok": true,
+   "detail": "1080x1920 30/1 h264+aac",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "loudness",
+   "ok": false,
+   "detail": "-14.0 LUFS, TP -1.1",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "dark stretches",
+   "ok": true,
+   "detail": "none",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "single-frame glitches",
+   "ok": true,
+   "detail": "none",
+   "evidence": ""
+  },
+  {
+   "stage": "final",
+   "rule": "independent checker",
+   "ok": false,
+   "detail": "not run: sz_rules.py <ep> review --for final",
+   "evidence": "qc/train-copy/checker_final.json"
+  },
+  {
+   "stage": "publish",
+   "rule": "thumbnail",
+   "ok": false,
+   "detail": "no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+   "evidence": ""
+  },
+  {
+   "stage": "publish",
+   "rule": "UPLOAD.md",
+   "ok": false,
+   "detail": "title '' (0 ch), 0 hashtags, placeholders left:",
+   "evidence": "]  [UPLOAD.md"
+  },
+  {
+   "stage": "publish",
+   "rule": "bot meta.json",
+   "ok": true,
+   "detail": "meta.json title/description/hashtags = UPLOAD.md winner (the bot's Post uses meta.json)",
+   "evidence": "meta.json"
+  }
+ ],
+ "stagecheck": {
+  "findings": [
+   {
+    "rule": "plant-late",
+    "t": 0,
+    "who": "lines.json",
+    "msg": "no \"plant\": { line, object } in lines.json: the twist must be planted as an object in the first third"
+   },
+   {
+    "rule": "no-proof",
+    "t": 0.15,
+    "who": "l1",
+    "msg": "\"In 1963, a gang stopped a mail train with a glove and a battery.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on thes"
+   },
+   {
+    "rule": "no-proof",
+    "t": 4.63,
+    "who": "l2",
+    "msg": "\"The glove hid the green signal. The battery lit the red one.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these wo"
+   },
+   {
+    "rule": "self-moving",
+    "t": 4.9,
+    "who": "glove (in signal)",
+    "msg": "moves 25272.6 m/s with no hand on it (nearest hand 0.85 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (4.90–5.30 s)"
+   },
+   {
+    "rule": "teleport",
+    "t": 4.9,
+    "who": "signal",
+    "msg": "jumps 1263.66 m in one frame step (neighbours move 0.06 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "teleport",
+    "t": 4.9,
+    "who": "glove (in signal)",
+    "msg": "jumps 2527.26 m in one frame step (neighbours move 0.15 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "floating",
+    "t": 5.4,
+    "who": "glove (in signal)",
+    "msg": "rests 1.75 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (5.40–7.70 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 7.75,
+    "who": "l3",
+    "msg": "\"At three in the morning, the driver braked.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "same-place-cut",
+    "t": 7.75,
+    "who": "camera",
+    "msg": "hard cut inside one place and time (\"reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)\"): do it as one continuous camera move (an arc, a pan with a brak"
+   },
+   {
+    "rule": "reveal",
+    "t": 7.8,
+    "who": "gang_gent_flatcap",
+    "msg": "is at this place from 0.00 s but is first seen at 7.80 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs"
+   },
+   {
+    "rule": "reveal",
+    "t": 7.8,
+    "who": "gang_worker_small",
+    "msg": "is at this place from 0.00 s but is first seen at 7.80 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs"
+   },
+   {
+    "rule": "no-proof",
+    "t": 9.87,
+    "who": "l4",
+    "msg": "\"Inside were more than a hundred sacks of banknotes.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "same-place-cut",
+    "t": 9.87,
+    "who": "camera",
+    "msg": "hard cut inside one place and time (\"from the signal to the mail coach 40 m back along the stopped train\"): do it as one continuous camera move (an arc, a pan with a brake, a push past a foreground) —"
+   },
+   {
+    "rule": "cut-pop",
+    "t": 9.9,
+    "who": "gang_driver_green",
+    "msg": "figure appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side"
+   },
+   {
+    "rule": "cut-pop",
+    "t": 9.9,
+    "who": "sack",
+    "msg": "object appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side"
+   },
+   {
+    "rule": "cut-pop",
+    "t": 9.9,
+    "who": "sack",
+    "msg": "object appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side"
+   },
+   {
+    "rule": "cut-pop",
+    "t": 9.9,
+    "who": "sack",
+    "msg": "object appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side"
+   },
+   {
+    "rule": "cut-pop",
+    "t": 9.9,
+    "who": "sack",
+    "msg": "object appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side"
+   },
+   {
+    "rule": "reveal",
+    "t": 9.9,
+    "who": "gang_driver_green",
+    "msg": "is at this place from 0.00 s but is first seen at 9.90 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs"
+   },
+   {
+    "rule": "self-moving",
+    "t": 10,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.37 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (10.00–10.10 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 10.2,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 12 cm inside, gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 10.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (10.50–10.50 s)"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 10.5,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "pop",
+    "t": 10.5,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "teleport",
+    "t": 10.5,
+    "who": "sack",
+    "msg": "jumps 0.58 m in one frame step (neighbours move 0.08 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "through",
+    "t": 10.5,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (10.50–10.50 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 10.6,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.37 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (10.60–10.70 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 10.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (10.70–10.70 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 10.8,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 10 cm inside, gang_worker_big R 8 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 10.9,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_driver_stache L 5 cm inside, gang_driver_stache R 1 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 14 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.00–11.10 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 22 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.20–11.20 s)"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 11.2,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "pop",
+    "t": 11.2,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "through",
+    "t": 11.2,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (11.20–11.20 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 11.3,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.42 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (11.30–11.30 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.40–11.40 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.40–11.40 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 11.5,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 10 cm inside, gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.60–11.70 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 11.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (11.80–11.80 s)"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 11.8,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "pop",
+    "t": 11.8,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "through",
+    "t": 11.8,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (11.80–11.80 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 11.9,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.43 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (11.90–12.00 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.00–12.00 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.00–12.00 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 12.1,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 9 cm inside, gang_worker_big R 9 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') o"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 12.2,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_driver_stache L 8 cm inside, gang_driver_stache R 4 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.20–12.20 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.20–12.20 "
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 12.2,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_small L, gang_worker_small R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.40–12.40 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 20 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.40–12.40 s)"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "pop",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "teleport",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "jumps 0.59 m in one frame step (neighbours move 0.14 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "through",
+    "t": 12.4,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (12.40–12.40 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 12.41,
+    "who": "l5",
+    "msg": "\"Two point six million pounds, passed up the bank in a human chain.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on th"
+   },
+   {
+    "rule": "self-moving",
+    "t": 12.5,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.40 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (12.50–12.60 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.60–12.60 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.60–12.60 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 16 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.60–12.60 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 12.7,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 8 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_green R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.80–12.80 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 20 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.80–12.80 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 18 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.80–12.80 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 12.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (12.80–12.80 "
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 12.8,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_small L, gang_worker_small R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 14 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.00–13.00 "
+   },
+   {
+    "rule": "pop",
+    "t": 13,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "teleport",
+    "t": 13,
+    "who": "sack",
+    "msg": "jumps 0.58 m in one frame step (neighbours move 0.11 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "through",
+    "t": 13,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (13.00–13.00 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 13.1,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 10 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides')"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 13.1,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.20–13.20 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 15 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.20–13.20 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 13.3,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 9 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_small L 6 cm inside, gang_worker_small R 5 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_driver_stache L 7 cm inside, gang_driver_stache R 3 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_green R 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.40–13.40 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 20 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.40–13.40 s"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_small L, gang_worker_small R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap L, gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "self-moving",
+    "t": 13.4,
+    "who": "sack",
+    "msg": "moves 2.9 m/s with no hand on it (nearest hand 0.48 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (13.40–13.50 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.50–13.50 s"
+   },
+   {
+    "rule": "pop",
+    "t": 13.5,
+    "who": "sack",
+    "msg": "object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.60–13.60 "
+   },
+   {
+    "rule": "pop",
+    "t": 13.6,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "teleport",
+    "t": 13.6,
+    "who": "sack",
+    "msg": "jumps 0.58 m in one frame step (neighbours move 0.08 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "through",
+    "t": 13.6,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (13.60–13.60 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 13.7,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 10 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides')"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 13.7,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "self-moving",
+    "t": 13.7,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.37 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (13.70–13.70 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 13.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (13.80–13.80 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_small L 6 cm inside, gang_worker_small R 4 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_driver_stache L 6 cm inside, gang_driver_stache R 3 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 5 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_green R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.00–14.00 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 22 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.00–14.00 s"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 14,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_small L, gang_worker_small R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 14,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap L, gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "self-moving",
+    "t": 14,
+    "who": "sack",
+    "msg": "moves 2.9 m/s with no hand on it (nearest hand 0.49 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (14.00–14.20 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 15 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.10–14.10 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.10–14.20 "
+   },
+   {
+    "rule": "pop",
+    "t": 14.2,
+    "who": "sack",
+    "msg": "object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "pop",
+    "t": 14.3,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "pop",
+    "t": 14.3,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "through",
+    "t": 14.3,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (14.30–14.30 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14.4,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 11 cm inside, gang_worker_big R 14 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides')"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 14.4,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "self-moving",
+    "t": 14.4,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.56 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (14.40–14.50 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.50–14.50 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 22 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.50–14.50 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.50–14.50 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14.6,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 4 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle',"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 14.6,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_driver_green L, gang_driver_green R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.70–14.70 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 14.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 16 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (14.70–14.70 "
+   },
+   {
+    "rule": "self-moving",
+    "t": 14.7,
+    "who": "sack",
+    "msg": "moves 2.7 m/s with no hand on it (nearest hand 0.51 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (14.70–14.80 s)"
+   },
+   {
+    "rule": "pop",
+    "t": 14.8,
+    "who": "sack",
+    "msg": "object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 14.9,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_gent_flatcap L 10 cm inside, gang_gent_flatcap R 18 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 14.9,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap L, gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "pop",
+    "t": 14.9,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "through",
+    "t": 14.9,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (14.90–14.90 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 15,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 15 cm inside, gang_worker_big R 20 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides')"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 15,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib"
+   },
+   {
+    "rule": "self-moving",
+    "t": 15,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.54 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (15.00–15.10 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 19 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.10–15.10 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 20 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.10–15.10 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache L 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.10–15.10 "
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 15.2,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 3 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle',"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.3,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 18 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.30–15.30 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.3,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.30–15.30 s"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 15.3,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_small L, gang_worker_small R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "self-moving",
+    "t": 15.3,
+    "who": "sack",
+    "msg": "moves 2.7 m/s with no hand on it (nearest hand 0.52 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (15.30–15.40 s)"
+   },
+   {
+    "rule": "pop",
+    "t": 15.4,
+    "who": "sack",
+    "msg": "object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 15.5,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_gent_flatcap L 12 cm inside, gang_gent_flatcap R 19 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sid"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 15.5,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap L, gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand "
+   },
+   {
+    "rule": "pop",
+    "t": 15.5,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "pop",
+    "t": 15.5,
+    "who": "sack",
+    "msg": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first"
+   },
+   {
+    "rule": "through",
+    "t": 15.5,
+    "who": "sack",
+    "msg": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (15.50–15.50 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 15.6,
+    "who": "sack",
+    "msg": "moves 0.4 m/s with no hand on it (nearest hand 0.47 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (15.60–15.70 s)"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 15.7,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big L 12 cm inside, gang_worker_big R 9 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_green R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.70–15.70 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 15.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_small L 18 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (15.70–15.70 s"
+   },
+   {
+    "rule": "no-proof",
+    "t": 15.85,
+    "who": "l6",
+    "msg": "\"Then the gang vanished to a lonely farm, twenty seven miles away.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on the"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 16,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle',"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 16,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_driver_stache R 20 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'hand"
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 16,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_gent_flatcap R 20 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handl"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 16,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track),"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 16,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_driver_stache R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js trac"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 16,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track"
+   },
+   {
+    "rule": "teleport",
+    "t": 16,
+    "who": "sack",
+    "msg": "jumps 3614.48 m in one frame step (neighbours move 0.16 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "teleport",
+    "t": 16,
+    "who": "sack",
+    "msg": "jumps 3616.64 m in one frame step (neighbours move 0.00 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "teleport",
+    "t": 16,
+    "who": "sack",
+    "msg": "jumps 3618.72 m in one frame step (neighbours move 0.00 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 16.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (16.20–16.20 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 16.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (16.40–16.40 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 17,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (17.00–17.00 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 17.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 14 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (17.10–17.10 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 17.3,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 15 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (17.30–17.30 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 17.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (17.50–17.50 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 17.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 14 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (17.50–17.50 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.2,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 13 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.20–18.20 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.4,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 15 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.40–18.40 "
+   },
+   {
+    "rule": "hand-in-prop",
+    "t": 18.5,
+    "who": "sack",
+    "msg": "has a hand inside it (gang_gent_flatcap R 3 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.5,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 16 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.50–18.50 s"
+   },
+   {
+    "rule": "hidden-hand",
+    "t": 18.5,
+    "who": "sack",
+    "msg": "is held off the ground by a hand the viewer cannot see (gang_gent_flatcap R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.6,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_driver_stache R 14 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.60–18.60 "
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.7,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.70–18.70 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.8,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_worker_big R 12 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.80–18.80 s)"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 18.9,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 17 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (18.90–18.90 s"
+   },
+   {
+    "rule": "hand-jump",
+    "t": 19.1,
+    "who": "sack",
+    "msg": "is held by a hand that jumps across it in one frame (gang_gent_flatcap R 15 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (19.10–19.10 s"
+   },
+   {
+    "rule": "through",
+    "t": 19.2,
+    "who": "sack",
+    "msg": "passes through solid geometry (ends inside Mesh barn): bring it out through an open door or opening (19.20–19.20 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 19.28,
+    "who": "l7",
+    "msg": "\"For days they hid, and waited, and got bored.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "sit-on-air",
+    "t": 19.3,
+    "who": "gang_gent_flatcap",
+    "msg": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (19.30–23.60 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 21.97,
+    "who": "l8",
+    "msg": "\"So they played a board game. With the stolen cash.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #56",
+    "msg": "moves 3.3 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.30 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #57",
+    "msg": "moves 2.7 m/s with no hand on it (nearest hand 0.56 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–23.60 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #58",
+    "msg": "moves 2.5 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.10 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #59",
+    "msg": "moves 2.0 m/s with no hand on it (nearest hand 0.57 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–23.90 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #60",
+    "msg": "moves 1.6 m/s with no hand on it (nearest hand 0.57 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.40 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #61",
+    "msg": "moves 1.6 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.50 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #62",
+    "msg": "moves 1.3 m/s with no hand on it (nearest hand 0.57 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.10 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #63",
+    "msg": "moves 1.6 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–23.90 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #64",
+    "msg": "moves 1.7 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.10 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #65",
+    "msg": "moves 2.1 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–23.60 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #66",
+    "msg": "moves 2.4 m/s with no hand on it (nearest hand 0.58 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.40 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.5,
+    "who": "Mesh #67",
+    "msg": "moves 2.9 m/s with no hand on it (nearest hand 0.59 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.50–24.00 s)"
+   },
+   {
+    "rule": "through",
+    "t": 23.5,
+    "who": "Mesh #56",
+    "msg": "passes through solid geometry (crosses Mesh boardGame): bring it out through an open door or opening (23.50–23.50 s)"
+   },
+   {
+    "rule": "through",
+    "t": 23.5,
+    "who": "Mesh #57",
+    "msg": "passes through solid geometry (crosses Mesh boardGame): bring it out through an open door or opening (23.50–23.50 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 23.8,
+    "who": "Mesh #65",
+    "msg": "moves 0.9 m/s with no hand on it (nearest hand 0.52 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (23.80–24.10 s)"
+   },
+   {
+    "rule": "sit-on-air",
+    "t": 23.8,
+    "who": "gang_gent_flatcap",
+    "msg": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (23.80–24.00 s)"
+   },
+   {
+    "rule": "self-moving",
+    "t": 24,
+    "who": "Mesh #57",
+    "msg": "moves 0.7 m/s with no hand on it (nearest hand 0.51 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (24.00–24.20 s)"
+   },
+   {
+    "rule": "sit-on-air",
+    "t": 24.2,
+    "who": "gang_gent_flatcap",
+    "msg": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (24.20–24.60 s)"
+   },
+   {
+    "rule": "hand-gap",
+    "t": 24.3,
+    "who": "Mesh #57",
+    "msg": "is carried by a hand 17 cm away from it: the hand must rest on it (≤ 4.5 cm palm centre to surface) (24.30–24.40 s)"
+   },
+   {
+    "rule": "through",
+    "t": 24.3,
+    "who": "Mesh #56",
+    "msg": "passes through solid geometry (crosses boardGame boardGame): bring it out through an open door or opening (24.30–24.40 s)"
+   },
+   {
+    "rule": "through",
+    "t": 24.5,
+    "who": "Mesh #60",
+    "msg": "passes through solid geometry (crosses boardGame boardGame): bring it out through an open door or opening (24.50–24.50 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 24.64,
+    "who": "l9",
+    "msg": "\"When they fled, they wiped the farm clean.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "same-place-cut",
+    "t": 24.64,
+    "who": "camera",
+    "msg": "hard cut inside one place and time (\"reverse angle on \"When they fled\": from the table to the doors they run out of\"): do it as one continuous camera move (an arc, a pan with a brake, a push past a fo"
+   },
+   {
+    "rule": "reveal",
+    "t": 24.9,
+    "who": "gang_driver_stache",
+    "msg": "is at this place from 19.30 s but is first seen at 24.90 s, standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the first 1.5 s of t"
+   },
+   {
+    "rule": "teleport",
+    "t": 25.3,
+    "who": "gang_worker_small",
+    "msg": "jumps 1.65 m in one frame step (neighbours move 0.00 m): carry or walk it there, never set a new position"
+   },
+   {
+    "rule": "through",
+    "t": 25.3,
+    "who": "gang_worker_small",
+    "msg": "walks through solid geometry (crosses crateTable crateTable): open the door, use the doorway, go round (25.30–25.30 s)"
+   },
+   {
+    "rule": "no-proof",
+    "t": 26.98,
+    "who": "l10",
+    "msg": "\"Almost.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "no-proof",
+    "t": 27.75,
+    "who": "l11",
+    "msg": "\"On the game board and a ketchup bottle, police found their fingerprints.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame"
+   },
+   {
+    "rule": "no-proof",
+    "t": 31.05,
+    "who": "l12",
+    "msg": "\"Seven of them got thirty years in prison.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "no-proof",
+    "t": 33.11,
+    "who": "l13",
+    "msg": "\"Britain's biggest robbery, undone by a game about money.\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   },
+   {
+    "rule": "no-proof",
+    "t": 36.15,
+    "who": "l14",
+    "msg": "\"Follow Cons and Coins, and at out rich guy!\" names nothing that proves it on screen: add shows: [\"object or figure name\", …] to lines.json and put that thing in the frame on these words"
+   }
+  ],
+  "cuts": [
+   {
+    "t": 7.747,
+    "why": "reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)",
+    "skip": false,
+    "samePlace": true
+   },
+   {
+    "t": 9.867,
+    "why": "from the signal to the mail coach 40 m back along the stopped train",
+    "skip": false,
+    "samePlace": true
+   },
+   {
+    "t": 15.851,
+    "why": "the farm hideout 27 miles away, days later (place and time change)",
+    "skip": true,
+    "samePlace": false
+   },
+   {
+    "t": 19.284,
+    "why": "inside the barn on \"For days they hid\": time passes (days), the gang is already sitting",
+    "skip": true,
+    "samePlace": false
+   },
+   {
+    "t": 24.643,
+    "why": "reverse angle on \"When they fled\": from the table to the doors they run out of",
+    "skip": false,
+    "samePlace": true
+   }
+  ]
+ },
+ "needs": null,
+ "modules": [
+  "heist",
+  "hill_line",
+  "hill_dress",
+  "hill_meadow",
+  "express",
+  "lantern",
+  "barn",
+  "hill_valley",
+  "depot_kit",
+  "hill_signs",
+  "hill_station",
+  "loco",
+  "cab",
+  "fort_layout",
+  "fort_tunnel",
+  "fort_stone",
+  "vault_door",
+  "cellar_dress",
+  "fort_light",
+  "guard_post",
+  "old_key"
+ ],
+ "direct": [
+  "heist",
+  "hill_line",
+  "hill_dress",
+  "hill_meadow",
+  "express",
+  "lantern",
+  "barn"
+ ],
+ "years": [
+  1963
+ ]
+}

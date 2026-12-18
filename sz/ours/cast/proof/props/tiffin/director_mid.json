@@ -1,0 +1,73 @@
+{
+ "id": "tiffin",
+ "stage": "mid",
+ "round": 5,
+ "sha": "b6641e645aeb2891",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b1ff375774d6a9cd",
+  "sight": "6369",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as an Indian three-tier steel tiffin. It has three stacked tiers with rim ridges, a shallow domed lid with a knob, side clamps at the lid line, two side rods running to a base frame, and an arched carrying bail. In the three rough views no part floats, passes through another or shows a hole. Note only: seen from above at 2.1 s the lid's white rim and grey centre can read as an open pot. That is polish and not blocking.",
+   "2": "Yes. The tiffin is about 2.3 fist-widths wide and about 2 fist-heights tall in the figure's hand. That reads as a little over real size and matches the 1.4x in the facts. The grey metal sits fine in the pack's warm light and outlines.",
+   "3": "Yes. The strip shows the take at 1.1 s from the box, the carry at 2.1 s with the tiffin hanging clear of the legs, the set-down at 3.0 to 3.7 s over the box top, and the let-go at 4.0 s with the base resting on the box. Nothing passes through the body or the crates. The bail hangs from the fist the way a person carries a bucket-style tiffin."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.1 s",
+    "what": "Seen from above the lid's white rim and grey centre can read as an open top rather than a domed lid.",
+    "fix": "Optional: darken or tint the rim so the lid reads as closed. Do not block on this."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The bail apex goes behind the fist card, so the grip reads as hanging from the hand. The side clamps and rods are sourced in the facts, so they are fine."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "In the carry frame the tin is blown out to near-white by the sun glint, so it reads paler than the grey steel in the rough view. Nothing is wrong with the shape."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail tip touches the fist's lower-right edge instead of passing over or through the grip. At phone size it reads as held."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

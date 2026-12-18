@@ -1,0 +1,57 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "c3c5f29e3c7700f1",
+ "hands_sha": "d2577f31b306a3cc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c3c5f29e3c7700f1+d2577f31b306a3cc",
+  "sight": "3803",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a British railway paraffin hand lamp: cylindrical metal drum, one bull's-eye lens in a brass-coloured bezel, vented chimney with a flat cap, wire bail pivoted on the shoulders, hinged and latched rear door, and filler cap. I see no feature of another type, era or region: no battery, switch or electric part, and no glass globe or wire cage as on an American lantern. The grey paint, brass colour and red lens are not in the facts.",
+   "2": "No floating part, hole or through-penetration that I can see in t0.00 to t3.00. Both bail ends sit on black pivots on the shoulder, and the bezel, door and hinges are attached to the drum. The thin vertical line on the side (t0.00, t1.00) reads as the sheet-metal seam. The surfaces are plain but finished.",
+   "3": "No figure stands beside it in the turntable stills, so metres cannot be read off them. Height to the handle top against drum width in t1.00 looks about 2.5 to 2.6 after allowing for the view from above, close to the 2.4 given by the assumed 0.35 m and 0.146 m. Next to the puppets' mitts in the grip crops it reads as a hand-carried lamp, enlarged as a hero prop.",
+   "4": "Yes. It has clean shading, rounded shoulders and rim edges that catch the light, and a readable silhouette. It is plainer than the style frames' locomotive but does not look like a stack of raw primitives."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00, t2.00",
+    "what": "The red lens looks pale pink and flat, so it could read as a painted disc at phone size.",
+    "fix": "Optional: a deeper red with a stronger highlight on the bull's-eye."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t3.00",
+    "what": "The grey body and brass-coloured bezel and cap are not sourced in the facts.",
+    "fix": "Optional: confirm the livery from a source and mark it [A] until then."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t3.00",
+    "what": "The body is one flat grey with little surface detail, and the thin bail gets faint at small size in the carry views.",
+    "fix": "Optional polish: slight tonal variation and a marginally thicker or darker bail."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 7
+}

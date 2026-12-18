@@ -1,0 +1,938 @@
+{
+ "green_rough_1f2_old.json": [
+  {
+   "doubts": [],
+   "fixes": [],
+   "problems": 0,
+   "skipped": [],
+   "strict": false,
+   "verdict": "pass"
+  },
+  {
+   "answer": {
+    "answers": {},
+    "film_sha": "abc123",
+    "fixes": [],
+    "hands": {
+     "g00": "ok",
+     "g01": "ok",
+     "g02": "ok",
+     "g03": "ok",
+     "g04": "ok",
+     "g05": "ok",
+     "g06": "ok",
+     "g07": "ok",
+     "g08": "ok",
+     "g09": "ok"
+    },
+    "sight": "4321",
+    "verdict": "pass"
+   },
+   "doubts": [],
+   "fixes": [],
+   "judge": "claude",
+   "problems": 0,
+   "skipped": [],
+   "strict": false,
+   "verdict": "pass"
+  },
+  {
+   "answer": {
+    "answers": {},
+    "film_sha": "abc123",
+    "fixes": [],
+    "hands": {
+     "g00": "ok",
+     "g01": "inside",
+     "g02": "ok",
+     "g03": "ok",
+     "g04": "ok",
+     "g05": "ok",
+     "g06": "ok",
+     "g07": "ok",
+     "g08": "ok",
+     "g09": "ok"
+    },
+    "sight": "4321",
+    "verdict": "pass"
+   },
+   "doubts": [],
+   "fixes": [
+    {
+     "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)",
+     "kind": "hands:inside",
+     "what": "grip g01: the hand clips into the prop",
+     "where": "1.0 s parcel (hands change, hero L, hero R)"
+    }
+   ],
+   "judge": "claude",
+   "problems": 0,
+   "skipped": [],
+   "strict": false,
+   "verdict": "fix"
+  }
+ ],
+ "train_robbery.json": [
+  {
+   "doubts": [],
+   "fixes": [
+    {
+     "fix": "build the train the sources name for 1963 (its traction and region too; copy props/express.js (consist, coaches, effects) with a new engine module) and declare it in lines.json \"models\"",
+     "kind": "model:era",
+     "what": "express is a black and crimson American 4-4-0 express with coaches (steam, 1885-1910, US) in a story set in 1963: the wrong train for its time",
+     "where": "film.js module express"
+    },
+    {
+     "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script",
+     "kind": "model:no-needs",
+     "what": "lines.json declares no \"models\" (what each vehicle, machine and building must be: kind, traction, era, region)",
+     "where": "lines.json"
+    },
+    {
+     "fix": "title '' (0 ch), 0 hashtags, placeholders left:",
+     "kind": "rule:UPLOAD.md",
+     "what": "[publish] UPLOAD.md: title '' (0 ch), 0 hashtags, placeholders left:",
+     "where": "]  [UPLOAD.md"
+    },
+    {
+     "fix": "49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "kind": "rule:cue density",
+     "what": "[sound] cue density: 49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "where": "sound"
+    },
+    {
+     "fix": "video design before the script (sz-story step 2)",
+     "kind": "rule:design.md",
+     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "where": "story"
+    },
+    {
+     "fix": "lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "kind": "rule:every line shows",
+     "what": "[story] every line shows: lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "where": "story"
+    },
+    {
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "kind": "rule:first words",
+     "what": "[story] first words: \"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "where": "story"
+    },
+    {
+     "fix": "framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "kind": "rule:framecheck",
+     "what": "[animatic] framecheck: framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "where": "{ name, head: hero.J.head (world), feet: pos, key: true while this c  [qc/train-robbery/framecheck.log"
+    },
+    {
+     "fix": "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "kind": "rule:hook unchanged",
+     "what": "[final] hook unchanged: the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "where": "final"
+    },
+    {
+     "fix": "no style anchor or no key stills (look stage first)",
+     "kind": "rule:lookcheck",
+     "what": "[animatic] lookcheck: no style anchor or no key stills (look stage first)",
+     "where": "animatic"
+    },
+    {
+     "fix": "-14.0 LUFS, TP -1.1",
+     "kind": "rule:loudness",
+     "what": "[final] loudness: -14.0 LUFS, TP -1.1",
+     "where": "final"
+    },
+    {
+     "fix": "-14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "kind": "rule:mix loudness",
+     "what": "[sound] mix loudness: -14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "where": "audio/mix.wav"
+    },
+    {
+     "fix": "track None: music cut to the story, not a generic loop",
+     "kind": "rule:music plan",
+     "what": "[sound] music plan: track None: music cut to the story, not a generic loop",
+     "where": "audio/music_plan.json"
+    },
+    {
+     "fix": "years in the voice text: ['1963']",
+     "kind": "rule:no years in voice",
+     "what": "[story] no years in voice: years in the voice text: ['1963']",
+     "where": "story"
+    },
+    {
+     "fix": "5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "kind": "rule:one continuous camera",
+     "what": "[animatic] one continuous camera: 5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "where": "animatic"
+    },
+    {
+     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "kind": "rule:pace",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "where": "voice"
+    },
+    {
+     "fix": "no payoff line in the timeline",
+     "kind": "rule:payoff tail",
+     "what": "[voice] payoff tail: no payoff line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "kind": "rule:plant and payoff",
+     "what": "[story] plant and payoff: plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "where": "story"
+    },
+    {
+     "fix": "no plant line in the timeline",
+     "kind": "rule:plant in first third",
+     "what": "[voice] plant in first third: no plant line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "kind": "rule:seats via sitOn",
+     "what": "[animatic] seats via sitOn: 1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "where": "animatic"
+    },
+    {
+     "fix": "STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "kind": "rule:staging + proofs",
+     "what": "[animatic] staging + proofs: STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "where": "qc/train-robbery/stagecheck.log"
+    },
+    {
+     "fix": "no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "kind": "rule:thumbnail",
+     "what": "[publish] thumbnail: no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "where": "publish"
+    },
+    {
+     "fix": "not run: sz_rules.py <ep> transcribe",
+     "kind": "rule:transcript check",
+     "what": "[voice] transcript check: not run: sz_rules.py <ep> transcribe",
+     "where": "audio/transcript_check.json"
+    },
+    {
+     "count": 5,
+     "fix": "figure appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side",
+     "kind": "stagecheck:cut-pop",
+     "what": "cut-pop x5",
+     "where": "9.9 s gang_driver_green"
+    },
+    {
+     "count": 1,
+     "fix": "rests 1.75 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (5.40\u20137.70 s)",
+     "kind": "stagecheck:floating",
+     "what": "floating x1",
+     "where": "5.4 s glove (in signal)"
+    },
+    {
+     "count": 1,
+     "fix": "is carried by a hand 17 cm away from it: the hand must rest on it (\u2264 4.5 cm palm centre to surface) (24.30\u201324.40 s)",
+     "kind": "stagecheck:hand-gap",
+     "what": "hand-gap x1",
+     "where": "24.3 s Mesh #57"
+    },
+    {
+     "count": 26,
+     "fix": "has a hand inside it (gang_worker_big L 12 cm inside, gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') ",
+     "kind": "stagecheck:hand-in-prop",
+     "what": "hand-in-prop x26",
+     "where": "10.2 s sack"
+    },
+    {
+     "count": 60,
+     "fix": "is held by a hand that jumps across it in one frame (gang_worker_big R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (10.50\u201310.50 s)",
+     "kind": "stagecheck:hand-jump",
+     "what": "hand-jump x60",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 22,
+     "fix": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib",
+     "kind": "stagecheck:hidden-hand",
+     "what": "hidden-hand x22",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 14,
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a battery.\" names nothing that proves it on screen: add shows: [\"object or figure name\", \u2026] to lines.json and put that thing in the frame on thes",
+     "kind": "stagecheck:no-proof",
+     "what": "no-proof x14",
+     "where": "0.15 s l1"
+    },
+    {
+     "count": 1,
+     "fix": "no \"plant\": { line, object } in lines.json: the twist must be planted as an object in the first third",
+     "kind": "stagecheck:plant-late",
+     "what": "plant-late x1",
+     "where": "0 s lines.json"
+    },
+    {
+     "count": 15,
+     "fix": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
+     "kind": "stagecheck:pop",
+     "what": "pop x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 4,
+     "fix": "is at this place from 0.00 s but is first seen at 7.80 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs",
+     "kind": "stagecheck:reveal",
+     "what": "reveal x4",
+     "where": "7.8 s gang_gent_flatcap"
+    },
+    {
+     "count": 3,
+     "fix": "hard cut inside one place and time (\"reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)\"): do it as one continuous camera move (an arc, a pan with a brak",
+     "kind": "stagecheck:same-place-cut",
+     "what": "same-place-cut x3",
+     "where": "7.75 s camera"
+    },
+    {
+     "count": 28,
+     "fix": "moves 25272.6 m/s with no hand on it (nearest hand 0.85 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (4.90\u20135.30 s)",
+     "kind": "stagecheck:self-moving",
+     "what": "self-moving x28",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 3,
+     "fix": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (19.30\u201323.60 s)",
+     "kind": "stagecheck:sit-on-air",
+     "what": "sit-on-air x3",
+     "where": "19.3 s gang_gent_flatcap"
+    },
+    {
+     "count": 10,
+     "fix": "jumps 2527.26 m in one frame step (neighbours move 0.15 m): carry or walk it there, never set a new position",
+     "kind": "stagecheck:teleport",
+     "what": "teleport x10",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 15,
+     "fix": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (10.50\u201310.50 s)",
+     "kind": "stagecheck:through",
+     "what": "through x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "fix": "go back and walk step 'look' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'look' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'mid' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'mid' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'rough' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'rough' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'script' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'script' was skipped (no director pass on record)",
+     "where": "process"
+    }
+   ],
+   "problems": 235,
+   "skipped": [
+    "script",
+    "look",
+    "rough",
+    "mid"
+   ],
+   "strict": false,
+   "verdict": "reject"
+  },
+  {
+   "answer": {
+    "answers": {},
+    "film_sha": "abc123",
+    "fixes": [],
+    "hands": {},
+    "sight": "4321",
+    "verdict": "pass"
+   },
+   "doubts": [],
+   "fixes": [
+    {
+     "fix": "build the train the sources name for 1963 (its traction and region too; copy props/express.js (consist, coaches, effects) with a new engine module) and declare it in lines.json \"models\"",
+     "kind": "model:era",
+     "what": "express is a black and crimson American 4-4-0 express with coaches (steam, 1885-1910, US) in a story set in 1963: the wrong train for its time",
+     "where": "film.js module express"
+    },
+    {
+     "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script",
+     "kind": "model:no-needs",
+     "what": "lines.json declares no \"models\" (what each vehicle, machine and building must be: kind, traction, era, region)",
+     "where": "lines.json"
+    },
+    {
+     "fix": "title '' (0 ch), 0 hashtags, placeholders left:",
+     "kind": "rule:UPLOAD.md",
+     "what": "[publish] UPLOAD.md: title '' (0 ch), 0 hashtags, placeholders left:",
+     "where": "]  [UPLOAD.md"
+    },
+    {
+     "fix": "49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "kind": "rule:cue density",
+     "what": "[sound] cue density: 49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "where": "sound"
+    },
+    {
+     "fix": "video design before the script (sz-story step 2)",
+     "kind": "rule:design.md",
+     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "where": "story"
+    },
+    {
+     "fix": "lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "kind": "rule:every line shows",
+     "what": "[story] every line shows: lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "where": "story"
+    },
+    {
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "kind": "rule:first words",
+     "what": "[story] first words: \"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "where": "story"
+    },
+    {
+     "fix": "framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "kind": "rule:framecheck",
+     "what": "[animatic] framecheck: framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "where": "{ name, head: hero.J.head (world), feet: pos, key: true while this c  [qc/train-robbery/framecheck.log"
+    },
+    {
+     "fix": "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "kind": "rule:hook unchanged",
+     "what": "[final] hook unchanged: the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "where": "final"
+    },
+    {
+     "fix": "no style anchor or no key stills (look stage first)",
+     "kind": "rule:lookcheck",
+     "what": "[animatic] lookcheck: no style anchor or no key stills (look stage first)",
+     "where": "animatic"
+    },
+    {
+     "fix": "-14.0 LUFS, TP -1.1",
+     "kind": "rule:loudness",
+     "what": "[final] loudness: -14.0 LUFS, TP -1.1",
+     "where": "final"
+    },
+    {
+     "fix": "-14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "kind": "rule:mix loudness",
+     "what": "[sound] mix loudness: -14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "where": "audio/mix.wav"
+    },
+    {
+     "fix": "track None: music cut to the story, not a generic loop",
+     "kind": "rule:music plan",
+     "what": "[sound] music plan: track None: music cut to the story, not a generic loop",
+     "where": "audio/music_plan.json"
+    },
+    {
+     "fix": "years in the voice text: ['1963']",
+     "kind": "rule:no years in voice",
+     "what": "[story] no years in voice: years in the voice text: ['1963']",
+     "where": "story"
+    },
+    {
+     "fix": "5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "kind": "rule:one continuous camera",
+     "what": "[animatic] one continuous camera: 5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "where": "animatic"
+    },
+    {
+     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "kind": "rule:pace",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "where": "voice"
+    },
+    {
+     "fix": "no payoff line in the timeline",
+     "kind": "rule:payoff tail",
+     "what": "[voice] payoff tail: no payoff line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "kind": "rule:plant and payoff",
+     "what": "[story] plant and payoff: plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "where": "story"
+    },
+    {
+     "fix": "no plant line in the timeline",
+     "kind": "rule:plant in first third",
+     "what": "[voice] plant in first third: no plant line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "kind": "rule:seats via sitOn",
+     "what": "[animatic] seats via sitOn: 1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "where": "animatic"
+    },
+    {
+     "fix": "STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "kind": "rule:staging + proofs",
+     "what": "[animatic] staging + proofs: STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "where": "qc/train-robbery/stagecheck.log"
+    },
+    {
+     "fix": "no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "kind": "rule:thumbnail",
+     "what": "[publish] thumbnail: no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "where": "publish"
+    },
+    {
+     "fix": "not run: sz_rules.py <ep> transcribe",
+     "kind": "rule:transcript check",
+     "what": "[voice] transcript check: not run: sz_rules.py <ep> transcribe",
+     "where": "audio/transcript_check.json"
+    },
+    {
+     "count": 5,
+     "fix": "figure appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side",
+     "kind": "stagecheck:cut-pop",
+     "what": "cut-pop x5",
+     "where": "9.9 s gang_driver_green"
+    },
+    {
+     "count": 1,
+     "fix": "rests 1.75 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (5.40\u20137.70 s)",
+     "kind": "stagecheck:floating",
+     "what": "floating x1",
+     "where": "5.4 s glove (in signal)"
+    },
+    {
+     "count": 1,
+     "fix": "is carried by a hand 17 cm away from it: the hand must rest on it (\u2264 4.5 cm palm centre to surface) (24.30\u201324.40 s)",
+     "kind": "stagecheck:hand-gap",
+     "what": "hand-gap x1",
+     "where": "24.3 s Mesh #57"
+    },
+    {
+     "count": 26,
+     "fix": "has a hand inside it (gang_worker_big L 12 cm inside, gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') ",
+     "kind": "stagecheck:hand-in-prop",
+     "what": "hand-in-prop x26",
+     "where": "10.2 s sack"
+    },
+    {
+     "count": 60,
+     "fix": "is held by a hand that jumps across it in one frame (gang_worker_big R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (10.50\u201310.50 s)",
+     "kind": "stagecheck:hand-jump",
+     "what": "hand-jump x60",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 22,
+     "fix": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib",
+     "kind": "stagecheck:hidden-hand",
+     "what": "hidden-hand x22",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 14,
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a battery.\" names nothing that proves it on screen: add shows: [\"object or figure name\", \u2026] to lines.json and put that thing in the frame on thes",
+     "kind": "stagecheck:no-proof",
+     "what": "no-proof x14",
+     "where": "0.15 s l1"
+    },
+    {
+     "count": 1,
+     "fix": "no \"plant\": { line, object } in lines.json: the twist must be planted as an object in the first third",
+     "kind": "stagecheck:plant-late",
+     "what": "plant-late x1",
+     "where": "0 s lines.json"
+    },
+    {
+     "count": 15,
+     "fix": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
+     "kind": "stagecheck:pop",
+     "what": "pop x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 4,
+     "fix": "is at this place from 0.00 s but is first seen at 7.80 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs",
+     "kind": "stagecheck:reveal",
+     "what": "reveal x4",
+     "where": "7.8 s gang_gent_flatcap"
+    },
+    {
+     "count": 3,
+     "fix": "hard cut inside one place and time (\"reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)\"): do it as one continuous camera move (an arc, a pan with a brak",
+     "kind": "stagecheck:same-place-cut",
+     "what": "same-place-cut x3",
+     "where": "7.75 s camera"
+    },
+    {
+     "count": 28,
+     "fix": "moves 25272.6 m/s with no hand on it (nearest hand 0.85 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (4.90\u20135.30 s)",
+     "kind": "stagecheck:self-moving",
+     "what": "self-moving x28",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 3,
+     "fix": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (19.30\u201323.60 s)",
+     "kind": "stagecheck:sit-on-air",
+     "what": "sit-on-air x3",
+     "where": "19.3 s gang_gent_flatcap"
+    },
+    {
+     "count": 10,
+     "fix": "jumps 2527.26 m in one frame step (neighbours move 0.15 m): carry or walk it there, never set a new position",
+     "kind": "stagecheck:teleport",
+     "what": "teleport x10",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 15,
+     "fix": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (10.50\u201310.50 s)",
+     "kind": "stagecheck:through",
+     "what": "through x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "fix": "go back and walk step 'look' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'look' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'mid' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'mid' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'rough' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'rough' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'script' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'script' was skipped (no director pass on record)",
+     "where": "process"
+    }
+   ],
+   "judge": "claude",
+   "problems": 235,
+   "skipped": [
+    "script",
+    "look",
+    "rough",
+    "mid"
+   ],
+   "strict": false,
+   "verdict": "reject"
+  },
+  {
+   "answer": {
+    "answers": {},
+    "film_sha": "abc123",
+    "fixes": [],
+    "hands": {},
+    "sight": "4321",
+    "verdict": "pass"
+   },
+   "doubts": [],
+   "fixes": [
+    {
+     "fix": "build the train the sources name for 1963 (its traction and region too; copy props/express.js (consist, coaches, effects) with a new engine module) and declare it in lines.json \"models\"",
+     "kind": "model:era",
+     "what": "express is a black and crimson American 4-4-0 express with coaches (steam, 1885-1910, US) in a story set in 1963: the wrong train for its time",
+     "where": "film.js module express"
+    },
+    {
+     "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script",
+     "kind": "model:no-needs",
+     "what": "lines.json declares no \"models\" (what each vehicle, machine and building must be: kind, traction, era, region)",
+     "where": "lines.json"
+    },
+    {
+     "fix": "title '' (0 ch), 0 hashtags, placeholders left:",
+     "kind": "rule:UPLOAD.md",
+     "what": "[publish] UPLOAD.md: title '' (0 ch), 0 hashtags, placeholders left:",
+     "where": "]  [UPLOAD.md"
+    },
+    {
+     "fix": "49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "kind": "rule:cue density",
+     "what": "[sound] cue density: 49 cues in 38.5 s (1.27/s, target \u2265 0.8); 2 in the first 5 s",
+     "where": "sound"
+    },
+    {
+     "fix": "video design before the script (sz-story step 2)",
+     "kind": "rule:design.md",
+     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "where": "story"
+    },
+    {
+     "fix": "lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "kind": "rule:every line shows",
+     "what": "[story] every line shows: lines without shows: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10', 'l11', 'l12', 'l13', 'l14']",
+     "where": "story"
+    },
+    {
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "kind": "rule:first words",
+     "what": "[story] first words: \"In 1963, a gang stopped a mail train with a glove and a batt\": not a year, \"In\", \"Did you know\" or a question (en)",
+     "where": "story"
+    },
+    {
+     "fix": "framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "kind": "rule:framecheck",
+     "what": "[animatic] framecheck: framecheck: the film has no subjects(t). Add to the object film.js returns: subjects: t =>",
+     "where": "{ name, head: hero.J.head (world), feet: pos, key: true while this c  [qc/train-robbery/framecheck.log"
+    },
+    {
+     "fix": "the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "kind": "rule:hook unchanged",
+     "what": "[final] hook unchanged: the animatic stage has not passed for the current film.js (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)",
+     "where": "final"
+    },
+    {
+     "fix": "no style anchor or no key stills (look stage first)",
+     "kind": "rule:lookcheck",
+     "what": "[animatic] lookcheck: no style anchor or no key stills (look stage first)",
+     "where": "animatic"
+    },
+    {
+     "fix": "-14.0 LUFS, TP -1.1",
+     "kind": "rule:loudness",
+     "what": "[final] loudness: -14.0 LUFS, TP -1.1",
+     "where": "final"
+    },
+    {
+     "fix": "-14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "kind": "rule:mix loudness",
+     "what": "[sound] mix loudness: -14.0 LUFS (target -14.0\u00b10.5), true peak -1.0 (\u2264 -2.0)",
+     "where": "audio/mix.wav"
+    },
+    {
+     "fix": "track None: music cut to the story, not a generic loop",
+     "kind": "rule:music plan",
+     "what": "[sound] music plan: track None: music cut to the story, not a generic loop",
+     "where": "audio/music_plan.json"
+    },
+    {
+     "fix": "years in the voice text: ['1963']",
+     "kind": "rule:no years in voice",
+     "what": "[story] no years in voice: years in the voice text: ['1963']",
+     "where": "story"
+    },
+    {
+     "fix": "5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "kind": "rule:one continuous camera",
+     "what": "[animatic] one continuous camera: 5 hard cuts (3 inside one place): one continuous camera; a cut only where place or time changes, at most 2",
+     "where": "animatic"
+    },
+    {
+     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "kind": "rule:pace",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "where": "voice"
+    },
+    {
+     "fix": "no payoff line in the timeline",
+     "kind": "rule:payoff tail",
+     "what": "[voice] payoff tail: no payoff line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "kind": "rule:plant and payoff",
+     "what": "[story] plant and payoff: plant None -> payoff None: the twist's rule planted as a drawable object and paid off with it",
+     "where": "story"
+    },
+    {
+     "fix": "no plant line in the timeline",
+     "kind": "rule:plant in first third",
+     "what": "[voice] plant in first third: no plant line in the timeline",
+     "where": "voice"
+    },
+    {
+     "fix": "1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "kind": "rule:seats via sitOn",
+     "what": "[animatic] seats via sitOn: 1 direct R6.sit calls: use lib/staging.js sitOn (a seat object is required)",
+     "where": "animatic"
+    },
+    {
+     "fix": "STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "kind": "rule:staging + proofs",
+     "what": "[animatic] staging + proofs: STAGECHECK: FAIL (plant-late 1, no-proof 14, self-moving 28, teleport 10, floating 1, same-place-cut 3, reveal 4, cut-pop 5, hand-in-prop 26, hand-jump 60, hidden-hand 22, pop 15, through 15, sit-on-air 3, hand-gap 1)",
+     "where": "qc/train-robbery/stagecheck.log"
+    },
+    {
+     "fix": "no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "kind": "rule:thumbnail",
+     "what": "[publish] thumbnail: no out/thumb.png (luma spread 0: a clean frame, not a blank)",
+     "where": "publish"
+    },
+    {
+     "fix": "not run: sz_rules.py <ep> transcribe",
+     "kind": "rule:transcript check",
+     "what": "[voice] transcript check: not run: sz_rules.py <ep> transcribe",
+     "where": "audio/transcript_check.json"
+    },
+    {
+     "count": 5,
+     "fix": "figure appears across the cut at 9.90 s although the place and time go on: it must already be there (or still be there) on the other side",
+     "kind": "stagecheck:cut-pop",
+     "what": "cut-pop x5",
+     "where": "9.9 s gang_driver_green"
+    },
+    {
+     "count": 1,
+     "fix": "rests 1.75 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (5.40\u20137.70 s)",
+     "kind": "stagecheck:floating",
+     "what": "floating x1",
+     "where": "5.4 s glove (in signal)"
+    },
+    {
+     "count": 1,
+     "fix": "is carried by a hand 17 cm away from it: the hand must rest on it (\u2264 4.5 cm palm centre to surface) (24.30\u201324.40 s)",
+     "kind": "stagecheck:hand-gap",
+     "what": "hand-gap x1",
+     "where": "24.3 s Mesh #57"
+    },
+    {
+     "count": 26,
+     "fix": "has a hand inside it (gang_worker_big L 12 cm inside, gang_worker_big R 7 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') ",
+     "kind": "stagecheck:hand-in-prop",
+     "what": "hand-in-prop x26",
+     "where": "10.2 s sack"
+    },
+    {
+     "count": 60,
+     "fix": "is held by a hand that jumps across it in one frame (gang_worker_big R 21 cm): the grip must stay on the same place while the prop turns (lib/staging.js track keeps one pair of faces) (10.50\u201310.50 s)",
+     "kind": "stagecheck:hand-jump",
+     "what": "hand-jump x60",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 22,
+     "fix": "is held off the ground by a hand the viewer cannot see (gang_worker_big L, gang_worker_big R: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib",
+     "kind": "stagecheck:hidden-hand",
+     "what": "hidden-hand x22",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 14,
+     "fix": "\"In 1963, a gang stopped a mail train with a glove and a battery.\" names nothing that proves it on screen: add shows: [\"object or figure name\", \u2026] to lines.json and put that thing in the frame on thes",
+     "kind": "stagecheck:no-proof",
+     "what": "no-proof x14",
+     "where": "0.15 s l1"
+    },
+    {
+     "count": 1,
+     "fix": "no \"plant\": { line, object } in lines.json: the twist must be planted as an object in the first third",
+     "kind": "stagecheck:plant-late",
+     "what": "plant-late x1",
+     "where": "0 s lines.json"
+    },
+    {
+     "count": 15,
+     "fix": "object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
+     "kind": "stagecheck:pop",
+     "what": "pop x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "count": 4,
+     "fix": "is at this place from 0.00 s but is first seen at 7.80 s (after a cut), standing, with no entrance; the establishing frame showed 2 figure(s): the viewer counts 2, then more. Show everyone in the firs",
+     "kind": "stagecheck:reveal",
+     "what": "reveal x4",
+     "where": "7.8 s gang_gent_flatcap"
+    },
+    {
+     "count": 3,
+     "fix": "hard cut inside one place and time (\"reverse angle: from the signal to the oncoming train (a 180 deg pan would smear at the line pace)\"): do it as one continuous camera move (an arc, a pan with a brak",
+     "kind": "stagecheck:same-place-cut",
+     "what": "same-place-cut x3",
+     "where": "7.75 s camera"
+    },
+    {
+     "count": 28,
+     "fix": "moves 25272.6 m/s with no hand on it (nearest hand 0.85 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (4.90\u20135.30 s)",
+     "kind": "stagecheck:self-moving",
+     "what": "self-moving x28",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 3,
+     "fix": "sits with nothing under the hips: the nearest surface is 0.42 m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn) (19.30\u201323.60 s)",
+     "kind": "stagecheck:sit-on-air",
+     "what": "sit-on-air x3",
+     "where": "19.3 s gang_gent_flatcap"
+    },
+    {
+     "count": 10,
+     "fix": "jumps 2527.26 m in one frame step (neighbours move 0.15 m): carry or walk it there, never set a new position",
+     "kind": "stagecheck:teleport",
+     "what": "teleport x10",
+     "where": "4.9 s glove (in signal)"
+    },
+    {
+     "count": 15,
+     "fix": "passes through solid geometry (crosses sack sack): bring it out through an open door or opening (10.50\u201310.50 s)",
+     "kind": "stagecheck:through",
+     "what": "through x15",
+     "where": "10.5 s sack"
+    },
+    {
+     "fix": "go back and walk step 'look' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'look' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'mid' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'mid' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'rough' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'rough' was skipped (no director pass on record)",
+     "where": "process"
+    },
+    {
+     "fix": "go back and walk step 'script' with its director check; no step is ever skipped (rule 20)",
+     "kind": "step:skipped",
+     "what": "SZ step 'script' was skipped (no director pass on record)",
+     "where": "process"
+    }
+   ],
+   "judge": "claude",
+   "problems": 235,
+   "skipped": [
+    "script",
+    "look",
+    "rough",
+    "mid"
+   ],
+   "strict": false,
+   "verdict": "reject"
+  }
+ ]
+}

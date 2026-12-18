@@ -1,0 +1,87 @@
+{
+ "id": "collegian",
+ "stage": "mid",
+ "round": 6,
+ "sha": "0a61c6bc0589dada",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8add5d57e50c565f",
+  "sight": "4288",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the curly black hair, almond skin with stubble and cheek blush, red check shirt, blue jeans and white sneakers all read against the cream wall and teal floor. The dark outline keeps the silhouette clean. Walking side-on, the white tee and earphones are hidden by the shirt, which is allowed. They show in the last frame (about 4.5 s), where the open shirt, white tee, earphone cord and backpack straps are all visible. One note: side-on, the backpack reads as a navy-blue vest-like panel rather than the grey in rough_views.jpg. It stays attached and nothing is lost.",
+   "2": "Yes. The lamp is lifted by its top handle from the left box (g00, 1.1 s), carried on a swinging arm with the lamp hanging under the fist (g01, 2.1 s) and lowered onto the right box (g02 and g03, 3.1 to 3.7 s). It is released at 4.0 s with the lamp standing on the box. The feet step with a normal stride and nothing slides. The lamp does not pass through the body, leg or box, and no pop or jump is visible between strip frames.",
+   "3": "Yes. The curly hair holds its shape and stays on the head through the walk and turn. The open shirt and backpack straps stay on the torso with no flapping or detaching. The wrist cuffs stay on the wrists."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-4.5 s",
+    "what": "Side-on, the backpack looks navy-blue and vest-like, not the grey the facts name. A viewer may read it as a vest.",
+    "fix": "Optional: lighten or grey the pack's side tone so it matches the grey backpack in rough_views.jpg."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "70168703caf4a41b",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Odd open hand at let go",
+    "Earphones missing",
+    "The lamp hangs a little away from the fist. The handle top touches the fist, so it reads as held, but the swing is loose.",
+    "At let go the right hand opens into a two-finger V/peace-sign shape floating above the handle. No person uses that release.",
+    "The white earphones hanging from the neck are not visible anywhere. The facts name them as the one strong trait."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "70168703caf4a41b",
+   "verdict": "fix",
+   "fixes": [
+    "The mitten fist sits on top of the handle with no fingers wrapping it. This is the pack's hand style and the handle meets the fist in every crop."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "The fist sits on top of the lamp's handle loop instead of wrapping round it. It touches the handle with no gap and no clipping, and it reads as a loose hold in this puppet style."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "73e4611de643e6ea",
+   "verdict": "fix",
+   "fixes": [
+    "The white sneakers have little contrast against the cream tiles.",
+    "The mitten fist sits on top of the lamp's bail, and the bail ends at the underside of the fist. It reads as a hold, though it is not a wrapped finger grip."
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "73e4611de643e6ea",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

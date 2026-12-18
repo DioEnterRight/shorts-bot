@@ -1,0 +1,95 @@
+{
+ "id": "cricket_kid",
+ "stage": "mid",
+ "round": 6,
+ "sha": "15c0e10b38b02fbf",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
+   "where": "4.0-4.4 s (last strip frame)",
+   "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+  }
+ ],
+ "answer": {
+  "film_sha": "fb49898114451d9f",
+  "sight": "7416",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the deep-skin face, the back-to-front red cap with its brim behind, the curly hair at the sides, the sky-blue tee with orange side panels and the red thread cuff all read clearly. The red cap and the brown face stay separate from the cream wall and the teal floor. The navy shorts and the bat on the back are small but readable. The bat shows in the side-on strip frames, and the front frame correctly shows only the cloth strap. The strip does not show the white shoes clearly. The shirt carries faint wavy lines, which is minor, and there is no team mark or number.",
+   "2": "Yes. At 0-0.8 s the boy reaches to the lamp's handle on the box. He lifts it by the handle and walks with it hanging below the hand, then sets it on the second box and lets go. The strip shows no slide, pop or pass-through. The lamp rests on the box top at the end. In the last frame the lamp's handle is not clearly under the near hand; the hand hangs by the leg, which is a note only.",
+   "3": "Yes. The cloth loop and strap stay on the torso in every frame, the hair stays in the same place under the cap, and the cap sits on the head with no drift."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.0-4.4 s (last strip frame)",
+    "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
+    "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+   }
+  ],
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
+    "where": "4.0-4.4 s (last strip frame)",
+    "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+   }
+  ]
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "fix",
+   "fixes": [
+    "The lit lamp's glare blooms white on the lid right under the fist. It could read as a render blob, but it is the lamp's own light."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "fix",
+   "fixes": [
+    "At the let-go the handle arc overlaps the lower part of the fist. This reads as a normal grip."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "15c0e10b38b02fbf",
+   "verdict": "fix",
+   "fixes": [
+    "At the let-go grip the fist still rests on the bail with the lamp already on the box. This is a natural release, not a gap."
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "15c0e10b38b02fbf",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp tilts about 10 degrees while it is lowered onto the box, a little more swing than a held bail gives."
+   ]
+  }
+ ]
+}

@@ -91,8 +91,9 @@ def world(tmp_state, monkeypatch, tmp_path):
     cfg = common.load_config()
     cfg["paused"] = False
     cfg["publish"].update({"instagram": True, "youtube_mode": "api", "instagram_max_attempts": 2})
-    slot = (common.now_ist() - dt.timedelta(minutes=1)).strftime("%H:%M")
-    cfg["schedule"] = {"every_minutes": 1440, "first": slot, "language": "hi"}  # due right now
+    due = common.now_ist() - dt.timedelta(minutes=1)
+    calls["slot"] = due.strftime("%Y-%m-%d %H:%M")  # just after midnight this is yesterday's slot
+    cfg["schedule"] = {"every_minutes": 1440, "first": due.strftime("%H:%M"), "language": "hi"}  # due right now
     monkeypatch.setattr(publish, "load_config", lambda: cfg)
     return calls
 
@@ -125,7 +126,7 @@ def test_happy_path(world, monkeypatch):
     publish.main()
     v = video()
     assert v["status"] == "published" and v["ig_state"] == "posted" and v["yt_state"] == "posted"
-    assert v["slot"].startswith(common.now_ist().strftime("%Y-%m-%d"))
+    assert v["slot"] == world["slot"]
     publish.main()  # second run: today's slot is done -> nothing happens, nothing re-posted
     assert world["ig_publish"] == 1 and world["yt_upload"] == 1
 

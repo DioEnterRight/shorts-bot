@@ -7,7 +7,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SKILLS="$ROOT/sz/pack/plugin/skills"
 cd "$ROOT/sz/ws"
-if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+# On the owner's PC the worktrees share one install (exit 2 = no shared store here: CI, cloud, Linux).
+if node "$ROOT/tools/link_node_modules.mjs" sz; then :; elif [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 mkdir -p tools
 cp -R "$SKILLS/sz-setup/scripts/test-render" tools/
 node "$SKILLS/sz-setup/scripts/install-engine.mjs" --font

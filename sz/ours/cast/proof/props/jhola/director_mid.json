@@ -1,0 +1,76 @@
+{
+ "id": "jhola",
+ "stage": "mid",
+ "round": 4,
+ "sha": "b6641e645aeb2891",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fb04acfd11757816",
+  "sight": "6908",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At once it reads as a rounded cream cotton shoulder bag with a red printed band (blue pinstripes, small diamond) and one flat red strap arching over the mouth from side to side. Nothing is missing, floating, passing through another part or showing a hole. The three rough views (front, three-quarter, side) are consistent. The strap sits at the mouth edges on both sides, and the side view shows it as a flat band.",
+   "2": "Yes. The bag is a little over real size next to the cartoon torso, with its width about 75% of the torso width and the strap length in proportion. A slightly larger bag would also read fine but is not needed.",
+   "3": "Yes. In the mid strip the collegian reaches (1.1 s) and lifts it by the strap with the bag hanging under the fist (2.1 s). He carries it (about 2-3 s) and lowers it onto the brown box (3.1-3.7 s). At 3.9 s the bag sits on the box top with the strap still in his fist. Nothing passes through his body or the box, and the bag hangs clear of the legs."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "rough views",
+    "what": "The strap is thin in the front view and reads close to a round cord. The flat width only shows in the side view. This is polish, not a missing fact.",
+    "fix": "Optional: widen the strap slightly so the flat cotton band reads from the front."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The blue pinstripes and the diamond on the band are not in the facts (they are assumed).",
+    "fix": "None required. Keep them or drop them."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The tote-style thin double handles do not match the facts.",
+    "The body is too flat for 'full and soft'.",
+    "The mitten fist sits on top of the handle and the handle emerges from under it, so the grip reads fine. It will need rechecking after the strap becomes broad and flat.",
+    "The facts say 'carried by its broad red strap'. The model has two narrow round tube handles, like a tote, so the strap part is wrong.",
+    "The facts say 'full and soft'. In the side view the bag is a thin slab, narrow at the top and the bottom, so it reads as a flat tote rather than a full cotton bag."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "Strap shape and orientation do not match the facts",
+    "The strap does not match the facts, which call for one flat strap, broad from the side and edge-on from the front. The model has a loop in the front plane, broad from the front and a thin rod from the"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

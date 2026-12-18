@@ -1,0 +1,60 @@
+{
+ "size": [
+  0.5938,
+  0.78,
+  0.4685
+ ],
+ "min": [
+  -0.299,
+  0,
+  -0.2297
+ ],
+ "max": [
+  0.2948,
+  0.78,
+  0.2388
+ ],
+ "triangles": 7800,
+ "meshes": 8,
+ "names": [
+  "handle",
+  "mail bag body"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.088,
+    0.6994,
+    -0.0677
+   ],
+   "max": [
+    0.0858,
+    0.78,
+    0.0677
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "neck",
+   "part": "handle",
+   "origin": "neck",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand round the gathered neck above the tie (build with origin \"neck\"): track grip \"handle\""
+  },
+  {
+   "kind": "round",
+   "name": "widest",
+   "origin": "bottom",
+   "gripUp": 0.091,
+   "note": "both hands low on its sides, .07 m (real) over the bottom where the full belly still is (radius .224 of .226): the fists carry it from under the bulge, not flat on a face (r8). Origin \"bottom\": track grip \"round\" with gripUp"
+  }
+ ],
+ "spec": null
+}
