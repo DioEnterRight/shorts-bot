@@ -422,6 +422,8 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
         gaps = [d["gap"] for d in directions[1:]]
         segs = [(x * 10 ** (d["gain_db"] / 20), m) for (x, m), d in zip(segs, directions)]
         band = band_of("narrator")
+        if all(d["style"] in ("warm", "reflective") for d in directions):
+            band = (band[0], min(175, band[1]))
     else:
         band = band_of(lang)
     segs, wpm, f = fit_pace(segs, gaps, words, band, directed=bool(path))

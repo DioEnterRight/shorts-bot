@@ -55,6 +55,28 @@ def test_gain_is_local_to_the_focus_word():
     assert y[int(.90 * v.SR)] == pytest.approx(.05)
 
 
+def test_breath_uses_only_quiet_sentence_breaks_and_moves_following_marks():
+    x = np.full(v.SR, .1, dtype="float32")
+    marks = [(0, .16, "We"), (.16, .35, "waited."), (.64, .78, "He"), (.78, 1, "came.")]
+    direction = dict(rate=1., beat="build", emphasis="", style="warm")
+    # A timestamp gap alone must never split a sustained sound.
+    baseline = n.perform(x, marks, dict(direction, style="action"))[0]
+    np.testing.assert_array_equal(n.perform(x, marks, direction)[0], baseline)
+    x[round(.4*v.SR):round(.6*v.SR)] = 0
+    y, shifted = n.perform(x, marks, direction)
+    extra = len(y) - len(baseline)
+    assert 0 < extra <= v.SR // 2
+    assert shifted[:2] == marks[:2]
+    for (a, b, w), (start, end, word) in zip(shifted[2:], marks[2:], strict=True):
+        assert (a, b) == pytest.approx((start + extra/v.SR, end + extra/v.SR))
+        assert w == word
+    np.testing.assert_array_equal(y[-v.SR//3:], baseline[-v.SR//3:])
+    assert len(n.perform(x, marks, dict(direction, style="action"))[0]) == len(baseline)
+    assert len(n.perform(x, marks, dict(direction, beat="outro"))[0]) == len(baseline)
+    assert len(n.sentence_pause(x, [marks[0], (.16, .35, "waited,"), marks[2], marks[3]])[0]) == len(x)
+    assert len(n.sentence_pause(x, marks[1:3])[0]) == len(x)
+
+
 def test_retry_bad_lines_only_and_never_switch_actor(monkeypatch, tmp_path):
     spec = {"lines": [{"id": "a", "text": "Red one."}, {"id": "b", "text": "Miles away."}]}
     f = tmp_path / "take.wav"

@@ -166,6 +166,37 @@ def complete(text, marks):
     return matcher.ratio() >= .88 and all(op != "delete" for op, *_ in matcher.get_opcodes())
 
 
+def sentence_pause(y, timed):
+    """Give a rushed, gentle reading one breath at an existing sentence break."""
+    from .sz_voice import SR
+
+    if len(timed) * 60 <= 185 * len(y) / SR:
+        return y, timed
+    gaps = [(timed[i][0] - end, i) for i, (_, end, word) in enumerate(timed[:-1], 1)
+            if word.endswith((".", "!", "?"))]
+    for gap, i in sorted(gaps, reverse=True):
+        if not .13 <= gap < .78:
+            continue
+        # Word timestamps alone don't guarantee silence. Stay clear of both consonants.
+        left = round((timed[i-1][1] + .04) * SR)
+        right = round((timed[i][0] - .04) * SR)
+        width = SR // 50
+        frames = y[left:left + (right-left) // width * width].reshape(-1, width)
+        peaks = np.max(np.abs(frames), axis=1)
+        quiet = int(np.argmin(peaks))
+        if peaks[quiet] > min(.008, .01 * np.max(np.abs(y))):
+            continue
+        cut = left + quiet * width + width // 2
+        extra = round(SR * min(.50, .82 - gap, len(timed) * 60 / 172 - len(y) / SR))
+        out = np.concatenate([y[:cut], np.zeros(extra, dtype=y.dtype), y[cut:]])
+        fade = np.linspace(1, 0, SR // 250)
+        out[cut-len(fade):cut] *= fade
+        out[cut+extra:cut+extra+len(fade)] *= fade[::-1]
+        dt = extra / SR
+        return out, timed[:i] + [(a + dt, b + dt, w) for a, b, w in timed[i:]]
+    return y, timed
+
+
 def perform(x, marks, direction):
     """Preserve consonants through tempo changes. Give the focal words a smooth lift."""
     from .sz_voice import speed, SR, span
@@ -188,6 +219,8 @@ def perform(x, marks, direction):
     limit = len(y) / SR
     timed = [(max(0., min(limit, (t - a / SR) / rate)), max(0., min(limit, (u - a / SR) / rate)), w)
              for t, u, w in marks]
+    if direction.get("style") in ("warm", "reflective") and direction["beat"] != "outro":
+        y, timed = sentence_pause(y, timed)
     focus = set(re.findall("[a-z0-9]+", str(direction["emphasis"]).lower()))
     # When the writer didn't mark emphasis, highlight one content word in the hook or reversal.
     if not focus and direction["beat"] in ("hook", "turn", "payoff"):
