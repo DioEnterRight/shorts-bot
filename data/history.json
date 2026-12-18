@@ -7916,6 +7916,32 @@
       "yt_video_id": "8hIPVI0lKwY",
       "yt_state": "posted",
       "published_at": "2026-12-18T12:13+05:30"
+    },
+    {
+      "id": "20261218-112255-hi-peanut-shell-bedding-busines",
+      "title": "Mungfali Chhilka Wala: Kachra to Cash",
+      "topic": "Peanut Shell Bedding Business",
+      "canonical_en": "A youth collects peanut shells that winter peanut vendors throw away and sells them to poultry farms as bedding, netting ₹19,000 in 35 days",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने मूंगफली के छिलकों से पैंतालीस दिन में ₹19,000 कमा लिए!",
+      "duration": 53.77,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "tag": "vid-20261218-112255-hi-peanut-shell-bedding-busines",
+      "status": "queued",
+      "created": "2026-12-18T13:48+05:30"
     }
   ],
   "version": 2,

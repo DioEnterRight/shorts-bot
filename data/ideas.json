@@ -4017,6 +4017,24 @@
       "video_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
       "status": "produced",
       "created": "2026-12-18T11:21+05:30"
+    },
+    {
+      "canonical_en": "A youth collects peanut shells that winter peanut vendors throw away and sells them to poultry farms as bedding, netting ₹19,000 in 35 days",
+      "question": "मूंगफली के छिलके कचरा हैं या कमाई?",
+      "hook": "इस लड़के ने मूंगफली के छिलकों से 35 दिन में ₹19,000 कमा लिए!",
+      "angle": "Winter peanut carts dump shells every night. Poultry farms need dry, cheap floor bedding in the cold months, and nobody has linked the two.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261218-112255-hi-peanut-shell-bedding-busines",
+      "status": "produced",
+      "created": "2026-12-18T13:48+05:30"
     }
   ],
   "backlog": [
@@ -4770,63 +4788,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-16T06:34+05:30"
-    },
-    {
-      "canonical_en": "A youth collects peanut shells that winter peanut vendors throw away and sells them to poultry farms as bedding, netting ₹19,000 in 35 days",
-      "title": "Mungfali Chhilka Wala 🥜",
-      "question": "मूंगफली के छिलके कचरा हैं या कमाई?",
-      "hook": "इस लड़के ने मूंगफली के छिलकों से 35 दिन में ₹19,000 कमा लिए!",
-      "angle": "Winter peanut carts dump shells every night. Poultry farms need dry, cheap floor bedding in the cold months, and nobody has linked the two.",
-      "why_care": "The viewer walks past these carts every winter evening and sees the pile of shells on the ground.",
-      "payoff": "जिसे ठेले वाले झाड़ू से हटाते थे, आज मुर्गी फ़ार्म वाले उसी के लिए लाइन लगाते हैं।",
-      "visual_moments": [
-        "Mountains of shells piled beside a cart at night",
-        "Hero's taunting neighbour laughing as he fills sacks",
-        "Truck of sacks unloading at a poultry shed, with ledger board rows building"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Kachra Se Kamai (R1 waste→product)",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "aaj_bhi"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 3000,
-            "unit": "kg",
-            "unit_price": 8,
-            "amount": 24000,
-            "seller": "hero",
-            "buyer": "poultry farms"
-          },
-          {
-            "kind": "cost",
-            "amount": 5000,
-            "why": "tempo transport and sacks"
-          }
-        ],
-        "net": 19000,
-        "context": []
-      },
-      "research_basis": "evergreen; groundnut hulls are a known poultry litter material. The hero and prices are an illustrative composite, to be sanity-checked against local rates.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "story",
-      "added": "2026-12-16T08:55+05:30"
     },
     {
       "canonical_en": "A young woman collects temple flower waste, dries it and makes herbal gulal for Holi, netting ₹22,000 in 55 days",
