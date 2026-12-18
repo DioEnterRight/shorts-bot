@@ -1345,6 +1345,12 @@
       "video_id": "_DSQsCaw7bY",
       "local_id": "20261218-161602-en-the-atm-handshake-fee",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T18:31:55+00:00",
+      "video_id": "5l2ETm5c7o4",
+      "local_id": "20261218-200725-en-vertical-shelf-bias",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2143,6 +2149,10 @@
     {
       "ts": "2026-12-18T14:18:49+00:00",
       "local_id": "20261218-161602-en-the-atm-handshake-fee"
+    },
+    {
+      "ts": "2026-12-18T18:31:55+00:00",
+      "local_id": "20261218-200725-en-vertical-shelf-bias"
     }
   ],
   "attempts": [
@@ -3140,6 +3150,11 @@
       "ts": "2026-12-18T14:18:49+00:00",
       "local_id": "20261218-161602-en-the-atm-handshake-fee",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T18:31:55+00:00",
+      "local_id": "20261218-200725-en-vertical-shelf-bias",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3434,5 +3449,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T16:08:55+00:00"
+  "last_reconcile": "2026-12-18T18:31:55+00:00"
 }
