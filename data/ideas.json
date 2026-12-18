@@ -4089,6 +4089,24 @@
       "video_id": "20261218-183208-en-casino-time-perception",
       "status": "produced",
       "created": "2026-12-18T20:05+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for a product when it's placed higher on a shelf?",
+      "question": "Why does the top shelf make you think it's better?",
+      "hook": "The product on the top shelf isn't better. It's just higher.",
+      "angle": "Explains 'vertical bias' in retail psychology, where height is subconsciously associated with status and quality, influencing price perception.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-200725-en-vertical-shelf-bias",
+      "status": "produced",
+      "created": "2026-12-18T22:25+05:30"
     }
   ],
   "backlog": [
@@ -5232,43 +5250,6 @@
         "visual": 9,
         "clarity": 8,
         "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why do people pay more for a product when it's placed higher on a shelf?",
-      "title": "The Shelf That Changes Your Price",
-      "question": "Why does the top shelf make you think it's better?",
-      "hook": "The product on the top shelf isn't better. It's just higher.",
-      "angle": "Explains 'vertical bias' in retail psychology, where height is subconsciously associated with status and quality, influencing price perception.",
-      "why_care": "Shoppers can use this to find better deals by ignoring the 'premium' placement of identical items.",
-      "payoff": "Your eyes go up, but your wallet should look down.",
-      "visual_moments": [
-        "A cartoon shopper looking up at a top shelf with a golden glow around the product.",
-        "A split screen: the top shelf item and the bottom shelf item, both identical, but the top one has a 'PREMIUM' tag.",
-        "The shopper reaching for the top item, then a thought bubble showing the bottom item with a 'SALE' tag."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Store Tricks",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "versus",
-        "hook": "secret_rule",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Retail psychology studies on shelf placement and vertical bias, documented in consumer behavior research.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 7
       },
       "language": "en",
       "theme": "explainer",

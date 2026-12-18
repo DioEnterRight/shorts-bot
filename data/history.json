@@ -8051,6 +8051,32 @@
       "ig_state": "posted",
       "yt_state": "skipped_limit",
       "published_at": "2026-12-18T21:38+05:30"
+    },
+    {
+      "id": "20261218-200725-en-vertical-shelf-bias",
+      "title": "The Shelf That Changes Your Price",
+      "topic": "Vertical Shelf Bias",
+      "canonical_en": "Why do people pay more for a product when it's placed higher on a shelf?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "The product on the top shelf isn't better. It's just higher.",
+      "duration": 49.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261218-200725-en-vertical-shelf-bias",
+      "status": "queued",
+      "created": "2026-12-18T22:25+05:30"
     }
   ],
   "version": 2,
