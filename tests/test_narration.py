@@ -24,7 +24,10 @@ def test_direction_follows_theme_and_turn_without_rewriting():
     assert [d["beat"] for d in mystery] == ["hook", "turn", "payoff", "outro"]
     assert mystery[1]["gap"] > mystery[2]["gap"]
     assert mystery[1]["gain_db"] < mystery[0]["gain_db"]
-    assert n.plan(script("cricket"))[0]["rate"] > n.plan(script("family"))[0]["rate"]
+    action = n.plan(script("cricket"))
+    assert action[0]["rate"] == 1. > n.plan(script("family"))[0]["rate"]
+    assert action[0]["controls"]["exaggeration"] > action[1]["controls"]["exaggeration"]
+    assert action[0]["controls"]["cfg_weight"] < action[1]["controls"]["cfg_weight"]
     assert n.plan(script("comedy"))[2]["controls"] != mystery[2]["controls"]
     assert n.plan(script("grief"))[0]["controls"]["exaggeration"] < mystery[0]["controls"]["exaggeration"]
 

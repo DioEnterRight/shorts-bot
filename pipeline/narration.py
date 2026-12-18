@@ -93,6 +93,10 @@ def plan(spec):
             delta, gap = -.035, .38
         controls = dict(exaggeration=round(min(.61, exp + delta), 3), cfg_weight=cfg,
                         temperature=.73 if beat in ("hook", "payoff") else .69)
+        if style == "action" and beat == "hook":
+            # Let the actor build urgency on the stressed words. Preserve the countdown pauses.
+            controls.update(exaggeration=.78, cfg_weight=.29)
+            rate = tempo = 1.
         gap = spec.get("pauses", {}).get(line["id"], round(pause * gap, 3))
         if not 0 <= float(gap) <= 60:
             raise ValueError("Invalid narration pause")
