@@ -4071,6 +4071,24 @@
       "video_id": "20261218-161602-en-the-atm-handshake-fee",
       "status": "produced",
       "created": "2026-12-18T18:30+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos have no clocks or windows?",
+      "question": "Why can't you see the time in a casino?",
+      "hook": "The casino doesn't want you to know what time it is.",
+      "angle": "Explains the psychological manipulation of time perception in casinos, where the absence of clocks and windows keeps players in a 'timeless' state, increasing gambling duration.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-183208-en-casino-time-perception",
+      "status": "produced",
+      "created": "2026-12-18T20:05+05:30"
     }
   ],
   "backlog": [
@@ -5181,43 +5199,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "Why do casinos have no clocks or windows?",
-      "title": "The Casino That Has No Time",
-      "question": "Why can't you see the time in a casino?",
-      "hook": "The casino doesn't want you to know what time it is.",
-      "angle": "Explains the psychological manipulation of time perception in casinos, where the absence of clocks and windows keeps players in a 'timeless' state, increasing gambling duration.",
-      "why_care": "Gamblers can use this knowledge to set their own time limits and avoid the 'casino trance'.",
-      "payoff": "The clock isn't missing. It's just not yours to see.",
-      "visual_moments": [
-        "A cartoon casino interior with no clocks or windows, and a player looking confused at the ceiling.",
-        "A split screen: the player's watch showing 10:00, then 11:00, then 12:00, while the casino interior remains unchanged.",
-        "The player finally seeing a clock outside the casino, and the casino interior turning dark."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Store Tricks",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "versus",
-        "hook": "secret_rule",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Casino design psychology, documented in studies on gambling behavior and environmental design.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-18T09:05+05:30"
     },
     {
       "canonical_en": "How did the 1920s 'Black Tom' explosion affect the stock market?",

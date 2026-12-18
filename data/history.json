@@ -8019,6 +8019,32 @@
       "yt_video_id": "_DSQsCaw7bY",
       "yt_state": "posted",
       "published_at": "2026-12-18T19:48+05:30"
+    },
+    {
+      "id": "20261218-183208-en-casino-time-perception",
+      "title": "The Casino That Has No Time",
+      "topic": "Casino time perception",
+      "canonical_en": "Why do casinos have no clocks or windows?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A casino is a place where time simply doesn't exist.",
+      "duration": 51.93,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261218-183208-en-casino-time-perception",
+      "status": "queued",
+      "created": "2026-12-18T20:05+05:30"
     }
   ],
   "version": 2,
