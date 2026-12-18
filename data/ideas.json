@@ -3999,6 +3999,24 @@
       "video_id": "20261218-061523-en-the-black-tom-explosion",
       "status": "produced",
       "created": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why did Elisha Otis cut his own elevator rope in front of a crowd in 1854, and how did it change building heights?",
+      "question": "Why did a man stand on a platform and cut the cable himself?",
+      "hook": "He stood on a platform and had the rope cut.",
+      "angle": "A showman's stunt that sold a safety brake and enabled skyscrapers. One physical cause and effect.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
+      "status": "produced",
+      "created": "2026-12-18T11:21+05:30"
     }
   ],
   "backlog": [
@@ -4678,43 +4696,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why did Elisha Otis cut his own elevator rope in front of a crowd in 1854, and how did it change building heights?",
-      "title": "The Man Who Cut His Own Rope",
-      "question": "Why did a man stand on a platform and cut the cable himself?",
-      "hook": "He stood on a platform and had the rope cut.",
-      "angle": "A showman's stunt that sold a safety brake and enabled skyscrapers. One physical cause and effect.",
-      "why_care": "Trust, not technology, was the product.",
-      "payoff": "The platform dropped a few inches and stopped, and he said, 'All safe, gentlemen.'",
-      "visual_moments": [
-        "Platform raised in a crowded hall",
-        "The axe on the rope",
-        "Skyline of tall buildings growing"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Small Bets That Won",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "before_after",
-        "hook": "quote_open",
-        "tone": "triumphant_underdog",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (Otis demonstration, New York 1854; quote 'All safe, gentlemen' is widely reported, check source)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-16T06:34+05:30"
     },
     {
       "canonical_en": "What happened in 1973 when Johnny Carson joked about a toilet paper shortage, and why did people really empty the shelves?",
