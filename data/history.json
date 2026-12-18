@@ -7985,6 +7985,32 @@
       "yt_video_id": "Pm0QtRaABA4",
       "yt_state": "posted",
       "published_at": "2026-12-18T17:49+05:30"
+    },
+    {
+      "id": "20261218-161602-en-the-atm-handshake-fee",
+      "title": "The ATM That Costs You Extra",
+      "topic": "The ATM Handshake Fee",
+      "canonical_en": "Why do banks charge you when you use another bank's ATM?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "Your bank charges you three dollars for a handshake you never saw.",
+      "duration": 56.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "tag": "vid-20261218-161602-en-the-atm-handshake-fee",
+      "status": "queued",
+      "created": "2026-12-18T18:30+05:30"
     }
   ],
   "version": 2,

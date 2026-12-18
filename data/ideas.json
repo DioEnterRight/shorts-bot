@@ -4053,6 +4053,24 @@
       "video_id": "20261218-135001-en-the-1877-phantom-stock-schem",
       "status": "produced",
       "created": "2026-12-18T16:14+05:30"
+    },
+    {
+      "canonical_en": "Why do banks charge you when you use another bank's ATM?",
+      "question": "Why does my bank charge me to use a machine that isn't theirs?",
+      "hook": "Your bank isn't charging you for the money. They're charging you for the handshake.",
+      "angle": "Explains the 'surcharge' vs 'interchange' fee dynamic using the analogy of a toll booth for a private road, rather than just 'it's a fee'.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-161602-en-the-atm-handshake-fee",
+      "status": "produced",
+      "created": "2026-12-18T18:30+05:30"
     }
   ],
   "backlog": [
@@ -5163,43 +5181,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-16T08:55+05:30"
-    },
-    {
-      "canonical_en": "Why do banks charge you when you use another bank's ATM?",
-      "title": "The ATM That Costs You Extra",
-      "question": "Why does my bank charge me to use a machine that isn't theirs?",
-      "hook": "Your bank isn't charging you for the money. They're charging you for the handshake.",
-      "angle": "Explains the 'surcharge' vs 'interchange' fee dynamic using the analogy of a toll booth for a private road, rather than just 'it's a fee'.",
-      "why_care": "Everyone uses ATMs, but few know the invisible transaction happening between two banks behind the screen.",
-      "payoff": "The machine doesn't care whose bank it is. It just wants to keep the handshake fee.",
-      "visual_moments": [
-        "A cartoon coin with a tiny handshake icon flying from one bank tower to another.",
-        "A split screen: Bank A's vault opening, Bank B's vault closing, with a toll booth in the middle collecting a slice.",
-        "The user's card tapping the screen, and a red 'FEE' stamp appearing on the receipt."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Moves",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "versus",
-        "hook": "secret_rule",
-        "tone": "cozy_clever",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen banking mechanics; interchange fees are standard industry practice documented by NCUA and Federal Reserve.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-18T09:05+05:30"
     },
     {
       "canonical_en": "Why do casinos have no clocks or windows?",
