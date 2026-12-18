@@ -1351,6 +1351,12 @@
       "video_id": "5l2ETm5c7o4",
       "local_id": "20261218-200725-en-vertical-shelf-bias",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T23:20:15+00:00",
+      "video_id": "IlZoF0J4FsM",
+      "local_id": "20261219-015537-en-parliament-tally-fire",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2153,6 +2159,10 @@
     {
       "ts": "2026-12-18T18:31:55+00:00",
       "local_id": "20261218-200725-en-vertical-shelf-bias"
+    },
+    {
+      "ts": "2026-12-18T23:20:15+00:00",
+      "local_id": "20261219-015537-en-parliament-tally-fire"
     }
   ],
   "attempts": [
@@ -3155,6 +3165,11 @@
       "ts": "2026-12-18T18:31:55+00:00",
       "local_id": "20261218-200725-en-vertical-shelf-bias",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T23:20:15+00:00",
+      "local_id": "20261219-015537-en-parliament-tally-fire",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3449,5 +3464,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T18:31:55+00:00"
+  "last_reconcile": "2026-12-18T23:20:15+00:00"
 }

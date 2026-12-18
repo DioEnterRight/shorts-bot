@@ -3467,7 +3467,8 @@
       "ig_state": "posted",
       "yt_video_id": "m6a5EN_Gwm4",
       "yt_state": "posted",
-      "published_at": "2026-12-05T00:02+05:30"
+      "published_at": "2026-12-05T00:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261204-222816-en-why-cash-registers-ring-a-be",
@@ -3500,7 +3501,8 @@
       "ig_state": "posted",
       "yt_video_id": "9GpMvO6HJBg",
       "yt_state": "posted",
-      "published_at": "2026-12-05T02:27+05:30"
+      "published_at": "2026-12-05T02:27+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-012440-en-victor-lustig-sells-the-eiff",
@@ -8109,8 +8111,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261219-015537-en-parliament-tally-fire",
-      "status": "queued",
-      "created": "2026-12-19T03:55+05:30"
+      "status": "published",
+      "created": "2026-12-19T03:55+05:30",
+      "slot": "2026-12-19 04:48",
+      "ig_media_id": "18102054599224602",
+      "ig_link": "https://www.instagram.com/reel/DhG6u2mNarG/",
+      "ig_state": "posted",
+      "yt_video_id": "IlZoF0J4FsM",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T04:50+05:30"
     }
   ],
   "version": 2,
