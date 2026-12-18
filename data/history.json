@@ -7907,12 +7907,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261218-090743-en-the-man-who-cut-his-own-rope",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-18T11:21+05:30",
       "slot": "2026-12-18 12:00",
       "ig_media_id": "18506680519108573",
       "ig_link": "https://www.instagram.com/reel/DhFHfKsTtm8/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "8hIPVI0lKwY",
+      "yt_state": "posted",
+      "published_at": "2026-12-18T12:13+05:30"
     }
   ],
   "version": 2,

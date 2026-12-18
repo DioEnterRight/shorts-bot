@@ -1321,6 +1321,12 @@
       "video_id": "9WgecOqcdj0",
       "local_id": "20261218-061523-en-the-black-tom-explosion",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-18T06:43:49+00:00",
+      "video_id": "8hIPVI0lKwY",
+      "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2103,6 +2109,10 @@
     {
       "ts": "2026-12-18T04:54:58+00:00",
       "local_id": "20261218-061523-en-the-black-tom-explosion"
+    },
+    {
+      "ts": "2026-12-18T06:43:49+00:00",
+      "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope"
     }
   ],
   "attempts": [
@@ -3080,6 +3090,11 @@
       "ts": "2026-12-18T04:54:58+00:00",
       "local_id": "20261218-061523-en-the-black-tom-explosion",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-18T06:43:49+00:00",
+      "local_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3367,5 +3382,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-18T06:33:19+00:00"
+  "last_reconcile": "2026-12-18T06:43:49+00:00"
 }
