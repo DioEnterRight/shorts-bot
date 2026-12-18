@@ -56,9 +56,15 @@ def produce_one(cfg, history, stats, test, language, theme=None):
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"=== Making {vid_id} ===")
 
-    voice_path, timeline, vlen, voice_engine = voice.synthesize(cfg, script, lp, work, allow_edge=not test)
+    from . import narration
+
+    if not test and lp["code"] == "en" and narration.profile():
+        voice_path, timeline, vlen, voice_engine = narration.daily(script, work)
+    else:
+        voice_path, timeline, vlen, voice_engine = voice.synthesize(cfg, script, lp, work, allow_edge=not test)
+    target = "160-185" if voice_engine == "narrator" else f"{float(lp['words_per_second']) * 60:.0f}"
     log(
-        f"Speaking pace: {voice.pace_wpm(timeline):.0f} wpm ({voice_engine}; target {float(lp['words_per_second']) * 60:.0f} = languages.{lp['code']}.words_per_second)"
+        f"Speaking pace: {voice.pace_wpm(timeline):.0f} wpm ({voice_engine}; target {target})"
     )
     (work / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), encoding="utf-8")
     studio_error = None
