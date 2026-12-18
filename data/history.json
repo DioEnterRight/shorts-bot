@@ -3317,7 +3317,8 @@
       "ig_state": "posted",
       "yt_video_id": "xLSgoCgmOrE",
       "yt_state": "posted",
-      "published_at": "2026-12-04T09:39+05:30"
+      "published_at": "2026-12-04T09:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261204-075531-en-the-brink-s-mat-gold-heist",
@@ -7874,7 +7875,11 @@
       },
       "tag": "vid-20261218-061523-en-the-black-tom-explosion",
       "status": "queued",
-      "created": "2026-12-18T09:05+05:30"
+      "created": "2026-12-18T09:05+05:30",
+      "slot": "2026-12-18 09:36",
+      "ig_media_id": "18096658001263169",
+      "ig_link": "https://www.instagram.com/reel/DhE3A5RsdXz/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
