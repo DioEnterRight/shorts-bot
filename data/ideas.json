@@ -4107,6 +4107,24 @@
       "video_id": "20261218-200725-en-vertical-shelf-bias",
       "status": "produced",
       "created": "2026-12-18T22:25+05:30"
+    },
+    {
+      "canonical_en": "The 1834 burning of the British Parliament caused by disposing of wooden tally sticks",
+      "question": "How did a pile of old wooden sticks destroy one of the world's most famous buildings?",
+      "hook": "The British Parliament burned down because of a pile of wooden sticks.",
+      "angle": "It explains the ancient 'tally stick' accounting system and the disastrous result of its obsolescence.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_loophole",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-015537-en-parliament-tally-fire",
+      "status": "produced",
+      "created": "2026-12-19T03:55+05:30"
     }
   ],
   "backlog": [
@@ -5254,6 +5272,204 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why luxury brands like Burberry burn unsold stock to maintain brand exclusivity",
+      "title": "Why Luxury Brands Burn Their Own Clothes",
+      "question": "Why would a fashion brand burn $37 million worth of perfectly good clothes?",
+      "hook": "A luxury brand burned 37 million dollars of its own clothes.",
+      "angle": "Explores the 'Veblen effect' and the business logic of destroying supply to protect perceived value.",
+      "why_care": "It’s an outrageous waste of money that highlights the 'dark side' of the luxury industry.",
+      "payoff": "To a luxury brand, a discount is more expensive than a fire.",
+      "visual_moments": [
+        "A pile of high-end trench coats being tossed into a giant industrial incinerator.",
+        "A graph showing the brand's 'prestige' plummeting if the coats were sold at a discount store.",
+        "The CEO watching the smoke rise while holding a champagne glass."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "The Price of Prestige",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "cost",
+            "amount": 37000000,
+            "why": "Market value of destroyed stock"
+          },
+          {
+            "kind": "revenue",
+            "amount": 0,
+            "seller": "Brand",
+            "buyer": "Incinerator",
+            "qty": 1,
+            "unit": "pile",
+            "unit_price": 0
+          }
+        ],
+        "net": -37000000,
+        "context": [
+          {
+            "amount": 100000000,
+            "why": "Estimated brand equity saved by avoiding discounts"
+          }
+        ]
+      },
+      "research_basis": "Burberry's 2018 annual report and subsequent policy change.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 10
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-19T03:55+05:30"
+    },
+    {
+      "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
+      "title": "Why a Price Hike Made People Buy More Bread",
+      "question": "Why would people buy MORE of something when the price goes up?",
+      "hook": "When the price of bread went up, the poor bought more of it.",
+      "angle": "Explains the counter-intuitive 'Giffen Good' where the income effect outweighs the substitution effect.",
+      "why_care": "It challenges the basic 'Law of Demand' and explains how poverty forces strange financial choices.",
+      "payoff": "When you're too poor to afford meat, a more expensive loaf of bread is still the only thing you can afford to eat.",
+      "visual_moments": [
+        "A family looking at a small piece of meat and a loaf of bread.",
+        "The bread price tag flips from 5c to 10c; the father puts the meat back and grabs two loaves of bread.",
+        "A scale showing 'Meat' on one side and 'Bread' on the other, with bread becoming the entire diet."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Weird Economics",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Robert Giffen's observations on bread prices in 19th-century Britain.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 10,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-19T03:55+05:30"
+    },
+    {
+      "canonical_en": "Why piggy banks are shaped like pigs due to a medieval linguistic misunderstanding",
+      "title": "The 500-Year-Old Typo in Your Piggy Bank",
+      "question": "Why are piggy banks shaped like pigs when pigs have nothing to do with money?",
+      "hook": "Your piggy bank is only a pig because of a medieval typo.",
+      "angle": "It links the evolution of language (pygg clay) to the physical shape of a common household object through a potter's mistake.",
+      "why_care": "It’s a 'mind-blown' moment about a childhood staple everyone has owned but never questioned.",
+      "payoff": "Next time you drop a coin in, remember: you’re actually saving money in a 'pygg' jar.",
+      "visual_moments": [
+        "A medieval potter looking confused at a lump of orange clay labeled 'Pygg'.",
+        "The potter sculpting a literal pig with a coin slot on its back.",
+        "A transition from a 15th-century workshop to a modern kid's bedroom with the same pig shape."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "The Origin of Money",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Etymology of 'pygg' (orange clay) vs 'pig' (animal) in Middle English.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-19T03:55+05:30"
+    },
+    {
+      "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
+      "title": "The $1,000 App That Did Nothing",
+      "question": "How did a developer make thousands of dollars selling an app that had no features?",
+      "hook": "Eight people paid a thousand dollars for a picture of a red gem.",
+      "angle": "A modern digital version of a 'Veblen Good'—buying something purely to show you can afford it.",
+      "why_care": "It’s a funny, slightly dark look at digital vanity and the early wild-west days of the App Store.",
+      "payoff": "Apple deleted the app in 24 hours, but the 'I Am Rich' legacy remains the ultimate digital flex.",
+      "visual_moments": [
+        "A finger tapping 'Buy' on a $999.99 button in the App Store.",
+        "The screen glowing with a single, static image of a red ruby.",
+        "The developer's bank account ticking up by $5,600 in a single afternoon."
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Digital Gold Rushes",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 8,
+            "unit": "app_sale",
+            "unit_price": 999.99,
+            "amount": 7999.92,
+            "seller": "Armin Heinrich",
+            "buyer": "8 Users"
+          },
+          {
+            "kind": "cost",
+            "amount": 2400,
+            "why": "Apple 30% Commission"
+          }
+        ],
+        "net": 5599.92,
+        "context": [
+          {
+            "amount": 999,
+            "why": "The maximum price allowed in the App Store at the time"
+          }
+        ]
+      },
+      "research_basis": "The 2008 launch and removal of the 'I Am Rich' app by Armin Heinrich.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 7,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-19T03:55+05:30"
     }
   ]
 }

@@ -8085,6 +8085,32 @@
       "yt_video_id": "5l2ETm5c7o4",
       "yt_state": "posted",
       "published_at": "2026-12-19T00:01+05:30"
+    },
+    {
+      "id": "20261219-015537-en-parliament-tally-fire",
+      "title": "The Wooden Sticks That Burned Parliament",
+      "topic": "Parliament Tally Fire",
+      "canonical_en": "The 1834 burning of the British Parliament caused by disposing of wooden tally sticks",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "A pile of old sticks burned down the British Parliament.",
+      "duration": 50.09,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_loophole",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261219-015537-en-parliament-tally-fire",
+      "status": "queued",
+      "created": "2026-12-19T03:55+05:30"
     }
   ],
   "version": 2,
