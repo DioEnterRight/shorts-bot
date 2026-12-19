@@ -4269,6 +4269,24 @@
       "video_id": "20261219-205409-en-the-toilet-paper-panic-of-19",
       "status": "produced",
       "created": "2026-12-19T23:18+05:30"
+    },
+    {
+      "canonical_en": "Why did the 1929 crash happen on a Tuesday?",
+      "question": "Why did the stock market crash specifically on Tuesday, October 29?",
+      "hook": "The market didn't crash because of bad news. It crashed because of a Tuesday.",
+      "angle": "Focuses on the specific mechanics of 'margin buying' and the 'margin call' cascade, explaining why the crash happened on a specific day when brokers forced liquidations, rather than just 'people got scared'.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "bittersweet",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-232053-en-1929-stock-market-crash-mech",
+      "status": "produced",
+      "created": "2026-12-20T00:38+05:30"
     }
   ],
   "backlog": [
@@ -5317,43 +5335,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why did the 1929 crash happen on a Tuesday?",
-      "title": "The Tuesday That Broke America",
-      "question": "Why did the stock market crash specifically on Tuesday, October 29?",
-      "hook": "The market didn't crash because of bad news. It crashed because of a Tuesday.",
-      "angle": "Focuses on the specific mechanics of 'margin buying' and the 'margin call' cascade, explaining why the crash happened on a specific day when brokers forced liquidations, rather than just 'people got scared'.",
-      "why_care": "It demystifies financial panics, showing they are often mechanical failures of leverage, not just human emotion.",
-      "payoff": "The market didn't fall. It was pushed off a cliff by its own rules.",
-      "visual_moments": [
-        "A calendar page flipping to October 29, 1929, with a red 'X' drawn on it.",
-        "A domino effect of stock certificates turning from green to red in a split second.",
-        "A broker slamming a 'SELL' button, causing a chain reaction of papers flying out of windows."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Crash Course",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_insider",
-        "structure": "cold_open_rewind",
-        "hook": "result_first",
-        "tone": "bittersweet",
-        "ending": "number_punch"
-      },
-      "research_basis": "Historical records of the 1929 stock market crash; details on margin trading practices of the 1920s (e.g., 'Black Tuesday' specifics).",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T20:52+05:30"
     },
     {
       "canonical_en": "Why do we tip people who are paid a salary?",
