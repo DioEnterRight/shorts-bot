@@ -1,0 +1,13 @@
+{
+  "version": "catalogue-v1",
+  "count": 703,
+  "vectors": 643,
+  "catalogue.sqlite": {
+    "url": "https://github.com/DioEnterRight/shorts-bot-sounds/releases/download/catalogue-v1/catalogue.sqlite",
+    "sha256": "5d3805c84a40ad466b08db5aeae8b80b44f3b8ace1d501e724b572a33704f47c"
+  },
+  "embeddings.npy": {
+    "url": "https://github.com/DioEnterRight/shorts-bot-sounds/releases/download/catalogue-v1/embeddings.npy",
+    "sha256": "d3f00c85ab9336a288f27fcf8d1d6b1fa13e4e09fb15ed829c0b5381b7e039d1"
+  }
+}
