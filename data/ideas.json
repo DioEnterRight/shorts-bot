@@ -4197,6 +4197,24 @@
       "video_id": "20261219-105515-hi-anda-tray-wala",
       "status": "produced",
       "created": "2026-12-19T12:55+05:30"
+    },
+    {
+      "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
+      "question": "How did a developer make thousands of dollars selling an app that had no features?",
+      "hook": "Eight people paid a thousand dollars for a picture of a red gem.",
+      "angle": "A modern digital version of a 'Veblen Good'—buying something purely to show you can afford it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-125740-en-the-1-000-i-am-rich-app",
+      "status": "produced",
+      "created": "2026-12-19T15:05+05:30"
     }
   ],
   "backlog": [
@@ -5282,68 +5300,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
-      "title": "The $1,000 App That Did Nothing",
-      "question": "How did a developer make thousands of dollars selling an app that had no features?",
-      "hook": "Eight people paid a thousand dollars for a picture of a red gem.",
-      "angle": "A modern digital version of a 'Veblen Good'—buying something purely to show you can afford it.",
-      "why_care": "It’s a funny, slightly dark look at digital vanity and the early wild-west days of the App Store.",
-      "payoff": "Apple deleted the app in 24 hours, but the 'I Am Rich' legacy remains the ultimate digital flex.",
-      "visual_moments": [
-        "A finger tapping 'Buy' on a $999.99 button in the App Store.",
-        "The screen glowing with a single, static image of a red ruby.",
-        "The developer's bank account ticking up by $5,600 in a single afternoon."
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Digital Gold Rushes",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "rise_and_fall",
-        "hook": "impossible_object",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 8,
-            "unit": "app_sale",
-            "unit_price": 999.99,
-            "amount": 7999.92,
-            "seller": "Armin Heinrich",
-            "buyer": "8 Users"
-          },
-          {
-            "kind": "cost",
-            "amount": 2400,
-            "why": "Apple 30% Commission"
-          }
-        ],
-        "net": 5599.92,
-        "context": [
-          {
-            "amount": 999,
-            "why": "The maximum price allowed in the App Store at the time"
-          }
-        ]
-      },
-      "research_basis": "The 2008 launch and removal of the 'I Am Rich' app by Armin Heinrich.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T03:55+05:30"
     }
   ]
 }

@@ -8257,6 +8257,32 @@
       "yt_video_id": "32gfask8r14",
       "yt_state": "posted",
       "published_at": "2026-12-19T14:27+05:30"
+    },
+    {
+      "id": "20261219-125740-en-the-1-000-i-am-rich-app",
+      "title": "The $1,000 App That Did Nothing",
+      "topic": "The $1,000 I Am Rich App",
+      "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "paradox",
+      "hook_line": "Eight people paid a thousand dollars for a picture of a red gem.",
+      "duration": 51.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261219-125740-en-the-1-000-i-am-rich-app",
+      "status": "queued",
+      "created": "2026-12-19T15:05+05:30"
     }
   ],
   "version": 2,
