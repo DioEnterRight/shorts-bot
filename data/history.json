@@ -3535,7 +3535,8 @@
       "ig_state": "posted",
       "yt_video_id": "0dyYufdFt8o",
       "yt_state": "posted",
-      "published_at": "2026-12-05T04:51+05:30"
+      "published_at": "2026-12-05T04:51+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-022908-en-why-a-dollar-bill-survives-t",
@@ -8144,8 +8145,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261219-035723-en-why-luxury-brands-burn-unsol",
-      "status": "queued",
-      "created": "2026-12-19T05:47+05:30"
+      "status": "published",
+      "created": "2026-12-19T05:47+05:30",
+      "slot": "2026-12-19 07:12",
+      "ig_media_id": "18124249565092600",
+      "ig_link": "https://www.instagram.com/reel/DhHLSDhz_Py/",
+      "ig_state": "posted",
+      "yt_video_id": "1zwUmGNXRWU",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T07:14+05:30"
     }
   ],
   "version": 2,
