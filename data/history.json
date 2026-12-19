@@ -3738,7 +3738,8 @@
       "ig_state": "posted",
       "yt_video_id": "Ytn2SD4ll2A",
       "yt_state": "posted",
-      "published_at": "2026-12-05T16:50+05:30"
+      "published_at": "2026-12-05T16:50+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-165539-en-the-comstock-blue-mud",
@@ -8281,8 +8282,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261219-125740-en-the-1-000-i-am-rich-app",
-      "status": "queued",
-      "created": "2026-12-19T15:05+05:30"
+      "status": "published",
+      "created": "2026-12-19T15:05+05:30",
+      "slot": "2026-12-19 16:48",
+      "ig_media_id": "18143572679508112",
+      "ig_link": "https://www.instagram.com/reel/DhINRoBtv3o/",
+      "ig_state": "posted",
+      "yt_video_id": "IB5GvgoPRm8",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T16:51+05:30"
     }
   ],
   "version": 2,
