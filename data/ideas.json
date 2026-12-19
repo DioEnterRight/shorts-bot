@@ -4161,6 +4161,24 @@
       "video_id": "20261219-055121-en-giffen-goods",
       "status": "produced",
       "created": "2026-12-19T07:34+05:30"
+    },
+    {
+      "canonical_en": "Why piggy banks are shaped like pigs due to a medieval linguistic misunderstanding",
+      "question": "Why are piggy banks shaped like pigs when pigs have nothing to do with money?",
+      "hook": "Your piggy bank is only a pig because of a medieval typo.",
+      "angle": "It links the evolution of language (pygg clay) to the physical shape of a common household object through a potter's mistake.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-073647-en-piggy-bank-origin",
+      "status": "produced",
+      "created": "2026-12-19T09:57+05:30"
     }
   ],
   "backlog": [
@@ -5308,43 +5326,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why piggy banks are shaped like pigs due to a medieval linguistic misunderstanding",
-      "title": "The 500-Year-Old Typo in Your Piggy Bank",
-      "question": "Why are piggy banks shaped like pigs when pigs have nothing to do with money?",
-      "hook": "Your piggy bank is only a pig because of a medieval typo.",
-      "angle": "It links the evolution of language (pygg clay) to the physical shape of a common household object through a potter's mistake.",
-      "why_care": "It’s a 'mind-blown' moment about a childhood staple everyone has owned but never questioned.",
-      "payoff": "Next time you drop a coin in, remember: you’re actually saving money in a 'pygg' jar.",
-      "visual_moments": [
-        "A medieval potter looking confused at a lump of orange clay labeled 'Pygg'.",
-        "The potter sculpting a literal pig with a coin slot on its back.",
-        "A transition from a 15th-century workshop to a modern kid's bedroom with the same pig shape."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "The Origin of Money",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "impossible_object",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Etymology of 'pygg' (orange clay) vs 'pig' (animal) in Middle English.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 7,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T03:55+05:30"
     },
     {
       "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
