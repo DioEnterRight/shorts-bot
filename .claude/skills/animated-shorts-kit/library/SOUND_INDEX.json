@@ -5237,7 +5237,7 @@
 "file": "sfx/sz/coins_05.opus",
 "seconds": 0.24,
 "tags": [
-"coins"
+"piece"
 ],
 "sha256": "cc24da349f48dbe45a1fd4e5389c8fe8c6789518d7c56a7ffb2175c3ae494b1d",
 "peak": 0.0983
@@ -5246,7 +5246,7 @@
 "file": "sfx/sz/coins_06.opus",
 "seconds": 0.62,
 "tags": [
-"coins"
+"piece"
 ],
 "sha256": "ac682d99a40f30fdb35df71c8a9a09f92bc8ca40ef73d5bd5a48c94aea328560",
 "peak": 0.1134

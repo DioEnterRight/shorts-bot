@@ -29,6 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STAGES = ["story", "voice", "look", "animatic", "hook", "sound", "final", "publish"]
+NARRATOR_WPM = (160, 185)  # Conversational English profile, including story pauses.
 WPM = (230, 250)            # sz-story timeline.md: tempo ~240 wpm
 # Language profiles: lines.json top-level "lang" ("en" default, "hi"). English = the pack (sz-story); Hindi = the Cons & Coins Hindi
 # channel rules (.claude/skills/animated-shorts-kit/channels/hindi: Devanagari-only voice, Roman Hinglish screen text, 2.78-2.97 words/s).
@@ -300,7 +301,10 @@ def stage_voice(ep: Path, R: Report):
     R.add(S, "timeline = script", want == got, "word sequence of timeline.json equals lines.json" if want == got else f"{len(got)} timeline words vs {len(want)} script words")
     speech = words[-1]["t1"] - words[0]["t0"]
     wpm = len(words) / speech * 60 if speech > 0 else 0
-    R.add(S, "pace", P["wpm"][0] <= wpm <= P["wpm"][1], f"{wpm:.0f} wpm (target {P['wpm'][0]}-{P['wpm'][1]} for {lang}; " + ("sz-story tempo ~240)" if lang == "en" else "Hindi channel 2.78-2.97 words/s)"))
+    directed = lang == "en" and tl.get("delivery") == "narrator"
+    lo, hi = NARRATOR_WPM if directed else P["wpm"]
+    label = "en narrator" if directed else lang
+    R.add(S, "pace", lo <= wpm <= hi, f"{wpm:.0f} wpm (target {lo}-{hi} for {label})")
     if lang == "hi":   # channels/hindi rule 1+3: screen text is Roman Hinglish, the caption is the voice line word by word
         roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’.,!?\- ]+", str(w.get("roman", "")) or "")]
         R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")

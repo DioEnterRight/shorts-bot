@@ -291,3 +291,18 @@ def test_hindi_captions_are_roman(tmp_path):
     assert json.loads(out) == [1, "Ek", "एक", "x"]
     src = (ROOT / "sz" / "ours" / "tools" / "sz_rules.py").read_text(encoding="utf-8")
     assert '"Roman captions on screen", "romanCaptions(" in film' in src
+
+
+def test_directed_english_has_its_own_pace_without_skipping_checks(tmp_path):
+    ep = episode(tmp_path, GOOD, words_per_s=2.85)
+    assert not rows(ep, "voice")["pace"]["ok"]
+    p = ep / "timeline.json"
+    data = json.loads(p.read_text())
+    data["delivery"] = "narrator"
+    p.write_text(json.dumps(data))
+    report = rows(ep, "voice")
+    assert report["pace"]["ok"]
+    assert not report["transcript check"]["ok"]
+    data["words"][-1]["t1"] += 15
+    p.write_text(json.dumps(data))
+    assert not rows(ep, "voice")["pace"]["ok"]

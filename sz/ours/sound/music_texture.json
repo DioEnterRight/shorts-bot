@@ -1,0 +1,176 @@
+{
+  "0491c369270c596815447238dedbeaf7c428983f13a9202b829349a5074a6b59": {
+    "hiss": -9.4,
+    "hum": 0.61,
+    "notes": 6.27,
+    "swell": 4.3
+  },
+  "1240b0a79ec36f800d64e379a62ca706a1ef39b1118f85559ba7de2ed6b8344a": {
+    "hiss": -21.5,
+    "hum": 0.42,
+    "notes": 2.96,
+    "swell": 7.5
+  },
+  "20e5e4cf61892011a1f58f4ba815e86a10b04a3ba10186a402d1933dafe95dc7": {
+    "hiss": -20.8,
+    "hum": 0.52,
+    "notes": 3.82,
+    "swell": 3.6
+  },
+  "23396251db66f3d1aa2ca9c4c51ee997b47fa8bf2a01691fc3d3408a264691b0": {
+    "hiss": -32.5,
+    "hum": 0.61,
+    "notes": 2.16,
+    "swell": 15.1
+  },
+  "2767a9f582205a429b5c34d8b9f7acf22361d3038ccecdb7c729237d4d5e4e02": {
+    "hiss": -34.6,
+    "hum": 0.83,
+    "notes": 2.58,
+    "swell": 6.4
+  },
+  "278fa7b474062d3f74e03ed0cda908f59e44cc4e7b3653a7a7ed86a34bec3aa0": {
+    "hiss": -26.4,
+    "hum": 0.89,
+    "notes": 5.5,
+    "swell": 1.3
+  },
+  "3173457dec114bfa9e7431383211d09f8b3250b8edad96beb20f38af24b0dbe4": {
+    "hiss": -26.6,
+    "hum": 0.31,
+    "notes": 2.74,
+    "swell": 2.7
+  },
+  "4f4cc22243890924113f7840d1d6b80369aee3ef3494f508e3f17c3ba278ef15": {
+    "hiss": -19.3,
+    "hum": 0.51,
+    "notes": 4.05,
+    "swell": 5.7
+  },
+  "530ec671c53fd20ea55d8ea0a4d7a196096d9a0b84fc46a5b7e78464930b7947": {
+    "hiss": -28.1,
+    "hum": 0.55,
+    "notes": 2.37,
+    "swell": 16.5
+  },
+  "5d994e75c300fddc92fef48ed7883d60b52dc189acd0f64ab22ced1bf4edb95b": {
+    "hiss": -32.1,
+    "hum": 0.89,
+    "notes": 2.06,
+    "swell": 7.9
+  },
+  "616f834624eb793ca3a2fddf1e92f4cb6ca036c3e9914fe21650fc01eab8e4ac": {
+    "hiss": -21.2,
+    "hum": 0.34,
+    "notes": 2.99,
+    "swell": 7.0
+  },
+  "6cf1d4e2cea3744db2fc68da331bd3496b5a820f57d3ec71068266bd4c5e0ba8": {
+    "hiss": -65.1,
+    "hum": 0.24,
+    "notes": 3.34,
+    "swell": 6.7
+  },
+  "714fe9b243d574b82dcb3394227785e574fc46e22d222631e056cec20e178373": {
+    "hiss": -22.8,
+    "hum": 0.56,
+    "notes": 4.32,
+    "swell": 2.2
+  },
+  "7368e59f3379288200e303b0fc565ce3ebbdd26b5ce0d72cecda5e245ace786b": {
+    "hiss": -26.0,
+    "hum": 0.8,
+    "notes": 5.82,
+    "swell": 5.7
+  },
+  "822810716c8dab83cfaffc06caa445e48b2c0e4605f720b6cba928716b2f8f94": {
+    "hiss": -30.2,
+    "hum": 0.64,
+    "notes": 3.01,
+    "swell": 10.7
+  },
+  "83b83bdb0bee3f0e128b9a082783577c99c3104b28f75e950dfcf075b77a6a8b": {
+    "hiss": -26.5,
+    "hum": 0.83,
+    "notes": 5.35,
+    "swell": 4.5
+  },
+  "83b939a01226419a27390a97526cf691d67e0d3f3f4f67410c1950ddfe6d1823": {
+    "hiss": -66.3,
+    "hum": 0.9,
+    "notes": 2.59,
+    "swell": 6.3
+  },
+  "8a6ea3a71c80ae0e906e0c78b054185993fd95d2514b2542902dbdf1869c34ff": {
+    "hiss": -25.1,
+    "hum": 0.87,
+    "notes": 4.3,
+    "swell": 9.3
+  },
+  "951b7eb4ccf8537fbb0946bba4a8475cc4b418a7395f975d481268e96441e2b1": {
+    "hiss": -18.1,
+    "hum": 0.78,
+    "notes": 8.14,
+    "swell": 1.2
+  },
+  "a0b7848941314c7ad54cb25fdc04e84093a06ef99f0fbbc4d1fbcef8e6fa10fc": {
+    "hiss": -13.5,
+    "hum": 0.55,
+    "notes": 5.44,
+    "swell": 1.6
+  },
+  "a332407b3cede4bd5ececc05d5c79e916260bc20139084b4a522af69fca21a3a": {
+    "hiss": -18.6,
+    "hum": 0.41,
+    "notes": 4.03,
+    "swell": 4.6
+  },
+  "a38eebb75bff0d3a50575256278eb47313c72994f988959360266f9ae16ef280": {
+    "hiss": -20.1,
+    "hum": 0.13,
+    "notes": 2.34,
+    "swell": 3.3
+  },
+  "b2c8e83514044b2bae601152b7fc20a38698f29a811a1643cf4a12e3088a13d7": {
+    "hiss": -32.4,
+    "hum": 0.47,
+    "notes": 2.29,
+    "swell": 5.9
+  },
+  "b6e0d77e4b4a2c54b74954fc527df5756cd8113359fbf20664c18127e8121a2b": {
+    "hiss": -19.0,
+    "hum": 0.74,
+    "notes": 4.58,
+    "swell": 8.4
+  },
+  "c97745bc57ab117eeb568c090dc8b80e38626bc9023ae163fef49bda8681f52b": {
+    "hiss": -28.1,
+    "hum": 0.17,
+    "notes": 3.18,
+    "swell": 6.2
+  },
+  "d9162702bee6fcaf89e5254e0b53f05abc6151856ecd0d17b3dafc3facea8c59": {
+    "hiss": -29.4,
+    "hum": 0.14,
+    "notes": 3.04,
+    "swell": 9.4
+  },
+  "e0eb07490781a66275fbce7254f200b131d2316714e2de76c5dd9dcd7d02d920": {
+    "hiss": -17.4,
+    "hum": 0.4,
+    "notes": 4.73,
+    "swell": 3.2
+  },
+  "e85c0c2b41acc833ba62c30f945fdef99de47855b909a93130580b3d09c36102": {
+    "hiss": -13.9,
+    "hum": 0.08,
+    "notes": 4.22,
+    "swell": 4.6
+  },
+  "f85ab86d39add0f7b03bb5c3ff19dad619c48b16c45d0e14af6f8f4d6a5ef3be": {
+    "hiss": -46.8,
+    "hum": 0.68,
+    "notes": 2.62,
+    "swell": 17.0
+  }
+}

@@ -59,7 +59,12 @@ def mix(voice_wav, sfx_events, mood, sfx_db=-10.0):
     music = np.pad(music, ((0, n - len(music)), (0, 0)))
     sfx = np.zeros((n, 2))
     for t, name in sfx_events:
-        A.place(sfx, A.SFX[name](), float(t), 0.8)
+        if isinstance(name, dict) and "library_id" in name:
+            from .sound_library import reviewed_audio
+            clip = reviewed_audio(name, sr)
+        else:
+            clip = A.SFX[name]()
+        A.place(sfx, clip, float(t), 0.8)
     env = A.lp(np.abs(voice).mean(1), 6, 1)
     gate = env > np.percentile(env[env > 0], 40) * 0.5
     vref = np.sqrt(np.mean(voice[gate] ** 2))
