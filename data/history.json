@@ -8213,8 +8213,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261219-073647-en-piggy-bank-origin",
-      "status": "queued",
-      "created": "2026-12-19T09:57+05:30"
+      "status": "published",
+      "created": "2026-12-19T09:57+05:30",
+      "slot": "2026-12-19 12:00",
+      "ig_media_id": "18606984655065922",
+      "ig_link": "https://www.instagram.com/reel/DhHsPHKIHR8/",
+      "ig_state": "posted",
+      "yt_video_id": "D97YTbmtXw8",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T12:02+05:30"
     }
   ],
   "version": 2,

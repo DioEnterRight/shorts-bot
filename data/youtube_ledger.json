@@ -1369,6 +1369,12 @@
       "video_id": "w4RxIf-lO7s",
       "local_id": "20261219-055121-en-giffen-goods",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-19T06:32:50+00:00",
+      "video_id": "D97YTbmtXw8",
+      "local_id": "20261219-073647-en-piggy-bank-origin",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2183,6 +2189,10 @@
     {
       "ts": "2026-12-19T04:08:20+00:00",
       "local_id": "20261219-055121-en-giffen-goods"
+    },
+    {
+      "ts": "2026-12-19T06:32:50+00:00",
+      "local_id": "20261219-073647-en-piggy-bank-origin"
     }
   ],
   "attempts": [
@@ -3200,6 +3210,11 @@
       "ts": "2026-12-19T04:08:20+00:00",
       "local_id": "20261219-055121-en-giffen-goods",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-19T06:32:50+00:00",
+      "local_id": "20261219-073647-en-piggy-bank-origin",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3494,5 +3509,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-19T04:08:20+00:00"
+  "last_reconcile": "2026-12-19T06:32:50+00:00"
 }
