@@ -4215,6 +4215,24 @@
       "video_id": "20261219-125740-en-the-1-000-i-am-rich-app",
       "status": "produced",
       "created": "2026-12-19T15:05+05:30"
+    },
+    {
+      "canonical_en": "The Poyais Scam: Selling a country that didn't exist",
+      "question": "How did one man convince hundreds of people to move to a country that wasn't on the map?",
+      "hook": "He sold thousands of acres of land in a country that didn't exist.",
+      "angle": "Focuses on the sheer audacity of printing a fake country's currency and maps to fool the London Stock Exchange.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-150708-en-the-poyais-scam",
+      "status": "produced",
+      "created": "2026-12-19T18:28+05:30"
     }
   ],
   "backlog": [
