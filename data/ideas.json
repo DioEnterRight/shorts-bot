@@ -4287,6 +4287,24 @@
       "video_id": "20261219-232053-en-1929-stock-market-crash-mech",
       "status": "produced",
       "created": "2026-12-20T00:38+05:30"
+    },
+    {
+      "canonical_en": "Why do we tip people who are paid a salary?",
+      "question": "Why do we tip baristas and waiters who already get paid?",
+      "hook": "You are paying your waiter twice for the same coffee.",
+      "angle": "Explains the psychological shift from 'gratuity' (a gift) to 'wage supplement' (a mandatory fee) and how it creates a 'double payment' perception that annoys customers but boosts staff income.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "what_if",
+        "hook": "you_did_this",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "status": "produced",
+      "created": "2026-12-20T02:31+05:30"
     }
   ],
   "backlog": [
@@ -5335,43 +5353,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why do we tip people who are paid a salary?",
-      "title": "The Tip That Isn't a Tip",
-      "question": "Why do we tip baristas and waiters who already get paid?",
-      "hook": "You are paying your waiter twice for the same coffee.",
-      "angle": "Explains the psychological shift from 'gratuity' (a gift) to 'wage supplement' (a mandatory fee) and how it creates a 'double payment' perception that annoys customers but boosts staff income.",
-      "why_care": "It touches on a universal frustration in modern service industries and explains the hidden economics of service work.",
-      "payoff": "The tip isn't a thank you. It's your salary, minus the benefits.",
-      "visual_moments": [
-        "A customer handing a coffee cup to a barista, who then hands the customer a receipt with a 'TIP' line already filled in.",
-        "A split screen: one side shows a waiter getting a small wage, the other side shows a waiter getting a huge stack of tips.",
-        "The customer looking confused as their wallet shrinks while the waiter's pocket grows."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Mind Tricks",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "what_if",
-        "hook": "you_did_this",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "Studies on tipping behavior and the shift from voluntary to mandatory tipping in the US; labor economics on wage structures.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T20:52+05:30"
     },
     {
       "canonical_en": "Why do we feel bad when we waste food?",

@@ -8427,6 +8427,32 @@
       "yt_video_id": "aVYvGfVFQ1M",
       "yt_state": "posted",
       "published_at": "2026-12-20T02:27+05:30"
+    },
+    {
+      "id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "title": "The Tip That Isn't a Tip",
+      "topic": "The Tip That Isn't a Tip",
+      "canonical_en": "Why do we tip people who are paid a salary?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "You are paying your waiter twice for the same coffee.",
+      "duration": 51.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "what_if",
+        "hook": "you_did_this",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "status": "queued",
+      "created": "2026-12-20T02:31+05:30"
     }
   ],
   "version": 2,

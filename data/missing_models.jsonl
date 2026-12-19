@@ -123,3 +123,4 @@
 {"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_throne", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 12 prop 1"}
 {"ts": "2026-12-19T15:32:43Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "brain diagram", "then": "made/brain_diagram", "where": "beat 9 prop 1"}
 {"ts": "2026-12-19T15:50:29Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_throne", "then": "made/tp_throne", "where": "beat 12 prop 1"}
+{"ts": "2026-12-19T19:36:18Z", "video": "20261220-004019-en-the-tip-that-isn-t-a-tip", "by": "freellm", "asked": "gavel", "then": "make failed: make needs at least 3 shapes (a real object has parts: body, trim, handle...)", "where": "beat 6 prop 1"}
