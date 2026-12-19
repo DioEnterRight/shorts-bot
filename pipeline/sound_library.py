@@ -1,6 +1,7 @@
 """Search the versioned public catalogue or its private local overlay. Fetch one verified member."""
 from __future__ import annotations
 
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -30,41 +31,82 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def atomic(path, data):
+def _save(path, stream, digest=None, *, limit=256 * 1024**2, exact=False):
+    """Commit a complete download only after its size and SHA-256 pass."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        tmp.write(data)
-    Path(tmp.name).replace(path)
+    hasher = hashlib.sha256()
+    size = 0
+    tmp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    part = Path(tmp.name)
+    try:
+        with tmp as dst:
+            while chunk := stream.read(min(1024**2, limit - size + 1)):
+                size += len(chunk)
+                if size > limit:
+                    raise ValueError("Asset exceeds size limit")
+                hasher.update(chunk)
+                dst.write(chunk)
+        if (exact and size != limit) or (digest and hasher.hexdigest() != digest):
+            raise ValueError("Invalid catalogue asset")
+        part.replace(path)
+    finally:
+        part.unlink(missing_ok=True)
     return path
 
 
+def atomic(path, data):
+    from io import BytesIO
+    return _save(path, BytesIO(data), limit=len(data))
+
+
+def matches(path, digest):
+    try:
+        with path.open("rb") as f:
+            return hashlib.file_digest(f, "sha256").hexdigest() == digest
+    except FileNotFoundError:
+        return False
+
+
 def download(url, digest, path):
-    if path.exists() and sha(path.read_bytes()) == digest:
+    if not re.fullmatch("[0-9a-f]{64}", digest):
+        raise ValueError("Invalid digest")
+    if matches(path, digest):
         return path
     if not url.startswith("https://"):
         raise ValueError("Expected an HTTPS catalogue URL")
     with urlopen(url, timeout=90) as f:
-        data = f.read(256 * 1024**2 + 1)
-    if len(data) > 256 * 1024**2 or sha(data) != digest:
-        raise ValueError("Invalid catalogue asset")
-    return atomic(path, data)
+        return _save(path, f, digest)
 
 
-def install(lock=LOCK, cache=CACHE):
+@lru_cache(maxsize=8)
+def _ensure_catalogue(path, url, digest, identity):
+    # A replacement, write or size change invalidates the process-local verified snapshot.
+    return download(url, digest, path)
+
+
+def install(lock=LOCK, cache=CACHE, *, semantic=True):
     spec = json.loads(Path(lock).read_text(encoding="utf8"))
+    if not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", spec["version"]):
+        raise ValueError("Invalid catalogue version")
     dest = Path(cache) / spec["version"]
     for name in ("catalogue.sqlite", "embeddings.npy"):
-        if name in spec:
-            download(spec[name]["url"], spec[name]["sha256"], dest / name)
+        if name in spec and (semantic or name == "catalogue.sqlite"):
+            path = dest / name
+            if not path.exists():
+                download(spec[name]["url"], spec[name]["sha256"], path)
+            else:
+                stat = path.stat()
+                identity = stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size
+                _ensure_catalogue(path, spec[name]["url"], spec[name]["sha256"], identity)
     return dest / "catalogue.sqlite"
 
 
-def catalogue(path=None):
+def catalogue(path=None, *, semantic=False):
     if path:
         return Path(path)
     private = CACHE / "local" / "catalogue.sqlite"
-    return private if private.is_file() else install()
+    return private if private.is_file() else install(semantic=semantic)
 
 
 def index(path, rows):
@@ -99,14 +141,21 @@ def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top
     terms = tokens(query)
     if not terms or top < 1:
         return []
-    path = catalogue(db)
+    path = catalogue(db, semantic=encoder is not None)
     conn = connect(path)
     try:
         match = " OR ".join('"' + t + '"' for t in terms)
         words = {k: set(s.split()) for k, s in conn.execute(
             "SELECT key, words FROM labels WHERE labels MATCH ?", (match,))}
-        candidates = conn.execute("SELECT body FROM items WHERE (? IS NULL OR kind=?) AND duration BETWEEN ? AND ?",
-                                  (kind, kind, min_len, max_len))
+        # Resolve exact FTS hits via the primary key without decoding every sound.
+        where = "(? IS NULL OR kind=?) AND duration BETWEEN ? AND ?"
+        params = (kind, kind, min_len, max_len)
+        if encoder is None:
+            candidates = conn.execute(
+                "SELECT body FROM items WHERE id IN (SELECT key FROM labels WHERE labels MATCH ?) AND " + where,
+                (match, *params))
+        else:
+            candidates = conn.execute("SELECT body FROM items WHERE " + where, params)
         # Include non-literal hits only with a semantic encoder.
         ranked = []
         similarities = None
@@ -141,10 +190,12 @@ def member(row, cache):
         raise ValueError("Bad pack bounds")
     end = start + size - 1
     whole = cache / (row["pack_sha"] + ".tar")
-    if whole.exists() and sha(whole.read_bytes()) == row["pack_sha"]:
+    if whole.is_file() and whole.stat().st_size == total:
         with whole.open("rb") as fp:
             fp.seek(start)
-            return fp.read(size)
+            cached = fp.read(size)
+            if sha(cached) == row["sha256"]:
+                return cached
     req = Request(row["pack_url"], headers={"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"})
     with urlopen(req, timeout=90) as response:
         if response.status == 206:
@@ -153,11 +204,10 @@ def member(row, cache):
             return response.read(size + 1)
         if response.status != 200:
             raise ValueError("Pack request failed")
-        raw = response.read(total + 1)
-    if len(raw) != total or sha(raw) != row["pack_sha"]:
-        raise ValueError("Invalid whole pack")
-    atomic(whole, raw)
-    return raw[start:start+size]
+        _save(whole, response, row["pack_sha"], limit=total, exact=True)
+    with whole.open("rb") as fp:
+        fp.seek(start)
+        return fp.read(size)
 
 
 def fetch(key, *, db=None, cache=CACHE):
@@ -172,14 +222,14 @@ def fetch(key, *, db=None, cache=CACHE):
     row = json.loads(item[0])
     if row.get("local"):
         file = Path(row["local"])
-        if sha(file.read_bytes()) != row["sha256"]:
+        if not matches(file, row["sha256"]):
             raise ValueError("Local file changed")
         return file
     if not re.fullmatch("[0-9a-f]{64}", row["sha256"]) or row["extension"] not in {
             ".ogg", ".opus", ".flac", ".wav", ".mp3", ".aiff"}:
         raise ValueError("Bad catalogue member")
     dest = Path(cache) / "audio" / (row["sha256"] + row["extension"])
-    if dest.exists() and sha(dest.read_bytes()) == row["sha256"]:
+    if matches(dest, row["sha256"]):
         return dest
     if row.get("source") == "mixkit":
         if not row["url"].startswith("https://assets.mixkit.co/"):
@@ -212,7 +262,10 @@ def cue_sheet(episode, db, encoder=None):
     """Separate suggestions from edits. Keep exact frame or word times from the director."""
     folder = Path(episode) / "audio"
     events = json.loads((folder / "events.json").read_text(encoding="utf8"))
+    from tools.sounds.synthesize import audition, effect
+
     sheet = []
+    auditions = {}
     for ev in events:
         description = ev.get("event") or ev["sfx"]
         layer = "ambience" if ev.get("sfx", "").startswith("amb_") else "sfx"
@@ -220,6 +273,29 @@ def cue_sheet(episode, db, encoder=None):
         sheet.append({"start": ev.get("t"), "length": ev.get("dur"), "kind": layer,
                       "description": description, "current": ev.get("sfx"),
                       "candidates": [dict(id=r["id"], score=r["score"], clap=r["clap"]) for r in picks]})
+        if layer == "sfx" and (not picks or picks[0]["score"] < .55):
+            try:
+                kind = effect(description)
+            except ValueError:
+                continue
+            if kind not in auditions:
+                # Audition once per sound across director retries. Never mix an unreviewed take.
+                root = folder / "auditions"
+                previous = sorted(root.glob(kind.replace(" ", "-") + "-*/audition.json"))
+                manifest = None
+                for item in previous:
+                    try:
+                        saved = json.loads(item.read_text(encoding="utf8"))
+                        if saved["kind"] == kind and len(saved["takes"]) == 4 and all(
+                            t["file"] == f"take-{i}.wav" and matches(item.parent / t["file"], t["sha256"])
+                            for i, t in enumerate(saved["takes"])
+                        ):
+                            manifest = item
+                            break
+                    except (OSError, KeyError, TypeError, ValueError):
+                        continue
+                auditions[kind] = (manifest or audition(description, root)).relative_to(folder).as_posix()
+            sheet[-1]["audition"] = auditions[kind]
     atomic(folder / "library_candidates.json", json.dumps(sheet, indent=1).encode())
     return sheet
 
@@ -252,10 +328,16 @@ def reviewed_audio(event, sr):
     """Bind a saved approval to the exact trimmed samples the mixer will play."""
     from .sound_judge import judge
     proof = event["verdict"]
-    if not judge(proof["metrics"], review=proof["review"], clap=proof["clap"], threshold=proof["threshold"])["ok"]:
+    if proof.get("ok") is not True or proof.get("status") != "pass":
+        raise ValueError("Cue has not passed review")
+    if not judge(proof["metrics"], duration=event["length"], review=proof["review"],
+                 clap=proof["clap"], threshold=proof["threshold"])["ok"]:
         raise ValueError("Cue has not passed review")
     file = fetch(event["library_id"], db=os.getenv("SHORTS_SOUND_DB"))
     clip = prepare(file, event["length"], sr, start=event.get("start", 0.))
-    if clip.shape[1] not in (1, 2) or sha(clip.tobytes()) != event["sample_sha256"] or sr != proof["metrics"]["sample_rate"]:
+    metrics = proof["metrics"]
+    if (clip.shape[1] not in (1, 2) or metrics["channels"] != clip.shape[1]
+            or sr != metrics["sample_rate"] or abs(metrics["duration"] * sr - len(clip)) > 1
+            or len(clip) < round(event["length"] * sr) or sha(clip.tobytes()) != event["sample_sha256"]):
         raise ValueError("Cue changed after review")
     return clip[:, 0] if clip.shape[1] == 1 else clip
