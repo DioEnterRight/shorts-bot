@@ -8222,6 +8222,32 @@
       "yt_video_id": "D97YTbmtXw8",
       "yt_state": "posted",
       "published_at": "2026-12-19T12:02+05:30"
+    },
+    {
+      "id": "20261219-105515-hi-anda-tray-wala",
+      "title": "Anda Tray Wala 🥚",
+      "topic": "Anda Tray Wala",
+      "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "इस लड़के ने अंडे की खाली ट्रे से चालीस दिन में ₹17,000 कमा लिए!",
+      "duration": 55.91,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261219-105515-hi-anda-tray-wala",
+      "status": "queued",
+      "created": "2026-12-19T12:55+05:30"
     }
   ],
   "version": 2,

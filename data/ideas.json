@@ -4179,6 +4179,24 @@
       "video_id": "20261219-073647-en-piggy-bank-origin",
       "status": "produced",
       "created": "2026-12-19T09:57+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",
+      "question": "अंडे खत्म होते ही खाली ट्रे का क्या होता है?",
+      "hook": "इस लड़के ने अंडे की खाली ट्रे से 40 दिन में ₹17,000 कमा लिए!",
+      "angle": "R1 waste to product, with the buyer being the same trade (egg sellers and wholesalers always short of trays). No transformation is needed, only sorting and bundling.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261219-105515-hi-anda-tray-wala",
+      "status": "produced",
+      "created": "2026-12-19T12:55+05:30"
     }
   ],
   "backlog": [
@@ -4672,68 +4690,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",
-      "title": "Anda Tray Wala 🥚",
-      "question": "अंडे खत्म होते ही खाली ट्रे का क्या होता है?",
-      "hook": "इस लड़के ने अंडे की खाली ट्रे से 40 दिन में ₹17,000 कमा लिए!",
-      "angle": "R1 waste to product, with the buyer being the same trade (egg sellers and wholesalers always short of trays). No transformation is needed, only sorting and bundling.",
-      "why_care": "It shows that the 'garbage' of one shop is the raw material of another.",
-      "payoff": "मॉडल: एक दुकान का कचरा, दूसरे का सामान।",
-      "visual_moments": [
-        "Towers of trays on a cycle-rickshaw",
-        "Bystander mocks: 'ट्रे भी कोई खरीदता है?'",
-        "Bundled stacks handed over to a wholesaler"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "grahak",
-        "structure": "karz_season_galti",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 4000,
-            "unit": "tray",
-            "unit_price": 7,
-            "amount": 28000,
-            "seller": "hero",
-            "buyer": "egg wholesalers and small egg vendors"
-          },
-          {
-            "kind": "cost",
-            "amount": 8000,
-            "why": "buying 4,000 used trays at ₹2 each"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "tempo transport"
-          }
-        ],
-        "net": 17000,
-        "context": []
-      },
-      "research_basis": "Evergreen. Prices are rough estimates that need a local check.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A 21-year-old buys used class-12 guides from seniors who have passed and resells them to board-exam students, netting ₹25,000 in 45 days",
