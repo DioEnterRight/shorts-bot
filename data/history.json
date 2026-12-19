@@ -8120,6 +8120,32 @@
       "yt_video_id": "IlZoF0J4FsM",
       "yt_state": "posted",
       "published_at": "2026-12-19T04:50+05:30"
+    },
+    {
+      "id": "20261219-035723-en-why-luxury-brands-burn-unsol",
+      "title": "Why Luxury Brands Burn Their Own Clothes",
+      "topic": "Why luxury brands burn unsold stock",
+      "canonical_en": "Why luxury brands like Burberry burn unsold stock to maintain brand exclusivity",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "strange_action",
+      "hook_line": "A fashion brand burned thirty-seven million dollars of its own clothes.",
+      "duration": 58.81,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261219-035723-en-why-luxury-brands-burn-unsol",
+      "status": "queued",
+      "created": "2026-12-19T05:47+05:30"
     }
   ],
   "version": 2,

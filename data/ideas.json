@@ -4125,6 +4125,24 @@
       "video_id": "20261219-015537-en-parliament-tally-fire",
       "status": "produced",
       "created": "2026-12-19T03:55+05:30"
+    },
+    {
+      "canonical_en": "Why luxury brands like Burberry burn unsold stock to maintain brand exclusivity",
+      "question": "Why would a fashion brand burn $37 million worth of perfectly good clothes?",
+      "hook": "A luxury brand burned 37 million dollars of its own clothes.",
+      "angle": "Explores the 'Veblen effect' and the business logic of destroying supply to protect perceived value.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-035723-en-why-luxury-brands-burn-unsol",
+      "status": "produced",
+      "created": "2026-12-19T05:47+05:30"
     }
   ],
   "backlog": [
@@ -5272,68 +5290,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why luxury brands like Burberry burn unsold stock to maintain brand exclusivity",
-      "title": "Why Luxury Brands Burn Their Own Clothes",
-      "question": "Why would a fashion brand burn $37 million worth of perfectly good clothes?",
-      "hook": "A luxury brand burned 37 million dollars of its own clothes.",
-      "angle": "Explores the 'Veblen effect' and the business logic of destroying supply to protect perceived value.",
-      "why_care": "It’s an outrageous waste of money that highlights the 'dark side' of the luxury industry.",
-      "payoff": "To a luxury brand, a discount is more expensive than a fire.",
-      "visual_moments": [
-        "A pile of high-end trench coats being tossed into a giant industrial incinerator.",
-        "A graph showing the brand's 'prestige' plummeting if the coats were sold at a discount store.",
-        "The CEO watching the smoke rise while holding a champagne glass."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "The Price of Prestige",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "why_mechanism",
-        "hook": "strange_action",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "cost",
-            "amount": 37000000,
-            "why": "Market value of destroyed stock"
-          },
-          {
-            "kind": "revenue",
-            "amount": 0,
-            "seller": "Brand",
-            "buyer": "Incinerator",
-            "qty": 1,
-            "unit": "pile",
-            "unit_price": 0
-          }
-        ],
-        "net": -37000000,
-        "context": [
-          {
-            "amount": 100000000,
-            "why": "Estimated brand equity saved by avoiding discounts"
-          }
-        ]
-      },
-      "research_basis": "Burberry's 2018 annual report and subsequent policy change.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 10
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T03:55+05:30"
     },
     {
       "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
