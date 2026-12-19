@@ -8315,8 +8315,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261219-150708-en-the-poyais-scam",
-      "status": "queued",
-      "created": "2026-12-19T18:28+05:30"
+      "status": "published",
+      "created": "2026-12-19T18:28+05:30",
+      "slot": "2026-12-19 19:12",
+      "ig_media_id": "18109426748643642",
+      "ig_link": "https://www.instagram.com/reel/DhIdocotY4C/",
+      "ig_state": "posted",
+      "yt_video_id": "ihiGzmCwBIg",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T19:14+05:30"
     }
   ],
   "version": 2,

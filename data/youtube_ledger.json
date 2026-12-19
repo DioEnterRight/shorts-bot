@@ -1381,6 +1381,12 @@
       "video_id": "IB5GvgoPRm8",
       "local_id": "20261219-125740-en-the-1-000-i-am-rich-app",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-19T13:44:28+00:00",
+      "video_id": "ihiGzmCwBIg",
+      "local_id": "20261219-150708-en-the-poyais-scam",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2207,6 +2213,10 @@
     {
       "ts": "2026-12-19T11:21:31+00:00",
       "local_id": "20261219-125740-en-the-1-000-i-am-rich-app"
+    },
+    {
+      "ts": "2026-12-19T13:44:28+00:00",
+      "local_id": "20261219-150708-en-the-poyais-scam"
     }
   ],
   "attempts": [
@@ -3239,6 +3249,11 @@
       "ts": "2026-12-19T11:21:31+00:00",
       "local_id": "20261219-125740-en-the-1-000-i-am-rich-app",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-19T13:44:28+00:00",
+      "local_id": "20261219-150708-en-the-poyais-scam",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3533,5 +3548,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-19T11:21:31+00:00"
+  "last_reconcile": "2026-12-19T13:44:28+00:00"
 }
