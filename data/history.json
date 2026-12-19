@@ -3773,7 +3773,8 @@
       "ig_state": "posted",
       "yt_video_id": "ZHae7X0iKr0",
       "yt_state": "posted",
-      "published_at": "2026-12-05T21:49+05:30"
+      "published_at": "2026-12-05T21:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-195503-en-the-ugly-potato-millionaire",
@@ -8382,8 +8383,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261219-205409-en-the-toilet-paper-panic-of-19",
-      "status": "queued",
-      "created": "2026-12-19T23:18+05:30"
+      "status": "published",
+      "created": "2026-12-19T23:18+05:30",
+      "slot": "2026-12-20 00:00",
+      "ig_media_id": "18108205463639084",
+      "ig_link": "https://www.instagram.com/reel/DhI-l8NTQVP/",
+      "ig_state": "posted",
+      "yt_video_id": "3M5EoSqYHv0",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T00:02+05:30"
     }
   ],
   "version": 2,
