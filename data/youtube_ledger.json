@@ -1399,6 +1399,12 @@
       "video_id": "aVYvGfVFQ1M",
       "local_id": "20261219-232053-en-1929-stock-market-crash-mech",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-19T23:32:30+00:00",
+      "video_id": "xBVJ5-CPH4Q",
+      "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2241,6 +2247,10 @@
     {
       "ts": "2026-12-19T20:57:18+00:00",
       "local_id": "20261219-232053-en-1929-stock-market-crash-mech"
+    },
+    {
+      "ts": "2026-12-19T23:32:30+00:00",
+      "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip"
     }
   ],
   "attempts": [
@@ -3293,6 +3303,11 @@
       "ts": "2026-12-19T20:57:18+00:00",
       "local_id": "20261219-232053-en-1929-stock-market-crash-mech",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-19T23:32:30+00:00",
+      "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3587,5 +3602,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-19T20:57:18+00:00"
+  "last_reconcile": "2026-12-19T23:32:30+00:00"
 }

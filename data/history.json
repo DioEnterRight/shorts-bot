@@ -3875,7 +3875,8 @@
       "ig_state": "posted",
       "yt_video_id": "4dCFmTBu5Jg",
       "yt_state": "posted",
-      "published_at": "2026-12-06T05:01+05:30"
+      "published_at": "2026-12-06T05:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-011744-hi-why-smaller-luxury-bags-cost",
@@ -8451,8 +8452,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261220-004019-en-the-tip-that-isn-t-a-tip",
-      "status": "queued",
-      "created": "2026-12-20T02:31+05:30"
+      "status": "published",
+      "created": "2026-12-20T02:31+05:30",
+      "slot": "2026-12-20 04:48",
+      "ig_media_id": "17896039773456886",
+      "ig_link": "https://www.instagram.com/reel/DhJg7Y3u7qY/",
+      "ig_state": "posted",
+      "yt_video_id": "xBVJ5-CPH4Q",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T05:02+05:30"
     },
     {
       "id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
