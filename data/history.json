@@ -3569,7 +3569,8 @@
       "ig_state": "posted",
       "yt_video_id": "1MJ-AYnGQkU",
       "yt_state": "posted",
-      "published_at": "2026-12-05T07:15+05:30"
+      "published_at": "2026-12-05T07:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-042200-hi-why-zero-balance-accounts-ar",
@@ -3635,7 +3636,8 @@
       "ig_state": "posted",
       "yt_video_id": "OJ7kz9BTMjk",
       "yt_state": "posted",
-      "published_at": "2026-12-05T09:38+05:30"
+      "published_at": "2026-12-05T09:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-075051-en-why-cards-hurt-less-than-cas",
@@ -8178,8 +8180,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261219-055121-en-giffen-goods",
-      "status": "queued",
-      "created": "2026-12-19T07:34+05:30"
+      "status": "published",
+      "created": "2026-12-19T07:34+05:30",
+      "slot": "2026-12-19 09:36",
+      "ig_media_id": "18134317975892348",
+      "ig_link": "https://www.instagram.com/reel/DhHbt7YhNrZ/",
+      "ig_state": "posted",
+      "yt_video_id": "w4RxIf-lO7s",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T09:38+05:30"
     }
   ],
   "version": 2,
