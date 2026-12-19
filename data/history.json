@@ -3603,7 +3603,8 @@
       "ig_state": "posted",
       "yt_video_id": "X9yCtcCr3RY",
       "yt_state": "posted",
-      "published_at": "2026-12-05T19:15+05:30"
+      "published_at": "2026-12-05T19:15+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261205-060417-en-lottery-jackpot-lump-sum-vs",
@@ -8348,8 +8349,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261219-183022-en-why-cheap-things-make-us-fee",
-      "status": "queued",
-      "created": "2026-12-19T20:52+05:30"
+      "status": "published",
+      "created": "2026-12-19T20:52+05:30",
+      "slot": "2026-12-19 21:36",
+      "ig_media_id": "18404345737202581",
+      "ig_link": "https://www.instagram.com/reel/DhIuRQ2hZel/",
+      "ig_state": "posted",
+      "yt_video_id": "9u-rqyFLAWQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-19T21:39+05:30"
     }
   ],
   "version": 2,
