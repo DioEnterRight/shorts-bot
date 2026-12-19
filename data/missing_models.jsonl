@@ -116,3 +116,10 @@
 {"ts": "2026-12-19T09:48:56Z", "video": "20261219-150708-en-the-poyais-scam", "by": "freellm", "asked": "sailing_ship", "then": "made/sailing_ship", "where": "beat 8 prop 1"}
 {"ts": "2026-12-19T09:49:02Z", "video": "20261219-150708-en-the-poyais-scam", "by": "freellm", "asked": "vintage globe", "then": "made/vintage_globe", "where": "beat 1 prop 1"}
 {"ts": "2026-12-19T09:49:02Z", "video": "20261219-150708-en-the-poyais-scam", "by": "freellm", "asked": "sailing ship", "then": "made/sailing_ship", "where": "beat 8 prop 1"}
+{"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "vintage_mic", "then": "make failed: make needs at least 3 shapes (a real object has parts: body, trim, handle...)", "where": "beat 2 prop 2"}
+{"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_pack", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 1"}
+{"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_single", "then": "make failed: make needs at least 3 shapes (a real object has parts: body, trim, handle...)", "where": "beat 7 prop 1"}
+{"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "brain_diagram", "then": "made/brain_diagram", "where": "beat 9 prop 1"}
+{"ts": "2026-12-19T15:32:36Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_throne", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 12 prop 1"}
+{"ts": "2026-12-19T15:32:43Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "brain diagram", "then": "made/brain_diagram", "where": "beat 9 prop 1"}
+{"ts": "2026-12-19T15:50:29Z", "video": "20261219-205409-en-the-toilet-paper-panic-of-19", "by": "freellm", "asked": "tp_throne", "then": "made/tp_throne", "where": "beat 12 prop 1"}

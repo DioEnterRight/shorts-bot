@@ -4251,6 +4251,24 @@
       "video_id": "20261219-183022-en-why-cheap-things-make-us-fee",
       "status": "produced",
       "created": "2026-12-19T20:52+05:30"
+    },
+    {
+      "canonical_en": "What happened in 1973 when Johnny Carson joked about a toilet paper shortage, and why did people really empty the shelves?",
+      "question": "How did a late-night joke cause a toilet paper shortage?",
+      "hook": "There was no toilet paper shortage until a joke.",
+      "angle": "A real bank-run-style panic in a grocery aisle, with a funny and slightly dark twist.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261219-205409-en-the-toilet-paper-panic-of-19",
+      "status": "produced",
+      "created": "2026-12-19T23:18+05:30"
     }
   ],
   "backlog": [
@@ -4868,43 +4886,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "What happened in 1973 when Johnny Carson joked about a toilet paper shortage, and why did people really empty the shelves?",
-      "title": "The Joke That Emptied the Shelves",
-      "question": "How did a late-night joke cause a toilet paper shortage?",
-      "hook": "There was no toilet paper shortage until a joke.",
-      "angle": "A real bank-run-style panic in a grocery aisle, with a funny and slightly dark twist.",
-      "why_care": "Explains why we hoard, with a story anyone remembers from recent years.",
-      "payoff": "It took weeks to restock, and the shortage was never real.",
-      "visual_moments": [
-        "TV host cracking a joke in a living room",
-        "Shoppers racing with carts of toilet paper",
-        "Empty shelf with a sign 'Sorry, none'"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "story",
-      "series": "Panics That Weren't Real",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "why_mechanism",
-        "hook": "myth_flip",
-        "tone": "satirical",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (Carson monologue, December 1973; a supply cause was thought to be real but the panic made it worse; check)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-16T06:34+05:30"
     },
     {
       "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
