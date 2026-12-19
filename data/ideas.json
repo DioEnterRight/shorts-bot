@@ -4143,6 +4143,24 @@
       "video_id": "20261219-035723-en-why-luxury-brands-burn-unsol",
       "status": "produced",
       "created": "2026-12-19T05:47+05:30"
+    },
+    {
+      "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
+      "question": "Why would people buy MORE of something when the price goes up?",
+      "hook": "When the price of bread went up, the poor bought more of it.",
+      "angle": "Explains the counter-intuitive 'Giffen Good' where the income effect outweighs the substitution effect.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-055121-en-giffen-goods",
+      "status": "produced",
+      "created": "2026-12-19T07:34+05:30"
     }
   ],
   "backlog": [
@@ -5290,43 +5308,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
-      "title": "Why a Price Hike Made People Buy More Bread",
-      "question": "Why would people buy MORE of something when the price goes up?",
-      "hook": "When the price of bread went up, the poor bought more of it.",
-      "angle": "Explains the counter-intuitive 'Giffen Good' where the income effect outweighs the substitution effect.",
-      "why_care": "It challenges the basic 'Law of Demand' and explains how poverty forces strange financial choices.",
-      "payoff": "When you're too poor to afford meat, a more expensive loaf of bread is still the only thing you can afford to eat.",
-      "visual_moments": [
-        "A family looking at a small piece of meat and a loaf of bread.",
-        "The bread price tag flips from 5c to 10c; the father puts the meat back and grabs two loaves of bread.",
-        "A scale showing 'Meat' on one side and 'Bread' on the other, with bread becoming the entire diet."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Weird Economics",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_loophole",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Robert Giffen's observations on bread prices in 19th-century Britain.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 10,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-19T03:55+05:30"
     },
     {
       "canonical_en": "Why piggy banks are shaped like pigs due to a medieval linguistic misunderstanding",

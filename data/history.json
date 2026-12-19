@@ -8154,6 +8154,32 @@
       "yt_video_id": "1zwUmGNXRWU",
       "yt_state": "posted",
       "published_at": "2026-12-19T07:14+05:30"
+    },
+    {
+      "id": "20261219-055121-en-giffen-goods",
+      "title": "Why a Price Hike Made People Buy More Bread",
+      "topic": "Giffen Goods",
+      "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "When bread prices doubled, the poor bought more of it.",
+      "duration": 39.07,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "free",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261219-055121-en-giffen-goods",
+      "status": "queued",
+      "created": "2026-12-19T07:34+05:30"
     }
   ],
   "version": 2,
