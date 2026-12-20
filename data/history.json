@@ -8622,12 +8622,15 @@
         "ending": "roles_reversed"
       },
       "tag": "vid-20261220-125459-en-1904-olympic-marathon-chaos",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-20T15:12+05:30",
       "slot": "2026-12-20 16:48",
       "ig_media_id": "18020352740985603",
       "ig_link": "https://www.instagram.com/reel/DhKyDJKRUUd/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "0VasxIdBoKM",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T17:01+05:30"
     }
   ],
   "version": 2,
