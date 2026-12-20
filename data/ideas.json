@@ -4449,6 +4449,24 @@
       "video_id": "20261220-195916-en-the-luxury-box-price-trick",
       "status": "produced",
       "created": "2026-12-20T22:41+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
+      "question": "What happened in 1971 that turned your dollar from a promise of gold into just a number?",
+      "hook": "In 1971, the President of the United States broke the world.",
+      "angle": "Focuses on the specific moment Nixon suspended the convertibility of the dollar to gold. Explains that before this, a dollar was a claim on a physical gold bar in Fort Knox. After, it was 'fiat' money—trust-based. Uses the visual of a gold bar turning into a paper note.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-224344-en-the-nixon-shock-and-the-end",
+      "status": "produced",
+      "created": "2026-12-21T01:06+05:30"
     }
   ],
   "backlog": [
@@ -5398,43 +5416,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
-      "title": "The Day Money Stopped Being Gold",
-      "question": "What happened in 1971 that turned your dollar from a promise of gold into just a number?",
-      "hook": "In 1971, the President of the United States broke the world.",
-      "angle": "Focuses on the specific moment Nixon suspended the convertibility of the dollar to gold. Explains that before this, a dollar was a claim on a physical gold bar in Fort Knox. After, it was 'fiat' money—trust-based. Uses the visual of a gold bar turning into a paper note.",
-      "why_care": "It explains the fundamental shift in how modern economies work, linking a historical event to the digital money in the viewer's pocket.",
-      "payoff": "Your money isn't worth the paper it's printed on. It's worth the fact that we all agree it is.",
-      "visual_moments": [
-        "A bank vault door opening to reveal a mountain of gold bars, then a giant hand slamming the door shut.",
-        "A dollar bill floating in the air, its texture changing from paper to glowing digital pixels.",
-        "A crowd of people holding up their wallets, and the bills inside turning into blank white cards."
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Money Mechanics",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "chain_reaction",
-        "hook": "strange_action",
-        "tone": "wonder",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Nixon Shock, August 15, 1971, end of Bretton Woods system.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-20T10:26+05:30"
     },
     {
       "canonical_en": "Why do casinos let you win small amounts to keep you playing?",

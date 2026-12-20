@@ -8732,6 +8732,32 @@
       "yt_video_id": "DdLbXHew8fM",
       "yt_state": "posted",
       "published_at": "2026-12-21T00:24+05:30"
+    },
+    {
+      "id": "20261220-224344-en-the-nixon-shock-and-the-end",
+      "title": "The Day Money Stopped Being Gold",
+      "topic": "The Nixon Shock and the end of gold-backed dollars",
+      "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "A president shut one small window, and your money changed forever.",
+      "duration": 64.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261220-224344-en-the-nixon-shock-and-the-end",
+      "status": "queued",
+      "created": "2026-12-21T01:06+05:30"
     }
   ],
   "version": 2,
