@@ -8689,12 +8689,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261220-173111-en-the-ponzi-scheme",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-20T19:57+05:30",
       "slot": "2026-12-20 21:36",
       "ig_media_id": "18595523143077355",
       "ig_link": "https://www.instagram.com/reel/DhLS9F8uAC6/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "DUwRJQC57iw",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T21:49+05:30"
     }
   ],
   "version": 2,

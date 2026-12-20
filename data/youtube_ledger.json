@@ -1435,6 +1435,12 @@
       "video_id": "9T1BaSHerO0",
       "local_id": "20261220-151431-en-the-man-who-sold-the-brookly",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T16:19:23+00:00",
+      "video_id": "DUwRJQC57iw",
+      "local_id": "20261220-173111-en-the-ponzi-scheme",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2305,6 +2311,10 @@
     {
       "ts": "2026-12-20T13:44:54+00:00",
       "local_id": "20261220-151431-en-the-man-who-sold-the-brookly"
+    },
+    {
+      "ts": "2026-12-20T16:19:23+00:00",
+      "local_id": "20261220-173111-en-the-ponzi-scheme"
     }
   ],
   "attempts": [
@@ -3392,6 +3402,11 @@
       "ts": "2026-12-20T13:44:54+00:00",
       "local_id": "20261220-151431-en-the-man-who-sold-the-brookly",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T16:19:23+00:00",
+      "local_id": "20261220-173111-en-the-ponzi-scheme",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3686,5 +3701,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T16:09:05+00:00"
+  "last_reconcile": "2026-12-20T16:19:23+00:00"
 }
