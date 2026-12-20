@@ -8698,6 +8698,32 @@
       "yt_video_id": "DUwRJQC57iw",
       "yt_state": "posted",
       "published_at": "2026-12-20T21:49+05:30"
+    },
+    {
+      "id": "20261220-195916-en-the-luxury-box-price-trick",
+      "title": "The Box That Doubled Your Price",
+      "topic": "The luxury box price trick",
+      "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "The chocolate is the same. The box is the lie.",
+      "duration": 62.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261220-195916-en-the-luxury-box-price-trick",
+      "status": "queued",
+      "created": "2026-12-20T22:41+05:30"
     }
   ],
   "version": 2,

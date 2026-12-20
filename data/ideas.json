@@ -4431,6 +4431,24 @@
       "video_id": "20261220-173111-en-the-ponzi-scheme",
       "status": "produced",
       "created": "2026-12-20T19:57+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
+      "question": "Why does putting a $10 chocolate bar in a $50 box make you think it's worth $60?",
+      "hook": "The chocolate is the same. The box is the lie.",
+      "angle": "Explains the 'Prestige Effect' or 'Packaging Heuristic'. People use the cost of the container as a proxy for the quality of the contents. Shows how a simple cardboard box changes the perceived value of a commodity.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-195916-en-the-luxury-box-price-trick",
+      "status": "produced",
+      "created": "2026-12-20T22:41+05:30"
     }
   ],
   "backlog": [
@@ -5380,43 +5398,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
-      "title": "The Box That Doubled Your Price",
-      "question": "Why does putting a $10 chocolate bar in a $50 box make you think it's worth $60?",
-      "hook": "The chocolate is the same. The box is the lie.",
-      "angle": "Explains the 'Prestige Effect' or 'Packaging Heuristic'. People use the cost of the container as a proxy for the quality of the contents. Shows how a simple cardboard box changes the perceived value of a commodity.",
-      "why_care": "It reveals a psychological trick used by every brand, helping viewers see through marketing noise.",
-      "payoff": "You didn't buy the chocolate. You bought the cardboard.",
-      "visual_moments": [
-        "Two identical chocolate bars on a table. One is plain, one is in an ornate gold box.",
-        "A customer picks up the plain bar, looks at the price tag ($10), and shrugs. Picks up the boxed one, sees $60, and smiles with delight.",
-        "The box opens, revealing the exact same plain bar inside. The customer's smile freezes."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Mind Tricks",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Prestige pricing, anchoring bias, consumer psychology studies on packaging.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-20T10:26+05:30"
     },
     {
       "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
