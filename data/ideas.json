@@ -4395,6 +4395,24 @@
       "video_id": "20261220-125459-en-1904-olympic-marathon-chaos",
       "status": "produced",
       "created": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "The man who sold the Brooklyn Bridge to tourists twice a week for years",
+      "question": "How did George Parker sell public landmarks to unsuspecting immigrants?",
+      "hook": "He sold the Brooklyn Bridge twice every single week.",
+      "angle": "Focusing on the audacity of the con and the psychology of eager buyers who thought they were getting a secret bargain.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-151431-en-the-man-who-sold-the-brookly",
+      "status": "produced",
+      "created": "2026-12-20T17:29+05:30"
     }
   ],
   "backlog": [
@@ -5492,68 +5510,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-20T10:26+05:30"
-    },
-    {
-      "canonical_en": "The man who sold the Brooklyn Bridge to tourists twice a week for years",
-      "title": "The Man Who Sold Brooklyn Bridge",
-      "question": "How did George Parker sell public landmarks to unsuspecting immigrants?",
-      "hook": "He sold the Brooklyn Bridge twice every single week.",
-      "angle": "Focusing on the audacity of the con and the psychology of eager buyers who thought they were getting a secret bargain.",
-      "why_care": "Shows how greed and the illusion of exclusivity blind people to obvious impossibility.",
-      "payoff": "The new owners tried to set up toll booths, only to be arrested by the real police.",
-      "visual_moments": [
-        "A 2D cartoon man gesturing at the Brooklyn Bridge with a rolled-up blueprint",
-        "Immigrants handing over stacks of cash in a 1930s diner booth",
-        "Police officers pulling down a makeshift toll gate on the bridge road"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "karma_payback"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 50,
-            "unit": "bridge sale",
-            "unit_price": 200,
-            "amount": 10000,
-            "seller": "George Parker",
-            "buyer": "tourists"
-          },
-          {
-            "kind": "cost",
-            "amount": 0,
-            "why": "bridge cost nothing to acquire"
-          }
-        ],
-        "net": 10000,
-        "context": [
-          {
-            "amount": 200,
-            "why": "average weekly wage at the time"
-          }
-        ]
-      },
-      "research_basis": "Library of Congress historical archives on George Parker",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-20T15:12+05:30"
     },
     {
       "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
