@@ -3942,7 +3942,8 @@
       "ig_state": "posted",
       "yt_video_id": "VS86Bm2g1tc",
       "yt_state": "posted",
-      "published_at": "2026-12-06T07:25+05:30"
+      "published_at": "2026-12-06T07:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-045600-en-the-deflation-spiral",
@@ -3975,7 +3976,8 @@
       "ig_state": "posted",
       "yt_video_id": "ab5C54wn9VE",
       "yt_state": "posted",
-      "published_at": "2026-12-06T09:38+05:30"
+      "published_at": "2026-12-06T09:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-075543-en-roman-debt-law",
@@ -8544,8 +8546,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261220-064102-en-milton-hershey-great-buildin",
-      "status": "queued",
-      "created": "2026-12-20T07:51+05:30"
+      "status": "published",
+      "created": "2026-12-20T07:51+05:30",
+      "slot": "2026-12-20 09:36",
+      "ig_media_id": "18142860622630333",
+      "ig_link": "https://www.instagram.com/reel/DhKAi3Np1H9/",
+      "ig_state": "posted",
+      "yt_video_id": "Tj48ctmLs3A",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T09:38+05:30"
     }
   ],
   "version": 2,

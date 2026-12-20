@@ -1411,6 +1411,12 @@
       "video_id": "PISbfOgPiNM",
       "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T04:08:50+00:00",
+      "video_id": "Tj48ctmLs3A",
+      "local_id": "20261220-064102-en-milton-hershey-great-buildin",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2261,6 +2267,10 @@
     {
       "ts": "2026-12-20T01:45:03+00:00",
       "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g"
+    },
+    {
+      "ts": "2026-12-20T04:08:50+00:00",
+      "local_id": "20261220-064102-en-milton-hershey-great-buildin"
     }
   ],
   "attempts": [
@@ -3323,6 +3333,11 @@
       "ts": "2026-12-20T01:45:03+00:00",
       "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T04:08:50+00:00",
+      "local_id": "20261220-064102-en-milton-hershey-great-buildin",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3617,5 +3632,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T01:45:03+00:00"
+  "last_reconcile": "2026-12-20T04:08:50+00:00"
 }
