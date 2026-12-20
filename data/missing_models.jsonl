@@ -135,3 +135,4 @@
 {"ts": "2026-12-19T23:19:42Z", "video": "20261220-044456-hi-seasonal-guide-resale", "by": "freellm", "asked": "thing/{'shapes': [{'s': 'box', 'at': [0, 0.5, 0], 'size': [1.5, 0.8, 0.6], 'color': '#bc6c25'}, {'s': 'box', 'at': [0, 0", "then": "dropped", "where": "beat 9 prop 1"}
 {"ts": "2026-12-19T23:19:42Z", "video": "20261220-044456-hi-seasonal-guide-resale", "by": "freellm", "asked": "thing/{'shapes': [{'s': 'cylinder', 'at': [0, 1.5, -1], 'size': [0.4, 0.4, 0.1], 'color': '#e9d8a6'}]}", "then": "dropped", "where": "beat 11 prop 1"}
 {"ts": "2026-12-19T23:34:05Z", "video": "20261220-044456-hi-seasonal-guide-resale", "by": "freellm", "asked": "dungeon/book_set", "then": "dungeon/box_stacked", "where": "beat 2 prop 1"}
+{"ts": "2026-12-20T12:27:40Z", "video": "20261220-173111-en-the-ponzi-scheme", "by": "freellm", "asked": "ladder", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}

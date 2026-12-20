@@ -4413,6 +4413,24 @@
       "video_id": "20261220-151431-en-the-man-who-sold-the-brookly",
       "status": "produced",
       "created": "2026-12-20T17:29+05:30"
+    },
+    {
+      "canonical_en": "How did the 'Ponzi Scheme' get its name, and why does it still work?",
+      "question": "How did Charles Ponzi make millions without doing any work?",
+      "hook": "He didn't make money. He moved it.",
+      "angle": "Focuses on the mechanism of the Ponzi scheme: using new investors' money to pay old investors. It’s not a business, it’s a relay race. The twist is that it works perfectly until the runners stop coming.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-173111-en-the-ponzi-scheme",
+      "status": "produced",
+      "created": "2026-12-20T19:57+05:30"
     }
   ],
   "backlog": [
@@ -5362,43 +5380,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "How did the 'Ponzi Scheme' get its name, and why does it still work?",
-      "title": "The Man Who Paid You With Your Money",
-      "question": "How did Charles Ponzi make millions without doing any work?",
-      "hook": "He didn't make money. He moved it.",
-      "angle": "Focuses on the mechanism of the Ponzi scheme: using new investors' money to pay old investors. It’s not a business, it’s a relay race. The twist is that it works perfectly until the runners stop coming.",
-      "why_care": "It’s the most famous scam in history, and the template for many modern frauds.",
-      "payoff": "The scheme didn't fail. The runners did.",
-      "visual_moments": [
-        "A man standing on a ladder, handing a coin from a new person to an old person.",
-        "The line of people grows longer and longer, a queue of coins flowing in one direction.",
-        "The line suddenly stops. The man on the ladder is left holding a single coin, looking at the empty street."
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "ticking_clock",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "karma_payback"
-      },
-      "research_basis": "Charles Ponzi, 1920 stock certificate arbitrage, Ponzi scheme definition.",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 9,
-        "twist": 9
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-20T10:26+05:30"
     },
     {
       "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
