@@ -8579,8 +8579,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261220-075401-en-why-us-money-is-metric-but-l",
-      "status": "queued",
-      "created": "2026-12-20T10:26+05:30"
+      "status": "published",
+      "created": "2026-12-20T10:26+05:30",
+      "slot": "2026-12-20 12:00",
+      "ig_media_id": "18123741179003471",
+      "ig_link": "https://www.instagram.com/reel/DhKREO-p1kN/",
+      "ig_state": "posted",
+      "yt_video_id": "MdPO3fI8trc",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T12:03+05:30"
     }
   ],
   "version": 2,

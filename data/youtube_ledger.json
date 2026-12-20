@@ -1417,6 +1417,12 @@
       "video_id": "Tj48ctmLs3A",
       "local_id": "20261220-064102-en-milton-hershey-great-buildin",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T06:33:08+00:00",
+      "video_id": "MdPO3fI8trc",
+      "local_id": "20261220-075401-en-why-us-money-is-metric-but-l",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2271,6 +2277,10 @@
     {
       "ts": "2026-12-20T04:08:50+00:00",
       "local_id": "20261220-064102-en-milton-hershey-great-buildin"
+    },
+    {
+      "ts": "2026-12-20T06:33:08+00:00",
+      "local_id": "20261220-075401-en-why-us-money-is-metric-but-l"
     }
   ],
   "attempts": [
@@ -3338,6 +3348,11 @@
       "ts": "2026-12-20T04:08:50+00:00",
       "local_id": "20261220-064102-en-milton-hershey-great-buildin",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T06:33:08+00:00",
+      "local_id": "20261220-075401-en-why-us-money-is-metric-but-l",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3632,5 +3647,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T04:08:50+00:00"
+  "last_reconcile": "2026-12-20T06:33:08+00:00"
 }
