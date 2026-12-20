@@ -1453,6 +1453,12 @@
       "video_id": "jEPL78ad11Y",
       "local_id": "20261220-224344-en-the-nixon-shock-and-the-end",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T23:42:40+00:00",
+      "video_id": "CfhJGsEVsRo",
+      "local_id": "20261221-010839-en-why-casinos-let-you-win-smal",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2335,6 +2341,10 @@
     {
       "ts": "2026-12-20T20:57:30+00:00",
       "local_id": "20261220-224344-en-the-nixon-shock-and-the-end"
+    },
+    {
+      "ts": "2026-12-20T23:42:40+00:00",
+      "local_id": "20261221-010839-en-why-casinos-let-you-win-smal"
     }
   ],
   "attempts": [
@@ -3437,6 +3447,11 @@
       "ts": "2026-12-20T20:57:30+00:00",
       "local_id": "20261220-224344-en-the-nixon-shock-and-the-end",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T23:42:40+00:00",
+      "local_id": "20261221-010839-en-why-casinos-let-you-win-smal",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3731,5 +3746,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T23:30:47+00:00"
+  "last_reconcile": "2026-12-20T23:42:40+00:00"
 }
