@@ -4359,6 +4359,24 @@
       "video_id": "20261220-064102-en-milton-hershey-great-buildin",
       "status": "produced",
       "created": "2026-12-20T07:51+05:30"
+    },
+    {
+      "canonical_en": "Why does the US still use the metric system for money (100 cents) but not for length?",
+      "question": "Why is money the only part of American life that actually uses the metric system?",
+      "hook": "Your dollar is metric. Your feet are not.",
+      "angle": "Reframes the 'US doesn't use metric' debate by isolating the one place it does: currency. Explains that 100 cents is base-10, just like meters and grams, and why the switch happened in 1857 for ease of calculation, while the rest of the country stuck to imperial units due to inertia.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-075401-en-why-us-money-is-metric-but-l",
+      "status": "produced",
+      "created": "2026-12-20T10:26+05:30"
     }
   ],
   "backlog": [
@@ -5308,6 +5326,154 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "How did the 'Ponzi Scheme' get its name, and why does it still work?",
+      "title": "The Man Who Paid You With Your Money",
+      "question": "How did Charles Ponzi make millions without doing any work?",
+      "hook": "He didn't make money. He moved it.",
+      "angle": "Focuses on the mechanism of the Ponzi scheme: using new investors' money to pay old investors. It’s not a business, it’s a relay race. The twist is that it works perfectly until the runners stop coming.",
+      "why_care": "It’s the most famous scam in history, and the template for many modern frauds.",
+      "payoff": "The scheme didn't fail. The runners did.",
+      "visual_moments": [
+        "A man standing on a ladder, handing a coin from a new person to an old person.",
+        "The line of people grows longer and longer, a queue of coins flowing in one direction.",
+        "The line suddenly stops. The man on the ladder is left holding a single coin, looking at the empty street."
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Charles Ponzi, 1920 stock certificate arbitrage, Ponzi scheme definition.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
+      "title": "The Box That Doubled Your Price",
+      "question": "Why does putting a $10 chocolate bar in a $50 box make you think it's worth $60?",
+      "hook": "The chocolate is the same. The box is the lie.",
+      "angle": "Explains the 'Prestige Effect' or 'Packaging Heuristic'. People use the cost of the container as a proxy for the quality of the contents. Shows how a simple cardboard box changes the perceived value of a commodity.",
+      "why_care": "It reveals a psychological trick used by every brand, helping viewers see through marketing noise.",
+      "payoff": "You didn't buy the chocolate. You bought the cardboard.",
+      "visual_moments": [
+        "Two identical chocolate bars on a table. One is plain, one is in an ornate gold box.",
+        "A customer picks up the plain bar, looks at the price tag ($10), and shrugs. Picks up the boxed one, sees $60, and smiles with delight.",
+        "The box opens, revealing the exact same plain bar inside. The customer's smile freezes."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Mind Tricks",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Prestige pricing, anchoring bias, consumer psychology studies on packaging.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
+      "title": "The Day Money Stopped Being Gold",
+      "question": "What happened in 1971 that turned your dollar from a promise of gold into just a number?",
+      "hook": "In 1971, the President of the United States broke the world.",
+      "angle": "Focuses on the specific moment Nixon suspended the convertibility of the dollar to gold. Explains that before this, a dollar was a claim on a physical gold bar in Fort Knox. After, it was 'fiat' money—trust-based. Uses the visual of a gold bar turning into a paper note.",
+      "why_care": "It explains the fundamental shift in how modern economies work, linking a historical event to the digital money in the viewer's pocket.",
+      "payoff": "Your money isn't worth the paper it's printed on. It's worth the fact that we all agree it is.",
+      "visual_moments": [
+        "A bank vault door opening to reveal a mountain of gold bars, then a giant hand slamming the door shut.",
+        "A dollar bill floating in the air, its texture changing from paper to glowing digital pixels.",
+        "A crowd of people holding up their wallets, and the bills inside turning into blank white cards."
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Money Mechanics",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Nixon Shock, August 15, 1971, end of Bretton Woods system.",
+      "scores": {
+        "curiosity": 9,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos let you win small amounts to keep you playing?",
+      "title": "The Casino Trick That Keeps You Poor",
+      "question": "Why do casinos let you win money if they are designed to make you lose?",
+      "hook": "The casino wants you to win. Just not too much.",
+      "angle": "Explains the 'Near-Miss Effect' and variable ratio reinforcement. The occasional small win triggers dopamine, making the brain believe a big win is imminent. The machine is programmed to pay out just enough to keep the player engaged, but never enough to let them leave with a profit.",
+      "why_care": "It exposes the psychological programming behind gambling, a common trap for many.",
+      "payoff": "You’re not playing the machine. The machine is playing you.",
+      "visual_moments": [
+        "A slot machine paying out a small stack of coins. The player’s eyes light up like bulbs.",
+        "The player inserts the coins back in. The machine pays out an even smaller amount. The player looks confused but hopeful.",
+        "A giant clock in the background spins rapidly, while the player’s pocket shrinks to nothing."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Mind Tricks",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Variable ratio reinforcement, near-miss effect in gambling psychology.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-20T10:26+05:30"
     }
   ]
 }

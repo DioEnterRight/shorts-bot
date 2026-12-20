@@ -8555,6 +8555,32 @@
       "yt_video_id": "Tj48ctmLs3A",
       "yt_state": "posted",
       "published_at": "2026-12-20T09:38+05:30"
+    },
+    {
+      "id": "20261220-075401-en-why-us-money-is-metric-but-l",
+      "title": "Why Money Is Metric But You Are Not",
+      "topic": "Why US money is metric but length is not",
+      "canonical_en": "Why does the US still use the metric system for money (100 cents) but not for length?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "Your dollar is perfectly metric, but your feet are not.",
+      "duration": 58.7,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261220-075401-en-why-us-money-is-metric-but-l",
+      "status": "queued",
+      "created": "2026-12-20T10:26+05:30"
     }
   ],
   "version": 2,
