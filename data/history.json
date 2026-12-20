@@ -8521,12 +8521,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261220-044456-hi-seasonal-guide-resale",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-20T06:39+05:30",
       "slot": "2026-12-20 14:24",
       "ig_media_id": "18127978294946261",
       "ig_link": "https://www.instagram.com/reel/DhKhdVBQdNd/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "bb90K6O7FNo",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T14:36+05:30"
     },
     {
       "id": "20261220-064102-en-milton-hershey-great-buildin",

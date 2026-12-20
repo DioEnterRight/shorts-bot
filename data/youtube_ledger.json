@@ -1423,6 +1423,12 @@
       "video_id": "MdPO3fI8trc",
       "local_id": "20261220-075401-en-why-us-money-is-metric-but-l",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T09:06:55+00:00",
+      "video_id": "bb90K6O7FNo",
+      "local_id": "20261220-044456-hi-seasonal-guide-resale",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2281,6 +2287,10 @@
     {
       "ts": "2026-12-20T06:33:08+00:00",
       "local_id": "20261220-075401-en-why-us-money-is-metric-but-l"
+    },
+    {
+      "ts": "2026-12-20T09:06:55+00:00",
+      "local_id": "20261220-044456-hi-seasonal-guide-resale"
     }
   ],
   "attempts": [
@@ -3353,6 +3363,11 @@
       "ts": "2026-12-20T06:33:08+00:00",
       "local_id": "20261220-075401-en-why-us-money-is-metric-but-l",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T09:06:55+00:00",
+      "local_id": "20261220-044456-hi-seasonal-guide-resale",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3647,5 +3662,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T08:56:23+00:00"
+  "last_reconcile": "2026-12-20T09:06:55+00:00"
 }
