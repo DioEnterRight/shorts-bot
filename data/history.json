@@ -4181,7 +4181,8 @@
       "ig_state": "posted",
       "yt_video_id": "nMGKtc8YwGY",
       "yt_state": "posted",
-      "published_at": "2026-12-07T02:38+05:30"
+      "published_at": "2026-12-07T02:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-230858-hi-re-filling-old-quilts-in-win",
@@ -8791,7 +8792,11 @@
       },
       "tag": "vid-20261221-010839-en-why-casinos-let-you-win-smal",
       "status": "queued",
-      "created": "2026-12-21T02:40+05:30"
+      "created": "2026-12-21T02:40+05:30",
+      "slot": "2026-12-21 04:48",
+      "ig_media_id": "18092720222707726",
+      "ig_link": "https://www.instagram.com/reel/DhMEUn_TJYA/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
