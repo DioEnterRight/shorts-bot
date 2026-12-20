@@ -4323,6 +4323,24 @@
       "video_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
       "status": "produced",
       "created": "2026-12-20T04:41+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys used class-12 guides from seniors who have passed and resells them to board-exam students, netting ₹25,000 in 45 days",
+      "question": "बोर्ड परीक्षा से पहले पुरानी गाइड की डिमांड क्यों बढ़ जाती है?",
+      "hook": "इस लड़की ने पास हो चुके बच्चों की पुरानी किताबों से 45 दिन में ₹25,000 कमा लिए!",
+      "angle": "R2, timing. Seniors sell for cheap after results. Juniors pay more right before the February boards. Her whole business is buying and selling at the right time.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261220-044456-hi-seasonal-guide-resale",
+      "status": "produced",
+      "created": "2026-12-20T06:39+05:30"
     }
   ],
   "backlog": [
@@ -4816,68 +4834,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "A 21-year-old buys used class-12 guides from seniors who have passed and resells them to board-exam students, netting ₹25,000 in 45 days",
-      "title": "Purani Kitab Wali 📚",
-      "question": "बोर्ड परीक्षा से पहले पुरानी गाइड की डिमांड क्यों बढ़ जाती है?",
-      "hook": "इस लड़की ने पास हो चुके बच्चों की पुरानी किताबों से 45 दिन में ₹25,000 कमा लिए!",
-      "angle": "R2, timing. Seniors sell for cheap after results. Juniors pay more right before the February boards. Her whole business is buying and selling at the right time.",
-      "why_care": "It is relatable for students and parents, and it teaches that timing is what makes the money.",
-      "payoff": "मॉडल: सही वक़्त पर, सही हाथ में।",
-      "visual_moments": [
-        "Piles of dusty guides in a seniors' hostel room",
-        "Tutor-shop board with a rush of students",
-        "Ledger stack"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "grahak",
-        "structure": "tyohaar_season",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 300,
-            "unit": "set",
-            "unit_price": 140,
-            "amount": 42000,
-            "seller": "hero",
-            "buyer": "board-exam students and parents"
-          },
-          {
-            "kind": "cost",
-            "amount": 15000,
-            "why": "buying 300 used sets at ₹50 each"
-          },
-          {
-            "kind": "cost",
-            "amount": 2000,
-            "why": "covers, repair and printed previous-year question papers"
-          }
-        ],
-        "net": 25000,
-        "context": []
-      },
-      "research_basis": "Evergreen. The seasonal window is the February boards. Prices are estimates.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A 22-year-old buys used wooden pallets from godowns and makes them into racks and planters, netting ₹30,000",
