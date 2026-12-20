@@ -4044,7 +4044,8 @@
       "ig_state": "posted",
       "yt_video_id": "NU3srGpcrSQ",
       "yt_state": "posted",
-      "published_at": "2026-12-06T14:38+05:30"
+      "published_at": "2026-12-06T14:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-121003-en-the-red-flag-act",
@@ -4077,7 +4078,8 @@
       "ig_state": "posted",
       "yt_video_id": "PFIhyNmIm-4",
       "yt_state": "posted",
-      "published_at": "2026-12-06T16:51+05:30"
+      "published_at": "2026-12-06T16:51+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-165518-en-1920s-bucket-shops",
@@ -8621,7 +8623,11 @@
       },
       "tag": "vid-20261220-125459-en-1904-olympic-marathon-chaos",
       "status": "queued",
-      "created": "2026-12-20T15:12+05:30"
+      "created": "2026-12-20T15:12+05:30",
+      "slot": "2026-12-20 16:48",
+      "ig_media_id": "18020352740985603",
+      "ig_link": "https://www.instagram.com/reel/DhKyDJKRUUd/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
