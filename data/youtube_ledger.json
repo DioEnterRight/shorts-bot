@@ -1405,6 +1405,12 @@
       "video_id": "xBVJ5-CPH4Q",
       "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T01:45:03+00:00",
+      "video_id": "PISbfOgPiNM",
+      "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2251,6 +2257,10 @@
     {
       "ts": "2026-12-19T23:32:30+00:00",
       "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip"
+    },
+    {
+      "ts": "2026-12-20T01:45:03+00:00",
+      "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g"
     }
   ],
   "attempts": [
@@ -3308,6 +3318,11 @@
       "ts": "2026-12-19T23:32:30+00:00",
       "local_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T01:45:03+00:00",
+      "local_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3602,5 +3617,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-19T23:32:30+00:00"
+  "last_reconcile": "2026-12-20T01:45:03+00:00"
 }
