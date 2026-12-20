@@ -4467,6 +4467,24 @@
       "video_id": "20261220-224344-en-the-nixon-shock-and-the-end",
       "status": "produced",
       "created": "2026-12-21T01:06+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos let you win small amounts to keep you playing?",
+      "question": "Why do casinos let you win money if they are designed to make you lose?",
+      "hook": "The casino wants you to win. Just not too much.",
+      "angle": "Explains the 'Near-Miss Effect' and variable ratio reinforcement. The occasional small win triggers dopamine, making the brain believe a big win is imminent. The machine is programmed to pay out just enough to keep the player engaged, but never enough to let them leave with a profit.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-010839-en-why-casinos-let-you-win-smal",
+      "status": "produced",
+      "created": "2026-12-21T02:40+05:30"
     }
   ],
   "backlog": [
@@ -5416,43 +5434,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why do casinos let you win small amounts to keep you playing?",
-      "title": "The Casino Trick That Keeps You Poor",
-      "question": "Why do casinos let you win money if they are designed to make you lose?",
-      "hook": "The casino wants you to win. Just not too much.",
-      "angle": "Explains the 'Near-Miss Effect' and variable ratio reinforcement. The occasional small win triggers dopamine, making the brain believe a big win is imminent. The machine is programmed to pay out just enough to keep the player engaged, but never enough to let them leave with a profit.",
-      "why_care": "It exposes the psychological programming behind gambling, a common trap for many.",
-      "payoff": "You’re not playing the machine. The machine is playing you.",
-      "visual_moments": [
-        "A slot machine paying out a small stack of coins. The player’s eyes light up like bulbs.",
-        "The player inserts the coins back in. The machine pays out an even smaller amount. The player looks confused but hopeful.",
-        "A giant clock in the background spins rapidly, while the player’s pocket shrinks to nothing."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Mind Tricks",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Variable ratio reinforcement, near-miss effect in gambling psychology.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-20T10:26+05:30"
     },
     {
       "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
