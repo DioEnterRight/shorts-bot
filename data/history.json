@@ -4113,7 +4113,8 @@
       "ig_state": "posted",
       "yt_video_id": "T5ziDL6MXB0",
       "yt_state": "posted",
-      "published_at": "2026-12-06T21:58+05:30"
+      "published_at": "2026-12-06T21:58+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-195500-en-the-pigeon-drop-con",
@@ -8723,7 +8724,11 @@
       },
       "tag": "vid-20261220-195916-en-the-luxury-box-price-trick",
       "status": "queued",
-      "created": "2026-12-20T22:41+05:30"
+      "created": "2026-12-20T22:41+05:30",
+      "slot": "2026-12-21 00:00",
+      "ig_media_id": "17920654755507004",
+      "ig_link": "https://www.instagram.com/reel/DhLjXONqpYj/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
