@@ -4010,7 +4010,8 @@
       "ig_state": "posted",
       "yt_video_id": "KNBMcfr_giE",
       "yt_state": "posted",
-      "published_at": "2026-12-06T12:08+05:30"
+      "published_at": "2026-12-06T12:08+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-095459-en-the-green-goods-scam-sawdust",
@@ -8521,7 +8522,11 @@
       },
       "tag": "vid-20261220-044456-hi-seasonal-guide-resale",
       "status": "queued",
-      "created": "2026-12-20T06:39+05:30"
+      "created": "2026-12-20T06:39+05:30",
+      "slot": "2026-12-20 14:24",
+      "ig_media_id": "18127978294946261",
+      "ig_link": "https://www.instagram.com/reel/DhKhdVBQdNd/",
+      "ig_state": "posted"
     },
     {
       "id": "20261220-064102-en-milton-hershey-great-buildin",
