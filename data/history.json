@@ -8596,6 +8596,32 @@
       "yt_video_id": "MdPO3fI8trc",
       "yt_state": "posted",
       "published_at": "2026-12-20T12:03+05:30"
+    },
+    {
+      "id": "20261220-125459-en-1904-olympic-marathon-chaos",
+      "title": "The Most Chaotic Marathon in History",
+      "topic": "1904 Olympic marathon chaos",
+      "canonical_en": "How the 1904 Olympic marathon became a bizarre comedy of cheating and near-death",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "The winner of the Olympic marathon rode the last ten miles in a Ford.",
+      "duration": 62.83,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "countdown_three",
+        "hook": "strange_action",
+        "tone": "absurd_deadpan",
+        "ending": "roles_reversed"
+      },
+      "tag": "vid-20261220-125459-en-1904-olympic-marathon-chaos",
+      "status": "queued",
+      "created": "2026-12-20T15:12+05:30"
     }
   ],
   "version": 2,

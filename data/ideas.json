@@ -4377,6 +4377,24 @@
       "video_id": "20261220-075401-en-why-us-money-is-metric-but-l",
       "status": "produced",
       "created": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "How the 1904 Olympic marathon became a bizarre comedy of cheating and near-death",
+      "question": "What happened when a marathon runner hitched a ride in a car and almost won?",
+      "hook": "The winner of the Olympic marathon rode the last ten miles in a Ford.",
+      "angle": "Highlighting the absolute absurdity of the 1904 St. Louis Olympic marathon rules and contestants.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "countdown_three",
+        "hook": "strange_action",
+        "tone": "absurd_deadpan",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-125459-en-1904-olympic-marathon-chaos",
+      "status": "produced",
+      "created": "2026-12-20T15:12+05:30"
     }
   ],
   "backlog": [
@@ -5474,6 +5492,179 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "The man who sold the Brooklyn Bridge to tourists twice a week for years",
+      "title": "The Man Who Sold Brooklyn Bridge",
+      "question": "How did George Parker sell public landmarks to unsuspecting immigrants?",
+      "hook": "He sold the Brooklyn Bridge twice every single week.",
+      "angle": "Focusing on the audacity of the con and the psychology of eager buyers who thought they were getting a secret bargain.",
+      "why_care": "Shows how greed and the illusion of exclusivity blind people to obvious impossibility.",
+      "payoff": "The new owners tried to set up toll booths, only to be arrested by the real police.",
+      "visual_moments": [
+        "A 2D cartoon man gesturing at the Brooklyn Bridge with a rolled-up blueprint",
+        "Immigrants handing over stacks of cash in a 1930s diner booth",
+        "Police officers pulling down a makeshift toll gate on the bridge road"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 50,
+            "unit": "bridge sale",
+            "unit_price": 200,
+            "amount": 10000,
+            "seller": "George Parker",
+            "buyer": "tourists"
+          },
+          {
+            "kind": "cost",
+            "amount": 0,
+            "why": "bridge cost nothing to acquire"
+          }
+        ],
+        "net": 10000,
+        "context": [
+          {
+            "amount": 200,
+            "why": "average weekly wage at the time"
+          }
+        ]
+      },
+      "research_basis": "Library of Congress historical archives on George Parker",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
+      "title": "Why Milk Is Always at the Back",
+      "question": "Why do you have to walk past fifty snacks just to buy a carton of milk?",
+      "hook": "Supermarkets put milk as far from the door as the walls allow.",
+      "angle": "The physical architecture of retail stores designed to exploit human momentum and impulse buying.",
+      "why_care": "Helps viewers understand how store design hacks their subconscious spending habits.",
+      "payoff": "You went in for one white carton and walked out with a cart full of regret.",
+      "visual_moments": [
+        "A top-down 3D blueprint of a grocery store showing a snake-like path to the dairy aisle",
+        "A shopper grabbing milk while surrounded by towering walls of chips and candy",
+        "A cash register spitting out a receipt three feet long"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Hidden Psychology",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "research_basis": "Retail layout and consumer behavior studies",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 9,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why King Gillette gave away the razor handle to make a fortune on blades",
+      "title": "The Man Who Invented the Blade Trap",
+      "question": "How did giving away the core product create a multi-billion dollar monopoly?",
+      "hook": "He gave away his main product for free and became filthy rich.",
+      "angle": "Explaining the origin of the razor-and-blades business model through the lens of early 1900s manufacturing.",
+      "why_care": "Exposes the hidden trap behind modern subscription and consumable pricing.",
+      "payoff": "You thought you bought a cheap razor, but you rented a lifetime of blades.",
+      "visual_moments": [
+        "A cartoon store shelf where razors cost one cent while blades cost a dollar",
+        "Factory machines stamping out millions of tiny steel blades",
+        "A customer staring in shock at a growing stack of empty blade boxes"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Business Traps",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Business history archives on King Camp Gillette",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 9
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why the 1982 Tylenol murders changed product packaging forever",
+      "title": "The Tampering That Created Safety Seals",
+      "question": "How did a tragic poisoning lead to the plastic seals on every bottle we buy today?",
+      "hook": "A single bottle of pain pills changed how every package on earth is sealed.",
+      "angle": "The industrial and regulatory shockwave caused by the 1982 Chicago cyanide murders.",
+      "why_care": "Explains why every single jar and bottle has annoying plastic wrapping today.",
+      "payoff": "Now you need a knife and a prayer just to open a bottle of aspirin.",
+      "visual_moments": [
+        "A 3D medicine bottle glowing with a red warning light on a pharmacy shelf",
+        "A factory machine wrapping thick plastic seals around thousands of bottle caps",
+        "A cartoon customer struggling to peel off an industrial foil safety lid"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "How Things Changed",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "research_basis": "1982 Chicago Tylenol crisis historical records",
+      "scores": {
+        "curiosity": 9,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 10,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-20T15:12+05:30"
     }
   ]
 }
