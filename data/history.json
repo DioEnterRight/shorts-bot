@@ -8520,6 +8520,32 @@
       "tag": "vid-20261220-044456-hi-seasonal-guide-resale",
       "status": "queued",
       "created": "2026-12-20T06:39+05:30"
+    },
+    {
+      "id": "20261220-064102-en-milton-hershey-great-buildin",
+      "title": "The Chocolate King Who Refused to Fire Anyone",
+      "topic": "Milton Hershey Great Building Campaign",
+      "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Three men tried this. Only one got rich.",
+      "duration": 72.25,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "tag": "vid-20261220-064102-en-milton-hershey-great-buildin",
+      "status": "queued",
+      "created": "2026-12-20T07:51+05:30"
     }
   ],
   "version": 2,

@@ -4341,6 +4341,24 @@
       "video_id": "20261220-044456-hi-seasonal-guide-resale",
       "status": "produced",
       "created": "2026-12-20T06:39+05:30"
+    },
+    {
+      "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
+      "question": "Why did a candy maker keep hiring builders during the Depression?",
+      "hook": "While banks were closing, he ordered more bricks.",
+      "angle": "A counter-intuitive business bet that paid back in loyalty and a town.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-064102-en-milton-hershey-great-buildin",
+      "status": "produced",
+      "created": "2026-12-20T07:51+05:30"
     }
   ],
   "backlog": [
@@ -4896,43 +4914,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-14T17:48+05:30"
-    },
-    {
-      "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
-      "title": "The Chocolate King Who Kept Building",
-      "question": "Why did a candy maker keep hiring builders during the Depression?",
-      "hook": "While banks were closing, he ordered more bricks.",
-      "angle": "A counter-intuitive business bet that paid back in loyalty and a town.",
-      "why_care": "A story about spending when everyone else is hoarding.",
-      "payoff": "The town survived, and his workers' children still sit in the same park.",
-      "visual_moments": [
-        "Closed bank doors beside a busy construction site",
-        "Workers carrying chocolate bars home",
-        "A hotel rising above a small town"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Business Rise and Fall",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "before_after",
-        "hook": "countdown_tease",
-        "tone": "bittersweet",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen (Hershey's Great Building Campaign, 1930s)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-16T06:34+05:30"
     },
     {
       "canonical_en": "A young woman collects temple flower waste, dries it and makes herbal gulal for Holi, netting ₹22,000 in 55 days",
