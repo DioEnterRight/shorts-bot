@@ -8723,12 +8723,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261220-195916-en-the-luxury-box-price-trick",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-20T22:41+05:30",
       "slot": "2026-12-21 00:00",
       "ig_media_id": "17920654755507004",
       "ig_link": "https://www.instagram.com/reel/DhLjXONqpYj/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "DdLbXHew8fM",
+      "yt_state": "posted",
+      "published_at": "2026-12-21T00:24+05:30"
     }
   ],
   "version": 2,

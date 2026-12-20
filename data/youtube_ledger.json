@@ -1441,6 +1441,12 @@
       "video_id": "DUwRJQC57iw",
       "local_id": "20261220-173111-en-the-ponzi-scheme",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-20T18:54:55+00:00",
+      "video_id": "DdLbXHew8fM",
+      "local_id": "20261220-195916-en-the-luxury-box-price-trick",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2315,6 +2321,10 @@
     {
       "ts": "2026-12-20T16:19:23+00:00",
       "local_id": "20261220-173111-en-the-ponzi-scheme"
+    },
+    {
+      "ts": "2026-12-20T18:54:55+00:00",
+      "local_id": "20261220-195916-en-the-luxury-box-price-trick"
     }
   ],
   "attempts": [
@@ -3407,6 +3417,11 @@
       "ts": "2026-12-20T16:19:23+00:00",
       "local_id": "20261220-173111-en-the-ponzi-scheme",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-20T18:54:55+00:00",
+      "local_id": "20261220-195916-en-the-luxury-box-price-trick",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3701,5 +3716,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T18:32:28+00:00"
+  "last_reconcile": "2026-12-20T18:54:55+00:00"
 }
