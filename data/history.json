@@ -3909,7 +3909,8 @@
       "ig_state": "posted",
       "yt_video_id": "Tk2ZuGzJzak",
       "yt_state": "posted",
-      "published_at": "2026-12-06T19:24+05:30"
+      "published_at": "2026-12-06T19:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261206-024752-en-the-two-mint-tip-trick",
@@ -8689,7 +8690,11 @@
       },
       "tag": "vid-20261220-173111-en-the-ponzi-scheme",
       "status": "queued",
-      "created": "2026-12-20T19:57+05:30"
+      "created": "2026-12-20T19:57+05:30",
+      "slot": "2026-12-20 21:36",
+      "ig_media_id": "18595523143077355",
+      "ig_link": "https://www.instagram.com/reel/DhLS9F8uAC6/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
