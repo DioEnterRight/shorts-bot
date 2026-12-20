@@ -8655,8 +8655,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261220-151431-en-the-man-who-sold-the-brookly",
-      "status": "queued",
-      "created": "2026-12-20T17:29+05:30"
+      "status": "published",
+      "created": "2026-12-20T17:29+05:30",
+      "slot": "2026-12-20 19:12",
+      "ig_media_id": "17981632283934111",
+      "ig_link": "https://www.instagram.com/reel/DhLCcYGsGo6/",
+      "ig_state": "posted",
+      "yt_video_id": "9T1BaSHerO0",
+      "yt_state": "posted",
+      "published_at": "2026-12-20T19:14+05:30"
     }
   ],
   "version": 2,
