@@ -9069,6 +9069,32 @@
       "ig_media_id": "18132237334886499",
       "ig_link": "https://www.instagram.com/reel/DhOIQehTS3C/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
+      "title": "Why Milk Is Always at the Back",
+      "topic": "Why milk is at the back of the store",
+      "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
+      "language": "en",
+      "theme": "story",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "Supermarkets put the milk almost as far from the door as the walls allow.",
+      "duration": 69.63,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261221-225317-en-why-milk-is-at-the-back-of-t",
+      "status": "queued",
+      "created": "2026-12-22T00:11+05:30"
     }
   ],
   "version": 2,

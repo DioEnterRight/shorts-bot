@@ -4629,6 +4629,24 @@
       "video_id": "20261221-210302-en-the-19th-century-banknote-de",
       "status": "produced",
       "created": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
+      "question": "Why do you have to walk past fifty snacks just to buy a carton of milk?",
+      "hook": "Supermarkets put milk as far from the door as the walls allow.",
+      "angle": "The physical architecture of retail stores designed to exploit human momentum and impulse buying.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
+      "status": "produced",
+      "created": "2026-12-22T00:11+05:30"
     }
   ],
   "backlog": [
@@ -5516,43 +5534,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
-      "title": "Why Milk Is Always at the Back",
-      "question": "Why do you have to walk past fifty snacks just to buy a carton of milk?",
-      "hook": "Supermarkets put milk as far from the door as the walls allow.",
-      "angle": "The physical architecture of retail stores designed to exploit human momentum and impulse buying.",
-      "why_care": "Helps viewers understand how store design hacks their subconscious spending habits.",
-      "payoff": "You went in for one white carton and walked out with a cart full of regret.",
-      "visual_moments": [
-        "A top-down 3D blueprint of a grocery store showing a snake-like path to the dairy aisle",
-        "A shopper grabbing milk while surrounded by towering walls of chips and candy",
-        "A cash register spitting out a receipt three feet long"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Hidden Psychology",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "chain_reaction",
-        "hook": "why_question",
-        "tone": "cozy_clever",
-        "ending": "you_lesson"
-      },
-      "research_basis": "Retail layout and consumer behavior studies",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-20T15:12+05:30"
     },
     {
       "canonical_en": "Why King Gillette gave away the razor handle to make a fortune on blades",
