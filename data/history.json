@@ -8827,6 +8827,32 @@
       "tag": "vid-20261221-024253-en-the-great-molasses-flood-law",
       "status": "queued",
       "created": "2026-12-21T05:45+05:30"
+    },
+    {
+      "id": "20261221-054915-en-the-massachusetts-christmas",
+      "title": "When Christmas Cost You Five Shillings",
+      "topic": "The Massachusetts Christmas ban",
+      "canonical_en": "Why did Massachusetts Puritans make Christmas celebrations illegal from 1659 to 1681, with a five-shilling fine?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "what_if",
+      "hook_line": "If you celebrated Christmas in Massachusetts in 1659, the law could take five shillings from you.",
+      "duration": 75.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261221-054915-en-the-massachusetts-christmas",
+      "status": "queued",
+      "created": "2026-12-21T06:55+05:30"
     }
   ],
   "version": 2,
