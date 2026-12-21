@@ -9063,12 +9063,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261221-210302-en-the-19th-century-banknote-de",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-21T22:51+05:30",
       "slot": "2026-12-22 00:00",
       "ig_media_id": "18132237334886499",
       "ig_link": "https://www.instagram.com/reel/DhOIQehTS3C/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "53OsrDg-i3U",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T00:25+05:30"
     },
     {
       "id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
