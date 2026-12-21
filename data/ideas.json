@@ -4593,6 +4593,24 @@
       "video_id": "20261221-151415-en-the-zero-price-effect",
       "status": "produced",
       "created": "2026-12-21T17:52+05:30"
+    },
+    {
+      "canonical_en": "Why does every scam say 'act now' and 'keep it secret' (urgency and secrecy as con mechanics)?",
+      "question": "Why does every scammer rush you and ask for secrecy?",
+      "hook": "If a stranger says 'act now' and 'tell no one', the clock is the trick.",
+      "angle": "Imagine you get a text about a parcel fee. Shows the con in three beats: a ticking deadline, a secret and a small first payment. Explains each as a trap to cut off your second thought. Educational only, not a how-to.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-185508-en-why-scammers-say-hurry-and-t",
+      "status": "produced",
+      "created": "2026-12-21T21:00+05:30"
     }
   ],
   "backlog": [
@@ -5591,43 +5609,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "Why does every scam say 'act now' and 'keep it secret' (urgency and secrecy as con mechanics)?",
-      "title": "Why Scammers Always Say Hurry",
-      "question": "Why does every scammer rush you and ask for secrecy?",
-      "hook": "If a stranger says 'act now' and 'tell no one', the clock is the trick.",
-      "angle": "Imagine you get a text about a parcel fee. Shows the con in three beats: a ticking deadline, a secret and a small first payment. Explains each as a trap to cut off your second thought. Educational only, not a how-to.",
-      "why_care": "It protects viewers and is useful around the holidays when parcels and gifts are everywhere.",
-      "payoff": "A real bank will wait a day. A scammer can't, because the day is when you'd catch them.",
-      "visual_moments": [
-        "A ticking clock growing over a phone screen",
-        "A friend tries to tap your shoulder but a hand covers your mouth with 'Shh'",
-        "A giant door slamming shut as the minute hand hits twelve"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "explainer",
-      "series": "How Scams Think",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_con_artist",
-        "structure": "why_mechanism",
-        "hook": "giant_number",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Evergreen. Fraud-prevention bodies commonly list urgency and secrecy as red flags. It differs from the earlier typo video and covers a different mechanism.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T11:18+05:30"
     }
   ]
 }
