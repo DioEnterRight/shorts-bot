@@ -4575,6 +4575,24 @@
       "video_id": "20261221-125512-en-tulip-mania-myth",
       "status": "produced",
       "created": "2026-12-21T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why does 'free' beat a one-cent discount (Ariely's chocolate experiment: Lindt truffle vs Hershey's Kiss)?",
+      "question": "Why does free feel so much better than one cent cheaper?",
+      "hook": "Drop both prices by one cent and everyone changes their mind.",
+      "angle": "A candy counter with two chocolates. Take one cent off each and nothing changes. Take the cheap one to zero and almost everyone grabs it. Shows the 'zero price effect' with one cashier and one crowd.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-151415-en-the-zero-price-effect",
+      "status": "produced",
+      "created": "2026-12-21T17:52+05:30"
     }
   ],
   "backlog": [
@@ -5573,43 +5591,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "Why does 'free' beat a one-cent discount (Ariely's chocolate experiment: Lindt truffle vs Hershey's Kiss)?",
-      "title": "Why a Free Chocolate Breaks Your Brain",
-      "question": "Why does free feel so much better than one cent cheaper?",
-      "hook": "Drop both prices by one cent and everyone changes their mind.",
-      "angle": "A candy counter with two chocolates. Take one cent off each and nothing changes. Take the cheap one to zero and almost everyone grabs it. Shows the 'zero price effect' with one cashier and one crowd.",
-      "why_care": "Explains why free samples, free shipping and free gifts pull so hard.",
-      "payoff": "The cheap chocolate never got better. It just got to zero.",
-      "visual_moments": [
-        "Two chocolates with price tags, a queue of shoppers favoring the pricier",
-        "The cheap price tag ticks down to 0 and the queue swings sideways",
-        "A tall tower of free chocolates collapsing into a customer's arms"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Tricks Hiding in Plain Sight",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_crowd",
-        "structure": "versus",
-        "hook": "paradox_fact",
-        "tone": "cozy_clever",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Evergreen. Documented in Shampanier, Mazar and Ariely (2007): the truffle was priced at 15 cents and the Kiss at 1 cent, then both dropped by 1 cent. Verify the numbers before scripting. Vary the hook if the last videos opened with a paradox.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T11:18+05:30"
     },
     {
       "canonical_en": "Why does every scam say 'act now' and 'keep it secret' (urgency and secrecy as con mechanics)?",
