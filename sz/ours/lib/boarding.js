@@ -60,7 +60,7 @@ export function boarding(G, cab, o = {}) {
     return { p, pitch, yaw: yaw - (k === 'L' ? 1 : -1) * .12, pole: out.clone().multiplyScalar(-1).addScaledVector(Lv, (k === 'L' ? 1 : -1) * .35).addScaledVector(Y, .35) }; };
 
   // ── hips: [u, height over the ground of the vehicle's side, distance from the steps, lean]; the weight goes over the standing leg ──
-  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .015, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy - .01, .27, .12], [2.6, stepY[0] + hy - .01, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .09, -.26, .26], [4.6, fl + hy, -.66, .03]];
+  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .015, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy - .01, .27, .12], [2.6, stepY[0] + hy - .01, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .05, -.3, .26], [4.6, fl + hy, -.66, .03]];
   const hip = t => { const u = clamp((t - t0) / K, 0, 4.6); let i = 0; while (i < body.length - 2 && u > body[i + 1][0]) i++; const a = body[i], b = body[i + 1], w = clamp((u - a[0]) / (b[0] - a[0])), e = ss(w) * .6 + w * .4; return [1, 2, 3].map(j => lerp(a[j], b[j], e)); };
 
   const holds = []; for (const k of ['L', 'R']) for (const [a, b, , part] of H[k]) holds.push({ who, hand: k, part, t0: T(a), t1: T(b) });

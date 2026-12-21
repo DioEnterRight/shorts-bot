@@ -45,12 +45,22 @@ for (let frame = 0; frame <= Math.round(climb.end.t * 100); frame++) {
   }
   previous = J;
 }
-console.log({ ankle, grip, clearance, unsupported, maxPalmDegreesPer10ms: turn, maxHeadDegreesPer10ms: head });
+// The hips keep up with the feet: stagecheck reads low hips behind the feet for three samples (0.1 s apart) as sitting on air. This flat
+// fixture counts one sample more than the film on its slope (4 against 3 on the climb that failed), so four is the limit here.
+let squat = 0, longestSquat = 0;
+for (let i = 5; i <= Math.floor(climb.end.t * 10); i++) {
+  const J = solve(G, climb.S(i / 10)), leg = G.th + G.sh + .06, up = J.P.y - Math.min(J.anL.y, J.anR.y) + .06;
+  const behind = Math.hypot((J.anL.x + J.anR.x) / 2 - J.P.x, (J.anL.z + J.anR.z) / 2 - J.P.z);
+  squat = up < .75 * leg || (behind > .22 && up < .8 * leg) ? squat + 1 : 0;
+  longestSquat = Math.max(longestSquat, squat);
+}
+console.log({ ankle, grip, clearance, unsupported, maxPalmDegreesPer10ms: turn, maxHeadDegreesPer10ms: head, longestSquat });
 assert.ok(ankle < 1e-5, 'IK pulled a boot away from its target');
 assert.equal(unsupported, 0, 'both feet left the steps');
 assert.ok(grip < .005, 'a hand slipped off its grip');
 assert.ok(clearance > G.wLimb, 'a forearm or hand went through the jamb');
 assert.ok(turn < 90, 'a palm flipped');
+assert.ok(longestSquat < 4, 'the hips lag behind the feet as if he sat on air');
 assert.ok(head < 6, 'the head snapped to a new target');
 const release = solve(G, climb.S(4.5));
 for (const k of ['L', 'R']) {
