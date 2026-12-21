@@ -4453,7 +4453,8 @@
       "ig_state": "posted",
       "yt_video_id": "jt2ckjGWmpI",
       "yt_state": "posted",
-      "published_at": "2026-12-07T22:09+05:30"
+      "published_at": "2026-12-07T22:09+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-195516-en-the-trash-king-of-london",
@@ -9063,7 +9064,11 @@
       },
       "tag": "vid-20261221-210302-en-the-19th-century-banknote-de",
       "status": "queued",
-      "created": "2026-12-21T22:51+05:30"
+      "created": "2026-12-21T22:51+05:30",
+      "slot": "2026-12-22 00:00",
+      "ig_media_id": "18132237334886499",
+      "ig_link": "https://www.instagram.com/reel/DhOIQehTS3C/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
