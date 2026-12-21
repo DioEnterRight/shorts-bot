@@ -119,6 +119,12 @@ def renderer_fp(shard_json):
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16], parts
 
 
+def drawn_by(shard_json, row):
+    """the shard as it was when it drew this frame: a re-run may land on another CPU and rewrites shard.json, the frames its
+    first try drew keep their own CPU in the manifest row"""
+    return {**shard_json, "host": {**shard_json.get("host", {}), "cpu": row["cpu"]}} if row.get("cpu") else shard_json
+
+
 def cache_key(scene_key, rfp):
     return hashlib.sha256(f"{scene_key}|{rfp}".encode()).hexdigest()
 
@@ -139,7 +145,6 @@ def build_index(manifests, census=None):
     are used (tests, legacy)."""
     idx = {}
     for art, shard, rows in manifests:
-        rfp, _ = renderer_fp(shard)
         cmap = None
         if census is not None:
             run = art.split("-")[1] if art.count("-") >= 2 else ""
@@ -156,6 +161,7 @@ def build_index(manifests, census=None):
                 key = c[0]
             else:
                 key = r["key"]
+            rfp, _ = renderer_fp(drawn_by(shard, r))
             idx.setdefault(cache_key(key, rfp), {"artifact": art, "frame": r["frame"], "raw_sha": r["raw_sha"],
                                                  "jpg_sha": r["jpg_sha"], "cpu": r.get("cpu")})
     return idx
@@ -306,8 +312,21 @@ def fetch_index(repo, workdir, runner=subprocess.run):
         if shard.get("history") != HISTORY:
             continue   # drawn without the film's history (or under an older rule): wrong shadows possible, never reused
         manifests.append(("szf-" + a["name"][4:], shard, rows))
-        rfps.setdefault(shard.get("arm"), {})[vendor(shard.get("host", {}).get("cpu"))] = renderer_fp(shard)[0]
+        for r in rows:
+            by = drawn_by(shard, r)
+            rfps.setdefault(shard.get("arm"), {})[vendor(by.get("host", {}).get("cpu"))] = renderer_fp(by)[0]
     return build_index(manifests, census), rfps
+
+
+def frame_list(spec):
+    """'3-5,9' -> [3, 4, 5, 9]"""
+    return [f for p in spec.split(",") if p for f in (range(int(p.split("-")[0]), int(p.split("-")[1]) + 1) if "-" in p else [int(p)])]
+
+
+def asked_frames(plan_doc, label):
+    """the frames a render was asked for: its shards' and the reused ones, not the whole film when the ticket names a part"""
+    fs = {f for s in plan_doc["shards"] if s["label"] == label for f in frame_list(s["frames"])}
+    return sorted(fs | {int(f) for f in plan_doc.get("reuse", {}).get(label, {}).get("reuse", {})})
 
 
 def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.run):
@@ -352,8 +371,9 @@ def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.
             same = vendor(r.get("cpu")) == vendor(e.get("cpu"))
             checks.append({"frame": r["frame"], "raw_equal": r["raw_sha"] == e.get("raw_sha"), "same_cpu_vendor": same,
                            "cpu_now": r.get("cpu"), "cpu_cached": e.get("cpu")})
-        missing = [f for f in range(n_frames[label]) if f not in have]
-        cov = {"label": label, "frames": n_frames[label], "have": len(have), "missing": ranges(missing),
+        asked = asked_frames(plan_doc, label) if plan_doc.get("shards") else list(range(n_frames[label]))
+        missing = [f for f in asked if f not in have]
+        cov = {"label": label, "frames": len(asked), "film_frames": n_frames[label], "have": len(have), "missing": ranges(missing),
                "rendered": sum(1 for v in have.values() if "reused_from" not in v), "reused": sum(1 for v in have.values() if "reused_from" in v),
                "brands": dict(Counter(vendor(v.get("cpu")) for v in have.values())),
                "spot": checks, "spot_byte_compared": sum(1 for c in checks if c["same_cpu_vendor"])}
@@ -363,7 +383,7 @@ def assemble(plan_doc, shard_dirs, reuse_dirs, out, n_frames, runner=subprocess.
         (out / label / "coverage.json").write_text(json.dumps(cov, indent=1), encoding="utf-8")
         (out / label / "fingerprints.json").write_text(json.dumps(fps, indent=1), encoding="utf-8")
         (out / label / "manifest.json").write_text(json.dumps([have[f] for f in sorted(have)], indent=0), encoding="utf-8")
-        if not missing:
+        if not missing and len(asked) == n_frames[label]:   # a part of a film is no video
             runner(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", str(dst / "f%05d.jpg"), "-c:v", "libx264",
                     "-crf", "12", "-pix_fmt", "yuv420p", str(out / label / "video.mp4")], check=True)
         res[label] = cov

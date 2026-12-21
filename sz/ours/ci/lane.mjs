@@ -1,48 +1,64 @@
-// The render lane (prompt 1e3): a Segment Zero shard gives its slot back as soon as somebody with priority needs it.
-//   1. the kit farm (Render chunks: the daily posts' pictures) is running anywhere on the account's repos: every shard stops,
-//      so the two render queues never add up to more than RENDER_CAP slots;
-//   2. any other job (Post, Make, a ticker ...) has been queued for over 30 s: shards stop one by one, rank 0 first, 20 s
+// The render lane (prompt 1e3): Segment Zero shards and the kit farm share RENDER_CAP slots, and a shard gives its slot back as
+// soon as somebody with priority needs it.
+//   1. the kit farm (Render chunks: the daily posts' pictures) goes first: it takes as many of the CAP slots as it has unfinished
+//      jobs (a preview has 3, a final 24), the shards keep the rest. The newest shards stop, the oldest go on;
+//   2. any other job (Post, Make, a ticker ...) has been queued for over 30 s: shards stop one by one, the newest first, 10 s
 //      apart, until nothing waits.
-// The shard keeps the frames it finished; they are uploaded and a re-run draws only the rest. Polling uses ETags (an
-// unchanged answer is free), and an API error never stops a render.
-//   node sz/ours/ci/lane.mjs --rank N     one check; exit 0 = lane free, 10 = give way (the workflow's entry check)
+// The place in line is the shard's place among the shards running now, not its number in the matrix: shard 15 may be the only
+// one left. The shard keeps the frames it finished; they are uploaded and a re-run draws only the rest. Polling uses ETags (an
+// unchanged answer is free). An API error never stops a render, except that a farm whose jobs cannot be read counts as a full one.
+//   node sz/ours/ci/lane.mjs     one check; exit 0 = lane free, 10 = give way (the workflow's entry check)
 import { fileURLToPath } from 'node:url';
 
-export const REPOS = ['shorts-bot', 'FlatFrameDocs', 'roblox-stories-bot', 'Couple-reels'];
+export const REPOS = ['shorts-bot', 'FlatFrameDocs', 'roblox-stories-bot', 'Couple-reels'], CAP = 8;   // = RENDER_CAP in pipeline/github_render.py
 const RENDER = /^(SZ render|SZ runner bench)/, FARM = /^Render chunks/;
 
-// runs: [{name, status, created_at}] of all repos, not completed -> why this shard must stop, or null
-export function verdict(runs, now, rank = 0) {
-  if (runs.some(r => FARM.test(r.name))) return 'kit farm is rendering';
-  const age = r => (now - Date.parse(r.created_at)) / 1000;
+// runs: [{name, status, created_at}] of all repos, not completed; me = {newer, shards}: shards of this render running now and how
+// many of them started after this one; farm = the kit farm's unfinished jobs -> why this shard must stop, or null
+export function verdict(runs, now, me = { newer: 0, shards: 1 }, farm = 0) {
+  const taken = Math.min(farm, CAP);
+  if (taken && me.newer < me.shards + taken - CAP) return `kit farm is rendering (${farm} jobs left, ${me.shards} shards)`;
+  const age = r => (now - Date.parse(r.run_started_at || r.created_at)) / 1000;   // run_started_at: a re-run waits from now, not from its first try
   // older than an hour = a run GitHub lost (one has been "queued" since 7 Dec), not somebody waiting
-  const w = runs.find(r => r.status === 'queued' && !RENDER.test(r.name) && age(r) > 30 + 20 * rank && age(r) < 3600);
+  const w = runs.find(r => r.status === 'queued' && !RENDER.test(r.name) && !FARM.test(r.name) && age(r) > 30 + 10 * me.newer && age(r) < 3600);
   return w ? `${w.name} has waited ${Math.round(age(w))} s for a slot` : null;
+}
+// jobs of this render [{name, runner_name, status, started_at}] -> {newer, shards} for the shard on this runner
+export function place(jobs, runner) {
+  const live = jobs.filter(j => j.name.startsWith('render') && j.status === 'in_progress').sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at) || a.id - b.id);
+  const i = live.findIndex(j => j.runner_name === runner);
+  return { newer: i < 0 ? 0 : live.length - 1 - i, shards: Math.max(1, live.length) };   // not listed yet = the newest
 }
 
 const cache = new Map();
-async function list(repo, status) {
-  const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY_OWNER}/${repo}/actions/runs?status=${status}&per_page=30`, c = cache.get(url);
+async function get(repo, path, pick) {
+  const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY_OWNER}/${repo}/actions/${path}`, c = cache.get(url);
   const r = await fetch(url, { headers: { accept: 'application/vnd.github+json', ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}), ...(c ? { 'if-none-match': c.etag } : {}) }, signal: AbortSignal.timeout(15000) });
-  if (r.status === 304) return c.runs;
+  if (r.status === 304) return c.val;
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const runs = (await r.json()).workflow_runs.map(({ name, status, created_at }) => ({ name, status, created_at }));
-  cache.set(url, { etag: r.headers.get('etag'), runs });
-  return runs;
+  const val = pick(await r.json());
+  cache.set(url, { etag: r.headers.get('etag'), val });
+  return val;
 }
-export async function check(rank = 0) {
+const list = (repo, status) => get(repo, `runs?status=${status}&per_page=30`, j => j.workflow_runs.map(({ id, name, status, created_at, run_started_at }) => ({ id, name, status, created_at, run_started_at })));
+const jobsOf = id => get('shorts-bot', `runs/${id}/jobs?per_page=100`, j => j.jobs.map(({ id, name, runner_name, status, started_at }) => ({ id, name, runner_name, status, started_at })));
+export async function check() {
   if (!process.env.GITHUB_REPOSITORY_OWNER) return null;   // not on a runner
   const got = await Promise.allSettled([list('shorts-bot', 'in_progress'), ...REPOS.map(r => list(r, 'queued'))]);
-  return verdict(got.flatMap(g => (g.status === 'fulfilled' ? g.value : [])), Date.now(), rank);
+  const runs = got.flatMap(g => (g.status === 'fulfilled' ? g.value : []));
+  const farms = runs.filter(r => FARM.test(r.name));
+  const left = await Promise.all(farms.map(f => jobsOf(f.id).then(js => (js.length ? js.filter(j => j.status !== 'completed').length : CAP), () => CAP)));
+  const me = await jobsOf(process.env.GITHUB_RUN_ID).then(js => place(js, process.env.RUNNER_NAME), () => ({ newer: 0, shards: CAP }));
+  return verdict(runs, Date.now(), me, left.reduce((a, b) => a + b, 0));
 }
 // calls onStop(reason) once when the lane closes; returns a function that ends the watch
-export function watch(rank, onStop, every = 20000) {
+export function watch(onStop, every = 20000) {
   let off = false;
-  (async () => { while (!off) { const why = await check(rank).catch(() => null); if (why && !off) { off = true; return onStop(why); } await new Promise(r => setTimeout(r, every).unref()); } })();
+  (async () => { while (!off) { const why = await check().catch(() => null); if (why && !off) { off = true; return onStop(why); } await new Promise(r => setTimeout(r, every).unref()); } })();
   return () => { off = true; };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const i = process.argv.indexOf('--rank'), why = await check(i > 0 ? +process.argv[i + 1] || 0 : 0);
+  const why = await check();
   console.log(why ? `lane closed: ${why}` : 'lane free'); process.exit(why ? 10 : 0);
 }

@@ -32,24 +32,84 @@ def test_every_matrix_job_has_a_cap():
                 assert not isinstance(cap, int) or cap <= gr.RENDER_CAP, f"{f.name} job {name}: max-parallel {cap} > {gr.RENDER_CAP}"
 
 
-def lane(runs, rank=0):
-    js = ("import { verdict } from %s; console.log(JSON.stringify(verdict(JSON.parse(process.argv[1]), Date.parse('2026-12-15T12:00:00Z'), %d)))"
-          % (json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri()), rank))
-    r = subprocess.run(["node", "--input-type=module", "-e", js, json.dumps(runs)], capture_output=True, text=True, check=True)
+def node(expr, *args):
+    """an expression over sz/ours/ci/lane.mjs (as `m`) and the JSON arguments (as `a`)"""
+    js = "import * as m from %s; const a = process.argv.slice(1).map(x => JSON.parse(x)); console.log(JSON.stringify(%s))" % (
+        json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri()), expr)
+    r = subprocess.run(["node", "--input-type=module", "-e", js, *map(json.dumps, args)], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
 
+def lanes(cases):
+    """[(runs, newer, shards, farm jobs left)] -> why each shard must stop (None = goes on), in one node start"""
+    return node("a[0].map(([r, n, s, f]) => m.verdict(r, Date.parse('2026-12-15T12:00:00Z'), { newer: n, shards: s }, f))", cases)
+
+
+def a_run(name, status, at, **more):
+    return {"name": name, "status": status, "created_at": f"2026-12-15T{at}Z", **more}
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
-def test_sz_shards_give_way_to_the_kit_farm_and_to_waiting_jobs():
-    def run(name, status, at):
-        return {"name": name, "status": status, "created_at": f"2026-12-15T{at}Z"}
-    assert lane([run("SZ render ticket", "in_progress", "11:00:00"), run("Make video", "in_progress", "11:00:00")]) is None
-    assert "kit farm" in lane([run("Render chunks render-v-1", "in_progress", "11:59:59")], rank=7)   # every shard, at once
-    post = [run("Post video", "queued", "11:59:15")]            # 45 s in the queue
-    assert "Post video" in lane(post) and lane(post, rank=1) is None   # one shard first; the next only if it still waits
-    assert lane([run("Post video", "queued", "11:59:45")]) is None     # a normal start takes a few seconds
-    assert lane([run("SZ render x", "queued", "11:50:00")]) is None    # renders never make room for renders
-    assert lane([{"name": "Post video", "status": "queued", "created_at": "2026-12-07T19:18:42Z"}]) is None   # a run GitHub lost
+def test_kit_farm_and_shards_never_hold_more_than_the_cap():
+    farm = [a_run("Render chunks render-v-1", "in_progress", "11:59:59")]
+    cases = [(shards, left) for shards in range(1, gr.RENDER_CAP + 1) for left in (0, 1, 3, 7, 8, 24)]
+    got = iter(lanes([(farm, n, shards, left) for shards, left in cases for n in range(shards)]))
+    for shards, left in cases:
+        go = [n for n in range(shards) if next(got) is None]
+        assert len(go) == min(shards, gr.RENDER_CAP - min(left, gr.RENDER_CAP)), (shards, left)
+        assert go == list(range(shards - len(go), shards))      # the oldest go on, they have the most to lose
+    assert node("m.CAP") == gr.RENDER_CAP
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_shards_give_way_to_waiting_jobs():
+    post = [a_run("Post video", "queued", "11:59:15")]          # 45 s in the queue
+    late = [a_run("Post video", "queued", "11:58:15")]          # 105 s: under the owner's 2 min even with 8 shards running
+    got = lanes([([a_run("SZ render ticket", "in_progress", "11:00:00"), a_run("Make video", "in_progress", "11:00:00")], 0, 8, 0),
+                 (post, 0, 8, 0), (post, 2, 8, 0), (late, 7, 8, 0),
+                 ([a_run("Post video", "queued", "11:59:45")], 0, 8, 0),      # a normal start takes a few seconds
+                 ([a_run("SZ render x", "queued", "11:50:00")], 0, 8, 0),     # renders never make room for renders
+                 ([a_run("Post video", "queued", "00:00:00")], 0, 8, 0),      # a run GitHub lost
+                 ([a_run("Post video", "queued", "00:00:00", run_started_at="2026-12-15T11:59:00Z")], 0, 8, 0)])   # a re-run
+    assert got[0] is None and "Post video" in got[1] and got[2] is None and "Post video" in got[3]
+    assert got[4:7] == [None] * 3 and "Post video" in got[7]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_place_is_among_the_running_shards_not_the_matrix_number():
+    def job(i, name, runner, status="in_progress"):
+        return {"id": i, "name": name, "runner_name": runner, "status": status, "started_at": f"2026-12-15T11:0{i}:00Z"}
+    jobs = [job(1, "plan", "r1", "completed"), job(2, "render (film-00)", "r2", "completed"), job(3, "render (film-14)", "r3"),
+            job(4, "render (film-15)", "r4"), job(5, "render (film-16)", None, "queued")]
+    assert node("[m.place(a[0], 'r3'), m.place(a[0], 'r4'), m.place(a[0], 'r9')]", jobs) == [
+        {"newer": 1, "shards": 2}, {"newer": 0, "shards": 2}, {"newer": 0, "shards": 2}]
+
+
+def test_a_resumed_shard_keeps_the_cpu_brand_of_each_frame():
+    """a re-run may land on another CPU and rewrites shard.json: its first try's frames stay under their own brand"""
+    intel = shard()
+    intel["host"]["cpu"] = "Intel(R) Xeon(R) 6975P-C"
+    rows = [{"frame": f, "key": f"k{f}", "raw_sha": "r", "jpg_sha": "j", "noreuse": [], "cpu": c}
+            for f, c in ((0, "AMD EPYC 7763"), (1, "Intel(R) Xeon(R) 6975P-C"))]
+    idx = gr.build_index([("szf-1-a-00", intel, rows)])
+    assert set(idx) == {gr.cache_key("k0", gr.renderer_fp(shard())[0]), gr.cache_key("k1", gr.renderer_fp(intel)[0])}
+
+
+def test_coverage_counts_the_frames_the_ticket_asked_for(tmp_path):
+    """a render of a part is complete when its own frames are there; the workflow step must fail when they are not"""
+    d = tmp_path / "szf-9-h-00"
+    d.mkdir()
+    (d / "shard.json").write_text(json.dumps(shard(label="h")))
+    (d / "manifest.jsonl").write_text(json.dumps({"frame": 4, "key": "k", "raw_sha": "r", "jpg_sha": "j", "cpu": "x"}) + "\n")
+    (d / "f00004.jpg").write_bytes(b"jpg")
+    calls = []
+
+    def cov(frames):
+        return gr.assemble({"shards": [{"label": "h", "frames": frames}]}, [d], {}, tmp_path / "out", {"h": 9}, runner=lambda *a, **k: calls.append(a))["h"]
+    assert cov("4")["missing"] == "" and cov("4-5")["missing"] == "5" and not calls   # a part of a film is no video
+    wf = yaml.safe_load((Path(__file__).parents[1] / ".github/workflows/sz-render.yml").read_text(encoding="utf-8"))
+    step = next(s for s in wf["jobs"]["assemble"]["steps"] if "assemble" in s.get("run", ""))
+    assert step["shell"] == "bash" and "| tee" in step["run"]
 
 
 def test_shard_budget_fits_job_on_slowest_cpu():

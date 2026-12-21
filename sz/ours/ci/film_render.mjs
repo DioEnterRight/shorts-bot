@@ -189,6 +189,8 @@ const resumed = done.size > 0;
 const engineV = (() => { try { return readFileSync(path.join(ROOT, 'engine', 'VERSION'), 'utf8').trim(); } catch { return null; } })();
 const HISTORY = 'replay-1';
 const shard = { history: opt.load === 'prev' ? 'prev' : HISTORY, nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
+// a re-run with nothing left to draw never opens the film's page: what drew the frames it keeps is in the first try's record
+if (resumed) try { const b = JSON.parse(readFileSync(path.join(OUT, 'shard.json'), 'utf8')); for (const k of ['renderer', 'glsl']) if (b[k] !== undefined) shard[k] = b[k]; } catch {}
 const saveShard = () => writeFile(path.join(OUT, 'shard.json'), JSON.stringify(shard, null, 1));
 // in-page: composite exactly as grab() does, then SHA-256 of the RGBA (the picture before JPEG)
 const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
@@ -238,7 +240,7 @@ const replay = (tab, from, to) => (opt.load === 'prev' || to < from ? 0 : tab.ev
 }, from, to));
 
 // --lane N: give the slot back when the kit farm renders or another job waits (lane.mjs), mid-frame if need be
-let laneStop = null; const laneClosed = new Promise(r => { if (opt.lane !== undefined) watchLane(+opt.lane || 0, why => { laneStop = why; r('lane'); }); });
+let laneStop = null; const laneClosed = new Promise(r => { if (opt.lane !== undefined) watchLane(why => { laneStop = why; r('lane'); }); });
 
 async function renderPass(frames, tag = '') {
   const results = [];
@@ -281,7 +283,9 @@ async function renderPass(frames, tag = '') {
     const rec = await Promise.race([job, tm, laneClosed]);
     if (rec === 'lane') { shard.stopped = `lane: ${laneStop} (in frame ${f})`; await kill(o.browser); o = null; break; }
     if (rec === 'timeout') { shard.stopped = `frame ${f} over the time limit`; await kill(o.browser); o = null; break; }
-    const g = await grabFrame(o.tab, !!opt.mask);
+    const gp = grabFrame(o.tab, !!opt.mask); gp.catch(() => {});
+    const g = await Promise.race([gp, laneClosed]);   // the read-back can take minutes too
+    if (g === 'lane') { shard.stopped = `lane: ${laneStop} (reading frame ${f})`; await kill(o.browser); o = null; break; }
     loaded = f;
     const jpg = Buffer.from(g.u.split(',')[1], 'base64');
     const name = `f${String(f).padStart(5, '0')}`;
@@ -331,4 +335,4 @@ if (opt.jump) {
 shard.done = frames.filter(f => done.has(f)).length; shard.missing = frames.filter(f => !done.has(f)); shard.ended = new Date().toISOString();
 await saveShard();
 console.log(`shard: ${shard.done}/${frames.length} frames on ${shard.renderer}${shard.stopped ? ' (stopped: ' + shard.stopped + ')' : ''}`);
-server.close(); process.exit(laneStop ? 10 : jumpBad);   // 10: gave way, the job shows failed and "re-run failed jobs" draws the rest
+server.close(); process.exit(shard.stopped && laneStop ? 10 : jumpBad);   // 10: gave way, the job shows failed and "re-run failed jobs" draws the rest

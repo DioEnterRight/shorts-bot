@@ -126,7 +126,7 @@ jobs:
         with:
           node-version: "22"
       - name: Is the render lane free? (the kit farm and waiting jobs go first; a re-run draws what this shard leaves)
-        run: node sz/ours/ci/lane.mjs --rank "${{ strategy.job-index }}"
+        run: node sz/ours/ci/lane.mjs
       - name: Pinned renderer (Chrome for Testing + Mesa)
         run: bash sz/ours/ci/renderer_setup.sh "${{ matrix.shard.backend }}" "${{ matrix.shard.runs_on }}"
       - name: Workspace + episode
@@ -163,7 +163,7 @@ jobs:
           extra=""; [ "${{ matrix.shard.repeat }}" = true ] && extra="--repeat"; [ "${{ matrix.shard.nofp }}" = true ] && extra="$extra --nofp"; [ "${{ matrix.shard.mask }}" = true ] && extra="$extra --mask"
           [ -n "${{ matrix.shard.jump }}" ] && extra="$extra --jump ${{ matrix.shard.jump }}"   # frame ranges, no spaces
           node ../ours/ci/film_render.mjs "$page" --backend "${{ matrix.shard.backend }}" --arm "${{ matrix.shard.arm }}" --label "${{ matrix.shard.label }}" \
-            --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" --lane "${{ strategy.job-index }}" $extra
+            --q "${{ matrix.shard.q }}" --frames "${{ matrix.shard.frames }}" --out "qc/$SHARD" --deadline "$DL" --lane $extra
       - name: Shard manifest
         if: always()
         working-directory: sz/ws
@@ -214,6 +214,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "out/reuse/$a.zip" && (mkdir -p "out/reuse/$a" && cd "out/reuse/$a" && unzip -q ../"$a".zip)
           done
       - name: Assemble (coverage, cache spot check, video, fingerprints)
+        shell: bash   # = pipefail: missing frames or a failed spot check must not hide behind tee
         run: python3 -m pipeline.github_render assemble --plan out/plan/plan.json --shards out/shards --reuse out/reuse --counts out/plan/counts --out out/video | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
