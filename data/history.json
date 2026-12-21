@@ -8894,12 +8894,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261221-065736-hi-pallet-wala-racks-and-plante",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-21T08:44+05:30",
       "slot": "2026-12-21 14:24",
       "ig_media_id": "18039419846906333",
       "ig_link": "https://www.instagram.com/reel/DhNGVfcBqrK/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Xxk4-Q6LLWk",
+      "yt_state": "posted",
+      "published_at": "2026-12-21T14:37+05:30"
     },
     {
       "id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
