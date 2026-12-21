@@ -20,7 +20,7 @@ export function boarding(G, cab, o = {}) {
   const s = (o.side || 'R') === 'R' ? 1 : -1, W = p => o.toW(p.clone()), K = o.k ?? 1, t0 = o.t0 ?? 0, T = x => t0 + x * K, gy = o.ground ?? 0, who = o.name || 'figure', n = o.tag || `1${o.side || 'R'}`;
   const cx = cab.sill.R.x, zs = cab.stepZ * s, out = W(V(cx, 0, 2 * s)).sub(W(V(cx, 0, 0))).setY(0).normalize(), along = W(V(cx + 1, 0, 0)).sub(W(V(cx, 0, 0))).setY(0).normalize();   // out of the cab's side; along the vehicle
   // the door: pushed the first third by his hand, then it swings on by itself and slows down
-  const D0 = 1.75, D1 = 2.32, D2 = 2.95, DK = .3, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 2; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
+  const D0 = 1.72, D1 = 2.32, D2 = 3.3, DK = .36, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 1.25; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
   const pull = t => o.pullAt(door(t));
   const yaw = Math.atan2(-out.z, -out.x), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));   // he faces the side of the cab; his left
   const base = W(V(cx, 0, zs)).setY(0), at = (a, up, off) => base.clone().addScaledVector(Lv, a).addScaledVector(out, off).setY(up);   // a = to his left, off = away from the steps
