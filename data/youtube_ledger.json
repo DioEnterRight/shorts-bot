@@ -1477,6 +1477,12 @@
       "video_id": "Xxk4-Q6LLWk",
       "local_id": "20261221-065736-hi-pallet-wala-racks-and-plante",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-21T11:31:26+00:00",
+      "video_id": "ssu7aAbaw0s",
+      "local_id": "20261221-125512-en-tulip-mania-myth",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2379,6 +2385,10 @@
     {
       "ts": "2026-12-21T09:06:58+00:00",
       "local_id": "20261221-065736-hi-pallet-wala-racks-and-plante"
+    },
+    {
+      "ts": "2026-12-21T11:31:26+00:00",
+      "local_id": "20261221-125512-en-tulip-mania-myth"
     }
   ],
   "attempts": [
@@ -3506,6 +3516,11 @@
       "ts": "2026-12-21T09:06:58+00:00",
       "local_id": "20261221-065736-hi-pallet-wala-racks-and-plante",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-21T11:31:26+00:00",
+      "local_id": "20261221-125512-en-tulip-mania-myth",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3800,5 +3815,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-21T11:20:54+00:00"
+  "last_reconcile": "2026-12-21T11:31:26+00:00"
 }
