@@ -70,7 +70,7 @@ export function boarding(G, cab, o = {}) {
     S(t) { const [h, off, lean] = hip(t), p = at(0, h - hy, off), u = (t - t0) / K, sway = u > 1 && u < 4 ? .02 * Math.sin((u - 1) * 2.6) * ss((4 - u) / .4) : 0;
       const S = { pos: p.addScaledVector(Lv, sway), yaw, hipY: hy, lean, spine: .4, feet: { L: foot('L', t), R: foot('R', t) }, hands: { L: hand('L', t), R: hand('R', t) } };
       // Ease the gaze onto the pull and up into the cab without switching targets in a single frame.
-      const gaze = ss((u - 1.22) / .36) * ss((2.64 - u) / .36);
+      const gaze = .4 * ss((u - 1.22) / .36) * ss((2.64 - u) / .36);   // a glance: turned fully to the pull beside him, his face flipped round to a camera behind him
       S.lookAt = at(0, lerp(gy, fl, ss((u - 2.72) / .56)) + 1.5, -1.2);
       if (gaze > 0) S.lookAt.lerp(pull(t), gaze);
       return S; } };
