@@ -35,7 +35,7 @@ case "$GOT" in *"$CHROME_V"*) ;; *) echo "::error::Chrome is not the pinned $CHR
 if [ "$PLAT" = win64 ]; then CP=$(cygpath -m "$CP"); fi
 { echo "CHROME_PATH=$CP"; echo "CFT_ZIP_SHA256=$ZSHA"; } >> "${GITHUB_ENV:-/dev/null}"
 if [ "$(uname -s)" = Linux ]; then
-  sudo apt-get update -qq
+  sudo apt-get update -qq || echo "::warning::apt-get update: one source failed"   # a source we do not use may be down; the pinned Mesa below still fails closed
   MESA=$(pin "['images'].get('$LABEL',{}).get('mesa')")
   if [ "$BACKEND" = lavapipe ]; then
     if [ -n "$MESA" ]; then sudo apt-get install -y -qq --allow-downgrades "mesa-vulkan-drivers=$MESA" > /dev/null

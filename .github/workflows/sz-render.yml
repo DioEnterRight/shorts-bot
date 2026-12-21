@@ -195,7 +195,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          sudo apt-get update -qq || echo "::warning::apt-get update: one source failed"
+          sudo apt-get install -y -qq ffmpeg > /dev/null   # Microsoft's source in the image answered 403 on 21 Dec 2026
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: szf-${{ needs.plan.outputs.run }}-*
