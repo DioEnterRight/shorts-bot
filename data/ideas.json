@@ -4521,6 +4521,24 @@
       "video_id": "20261221-054915-en-the-massachusetts-christmas",
       "status": "produced",
       "created": "2026-12-21T06:55+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys used wooden pallets from godowns and makes them into racks and planters, netting ₹30,000",
+      "question": "गोदाम के बाहर पड़े लकड़ी के पैलेट का क्या होता है?",
+      "hook": "इस लड़के ने गोदाम के टूटे पैलेट से 45 दिन में ₹30,000 कमा लिए!",
+      "angle": "R1 with a process shown in three steps: sand, cut, paint. The buyer is the flat or balcony owner.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261221-065736-hi-pallet-wala-racks-and-plante",
+      "status": "produced",
+      "created": "2026-12-21T08:44+05:30"
     }
   ],
   "backlog": [
@@ -5014,68 +5032,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-09T03:18+05:30"
-    },
-    {
-      "canonical_en": "A 22-year-old buys used wooden pallets from godowns and makes them into racks and planters, netting ₹30,000",
-      "title": "Pallet Wala 🪵",
-      "question": "गोदाम के बाहर पड़े लकड़ी के पैलेट का क्या होता है?",
-      "hook": "इस लड़के ने गोदाम के टूटे पैलेट से 45 दिन में ₹30,000 कमा लिए!",
-      "angle": "R1 with a process shown in three steps: sand, cut, paint. The buyer is the flat or balcony owner.",
-      "why_care": "Cheap wood is everywhere, and so is the demand for balcony furniture.",
-      "payoff": "मॉडल: कचरे की लकड़ी, फर्नीचर का दाम।",
-      "visual_moments": [
-        "Pallet stacks outside a godown",
-        "Sanding and painting",
-        "Balcony racks lined up"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Everyday Asset Businesses (Wala/Wali)",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "grahak",
-        "structure": "karz_season_galti",
-        "hook": "kaise_sawal",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 100,
-            "unit": "rack",
-            "unit_price": 500,
-            "amount": 50000,
-            "seller": "hero",
-            "buyer": "flat owners and cafes"
-          },
-          {
-            "kind": "cost",
-            "amount": 15000,
-            "why": "buying 100 pallets at ₹150 each"
-          },
-          {
-            "kind": "cost",
-            "amount": 5000,
-            "why": "paint, nails and sandpaper"
-          }
-        ],
-        "net": 30000,
-        "context": []
-      },
-      "research_basis": "Evergreen. Prices are estimates.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-14T17:48+05:30"
     },
     {
       "canonical_en": "A young woman collects temple flower waste, dries it and makes herbal gulal for Holi, netting ₹22,000 in 55 days",
