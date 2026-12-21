@@ -1459,6 +1459,12 @@
       "video_id": "CfhJGsEVsRo",
       "local_id": "20261221-010839-en-why-casinos-let-you-win-smal",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-21T01:45:09+00:00",
+      "video_id": "r6PvY9z5Hio",
+      "local_id": "20261221-024253-en-the-great-molasses-flood-law",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2345,6 +2351,10 @@
     {
       "ts": "2026-12-20T23:42:40+00:00",
       "local_id": "20261221-010839-en-why-casinos-let-you-win-smal"
+    },
+    {
+      "ts": "2026-12-21T01:45:09+00:00",
+      "local_id": "20261221-024253-en-the-great-molasses-flood-law"
     }
   ],
   "attempts": [
@@ -3452,6 +3462,11 @@
       "ts": "2026-12-20T23:42:40+00:00",
       "local_id": "20261221-010839-en-why-casinos-let-you-win-smal",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-21T01:45:09+00:00",
+      "local_id": "20261221-024253-en-the-great-molasses-flood-law",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3746,5 +3761,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-20T23:42:40+00:00"
+  "last_reconcile": "2026-12-21T01:45:09+00:00"
 }
