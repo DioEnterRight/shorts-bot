@@ -4282,7 +4282,8 @@
       "ig_state": "posted",
       "yt_video_id": "r8D-B9TyFis",
       "yt_state": "posted",
-      "published_at": "2026-12-07T07:37+05:30"
+      "published_at": "2026-12-07T07:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-044850-en-the-pain-of-paying-cash-vs-p",
@@ -4315,7 +4316,8 @@
       "ig_state": "posted",
       "yt_video_id": "g7UEYkOyuy4",
       "yt_state": "posted",
-      "published_at": "2026-12-07T09:39+05:30"
+      "published_at": "2026-12-07T09:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-072311-en-uk-premium-bonds-and-ernie",
@@ -8858,8 +8860,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261221-054915-en-the-massachusetts-christmas",
-      "status": "queued",
-      "created": "2026-12-21T06:55+05:30"
+      "status": "published",
+      "created": "2026-12-21T06:55+05:30",
+      "slot": "2026-12-21 09:36",
+      "ig_media_id": "17954718324359063",
+      "ig_link": "https://www.instagram.com/reel/DhMlbKxvOnV/",
+      "ig_state": "posted",
+      "yt_video_id": "FCpo4UgQb0U",
+      "yt_state": "posted",
+      "published_at": "2026-12-21T09:39+05:30"
     },
     {
       "id": "20261221-065736-hi-pallet-wala-racks-and-plante",
