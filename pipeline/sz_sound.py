@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import look
+from . import look, sound_approved
 from .common import ROOT, log
 from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, soften, texture, true_peak, voice_peak
 
@@ -415,7 +415,7 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
 
 def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: dict | None = None, last: list[dict] | None = None) -> dict:
     """The SOUND PLAN step. The same episode and history give the same plan; again=True drops the track tried last."""
-    ep, idx = Path(ep), idx or index()
+    own, ep, idx = idx is None, Path(ep), idx or index()
     script, tl, f = script_of(ep), read(ep / "timeline.json"), ep / "audio" / "sound_plan.json"
     last = [x for x in (history() if last is None else last) if x["slug"] != ep.name]
     old = read(f) if f.exists() else None
@@ -468,7 +468,10 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
         out["tried"] = tried
     dump(f, out)
     dump(ep / "audio" / "music_plan.json", dict(mp, id=tid))
-    dump(ep / "audio" / "events.json", resolve(draft_events(script, tl, mp, idx, last, ep.name), tl))
+    ev = draft_events(script, tl, mp, idx, last, ep.name)
+    if own:     # the approvals belong to the real library, not to a list handed in
+        ev = sound_approved.choose(ev, tl, last, idx, SR, rest=WINDOW, starts=starts)
+    dump(ep / "audio" / "events.json", resolve(ev, tl))
     return out
 
 
@@ -579,7 +582,11 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, 
         return x, lead, s["sha256"]
 
     from .sound_library import reviewed_audio
-    x = reviewed_audio(e, SR)
+    if not {"verdict", "sample_sha256"} & e.keys():     # a cue of the bot's own choice names the sound only; the approval lies in the registry
+        row = sound_approved.find(e["library_id"])
+        x, digest = sound_approved.audio(row, SR), row["sample_sha256"]
+    else:
+        x, digest = reviewed_audio(e, SR), e["sample_sha256"]
     if x.ndim == 1:
         x = np.repeat(x[:, None], 2, axis=1)
     # The reviewed cut already has its fades. Never trim, loop or stretch after approval.
@@ -593,7 +600,7 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, 
         ref = loudest(x, .1) - 3 if kind == "hit" else loudest(x, .4)
     else:
         raise ValueError("Unknown reviewed cue kind")
-    return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, e["sample_sha256"]
+    return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, digest
 
 
 def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB) -> dict:
