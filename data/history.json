@@ -4487,7 +4487,8 @@
       "ig_state": "posted",
       "yt_video_id": "4Sk3csSzSME",
       "yt_state": "posted",
-      "published_at": "2026-12-08T00:37+05:30"
+      "published_at": "2026-12-08T00:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-201909-hi-flex-banners-turned-into-mon",
@@ -9097,7 +9098,11 @@
       },
       "tag": "vid-20261221-225317-en-why-milk-is-at-the-back-of-t",
       "status": "queued",
-      "created": "2026-12-22T00:11+05:30"
+      "created": "2026-12-22T00:11+05:30",
+      "slot": "2026-12-22 02:24",
+      "ig_media_id": "18119769320599833",
+      "ig_link": "https://www.instagram.com/reel/DhOYwISqgVj/",
+      "ig_state": "posted"
     },
     {
       "id": "20261222-001317-en-the-great-train-robbery-of-1",
