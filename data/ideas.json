@@ -4647,6 +4647,24 @@
       "video_id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
       "status": "produced",
       "created": "2026-12-22T00:11+05:30"
+    },
+    {
+      "canonical_en": "The story of the 'Great Train Robbery' of 1963 and how the gang's meticulous planning was undone by one crucial mistake.",
+      "question": "How did a gang pull off the biggest train robbery in history, only to be caught by a single missing glove?",
+      "hook": "They stole £2.6 million, enough to make them rich forever. Then they left a clue.",
+      "angle": "Focuses on the contrast between the robbers' sophisticated planning and the single, almost comical, oversight that led to their downfall.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-001317-en-the-great-train-robbery-of-1",
+      "status": "produced",
+      "created": "2026-12-22T01:41+05:30"
     }
   ],
   "backlog": [
@@ -5608,44 +5626,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "The story of the 'Great Train Robbery' of 1963 and how the gang's meticulous planning was undone by one crucial mistake.",
-      "title": "The Heist Undone by One Glove",
-      "question": "How did a gang pull off the biggest train robbery in history, only to be caught by a single missing glove?",
-      "hook": "They stole £2.6 million, enough to make them rich forever. Then they left a clue.",
-      "angle": "Focuses on the contrast between the robbers' sophisticated planning and the single, almost comical, oversight that led to their downfall.",
-      "why_care": "A classic 'how-to-fail' story in crime, showing that even the best-laid plans can be ruined by small errors.",
-      "payoff": "And it all came down to one glove, left behind in the getaway.",
-      "visual_moments": [
-        "A speeding train being stopped by a fake signal.",
-        "Robbers in masks meticulously dividing stacks of cash.",
-        "A detective finding a single, distinctive glove at the crime scene.",
-        "The gang members being rounded up."
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "story",
-      "series": "Greatest Heists",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "rise_and_fall",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "The Great Train Robbery (1963)",
-      "scores": {
-        "curiosity": 9,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "The bizarre story of the 'Great Stink' of London in 1858 and how it led to a revolution in public sanitation.",
