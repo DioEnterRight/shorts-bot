@@ -56,7 +56,9 @@ export function boarding(G, cab, o = {}) {
   // Keep one foot planted. Rising before the other boot lands overextends the supporting leg.
   const F = { L: [[.85, 1.3, gnd('L'), st('L', 0), .16], [2.6, 3.05, st('L', 0), st('L', 2), .18], [3.65, 4.15, st('L', 2), inn('L', .62), .16]], R: [[1.3, 1.7, gnd('R'), st('R', 1), .18], [3.1, 3.6, st('R', 1), inn('R', .34), .18], [4.15, 4.5, inn('R', .34), inn('R', .66), .06]] };
   const foot = (k, t) => { const u = (t - t0) / K, L = F[k]; let p = L[0][2], pitch = 0;
-    for (const [a, b, from, to, lift] of L) { if (u <= a) break; const w = clamp((u - a) / (b - a)), e = ss(w); p = from.clone().lerp(to, e).addScaledVector(Y, lift * Math.sin(Math.PI * w)).addScaledVector(out, (to.y > from.y + .05 ? .16 : 0) * Math.sin(Math.PI * Math.min(1, w * 1.15))); pitch = .4 * Math.sin(Math.PI * w); }
+    for (const [a, b, from, to, lift] of L) { if (u <= a) break; const w = clamp((u - a) / (b - a)), up = to.y > from.y + .05, over = up && to.y > fl - .01, e = over ? ss((w - .25) / .75) : ss(w);
+      // over the door sill the boot rises first and swings wider, then goes in: on one straight ease both boots cut through the sill plate
+      p = from.clone().lerp(to, e).setY(lerp(from.y, to.y, over ? ss(w * 1.4) : e)).addScaledVector(Y, lift * Math.sin(Math.PI * w)).addScaledVector(out, (over ? .2 : up ? .16 : 0) * Math.sin(Math.PI * Math.min(1, w * (over ? 1.4 : 1.15)))); pitch = .4 * Math.sin(Math.PI * w); }
     return { p, pitch, yaw: yaw - (k === 'L' ? 1 : -1) * .12, pole: out.clone().multiplyScalar(-1).addScaledVector(Lv, (k === 'L' ? 1 : -1) * .35).addScaledVector(Y, .35) }; };
 
   // ── hips: [u, height over the ground of the vehicle's side, distance from the steps, lean]; the weight goes over the standing leg ──

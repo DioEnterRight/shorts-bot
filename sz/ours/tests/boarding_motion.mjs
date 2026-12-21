@@ -54,12 +54,22 @@ for (let i = 5; i <= Math.floor(climb.end.t * 10); i++) {
   squat = up < .75 * leg || (behind > .22 && up < .8 * leg) ? squat + 1 : 0;
   longestSquat = Math.max(longestSquat, squat);
 }
-console.log({ ankle, grip, clearance, unsupported, maxPalmDegreesPer10ms: turn, maxHeadDegreesPer10ms: head, longestSquat });
+// No boot passes through the door sill: every corner of the sole stays above the cab floor inside the sill's edge; more than 30 cm down it is a toe on a step under the sill (the sole's outline as cast/figure.js drawBoot has it).
+let sill = 0, sillAt = 0;
+for (let i = 25; i <= Math.floor(climb.end.t * 100); i++) {
+  const J = solve(G, climb.S(i / 100)), K = G.bootK || 1, up0 = V(0, 1, 0);
+  for (const k of ['L', 'R']) { const p = J['fp' + k], fd = J['fd' + k].clone().multiplyScalar(Math.cos(p)).addScaledVector(up0, -Math.sin(p)), fu = J['fd' + k].clone().multiplyScalar(Math.sin(p)).addScaledVector(up0, Math.cos(p)), lat = V().crossVectors(up0, J['fd' + k]).normalize();
+    for (const [x, z] of [[-.052, .032], [.02, .038], [.06, .045], [.1, .041], [.149, .012]]) for (const sg of [-1, 1]) {
+      const q = J['an' + k].clone().addScaledVector(fd, x * K).addScaledVector(fu, -G.ankle).addScaledVector(lat, sg * z * K);
+      if (q.z < cab.sill.R.z && cab.floorY - q.y < .3 && cab.floorY - q.y > sill) { sill = cab.floorY - q.y; sillAt = i / 100; } } }
+}
+console.log({ ankle, grip, clearance, unsupported, maxPalmDegreesPer10ms: turn, maxHeadDegreesPer10ms: head, longestSquat, sill, sillAt });
 assert.ok(ankle < 1e-5, 'IK pulled a boot away from its target');
 assert.equal(unsupported, 0, 'both feet left the steps');
 assert.ok(grip < .005, 'a hand slipped off its grip');
 assert.ok(clearance > G.wLimb, 'a forearm or hand went through the jamb');
 assert.ok(turn < 90, 'a palm flipped');
+assert.ok(sill < .012, 'a boot passes through the door sill');
 assert.ok(longestSquat < 4, 'the hips lag behind the feet as if he sat on air');
 assert.ok(head < 6, 'the head snapped to a new target');
 const release = solve(G, climb.S(4.5));

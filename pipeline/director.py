@@ -1254,7 +1254,7 @@ def module_sha(e: dict) -> str:
 def door_film_sha(mid: str) -> str:
     """The files of sz/ours that make this model's door-open test film (a changed film is a new test)."""
     d = ROOT / "sz" / "ours"
-    names = ["lib/walk.js", *(["tests/door_test/film.js", "lib/boarding.js"] if DOOR_PART.get(mid) == "class40" else ["tests/door_test/film_props.js"])]
+    names = ["lib/walk.js", *(["tests/door_test/film.js", "lib/boarding.js", "lib/boot_depth.js"] if DOOR_PART.get(mid) == "class40" else ["tests/door_test/film_props.js"])]
     return files_sha([d / n for n in names if (d / n).exists()])
 
 
