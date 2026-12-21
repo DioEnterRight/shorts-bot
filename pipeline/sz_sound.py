@@ -474,7 +474,12 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
 
 def resolve(ev: list[dict], tl: dict) -> list[dict]:
     """"t" (seconds) of every cue from its word and offset, always on the timeline of now."""
-    return [dict(e, t=round(tl["words"][e["i"]]["t0"] + e["dt"], 3)) for e in ev]
+    events = [dict(e, t=round(tl["words"][e["i"]]["t0"] + e["dt"], 3)) for e in ev]
+    for event in events:
+        if "library_id" in event:
+            # Keep history and downstream cue sheets aligned with the actual recording.
+            event["sfx"] = event["library_id"]
+    return events
 
 
 def brief(ep: Path) -> str:
@@ -566,6 +571,31 @@ def peak_at(x: np.ndarray) -> float:
     return int(np.argmax(np.abs(x).max(1))) / SR
 
 
+def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, float, str]:
+    """Return leveled stereo samples, lead time and the identity of the source samples."""
+    if "library_id" not in e:
+        s = idx["sfx"][e["sfx"]]
+        x, lead = cue_sound(e, s, base, voice)
+        return x, lead, s["sha256"]
+
+    from .sound_library import reviewed_audio
+    x = reviewed_audio(e, SR)
+    if x.ndim == 1:
+        x = np.repeat(x[:, None], 2, axis=1)
+    # The reviewed cut already has its fades. Never trim, loop or stretch after approval.
+    kind = e["kind"]
+    if kind == "bed":
+        if e.get("dur") is not None and round(float(e["dur"]) * SR) != len(x):
+            raise ValueError("Bed duration differs from the reviewed cut")
+        lead, ref = 0., loudest(x, min(3., max(.4, len(x) / SR / 2)))
+    elif kind in ("hit", "whoosh", "riser"):
+        lead = peak_at(x)
+        ref = loudest(x, .1) - 3 if kind == "hit" else loudest(x, .4)
+    else:
+        raise ValueError("Unknown reviewed cue kind")
+    return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, e["sample_sha256"]
+
+
 def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB) -> dict:
     """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked."""
     import soundfile as sf
@@ -587,12 +617,11 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
         amb = e["event"].startswith("ambience")
         if stage == "rough" and not amb:
             continue
-        s = idx["sfx"][e["sfx"]]
-        x, lead = cue_sound(e, s, base, vl)
+        x, lead, digest = _mix_cue(e, idx, base, vl)
         x = x * min(1.0, .9 * top / max(1e-9, float(np.abs(x).max())))       # no cue over the voice's peaks
         place(beds if amb else hits, x, e["t"] - lead)
         off = peak_at(x) - lead if e["kind"] == "hit" else 0.0
-        cues.append({"t": e["t"], "sfx": e["sfx"], "kind": e["kind"], "event": e["event"], "off_ms": round(off * 1000), "sha": s["sha256"]})
+        cues.append({"t": e["t"], "sfx": e["sfx"], "kind": e["kind"], "event": e["event"], "off_ms": round(off * 1000), "sha": digest})
     beds = make_room(beds)
     h, moved = int(5.5 * SR), 0.0
     if np.abs(hits[:h]).max() > 0:       # the first 5.5 s: the effects layer 5-6 LU under the voice
