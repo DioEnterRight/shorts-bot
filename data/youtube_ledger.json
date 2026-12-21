@@ -1507,6 +1507,12 @@
       "video_id": "rB9K3t45_oM",
       "local_id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-21T23:43:13+00:00",
+      "video_id": "xS-bIGaLa-A",
+      "local_id": "20261222-001317-en-the-great-train-robbery-of-1",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2429,6 +2435,10 @@
     {
       "ts": "2026-12-21T21:07:35+00:00",
       "local_id": "20261221-225317-en-why-milk-is-at-the-back-of-t"
+    },
+    {
+      "ts": "2026-12-21T23:43:13+00:00",
+      "local_id": "20261222-001317-en-the-great-train-robbery-of-1"
     }
   ],
   "attempts": [
@@ -3581,6 +3591,11 @@
       "ts": "2026-12-21T21:07:35+00:00",
       "local_id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-21T23:43:13+00:00",
+      "local_id": "20261222-001317-en-the-great-train-robbery-of-1",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3875,5 +3890,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-21T23:31:11+00:00"
+  "last_reconcile": "2026-12-21T23:43:13+00:00"
 }

@@ -4588,7 +4588,8 @@
       "ig_state": "posted",
       "yt_video_id": "Qql2NC__w5g",
       "yt_state": "posted",
-      "published_at": "2026-12-08T05:13+05:30"
+      "published_at": "2026-12-08T05:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-030544-en-the-price-of-the-twelve-days",
@@ -9131,12 +9132,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261222-001317-en-the-great-train-robbery-of-1",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-22T01:41+05:30",
       "slot": "2026-12-22 04:48",
       "ig_media_id": "18067550351567891",
       "ig_link": "https://www.instagram.com/reel/DhOpKbmsA8f/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "xS-bIGaLa-A",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T05:13+05:30"
     },
     {
       "id": "20261222-014304-hi-reflective-tape-business-bef",
