@@ -4554,7 +4554,8 @@
       "ig_state": "posted",
       "yt_video_id": "Ww1dbQPBh2g",
       "yt_state": "posted",
-      "published_at": "2026-12-08T02:53+05:30"
+      "published_at": "2026-12-08T02:53+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-011825-en-check-kiting-and-the-float",
@@ -9131,7 +9132,11 @@
       },
       "tag": "vid-20261222-001317-en-the-great-train-robbery-of-1",
       "status": "queued",
-      "created": "2026-12-22T01:41+05:30"
+      "created": "2026-12-22T01:41+05:30",
+      "slot": "2026-12-22 04:48",
+      "ig_media_id": "18067550351567891",
+      "ig_link": "https://www.instagram.com/reel/DhOpKbmsA8f/",
+      "ig_state": "posted"
     },
     {
       "id": "20261222-014304-hi-reflective-tape-business-bef",
