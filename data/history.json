@@ -8919,8 +8919,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261221-084602-en-hanoi-s-rat-tail-bounty",
-      "status": "queued",
-      "created": "2026-12-21T11:18+05:30"
+      "status": "published",
+      "created": "2026-12-21T11:18+05:30",
+      "slot": "2026-12-21 12:00",
+      "ig_media_id": "18478122355188010",
+      "ig_link": "https://www.instagram.com/reel/DhM131KuElR/",
+      "ig_state": "posted",
+      "yt_video_id": "aRrUeoQ9JgM",
+      "yt_state": "posted",
+      "published_at": "2026-12-21T12:03+05:30"
     }
   ],
   "version": 2,

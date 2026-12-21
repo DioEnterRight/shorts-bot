@@ -1471,6 +1471,12 @@
       "video_id": "FCpo4UgQb0U",
       "local_id": "20261221-054915-en-the-massachusetts-christmas",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-21T06:33:13+00:00",
+      "video_id": "aRrUeoQ9JgM",
+      "local_id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2365,6 +2371,10 @@
     {
       "ts": "2026-12-21T04:09:32+00:00",
       "local_id": "20261221-054915-en-the-massachusetts-christmas"
+    },
+    {
+      "ts": "2026-12-21T06:33:13+00:00",
+      "local_id": "20261221-084602-en-hanoi-s-rat-tail-bounty"
     }
   ],
   "attempts": [
@@ -3482,6 +3492,11 @@
       "ts": "2026-12-21T04:09:32+00:00",
       "local_id": "20261221-054915-en-the-massachusetts-christmas",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-21T06:33:13+00:00",
+      "local_id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3776,5 +3791,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-21T04:09:32+00:00"
+  "last_reconcile": "2026-12-21T06:33:13+00:00"
 }
