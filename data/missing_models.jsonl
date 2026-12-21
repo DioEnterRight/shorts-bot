@@ -145,3 +145,5 @@
 {"ts": "2026-12-20T21:32:27Z", "video": "20261221-024253-en-the-great-molasses-flood-law", "by": "claude", "asked": "molasses_wave", "then": "made/molasses_wave", "where": "beat 6 prop 2"}
 {"ts": "2026-12-20T21:32:27Z", "video": "20261221-024253-en-the-great-molasses-flood-law", "by": "claude", "asked": "cartoon_bomb", "then": "made/cartoon_bomb", "where": "beat 7 prop 1"}
 {"ts": "2026-12-21T00:36:28Z", "video": "20261221-054915-en-the-massachusetts-christmas", "by": "claude", "asked": "pudding_scale", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
+{"ts": "2026-12-21T07:27:34Z", "video": "20261221-125512-en-tulip-mania-myth", "by": "claude", "asked": "tulip_bulb", "then": "made/tulip_bulb", "where": "beat 1 prop 1"}
+{"ts": "2026-12-21T07:27:43Z", "video": "20261221-125512-en-tulip-mania-myth", "by": "claude", "asked": "tulip bulb", "then": "made/tulip_bulb", "where": "beat 1 prop 1"}

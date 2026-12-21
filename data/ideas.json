@@ -4557,6 +4557,24 @@
       "video_id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
       "status": "produced",
       "created": "2026-12-21T11:18+05:30"
+    },
+    {
+      "canonical_en": "Was Dutch tulip mania really a mass bankruptcy, or did later writers exaggerate it?",
+      "question": "Did tulips really ruin Holland, or is that story mostly a myth?",
+      "hook": "Nobody went broke in the great tulip crash. Historians can't find one.",
+      "angle": "Flips the best-known bubble story. A historian searched the archives and found no bankruptcies. The sailor who ate a bulb comes from moralising pamphlets. Then it shows how the myth got famous and why we still repeat it.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-125512-en-tulip-mania-myth",
+      "status": "produced",
+      "created": "2026-12-21T15:12+05:30"
     }
   ],
   "backlog": [
@@ -5555,43 +5573,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "Was Dutch tulip mania really a mass bankruptcy, or did later writers exaggerate it?",
-      "title": "The Tulip Crash That Barely Happened",
-      "question": "Did tulips really ruin Holland, or is that story mostly a myth?",
-      "hook": "Nobody went broke in the great tulip crash. Historians can't find one.",
-      "angle": "Flips the best-known bubble story. A historian searched the archives and found no bankruptcies. The sailor who ate a bulb comes from moralising pamphlets. Then it shows how the myth got famous and why we still repeat it.",
-      "why_care": "Viewers learn that the story they use to mock bubbles is itself a bubble.",
-      "payoff": "The most expensive thing in the tulip story was never a bulb. It was a good story.",
-      "visual_moments": [
-        "A tavern crowd shouting bids over one bulb on a velvet cushion",
-        "A clerk searches the archive shelves and finds nothing marked bankrupt",
-        "A pamphlet printer inks a cartoon of a sailor eating a bulb"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Myths About Money",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "why_mechanism",
-        "hook": "myth_flip",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Web search: Smithsonian on Anne Goldgar's research. Small crash, mostly wealthy buyers, no bankruptcies found, and Mackay's 1841 account leaned on satire. Say 'historians say' and not 'proven'.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T11:18+05:30"
     },
     {
       "canonical_en": "Why does 'free' beat a one-cent discount (Ariely's chocolate experiment: Lindt truffle vs Hershey's Kiss)?",

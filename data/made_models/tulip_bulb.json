@@ -1,0 +1,90 @@
+{
+ "id": "tulip_bulb",
+ "what": "tulip bulb",
+ "words": [
+  "tulip",
+  "bulb",
+  "tulip",
+  "bulb",
+  "tulip",
+  "bulb",
+  "tulip",
+  "bulb",
+  "tulip",
+  "bulb",
+  "tulip",
+  "bulb"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.2,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#8a1c2b",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#e8d9a8",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "cone",
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.2,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#d9c27a",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.5,
+  0.7,
+  0.4
+ ]
+}
