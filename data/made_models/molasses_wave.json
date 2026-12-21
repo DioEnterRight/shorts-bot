@@ -1,0 +1,101 @@
+{
+ "id": "molasses_wave",
+ "what": "molasses wave",
+ "words": [
+  "molasses",
+  "wave"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "size": [
+    4.0,
+    2.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "color": "#5a3517",
+   "rough": 0.4,
+   "metal": 0,
+   "part": "wave"
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    2.2,
+    0.2
+   ],
+   "size": [
+    4.0,
+    1.2,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "color": "#6b4220",
+   "rough": 0.3,
+   "metal": 0,
+   "part": "wave"
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.15,
+    0.5
+   ],
+   "size": [
+    4.4,
+    0.3,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "color": "#4a2a10",
+   "rough": 0.3,
+   "metal": 0,
+   "part": "wave"
+  }
+ ],
+ "parts": {
+  "wave": {
+   "kind": "slide",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lo": 0.0,
+   "hi": 5.0,
+   "group": "wave",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  4.4,
+  2.8,
+  2.1
+ ]
+}

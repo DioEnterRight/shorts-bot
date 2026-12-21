@@ -142,3 +142,5 @@
 {"ts": "2026-12-20T19:50:09Z", "video": "20261221-010839-en-why-casinos-let-you-win-smal", "by": "claude", "asked": "wall_clock", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 11 prop 1"}
 {"ts": "2026-12-20T19:50:09Z", "video": "20261221-010839-en-why-casinos-let-you-win-smal", "by": "claude", "asked": "coin_pie", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 12 prop 1"}
 {"ts": "2026-12-20T19:50:09Z", "video": "20261221-010839-en-why-casinos-let-you-win-smal", "by": "claude", "asked": "puppet_hands", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 13 prop 1"}
+{"ts": "2026-12-20T21:32:27Z", "video": "20261221-024253-en-the-great-molasses-flood-law", "by": "claude", "asked": "molasses_wave", "then": "made/molasses_wave", "where": "beat 6 prop 2"}
+{"ts": "2026-12-20T21:32:27Z", "video": "20261221-024253-en-the-great-molasses-flood-law", "by": "claude", "asked": "cartoon_bomb", "then": "made/cartoon_bomb", "where": "beat 7 prop 1"}

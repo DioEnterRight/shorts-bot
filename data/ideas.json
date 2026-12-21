@@ -4485,6 +4485,24 @@
       "video_id": "20261221-010839-en-why-casinos-let-you-win-smal",
       "status": "produced",
       "created": "2026-12-21T02:40+05:30"
+    },
+    {
+      "canonical_en": "How a leaking molasses tank in Boston in 1919 led to one of the first big class-action lawsuits, and why the company's 'anarchist bomb' excuse failed.",
+      "question": "How did a wave of molasses change who gets blamed for a disaster?",
+      "hook": "A tank of molasses killed twenty-one people, and its owners blamed anarchists.",
+      "angle": "Skips the usual 'why was it so fast' and tells the court case: the company painted the leaking tank brown to hide the leaks, the auditor and the experts, and the verdict against the company. The owner was United States Industrial Alcohol, in January 1919.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "cold_open_rewind",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-024253-en-the-great-molasses-flood-law",
+      "status": "produced",
+      "created": "2026-12-21T05:45+05:30"
     }
   ],
   "backlog": [
@@ -5545,6 +5563,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why did Massachusetts Puritans make Christmas celebrations illegal from 1659 to 1681, with a five-shilling fine?",
+      "title": "When Christmas Cost You Five Shillings",
+      "question": "Why was it once illegal to celebrate Christmas?",
+      "hook": "In Boston, in 1659, celebrating Christmas could cost you five shillings.",
+      "angle": "A weird-law tale for the Christmas week, told through one family and the fine, that shows what a law does when everyone is watching.",
+      "why_care": "It is seasonal and surprising, and it is true.",
+      "payoff": "Now the shops start the season before Thanksgiving, and the only fine is the one on your card.",
+      "visual_moments": [
+        "a town crier nailing the law to a post as a family hides its tree",
+        "a constable counting five coins from a guilty hand",
+        "an empty street on December 25th beside a shop-crowded one today"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Laws That Sound Fake",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen: 1659 General Court of Massachusetts Bay ordered a five shilling fine, repealed in 1681. Verify wording before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T05:45+05:30"
     }
   ]
 }
