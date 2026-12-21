@@ -8895,6 +8895,32 @@
       "tag": "vid-20261221-065736-hi-pallet-wala-racks-and-plante",
       "status": "queued",
       "created": "2026-12-21T08:44+05:30"
+    },
+    {
+      "id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "title": "The City That Paid for Rat Tails",
+      "topic": "Hanoi's rat tail bounty",
+      "canonical_en": "How did Hanoi's rat-tail bounty in 1902 backfire?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Hanoi paid people for rat tails. Soon, the rats had no tails.",
+      "duration": 70.27,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "status": "queued",
+      "created": "2026-12-21T11:18+05:30"
     }
   ],
   "version": 2,

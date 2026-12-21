@@ -4539,6 +4539,24 @@
       "video_id": "20261221-065736-hi-pallet-wala-racks-and-plante",
       "status": "produced",
       "created": "2026-12-21T08:44+05:30"
+    },
+    {
+      "canonical_en": "How did Hanoi's rat-tail bounty in 1902 backfire?",
+      "question": "What happens when a city pays for every rat tail?",
+      "hook": "The city paid a cent for every rat tail. Then the rats got no tails.",
+      "angle": "A perverse-incentive story told from one ordinary tail collector. Documented parts: the tail bounty, tailless rats and rat farming. The famous 'cobra' version has no proof, so the video says that.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "status": "produced",
+      "created": "2026-12-21T11:18+05:30"
     }
   ],
   "backlog": [
@@ -5537,6 +5555,117 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "Was Dutch tulip mania really a mass bankruptcy, or did later writers exaggerate it?",
+      "title": "The Tulip Crash That Barely Happened",
+      "question": "Did tulips really ruin Holland, or is that story mostly a myth?",
+      "hook": "Nobody went broke in the great tulip crash. Historians can't find one.",
+      "angle": "Flips the best-known bubble story. A historian searched the archives and found no bankruptcies. The sailor who ate a bulb comes from moralising pamphlets. Then it shows how the myth got famous and why we still repeat it.",
+      "why_care": "Viewers learn that the story they use to mock bubbles is itself a bubble.",
+      "payoff": "The most expensive thing in the tulip story was never a bulb. It was a good story.",
+      "visual_moments": [
+        "A tavern crowd shouting bids over one bulb on a velvet cushion",
+        "A clerk searches the archive shelves and finds nothing marked bankrupt",
+        "A pamphlet printer inks a cartoon of a sailor eating a bulb"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Myths About Money",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Web search: Smithsonian on Anne Goldgar's research. Small crash, mostly wealthy buyers, no bankruptcies found, and Mackay's 1841 account leaned on satire. Say 'historians say' and not 'proven'.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T11:18+05:30"
+    },
+    {
+      "canonical_en": "Why does 'free' beat a one-cent discount (Ariely's chocolate experiment: Lindt truffle vs Hershey's Kiss)?",
+      "title": "Why a Free Chocolate Breaks Your Brain",
+      "question": "Why does free feel so much better than one cent cheaper?",
+      "hook": "Drop both prices by one cent and everyone changes their mind.",
+      "angle": "A candy counter with two chocolates. Take one cent off each and nothing changes. Take the cheap one to zero and almost everyone grabs it. Shows the 'zero price effect' with one cashier and one crowd.",
+      "why_care": "Explains why free samples, free shipping and free gifts pull so hard.",
+      "payoff": "The cheap chocolate never got better. It just got to zero.",
+      "visual_moments": [
+        "Two chocolates with price tags, a queue of shoppers favoring the pricier",
+        "The cheap price tag ticks down to 0 and the queue swings sideways",
+        "A tall tower of free chocolates collapsing into a customer's arms"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "versus",
+      "series": "Tricks Hiding in Plain Sight",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Evergreen. Documented in Shampanier, Mazar and Ariely (2007): the truffle was priced at 15 cents and the Kiss at 1 cent, then both dropped by 1 cent. Verify the numbers before scripting. Vary the hook if the last videos opened with a paradox.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T11:18+05:30"
+    },
+    {
+      "canonical_en": "Why does every scam say 'act now' and 'keep it secret' (urgency and secrecy as con mechanics)?",
+      "title": "Why Scammers Always Say Hurry",
+      "question": "Why does every scammer rush you and ask for secrecy?",
+      "hook": "If a stranger says 'act now' and 'tell no one', the clock is the trick.",
+      "angle": "Imagine you get a text about a parcel fee. Shows the con in three beats: a ticking deadline, a secret and a small first payment. Explains each as a trap to cut off your second thought. Educational only, not a how-to.",
+      "why_care": "It protects viewers and is useful around the holidays when parcels and gifts are everywhere.",
+      "payoff": "A real bank will wait a day. A scammer can't, because the day is when you'd catch them.",
+      "visual_moments": [
+        "A ticking clock growing over a phone screen",
+        "A friend tries to tap your shoulder but a hand covers your mouth with 'Shh'",
+        "A giant door slamming shut as the minute hand hits twelve"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "explainer",
+      "series": "How Scams Think",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "Evergreen. Fraud-prevention bodies commonly list urgency and secrecy as red flags. It differs from the earlier typo video and covers a different mechanism.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T11:18+05:30"
     }
   ]
 }
