@@ -4215,7 +4215,8 @@
       "ig_state": "posted",
       "yt_video_id": "B65QnNSYjVM",
       "yt_state": "posted",
-      "published_at": "2026-12-07T19:28+05:30"
+      "published_at": "2026-12-07T19:28+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-000932-en-little-trees-car-freshener",
@@ -9029,7 +9030,11 @@
       },
       "tag": "vid-20261221-185508-en-why-scammers-say-hurry-and-t",
       "status": "queued",
-      "created": "2026-12-21T21:00+05:30"
+      "created": "2026-12-21T21:00+05:30",
+      "slot": "2026-12-21 21:36",
+      "ig_media_id": "18107847161180991",
+      "ig_link": "https://www.instagram.com/reel/DhN3xZYh92f/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
