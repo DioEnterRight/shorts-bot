@@ -138,7 +138,7 @@ jobs:
           if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
           "$PY" ../ours/ci/apply_patch.py . "$PATCH"
       - name: Frames this shard already drew (re-run of a shard that gave way or was cut)
-        if: github.run_attempt != '1'
+        if: github.run_attempt != '1' && matrix.shard.jump == ''   # a restart proof needs one run without a gap: it starts over
         continue-on-error: true   # nothing stored yet = draw all of them
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
