@@ -4665,6 +4665,24 @@
       "video_id": "20261222-001317-en-the-great-train-robbery-of-1",
       "status": "produced",
       "created": "2026-12-22T01:41+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old puts reflective tape on tractor trolleys, e-rickshaws and trucks before fog season at ₹150 each, netting ₹24,500 in 35 days (R2)",
+      "question": "कोहरे में सड़क पर ट्रॉली क्यों नहीं दिखती?",
+      "hook": "इस लड़के ने चमकती टेप से 35 दिन में ₹24,500 कमा लिए!",
+      "angle": "Dark trolleys cause fog crashes; a strip of tape is cheap safety, bought once per vehicle.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261222-014304-hi-reflective-tape-business-bef",
+      "status": "produced",
+      "created": "2026-12-22T03:42+05:30"
     }
   ],
   "backlog": [
@@ -5854,6 +5872,436 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
+      "title": "Flex Wala 🛡️",
+      "question": "पुराने फ़्लेक्स बैनर का रेहड़ीवालों के लिए क्या इस्तेमाल हो सकता है?",
+      "hook": "इस लड़के ने फेंके हुए बैनरों से 40 दिन में ₹27,000 कमा लिए!",
+      "angle": "Election and shop-opening flex is dumped after the event, yet it is waterproof. A vendor buys a rain cover for far less than a new tarpaulin.",
+      "why_care": "Every viewer sees torn flex banners on the road and has never thought of it as stock.",
+      "payoff": "जो बैनर कल कचरा था, आज ₹27,000 की कमाई है।",
+      "visual_moments": [
+        "Printer's heap of old banners dumped behind the shop",
+        "Rain starts and a fruit vendor's cart stays dry under the covers",
+        "Ledger board building row by row"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kachre Se Kamayi",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 400,
+            "unit": "cover",
+            "unit_price": 120,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "street vendors and tent houses"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "400 kg of used flex"
+          },
+          {
+            "kind": "cost",
+            "amount": 13000,
+            "why": "stitching and eyelets"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "transport"
+          }
+        ],
+        "net": 27000,
+        "context": [
+          {
+            "amount": 15,
+            "why": "price per kg the printer charged for flex"
+          },
+          {
+            "amount": 300,
+            "why": "price of a new tarpaulin of the same size"
+          }
+        ]
+      },
+      "research_basis": "evergreen (reference R1 waste→product)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
+      "title": "Razai Wala 🛏️",
+      "question": "शादी के मेहमान ठंड में रात कैसे काटते हैं?",
+      "hook": "बिना एक भी शादी करवाए हर हफ़्ते ₹5,000 से ज़्यादा!",
+      "angle": "Wedding halls give guests thin blankets. One quilt rented per night is the paradox: the guests do not buy the thing, he rents it again every night.",
+      "why_care": "Anyone who has shivered at a baraat in January knows this problem.",
+      "payoff": "30 रज़ाइयाँ, 800 रातें, और ₹19,000 जेब में।",
+      "visual_moments": [
+        "Baraatis shivering on hall mattresses",
+        "Stack of colourful quilts handed out from a tempo",
+        "Washing and folding line"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kiraye Ka Dimaag",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 800,
+            "unit": "quilt-night",
+            "unit_price": 50,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "wedding hosts and tent houses"
+          },
+          {
+            "kind": "cost",
+            "amount": 10500,
+            "why": "30 quilts at ₹350 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "washing"
+          },
+          {
+            "kind": "cost",
+            "amount": 4500,
+            "why": "tempo transport"
+          }
+        ],
+        "net": 19000,
+        "context": [
+          {
+            "amount": 350,
+            "why": "price paid per quilt"
+          }
+        ]
+      },
+      "research_basis": "evergreen; wedding season Jan–Feb (R3)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
+      "title": "Exam Table Wala ✏️",
+      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
+      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
+      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
+      "why_care": "Every student remembers the pen panic.",
+      "payoff": "एक पेन भूलने की घबराहट, ₹21,000 की कमाई।",
+      "visual_moments": [
+        "Panicked kids at the gate",
+        "Kit being handed over the table",
+        "Table packed up at the bell"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Galat Time Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 700,
+            "unit": "kit",
+            "unit_price": 60,
+            "amount": 42000,
+            "seller": "hero",
+            "buyer": "board exam students"
+          },
+          {
+            "kind": "cost",
+            "amount": 17500,
+            "why": "700 kits at ₹25 of pen, pouch, pencil"
+          },
+          {
+            "kind": "cost",
+            "amount": 3500,
+            "why": "helper"
+          }
+        ],
+        "net": 21000,
+        "context": [
+          {
+            "amount": 25,
+            "why": "cost of one kit"
+          }
+        ]
+      },
+      "research_basis": "evergreen; boards Feb–Mar",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
+      "title": "Matar Chilka Wala 🫛",
+      "question": "मटर के छिलकों का कौन ख़रीदार है?",
+      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
+      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
+      "why_care": "Everybody has eaten matar, nobody asked where the pods go.",
+      "payoff": "जो छिलका फेंका जाता था, उसी से ₹21,000 बने।",
+      "visual_moments": [
+        "Women shelling peas in a heap of pods",
+        "Tempo loaded high with green pods",
+        "Buffaloes eating"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kachre Se Kamayi",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 12000,
+            "unit": "kg",
+            "unit_price": 3,
+            "amount": 36000,
+            "seller": "hero",
+            "buyer": "dairy farmers"
+          },
+          {
+            "kind": "cost",
+            "amount": 11000,
+            "why": "tempo hire"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "labour"
+          }
+        ],
+        "net": 21000,
+        "context": [],
+        "stock": {
+          "unit": "kg",
+          "total": 13500,
+          "lost": 1500
+        }
+      },
+      "research_basis": "evergreen; winter pea season",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
+      "title": "Uniform Wala 👔",
+      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
+      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
+      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
+      "why_care": "Every parent's April bill.",
+      "payoff": "जो यूनिफ़ॉर्म घर में पड़ी थी, उसने ₹21,000 बना दिए।",
+      "visual_moments": [
+        "Cupboard of small shirts",
+        "Washing and ironing line",
+        "Parents queue at his stall in April"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Galat Time Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 200,
+            "unit": "set",
+            "unit_price": 200,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "parents"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "200 used sets at ₹60"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "washing and ironing"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "stall rent"
+          }
+        ],
+        "net": 21000,
+        "context": [
+          {
+            "amount": 60,
+            "why": "price paid per used set"
+          },
+          {
+            "amount": 650,
+            "why": "price of a new set"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
+      "title": "Jaar Wala 🫙",
+      "question": "खाली अचार के जार का क्या होता है?",
+      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
+      "why_care": "Everyone has a jar drawer at home.",
+      "payoff": "3,000 जार, और कमाई ₹20,000।",
+      "visual_moments": [
+        "Mess kitchen with a jar mountain",
+        "Washing in soda water tubs",
+        "Candle maker buying a crate"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kachre Se Kamayi",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "jar",
+            "unit_price": 14,
+            "amount": 42000,
+            "seller": "hero",
+            "buyer": "candle makers and home pickle sellers"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "3,000 jars at ₹4"
+          },
+          {
+            "kind": "cost",
+            "amount": 7000,
+            "why": "washing soda and helper"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "transport"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 4,
+            "why": "price paid per jar"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
     }
   ]
 }

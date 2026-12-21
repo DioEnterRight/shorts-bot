@@ -9132,6 +9132,32 @@
       "tag": "vid-20261222-001317-en-the-great-train-robbery-of-1",
       "status": "queued",
       "created": "2026-12-22T01:41+05:30"
+    },
+    {
+      "id": "20261222-014304-hi-reflective-tape-business-bef",
+      "title": "Reflector Wala 🚛",
+      "topic": "Reflective tape business before fog season",
+      "canonical_en": "A 21-year-old puts reflective tape on tractor trolleys, e-rickshaws and trucks before fog season at ₹150 each, netting ₹24,500 in 35 days (R2)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने चमकती टेप से 35 दिन में ₹24,500 कमा लिए!",
+      "duration": 62.53,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261222-014304-hi-reflective-tape-business-bef",
+      "status": "queued",
+      "created": "2026-12-22T03:42+05:30"
     }
   ],
   "version": 2,
