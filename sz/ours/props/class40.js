@@ -49,7 +49,7 @@ const NOSE = [[CAB_X, SOLE], [BODY_HL, SOLE], [BODY_HL, 1.95], [BODY_HL - .18, 2
 
 // what class40_inside.js is built to: windows (x, y, w, h), the radiator grille and the side door cut through body and lining, the roof's holes, the nose's front face fx(y)
 const WINDOWS = [5.3, 1.45, -2.8, -4.7].map(x => [x, 3.07, .46, .42]), GRILLE = [3.85, 2.33, 1.7, 1.62], SIDE_DOOR = [-.85, 2.26, .62, 1.72];
-const DIM = { ZI: HW - SKIN, FLOOR, EAVE, ROOF, HW, CAB_X, BODY_HL, WS_B, windows: WINDOWS, grille: GRILLE, sideDoor: SIDE_DOOR, edge: [1.16, .145, -.87, -1.9, -3.0, -4.3], edgeW: .92, edgeZ: [1.0, 1.25], hatch: { x0: -.2, x1: 2.2, z: .58 }, fan: { x: 4.12, r: .5, h: .56 }, flue: { x: -4.9, z: -.45, h: .16 },
+const DIM = { ZI: HW - SKIN, FLOOR, EAVE, ROOF, HW, CAB_X, BODY_HL, WS_B, windows: WINDOWS, grille: GRILLE, sideDoor: SIDE_DOOR, edge: [1.16, .145, -.87, -1.9, -3.0, -4.3], edgeW: .92, edgeZ: [1.0, 1.25], hatch: { x0: -.2, x1: 2.2, z: .58 }, fan: { x: 4.12, r: .5, h: .56 }, flue: { x: -4.9, z: -.45, h: .16 }, stacks: [2.92, -.92],
   fx: y => BODY_HL + .04 - (y > 1.95 ? .18 * (y - 1.95) / .47 : 0) };
 
 function extrude(pts, bevel = .04, inset = 0, hw = HW) {   // inset: the bevel rounds inward (bevelOffset) so a big round keeps the outline
