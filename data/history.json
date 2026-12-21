@@ -4384,7 +4384,8 @@
       "ig_state": "posted",
       "yt_video_id": "kZ650MKBVJc",
       "yt_state": "posted",
-      "published_at": "2026-12-07T14:49+05:30"
+      "published_at": "2026-12-07T14:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-125551-en-the-wire-man-who-outlasted-h",
@@ -8961,7 +8962,11 @@
       },
       "tag": "vid-20261221-125512-en-tulip-mania-myth",
       "status": "queued",
-      "created": "2026-12-21T15:12+05:30"
+      "created": "2026-12-21T15:12+05:30",
+      "slot": "2026-12-21 16:48",
+      "ig_media_id": "17982480090154391",
+      "ig_link": "https://www.instagram.com/reel/DhNWyl-h6X8/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
