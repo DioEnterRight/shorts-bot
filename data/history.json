@@ -9038,6 +9038,32 @@
       "yt_video_id": "DCq0yLD9q7A",
       "yt_state": "posted",
       "published_at": "2026-12-21T21:49+05:30"
+    },
+    {
+      "id": "20261221-210302-en-the-19th-century-banknote-de",
+      "title": "The Tiny Flaw That Flooded the Market with Fake Money",
+      "topic": "The 19th-century banknote design flaw",
+      "canonical_en": "How a single, tiny flaw in a seemingly perfect currency design led to massive counterfeiting in the 19th century.",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "how",
+      "hook_line": "They printed a new banknote, supposed to be unforgeable.",
+      "duration": 45.79,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261221-210302-en-the-19th-century-banknote-de",
+      "status": "queued",
+      "created": "2026-12-21T22:51+05:30"
     }
   ],
   "version": 2,

@@ -4611,6 +4611,24 @@
       "video_id": "20261221-185508-en-why-scammers-say-hurry-and-t",
       "status": "produced",
       "created": "2026-12-21T21:00+05:30"
+    },
+    {
+      "canonical_en": "How a single, tiny flaw in a seemingly perfect currency design led to massive counterfeiting in the 19th century.",
+      "question": "How did a tiny mistake in a new banknote design lead to widespread counterfeiting?",
+      "hook": "They printed a new banknote, supposed to be unforgeable. It was. Until it wasn't.",
+      "angle": "Focuses on a specific technical flaw in currency design that enabled a wave of counterfeiting, rather than general counterfeiting methods.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-210302-en-the-19th-century-banknote-de",
+      "status": "produced",
+      "created": "2026-12-21T22:51+05:30"
     }
   ],
   "backlog": [
@@ -5609,6 +5627,272 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "The story of the 'Great Train Robbery' of 1963 and how the gang's meticulous planning was undone by one crucial mistake.",
+      "title": "The Heist Undone by One Glove",
+      "question": "How did a gang pull off the biggest train robbery in history, only to be caught by a single missing glove?",
+      "hook": "They stole £2.6 million, enough to make them rich forever. Then they left a clue.",
+      "angle": "Focuses on the contrast between the robbers' sophisticated planning and the single, almost comical, oversight that led to their downfall.",
+      "why_care": "A classic 'how-to-fail' story in crime, showing that even the best-laid plans can be ruined by small errors.",
+      "payoff": "And it all came down to one glove, left behind in the getaway.",
+      "visual_moments": [
+        "A speeding train being stopped by a fake signal.",
+        "Robbers in masks meticulously dividing stacks of cash.",
+        "A detective finding a single, distinctive glove at the crime scene.",
+        "The gang members being rounded up."
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Greatest Heists",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "The Great Train Robbery (1963)",
+      "scores": {
+        "curiosity": 9,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "The bizarre story of the 'Great Stink' of London in 1858 and how it led to a revolution in public sanitation.",
+      "title": "The Summer London Smelled So Bad, It Changed Everything",
+      "question": "How did a terrible smell in London lead to a public health revolution?",
+      "hook": "Imagine a smell so foul, it made Parliament pack up and flee. That was London in 1858.",
+      "angle": "Focuses on the extreme sensory experience of the 'Great Stink' as the catalyst for major infrastructural and public health changes.",
+      "why_care": "Illustrates how environmental crises, even unpleasant ones, can force necessary societal progress and innovation.",
+      "payoff": "And it all began with a summer nobody could stand to breathe.",
+      "visual_moments": [
+        "Cartoon London covered in a thick, brown, smelly fog.",
+        "Parliament members fanning themselves and looking disgusted.",
+        "Workers digging massive sewers under the city.",
+        "A clean, modern London skyline contrasted with the old stench."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Environmental Disasters That Changed the World",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "The Great Stink of London, 1858",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why the humble paperclip was once a symbol of national resistance and economic protest.",
+      "title": "The Paperclip That Defied an Occupation",
+      "question": "How did a simple paperclip become a symbol of defiance against a Nazi occupation?",
+      "hook": "Imagine a tiny piece of bent wire becoming a symbol of hope in a time of despair.",
+      "angle": "Highlights an unexpected historical use of a common object as a tool for silent, widespread protest and solidarity.",
+      "why_care": "Shows how everyday objects can carry profound meaning and how ordinary people can resist oppression in subtle ways.",
+      "payoff": "The humble paperclip: a small symbol with a mighty message.",
+      "visual_moments": [
+        "People in occupied Norway wearing paperclips on their lapels.",
+        "A close-up of a paperclip with a defiant expression.",
+        "A montage of people using paperclips in various everyday items.",
+        "A newspaper headline about the 'Paperclip Resistance'."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Objects of History",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "research_basis": "The Norwegian paperclip symbol during WWII",
+      "scores": {
+        "curiosity": 8,
+        "originality": 9,
+        "visual": 6,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
+      "title": "The Tax Loophole That Built an Empire",
+      "question": "How did one tiny tax rule let a small company become a global giant?",
+      "hook": "Imagine a loophole so small, it was almost invisible. Then imagine it making a company worth billions.",
+      "angle": "Focuses on a specific, often overlooked tax provision and its monumental impact, rather than general business growth.",
+      "why_care": "Reveals how seemingly minor legal details can have massive financial consequences, affecting the business landscape we see today.",
+      "payoff": "And that's how a single line in the tax code built an empire.",
+      "visual_moments": [
+        "A tiny, almost invisible line on a giant tax document.",
+        "A small, humble office building transforming into a massive skyscraper.",
+        "Money raining down on the company's logo.",
+        "A global map lighting up with the company's reach."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "The Loophole Architects",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
+      "title": "The Secret Language of Mirroring",
+      "question": "Why do we unconsciously copy the people we talk to, and how does it make us buy things?",
+      "hook": "Ever notice yourself mirroring someone's posture without even realizing it? There's a reason.",
+      "angle": "Explains the psychological mechanism of mirroring and its direct, often manipulative, application in sales and social influence.",
+      "why_care": "Helps viewers understand subtle social cues, identify when they're being influenced, and even use this technique themselves.",
+      "payoff": "So next time you're talking, remember: you're not just listening, you're reflecting.",
+      "visual_moments": [
+        "Two cartoon characters in conversation, one subtly copying the other's gestures.",
+        "A salesperson's subtle mirroring leading to a customer nodding and buying.",
+        "A split screen showing identical body language.",
+        "Brain scans showing activation in mirroring neurons."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Mind Games",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "research_basis": "psychology studies on nonverbal communication and rapport building (e.g., Chartrand & Bargh)",
+      "scores": {
+        "curiosity": 8,
+        "originality": 8,
+        "visual": 6,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",
+      "title": "The Psychology of Waiting in Line",
+      "question": "Why does seeing a long line instantly make us feel anxious, and what does it say about us?",
+      "hook": "You see a long line. Instantly, a little voice in your head says, 'Nope.' Why?",
+      "angle": "Explores the psychological underpinnings of queue aversion, linking it to concepts of opportunity cost, perceived value, and scarcity.",
+      "why_care": "Helps viewers understand their own reactions to waiting and how businesses leverage this psychology.",
+      "payoff": "Because in the queue, time isn't just passing, it's being spent.",
+      "visual_moments": [
+        "A person's face showing dread upon seeing a long queue.",
+        "A split screen: one side shows a short queue with happy people, the other a long queue with frustrated people.",
+        "A visual representation of 'opportunity cost' (e.g., a clock ticking away potential earnings).",
+        "A graph showing perceived value decreasing with wait time."
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Everyday Psychology",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "research_basis": "psychology of waiting, queue theory, perceived value, scarcity principle",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "How a single decision to offer free coffee dramatically increased a struggling diner's business.",
+      "title": "The Free Coffee That Saved a Diner",
+      "question": "Why did one diner start giving away free coffee, and how did it save their business?",
+      "hook": "A diner was failing. The owner's crazy idea? Give away the most popular drink for free.",
+      "angle": "Focuses on a specific, counter-intuitive marketing strategy (free coffee) and its direct impact on customer loyalty and revenue.",
+      "why_care": "Demonstrates a simple, actionable business lesson about customer acquisition and retention through perceived value.",
+      "payoff": "And it all started with a free cup of coffee.",
+      "visual_moments": [
+        "A nearly empty diner with a sad owner.",
+        "A sign saying 'Free Coffee with Every Meal'.",
+        "Customers streaming in, filling the diner.",
+        "The owner smiling, counting stacks of cash."
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Business Turnarounds",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen business case studies on loss leaders and customer incentives",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-21T22:51+05:30"
     }
   ]
 }
