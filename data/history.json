@@ -9029,12 +9029,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261221-185508-en-why-scammers-say-hurry-and-t",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-21T21:00+05:30",
       "slot": "2026-12-21 21:36",
       "ig_media_id": "18107847161180991",
       "ig_link": "https://www.instagram.com/reel/DhN3xZYh92f/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "DCq0yLD9q7A",
+      "yt_state": "posted",
+      "published_at": "2026-12-21T21:49+05:30"
     }
   ],
   "version": 2,
