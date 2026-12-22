@@ -98,3 +98,6 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
   plates and grille frames with a rounding of 4 mm or less are plain boxes, axleboxes, coat, handbrake rims and door light rings have fewer segments.
   Part names, pivots, bar radii and grip points are the same.
 - spec check ok: 223,470 triangles, 104 parts, 12 grip points, 21.18 x 3.996 x 2.92 m.
+- the rough judge on the walk then blocked 50.38 s: the open cab door hid the isolator box, so the picture was cream ceiling behind a door edge and read as a
+  void. Changed (class40_walk.js): the view takes in the box, the lamp, the pipe, the coat and the inner door, and the cab door opens after it. Same in both cabs.
+  walkcheck: 104 of 104 parts at work in the picture, nothing within 5 cm.
