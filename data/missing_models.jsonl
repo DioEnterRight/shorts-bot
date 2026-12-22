@@ -151,3 +151,4 @@
 {"ts": "2026-12-21T13:39:51Z", "video": "20261221-185508-en-why-scammers-say-hurry-and-t", "by": "claude", "asked": "slot_phone", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 1"}
 {"ts": "2026-12-21T13:39:51Z", "video": "20261221-185508-en-why-scammers-say-hurry-and-t", "by": "claude", "asked": "mousetrap", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 7 prop 1"}
 {"ts": "2026-12-21T13:39:51Z", "video": "20261221-185508-en-why-scammers-say-hurry-and-t", "by": "claude", "asked": "small_stage", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 8 prop 1"}
+{"ts": "2026-12-21T22:16:40Z", "video": "20261222-034505-en-the-great-stink-of-london", "by": "claude", "asked": "thing/pot", "then": "thing/pots", "where": "beat 2 prop 1"}

@@ -4683,6 +4683,24 @@
       "video_id": "20261222-014304-hi-reflective-tape-business-bef",
       "status": "produced",
       "created": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "The bizarre story of the 'Great Stink' of London in 1858 and how it led to a revolution in public sanitation.",
+      "question": "How did a terrible smell in London lead to a public health revolution?",
+      "hook": "Imagine a smell so foul, it made Parliament pack up and flee. That was London in 1858.",
+      "angle": "Focuses on the extreme sensory experience of the 'Great Stink' as the catalyst for major infrastructural and public health changes.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-034505-en-the-great-stink-of-london",
+      "status": "produced",
+      "created": "2026-12-22T05:58+05:30"
     }
   ],
   "backlog": [
@@ -5644,44 +5662,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "The bizarre story of the 'Great Stink' of London in 1858 and how it led to a revolution in public sanitation.",
-      "title": "The Summer London Smelled So Bad, It Changed Everything",
-      "question": "How did a terrible smell in London lead to a public health revolution?",
-      "hook": "Imagine a smell so foul, it made Parliament pack up and flee. That was London in 1858.",
-      "angle": "Focuses on the extreme sensory experience of the 'Great Stink' as the catalyst for major infrastructural and public health changes.",
-      "why_care": "Illustrates how environmental crises, even unpleasant ones, can force necessary societal progress and innovation.",
-      "payoff": "And it all began with a summer nobody could stand to breathe.",
-      "visual_moments": [
-        "Cartoon London covered in a thick, brown, smelly fog.",
-        "Parliament members fanning themselves and looking disgusted.",
-        "Workers digging massive sewers under the city.",
-        "A clean, modern London skyline contrasted with the old stench."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Environmental Disasters That Changed the World",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "before_after",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "The Great Stink of London, 1858",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "Why the humble paperclip was once a symbol of national resistance and economic protest.",
