@@ -4827,6 +4827,24 @@
       "video_id": "20261222-235519-en-the-psychology-of-waiting-in",
       "status": "produced",
       "created": "2026-12-23T01:54+05:30"
+    },
+    {
+      "canonical_en": "How a single decision to offer free coffee dramatically increased a struggling diner's business.",
+      "question": "Why did one diner start giving away free coffee, and how did it save their business?",
+      "hook": "A diner was failing. The owner's crazy idea? Give away the most popular drink for free.",
+      "angle": "Focuses on a specific, counter-intuitive marketing strategy (free coffee) and its direct impact on customer loyalty and revenue.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-021002-en-free-coffee-as-a-loss-leader",
+      "status": "produced",
+      "created": "2026-12-23T04:30+05:30"
     }
   ],
   "backlog": [
@@ -5714,44 +5732,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "How a single decision to offer free coffee dramatically increased a struggling diner's business.",
-      "title": "The Free Coffee That Saved a Diner",
-      "question": "Why did one diner start giving away free coffee, and how did it save their business?",
-      "hook": "A diner was failing. The owner's crazy idea? Give away the most popular drink for free.",
-      "angle": "Focuses on a specific, counter-intuitive marketing strategy (free coffee) and its direct impact on customer loyalty and revenue.",
-      "why_care": "Demonstrates a simple, actionable business lesson about customer acquisition and retention through perceived value.",
-      "payoff": "And it all started with a free cup of coffee.",
-      "visual_moments": [
-        "A nearly empty diner with a sad owner.",
-        "A sign saying 'Free Coffee with Every Meal'.",
-        "Customers streaming in, filling the diner.",
-        "The owner smiling, counting stacks of cash."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Business Turnarounds",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "before_after",
-        "hook": "strange_action",
-        "tone": "triumphant_underdog",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen business case studies on loss leaders and customer incentives",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
