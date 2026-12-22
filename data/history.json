@@ -4690,7 +4690,8 @@
       "ig_state": "posted",
       "yt_video_id": "ZZhtpATpVBE",
       "yt_state": "posted",
-      "published_at": "2026-12-08T12:24+05:30"
+      "published_at": "2026-12-08T12:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-095536-en-the-phoebus-light-bulb-carte",
@@ -9168,7 +9169,11 @@
       },
       "tag": "vid-20261222-014304-hi-reflective-tape-business-bef",
       "status": "queued",
-      "created": "2026-12-22T03:42+05:30"
+      "created": "2026-12-22T03:42+05:30",
+      "slot": "2026-12-22 14:24",
+      "ig_media_id": "18067922390654008",
+      "ig_link": "https://www.instagram.com/reel/DhPrFXkhILV/",
+      "ig_state": "posted"
     },
     {
       "id": "20261222-034505-en-the-great-stink-of-london",
