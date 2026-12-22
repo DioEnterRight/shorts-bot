@@ -4928,7 +4928,8 @@
       "ig_state": "posted",
       "yt_video_id": "C3GM4nFRDkE",
       "yt_state": "posted",
-      "published_at": "2026-12-09T05:24+05:30"
+      "published_at": "2026-12-09T05:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-032055-en-the-day-america-banned-slice",
@@ -9471,12 +9472,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261223-021002-en-free-coffee-as-a-loss-leader",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T04:30+05:30",
       "slot": "2026-12-23 04:48",
       "ig_media_id": "18119620835138904",
       "ig_link": "https://www.instagram.com/reel/DhROBWFtS4o/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "tQC4HBBmzww",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T05:26+05:30"
     }
   ],
   "version": 2,
