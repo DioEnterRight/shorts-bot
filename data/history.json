@@ -9412,6 +9412,32 @@
       "yt_video_id": "pcwanD5x0zs",
       "yt_state": "posted",
       "published_at": "2026-12-23T00:25+05:30"
+    },
+    {
+      "id": "20261222-235519-en-the-psychology-of-waiting-in",
+      "title": "Why a Long Line Makes You Walk Away",
+      "topic": "The psychology of waiting in line",
+      "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "Why does one long line make you give up before you even start?",
+      "duration": 71.25,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261222-235519-en-the-psychology-of-waiting-in",
+      "status": "queued",
+      "created": "2026-12-23T01:54+05:30"
     }
   ],
   "version": 2,

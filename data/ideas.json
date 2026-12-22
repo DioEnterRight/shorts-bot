@@ -4809,6 +4809,24 @@
       "video_id": "20261222-220807-en-the-secret-language-of-mirro",
       "status": "produced",
       "created": "2026-12-22T23:52+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",
+      "question": "Why does seeing a long line instantly make us feel anxious, and what does it say about us?",
+      "hook": "You see a long line. Instantly, a little voice in your head says, 'Nope.' Why?",
+      "angle": "Explores the psychological underpinnings of queue aversion, linking it to concepts of opportunity cost, perceived value, and scarcity.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-235519-en-the-psychology-of-waiting-in",
+      "status": "produced",
+      "created": "2026-12-23T01:54+05:30"
     }
   ],
   "backlog": [
@@ -5696,44 +5714,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",
-      "title": "The Psychology of Waiting in Line",
-      "question": "Why does seeing a long line instantly make us feel anxious, and what does it say about us?",
-      "hook": "You see a long line. Instantly, a little voice in your head says, 'Nope.' Why?",
-      "angle": "Explores the psychological underpinnings of queue aversion, linking it to concepts of opportunity cost, perceived value, and scarcity.",
-      "why_care": "Helps viewers understand their own reactions to waiting and how businesses leverage this psychology.",
-      "payoff": "Because in the queue, time isn't just passing, it's being spent.",
-      "visual_moments": [
-        "A person's face showing dread upon seeing a long queue.",
-        "A split screen: one side shows a short queue with happy people, the other a long queue with frustrated people.",
-        "A visual representation of 'opportunity cost' (e.g., a clock ticking away potential earnings).",
-        "A graph showing perceived value decreasing with wait time."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Everyday Psychology",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_experiment",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "you_lesson"
-      },
-      "research_basis": "psychology of waiting, queue theory, perceived value, scarcity principle",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "How a single decision to offer free coffee dramatically increased a struggling diner's business.",
