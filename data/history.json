@@ -9168,12 +9168,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261222-014304-hi-reflective-tape-business-bef",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-22T03:42+05:30",
       "slot": "2026-12-22 14:24",
       "ig_media_id": "18067922390654008",
       "ig_link": "https://www.instagram.com/reel/DhPrFXkhILV/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "7ZQd78TutjY",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T14:37+05:30"
     },
     {
       "id": "20261222-034505-en-the-great-stink-of-london",
