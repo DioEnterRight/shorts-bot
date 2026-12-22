@@ -4755,6 +4755,24 @@
       "video_id": "20261222-125530-en-the-sales-tax-loophole-behin",
       "status": "produced",
       "created": "2026-12-22T15:50+05:30"
+    },
+    {
+      "canonical_en": "Why the 1982 Tylenol murders changed product packaging forever",
+      "question": "How did a tragic poisoning lead to the plastic seals on every bottle we buy today?",
+      "hook": "A single bottle of pain pills changed how every package on earth is sealed.",
+      "angle": "The industrial and regulatory shockwave caused by the 1982 Chicago cyanide murders.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261222-155243-en-how-a-poisoning-created-safe",
+      "status": "produced",
+      "created": "2026-12-22T19:02+05:30"
     }
   ],
   "backlog": [
@@ -5642,43 +5660,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why the 1982 Tylenol murders changed product packaging forever",
-      "title": "The Tampering That Created Safety Seals",
-      "question": "How did a tragic poisoning lead to the plastic seals on every bottle we buy today?",
-      "hook": "A single bottle of pain pills changed how every package on earth is sealed.",
-      "angle": "The industrial and regulatory shockwave caused by the 1982 Chicago cyanide murders.",
-      "why_care": "Explains why every single jar and bottle has annoying plastic wrapping today.",
-      "payoff": "Now you need a knife and a prayer just to open a bottle of aspirin.",
-      "visual_moments": [
-        "A 3D medicine bottle glowing with a red warning light on a pharmacy shelf",
-        "A factory machine wrapping thick plastic seals around thousands of bottle caps",
-        "A cartoon customer struggling to peel off an industrial foil safety lid"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "How Things Changed",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "chain_reaction",
-        "hook": "conditional_promise",
-        "tone": "suspense",
-        "ending": "callback"
-      },
-      "research_basis": "1982 Chicago Tylenol crisis historical records",
-      "scores": {
-        "curiosity": 9,
-        "originality": 8,
-        "visual": 8,
-        "clarity": 10,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-20T15:12+05:30"
     },
     {
       "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",

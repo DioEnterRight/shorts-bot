@@ -9311,6 +9311,32 @@
       "yt_video_id": "mKZ5yOEgFxE",
       "yt_state": "posted",
       "published_at": "2026-12-22T17:01+05:30"
+    },
+    {
+      "id": "20261222-155243-en-how-a-poisoning-created-safe",
+      "title": "The Tampering That Created Safety Seals",
+      "topic": "How a poisoning created safety seals",
+      "canonical_en": "Why the 1982 Tylenol murders changed product packaging forever",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "what_if",
+      "hook_line": "If you can't open a pill bottle, a stranger's crime is why.",
+      "duration": 70.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "tag": "vid-20261222-155243-en-how-a-poisoning-created-safe",
+      "status": "queued",
+      "created": "2026-12-22T19:02+05:30"
     }
   ],
   "version": 2,
