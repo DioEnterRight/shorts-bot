@@ -9191,8 +9191,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261222-034505-en-the-great-stink-of-london",
-      "status": "queued",
-      "created": "2026-12-22T05:58+05:30"
+      "status": "published",
+      "created": "2026-12-22T05:58+05:30",
+      "slot": "2026-12-22 07:12",
+      "ig_media_id": "18154020124485031",
+      "ig_link": "https://www.instagram.com/reel/DhO5yJvPp-j/",
+      "ig_state": "posted",
+      "yt_video_id": "WYVppa4HwXs",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T07:15+05:30"
     }
   ],
   "version": 2,
