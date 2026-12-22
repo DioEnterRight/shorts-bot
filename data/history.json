@@ -4622,7 +4622,8 @@
       "ig_state": "posted",
       "yt_video_id": "VX3sQdyu-Hk",
       "yt_state": "posted",
-      "published_at": "2026-12-08T07:48+05:30"
+      "published_at": "2026-12-08T07:48+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-054216-en-the-free-shipping-trap",
@@ -9225,7 +9226,11 @@
       },
       "tag": "vid-20261222-060323-en-the-norwegian-paperclip-resi",
       "status": "queued",
-      "created": "2026-12-22T08:03+05:30"
+      "created": "2026-12-22T08:03+05:30",
+      "slot": "2026-12-22 09:36",
+      "ig_media_id": "18113217080461027",
+      "ig_link": "https://www.instagram.com/reel/DhPKItQtgRg/",
+      "ig_state": "posted"
     },
     {
       "id": "20261222-080611-en-gillette-razor-and-blades-bu",
