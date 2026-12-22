@@ -4521,7 +4521,8 @@
       "ig_state": "posted",
       "yt_video_id": "zc0iMPJc8Q8",
       "yt_state": "posted",
-      "published_at": "2026-12-08T19:39+05:30"
+      "published_at": "2026-12-08T19:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261207-215908-en-sweden-s-heavy-copper-money",
@@ -9368,8 +9369,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261222-190509-en-rudolph-and-the-boss-who-dou",
-      "status": "queued",
-      "created": "2026-12-22T22:06+05:30"
+      "status": "published",
+      "created": "2026-12-22T22:06+05:30",
+      "slot": "2026-12-22 21:36",
+      "ig_media_id": "17913236340670609",
+      "ig_link": "https://www.instagram.com/reel/DhQgElnwFkX/",
+      "ig_state": "posted",
+      "yt_video_id": "q7hO97PVAYA",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T22:09+05:30"
     }
   ],
   "version": 2,
