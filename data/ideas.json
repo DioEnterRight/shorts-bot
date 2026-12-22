@@ -4791,6 +4791,24 @@
       "video_id": "20261222-190509-en-rudolph-and-the-boss-who-dou",
       "status": "produced",
       "created": "2026-12-22T22:06+05:30"
+    },
+    {
+      "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
+      "question": "Why do we unconsciously copy the people we talk to, and how does it make us buy things?",
+      "hook": "Ever notice yourself mirroring someone's posture without even realizing it? There's a reason.",
+      "angle": "Explains the psychological mechanism of mirroring and its direct, often manipulative, application in sales and social influence.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-220807-en-the-secret-language-of-mirro",
+      "status": "produced",
+      "created": "2026-12-22T23:52+05:30"
     }
   ],
   "backlog": [
@@ -5678,44 +5696,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
-      "title": "The Secret Language of Mirroring",
-      "question": "Why do we unconsciously copy the people we talk to, and how does it make us buy things?",
-      "hook": "Ever notice yourself mirroring someone's posture without even realizing it? There's a reason.",
-      "angle": "Explains the psychological mechanism of mirroring and its direct, often manipulative, application in sales and social influence.",
-      "why_care": "Helps viewers understand subtle social cues, identify when they're being influenced, and even use this technique themselves.",
-      "payoff": "So next time you're talking, remember: you're not just listening, you're reflecting.",
-      "visual_moments": [
-        "Two cartoon characters in conversation, one subtly copying the other's gestures.",
-        "A salesperson's subtle mirroring leading to a customer nodding and buying.",
-        "A split screen showing identical body language.",
-        "Brain scans showing activation in mirroring neurons."
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Mind Games",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "the_experiment",
-        "hook": "why_question",
-        "tone": "cautionary",
-        "ending": "you_lesson"
-      },
-      "research_basis": "psychology studies on nonverbal communication and rapport building (e.g., Chartrand & Bargh)",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 6,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",

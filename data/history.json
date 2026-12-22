@@ -9378,6 +9378,32 @@
       "yt_video_id": "q7hO97PVAYA",
       "yt_state": "posted",
       "published_at": "2026-12-22T22:09+05:30"
+    },
+    {
+      "id": "20261222-220807-en-the-secret-language-of-mirro",
+      "title": "Why You Copy Strangers Without Knowing It",
+      "topic": "The Secret Language of Mirroring",
+      "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "You copy strangers all day long, and you never once decide to.",
+      "duration": 71.93,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: farm: Video chunks not done after 60 min (5/6 ready)",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261222-220807-en-the-secret-language-of-mirro",
+      "status": "queued",
+      "created": "2026-12-22T23:52+05:30"
     }
   ],
   "version": 2,
