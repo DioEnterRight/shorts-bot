@@ -4793,7 +4793,8 @@
       "ig_state": "posted",
       "yt_video_id": "JVKOyS9u9dg",
       "yt_state": "posted",
-      "published_at": "2026-12-08T22:21+05:30"
+      "published_at": "2026-12-08T22:21+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-202435-en-the-money-circulation-parabl",
@@ -9403,7 +9404,11 @@
       },
       "tag": "vid-20261222-220807-en-the-secret-language-of-mirro",
       "status": "queued",
-      "created": "2026-12-22T23:52+05:30"
+      "created": "2026-12-22T23:52+05:30",
+      "slot": "2026-12-23 00:00",
+      "ig_media_id": "18156769591667136",
+      "ig_link": "https://www.instagram.com/reel/DhQuZM6x4-g/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
