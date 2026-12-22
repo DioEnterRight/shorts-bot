@@ -1,5 +1,5 @@
 {
- "head": "89639b650ed92cb0cbd8ed8158e41e7e18e2a726",
+ "head": "5f1ad5cb4565de717c1aa54870829ae8663accba",
  "parity": {
   "models": {
    "en": 128,
@@ -17,9 +17,9 @@
    "gap": 19
   },
   "places": {
-   "en": 105,
+   "en": 108,
    "hi": 31,
-   "gap": 74
+   "gap": 77
   },
   "terrain": {
    "en": 68,
@@ -27,11 +27,7 @@
    "gap": 68
   }
  },
- "blocked": [
-  "unsure: kit-place:classroom (world both: used by both languages)",
-  "unsure: kit-place:rooftop (world both: used by both languages)",
-  "unsure: kit-place:park (world both: used by both languages)"
- ],
+ "blocked": [],
  "moves": [
   {
    "from": "sz/ours/cast/cast_in.js",
@@ -14411,9 +14407,11 @@
    "kind": "places",
    "source": "kit-place",
    "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
-   "lang": "unsure",
-   "why": "world both: used by both languages",
-   "uses": 0
+   "lang": "en",
+   "why": "override: not an Indian place by itself; the Hindi library gets its own new ones in 1g4 (nothing is shared)",
+   "uses": 0,
+   "action": "drop",
+   "reason": "no recorded use (proxy count); build it new if a script needs it"
   },
   {
    "id": "kit-place:clinic",
@@ -14491,9 +14489,11 @@
    "kind": "places",
    "source": "kit-place",
    "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
-   "lang": "unsure",
-   "why": "world both: used by both languages",
-   "uses": 0
+   "lang": "en",
+   "why": "override: not an Indian place by itself; the Hindi library gets its own new ones in 1g4 (nothing is shared)",
+   "uses": 0,
+   "action": "drop",
+   "reason": "no recorded use (proxy count); build it new if a script needs it"
   },
   {
    "id": "kit-place:living_room",
@@ -14561,9 +14561,11 @@
    "kind": "places",
    "source": "kit-place",
    "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
-   "lang": "unsure",
-   "why": "world both: used by both languages",
-   "uses": 0
+   "lang": "en",
+   "why": "override: not an Indian place by itself; the Hindi library gets its own new ones in 1g4 (nothing is shared)",
+   "uses": 0,
+   "action": "drop",
+   "reason": "no recorded use (proxy count); build it new if a script needs it"
   },
   {
    "id": "kit-place:grave_section",
