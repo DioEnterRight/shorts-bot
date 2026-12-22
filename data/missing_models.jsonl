@@ -155,3 +155,4 @@
 {"ts": "2026-12-22T00:52:44Z", "video": "20261222-060323-en-the-norwegian-paperclip-resi", "by": "claude", "asked": "paperclip_wire", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 2 prop 2"}
 {"ts": "2026-12-22T00:52:44Z", "video": "20261222-060323-en-the-norwegian-paperclip-resi", "by": "claude", "asked": "paperclip_binding", "then": "made/paperclip_binding", "where": "beat 6 prop 1"}
 {"ts": "2026-12-22T00:52:53Z", "video": "20261222-060323-en-the-norwegian-paperclip-resi", "by": "claude", "asked": "paperclip binding", "then": "made/paperclip_binding", "where": "beat 6 prop 1"}
+{"ts": "2026-12-22T08:00:48Z", "video": "20261222-125530-en-the-sales-tax-loophole-behin", "by": "claude", "asked": "skyscraper", "then": "made/skyscraper", "where": "beat 13 prop 2"}

@@ -9276,6 +9276,32 @@
       "yt_video_id": "r6puJuNnQ8k",
       "yt_state": "posted",
       "published_at": "2026-12-22T12:13+05:30"
+    },
+    {
+      "id": "20261222-125530-en-the-sales-tax-loophole-behin",
+      "title": "The Tax Loophole That Built an Empire",
+      "topic": "The sales tax loophole behind online shopping",
+      "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "One giant company grew rich by refusing to set foot in most states.",
+      "duration": 70.09,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "tag": "vid-20261222-125530-en-the-sales-tax-loophole-behin",
+      "status": "queued",
+      "created": "2026-12-22T15:50+05:30"
     }
   ],
   "version": 2,

@@ -4737,6 +4737,24 @@
       "video_id": "20261222-080611-en-gillette-razor-and-blades-bu",
       "status": "produced",
       "created": "2026-12-22T09:20+05:30"
+    },
+    {
+      "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
+      "question": "How did one tiny tax rule let a small company become a global giant?",
+      "hook": "Imagine a loophole so small, it was almost invisible. Then imagine it making a company worth billions.",
+      "angle": "Focuses on a specific, often overlooked tax provision and its monumental impact, rather than general business growth.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-125530-en-the-sales-tax-loophole-behin",
+      "status": "produced",
+      "created": "2026-12-22T15:50+05:30"
     }
   ],
   "backlog": [
@@ -5661,44 +5679,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
-      "title": "The Tax Loophole That Built an Empire",
-      "question": "How did one tiny tax rule let a small company become a global giant?",
-      "hook": "Imagine a loophole so small, it was almost invisible. Then imagine it making a company worth billions.",
-      "angle": "Focuses on a specific, often overlooked tax provision and its monumental impact, rather than general business growth.",
-      "why_care": "Reveals how seemingly minor legal details can have massive financial consequences, affecting the business landscape we see today.",
-      "payoff": "And that's how a single line in the tax code built an empire.",
-      "visual_moments": [
-        "A tiny, almost invisible line on a giant tax document.",
-        "A small, humble office building transforming into a massive skyscraper.",
-        "Money raining down on the company's logo.",
-        "A global map lighting up with the company's reach."
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "The Loophole Architects",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "before_after",
-        "hook": "how_question",
-        "tone": "satirical",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
