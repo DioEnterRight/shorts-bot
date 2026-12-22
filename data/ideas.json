@@ -4701,6 +4701,24 @@
       "video_id": "20261222-034505-en-the-great-stink-of-london",
       "status": "produced",
       "created": "2026-12-22T05:58+05:30"
+    },
+    {
+      "canonical_en": "Why the humble paperclip was once a symbol of national resistance and economic protest.",
+      "question": "How did a simple paperclip become a symbol of defiance against a Nazi occupation?",
+      "hook": "Imagine a tiny piece of bent wire becoming a symbol of hope in a time of despair.",
+      "angle": "Highlights an unexpected historical use of a common object as a tool for silent, widespread protest and solidarity.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-060323-en-the-norwegian-paperclip-resi",
+      "status": "produced",
+      "created": "2026-12-22T08:03+05:30"
     }
   ],
   "backlog": [
@@ -5662,44 +5680,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-20T15:12+05:30"
-    },
-    {
-      "canonical_en": "Why the humble paperclip was once a symbol of national resistance and economic protest.",
-      "title": "The Paperclip That Defied an Occupation",
-      "question": "How did a simple paperclip become a symbol of defiance against a Nazi occupation?",
-      "hook": "Imagine a tiny piece of bent wire becoming a symbol of hope in a time of despair.",
-      "angle": "Highlights an unexpected historical use of a common object as a tool for silent, widespread protest and solidarity.",
-      "why_care": "Shows how everyday objects can carry profound meaning and how ordinary people can resist oppression in subtle ways.",
-      "payoff": "The humble paperclip: a small symbol with a mighty message.",
-      "visual_moments": [
-        "People in occupied Norway wearing paperclips on their lapels.",
-        "A close-up of a paperclip with a defiant expression.",
-        "A montage of people using paperclips in various everyday items.",
-        "A newspaper headline about the 'Paperclip Resistance'."
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Objects of History",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "before_after",
-        "hook": "strange_action",
-        "tone": "triumphant_underdog",
-        "ending": "callback"
-      },
-      "research_basis": "The Norwegian paperclip symbol during WWII",
-      "scores": {
-        "curiosity": 8,
-        "originality": 9,
-        "visual": 6,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-21T22:51+05:30"
     },
     {
       "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
