@@ -1,8 +1,8 @@
 {
  "id": "class40",
  "stage": "rough",
- "module_sha": "945cf00a703631ac",
- "film_sha": "bb5457a382de738b",
+ "module_sha": "4fd4eab1ebe79a3d",
+ "film_sha": "c1565517291f06a5",
  "opencheck": true,
  "walkcheck": true,
  "files": [
@@ -10,6 +10,9 @@
   "t01.40.jpg",
   "t02.50.jpg",
   "t03.40.jpg",
+  "t04.20.jpg",
+  "t04.30.jpg",
+  "t04.40.jpg",
   "t04.60.jpg",
   "t06.20.jpg",
   "t08.20.jpg"
@@ -69,7 +72,7 @@
    "part": "handle cab1 Rb",
    "t0": 3.7,
    "t1": 4.07,
-   "off_mm": 14
+   "off_mm": 13
   },
   {
    "who": "stoker",
