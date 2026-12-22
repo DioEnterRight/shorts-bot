@@ -9259,12 +9259,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261222-080611-en-gillette-razor-and-blades-bu",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-22T09:20+05:30",
       "slot": "2026-12-22 12:00",
       "ig_media_id": "18151234741587622",
       "ig_link": "https://www.instagram.com/reel/DhPappguXIg/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "r6puJuNnQ8k",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T12:13+05:30"
     }
   ],
   "version": 2,
