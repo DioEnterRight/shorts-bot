@@ -105,37 +105,39 @@ function corn(g, brass, paper, ink) {
   basket(g, paper, ink);
   const cream = paint('#fff0bd'), kernel = paint('#f4a124');
   disc(g, 'corn', kernel, -.169, .106, .012);
-  const sphere = new THREE.IcosahedronGeometry(.021, 1);
+  // Each kernel's origin lies on the corn bed under it: it swells up from the bed and never leaves the basket's other corn.
+  const sphere = new THREE.IcosahedronGeometry(.021, 1).translate(0, .03, 0);
   const pops = Array.from({ length: 9 }, (_, i) => {
     const a = i * 2.4, x = .078 * Math.sin(a), z = .078 * Math.cos(a);
-    const seed = part(g, 'kernel', sphere, kernel, x, -.16, z);
+    const seed = part(g, 'kernel', sphere, kernel, x, -.169, z);
     for (const s of [-1, 1]) part(seed, 'puff', sphere, cream, .015 * s, .012, -.007);
     return seed;
   });
   return t => pops.forEach((p, i) => {
-    // Stagger the bursts from the instant of landing. Stay under the bail and inside the rim.
+    // Stagger the bursts from the instant of landing: past full size, then back. Stay under the bail and inside the rim.
     const u = Math.min(1, Math.max(0, (t - i * .115) / .26));
-    p.scale.setScalar(.36 + .64 * smooth(u, 0, .2));
-    p.position.y = -.16 + .048 * 4 * u * (1 - u) + .012 * u;
-    p.rotation.z = u * (i % 2 ? 1 : -1) * .9;
+    p.scale.setScalar(.36 + .64 * smooth(u, 0, .35) + .35 * 4 * u * (1 - u));
+    p.rotation.z = u * (i % 2 ? 1 : -1) * .3;
   });
 }
 
 function tea(g, brass, paper, ink) {
   ring(g, 'seam', brass, -.291, .125, .004);
   ring(g, 'lid', brass, -.203, .058, .006);
-  // String over the lid to a hanging tea label. Its pendulum settles on the last beat.
+  // String over the lid to a tea label that hangs from its end: still on the crate, swinging while the kettle is carried, settling once it stands.
   const path = new THREE.CatmullRomCurve3([[0,-.196,-.054],[0,-.221,-.098],[0,-.274,-.135]]
     .map(v => new THREE.Vector3(...v)));
   part(g, 'string', new THREE.TubeGeometry(path, 12, .004, 5, false), paper, 0, 0, 0);
-  const tag = box(g, 'tea label', paper, 0, -.315, -.136, .071, .085, .004);
+  const swing = new THREE.Group();
+  swing.name = 'kettle';
+  swing.position.set(0, -.274, -.136);
+  g.add(swing);
+  const tag = box(swing, 'tea label', paper, 0, -.041, 0, .071, .085, .004);
   const leaf = part(tag, 'tea leaf', new THREE.SphereGeometry(.016, 10, 6), paint('#087247'), 0, 0, -.004);
   leaf.scale.set(.75, 1.7, .2);
   leaf.rotation.z = -.55;
-  return t => {
-    const r = .43 * Math.sin(15 * t) * Math.exp(-2.4 * Math.max(t, 0));
-    tag.rotation.z = r;
-    tag.position.set(.041 * Math.sin(r), -.274 - .041 * Math.cos(r), -.136);
+  return (t, lift) => {
+    swing.rotation.z = .3 * smooth(lift, 0, .3) * Math.sin(11 * lift) * Math.exp(-2.4 * Math.max(t, 0));
   };
 }
 
@@ -185,8 +187,9 @@ export function direct(sc, made, c1, c2, rig) {
       shot[6] *= 1 - gain * k;
       return shot;
     },
-    act(a, b, dt, eye) {
-      if (animate) animate(dt);
+    // dt = seconds since the thing stands on crate 2, lift = seconds since it left crate 1
+    act(a, b, dt, eye, lift = dt + 4) {
+      if (animate) animate(dt, lift);
       // Let the receiver spot it first. The giver reads it a beat later.
       if (dt >= -.16) b.lookAt = eye;
       if (dt >= .17) a.lookAt = eye;

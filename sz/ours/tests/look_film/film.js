@@ -31,7 +31,7 @@ const PROPS = {
     for (let i = 0; i < 6; i++) g.add(mesh(new THREE.TorusGeometry(.105 + .006 * i, .014, 8, 28).rotateX(Math.PI / 2), i % 2 ? w : d, 'basket', -.37 + .034 * i)); g.add(mesh(new THREE.CylinderGeometry(.105, .1, .02, 24), d, 'basket', -.376));
     g.add(bail(.135, -.144, '#8c6431', -.21)); return g; },
   async kettle() { const g = new THREE.Group(), c = mat('#b5652e', { metalness: .75, roughness: .3 });
-    g.add(mesh(new THREE.SphereGeometry(.125, 28, 18).scale(1, .78, 1), c, 'kettle', -.29), mesh(new THREE.CylinderGeometry(.045, .055, .03, 20), c, 'kettle', -.19), mesh(new THREE.SphereGeometry(.014, 12, 8), mat('#2a1d16'), 'kettle', -.168), mesh(new THREE.CylinderGeometry(.1, .1, .012, 24), c, 'kettle', -.385));
+    g.add(mesh(new THREE.SphereGeometry(.125, 28, 18).scale(1, .78, 1), c, 'kettle', -.29), mesh(new THREE.CylinderGeometry(.045, .055, .03, 20), c, 'kettle', -.19), mesh(new THREE.SphereGeometry(.014, 12, 8), mat('#2a1d16'), 'kettle', -.168), mesh(new THREE.CylinderGeometry(.082, .1, .036, 24), c, 'kettle', -.373));
     const sp = mesh(new THREE.CylinderGeometry(.014, .026, .13, 14).rotateZ(-.95), c, 'kettle', -.262); const turn = new THREE.Group(); turn.name = 'kettle'; sp.position.x = .135; turn.add(sp); turn.rotation.y = -1; g.add(turn, bail(.11, -.119, '#2a1d16', -.26)); return g; },      // the spout is off the line between the two people: a hand comes from there
 };
 const NAME = { lamp: 'hand lamp', bucket: 'bucket', cashbox: 'cash box', basket: 'basket', kettle: 'kettle' };
@@ -50,7 +50,7 @@ export async function build(ctx) {
   const B = LOOK.body(P), H = handover(ctx, W, { a, b, prop, mirror: mir, idle: B.idle }),
     beats = Object.values(BEATS);
   const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
-  const wide = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down);
+  const wide = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down), tLift = inv(BEATS.lift);
   // A second unit can photograph the actual set-down from the same clock, without cutting the master.
   const insert = detail && sc.insert === true ? detail.insert(W, m, H.spots.crate2, crateY(b.G), tDown) : null;
   const camAt = insert ? insert.camAt : detail && sc.compareWide !== true ? t => detail.camera(wide(t), t / dur, W, m) : wide;
@@ -67,7 +67,7 @@ export async function build(ctx) {
       const eye = prop.getWorldPosition(new THREE.Vector3()), fa = B.face('a', u), fb = B.face('b', u);
       SA = { ...SA, E: { ...fa.E, ...(SA.E || {}) }, lookAt: SA.lookAt || (u < 1.7 ? eye : b.J ? b.J.Hc : null) };
       SB = { ...SB, E: { ...fb.E, ...(SB.E || {}) }, lookAt: SB.lookAt || (u < 1.9 && a.J ? a.J.Hc : u < 5 ? eye : a.J ? a.J.Hc : null) };
-      if (detail) detail.act(SA, SB, t - tDown, eye);
+      if (detail) detail.act(SA, SB, t - tDown, eye, t - tLift);
       a.draw(SA, { t }); b.draw(SB, { t }); H.after(u);
       focus(ctx, FT, tc, camAt(tc));
     },

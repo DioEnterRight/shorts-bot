@@ -58,6 +58,20 @@ def kept_rows(ep, stage: str):
     return all(x["ok"] for x in rows), {"rows": rows, "log": ""}
 
 
+def local_grips(qc: Path) -> None:
+    """grips.json of a film recorded on another machine names its crops by that machine's paths (/home/runner/...): the judge would get no
+    hand crop and answer every grip "unsure". Point each entry at the copied crop here; a crop that did not come along stops the run."""
+    f = qc / "grips" / "grips.json"
+    if not f.exists():
+        return
+    gs = json.loads(f.read_text(encoding="utf-8"))
+    for g in gs:
+        g["file"] = str(qc / "grips" / Path(str(g["file"]).replace("\\", "/")).name)
+        if not Path(g["file"]).exists():
+            raise RuntimeError(f"{qc.name}: the recorded grip crop {Path(g['file']).name} is missing")
+    f.write_text(json.dumps(gs, indent=1), encoding="utf-8")
+
+
 def film_of(ep) -> str:
     from pipeline import director
 
@@ -82,6 +96,7 @@ def walk(rec: dict, steps: list[str], judge, recorded: Path | None = None) -> di
             shutil.copytree(recorded / d / ep.name, WS / d / ep.name)
         for x in (WS / "qc" / ep.name).glob("director_*"):
             x.unlink()
+        local_grips(WS / "qc" / ep.name)
     else:
         config = {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False)}
         if sc.get("detail"):
