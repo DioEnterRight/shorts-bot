@@ -4758,7 +4758,8 @@
       "ig_state": "posted",
       "yt_video_id": "DL5747zCSTw",
       "yt_state": "posted",
-      "published_at": "2026-12-08T17:01+05:30"
+      "published_at": "2026-12-08T17:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-165534-en-roman-coin-debasement-and-in",
@@ -9301,12 +9302,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261222-125530-en-the-sales-tax-loophole-behin",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-22T15:50+05:30",
       "slot": "2026-12-22 16:48",
       "ig_media_id": "17966889566998222",
       "ig_link": "https://www.instagram.com/reel/DhP7jrPzP7k/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "mKZ5yOEgFxE",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T17:01+05:30"
     }
   ],
   "version": 2,
