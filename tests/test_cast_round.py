@@ -85,6 +85,7 @@ def test_each_blocking_reason_alone(bench, stage, said, reason):
     res = run(stage, **said)
     assert res["verdict"] == "fix"
     assert any(r.startswith(reason) for r in res["reasons"]), res["reasons"]
+    assert all(r.startswith(reason.split()[0].rstrip(":")) for r in res["reasons"]), res["reasons"]   # nothing else blocked
 
 
 def test_failed_machine_row_blocks(bench):
@@ -92,6 +93,15 @@ def test_failed_machine_row_blocks(bench):
     res = run("rough")
     assert res["verdict"] == "fix"
     assert res["reasons"] == ["machine: cast:limbs arm stretches"]
+
+
+def test_failed_stagecheck_blocks(bench):
+    assert run("rough")["verdict"] == "pass"
+    f = bench["proof"] / "kurta" / "grips.json"
+    f.write_text(json.dumps(json.loads(f.read_text(encoding="utf-8")) | {"stagecheck_pass": False}), encoding="utf-8")
+    res = run("mid")
+    assert res["verdict"] == "fix"
+    assert [r.split()[:2] for r in res["reasons"]] == [["machine:", "stagecheck:hands"]]
 
 
 def test_old_pass_then_newer_fail_blocks_the_next_stage(bench):
