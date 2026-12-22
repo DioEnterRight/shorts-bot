@@ -88,3 +88,13 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
   below the handle; and the door post hid the fist's outer edge as the door swung in (85 mm from handle to post, the fist is 65 mm to each side).
 - changed: the pull is 3 cm further in from the door's free edge (PULL_X); he holds it 3 cm above its middle and pushes until 2.57 s (lib/boarding.js).
   The whole fist stays in view round the handle. Nothing else in the model changed.
+## r14 (the director's walk judge on r13, then the triangle budget; model_lib.py round with t0-t3, t10-t13, t20-t24)
+- defects (the walk's judge): burner door, fuel cap, filler cap, cubicle, nose and engine-room doors had no hinge joining them to their frames; cab pipes
+  ended in the air; the handbrake indicator was a bare plate; the noses were empty; the turbochargers' exhausts ended inside; the coat was a plain cone.
+- changed: hinges on all of them, a junction box with unions, a framed indicator card, contactor case, conduit, fire bucket and tread plates in the noses,
+  two exhaust stacks through ceiling and roof, sand in the sand boxes, a coat with sleeves, collar and folds, words on the fire pull.
+- defect (spec check): 258,374 triangles against 240,000. Changed, not the budget: round bars are a line, a quarter arc and a line (306 triangles, were 684; a first try, rings
+  spaced along the old spline, pinched the bend: seen at full size on t11 and replaced),
+  plates and grille frames with a rounding of 4 mm or less are plain boxes, axleboxes, coat, handbrake rims and door light rings have fewer segments.
+  Part names, pivots, bar radii and grip points are the same.
+- spec check ok: 223,470 triangles, 104 parts, 12 grip points, 21.18 x 3.996 x 2.92 m.
