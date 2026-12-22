@@ -1555,6 +1555,12 @@
       "video_id": "pcwanD5x0zs",
       "local_id": "20261222-220807-en-the-secret-language-of-mirro",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-22T21:24:19+00:00",
+      "video_id": "38Cp3K0TnsA",
+      "local_id": "20261222-235519-en-the-psychology-of-waiting-in",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2513,6 +2519,10 @@
     {
       "ts": "2026-12-22T18:55:40+00:00",
       "local_id": "20261222-220807-en-the-secret-language-of-mirro"
+    },
+    {
+      "ts": "2026-12-22T21:24:19+00:00",
+      "local_id": "20261222-235519-en-the-psychology-of-waiting-in"
     }
   ],
   "attempts": [
@@ -3710,6 +3720,11 @@
       "ts": "2026-12-22T18:55:40+00:00",
       "local_id": "20261222-220807-en-the-secret-language-of-mirro",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-22T21:24:19+00:00",
+      "local_id": "20261222-235519-en-the-psychology-of-waiting-in",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4004,5 +4019,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-22T20:57:22+00:00"
+  "last_reconcile": "2026-12-22T21:24:19+00:00"
 }

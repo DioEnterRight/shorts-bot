@@ -9437,12 +9437,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261222-235519-en-the-psychology-of-waiting-in",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T01:54+05:30",
       "slot": "2026-12-23 02:24",
       "ig_media_id": "18003282738021398",
       "ig_link": "https://www.instagram.com/reel/DhQ9jrURg6j/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "38Cp3K0TnsA",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T02:54+05:30"
     }
   ],
   "version": 2,
