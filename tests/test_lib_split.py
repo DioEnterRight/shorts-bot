@@ -62,7 +62,9 @@ def test_plan_sorts_and_traces(tmp_path):
 
 def test_apply_moves_and_rewrites(tmp_path):
     root = make(tmp_path)
+    before = split.current_parity(root)
     assert split.main(["apply", "--root", str(root)]) == 0
+    assert split.current_parity(root) == before  # the split loses nothing
     assert (root / "sz/ours/lib/en/props/lamp.js").is_file() and (root / "sz/ours/lib/en/props/lamp_glass.js").is_file()
     assert (root / "sz/ours/lib/hi/props/tonga.js").is_file() and (root / "sz/ours/lib/hi/cast/in_uncle.js").is_file()
     assert (root / "sz/ours/lib/en/props/lamp.js").read_bytes() == TREE["sz/ours/props/lamp.js"].encode()  # moved files keep their bytes
@@ -100,7 +102,7 @@ def test_override_settles_an_unsure_item(tmp_path):
 
 @pytest.mark.parametrize("kind", split.KINDS)
 def test_parity(kind):
-    row = split.build_plan(ROOT)["parity"][kind]
+    row = split.current_parity(ROOT)[kind]
     if PARITY_HARD:
         assert row["hi"] >= row["en"], f"{kind}: en {row['en']}, hi {row['hi']}"
     elif row["gap"] > 0:

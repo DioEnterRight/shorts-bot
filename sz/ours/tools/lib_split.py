@@ -257,6 +257,14 @@ def parity(items: list[dict]) -> dict:
     return rows
 
 
+def current_parity(root: Path = ROOT) -> dict:
+    """The gap now: from the two libraries' own tables once the split is done, else from the plan of the live tree."""
+    tables = [read(root, f"sz/ours/lib/{lang}/INDEX.json") for lang in ("en", "hi")]
+    if not all(tables):
+        return build_plan(root)["parity"]
+    return parity([{**e, "lang": lang} for lang, t in zip(("en", "hi"), tables) for e in t["entries"]])
+
+
 def markdown(plan: dict) -> str:
     out = ["# Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)", "",
            f"Planned at {plan['head'][:8]}; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.",
