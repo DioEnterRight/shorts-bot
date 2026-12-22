@@ -1537,6 +1537,12 @@
       "video_id": "mKZ5yOEgFxE",
       "local_id": "20261222-125530-en-the-sales-tax-loophole-behin",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-22T13:58:40+00:00",
+      "video_id": "iaHg8c51vpM",
+      "local_id": "20261222-155243-en-how-a-poisoning-created-safe",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2483,6 +2489,10 @@
     {
       "ts": "2026-12-22T11:31:41+00:00",
       "local_id": "20261222-125530-en-the-sales-tax-loophole-behin"
+    },
+    {
+      "ts": "2026-12-22T13:58:40+00:00",
+      "local_id": "20261222-155243-en-how-a-poisoning-created-safe"
     }
   ],
   "attempts": [
@@ -3665,6 +3675,11 @@
       "ts": "2026-12-22T11:31:41+00:00",
       "local_id": "20261222-125530-en-the-sales-tax-loophole-behin",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-22T13:58:40+00:00",
+      "local_id": "20261222-155243-en-how-a-poisoning-created-safe",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3959,5 +3974,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-22T11:31:41+00:00"
+  "last_reconcile": "2026-12-22T13:58:40+00:00"
 }
