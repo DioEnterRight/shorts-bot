@@ -4656,7 +4656,8 @@
       "ig_state": "posted",
       "yt_video_id": "cEdUIQtjkWE",
       "yt_state": "posted",
-      "published_at": "2026-12-08T09:49+05:30"
+      "published_at": "2026-12-08T09:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-072515-en-the-boston-molasses-flood-bl",
@@ -9225,12 +9226,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261222-060323-en-the-norwegian-paperclip-resi",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-22T08:03+05:30",
       "slot": "2026-12-22 09:36",
       "ig_media_id": "18113217080461027",
       "ig_link": "https://www.instagram.com/reel/DhPKItQtgRg/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "-7j5wka93WM",
+      "yt_state": "posted",
+      "published_at": "2026-12-22T09:49+05:30"
     },
     {
       "id": "20261222-080611-en-gillette-razor-and-blades-bu",

@@ -1519,6 +1519,12 @@
       "video_id": "WYVppa4HwXs",
       "local_id": "20261222-034505-en-the-great-stink-of-london",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-22T04:18:57+00:00",
+      "video_id": "-7j5wka93WM",
+      "local_id": "20261222-060323-en-the-norwegian-paperclip-resi",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2449,6 +2455,10 @@
     {
       "ts": "2026-12-22T01:45:51+00:00",
       "local_id": "20261222-034505-en-the-great-stink-of-london"
+    },
+    {
+      "ts": "2026-12-22T04:18:57+00:00",
+      "local_id": "20261222-060323-en-the-norwegian-paperclip-resi"
     }
   ],
   "attempts": [
@@ -3611,6 +3621,11 @@
       "ts": "2026-12-22T01:45:51+00:00",
       "local_id": "20261222-034505-en-the-great-stink-of-london",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-22T04:18:57+00:00",
+      "local_id": "20261222-060323-en-the-norwegian-paperclip-resi",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -3905,5 +3920,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-22T04:08:45+00:00"
+  "last_reconcile": "2026-12-22T04:18:57+00:00"
 }
