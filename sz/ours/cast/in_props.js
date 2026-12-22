@@ -56,7 +56,7 @@ function kettle() {
   const sp = new THREE.CatmullRomCurve3([new THREE.Vector3(0, .05, .085), new THREE.Vector3(0, .075, .125), new THREE.Vector3(0, .125, .15), new THREE.Vector3(0, .145, .172)]), tb = new THREE.TubeGeometry(sp, 20, .0165, 16), p = tb.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) { const ring = Math.floor(i / 17), c = sp.getPoint(ring / 20), kk = 1.25 - .65 * ring / 20; v.fromBufferAttribute(p, i).sub(c).multiplyScalar(kk).add(c); p.setXYZ(i, v.x, v.y, v.z); } tb.computeVertexNormals(); F.add(tb, a);   // spout, narrower toward its mouth
   for (const x of [-1, 1]) { F.add(new THREE.TorusGeometry(.009, .003, 8, 16).rotateY(PI / 2).translate(x * .078, .134, 0), d);                   // ears of the bail
-    F.add(G.rbox(.02, .008, .012, .002).translate(x * .0675, .126, 0), d); }                                                                  // the lugs that hold the ears on the body
+    F.add(G.rbox(.02, .008, .012, .002).translate(x * .0675, .12, 0), d); }                                                                  // the lugs that hold the ears on the body
   const carry = F.part('carry swing', [0, .136, 0]);
   F.add(arch(.078, .138, .147), d, 'handle', carry); F.turn(carry, 'x', -105);                                                               // falls back, away from the spout
   F.slide(lid, .07, ['carry swing']);
