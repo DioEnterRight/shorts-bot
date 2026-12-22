@@ -1,7 +1,7 @@
 {
  "id": "class40",
  "stage": "rough",
- "module_sha": "4fd4eab1ebe79a3d",
+ "module_sha": "8c8341a0739faaaf",
  "film_sha": "c1565517291f06a5",
  "opencheck": true,
  "walkcheck": true,
@@ -88,7 +88,6 @@
   "walk_ends2.jpg",
   "walk_motion_pairs1.jpg",
   "walk_motion_pairs2.jpg",
-  "walk_motion_pairs3.jpg",
   "walk_t01.53.jpg",
   "walk_t04.58.jpg",
   "walk_t07.63.jpg",

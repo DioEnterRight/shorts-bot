@@ -1,22 +1,22 @@
 {
  "id": "class40",
  "stage": "rough",
- "module_sha": "4fd4eab1ebe79a3d",
+ "module_sha": "8c8341a0739faaaf",
  "film_sha": "c1565517291f06a5",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+06383b72343e3f2b",
-  "sight": "6665",
+  "film_sha": "8c8341a0739faaaf+c1565517291f06a5+rough+3b062895+6377410874b67f2c",
+  "sight": "9624",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. t00.20 shows the cab door shut with its own pull handle. At 1.4 s both fists are on the two grab rails. At 2.5 s the left fist is on the rail and the right fist is at the door's pull handle, and the door has swung inward about its left edge. At 3.4 s the door is fully open, showing its blue inner face and window, with the leaf's width intact. At 3.9 s both fists are back on the rails. Release: at 4.2 s the left fist is still on the rail near hip height and the right fist has dropped to the thigh, about 85 px off the rail. At 4.3 s the right fist is lower still and the left is at the rail or door edge. At 4.4 s both fists hang by the thighs inside the doorway, between the rails, with the stitched backs turned outward. They never cross the cab wall. The doorway frame hides part of the arms, which is occlusion, not clipping. At 8.2 s the right fist is on the power lever.",
-   "2": "Yes. Through the door I see two red-brown swivel seats on black pedestals, a console with four gauges, brass-capped levers and two grey valves or controllers, and push buttons with red and blue lamps. I also see a blue kettle, a ceiling lamp, a wooden plank floor, a rear cab door with a window, side windows showing green hills, and a grab handle on the inner wall. Each part has its own shape at its own depth, so it is not an empty shell.",
-   "3": "I see no hole, torn face or part passing through another. One see-through gap is a real open part of the design. At t00.20 and t01.40 bright green grass shows below the solid body in the bogie and wheel-arch area. That is the open frame between the bogies, with clean edges, as on the real Class 40. The door leaf, doorframe, rails and body panels are all closed and solid, and nothing clips through the door while it moves.",
-   "4": "Yes. The doorway and the cab interior are warmly lit and in focus. From 2.5 s on, the figure's head and body cover part of the interior, but the seats, console and windows stay readable. At 8.2 s the cab is in close view and the lever, gauges and seat are all clear.",
-   "5": "Ours holds up. It has crisp panel lines, door hinges and handles, a D326 number, a window frame with a rubber surround, and a detailed cab. It is a different type, so I did not compare type or colour. It is clearly plainer in two ways. The exterior body panels are flatter and less glossy than the PACK loco's trim, bevels and brass. The distant shots (side_by_side OURS 1 and 2) show little surface detail. This is polish only and does not block."
+   "1": "The door opens about its hinge. It is shut at 0.2 s, ajar at 1.4 s (hinge edge on the left, door swinging inward) and wide at 2.5 s, with its inner face (blue-grey, with a window) turned toward the camera. It does not slide, shrink or vanish. Hands: 1.0-1.6 s both fists are on the rails. At 2.2 s the right hand is on the door's own pull handle (g02) while the left holds the rail. From 3.1 s both fists are on the rails again (g03-g06). At 4.2 s the left hand is still at the left rail and door edge, and the right has dropped off the right rail to hip height inside the cab. At 4.3 s both hands are at hip height, moving down, with the right already past the thigh. At 4.4 s both hang at the thighs, with the backs of the hands turned outward. They stay connected to the arms and do not cross the cab wall. The only overlap is the doorway frame hiding part of the body, which is temporary occlusion and not clipping. At 8.0 s the right hand rests on the power lever (g07).",
+   "2": "Yes, there is a real inside. I can see a wood plank floor and two red-brown swivel seats on black pedestals. There is a cream cab wall with a green dado band, a rear door with a window, and side windows showing green landscape. There is a ceiling lamp, a small ceiling fitting at the upper left, and a desk with a kettle or valve. The console has four round gauges, a red and blue indicator panel, two lever or valve units, push buttons and a switch panel. Above the console is a blue watering can on a shelf, and a three-pane windscreen with a wiper. It is a furnished cab at several depths.",
+   "3": "I found no hole, missing face or part passing through another. The see-through areas are the open cab door and the windows, which have clean edges and the interior behind them. That fits the real type. The black under-frame and bogie gaps show the track and ground behind them, as on the real locomotive.",
+   "4": "Yes. The cab is warmly lit and in focus with high contrast. At 2.5 s, 3.4 s, 6.2 s and 8.2 s the opening and the controls are not hidden. At 4.2-4.4 s the stoker covers the middle of the doorway, but the interior shows on both sides of the figure.",
+   "5": "Ours looks as well made as the PACK model for its type. It has a green body with panel lines, a roof, grab rails, a D326 number, windows and a detailed cab. The PACK model has glossier trim and brass rims, which suit a steam toy and are not needed here. Nothing is clearly worse. From the wide shots the nose end and headcode boxes are too small to check, so I did not judge them."
   },
   "hands": {
    "g00": "ok",
@@ -32,20 +32,26 @@
    {
     "severity": "note",
     "time": "4.2-4.4 s",
-    "what": "The release reads cleanly. The left fist leaves the rail last, the right fist drops first, and both end at the thighs with no clip or snap. The right fist at 4.2 s looks a little bulky, with a strap-like cuff.",
-    "fix": "None needed."
-   },
-   {
-    "severity": "note",
-    "time": "0.2 and 1.4 s",
-    "what": "Bright green grass shows through the bogie and wheel-arch gap. This is a real open part of the design with clean edges.",
+    "what": "The release reads as natural. The hands leave the rails near hip height and drop past the thighs. The right hand leaves the rail first (hold ends 4.07 s) and the left follows (4.25 s).",
     "fix": "None."
    },
    {
     "severity": "note",
+    "time": "wide stills",
+    "what": "The model reads as a BR Class 40 in green with D326 on the cab side, which fits the story's diesel (UK, 1963). The nose gangway door and the split headcode boxes are not clearly visible in these stills.",
+    "fix": "Check the nose end in the film stage."
+   },
+   {
+    "severity": "note",
     "time": "side_by_side",
-    "what": "The exterior panels are flatter and less detailed than the PACK steam loco. The facts do not source any extra trim.",
-    "fix": "Optional polish only."
+    "what": "Ours has less trim and bevel polish than the PACK steam model, but it is another type and the look is consistent.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "review limits",
+    "what": "I judged the grips from the grip sheet. I did not open the two look_pack style frames separately.",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -67,35 +73,35 @@
   "verdict": "pass",
   "judge": "claude",
   "answer": {
-   "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+06383b72343e3f2b+walk",
-   "sight": "9185",
+   "film_sha": "8c8341a0739faaaf+c1565517291f06a5+rough+3b062895+6377410874b67f2c+walk",
+   "sight": "1949",
    "verdict": "pass",
    "pass": true,
    "answers": {
-    "1": "Yes. I checked the walk frames t01.53 to t71.75. Cab 1: floor plate, cream walls, green dado, controls, seats, gauges, coat on a hook and a no-smoking door (t01.53, t07.63, t10.69, t13.74, t41.22). Engine room: arched ceiling with roof vents, a V-engine with turbocharger and exhaust pipes, a cubicle, a boiler with its door, a tool table and an extinguisher (t16.79 to t35.11, t50.38 area). Under the body: bogie, wheels and a battery door (t53.43). Outside: side panels, roof vents, the radiator louvre and the end (t56.49 to t71.75). I saw no empty shell, no bare box and no black hole. The one unclear frame is t47.33: a cab window frame filled with flat tan, a dark box with a red dot above it and a jagged edge behind it. It looks like a camera pass over the cab roof or window from outside, not a missing face, so I have not blocked it.",
-    "2": "No pair is wrong for the type. The hinged parts swing on a hinge: engine hatch, crankcase door, cubicle door, boiler door, water cap, tool-box lid, nose door, gangway door, cab door, side door and fuel cap. Wipers sweep, levers pivot, toggle switches flip, the handbrake wheel and valves turn, the AWS sunflower changes disc, the cab window slides, and the battery door drops as a flap. The 8 mm push buttons and the 9 degree pedal change only slightly, which is correct for their travel. The fan, the steam valve and the cooling-water valve look the same in both frames because they are symmetric. The wheels pair shows no wheel at all, only the battery door and a bit of the bogie, so the evidence frame is badly aimed. The sand box lid pair shows a round blower with a red bucket and no lid, while t38.17 does show an open lid. Both are camera-aiming faults in the sheet, not model faults.",
-    "3": "I found no hole, torn face, floating part or clipping part. Gaps that are open on purpose are right. The roof grilles show equipment through their slats, the open engine hatch shows the engine, the open doors show rooms, and the underframe shows the bogie and the track through its gaps. The wall-mounted parts in t10.69 (the lamp bar, switch panel, knob and AWS box) sit on the cab wall and do not float. The coat hangs on its hook in t13.74 and t41.22.",
-    "4": "Ours is as well made as the pack, with real interiors, bevels, rivets, roof vents, a rotating fan, a coat and a labelled FIRE PULL. The pack has glossier, rounder, more saturated materials, and its cab has a lit fire. Ours reads flatter on the plain side panels. Those are the flat engine-room side wall in END 2 and the unbroken green panels at t59.54 and t62.59. Nothing in ours is clearly worse, and this is only a note."
+    "1": "Yes. Every room I saw is a real one with walls, floor, ceiling and fittings, and I saw no empty shell, bare box or black hole. Stills checked: gangway and nose compartment at 1.53 s and 4.58 s (door, pipes, cubicle). Cab at 7.63 to 16.79 s (window, gauges, power and brake stands, handbrake wheel, coat, cab door). Engine room at 19.85 to 35.11 s (engine block, boiler with burner door open, tool-box table, cubicle, sand box). Far cab at 38.17 to 50.38 s (no-smoking door, fire-pull panel, pedal, coat). The underframe and bogie at 53.43 s, the side at 56.49 s, the roof vents at 59.54 s and the radiator grille at 62.59 s all look solid. 65.65 s and 68.70 s are dark side-door and fuel-cap shots, but still solid. The roof vents show coloured strips behind the louvres, which fits an open vent. Every door the camera reached was already open.",
+    "2": "No pair is wrong for a Class 40. Hinged parts swing: hatch, crankcase, cubicle, burner, filler cap, doors, lids, side door, fuel cap, battery door (drops down as a flap). Sliding parts slide: the cab side window. Levers, flips, knobs and the handbrake wheel rotate on their own axis. Weak pairs, so notes only: the radiator fan, the cooling water valve and the steam valve (a 4-spoke wheel turned 270 deg looks the same), plus the sander, start, stop, horn and AWS buttons and the foot pedal (8 mm or 9 deg, barely visible). The assumed degrees fit the real type.",
+    "3": "I found no hole, see-through wall, back face, flat picture standing in for a part, floating part or part passing through another. The see-through gaps are real open parts: the open cab doors and side door show the interior with clean edges, the roof and side louvres show engine-room fittings behind them, and the cab windows show sky. The wheels are plain solid black discs with no spokes, which suits a diesel. The open crankcase door panel at 22.90 s sits against the engine side and does not float.",
+    "4": "Ours is well made inside: the cab has a wood floor, seats, gauges, a coat, signs and cabling, and the engine room has a full engine block, boiler, pipework and a tool table. Clearly weaker than PACK: the outside is flat green slab sides with few bevels, bands or highlights, so it has less of the pack's glossy, richly shaped finish. The bogies and wheels are plain dark and low in detail. Both are polish, not faults."
    },
    "hands": {},
    "findings": [
     {
      "severity": "note",
-     "time": "t47.33",
-     "what": "The frame shows a window frame filled with flat tan and a jagged edge, with a dark box above it. Without context it reads as a blank or empty frame on a phone.",
-     "fix": "Pass over the cab roof or window from a higher or wider angle, or skip this frame in the film."
+     "time": "roof/outside",
+     "what": "The outer body is flatter and less bevelled than the pack's loco.",
+     "fix": "Optional: add bevels, bands and highlights on the body edges."
     },
     {
      "severity": "note",
-     "time": "motion_pairs sheet (sand box lid, wheels)",
-     "what": "The sand box lid pair shows a blower with no lid, and the wheels pair shows no wheel. Neither frame proves the motion.",
-     "fix": "Re-aim the pair cameras at the lid and at a wheel. t38.17 already shows an open lid."
+     "time": "motion_pairs",
+     "what": "The steam valve, cooling water valve, radiator fan, push buttons and foot pedal look the same at rest and at the end of travel.",
+     "fix": "Optional: pick a rest or end angle that visibly differs, such as 45 deg for the valves."
     },
     {
      "severity": "note",
-     "time": "END 1 and END 2",
-     "what": "The yellow panel and the buffer-head colour differ only through lighting. The yellow panel is assumed ([A], not sourced). The sides are plain.",
-     "fix": "Optional: add panel seams and rivets to the side bodyside."
+     "time": "end 1 vs end 2",
+     "what": "End 1 has a dark blue roof and a darker yellow panel, and end 2 has a grey roof and a brighter yellow panel. This looks like lighting only.",
+     "fix": "None needed."
     }
    ],
    "fixes": []
@@ -105,7 +111,6 @@
    "walk_ends2.jpg",
    "walk_motion_pairs1.jpg",
    "walk_motion_pairs2.jpg",
-   "walk_motion_pairs3.jpg",
    "walk_t01.53.jpg",
    "walk_t04.58.jpg",
    "walk_t07.63.jpg",

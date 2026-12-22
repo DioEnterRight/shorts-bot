@@ -1,6 +1,6 @@
 {
  "id": "class40",
- "module_sha": "4fd4eab1ebe79a3d",
+ "module_sha": "8c8341a0739faaaf",
  "tool_sha": "59e4d0c195b646e6",
  "ok": true,
  "opens": [
@@ -1538,7 +1538,7 @@
    "opening": "crankcase door R",
    "rule": "no clip",
    "ok": true,
-   "detail": "573 points move clear of every fixed part"
+   "detail": "558 points move clear of every fixed part"
   },
   {
    "opening": "crankcase door L",
@@ -1586,7 +1586,7 @@
    "opening": "crankcase door L",
    "rule": "no clip",
    "ok": true,
-   "detail": "573 points move clear of every fixed part"
+   "detail": "558 points move clear of every fixed part"
   },
   {
    "opening": "cubicle door a",
@@ -1634,7 +1634,7 @@
    "opening": "cubicle door a",
    "rule": "no clip",
    "ok": true,
-   "detail": "543 points move clear of every fixed part"
+   "detail": "594 points move clear of every fixed part"
   },
   {
    "opening": "cubicle door b",
@@ -1682,7 +1682,7 @@
    "opening": "cubicle door b",
    "rule": "no clip",
    "ok": true,
-   "detail": "543 points move clear of every fixed part"
+   "detail": "594 points move clear of every fixed part"
   },
   {
    "opening": "tool box lid",
@@ -1778,7 +1778,7 @@
    "opening": "boiler burner door",
    "rule": "no clip",
    "ok": true,
-   "detail": "344 points move clear of every fixed part"
+   "detail": "336 points move clear of every fixed part"
   },
   {
    "opening": "water filler cap",
@@ -1994,7 +1994,7 @@
    "opening": "nose door 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "764 points move clear of every fixed part"
+   "detail": "662 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 1R",
@@ -2042,7 +2042,7 @@
    "opening": "gangway door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 1L",
@@ -2090,7 +2090,7 @@
    "opening": "gangway door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "sand box lid 1R",
@@ -2330,7 +2330,7 @@
    "opening": "engine-room door 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "729 points move clear of every fixed part"
+   "detail": "732 points move clear of every fixed part"
   },
   {
    "opening": "straight air brake lever 1",
@@ -2480,7 +2480,7 @@
    "opening": "master key 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "132 points move clear of every fixed part"
   },
   {
    "opening": "gauge dimmer 1",
@@ -2510,7 +2510,7 @@
    "opening": "gauge dimmer 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "sander button 1",
@@ -2720,7 +2720,7 @@
    "opening": "driver's wiper valve 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "second man's wiper valve 1",
@@ -2750,7 +2750,7 @@
    "opening": "second man's wiper valve 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "horn lever 1",
@@ -2792,7 +2792,7 @@
    "opening": "foot pedal 1",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "foot pedal 1",
@@ -2810,7 +2810,7 @@
    "opening": "foot pedal 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "192 points move clear of every fixed part"
+   "detail": "288 points move clear of every fixed part"
   },
   {
    "opening": "nose light switch 1",
@@ -2930,7 +2930,7 @@
    "opening": "boiler switch 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "boiler stop button 1",
@@ -2990,7 +2990,7 @@
    "opening": "handbrake wheel 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "160 points move clear of every fixed part"
+   "detail": "161 points move clear of every fixed part"
   },
   {
    "opening": "vacuum release valve 1",
@@ -3080,7 +3080,7 @@
    "opening": "AWS isolator lever 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "164 points move clear of every fixed part"
+   "detail": "204 points move clear of every fixed part"
   },
   {
    "opening": "change-end switch 1",
@@ -3188,7 +3188,7 @@
    "opening": "cab door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "cab door 1R",
@@ -3236,7 +3236,7 @@
    "opening": "cab door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "wiper 2L",
@@ -3344,7 +3344,7 @@
    "opening": "nose door 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "764 points move clear of every fixed part"
+   "detail": "662 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 2R",
@@ -3392,7 +3392,7 @@
    "opening": "gangway door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 2L",
@@ -3440,7 +3440,7 @@
    "opening": "gangway door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "sand box lid 2R",
@@ -3680,7 +3680,7 @@
    "opening": "engine-room door 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "729 points move clear of every fixed part"
+   "detail": "732 points move clear of every fixed part"
   },
   {
    "opening": "straight air brake lever 2",
@@ -3830,7 +3830,7 @@
    "opening": "master key 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "132 points move clear of every fixed part"
   },
   {
    "opening": "gauge dimmer 2",
@@ -3860,7 +3860,7 @@
    "opening": "gauge dimmer 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "sander button 2",
@@ -4070,7 +4070,7 @@
    "opening": "driver's wiper valve 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "second man's wiper valve 2",
@@ -4100,7 +4100,7 @@
    "opening": "second man's wiper valve 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "horn lever 2",
@@ -4142,7 +4142,7 @@
    "opening": "foot pedal 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "foot pedal 2",
@@ -4160,7 +4160,7 @@
    "opening": "foot pedal 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "192 points move clear of every fixed part"
+   "detail": "288 points move clear of every fixed part"
   },
   {
    "opening": "nose light switch 2",
@@ -4280,7 +4280,7 @@
    "opening": "boiler switch 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "boiler stop button 2",
@@ -4340,7 +4340,7 @@
    "opening": "handbrake wheel 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "160 points move clear of every fixed part"
+   "detail": "161 points move clear of every fixed part"
   },
   {
    "opening": "vacuum release valve 2",
@@ -4430,7 +4430,7 @@
    "opening": "AWS isolator lever 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "164 points move clear of every fixed part"
+   "detail": "204 points move clear of every fixed part"
   },
   {
    "opening": "change-end switch 2",
@@ -4538,7 +4538,7 @@
    "opening": "cab door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "cab door 2R",
@@ -4586,7 +4586,7 @@
    "opening": "cab door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "radiator shutters L",
@@ -4616,7 +4616,7 @@
    "opening": "radiator shutters L",
    "rule": "no clip",
    "ok": true,
-   "detail": "162 points move clear of every fixed part"
+   "detail": "24 points move clear of every fixed part"
   },
   {
    "opening": "side door L",
@@ -4664,7 +4664,7 @@
    "opening": "side door L",
    "rule": "no clip",
    "ok": true,
-   "detail": "674 points move clear of every fixed part"
+   "detail": "684 points move clear of every fixed part"
   },
   {
    "opening": "radiator shutters R",
@@ -4694,7 +4694,7 @@
    "opening": "radiator shutters R",
    "rule": "no clip",
    "ok": true,
-   "detail": "162 points move clear of every fixed part"
+   "detail": "24 points move clear of every fixed part"
   },
   {
    "opening": "side door R",
@@ -4742,7 +4742,7 @@
    "opening": "side door R",
    "rule": "no clip",
    "ok": true,
-   "detail": "674 points move clear of every fixed part"
+   "detail": "684 points move clear of every fixed part"
   },
   {
    "opening": "fuel cap R",
@@ -4886,7 +4886,7 @@
    "opening": "battery door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 1L",
@@ -4934,7 +4934,7 @@
    "opening": "battery door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 2R",
@@ -4982,7 +4982,7 @@
    "opening": "battery door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 2L",
@@ -5030,7 +5030,7 @@
    "opening": "battery door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "bogie 1",

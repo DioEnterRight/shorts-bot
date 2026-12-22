@@ -1,7 +1,7 @@
 {
  "mode": "climbback",
  "stagecheck_pass": true,
- "module_sha": "4fd4eab1ebe79a3d",
+ "module_sha": "8c8341a0739faaaf",
  "film_sha": "c1565517291f06a5",
  "fixture": "door-test ready: episodes/door-test",
  "grips": [

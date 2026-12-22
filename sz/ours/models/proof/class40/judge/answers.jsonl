@@ -49,3 +49,11 @@
 {"key": "2925cd2f3e4d307d627f", "verdict": "pass", "fixes": []}
 {"key": "5d7a92d3aa8bdf13664c", "verdict": "pass", "fixes": []}
 {"key": "a526c69575ade94643bc", "verdict": "pass", "fixes": []}
+{"key": "925b92064ed4bd94590d", "verdict": "pass", "fixes": []}
+{"key": "1cdef3a017d27955e0f5", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Camera passes through or into geometry, showing a tan void", "where": "walk leg around 50.38 s, between the cab and the bogie view", "fix": "Re-route the camera out through the open cab door, or cut the leg, keeping at least 0.25 m from every face. Re-render and check the frames at 48-52 s."}, {"kind": "judge:blocking", "what": "The frame is a flat tan void with a dithered, jagged edge, a black box with a red bit on the wall top, and a window that shows only flat cream. It reads as the camera clipping out through the cab wall or roof, or looking at a back-face, so a viewer would see a render fault.", "where": "50.38", "fix": "Re-route the leg between the cab (47.33 s) and the bogie (53.43 s). Leave the cab through the open cab door and keep at least 0.25 m from every face. Or cut the leg and join the two clean frames by a neutral move."}]}
+{"key": "c7d67912aa10a619d6fc", "verdict": "pass", "fixes": []}
+{"key": "5b6c864a787c654fe6f2", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The sand box lid motion pair shows no lid movement", "where": "walk_motion_pairs1.jpg, row 4 col 1", "fix": "Re-frame the pair on the real sand box lid, closed and open, and confirm the lid hinge swings 0-80 deg."}, {"kind": "judge:blocking", "what": "The 'sand box lid' pair shows the same round fan-like housing at rest and at the end of travel. No lid swings, so the 0-80 deg motion is not shown. The framed part may be the wrong one.", "where": "motion_pairs1 row 4 col 1", "fix": "Aim the pair camera at the actual sand box lid and show it closed and open. If the lid does not move, fix its hinge."}]}
+{"key": "c7d67912aa10a619d6fc", "verdict": "pass", "fixes": []}
+{"key": "5b6c864a787c654fe6f2", "verdict": "pass", "fixes": []}
+{"key": "c7d67912aa10a619d6fc", "verdict": "pass", "fixes": []}
+{"key": "1e00d3853bcac2e930ec", "verdict": "pass", "fixes": []}
