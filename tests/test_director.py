@@ -568,6 +568,28 @@ def test_director_briefs_stay_under_the_cap(step, lang):
         assert "MISTAKES ALREADY MADE" in b and ("HINDI EPISODE" in b) == (lang == "hi")
 
 
+def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monkeypatch):
+    """22 Dec, koepenick: refs/ holds the style anchor (the proven frame of that light: another cast, another prop). The look judge got
+    it instead of look/frame.jpg and rejected the anchor's pail as this film's prop."""
+    from PIL import Image
+
+    ep = _episode(tmp_path, monkeypatch)
+    (ep / "refs").mkdir()
+    (ep / "look").mkdir()
+    for n in ("refs/grey_harbour.high.jpg", "refs/char_01_hero.jpg", "look/frame.jpg"):
+        Image.new("RGB", (8, 8)).save(ep / n)
+    (ep / "look" / "plan.json").write_text("{}", encoding="utf-8")
+    ev, m = {"step": "look"}, {"verdict": "pass", "fixes": []}
+    sent = lambda: [Path(f).name for f in director.step_packet(ep, "look", ev, m)["files"] if not Path(f).name.startswith("sight_")]
+    assert sent() == ["frame.jpg"]
+    (ep / "look" / "frame.jpg").unlink()   # a planned look with no frame of its own: nothing to judge, never the anchor, never a pass
+    assert sent() == []
+    res = director.judge(director.step_packet(ep, "look", ev, m), m, claude=answer("pass"), free=None)
+    assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res)
+    (ep / "look" / "plan.json").unlink()   # no look plan (the image-tool route): refs/ is this film's own look target, as before
+    assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
+
+
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
     monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))

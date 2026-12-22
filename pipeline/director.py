@@ -1072,7 +1072,7 @@ def dress(packet: dict, out_dir: Path) -> dict:
 def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     """What a judge sees. rough/mid/final: sz_rules build_packet (key stills, the 4 fps strip, every grip crop, the hook or final
     render as strips, the questions, + the mute test at the final: the same evidence as the checker), dressed with the labelled grip
-    sheet and the sight image. look: the look frames. Never a reel frame."""
+    sheet and the sight image. look: the film's own frames (look/). Never a reel frame."""
     ep = Path(ep)
     files, grips, questions, missing = [], [], [], None
     if step in CHECKER_STAGE:
@@ -1081,8 +1081,11 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
             files, grips, questions = list(pk.get("files") or []), list(pk.get("grips") or []), pk.get("questions") or []
         else:
             missing = why
-    elif step == "look":
-        files = [str(p) for p in sorted((ep / "refs").glob("*.jpg"))[:4]]
+    elif step == "look":   # the film's own frames in look/; refs/ holds the style anchor, which with a look plan is another film's picture
+        own, planned = sorted((ep / "look").glob("*.jpg"))[:4], (ep / "look" / "plan.json").exists()
+        files = [str(p) for p in own or ([] if planned else sorted((ep / "refs").glob("*.jpg"))[:4])]
+        if planned and not own:
+            missing = "no frame of this film in look/*.jpg (refs/ holds the style anchor, another film's picture)"
     j = json.loads((ep / "lines.json").read_text(encoding="utf-8")) if (ep / "lines.json").exists() else {}
     lines = j.get("lines", j) if isinstance(j, dict) else j
     styles = [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]] if step != "script" else []
