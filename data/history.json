@@ -9344,6 +9344,32 @@
       "yt_video_id": "iaHg8c51vpM",
       "yt_state": "posted",
       "published_at": "2026-12-22T19:28+05:30"
+    },
+    {
+      "id": "20261222-190509-en-rudolph-and-the-boss-who-dou",
+      "title": "The Christmas Reindeer His Boss Almost Cut",
+      "topic": "Rudolph and the boss who doubted the red nose",
+      "canonical_en": "In 1939 Robert May wrote Rudolph for a mail-order store's Christmas giveaway, his boss doubted the red nose, and 2.4 million copies went out in 1939",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "His boss feared a red-nosed reindeer would look like a drinker.",
+      "duration": 69.27,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261222-190509-en-rudolph-and-the-boss-who-dou",
+      "status": "queued",
+      "created": "2026-12-22T22:06+05:30"
     }
   ],
   "version": 2,
