@@ -147,7 +147,8 @@ def kit_items(root: Path, files: list[str]) -> list[dict]:
         for name, p in (read(root, f"{env}/{file}") or {}).items():
             if not name.startswith("_"):
                 world = p.get("world", "") if isinstance(p, dict) else ""
-                out.append(item("places", source, name, f"{env}/{file}", *rest("world hi" if world == "hi" else "")))
+                lang, why = ("unsure", "world both: used by both languages") if world == "both" else rest("world hi" if world == "hi" else "")
+                out.append(item("places", source, name, f"{env}/{file}", lang, why))
     chars = f"{KIT}/library/characters/characters.json"
     for c in read(root, chars, []):
         lang = c.get("language")
@@ -156,8 +157,8 @@ def kit_items(root: Path, files: list[str]) -> list[dict]:
 
 
 def count_uses(root: Path, files: list[str], items: list[dict]) -> None:
-    """A proxy for "used by scripts": name mentions in plans, videos, places and episode files (not in the catalogs themselves)."""
-    where = re.compile(rf"^(data/.*\.jsonl?|prompts/.*\.json|{re.escape(KIT)}/(code/src/|blender/bench/videos/|library/environments/(places|spots|where)\.json)"
+    """A proxy for "used by scripts", by name (items sharing a name share the count): mentions in plans, videos, places and episode files (not in the catalogs themselves)."""
+    where = re.compile(rf"^(data/.*\.jsonl?|prompts/.*\.json|{re.escape(KIT)}/(code/src/(videos|engine/kits/places)/|library/environments/(places|spots)\.json)"
                        r"|sz/ws/episodes/|sz/ours/(tests|sound/films)/)")
     text = "\n".join((root / f).read_text(encoding="utf-8", errors="ignore") for f in files
                      if where.match(f) and f.endswith((".json", ".jsonl", ".ts", ".tsx", ".js")))
@@ -188,7 +189,7 @@ def decide(items: list[dict]) -> None:
         elif i["uses"]:
             i["action"], i["reason"] = "rebuild", f"scripts name it {i['uses']}x; to MODEL_STANDARD, never used as-is"
         else:
-            i["action"], i["reason"] = "drop", "no script names it; build it new if one ever needs it"
+            i["action"], i["reason"] = "drop", "no recorded use (proxy count); build it new if a script needs it"
 
 
 def references(root: Path, files: list[str], moves: list[dict]) -> list[dict]:

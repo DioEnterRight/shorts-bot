@@ -1,4 +1,5 @@
 """The library split (sz/ours/tools/lib_split.py) on a made-up tree, and the en/hi parity of the real library."""
+import functools
 import importlib.util
 import json
 import subprocess
@@ -100,9 +101,12 @@ def test_override_settles_an_unsure_item(tmp_path):
     assert split.main(["apply", "--root", str(root)]) == 0 and (root / "sz/ours/lib/en/props/stray.js").is_file()
 
 
+real = functools.cache(split.current_parity)  # one scan of the repo for all kinds
+
+
 @pytest.mark.parametrize("kind", split.KINDS)
 def test_parity(kind):
-    row = split.current_parity(ROOT)[kind]
+    row = real(ROOT)[kind]
     if PARITY_HARD:
         assert row["hi"] >= row["en"], f"{kind}: en {row['en']}, hi {row['hi']}"
     elif row["gap"] > 0:

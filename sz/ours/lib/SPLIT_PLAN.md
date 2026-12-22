@@ -1,6 +1,6 @@
 # Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)
 
-Planned at 522ff52e; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
+Planned at 89639b65; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
 sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit and SZ pack files are listed by reference, never moved.
 
 | kind | en | hi | gap |
@@ -8,10 +8,13 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | models | 128 | 62 | 66 |
 | props | 600 | 41 | 559 |
 | cast | 72 | 53 | 19 |
-| places | 108 | 31 | 77 |
+| places | 105 | 31 | 74 |
 | terrain | 68 | 0 | 68 |
 
-## Blocks `apply`: 0
+## Blocks `apply`: 3
+- unsure: kit-place:classroom (world both: used by both languages)
+- unsure: kit-place:rooftop (world both: used by both languages)
+- unsure: kit-place:park (world both: used by both languages)
 
 ## Moves (255 files)
 - `sz/ours/cast/cast_in.js` -> `sz/ours/lib/hi/cast/cast_in.js`
@@ -77,27 +80,22 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | tests/test_model_library.py | 132, 138 | kept: the test's own made-up tree |
 | 16 proof files | | protected: evidence, left as it is |
 
-## Old non-Indian models, props, places, terrain: 153 rebuild, 645 drop
+## Old non-Indian models, props, places, terrain: 109 rebuild, 686 drop
 "Uses" counts name mentions in plans, videos, places and episode files (a proxy: posted videos keep no plan).
 
 ### Rebuild, most used first
 
 | item | kind | source | uses |
 |---|---|---|---|
-| workshop | places | kit-spot | 18 |
 | blend/fence_barbed | props | kit-blender | 16 |
-| sea | places | kit-place | 16 |
+| sea | places | kit-place | 13 |
 | blend/hill_forest_pine | terrain | kit-blender | 12 |
 | blend/treeline_pine | terrain | kit-blender | 12 |
 | blend/grass_tuft | terrain | kit-blender | 10 |
 | blend/house_dutch_brick | models | kit-blender | 10 |
 | blend/treeline_green | terrain | kit-blender | 10 |
-| grocery_front | places | kit-spot | 10 |
-| street | places | kit-spot | 10 |
-| grocery_inside | places | kit-spot | 9 |
 | blend/hill_forest_green | terrain | kit-blender | 8 |
 | blend/house_dutch_cream | models | kit-blender | 8 |
-| bank_office | places | kit-place | 7 |
 | blend/hill_forest_snow | terrain | kit-blender | 6 |
 | blend/house_dutch_brown | models | kit-blender | 6 |
 | blend/lamp_post_green | props | kit-blender | 6 |
@@ -105,12 +103,8 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | blend/rail_track | props | kit-blender | 6 |
 | blend/telegraph_pole | props | kit-blender | 6 |
 | blend/tree_oak_green | terrain | kit-blender | 6 |
-| bank_lobby | places | kit-place | 6 |
-| office | places | kit-place | 6 |
-| bank | places | kit-spot | 6 |
-| bank_vault | places | kit-place | 5 |
-| kitchen | places | kit-place | 5 |
-| pier | places | kit-place | 5 |
+| grocery_inside | places | kit-spot | 6 |
+| grocery_front | places | kit-spot | 5 |
 | blend/bench_wood | props | kit-blender | 4 |
 | blend/bush_snow | terrain | kit-blender | 4 |
 | blend/cloud_white | terrain | kit-blender | 4 |
@@ -126,23 +120,11 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | blend/rock_snow | terrain | kit-blender | 4 |
 | blend/tree_oak_dark | terrain | kit-blender | 4 |
 | blend/treeline_snow | terrain | kit-blender | 4 |
-| factory | places | kit-place | 4 |
-| prize_hall | places | kit-place | 4 |
-| ship_deck | places | kit-place | 4 |
+| workshop | places | kit-spot | 4 |
 | blend/tank_panzer_grey | models | kit-blender | 3 |
-| alley | places | kit-place | 3 |
-| bedroom | places | kit-place | 3 |
-| classroom | places | kit-place | 3 |
-| courtroom | places | kit-place | 3 |
-| galley | places | kit-place | 3 |
-| graveyard | places | kit-place | 3 |
-| neon_street | places | kit-place | 3 |
-| park | places | kit-place | 3 |
-| rooftop | places | kit-place | 3 |
-| bakery | places | kit-spot | 3 |
-| cinema | places | kit-spot | 3 |
-| diner | places | kit-spot | 3 |
-| florist | places | kit-spot | 3 |
+| kitchen | places | kit-place | 3 |
+| bank | places | kit-spot | 3 |
+| street | places | kit-spot | 3 |
 | made/tin_sauce | props | made | 3 |
 | blend/barracks_grey | models | kit-blender | 2 |
 | blend/barracks_wood | models | kit-blender | 2 |
@@ -188,14 +170,6 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | blend/watchtower_wood | models | kit-blender | 2 |
 | graveyard/cross | props | kit-kaykit | 2 |
 | pirate/barrel | props | kit-kaykit | 2 |
-| diner_inside | places | kit-place | 2 |
-| reel_rail_yard | places | kit-place | 2 |
-| barber | places | kit-spot | 2 |
-| cafe | places | kit-spot | 2 |
-| drugstore | places | kit-spot | 2 |
-| jeweler | places | kit-spot | 2 |
-| laundry | places | kit-spot | 2 |
-| tailor | places | kit-spot | 2 |
 | made/auction_clock | props | made | 2 |
 | made/deer_head | props | made | 2 |
 | made/hook_wall | props | made | 2 |
@@ -205,25 +179,10 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | blend/basket__fruit | props | kit-blender | 1 |
 | blend/money_bag__jute | props | kit-blender | 1 |
 | blend/pots__clay | props | kit-blender | 1 |
-| dungeon/chest_gold | props | kit-kaykit | 1 |
 | graveyard/crypt | props | kit-kaykit | 1 |
 | pirate/cannon | props | kit-kaykit | 1 |
-| hospital_room | places | kit-place | 1 |
-| house_porch | places | kit-place | 1 |
-| living_room | places | kit-place | 1 |
-| reel_airfield | places | kit-place | 1 |
-| train_station | places | kit-place | 1 |
-| books | places | kit-spot | 1 |
-| department_store | places | kit-spot | 1 |
-| five_and_dime | places | kit-spot | 1 |
-| hardware | places | kit-spot | 1 |
-| hats_shop | places | kit-spot | 1 |
-| insurance | places | kit-spot | 1 |
-| music_shop | places | kit-spot | 1 |
-| newspaper | places | kit-spot | 1 |
-| radio_shop | places | kit-spot | 1 |
-| shoe_shop | places | kit-spot | 1 |
-| toy_shop | places | kit-spot | 1 |
+| office | places | kit-place | 1 |
+| pier | places | kit-place | 1 |
 | made/domino_broker | props | made | 1 |
 | made/domino_lender | props | made | 1 |
 | made/domino_tank | props | made | 1 |
@@ -244,30 +203,30 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 
 blend/shopping_cart__blue, blend/shopping_cart__red, blend/basket__flowers, blend/basket__veg, blend/money_bag__gold, blend/money_bag__rupee, blend/pots__brass, blend/pots__steel, blend/bank_card__black, blend/bank_card__gold, blend/banknote__blue, blend/banknote__pink, blend/bar_counter__neon, blend/barrel_oil__blue, blend/barrel_oil__green, blend/barrel_oil__rust, blend/bell__iron, blend/bell__temple, blend/blackboard__black, blend/blackboard__blue, blend/board__black, blend/board__green, blend/bolt__brass, blend/bolt__rust, blend/book__blue, blend/book__brown, blend/book__green, blend/bookshelf__white, blend/bricks__grey, blend/bricks__yellow, blend/bucket__blue, blend/bucket__red, blend/bucket__wood, blend/calendar__blue, blend/calendar__god, blend/cash__dollar, blend/cash__gold, blend/ceiling_fan__brown, blend/ceiling_fan__steel, blend/clock__gold, blend/clock__red, blend/clothesline__saree, blend/clothesline__white, blend/coffin__black, blend/coffin__pine, blend/coin__copper, blend/coin__silver, blend/crates__army, blend/crates__fruit, blend/crates__wood, blend/cubicle__beige, blend/cubicle__blue, blend/deposit_wall__brass, blend/deposit_wall__dark, blend/desk__dark, blend/desk__office, blend/diner_booth__mustard, blend/diner_booth__teal, blend/drum__blue, blend/drum__green, blend/drum__rust, blend/envelope__brown, blend/envelope__red, blend/file_stack__blue, blend/file_stack__red, blend/fridge__red, blend/fridge__steel, blend/fridge__white, blend/gas_stove__black, blend/gas_stove__glass, blend/gift_box__blue, blend/gift_box__gold, blend/gift_box__green, blend/hospital_bed__blue, blend/hospital_bed__green, blend/key__rust, blend/key__steel, blend/kitchen_counter__mint, blend/kitchen_counter__wood, blend/lamp__black, blend/lamp__green, blend/machine__blue, blend/machine__grey, blend/machine__orange, blend/maneki_neko__black, blend/maneki_neko__gold, blend/pachinko__blue, blend/pachinko__gold, blend/packet__blue, blend/packet__yellow, blend/padlock__red, blend/padlock__steel, blend/phone__gold, blend/phone__white, blend/pile__coal, blend/pile__flowers, blend/pile__scrap, blend/plastic_chair__blue, blend/plastic_chair__green, blend/plastic_chair__red, blend/platform_bench__steel, blend/platform_bench__wood, blend/press__green, blend/press__red, blend/rope__blue, blend/rope__red, blend/sacks__flour, blend/sacks__green, blend/sacks__white, blend/safe__black, blend/safe__red, blend/scale__black, blend/scale__steel, blend/school_bench__blue, blend/school_bench__green, blend/shelf__pantry, blend/shelf__steel, blend/sign__blue, blend/sign__green, blend/sign__red, blend/sofa__brown, blend/sofa__green, blend/sofa__red, blend/stall__blue, blend/stall__green, blend/stall__yellow, blend/steel_rack__lab, blend/steel_rack__shop, blend/table__dark, blend/table__light, blend/table__white, blend/tarp__green, blend/tarp__orange, blend/teller_counter__marble, blend/teller_counter__modern, blend/ticket__blue, blend/ticket__yellow, blend/truck__army, blend/truck__blue, blend/truck__red, blend/tv__grey, blend/tv__red, blend/vault_door__dark, blend/vault_door__gold, blend/vending_machine__blue, blend/water_tank__blue, blend/water_tank__white, blend/wheel__iron, blend/wheel__red
 
-**kit-blender models (45): no script names it; build it new if one ever needs it**
+**kit-blender models (45): no recorded use (proxy count); build it new if a script needs it**
 
 blend/boat_fishing_green, blend/boat_row_red, blend/bomber_silver, blend/buoy_yellow, blend/bus_blue, blend/cabin_log, blend/capsule_scorched, blend/car_hatch_teal, blend/car_police, blend/car_sedan_blue, blend/car_taxi_yellow, blend/car_vintage_red, blend/coach_night_lit, blend/coach_wood_green, blend/czech_hedgehog_gold, blend/field_gun_grey, blend/field_gun_olive, blend/hangar_green, blend/house_dutch_snow, blend/house_dutch_white_lit, blend/house_red_wood, blend/house_red_wood_snow, blend/house_yellow_wood, blend/loco_440_green, blend/loco_440_red, blend/loco_440_snow, blend/plane_biplane_blue, blend/plane_biplane_tan, blend/sentry_box_red, blend/shop_green_market, blend/shop_night_bar, blend/station_wood_red, blend/station_wood_snow, blend/supermarket_red, blend/tank_light_crate, blend/tank_t34_green, blend/tank_tiger_camo, blend/tender_green, blend/tender_red, blend/tender_snow, blend/town_hall_night, blend/van_white, blend/van_yellow, blend/warship_dark, blend/watchtower_lamp
 
-**kit-blender props (72): no script names it; build it new if one ever needs it**
+**kit-blender props (72): no recorded use (proxy count); build it new if a script needs it**
 
 blend/bank_card__blue, blend/banknote__green, blend/bar_counter__wood, blend/barrel_oil__red, blend/bell__brass, blend/blackboard__green, blend/board__white, blend/bolt__iron, blend/book__red, blend/bookshelf__wood, blend/border_barrier_black, blend/bricks__red, blend/bucket__steel, blend/bunting_party, blend/calendar__red, blend/cash__rupee, blend/ceiling_fan__white, blend/clock__wood, blend/clothesline__colour, blend/coffin__dark, blend/coin__gold, blend/cubicle__grey, blend/deposit_wall__steel, blend/desk__wood, blend/diner_booth__red, blend/drum__red, blend/envelope__white, blend/fence_picket_white, blend/file_stack__office, blend/flag_tricolour_h, blend/fridge__retro_mint, blend/gas_stove__steel, blend/gift_box__red, blend/hospital_bed__white, blend/hydrant_red, blend/key__gold, blend/kitchen_counter__cream, blend/lamp__brass, blend/machine__green, blend/mailbox_blue, blend/maneki_neko__white, blend/pachinko__pink, blend/packet__red, blend/padlock__brass, blend/phone__black, blend/pile__grain, blend/plastic_chair__white, blend/platform_bench__green, blend/press__cast, blend/rail_track_snow, blend/rope__jute, blend/sacks__jute, blend/safe__green, blend/scale__brass, blend/school_bench__wood, blend/shelf__shop, blend/sign__yellow, blend/sofa__blue, blend/stall__red, blend/steel_rack__kitchen, blend/table__wood, blend/tarp__blue, blend/teller_counter__wood, blend/ticket__pink, blend/traffic_light_green, blend/traffic_light_red, blend/truck__orange, blend/tv__retro, blend/vault_door__steel, blend/vending_machine__red, blend/water_tank__black, blend/wheel__wood
 
-**kit-blender terrain (10): no script names it; build it new if one ever needs it**
+**kit-blender terrain (10): no recorded use (proxy count); build it new if a script needs it**
 
 blend/cloud_pink, blend/cloud_storm, blend/mound_sand, blend/mountain_green, blend/mountain_snowcap, blend/mountain_winter, blend/pine_small, blend/pine_tall, blend/tree_autumn_red, blend/tree_bare_winter
 
-**kit-kaykit models (27): no script names it; build it new if one ever needs it**
+**kit-kaykit models (27): no recorded use (proxy count); build it new if a script needs it**
 
 city/building_A, city/building_A_withoutBase, city/building_B, city/building_B_withoutBase, city/building_C, city/building_C_withoutBase, city/building_D, city/building_D_withoutBase, city/building_E, city/building_E_withoutBase, city/building_F, city/building_F_withoutBase, city/building_G, city/building_G_withoutBase, city/building_H, city/building_H_withoutBase, city/car_hatchback, city/car_police, city/car_sedan, city/car_stationwagon, city/car_taxi, pirate/boat-row-small, pirate/ship-large, pirate/ship-medium, pirate/ship-pirate-large, pirate/ship-small, pirate/ship-wreck
 
-**kit-kaykit props (334): no script names it; build it new if one ever needs it**
+**kit-kaykit props (335): no recorded use (proxy count); build it new if a script needs it**
 
-city/base, city/bench, city/box_A, city/box_B, city/bush, city/dumpster, city/firehydrant, city/road_corner, city/road_corner_curved, city/road_junction, city/road_straight, city/road_straight_crossing, city/road_tsplit, city/streetlight, city/trafficlight_A, city/trafficlight_B, city/trafficlight_C, city/trash_A, city/trash_B, city/watertower, dungeon/banner_blue, dungeon/banner_green, dungeon/banner_red, dungeon/banner_shield_blue, dungeon/banner_shield_red, dungeon/barrel_large, dungeon/barrel_large_decorated, dungeon/barrel_small, dungeon/barrel_small_stack, dungeon/bed_decorated, dungeon/bottle_A_brown, dungeon/bottle_A_green, dungeon/bottle_A_labeled_brown, dungeon/bottle_A_labeled_green, dungeon/bottle_B_brown, dungeon/bottle_B_green, dungeon/bottle_C_brown, dungeon/bottle_C_green, dungeon/box_large, dungeon/box_small, dungeon/box_small_decorated, dungeon/box_stacked, dungeon/candle, dungeon/candle_lit, dungeon/candle_melted, dungeon/candle_thin, dungeon/candle_thin_lit, dungeon/candle_triple, dungeon/chair, dungeon/chest, dungeon/coin, dungeon/coin_stack_large, dungeon/coin_stack_medium, dungeon/coin_stack_small, dungeon/crates_stacked, dungeon/keg, dungeon/keg_decorated, dungeon/key, dungeon/keyring, dungeon/keyring_hanging, dungeon/pillar, dungeon/pillar_decorated, dungeon/plate, dungeon/plate_food_A, dungeon/plate_food_B, dungeon/plate_small, dungeon/plate_stack, dungeon/rubble_half, dungeon/rubble_large, dungeon/shelf_large, dungeon/shelf_small, dungeon/shelf_small_candles, dungeon/shelves, dungeon/stairs_wood, dungeon/stairs_wood_decorated, dungeon/stool, dungeon/sword_shield, dungeon/sword_shield_broken, dungeon/sword_shield_gold, dungeon/table_long, dungeon/table_long_broken, dungeon/table_long_decorated_A, dungeon/table_long_decorated_C, dungeon/table_long_tablecloth, dungeon/table_long_tablecloth_decorated_A, dungeon/table_medium, dungeon/table_medium_broken, dungeon/table_medium_decorated_A, dungeon/table_medium_tablecloth, dungeon/table_medium_tablecloth_decorated_B, dungeon/table_small, dungeon/table_small_decorated_A, dungeon/table_small_decorated_B, dungeon/torch, dungeon/torch_lit, dungeon/torch_mounted, dungeon/trunk_large_A, dungeon/trunk_large_B, dungeon/trunk_large_C, dungeon/trunk_medium_A, dungeon/trunk_medium_B, dungeon/trunk_medium_C, dungeon/trunk_small_A, dungeon/trunk_small_B, dungeon/trunk_small_C, furniture/armchair, furniture/armchair_pillows, furniture/bed_double_A, furniture/bed_double_B, furniture/bed_single_A, furniture/bed_single_B, furniture/book_set, furniture/book_single, furniture/cabinet_medium, furniture/cabinet_medium_decorated, furniture/cabinet_small, furniture/cabinet_small_decorated, furniture/cactus_medium_A, furniture/cactus_medium_B, furniture/cactus_small_A, furniture/cactus_small_B, furniture/chair_A, furniture/chair_A_wood, furniture/chair_B, furniture/chair_B_wood, furniture/chair_C, furniture/chair_stool, furniture/chair_stool_wood, furniture/couch, furniture/couch_pillows, furniture/lamp_standing, furniture/lamp_table, furniture/pictureframe_large_A, furniture/pictureframe_large_B, furniture/pictureframe_medium, furniture/pictureframe_small_A, furniture/pictureframe_small_B, furniture/pictureframe_small_C, furniture/pictureframe_standing_A, furniture/pictureframe_standing_B, furniture/pillow_A, furniture/pillow_B, furniture/rug_oval_A, furniture/rug_oval_B, furniture/rug_rectangle_A, furniture/rug_rectangle_B, furniture/rug_rectangle_stripes_A, furniture/rug_rectangle_stripes_B, furniture/shelf_A_big, furniture/shelf_A_small, furniture/shelf_B_large, furniture/shelf_B_large_decorated, furniture/shelf_B_small, furniture/shelf_B_small_decorated, furniture/table_low, furniture/table_medium, furniture/table_medium_long, furniture/table_small, graveyard/coffin, graveyard/coffin-old, graveyard/cross-wood, graveyard/crypt-small, graveyard/grave, graveyard/grave-border, graveyard/gravestone-bevel, graveyard/gravestone-broken, graveyard/gravestone-cross, graveyard/gravestone-cross-large, graveyard/gravestone-decorative, graveyard/gravestone-roof, graveyard/gravestone-round, graveyard/gravestone-wide, graveyard/iron-fence, graveyard/iron-fence-border-gate, graveyard/lantern-candle, graveyard/lightpost-single, graveyard/pillar-obelisk, graveyard/pine-crooked, graveyard/rocks, graveyard/shovel-dirt, graveyard/urn-round, pirate/cannon-ball, pirate/chest, pirate/crate, pirate/flag-pirate, pirate/mast-ropes, pirate/rocks-a, pirate/rocks-b, pirate/structure-platform-dock, pirate/tower-watch, restaurant/bowl, restaurant/bowl_dirty, restaurant/bowl_small, restaurant/chair_A, restaurant/chair_B, restaurant/chair_stool, restaurant/crate, restaurant/crate_buns, restaurant/crate_carrots, restaurant/crate_cheese, restaurant/crate_ham, restaurant/crate_lettuce, restaurant/crate_lid, restaurant/crate_onions, restaurant/crate_potatoes, restaurant/crate_steak, restaurant/crate_tomatoes, restaurant/cuttingboard, restaurant/dishrack, restaurant/dishrack_plates, restaurant/door_A, restaurant/door_B, restaurant/extractorhood, restaurant/floor_kitchen, restaurant/floor_kitchen_small, restaurant/food_burger, restaurant/food_dinner, restaurant/food_ingredient_bun, restaurant/food_ingredient_bun_bottom, restaurant/food_ingredient_bun_top, restaurant/food_ingredient_burger_cooked, restaurant/food_ingredient_burger_trash, restaurant/food_ingredient_burger_uncooked, restaurant/food_ingredient_carrot, restaurant/food_ingredient_carrot_chopped, restaurant/food_ingredient_carrot_pieces, restaurant/food_ingredient_cheese, restaurant/food_ingredient_cheese_chopped, restaurant/food_ingredient_cheese_slice, restaurant/food_ingredient_ham, restaurant/food_ingredient_ham_cooked, restaurant/food_ingredient_ham_trash, restaurant/food_ingredient_lettuce, restaurant/food_ingredient_lettuce_chopped, restaurant/food_ingredient_lettuce_slice, restaurant/food_ingredient_onion, restaurant/food_ingredient_onion_chopped, restaurant/food_ingredient_onion_rings, restaurant/food_ingredient_potato, restaurant/food_ingredient_potato_chopped, restaurant/food_ingredient_potato_mashed, restaurant/food_ingredient_steak, restaurant/food_ingredient_steak_pieces, restaurant/food_ingredient_tomato, restaurant/food_ingredient_tomato_slice, restaurant/food_ingredient_tomato_slices, restaurant/food_ingredient_vegetableburger_cooked, restaurant/food_ingredient_vegetableburger_uncooked, restaurant/food_stew, restaurant/food_vegetableburger, restaurant/fridge_A, restaurant/fridge_A_decorated, restaurant/fridge_B, restaurant/jar_A_large, restaurant/jar_A_medium, restaurant/jar_A_small, restaurant/jar_B_large, restaurant/jar_B_medium, restaurant/jar_B_small, restaurant/jar_C_large, restaurant/jar_C_medium, restaurant/jar_C_small, restaurant/jar_D_large, restaurant/jar_D_medium, restaurant/jar_D_small, restaurant/ketchup, restaurant/kitchencabinet, restaurant/kitchencabinet_corner, restaurant/kitchencabinet_corner_half, restaurant/kitchencabinet_half, restaurant/kitchencounter_innercorner, restaurant/kitchencounter_innercorner_backsplash, restaurant/kitchencounter_outercorner, restaurant/kitchencounter_outercorner_backsplash, restaurant/kitchencounter_sink, restaurant/kitchencounter_sink_backsplash, restaurant/kitchencounter_straight_A, restaurant/kitchencounter_straight_A_backsplash, restaurant/kitchencounter_straight_A_decorated, restaurant/kitchencounter_straight_B, restaurant/kitchencounter_straight_B_backsplash, restaurant/kitchencounter_straight_decorated, restaurant/kitchentable_A, restaurant/kitchentable_A_large, restaurant/kitchentable_A_large_decorated, restaurant/kitchentable_B, restaurant/kitchentable_B_large, restaurant/kitchentable_sink, restaurant/kitchentable_sink_large, restaurant/kitchentable_sink_large_decorated, restaurant/knife, restaurant/lid_A, restaurant/lid_B, restaurant/lid_large, restaurant/menu, restaurant/mustard, restaurant/oven, restaurant/pan_006, restaurant/pan_A, restaurant/pan_B, restaurant/papertowel, restaurant/pillar_A, restaurant/pillar_B, restaurant/plate, restaurant/plate_dirty, restaurant/plate_small, restaurant/pot_A, restaurant/pot_A_stew, restaurant/pot_B, restaurant/pot_B_stew, restaurant/pot_large, restaurant/shelf_papertowel, restaurant/shelf_papertowel_decorated, restaurant/stew_bowl, restaurant/stew_pot, restaurant/stove_multi, restaurant/stove_multi_countertop, restaurant/stove_multi_decorated, restaurant/stove_single, restaurant/stove_single_countertop, restaurant/table_round_A, restaurant/table_round_A_decorated, restaurant/table_round_A_small, restaurant/table_round_A_small_decorated, restaurant/table_round_B, restaurant/towelrail, restaurant/wall, restaurant/wall_decorated, restaurant/wall_doorway, restaurant/wall_half, restaurant/wall_orderwindow, restaurant/wall_orderwindow_decorated, restaurant/wall_window_closed, restaurant/wall_window_open
+city/base, city/bench, city/box_A, city/box_B, city/bush, city/dumpster, city/firehydrant, city/road_corner, city/road_corner_curved, city/road_junction, city/road_straight, city/road_straight_crossing, city/road_tsplit, city/streetlight, city/trafficlight_A, city/trafficlight_B, city/trafficlight_C, city/trash_A, city/trash_B, city/watertower, dungeon/banner_blue, dungeon/banner_green, dungeon/banner_red, dungeon/banner_shield_blue, dungeon/banner_shield_red, dungeon/barrel_large, dungeon/barrel_large_decorated, dungeon/barrel_small, dungeon/barrel_small_stack, dungeon/bed_decorated, dungeon/bottle_A_brown, dungeon/bottle_A_green, dungeon/bottle_A_labeled_brown, dungeon/bottle_A_labeled_green, dungeon/bottle_B_brown, dungeon/bottle_B_green, dungeon/bottle_C_brown, dungeon/bottle_C_green, dungeon/box_large, dungeon/box_small, dungeon/box_small_decorated, dungeon/box_stacked, dungeon/candle, dungeon/candle_lit, dungeon/candle_melted, dungeon/candle_thin, dungeon/candle_thin_lit, dungeon/candle_triple, dungeon/chair, dungeon/chest, dungeon/chest_gold, dungeon/coin, dungeon/coin_stack_large, dungeon/coin_stack_medium, dungeon/coin_stack_small, dungeon/crates_stacked, dungeon/keg, dungeon/keg_decorated, dungeon/key, dungeon/keyring, dungeon/keyring_hanging, dungeon/pillar, dungeon/pillar_decorated, dungeon/plate, dungeon/plate_food_A, dungeon/plate_food_B, dungeon/plate_small, dungeon/plate_stack, dungeon/rubble_half, dungeon/rubble_large, dungeon/shelf_large, dungeon/shelf_small, dungeon/shelf_small_candles, dungeon/shelves, dungeon/stairs_wood, dungeon/stairs_wood_decorated, dungeon/stool, dungeon/sword_shield, dungeon/sword_shield_broken, dungeon/sword_shield_gold, dungeon/table_long, dungeon/table_long_broken, dungeon/table_long_decorated_A, dungeon/table_long_decorated_C, dungeon/table_long_tablecloth, dungeon/table_long_tablecloth_decorated_A, dungeon/table_medium, dungeon/table_medium_broken, dungeon/table_medium_decorated_A, dungeon/table_medium_tablecloth, dungeon/table_medium_tablecloth_decorated_B, dungeon/table_small, dungeon/table_small_decorated_A, dungeon/table_small_decorated_B, dungeon/torch, dungeon/torch_lit, dungeon/torch_mounted, dungeon/trunk_large_A, dungeon/trunk_large_B, dungeon/trunk_large_C, dungeon/trunk_medium_A, dungeon/trunk_medium_B, dungeon/trunk_medium_C, dungeon/trunk_small_A, dungeon/trunk_small_B, dungeon/trunk_small_C, furniture/armchair, furniture/armchair_pillows, furniture/bed_double_A, furniture/bed_double_B, furniture/bed_single_A, furniture/bed_single_B, furniture/book_set, furniture/book_single, furniture/cabinet_medium, furniture/cabinet_medium_decorated, furniture/cabinet_small, furniture/cabinet_small_decorated, furniture/cactus_medium_A, furniture/cactus_medium_B, furniture/cactus_small_A, furniture/cactus_small_B, furniture/chair_A, furniture/chair_A_wood, furniture/chair_B, furniture/chair_B_wood, furniture/chair_C, furniture/chair_stool, furniture/chair_stool_wood, furniture/couch, furniture/couch_pillows, furniture/lamp_standing, furniture/lamp_table, furniture/pictureframe_large_A, furniture/pictureframe_large_B, furniture/pictureframe_medium, furniture/pictureframe_small_A, furniture/pictureframe_small_B, furniture/pictureframe_small_C, furniture/pictureframe_standing_A, furniture/pictureframe_standing_B, furniture/pillow_A, furniture/pillow_B, furniture/rug_oval_A, furniture/rug_oval_B, furniture/rug_rectangle_A, furniture/rug_rectangle_B, furniture/rug_rectangle_stripes_A, furniture/rug_rectangle_stripes_B, furniture/shelf_A_big, furniture/shelf_A_small, furniture/shelf_B_large, furniture/shelf_B_large_decorated, furniture/shelf_B_small, furniture/shelf_B_small_decorated, furniture/table_low, furniture/table_medium, furniture/table_medium_long, furniture/table_small, graveyard/coffin, graveyard/coffin-old, graveyard/cross-wood, graveyard/crypt-small, graveyard/grave, graveyard/grave-border, graveyard/gravestone-bevel, graveyard/gravestone-broken, graveyard/gravestone-cross, graveyard/gravestone-cross-large, graveyard/gravestone-decorative, graveyard/gravestone-roof, graveyard/gravestone-round, graveyard/gravestone-wide, graveyard/iron-fence, graveyard/iron-fence-border-gate, graveyard/lantern-candle, graveyard/lightpost-single, graveyard/pillar-obelisk, graveyard/pine-crooked, graveyard/rocks, graveyard/shovel-dirt, graveyard/urn-round, pirate/cannon-ball, pirate/chest, pirate/crate, pirate/flag-pirate, pirate/mast-ropes, pirate/rocks-a, pirate/rocks-b, pirate/structure-platform-dock, pirate/tower-watch, restaurant/bowl, restaurant/bowl_dirty, restaurant/bowl_small, restaurant/chair_A, restaurant/chair_B, restaurant/chair_stool, restaurant/crate, restaurant/crate_buns, restaurant/crate_carrots, restaurant/crate_cheese, restaurant/crate_ham, restaurant/crate_lettuce, restaurant/crate_lid, restaurant/crate_onions, restaurant/crate_potatoes, restaurant/crate_steak, restaurant/crate_tomatoes, restaurant/cuttingboard, restaurant/dishrack, restaurant/dishrack_plates, restaurant/door_A, restaurant/door_B, restaurant/extractorhood, restaurant/floor_kitchen, restaurant/floor_kitchen_small, restaurant/food_burger, restaurant/food_dinner, restaurant/food_ingredient_bun, restaurant/food_ingredient_bun_bottom, restaurant/food_ingredient_bun_top, restaurant/food_ingredient_burger_cooked, restaurant/food_ingredient_burger_trash, restaurant/food_ingredient_burger_uncooked, restaurant/food_ingredient_carrot, restaurant/food_ingredient_carrot_chopped, restaurant/food_ingredient_carrot_pieces, restaurant/food_ingredient_cheese, restaurant/food_ingredient_cheese_chopped, restaurant/food_ingredient_cheese_slice, restaurant/food_ingredient_ham, restaurant/food_ingredient_ham_cooked, restaurant/food_ingredient_ham_trash, restaurant/food_ingredient_lettuce, restaurant/food_ingredient_lettuce_chopped, restaurant/food_ingredient_lettuce_slice, restaurant/food_ingredient_onion, restaurant/food_ingredient_onion_chopped, restaurant/food_ingredient_onion_rings, restaurant/food_ingredient_potato, restaurant/food_ingredient_potato_chopped, restaurant/food_ingredient_potato_mashed, restaurant/food_ingredient_steak, restaurant/food_ingredient_steak_pieces, restaurant/food_ingredient_tomato, restaurant/food_ingredient_tomato_slice, restaurant/food_ingredient_tomato_slices, restaurant/food_ingredient_vegetableburger_cooked, restaurant/food_ingredient_vegetableburger_uncooked, restaurant/food_stew, restaurant/food_vegetableburger, restaurant/fridge_A, restaurant/fridge_A_decorated, restaurant/fridge_B, restaurant/jar_A_large, restaurant/jar_A_medium, restaurant/jar_A_small, restaurant/jar_B_large, restaurant/jar_B_medium, restaurant/jar_B_small, restaurant/jar_C_large, restaurant/jar_C_medium, restaurant/jar_C_small, restaurant/jar_D_large, restaurant/jar_D_medium, restaurant/jar_D_small, restaurant/ketchup, restaurant/kitchencabinet, restaurant/kitchencabinet_corner, restaurant/kitchencabinet_corner_half, restaurant/kitchencabinet_half, restaurant/kitchencounter_innercorner, restaurant/kitchencounter_innercorner_backsplash, restaurant/kitchencounter_outercorner, restaurant/kitchencounter_outercorner_backsplash, restaurant/kitchencounter_sink, restaurant/kitchencounter_sink_backsplash, restaurant/kitchencounter_straight_A, restaurant/kitchencounter_straight_A_backsplash, restaurant/kitchencounter_straight_A_decorated, restaurant/kitchencounter_straight_B, restaurant/kitchencounter_straight_B_backsplash, restaurant/kitchencounter_straight_decorated, restaurant/kitchentable_A, restaurant/kitchentable_A_large, restaurant/kitchentable_A_large_decorated, restaurant/kitchentable_B, restaurant/kitchentable_B_large, restaurant/kitchentable_sink, restaurant/kitchentable_sink_large, restaurant/kitchentable_sink_large_decorated, restaurant/knife, restaurant/lid_A, restaurant/lid_B, restaurant/lid_large, restaurant/menu, restaurant/mustard, restaurant/oven, restaurant/pan_006, restaurant/pan_A, restaurant/pan_B, restaurant/papertowel, restaurant/pillar_A, restaurant/pillar_B, restaurant/plate, restaurant/plate_dirty, restaurant/plate_small, restaurant/pot_A, restaurant/pot_A_stew, restaurant/pot_B, restaurant/pot_B_stew, restaurant/pot_large, restaurant/shelf_papertowel, restaurant/shelf_papertowel_decorated, restaurant/stew_bowl, restaurant/stew_pot, restaurant/stove_multi, restaurant/stove_multi_countertop, restaurant/stove_multi_decorated, restaurant/stove_single, restaurant/stove_single_countertop, restaurant/table_round_A, restaurant/table_round_A_decorated, restaurant/table_round_A_small, restaurant/table_round_A_small_decorated, restaurant/table_round_B, restaurant/towelrail, restaurant/wall, restaurant/wall_decorated, restaurant/wall_doorway, restaurant/wall_half, restaurant/wall_orderwindow, restaurant/wall_orderwindow_decorated, restaurant/wall_window_closed, restaurant/wall_window_open
 
-**kit-place places (7): no script names it; build it new if one ever needs it**
+**kit-place places (26): no recorded use (proxy count); build it new if a script needs it**
 
-grave_section, reel_border_road, reel_dutch_square, reel_harbour, reel_pow_camp, reel_snow_forest, reel_space_launch
+alley, bank_lobby, bank_office, bank_vault, bedroom, courtroom, diner_inside, factory, galley, grave_section, graveyard, hospital_room, house_porch, living_room, neon_street, prize_hall, reel_airfield, reel_border_road, reel_dutch_square, reel_harbour, reel_pow_camp, reel_rail_yard, reel_snow_forest, reel_space_launch, ship_deck, train_station
 
-**kit-spot places (1): no script names it; build it new if one ever needs it**
+**kit-spot places (22): no recorded use (proxy count); build it new if a script needs it**
 
-office_supply
+bakery, barber, books, cafe, cinema, department_store, diner, drugstore, five_and_dime, florist, hardware, hats_shop, insurance, jeweler, laundry, music_shop, newspaper, office_supply, radio_shop, shoe_shop, tailor, toy_shop
