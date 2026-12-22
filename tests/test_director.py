@@ -343,6 +343,16 @@ def test_the_stable_store_is_a_file_per_step(tmp_path):
     assert director.judge(packet(ev, film="new"), m, claude=answer("pass", film="new", hands=hands_ok(ev)), free=None, store=store)["verdict"] == "pass"   # a new film is a new input
 
 
+def test_pair_cells_aimed_elsewhere_are_a_new_judging(tmp_path):
+    def key(rows):
+        (tmp_path / "walk_motion_pairs.json").write_text(json.dumps(rows), encoding="utf-8")
+        return director.input_key({"step": "model", "film_sha": "f", "files": ["walk_motion_pairs1.jpg"], "lines": director.pairs_line(tmp_path, "walk_")})
+
+    a, b = [["sand box lid", "sand box lid 2R", 39.46]], [["sand box lid", "sand box lid 2L", 38.0]]
+    assert key(a) == key(a) and key(a) != key(b)
+    assert director.pairs_line(tmp_path) == []   # no list, no line: what was judged before keeps its key
+
+
 # ───────────────────────── the loop, posting, the gate in the Make ─────────────────────────
 def _episode(tmp_path, monkeypatch):
     ep = tmp_path / "ws" / "episodes" / "demo"

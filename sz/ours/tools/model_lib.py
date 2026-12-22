@@ -239,6 +239,7 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
     for r in wk.get("rows") or []:
         if r.get("rule") == "works" and r.get("t") and r.get("box"):
             kind, area = re.sub(r"\s+\d?[RLab]?$", "", r["what"]), min(abs((b[2] - b[0]) * (b[3] - b[1])) for b in r["box"])
+            area += 9 * (len(r["box"]) > 1 and area >= .03)   # in the picture both shut and open beats a larger one that leaves it at one end
             if kind not in best or area > best[kind][0]:
                 turn = degs.get(r["what"], 0)   # what turns full circles ends where it began: shown 30 degrees round
                 best[kind] = (area, {"name": r["what"], "t": round(sum(r["t"]) / 2, 3), **({"to": 30 / turn} if turn >= 350 else {})})
@@ -252,6 +253,7 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
         raise SystemExit(out)
     w, h, cols, per = 200, 236, 4, 24
     pairs, pre = list(zip(best, json.loads((qc / "pairs.json").read_text(encoding="utf-8")), strict=True)), "walk_" if mid in director.WALK_PART else ""
+    (dst / f"{pre}motion_pairs.json").write_text(json.dumps([[kind, best[kind][1]["name"], best[kind][1]["t"]] for kind, _ in pairs], indent=1) + "\n", encoding="utf-8")   # which one each cell shows: the judge is told (director.pairs_line)
     for n in range(0, len(pairs), per):   # a sheet of 24 parts at most: the judge must be able to see a switch
         some = pairs[n:n + per]
         sheet = Image.new("RGB", (cols * (2 * w + 10), (len(some) + cols - 1) // cols * (h + 18)), "white")

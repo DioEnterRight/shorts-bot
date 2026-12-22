@@ -1434,6 +1434,13 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
     return out
 
 
+def pairs_line(d: Path, pre: str = "") -> list[dict]:
+    """The packet line that says which part and moment each cell of the motion_pairs sheets shows. It is part of the judging's input
+    (input_key): a cell aimed at another part or moment is judged anew, a plain re-render of the same cells is not."""
+    rows = load_json(d / f"{pre}motion_pairs.json")
+    return [{"id": "pairs", "text": "; ".join(f"{kind} = {name} at {t} s" for kind, name, t in rows), "note": "what the cells of the motion_pairs sheets show, in reading order"}] if rows else []
+
+
 def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
     """The director's check of one stage of a model's door-open test (sz/ours/MODEL_STANDARD.md section 7), on the evidence of `model_lib.py door
     <id> <stage>`: opencheck and stagecheck pass, the stage before it passed on the same module and film, then the judge on the pictures.
@@ -1488,6 +1495,8 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     if ev.get("holds"):
         packet["lines"].append({"id": "holds", "text": holds_text(ev["holds"]), "note": "measured on the film by stagecheck: between two holds the hand is opening, moving or closing. It says when a hand is on a part, not that the grip looks right: that is for the pictures"})
+    if mid not in WALK_PART:
+        packet["lines"] += pairs_line(d)
     ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     walk = None
     if fixes:   # a failed machine row is never sent to a judge
@@ -1496,7 +1505,7 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
         res = ask(packet)
         if mid in WALK_PART and res["verdict"] == "pass":   # the second film: the walk through the whole model, its own judging
             wf = [str((d / f).resolve()) for f in ev.get("walk_files") or [] if (d / f).exists()]
-            walk = ask({**packet, "notes": "no-hands", "film_sha": packet["film_sha"] + "+walk", "grips": [], "questions": walk_questions(e, stage), "files": wf + [f for f in files if f.endswith("side_by_side.jpg")]})
+            walk = ask({**packet, "notes": "no-hands", "film_sha": packet["film_sha"] + "+walk", "grips": [], "questions": walk_questions(e, stage), "lines": packet["lines"] + pairs_line(d, "walk_"), "files": wf + [f for f in files if f.endswith("side_by_side.jpg")]})
             res = {**res, "verdict": walk["verdict"], "fixes": res["fixes"] + walk["fixes"]}
     out = {"id": mid, "stage": stage, **now, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"], "answer": res.get("answer"), "files": [Path(f).name for f in files]}
     if walk:
