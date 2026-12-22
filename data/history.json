@@ -4827,7 +4827,8 @@
       "ig_state": "posted",
       "yt_video_id": "ak1ELgWAZV8",
       "yt_state": "posted",
-      "published_at": "2026-12-09T00:48+05:30"
+      "published_at": "2026-12-09T00:48+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261208-213242-hi-amla-candy-from-glut-season",
@@ -9437,7 +9438,11 @@
       },
       "tag": "vid-20261222-235519-en-the-psychology-of-waiting-in",
       "status": "queued",
-      "created": "2026-12-23T01:54+05:30"
+      "created": "2026-12-23T01:54+05:30",
+      "slot": "2026-12-23 02:24",
+      "ig_media_id": "18003282738021398",
+      "ig_link": "https://www.instagram.com/reel/DhQ9jrURg6j/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
