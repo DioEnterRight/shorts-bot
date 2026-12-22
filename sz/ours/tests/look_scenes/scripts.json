@@ -619,114 +619,128 @@
    "lines": [
     {
      "id": "l1",
-     "text": "An unemployed shoemaker wore a dusty captain's uniform and took over a whole town hall.",
+     "text": "A man walks from shop to shop, buying a used Prussian captain's uniform one part at a time.",
      "shows": [
-      "shoemaker",
-      "uniform"
+      "man",
+      "uniform",
+      "shop"
      ]
     },
     {
      "id": "l2",
-     "text": "He walked out of a dusty second-hand shop with a brass-buttoned coat under his arm.",
+     "text": "He tries the parts on soldiers, to see whether they believe them.",
      "shows": [
-      "shoemaker",
-      "coat"
+      "man",
+      "soldiers",
+      "uniform"
      ]
     },
     {
      "id": "l3",
-     "text": "He put it on in a public park and instantly became a powerful, respected officer.",
+     "text": "One October day he takes the uniform from baggage storage and puts it on.",
      "shows": [
-      "shoemaker",
-      "uniform"
+      "man",
+      "uniform",
+      "baggage_storage"
      ]
     },
     {
      "id": "l4",
-     "text": "He stopped a squad of ten soldiers and ordered them to guard a metal cashbox.",
+     "text": "Dressed in that uniform, he stops four soldiers and a sergeant on their way back to barracks.",
      "shows": [
+      "captain",
+      "uniform",
       "soldiers",
-      "cashbox"
+      "sergeant"
      ]
     },
     {
      "id": "l5",
-     "text": "The young soldiers followed his commands without ever asking for his official identity papers.",
+     "text": "He sends the sergeant away to report, then collects six more soldiers from a shooting range.",
      "shows": [
+      "captain",
+      "sergeant",
       "soldiers",
-      "shoemaker"
+      "shooting_range"
      ]
     },
     {
      "id": "l6",
-     "text": "They all marched into the town hall where the mayor was busy at his desk.",
+     "text": "The captain takes his ten soldiers by train to Koepenick, a town just east of Berlin.",
      "shows": [
+      "captain",
       "soldiers",
-      "mayor",
-      "desk"
+      "train"
      ]
     },
     {
      "id": "l7",
-     "text": "The fake captain arrested the confused mayor for crooked record books and locked him up.",
+     "text": "They march into the city hall, cover all the exits, and follow the orders he gives.",
      "shows": [
-      "shoemaker",
-      "mayor"
+      "soldiers",
+      "city_hall",
+      "captain"
      ]
     },
     {
      "id": "l8",
-     "text": "He demanded the key to the heavy treasury and called it a high military confiscation.",
+     "text": "He arrests the mayor and treasurer for corruption and sends them to Berlin.",
      "shows": [
-      "shoemaker",
-      "treasury_door"
+      "captain",
+      "mayor",
+      "treasurer",
+      "soldiers"
      ]
     },
     {
      "id": "l9",
-     "text": "The terrified clerk handed over thousands of valuable marks in gold and silver coins.",
+     "text": "Then he takes over four thousand marks and signs the receipt with his old prison warden's name.",
      "shows": [
-      "clerk",
-      "coins"
-     ]
-    },
-    {
-     "id": "l10",
-     "text": "He signed a receipt and boarded a train, leaving the soldiers to guard the empty room.",
-     "shows": [
-      "shoemaker",
-      "train",
+      "captain",
+      "coins",
       "receipt"
      ]
     },
     {
-     "id": "l11",
-     "text": "Days later the police opened the cashbox and found only a few scrap papers.",
+     "id": "l10",
+     "text": "He orders the other soldiers to wait half an hour, and walks out.",
      "shows": [
-      "police",
-      "cashbox"
+      "captain",
+      "soldiers"
+     ]
+    },
+    {
+     "id": "l11",
+     "text": "At the station he takes off the uniform, puts on ordinary clothes, and vanishes with the money.",
+     "shows": [
+      "man",
+      "uniform",
+      "station",
+      "coins"
      ]
     },
     {
      "id": "l12",
-     "text": "The proud empire had been brought to its knees by an old cheap uniform.",
+     "text": "Ten days later, a former cellmate tips off the police, and the fake captain gets four years.",
      "shows": [
-      "uniform"
+      "police",
+      "man",
+      "prison"
      ]
     }
    ],
    "plant": {
     "line": "l4",
-    "object": "cashbox"
+    "object": "uniform"
    },
    "twist": "l9",
    "payoff": {
     "line": "l11",
-    "object": "cashbox"
+    "object": "uniform"
    },
    "models": [
     {
-     "what": "town hall building",
+     "what": "Koepenick city hall",
      "kind": "townhall",
      "traction": "none",
      "year": 1906,
@@ -734,7 +748,7 @@
      "module": "build"
     },
     {
-     "what": "Prussian train carriage",
+     "what": "Prussian steam train to Koepenick",
      "kind": "train",
      "traction": "steam",
      "year": 1906,
@@ -742,8 +756,40 @@
      "module": "build"
     },
     {
-     "what": "town hall desk",
-     "kind": "office",
+     "what": "uniform shop",
+     "kind": "building",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "baggage storage and railway station",
+     "kind": "building",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "army barracks",
+     "kind": "building",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "army shooting range",
+     "kind": "building",
+     "traction": "none",
+     "year": 1906,
+     "region": "Germany",
+     "module": "build"
+    },
+    {
+     "what": "prison",
+     "kind": "building",
      "traction": "none",
      "year": 1906,
      "region": "Germany",
@@ -763,7 +809,21 @@
      "That uniform belongs to a shoemaker playing captain."
     ],
     "detail": "koepenick"
-   }
+   },
+   "facts": [
+    "Voigt bought parts of used Prussian Guards captain's uniforms from several shops and tested their effect on soldiers.",
+    "On 16 October 1906 he took the uniform out of baggage storage, put it on and went to the local army barracks.",
+    "Near the barracks he stopped four grenadiers and a sergeant returning to barracks; they followed his orders. He dismissed the sergeant to report to his superiors.",
+    "He commandeered six more soldiers from a shooting range: ten soldiers in all.",
+    "He took a train to Koepenick, east of Berlin, occupied the city hall with his soldiers and had them cover all exits.",
+    "He arrested the treasurer and the mayor for political corruption and had grenadiers take the arrested men to Berlin.",
+    "He confiscated 4,002 marks and 37 pfennigs and issued a receipt signed with his former prison warden's name.",
+    "He told the remaining soldiers to stand in their places for half an hour, went to the station, changed into civilian clothes and disappeared with the money.",
+    "He was arrested on 26 October 1906 after a former cellmate tipped off the police, and was sentenced to four years."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wilhelm_Voigt"
+   ]
   },
   "writer": "recorded",
   "plan": {
