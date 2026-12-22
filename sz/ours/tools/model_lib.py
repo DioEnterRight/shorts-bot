@@ -46,6 +46,15 @@ LANTERN_DEMO = """import { build } from './hand_lantern.js';
 export async function demo(ctx) { const { showcase } = await import('../world/showcase.js'), L = build(ctx, { parent: ctx.scene }); L.set({ p: [0, .306, 0], on: 1 });
   return showcase(ctx, L.group, { front: 'z', state: 'studio', figure: false, strip: [], views: [] }); }
 """
+ENDS = ("class40",)   # rail vehicles whose two ends are shown from outside: neither film passes in front of them
+ENDS_DEMO = """import * as THREE from 'three'; import * as L from '../core/layout.js'; import { build } from './%s.js';
+export async function demo(ctx) { const { showcase } = await import('../world/showcase.js'), TR = await import('./train.js'), R = L.RAIL_TOP;
+  const C = await build(ctx, { parent: ctx.scene }); C.group.position.set(0, R, 0); TR.track(ctx, { x0: -16, x1: 16, ballast: true }); ctx.scene.add(new THREE.HemisphereLight('#dfe9f2', '#b9ab92', 1.6));
+  const X = C.dims.L / 2, views = [1, -1].flatMap(e => [
+    { pos: [e * (X + 7), 2.5 + R, 0], look: [e * X, 2.0 + R, 0], fov: 44 }, { pos: [e * (X + 5.2), 2.7 + R, e * 5.2], look: [e * (X - .9), 1.9 + R, e * .2], fov: 42 },
+    { pos: [e * X * .55, 1.7 + R, e * 11.5], look: [e * X * .55, 1.9 + R, 0], fov: 80 }]);
+  return showcase(ctx, C.group, { front: 'x', groundY: 0, figure: false, strip: [], views }); }
+"""
 
 
 def proof(mid: str) -> Path:
@@ -310,6 +319,26 @@ def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pr
     return sc_ok, film, [f.name for f in sorted(dst.glob("*.jpg")) if f.name.startswith(pre) and (pre or not f.name.startswith("walk_"))]
 
 
+def ends(mid: str, stage: str, dst: Path) -> None:
+    """Both ends from outside, everything shut: end-on, three-quarter, and the half of the side behind that end with its bogie -> <walk_>ends1.jpg, ends2.jpg"""
+    from PIL import Image, ImageDraw
+
+    bench()
+    (WS / "episodes" / SLUG / "props" / "ends_demo.js").write_text(ENDS_DEMO % mid, encoding="utf-8")
+    d, pre = WS / "qc" / SLUG / mid / f"{stage}_ends", "walk_" if mid in director.WALK_PART else ""
+    shutil.rmtree(d, ignore_errors=True)
+    rc, out = run("node", "tools/render.mjs", f"episodes/{SLUG}/index.html", "--q", "m=props/ends_demo&s=1", "--stills", "4,5,6,7,8,9", "--dir", d.relative_to(WS).as_posix())
+    if rc:
+        raise SystemExit(out)
+    shots = sorted(d.glob("t*.jpg"), key=lambda f: float(f.stem[1:]))
+    for n in (1, 2):
+        sheet = Image.new("RGB", (3 * 540, 984), "white")
+        for i, (f, what) in enumerate(zip(shots[3 * n - 3:3 * n], ("end-on", "three-quarter", "side, bogie and wheels"), strict=True)):
+            sheet.paste(Image.open(f).convert("RGB").resize((540, 960)), (i * 540, 24))
+            ImageDraw.Draw(sheet).text((i * 540 + 8, 6), f"END {n}: {what}", fill="black")
+        sheet.save(dst / f"{pre}ends{n}.jpg", quality=90)
+
+
 def door(mid: str, stage: str) -> int:
     """One stage of the door-open test (MODEL_STANDARD.md section 7): rough = half-size stills, mid = full-size stills and a strip every half second,
     final = the rendered film (strips of it, and full frames). Every stage runs opencheck and walkcheck on the module and stagecheck on each film:
@@ -324,6 +353,8 @@ def door(mid: str, stage: str) -> int:
     ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "walkcheck": wk["ok"]}
     secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
     motion_pairs(mid, wk, stage, dst)
+    if mid in ENDS:
+        ends(mid, stage, dst)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
     ev["holds"] = json.loads((WS / "qc" / DOOR / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
     if film:
