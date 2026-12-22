@@ -3,33 +3,20 @@
  "stage": "rough",
  "module_sha": "4fd4eab1ebe79a3d",
  "film_sha": "c1565517291f06a5",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The end faces and facts-named split headcode boxes are not shown readably in any proof image.",
-   "where": "Both nose ends of the class40 model, in the proof stills (walk or side_by_side)",
-   "fix": "Render readable end-on and three-quarter views of both ends and resubmit. Build the split headcode boxes if they are missing."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Not verifiable: the facts name split headcode boxes for D326, but no image shows either end face readably. The side_by_side exteriors are too small, and t01.53 shows only the yellow gangway door and the edge of a dark box. This is a gap in the proof, not a confirmed missing part, and the model cannot be passed without seeing it.",
-   "where": "side_by_side.jpg / walk_t01.53",
-   "fix": "Add a readable end-on and three-quarter still of both ends showing the split headcode boxes, gangway doors, yellow panel, buffers and red buffer beam. If the boxes are absent or blank, build them."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+2eb2fe6ea5ca543d",
-  "sight": "7324",
+  "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+06383b72343e3f2b",
+  "sight": "6665",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, the cab door opens and swings. At 1.4 it is shut. At 1.9 the left hand is on the left rail while the right goes up to the door handle. At 2.2-2.5 the right hand is on the door's own handle and the leaf starts to go in. At 3.1 it is partly open. By 3.4-3.5 it is nearly edge-on at the left jamb at full height, with its inner face showing. It turns about the left hinge and does not slide, shrink or vanish. The swing finishes with no hand on it, which reads as a push.\n\nRelease: the right hand has already left its rail by 4.2 (its hold ended at 4.07) and hangs near hip and thigh height. Its release is only bracketed by g06 (4.1) and the 4.2 still, not traced. The left hand is still on the left rail near hip height at 4.2. At 4.3 it is just off the rail, whole, in front of the jamb. By 4.4 both hands hang past the thighs, inside the doorway width. Both arms stay connected. The mitten cuffs face up and the backs appear to face out, but the shape is too simple to be certain.\n\nI see no clipping into the cab wall. The arm passing in front of the jamb at 4.2-4.3 could be doorway depth or a crossing, and these front views cannot settle it.\n\nAt 8.0-8.2 the right hand rests on the lever at the desk. Lever travel is not shown by these two frames.",
-   "2": "There is a real inside at several depths: a wooden plank floor, two red driver's seats on black pedestals, a desk with round gauges, brass brake levers on blue-grey cylinders, a panel with blue and red lamps and knobs, a pipe fitting, a blue can on the ledge, windscreen with wiper, side windows with landscape, an inner door with window and handle, a lit ceiling lamp, hanging clothing and a grab handle behind the door.",
-   "3": "I found no hole, missing face or part passing through another in the supplied frames. The green seen under the body at 0.2-1.3 s is background through openings in the bogie and underframe, with clean edges, so it is a real open part. The thin orange line under the shut door (1.3-1.9 s) reads as a threshold or floor edge and is noted only. The near seat hiding part of the figure at 6.2 s is occlusion. Movement between the stills was not seen.",
-   "4": "Yes. The open doorway is warm-lit and contrasts clearly with the green body. The cab is sharp and readable. The figure hides much of the inside during the climb (3.4-4.6 s), but it is clear by 6.2 s. The steps at 1.4-1.9 s are dark on a dark underframe and hard to read.",
-   "5": "The cab interior holds up: rounded seats, gauges, levers and materials read as well made. The exterior is clearly plainer than the PACK engine, with broad flat green panels, little trim or bevel highlight, and dark underframe and bogies that merge into one mass. The two distant OURS views are too small to confirm wheel arrangement, headcode boxes, buffer beam or yellow panel."
+   "1": "Yes. t00.20 shows the cab door shut with its own pull handle. At 1.4 s both fists are on the two grab rails. At 2.5 s the left fist is on the rail and the right fist is at the door's pull handle, and the door has swung inward about its left edge. At 3.4 s the door is fully open, showing its blue inner face and window, with the leaf's width intact. At 3.9 s both fists are back on the rails. Release: at 4.2 s the left fist is still on the rail near hip height and the right fist has dropped to the thigh, about 85 px off the rail. At 4.3 s the right fist is lower still and the left is at the rail or door edge. At 4.4 s both fists hang by the thighs inside the doorway, between the rails, with the stitched backs turned outward. They never cross the cab wall. The doorway frame hides part of the arms, which is occlusion, not clipping. At 8.2 s the right fist is on the power lever.",
+   "2": "Yes. Through the door I see two red-brown swivel seats on black pedestals, a console with four gauges, brass-capped levers and two grey valves or controllers, and push buttons with red and blue lamps. I also see a blue kettle, a ceiling lamp, a wooden plank floor, a rear cab door with a window, side windows showing green hills, and a grab handle on the inner wall. Each part has its own shape at its own depth, so it is not an empty shell.",
+   "3": "I see no hole, torn face or part passing through another. One see-through gap is a real open part of the design. At t00.20 and t01.40 bright green grass shows below the solid body in the bogie and wheel-arch area. That is the open frame between the bogies, with clean edges, as on the real Class 40. The door leaf, doorframe, rails and body panels are all closed and solid, and nothing clips through the door while it moves.",
+   "4": "Yes. The doorway and the cab interior are warmly lit and in focus. From 2.5 s on, the figure's head and body cover part of the interior, but the seats, console and windows stay readable. At 8.2 s the cab is in close view and the lever, gauges and seat are all clear.",
+   "5": "Ours holds up. It has crisp panel lines, door hinges and handles, a D326 number, a window frame with a rubber surround, and a detailed cab. It is a different type, so I did not compare type or colour. It is clearly plainer in two ways. The exterior body panels are flatter and less glossy than the PACK loco's trim, bevels and brass. The distant shots (side_by_side OURS 1 and 2) show little surface detail. This is polish only and does not block."
   },
   "hands": {
    "g00": "ok",
@@ -44,33 +31,21 @@
   "findings": [
    {
     "severity": "note",
-    "time": "1.3-1.9 s",
-    "what": "A hairline orange-brown strip shows along the bottom of the shut cab door. It reads as a threshold or floor edge.",
-    "fix": "If it is not meant as a sill, lower the door's bottom edge to cover it, or give the sill a metal colour."
+    "time": "4.2-4.4 s",
+    "what": "The release reads cleanly. The left fist leaves the rail last, the right fist drops first, and both end at the thighs with no clip or snap. The right fist at 4.2 s looks a little bulky, with a strap-like cuff.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "4.1-4.3 s",
-    "what": "The right hand's release happens between the 4.1 crop and the 4.2 still, so its path was not seen. Arm depth against the jamb cannot be resolved from the front.",
-    "fix": "For the next proof, add a 4.15 s still and a three-quarter or side view of the release."
-   },
-   {
-    "severity": "note",
-    "time": "1.4-1.9 s",
-    "what": "The cab steps are nearly black against a black underframe, so the foot placement is hard to read on a phone.",
-    "fix": "Lift the tread edges with a lighter value or a rim light."
+    "time": "0.2 and 1.4 s",
+    "what": "Bright green grass shows through the bogie and wheel-arch gap. This is a real open part of the design with clean edges.",
+    "fix": "None."
    },
    {
     "severity": "note",
     "time": "side_by_side",
-    "what": "The exterior is flatter than the PACK model. The front-end details (split headcode boxes, red buffer beam, small yellow panel marked [A]) cannot be checked at this size.",
-    "fix": "Add a close three-quarter nose still to the proof, and consider panel seams, bevels and bogie highlights."
-   },
-   {
-    "severity": "note",
-    "time": "2.5 s",
-    "what": "Two tiny white specks show near the top of the right door jamb. They look like glints.",
-    "fix": "Check the jamb at full resolution and close it if they are pinholes."
+    "what": "The exterior panels are flatter and less detailed than the PACK steam loco. The facts do not source any extra trim.",
+    "fix": "Optional polish only."
    }
   ],
   "fixes": []
@@ -89,85 +64,45 @@
   "side_by_side.jpg"
  ],
  "walk": {
-  "verdict": "fix",
+  "verdict": "pass",
   "judge": "claude",
   "answer": {
-   "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+2eb2fe6ea5ca543d+walk",
-   "sight": "9130",
-   "verdict": "fix",
-   "pass": false,
+   "film_sha": "4fd4eab1ebe79a3d+c1565517291f06a5+rough+297bfa11+06383b72343e3f2b+walk",
+   "sight": "9185",
+   "verdict": "pass",
+   "pass": true,
    "answers": {
-    "1": "Yes, the rooms shown are real ones, with walls, floor, ceiling and shaped contents. The cab has seats, desk, brake and power pedestals, gauges, handbrake wheel, pipes and coat (t07.63 to t16.79, t41.22 to t50.38). The engine room has the engine, turbochargers and exhausts, radiator, roof vents and lamps (t19.85, t22.90, t35.11). The boiler end has the boiler, bench, tool box and cylinders (t25.95, t29.01, t53.43). The cubicle (t32.06) is the barest, but it has a fuse panel, contactors and bus bars. There is no empty shell. The only plain black recess is the boiler burner opening (t25.95), which reads as an unlit firebox.",
-    "2": "I saw no part moving the wrong way for its type: doors, lids and caps hinge, the cab windows slide, the levers swing and the shutters louvre. The fan, both spoked valves, handbrake wheel, foot pedal, bogie, wheels and 8 mm buttons show little or no visible change between the two halves, so for those I rely on the machine measurement. The sand box lid and wheels pairs barely frame their own part.",
-    "3": "I found no certain hole, tear, floating part or part passing through another. These are real open parts with clean edges: the opened doors and hatches, the roof vent louvres (t65.65), the gaps in the bogie frames showing track and grass (t62.59), and the opened radiator shutters. The stippled wedge left of the door top at t50.38 reads as a ceiling and wall seam seen at a grazing angle. No flat picture stands in for a part.",
-    "4": "Ours is clearly plainer outside than PACK: large flat body sides, plain disc wheels, little bogie spring and axlebox detail, flatter materials and less edge highlighting. It is also shown much smaller and hazier in the OURS exterior frames. The cab interior is comparably well made. The end faces (split headcode boxes) cannot be checked from any image supplied, and the 1Co-Co1 axle arrangement cannot be counted reliably at that size."
+    "1": "Yes. I checked the walk frames t01.53 to t71.75. Cab 1: floor plate, cream walls, green dado, controls, seats, gauges, coat on a hook and a no-smoking door (t01.53, t07.63, t10.69, t13.74, t41.22). Engine room: arched ceiling with roof vents, a V-engine with turbocharger and exhaust pipes, a cubicle, a boiler with its door, a tool table and an extinguisher (t16.79 to t35.11, t50.38 area). Under the body: bogie, wheels and a battery door (t53.43). Outside: side panels, roof vents, the radiator louvre and the end (t56.49 to t71.75). I saw no empty shell, no bare box and no black hole. The one unclear frame is t47.33: a cab window frame filled with flat tan, a dark box with a red dot above it and a jagged edge behind it. It looks like a camera pass over the cab roof or window from outside, not a missing face, so I have not blocked it.",
+    "2": "No pair is wrong for the type. The hinged parts swing on a hinge: engine hatch, crankcase door, cubicle door, boiler door, water cap, tool-box lid, nose door, gangway door, cab door, side door and fuel cap. Wipers sweep, levers pivot, toggle switches flip, the handbrake wheel and valves turn, the AWS sunflower changes disc, the cab window slides, and the battery door drops as a flap. The 8 mm push buttons and the 9 degree pedal change only slightly, which is correct for their travel. The fan, the steam valve and the cooling-water valve look the same in both frames because they are symmetric. The wheels pair shows no wheel at all, only the battery door and a bit of the bogie, so the evidence frame is badly aimed. The sand box lid pair shows a round blower with a red bucket and no lid, while t38.17 does show an open lid. Both are camera-aiming faults in the sheet, not model faults.",
+    "3": "I found no hole, torn face, floating part or clipping part. Gaps that are open on purpose are right. The roof grilles show equipment through their slats, the open engine hatch shows the engine, the open doors show rooms, and the underframe shows the bogie and the track through its gaps. The wall-mounted parts in t10.69 (the lamp bar, switch panel, knob and AWS box) sit on the cab wall and do not float. The coat hangs on its hook in t13.74 and t41.22.",
+    "4": "Ours is as well made as the pack, with real interiors, bevels, rivets, roof vents, a rotating fan, a coat and a labelled FIRE PULL. The pack has glossier, rounder, more saturated materials, and its cab has a lit fire. Ours reads flatter on the plain side panels. Those are the flat engine-room side wall in END 2 and the unbroken green panels at t59.54 and t62.59. Nothing in ours is clearly worse, and this is only a note."
    },
    "hands": {},
    "findings": [
     {
-     "severity": "blocking",
-     "time": "side_by_side.jpg / walk_t01.53",
-     "what": "Not verifiable: the facts name split headcode boxes for D326, but no image shows either end face readably. The side_by_side exteriors are too small, and t01.53 shows only the yellow gangway door and the edge of a dark box. This is a gap in the proof, not a confirmed missing part, and the model cannot be passed without seeing it.",
-     "fix": "Add a readable end-on and three-quarter still of both ends showing the split headcode boxes, gangway doors, yellow panel, buffers and red buffer beam. If the boxes are absent or blank, build them."
+     "severity": "note",
+     "time": "t47.33",
+     "what": "The frame shows a window frame filled with flat tan and a jagged edge, with a dark box above it. Without context it reads as a blank or empty frame on a phone.",
+     "fix": "Pass over the cab roof or window from a higher or wider angle, or skip this frame in the film."
     },
     {
      "severity": "note",
-     "time": "side_by_side.jpg",
-     "what": "The 1Co-Co1 axle count cannot be confirmed at thumbnail size.",
-     "fix": "Include a large full side elevation with both bogies clear."
+     "time": "motion_pairs sheet (sand box lid, wheels)",
+     "what": "The sand box lid pair shows a blower with no lid, and the wheels pair shows no wheel. Neither frame proves the motion.",
+     "fix": "Re-aim the pair cameras at the lid and at a wheel. t38.17 already shows an open lid."
     },
     {
      "severity": "note",
-     "time": "walk_t56.49 / walk_t59.54 / walk_t71.75",
-     "what": "Exterior body sides, disc wheels and bogie frames are plain next to the pack locomotive.",
-     "fix": "Optional polish: axleboxes, springs, panel seams and stronger edge highlights."
-    },
-    {
-     "severity": "note",
-     "time": "walk_t68.70",
-     "what": "A single diagonal bar crosses the radiator shutter frame. The facts do not source it.",
-     "fix": "Check it against a photograph and remove it if the real type has none."
-    },
-    {
-     "severity": "note",
-     "time": "walk_t25.95",
-     "what": "The burner opening is plain black inside.",
-     "fix": "Optionally add a burner plate or nozzle inside."
-    },
-    {
-     "severity": "note",
-     "time": "walk_t50.38",
-     "what": "The frame is almost all ceiling and blank door window, so it shows little and the wedge by the door top looks odd.",
-     "fix": "Aim the camera lower on this leg."
-    },
-    {
-     "severity": "note",
-     "time": "walk_t16.79",
-     "what": "The coat's collar reads as a thick ring on top of the garment.",
-     "fix": "Flatten the collar and shape the shoulders over a hanging loop."
-    },
-    {
-     "severity": "note",
-     "time": "motion pairs",
-     "what": "Several pairs (wheels, handbrake wheel, pedal, sand box lid) do not show the movement clearly.",
-     "fix": "Frame each on the moving part with a visible reference mark."
+     "time": "END 1 and END 2",
+     "what": "The yellow panel and the buffer-head colour differ only through lighting. The yellow panel is assumed ([A], not sourced). The sides are plain.",
+     "fix": "Optional: add panel seams and rivets to the side bodyside."
     }
    ],
-   "fixes": [
-    {
-     "what": "The end faces and facts-named split headcode boxes are not shown readably in any proof image.",
-     "where": "Both nose ends of the class40 model, in the proof stills (walk or side_by_side)",
-     "fix": "Render readable end-on and three-quarter views of both ends and resubmit. Build the split headcode boxes if they are missing."
-    },
-    {
-     "kind": "judge:blocking",
-     "what": "Not verifiable: the facts name split headcode boxes for D326, but no image shows either end face readably. The side_by_side exteriors are too small, and t01.53 shows only the yellow gangway door and the edge of a dark box. This is a gap in the proof, not a confirmed missing part, and the model cannot be passed without seeing it.",
-     "where": "side_by_side.jpg / walk_t01.53",
-     "fix": "Add a readable end-on and three-quarter still of both ends showing the split headcode boxes, gangway doors, yellow panel, buffers and red buffer beam. If the boxes are absent or blank, build them."
-    }
-   ]
+   "fixes": []
   },
   "files": [
+   "walk_ends1.jpg",
+   "walk_ends2.jpg",
    "walk_motion_pairs1.jpg",
    "walk_motion_pairs2.jpg",
    "walk_motion_pairs3.jpg",
