@@ -1,0 +1,113 @@
+// film.js: STAGING FIXTURE (Cons & Coins tests, not a Short). 6 s in the pack's kitchen: A takes a parcel off a crate, hands it to B, B puts it down on a second crate and
+// sits down on a stool. Done with sz/ours/lib/staging.js, it passes tools/stagecheck.mjs. ?bad=<mode> plants exactly one staging mistake, which the check must find:
+//   pop (a cup appears in view) · cutpop (a cup appears across a same-place cut) · reveal (C stands out of frame, first seen after a cut) · sit (B sits on nothing)
+//   float (A rises off the floor) · selfmove (the parcel slides on its own) · floating (the parcel is put down 0.4 m above the crate) · through (B walks through the window wall)
+//   teleport (A jumps 1 m between two frames)
+// Run: sz/ours/tests/stage_fixture.sh (copies this film into episodes/stage-fixture and runs every mode).
+import * as THREE from 'three';
+import * as L from './core/layout.js';
+import { place, seg, ss } from './core/cam.js';
+import * as R6 from './cast/figure.js';
+import * as A from './cast/acting.js';
+import { CAST } from './cast/costumes.js';
+import { stool } from './props/guard_post.js';
+import * as ST from './lib/staging.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// a tin bucket built for one hand: its origin at the top of the handle (the grip), the handle a part named 'handle'
+const bucket = () => { const g = new THREE.Group(); g.name = 'bucket'; const tin = new THREE.MeshStandardMaterial({ color: '#8f9aa3', metalness: .6, roughness: .45, side: THREE.DoubleSide });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.13, .105, .26, 20, 1, true), tin); body.position.y = -.255; body.castShadow = true;
+  const base = new THREE.Mesh(new THREE.CircleGeometry(.105, 20).rotateX(-Math.PI / 2), tin); base.position.y = -.385;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.125, .007, 6, 18, Math.PI), new THREE.MeshStandardMaterial({ color: '#3a3a3a', roughness: .6 })); handle.name = 'handle'; handle.position.y = -.125;
+  g.add(body, base, handle); return g; };
+const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); m.name = name; m.castShadow = m.receiveShadow = true; return m; };
+
+// ?scene=van: a mail sack is thrown out of the mail van's doorway onto the ground (declared free). With the door open it passes the doorway;
+// with ?bad=closed the door stays shut and the sack goes through it: the check must fail 'through' (the owner's "there was no open door").
+// Hand modes (kitchen; the parcel in ONE hand, grip 'handle', instead of both hands on its sides):
+//   ?bad=farhand: on the palm of the hand away from the camera (drawn behind the body): it must fail 'hidden-hand'.
+//   ?bad=covered: the palm inside the parcel (its origin at its centre: the old lib/staging.js grip): it must fail 'hand-in-prop'.
+//   ?bad=midface: the palm pressed on the middle of a face, the owner's green_put.jpg (4.6 s): it must fail 'grip-place'.
+//   ?bad=gap: the parcel hangs 9 cm under the hand that carries it: it must fail 'hand-gap'.
+//   ?bad=bucket: not a mistake: a bucket carried by its handle (grip 'handle', a part named handle, origin at its top): it must PASS.
+// ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
+async function vanScene(ctx, bad) {
+  const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
+  const van = await MV.build(ctx, { parent: ctx.scene, sacks: 12 }); van.group.position.set(0, L.RAIL_TOP, 0); TR.track(ctx, { x0: -14, x1: 14, ballast: true });
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(60, .2, 60).translate(0, -.1, 0), new THREE.MeshStandardMaterial({ color: '#6f8a4a', roughness: .95 })); ground.name = 'ground'; ground.receiveShadow = true; ctx.scene.add(ground);
+  ctx.setState && ctx.setState('summer', false, true);
+  van.group.updateMatrixWorld(true);
+  const sack = van.sacks[8], W = v => van.group.localToWorld(v.clone());
+  const start = sack.getWorldPosition(new THREE.Vector3()), door = W(van.anchors.doorSill).add(new THREE.Vector3(0, .55, .05)), land = W(van.anchors.doorSill).add(new THREE.Vector3(.3, 0, 1.6)).setY(0);
+  const camAt = t => [ ...W(new THREE.Vector3(1.2 - t * .15, 1.6, 7.5)).toArray(), ...W(new THREE.Vector3(1.2, 1.4, 1)).toArray(), 46 ];
+  return { dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5, free: bad === 'nofree' ? [] : [{ match: 'mail sack 9', t0: 2.0, t1: 3.4, why: 'fixture: thrown out of the doorway' }] },
+    update(ts, tc) { const t = tc; place(ctx, camAt(ts)); van.set({ door: bad === 'closed' ? 0 : ss(seg(t, .4, 1.4)) });
+      const up = start.clone().add(new THREE.Vector3(0, .75, 0)), u = seg(t, 2.0, 3.2);   // lifted clear of the other sacks, then out through the doorway
+      const p = u < .25 ? start.clone().lerp(up, ss(u / .25)) : u < .5 ? up.clone().lerp(door, ss((u - .25) / .25)) : door.clone().lerp(land, (u - .5) * 2).add(new THREE.Vector3(0, .6 * Math.sin(Math.PI * (u - .5) * 2), 0));
+      ST.setWorld(sack, u <= 0 ? start : u >= 1 ? land : p); } };
+}
+
+export async function build(ctx) {
+  const bad = ctx.Q.get('bad') || '';
+  if (ctx.Q.get('scene') === 'van') return vanScene(ctx, bad);
+  ctx.setRange(.1, 400);
+  const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
+  const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);
+  const turn = (y0, y1, u) => y0 + ((((y1 - y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * u;   // the short way round
+  // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
+  const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
+  crate1.position.copy(at(.8, 0, -.55)); crate2.position.copy(at(.8, 0, .45)); ctx.scene.add(crate1, crate2);
+  const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
+  const one = ['farhand', 'covered', 'midface', 'gap', 'bucket'].includes(bad);   // the planted hand mistakes (and the bucket) are carried in one hand
+  const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
+  const parcel = bad === 'bucket' ? bucket() : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
+  if (bad !== 'bucket') parcel.name = 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
+  const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
+  const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
+  const pA = at(1.2, 0, -.55), pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
+  const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
+  // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
+  // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
+  const camP0 = at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
+  const keys = one ? [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: at(.8, .62, .45) }]
+    : [{ t: 0, rest: at(.8, .62, -.55) }, { t: 1.1, by: a }, { t: 3.0, by: b }, { t: 4.5, rest: at(.8, .62, .45) }];
+  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : 'sides' });
+  const camMain = [...at(-2.6, 1.25, .1).toArray(), ...at(1.2, .7, .05).toArray(), 52];
+  const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
+  const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
+  const camAt = t => { const c0 = useCut && t >= cutT ? camRev : camMain, k = useCut && t >= cutT ? (t - cutT) * .02 : t * .015;   // slow drift
+    return [c0[0] - k, c0[1], c0[2], c0[3], c0[4], c0[5], c0[6]]; };
+  const sitAt = bad === 'sit' ? null : st.group;
+  return {
+    dur: L.DUR, camAt, cuts: useCut ? [{ t: cutT, why: 'fixture: reverse angle in the same room (no time jump)' }] : [], noDof: [],
+    staging: { establish: 1.5 },
+    update(ts, tc) { const t = tc; place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 });
+      // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
+      let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
+      if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
+      const yA = turn(yawTo(pA, crate1.position), yawTo(pA, pB), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B over 0.8 s
+      let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
+      // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
+      let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
+      const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
+      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 4.8, 5.0)));
+      let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
+      if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
+              if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA }));
+        else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA }));
+        else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA }));
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: mid, side: sB }));
+        else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB }));
+        else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB }));
+      }
+      if (t >= 5.0) SB = bad === 'sit' ? R6.mixS(SB, R6.sit(b.G, pB.toArray(), yB, .46), ss(seg(t, 5.0, 5.6))) : ST.sitDown(b.G, SB, sitAt, yB, seg(t, 5.0, 5.8), { groundY: pB.y });
+      if (!one) { const H = trk.pose(t, [[a, SA], [b, SB]]); SA = H.apply(a, SA); SB = H.apply(b, SB); }   // the parcel moves, both hands of its holder grip its sides
+      a.draw(SA, { t }); b.draw(SB, { t });
+      if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
+      trk.update(t);
+      if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
+      if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
+      cup.position.copy(at(.3, 0, -.25)); cup.visible = (bad === 'pop' && t >= 2.0) || (bad === 'cutpop' && t >= cutT);
+    },
+  };
+}
