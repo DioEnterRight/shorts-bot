@@ -212,7 +212,8 @@ def readable(im: Image.Image, masks: list[Image.Image], cap: float) -> list[str]
     for i, m in enumerate(masks):
         s = m.resize(size, Image.Resampling.BOX)
         top = s.getextrema()[1]
-        core = s.point(lambda v, t=max(60, top * .8): 255 if v >= t else 0)
+        full = max(60, top * .8)
+        core = s.point([255 if v >= full else 0 for v in range(256)])
         near = ImageChops.subtract(s.point(lambda v: 255 if v > 0 else 0).filter(ImageFilter.MaxFilter(3)), s.point(lambda v: 255 if v > 90 else 0))
         if not core.getbbox() or not near.getbbox():
             bad.append(f"word {i + 1} vanishes at {FEED} px width")
@@ -314,11 +315,12 @@ def _arrow(im: Image.Image, prop, avoid: list, accent) -> list[float]:
 
 
 def _mark(im: Image.Image, avoid: list) -> None:
-    """The channel's name, small, in the freest safe corner."""
+    """The channel's name, small, at the side of the safe zone where it covers least: not the words, the hero's head or the prop, and the calmest ground (no face)."""
     f = _font(MARK_FONT, 30)
     w, h = f.getlength(MARK) + 36, 50
-    spots = [[x, y, w, h] for y in (BOTTOM - h - 8, TOP, H * .5) for x in (SIDE, W - SIDE - w)]
-    b = min(spots, key=lambda s: sum(_cut(s, a) for a in avoid))
+    spots = [[x, y, w, h] for y in (BOTTOM - h - 8, TOP, H * .24, H * .36, H * .5) for x in (SIDE, W - SIDE - w)]
+    grey = im.convert("L")
+    b = min(spots, key=lambda s: 400 * sum(_cut(s, a) for a in avoid) / (w * h) + ImageStat.Stat(grey.crop(tuple(round(v) for v in (s[0] - 20, s[1] - 20, s[0] + w + 20, s[1] + h + 20)))).stddev[0])
 
     def paint(d, s):
         d.rounded_rectangle([s * v for v in (b[0], b[1], b[0] + b[2], b[1] + b[3])], radius=s * 14, fill=(*DARK, 190))

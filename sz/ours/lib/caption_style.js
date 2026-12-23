@@ -56,15 +56,15 @@ export function drawGroup(g, W, H, p, q, t) {
   const { sc, dy, a } = motion(p.pop, t - q.t0);
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = font(p.size);
   const ws = keyed ? q.ws : [q.txt], size = i => (keyed && i === q.key ? p.size * big : p.size), gap = keyed && ws.length > 1 ? g.measureText(' ').width : 0;
-  const wide = ws.map((w, i) => { g.font = font(size(i)); return g.measureText(w).width; }), all = wide.reduce((x, y) => x + y, 0) + gap, fit = Math.min(1, (W - 2 * SIDE - line) / all);
-  // half heights around the middle of the line, outline included: capitals go up about .37 of the size, a "g" goes down about .36, an underline .53
-  const up = (.38 * p.size * big + line / 2) * sc * fit, low = ((keyed && p.key === 'underline' ? .56 : .37) * p.size + line / 2) * sc * fit;
+  const wide = ws.map((w, i) => { g.font = font(size(i)); return g.measureText(w).width; }), all = wide.reduce((x, y) => x + y, 0) + gap, fit = Math.min(1, (W - 2 * SIDE - line) / (all * sc));
+  // half heights around the middle of the line, outline included: capitals go up about .37 of the size, a "g" goes down about .36, an underline .59
+  const up = (.38 * p.size * big + line / 2) * sc * fit, low = ((keyed && p.key === 'underline' ? .59 : .37) * p.size + line / 2) * sc * fit;
   const y = Math.min(H * LOW - low, Math.max(H * TOP + up, H * p.y + dy));
   g.translate(W / 2, y); g.scale(sc * fit, sc * fit); g.globalAlpha = a; g.font = font(p.size);
   const dark = f => { g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 5; g.strokeStyle = '#0b0b0d'; g.lineWidth = line; f(); g.shadowColor = 'transparent'; };
   if (!keyed) { dark(() => g.strokeText(q.txt, 0, 0)); g.fillStyle = '#fff'; g.fillText(q.txt, 0, 0); g.restore(); return; }
   let x = -all / 2; const at = wide.map(w => { const c = x + w / 2; x += w + gap; return c; }), base = i => (p.size - size(i)) * .3585;   // a bigger word stands on the same baseline (Montserrat: the middle lies .3585 of the size above it)
-  const tone = p.accent || '#ffffff', under = p.key === 'underline', w0 = wide[q.key] - p.size * .04, h0 = p.size * .11;
+  const tone = p.accent || '#ffffff', under = p.key === 'underline', w0 = wide[q.key] - p.size * .04, h0 = p.size * .15;
   const bar = m => { g.beginPath(); g.roundRect(at[q.key] - w0 / 2 - m, p.size * .44 - m, w0 + 2 * m, h0 + 2 * m, h0 / 2 + m); g.fill(); };   // m = the dark rim around it
   if (under) { g.fillStyle = '#0b0b0d'; bar(line * .42); }
   dark(() => ws.forEach((w, i) => { g.font = font(size(i)); g.strokeText(w, at[i], base(i)); }));
