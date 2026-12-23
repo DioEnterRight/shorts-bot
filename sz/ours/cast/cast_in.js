@@ -18,8 +18,12 @@ import { TOPI } from './in_topi.js';
 import { HIMACHALI } from './in_himachali.js';
 import { FARMER } from './in_farmer.js';
 import { GHAGRA } from './in_ghagra.js';
+import { RIDER } from './in_rider.js';
+import { BANIAN_UNCLE } from './in_banian_uncle.js';
+import { NIGHTIE_AUNTY } from './in_nightie_aunty.js';
+import { HOODIE_GIRL } from './in_hoodie_girl.js';
 export { exOf };
 export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE };
-export const CAST_OPEN = { cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
+export const CAST_OPEN = { cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA, rider: RIDER, banian_uncle: BANIAN_UNCLE, nightie_aunty: NIGHTIE_AUNTY, hoodie_girl: HOODIE_GIRL };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
 export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani'], work: ['police', 'chaiwala', 'auto_driver'], casual: ['collegian', 'kurti', 'uncle'] };
 export default CAST_IN;
