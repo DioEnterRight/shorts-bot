@@ -13,6 +13,7 @@ folder sz/ours/models/proof/<id>/. Runs from anywhere; needs the workspace sz/ws
     python sz/ours/tools/model_lib.py walk <id>       the full-model walk without a render (walkcheck.mjs: every room, every part that works) -> proof/<id>/walk.json
     python sz/ours/tools/model_lib.py door <id> rough|mid|final   the evidence of one stage of the door-open test film (tests/door_test): opencheck,
                                         stagecheck, the stage's pictures -> proof/<id>/door/<stage>/. Judged by: python -m pipeline.director door <id> <stage>
+                                        A model with a 'film' block in its entry (lib_film.py) takes the generic film (tests/lib_test); judged by: python sz/ours/tools/lib_film.py door <id> <stage>
     python sz/ours/tools/model_lib.py check <id>      the machine rows of the director's model pass (pipeline.director model_rows)
     python sz/ours/tools/model_lib.py save <id>       after the director's pass (python -m pipeline.director model <id>): the GLB, poly
                                         count, size and grips of the last round into the library entry (sz/ours/models/INDEX.json)
@@ -30,6 +31,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from pipeline import director  # the library, the matcher and the model pass live with the director: one table)
+from sz.ours.tools import lib_film  # the models that take the generic film
+
+lib_film.install()
 
 WS = ROOT / "sz" / "ws"
 OURS = ROOT / "sz" / "ours"
@@ -84,6 +88,7 @@ def bench() -> None:
     rc, out = run("node", "../ours/tools/add-ours.mjs", SLUG, "--force")
     if rc:
         raise SystemExit(out)
+    lib_film.add_pack(SLUG, sorted((OURS / "lib" / "en" / "props").glob("*.js")))   # the pack modules ours are built on
 
 
 def montage(files: list[Path], out: Path, h: int = 640) -> None:
@@ -181,10 +186,13 @@ def side_by_side(mid: str) -> Path | None:
     """The pack's closest model beside ours, same height, labelled -> proof/<id>/side_by_side.jpg."""
     from PIL import Image, ImageDraw
 
-    if mid not in ORIGINAL:
+    reg = lib_film.registered(mid)
+    if mid not in ORIGINAL and not reg:
         return None
     bench()
-    theirs, mine = ORIGINAL[mid]
+    theirs, mine = ORIGINAL[mid] if mid in ORIGINAL else (reg["film"]["beside"]["pack"], reg["film"]["beside"]["ours"])
+    if reg:   # with everything they import
+        lib_film.node("tools/new-episode.mjs", SLUG, "--add", ",".join(f"props/{m}.js" for m, _ in theirs))
     eng, shots = ROOT / "sz" / "pack" / "plugin" / "skills" / "sz-visual" / "engine" / "props", []
     for m, stills in theirs:
         shutil.copy2(eng / f"{m}.js", WS / "episodes" / SLUG / "props" / f"{m}.js")
@@ -227,7 +235,7 @@ def strip(files: list[Path], out: Path, cols: int = 9, w: int = 240) -> Path:
     return out
 
 
-def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
+def motion_pairs(mid: str, wk: dict, stage: str, dst: Path, slug: str = DOOR) -> None:
     """Every kind of part that works (one of each: 'cab door', not its four sides), shut and at the end of its travel from the same camera
     (tools/motion_pairs.mjs), cut out of the walk film's picture half way through its motion -> motion_pairs.jpg"""
     import re
@@ -243,12 +251,12 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
             if kind not in best or area > best[kind][0]:
                 turn = degs.get(r["what"], 0)   # what turns full circles ends where it began: shown 30 degrees round
                 best[kind] = (area, {"name": r["what"], "t": round(sum(r["t"]) / 2, 3), **({"to": 30 / turn} if turn >= 350 else {})})
-    qc = WS / "qc" / DOOR / part / f"{stage}_pairs"
+    qc = WS / "qc" / slug / part / f"{stage}_pairs"
     shutil.rmtree(qc, ignore_errors=True)
     qc.mkdir(parents=True)
     (qc / "jobs.json").write_text(json.dumps([j for _, j in best.values()]), encoding="utf-8")
     rel = qc.relative_to(WS).as_posix()
-    rc, out = run("node", "../ours/tools/motion_pairs.mjs", f"episodes/{DOOR}/index.html", "--q", f"s=1&nocap=1&part={part}", "--jobs", f"{rel}/jobs.json", "--dir", rel, timeout=7200)
+    rc, out = run("node", "../ours/tools/motion_pairs.mjs", f"episodes/{slug}/index.html", "--q", f"s=1&nocap=1&part={part}", "--jobs", f"{rel}/jobs.json", "--dir", rel, timeout=7200)
     if rc:
         raise SystemExit(out)
     w, h, cols, per = 200, 236, 4, 24
@@ -270,15 +278,15 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
         sheet.save(dst / f"{pre}motion_pairs{n // per + 1 if len(pairs) > per else ''}.jpg", quality=88)
 
 
-def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pre: str = "") -> tuple[bool, dict | None, list[str]]:
+def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pre: str = "", slug: str = DOOR) -> tuple[bool, dict | None, list[str]]:
     """One film of the door test at one stage: stagecheck, then its pictures into dst (names prefixed with pre). -> (stagecheck passed, the rendered film's facts, files)"""
     from PIL import Image
 
-    page, qc = f"episodes/{DOOR}/index.html", WS / "qc" / DOOR / part / stage
+    page, qc = f"episodes/{slug}/index.html", WS / "qc" / slug / part / stage
     shutil.rmtree(qc, ignore_errors=True)
     qc.mkdir(parents=True)
     rel, long_ = qc.relative_to(WS).as_posix(), seconds > 12
-    rc, log = run("node", "../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&part={part}", "--json", f"{rel}/stagecheck.json", timeout=7200)
+    rc, log = run("node", "../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&part={part}" + ("" if slug == DOOR else "&place=1"), "--json", f"{rel}/stagecheck.json", timeout=7200)
     sc_ok, film, per = rc == 0 and "STAGECHECK: pass" in log, None, 36 if long_ else 18
     (dst / f"{pre}stagecheck.log").write_text(log[-4000:], encoding="utf-8")
     if not sc_ok:
@@ -341,29 +349,40 @@ def ends(mid: str, stage: str, dst: Path) -> None:
         sheet.save(dst / f"{pre}ends{n}.jpg", quality=90)
 
 
+def spread(secs: float, n: int) -> str:
+    """n stills evenly over a film: nobody picks the good moments."""
+    return ",".join(f"{(i + .5) * secs / n:.2f}" for i in range(n))
+
+
 def door(mid: str, stage: str) -> int:
     """One stage of the door-open test (MODEL_STANDARD.md section 7): rough = half-size stills, mid = full-size stills and a strip every half second,
     final = the rendered film (strips of it, and full frames). Every stage runs opencheck and walkcheck on the module and stagecheck on each film:
     the opening film, and for a model with rooms to walk through (director.WALK_PART) the film of its full-model walk."""
-    e, op, wk = entry(mid), opening(mid), walking(mid)
-    rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT)
-    if rc:
-        raise SystemExit(out)
+    e, reg = entry(mid), lib_film.registered(mid)
+    if not reg and mid not in DOOR_STILLS:
+        raise SystemExit(f"{mid} has no test film: " + "; ".join(lib_film.problems(e)))
+    op, wk, slug = opening(mid), walking(mid), lib_film.SLUG if reg else DOOR
+    if reg:
+        lib_film.episode([e])
+    else:
+        rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT)
+        if rc:
+            raise SystemExit(out)
     dst = proof(mid) / "door" / stage
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
     ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "walkcheck": wk["ok"]}
     secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
-    motion_pairs(mid, wk, stage, dst)
-    if mid in ENDS:
+    motion_pairs(mid, wk, stage, dst, slug)
+    if mid in ENDS or reg and reg["film"].get("ends"):
         ends(mid, stage, dst)
-    ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
-    ev["holds"] = json.loads((WS / "qc" / DOOR / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
+    stills = DOOR_STILLS[mid] if not reg else spread(secs, WALK_STILLS if secs > 12 else 9)
+    ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, stills, dst, CLIMB_SECONDS if two else secs, slug=slug)
+    ev["holds"] = json.loads((WS / "qc" / slug / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
     if film:
         ev["film"] = film
     if two:
-        stills = ",".join(f"{(i + .5) * secs / WALK_STILLS:.2f}" for i in range(WALK_STILLS))
-        ok2, film, ev["walk_files"] = film_stage(director.WALK_PART[mid], stage, stills, dst, secs, "walk_")
+        ok2, film, ev["walk_files"] = film_stage(director.WALK_PART[mid], stage, spread(secs, WALK_STILLS), dst, secs, "walk_")
         ok = ok and ok2
         if film:
             ev["walk_film"] = film
@@ -384,6 +403,8 @@ def hands(mid: str, modes: list[str]) -> int:
     bad = 0
     for mode in modes:
         climb = mode in CLIMB
+        if climb and director.DOOR_PART.get(mid) != "class40":
+            raise SystemExit(f"{mode}: only class40 has a climb film (tests/door_test/film.js)")
         slug = DOOR if climb else FIXTURE
         qs = f"part={director.DOOR_PART[mid]}&cam={CLIMB[mode]}" if climb else f"bad={mode}"
         rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT) if climb else run("bash", str(OURS / "tests" / "stage_fixture.sh"), mode, cwd=ROOT, timeout=3600)

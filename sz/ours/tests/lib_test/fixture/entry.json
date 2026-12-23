@@ -1,0 +1,6 @@
+{
+ "id": "lib_fixture",
+ "module": "sz/ours/tests/lib_test/fixture/lib_fixture.js",
+ "tags": { "kind": "cupboard", "power": "none", "era": [1900, 2000], "region": "any", "scale": 1.0 },
+ "film": { "set": "kitchen", "at": [2.7, 0.74, 1.08], "yaw": 180, "beside": { "pack": [["money_bag", "0,2"]], "ours": ["t0.00"] } }
+}
