@@ -1,0 +1,29 @@
+{
+ "id": "corner_grocery",
+ "what": "American neighbourhood grocery of the 1930s: brick storefront with awning and recessed entry, sales floor, stock room (ours, real size)",
+ "module": "sz/ours/lib/en/props/corner_grocery.js",
+ "episode_path": "props/corner_grocery.js",
+ "demo": "m=props/corner_grocery",
+ "tags": {
+  "kind": "grocery store",
+  "power": "none",
+  "era": [
+   1930,
+   1942
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "one-storey brick neighbourhood grocery, counter service",
+ "copy_for": "sz/ours/lib/en/props/corner_grocery.js",
+ "replaces": [
+  "grocery_inside",
+  "grocery_front"
+ ],
+ "target_m": null,
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/corner_grocery/",
+ "glb": null,
+ "facts": "See proof/corner_grocery/rounds.md: about 600 sq ft sales floor and counter service (Effting Grocery nomination), 16 ft parapet, recessed entry, mid-1930s refrigerator (Grant Street Grocery nomination), bulkheads, transoms and movable awnings (NPS Preservation Brief 11). [A] plan, ceiling, fittings, all travels."
+}
