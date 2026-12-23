@@ -14,7 +14,6 @@ import cast_round
 
 from pipeline import brain, freellm
 
-
 KEYS = "// keys = [{ t: 0, rest: a, yaw: 0 }, { t: 1.1, hand: [a, side] }, { t: 4.0, rest: b, yaw: 0 }];\n"
 TIMES = [1.1, 2.1, 3.1, 3.7]
 
