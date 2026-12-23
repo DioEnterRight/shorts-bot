@@ -1,6 +1,7 @@
 """Local, deterministic Foley auditions. No generation service or account required.
 
 python tools/sounds/synthesize.py "relay click" --out D:/auditions
+physics() builds a sound from a scene event instead; tools/sounds/generate.py --scene judges and caches it.
 """
 import argparse
 import hashlib
@@ -213,7 +214,7 @@ def _space(x, distance, room, rng):
 def impact(material="wood", size=.1, speed=1.5, distance=1.5, on="wood", shape="block", seconds=None, bounces=None, held=0., room=.35,
            repeat=1, gap=.5, seed=0):
     """Something of this material and size (its longest side) hits a surface at this speed, and bounces as its material does.
-    repeat and gap make knocks or steps; held is extra damping per second, for a thing in a hand."""
+    repeat and gap make knocks; held is extra damping per second, for a thing in a hand."""
     rng = np.random.default_rng(seed)
     e = np.sqrt(MATERIALS[material][4] * MATERIALS[on][4]) * rng.uniform(.9, 1.1)
     count = bounces if bounces is not None else int(rng.integers(1, 4)) if e > .3 else 0
@@ -259,35 +260,6 @@ def shatter(material="glass", size=.12, speed=4., distance=1.5, on="stone", seco
     return _space(out, distance, room, rng)
 
 
-def pour(height=.09, radius=.033, seconds=2.5, distance=.6, room=.25, seed=0):
-    """Liquid into a glass: Minnaert bubbles and a stream, heard through the air left in the glass. That column gets shorter, so the pitch climbs."""
-    rng = np.random.default_rng(seed)
-    n = round(seconds * SR)
-    t = np.arange(n) / SR
-    x = .16 * sosfilt(butter(1, (500, 9000), btype="bandpass", fs=SR, output="sos"), rng.standard_normal(n))
-    for at in np.sort(rng.uniform(0, seconds, int(420 * seconds))):
-        r = np.clip(rng.lognormal(np.log(1.5), .5), .35, 6)  # bubble radius in mm
-        f = 3260 / r
-        i = round(at * SR)
-        m = min(n - i, round(.045 * SR))
-        s = t[:m]
-        x[i:i + m] += .12 * r ** .8 * np.sin(2 * np.pi * f * s * (1 + 1.3 * s)) * np.exp(-s * (.13 * f + .0072 * f ** 1.5 / 10))
-    size, hop = 2048, 512
-    window = np.sin(np.pi * (np.arange(size) + .5) / size)
-    padded, y = np.pad(x, size), np.zeros(n + 3 * size)
-    f = np.fft.rfftfreq(size, 1 / SR)
-    for i in range(0, n + size, hop):
-        level = np.clip((i - size) / n, 0, 1) * .85  # how full
-        column = height * (1 - level) + .61 * radius
-        gain = np.full(len(f), .22)
-        for k in (1, 3, 5):
-            ring = k * AIR / (4 * column)
-            gain += 2.4 / k / (1 + ((f - ring) / (.035 * ring + 40)) ** 2)
-        y[i:i + size] += np.fft.irfft(np.fft.rfft(padded[i:i + size] * window) * gain) * window
-    y = y[size:size + n] * np.minimum(1, t / .05) * np.minimum(1, (seconds - t) / .12)
-    return _space(y, distance, room, rng)
-
-
 def whistle(seconds=2.2, pitch=2900., distance=2., room=.45, seed=0):
     """A pressure cooker lets go: a steam jet past the weight. Pressure sets both the hiss and the pitch, and the weight rattles."""
     rng = np.random.default_rng(seed)
@@ -324,7 +296,8 @@ def horn(seconds=1.1, pitch=415., beeps=2, distance=6., room=.3, seed=0):
     return _space(out, distance, room, rng)
 
 
-PHYSICS = {"impact": impact, "shatter": shatter, "pour": pour, "whistle": whistle, "horn": horn}
+# Only what passed the judge stays (23 December 2026). Footsteps and poured liquid failed it twice and were taken out.
+PHYSICS = {"impact": impact, "shatter": shatter, "whistle": whistle, "horn": horn}
 
 
 def physics(event, seed=0):

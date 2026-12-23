@@ -173,12 +173,6 @@ def test_physics_follows_the_scene():
     assert late(bell) > 100 * late(knock)  # brass rings, wood does not
 
 
-def test_pouring_climbs_in_pitch_as_the_glass_fills():
-    x = foley.physics(dict(type="pour", seconds=3.), 1)
-    third = len(x) // 3
-    assert centroid(x[2 * third:]) > centroid(x[:third])
-
-
 def test_physics_refuses_nonsense():
     for bad in (dict(type="laser"), dict(material="jelly"), dict(on="lava"), dict(size=0), dict(size=9), dict(speed=-1), dict(distance=float("nan")),
                 dict(type="shatter", material="cloth")):
