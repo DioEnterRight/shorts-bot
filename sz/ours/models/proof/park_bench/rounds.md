@@ -1,0 +1,11 @@
+# park_bench: rounds
+
+## Brief
+- Story use: replaces blend/bench_wood (reel_dutch_square, reel_harbour) and blend/bench_green (reel_rail_yard); the colour is a setting.
+- Type: Paris Davioud bench, single-sided, 1860s on. It is a Paris bench: in a Dutch square or a rail yard it is a stand-in for the period, not a local type.
+- Real sizes: 2000 x 615 mm, seat 430, back 980; slats 135 x 35 (two, seat) and 135 x 45 (back). Old kit model: 1.8 x 0.94 x 0.59.
+- Sources: urban-services.fr Davioud "simple" sheet (read), fr.wikipedia.org/wiki/Banc_Davioud (read). Slat sizes: search summary of the supplier.
+- [A]: casting curves (drawn by hand, no drawing traced) and thickness, side positions, feet, paint colours. The arms of Paris are left out.
+- Moves: nothing (the seat does not fold).
+- Rig fit: seat .43 m; the pack sit() pose puts the knee at about .415 m.
+- Closest pack module: none is a park bench (props/coach.js has plain coach benches). model_lib.py beside not run (no entry for new ids).
