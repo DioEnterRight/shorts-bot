@@ -1597,6 +1597,12 @@
       "video_id": "iT9sJy9GWrw",
       "local_id": "20261223-155500-en-the-goldsmith-who-lent-your",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T16:46:23+00:00",
+      "video_id": "2Go0ma4B8P8",
+      "local_id": "20261223-172320-en-free-shipping-thresholds",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2587,6 +2593,10 @@
     {
       "ts": "2026-12-23T14:08:20+00:00",
       "local_id": "20261223-155500-en-the-goldsmith-who-lent-your"
+    },
+    {
+      "ts": "2026-12-23T16:46:23+00:00",
+      "local_id": "20261223-172320-en-free-shipping-thresholds"
     }
   ],
   "attempts": [
@@ -3824,6 +3834,11 @@
       "ts": "2026-12-23T14:08:20+00:00",
       "local_id": "20261223-155500-en-the-goldsmith-who-lent-your",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T16:46:23+00:00",
+      "local_id": "20261223-172320-en-free-shipping-thresholds",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4118,5 +4133,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T16:31:56+00:00"
+  "last_reconcile": "2026-12-23T16:46:23+00:00"
 }
