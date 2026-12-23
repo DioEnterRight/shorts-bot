@@ -38,6 +38,8 @@ TAKES = 4
 CUT = .1354966014623642  # sound_judge.calibrate() on the 50 listened pairs of 18 December 2026. Not a knob.
 CHUNK = 16 * 1024**2
 
+# The LICENSE at tag v0.9.9 and in the release file is the standard Apache-2.0 text under a ShugoAI copyright notice (that notice is
+# why GitHub shows no licence). Bundled parts: ggml, cJSON, cpp-httplib, libyaml, utf8proc MIT, lz4 BSD-2, sentencepiece Apache-2.0.
 RELEASE = "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/"
 ENGINE = dict(name="audio.cpp", version="v0.9.9", license="Apache-2.0", url="https://github.com/0xShug0/audio.cpp")
 BUILDS = {  # one small native program runs both models; no PyTorch
