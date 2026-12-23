@@ -157,8 +157,11 @@ def _ring(modes, pulse, n):
     f, a, tau = modes
     t = np.arange(n) / SR
     out = np.zeros(n)
+    loud = .004 * max(a, default=0)
     for hz, amp, decay in zip(f, a, tau):
-        m = min(n, int(decay * 9 * SR) + 1)
+        if amp < loud:
+            continue
+        m = min(n, int(decay * 7 * SR) + 1)
         out[:m] += amp * np.sin(2 * np.pi * hz * t[:m]) * np.exp(-t[:m] / decay)
     return fftconvolve(out, pulse)[:n]
 
@@ -177,9 +180,10 @@ def _strike(material, size, speed, on, shape, seconds, rng, held=0.):
         f, a, d = _modes(material, size, thick, shape, rng)
         out += _ring((f, a, 1 / (1 / d + held)), pulse, n)
     s_size, s_thick = SURFACES[on]
-    f, a, d = _modes(on, s_size, s_thick, "plate", rng)
     give = min(1., mass / (mass + MATERIALS[on][1] * s_size ** 2 * s_thick * .05))
-    out += 1.6 * give * _ring((f, a, 1 / (1 / d + 45)), pulse, n)  # a floor or table is held along its edges
+    if give > .003:  # a shard does not make a floor ring
+        f, a, d = _modes(on, s_size, s_thick, "plate", rng)
+        out += 1.6 * give * _ring((f, a, 1 / (1 / d + 45)), pulse, n)  # a floor or table is held along its edges
     # The sudden stop pushes air directly; for small hard things this click is most of the sound.
     click = np.gradient(np.r_[0, pulse, 0]) * w * .25
     out[:min(n, len(click))] += click[:n]
