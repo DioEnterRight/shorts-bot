@@ -20,11 +20,12 @@ UNITS = {
     "commons-pdsounds-1": ["PDsounds.org"],
     "commons-nature-1": ["Sound effects", "Sounds of nature", "Sounds of rivers and streams", "Sounds of thunder",
                          "Sounds of rain", "Sounds of rail transport", "Sounds of bells", "Sounds of water",
-                         "Sounds of road transport", "Sounds of wind", "Sounds of doors", "Sounds of footsteps"],
+                         "Sounds of road transport", "Sounds of wind", "Sounds of doors", "Sounds of footsteps", "Audio files of sound effects",
+                         "Audio files of waterfalls"],
     "commons-tools-1": ["National Institute for Occupational Safety and Health sound recordings"],
 }
 OUT = re.compile(r"audio files of (music|speech|songs)|spoken|pronunciation|lingua libre|national anthem|disputed|"
-                 r"missing|deletion|breastfe", re.I)
+                 r"(missing|no|without) (source|permission|licen[cs]e|author)|deletion|breastfe", re.I)
 MIME = {"audio/wav": ".wav", "audio/x-wav": ".wav", "audio/x-flac": ".flac", "audio/flac": ".flac",
         "audio/mpeg": ".mp3", "application/ogg": ".ogg", "audio/ogg": ".ogg"}
 
@@ -61,7 +62,8 @@ def licence(meta):
     categories = says.get("Categories", "").split("|")
     if any(OUT.search(c) for c in categories):
         raise Refused("music, speech or disputed file")
-    if says.get("License") == "cc0":
+    if says.get("License") == "cc0" or says.get("License", "").startswith("cc-by-"):
+        # spdx() refuses the share-alike, non-commercial and no-derivatives versions.
         return spdx(says.get("LicenseUrl")), says["LicenseUrl"]
     if says.get("License") == "pd":
         for c in categories:
@@ -110,10 +112,10 @@ class Source:
                 if key in seen or key in done or (self.only and key not in self.only) or not page.get("imageinfo"):
                     continue
                 seen.add(key)
+                if page["imageinfo"][0]["mime"] not in MIME:
+                    continue  # Photos, videos and MIDI files sit in the same categories.
                 try:
                     entry, info = row(page)
-                    if info["mime"] not in MIME:
-                        raise Refused("format not kept: " + info["mime"])
                     if info["size"] > 190_000_000:
                         raise Refused("larger than a pack")
                 except Refused as exc:
