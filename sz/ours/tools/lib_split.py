@@ -3,6 +3,7 @@
 
     python sz/ours/tools/lib_split.py plan     list, sort and trace every item -> sz/ours/lib/SPLIT_PLAN.json and .md
     python sz/ours/tools/lib_split.py apply    git mv the files, rewrite the references, write lib/en|hi/INDEX.json
+    python sz/ours/tools/lib_split.py sync     after the split: put every module saved in sz/ours/models/INDEX.json into its own library's table
     (--root <dir> works on another checkout)
 
 What moves: only files sz/ours owns (props -> lib/en/props, cast with its proofs -> lib/hi/cast; a Hindi prop -> lib/hi/props).
@@ -27,7 +28,12 @@ PLACE_KINDS = {"railway depot", "town", "laboratory", "war room"}
 TERRAIN_SETS = ("alpine", "desert", "hill", "polder")
 # Indian objects of the kit's thing kinds (the catalog gives them no region tag)
 INDIAN_THINGS = set("almirah auto_rickshaw chai_glass charpai garland kadhai matka pooja_shelf rangoli sweets_counter tandoor tempo thela".split())
-OWN_PLAN = ("sz/ours/lib/SPLIT_PLAN", "sz/ours/lib/en/INDEX.json", "sz/ours/lib/hi/INDEX.json", "sz/ours/tools/lib_split.py", "tests/test_lib_split.py")
+# Indian colour variants of things that are not Indian by themselves
+INDIAN_VARIANTS = {f"blend/{v}" for v in ("bell__temple", "calendar__god", "cash__rupee", "clothesline__saree", "money_bag__rupee")}
+# what counts towards parity: helper files and the parts of a bigger pack set do not, nor do old things that are only a checklist
+PARTS = {"ours-helper", "pack-part"}
+COUNTED = {"ready", "to rebuild"}
+OWN_PLAN = ("sz/ours/lib/rebuild_decisions.json", "sz/ours/lib/SPLIT_PLAN", "sz/ours/lib/en/INDEX.json", "sz/ours/lib/hi/INDEX.json", "sz/ours/tools/lib_split.py", "tests/test_lib_split.py")
 # never rewritten: other people's files, files under another writer, state, data, evidence and history
 PROTECTED = re.compile(r"^(sz/pack/|data/|pipeline/director\.py|sz/ours/tools/sz_rules\.py|sz/ours/MISTAKES\.md|(STATE_NOW|LEDGER|HANDOFF|MEMORY|INSTRUCTIONS)\.md)|/proof/")
 # files whose literal "sz/ours/props|cast" paths are rewritten
@@ -42,6 +48,8 @@ COMPOSED = (
     ("sz/ours/tools/cast_lint.mjs", "join(OURS, 'cast'", "join(OURS, 'lib', 'hi', 'cast'"),
     ("sz/ours/tools/add-ours.mjs", "for (const dir of ['lib', 'props', 'cast']) { const src = path.join(OURS, dir);",
      "for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast']]) { const src = path.join(OURS, from);"),
+    (f"{KIT}/brains/free-en/SKILL.md", "models/INDEX.json", "lib/en/INDEX.json"),  # each skill reads only its own library
+    (f"{KIT}/brains/free-hi/SKILL.md", "models/INDEX.json", "lib/hi/INDEX.json"),
 )
 CODE = (".py", ".mjs", ".js", ".ts", ".tsx", ".sh", ".yml", ".yaml")
 OLD_PATH = re.compile(r"sz/ours/(props|cast)(?![\w-])")
@@ -69,6 +77,11 @@ def rest(indian: str) -> tuple[str, str]:
     return ("hi", indian) if indian else ("en", "no Indian marker: the rest")
 
 
+def saved(root: Path, e: dict) -> bool:
+    """A pack module is ready as shipped; ours once `model_lib.py save` wrote its GLB (refused without the director's pass)."""
+    return str(e.get("module", "")).startswith("sz/pack/") or bool(e.get("glb") and (root / str(e["glb"])).is_file())
+
+
 def ours_items(root: Path, files: list[str]) -> list[dict]:
     """The model table and the files of sz/ours/props and sz/ours/cast."""
     out, lang_of = [], {}
@@ -78,7 +91,8 @@ def ours_items(root: Path, files: list[str]) -> list[dict]:
         kind = "terrain" if what in TERRAIN_KINDS else "places" if what in PLACE_KINDS else "props" if e.get("held") else "models"
         lang, why = ("hi", f"region {region}") if region.lower() == "india" else ("en", f"region {region}: the rest") if region else ("unsure", "no region tag")
         mod = e.get("module", "")
-        out.append(item(kind, "pack" if mod.startswith("sz/pack/") else "ours", e["id"], mod, lang, why))
+        out.append({**item(kind, "pack" if mod.startswith("sz/pack/") else "ours", e["id"], mod, lang, why), "tags": t, "saved": saved(root, e),
+                    **({"replaces": e["replaces"]} if e.get("replaces") else {})})
         lang_of[mod] = lang
     props = [f for f in files if f.startswith("sz/ours/props/")]
     spread = True
@@ -102,15 +116,20 @@ def ours_items(root: Path, files: list[str]) -> list[dict]:
     return out
 
 
-def pack_items(files: list[str], listed: set) -> list[dict]:
-    """SZ pack sets and costumes the model table does not list (referenced only)."""
-    out = []
+def pack_items(root: Path, files: list[str], listed: set, names: set) -> list[dict]:
+    """SZ pack sets and costumes the model table does not list (referenced only). A set file another set builds from is a part of it, not a place."""
+    out, part = [], set()
+    for f in files:
+        if f.startswith(f"{PACK}/sets/") and f.endswith(".js") and not f.endswith("_demo.js"):
+            text = (root / f).read_text(encoding="utf-8", errors="ignore")
+            part |= set(re.findall(r"""(?:from\s*|import\(\s*)['"]\./([A-Za-z0-9_]+)\.js""", text)) - {Path(f).stem}
     for f in files:
         stem = Path(f).stem
-        if not f.endswith(".js") or stem.endswith(("_demo", "_layout", "_kit")) or f in listed:
+        if not f.endswith(".js") or stem.endswith(("_demo", "_layout", "_kit")) or f in listed or stem in names:
             continue
         if f.startswith(f"{PACK}/sets/"):
-            out.append(item("terrain" if stem.startswith(TERRAIN_SETS) else "places", "pack", stem, f, "en", "SZ pack (English library)"))
+            source, why = ("pack-part", "a part another pack set builds in") if stem in part else ("pack", "SZ pack (English library)")
+            out.append(item("terrain" if stem.startswith(TERRAIN_SETS) else "places", source, stem, f, "en", why))
         elif f.startswith(f"{PACK}/cast/") and stem.startswith("costumes"):
             out.append(item("cast", "pack", stem, f, "en", "SZ pack (English library)"))
     return out
@@ -123,7 +142,8 @@ def kit_items(root: Path, files: list[str]) -> list[dict]:
         for m in read(root, f, []):
             fam = m.get("family", "")
             lang, why = rest("India catalog" if fam == "india" or m["name"].startswith("blend/in_") else
-                             "tagged india" if "india" in m.get("tags", []) else f"Indian object: {m['thing']}" if m.get("thing") in INDIAN_THINGS else "")
+                             "tagged india" if "india" in m.get("tags", []) else f"Indian object: {m['thing']}" if m.get("thing") in INDIAN_THINGS else
+                             "Indian variant" if m["name"] in INDIAN_VARIANTS else "")
             kind = "terrain" if fam == "nature" else "props" if fam in ("things", "street") else "models"
             seen.add(m["name"])
             out.append({**item(kind, "kit-blender", m["name"], f"{KIT}/code/public/models/{m.get('file', '')}", lang, why),
@@ -175,8 +195,12 @@ def count_uses(root: Path, files: list[str], items: list[dict]) -> None:
         i["uses"] = max(names[i["name"]] - own, 0) + (things.get(i.get("thing", ""), 0) if i["source"] == "kit-blender" else 0)
 
 
-def decide(items: list[dict]) -> None:
-    """Rebuild or drop for every non-Indian old model, prop, place and terrain of the owner's kit."""
+def decide(items: list[dict], decisions: dict) -> None:
+    """Rebuild or drop for every non-Indian old model, prop, place and terrain of the owner's kit. `decisions` ({name: reason}, from
+    rebuild_decisions.json) drops what the SZ pack already has. Status: ready | to rebuild | dropped | checklist (old Indian: 1g4 builds new, ports nothing)."""
+    for i in items:
+        old = i["kind"] != "cast" and (i["source"].startswith("kit-") or i["source"] == "made")
+        i["status"] = "checklist" if old and i["lang"] == "hi" else "ready" if i.pop("saved", True) else "to rebuild"
     base = {}  # the colour variant of each thing that is rebuilt: the most used, else the first
     for i in items:
         if i.get("variant") and (i["thing"] not in base or i["uses"] > base[i["thing"]]["uses"]):
@@ -186,10 +210,13 @@ def decide(items: list[dict]) -> None:
             continue
         if i.get("variant") and base[i["thing"]] is not i:
             i["action"], i["reason"] = "drop", f"colour variant of {base[i['thing']]['name']}: one rebuild takes the colour as a setting"
+        elif i["name"] in decisions:
+            i["action"], i["reason"] = "drop", decisions[i["name"]]
         elif i["uses"]:
             i["action"], i["reason"] = "rebuild", f"scripts name it {i['uses']}x; to MODEL_STANDARD, never used as-is"
         else:
             i["action"], i["reason"] = "drop", "no recorded use (proxy count); build it new if a script needs it"
+        i["status"] = "to rebuild" if i["action"] == "rebuild" else "dropped"
 
 
 def references(root: Path, files: list[str], moves: list[dict]) -> list[dict]:
@@ -228,13 +255,13 @@ def references(root: Path, files: list[str], moves: list[dict]) -> list[dict]:
 def build_plan(root: Path = ROOT) -> dict:
     files = tracked(root)
     items = ours_items(root, files)
-    items += pack_items(files, {i["path"] for i in items}) + kit_items(root, files)
+    items += pack_items(root, files, {i["path"] for i in items}, {i["name"] for i in items}) + kit_items(root, files)
     over = read(root, "sz/ours/lib/split_overrides.json") or {}
     for i in items:
         if i["id"] in over:
             i["lang"], i["why"] = over[i["id"]]["lang"], "override: " + over[i["id"]]["reason"]
     count_uses(root, files, items)
-    decide(items)
+    decide(items, read(root, "sz/ours/lib/rebuild_decisions.json") or {})
     lang_of = {i["path"]: i["lang"] for i in items if i["source"].startswith("ours")}
     moves = []
     for f in files:
@@ -252,9 +279,12 @@ def build_plan(root: Path = ROOT) -> dict:
 
 
 def parity(items: list[dict]) -> dict:
-    rows = {k: {lang: sum(1 for i in items if i["kind"] == k and i["lang"] == lang and i["source"] != "ours-helper") for lang in ("en", "hi")} for k in KINDS}
-    for r in rows.values():
-        r["gap"] = r["en"] - r["hi"]
+    """Per kind: the English count to match (ready + to rebuild), how much of it is ready, the Hindi count (ready only) and the gap."""
+    rows = {}
+    for k in KINDS:
+        n = {lang: [i["status"] for i in items if i["kind"] == k and i["lang"] == lang and i["source"] not in PARTS and i["status"] in COUNTED] for lang in ("en", "hi")}
+        rows[k] = {"en": len(n["en"]), "en_ready": n["en"].count("ready"), "hi": n["hi"].count("ready")}
+        rows[k]["gap"] = rows[k]["en"] - rows[k]["hi"]
     return rows
 
 
@@ -270,8 +300,8 @@ def markdown(plan: dict) -> str:
     out = ["# Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)", "",
            f"Planned at {plan['head'][:8]}; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.",
            "sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit and SZ pack files are listed by reference, never moved.", "",
-           "| kind | en | hi | gap |", "|---|---|---|---|"]
-    out += [f"| {k} | {r['en']} | {r['hi']} | {r['gap']} |" for k, r in plan["parity"].items()]
+           "| kind | en (to match) | en ready | hi ready | gap |", "|---|---|---|---|---|",]
+    out += [f"| {k} | {r['en']} | {r['en_ready']} | {r['hi']} | {r['gap']} |" for k, r in plan["parity"].items()]
     out += ["", f"## Blocks `apply`: {len(plan['blocked'])}", *[f"- {b}" for b in plan["blocked"]], "", f"## Moves ({len(plan['moves'])} files)"]
     out += [f"- `{m['from']}` -> `{m['to']}`" for m in plan["moves"] if "/proof/" not in m["from"]]
     out += [f"- plus {sum('/proof/' in m['from'] for m in plan['moves'])} cast proof files, same rule", "", "## References", "", "| file | lines | what apply does |",
@@ -327,7 +357,7 @@ def apply_cmd(root: Path) -> int:
         (root / m["to"]).parent.mkdir(parents=True, exist_ok=True)
         git(root, "mv", m["from"], m["to"])
     moved = {m["from"]: m["to"] for m in plan["moves"]}
-    for rel in sorted({r["file"] for r in plan["references"] if r["how"] == "rewrite"}):
+    for rel in sorted({r["file"] for r in plan["references"] if r["how"] == "rewrite"} | {c[0] for c in COMPOSED if (root / c[0]).is_file()}):
         p = root / moved.get(rel, rel)
         text = p.read_bytes().decode("utf-8")  # bytes: line endings stay as they are
         for f, old, new in COMPOSED:
@@ -341,8 +371,9 @@ def apply_cmd(root: Path) -> int:
         p.write_bytes(text.encode("utf-8"))
     for lang in ("en", "hi"):
         entries = [{k: v for k, v in {**i, "path": moved.get(i["path"], i["path"])}.items() if k not in ("lang", "why", "variant")}
-                   for i in plan["items"] if i["lang"] == lang]
-        about = f"The {'Hindi' if lang == 'hi' else 'English'} library. Only this language's skill reads it."
+                   for i in plan["items"] if i["lang"] == lang and i["status"] != "dropped"]
+        about = (f"The {'Hindi' if lang == 'hi' else 'English'} library. Only this language's skill reads it. Use only status ready; to rebuild = old, not usable "
+                 "as it is; checklist = old, only a list of what to build new. Dropped things and their reasons: SPLIT_PLAN.md.")
         write(root / f"sz/ours/lib/{lang}/INDEX.json", json.dumps({"about": about, "entries": entries}, indent=1, ensure_ascii=False) + "\n")
         git(root, "add", f"sz/ours/lib/{lang}/INDEX.json")
     git(root, "add", "-u")
@@ -359,12 +390,34 @@ def apply_cmd(root: Path) -> int:
     return 0
 
 
+def sync_cmd(root: Path) -> int:
+    """New and changed modules of ours go into the table of the library they lie in; the old thing a rebuilt one replaces leaves it."""
+    tables = {lang: read(root, f"sz/ours/lib/{lang}/INDEX.json") for lang in ("en", "hi")}
+    if not all(tables.values()):
+        print("REFUSED: not split yet")
+        return 2
+    now = [i for i in ours_items(root, tracked(root)) if i["source"] == "ours"]
+    for lang, t in tables.items():
+        home = f"sz/ours/lib/{lang}/"
+        mine = [i for i in now if i["path"].startswith(home)]
+        wrong = [i["name"] for i in mine if i["lang"] != lang]
+        if wrong:
+            print(f"REFUSED: in lib/{lang} but tagged for the other library: {', '.join(wrong)}")
+            return 2
+        rows = {i["id"]: {**{k: v for k, v in i.items() if k not in ("lang", "why", "saved")}, "status": "ready" if i.get("saved", True) else "to rebuild"} for i in mine}
+        gone = {n for i in mine if i.get("saved") for n in i.get("replaces", [])}
+        t["entries"] = [rows.pop(e["id"], e) for e in t["entries"] if e["name"] not in gone or e["id"] in rows] + list(rows.values())
+        write(root / f"sz/ours/lib/{lang}/INDEX.json", json.dumps(t, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps(current_parity(root)))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("plan", "apply"))
+    ap.add_argument("cmd", choices=("plan", "apply", "sync"))
     ap.add_argument("--root", type=Path, default=ROOT)
     a = ap.parse_args(argv)
-    return (plan_cmd if a.cmd == "plan" else apply_cmd)(a.root.resolve())
+    return {"plan": plan_cmd, "apply": apply_cmd, "sync": sync_cmd}[a.cmd](a.root.resolve())
 
 
 if __name__ == "__main__":

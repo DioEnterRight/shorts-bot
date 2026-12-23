@@ -1,15 +1,15 @@
 # Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)
 
-Planned at 5f1ad5cb; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
+Planned at 347bf76f; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
 sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit and SZ pack files are listed by reference, never moved.
 
-| kind | en | hi | gap |
-|---|---|---|---|
-| models | 128 | 62 | 66 |
-| props | 600 | 41 | 559 |
-| cast | 72 | 53 | 19 |
-| places | 108 | 31 | 77 |
-| terrain | 68 | 0 | 68 |
+| kind | en (to match) | en ready | hi ready | gap |
+|---|---|---|---|---|
+| models | 47 | 26 | 0 | 47 |
+| props | 36 | 2 | 0 | 36 |
+| cast | 72 | 72 | 53 | 19 |
+| places | 35 | 30 | 0 | 35 |
+| terrain | 10 | 9 | 0 | 10 |
 
 ## Blocks `apply`: 0
 
@@ -41,6 +41,8 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 
 | file | lines | what apply does |
 |---|---|---|
+| .claude/skills/animated-shorts-kit/brains/free-en/SKILL.md | 110 | rewrite |
+| .claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md | 110 | rewrite |
 | sz/ours/CHARACTER_STANDARD.md | 7 | rewrite |
 | sz/ours/CONTINUITY.md | 52 | kept: text/history |
 | sz/ours/MODEL_STANDARD.md | 3 | rewrite |
@@ -77,7 +79,7 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | tests/test_model_library.py | 132, 138 | kept: the test's own made-up tree |
 | 16 proof files | | protected: evidence, left as it is |
 
-## Old non-Indian models, props, places, terrain: 109 rebuild, 689 drop
+## Old non-Indian models, props, places, terrain: 60 rebuild, 733 drop
 "Uses" counts name mentions in plans, videos, places and episode files (a proxy: posted videos keep no plan).
 
 ### Rebuild, most used first
@@ -85,88 +87,41 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | item | kind | source | uses |
 |---|---|---|---|
 | blend/fence_barbed | props | kit-blender | 16 |
-| sea | places | kit-place | 13 |
-| blend/hill_forest_pine | terrain | kit-blender | 12 |
-| blend/treeline_pine | terrain | kit-blender | 12 |
-| blend/grass_tuft | terrain | kit-blender | 10 |
-| blend/house_dutch_brick | models | kit-blender | 10 |
-| blend/treeline_green | terrain | kit-blender | 10 |
-| blend/hill_forest_green | terrain | kit-blender | 8 |
-| blend/house_dutch_cream | models | kit-blender | 8 |
-| blend/hill_forest_snow | terrain | kit-blender | 6 |
-| blend/house_dutch_brown | models | kit-blender | 6 |
-| blend/lamp_post_green | props | kit-blender | 6 |
-| blend/pine_snow_mid | terrain | kit-blender | 6 |
-| blend/rail_track | props | kit-blender | 6 |
-| blend/telegraph_pole | props | kit-blender | 6 |
-| blend/tree_oak_green | terrain | kit-blender | 6 |
 | grocery_inside | places | kit-spot | 6 |
 | grocery_front | places | kit-spot | 5 |
 | blend/bench_wood | props | kit-blender | 4 |
-| blend/bush_snow | terrain | kit-blender | 4 |
-| blend/cloud_white | terrain | kit-blender | 4 |
 | blend/czech_hedgehog | models | kit-blender | 4 |
-| blend/fence_rail_wood | props | kit-blender | 4 |
-| blend/grass_dry | terrain | kit-blender | 4 |
-| blend/grass_flowers | terrain | kit-blender | 4 |
-| blend/hill_meadow | terrain | kit-blender | 4 |
-| blend/lamp_post_iron | props | kit-blender | 4 |
-| blend/pine_mid | terrain | kit-blender | 4 |
-| blend/pine_snow_small | terrain | kit-blender | 4 |
-| blend/pine_snow_tall | terrain | kit-blender | 4 |
-| blend/rock_snow | terrain | kit-blender | 4 |
-| blend/tree_oak_dark | terrain | kit-blender | 4 |
-| blend/treeline_snow | terrain | kit-blender | 4 |
 | workshop | places | kit-spot | 4 |
-| blend/tank_panzer_grey | models | kit-blender | 3 |
-| kitchen | places | kit-place | 3 |
 | bank | places | kit-spot | 3 |
-| street | places | kit-spot | 3 |
 | made/tin_sauce | props | made | 3 |
 | blend/barracks_grey | models | kit-blender | 2 |
 | blend/barracks_wood | models | kit-blender | 2 |
 | blend/bench_green | props | kit-blender | 2 |
-| blend/bike_basket | models | kit-blender | 2 |
-| blend/bike_black | models | kit-blender | 2 |
 | blend/boat_fishing_blue | models | kit-blender | 2 |
 | blend/boat_row_white | models | kit-blender | 2 |
 | blend/border_barrier_red | props | kit-blender | 2 |
 | blend/buoy_red | models | kit-blender | 2 |
 | blend/bus_red | models | kit-blender | 2 |
-| blend/bush_flowers | terrain | kit-blender | 2 |
-| blend/bush_green | terrain | kit-blender | 2 |
 | blend/cabin_log_snow_lit | models | kit-blender | 2 |
 | blend/capsule_vostok | models | kit-blender | 2 |
 | blend/car_hatch_red | models | kit-blender | 2 |
 | blend/coach_wood_red | models | kit-blender | 2 |
-| blend/crates__parcel | props | kit-blender | 2 |
 | blend/flag_czech | props | kit-blender | 2 |
 | blend/flag_tricolour_v | props | kit-blender | 2 |
 | blend/hangar_grey | models | kit-blender | 2 |
 | blend/heli_red_white | models | kit-blender | 2 |
-| blend/hill_forest_autumn | terrain | kit-blender | 2 |
-| blend/loco_440_teal | models | kit-blender | 2 |
 | blend/mailbox_red | props | kit-blender | 2 |
 | blend/mound_dirt | terrain | kit-blender | 2 |
-| blend/mound_snow | terrain | kit-blender | 2 |
 | blend/plane_biplane_green | models | kit-blender | 2 |
 | blend/plane_triplane_red | models | kit-blender | 2 |
 | blend/rail_signal | props | kit-blender | 2 |
-| blend/rock_grey | terrain | kit-blender | 2 |
-| blend/rock_pile | terrain | kit-blender | 2 |
 | blend/rocket_white_red | models | kit-blender | 2 |
 | blend/sentry_box_czech | models | kit-blender | 2 |
 | blend/shopping_cart__steel | props | kit-blender | 2 |
 | blend/station_wood_blue | models | kit-blender | 2 |
-| blend/tender_teal | models | kit-blender | 2 |
 | blend/town_hall_brick | models | kit-blender | 2 |
-| blend/tree_autumn_orange | terrain | kit-blender | 2 |
-| blend/tree_autumn_yellow | terrain | kit-blender | 2 |
-| blend/tree_birch | terrain | kit-blender | 2 |
-| blend/warship_grey | models | kit-blender | 2 |
 | blend/watchtower_wood | models | kit-blender | 2 |
 | graveyard/cross | props | kit-kaykit | 2 |
-| pirate/barrel | props | kit-kaykit | 2 |
 | made/auction_clock | props | made | 2 |
 | made/deer_head | props | made | 2 |
 | made/hook_wall | props | made | 2 |
@@ -174,11 +129,9 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | made/striped_scarf | props | made | 2 |
 | made/wall_clock_big | props | made | 2 |
 | blend/basket__fruit | props | kit-blender | 1 |
-| blend/money_bag__jute | props | kit-blender | 1 |
 | blend/pots__clay | props | kit-blender | 1 |
 | graveyard/crypt | props | kit-kaykit | 1 |
 | pirate/cannon | props | kit-kaykit | 1 |
-| office | places | kit-place | 1 |
 | pier | places | kit-place | 1 |
 | made/domino_broker | props | made | 1 |
 | made/domino_lender | props | made | 1 |
@@ -196,17 +149,17 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 
 ### Drop, by reason
 
-**kit-blender props (149): colour variant of another thing, which takes the colour as a setting**
+**kit-blender props (145): colour variant of another thing, which takes the colour as a setting**
 
-blend/shopping_cart__blue, blend/shopping_cart__red, blend/basket__flowers, blend/basket__veg, blend/money_bag__gold, blend/money_bag__rupee, blend/pots__brass, blend/pots__steel, blend/bank_card__black, blend/bank_card__gold, blend/banknote__blue, blend/banknote__pink, blend/bar_counter__neon, blend/barrel_oil__blue, blend/barrel_oil__green, blend/barrel_oil__rust, blend/bell__iron, blend/bell__temple, blend/blackboard__black, blend/blackboard__blue, blend/board__black, blend/board__green, blend/bolt__brass, blend/bolt__rust, blend/book__blue, blend/book__brown, blend/book__green, blend/bookshelf__white, blend/bricks__grey, blend/bricks__yellow, blend/bucket__blue, blend/bucket__red, blend/bucket__wood, blend/calendar__blue, blend/calendar__god, blend/cash__dollar, blend/cash__gold, blend/ceiling_fan__brown, blend/ceiling_fan__steel, blend/clock__gold, blend/clock__red, blend/clothesline__saree, blend/clothesline__white, blend/coffin__black, blend/coffin__pine, blend/coin__copper, blend/coin__silver, blend/crates__army, blend/crates__fruit, blend/crates__wood, blend/cubicle__beige, blend/cubicle__blue, blend/deposit_wall__brass, blend/deposit_wall__dark, blend/desk__dark, blend/desk__office, blend/diner_booth__mustard, blend/diner_booth__teal, blend/drum__blue, blend/drum__green, blend/drum__rust, blend/envelope__brown, blend/envelope__red, blend/file_stack__blue, blend/file_stack__red, blend/fridge__red, blend/fridge__steel, blend/fridge__white, blend/gas_stove__black, blend/gas_stove__glass, blend/gift_box__blue, blend/gift_box__gold, blend/gift_box__green, blend/hospital_bed__blue, blend/hospital_bed__green, blend/key__rust, blend/key__steel, blend/kitchen_counter__mint, blend/kitchen_counter__wood, blend/lamp__black, blend/lamp__green, blend/machine__blue, blend/machine__grey, blend/machine__orange, blend/maneki_neko__black, blend/maneki_neko__gold, blend/pachinko__blue, blend/pachinko__gold, blend/packet__blue, blend/packet__yellow, blend/padlock__red, blend/padlock__steel, blend/phone__gold, blend/phone__white, blend/pile__coal, blend/pile__flowers, blend/pile__scrap, blend/plastic_chair__blue, blend/plastic_chair__green, blend/plastic_chair__red, blend/platform_bench__steel, blend/platform_bench__wood, blend/press__green, blend/press__red, blend/rope__blue, blend/rope__red, blend/sacks__flour, blend/sacks__green, blend/sacks__white, blend/safe__black, blend/safe__red, blend/scale__black, blend/scale__steel, blend/school_bench__blue, blend/school_bench__green, blend/shelf__pantry, blend/shelf__steel, blend/sign__blue, blend/sign__green, blend/sign__red, blend/sofa__brown, blend/sofa__green, blend/sofa__red, blend/stall__blue, blend/stall__green, blend/stall__yellow, blend/steel_rack__lab, blend/steel_rack__shop, blend/table__dark, blend/table__light, blend/table__white, blend/tarp__green, blend/tarp__orange, blend/teller_counter__marble, blend/teller_counter__modern, blend/ticket__blue, blend/ticket__yellow, blend/truck__army, blend/truck__blue, blend/truck__red, blend/tv__grey, blend/tv__red, blend/vault_door__dark, blend/vault_door__gold, blend/vending_machine__blue, blend/water_tank__blue, blend/water_tank__white, blend/wheel__iron, blend/wheel__red
+blend/shopping_cart__blue, blend/shopping_cart__red, blend/basket__flowers, blend/basket__veg, blend/money_bag__gold, blend/pots__brass, blend/pots__steel, blend/bank_card__black, blend/bank_card__gold, blend/banknote__blue, blend/banknote__pink, blend/bar_counter__neon, blend/barrel_oil__blue, blend/barrel_oil__green, blend/barrel_oil__rust, blend/bell__iron, blend/blackboard__black, blend/blackboard__blue, blend/board__black, blend/board__green, blend/bolt__brass, blend/bolt__rust, blend/book__blue, blend/book__brown, blend/book__green, blend/bookshelf__white, blend/bricks__grey, blend/bricks__yellow, blend/bucket__blue, blend/bucket__red, blend/bucket__wood, blend/calendar__blue, blend/cash__dollar, blend/cash__gold, blend/ceiling_fan__brown, blend/ceiling_fan__steel, blend/clock__gold, blend/clock__red, blend/clothesline__white, blend/coffin__black, blend/coffin__pine, blend/coin__copper, blend/coin__silver, blend/crates__army, blend/crates__fruit, blend/crates__wood, blend/cubicle__beige, blend/cubicle__blue, blend/deposit_wall__brass, blend/deposit_wall__dark, blend/desk__dark, blend/desk__office, blend/diner_booth__mustard, blend/diner_booth__teal, blend/drum__blue, blend/drum__green, blend/drum__rust, blend/envelope__brown, blend/envelope__red, blend/file_stack__blue, blend/file_stack__red, blend/fridge__red, blend/fridge__steel, blend/fridge__white, blend/gas_stove__black, blend/gas_stove__glass, blend/gift_box__blue, blend/gift_box__gold, blend/gift_box__green, blend/hospital_bed__blue, blend/hospital_bed__green, blend/key__rust, blend/key__steel, blend/kitchen_counter__mint, blend/kitchen_counter__wood, blend/lamp__black, blend/lamp__green, blend/machine__blue, blend/machine__grey, blend/machine__orange, blend/maneki_neko__black, blend/maneki_neko__gold, blend/pachinko__blue, blend/pachinko__gold, blend/packet__blue, blend/packet__yellow, blend/padlock__red, blend/padlock__steel, blend/phone__gold, blend/phone__white, blend/pile__coal, blend/pile__flowers, blend/pile__scrap, blend/plastic_chair__blue, blend/plastic_chair__green, blend/plastic_chair__red, blend/platform_bench__steel, blend/platform_bench__wood, blend/press__green, blend/press__red, blend/rope__blue, blend/rope__red, blend/sacks__flour, blend/sacks__green, blend/sacks__white, blend/safe__black, blend/safe__red, blend/scale__black, blend/scale__steel, blend/school_bench__blue, blend/school_bench__green, blend/shelf__pantry, blend/shelf__steel, blend/sign__blue, blend/sign__green, blend/sign__red, blend/sofa__brown, blend/sofa__green, blend/sofa__red, blend/stall__blue, blend/stall__green, blend/stall__yellow, blend/steel_rack__lab, blend/steel_rack__shop, blend/table__dark, blend/table__light, blend/table__white, blend/tarp__green, blend/tarp__orange, blend/teller_counter__marble, blend/teller_counter__modern, blend/ticket__blue, blend/ticket__yellow, blend/truck__army, blend/truck__blue, blend/truck__red, blend/tv__grey, blend/tv__red, blend/vault_door__dark, blend/vault_door__gold, blend/vending_machine__blue, blend/water_tank__blue, blend/water_tank__white, blend/wheel__iron, blend/wheel__red
 
 **kit-blender models (45): no recorded use (proxy count); build it new if a script needs it**
 
 blend/boat_fishing_green, blend/boat_row_red, blend/bomber_silver, blend/buoy_yellow, blend/bus_blue, blend/cabin_log, blend/capsule_scorched, blend/car_hatch_teal, blend/car_police, blend/car_sedan_blue, blend/car_taxi_yellow, blend/car_vintage_red, blend/coach_night_lit, blend/coach_wood_green, blend/czech_hedgehog_gold, blend/field_gun_grey, blend/field_gun_olive, blend/hangar_green, blend/house_dutch_snow, blend/house_dutch_white_lit, blend/house_red_wood, blend/house_red_wood_snow, blend/house_yellow_wood, blend/loco_440_green, blend/loco_440_red, blend/loco_440_snow, blend/plane_biplane_blue, blend/plane_biplane_tan, blend/sentry_box_red, blend/shop_green_market, blend/shop_night_bar, blend/station_wood_red, blend/station_wood_snow, blend/supermarket_red, blend/tank_light_crate, blend/tank_t34_green, blend/tank_tiger_camo, blend/tender_green, blend/tender_red, blend/tender_snow, blend/town_hall_night, blend/van_white, blend/van_yellow, blend/warship_dark, blend/watchtower_lamp
 
-**kit-blender props (72): no recorded use (proxy count); build it new if a script needs it**
+**kit-blender props (71): no recorded use (proxy count); build it new if a script needs it**
 
-blend/bank_card__blue, blend/banknote__green, blend/bar_counter__wood, blend/barrel_oil__red, blend/bell__brass, blend/blackboard__green, blend/board__white, blend/bolt__iron, blend/book__red, blend/bookshelf__wood, blend/border_barrier_black, blend/bricks__red, blend/bucket__steel, blend/bunting_party, blend/calendar__red, blend/cash__rupee, blend/ceiling_fan__white, blend/clock__wood, blend/clothesline__colour, blend/coffin__dark, blend/coin__gold, blend/cubicle__grey, blend/deposit_wall__steel, blend/desk__wood, blend/diner_booth__red, blend/drum__red, blend/envelope__white, blend/fence_picket_white, blend/file_stack__office, blend/flag_tricolour_h, blend/fridge__retro_mint, blend/gas_stove__steel, blend/gift_box__red, blend/hospital_bed__white, blend/hydrant_red, blend/key__gold, blend/kitchen_counter__cream, blend/lamp__brass, blend/machine__green, blend/mailbox_blue, blend/maneki_neko__white, blend/pachinko__pink, blend/packet__red, blend/padlock__brass, blend/phone__black, blend/pile__grain, blend/plastic_chair__white, blend/platform_bench__green, blend/press__cast, blend/rail_track_snow, blend/rope__jute, blend/sacks__jute, blend/safe__green, blend/scale__brass, blend/school_bench__wood, blend/shelf__shop, blend/sign__yellow, blend/sofa__blue, blend/stall__red, blend/steel_rack__kitchen, blend/table__wood, blend/tarp__blue, blend/teller_counter__wood, blend/ticket__pink, blend/traffic_light_green, blend/traffic_light_red, blend/truck__orange, blend/tv__retro, blend/vault_door__steel, blend/vending_machine__red, blend/water_tank__black, blend/wheel__wood
+blend/bank_card__blue, blend/banknote__green, blend/bar_counter__wood, blend/barrel_oil__red, blend/bell__brass, blend/blackboard__green, blend/board__white, blend/bolt__iron, blend/book__red, blend/bookshelf__wood, blend/border_barrier_black, blend/bricks__red, blend/bucket__steel, blend/bunting_party, blend/calendar__red, blend/ceiling_fan__white, blend/clock__wood, blend/clothesline__colour, blend/coffin__dark, blend/coin__gold, blend/cubicle__grey, blend/deposit_wall__steel, blend/desk__wood, blend/diner_booth__red, blend/drum__red, blend/envelope__white, blend/fence_picket_white, blend/file_stack__office, blend/flag_tricolour_h, blend/fridge__retro_mint, blend/gas_stove__steel, blend/gift_box__red, blend/hospital_bed__white, blend/hydrant_red, blend/key__gold, blend/kitchen_counter__cream, blend/lamp__brass, blend/machine__green, blend/mailbox_blue, blend/maneki_neko__white, blend/pachinko__pink, blend/packet__red, blend/padlock__brass, blend/phone__black, blend/pile__grain, blend/plastic_chair__white, blend/platform_bench__green, blend/press__cast, blend/rail_track_snow, blend/rope__jute, blend/sacks__jute, blend/safe__green, blend/scale__brass, blend/school_bench__wood, blend/shelf__shop, blend/sign__yellow, blend/sofa__blue, blend/stall__red, blend/steel_rack__kitchen, blend/table__wood, blend/tarp__blue, blend/teller_counter__wood, blend/ticket__pink, blend/traffic_light_green, blend/traffic_light_red, blend/truck__orange, blend/tv__retro, blend/vault_door__steel, blend/vending_machine__red, blend/water_tank__black, blend/wheel__wood
 
 **kit-blender terrain (10): no recorded use (proxy count); build it new if a script needs it**
 
@@ -227,3 +180,111 @@ alley, bank_lobby, bank_office, bank_vault, bedroom, classroom, courtroom, diner
 **kit-spot places (22): no recorded use (proxy count); build it new if a script needs it**
 
 bakery, barber, books, cafe, cinema, department_store, diner, drugstore, five_and_dime, florist, hardware, hats_shop, insurance, jeweler, laundry, music_shop, newspaper, office_supply, radio_shop, shoe_shop, tailor, toy_shop
+
+**kit-blender terrain (1): the SZ pack has it: kit/foliage.js and kit/winter_trees.js (pine)**
+
+blend/pine_mid
+
+**kit-blender terrain (7): the SZ pack has it: kit/winter_trees.js (spruce, pine, bush, boulder, forest with three detail levels)**
+
+blend/hill_forest_snow, blend/pine_snow_mid, blend/bush_snow, blend/pine_snow_small, blend/pine_snow_tall, blend/rock_snow, blend/treeline_snow
+
+**kit-blender terrain (1): the SZ pack has it: kit/winter_trees.js and the groves of sets/steppe.js**
+
+blend/tree_birch
+
+**kit-blender models (2): the SZ pack has it: props/bicycle.js and props/road_vehicles.js bike()**
+
+blend/bike_basket, blend/bike_black
+
+**kit-blender models (1): the SZ pack has it: props/bismarck.js and props/fleet.js battleship()**
+
+blend/warship_grey
+
+**kit-blender props (1): the SZ pack has it: props/cellar_dress.js barrel(), crate()**
+
+blend/crates__parcel
+
+**kit-kaykit props (1): the SZ pack has it: props/cellar_dress.js barrel(), crate()**
+
+pirate/barrel
+
+**kit-blender models (2): the SZ pack has it: props/loco.js (4-4-0 with tender)**
+
+blend/loco_440_teal, blend/tender_teal
+
+**kit-blender props (1): the SZ pack has it: props/money_bag.js**
+
+blend/money_bag__jute
+
+**kit-blender models (1): the SZ pack has it: props/panzer4.js**
+
+blend/tank_panzer_grey
+
+**kit-blender props (1): the SZ pack has it: props/polder_buildings.js fence()**
+
+blend/fence_rail_wood
+
+**kit-blender terrain (2): the SZ pack has it: props/polder_buildings.js tree() and sets/town_foliage.js**
+
+blend/tree_oak_green, blend/tree_oak_dark
+
+**kit-blender props (1): the SZ pack has it: props/soviet_kit.js telegraphPole()**
+
+blend/telegraph_pole
+
+**kit-blender props (1): the SZ pack has it: props/train.js track()**
+
+blend/rail_track
+
+**kit-blender terrain (1): the SZ pack has it: props/winter_gear.js snowMound()**
+
+blend/mound_snow
+
+**kit-blender terrain (2): the SZ pack has it: sets/desert_cave_rock.js and kit/winter_trees.js boulder**
+
+blend/rock_grey, blend/rock_pile
+
+**kit-blender props (2): the SZ pack has it: sets/hill_dress.js and sets/news_street.js lamps**
+
+blend/lamp_post_green, blend/lamp_post_iron
+
+**kit-blender terrain (2): the SZ pack has it: sets/hill_dress.js and sets/town_foliage.js**
+
+blend/bush_flowers, blend/bush_green
+
+**kit-blender terrain (2): the SZ pack has it: sets/hill_line.js autumn option**
+
+blend/tree_autumn_orange, blend/tree_autumn_yellow
+
+**kit-blender terrain (3): the SZ pack has it: sets/hill_meadow.js (blades, poppy, cornflower, daisy) and sets/desert_flora.js (dry grass)**
+
+blend/grass_tuft, blend/grass_dry, blend/grass_flowers
+
+**kit-blender terrain (6): the SZ pack has it: sets/hill_valley.js + hill_line.js (forested hills and hedges to 3.5 km, seasons)**
+
+blend/hill_forest_pine, blend/treeline_pine, blend/treeline_green, blend/hill_forest_green, blend/hill_meadow, blend/hill_forest_autumn
+
+**kit-place places (1): the SZ pack has it: sets/kitchen.js**
+
+kitchen
+
+**kit-place places (1): the SZ pack has it: sets/sea.js**
+
+sea
+
+**kit-place places (1): the SZ pack has it: sets/town_office.js and props/office.js**
+
+office
+
+**kit-spot places (1): the SZ pack has it: sets/town_square.js and sets/news_street.js**
+
+street
+
+**kit-blender models (3): the SZ pack has it: sets/town_square.js facadeRun() (stepped, bell and neck gables with real openings)**
+
+blend/house_dutch_brick, blend/house_dutch_cream, blend/house_dutch_brown
+
+**kit-blender terrain (1): the SZ pack has it: world/skies.js (named skies)**
+
+blend/cloud_white
