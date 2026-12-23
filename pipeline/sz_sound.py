@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import look, sound_approved
+from . import look, sound_approved, sz_key
 from .common import ROOT, log
 from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, soften, texture, true_peak, voice_peak
 
@@ -36,7 +36,9 @@ WINDOW = 10             # a track rests for this many films
 KEEP = 30
 TAIL = 1.35             # the picture goes on this long after the last word
 STAGES = ("rough", "mid", "final")
+KEY_LOCK = False        # ringing effects tuned to the music's key, music cut away from the narrator's pitch (sz_key.py)
 
+EQUAL = .05             # two hits of a track whose measured power differs by no more are equally strong
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
     "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (14.5, 18.0), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
     "cues_per_s": .8, "cues_first_5s": 3, "align_ms": 30, "hole_s": 1.0, "hole_db": -12.0, "words_heard": {"en": .95, "hi": .9}, "clear_voice": (.83, .6), "bed_gap_s": .6,
@@ -282,8 +284,9 @@ def moments(tl: dict, script: dict, kw: int) -> dict:
     return {"key_word": kw, "downbeat_t": round(words[kw]["t0"], 3), "twist_hole": [round(h0, 3), round(max(h0 + 1.4, words[a]["t0"] + .9), 3)], "final_hit_t": round(words[-1]["t1"], 3)}
 
 
-def cut_part(m: dict, part: dict, mp: dict) -> dict:
-    """Where a track starts for one scene: a strong downbeat of a full section on the hook's key word (first scene) or on the cut (a later one); the last
+def cuts(m: dict, part: dict, mp: dict) -> list[dict]:
+    """The places where a track can start for one scene, the best first; the ones after it are as strong (key lock chooses among them).
+    Where a track starts for one scene: a strong downbeat of a full section on the hook's key word (first scene) or on the cut (a later one); the last
     scene is cut from its end, one of the track's own hits on the film's last word. Times are measured; the tempo is never changed."""
     full = lambda t: any(x <= t <= y for x, y in m["full"])
     power = lambda d: max((h["power"] for h in m["hits"] if abs(h["t"] - d) < .06), default=0)
@@ -293,13 +296,38 @@ def cut_part(m: dict, part: dict, mp: dict) -> dict:
         if not ends:
             raise ValueError(f"{m['file']}: no hit of its own {need:.0f} s or more into the track")
         last = max(ends, key=lambda h: (bool(h.get("final")), h["power"]))
-        return {"from": round(last["t"] - need, 3), "hit": round(last["t"], 3)}
+        same = [h for h in ends if h is not last and bool(h.get("final")) == bool(last.get("final")) and h["power"] >= last["power"] - EQUAL]
+        return [{"from": round(h["t"] - need, 3), "hit": round(h["t"], 3)} for h in [last, *same]]
     on = mp["downbeat_t"] if part["t0"] == 0 else part["t0"]
     good = [d for d in m["downbeats"] if d >= on - part["t0"] and d - on + part["t1"] <= m["seconds"] - .5]
     if not good:
         raise ValueError(f"{m['file']}: too short for a scene of {part['t1'] - part['t0']:.0f} s")
-    d = max(good[:40], key=lambda d: (full(d), power(d), -d))
-    return {"from": round(d - on + part["t0"], 3), "hit": round(d, 3)}
+    best = max(good[:40], key=lambda d: (full(d), power(d), -d))
+    same = [d for d in good[:40] if d != best and full(d) == full(best) and power(d) >= power(best) - EQUAL]
+    return [{"from": round(d - on + part["t0"], 3), "hit": round(d, 3)} for d in [best, *same]]
+
+
+def cut_part(m: dict, part: dict, mp: dict) -> dict:
+    return cuts(m, part, mp)[0]
+
+
+def free_voice(mp: dict, idx: dict, get, f0: float | None) -> dict:
+    """Key lock: of the equally strong cuts of each scene's own track, the one with the least music on the narrator's pitch and its next two harmonics."""
+    if not f0:
+        return mp
+    parts = []
+    for p in mp["parts"]:
+        m = next(m for m in idx["music"].values() if m["file"] == p["track"])
+        try:
+            rows = cuts(m, p, mp)
+        except ValueError:
+            rows = []
+        rows = [{"from": p["from"], "hit": p["hit"]}, *(c for c in rows if abs(c["hit"] - p["hit"]) > .01 and c["from"] >= 0)]
+        x = get(p["track"])
+        crowd = [sz_key.crowd(make_room(soften(x[int(c["from"] * SR): int((c["from"] + p["t1"] - p["t0"]) * SR)])), f0) for c in rows]
+        k = int(np.argmin(crowd))
+        parts.append(p | rows[k] | {"crowd_db": round(crowd[k], 1), "crowd_before_db": round(crowd[0], 1), "cuts": len(rows)})
+    return mp | {"parts": parts}
 
 
 def action_hit(words: list[dict], i: int) -> tuple[str, int] | None:
@@ -603,8 +631,9 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, 
     return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, digest
 
 
-def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB) -> dict:
-    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked."""
+def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB, key_lock: bool | None = None) -> dict:
+    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked.
+    key_lock (default KEY_LOCK) works on the final only: without music there is no key."""
     import soundfile as sf
 
     ep, idx = Path(ep), idx or index()
@@ -619,12 +648,22 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     voice = np.zeros((n, 2))
     place(voice, np.repeat(v[:, :1], 2, 1), 0)
     vl, top = lufs(voice), voice_peak(voice)
+    get = lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base))
+    lock, keys, tuned, bed = stage == "final" and (KEY_LOCK if key_lock is None else key_lock), [], [], None
+    if lock:
+        mp = free_voice(mp, idx, get, sz_key.pitch(voice[:, 0]))
+        bed, hole = music_bed(mp, n, get)
+        keys = sz_key.keys_of(mp["parts"], bed)
     beds, hits, cues = np.zeros((n, 2)), np.zeros((n, 2)), []
     for e in ev:
         amb = e["event"].startswith("ambience")
         if stage == "rough" and not amb:
             continue
         x, lead, digest = _mix_cue(e, idx, base, vl)
+        if lock and e["kind"] in ("hit", "whoosh") and "library_id" not in e and e["sfx"] != idx.get("signature"):     # an approved cut and the channel's own sound stay as they are
+            x, lead, done = sz_key.tune(x, lead, sz_key.at(keys, e["t"]))
+            if done:
+                tuned.append({"t": e["t"], "sfx": e["sfx"]} | done)
         x = x * min(1.0, .9 * top / max(1e-9, float(np.abs(x).max())))       # no cue over the voice's peaks
         place(beds if amb else hits, x, e["t"] - lead)
         off = peak_at(x) - lead if e["kind"] == "hit" else 0.0
@@ -637,7 +676,8 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     hits = soft_top(hits, top)
     music = np.zeros((n, 2))
     if stage == "final":
-        bed, hole = music_bed(mp, n, lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base)))
+        if bed is None:
+            bed, hole = music_bed(mp, n, get)
         g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 1), (5, 1), (6.5, 0), (n / SR + 1, 0)])
         for a, b in quiet_lines(script, tl):
             g = g * ride(n, [(0, 0), (a - .15, 0), (a, -10), (b - .05, -10), (b + .1, 0), (n / SR + 1, 0)])
@@ -655,6 +695,9 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     rep = {"stage": stage, "hook": hook, "vo_sha": hashlib.sha256((ep / "audio" / "vo.wav").read_bytes()).hexdigest()[:16],
            **report(stage, hook, tl, mp, cues, voice, hits + beds, music, out), "hook_sfx_moved_db": round(moved, 1), "cues": cues,
            "not_measured": "whether a sound is the right one for what is seen (read the cue sheet against the picture), and how it feels to a listener"}
+    if lock:
+        rep["key_lock"] = {"scenes": [{"id": p["id"], "key": k and k["name"], "fit": k and k["fit"], "from": p["from"]} | {q: p[q] for q in ("crowd_db", "crowd_before_db", "cuts") if q in p}
+                                      for p, (_, k) in zip(mp["parts"], keys)], "tuned": tuned}
     dump(ep / "audio" / ("mix_report_hook.json" if hook else "mix_report.json"), rep)
     return rep
 
