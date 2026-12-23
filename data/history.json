@@ -9775,6 +9775,32 @@
       "tag": "vid-20261223-212825-hi-razai-rental-for-wedding-gue",
       "status": "queued",
       "created": "2026-12-23T23:01+05:30"
+    },
+    {
+      "id": "20261223-230940-en-the-first-digital-camera",
+      "title": "The Toaster That Took the First Digital Photo",
+      "topic": "The first digital camera",
+      "canonical_en": "Steven Sasson built the first portable digital camera at a camera company in 1975, management was skeptical, and the company later struggled as digital took over",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A camera company built a camera that used no film.",
+      "duration": 72.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "laughed_at_then_right",
+        "hook": "paradox_fact",
+        "tone": "bittersweet",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261223-230940-en-the-first-digital-camera",
+      "status": "queued",
+      "created": "2026-12-24T00:28+05:30"
     }
   ],
   "version": 2,

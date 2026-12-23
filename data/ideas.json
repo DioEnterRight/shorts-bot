@@ -5007,6 +5007,24 @@
       "video_id": "20261223-212825-hi-razai-rental-for-wedding-gue",
       "status": "produced",
       "created": "2026-12-23T23:01+05:30"
+    },
+    {
+      "canonical_en": "Steven Sasson built the first portable digital camera at a camera company in 1975, management was skeptical, and the company later struggled as digital took over",
+      "question": "Why did a camera company shelve the first digital camera, and what did it cost them?",
+      "hook": "An engineer built a camera that held no film at all.",
+      "angle": "Counts the 23 seconds to record a photo, 0.01 megapixels, and a cassette tape, then flips to the later world where everyone owns one.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "laughed_at_then_right",
+        "hook": "paradox_fact",
+        "tone": "bittersweet",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261223-230940-en-the-first-digital-camera",
+      "status": "produced",
+      "created": "2026-12-24T00:28+05:30"
     }
   ],
   "backlog": [
@@ -6176,43 +6194,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "Steven Sasson built the first portable digital camera at a camera company in 1975, management was skeptical, and the company later struggled as digital took over",
-      "title": "The Toaster That Took the First Digital Photo",
-      "question": "Why did a camera company shelve the first digital camera, and what did it cost them?",
-      "hook": "An engineer built a camera that held no film at all.",
-      "angle": "Counts the 23 seconds to record a photo, 0.01 megapixels, and a cassette tape, then flips to the later world where everyone owns one.",
-      "why_care": "A real example of a company protecting its old profits until the world moved on, told with one clear object.",
-      "payoff": "The photo took twenty-three seconds, and the company's future took a little longer.",
-      "visual_moments": [
-        "A clunky toaster-sized gadget with a cassette tape and wires on a lab table",
-        "Executives in suits shaking their heads and pointing at film rolls",
-        "A split screen: a single black-and-white image on a TV versus a crowd all holding phones"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_numbers",
-        "structure": "laughed_at_then_right",
-        "hook": "paradox_fact",
-        "tone": "bittersweet",
-        "ending": "still_today"
-      },
-      "research_basis": "Search (petapixel, IEEE Spectrum, snopes) confirms the 1975 prototype and management skepticism; sources dispute how much was 'hidden', since the company patented it and kept developing digital. Keep to 'skeptical', not 'laughed', and mention the dispute.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-22T22:06+05:30"
     },
     {
       "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
