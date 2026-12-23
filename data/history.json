@@ -5234,7 +5234,8 @@
       "ig_state": "posted",
       "yt_video_id": "dl3L_w8RSjg",
       "yt_state": "posted",
-      "published_at": "2026-12-10T03:13+05:30"
+      "published_at": "2026-12-10T03:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-001611-en-the-store-that-was-always-cl",
@@ -9803,12 +9804,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261223-230940-en-the-first-digital-camera",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T00:28+05:30",
       "slot": "2026-12-24 02:24",
       "ig_media_id": "18176313181479851",
       "ig_link": "https://www.instagram.com/reel/DhTiTZ0t5W2/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "bNY6U2McHYA",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T03:21+05:30"
     }
   ],
   "version": 2,
