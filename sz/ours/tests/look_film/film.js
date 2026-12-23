@@ -1,6 +1,7 @@
 // film.js: THE LOOK FILM (Cons & Coins tests, not a Short). One proven action (lib/handover.js: A lifts a prop by its handle off crate 1, passes it to B, B sets it down on
 // crate 2) filmed by a LOOK PLAN: look/plan.json chooses the place with its light, the camera move, the framing and lens, the body language and the pacing (lib/look.js).
 // sz/ours/tests/look_film.sh runs every option of sz/ours/look_library.json through it with tools/stagecheck.mjs --strict: an option that does not pass is not in the library.
+// A plan whose staging is not the handover plays lib/stagings.js instead: another number of people, another action, the same looks. scene.json is lib/scene.json (part of the film's hash).
 // The five 1f4 test scenes (tests/look_scenes/) are this film with their own cast, prop, lines and plan: scene.json { cast: [a, b], prop, mirror }.
 import * as THREE from 'three';
 import * as L from './core/layout.js';
@@ -10,6 +11,7 @@ import * as A from './cast/acting.js';
 import { CAST } from './cast/costumes.js';
 import * as ST from './lib/staging.js';
 import * as LOOK from './lib/look.js';
+import { stage } from './lib/stagings.js';
 import { handover, crateY, CRATES, BEATS } from './lib/handover.js';
 
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
@@ -36,9 +38,26 @@ const PROPS = {
 };
 const NAME = { lamp: 'hand lamp', bucket: 'bucket', cashbox: 'cash box', basket: 'basket', kettle: 'kettle' };
 
+// inverse of the film's clock: action time → film time
+const inverse = (tau, dur) => v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
+
+async function staged(ctx, P, W, sc) {
+  const S = await stage(ctx, W, P, sc), dur = L.DUR, tau = LOOK.clock(P, dur, S.beats), inv = inverse(tau, dur);
+  const camAt = LOOK.camera(P, W, { dur, centre: S.centre, wide: S.wide, follow: t => S.follow(tau(t)) }), FT = focusTrack([[0, t => S.focus(tau(t))]], 'wide');
+  return {
+    dur, camAt, cuts: [], noDof: [], staging: { establish: 1.5, ...S.staging(inv) }, plan: P,
+    update(ts, tc) { setCam(ctx, camAt(ts)); W.update(tc); S.update(tau(tc), tc); focus(ctx, FT, tc, camAt(tc)); },
+    subjects(t) { this.update(t, t); return S.subjects(tau(t)); },
+    contacts(t) { this.update(t, t); return S.contacts(tau(t)); },
+    holds: t => S.holds(tau(t)),      // which person has the thing (the look probe counts how often it changes hands)
+    ground: W.at(0, 0, 0).y,
+  };
+}
+
 export async function build(ctx) {
-  const P = await LOOK.plan(ctx), sc = await (await fetch(new URL('./scene.json', document.baseURI))).json().catch(() => ({}));
-  const W = await LOOK.place(ctx, P.light.p), mir = !!sc.mirror, dur = L.DUR, T = L.T;
+  const P = await LOOK.plan(ctx), sc = await (await fetch(new URL('./lib/scene.json', document.baseURI))).json().catch(() => ({}));
+  const W = await LOOK.place(ctx, P.light.p); if (P.staging && P.staging.id !== 'handover') return staged(ctx, P, W, sc);
+  const mir = !!sc.mirror, dur = L.DUR, T = L.T;
   const [ca, cb] = sc.cast || ['hero', 'fireman'], civ = sc.civil ? (await import('./cast/costumes_civil.js')) : {}, pickC = k => CAST[k] || (civ.CIVIL || civ.default || {})[k];
   const a = R6.make(ctx, pickC(ca)), b = R6.make(ctx, pickC(cb));
   const c1 = crate('crate 1', '#8a5a32', '#5e3a1c', crateY(a.G)), c2 = crate('crate 2', '#7b4f2b', '#54341a', crateY(b.G)), m = mir ? -1 : 1;
@@ -49,7 +68,7 @@ export async function build(ctx) {
   const detail = sc.detail && (await import('./detail.js')).direct(sc, made, c1, c2, R6);
   const B = LOOK.body(P), H = handover(ctx, W, { a, b, prop, mirror: mir, idle: B.idle }),
     beats = Object.values(BEATS);
-  const tau = LOOK.clock(P, dur, beats), inv = v => { let lo = 0, hi = dur; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; tau(q) < v ? lo = q : hi = q; } return hi; };
+  const tau = LOOK.clock(P, dur, beats), inv = inverse(tau, dur);
   const wide = LOOK.camera(P, W, { dur, mirror: mir }), tPass = inv(BEATS.pass), tDown = inv(BEATS.down), tLift = inv(BEATS.lift);
   // A second unit can photograph the actual set-down from the same clock, without cutting the master.
   const insert = detail && sc.insert === true ? detail.insert(W, m, H.spots.crate2, crateY(b.G), tDown) : null;
@@ -74,6 +93,7 @@ export async function build(ctx) {
     subjects(t) { this.update(t, t); const s = (p, pos, key) => ({ name: p.def.name, head: p.J.Hc.toArray(), feet: pos.toArray(), key, face: p.J.F.toArray() });
       return [s(a, H.spots.A, t < tPass), s(b, H.spots.B, t >= tPass)]; },
     contacts(t) { this.update(t, t); return H.contacts(tau(t)); },
+    holds: t => t < tPass ? 0 : 1, ground: W.at(0, 0, 0).y,
   };
   return api;
 }

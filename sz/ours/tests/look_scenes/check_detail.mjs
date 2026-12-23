@@ -14,7 +14,7 @@ const crate = () => {
   g.children[2].position.y = .52;
   return g;
 };
-for (const r of JSON.parse(load('./scripts.json'))) {
+for (const r of JSON.parse(load('./handover_scenes.json'))) {
   const sc = r.script.scene, g = new three.Group(), c1 = crate(), c2 = crate();
   assert.equal(sc.detail, r.slug);
   assert.equal(sc.lines.length, 4);

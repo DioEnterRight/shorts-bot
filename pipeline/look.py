@@ -171,7 +171,7 @@ def signature(frames: np.ndarray, fps: float = FPS, scene: dict | None = None) -
         "moves": {"first": max(set(first), key=first.count), "order": [max(set(q), key=q.count) for q in (mv[int(i * n / 8): int((i + 1) * n / 8)] or ["hold"] for i in range(8))]},
         "secs": round(secs, 2),
     }
-    for k in ("framing", "path"):
+    for k in ("framing", "path", "staging"):
         if scene and scene.get(k):
             sig[k] = scene[k]
     return json.loads(json.dumps(sig, default=float))
@@ -200,11 +200,18 @@ def _axis(a: dict, b: dict, unit: dict) -> float:
     return sum(d) / len(d) if d else 0.0
 
 
+# the staging, measured in the scene (look_probe.mjs): people in the picture, animals, how far apart they stand (m), how high somebody gets (m), how far they walk (m),
+# how often the thing changes hands. Its own number, never part of "all": a new staging must not buy back a light or a camera that is too close
+STAGE_SCALE = {"people": 1.0, "animals": 1.0, "spread": 1.0, "rise": .5, "travel": 1.0, "passes": 1.0}
+
+
 def distance(a: dict, b: dict) -> dict:
     """How far apart two looks are, per axis and together (1 = two Claude films of one week, 0 = the same look)."""
     out = {ax: round(_axis(a[ax], b[ax], unit) / PAIR, 3) for ax, unit in SCALE.items() if a.get(ax) and b.get(ax)}
     w = sum(WEIGHT[ax] for ax in out) or 1
     out["all"] = round(sum(WEIGHT[ax] * v for ax, v in out.items()) / w, 3)
+    if a.get("staging") and b.get("staging"):
+        out["staging"] = round(_axis(a["staging"], b["staging"], STAGE_SCALE), 3)
     return out
 
 
@@ -228,9 +235,9 @@ MOOD_WORDS = {   # what a script says -> how it should feel (word starts, lower 
 }
 NICHE_MOODS = {"heist": ("tense", "sly", "shock"), "scam": ("sly", "funny", "tense"), "loophole": ("curious", "sly", "busy"), "business": ("busy", "hopeful", "serious"),
                "invention": ("curious", "hopeful", "playful"), "trick": ("playful", "funny", "curious")}
-PLACE_WORDS = {"snow_farm": "snow winter ice frost frozen", "jetty": "ship boat harbour harbor port sea sailor dock captain", "barn_yard": "farm barn field cow hen village hay", "factory_yard": "factory yard works brick gate",
-               "desert_pass": "desert sand cave camel gold mine", "town_square": "town square city street market crowd", "kitchen": "kitchen cook bake tea home", "stone_office": "castle fort letter desk ledger candle king",
-               "field_lab": "lab experiment inventor tool workshop hut"}
+PLACE_WORDS = {"snow_farm": "snow winter ice frost frozen", "jetty": "ship boat harbour harbor port sea sailor dock captain", "barn_yard": "farm barn field cow hen village hay", "factory_yard": "factory yard works brick gate warehouse barrel store depot",
+               "desert_pass": "desert sand cave camel gold mine", "town_square": "hall town square city street market crowd", "kitchen": "kitchen cook bake tea home", "stone_office": "castle fort letter desk ledger candle king",
+               "field_lab": "radar tube lab experiment inventor tool workshop hut"}
 
 
 def library(path: Path | None = None) -> dict:
@@ -283,8 +290,8 @@ def remember(slug: str, plan: dict | None, sig: dict | None, work: str = "", pat
 
 
 def ids(plan: dict | None) -> dict:
-    """{axis: option id} of a plan (or of an id map)."""
-    return {ax: (plan[ax].get("id") if isinstance(plan[ax], dict) else plan[ax]) for ax in AXES if plan and plan.get(ax)}
+    """{axis: option id} of a plan (or of an id map), its staging too."""
+    return {ax: (plan[ax].get("id") if isinstance(plan[ax], dict) else plan[ax]) for ax in (*AXES, "staging") if plan and plan.get(ax)}
 
 
 def shared(a: dict, b: dict) -> list[str]:
@@ -294,16 +301,40 @@ def shared(a: dict, b: dict) -> list[str]:
 
 # ───────────────────────── the LOOK PLAN ─────────────────────────
 MAX_SHARED = {"claude": 3, "free": 2}     # axes a new look may share with any one of the last films (5 axes; free work: stricter)
+STAGING_RESTS = 3       # a staging is what a viewer remembers: two films close in time never share one, as long as another one tells the story
 RESTS = {"light": 3, "camera": 2}         # what a viewer notices first: a light (and its place) rests for three films, a camera move for two
 
 
-def _rank(opts: dict, want: list[str], last: list[dict], ax: str, text: str) -> list[tuple[float, str]]:
-    """Options of one axis by fit: the script's moods, its place words (light), and how long ago the option was last used."""
+def plan_staging(script: dict | None, seed: int | str, last: list[dict] | None = None, lib: dict | None = None) -> dict:
+    """Who stands where and does what: the staging that tells this script best and that none of the last three films used. An option is only
+    offered when the script's own words carry all it needs (a dog, soldiers and a hall); handover needs nothing. {id, what, p}; only = True
+    says that nothing else tells this story, so it may repeat (the gate reads it)."""
+    import random
+
+    opts, text, want = (lib or library())["staging"], _text(script), moods(script)
+    rnd = random.Random(f"{seed}|staging")
+    last = [ids(f.get("look")).get("staging") for f in (history() if last is None else last)][-WINDOW:]
+    ok = [o for o, v in opts.items() if all(_words(text, w) for w in v["needs"])]
+    fresh = [o for o in ok if o not in last[-STAGING_RESTS:]]
+    ago = lambda o: next((i for i, x in enumerate(reversed(last)) if x == o), WINDOW)
+    score = {o: 3 * min(3, _words(text, opts[o]["words"])) + sum(4 - i for i, m in enumerate(want) if m in opts[o]["moods"]) + (2 if opts[o]["needs"] else 0) - max(0, 5 - ago(o)) + rnd.random() for o in ok}
+    pick = max(fresh, key=lambda o: score[o]) if fresh else max(ok, key=ago)
+    return {"id": pick, "what": opts[pick]["what"], "p": opts[pick]["p"], **({} if fresh else {"only": True})}
+
+
+def _words(text: str, words: str) -> int:
+    """How many of these whole words the text says (a word start is too loose here: "door" is in "doorbell", "pot" in "potato")."""
+    said = set(re.findall(r"[a-z]+", text))
+    return sum(1 for w in words.split() if w in said)
+
+
+def _rank(opts: dict, want: list[str], last: list[dict], ax: str, text: str, at: list | tuple = ()) -> list[tuple[float, str]]:
+    """Options of one axis by fit: the script's moods, its place words (light), and the places the staging belongs to (at), and how long ago the option was last used."""
     out = []
     for o, v in opts.items():
         s = sum((4 - i) for i, m in enumerate(want[:4]) if m in v["moods"])
         if ax == "light":
-            s += 3 * min(3, _hits(text, PLACE_WORDS.get(v["p"].get("place"), "")))
+            s += 3 * min(3, _hits(text, PLACE_WORDS.get(v["p"].get("place"), ""))) + (8 if o in at else 0)
         for ago, f in enumerate(reversed(last)):        # the last film's options cost most
             if ids(f.get("look")).get(ax) == o:
                 s -= max(.5, 5 - ago)
@@ -311,7 +342,7 @@ def _rank(opts: dict, want: list[str], last: list[dict], ax: str, text: str) -> 
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
-def shortlist(script: dict | None, seed: int | str, last: list[dict] | None = None, work: str = "claude", lib: dict | None = None, n: int = 3, tried: list[dict] | None = None) -> list[dict]:
+def shortlist(script: dict | None, seed: int | str, last: list[dict] | None = None, work: str = "claude", lib: dict | None = None, n: int = 3, tried: list[dict] | None = None, staging: str | None = None) -> list[dict]:
     """n looks that fit the script, are no combination of the last 10 films, share at most MAX_SHARED axes with any of them and are unlike
     each other. Deterministic: same script, seed and history -> same list."""
     import random
@@ -323,8 +354,8 @@ def shortlist(script: dict | None, seed: int | str, last: list[dict] | None = No
     want, text, rnd = moods(script), _text(script), random.Random(f"{seed}|{niche}|{work}")
     pools = {}
     for ax in AXES:
-        opts = {o: v for o, v in lib[ax].items() if not allowed.get(ax) or o in allowed[ax]}
-        ranked = _rank(opts, want, last, ax, text)
+        opts = {o: v for o, v in lib[ax].items() if (not allowed.get(ax) or o in allowed[ax]) and not _clash({ax: o, "staging": staging}, lib)}
+        ranked = _rank(opts, want, last, ax, text, (lib.get("staging") or {}).get(staging, {}).get("at", ()))
         cut = ranked[min(len(ranked), 5) - 1][0]
         pools[ax] = [(s, o) for s, o in ranked if s >= cut]         # the best five (and their equals) of the axis
     combos = [dict(zip(AXES, (o for _, o in c)), _s=sum(s for s, _ in c) + 6 * rnd.random()) for c in itertools.product(*(pools[ax] for ax in AXES))]
@@ -354,7 +385,7 @@ def anchor(plan: dict) -> str:
 def _clash(c: dict, lib: dict) -> bool:
     """Options that cannot go together (the library's "never": a 7 m long lens in a 4 m room)."""
     for rule in lib.get("never") or []:
-        if all(c.get(ax) in (v if isinstance(v, list) else [v]) for ax, v in rule.items() if ax in AXES):
+        if all(c.get(ax) in (v if isinstance(v, list) else [v]) for ax, v in rule.items() if ax in (*AXES, "staging")):
             return True
     return False
 
@@ -363,7 +394,8 @@ def plan_look(script: dict | None, seed: int | str, last: list[dict] | None = No
     """The LOOK PLAN of one film: code makes a shortlist of three looks (mood, seed, history), a model may choose one of them (choose(menu) ->
     1, 2 or 3; anything else = the first), and the library's own numbers go into the plan. The model never invents a number."""
     lib = lib or library()
-    cands = shortlist(script, seed, last, work, lib, tried=tried)
+    stage = plan_staging(script, seed, (history() if last is None else last) + [{"look": t} for t in tried or []], lib) if lib.get("staging") else None
+    cands = shortlist(script, seed, last, work, lib, tried=tried, staging=stage and stage["id"])
     if not cands:
         raise ValueError("no look left for this script: the library's categories leave no combination the last films did not use")
     k, by = 0, "code"
@@ -375,6 +407,8 @@ def plan_look(script: dict | None, seed: int | str, last: list[dict] | None = No
         except Exception as e:  # noqa: BLE001 - no answer: the code's first choice stands
             print(f"look: no choice from the model ({str(e)[:120]}): the first look stands")
     out = {ax: {"id": cands[k][ax], "what": lib[ax][cands[k][ax]]["what"], "p": lib[ax][cands[k][ax]]["p"]} for ax in AXES}
+    if stage:
+        out["staging"] = stage
     return dict(out, moods=moods(script), seed=str(seed), work=work, by=by, others=[c for i, c in enumerate(cands) if i != k])
 
 
@@ -389,8 +423,8 @@ def menu(cands: list[dict], script: dict | None, lib: dict | None = None) -> str
 
 def brief(plan: dict) -> str:
     """The plan for the maker of the film (step_brief of the look and film steps)."""
-    rows = [f"- {ax}: {plan[ax]['id']} ({plan[ax]['what']}) {json.dumps(plan[ax]['p'], ensure_ascii=False)}" for ax in AXES if plan.get(ax)]
-    return ("LOOK PLAN OF THIS FILM (look/plan.json, used by lib/look.js; do not swap an option and do not change its numbers. Each has a worked run in "
+    rows = [f"- {ax}: {plan[ax]['id']} ({plan[ax]['what']}) {json.dumps(plan[ax]['p'], ensure_ascii=False)}" for ax in (*AXES, "staging") if plan.get(ax)]
+    return ("LOOK PLAN OF THIS FILM (look/plan.json, used by lib/look.js, the staging by lib/stagings.js; do not swap an option and do not change its numbers. Each has a worked run in "
             "sz/ours/look_library.json; the hands, staging and quality rules stay exactly as they are):\n" + "\n".join(rows)
             + f"\nStyle anchor: sz_rules.py <episode> look-auto --anchor {anchor(plan)}")
 
@@ -399,6 +433,8 @@ def brief(plan: dict) -> str:
 # the measured distance a new film keeps from each of the last 10. Calibrated on ten look films (tests/fixtures/look/ten_films.json): one plan with other people,
 # another prop and mirrored measures .14-.25 from itself, two different plans .70-1.08; only the light changed .51 (the plan's own check stops that one)
 MIN_APART = {"claude": .35, "free": .5}
+# the measured staging against each of the last three films: the same staging with another cast and prop measures 0.0-.1, any two of the library .3 and more
+MIN_STAGING = .25
 
 
 def novelty(plan: dict | None, sig: dict | None, last: list[dict] | None = None, work: str = "claude") -> dict:
@@ -413,16 +449,23 @@ def novelty(plan: dict | None, sig: dict | None, last: list[dict] | None = None,
         return out
     for f in last:
         same = shared(plan, f.get("look") or {})
-        if len(same) > MAX_SHARED.get(work, 2) and len(same) >= len(ids(f.get("look"))) - (1 if work == "free" else 0):
+        if len(same) > MAX_SHARED.get(work, 2) and len(same) >= sum(1 for ax in AXES if ids(f.get("look")).get(ax)) - (1 if work == "free" else 0):
             out["fixes"].append({"kind": "look:repeat", "what": f"the look plan repeats {f['slug']} ({', '.join(same)})", "where": "look/plan.json",
                                  "fix": f"plan again (python -m pipeline.look plan <episode> --again): change {', '.join(a for a in ('camera', 'light', 'motion') if a in same) or same[0]}"})
+    stage = plan.get("staging") or {}
+    for f in [] if stage.get("only") else last[-STAGING_RESTS:]:
+        same_id = stage.get("id") and stage["id"] == ids(f.get("look")).get("staging")
+        d = distance(sig, f["sig"]).get("staging") if sig and f.get("sig") else None
+        if same_id or (d is not None and d < MIN_STAGING):
+            out["fixes"].append({"kind": "look:staging", "what": f"the same staging as {f['slug']}" + (f" ({stage['id']})" if same_id else "") + (f": measured {d:.2f} apart, needs {MIN_STAGING}" if d is not None else ""),
+                                 "where": "look/plan.json" if same_id else "the film against look_history.json", "fix": "another staging from the library (python -m pipeline.look plan <episode> --again): other people, another action, not only another place"})
     if sig:
         near = sorted(((distance(sig, f["sig"]), f["slug"]) for f in last if f.get("sig")), key=lambda x: x[0]["all"])
         if near:
             d, slug = near[0]
             out["nearest"] = {"film": slug, **d}
             if d["all"] < MIN_APART.get(work, .5):
-                low = sorted((k for k in d if k != "all"), key=lambda k: d[k])[:3]
+                low = sorted((k for k in d if k not in ("all", "staging")), key=lambda k: d[k])[:3]
                 out["fixes"].append({"kind": "look:same", "what": f"looks like {slug}: {d['all']:.2f} apart, needs {MIN_APART.get(work, .5)} (closest in {', '.join(f'{k} {d[k]:.2f}' for k in low)})",
                                      "where": "the film against look_history.json", "fix": f"take another option of the library for {', '.join('camera' if k == 'path' else k for k in low[:2])} (python -m pipeline.look plan <episode> --again); every hand and staging rule stays"})
     out["ok"] = not out["fixes"]

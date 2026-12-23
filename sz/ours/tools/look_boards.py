@@ -58,12 +58,12 @@ def insert_times(plan, timeline):
 def main(slug, insert=False):
     if os.getenv("GITHUB_ACTIONS") != "true" or sys.platform != "linux":
         raise SystemExit("Run only in the cloud proof job")
-    records = json.loads((film.OURS / "tests/look_scenes/scripts.json").read_text(encoding="utf-8"))
+    records = json.loads((film.OURS / "tests/look_scenes/handover_scenes.json").read_text(encoding="utf-8"))
     index, rec = next((i, r) for i, r in enumerate(records) if r["slug"] == slug)
     rec.setdefault("mirror", bool(index % 2))
     scenes.walk(rec, [], None)
     ep = film.WS / "episodes" / f"look-{slug}"
-    config = json.loads((ep / "scene.json").read_text(encoding="utf-8"))
+    config = json.loads((ep / "lib/scene.json").read_text(encoding="utf-8"))
     if not config.get("detail"):
         raise ValueError("Story detail missing")
     timeline = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
@@ -72,10 +72,10 @@ def main(slug, insert=False):
         times = insert_times(plan, timeline)
         out = film.WS / "qc" / ep.name / "insert"
         try:
-            scenes.put(ep, "scene.json", {**config, "insert": True})
+            scenes.put(ep, "lib/scene.json", {**config, "insert": True})
             film.stills(ep.name, ",".join(map(str, times)), "1&nocap=1", "insert")
         finally:
-            scenes.put(ep, "scene.json", config)
+            scenes.put(ep, "lib/scene.json", config)
         frames = {f"t{t:.2f}.jpg": check_frame(out / f"t{t:.2f}.jpg") for t in times}
         if len({v["sha256"] for v in frames.values()}) != len(times):
             raise ValueError("Frozen insert")
@@ -85,11 +85,11 @@ def main(slug, insert=False):
     out = film.WS / "qc" / ep.name / "boards"
     try:
         for mode, edit in (("plain", {"detail": None}), ("wide", {"compareWide": True}), ("story", {})):
-            scenes.put(ep, "scene.json", {**config, **edit})
+            scenes.put(ep, "lib/scene.json", {**config, **edit})
             ts = times if mode == "story" else times[-1:]
             film.stills(ep.name, ",".join(map(str, ts)), "1&nocap=1", f"boards/{mode}")
     finally:
-        scenes.put(ep, "scene.json", config)
+        scenes.put(ep, "lib/scene.json", config)
     manifest = {"slug": slug, "sha": os.environ["GITHUB_SHA"], "times": times, "frames": compare(out, times)}
     scenes.put(out, "proof.json", manifest)
     print(json.dumps(manifest))

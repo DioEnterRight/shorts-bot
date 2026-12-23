@@ -81,13 +81,14 @@ export async function place(ctx, light) {
 // ── the camera: a framing (distance, height, lens, where it looks) and a move over it. Numbers: plan.framing.p and plan.camera.p ──
 //   framing { dist, h, fov, ty, az }   metres from the centre, camera height over the floor, vertical lens angle, height of the look point, side angle (degrees, + = from the right)
 //   move    [[u, { d, az, h, ty, z, f }], …]   u = 0 the first frame, then 0-1 over the film from the hook's end (1 s); d, f multiply the framing's distance and lens, the rest adds to it
+//   o.wide = a staging that needs more room stands the camera further back; o.follow(t) → { y, z } = the whole view goes along with the action (a climb, a walk), in metres
 export function camera(P, W, o) {
-  const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1;
+  const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1, wide = o.wide ?? 1;
   const ease = { even: u => u, late: u => .9 * u + .1 * u * u, early: u => 1.1 * u - .1 * u * u }[P.pacing?.p?.camera || 'even'];
   // a room too small for the move: the whole move shrinks toward the hands and the lens widens by as much, so the picture keeps its change
-  const room = Math.min(1, W.maxD / (F.dist * Math.max(...K.map(k => k[1].d ?? 1))));
+  const room = Math.min(1, W.maxD / (F.dist * wide * Math.max(...K.map(k => k[1].d ?? 1))));
   // the arc is not mirrored with the people: every place is proven clear (no cupboard, no wall) for this side of it
-  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * (k.d ?? 1), d = want * room, z0 = (c[1] + (k.z || 0)) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
+  const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * wide * (k.d ?? 1), d = want * room, z0 = (c[1] + (k.z || 0)) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
     const fov = Math.min(88, 2 * Math.atan(Math.tan(F.fov * (k.f ?? 1) * Math.PI / 360) * want / d) * 180 / Math.PI);
     const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0); return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
   // between the keys the move runs evenly on its own numbers (an arc stays an arc), distance and lens by equal ratios; the corner between two keys is rounded over .8 s. It never eases to a
@@ -95,7 +96,8 @@ export function camera(P, W, o) {
   const V = K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), Math.log(k.d ?? 1), k.az || 0, k.h || 0, k.ty || 0, k.z || 0, Math.log(k.f ?? 1)]);
   const raw = t => { const x = t <= T0 ? t : T0 + ease((t - T0) / (dur - T0)) * (dur - T0); let i = 0; while (i < V.length - 2 && V[i + 1][0] <= x) i++;
     const a = V[i], b = V[i + 1], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, c) => c === 1 && b[1] < a[1] ? (Math.log(lerp(Math.exp(a[1]), Math.exp(b[1]), u)) + lerp(a[1], b[1], u)) / 2 : v + (b[c] - v) * u); };   // coming nearer: half way between even on screen and even in metres (a little faster toward the end, when people straighten up and draw back)
-  return t => { const q = new Array(7).fill(0); for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; }); return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]) }); };
+  const at = t => { const q = new Array(7).fill(0); for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; }); return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]) }); };
+  return !o.follow ? at : t => { const c = at(t), f = o.follow(t), m = W.dir(0, f.y || 0, f.z || 0); return [c[0] + m.x, c[1] + m.y, c[2] + m.z, c[3] + m.x, c[4] + m.y, c[5] + m.z, c[6]]; };
 }
 
 // ── pacing: where the action's beats fall in the film. beats = the action's own times (s), plan.pacing.p.at = the same beats as shares of the film ──

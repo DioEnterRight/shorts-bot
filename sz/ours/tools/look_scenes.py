@@ -2,7 +2,7 @@
 
   python sz/ours/tools/look_scenes.py <scripts.json> [slug ...] [--no-judge] [--steps=script,look,rough] [--recorded=<dir>]
 
-Per film: the script step on the whole 12-line script, then its key scene (four sentences, about 9 s: two people, one thing, lib/handover.js) through the look and rough
+Per film: the script step on the whole 12-line script, then its key scene (four sentences, about 9 s, in the staging of its look plan: lib/stagings.js, or two people and one thing, lib/handover.js) through the look and rough
 steps, as free work: stagecheck --strict, the free rule set, the novelty gate against the films before it, the live judge. Records: sz/ws/qc/look-<slug>/director_*.json.
 --no-judge runs the machine rules only and keeps the animatic's rows (sz/ws/qc/look-<slug>/rows_animatic.json); --recorded judges such a run made elsewhere (test-freellm.yml
 films on GitHub: <dir> holds its episodes/ and qc/): the same files, the same film hash, no rendering here.
@@ -78,16 +78,26 @@ def film_of(ep) -> str:
     return director.film_sha(Path(ep))
 
 
+def key_scene(rec: dict) -> tuple[dict, str, list, str]:
+    """(lib/scene.json, the thing it is about, what each sentence shows, the action in words) of a record's key scene. A staging of lib/stagings.js says for itself
+    who and what is on screen ("names", "shows", "thing"); a handover is always the same four beats."""
+    sc, stage = rec["script"]["scene"], (rec["plan"].get("staging") or {}).get("id", "handover")
+    if stage != "handover":
+        return {k: sc[k] for k in ("cast", "names", "sign") if k in sc}, sc["thing"], sc["shows"], f"{rec['plan']['staging']['what']} (lib/stagings.js {stage}). {sc.get('chosen', '')}"
+    thing, (a, b) = NAME.get(sc["prop"], sc["prop"]), sc["cast"]
+    config = {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False), **({"detail": sc["detail"]} if sc.get("detail") else {})}
+    return config, thing, [[a, thing], [b, thing], ["crate 2", thing], [thing, b]], f"the {a} lifts the {thing} off crate 1, hands it to the {b}, who stands it on crate 2 (lib/handover.js)."
+
+
 def walk(rec: dict, steps: list[str], judge, recorded: Path | None = None) -> dict:
     from pipeline import director, look
 
     s, sc = dict(rec["script"]), rec["script"]["scene"]
     s.pop("scene", None)
     s["models_needed"], s["models"] = s.get("models", []), []      # the whole film's models: not built here, the key scene shows only its crates and its one thing
-    thing, (a, b) = NAME.get(sc["prop"], sc["prop"]), sc["cast"]
-    shows = [[a, thing], [b, thing], ["crate 2", thing], [thing, b]]
-    lines = [(f"l{i}", t, w) for i, (t, w) in enumerate(zip(sc["lines"], shows), 1)]
-    meta = {"lang": "en", "niche": s["niche"], "mood": s.get("mood", [])}
+    config, thing, shows, action = key_scene(rec)
+    lines = [(f"l{i}", t, w) for i, (t, w) in enumerate(zip(sc["lines"], shows, strict=True), 1)]
+    meta = {"lang": "en", "niche": s["niche"], "mood": s.get("mood", []), "plant": {"line": "l1", "object": thing}, "payoff": {"line": "l4", "object": thing}}
     out: dict = {"slug": rec["slug"], "look": look.ids(rec["plan"])}
     ep = WS / "episodes" / f"look-{rec['slug']}"
     if recorded:
@@ -98,16 +108,13 @@ def walk(rec: dict, steps: list[str], judge, recorded: Path | None = None) -> di
             x.unlink()
         local_grips(WS / "qc" / ep.name)
     else:
-        config = {"cast": [a, b], "prop": sc["prop"], "mirror": rec.get("mirror", False)}
-        if sc.get("detail"):
-            config["detail"] = sc["detail"]
         ep = film.setup(f"look-{rec['slug']}", look.ids(rec["plan"]), config, lines, meta)
         if sc.get("detail"):
             shutil.copyfile(film.OURS / "tests/look_scenes/detail.js", ep / "detail.js")
         f = ep / "film.js"
-        f.write_text("".join(x for x in f.read_text(encoding="utf-8").splitlines(True) if sc["prop"] == "lamp" or "br_handlamp" not in x), encoding="utf-8")   # only what the scene shows
+        f.write_text("".join(x for x in f.read_text(encoding="utf-8").splitlines(True) if config.get("prop") == "lamp" or "br_handlamp" not in x), encoding="utf-8")   # only what the scene shows
         put(ep, "look/plan.json", {**rec["plan"], **film.resolve(look.ids(rec["plan"]))})      # the choice is the free model's, the numbers are the library's of today
-        (ep / "design.md").write_text(f"# {rec['topic']}\n\nKey scene: the {a} lifts the {thing} off crate 1, hands it to the {b}, who stands it on crate 2 (lib/handover.js). One continuous camera.\n", encoding="utf-8")
+        (ep / "design.md").write_text(f"# {rec['topic']}\n\nKey scene: {action} One continuous camera.\n", encoding="utf-8")
     scene = {n: (ep / n).read_bytes() for n in ("lines.json", "timeline.json")}
     run = lambda step: director.run_step(ep, step, claude=judge, free=None, worker="free", runner=kept_rows if recorded else keep_rows)
     note = lambda step, r: out.update({step: {"verdict": r["verdict"], "judge": r.get("judge"), "fixes": [f"{f.get('kind')}: {f.get('what')}"[:260] for f in r.get("fixes", [])]}}) or print(rec["slug"], step, r["verdict"], r.get("judge"), *out[step]["fixes"][:6], sep=" | ", flush=True)
