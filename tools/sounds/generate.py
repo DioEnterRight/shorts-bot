@@ -55,13 +55,13 @@ MODELS = {
         url=HF + "audio.cpp-gguf/resolve/11e3c47bb075d56ca5ecce2a71efd10a912188a9/MOSS-SoundEffect-v2-GGUF/moss-soundeffect-v2-q8_0.gguf",
         sha256="99feab80176e5fdd178aa005fa5e4079f8f6a8c45e576b8c4b48f26981ce63a1",
         license="Apache-2.0", version="OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d, Q8_0",
-        source="https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0", longest=30., need=6 * 1024**3, options={"num_steps": "50"}),
+        source="https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0", longest=30., need=6 * 1024**3, ram=5 * 1024**3, options={"num_steps": "50"}),
     "music": dict(
         name="Magenta RealTime 2 small", family="magenta_realtime_2", file="magenta-rt2-small-f16.gguf", size=1529647616,
         url=HF + "Magenta-RealTime-2-GGUF/resolve/16ebc99233e394fdb673ca1de94f1c81b560b5a0/magenta-rt2-small-f16.gguf",
         sha256="8120598d1922f2fce13015947008776c4ba0d50f1871ccd0775246a378a68bda",
         license="CC-BY-4.0", version="google/magenta-realtime-2@696c73aabc7e667da01503ed99fa93be70a3b97e, small, F16",
-        source="https://huggingface.co/google/magenta-realtime-2", longest=120., need=2 * 1024**3, options={}),
+        source="https://huggingface.co/google/magenta-realtime-2", longest=120., need=2 * 1024**3, ram=2 * 1024**3, options={}),
 }
 
 
@@ -141,7 +141,7 @@ def install(kind):
 
 
 class NotInstalled(Exception):
-    """The engine, the model or CLAP is not on this machine. The pipeline goes on without it."""
+    """The engine, the model, CLAP or the free memory for it is not on this machine now. The pipeline goes on without it."""
 
 
 class NoPass(Exception):
@@ -162,20 +162,18 @@ def ready(kind):
     return programs[0], model
 
 
-def device(program, need):
+def device(program, need, ram=0):
     """The processor. A graphics card only when SHORTS_SOUND_GPU=1 asks for it and the whole model fits: a model that did not fit made
     the driver reset the card, for every program that uses it (GTX 1650 with 4 GB, 23 December 2026)."""
-    cpu = ["--backend", "cpu", "--threads", str(min(4, os.cpu_count() or 4))]
-    if os.getenv("SHORTS_SOUND_GPU") != "1":
-        return cpu
     listed = subprocess.run([str(program), "--list-devices", "--json"], capture_output=True, text=True, timeout=60).stdout
-    try:
-        for d in json.loads(listed[listed.index("{"):])["devices"]:
-            if d["type"] == "gpu" and d["memory"]["free_bytes"] >= need:
-                return ["--backend", d["backend"], "--device", str(d["index"])]
-    except (KeyError, ValueError):
-        pass
-    return cpu
+    found = json.loads(listed[listed.index("{"):])["devices"]
+    for d in found:
+        if os.getenv("SHORTS_SOUND_GPU") == "1" and d["type"] == "gpu" and d["memory"]["free_bytes"] >= need:
+            return ["--backend", d["backend"], "--device", str(d["index"])]
+    free = max(d["memory"]["free_bytes"] for d in found if d["type"] == "cpu")
+    if free < ram:
+        raise NotInstalled(f"only {free / 1024**3:.1f} GB of memory is free, the model needs {ram / 1024**3:.1f}")
+    return ["--backend", "cpu", "--threads", str(min(4, os.cpu_count() or 4))]
 
 
 def render(kind, jobs, folder):
@@ -185,7 +183,7 @@ def render(kind, jobs, folder):
     folder = Path(folder).resolve()
     asks = [dict(id=j["id"], text=j["text"], options={"duration_sec": str(j["seconds"]), "seed": str(j["seed"]), **spec["options"]}) for j in jobs]
     (folder / "requests.json").write_text(json.dumps({"requests": asks}), encoding="utf8")
-    run = subprocess.run([str(program), "--task", "gen", "--family", spec["family"], "--model", str(model), *device(program, spec["need"]),
+    run = subprocess.run([str(program), "--task", "gen", "--family", spec["family"], "--model", str(model), *device(program, spec["need"], spec["ram"]),
                           "--request-sequence", str(folder / "requests.json"), "--out-dir", str(folder), "--out-format", "float32"],
                          cwd=program.parent, capture_output=True, text=True, errors="replace")
     (folder / "engine.log").write_text(run.stdout + run.stderr, encoding="utf8")
