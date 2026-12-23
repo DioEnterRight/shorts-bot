@@ -9539,12 +9539,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261223-070253-en-german-hyperinflation-1923-r",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T09:00+05:30",
       "slot": "2026-12-23 09:36",
       "ig_media_id": "18133690600640340",
       "ig_link": "https://www.instagram.com/reel/DhRu8evxm9Q/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "yCMxqt-UgNM",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T09:49+05:30"
     }
   ],
   "version": 2,
