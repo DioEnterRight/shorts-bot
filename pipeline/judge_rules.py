@@ -4,8 +4,8 @@ looks right). pipeline/director.py calls this module; how it is wired in: proof/
   FINDING   every finding says what it is about (ABOUT), how serious it is (SEVERITY), and points: file, where, what, viewer, fix. sort_finding() reads
             only those fields, never the words: a hand finding always blocks (the owner's hands rule), everything else has the judge's own severity.
   AGAIN     a finding that cannot be read safely (a note that does not say what it is about, a blocking finding that points nowhere) is neither
-            blocked nor dropped: complete() asks the judge once, without pictures, for the missing fields. If that fails and nothing else blocks, the
-            answer counts as no answer and the next judge takes over. It can never become a pass.
+            blocked nor dropped: complete() asks the judge once, without pictures, for the missing fields. If that fails, a blocking finding with a place still
+            blocks; if nothing else blocks, the answer counts as no answer and the next judge takes over. It can never become a pass.
   QUIET     notes and "ok" findings never block and never reach the maker (for_maker()).
   CLOSED    one word per grip crop (hands), per picture (see-through gaps), per sound and variety question, per problem of the round before (earlier).
             Code maps the words. A judge's "ok" never clears a machine finding and a variety answer never clears anything.
@@ -32,7 +32,7 @@ YES_NO = ("yes", "no", "unsure")
 FREE_IMAGES = 8                # director.ask_free sends the first eight files: the free judge is asked about no picture it does not get
 RULES_CAP = 3200               # characters of rules() (they share JUDGE_BRIEF_CAP with the mistakes log)
 ASK_CAP = 4200                 # characters of ask() without the lists of the film itself
-MAX_EARLIER = 12
+MAX_EARLIER = 30
 JUDGE_ONLY = ("judge:unlabelled", "judge:incomplete", "judge:unclear", "judge:none", "doubt", "hands:unanswered", "gaps:unanswered", "earlier:unanswered")
 
 # ───────────────────────── the words for the judge ─────────────────────────
@@ -146,17 +146,18 @@ def variety_questions(rows: list[str]) -> list[str]:
 def earlier_rows(fixes: list | None) -> list[dict]:
     """The problems judges named in the round before, to be asked again by name (not the machine's: those are measured again)."""
     out = [f for f in fixes or [] if str(f.get("kind", "")).startswith(("judge:blocking", "hands:", "gaps:", "earlier:")) and f.get("kind") not in JUDGE_ONLY]
-    return [{"id": f"e{i:02d}", "about": f.get("about") or ("hand" if str(f.get("kind")).startswith("hands:") else "other"), "what": f.get("what", ""),
+    return [{"id": f"e{i:02d}", "about": f.get("about") or ("hand" if str(f.get("kind")).startswith("hands:") else "other"), "what": str(f.get("what", "")).removeprefix("still there: "),
              "where": f.get("where", ""), "fix": f.get("fix", "")} for i, f in enumerate(out[:MAX_EARLIER], 1)]
 
 
 def ask(packet: dict, strict: bool = False) -> str:
-    """The closed questions of this packet. packet: files, grips, step; optional sound (True when the film has its mix), variety (rows from
+    """The closed questions of this packet. packet: files, grips, step; optional gaps (True: ask the
+    see-through word per picture), sound (True when the film has its mix), variety (rows from
     variety_rows), earlier (rows from earlier_rows)."""
     out = []
     if packet.get("grips"):
         out.append(HANDS_ASK)
-    vs = views(packet, strict)
+    vs = views(packet, strict) if packet.get("gaps") else []
     if vs:
         out.append(GAPS_ASK + "\n" + "\n".join(f"{v['id']} = {v['file']}" for v in vs))
     if packet.get("sound"):
@@ -174,7 +175,7 @@ def form(packet: dict, strict: bool = False) -> str:
     parts = ['"film_sha": "<packet film_sha>"', '"sight": "<the number>"', '"verdict": "pass|fix|reject"', '"answers": {"<n>": "..."}']
     if packet.get("grips"):
         parts.append('"hands": {"<grip id>": "' + "|".join(HAND_WORDS) + '"}')
-    if views(packet, strict):
+    if packet.get("gaps") and views(packet, strict):
         parts.append('"gaps": {"v01": "' + "|".join(GAP_WORDS) + '"}')
     if packet.get("sound"):
         parts.append('"sound": {"s1": "yes|no|unsure"}')
@@ -211,8 +212,9 @@ def lacks(f: dict, packet: dict) -> list[str]:
     return out
 
 
-def sort_finding(f, packet: dict | None = None) -> str:
-    """One finding -> "block", "note", "ok" or "again", from its closed fields only."""
+def sort_finding(f, packet: dict | None = None, asked: bool = False) -> str:
+    """One finding -> "block", "note", "ok" or "again", from its closed fields only. asked: the judge was already asked for the missing fields; a
+    blocking finding that at least says what and where then blocks as it is (a named problem is never lost for want of a file name)."""
     if not isinstance(f, dict):
         return "again"                       # a bare sentence: nobody knows what it is about or where
     about, sev = _word(f.get("about")), _word(f.get("severity"))
@@ -220,7 +222,10 @@ def sort_finding(f, packet: dict | None = None) -> str:
         return "block"                       # always, whatever severity, whatever is missing (the owner's hands rule; SZ07)
     if sev in ("note", "ok"):
         return sev if about in ABOUT else "again"      # unlabelled: it may be a hand called a note
-    return "again" if lacks(f, packet or {}) else "block"    # blocking, or no severity: serious until it says otherwise; "about" alone is no reason to lose it
+    short = lacks(f, packet or {})
+    if asked and str(f.get("what") or "").strip():
+        short = [k for k in short if k == "where"]
+    return "again" if short else "block"    # blocking, or no severity: serious until it says otherwise; "about" alone is no reason to lose it
 
 
 def _items(answer: dict) -> list:
@@ -231,10 +236,10 @@ def _items(answer: dict) -> list:
 
 
 def read(answer: dict, packet: dict, strict: bool = False) -> dict:
-    """The judge's findings, sorted: {"fixes": for the maker, "notes": for the log only, "again": what could not be read, "right": leave alone}."""
+    """The judge's findings after complete(), sorted: {"fixes": for the maker, "notes": for the log only, "again": what could not be read, "right": leave alone}."""
     out: dict = {"fixes": [], "notes": [], "again": [], "right": [str(r)[:200] for r in (answer.get("right") or []) if r][:5]}
     for f in _items(answer):
-        how = sort_finding(f, packet)
+        how = sort_finding(f, packet, asked=True)
         if how == "ok":
             continue
         g = f if isinstance(f, dict) else {"what": str(f)}
@@ -303,14 +308,14 @@ GAP_SAYS = {"hole": ("a hole in something solid", "close the surface; an opening
 
 def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list[dict], list[dict]]:
     """The gap, sound, variety and earlier words -> (fixes, doubts). The hands stay in director.hand_fixes (same words plus "hidden"). A missing or
-    unknown answer is a doubt: for the strict judge doubt = reject, for Claude a row nobody vouched for, so not a pass."""
-    fixes, doubts = [], []
+    unknown answer is a doubt: for the strict judge and for free-model work doubt = reject, for Claude a row nobody vouched for, so not a pass."""
+    fixes, doubts, hard = [], [], strict or packet.get("work") == "free"
 
     def doubt(kind, what, where):
-        doubts.append({"kind": "doubt" if strict else kind, "about": "other", "what": what, "where": where, "fix": "judge this one again"})
+        doubts.append({"kind": "doubt" if hard else kind, "about": "other", "what": what, "where": where, "fix": "judge this one again"})
 
     said = answer.get("gaps") if isinstance(answer.get("gaps"), dict) else {}
-    for v in views(packet, strict):
+    for v in views(packet, strict) if packet.get("gaps") else []:
         a = _word(said.get(v["id"], said.get(v["file"])))
         if a in GAP_SAYS:
             fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
@@ -352,7 +357,7 @@ def settle(answer: dict, packet: dict, strict: bool = False, others: int = 0) ->
     v = v if v in ("pass", "fix", "reject") else None
     readable = not (got["again"] and not fixes and not doubts and not others)
     if doubts:
-        v = "reject" if strict else ("reject" if v == "reject" else "fix")
+        v = "reject" if v == "reject" or any(d["kind"] == "doubt" for d in doubts) else "fix"
     elif fixes or others:
         v = "reject" if v == "reject" else "fix"
     elif v == "fix":
@@ -500,7 +505,10 @@ def mesh_holes(parts: list[dict], allow: tuple | list = (), least: float = .01, 
             if wide < least * size:
                 continue
             c, seen = rim.mean(0), 0
+            face = np.linalg.svd(rim - c)[2][-1]
             for d in dirs:                     # look from outside along d, through the middle of the rim
+                if abs(d @ face) < .2:
+                    continue                   # along the rim, not into it
                 o = c - d * size * 2
                 h = np.cross(d, e2)
                 det = (e1 * h).sum(1)
