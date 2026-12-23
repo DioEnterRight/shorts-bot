@@ -250,8 +250,8 @@ def shortlist(story: dict | None, seed: int | str, lang: str, last: list[dict] |
     if empty:
         raise ValueError(f"no option left for {', '.join(empty)} ({niche or 'no niche'}, {lang})")
     limit, picked = MAX_SHARED.get(work, 4), []
-    for _ in range(4000):
-        c = {s: p[int(rnd.random() ** 2 * min(len(p), 6))] for s, p in pools.items()}    # mostly the best fits, never always the first
+    for k in range(4000):      # mostly the best six fits, never always the first; the longer nothing goes together, the further down the menu
+        c = {s: p[int(rnd.random() ** 2 * min(len(p), 6 + k // 400))] for s, p in pools.items()}
         if _clash(c, m) or any(len(shared(c, f.get("plan") or {})) > limit for f in away) or any(len(shared(c, p)) > limit for p in picked):
             continue
         picked.append(c)
