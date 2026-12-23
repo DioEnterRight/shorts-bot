@@ -5099,7 +5099,8 @@
       "ig_state": "posted",
       "yt_video_id": "7ItdvWyFYno",
       "yt_state": "posted",
-      "published_at": "2026-12-09T19:49+05:30"
+      "published_at": "2026-12-09T19:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-160406-hi-lemon-peel-bio-enzyme-cleane",
@@ -9709,7 +9710,11 @@
       },
       "tag": "vid-20261223-172320-en-free-shipping-thresholds",
       "status": "queued",
-      "created": "2026-12-23T19:43+05:30"
+      "created": "2026-12-23T19:43+05:30",
+      "slot": "2026-12-23 21:36",
+      "ig_media_id": "18088226042544163",
+      "ig_link": "https://www.instagram.com/reel/DhTCvP2tB4d/",
+      "ig_state": "posted"
     },
     {
       "id": "20261223-194553-en-veblen-effect",
