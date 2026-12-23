@@ -3,7 +3,7 @@ name: Cast sheets
 # Pictures and checks of the Indian cast (sz/ours/cast) on free runners, so the owner's PC does not have to draw them all.
 # Runs only on a push to a wip/cast-sheets-* branch. sz/ours/tests/cast_sheets.txt holds one job per line: "<name> <command>[ && <command>]", run from the
 # repo root. The changed proof files and the pictures in sz/ws/qc come back as one artifact per job. Stills at s=1 only (software WebGL): final sheets stay on
-# a real graphics card. Read-only: no secrets, no video, no queue, no data/. At most 8 jobs draw at the same time.
+# a real graphics card. Read-only: no secrets, no video, no queue, no data/. At most 6 jobs of one push draw at the same time.
 on:
   push:
     branches: ["wip/cast-sheets-*"]
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cast-sheets
+  group: cast-sheets-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     name: ${{ matrix.job.name }}
@@ -52,6 +52,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Chrome (software WebGL on a GPU-less runner)
         run: |
           chmod +x sz/ours/ci/chrome.sh

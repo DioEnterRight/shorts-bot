@@ -1,9 +1,10 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-hands-1 for c in kurta saree police chaiwala; do python sz/ours/tools/cast_round.py measure $c --prop br_handlamp; done; python sz/ours/tools/cast_lib.py mid kurta --prop tiffin
-hands-2 for c in auto_driver dhoti sherwani collegian; do python sz/ours/tools/cast_round.py measure $c --prop br_handlamp; done; python sz/ours/tools/cast_lib.py mid saree
-hands-3 for c in kurti uncle cricket_kid topi; do python sz/ours/tools/cast_round.py measure $c --prop br_handlamp; done; python sz/ours/tools/cast_lib.py mid cricket_kid
-hands-4 for p in tiffin kettle chai_rack jhola key_ring; do python sz/ours/tools/cast_round.py measure-prop $p; done; python sz/ours/tools/cast_lib.py mid chaiwala --prop kettle
-acc-1 python sz/ours/tools/cast_lib.py rough topi && python sz/ours/tools/cast_lib.py rough himachali && cd sz/ws && node tools/render.mjs episodes/ex-cast/index.html --q "m=props/key_ring&s=1" --stills 0,1,2,3,4,5,6 --dir qc/acc_keys && node tools/render.mjs episodes/ex-cast/index.html --q "m=props/in_hats&s=1&who=topi" --stills 0,1,2,3 --dir qc/acc_hat_topi
-acc-2 python sz/ours/tools/cast_lib.py rough farmer && python sz/ours/tools/cast_lib.py rough ghagra && cd sz/ws && for w in himachali farmer; do node tools/render.mjs episodes/ex-cast/index.html --q "m=props/in_hats&s=1&who=$w" --stills 0,1,2,3 --dir qc/acc_hat_$w; done
-casual-1 for c in banian_uncle nightie_aunty; do python sz/ours/tools/cast_lib.py rough $c; done
-casual-2 for c in rider hoodie_girl; do python sz/ours/tools/cast_lib.py rough $c; done
+mid-kurta python sz/ours/tools/cast_round.py measure kurta --prop br_handlamp && python sz/ours/tools/cast_lib.py mid kurta; python sz/ours/tools/cast_round.py measure auto_driver --prop br_handlamp && python sz/ours/tools/cast_lib.py mid auto_driver
+mid-dhoti python sz/ours/tools/cast_round.py measure dhoti --prop br_handlamp && python sz/ours/tools/cast_lib.py mid dhoti; python sz/ours/tools/cast_round.py measure sherwani --prop br_handlamp && python sz/ours/tools/cast_lib.py mid sherwani
+mid-collegian python sz/ours/tools/cast_round.py measure collegian --prop br_handlamp && python sz/ours/tools/cast_lib.py mid collegian; python sz/ours/tools/cast_round.py measure uncle --prop br_handlamp && python sz/ours/tools/cast_lib.py mid uncle
+prop-key_ring python sz/ours/tools/cast_round.py measure-prop key_ring; python sz/ours/tools/cast_round.py prop-sheets key_ring
+prop-topi_cap python sz/ours/tools/cast_round.py measure-prop topi_cap; python sz/ours/tools/cast_round.py prop-sheets topi_cap
+prop-himachali_cap python sz/ours/tools/cast_round.py measure-prop himachali_cap; python sz/ours/tools/cast_round.py prop-sheets himachali_cap
+prop-farmer_hat python sz/ours/tools/cast_round.py measure-prop farmer_hat; python sz/ours/tools/cast_round.py prop-sheets farmer_hat
+plants cd sz/ws && python -c "import sys; sys.path.insert(0, '../ours/tools'); import cast_lib; cast_lib.lint([]); cast_lib.bench('ex-cast-grip')" && mkdir -p qc/hand && for p in clean gap sink open wrist place poke; do a=; [ $p = clean ] || a="--plant $p"; node ../ours/tools/hand_measure.mjs episodes/ex-cast-grip/index.html --q "s=.25&who=kurta&prop=tiffin" --t 1.1,2.1,3.1,3.7 --json qc/hand/$p.json $a; done; true
+casual for c in banian_uncle rider hoodie_girl nightie_aunty; do python sz/ours/tools/cast_lib.py rough $c; done

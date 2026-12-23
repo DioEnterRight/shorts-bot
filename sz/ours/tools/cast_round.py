@@ -5,6 +5,7 @@
     python sz/ours/tools/cast_round.py prop-judge <prop>
     python sz/ours/tools/cast_round.py measure <id> [--prop p]       hand_measure on the cast fixture -> <item's proof>/hand_measure.json
     python sz/ours/tools/cast_round.py measure-prop <p> [--who id]   the same for a hand prop (default holder: kurta)
+    python sz/ours/tools/cast_round.py prop-sheets <p> [--who id]    the pictures of a prop with its own file (cast_lib.py prop does those of in_props.js)
     python sz/ours/tools/cast_round.py status                        one line per character and prop
 
 Strict pass = no failed machine row, every grip crop "ok", the judge's own verdict "pass", no finding above "note", and the director did not object.
@@ -28,7 +29,22 @@ import cast_lib
 director = cast_lib.director
 HERE = Path(__file__).resolve().parent
 HAND_FILE = "hand_measure.json"
-OWN_PROP_FACTS: dict[str, str] = {}   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally. The lead adds entries.
+OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally
+    "key_ring": "A bunch of old keys on a steel ring, as a shopkeeper or caretaker in India carries: five keys, each of a different make, and a plain brass tag without lettering. "
+                "The fist closes round the top of the ring, the keys hang under it and swing. Built 1.5x real size.",
+    "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its rim, hollow, with a folded band. As big as the one the man wears. "
+                "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
+    "himachali_cap": "A flat wool Himachali cap with a woven patterned band across the front, taken off the head and held in the hand by its rim, hollow, lined. As big as the one the man wears. "
+                     "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
+    "farmer_hat": "A wide field hat woven from bamboo strips, taken off the head and held in the hand by its rim, hollow. As big as the one the farmer wears. "
+                  "In the first picture the same man stands twice: with the hat on, and bare-headed with the hat in his hand.",
+}
+OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jpg
+    "key_ring": ("m=props/key_ring", "0,1,2,7,8"),
+    "topi_cap": ("m=props/in_hats&who=topi", "0,1,2,3,4"),
+    "himachali_cap": ("m=props/in_hats&who=himachali", "0,1,2,3,4"),
+    "farmer_hat": ("m=props/in_hats&who=farmer", "0,1,2,3,4"),
+}
 PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
     "Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.",
     "Is it the right size in the hand of the figure (a held prop is a little over real size)?",
@@ -187,6 +203,20 @@ def hand_gate(item: str, pf: Path, is_prop: bool) -> None:
         no("the hand measure fails:\n" + "\n".join(ln for ln in log.splitlines() if ln.startswith(("FAIL", "HAND")))[-1500:] + "\n")
 
 
+def own_prop_sheets(name: str, who: str) -> bool:
+    """cast_lib.prop for a prop with its own file: the views of its own demo, then the cast fixture with a character (stagecheck, grip crops, strip)."""
+    pf, (q, times) = proof_dir(name, True), OWN_PROP_VIEWS[name]
+    prop_module(name)
+    cast_lib.lint([])
+    cast_lib.bench(cast_lib.BENCH)
+    st = cast_lib.stills(cast_lib.BENCH, f"{q}&s=1", times, cast_lib.WS / "qc" / cast_lib.BENCH / f"prop_{name}")
+    cast_lib.tile([[(f, (0, .2, 1, .8), 480) for f in st]], pf / "rough_views.jpg")
+    ok = cast_lib.grips(who, name, pf)
+    strip = cast_lib.fixture(who, name, "s=1", cast_lib.PHASES, "strip")
+    cast_lib.tile([[(f, (0, .12, 1, .86), 330) for f in strip[:6]], [(f, (0, .12, 1, .86), 330) for f in strip[6:]]], pf / "mid_strip.jpg")
+    return ok
+
+
 def own_prop_judge(name: str) -> dict:
     """cast_lib.prop_judge for a prop with its own file: its facts, its stamp."""
     pf = proof_dir(name, True)
@@ -258,6 +288,8 @@ def main(argv: list[str]) -> int:
         return 0 if measure(item, prop, pf) else 1
     if len(argv) in (2, 4) and argv[0] == "measure-prop" and argv[2:3] in ([], ["--who"]):
         return 0 if measure(argv[3] if argv[2:] else "kurta", argv[1], proof_dir(argv[1], True)) else 1
+    if len(argv) in (2, 4) and argv[0] == "prop-sheets" and argv[2:3] in ([], ["--who"]) and argv[1] in OWN_PROP_VIEWS:
+        return 0 if own_prop_sheets(argv[1], argv[3] if argv[2:] else "kurta") else 1
     if len(argv) == 3 and argv[0] == "judge" and argv[2] in cast_lib.STAGES:
         return 0 if judge(argv[1], argv[2])["verdict"] == "pass" else 1
     if len(argv) == 2 and argv[0] == "prop-judge":

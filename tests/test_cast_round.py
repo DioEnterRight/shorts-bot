@@ -53,6 +53,7 @@ def bench(tmp_path, monkeypatch):
 
     for name, value in (("WS", ws), ("PROOF", proof), ("CAST", cast), ("OURS", ours), ("FIXTURE", fixture), ("lint", lint), ("pack_reference", lambda: tmp_path / "pack.jpg")):
         monkeypatch.setattr(cast_lib, name, value)
+    monkeypatch.setattr(cast_round, "OWN_PROP_FACTS", {})   # the bench has no props of their own; the real table: the last test of this file
     monkeypatch.setattr(cast_round, "rules_say", lambda f: (1, "FAIL 1.10 s gap") if state["hand_fails"] else (0, ""))   # hand_rules itself: tests/test_hand_rules.py
     lint([])
     write_measure(proof / "kurta", "kurta", "br_handlamp")
@@ -244,3 +245,10 @@ def test_hand_times_fail_loudly_when_the_fixture_changes(bench):
 
 def test_the_real_fixture_gives_the_measure_times():
     assert cast_round.hand_times() == TIMES
+
+
+def test_every_prop_with_its_own_file_has_facts_views_and_a_module():
+    assert set(cast_round.OWN_PROP_FACTS) == set(cast_round.OWN_PROP_VIEWS)
+    for name in cast_round.OWN_PROP_FACTS:
+        files = cast_round.sources(cast_round.prop_module(name))
+        assert files[0].name == f"{name}.js" and (name == "key_ring" or files[1].name == "in_hats.js")
