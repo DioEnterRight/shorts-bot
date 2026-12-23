@@ -9582,6 +9582,32 @@
       "yt_video_id": "LSAvzCHtW3Y",
       "yt_state": "posted",
       "published_at": "2026-12-23T12:24+05:30"
+    },
+    {
+      "id": "20261223-112436-hi-flex-banner-waste-turned-int",
+      "title": "Flex Wala 🛡️ Kachre ke banner se ₹27,000",
+      "topic": "Flex banner waste turned into rain covers for street vendors",
+      "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने फेंके हुए बैनरों से 40 दिन में ₹27,000 कमा लिए!",
+      "duration": 68.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261223-112436-hi-flex-banner-waste-turned-int",
+      "status": "queued",
+      "created": "2026-12-23T13:21+05:30"
     }
   ],
   "version": 2,

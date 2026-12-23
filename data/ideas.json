@@ -4899,6 +4899,24 @@
       "video_id": "20261223-090302-en-why-shopping-carts-got-bigge",
       "status": "produced",
       "created": "2026-12-23T11:22+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
+      "question": "पुराने फ़्लेक्स बैनर का रेहड़ीवालों के लिए क्या इस्तेमाल हो सकता है?",
+      "hook": "इस लड़के ने फेंके हुए बैनरों से 40 दिन में ₹27,000 कमा लिए!",
+      "angle": "Election and shop-opening flex is dumped after the event, yet it is waterproof. A vendor buys a rain cover for far less than a new tarpaulin.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261223-112436-hi-flex-banner-waste-turned-int",
+      "status": "produced",
+      "created": "2026-12-23T13:21+05:30"
     }
   ],
   "backlog": [
@@ -5786,82 +5804,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
-      "title": "Flex Wala 🛡️",
-      "question": "पुराने फ़्लेक्स बैनर का रेहड़ीवालों के लिए क्या इस्तेमाल हो सकता है?",
-      "hook": "इस लड़के ने फेंके हुए बैनरों से 40 दिन में ₹27,000 कमा लिए!",
-      "angle": "Election and shop-opening flex is dumped after the event, yet it is waterproof. A vendor buys a rain cover for far less than a new tarpaulin.",
-      "why_care": "Every viewer sees torn flex banners on the road and has never thought of it as stock.",
-      "payoff": "जो बैनर कल कचरा था, आज ₹27,000 की कमाई है।",
-      "visual_moments": [
-        "Printer's heap of old banners dumped behind the shop",
-        "Rain starts and a fruit vendor's cart stays dry under the covers",
-        "Ledger board building row by row"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Kachre Se Kamayi",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 400,
-            "unit": "cover",
-            "unit_price": 120,
-            "amount": 48000,
-            "seller": "hero",
-            "buyer": "street vendors and tent houses"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "400 kg of used flex"
-          },
-          {
-            "kind": "cost",
-            "amount": 13000,
-            "why": "stitching and eyelets"
-          },
-          {
-            "kind": "cost",
-            "amount": 2000,
-            "why": "transport"
-          }
-        ],
-        "net": 27000,
-        "context": [
-          {
-            "amount": 15,
-            "why": "price per kg the printer charged for flex"
-          },
-          {
-            "amount": 300,
-            "why": "price of a new tarpaulin of the same size"
-          }
-        ]
-      },
-      "research_basis": "evergreen (reference R1 waste→product)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
     },
     {
       "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
