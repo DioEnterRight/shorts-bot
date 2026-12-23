@@ -4861,7 +4861,8 @@
       "ig_state": "posted",
       "yt_video_id": "RWTZV-K_4VI",
       "yt_state": "posted",
-      "published_at": "2026-12-09T15:01+05:30"
+      "published_at": "2026-12-09T15:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-003716-en-sam-brannan-and-the-gold-rus",
@@ -9641,7 +9642,11 @@
       },
       "tag": "vid-20261223-132326-en-unspent-gift-card-balances",
       "status": "queued",
-      "created": "2026-12-23T15:52+05:30"
+      "created": "2026-12-23T15:52+05:30",
+      "slot": "2026-12-23 16:48",
+      "ig_media_id": "17921546193520341",
+      "ig_link": "https://www.instagram.com/reel/DhSgX8Ghdyo/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
