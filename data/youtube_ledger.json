@@ -1591,6 +1591,12 @@
       "video_id": "fz3mEgLkETs",
       "local_id": "20261223-132326-en-unspent-gift-card-balances",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T14:08:20+00:00",
+      "video_id": "iT9sJy9GWrw",
+      "local_id": "20261223-155500-en-the-goldsmith-who-lent-your",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2577,6 +2583,10 @@
     {
       "ts": "2026-12-23T11:42:58+00:00",
       "local_id": "20261223-132326-en-unspent-gift-card-balances"
+    },
+    {
+      "ts": "2026-12-23T14:08:20+00:00",
+      "local_id": "20261223-155500-en-the-goldsmith-who-lent-your"
     }
   ],
   "attempts": [
@@ -3809,6 +3819,11 @@
       "ts": "2026-12-23T11:42:58+00:00",
       "local_id": "20261223-132326-en-unspent-gift-card-balances",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T14:08:20+00:00",
+      "local_id": "20261223-155500-en-the-goldsmith-who-lent-your",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4103,5 +4118,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T13:55:26+00:00"
+  "last_reconcile": "2026-12-23T14:08:20+00:00"
 }
