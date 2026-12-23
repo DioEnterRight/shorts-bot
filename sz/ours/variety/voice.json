@@ -1,0 +1,921 @@
+{
+ "step": "voice",
+ "about": "The narrator's manner in the text; one narrator voice per language stays. No [tags], no names or years in the voice.",
+ "options": {
+  "dry_court_reporter": {
+   "what": "A flat court report: who did what, in what order, without one word of praise or surprise",
+   "how": "Report it like a court clerk. Past tense. Open most lines with the time or the order: 'At dawn', 'He then' (Hindi 'सुबह', 'इसके बाद'). One action in a sentence, 6 to 12 words. Name people by their job. Use no adjective that judges, no joke, no quotes and no word to the viewer.",
+   "not": "It slips into 'incredible' or 'amazing', or every line starts with the same word.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "calm",
+    "tense"
+   ],
+   "p": {
+    "rate": 0.98,
+    "asides": [
+     0,
+     0
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     0
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "At dawn, the handyman took the painting off four iron pegs. He then removed the frame. The frame stayed on the back stairs.",
+      "bad": "At dawn he lifted the painting off its four iron pegs. He stripped off the heavy frame and left it lying on the back stairs.",
+      "why": "times and actions only"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "That night, hairspray was applied to the heat sensor. The sensor went blind. The men then opened more than a hundred steel boxes.",
+      "bad": "On the night, a can of hairspray blinded the heat sensor on the wall. They broke open more than a hundred steel boxes, and poured the stones into bags.",
+      "why": "read like a charge sheet"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "सुबह होते ही आरोपी ने तस्वीर चार खूँटियों से उतारी। इसके बाद उसने फ्रेम अलग किया। फ्रेम पीछे की सीढ़ियों पर छोड़ा गया।",
+      "bad": "सुबह उसने तस्वीर को चार लोहे की खूँटियों से उतार लिया। भारी फ्रेम उसने पीछे की सीढ़ियों पर छोड़ दिया।",
+      "why": "थाने की रिपोर्ट जैसा सीधा बयान"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "इसके बाद आरोपी ने पाँच कबाड़ियों को होटल बुलाया। सबको चुप रहने का निर्देश मिला। फिर सबको गाड़ी से टावर ले जाया गया।",
+      "bad": "फिर पाँच कबाड़ी बड़े होटल में बुलाए, और सबसे कहा, चुप रहना। गाड़ी में बिठाकर वह उन्हें टावर दिखाने ले गया।",
+      "why": "हर क़दम क्रम से, बिना मसाले के"
+     }
+    ]
+   }
+  },
+  "neighbour_over_the_wall": {
+   "what": "Hot gossip over the wall: 'Now, get this', as if the viewer stands beside the teller",
+   "how": "Tell it as fresh gossip to a neighbour. Open two or three lines with 'Now,', 'And get this,' or 'Honestly,' (Hindi 'अब सुनिए,', 'और मज़े की बात,'). Easy spoken words, 8 to 16 words a sentence. Say 'you' (आप) once or twice. Add one or two dry remarks about what people are like.",
+   "not": "It becomes a shouting presenter ('Guys, listen!') or says 'you' in every line.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "sly",
+    "curious"
+   ],
+   "p": {
+    "rate": 1.02,
+    "asides": [
+     1,
+     2
+    ],
+    "spoken": [
+     0,
+     1
+    ],
+    "you": [
+     1,
+     2
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "Now, you know how people are. A potato for free, they would not touch. Put a soldier beside it, and the whole street wants a look.",
+      "bad": "People were starving, but they said that the potato was food for pigs. All day long they marched up and down, and nobody was allowed to come near.",
+      "why": "a neighbour's opinion carries the point"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Now get this, the man ran a little shop. Honestly, he reads the small print, which is more than some of us do.",
+      "bad": "A retired shopkeeper read the rules of a lottery, and saw that it was broken. He bought two thousand dollars of tickets as a test, and sorted the losing tickets on his kitchen table.",
+      "why": "gossip with one dry dig"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "अब सुनिए जी, आपको यक़ीन नहीं होगा, पढ़ा-लिखा इंजीनियर बैठकर पुडिंग के कप गिन रहा था। भगवान ही बचाए।",
+      "bad": "एक इंजीनियर ने बारह हज़ार कप पुडिंग ख़रीदी, और दुनिया मुफ़्त घूम ली। फिर उसे सबसे सस्ती चीज़ मिली, चॉकलेट पुडिंग का एक छोटा कप।",
+      "why": "पड़ोस की गपशप का लहजा"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "और मज़े की बात सुनिए, खेत आलू का था और बाहर सिपाही खड़े थे। अब पड़ोसी का मन तो डोलेगा ही।",
+      "bad": "राजा ने उसे बंजर खेत दिया, और उसने साथ में पहरेदार माँगे। दिन भर वे खेत के चारों ओर घूमते, और किसी को पास नहीं आने देते।",
+      "why": "लोगों के स्वभाव पर एक चुटकी"
+     }
+    ]
+   }
+  },
+  "proud_museum_guide": {
+   "what": "A proud guide who points at one exhibit after another: 'Look at these four pegs'",
+   "how": "Speak like a guide who loves this exhibit. Open lines with 'Here is', 'Look at' or 'This little' (Hindi 'ये देखिए', 'ज़रा'). Name the thing before the person who touches it. Warm, full sentences of 10 to 16 words. Say 'you' (आप) once or twice. No quotes. Never mock anyone.",
+   "not": "It turns into an advert full of 'world famous' and 'priceless', with nothing to look at.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi kahanikar",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "curious",
+    "hopeful",
+    "calm"
+   ],
+   "p": {
+    "rate": 0.98,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     1,
+     2
+    ],
+    "pause": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Look at these four iron pegs, because you will meet them again. This is what held her, until a handyman lifted her off.",
+      "bad": "At dawn he lifted the painting off its four iron pegs. Police searched for two years, while she lay in a trunk in his rented room, under a false bottom.",
+      "why": "the object is pointed at first"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Here is the little burr itself, and we are very fond of it. Look closely, and you will find hundreds of tiny hooks.",
+      "bad": "He pulled off a single burr, and instead of swearing, he looked at it. Under his microscope, he saw that it was covered in hundreds of tiny hooks.",
+      "why": "the exhibit is shown with pride"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "ये देखिए, हमारी छोटी लाल किताब। पेट्रोल से लेकर होटल के पते तक, आपके सफ़र का पूरा इंतज़ाम इसी में है।",
+      "bad": "तो भाइयों ने एक छोटी लाल किताब छापी, बिल्कुल मुफ़्त। उसमें पेट्रोल, मरम्मत और होटल के पते थे।",
+      "why": "चीज़ को गर्व से दिखाया गया"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "आप ज़रा इस नन्हे काँटे को देखिए। सूक्ष्मदर्शी के नीचे इसमें सैकड़ों हुक दिखाई देते हैं।",
+      "bad": "उसने एक काँटा निकाला, और ग़ुस्से की जगह उसे ध्यान से देखा। माइक्रोस्कोप में उस पर सैकड़ों छोटे हुक दिखे।",
+      "why": "गाइड उँगली रखकर दिखाता है"
+     }
+    ]
+   }
+  },
+  "whispering_accomplice": {
+   "what": "A partner in the job whispers 'we' and 'now' in short lines, right beside the hero",
+   "how": "Speak as a partner inside the job. Present tense. Say 'we' and 'our' (Hindi 'हम', 'हमारा'). Short sentences of 2 to 9 words, several in one line. Open lines with 'Quiet.', 'Now' or 'Good.' (Hindi 'धीरे।', 'अब'). At most two words to the viewer. Show the next move; never explain a law.",
+   "not": "It uses a [whisper] tag (banned) or slides back to 'he did this, then he did that'.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "intimate"
+   ],
+   "p": {
+    "rate": 0.97,
+    "asides": [
+     0,
+     0
+    ],
+    "spoken": [
+     0,
+     1
+    ],
+    "you": [
+     0,
+     2
+    ],
+    "pause": "both"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Quiet. That sensor feels our heat. One puff of hairspray. Good. Now it feels nothing.",
+      "bad": "On the night, a can of hairspray blinded the heat sensor on the wall. They worked in the dark for hours, and one of them packed a salami sandwich for the job.",
+      "why": "we are inside the room"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Stay in the storeroom with me. Monday comes. The doors stay shut. Now we move.",
+      "bad": "On Sunday night he hid in a storeroom, and waited for Monday, when the museum was shut. At dawn he lifted the painting off its four iron pegs.",
+      "why": "present tense, a partner's orders"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "धीरे। कोठरी से अभी बाहर नहीं निकलना। सुबह होने दो। बस, अब चलते हैं।",
+      "bad": "रात भर वह एक छोटी कोठरी में छिपा रहा। सुबह उसने तस्वीर को चार लोहे की खूँटियों से उतार लिया।",
+      "why": "साथी कान में बोल रहा है"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "देखो, कबाड़ी गाड़ी में बैठ गए। अब हमें बस चुप रहना है। टावर सामने है। वो घबराया वाला, वही हमारा है।",
+      "bad": "गाड़ी में बिठाकर वह उन्हें टावर दिखाने ले गया। उसने वही चुना, जो सबसे ज़्यादा घबराया हुआ था।",
+      "why": "'हमें' और छोटे वाक्य"
+     }
+    ]
+   }
+  },
+  "deadpan_understater": {
+   "what": "A huge event, then one tiny calm remark, as if it were a small nuisance",
+   "how": "State each big event plainly. Two or three times, follow it with a short calm remark of 3 to 7 words that plays it down: 'This was awkward.' (Hindi 'चलिए, ठीक है।'). Make each remark different. No exclamation marks, quotes or words to the viewer, and never funny, crazy or amazing.",
+   "not": "The remark is repeated, or it explains the joke.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone dark_funny",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "sly",
+    "playful"
+   ],
+   "p": {
+    "rate": 0.98,
+    "asides": [
+     2,
+     3
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     0
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "Four soldiers picked up a tank and carried it over the road. Two passing cyclists had some questions.",
+      "bad": "Four soldiers picked up a tank, and they carried it across the road. Two Frenchmen on bicycles saw it, and they nearly fell off.",
+      "why": "a mad sight told calmly"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "His garage filled with pudding. Then his living room. The family regarded this as a development.",
+      "bad": "His garage filled up, his living room filled up, and the deadline was getting close.",
+      "why": "the trouble is played down"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "गैराज पुडिंग से भर गया। आख़िरी तारीख़ भी सिर पर थी। मामला ज़रा-सा टेढ़ा था।",
+      "bad": "उसका गैराज भर गया, और आख़िरी तारीख़ पास आ गई।",
+      "why": "बड़ी मुसीबत, छोटी-सी टिप्पणी"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "राजा ने खेत दिया, और साथ में पहरेदार भी। आलू के लिए। चलिए, ठीक है।",
+      "bad": "राजा ने उसे बंजर खेत दिया, और उसने साथ में पहरेदार माँगे।",
+      "why": "बिना हँसे हँसी"
+     }
+    ]
+   }
+  },
+  "live_match_commentary": {
+   "what": "Live commentary: present tense, short bursts, each move called as it happens",
+   "how": "Call it live like a match. Present tense only. Bursts of 2 to 8 words, several in one line. Say a big move twice: 'They lift. They lift it!' Open lines with 'And', 'Here' or 'Oh' (Hindi 'और', 'लीजिए'). At most one exclamation mark in a line. No quotes. Never stop to explain; never use past tense.",
+   "not": "Every line shouts, or past tense creeps back in.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi mazedaar_desi (energy)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "playful",
+    "tense"
+   ],
+   "p": {
+    "rate": 1.03,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Here he comes. Smock on, painting under it. Down the stairs, through the door, and he is out!",
+      "bad": "A museum handyman walked out of the Louvre with the Mona Lisa under his smock.",
+      "why": "each step called as it happens"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "And they lift. They lift the tank! Four men, one tank, straight across the road.",
+      "bad": "Four soldiers picked up a tank, and they carried it across the road.",
+      "why": "present tense bursts"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "और ये आया मज़दूर। कोट के नीचे तस्वीर। एक क़दम, दूसरा क़दम, और बाहर!",
+      "bad": "एक मज़दूर मोना लीसा को कोट के नीचे छिपाकर म्यूज़ियम से निकल गया।",
+      "why": "आँखों देखा हाल"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "लीजिए, शाम हो गई। पहरेदार जा रहे हैं, जा रहे हैं। और गाँव वाले सीधे बाड़ के ऊपर!",
+      "bad": "पर हर शाम पहरेदार चुपचाप घर चले जाते, यही उसका हुक्म था। रात को गाँव वाले बाड़ कूदे, और आलू चुरा ले गए।",
+      "why": "कमेंट्री की रफ़्तार"
+     }
+    ]
+   }
+  },
+  "bedtime_storyteller": {
+   "what": "A slow bedtime telling: long gentle sentences joined with 'and', nothing is rushed",
+   "how": "Tell it softly, like a bedtime story. Past tense. Long smooth sentences of 14 to 22 words joined with 'and' (और). Open one or two lines with 'And so' (Hindi 'तो हुआ यूँ कि'). Call people by their job. Never write 'once upon a time'. No jokes, no quotes, no words to the viewer.",
+   "not": "It turns into baby talk, or one sentence runs on past 25 words.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "hopeful",
+    "intimate",
+    "sad"
+   ],
+   "p": {
+    "rate": 0.97,
+    "asides": [
+     0,
+     0
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     0
+    ],
+    "pause": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "And so the engineer walked home from the hills with his dog, and both of them were covered in little burrs.",
+      "bad": "A Swiss engineer came home from a hunt in the hills with his dog. The dog was covered from its nose to its tail, and so were his trousers.",
+      "why": "one soft flowing sentence"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "And so the weak little glue waited for years in its laboratory, and nobody could think what it was for.",
+      "bad": "For years he showed it to everyone at work, and nobody could think of a use for it.",
+      "why": "patient and warm"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "तो हुआ यूँ कि एक इंजीनियर अपने कुत्ते के साथ पहाड़ों से लौटा, और कुत्ता भी काँटों से भरा था और उसकी पैंट भी।",
+      "bad": "एक इंजीनियर अपने कुत्ते के साथ पहाड़ों से घर लौटा। कुत्ता और उसकी पैंट, दोनों काँटों से भरे थे।",
+      "why": "नानी की कहानी जैसी धीमी चाल"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "और फिर धीरे-धीरे लोग खाने के लिए दूर-दूर निकलने लगे, सड़कें भरती गईं, और टायर चुपचाप घिसते रहे।",
+      "bad": "लोग खाने निकले, सड़कें भर गईं, और टायर घिसने लगे। बीस साल तक वह किताब मुफ़्त बँटती रही।",
+      "why": "एक लंबा, मुलायम वाक्य"
+     }
+    ]
+   }
+  },
+  "bookkeeper_tally": {
+   "what": "A bookkeeper adds it up aloud: a number, then 'Cost' or 'Gain', like lines in a ledger",
+   "how": "Talk like a bookkeeper. Put a number from your facts into most lines. After a key move say what it cost or gained in a fragment: 'Cost: one olive.' Open those lines with 'Cost', 'Gain' or 'Total' (Hindi 'दाम', 'कमाई', 'कुल'). Use only numbers your facts give. No adjectives, no quotes.",
+   "not": "Numbers are invented or rounded up to sound bigger.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit hindi style.md language (every number exact)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "busy",
+    "serious"
+   ],
+   "p": {
+    "rate": 1.0,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "One salad. One olive. Most trays came back with it still there. Cost of leaving it out: nothing.",
+      "bad": "On every salad there were leaves, some tomato, and exactly one black olive. And he saw that most of the trays came back with the olive still on them.",
+      "why": "the story is counted, not praised"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Price of one cup: twenty five cents. Ten labels: one thousand miles. Cups bought: twelve thousand.",
+      "bad": "For every ten labels that you mailed in, the company gave you a thousand airline miles. It cost twenty five cents, and the miles on its label were worth far more.",
+      "why": "three ledger lines"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "एक कप का दाम, पच्चीस सेंट। दस लेबल, हज़ार मील। कुल ख़रीद, बारह हज़ार कप।",
+      "bad": "दस लेबल भेजो, और हवाई सफ़र के हज़ार मील पाओ। फिर उसे सबसे सस्ती चीज़ मिली, चॉकलेट पुडिंग का एक छोटा कप।",
+      "why": "बही-खाते जैसी गिनती"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "कबाड़ी बुलाए, पाँच। टावर, एक। वसूली, पूरे दाम। ऊपर की कमाई, रिश्वत।",
+      "bad": "फिर पाँच कबाड़ी बड़े होटल में बुलाए, और सबसे कहा, चुप रहना। उस आदमी ने पूरे टावर के पैसे दिए, ऊपर से रिश्वत भी।",
+      "why": "हिसाब से कहानी"
+     }
+    ]
+   }
+  },
+  "voices_of_the_people": {
+   "what": "The people talk: short quoted lines carry the story and the narrator only links them",
+   "how": "Put three or four short lines in double quotes into the mouths of people in the story. Your own part is tiny: 'He asks.' 'They frown.' Present tense. A quote only repeats what your facts say was said, ordered or offered. 'You' or आप inside a quote counts too: two at most. Never invent private thoughts.",
+   "not": "Long speeches, or quotes that add a claim the facts do not have.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone and style.md language (dialogue quoted, short)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "busy",
+    "sly"
+   ],
+   "p": {
+    "rate": 1.0,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     3,
+     4
+    ],
+    "you": [
+     0,
+     2
+    ],
+    "pause": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "He walks into the kitchen. \"What does a salad cost?\" The cooks count the plate. \"Then lose the olive.\"",
+      "bad": "He walked into the kitchen, and he asked the cooks what a salad costs. So he picked up one olive, and he told them to leave it out.",
+      "why": "the mouths do the work"
+     },
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "The villagers frown. \"That is pig food.\" The chemist turns to the king. \"Give me soldiers.\"",
+      "bad": "People were starving, but they said that the potato was food for pigs. The king gave him a poor, sandy field, and he asked for armed guards as well.",
+      "why": "two quotes tell the problem and the plan"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "डिब्बे पर लिखा है। \"दस लेबल भेजो, हज़ार मील पाओ।\" इंजीनियर दुकान वालों से कहता है। \"दुनिया ख़त्म होने वाली है।\"",
+      "bad": "वह दुकान दुकान घूमा, और हर शेल्फ़ ख़ाली कर दी। लोगों से उसने कहा, दुनिया ख़त्म होने वाली है।",
+      "why": "बातचीत से कहानी"
+     },
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "भाई दरवाज़े पर ठिठकता है। लाल किताबें मेज़ के नीचे दबी हैं। वह कहता है, \"मुफ़्त चीज़ की कोई इज़्ज़त नहीं।\"",
+      "bad": "उसकी लाल किताबें एक टूटी मेज़ को सहारा दे रही थीं। मुफ़्त चीज़ की कोई इज़्ज़त नहीं, उसने कहा, और लाल किताब पर दाम लगा दिया।",
+      "why": "छोटे संवाद, असली बात"
+     }
+    ]
+   }
+  },
+  "clue_by_clue_detective": {
+   "what": "A detective lays down clues one by one, each a thing the viewer can see",
+   "how": "Tell it as a case being solved. Name a physical thing in a key line and call it a clue: 'Clue one: a can of hairspray.' (Hindi 'पहला सुराग़'). Count to three. Sentences of 4 to 12 words. Open lines with 'Clue', 'Notice' or 'Remember' (Hindi 'ग़ौर कीजिए'). No quotes. Keep the deciding clue for the twist.",
+   "not": "Clues are vague ideas ('greed') and not things on screen.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english true_crime fit",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "sly",
+    "serious"
+   ],
+   "p": {
+    "rate": 0.98,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Clue one, a can of hairspray. Clue two, a salami sandwich. Remember the sandwich.",
+      "bad": "On the night, a can of hairspray blinded the heat sensor on the wall. They worked in the dark for hours, and one of them packed a salami sandwich for the job.",
+      "why": "things are filed as evidence"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Notice the leather bag. Notice how tired they look. Now notice the one rough stone that rolls out.",
+      "bad": "They asked the clerk to lock up a leather bag, and they would not say what was in it. The clerk peeked inside, and a rough diamond rolled out into his palm.",
+      "why": "the eye is told where to go"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "पहला सुराग़, अख़बार की एक ख़बर। दूसरा सुराग़, सरकारी मोहर वाला काग़ज़। वो काग़ज़ याद रखिए।",
+      "bad": "उसने यह ख़बर होटल में पढ़ी, और मुस्कुराया। उसने सरकारी मोहर वाले नकली काग़ज़ छपवा लिए।",
+      "why": "सुराग़ गिनकर"
+     },
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "पहला सुराग़, एक बंजर खेत। दूसरा, बाहर पहरेदार। ग़ौर कीजिए, वे दिन भर घूमते हैं।",
+      "bad": "राजा ने उसे बंजर खेत दिया, और उसने साथ में पहरेदार माँगे। दिन भर वे खेत के चारों ओर घूमते, और किसी को पास नहीं आने देते।",
+      "why": "जासूस की तरह ध्यान दिलाना"
+     }
+    ]
+   }
+  },
+  "elder_with_sayings": {
+   "what": "A wise elder at home: warm plain words and a homely saying after the big moment",
+   "how": "Speak like an elder who has seen it all. Past tense, kitchen words. After a big moment add one homely saying of your own about people, under 12 words: 'Greed walks faster than sense.' (Hindi 'लालच बुरी बला है'-style, your own). One or two sayings in the film. Never credit a saying to a famous person.",
+   "not": "Preaching at the viewer, or a moral after every line.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi tone mazedaar_desi; style.md language (moral in present tense)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "funny",
+    "intimate",
+    "hopeful"
+   ],
+   "p": {
+    "rate": 0.97,
+    "asides": [
+     1,
+     2
+    ],
+    "spoken": [
+     0,
+     1
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Those rich men heard of a few shiny stones and left their good sense at home. Greed walks faster than thinking.",
+      "bad": "By evening the richest men in the city had heard, and they all wanted in. The cousins led them blindfolded for days, up to a lonely hill in the west.",
+      "why": "the elder judges gently"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "He read the rules, every dull line of them. Patience, my dear, is only another word for reading.",
+      "bad": "A retired shopkeeper read the rules of a lottery, and saw that it was broken. But when the big prize was not won, the money rolled down to the small winners.",
+      "why": "a saying after the deed"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards",
+      "good": "लोगों का क्या है, मुफ़्त मिले तो नाक सिकोड़ें, और पहरे में रखा हो तो जान दे दें।",
+      "bad": "लोग भूखे थे, पर कहते थे, आलू तो सूअर खाते हैं। गाँव वाले सोचते, अंदर कौन सा ख़ज़ाना है।",
+      "why": "घर के बड़े की कहावत"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "अरे, लालच में तो होशियार आदमी भी टावर ख़रीद ले। और ठगा जाए, तो शर्म मुँह सिल देती है।",
+      "bad": "उस आदमी ने पूरे टावर के पैसे दिए, ऊपर से रिश्वत भी। वह पुलिस का इंतज़ार करता रहा, पर शर्म के मारे कबाड़ी चुप रहा।",
+      "why": "अनुभव वाली बात"
+     }
+    ]
+   }
+  },
+  "fan_of_the_trickster": {
+   "what": "A breathless fan who cannot believe the nerve: 'And the cheek of it'",
+   "how": "Sound like a fan of the clever one. Present tense. After a bold move add one short cheer about the nerve: 'The cheek of it.' (Hindi 'क्या जिगरा है!'). Open lines with 'And then' or 'Oh, and' (Hindi 'और हद देखिए,'). Sentences under 12 words. Cheer the idea, never harm done to anyone.",
+   "not": "The cheer comes after every line, or it praises the crime.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "business",
+    "trick"
+   ],
+   "moods": [
+    "playful",
+    "sly",
+    "funny",
+    "busy"
+   ],
+   "p": {
+    "rate": 1.03,
+    "asides": [
+     1,
+     3
+    ],
+    "spoken": [
+     0,
+     1
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "And then he sells it again. The same tower. The nerve of this man.",
+      "bad": "So he came back to Paris, took out the same letter paper, and invited five more dealers.",
+      "why": "admiration in three beats"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "Oh, and the pudding counts as a gift. So he gets a tax break too. Beautiful.",
+      "bad": "He paid three thousand dollars. And the pudding was a gift, so he even got a tax break.",
+      "why": "a fan enjoys the extra win"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "और हद देखिए, वही काग़ज़ फिर निकाल लिया। नए कबाड़ी, वही टावर। क्या जिगरा है!",
+      "bad": "तो वह लौटा, वही नकली काग़ज़ निकाले, और पाँच नए कबाड़ी बुलाए।",
+      "why": "ठग की हिम्मत पर हैरानी"
+     },
+     {
+      "src": "examples/hi.json pudding-miles",
+      "good": "और ऊपर से टैक्स में छूट भी। वाह उस्ताद, वाह।",
+      "bad": "ऊपर से दान के लिए उसे टैक्स में छूट भी मिली।",
+      "why": "शागिर्द जैसी दाद"
+     }
+    ]
+   }
+  },
+  "friend_of_the_fooled": {
+   "what": "A kind voice on the loser's side that sighs for whoever is fooled or left behind",
+   "how": "Stand beside the one who is fooled or left behind. Past tense, gentle. Open a few lines with 'Poor', 'Think of' or 'And he' (Hindi 'बेचारा', 'ज़रा सोचिए'). Say only what your facts show that person did and paid. Sentences of 6 to 14 words. No quotes. One soft joke at most; never laugh at them.",
+   "not": "It invents their family or feelings, or turns into a sad lecture.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_mark",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "business",
+    "trick"
+   ],
+   "moods": [
+    "sad",
+    "serious",
+    "intimate",
+    "calm"
+   ],
+   "p": {
+    "rate": 0.97,
+    "asides": [
+     0,
+     1
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "both"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Poor man. He paid for seven thousand tons of iron, and a bribe on top. Then he could not tell anyone.",
+      "bad": "That man paid for seven thousand tons of iron, and he even added a bribe. He waited for the police, but the dealer was too ashamed to tell anyone.",
+      "why": "the loss is felt from his side"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Think of the poor clerk, with one rough little stone in his palm. Why would he doubt it?",
+      "bad": "The clerk peeked inside, and a rough diamond rolled out into his palm.",
+      "why": "we see why it fooled him"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower",
+      "good": "बेचारा कबाड़ी। पूरे टावर के पैसे दिए, रिश्वत अलग। और शर्म ऐसी कि किसी को बता भी न सका।",
+      "bad": "उस आदमी ने पूरे टावर के पैसे दिए, ऊपर से रिश्वत भी। वह पुलिस का इंतज़ार करता रहा, पर शर्म के मारे कबाड़ी चुप रहा।",
+      "why": "ठगे गए के साथ हमदर्दी"
+     },
+     {
+      "src": "examples/hi.json mona-lisa",
+      "good": "ज़रा म्यूज़ियम वालों की सोचिए। पूरा एक दिन खाली दीवार सामने रही, और बेचारों को ख़बर तक न हुई।",
+      "bad": "पूरे एक दिन तक किसी ने खाली दीवार पर ध्यान नहीं दिया।",
+      "why": "पीछे छूटे आदमी की नज़र"
+     }
+    ]
+   }
+  },
+  "patient_mechanic": {
+   "what": "A patient mechanic: cause, 'so', effect, and one everyday comparison",
+   "how": "Explain it like a patient mechanic. Every line says why the next thing happens. Open lines with 'So', 'Which means' or 'Because of that' (Hindi 'इसलिए', 'यानी'). Use one everyday comparison, such as a leak, a key or a latch. Sentences of 9 to 16 words. No jokes, no feelings, no quotes.",
+   "not": "It becomes a textbook with hard words, or the chain of 'so' breaks.",
+   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english why_mechanism; style.md story (mechanism plus one analogy)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "serious",
+    "calm",
+    "hopeful"
+   ],
+   "p": {
+    "rate": 1.0,
+    "asides": [
+     0,
+     0
+    ],
+    "spoken": [
+     0,
+     0
+    ],
+    "you": [
+     0,
+     1
+    ],
+    "pause": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide",
+      "good": "People drove very little, so their tyres lasted for ages. Which means a tyre maker first had to get them driving.",
+      "bad": "Nobody drove far, so nobody wore out a tyre, and nobody came back for another. So the brothers printed a little red book, and they gave it away for free.",
+      "why": "cause leads to effect"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "A salad is priced by the things on the plate. So one olive less is like a tiny leak fixed on every tray.",
+      "bad": "The price went up with the number of things on the plate, and the olive was number five. But the airline served millions of salads, and that one olive came to forty thousand dollars a year.",
+      "why": "one comparison makes it clear"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide",
+      "good": "गाड़ी कम चलती थी, इसलिए टायर कम घिसते थे। यानी टायर बेचने से पहले लोगों को घुमाना ज़रूरी था।",
+      "bad": "कोई दूर नहीं जाता था, तो टायर घिसते ही नहीं थे। तो भाइयों ने एक छोटी लाल किताब छापी, बिल्कुल मुफ़्त।",
+      "why": "वजह से नतीजा"
+     },
+     {
+      "src": "examples/hi.json burr-hook",
+      "good": "काँटे पर हुक थे और कपड़े पर फंदे, इसलिए दोनों चिपक गए। बिल्कुल जैसे कुंडी में कड़ी।",
+      "bad": "माइक्रोस्कोप में उस पर सैकड़ों छोटे हुक दिखे। हुक कपड़े के छोटे फंदों में फँस गए थे।",
+      "why": "एक घरेलू मिसाल"
+     }
+    ]
+   }
+  }
+ }
+}

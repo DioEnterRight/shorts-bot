@@ -1,0 +1,630 @@
+{
+ "step": "tempo",
+ "about": "The rhythm of short, middle and long lines across the film.",
+ "options": {
+  "slow_to_sprint": {
+   "what": "Opens with long flowing lines and ends in short quick hits.",
+   "how": "Lines 1-4 long, 5-8 middle, 9-12 short. With another line count keep the thirds: first third long, last third short. Pause before the twist. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The end slides back into long explaining sentences just when it should hit.",
+   "from": "sz-story script.md, Language: emphasis comes from sentence length; a short sentence after a long one hits",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "grand",
+    "shock"
+   ],
+   "p": {
+    "pattern": "LLLLMMMMSSSS",
+    "breath": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich, lines re-cut",
+      "good": "But the land belonged to a grumpy old man who hated litter. / He found the bag, shook his head, and called the police at once. / Inside it lay torn vault envelopes. / And beside them lay a salami sandwich.",
+      "bad": "The land belonged to an old man who hated litter. / He found the bag and then called the police. / Inside lay torn envelopes from the diamond vault. / Beside them lay a half eaten salami sandwich.",
+      "why": "MMSS: the film gets faster as it goes (words 12-13-6-7); the bad one is even"
+     },
+     {
+      "src": "examples/en.json burr-hook, lines re-cut",
+      "good": "An engineer came home from a long hunt in the hills, with his dog trotting beside him. / The dog was covered from its nose to its tail in burrs, and so were both his trousers. / He pulled off one burr, and instead of swearing, he looked at it.",
+      "bad": "An engineer came home from a hunt with his dog. / The dog and his trousers were covered in burrs. / He pulled off one burr and looked closely at it.",
+      "why": "LLM: the film gets faster as it goes (words 17-18-13); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "जयपुर का एक हलवाई रोज़ रात को दुकान के पीछे अपनी तराज़ू चमकाता था। / पड़ोसी हँसते थे कि इतनी रात को इतनी सफ़ाई किसके लिए। / पर एक रात बिल्ली ने तराज़ू गिराई और नीचे चुंबक निकला।",
+      "bad": "जयपुर का हलवाई रोज़ अपनी तराज़ू साफ़ करता था। / पड़ोसी उसे देखकर रोज़ रात को हँसते थे। / पर एक रात तराज़ू के नीचे चुंबक निकला।",
+      "why": "LMM: the film gets faster as it goes (words 14-11-11); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "मुंबई के एक डब्बेवाले ने वह पुराना डिब्बा खोलकर देखा। / पर अंदर रोटी नहीं थी। / वहाँ एक चाबी पड़ी थी।",
+      "bad": "डब्बेवाले ने एक पुराना डिब्बा खोलकर अंदर देखा। / डिब्बे के अंदर उसे रोटी नहीं मिली। / वहाँ रोटी की जगह एक चाबी थी।",
+      "why": "MSS: the film gets faster as it goes (words 10-5-5); the bad one is even"
+     }
+    ]
+   }
+  },
+  "sprint_to_slow": {
+   "what": "Snaps open in short jabs, then settles into long storytelling lines.",
+   "how": "Lines 1-4 short, 5-8 middle, 9-12 long. With another line count keep the thirds: first third short, last third long. Pause after the first line. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The short opening turns into a list of names and places instead of actions.",
+   "from": "sz-story script.md, Language: a full stop is a beat",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "curious",
+    "intimate"
+   ],
+   "p": {
+    "pattern": "SSSSMMMMLLLL",
+    "breath": "hook"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note, lines re-cut",
+      "good": "A chemist wanted the strongest glue. / He made the weakest one instead. / It held a sheet of paper, yet a child could peel it off again. / For years he showed it at work, and nobody could think of a use.",
+      "bad": "A chemist wanted to make the strongest glue there was. / Instead he made the weakest glue anyone had seen. / It held paper, but a child could peel it off. / For years nobody at work could find a use for it.",
+      "why": "SSMM: fast start, then the viewer is held in long lines (words 6-6-14-14); the bad one is even"
+     },
+     {
+      "src": "examples/en.json potato-guards, lines re-cut",
+      "good": "But every evening, the guards packed up and went home, exactly as ordered. / So at night the villagers climbed the fence in the dark, and they stole as many as they could carry. / They planted the potatoes in their own gardens, and the guards had strict orders to see nothing at all.",
+      "bad": "Every evening the guards packed up and went home as ordered. / So the villagers climbed the fence and stole the potatoes at night. / They planted them at home and the guards saw nothing.",
+      "why": "MLL: fast start, then the viewer is held in long lines (words 13-20-19); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "पटना की एक सब्ज़ीवाली थी। / उसने तराज़ू उल्टी रख दी। / बाज़ार के सब लोग उसे पागल समझने लगे थे।",
+      "bad": "पटना की सब्ज़ीवाली ने एक दिन तराज़ू उल्टी रखी। / उसे देखकर पूरे बाज़ार के लोग हैरान हो गए। / सब उसे पागल समझकर उसका मज़ाक़ उड़ाने लगे।",
+      "why": "SSM: fast start, then the viewer is held in long lines (words 5-5-9); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "लखनऊ का एक डाकिया रुका। / चिट्ठी पर लिखा घर तो कब का गिर चुका था। / फिर भी उसने उसी खंडहर का टूटा दरवाज़ा खटखटाया।",
+      "bad": "लखनऊ में एक डाकिया चिट्ठी देखकर रास्ते में रुक गया। / उस पर लिखा घर बहुत पहले ही गिर चुका था। / फिर भी उसने जाकर उस खंडहर का दरवाज़ा खटखटाया।",
+      "why": "SMM: fast start, then the viewer is held in long lines (words 5-10-9); the bad one is even"
+     }
+    ]
+   }
+  },
+  "pairs_short": {
+   "what": "Two short lines, then two long ones, again and again; it opens with a double punch.",
+   "how": "Write in pairs: two short, two long, two short, two long, two short, two long. The short pair drops a fact, the long pair unpacks it. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The long pair explains what the viewer already sees.",
+   "from": "sz-story script.md, Language: emphasis from sentence length and pauses",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "sad",
+    "shock"
+   ],
+   "p": {
+    "pattern": "SSLLSSLLSSLL",
+    "breath": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds, lines re-cut",
+      "good": "Two cousins walked into a bank. / They looked tired, scared and poor. / They asked the clerk to lock up a heavy leather bag, and they would not say what was inside. / The curious clerk peeked in, and a rough diamond rolled right out of the bag into his open palm.",
+      "bad": "Two cousins walked into a bank looking tired and poor. / They asked the clerk to lock up a leather bag. / They would not tell him what was inside it. / He peeked and a rough diamond rolled into his palm.",
+      "why": "SSLL: drop, drop, then unpack (words 6-6-19-19); the bad one is even"
+     },
+     {
+      "src": "examples/en.json one-olive, lines re-cut",
+      "good": "The price of a salad went up with every single thing on the plate, and the olive was number five. / So the boss picked up one small black olive, and he told the cooks to leave it off every tray. / Not one passenger wrote a letter. / Nobody even noticed it was gone.",
+      "bad": "The salad price rose with each thing on the plate. / The boss told the cooks to drop the olive. / Not one passenger wrote to complain about that. / In fact nobody even noticed it was gone.",
+      "why": "LLSS: drop, drop, then unpack (words 20-20-6-6); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "भोपाल की झील बिल्कुल शांत थी। / पर घाट से नाव ग़ायब थी। / मछुआरे ने देखा कि रेत पर घसीटने का नहीं, पहियों का निशान बना था। / किसी ने रातों रात नाव ठेले पर लादकर कबाड़ी की दुकान पहुँचा दी थी।",
+      "bad": "भोपाल की झील से एक रात नाव ग़ायब हो गई। / मछुआरे को रेत पर पहियों के निशान मिले। / कोई नाव को ठेले पर रखकर ले गया था। / वह नाव कबाड़ी की दुकान पर पहुँच गई थी।",
+      "why": "SSLL: drop, drop, then unpack (words 6-6-14-14); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "कानपुर के दर्ज़ी ने हर जेब के भीतर गुप्त रंग का धागा सिल दिया। / जब चोरी की कमीज़ें सस्ती बिकने लगीं, तो वह चुपचाप जेबें पलटने लगा। / और लाल धागा मिल गया। / साथ में चोर भी मिला।",
+      "bad": "कानपुर के दर्ज़ी ने हर जेब में धागा सिला। / चोरी की कमीज़ें बाज़ार में सस्ती बिकने लगीं। / उसने जेबें पलटीं और लाल धागा पाया। / इसी धागे से चोर भी पकड़ा गया।",
+      "why": "LLSS: drop, drop, then unpack (words 14-13-5-5); the bad one is even"
+     }
+    ]
+   }
+  },
+  "valley": {
+   "what": "Long lines, then a tight volley of short ones in the middle, then long again.",
+   "how": "Lines 1-3 long, 4-9 short, 10-12 long. With another line count keep it: a quarter long, half short, a quarter long. The volley is the action itself. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The volley becomes six facts with no action; each short line needs one thing moving.",
+   "from": "sz-story script.md, Language: 1-2 visible actions per sentence",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "tense",
+    "playful"
+   ],
+   "p": {
+    "pattern": "LLLSSSSSSLLL",
+    "breath": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich, lines re-cut",
+      "good": "Their leader had rented an office upstairs for two whole years, posing as a friendly diamond trader. / He drank his coffee with guards. / He secretly filmed the whole vault. / He hid a camera in a pen.",
+      "bad": "Their leader rented an office upstairs for two years. / There he drank coffee with the guards. / He filmed the vault with a hidden pen camera. / Everyone thought he was a diamond trader.",
+      "why": "LSSS: the middle turns into a burst of actions (words 17-6-6-7); the bad one is even"
+     },
+     {
+      "src": "examples/en.json rubber-tanks, lines re-cut",
+      "good": "At night, giant speakers roared loudly. / Actors shouted loudly in the bars. / A tank grew from a bag. / Then at the river, a thousand of them pretended to be thirty thousand men, all ready to attack. / The enemy moved his whole army across to face them, and the real crossing happened many miles away.",
+      "bad": "At night speakers played the noise of a fake army. / In the bars actors talked like generals. / A rubber tank grew from a small bag. / At the river a thousand men played thirty thousand. / The enemy moved and the real crossing went elsewhere.",
+      "why": "SSSLL: the middle turns into a burst of actions (words 6-6-6-18-18); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "अहमदाबाद की एक दादी ने पतंग के धागे पर आटे की लेई लगा दी। / पहली पतंग झट कट गई। / दूसरी पतंग भी कट गई। / तीसरी आसमान में अटक गई।",
+      "bad": "अहमदाबाद की दादी ने धागे पर लेई लगाई। / उनकी पहली पतंग तुरंत आसमान में कट गई। / दूसरी पतंग भी कुछ देर में कट गई। / पर तीसरी पतंग आसमान में ही अटक गई।",
+      "why": "LSSS: the middle turns into a burst of actions (words 14-5-5-5); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "घंटी पूरे तीन बार बजी। / किसी ने दरवाज़ा नहीं खोला। / दूधवाले ने झाँककर देखा कि पूरा परिवार ज़मीन पर बैठा एक अख़बार पढ़ रहा था। / पहले पन्ने पर लाल घेरे के अंदर उन्हीं के घर की तस्वीर छपी थी।",
+      "bad": "दूधवाले ने तीन बार घंटी बजाई पर कोई नहीं आया। / खिड़की से देखा तो परिवार अख़बार पढ़ रहा था। / सब लोग ज़मीन पर बैठकर उसे घूर रहे थे। / अख़बार में उन्हीं के घर की तस्वीर छपी थी।",
+      "why": "SSLL: the middle turns into a burst of actions (words 5-5-15-14); the bad one is even"
+     }
+    ]
+   }
+  },
+  "hill": {
+   "what": "Short lines, then a long rolling middle, then short again.",
+   "how": "Lines 1-3 short, 4-9 long, 10-12 short. With another line count keep it: a quarter short, half long, a quarter short. The long middle flows as one chain. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The long middle stuffs three actions into one line; keep one or two.",
+   "from": "sz-story script.md, Language: 1-2 visible actions per sentence",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "calm",
+    "hopeful"
+   ],
+   "p": {
+    "pattern": "SSSLLLLLLSSS",
+    "breath": "rise"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide, lines re-cut",
+      "good": "Two brothers made tyres in France. / But the country had few cars. / Nobody drove very far, so nobody wore out a tyre, and nobody ever came back to buy another one. / So the brothers printed a little red book, filled it with petrol pumps and beds, and gave it away.",
+      "bad": "Two brothers made tyres in France long ago. / The country had only a very few cars. / Nobody drove far, so nobody needed new tyres. / So they printed a red book and gave it away.",
+      "why": "SSLL: tight in, slow spread, tight out (words 6-6-19-19); the bad one is even"
+     },
+     {
+      "src": "examples/en.json sticky-note, lines re-cut",
+      "good": "One of his colleagues sang in a church choir, and he marked the songs with little slips of paper. / Every Sunday he stood up to sing, and all of the slips fell out across the church floor. / Then he remembered the useless glue. / He brushed it on one slip.",
+      "bad": "His colleague sang in a choir and marked his songs. / Each Sunday the paper slips fell out onto the floor. / One day he remembered the useless glue. / So he brushed it on one edge.",
+      "why": "LLSS: tight in, slow spread, tight out (words 19-18-6-6); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "वाराणसी का एक पुराना घाट। / अभी सूरज निकला ही था। / एक नाविक रोज़ उसी सीढ़ी पर बैठकर आने जाने वालों के जूते गिनता था। / उसे पता था कि चप्पल छोड़ने वाला शाम को लौटकर किराया ज़रूर देता है।",
+      "bad": "वाराणसी के घाट पर एक नाविक रोज़ बैठता था। / वह सीढ़ी पर आने जाने वालों के जूते गिनता। / चप्पल छोड़ने वाले लोग हमेशा लौटकर आते थे। / वही लोग शाम को नाव का किराया देते थे।",
+      "why": "SSLL: tight in, slow spread, tight out (words 5-5-14-14); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "इंदौर के पोहे वाले ने बिना कहे हर थाली में एक जलेबी रखनी शुरू की। / लोग दोस्तों को साथ लाने लगे, और कतार सड़क के मोड़ तक पहुँच गई। / पर जलेबी बहुत छोटी थी। / और दाम दो रुपये ज़्यादा।",
+      "bad": "इंदौर के पोहे वाले ने मुफ़्त जलेबी रखी। / लोग हैरान होकर दोस्तों के साथ लौटने लगे। / धीरे धीरे कतार सड़क के मोड़ तक पहुँची। / पर उसने दाम दो रुपये बढ़ा दिए थे।",
+      "why": "LLSS: tight in, slow spread, tight out (words 15-14-5-5); the bad one is even"
+     }
+    ]
+   }
+  },
+  "stairs_down": {
+   "what": "A repeating three-step: long, middle, short; each round ends on a snap.",
+   "how": "Write in threes: long, then middle, then short. Do four rounds. The short line is the sting of its round. With more or fewer lines keep the threes. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The third line is middle length again, so the snap is lost.",
+   "from": "sz-story script.md, Structure tools: the rule of three",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "sly"
+   ],
+   "p": {
+    "pattern": "LMSLMSLMSLMS",
+    "breath": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa, lines re-cut",
+      "good": "He hid in a little storeroom all Sunday night, and waited for Monday, when the museum was shut. / At dawn he lifted the famous painting off its four iron pegs. / Then he simply walked right out.",
+      "bad": "He hid in a storeroom and waited for the shut Monday. / At dawn he lifted the painting off its four pegs. / Then he simply walked right out of the museum.",
+      "why": "LMS: every third line snaps shut (words 18-12-6); the bad one is even"
+     },
+     {
+      "src": "examples/en.json burr-hook, lines re-cut",
+      "good": "Fashion people called the thing ugly. / Then a brand new customer telephoned him, one who did not care at all about how it looked. / Astronauts would use it to hold tools and food on the Moon.",
+      "bad": "Fashion people said the new fastener looked very ugly. / Then a customer called who did not care. / Astronauts would use it on the Moon for tools.",
+      "why": "SLM: every third line snaps shut (words 6-18-12); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "सूरत के एक हीरा कारीगर ने रोज़ मेज़ की धूल एक डिब्बी में भरी। / साथी हँसते थे कि भला कचरा कौन बचाता है। / पर वह कचरा नहीं था।",
+      "bad": "सूरत के कारीगर ने रोज़ मेज़ की धूल जमा की। / साथी हँसते थे कि कचरा कौन बचाकर रखता है। / पर वह धूल असल में कचरा नहीं थी।",
+      "why": "LMS: every third line snaps shut (words 14-9-5); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "अचानक पूरी बिजली चली गई। / मेहमान अंधेरे में चिल्लाने लगे, और दूल्हे का चाचा दबे पाँव तिजोरी की तरफ़ बढ़ा। / उसे पता नहीं था कि तिजोरी में सिर्फ़ लड्डू थे।",
+      "bad": "शादी के बीच अचानक पूरे घर की बिजली चली गई। / चाचा अंधेरे में तिजोरी की तरफ़ चुपके से बढ़ा। / पर तिजोरी के अंदर सिर्फ़ लड्डू रखे हुए थे।",
+      "why": "SLM: every third line snaps shut (words 5-15-10); the bad one is even"
+     }
+    ]
+   }
+  },
+  "stairs_up": {
+   "what": "A repeating three-step that grows: short, middle, long, then starts small again.",
+   "how": "Write in threes: short, then middle, then long. Do four rounds. Each round opens with a small fact and grows into its consequence. Keep the threes. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The long third line just adds adjectives instead of a consequence.",
+   "from": "sz-story script.md, Structure tools: escalation in steps",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "hopeful",
+    "curious"
+   ],
+   "p": {
+    "pattern": "SMLSMLSMLSML",
+    "breath": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles, lines re-cut",
+      "good": "He found a tiny pudding cup. / It cost a quarter, but the miles on its label were worth more. / So he drove from shop to shop for weeks, and he cleared every single shelf he could find.",
+      "bad": "He found a cheap pudding cup at the shop. / Its label was worth more than the pudding. / So he drove to shops and emptied the shelves.",
+      "why": "SML: each round swells from a small fact to its result (words 6-13-18); the bad one is even"
+     },
+     {
+      "src": "examples/en.json red-guide, lines re-cut",
+      "good": "It showed drivers where to find petrol, and where to sleep at night. / And it named the good places to eat, which were always a long and hungry drive away from home. / So the poor tyres wore down.",
+      "bad": "It showed drivers where to find petrol and beds. / It named good places to eat far from home. / People drove out and their tyres wore down.",
+      "why": "MLS: each round swells from a small fact to its result (words 13-19-6); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "नागपुर में संतरे सड़ रहे थे। / एक लड़के ने छिलके धूप में फैलाने शुरू कर दिए। / महीने भर बाद वही सूखे छिलके पीसकर वह दुकानों को साबुन बेच रहा था।",
+      "bad": "नागपुर में एक लड़के ने सड़े संतरे देखे। / उसने छिलके धूप में फैलाकर अच्छे से सुखाए। / फिर वह उनका चूरा दुकानों को बेचने लगा।",
+      "why": "SML: each round swells from a small fact to its result (words 6-10-14); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "बस के कंडक्टर ने हर टिकट का कोना थोड़ा सा फाड़ा। / शाम को डिपो में एक जैसे दो टिकट मिले, पर एक का कोना साबुत था। / बस, नकली टिकट पकड़ा गया।",
+      "bad": "कंडक्टर ने हर टिकट का कोना फाड़ रखा था। / डिपो में दो एक जैसे टिकट सामने आए। / साबुत कोने वाला टिकट नकली निकला।",
+      "why": "MLS: each round swells from a small fact to its result (words 11-15-5); the bad one is even"
+     }
+    ]
+   }
+  },
+  "volley": {
+   "what": "One long line sets up, three short ones fire; three rounds.",
+   "how": "Write in fours: one long, then three short. Do three rounds. The long line sets the scene; the three short ones are three quick visible steps. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The three short lines say one thing three ways. Each needs a new picture.",
+   "from": "sz-story script.md, Structure tools: escalation in steps and the rule of three",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "pattern": "LSSSLSSSLSSS",
+    "breath": "rise"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets, lines re-cut",
+      "good": "He and his wife stood at two ticket machines every day, printing and printing for ten long hours. / Soon all the neighbours joined in. / Half the little town paid up. / Nine long winning years rolled by.",
+      "bad": "He and his wife printed tickets ten hours a day. / They told the neighbours, who soon joined in. / Half of the little town put money in. / For nine years they won again and again.",
+      "why": "LSSS: one set-up, three quick hits (words 18-6-6-6); the bad one is even"
+     },
+     {
+      "src": "examples/en.json pudding-miles, lines re-cut",
+      "good": "His whole garage filled right up. / Then his living room filled too. / And the deadline was closing in. / Peeling twelve thousand labels was far too much work, even with every member of his family helping him.",
+      "bad": "His garage and living room filled up with pudding. / The deadline for the offer was getting very close. / There were twelve thousand labels waiting to be peeled. / Even his whole family could not peel them all.",
+      "why": "SSSL: one set-up, three quick hits (words 6-6-6-18); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "कोलकाता के एक रिक्शेवाले ने हर सवारी से पुराना अख़बार भी माँगना शुरू किया। / पहले तो लोग ख़ूब हँसे। / फिर चुपचाप देने भी लगे। / अख़बारों का पहाड़ बन गया।",
+      "bad": "रिक्शेवाले ने हर सवारी से अख़बार भी माँगा। / पहले लोग इस बात पर ख़ूब हँसे। / धीरे धीरे सब उसे अख़बार देने लगे। / घर में अख़बारों का पहाड़ खड़ा हो गया।",
+      "why": "LSSS: one set-up, three quick hits (words 14-5-5-5); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "घर का ताला टूटा हुआ था। / अंदर अलमारी खुली पड़ी थी। / ज़ेवर अपनी जगह पर थे। / पर दादी की अचार वाली बरनी, जिसे कोई छूता नहीं था, ग़ायब थी।",
+      "bad": "घर का ताला टूटा और अलमारी खुली थी। / हैरानी की बात थी कि ज़ेवर वहीं थे। / किसी ने दादी की अचार की बरनी चुराई। / उस बरनी को कोई कभी हाथ नहीं लगाता था।",
+      "why": "SSSL: one set-up, three quick hits (words 6-5-5-13); the bad one is even"
+     }
+    ]
+   }
+  },
+  "roll_snap": {
+   "what": "Three long lines roll on, then one short line snaps; three rounds.",
+   "how": "Write in fours: three long, then one short. Do three rounds. The short fourth line is the verdict of its round. The last line of the film is one of these. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The fourth line runs long, so no verdict lands.",
+   "from": "sz-story script.md, Language: a short sentence after a long one hits",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "grand",
+    "sad"
+   ],
+   "p": {
+    "pattern": "LLLSLLLSLLLS",
+    "breath": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds, lines re-cut",
+      "good": "The cousins led the bankers blindfolded for days, up to a lonely hill far away in the west. / There the bankers dug with their knives, and they found rubies and diamonds lying between the rocks. / A famous jeweller checked the stones very carefully, and he called every one of them worth a fortune. / The stones were only cheap scraps.",
+      "bad": "The cousins led the bankers blindfolded to a hill. / The bankers dug and found rubies and diamonds. / A famous jeweller called the stones a fortune. / In truth the stones were only cheap scraps.",
+      "why": "LLLS: three rolling lines, then the verdict (words 18-17-18-6); the bad one is even"
+     },
+     {
+      "src": "examples/en.json potato-guards, lines re-cut",
+      "good": "People said potatoes were pig food. / So the king gave him a poor sandy field, and the clever chemist asked for armed guards as well. / All day long those soldiers marched up and down around it, and nobody was allowed to come near. / Then the villagers stood at the fence and stared, wondering what on earth could be so very precious.",
+      "bad": "People thought potatoes were only food for pigs. / The chemist got a sandy field and armed guards. / The soldiers marched and kept everyone away. / Villagers stared and wondered what was so precious.",
+      "why": "SLLL: three rolling lines, then the verdict (words 6-19-18-18); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "मदुरै के एक फूलवाले ने बची हुई मालाएँ कूड़े में फेंकना बंद कर दिया। / वह उन्हें छत पर सुखाता, पत्थर से पीसता और छोटी पुड़ियों में भर देता। / साल भर में उन पुड़ियों की अगरबत्ती लेने दूर शहरों से लोग आने लगे। / कूड़े का ढेर सोना बन गया।",
+      "bad": "फूलवाले ने बची मालाएँ फेंकना बंद कर दिया। / वह उन्हें सुखाकर पुड़ियों में भरने लगा। / उनकी अगरबत्ती लेने लोग दूर से आने लगे। / इस तरह उसका कूड़े का ढेर सोना बन गया।",
+      "why": "LLLS: three rolling lines, then the verdict (words 14-14-14-6); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "घोड़ी अचानक बारात से भाग गई। / दूल्हा पीठ पर चिपका रहा, और बैंड वाले बाजा बजाते हुए पीछे दौड़ने लगे। / लोग समझे कि फ़िल्म की शूटिंग चल रही है, तो किसी ने नहीं रोका। / घोड़ी सीधे वहीं जाकर रुकी जहाँ उसे रोज़ दोपहर को चने खाने को मिला करते थे।",
+      "bad": "बारात की घोड़ी दूल्हे को लेकर भाग गई। / बैंड वाले बाजा बजाते हुए पीछे दौड़ते रहे। / लोगों ने समझा कि फ़िल्म की शूटिंग है। / घोड़ी अपने चने वाली जगह पर जा रुकी।",
+      "why": "SLLL: three rolling lines, then the verdict (words 6-14-14-16); the bad one is even"
+     }
+    ]
+   }
+  },
+  "blocks": {
+   "what": "Three short, three long, three short, three long: the film changes gear three times.",
+   "how": "Lines 1-3 short, 4-6 long, 7-9 short, 10-12 long. With another line count keep four equal blocks. Start each block in a new place or moment. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The blocks blur because every line drifts to middle length.",
+   "from": "sz-story script.md, Language: emphasis from sentence length",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "shock",
+    "serious"
+   ],
+   "p": {
+    "pattern": "SSSLLLSSSLLL",
+    "breath": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards, lines re-cut",
+      "good": "The queen even wore potato flowers. / The whole court soon adored them. / He then served his rich guests twenty different dishes, and every single one of them was potato. / But every evening the guards packed up their things and went home, exactly as he had ordered.",
+      "bad": "The queen wore potato flowers in her hair. / The court went mad for the purple flowers. / He served guests twenty dishes made of potato. / Each evening the guards went home as ordered.",
+      "why": "SSLL: the pace switches in blocks of three (words 6-6-17-17); the bad one is even"
+     },
+     {
+      "src": "examples/en.json mona-lisa, lines re-cut",
+      "good": "He left the heavy frame behind. / A plumber even opened a door. / Nobody noticed for a whole day. / Police searched for two long years, while she lay in a trunk in his little rented room, well hidden.",
+      "bad": "He left the heavy frame on the back stairs. / A plumber even opened a locked door for him. / For a whole day nobody noticed she was gone. / Police searched two years while she lay in his trunk.",
+      "why": "SSSL: the pace switches in blocks of three (words 6-6-6-19); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "आज स्कूल की घंटी नहीं बजी। / एक भी बच्चा बाहर नहीं निकला। / चौकीदार कुर्सी पर सोया था। / और घंटी का हथौड़ा कबाड़ी की टोकरी में पुराने बर्तनों के नीचे दबा था।",
+      "bad": "उस दिन स्कूल की घंटी बिलकुल नहीं बजी। / चौकीदार अपनी कुर्सी पर आराम से सोया था। / हथौड़ा कबाड़ी की टोकरी में पड़ा था। / इसीलिए बच्चे अब तक बाहर नहीं निकले थे।",
+      "why": "SSSL: the pace switches in blocks of three (words 6-6-5-14); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "पेट्रोल पंप पर लंबी कतार थी। / एक बूढ़ा किसान बोतल लेकर आया और बोला, पहले एक लीटर इसमें भरो। / तेल ऊपर तक नहीं पहुँचा, और पीछे खड़े लोग अपनी गाड़ियों से उतर आए। / मीटर का ढक्कन खोला गया तो अंदर एक छोटा अनजान पुर्ज़ा लगा मिला।",
+      "bad": "पंप की कतार में एक बूढ़ा किसान खड़ा था। / उसने तेल एक बोतल में भरवाकर देखा। / तेल कम निकला तो लोग गाड़ियों से उतरे। / मीटर के अंदर एक छोटा पुर्ज़ा लगा था।",
+      "why": "SLLL: the pace switches in blocks of three (words 6-13-14-13); the bad one is even"
+     }
+    ]
+   }
+  },
+  "hush": {
+   "what": "A steady even talk, then three tiny lines that hush the room for the twist, then two long closers.",
+   "how": "Lines 1-7 middle length. Lines 8-10 very short, one fact each: this is the twist. Lines 11-12 long. With another line count put the three short lines just past two thirds. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "The short lines come too early, or there is a fourth and fifth short line.",
+   "from": "sz-story script.md: the twist is one short sentence at 60-80 %",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "shock",
+    "intimate"
+   ],
+   "p": {
+    "pattern": "MMMMMMMSSSLL",
+    "breath": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds, lines re-cut",
+      "good": "Then a young geologist climbed the hill and looked at the ground. / The gems lay in odd places. / Only where the ground was scratched. / And one had already been cut.",
+      "bad": "Then a young geologist climbed up the lonely hill. / He saw that gems lay only in scratched earth. / He turned over one more diamond on the ground. / It had already been cut by a jeweller.",
+      "why": "MSSS: even talk, a hush at the twist, long release (words 12-6-6-6); the bad one is even"
+     },
+     {
+      "src": "examples/en.json eiffel-tower, lines re-cut",
+      "good": "He sat and waited for police. / But nobody ever came for him. / The dealer was far too ashamed. / So he came back to Paris, took out the very same letter paper, and invited five more scrap dealers.",
+      "bad": "He sat waiting for the police to arrive there. / But the dealer was far too ashamed to speak. / So the con man travelled back to Paris again. / He used the same paper on five more dealers.",
+      "why": "SSSL: even talk, a hush at the twist, long release (words 6-6-6-19); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "माँ रोज़ आटे का डिब्बा अलमारी के ऊपर रखती थीं। / एक शाम बेटे ने सीढ़ी लगाकर उसे उतार लिया। / डिब्बा बहुत ज़्यादा भारी था। / पर आटा उसमें नहीं था।",
+      "bad": "माँ रोज़ आटे का डिब्बा ऊपर रखती थीं। / एक शाम बेटे ने डिब्बा नीचे उतार लिया। / उसे डिब्बा काफ़ी भारी महसूस हुआ। / खोला तो अंदर आटा बिलकुल नहीं था।",
+      "why": "MMSS: even talk, a hush at the twist, long release (words 10-9-5-5); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "डॉक्टर साहब ने तीसरी बार पर्ची को रोशनी में देखा। / लिखावट बिल्कुल उनकी अपनी थी। / नीचे दस्तख़त भी उनके थे। / पर तारीख़ अगले हफ़्ते की।",
+      "bad": "डॉक्टर ने पर्ची को फिर रोशनी में देखा। / लिखावट और दस्तख़त दोनों उन्हीं के थे। / पर तारीख़ देखकर वह चौंक गए थे। / उस पर अगले हफ़्ते की तारीख़ लिखी थी।",
+      "why": "MSSS: even talk, a hush at the twist, long release (words 10-5-5-5); the bad one is even"
+     }
+    ]
+   }
+  },
+  "ping_pong": {
+   "what": "Short, long, short, long all the way: a call and an answer.",
+   "how": "Alternate: every odd line short, every even line long. The short line asks or states, the long line answers. Pause after the first line. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "not": "Two short or two long lines in a row break the swing.",
+   "from": "sz-story script.md, Structure tools: micro-hooks in the viewer's voice",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "pattern": "SLSLSLSLSLSL",
+    "breath": "hook"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles, lines re-cut",
+      "good": "Was there anything cheaper in there? / Yes, there was a single small cup of chocolate pudding, and it cost him only twenty five cents. / So what did the engineer do? / He drove around from shop to shop, and he cleared the pudding cups off every shelf he found.",
+      "bad": "He wondered if there was any cheaper product there. / A small pudding cup cost only twenty five cents. / So he made up his mind to buy many. / He went to shops and emptied all the shelves.",
+      "why": "SLSL: a swing the ear picks up by line four (words 6-18-6-18); the bad one is even"
+     },
+     {
+      "src": "examples/en.json rubber-tanks, lines re-cut",
+      "good": "The men belonged to a very secret unit of painters, actors and sound engineers, hidden near the front. / Their secret weapon was plain rubber. / Each tank came folded up in a bag, and a pump could fill it up in just twenty minutes. / And from above, it fooled everyone.",
+      "bad": "The men were a secret unit of painters and actors. / The weapons they carried were made of rubber. / A pump filled each tank in twenty minutes. / From a plane it looked like real steel.",
+      "why": "LSLS: a swing the ear picks up by line four (words 18-6-19-6); the bad one is even"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "आख़िर चोर कहाँ से आया? / पुलिस ने छत और खिड़कियाँ जाँच लीं, पर कहीं एक खरोंच तक नहीं मिली। / फिर किसी ने ध्यान दिया। / टंकी के पीछे गीले पैरों के निशान थे, जो पड़ोसी की बालकनी तक जाते थे।",
+      "bad": "पुलिस सोच रही थी कि चोर आख़िर कहाँ से आया। / छत और खिड़कियों पर कोई निशान नहीं था। / फिर टंकी के पीछे गीले निशान मिले। / वे निशान पड़ोसी की बालकनी तक जाते थे।",
+      "why": "SLSL: a swing the ear picks up by line four (words 5-14-5-15); the bad one is even"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "चंडीगढ़ के एक लड़के ने कूलर की पुरानी घास गमलों की मिट्टी में दबा दी। / पिता ने उसे बहुत डाँटा। / गर्मी में गली के पौधे सूख गए, पर उनके गमले हरे खड़े रहे। / घास ही पानी रोकती थी।",
+      "bad": "लड़के ने कूलर की घास मिट्टी में दबा दी। / यह देखकर उसके पिता ने उसे डाँटा। / गर्मी में सिर्फ़ उनके पौधे हरे रहे। / वह घास मिट्टी में पानी रोकती थी।",
+      "why": "LSLS: a swing the ear picks up by line four (words 15-5-13-5); the bad one is even"
+     }
+    ]
+   }
+  }
+ }
+}

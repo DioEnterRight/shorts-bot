@@ -1,0 +1,1003 @@
+{
+ "step": "place",
+ "about": "What kind of place carries the story and how the film uses it.",
+ "options": {
+  "one_room_sealed": {
+   "what": "The camera never leaves one small room; the world comes in only through its door, window and things.",
+   "how": "Build one room the story really has and stay in it. Show outside events by what enters: a letter under the door, a shadow on the window, a light that changes. Fill the room more with each line so the viewer sees time pass. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The room is two walls and a table, and it looks the same in the last shot as in the first.",
+   "from": "pack sz-visual/references/assets.md §6 set dressing; pack sz-visual CATALOG.md Places `kitchen`, `lab`",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "curious",
+    "calm",
+    "tense",
+    "serious"
+   ],
+   "p": {
+    "inside": true,
+    "kinds": {
+     "en": [
+      "kitchen",
+      "garage",
+      "hotel room",
+      "workshop hut"
+     ],
+     "hi": [
+      "one-room house",
+      "tailor shop back room",
+      "hostel room",
+      "kirana store room"
+     ]
+    },
+    "lights": [
+     "day_kitchen",
+     "work_lamp",
+     "candle_evening"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "We stay in his living room. Pudding towers rise past the sofa, then past the window, until only his head shows above them.",
+      "bad": "Engineer and wife at a table with one box of cups.",
+      "why": "the room itself counts for us"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "One small lab: the glue jar stays on the same shelf for years while a calendar thins and dust settles round it.",
+      "bad": "Two men talk in an empty office.",
+      "why": "one shelf shows the waiting"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A hostel room at exam time: the chai cups multiply on the sill, the poster peels, the window goes from noon to night and back.",
+      "bad": "Two students sit on a bed with a phone.",
+      "why": "the window and cups carry time"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The tailor's back room only. Cloth bundles stack to the ceiling; the festival is heard as coloured light moving across the wall.",
+      "bad": "The tailor and a customer at the cutting table.",
+      "why": "outside arrives as light"
+     }
+    ]
+   },
+   "never": {
+    "prop": [
+     "the_big_vehicle"
+    ]
+   }
+  },
+  "counter_between": {
+   "what": "A counter or window bar cuts the frame: the one who asks on one side, the one who has on the other.",
+   "how": "Put a real counter, ticket window or desk across the frame and keep each side on its own side. Shoot from behind one, then behind the other, so the viewer swaps places. The thing that matters crosses the counter only at the big beats. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "Both people stand on the open floor, or the counter is a plain table they share as friends.",
+   "from": "pack sz-visual/references/camera.md §6 framing; channels/hindi profiles/variants.json dukaandaar, grahak",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "serious",
+    "curious",
+    "funny",
+    "busy"
+   ],
+   "p": {
+    "inside": true,
+    "kinds": {
+     "en": [
+      "bank counter",
+      "shop till",
+      "ticket window",
+      "hotel desk"
+     ],
+     "hi": [
+      "post office window",
+      "ration shop counter",
+      "railway ticket window",
+      "sweet shop counter"
+     ]
+    },
+    "lights": [
+     "day_kitchen",
+     "work_lamp"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "Seen from the clerk's side: two dusty hats below the brass bars, and the bag pushed through the small opening. Then from their side: his eyes getting big.",
+      "bad": "Clerk and cousins stand in the middle of a room with the bag.",
+      "why": "the bars make the secret cross a line"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "The shop counter: cups slide past in an endless line, and the clerk's face rises behind the growing wall of them.",
+      "bad": "The engineer shows one cup to a friend.",
+      "why": "the counter measures the madness"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Low angle from the queue side: an old woman's chin just above the post office window; behind the glass, a stamp hovering and not coming down.",
+      "bad": "The postmaster and woman sit across a desk.",
+      "why": "the glass is the obstacle"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "From behind the sweet seller: hands of customers holding out notes over the glass case, and one hand that holds out only an empty box.",
+      "bad": "Two men talk outside a shop.",
+      "why": "the odd hand stands out"
+     }
+    ]
+   },
+   "never": {
+    "prop": [
+     "the_big_vehicle"
+    ]
+   }
+  },
+  "table_as_map": {
+   "what": "One table top seen from above, where small things are moved like game pieces to explain the plan.",
+   "how": "Look straight down on one table and lay the story out with real objects from it: cups, coins, buttons, stones. A hand moves one piece for each new step. At the twist, one piece is flicked away or turned over. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "A flat diagram or floating icons replace real objects, or nothing on the table ever moves.",
+   "from": "pack sz-visual/references/camera.md §9 explaining with the camera; pack sz-visual CATALOG.md Places `war_room`, `map_table`",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "busy",
+    "playful",
+    "tense"
+   ],
+   "p": {
+    "inside": true,
+    "kinds": {
+     "en": [
+      "kitchen table",
+      "map table",
+      "office desk"
+     ],
+     "hi": [
+      "jute mat on the floor",
+      "carrom board",
+      "shop counter top",
+      "study table"
+     ]
+    },
+    "lights": [
+     "day_kitchen",
+     "work_lamp",
+     "candle_evening"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "invented (form only)",
+      "good": "Sugar cubes stand for guards and one button for the thief; a finger walks the button round the cubes while they stay put.",
+      "bad": "Guards and thief drawn as stick figures on a board.",
+      "why": "the gap in the guard is visible from above"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Ticket stubs laid in rows across the kitchen table; his finger sweeps the losers left, the winners right, and the right pile wins the space.",
+      "bad": "He sits at the table with a pen.",
+      "why": "the maths becomes two piles"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "On a carrom board, rajma beans are the customers and two bottle caps the rival stalls; the beans roll toward one cap.",
+      "bad": "Two shop owners argue at a table.",
+      "why": "a game board explains the market"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "On a chatai, steel glasses are houses and a thread is the water pipe; a finger pinches the thread and the far glasses tip over.",
+      "bad": "A man points at a paper drawing.",
+      "why": "home things make the plan"
+     }
+    ]
+   },
+   "never": {
+    "prop": [
+     "the_big_vehicle"
+    ]
+   }
+  },
+  "the_shut_door": {
+   "what": "One shut door or box lid sits in the middle of the place; everyone works around it until it opens.",
+   "how": "Build a place with one door, lid or shutter the story really has, and put it centre frame. Show hands trying, waiting or listening at it. It opens only once, at the reveal, and the light from behind it changes the colour of the shot. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The door is open from the start, or it is painted on the wall and cannot move.",
+   "from": "pack sz-visual CATALOG.md Places `fort_tunnel`, `vault_door`; sz/ours/CONTINUITY.md §2 opening is a modelled part",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "serious",
+    "curious"
+   ],
+   "p": {
+    "inside": true,
+    "kinds": {
+     "en": [
+      "vault",
+      "storeroom",
+      "cellar",
+      "stone tunnel"
+     ],
+     "hi": [
+      "locked storeroom",
+      "bank locker room",
+      "old trunk room",
+      "shuttered godown"
+     ]
+    },
+    "lights": [
+     "candle_evening",
+     "work_lamp"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "The round vault door fills the frame and the thieves are small before it, holding their breath; when it swings, a cold glitter paints their faces.",
+      "bad": "Thieves chat beside an open vault.",
+      "why": "the door is the enemy"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "A thin storeroom door with a line of light under it: feet pass and pass, then stop coming. Only then does it open a finger wide.",
+      "bad": "The handyman stands in the gallery talking to himself.",
+      "why": "we wait with him behind wood"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The family's iron trunk sits under the bed for the whole story; every night a different hand touches the lock. It opens in the last shot.",
+      "bad": "Brothers argue at the dining table about the trunk.",
+      "why": "the lid holds the question"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A godown shutter, chained. People press an ear to it and guess; when it rattles up at the end, dust and yellow light pour over their feet.",
+      "bad": "Men stand inside a full godown from the start.",
+      "why": "nothing shows before the shutter lifts"
+     }
+    ]
+   },
+   "never": {
+    "prop": [
+     "the_big_vehicle"
+    ]
+   }
+  },
+  "busy_street": {
+   "what": "An open street or square full of passing life; the doer is small inside it and others walk through the frame.",
+   "how": "Set the story in a street the story could really stand in, with people and wheels crossing in front and behind. Find the doer by one strong colour. When the idea catches on, the passers-by stop, turn and gather around it. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "An empty street with two people standing in the middle of the road.",
+   "from": "pack sz-visual CATALOG.md Places `town_square`, `news_street`, `parking_lot`; pack sz-visual CATALOG.md Places crowd",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "hopeful",
+    "funny",
+    "grand",
+    "playful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "town square",
+      "city street",
+      "supermarket car park"
+     ],
+     "hi": [
+      "sabzi market lane",
+      "bus stand",
+      "mohalla chowk"
+     ]
+    },
+    "lights": [
+     "gold_square",
+     "spring_yard"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide",
+      "good": "A bright town square with a fountain; drivers pass, each with a little red book on the dashboard, and more cars turn onto the long road out.",
+      "bad": "Two brothers hold a book in an office.",
+      "why": "the effect spreads across the street"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "A shopping street: the engineer pushes a trolley stacked with cups past shop door after shop door, and passers-by stop to stare.",
+      "bad": "He stands in one empty aisle with a cup.",
+      "why": "the street measures the spree"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Sabzi lane at its loudest: scooters, a cow, umbrellas. The young man's cart is the only blue thing, and by the end the lane has to bend around his queue.",
+      "bad": "The young man and a buyer stand by an empty road.",
+      "why": "one colour in the noise"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "At the bus stand every bus leaves and returns while the woman stays in one spot with her basket; the passengers start getting down on her side.",
+      "bad": "She talks to one conductor.",
+      "why": "traffic shows days passing"
+     }
+    ]
+   }
+  },
+  "fence_line": {
+   "what": "A fence or wall runs across the frame: something precious on one side, watching eyes on the other.",
+   "how": "Draw one clear fence, wall or rope across the picture. Keep the guarded thing on the far side and the curious on the near side, peeking over, under and through. Crossing the line is the biggest move of the film. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The fence is far in the background and nobody ever looks over it or crosses it.",
+   "from": "pack sz-visual CATALOG.md Places `barn`, `factory_yard`; examples/en.json potato-guards",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "sly",
+    "curious",
+    "funny",
+    "hopeful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "farm field",
+      "factory yard",
+      "garden wall"
+     ],
+     "hi": [
+      "village field with a thorn fence",
+      "mango orchard wall",
+      "society boundary wall"
+     ]
+    },
+    "lights": [
+     "country_day",
+     "spring_yard"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "A plank fence across the frame; guards stride behind it, villagers' noses over it. At night the same fence with legs swinging across.",
+      "bad": "Villagers and the chemist talk in a room.",
+      "why": "the line makes the plant a treasure"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A rope divides the cricket ground: a lone kit bag lies on the far side, and a whole row of faces on the near side stares at it.",
+      "bad": "Two men talk about the bag in an office.",
+      "why": "the rope makes a bag into a mystery"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Heads of the neighbours bob above the terrace wall, one more each day, all pretending to dry clothes while they stare at her pots.",
+      "bad": "A neighbour asks her a question at the door.",
+      "why": "the wall is where curiosity lives"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Two college boys lie flat looking under the orchard gate; inside, the old man pats each mango and counts aloud. One day a hand slides through.",
+      "bad": "The boys stand beside him under a tree.",
+      "why": "forbidden side and hungry side"
+     }
+    ]
+   }
+  },
+  "yard_of_work": {
+   "what": "A working yard where the thing is made in the open: heaps, tools, smoke and hands at work.",
+   "how": "Show the making itself in a yard or courtyard the story has: raw heap on one side, finished rows on the other. Something moves in every shot: a wheel, a ladle, a cart. As the story goes on, the finished side grows. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "Workers stand with folded hands next to one finished item.",
+   "from": "pack sz-visual CATALOG.md Places `factory_yard`, `depot`; channels/hindi profiles/variants.json workshop_yard places",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "hopeful",
+    "serious",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "factory yard",
+      "rail depot",
+      "loading yard"
+     ],
+     "hi": [
+      "sweet maker's courtyard",
+      "brick kiln yard",
+      "scrap dealer's yard",
+      "dyeing yard"
+     ]
+    },
+    "lights": [
+     "spring_yard",
+     "country_day"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "A yard with flat grey bags on one side; pumps thump, and tank after tank swells up into a growing row on the other side.",
+      "bad": "A soldier holds a pump and explains.",
+      "why": "the fake army gets made before our eyes"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "A yard behind the works: tyres roll off in stacks on one side, and on the other a cart of small red books waits to be handed out.",
+      "bad": "The brothers sit and think at a desk.",
+      "why": "product and giveaway side by side"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A dyeing yard: white cloth goes into the vat on the left and comes out as long red flags drying on the right, more lines every week.",
+      "bad": "The owner shows one cloth piece to a buyer.",
+      "why": "left to right is the business"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "In the scrap yard a heap of old tyres shrinks as a row of painted stools grows by the gate.",
+      "bad": "Two men discuss one tyre.",
+      "why": "one heap feeds the other"
+     }
+    ]
+   }
+  },
+  "two_ends": {
+   "what": "Two places that could not look more different, and the film jumps between them.",
+   "how": "Choose the two places the story really has, such as where the plan is made and where it lands. Give each its own main colour and camera height. Jump between them on the story's turns, and let one object show up in both. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "Both places are the same beige room, so the viewer cannot tell that we moved.",
+   "from": "pack sz-story/references/topics-and-design.md §4 one hub place and satellites; pack sz-visual/references/camera.md §11 continuity",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "tense",
+    "curious",
+    "busy",
+    "hopeful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "small home and city square",
+      "farm and big office",
+      "workshop yard and grand street"
+     ],
+     "hi": [
+      "village lane and city market",
+      "chawl courtyard and office tower gate",
+      "farm and mandi"
+     ]
+    },
+    "lights": [
+     "country_day",
+     "gold_square",
+     "spring_yard"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Cramped writing desk with forged paper in warm brown; then the tower against a huge sky, five tiny dealers under it. The letter stamp shows in both.",
+      "bad": "The whole story is told at one hotel table.",
+      "why": "scale jump sells the lie"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Muddy green hills with a dog; then a black sky and a grey Moon where an astronaut presses a strip shut. The same hooks in close-up join them.",
+      "bad": "The engineer talks about space in his workshop.",
+      "why": "from mud to Moon in one cut"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A village lane with hens and a hand grinder; cut to a bright mall shelf with the same small packet standing in a long row.",
+      "bad": "The woman shows a packet to her husband.",
+      "why": "the packet travels from mud to glass"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A cramped chawl courtyard at washing time; cut to the tall glass gate of a company where the same steel tiffins go in.",
+      "bad": "The man talks about offices at home.",
+      "why": "two worlds, one tiffin"
+     }
+    ]
+   }
+  },
+  "same_spot_returns": {
+   "what": "The first picture comes back at the end from the same camera spot, with one huge thing changed.",
+   "how": "Choose one strong spot the story starts in and frame it simply. Return to the exact same view in the last line. Keep all else equal and change one big thing: what is full, who stands there, what grew. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The ending is a new place, or so much changes that the viewer cannot find the difference.",
+   "from": "pack sz-story/references/topics-and-design.md §4 ending returns to frame 0; sz/ours/CONTINUITY.md §2 establishing frame",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "sad",
+    "calm",
+    "grand",
+    "intimate"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "shop front",
+      "field",
+      "street corner"
+     ],
+     "hi": [
+      "kirana shop front",
+      "village well",
+      "empty plot in the colony"
+     ]
+    },
+    "lights": [
+     "gold_square",
+     "spring_yard",
+     "country_day"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Open on a quiet museum door with one man walking out. End on the same door, same angle, now with a queue pouring in.",
+      "bad": "End on a close-up of the painting alone.",
+      "why": "the crowd at the same door is the point"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "Open on an empty country road with one lonely car. End on that road, that bend, nose to tail with cars heading out to lunch.",
+      "bad": "End on a chef holding a star.",
+      "why": "one road, empty then full"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "First shot: a bare plot with one goat. Last shot, same angle: the goat again, now standing between rows of green bags up to the wall.",
+      "bad": "The man stands on a new farm far away.",
+      "why": "the goat proves it is the same plot"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "First shot: a shop shutter half down at noon. Last shot: the same shutter, noon again, fully up with slippers piled outside.",
+      "bad": "The owner smiles at home with money.",
+      "why": "slippers show the crowd"
+     }
+    ]
+   }
+  },
+  "on_the_move": {
+   "what": "The story happens on a journey: the road or rail keeps sliding past behind the people.",
+   "how": "Keep the people in or beside a moving thing the story really uses and let the background run by. Mark each new step with a new landmark passing. Stop the movement dead at the twist. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The vehicle is parked and the people sit in it talking.",
+   "from": "pack sz-visual/references/camera.md §2 one camera idea; pack sz-visual CATALOG.md Places `hill_line`, `portal`",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "grand",
+    "busy",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "desert road",
+      "hill railway",
+      "country road"
+     ],
+     "hi": [
+      "desert highway",
+      "village dirt road",
+      "ghat road"
+     ]
+    },
+    "lights": [
+     "amber_dawn",
+     "country_day",
+     "desert_dusk"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "The getaway car runs through the dawn, trees flicking past; the bags jump on the seat. Then it brakes beside a patch of woods and everything stops.",
+      "bad": "Thieves sit at a table counting diamonds.",
+      "why": "speed, then the fatal stop"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "A string of horses climbs ridge after ridge with blindfolded riders; the hills change colour behind them until one bare hill stops them.",
+      "bad": "The bankers look at a map in an office.",
+      "why": "the long ride builds the promise"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "An auto rattles through lanes while the passenger's sacks sway; each turn passes a new hoarding, and it halts hard when one sack bursts.",
+      "bad": "Driver and passenger talk in a parked auto.",
+      "why": "motion and the sudden halt"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A bullock cart crawls along the field road, the same three landmarks passing: well, temple flag, tea stall. One day the well does not pass: he stops there.",
+      "bad": "Farmer and son talk in the courtyard.",
+      "why": "a repeated route makes the change loud"
+     }
+    ]
+   }
+  },
+  "waters_edge": {
+   "what": "Water fills half the frame: boats, ropes, a jetty, and things that leave or arrive.",
+   "how": "Set the story at a real harbour, jetty or bank from it, with the water always moving. Let arrivals and departures carry the turns. A reflection or a splash marks the reveal. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The water is a flat blue floor that nothing floats on.",
+   "from": "pack sz-visual CATALOG.md Places `sea`, `harbour`; pack sz-visual/references/light-and-grade.md §1 sun",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "calm",
+    "serious",
+    "sly",
+    "hopeful"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "harbour jetty",
+      "river crossing",
+      "dock"
+     ],
+     "hi": [
+      "river ghat steps",
+      "fishing jetty",
+      "cargo dock"
+     ]
+    },
+    "lights": [
+     "sea_morning",
+     "grey_harbour"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "By a wide grey river rubber tanks stand in full view on the bank, while far along the water the real boats slide across through the haze.",
+      "bad": "Generals talk over a map indoors.",
+      "why": "one shot holds lie and truth"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A crate is lowered onto a wet jetty; the boat leaves without it, and the gulls settle on the lid one by one.",
+      "bad": "Two sailors talk beside a crate in a shed.",
+      "why": "waiting is seen on the water"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "On the ghat steps the flower seller's baskets float away unsold; later her small boats of leaves cover the water right across.",
+      "bad": "She counts coins with a friend.",
+      "why": "the river carries the result"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Fishing boats come in one by one at the jetty; everyone crowds the big ones, while the woman waits by the smallest with her empty drum.",
+      "bad": "Fisherman and buyer talk in a room.",
+      "why": "she stands where no one looks"
+     }
+    ]
+   }
+  },
+  "one_lamp_night": {
+   "what": "Night outdoors with one lamp: what is lit matters, and the dark hides the rest.",
+   "how": "Set the key moment at night if the story allows, with one lamp or lantern as the only strong light. Faces come into the light to speak and drop out to hide. At the reveal the lamp swings onto the answer. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The night is just a blue filter over a day scene and everything is equally visible.",
+   "from": "pack sz-visual/references/light-and-grade.md §2 key to ambient; pack sz-visual CATALOG.md Places `desert_cave` at night",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "intimate"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "guard hut",
+      "desert camp",
+      "back lane"
+     ],
+     "hi": [
+      "highway dhaba",
+      "watchman's gate",
+      "village threshing ground"
+     ]
+    },
+    "lights": [
+     "lantern_night",
+     "desert_dusk"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "One lantern by the fence goes bobbing away with the guard; in the dark, hands and a sack rise into the last of its glow.",
+      "bad": "Villagers discuss the plan at noon.",
+      "why": "the light leaving is the invitation"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "A torch beam in black woods slides over leaves, an envelope, a receipt, and stops on a half sandwich.",
+      "bad": "Police look at items on a desk under office light.",
+      "why": "the beam finds, so we find"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The watchman's torch sweeps the society wall: cat, pipe, cat. On the fourth sweep it lands on a ladder and stays.",
+      "bad": "The watchman explains the theft next morning.",
+      "why": "the sweep has a rhythm and breaks it"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Only the dhaba's tube light in a black highway; trucks arrive as two headlights, and the cook counts plates under the buzzing tube.",
+      "bad": "Cook and driver sit on a cot in daylight.",
+      "why": "arrivals are light in the dark"
+     }
+    ]
+   }
+  },
+  "looking_in": {
+   "what": "We watch from outside through a window, door gap or shop glass, like a neighbour who should not be looking.",
+   "how": "Put a window frame, curtain or door gap in the near foreground and act the scene beyond it. Let someone pass in front and block the view for a moment. Go inside only at the twist. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The frame edge is invisible and the shot is a normal room view.",
+   "from": "pack sz-visual/references/camera.md §6 framing; pack sz-visual/references/camera.md §5 the hook",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "curious",
+    "intimate",
+    "tense",
+    "funny"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "shop window",
+      "house window",
+      "barn door gap"
+     ],
+     "hi": [
+      "sweet shop glass",
+      "barred window in a lane",
+      "cloth curtain at a shop door"
+     ]
+    },
+    "lights": [
+     "gold_square",
+     "country_day"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "Through the open barn doors, against the yard light: box after box up to the roof, and two investigators stopping on the threshold.",
+      "bad": "Investigators sit with him at a desk with one box.",
+      "why": "the doorway reveal gives the size"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "Through the little round window of the galley door the cook sees the boss lift an olive and frown at it.",
+      "bad": "Boss and cook face each other in the kitchen.",
+      "why": "spying makes a small act feel big"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Through the sweet shop glass with its stacked trays: the owner secretly tasting from a rival's box and making a face, then tasting again.",
+      "bad": "The owner says the rival is good.",
+      "why": "he does not know we see"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Through window bars from the lane, a young woman stitches under a bulb; the gossiping aunties' heads slide across the frame and away.",
+      "bad": "Daughter and mother talk in the room.",
+      "why": "the bars and gossips frame the secret"
+     }
+    ]
+   }
+  },
+  "rooftop_above": {
+   "what": "Up high on a roof or terrace, with the town spread below and the sky behind.",
+   "how": "Stage the doer on a roof, terrace or hill above the place the story lives in. Look down to show the problem as many tiny things, and up to show the person against the sky. Send something down or pull something up at the turn. Pick the real place the story names; never move a true story somewhere else.",
+   "not": "The roof is a plain floor with a blue wall and no drop, so there is no height.",
+   "from": "pack sz-visual/references/camera.md §6 framing high and low; pack sz-visual CATALOG.md Places `skyline`, `town`",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "grand",
+    "playful",
+    "curious",
+    "calm"
+   ],
+   "p": {
+    "inside": false,
+    "kinds": {
+     "en": [
+      "office rooftop",
+      "house roof over a town",
+      "hill above a town"
+     ],
+     "hi": [
+      "colony terrace with clothes lines",
+      "chawl roof",
+      "old fort wall"
+     ]
+    },
+    "lights": [
+     "gold_square"
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide",
+      "good": "From a rooftop: toy-sized cars parked and still in every yard. At the turn the same view with a line of them crawling out to the hills.",
+      "bad": "The brothers sit indoors and worry.",
+      "why": "height makes the idle cars countable"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "High office windows with the city below; on floor after floor of glass, little yellow squares appear one after another.",
+      "bad": "A secretary asks for a pad at a desk.",
+      "why": "spread is seen from outside and above"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "From the terrace we look down on every roof: all have one black water tank, only hers is green with vines; then green spreads roof to roof.",
+      "bad": "She shows a plant to one neighbour.",
+      "why": "the colour spreads like the idea"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A kite string's view: the young man on the chawl roof, far below the vendor's cart. A basket comes up on a rope, full.",
+      "bad": "He buys from the vendor on the street.",
+      "why": "the rope is the invention"
+     }
+    ]
+   }
+  }
+ }
+}
