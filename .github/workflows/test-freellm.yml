@@ -2,8 +2,18 @@ name: Test FreeLLMAPI
 
 # Manual only. Starts FreeLLMAPI from your FREELLMAPI_KEYS secret, lists the models that are ready and sends ONE tiny
 # request through the same chain the video uses (freellm.models in config.yaml). Makes no video, posts nothing, saves nothing.
+# looks: a free model also writes five test scripts and chooses their looks (sz/ours/tools/look_live.py); kept as an artifact for 14 days.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      looks:
+        description: "also write five test scripts with a free model and let it choose each film's look"
+        type: boolean
+        default: false
+      replan:
+        description: "with looks: keep the recorded scripts (sz/ours/tests/look_scenes/scripts.json), only choose the looks again"
+        type: boolean
+        default: false
 
 concurrency:
   group: shorts-freellm-test
@@ -15,7 +25,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -24,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install pyyaml
+        run: pip install pyyaml numpy pillow
 
       - name: Start FreeLLMAPI inside this job
         env:
@@ -35,3 +45,16 @@ jobs:
 
       - name: Check the keys and the model chain
         run: python -m pipeline.freellm --check
+
+      - name: Five free scripts and their looks
+        if: inputs.looks
+        run: python sz/ours/tools/look_live.py out/look_live ${{ inputs.replan && 'sz/ours/tests/look_scenes/scripts.json' || '' }}
+
+      - name: Keep the scripts
+        if: always() && inputs.looks
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: look-live
+          path: out/look_live/
+          if-no-files-found: ignore
+          retention-days: 14

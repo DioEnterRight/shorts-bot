@@ -1,0 +1,72 @@
+{
+ "id": "auto_driver",
+ "stage": "final",
+ "round": 5,
+ "sha": "ef89ae9608d3c834",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3c9bfa48ad140a39",
+  "sight": "9286",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He holds up next to the pack cast. The outline weight, flat cel colour, droopy-lidded face and mitten-style hands match. He is slightly weaker in three places. (a) The hair is one flat black bowl with no highlight, and the back view is a solid black disc, while the pack hair has a sheen band and strands. (b) The khaki shirt has thin vertical rib lines, and the pack shirts have stitching and seam detail. (c) The back of the torso is a plain khaki slab with no yoke or seam. All three are polish only.",
+   "2": "Yes. At phone size the black hair, the sunglasses pushed up, the thin moustache and the heavy-lidded look read at once. The khaki shirt and blue neck cloth read as a work uniform. The red tee, the badge and the key ring are small at phone size. The keys show only as a tiny ring at the belt, and the red tee shows only in the front view, because the scene frames are 3/4 on.",
+   "3": "I see no render fault. The outline is clean. There is no hole and no flicker, and the sleeves and cuffs overlap the body correctly. In the scene frames the legs and shoes are drawn correctly, and the box hides them where it should. The can handle sits in the fist with no gap and no clipping, both while he carries it (left and middle frames) and when he sets it on the box (right frame)."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "turnaround, front and back views",
+    "what": "The hair reads as a flat black bowl. The back view is a solid black disc with no highlight, unlike the pack hair.",
+    "fix": "Optional: add a soft sheen band and a few swept-back strand lines, as on the pack hair."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The khaki shirt back is a plain slab. The brief does not source any back detail, so this is not a required fix.",
+    "fix": "Optional: add a centre seam or a yoke line."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a1f5ab48f3f2357",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "1a1f5ab48f3f2357",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "1a1f5ab48f3f2357",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "1a1f5ab48f3f2357",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -17,8 +17,10 @@ prompts fill those sections here when the Segment Zero engine takes over the pic
 - Images: Gemini images (owner key) within the free daily quota, look targets only
 - Music/SFX: free libraries with commercial licences (researched in the sound prompt) — not Epidemic
 - Auto-upload: the bot's own pipeline (`pipeline/`), not sz-publish's API module
+- Guide for Claude: ../ours/CONTINUITY.md (every rule of the pack as a check: sz/ours/tools/sz_rules.py; staging: stagecheck.mjs)
 - Accepted warnings: no workspace `.venv` (audio tools come with the voice/sound prompt); no Remotion `studio/`
   (the engine draws the post layer itself; the bot's kit has its own Remotion); no guide file (no guide tier)
 
 ## Decisions (dated)
 - 2026-12-12 Pack lives in shorts-bot `sz/` (public edition); our work in `sz/ours/`; `sz/pack` is never edited.
+- 2026-12-13 Every Segment Zero rule is a machine check (sz/ours/tools/sz_rules.py, stage by stage); the gates are written only by it (auto-pass + hashes), the full render refuses without Gate B. Owner's notes on train-robbery made into the staging check (stagecheck.mjs).

@@ -1,0 +1,55 @@
+{
+ "size": [
+  0.2172,
+  0.4589,
+  0.1898
+ ],
+ "min": [
+  -0.095,
+  -0.4511,
+  -0.0949
+ ],
+ "max": [
+  0.1222,
+  0.0078,
+  0.0949
+ ],
+ "triangles": 4304,
+ "meshes": 25,
+ "names": [
+  "hand lamp body",
+  "hand lamp door",
+  "hand lamp lens",
+  "hand lamp shade",
+  "handle"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0074,
+    -0.1716,
+    -0.0897
+   ],
+   "max": [
+    0.0074,
+    0.0078,
+    0.0897
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "spec": null
+}

@@ -1,0 +1,65 @@
+{
+ "id": "chaiwala",
+ "stage": "final",
+ "round": 4,
+ "sha": "e78bdf634d93629f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "07bd8e7486791f57",
+  "sight": "8268",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our chaiwala matches the pack cast in line weight, outline, flat cel shading, face style and mitten hands. It is as good as the pack and carries more costume detail: gamcha, apron stains, glass-cloth, lungi check and drawstring. Two small differences. The temple grey is a flat grey patch that sits on the face edge, so it reads as a sticker rather than grey hair. The black hair bulges out past the cheeks like earmuffs or headphones. Both are notes only; neither reads as a mistake.",
+   "2": "Yes. At phone size the face reads at once as an older man with a moustache and a heavy-lidded, deadpan look. The red and white check gamcha, the blue shirt and the cream apron read clearly, and so does the kettle in his hand.",
+   "3": "No render fault found. The outlines are clean, there are no holes or flicker, and the occlusion is right. In scene frame 1 the box hides his lower legs because it stands in front of him, and in frame 3 the kettle sits on the box top in front of him. The side view shows the near arm and cuff crossing the apron cleanly. No grip crops were supplied. In the scene stills the kettle handle rests in the fist in all three frames, with no clipping or gap visible."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "turnaround front/side",
+    "what": "Grey temple hair is a flat grey patch at the face edge, and the hair mass bulges out like earmuffs.",
+    "fix": "Optional: blend the grey into the hairline as a streak and trim the hair width at the ears."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround front",
+    "what": "The gamcha ends are not fully readable as two separate ends hanging down the chest. One end shows and the other is hidden by the arm.",
+    "fix": "Optional: separate the two ends a little more so both show in the front view."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "e78bdf634d93629f",
+   "verdict": "fix",
+   "fixes": [
+    "Held kettle reads as a milk can",
+    "The held 'kettle' has no spout and reads as a milk can or churn, not a chai kettle. The facts name a kettle and chai_rack as the chaiwala's props. A viewer will see a milk can, which is the wrong prop"
+   ]
+  }
+ ]
+}

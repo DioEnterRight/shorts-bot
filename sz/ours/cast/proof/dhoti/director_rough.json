@@ -1,0 +1,80 @@
+{
+ "id": "dhoti",
+ "stage": "rough",
+ "round": 4,
+ "sha": "73fe16b197e414f6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "73fe16b197e414f6",
+  "sight": "9284",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a round ball with the same thick ink outline. The body is a rounded bean, like the pack's. The limbs are black sticks, the fists are drawn mitten hands with a cuff, the shoes are small boots, and the colours are flat with soft shading. The differences all follow the OLD pack type and are intended: the body is rounder and fatter, the legs are short and bowed, and there are white ear tufts and a moustache. The turban is much wider than the head. The cuffs are white where other pack figures have coloured ones.",
+   "2": "Yes, from all three views. Front: saffron turban with white bandhani dots, heavy-lidded face with a white moustache, kurta with buttons, indigo shawl down one side, cream dhoti with a red border, tan shoes. Side: turban tail, moustache and dhoti are clear. Back: turban tail and the shawl on the other side read well. Weaker points: the fan of pleats in front is faint, only thin lines with a little red, and the dhoti stops at the hips with stick legs below it. The shawl is thin or missing in the 3/4 and profile views (see finding 1).",
+   "3": "Nothing floats, tears or crosses the outline in any of the views. The turban tail hangs flat on the head and body, and the shawl stays on the shoulder. The shawl only shows in some views because it sits on one shoulder. It is thin at the front 3/4 and hidden in the profile and back 3/4, which is plausible and does not look like a jump.",
+   "4": "Yes. This is an ordinary rural elder in everyday wear. There is no caricature, no deity look, no forehead mark, no lettering, no brand and no real emblem. The bandhani dots are a generic pattern.",
+   "5": "Yes. In the eight walk frames the feet land on the floor with a shadow, the knees bend forward in profile, and the legs cross cleanly. The kurta, dhoti, turban tail and shawl stay on the body in all eight, with no tearing or popping. The profile row shows no shawl, which fits it sitting on the far shoulder."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views 3-4",
+    "what": "The indigo shawl is nearly invisible in the profile and back 3/4 views and only a sliver at front 3/4, so it reads as a trait that comes and goes.",
+    "fix": "Optional: let the shawl end show a little at the front or back in profile so it reads in every view."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The fan of pleats in front of the dhoti is faint. It reads as thin lines and a small red edge, not a pleat fan.",
+    "fix": "Optional: make the pleat lines a little darker or wider and carry the red border further down the pleats."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The turban is much wider than the head. It matches the facts ('big wound turban, the one strong trait'). The ear tufts are white, so the left ear reads as a big white blob in the front views.",
+    "fix": "None required; trim the ear tuft slightly only if it looks heavy at phone size."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b5afeacebab0a45d",
+   "verdict": "fix",
+   "fixes": [
+    "Footwear is the pack ankle boot recoloured, not the tan jutti the facts name",
+    "The facts name a tan jutti, but the footwear is the pack's ankle-boot silhouette (a shaft above the ankle, a blunt toe) recoloured tan. It reads as another type of footwear."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "17e5ec6e9be47713",
+   "verdict": "fix",
+   "fixes": [
+    "Back of the head is a split white/skin block that reads as a mask",
+    "The back of the head is a white upper half and a brown lower half with a hard straight edge. It reads as a mask or a bald skin patch, and it does not match the front. The pack's back views are one sol"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "861cf9c08221b45a",
+   "verdict": "fix",
+   "fixes": [
+    "Back of the head reads as a pale cloth sphere and not the deep-skinned elder",
+    "The back of the head is a pale cream striped sphere, so it reads as a bald white head or a hood. The front face is deep brown, and no pack character has a back of the head that differs this way from t"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "sherwani",
+ "stage": "mid",
+ "round": 5,
+ "sha": "9d670b27d4afbf9f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "922310fc14d0b34a",
+  "sight": "5071",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The dark outline keeps the ivory sherwani, the maroon striped safa with plume and brooch, the beard, the moustache and the gold shoes readable against the cream wall and the teal and cream floor. In the front view the pearls, the gold buttons and the maroon stole all show. The back view shows the safa tail and the stole. On the side-on walk the stole is mostly out of view, which is allowed. Note only: the ivory coat sits close in value to the pale wall in the lit patches. The outline holds it.",
+   "2": "Yes. At about 1 s the right fist drops onto the lamp's bail and the lamp lifts straight up. The walk carries it at a steady height beside the hip, with no slide or pop and nothing through the body. At about 3 to 4 s it is set down on the second box and the lamp stays put as the hand lets go. The arm then hangs at the side with the bail still upright.",
+   "3": "Yes. The safa, its tail, the stole and the side hair stay attached in every frame of the strip, with no flicker or detachment. The stole only swings slightly at the end."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "Stole missing",
+    "Eyes hidden by the safa brim",
+    "The facts name a maroon stole with a gold border over the shoulder, and it is missing. The coat is plain brocade from collar to hem with no maroon band anywhere on the shoulder or chest. The maroon st",
+    "The wound safa sits so low that its brim hides the eyes. The face reads as a moustache and mouth with no eyes, which a viewer sees as a faceless or flawed character.",
+    "At let-go the fingers open into a V or peace-sign shape above the handle.",
+    "The left hand and cuff sit against the lamp's left side behind the lamp body at 3.0 s, so it looks like a second partial grip or a clip. It is not listed as a grip."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand and cuff hang right behind the lamp's left edge during the set-down. It could read as touching the lamp, but the lamp is drawn in front of it and nothing clips."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "2a13eadf1451a985",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
