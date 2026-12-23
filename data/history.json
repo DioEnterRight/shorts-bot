@@ -9616,6 +9616,32 @@
       "yt_video_id": "ARYjydwxFRI",
       "yt_state": "posted",
       "published_at": "2026-12-23T14:49+05:30"
+    },
+    {
+      "id": "20261223-132326-en-unspent-gift-card-balances",
+      "title": "The Gift Card Nobody Spends",
+      "topic": "Unspent gift card balances",
+      "canonical_en": "Why do unredeemed gift cards make companies money, and how big is the stored balance?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "A forgotten gift card is a loan you gave a company.",
+      "duration": 60.37,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "myth_bust",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261223-132326-en-unspent-gift-card-balances",
+      "status": "queued",
+      "created": "2026-12-23T15:52+05:30"
     }
   ],
   "version": 2,

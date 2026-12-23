@@ -4917,6 +4917,24 @@
       "video_id": "20261223-112436-hi-flex-banner-waste-turned-int",
       "status": "produced",
       "created": "2026-12-23T13:21+05:30"
+    },
+    {
+      "canonical_en": "Why do unredeemed gift cards make companies money, and how big is the stored balance?",
+      "question": "Where does the money go when a gift card is never used?",
+      "hook": "A gift card you forgot is a loan you gave a company.",
+      "angle": "A Christmas gift card tucked in a coat pocket, and what the company does with the unspent balance (revenue 'breakage'). Starbucks' stored-value balance is over a billion dollars.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "myth_bust",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-132326-en-unspent-gift-card-balances",
+      "status": "produced",
+      "created": "2026-12-23T15:52+05:30"
     }
   ],
   "backlog": [
@@ -6232,6 +6250,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
+    },
+    {
+      "canonical_en": "How can a bank lend out money that depositors think is sitting in the vault (the goldsmith origin of fractional reserve banking)?",
+      "title": "The Goldsmith Who Lent Your Gold",
+      "question": "How did banks start lending out money that was not theirs?",
+      "hook": "Your gold sat in his vault, and he lent it out anyway.",
+      "angle": "Imagine you're a 1600s goldsmith who notices customers rarely come back for their gold. It is told as a counter, a vault, receipts and a quiet decision.",
+      "why_care": "It shows why banks work and why they sometimes break, with a story that needs no jargon.",
+      "payoff": "It works until everyone shows up on the same day.",
+      "visual_moments": [
+        "A goldsmith slipping gold bars out of a vault into a lender's hands",
+        "Paper receipts passing around town as money",
+        "A long line at the door on one bad morning"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How Money Really Works",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen: the goldsmith-banker origin is a standard account, though historians debate details. Frame it as the traditional telling and verify before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-23T15:52+05:30"
+    },
+    {
+      "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",
+      "title": "Why You Added One More Thing",
+      "question": "Why do you always end up buying something extra to get free shipping?",
+      "hook": "You spent twelve extra dollars to save six.",
+      "angle": "Imagine you're at a counter with a $29 cart and a $35 line. It is told with a progress bar and a shopping basket, and ends on the real cost of the 'saving'.",
+      "why_care": "The reader has done this and can see the trick next time they hit a threshold.",
+      "payoff": "You saved six dollars on shipping and spent twelve to do it.",
+      "visual_moments": [
+        "A progress bar creeping to a $35 mark as items drop into a basket",
+        "A shipping-cost price tag crossed out in red",
+        "A split-screen showing the two totals"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks in the Price Tag",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen: well-known free-shipping threshold behaviour (including Amazon's free-shipping experiments). No source checked, so verify any numbers before scripting.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-23T15:52+05:30"
     }
   ]
 }
