@@ -36,7 +36,7 @@ WINDOW = 10             # a track rests for this many films
 KEEP = 30
 TAIL = 1.35             # the picture goes on this long after the last word
 STAGES = ("rough", "mid", "final")
-KEY_LOCK = False        # ringing effects are tuned to the key of the music under them (sz_key.py)
+KEY_LOCK = True         # ringing effects are tuned to the key of the music under them (sz_key.py)
 
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
     "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (14.5, 18.0), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),

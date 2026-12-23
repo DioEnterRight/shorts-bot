@@ -1,7 +1,7 @@
 """Key-locked sound (1v): the ringing effects of a film (bell, glass, metal) are tuned to the key of the music under them.
 
 Pure functions of the samples: no chance, no model, no state. Every step says nothing rather than guess: no clear key, no clear note -> the sound stays as it is.
-The switch is KEY_LOCK in pipeline/sz_sound.py.
+The switch is KEY_LOCK in pipeline/sz_sound.py. Its A/B on the 1963 film moved one sound (a glass ping, 72 cents) and changed no check: a small thing, measured, not heard.
 """
 
 from __future__ import annotations
