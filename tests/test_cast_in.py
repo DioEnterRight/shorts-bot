@@ -20,4 +20,4 @@ def test_every_costume_passes_the_machine_rows(tmp_path):
     assert CAST <= set(cast)
     for cid, info in cast.items():
         assert info["ok"], (cid, [r for r in info["rows"] if not r["ok"]])
-        assert (ROOT / "sz/ours/cast" / info["file"]).exists()
+        assert (ROOT / "sz/ours/lib/hi/cast" / info["file"]).exists()

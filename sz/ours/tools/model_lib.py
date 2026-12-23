@@ -17,7 +17,7 @@ folder sz/ours/models/proof/<id>/. Runs from anywhere; needs the workspace sz/ws
     python sz/ours/tools/model_lib.py save <id>       after the director's pass (python -m pipeline.director model <id>): the GLB, poly
                                         count, size and grips of the last round into the library entry (sz/ours/models/INDEX.json)
     python sz/ours/tools/model_lib.py unsave <id> "<reason>"   the module changed and the new build has not passed: never matched until it is saved again
-The module is sz/ours/props/<id>.js with build(ctx) and a demo(ctx) that returns { model: <the built group>, api } (model_probe reads it).
+The module is sz/ours/lib/en/props/<id>.js with build(ctx) and a demo(ctx) that returns { model: <the built group>, api } (model_probe reads it).
 """
 from __future__ import annotations
 

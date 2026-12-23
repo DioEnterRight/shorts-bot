@@ -245,7 +245,7 @@
   {
    "id": "mail_van",
    "what": "fictional 1960s maroon railway mail van with sliding doors and sacks (ours): 12.4 m, coach.js-style bogies, 'MAIL' lettering",
-   "module": "sz/ours/props/mail_van.js",
+   "module": "sz/ours/lib/en/props/mail_van.js",
    "episode_path": "props/mail_van.js",
    "demo": "m=props/mail_van",
    "tags": {
@@ -258,13 +258,13 @@
     "region": "generic",
     "scale": 1.0
    },
-   "copy_for": "sz/ours/props/mail_van.js",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
    "grips": [],
    "poly": null,
    "size_m": null,
    "source": "ours (Cons & Coins), module header",
    "licence": "own work on the Segment Zero engine",
-   "proof": "sz/ours/props/mail_van.js",
+   "proof": "sz/ours/lib/en/props/mail_van.js",
    "glb": null,
    "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
   },
@@ -869,7 +869,7 @@
   {
    "id": "class40",
    "what": "British Railways English Electric Type 4 (Class 40) diesel-electric locomotive, BR green, small yellow panel, D326 (ours)",
-   "module": "sz/ours/props/class40.js",
+   "module": "sz/ours/lib/en/props/class40.js",
    "episode_path": "props/class40.js",
    "demo": "m=props/class40",
    "tags": {
@@ -883,7 +883,7 @@
     "scale": 1.0
    },
    "type": "English Electric Type 4 (Class 40)",
-   "copy_for": "sz/ours/props/class40.js",
+   "copy_for": "sz/ours/lib/en/props/class40.js",
    "grips": [
     {
      "name": "handle cab1 La",
@@ -1003,7 +1003,7 @@
   {
    "id": "gpo_mailbag",
    "what": "1960s British General Post Office mail bag, full and tied: canvas, cord, lead seal, brass label, 'GPO' stencil (ours, 1.3x)",
-   "module": "sz/ours/props/gpo_mailbag.js",
+   "module": "sz/ours/lib/en/props/gpo_mailbag.js",
    "episode_path": "props/gpo_mailbag.js",
    "demo": "m=props/gpo_mailbag",
    "tags": {
@@ -1017,7 +1017,7 @@
     "scale": 1.3
    },
    "type": "GPO canvas mail bag",
-   "copy_for": "sz/ours/props/gpo_mailbag.js",
+   "copy_for": "sz/ours/lib/en/props/gpo_mailbag.js",
    "grips": [
     {
      "kind": "neck",
@@ -1094,7 +1094,7 @@
   {
    "id": "br_handlamp",
    "what": "British Railways paraffin hand lamp: tinned drum, bullseye with red/green/clear shade, strap handle (ours, 1.3x)",
-   "module": "sz/ours/props/br_handlamp.js",
+   "module": "sz/ours/lib/en/props/br_handlamp.js",
    "episode_path": "props/br_handlamp.js",
    "demo": "m=props/br_handlamp",
    "tags": {
@@ -1108,7 +1108,7 @@
     "scale": 1.3
    },
    "type": "BR paraffin hand lamp",
-   "copy_for": "sz/ours/props/br_handlamp.js",
+   "copy_for": "sz/ours/lib/en/props/br_handlamp.js",
    "grips": [
     {
      "kind": "handle",
