@@ -211,13 +211,14 @@ def shared(a: dict, b: dict) -> list[str]:
 
 # ───────────────────────── the PLAN ─────────────────────────
 MAX_SHARED = {"claude": 6, "free": 4}      # of the fifteen steps, with any one of the last ten films
-REST = {"claude": 2, "free": 4}            # films an option rests after it was used (less where a small menu would run dry)
+FORM = ("hook", "structure", "tempo", "voice", "caption", "title", "thumb", "desc")      # how it is told: seen as "the same again" even in another story
+REST = {"claude": (2, 2), "free": (4, WINDOW)}      # films an option rests after it was used: a story step, a form step (less where a small menu would run dry)
 
 
 def _pool(options: dict, step: str, niche: str, lang: str, want: list[str], last: list[dict], work: str, rnd: random.Random) -> list[str]:
     """The options of one step that fit the story and are rested, best first: the story's moods, how long ago each was used, and the seed."""
     fit = [o for o, v in options.items() if fits(v, niche, lang)]
-    rest = min(REST.get(work, 4), max(0, len(fit) - 3), len(last))
+    rest = min(REST.get(work, REST["free"])[step in FORM], max(0, len(fit) - 3), len(last))
     tired = {ids(f.get("plan")).get(step) for f in last[len(last) - rest:]}
     scored = []
     for o in fit:
@@ -391,7 +392,7 @@ def signature(made: dict) -> dict:
             return round((at[_line_of(v)] + 1) / len(lines), 3) if _line_of(v) in at else None
 
         sents = [s for s in re.split(r"[.!?।]+", text) if s.strip()]
-        out["angle"] = {"topic": _content(text)[:80], "niche": j.get("niche")}
+        out["angle"] = {"topic": _content(text)[:80], "things": sorted({w for x in lines for s in x.get("shows") or [] for w in re.split(r"[\W_]+", str(s).lower()) if w}), "niche": j.get("niche")}
         out["hook"] = {"form": skeleton(lines[0].get("text", "")), "n": len(words(lines[0].get("text", "")))}
         out["structure"] = {"lines": len(lines), "plant": frac(j.get("plant")), "twist": frac(j.get("twist")), "payoff": frac(j.get("payoff")), "last": skeleton(lines[-1].get("text", ""))}
         out["tempo"] = {"rhythm": rhythm(lines)}
@@ -472,16 +473,17 @@ def _mean(*v) -> float:
 
 def step_distance(step: str, a: dict, b: dict) -> float:
     """0 = the same, 1 = nothing in common, for one step of two films."""
-    if step == "angle":
-        return _sets(a["topic"], b["topic"])
+    if step == "angle":     # the things on screen tell a story apart better than its words: the share of the shorter list that the other film does not have
+        x, y = set(a.get("things") or []), set(b.get("things") or [])
+        return 1 - len(x & y) / min(len(x), len(y)) if x and y else _sets(a["topic"], b["topic"])
     if step == "hook":
         return _apart(a["form"], b["form"])
     if step == "title":
-        return _mean(_apart(a["form"], b["form"]), _sets(a["topic"], b["topic"]))
-    if step == "structure":
-        return _mean(_num(a["lines"], b["lines"], 4), _num(a["plant"], b["plant"], .25), _num(a["twist"], b["twist"], .2), _num(a["payoff"], b["payoff"], .15), _apart(a["last"], b["last"]))
-    if step == "tempo":
-        return min(1.0, sum(abs(x - y) for x, y in zip(a["rhythm"], b["rhythm"])) / 12 / .6)
+        return .7 * _apart(a["form"], b["form"]) + .3 * _sets(a["topic"], b["topic"])
+    if step == "structure":     # the places only: another last line does not hide the same order of beats
+        return _mean(_num(a["lines"], b["lines"], 3), _num(a["plant"], b["plant"], .2), _num(a["twist"], b["twist"], .15), _num(a["payoff"], b["payoff"], .1))
+    if step == "tempo":     # do the long and the short lines come in the same places?
+        return min(1.0, max(0.0, 1 - _corr(a["rhythm"], b["rhythm"])))
     if step == "voice":
         return _mean(_num(a["sentence"], b["sentence"], 6), _num(a["commas"], b["commas"], .8), _num(a["spoken"], b["spoken"], 3), _num(a["you"], b["you"], 3), _apart(a["openers"], b["openers"]))
     if step == "prop":
@@ -511,21 +513,28 @@ def distances(a: dict, b: dict) -> dict:
 
 # ───────────────────────── the gates ─────────────────────────
 # How far a step stays from the SAME step of each of the last ten films. sz/ours/variety/limits.json holds the measured numbers (Claude's own films against each
-# other); these are the starting values for a step it does not name. slot has no gate of its own: there are ten upload times and a video never waits for one.
-APART = {"angle": .75, "hook": .30, "structure": .10, "tempo": .20, "voice": .10, "prop": .45, "place": .20, "cast": .20, "music": .10, "cues": .35, "title": .35, "desc": .15, "caption": .15, "thumb": .20}
+# other, sz/ours/tools/variety_same.py); these are the starting values for a step it does not name. slot has no gate: a video never waits for its hour.
+APART = {"angle": .60, "hook": .30, "structure": .10, "tempo": .25, "voice": .10, "prop": .45, "place": .20, "cast": .20, "music": .10, "cues": .35, "title": .30, "desc": .15, "caption": .15, "thumb": .20}
 STRICTER = 1.25      # free work keeps this much further apart
+TEXT = ("hook", "voice", "title", "desc")          # words: compared with the last ten films of the same language
+PLANNED = ("structure", "tempo", "caption")        # the option IS the result: when the plan brings one back after its rest, the film is not stopped for it
 
 
-def limits() -> dict:
+def limits(lang: str = "en") -> dict:
+    """{step: how far apart}; "apart_hi" holds the steps where Hindi has its own number."""
     p = MENUS / "limits.json"
-    return {**APART, **(json.loads(p.read_text(encoding="utf-8")).get("apart", {}) if p.exists() else {})}
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return {**APART, **d.get("apart", {}), **d.get(f"apart_{lang}", {})}
 
 
 def novelty(plan: dict | None, made: dict | None, last: list[dict] | None = None, work: str = "free", only: tuple | None = None) -> dict:
     """Is this film new at every step? The plan's options and what came out against the last ten films -> {ok, fixes, nearest, compared}.
-    only: the menu steps to look at (the ones the director's step just made)."""
-    last = (history() if last is None else last)[-WINDOW:]
-    fixes, nearest, most = [], {}, MAX_SHARED.get(work, 4)
+    only: the menu steps to look at (the ones the director's step just made). lines.json "twin_of": the same story in the other language: that film is left out."""
+    script = (made or {}).get("script") or {}
+    lang = (plan or {}).get("lang") or script.get("lang") or "en"
+    films = [f for f in (history() if last is None else last) if f.get("slug") != script.get("twin_of")]
+    last, own = films[-WINDOW:], [f for f in films if f.get("lang", lang) == lang][-WINDOW:]
+    fixes, nearest, most, got = [], {}, MAX_SHARED.get(work, 4), ids(plan)
     if plan is None and work == "free":
         fixes.append({"kind": "variety:no-plan", "what": "free-model work has no variety plan", "where": "variety/plan.json",
                       "fix": "make the plan first (python -m pipeline.variety plan <episode>) and write the step from it"})
@@ -534,12 +543,13 @@ def novelty(plan: dict | None, made: dict | None, last: list[dict] | None = None
         if len(same) > most:
             fixes.append({"kind": "variety:repeat", "what": f"the plan takes {len(same)} of the same options as {f['slug']} ({', '.join(same)}), at most {most}",
                           "where": "variety/plan.json", "fix": "plan again (python -m pipeline.variety plan <episode> --again)"})
-    sig, lim = signature(made or {}), limits()
+    sig, lim = signature(made or {}), limits(lang)
     for s in STEPS if only is None else only:
         if s not in sig or s not in lim:
             continue
         need = min(.95, lim[s] * (STRICTER if work == "free" else 1))
-        near = sorted((step_distance(s, sig[s], f["sig"][s]), f["slug"]) for f in last if (f.get("sig") or {}).get(s))
+        near = sorted((step_distance(s, sig[s], f["sig"][s]), f["slug"]) for f in (own if s in TEXT else last)
+                      if (f.get("sig") or {}).get(s) and not (s in PLANNED and got.get(s) and got[s] == ids(f.get("plan")).get(s)))
         if near:
             nearest[s] = {"film": near[0][1], "apart": round(near[0][0], 3), "needs": round(need, 3)}
             if near[0][0] < need:

@@ -167,12 +167,26 @@ def test_a_retold_film_is_stopped_and_another_story_is_not():
 
 
 def test_only_the_last_ten_films_count_and_free_work_is_stricter(monkeypatch):
-    monkeypatch.setattr(variety, "limits", lambda: {"hook": .30})
+    monkeypatch.setattr(variety, "limits", lambda lang="en": {"hook": .30})
     sig = variety.signature({"script": example(0)})
     old = [{"slug": "old", "plan": {}, "sig": sig}] + [{"slug": f"f{i}", "plan": {}, "sig": {}} for i in range(10)]
     assert variety.novelty({}, {"script": example(0)}, old)["ok"] and not variety.novelty({}, {"script": example(0)}, old[:10])["ok"]
     monkeypatch.setattr(variety, "step_distance", lambda s, a, b: .33)
     assert variety.novelty({}, {"script": example(1)}, old[:1], "claude")["ok"] and not variety.novelty({}, {"script": example(1)}, old[:1], "free")["ok"]
+
+
+def test_a_hindi_twin_of_an_english_film_is_no_repeat_but_a_retold_film_is():
+    hi, en = example(0, "hi"), example(0)
+    last = [{"slug": "mona-lisa", "lang": "en", "plan": {}, "sig": variety.signature({"script": en})}]
+    assert "variety:same-angle" in {f["kind"] for f in variety.novelty({"lang": "hi"}, {"script": hi}, last)["fixes"]}
+    assert variety.novelty({"lang": "hi"}, {"script": {**hi, "twin_of": "mona-lisa"}}, last)["ok"]
+
+
+def test_an_option_the_plan_brings_back_after_its_rest_does_not_stop_the_film():
+    plan, made = {"structure": {"id": "hunt", "p": {}}}, {"script": example(0)}
+    last = [{"slug": "old", "plan": {"structure": "hunt"}, "sig": variety.signature(made)}]
+    assert variety.novelty(plan, made, last, only=("structure",))["ok"]
+    assert not variety.novelty({"structure": {"id": "mirror", "p": {}}}, made, last, only=("structure",))["ok"]
 
 
 def test_free_work_needs_a_plan_and_a_repeated_plan_is_named(menus):
@@ -221,10 +235,11 @@ def test_a_thumbnail_signature_sees_the_layout(tmp_path):
 def test_the_history_keeps_a_film_once_and_never_grows_without_end(tmp_path, monkeypatch, menus):
     p = tmp_path / "h.json"
     monkeypatch.setenv("SZ_VARIETY_HISTORY", str(p))
-    for i in range(70):
-        variety.remember(f"f{i % 65}", "en", {"hook": {"id": "a"}}, {"title": f"Title {i}"}, "free")
+    monkeypatch.setattr(variety, "KEEP", 6)
+    for i in range(12):
+        variety.remember(f"f{i % 9}", "en", {"hook": {"id": "a"}}, {"title": f"Title {i}"}, "free")
     films = variety.history()
-    assert len(films) == variety.KEEP and films[-1]["slug"] == "f4" and [f["slug"] for f in films].count("f4") == 1
+    assert len(films) == variety.KEEP and films[-1]["slug"] == "f2" and [f["slug"] for f in films].count("f2") == 1
     assert "data" not in variety.history_path().parts and variety.OURS / "variety_history.json" != p
 
 

@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from pipeline import variety as V  # noqa: E402
+from pipeline import variety as V
 
 LOCAL = Path("C:/Users/Asus/shorts-bot-local/proof")
 KIT = "a9454a86"      # origin/main of 23 December 2026: 335 videos, 199 with their writer. (data/history.json of the main checkout stops on 3 December: 139 videos, 4 with their writer.)
@@ -141,16 +141,17 @@ def need(limit: float, work: str) -> float:
 def repeats(step: str, claude: list[dict], retold: list[tuple[dict, dict]]) -> list[float]:
     """Distances of films that ARE a repeat at this step, made from Claude's own films (angle and prop: also the real second versions of five stories)."""
     have, out = [s for s in claude if s.get(step)], []
-    for i, s in enumerate(have):
-        a, other = s[step], have[(i + 1) % len(have)][step]
+    for s in have:
+        a = s[step]
         if step == "hook":            # the same sentence about something else, with "in one night" behind it
             b = {**a, "form": [*a["form"], "in", "one", "_"]}
         elif step == "title":         # the same form, nothing else in common
             b = {**a, "topic": ["another"]}
         elif step == "structure":     # the same places for plant, twist and payoff, another last line
-            b = {**a, "last": other["last"]}
-        elif step == "tempo":         # every line one word longer or shorter, in turn
-            b = {"rhythm": [x + (.08 if k % 2 else -.08) for k, x in enumerate(a["rhythm"])]}
+            b = {**a, "last": ["another"]}
+        elif step == "tempo":         # every line, and every second line, one word longer or shorter in turn
+            out += [V.step_distance(step, a, x) for x in tempo_repeats(a)]
+            continue
         elif step == "voice":         # three other openers, one more comma in every third line
             b = {**a, "commas": a["commas"] + .33, "openers": ["zz", "yy", "xx", *a["openers"][3:]]}
         elif step == "place":         # the same kinds of place in the same country, one more place
@@ -165,17 +166,86 @@ def repeats(step: str, claude: list[dict], retold: list[tuple[dict, dict]]) -> l
     return out
 
 
-def shown_words(sig: dict) -> set[str]:
-    return {w for x in (sig.get("prop") or {}).get("shows", []) for w in x.split("_")}
+def tempo_repeats(a: dict) -> list[dict]:
+    return [{"rhythm": [x + ((.08 if k % (2 * n) else -.08) if k % n == 0 else 0) for k, x in enumerate(a["rhythm"])]} for n in (1, 2)]
 
 
-def story_distance(a: dict, b: dict) -> float | None:
-    """PROPOSED for angle: the share of the shorter film's things on screen ("shows", in single words) that the other film does not have."""
-    x, y = shown_words(a), shown_words(b)
-    return 1 - len(x & y) / min(len(x), len(y)) if x and y else None
+# ───────────────────────── Hindi ─────────────────────────
+def in_menu(step: str, lang: str) -> list[tuple[str, dict]]:
+    """The worked first lines or titles of a menu: written by Claude to be good and of different forms."""
+    d = _load(ROOT / f"sz/ours/variety/{step}.json")
+    return [(o, {"form": V.skeleton(e["good"]), "topic": V._content(e["good"])}) for o, v in (d or {}).get("options", {}).items() for e in v["worked"].get(lang, [])]
+
+
+def nearest_in_menu(step: str, ex: list[tuple[str, dict]]) -> list[float]:
+    """A good first line against ten good first lines of ten OTHER options."""
+    rnd, opts, out = random.Random(1), sorted({o for o, _ in ex}), []
+    for _ in range(3000 if len(opts) > V.WINDOW else 0):
+        one = [rnd.choice([s for o, s in ex if o == k]) for k in rnd.sample(opts, V.WINDOW + 1)]
+        out.append(min(V.step_distance(step, one[0], x) for x in one[1:]))
+    return out
+
+
+def hindi_hook(apart: dict) -> float:
+    """The Hindi hook limit: the English one times the ratio of the two levels of good first lines from different options (hook.json)."""
+    near = {lang: nearest_in_menu("hook", in_menu("hook", lang)) for lang in V.LANGS}
+    lim = apart.get("hook", V.APART["hook"])
+    return floor2(lim * pct(near["hi"], .1) / pct(near["en"], .1)) if near["en"] and near["hi"] else lim
+
+
+def hindi(m: dict) -> list[str]:
+    out, lim, near = ["Hindi hooks:"], m["apart"].get("hook", V.APART["hook"]), {}
+    for lang in V.LANGS:
+        ex = in_menu("hook", lang)
+        near[lang] = nearest_in_menu("hook", ex)
+        if near[lang]:
+            out.append(f"- hook.json, {lang}, n = {len(ex)} good first lines, each against ten of other options: 10th percentile {pct(near[lang], .1):.3f}, stopped at {lim} {share(near[lang], lim):.0%}, "
+                       f"at the free need {need(lim, 'free'):.3f} {share(near[lang], need(lim, 'free')):.0%}")
+    if near.get("en") and near.get("hi"):
+        own = floor2(lim * pct(near["hi"], .1) / pct(near["en"], .1))
+        kits = [x["sig"] for x in m["kit"] if x["lang"] == "hi" and x["brain"] == "claude"]
+        again = nearest("hook", kits)
+        rep = repeats("hook", [{"hook": s} for _, s in in_menu("hook", "hi")], [])
+        out.append(f"- Hindi limit {own} (the English limit times the ratio of the two 10th percentiles), free need {need(own, 'free'):.3f}: good lines stopped {share(near['hi'], own):.0%} / {share(near['hi'], need(own, 'free')):.0%}, "
+                   f"the same form with a new end stopped {share(rep, own):.0%} / {share(rep, need(own, 'free')):.0%} (n {len(rep)}), Claude's posted Hindi hooks among themselves {share(again, own):.0%} (n {len(again)}, a real formula)")
+        cross = [V.step_distance("hook", a, b) for _, a in in_menu("hook", "en") for _, b in in_menu("hook", "hi")]
+        out.append(f"- an English and a Hindi first line are never closer than {min(cross):.2f} (n {len(cross)} pairs): the last ten films of the OTHER language tell nothing about a hook")
+    out.append(f"- parts in the form of a good first line: English {sum(len(x['form']) for _, x in in_menu('hook', 'en')) / max(1, len(in_menu('hook', 'en'))):.1f}, Hindi {sum(len(x['form']) for _, x in in_menu('hook', 'hi')) / max(1, len(in_menu('hook', 'hi'))):.1f}")
+    lv = {st: (pct(nearest_any_order(st, list(m["scripts"]["claude"].values())), .1), pct(nearest_any_order(st, list(m["scripts"]["claude hi"].values())), .1)) for st in m["rows"] if st not in ("title", "hook")}
+    out.append("- 10th percentile of Claude's scripts, English / Hindi (n 6): " + ", ".join(f"{st} {a:.3f} / {b:.3f}" for st, (a, b) in lv.items()))
+    lim = m["apart"].get("title", V.APART["title"])
+    out.append("Hindi titles:")
+    posted = [x["sig"]["title"] for x in m["kit"] if x["lang"] == "hi" and x["brain"] == "claude"]
+    real = [tuple(V.signature({"title": x})["title"] for x in p) for p in HINDI_TITLES]
+    for name, f, v in (("title", lambda a, b: V.step_distance("title", a, b), lim),):
+        near_t = [min(f(posted[i], b) for b in posted[max(0, i - V.WINDOW):i]) for i in range(1, len(posted))]
+        rep_t, ex = [f(a, b) for a, b in real], in_menu("title", "hi")
+        rnd, opts = random.Random(1), sorted({o for o, _ in ex})
+        good = []
+        for _ in range(1500 if len(opts) > V.WINDOW else 0):
+            one = [rnd.choice([s for o, s in ex if o == k]) for k in rnd.sample(opts, V.WINDOW + 1)]
+            good.append(min(f(one[0], x) for x in one[1:]))
+        out.append(f"- {name}, limit {v:.2f} / free {need(v, 'free'):.3f}: real repeats {', '.join(f'{x:.2f}' for x in rep_t)}, stopped {share(rep_t, v):.0%} / {share(rep_t, need(v, 'free')):.0%}; good titles of other options stopped {share(good, v):.0%} / {share(good, need(v, 'free')):.0%}; "
+                   f"Claude's posted Hindi titles after ten Hindi ones: 10th percentile {pct(near_t, .1):.2f}, middle {pct(near_t, .5):.2f}, stopped {share(near_t, v):.0%} / {share(near_t, need(v, 'free')):.0%} (n {len(near_t)})")
+    for lang in V.LANGS:
+        ex = in_menu("title", lang)
+        n = nearest_in_menu("title", ex)
+        if n:
+            out.append(f"- title.json, {lang}, n = {len(ex)} good titles, each against ten of other options: 10th percentile {pct(n, .1):.3f}, stopped at {lim} {share(n, lim):.0%}, at the free need {need(lim, 'free'):.3f} {share(n, need(lim, 'free')):.0%}")
+    return out
 
 
 # ───────────────────────── the limits ─────────────────────────
+def structures() -> list[float]:
+    """How far the beat orders of structure.json stand apart. Claude's own scripts are no yardstick there: 15 of 18 share the same places."""
+    def sig(p):
+        n = p["lines"][0]
+        return {"lines": n, "plant": p["plant"][0] / n, "twist": round(sum(p["twist"]) / 2 * n) / n, "payoff": (n - p["payoff"] + 1) / n}
+
+    ps = [sig(o["p"]) for o in V.menu_file("structure")["options"].values()]
+    return [V.step_distance("structure", a, b) for a, b in itertools.combinations(ps, 2)]
+
+
 def measure() -> dict:
     s, k = scripts(), kit()
     free, claude = list(s["free"].values()), list(s["claude"].values())
@@ -192,8 +262,14 @@ def measure() -> dict:
     apart, why = {}, {}
     for step in V.APART:
         r = rows.get(step)
+        few = f"n = {r['claude_n'] if r else 0}, needs {MIN_FILMS}"
         if step in ONLY_ONE or not r or r["claude_n"] < MIN_FILMS:
-            why[step] = f"[A] starting value {V.APART[step]}: {ONLY_ONE.get(step) or 'n = %d, needs %d' % (r['claude_n'] if r else 0, MIN_FILMS)}"
+            why[step] = f"[A] starting value {V.APART[step]}: {ONLY_ONE.get(step) or few}"
+            continue
+        if step == "structure":
+            d = structures()
+            apart[step] = min(V.APART[step], floor2(min(d) / V.STRICTER))
+            why[step] = f"the menu decides: two different options of structure.json are at least {min(d):.3f} apart (n = {len(d)} pairs), so at the free need every other order passes and the same one does not. Claude's 18 scripts are no yardstick: most share one order"
             continue
         level = pct(r["claude"], .10)
         v = floor2(min(.95, level) / (V.STRICTER if step in STORY_BOUND else 1))
@@ -201,9 +277,11 @@ def measure() -> dict:
         why[step] = (f"10th percentile of the distance to the nearest of ten other films by Claude = {level:.3f}" + (", divided by 1.25 so that free work needs this level and not more (the story decides this step)"
                      if step in STORY_BOUND else "") + f"; {r['group']}, English, n = {r['claude_n']} Claude"
                      + (", 12 of them worked examples and no posting order: weak" if r["group"] == "scripts" else ", 4 to 23 December 2026, in posting order; no Segment Zero title is among them"))
+        if share(r["repeats"], need(v, "free")) < .5:
+            why[step] += f". TOO LOOSE: Claude's own films hardly differ here, so it stops {share(r['repeats'], need(v, 'free')):.0%} of the obvious repeats at the free need; the distance needs work, not the number"
     if "hook" in apart and kits["hook"]["claude_n"] >= MIN_FILMS:
         why["hook"] += f"; the {kits['hook']['claude_n']} kit videos give {pct(kits['hook']['claude'], .10):.3f}"
-    return {"rows": rows, "kits": kits, "kit": k, "scripts": s, "retold": retold, "apart": apart, "from": why}
+    return {"rows": rows, "kits": kits, "kit": k, "scripts": s, "retold": retold, "apart": apart, "apart_hi": {"hook": hindi_hook(apart)}, "from": why}
 
 
 def replay(kit_films: list[dict], apart: dict) -> dict:
@@ -248,6 +326,9 @@ REAL_TITLES = (("The Day America Banned Sliced Bread", "The Day America Banned G
                ("The Man Who Sold Smelly Paper Trees", "The Man Who Sold Painted Lead"), ("The Number That Doubles Your Money", "The Box That Doubled Your Price"))
 
 
+HINDI_TITLES = (("Purani Rajai Wali", "Purani Saree Wali"), ("Pallet Wala", "Reflector Wala"), ("Khali Tin Dabba Wali", "Khali Plot Wala"), ("Flex Banner Wala", "Flex Wala"), ("Chai Patti Wali", "Chhat Wali"))
+
+
 def report(m: dict) -> str:
     out, k, s = [table(m), ""], m["kit"], m["scripts"]
     out.append("Posted videos in their real order, each against the ten before it (whoever made them), at its own writer's limit:")
@@ -258,31 +339,38 @@ def report(m: dict) -> str:
     out.append("Real title repeats among the posted videos (distance; Claude needs " + f"{need(m['apart']['title'], 'claude'):.2f}, free {need(m['apart']['title'], 'free'):.2f}):" if "title" in m["apart"] else "Titles:")
     for a, b in REAL_TITLES:
         out.append(f"- {V.step_distance('title', *(V.signature({'title': t})['title'] for t in (a, b))):.2f}  {a} / {b}")
+    tally = []
     for brain in ("free", "claude"):
         t = [x["sig"]["title"]["form"] for x in k if x["brain"] == brain and x["lang"] == "en"]
         same = sum(f[:1] == ["the"] and any(w in f[1:4] for w in ("that", "who")) for f in t)
         out.append(f"Titles of the form 'The X that / who ...', {brain}, en: {same} of {len(t)} ({same / max(1, len(t)):.0%})")
+        tally += [same, len(t)]
+    a, n, b, c = tally
+    if n and c:       # Fisher's exact test, one side
+        out.append(f"  as many or more for the free models by chance: p = {sum(math.comb(a + b, i) * math.comb(n + c - a - b, n - i) for i in range(a, min(n, a + b) + 1)) / math.comb(n + c, n):.4f}")
     hi = [x for x in k if x["lang"] == "hi" and x["brain"] == "claude"]
     if hi:
         f = [tuple(x["sig"]["hook"]["form"]) for x in hi]
         top = max(set(f), key=f.count)
-        out.append(f"Hindi hooks by Claude: {f.count(top)} of {len(f)} have one and the same form: {' '.join(top)}; titles: {sum(x['sig']['title']['form'] == ['_'] for x in hi)} of {len(hi)} have no form at all (romanised Hindi has no small words in SMALL)")
+        out.append(f"Hindi hooks by Claude: {f.count(top)} of {len(f)} have one and the same form: {' '.join(top)}; titles: {sum(x['sig']['title']['form'] == ['_'] for x in hi)} of {len(hi)} have no form at all")
+    out += ["", *hindi(m), ""]
+    plan = [tuple((x.get("structure") or {}).get(q) for q in ("lines", "plant", "twist", "payoff")) for x in s["claude"].values()]
+    out.append(f"Claude's scripts that share the places of lines, plant, twist and payoff with another one: {sum(plan.count(x) > 1 for x in plan)} of {len(plan)}")
+    start = {st: share(m["rows"][st]["claude"], V.APART[st]) for st in m["rows"]}
+    out.append("The starting values would stop of Claude's own films: " + ", ".join(f"{st} {v:.0%}" for st, v in start.items()))
     slots = {b: sorted({x["slot"] for x in k if x["brain"] == b and x["slot"]}) for b in ("free", "claude")}
     out.append(f"Slots used: free {len(slots['free'])}, Claude {len(slots['claude'])} different upload times (no gate, none proposed)")
     for work in ("claude", "free"):
         out.append(f"Claude's {len(s['claude'])} scripts, stopped by at least one of the seven script steps at the {work} need: {joint(list(s['claude'].values()), m['apart'], work):.0%}")
-    pos = [x for a, b in m["retold"] if (x := story_distance(a, b)) is not None]
     pool = [("f", *i) for i in s["free"].items()] + [("c", *i) for i in s["claude"].items()]
-    neg = [x for a, b in itertools.combinations(pool, 2) if a[1] != b[1] and (x := story_distance(a[2], b[2])) is not None]
     now = [V.step_distance("angle", a["angle"], b["angle"]) for a, b in m["retold"]]
     non = [V.step_distance("angle", a[2]["angle"], b[2]["angle"]) for a, b in itertools.combinations(pool, 2) if a[1] != b[1]]
-    if pos and neg:
-        out.append(f"The same story told again, n = {len(pos)}: angle now {min(now):.2f} to {max(now):.2f}, different stories (n = {len(non)}) from {min(non):.2f}: they overlap. "
-                   f"PROPOSED story_distance {min(pos):.2f} to {max(pos):.2f}, different stories (n = {len(neg)}) from {min(neg):.2f}, 5th percentile {pct(neg, .05):.2f}")
+    if now and non:
+        out.append(f"The same story told again, n = {len(now)}: angle {min(now):.2f} to {max(now):.2f}; different stories, n = {len(non)}: from {min(non):.2f}, 5th percentile {pct(non, .05):.2f}")
     both = [t for t in s["claude hi"] if t in s["claude"]]
     if both:
-        w = [(V.step_distance("angle", s["claude"][t]["angle"], s["claude hi"][t]["angle"]), V.step_distance("prop", s["claude"][t]["prop"], s["claude hi"][t]["prop"]), story_distance(s["claude"][t], s["claude hi"][t])) for t in both]
-        out.append(f"The same story in Hindi after the English one, n = {len(w)}: angle {min(x[0] for x in w):.2f} to {max(x[0] for x in w):.2f}, prop {min(x[1] for x in w):.2f} to {max(x[1] for x in w):.2f}, story_distance {min(x[2] for x in w):.2f} to {max(x[2] for x in w):.2f}")
+        w = [tuple(V.step_distance(x, s["claude"][t][x], s["claude hi"][t][x]) for x in ("angle", "prop")) for t in both]
+        out.append(f"The same story in Hindi after the English one, n = {len(w)}: angle {min(x[0] for x in w):.2f} to {max(x[0] for x in w):.2f}, prop {min(x[1] for x in w):.2f} to {max(x[1] for x in w):.2f}: lines.json \"twin_of\" lets it pass")
     out += ["", "Read (first 8 of the sha1):", *(f"- {p}: {h}" for p, h in READ.items())]
     return "\n".join(out)
 
@@ -296,7 +384,7 @@ def main(argv: list[str]) -> int:
             return 1
         d = {"about": "How far a film keeps from the same step of each of the last ten films (pipeline/variety.py, limits()). Measured by sz/ours/tools/variety_same.py --write; "
                       "free work needs 1.25 times the number, at most 0.95. A step marked [A] has too little data: it is not in \"apart\" and keeps the starting value of variety.APART.",
-             "apart": m["apart"], "from": m["from"]}
+             "apart": m["apart"], "apart_hi": m["apart_hi"], "from": m["from"]}
         (V.MENUS / "limits.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print("\nwritten: sz/ours/variety/limits.json")
     return 0
