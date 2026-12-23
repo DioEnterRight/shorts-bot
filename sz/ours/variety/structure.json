@@ -1016,7 +1016,7 @@
   },
   "how_to": {
    "what": "A manual: the trick in three numbered steps, then the flaw.",
-   "how": "14 lines. 1: hook. 2: what the doer needs. 3: plant the key tool. 4-5: step one. 6-7: step two. 8-9: step three. 10: twist, the step that broke or paid. 11-13: what happened then. 14: payoff with the same tool. Say the step number on screen, not in the voice.",
+   "how": "14 lines. 1: hook. 2: what the doer needs. 3: plant the key tool. 4-5: step one. 6-7: step two. 8-9: step three. 10: twist, the step that broke or paid. 11-13: what happened then. 14: payoff with the same tool. Name each step in the voice or with a number on screen.",
    "not": "It reads like a recipe: give each step a person, a place and a reaction.",
    "from": "sz-story script.md, mechanism told after the hook; en.json eiffel-tower",
    "langs": [

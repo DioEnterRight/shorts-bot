@@ -4,7 +4,7 @@
  "options": {
   "slow_to_sprint": {
    "what": "Opens with long flowing lines and ends in short quick hits.",
-   "how": "Lines 1-4 long, 5-8 middle, 9-12 short. With another line count keep the thirds: first third long, last third short. Pause before the twist. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-4 long, 5-8 middle, 9-12 short. With another line count keep the thirds: first third long, last third short. Pause before the twist. Words S/M/L by line count, English (Hindi): 11: 11/17/20 (8/12/16); 12: 10/15/20 (7/11/14); 13: 9/14/19 (7/10/13); 14: 8/13/17 (6/9/12); 15: 8/12/16 (6/8/12).",
    "not": "The end slides back into long explaining sentences just when it should hit.",
    "from": "sz-story script.md, Language: emphasis comes from sentence length; a short sentence after a long one hits",
    "langs": [
@@ -56,7 +56,7 @@
   },
   "sprint_to_slow": {
    "what": "Snaps open in short jabs, then settles into long storytelling lines.",
-   "how": "Lines 1-4 short, 5-8 middle, 9-12 long. With another line count keep the thirds: first third short, last third long. Pause after the first line. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-4 short, 5-8 middle, 9-12 long. With another line count keep the thirds: first third short, last third long. Pause after the first line. Words S/M/L by line count, English (Hindi): 11: 11/17/20 (8/12/16); 12: 10/15/20 (7/11/14); 13: 9/14/19 (7/10/13); 14: 8/13/17 (6/9/12); 15: 8/12/16 (6/8/12).",
    "not": "The short opening turns into a list of names and places instead of actions.",
    "from": "sz-story script.md, Language: a full stop is a beat",
    "langs": [
@@ -108,7 +108,7 @@
   },
   "pairs_short": {
    "what": "Two short lines, then two long ones, again and again; it opens with a double punch.",
-   "how": "Write in pairs: two short, two long, two short, two long, two short, two long. The short pair drops a fact, the long pair unpacks it. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Write in pairs: two short, two long, two short, two long, two short, two long. The short pair drops a fact, the long pair unpacks it. Words S/L by line count, English (Hindi): 11: 11/20 (8/15); 12: 10/20 (7/15); 13: 9/18 (6/13); 14: 8/18 (6/12); 15: 8/16 (6/11).",
    "not": "The long pair explains what the viewer already sees.",
    "from": "sz-story script.md, Language: emphasis from sentence length and pauses",
    "langs": [
@@ -160,7 +160,7 @@
   },
   "valley": {
    "what": "Long lines, then a tight volley of short ones in the middle, then long again.",
-   "how": "Lines 1-3 long, 4-9 short, 10-12 long. With another line count keep it: a quarter long, half short, a quarter long. The volley is the action itself. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-3 long, 4-9 short, 10-12 long. With another line count keep it: a quarter long, half short, a quarter long. The volley is the action itself. Words S/L by line count, English (Hindi): 11: 11/20 (8/15); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 9/18 (6/13); 15: 8/16 (6/11).",
    "not": "The volley becomes six facts with no action; each short line needs one thing moving.",
    "from": "sz-story script.md, Language: 1-2 visible actions per sentence",
    "langs": [
@@ -212,7 +212,7 @@
   },
   "hill": {
    "what": "Short lines, then a long rolling middle, then short again.",
-   "how": "Lines 1-3 short, 4-9 long, 10-12 short. With another line count keep it: a quarter short, half long, a quarter short. The long middle flows as one chain. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-3 short, 4-9 long, 10-12 short. With another line count keep it: a quarter short, half long, a quarter short. The long middle flows as one chain. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/18 (6/13); 14: 8/17 (6/12); 15: 8/17 (6/12).",
    "not": "The long middle stuffs three actions into one line; keep one or two.",
    "from": "sz-story script.md, Language: 1-2 visible actions per sentence",
    "langs": [
@@ -264,7 +264,7 @@
   },
   "stairs_down": {
    "what": "A repeating three-step: long, middle, short; each round ends on a snap.",
-   "how": "Write in threes: long, then middle, then short. Do four rounds. The short line is the sting of its round. With more or fewer lines keep the threes. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Write in threes: long, then middle, then short. Do four rounds. The short line is the sting of its round. With more or fewer lines keep the threes. Words S/M/L by line count, English (Hindi): 11: 10/16/20 (7/12/15); 12: 10/15/20 (7/11/14); 13: 9/13/18 (6/10/13); 14: 8/13/17 (6/9/12); 15: 7/12/16 (6/8/11).",
    "not": "The third line is middle length again, so the snap is lost.",
    "from": "sz-story script.md, Structure tools: the rule of three",
    "langs": [
@@ -316,7 +316,7 @@
   },
   "stairs_up": {
    "what": "A repeating three-step that grows: short, middle, long, then starts small again.",
-   "how": "Write in threes: short, then middle, then long. Do four rounds. Each round opens with a small fact and grows into its consequence. Keep the threes. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Write in threes: short, then middle, then long. Do four rounds. Each round opens with a small fact and grows into its consequence. Keep the threes. Words S/M/L by line count, English (Hindi): 11: 12/17/20 (8/12/16); 12: 10/15/20 (7/11/14); 13: 9/14/19 (7/10/14); 14: 8/13/17 (6/9/12); 15: 8/12/17 (6/9/12).",
    "not": "The long third line just adds adjectives instead of a consequence.",
    "from": "sz-story script.md, Structure tools: escalation in steps",
    "langs": [
@@ -368,7 +368,7 @@
   },
   "volley": {
    "what": "One long line sets up, three short ones fire; three rounds.",
-   "how": "Write in fours: one long, then three short. Do three rounds. The long line sets the scene; the three short ones are three quick visible steps. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Write in fours: one long, then three short. Do three rounds. The long line sets the scene; the three short ones are three quick visible steps. Words S/L by line count, English (Hindi): 11: 15/20 (9/19); 12: 13/20 (8/18); 13: 12/20 (8/16); 14: 10/20 (7/15); 15: 10/20 (7/15).",
    "not": "The three short lines say one thing three ways. Each needs a new picture.",
    "from": "sz-story script.md, Structure tools: escalation in steps and the rule of three",
    "langs": [
@@ -391,36 +391,36 @@
     "en": [
      {
       "src": "examples/en.json losing-tickets, lines re-cut",
-      "good": "He and his wife stood at two ticket machines every day, printing and printing for ten long hours. / Soon all the neighbours joined in. / Half the little town paid up. / Nine long winning years rolled by.",
+      "good": "He and his wife stood at two ticket machines every day, printing and printing for ten long hours. / Before long the neighbours heard about it and wanted to join in. / Soon half of the little town had put its money into the pot. / And for nine long years the whole group kept winning again and again.",
       "bad": "He and his wife printed tickets ten hours a day. / They told the neighbours, who soon joined in. / Half of the little town put money in. / For nine years they won again and again.",
-      "why": "LSSS: one set-up, three quick hits (words 18-6-6-6); the bad one is even"
+      "why": "LSSS: one set-up, three quick hits (words 18-12-13-13); the bad one is even"
      },
      {
       "src": "examples/en.json pudding-miles, lines re-cut",
-      "good": "His whole garage filled right up. / Then his living room filled too. / And the deadline was closing in. / Peeling twelve thousand labels was far too much work, even with every member of his family helping him.",
+      "good": "His garage filled up with box after box of chocolate pudding cups. / Then the pudding spread into his living room and filled that up too. / And all the time, the deadline for the offer kept getting closer. / Peeling twelve thousand labels was far too much work, even with every member of his family helping him.",
       "bad": "His garage and living room filled up with pudding. / The deadline for the offer was getting very close. / There were twelve thousand labels waiting to be peeled. / Even his whole family could not peel them all.",
-      "why": "SSSL: one set-up, three quick hits (words 6-6-6-18); the bad one is even"
+      "why": "SSSL: one set-up, three quick hits (words 12-13-12-18); the bad one is even"
      }
     ],
     "hi": [
      {
       "src": "invented (form only)",
-      "good": "कोलकाता के एक रिक्शेवाले ने हर सवारी से पुराना अख़बार भी माँगना शुरू किया। / पहले तो लोग ख़ूब हँसे। / फिर चुपचाप देने भी लगे। / अख़बारों का पहाड़ बन गया।",
+      "good": "कोलकाता के एक रिक्शेवाले ने हर सवारी से पुराना अख़बार भी माँगना शुरू किया। / पहले तो लोग उसकी बात पर ख़ूब हँसे। / फिर धीरे धीरे सब चुपचाप देने भी लगे। / कुछ महीनों में घर में अख़बारों का पहाड़ था।",
       "bad": "रिक्शेवाले ने हर सवारी से अख़बार भी माँगा। / पहले लोग इस बात पर ख़ूब हँसे। / धीरे धीरे सब उसे अख़बार देने लगे। / घर में अख़बारों का पहाड़ खड़ा हो गया।",
-      "why": "LSSS: one set-up, three quick hits (words 14-5-5-5); the bad one is even"
+      "why": "LSSS: one set-up, three quick hits (words 14-8-8-9); the bad one is even"
      },
      {
       "src": "invented (form only)",
-      "good": "घर का ताला टूटा हुआ था। / अंदर अलमारी खुली पड़ी थी। / ज़ेवर अपनी जगह पर थे। / पर दादी की अचार वाली बरनी, जिसे कोई छूता नहीं था, ग़ायब थी।",
+      "good": "उस रात घर का ताला टूटा हुआ मिला। / अंदर लोहे की अलमारी भी खुली पड़ी थी। / सारे ज़ेवर अपनी पुरानी जगह पर ही रखे थे। / पर दादी की अचार वाली बरनी, जिसे कोई छूता नहीं था, ग़ायब थी।",
       "bad": "घर का ताला टूटा और अलमारी खुली थी। / हैरानी की बात थी कि ज़ेवर वहीं थे। / किसी ने दादी की अचार की बरनी चुराई। / उस बरनी को कोई कभी हाथ नहीं लगाता था।",
-      "why": "SSSL: one set-up, three quick hits (words 6-5-5-13); the bad one is even"
+      "why": "SSSL: one set-up, three quick hits (words 8-8-9-13); the bad one is even"
      }
     ]
    }
   },
   "roll_snap": {
-   "what": "Three long lines roll on, then one short line snaps; three rounds.",
-   "how": "Write in fours: three long, then one short. Do three rounds. The short fourth line is the verdict of its round. The last line of the film is one of these. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "what": "A middle line, two long rolling ones, then a short snap; three rounds.",
+   "how": "Write in fours: one middle, two long, one short. Do three rounds. The short fourth line is the verdict of its round. The film ends on a verdict. Words S/M/L by line count, English (Hindi): 11: 10/16/20 (7/11/15); 12: 9/14/19 (7/10/13); 13: 8/12/17 (6/9/12); 14: 8/12/17 (6/9/12); 15: 7/11/14 (6/7/10).",
    "not": "The fourth line runs long, so no verdict lands.",
    "from": "sz-story script.md, Language: a short sentence after a long one hits",
    "langs": [
@@ -436,43 +436,43 @@
     "sad"
    ],
    "p": {
-    "pattern": "LLLSLLLSLLLS",
+    "pattern": "MLLSMLLSMLLS",
     "breath": "payoff"
    },
    "worked": {
     "en": [
      {
       "src": "examples/en.json salted-diamonds, lines re-cut",
-      "good": "The cousins led the bankers blindfolded for days, up to a lonely hill far away in the west. / There the bankers dug with their knives, and they found rubies and diamonds lying between the rocks. / A famous jeweller checked the stones very carefully, and he called every one of them worth a fortune. / The stones were only cheap scraps.",
+      "good": "The cousins led the bankers blindfolded to a lonely hill far away. / There the bankers dug with their knives, and they found rubies and diamonds lying between the rocks. / A famous jeweller checked the stones very carefully, and he called every one of them worth a fortune. / The stones were only cheap scraps.",
       "bad": "The cousins led the bankers blindfolded to a hill. / The bankers dug and found rubies and diamonds. / A famous jeweller called the stones a fortune. / In truth the stones were only cheap scraps.",
-      "why": "LLLS: three rolling lines, then the verdict (words 18-17-18-6); the bad one is even"
+      "why": "MLLS: it opens steady, rolls, then the verdict (words 12-17-18-6); the bad one is even"
      },
      {
       "src": "examples/en.json potato-guards, lines re-cut",
-      "good": "People said potatoes were pig food. / So the king gave him a poor sandy field, and the clever chemist asked for armed guards as well. / All day long those soldiers marched up and down around it, and nobody was allowed to come near. / Then the villagers stood at the fence and stared, wondering what on earth could be so very precious.",
+      "good": "People said potatoes were pig food. / So the king gave the clever chemist nothing but one poor, sandy field. / All day long those soldiers marched up and down around it, and nobody was allowed to come near. / Then the villagers stood at the fence and stared, wondering what on earth could be so very precious.",
       "bad": "People thought potatoes were only food for pigs. / The chemist got a sandy field and armed guards. / The soldiers marched and kept everyone away. / Villagers stared and wondered what was so precious.",
-      "why": "SLLL: three rolling lines, then the verdict (words 6-19-18-18); the bad one is even"
+      "why": "SMLL: it opens steady, rolls, then the verdict (words 6-13-18-18); the bad one is even"
      }
     ],
     "hi": [
      {
       "src": "invented (form only)",
-      "good": "मदुरै के एक फूलवाले ने बची हुई मालाएँ कूड़े में फेंकना बंद कर दिया। / वह उन्हें छत पर सुखाता, पत्थर से पीसता और छोटी पुड़ियों में भर देता। / साल भर में उन पुड़ियों की अगरबत्ती लेने दूर शहरों से लोग आने लगे। / कूड़े का ढेर सोना बन गया।",
+      "good": "मदुरै का एक फूलवाला बची हुई मालाएँ कभी नहीं फेंकता था। / वह उन्हें छत पर सुखाता, पत्थर से पीसता और छोटी पुड़ियों में भर देता। / साल भर में उन पुड़ियों की अगरबत्ती लेने दूर शहरों से लोग आने लगे। / कूड़े का ढेर सोना बन गया।",
       "bad": "फूलवाले ने बची मालाएँ फेंकना बंद कर दिया। / वह उन्हें सुखाकर पुड़ियों में भरने लगा। / उनकी अगरबत्ती लेने लोग दूर से आने लगे। / इस तरह उसका कूड़े का ढेर सोना बन गया।",
-      "why": "LLLS: three rolling lines, then the verdict (words 14-14-14-6); the bad one is even"
+      "why": "MLLS: it opens steady, rolls, then the verdict (words 11-14-14-6); the bad one is even"
      },
      {
       "src": "invented (form only)",
-      "good": "घोड़ी अचानक बारात से भाग गई। / दूल्हा पीठ पर चिपका रहा, और बैंड वाले बाजा बजाते हुए पीछे दौड़ने लगे। / लोग समझे कि फ़िल्म की शूटिंग चल रही है, तो किसी ने नहीं रोका। / घोड़ी सीधे वहीं जाकर रुकी जहाँ उसे रोज़ दोपहर को चने खाने को मिला करते थे।",
+      "good": "घोड़ी अचानक बारात से भाग गई। / दूल्हा पीठ पर चिपका रहा और पीछे बैंड वाले दौड़ते रहे। / लोग समझे कि फ़िल्म की शूटिंग चल रही है, तो किसी ने नहीं रोका। / घोड़ी सीधे वहीं जाकर रुकी जहाँ उसे रोज़ दोपहर को चने खाने को मिला करते थे।",
       "bad": "बारात की घोड़ी दूल्हे को लेकर भाग गई। / बैंड वाले बाजा बजाते हुए पीछे दौड़ते रहे। / लोगों ने समझा कि फ़िल्म की शूटिंग है। / घोड़ी अपने चने वाली जगह पर जा रुकी।",
-      "why": "SLLL: three rolling lines, then the verdict (words 6-14-14-16); the bad one is even"
+      "why": "SMLL: it opens steady, rolls, then the verdict (words 6-11-14-16); the bad one is even"
      }
     ]
    }
   },
   "blocks": {
    "what": "Three short, three long, three short, three long: the film changes gear three times.",
-   "how": "Lines 1-3 short, 4-6 long, 7-9 short, 10-12 long. With another line count keep four equal blocks. Start each block in a new place or moment. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-3 short, 4-6 long, 7-9 short, 10-12 long. With another line count keep four equal blocks. Start each block in a new place or moment. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
    "not": "The blocks blur because every line drifts to middle length.",
    "from": "sz-story script.md, Language: emphasis from sentence length",
    "langs": [
@@ -524,7 +524,7 @@
   },
   "hush": {
    "what": "A steady even talk, then three tiny lines that hush the room for the twist, then two long closers.",
-   "how": "Lines 1-7 middle length. Lines 8-10 very short, one fact each: this is the twist. Lines 11-12 long. With another line count put the three short lines just past two thirds. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Lines 1-7 middle length. Lines 8-10 very short, one fact each: this is the twist. Lines 11-12 long. With another line count put the three short lines just past two thirds. Words S/M/L by line count, English (Hindi): 11: 11/17/20 (8/12/16); 12: 10/16/20 (7/11/15); 13: 9/14/19 (7/10/14); 14: 9/14/18 (6/10/13); 15: 8/13/17 (6/9/12).",
    "not": "The short lines come too early, or there is a fourth and fifth short line.",
    "from": "sz-story script.md: the twist is one short sentence at 60-80 %",
    "langs": [
@@ -576,7 +576,7 @@
   },
   "ping_pong": {
    "what": "Short, long, short, long all the way: a call and an answer.",
-   "how": "Alternate: every odd line short, every even line long. The short line asks or states, the long line answers. Pause after the first line. S = short, about 9 words (Hindi 7). M = about 14 (Hindi 10). L = about 19 (Hindi 14).",
+   "how": "Alternate: every odd line short, every even line long. The short line asks or states, the long line answers. Line 1 is a statement, never a question. Pause after the first line. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
    "not": "Two short or two long lines in a row break the swing.",
    "from": "sz-story script.md, Structure tools: micro-hooks in the viewer's voice",
    "langs": [
