@@ -5065,7 +5065,8 @@
       "ig_state": "posted",
       "yt_video_id": "sn8W_kc_MEs",
       "yt_state": "posted",
-      "published_at": "2026-12-09T17:12+05:30"
+      "published_at": "2026-12-09T17:12+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-150319-en-tulip-mania-myth",
@@ -9641,12 +9642,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261223-132326-en-unspent-gift-card-balances",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T15:52+05:30",
       "slot": "2026-12-23 16:48",
       "ig_media_id": "17921546193520341",
       "ig_link": "https://www.instagram.com/reel/DhSgX8Ghdyo/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "fz3mEgLkETs",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T17:13+05:30"
     }
   ],
   "version": 2,

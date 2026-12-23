@@ -1585,6 +1585,12 @@
       "video_id": "ARYjydwxFRI",
       "local_id": "20261223-112436-hi-flex-banner-waste-turned-int",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T11:42:58+00:00",
+      "video_id": "fz3mEgLkETs",
+      "local_id": "20261223-132326-en-unspent-gift-card-balances",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2567,6 +2573,10 @@
     {
       "ts": "2026-12-23T09:19:28+00:00",
       "local_id": "20261223-112436-hi-flex-banner-waste-turned-int"
+    },
+    {
+      "ts": "2026-12-23T11:42:58+00:00",
+      "local_id": "20261223-132326-en-unspent-gift-card-balances"
     }
   ],
   "attempts": [
@@ -3794,6 +3804,11 @@
       "ts": "2026-12-23T09:19:28+00:00",
       "local_id": "20261223-112436-hi-flex-banner-waste-turned-int",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T11:42:58+00:00",
+      "local_id": "20261223-132326-en-unspent-gift-card-balances",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4088,5 +4103,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T11:31:04+00:00"
+  "last_reconcile": "2026-12-23T11:42:58+00:00"
 }
