@@ -9684,6 +9684,32 @@
       "yt_video_id": "iT9sJy9GWrw",
       "yt_state": "posted",
       "published_at": "2026-12-23T19:38+05:30"
+    },
+    {
+      "id": "20261223-172320-en-free-shipping-thresholds",
+      "title": "Why You Added One More Thing",
+      "topic": "Free shipping thresholds",
+      "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "You spent twelve extra dollars to save six.",
+      "duration": 61.23,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261223-172320-en-free-shipping-thresholds",
+      "status": "queued",
+      "created": "2026-12-23T19:43+05:30"
     }
   ],
   "version": 2,

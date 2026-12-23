@@ -4953,6 +4953,24 @@
       "video_id": "20261223-155500-en-the-goldsmith-who-lent-your",
       "status": "produced",
       "created": "2026-12-23T17:21+05:30"
+    },
+    {
+      "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",
+      "question": "Why do you always end up buying something extra to get free shipping?",
+      "hook": "You spent twelve extra dollars to save six.",
+      "angle": "Imagine you're at a counter with a $29 cart and a $35 line. It is told with a progress bar and a shopping basket, and ends on the real cost of the 'saving'.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-172320-en-free-shipping-thresholds",
+      "status": "produced",
+      "created": "2026-12-23T19:43+05:30"
     }
   ],
   "backlog": [
@@ -6268,43 +6286,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
-    },
-    {
-      "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",
-      "title": "Why You Added One More Thing",
-      "question": "Why do you always end up buying something extra to get free shipping?",
-      "hook": "You spent twelve extra dollars to save six.",
-      "angle": "Imagine you're at a counter with a $29 cart and a $35 line. It is told with a progress bar and a shopping basket, and ends on the real cost of the 'saving'.",
-      "why_care": "The reader has done this and can see the trick next time they hit a threshold.",
-      "payoff": "You saved six dollars on shipping and spent twelve to do it.",
-      "visual_moments": [
-        "A progress bar creeping to a $35 mark as items drop into a basket",
-        "A shipping-cost price tag crossed out in red",
-        "A split-screen showing the two totals"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks in the Price Tag",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "countdown_three",
-        "hook": "you_did_this",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen: well-known free-shipping threshold behaviour (including Amazon's free-shipping experiments). No source checked, so verify any numbers before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-23T15:52+05:30"
     }
   ]
 }
