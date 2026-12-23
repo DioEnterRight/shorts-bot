@@ -3,7 +3,7 @@ name: Cast sheets
 # Pictures and checks of the Indian cast (sz/ours/cast) on free runners, so the owner's PC does not have to draw them all.
 # Runs only on a push to a wip/cast-sheets-* branch. sz/ours/tests/cast_sheets.txt holds one job per line: "<name> <command>[ && <command>]", run from the
 # repo root. The changed proof files and the pictures in sz/ws/qc come back as one artifact per job. Stills at s=1 only (software WebGL): final sheets stay on
-# a real graphics card. Read-only: no secrets, no video, no queue, no data/. At most 4 jobs draw at the same time.
+# a real graphics card. Read-only: no secrets, no video, no queue, no data/. At most 8 jobs draw at the same time.
 on:
   push:
     branches: ["wip/cast-sheets-*"]
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     name: ${{ matrix.job.name }}

@@ -54,9 +54,9 @@ function banianCostume(B) {
   paint(c, towel(B, true), false);
   c.restore(); paint(c, towel(B, false), true); c.save(); B.egg(); c.clip();
 }
-// the back of his head: thinning at the crown, a hair line above the neck with a point in the middle, combed strands
+// the back of his head: thinning at the crown, a level hair line above the neck (a point in the middle read as a beard), combed strands
 function backHead(Hd) {
-  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.12); c.bezierCurveTo(.8, -.12, .72, -.5, .42, -.54); c.quadraticCurveTo(.16, -.56, 0, -.74); c.quadraticCurveTo(-.16, -.56, -.42, -.54); c.bezierCurveTo(-.72, -.5, -.8, -.12, -1.2, -.12); c.closePath(); c.fillStyle = C.h; c.fill();
+  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.12); c.bezierCurveTo(.92, -.16, .86, -.42, .6, -.45); c.quadraticCurveTo(0, -.36, -.6, -.45); c.bezierCurveTo(-.86, -.42, -.92, -.16, -1.2, -.12); c.closePath(); c.fillStyle = C.h; c.fill();
     c.beginPath(); c.ellipse(-.04, .46, .36, .24, 0, 0, 7); c.fillStyle = TONE.almond.skin; c.globalAlpha = Hd.back * .85; c.fill(); c.globalAlpha = Hd.back; c.lineCap = 'round';
     for (const [x0, y0, x1, y1, col] of [[-.5, .5, -.62, -.02, C.hd], [-.3, .14, -.34, -.38, C.hl], [0, .14, 0, -.5, C.hd], [.3, .14, .36, -.38, C.hl], [.5, .5, .66, -.02, C.hd], [-.3, .72, .3, .74, C.hd], [-.6, .82, -.24, 1.0, C.hl], [.24, 1.0, .62, .8, C.hl]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2 - .06, (y0 + y1) / 2 + .03, x1, y1); c.lineWidth = .035; c.strokeStyle = col; c.stroke(); }
     c.globalAlpha = 1; });
