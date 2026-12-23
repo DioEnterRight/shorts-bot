@@ -1579,6 +1579,12 @@
       "video_id": "yCMxqt-UgNM",
       "local_id": "20261223-070253-en-german-hyperinflation-1923-r",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T06:54:48+00:00",
+      "video_id": "LSAvzCHtW3Y",
+      "local_id": "20261223-090302-en-why-shopping-carts-got-bigge",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2553,6 +2559,10 @@
     {
       "ts": "2026-12-23T04:19:28+00:00",
       "local_id": "20261223-070253-en-german-hyperinflation-1923-r"
+    },
+    {
+      "ts": "2026-12-23T06:54:48+00:00",
+      "local_id": "20261223-090302-en-why-shopping-carts-got-bigge"
     }
   ],
   "attempts": [
@@ -3770,6 +3780,11 @@
       "ts": "2026-12-23T04:19:28+00:00",
       "local_id": "20261223-070253-en-german-hyperinflation-1923-r",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T06:54:48+00:00",
+      "local_id": "20261223-090302-en-why-shopping-carts-got-bigge",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4064,5 +4079,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T06:42:51+00:00"
+  "last_reconcile": "2026-12-23T06:54:48+00:00"
 }

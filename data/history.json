@@ -9573,12 +9573,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261223-090302-en-why-shopping-carts-got-bigge",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T11:22+05:30",
       "slot": "2026-12-23 12:00",
       "ig_media_id": "18134035600895923",
       "ig_link": "https://www.instagram.com/reel/DhR_YnRhuPl/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "LSAvzCHtW3Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T12:24+05:30"
     }
   ],
   "version": 2,
