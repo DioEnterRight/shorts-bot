@@ -5030,7 +5030,8 @@
       "ig_state": "posted",
       "yt_video_id": "eEwTcs5rXxc",
       "yt_state": "posted",
-      "published_at": "2026-12-09T12:25+05:30"
+      "published_at": "2026-12-09T12:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-125433-en-hungary-s-1946-hyperinflatio",
@@ -9607,7 +9608,11 @@
       },
       "tag": "vid-20261223-112436-hi-flex-banner-waste-turned-int",
       "status": "queued",
-      "created": "2026-12-23T13:21+05:30"
+      "created": "2026-12-23T13:21+05:30",
+      "slot": "2026-12-23 14:24",
+      "ig_media_id": "18005750475042415",
+      "ig_link": "https://www.instagram.com/reel/DhSP422piJU/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
