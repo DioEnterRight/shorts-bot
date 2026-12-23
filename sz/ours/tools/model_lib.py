@@ -395,7 +395,8 @@ def hands(mid: str, modes: list[str]) -> int:
         (out_dir / f"{mode}_stagecheck.log").write_text(log, encoding="utf-8")
         sj = json.loads(sj_path.read_text(encoding="utf-8"))
         R = sz_rules.Report(ep)
-        sz_rules.grip_sheet(ep, sj, R, q=f"s=1&nocap=1&{qs}")
+        far = climb and bool(CLIMB[mode])   # a fixed camera stands far off: drawn twice the size, with the hand itself beside the wide crop
+        sz_rules.grip_sheet(ep, sj, R, q=f"s={2 if far else 1}&nocap=1&{qs}", close=far)
         gdir = WS / "qc" / slug / "grips"
         crops = json.loads((gdir / "grips.json").read_text(encoding="utf-8")) if (gdir / "grips.json").exists() else []
         dst = out_dir / mode

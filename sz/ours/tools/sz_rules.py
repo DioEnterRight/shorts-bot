@@ -508,10 +508,11 @@ def stage_animatic(ep: Path, R: Report):
     checker(ep, "animatic", R)
 
 
-def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
+def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: bool = False):
     """Full-resolution crops of every moment a hand takes, passes, carries, sets down or lets go of a moving prop (stagecheck.json "grips"),
     for the checker's hands question (owner: no clipping into it, no gap, grip like a real person). q: the page query of the film
-    (a fixture mode adds its own, e.g. "s=1&nocap=1&bad=mailbag")."""
+    (a fixture mode adds its own, e.g. "s=1&nocap=1&bad=mailbag"). close: a far camera: beside the wide crop, the hand itself from the
+    same picture (a hand a few pixels high shows no grip)."""
     S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
     qc = ws_root(ep) / "qc" / slug
     for d in ("grips", "grips_full"):
@@ -539,7 +540,13 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
         fx, fy = min(max(0.0, cx - w / 2), 1 - w), min(max(0.0, cy - h / 2), 1 - h)
         dst = qc / "grips" / f"g{j:02d}_t{g['t']:.2f}.jpg"
         if src.exists():
-            ff("-y", "-i", str(src), "-vf", f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale={1080 if g.get('wide') else 720}:-2", str(dst))
+            wide = f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale={1080 if g.get('wide') else 720}:-2"
+            if close:
+                H = round(1080 * h / w * 16 / 9 / 2) * 2   # the wide crop's height; the close one is a square of a fifth of the picture's width
+                kx, ky = min(max(0.0, cx - .1), .8), min(max(0.0, cy - .1 * 9 / 16), 1 - .2 * 9 / 16)
+                ff("-y", "-i", str(src), "-filter_complex", f"[0]{wide.rsplit(':', 1)[0]}:{H}[a];[0]crop=iw*.2:iw*.2:iw*{kx:.4f}:ih*{ky:.4f},scale=720:720:flags=lanczos,pad=720:{max(H, 720)}[b];[a]pad=1088:{max(H, 720)}[c];[c][b]hstack", "-q:v", "2", str(dst))
+            else:
+                ff("-y", "-i", str(src), "-vf", wide, str(dst))
         if dst.exists():
             out.append({"file": str(dst), "t": g["t"], "prop": g["prop"], "moment": g["ev"], "hands": g["hands"]})
     (qc / "grips" / "grips.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

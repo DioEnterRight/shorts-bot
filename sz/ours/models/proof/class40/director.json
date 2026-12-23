@@ -1,63 +1,124 @@
 {
  "id": "class40",
- "module_sha": "206ac5d2d25a202c",
- "verdict": "pass",
+ "module_sha": "8c8341a0739faaaf",
+ "hands_sha": "66d439157f42ab17",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
- "answer": {
-  "film_sha": "206ac5d2d25a202c",
-  "sight": "9518",
-  "verdict": "pass",
-  "pass": true,
-  "answers": {
-   "1": "Yes. It reads as a BR English Electric Type 4 (Class 40): a long body with a nose at both ends and four axles per bogie (1Co-Co1, side view t1.00). It has BR green with the small yellow panel, split headcode boxes '1M' and '44' either side of the nose doors (t7.00, t10.00), and D326 on the cab side (t9.00). I see no steam, electric, American or later-era feature. The black buffer beam, windscreen shapes, grille layout and white lower lamps are unsourced or [A], so they are notes only.",
-   "2": "Nothing blocking. The handrails bend into the body (t9.00), the step ladders hang from the solebar, the buffers sit on the beam and the wheels sit on the rails. I see no hole through the body. The bright windscreen in t2.00 reads as sun glare, not an opening. Minor: the dark centre bar on the windscreen reads as a loose stick (t7.00, t10.00).",
-   "3": "Yes. The side view (t1.00) gives a length-to-height ratio of about 5.5, against 5.4 for 21.18 x 3.91 m. The figure in t0.00 and t2.00 stands about half the loco's height, allowing for its distance from the camera. The gauge and wheel size look consistent with the body.",
-   "4": "Yes. It has clean PBR surfaces, bevelled edges that catch the light on the noses, frames and buffers, and a readable silhouette. It is plainer than the look_pack train (flat side panels, disc wheels, bare roof) but is not a stack of raw primitives."
+ "fixes": [
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "where": "2.2 s cab door handle 1R (grip, stoker R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
   },
-  "hands": {},
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "where": "2.2 s cab door handle 1R (grip, stoker R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "where": "2.2 s cab door handle 1R (grip, stoker R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "where": "3.1 s handle cab1 Rb (grip, stoker R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "judge",
+   "what": "Make the hand on the cab door handle visible and clearly on it",
+   "where": "climb, climbback, climbhigh and climbside at 2.2 s (g02, and g01 in climbside)",
+   "fix": "Move the head or camera so the hand on the handle shows. Re-render the crop."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
+   "where": "2.2 s (climb, climbback, climbhigh, climbside g01)",
+   "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
+  }
+ ],
+ "answer": {
+  "film_sha": "8c8341a0739faaaf+66d439157f42ab17",
+  "sight": "4571",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, it reads as a Class 40 in BR green with the small yellow panel, 1963. I found no feature of another type, era or region. Diesel body, no steam parts. It has the split headcode boxes (1M 44), the nose gangway door, a red buffer beam, side grilles, a three-pane screen, a 1Co-Co1 bogie layout and the D326 number. The roof fan and the steam-heating boiler (t21) fit a Class 40. Only the exact fixed-grille and window pattern is unverifiable at phone size.",
+   "2": "There are no holes or tears in solid faces. The cab door, side door and roof hatch (t22) are real open parts with clean edges. Two things are unclear: (a) at t22 the open roof hatch shows a flat, blown-out cream slab. It reads as a white card, not a lit inner face. (b) at t24 under the frame there is a brass bell with a red disc and a dark ramp-like plate lying across the rail. The plate looks like it floats or rests on the rail, and the red disc hangs loose. Both are notes, not blocking.",
+   "3": "The size is right. The length is 21.18 m and the stoker figure beside the nose at t0 and t3 is about the right height against the 3.9 m body. The cab seats and door scale properly in t11-t13.",
+   "4": "Yes. It has clean PBR, bevelled edges that catch the light, and readable shapes. The cab interior (t12, t13) is rich, with seats, gauges, a wiper and a wood floor. The nose (t10 area) is well detailed.",
+   "5": "Ours is as well made as the PACK models, and the cab interior is arguably better. The weaker spots are the flat cream hatch interior (t22) and the loose-looking underframe parts (t24), which are plain compared with the PACK's finish."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "unsure",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
   "findings": [
    {
-    "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The centre windscreen bar/wiper pokes up as a single dark stick and can read as detached on a close front view.",
-    "fix": "Optionally seat it flush in the window frame, ending at the glass edges."
+    "severity": "blocking",
+    "time": "2.2 s (climb, climbback, climbhigh, climbside g01)",
+    "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
+    "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
    },
    {
     "severity": "note",
-    "time": "t2.00",
-    "what": "The windscreens flare cream-white at this angle while they are dark blue on the other views.",
-    "fix": "Optionally lower the glass reflectivity so it still reads as glass."
+    "time": "t22",
+    "what": "The open roof hatch shows a flat blown-out cream interior.",
+    "fix": "Give the hatch interior a lit grey or dark face so it does not read as a white card."
    },
    {
     "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The front end is sparse: a small coupling hook only, with no screw coupling or brake hoses. The facts do not name them.",
-    "fix": "Optional detail for close shots."
+    "time": "t24",
+    "what": "The underframe plate and the brass bell with a red disc look loose.",
+    "fix": "Tie the plate and disc to the frame, or remove them if they are not source-named."
    },
    {
     "severity": "note",
-    "time": "t0.00, t2.00",
-    "what": "The roof is almost bare and there is no BR crest. The facts source neither.",
-    "fix": "Optional polish."
-   },
-   {
-    "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The buffer beam is black. Its 1963 colour is [A] with no source.",
-    "fix": "Keep it unless a source is found."
+    "time": "1.3-4.1 s",
+    "what": "The rail grips (g00, g01, g03-g06) show the fist on the rail with no clipping or gap. In some crops the rail passes behind the fist, which is a normal grip.",
+    "fix": "None."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Make the hand on the cab door handle visible and clearly on it",
+    "where": "climb, climbback, climbhigh and climbside at 2.2 s (g02, and g01 in climbside)",
+    "fix": "Move the head or camera so the hand on the handle shows. Re-render the crop."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
+    "where": "2.2 s (climb, climbback, climbhigh, climbside g01)",
+    "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
+   }
+  ]
  },
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",
   "t10.00.jpg",
+  "t11.00.jpg",
+  "t12.00.jpg",
+  "t13.00.jpg",
   "t2.00.jpg",
-  "t7.00.jpg",
-  "t8.00.jpg",
-  "t9.00.jpg"
+  "t20.00.jpg",
+  "t21.00.jpg",
+  "t22.00.jpg",
+  "t23.00.jpg",
+  "t24.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
  ],
- "grips": 0
+ "grips": 29
 }

@@ -1,0 +1,141 @@
+{
+ "id": "class40",
+ "stage": "final",
+ "module_sha": "8c8341a0739faaaf",
+ "film_sha": "c1565517291f06a5",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8c8341a0739faaaf+c1565517291f06a5+final+3b062895+05d3fe1d9366cdeb",
+  "sight": "5155",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cab door turns about its hinge edge and opens inward. The strip shows it shut at 2.25 s, ajar at 2.5 s and a dark leaf swung inside at 2.75-3.0 s. It does not slide, shrink or vanish. It opens on the right hand's push on the door's own flush pull handle (g02, 2.2 s), while the left hand stays on the rail. Both hands are on the rails at 1.3 s. From 3.1 to 4.1 s both fists are on the rails, running up them. Release: at 4.2 s the right hand has already left the right rail and hangs at hip height, while the left fist still touches the left rail at hip height. At 4.3 s the left hand is just off the rail and the right hangs at the thigh. At 4.4 s both hands hang below the hips, still joined by their arms, with backs outward. The left arm passes over the opened door leaf and the cab-wall edge only because the rail is on the outside face. That is occlusion by the doorway, not clipping. At 8 s the right fist closes on the power lever knob (g07).",
+   "2": "Yes, there is a real inside. I can see a ceiling light, cream walls, a green-trimmed rear cab door with a window and a flush handle, and a side window showing green hills. There are two red-brown swivel stools on black pedestals and a wood-plank floor. The console has four cream-faced gauges, red and blue indicator lights, a panel of switches, two lever pots with brass levers (power and brake), a blue water can and a wiper arm at the windscreen. Everything sits at different depths. It is not an empty shell or a flat picture.",
+   "3": "No hole, tear or missing face. The only see-through areas are the open doorway and the cab windows, which are real design openings. They have clean frames, the interior or the sky shows through, and a real Class 40 has them. The door leaf passes through nothing while it swings. The rails stand off the wall and read as solid. The fists at the rails and the lever are drawn over the parts they hold without a notch.",
+   "4": "Yes. The doorway and the cab are warm-lit and in focus, with the ceiling lamp lighting the cream walls. The figure stays in front of the interior without hiding the controls. At 8.0-8.2 s the console, gauges and lever are clearly readable.",
+   "5": "The pack steam engine has more bevels, brass trim and metal accents. Ours is a plain flat green diesel body, which suits the type. It is clearly weaker in three places: the exterior panels are large and flat with few trims or bevels, the loco is small and far in the wide shots, and the bogies and underframe are dark masses with little shape. The cab interior (seats with rounded edges, gauge cluster, brass levers) matches the pack's quality."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-1 s",
+    "what": "The model reads as the right type: BR green diesel, 1Co-Co1 bogies, D326 numbering, split nose doors. I could not see the small yellow warning panel or the headcode boxes in these frames. Both sources are partly [A].",
+    "fix": "None required. Optionally show the nose with the headcode and yellow panel in a later wide frame."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The exterior has less bevel and trim detail than the pack engine. This is polish beyond the sourced facts.",
+    "fix": "Optional: add edge bevels or a trim line on the body panels."
+   },
+   {
+    "severity": "note",
+    "time": "4.2-4.4 s",
+    "what": "The left fist stays on or near the rail at hip height at 4.2 s, then drops. The right fist is already off the rail at 4.2 s. The hands leave one after the other, so it reads as natural.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t04.20.jpg",
+  "t04.30.jpg",
+  "t04.40.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t02.50.jpg",
+  "t03.40.jpg",
+  "t04.60.jpg",
+  "t06.20.jpg",
+  "t08.20.jpg",
+  "side_by_side.jpg"
+ ],
+ "walk": {
+  "verdict": "pass",
+  "judge": "claude",
+  "answer": {
+   "film_sha": "8c8341a0739faaaf+c1565517291f06a5+final+3b062895+05d3fe1d9366cdeb+walk",
+   "sight": "4502",
+   "verdict": "pass",
+   "pass": true,
+   "answers": {
+    "1": "Yes. Every room I saw is a real one. The nose and cab (0-17 s, 40-53 s) have walls, a wooden floor, seats, gauges, pipes, a coat and a door with a porthole. The engine room (18-35 s) has a long engine block, a boiler with gauges, cubicles and cables, a blue tank, a tool table, a floor and a vaulted ceiling with roof vents. The sand box, the underframe, bogies and wheels (54-73 s) and the roof hatch (66-67 s) are solid too. I saw no empty shell, no bare box and no black hole. The last 3 frames (72-73 s) are dark, but only because the side is in shadow.",
+    "2": "None is wrong for the real type. Hinged parts swing on a hinge: the engine hatch, crankcase, cubicle, side, nose and cab doors, the tool box lid, burner door, filler cap, sand box lid, fuel cap and battery door. The cab side window and the radiator shutters slide or tilt as built. The levers, valves, wheels and switches turn on their own axes. The AWS sunflower flips from black and grey to yellow. The wipers sweep. The buttons, foot pedal, bogie and free-spinning wheels and fan show little or no change, which is expected for 8 mm, 9 deg, 3 deg and endless rotation.",
+    "3": "I saw nothing broken. The open gaps are real design features with clean edges: the open engine hatch (67 s), the side door (59.9 s) and the cab and gangway doors, which show an interior behind them. The roof vents and the radiator louvres show the engine room through them (70 s). The open fuel cap shows its strainer. I saw no missing face, no tear, no flat picture standing in for a part and no floating part. The one oddity is the doubled NO SMOKING sign at 17.5 s and 52.5 s. It looks like frame-blend ghosting while the camera sweeps, not a real second sign.",
+    "4": "Ours is not clearly worse. It has bevels, a window frame, grab rails, a buffer beam with hoses, a lit cab interior and a full engine room. The PACK loco is glossier and more polished, but it is a different type. Ours is a plain, matte, realistic BR green diesel, which suits the type."
+   },
+   "hands": {},
+   "findings": [
+    {
+     "severity": "note",
+     "time": "17.5 s, 52.5 s",
+     "what": "The NO SMOKING sign reads doubled or cut off ('NO S|O SMOKING') in the fast sweeps. This is probably frame-blend ghosting.",
+     "fix": "Optional: slow the camera past the sign, or check there is not a second sign overlapping it."
+    },
+    {
+     "severity": "note",
+     "time": "END 1 vs END 2",
+     "what": "End 1 is lit darker and bluer than end 2, so its yellow panel looks dull, and the roof looks navy on end 1 and grey on end 2.",
+     "fix": "This is lighting only. Optional: match the light."
+    },
+    {
+     "severity": "note",
+     "time": "model",
+     "what": "The model matches the needs: a BR Class 40 diesel (1Co-Co1) in 1960s BR green with the small yellow panel, split headcode boxes reading 1M 44, nose gangway doors, a red buffer beam and D326 on the side. It is the right type, traction, era and region for the night mail at Sears Crossing in 1963.",
+     "fix": "None."
+    }
+   ],
+   "fixes": []
+  },
+  "files": [
+   "walk_ends1.jpg",
+   "walk_ends2.jpg",
+   "walk_motion_pairs1.jpg",
+   "walk_motion_pairs2.jpg",
+   "walk_strip1.jpg",
+   "walk_strip2.jpg",
+   "walk_strip3.jpg",
+   "walk_strip4.jpg",
+   "walk_strip5.jpg",
+   "walk_t01.53.jpg",
+   "walk_t04.58.jpg",
+   "walk_t07.63.jpg",
+   "walk_t10.69.jpg",
+   "walk_t13.74.jpg",
+   "walk_t16.79.jpg",
+   "walk_t19.85.jpg",
+   "walk_t22.90.jpg",
+   "walk_t25.95.jpg",
+   "walk_t29.01.jpg",
+   "walk_t32.06.jpg",
+   "walk_t35.11.jpg",
+   "walk_t38.17.jpg",
+   "walk_t41.22.jpg",
+   "walk_t44.27.jpg",
+   "walk_t47.33.jpg",
+   "walk_t50.38.jpg",
+   "walk_t53.43.jpg",
+   "walk_t56.49.jpg",
+   "walk_t59.54.jpg",
+   "walk_t62.59.jpg",
+   "walk_t65.65.jpg",
+   "walk_t68.70.jpg",
+   "walk_t71.75.jpg"
+  ]
+ }
+}
