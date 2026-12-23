@@ -110,8 +110,9 @@ def test_attribution_needs_all_parts_and_gives_a_credit_line(tmp_path):
     by = "https://creativecommons.org/licenses/by/4.0/"
     row = entry("a", licence=by, license="CC-BY-4.0")
     assert licences.credit(clear(row)) == f'"Some sound" by someone (https://freesound.org/s/1/), CC-BY-4.0, {by}'
-    with pytest.raises(Refused):
-        clear(dict(row, author=" "))
+    for nobody in (" ", "Unknown"):
+        with pytest.raises(Refused):
+            clear(dict(row, author=nobody))
     db = tmp_path / "c.sqlite"
     sl.index(db, [dict(row, duration=1, quality=1., credit=licences.credit(row)),
                   dict(entry("b"), duration=1, quality=1., credit="")])
@@ -419,4 +420,12 @@ def test_a_trial_never_touches_the_library(tmp_path):
     for name in ("catalogue", "trial-", "trial-1/x"):
         with pytest.raises(ValueError):
             Releases(tmp_path, trial=name)
-    assert sum(lane["most"] * len(lane["units"].split()) for lane in plan.trial(100)) in range(100, 105)
+    assert sum(int(lane["most"]) * len(lane["units"].split()) for lane in plan.trial(100)) in range(100, 105)
+
+
+def test_an_item_that_is_away_keeps_its_unit_open(tmp_path, monkeypatch):
+    monkeypatch.setattr(source_archive.net, "read_json", lambda url: {})
+    store = Folder(tmp_path / "releases")
+    packer = intake.Packer("archive-india-1", "archive", tmp_path / "work", store, Ear())
+    counts = intake.run(source_archive.Source(tmp_path), "archive-india-1", intake.Library(), packer, tmp_path / "work")
+    assert counts["complete"] is False and not any(d["finished"] for d in notes(store, "archive"))

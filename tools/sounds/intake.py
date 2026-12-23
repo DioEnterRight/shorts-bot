@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import shutil
 import time
+import traceback
 
 import numpy as np
 
@@ -210,6 +211,7 @@ def run(source, unit, library, packer, work, deadline=float("inf"), most=10 ** 9
                 break
     finally:
         items.close()
+    complete = complete and not getattr(source, "missing", None)
     print("Stored", packer.flush(finished=complete), flush=True)
     counts.update(complete=complete, seconds=round(clock() - began, 1), checking=round(checking, 1),
                   listening=round(packer.listening, 1))
@@ -255,7 +257,7 @@ def main():
     ear = Ear(a.model, labels(HERE / "labels.json"))
     print(f"Ready after {time.monotonic() - start:.0f} s: {len(library.done)} stored, {len(library.refused)} refused",
           flush=True)
-    results = {}
+    results, failed = {}, False
     for unit in a.unit:
         if unit in library.finished:
             continue
@@ -266,10 +268,18 @@ def main():
         if a.only:
             options = dict(whole=False, only=set(json.loads(a.only.read_text())))
         packer = Packer(unit, name, a.work / "pack", store, ear)
-        results[unit] = run(source_for(unit, a.work / name, **options), unit, library, packer, a.work, deadline, a.most)
+        try:
+            source = source_for(unit, a.work / name, **options)
+            results[unit] = run(source, unit, library, packer, a.work, deadline, a.most)
+        except Exception as exc:  # One bad source must not stop the others. The job still ends as failed.
+            traceback.print_exc()
+            results[unit], failed = dict(error=repr(exc)[:300]), True
+            library = Library(first_rows(HERE / "first.json")).load(store, SOURCES)
         print(unit, json.dumps(results[unit]), flush=True)
     if a.summary:
         a.summary.write_text(json.dumps(results, indent=1))
+    if failed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -36,8 +36,8 @@ def trial(clips):
     if not 10 <= clips <= 500:
         raise SystemExit("A trial takes 10 to 500 clips")
     others = ["archive-india-1", "archive-usc-01", "packs-1", "commons-pdsounds-1"]
-    return [dict(lane=1, units="fsd50k-dev-6", most=clips // 2),
-            dict(lane=2, units=" ".join(others), most=-(-(clips - clips // 2) // len(others)))]
+    return [dict(lane=1, units="fsd50k-dev-6", most=str(clips // 2)),
+            dict(lane=2, units=" ".join(others), most=str(-(-(clips - clips // 2) // len(others))))]
 
 
 if __name__ == "__main__":
@@ -45,4 +45,4 @@ if __name__ == "__main__":
         print(json.dumps(trial(int(sys.argv[3]))))
         sys.exit()
     state = json.loads(Path(sys.argv[1]).read_text(encoding="utf8"))
-    print(json.dumps([dict(lane=i + 1, units=" ".join(u), most=10 ** 9) for i, u in enumerate(lanes(state, sys.argv[2:]))]))
+    print(json.dumps([dict(lane=i + 1, units=" ".join(u), most=str(10 ** 9)) for i, u in enumerate(lanes(state, sys.argv[2:]))]))

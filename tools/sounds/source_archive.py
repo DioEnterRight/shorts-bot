@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 from . import net
 from .kinds import kind_of
-from .licences import spdx
+from .licences import Refused, spdx
 
 ITEMS = json.loads((Path(__file__).resolve().parent / "archive_items.json").read_text(encoding="utf8"))
 AUDIO = (".wav", ".aif", ".aiff", ".flac", ".ogg", ".mp3")
@@ -75,6 +75,7 @@ class Source:
 
     def __init__(self, work, only=None, whole=True):
         self.work, self.only = Path(work), only
+        self.missing = []
 
     def candidates(self, unit, done=()):
         for entry in ITEMS["units"][unit]:
@@ -82,9 +83,13 @@ class Source:
             data = net.read_json(f"https://archive.org/metadata/{item}")
             try:
                 found = list(rows(item, entry["why"], data))
+            except Refused as exc:
+                yield f"archive_item_{item}", str(exc)
+                continue
             except ValueError as exc:
-                # Not written to the receipts as a clip: an item that is only away for a while is read again.
-                print("Skipped", item, exc, flush=True)
+                # Away for a while, perhaps. The unit stays open and a later run reads the item again.
+                print("Missing", item, exc, flush=True)
+                self.missing.append(item)
                 continue
             for row, f in found:
                 if row["id"] in done or (self.only and f["name"] not in self.only):

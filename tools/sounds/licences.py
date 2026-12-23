@@ -83,6 +83,7 @@ def clear(row):
             raise Refused("public domain claim without an accepted template")
     elif spdx(evidence["says"]) != code or normal(row.get("license_url")) != normal(evidence["says"]):
         raise Refused("licence and evidence disagree")
-    if needs_credit(code) and not all(_text(row.get(k)) for k in ("author", "name", "license_url")):
+    if needs_credit(code) and (not all(_text(row.get(k)) for k in ("author", "name", "license_url"))
+                              or row["author"].strip().lower() in {"unknown", "anonymous"}):
         raise Refused("credit needs author, title and licence link")
     return row

@@ -30,6 +30,8 @@ def _open(url, start=None, stop=None, timeout=120):
                 raise ValueError("The server ignored the byte range")
             return response
         except HTTPError as exc:
+            if exc.code in {404, 410}:
+                raise ValueError("the file is gone") from exc
             if exc.code not in {429, 500, 502, 503, 504} or attempt == 5:
                 raise
             wait = exc.headers.get("Retry-After", "")
