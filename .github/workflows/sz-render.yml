@@ -127,6 +127,9 @@ jobs:
           node-version: "22"
       - name: Is the render lane free? (the kit farm and waiting jobs go first; a re-run draws what this shard leaves)
         run: node sz/ours/ci/lane.mjs
+      - name: Is this the CPU brand of the cached frames? (spot check only; a re-run tries another runner)
+        if: matrix.shard.brand != ''
+        run: grep -qi "^vendor_id.*${{ matrix.shard.brand }}" /proc/cpuinfo || { echo "this runner is not ${{ matrix.shard.brand }}"; exit 1; }
       - name: Pinned renderer (Chrome for Testing + Mesa)
         run: bash sz/ours/ci/renderer_setup.sh "${{ matrix.shard.backend }}" "${{ matrix.shard.runs_on }}"
       - name: Workspace + episode
@@ -138,12 +141,18 @@ jobs:
           if [ "${{ matrix.shard.film }}" != demo ]; then node tools/new-episode.mjs "${{ matrix.shard.film }}" --example "${{ matrix.shard.film }}" > /dev/null; fi
           "$PY" ../ours/ci/apply_patch.py . "$PATCH"
       - name: Frames this shard already drew (re-run of a shard that gave way or was cut)
-        if: github.run_attempt != '1' && matrix.shard.jump == ''   # a restart proof needs one run without a gap: it starts over
+        id: old
+        if: github.run_attempt != '1' && !matrix.shard.whole   # a restart proof needs one run without a gap: it starts over
         continue-on-error: true   # nothing stored yet = draw all of them
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: szf-${{ needs.plan.outputs.run }}-${{ matrix.shard.id }}
           path: sz/ws/qc/${{ matrix.shard.id }}
+      - name: Stored frames that did not come down are not drawn again and overwritten
+        if: steps.old.outcome == 'failure'
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=szf-${{ needs.plan.outputs.run }}-$SHARD" --jq '[.artifacts[] | select(.expired | not)] | length' || echo unknown)
+          if [ "$n" != 0 ]; then echo "download failed, stored uploads: $n"; rm -rf "sz/ws/qc/$SHARD"; exit 1; fi
       - name: GPU of the runner (macOS probe)
         if: runner.os == 'macOS'
         run: |

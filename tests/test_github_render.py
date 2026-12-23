@@ -316,3 +316,63 @@ def test_jump_needs_one_job_without_the_cache():
     for bad in ({"single": False}, {"cache": True}):
         with pytest.raises(ValueError, match="jump"):
             gr.plan({"renders": [{**r, **bad}]}, counts)
+
+
+def test_restart_parts_are_drawn_in_one_go_and_only_one_part_is_kept():
+    r = {"label": "h", "film": "f", "arm": "swiftshader", "frames": "0-9", "single": True, "keep": True, "whole": True}
+    part = {"label": "ha", "film": "f", "arm": "swiftshader", "frames": "4-9", "single": True, "restart_of": "h"}
+    film = {"label": "v", "film": "f", "arm": "lavapipe"}
+    counts = {"f": [6] * 10}
+    sh = {s["id"]: s for s in gr.plan({"renders": [r, part, film]}, counts)["shards"]}
+    assert [sh[k]["whole"] for k in ("keep-h-00", "ha-00", "v-00")] == [True, True, False]
+    assert sh["keep-h-00"]["label"] == "h"
+    for bad in ({"single": False}, {"cache": True}):
+        with pytest.raises(ValueError, match="one go"):
+            gr.plan({"renders": [{**part, **bad}]}, counts)
+    with pytest.raises(ValueError, match="only one"):
+        gr.plan({"renders": [r, {**r, "label": "h2"}]}, counts)
+
+
+def test_spot_check_asks_for_the_cached_brand_and_comes_first():
+    census = {"f": [{"frame": f, "key": f"k{f}", "noreuse": []} for f in range(10)]}
+    rfp = {"amd": gr.renderer_fp(shard())[0]}
+    idx = gr.build_index([("szf-1-a-00", shard(), [{"frame": f, "key": f"k{f}", "raw_sha": "r", "jpg_sha": "j", "noreuse": []} for f in range(8)])])
+    r = {"label": "v", "film": "f", "arm": "lavapipe", "cache": True, "rfp": rfp}
+    sh = gr.plan({"renders": [r]}, {"f": [6] * 10}, index=idx, census=census)["shards"]
+    assert [s["id"] for s in sh] == ["v-spot", "v-00"] and sh[0]["brand"] == "amd" and sh[1]["frames"] == "8-9"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_uncut_run_gives_way_last():
+    """it cannot resume, so it counts as the oldest shard whatever second its runner started"""
+    def job(i, name, runner):
+        return {"id": i, "name": f"render ({name}, x", "runner_name": runner, "status": "in_progress", "started_at": f"2026-12-15T11:0{i}:00Z"}
+    jobs = [job(1, "film-00", "r1"), job(2, "film-01", "r2"), job(3, "keep-h1s-00", "r3")]
+    assert [p["newer"] for p in node("a[1].map(r => m.place(a[0], r))", jobs, ["r3", "r1", "r2"])] == [2, 1, 0]
+
+
+def steps():
+    wf = yaml.safe_load((Path(__file__).parents[1] / ".github/workflows/sz-render.yml").read_text(encoding="utf-8"))
+    return wf["jobs"]["render"]["steps"]
+
+
+def test_a_re_run_resumes_film_parts_only():
+    old = next(s for s in steps() if s.get("id") == "old")
+    assert "github.run_attempt != '1'" in old["if"] and "!matrix.shard.whole" in old["if"]
+    names = [s.get("name", "") for s in steps()]
+    guard = next(i for i, n in enumerate(names) if n.startswith("Stored frames that did not come down"))
+    assert steps()[guard]["if"] == "steps.old.outcome == 'failure'" and steps()[guard - 1].get("id") == "old"
+    assert guard < next(i for i, n in enumerate(names) if n.startswith("Render frames"))
+
+
+@pytest.mark.skipif(not shutil.which("bash"), reason="needs bash")
+@pytest.mark.parametrize("gh, code", [("echo 0", 0), ("echo 1", 1), ("false", 1)])
+def test_a_failed_download_never_replaces_stored_frames(tmp_path, gh, code):
+    """a film part whose stored frames exist but did not arrive must stop with nothing to upload, not start over"""
+    run = next(s for s in steps() if s.get("name", "").startswith("Stored frames"))["run"].replace("${{ needs.plan.outputs.run }}", "1")
+    d = tmp_path / "sz/ws/qc/film-00"
+    d.mkdir(parents=True)
+    (d / "half.jpg").write_text("x")
+    r = subprocess.run(["bash", "-e", "-c", f"gh() {{ {gh}; }}; GITHUB_REPOSITORY=o/r SHARD=film-00; {run}"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == code, r.stderr
+    assert d.exists() == (code == 0)

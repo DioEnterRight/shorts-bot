@@ -197,12 +197,14 @@ def plan(ticket, counts_by_film, index=None, census=None):
     """ticket {renders: [{label, film, arm, frames ('all' | '0-89,...'), q, target_h, cache}], max_parallel} ->
     {shards: [...], max_parallel, reuse: {label: {...}}}"""
     shards, reuse_out = [], {}
+    if sum(bool(r.get("keep")) for r in ticket["renders"]) > 1:
+        raise ValueError("keep: only one render of a ticket can give way last")
     for r in ticket["renders"]:
         counts = counts_by_film[r["film"]]
         n = len(counts)
         fs = list(range(n)) if r.get("frames", "all") == "all" else sorted({f for p in r["frames"].split(",") for f in (
             range(int(p.split("-")[0]), int(p.split("-")[1]) + 1) if "-" in p else [int(p)]) if 0 <= f < n})
-        todo, spot = fs, []
+        todo, spot, brand = fs, [], ""
         if r.get("cache") and index is not None and census is not None and r.get("rfp"):
             rows = [x for x in census[r["film"]] if x["frame"] in set(fs)]
             fps = r["rfp"] if isinstance(r["rfp"], dict) else {"": r["rfp"]}   # {CPU brand: fingerprint}: one brand per film,
@@ -212,17 +214,24 @@ def plan(ticket, counts_by_film, index=None, census=None):
         budget = r.get("budget") or shard_budget(r["arm"], target_h=r.get("target_h"))
         if r.get("jump") and not (r.get("single") and not r.get("cache")):
             raise ValueError(f"{r['label']}: jump needs single (the run without a gap and the restarts are one job) and no cache")
+        whole = bool(r.get("jump") or r.get("restart_of") or r.get("whole"))   # evidence drawn in one go: a re-run starts over
+        if (whole or r.get("keep")) and not (r.get("single") and not r.get("cache")):
+            raise ValueError(f"{r['label']}: a part that must be drawn in one go needs single and no cache")
+        pre = "keep-" if r.get("keep") else ""   # lane.mjs: this part gives way last
         groups = [sorted(todo)] if r.get("single") and todo else plan_shards(todo, counts, budget)   # single: one job (bake-off arms)
+        first = len(shards)
         for i, sh in enumerate(groups):
-            shards.append({"id": f"{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
+            shards.append({"id": f"{pre}{r['label']}-{i:02d}", "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(sh),
-                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")), "jump": r.get("jump", ""),
+                           "n": sum(counts[f] for f in sh), "q": r.get("q", FINAL_Q), "repeat": bool(r.get("repeat")), "jump": r.get("jump", ""), "whole": whole,
                            "mask": r.get("mask", True), "deadline_min": r.get("deadline_min", ""), "patch": ticket.get("patch") or [], "nofp": bool(r.get("nofp"))})
         if spot:
-            shards.append({"id": f"{r['label']}-spot", "label": r["label"], "film": r["film"], "arm": r["arm"],
+            shards.insert(first, {"id": f"{r['label']}-spot",   # first in line: it may need several runners to meet the brand
+                           "label": r["label"], "film": r["film"], "arm": r["arm"],
                            "backend": backend_of(r["arm"]), "runs_on": ARMS[r["arm"]], "frames": ranges(spot),
                            "n": sum(counts[f] for f in spot), "q": r.get("q", FINAL_Q), "repeat": False,
-                           "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "nofp": False, "spot": True})
+                           "mask": r.get("mask", True), "deadline_min": "", "patch": ticket.get("patch") or [], "nofp": False, "spot": True,
+                           "brand": brand})   # only a redraw on the cached brand proves anything: on another CPU the job ends at once
     maxp = min(int(ticket.get("max_parallel", RENDER_CAP)), RENDER_CAP)
     return {"shards": shards, "max_parallel": max(1, maxp), "reuse": reuse_out}
 

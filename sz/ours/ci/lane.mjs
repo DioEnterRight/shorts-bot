@@ -24,8 +24,10 @@ export function verdict(runs, now, me = { newer: 0, shards: 1 }, farm = 0) {
   return w ? `${w.name} has waited ${Math.round(age(w))} s for a slot` : null;
 }
 // jobs of this render [{name, runner_name, status, started_at}] -> {newer, shards} for the shard on this runner
+// a "keep-" shard (one unbroken run that a restart is compared with; it cannot resume) counts as the oldest: it stops last
+const KEEP = /^render \(keep-/;
 export function place(jobs, runner) {
-  const live = jobs.filter(j => j.name.startsWith('render') && j.status === 'in_progress').sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at) || a.id - b.id);
+  const live = jobs.filter(j => j.name.startsWith('render') && j.status === 'in_progress').sort((a, b) => KEEP.test(b.name) - KEEP.test(a.name) || Date.parse(a.started_at) - Date.parse(b.started_at) || a.id - b.id);
   const i = live.findIndex(j => j.runner_name === runner);
   return { newer: i < 0 ? 0 : live.length - 1 - i, shards: Math.max(1, live.length) };   // not listed yet = the newest
 }

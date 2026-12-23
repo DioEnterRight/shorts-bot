@@ -188,7 +188,7 @@ const done = new Set(existsSync(path.join(OUT, 'manifest.jsonl')) ? readFileSync
 const resumed = done.size > 0;
 const engineV = (() => { try { return readFileSync(path.join(ROOT, 'engine', 'VERSION'), 'utf8').trim(); } catch { return null; } })();
 const HISTORY = 'replay-1';
-const shard = { history: opt.load === 'prev' ? 'prev' : HISTORY, nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
+const shard = { resumed, history: opt.load === 'prev' ? 'prev' : HISTORY, nofp: !!opt.nofp, page, q: opt.q || '', backend: opt.backend || 'swiftshader', arm: opt.arm || opt.backend || 'swiftshader', label: opt.label || null, engine: engineV, cft_zip_sha256: process.env.CFT_ZIP_SHA256 || null, frames_asked: opt.frames, started: new Date().toISOString(), host: hostInfo(), chrome, errors: [], loads: [] };
 // a re-run with nothing left to draw never opens the film's page: what drew the frames it keeps is in the first try's record
 if (resumed) try { const b = JSON.parse(readFileSync(path.join(OUT, 'shard.json'), 'utf8')); for (const k of ['renderer', 'glsl']) if (b[k] !== undefined) shard[k] = b[k]; } catch {}
 const saveShard = () => writeFile(path.join(OUT, 'shard.json'), JSON.stringify(shard, null, 1));
