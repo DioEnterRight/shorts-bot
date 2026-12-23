@@ -1,0 +1,795 @@
+{
+ "usc": "USC Optical Sound Effects Library, tapes digitised by Craig Smith of USC and published by an Internet Archive curator (collection usc-sound-effect-archive).",
+ "units": {
+  "archive-india-1": [
+   {
+    "item": "BridgeOverNampallyTrainStation",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "BinauralRecordingNightTimeMgRoad",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "WavesOnMarinaBeach",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "RelaxingOnTheBeach",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "BinauralRecordingInGovernmentMuseumGroundsChennai",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "BinauralRecordingFromTheRoofOfTheGatewayHotelInVijayawadaInd",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "HyderabadPublicGarden",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "HammeringGoldLeaf",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   },
+   {
+    "item": "WalkingUpMontiethRd",
+    "why": "Field recordings by Ben Dalton, uploaded by the recordist."
+   }
+  ],
+  "archive-usc-01": [
+   {
+    "item": "GOLD_TAPE_47_48_49_Trains",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Trains",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_TRAINS",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Doors",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-02": [
+   {
+    "item": "GOLD_TAPE_31_Doors",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_DOORS",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Foley_Props_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Foley_Props_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Foley_Props_3",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Foley_Props_4",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-03": [
+   {
+    "item": "Red_Library_Foley_Props_5",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FOLEY",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Footsteps_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Footsteps_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Footsteps_3",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Footsteps_4",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FOOTSTEPS",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-04": [
+   {
+    "item": "GOLD_TAPE_16_17_18_Ambience",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Ambience_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Ambience_2",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-05": [
+   {
+    "item": "Red_Library_Ambience_3",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_AMBIENCE",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_RAIN",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Nature_Rain",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-06": [
+   {
+    "item": "Red_Library_Nature_Wind",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_01_02_Aircraft-Biplanes",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_03_Aircraft-Light_Planes",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_04_Aircraft-WWII_Fighters",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-07": [
+   {
+    "item": "GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_07_Aircraft-4_Engine_Props",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-08": [
+   {
+    "item": "GOLD_TAPE_08_09_10_11_Aircraft-Jets",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_12_Animals",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-09": [
+   {
+    "item": "GOLD_TAPE_13.2_Sports_Cars_Race_Cars",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_13_13.1_Cars",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_14_Trucks",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-10": [
+   {
+    "item": "GOLD_TAPE_15_Tanks_Bulldozers",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_19_20_Bells_Buzzers",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_21_Birds",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_22_Boats",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_23_Riverboat",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-11": [
+   {
+    "item": "GOLD_TAPE_24_Body_Falls",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_26_Crashes",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_27_Creaks",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_28_29_30_Crowds",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-12": [
+   {
+    "item": "GOLD_TAPE_32_Electricity",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_33_Explosions_and_War",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_34_Electronic_Fantasies",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_35_Gun_Shots",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_36_Helicopters",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-13": [
+   {
+    "item": "GOLD_TAPE_37_Horns",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_38_Horses",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_39_Miscellaneous",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_40_Motors",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_41_Motorcycles",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_42_Roller_Coasters",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_43_Seismic_Effects",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-14": [
+   {
+    "item": "GOLD_TAPE_44_Sirens",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_45_Submarine_Effects",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_46_Thunderstorm_Rain",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_50_Trolley",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_52_Wagons",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-15": [
+   {
+    "item": "GOLD_TAPE_53_54_Water",
+    "why": "usc"
+   },
+   {
+    "item": "GOLD_TAPE_55_56_Weather-Wind",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Air_Industry",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Aircraft_Jets",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Aircraft_Misc",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-16": [
+   {
+    "item": "Red_Library_Aircraft_Props",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Birds",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Dogs",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Farm",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Horses_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Horses_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Horses_3",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-17": [
+   {
+    "item": "Red_Library_Animals_Horses_4",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Animals_Misc",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Bells_Horns_Whistles",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Boats",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Cars_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Cars_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Cars_3",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-18": [
+   {
+    "item": "Red_Library_Carts",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Communications",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crashes",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Creaks",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Applause",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Children",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Indoor_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Indoor_2",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-19": [
+   {
+    "item": "Red_Library_Crowds_Men",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Mixed",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Outdoor",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Sports",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Crowds_Women",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Explosions",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Fights",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Fire",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-20": [
+   {
+    "item": "Red_Library_Guns_Artillery",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Guns_Machine",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Guns_Misc",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Impacts",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Machines_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Machines_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Metal",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Motorcycles",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Sci-Fi",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-21": [
+   {
+    "item": "Red_Library_Sirens",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Sports",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Tools",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Trucks",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Wagons",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Water_1",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Water_2",
+    "why": "usc"
+   },
+   {
+    "item": "Red_Library_Weapons_Misc",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-22": [
+   {
+    "item": "Red_Library_Weapons_Swords",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_AIR",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_AIRCRAFT",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ALARMS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ANIMALS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ARCHIVED",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_BEEPS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_BELLS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_BIRDS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_BOATS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_BULLETS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_CARTOON",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_CERAMICS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_CHAINS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_CLOCKS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_COMMUNICATIONS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_CREATURES",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-23": [
+   {
+    "item": "SSE_Library_CROWDS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_DESIGNED",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_DESTRUCTION",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_DIRT_SAND",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ELECTRICITY",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_EXPLOSIONS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FIGHT",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FIRE",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FIREWORKS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_FOOD_DRINK",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_GAMES",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_GEOTHERMAL",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_GLASS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_GUNS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_HORNS",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-24": [
+   {
+    "item": "SSE_Library_HUMAN",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ICE",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_LIQUID_MUD",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_MACHINES",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_MAGIC",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_MECHANICAL",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_METAL",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_MOTORS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_MOVEMENT",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_NATURAL_DISASTER",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_OBJECTS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_ROCKS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_SCIFI",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_SNOW",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_SPORTS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_SWOOSHES",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_TOOLS",
+    "why": "usc"
+   }
+  ],
+  "archive-usc-25": [
+   {
+    "item": "SSE_Library_VEHICLES",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WATER",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WEAPONS",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WEATHER",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WHISTLES",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WIND",
+    "why": "usc"
+   },
+   {
+    "item": "SSE_Library_WOOD",
+    "why": "usc"
+   }
+  ],
+  "archive-asia-1": [
+   {
+    "item": "190816017",
+    "why": "Field recordings by Greg Schroeder, uploaded by the recordist."
+   }
+  ],
+  "archive-asia-2": [
+   {
+    "item": "190719005",
+    "why": "Field recordings by Greg Schroeder, uploaded by the recordist."
+   },
+   {
+    "item": "190617001",
+    "why": "Field recordings by Greg Schroeder, uploaded by the recordist."
+   }
+  ],
+  "archive-more-1": [
+   {
+    "item": "modern-rogue-ice",
+    "why": "Sample pack published by the show that recorded it."
+   },
+   {
+    "item": "glitch-mmo-sfx-tiny-speck",
+    "why": "Tiny Speck released its Glitch game assets under CC0 on glitchthegame.com/licensing, linked from the item."
+   }
+  ]
+ }
+}

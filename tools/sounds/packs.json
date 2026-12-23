@@ -1,0 +1,55 @@
+{
+ "mirror": "robj1925/free-sfx-library",
+ "commit": "813cc8a0956de622a273504a2d173e1462894e3b",
+ "units": {
+  "packs-1": [
+   "kenney-casino-audio",
+   "kenney-music-jingles",
+   "kenney-sci-fi-sounds",
+   "sfx-kit",
+   "redeclipse"
+  ],
+  "packs-2": [
+   "plinkfx"
+  ]
+ },
+ "packs": {
+  "kenney-casino-audio": {
+   "folder": "sounds/lavender-cc0-sounds/kenney_casinoaudio/",
+   "notice": "licenses/lavender-cc0-sounds/kenney_casinoaudio/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/casino-audio"
+  },
+  "kenney-music-jingles": {
+   "folder": "sounds/lavender-cc0-sounds/kenney_musicjingles/",
+   "notice": "licenses/lavender-cc0-sounds/kenney_musicjingles/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/music-jingles"
+  },
+  "kenney-sci-fi-sounds": {
+   "folder": "sounds/lavender-cc0-sounds/sci-fi-sounds/",
+   "notice": "licenses/lavender-cc0-sounds/sci-fi-sounds/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/sci-fi-sounds"
+  },
+  "sfx-kit": {
+   "folder": "sounds/sfx-kit/",
+   "notice": "licenses/sfx-kit/LICENSE",
+   "author": "Wyzowl",
+   "page": "https://github.com/wyzowl/sfx-kit"
+  },
+  "plinkfx": {
+   "folder": "sounds/plinkfx/",
+   "notice": "licenses/plinkfx/LICENSE-SOUNDS.txt",
+   "author": "Maximilian Feix",
+   "page": "https://github.com/maximilianfeix/plinkfx",
+   "only": ".wav"
+  },
+  "redeclipse": {
+   "folder": "sounds/redeclipse-ambience/",
+   "notice": "licenses/redeclipse-ambience/read.txt",
+   "author": "garsipal",
+   "page": "https://github.com/orgs/redeclipse/discussions/1347"
+  }
+ }
+}
