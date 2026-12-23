@@ -3,11 +3,14 @@
 
     python sz/ours/tools/cast_round.py judge <id> <rough|mid|final>
     python sz/ours/tools/cast_round.py prop-judge <prop>
+    python sz/ours/tools/cast_round.py measure <id> [--prop p]       hand_measure on the cast fixture -> <item's proof>/hand_measure.json
+    python sz/ours/tools/cast_round.py measure-prop <p> [--who id]   the same for a hand prop (default holder: kurta)
     python sz/ours/tools/cast_round.py status                        one line per character and prop
 
 Strict pass = no failed machine row, every grip crop "ok", the judge's own verdict "pass", no finding above "note", and the director did not object.
 A stage is judged only when the newest verdict of every earlier stage is a strict pass on the current files. rounds.json beside the item's proof
 counts the judged rounds that did not pass strictly ("fix rounds"): at MAX_ROUNDS the item is judged no more. No answer from the judge = no round.
+A character's mid and a prop are judged only with a passing hand_measure.json of the same person and prop, stamped with the bytes on disk now.
 """
 from __future__ import annotations
 
@@ -15,6 +18,7 @@ import contextlib
 import functools
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,6 +26,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cast_lib
 
 director = cast_lib.director
+HERE = Path(__file__).resolve().parent
+HAND_FILE = "hand_measure.json"
+OWN_PROP_FACTS: dict[str, str] = {}   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally. The lead adds entries.
+PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
+    "Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.",
+    "Is it the right size in the hand of the figure (a held prop is a little over real size)?",
+    "Does the person take it, walk with it and set it down the way a person does, with nothing passing through the body or the crates?",
+]
 
 
 def strict(record: dict | None, grip_ids: list[str] | tuple = ()) -> dict:
@@ -75,6 +87,115 @@ def fix_rounds(pf: Path) -> int:
     return sum(r["verdict"] != "pass" for r in rounds(pf))
 
 
+def prop_module(prop: str) -> Path:
+    """The file a hand prop is built in: cast/in_props.js, or sz/ours/props/<prop>.js (the fixture looks them up in that order)."""
+    if prop in cast_lib.PROP_FACTS:
+        return cast_lib.CAST / "in_props.js"
+    f = cast_lib.OURS / "props" / f"{prop}.js"
+    if not f.is_file():
+        raise SystemExit(f"{prop}: no such hand prop (neither in cast/in_props.js nor sz/ours/props/{prop}.js)")
+    return f
+
+
+def sources(module: Path) -> list[Path]:
+    """A prop's own file and every file of ours it imports by a relative path: a thin wrapper must go stale when what it wraps changes."""
+    found, todo = [], [module.resolve()]
+    while todo:
+        f = todo.pop(0)
+        if f in found or not f.is_file() or not f.is_relative_to(cast_lib.OURS.resolve()):
+            continue
+        found.append(f)
+        todo += [(f.parent / m).resolve() for m in re.findall(r"""(?:\bfrom|\bimport\s*\()\s*['"](\.[^'"]+)['"]""", f.read_text(encoding="utf-8"))]
+    return found
+
+
+def prop_sha(name: str) -> str:
+    """The stamp of a prop's verdict: the file(s) it is built in and the fixture."""
+    if name in cast_lib.PROP_FACTS:
+        return cast_lib.bytes_sha(prop_module(name), *cast_lib.FIXTURE)
+    return cast_lib.bytes_sha(*sources(prop_module(name)), *cast_lib.FIXTURE)
+
+
+def hand_sha(who: str, prop: str) -> str:
+    """The stamp of a hand measurement: costume, shared kit, fixture, prop, and the tool and its limits."""
+    module = prop_module(prop)
+    built = [module] if prop in cast_lib.PROP_FACTS else sources(module)
+    return cast_lib.bytes_sha(cast_lib.CAST / cast_lib.lint_row(who)["file"], cast_lib.CAST / "in_kit.js", *cast_lib.FIXTURE, *built, HERE / "hand_measure.mjs", HERE / "hand_rules.mjs")
+
+
+def hand_times() -> list[float]:
+    """When a hand must hold the prop, from the fixture's own keys (rest, take, set down): the take, two moments of the carry, the set-down."""
+    keys = re.findall(r"\{ *t: *([\d.]+), *(rest|hand):", cast_lib.FIXTURE[0].read_text(encoding="utf-8"))
+    if [k for _, k in keys] != ["rest", "hand", "rest"]:
+        raise SystemExit(f"{cast_lib.FIXTURE[0].name}: its track keys are no longer rest, hand, rest: hand_times() in cast_round.py must follow it")
+    take, down = float(keys[1][0]), float(keys[2][0])
+    times = [round(t, 2) for t in (take, take + 1.0, take + 2.0, down - .3)]
+    if times != sorted(set(times)):
+        raise SystemExit(f"{cast_lib.FIXTURE[0].name}: the carry from {take} to {down} s is too short for hand_times() in cast_round.py")
+    return times
+
+
+def rules_say(f: Path) -> tuple[int, str]:
+    """tools/hand_rules.mjs on a stored measurement, so the verdict is by the limits as they are now, not by a stored word."""
+    return cast_lib.run("node", str(HERE / "hand_rules.mjs"), str(f), cwd=HERE)
+
+
+def measure(who: str, prop: str, pf: Path) -> bool:
+    """hand_measure on the cast fixture at hand_times() -> pf/hand_measure.json with the stamp of the bytes it measured."""
+    times = hand_times()
+    prop_module(prop)
+    cast_lib.lint([])
+    sha = hand_sha(who, prop)   # the bytes as they were when the run began
+    cast_lib.bench(cast_lib.GRIP)
+    raw = cast_lib.WS / "qc" / cast_lib.GRIP / f"{who}_{prop}_hand.json"
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    for f in (raw, pf / HAND_FILE):   # exit 1 means a failed grip or a crash: only a file written by this run is a result
+        f.unlink(missing_ok=True)
+    rc, log = cast_lib.run("node", "../ours/tools/hand_measure.mjs", f"episodes/{cast_lib.GRIP}/index.html", "--q", f"s=.25&who={who}&prop={prop}",
+                           "--t", ",".join(str(t) for t in times), "--json", str(raw), timeout=3600)
+    print(log.strip()[-3000:])
+    if not raw.exists():
+        raise SystemExit(f"{who} with {prop}: hand_measure wrote no result (exit {rc})")
+    pf.mkdir(parents=True, exist_ok=True)
+    (pf / HAND_FILE).write_text(json.dumps({"who": who, "prop": prop, "sha": sha, "times": times, **json.loads(raw.read_text(encoding="utf-8"))}, indent=1) + "\n", encoding="utf-8")
+    return rc == 0
+
+
+def hand_gate(item: str, pf: Path, is_prop: bool) -> None:
+    """Refuse the judge call unless this item's grip was measured, on these bytes, and passes."""
+    crops = director.load_json(pf / "grips.json") or {}
+    who, prop = (crops.get("who"), item) if is_prop else (item, crops.get("prop"))
+    data = director.load_json(pf / HAND_FILE)
+    again = f"run: cast_round.py {'measure-prop ' + item if is_prop else 'measure ' + item}"
+
+    def no(why: str):
+        raise SystemExit(f"{item}: judge refused, {why} ({again})")
+
+    if not data:
+        no(f"{HAND_FILE} is missing")
+    if data.get("plant"):
+        no(f"{HAND_FILE} is a planted-fault run ({data['plant']})")
+    if not who or not prop or (crops.get("who"), crops.get("prop")) != (who, prop) or (data.get("who"), data.get("prop")) != (who, prop):
+        no(f"{HAND_FILE} measured {data.get('who')} with {data.get('prop')}, the grip crops are of {crops.get('who')} with {crops.get('prop')}")
+    cast_lib.lint([])
+    if data.get("sha") != hand_sha(who, prop):
+        no(f"{HAND_FILE} is stale: the costume, kit, fixture, prop or measure tool changed since")
+    if not set(hand_times()) <= {r.get("t") for r in [*data.get("grips", []), *data.get("missing", [])]}:
+        no(f"{HAND_FILE} does not cover {hand_times()} s")
+    rc, log = rules_say(pf / HAND_FILE)
+    if rc:
+        no("the hand measure fails:\n" + "\n".join(ln for ln in log.splitlines() if ln.startswith(("FAIL", "HAND")))[-1500:] + "\n")
+
+
+def own_prop_judge(name: str) -> dict:
+    """cast_lib.prop_judge for a prop with its own file: its facts, its stamp."""
+    pf = proof_dir(name, True)
+    for f in ("rough_views.jpg", "mid_strip.jpg"):
+        if not (pf / f).exists():
+            raise SystemExit(f"{name}: judge refused, {f} is missing from its proof folder")
+    return cast_lib.judge(name, "mid", pf=pf, questions=PROP_QUESTIONS, text=OWN_PROP_FACTS[name], sha=prop_sha(name))
+
+
 def judge(item: str, stage: str, is_prop: bool = False, claude=None, free=None) -> dict:
     """One judged round through cast_lib. claude / free: stand-ins for the model calls (tests); neither = the director's own judges."""
     pf = proof_dir(item, is_prop)
@@ -86,11 +207,18 @@ def judge(item: str, stage: str, is_prop: bool = False, claude=None, free=None) 
             was = stored(pf, prev, cast_lib.files_sha(item, prev))
             if was != "pass":
                 raise SystemExit(f"{item}: {stage} refused, the newest {prev} verdict is '{was}' (needs a strict pass on the current files)")
+    own = is_prop and item not in cast_lib.PROP_FACTS
+    if own and item not in OWN_PROP_FACTS:
+        raise SystemExit(f"{item}: judge refused, no facts for it (add them to OWN_PROP_FACTS in cast_round.py)")
+    if is_prop or stage == "mid":
+        if is_prop:
+            prop_module(item)   # an unknown prop is named as that, not as a missing measurement
+        hand_gate(item, pf, is_prop)
     real = director.judge
     if claude or free:
         director.judge = functools.partial(real, claude=claude, free=free)
     try:
-        record = cast_lib.prop_judge(item) if is_prop else cast_lib.judge(item, stage)
+        record = (own_prop_judge(item) if own else cast_lib.prop_judge(item)) if is_prop else cast_lib.judge(item, stage)
     finally:
         director.judge = real
         if not is_prop:
@@ -113,9 +241,9 @@ def status() -> list[str]:
         pf = proof_dir(cid, False)
         cells = "  ".join(f"{s} {stored(pf, s, cast_lib.files_sha(cid, s))}" for s in cast_lib.STAGES)
         lines.append(f"{cid:<14}{cells}  fix rounds {fix_rounds(pf)}/{cast_lib.MAX_ROUNDS}")
-    for name in cast_lib.PROP_FACTS:
+    for name in [*cast_lib.PROP_FACTS, *OWN_PROP_FACTS]:
         pf = proof_dir(name, True)
-        was = stored(pf, "mid", cast_lib.bytes_sha(cast_lib.CAST / "in_props.js", *cast_lib.FIXTURE))
+        was = stored(pf, "mid", prop_sha(name))
         lines.append(f"prop {name:<12}{was}  fix rounds {fix_rounds(pf)}/{cast_lib.MAX_ROUNDS}")
     return lines
 
@@ -124,6 +252,12 @@ def main(argv: list[str]) -> int:
     if argv == ["status"]:
         print("\n".join(status()))
         return 0
+    if len(argv) in (2, 4) and argv[0] == "measure" and argv[2:3] in ([], ["--prop"]):
+        item, pf = argv[1], proof_dir(argv[1], False)
+        prop = argv[3] if argv[2:] else (director.load_json(pf / "grips.json") or {}).get("prop") or "br_handlamp"
+        return 0 if measure(item, prop, pf) else 1
+    if len(argv) in (2, 4) and argv[0] == "measure-prop" and argv[2:3] in ([], ["--who"]):
+        return 0 if measure(argv[3] if argv[2:] else "kurta", argv[1], proof_dir(argv[1], True)) else 1
     if len(argv) == 3 and argv[0] == "judge" and argv[2] in cast_lib.STAGES:
         return 0 if judge(argv[1], argv[2])["verdict"] == "pass" else 1
     if len(argv) == 2 and argv[0] == "prop-judge":

@@ -15,6 +15,15 @@ import cast_round
 from pipeline import brain, freellm
 
 
+KEYS = "// keys = [{ t: 0, rest: a, yaw: 0 }, { t: 1.1, hand: [a, side] }, { t: 4.0, rest: b, yaw: 0 }];\n"
+TIMES = [1.1, 2.1, 3.1, 3.7]
+
+
+def write_measure(pf, who, prop, **more):
+    data = {"who": who, "prop": prop, "sha": cast_round.hand_sha(who, prop), "plant": None, "grips": [{"t": t} for t in TIMES], "missing": [], **more}
+    (pf / "hand_measure.json").write_text(json.dumps(data), encoding="utf-8")
+
+
 def _no_model(*a, **k):
     raise AssertionError("a test reached a real model")
 
@@ -23,28 +32,35 @@ def _no_model(*a, **k):
 def bench(tmp_path, monkeypatch):
     ws, proof, cast = tmp_path / "ws", tmp_path / "proof", tmp_path / "cast"
     fixture = (tmp_path / "film.js",)
-    for d in (ws / "qc", cast, proof / "kurta", proof / "props" / "tiffin"):
+    ours = tmp_path / "ours"
+    for d in (ws / "qc", cast, ours / "props", proof / "kurta", proof / "props" / "tiffin"):
         d.mkdir(parents=True)
-    for f in (cast / "kurta.js", cast / "in_kit.js", cast / "in_props.js", *fixture):
+    for f in (cast / "kurta.js", cast / "in_kit.js", cast / "in_props.js", ours / "props" / "br_handlamp.js"):
         f.write_text("// a man in a kurta\n", encoding="utf-8")
+    fixture[0].write_text(KEYS, encoding="utf-8")
     Image.new("RGB", (8, 8)).save(tmp_path / "pack.jpg")
     for pf in (proof / "kurta", proof / "props" / "tiffin"):
         for name in ("rough_views", "rough_side_by_side", "rough_walk", "rough_faces", "mid_strip", "final_side_by_side", "final_scene", "final_phone", "g00_t0.90"):
             Image.new("RGB", (8, 8)).save(pf / f"{name}.jpg")
         grips = [{"file": str(pf / "g00_t0.90.jpg"), "t": 0.9, "prop": "lamp", "moment": "take", "hands": "kurta R"}]
-        (pf / "grips.json").write_text(json.dumps({"stagecheck_pass": True, "grips": grips}), encoding="utf-8")
-    state = {"rows": []}
+        prop = "br_handlamp" if pf.name == "kurta" else "tiffin"
+        (pf / "grips.json").write_text(json.dumps({"who": "kurta", "prop": prop, "stagecheck_pass": True, "grips": grips}), encoding="utf-8")
+    state = {"rows": [], "hand_fails": False}
 
     def lint(ids):
         out = {"cast": {"kurta": {"file": "kurta.js", "from": "pack", "ok": not state["rows"], "rows": state["rows"]}}}
         (ws / "qc" / "cast_lint.json").write_text(json.dumps(out), encoding="utf-8")
         return out
 
-    for name, value in (("WS", ws), ("PROOF", proof), ("CAST", cast), ("FIXTURE", fixture), ("lint", lint), ("pack_reference", lambda: tmp_path / "pack.jpg")):
+    for name, value in (("WS", ws), ("PROOF", proof), ("CAST", cast), ("OURS", ours), ("FIXTURE", fixture), ("lint", lint), ("pack_reference", lambda: tmp_path / "pack.jpg")):
         monkeypatch.setattr(cast_lib, name, value)
+    monkeypatch.setattr(cast_round, "rules_say", lambda f: (1, "FAIL 1.10 s gap") if state["hand_fails"] else (0, ""))   # hand_rules itself: tests/test_hand_rules.py
+    lint([])
+    write_measure(proof / "kurta", "kurta", "br_handlamp")
+    write_measure(proof / "props" / "tiffin", "kurta", "tiffin")
     monkeypatch.setattr(brain, "call_claude", _no_model)
     monkeypatch.setattr(freellm, "chat", _no_model)
-    state.update(proof=proof, cast=cast)
+    state.update(proof=proof, cast=cast, ours=ours, ws=ws)
     return state
 
 
@@ -143,3 +159,89 @@ def test_prop_judge(bench):
     assert (res["verdict"], res["reasons"]) == ("pass", [])
     assert cast_round.fix_rounds(bench["proof"] / "props" / "tiffin") == 0
     assert any(line.startswith("prop tiffin") and " pass " in line for line in cast_round.status())
+
+
+def edit(f, **more):
+    f.write_text(json.dumps(json.loads(f.read_text(encoding="utf-8")) | more), encoding="utf-8")
+
+
+@pytest.mark.parametrize(("break_it", "why"), [
+    (lambda b, f: f.unlink(), "is missing"),
+    (lambda b, f: edit(f, plant="gap"), "planted-fault run"),
+    (lambda b, f: edit(f, prop="kettle"), "measured kurta with kettle"),
+    (lambda b, f: edit(f, who="hero"), "measured hero with br_handlamp"),
+    (lambda b, f: edit(f, sha="0000"), "is stale"),
+    (lambda b, f: (b["ours"] / "props" / "br_handlamp.js").write_text("// moved bail\n", encoding="utf-8"), "is stale"),
+    (lambda b, f: edit(f, grips=[{"t": 1.1}]), "does not cover"),
+    (lambda b, f: b.update(hand_fails=True), "hand measure fails"),
+])
+def test_mid_needs_a_passing_hand_measure(bench, break_it, why):
+    assert run("rough")["verdict"] == "pass"
+    break_it(bench, bench["proof"] / "kurta" / "hand_measure.json")
+    calls = []
+    with pytest.raises(SystemExit, match=why):
+        run("mid", calls=calls)
+    assert calls == []
+
+
+def test_prop_judge_needs_a_passing_hand_measure(bench):
+    (bench["proof"] / "props" / "tiffin" / "hand_measure.json").unlink()
+    calls = []
+    with pytest.raises(SystemExit, match="measure-prop tiffin"):
+        cast_round.judge("tiffin", "mid", is_prop=True, claude=judge_says(calls=calls))
+    assert calls == []
+
+
+def test_prop_with_its_own_file(bench, monkeypatch):
+    props, pf = bench["ours"] / "props", bench["proof"] / "props" / "in_bat"
+    with pytest.raises(SystemExit, match="no facts"):
+        cast_round.judge("in_bat", "mid", is_prop=True, claude=judge_says())
+    monkeypatch.setitem(cast_round.OWN_PROP_FACTS, "in_bat", "A wooden bat.")
+    with pytest.raises(SystemExit, match="no such hand prop"):
+        cast_round.judge("in_bat", "mid", is_prop=True, claude=judge_says())
+    (props / "shape.js").write_text("export const n = 1;\n", encoding="utf-8")
+    (props / "in_bat.js").write_text("import { n } from './shape.js';\n", encoding="utf-8")
+    pf.mkdir()
+    for name in ("rough_views", "mid_strip", "g00_t0.90"):
+        Image.new("RGB", (8, 8)).save(pf / f"{name}.jpg")
+    grips = [{"file": str(pf / "g00_t0.90.jpg"), "t": 0.9, "prop": "bat", "moment": "take", "hands": "kurta R"}]
+    (pf / "grips.json").write_text(json.dumps({"who": "kurta", "prop": "in_bat", "stagecheck_pass": True, "grips": grips}), encoding="utf-8")
+    write_measure(pf, "kurta", "in_bat")
+    res = cast_round.judge("in_bat", "mid", is_prop=True, claude=judge_says())
+    assert (res["verdict"], res["sha"]) == ("pass", cast_round.prop_sha("in_bat"))
+    assert any(line.startswith("prop in_bat") and " pass " in line for line in cast_round.status())
+    (bench["cast"] / "in_props.js").write_text("// another prop changed\n", encoding="utf-8")
+    assert cast_round.prop_sha("in_bat") == res["sha"]
+    (props / "shape.js").write_text("export const n = 2;\n", encoding="utf-8")   # what a wrapper imports is part of the prop
+    assert any(line.startswith("prop in_bat") and " stale " in line for line in cast_round.status())
+
+
+def test_measure_writes_the_stamp_and_never_keeps_an_old_result(bench, monkeypatch):
+    pf, seen = bench["proof"] / "kurta", []
+    monkeypatch.setattr(cast_lib, "bench", lambda slug: seen.append(slug))
+
+    def node(*cmd, **k):
+        seen.append(cmd)
+        if "crash" not in seen:
+            Path(cmd[cmd.index("--json") + 1]).write_text(json.dumps({"plant": None, "grips": [{"t": t} for t in TIMES], "missing": []}), encoding="utf-8")
+        return 0, "HAND MEASURE: pass"
+
+    monkeypatch.setattr(cast_lib, "run", node)
+    assert cast_round.main(["measure", "kurta"]) == 0
+    data = json.loads((pf / "hand_measure.json").read_text(encoding="utf-8"))
+    assert (data["who"], data["prop"], data["sha"], data["times"]) == ("kurta", "br_handlamp", cast_round.hand_sha("kurta", "br_handlamp"), TIMES)
+    assert seen[0] == cast_lib.GRIP and seen[1][seen[1].index("--t") + 1] == "1.1,2.1,3.1,3.7"
+    seen.append("crash")
+    with pytest.raises(SystemExit, match="wrote no result"):
+        cast_round.main(["measure", "kurta"])
+    assert not (pf / "hand_measure.json").exists()
+
+
+def test_hand_times_fail_loudly_when_the_fixture_changes(bench):
+    cast_lib.FIXTURE[0].write_text("// keys = [{ t: 0, rest: a }];\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="must follow it"):
+        cast_round.hand_times()
+
+
+def test_the_real_fixture_gives_the_measure_times():
+    assert cast_round.hand_times() == TIMES
