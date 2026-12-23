@@ -1,8 +1,31 @@
 // cast/in_farmer.js (Cons & Coins): FARMER, a farmer in the sun [pack FARMER_SWEATER: broad hat, work clothes].
 // Wide woven bamboo field hat (the one strong trait), white cotton vest, cream dhoti with a green border and front pleats, a red check gamcha tied at the waist, tan
 // slip-on shoes, short black hair, stubble. Deep skin, bare arms.
-import { OUT, TAU, TONE, inTone, slipOns, sideHair, stubble, mkHat, hatFrame, G_SLIM, ribs, area, edge, checks, lerp } from './in_kit.js';
+import { OUT, TAU, TONE, LWH, inTone, slipOns, stubble, mkHat, hatFrame, G_SLIM, ribs, area, edge, checks, lerp } from './in_kit.js';
 const F_ = { v: '#f6f3ea', vd: '#aaa494', d: '#eadfc3', dd: '#8d7d58', n: '#2f7d4a', r: '#c4352f', rd: '#7c1a18', s: '#dcb566', sl: '#efd493', sd: '#9a7634', w: 'rgba(110,74,20,.6)', h: '#1d181a', hl: '#4f454a' };
+// The head under the hat (and without it): short black hair, tousled by the day; from behind a high, ragged nape, both ears, short strokes of hair lying every way,
+// and the wide hat's shade. Head units: radius 1, y to the crown.
+const ear = (c, x, sg, w, lw, skin) => { c.beginPath(); c.ellipse(x, -.17, w, .25, sg * -.1, 0, TAU); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke(); c.fillStyle = skin; c.fill();
+  c.beginPath(); c.moveTo(x - sg * w * .35, -.02); c.quadraticCurveTo(x + sg * w * .5, -.12, x - sg * w * .1, -.31); c.lineWidth = lw * .55; c.strokeStyle = 'rgba(70,30,20,.6)'; c.stroke(); };
+function headHair(Hd) {
+  const fx = Hd.fx, b = Hd.back, lw = LWH(Hd), bare = !Hd.def.hat, skin = Hd.def.skin;
+  if (b < .98) Hd.frame(c => { if (!bare) { c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.clip(); } c.globalAlpha = 1 - b; const x = fx * .3, yr = .36 + .22 * Math.max(0, fx) - .5 * Math.max(0, -fx), yl = .36 + .22 * Math.max(0, -fx) - .5 * Math.max(0, fx);
+    c.beginPath(); c.moveTo(-.94, yl); c.bezierCurveTo(-1.12, .74, -.82, .98, -.62, 1.02);
+    if (bare) for (const [ax, ay, tx, ty] of [[-.5, 1.2, -.34, 1.07], [-.16, 1.26, .02, 1.1], [.18, 1.24, .34, 1.06], [.52, 1.15, .64, .98]]) { c.quadraticCurveTo(ax, ay, tx, ty); } else c.quadraticCurveTo(0, 1.12, .64, .98);
+    c.bezierCurveTo(.84, .96, 1.12, .74, .94, yr); c.bezierCurveTo(.86, .62, x + .7, .62, x + .56, .76); c.lineTo(x + .38, .66); c.lineTo(x + .24, .77); c.lineTo(x + .04, .65); c.lineTo(x - .12, .76); c.lineTo(x - .34, .64); c.lineTo(x - .46, .76); c.bezierCurveTo(x - .66, .66, -.86, .62, -.94, yl); c.closePath();
+    c.lineJoin = 'round'; c.lineWidth = lw * .8; c.strokeStyle = OUT; c.stroke(); c.fillStyle = F_.h; c.fill();
+    c.strokeStyle = F_.hl; c.lineWidth = .038; c.lineCap = 'round'; for (const [hx, hy, dx] of [[-.46, .9, .12], [-.16, .97, .1], [.14, .93, -.1], [.42, .9, .11]]) { c.beginPath(); c.moveTo(x * .5 + hx, hy); c.lineTo(x * .5 + hx + dx, hy - .12); c.stroke(); } c.globalAlpha = 1; });
+  if (b < .02) return;
+  Hd.frame(c => { c.save(); c.globalAlpha = b; const x = -fx * .2;
+    c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.clip();
+    c.beginPath(); c.moveTo(-1.3, 1.3); c.lineTo(1.3, 1.3); c.lineTo(1.3, .06); c.bezierCurveTo(.88, .02, x + .76, -.14, x + .6, -.32); c.lineTo(x + .46, -.26); c.lineTo(x + .36, -.42); c.lineTo(x + .2, -.32); c.lineTo(x + .08, -.46); c.lineTo(x - .08, -.34); c.lineTo(x - .22, -.45); c.lineTo(x - .34, -.3); c.lineTo(x - .5, -.38); c.bezierCurveTo(x - .76, -.14, -.88, .02, -1.3, .06); c.closePath();
+    c.fillStyle = F_.h; c.fill(); c.lineWidth = lw * .4; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke();
+    c.strokeStyle = F_.hl; c.lineWidth = .045; c.lineCap = 'round';
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 6 - (j % 2); i++) { const hx = x * (1 - j * .1) - .66 + i * .26 + (j % 2) * .13, hy = .5 - j * .24, a = Math.sin(i * 12.9 + j * 4.7) * .1; c.beginPath(); c.moveTo(hx, hy); c.quadraticCurveTo(hx + a * .4, hy - .08, hx + a, hy - .15); c.stroke(); }
+    if (!bare) { c.beginPath(); c.moveTo(-1.2, .5); c.quadraticCurveTo(0, .18, 1.2, .5); c.lineTo(1.2, 1.3); c.lineTo(-1.2, 1.3); c.closePath(); c.fillStyle = 'rgba(6,4,12,.48)'; c.fill(); }   // the wide hat's shade
+    c.restore();
+    c.save(); c.globalAlpha = b; for (const sg of [-1, 1]) if (sg * fx > -.25) { const k = Math.max(0, sg * fx); ear(c, sg * -Hd.fz * .99, sg, .135 + .03 * k, lw * .8, skin); } c.restore(); });
+}
 function farmerCostume(B) {
   const sk = TONE.deep.skin;
   B.band(0, 1, F_.v); ribs(B, -3.1, 3.1, .5, .84, .08, .003, 'rgba(110,104,90,.35)');
@@ -37,9 +60,11 @@ const weave = (c, A) => { const { C, R, ang, k, mj } = A, F = hatFrame(A, def.ha
 const def = {
   name: 'farmer', from: 'farmer_sweater', base: F_.v, hairCol: null, brow: F_.h, browMin: 1, mouthY: -.56, legCol: '#583522', armCol: '#6a4028', stride: .74, sp: 1.0,
   hat: mkHat({ e0: .68, h: .5, r0: .94, r1: .3, dome: .6, brim: BRIM, brimLine: F_.sd, col: F_.s, colD: F_.sd, colL: F_.sl, tilt: .06, k: .19 }, weave),
-  hair: sideHair(F_.h, null, { y0: -.3, k: .15, nY: -.58 }), face: stubble,
+  hair(Hd) { Hd.side(-1, -.3, .6, .15, F_.h); Hd.side(1, -.3, .6, .15, F_.h); }, hairTop: headHair, face: stubble,
   G: { ...G_SLIM, TL: .62, th: .34, sh: .34 }, bodyW: 1.2, top: .86, flare: 1.02,
   costume: farmerCostume, boot: slipOns('#b5793a', '#4a2a12'),
   EX: { calm: { open: .62, browA: 1, smile: .4, mw: .14 }, smile: { open: .55, browA: 1, smile: 1, mw: .2 } },
 };
 export const FARMER = inTone(def, TONE.deep, TONE.deep.hand, .05);
+// the same man with the hat off (props/farmer_hat.js)
+export const FARMER_BARE = { ...FARMER, hat: null };
