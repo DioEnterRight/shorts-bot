@@ -8,6 +8,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from pipeline import common
+from sz.ours.tools import lib_film
+
+lib_film.install()   # the library models that take the generic test film: director.model_rows knows them in every test
 
 
 @pytest.fixture(autouse=True)
