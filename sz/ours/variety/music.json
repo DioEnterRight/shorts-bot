@@ -1,0 +1,822 @@
+{
+ "step": "music",
+ "about": "The mood blend of the film: track family, tempo, tags that find real tracks, energy per scene.",
+ "options": {
+  "detective_jazz": {
+   "what": "A slow detective jazz walk: brushed, dry and nosy, as if someone is reading a case file",
+   "how": "Hook: start mid-phrase in a full section, a downbeat on the key word. Setup and rise: the same jazz, a touch quieter, then busier when the plan moves. Twist: stop it dead for 1.4 s. Payoff: bring it back and end on its own last chord. Keep it about 15 LU under the voice. In Hindi, pick the calmest part and keep it thin.",
+   "not": "A lounge loop at one volume all the way, so the twist sounds like the setup",
+   "from": "sz-sound music.md Sync rules; library Jazz chromatic, Once In a While",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "curious"
+   ],
+   "p": {
+    "bpm": [
+     89,
+     100
+    ],
+    "family": "detective jazz",
+    "tags": [
+     "jazz",
+     "detective",
+     "curious",
+     "sly"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "Hook 'sold the Eiffel Tower': jazz already walking, downbeat on 'sold'. Setup, rusting tower: brushes only. Rise, forged letters and five dealers: bass steps up. Twist 'he waited for the police': dead stop. Payoff, same letter paper again: the walk returns, last chord on 'fooled'.",
+      "bad": "An upbeat ukulele loop from first word to last, with a ding on 'sold'.",
+      "why": "The music investigates with the viewer and stops when the story holds its breath."
+     },
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "Hook 'the rules of a lottery': a nosy walking bass, downbeat on 'broken'. Setup and rise, tickets on the kitchen table: brushes join. Twist, investigators ask for every dollar: stop. Payoff, the barn opens: the jazz comes back fuller and lands on 'maths'.",
+      "bad": "Casino swing with coin jingles under every line.",
+      "why": "The case-file feel fits a man checking rules, not a gambler."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "Hook 'kabaad mein bech diya': dheemi jazz chal rahi, 'bech' par downbeat. Setup: sirf brush. Rise, paanch kabaadi: bass thoda upar. Twist 'police ka intezaar': music bilkul band. Payoff 'naye kabaadi': jazz wapas, aakhri sur 'taala hai' par.",
+      "bad": "Tez dhol-wala background poore video mein, awaaz ke upar.",
+      "why": "Kam awaazein, saaf voice; rukna hi twist ko bhaari banata hai."
+     },
+     {
+      "src": "examples/hi.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "Hook 'duniya muft ghoom li': halki jazz, 'muft' par downbeat. Setup, chhoti likhawat: dheere. Rise, dukaan dukaan: chaal tez lagti hai. Twist 'itne label nahi utaar sakta': chup. Payoff 'tax mein chhoot': jazz hans kar lautti hai.",
+      "bad": "Comedy tune jo har line par uchhalti hai aur narrator dab jaata hai.",
+      "why": "Jazz sawaal poochhti hai, mazak khud nahi banati."
+     }
+    ]
+   }
+  },
+  "sicilian_cafe_swing": {
+   "what": "A light cafe swing that sounds like a clever crook enjoying lunch",
+   "how": "Hook: the swing is already bouncing, downbeat on the key word. Setup and rise: keep it light and let it lift as the trick works. Twist: cut to silence for 1.4 s. Payoff: the swing returns like a wink and ends on its last hit. Keep it about 15 LU under the voice. In Hindi, pick the calmest part and keep it thin.",
+   "not": "Comedy music so loud that it laughs before the joke arrives",
+   "from": "library Mixkit Sicilian Cafe, Sicilian Coffee, Secret Garden",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "bpm": [
+     96,
+     104
+    ],
+    "family": "cafe swing",
+    "tags": [
+     "sicilian",
+     "sly",
+     "playful",
+     "funny"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 1,
+     "rise": 3,
+     "twist": 0,
+     "payoff": 3
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (story lines); sound sheet invented (form only)",
+      "good": "Hook 'diamonds that they had planted': swing on 'planted'. Setup, the bank and the leather bag: soft. Rise, rich men and blindfolds: swing fuller. Twist, the geologist wonders: silence. Payoff 'cut by a jeweller': swing winks back and stops on 'London'.",
+      "bad": "Epic mining drums, as if the diamonds were real.",
+      "why": "The bounce tells the viewer these cousins are playing."
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "Hook 'emptied a diamond vault': swing on 'emptied'. Setup, coffee with the guards: the lazy cafe tune fits. Rise, hairspray and boxes: fuller. Twist 'he called the police': silence. Payoff, the sandwich: swing returns and ends on 'lunch'.",
+      "bad": "A dark heist drone for forty seconds.",
+      "why": "A lunch ruins the robbery, so the music is lunch music."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "Hook 'sipahi lagakar aalu khilaya': halka swing, 'sipahi' par downbeat. Setup: dheema. Rise, raani aur bees pakwaan: thoda khula. Twist 'pehredaar ghar chale jaate': chup. Payoff 'chori ka aalu meetha': swing aankh maarta lautta hai.",
+      "bad": "Fauji drum march poore video mein.",
+      "why": "Chalaaki sunai deti hai, lekin shor nahi."
+     },
+     {
+      "src": "examples/hi.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "Hook 'tyre company judge ban gayi': cafe swing, 'judge' par downbeat. Setup, do bhai: halka. Rise, log khaane nikle: thoda tez mehsoos. Twist 'wahin ruk gaya': band. Payoff 'sitaara chhin jaye': swing wapas, aakhri dhun 'band ho jaate' par.",
+      "bad": "Corporate clap-track jaisi ad music.",
+      "why": "Khaane aur safar ki kahani ko cafe ka rang milta hai."
+     }
+    ]
+   }
+  },
+  "stealth_pulse": {
+   "what": "A low sneaking pulse that creeps under the plan and vanishes at the moment of danger",
+   "how": "Hook: one full hit of the stealth track on the key word. Setup: only its soft pulse. Rise: let the pulse grow with each step of the plan. Twist: remove all music. Payoff: one quiet return that ends on the final hit. Keep it about 15 LU under the voice.",
+   "not": "A spy track at full power from frame one, so nothing is left to build",
+   "from": "library Deliberate Concealment, Mixkit Relax; music.md Sync rules",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly"
+   ],
+   "p": {
+    "bpm": [
+     88,
+     148
+    ],
+    "family": "stealth pulse",
+    "tags": [
+     "stealth",
+     "spy",
+     "tense",
+     "sly"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 1,
+     "rise": 3,
+     "twist": 0,
+     "payoff": 1
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "Hook 'walked out of the Louvre': pulse hits on 'walked'. Setup, he knew every door: a thin tick of bass. Rise, storeroom, dawn, pegs, plumber: each adds weight. Twist, every newspaper printed her face: nothing. Payoff: faint pulse, out on 'the world'.",
+      "bad": "Circus music because a handyman is funny.",
+      "why": "The viewer sneaks with him, step by step."
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "Hook: stealth hit on 'emptied'. Setup, rented office: barely there. Rise, sensor, dark hours, boxes: the pulse thickens line by line. Twist, the man who hated litter: all music gone. Payoff, teeth marks: one low note back, out on 'found'.",
+      "bad": "A rock anthem over the break-in.",
+      "why": "The tension sits under the words and never covers them."
+     }
+    ]
+   }
+  },
+  "tavern_folk_lilt": {
+   "what": "A bright folk lilt like a village inn: hand-made, busy and hopeful",
+   "how": "Hook: start on a full folk phrase, downbeat on the key word. Setup: thin it under the problem. Rise: full lilt while the idea spreads. Twist: stop, leave only the room. Payoff: return warm and finish on the tune's own ending. Keep it about 15 LU under the voice. In Hindi, pick the calmest part and keep it thin.",
+   "not": "Medieval banquet music so busy that the words get lost",
+   "from": "library Medieval: The Old Tower Inn, Mixkit Kidding Around, Fun and Games",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "playful",
+    "hopeful"
+   ],
+   "p": {
+    "bpm": [
+     84,
+     102
+    ],
+    "family": "tavern folk",
+    "tags": [
+     "folk",
+     "busy",
+     "playful",
+     "hopeful",
+     "funny"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 1,
+     "rise": 3,
+     "twist": 1,
+     "payoff": 3
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "Hook 'soldiers around them': folk tune on 'soldiers'. Setup, food for pigs: thin, one string. Rise, flowers and twenty dishes: full inn lilt. Twist, guards go home: a lone soft note. Payoff, gardens: full tune, ends on 'steal one'.",
+      "bad": "Modern beat drop on every potato.",
+      "why": "An old village story sounds hand-made."
+     },
+     {
+      "src": "examples/en.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "Hook 'most feared judge': lilt on 'judge'. Setup, few cars: half volume. Rise, book given free, roads fill: full and rolling. Twist, books under a workbench: almost gone. Payoff, price and stars: full again, out on 'restaurant'.",
+      "bad": "A luxury piano as if it were always grand.",
+      "why": "It starts humble, like the little free book."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "Hook 'kutte ki sair': khushnuma lok dhun, 'kutte' par downbeat. Setup, ghar lauta: halki. Rise, hook aur phande, bunkar: poori dhun. Twist, fashion walon ne badsoorat kaha: sirf ek dheema sur. Payoff 'kutta ghar le aaya': dhun muskura kar khatam.",
+      "bad": "Sci-fi beep music kyunki chaand aaya.",
+      "why": "Kahani ghar aur sair se shuru hoti hai, dhun bhi."
+     },
+     {
+      "src": "examples/hi.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "Hook 'poore desh ko aalu khilaya': lok dhun 'khilaya' par. Setup, log bhookhe: bahut dheemi. Rise, pakwaan aur phool: khuli dhun. Twist 'pehredaar ghar': lagbhag chup. Payoff 'sabko meetha': poori dhun, aakhir par rukti hai.",
+      "bad": "Har line par naya gaana badalna.",
+      "why": "Ek hi dhun ka utaar-chadhaav kahani saath le jaata hai."
+     }
+    ]
+   }
+  },
+  "clumsy_comedy_bounce": {
+   "what": "Clumsy comic bounce, like a toy army marching, that makes a serious trick feel like a game",
+   "how": "Hook: the bounce jumps in on the key word. Setup: keep only a soft, thin part of it. Rise: the full bouncy tune while the trick grows. Twist: the toy stops as if its spring ran out. Payoff: one last bouncy phrase, ending on its hit. Keep it about 15 LU under the voice.",
+   "not": "Baby-video music that makes adults swipe away",
+   "from": "library Baby Black Magi, Mixkit Kidding Around, Fun and Games",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "bpm": [
+     86,
+     162
+    ],
+    "family": "clumsy comedy",
+    "tags": [
+     "whimsical",
+     "funny",
+     "playful"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks (story lines); sound sheet invented (form only)",
+      "good": "Hook 'picked up a tank': bounce on 'picked'. Setup, two men on bicycles: one thin note. Rise, pumps, speakers, fake generals: full toy march. Twist, the enemy moves his army: the toy winds down. Payoff, one tank had a leak: a small bounce, then stop.",
+      "bad": "War drums and brass over balloon tanks.",
+      "why": "Toy music for toy tanks; the viewer smiles at once."
+     },
+     {
+      "src": "examples/en.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "Hook 'twelve thousand cups of pudding': bounce on 'pudding'. Setup, small print: thin and small. Rise, shop to shop, full garage: bouncing tune. Twist, never peel in time: toy stops. Payoff, a tax break: one last bounce.",
+      "bad": "Smooth corporate music about air miles.",
+      "why": "Pudding cups and a clumsy bounce are one joke."
+     }
+    ]
+   }
+  },
+  "lone_piano": {
+   "what": "One quiet piano with much air around it, so every word lands alone",
+   "how": "Hook: a single strong piano chord on the key word. Setup and rise: sparse notes, never busier than the voice. Twist: let the last note die into silence. Payoff: the piano answers slowly and holds its final chord under the last word. Keep it about 15 LU under the voice. In Hindi, pick the calmest part and keep it thin.",
+   "not": "Sad piano that begs for tears on a light story",
+   "from": "library Snow City Theme, Mixkit The Journey, Vampire's Piano",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "sad",
+    "serious"
+   ],
+   "p": {
+    "bpm": [
+     80,
+     146
+    ],
+    "family": "lone piano",
+    "tags": [
+     "piano",
+     "sad",
+     "intimate",
+     "serious"
+    ],
+    "arc": {
+     "hook": 1,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note (story lines); sound sheet invented (form only)",
+      "good": "Hook 'the strongest glue... made the weakest': one chord on 'weakest'. Setup, a child could peel it: two notes. Rise, years with no use, slips fall in church: slow steps. Twist, shops could not sell it: silence. Payoff 'lay next door': warm chord, held.",
+      "bad": "Triumphant orchestra for a slip of paper.",
+      "why": "A quiet failure deserves a quiet instrument."
+     },
+     {
+      "src": "examples/en.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "Hook 'closes space suits': one bright chord on 'space'. Setup, dog and trousers: sparse notes. Rise, hooks, loops, failed years: notes climb slowly. Twist, designers found it ugly: the note dies. Payoff, the dog had delivered it: soft final chord.",
+      "bad": "Space-movie pads under a walk with a dog.",
+      "why": "The piano keeps the story small and close."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "Hook 'sabse badi judge': ek gehra piano sur 'judge' par. Setup aur rise: beech beech mein do-do note. Twist 'wahin ruk gaya': aakhri sur ko mitne do, phir sannata. Payoff 'daam laga diya': dheema jawab, aakhri chord lamba.",
+      "bad": "Bhaari strings aur dhol saath mein.",
+      "why": "Sannata aur voice; koi shor nahi."
+     },
+     {
+      "src": "examples/hi.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "Hook 'coat ke neeche': ek piano chot 'chhipakar' par. Setup, har darwaza: halke note. Rise, raat, subah, seedhiyan: dheere badhte. Twist 'kuch ajeeb kar diya': poora chup. Payoff 'sabse mashhoor': ek khula chord.",
+      "bad": "Chor-police wala tez music.",
+      "why": "Ek saaz se tasveer ki khaamoshi sunai deti hai."
+     }
+    ]
+   }
+  },
+  "court_orchestra": {
+   "what": "Big epic strings and horns that treat a small odd story like the fall of an empire",
+   "how": "Hook: one huge orchestral hit on the key word, then pull back at once. Setup: low strings only. Rise: add horns step by step. Twist: cut everything. Payoff: one grand return that ends on the last word. Keep it about 15 LU under the voice, even at the peak.",
+   "not": "The orchestra stays at full size and buries the narrator",
+   "from": "library Battle Theme A, Corrupted Minds, Mixkit I Won't surrender",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "serious",
+    "tense"
+   ],
+   "p": {
+    "bpm": [
+     112,
+     144
+    ],
+    "family": "epic orchestra",
+    "tags": [
+     "orchestral",
+     "grand",
+     "serious",
+     "tense"
+    ],
+    "arc": {
+     "hook": 3,
+     "setup": 1,
+     "rise": 3,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive (story lines); sound sheet invented (form only)",
+      "good": "Hook 'stealing one olive': a huge hit on 'olive'. Setup, fuel eating profit: low strings. Rise, kitchen, cooks, the price: horns creep in. Twist, forty thousand a year: all cut. Payoff 'remember the olive': one grand chord, done.",
+      "bad": "Light cafe music that says nothing matters.",
+      "why": "The size of the music against one olive is the joke."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (story lines); sound sheet invented (form only)",
+      "good": "Hook 'carried it across the road': hit on 'tank'. Setup, secret unit: low strings. Rise, shadows, speakers, generals: horns build the fake army. Twist, the real crossing miles away: silence. Payoff, fifty years: one broad chord.",
+      "bad": "Toy music that gives away the fake.",
+      "why": "The music believes in the army, like the enemy did."
+     }
+    ]
+   }
+  },
+  "sunrise_lift": {
+   "what": "Music that starts small and opens wide, so the end feels like a win",
+   "how": "Hook: one soft bright phrase on the key word. Setup: keep it low and plain. Rise: move to the fuller, warmer track as things start to work. Twist: drop to almost nothing. Payoff: the widest sound of the film, ending on its hit. Keep it about 15 LU under the voice.",
+   "not": "Hopeful swell from the first second, so the ending cannot rise",
+   "from": "library The Field Of Dreams, Medieval Tower Inn, Forest",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "grand"
+   ],
+   "p": {
+    "bpm": [
+     84,
+     160
+    ],
+    "family": "opening lift",
+    "tags": [
+     "hopeful",
+     "grand",
+     "calm",
+     "playful",
+     "cinematic"
+    ],
+    "arc": {
+     "hook": 1,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 3
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note (story lines); sound sheet invented (form only)",
+      "good": "Hook: a small bright phrase on 'glue'. Setup: one plain line of notes. Rise, choir and sermon idea: warmer track. Twist, bosses did not believe: nearly silent. Payoff, on every desk: wide full sound to the last word.",
+      "bad": "Startup-advert claps from the first frame.",
+      "why": "The lift arrives with the success, not before it."
+     },
+     {
+      "src": "examples/en.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "Hook: soft phrase on 'dog'. Setup, home from a hunt: low. Rise, microscope and hooks: warmer. Twist, weavers laugh and years of failing: thin. Payoff, tools on the Moon: the widest chord, out on 'delivered it'.",
+      "bad": "A moon fanfare under the first line.",
+      "why": "Saving the big sound makes the Moon feel big."
+     }
+    ]
+   }
+  },
+  "dark_shock": {
+   "what": "Cold horror strings that sting once, then wait in the dark",
+   "how": "Hook: one sharp dark sting on the key word. Setup: a low cold bed. Rise: tighten it, a little higher each step. Twist: total silence, longer than feels safe. Payoff: one cold chord that ends with the last word. Keep it about 15 LU under the voice.",
+   "not": "Jump-scare stabs on many lines, so the viewer stops reacting",
+   "from": "library Night of the Streets, Mixkit Fright Night, Battle Theme A",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "trick"
+   ],
+   "moods": [
+    "shock",
+    "tense"
+   ],
+   "p": {
+    "bpm": [
+     90,
+     145
+    ],
+    "family": "cold strings",
+    "tags": [
+     "horror",
+     "strings",
+     "shock",
+     "tense"
+    ],
+    "arc": {
+     "hook": 3,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "Hook: cold sting on 'Mona Lisa'. Setup, glass cases: low bed. Rise, hiding until dawn, lifting her: strings tighten. Twist, her face in every newspaper: long silence. Payoff, four empty pegs: one cold chord.",
+      "bad": "A sting on every door and step.",
+      "why": "One sting is a shock; ten are wallpaper."
+     },
+     {
+      "src": "examples/en.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "Hook: sting on 'again'. Setup, rust and no money: low cold bed. Rise, secrecy, limousine, the unsure man: tighter. Twist, waiting for the police: total silence. Payoff, five more dealers: one dark chord on 'fooled'.",
+      "bad": "Comedy tuba under the con.",
+      "why": "The con feels dangerous, so the wait hurts."
+     }
+    ]
+   }
+  },
+  "running_pulse": {
+   "what": "A fast restless pulse, like feet on stairs, that never settles until the truth lands",
+   "how": "Hook: the pulse is already running at full speed. Setup: keep the speed, lower the level. Rise: add the fullest section as the chase or money grows. Twist: brake to silence on one word. Payoff: run again for a few seconds and stop on the last word. Keep it about 15 LU under the voice.",
+   "not": "Fast music with fast talking and many effects: pure noise",
+   "from": "library Mixkit Nield Grohm Hanging 3, Vampires in the City, Deliberate Concealment",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "trick"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "busy"
+   ],
+   "p": {
+    "bpm": [
+     104,
+     150
+    ],
+    "family": "restless pulse",
+    "tags": [
+     "curious",
+     "tense",
+     "sly"
+    ],
+    "arc": {
+     "hook": 3,
+     "setup": 2,
+     "rise": 3,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "Hook: pulse running under 'four thieves'. Setup, two years of office: same speed, quieter. Rise, locks, boxes, motorway: full section. Twist on 'litter': brake to nothing. Payoff: a short run, stop on 'found'.",
+      "bad": "A slow lounge track under a motorway escape.",
+      "why": "Speed matches the job; the brake marks the mistake."
+     },
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "Hook: fast pulse under 'saw that it was broken'. Setup: quiet ticking pace. Rise, two machines, ten hours a day, nine years: full speed. Twist, investigators arrive: hard brake. Payoff, box after box: short run, out on 'maths'.",
+      "bad": "Sleepy piano for nine busy years.",
+      "why": "The pulse is the two machines printing."
+     }
+    ]
+   }
+  },
+  "bare_bookends": {
+   "what": "Music only at the start and the end; the middle is just the voice and the world",
+   "how": "Hook: a short phrase on the key word, then fade it out before line 3. Setup, rise and twist: no music, only ambience and effects. Payoff: the same track returns softly and ends on the last word. When it plays, keep it about 15 LU under the voice. In Hindi, pick the calmest part and keep it thin.",
+   "not": "A silent middle with no ambience, which sounds like a broken file",
+   "from": "library Once In a While, Indian Meditations, Chores, Snow City Theme",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "curious",
+    "calm"
+   ],
+   "p": {
+    "bpm": [
+     83,
+     120
+    ],
+    "family": "bookends only",
+    "tags": [
+     "piano",
+     "intimate",
+     "curious",
+     "calm"
+    ],
+    "arc": {
+     "hook": 2,
+     "setup": 0,
+     "rise": 0,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (story lines); sound sheet invented (form only)",
+      "good": "Hook: soft phrase on 'diamonds', gone by line 3. Bank, clerk, blindfold ride: only room, street and wind, footsteps, the bag. Geologist: knife on soil. Payoff, the diamond was cut: the same phrase returns, ends on 'London'.",
+      "bad": "Wall-to-wall music so the silence never happens.",
+      "why": "Without music the viewer leans in to look for the trick."
+     },
+     {
+      "src": "examples/en.json one-olive (story lines); sound sheet invented (form only)",
+      "good": "Hook: small piano on 'one olive', out by line 3. Flight, trays, kitchen: cabin hush, cutlery, one plate. Payoff, 'remember the olive': the piano comes back and stops.",
+      "bad": "Muzak under the whole flight.",
+      "why": "The single olive sounds as lonely as it looks."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "Hook: chhoti dhun 'chaand' par, teesri line se pehle gayab. Beech mein sirf kutta, kadam, kapda, loom ki awaaz. Payoff 'kutta to bas ghar le aaya': wahi dhun dheere lauti, aakhri shabd par khatam.",
+      "bad": "Poore video mein tez gaana.",
+      "why": "Shor bilkul nahi; awaaz aur duniya saaf."
+     },
+     {
+      "src": "examples/hi.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "Hook: halka sur 'muft' par, phir music band. Beech mein dukaan, label, cup, gatte ke dabbe. Payoff 'tax mein chhoot': wahi sur muskura kar laut aata hai.",
+      "bad": "Har cup par 'ting' aur peeche loud loop.",
+      "why": "Sirf do jagah music, isliye yaad rehta hai."
+     }
+    ]
+   }
+  },
+  "indian_quiet_sitar": {
+   "what": "A calm Indian meditation for the start and end, soft piano between: nothing fights the voice",
+   "how": "Hook: Indian Meditations, soft, its first full phrase on the key word. Setup: the same, lower. Rise: change to a sparse piano track. Twist: silence for 1.4 s. Payoff: the Indian track returns and fades after the last word. Keep it at least 15 LU under the voice.",
+   "not": "Tabla and electronic beats under the narrator (the owner called this noisy)",
+   "from": "library Mixkit Indian Meditations; Once In a While, Chores",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "curious",
+    "intimate"
+   ],
+   "p": {
+    "bpm": [
+     95,
+     120
+    ],
+    "family": "calm Indian",
+    "tags": [
+     "indian",
+     "calm",
+     "curious",
+     "intimate",
+     "piano"
+    ],
+    "arc": {
+     "hook": 1,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "Hook: dheema Indian alaap-jaisa music, 'mazdoor' par poora phrase. Setup: aur halka. Rise, kothri se seedhiyon tak: kam note wala piano. Twist: sannata. Payoff 'sabse mashhoor': Indian dhun wapas, dheere khatam.",
+      "bad": "Tabla-beat aur ghanti har line par.",
+      "why": "Shaant rang, awaaz sabse aage."
+     },
+     {
+      "src": "examples/hi.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "Hook: shaant Indian dhun 'judge' par. Setup, do bhai: bahut dheemi. Rise, muft kitaab aur lambi drive: halka piano. Twist 'wahin ruk gaya': chup. Payoff 'daam laga diya': Indian dhun laut kar thehar jaati hai.",
+      "bad": "Videshi war-drums, jaise ladai ho.",
+      "why": "Dhun saath chalti hai, dhakka nahi deti."
+     }
+    ]
+   }
+  },
+  "desi_detective": {
+   "what": "Calm Indian notes open the mystery, then dry detective jazz follows the clue",
+   "how": "Hook: Indian Meditations, soft, on the key word. Setup: let it breathe. Rise: cross-fade to a slow detective jazz as the plan starts. Twist: stop all music. Payoff: return to the Indian notes and end on the last word. Keep it at least 15 LU under the voice.",
+   "not": "Both tracks playing at once, or a hard jump between them",
+   "from": "library Mixkit Indian Meditations; Jazz chromatic, Mixkit Relax",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly"
+   ],
+   "p": {
+    "bpm": [
+     89,
+     120
+    ],
+    "family": "calm Indian to jazz",
+    "tags": [
+     "indian",
+     "curious",
+     "sly"
+    ],
+    "arc": {
+     "hook": 1,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 2
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "Hook 'kabaad mein bech diya': shaant Indian sur. Setup, zang aur akhbaar: wahi, dheema. Rise 'nakli kaagaz': dheere se jazz mein badlo. Twist 'police ka intezaar': band. Payoff: Indian sur wapas, 'taala hai' par rukta hai.",
+      "bad": "Dhamakedaar Bollywood chor theme.",
+      "why": "Do rang, dono halke: pehle hairaani, phir jaasoosi."
+     },
+     {
+      "src": "examples/hi.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "Hook 'barah hazaar cup': halka Indian sur 'pudding' par. Rise 'dukaan dukaan ghooma': jazz aa jaati hai. Twist 'label nahi utaar sakta': poora chup. Payoff 'das lakh se zyada meel': Indian sur muskura kar lautta hai.",
+      "bad": "Ek tez remix jo awaaz dhak de.",
+      "why": "Jazz sirf jugaad wale hisse mein aati hai."
+     }
+    ]
+   }
+  },
+  "gaon_subah": {
+   "what": "A soft morning feel: Indian calm, then a small folk tune as hope grows",
+   "how": "Hook: Indian Meditations, soft, on the key word. Setup: keep it thin. Rise: move to gentle folk guitar while things change. Twist: leave only birds or room sound. Payoff: the warm folk tune returns, then ends cleanly. Keep it at least 15 LU under the voice.",
+   "not": "A wedding-band mood with loud drums for a village story",
+   "from": "library Mixkit Indian Meditations; Forest (folk guitar), Medieval Tower Inn",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "hopeful",
+    "playful"
+   ],
+   "p": {
+    "bpm": [
+     86,
+     160
+    ],
+    "family": "Indian morning folk",
+    "tags": [
+     "indian",
+     "calm",
+     "hopeful",
+     "playful"
+    ],
+    "arc": {
+     "hook": 1,
+     "setup": 1,
+     "rise": 2,
+     "twist": 0,
+     "payoff": 3
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "Hook 'aalu khilaya': subah jaisa dheema Indian sur. Setup, banjar khet: patla. Rise 'raani ke baalon mein phool': narm guitar. Twist 'pehredaar ghar': sirf raat ki awaaz. Payoff 'bagh mein aalu boye': guitar khul kar, 'meetha' par khatam.",
+      "bad": "Shaadi band wala shor.",
+      "why": "Gaon ki kahani ko gaon jaisi shaanti."
+     },
+     {
+      "src": "examples/hi.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "Hook: Indian sur 'sair' par. Setup, pahadon se ghar: halka. Rise, hook-phande aur chhoti machine: guitar aata hai. Twist 'badsoorat kaha': sirf kamre ki awaaz. Payoff 'kudrat ki thi': garm dhun, saaf ant.",
+      "bad": "Space-wala electronic dhamaka.",
+      "why": "Kudrat se judi kahani, halka aur asli saaz."
+     }
+    ]
+   }
+  }
+ }
+}

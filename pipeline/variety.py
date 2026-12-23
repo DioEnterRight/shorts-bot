@@ -88,7 +88,7 @@ SPEC = {   # step -> {key of "p": its limit}. The limits are the pack's and the 
              "size": _one("hand", "two_hands", "table", "big"), "grip": _one("sides", "round", "handle", "none"), "ideas": _langs(_words)},
     "caption": {"size": lambda v: 66 <= v <= 84, "y": lambda v: .66 <= v <= .74, "weight": lambda v: 600 <= v <= 900, "pop": _one("scale", "rise", "fade", "drop", "none"),
                 "key": _one("none", "accent", "bigger", "underline"), "accent": lambda v: v is None or bool(re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)))},
-    "music": {"bpm": _rng(50, 170), "family": _str, "tags": _words,
+    "music": {"bpm": _rng(50, 190), "family": _str, "tags": _words,
               "arc": lambda v: isinstance(v, dict) and set(v) == set(BEATS) and all(x in (0, 1, 2, 3) for x in v.values()) and v["twist"] <= 1 <= v["hook"]},
     "cues": {"signature": lambda v: _words(v) and 2 <= len(v) <= 4, "density": _rng(1.0, 1.8), "quiet": _one("setup", "rise", "twist", "payoff")},
     "title": {"lead": _one("object", "person", "paradox", "number", "place", "rule", "why", "price"), "shape": _langs(_str), "chars": _rng(24, 62)},
