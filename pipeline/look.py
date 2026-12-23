@@ -506,6 +506,35 @@ def remember_film(ep: Path, plan: dict | None, work: str, film: str) -> None:
         remember(Path(ep).name, plan, sig, work)
 
 
+FRAME_AT = "1.3"        # s: just after the hook, everybody of the place is in the picture
+
+
+def own_frames(ep: Path, film: str) -> tuple[list[Path], str | None]:
+    """The look frame of a planned film, of the film as it is now: look/frame.jpg with look/frame.txt = the film it shows. Missing or of an
+    older film: it is shot now (no captions). refs/ holds the style anchor, another film's picture, so it is never the answer.
+    -> (frames, None) or ([], why)."""
+    ep = Path(ep).resolve()
+    jpg, txt = ep / "look" / "frame.jpg", ep / "look" / "frame.txt"       # .txt: a .json in here would change the film's hash
+    if jpg.exists() and txt.exists() and txt.read_text(encoding="utf-8").strip() == film:
+        return [jpg], None
+    if not (ep / "index.html").exists() or not (ep / "film.js").exists():
+        return [], "no film.js yet, so no frame of this film: build its first scene on the look plan, then judge the look"
+    out = _qc(ep).parent / "look_frame"
+    for p in out.glob("t*.jpg"):
+        p.unlink()
+    try:
+        r = subprocess.run(["node", "tools/render.mjs", f"episodes/{ep.name}/index.html", "--q", "s=.5&nocap=1", "--stills", FRAME_AT, "--dir", str(out)], cwd=ep.parents[1],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False, timeout=600)
+        got = sorted(out.glob("t*.jpg"))
+        if r.returncode or not got:
+            return [], f"the look frame could not be shot: {(r.stdout + r.stderr)[-300:]}"
+    except (OSError, subprocess.SubprocessError) as e:
+        return [], f"the look frame could not be shot: {str(e)[:300]}"
+    jpg.write_bytes(got[0].read_bytes())
+    txt.write_text(film, encoding="utf-8")
+    return [jpg], None
+
+
 def reel_row(ep: Path) -> dict:
     """compare_ref.py on the episode's look frame: how near its light and colour numbers sit to the 15 reference reels (band score) and to the
     closest reel frame (match score). Recorded with the look step; skipped where the reels are not (they never leave the owner's PC)."""

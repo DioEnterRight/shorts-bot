@@ -121,8 +121,6 @@ def walk(rec: dict, steps: list[str], judge, recorded: Path | None = None) -> di
     if "look" in steps:
         if not recorded:
             subprocess.run([sys.executable, str(ROOT / "sz" / "ours" / "tools" / "sz_rules.py"), str(ep), "look-auto", "--anchor", look.anchor(rec["plan"])], check=True, capture_output=True)
-            film.stills(ep.name, "1.3", "1&nocap=1", "frame")
-            (ep / "look" / "frame.jpg").write_bytes(next((WS / "qc" / ep.name / "frame").glob("t*.jpg")).read_bytes())
         note("look", run("look"))
     if "rough" in steps:
         note("rough", run("rough"))

@@ -10,6 +10,7 @@ No model is called: the judges are injected. Every golden verdict is checked twi
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -578,14 +579,34 @@ def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monke
     (ep / "look").mkdir()
     for n in ("refs/grey_harbour.high.jpg", "refs/char_01_hero.jpg", "look/frame.jpg"):
         Image.new("RGB", (8, 8)).save(ep / n)
-    (ep / "look" / "plan.json").write_text("{}", encoding="utf-8")
+    (ep / "look" / "plan.json").write_text('{"light": {"id": "grey_harbour"}}', encoding="utf-8")
+    for n in ("film.js", "index.html"):
+        (ep / n).write_text("1", encoding="utf-8")
+    (ep / "look" / "frame.txt").write_text(director.film_sha(ep), encoding="utf-8")
     ev, m = {"step": "look"}, {"verdict": "pass", "fixes": []}
     sent = lambda: [Path(f).name for f in director.step_packet(ep, "look", ev, m)["files"] if not Path(f).name.startswith("sight_")]
-    assert sent() == ["frame.jpg"]
-    (ep / "look" / "frame.jpg").unlink()   # a planned look with no frame of its own: nothing to judge, never the anchor, never a pass
-    assert sent() == []
+    shots = []
+
+    def shoot(args, **kw):
+        shots.append(args)
+        out = Path(args[args.index("--dir") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (8, 8), "red").save(out / "t1.30.jpg")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    from pipeline import look
+
+    monkeypatch.setattr(look.subprocess, "run", shoot)
+    assert sent() == ["frame.jpg"] and not shots
+    (ep / "look" / "frame.txt").write_text("the film before", encoding="utf-8")     # a fix round changed the film: the old frame is another film's picture, a new one is shot
+    old = (ep / "look" / "frame.jpg").read_bytes()
+    assert sent() == ["frame.jpg"] and len(shots) == 1 and (ep / "look" / "frame.jpg").read_bytes() != old
+    assert sent() == ["frame.jpg"] and len(shots) == 1     # and only once
+    (ep / "look" / "frame.jpg").unlink()
+    monkeypatch.setattr(look.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout="", stderr="no browser"))
+    assert sent() == []                                    # no frame of this film: nothing to judge, never the anchor, never a pass
     res = director.judge(director.step_packet(ep, "look", ev, m), m, claude=answer("pass"), free=None)
-    assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res)
+    assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res) and "no browser" in str(res["fixes"])
     (ep / "look" / "plan.json").unlink()   # no look plan (the image-tool route): refs/ is this film's own look target, as before
     assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
 
