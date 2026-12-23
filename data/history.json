@@ -4962,7 +4962,8 @@
       "ig_state": "posted",
       "yt_video_id": "KVsKwqDLC9Q",
       "yt_state": "posted",
-      "published_at": "2026-12-09T07:49+05:30"
+      "published_at": "2026-12-09T07:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-063248-en-the-spanish-prisoner-letter",
@@ -9539,7 +9540,11 @@
       },
       "tag": "vid-20261223-070253-en-german-hyperinflation-1923-r",
       "status": "queued",
-      "created": "2026-12-23T09:00+05:30"
+      "created": "2026-12-23T09:00+05:30",
+      "slot": "2026-12-23 09:36",
+      "ig_media_id": "18133690600640340",
+      "ig_link": "https://www.instagram.com/reel/DhRu8evxm9Q/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
