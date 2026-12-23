@@ -686,7 +686,7 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
              "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
              "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
     faults = ("\n\nA FINDING NAMES A FAULT: every entry in \"findings\" and \"fixes\" says what is wrong, where, and the change that repairs it; a small fault is a note, a fault all "
-              "the same. What is right, what you checked and what this step cannot show yet is no finding: say it in \"answers\". No fault = an empty list.")
+              "the same. What is right, what you checked and what this step cannot show yet is no finding: leave it out. No fault = an empty list. The form of \"answers\" stays as asked above.")
     tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
             "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "

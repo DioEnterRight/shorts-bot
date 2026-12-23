@@ -617,7 +617,7 @@ def test_every_judge_is_told_that_a_finding_names_a_fault(step, strict):
     """23 Dec, tea-bag: the judge passed the script and wrote praise as notes ("the claims are all backed ... the 'floating' detail"). The hand words in it made them
     blocking, as they must for a real note, and the script failed on praise. What blocks stays as it was; the judge is told what a finding is."""
     p = director.judge_prompt({"episode": "x", "step": step, "stage": None, "film_sha": "a", "lines": [], "work": "free"}, strict)
-    assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p
+    assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p and "stays as asked above" in p     # a judge told to explain there wrote sentences, and only a bare yes counts
     assert director.blocking({"severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}, step)
 
 
