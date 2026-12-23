@@ -611,6 +611,16 @@ def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monke
     assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
 
 
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("step", ["script", "look", "rough", "mid", "final"])
+def test_every_judge_is_told_that_a_finding_names_a_fault(step, strict):
+    """23 Dec, tea-bag: the judge passed the script and wrote praise as notes ("the claims are all backed ... the 'floating' detail"). The hand words in it made them
+    blocking, as they must for a real note, and the script failed on praise. What blocks stays as it was; the judge is told what a finding is."""
+    p = director.judge_prompt({"episode": "x", "step": step, "stage": None, "film_sha": "a", "lines": [], "work": "free"}, strict)
+    assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p
+    assert director.blocking({"severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}, step)
+
+
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
     monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))

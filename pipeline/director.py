@@ -685,13 +685,15 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     hands = ("\n\nHANDS: for EVERY grip in PACKET.grips open its crop and answer with ONE word: ok (the hand rests on the prop the way a "
              "person holds it), inside (it clips into the prop), gap (air between hand and prop), odd (a grip no person uses), jump (it is "
              "somewhere else on the prop than a moment before), unsure. Put them in \"hands\": {\"g01\": \"ok\", ...}." if grips else "")
+    faults = ("\n\nA FINDING NAMES A FAULT: every entry in \"findings\" and \"fixes\" says what is wrong, where, and the change that repairs it; a small fault is a note, a fault all "
+              "the same. What is right, what you checked and what this step cannot show yet is no finding: say it in \"answers\". No fault = an empty list.")
     tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
             "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"findings\": [{\"severity\": \"blocking|note\", \"time\": \"...\", \"what\": \"...\", \"fix\": \"...\"}], "
             "\"fixes\": [{\"what\": \"...\", \"where\": \"...\", \"fix\": \"...\"}]}")
     sight = ("\n\nSIGHT CHECK: the FIRST image shows a 4-digit number. Copy it into \"sight\". An answer without it is thrown away." if packet.get("sight") else "")
-    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + work + hands + sight
+    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + work + hands + faults + sight
             + "\n\nPACKET:\n" + json.dumps(body, ensure_ascii=False, indent=1) + tail)
 
 
