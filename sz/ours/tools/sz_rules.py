@@ -542,9 +542,9 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: boo
         if src.exists():
             wide = f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale={1080 if g.get('wide') else 720}:-2"
             if close:
-                H = round(1080 * h / w * 16 / 9 / 2) * 2   # the wide crop's height; the close one is a square of a fifth of the picture's width
-                kx, ky = min(max(0.0, cx - .1), .8), min(max(0.0, cy - .1 * 9 / 16), 1 - .2 * 9 / 16)
-                ff("-y", "-i", str(src), "-filter_complex", f"[0]{wide.rsplit(':', 1)[0]}:{H}[a];[0]crop=iw*.2:iw*.2:iw*{kx:.4f}:ih*{ky:.4f},scale=720:720:flags=lanczos,pad=720:{max(H, 720)}[b];[a]pad=1088:{max(H, 720)}[c];[c][b]hstack", "-q:v", "2", str(dst))
+                H = round(1080 * h / w * 16 / 9 / 2) * 2   # the wide crop's height; the close one is a square of .28 of the picture's width, as high as the wide one
+                kx, ky = min(max(0.0, cx - .14), .72), min(max(0.0, cy - .14 * 9 / 16), 1 - .28 * 9 / 16)
+                ff("-y", "-i", str(src), "-filter_complex", f"[0]{wide.rsplit(':', 1)[0]}:{H}[a];[0]crop=iw*.28:iw*.28:iw*{kx:.4f}:ih*{ky:.4f},scale={H}:{H}:flags=lanczos[b];[a]pad=1088:{H}[c];[c][b]hstack", "-q:v", "2", str(dst))
             else:
                 ff("-y", "-i", str(src), "-vf", wide, str(dst))
         if dst.exists():
