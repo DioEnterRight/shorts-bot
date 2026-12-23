@@ -5166,7 +5166,8 @@
       "ig_state": "posted",
       "yt_video_id": "8BUoLBspPWg",
       "yt_state": "posted",
-      "published_at": "2026-12-09T22:25+05:30"
+      "published_at": "2026-12-09T22:25+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-192206-en-seward-s-purchase-of-alaska",
@@ -9743,7 +9744,11 @@
       },
       "tag": "vid-20261223-194553-en-veblen-effect",
       "status": "queued",
-      "created": "2026-12-23T21:26+05:30"
+      "created": "2026-12-23T21:26+05:30",
+      "slot": "2026-12-24 00:00",
+      "ig_media_id": "18062042444575199",
+      "ig_link": "https://www.instagram.com/reel/DhTR55jRTtk/",
+      "ig_state": "posted"
     },
     {
       "id": "20261223-212825-hi-razai-rental-for-wedding-gue",
