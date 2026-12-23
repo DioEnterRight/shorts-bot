@@ -27,7 +27,6 @@ from .store import Folder, Releases
 LIMIT = 195_000_000
 BATCH = 16
 SOURCES = {"fsd50k": "source_fsd50k", "archive": "source_archive", "packs": "source_packs", "commons": "source_commons"}
-HEARD = .28  # Cosine from which a label found by ear alone may be searched. See the proof report.
 
 
 def sha(data):
@@ -211,7 +210,8 @@ def run(source, unit, library, packer, work, deadline=float("inf"), most=10 ** 9
                 break
     finally:
         items.close()
-    complete = complete and not getattr(source, "missing", None)
+    # A hand-picked sample, or an item that did not answer, leaves the unit open.
+    complete = complete and not getattr(source, "missing", None) and not getattr(source, "only", None)
     print("Stored", packer.flush(finished=complete), flush=True)
     counts.update(complete=complete, seconds=round(clock() - began, 1), checking=round(checking, 1),
                   listening=round(packer.listening, 1))

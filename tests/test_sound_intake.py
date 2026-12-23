@@ -258,7 +258,7 @@ def test_catalogue_v2_keeps_old_ids_and_answers_ten_searches(tmp_path, published
         best = sl.search(query, db=db, lang="hi")[0]
         assert best["name"] == name, query
         assert vectors[best["vector"]][int(best["sha256"][:6], 16) % 512] == 1
-        assert "bell" in best["tags"] and "print" not in best
+        assert best["heard"][0] == ["Bell", .9] and "bell" not in best["tags"][4:] and "print" not in best
     assert report["units"]["fsd50k-dev-1"] == dict(finished=True, stored=10, refused=0, packs=2)
     assert plan.lanes({"units": report["units"]}, ["fsd50k-dev-1", "fsd50k-dev-2"]) == [["fsd50k-dev-2"]]
     again, _ = catalogue.build(folder, store, tmp_path / "again", "catalogue-v2.1")

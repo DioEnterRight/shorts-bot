@@ -15,7 +15,7 @@ import numpy as np
 from pipeline.sound_library import index, sha
 
 from . import licences
-from .intake import HEARD, HERE, SOURCES, Library
+from .intake import HERE, SOURCES, Library
 from .licences import Refused
 from .store import BASE, Folder, Releases
 
@@ -23,7 +23,7 @@ from .store import BASE, Folder, Releases
 KEEP = ("id", "name", "kind", "source", "url", "author", "description", "tags", "sha256", "extension", "pack",
         "pack_sha", "pack_size", "offset", "length", "license", "license_url", "credit", "duration", "sample_rate",
         "channels", "lufs", "peak_db", "clipped", "silence_ratio", "internal_silence", "noise_floor", "active_db",
-        "noisy", "edge_db", "seam_db", "quality")
+        "noisy", "edge_db", "seam_db", "quality", "heard")
 
 
 def published(folder):
@@ -93,8 +93,8 @@ def build(first, store, out, version):
                 copies[row["id"]] = str(exc)
                 continue
             library.add(row)
-            tags = list(dict.fromkeys(row["tags"] + [s.lower() for s, score in row["heard"] if score >= HEARD]))
-            rows.append(dict({k: row[k] for k in KEEP if k in row}, tags=tags, vector=total + len(chosen),
+            # What the model heard is shown but not searched: it called a train horn a rickshaw horn at .50.
+            rows.append(dict({k: row[k] for k in KEEP if k in row}, vector=total + len(chosen),
                              pack_url=f"{base}{data['release']}/{pack['name']}"))
             chosen.append(i)
         parts.append(heard[chosen].astype("float16"))
