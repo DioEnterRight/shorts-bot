@@ -1585,6 +1585,12 @@
       "video_id": "LSAvzCHtW3Y",
       "local_id": "20261223-090302-en-why-shopping-carts-got-bigge",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T09:19:28+00:00",
+      "video_id": "ARYjydwxFRI",
+      "local_id": "20261223-112436-hi-flex-banner-waste-turned-int",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2563,6 +2569,10 @@
     {
       "ts": "2026-12-23T06:54:48+00:00",
       "local_id": "20261223-090302-en-why-shopping-carts-got-bigge"
+    },
+    {
+      "ts": "2026-12-23T09:19:28+00:00",
+      "local_id": "20261223-112436-hi-flex-banner-waste-turned-int"
     }
   ],
   "attempts": [
@@ -3785,6 +3795,11 @@
       "ts": "2026-12-23T06:54:48+00:00",
       "local_id": "20261223-090302-en-why-shopping-carts-got-bigge",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T09:19:28+00:00",
+      "local_id": "20261223-112436-hi-flex-banner-waste-turned-int",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4079,5 +4094,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T09:07:16+00:00"
+  "last_reconcile": "2026-12-23T09:19:28+00:00"
 }

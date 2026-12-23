@@ -9607,12 +9607,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261223-112436-hi-flex-banner-waste-turned-int",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T13:21+05:30",
       "slot": "2026-12-23 14:24",
       "ig_media_id": "18005750475042415",
       "ig_link": "https://www.instagram.com/reel/DhSP422piJU/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ARYjydwxFRI",
+      "yt_state": "posted",
+      "published_at": "2026-12-23T14:49+05:30"
     }
   ],
   "version": 2,
