@@ -49,6 +49,21 @@ def blender(folder, samples, timeout):
     return json.loads(line[-1][len("BLENDER RESULT ") :]) if line else {}
 
 
+BLACK_Y = 17.5  # mean luma of a black frame in a limited-range video is 16
+
+
+def black_frames(video):
+    """indices of the all-black frames of a rendered chunk ([] when it cannot be read: check() judges the joined video)"""
+    flt = "signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG:file=-"
+    try:
+        res = run(["ffmpeg", "-v", "error", "-i", Path(video).resolve(), "-vf", flt, "-f", "null", "-"], capture=True, timeout=600)
+    except Exception as e:  # noqa: BLE001 - looking for a black frame never fails a finished chunk
+        log(f"blender: could not look for black frames ({str(e)[:200]})", "WARN")
+        return []
+    ys = [float(x.rsplit("=", 1)[1]) for x in (res.stdout or "").splitlines() if "YAVG=" in x]
+    return [i for i, y in enumerate(ys) if y < BLACK_Y]
+
+
 def render_range(vid, comp, frames, out, timeout, samples=4):
     """frames (first, last) of composition comp -> out (silent mp4, like studio.render with frames=...)"""
     from . import studio
@@ -84,6 +99,13 @@ def render_range(vid, comp, frames, out, timeout, samples=4):
             raise RuntimeError(f"blender: {len(missing)} frame(s) not rendered (first: {missing[:5]})")
         t2 = time.time()
         studio.render(vid, comp, out, left(), frames=frames, env={"REMOTION_BLENDER_URL": url})
+        # one black frame (the browser's first one) made the check throw away the whole Blender final: ~12 runner-hours.
+        # Blender's pictures are still here, so only this final pass runs again, once
+        black, took = black_frames(out), time.time() - t2
+        if black and end - time.time() > 1.5 * took:
+            log(f"blender: {len(black)} black frame(s) in {frames[0]}-{frames[1]} (first: {frames[0] + black[0]}); running the final pass again", "WARN")
+            studio.render(vid, comp, out, left(), frames=frames, env={"REMOTION_BLENDER_URL": url})
+            log(f"blender: after the second final pass: {len(black_frames(out))} black frame(s)")
         log(
             f"blender: frames {frames[0]}-{frames[1]}: {len(scenes)} scenes; dump {(t1 - t0) / 60:.1f} min, Blender {(t2 - t1) / 60:.1f} min "
             f"({rep.get('mean_s')} s/frame, {samples} spp), final pass {(time.time() - t2) / 60:.1f} min"
