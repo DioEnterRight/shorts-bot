@@ -1,4 +1,8 @@
-"""Share the unfinished units over two jobs: python -m tools.sounds.plan <progress.json> [unit ...]"""
+"""Share the unfinished units over two jobs.
+
+    python -m tools.sounds.plan <progress.json> [unit ...]
+    python -m tools.sounds.plan <progress.json> --trial 100     (about 100 clips, a few from every source)
+"""
 import json
 from pathlib import Path
 import sys
@@ -27,6 +31,18 @@ def lanes(progress, only=()):
     return [lane for lane in (todo[i::LANES] for i in range(LANES)) if lane]
 
 
+def trial(clips):
+    """Half from the smallest FSD50K part, which tests the big download. Half shared by the other sources."""
+    if not 10 <= clips <= 500:
+        raise SystemExit("A trial takes 10 to 500 clips")
+    others = ["archive-india-1", "archive-usc-01", "packs-1", "commons-pdsounds-1"]
+    return [dict(lane=1, units="fsd50k-dev-6", most=clips // 2),
+            dict(lane=2, units=" ".join(others), most=-(-(clips - clips // 2) // len(others)))]
+
+
 if __name__ == "__main__":
+    if sys.argv[2:3] == ["--trial"]:
+        print(json.dumps(trial(int(sys.argv[3]))))
+        sys.exit()
     state = json.loads(Path(sys.argv[1]).read_text(encoding="utf8"))
-    print(json.dumps([dict(lane=i + 1, units=" ".join(u)) for i, u in enumerate(lanes(state, sys.argv[2:]))]))
+    print(json.dumps([dict(lane=i + 1, units=" ".join(u), most=10 ** 9) for i, u in enumerate(lanes(state, sys.argv[2:]))]))

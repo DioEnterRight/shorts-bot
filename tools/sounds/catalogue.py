@@ -53,7 +53,8 @@ def receipts(store, releases=SOURCES):
                 yield name.removesuffix(".receipt.json"), data
 
 
-def build(first, store, out, version, repo_base=BASE):
+def build(first, store, out, version):
+    base = f"{BASE}/{store.prefix}"
     rows, vectors = published(first)
     library = Library(json.loads((HERE / "first.json").read_text(encoding="utf8")))
     ids, parts, total = {r["id"] for r in rows}, [vectors.astype("float16")], len(vectors)
@@ -94,7 +95,7 @@ def build(first, store, out, version, repo_base=BASE):
             library.add(row)
             tags = list(dict.fromkeys(row["tags"] + [s.lower() for s, score in row["heard"] if score >= HEARD]))
             rows.append(dict({k: row[k] for k in KEEP if k in row}, tags=tags, vector=total + len(chosen),
-                             pack_url=f"{repo_base}/{data['release']}/{pack['name']}"))
+                             pack_url=f"{base}{data['release']}/{pack['name']}"))
             chosen.append(i)
         parts.append(heard[chosen].astype("float16"))
         total += len(chosen)
@@ -103,7 +104,7 @@ def build(first, store, out, version, repo_base=BASE):
     np.save(out / "embeddings.npy", np.concatenate(parts), allow_pickle=False)
     lock = dict(version=version, count=len(rows), vectors=total)
     for name in ("catalogue.sqlite", "embeddings.npy"):
-        lock[name] = dict(url=f"{repo_base}/{version}/{name}", sha256=sha((out / name).read_bytes()))
+        lock[name] = dict(url=f"{base}{version}/{name}", sha256=sha((out / name).read_bytes()))
     (out / "catalogue.lock.json").write_text(json.dumps(lock, indent=2) + "\n", encoding="utf8", newline="\n")
     report = dict(count=len(rows), new=total - len(vectors), copies=copies, refused=refused, units=state)
     return progress, report
@@ -125,9 +126,10 @@ def main():
     where = p.add_mutually_exclusive_group(required=True)
     where.add_argument("--from", dest="folder", type=Path)
     where.add_argument("--release", type=Path, metavar="CACHE")
+    p.add_argument("--trial", default="", help="read and write the releases of this trial, such as trial-12")
     p.add_argument("--publish", action="store_true", help="upload the catalogue as a release of its own")
     a = p.parse_args()
-    store = Folder(a.folder) if a.folder else Releases(a.release)
+    store = Folder(a.folder) if a.folder else Releases(a.release, trial=a.trial)
     progress, report = build(a.first, store, a.out, a.version)
     if a.progress:
         old = json.loads(a.progress.read_text(encoding="utf8"))

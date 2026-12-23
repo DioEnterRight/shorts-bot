@@ -14,7 +14,7 @@ from pipeline import sound_library as sl
 from tools.sounds import (catalogue, convert, fingerprint, intake, licences, plan, source_archive, source_commons,
                           source_fsd50k, source_packs)
 from tools.sounds.licences import Refused, clear, spdx
-from tools.sounds.store import Folder
+from tools.sounds.store import Folder, Releases
 
 ZERO = "http://creativecommons.org/publicdomain/zero/1.0/"
 TEN = [("door creak", "Creaky door"), ("rain on tin roof", "Rain on a tin roof"),
@@ -381,3 +381,42 @@ def test_every_listed_unit_has_a_known_source_and_is_planned_once():
     assert len(plan.lanes({})) <= 2
     listed = [i["item"] for u in source_archive.ITEMS["units"].values() for i in u]
     assert len(listed) == len(set(listed)) and not [i for i in listed if "Voices" in i or "Music" in i]
+
+
+class Hub(Releases):
+    """Stands in for GitHub: keeps the calls and the files that gh would upload."""
+
+    def _gh(self, *args, missing=False):
+        self.calls = getattr(self, "calls", []) + [args]
+        held = self.__dict__.setdefault("held", {})
+        if args[0] == "api" and args[1].startswith("repos/"):
+            tag = args[1].rsplit("/", 1)[-1]
+            return "5" if tag in held else None
+        if args[0] == "api":
+            return "".join(json.dumps([n, len(b), "sha256:" + sl.sha(b)]) + "\n" for n, b in held[self.tag].items())
+        if args[1] == "create":
+            held[args[2]] = {}
+            self.tag = args[2]
+        if args[1] == "upload":
+            held[args[2]][Path(args[3]).name] = Path(args[3]).read_bytes()
+        return ""
+
+
+def test_a_trial_never_touches_the_library(tmp_path):
+    hub = Hub(tmp_path, trial="trial-12")
+    library = intake.Library()
+    packer = intake.Packer("fsd50k-dev-1", "fsd50k", tmp_path / "work", hub, Ear())
+    intake.run(Source([(entry("a"), tone(1), ".wav")]), "fsd50k-dev-1", library, packer, tmp_path / "work")
+    assert list(hub.held) == ["trial-12-fsd50k"]
+    assert [n.split(".", 1)[1] for n in hub.held["trial-12-fsd50k"]] == ["tar", "npy", "receipt.json"]
+    create, = [c for c in hub.calls if c[1] == "create"]
+    assert "--prerelease" in create and "--latest=false" in create
+    assert all("trial-12-" in " ".join(c) or c[1] == "--paginate" for c in hub.calls)
+    with pytest.raises(FileExistsError):
+        file = tmp_path / "fsd50k-dev-1-0001.tar"
+        file.write_bytes(b"other")
+        hub.put("fsd50k", [file])
+    for name in ("catalogue", "trial-", "trial-1/x"):
+        with pytest.raises(ValueError):
+            Releases(tmp_path, trial=name)
+    assert sum(lane["most"] * len(lane["units"].split()) for lane in plan.trial(100)) in range(100, 105)

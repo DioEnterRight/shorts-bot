@@ -241,6 +241,7 @@ def main():
     where = p.add_mutually_exclusive_group(required=True)
     where.add_argument("--out", type=Path)
     where.add_argument("--release", action="store_true")
+    p.add_argument("--trial", default="", help="with --release: use separate releases, such as trial-12")
     p.add_argument("--minutes", type=float, default=300)
     p.add_argument("--most", type=int, default=10 ** 9, help="stop after this many clips per unit")
     p.add_argument("--only", type=Path, help="JSON list of source ids, for a small sample by range requests")
@@ -249,7 +250,7 @@ def main():
     start = time.monotonic()
     deadline = start + a.minutes * 60
     a.work.mkdir(parents=True, exist_ok=True)
-    store = Folder(a.out) if a.out else Releases(a.work / "receipts")
+    store = Folder(a.out) if a.out else Releases(a.work / "receipts", trial=a.trial)
     library = Library(first_rows(HERE / "first.json")).load(store, SOURCES)
     ear = Ear(a.model, labels(HERE / "labels.json"))
     print(f"Ready after {time.monotonic() - start:.0f} s: {len(library.done)} stored, {len(library.refused)} refused",

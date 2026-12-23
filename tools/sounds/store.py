@@ -1,6 +1,7 @@
 """Where finished packs go: a local folder for proofs, or the releases of the sounds repo on a runner."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import time
@@ -15,7 +16,7 @@ class Folder:
     """Same layout as the releases: <root>/<release>/<file>. Uploads nothing."""
 
     def __init__(self, root):
-        self.root = Path(root)
+        self.root, self.prefix = Path(root), ""
 
     def names(self, release):
         folder = self.root / release
@@ -35,27 +36,35 @@ class Folder:
 
 
 class Releases:
-    """GitHub releases through the gh tool and the job's own token. Existing files are never replaced."""
+    """GitHub releases through the gh tool and the job's own token. Existing files are never replaced.
 
-    def __init__(self, cache, repo=REPO, notes=None):
-        self.cache, self.repo, self.notes = Path(cache), repo, notes or {}
+    A trial name, such as "trial-12", goes in front of every release name. Those releases are marked as
+    pre-releases, hold their own packs, receipts and catalogue, and can be deleted without touching the library.
+    """
+
+    def __init__(self, cache, repo=REPO, trial=""):
+        if trial and not re.fullmatch(r"trial-[0-9]+", trial):
+            raise ValueError("Bad trial name")
+        self.cache, self.repo, self.prefix = Path(cache), repo, trial + "-" if trial else ""
         self._assets = {}
 
-    def _gh(self, *args, check=True):
+    def _gh(self, *args, missing=False):
+        """Run gh, with patience. With missing=True a plain "not found" gives None; any other failure raises."""
         for attempt in range(5):
             done = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf8", timeout=1800)
             if not done.returncode:
                 return done.stdout
-            if "HTTP 404" in done.stderr or "not found" in done.stderr:
+            if missing and "HTTP 404" in done.stderr:
+                return None
+            if "already exists" in done.stderr:
                 break
             time.sleep(10 * 2 ** attempt)
-        if check:
-            raise RuntimeError(done.stderr.strip()[-600:])
-        return None
+        raise RuntimeError(done.stderr.strip()[-600:])
 
     def assets(self, release, fresh=False):
         if fresh or release not in self._assets:
-            found = self._gh("api", f"repos/{self.repo}/releases/tags/{release}", "--jq", ".id", check=False)
+            found = self._gh("api", f"repos/{self.repo}/releases/tags/{self.prefix}{release}", "--jq", ".id",
+                             missing=True)
             if found is None:
                 self._assets[release] = None
             else:
@@ -70,14 +79,21 @@ class Releases:
     def get(self, release, name):
         # The public address, because the job token allows only 1,000 API calls an hour.
         size, sha = self.assets(release)[name]
-        return save(f"https://github.com/{self.repo}/releases/download/{release}/{name}", self.cache / release / name,
-                    size=size, sha256=sha.removeprefix("sha256:"))
+        return save(f"https://github.com/{self.repo}/releases/download/{self.prefix}{release}/{name}",
+                    self.cache / release / name, size=size, sha256=sha.removeprefix("sha256:"))
 
     def put(self, release, files):
         taken = self.assets(release, fresh=True)
         if self._assets[release] is None:
-            self._gh("release", "create", release, "-R", self.repo, "--title", release, "--latest=false",
-                     "--notes", self.notes.get(release, "Free sounds. Licence and source per file are in the receipts."))
+            text = "Free sounds. Source, licence and evidence for each file are in the receipts."
+            if self.prefix:
+                text = "A trial run. Not part of the library, may be deleted. " + text
+            try:
+                self._gh("release", "create", self.prefix + release, "-R", self.repo, "--title", self.prefix + release,
+                         "--latest=false", "--notes", text, *(["--prerelease"] if self.prefix else []))
+            except RuntimeError as exc:
+                if "already exists" not in str(exc):  # The other job may have been a moment faster.
+                    raise
         if len(taken) + len(files) > 990:
             raise RuntimeError("Release is full: " + release)
         for f in files:
@@ -85,7 +101,7 @@ class Releases:
                 raise FileExistsError(f.name)
         # One by one and in order: the receipt comes last and is what marks a pack as finished.
         for f in files:
-            self._gh("release", "upload", release, str(f), "-R", self.repo)
+            self._gh("release", "upload", self.prefix + release, str(f), "-R", self.repo)
         now = self.assets(release, fresh=True)
         for f in files:
             if now.get(f.name) != (f.stat().st_size, "sha256:" + digest(f, "sha256")):
