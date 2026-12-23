@@ -248,6 +248,9 @@ def select(query, *, assess, generate=None, **filters):
     for row in search(query, **filters):
         if assess(row).get("ok") is True:
             return row
+    if generate is None:
+        from tools.sounds.generate import callback
+        generate = callback(**filters)  # None unless SHORTS_SOUND_GEN names an installed local model
     if generate:
         accepted = []
         for seed in range(4):
