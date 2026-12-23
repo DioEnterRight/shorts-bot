@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -376,3 +377,29 @@ def test_a_failed_download_never_replaces_stored_frames(tmp_path, gh, code):
     r = subprocess.run(["bash", "-e", "-c", f"gh() {{ {gh}; }}; GITHUB_REPOSITORY=o/r SHARD=film-00; {run}"], cwd=tmp_path, capture_output=True, text=True)
     assert r.returncode == code, r.stderr
     assert d.exists() == (code == 0)
+
+
+WATCH = """
+import * as m from %s;
+const [farmFrom, every, quick] = process.argv.slice(1).map(Number), t0 = Date.now(), farm = () => Date.now() - t0 >= farmFrom;
+let calls = 0;
+globalThis.fetch = async url => { calls++; const u = String(url);
+  const runs = u.includes('/shorts-bot/actions/runs?status=in_progress') && farm() ? [{ id: 7, name: 'Render chunks x', status: 'in_progress', created_at: new Date().toISOString() }] : [];
+  const jobs = u.includes('/runs/7/jobs') ? Array.from({ length: 24 }, (_, i) => ({ id: i, name: 'chunk', status: 'queued' })) : [];
+  return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ workflow_runs: runs, jobs }) }; };
+const end = setTimeout(() => { console.log(JSON.stringify({ why: null, calls })); process.exit(0); }, 3000);
+m.watch(why => { console.log(JSON.stringify({ why, ms: Date.now() - t0 - farmFrom, calls })); process.exit(0); }, every, quick);
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("farm_from, stops", [(400, True), (10**6, False)])
+def test_a_new_farm_run_is_seen_before_the_next_full_check(farm_from, stops):
+    """22 Dec 2026: 8 farm jobs started beside 5 of our parts, which looked only every 20 s: 13 render jobs at once"""
+    js = WATCH % json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri())
+    env = {**os.environ, "GITHUB_REPOSITORY_OWNER": "o", "GITHUB_RUN_ID": "1", "RUNNER_NAME": "r"}
+    r = subprocess.run(["node", "--input-type=module", "-e", js, str(farm_from), "60000", "50"], capture_output=True, text=True, check=True, env=env)
+    got = json.loads(r.stdout)
+    assert bool(got["why"]) == stops, got
+    if stops:
+        assert "kit farm" in got["why"] and got["ms"] < 2000   # not after the 60 s of the full check

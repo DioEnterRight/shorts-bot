@@ -53,10 +53,24 @@ export async function check() {
   const me = await jobsOf(process.env.GITHUB_RUN_ID).then(js => place(js, process.env.RUNNER_NAME), () => ({ newer: 0, shards: CAP }));
   return verdict(runs, Date.now(), me, left.reduce((a, b) => a + b, 0));
 }
+// the kit farm starts up to 8 jobs within seconds, on top of ours, so a new farm run is looked for every `quick` ms (2 calls,
+// ETags) and brings the full check forward; without one the full check runs every `every` ms
+const farmIds = async () => (await Promise.all(['in_progress', 'queued'].map(s => list('shorts-bot', s)))).flat().filter(r => FARM.test(r.name)).map(r => r.id);
 // calls onStop(reason) once when the lane closes; returns a function that ends the watch
-export function watch(onStop, every = 20000) {
-  let off = false;
-  (async () => { while (!off) { const why = await check().catch(() => null); if (why && !off) { off = true; return onStop(why); } await new Promise(r => setTimeout(r, every).unref()); } })();
+export function watch(onStop, every = 20000, quick = 5000) {
+  let off = false, last = -Infinity;
+  const seen = new Set();
+  (async () => {
+    while (!off) {
+      const fresh = process.env.GITHUB_REPOSITORY_OWNER ? (await farmIds().catch(() => [])).filter(id => !seen.has(id)) : [];
+      if (fresh.length || Date.now() - last >= every) {
+        fresh.forEach(id => seen.add(id)); last = Date.now();
+        const why = await check().catch(() => null);
+        if (why && !off) { off = true; return onStop(why); }
+      }
+      await new Promise(r => setTimeout(r, quick).unref());
+    }
+  })();
   return () => { off = true; };
 }
 
