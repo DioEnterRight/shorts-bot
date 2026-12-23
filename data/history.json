@@ -4996,7 +4996,8 @@
       "ig_state": "posted",
       "yt_video_id": "k5eXLJYElhw",
       "yt_state": "posted",
-      "published_at": "2026-12-09T10:00+05:30"
+      "published_at": "2026-12-09T10:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-084121-en-the-lost-dies-behind-canada",
@@ -9573,7 +9574,11 @@
       },
       "tag": "vid-20261223-090302-en-why-shopping-carts-got-bigge",
       "status": "queued",
-      "created": "2026-12-23T11:22+05:30"
+      "created": "2026-12-23T11:22+05:30",
+      "slot": "2026-12-23 12:00",
+      "ig_media_id": "18134035600895923",
+      "ig_link": "https://www.instagram.com/reel/DhR_YnRhuPl/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
