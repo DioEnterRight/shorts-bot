@@ -1,4 +1,4 @@
-"""Key-locked sound (1v): the ringing effects of a film are tuned to the key of the music under them, and music is cut where it leaves the narrator's pitch free.
+"""Key-locked sound (1v): the ringing effects of a film (bell, glass, metal) are tuned to the key of the music under them.
 
 Pure functions of the samples: no chance, no model, no state. Every step says nothing rather than guess: no clear key, no clear note -> the sound stays as it is.
 The switch is KEY_LOCK in pipeline/sz_sound.py.
@@ -85,7 +85,7 @@ def note(x: np.ndarray, start: float = 0.0) -> float | None:
     best = sorted(_peaks(p, step), key=lambda q: -q[1])[:60]
     f = best[0][0]
     wide = lambda g: max(2.5 * SR / len(y), .006 * g)         # beating partials of one bell count as one
-    if not 130 <= f <= 6000:
+    if not 400 <= f <= 6000:        # lower is a thud, a boom or an engine; higher has no pitch for the ear
         return None
     lines: list[float] = []
     for g, _ in best:
@@ -129,36 +129,6 @@ def tune(x: np.ndarray, lead: float, k: dict | None) -> tuple[np.ndarray, float,
         return x, lead, done | {"cents": 0}
     r = Fraction(2 ** (-c / 1200)).limit_denominator(400)       # new length / old length
     return resample_poly(x, r.numerator, r.denominator, axis=0), lead * float(r), done
-
-
-def pitch(voice: np.ndarray) -> float | None:
-    """The narrator's median pitch (Hz), by autocorrelation of the voiced moments."""
-    from scipy.signal import decimate
-
-    y = decimate(_mono(voice), 6)
-    sr, n, got = SR // 6, 400, []
-    loud = np.sqrt(np.mean(y ** 2))
-    for i in range(0, len(y) - 2 * n, n):
-        z = y[i: i + 2 * n] - y[i: i + 2 * n].mean()
-        if np.sqrt(np.mean(z ** 2)) < .5 * loud:
-            continue
-        a = np.fft.irfft(np.abs(np.fft.rfft(z, 4 * n)) ** 2)[: 2 * n] / np.arange(2 * n, 0, -1)
-        lo, hi = sr // 300, sr // 65
-        j = lo + int(np.argmax(a[lo:hi]))
-        if a[j] > .5 * a[0]:
-            got.append(sr / j)
-    return float(np.median(got)) if len(got) >= 10 else None
-
-
-def crowd(x: np.ndarray, f0: float) -> float:
-    """How much of the music (dB under all of it) lies on the narrator's pitch and its next two harmonics, a tone to each side."""
-    y = _mono(x)
-    p = np.abs(np.fft.rfft(y * np.hanning(len(y)))) ** 2
-    f = np.arange(len(p)) * SR / len(y)
-    on = np.zeros(len(p), bool)
-    for h in (1, 2, 3):
-        on |= (f >= h * f0 * 2 ** (-1 / 6)) & (f <= h * f0 * 2 ** (1 / 6))
-    return float(10 * np.log10(max(1e-12, p[on].sum()) / max(1e-12, p.sum())))
 
 
 def keys_of(parts: list[dict], bed: np.ndarray) -> list[tuple[float, dict | None]]:

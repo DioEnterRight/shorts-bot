@@ -4,6 +4,7 @@
   needs: ffmpeg, requirements.txt, sz/ours/requirements-sz.txt, python -m pipeline.fetch_models (Kokoro); Whisper comes from Hugging Face at the first use
 
 Every stage runs once, one after the other. "seconds" is what the clock said for this film, "per_45s" the same for 45 s of film (made longer or shorter in proportion).
+"processor_seconds_of_everything" shows how busy the computer was with other work: far below the sum of "seconds" on a busy one (the waits for a server and ffmpeg count there too).
 An engine that cannot run here (no key, no model, no network) is written down with its reason; it never stops the others. The engine is always named, so the private narrator is never asked for.
 """
 
@@ -40,6 +41,8 @@ def main() -> int:
     ap.add_argument("--label", default="this computer")
     a = ap.parse_args()
     rows, skipped, film = [], {}, None
+
+    cpu0 = time.process_time()
 
     def clock(stage: str, seconds: float, length: float) -> None:
         rows.append({"stage": stage, "seconds": round(seconds, 1), "film_s": round(length, 1), "per_45s": round(seconds * FILM / length, 1)})
@@ -93,7 +96,7 @@ def main() -> int:
             t = time.perf_counter()
             sound.master(sound.mix(ep / "audio" / "vo.wav", ev, "tense"))
             clock("daily film: mix and master", time.perf_counter() - t, length)
-    d = {"label": a.label, "cpu": cpu(), "cores": os.cpu_count(), "system": f"{platform.system()} {platform.release()}", "python": platform.python_version(), "rows": rows, "skipped": skipped}
+    d = {"label": a.label, "cpu": cpu(), "cores": os.cpu_count(), "system": f"{platform.system()} {platform.release()}", "python": platform.python_version(), "processor_seconds_of_everything": round(time.process_time() - cpu0, 1), "rows": rows, "skipped": skipped}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(d, ensure_ascii=False, indent=1))
