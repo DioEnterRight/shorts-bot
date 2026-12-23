@@ -132,6 +132,19 @@ def test_bad_requests_are_refused(machine):
     assert machine["calls"] == 0
 
 
+def test_a_card_that_is_too_small_is_left_alone(monkeypatch):
+    def card(gb):
+        found = {"devices": [dict(type="igpu", backend="vulkan", index=0, memory=dict(free_bytes=99e9)),
+                             dict(type="gpu", backend="vulkan", index=1, memory=dict(free_bytes=gb * 1024**3))]}
+        monkeypatch.setattr(gen.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": "noise\n" + json.dumps(found)}))
+        return gen.device("engine", gen.MODELS["sfx"]["need"])
+    monkeypatch.delenv("SHORTS_SOUND_GPU", raising=False)
+    assert card(8)[:2] == ["--backend", "cpu"]  # never without being asked
+    monkeypatch.setenv("SHORTS_SOUND_GPU", "1")
+    assert card(3.5)[:2] == ["--backend", "cpu"]
+    assert card(8) == ["--backend", "vulkan", "--device", "1"]
+
+
 def test_download_is_checked(tmp_path, monkeypatch):
     def parts(url, size, path):
         path.parent.mkdir(parents=True, exist_ok=True)
