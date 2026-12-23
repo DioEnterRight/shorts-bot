@@ -101,7 +101,7 @@ class Packer:
             shutil.rmtree(folder, ignore_errors=True)
             folder.mkdir(parents=True)
         self.rows, self.waiting, self.vectors, self.size, self.refused = [], [], [], 0, {}
-        self.packs = 0
+        self.packs, self.listening = 0, 0.
 
     def fits(self, length):
         return self.size + length + 1536 <= LIMIT
@@ -116,12 +116,14 @@ class Packer:
 
     def listen(self):
         if self.waiting:
+            began = time.perf_counter()
             vectors = self.ear.vectors([r["path"] for r in self.waiting])
             for row, vector in zip(self.waiting, vectors, strict=True):
                 row["heard"] = self.ear.heard(vector)
             self.rows += self.waiting
             self.vectors.append(vectors)
             self.waiting = []
+            self.listening += time.perf_counter() - began
 
     def flush(self, finished=False):
         self.listen()
@@ -177,7 +179,7 @@ def accept(row, body, extension, library, work):
 
 def run(source, unit, library, packer, work, deadline=float("inf"), most=10 ** 9, clock=time.monotonic):
     """Work through one unit until it is done, the clip count is reached or the time is up."""
-    counts = dict(stored=0, refused=0, seconds=0.)
+    counts, checking = dict(stored=0, refused=0), 0.
     began = clock()
     done = library.done | set(library.refused)
     complete = True
@@ -190,12 +192,14 @@ def run(source, unit, library, packer, work, deadline=float("inf"), most=10 ** 9
                 counts["refused"] += 1
                 continue
             row, body, extension = item
+            start = time.perf_counter()
             try:
                 row, data = accept(row, body, extension, library, work)
             except Refused as exc:
                 packer.refused[row["id"]] = library.refused[row["id"]] = str(exc)
                 counts["refused"] += 1
             else:
+                checking += time.perf_counter() - start
                 if not packer.fits(len(data)):
                     print("Stored", packer.flush(), counts, flush=True)
                 packer.add(row, data)
@@ -207,8 +211,8 @@ def run(source, unit, library, packer, work, deadline=float("inf"), most=10 ** 9
     finally:
         items.close()
     print("Stored", packer.flush(finished=complete), flush=True)
-    counts["seconds"] = round(clock() - began, 1)
-    counts["complete"] = complete
+    counts.update(complete=complete, seconds=round(clock() - began, 1), checking=round(checking, 1),
+                  listening=round(packer.listening, 1))
     return counts
 
 

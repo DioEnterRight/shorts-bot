@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import time
 
-from .net import digest
+from .net import digest, save
 
 REPO = "DioEnterRight/shorts-bot-sounds"
 BASE = f"https://github.com/{REPO}/releases/download"
@@ -68,14 +68,10 @@ class Releases:
         return sorted(self.assets(release))
 
     def get(self, release, name):
+        # The public address, because the job token allows only 1,000 API calls an hour.
         size, sha = self.assets(release)[name]
-        path = self.cache / release / name
-        if not path.exists() or path.stat().st_size != size or f"sha256:{digest(path, 'sha256')}" != sha:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            self._gh("release", "download", release, "-R", self.repo, "-p", name, "-D", str(path.parent), "--clobber")
-            if f"sha256:{digest(path, 'sha256')}" != sha:
-                raise ValueError("Release file failed its check: " + name)
-        return path
+        return save(f"https://github.com/{self.repo}/releases/download/{release}/{name}", self.cache / release / name,
+                    size=size, sha256=sha.removeprefix("sha256:"))
 
     def put(self, release, files):
         taken = self.assets(release, fresh=True)
