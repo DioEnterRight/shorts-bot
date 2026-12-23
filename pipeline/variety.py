@@ -395,7 +395,7 @@ def signature(made: dict) -> dict:
         out["hook"] = {"form": skeleton(lines[0].get("text", "")), "n": len(words(lines[0].get("text", "")))}
         out["structure"] = {"lines": len(lines), "plant": frac(j.get("plant")), "twist": frac(j.get("twist")), "payoff": frac(j.get("payoff")), "last": skeleton(lines[-1].get("text", ""))}
         out["tempo"] = {"rhythm": rhythm(lines)}
-        out["voice"] = {"sentence": round(len(words(text)) / max(1, len(sents)), 2), "commas": round(text.count(",") / len(lines), 2), "spoken": len(QUOTED.findall(text)), "you": len(YOU.findall(text)),
+        out["voice"] = {"sentence": round(len(words(text)) / max(1, len(sents)), 2), "commas": round(text.count(",") / len(lines), 2), "spoken": len(QUOTED.findall(text)), "you": len(YOU.findall(QUOTED.sub(" ", text))),
                         "openers": [(words(x.get("text", "")) or [""])[0].lower() for x in lines]}
         plant = j.get("plant")
         out["prop"] = {"hero": plant.get("object") if isinstance(plant, dict) else None, "shows": sorted({str(s).lower() for x in lines for s in x.get("shows") or []})}

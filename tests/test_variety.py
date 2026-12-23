@@ -193,6 +193,7 @@ def test_the_maker_must_do_what_the_plan_says():
     flat = lines(*[8, 13, 16] * 4, 14, plant={"line": "l6", "object": "x"}, twist="l5")
     flat["lines"][0]["text"] = "Too short."
     flat["lines"][3]["text"] = 'You said "open the door" and then you said "close the door" again.'
+    assert variety.signature({"script": flat})["voice"]["you"] == 2      # what a person in the story says does not speak to the viewer
     kinds = [f["kind"].removeprefix("variety:off-plan-") for f in variety.off_plan(plan, {"script": flat})]
     assert kinds.count("structure") == 3 and {"hook", "tempo", "voice"} <= set(kinds)
     text = "A box leaves the bank.\n\nLondon, 1966.\n\nSources: The Times.\n\nSome talk is dramatised.\n\nCons & Coins tells true tricks.\n\n#history #heist #shorts"
