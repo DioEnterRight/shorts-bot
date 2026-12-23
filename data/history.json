@@ -9743,12 +9743,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261223-194553-en-veblen-effect",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-23T21:26+05:30",
       "slot": "2026-12-24 00:00",
       "ig_media_id": "18062042444575199",
       "ig_link": "https://www.instagram.com/reel/DhTR55jRTtk/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "jVpgV_dcv00",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T00:29+05:30"
     },
     {
       "id": "20261223-212825-hi-razai-rental-for-wedding-gue",
