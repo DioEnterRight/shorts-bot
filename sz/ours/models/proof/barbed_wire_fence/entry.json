@@ -17,13 +17,13 @@
  "type": "Stalag Luft III perimeter fence",
  "copy_for": "sz/ours/lib/en/props/barbed_wire_fence.js",
  "target_m": [
-  5.15,
-  3.05,
-  0.6
+  5.155,
+  3.28,
+  0.525
  ],
  "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/barbed_wire_fence/",
  "glb": null,
- "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera."
+ "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size includes the post feet sunk 0.2 m below the ground [A]."
 }

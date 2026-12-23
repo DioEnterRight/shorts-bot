@@ -1,0 +1,29 @@
+{
+ "id": "czech_hedgehog",
+ "what": "Czechoslovak steel anti-tank obstacle (rozsochac, 'Czech hedgehog') of the late 1930s: three 140x140x13 angle irons, gussets, rivets, M20 bolts, welded feet, wire notches (ours, real size)",
+ "module": "sz/ours/lib/en/props/czech_hedgehog.js",
+ "episode_path": "props/czech_hedgehog.js",
+ "demo": "m=props/czech_hedgehog",
+ "tags": {
+  "kind": "anti-tank obstacle",
+  "power": "none",
+  "era": [
+   1935,
+   1945
+  ],
+  "region": "Czechoslovakia",
+  "scale": 1
+ },
+ "type": "Czechoslovak rozsochac, 1.8 m",
+ "copy_for": "sz/ours/lib/en/props/czech_hedgehog.js",
+ "target_m": [
+  1.603,
+  1.292,
+  1.603
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/czech_hedgehog/",
+ "glb": null,
+ "facts": "Three equal-leg angles 140x140x13 mm, 1.8 m each, 198 kg; arms at right angles; gusset plates, rivets and bolts, third arm bolted on site with M20; square thick feet on every end with 40 mm holes; notch at each end for barbed wire; Major Frantisek Kasik (en.wikipedia.org/wiki/Czech_hedgehog, cs.wikipedia.org/wiki/Rozsochac, read 2026-12-23). [A] sizes of feet and gussets, rivet and bolt layout, notch shape, colour. The overall box follows from the 1.8 m arms resting on three ends; no source gives it."
+}

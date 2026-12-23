@@ -19,7 +19,7 @@ import * as M from '../kit/mat.js';
 const { THREE, G, rng } = M;
 const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 
-const POST = .14, POST_GAP = 2.5, ARM = .5, ARM_A = PI / 4, WIRE = .0042, STEP = .055, BARB_GAP = .125, BARB = .027;
+const SINK = .2, POST = .14, POST_GAP = 2.5, ARM = .5, ARM_A = PI / 4, WIRE = .0042, STEP = .055, BARB_GAP = .125, BARB = .027;
 
 // triangles collected into one mesh: flat faces, one colour a piece
 class Soup {
@@ -65,7 +65,7 @@ export function build(ctx, { length = 5, h = 3.05, strands = 11, overhang = true
   const onPost = (i, y) => V(xs[i] - lean[i][1] * y, gy[i] + y, lean[i][0] * y);   // a point y up the leaning post's axis
   xs.forEach((x, i) => {
     if (i === bays && !endPost) return;
-    const len = top + .45, g = new THREE.BoxGeometry(POST, len, POST * .9, 1, 6, 1); g.translate(0, len / 2 - .45, 0);
+    const len = top + SINK, g = new THREE.BoxGeometry(POST, len, POST * .9, 1, 6, 1); g.translate(0, len / 2 - SINK, 0);
     const p = g.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k), w = 1 + .05 * Math.sin(y * 7.3 + i * 3) - .03 * (y / top); p.setX(k, p.getX(k) * w); p.setZ(k, p.getZ(k) * w); }
     g.computeVertexNormals(); posts.push(stake(g, V(x, gy[i], 0), lean[i][0], lean[i][1]));
     if (overhang) { const a = new THREE.BoxGeometry(POST * .6, ARM + .12, POST * .55); a.translate(0, (ARM - .12) / 2, 0); arms.push(stake(a, onPost(i, top - .02), PI / 2 - ARM_A, lean[i][1])); }
