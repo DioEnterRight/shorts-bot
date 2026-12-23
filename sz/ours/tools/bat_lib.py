@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""The bat's tool (props/cricket_bat.js in the hands of cricket_kid's batting form): the bench episode ex-bat, its checks and its sheets. A sibling of cast_lib.py, which stays as it is.
+
+    python sz/ours/tools/bat_lib.py bench                 the episode sz/ws/episodes/ex-bat with the current files
+    python sz/ours/tools/bat_lib.py stills <query> <t,..> <name>   quick stills of the fixture -> sz/ws/qc/ex-bat/<name>.jpg (one sheet)
+    python sz/ours/tools/bat_lib.py check                 stagecheck on the whole film, hand_measure at the five moments (both hands) and on the carry (one hand), the order of the hands,
+                                                          the ball on the face at the contact, and the planted faults, which must fail -> cast/proof/cricket_kid/bat_check.json
+    python sz/ours/tools/bat_lib.py sheet                 bat_views.jpg, bat_action.jpg, bat_strip.jpg, bat_carry.jpg, bat_fists.jpg, bat_pair.jpg -> cast/proof/cricket_kid/
+Renders and checks take turns with every other session: run it through shorts-bot-local/tools/render_turn.sh.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cast_lib
+from cast_lib import OURS, WS, need, run, stills, tile
+
+SLUG = "ex-bat"
+PAGE, FIX, PROOF, QC = f"episodes/{SLUG}/index.html", OURS / "tests" / "bat_fixture", cast_lib.PROOF / "cricket_kid", WS / "qc" / SLUG
+F = 1 / 30
+MOMENTS = {"stance": 82 * F, "tap": 97 * F, "top of the backlift": 129 * F, "contact": 142 * F, "follow-through": 160 * F}   # frames of tests/bat_fixture/film.js (its K)
+STRIP = [20, 54, 68, 90, 97, 112, 120, 127, 136, 139, 140, 141, 142, 143, 145, 148, 151, 186]
+
+
+def bench() -> None:
+    ep = WS / "episodes" / SLUG
+    if not (ep / "main.js").exists():
+        need(run("node", "tools/new-episode.mjs", SLUG, "--with", "sets/town_kit.js,props/bicycle.js,cast/costumes_civil.js,cast/costumes_military.js"))
+    need(run("node", "tools/new-episode.mjs", SLUG, "--add", "sets/town_kit.js,props/bicycle.js"))
+    need(run("node", "../ours/tools/add-ours.mjs", SLUG, "--force"))
+    for f in FIX.iterdir():
+        if f.suffix in (".js", ".json"):
+            shutil.copy2(f, ep / f.name)
+
+
+def at(times) -> str:
+    return ",".join(f"{t:.4f}" for t in times)
+
+
+def shots(q: str, times: list[float], tag: str) -> list[Path]:
+    return stills(SLUG, q, at(times), QC / tag, timeout=3600)
+
+
+def measure(q: str, times: list[float], hands: int, tag: str) -> dict:
+    out = QC / f"{tag}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rc, log = run("node", "../ours/tools/hand_measure.mjs", PAGE, "--q", f"s=.25&nocap=1&{q}", "--t", at(times), "--json", out.relative_to(WS).as_posix(), "--hands", str(hands), timeout=3600)
+    if not out.exists() or (rc and "HAND MEASURE" not in log):
+        raise SystemExit(log[-2000:])
+    grips = json.loads(out.read_text(encoding="utf-8"))["grips"]
+    return {"ok": rc == 0, "lines": [ln for ln in log.splitlines() if ln.startswith(("ok", "FAIL", "HAND"))], "grips": grips}
+
+
+def order(grips: list[dict]) -> list[str]:
+    """A right-hander: at every moment the left hand is the one nearer the free end of the handle."""
+    bad = []
+    for t in sorted({g["t"] for g in grips}):
+        a = {g["hand"]: g["along"] for g in grips if g["t"] == t}
+        if not ("L" in a and "R" in a and a["L"] < a["R"]):
+            bad.append(f"{t:.2f} s: left at {a.get('L')}, right at {a.get('R')} of the handle (left must be nearer its end)")
+    return bad
+
+
+def staged(q: str, tag: str) -> dict:
+    sj = QC / f"{tag}.json"
+    rc, log = run("node", "../ours/tools/stagecheck.mjs", PAGE, "--q", f"s=.25&{q}", "--fps", "30", "--json", sj.relative_to(WS).as_posix(), timeout=3600)
+    return {"ok": rc == 0 and "STAGECHECK: pass" in log, "lines": [ln[:300] for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note", "Page"))]}
+
+
+def check() -> int:
+    bench()
+    t = list(MOMENTS.values())
+    res = {"moments": {k: round(v, 3) for k, v in MOMENTS.items()}, "stagecheck": staged("act=drive", "stage"), "hands": measure("act=drive", t, 2, "hands"), "carry": measure("act=drive", [.3, .7, 1.1, 1.5], 1, "carry")}
+    res["order"] = order(res["hands"]["grips"])
+    plants = {"gap": measure("act=drive&bad=gap", t, 2, "plant_gap"), "swap": measure("act=drive&bad=swap", t, 2, "plant_swap")}
+    res["planted"] = {"gap": {"caught": not plants["gap"]["ok"], "lines": plants["gap"]["lines"]}, "swap": {"caught": bool(order(plants["swap"]["grips"])), "lines": order(plants["swap"]["grips"])}}
+    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
+    res["ok"] = ok
+    PROOF.mkdir(parents=True, exist_ok=True)
+    (PROOF / "bat_check.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    for part in ("stagecheck", "hands", "carry"):
+        print(f"{part}: {'ok' if res[part]['ok'] else 'FAIL'}", *res[part]["lines"], sep="\n  ")
+    print("order:", res["order"] or "left above right at every moment")
+    for k, p in res["planted"].items():
+        print(f"planted {k}: {'caught' if p['caught'] else 'NOT CAUGHT'}", *p["lines"][:3], sep="\n  ")
+    print(f"BAT CHECK: {'pass' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
+def sheet(which: list[str]) -> None:
+    bench()
+    full = "s=1&nocap=1"
+    want = lambda k: not which or k in which  # noqa: E731
+    whole, two = (.0, .16, 1, .86), [MOMENTS["stance"], MOMENTS["contact"], MOMENTS["follow-through"]]
+    if want("views"):   # stance and drive from three angles
+        tile([[(f, whole, 560) for f in shots(f"{full}&bg=studio&view={v}", two, f"v_{v}")] for v in ("front", "three", "bowler")], PROOF / "bat_views.jpg")
+    if want("strip"):
+        st = shots(full, [n * F for n in STRIP], "strip")
+        tile([[(f, (0, .1, 1, .9), 330) for f in st[i:i + 6]] for i in range(0, len(st), 6)], PROOF / "bat_strip.jpg")
+    if want("carry"):
+        st = shots(f"{full}&act=carry&bg=studio", [i * .6 / .74 / 8 for i in range(8)], "carry_v")
+        tile([[(f, (.05, .2, .95, .84), 420) for f in st[i:i + 4]] for i in (0, 4)], PROOF / "bat_carry.jpg")
+    if want("fists"):
+        st = shots(f"{full}&view=fists", [54 * F, 72 * F, *MOMENTS.values(), 145 * F], "fists_v")
+        tile([[(f, (0, .22, 1, .78), 540) for f in st[i:i + 4]] for i in (0, 4)], PROOF / "bat_fists.jpg")
+    if want("pair"):
+        tile([[(f, (0, .28, 1, .72), 1080) for f in shots(f"{full}&act=pair", [.5], "pair")]], PROOF / "bat_pair.jpg")
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["bench"]:
+        bench()
+        return 0
+    if argv[:1] == ["check"]:
+        return check()
+    if argv[:1] == ["sheet"]:
+        sheet(argv[1:])
+        return 0
+    if argv[:1] == ["stills"] and len(argv) == 4:
+        bench()
+        st = shots(argv[1], [float(x) for x in argv[2].split(",")], argv[3])
+        n = max(1, min(6, len(st)))
+        print(tile([[(f, (0, .05, 1, .95), 420) for f in st[i:i + n]] for i in range(0, len(st), n)], QC / f"{argv[3]}.jpg"))
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
