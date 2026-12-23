@@ -6,13 +6,15 @@ import sys
 import tarfile
 from collections import defaultdict
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.sounds.licences import clear  # noqa: E402
+
 
 def volumes(rows, dest, limit=195_000_000):
     dest.mkdir(exist_ok=True, parents=True)
     sources = defaultdict(list)
     for r in rows:
-        if r["license"] != "CC0-1.0" or r["source"] not in {"kenney", "opengameart", "freesound", "original"}:
-            raise ValueError("Only the cleared public inventory can enter a release")
+        clear(r)
         sources[r["source"]].append(r)
     for source, members in sorted(sources.items()):
         batch, size, number = [], 0, 1
@@ -34,6 +36,7 @@ def volume(dest, source, number, rows):
     target = dest / f"{source}-{number:04d}.tar"
     with tarfile.open(target, "w", format=tarfile.USTAR_FORMAT) as pack:
         for row in rows:
+            clear(row)
             path = Path(row["path"])
             name = row["sha256"] + path.suffix.lower()
             info = tarfile.TarInfo(name)

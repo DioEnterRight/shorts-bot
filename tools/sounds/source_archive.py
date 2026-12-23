@@ -43,7 +43,7 @@ def words(meta):
 
 def rows(item, why, data):
     """Yield (row, file) for the original audio files of one item. Refuses the item without a clear licence."""
-    meta = data["metadata"]
+    meta = data.get("metadata") or {}
     if meta.get("identifier") != item:
         raise ValueError("Another item came back")
     code = spdx(meta.get("licenseurl"))
@@ -52,10 +52,12 @@ def rows(item, why, data):
     if isinstance(author, list):
         author = ", ".join(author)
     folder = words(meta)
-    for f in sorted(data["files"], key=lambda f: f["name"]):
-        if f.get("source") != "original" or not f["name"].lower().endswith(AUDIO):
-            continue
-        name = title(f["name"]) if len(data["files"]) > 12 else str(meta.get("title") or title(f["name"]))
+    files = [f for f in data["files"] if f.get("source") == "original" and f["name"].lower().endswith(AUDIO)]
+    for i, f in enumerate(sorted(files, key=lambda f: f["name"])):
+        name = title(f["name"])
+        if meta.get("title") and (len(files) == 1 or re.fullmatch(r"R\d+ \d+", name)):
+            # A lone file, or the recorder's own numbering: the item's title says more.
+            name = str(meta["title"]) + (f" {i + 1}" if len(files) > 1 else "")
         seconds = 0.
         for part in str(f.get("length") or 0).split(":"):
             seconds = seconds * 60 + float(part)
@@ -78,7 +80,13 @@ class Source:
         for entry in ITEMS["units"][unit]:
             item = entry["item"]
             data = net.read_json(f"https://archive.org/metadata/{item}")
-            for row, f in rows(item, entry["why"], data):
+            try:
+                found = list(rows(item, entry["why"], data))
+            except ValueError as exc:
+                # Not written to the receipts as a clip: an item that is only away for a while is read again.
+                print("Skipped", item, exc, flush=True)
+                continue
+            for row, f in found:
                 if row["id"] in done or (self.only and f["name"] not in self.only):
                     continue
                 path = self.work / ("download" + Path(f["name"]).suffix.lower())

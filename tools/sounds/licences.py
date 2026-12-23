@@ -25,6 +25,8 @@ SOURCES = {
     "packs": "Listed packs only. Each ships its own licence notice.",
     "commons": "Per-file licence from the Wikimedia Commons API.",
 }
+# Commons names the reason for "public domain" in a template category. Only these are taken.
+COMMONS_TEMPLATES = {"PD-self", "PD-author", "PD US HHS CDC NIOSH"}
 LEGACY = {"kenney", "opengameart", "freesound", "original"}
 
 
@@ -66,18 +68,18 @@ def clear(row):
     source, code = row.get("source"), row.get("license")
     if source not in SOURCES:
         raise Refused(f"source not cleared: {source}")
-    if not _text(row.get("url")) or not row["url"].startswith("https://"):
-        raise Refused("no source page")
     if source in LEGACY and "evidence" not in row:
         if code != CC0:
             raise Refused(f"licence not cleared: {code}")
         return row
+    if not _text(row.get("url")) or not row["url"].startswith("https://"):
+        raise Refused("no source page")
     evidence = row.get("evidence")
     if not isinstance(evidence, dict) or not _text(evidence.get("where")) or not _text(evidence.get("says")):
         raise Refused("no licence evidence")
     if code == PD:
         # No single address exists for these. The Commons adapter names the exact template it accepts.
-        if source != "commons" or evidence["says"] not in {"PD-self", "PD-author"}:
+        if source != "commons" or evidence["says"] not in COMMONS_TEMPLATES:
             raise Refused("public domain claim without an accepted template")
     elif spdx(evidence["says"]) != code or normal(row.get("license_url")) != normal(evidence["says"]):
         raise Refused("licence and evidence disagree")

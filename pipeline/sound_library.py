@@ -137,7 +137,8 @@ def connect(path):
     return db
 
 
-def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top=5, encoder=None):
+def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top=5, encoder=None, credited=False):
+    """Rank sounds for a scene. Sounds that need a credit line appear only for callers that will show it."""
     terms = tokens(query)
     if not terms or top < 1:
         return []
@@ -164,6 +165,8 @@ def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top
             similarities = vectors @ encoder.text([query])[0]
         for (body,) in candidates:
             row = json.loads(body)
+            if row.get("credit") and not credited:
+                continue
             label = words.get(row["id"], set())
             hits = label.intersection(terms)
             literal = len(hits) / len(terms)
@@ -241,6 +244,18 @@ def fetch(key, *, db=None, cache=CACHE):
     if len(raw) != row["length"] or sha(raw) != row["sha256"]:
         raise ValueError("Sound digest mismatch")
     return atomic(dest, raw)
+
+
+def credits(keys, *, db=None):
+    """The credit lines a film owes for the sounds it uses, each once. CC0 sounds need none."""
+    conn = connect(catalogue(db))
+    try:
+        found = [conn.execute("SELECT body FROM items WHERE id=?", (key,)).fetchone() for key in dict.fromkeys(keys)]
+    finally:
+        conn.close()
+    if None in found:
+        raise KeyError("Unknown sound id")
+    return list(dict.fromkeys(line for (body,) in found if (line := json.loads(body).get("credit"))))
 
 
 def select(query, *, assess, generate=None, **filters):

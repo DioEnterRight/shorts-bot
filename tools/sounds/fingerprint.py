@@ -10,7 +10,7 @@ import numpy as np
 RATE, SLOTS, BANDS = 16000, 24, 24
 FLOOR = 45.
 # Mean difference in decibels up to which two clips count as one recording. Set with calibrate_fingerprint.py.
-SAME = .9
+SAME = .8
 
 
 def _picture(samples):

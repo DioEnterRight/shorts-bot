@@ -1,5 +1,6 @@
 """Offline CLAP encoder for catalogues, scene queries and reviewed pairs."""
 import argparse
+import os
 import sys
 from pathlib import Path
 import json
@@ -14,7 +15,7 @@ class Encoder:
     def __init__(self, root):
         import torch
         from transformers import ClapModel, ClapFeatureExtractor, RobertaTokenizer
-        torch.set_num_threads(3)
+        torch.set_num_threads(int(os.getenv("SHORTS_CLAP_THREADS", "3")))
         self.model = ClapModel.from_pretrained(root, local_files_only=True).eval()
         self.extractor = ClapFeatureExtractor.from_pretrained(root, local_files_only=True)
         self.tokenizer = RobertaTokenizer.from_pretrained(root, local_files_only=True)
