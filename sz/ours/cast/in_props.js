@@ -1,115 +1,257 @@
 // cast/in_props.js (Cons & Coins, on the Segment Zero engine): small things people in India carry in one hand, for the cast of cast/cast_in.js. Copied in build and frame from
 // props/br_handlamp.js (our library lamp): metres, Y up, origin = the top of the handle (the grip), the handle a part named 'handle', its arch across the closed fist.
-// Held props are 1.3-1.5 x real size (SZ rule). No lettering, no brands. lib/staging.js track grip 'handle'.
-//   IN_PROPS.tiffin(ctx)   three-tier steel lunch carrier (dabba) with side clamps        real .14 m across, .30 m tall
-//   IN_PROPS.kettle(ctx)   dented aluminium tea kettle with a spout and a bail            real .20 m across, .26 m tall
-//   IN_PROPS.chai_rack(ctx) wire carrier with six small glasses of tea                    real .25 m long, .24 m tall
-//   IN_PROPS.jhola(ctx)    cotton shoulder bag carried by its straps, block-print band    real .34 m wide, .55 m with straps
-// Each returns { group, grips, opens, set }. set({ open: k }) or set({ open: { name: k } }), 0 shut .. 1 open, a pure function of what was asked so far; a part that is in
-// the way of another opens with it (the carrying handle swings aside before a lid or a tier lifts). Proof: sz/ours/cast/proof/props/.
+// Held props are 1.3-1.5 x real size (SZ rule). No lettering, no brands. lib/staging.js track grip 'handle'. Built to sz/ours/MODEL_STANDARD.md; checked alone through props/in_<name>.js.
+//   IN_PROPS.tiffin(ctx)    three-tier steel lunch carrier (dabba): rice, potato curry, rotis    real .15 m across, .30 m tall
+//   IN_PROPS.kettle(ctx)    dented, sooty aluminium tea kettle, a checked rag round its bail     real .20 m across, .29 m tall
+//   IN_PROPS.chai_rack(ctx) welded wire carrier with six small glasses of milk tea               real .17 x .11 m, .24 m tall
+//   IN_PROPS.jhola(ctx)     block-printed cotton shoulder bag, full, carried by its strap        real .34 m wide, .54 m with the strap
+// Each returns { group, set, anchors, dims, grips, opens, sections, fixed, drawn, walk }. set({ open: k }) or set({ open: { name: k } }), 0 shut .. 1 open, a pure function of what was asked so far.
+// A part that is in the way of another goes first (`lead`): the carrying handle falls back, then the catches flip, then the lid comes off. What is lifted off is set down beside the prop,
+// on the surface the prop stands on, so open the tiffin, the kettle and the rack while they stand, not in the hand.
+// What moves and where that is known from (`source` in opens): 'S' = "Tiffin carriers are opened by unlocking a small catch on either side of the handle" (en.wikipedia.org/wiki/Tiffin_carrier,
+// read 2026-12-23; the page also gives the rice to the bottom tier); everything marked 'A' is assumed, as things of this kind work; no page read gives a travel in degrees or metres.
+// Proof: sz/ours/cast/proof/props/.
 import * as M from '../kit/mat.js';
-const { THREE, G } = M, PI = Math.PI;
-const steel = (c = '#b9bec4', r = .34) => new THREE.MeshStandardMaterial({ color: c, metalness: .85, roughness: r, envMapIntensity: 1.15 });
-const frame = (name, top, scale) => { const group = new THREE.Group(), inner = new THREE.Group(); group.name = name; inner.scale.setScalar(scale); inner.position.y = -top * scale; inner.rotation.y = PI / 2; group.add(inner);
+const { THREE, G, rng, pn, vnoise, sst, rgb, mixc, mul, memo } = M, PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const ramp = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a))), ss = u => u * u * (3 - 2 * u), std = (color, roughness = .85, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
+
+// ── materials: metal that has been scoured, burnt and dropped; cloth with its weave (baked once) ──
+// spun steel: rings of the lathe, dull patches, a few dried water spots. No roughness map: the cast fixture lifts a plain roughness so that no glint hides the fist
+const worn = (hex, rough, seed) => memo(`in_worn${hex}${rough}${seed}`, () => { const b = rgb(hex), t = M.bake(512, (u, v) => { const p = pn(u, v, 4, seed), q = pn(u, v, 15, seed + 3), l = vnoise(3, v * 210 + seed * 9), s = q > .72 ? (q - .72) * 1.1 : 0, k = .82 + .055 * l + .34 * p + s;
+  return [...mixc(mul(b, k), [.36, .29, .22], sst(.62, .86, p) * .22), l * .07 + p * .5 + q * .12]; }, { strength: 1.1 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, metalness: .8, roughness: rough, envMapIntensity: 1.15 }); });
+const metal = (c, r = .5) => new THREE.MeshStandardMaterial({ color: c, metalness: .85, roughness: r, envMapIntensity: 1.15 });
+// the kettle's aluminium: burnt black from the stove at the foot, boiled-over tea dried under the lid and the spout (u = 0 is the back, .5 the spout; v = height)
+const sooty = () => memo('in_sooty', () => { const b = rgb('#b4b5b1'), t = M.bake(1024, (u, v) => { const p = pn(u, v, 5, 2), q = pn(u, v, 18, 6), l = vnoise(5, v * 170), soot = sst(.42, .05, v + .3 * (p - .5) + .1 * (q - .5)), du = Math.abs(u - .5);
+  const run = Math.max(sst(.022, .006, Math.abs(du - .012 * Math.sin(v * 26))) * sst(.62, .4, v) * .5, sst(.011, .003, Math.abs(u - .29 + .01 * Math.sin(v * 19))) * sst(.5, .6, v), sst(.009, .003, Math.abs(u - .72 - .008 * Math.sin(v * 23))) * sst(.62, .7, v), sst(.9, .97, v + .05 * q) * .6);
+  let c = mul(b, .82 + .05 * l + .28 * p); c = mixc(c, [.36, .24, .15], run * (.3 + .55 * q)); c = mixc(c, [.085, .075, .07], soot * .93); return [...c, l * .07 + p * .5 + q * .15 + run * .2]; }, { strength: 1.1 });
+  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, metalness: .62, roughness: .5, envMapIntensity: 1.1 }); });
+// a woven check (gamcha): two colours crossing, uv 1 = one repeat of four checks
+const check = (a, b) => memo(`in_check${a}${b}`, () => { const A = rgb(a), B = rgb(b), t = M.bake(256, (u, v) => { const s = x => { const f = x * 4 % 1; return f < .5 ? 1 : f > .7 && f < .78 ? .8 : 0; }, k = (s(u) + s(v)) / 2, w = Math.sin(u * PI * 160) * Math.sin(v * PI * 160) * .5 + .5; return [...mul(mixc(B, A, k), .86 + .16 * w), w]; }, { strength: .8 });
+  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: .95, envMapIntensity: .5 }); });
+const speckled = (k, hex, spot, p, cut) => memo(`in_spk${k}`, () => { const a = rgb(hex), b = rgb(spot), t = M.bake(256, (u, v) => { const n = pn(u, v, p, 4), m = pn(u, v, 3, 8); return [...mixc(mul(a, .86 + .26 * m), b, sst(cut, cut + .12, n)), n]; }, { strength: 1 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: .85 }); });
+
+// ── shapes ──
+// a turned part with its uv by height and its seam at the back (-z)
+const turned = (prof, seg = 48) => { const g = G.lathe(prof, seg).rotateY(PI), p = g.attributes.position, uv = g.attributes.uv, y0 = Math.min(...prof.map(q => q[1])), h = Math.max(...prof.map(q => q[1])) - y0; for (let i = 0; i < p.count; i++) uv.setY(i, (p.getY(i) - y0) / h); return smooth(g, prof.length, seg); };
+// the first and the last column of a closed skin share their normals: no seam in the light
+const smooth = (g, rows, cols) => { g.computeVertexNormals(); const n = g.attributes.normal, byCol = rows * (cols + 1) === n.count; if (!byCol) return g; const lathe = g.type === 'LatheGeometry'; for (let j = 0; j < rows; j++) { const a = lathe ? j : j * (cols + 1), b = lathe ? cols * rows + j : j * (cols + 1) + cols, v = V().fromBufferAttribute(n, a).add(V().fromBufferAttribute(n, b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); } return g; };
+// knocks in thin metal: every point within r of a knock goes in along -dir by its depth, both skins alike
+const dent = (g, knocks) => { const p = g.attributes.position, v = V(); for (let i = 0; i < p.count; i++) for (const [c, d, r, h] of knocks) { v.fromBufferAttribute(p, i); const q = v.distanceTo(V(...c)) / r; if (q < 1) { v.addScaledVector(V(...d).normalize(), -h * (1 - q * q) ** 2); p.setXYZ(i, v.x, v.y, v.z); } } const s = g.parameters.segments, rows = p.count / (s + 1); return smooth(g, rows, s); };
+// rows of points (each row as long as the first) → a skin whose outside is on the right of the way from row to row
+const skinGeo = R => { const n = R[0].length, idx = [], uv = []; R.forEach((r, j) => r.forEach((_, i) => { uv.push(i / (n - 1), j / (R.length - 1)); if (j < R.length - 1 && i < n - 1) { const a = j * n + i; idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); } })); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(R.flat(2), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+const wireGeo = (pts, r, seg = 24, tension = .5) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(q => V(...q)), false, 'centripetal', tension), seg, r, 8);
+const rod = (a, b, r, sides = 8) => { const A = V(...a), d = V(...b).sub(A), l = d.length(); return new THREE.CylinderGeometry(r, r, l, sides).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); };
+// a carrying bail: a flat strap over the top from x = -r to r, bent to its eyes at height y0, its top at y0 + h (the grip); t = half its thickness, w = its width over its thickness
+const bailGeo = (r, y0, h, t = .0034, w = 2.4, sq = 1, a0 = .045) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => { const a = a0 + (PI - 2 * a0) * i / 24; return V(r * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** sq, h * Math.sin(a), 0); })), 44, t, 8).scale(1, 1, w).translate(0, y0, 0);
+const eyeGeo = (x, y) => new THREE.TorusGeometry(.0058, .0023, 8, 18).rotateY(PI / 2).translate(x, y, 0);   // the eye at the bail's end, round its pin
+// n places spread over a round of radius R: fn(x, z, chance)
+const strew = (n, R, seed, fn) => { const r = rng(seed), out = []; for (let i = 0; i < n; i++) { const a = i * 2.39996 + r() * .7, q = R * Math.sqrt((i + .5) / n); out.push(fn(Math.cos(a) * q, Math.sin(a) * q, r, a)); } return G.merge(out); };
+const blob = (r, a = 1, b = 1, c = 1, w = 8, h = 6) => new THREE.SphereGeometry(r, w, h).scale(a, b, c), bit = (a, b, c) => new THREE.OctahedronGeometry(1, 0).scale(a, b, c);
+
+const frame = (name, top, scale) => {
+  const group = new THREE.Group(), inner = new THREE.Group(); group.name = name; inner.scale.setScalar(scale); inner.position.y = -top * scale; inner.rotation.y = PI / 2; group.add(inner);
   const add = (geo, mat, n, par = inner) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; if (n) m.name = n; if (par.userData.at) m.position.copy(par.userData.at).negate(); par.add(m); return m; };
-  // a moving part: a group of its own with its origin at the pivot; what is added to it keeps the prop's own coordinates
-  const part = (n, at = [0, 0, 0], par = inner) => { const g = new THREE.Group(); g.name = n; g.userData.at = new THREE.Vector3(...at); g.position.copy(g.userData.at); if (par.userData.at) g.position.sub(par.userData.at); g.userData.rest = g.position.clone(); par.add(g); return g; };
-  const opens = [], asked = {}, run = {}, F = { group, add, part, opens, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0] }] };
-  const open = (o, f) => { asked[o.name] = 0; run[o.name] = f; opens.push({ part: o.name, source: 'A', set: k => F.set({ open: { [o.name]: k } }), ...o }); };
-  F.open = open;
-  F.slide = (g, d, needs) => open({ name: g.name, kind: 'slide', motion: 'lift', axis: [0, 1, 0], limits: { m: [0, +(d * scale).toFixed(4)] }, needs }, k => { g.position.y = g.userData.rest.y + d * k; });
-  // axis is the part's own: x = the line through the two ears of a bail (world -z), z = a catch flipping out sideways (world x)
-  F.turn = (g, ax, deg, needs, motion = 'swing') => open({ name: g.name, kind: 'turn', at: 'end', motion, axis: ax === 'x' ? [0, 0, -1] : [1, 0, 0], limits: { deg: [0, Math.abs(deg)] }, needs }, k => { g.rotation[ax] = deg * PI / 180 * k; });
+  // a part: a group of its own with its origin at the pivot; what is added to it keeps the prop's own coordinates
+  const part = (n, at = [0, 0, 0], par = inner) => { const g = new THREE.Group(); g.name = n; g.userData.at = V(...at); g.position.copy(g.userData.at); if (par.userData.at) g.position.sub(par.userData.at); g.userData.rest = g.position.clone(); par.add(g); return g; };
+  // a point of the prop (real metres over its bottom, its front +z) in the group's frame (front +X, origin at the grip), as anchors, outlines and eyes are given; dir: a direction
+  const P = (x, y, z) => [z * scale, (y - top) * scale, -x * scale], dir = (x, y, z) => V(z, y, -x).normalize().toArray().map(v => +v.toFixed(4));
+  const box = (a, b) => { const p = P(...a), q = P(...b); return [p.map((v, i) => Math.min(v, q[i])), p.map((v, i) => Math.max(v, q[i]))]; }, mouth = (y, a, b = a, z = 0) => [P(-a, y, z + b), P(a, y, z + b), P(a, y, z - b), P(-a, y, z - b)];
+  const opens = [], asked = {}, run = {}, last = {}, F = { group, inner, add, part, P, box, mouth, opens, sections: [], fixed: {}, drawn: {}, anchors: { hand: [0, 0, 0] }, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0], note: 'one hand closes round the top of the handle (the origin)' }] };
+  // o.lead: [[part, from, to]] what has to be out of the way first, over which share of this one's way; o.from: where its own way starts
+  F.open = (o, f) => { const { from = 0, ...e } = o; asked[o.name] = 0; run[o.name] = k => f(ramp(from, 1, k)); opens.push({ part: o.name, source: 'A', ...e, set: k => F.set({ open: { [o.name]: k } }) }); };
+  // ax is the part's own axis: 'x' = the line through the two eyes of a bail, 'z' = a catch flipping out sideways
+  F.turn = (g, ax, deg, o) => F.open({ name: g.name, kind: 'turn', at: 'end', axis: ax === 'x' ? dir(1, 0, 0) : dir(0, 0, 1), limits: { deg: [0, Math.abs(deg)] }, ...o }, k => { g.rotation[ax] = deg * PI / 180 * k; });
+  // lifted h straight up, carried across and set down d = [x, y, z] beside where it was
+  F.off = (g, h, d, o) => F.open({ name: g.name, kind: 'slide', motion: 'lift off and set down', axis: dir(...d), limits: { m: [0, +(Math.hypot(...d) * scale).toFixed(4)] }, ...o },
+    k => { const c = ss(ramp(.32, .74, k)), r = g.userData.rest; g.position.set(r.x + d[0] * c, r.y + h * ss(ramp(0, .36, k)) + (d[1] - h) * ss(ramp(.7, 1, k)), r.z + d[2] * c); });
   F.set = (p = {}) => { if (p.open != null) for (const [n, k] of typeof p.open === 'number' ? opens.map(o => [o.name, p.open]) : Object.entries(p.open)) { if (!run[n]) throw new Error(`${name}: nothing named '${n}' opens`); asked[n] = Math.min(1, Math.max(0, +k)); }
-    const eff = { ...asked }; for (const o of opens) for (const n of o.needs || []) eff[n] = Math.max(eff[n], Math.min(1, asked[o.name] * 3));
-    for (const n in run) run[n](eff[n]); return F; };
+    const eff = { ...asked }; for (const o of opens) for (const [n, a, b] of o.lead || []) eff[n] = Math.max(eff[n], ramp(a, b, asked[o.name]));
+    for (const n in run) if (last[n] !== eff[n]) run[n](last[n] = eff[n]); return F; };
+  // the camera's way for the full-model test (lib/walk.js): keys in the prop's own metres, when each part works
+  F.go = (keys, at) => ({ for: 1.1, legs: [{ name: 'round and in', keys: keys.map(k => [k[0], ...P(k[1], k[2], k[3]), ...P(k[4], k[5], k[6]), k[7]]) }], at });
+  F.state = asked; F.size = (W, D, H = top) => { F.dims = { H: +(H * scale).toFixed(4), W: +(W * scale).toFixed(4), D: +(D * scale).toFixed(4), scale }; return F.set({ open: 0 }); };
   return F; };
-// a flat strap arched over the top from x = -r to r, its foot at height y0, its top at y0 + h (the grip); w = strap width along the fist
-const arch = (r, y0, h, t = .0034, w = 2.4) => new THREE.TorusGeometry(r, t, 8, 32, PI).scale(1, h / r, w).translate(0, y0, 0);
 
 function tiffin() {
-  const top = .30, F = frame('tiffin', top, 1.4), s = steel('#9aa0a7', .5), d = steel('#777d84', .5), R = .07;
-  const food = c => new THREE.MeshStandardMaterial({ color: c, roughness: .85 });
-  const tier = (y, par, mat, bit) => { F.add(G.lathe([[0, y], [R - .006, y], [R, y + .006], [R, y + .056], [R + .003, y + .059], [R + .003, y + .064], [R - .001, y + .066], [R - .0075, y + .0655], [R - .0075, y + .01], [R - .012, y + .005], [0, y + .005]], 44), s, null, par); F.add(new THREE.TorusGeometry(R + .0012, .0016, 6, 44).rotateX(PI / 2).translate(0, y + .03, 0), d, null, par);
-    F.add(G.lathe([[0, y + .012], [R - .0077, y + .012], [R - .0077, y + .038], [.04, y + .045], [0, y + .048]], 32), mat, null, par);                 // the food in the tier, with a few pieces on it
-    const bm = food(bit); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .012 + .0052 * i; F.add(new THREE.SphereGeometry(.0065, 8, 6).scale(1, .55, 1).translate(Math.cos(a) * r, y + .047 - .0001 * i * i, Math.sin(a) * r), bm, null, par); } };
-  const t2 = F.part('tier 2', [0, .066, 0]), t3 = F.part('tier 3', [0, .132, 0], t2), lid = F.part('lid', [0, .19, 0], t3);   // each sits on the one below, so what is above rises with it
-  tier(0, undefined, food('#d9a520'), '#8a5a12'); tier(.066, t2, food('#4f7a2a'), '#c8561e'); tier(.132, t3, food('#efe9da'), '#f8f4ea');
-  F.add(G.lathe([[0, .202], [R - .012, .198], [R - .006, .19], [R + .004, .19], [R + .004, .196], [R, .2], [.05, .209], [.02, .2155], [0, .216]], 44), s, null, lid);   // domed lid, hollow under it
-  F.add(G.lathe([[0, .214], [.005, .214], [.005, .219], [.0095, .226], [.008, .231], [0, .232]], 18), d, null, lid);                                            // lid knob
-  const carry = F.part('carry swing', [0, .19, 0]);
-  for (const x of [-1, 1]) { F.add(G.rbox(.005, .2, .018, .002).translate(x * (R + .008), .1, 0), d); F.add(new THREE.SphereGeometry(.0052, 10, 8).translate(x * (R + .012), .188, 0), d);
-    const c = F.part(`catch ${x < 0 ? 'L' : 'R'}`, [x * (R + .008), .19, 0]); F.add(G.rbox(.014, .012, .024, .003).translate(x * (R + .006), .196, 0), d, null, c); F.turn(c, 'z', -x * 90, undefined, 'flip'); }   // the side catches flip off the lid's rim
-  F.add(G.rbox(.158, .005, .02, .002).translate(0, -.0025, 0), d);                                                                      // the clamp's foot under the tiers
-  F.add(arch(R + .008, .19, .11), d, 'handle', carry); F.turn(carry, 'x', -100);
-  const free = ['catch L', 'catch R', 'carry swing'];
-  F.slide(lid, .075, free); F.slide(t3, .045, free); F.slide(t2, .045, free);
-  return F;
+  const top = .30, F = frame('tiffin', top, 1.4), { P } = F, s = worn('#a5aab0', .47, 1), s2 = worn('#9ea4ab', .47, 5), d = metal('#777d84'), R = .07, H = .066;
+  // a tier: a rolled rim, a bead round its middle, a wall 2 mm thick, and a foot that sits down in the rim of the tier below
+  const bowl = (y, foot, knocks) => dent(turned([...(foot ? [[0, y - .003], [R - .0095, y - .003], [R - .009, y + .0002], [R - .002, y + .0002]] : [[0, y], [R - .004, y]]), [R, y + .004], [R, y + .014], [R, y + .022], [R + .0012, y + .0255], [R + .0012, y + .0285], [R, y + .032], [R, y + .042], [R, y + .052], [R + .001, y + .058], [R + .003, y + .0595], [R + .003, y + .064], [R + .0012, y + H], [R - .006, y + H], [R - .0075, y + .0645], [R - .0075, y + .045], [R - .0075, y + .025], [R - .0075, y + .012], [R - .013, y + .005], [0, y + .005]], 52), knocks);
+  const t1 = F.part('tier 1'), t2 = F.part('tier 2', [0, H, 0]), t3 = F.part('tier 3', [0, 2 * H, 0]), lid = F.part('lid', [0, 3 * H, 0]);
+  F.add(bowl(0, false, [[[.03, .03, .064], [.4, 0, .9], .03, .006]]), s, null, t1); F.add(bowl(H, true, [[[-.045, H + .035, .054], [-.6, 0, .8], .027, .005]]), s2, null, t2); F.add(bowl(2 * H, true, []), s, null, t3);
+  // the bottom tier: rice with cumin, peas, a chilli and a wedge of lemon
+  const top1 = q => .042 - .006 * (q / .06) ** 2;
+  F.add(turned([[0, .0055], [.0615, .0055], [.0622, .034], [.05, top1(.05)], [.03, top1(.03)], [0, top1(0)]], 28), std('#efe9da'), 'rice', t1);
+  F.add(strew(230, .058, 3, (x, z, r) => bit(.0042, .0013, .0013).rotateZ((r() - .5) * .7).rotateY(r() * 6).translate(x, top1(Math.hypot(x, z)) + .0006, z)), std('#faf6ea', .75), 'rice', t1);
+  F.add(strew(26, .054, 9, (x, z, r) => bit(.0032, .0008, .0008).rotateY(r() * 6).translate(x, top1(Math.hypot(x, z)) + .0018, z)), std('#6b4522'), 'cumin seeds', t1);
+  F.add(strew(9, .046, 14, (x, z) => blob(.0042).translate(x, top1(Math.hypot(x, z)) + .002, z)), std('#5f9a35', .6), 'peas', t1);
+  const chilli = (x, y, z, a) => G.merge([wireGeo([[-.019, 0, 0], [-.008, .0015, .004], [.006, .001, .004], [.018, .0005, -.002]], .0031, 14), blob(.0031, 2.2, 1, 1).translate(-.019, 0, 0), blob(.0031).translate(.018, .0005, -.002)]).rotateY(a).translate(x, y, z), green = std('#3f8a2c', .45);
+  F.add(chilli(-.022, .0445, .022, .5), green, 'green chilli', t1);
+  const lemon = (x, y, z, a, par) => { for (const [g, c] of [[new THREE.SphereGeometry(.0125, 16, 8, 0, PI).scale(1.25, 1, .8), '#e3c02c'], [new THREE.CircleGeometry(.0125, 16).rotateY(PI).scale(1.25, 1, 1), '#f3e58e']]) F.add(g.rotateX(-.9).rotateY(a).translate(x, y, z), std(c, .5), 'lemon wedge', par); };
+  lemon(.03, .046, .016, 2.6, t1);
+  // the middle tier: potatoes and peas in a red gravy, tomato, coriander leaves
+  const y2 = H + .037; F.add(turned([[0, H + .0055], [.0615, H + .0055], [.0622, y2 + .0006], [.05, y2], [0, y2 + .0008]], 28), speckled('gravy', '#b5461a', '#d9782a', 14, .56), 'gravy', t2);
+  F.add(strew(11, .049, 21, (x, z, r) => G.rbox(.016, .013, .014, .0035, 1).rotateY(r() * 6).rotateX(r() * .5).translate(x, y2 + .0015 + r() * .002, z)), std('#e0a83a', .6), 'potatoes', t2);
+  F.add(strew(15, .056, 33, (x, z) => blob(.0044).translate(x, y2 + .0022, z)), std('#5f9a35', .6), 'peas', t2); F.add(strew(5, .04, 47, (x, z, r) => blob(.009, 1, .45, .7, 10, 6).rotateY(r() * 6).translate(x, y2 + .003, z)), std('#c62a1c', .45), 'tomato', t2);
+  F.add(strew(18, .05, 52, (x, z, r) => bit(.0052, .0007, .0034).rotateZ((r() - .5) * .6).rotateY(r() * 6).translate(x, y2 + .0098, z)), std('#3d7d2a'), 'coriander leaves', t2);
+  // the top tier: rotis folded in half, onion rings, a chilli, mango pickle
+  const folded = new THREE.Shape(); folded.moveTo(-.053, 0); folded.absarc(0, 0, .053, PI, 0, true); folded.lineTo(-.053, 0); const roti = speckled('roti', '#dcb67c', '#7d4a20', 9, .6), y3 = 2 * H + .0055;
+  for (let i = 0; i < 7; i++) { const g = new THREE.ExtrudeGeometry(folded, { depth: .0032, bevelThickness: .0008, bevelSize: .001, bevelSegments: 1, curveSegments: 14 }), uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setXY(j, uv.getX(j) * 13 + i * .37, uv.getY(j) * 13 + i * .21); F.add(g.rotateX(-PI / 2).translate([0, .002, -.002, .001, -.001, .002, 0][i], y3 + .0008 + i * .0051, .008).rotateY([0, .1, -.07, .06, -.11, .04, .15][i]), roti, 'rotis', t3); }
+  F.add(G.merge([[-.012, .003, .036, .1], [-.024, .006, .029, -.25], [-.014, .0095, .028, .3]].map(([x, y, z, a]) => new THREE.TorusGeometry(.0105, .0017, 6, 22).rotateX(PI / 2 + a).translate(x, y3 + y, z))), std('#c79bb8', .5), 'onion rings', t3);
+  F.add(chilli(.006, y3 + .005, .047, -.05), green, 'green chilli', t3); F.add(G.merge([blob(.0085, 1.1, .8, 1, 10, 7).translate(.026, y3 + .0065, .03), blob(.0075, 1, .8, 1.2, 10, 7).translate(.038, y3 + .0055, .024)]), std('#96300f', .35), 'mango pickle', t3); lemon(-.042, y3 + .0085, .03, 1.2, t3);
+  // the lid: domed, hollow under it, a collar that sits in the top tier; the spun knob. Two dabs of paint on it, as a family marks its own
+  F.add(dent(turned([[0, .2065], [.03, .206], [.05, .203], [.0588, .2], [.059, .189], [.0598, .188], [.0607, .189], [.0607, .198], [.0738, .198], [.0755, .1992], [.0755, .2008], [.074, .2018], [.066, .2025], [.055, .2068], [.042, .2101], [.028, .2127], [.012, .2145], [0, .2148]], 52), [[[-.034, .211, -.03], [0, 1, 0], .024, .003]]), s2, null, lid);
+  F.add(turned([[0, .2135], [.0065, .2138], [.0045, .216], [.0045, .2195], [.0092, .2238], [.0098, .2262], [.0082, .229], [.004, .2308], [0, .231]], 20), d, null, lid);
+  for (const [x, z, r, c] of [[.026, .034, .0062, '#c0281f'], [.0375, .0225, .0045, '#e0b02a']]) F.add(new THREE.SphereGeometry(r, 14, 6, 0, PI * 2, 0, PI / 2).scale(1, .12, 1).rotateX(.24).translate(x, .2101 - (Math.hypot(x, z) - .042) * .24, z), std(c, .6), 'paint dab', lid);
+  // the clamp: a foot under the tiers, a strap up each side, a pin for the bail and a knuckle for the catch on each
+  const X = R + .008, XB = R + .018, YB = .163; F.add(G.rbox(2 * X + .004, .004, .02, .0015).translate(0, -.0022, 0), d, 'clamp');
+  const carry = F.part('carry swing', [0, YB, 0]), catches = [];
+  for (const x of [-1, 1]) { F.add(G.rbox(.004, .179, .018, .0015).translate(x * X, .0857, 0), d, 'clamp'); F.add(rod([x * (X + .001), YB, 0], [x * (XB + .004), YB, 0], .0032, 12), d, 'clamp'); F.add(new THREE.CylinderGeometry(.0056, .0056, .0015, 14).rotateZ(PI / 2).translate(x * (XB + .0042), YB, 0), d, 'clamp');
+    F.add(blob(.003, .6, 1, 1).translate(x * (X + .0022), .012, 0), d, 'clamp'); F.add(eyeGeo(x * XB, YB), d, null, carry);
+    const c = F.part(`catch ${x < 0 ? 'L' : 'R'}`, [x * (X + .0003), .178, 0]); catches.push(c); F.add(G.merge([new THREE.CylinderGeometry(.0026, .0026, .016, 10).rotateX(PI / 2).translate(x * (X + .0003), .178, 0), G.rbox(.0024, .025, .014, .001).translate(x * (X + .0008), .1915, 0), G.rbox(.0125, .0022, .014, .001).translate(x * (X - .0035), .2042, 0), new THREE.CylinderGeometry(.0018, .0018, .014, 8).rotateX(PI / 2).translate(x * (X + .001), .2052, 0)]), s2, null, c); }
+  F.add(bailGeo(XB, YB, top - .0034 - YB, .0034, 2.4, .62), d, 'handle', carry);
+  // how it opens: the lid comes off after the catches, each tier after what stands on it
+  const eye = P(0, .46, .2), room = (n, y, a, parts) => { F.sections.push({ name: n, box: F.box([-.061, y + .006, -.061], [.061, y + H - .003, .061]), eye: P(0, y + a, 0), parts }); return parts.slice(0, -2); };
+  const in3 = room('top tier', 2 * H, .055, ['rotis', 'onion rings', 'green chilli', 'mango pickle', 'lemon wedge', 'tier 3', 'lid']), in2 = room('middle tier', H, .055, ['gravy', 'potatoes', 'peas', 'tomato', 'coriander leaves', 'tier 2', 'tier 3']), in1 = room('bottom tier', 0, .055, ['rice', 'cumin seeds', 'peas', 'green chilli', 'lemon wedge', 'tier 1', 'tier 2']);
+  const flip = catches.map(c => c.name), first = (a, b, c) => [['carry swing', 0, a], ...flip.map(n => [n, b, c])], o = { eye, tol: .03 };
+  F.off(lid, .05, [0, -.1922, .172], { ...o, outline: F.mouth(3 * H + .0002, .042), inside: in3, lead: first(.18, .12, .32), from: .3 });
+  F.off(t3, .1, [.205, -2 * H - .0012, 0], { ...o, outline: F.mouth(2 * H, .042), inside: in2, lead: [...first(.1, .07, .18), ['lid', .1, .45]], from: .42 });
+  F.off(t2, .165, [-.205, -H - .0012, 0], { ...o, outline: F.mouth(H, .042), inside: in1, lead: [...first(.07, .05, .12), ['lid', .08, .3], ['tier 3', .1, .5]], from: .48 });
+  F.turn(carry, 'x', -100, { motion: 'swing' }); catches.forEach((c, i) => F.turn(c, 'z', i ? -90 : 90, { motion: 'flip', source: 'S', lead: [['carry swing', 0, .45]], from: .4 }));
+  F.fixed = { clamp: 'one bent strap under and beside the tiers, the pins riveted in it' }; F.drawn = { 'paint dab': "paint, the family's own mark" };
+  F.anchors = { ...F.anchors, foot: P(0, -.0042, 0), lid: P(0, .231, 0), look: { eye: P(.0, .8, .74), at: P(0, .06, .03), fov: 50 } };
+  F.walk = F.go([[0, .24, .42, .72, 0, .17, 0, 38], [1.4, -.22, .4, .68, 0, .19, 0, 34], [2.8, -.1, .5, .52, 0, .17, .02, 36], [4.6, .02, .52, .32, 0, .17, .02, 34], [6.2, .03, .5, .34, .05, .1, 0, 44], [8, -.03, .48, .34, -.03, .06, 0, 44], [9.6, .02, .44, .3, 0, .04, 0, 40], [11, .1, .6, .6, 0, .06, .02, 52]], { 'carry swing': .2, 'catch L': 1.3, 'catch R': 1.8, lid: 2.9, 'tier 3': 5, 'tier 2': 7 });
+  return F.size(2 * XB + .0099, .151, top + .0042);
 }
 function kettle() {
-  const top = .285, F = frame('kettle', top, 1.4), a = steel('#a9aba9', .46), d = steel('#6f7274', .5), k = M.paint('#23201f', { rough: .6, coat: .2 });
-  F.add(G.lathe([[0, 0], [.07, 0], [.086, .008], [.098, .04], [.097, .075], [.084, .112], [.062, .134], [.05, .139], [.05, .146], [.046, .146], [.046, .137], [.058, .131], [.08, .108], [.092, .075], [.093, .04], [.082, .012], [.066, .005], [0, .005]], 48), a);   // open at the neck, hollow
-  F.add(G.lathe([[0, .09], [.0855, .09], [.084, .1], [0, .1]], 48), new THREE.MeshStandardMaterial({ color: '#a9652f', roughness: .35 }));   // the tea in it
-  const lid = F.part('lid', [0, .143, 0]);
-  F.add(G.lathe([[0, .154], [.043, .148], [.043, .136], [.0455, .136], [.0455, .143], [.054, .143], [.054, .148], [.04, .158], [.012, .167], [0, .168]], 40), a, null, lid); F.add(new THREE.SphereGeometry(.0105, 14, 10).translate(0, .176, 0), k, null, lid);   // lid (its collar sits in the neck) and knob
-  for (const y of [.02, .1]) F.add(new THREE.TorusGeometry(y < .05 ? .0925 : .0885, .0013, 6, 48).rotateX(PI / 2).translate(0, y, 0), d);
-  const sp = new THREE.CatmullRomCurve3([new THREE.Vector3(0, .05, .085), new THREE.Vector3(0, .075, .125), new THREE.Vector3(0, .125, .15), new THREE.Vector3(0, .145, .172)]), tb = new THREE.TubeGeometry(sp, 20, .0165, 16), p = tb.attributes.position, v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) { const ring = Math.floor(i / 17), c = sp.getPoint(ring / 20), kk = 1.25 - .65 * ring / 20; v.fromBufferAttribute(p, i).sub(c).multiplyScalar(kk).add(c); p.setXYZ(i, v.x, v.y, v.z); } tb.computeVertexNormals(); F.add(tb, a);   // spout, narrower toward its mouth
-  for (const x of [-1, 1]) { F.add(new THREE.TorusGeometry(.009, .003, 8, 16).rotateY(PI / 2).translate(x * .078, .134, 0), d);                   // ears of the bail
-    F.add(G.rbox(.02, .008, .012, .002).translate(x * .0675, .12, 0), d); }                                                                  // the lugs that hold the ears on the body
-  const carry = F.part('carry swing', [0, .136, 0]);
-  F.add(arch(.078, .138, .147), d, 'handle', carry); F.turn(carry, 'x', -105);                                                               // falls back, away from the spout
-  F.slide(lid, .07, ['carry swing']);
-  return F;
+  const top = .285, F = frame('kettle', top, 1.4), { P } = F, a = sooty(), d = metal('#6f7274'), lidM = worn('#a9aba7', .5, 8), k = M.paint('#23201f', { rough: .6, coat: .2 }), R = .0045;
+  const body = F.part('kettle body'); // hollow, open at the neck; knocked in on the side and at the shoulder
+  const knocks = [[[.07, .06, .069], [.7, 0, .7], .034, .0068], [[-.088, .085, .03], [-.95, .3, .3], .026, .005], [[.02, .115, -.08], [.2, .5, -.8], .03, .0052], [[-.05, .03, .085], [-.5, 0, .86], .022, .0035]];
+  F.add(dent(turned([[0, 0], [.04, 0], [.07, 0], [.081, .003], [.088, .01], [.0945, .024], [.098, .04], [.0985, .058], [.097, .075], [.0925, .092], [.084, .112], [.074, .125], [.062, .134], [.052, .1385], [.05, .14], [.05, .1455], [.0485, .1468], [.0465, .1455], [.0465, .137], [.0585, .13], [.0705, .121], [.0802, .1085], [.0885, .09], [.0925, .075], [.094, .058], [.0935, .04], [.0895, .024], [.083, .013], [.068, .005], [0, .005]], 60), knocks), a, null, body);
+  F.add(new THREE.TorusGeometry(.0895, .0013, 6, 60).rotateX(PI / 2).translate(0, .1, 0), d, null, body); F.add(new THREE.TorusGeometry(.0815, .0022, 6, 60).rotateX(PI / 2).translate(0, .0025, 0), metal('#2a2624', .8), null, body);
+  // the spout: a tube 1.5 mm thick, open at its lip, wide at its root, bent like a swan's neck, tea standing in it as high as in the kettle
+  const sp = new THREE.CatmullRomCurve3([[0, .05, .08], [0, .0535, .104], [0, .0715, .1265], [0, .106, .1415], [0, .137, .155], [0, .1525, .18]].map(q => V(...q)), false, 'centripetal'), rad = t => .0225 - .0125 * ss(Math.min(1, t * 1.25)) + .0012 * ramp(.9, 1, t);
+  const hoop = (t, o) => { const c = sp.getPointAt(t), T = sp.getTangentAt(t), X = V(1, 0, 0), Y = V().crossVectors(T, X), q = rad(t) + o; return Array.from({ length: 21 }, (_, i) => { const w = -i / 20 * PI * 2; return c.clone().addScaledVector(X, Math.cos(w) * q).addScaledVector(Y, Math.sin(w) * q).toArray(); }); };
+  const go = Array.from({ length: 19 }, (_, i) => i / 18), spout = F.part('spout'), wall = skinGeo([...go.map(t => hoop(t, 0)), hoop(1, -.0006).map(p => [p[0], p[1] + .0006, p[2] + .0006]), ...go.slice(5).reverse().map(t => hoop(t, -.0016))]);
+  { const uv = wall.attributes.uv, p = wall.attributes.position; for (let i = 0; i < p.count; i++) uv.setXY(i, .5 + p.getX(i) * .8, .4 + p.getY(i) * 2.4); } F.add(wall, a, null, spout);
+  const chai = std('#a9652f', .4); F.add(skinGeo([hoop(.5, -.0012), hoop(.5, -.0115)]), std('#6d4120', .5), 'tea', spout); F.add(new THREE.TorusGeometry(.0218, .0026, 6, 24).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sp.getTangentAt(.1))).translate(...sp.getPointAt(.145).toArray()), d, null, spout);   // the soldered joint
+  // inside: milk tea, its skin and froth, ginger, cardamom, tea leaves
+  F.add(dent(turned([[0, .0055], [.067, .0056], [.082, .0136], [.0888, .0242], [.0928, .04], [.0933, .058], [.0918, .075], [.0877, .09], [.085, .096], [0, .096]], 60), knocks.map(([c, d, r, h]) => [c, d, r * 1.1, h * 1.12])), chai, 'tea', body); const TY = .0962;
+  F.add(new THREE.TorusGeometry(.0835, .0022, 5, 40).scale(1, 1, .6).rotateX(PI / 2).translate(0, TY, 0), std('#d9a56c', .7), 'froth', body); F.add(strew(34, .03, 15, (x, z, r, a) => blob(.0012 + r() * .0016, 1, .6, 1, 7, 5).translate(Math.cos(a) * (.042 + r() * .036), TY + .0003, Math.sin(a) * (.042 + r() * .036))), std('#e0b27c', .6), 'froth', body); F.add(turned([[0, TY - .0005], [.026, TY - .0005], [.027, TY + .0008], [0, TY + .0012]], 18).scale(1.25, 1, .8).translate(-.012, 0, .012), std('#c98a50', .55), 'milk skin', body);
+  F.add(G.merge([[.016, -.012, .4], [-.03, -.016, 1.7], [.03, .024, 2.6]].map(([x, z, r]) => blob(.0078, 1.25, .34, .85, 9, 6).rotateZ(.1).rotateY(r).translate(x, TY + .001, z))), std('#c9a662', .75), 'ginger', body);
+  F.add(strew(6, .034, 5, (x, z, r) => blob(.0048, 1.6, .8, .8).rotateY(r() * 6).translate(x, TY + .0014, z)), std('#8fa34c', .7), 'cardamom', body); F.add(strew(44, .078, 8, (x, z, r) => bit(.0034, .0011, .0013).rotateY(r() * 6).translate(x, TY + .0004, z)), std('#3a1f10', .8), 'tea leaves', body);
+  const lid = F.part('lid', [0, .1468, 0]); F.add(dent(turned([[0, .1555], [.03, .1535], [.041, .151], [.0428, .149], [.0428, .1355], [.0438, .1345], [.0448, .1355], [.0448, .1468], [.0545, .1468], [.056, .148], [.0548, .1496], [.05, .1522], [.042, .1585], [.03, .164], [.016, .1675], [0, .1685]], 44), [[[.03, .165, .018], [.3, 1, .2], .02, .0028]]), lidM, null, lid);
+  F.add(new THREE.CylinderGeometry(.0042, .006, .006, 12).translate(0, .1705, 0), d, null, lid); F.add(new THREE.SphereGeometry(.0112, 16, 12).scale(1, .88, 1).translate(0, .1815, 0), k, null, lid);   // a black wooden ball on its screw
+  // the bail: a wire bent round a pin in a lug on each shoulder; its top wound with a strip of old checked cloth, for the heat
+  const XL = .0775, XB = .0855, YB = .1375, h = top - .0034 - YB, carry = F.part('carry swing', [0, YB, 0]);
+  for (const x of [-1, 1]) { F.add(G.rbox(.0036, .032, .016, .0014).translate(x * XL, .129, 0), d, 'lug'); F.add(rod([x * XL, YB, 0], [x * (XB + .004), YB, 0], .003, 12), d, 'lug'); F.add(new THREE.CylinderGeometry(.0052, .0052, .0014, 14).rotateZ(PI / 2).translate(x * (XB + .004), YB, 0), d, 'lug'); F.add(eyeGeo(x * XB, YB), d, null, carry); }
+  const hold = new THREE.Group(); hold.name = 'handle'; hold.userData.at = V(0, YB, 0); carry.add(hold); const bare = (g, m) => F.add(g, m, null, hold);
+  bare(bailGeo(XB, YB, h), d);
+  { const n = 60, A = .52, rows = Array.from({ length: n + 1 }, (_, i) => { const a = PI / 2 - A + 2 * A * i / n, c = V(XB * Math.cos(a), YB + h * Math.sin(a), 0), T = V(-XB * Math.sin(a), h * Math.cos(a), 0).normalize(), N = V(T.y, -T.x, 0), e = i === 0 || i === n ? .55 : 1, q = i / n * 9 % 1, t = (.0046 + .0016 * Math.sin(PI * q) ** .5) * e;
+      return Array.from({ length: 13 }, (_, j) => { const w = j / 12 * PI * 2; return c.clone().addScaledVector(N, Math.cos(w) * t).add(V(0, 0, Math.sin(w) * (t + .0046))).toArray(); }); }), g = skinGeo(rows), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * .9 + uv.getY(i) * .7, uv.getY(i) * 2.2); bare(g, check('#b3271f', '#efe6d2')); }
+  { const at = PI / 2 - .5, x = XB * Math.cos(at), y = YB + h * Math.sin(at), tail = (dx, l, z) => skinGeo([0, .25, .5, .75, 1].map((u, j) => { const cx = x + dx * u + .0025 * Math.sin(u * 5), cy = y - l * u, w = .0052 + .003 * u; return [[-w, .0008], [w, .0008], [w, -.0008], [-w, -.0008], [-w, .0008]].map(([p, q]) => [cx + p, cy, z + q]); }));
+    bare(blob(.0082, 1, .9, 1.2, 10, 8).translate(x, y, 0), check('#b3271f', '#efe6d2')); bare(tail(.014, .034, .0062), check('#b3271f', '#efe6d2')); bare(tail(.004, .026, -.0062), check('#b3271f', '#efe6d2')); }   // the knot and its two ends
+  F.off(lid, .05, [.172, -.1345, .03], { outline: F.mouth(.1455, .03), eye: P(.05, .52, .17), tol: .03, inside: ['tea', 'milk skin', 'froth', 'ginger', 'cardamom', 'tea leaves'], lead: [['carry swing', 0, .3]], from: .24 });
+  F.turn(carry, 'x', -105, { motion: 'swing' });                                                       // falls back, away from the spout
+  F.sections = [{ name: 'inside the kettle', box: F.box([-.08, TY, -.08], [.08, .134, .08]), eyes: [P(.012, .121, .03), P(-.03, .112, -.02)], parts: ['tea', 'milk skin', 'froth', 'ginger', 'cardamom', 'tea leaves', 'kettle body', 'lid'] }];
+  F.fixed = { lug: 'riveted to the shoulder, the bail turns on its pin', spout: 'soldered to the body' };
+  F.anchors = { ...F.anchors, foot: P(0, 0, 0), spout: P(0, .1525, .181), lid: P(0, .191, 0), look: { eye: P(.1, .66, .54), at: P(.05, .09, .01), fov: 46 } };
+  F.walk = F.go([[0, .45, .34, .62, 0, .14, .02, 32], [1.6, .2, .46, .6, 0, .15, .01, 32], [3.2, .08, .56, .4, .02, .13, 0, 34], [4.8, .03, .46, .19, 0, .1, .005, 28], [6.4, -.02, .42, .15, 0, .1, .01, 26], [8, .12, .55, .5, .05, .1, .02, 40]], { 'carry swing': .3, lid: 2.1 });
+  return F.size(.197, .285);
 }
 function chaiRack() {
-  const top = .24, F = frame('chai rack', top, 1.4), w = steel('#9ba1a6', .4), glass = new THREE.MeshPhysicalMaterial({ color: '#dfeaec', roughness: .06, metalness: 0, clearcoat: 1, transparent: true, opacity: .3, depthWrite: false }),
-    tea = new THREE.MeshStandardMaterial({ color: '#b5713a', roughness: .5 }), foam = new THREE.MeshStandardMaterial({ color: '#d9a36a', roughness: .7 });
-  const wire = (pts, r = .0024) => F.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3(...q)), false, 'catmullrom', .02), 24, r, 8), w);
-  const X = .082, Z = .054;
-  for (const y of [.004, .05]) F.add(new THREE.TorusGeometry(1, .0024 / X, 8, 4).rotateZ(PI / 4).rotateX(PI / 2).scale(X * 1.4142 * 1.02, X, Z * 1.4142 * 1.02).translate(0, y, 0), w);   // base frame and rail
-  for (const x of [-X, 0, X]) wire([[x, .004, -Z], [x, .004, Z]]); for (const z of [-Z, 0, Z]) wire([[-X, .004, z], [X, .004, z]]);
-  for (const x of [-X, X]) for (const z of [-Z, Z]) wire([[x, .004, z], [x, .05, z]]);
-  let no = 0;
-  for (const x of [-.054, 0, .054]) { for (const [z0, z1] of [[-.056, -.048], [-.0058, .0058], [.048, .056]]) wire([[x, .05, z0], [x, .05, z1]], .0016);   // what holds the rings to the rail
-    for (const z of [-.027, .027]) { F.add(new THREE.TorusGeometry(.0215, .0016, 6, 32).rotateX(PI / 2).translate(x, .05, z), w);                         // the glass's ring
-      const one = F.part(`glass ${++no}`, [x, .008, z]), g = F.add(G.lathe([[0, .008], [.0165, .008], [.0185, .02], [.0215, .078], [.0205, .078], [.0175, .021], [0, .013]], 24).translate(x, 0, z), glass, null, one); g.renderOrder = 2;
-      F.add(G.lathe([[0, .014], [.0165, .014], [.0198, .066], [0, .066]], 20).translate(x, 0, z), tea, null, one); F.add(new THREE.CylinderGeometry(.0199, .0199, .0015, 20).translate(x, .0668, z), foam, null, one);
-      F.slide(one, .09); } }
-  for (const x of [-X, X]) wire([[x, .05, 0], [x, .12, 0]], .003);
-  // the bail of a wire carrier: straight sides, round shoulders, a level bar across the top that comes out on both sides of the fist
-  const bail = [[-X, .12], [-X, .19], [-X + .006, .222], [-X + .026, .2366], [0, .2366], [X - .026, .2366], [X - .006, .222], [X, .19], [X, .12]].map(([x, y]) => new THREE.Vector3(x, y, 0));
-  F.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bail, false, 'centripetal'), 64, .0034, 8), w, 'handle');
-  return F;
+  const top = .24, F = frame('chai rack', top, 1.4), { P } = F, X = .0836, Z = .055, w = memo('in_wire', () => { const b = rgb('#9ba1a6'), t = M.bake(256, (u, v) => { const p = pn(u, v, 5, 3), q = pn(u, v, 17, 1); return [...mixc(mul(b, .8 + .4 * q), rgb('#7a4524'), sst(.56, .72, p) * .8), q]; }, { strength: 1.2 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, metalness: .75, roughness: .5, envMapIntensity: 1.1 }); });
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#dfeaec', roughness: .06, metalness: 0, clearcoat: 1, transparent: true, opacity: .3, depthWrite: false }), rim = new THREE.MeshPhysicalMaterial({ color: '#f4fbfb', roughness: .1, clearcoat: 1, transparent: true, opacity: .6, depthWrite: false }), tea = [std('#b5713a', .5), std('#a9652f', .5), std('#bf7d45', .5)], foam = std('#dcaa74', .7);
+  // the frame: a base and a rail of 5 mm wire, two runners under the glasses, uprights, a ring for each glass, a drop of weld at every joint
+  const r = .0024, L = [], bead = (x, y, z) => L.push(blob(.0036, 1, .9, 1, 8, 6).translate(x, y, z)), bar = (a, b, q = r) => L.push(rod(a, b, q)), long = (a, b, q = r) => { const n = 3; for (let i = 0; i < n; i++) bar(a.map((v, j) => v + (b[j] - v) * i / n), a.map((v, j) => v + (b[j] - v) * (i + 1) / n), q); };
+  for (const y of [.0024, .05]) { for (const z of [-Z, Z]) long([-X, y, z], [X, y, z]); for (const x of [-X, X]) bar([x, y, -Z], [x, y, Z]); for (const x of [-X, X]) for (const z of [-Z, Z]) bead(x, y, z); }
+  for (const x of [-X, X]) for (const z of [-Z, Z]) bar([x, .0024, z], [x, .05, z]); for (const z of [-.027, .027]) { long([-X, .0072, z], [X, .0072, z]); for (const x of [-X, X]) bead(x, .0048, z); }
+  const GX = [-.054, 0, .054], GZ = [-.027, .027];
+  for (const x of GX) { for (const [a, b] of [[-Z, -.0485], [-.0055, .0055], [.0485, Z]]) bar([x, .05, a], [x, .05, b], .0016); for (const z of GZ) L.push(new THREE.TorusGeometry(.0217, .0016, 6, 30).rotateX(PI / 2).translate(x, .05, z)); }
+  F.add(G.merge(L), w, 'rack frame');
+  // six glasses of the small fluted kind, filled by eye, one of them half drunk; each stands on the runners, its ring round its waist, and lifts out
+  const fill = [.064, .061, .065, .0625, .042, .064]; let no = 0;
+  for (const x of GX) for (const z of GZ) { const y0 = .0097, one = F.part(`glass ${++no}`, [x, y0, z]), f = fill[no - 1], rin = y => .0172 + (y - .013) * .0503;
+    const g = turned([[0, y0], [.0168, y0], [.0174, .0115], [.0178, .02], [.0186, .034], [.0193, .046], [.0201, .06], [.0211, .079], [.0205, .0796], [.0199, .079], [rin(.06) , .06], [rin(.03), .03], [.0166, .0145], [0, .0142]], 40), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), q = Math.hypot(p.getX(i), p.getZ(i)); if (q > rin(y) + .0004 && y > .011 && y < .058) { const s = 1 - .055 * Math.abs(Math.sin(5 * Math.atan2(p.getX(i), p.getZ(i)))) * sst(.058, .046, y); p.setX(i, p.getX(i) * s); p.setZ(i, p.getZ(i) * s); } } smooth(g, 14, 40);
+    F.add(g.translate(x, 0, z), glass, null, one).renderOrder = 2; F.add(new THREE.TorusGeometry(.0205, .0006, 5, 30).rotateX(PI / 2).translate(x, .0794, z), rim, null, one).renderOrder = 3; const c = q => q - .0008;
+    F.add(turned([[0, .0146], [.0158, .0148], [c(rin(.03)), .03], [c(rin(f)), f], [0, f]], 20).translate(x, 0, z), tea[no % 3], null, one); F.add(turned([[0, f - .0004], [c(rin(f)), f - .0004], [c(rin(f)) - .0006, f + .0014], [.011, f + .0009], [0, f + .001]], 20).translate(x, 0, z), foam, null, one);
+    if (f < .05) F.add(new THREE.TorusGeometry(c(rin(.062)), .0005, 4, 20).rotateX(PI / 2).translate(x, .062, z), foam, null, one);   // the mark the tea left on the glass
+    const d = [0, -y0, z < 0 ? -.088 : .088]; F.open({ name: one.name, kind: 'push', motion: 'lift out and set down', axis: V(d[2], d[1], -d[0]).normalize().toArray(), limits: { m: [0, +(Math.hypot(...d) * 1.4).toFixed(4)] } },
+      k => { const c1 = ss(ramp(.32, .74, k)), q = one.userData.rest; one.position.set(q.x, q.y + .062 * ss(ramp(0, .36, k)) + (d[1] - .062) * ss(ramp(.7, 1, k)), q.z + d[2] * c1); }); }
+  // the boy's wiping cloth over the end rail
+  const fold = [[.0142, -.0043], [.03, -.0046], [.046, -.0043], [.0528, -.0028], [.0541, 0], [.0528, .0028], [.046, .0042], [.032, .0052], [.018, .0048]], cl = [...fold.map(([y, x]) => [y, x, 0]), ...fold.map(([y, x], i) => { const s = i < 4 ? 1 : i === 4 ? 0 : -1; return [y - (i === 4 ? .0012 : .0004), x + s * .0011, 1]; }).reverse()]; cl.push(cl[0]);
+  { const cols = 9, g = skinGeo(Array.from({ length: cols + 1 }, (_, j) => cl.map(([y, x]) => { const u = j / cols, out = x > 0 ? 1 : -.12; return [X + x + out * .0016 * (1 + Math.sin(u * 15)) * ramp(.05, .02, y), y - .004 * Math.sin(u * 3 + (x > 0 ? 0 : 2)) * ramp(.045, .015, y), -.034 + .056 * u]; }))), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.2, uv.getY(i) * 1.4); g.computeVertexNormals(); F.add(g, check('#d9702a', '#efe2c4'), 'wiping cloth'); }
+  // the bail of a wire carrier: straight sides welded to the end rails, round shoulders, a level bar across the top that comes out on both sides of the fist
+  for (const x of [-X, X]) F.add(blob(.005, 1, 1.2, 1).translate(x, .053, 0), w, 'rack frame');
+  { const q = .034, T = .2366, side = Array.from({ length: 9 }, (_, i) => { const a = i / 8 * PI / 2; return [X - q + q * Math.cos(a), T - q + q * Math.sin(a), 0]; }), half = [[X, .05, 0], [X, .1, 0], [X, .15, 0], [X, .185, 0], ...side, [.024, T, 0]]; F.add(wireGeo([...half.map(([x, y]) => [-x, y, 0]), [0, T, 0], ...half.reverse()], .0034, 96), w, 'handle'); }
+  F.fixed = { handle: 'one bent wire, welded to the two end rails: the rack is lifted by it and nothing on it turns', 'rack frame': 'welded wire' };
+  F.anchors = { ...F.anchors, foot: P(0, 0, 0), look: { eye: P(.16, .5, .62), at: P(0, .06, 0), fov: 36 } };
+  F.walk = F.go([[0, .3, .32, .56, 0, .1, 0, 34], [2.4, .1, .4, .54, 0, .07, .02, 34], [5, -.14, .42, .52, 0, .06, .02, 36], [7.6, -.2, .46, .5, 0, .05, 0, 40]], { 'glass 2': .5, 'glass 4': 1.4, 'glass 6': 2.3, 'glass 1': 3.4, 'glass 3': 4.3, 'glass 5': 5.2 });
+  return F.size(2 * X + .012, 2 * Z + .007);
 }
 function jhola() {
-  const top = .54, F = frame('jhola', top, 1.0), cloth = new THREE.MeshStandardMaterial({ color: '#e8dcc0', roughness: .96, side: THREE.DoubleSide }), band = new THREE.MeshStandardMaterial({ color: '#a8322c', roughness: .95 }), ink = new THREE.MeshStandardMaterial({ color: '#23305e', roughness: .95 });
-  // a soft full bag: an ellipse cross-section that bulges low and closes to a flat mouth
-  const ring = (y, rx, rz, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const q = i / n * PI * 2, sx = Math.sign(Math.cos(q)) * Math.abs(Math.cos(q)) ** .62, sz = Math.sign(Math.sin(q)) * Math.abs(Math.sin(q)) ** .8; return [sx * rx, y, sz * rz]; });
-  const soft = [], skin = (rows, mat) => { const n = rows()[0].length, R = rows(), idx = []; for (let j = 0; j < R.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(R.flat(2), 3)); g.setIndex(idx); g.computeVertexNormals(); soft.push(() => { g.attributes.position.array.set(rows().flat(2)); g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); }); return F.add(g, mat); };
-  const P = [[0, .0, .0], [.002, .1, .05], [.012, .135, .075], [.05, .162, .096], [.12, .168, .1], [.2, .16, .08], [.26, .15, .05], [.3, .146, .032]], shut = P.map(r => r[2]), wide = [0, .05, .075, .096, .1, .108, .112, .112];   // half depths shut and open
-  const lerpP = y => { let i = 0; while (i < P.length - 2 && y > P[i + 1][0]) i++; const u = (y - P[i][0]) / (P[i + 1][0] - P[i][0]); return [P[i][1] + (P[i + 1][1] - P[i][1]) * u, P[i][2] + (P[i + 1][2] - P[i][2]) * u]; };
-  skin(() => P.map(([y, a, b]) => ring(y, a, b)), cloth);
-  const strip = (y0, y1, m, o = .0015) => skin(() => [y0, (y0 + y1) / 2, y1].map(y => { const [a, b] = lerpP(y); return ring(y, a + o, b + o); }), m); strip(.085, .155, band); strip(.072, .08, ink); strip(.16, .168, ink); strip(.288, .3, band, .002);
-  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const m = F.add(new THREE.CircleGeometry(.013, 4), cloth); m.position.set(-.088 + i * .044, .12, s * (lerpP(.12)[1] * (1 - .12 * Math.abs(i - 2)) + .004)); if (s < 0) m.rotation.y = PI; }   // printed diamonds
-  // inside: a folded shawl, an exercise book and a bottle of water, all resting on the bottom
-  F.add(G.rbox(.17, .07, .085, .025).translate(-.015, .045, 0), ink); F.add(G.rbox(.12, .15, .016, .004).translate(-.035, .155, -.022), M.matte('#2f7d6d', .7));
-  const water = M.matte('#9fb9c4', .3); F.add(new THREE.CylinderGeometry(.027, .027, .17, 20).translate(.075, .11, .006), water); F.add(new THREE.CylinderGeometry(.013, .013, .024, 14).translate(.075, .207, .006), band);
-  for (const x of [-1, 1]) F.add(G.rbox(.052, .006, .023, .0025).translate(x * .122, .29, 0), band);                                       // the strap's ends, sewn into the corners of the mouth
-  F.open({ name: 'mouth', kind: 'soft', motion: 'widen', axis: [1, 0, 0], limits: { m: [0, +(wide.at(-1) - shut.at(-1)).toFixed(4)] } }, k => { P.forEach((r, i) => { r[2] = shut[i] + (wide[i] - shut[i]) * k; }); for (const f of soft) f(); });
-  const swing = F.part('strap swing', [0, .29, 0]); F.turn(swing, 'x', 35);
-  F.add(new THREE.TorusGeometry(.1, .0032, 8, 36, PI).scale(1, .24 / .1, 3.6).translate(0, .29, 0), band, 'handle', swing);   // one broad cotton strap, flat in the fist
-  return F;
+  const top = .54, F = frame('jhola', top, 1.0), { P } = F, red = '#b03229', N = 64, st = { m: 0, s: 0 };
+  // khadi: a coarse weave with thick threads, printed by hand with wood blocks: a red band of cream flowers between indigo lines, a row of points along it, small red flowers above. Drawn = printed
+  const print = memo('in_print', () => { const cloth = rgb('#e6d9bb'), RED = rgb(red), IND = rgb('#263566'), n = 14, cell = .62 / n; const t = M.bake(1024, (u, v) => { const y = v * .3, th = Math.sin(u * PI * 2 * 230) * Math.sin(v * PI * 2 * 110) * .5 + .5, slub = vnoise(u * 40, v * 190) * .6 + vnoise(u * 330, v * 24) * .4, p = pn(u, v, 4, 5); let c = mul(cloth, .86 + .1 * th * slub + .1 * slub + .06 * p);
+      const i = Math.floor(u * n), jit = (vnoise(i * 7.3, 2) - .5) * .003, x = (u * n - i - .5) * cell + jit, yy = y - .12 + (vnoise(i * 3.1, 9) - .5) * .0022, ink = (col, k) => { c = mixc(c, mul(col, .84 + .2 * slub), k * (.8 + .2 * sst(.3, .55, pn(u, v, 26, 11)))); };
+      const petals = (px, py, R, m) => { const r = Math.hypot(px, py), a = Math.atan2(py, px); return sst(.0007, -.0007, r - R * (.52 + .48 * Math.abs(Math.cos(a * m / 2)))); };
+      if (y > .0855 && y < .1545) { ink(RED, 1); c = mixc(c, mul(cloth, .95), petals(x, yy, .0172, 6)); ink(IND, sst(.0007, -.0007, Math.hypot(x, yy) - .0048)); const x2 = x > 0 ? x - cell / 2 : x + cell / 2; for (const s of [-1, 0, 1]) c = mixc(c, cloth, sst(.0006, -.0006, Math.hypot(x2, yy - s * .021) - (s ? .0026 : .0038))); }
+      if (Math.abs(y - .0785) < .0024 || Math.abs(y - .1615) < .0024) ink(IND, 1);
+      const w = u * 56 % 1, tri = 1 - Math.abs(2 * w - 1); if (y > .1665 && y < .1665 + .0105 * tri) ink(RED, 1); if (y < .0735 && y > .0735 - .0105 * tri) ink(RED, 1);
+      for (const [row, off] of [[.2, 0], [.236, .5]]) { const q = u * n + off, qx = (q - Math.floor(q) - .5) * cell; ink(RED, petals(qx, y - row, .0068, 4)); ink(IND, sst(.0005, -.0005, Math.hypot(qx, y - row + .0105) - .0018)); }
+      c = mixc(c, [.45, .36, .25], sst(.09, 0, y + .05 * (p - .5)) * .35); return [...c, th * .4 + slub * .6]; }, { strength: 1.1 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: .96, envMapIntensity: .6 }); });
+  const lin = memo('in_lining', () => { const b = rgb('#d3c09a'), t = M.bake(256, (u, v) => { const th = Math.sin(u * PI * 120) * Math.sin(v * PI * 80) * .5 + .5; return [...mul(b, .88 + .14 * th), th]; }, { strength: .8 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: .96 }); });
+  const tape = memo('in_tape', () => { const b = rgb(red), t = M.bake(256, (u, v) => { const th = Math.sin((u * 3 + v) * PI * 60) * .5 + .5; return [...mul(b, .84 + .2 * th), th]; }, { strength: .9 }); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: .95 }); });
+  // the bag, shut and open: half width and half depth at each height. The strap pulls the lips flat together; let go and pulled apart they stand round, as long as before
+  const Y = [0, .002, .012, .05, .12, .2, .26, .285, .3], SX = [.004, .1, .135, .162, .168, .16, .151, .148, .146], SZ = [.003, .05, .075, .096, .1, .08, .044, .017, .0035], OX = [.004, .1, .135, .162, .166, .149, .127, .118, .113], OZ = [.003, .05, .075, .096, .1, .094, .084, .077, .072];
+  const lay = new Map(), prof = (y, A, B) => { let i = 0; while (i < Y.length - 2 && y > Y[i + 1]) i++; const u = ramp(Y[i], Y[i + 1], y), a = A[i] + (A[i + 1] - A[i]) * u, b = B[i] + (B[i + 1] - B[i]) * u; return a + (b - a) * st.m; }, half = y => [prof(y, SX, OX), prof(y, SZ, OZ)];
+  const ring = y => { if (lay.has(y)) return lay.get(y); const [rx, rz] = half(y), D = 240, pts = [], len = [0]; for (let i = 0; i <= D; i++) { const q = i / D * PI * 2, c = Math.cos(q), s = Math.sin(q); pts.push([Math.sign(c) * Math.abs(c) ** .62 * rx, Math.sign(s) * Math.abs(s) ** .8 * rz]); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); }
+    const out = []; for (let i = 0, j = 0; i <= N; i++) { const t = len[D] * i / N; while (j < D - 1 && len[j + 1] < t) j++; const u = ramp(len[j], len[j + 1], t); out.push([pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u]); } lay.set(y, out); return out; };
+  // a point of the cloth: column i of N round the bag, height y, o = how far off the outer face; the loaded cloth falls in soft folds under the lips
+  const at = (i, y, o = 0, up = 0) => { const R = ring(y), a = R[(i + N - 1) % N], b = R[(i + 1) % N], p = R[i % N], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1, w = .0034 * Math.sin(i / N * PI * 22 + 1.3 * Math.sin(y * 21)) * ramp(.03, .15, y) * ramp(.292, .22, y) * ramp(1, 6, Math.min((i + N) % 32, 32 - (i + N) % 32)); let z = p[1] - tx / l * (o + w); if (Math.abs(p[1]) > 1e-5 && z * p[1] <= 0) z = Math.sign(p[1]) * 2e-4; return [p[0] + tz / l * (o + w), y + up, z]; };
+  const soft = [], cloth = (rows, i0, i1, mat, name, par, uvf) => { const make = () => rows.map(([y, o, up]) => Array.from({ length: i1 - i0 + 1 }, (_, c) => at((i0 + c + N) % N, y, o, up))), g = skinGeo(make()), uv = g.attributes.uv, W = i1 - i0 + 1; rows.forEach(([y], j) => { for (let c = 0; c < W; c++) uv.setXY(j * W + c, uvf ? uvf(i0 + c, y, j)[0] : (i0 + c) / N, uvf ? uvf(i0 + c, y, j)[1] : y / .3); }); const m = F.add(g, mat, name, par);
+    const fit = () => { g.attributes.position.array.set(make().flat(2)); g.attributes.position.needsUpdate = true; if (W === N + 1) smooth(g, rows.length, N); else g.computeVertexNormals(); g.boundingBox = null; g.boundingSphere = null; }; soft.push(fit); return m; };
+  const hs = [0, .002, .006, .012, .024, .04, .06, .08, .1, .12, .14, .16, .18, .2, .215, .23, .245, .26, .272, .285, .3];
+  cloth([...hs.map(y => [y, 0]), [.3, -.003]], 0, N, print, 'cotton bag'); cloth([...hs.slice(1)].reverse().map(y => [y, -.003, y < .02 ? .003 : 0]).concat([[0, 0, .0045]]), 0, N, lin, 'lining', undefined, (i, y) => [i / 8, y * 13]);
+  // the mouth's hem, bound with red tape over the edge of both lips: its middle on each side (where the hands pull it apart) is the part named 'mouth'
+  const mouth = F.part('mouth'), hem = [[.279, 0], [.279, .0017], [.29, .0018], [.3, .0018, .0018], [.3, -.0046, .0018], [.29, -.0045], [.279, -.0044], [.279, -.003]], tu = (i, y, j) => [i / 3, j / 7];
+  for (const [a, b, par] of [[11, 21, mouth], [43, 53, mouth], [21, 43], [53, 75]]) cloth(hem, a, b, tape, par ? null : 'hem', par, tu);
+  cloth([[.15, -.003], [.15, -.0052], [.2, -.0062], [.236, -.0066], [.236, -.0052], [.2, -.0046], [.16, -.0044]].reverse(), 41, 48, print, 'pocket', undefined, (i, y) => [i / N, .62 + (y - .15) * 2.4]);   // a flat pocket sewn to the back lining
+  // inside: a folded gamcha at the bottom, tomatoes and coriander from the market, an exercise book, a rolled newspaper
+  const fold = (w, h, dd, x, y, z, a) => { const g = G.rbox(w, h, dd, .009, 3), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * 14 + p.getY(i) * 9, p.getZ(i) * 14 + p.getY(i) * 9); return g.rotateY(a).translate(x, y, z); };
+  for (let i = 0; i < 3; i++) F.add(fold(.2 - i * .008, .0185, .1 - i * .004, -.004 + i * .003, .0165 + i * .0175, 0, [.02, -.03, .025][i]), check('#b3271f', '#efe6d2'), 'gamcha');
+  F.add(G.rbox(.128, .165, .011, .002).rotateX(-.07).translate(-.046, .146, -.034), std('#2f7d6d', .7), 'exercise book'); F.add(G.rbox(.012, .1655, .0118, .002).rotateX(-.07).translate(-.105, .146, -.034), std('#23305e', .8), 'exercise book'); F.add(G.rbox(.126, .163, .0085, .001).rotateX(-.07).translate(-.0425, .1475, -.034), std('#efe8d6', .9), 'exercise book');
+  { const roll = []; for (let i = 0; i <= 70; i++) { const a = i / 70 * PI * 9, q = .0045 + .0125 * i / 70; roll.push([Math.cos(a) * q, Math.sin(a) * q]); } const rows = [roll, roll.map(([x, z]) => { const l = Math.hypot(x, z); return [x * (1 - .0009 / l), z * (1 - .0009 / l)]; })].flatMap((r2, k) => [[r2, k ? 1 : 0], [r2, k ? 0 : 1]]);
+    const g = skinGeo([...rows, rows[0]].map(([r2, h]) => r2.map(([x, z]) => [x, h * .185, z]))); F.add(g.rotateZ(-.1).rotateX(-.05).translate(.062, .062, -.016), new THREE.MeshStandardMaterial({ color: '#cfcabb', roughness: .95, side: THREE.DoubleSide }), 'newspaper roll'); }
+  F.add(G.merge([[.075, .083, .036, .0215], [.036, .0835, .044, .022], [-.004, .083, .04, .021]].map(([x, y, z, q]) => blob(q, 1, .86, 1, 16, 12).translate(x, y, z))), std('#c8301e', .4), 'tomatoes'); F.add(G.merge([[.075, .036], [.036, .044], [-.004, .04]].flatMap(([x, z]) => [0, 1.26, 2.5, 3.8, 5].map(a => bit(.0065, .0008, .0016).translate(.005, 0, 0).rotateY(a).translate(x, .1022, z)))), std('#4d7a2c', .8), 'tomatoes');
+  F.add(strew(12, .009, 4, (x, z) => rod([.02 + x, .075, .01 + z], [.018 + x * 2.6, .205, .008 + z * 1.6], .0011, 5)), std('#7fa64a', .8), 'coriander'); F.add(strew(46, .03, 6, (x, z, r) => bit(.0098, .0014, .0068).rotateZ((r() - .5) * 1.6).rotateY(r() * 6).translate(.018 + x * 1.15, .196 + r() * .036, .008 + z * .7)), std('#3f8130', .8), 'coriander');
+  // the strap: one broad band of folded cotton, sewn down both side seams, gathered in the fist. In the hand it is pulled taut from the two corners; let go it falls back over the lip and lies on the bag's back
+  const swing = F.part('strap swing', [0, .3, 0]), S = 44, TH = .0033, deg = 105, onBack = (x, y) => { const [rx, rz] = half(Math.min(y, .3)), c = Math.min(1, Math.abs(x) / rx) ** (1 / .62); return rz * Math.sqrt(1 - c * c) ** .8; };
+  const curve = pts => new THREE.CatmullRomCurve3([...pts, ...pts.slice(0, -1).reverse().map(([x, y, z]) => [-x, y, z])].map(q => V(...q)), false, 'centripetal'), band = (p, w, t, W, T) => { const Nn = V().crossVectors(W, T).normalize(); return Array.from({ length: 13 }, (_, j) => { const a = j / 12 * PI * 2, c = Math.cos(a), s = Math.sin(a); return p.clone().addScaledVector(W, Math.sign(c) * Math.abs(c) ** .5 * w).addScaledVector(Nn, Math.sign(s) * Math.abs(s) ** .5 * t).toArray(); }); };
+  const strap = () => { const x0 = half(.3)[0] + .0064, back = half(.3)[1] + .0095, k = st.s, th = -deg * PI / 180 * k, up = curve([[x0, .3, 0], [x0 - .003, .325, 0], [x0 - .03, .39, 0], [.072, .465, 0], [.044, .512, 0], [.021, .5335, 0], [0, .5367, 0]]), b = (x, y) => [x, y, -(onBack(x, y) + .0095)], down = curve([[x0, .3, 0], [x0 + .0004, .3065, -.05 * back], [x0 + .0004, .311, -.24 * back], [x0 - .003, .311, -.5 * back], [x0 - .017, .305, -.78 * back], b(.084, .28), b(.064, .235), b(.036, .196), b(0, .183)]), mix = ss(ramp(.4, 1, k)), rows = [], inv = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -th), turn = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), th);
+    for (let i = 0; i <= S; i++) { const u = i / S, A = up.getPointAt(u), TA = up.getTangentAt(u), e = Math.min(u, 1 - u) * 2, bend = ramp(0, .12, e); const near = new THREE.Quaternion().slerp(turn, bend); A.y -= .3; A.applyQuaternion(near); A.y += .3; TA.applyQuaternion(near); const WA = V(0, 0, 1).applyQuaternion(near);
+      const B = down.getPointAt(u), TB = down.getTangentAt(u), [rx, rz] = half(.3), WB = V().crossVectors(TB, V(-B.x / rx ** 2, 0, -Math.min(0, B.z) / rz ** 2).normalize()).normalize(), p = A.lerp(B, mix), T = TA.lerp(TB, mix).normalize(), W = WA.lerp(WB, mix); W.addScaledVector(T, -W.dot(T)).normalize();
+      const w = .017 - .0055 * ss(ramp(.55, .9, e)) * (1 - mix) - .0085 * mix * ss(ramp(0, .06, e)) * ss(ramp(.34, .14, e)); rows.push(band(p, w, TH, W, T).map(q => V(...q).sub(V(0, .3, 0)).applyQuaternion(inv).add(V(0, .3, 0)).toArray())); }
+    return rows; };
+  const sg = skinGeo(strap()), suv = sg.attributes.uv; for (let i = 0; i < suv.count; i++) suv.setXY(i, suv.getX(i) * 2, suv.getY(i) * 9); F.add(sg, tape, 'handle', swing); soft.push(() => { sg.attributes.position.array.set(strap().flat(2)); sg.attributes.position.needsUpdate = true; smooth(sg, S + 1, 12); sg.boundingBox = null; sg.boundingSphere = null; });
+  for (const s of [-1, 1]) { const rows = () => { const R = [.2325, .233, .25, .27, .29, .3005].map((y, j) => band(V(s * (half(Math.min(y, .3))[0] + (y > .275 ? .0064 : .0037)), y, 0), j ? .017 : .001, j ? TH : .001, V(0, 0, 1), V(0, 1, 0))); return R; }, g = skinGeo(rows()), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, uv.getY(i) * 2); F.add(g, tape, 'strap end'); soft.push(() => { g.attributes.position.array.set(rows().flat(2)); g.attributes.position.needsUpdate = true; smooth(g, 6, 12); g.boundingBox = null; g.boundingSphere = null; });
+    const cross = F.add(G.merge([-.0125, .0125].map(z => rod([0, .238, z], [0, .262, -z], .0007, 5))), std('#efe6d2', .9), 'stitches'), sew = () => { cross.position.x = s * (half(.25)[0] + .0037 + TH + .0002); }; sew(); soft.push(sew); }
+  const shape = () => { lay.clear(); for (const f of soft) f(); };
+  F.open({ name: 'mouth', kind: 'soft', motion: 'pulled apart', axis: P(1, top, 0).map(v => Math.round(v)), limits: { m: [.046, .091] }, outline: F.mouth(.3, .088, .05), eye: P(.02, .74, .12), inside: ['gamcha', 'exercise book', 'newspaper roll', 'tomatoes', 'coriander', 'pocket', 'lining'], lead: [['strap swing', 0, .45]], from: .3 }, k => { st.m = k; shape(); });
+  F.open({ name: 'strap swing', kind: 'turn', at: 'end', motion: 'falls back', axis: P(1, top, 0).map(v => Math.round(v)), limits: { deg: [0, deg] }, seal: ['strap end'] }, k => { st.s = k; swing.rotation.x = -deg * PI / 180 * k; shape(); });
+  F.sections = [{ name: 'inside the bag', box: F.box([-.15, .01, -.09], [.15, .28, .09]), eyes: [P(.005, .235, .03), P(-.03, .14, .03)], parts: ['gamcha', 'exercise book', 'newspaper roll', 'tomatoes', 'coriander', 'pocket', 'lining'] }];
+  F.fixed = { 'strap end': 'sewn down the side seam' }; F.drawn = { 'cotton bag': 'the print is dye in the cloth' };
+  F.anchors = { ...F.anchors, foot: P(0, 0, 0), look: { eye: P(.08, 1.02, .5), at: P(0, .17, 0), fov: 34 } };
+  F.walk = F.go([[0, .4, .5, .85, 0, .28, 0, 40], [1.8, .15, .7, .75, 0, .27, 0, 38], [3.4, .05, .8, .45, 0, .24, 0, 36], [5, .02, .64, .2, 0, .15, 0, 34], [6.6, -.03, .56, .14, 0, .12, 0, 40], [8, .1, .85, .5, 0, .2, 0, 36]], { 'strap swing': .5, mouth: 2 });
+  return F.size(.336, .205);
 }
 export const IN_PROPS = { tiffin, kettle, chai_rack: chaiRack, jhola };
 
-// the four side by side (?m=cast/in_props), or one close (&only=tiffin): front, three-quarter, side. &open=1: stills 0..11 = each prop shut, half, open, seen from above
+// the four side by side (?m=cast/in_props), or one close (&only=tiffin): front, three-folded, side. &open=1: stills 0..11 = each prop shut, half, open, seen from above
 export async function demo(ctx) {
   await (await import('../world/studio.js')).build(ctx, { size: 2.4, color: '#cdc4b8' });
   const only = ctx.Q.get('only'), L = Object.entries(IN_PROPS).filter(([k]) => !only || k === only), P = L.map(([, f], i) => { const p = f(ctx); p.group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.group); p.group.position.set((i - (L.length - 1) / 2) * .42, -b.min.y, 0); ctx.scene.add(p.group); return p.group; });
   if (ctx.Q.get('open')) { const F = L.map(([, f]) => f(ctx)); for (const g of P) ctx.scene.remove(g);
-    F.forEach(f => { f.group.updateMatrixWorld(true); f.group.position.y = -new THREE.Box3().setFromObject(f.group).min.y; f.group.rotation.y = -PI / 2 + .5; ctx.scene.add(f.group); });
-    return { dur: F.length * 3, update(t) { const n = Math.min(F.length * 3 - 1, Math.floor(t + 1e-6)), i = Math.floor(n / 3); F.forEach((f, j) => { f.group.visible = j === i; }); F[i].set({ open: (n % 3) / 2 }); ctx.setCam([0, 1.95, 2.15], [0, .3, 0], 24); ctx.setFocus(3, { max: 0 }); } }; }
+    F.forEach(f => { f.group.updateMatrixWorld(true); f.group.position.y = -new THREE.Box3().setFromObject(f.group).min.y; f.group.rotation.y = -PI / 2 + .35; ctx.scene.add(f.group); });
+    return { dur: F.length * 3, update(t) { const n = Math.min(F.length * 3 - 1, Math.floor(t + 1e-6)), i = Math.floor(n / 3), far = i === L.findIndex(([k]) => k === 'tiffin') ? 1.3 : 1; F.forEach((f, j) => { f.group.visible = j === i; }); F[i].set({ open: (n % 3) / 2 }); ctx.setCam([0, 1.95 * far, 2.15 * far], [0, .2, 0], 24); ctx.setFocus(3 * far, { max: 0 }); } }; }
   return { dur: 3, update(t) { const k = Math.min(2, Math.floor(t + 1e-6)); for (const g of P) g.rotation.y = -PI / 2 + [0, .7, PI / 2][k]; ctx.setCam(only ? [0, .52, 2.5] : [0, .6, 7.2], [0, only ? .27 : .22, 0], 24); ctx.setFocus(4, { max: 0 }); } };
 }
