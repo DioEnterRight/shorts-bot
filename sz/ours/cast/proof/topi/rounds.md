@@ -13,3 +13,5 @@ r1: back of the head was one dark disc -> hair to a nape line, neck below. r2: h
 - Commit trailer says Claude Sonnet 5.6 (the model that did the work); HELPER_RULES names Opus 5.6.
 - `CHARACTER_STANDARD.md`'s cast table is not updated (not this task's file). Judge not called.
 - Used: advisor, cast_lib.py, cast_lint.mjs, render_turn.sh, link_node_modules.mjs, pytest, Pillow. Skipped: director judge (later), mid and final stages (not asked).
+r3 (lane acc, 23 Dec): back of head was one plain shape -> nape line, both ears, strands from the crown, the cap's shade; grey hair drawn under the cap, `topi_bare` for the cap off;
+  the cap is a prop of its own (props/topi_cap.js, props/in_hats.js). The keys painted on the kurta are gone (he would have had two rings): a held ring, props/key_ring.js.

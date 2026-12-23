@@ -14,9 +14,9 @@ import { COLLEGIAN } from './in_collegian.js';
 import { KURTI } from './in_kurti.js';
 import { UNCLE } from './in_uncle.js';
 import { CRICKET_KID } from './in_cricket.js';
-import { TOPI } from './in_topi.js';
-import { HIMACHALI } from './in_himachali.js';
-import { FARMER } from './in_farmer.js';
+import { TOPI, TOPI_BARE } from './in_topi.js';
+import { HIMACHALI, HIMACHALI_BARE } from './in_himachali.js';
+import { FARMER, FARMER_BARE } from './in_farmer.js';
 import { GHAGRA } from './in_ghagra.js';
 import { RIDER } from './in_rider.js';
 import { BANIAN_UNCLE } from './in_banian_uncle.js';
@@ -25,5 +25,7 @@ import { HOODIE_GIRL } from './in_hoodie_girl.js';
 export { exOf };
 export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE };
 export const CAST_OPEN = { cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA, rider: RIDER, banian_uncle: BANIAN_UNCLE, nightie_aunty: NIGHTIE_AUNTY, hoodie_girl: HOODIE_GIRL };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
+// other forms of the same person, one costume file each: the hat off (the hat itself is a hand prop, props/in_hats.js). Not characters of their own: no proof, no verdict.
+export const FORMS = { topi_bare: TOPI_BARE, himachali_bare: HIMACHALI_BARE, farmer_bare: FARMER_BARE };
 export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani'], work: ['police', 'chaiwala', 'auto_driver'], casual: ['collegian', 'kurti', 'uncle'] };
 export default CAST_IN;
