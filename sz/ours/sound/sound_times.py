@@ -20,6 +20,8 @@ import tempfile
 import time
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from pipeline import sound, sz_sound, sz_voice
@@ -48,6 +50,13 @@ def main() -> int:
         rows.append({"stage": stage, "seconds": round(seconds, 1), "film_s": round(length, 1), "per_45s": round(seconds * FILM / length, 1)})
         print(rows[-1], flush=True)
 
+    t = time.perf_counter()         # its own number: a first run downloads Whisper, a later one only loads it
+    try:
+        sz_voice.hear(np.zeros(sz_voice.SR, np.float32), a.lang)
+    except Exception as e:  # noqa: BLE001
+        skipped["Whisper"] = f"{type(e).__name__}: {str(e)[:200]}"
+    ready = round(time.perf_counter() - t, 1)
+    print("Whisper ready after", ready, "s", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         for name in a.engines.split(","):
             ep = Path(tmp) / name
@@ -96,7 +105,7 @@ def main() -> int:
             t = time.perf_counter()
             sound.master(sound.mix(ep / "audio" / "vo.wav", ev, "tense"))
             clock("daily film: mix and master", time.perf_counter() - t, length)
-    d = {"label": a.label, "cpu": cpu(), "cores": os.cpu_count(), "system": f"{platform.system()} {platform.release()}", "python": platform.python_version(), "processor_seconds_of_everything": round(time.process_time() - cpu0, 1), "rows": rows, "skipped": skipped}
+    d = {"label": a.label, "cpu": cpu(), "cores": os.cpu_count(), "system": f"{platform.system()} {platform.release()}", "python": platform.python_version(), "processor_seconds_of_everything": round(time.process_time() - cpu0, 1), "whisper_ready_s": ready, "rows": rows, "skipped": skipped}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(d, ensure_ascii=False, indent=1))
