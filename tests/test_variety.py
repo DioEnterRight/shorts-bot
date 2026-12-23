@@ -152,6 +152,8 @@ def test_the_form_of_a_sentence():
     assert variety.skeleton("The Sailor Who Never Swam") == variety.skeleton("The Baker Who Never Opened")
     assert variety.skeleton("Why 40 Locks Failed") == ["why", "#", "_"]
     assert variety.skeleton("एक मज़दूर म्यूज़ियम से निकल गया") == ["एक", "_", "से", "_", "गया"]
+    assert variety.skeleton("Woh Letter Jisne Tower Bech Diya") == variety.skeleton("Woh Beej Jisne Joota Band Kiya") != ["_"]      # Hindi titles are Roman Hinglish
+    assert variety.skeleton("Chor Ka Sandwich") == ["_", "ka", "_"] and variety.skeleton("The Man in the Mask") == ["the", "_", "in", "the", "_"]
 
 
 def test_a_retold_film_is_stopped_and_another_story_is_not():

@@ -330,6 +330,9 @@ SMALL = {"en": set("a an the in on of to at by for with from into and or but so 
                    "does did not no never only just his her its their he she it they you your my our we i as up out off over under after before until every all one".split()),
          "hi": set("का की के को से में पर ने और या तो भी ही है हैं था थी थे हो हुआ हुई गया गई गए कर करके एक यह वह ये वे इस उस इन उन जो जब तब कि क्या क्यों कैसे कौन कहाँ नहीं न मत सिर्फ़ हर "
                    "अपने अपना अपनी फिर लेकिन वाला वाली वाले तक साथ बिना".split())}
+SMALL["hinglish"] = set("ka ki ke ko se mein me par pe ne aur ya toh to bhi hi hai hain tha thi the ho hua hui hue gaya gayi gaye kar karke ek yeh ye woh wo wahi yahi is us in un jo jab tab kya kyun kyon kaise kaun kahan "
+                        "nahi nahin na mat sirf har apne apna apni phir lekin wala wali wale tak saath bina uska uski uske jiska jiski jiske".split())
+HINGLISH = SMALL["hinglish"] - SMALL["en"] - {"me", "hi", "ho", "na", "par", "pe", "us", "mat", "tab", "ya"}      # words that no English title has
 WORD = re.compile(r"[ऀ-ॿ]+|[A-Za-z]+(?:'[a-z]+)?|\d[\d,.]*")
 
 
@@ -337,19 +340,25 @@ def words(text: str) -> list[str]:
     return WORD.findall(str(text or ""))
 
 
+def small(text: str) -> set[str]:
+    """The small words of the text's language; Roman Hinglish (Hindi titles and descriptions) is known by its own particles."""
+    return SMALL["hinglish"] if any(w.lower() in HINGLISH for w in words(text)) else SMALL["en"] | SMALL["hi"]
+
+
 def skeleton(text: str) -> list[str]:
     """The form of a sentence: its small words stay, numbers become #, everything else _ ("The Baker Who Never Opened" -> the _ who never _)."""
-    out: list[str] = []
+    out, few = [], small(text)
     for w in words(text):
         lw = w.lower()
-        t = "#" if w[0].isdigit() else lw if lw in SMALL["en"] or w in SMALL["hi"] else "_"
+        t = "#" if w[0].isdigit() else lw if lw in few else "_"
         if t != "_" or not out or out[-1] != "_":
             out.append(t)
     return out
 
 
 def _content(text: str) -> list[str]:
-    return sorted({w.lower()[:6] for w in words(text) if not w[0].isdigit() and w.lower() not in SMALL["en"] and w not in SMALL["hi"]})
+    few = small(text)
+    return sorted({w.lower()[:6] for w in words(text) if not w[0].isdigit() and w.lower() not in few})
 
 
 def _line_of(v):
