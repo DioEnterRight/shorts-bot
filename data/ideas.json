@@ -4863,6 +4863,24 @@
       "video_id": "20261223-043427-en-why-cards-make-you-bid-more",
       "status": "produced",
       "created": "2026-12-23T07:00+05:30"
+    },
+    {
+      "canonical_en": "Why did German workers in 1923 get paid twice a day and run to the shops with wheelbarrows?",
+      "question": "Why did workers in 1923 sprint to the shops the moment they got paid?",
+      "hook": "In 1923, workers were handed their pay and told to run.",
+      "angle": "Follows one worker through a single day. Pay arrives at noon, prices jump by evening, and the wife waiting at the gate spends it before the price on the shop sign changes.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-070253-en-german-hyperinflation-1923-r",
+      "status": "produced",
+      "created": "2026-12-23T09:00+05:30"
     }
   ],
   "backlog": [
@@ -6254,43 +6272,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
-    },
-    {
-      "canonical_en": "Why did German workers in 1923 get paid twice a day and run to the shops with wheelbarrows?",
-      "title": "The Workers Who Ran With Their Wages",
-      "question": "Why did workers in 1923 sprint to the shops the moment they got paid?",
-      "hook": "In 1923, workers were handed their pay and told to run.",
-      "angle": "Follows one worker through a single day. Pay arrives at noon, prices jump by evening, and the wife waiting at the gate spends it before the price on the shop sign changes.",
-      "why_care": "It makes inflation feel real: money that spoils like fruit.",
-      "payoff": "His wages were worth less every hour, and the only thing that kept its value was the bread he had already eaten.",
-      "visual_moments": [
-        "A man carrying a wheelbarrow of banknotes through a crowd",
-        "A shop clerk repainting the price sign as a queue waits",
-        "Wads of notes burning in a stove, because that was cheaper than buying firewood"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "Money Mysteries",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "follow_the_money",
-        "structure": "what_if",
-        "hook": "result_first",
-        "tone": "cozy_clever",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: Weimar hyperinflation 1923, with twice-daily wages and prices changing within hours; documented, but exact anecdotes (like burning notes for fuel) are commonly cited and should be told as reported",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-23T07:00+05:30"
     },
     {
       "canonical_en": "Why do shopping cart sizes make people buy more, and why did stores make carts bigger?",
