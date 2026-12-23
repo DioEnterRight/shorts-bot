@@ -13,7 +13,7 @@ import { SHERWANI } from './in_sherwani.js';
 import { COLLEGIAN } from './in_collegian.js';
 import { KURTI } from './in_kurti.js';
 import { UNCLE } from './in_uncle.js';
-import { CRICKET_KID } from './in_cricket.js';
+import { CRICKET_KID, CRICKET_BATTER } from './in_cricket.js';
 import { TOPI } from './in_topi.js';
 import { HIMACHALI } from './in_himachali.js';
 import { FARMER } from './in_farmer.js';
@@ -21,5 +21,6 @@ import { GHAGRA } from './in_ghagra.js';
 export { exOf };
 export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE };
 export const CAST_OPEN = { cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
+export const FORMS = { cricket_batter: CRICKET_BATTER };   // a second form of a character above, for a film that puts the prop in the hands (cricket_kid with the bat off his back)
 export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani'], work: ['police', 'chaiwala', 'auto_driver'], casual: ['collegian', 'kurti', 'uncle'] };
 export default CAST_IN;
