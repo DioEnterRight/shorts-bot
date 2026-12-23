@@ -4935,6 +4935,24 @@
       "video_id": "20261223-132326-en-unspent-gift-card-balances",
       "status": "produced",
       "created": "2026-12-23T15:52+05:30"
+    },
+    {
+      "canonical_en": "How can a bank lend out money that depositors think is sitting in the vault (the goldsmith origin of fractional reserve banking)?",
+      "question": "How did banks start lending out money that was not theirs?",
+      "hook": "Your gold sat in his vault, and he lent it out anyway.",
+      "angle": "Imagine you're a 1600s goldsmith who notices customers rarely come back for their gold. It is told as a counter, a vault, receipts and a quiet decision.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-155500-en-the-goldsmith-who-lent-your",
+      "status": "produced",
+      "created": "2026-12-23T17:21+05:30"
     }
   ],
   "backlog": [
@@ -6250,43 +6268,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
-    },
-    {
-      "canonical_en": "How can a bank lend out money that depositors think is sitting in the vault (the goldsmith origin of fractional reserve banking)?",
-      "title": "The Goldsmith Who Lent Your Gold",
-      "question": "How did banks start lending out money that was not theirs?",
-      "hook": "Your gold sat in his vault, and he lent it out anyway.",
-      "angle": "Imagine you're a 1600s goldsmith who notices customers rarely come back for their gold. It is told as a counter, a vault, receipts and a quiet decision.",
-      "why_care": "It shows why banks work and why they sometimes break, with a story that needs no jargon.",
-      "payoff": "It works until everyone shows up on the same day.",
-      "visual_moments": [
-        "A goldsmith slipping gold bars out of a vault into a lender's hands",
-        "Paper receipts passing around town as money",
-        "A long line at the door on one bad morning"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Really Works",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "secret_rule",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen: the goldsmith-banker origin is a standard account, though historians debate details. Frame it as the traditional telling and verify before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-23T15:52+05:30"
     },
     {
       "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",

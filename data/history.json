@@ -9651,6 +9651,32 @@
       "yt_video_id": "fz3mEgLkETs",
       "yt_state": "posted",
       "published_at": "2026-12-23T17:13+05:30"
+    },
+    {
+      "id": "20261223-155500-en-the-goldsmith-who-lent-your",
+      "title": "The Goldsmith Who Lent Your Gold",
+      "topic": "The goldsmith who lent your gold",
+      "canonical_en": "How can a bank lend out money that depositors think is sitting in the vault (the goldsmith origin of fractional reserve banking)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "Your gold sat in his vault, and he lent it out anyway.",
+      "duration": 76.75,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "tag": "vid-20261223-155500-en-the-goldsmith-who-lent-your",
+      "status": "queued",
+      "created": "2026-12-23T17:21+05:30"
     }
   ],
   "version": 2,
