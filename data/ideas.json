@@ -5025,6 +5025,24 @@
       "video_id": "20261223-230940-en-the-first-digital-camera",
       "status": "produced",
       "created": "2026-12-24T00:28+05:30"
+    },
+    {
+      "canonical_en": "Before 1840 the person receiving a letter paid the postage, so why did the Penny Black make the sender pay?",
+      "question": "Why did people used to pay for the letters they received, and how did one tiny stamp end that?",
+      "hook": "For centuries, the person who got the letter paid for it.",
+      "angle": "A mechanism story about refused letters and secret codes on envelopes, rather than the usual 'first stamp' trivia.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-003023-en-why-recipients-paid-for-lett",
+      "status": "produced",
+      "created": "2026-12-24T03:28+05:30"
     }
   ],
   "backlog": [
@@ -6231,6 +6249,80 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
+    },
+    {
+      "canonical_en": "How the holiday 'gift exchange' pyramid works, and why the math always leaves most players with nothing.",
+      "title": "The Gift Exchange That Needed 15 Strangers",
+      "question": "Why does a 'buy one gift, get 36 back' exchange always collapse?",
+      "hook": "Buy one gift and get thirty-six back, if you believe the card.",
+      "angle": "A simple tree of doubling recruits shows the collapse in numbers a viewer can see; seasonal with the social-media 'Secret Santa' scams in the news.",
+      "why_care": "These chain posts show up every December.",
+      "payoff": "By round eight, the exchange would need more people than the planet has.",
+      "visual_moments": [
+        "A tree of stick-figures doubling each row",
+        "A wrapped gift stack that vanishes at the bottom row",
+        "A calendar with a crowd lining up past the horizon"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "explainer",
+      "series": "Math That Kills Cons",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "holiday scam coverage (BBB, PIRG, AARP: social-media 'Secret Santa' exchanges flagged as scams); the doubling arithmetic is pure math. Do not name any individual.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-24T03:28+05:30"
+    },
+    {
+      "canonical_en": "How did Santander UK accidentally pay out about £130 million on Christmas Day, and how do banks get a mistaken payment back?",
+      "title": "The Bank That Gave Away Christmas Money",
+      "question": "What happens when a bank pays thousands of strangers by mistake on Christmas Day?",
+      "hook": "One Christmas, a bank paid thousands of people money it owed nobody.",
+      "angle": "A seasonal true error told through one customer's phone screen, then the mechanism by which banks recall payments. Educational only, not legal advice.",
+      "why_care": "It shows what a bank balance really is, a promise that can be reversed.",
+      "payoff": "The surprise present was never a gift, only a loan that had not yet been called back.",
+      "visual_moments": [
+        "A phone screen showing a balance jumping",
+        "A crowd of tellers at the bank scrambling at a locked door",
+        "A giant ledger being rewound line by line"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "How One Typo Cost A Bank",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "the_experiment",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "marketrealist.com, interestingengineering.com, brobible.com (reports of a UK bank's Christmas Day error of roughly £130m / $175m). Confirm bank, year and amounts against a primary source before scripting; avoid naming any customers.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 7,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-24T03:28+05:30"
     }
   ]
 }
