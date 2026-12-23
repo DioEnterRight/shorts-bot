@@ -1567,6 +1567,12 @@
       "video_id": "tQC4HBBmzww",
       "local_id": "20261223-021002-en-free-coffee-as-a-loss-leader",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-23T01:55:31+00:00",
+      "video_id": "4AGL9nshKjU",
+      "local_id": "20261223-043427-en-why-cards-make-you-bid-more",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2533,6 +2539,10 @@
     {
       "ts": "2026-12-22T23:56:30+00:00",
       "local_id": "20261223-021002-en-free-coffee-as-a-loss-leader"
+    },
+    {
+      "ts": "2026-12-23T01:55:31+00:00",
+      "local_id": "20261223-043427-en-why-cards-make-you-bid-more"
     }
   ],
   "attempts": [
@@ -3740,6 +3750,11 @@
       "ts": "2026-12-22T23:56:30+00:00",
       "local_id": "20261223-021002-en-free-coffee-as-a-loss-leader",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-23T01:55:31+00:00",
+      "local_id": "20261223-043427-en-why-cards-make-you-bid-more",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4034,5 +4049,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-23T01:45:08+00:00"
+  "last_reconcile": "2026-12-23T01:55:31+00:00"
 }
