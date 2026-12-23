@@ -28,7 +28,7 @@ function bag(B) {
 }
 let seen = null;   // the body painter of this draw, for what lies in front of the head's layer (seen from behind)
 function riderCostume(B) {
-  const c = B.c, behind = B.K(PI) > .02;
+  const c = B.c, behind = B.K(PI) > .3;   // (from the side the box stays behind the body, also while the walk twists it)
   B.band(0, 1, C.j); B.band(0, .22, C.q); B.vline(0, 0, .22, .011, C.qd); B.vline(PI, 0, .22, .01, C.qd);                          // jacket over jeans
   for (const sg of [-1, 1]) B.curve([[sg * .45, .2], [sg * .7, .13], [sg * .95, .125]], .008, '#d9b469');
   B.band(.22, .29, C.jd); ribs(B, -3.1, 3.1, .22, .29, .1, .006, C.j); B.hline(.22, .012, OUT);                                     // elastic hem
@@ -56,7 +56,7 @@ function helmet(Hd) {
     c.restore(); c.restore();
     if (rear) return;
     c.save(); c.beginPath(); shell(); c.clip(); c.beginPath(); open(); c.lineWidth = lw * 1.1; c.strokeStyle = OUT; c.stroke(); c.restore();
-    for (const sg of [-1, 1]) { if (sg * fx > .5) continue; c.beginPath(); c.moveTo(ox + sg * ow * .96, -.5); c.quadraticCurveTo(ox + sg * ow * .7, -.92, ox + fx * .1, -.95); c.lineWidth = .1; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .045; c.strokeStyle = C.hl; c.stroke(); }
+    for (const sg of [-1, 1]) { const x0 = ox + sg * ow * .96; if (Math.abs(x0) > .92) continue; c.beginPath(); c.moveTo(x0, -.46); c.quadraticCurveTo(ox * .6 + sg * ow * .7, -.84, ox * .6, -.87); c.lineWidth = .1; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .04; c.strokeStyle = C.h; c.stroke(); }   // a strap ends at the chin: one that ran past it read as a headset
     const vx = fx * .7, vw = 1.04 * (1 - .3 * Math.abs(fx)), visor = () => { c.beginPath(); c.moveTo(vx - vw, .5); c.bezierCurveTo(vx - vw * .9, .98, vx - vw * .45, 1.14, vx, 1.14); c.bezierCurveTo(vx + vw * .45, 1.14, vx + vw * .9, .98, vx + vw, .5); c.bezierCurveTo(vx + vw * .5, .72, vx - vw * .5, .72, vx - vw, .5); c.closePath(); };
     visor(); c.lineWidth = lw * 1.1; c.strokeStyle = OUT; c.stroke(); c.fillStyle = C.v; c.fill(); c.beginPath(); c.moveTo(vx - vw * .62, .76); c.quadraticCurveTo(vx - vw * .4, .98, vx - vw * .06, 1.02); c.lineWidth = .08; c.strokeStyle = '#ffffff'; c.stroke();
     for (const sg of [-1, 1]) { if (Math.abs(vx + sg * vw) > 1.3) continue; c.beginPath(); c.arc(vx + sg * vw, .5, .11, 0, 7); c.fillStyle = C.hl; c.fill(); c.lineWidth = lw * .6; c.strokeStyle = OUT; c.stroke(); }

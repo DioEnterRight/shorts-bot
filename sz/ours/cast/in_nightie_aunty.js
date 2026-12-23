@@ -24,8 +24,7 @@ function nightieCostume(B) {
 const stud = c => { c.beginPath(); c.arc(0, 0, .07, 0, 7); c.lineWidth = .06; c.strokeStyle = OUT; c.stroke(); c.fillStyle = GOLD; c.fill(); };
 // the back of her head: hair swept up into the bun from a soft hair line, the neck showing under it
 function backHead(Hd) {
-  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, .2); c.bezierCurveTo(.82, .08, .7, -.28, .36, -.36); c.quadraticCurveTo(.14, -.42, 0, -.28); c.quadraticCurveTo(-.14, -.42, -.36, -.36); c.bezierCurveTo(-.7, -.28, -.82, .08, -1.2, .2); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
-    for (const [x, y, x1, y1] of [[-.12, -.4, -.16, -.62], [.1, -.4, .16, -.58]]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x1, y, x1 * 1.1, y1); c.lineWidth = .028; c.strokeStyle = C.h; c.stroke(); }   // two curls left out at the neck
+  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, .2); c.bezierCurveTo(.84, .06, .56, -.4, 0, -.42); c.bezierCurveTo(-.56, -.4, -.84, .06, -1.2, .2); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
     for (const [x0, y0, cx, cy] of [[-.86, .18, -.9, .55], [-.56, -.16, -.62, .3], [-.22, -.3, -.3, .12], [.16, -.3, .22, .1], [.52, -.18, .6, .3], [.85, .14, .9, .52]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x0 * .18, .62); c.lineWidth = .032; c.strokeStyle = C.hl; c.stroke(); }
     c.globalAlpha = 1; });
 }
