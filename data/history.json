@@ -9548,6 +9548,32 @@
       "yt_video_id": "yCMxqt-UgNM",
       "yt_state": "posted",
       "published_at": "2026-12-23T09:49+05:30"
+    },
+    {
+      "id": "20261223-090302-en-why-shopping-carts-got-bigge",
+      "title": "Why Shop Carts Got Bigger",
+      "topic": "Why shopping carts got bigger",
+      "canonical_en": "Why do shopping cart sizes make people buy more, and why did stores make carts bigger?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "Nobody wanted shopping carts, so a grocer paid people to push them.",
+      "duration": 52.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261223-090302-en-why-shopping-carts-got-bigge",
+      "status": "queued",
+      "created": "2026-12-23T11:22+05:30"
     }
   ],
   "version": 2,

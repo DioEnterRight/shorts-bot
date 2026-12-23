@@ -4881,6 +4881,24 @@
       "video_id": "20261223-070253-en-german-hyperinflation-1923-r",
       "status": "produced",
       "created": "2026-12-23T09:00+05:30"
+    },
+    {
+      "canonical_en": "Why do shopping cart sizes make people buy more, and why did stores make carts bigger?",
+      "question": "Why do shopping carts keep getting bigger?",
+      "hook": "The shopping cart was invented to make you buy more.",
+      "angle": "Starts with the 1937 Oklahoma grocer who invented the cart because shoppers' baskets got too heavy, and the customers who refused to use it until he hired people to push carts around. It then shows how the bigger cart works.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-090302-en-why-shopping-carts-got-bigge",
+      "status": "produced",
+      "created": "2026-12-23T11:22+05:30"
     }
   ],
   "backlog": [
@@ -6272,43 +6290,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
-    },
-    {
-      "canonical_en": "Why do shopping cart sizes make people buy more, and why did stores make carts bigger?",
-      "title": "Why Shop Carts Got Bigger",
-      "question": "Why do shopping carts keep getting bigger?",
-      "hook": "The shopping cart was invented to make you buy more.",
-      "angle": "Starts with the 1937 Oklahoma grocer who invented the cart because shoppers' baskets got too heavy, and the customers who refused to use it until he hired people to push carts around. It then shows how the bigger cart works.",
-      "why_care": "Every viewer has pushed a half-empty cart and felt that something was off.",
-      "payoff": "The cart didn't get bigger because you got hungrier.",
-      "visual_moments": [
-        "A shopper with a small basket facing a huge cart, with the same items looking lost inside",
-        "A grocer paying actors to push empty carts around his store",
-        "Carts growing in size across a time lapse"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Hidden Money",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "paradox_fact",
-        "tone": "cozy_clever",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: Sylvan Goldman's 1937 Oklahoma City cart story is well documented. Note that it closely resembles an earlier video about paid fake shoppers, so check against past episodes before using",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-23T07:00+05:30"
     }
   ]
 }
