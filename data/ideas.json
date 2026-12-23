@@ -4971,6 +4971,24 @@
       "video_id": "20261223-172320-en-free-shipping-thresholds",
       "status": "produced",
       "created": "2026-12-23T19:43+05:30"
+    },
+    {
+      "canonical_en": "The Veblen Effect and why expensive things sell better",
+      "question": "Why do some products sell more when the price goes up?",
+      "hook": "A luxury brand can sell more watches just by doubling the price.",
+      "angle": "Explains 'Veblen Goods,' where the high price itself is the feature because it signals status to others.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-194553-en-veblen-effect",
+      "status": "produced",
+      "created": "2026-12-23T21:26+05:30"
     }
   ],
   "backlog": [

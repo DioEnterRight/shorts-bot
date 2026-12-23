@@ -9710,6 +9710,32 @@
       "tag": "vid-20261223-172320-en-free-shipping-thresholds",
       "status": "queued",
       "created": "2026-12-23T19:43+05:30"
+    },
+    {
+      "id": "20261223-194553-en-veblen-effect",
+      "title": "Why High Prices Make You Buy",
+      "topic": "Veblen Effect",
+      "canonical_en": "The Veblen Effect and why expensive things sell better",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "myth_busting",
+      "hook_line": "A luxury watch sells more when it costs ten thousand dollars.",
+      "duration": 47.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "free",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261223-194553-en-veblen-effect",
+      "status": "queued",
+      "created": "2026-12-23T21:26+05:30"
     }
   ],
   "version": 2,
