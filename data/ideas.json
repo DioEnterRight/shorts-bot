@@ -4989,6 +4989,24 @@
       "video_id": "20261223-194553-en-veblen-effect",
       "status": "produced",
       "created": "2026-12-23T21:26+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
+      "question": "शादी के मेहमान ठंड में रात कैसे काटते हैं?",
+      "hook": "बिना एक भी शादी करवाए हर हफ़्ते ₹5,000 से ज़्यादा!",
+      "angle": "Wedding halls give guests thin blankets. One quilt rented per night is the paradox: the guests do not buy the thing, he rents it again every night.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261223-212825-hi-razai-rental-for-wedding-gue",
+      "status": "produced",
+      "created": "2026-12-23T23:01+05:30"
     }
   ],
   "backlog": [
@@ -5876,78 +5894,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
-      "title": "Razai Wala 🛏️",
-      "question": "शादी के मेहमान ठंड में रात कैसे काटते हैं?",
-      "hook": "बिना एक भी शादी करवाए हर हफ़्ते ₹5,000 से ज़्यादा!",
-      "angle": "Wedding halls give guests thin blankets. One quilt rented per night is the paradox: the guests do not buy the thing, he rents it again every night.",
-      "why_care": "Anyone who has shivered at a baraat in January knows this problem.",
-      "payoff": "30 रज़ाइयाँ, 800 रातें, और ₹19,000 जेब में।",
-      "visual_moments": [
-        "Baraatis shivering on hall mattresses",
-        "Stack of colourful quilts handed out from a tempo",
-        "Washing and folding line"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Kiraye Ka Dimaag",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 800,
-            "unit": "quilt-night",
-            "unit_price": 50,
-            "amount": 40000,
-            "seller": "hero",
-            "buyer": "wedding hosts and tent houses"
-          },
-          {
-            "kind": "cost",
-            "amount": 10500,
-            "why": "30 quilts at ₹350 each"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "washing"
-          },
-          {
-            "kind": "cost",
-            "amount": 4500,
-            "why": "tempo transport"
-          }
-        ],
-        "net": 19000,
-        "context": [
-          {
-            "amount": 350,
-            "why": "price paid per quilt"
-          }
-        ]
-      },
-      "research_basis": "evergreen; wedding season Jan–Feb (R3)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
     },
     {
       "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",

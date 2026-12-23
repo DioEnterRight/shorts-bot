@@ -9744,6 +9744,32 @@
       "tag": "vid-20261223-194553-en-veblen-effect",
       "status": "queued",
       "created": "2026-12-23T21:26+05:30"
+    },
+    {
+      "id": "20261223-212825-hi-razai-rental-for-wedding-gue",
+      "title": "Razai Wala: 30 razai se ₹19,000 🛏️",
+      "topic": "Razai rental for wedding guests",
+      "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने रज़ाइयों से 27 दिन में ₹19,000 कमा लिए!",
+      "duration": 63.13,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261223-212825-hi-razai-rental-for-wedding-gue",
+      "status": "queued",
+      "created": "2026-12-23T23:01+05:30"
     }
   ],
   "version": 2,
