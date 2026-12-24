@@ -128,10 +128,17 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes';
 
   // what stands on the benches behind the glass: tins, packets and jars in rows, a stepped show at the back, crates of fruit
-  const T = await K.stock(), show = new THREE.Group(); show.name = 'window display'; K.group.add(show);
-  for (const s of [-1, 1]) { const a = s < 0 ? -3.45 : .82, b = s < 0 ? -.82 : 3.45, m = (a + b) / 2;
-    K.put('window steps', S.oak, K.span(a + .02, b - .7, .738, .86, -.7, -.5, .004), K.span(a + .02, b - .7, .86, .98, -.7, -.6, .004));
-    show.add(T.shelf_row(['tins', 'packets', 'tins'], [a + .05, .98, -.605], [b - .72, .98, -.605], { depth: .09, height: .2, seed: 5 + s }), T.shelf_row(['tins', 'jars'], [a + .05, .86, -.505], [b - .72, .86, -.505], { depth: .09, height: .13, seed: 9 + s }));
-    for (const [x, z, f] of [[b - .4, -.47, s < 0 ? 'apple' : 'orange'], [m - .35, -.34, null]]) if (f) { const c = T.crate(.46, .22, .34, { fill: f }); c.position.set(x, .738, z); show.add(c); } }
+  const { mat: print, cell } = K.goods(), W = K.put, fruitM = c => M.memo('grocery fruit ' + c, () => new THREE.MeshStandardMaterial({ color: c, roughness: .42, envMapIntensity: .8 })), Q = rng(23);
+  const tin = (x, y, z, i, r = .05, h = .13) => { const a = new THREE.CylinderGeometry(r, r, h - .012, 14, 1, true).rotateY(PI + (Q() - .5) * .7).translate(x, y + h / 2, z); W('window display', print, cell(a, i)); for (const q of [0, 1]) W('window display', S.steel, G.lathe(q ? [[r, h - .008], [r + .0025, h - .002], [r - .004, h], [r - .006, h - .005], [0, h - .005]].reverse() : [[r, .008], [r + .0025, .002], [r - .004, 0]], 14).translate(x, y, z)); };
+  const box = (x, y, z, i, w, h) => { const g = K.block(w, h, .07, .003), p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; for (let k = 0; k < p.count; k++) Math.abs(n.getZ(k)) > .5 ? u.setXY(k, p.getX(k) / w * Math.sign(n.getZ(k)) + .5, p.getY(k) / h + .5) : u.setXY(k, .02, .02); W('window display', print, cell(g.rotateY((Q() - .5) * .12).translate(x, y + h / 2, z), i)); };
+  for (const s of [-1, 1]) { const a = s < 0 ? -3.45 : .82, b = s < 0 ? -.82 : 3.45, e = b - .72;
+    W('window steps', S.oak, K.span(a + .02, b - .7, .738, .86, -.7, -.5, .004), K.span(a + .02, b - .7, .86, .98, -.7, -.6, .004));
+    for (let x = a + .1, i = 8 + s; x < e - .06; i++) { const n = 2 + Math.floor(Q() * 3), w = .11 + Q() * .04, h = .2 + Q() * .08, c = 8 + i * 5 % 8; for (let j = 0; j < n && x < e - .05; j++, x += w + .008) box(x, .98, -.65, c, w, h); x += .035; }
+    for (let x = a + .1, i = 3 - s; x < e - .05; i++) { const n = 3 + Math.floor(Q() * 3), c = i * 3 % 8; for (let j = 0; j < n && x < e - .04; j++, x += .108) { tin(x, .86, -.55, c); if (j < n - 1 && Q() < .55) tin(x + .054, .991, -.55, c); } x += .03; }
+    for (let x = a + .12, i = 0; x < e - .1; i++) { const c = (i * 3 + 5 + s) % 8; for (let l = 0; l < 3; l++) for (let j = 0; j < 3 - l; j++) tin(x + (j + l * .5) * .106, .738 + l * .131, -.36, c); x += .52; }
+    // a slatted box of fruit at the door's side
+    const cx = b - .36, cz = -.44, crateM = S.pine_raw; for (const q of [-1, 1]) for (const y of [.745, .835]) W('window crates', crateM, K.span(cx - .25, cx + .25, y, y + .08, cz + q * .17 - .006, cz + q * .17 + .006, .003), K.span(cx + q * .25 - .006, cx + q * .25 + .006, y, y + .08, cz - .165, cz + .165, .003));
+    const fm = fruitM(s < 0 ? '#5f7f34' : '#b5622a'); for (let l = 0; l < 2; l++) for (let i = 0; i < 6 - l; i++) for (let j = 0; j < 4 - l; j++) W('window fruit', fm, new THREE.SphereGeometry(.043, 10, 7).scale(1, .92, 1).translate(cx - .2 + (i + l * .5) * .08, .87 + l * .055 + Q() * .008, cz - .122 + (j + l * .5) * .081)); }
+  fixed['window crates'] = fixed['window fruit'] = 'goods laid out for show';
   fixed['brick walls'] = 'laid brick'; fixed['window steps'] = 'shelves screwed to the window bench'; fixed['window display'] = 'goods stacked for show'; fixed['front wall lining'] = 'plaster';
 }
