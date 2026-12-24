@@ -150,9 +150,10 @@ def episode(entries: list[dict]) -> Path:
 SMOKE = {   # what is planted -> (the tool, its verdict line, the words the log must hold; big = the fixture that many times as big: the rail is for vehicles, a small thing at rail-head height floats over the sleepers)
     "clean walk": ("walk", {}, "WALKCHECK: pass", ""), "shut": ("walk", {"plant": "shut"}, "WALKCHECK: FAIL", "FAIL works"),
     "clean film": ("stage", {}, "STAGECHECK: pass", ""), "drift": ("stage", {"bad": "drift"}, "STAGECHECK: FAIL", "FAIL self-moving"),
-    "late": ("stage", {"bad": "late"}, "STAGECHECK: FAIL", "FAIL self-moving"), "slip": ("stage", {"bad": "slip"}, "", "the model itself moves"),
-    "clean big": ("stage", {"big": 8, "set": "street", "at": [6, 0, 3]}, "STAGECHECK: pass", ""), "big drift": ("stage", {"big": 8, "bad": "drift", "set": "street", "at": [6, 0, 3]}, "", "the model itself moves"),
-    "hangs": ("stage", {"at": [2.7, 1.0, 1.08]}, "", "the model hangs"),
+    "late": ("stage", {"bad": "late"}, "", "it moves outside its time"), "slip": ("stage", {"bad": "slip"}, "", "the model itself moves"),
+    "clean big": ("stage", {"big": 8, "set": "street", "at": [6, 0, 3]}, "STAGECHECK: pass", ""), "big late": ("stage", {"big": 8, "bad": "late", "set": "street", "at": [6, 0, 3]}, "", "it moves outside its time"),
+    "big drift": ("stage", {"big": 8, "bad": "drift", "set": "street", "at": [6, 0, 3]}, "", "the model itself moves"),
+    "on a plate": ("stage", {"at": [2.7, 0.74, 1.08]}, "", "the model is sunk"), "hangs": ("stage", {"at": [2.7, 1.0, 1.08]}, "", "the model hangs"),
     "through the wall": ("stage", {"at": [2.7, 0.74, 1.25]}, "", "the camera touches the set"), "unregistered": ("stage", {"part": "nobody"}, "", "is not registered"),
     "clean rail": ("stage", {"big": 8, "set": "rail", "at": [270, 0, 0]}, "STAGECHECK: pass", ""), "clean meadow": ("stage", {"set": "meadow", "at": [300, 0, 70]}, "STAGECHECK: pass", ""),
     "clean street": ("stage", {"set": "street", "at": [6, 0, 3]}, "STAGECHECK: pass", "")}

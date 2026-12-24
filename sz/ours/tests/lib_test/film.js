@@ -4,7 +4,7 @@
 //   { set: '<a file of sets/ here>', at: [x, y, z] (the set's own frame; y = height of what it stands on over the ground there), yaw: degrees,
 //     state?: { … } (one call of the model's set(): its lamps), fill?: [inside, outside] (a soft light without glint or shadow, for the sides away from the sun) }
 // ?bad=shut: nothing opens (tools/walkcheck.mjs --plant shut and the director see that, stagecheck.mjs does not).
-// ?bad=drift: the model creeps away while nothing works, ?bad=late: every part works 1.5 s after its declared time: stagecheck must fail both with 'self-moving'.
+// ?bad=drift: the model creeps away while nothing works, ?bad=late: every part works 1.5 s after its declared time: stagecheck must fail the first with 'self-moving', the film itself reports the second.
 // ?bad=slip: the model creeps away while a part works, where stagecheck is told to look away: the film itself reports it (a page error), as it does for a drifting model over 3 m.
 // ?place=1 (tools/model_lib.py door asks for it): is the place itself right? The camera keeps clear of the set, the model stands on something and nothing of the set stands in it.
 //   A fault is a page error, so stagecheck fails. The checks of the model alone (opencheck, walkcheck) cannot see that. Instanced things (grass, leaves) are not measured.
@@ -38,9 +38,14 @@ export async function build(ctx) {
   const free = !g.name ? [] : works.flatMap(o => [`^${me}$`, `^${esc(o.part)} \\(in ${me}\\)$`].map(n => ({ match: new RegExp(n), t0: K.starts[o.name], t1: K.starts[o.name] + K.len, why: `the full-model test works '${o.name}' by itself` })));
   const p0 = g.position.clone(), q0 = g.quaternion.clone(); let told = false;
   const creep = t => bad === 'drift' ? Math.max(0, t - 2.5) : bad === 'slip' && works.length ? Math.max(0, Math.min(K.len, t - K.starts[works[0].name])) : 0;
+  // Nor does stagecheck follow a part named like a mechanism (door, lid, wheel) or see one move in a model that big: outside its time every part of `opens` must stand exactly shut or exactly
+  // open, as the walk says. A part that another opening moves too (a coupled one) and a soft one that changes only its shape are not measured.
+  const parts = (model.opens || []).map(o => ({ o, p: g.getObjectByName(o.part), by: new Set() })).filter(e => e.p), pose = p => [p.position.clone(), p.quaternion.clone()], same = (a, b) => a[0].distanceTo(b[0]) < .001 && a[1].angleTo(b[1]) < .004;
+  for (const e of parts) { e.o.set(0); const was = parts.map(q => pose(q.p)); e.at = [pose(e.p)]; e.o.set(1); e.at.push(pose(e.p)); parts.forEach((q, i) => { if (q.p !== e.p && !same(pose(q.p), was[i])) q.by.add(e); }); e.o.set(0); }
+  const timed = t => { if (told) return; const k = K.k(t); for (const e of parts) { const v = k[e.o.name]; if (e.by.size || (v > 0 && v < 1) || same(pose(e.p), e.at[v])) continue; told = true; console.error(`lib_test: '${e.o.part}' is not where the walk has it at ${t.toFixed(2)} s: it moves outside its time`); return; } };
   const stands = t => { if (told || !(size > 3 || free.some(e => t >= e.t0 - .1 && t <= e.t1 + .1)) || (g.position.distanceTo(p0) < .001 && g.quaternion.angleTo(q0) < .001)) return; told = true; console.error(`lib_test: the model itself moves at ${t.toFixed(2)} s`); };
   return { dur: K.dur, camAt, cuts, noDof: [], model, staging: { establish: 1, free }, subjects: () => [],
-    update(ts, tc) { if (bad === 'drift' || bad === 'slip') g.position.x = p0.x + .3 * creep(tc); const c = camAt(ts); place(ctx, c); S.update?.(tc); if (bad !== 'shut') K.apply(bad === 'late' ? tc - 1.5 : tc); stands(tc); fill.intensity = fi + (fo - fi) * away(ts);
+    update(ts, tc) { if (bad === 'drift' || bad === 'slip') g.position.x = p0.x + .3 * creep(tc); const c = camAt(ts); place(ctx, c); S.update?.(tc); if (bad !== 'shut') K.apply(bad === 'late' ? tc - 1.5 : tc); stands(tc); if (bad !== 'shut') timed(tc); fill.intensity = fi + (fo - fi) * away(ts);
       ctx.setFocus(Math.max(small ? .2 : .4, V(c[0], c[1], c[2]).distanceTo(V(c[3], c[4], c[5]))), { max: small ? 1.4 : 1.2 }); } };
 }
 
@@ -60,9 +65,9 @@ async function placed(ctx, { g, box, small, S, f, K, camAt }) {
   path.forEach(([t, p, leg], i) => { let h = null; if (i && path[i - 1][2] === leg) { const d = p.clone().sub(path[i - 1][1]), l = d.length(); if (l > 1e-5) h = hit(path[i - 1][1], d.normalize(), l); }
     for (const d of ball) h ||= hit(p, d, NEAR); if (h) near.push(`${t.toFixed(2)} s ${name(h)}`); else if (S.ground && p.y < S.ground(p.x, p.z) + NEAR) near.push(`${t.toFixed(2)} s under the ground`); });
   if (near.length) out.push(`the camera touches the set at ${near.length} moments: ${near.slice(0, 5).join('; ')}`);
-  // the model: on something (its highest support is within 3 cm of its lowest point), and nothing of the set inside it
+  // the model: on something (its highest support is within 3 cm of its lowest point; a small one indoors 1 cm: a plate on the table is no support), and nothing of the set inside it
   if (!S.byOrigin && !(f.at[1] < 0)) { const y = box.min.y + .15, d = []; for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const h = hit(V(box.min.x + (box.max.x - box.min.x) * i / 10, y, box.min.z + (box.max.z - box.min.z) * j / 10), V(0, -1, 0), 2); if (h) d.push(h.distance - .15); }
-    const gap = d.length ? Math.min(...d) : 9; if (Math.abs(gap) > .03) out.push(gap > 0 ? `the model hangs ${gap === 9 ? 'over nothing' : (gap * 100).toFixed(0) + ' cm over what is below it'}` : `the model is sunk ${(-gap * 100).toFixed(0)} cm into what is below it`); }
+    const gap = d.length ? Math.min(...d) : 9; if (Math.abs(gap) > (small && !S.ground ? .01 : .03)) out.push(gap > 0 ? `the model hangs ${gap === 9 ? 'over nothing' : (gap * 100).toFixed(0) + ' cm over what is below it'}` : `the model is sunk ${(-gap * 100).toFixed(0)} cm into what is below it`); }
   const mid = box.getCenter(V(0, 0, 0)), v = V(0, 0, 0), in_ = {}; g.traverse(m => { const P = m.isMesh && !m.isInstancedMesh && m.geometry?.attributes?.position; if (!P) return; for (let i = 0, n = Math.max(1, Math.floor(P.count / 12)); i < P.count; i += n) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); const d = v.clone().sub(mid), l = d.length() - .06; if (l <= 0) continue; const h = hit(mid, d.normalize(), l); if (h && h.point.y > box.min.y + .05) in_[name(h)] = (in_[name(h)] || 0) + 1; } });
   const most = Object.entries(in_).sort((a, b) => b[1] - a[1])[0]; if (most && most[1] > 2) out.push(`${most[0]} stands inside the model`);
   for (const [a, s] of side) a.side = s; return out;
