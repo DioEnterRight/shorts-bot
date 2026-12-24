@@ -258,6 +258,15 @@ def _finish(ob, uv, longest):
         tx = np.where((ax == 0)[:, None], c[:, [2, 1]], np.where((ax == 1)[:, None], c[:, [0, 2]], c[:, [0, 1]]))
         if uv != "box":
             tx = (tx[:, ::-1] if len(uv) > 3 and uv[3] else tx) + np.array(uv[1:3])
+    elif isinstance(uv, tuple) and uv[0] == "grain":   # ("grain", du, dv, axis): a board: v (the way the grain runs in lib/aged.js) goes along its longest side, or along `axis` (0, 1, 2) on the faces that have it
+        dim, ax, c = np.array(ob.dimensions), np.abs(fn).argmax(1), co[vi]
+        if len(uv) > 3 and uv[3] is not None:
+            dim[uv[3]] = 1e9
+        tx = np.zeros((len(c), 2), np.float32)
+        for q in range(3):
+            a, b = sorted((k for k in range(3) if k != q), key=lambda k: dim[k])
+            tx[ax == q] = c[ax == q][:, [a, b]]
+        tx += np.array(uv[1:3], np.float32)
     elif isinstance(uv, tuple):   # ("plane", axis, from, to, axis, from, to): 0..1 over a flat ornament or a printed face; from > to mirrors it
         c = co[vi]
         a, a0, a1, b, b0, b1 = uv[1:]

@@ -105,26 +105,26 @@ def card(w, h, t, at, node, mat):
 
 
 rng = np.random.default_rng(11)
-grain = lambda turned=False: ("box", float(rng.uniform(0, 3)), float(rng.uniform(0, 3)), turned)   # every board its own piece of timber
+grain = lambda axis=None: ("grain", float(rng.uniform(0, 3)), float(rng.uniform(0, 3)), axis)   # every board its own piece of timber
 
 # ── the drawer case: standing planks on three sides, a lining behind them, a framed mouth ──
 BW, BD, BH = .23, .215, .1
-with S.part(name="case planks", longest=.08):
+with S.part(name="case planks", longest=.11):
     n = 4
     for s in (-1, 1):
         for i in range(n):
             L = (2 * BD - .018) / n
-            S.box(.017, BH - .0015 * (i % 2), L - .0014, (s * (BW - .0085 - .0004 * ((i * 7) % 3)), BH / 2, -BD + L * (i + .5)), mat="walnut", bevel=.0028, seg=2, uv=grain())
+            S.box(.017, BH - .0015 * (i % 2), L - .0014, (s * (BW - .0085 - .0004 * ((i * 7) % 3)), BH / 2, -BD + L * (i + .5)), mat="walnut", bevel=.0028, seg=2, uv=grain(1))
     for i in range(n):
         L = (2 * BW - .034) / n
-        S.box(L - .0014, BH - .001 * (i % 2), .017, (-BW + .017 + L * (i + .5), BH / 2, -BD + .0085 + .0004 * (i % 3)), mat="walnut", bevel=.0028, seg=2, uv=grain())
+        S.box(L - .0014, BH - .001 * (i % 2), .017, (-BW + .017 + L * (i + .5), BH / 2, -BD + .0085 + .0004 * (i % 3)), mat="walnut", bevel=.0028, seg=2, uv=grain(1))
     for s in (-1, 1):
-        S.box(.0355, BH, .018, (s * (BW - .01775), BH / 2, BD - .009), mat="walnut", bevel=.0028, seg=2, uv=grain())
-    S.box(.392, .0135, .018, (0, BH - .00675, BD - .0095), mat="walnut", bevel=.0022, uv=grain(True))
-    S.box(.392, .0165, .018, (0, .00825, BD - .0095), mat="walnut", bevel=.0022, uv=grain(True))
+        S.box(.0355, BH, .018, (s * (BW - .01775), BH / 2, BD - .009), mat="walnut", bevel=.0028, seg=2, uv=grain(1))
+    S.box(.392, .0135, .018, (0, BH - .00675, BD - .0095), mat="walnut", bevel=.0022, uv=grain())
+    S.box(.392, .0165, .018, (0, .00825, BD - .0095), mat="walnut", bevel=.0022, uv=grain())
 with S.part(name="case lining", longest=.14):
-    S.box(.426, .012, .396, (0, .0062, -.002), mat="oak_dark", bevel=.001, seg=1, uv=grain(True))
-    S.box(.426, .009, .396, (0, .0925, -.002), mat="oak_dark", bevel=.001, seg=1, uv=grain(True))
+    S.box(.426, .012, .396, (0, .0062, -.002), mat="oak_dark", bevel=.001, seg=1, uv=grain())
+    S.box(.426, .009, .396, (0, .0925, -.002), mat="oak_dark", bevel=.001, seg=1, uv=grain())
     for s in (-1, 1):
         S.box(.007, .078, .396, (s * .2095, .05, -.002), mat="oak_dark", bevel=.001, seg=1, uv=grain())
         S.box(.012, .006, .37, (s * .199, .0155, -.005), mat="oak_dark", bevel=.001, seg=1, uv=grain())
@@ -134,9 +134,10 @@ S.box(.44, .006, .41, (0, .003, 0), mat="walnut", bevel=.001, seg=1, uv=grain())
 # ── the drawer: a panelled front with a brass cup pull, a tray with five lanes, bowls for coins, notes under spring clips ──
 D = S.node("register drawer", (0, .051, .215), alone=True)
 with S.part(name="drawer front", longest=.1):
-    S.box(.3885, .0665, .017, (0, .0512, .2065), D, "walnut", .0026, uv=grain(True))
+    S.box(.3885, .0665, .017, (0, .0512, .2065), D, "walnut", .0026, uv=grain())
+    S.box(.3985, .0765, .0045, (0, .0512, .2174), D, "walnut", .0018, seg=2, uv=grain())   # the lip that covers the joint
     f = [(-.18, -.0245), (.18, -.0245), (.18, .0245), (-.18, .0245)]
-    S.plate(f, [[(x * .966, y * .76) for x, y in f]], .0032, (0, .0512, .2148), D, "walnut", .0014, uv=grain(True))
+    S.plate(f, [[(x * .966, y * .76) for x, y in f]], .0032, (0, .0512, .2194), D, "walnut", .0014, uv=grain())
 with S.part(name="drawer pull"):
     prof = [(.0, .0), (.0325, 0), (.0325, .003), (.029, .011), (.021, .0175), (.010, .0205), (0, .021)]
     # half a turned cup, its mouth downwards
@@ -154,10 +155,10 @@ with S.part(name="drawer pull"):
     bm.faces.new([*[r[-1] for r in rings[-1:]], *rings[-1][:-1][::-1], *inner[-1]])
     for i in range(20):
         bm.faces.new([rings[0][i + 1], rings[0][i], inner[0][i], inner[0][i + 1]])
-    S._add(S._from_bm(bm), D, "brass", at=(0, .046, .2149))
+    S._add(S._from_bm(bm), D, "brass", at=(0, .046, .2195))
     for s in (-1, 1):
-        S.box(.012, .011, .0018, (s * .0365, .049, .2157), D, "brass", .0006)
-        S.screw((s * .038, .049, .2164), .0028, D, "brass", turn=25 + 60 * s)
+        S.box(.012, .011, .0018, (s * .0365, .049, .2203), D, "brass", .0006)
+        S.screw((s * .038, .049, .221), .0028, D, "brass", turn=25 + 60 * s)
 DI = .1905
 with S.part(name="drawer box", longest=.12):
     S.box(2 * DI, .005, .355, (0, .0235, .0215), D, "oak_dark", .001, uv=grain())
@@ -181,12 +182,12 @@ with S.part(name="coins"):
     for i, x in enumerate(lane):
         m, r, t = COIN[i]
         C = lambda px, py, pz, tx, tz: S.lathe([(0, .2 * t), (.8 * r, .2 * t), (.87 * r, .5 * t), (r, .4 * t), (r, -.4 * t), (.87 * r, -.5 * t), (0, -.3 * t)], (px, py, pz), D, m, seg=14, rot=[("X", tx), ("Z", tz)])
-        for k in range(7 if i < 3 else 5):
+        for k in range(6 if i < 2 else 4):
             a, q = rng.uniform(0, 6.28), rng.uniform(0, .024 - r * .9) if r < .02 else 0
             C(x + q * math.cos(a), .0312 + t * .95 * k * .8, .1345 + q * math.sin(a), rng.uniform(-13, 13), rng.uniform(-13, 13))
 with S.part(name="notes"):
     for i, x in enumerate(lane):
-        for k in range(4 + i % 2):
+        for k in range(3 + i % 2):
             w, l, y = .0315, .078, .0265 + .0009 * k
             a = rng.uniform(-1.1, 1.1) * RAD
             dx, dz = rng.uniform(-.0008, .0008), rng.uniform(-.0025, .0025)
@@ -263,7 +264,7 @@ RO = (.238, -.092)   # y, z of its middle
 for s in (-1, 1):
     with S.part(name="rosette", longest=.05):
         bm = bmesh.new()
-        nr, na, R0 = 11, 72, .0355
+        nr, na, R0 = 10, 64, .0355
         rings = []
         for j in range(nr + 1):
             q = j / nr
@@ -320,12 +321,12 @@ for r in range(4):
         i, x = r * 5 + q, -.124 + q * .062
         z, y = on(LE + .052 + r * .0505)
         with S.part(name="stem collars"):
-            S.lathe([(.0056, 0), (.0056, .0026), (.0068, .0036), (.0092, .0024), (.0104, -.0002)], (x, y, z), "", "brass", "Y", 18, rot=[("X", TILT)])
+            S.lathe([(.0056, 0), (.0056, .0026), (.0068, .0036), (.0092, .0024), (.0104, -.0002)], (x, y, z), "", "brass", "Y", 15, rot=[("X", TILT)])
             S.lathe([(.0058, .0006), (0, .0006)], (x, y, z), "", "slot", "Y", 12, rot=[("X", TILT)])
         K = S.node(f"register key {i + 1}", (x, y, z))
         rot = [("X", TILT)]
         S.lathe([(.0042, -.008), (.0042, .0115), (.0072, .0128), (.0078, .0146), (.0066, .0162), (.0043, .0182), (.0044, .0238), (.0068, .0268), (.0082, .0292)], (x, y, z), K, "brass", "Y", 14, rot=rot)
-        S.lathe([(0, .0288), (.0082, .0288), (.0132, .0304), (.016, .0335), (HR + .0002, .0388), (HR - .0011, .0405), (HR - .0024, .04), (HR - .0028, .0376)], (x, y, z), K, "nickel", "Y", 22, rot=rot)
+        S.lathe([(0, .0288), (.0082, .0288), (.0132, .0304), (.016, .0335), (HR + .0002, .0388), (HR - .0011, .0405), (HR - .0024, .04), (HR - .0028, .0376)], (x, y, z), K, "nickel", "Y", 20, rot=rot)
         S.lathe([(HR - .0027, .0379), (HR - .0034, .0395), (.0076, .0411), (0, .0417)], (x, y, z), K, "glass", "Y", 18, rot=rot)
         # the printed disc: +u to the clerk's right, +v up the slope
         c, u, v = S.Vector((x, *(on(LE + .052 + r * .0505, .0378)[::-1]))), S.Vector((1, 0, 0)), S.Vector((0, -sd[1], -sd[0]))
@@ -357,10 +358,10 @@ CY, CZ = .345, -.012
 with S.part(name="boss"):
     S.lathe([(0, -.001), (.026, -.001), (.0265, .002), (.024, .0045), (.0205, .0055), (.0185, .009), (.0165, .0105), (0, .0105)], (W, CY, CZ), "", "brass", "X", 40)
 K = S.node("register crank", (W + .0105, CY, CZ))
-S.lathe([(0, -.002), (.0125, -.002), (.0138, .002), (.0145, .006), (.0145, .017), (.0132, .0195), (.0085, .0215), (.0055, .0245), (0, .0253)], (W + .0105, CY, CZ), K, "nickel", "X", 32)
+S.lathe([(0, -.002), (.0125, -.002), (.0138, .002), (.0145, .006), (.0145, .017), (.0132, .0195), (.0085, .0215), (.0055, .0245), (0, .0253)], (W + .0105, CY, CZ), K, "nickel", "X", 26)
 S.tube([(W + .0205, CY - .004, CZ), (W + .0207, CY - .03, CZ + .001), (W + .0225, CY - .062, CZ + .003), (W + .0265, CY - .088, CZ + .004), (W + .0275, CY - .104, CZ + .004)], [.0088, .0072, .0058, .0066, .009], K, "nickel", 16)
 S.lathe([(0, -.0095), (.0088, -.0085), (.0102, -.005), (.0102, .005), (.0082, .008), (0, .0085)], (W + .0275, CY - .104, CZ + .004), K, "nickel", "X", 26)
-S.lathe([(0, 0), (.0072, 0), (.0088, .002), (.0088, .005), (.0066, .0075), (.0078, .016), (.0112, .03), (.0124, .043), (.0112, .055), (.0066, .0625), (.0036, .064), (0, .064)], (W + .035, CY - .104, CZ + .004), K, "walnut", "X", 30)
+S.lathe([(0, 0), (.0072, 0), (.0088, .002), (.0088, .005), (.0066, .0075), (.0078, .016), (.0112, .03), (.0124, .043), (.0112, .055), (.0066, .0625), (.0036, .064), (0, .064)], (W + .035, CY - .104, CZ + .004), K, "walnut", "X", 22)
 S.lathe([(0, 0), (.0052, 0), (.0048, .0022), (.0022, .0036), (0, .0038)], (W + .0988, CY - .104, CZ + .004), K, "nickel", "X", 20)
 z, y = C0 + sd * .05 + nm * -.0016
 LX = .15
@@ -372,4 +373,4 @@ S.cyl(.0021, .02, (LX, y + nm[1] * .012, z + nm[0] * .012), L, "nickel", "Y", 14
 bow = [(.0088 * math.cos(a) * (1 + .12 * math.cos(2 * a)), .0078 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
 S.plate(bow, [[(p * .56, q * .56) for p, q in bow]], .0026, (LX, y + nm[1] * .0288 - nm[0] * -.0013 * 0, z + nm[0] * .0288), L, "nickel", .0007, rot=[("X", TILT - 90), ("X", 90)])
 
-S.write(OUT / "cash_register_mesh.js", longest=.055, reach=.045)
+S.write(OUT / "cash_register_mesh.js", longest=.06, reach=.045)
