@@ -14,6 +14,7 @@ export async function surfaces(ctx) {
     marble: m('#d9d5cd', .22), enamel_white: M.paint('#e9e6de', { deep: 1 }), enamel_black: M.paint('#141416', { deep: 1 }), celluloid: m('#e2d6b8', .3), rubber: m('#1d1c1c', .85), leather: m('#6a4229', .55), cotton: ML.cloth({ col: '#d8d0c0' }),
     kraft: m('#a98b66', .9), paper: m('#e6dfd0', .92), brick: ML.brick(), plaster: ML.plaster(), pressed_tin: m('#d8d3c8', .5), lino_check: m('#8a8578', .4), concrete: ML.concrete(), stone: ML.granite(), tar: ML.asphalt(),
     glass: glass('#cfe3e6', .14), glass_old: glass('#c6d6cc', .2), slot: m('#0b0a0a', .95, 0, .2), notes: m('#8f9a80', .9),
+    tile_floor: m('#4a5a50', .3), asphalt_wet: ML.asphalt({ col: '#4a4b50' }), pavement: ML.paving_tiles(), foliage: m('#4f6b3c', .7), clay: m('#a5684a', .85),
   };
   S.paint = (hex, { gloss = .6 } = {}) => M.paint(hex, { deep: .85, rough: .7 - gloss * .5, coat: gloss });
   S.paint_wood = (hex, { wear = .3 } = {}) => M.wood({ col: '#a98a63', painted: 1 - wear * .5, paintCol: hex, boards: 2, gap: .002, tile: 1.2 });
