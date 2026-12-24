@@ -13,7 +13,7 @@ const pup = [['lib', 'esm', 'puppeteer', 'puppeteer-core.js'], ['lib', 'puppetee
 const chrome = [process.env.CHROME_PATH, ...[process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean).map(b => path.join(b, 'Google', 'Chrome', 'Application', 'chrome.exe')), '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find(existsSync);
 const page = '<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script><script type="module">import * as S from "/scenes.js"; window.S = S;</script>';
 const server = http.createServer(async (q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (u === '/') { r.writeHead(200, { 'Content-Type': 'text/html' }); return r.end(page); }
-  try { const f = u === '/scenes.js' ? path.join(HERE, 'scenes.js') : path.join(mods, path.normalize(u)); b = await readFile(f); r.writeHead(200, { 'Content-Type': 'text/javascript' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+  try { const f = u === '/scenes.js' ? path.join(HERE, 'scenes.js') : path.join(mods, path.normalize(u)), b = await readFile(f); r.writeHead(200, { 'Content-Type': 'text/javascript' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : []), '--no-first-run'] });
 let bad = 0;
