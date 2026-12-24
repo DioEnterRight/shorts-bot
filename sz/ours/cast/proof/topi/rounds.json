@@ -12,6 +12,18 @@
    "judge": "claude",
    "sha": "113ef051ac4c3e6e",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "26a85dafc25536bc",
+   "director_round": 2
   }
  ]
 }

@@ -10,7 +10,7 @@
 // demo(ctx): ?m=props/cricket_bat (world/showcase.js sheet, then the back, the shoulders, the toe, the ball). Nothing on a bat opens or moves: `fixed` says why.
 import * as THREE from 'three';
 // handle = from the free end to where the shoulders start · top / low = the two palm centres · sweet = the middle of the hitting zone · all from the free end; w = blade width, r = sleeve radius, ball = its radius
-export const DIM = { len: .66, handle: .235, r: .0185, top: .055, low: .142, sweet: .515, w: .118, ball: .041, front: .0175 };
+export const DIM = { len: .66, handle: .235, r: .0185, top: .055, low: .142, sweet: .48, w: .118, ball: .041, front: .0175 };
 const PI = Math.PI, lerp = (a, b, u) => a + (b - a) * u, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y, s = 0) => { const i = Math.floor(x), j = Math.floor(y), u = ss(x - i), v = ss(y - j), h = (a, b) => hash(a * 13.1 + b * 71.7 + s); return lerp(lerp(h(i, j), h(i + 1, j), u), lerp(h(i, j + 1), h(i + 1, j + 1), u), v); };

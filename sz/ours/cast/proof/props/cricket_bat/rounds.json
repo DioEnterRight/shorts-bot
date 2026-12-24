@@ -1,0 +1,16 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. The ball vanishes by 4.83 s."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "955288795426cec9",
+   "director_round": 1
+  }
+ ]
+}

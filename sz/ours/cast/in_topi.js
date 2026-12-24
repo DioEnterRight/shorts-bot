@@ -2,7 +2,7 @@
 // White cotton topi (the one strong trait), sage green cotton kurta with a buttoned placket and side slits, short grey hair, grey moustache, dark trousers, tan slip-on
 // shoes. Brown skin. No lettering, no badge.
 import { OUT, TAU, TONE, LWH, inTone, slipOns, tache, mkHat, G_SLIM, button, ribs, slit } from './in_kit.js';
-const C = { k: '#5f8f68', kl: '#86b28c', kd: '#2f5238', w: '#fbf9f2', wd: '#c9c4b6', h: '#4a4448', hl: '#8d868a' };
+const C = { k: '#5f8f68', kl: '#86b28c', kd: '#2f5238', w: '#fbf9f2', wd: '#c9c4b6', h: '#8f8a8d', hl: '#d3cfd0' };
 // The head under the cap (and without it): short grey hair, thin on the crown, a receding front; from behind a tapered nape, both ears, the strands running down
 // from the crown, and the cap's shade on the hair. Head units: radius 1, y to the crown.
 const ear = (c, x, sg, w, lw, skin) => { c.beginPath(); c.ellipse(x, -.17, w, .25, sg * -.1, 0, TAU); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke(); c.fillStyle = skin; c.fill();

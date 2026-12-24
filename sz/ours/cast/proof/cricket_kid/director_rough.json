@@ -1,70 +1,39 @@
 {
  "id": "cricket_kid",
  "stage": "rough",
- "round": 5,
- "sha": "24cfe5aa413cf97f",
- "verdict": "fix",
+ "round": 6,
+ "sha": "04456551c75db9d1",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The hair lock on the cap reads as a logo glyph",
-   "where": "cast/in_cricket.js, CRICKET_KID cap strap opening, every front and 3/4 view and the faces strip",
-   "fix": "Draw an open strap gap with black hair strands falling out of it, with no closed shape that looks like a letter or emblem."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a brand or letter on the cap, and the key trait is lost.",
-   "where": "all views, front, 3/4 and faces strip",
-   "fix": "Redraw it as a clear opening in the cap's back panel with a few black hair strands curving out and falling. Use the hair's black, and have it break the cap outline. Drop the glyph look: no closed loop, no hook, no brown specks. Keep it readable at phone size."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "c747043db54d2dcd",
-  "sight": "2619",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "25aa551cc1525631",
+  "sight": "2031",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly the same cast. The ink outline width, the stick limbs, the flat colour with a soft gradient, the fist hands with cuffs, the simple shoes and the sleepy half-lid face all match the pack kid and the pack cast sheet. Three differences. (a) The cricket kid's cap is bigger and glossier, with a gradient and highlight dots, than anything else in the pack. (b) Shoes are tall high-tops with X laces, a little boot-like next to the pack's plain white boots. (c) The skin is a mid caramel with an orange cast, lighter than 'deep skin'.",
-   "2": "The boy reads at once from the front and back. From the front: red cap, sky-blue tee, cross strap, navy shorts, white shoes. From the back: black nape hair under the cap brim, the bat blade held by the cloth loop, red grip at the top. The side views show the bat grip with its taped band, and the orange side panels show in 3/4. Unclear: the lock of hair through the strap opening, which is the one strong trait. In every front, 3/4 and face view it is a black mushroom or 'P' glyph with brown flecks on the cap crown. It reads as a printed logo or letter, not hair falling out of an opening. The navy shorts' white side stripe is barely visible in the front and back views. The bracelet shows as a wide red cuff on both wrists, not a thin thread on one.",
-   "3": "Nothing tears or floats. The cap sits cleanly on the head in front, 3/4, side and back, and the brim shows behind in the side views and across the nape in the back view. The bat strap and bat stay on the back and the strap crosses the chest cleanly. Two small issues. In the side views the bat sits outside the torso outline, which is fine for a bat on the back but looks a bit detached at the hip. In walk frames 1 and 3 (top row) the far hand shows as a red blob at the torso's lower edge and reads as a clipped fragment.",
-   "4": "Respectful: an ordinary kid of today, no caricature, no deity look, no brand. One problem: the black glyph on the cap crown reads as a logo or letter, which breaks the 'no lettering, no emblem' rule. Making it clearly a lock of hair fixes that.",
-   "5": "Feet stay planted in the contact frames. In the top-row side views the knees bend forward through the passing poses and the shoes keep their shape. The cap, shirt, shorts, bat and strap stay on the body in all eight frames, with no tear or drift. The bottom-row 3/4 frames 5 and 7 have the feet crossing and overlapping into a small tangle at the passing pose. That is acceptable but a bit crowded."
+   "1": "Yes, he is the same cast. The head is a round ball with a heavy outline. The heavy-lidded eyes, smile and cheek blush match the pack. The torso is the same capsule, the limbs are stick limbs, the fists are mitten-like with a cuff, and the shoes are small boots with flat colour. Small differences: the shoes are a bit chunkier and taller, with laces. There are tiny dust ticks on the shorts and tee, which the pack figures don't have. The cap's red gradient is a little shinier than the pack's flat areas. None of these reads as a different cast.",
+   "2": "Yes, from all three views. Front: a red cap worn back to front, a hair tuft through its strap opening, a sky-blue tee, navy shorts, white shoes and a red cuff. The bat is hidden in the front view, which is expected. Side and 3/4: the cap brim points back, the bat handle with its red grip stands up behind the shoulder, and the orange side panel shows. Back: the bat lies upright on the back with its blade down to the hip under a cream cloth sash, and the black nape-cut hair is visible. The navy shorts are only a thin band, so the white side stripe is barely readable. The bat's lower blade is hard to see in the side view.",
+   "3": "Nothing floats or tears. Front view: the cloth loop is a clean diagonal sash. 3/4 and side views: the bat handle sits right on the back edge of the torso. Its outline touches the torso outline but doesn't cross it. Back view: the cap's rear brim is drawn as a thin flat band, which is a little flat but stable. The hair tuft stays in the cap opening in every view. Small inconsistency: the bat's length and blade shoulder look different in the side view than in the back view.",
+   "4": "Yes. He is an ordinary boy of today: deep skin, short black hair, casual street-cricket clothes. There is no caricature, no deity look, no brand, no lettering and no real emblem. The hair tuft is drawn as short strokes and could be read as dreadlocks. It stays neutral, but keep it as plain short hair.",
+   "5": "Yes. Across all eight phases the feet land on the ground line with shadows. The lifted foot comes off the ground in the swing phases and the leg bends forward. The cap, bat, sash and tee panels stay attached to the body in every frame, with no drift or flicker. In the top-row crossing frame the legs overlap briefly, but it still reads as a walk."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "all views, front, 3/4 and faces strip",
-    "what": "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a brand or letter on the cap, and the key trait is lost.",
-    "fix": "Redraw it as a clear opening in the cap's back panel with a few black hair strands curving out and falling. Use the hair's black, and have it break the cap outline. Drop the glyph look: no closed loop, no hook, no brown specks. Keep it readable at phone size."
-   },
-   {
     "severity": "note",
-    "time": "walk frames 1 and 3",
-    "what": "The far hand shows as a small red blob at the hip edge.",
-    "fix": "Optional: swing the far arm a little further out or hide it behind the torso."
+    "time": "side views",
+    "what": "The bat's visible length and blade shoulder in the 3/4 and side views don't quite match the back view. The blade is mostly hidden behind the torso.",
+    "fix": "Optional: show a little of the blade edge below the torso at the back in the side view so it matches the back view."
    },
    {
     "severity": "note",
     "time": "all views",
-    "what": "The bracelet is a wide red cuff on both wrists, and the facts say a thin red thread on one. The skin reads caramel, not deep. The white shorts stripe is faint.",
-    "fix": "Optional: thin the cuff, darken the skin a step, and widen the white side stripe."
+    "what": "The shorts are a very thin band, so the white side stripe barely shows.",
+    "fix": "Optional: make the stripe a touch bolder or the shorts band a little taller."
    }
   ],
-  "fixes": [
-   {
-    "what": "The hair lock on the cap reads as a logo glyph",
-    "where": "cast/in_cricket.js, CRICKET_KID cap strap opening, every front and 3/4 view and the faces strip",
-    "fix": "Draw an open strap gap with black hair strands falling out of it, with no closed shape that looks like a letter or emblem."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a brand or letter on the cap, and the key trait is lost.",
-    "where": "all views, front, 3/4 and faces strip",
-    "fix": "Redraw it as a clear opening in the cap's back panel with a few black hair strands curving out and falling. Use the hair's black, and have it break the cap outline. Drop the glyph look: no closed loop, no hook, no brown specks. Keep it readable at phone size."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -104,6 +73,15 @@
    "sha": "15c0e10b38b02fbf",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "24cfe5aa413cf97f",
+   "verdict": "fix",
+   "fixes": [
+    "The hair lock on the cap reads as a logo glyph",
+    "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a br"
+   ]
   }
  ]
 }

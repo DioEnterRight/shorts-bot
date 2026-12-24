@@ -1,97 +1,68 @@
 {
  "id": "topi",
  "stage": "rough",
- "round": 1,
- "sha": "113ef051ac4c3e6e",
+ "round": 2,
+ "sha": "26a85dafc25536bc",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Jagged hair edge at the nape",
-   "where": "back and 3/4-back views",
-   "fix": "Use a smooth hairline curve."
-  },
-  {
-   "kind": "judge",
-   "what": "Kurta side-slit wedge and stray stroke",
-   "where": "hem, 3/4 front, side and walk views",
-   "fix": "Draw the slit as a clean thin line or notch with a closed outline. Remove the stray black stroke."
+   "what": "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
+   "where": "cast/in_topi.js hair material, all views",
+   "fix": "Change the hair from charcoal to grey, lighter than now, and match the moustache."
   },
   {
    "kind": "judge:blocking",
-   "what": "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
-   "where": "3/4 front, side and walk views",
-   "fix": "Draw the slit as a thin clean ink line or a small notch showing the trouser or kurta lining colour, with the outline closing cleanly. Remove the stray black stroke."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault.",
-   "where": "back and 3/4-back views",
-   "fix": "Give the hair a smooth hairline curve, in the same outline style as the pack's hair edges."
+   "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
+   "where": "all views, strongest in back and 3/4",
+   "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
   }
  ],
  "answer": {
-  "film_sha": "0270a9965f963dda",
-  "sight": "6715",
+  "film_sha": "fc742e5fe104480e",
+  "sight": "8393",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Mostly the same cast. The round head, thick ink outline, stick arms and legs, flat colour with light vertical texture, the chunky torso and the boots all match the pack. Three small differences. The hands are skin-coloured fists with a green cuff, where the pack uses mitten-like gloves in the cuff colour. The legs are dark trousers and read slightly thinner than the pack's. The hair at the nape has a ragged, scalloped lower edge, where the pack's hair edges are smooth.",
-   "2": "Yes from the front and the 3/4 view. The white topi, the sage kurta with a button placket, the moustache and the tan shoes read at once as an older man in a kurta and cap. The side view is clear too, but the placket is hidden and the hair is only a dark sliver. From the back the topi, the striped hair and the plain kurta read, but the hair looks closer to dark charcoal than the short grey the facts call for, and the moustache is also dark grey. The side slits show as black wedges at the hem, so they read as a tear and not as a slit.",
-   "3": "Yes, two spots. (a) In the 3/4 front, side and walk views, the side slit at the hem draws as a solid black triangle, with a stray black stroke by the hand in the 3/4 front view. A phone viewer reads it as a hole or tear in the kurta. (b) In both back views, the lower edge of the hair against the nape is a jagged, torn-looking line. The topi stays on the head in all views and the cuffs stay on the wrists.",
-   "4": "Yes. He is an ordinary older man of today. There is no caricature, no deity look, no lettering, no badge and no brand. The topi is plain, with only faint seam lines.",
-   "5": "Mostly. The feet land on the ground line and the knees bend forward in the stride phases. The costume stays on the body in all eight. Two weaker frames. In the bottom row, frame 1, the left boot is tilted with the heel up and reads as floating. In frame 3 the feet cross and overlap. Neither is a clear fault at walking speed."
+   "1": "He mostly belongs to the pack cast. The head is the same round disc with the same thick ink outline. The body is the same rounded-rectangle torso. The limbs are the same black stick arms and legs, with cuffed mitten hands and chunky shoes like the engineer's. The flat colour areas and the half-lidded face match too. Three things differ. The hair is near-black charcoal with white strands, while the pack's older characters have light grey hair. The legs are dark olive-brown where the pack's are black. The kurta has a fine vertical rib texture that is denser than the pack's cloth.",
+   "2": "He reads as an older man in a kurta and a white topi from the front and the 3/4 view. The topi, the sage kurta, the buttoned placket, the moustache and the tan shoes are all clear. Two things are weak. The hair reads black, not short grey, in every view, so the 'older man' cue is weaker than the facts intend. The side slits are not visible in any view, because the hem is a plain rounded bottom with only a tiny dark notch in some walk frames. The side view shows no placket, which is fine. The back view reads as a man in a green kurta with a white cap.",
+   "3": "No tears, floating parts or outline crossings. The cap sits cleanly on the head in all views. The cuffs stay on the sleeves. In the back views (4 and 5 in the turnaround) a brown skin crescent shows under the dark hair dome at the nape. It reads slightly like a smile or chin seen from behind, but it does not jump. The walk strip, top frames 1 and 3, shows a long thin forearm line at full swing with the cuffed hand at the end. It is connected, so it only looks stretched.",
+   "4": "Yes. He is an ordinary older man of today in a plain cap and a kurta. There is no caricature, no deity look, no lettering, no badge and no brand. The expressions are in the pack's deadpan style, and the big-laugh face is mild.",
+   "5": "Yes, in all eight phases. The feet are planted and the knees bend forward. The back foot lifts with the toe down. The kurta stays on the body, the hem does not tear, and the cap and cuffs do not drift. In bottom frame 3 the feet cross close together with the lifted shoe tilted, but this is acceptable."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "3/4 front, side and walk views",
-    "what": "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
-    "fix": "Draw the slit as a thin clean ink line or a small notch showing the trouser or kurta lining colour, with the outline closing cleanly. Remove the stray black stroke."
+    "time": "all views, strongest in back and 3/4",
+    "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
+    "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
    },
    {
-    "severity": "blocking",
-    "time": "back and 3/4-back views",
-    "what": "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault.",
-    "fix": "Give the hair a smooth hairline curve, in the same outline style as the pack's hair edges."
+    "severity": "note",
+    "time": "back views",
+    "what": "A skin crescent under the hair dome at the nape reads a little like a smile from behind.",
+    "fix": "Optionally lower the hair edge or tint it so the crescent reads as nape or neck."
    },
    {
     "severity": "note",
     "time": "all views",
-    "what": "The hair and moustache read dark charcoal, and the facts say grey. The skin-coloured fists differ a little from the pack's gloved hands.",
-    "fix": "Lighten both to a mid grey if you want it closer to the facts."
-   },
-   {
-    "severity": "note",
-    "time": "walk, bottom row frame 1",
-    "what": "The left boot looks tilted and slightly lifted.",
-    "fix": "Plant the foot flat at contact."
+    "what": "The side slits from the facts are not visible.",
+    "fix": "Optionally add a short slit line at each hem side."
    }
   ],
   "fixes": [
    {
-    "what": "Kurta side-slit wedge and stray stroke",
-    "where": "hem, 3/4 front, side and walk views",
-    "fix": "Draw the slit as a clean thin line or notch with a closed outline. Remove the stray black stroke."
-   },
-   {
-    "what": "Jagged hair edge at the nape",
-    "where": "back and 3/4-back views",
-    "fix": "Use a smooth hairline curve."
+    "what": "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
+    "where": "cast/in_topi.js hair material, all views",
+    "fix": "Change the hair from charcoal to grey, lighter than now, and match the moustache."
    },
    {
     "kind": "judge:blocking",
-    "what": "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
-    "where": "3/4 front, side and walk views",
-    "fix": "Draw the slit as a thin clean ink line or a small notch showing the trouser or kurta lining colour, with the outline closing cleanly. Remove the stray black stroke."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault.",
-    "where": "back and 3/4-back views",
-    "fix": "Give the hair a smooth hairline curve, in the same outline style as the pack's hair edges."
+    "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
+    "where": "all views, strongest in back and 3/4",
+    "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
    }
   ]
  },
@@ -102,5 +73,17 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "113ef051ac4c3e6e",
+   "verdict": "fix",
+   "fixes": [
+    "Jagged hair edge at the nape",
+    "Kurta side-slit wedge and stray stroke",
+    "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
+    "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault."
+   ]
+  }
+ ]
 }
