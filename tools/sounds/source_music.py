@@ -41,6 +41,10 @@ class ListsChanged(RuntimeError):
     pass
 
 
+class Away(Exception):
+    """The source did not show the item today. Not a refusal: a later run asks again."""
+
+
 def units():
     """Unit names in the order of use. Needs only music_units.json, not the lists."""
     return list(json.loads(TABLE.read_text(encoding="utf8"))["units"]) if TABLE.exists() else []
@@ -222,7 +226,7 @@ class Source:
             folder, name = rest.split("/", 1)
             meta = self.once("archive " + folder, lambda: net.read_json(f"https://archive.org/metadata/{folder}"))
             if (meta.get("metadata") or {}).get("identifier") != folder:
-                raise ValueError("the item is away")
+                raise Away(folder)
             facts = next((f for f in meta["files"] if f["name"] == name), None)
             if not facts:
                 raise Refused("the file is no longer in its item")
@@ -328,6 +332,9 @@ class Source:
                 trouble = 0
             except Refused as exc:
                 yield key(item), str(exc)
+            except Away:
+                print("Missing", i, flush=True)
+                self.missing.append(i)
             except HTTPError as exc:
                 # One file behind a closed door is refused. Several in a row mean that the site turned us away.
                 trouble += 1

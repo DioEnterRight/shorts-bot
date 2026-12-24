@@ -266,3 +266,32 @@ def test_a_download_without_a_known_size_must_be_whole(monkeypatch, tmp_path):
 
     monkeypatch.setattr(net, "_open", opened)
     assert net.save("https://example.org/a.mp3", tmp_path / "a.mp3").read_bytes() == b"abcdefgh"
+
+
+def test_an_archive_item_that_is_away_is_asked_again(lists, web, tmp_path, monkeypatch):
+    items = [track(f"archive:sitar/{n}.mp3", f"Sitar {n}", CC0, kind="instrument") for n in range(6)]
+    (lists / "indian_sounds.json").write_text(json.dumps(items))
+    save_table(tmp_path, lists, monkeypatch)
+    monkeypatch.setattr(net, "read_json", lambda url: {})
+    counts, store = take(tmp_path, "music-india-1")
+    assert (counts["stored"], counts["refused"], counts["complete"]) == (0, 0, False)
+    assert not any(d["refused"] or d["finished"] for d in notes(store, "music"))
+
+
+def test_fsd50k_clips_with_credit(lists, web, tmp_path, monkeypatch):
+    item = track("fsd50k:7", "Raga.wav", BY, kind="instrument", length_s=None, source_page="https://freesound.org/s/7/")
+    (lists / "indian_sounds.json").write_text(json.dumps([item, dict(item, id="fsd50k:8", licence_url=CC0, credit="")]))
+    save_table(tmp_path, lists, monkeypatch)
+    unit, = [u for u in source_music.units() if "zenodo" in u]
+    assert json.loads(source_music.TABLE.read_text())["left_out"]["taken by the FSD50K units"] == 1
+    info = {"7": dict(license=BY, uploader="Someone")}
+    entry = {"FSD50K.dev_audio/7.wav": dict(size=88200 * 27)}
+    fsd = source_music.source_fsd50k
+    monkeypatch.setattr(fsd.Source, "load", lambda self, split: (info if split == "dev" else {}, {}, entry))
+    monkeypatch.setattr(fsd.Archive, "member", lambda self, e: tone(3))
+    (row, body, _), = source_music.Source(tmp_path).candidates(unit)
+    assert (row["id"], row["kind"], body) == ("fsd50k_7", "music", tone(3)) and "clip 7" in row["evidence"]["where"]
+    for change in (dict(license=CC0), dict(uploader="Other")):
+        info["7"] = dict(dict(license=BY, uploader="Someone"), **change)
+        (key, why), = source_music.Source(tmp_path).candidates(unit)
+        assert key == "fsd50k_7" and "differ" in why
