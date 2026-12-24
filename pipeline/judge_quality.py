@@ -103,6 +103,48 @@ def check(files: list, place: bool, call=ask_opus, refs: list | None = None, rou
     return verdict(got, files, refs, place) if len(got) == rounds else {"ok": False, "why": "the judge did not give every picture its numbers"}
 
 
+ASK_PAIR = """Two pictures, A and B, show the same subject by two makers for the same animated series. Open both. Judge only how well it is BUILT and made to look: design and
+outline, shapes and edges, materials, detail, signs of use, light. Not the exact camera or which is prettier in taste. Which one is better, and by how much?
+clear = a viewer sees it at once on a phone. slight = you must look twice. equal = no real difference in level.
+Then name the three biggest things the weaker one lacks, most important first: where, what is missing, the change that closes the gap. None when equal.
+Reply with ONLY JSON: {"better": "A|B|equal", "by": "clear|slight|equal", "gaps": ["<where: what is missing -> change>", "...", "..."]}"""
+
+
+def reaches(ours, target, call=ask_opus, rounds: int = ROUNDS) -> dict:
+    """Does our picture reach the picture the owner wants (same subject, same view)? Asked blind as A and B, each round the other way round.
+    -> {ok, says: per round "target clear" ..., gaps: the three biggest}. Not ok = the target is clearly better in any round, or no answer."""
+    says, gaps = [], []
+    for n in range(rounds):
+        order = [ours, target] if (n + sum(Path(str(ours)).name.encode())) % 2 else [target, ours]      # each round the other way round
+        tmp = Path(tempfile.mkdtemp(prefix="look_"))
+        try:
+            for name, f in zip("AB", order, strict=True):
+                with Image.open(f) as im:
+                    im.convert("RGB").resize((WIDTH, round(im.height * WIDTH / im.width))).save(tmp / f"{name}.jpg", quality=90)
+            j = _parse(call(ASK_PAIR, [str(tmp / "A.jpg"), str(tmp / "B.jpg")]))
+        except Exception as e:  # noqa: BLE001 - no answer is never a pass
+            print(f"quality: no comparison ({str(e)[:120]})")
+            j = {}
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        better, by = str(j.get("better", "")).strip().upper(), str(j.get("by", "")).strip().lower()
+        if better not in ("A", "B", "EQUAL") or by not in ("clear", "slight", "equal"):
+            return {"ok": False, "why": "the judge did not compare the picture with the target"}
+        who = "equal" if "EQUAL" in (better, by.upper()) else "ours" if order["AB".index(better)] is ours else "target"
+        says.append("equal" if who == "equal" else f"{who} {by}")
+        if who == "target" and not gaps:
+            gaps = [str(g) for g in j.get("gaps") or []][:3]
+    return {"ok": "target clear" not in says, "says": says, "gaps": gaps}
+
+
+def target_fixes(res: dict, picture: str) -> list[dict]:
+    if res.get("ok"):
+        return []
+    if res.get("why"):
+        return [{"kind": "quality:unanswered", "about": "model", "what": res["why"], "where": picture, "fix": "ask the quality judge again"}]
+    return [{"kind": "quality:target", "about": "model", "what": g, "where": picture, "fix": g.split("->")[-1].strip()} for g in res["gaps"] or ["the picture the owner wants is clearly better"]]
+
+
 def fixes(res: dict) -> list[dict]:
     """A result under the level -> the director's fixes (step model): the three measures furthest under the pack, and the judge's weakest places."""
     if res.get("ok"):
@@ -116,10 +158,16 @@ def fixes(res: dict) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    """python -m pipeline.judge_quality place|prop <picture> [picture ...]: the pictures of ONE model (its angles; single stills, no sheets). Two Opus calls. Exit 0 = passes."""
-    if len(argv) < 2 or argv[0] not in ("place", "prop"):
+    """python -m pipeline.judge_quality place|prop <picture> [picture ...]      the pictures of ONE model (its angles; single stills, no sheets). Two Opus calls.
+    python -m pipeline.judge_quality target <ours> <wanted> [<ours> <wanted> ...]   each picture against the owner's picture of the same view. Two Opus calls a pair.
+    Exit 0 = passes."""
+    if len(argv) < 2 or argv[0] not in ("place", "prop", "target") or (argv[0] == "target" and len(argv) % 2 == 0):
         print(main.__doc__)
         return 2
+    if argv[0] == "target":
+        pairs = [(a, b, reaches(a, b)) for a, b in zip(argv[1::2], argv[2::2], strict=True)]
+        print(json.dumps([dict(r, ours=a, target=b, fixes=target_fixes(r, Path(a).name)) for a, b, r in pairs], ensure_ascii=False, indent=1))
+        return int(not all(r["ok"] for *_, r in pairs))
     res = check(argv[1:], argv[0] == "place")
     print(json.dumps(dict(res, fixes=fixes(res)), ensure_ascii=False, indent=1))
     return int(not res["ok"])

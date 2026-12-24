@@ -68,3 +68,21 @@ def test_no_full_answer_is_never_a_pass(pics):
 
 def test_the_references_are_there():
     assert len(list(jq.REFS.glob("place/*.jpg"))) >= 3 and len(list(jq.REFS.glob("prop/*.jpg"))) >= 3
+
+
+def pair(winner, by, seen=None):
+    def call(prompt, files):
+        sides = {Path(f).stem: side(f) for f in files}
+        if seen is not None:
+            seen.append(next(k for k, v in sides.items() if v == "our"))
+        return json.dumps({"better": next((k for k, v in sides.items() if v == winner), "equal"), "by": by, "gaps": ["door: flat -> add panels", "b", "c", "d"]})
+    return call
+
+
+def test_our_picture_against_the_one_the_owner_wants(pics):
+    a, b, seen = pics / "ours_a.jpg", pics / "ref_a.jpg", []
+    res = jq.reaches(a, b, pair("ref", "clear", seen))
+    assert not res["ok"] and sorted(seen) == ["A", "B"] and len(res["gaps"]) == 3      # asked both ways round: the place of the picture decides nothing
+    assert jq.target_fixes(res, "ours_a.jpg")[0]["fix"] == "add panels"
+    assert jq.reaches(a, b, pair("ref", "slight"))["ok"] and jq.reaches(a, b, pair("our", "clear"))["ok"] and jq.reaches(a, b, pair("none", "equal"))["ok"]
+    assert not jq.reaches(a, b, lambda p, f: "no idea")["ok"]
