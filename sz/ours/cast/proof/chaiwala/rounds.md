@@ -11,3 +11,8 @@ bail poked through the front of the fist on 7 of 11 characters, found by the bui
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
 
 Recheck on the final fixture (mid r5): the lamp's base is over the box edge while it is lowered, "cosmetic". Final r3: the judge took the test lamp for his kettle; the final is now filmed with his own kettle (`final chaiwala --prop kettle`) and passes.
+
+23 Dec, costume raised (all stages open again):
+- Grey temples were a flat patch at the edge of the face ("sticker"): grey strands in dark hair. The hair stood out at the ears like earmuffs: it stays close to the head and thins at the corners of the brow.
+- The right end of the gamcha hid behind the arm from the front: both ends sit nearer to the middle.
+- Look 1: the back of the head had a crown like a pinwheel and bare skin with a crease that read as a face: combed strands and a low round neckline.

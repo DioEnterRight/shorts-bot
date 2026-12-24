@@ -11,3 +11,11 @@ bail poked through the front of the fist on 7 of 11 characters, found by the bui
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
 
 Recheck on the final fixture (mid r6, costume unchanged): the judge called the body see-through. Checked at full size: no tile or chair line crosses it; it is the window's sun patch on the cloth. The final on the same film passed.
+
+23 Dec, costume raised (all stages open again):
+- "See-through" measured on the old costume: the same view on a pure green and on a pure magenta backdrop. The median difference per block is 0 all over the coat and the trousers and 255 beside him: the body is
+  solid. It looked like glass because the grey khaki had the brightness of the wall, the hairline stripes ran on like tile lines and the trousers were the same pale colour. Now: no stripes, a warmer and darker
+  khaki, trousers clearly darker than the shirt, short folds only where the shirt is tucked in.
+- Look 1: the fold above the belt was one long bow and read as a drawn mouth: three short folds. The new nape (short hair over bare skin with a crease) read as a face with a blindfold: hair to a low round
+  neckline, no crease.
+- Shoulder boards laid over the shoulder with the ribbon at the sleeve end (they were a small tag on the chest).
