@@ -1,0 +1,7 @@
+stage_counter props/stage_test&only=counter 0 .7 check
+stage_wall props/stage_test&only=wall 0 .7
+stage_floor props/stage_test&only=floor 0 .7
+stage_yard props/stage_test&only=yard 0 .7
+stage_street props/stage_test&only=street 0 .7
+stage_field props/stage_test&only=field 0 .7
+stage_rail props/stage_test&only=rail 0 .7
