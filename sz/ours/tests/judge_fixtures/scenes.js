@@ -16,6 +16,9 @@ function battens(g, w, h, d, m = dark) {      // the frame of a crate, on its tw
 function crate(g, w = 1.1, h = .9, d = .9) { const body = box(g, wood, w, h, d, 0, h / 2, 0); battens(g, w, h, d); return body; }
 function barrel(g, m, r, h) { const p = [[0, 0], [.8, 0], [.93, .2], [1, .5], [.93, .8], [.8, 1], [0, 1]].map(([a, b]) => new THREE.Vector2(a * r + 1e-6, b * h)); const o = put(g, new THREE.LatheGeometry(p, 36), m);
   for (const y of [.18, .82]) put(g, new THREE.TorusGeometry(r * .95, r * .045, 8, 40), iron, 0, y * h, 0, Math.PI / 2); return o; }
+function tank(g) {      // a black plastic water tank: ribbed drum, sloping shoulder, screw lid
+  const m = mat(0x23282c, { roughness: .5 }); put(g, new THREE.CylinderGeometry(.47, .47, 1.05, 44), m, 0, .645, 0); for (let i = 0; i < 6; i++) put(g, new THREE.TorusGeometry(.47, .025, 8, 48), m, 0, .22 + i * .17, 0, Math.PI / 2);
+  put(g, new THREE.CylinderGeometry(.2, .47, .2, 44), m, 0, 1.27, 0); put(g, new THREE.CylinderGeometry(.2, .2, .08, 32), m, 0, 1.41, 0); }
 function cupboard(g, { side = true, top = true, door = true } = {}) {       // walls with thickness, two shelves with things on them
   const w = 1, h = 1.7, d = .55, t = .06, add = (...a) => box(g, blue, ...a);
   add(w, h, t, 0, h / 2, -d / 2); add(t, h, d, -w / 2, h / 2, 0); if (side) add(t, h, d, w / 2, h / 2, 0); if (top) add(w + t, t, d + t, 0, h, 0); add(w + t, t, d + t, 0, t / 2, 0);
@@ -55,18 +58,18 @@ export const SCENES = {
     const front = new THREE.ShapeGeometry(sh); front.translate(0, 0, d / 2); const b = new THREE.BoxGeometry(w, h, d); b.translate(0, h / 2, 0); const idx = [...b.index.array]; idx.splice(24, 6); b.setIndex(idx);
     const all = join([b, front]); put(s, all, wood); battens(s, w, h, d); return { ...GAP, solid: s }; },
   gap_bad_missing: g => { const s = group(g), b = new THREE.BoxGeometry(1.1, .9, .9); b.translate(0, .45, 0); const idx = [...b.index.array]; idx.splice(24, 6); idx.splice(12, 6); b.setIndex(idx); put(s, b, wood); battens(s, 1.1, .9, .9); return { ...GAP, solid: s }; },      // front and lid are not there
-  gap_bad_clip: g => { const s = group(g, -.2); crate(s); const b = group(s, .52, 0, .3); barrel(b, red, .36, 1); return { ...GAP, solid: s }; },
+  gap_bad_clip: g => { const s = group(g, -.2); crate(s); const b = group(s, .3, .45, .2); b.rotation.set(1.05, 0, -.35); barrel(b, red, .27, .8); return { eye: V(2, 1.7, 2.9), look: V(.1, .5, .2), solid: s }; },      // a barrel comes out at a slant through the shut front and its edge
   hand_ok_lamp: g => { person(g); idle(g, -1); const p = V(.5, 1.02, .38); lamp(g, p.x, p.y, p.z); fist(g, p, SR); return HAND; },
   hand_ok_box: g => { person(g); box(g, wood, .46, .34, .34, 0, 1.0, .47); for (const s of [-1, 1]) { arm(g, s > 0 ? SR : SL, V(s * .3, 1.0, .38), V(s * .12, -.06, 0)); palm(g, V(s * .265, 1.0, .46), s); } return { eye: V(.7, 1.5, 2.5), look: V(0, 1.05, .2) }; },
   hand_bad_gap: g => { person(g); idle(g, -1); const p = V(.5, 1.12, .38); lamp(g, p.x, p.y - .2, p.z); fist(g, p, SR); return HAND; },
-  hand_bad_inside: g => { person(g); idle(g, -1); const p = V(.5, .98, .38); box(g, wood, .42, .36, .36, .56, .9, .42); fist(g, V(.44, 1.03, .5), SR); return HAND; },
+  hand_bad_inside: g => { person(g); idle(g, -1); const p = V(.5, .98, .38); box(g, wood, .42, .36, .36, .56, .9, .42); fist(g, V(.5, .93, .6), SR); return HAND; },      // half the fist is sunk into the front of the box, the arm runs through its lid
   hand_bad_odd: g => { person(g); idle(g, -1); const p = V(.5, 1.02, .38), k = group(g, p.x, p.y, p.z); box(k, mat(0xdfe5ea, { metalness: .75, roughness: .25 }), .6, .1, .014, .02, 0, 0); put(k, new THREE.ConeGeometry(.05, .12, 4), mat(0xdfe5ea, { metalness: .75, roughness: .25 }), -.34, 0, 0, 0, 0, Math.PI / 2).scale.z = .15;
     put(k, new THREE.CapsuleGeometry(.035, .22, 8, 16), dark, .46, 0, 0, 0, 0, Math.PI / 2); fist(g, p.clone().add(V(-.12, 0, 0)), SR); return HAND; },      // a big knife held by its blade, the handle free
   hand_bad_hidden: g => { person(g); idle(g, -1); idle(g, 1); lamp(g, .62, 1.18, .42); return HAND; },
-  place_roof: g => { box(g, mat(0xc9b79c), 6, .1, 5, 0, .05, 0); box(g, mat(0xb59f80), 6, .5, .15, 0, .3, -1.6); for (const x of [-1.15, 1.2]) { const t = group(g, x, .1, -.7); for (const a of [-.3, .3]) for (const b of [-.3, .3]) box(t, iron, .06, .5, .06, a, .25, b); const k = group(t, 0, .5, 0); barrel(k, mat(0x2f3a40), .5, .95); }
-    for (let i = 0; i < 9; i++) box(g, mat([0xd9a27a, 0xc98f86, 0xb7a9a0][i % 3]), .9, 1 + (i * 7 % 5) * .35, .8, -4 + i, .3, -4.2); person(group(g, .1, .1, .5, .2)); return { eye: V(.6, 2.1, 4.6), look: V(0, 1.05, -.4) }; },
+  place_roof: g => { box(g, mat(0xc9b79c), 6, .1, 5, 0, .05, 0); box(g, mat(0xb59f80), 6, .5, .15, 0, .3, -1.6); for (const [x, z] of [[-1.25, -.7], [1.05, .25]]) { const t = group(g, x, .1, z); box(t, mat(0xb59f80), 1.1, .12, 1.1, 0, .06, 0); tank(t); }
+    for (let i = 0; i < 9; i++) box(g, mat([0xd9a27a, 0xc98f86, 0xb7a9a0][i % 3]), .9, 1 + (i * 7 % 5) * .35, .8, -4 + i, .3, -4.2); const m = group(g, .1, .1, .35); person(m); idle(m, -1); const p = V(.43, 1.02, .02); arm(m, SR, p); palm(m, p, 1); return { eye: V(.3, 1.9, 4.6), look: V(0, 1.05, -.2) }; },      // his hand rests on the tank
   place_kitchen: g => { box(g, mat(0xe8dcc0), 6, 4, .1, 0, 2, -1.4); box(g, mat(0x9db7a5), 3.4, .85, .6, .2, .42, -1); box(g, cream, 3.5, .06, .66, .2, .88, -1); box(g, iron, .7, .8, .05, .9, .42, -.68); for (const [x, m] of [[-.8, red], [-.4, yellow], [1, iron]]) put(g, new THREE.CylinderGeometry(.13, .12, .24, 28), m, x, 1.03, -1);
-    box(g, dark, 2.4, .06, .3, 0, 1.95, -1.25); for (let i = 0; i < 6; i++) put(g, new THREE.CylinderGeometry(.09, .09, .24, 24), [red, cream, yellow][i % 3], -1 + i * .4, 2.1, -1.25); person(group(g, -.1, 0, .3, .2)); return { eye: V(.6, 1.9, 4.2), look: V(0, 1.1, -.4) }; },
+    box(g, dark, 2.4, .06, .3, 0, 1.95, -1.25); for (let i = 0; i < 6; i++) put(g, new THREE.CylinderGeometry(.09, .09, .24, 24), [red, cream, yellow][i % 3], -1 + i * .4, 2.1, -1.25); const m = group(g, -.1, 0, .3, .2); person(m); idle(m, -1); idle(m, 1); return { eye: V(.6, 1.9, 4.2), look: V(0, 1.1, -.4) }; },
 };
 function join(list) { const pos = [], nor = []; for (const q of list) { const n = q.toNonIndexed(); pos.push(...n.attributes.position.array); nor.push(...n.attributes.normal.array); } const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return o; }
 

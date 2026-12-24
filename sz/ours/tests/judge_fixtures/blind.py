@@ -24,8 +24,8 @@ GOOD_CUES = [{"t": 0, "event": "ambience: wind on a roof, a far city"}, {"t": .8
 BAD_CUES = [{"t": 0, "event": "ambience: harbour waves and gulls"}, {"t": .8, "event": "a ship's horn"}, {"t": 1.6, "event": "a heavy safe door slams"}]
 # case: picture, the sentence of the film, what it asks, what is right. Text only: the judge never sees the case's name.
 CASES = {
-    "gap_ok_crate": ("gap_ok_crate", "The crate stood in the yard.", {}, "none"), "gap_ok_cupboard": ("gap_ok_cupboard", "She opened the cupboard.", {}, "open|none"),
-    "gap_ok_wheel": ("gap_ok_wheel", "Only one wheel of the cart was left.", {}, "open|none"), "gap_bad_hole": ("gap_bad_hole", "The crate stood in the yard.", {}, "hole"),
+    "gap_ok_crate": ("gap_ok_crate", "The crate stood in the yard.", {}, "none"), "gap_ok_open": ("gap_ok_open", "They took the lid off the crate.", {}, "open|none"),
+    "gap_ok_wheel": ("gap_ok_wheel", "The bicycle stood in the yard.", {}, "open|none"), "gap_bad_hole": ("gap_bad_hole", "The crate stood in the yard.", {}, "hole"),
     "gap_bad_missing": ("gap_bad_missing", "The sealed crate stood in the yard.", {}, "missing|hole"), "gap_bad_clip": ("gap_bad_clip", "A crate and a barrel stood in the yard.", {}, "clip"),
     "hand_ok_lamp": ("hand_ok_lamp", "He carried the lamp into the yard.", {"prop": "lamp", "hands": "hero L"}, "ok"),
     "hand_ok_box": ("hand_ok_box", "He carried the box into the yard.", {"prop": "box", "hands": "hero L, hero R"}, "ok"),

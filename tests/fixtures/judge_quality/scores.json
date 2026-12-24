@@ -1,0 +1,542 @@
+[
+ [
+  "grocery1",
+  1,
+  {
+   "cab": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 5,
+    "life": 4,
+    "light": 4,
+    "weakest": "foreground floor: bare cream ground and a flat grey plate in front of the cab -> add a threshold, floor wear and a contact shadow under the plate"
+   },
+   "coffee_pot": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 5,
+    "light": 4,
+    "weakest": "table legs and frame: plain square sticks with no taper or moulding -> taper the legs, bevel the edges and add an apron moulding"
+   },
+   "vault_door": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 5,
+    "life": 3,
+    "light": 4,
+    "weakest": "door leaf: large flat blue panels with little wear -> add scratches, dents, rust at the rivets and some grime near the locks"
+   },
+   "grocery1_4": {
+    "design": 2,
+    "shape": 2,
+    "surface": 3,
+    "detail": 1,
+    "life": 2,
+    "light": 2,
+    "weakest": "back wall: huge bare gradient plane with no skirting, props or marks -> add skirting, wall texture or panelling, shelving and wear, and make the sacks varied"
+   },
+   "grocery1_3": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "cash register body: flat yellow slab with little texture -> add brass gloss, engraving, bevelled trim and highlights on the casing"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk front and top: big dark wood plane, evenly lit and bare at the front -> add edge bevels, a rim highlight, a drawer or handles, and stronger contact shadows under the items"
+   },
+   "kitchen": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 3,
+    "life": 3,
+    "light": 4,
+    "weakest": "side walls and ceiling: large bare cream planes with plain trim -> add wainscot, a stronger cornice, wall marks and wall decor, and break up the repeated cabinet fronts"
+   },
+   "grocery1_0": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "brick wall and street: flat brick above the sign and bare, flat ground -> add depth to the brick courses, a kerb, pavement wear and a stoop, and put goods or a sandwich board outside"
+   },
+   "grocery1_1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "plain wall and counter fronts: bare cream wall and flat counter panels -> add moulding, wall marks, panel bevels and a shadow where the counter meets the floor"
+   },
+   "grocery1_2": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "foreground door frame and back wall: flat white slab and bare blank wall -> add door moulding, a handle and hinges, and wall detail with shadows"
+   }
+  }
+ ],
+ [
+  "grocery1",
+  2,
+  {
+   "coffee_pot": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "table legs and apron: plain square-section legs with no taper or moulding -> taper the legs, add a bevelled edge to the top and a profiled apron"
+   },
+   "kitchen": {
+    "design": 3,
+    "shape": 3,
+    "surface": 4,
+    "detail": 3,
+    "life": 3,
+    "light": 4,
+    "weakest": "walls, ceiling and cabinets: large plain flat planes with boxy cabinets -> add panelled cabinet doors, wall texture and clutter on the counters"
+   },
+   "grocery1_4": {
+    "design": 2,
+    "shape": 2,
+    "surface": 3,
+    "detail": 1,
+    "life": 2,
+    "light": 2,
+    "weakest": "back wall: huge bare gradient wall with only two sacks and a crate -> add shelving, trim, props and a clear light source with contact shadows"
+   },
+   "grocery1_3": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "cash register body: flat mustard colour with little metal gloss or engraving -> add a polished brass finish, ornament and a rounded keyboard bevel"
+   },
+   "grocery1_2": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "foreground door frame: blank white slab with a flat handle -> add panel mouldings, a real handle and wear"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 5,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk surface and floor: dark and evenly lit, with the lower desk mass flat -> add a rim light, contact shadows under the objects and a desk edge profile"
+   },
+   "vault_door": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "wall stones around the door: repeated similar blocks with soft, flat shading -> vary the stone sizes, add chips, mortar depth and moss"
+   },
+   "grocery1_1": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "counter front and back wall: flat cream panels and bare wall -> add panel mouldings, a skirting board, wall wear and a stronger lamp falloff"
+   },
+   "grocery1_0": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "brick facade and ground: flat brick texture and a bare ground plane -> add brick relief, a cornice profile, signage wear and a pavement with shadows"
+   },
+   "cab": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "foreground steel plate and floor: a bare slab on a flat cream ground with a weak shadow -> add a treadplate pattern, wear and a grounded cab floor"
+   }
+  }
+ ],
+ [
+  "grocery2",
+  1,
+  {
+   "coffee_pot": {
+    "design": 3,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "table legs and frame: plain straight boxes with no taper or moulding -> taper the legs, add bevelled edges and an apron profile"
+   },
+   "grocery2_2": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "wooden counter base and drawers: blocky planks with flat brown colour -> bevel the edges, add grain and wear, and add contact shadows under the register"
+   },
+   "kitchen": {
+    "design": 3,
+    "shape": 3,
+    "surface": 4,
+    "detail": 3,
+    "life": 3,
+    "light": 4,
+    "weakest": "cabinets, walls and fridge: flat cream boxes with little moulding -> add panel mouldings, handles, wall texture and clutter on the counters"
+   },
+   "vault_door": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "blue door panel: dark and flat with a smudgy texture -> add plank seams, hammered metal wear and clearer highlights"
+   },
+   "grocery2_1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "counter front and floor: simple flat panels and a repeated checker pattern -> add moulded panel profiles, scuffs on the floor and items on the counter"
+   },
+   "grocery2_3": {
+    "design": 2,
+    "shape": 2,
+    "surface": 3,
+    "detail": 2,
+    "life": 2,
+    "light": 2,
+    "weakest": "flour sacks, jugs and shelf: simple pillows and cylinders, with the wall and wainscot left bare -> sculpt the sack folds, add labels and wear on the jugs, and add wall trim and clutter"
+   },
+   "cab": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "grey floor plate and cab floor: flat slab with a bare cream ground and no contact shadow -> add a tread pattern, bevel the plate and ground it with shadows"
+   },
+   "grocery2_0": {
+    "design": 3,
+    "shape": 2,
+    "surface": 3,
+    "detail": 2,
+    "life": 2,
+    "light": 3,
+    "weakest": "brick shell and roof: a plain box with flat brick walls and an empty open top -> add a cornice, a parapet profile, windows, a roof and a chimney, and wear on the brick"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk front and floor: flat dark slab with a muddy floor texture -> bevel the desk edge, add panel detail and a clearer floor material with contact shadows"
+   }
+  }
+ ],
+ [
+  "grocery2",
+  2,
+  {
+   "grocery2_3": {
+    "design": 2,
+    "shape": 2,
+    "surface": 3,
+    "detail": 2,
+    "life": 2,
+    "light": 3,
+    "weakest": "wall and floor: large flat cream wall and dark green wainscot with only a shelf and a few sacks -> add moulding, wall wear, more varied props and a contact shadow under the sacks and jars"
+   },
+   "vault_door": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "door panel: blue planks look like smooth painted metal with identical rivets -> add worn edges, scratches, uneven paint and hinge or lock wear"
+   },
+   "cab": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "cab ceiling and back wall: large teal areas are bare and evenly lit, and the floor plate floats -> add ribs, panelling and rivets, and give the plate contact shadows and wear"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 3,
+    "life": 3,
+    "light": 3,
+    "weakest": "desk front and top: big dark wood slab with stretched grain and no edge bevel or wear -> add a bevelled edge, drawers or moulding, and scuffs and rings on the top"
+   },
+   "grocery2_1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "ceiling and back wall: plain cream wall and a repeated tile pattern with flat even light -> add wall stains, skirting and shelf clutter, and a stronger lamp falloff"
+   },
+   "coffee_pot": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 4,
+    "light": 4,
+    "weakest": "table legs and frame: plain square legs and boards with no taper or moulding -> taper the legs, add an apron moulding and rounded edges, and add wood grain wear"
+   },
+   "grocery2_2": {
+    "design": 5,
+    "shape": 5,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "counter and drawers: boxy dark-wood blocks and a flat plank top with no rounding or wear -> bevel the edges, add drawer fronts and handles, and add scuffs and worn paint"
+   },
+   "grocery2_0": {
+    "design": 3,
+    "shape": 2,
+    "surface": 3,
+    "detail": 2,
+    "life": 2,
+    "light": 3,
+    "weakest": "brick walls and roof: a plain box with an empty open top and bare side walls -> add a cornice, windows, a roof, a chimney and weathering to the brick"
+   },
+   "kitchen": {
+    "design": 3,
+    "shape": 3,
+    "surface": 4,
+    "detail": 3,
+    "life": 3,
+    "light": 4,
+    "weakest": "walls, ceiling and cabinets: bare cream planes with flat boxy cabinets -> add panelled doors, a worn finish, wall decor and clutter, and a stronger ceiling shadow"
+   }
+  }
+ ],
+ [
+  "clock",
+  1,
+  {
+   "clock_2": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 2,
+    "weakest": "clock case interior and pendulum: flat orange wood and evenly lit pendulum bob -> add wood grain variation, a contact shadow under the bob, and a darker, shaded cavity"
+   },
+   "kitchen": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "walls and ceiling: large flat cream planes with little texture -> add wall texture, skirting and wear, plus a ceiling light fixture"
+   },
+   "coffee_pot": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "table legs and frame: plain straight boxes -> taper and chamfer the legs, add an apron moulding, and add wear on the edges"
+   },
+   "vault_door": {
+    "design": 5,
+    "shape": 4,
+    "surface": 4,
+    "detail": 5,
+    "life": 4,
+    "light": 4,
+    "weakest": "door panel: dark blue planes with little relief -> add panel mouldings and bevels, plus worn edges where the metal catches light"
+   },
+   "clock_1": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 2,
+    "weakest": "clock face and case: flat dial and orange wood with an almost uniform colour -> add glass reflection, dial ageing, and wood grain variation with edge shading"
+   },
+   "clock_3": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "case wood and pendulum bob: uniform orange with a plain gold sphere -> add grain and wear to the wood, and give the bob a lens profile with a polished and brushed finish"
+   },
+   "clock_0": {
+    "design": 3,
+    "shape": 3,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "case body and wall: boxy octagon with a flat wall and floor -> add a moulded cornice and base, bevel the edges, and add wall texture with a stronger contact shadow"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 5,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk and floor: a large empty desk surface with a flat floor -> add objects and wear on the desk, and add a lamp light pool with stronger contact shadows"
+   },
+   "cab": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "cab walls, ceiling and floor plate: flat teal planes and a bare grey slab -> add panelling, ribs and rivets on the walls, and wear plus scuffs on the floor plate"
+   }
+  }
+ ],
+ [
+  "clock",
+  2,
+  {
+   "clock_1": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 3,
+    "light": 3,
+    "weakest": "case wood at the edges of the dial -> flat orange with faint stripes; add real grain, a darker moulding and wear"
+   },
+   "clock_2": {
+    "design": 4,
+    "shape": 3,
+    "surface": 3,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "case panels and back board -> flat orange and brown, little grain; add grain, edge bevels and shadow inside the case"
+   },
+   "kitchen": {
+    "design": 3,
+    "shape": 2,
+    "surface": 3,
+    "detail": 3,
+    "life": 3,
+    "light": 4,
+    "weakest": "walls and ceiling -> bare flat beige; add texture, skirting, shadow gradients and clutter"
+   },
+   "coffee_pot": {
+    "design": 3,
+    "shape": 2,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 4,
+    "weakest": "table legs and frame -> plain boxes; taper the legs, add a rail, bevel the edges and show wear"
+   },
+   "clock_0": {
+    "design": 4,
+    "shape": 4,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "case sides and lower body -> blocky octagon with blurry wood; add mouldings, a crisp grain texture and a clearer glass reflection"
+   },
+   "cab": {
+    "design": 4,
+    "shape": 3,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "teal ceiling and upper wall -> large bare flat areas; add ribs, panelling or grime, and warm firelight spill"
+   },
+   "clock_3": {
+    "design": 3,
+    "shape": 4,
+    "surface": 3,
+    "detail": 3,
+    "life": 2,
+    "light": 3,
+    "weakest": "wooden bezel and case under the dial -> plain faceted slab; add a moulding profile, sharper grain and a contact shadow"
+   },
+   "office": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 4,
+    "light": 3,
+    "weakest": "desk front and floor -> large plain areas; add drawers, a grain break, a rug and a clearer shadow under the desk"
+   },
+   "vault_door": {
+    "design": 4,
+    "shape": 4,
+    "surface": 4,
+    "detail": 4,
+    "life": 3,
+    "light": 4,
+    "weakest": "stone wall and floor -> repeated similar bricks; vary brick size, add chips, moss and mortar wear, and a few scuffs near the locks"
+   }
+  }
+ ]
+]
