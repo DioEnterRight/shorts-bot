@@ -54,7 +54,7 @@ function spike(S, at, along, q, col) {
 export function build(ctx, { length = 5, h = 3.05, strands = 11, overhang = true, ground = () => 0, endPost = true, seed = 1, parent } = {}) {
   const group = new THREE.Group(); group.name = 'barbed wire fence'; if (parent) parent.add(group);
   const R = rng(seed), L = length, bays = Math.max(1, Math.round(L / POST_GAP)), bay = L / bays;
-  const armUp = overhang ? ARM * Math.sin(ARM_A) : 0, armIn = overhang ? ARM * Math.cos(ARM_A) : 0, top = h - armUp;   // the post's top: the arm's tip reaches h
+  const armUp = overhang ? ARM * Math.sin(ARM_A) : 0, armIn = overhang ? ARM * Math.cos(ARM_A) : 0, top = h - armUp - .025;   // the post's top: the highest barb and the arm's tip reach h
   const xs = Array.from({ length: bays + 1 }, (_, i) => -L / 2 + i * bay), gy = xs.map(x => ground(x, 0));
   const wood = M.timber('#6b5a48', { worn: .55, seed: 11 }), steel = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .65, roughness: .52, envMapIntensity: 1.1 });
   const tone = () => new THREE.Color('#77736b').lerp(new THREE.Color('#6a4a36'), Math.pow(R(), 2.2)).multiplyScalar(.85 + R() * .3);   // weathered zinc, rust here and there
@@ -111,9 +111,9 @@ export function build(ctx, { length = 5, h = 3.05, strands = 11, overhang = true
     fixed: { 'fence posts': 'timber dug into the ground', 'overhang arms': 'nailed to the post heads', 'wire strands': 'stretched tight and stapled: the fence of a camp has no moving part',
       barbs: 'wound on the strand', 'upright wires': 'lashed to the strands', staples: 'driven into the posts' },
     drawn: {},
-    // the way round it: from the free side, down to the end post, round it to the prisoners' side and along under the overhang
-    walk: { for: .9, legs: [{ name: 'round the end', keys: [[0, -L / 2 - 2.4, hi + 1.7, -2.6, -.6, mid + 1.5, 0, 38], [2.5, -L / 2 - .9, hi + 1.6, -.75, .4, mid + 1.45, 0, 40], [4.5, -L / 2 - 1.1, hi + 1.55, .55, .6, mid + 1.5, 0, 42],
-      [6.5, -L / 2 - .3, hi + 1.5, 1.15, 1.2, mid + 1.7, 0, 42], [8.5, -.4, hi + 1.3, 1.5, 2, mid + 2, 0, 42]] }], at: {} },
+    // the camera rakes along the run from one end, from the free side: the wire is see-through, so only a slant view fills the picture with fence
+    walk: { for: .9, legs: [{ name: 'along the run', keys: [[0, -1.05, 1.31, -.77, 3.32, 1.67, -.03, 36.3], [2, -.6, 1.17, -.8, 3.23, 1.34, -.12, 36.1], [4, -.2, 1.3, -.6, 3.31, 1.5, 0, 38.9],
+      [6, .77, 1.29, -.37, 4.1, 1.65, .02, 36], [8, 1.17, 1.34, -.45, 4.92, 1.76, .13, 44.2]].map(([t, x, y, z, u, v, q, fov]) => [t, x - L / 2, hi + y, z, u - L / 2, hi + v, q, fov]) }], at: {} },
     set: () => api,
   };
   return api;
@@ -123,8 +123,12 @@ export async function demo(ctx) {
   const { showcase } = await import('../world/showcase.js');
   const H = build(ctx); ctx.scene.add(H.group);
   // a second run over uneven ground, far off to the side, for its own view
-  const bump = (x, z) => .28 * Math.sin((x + 14) * 1.15) + .1 * Math.sin(x * 2.9);
+  const bump = (x, z) => .4 + .28 * Math.sin((x + 14) * 1.15) + .1 * Math.sin(x * 2.9);   // kept above the stage floor
   const U = build(ctx, { length: 7.5, ground: (x, z) => bump(x - 14, z), seed: 4 }); U.group.position.set(-14, 0, 0); ctx.scene.add(U.group);
+  // the earth under that run, from the same height function, run down to the floor at its sides
+  const eg = new THREE.PlaneGeometry(10, 3.4, 120, 24).rotateX(-PI / 2), ep = eg.attributes.position;
+  for (let i = 0; i < ep.count; i++) ep.setY(i, bump(ep.getX(i) - 14, ep.getZ(i)) * M.sst(1.7, .6, Math.abs(ep.getZ(i))) * M.sst(5, 4, Math.abs(ep.getX(i))) - .004);
+  eg.computeVertexNormals(); const earth = new THREE.Mesh(eg, M.matte('#7b6a52', .95)); earth.position.x = -14; earth.receiveShadow = true; ctx.scene.add(earth);
   const views = [{ pos: [-.5, 1.55, 1.05], look: [.1, 1.4, 0], fov: 32, state: 'studio' }, { pos: [-3.3, 3.2, 1.6], look: [-2.4, 2.75, .1], fov: 36, state: 'studio' },
     { pos: [-19, 2.4, 7.5], look: [-14, 1.1, 0], fov: 40, state: 'studio' }];
   const S = await showcase(ctx, H.group, { front: 'z', state: 'studio', groundY: 0, strip: [], views });

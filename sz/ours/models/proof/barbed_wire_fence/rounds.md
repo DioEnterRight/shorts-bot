@@ -9,3 +9,10 @@
 - Moves: nothing. No gate or cut-strand state (no source for either on this type).
 - Closest pack module: props/polder_buildings.js fence(). model_lib.py beside has no entry for new ids (that file is not mine to edit): not run.
 - Triangle budget: about 20k a 5 m panel (old kit model 18.7k).
+
+## Before r1 (24 December)
+- target_m no longer taken from the build. Height 3.05 m above ground is sourced (b24.net; 486th.org repeats it); other accounts say 8 to 10 ft (search summaries). Sunk foot 0.2 m [A] -> 3.25. Length 5.14 and depth 0.52 are [A] design values: the size row proves the height only.
+- Model changed: post lowered 2.5 cm so that the top barb, not only the top strand, is at 3.05.
+- walkcheck blank: fixed by the camera path (a slant view along the run); clear, blank, backs pass. No geometry or check changed.
+- Demo: the uneven-ground run now has its earth under it, from the same height function.
+- Doyle paper: Keele copy 403, no post or barb figures found elsewhere: barb length and spacing stay [A].
