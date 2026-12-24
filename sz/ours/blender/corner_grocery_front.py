@@ -122,7 +122,7 @@ for s in (-1, 1):
     a, b = s * (BAY + .045), s * XO
     lo, hi = min(a, b), max(a, b)
     # the riser: plinth, frame, three panels with a gilt line, the sill with its drip
-    B(lo, hi, -.02, .13, -.19, .03, mat="concrete", bevel=.012)
+    B(lo, hi, 0, .13, -.19, .03, mat="concrete", bevel=.012)
     B(lo, hi, .13, SILL - .045, -.19, -.02, bevel=.003)
     B(lo, hi, .13, .165, -.021, .008, bevel=.008, seg=3)
     n = 3
@@ -166,7 +166,7 @@ for s in (-1, 1):
     B(min(e, e + s * .02), max(e, e + s * .02), F, .705, -.68, -.2, bevel=.002)
     # the pier's stone foot
     p0, p1 = sorted((s * XO, s * (OX + .03)))
-    B(p0, p1, -.02, .4, -.2, .035, mat="stone", bevel=.014, seg=3)
+    B(p0, p1, 0, .4, -.2, .035, mat="stone", bevel=.014, seg=3)
 
 # the pavement line of the side and rear walls: a stone base course, block by block
 for s in (-1, 1):
@@ -175,14 +175,14 @@ for s in (-1, 1):
         q = min(rnd.uniform(.8, 1.15), z + D)
         if z - q + D < .4:
             q = z + D
-        B(s * (X + .1), s * (OX + .03), -.02, .4, z - q + .004, z - .004, mat="stone", bevel=.014, seg=1)
+        B(s * (X + .1), s * (OX + .03), 0, .4, z - q + .004, z - .004, mat="stone", bevel=.014, seg=1)
         z -= q
 for a, b in ((-OX - .03, 1.33), (2.42, OX + .03)):
-    B(a, b, -.02, .4, -D - .03, -D + .1, mat="stone", bevel=.014, seg=1)
+    B(a, b, 0, .4, -D - .03, -D + .1, mat="stone", bevel=.014, seg=1)
 
 # ── the door bay: a worn stone step and sill, the frame with a light over the door ──
-B(-BAY - .16, BAY + .16, -.02, .085, -.02, .36, mat="stone", bevel=.018, seg=3)
-B(-BAY, BAY, -.02, F + .006, -.41, .035, mat="stone", bevel=.012, seg=3)
+B(-BAY - .16, BAY + .16, 0, .085, -.02, .36, mat="stone", bevel=.018, seg=3)
+B(-BAY, BAY, 0, F + .006, -.41, .035, mat="stone", bevel=.012, seg=3)
 B(-BAY, BAY, HEAD - .02, HEAD + .02, -.4, -.1, mat="frame", bevel=.003)
 fx = DW / 2
 for s in (-1, 1):
@@ -237,7 +237,7 @@ R = S.node("rear door", (bx1, F, -D + .225))
 for x0, x1 in ((bx0 - .06, bx0), (bx1, bx1 + .06)):
     B(x0, x1, .02, bt + .06, -D + .015, -D + .212, mat="frame", bevel=.005)
 B(bx0, bx1, bt, bt + .06, -D + .015, -D + .212, mat="frame", bevel=.005)
-B(bx0 - .06, bx1 + .06, -.02, F + .004, -D - .06, -D + .2, mat="stone", bevel=.014)
+B(bx0 - .06, bx1 + .06, 0, F + .004, -D - .06, -D + .2, mat="stone", bevel=.014)
 for x0, x1, y0, y1 in ((bx0, bx0 + .015, F, bt), (bx1 - .015, bx1, F, bt), (bx0, bx1, bt - .015, bt)):
     B(x0, x1, y0, y1, -D + .11, -D + .148, mat="frame", bevel=.003)
 n = 6
@@ -303,11 +303,11 @@ def trough(x0, x1, z0, z1, h, n):
     for i in range(n):
         for x in (x0, x1 - t):
             a, c = z0 + (z1 - z0) * i / n, z0 + (z1 - z0) * (i + 1) / n
-            B(x, x + t, -.02, h - .1, a + .003, c - .003, mat="stone", bevel=.014, seg=2)
+            B(x, x + t, 0, h - .1, a + .003, c - .003, mat="stone", bevel=.014, seg=2)
         for x in (x0 - .025, x1 - t - .01):
             B(x, x + t + .035, h - .1, h, a + .003 - (.025 if i == 0 else 0), c - .003 + (.025 if i == n - 1 else 0), mat="stone", bevel=.02, seg=2)
     for z in (z0, z1 - t):
-        B(x0 + t, x1 - t, -.02, h - .1, z + .002, z + t - .002, mat="stone", bevel=.012)
+        B(x0 + t, x1 - t, 0, h - .1, z + .002, z + t - .002, mat="stone", bevel=.012)
         B(x0 + t + .012, x1 - t - .012, h - .1, h, z - (.025 if z == z0 else .01), z + t + (.01 if z == z0 else .025), mat="stone", bevel=.02, seg=2)
     B(x0 + t - .01, x1 - t + .01, h - .16, h - .07, z0 + t - .01, z1 - t + .01, mat="soil", bevel=0)
 
