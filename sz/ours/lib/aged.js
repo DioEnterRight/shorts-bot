@@ -17,7 +17,7 @@ import { rng } from '../core/util.js';
 
 // every scan with the first 12 characters of its sha256 (tests/test_aged_textures.py): a changed picture is a changed library
 export const TEX = {
-  'asphalt_col.jpg': '9b251152f2e0', 'asphalt_nor.jpg': 'f5dbf9d94e8f', 'brick_col.jpg': 'b786c6cd18f3', 'brick_id.jpg': '4f2bdbb44f49',
+  'asphalt_col.jpg': '9b251152f2e0', 'asphalt_nor.jpg': 'f5dbf9d94e8f', 'brick_col.jpg': 'b786c6cd18f3', 'brick_id.jpg': '87fefcd5b6a8',
   'brick_nor.jpg': 'adbd5ae99d35', 'concrete_col.jpg': 'd08d10e7ec53', 'concrete_nor.jpg': 'c16ac7a19305', 'concrete_rough.jpg': '6ae6f81aced2',
   'leather_col.jpg': '3e23c4033965', 'leather_nor.jpg': '9b8535d689ff', 'linen_col.jpg': '16584f8415ce', 'linen_nor.jpg': 'b5fef28bce50',
   'oak_col.jpg': '81cb384f01cc', 'pavement_col.jpg': '925bf488cf1e', 'pavement_nor.jpg': '896d69439def', 'pine_col.jpg': 'a32669c99efa',
@@ -124,6 +124,9 @@ const F_OUT = `#ifdef AG_MIRROR
 const LIGHT_END = `#include <lights_fragment_end>
 #if defined(AG_LEAF) && NUM_DIR_LIGHTS > 0
 reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.1, .5) * directionalLights[0].color * max(0., .25 - dot(normal, directionalLights[0].direction)) * .1;
+#endif
+#ifdef AG_WOOD   // the room light knows no walls: at a flat angle a board would mirror a bright window through them
+{ float f = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.); reflectedLight.indirectSpecular *= mix(1., .3, f * f); }
 #endif
 #ifdef AG_MIRROR
 reflectedLight.indirectSpecular *= 1. - uAgM.w * smoothstep(.9, .99, vAUp);
