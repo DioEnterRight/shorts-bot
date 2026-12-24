@@ -21,7 +21,7 @@ const stud = c => { c.beginPath(); c.arc(0, 0, .075, 0, 7); c.lineWidth = .06; c
 // The two loose ends of the dupatta, thrown back over the shoulders. They are cut from the pose alone (feet, sway of the hips, wind), never from the frame before, so a film may start at any frame.
 // Each end is a chain of short pieces that keeps its length: it hangs down the back, streams out behind her when she walks, a wave runs from the neck to the fringe with every step, it falls back when she stops.
 let BODY = null;   // the body's painter and its place on the canvas, set by the costume in the same draw call
-const N = 16, LEN = .6;
+const N = 16, LEN = .56;
 function gait(S) {   // w: how much she walks (0 stands, 1 walks), ph: where she is in the step
   const f = S.feet || {}, xz = p => p.isVector3 ? [p.x, p.z] : [p[0], p[2]]; let d = 0;
   if (f.L && f.R && f.L.p && f.R.p) { const a = xz(f.L.p), b = xz(f.R.p), y = S.yaw || 0; d = (a[0] - b[0]) * Math.cos(y) + (a[1] - b[1]) * Math.sin(y); }
@@ -29,7 +29,7 @@ function gait(S) {   // w: how much she walks (0 stands, 1 walks), ph: where she
   return { w: w * w * (3 - 2 * w), ph: Math.atan2(sy, cx) };
 }
 function chain(S, t, sg) {   // the middle line of one end, in metres from its root: [back, down, to her left]
-  const { w: g, ph } = gait(S), wind = clamp(S.wind || 0), w = Math.max(g, wind), lift = w - .13 * Math.sin(2 * Math.PI * w), own = sg > 0 ? 0 : 2.1, q = [[0, 0, 0]], h = LEN * (sg > 0 ? 1 : .9) / N;
+  const { w: g, ph } = gait(S), wind = clamp(S.wind || 0), w = Math.max(g, wind), lift = w - .13 * Math.sin(2 * Math.PI * w), own = sg > 0 ? 0 : 2.1, q = [[0, 0, 0]], h = LEN * (sg > 0 ? 1 : .8) / N;
   for (let i = 1; i <= N; i++) { const u = i / N, [b, d, l] = q[i - 1];
     const th = .03 + lift * ((sg > 0 ? 1.12 : .82) + .2 * u) + g * (.1 + .5 * u) * Math.sin(2 * ph + own - 3.4 * u) + wind * (1 - g) * (.08 + .4 * u) * Math.sin(t * 7 + own - 4.2 * u) + (1 - w) * .07 * u * Math.sin(t * 2.1 + own);
     const side = (1 - w) * u * (.04 * sg + .06 * Math.sin(t * 1.7 + own)) + w * u * (.5 * sg + .3 * Math.sin(ph + own - 2 * u)), c = Math.cos(side);
