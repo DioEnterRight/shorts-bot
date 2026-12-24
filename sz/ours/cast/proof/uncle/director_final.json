@@ -1,31 +1,68 @@
 {
  "id": "uncle",
  "stage": "final",
- "round": 5,
- "sha": "304688642a07811f",
- "verdict": "pass",
+ "round": 6,
+ "sha": "339563e57fe2a731",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The lower torso and trousers are see-through in the scene render",
+   "where": "final_scene.jpg, all three frames, trouser band under the sweater hem",
+   "fix": "Make the trouser and lower-torso layer opaque (alpha, depth and blend, draw order versus legs and floor), then re-render the scene frames."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
+   "where": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
+   "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+  }
+ ],
  "answer": {
-  "film_sha": "ced8012812b41bd9",
-  "sight": "7057",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "dc22d9470d82eec6",
+  "sight": "5382",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Nothing is weaker than the pack character. The uncle has the same thick black outline, the same soft shading and the same lidded-eye glasses look as the pack CASHIER. He carries more detail than the pack figure: argyle front, ribbed sweater, muffler with striped ends, key ring, pen, laced boots and a dark side-hair patch. Two small differences, neither a fault. He has no eyebrows, where the pack cashier has faint ones. His hands are a white cuff with a skin-coloured fist, where the pack uses white mitts. Both fit the house look.",
-   "2": "Yes. At phone size the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon muffler all read in half a second. The key ring and pen are too small to see in the scene frames. They do read in the front turnaround, and the facts mark the key ring as the one strong trait. That is a note, not a fix.",
-   "3": "No render fault on the figure. The outline is clean and there are no holes or flicker. The muffler tail shows behind the head and body in the side and back views. In the scene, the box hides the uncle's lower body in frames 1 and 3 and his thin leg reads as behind it. The can handle sits at his fist in all three frames."
+   "1": "The uncle is on par with the pack cast in the side-by-side. He has the same thick outline, the same shading and the same face language. The argyle, the knit ribbing, the maroon muffler with one end in front and one behind, the key ring, the pen, the square glasses and the moustache are all there and read well. The back view has a dark side-hair band that matches the pack's back views. In the kitchen scene, though, the lower torso is weaker. In all three frames the trouser and hem area looks glassy: it is a darker, purple-grey translucent band, and the floor and the leg line show through it. In the side-by-side the same trousers are opaque grey. The pack characters have no see-through body. The sweater and scarf stay solid. The only soft parts allowed are the swinging leg and shoes in the middle frame, and the leg and boot behind the jar in the outer frames. The lower torso is not among those.",
+   "2": "Yes. At phone size the bald head with the dark side patch, the glasses, the moustache, the green sweater and the maroon scarf read at once. The key ring and the argyle are too small to read at phone size, but the green and maroon silhouette is enough to identify him.",
+   "3": "Yes, one fault. The trouser/hem area of the torso lets the background and the leg line show through in all three frames. It is most visible in the middle frame, where the leg line crosses it, and in the right frame, where the boots show through at the hem. I found no other edge faults, holes or flicker. The mid-step leg and shoes are soft, which is allowed. The hand on the jar handle sits in the right place, with no clipping and no gap."
   },
   "hands": {},
   "findings": [
    {
+    "severity": "blocking",
+    "time": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
+    "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
+    "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+   },
+   {
     "severity": "note",
-    "time": "scene frames 1-3",
-    "what": "The key ring, the strong trait, is not visible in the scene frames. The sweater and box hide it.",
-    "fix": "Optional: in a film shot, turn him toward the camera for a beat so the keys show."
+    "time": "final_scene.jpg, left and right frames",
+    "what": "The hand hangs on top of the jar's bail like a mitten. It reads as holding, with no gap or clipping.",
+    "fix": "None needed. Finger wrap would be extra polish."
+   },
+   {
+    "severity": "note",
+    "time": "final_phone.jpg",
+    "what": "The key ring and the argyle, the character's strong trait, are almost invisible at phone size in the walking pose, because the arm and jar cover the belt.",
+    "fix": "Optional: show the key ring on the near hip in the hero pose."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "The lower torso and trousers are see-through in the scene render",
+    "where": "final_scene.jpg, all three frames, trouser band under the sweater hem",
+    "fix": "Make the trouser and lower-torso layer opaque (alpha, depth and blend, draw order versus legs and floor), then re-render the scene frames."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
+    "where": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
+    "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+   }
+  ]
  },
  "files": [
   "final_side_by_side.jpg",
@@ -59,6 +96,12 @@
   {
    "round": 4,
    "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "304688642a07811f",
    "verdict": "pass",
    "fixes": []
   }

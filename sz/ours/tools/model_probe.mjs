@@ -46,7 +46,8 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(g, true), size = box.getSize(new THREE.Vector3());
   let tris = 0, meshes = 0; const names = new Set(), handles = [];
-  g.traverse(o => { if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
+  // (a part named exactly 'handle' may be a group of several meshes, as tools/hand_measure.mjs and stagecheck take it)
+  g.traverse(o => { if (!o.isMesh && o.name === 'handle') { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
     if (o.name) names.add(o.name); if (/handle/i.test(o.name)) { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } });
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
     names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], opens: ((api.api && api.api.opens) || []).map(({ name, part, kind, inside, motion, limits, source }) => ({ name, part, kind, motion, limits, source, inside })), sections: ((api.api && api.api.sections) || []).map(q => q.name), spec: (api.api && api.api.spec) || null };

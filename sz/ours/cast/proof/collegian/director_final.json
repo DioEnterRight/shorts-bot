@@ -1,40 +1,34 @@
 {
  "id": "collegian",
  "stage": "final",
- "round": 5,
- "sha": "0a61c6bc0589dada",
+ "round": 6,
+ "sha": "a258a12c6ec1c511",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "98ba7930167ad04e",
-  "sight": "8398",
+  "film_sha": "a76484f51b10f1f7",
+  "sight": "4328",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Ours matches the pack character next to it in line weight, outline, flat colour, eye and mouth style and proportions. It is slightly richer, with plaid, stubble, blush and curly hair. Nothing is weaker. The only difference is the shoes: the pack's are plain white boots, ours are white sneakers with red lacing. That matches the facts. The facts are all present: open red check over white tee, jeans, grey backpack, white earphone cord on the chest, grey steel cuffs on both wrists, curly hair, stubble, almond skin, no logo.",
-   "2": "Yes. At phone size the curly black hair, red check shirt and grey-blue pack straps read at once. The face reads as a calm, heavy-lidded smirk. The white earphone cord and the tee are small at that size, but the red check carries the costume. In the scene frames the backpack reads a little like a navy vest or outline, because it is darker and bluer than the grey in the turnaround. That is a note only.",
-   "3": "No real faults. Small notes: (a) in the middle scene frame a small stray hair tuft or kink sticks out at the right of the hair; (b) in the right scene frame a sliver of leg or shoe peeks out beside the box edge; (c) the pack in the scene is drawn darker and bluer than the turnaround's grey. None of these is blocking."
+   "1": "No real weakness against the pack cast. Our figure has the same thick outline, the same flat face style (heavy-lidded eyes, blush, smile), the same stick limbs and the same mitten-style cuffs. It carries more detail than the pack kid: stubble, curls, plaid, backpack, earphone cord and white sneakers. Every item in the facts is present: open red check over a white tee, blue jeans, grey pack on both shoulders, white earphones at the neck, steel cuffs, white sneakers, no logo. Minor notes only. The pack is slightly blue-grey rather than clearly grey, and the hair is a black mass with little highlight.",
+   "2": "Yes. At phone size the black curly hair, the almond face and the red check torso with the dark pack straps read in under half a second. The white tee and earphone cord are only clear in the front view. In the scene frames the figure is turned 3/4, so they are small and hidden behind the plaid. That is acceptable because the plaid and hair carry the read.",
+   "3": "No blocking fault. The outlines are clean and there are no holes or flicker. The curve of the arm line over the shirt is consistent with the pack's arms. In the scene, frame 1 (at 8% to 40% of the width) and frame 3 show the legs mostly hidden behind the can and box, and the feet hardly show. This is a staging overlap, not a render fault. The can handle sits in the fist with no visible clipping or gap, though no grip crops were supplied."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frame 2",
-    "what": "A small stray kink in the hair outline on the right side reads as a slight edge glitch.",
-    "fix": "Optional: smooth that curl in the hair silhouette."
+    "time": "scene frames 1 and 3",
+    "what": "The legs and sneakers are mostly hidden behind the can and box. The white sneakers (a facts item) read only in frame 2 and the turnaround.",
+    "fix": "Optional: frame the feet clear of the can when the sneakers need to read."
    },
    {
     "severity": "note",
-    "time": "scene frame 3",
-    "what": "A sliver of leg or foot shows at the lower left of the box, where the figure stands behind it.",
-    "fix": "Optional: hide it or step the figure clear of the box."
-   },
-   {
-    "severity": "note",
-    "time": "scene frames",
-    "what": "The backpack reads blue-navy in the scene lighting against grey in the turnaround.",
-    "fix": "Optional: lift the grey a little in the scene so it reads as grey."
+    "time": "turnaround",
+    "what": "The backpack reads blue-grey. The facts say grey.",
+    "fix": "Optional: desaturate the pack slightly."
    }
   ],
   "fixes": []
@@ -80,6 +74,12 @@
     "The backpack, a grey pack on both shoulders per the facts, reads as a navy vest. Two dark panels frame the torso and no pack body shows. It is darker and bluer than grey.",
     "The white tee and the white earphone cord, the one strong trait named in the facts, are not visible in the scene. The torso reads as a closed plaid shirt (the SZ34 pattern: costume front lost off-fron"
    ]
+  },
+  {
+   "round": 5,
+   "sha": "0a61c6bc0589dada",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

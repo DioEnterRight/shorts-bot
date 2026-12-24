@@ -8,6 +8,18 @@
    "judge": "claude",
    "sha": "339563e57fe2a731",
    "director_round": 4
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "339563e57fe2a731",
+   "director_round": 6
   }
  ]
 }

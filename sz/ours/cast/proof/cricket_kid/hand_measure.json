@@ -1,7 +1,7 @@
 {
  "who": "cricket_kid",
  "prop": "br_handlamp",
- "sha": "0699d88b1f6ae0f3",
+ "sha": "d298527c940c9337",
  "times": [
   1.1,
   2.1,
@@ -41,18 +41,18 @@
    "part": "handlamp handle",
    "kind": "fist",
    "hold": "bail",
-   "gap_mm": 5.6,
-   "body_mm": 68.6,
+   "gap_mm": 5.7,
+   "body_mm": 68.5,
    "thick_mm": 42,
    "wrap_deg": 360,
-   "axis_deg": 16,
+   "axis_deg": 14.7,
    "wrist_deg": 28.9,
    "along": 0.08,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.376,
-    0.62
+    0.37,
+    0.621
    ]
   },
   {
@@ -63,17 +63,17 @@
    "kind": "fist",
    "hold": "bail",
    "gap_mm": 6,
-   "body_mm": 68,
+   "body_mm": 68.2,
    "thick_mm": 42.7,
    "wrap_deg": 360,
-   "axis_deg": 12,
+   "axis_deg": 12.1,
    "wrist_deg": 28.9,
    "along": 0.08,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.708,
-    0.621
+    0.709,
+    0.623
    ]
   },
   {

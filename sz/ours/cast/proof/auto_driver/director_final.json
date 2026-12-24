@@ -1,34 +1,34 @@
 {
  "id": "auto_driver",
  "stage": "final",
- "round": 5,
- "sha": "ef89ae9608d3c834",
+ "round": 6,
+ "sha": "9fdd9cff1af3ddee",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3c9bfa48ad140a39",
-  "sight": "9286",
+  "film_sha": "c6dd3b4e20c13dcf",
+  "sight": "3482",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "He holds up next to the pack cast. The outline weight, flat cel colour, droopy-lidded face and mitten-style hands match. He is slightly weaker in three places. (a) The hair is one flat black bowl with no highlight, and the back view is a solid black disc, while the pack hair has a sheen band and strands. (b) The khaki shirt has thin vertical rib lines, and the pack shirts have stitching and seam detail. (c) The back of the torso is a plain khaki slab with no yoke or seam. All three are polish only.",
-   "2": "Yes. At phone size the black hair, the sunglasses pushed up, the thin moustache and the heavy-lidded look read at once. The khaki shirt and blue neck cloth read as a work uniform. The red tee, the badge and the key ring are small at phone size. The keys show only as a tiny ring at the belt, and the red tee shows only in the front view, because the scene frames are 3/4 on.",
-   "3": "I see no render fault. The outline is clean. There is no hole and no flicker, and the sleeves and cuffs overlap the body correctly. In the scene frames the legs and shoes are drawn correctly, and the box hides them where it should. The can handle sits in the fist with no gap and no clipping, both while he carries it (left and middle frames) and when he sets it on the box (right frame)."
+   "1": "Ours matches the pack in line weight, outline, flat shading with ribbed texture, face charm and hand style. The face is stronger than the pack's, with heavy lids, moustache, stubble and a smirk. The one weaker spot is the back view. The hair is almost a flat black blob with a single thin highlight, where the pack's backs show a clear hair sheen. The costume is complete against the facts: khaki shirt over a red tee, a round pocket badge, a blue handkerchief, a key ring on the belt, dark jeans, black slip-ons, swept-back hair with sunglasses pushed up, and brown skin. The facts name no lettering, and none is visible.",
+   "2": "Yes. At phone size the heavy-lidded smirking face, the sunglasses on the hair and the khaki body with the blue neck scarf read at once. The red tee shows only in the front view and is hidden in the scene's 3/4 views. The keys and the badge are too small to read on the phone strip, which is acceptable for a trait prop.",
+   "3": "I see no real fault. The outline is clean, and I see no holes, flicker or wrong overlaps. In the scene frames the hand sits on the can's handle with no gap and no clipping. The feet are partly hidden behind the can and box in the first and third frames, but that reads as natural depth. One small grey patch sits at the right temple in the scene's 3/4 views. It may be a hair or ear highlight, so I list it as a note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "turnaround, front and back views",
-    "what": "The hair reads as a flat black bowl. The back view is a solid black disc with no highlight, unlike the pack hair.",
-    "fix": "Optional: add a soft sheen band and a few swept-back strand lines, as on the pack hair."
+    "time": "scene frames 1 and 3",
+    "what": "A small light grey patch at the temple or sideburn in the 3/4 view. It could read as grey hair, which the facts do not name.",
+    "fix": "Optional. Darken it to match the black hair, or leave it if it is meant as an ear or hair highlight."
    },
    {
     "severity": "note",
     "time": "back view",
-    "what": "The khaki shirt back is a plain slab. The brief does not source any back detail, so this is not a required fix.",
-    "fix": "Optional: add a centre seam or a yoke line."
+    "what": "The back of the hair is a nearly flat black mass, where the pack's backs show a hair sheen.",
+    "fix": "Optional. Add a second highlight arc to the back of the hair."
    }
   ],
   "fixes": []
@@ -65,6 +65,12 @@
   {
    "round": 4,
    "sha": "1a1f5ab48f3f2357",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "ef89ae9608d3c834",
    "verdict": "pass",
    "fixes": []
   }

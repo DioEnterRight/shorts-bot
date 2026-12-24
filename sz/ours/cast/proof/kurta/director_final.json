@@ -1,43 +1,120 @@
 {
  "id": "kurta",
  "stage": "final",
- "round": 3,
- "sha": "8be887a6e7bd7168",
- "verdict": "pass",
+ "round": 4,
+ "sha": "20231b4dc677f4bb",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Legs lost against the floor",
+   "where": "scene strip",
+   "fix": "Black outline and a lighter fill on the churidar legs."
+  },
+  {
+   "kind": "judge",
+   "what": "Ghosted lower body and missing legs in the walking pose",
+   "where": "scene strip, middle frame",
+   "fix": "Opaque kurta and legs, legs drawn with outlines from the hem to the shoes, correct draw order."
+  },
+  {
+   "kind": "judge",
+   "what": "Dark smudges on the hem",
+   "where": "side-by-side back and side views",
+   "fix": "Remove or clip the shadow overlay on the hem."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes.",
+   "where": "scene strip, all frames",
+   "fix": "Give the legs the pack's black outline and a lighter dark-maroon fill so they separate from the floor."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn. A solid part has a see-through face.",
+   "where": "scene strip, middle frame (walking)",
+   "fix": "Make the kurta and legs fully opaque in the walk pose. Check the alpha or blend on the lower-body card and the leg strokes. Draw legs from the hem to each shoe with a visible outline, and keep the draw order correct against the jug and floor."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot.",
+   "where": "side-by-side sheet, back view and side view",
+   "fix": "Find the source (a shadow decal or overlay on the hem card). Remove it or clip it to the floor shadow so the kurta hem is clean."
+  }
+ ],
  "answer": {
-  "film_sha": "dbea4841eaa7bd15",
-  "sight": "2750",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "91813733cbd2e25b",
+  "sight": "8104",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Side by side, our character holds up well against the pack. The line weight, outline, ribbed waistcoat texture, mitten-style hands and boots all match the pack's cast. Slightly weaker points: (a) the hair is a heavier, glossier black helmet than the pack's flatter hair, and it makes the head read a bit large; (b) the kurta stops at the hip, so it does not read as 'to the knee' (the pack body shape forces this); (c) the white pocket square, which is the one strong trait, is a tiny white diamond on the chest in the front turnaround and does not show in the scene frames. None of these is a model error.",
-   "2": "Yes for the costume. The maroon waistcoat over the mustard kurta with the white motifs, the black hair and the sleepy-eyed face all read in half a second in final_phone.jpg. The handkerchief does not read at phone size. The face is clear, with a half-lidded look, blush and a smile.",
-   "3": "No clear fault on the figure. Minor: (a) in the back turnaround there is a darker smudge near the right hem of the kurta that looks like a shadow or overlap artifact, not a design element; (b) in scene frame 1 the legs disappear behind the foreground crate, which is a correct overlap. The lantern hangs from the fist and rests on the crate in frame 3 with no visible gap or clipping at this size."
+   "1": "Line weight, face and charm match the pack. The maroon waistcoat over the mustard kurta with the ivory zigzag hem is as detailed as the pack's polka-dot dress. It is weaker in four places. (a) The welt pocket and side slits that the facts name are not visible in any view. (b) The handkerchief shows only in the front view, as a tiny white tag, and is lost in the 3/4 and scene views. (c) The churidar legs are thin dark maroon sticks that nearly vanish against the shadow and the dark floor lines, while the pack's legs are crisp black. (d) There are dark smudge marks at the lower hem, on the right side of the back view and near the right hem of the side view. The pack figures have no such marks.",
+   "2": "Yes for the face and the colours. The black hair, almond face with half-lidded smirk, maroon over mustard and the steel jug read in half a second. The white handkerchief and the buttons do not read at phone size in the 3/4 scene views, so the one strong trait is lost there.",
+   "3": "Yes. In the scene strip, middle frame (the walking frame), the lower body (kurta hem, legs) looks semi-transparent: the checker floor and the jug show through it, and the dark legs are missing between the hem and the shoes. The shoes then look detached from the body, one left and one right of the jug. The same ghosting is faintly there in the right frame, where the dark leg is faint behind the jug. Separately, there are the dark smudges on the hem in the side-by-side sheet (back and side views)."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "turnaround, front",
-    "what": "The folded white handkerchief, the facts' one strong trait, is a very small white diamond. It cannot be seen in the scene or phone frames.",
-    "fix": "Optional: make it about 1.5x larger with a clearer white fold and a small outline, so it reads on a 3/4 chest."
+    "severity": "blocking",
+    "time": "scene strip, middle frame (walking)",
+    "what": "The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn. A solid part has a see-through face.",
+    "fix": "Make the kurta and legs fully opaque in the walk pose. Check the alpha or blend on the lower-body card and the leg strokes. Draw legs from the hem to each shoe with a visible outline, and keep the draw order correct against the jug and floor."
    },
    {
-    "severity": "note",
-    "time": "turnaround, back",
-    "what": "A dark patch near the lower right of the kurta back reads like a smudge.",
-    "fix": "Optional: check whether it is the shadow layer or the slit and clean it up."
+    "severity": "blocking",
+    "time": "side-by-side sheet, back view and side view",
+    "what": "Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot.",
+    "fix": "Find the source (a shadow decal or overlay on the hem card). Remove it or clip it to the floor shadow so the kurta hem is clean."
+   },
+   {
+    "severity": "blocking",
+    "time": "scene strip, all frames",
+    "what": "The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes.",
+    "fix": "Give the legs the pack's black outline and a lighter dark-maroon fill so they separate from the floor."
    },
    {
     "severity": "note",
     "time": "all views",
-    "what": "The kurta ends at the hip and the hem embroidery is a red zigzag. The facts name an ivory embroidered hem. Both are acceptable within the pack rig.",
-    "fix": "Optional: make the hem band ivory with red stitching."
+    "what": "The welt pocket and side slits named in the facts are not visible, and the handkerchief is only visible from the front.",
+    "fix": "Optional: add a visible welt pocket and side slit lines, and a larger handkerchief that also shows in 3/4."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Ghosted lower body and missing legs in the walking pose",
+    "where": "scene strip, middle frame",
+    "fix": "Opaque kurta and legs, legs drawn with outlines from the hem to the shoes, correct draw order."
+   },
+   {
+    "what": "Dark smudges on the hem",
+    "where": "side-by-side back and side views",
+    "fix": "Remove or clip the shadow overlay on the hem."
+   },
+   {
+    "what": "Legs lost against the floor",
+    "where": "scene strip",
+    "fix": "Black outline and a lighter fill on the churidar legs."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn. A solid part has a see-through face.",
+    "where": "scene strip, middle frame (walking)",
+    "fix": "Make the kurta and legs fully opaque in the walk pose. Check the alpha or blend on the lower-body card and the leg strokes. Draw legs from the hem to each shoe with a visible outline, and keep the draw order correct against the jug and floor."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot.",
+    "where": "side-by-side sheet, back view and side view",
+    "fix": "Find the source (a shadow decal or overlay on the hem card). Remove it or clip it to the floor shadow so the kurta hem is clean."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes.",
+    "where": "scene strip, all frames",
+    "fix": "Give the legs the pack's black outline and a lighter dark-maroon fill so they separate from the floor."
+   }
+  ]
  },
  "files": [
   "final_side_by_side.jpg",
@@ -55,6 +132,12 @@
   {
    "round": 2,
    "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "8be887a6e7bd7168",
    "verdict": "pass",
    "fixes": []
   }

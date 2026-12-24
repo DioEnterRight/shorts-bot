@@ -1,3 +1,3 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-all-dhoti python sz/ours/tools/cast_lib.py rough dhoti; python sz/ours/tools/cast_round.py measure dhoti --prop br_handlamp; python sz/ours/tools/cast_lib.py mid dhoti
-all-rider python sz/ours/tools/cast_lib.py rough rider; python sz/ours/tools/cast_round.py measure rider --prop br_handlamp; python sz/ours/tools/cast_lib.py mid rider
+all-kurta python sz/ours/tools/cast_lib.py rough kurta; python sz/ours/tools/cast_round.py measure kurta --prop br_handlamp; python sz/ours/tools/cast_lib.py mid kurta
+all-hoodie_girl python sz/ours/tools/cast_lib.py rough hoodie_girl; python sz/ours/tools/cast_round.py measure hoodie_girl --prop br_handlamp; python sz/ours/tools/cast_lib.py mid hoodie_girl

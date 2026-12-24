@@ -13,7 +13,7 @@ function hood(c, B, under) {
   const H = hull(P), path = () => { c.beginPath(); H.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
   const rim = d => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - d * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; if (under) c.globalCompositeOperation = 'destination-over';
-  if (under) { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); rim(.2); c.lineWidth = .016; c.strokeStyle = C.md; c.stroke(); path(); c.fillStyle = C.m; c.fill(); }   // (behind: the stroke first, then the fill goes under it)
+  if (under) { path(); c.lineWidth = B.wOut * 1.15; c.strokeStyle = OUT; c.stroke(); rim(.2); c.lineWidth = .016; c.strokeStyle = C.md; c.stroke(); path(); c.fillStyle = C.m; c.fill(); }   // (behind: the stroke first, then the fill goes under it)
   else { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); rim(.17); for (let i = 12; i >= 0; i--) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - .03 * (1 - u * u)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = C.mi; c.fill(); c.lineWidth = .014; c.strokeStyle = OUT; c.stroke(); rim(.23); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); }
   c.restore();
 }

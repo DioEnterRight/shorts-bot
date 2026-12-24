@@ -8,6 +8,20 @@
    "judge": "claude",
    "sha": "20231b4dc677f4bb",
    "director_round": 5
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn. A solid part has a see-through face.",
+    "finding: Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot.",
+    "finding: The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "20231b4dc677f4bb",
+   "director_round": 4
   }
  ]
 }

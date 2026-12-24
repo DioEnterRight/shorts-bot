@@ -1209,6 +1209,430 @@
      "source": "S"
     }
    ]
+  },
+  {
+   "id": "in_tiffin",
+   "what": "Indian three-tier steel lunch carrier (tiffin, dabba): domed lid, two side catches, carrying bail; rice, potato curry and rotis inside (ours, 1.4x)",
+   "module": "sz/ours/props/in_tiffin.js",
+   "episode_path": "props/in_tiffin.js",
+   "demo": "m=props/in_tiffin",
+   "tags": {
+    "kind": "lunch carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "type": "three-tier tiffin carrier",
+   "copy_for": "sz/ours/cast/in_props.js",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand closes round the top of the handle (the origin)"
+    }
+   ],
+   "poly": 23180,
+   "size_m": [
+    0.2114,
+    0.4259,
+    0.2603
+   ],
+   "target_m": [
+    0.2114,
+    0.4259,
+    0.2603
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/tiffin/",
+   "glb": null,
+   "facts": "Real about 0.15 m across and 0.30 m tall. 'S': \"Tiffin carriers are opened by unlocking a small catch on either side of the handle\" (en.wikipedia.org/wiki/Tiffin_carrier, read 2026-12-23; it also gives the rice to the bottom tier). [A] every travel in degrees and metres. The handle falls back, the catches flip, then the lid and the tiers come off one by one and are set down beside it: open it while it stands. Held in one hand by the bail (a part named handle).",
+   "held": true,
+   "sections": [
+    "top tier",
+    "middle tier",
+    "bottom tier"
+   ],
+   "opens": [
+    {
+     "name": "lid",
+     "part": "lid",
+     "kind": "slide",
+     "motion": "lift off and set down",
+     "limits": {
+      "m": [
+       0,
+       0.3611
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "tier 3",
+     "part": "tier 3",
+     "kind": "slide",
+     "motion": "lift off and set down",
+     "limits": {
+      "m": [
+       0,
+       0.3423
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "tier 2",
+     "part": "tier 2",
+     "kind": "slide",
+     "motion": "lift off and set down",
+     "limits": {
+      "m": [
+       0,
+       0.302
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "carry swing",
+     "part": "carry swing",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "catch L",
+     "part": "catch L",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "S"
+    },
+    {
+     "name": "catch R",
+     "part": "catch R",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "S"
+    }
+   ]
+  },
+  {
+   "id": "in_kettle",
+   "what": "Indian street tea seller's aluminium kettle: dented, sooty, a checked rag round the bail, tea inside (ours, 1.4x)",
+   "module": "sz/ours/props/in_kettle.js",
+   "episode_path": "props/in_kettle.js",
+   "demo": "m=props/in_kettle",
+   "tags": {
+    "kind": "tea kettle",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "type": "aluminium tea kettle with a wire bail",
+   "copy_for": "sz/ours/cast/in_props.js",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand closes round the top of the handle (the origin)"
+    }
+   ],
+   "poly": 16614,
+   "size_m": [
+    0.3986,
+    0.4029,
+    0.2758
+   ],
+   "target_m": [
+    0.3986,
+    0.4029,
+    0.2758
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/kettle/",
+   "glb": null,
+   "facts": "[A] real about 0.20 m across and 0.29 m tall, and how far lid and bail move. The bail falls back away from the spout, then the lid lifts off and is set down: open it while it stands. Held in one hand by the bail (a group named handle).",
+   "held": true,
+   "sections": [
+    "inside the kettle"
+   ],
+   "opens": [
+    {
+     "name": "lid",
+     "part": "lid",
+     "kind": "slide",
+     "motion": "lift off and set down",
+     "limits": {
+      "m": [
+       0,
+       0.3086
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "carry swing",
+     "part": "carry swing",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "in_chai_rack",
+   "what": "Indian tea boy's welded wire carrier with six small glasses of milk tea (ours, 1.4x)",
+   "module": "sz/ours/props/in_chai_rack.js",
+   "episode_path": "props/in_chai_rack.js",
+   "demo": "m=props/in_chai_rack",
+   "tags": {
+    "kind": "tea glass carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "type": "six-glass wire tea carrier",
+   "copy_for": "sz/ours/cast/in_props.js",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand closes round the top of the handle (the origin)"
+    }
+   ],
+   "poly": 16380,
+   "size_m": [
+    0.1641,
+    0.3374,
+    0.2523
+   ],
+   "target_m": [
+    0.1641,
+    0.3374,
+    0.2523
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/chai_rack/",
+   "glb": null,
+   "facts": "[A] real about 0.17 x 0.11 m and 0.24 m tall. An open wire frame: it has no room inside, so it lists no section (opencheck's row 'sections' stays red for it, not silenced; every other row passes). Each glass lifts out of its ring; the handle is one bent wire welded to the frame. Held in one hand by the handle.",
+   "held": true,
+   "sections": [],
+   "opens": [
+    {
+     "name": "glass 1",
+     "part": "glass 1",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glass 2",
+     "part": "glass 2",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glass 3",
+     "part": "glass 3",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glass 4",
+     "part": "glass 4",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glass 5",
+     "part": "glass 5",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glass 6",
+     "part": "glass 6",
+     "kind": "push",
+     "motion": "lift out and set down",
+     "limits": {
+      "m": [
+       0,
+       0.1239
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "in_jhola",
+   "what": "Indian block-printed cotton shoulder bag (jhola), full: gamcha, exercise book, newspaper roll, tomatoes, coriander inside (ours, real size)",
+   "module": "sz/ours/props/in_jhola.js",
+   "episode_path": "props/in_jhola.js",
+   "demo": "m=props/in_jhola",
+   "tags": {
+    "kind": "cloth shoulder bag",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "cotton jhola",
+   "copy_for": "sz/ours/cast/in_props.js",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand closes round the top of the handle (the origin)"
+    }
+   ],
+   "poly": 12612,
+   "size_m": [
+    0.2047,
+    0.54,
+    0.336
+   ],
+   "target_m": [
+    0.2047,
+    0.54,
+    0.336
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/jhola/",
+   "glb": null,
+   "facts": "[A] real about 0.34 m wide and 0.54 m with the strap, and how far the mouth is pulled apart. The strap falls back and the mouth opens by its shape. Carried in one hand by the strap (a part named handle).",
+   "held": true,
+   "sections": [
+    "inside the bag"
+   ],
+   "opens": [
+    {
+     "name": "mouth",
+     "part": "mouth",
+     "kind": "soft",
+     "motion": "pulled apart",
+     "limits": {
+      "m": [
+       0.046,
+       0.091
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "strap swing",
+     "part": "strap swing",
+     "kind": "turn",
+     "motion": "falls back",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    }
+   ]
   }
  ]
 }

@@ -44,7 +44,8 @@ QUESTIONS = {
     "mid": ["(rough_views.jpg is only the costume reference, already passed; a piece on the front or the left may be out of view while the person walks side-on, the last frame shows the front. The grey lamp is the same test prop for every person; hand props of their own are proved apart.) In the room's light, does the character still read (face, skin, costume pieces), with no part lost against the background?",
             "Strip: does the person take the prop, walk with it and set it down the way a person does (no slide, no pop, nothing passes through the body)?",
             "Does loose cloth, hair or headwear stay attached while walking?"],
-    "final": ["Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
+    "final": ["(How these pictures are made: they are single frames of a film at its final settings, with its motion blur. In the middle frame of final_scene.jpg the person is in mid-step: the swinging leg and the "
+              "shoes are soft there, and only they may be; anything else that lets the background through is a fault. The engine also throws the sun's shadow of the person's own arm on their clothes.) Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
               "At phone size, do the face and the costume read in half a second?",
               "Is there any render fault (edge, hole, flicker, a wrong overlap) on the figure in these frames?"],
 }

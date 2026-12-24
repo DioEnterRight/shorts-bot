@@ -2,7 +2,7 @@
  "who": "kurta",
  "prop": "farmer_hat",
  "prop_module": "sz/ours/props/farmer_hat.js",
- "prop_sha": "feb2d2daf0ef18e8",
+ "prop_sha": "06a0b1abe26b15a9",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
