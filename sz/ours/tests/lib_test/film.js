@@ -39,9 +39,9 @@ export async function build(ctx) {
   const p0 = g.position.clone(), q0 = g.quaternion.clone(); let told = false;
   const creep = t => bad === 'drift' ? Math.max(0, t - 2.5) : bad === 'slip' && works.length ? Math.max(0, Math.min(K.len, t - K.starts[works[0].name])) : 0;
   // Nor does stagecheck follow a part named like a mechanism (door, lid, wheel) or see one move in a model that big: outside its time every part of `opens` must stand exactly shut or exactly
-  // open, as the walk says. A part that another opening moves too (a coupled one) and a soft one that changes only its shape are not measured.
+  // open, as the walk says. A part that another opening moves too (a coupled one, or one part with two openings) and a soft one that changes only its shape are not measured.
   const parts = (model.opens || []).map(o => ({ o, p: g.getObjectByName(o.part), by: new Set() })).filter(e => e.p), pose = p => [p.position.clone(), p.quaternion.clone()], same = (a, b) => a[0].distanceTo(b[0]) < .001 && a[1].angleTo(b[1]) < .004;
-  for (const e of parts) { e.o.set(0); const was = parts.map(q => pose(q.p)); e.at = [pose(e.p)]; e.o.set(1); e.at.push(pose(e.p)); parts.forEach((q, i) => { if (q.p !== e.p && !same(pose(q.p), was[i])) q.by.add(e); }); e.o.set(0); }
+  for (const e of parts) { e.o.set(0); const was = parts.map(q => pose(q.p)); e.at = [pose(e.p)]; e.o.set(1); e.at.push(pose(e.p)); parts.forEach((q, i) => { if (q !== e && !same(pose(q.p), was[i])) q.by.add(e); }); e.o.set(0); }
   const timed = t => { if (told) return; const k = K.k(t); for (const e of parts) { const v = k[e.o.name]; if (e.by.size || (v > 0 && v < 1) || same(pose(e.p), e.at[v])) continue; told = true; console.error(`lib_test: '${e.o.part}' is not where the walk has it at ${t.toFixed(2)} s: it moves outside its time`); return; } };
   const stands = t => { if (told || !(size > 3 || free.some(e => t >= e.t0 - .1 && t <= e.t1 + .1)) || (g.position.distanceTo(p0) < .001 && g.quaternion.angleTo(q0) < .001)) return; told = true; console.error(`lib_test: the model itself moves at ${t.toFixed(2)} s`); };
   return { dur: K.dur, camAt, cuts, noDof: [], model, staging: { establish: 1, free }, subjects: () => [],
