@@ -1621,6 +1621,12 @@
       "video_id": "RLPLSjrVBVA",
       "local_id": "20261224-003023-en-why-recipients-paid-for-lett",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-24T02:06:52+00:00",
+      "video_id": "r_ysA9AEIpg",
+      "local_id": "20261224-033000-en-the-holiday-gift-exchange-py",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2627,6 +2633,10 @@
     {
       "ts": "2026-12-24T00:07:33+00:00",
       "local_id": "20261224-003023-en-why-recipients-paid-for-lett"
+    },
+    {
+      "ts": "2026-12-24T02:06:52+00:00",
+      "local_id": "20261224-033000-en-the-holiday-gift-exchange-py"
     }
   ],
   "attempts": [
@@ -3884,6 +3894,11 @@
       "ts": "2026-12-24T00:07:33+00:00",
       "local_id": "20261224-003023-en-why-recipients-paid-for-lett",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-24T02:06:52+00:00",
+      "local_id": "20261224-033000-en-the-holiday-gift-exchange-py",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4178,5 +4193,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-24T01:54:44+00:00"
+  "last_reconcile": "2026-12-24T02:06:52+00:00"
 }
