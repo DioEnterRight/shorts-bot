@@ -125,6 +125,9 @@ const LIGHT_END = `#include <lights_fragment_end>
 #if defined(AG_LEAF) && NUM_DIR_LIGHTS > 0
 reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.1, .5) * directionalLights[0].color * max(0., .25 - dot(normal, directionalLights[0].direction)) * .1;
 #endif
+#ifdef AG_WOOD   // the room light knows no walls: at a flat angle a board would mirror a bright window through them
+{ float f = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.); reflectedLight.indirectSpecular *= mix(1., .3, f * f); }
+#endif
 #ifdef AG_MIRROR
 reflectedLight.indirectSpecular *= 1. - uAgM.w * smoothstep(.9, .99, vAUp);
 #endif`;
@@ -173,8 +176,8 @@ const rgb = h => { const c = C(h).convertLinearToSRGB(); return [c.r, c.g, c.b];
 const hair = (n, count, seed, lean = 0, spread = 3) => { const R = rng(seed), a = new Float32Array(n * n); for (let i = 0; i < count; i++) { let x = R() * n, y = R() * n; const t = lean + (R() - .5) * spread, l = 12 + R() * R() * n * .45, k = .25 + .75 * R() * R(), b = (R() - .5) * .004; let g = t;
   for (let s = 0; s < l; s++) { const f = Math.sin(s / l * Math.PI) * k, j = (((Math.round(y) % n) + n) % n) * n + ((Math.round(x) % n) + n) % n; a[j] = Math.max(a[j], f); g += b; x += Math.cos(g); y += Math.sin(g); } } return a; };
 const MADE = {
-  handled: () => { const h = hair(512, 420, 5); return picture(512, 1, (u, v, i) => [-h[i] * .22 + fb(u, v, 5, 5, 3, 3) * 1.2, .5 + (fb(u, v, 4, 6, 1) - .5) * .42 + h[i] * .16 + (fb(u, v, 60, 60, 8, 2) - .5) * .06]); },
-  brushed: () => { const h = hair(512, 160, 9, 0, 1.2); return picture(512, 1, (u, v, i) => { const s = fb(u, v, 3, 256, 2, 1) * .85 + fb(u, v, 2, 64, 5, 2) * .15; return [s * .30 - h[i] * .2 + fb(u, v, 4, 4, 3, 2) * 1.0, .5 + (s - .5) * .32 + (fb(u, v, 5, 4, 1) - .5) * .3 + h[i] * .12]; }); },
+  handled: () => { const h = hair(512, 170, 5); return picture(512, 1, (u, v, i) => [-h[i] * .09 + fb(u, v, 5, 5, 3, 3) * 1.0, .5 + (fb(u, v, 4, 6, 1) - .5) * .42 + h[i] * .10 + (fb(u, v, 60, 60, 8, 2) - .5) * .06]); },
+  brushed: () => { const h = hair(512, 26, 9, 0, .5); return picture(512, 1, (u, v, i) => { const s = fb(u, v, 2, 256, 2, 1); return [s * .3 - h[i] * .12, .5 + (s - .5) * .16 + h[i] * .07]; }); },
   cast: () => picture(512, 1, (u, v) => { const g = fb(u, v, 90, 90, 1, 2), p = fb(u, v, 34, 34, 6, 3); return [g * .85 + p * 1.1 - sst(.68, .8, fb(u, v, 22, 22, 9, 2)) * .5, .5 + (p - .5) * .5]; }),
   hammered: () => { const h = hair(512, 120, 3); return picture(512, 1, (u, v, i) => [fb(u, v, 9, 9, 1, 2) * 5 + fb(u, v, 60, 60, 4, 2) * .4 - h[i] * .25, .5 + (fb(u, v, 12, 12, 7) - .5) * .5]); },
   // zinc flowers: cells that each lie a little differently to the light
@@ -209,7 +212,7 @@ async function build(ctx) {
   // metal from code: colour, roughness, picture, metres per repeat; the picture's middle roughness is .5
   const metal = (color, rough, kind, tile, o = {}, env = 1.15, bump = 1) => std({ color, metalness: o.metal ?? 1, roughness: rough * 2, envMapIntensity: env, normalMap: code(kind, 'nor', tile), roughnessMap: code(kind, 'rough', tile), normalScale: ns(bump) },
     { grime: .75, wear: .55, line: .55, tone: .13, smudge: .42, tarnish: .75, wMetal: 1, wRough: .22, gRough: .8, ...o });
-  const wood = (color, col, tile, rough, o = {}, bump = .5) => std({ color, metalness: 0, roughness: rough / .68, envMapIntensity: .85, map: scan(col, tile), normalMap: scan('worn_nor', .75), roughnessMap: scan('worn_rough', .75), normalScale: ns(bump) },
+  const wood = (color, col, tile, rough, o = {}, bump = .5) => std({ color, metalness: 0, roughness: rough / .68, envMapIntensity: .65, map: scan(col, tile), normalMap: scan('worn_nor', .75), roughnessMap: scan('worn_rough', .75), normalScale: ns(bump) },
     { is: ['WOOD'], grime: .7, wear: .5, line: .7, tone: .14, smudge: .12, fibre: .34, gCol: '#17100b', wRough: .6, ...o });
   const mineral = (color, name, tile, rough, o = {}, bump = 1, roughMap) => std({ color, metalness: 0, roughness: roughMap ? rough / .54 : rough, envMapIntensity: .6, map: scan(name + '_col', tile), normalMap: scan(name + '_nor', tile), ...(roughMap ? { roughnessMap: scan(name + '_rough', tile) } : {}), normalScale: ns(bump) },
     { grime: .6, wear: .35, line: .45, tone: .16, smudge: .08, wRough: .85, gCol: '#2b2620', ...o });
@@ -219,8 +222,8 @@ async function build(ctx) {
   const paintWood = (hex, { wear = .3, gloss = .4 } = {}) => phys({ color: tame(hex), metalness: 0, roughness: (.8 - gloss * .42) / .68, clearcoat: gloss * .5, clearcoatRoughness: .45 - gloss * .3, envMapIntensity: .9, map: scan('oak_col', 1.2), normalMap: scan('worn_nor', .75), roughnessMap: scan('worn_rough', .75), normalScale: ns(.42) },
     { is: ['WOOD'], map: [.28, 0, 0], grime: .7, wear: Math.min(1, wear * 1.6), line: .75, tone: .1, smudge: .15, fibre: .13, wCol: '#8d7352', wRough: .75, gCol: '#17130f' });
   const S = {}, def = { // made when first asked for
-    brass: () => metal('#ab9572', .25, 'handled', .42, { tCol: '#8f6a44', gCol: '#2b1f12', wCol: '#d9bd86' }), satin: () => metal('#a18e6c', .40, 'brushed', .30, { tCol: '#8a6a48', gCol: '#2b1f12', wCol: '#cfb27c', wRough: .28, smudge: .34, tarnish: .7 }, 1.15, .4),
-    nickel: () => metal('#bdb8ae', .2, 'handled', .42, { tCol: '#9a8f7e', gCol: '#2a2722', wCol: '#dcd7cc' }), copper: () => metal('#a07560', .3, 'handled', .42, { tCol: '#7a5648', gCol: '#241712', wCol: '#cf9273' }), steel: () => metal('#a2a4a6', .34, 'brushed', .36, { tCol: '#8b8782', gCol: '#26231f', wCol: '#c9cbcc' }),
+    brass: () => metal('#ab9572', .25, 'handled', .42, { tCol: '#8f6a44', gCol: '#2b1f12', wCol: '#d9bd86' }), satin: () => metal('#a18e6c', .40, 'brushed', .17, { tCol: '#93794f', gCol: '#2b1f12', wCol: '#cfb27c', wRough: .28, smudge: .30, tarnish: .45 }, 1.15, .4),
+    nickel: () => metal('#bdb8ae', .2, 'handled', .42, { tCol: '#9a8f7e', gCol: '#2a2722', wCol: '#dcd7cc' }), copper: () => metal('#a07560', .3, 'handled', .42, { tCol: '#7a5648', gCol: '#241712', wCol: '#cf9273' }), steel: () => metal('#a2a4a6', .34, 'brushed', .2, { tCol: '#8b8782', gCol: '#26231f', wCol: '#c9cbcc' }),
     blued: () => metal('#262b35', .3, 'handled', .42, { metal: .9, tCol: '#6d5a4c', gCol: '#15120f', wCol: '#8d9096', wear: .7 }), iron: () => metal('#39383a', .5, 'hammered', .4, { metal: .8, tCol: '#6f5746', gCol: '#1a1613', wCol: '#7d7b79', tarnish: .7 }, 1),
     cast_iron: () => metal('#2c2b2d', .56, 'cast', .22, { metal: .55, tCol: '#80604a', gCol: '#1b1511', wCol: '#6d6a68', wRough: .36, wear: .8, line: .8 }, 1.1), rusty_iron: () => mineral('#553d30', 'rust', 1.1, .78, { map: [1, .8, 0], tone: .25, wear: .55, wCol: '#4b4644', wMetal: .7, wRough: .45, gCol: '#1f130c' }, 1.4),
     galvanized: () => metal('#a3a6a8', .42, 'spangle', .5, { metal: .85, grime: .6, wear: .3, tone: .08, smudge: .2, tarnish: .35, tCol: '#a39c92', gCol: '#3a3631', wCol: '#c2c5c7' }, 1.05, .8),
@@ -228,7 +231,7 @@ async function build(ctx) {
     pine_raw: () => std({ color: C('#9c8a70'), metalness: 0, roughness: .82, envMapIntensity: .6, map: scan('pine_col', .9), normalMap: scan('pine_nor', .9), normalScale: ns(1.1) }, { is: ['WOOD'], map: [1.1, 1, 0], grime: .7, wear: .35, line: .5, tone: .2, fibre: .5, gCol: '#2b2017', wCol: '#c9b08a', wRough: .85 }),
     timber_weathered: () => std({ color: C('#7d7364'), metalness: 0, roughness: .9, envMapIntensity: .5, map: scan('weathered_col', 1), normalMap: scan('weathered_nor', 1), normalScale: ns(1.3) }, { is: ['WOOD'], map: [1.2, 1, 0], grime: .7, wear: .4, line: .5, tone: .2, fibre: .5, gCol: '#1f1a15', wCol: '#a39884', wRough: .9 }),
     marble: () => phys({ color: '#d8d4cc', metalness: 0, roughness: .44, clearcoat: .35, clearcoatRoughness: .12, envMapIntensity: .9, map: code('marble', 'col', 1.6), roughnessMap: code('marble', 'rough', 1.6), normalMap: code('marble', 'nor', 1.6) }, { map: [1, 1, 1], grime: .5, wear: .25, line: .3, tone: .05, smudge: .3, wCol: '#d5cfc4', gCol: '#5a5044' }),
-    plaster: () => mineral('#a69c8b', 'plaster', 2.6, .9, { map: [.55, 1, 0], tone: .08, grime: .45, wear: .25, wCol: '#d8d0c0', gCol: '#6b5b46' }, .38), brick: () => mineral('#6e473c', 'brick', 1, .86, { is: ['BRICK'], map: [1, .55, 0], tCol: '#8b857b', tone: .14, wCol: '#9a6650', wear: .5, more: { uAgId: { value: T.brick_id } } }, 1.35),
+    plaster: () => mineral('#a69c8b', 'plaster', 2.6, .9, { map: [.55, 1, 0], tone: .08, grime: .45, wear: .25, wCol: '#d8d0c0', gCol: '#6b5b46' }, .38), brick: () => mineral('#6e473c', 'brick', 1, .86, { is: ['BRICK'], map: [.75, .5, 0], tCol: '#8b857b', tone: .14, wCol: '#9a6650', wear: .5, more: { uAgId: { value: T.brick_id } } }, 1.35),
     concrete: () => mineral('#8d8a83', 'concrete', 2.4, .8, {}, 1, true), stone: () => mineral('#96908a', 'concrete', 1.3, .84, { map: [1.5, 1, 0], tone: .24, grime: .8, wear: .5, wCol: '#b5afa4', gCol: '#38342e' }, 1.8, true),
     clay: () => mineral('#8c614e', 'plaster', .5, .86, { tone: .22, grime: .7, wear: .5, wCol: '#c49d84', gCol: '#4a3a2c' }, .8), pavement: () => mineral('#8f877b', 'pavement', 2.7, .86, { tone: .22, map: [1.2, .8, 0], gCol: '#3a352d' }, 1.2),
     tar: () => mineral('#2b2a2a', 'asphalt', 1.6, .72, { tone: .2, wCol: '#55524e' }, 1.5), asphalt_wet: () => mineral('#333333', 'asphalt', 2.4, .5, { is: ['WET'], tone: .2, line: .2, wCol: '#4b4a4a', map: [1.3, .6, 0] }, 1.1),

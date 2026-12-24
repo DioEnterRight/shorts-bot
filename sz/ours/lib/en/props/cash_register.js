@@ -40,8 +40,10 @@ export async function build(ctx, { scale = 1, amount = .25, open = 0, parent = n
   write(amount);
   // the case is one big smooth casting seen from a hand's breadth: finer and shallower brushing than the shared satin, softer shine; the mouldings are polished without hammer marks
   const finer = (base, k, bump, rough) => { const m = base.clone(); for (const n of ['normalMap', 'roughnessMap']) if (m[n]) { m[n] = m[n].clone(); m[n].repeat.multiplyScalar(k); m[n].needsUpdate = true; } m.normalScale.multiplyScalar(bump); m.roughness *= rough; return m; };
-  const satin = finer(S.satin, 2.4, .3, 1.2), brass = finer(S.brass, 1.6, .22, 1.15);
-  const mats = { satin, brass, nickel: S.nickel, copper: S.copper, walnut: S.walnut, oak_dark: S.oak_dark, slot: S.slot, glass: S.glass, keycard: print(keyCards(), .55), note0: print(note('ONE', '1', 3), .9), note1: print(note('TWO', '2', 5), .9), note2: print(note('FIVE', '5', 8), .9), ...Object.fromEntries(tab.map((T, i) => [`tablet${i + 1}`, print(T.t, .5)])) };
+  const satin = finer(S.satin, 2, .34, .56), brass = finer(S.brass, 1.6, .22, 1.15); satin.roughnessMap = null; satin.color.set('#b39763');
+  { const T = satin.aged.U.uAgT.value; T.x = .07; T.y = .22; T.z = .3; }   // tone, smudges and tarnish: a case that is wiped every morning
+  const glass = S.glass.clone(); glass.opacity = .03; glass.color.set('#5f6d6c'); glass.envMapIntensity = .55;   // the amount and the values are read through it
+  const mats = { satin, brass, nickel: S.nickel, copper: S.copper, walnut: S.walnut, oak_dark: S.oak_dark, slot: S.slot, glass, keycard: print(keyCards(), .55), note0: print(note('ONE', '1', 3), .9), note1: print(note('TWO', '2', 5), .9), note2: print(note('FIVE', '5', 8), .9), ...Object.fromEntries(tab.map((T, i) => [`tablet${i + 1}`, print(T.t, .5)])) };
   const P = unpack(MESH, mats, inner, { names: { walnut: 'case floor' } }), node = P.nodes, home = {}; for (const n in node) home[n] = node[n].position.clone();
 
   // ── what moves ──
@@ -77,6 +79,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = Object.fromEntries(K.opens.filter(o => !o.name.startsWith('amount')).map(o => [o.name, 0])), out = { open: { ...shut, 'register drawer': 1 } }, rest = { open: shut };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [-1.08, .86, 1.0], look: [.05, .26, .08], fov: 38, set: out }, { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [1.22, .66, .74], look: [.02, .29, 0], fov: 38, set: rest },
-    { pos: [-.34, .86, 1.12], look: [0, .10, .33], fov: 40, set: out }, { pos: [-.90, .46, .34], look: [-.19, .28, -.02], fov: 30, set: rest }, { pos: [-.92, .70, -1.08], look: [0, .29, -.02], fov: 38, set: rest }] });
+    { pos: [-1.14, .84, 1.0], look: [-.03, .27, .08], fov: 39, set: out }, { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [1.34, .72, .36], look: [.04, .29, 0], fov: 37, set: rest },
+    { pos: [-.34, .92, 1.14], look: [-.01, .10, .31], fov: 40, set: out }, { pos: [-.80, .46, .42], look: [-.17, .30, 0], fov: 32, set: rest }, { pos: [-.92, .70, -1.08], look: [0, .29, -.02], fov: 38, set: rest }] });
 }
