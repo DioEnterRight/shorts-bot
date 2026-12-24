@@ -9915,6 +9915,32 @@
       "yt_video_id": "fgZVsX8WtlI",
       "yt_state": "posted",
       "published_at": "2026-12-24T10:01+05:30"
+    },
+    {
+      "id": "20261224-081507-en-e-f-hutton-check-kiting",
+      "title": "The Free Loan Hidden in a Check",
+      "topic": "E.F. Hutton check kiting",
+      "canonical_en": "How did E.F. Hutton's check kiting scheme in the 1980s borrow millions interest-free from banks?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_cons",
+      "hook_type": "how",
+      "hook_line": "A brokerage spent money that didn't exist yet.",
+      "duration": 64.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261224-081507-en-e-f-hutton-check-kiting",
+      "status": "queued",
+      "created": "2026-12-24T10:46+05:30"
     }
   ],
   "version": 2,

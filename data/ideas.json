@@ -5079,6 +5079,24 @@
       "video_id": "20261224-054642-en-santander-uk-s-christmas-day",
       "status": "produced",
       "created": "2026-12-24T08:13+05:30"
+    },
+    {
+      "canonical_en": "How did E.F. Hutton's check kiting scheme in the 1980s borrow millions interest-free from banks?",
+      "question": "How did a famous brokerage borrow millions from banks for free?",
+      "hook": "A brokerage spent money that didn't exist yet.",
+      "angle": "Explains the check 'float' (the day or two a check takes to clear) with two bank doors and one check bouncing between them, as a clear and satisfying mechanism.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-081507-en-e-f-hutton-check-kiting",
+      "status": "produced",
+      "created": "2026-12-24T10:46+05:30"
     }
   ],
   "backlog": [
@@ -6285,6 +6303,43 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
+    },
+    {
+      "canonical_en": "Why do banks put the 'void' trick and cancelled checks, and how check numbers prove who paid?",
+      "title": "The Receipt Hiding in a Check",
+      "question": "Why did cashing a check leave behind a cancelled copy?",
+      "hook": "A cancelled check is a receipt nobody told you about.",
+      "angle": "A 1930s shopkeeper disputes a bill, and the stamped, returned check settles it. It explains endorsement and clearing in one physical journey.",
+      "why_care": "Reveals the hidden paper trail behind everyday payments.",
+      "payoff": "His signature on the back won the argument.",
+      "visual_moments": [
+        "Check stamped PAID and stacked in a box",
+        "Shopkeeper and customer arguing over a bill",
+        "The check turned over to show an endorsement"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "explainer",
+      "series": "Why Money Does Weird Things",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen (general banking practice; the 'receipt' framing is simplified, so verify details)",
+      "scores": {
+        "curiosity": 5,
+        "originality": 6,
+        "visual": 6,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-24T10:46+05:30"
     }
   ]
 }
