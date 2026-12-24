@@ -5540,7 +5540,8 @@
       "ig_state": "posted",
       "yt_video_id": "0MBuZXqYNns",
       "yt_state": "posted",
-      "published_at": "2026-12-11T00:51+05:30"
+      "published_at": "2026-12-11T00:51+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-213930-en-bank-toasters-and-regulation",
@@ -10117,7 +10118,11 @@
       },
       "tag": "vid-20261224-221140-en-bait-money-at-a-bank",
       "status": "queued",
-      "created": "2026-12-25T00:33+05:30"
+      "created": "2026-12-25T00:33+05:30",
+      "slot": "2026-12-25 02:24",
+      "ig_media_id": "18180792835459252",
+      "ig_link": "https://www.instagram.com/reel/DhWHFIwh3PJ/",
+      "ig_state": "posted"
     },
     {
       "id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
