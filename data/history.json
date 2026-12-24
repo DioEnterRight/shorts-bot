@@ -10055,6 +10055,32 @@
       "ig_media_id": "18130028386915823",
       "ig_link": "https://www.instagram.com/reel/DhVmNAfOf2Z/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261224-210536-en-a-p-giannini-and-the-orange",
+      "title": "The Banker Who Hid Gold Under Oranges",
+      "topic": "A.P. Giannini and the orange wagon of 1906",
+      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "While San Francisco burned, a banker hid his bank's gold under oranges.",
+      "duration": 73.39,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261224-210536-en-a-p-giannini-and-the-orange",
+      "status": "queued",
+      "created": "2026-12-24T22:09+05:30"
     }
   ],
   "version": 2,

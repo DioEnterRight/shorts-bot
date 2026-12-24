@@ -5151,6 +5151,24 @@
       "video_id": "20261224-184204-en-the-cardiff-giant-lawsuit",
       "status": "produced",
       "created": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
+      "question": "How did a banker move a city's money past the fire?",
+      "hook": "While San Francisco burned, a banker hid the gold under oranges.",
+      "angle": "Told through the rival bankers who waited for their vaults to cool, while he opened a desk on a wharf.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-210536-en-a-p-giannini-and-the-orange",
+      "status": "produced",
+      "created": "2026-12-24T22:09+05:30"
     }
   ],
   "backlog": [
@@ -6320,43 +6338,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
-      "title": "The Banker Who Hid Gold Under Oranges",
-      "question": "How did a banker move a city's money past the fire?",
-      "hook": "While San Francisco burned, a banker hid the gold under oranges.",
-      "angle": "Told through the rival bankers who waited for their vaults to cool, while he opened a desk on a wharf.",
-      "why_care": "Fast action in a crisis beat the safe, careful plan.",
-      "payoff": "The big banks waited for their vaults to cool. He was already making loans on a plank.",
-      "visual_moments": [
-        "A produce wagon with oranges rolls past flames, gold hidden below",
-        "A bank desk sits on a wharf, a line of builders in front",
-        "Rival bankers stare at a hot, sealed vault"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "One Decision That Made a Company",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_rival",
-        "structure": "laughed_at_then_right",
-        "hook": "result_first",
-        "tone": "suspense",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "evergreen; the Bank of Italy/Giannini 1906 story is widely documented. Check whether the wagon carried gold or only securities and cash.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
     },
     {
       "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
