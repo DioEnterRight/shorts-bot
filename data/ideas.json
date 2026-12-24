@@ -5133,6 +5133,24 @@
       "video_id": "20261224-160554-en-the-cancelled-check-receipt",
       "status": "produced",
       "created": "2026-12-24T18:39+05:30"
+    },
+    {
+      "canonical_en": "How did George Hull's fake 'petrified giant' in 1869 fool thousands, and how did he win a lawsuit about his own fake being copied?",
+      "question": "How did a man sue a showman for copying his fake giant?",
+      "hook": "A man buried a fake giant, then sued someone for faking it.",
+      "angle": "Focuses on the courtroom twist, where the judge says the plaintiff must prove HIS giant is real. Most tellings stop at the hoax.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "cold_open_rewind",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-184204-en-the-cardiff-giant-lawsuit",
+      "status": "produced",
+      "created": "2026-12-24T21:03+05:30"
     }
   ],
   "backlog": [
@@ -6302,6 +6320,154 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
+      "title": "The Banker Who Hid Gold Under Oranges",
+      "question": "How did a banker move a city's money past the fire?",
+      "hook": "While San Francisco burned, a banker hid the gold under oranges.",
+      "angle": "Told through the rival bankers who waited for their vaults to cool, while he opened a desk on a wharf.",
+      "why_care": "Fast action in a crisis beat the safe, careful plan.",
+      "payoff": "The big banks waited for their vaults to cool. He was already making loans on a plank.",
+      "visual_moments": [
+        "A produce wagon with oranges rolls past flames, gold hidden below",
+        "A bank desk sits on a wharf, a line of builders in front",
+        "Rival bankers stare at a hot, sealed vault"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Made a Company",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "research_basis": "evergreen; the Bank of Italy/Giannini 1906 story is widely documented. Check whether the wagon carried gold or only securities and cash.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "title": "The Fence That Cowboys Laughed At",
+      "question": "Could a thin wire really stop a wild longhorn?",
+      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
+      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
+      "why_care": "A small product changed who owned the land.",
+      "payoff": "They bet it would not hold one steer. By winter he had orders for every pen.",
+      "visual_moments": [
+        "A longhorn charges the wire pen in a plaza",
+        "Crowd leans in while a cow backs away",
+        "Orders pile up on a salesman's desk"
+      ],
+      "fact_status": "disputed",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "research_basis": "evergreen; the San Antonio demo is a popular tale and the details vary. Tell it as 'the story goes'.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "title": "The Woman Who Invented the Wiper",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
+      "payoff": "They said it would distract drivers. Now it is on every car.",
+      "visual_moments": [
+        "A streetcar driver wipes the glass by hand in sleet",
+        "A woman works the lever on a model",
+        "A row of cars with wipers in the rain"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "title": "The Machine Nobody Could Afford",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "why_care": "It explains the roots of 'pay a little each month'.",
+      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
+      "visual_moments": [
+        "A family stares at a machine in a shop window",
+        "A clerk hands over a machine for a small coin down",
+        "Rows of identical machines in a hall"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Why It Works",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
     }
   ]
 }

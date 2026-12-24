@@ -165,3 +165,5 @@
 {"ts": "2026-12-24T00:35:13Z", "video": "20261224-054642-en-santander-uk-s-christmas-day", "by": "claude", "asked": "country_map", "then": "made/country_map", "where": "beat 4 prop 1"}
 {"ts": "2026-12-24T00:35:13Z", "video": "20261224-054642-en-santander-uk-s-christmas-day", "by": "claude", "asked": "open_ledger", "then": "made/open_ledger", "where": "beat 8 prop 1"}
 {"ts": "2026-12-24T07:51:54Z", "video": "20261224-130342-en-chester-carlson-and-the-phot", "by": "claude", "asked": "balloon", "then": "made/balloon", "where": "beat 8 prop 1"}
+{"ts": "2026-12-24T13:14:50Z", "video": "20261224-184204-en-the-cardiff-giant-lawsuit", "by": "claude", "asked": "stone_giant", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 1"}
+{"ts": "2026-12-24T13:14:50Z", "video": "20261224-184204-en-the-cardiff-giant-lawsuit", "by": "claude", "asked": "stone_foot", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 5 prop 1"}
