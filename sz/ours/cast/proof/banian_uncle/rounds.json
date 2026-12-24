@@ -12,6 +12,20 @@
    "judge": "claude",
    "sha": "ef590942df6b6668",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side.",
+    "finding: The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
+    "finding: A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bald crown."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "5df6ec09cfb50d10",
+   "director_round": 2
   }
  ]
 }

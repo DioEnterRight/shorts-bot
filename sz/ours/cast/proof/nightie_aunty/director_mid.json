@@ -1,0 +1,49 @@
+{
+ "id": "nightie_aunty",
+ "stage": "mid",
+ "round": 1,
+ "sha": "02bc04335453d5f6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "318d9288ecc951cb",
+  "sight": "9561",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, deep skin, bindi, gold studs, black hair with grey, and the yellow pencil in the bun all read clearly against the pale wall and curtains. The purple floral nightie with its yoke and frilled hem stands out from the teal and cream floor. The dupatta, keys and brown shoes show whenever she turns side-on or to the back. In the first two strip frames the green dupatta is out of view because she is turned away. The last frame shows it across the front, as the brief allows. No part is lost against the background.",
+   "2": "Yes. She reaches to the lamp's top handle, lifts it, walks with it hanging from her right fist, and sets it on the second box at about 3.8 s. The lamp hangs at a believable height. It does not slide, pop or pass through her body or the boxes. The strip's last frame shows her moving away with an empty hand and the lamp left on the box.",
+   "3": "Yes. The dupatta stays on her left shoulder with its end at the hip pocket in every walking frame. The bun and pencil stay fixed to the head. The skirt hem and sleeve cuff stay in place with no tears or detached pieces."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-0.5 s",
+    "what": "The dupatta is not visible in the first two strip frames, because she is turned away from the camera. The rough_views front shows it.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The grey streaks in her hair are only clear in the close model views. At strip size her hair reads almost black.",
+    "fix": "Optional: make the grey slightly brighter."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
