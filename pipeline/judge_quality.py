@@ -22,7 +22,7 @@ from PIL import Image
 
 REFS = Path(__file__).resolve().parents[1] / "sz" / "ours" / "models" / "quality_refs"
 KEYS = ("design", "shape", "surface", "detail", "life", "light")
-FLOOR, ROUNDS, MOST, WIDTH, MODEL = 2.6, 2, 8, 405, "opus"      # MOST: pictures of the model per round (the references come on top)
+FLOOR, NEAR, ROUNDS, MOST, WIDTH, MODEL = 2.6, .3, 2, 8, 405, "opus"      # MOST: pictures of the model per round (the references come on top)
 ASK = """You compare renders of 3D models from different makers, all for the same animated series. The subjects differ; judge only how well each thing is BUILT, not how
 interesting it is or how it is framed. Open EVERY picture first. Then give each picture six whole numbers from 1 to 5 (use the whole range, compare the pictures with each other):
 design: a designed thing with a recognisable outline (5) or boxes stuck together (1)
@@ -92,7 +92,9 @@ def check(files: list, place: bool, call=ask_opus, refs: list | None = None, rou
     if len(files) > MOST:      # evenly over the angles
         files = [files[round(i * (len(files) - 1) / (MOST - 1))] for i in range(MOST)]
     got: list[dict] = []
-    for n in range(rounds + 1):
+    for n in range(2 * rounds + 1):
+        if len(got) == rounds and n <= rounds + 1 and abs(min(verdict(got, files, refs, place)["pictures"].values()) - FLOOR) <= NEAR:
+            rounds *= 2      # a score moves about .3 between runs: so near the line it is asked twice as often
         if len(got) < rounds:
             try:
                 r = score_round(files, refs, call, f"{Path(str(files[0])).name}|{n}")

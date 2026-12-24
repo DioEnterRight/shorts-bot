@@ -58,6 +58,13 @@ def test_the_judge_never_learns_which_picture_is_ours(pics):
     assert len(seen) == 2 and all("ours" not in p and "ref_a" not in p and sorted(n) == ["p01.jpg", "p02.jpg", "p03.jpg"] for p, n in seen)
 
 
+def test_a_score_near_the_line_is_asked_twice_as_often(pics):
+    for level, calls in ((4, 2), (1, 2), (2.7, 4), (2.5, 4)):
+        seen = []
+        res = jq.check([pics / "ours_a.jpg"], True, judge({"our": level, "ref": 4}, seen), [pics / "ref_a.jpg"])
+        assert len(seen) == calls and res["ok"] == (level >= jq.FLOOR), level
+
+
 def test_no_full_answer_is_never_a_pass(pics):
     calls = []
     res = jq.check([pics / "ours_a.jpg"], True, lambda p, f: calls.append(1) or '{"p01.jpg": {"design": 5}}', [pics / "ref_a.jpg"])
