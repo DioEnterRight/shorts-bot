@@ -1,6 +1,6 @@
 # Model standard: insides, opening parts, terrain (from the Segment Zero pack)
 
-Every model in `sz/ours/props/` is built to this. The method (brief, rounds, judge, save) stays in `MODELS.md`; this file says
+Every model in `sz/ours/lib/en/props/` is built to this. The method (brief, rounds, judge, save) stays in `MODELS.md`; this file says
 **what a finished model is**. Each rule was read off the pack's own modules (named in brackets; paths under
 `sz/pack/plugin/skills/sz-visual/engine/`) and each ends with the check that enforces it. Written 2026-12-15.
 

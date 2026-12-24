@@ -11,7 +11,7 @@ director's model check (`pipeline/director.py`) reads it.
 
 ## 1. The library: `INDEX.json`
 
-Each entry: `id`, `module` (`sz/ours/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
+Each entry: `id`, `module` (`sz/ours/lib/en/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
 year it fits, from what the module shows], `region`, `scale` (1.0 real size; held hero props 1.3-1.5, the SZ rule)},
 `type` (the exact model, e.g. "English Electric Type 4 (Class 40)"), `size_m` and `target_m`, `poly` (triangles), `grips`
 (grip points: kind `round` | `sides` | `handle` | `neck`, for lib/staging.js track), `sections` (its rooms), `opens` (every part that works: name, part, kind, `motion`, `limits`, `source`; written by `save`), `source` + `licence`, `facts` (what the
@@ -92,7 +92,7 @@ answered in `rounds.md` with the reason, not built.
 
 ## 6. Use it in a film
 
-`node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/props/*.js` into the episode; import `./props/<id>.js` in
+`node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/lib/en/props/*.js` into the episode; import `./props/<id>.js` in
 `film.js` and name it in the need: `{"what": "...", "kind": "locomotive", "traction": "diesel", "year": 1963, "region":
 "UK", "module": "class40"}`.
 
