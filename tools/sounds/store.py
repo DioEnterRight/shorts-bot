@@ -80,7 +80,7 @@ class Releases:
         # The public address, because the job token allows only 1,000 API calls an hour.
         size, sha = self.assets(release)[name]
         return save(f"https://github.com/{self.repo}/releases/download/{self.prefix}{release}/{name}",
-                    self.cache / release / name, size=size, sha256=sha.removeprefix("sha256:"))
+                    self.cache / release / name, size=size, own=True, sha256=sha.removeprefix("sha256:"))
 
     def put(self, release, files):
         taken = self.assets(release, fresh=True)

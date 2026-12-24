@@ -23,6 +23,9 @@ SOURCES = {
     "fsd50k": "Per-clip licence in the official FSD50K metadata on Zenodo.",
     "archive": "Listed items only. The licence is read again from the item metadata at intake.",
     "packs": "Listed packs only. Each ships its own licence notice.",
+    "fma": "Listed tracks only (ingest/lists). The licence is read again from the track's own page at intake.",
+    "incompetech": "Kevin MacLeod's own site, CC BY 4.0 for every track, read again from the site at intake.",
+    "zenodo": "Two listed records of Indian instruments, CC BY 4.0, read again from the record page at intake.",
     "commons": "Per-file licence from the Wikimedia Commons API.",
 }
 # Commons names the reason for "public domain" in a template category. Only these are taken.
@@ -60,6 +63,8 @@ def credit(row):
     """The line a film has to show. Empty when the licence asks for none."""
     if not needs_credit(row.get("license")):
         return ""
+    if row.get("credit_line"):
+        return row["credit_line"]
     return f'"{row["name"]}" by {row["author"]} ({row["url"]}), {row["license"]}, {row["license_url"]}'
 
 
@@ -86,4 +91,8 @@ def clear(row):
     if needs_credit(code) and (not all(_text(row.get(k)) for k in ("author", "name", "license_url"))
                               or row["author"].strip().lower() in {"unknown", "anonymous"}):
         raise Refused("credit needs author, title and licence link")
+    line = row.get("credit_line")
+    if needs_credit(code) and line and not (row["author"] in line and row["name"] in line
+                                            and normal(row["license_url"]) in line.lower()):
+        raise Refused("the source's credit line lacks author, title or licence link")
     return row

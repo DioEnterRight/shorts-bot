@@ -5,26 +5,38 @@ from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+
+from . import robots
 
 AGENT = "sound-library-intake/1.0"
-# Seconds between requests. Zenodo's robots.txt asks for 10; the others publish no figure for serial use.
-PAUSE = {"zenodo.org": 10, "archive.org": 1.5, "commons.wikimedia.org": 1.5, "upload.wikimedia.org": 1.5}
+# Seconds between requests, or more where robots.txt asks for more. Zenodo asks for 10; the others publish no figure.
+PAUSE = {"zenodo.org": 10, "archive.org": 1.5, "freemusicarchive.org": 1, "files.freemusicarchive.org": 1,
+         "incompetech.com": 1}
 _last = {}
 
 
-def _open(url, start=None, stop=None, timeout=120):
+class _Redirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        robots.require(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _open(url, start=None, stop=None, timeout=120, own=False):
+    """own=True is for the release files of our own repo, which are not somebody else's site."""
     if not url.startswith("https://"):
         raise ValueError("HTTPS only")
     host = urlsplit(url).hostname
+    pause = PAUSE.get(host, .3) if own else max(PAUSE.get(host, .3), robots.require(url))
+    ask = urlopen if own else build_opener(_Redirects).open
     headers = {"User-Agent": AGENT, "Accept-Encoding": "identity"}
     if start is not None:
         headers["Range"] = f"bytes={start}-" + ("" if stop is None else str(stop - 1))
     for attempt in range(6):
-        time.sleep(max(0, _last.get(host, -1e9) + PAUSE.get(host, .3) - time.monotonic()))
+        time.sleep(max(0, _last.get(host, -1e9) + pause - time.monotonic()))
         _last[host] = time.monotonic()
         try:
-            response = urlopen(Request(url, headers=headers), timeout=timeout)
+            response = ask(Request(url, headers=headers), timeout=timeout)
             if start is not None and response.status != 206:
                 response.close()
                 raise ValueError("The server ignored the byte range")
@@ -62,8 +74,11 @@ def digest(path, algorithm):
         return hashlib.file_digest(f, algorithm).hexdigest()
 
 
-def save(url, path, *, size=None, limit=4 * 1024 ** 3, **expected):
-    """Download to path, picking up a broken transfer where it stopped. Pass md5=, sha1= or sha256= to verify."""
+def save(url, path, *, size=None, limit=4 * 1024 ** 3, own=False, **expected):
+    """Download to path, picking up a broken transfer where it stopped. Pass md5=, sha1= or sha256= to verify.
+
+    Without a known size, the length that the server announces is the one the file must have.
+    """
     path = Path(path)
     (algorithm, wanted), = expected.items() or [("sha256", None)]
     if path.exists() and wanted and digest(path, algorithm) == wanted:
@@ -77,7 +92,12 @@ def save(url, path, *, size=None, limit=4 * 1024 ** 3, **expected):
         if size and have >= size:
             break
         try:
-            with _open(url, have if have else None) as response, part.open("ab" if have else "wb") as f:
+            with _open(url, have if have else None, own=own) as response, part.open("ab" if have else "wb") as f:
+                announced = response.headers.get("Content-Length", "")
+                if not size and not have and announced.isdigit():
+                    size = int(announced)
+                    if size > limit:
+                        raise ValueError("Download exceeds the size limit")
                 while chunk := response.read(1024 ** 2):
                     have += len(chunk)
                     if have > (size or limit):

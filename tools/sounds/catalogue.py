@@ -15,7 +15,7 @@ import numpy as np
 from pipeline.sound_library import index, sha
 
 from . import licences
-from .intake import HERE, SOURCES, Library
+from .intake import HERE, RELEASES, Library
 from .licences import Refused
 from .store import BASE, Folder, Releases
 
@@ -23,7 +23,8 @@ from .store import BASE, Folder, Releases
 KEEP = ("id", "name", "kind", "source", "url", "author", "description", "tags", "sha256", "extension", "pack",
         "pack_sha", "pack_size", "offset", "length", "license", "license_url", "credit", "duration", "sample_rate",
         "channels", "lufs", "peak_db", "clipped", "silence_ratio", "internal_silence", "noise_floor", "active_db",
-        "noisy", "edge_db", "seam_db", "quality", "heard")
+        "noisy", "edge_db", "seam_db", "quality", "heard", "mood", "bpm", "key",
+        "vocals", "content_id", "content_id_risk")
 
 
 def published(folder):
@@ -43,7 +44,7 @@ def published(folder):
     return rows, vectors
 
 
-def receipts(store, releases=SOURCES):
+def receipts(store, releases=RELEASES):
     for release in sorted(releases):
         for name in store.names(release):
             if name.endswith(".receipt.json"):
@@ -82,6 +83,8 @@ def build(first, store, out, version):
         chosen = []
         for i, row in enumerate(data["rows"]):
             licences.clear(row)
+            if licences.needs_credit(row["license"]) and not row.get("credit"):
+                raise Refused("credit line missing: " + row["id"])
             if row["id"] in ids:
                 raise ValueError("Sound id used twice: " + row["id"])
             if (row["pack"], row["pack_sha"], row["pack_size"]) != (pack["name"], pack["sha256"], pack["size"]):

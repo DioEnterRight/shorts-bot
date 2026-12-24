@@ -1,55 +1,26 @@
-"""Wikimedia Commons, a few hand-picked categories, with the licence read per file from the API.
+"""Wikimedia Commons: CLOSED since 24 December 2026. commons.wikimedia.org/robots.txt closes /w/, where the API is.
 
-"Public domain" on Commons covers many reasons. Only CC0 and the templates in ACCEPTED are taken: they are
+Nothing here asks the site any more: there are no units, and candidates() refuses. The file stays because the
+licence rules below explain the few files taken before, whose receipts name them.
+
+"Public domain" on Commons covers many reasons. Only CC0 and the templates in COMMONS_TEMPLATES are taken: they are
 the author's own release, or work of a US federal agency.
 """
 import html
-import json
 from pathlib import Path
 import re
-import time
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 
-from . import net
 from .kinds import kind_of
 from .licences import COMMONS_TEMPLATES, PD, Refused, spdx
+from .robots import Closed
 
-API = "https://commons.wikimedia.org/w/api.php?"
-UNITS = {
-    # pdsounds.org asked every contributor to release their recording into the public domain.
-    "commons-pdsounds-1": ["PDsounds.org"],
-    "commons-nature-1": ["Sound effects", "Sounds of nature", "Sounds of rivers and streams", "Sounds of thunder",
-                         "Sounds of rain", "Sounds of rail transport", "Sounds of bells", "Sounds of water",
-                         "Sounds of road transport", "Sounds of wind", "Sounds of doors", "Sounds of footsteps", "Audio files of sound effects",
-                         "Audio files of waterfalls"],
-    "commons-tools-1": ["National Institute for Occupational Safety and Health sound recordings"],
-}
 OUT = re.compile(r"audio files of (music|speech|songs)|spoken|pronunciation|lingua libre|national anthem|disputed|"
                  r"(missing|no|without) (source|permission|licen[cs]e|author)|deletion|breastfe", re.I)
-MIME = {"audio/wav": ".wav", "audio/x-wav": ".wav", "audio/x-flac": ".flac", "audio/flac": ".flac",
-        "audio/mpeg": ".mp3", "application/ogg": ".ogg", "audio/ogg": ".ogg"}
 
 
 def units():
-    return list(UNITS)
-
-
-def query(**fields):
-    base = dict(action="query", format="json", formatversion=2, maxlag=5, **fields)
-    carry = {}
-    for _ in range(200):
-        for attempt in range(6):
-            data = net.read_json(API + urlencode({**base, **carry}))
-            if "error" not in data:
-                break
-            # maxlag and "too busy" both ask for patience.
-            time.sleep(10 * (attempt + 1))
-        else:
-            raise RuntimeError("Commons API: " + json.dumps(data["error"])[:200])
-        yield from data.get("query", {}).get("pages", [])
-        if "continue" not in data:
-            return
-        carry = data["continue"]
+    return []
 
 
 def plain(value, limit=300):
@@ -103,30 +74,5 @@ class Source:
         self.work, self.only = Path(work), only
 
     def candidates(self, unit, done=()):
-        seen = set()
-        for category in UNITS[unit]:
-            for page in query(generator="categorymembers", gcmtitle="Category:" + category, gcmtype="file", gcmlimit=50,
-                              prop="imageinfo", iiprop="url|size|sha1|mime|extmetadata",
-                              iiextmetadatafilter="License|LicenseUrl|LicenseShortName|Artist|Categories|ImageDescription"):
-                key = f"commons_{page['pageid']}"
-                if key in seen or key in done or (self.only and key not in self.only) or not page.get("imageinfo"):
-                    continue
-                seen.add(key)
-                if page["imageinfo"][0]["mime"] not in MIME:
-                    continue  # Photos, videos and MIDI files sit in the same categories.
-                try:
-                    entry, info = row(page)
-                    if info["size"] > 190_000_000:
-                        raise Refused("larger than a pack")
-                except Refused as exc:
-                    yield key, str(exc)
-                    continue
-                path = self.work / "download"
-                path.unlink(missing_ok=True)
-                try:
-                    net.save(info["url"], path, size=info["size"], sha1=info["sha1"])
-                except ValueError as exc:
-                    yield key, f"download check failed: {exc}"
-                    continue
-                yield entry, path.read_bytes(), MIME[info["mime"]]
-                path.unlink()
+        raise Closed("Wikimedia Commons closes its API to robots")
+        yield

@@ -26,7 +26,14 @@ from .store import Folder, Releases
 
 LIMIT = 195_000_000
 BATCH = 16
-SOURCES = {"fsd50k": "source_fsd50k", "archive": "source_archive", "packs": "source_packs", "commons": "source_commons"}
+SOURCES = {"fsd50k": "source_fsd50k", "archive": "source_archive", "packs": "source_packs", "commons": "source_commons",
+           "music": "source_music"}
+# A release holds at most 1,000 files, so the largest music source has one of its own.
+RELEASES = (*SOURCES, "music-fma")
+
+
+def release_of(unit):
+    return "music-fma" if unit.startswith("music-fma-") else unit.split("-")[0]
 
 
 def sha(data):
@@ -253,7 +260,7 @@ def main():
     deadline = start + a.minutes * 60
     a.work.mkdir(parents=True, exist_ok=True)
     store = Folder(a.out) if a.out else Releases(a.work / "receipts", trial=a.trial)
-    library = Library(first_rows(HERE / "first.json")).load(store, SOURCES)
+    library = Library(first_rows(HERE / "first.json")).load(store, RELEASES)
     ear = Ear(a.model, labels(HERE / "labels.json"))
     print(f"Ready after {time.monotonic() - start:.0f} s: {len(library.done)} stored, {len(library.refused)} refused",
           flush=True)
@@ -267,14 +274,14 @@ def main():
         options = {}
         if a.only:
             options = dict(whole=False, only=set(json.loads(a.only.read_text())))
-        packer = Packer(unit, name, a.work / "pack", store, ear)
+        packer = Packer(unit, release_of(unit), a.work / "pack", store, ear)
         try:
             source = source_for(unit, a.work / name, **options)
             results[unit] = run(source, unit, library, packer, a.work, deadline, a.most)
         except Exception as exc:  # One bad source must not stop the others. The job still ends as failed.
             traceback.print_exc()
             results[unit], failed = dict(error=repr(exc)[:300]), True
-            library = Library(first_rows(HERE / "first.json")).load(store, SOURCES)
+            library = Library(first_rows(HERE / "first.json")).load(store, RELEASES)
         print(unit, json.dumps(results[unit]), flush=True)
     if a.summary:
         a.summary.write_text(json.dumps(results, indent=1))

@@ -11,8 +11,8 @@ import pytest
 import soundfile as sf
 
 from pipeline import sound_library as sl
-from tools.sounds import (catalogue, convert, fingerprint, intake, licences, plan, source_archive, source_commons,
-                          source_fsd50k, source_packs)
+from tools.sounds import (catalogue, convert, fingerprint, intake, licences, plan,
+                          source_archive, source_commons, source_fsd50k, source_music, source_packs)
 from tools.sounds.licences import Refused, clear, spdx
 from tools.sounds.store import Folder, Releases
 
@@ -377,9 +377,12 @@ def test_pack_notices_must_name_cc0():
 def test_every_listed_unit_has_a_known_source_and_is_planned_once():
     names = plan.units()
     assert len(names) == len(set(names)) and all(u.split("-")[0] in intake.SOURCES for u in names)
-    everything = [u for m in (source_archive, source_commons, source_fsd50k, source_packs) for u in m.units()]
+    everything = [u for m in (source_archive, source_fsd50k, source_music, source_packs) for u in m.units()]
     assert sorted(names) == sorted(everything)
-    assert len(plan.lanes({})) <= 2
+    lanes = plan.lanes({})
+    assert len(lanes) == 2 and sorted(lanes[0] + lanes[1]) == sorted(names)
+    assert not [u for u in lanes[1] if u.startswith(("fsd50k-", "music-zenodo-"))], "two jobs would ask Zenodo at once"
+    assert plan.chosen(["music"]) == source_music.units()
     listed = [i["item"] for u in source_archive.ITEMS["units"].values() for i in u]
     assert len(listed) == len(set(listed)) and not [i for i in listed if "Voices" in i or "Music" in i]
 
@@ -420,7 +423,10 @@ def test_a_trial_never_touches_the_library(tmp_path):
     for name in ("catalogue", "trial-", "trial-1/x"):
         with pytest.raises(ValueError):
             Releases(tmp_path, trial=name)
-    assert sum(int(lane["most"]) * len(lane["units"].split()) for lane in plan.trial(100)) in range(100, 105)
+    for name, groups in plan.TRIALS.items():
+        lanes = plan.trial(100, *groups)
+        assert sum(int(lane["most"]) * len(lane["units"].split()) for lane in lanes) in range(100, 110), name
+        assert not {u for lane in lanes for u in lane["units"].split()} - set(plan.units())
 
 
 def test_an_item_that_is_away_keeps_its_unit_open(tmp_path, monkeypatch):
