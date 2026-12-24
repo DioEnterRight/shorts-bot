@@ -43,9 +43,11 @@ CHUNK = 16 * 1024**2
 RELEASE = "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/"
 ENGINE = dict(name="audio.cpp", version="v0.9.9", license="Apache-2.0", url="https://github.com/0xShug0/audio.cpp")
 BUILDS = {  # one small native program runs both models; no PyTorch
-    "win32": dict(file="audio-v0.9.9-bin-windows-x64-vulkan.zip", size=92304926, backend="vulkan",
-                  sha256="5e85e515f4d0e61bc4ed531633ace5c424e9ff502e826f8a1d202cba3dd91d2b"),
-    "linux": dict(file="audio-v0.9.9-bin-ubuntu-x64-cpu-portable.tar.gz", size=81688095, backend="cpu",
+    # Portable processor builds: the Vulkan build stopped with an illegal instruction in processor mode on an i5-10300H, and on its 4 GB card
+    # it ended in a driver reset that other programs share (23 December 2026).
+    "win32": dict(file="audio-v0.9.9-bin-windows-x64-cpu-portable.zip", size=42075187,
+                  sha256="ff5bd6f59d5ab11b765f0b1253df74da63b4edf153845d68064ddfa2decc410f"),
+    "linux": dict(file="audio-v0.9.9-bin-ubuntu-x64-cpu-portable.tar.gz", size=81688095,
                   sha256="a5bd44b4b24f59fd2ad04f9ae9910c53ed6212cfda90ccdf045bad4fc2ad388f"),
 }
 HF = "https://huggingface.co/audio-cpp/"
@@ -55,13 +57,13 @@ MODELS = {
         url=HF + "audio.cpp-gguf/resolve/11e3c47bb075d56ca5ecce2a71efd10a912188a9/MOSS-SoundEffect-v2-GGUF/moss-soundeffect-v2-q8_0.gguf",
         sha256="99feab80176e5fdd178aa005fa5e4079f8f6a8c45e576b8c4b48f26981ce63a1",
         license="Apache-2.0", version="OpenMOSS-Team/MOSS-SoundEffect-v2.0@e35df4d82fbe87fcd5d14e5d100e349c0c3c076d, Q8_0",
-        source="https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0", longest=30., need=6 * 1024**3, ram=5 * 1024**3, options={"num_steps": "50"}),
+        source="https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0", longest=30., ram=5 * 1024**3, options={"num_steps": "50"}),
     "music": dict(
         name="Magenta RealTime 2 small", family="magenta_realtime_2", file="magenta-rt2-small-f16.gguf", size=1529647616,
         url=HF + "Magenta-RealTime-2-GGUF/resolve/16ebc99233e394fdb673ca1de94f1c81b560b5a0/magenta-rt2-small-f16.gguf",
         sha256="8120598d1922f2fce13015947008776c4ba0d50f1871ccd0775246a378a68bda",
         license="CC-BY-4.0", version="google/magenta-realtime-2@696c73aabc7e667da01503ed99fa93be70a3b97e, small, F16",
-        source="https://huggingface.co/google/magenta-realtime-2", longest=120., need=2 * 1024**3, ram=2 * 1024**3, options={}),
+        source="https://huggingface.co/google/magenta-realtime-2", longest=120., ram=2 * 1024**3, options={}),
 }
 
 
@@ -162,15 +164,10 @@ def ready(kind):
     return programs[0], model
 
 
-def device(program, need, ram=0):
-    """The processor. A graphics card only when SHORTS_SOUND_GPU=1 asks for it and the whole model fits: a model that did not fit made
-    the driver reset the card, for every program that uses it (GTX 1650 with 4 GB, 23 December 2026)."""
+def device(program, ram):
+    """The processor, when the memory for the model is free now."""
     listed = subprocess.run([str(program), "--list-devices", "--json"], capture_output=True, text=True, timeout=60).stdout
-    found = json.loads(listed[listed.index("{"):])["devices"]
-    for d in found:
-        if os.getenv("SHORTS_SOUND_GPU") == "1" and d["type"] == "gpu" and d["memory"]["free_bytes"] >= need:
-            return ["--backend", d["backend"], "--device", str(d["index"])]
-    free = max(d["memory"]["free_bytes"] for d in found if d["type"] == "cpu")
+    free = max(d["memory"]["free_bytes"] for d in json.loads(listed[listed.index("{"):])["devices"] if d["type"] == "cpu")
     if free < ram:
         raise NotInstalled(f"only {free / 1024**3:.1f} GB of memory is free, the model needs {ram / 1024**3:.1f}")
     return ["--backend", "cpu", "--threads", str(min(4, os.cpu_count() or 4))]
@@ -183,7 +180,7 @@ def render(kind, jobs, folder):
     folder = Path(folder).resolve()
     asks = [dict(id=j["id"], text=j["text"], options={"duration_sec": str(j["seconds"]), "seed": str(j["seed"]), **spec["options"]}) for j in jobs]
     (folder / "requests.json").write_text(json.dumps({"requests": asks}), encoding="utf8")
-    run = subprocess.run([str(program), "--task", "gen", "--family", spec["family"], "--model", str(model), *device(program, spec["need"], spec["ram"]),
+    run = subprocess.run([str(program), "--task", "gen", "--family", spec["family"], "--model", str(model), *device(program, spec["ram"]),
                           "--request-sequence", str(folder / "requests.json"), "--out-dir", str(folder), "--out-format", "float32"],
                          cwd=program.parent, capture_output=True, text=True, errors="replace")
     (folder / "engine.log").write_text(run.stdout + run.stderr, encoding="utf8")

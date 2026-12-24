@@ -132,20 +132,15 @@ def test_bad_requests_are_refused(machine):
     assert machine["calls"] == 0
 
 
-def test_processor_by_default_and_nothing_that_does_not_fit(monkeypatch):
-    def where(card=8, memory=9):
-        found = {"devices": [dict(type="igpu", backend="vulkan", index=0, memory=dict(free_bytes=99e9)),
-                             dict(type="gpu", backend="vulkan", index=1, memory=dict(free_bytes=card * 1024**3)),
+def test_processor_only_and_only_when_the_memory_is_free(monkeypatch):
+    def where(memory):
+        found = {"devices": [dict(type="gpu", backend="vulkan", index=0, memory=dict(free_bytes=99e9)),
                              dict(type="cpu", backend="cpu", index=0, memory=dict(free_bytes=memory * 1024**3))]}
         monkeypatch.setattr(gen.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": "noise\n" + json.dumps(found)}))
-        return gen.device("engine", gen.MODELS["sfx"]["need"], gen.MODELS["sfx"]["ram"])
-    monkeypatch.delenv("SHORTS_SOUND_GPU", raising=False)
-    assert where()[:2] == ["--backend", "cpu"]  # the card never without being asked
-    monkeypatch.setenv("SHORTS_SOUND_GPU", "1")
-    assert where() == ["--backend", "vulkan", "--device", "1"]
-    assert where(card=3.5)[:2] == ["--backend", "cpu"]
+        return gen.device("engine", gen.MODELS["sfx"]["ram"])
+    assert where(9)[:2] == ["--backend", "cpu"]
     with pytest.raises(gen.NotInstalled, match="only 2.0 GB"):
-        where(card=3.5, memory=2)
+        where(2)
 
 
 def test_download_is_checked(tmp_path, monkeypatch):
