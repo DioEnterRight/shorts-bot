@@ -7,12 +7,13 @@ from pathlib import Path
 sys.path[:0] = ['.', 'sz/ours/tools']
 import look_film as film
 import look_scenes as sc
+
 from pipeline import look
 
 out = {}
 F = Path('tests/fixtures/look/stagings.json')
 for f, pre in (('scripts', ''), ('handover_scenes', 'handover.')):
-    for r in json.load(open(f'sz/ours/tests/look_scenes/{f}.json', encoding='utf-8')):
+    for r in json.loads(Path(f'sz/ours/tests/look_scenes/{f}.json').read_text(encoding='utf-8')):
         name = (pre + r['slug']) if pre else r['plan']['staging']['id']
         r = dict(r, slug='probe')
         sc.walk(r, [], None)
