@@ -68,3 +68,22 @@ railway crew's tin lantern of the early 1900s (wire cage over a glass globe, wir
 - after the second rebase on 1f3 (rules hand-on-near-face and a stricter hand-absent): the lamp mode passes stagecheck; the
   re-run gave the same 7 moments and grips.json, and crops that differ from the judged ones only by render noise (max 13/255
   per channel; 11 pixels on the bail in g02). The judged crops stay the hands proof (the pass is stamped with their bytes).
+## r8 (1g2: rebuilt to MODEL_STANDARD.md; model_lib.py round: t0-t7 + opencheck)
+- defects of r7 against the standard: the drum was a solid cylinder, the back door a plate laid on it, the shade a disc behind the lens.
+- changed: a tin wall with a real door and lens opening, the door a group on its hinge, inside the oil reservoir, wick tube, winder,
+  wick, flame and the turning red / green / clear shade. First sheet: the edge of the pane showed through the lens, the flame was a
+  faceted spike, unlit it left a brown cone on the wick, opencheck found the back of a face on the shade's frame.
+## r9 (model_lib.py round: t0-t7 + opencheck)
+- defects: from far to the side the green pane's edge still shows as a thin line through the lens (right: the shade has three panes).
+- changed: a lens tube between glass and shade, a smooth flame that is gone when the lamp is out, the frame two-sided. Spec check
+  ok: 0.218 x 0.459 x 0.19 m, 11,632 triangles. opencheck pass; the planted empty, centre, gap and stuck fail.
+## r10 (every opening part works; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects of r9 against the hard rule (MODEL_STANDARD.md section 0): only the door and the shade moved; the winder, the filler cap and the
+  knob that turns the shade were fixed or missing.
+- changed: winder, filler cap and shade knob each on a pivot with motion, limits and source. Seen on the 8 stills: door opens on its two
+  hinges, burner, winder and filler inside, red pane behind the lens, flame lit. At t4 the edge of the green pane shows left of the red
+  one: the shade really has three panes and the lens looks past the frame from the side; left as it is.
+- spec check ok: 0.218 x 0.459 x 0.19 m, 12,756 triangles, 5 parts at work.
+## r11 (the director's door test on the shut/open pairs from one camera; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defect (the judge on the filler cap's pair): open, the cap swung out behind the edge of the doorway, so it looked as if it had vanished.
+- changed: its hinge sits on the burner's side; the open cap stands up beside the neck in full view. Spec check ok.

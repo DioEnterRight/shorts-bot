@@ -1,0 +1,128 @@
+{
+ "id": "class40",
+ "stage": "rough",
+ "module_sha": "ee7930ff779029db",
+ "film_sha": "05a53747e9367185",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ee7930ff779029db+05a53747e9367185+rough+25285f77+5c054e4a7439eeb1",
+  "sight": "6657",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Closed with a window at 0.2 s. At 2.5 s and 3.4 s the leaf is swung inward about its left-edge hinge. It is a dark blue-grey panel with its own window and keeps its size, so it does not slide, shrink or vanish. The 1.0-1.6 s grips are both on the rails (g00 ok), and the right hand takes the door's pull handle plate at 1.9-2.2 s (g02 ok), not the rail. From 3.1 s both fists are on the rails (g03-g05). At 4.2 s the left fist is still on its rail near hip height and the right has dropped to the thigh. At 4.3 s the same. At 4.4 s both hands hang past the thighs. The arms stay attached throughout. At 4.2 s the left arm crosses in front of the open leaf and jamb to reach the outside rail. That is the body standing in the doorway, not clipping, and no hand or arm goes into the cab wall. I cannot read the hand backs at this size: the fists look rounded and turned slightly outward. At 8.0-8.2 s the right fist is on the power lever (g07 ok).",
+   "2": "Yes, a real inside. Two red-brown swivel seats on black pedestals, a wooden plank floor, a cream cab wall with a green dado, a driver's console with four round gauges, two grey-blue brake valves, a red/blue indicator panel, push buttons and a brass-trimmed lever. There is also a blue kettle on a shelf, a ceiling lamp, a cab side window and a windscreen with a wiper, and a rear door with a window. It is lit and has depth.",
+   "3": "None found. The see-through spots are the open door aperture and the window panes, which show the landscape through clean black frames. That is correct for a real window or open door. I saw no missing faces, tears or back faces, and nothing passes through anything while the door moves. The bogie area under the body is open and dark with wheels and frame, which is right for a 1Co-Co1.",
+   "4": "Yes. The opening and inside are warmly lit and sharp at 2.5, 3.4, 6.2 and 8.2 s. The figure's back covers part of the cab in the 4.2-4.4 s frames, but that is the character, not a fault.",
+   "5": "Ours is a realistic-style diesel next to a chunky toy steam engine, so type and colour are not compared. Ours reads well made: panel lines, handrails with brackets, D326 numerals, framed windows, and a detailed cab with seats, gauges and valves. The side-on view at distance (side_by_side) shows a long, fairly flat body with little relief. Close up it is fine. The pack model has fatter bevels and glossier materials, but nothing in ours is clearly worse."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok",
+   "g07": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.40",
+    "what": "The right fist sits near the door's latch plate, about a hand-width from rail Rb, while the hold list says it is on Rb until 1.6 s. The still has no grip crop, so I cannot tell whether this is perspective. The nearby crops g00 (1.3 s) and g01 (1.9 s) read ok.",
+    "fix": "None required. If the owner wants it tight, check the right palm against Rb at 1.4-1.6 s."
+   },
+   {
+    "severity": "note",
+    "time": "model",
+    "what": "Types match the needs: a British Class 40 diesel, green, with D326 on the side, a 1Co-Co1 bogie layout, a nose and a cab with a power lever and brake valves. The [A] parts (the headcode, the nose gangway door and the cab layout) look plausible and are not faults.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t04.20.jpg",
+  "t04.30.jpg",
+  "t04.40.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t02.50.jpg",
+  "t03.40.jpg",
+  "t04.60.jpg",
+  "t06.20.jpg",
+  "t08.20.jpg",
+  "side_by_side.jpg"
+ ],
+ "walk": {
+  "verdict": "pass",
+  "judge": "claude",
+  "answer": {
+   "film_sha": "ee7930ff779029db+05a53747e9367185+rough+25285f77+5c054e4a7439eeb1+walk",
+   "sight": "8766",
+   "verdict": "pass",
+   "pass": true,
+   "answers": {
+    "1": "Yes. I opened 20 of the 28 walk legs plus both end sheets. I did not open the other 8, so nothing is claimed about them. Every room I saw is a real one. The cab (t07.63, t10.69, t41.22, t47.33) has a console, gauges, the handbrake wheel, seats, a coat, a No Smoking door and a wooden floor. The engine room (t16.79 to t35.11) has a vaulted ceiling with roof grilles and lights, a diesel engine, the boiler, a cubicle, a tool table and an extinguisher. The vestibule at t01.53 is also real. I saw no empty shell, bare box or black hole. The dark under-floor areas at t56.49 and t59.54 are normal for an underframe.",
+    "2": "None are wrong for the real type. Doors, lids, caps and the side door swing on hinges. The sand box lid and tool box lid hinge at the back edge. Levers and the horn lever arc around their pivots. Wheels, valves, dimmers and switches turn about their own axes. The cab side window slides. The wipers sweep. The shutter louvres tilt open. The fuel cap flips. The 3 mm push buttons barely move, which is correct for the 0.008 m travel. The radiator fan and wheels look the same at rest and moved, which is correct for symmetric parts that spin freely.",
+    "3": "Nothing is broken. The see-through gaps are real open parts: the louvred roof grilles with sky behind, the louvred radiator panels, the open engine hatch, the open nose, gangway and side doors, and the bogie frame between the wheels. Their edges are clean and the Class 40 has them. I found no missing face, tear, back-face, flat picture standing in for a part, floating part or clipping. The three-pane windscreen, split headcode boxes (1M / 44), nose doors, yellow panel, red buffer beam and D326 number match a 1960s BR green Class 40. The numbers 1M44 and D326 match the facts for the 1963 train-robbery story. END 1 renders darker than END 2 only because of the sun angle. That is lighting, not a model fault.",
+    "4": "Ours looks as well made as the PACK model. It has bevelled panels, rounded seats, gauges with dials and needles, textured gravel and sleepers, a lit interior and a full engine. Nothing is clearly worse. Minor: the far-distance full-train shots in side_by_side.jpg are small and flat. The soft sand and sky backdrop is lower in contrast than the PACK background, but that is staging, not the model."
+   },
+   "hands": {},
+   "findings": [
+    {
+     "severity": "note",
+     "time": "walk_t10.69",
+     "what": "The boiler-room red valve and the roof air vents are small and simple.",
+     "fix": "None needed."
+    },
+    {
+     "severity": "note",
+     "time": "END 1 side view",
+     "what": "The side-on end view crops the body, so the full six-axle 1Co-Co1 layout is not shown in that crop. It is visible in side_by_side.jpg.",
+     "fix": "None needed."
+    },
+    {
+     "severity": "note",
+     "time": "walk_t53.43",
+     "what": "The roof, grille and under-floor shots show the numbered D326 only faintly. The number is sourced, so this is polish.",
+     "fix": "None needed."
+    }
+   ],
+   "fixes": []
+  },
+  "files": [
+   "walk_ends1.jpg",
+   "walk_ends2.jpg",
+   "walk_motion_pairs1.jpg",
+   "walk_motion_pairs2.jpg",
+   "walk_t01.53.jpg",
+   "walk_t04.58.jpg",
+   "walk_t07.63.jpg",
+   "walk_t10.69.jpg",
+   "walk_t13.74.jpg",
+   "walk_t16.79.jpg",
+   "walk_t19.85.jpg",
+   "walk_t22.90.jpg",
+   "walk_t25.95.jpg",
+   "walk_t29.01.jpg",
+   "walk_t32.06.jpg",
+   "walk_t35.11.jpg",
+   "walk_t38.17.jpg",
+   "walk_t41.22.jpg",
+   "walk_t44.27.jpg",
+   "walk_t47.33.jpg",
+   "walk_t50.38.jpg",
+   "walk_t53.43.jpg",
+   "walk_t56.49.jpg",
+   "walk_t59.54.jpg",
+   "walk_t62.59.jpg",
+   "walk_t65.65.jpg",
+   "walk_t68.70.jpg",
+   "walk_t71.75.jpg"
+  ]
+ }
+}

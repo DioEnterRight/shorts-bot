@@ -1,27 +1,21 @@
 {
  "id": "gpo_mailbag",
- "module_sha": "28c6575725d2c91a",
- "hands_sha": "a906416e2a3886ee",
- "verdict": "fix",
+ "module_sha": "04e7e2a3085d1002",
+ "hands_sha": "48ad00950068ef97",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge:blocking",
-   "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
-   "where": "g03, g04 (2.8-3.1 s)",
-   "fix": "No change required."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "28c6575725d2c91a+a906416e2a3886ee",
-  "sight": "1901",
+  "film_sha": "04e7e2a3085d1002+48ad00950068ef97",
+  "sight": "5983",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, it reads as a full GPO canvas mail bag: pale woven canvas, side seams, a gathered and tied neck and a dark GPO stencil. I see no feature from another type, era or region, and nothing powered. The cord knot, the brown card label, the grey seal and the lettering style are not in the facts, so they are noted only.",
-   "2": "I see no hole, no part passing through another and nothing clearly floating. In t1.00 the label's lower end stands slightly off the canvas like a stiff plate, but it stays tied by its cord. At t0.00 and t2.00 there are small stepped ledges on both shoulders where the seam panels meet. The side seam reads as a drawn dashed line. No straight top or underside view was supplied, so the underside is not verified.",
-   "3": "Yes. Against the puppets in g02 and g03 it is a little under half a figure's height, about 0.75 m by eye, or roughly 1.3x the 0.60 m real size. That is an estimate from the crops, within the held hero prop range.",
-   "4": "Yes. It is a soft rounded form with fabric texture, folds at the neck, clean light and shadow and a silhouette that reads on a phone. It does not look like stacked primitives and it matches the house look. The plain brown crates and the room belong to the test fixture, not the model."
+   "1": "Yes. It is a cream canvas mail bag with a gathered neck tied with cord, a stitched side seam, a brass label on a cord, a small grey lead seal about 18 mm square, and 'GPO' printed on it. That fits UK 1940-1969 (GPO, before the 1969 corporation). Nothing in it belongs to another type, era or region. There is no engine, no electronics and no modern logo. The parcels inside are plain string-tied paper packs. The 'GPO' lettering style and the brass label colour are [A] and unsourced, so those are notes only.",
+   "2": "Nothing floats, passes through another part, or shows a hole. The tie cord sits on the neck and the label and seal hang from the cord knot. In the open-mouth views (t4, t5, t6) the interior is closed, with parcels visible at the bottom and no see-through. The side seam is a dashed stitch line. Minor: at t4 the inner neck wall and rim show faint faceting, and the lead seal is a tiny grey block that is barely readable. Both are polish only.",
+   "3": "The size is right. It is drawn 0.59 x 0.78 x 0.47 m against a real 0.46 x 0.60 x 0.35 m, about 1.3 times, which matches the held-hero-prop range. Next to the figures in the grip crops it reads as a bag a person carries by the neck, with the belly at the hips of the fireman and the hero.",
+   "4": "Yes. It has soft rounded cloth with a woven texture, clean light and shadow, and a readable silhouette (neck, cord, label, GPO). The look is close to the clean PBR style of the look_pack frames. It is not a stack of raw primitives.",
+   "5": "Ours holds up well against the PACK money_bag. The folds, weave texture and cord detail are as good or better, and the interior with parcels is fuller. I see nothing clearly worse."
   },
   "hands": {
    "g00": "ok",
@@ -30,55 +24,34 @@
    "g03": "ok",
    "g04": "ok",
    "g05": "ok",
-   "g06": "ok",
-   "g07": "ok"
+   "g06": "ok"
   },
   "findings": [
    {
     "severity": "note",
-    "time": "t1.00 (turntable), g00, g05-g07",
-    "what": "The label's lower end stands a little off the bag, so in side view it looks like a stiff plate.",
-    "fix": "Optional: tilt the label to follow the canvas surface."
+    "time": "t3.00",
+    "what": "The lead seal is a tiny grey block, readable only in close-up. The 'GPO' lettering style and the brass label colour are [A] and unsourced.",
+    "fix": "Optional: enlarge the seal slightly or source the lettering. Not required."
    },
    {
     "severity": "note",
-    "time": "t0.00, t2.00",
-    "what": "Small stepped ledges show on the shoulders where the seam meets the top of the bag.",
-    "fix": "Optional: smooth the shoulder vertices."
-   },
-   {
-    "severity": "note",
-    "time": "t0.00-t3.00",
-    "what": "The GPO ink has small pale square specks that can read as texture noise up close.",
-    "fix": "Optional: soften or remove the specks in the stencil texture."
-   },
-   {
-    "severity": "note",
-    "time": "t0.00, t3.00",
-    "what": "The cord knot, brown label, grey seal and lettering style are not sourced in the facts.",
-    "fix": "No change required."
-   },
-   {
-    "severity": "note",
-    "time": "g03, g04 (2.8-3.1 s)",
-    "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
-    "fix": "No change required."
+    "time": "t4.00",
+    "what": "The inside of the neck and rim shows slight faceting and stepped bands.",
+    "fix": "Optional: smooth the neck-interior normals."
    }
   ],
-  "fixes": [
-   {
-    "kind": "judge:blocking",
-    "what": "Only one fist per holder or fewer is visible, with the others hidden behind the bag. The bag still reads as held, including while the hero's mitt drops away at 3.1 s.",
-    "where": "g03, g04 (2.8-3.1 s)",
-    "fix": "No change required."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",
   "t2.00.jpg",
-  "t3.00.jpg"
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "side_by_side.jpg"
  ],
- "grips": 8
+ "grips": 21
 }

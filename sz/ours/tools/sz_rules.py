@@ -508,10 +508,11 @@ def stage_animatic(ep: Path, R: Report):
     checker(ep, "animatic", R)
 
 
-def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
+def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: bool = False):
     """Full-resolution crops of every moment a hand takes, passes, carries, sets down or lets go of a moving prop (stagecheck.json "grips"),
     for the checker's hands question (owner: no clipping into it, no gap, grip like a real person). q: the page query of the film
-    (a fixture mode adds its own, e.g. "s=1&nocap=1&bad=mailbag")."""
+    (a fixture mode adds its own, e.g. "s=1&nocap=1&bad=mailbag"). close: a far camera: beside the wide crop, the hand itself from the
+    same picture (a hand a few pixels high shows no grip)."""
     S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
     qc = ws_root(ep) / "qc" / slug
     for d in ("grips", "grips_full"):
@@ -534,10 +535,18 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
         cx, cy, w, h = (x0 + x1) / 4 + .5, .5 - (y0 + y1) / 4, (x1 - x0) / 2, (y1 - y0) / 2
         w = min(1.0, max(.34, w * 2.4))
         h = min(1.0, max(.2, h * 2.4))
+        if g.get("wide"):   # hands on fixed rails (a climb): the whole width, so the crop's edge never cuts the other fist in half
+            w, h = 1.0, max(.45, h)
         fx, fy = min(max(0.0, cx - w / 2), 1 - w), min(max(0.0, cy - h / 2), 1 - h)
         dst = qc / "grips" / f"g{j:02d}_t{g['t']:.2f}.jpg"
         if src.exists():
-            ff("-y", "-i", str(src), "-vf", f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale=720:-2", str(dst))
+            wide = f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale={1080 if g.get('wide') else 720}:-2"
+            if close:
+                H = round(1080 * h / w * 16 / 9 / 2) * 2   # the wide crop's height; the close one is a square of .28 of the picture's width, as high as the wide one
+                kx, ky = min(max(0.0, cx - .14), .72), min(max(0.0, cy - .14 * 9 / 16), 1 - .28 * 9 / 16)
+                ff("-y", "-i", str(src), "-filter_complex", f"[0]{wide.rsplit(':', 1)[0]}:{H}[a];[0]crop=iw*.28:iw*.28:iw*{kx:.4f}:ih*{ky:.4f},scale={H}:{H}:flags=lanczos[b];[a]pad=1088:{H}[c];[c][b]hstack", "-q:v", "2", str(dst))
+            else:
+                ff("-y", "-i", str(src), "-vf", wide, str(dst))
         if dst.exists():
             out.append({"file": str(dst), "t": g["t"], "prop": g["prop"], "moment": g["ev"], "hands": g["hands"]})
     (qc / "grips" / "grips.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

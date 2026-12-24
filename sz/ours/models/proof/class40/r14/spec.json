@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "13 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'locomotive', 'power': 'diesel', 'era': [1960, 1967], 'region': 'UK', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [21.18, 3.996, 2.9181] m vs target [21.18, 3.91, 2.92] (worst 2.2%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "223470 triangles (budget 240000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "104 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "12 grip points (not hand-held)"
+  }
+ ],
+ "angles": 13,
+ "size": [
+  21.18,
+  3.996,
+  2.9181
+ ],
+ "triangles": 223470
+}

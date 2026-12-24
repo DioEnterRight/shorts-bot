@@ -1,0 +1,2453 @@
+{
+ "id": "class40",
+ "module_sha": "ee7930ff779029db",
+ "tool_sha": "e3c02eb1551391ef",
+ "ok": true,
+ "seconds": 73.28,
+ "worked": "104 of 104",
+ "starts": {
+  "engine hatch R": 66.6,
+  "engine hatch L": 65.35,
+  "radiator fan": 18.27,
+  "crankcase door R": 20.35,
+  "crankcase door L": 32.17,
+  "cubicle door a": 29.62,
+  "cubicle door b": 31.020000000000003,
+  "tool box lid": 28.85,
+  "boiler burner door": 25.1,
+  "water filler cap": 26.85,
+  "cooling water valve": 20.6,
+  "steam valve": 25.1,
+  "wiper 1L": 0.1,
+  "wiper 1R": 0.1,
+  "nose door 1": 4.4799999999999995,
+  "gangway door 1R": 0.96,
+  "gangway door 1L": 0.96,
+  "sand box lid 1R": 1.85,
+  "sand box lid 1L": 3.6,
+  "cab side window 1L": 7.1,
+  "cab side window 1R": 14.1,
+  "engine-room door 1": 18,
+  "straight air brake lever 1": 7.1,
+  "brake lever 1": 7.35,
+  "power lever 1": 10.6,
+  "reverser lever 1": 10.1,
+  "master key 1": 8.6,
+  "gauge dimmer 1": 10.35,
+  "sander button 1": 10.6,
+  "engine start button 1": 10.6,
+  "engine stop button 1": 10.6,
+  "far horn button 1": 10.6,
+  "AWS reset button 1": 10.6,
+  "AWS sunflower 1": 10.6,
+  "driver's wiper valve 1": 7.6,
+  "second man's wiper valve 1": 12.85,
+  "horn lever 1": 9.1,
+  "foot pedal 1": 8.6,
+  "nose light switch 1": 11.6,
+  "cab heater switch 1": 11.6,
+  "demister switch 1": 11.6,
+  "boiler switch 1": 13.1,
+  "boiler stop button 1": 12.35,
+  "handbrake wheel 1": 11.85,
+  "vacuum release valve 1": 13.35,
+  "hold-over button 1": 12.35,
+  "AWS isolator lever 1": 15.280000000000001,
+  "change-end switch 1": 16.8,
+  "engine-room light switch 1": 17.35,
+  "cab door 1L": 6.24,
+  "cab door 1R": 16.2,
+  "wiper 2L": 35.77,
+  "wiper 2R": 35.77,
+  "nose door 2": 39.900000000000006,
+  "gangway door 2R": 36.556000000000004,
+  "gangway door 2L": 36.556000000000004,
+  "sand box lid 2R": 39.06400000000001,
+  "sand box lid 2L": 37.6,
+  "cab side window 2L": 49.05200000000001,
+  "cab side window 2R": 42.35,
+  "engine-room door 2": 52.668000000000006,
+  "straight air brake lever 2": 42.35,
+  "brake lever 2": 42.6,
+  "power lever 2": 45.85,
+  "reverser lever 2": 45.35,
+  "master key 2": 43.85,
+  "gauge dimmer 2": 45.6,
+  "sander button 2": 45.6,
+  "engine start button 2": 45.85,
+  "engine stop button 2": 45.85,
+  "far horn button 2": 45.6,
+  "AWS reset button 2": 45.6,
+  "AWS sunflower 2": 27.6,
+  "driver's wiper valve 2": 42.85,
+  "second man's wiper valve 2": 47.85,
+  "horn lever 2": 44.35,
+  "foot pedal 2": 43.85,
+  "nose light switch 2": 46.6,
+  "cab heater switch 2": 46.6,
+  "demister switch 2": 46.6,
+  "boiler switch 2": 48.1,
+  "boiler stop button 2": 47.35,
+  "handbrake wheel 2": 46.85,
+  "vacuum release valve 2": 48.35,
+  "hold-over button 2": 47.35,
+  "AWS isolator lever 2": 50.21600000000001,
+  "change-end switch 2": 51.6,
+  "engine-room light switch 2": 52.1,
+  "cab door 2L": 51,
+  "cab door 2R": 41.62800000000001,
+  "radiator shutters L": 69.6,
+  "side door L": 71.684,
+  "radiator shutters R": 57.35,
+  "side door R": 59.484,
+  "fuel cap R": 58.6,
+  "fuel cap L": 70.6,
+  "battery door 1R": 57.85,
+  "battery door 1L": 70.1,
+  "battery door 2R": 59.85,
+  "battery door 2L": 72.1,
+  "bogie 1": 55.85,
+  "wheels 1": 58.35,
+  "bogie 2": 61.1,
+  "wheels 2": 60.35
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "73.3 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "engine room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "16.6 s inside, 51 of 71 named parts in the picture"
+  },
+  {
+   "what": "nose 1",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "3.8 s inside, 22 of 26 named parts in the picture"
+  },
+  {
+   "what": "cab 1",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "13.0 s inside, 23 of 23 named parts in the picture"
+  },
+  {
+   "what": "nose 2",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "3.6 s inside, 21 of 26 named parts in the picture"
+  },
+  {
+   "what": "cab 2",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "12.4 s inside, 23 of 23 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "1 of 49545 rays meet the back of a face (engine-room roof \u00d71)"
+  },
+  {
+   "what": "engine hatch R",
+   "rule": "works",
+   "ok": true,
+   "detail": "66.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    66.6,
+    67.4
+   ],
+   "box": [
+    [
+     -0.302,
+     -0.309,
+     0.851,
+     0.394
+    ]
+   ]
+  },
+  {
+   "what": "engine hatch L",
+   "rule": "works",
+   "ok": true,
+   "detail": "65.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    65.35,
+    66.15
+   ],
+   "box": [
+    [
+     0.759,
+     0.359,
+     0.981,
+     0.373
+    ],
+    [
+     -0.105,
+     0.212,
+     0.629,
+     0.599
+    ]
+   ]
+  },
+  {
+   "what": "radiator fan",
+   "rule": "works",
+   "ok": true,
+   "detail": "18.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    18.27,
+    19.07
+   ],
+   "box": [
+    [
+     -0.642,
+     0.843,
+     -0.638,
+     0.86
+    ],
+    [
+     -0.274,
+     0.726,
+     0.503,
+     0.973
+    ]
+   ]
+  },
+  {
+   "what": "crankcase door R",
+   "rule": "works",
+   "ok": true,
+   "detail": "20.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    20.35,
+    21.15
+   ],
+   "box": [
+    [
+     0.034,
+     -0.185,
+     0.084,
+     -0.064
+    ],
+    [
+     -0.261,
+     -0.103,
+     0.059,
+     0.098
+    ]
+   ]
+  },
+  {
+   "what": "crankcase door L",
+   "rule": "works",
+   "ok": true,
+   "detail": "32.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    32.17,
+    32.97
+   ],
+   "box": [
+    [
+     -0.076,
+     -0.23,
+     -0.002,
+     0.03
+    ],
+    [
+     -0.159,
+     -0.303,
+     0.318,
+     -0.003
+    ]
+   ]
+  },
+  {
+   "what": "cubicle door a",
+   "rule": "works",
+   "ok": true,
+   "detail": "29.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    29.62,
+    30.42
+   ],
+   "box": [
+    [
+     0.059,
+     -0.427,
+     0.418,
+     0.931
+    ]
+   ]
+  },
+  {
+   "what": "cubicle door b",
+   "rule": "works",
+   "ok": true,
+   "detail": "31.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    31.02,
+    31.82
+   ],
+   "box": [
+    [
+     -0.929,
+     -0.602,
+     0.846,
+     0.92
+    ],
+    [
+     -0.336,
+     -0.429,
+     0.004,
+     0.947
+    ]
+   ]
+  },
+  {
+   "what": "tool box lid",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.85,
+    29.65
+   ],
+   "box": [
+    [
+     0.488,
+     0.088,
+     0.992,
+     0.184
+    ],
+    [
+     -0.328,
+     0.306,
+     0.764,
+     0.649
+    ]
+   ]
+  },
+  {
+   "what": "boiler burner door",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.1,
+    25.9
+   ],
+   "box": [
+    [
+     0.169,
+     -0.198,
+     0.286,
+     0.001
+    ],
+    [
+     -0.118,
+     -0.254,
+     0.23,
+     -0.056
+    ]
+   ]
+  },
+  {
+   "what": "water filler cap",
+   "rule": "works",
+   "ok": true,
+   "detail": "26.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    26.85,
+    27.65
+   ],
+   "box": [
+    [
+     -0.333,
+     0.042,
+     -0.136,
+     0.09
+    ],
+    [
+     -0.985,
+     0.099,
+     -0.719,
+     0.309
+    ]
+   ]
+  },
+  {
+   "what": "cooling water valve",
+   "rule": "works",
+   "ok": true,
+   "detail": "20.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    20.6,
+    21.4
+   ],
+   "box": [
+    [
+     -0.564,
+     -0.282,
+     -0.336,
+     -0.095
+    ],
+    [
+     -0.928,
+     -0.969,
+     -0.704,
+     -0.897
+    ]
+   ]
+  },
+  {
+   "what": "steam valve",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.1,
+    25.9
+   ],
+   "box": [
+    [
+     0.682,
+     0.017,
+     0.841,
+     0.111
+    ],
+    [
+     0.793,
+     -0.067,
+     0.995,
+     0.059
+    ]
+   ]
+  },
+  {
+   "what": "wiper 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.1,
+    0.9
+   ],
+   "box": [
+    [
+     0.525,
+     0.141,
+     0.761,
+     0.397
+    ],
+    [
+     0.174,
+     0.56,
+     0.365,
+     0.854
+    ]
+   ]
+  },
+  {
+   "what": "wiper 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.1,
+    0.9
+   ],
+   "box": [
+    [
+     -0.996,
+     0.132,
+     -0.66,
+     0.405
+    ],
+    [
+     -0.913,
+     0.559,
+     -0.787,
+     0.866
+    ]
+   ]
+  },
+  {
+   "what": "nose door 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.48,
+    5.28
+   ],
+   "box": [
+    [
+     -0.934,
+     -0.591,
+     -0.487,
+     0.839
+    ],
+    [
+     -0.954,
+     -0.915,
+     -0.576,
+     0.908
+    ]
+   ]
+  },
+  {
+   "what": "gangway door 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.96,
+    1.76
+   ],
+   "box": [
+    [
+     -0.486,
+     -0.995,
+     0.23,
+     0.149
+    ],
+    [
+     -0.967,
+     -0.907,
+     -0.209,
+     0.757
+    ]
+   ]
+  },
+  {
+   "what": "gangway door 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.96,
+    1.76
+   ],
+   "box": [
+    [
+     0.214,
+     -0.989,
+     0.91,
+     0.166
+    ]
+   ]
+  },
+  {
+   "what": "sand box lid 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.85,
+    2.65
+   ],
+   "box": [
+    [
+     -0.217,
+     -0.002,
+     0.131,
+     0.112
+    ],
+    [
+     -0.702,
+     0.126,
+     0.154,
+     0.866
+    ]
+   ]
+  },
+  {
+   "what": "sand box lid 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.6,
+    4.4
+   ],
+   "box": [
+    [
+     0.758,
+     0.165,
+     0.861,
+     0.829
+    ]
+   ]
+  },
+  {
+   "what": "cab side window 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.1,
+    7.9
+   ],
+   "box": [
+    [
+     0.48,
+     0.32,
+     0.588,
+     0.931
+    ],
+    [
+     -0.378,
+     0.438,
+     0.111,
+     0.847
+    ]
+   ]
+  },
+  {
+   "what": "cab side window 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "14.1 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    14.1,
+    14.9
+   ],
+   "box": []
+  },
+  {
+   "what": "engine-room door 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "18.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    18,
+    18.8
+   ],
+   "box": [
+    [
+     -0.952,
+     -0.395,
+     0.168,
+     0.72
+    ],
+    [
+     0.598,
+     -0.338,
+     0.984,
+     0.655
+    ]
+   ]
+  },
+  {
+   "what": "straight air brake lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.1,
+    7.9
+   ],
+   "box": [
+    [
+     0.68,
+     -0.562,
+     0.909,
+     -0.407
+    ],
+    [
+     -0.259,
+     -0.523,
+     -0.173,
+     -0.333
+    ]
+   ]
+  },
+  {
+   "what": "brake lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.35,
+    8.15
+   ],
+   "box": [
+    [
+     0.511,
+     -0.364,
+     0.805,
+     -0.205
+    ],
+    [
+     0.046,
+     -0.171,
+     0.184,
+     0.047
+    ]
+   ]
+  },
+  {
+   "what": "power lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     0.711,
+     -0.722,
+     0.995,
+     -0.562
+    ],
+    [
+     -0.423,
+     -0.693,
+     0.327,
+     -0.554
+    ]
+   ]
+  },
+  {
+   "what": "reverser lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.1,
+    10.9
+   ],
+   "box": [
+    [
+     0.475,
+     -0.514,
+     0.78,
+     -0.437
+    ],
+    [
+     0.171,
+     -0.957,
+     0.475,
+     -0.827
+    ]
+   ]
+  },
+  {
+   "what": "master key 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.6,
+    9.4
+   ],
+   "box": [
+    [
+     0.96,
+     0.382,
+     0.998,
+     0.455
+    ],
+    [
+     0.663,
+     0.292,
+     0.823,
+     0.403
+    ]
+   ]
+  },
+  {
+   "what": "gauge dimmer 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.35,
+    11.15
+   ],
+   "box": [
+    [
+     0.444,
+     0.373,
+     0.553,
+     0.44
+    ],
+    [
+     -0.814,
+     0.237,
+     -0.649,
+     0.305
+    ]
+   ]
+  },
+  {
+   "what": "sander button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     0.792,
+     0.086,
+     0.898,
+     0.155
+    ],
+    [
+     -0.981,
+     -0.041,
+     -0.861,
+     0.028
+    ]
+   ]
+  },
+  {
+   "what": "engine start button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 3 of 5 moments, moves 100 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     -0.431,
+     -0.039,
+     -0.311,
+     0.038
+    ]
+   ]
+  },
+  {
+   "what": "engine stop button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 3 of 5 moments, moves 100 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     -0.42,
+     -0.227,
+     -0.304,
+     -0.149
+    ]
+   ]
+  },
+  {
+   "what": "far horn button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     0.766,
+     -0.099,
+     0.869,
+     -0.029
+    ],
+    [
+     -0.956,
+     -0.231,
+     -0.84,
+     -0.16
+    ]
+   ]
+  },
+  {
+   "what": "AWS reset button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     0.69,
+     0.535,
+     0.8,
+     0.597
+    ]
+   ]
+  },
+  {
+   "what": "AWS sunflower 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.6,
+    11.4
+   ],
+   "box": [
+    [
+     -0.659,
+     0.346,
+     -0.233,
+     0.589
+    ]
+   ]
+  },
+  {
+   "what": "driver's wiper valve 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.6,
+    8.4
+   ],
+   "box": [
+    [
+     0.689,
+     0.296,
+     0.75,
+     0.333
+    ]
+   ]
+  },
+  {
+   "what": "second man's wiper valve 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.85,
+    13.65
+   ],
+   "box": [
+    [
+     0.133,
+     0.141,
+     0.209,
+     0.183
+    ],
+    [
+     -0.138,
+     0.748,
+     -0.027,
+     0.794
+    ]
+   ]
+  },
+  {
+   "what": "horn lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.1,
+    9.9
+   ],
+   "box": [
+    [
+     0.572,
+     0.002,
+     0.792,
+     0.251
+    ],
+    [
+     0.302,
+     -0.716,
+     0.527,
+     -0.38
+    ]
+   ]
+  },
+  {
+   "what": "foot pedal 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.6 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    8.6,
+    9.4
+   ],
+   "box": [
+    [
+     -0.093,
+     -0.422,
+     0.589,
+     0.035
+    ],
+    [
+     -0.228,
+     -0.535,
+     0.352,
+     -0.102
+    ]
+   ]
+  },
+  {
+   "what": "nose light switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.6,
+    12.4
+   ],
+   "box": [
+    [
+     0.356,
+     0.317,
+     0.44,
+     0.363
+    ]
+   ]
+  },
+  {
+   "what": "cab heater switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.6,
+    12.4
+   ],
+   "box": [
+    [
+     0.35,
+     0.176,
+     0.433,
+     0.217
+    ]
+   ]
+  },
+  {
+   "what": "demister switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.6,
+    12.4
+   ],
+   "box": [
+    [
+     0.344,
+     0.041,
+     0.426,
+     0.075
+    ]
+   ]
+  },
+  {
+   "what": "boiler switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13.1,
+    13.9
+   ],
+   "box": [
+    [
+     -0.576,
+     -0.451,
+     -0.482,
+     -0.395
+    ],
+    [
+     -0.989,
+     0.313,
+     -0.909,
+     0.371
+    ]
+   ]
+  },
+  {
+   "what": "boiler stop button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.3 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    12.35,
+    13.15
+   ],
+   "box": [
+    [
+     -0.763,
+     0.15,
+     -0.666,
+     0.193
+    ],
+    [
+     -0.999,
+     0.145,
+     -0.951,
+     0.188
+    ]
+   ]
+  },
+  {
+   "what": "handbrake wheel 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.85,
+    12.65
+   ],
+   "box": [
+    [
+     0.485,
+     -0.904,
+     0.956,
+     -0.531
+    ],
+    [
+     -0.169,
+     -0.997,
+     0.748,
+     -0.648
+    ]
+   ]
+  },
+  {
+   "what": "vacuum release valve 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13.35,
+    14.15
+   ],
+   "box": [
+    [
+     0.44,
+     -0.869,
+     0.64,
+     -0.758
+    ],
+    [
+     0.088,
+     -0.208,
+     0.165,
+     -0.102
+    ]
+   ]
+  },
+  {
+   "what": "hold-over button 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.3 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    12.35,
+    13.15
+   ],
+   "box": [
+    [
+     0.785,
+     -0.814,
+     0.872,
+     -0.76
+    ],
+    [
+     0.518,
+     -0.781,
+     0.606,
+     -0.732
+    ]
+   ]
+  },
+  {
+   "what": "AWS isolator lever 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "15.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    15.28,
+    16.08
+   ],
+   "box": [
+    [
+     -0.877,
+     0.799,
+     -0.857,
+     0.927
+    ],
+    [
+     -0.839,
+     0.943,
+     -0.788,
+     0.983
+    ]
+   ]
+  },
+  {
+   "what": "change-end switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.8 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.8,
+    17.6
+   ],
+   "box": []
+  },
+  {
+   "what": "engine-room light switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.4 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    17.35,
+    18.15
+   ],
+   "box": [
+    [
+     0.69,
+     -0.294,
+     0.764,
+     -0.237
+    ]
+   ]
+  },
+  {
+   "what": "cab door 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.2 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.24,
+    7.04
+   ],
+   "box": [
+    [
+     -0.96,
+     -0.938,
+     -0.281,
+     0.918
+    ]
+   ]
+  },
+  {
+   "what": "cab door 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.2 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.2,
+    17
+   ],
+   "box": [
+    [
+     -0.992,
+     -0.971,
+     0.395,
+     0.997
+    ]
+   ]
+  },
+  {
+   "what": "wiper 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "35.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    35.77,
+    36.57
+   ],
+   "box": [
+    [
+     -0.991,
+     0.108,
+     -0.645,
+     0.381
+    ],
+    [
+     -0.912,
+     0.552,
+     -0.785,
+     0.859
+    ]
+   ]
+  },
+  {
+   "what": "wiper 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "35.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    35.77,
+    36.57
+   ],
+   "box": [
+    [
+     0.542,
+     0.117,
+     0.777,
+     0.374
+    ],
+    [
+     0.174,
+     0.553,
+     0.366,
+     0.847
+    ]
+   ]
+  },
+  {
+   "what": "nose door 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "39.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    39.9,
+    40.7
+   ],
+   "box": [
+    [
+     -0.903,
+     -0.869,
+     -0.548,
+     0.874
+    ]
+   ]
+  },
+  {
+   "what": "gangway door 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "36.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    36.56,
+    37.36
+   ],
+   "box": [
+    [
+     0.223,
+     -0.987,
+     0.9,
+     0.106
+    ]
+   ]
+  },
+  {
+   "what": "gangway door 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "36.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    36.56,
+    37.36
+   ],
+   "box": [
+    [
+     -0.463,
+     -0.988,
+     0.238,
+     0.087
+    ],
+    [
+     -0.988,
+     -0.994,
+     -0.193,
+     0.675
+    ]
+   ]
+  },
+  {
+   "what": "sand box lid 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "39.1 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    39.06,
+    39.86
+   ],
+   "box": [
+    [
+     0.419,
+     0.193,
+     0.796,
+     0.842
+    ]
+   ]
+  },
+  {
+   "what": "sand box lid 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "37.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    37.6,
+    38.4
+   ],
+   "box": [
+    [
+     -0.515,
+     0.021,
+     0.292,
+     0.139
+    ],
+    [
+     -0.522,
+     0.151,
+     0.354,
+     0.869
+    ]
+   ]
+  },
+  {
+   "what": "cab side window 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "49.1 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    49.05,
+    49.85
+   ],
+   "box": [
+    [
+     -0.976,
+     0.299,
+     -0.94,
+     0.318
+    ]
+   ]
+  },
+  {
+   "what": "cab side window 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "42.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    42.35,
+    43.15
+   ],
+   "box": [
+    [
+     0.953,
+     0.32,
+     0.993,
+     0.912
+    ],
+    [
+     -0.282,
+     0.399,
+     0.269,
+     0.982
+    ]
+   ]
+  },
+  {
+   "what": "engine-room door 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "52.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    52.67,
+    53.47
+   ],
+   "box": [
+    [
+     -0.99,
+     -0.288,
+     0.13,
+     0.721
+    ],
+    [
+     -0.996,
+     -0.318,
+     -0.552,
+     0.59
+    ]
+   ]
+  },
+  {
+   "what": "straight air brake lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "42.4 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    42.35,
+    43.15
+   ],
+   "box": [
+    [
+     -0.154,
+     -0.564,
+     -0.078,
+     -0.356
+    ]
+   ]
+  },
+  {
+   "what": "brake lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "42.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    42.6,
+    43.4
+   ],
+   "box": [
+    [
+     0.733,
+     -0.379,
+     0.807,
+     -0.217
+    ],
+    [
+     0.119,
+     -0.226,
+     0.25,
+     -0.011
+    ]
+   ]
+  },
+  {
+   "what": "power lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    45.85,
+    46.65
+   ],
+   "box": [
+    [
+     0.634,
+     -0.737,
+     0.99,
+     -0.572
+    ],
+    [
+     -0.868,
+     -0.68,
+     -0.225,
+     -0.544
+    ]
+   ]
+  },
+  {
+   "what": "reverser lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    45.35,
+    46.15
+   ],
+   "box": [
+    [
+     0.437,
+     -0.535,
+     0.744,
+     -0.458
+    ],
+    [
+     0.023,
+     -0.995,
+     0.301,
+     -0.857
+    ]
+   ]
+  },
+  {
+   "what": "master key 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "43.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    43.85,
+    44.65
+   ],
+   "box": [
+    [
+     0.974,
+     0.335,
+     1,
+     0.363
+    ],
+    [
+     0.664,
+     0.296,
+     0.825,
+     0.407
+    ]
+   ]
+  },
+  {
+   "what": "gauge dimmer 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    45.6,
+    46.4
+   ],
+   "box": [
+    [
+     0.398,
+     0.354,
+     0.503,
+     0.428
+    ],
+    [
+     -0.993,
+     0.208,
+     -0.933,
+     0.285
+    ]
+   ]
+  },
+  {
+   "what": "sander button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.6 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    45.6,
+    46.4
+   ],
+   "box": [
+    [
+     -0.334,
+     -0.007,
+     -0.219,
+     0.063
+    ]
+   ]
+  },
+  {
+   "what": "engine start button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.9 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    45.85,
+    46.65
+   ],
+   "box": [
+    [
+     -0.884,
+     -0.055,
+     -0.76,
+     0.021
+    ]
+   ]
+  },
+  {
+   "what": "engine stop button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.9 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    45.85,
+    46.65
+   ],
+   "box": [
+    [
+     -0.863,
+     -0.24,
+     -0.742,
+     -0.163
+    ]
+   ]
+  },
+  {
+   "what": "far horn button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.6 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    45.6,
+    46.4
+   ],
+   "box": [
+    [
+     0.988,
+     -0.032,
+     0.998,
+     0.01
+    ],
+    [
+     -0.325,
+     -0.201,
+     -0.214,
+     -0.128
+    ]
+   ]
+  },
+  {
+   "what": "AWS reset button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.6 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    45.6,
+    46.4
+   ],
+   "box": [
+    [
+     0.951,
+     0.567,
+     0.998,
+     0.624
+    ],
+    [
+     -0.532,
+     0.453,
+     -0.411,
+     0.515
+    ]
+   ]
+  },
+  {
+   "what": "AWS sunflower 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "27.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    27.6,
+    28.4
+   ],
+   "box": [
+    [
+     0.962,
+     0.45,
+     0.999,
+     0.476
+    ],
+    [
+     -0.787,
+     0.638,
+     -0.726,
+     0.666
+    ]
+   ]
+  },
+  {
+   "what": "driver's wiper valve 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "42.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    42.85,
+    43.65
+   ],
+   "box": [
+    [
+     0.831,
+     0.272,
+     0.896,
+     0.308
+    ],
+    [
+     -0.053,
+     0.907,
+     0.048,
+     0.951
+    ]
+   ]
+  },
+  {
+   "what": "second man's wiper valve 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "47.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    47.85,
+    48.65
+   ],
+   "box": [
+    [
+     0.151,
+     0.134,
+     0.227,
+     0.177
+    ],
+    [
+     -0.104,
+     0.653,
+     -0.017,
+     0.697
+    ]
+   ]
+  },
+  {
+   "what": "horn lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "44.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    44.35,
+    45.15
+   ],
+   "box": [
+    [
+     0.564,
+     0.013,
+     0.794,
+     0.257
+    ],
+    [
+     0.289,
+     -0.747,
+     0.504,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "what": "foot pedal 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "43.9 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    43.85,
+    44.65
+   ],
+   "box": [
+    [
+     0.323,
+     -0.474,
+     0.519,
+     -0.222
+    ],
+    [
+     -0.227,
+     -0.54,
+     0.352,
+     -0.094
+    ]
+   ]
+  },
+  {
+   "what": "nose light switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "46.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    46.6,
+    47.4
+   ],
+   "box": [
+    [
+     -0.97,
+     0.139,
+     -0.907,
+     0.186
+    ]
+   ]
+  },
+  {
+   "what": "cab heater switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "46.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    46.6,
+    47.4
+   ],
+   "box": [
+    [
+     0.982,
+     0.202,
+     0.987,
+     0.208
+    ],
+    [
+     -0.959,
+     0.004,
+     -0.897,
+     0.054
+    ]
+   ]
+  },
+  {
+   "what": "demister switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "46.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    46.6,
+    47.4
+   ],
+   "box": [
+    [
+     0.965,
+     0.058,
+     0.997,
+     0.074
+    ],
+    [
+     -0.948,
+     -0.127,
+     -0.886,
+     -0.074
+    ]
+   ]
+  },
+  {
+   "what": "boiler switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "48.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    48.1,
+    48.9
+   ],
+   "box": [
+    [
+     -0.561,
+     -0.486,
+     -0.466,
+     -0.428
+    ],
+    [
+     -0.998,
+     0.278,
+     -0.891,
+     0.347
+    ]
+   ]
+  },
+  {
+   "what": "boiler stop button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "47.4 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    47.35,
+    48.15
+   ],
+   "box": [
+    [
+     -0.681,
+     0.184,
+     -0.584,
+     0.227
+    ],
+    [
+     -0.999,
+     0.128,
+     -0.935,
+     0.171
+    ]
+   ]
+  },
+  {
+   "what": "handbrake wheel 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "46.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    46.85,
+    47.65
+   ],
+   "box": [
+    [
+     0.906,
+     -0.906,
+     0.979,
+     -0.904
+    ],
+    [
+     -0.227,
+     -0.979,
+     0.764,
+     -0.641
+    ]
+   ]
+  },
+  {
+   "what": "vacuum release valve 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "48.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    48.35,
+    49.15
+   ],
+   "box": [
+    [
+     0.467,
+     -0.952,
+     0.673,
+     -0.847
+    ],
+    [
+     0.104,
+     -0.189,
+     0.179,
+     -0.088
+    ]
+   ]
+  },
+  {
+   "what": "hold-over button 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "47.4 s: seen at 5 of 5 moments, moves 100 % of its way",
+   "t": [
+    47.35,
+    48.15
+   ],
+   "box": [
+    [
+     0.849,
+     -0.778,
+     0.937,
+     -0.725
+    ],
+    [
+     0.536,
+     -0.805,
+     0.625,
+     -0.755
+    ]
+   ]
+  },
+  {
+   "what": "AWS isolator lever 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "50.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    50.22,
+    51.02
+   ],
+   "box": [
+    [
+     -0.866,
+     0.797,
+     -0.846,
+     0.924
+    ],
+    [
+     -0.834,
+     0.947,
+     -0.782,
+     0.988
+    ]
+   ]
+  },
+  {
+   "what": "change-end switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "51.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    51.6,
+    52.4
+   ],
+   "box": []
+  },
+  {
+   "what": "engine-room light switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "52.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    52.1,
+    52.9
+   ],
+   "box": [
+    [
+     0.58,
+     -0.258,
+     0.646,
+     -0.207
+    ]
+   ]
+  },
+  {
+   "what": "cab door 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "51.0 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    51,
+    51.8
+   ],
+   "box": [
+    [
+     -0.862,
+     -0.979,
+     0.488,
+     0.999
+    ]
+   ]
+  },
+  {
+   "what": "cab door 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "41.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    41.63,
+    42.43
+   ],
+   "box": [
+    [
+     -0.981,
+     -0.928,
+     -0.34,
+     0.837
+    ]
+   ]
+  },
+  {
+   "what": "radiator shutters L",
+   "rule": "works",
+   "ok": true,
+   "detail": "69.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    69.6,
+    70.4
+   ],
+   "box": [
+    [
+     0.335,
+     -0.008,
+     0.338,
+     -0.006
+    ],
+    [
+     -0.198,
+     0.056,
+     -0.197,
+     0.061
+    ]
+   ]
+  },
+  {
+   "what": "side door L",
+   "rule": "works",
+   "ok": true,
+   "detail": "71.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    71.68,
+    72.48
+   ],
+   "box": [
+    [
+     0.758,
+     0.002,
+     0.876,
+     0.89
+    ],
+    [
+     -0.158,
+     -0.019,
+     -0.086,
+     0.876
+    ]
+   ]
+  },
+  {
+   "what": "radiator shutters R",
+   "rule": "works",
+   "ok": true,
+   "detail": "57.4 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    57.35,
+    58.15
+   ],
+   "box": [
+    [
+     -0.592,
+     0.188,
+     -0.589,
+     0.189
+    ],
+    [
+     0.235,
+     0.051,
+     0.236,
+     0.056
+    ]
+   ]
+  },
+  {
+   "what": "side door R",
+   "rule": "works",
+   "ok": true,
+   "detail": "59.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    59.48,
+    60.28
+   ],
+   "box": [
+    [
+     -0.99,
+     -0.108,
+     -0.52,
+     0.679
+    ],
+    [
+     0.067,
+     -0.079,
+     0.236,
+     0.75
+    ]
+   ]
+  },
+  {
+   "what": "fuel cap R",
+   "rule": "works",
+   "ok": true,
+   "detail": "58.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    58.6,
+    59.4
+   ],
+   "box": [
+    [
+     -0.342,
+     -0.347,
+     -0.233,
+     -0.297
+    ],
+    [
+     0.614,
+     -0.432,
+     0.733,
+     -0.379
+    ]
+   ]
+  },
+  {
+   "what": "fuel cap L",
+   "rule": "works",
+   "ok": true,
+   "detail": "70.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    70.6,
+    71.4
+   ],
+   "box": [
+    [
+     0.779,
+     -0.274,
+     0.895,
+     -0.217
+    ],
+    [
+     -0.137,
+     -0.302,
+     -0.017,
+     -0.25
+    ]
+   ]
+  },
+  {
+   "what": "battery door 1R",
+   "rule": "works",
+   "ok": true,
+   "detail": "57.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    57.85,
+    58.65
+   ],
+   "box": [
+    [
+     -0.999,
+     -0.386,
+     -0.656,
+     -0.226
+    ],
+    [
+     -0.311,
+     -0.577,
+     0.197,
+     -0.446
+    ]
+   ]
+  },
+  {
+   "what": "battery door 1L",
+   "rule": "works",
+   "ok": true,
+   "detail": "70.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    70.1,
+    70.9
+   ],
+   "box": [
+    [
+     0.669,
+     -0.428,
+     0.934,
+     -0.264
+    ],
+    [
+     0.004,
+     -0.496,
+     0.511,
+     -0.373
+    ]
+   ]
+  },
+  {
+   "what": "battery door 2R",
+   "rule": "works",
+   "ok": true,
+   "detail": "59.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    59.85,
+    60.65
+   ],
+   "box": [
+    [
+     -0.999,
+     -0.418,
+     -0.692,
+     -0.274
+    ],
+    [
+     -0.11,
+     -0.48,
+     0.403,
+     -0.358
+    ]
+   ]
+  },
+  {
+   "what": "battery door 2L",
+   "rule": "works",
+   "ok": true,
+   "detail": "72.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    72.1,
+    72.9
+   ],
+   "box": [
+    [
+     0.788,
+     -0.371,
+     0.984,
+     -0.215
+    ],
+    [
+     -0.608,
+     -0.527,
+     -0.134,
+     -0.404
+    ]
+   ]
+  },
+  {
+   "what": "bogie 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "55.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    55.85,
+    56.65
+   ],
+   "box": [
+    [
+     -0.787,
+     -0.383,
+     0.716,
+     0.048
+    ],
+    [
+     -0.942,
+     -0.532,
+     0.94,
+     -0.029
+    ]
+   ]
+  },
+  {
+   "what": "wheels 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "58.4 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    58.35,
+    59.15
+   ],
+   "box": [
+    [
+     0.121,
+     -0.741,
+     0.785,
+     -0.442
+    ]
+   ]
+  },
+  {
+   "what": "bogie 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "61.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    61.1,
+    61.9
+   ],
+   "box": [
+    [
+     -0.944,
+     -0.24,
+     0.956,
+     -0.006
+    ],
+    [
+     -0.88,
+     -0.122,
+     0.968,
+     0.171
+    ]
+   ]
+  },
+  {
+   "what": "wheels 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "60.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    60.35,
+    61.15
+   ],
+   "box": [
+    [
+     -0.943,
+     -0.58,
+     -0.233,
+     -0.248
+    ],
+    [
+     0.185,
+     -0.523,
+     0.884,
+     -0.354
+    ]
+   ]
+  }
+ ]
+}

@@ -18,9 +18,14 @@ look frame), and the two look_pack style frames (the house look; never a referen
    1920s horse tram). A wrong one is blocking: name it and the model to build.
 3. HANDS (owner: every hand that holds or touches something rests ON it: no clipping into it, no gap, a grip like a real
    person, no jumps): open EVERY grip crop and answer it with one word in "hands" (ok, inside, gap, odd, jump, unsure).
-   Code makes every word but ok a blocking fix; a hand, grip or held-prop finding is always blocking.
-4. Answer every QUESTION with specifics (seconds, names). A finding is anything a viewer reads as a mistake.
-5. Verdict: "pass" = nothing blocking and you would post it; "fix" = named, fixable problems (each: what, where, fix);
+   Code makes every word but ok a blocking fix. Check free hands and arms too.
+4. OPEN OR BROKEN (strict): a see-through gap is OK only when it is a real open part of the design: the background shows
+   through it, its edges are clean, and it matches Segment Zero or the real thing (a bogie frame, an open door). It is
+   blocking when a solid part has a missing face, a hole or a tear, or when something clips through it.
+5. Answer every QUESTION with specifics (seconds, names). YOU decide each finding: "blocking" = a real
+   fault a viewer reads as a mistake (a bad grip, a hidden carrying hand, a hole); "note" = looks good, or taste.
+   A note never blocks: never put a real fault in one.
+6. Verdict: "pass" = nothing blocking and you would post it; "fix" = named, fixable problems (each: what, where, fix);
    "reject" = the step must be made again (too many problems, a skipped step, the wrong story or the wrong world).
    Never pass what you could not see; never invent a finding you cannot point at.
 <!-- /packet -->
@@ -34,9 +39,11 @@ You are the STRICT JUDGE of one Short. Rules, in this order, no exceptions:
    question 4 "no" and add the fix "wrong model: <what it is> for <what the script needs>".
 5. HANDS: every grip crop gets ONE word in "hands": ok, inside, gap, odd, jump or unsure. Anything but ok is a problem;
    unsure is doubt.
-6. verdict = "pass" ONLY if every answer is "yes", every hand is "ok" and the machine block says pass. Else "fix" (only "no" answers,
+6. OPEN OR BROKEN: a see-through gap is fine only when it is a real open part of the design (background through it, clean edges, like
+   the real thing). A missing face, a hole or a tear in a solid part, or something clipping through it, is a problem.
+7. verdict = "pass" ONLY if every answer is "yes", every hand is "ok" and the machine block says pass. Else "fix" (only "no" answers,
    fewer than 12 problems) or "reject" (any "unsure", any missing answer, 12 or more problems).
-7. Reply with ONLY the JSON object asked for. No other words.
+8. Reply with ONLY the JSON object asked for. No other words.
 <!-- /packet -->
 
 <!-- packet:step_script -->

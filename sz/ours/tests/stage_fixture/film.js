@@ -41,7 +41,8 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=snap: B's sit pose takes its lap hands in one frame (the old lib/staging.js sitDown): it must fail 'hand-snap'.
 //   ?bad=brush: B's hand flicks onto the set-down parcel's top for one frame step: it must fail 'hand-absent' (a touch nobody sees).
 //   ?bad=nearmiss: B's hand hovers 4 cm over the set-down parcel for 0.4 s and never lands (the green film's 'touch' at 6.6 s): 'hand-absent'.
-// Library models (sz/ours/models, built by MODELS.md): ?bad=mailbag the GPO mail bag (props/gpo_mailbag.js) in both hands at its widest: it must PASS;
+// Library models (sz/ours/models, built by MODELS.md): ?bad=mailbag the GPO mail bag (props/gpo_mailbag.js), one hand round its neck and one on its belly (grip 'neck'): it must PASS;
+//   ?bad=mailbagleft | mailbagright the same film from about 30 degrees to either side: they must PASS;
 //   ?bad=mailbagin the bag in one hand with the palm at its middle: 'hand-in-prop'; ?bad=lamp the BR hand lamp (props/br_handlamp.js) in one hand by its
 //   handle: it must PASS; ?bad=lampgap the lamp hung 8 cm under the hand: 'hand-gap'.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
@@ -62,46 +63,49 @@ async function vanScene(ctx, bad) {
 }
 
 export async function build(ctx) {
-  const bad = ctx.Q.get('bad') || '';
+  const raw = ctx.Q.get('bad') || '', angle = { mailbagleft: .42, mailbagright: -.52 }[raw], bad = angle ? 'mailbag' : raw;
   if (ctx.Q.get('scene') === 'van') return vanScene(ctx, bad);
   ctx.setRange(.1, 400);
   const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
   const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);
   const turn = (y0, y1, u) => y0 + ((((y1 - y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * u;   // the short way round
   // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
-  const crate1 = box(.5, .62, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, .62, .5, '#7b4f2b', 'crate 2');
-  crate1.position.copy(at(.6, 0, -.55)); crate2.position.copy(at(['mailbag', 'mailbagin', 'lamp', 'lampgap'].includes(bad) ? .8 : .86, 0, ['lamp', 'lampgap'].includes(bad) ? .3 : .45)); ctx.scene.add(crate1, crate2);
+  // the bag mode plays in profile: the crate stands between A and B, A lifts the bag off it and holds it out, B takes it and sets it down again
+  const CH = bad === 'mailbag' ? .42 : .62;   // the tall bag stands on lower crates: its neck at chest height
+  const crate1 = box(.5, CH, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, CH, .5, '#7b4f2b', 'crate 2');
+  crate1.position.copy(bad === 'mailbag' ? at(1.2, 0, -.05) : at(.6, 0, -.55)); crate2.position.copy(bad === 'mailbag' ? at(2.1, 0, -1.5) : at(['mailbagin', 'lamp', 'lampgap'].includes(bad) ? .8 : .86, 0, ['lamp', 'lampgap'].includes(bad) ? .3 : .45)); ctx.scene.add(crate1, crate2); if (bad === 'mailbag') { const mat = box(2.2, .012, 2.6, '#8c5a4a', 'floor mat'); mat.position.copy(at(1.2, 0, 0)); ctx.scene.add(mat); }
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
   const one = ['farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
   const sackGeo = () => new THREE.SphereGeometry(.5, 24, 16).scale(.38, .3, .32).translate(0, bad === 'sackin' ? 0 : .15, 0);   // a full mail sack, .38 × .30 × .32 m
-  // library models (sz/ours/models): the GPO mail bag in both hands at its widest (grip 'round' at its own gripUp, hands on its two broad faces),
+  // library models (sz/ours/models): the GPO mail bag by its neck and belly (grip 'neck'),
   // the BR hand lamp in one hand by its handle (grip 'handle'). (Carried by the neck, the bag's 0.78 m body sits in the path of the rig's reach: hand-in-prop.)
-  let gripUp;
+  let bagGrip;
   const BAGM = ['mailbag', 'mailbagin'].includes(bad) ? await import('./props/gpo_mailbag.js') : null, LAMPM = ['lamp', 'lampgap'].includes(bad) ? await import('./props/br_handlamp.js') : null;
   const libProp = () => { const inner = BAGM ? BAGM.build(ctx) : LAMPM.build(ctx), g = new THREE.Group();
-    if (BAGM) gripUp = inner.grips.find(q => q.kind === 'round').gripUp;
+    if (BAGM) bagGrip = { neck: inner.dims.neck, belly: inner.dims.belly };
     inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : bad === 'lampgap' ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
     g.add(inner.group); g.name = BAGM ? 'mail bag' : 'hand lamp'; return g; };
   const parcel = BAGM || LAMPM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
   if (bad !== 'bucket' && !BAGM && !LAMPM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
-  const pA = at(BAGM ? 1.3 : 1.2, 0, -.55),   // the bag: A stands back from crate 1 (carried at the chest, the full bag's bottom swept the crate top)
-    pB = at(1.2, 0, .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
+  const pA = at(bad === 'mailbagin' ? 1.3 : 1.2, 0, bad === 'mailbag' ? -.62 : -.55),
+    pB = at(1.2, 0, bad === 'mailbag' ? .62 : .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
-  const lib = !!(BAGM || LAMPM), camP0 = LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.75, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
+  const lib = !!(BAGM || LAMPM), camP0 = LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.6, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const ly = LAMPM ? { yaw: 0 } : {};   // the lamp: its bail in the plane facing the lens (seen edge-on, the near leg of the bail ran up over the front of the fist), along the line between A and B
   const lx = LAMPM ? .66 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
   const keys = one ? [{ t: 0, rest: at(lx, .62, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: LAMPM ? at(.85, .62, .26) : at(lx, .62, .45), ...ly }]
-    : [{ t: 0, rest: at(.6, .62, -.55) }, { t: 1.1, by: a, across: 'short' }, { t: 3.0, by: b, across: 'short' }, { t: 4.5, rest: BAGM ? at(.8, .62, .45) : at(.94, .62, .5) }];   // the bag: hands on its two broad faces, 46 cm apart
-  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : ['sack', 'mailbag'].includes(bad) ? 'round' : 'sides', reach: .8, release: .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(gripUp ? { gripUp } : {}) });
-  const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
+    : [{ t: 0, rest: BAGM ? at(1.2, CH, -.12) : at(.6, CH, -.55), ...(BAGM ? { yaw: -yawTo(pA, pB) } : {}) }, { t: 1.1, by: a, across: 'short', near: sA0 }, { t: 3.0, by: b, across: 'short', near: sB }, { t: 4.5, rest: BAGM ? at(1.2, CH, .04) : at(.94, .62, .5), ...(BAGM ? { yaw: -yawTo(pA, pB) } : {}) }];
+  const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : bad === 'mailbag' ? 'neck' : ['sack'].includes(bad) ? 'round' : 'sides', reach: bad === 'mailbag' ? 1.05 : .8, pass: bad === 'mailbag' ? 1.3 : .9, release: bad === 'mailbag' ? 1.1 : .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(bad === 'mailbag' ? bagGrip : {}) });
+  const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, BAGM ? -.02 : .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
   const camAt = t => { const c0 = useCut && t >= cutT ? camRev : camMain, k = useCut && t >= cutT ? (t - cutT) * .02 : t * .015;   // slow drift
+    const side = angle; if (side) { const o = at(1.0, 0, -.05), near = side > 0 ? .72 : .95, dx = (c0[0] - o.x) * near, dz = (c0[2] - o.z) * near; return [o.x + dx * Math.cos(side) - dz * Math.sin(side), c0[1], o.z + dx * Math.sin(side) + dz * Math.cos(side), ...c0.slice(3, 6), side > 0 ? 68 : 56]; }   // the same film from 35° to either side (grip crops from three angles)
     return [c0[0] - k, c0[1], c0[2], c0[3], c0[4], c0[5], c0[6]]; };
   const sitAt = bad === 'sit' ? null : st.group;
   return {
@@ -111,12 +115,12 @@ export async function build(ctx) {
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = LAMPM ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
+      const yA = LAMPM || bad === 'mailbag' ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
+      const yB = bad === 'mailbag' ? yH : t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : LAMPM || bad === 'mailbag' ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
         const LH = LAMPM ? { at: [.4, .14, -.27] } : {};   // the lamp is carried further out from the chest (at .27 m its bail's far leg went into the holder's body)

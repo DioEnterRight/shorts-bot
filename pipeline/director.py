@@ -18,7 +18,7 @@ stages of sz/ours/tools/sz_rules.py (STEPS). At every step:
 Hands (owner): every hand that holds or touches something rests ON it: no clipping into it, no gap, a real grip, no jumps.
 The machine rules measure it (stagecheck hand-in-prop, hand-gap, grip-place, hand-jump, hidden-hand; round props on their
 mesh); each judge answers every grip crop with one closed word (ok, inside, gap, odd, jump) and code turns every non-ok
-into a blocking fix, so the judge does not decide how serious a hand problem is.
+into a blocking fix. Any other finding is the judge's own call (owner, 16 Dec): "blocking" fails, "note" does not, whatever words it uses.
 
 Who did the work (owner 14 Dec: free models are less capable, so their work gets stricter rules, whoever judges it): every step
 records its worker ("claude" or "free", the side that wrote it, carried through a backup swap). Free work gets the FREE rule set: the
@@ -29,8 +29,8 @@ fix rounds (MAX_ROUNDS_FREE). Claude's work keeps the Claude rule set unchanged.
 Blind judge (1f3): judge(blind=True) shows no machine verdict or fixes, no episode name and no MISTAKES "where:" text, so a live check can
 compare an independent verdict with the informed one (sz/ours/tests/live_golden.py --blind); the two never share a stable() store.
 
-Stable verdicts: the machine part is deterministic (fixes sorted); a model's severity for a hand, grip or held-prop finding
-is overridden (always blocking); the same input judged again keeps the stricter verdict and the union of the fixes.
+Stable verdicts: the machine part is deterministic (fixes sorted); the same input judged again under the same rule (JUDGE_RULE) keeps the
+stricter verdict and the union of the fixes.
 
 The deterministic core (machine_verdict, model_check, combine) needs no model, so the golden tests run offline.
 Reel frames are for measuring only (rule 11): a judge sees the episode's own stills and the pack's look_pack, never a reel.
@@ -85,7 +85,6 @@ MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts"
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
 HAND_WORDS = ("ok", "inside", "gap", "odd", "jump", "unsure")   # the closed answer for each grip crop
-HANDY = re.compile(r"\b(hands?|palms?|fists?|fingers?|grip\w*|holds?|held|holding|unheld|carr(?:y|ies|ied|ying)|clip\w*|gaps?|float\w*|hang\w*)\b", re.IGNORECASE)
 YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
@@ -468,21 +467,14 @@ def worst(*verdicts: str) -> str:
     return max(verdicts, key=VERDICTS.index)
 
 
-GRIP_REF = re.compile(r"\bg\d{2,}\b|\bgrip|\b\d+(?:\.\d+)?\s*s\b|\bhands?\b(?!\s*lamp)", re.IGNORECASE)
+JUDGE_RULE = "2026-12-16b"   # which findings block; part of input_key, so a verdict given under another rule is never merged with a new one
 
 
-def blocking(f, step: str | None = None) -> bool:
-    """A judge finding is blocking unless marked a note; a hand, grip or held-prop finding is ALWAYS blocking (the owner's hands
-    rule; the r3/r4 flip came from the judge choosing the severity of a hidden carrying hand). Step "model" (a library model's
-    pass: turntable stills t0.00.. and the hands proof's grip crops): a note is promoted only when it points at a grip crop or the
-    fixture's timeline (a note on the stills about a "hand lamp" or a "carrying handle" is about the model, not a hand)."""
-    if not isinstance(f, dict):
-        return True
-    if str(f.get("severity", "blocking")).lower() != "note":
-        return True
-    if not HANDY.search(f"{f.get('what', '')} {f.get('fix', '')}"):
-        return False
-    return step != "model" or bool(GRIP_REF.search(f"{f.get('time', '')} {f.get('where', '')}"))
+def blocking(f) -> bool:
+    """Does a judge's finding block? The judge decides, item by item (owner, 16 Dec 2026): it works from its checklist, hands and grips on it, and
+    its own judgment; "note" = it looks good or is only taste, anything else blocks (no severity given = blocking). Words such as "hand" or "gap"
+    in a note decide nothing. What still fails whatever the severity says: every machine rule, and every grip crop not answered "ok" (hand_fixes)."""
+    return not (isinstance(f, dict) and str(f.get("severity", "blocking")).strip().lower() == "note")
 
 
 def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
@@ -572,8 +564,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
 
 def stable(result: dict, key: str, store: Path | dict | None) -> dict:
     """Same input judged twice -> the same verdict: the stricter of every verdict recorded for this input, and the union of
-    their fixes. store: a JSONL file (qc/<slug>/director_<step>_answers.jsonl) or a dict (tests); None = no memory."""
-    if store is None:
+    their fixes. store: a JSONL file (qc/<slug>/director_<step>_answers.jsonl) or a dict (tests); None = no memory.
+    A run that no judge answered is a reject for that run only: it says nothing about the picture, so it is neither kept nor merged."""
+    if store is None or result.get("judge") == "none":
         return result
     if isinstance(store, dict):
         prior = list(store.get(key, []))
@@ -591,6 +584,7 @@ def stable(result: dict, key: str, store: Path | dict | None) -> dict:
         Path(store).parent.mkdir(parents=True, exist_ok=True)
         with Path(store).open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"key": key, "verdict": result["verdict"], "fixes": result["fixes"]}, ensure_ascii=False) + "\n")
+    prior = [p for p in prior if not any(f.get("kind") == "judge:none" for f in p.get("fixes") or [])]
     if not prior:
         return result
     out = dict(result)
@@ -718,10 +712,15 @@ def input_key(packet: dict, blind: bool = False) -> str:
     """What the judge saw, as one hash: the film, the step, the stills and crops, the machine fixes (blind and free-work judgings are
     other inputs: they never merge with the informed Claude-work verdicts in stable())."""
     core = {k: packet.get(k) for k in ("film_sha", "step", "stage")}
+    core["rule"] = JUDGE_RULE
     if blind:
         core["blind"] = True
     if packet.get("work") == "free":
         core["work"] = "free"
+    if packet.get("notes"):   # the door-open test: what was asked decides the verdict: another question, another judging
+        core["notes"], core["questions"] = packet["notes"], packet.get("questions")
+    if packet.get("step") == "model":   # a library model: the facts it is held against (size, sources, motions) are part of the input
+        core["lines"] = [(x.get("id"), x.get("text")) for x in packet.get("lines") or []]
     core["files"] = [Path(f).name for f in packet.get("files") or []]
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
@@ -784,10 +783,10 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             else:
                 m2 = machine
                 if "verdict" not in v and "pass" in v:   # a plain sz_rules checker answer
-                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f, packet.get("step"))] else "fix"
+                    v["verdict"] = "pass" if v.get("pass") and not [f for f in v.get("findings", []) if blocking(f)] else "fix"
                 v["fixes"] = list(v.get("fixes") or []) + [
                     {"kind": "judge:blocking", "what": f.get("what", ""), "where": f.get("time", ""), "fix": f.get("fix", "")}
-                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f, packet.get("step"))]
+                    for f in v.get("findings", []) if isinstance(f, dict) and blocking(f)]
             result = combine(m2, v, strict, round_, grips, packet.get("work"))
             result.update(judge=who, answer={k: val for k, val in v.items() if not k.startswith("_")})
             break
@@ -1181,9 +1180,13 @@ def _with_work(work: str, runner, ep: Path, stage: str):
 
 
 # ───────────────────────── a library model's pass (sz/ours/models/MODELS.md) ─────────────────────────
-HELD_POLY, BIG_POLY = 25_000, 150_000   # triangle budgets: a hand-held hero prop, a vehicle or building
+HELD_POLY, BIG_POLY, ROOM_POLY = 25_000, 150_000, 30_000   # triangle budgets: a hand-held hero prop, a vehicle or building, and what every room past the second one adds
 SIZE_TOL = .03                          # measured size against the entry's target_m (real metres x scale), per axis
-GRIP_KINDS = ("round", "sides", "handle")
+GRIP_KINDS = ("round", "sides", "handle", "neck")
+DOOR_PART = {"class40": "class40", "br_handlamp": "lamp", "gpo_mailbag": "bag"}   # ?part= of the door-open test film (sz/ours/tests/door_test)
+WALK_PART = {"class40": "class40walk"}   # its full-model walk is a film of its own; the lamp's and the bag's door-open film is their walk
+DOOR_STAGES = ("rough", "mid", "final")
+RAIL_RELEASE = (4.2, 4.3, 4.4)  # between the last grip crop and the walk
 
 
 def load_json(p: Path):
@@ -1199,7 +1202,7 @@ def held(e: dict) -> bool:
 
 def spec_check(e: dict, probe: dict, angles: int = 0) -> dict:
     """The builder's spec check of one round: >= 3 angles rendered, the measured size within SIZE_TOL of target_m, the triangle
-    budget, complete tags, and for a held model its grip points (a 'handle' grip needs a part named handle)."""
+    budget, complete tags, and for a held model its grip points (a 'handle' or 'neck' grip needs a part named handle)."""
     rows, t = [], e.get("tags") or {}
     add = lambda rule, ok, detail: rows.append({"rule": rule, "ok": bool(ok), "detail": detail})
     add("angles", angles >= 3, f"{angles} angles rendered (3 at least)")
@@ -1211,22 +1214,48 @@ def spec_check(e: dict, probe: dict, angles: int = 0) -> dict:
         add("size", max(off) <= SIZE_TOL, f"measured {size} m vs target {tgt} (worst {max(off):.1%}, tolerance {SIZE_TOL:.0%})")
     else:
         add("size", False, "no target_m in the entry or no measured size")
-    budget = HELD_POLY if held(e) else BIG_POLY
+    budget = HELD_POLY if held(e) else BIG_POLY + ROOM_POLY * max(0, len(probe.get("sections") or []) - 2)
     add("poly", 0 < int(probe.get("triangles") or 0) <= budget, f"{probe.get('triangles')} triangles (budget {budget})")
+    if probe.get("opens"):   # MODEL_STANDARD.md section 0: every part that works says how the real one moves, how far, and where that is known from
+        dumb = [o.get("name") for o in probe["opens"] if not (o.get("motion") and o.get("limits") and o.get("source"))]
+        add("motions", not dumb, f"{len(probe['opens'])} parts work, {len(dumb)} without motion, limits or source" + (f": {dumb[:8]}" if dumb else ""))
     gs = probe.get("grips") or []
     if held(e):
         bad = [g for g in gs if g.get("kind") not in GRIP_KINDS]
-        need_h = any(g.get("kind") == "handle" for g in gs)
+        need_h = any(g.get("kind") in ("handle", "neck") for g in gs)
         add("grips", gs and not bad and (not need_h or probe.get("handles")), f"{len(gs)} grip points {[g.get('kind') for g in gs]}" + (", part named handle present" if need_h and probe.get("handles") else ""))
     else:
         add("grips", True, f"{len(gs)} grip points (not hand-held)")
     return {"ok": all(r["ok"] for r in rows), "rows": rows, "angles": angles, "size": size, "triangles": probe.get("triangles")}
 
 
+def module_files(p: Path) -> list[Path]:
+    """The module and every module of ours it imports statically (a model may be split over files: a change in any of them is a change of the model)."""
+    out, todo = [], [Path(p)]
+    while todo:
+        f = todo.pop(0)
+        if f in out or not f.exists():
+            continue
+        out.append(f)
+        for m in re.finditer(r"""^\s*(?:import|export)\b[^'"\n]*['"](\.{1,2}/[^'"?]+\.js)['"]""", f.read_text(encoding="utf-8"), re.MULTILINE):
+            todo.append((f.parent / m.group(1)).resolve())
+    return out
+
+
+def files_sha(files: list[Path]) -> str:
+    """Content hash, line endings normalised (a Windows checkout has CRLF, the runners LF: the same files)."""
+    return hashlib.sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in files)).hexdigest()[:16] if files else "missing"
+
+
 def module_sha(e: dict) -> str:
-    """The module's content hash, line endings normalised (a Windows checkout has CRLF, the runners LF: the same module)."""
-    p = ROOT / e["module"]
-    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16] if p.exists() else "missing"
+    return files_sha(module_files(ROOT / e["module"]))
+
+
+def door_film_sha(mid: str) -> str:
+    """The files of sz/ours that make this model's door-open test film (a changed film is a new test)."""
+    d = ROOT / "sz" / "ours"
+    names = ["lib/walk.js", *(["tests/door_test/film.js", "lib/boarding.js", "lib/boot_depth.js"] if DOOR_PART.get(mid) == "class40" else ["tests/door_test/film_props.js"])]
+    return files_sha([d / n for n in names if (d / n).exists()])
 
 
 def hands_sha(mid: str) -> str:
@@ -1246,6 +1275,18 @@ def rounds_of(mid: str) -> dict:
     """proof/<id>/rounds.md: '## r<n>' sections, each the defects the builder saw on that round's sheet and what it changed."""
     text = (MODELS / "proof" / mid / "rounds.md").read_text(encoding="utf-8") if (MODELS / "proof" / mid / "rounds.md").exists() else ""
     return {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"^## r(\d+)\b[^\n]*\n(.*?)(?=^## r\d|\Z)", text, re.MULTILINE | re.DOTALL)}
+
+
+def scale_text(e: dict) -> str:
+    """The module's size against the real thing, in words the judge can hold a size note against."""
+    k, size = (e.get("tags") or {}).get("scale") or 1.0, " x ".join(f"{v:.2f}" for v in e.get("size_m") or e.get("target_m") or [])
+    return f"drawn {size} m: " + ("the real size" if k == 1 else f"already {k:g} times the real size (the style's size for a held hero prop is 1.3-1.5 times)")
+
+
+def holds_text(holds: list[dict] | None) -> str:
+    """stagecheck's own measure of every declared hold: which hand is on which part, from when to when, and how far the palm is off it."""
+    side = {"L": "left", "R": "right"}
+    return "; ".join(f"{h['who']}'s {side.get(h['hand'], h['hand'])} hand on '{h['part']}' {h['t0']:.2f}-{h['t1']:.2f} s, palm at most {h['off_mm']} mm off it" for h in holds or [])
 
 
 def last_round(mid: str) -> int:
@@ -1288,15 +1329,22 @@ def model_rows(mid: str) -> list[dict]:
     last = max(rd) if rd else 0
     sp = load_json(pf / f"r{last}" / "spec.json")
     add("spec", bool(sp and sp.get("ok")), f"r{last}: " + ("; ".join(f"{r['rule']} {'ok' if r['ok'] else 'FAIL'}" for r in sp["rows"]) if sp else "no spec check (model_lib.py round)"))
-    if held(e):
+    pr = load_json(pf / f"r{last}" / "probe.json") or {}
+    if held(e) or pr.get("grips"):   # a hand-held model, and a vehicle that gives a figure something to hold (grab rails)
         hs = [load_json(f) or {} for f in sorted((pf / "hands").glob("*/grips.json"))]
-        ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips")]
+        ok = [h for h in hs if h.get("stagecheck_pass") and h.get("grips") and h.get("module_sha", module_sha(e)) == module_sha(e)]   # crops of an older module prove nothing
         add("hands", bool(ok), f"fixture modes that pass stagecheck with grip crops: {[h.get('mode') for h in ok]}")
+    if pr.get("opens"):   # what opens is tested: opencheck on this module, and the door-open test film passed at every stage
+        op = load_json(pf / "open.json") or {}
+        now = (module_sha(e), door_film_sha(mid))
+        st = {s: load_json(pf / "door" / s / "director.json") or {} for s in DOOR_STAGES}
+        good = [s for s in DOOR_STAGES if st[s].get("verdict") == "pass" and (st[s].get("module_sha"), st[s].get("film_sha")) == now]
+        add("opens", op.get("ok") and op.get("module_sha") == now[0] and len(good) == len(DOOR_STAGES),
+            f"{len(pr['opens'])} openings; opencheck {'pass' if op.get('ok') else 'not passed'} on module {op.get('module_sha')} (now {now[0]}); the door-open test film passed at: {', '.join(good) or 'no stage'}")
     v = load_json(pf / "director.json")
     hs = hands_sha(mid)
     add("director", bool(v and v.get("verdict") == "pass" and v.get("module_sha") == module_sha(e) and v.get("hands_sha", "none") == hs),
         f"{(v or {}).get('verdict', 'not run')} ({(v or {}).get('judge', '')}) on module {(v or {}).get('module_sha')} / hands {(v or {}).get('hands_sha', 'none')}, now {module_sha(e)} / {hs}")
-    pr = load_json(pf / f"r{last}" / "probe.json") or {}
     gf = ROOT / str(e.get("glb") or "")
     gt = glb_triangles(gf) if e.get("glb") and gf.is_file() else None
     add("saved", gt is not None and e.get("poly") == pr.get("triangles") == gt,
@@ -1309,9 +1357,49 @@ def model_questions(e: dict) -> list[str]:
     era = t.get("era") or ["?", "?"]
     return [(f"Is this exactly a {e.get('type') or t.get('kind')} ({t.get('kind')}, power {t.get('power')}, era {era[0]}-{era[1]}, region {t.get('region')})? "
              "Name every feature that belongs to another type, era or region."),
-            "Does any part float, pass through another part, show a hole or a seam, or look unfinished? Say where.",
+            f"Does any part float, pass through another part, show a hole or a seam, or look unfinished? Say where. {OPEN_Q}",
             "Is it the right size for what it is (real metres; a held hero prop 1.3-1.5x real size)? Use the figure where one stands beside it.",
             "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?"]
+
+
+# an open frame is not a hole (owner, 16 Dec 2026: grass seen through class40's bogie frame is the other side of the train); a torn solid part is
+OPEN_Q = ("For every see-through gap decide by the checklist's OPEN OR BROKEN: a real open part of the design (background through it, clean edges, as on the real type) is right; "
+          "a missing face, hole or tear in a solid part is a failure.")
+SIDE_Q = ("side_by_side.jpg shows the engine's own closest model (labelled PACK) beside ours (OURS). Another type, so do not compare type or colour: does ours look as "
+          "well made (shapes, bevels, materials, inside)? Name what is clearly worse.")
+
+
+def door_questions(e: dict, stage: str) -> list[str]:
+    what = {"rough": "half-size stills of the test film", "mid": "full-size stills and a strip every half second", "final": "the rendered film: strips at 4 frames a second and full frames"}[stage]
+    who = ("a figure climbs in: 1.0-1.6 s both hands on the grab rails, then the left hand holds on while the right reaches for the door's own pull handle (not the rail) and pushes it in "
+           "(1.9-2.4 s), from 2.8 s both rails again, the fists running up them, "
+           "At 4.2, 4.3 and 4.4 s trace both wrists through the release. Do the hands leave the rails near hip height, drop past the thighs with backs outward, "
+           "and stay connected without crossing the cab wall? Distinguish temporary occlusion by the doorway from clipping. Flag uncertainty if the view cannot resolve it. "
+           "8 s the right hand on the power lever; PACKET.grips holds the crops") if DOOR_PART.get(e["id"]) == "class40" else "it is opened by itself on purpose, to show the mechanism: no hand is expected"
+    out = [f"DOOR-OPEN TEST of one library model, stage {stage} ({what}); {who}. Does the part open, and does it turn about its hinge (a soft mouth: widen by its cloth), not slide, shrink or vanish?",
+           "Open, is there a real inside (named things with their own shape at different depths), not an empty shell, a flat picture or a black hole? Name what you see inside.",
+           f"Is there any hole, see-through wall, back of a face, or a part passing through another, shut or while it moves? {OPEN_Q}",
+           "Does the picture read: the opening and the inside are lit, in focus and not hidden?", SIDE_Q]
+    return out if DOOR_PART.get(e["id"]) == "class40" else out[:4] + walk_questions(e, stage)[1:]
+
+
+def walk_questions(e: dict, stage: str) -> list[str]:
+    """The full-model test (MODEL_STANDARD.md sections 0 and 7): the camera goes through every room, every part that works does so."""
+    return [(f"FULL-MODEL WALK of one library model, stage {stage}: one camera goes through every room of the model and round the outside, and every door, lid, lever, switch, valve and wheel works by "
+             "itself as the camera comes to it, on purpose: no hand and no figure is expected, and parts stay open behind the camera. The walk is cut into legs. A machine check has measured that the camera "
+             "touches nothing. Is every room a real one (walls, floor, ceiling and things with their own shape), with no empty shell, no bare box and no black hole?"),
+            "PACKET.lines 'motions' lists how each part moves, how far and where that is known from (A = assumed). A machine check has measured every pivot and travel. In the motion_pairs sheets each kind of part is shown twice from one camera, at rest (left) and moved (right): is any of them wrong for the real type (a hinged thing that slides, a part that cannot move there)?",
+            f"Is there any hole, see-through wall, back of a face, flat picture that stands in for a part, floating part, or a part passing through another? {OPEN_Q}", SIDE_Q]
+
+
+def motions_text(opens: list[dict]) -> str:
+    """One line per kind of part that works: 'cab door (x4): swing, 0-84 degrees, M'."""
+    seen: dict[tuple, int] = {}
+    for o in opens or []:
+        lim = " ".join(f"{v[0]}-{v[1]} {k}" if isinstance(v, list) else f"{k}: no end" for k, v in (o.get("limits") or {}).items())
+        key = (re.sub(r"\s+\d?[RLab]?$", "", str(o.get("name"))), str(o.get("motion")), lim, str(o.get("source")))
+        seen[key] = seen.get(key, 0) + 1
+    return "; ".join(f"{n}{f' (x{c})' if c > 1 else ''}: {m}, {lim}, {src}" for (n, m, lim, src), c in seen.items())
 
 
 def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
@@ -1329,12 +1417,16 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
     for gj in sorted((pf / "hands").glob("*/grips.json")):
         h = load_json(gj) or {}
         if h.get("stagecheck_pass"):
-            grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
-    hs = hands_sha(mid)
+            # an id of its own per camera: "g02" of four cameras was one answer for four pictures
+            grips += [{**g, "id": f"{gj.parent.name}-{Path(g['file']).name.split('_')[0]}", "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
+    hs, questions = hands_sha(mid), model_questions(e)
+    if (pf / "side_by_side.jpg").exists():
+        files.append(str((pf / "side_by_side.jpg").resolve()))
+        questions.append(SIDE_Q)
     packet = {"episode": mid, "step": "model", "stage": None, "film_sha": module_sha(e) + ("" if hs == "none" else "+" + hs), "files": files, "grips": grips,
               "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
-              "lines": [{"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
-              "questions": model_questions(e), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
+              "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"}],
+              "questions": questions, "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     res = judge(dress(packet, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     out = {"id": mid, "module_sha": module_sha(e), "hands_sha": hs, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
            "answer": res.get("answer"), "files": [Path(f).name for f in files], "grips": len(grips)}
@@ -1343,11 +1435,93 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
     return out
 
 
+def pairs_line(d: Path, pre: str = "") -> list[dict]:
+    """The packet line that says which part and moment each cell of the motion_pairs sheets shows. It is part of the judging's input
+    (input_key): a cell aimed at another part or moment is judged anew, a plain re-render of the same cells is not."""
+    rows = load_json(d / f"{pre}motion_pairs.json")
+    return [{"id": "pairs", "text": "; ".join(f"{kind} = {name} at {t} s" for kind, name, t in rows), "note": "what the cells of the motion_pairs sheets show, in reading order"}] if rows else []
+
+
+def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
+    """The director's check of one stage of a model's door-open test (sz/ours/MODEL_STANDARD.md section 7), on the evidence of `model_lib.py door
+    <id> <stage>`: opencheck and stagecheck pass, the stage before it passed on the same module and film, then the judge on the pictures.
+    -> proof/<id>/door/<stage>/director.json"""
+    e = next(x for x in library() if x["id"] == mid)
+    pf = MODELS / "proof" / mid
+    d, now = pf / "door" / stage, {"module_sha": module_sha(e), "film_sha": door_film_sha(mid)}
+    ev, fixes = load_json(d / "evidence.json") or {}, []
+    bad = lambda rule, what, fix: fixes.append({"kind": f"door:{rule}", "what": what, "where": f"proof/{mid}/door/{stage}", "fix": fix})
+    if {k: ev.get(k) for k in now} != now:
+        bad("evidence", f"the evidence is for {ev.get('module_sha')}/{ev.get('film_sha')}, now {now['module_sha']}/{now['film_sha']}", f"model_lib.py door {mid} {stage}")
+    for k in ("opencheck", "walkcheck", "stagecheck"):
+        if not ev.get(k):
+            bad(k, f"{k} did not pass", "fix the named rows, then run the stage again")
+    i = DOOR_STAGES.index(stage)
+    if i:
+        prev = load_json(pf / "door" / DOOR_STAGES[i - 1] / "director.json") or {}
+        if prev.get("verdict") != "pass" or {k: prev.get(k) for k in now} != now:
+            bad("skipped", f"the stage before it ({DOOR_STAGES[i - 1]}) has no pass on this module and film", "walk the stages in order")
+    for k in ("film", "walk_film") if stage == "final" and mid in WALK_PART else ("film",) if stage == "final" else ():
+        f = ev.get(k) or {}
+        if not f.get("expect") or abs(float(f.get("seconds") or 0) - float(f["expect"])) > .25:
+            bad("film", f"the rendered {k.replace('_', ' ')} is {f.get('seconds')} s long ({f.get('expect')} expected)", "render the whole film")
+    machine = {"verdict": "pass" if not fixes else "fix", "fixes": _sorted(fixes), "strict": False}
+    files = [str((d / f).resolve()) for f in ev.get("files") or [] if (d / f).exists()]
+    if (pf / "side_by_side.jpg").exists():
+        files.append(str((pf / "side_by_side.jpg").resolve()))
+    figure = DOOR_PART[mid] == "class40"   # the climb: its grip crops are judged too; the others open by themselves
+    hp = load_json(pf / "hands" / "climb" / "grips.json") or {}
+    fresh = {k: hp.get(k) for k in now} == now and hp.get("stagecheck_pass")   # crops of another module or film prove nothing about this one
+    grips = [{**g, "file": str((ROOT / g["file"]).resolve())} for g in hp.get("grips") or []] if figure and fresh else []
+    crops = hashlib.sha256(b"".join(Path(g["file"]).read_bytes() for g in grips if Path(g["file"]).is_file())).hexdigest()[:8] if grips else ""   # a pass is for the crops the judge saw
+    if figure:
+        if not grips or any(not Path(g["file"]).is_file() or not Path(g["file"]).stat().st_size for g in grips):
+            bad("hands", "missing climb grip evidence on this module and film", f"model_lib.py hands {mid} climb")
+        # Keep these frames within the eight-image limit after the grip sheet
+        # and sight check. The normal grip crops stop before the hands open.
+        release = [(d / f"t{t:05.2f}.jpg").resolve() for t in RAIL_RELEASE]
+        missing = [f.name for f in release if str(f) not in files or not f.is_file() or not f.stat().st_size]
+        if missing:
+            bad("release", "missing rail release frames: " + ", ".join(missing), f"model_lib.py door {mid} {stage}")
+        else:
+            first = [str(f) for f in release]
+            files = first + [f for f in files if f not in first]
+            crops += "+" + files_sha(release)
+        if fixes:
+            machine = {"verdict": "fix", "fixes": _sorted(fixes), "strict": False}
+    packet = {"episode": mid, "step": "model", "notes": "hands" if figure else "no-hands", "stage": None, "film_sha": f"{now['module_sha']}+{now['film_sha']}+{stage}" + (f"+{crops}" if crops else ""), "files": files, "grips": grips,
+              "style_refs": [str(p) for p in sorted(LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": e.get("needs"),
+              "lines": [{"id": "scale", "text": scale_text(e), "note": "how big the module is drawn against the real thing"}, {"id": "facts", "text": e.get("facts") or "", "note": "what the sources say; [A] = assumed, not in a source"},
+                        {"id": "motions", "text": motions_text((load_json(pf / "open.json") or {}).get("opens")), "note": "how each part that works moves; the letter is the source that the real type has this part and works it so, the degrees and metres are assumed"}],
+              "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
+    if ev.get("holds"):
+        packet["lines"].append({"id": "holds", "text": holds_text(ev["holds"]), "note": "measured on the film by stagecheck: between two holds the hand is opening, moving or closing. It says when a hand is on a part, not that the grip looks right: that is for the pictures"})
+    if mid not in WALK_PART:
+        packet["lines"] += pairs_line(d)
+    ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
+    walk = None
+    if fixes:   # a failed machine row is never sent to a judge
+        res = {"verdict": "fix", "judge": "machine", "fixes": machine["fixes"], "answer": None}
+    else:
+        res = ask(packet)
+        if mid in WALK_PART and res["verdict"] == "pass":   # the second film: the walk through the whole model, its own judging
+            wf = [str((d / f).resolve()) for f in ev.get("walk_files") or [] if (d / f).exists()]
+            walk = ask({**packet, "notes": "no-hands", "film_sha": packet["film_sha"] + "+walk", "grips": [], "questions": walk_questions(e, stage), "lines": packet["lines"] + pairs_line(d, "walk_"), "files": wf + [f for f in files if f.endswith("side_by_side.jpg")]})
+            res = {**res, "verdict": walk["verdict"], "fixes": res["fixes"] + walk["fixes"]}
+    out = {"id": mid, "stage": stage, **now, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"], "answer": res.get("answer"), "files": [Path(f).name for f in files]}
+    if walk:
+        out["walk"] = {"verdict": walk["verdict"], "judge": walk.get("judge"), "answer": walk.get("answer"), "files": ev.get("walk_files")}
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "director.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
 def main(argv=None) -> int:
     """`python -m pipeline.director packet <packet.json>`: SZ_CHECKER_CMD for sz_rules review (Claude, then the strict free
     judge; prints the answer JSON). `... may-post <episode>`: exit 0 only when posting is allowed. `... run <episode> <step>`:
     one step with its machine rules and judge (no maker: the verdict and its named fixes are written to qc/). `... model <id>`: the
-    director's pass on a library model (sz/ours/models/MODELS.md) -> sz/ours/models/proof/<id>/director.json."""
+    director's pass on a library model (sz/ours/models/MODELS.md) -> sz/ours/models/proof/<id>/director.json. `... door <id> rough|mid|final`:
+    the director's check of one stage of the model's door-open test film (evidence: model_lib.py door) -> proof/<id>/door/<stage>/director.json."""
     argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) == 2 and argv[0] == "packet":
         pk = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
@@ -1367,6 +1541,10 @@ def main(argv=None) -> int:
     if len(argv) == 2 and argv[0] == "model":   # the director's pass on a library model (sz/ours/models/MODELS.md)
         res = model_pass(argv[1], claude=ask_claude)
         print(json.dumps({k: res.get(k) for k in ("id", "verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
+        return 0 if res["verdict"] == "pass" else 1
+    if len(argv) == 3 and argv[0] == "door" and argv[1] in DOOR_PART and argv[2] in DOOR_STAGES:   # one stage of a model's door-open test
+        res = door_pass(argv[1], argv[2], claude=ask_claude)
+        print(json.dumps({k: res.get(k) for k in ("id", "stage", "verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
         return 0 if res["verdict"] == "pass" else 1
     if len(argv) in (3, 4) and argv[0] == "run" and argv[2] in STEPS and (len(argv) == 3 or argv[3] in WORKERS):
         if argv[2] == "script":

@@ -1,0 +1,20 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "rough",
+ "module_sha": "04e7e2a3085d1002",
+ "film_sha": "1047a85ae6ed0fac",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg"
+ ],
+ "stagecheck": true
+}
