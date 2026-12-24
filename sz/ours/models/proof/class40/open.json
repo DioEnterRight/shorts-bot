@@ -1,6 +1,6 @@
 {
  "id": "class40",
- "module_sha": "8c8341a0739faaaf",
+ "module_sha": "ee7930ff779029db",
  "tool_sha": "59e4d0c195b646e6",
  "ok": true,
  "opens": [
@@ -1412,7 +1412,7 @@
    "opening": "engine hatch R",
    "rule": "no clip",
    "ok": true,
-   "detail": "456 points move clear of every fixed part"
+   "detail": "630 points move clear of every fixed part"
   },
   {
    "opening": "engine hatch L",
@@ -1460,7 +1460,7 @@
    "opening": "engine hatch L",
    "rule": "no clip",
    "ok": true,
-   "detail": "456 points move clear of every fixed part"
+   "detail": "630 points move clear of every fixed part"
   },
   {
    "opening": "radiator fan",
@@ -3668,7 +3668,7 @@
    "opening": "engine-room door 2",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 68 % of the rays land on 21 inside parts (engine-room floor, boiler flue, boiler, fire mouth, boiler gauges, engine-room wall L, flue tray, engine-room ironwork, main generator, commutator cover, radiator L, cylinder heads, radiator fan cowl, generator cables, auxiliary generator, exhaust stack collars 2, exhaust stack 2, engine-room lamp 2, radiator R, engine-room wall R, control cubicle), 60 depths"
+   "detail": "open, 68 % of the rays land on 21 inside parts (engine-room floor, boiler flue, boiler, fire mouth, boiler gauges, engine-room wall L, flue tray, engine-room ironwork, main generator, commutator cover, radiator L, cylinder heads, radiator fan cowl, generator cables, auxiliary generator, exhaust stack collars 2, exhaust stack 2, engine-room lamp 2, radiator R, engine-room wall R, control cubicle), 59 depths"
   },
   {
    "opening": "engine-room door 2",

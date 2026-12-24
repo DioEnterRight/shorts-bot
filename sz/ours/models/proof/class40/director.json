@@ -1,106 +1,185 @@
 {
  "id": "class40",
  "module_sha": "8c8341a0739faaaf",
- "hands_sha": "66d439157f42ab17",
+ "hands_sha": "1d5260f1c8d34e8d",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
+   "kind": "model-rule:opens",
+   "what": "104 openings; opencheck pass on module 8c8341a0739faaaf (now 8c8341a0739faaaf); the door-open test film passed at: no stage",
+   "where": "proof/class40",
+   "fix": "make the 'opens' row pass (sz/ours/models/MODELS.md)"
+  },
+  {
    "kind": "hands:unanswered",
-   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "what": "grip climbback-g02: the judge did not say whether this hand holds the prop like a person",
    "where": "2.2 s cab door handle 1R (grip, stoker R)",
    "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
   },
   {
    "kind": "hands:unanswered",
-   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
+   "what": "grip climbside-g01: the judge did not say whether this hand holds the prop like a person",
    "where": "2.2 s cab door handle 1R (grip, stoker R)",
    "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
   },
   {
    "kind": "hands:unanswered",
-   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
-   "where": "2.2 s cab door handle 1R (grip, stoker R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip g02: the judge did not say whether this hand holds the prop like a person",
-   "where": "3.1 s handle cab1 Rb (grip, stoker R)",
+   "what": "grip climb-g07: the judge did not say whether this hand holds the prop like a person",
+   "where": "8.0 s power lever 1 (grip, stoker R)",
    "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
   },
   {
    "kind": "judge",
-   "what": "Make the hand on the cab door handle visible and clearly on it",
-   "where": "climb, climbback, climbhigh and climbside at 2.2 s (g02, and g01 in climbside)",
-   "fix": "Move the head or camera so the hand on the handle shows. Re-render the crop."
+   "what": "Three grips could not be confirmed",
+   "where": "climb-g07, climbback-g02, climbside-g01",
+   "fix": "Re-crop with the palm clearly visible on the prop, then re-judge."
+  },
+  {
+   "kind": "judge",
+   "what": "'opens' row not passing",
+   "where": "proof/class40",
+   "fix": "Run the door-open test film to a pass, then mark the row in MODELS.md."
+  },
+  {
+   "kind": "judge",
+   "what": "Roof hatch interior shows a bright flat cream panel",
+   "where": "roof hatch, t21",
+   "fix": "Add a dark, shaded interior and normal materials, with no emissive face."
   },
   {
    "kind": "judge:blocking",
-   "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
-   "where": "2.2 s (climb, climbback, climbhigh, climbside g01)",
-   "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
+   "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
+   "where": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
+   "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
+   "where": "proof/class40",
+   "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
+   "where": "t21 (roof hatch)",
+   "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
   }
  ],
  "answer": {
-  "film_sha": "8c8341a0739faaaf+66d439157f42ab17",
-  "sight": "4571",
+  "film_sha": "8c8341a0739faaaf+1d5260f1c8d34e8d",
+  "sight": "3764",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes, it reads as a Class 40 in BR green with the small yellow panel, 1963. I found no feature of another type, era or region. Diesel body, no steam parts. It has the split headcode boxes (1M 44), the nose gangway door, a red buffer beam, side grilles, a three-pane screen, a 1Co-Co1 bogie layout and the D326 number. The roof fan and the steam-heating boiler (t21) fit a Class 40. Only the exact fixed-grille and window pattern is unverifiable at phone size.",
-   "2": "There are no holes or tears in solid faces. The cab door, side door and roof hatch (t22) are real open parts with clean edges. Two things are unclear: (a) at t22 the open roof hatch shows a flat, blown-out cream slab. It reads as a white card, not a lit inner face. (b) at t24 under the frame there is a brass bell with a red disc and a dark ramp-like plate lying across the rail. The plate looks like it floats or rests on the rail, and the red disc hangs loose. Both are notes, not blocking.",
-   "3": "The size is right. The length is 21.18 m and the stoker figure beside the nose at t0 and t3 is about the right height against the 3.9 m body. The cab seats and door scale properly in t11-t13.",
-   "4": "Yes. It has clean PBR, bevelled edges that catch the light, and readable shapes. The cab interior (t12, t13) is rich, with seats, gauges, a wiper and a wood floor. The nose (t10 area) is well detailed.",
-   "5": "Ours is as well made as the PACK models, and the cab interior is arguably better. The weaker spots are the flat cream hatch interior (t22) and the loose-looking underframe parts (t24), which are plain compared with the PACK's finish."
+   "1": "Yes, it reads as an English Electric Type 4 in BR green with a small yellow panel, 1960s UK. It has the 1Co-Co1 bogies, a central nose gangway door, split headcode boxes showing 1M / 44, a red buffer beam, a three-pane screen, roof grilles and side louvres. It is a diesel with no steam parts. Nothing belongs to another type, era or region. The yellow panel (t3) is wider than the door on both sides, which is larger than a 'small' panel. That is only a note.",
+   "2": "One blocking item. At t21 the open roof hatch shows a flat, bright cream rectangle behind the raised grey lid. It reads as an unlit, glowing face or a missing interior, not a shaded roof opening. The side louvre grille at t22 (background through it, a diagonal brace, clean edges) is a real open part and is right. The open cab door (t11 to t13), the boiler door (t20) and the roof grilles are clean. Note at t23: a brass bell shape with a red disc hangs under the body next to a dark plate. It is hard to tell what it is, and it nearly floats against the dark underframe.",
+   "3": "Size is right. It is drawn at 21.18 x 3.93 x 2.92 m. The figure beside the nose at t0 and t3 is about half the body height, which fits a roughly 3.9 m loco and a stylised person.",
+   "4": "Mostly yes. The cab (t12, t13) and the nose (t3) have bevels, readable shapes and good materials. The long side and roof (t0, t1) are flatter and more realistic than the look_pack, and they show fewer bevel highlights. That is a taste note.",
+   "5": "Ours is as well made as the PACK model inside, in the cab with its seats, gauges and levers. It is clearly less glossy outside. The body panels, bogies and the far view lack the PACK's chunky bevels and trim lines. The nose and cab are fine. The ground in the far shots is a plain flat desert."
   },
   "hands": {
-   "g00": "ok",
-   "g01": "ok",
-   "g02": "unsure",
-   "g03": "ok",
-   "g04": "ok",
-   "g05": "ok",
-   "g06": "ok",
-   "g07": "ok"
+   "climb-g00": "ok",
+   "climb-g01": "ok",
+   "climb-g02": "ok",
+   "climb-g03": "ok",
+   "climb-g04": "ok",
+   "climb-g05": "ok",
+   "climb-g06": "ok",
+   "climb-g07": "unsure",
+   "climbback-g00": "ok",
+   "climbback-g01": "ok",
+   "climbback-g02": "unsure",
+   "climbback-g03": "ok",
+   "climbback-g04": "ok",
+   "climbback-g05": "ok",
+   "climbback-g06": "ok",
+   "climbhigh-g00": "ok",
+   "climbhigh-g01": "ok",
+   "climbhigh-g02": "ok",
+   "climbhigh-g03": "ok",
+   "climbhigh-g04": "ok",
+   "climbhigh-g05": "ok",
+   "climbhigh-g06": "ok",
+   "climbhigh-g07": "ok",
+   "climbside-g00": "ok",
+   "climbside-g01": "unsure",
+   "climbside-g02": "ok",
+   "climbside-g03": "ok",
+   "climbside-g04": "ok",
+   "climbside-g05": "ok"
   },
   "findings": [
    {
     "severity": "blocking",
-    "time": "2.2 s (climb, climbback, climbhigh, climbside g01)",
-    "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
-    "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
+    "time": "t21 (roof hatch)",
+    "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
+    "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
+   },
+   {
+    "severity": "blocking",
+    "time": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
+    "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
+    "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
+   },
+   {
+    "severity": "blocking",
+    "time": "proof/class40",
+    "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
+    "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
    },
    {
     "severity": "note",
-    "time": "t22",
-    "what": "The open roof hatch shows a flat blown-out cream interior.",
-    "fix": "Give the hatch interior a lit grey or dark face so it does not read as a white card."
+    "time": "t3",
+    "what": "The yellow warning panel extends well beyond the nose door on both sides. Era sources say small yellow panel.",
+    "fix": "Optionally shrink it to a smaller panel around the door. Not required."
    },
    {
     "severity": "note",
-    "time": "t24",
-    "what": "The underframe plate and the brass bell with a red disc look loose.",
-    "fix": "Tie the plate and disc to the frame, or remove them if they are not source-named."
+    "time": "t23",
+    "what": "Under the body, a brass bell with a red disc sits beside a dark plate. It is hard to read and looks loosely attached.",
+    "fix": "Optionally mount it clearly on a bracket, or remove it."
    },
    {
     "severity": "note",
-    "time": "1.3-4.1 s",
-    "what": "The rail grips (g00, g01, g03-g06) show the fist on the rail with no clipping or gap. In some crops the rail passes behind the fist, which is a normal grip.",
-    "fix": "None."
+    "time": "t0, t1",
+    "what": "The outside body is flatter than the look_pack, with few bevel highlights.",
+    "fix": "Optionally add edge bevels and trim lines on the body, roof and bogies."
    }
   ],
   "fixes": [
    {
-    "what": "Make the hand on the cab door handle visible and clearly on it",
-    "where": "climb, climbback, climbhigh and climbside at 2.2 s (g02, and g01 in climbside)",
-    "fix": "Move the head or camera so the hand on the handle shows. Re-render the crop."
+    "what": "Roof hatch interior shows a bright flat cream panel",
+    "where": "roof hatch, t21",
+    "fix": "Add a dark, shaded interior and normal materials, with no emissive face."
+   },
+   {
+    "what": "Three grips could not be confirmed",
+    "where": "climb-g07, climbback-g02, climbside-g01",
+    "fix": "Re-crop with the palm clearly visible on the prop, then re-judge."
+   },
+   {
+    "what": "'opens' row not passing",
+    "where": "proof/class40",
+    "fix": "Run the door-open test film to a pass, then mark the row in MODELS.md."
    },
    {
     "kind": "judge:blocking",
-    "what": "g02 'cab door handle 1R' (climbside id g01): the stoker's head and hair cover the grip crop, so I cannot see the hand on the handle. This is a hidden carrying hand, so it counts as unsure.",
-    "where": "2.2 s (climb, climbback, climbhigh, climbside g01)",
-    "fix": "Re-time the take or turn the figure so the hand on the cab door handle shows. Keep the head off the grip. Re-cut the crop on the hand."
+    "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
+    "where": "t21 (roof hatch)",
+    "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
+    "where": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
+    "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
+    "where": "proof/class40",
+    "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
    }
   ]
  },
