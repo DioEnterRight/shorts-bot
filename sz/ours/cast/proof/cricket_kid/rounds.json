@@ -41,6 +41,15 @@
    "judge": "claude",
    "sha": "85043a32f1b4f981",
    "director_round": 7
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "7fd5f010b2882764",
+   "director_round": 8
   }
  ]
 }

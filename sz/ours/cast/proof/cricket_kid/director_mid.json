@@ -1,33 +1,20 @@
 {
  "id": "cricket_kid",
  "stage": "mid",
- "round": 7,
- "sha": "e4b7c3fc96282b05",
- "verdict": "fix",
+ "round": 8,
+ "sha": "7fd5f010b2882764",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The lamp clips into the crate corner while being set down",
-   "where": "2.9 s, g04, lamp base against the right-hand crate",
-   "fix": "Offset the set-down spot away from the crate, or put the lamp fully on the crate top, so the lamp's base never overlaps the crate's box."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
-   "where": "2.9 s (g04)",
-   "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "b44c5710b34a0c25",
-  "sight": "3877",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "f2ade3f7b425c488",
+  "sight": "9237",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The deep-brown skin reads clearly against the cream wall and the checker floor. The red back-to-front cap, the hair falling out through the strap opening, the sky-blue tee with orange side panels, the chest strap, the red cuff and the navy shorts with a white stripe all stay legible in the kitchen light. The cap is red against yellow curtains and cream wall, so it is not lost. The white shoes sit on cream tiles but keep their dark outline. I saw no part lost against the background.",
-   "2": "Mostly. The take at about 1.1 s is slow and the kid lifts the lamp off the crate by its handle. The carry at 1.7 s hangs straight from the fist and the lamp swings clear of the body. There is no pop or slide, and nothing passes through the body. There is one fault at about 2.9 s (g04). The lamp's base meets the corner of the second crate and the crate's face draws over the lamp's lower right, so the lamp sinks into the crate. By 3.9 s the lamp stands on the crate with the fist still on the handle.",
-   "3": "Yes. The bat on the back stays upright under its cloth loop and the chest strap holds across every turn. The cap stays on and its peak turns with the head. The hair stays in the strap opening. I saw nothing detach."
+   "1": "Yes. The sky-blue tee with orange side panels, the red back-to-front cap with hair coming out of the strap opening, the red bracelet, the white shoes and the bat on his back all read against the yellow and cream kitchen. The dark outline holds the figure against the light floor and wall. The navy shorts are a thin band at the hem of the torso, and the white side stripe is only just visible. The front, side and back views in rough_views.jpg match the facts. This is a note, not a fault.",
+   "2": "Yes. He reaches, takes the lamp by its handle on the crate, and carries it with the fist on the handle apex. At 2.3-2.9 s the lamp hangs low, with its base near the floor tiles, but I see no slide, pop or pass-through. The shadow sits beside the lamp, so I can't prove it touches the floor. He sets it on the second crate at about 3.9 s and the lamp stands flat on top. His hand and feet stay clear of the crate edge and the lamp. Note: the free hand at 2.3 s shows a small tan piece, probably the thumb, which reads fine.",
+   "3": "Yes. The cap stays on and its hair tuft stays in the strap opening through every turn. The bat stays on his back under its loop, with the grip and toe in place in the front, side and back views. No cloth or hair detaches."
   },
   "hands": {
    "g00": "ok",
@@ -39,31 +26,19 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.9 s (g04)",
-    "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
-    "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
+    "severity": "note",
+    "time": "2.3-2.9 s",
+    "what": "The carried lamp hangs very low, with its base almost touching the floor while he walks. It could read as dragging.",
+    "fix": "Optional: shorten the handle drop or lift the fist a few cm."
    },
    {
     "severity": "note",
-    "time": "1.1-3.9 s",
-    "what": "The grip is a closed fist with the handle arc ending at its underside. It reads as holding the handle, and the same fist shape is used on every grip. The facts do not source the fist shape.",
-    "fix": "None needed."
+    "time": "rough_views.jpg",
+    "what": "The navy shorts and their white side stripe are barely visible below the tee hem.",
+    "fix": "Optional: lengthen the shorts band a little. The facts are met as they stand."
    }
   ],
-  "fixes": [
-   {
-    "what": "The lamp clips into the crate corner while being set down",
-    "where": "2.9 s, g04, lamp base against the right-hand crate",
-    "fix": "Offset the set-down spot away from the crate, or put the lamp fully on the crate top, so the lamp's base never overlaps the crate's box."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
-    "where": "2.9 s (g04)",
-    "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "mid_strip.jpg",
@@ -115,6 +90,15 @@
    "verdict": "fix",
    "fixes": [
     "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view."
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "e4b7c3fc96282b05",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp clips into the crate corner while being set down",
+    "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set"
    ]
   }
  ]
