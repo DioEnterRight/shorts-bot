@@ -14,7 +14,8 @@ export async function demo(ctx) {
   K.put('stand-in wall', S.brick, w(-X - .08, PLAN.REAR[0], 0, TOP, -D, -D + .12), w(PLAN.REAR[1], X + .08, 0, TOP, -D, -D + .12), w(PLAN.REAR[0], PLAN.REAR[1], PLAN.REAR[3], TOP, -D, -D + .12)); K.put('stand-in shutter', S.oak_dark, w(PLAN.REAR[0], PLAN.REAR[1], 0, PLAN.REAR[3], -D + .02, -D + .08));
   K.put('stand-in entry', S.oak_dark, w(-.6, .6, 0, 2.45, -.18, -.12));
   const inn = await inside(ctx, K);
-  for (const [n, at, ry] of [['cash_register', PLAN.REGISTER, -Math.PI / 2], ['counter_scale', PLAN.SCALE, -Math.PI / 2], ['coffee_mill', PLAN.MILL, Math.PI / 2]]) { const m = await maybe(`./${n}.js`); if (m) try { K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); } catch (e) { console.warn(n, String(e)); } }
+  // (a file that is not there is an error for the renderer: scale and mill join when their lane has committed them)
+  for (const [n, at, ry] of [['cash_register', PLAN.REGISTER, -Math.PI / 2]]) { const m = await maybe(`./${n}.js`); if (m) try { K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); } catch (e) { console.warn(n, String(e)); } }
   K.flush();
   const none = Object.fromEntries(K.opens.map(o => [o.name, 0])), api = { group: K.group, set: p => { K.set(p); return api; }, opens: K.opens, sections: K.sections, fixed: { ...K.fixed, 'stand-in': 'test only' }, drawn: K.drawn, state: K.state, anchors: {}, dims: {}, walk: WALK_IN };
   api.set({ open: none, lights: 1 });
