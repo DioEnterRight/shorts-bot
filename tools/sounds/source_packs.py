@@ -63,6 +63,8 @@ class Source:
             for item in table:
                 if not item["path"].startswith(pack["folder"]) or not item["path"].endswith(pack.get("only", "")):
                     continue
+                if Path(item["path"]).stem.lower() == "preview":  # the shop window: many sounds in one file
+                    continue
                 entry = row(name, pack, item, quoted)
                 if entry["id"] in done or (self.only and entry["id"] not in self.only):
                     continue

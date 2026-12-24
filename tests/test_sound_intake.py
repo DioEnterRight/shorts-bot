@@ -429,3 +429,15 @@ def test_an_item_that_is_away_keeps_its_unit_open(tmp_path, monkeypatch):
     packer = intake.Packer("archive-india-1", "archive", tmp_path / "work", store, Ear())
     counts = intake.run(source_archive.Source(tmp_path), "archive-india-1", intake.Library(), packer, tmp_path / "work")
     assert counts["complete"] is False and not any(d["finished"] for d in notes(store, "archive"))
+
+
+def test_a_packs_preview_file_is_left_out(tmp_path, monkeypatch):
+    unit = "packs-1"
+    pack = source_packs.PACKS["packs"][source_packs.PACKS["units"][unit][0]]
+    end = pack.get("only", "") or ".ogg"
+    table = "path,duration_s,sha256\n" + "".join(f"{pack['folder']}{n}{end},1,x\n" for n in ("Preview", "cardFan1"))
+    monkeypatch.setattr(source_packs, "PACKS", {**source_packs.PACKS, "units": {unit: source_packs.PACKS["units"][unit][:1]}})
+    monkeypatch.setattr(source_packs.net, "read", lambda url: table.encode() if url.endswith("CATALOG.csv") else b"License: CC0")
+    monkeypatch.setattr(source_packs.net, "save", lambda url, path, **_: (path.parent.mkdir(exist_ok=True), path.write_bytes(b"x")))
+    found = [row["name"] for row, *_ in source_packs.Source(tmp_path).candidates(unit)]
+    assert len(found) == 1 and "Fan" in found[0]
