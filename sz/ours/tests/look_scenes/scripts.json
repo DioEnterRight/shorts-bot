@@ -72,11 +72,12 @@
     },
     {
      "id": "l7",
-     "text": "The sender tries to run and is arrested, but he does not have the trophy.",
+     "text": "The sender tries to run and is arrested, but police still cannot find the trophy.",
      "shows": [
       "sender",
       "police_officer",
-      "suitcase"
+      "suitcase",
+      "display_case"
      ]
     },
     {
@@ -94,7 +95,7 @@
      "shows": [
       "dog",
       "parcel",
-      "hedge"
+      "ground"
      ]
     },
     {
@@ -145,7 +146,15 @@
      "module": "build"
     },
     {
-     "what": "south London house with a garden hedge",
+     "what": "street where the officer meets the sender (assumed: the sources in this file name no place)",
+     "kind": "building",
+     "traction": "none",
+     "year": 1966,
+     "region": "UK",
+     "module": "build"
+    },
+    {
+     "what": "south London house and the ground before it, where the parcel lies (the sources disagree on hedge or car)",
      "kind": "building",
      "traction": "none",
      "year": 1966,
@@ -1209,7 +1218,7 @@
     },
     {
      "id": "l4",
-     "text": "He expects each buyer to open the bag and pour the leaves into a teapot.",
+     "text": "He expects each buyer to open the bag and empty the leaves out.",
      "shows": [
       "merchant",
       "customer",
@@ -1255,7 +1264,7 @@
     },
     {
      "id": "l9",
-     "text": "That bag is fixed under a metal box with a long stem that floats in the pot.",
+     "text": "That bag is attached to a metal box with a long stem, and the box floats.",
      "shows": [
       "bag",
       "metal_box",

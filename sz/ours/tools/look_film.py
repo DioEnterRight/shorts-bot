@@ -92,6 +92,7 @@ def check(slug: str, scale: str = ".25") -> dict:
     for cmd, bad in ((["tools/framecheck.mjs", f"episodes/{slug}/index.html"], "a frame is badly framed"), (["tools/render.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--camcheck", "--strict"], "frame barely changes")):
         r = node(cmd)   # the two camera checks of the animatic stage
         out = r.stdout + r.stderr
+        (qc / f"{Path(cmd[0]).stem}.log").write_text(out, encoding="utf-8")   # the camera check runs in render.mjs: render.log
         hit = next((x for x in out.splitlines() if "barely changes" in x), None)
         if r.returncode or hit:
             fails.append(f"{cmd[0].split('/')[1]}{' camcheck' if '--camcheck' in cmd else ''}: {(hit or out.strip().splitlines()[-1] if out.strip() else bad)[:230]}")
