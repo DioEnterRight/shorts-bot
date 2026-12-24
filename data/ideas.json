@@ -5097,6 +5097,24 @@
       "video_id": "20261224-081507-en-e-f-hutton-check-kiting",
       "status": "produced",
       "created": "2026-12-24T10:46+05:30"
+    },
+    {
+      "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
+      "question": "How did one patent clerk's kitchen experiment get rejected by company after company before it changed every office?",
+      "hook": "Every company he showed it to told him no.",
+      "angle": "Counting the rejections one by one, with a rule: the idea doesn't fail when people say no, it fails when you stop.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-130342-en-chester-carlson-and-the-phot",
+      "status": "produced",
+      "created": "2026-12-24T16:03+05:30"
     }
   ],
   "backlog": [
@@ -6266,43 +6284,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
-      "title": "Twenty Companies Said No to Copies",
-      "question": "How did one patent clerk's kitchen experiment get rejected by company after company before it changed every office?",
-      "hook": "Every company he showed it to told him no.",
-      "angle": "Counting the rejections one by one, with a rule: the idea doesn't fail when people say no, it fails when you stop.",
-      "why_care": "A habit lesson told as a story of persistence, where the doubters' own offices later depended on his machine.",
-      "payoff": "Today you copy a page without a second thought, and the word 'no' sits in a drawer somewhere.",
-      "visual_moments": [
-        "A man in a cramped kitchen workshop pressing a glass slide with 'Astoria 10-22-38' on it",
-        "A stack of rejection letters growing taller than he is",
-        "A busy office with machines humming and executives lining up to use one"
-      ],
-      "fact_status": "documented",
-      "category": "self_improvement",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "bittersweet",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: Carlson's 1938 Astoria demo and the long rejections (often cited as 20+ companies) are documented; the exact number is approximate, so say 'dozens'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-22T22:06+05:30"
     },
     {
       "canonical_en": "Why do banks put the 'void' trick and cancelled checks, and how check numbers prove who paid?",

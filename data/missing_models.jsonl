@@ -164,3 +164,4 @@
 {"ts": "2026-12-24T00:35:13Z", "video": "20261224-054642-en-santander-uk-s-christmas-day", "by": "claude", "asked": "phone_pay", "then": "made/phone_pay", "where": "beat 3 prop 1"}
 {"ts": "2026-12-24T00:35:13Z", "video": "20261224-054642-en-santander-uk-s-christmas-day", "by": "claude", "asked": "country_map", "then": "made/country_map", "where": "beat 4 prop 1"}
 {"ts": "2026-12-24T00:35:13Z", "video": "20261224-054642-en-santander-uk-s-christmas-day", "by": "claude", "asked": "open_ledger", "then": "made/open_ledger", "where": "beat 8 prop 1"}
+{"ts": "2026-12-24T07:51:54Z", "video": "20261224-130342-en-chester-carlson-and-the-phot", "by": "claude", "asked": "balloon", "then": "made/balloon", "where": "beat 8 prop 1"}
