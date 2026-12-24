@@ -5506,7 +5506,8 @@
       "ig_state": "posted",
       "yt_video_id": "wNhEICPDlJQ",
       "yt_state": "posted",
-      "published_at": "2026-12-10T22:36+05:30"
+      "published_at": "2026-12-10T22:36+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-191950-en-why-free-trials-ask-for-your",
@@ -10083,7 +10084,11 @@
       },
       "tag": "vid-20261224-210536-en-a-p-giannini-and-the-orange",
       "status": "queued",
-      "created": "2026-12-24T22:09+05:30"
+      "created": "2026-12-24T22:09+05:30",
+      "slot": "2026-12-25 00:00",
+      "ig_media_id": "17983827825148266",
+      "ig_link": "https://www.instagram.com/reel/DhV2lV3hwXz/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
