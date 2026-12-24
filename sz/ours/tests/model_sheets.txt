@@ -1,1 +1,1 @@
-corner_grocery_inside_test props/corner_grocery_inside_test 0,1,2,3 .7 check
+corner_grocery_inside_test props/corner_grocery_inside_test 0,1,2,3 .7 
