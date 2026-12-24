@@ -42,7 +42,7 @@ function sign(lines, w, h, { bg = '#efe3c4', ink = '#2a2320', px = 512, size = .
 // a uniform of the time on a face of the cast: dark blue tunic, red collar, brass buttons, the spiked helmet (Prussian infantry, about 1906); the cast files stay as they are
 const DRESS = { prussian: d => ({ ...d, hairTop: undefined,
   hat: { e0: .56, h: .46, r0: 1.0, r1: .74, dome: .85, k: .2, tilt: .02, col: '#1b1b22', colD: '#08080c', colL: '#4a4a58', band: '#c9a24a', bandH: .07, deco(c, { C, R, ang, e1, Hd }) {
-    const brass = '#d8b04e', put = (x, y, f) => { c.save(); c.translate(x, y); c.rotate(ang); f(); c.restore(); }, line = w => { c.lineWidth = Hd.wOut * w; c.strokeStyle = '#1d1722'; c.lineJoin = 'round'; c.stroke(); };
+    const brass = '#d8b04e', put = (x, y, f) => { c.save(); c.translate(x, y); c.rotate(ang + Math.PI); f(); c.restore(); }, line = w => { c.lineWidth = Hd.wOut * w; c.strokeStyle = '#1d1722'; c.lineJoin = 'round'; c.stroke(); };
     const [tx, ty] = C(e1 + .6), [px, py] = C(.86); put(tx, ty, () => { c.beginPath(); c.moveTo(-R * .2, R * .02); c.lineTo(-R * .06, -R * .14); c.lineTo(0, -R * .62); c.lineTo(R * .06, -R * .14); c.lineTo(R * .2, R * .02); c.closePath(); c.fillStyle = brass; c.fill(); line(1.1); });
     if ((Hd.vis ?? 1) > .05 && Math.abs(Hd.fx || 0) < .95) put(px + (Hd.fx || 0) * R * .5, py, () => { c.beginPath(); c.moveTo(0, R * .2); for (const [x, y] of [[-.12, .02], [-.34, .1], [-.3, -.14], [-.1, -.1], [0, -.24], [.1, -.1], [.3, -.14], [.34, .1], [.12, .02]]) c.lineTo(x * R, y * R); c.closePath(); c.fillStyle = brass; c.fill(); line(.7); }); } },
   costume(B) { B.band(0, 1, '#27385e'); B.band(.9, 1, '#b3262c'); B.band(.3, .38, '#17171b'); B.vline(0, .02, .3, .012, 'rgba(0,0,0,.35)'); B.vline(.1, .38, .9, .012, '#b3262c');
@@ -84,7 +84,7 @@ async function climb(ctx, W, P, sc) {
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
   const empty = drum('#5b8cab', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
-  const nrm = V(-.3, 0, -.95).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
+  const nrm = V(-.5, 0, -.87).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
   for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s), foot.clone().addScaledVector(lat, .22 * s).setY((n + 3.4) * sp), .021);
@@ -184,6 +184,9 @@ function townHall(sc) {      // the front of a brick town hall: a stone doorway,
   }
   add(g, 'wall', box(th, H - hh, w), brick(w, H - hh), th / 2, hh + (H - hh) / 2, 0); add(g, 'door frame', box(th + .14, .16, w + .42), stone, th / 2 - .06, hh + .08); add(g, 'cornice', box(.18, .12, 6.4), stone, -.05, 3.02);
   add(g, 'sign', box(.05, .36, 1.5), stone, -.03, hh + .46); add(g, 'sign', new THREE.PlaneGeometry(1.42, .29).rotateY(-Math.PI / 2), sign(sc.sign || ['RATHAUS'], 1.42, .29, { size: .66 }), -.058, hh + .46);
+  // the pavement before it, of the town hall's own: worn grey setts, whatever the ground of the place is
+  const c2 = document.createElement('canvas'); c2.width = c2.height = 512; const y2 = c2.getContext('2d'); y2.fillStyle = '#57534d'; y2.fillRect(0, 0, 512, 512); for (let r = 0; r < 12; r++) for (let i = -1; i < 9; i++) { const k = Math.abs(Math.sin(r * 31.7 + i * 17.3)); y2.fillStyle = `rgb(${132 + 34 * k | 0},${127 + 32 * k | 0},${118 + 30 * k | 0})`; y2.fillRect(i * 64 + (r % 2) * 32 + 3, r * 42.67 + 3, 57, 36); }
+  const pt = new THREE.CanvasTexture(c2); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(5, 8); pt.anisotropy = 8; add(g, 'pavement', new THREE.PlaneGeometry(7, 11).rotateX(-Math.PI / 2), mat('#ffffff', { map: pt, roughness: .95 }), -3.4, .012);
   const D = 4.2, hw = 1.25; add(g, 'hall', box(D, .04, 2 * hw), mat('#8a7a62'), th + D / 2, -.012); add(g, 'hall', box(D, .06, 2 * hw), inn, th + D / 2, 2.75); add(g, 'hall', box(.06, 2.75, 2 * hw), inn, th + D, 1.37);
   for (const s of [-1, 1]) add(g, 'hall', box(D, 2.75, .06), inn, th + D / 2, 1.37, s * hw); add(g, 'hall lamp', new THREE.SphereGeometry(.1, 20, 14), new THREE.MeshStandardMaterial({ color: '#ffe9bd', emissive: '#ffc873', emissiveIntensity: .95 }), th + 2.6, 2.35);
   const l = new THREE.PointLight('#ffd08a', 5, 6, 1.6); l.position.set(th + 2.2, 2.1, 0); g.add(l); return { g, doors };

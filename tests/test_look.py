@@ -324,3 +324,15 @@ def test_the_hand_over_happens_on_its_own_sentence():
     for name, o in lib["pacing"].items():
         start, reach, lift, offer, passed, down, clear, end = o["p"]["at"]
         assert start == 0 and end == 1 and reach < lift < .25 < offer < passed <= .5 < down <= .75 and clear < .85, name
+
+
+def test_a_look_that_is_planned_again_brings_its_own_anchor(tmp_path):
+    """23 Dec: syrup was planned again for a brick yard and its rough step was still measured against the desert dusk of its first plan."""
+    R = director._rules_mod()
+    ep = tmp_path / "ws" / "episodes" / "x"
+    ep.mkdir(parents=True)
+    for anchor in ("look_frames/desert_dusk.level.jpg", "look_frames/spring_yard.low.jpg"):
+        assert R.look_auto(ep, anchor) == 0
+        assert anchor.split("/")[1] in R.status_get(ep, "Style anchor") and (ep / "refs" / anchor.split("/")[1]).exists()
+    R.look_auto(ep)     # without a plan's anchor an approved one stays
+    assert "spring_yard" in R.status_get(ep, "Style anchor")

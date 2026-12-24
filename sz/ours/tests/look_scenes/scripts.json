@@ -1255,7 +1255,7 @@
     },
     {
      "id": "l9",
-     "text": "It is fixed to a metal box with a long stem, to brew tea or coffee.",
+     "text": "That bag is fixed under a metal box with a long stem that floats in the pot.",
      "shows": [
       "bag",
       "metal_box",
@@ -1284,7 +1284,7 @@
     },
     {
      "id": "l12",
-     "text": "The merchant may have made the tea bag popular, but he was not the first to patent one.",
+     "text": "The merchant may have made the tea bag popular, but he did not patent it first.",
      "shows": [
       "merchant",
       "bag",
@@ -1303,6 +1303,22 @@
    },
    "models": [
     {
+     "what": "sample room of the tea merchant in New York (assumed: no source names a room)",
+     "kind": "building",
+     "traction": "none",
+     "year": 1908,
+     "region": "US",
+     "module": "build"
+    },
+    {
+     "what": "workroom of the man in Boston (assumed: no source names a room)",
+     "kind": "building",
+     "traction": "none",
+     "year": 1880,
+     "region": "US",
+     "module": "build"
+    },
+    {
      "what": "kitchen of a buyer (assumed: no source names a room)",
      "kind": "building",
      "traction": "none",
@@ -1311,7 +1327,7 @@
      "module": "build"
     },
     {
-     "what": "tea and coffee bag on a metal box with a stem, from the Boston patent",
+     "what": "tea and coffee bag on a metal box with a stem, from the Boston patent (its own prop, apart from both kitchens)",
      "kind": "machine",
      "traction": "none",
      "year": 1880,
@@ -1422,14 +1438,14 @@
     }
    },
    "framing": {
-    "id": "wide_close",
-    "what": "near with a wide lens: the front grows, lines run",
+    "id": "high_view",
+    "what": "from above the heads, looking down on the table and the hands",
     "p": {
-     "dist": 3.05,
-     "h": 1.65,
-     "fov": 66,
-     "ty": 0.82,
-     "az": 2
+     "dist": 4.1,
+     "h": 2.3,
+     "fov": 52,
+     "ty": 0.75,
+     "az": 3
     }
    },
    "light": {
@@ -1441,54 +1457,59 @@
     }
    },
    "motion": {
-    "id": "calm_sure",
-    "what": "quiet stance, a nod when it is done",
+    "id": "wide_eyed",
+    "what": "points at the thing, a hand at the chest, gasps at the end",
     "p": {
-     "sway": 0.02,
-     "rate": 0.35,
-     "wait": "none",
-     "after": "nod",
+     "sway": 0.04,
+     "rate": 0.55,
+     "wait": "point",
+     "after": "gasp",
      "face": {
       "a": [
        [
         0,
-        "calm"
+        "think"
+       ],
+       [
+        1.4,
+        "surprise"
        ],
        [
         3.6,
-        "smile"
+        "laugh"
        ]
       ],
       "b": [
        [
         0,
-        "smile"
+        "surprise"
        ],
        [
-        2.2,
-        "calm"
+        3.4,
+        "grin"
        ],
        [
-        4.6,
-        "smile"
+        4.7,
+        "surprise"
        ]
       ]
-     }
+     },
+     "idle": "lapel"
     }
    },
    "pacing": {
-    "id": "steady",
-    "what": "even beats, the camera at one speed",
+    "id": "quick_start",
+    "what": "hands move at once, then time to react",
     "p": {
-     "camera": "even",
+     "camera": "early",
      "at": [
       0,
-      0.06,
-      0.14,
-      0.34,
-      0.41,
-      0.62,
-      0.7,
+      0.02,
+      0.09,
+      0.29,
+      0.36,
+      0.55,
+      0.63,
       1
      ]
     }
@@ -1501,9 +1522,9 @@
     }
    },
    "moods": [
-    "calm",
     "curious",
     "playful",
+    "calm",
     "hopeful"
    ],
    "seed": "tea-bag",
@@ -1512,17 +1533,17 @@
    "others": [
     {
      "camera": "arc_right",
-     "framing": "eye_normal",
+     "framing": "high_view",
      "light": "day_kitchen",
      "motion": "calm_sure",
-     "pacing": "quick_start"
+     "pacing": "steady"
     },
     {
      "camera": "crane_up",
-     "framing": "high_view",
+     "framing": "wide_close",
      "light": "day_kitchen",
      "motion": "wide_eyed",
-     "pacing": "quick_start"
+     "pacing": "slow_burn"
     }
    ]
   }
@@ -1822,14 +1843,14 @@
     }
    },
    "framing": {
-    "id": "high_view",
-    "what": "from above the heads, looking down on the table and the hands",
+    "id": "wide_close",
+    "what": "near with a wide lens: the front grows, lines run",
     "p": {
-     "dist": 4.1,
-     "h": 2.3,
-     "fov": 52,
-     "ty": 0.75,
-     "az": 3
+     "dist": 3.05,
+     "h": 1.65,
+     "fov": 66,
+     "ty": 0.82,
+     "az": 2
     }
    },
    "light": {
@@ -1841,44 +1862,39 @@
     }
    },
    "motion": {
-    "id": "wide_eyed",
-    "what": "points at the thing, a hand at the chest, gasps at the end",
+    "id": "calm_sure",
+    "what": "quiet stance, a nod when it is done",
     "p": {
-     "sway": 0.04,
-     "rate": 0.55,
-     "wait": "point",
-     "after": "gasp",
+     "sway": 0.02,
+     "rate": 0.35,
+     "wait": "none",
+     "after": "nod",
      "face": {
       "a": [
        [
         0,
-        "think"
-       ],
-       [
-        1.4,
-        "surprise"
+        "calm"
        ],
        [
         3.6,
-        "laugh"
+        "smile"
        ]
       ],
       "b": [
        [
         0,
-        "surprise"
+        "smile"
        ],
        [
-        3.4,
-        "grin"
+        2.2,
+        "calm"
        ],
        [
-        4.7,
-        "surprise"
+        4.6,
+        "smile"
        ]
       ]
-     },
-     "idle": "lapel"
+     }
     }
    },
    "pacing": {
@@ -1917,17 +1933,17 @@
    "others": [
     {
      "camera": "pull_reveal",
-     "framing": "high_view",
+     "framing": "wide_close",
      "light": "grey_harbour",
-     "motion": "nervous_sly",
-     "pacing": "quick_start"
+     "motion": "stiff_proud",
+     "pacing": "hold_then_go"
     },
     {
-     "camera": "crane_up",
+     "camera": "pull_reveal",
      "framing": "high_view",
-     "light": "gold_square",
+     "light": "grey_harbour",
      "motion": "wide_eyed",
-     "pacing": "quick_start"
+     "pacing": "slow_burn"
     }
    ]
   }
