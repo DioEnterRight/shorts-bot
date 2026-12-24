@@ -5133,7 +5133,8 @@
       "ig_state": "posted",
       "yt_video_id": "UjjFCnvaVWE",
       "yt_state": "posted",
-      "published_at": "2026-12-10T15:12+05:30"
+      "published_at": "2026-12-10T15:12+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261209-174416-en-why-banks-chained-their-pens",
@@ -9981,7 +9982,11 @@
       },
       "tag": "vid-20261224-130342-en-chester-carlson-and-the-phot",
       "status": "queued",
-      "created": "2026-12-24T16:03+05:30"
+      "created": "2026-12-24T16:03+05:30",
+      "slot": "2026-12-24 16:48",
+      "ig_media_id": "18039630812911050",
+      "ig_link": "https://www.instagram.com/reel/DhVFL37AjRA/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
