@@ -650,3 +650,10 @@ def test_the_judge_brief_fits_before_the_slice(strict):
     for step in director.STEPS:
         fixed = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
         assert len(fixed) <= director.JUDGE_BRIEF_CAP - 5000, (step, len(fixed))
+
+
+def test_another_judge_rule_is_another_input(monkeypatch):
+    pk = {"film_sha": "f", "step": "rough"}
+    old = director.input_key(pk)
+    monkeypatch.setattr(director, "JUDGE_RULE", "next")
+    assert director.input_key(pk) != old

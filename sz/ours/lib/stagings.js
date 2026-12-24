@@ -78,11 +78,11 @@ function drum(col, label) {
   return g;
 }
 async function climb(ctx, W, P, sc) {
-  const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, { r, h } = DRUM, X = 1.3, top = 2 * h, zs = .28, label = sign(sc.sign || ['MAPLE SYRUP', '600 lb'], 1, .55), cols = ['#3f7396', '#4a7f9f', '#386a8c'];
+  const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, { r, h } = DRUM, X = 1.3, top = 2 * h, zs = .28, label = sign(sc.sign || ['MAPLE SYRUP', '600 lb'], 1, .55), cols = ['#46606f', '#50697a', '#3e5665'];
   const put = (g, x, y, z) => { g.position.copy(W.at(x, y, z)); g.rotation.y = -W.yaw; return g; }, wall = group('barrels');       // the reserve: a wall of barrels behind, and the stack that is climbed
   for (let row = 0; row < 5; row++) for (let i = -3; i <= 3; i++) wall.add(put(drum(cols[(row * 5 + i + 9) % 3], (row + i) % 2 ? null : label), X + .95, row * h, .1 + i * (2 * r + .03)));
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
-  const empty = drum('#5b8cab', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
+  const empty = drum('#5b7d92', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
   const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });

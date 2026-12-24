@@ -736,10 +736,14 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
+JUDGE_RULE = "2026-12-23"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
+
+
 def input_key(packet: dict, blind: bool = False) -> str:
     """What the judge saw, as one hash: the film, the step, the stills and crops, the machine fixes (blind and free-work judgings are
     other inputs: they never merge with the informed Claude-work verdicts in stable())."""
     core = {k: packet.get(k) for k in ("film_sha", "step", "stage")}
+    core["rule"] = JUDGE_RULE
     if blind:
         core["blind"] = True
     if packet.get("work") == "free":
