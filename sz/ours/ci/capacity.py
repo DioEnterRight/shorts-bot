@@ -33,7 +33,7 @@ PLAN_S = (60, 1.47)           # plan job: fixed s + s per film frame (same runs,
 PLANS = 5                     # plan jobs per video [A]: rough, mid, hook, final, fix
 ACCOUNT_SLOT_H = 20 * 24
 HEADROOM = 0.9                # 10 % of the render slots kept for retries
-RENDER_SLOT_H = 8 * 24 * HEADROOM          # the render queue cap (pipeline/github_render.render_cap: 20 - non-render p99 12)
+RENDER_SLOT_H = 8 * 24 * HEADROOM          # the render queue cap (pipeline/github_render.py RENDER_CAP)
 KIT_FARM_H = 98               # the kit farm's slot-hours on 13 Dec (proof/2026-12-14_github1e2/slots_budget.txt); it shares the cap
 
 

@@ -6,16 +6,17 @@ name: Ticker
 # decide). While the cron works it starts nothing.
 # Each run first WAITS on the ticker-wait environment's wait timer (8 min): a job waiting on a timer gets no runner
 # (prompt 1e2, run 49269772212: status "waiting", runner none), so the ticker no longer holds a slot around the clock
-# (it held one of the account's 20 for ~23 runner-h a day). After the timer it runs ~1 min: queues its successor (which
-# waits on the concurrency group, then on the timer), makes one check, and ends. Manual long loop: input minutes.
+# (it held one of the account's 20 for ~23 runner-h a day). After the timer it queues its successor (which waits on the
+# concurrency group, then on the timer), then holds the runner only until the next Post time is handled (--next): Post
+# times are 12 min apart, so ~4 of every 12 min, and Post still starts on its minute (prompt 1e3). Manual loop: input minutes.
 # Stop it: gh workflow disable ticker.yml, then cancel the running + pending Ticker runs.
 on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "How long this ticker checks (0 = one check) before its queued successor takes over"
+        description: "Empty = check until the next Post time is handled; a number = loop that many minutes"
         type: string
-        default: "0"
+        default: ""
   schedule:
     - cron: "41 */6 * * *"   # restarts the chain if it ever broke (only fires while GitHub's cron works)
 
@@ -29,7 +30,7 @@ jobs:
   tick:
     runs-on: ubuntu-latest
     environment: ticker-wait   # wait timer: the job waits here without a runner
-    timeout-minutes: 15
+    timeout-minutes: 20   # --next holds at most one Post interval (12 min)
     permissions:
       contents: read
       actions: write   # gh workflow run (Make, Post, the next ticker)
@@ -49,8 +50,8 @@ jobs:
       - name: Stand in for the cron
         env:
           GH_TOKEN: ${{ github.token }}
-          MINUTES: ${{ inputs.minutes || '0' }}
-        run: python3 tools/ticker.py "$MINUTES"
+          MINUTES: ${{ inputs.minutes }}
+        run: python3 tools/ticker.py "${MINUTES:---next}"
 
       - name: Make sure a next ticker is queued
         if: always()

@@ -1,6 +1,47 @@
 {
- "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
- "purpose": "empty: nothing to render. Last use: 1e2 frame-cache proof, step A run 49541078508, step B run 49560681254 (27 frames reused, 9 drawn; all 27 byte-equal to a fresh uncached draw on the same CPU vendor).",
- "max_parallel": 11,
- "renders": []
+ "_note": "Render ticket of the github backend (.github/workflows/sz-render.yml runs it on a push of this file). renders: label, film, arm (lavapipe | swiftshader | lavapipe-arm64 | swiftshader-arm64 | warp | metal), frames ('all' or '0-89,120'), q (default FULL final), cache (frame cache on), repeat (draw twice in two page loads: determinism), jump ('64-90,109-117': draw these ranges again, each from a fresh page, and compare with the run without a gap), restart_of (label of the uncut run these restarted frames are compared with by check_restarts.py), whole (drawn in one go: a re-run starts over; jump and restart_of imply it), keep (one per ticket: gives way last), target_h (shard length), deadline_min (stop the shard's render after this many minutes of the job). patch (ticket level): test edits [{file, find, replace}] applied to the workspace before the census and in every shard.",
+ "purpose": "1e3 proof, fifth amendment (same renders; a late runner no longer stops a part while slots are free; proof/2026-12-21_github1e3/pass_criteria.md): SwiftShader h1s as three jobs (the uncut run 0-117, which gives way last, and the two mid-film starts; compared offline by check_restarts.py), and the rest of the golden-spike film on lavapipe, FULL final, frame cache on: the frames of run 50855637918 are reused.",
+ "max_parallel": 5,
+ "renders": [
+  {
+   "label": "h1s",
+   "frames": "0-117",
+   "whole": true,
+   "keep": true,
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "single": true,
+   "mask": false,
+   "q": "s=.25&mb=6&mbmax=32&sh=.7&sm=2048"
+  },
+  {
+   "label": "h1sa",
+   "frames": "64-90",
+   "restart_of": "h1s",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "single": true,
+   "mask": false,
+   "q": "s=.25&mb=6&mbmax=32&sh=.7&sm=2048"
+  },
+  {
+   "label": "h1sb",
+   "frames": "109-117",
+   "restart_of": "h1s",
+   "film": "golden-spike",
+   "arm": "swiftshader",
+   "single": true,
+   "mask": false,
+   "q": "s=.25&mb=6&mbmax=32&sh=.7&sm=2048"
+  },
+  {
+   "label": "film",
+   "film": "golden-spike",
+   "arm": "lavapipe",
+   "frames": "all",
+   "q": "s=2&mb=6&mbmax=32&sh=.7",
+   "cache": true,
+   "target_h": 1.0
+  }
+ ]
 }
