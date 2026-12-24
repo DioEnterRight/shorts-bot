@@ -16,3 +16,6 @@
 - walkcheck blank: fixed by the camera path (a slant view along the run); clear, blank, backs pass. No geometry or check changed.
 - Demo: the uneven-ground run now has its earth under it, from the same height function.
 - Doyle paper: Keele copy 403, no post or barb figures found elsewhere: barb length and spacing stay [A].
+
+## r1 (sheet r1/sheet.jpg; spec ok, 5.15 x 3.26 x 0.52, 20116 tri)
+Defects: posts are smooth boxes with a black line down each face (the plank texture's gap) and black rectangles: no timber; arms read as two loose slats, no joint iron; barbs are flat stars with no wire wound round the strand; the twist is so coarse the strand reads as a flat ribbon, and brown like bronze; staples read as black bars; uneven-run earth a smooth orange blob. Far view: wire thin but readable.
