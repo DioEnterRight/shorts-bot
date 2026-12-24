@@ -1,0 +1,43 @@
+{
+ "id": "ghagra",
+ "stage": "mid",
+ "round": 1,
+ "sha": "8a7ec761a4323ad3",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4c90d816c991a0ea",
+  "sight": "3281",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the yellow odhni, wheat face, red bindi, jhumkas, green choli and magenta ghagra with its gold border and mirrors all stay readable. The thick dark outline separates the cream wall, the yellow curtain and the teal and cream floor from her. I found no part lost against the background, and the odhni tail and sash show in the side-on frames.",
+   "2": "Yes. She walks to the lamp on the left box and reaches down for it (strip frames 2-3). She carries it by the bail handle, at the hand's height in the strip, as she crosses the floor (frames 4-6). She lowers it onto the second box (frames 7-10) and lets go, and her hand then comes away and rises free (frames 11-12). I saw no slide or pop. The lamp is not clipped by the body or skirt, and the lamp's foot lands on the box top.",
+   "3": "Yes. The odhni stays on the head and shoulders in every frame, with its tail trailing behind and a sash across the chest. The pleats and hem sway with the stride and the skirt stays attached. The hair parting stays under the odhni."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-3.0 s",
+    "what": "The skirt's dark outline looks faintly see-through over the floor tiles at its right edge, and the leg and boot behind the lamp are partly hidden by it. This is the cast's usual card-style drawing and reads as a normal overlap.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

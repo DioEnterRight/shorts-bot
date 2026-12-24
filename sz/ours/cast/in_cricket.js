@@ -54,7 +54,7 @@ function slungSide(Hd) { const g = Hd.back > .6 ? 0 : clamp((Math.abs(Hd.fx) - .
   sh([[0, -2.24], [.9, -2.24], [.8, -2.45], [0, -2.45]]); c.fillStyle = R.t; c.fill(); c.lineWidth = .035; c.strokeStyle = OUT; c.stroke();
   c.beginPath(); c.moveTo(x - d * .1, -1.95); c.lineTo(x + d * (w + .02), -1.95); c.lineWidth = .17; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .1; c.strokeStyle = '#e9dcc0'; c.stroke(); }); }
 const def = {
-  name: 'cricket_kid', from: 'kid', casual: 1, base: R.b, hairCol: null, brow: R.h, browMin: 1, mouthY: -.5, stride: .6,
+  name: 'cricket_kid', from: 'kid', casual: 1, amp: .6, base: R.b, hairCol: null, brow: R.h, browMin: 1, mouthY: -.5, stride: .6,
   hat: mkHat({ e0: .67, h: .2, r0: .94, r1: .88, dome: .55, col: R.c, colD: R.cd, colL: R.cl, tilt: .06, k: .17 }, capBack),
   hair, hairBack: ears, hairTop: flicks,
   G: { ...G_KID }, bodyW: 1.06, top: .86, flare: 1.02,

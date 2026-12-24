@@ -1,20 +1,20 @@
 // cast/in_hoodie_girl.js (Cons & Coins): HOODIE GIRL, a college girl on a winter morning in Delhi [pack REPORTER: a long braid]. CASUAL.
-// A big mustard yellow hoodie with the hood down on her back, white drawstrings and a front pocket, olive cargo trousers with flap pockets, chunky white sneakers, a thick black
-// braid over her left shoulder (the one strong trait), a steel water bottle clipped at her right hip, small studs. Brown skin.
+// A big mustard yellow hoodie with the hood down on her back, white drawstrings and a front pocket, olive cargo trousers with flap pockets, white laced sneakers with a grey sole, a thick black
+// braid over her left shoulder (the one strong trait; from behind that is the left of the picture), a steel water bottle clipped at her right hip, small studs. Brown skin.
 import { OUT, GOLD, SILV, TONE, inTone, blush, lashes, blob, ears, ribs, area, edge, button, lerp } from './in_kit.js';
 const C = { m: '#e6a519', ml: '#f7c64c', md: '#96650a', mi: '#6d4706', k: '#59663a', kl: '#76854f', kd: '#2c351a', w: '#fbf7ea', h: '#241a1d', hl: '#9a7a84', hd: '#6e565e', t: '#2f8f8a' };
 const HP = Math.PI / 2, PI = Math.PI;
 // a point of the body's own space: lat = towards her left, dep = towards her front (both in body half-widths), v up the torso
 const at = (B, lat, dep, v) => [B.bx(v) + B.W * (lat * B.X(HP) + dep * B.X(0)), v * B.L + B.W * (lat * B.Yb(HP) + dep * B.Yb(0)) * .9];
 const hull = P => { const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const z of q) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], z) <= 0) h.pop(); h.push(z); } h.pop(); return h; }; return half(p).concat(half(p.slice().reverse())); };
-// the hood lying on her back: a soft pouch in the body's space
+// the hood lying flat on her back: a collapsed pouch that starts at the collar, in the body's space
 function hood(c, B, under) {
-  const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j < 14; j++) { const e = -HP + PI * i / 8, a = j / 14 * PI * 2; const low = Math.max(0, -Math.sin(e)); P.push(at(B, (.96 - .12 * low) * Math.cos(e) * Math.sin(a), -.92 + .6 * Math.cos(e) * Math.cos(a), .76 + .2 * Math.sin(e))); }
+  const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j < 14; j++) { const e = -HP + PI * i / 8, a = j / 14 * PI * 2; const low = Math.max(0, -Math.sin(e)); P.push(at(B, (.86 - .12 * low) * Math.cos(e) * Math.sin(a), -.84 + .3 * Math.cos(e) * Math.cos(a), .82 + .17 * Math.sin(e))); }
   const H = hull(P), path = () => { c.beginPath(); H.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
-  const rim = d => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, .72 * u, -1.5 + .24 * u * u, .9 - d * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
+  const rim = d => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - d * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; if (under) c.globalCompositeOperation = 'destination-over';
   if (under) { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); rim(.2); c.lineWidth = .016; c.strokeStyle = C.md; c.stroke(); path(); c.fillStyle = C.m; c.fill(); }   // (behind: the stroke first, then the fill goes under it)
-  else { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); rim(.17); for (let i = 12; i >= 0; i--) { const u = -1 + i / 6, q = at(B, .72 * u, -1.5 + .24 * u * u, .9 - .03 * (1 - u * u)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = C.mi; c.fill(); c.lineWidth = .014; c.strokeStyle = OUT; c.stroke(); rim(.23); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); }
+  else { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); rim(.17); for (let i = 12; i >= 0; i--) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - .03 * (1 - u * u)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = C.mi; c.fill(); c.lineWidth = .014; c.strokeStyle = OUT; c.stroke(); rim(.23); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); }
   c.restore();
 }
 // the braid over her left shoulder: plaits along a line in the body's space, from behind the ear down the front
@@ -74,10 +74,9 @@ const TOP = c => { c.beginPath(); c.moveTo(-1.05, -.3); c.bezierCurveTo(-1.26, .
 const stud = c => { c.beginPath(); c.arc(0, 0, .065, 0, 7); c.lineWidth = .055; c.strokeStyle = OUT; c.stroke(); c.fillStyle = GOLD; c.fill(); };
 const def = {
   name: 'hoodie_girl', from: 'reporter', casual: 1, base: C.m, hairCol: null, brow: C.h, browMin: 1, legCol: '#3f4a28', stride: .72,
-  hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.4, .6, .16, C.h); Hd.side(1, -.4, .6, .2, C.h); } if (Hd.back > .02) backHead(Hd); },
+  hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.4, .6, .11, C.h); Hd.side(1, -.4, .6, .16, C.h); } if (Hd.back > .02) backHead(Hd); },
   hairTop(Hd) {
     if (Hd.back < .6) blob(Hd, TOP, C.h, [[-.32, .98, -.9, .2], [-.2, 1.06, .5, .98], [.3, .9, .96, .22]], C.hl);
-    if (Hd.back < .5) Hd.frame(c => { c.lineCap = 'round'; c.beginPath(); c.moveTo(-.28 + Hd.fx * .3, .92); c.bezierCurveTo(-.5 + Hd.fx * .3, .68, -.36 + Hd.fx * .3, .56, -.56 + Hd.fx * .3, .38); c.lineWidth = .085; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .045; c.strokeStyle = C.h; c.stroke(); });
     ears(Hd, stud, -.4);
     if (Hd.back > .6) for (const sg of [-1, 1]) Hd.frame(c => { c.save(); c.translate(sg * 1.01, -.2); c.beginPath(); c.ellipse(sg * .03, 0, .12, .18, 0, 0, 7); c.fillStyle = TONE.brown.skin; c.fill(); c.lineWidth = .07; c.strokeStyle = OUT; c.stroke(); c.translate(sg * .04, -.2); stud(c); c.restore(); });
   },
@@ -88,7 +87,7 @@ const def = {
   },
   G: { R: .26, TL: .64, BW: .19, th: .35, sh: .35, ua: .3, fa: .29, shW: .15, shDrop: .16, hipW: .08, foot: .092, handL: .125, handW: .086, cuffL: .075, bootK: 1.2 }, bodyW: 1.52, top: .86, flare: 1.04, arm: [.06, .52, -.77], sp: .98,
   face(c, E) { blush(c, TONE.brown, -.33); lashes(c, E); },
-  costume: hoodieCostume, boot: { col: '#f4f1e8', sole: '#c9c2b2', lace: '#c2410c' },
+  costume: hoodieCostume, boot: { col: '#f4f1e8', sole: '#7f8896', lace: '#c2410c' },
   EX: { calm: { open: .7, browA: 1, browY: .02, smile: .5, mw: .14 }, smile: { open: .66, browA: 1, smile: 1, mw: .2 } },
 };
 export const HOODIE_GIRL = inTone(def, TONE.brown, C.ml, .55);

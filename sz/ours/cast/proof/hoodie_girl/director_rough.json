@@ -1,0 +1,135 @@
+{
+ "id": "hoodie_girl",
+ "stage": "rough",
+ "round": 1,
+ "sha": "2d68a123a607625e",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Forehead wedge",
+   "where": "fringe or hair geometry in the 3/4 and side views",
+   "fix": "Thin it and keep it on the hair."
+  },
+  {
+   "kind": "judge",
+   "what": "Hood lump, detached in back 3/4",
+   "where": "hood mesh in cast/in_hoodie_girl.js",
+   "fix": "Anchor it to the collar and keep it within the torso silhouette in every view."
+  },
+  {
+   "kind": "judge",
+   "what": "Shoes read as boots",
+   "where": "shoe model in cast/in_hoodie_girl.js",
+   "fix": "Make them low-top chunky sneakers with a visible thick sole."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
+   "where": "3/4 and side views",
+   "fix": "Draw the fringe as a thin lock that stays on the hair mass. Keep its shape the same across views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+   "where": "all views",
+   "fix": "Give the shoes a low-top silhouette with a thick white sole band and a rounded toe cap, close to the pack's boot height. Keep the laces."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on her back.",
+   "where": "back 3/4 view, side view, 3/4 front, walk frames",
+   "fix": "Attach the hood to the neckline and keep it inside or hugging the back silhouette. Make it a flatter, collapsed cowl that visibly connects to the collar. Do not let it extend sideways beyond the torso outline."
+  }
+ ],
+ "answer": {
+  "film_sha": "d830aaccf18f8c62",
+  "sight": "8332",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly the same cast. The head is round with the same thick ink outline, the limbs are stick limbs, the torso is a glass-gradient capsule, and the face has the same lidded look. Three things differ. (a) Her shoes are tall white cylinder boots with orange X laces and no visible sole. The pack has small low dark boots, and the facts ask for chunky sneakers. (b) The black hair mass and its outline are noticeably heavier than the pack's hair caps. (c) The hand fists with yellow cuffs match the pack's cuffed mitts well enough.",
+   "2": "Front: mustard hoodie, white drawstrings, front pocket, olive trousers, braid over her left shoulder (viewer's right) and bottle at her right hip. This reads clearly. Side: the braid and bottle read, but the hood is a yellow lump behind the shoulder that looks like a bent arm. The same lump shows in the 3/4 front view and in the walk frames. Back: the open hood bowl reads clearly. Cargo flap pockets are only faint lines and are hard to see at phone size. The shoes read as white ankle boots or high-tops, not chunky sneakers.",
+   "3": "Back 3/4 view (4th pose): the hood sticks out to the viewer's left past the torso outline like a separate flap. It looks detached and passes through the body outline. Side and 3/4 views: the hood lump hangs behind the shoulder and is ambiguous. Hair: the fringe is a small lock in front but a heavy black wedge on the forehead in the 3/4 and side views, and it reads as a dark patch on the face. The back-view braid has a small curl at the head that reads like a bun. Nothing else floats or tears.",
+   "4": "Yes. She is an ordinary college girl in modern clothes, with no caricature, no deity look, no lettering, no brand and no emblem. The studs are small. The bored lidded smirk is the pack's own expression.",
+   "5": "The costume stays on the body in all eight frames, and the bottle, braid and hoodie hem hold. The feet land near the ground line in the foreground frames. In the front-walk frames (bottom row) the legs cross and the shoes overlap, so the planting is hard to read. Top frames 1 and 3: the legs are almost straight and the knees show no forward bend. The sole-less boots look like they slide. In top frame 1 the hand with the cuff pokes forward beside the bottle. This is acceptable."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "back 3/4 view, side view, 3/4 front, walk frames",
+    "what": "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on her back.",
+    "fix": "Attach the hood to the neckline and keep it inside or hugging the back silhouette. Make it a flatter, collapsed cowl that visibly connects to the collar. Do not let it extend sideways beyond the torso outline."
+   },
+   {
+    "severity": "blocking",
+    "time": "all views",
+    "what": "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "fix": "Give the shoes a low-top silhouette with a thick white sole band and a rounded toe cap, close to the pack's boot height. Keep the laces."
+   },
+   {
+    "severity": "blocking",
+    "time": "3/4 and side views",
+    "what": "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
+    "fix": "Draw the fringe as a thin lock that stays on the hair mass. Keep its shape the same across views."
+   },
+   {
+    "severity": "note",
+    "time": "walk",
+    "what": "The knees barely bend forward in the side-on walk frames, and the front-walk legs cross.",
+    "fix": "Add a slight forward knee bend on the passing frames."
+   },
+   {
+    "severity": "note",
+    "time": "front",
+    "what": "The cargo flap pockets are very faint, and the orange laces are not in the facts.",
+    "fix": "Optionally darken the flap outlines."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Hood lump, detached in back 3/4",
+    "where": "hood mesh in cast/in_hoodie_girl.js",
+    "fix": "Anchor it to the collar and keep it within the torso silhouette in every view."
+   },
+   {
+    "what": "Shoes read as boots",
+    "where": "shoe model in cast/in_hoodie_girl.js",
+    "fix": "Make them low-top chunky sneakers with a visible thick sole."
+   },
+   {
+    "what": "Forehead wedge",
+    "where": "fringe or hair geometry in the 3/4 and side views",
+    "fix": "Thin it and keep it on the hair."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on her back.",
+    "where": "back 3/4 view, side view, 3/4 front, walk frames",
+    "fix": "Attach the hood to the neckline and keep it inside or hugging the back silhouette. Make it a flatter, collapsed cowl that visibly connects to the collar. Do not let it extend sideways beyond the torso outline."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "where": "all views",
+    "fix": "Give the shoes a low-top silhouette with a thick white sole band and a rounded toe cap, close to the pack's boot height. Keep the laces."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
+    "where": "3/4 and side views",
+    "fix": "Draw the fringe as a thin lock that stays on the hair mass. Keep its shape the same across views."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

@@ -1,49 +1,67 @@
 {
  "id": "cricket_kid",
  "stage": "mid",
- "round": 6,
- "sha": "15c0e10b38b02fbf",
+ "round": 7,
+ "sha": "e4b7c3fc96282b05",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
+   "kind": "judge",
+   "what": "The lamp clips into the crate corner while being set down",
+   "where": "2.9 s, g04, lamp base against the right-hand crate",
+   "fix": "Offset the set-down spot away from the crate, or put the lamp fully on the crate top, so the lamp's base never overlaps the crate's box."
+  },
+  {
    "kind": "judge:blocking",
-   "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
-   "where": "4.0-4.4 s (last strip frame)",
-   "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+   "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
+   "where": "2.9 s (g04)",
+   "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
   }
  ],
  "answer": {
-  "film_sha": "fb49898114451d9f",
-  "sight": "7416",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "b44c5710b34a0c25",
+  "sight": "3877",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes. In the kitchen light the deep-skin face, the back-to-front red cap with its brim behind, the curly hair at the sides, the sky-blue tee with orange side panels and the red thread cuff all read clearly. The red cap and the brown face stay separate from the cream wall and the teal floor. The navy shorts and the bat on the back are small but readable. The bat shows in the side-on strip frames, and the front frame correctly shows only the cloth strap. The strip does not show the white shoes clearly. The shirt carries faint wavy lines, which is minor, and there is no team mark or number.",
-   "2": "Yes. At 0-0.8 s the boy reaches to the lamp's handle on the box. He lifts it by the handle and walks with it hanging below the hand, then sets it on the second box and lets go. The strip shows no slide, pop or pass-through. The lamp rests on the box top at the end. In the last frame the lamp's handle is not clearly under the near hand; the hand hangs by the leg, which is a note only.",
-   "3": "Yes. The cloth loop and strap stay on the torso in every frame, the hair stays in the same place under the cap, and the cap sits on the head with no drift."
+   "1": "Yes. The deep-brown skin reads clearly against the cream wall and the checker floor. The red back-to-front cap, the hair falling out through the strap opening, the sky-blue tee with orange side panels, the chest strap, the red cuff and the navy shorts with a white stripe all stay legible in the kitchen light. The cap is red against yellow curtains and cream wall, so it is not lost. The white shoes sit on cream tiles but keep their dark outline. I saw no part lost against the background.",
+   "2": "Mostly. The take at about 1.1 s is slow and the kid lifts the lamp off the crate by its handle. The carry at 1.7 s hangs straight from the fist and the lamp swings clear of the body. There is no pop or slide, and nothing passes through the body. There is one fault at about 2.9 s (g04). The lamp's base meets the corner of the second crate and the crate's face draws over the lamp's lower right, so the lamp sinks into the crate. By 3.9 s the lamp stands on the crate with the fist still on the handle.",
+   "3": "Yes. The bat on the back stays upright under its cloth loop and the chest strap holds across every turn. The cap stays on and its peak turns with the head. The hair stays in the strap opening. I saw nothing detach."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
    "g03": "ok",
-   "g04": "ok"
+   "g04": "ok",
+   "g05": "ok"
   },
   "findings": [
    {
+    "severity": "blocking",
+    "time": "2.9 s (g04)",
+    "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
+    "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
+   },
+   {
     "severity": "note",
-    "time": "4.0-4.4 s (last strip frame)",
-    "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
-    "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+    "time": "1.1-3.9 s",
+    "what": "The grip is a closed fist with the handle arc ending at its underside. It reads as holding the handle, and the same fist shape is used on every grip. The facts do not source the fist shape.",
+    "fix": "None needed."
    }
   ],
   "fixes": [
    {
+    "what": "The lamp clips into the crate corner while being set down",
+    "where": "2.9 s, g04, lamp base against the right-hand crate",
+    "fix": "Offset the set-down spot away from the crate, or put the lamp fully on the crate top, so the lamp's base never overlaps the crate's box."
+   },
+   {
     "kind": "judge:blocking",
-    "what": "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view.",
-    "where": "4.0-4.4 s (last strip frame)",
-    "fix": "None required. Optionally give the let-go more time so the open hand clearly leaves the handle."
+    "what": "The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down.",
+    "where": "2.9 s (g04)",
+    "fix": "Move the set-down point at least 10 cm clear of the crate corner, or place the lamp on the crate top. Keep the lamp's footprint outside the crate's box for the whole of 2.6-3.2 s."
    }
   ]
  },
@@ -51,7 +69,7 @@
   "mid_strip.jpg",
   "rough_views.jpg"
  ],
- "grips": 5,
+ "grips": 6,
  "history": [
   {
    "round": 1,
@@ -89,6 +107,14 @@
    "verdict": "fix",
    "fixes": [
     "The lamp tilts about 10 degrees while it is lowered onto the box, a little more swing than a held bail gives."
+   ]
+  },
+  {
+   "round": 6,
+   "sha": "15c0e10b38b02fbf",
+   "verdict": "fix",
+   "fixes": [
+    "After the let-go the near hand hangs beside the leg and the lamp's handle is not clearly in view."
    ]
   }
  ]

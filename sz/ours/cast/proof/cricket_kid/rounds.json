@@ -20,6 +20,18 @@
    "judge": "claude",
    "sha": "04456551c75db9d1",
    "director_round": 6
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "e4b7c3fc96282b05",
+   "director_round": 7
   }
  ]
 }

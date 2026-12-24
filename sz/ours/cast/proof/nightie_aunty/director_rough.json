@@ -1,68 +1,120 @@
 {
  "id": "nightie_aunty",
  "stage": "rough",
- "round": 1,
- "sha": "70d42f00e79b0ef0",
+ "round": 2,
+ "sha": "43a9baddccf42622",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "The dupatta is missing in the back three-quarter view",
-   "where": "rough_views figure 4",
-   "fix": "Make the dupatta visible at every yaw, with the drape across the back and over the left shoulder."
+   "what": "No visible grey in the hair",
+   "where": "all views",
+   "fix": "Add grey streaks at the temples and the bun."
+  },
+  {
+   "kind": "judge",
+   "what": "The pencil tip does not turn with the head",
+   "where": "back and 3/4-back views",
+   "fix": "Fix the pencil in the bun's 3D space. From behind the tip points screen-right."
+  },
+  {
+   "kind": "judge",
+   "what": "The dupatta is not anchored on her left shoulder in the back views",
+   "where": "views 4 and 5",
+   "fix": "The tail hangs from the left shoulder (screen-right from behind) and wraps to the front."
   },
   {
    "kind": "judge:blocking",
-   "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
-   "where": "rough_views figure 4 (back three-quarter)",
-   "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+   "what": "The facts name 'black hair with a little grey', and no grey reads in any view. The pale strokes are only highlights.",
+   "where": "all views, hair",
+   "fix": "Add a few clearly grey streaks at the temples and through the bun, visible from the front and the back."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The dupatta anchor jumps. It crosses her left shoulder in front, but the back views show it at the screen-left edge (view 4) and as a centred panel from the nape (view 5).",
+   "where": "rough_views 4-5",
+   "fix": "Anchor the dupatta at her left shoulder in every view. From behind, the tail hangs from the screen-right shoulder and falls down the back, and it wraps across the chest to the front."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The pencil does not turn with the head. The tip points screen-left in the back views, as it does from the front, so it jumps between views.",
+   "where": "rough_views 4-5, rough_side_by_side back view",
+   "fix": "Fix the pencil's angle to the bun in 3D, tip to her right and slightly forward. From behind it then points screen-right. The back and 3/4-back views should show the eraser end toward screen-left."
   }
  ],
  "answer": {
-  "film_sha": "22fe8bb27c69f6b7",
-  "sight": "6061",
+  "film_sha": "49977611a8ac18e5",
+  "sight": "7550",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "She is the same cast as the pack. The head is round with a thick ink outline, the arms are black sticks, the colour areas are flat with a little cel shading, and the hands are mitten fists with a coloured cuff. The shoes are chunky boots. Three small differences: her legs are dark maroon-brown where the pack's legs are black. Her face is a darker skin tone with heavy-lidded eyes and a smirk, which is allowed. Her hair carries white highlight strokes the pack cast doesn't have. None of these is blocking.",
-   "2": "Yes, she reads as the nosy neighbour aunty. The front shows the printed nightie with a dotted yoke, buttons and a pink frilled hem, a green dupatta sash, a bindi, studs, the keys at the waist, and a yellow pencil through a high bun. The side shows the dupatta tail hanging behind. The back shows the dupatta strip down the back and the pencil in the bun. The one weak piece is the grey in the hair, which is hardly there. The hair reads as black with pale highlight lines, so the 'little grey' from the facts is not clear. In the second back view (4th figure of rough_views) the dupatta is missing.",
-   "3": "The pencil is the only piece that crosses the outline. It goes through the bun, which is intended and clean. The bun, hair and earrings stay on the head in all views, and the keys stay at the waist. The jump is in rough_views: figure 4 (back three-quarter) has no dupatta at all, while figure 5 (back) shows it hanging down the back. The dupatta pops in and out between these two back views. In the walk, the dupatta tail swings behind and stays attached.",
-   "4": "Yes. She is an ordinary woman of today in a nightie. There is no caricature, no deity look, no brand, no lettering and no real emblem. The bindi is small and plain.",
-   "5": "Mostly yes. In all eight walk frames the feet land on the ground line with the boots flat, and the costume, dupatta, keys and bun stay on the body. The legs are thin sticks hidden by the long nightie, so the knees show a slight forward bend only in the side-on frames (top row). That matches the pack's stick-limb style, so I count it as fine."
+   "1": "Mostly the same cast. The head is a round circle, the outline weight is the same, the body is a flat-colour cone with a ribbed hem, the limbs are stick limbs, and the cuffed mitten hands and ankle-boot shoes match the pack. Three things differ. (a) Her legs are dark plum-brown, but the pack's legs and her own arms are black. (b) Her hands are brown fists in pink cuffs, where the pack has gloved hands. This is a fair choice for deep skin. (c) The face has heavy half-lidded eyes and a smirk, which is more detailed than the pack's plain dot-and-line faces. It still reads as the same cast.",
+   "2": "She reads at once as the neighbour aunty from the front and side: nightie with a yoke and floral print, frilled hem, bindi, gold studs, and a bun with a yellow pencil. The pencil is the strong trait and reads clearly. The keys at the waist are small but visible from the front, 3/4 and walk views. The back view lacks the pencil's correct direction and the dupatta anchor (see findings). 'A little grey' in the hair is not visible. The pale strokes read only as the same highlight strokes the pack hair has. The shoes are drawn as the pack's ankle boots, not slip-ons. This is pack convention, so it is fine.",
+   "3": "Two things jump between views. (a) The pencil tip points screen-left in all five views, front, 3/4, side and both back views, so it does not turn with the head. From behind the tip should point screen-right. It reads as a flat card stuck on the head. (b) The dupatta goes over her left shoulder in the front view as a diagonal sash. In the back views it is not anchored there. View 4 has it on the screen-left edge, and view 5 has it as a centred panel hanging from the nape. From behind, her left shoulder is screen-right. Nothing else tears or crosses the outline.",
+   "4": "Yes. She is an ordinary woman in a home nightie with a dupatta. There is no caricature, deity look, brand, lettering or real emblem. The bindi and studs are everyday.",
+   "5": "Walk (8 frames, top row 1-4 side, bottom row 5-8 front). The feet are planted and swing, the lifted leg's knee bends forward in top frames 2 and 4, and the ankles cross cleanly in bottom frame 7. In top frame 1 the sash end and keys stay on the body. The costume stays on the body in all eight frames. The forward hand cuff in top frames 1 and 3 sits slightly apart from its arm line, but it reads as a swing and is not blocking."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "rough_views figure 4 (back three-quarter)",
-    "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
-    "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+    "time": "rough_views 4-5, rough_side_by_side back view",
+    "what": "The pencil does not turn with the head. The tip points screen-left in the back views, as it does from the front, so it jumps between views.",
+    "fix": "Fix the pencil's angle to the bun in 3D, tip to her right and slightly forward. From behind it then points screen-right. The back and 3/4-back views should show the eraser end toward screen-left."
+   },
+   {
+    "severity": "blocking",
+    "time": "rough_views 4-5",
+    "what": "The dupatta anchor jumps. It crosses her left shoulder in front, but the back views show it at the screen-left edge (view 4) and as a centred panel from the nape (view 5).",
+    "fix": "Anchor the dupatta at her left shoulder in every view. From behind, the tail hangs from the screen-right shoulder and falls down the back, and it wraps across the chest to the front."
+   },
+   {
+    "severity": "blocking",
+    "time": "all views, hair",
+    "what": "The facts name 'black hair with a little grey', and no grey reads in any view. The pale strokes are only highlights.",
+    "fix": "Add a few clearly grey streaks at the temples and through the bun, visible from the front and the back."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The facts say black hair with a little grey. The hair reads as pure black with pale highlight strokes. The grey is only a guess from those strokes.",
-    "fix": "Optional: add a few clear grey strands at the temple or hairline, so the 'little grey' reads."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The legs are dark maroon, where the pack's legs are black.",
-    "fix": "Optional: use the pack's black stick legs to match the house cast."
+    "time": "rough_side_by_side",
+    "what": "The legs are plum-brown, but the pack's legs and her arms are black. The shoes are ankle boots where the facts say slip-ons, which is pack convention.",
+    "fix": "Optional: make the legs the pack's black, or keep the dark skin-tone legs on purpose."
    }
   ],
   "fixes": [
    {
-    "what": "The dupatta is missing in the back three-quarter view",
-    "where": "rough_views figure 4",
-    "fix": "Make the dupatta visible at every yaw, with the drape across the back and over the left shoulder."
+    "what": "The pencil tip does not turn with the head",
+    "where": "back and 3/4-back views",
+    "fix": "Fix the pencil in the bun's 3D space. From behind the tip points screen-right."
+   },
+   {
+    "what": "The dupatta is not anchored on her left shoulder in the back views",
+    "where": "views 4 and 5",
+    "fix": "The tail hangs from the left shoulder (screen-right from behind) and wraps to the front."
+   },
+   {
+    "what": "No visible grey in the hair",
+    "where": "all views",
+    "fix": "Add grey streaks at the temples and the bun."
    },
    {
     "kind": "judge:blocking",
-    "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
-    "where": "rough_views figure 4 (back three-quarter)",
-    "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+    "what": "The pencil does not turn with the head. The tip points screen-left in the back views, as it does from the front, so it jumps between views.",
+    "where": "rough_views 4-5, rough_side_by_side back view",
+    "fix": "Fix the pencil's angle to the bun in 3D, tip to her right and slightly forward. From behind it then points screen-right. The back and 3/4-back views should show the eraser end toward screen-left."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The dupatta anchor jumps. It crosses her left shoulder in front, but the back views show it at the screen-left edge (view 4) and as a centred panel from the nape (view 5).",
+    "where": "rough_views 4-5",
+    "fix": "Anchor the dupatta at her left shoulder in every view. From behind, the tail hangs from the screen-right shoulder and falls down the back, and it wraps across the chest to the front."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The facts name 'black hair with a little grey', and no grey reads in any view. The pale strokes are only highlights.",
+    "where": "all views, hair",
+    "fix": "Add a few clearly grey streaks at the temples and through the bun, visible from the front and the back."
    }
   ]
  },
@@ -73,5 +125,15 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "70d42f00e79b0ef0",
+   "verdict": "fix",
+   "fixes": [
+    "The dupatta is missing in the back three-quarter view",
+    "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views."
+   ]
+  }
+ ]
 }

@@ -1,0 +1,18 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on her back.",
+    "finding: The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "finding: The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "2d68a123a607625e",
+   "director_round": 1
+  }
+ ]
+}

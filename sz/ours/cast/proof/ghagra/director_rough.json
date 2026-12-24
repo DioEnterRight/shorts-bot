@@ -1,99 +1,39 @@
 {
  "id": "ghagra",
  "stage": "rough",
- "round": 1,
- "sha": "3b94f638b42797a1",
- "verdict": "fix",
+ "round": 2,
+ "sha": "bd6d46ca6397838e",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Back view reads as a hooded cape",
-   "where": "back views",
-   "fix": "Narrow or split the odhni drape so the choli and black hair show, and stop the tail above the hem."
-  },
-  {
-   "kind": "judge",
-   "what": "Magenta skirt layer outside the outline",
-   "where": "walk side view, frames 2-4, back hip",
-   "fix": "Clip the swing layer to the outlined skirt shape, or outline it."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The odhni covers the whole back as one yellow slab from the head to the skirt. It reads as a hooded cape. The choli, hair and a flowing-behind drape are not readable, and the facts name black hair and a choli.",
-   "where": "back view (views strip, views 4 and 5)",
-   "fix": "Narrow the odhni at the back, or open it so the green choli and some black hair show at the shoulders. Let the odhni fall as a distinct tail that stops above the hem."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A flat magenta shape pokes out past the skirt outline at the back hip with no ink line. It reads as a tear or a leaking layer of the skirt.",
-   "where": "walk strip, side-view frames 2, 3, 4 (top row)",
-   "fix": "Clip the swinging back-hem or pleat layer to the outlined skirt silhouette, or give it the same thick outline."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "c4af8cca8ae4c8c3",
-  "sight": "5502",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "78ee7c7efb4f5625",
+  "sight": "2586",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "She mostly matches the pack. She has the same round head, thick ink outline, thin black stick limbs, flat colour fills with light shading, mitten fists with a coloured cuff (gold here, blue, red or purple in the pack), and short boots. Three differences: (a) The odhni hood is much larger than any pack head or hair shape. It makes a head-plus-hood silhouette about 1.4 times the head width, so she reads as a hooded figure. (b) Her skirt is wider and flares more than the pack's A-line dresses, which suits a ghagra. (c) Her skin is wheat, as the facts say, where the pack faces are white.",
-   "2": "From the front and 3/4 she reads as a woman in a ghagra and odhni. The magenta flared skirt has a gold border and mirror dots, the choli is green, the odhni covers her head and crosses her chest as a gold-edged sash, and she has jhumkas and a red bindi. From the side the draped odhni tail and the flared skirt read well. From the back she is unclear: a yellow slab covers the whole back from head to the skirt and looks like a hooded cape. The green choli, the hair and the flowing-behind drape cannot be told apart. In the straight front view her black middle-parted hair is not visible, because the odhni and a red band cover the hairline. Hair shows only in the 3/4 and side views. Bangles are not clearly drawn. The gold cuffs at the wrists could be read as bangles, but they look like glove cuffs.",
-   "3": "In the walk strip, side-view frames 2, 3 and 4 show a flat magenta sliver sticking out beyond the outline at the back of the skirt, around the right hip. It has no ink outline, so it reads as a torn or leaking skirt layer. In walk frame 1 the odhni tail reaches past the hem outline on the left and overlaps the hem. In the side view the odhni front drape hangs away from the body and the arm line crosses over it. This reads as acceptable layering. The front, back and 3/4 views are stable, with no seam jumps. The odhni hood stays attached to the head in every view.",
-   "4": "Yes. She is an ordinary woman in everyday festive dress. There is no caricature, no deity look, no brand, no lettering and no real emblem. The small round bindi and the jhumkas are cultural dress details, drawn respectfully.",
-   "5": "Feet are planted in both walk rows and the boots sit on the ground line. In the side-view row the legs cross and the lifted foot swings with a slight knee bend. The costume stays on the body in all eight phases, with the skirt swinging and the odhni following. One fault: the magenta skirt sliver outside the outline in side-row frames 2-4. The pack's sticks do not show strongly forward knees either, so the knees match the house style."
+   "1": "Yes, she belongs to the cast. She has the same round head, the same heavy-lidded face with blush, the same thick dark outline and the same stick arms and legs. Her mitten hands with a cuff and her boots match the pack. The flat colour areas with a soft gradient and the grounded shadow also match. The only differences are the character's own features: the large odhni hood makes head plus odhni about 1.5x wider than a pack head, the skirt is a wide bell, and the boots and cuffs are gold. These read as costume, not as a different style.",
+   "2": "Yes, she reads at once as a woman in a ghagra and odhni. Front: the yellow odhni over the head and across the chest as a diagonal sash, the green choli, the magenta skirt with gold border and white mirror dots, the bindi, the jhumkas and the gold bangle cuffs. Side: the odhni tail hangs behind the arm with a red-gold end, and the hem and mirrors are clear. Back: the odhni covers the hair as the facts say, and the green choli shows only at the shoulders, so the back reads as odhni plus skirt. The middle parting is not visible from the front because the odhni covers it. Black hair shows only at the 3/4 and side temples. This is a note, not a fault.",
+   "3": "Nothing floats or tears in any view. The odhni hood, the chest sash and the back tail stay attached to the shoulders and head. The outline closes around the hood in all five views. The skirt hem scallop and the border are consistent between views. The side view's odhni tail ends in a red-gold hem that sits slightly outside the skirt silhouette, which looks like a natural drape. I saw no seam jump or hair poke-through.",
+   "4": "Yes, it is respectful. She is an ordinary woman of today in everyday Rajasthani/Gujarati dress. There is no caricature, no deity look, no lettering, no brand and no real emblem. Her skin is a natural wheat tone and her expression is calm and friendly. The mirror dots are generic decoration.",
+   "5": "Yes. In all eight walk frames the boots sit on the ground line and the shadow is steady. The back leg lifts and swings in the profile frames, and the arms swing opposite to the legs. The skirt hides most of the thighs, so the knee direction is hard to read, but I saw no backward-bending knee. The odhni, the sash and the skirt stay on the body in all eight frames. The odhni tail and the hem sway a little, and nothing detaches."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "walk strip, side-view frames 2, 3, 4 (top row)",
-    "what": "A flat magenta shape pokes out past the skirt outline at the back hip with no ink line. It reads as a tear or a leaking layer of the skirt.",
-    "fix": "Clip the swinging back-hem or pleat layer to the outlined skirt silhouette, or give it the same thick outline."
-   },
-   {
-    "severity": "blocking",
-    "time": "back view (views strip, views 4 and 5)",
-    "what": "The odhni covers the whole back as one yellow slab from the head to the skirt. It reads as a hooded cape. The choli, hair and a flowing-behind drape are not readable, and the facts name black hair and a choli.",
-    "fix": "Narrow the odhni at the back, or open it so the green choli and some black hair show at the shoulders. Let the odhni fall as a distinct tail that stops above the hem."
+    "severity": "note",
+    "time": "views / front",
+    "what": "The middle hair parting from the facts cannot be seen from the front because the odhni covers it. Hair shows only on the temples in 3/4 and side views.",
+    "fix": "None needed. Optionally show a thin black hairline under the red band in the front view."
    },
    {
     "severity": "note",
-    "time": "front view",
-    "what": "Her black middle-parted hair is hidden in the straight front view. It shows only in the 3/4 and side views. A small gold ornament also hangs on the skirt at her left hip with no clear meaning.",
-    "fix": "Optionally show a touch of the black parted hair under the red band. Drop the ornament or make it read as a key or pouch."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The odhni hood is larger than the pack heads. The wrist bangles read as glove cuffs.",
-    "fix": "Taste: slim the hood slightly. Split the gold cuff into 2-3 thin bangle rings if wanted."
+    "time": "walk",
+    "what": "The skirt hides the knees, so the forward knee bend is only weakly readable in the walk frames.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "what": "Magenta skirt layer outside the outline",
-    "where": "walk side view, frames 2-4, back hip",
-    "fix": "Clip the swing layer to the outlined skirt shape, or outline it."
-   },
-   {
-    "what": "Back view reads as a hooded cape",
-    "where": "back views",
-    "fix": "Narrow or split the odhni drape so the choli and black hair show, and stop the tail above the hem."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A flat magenta shape pokes out past the skirt outline at the back hip with no ink line. It reads as a tear or a leaking layer of the skirt.",
-    "where": "walk strip, side-view frames 2, 3, 4 (top row)",
-    "fix": "Clip the swinging back-hem or pleat layer to the outlined skirt silhouette, or give it the same thick outline."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The odhni covers the whole back as one yellow slab from the head to the skirt. It reads as a hooded cape. The choli, hair and a flowing-behind drape are not readable, and the facts name black hair and a choli.",
-    "where": "back view (views strip, views 4 and 5)",
-    "fix": "Narrow the odhni at the back, or open it so the green choli and some black hair show at the shoulders. Let the odhni fall as a distinct tail that stops above the hem."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -102,5 +42,17 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "3b94f638b42797a1",
+   "verdict": "fix",
+   "fixes": [
+    "Back view reads as a hooded cape",
+    "Magenta skirt layer outside the outline",
+    "The odhni covers the whole back as one yellow slab from the head to the skirt. It reads as a hooded cape. The choli, hair and a flowing-behind drape are not readable, and the facts name black hair and",
+    "A flat magenta shape pokes out past the skirt outline at the back hip with no ink line. It reads as a tear or a leaking layer of the skirt."
+   ]
+  }
+ ]
 }

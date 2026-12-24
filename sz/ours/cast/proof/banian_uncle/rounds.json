@@ -1,0 +1,17 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: In the side walk the towel renders as a solid black slab behind the shoulder, with no green fill. It reads as a render fault.",
+    "finding: The towel is on the viewer's right, which is his right shoulder. In the front, 3/4 and back-3/4 views it is on his left. The towel jumps shoulder between views."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "ef590942df6b6668",
+   "director_round": 1
+  }
+ ]
+}

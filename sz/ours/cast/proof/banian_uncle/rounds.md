@@ -5,3 +5,5 @@ Cheap turnaround stills first: 1. Back of the head a flat grey disc (rig's hairC
 
 Full sheets, round 1 (lint 10 rows ok): 1. The towel, his one strong trait, was on the far shoulder in the side view and the walk: not visible. Moved to his right shoulder; its hanging
 ends are painted on the vest (arms pass in front), only the fold over the shoulder is drawn over the head's layer.
+
+24 December, judge r1: in the side walk the towel was a black slab (outline without cloth), and one back view showed both its ends: an end on the far side of him is not drawn, only the fold over the shoulder.

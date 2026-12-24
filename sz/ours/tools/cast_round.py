@@ -115,14 +115,15 @@ def prop_module(prop: str) -> Path:
 
 
 def sources(module: Path) -> list[Path]:
-    """A prop's own file and every file of ours it imports by a relative path: a thin wrapper must go stale when what it wraps changes."""
+    """A prop's own file and every file of ours it imports by a relative path: a thin wrapper must go stale when what it wraps changes.
+    Only what the prop is built from: a demo's `await import(...)` of the whole cast is not (the holder's costume has its own place in hand_sha)."""
     found, todo = [], [module.resolve()]
     while todo:
         f = todo.pop(0)
         if f in found or not f.is_file() or not f.is_relative_to(cast_lib.OURS.resolve()):
             continue
         found.append(f)
-        todo += [(f.parent / m).resolve() for m in re.findall(r"""(?:\bfrom|\bimport\s*\()\s*['"](\.[^'"]+)['"]""", f.read_text(encoding="utf-8"))]
+        todo += [(f.parent / m).resolve() for m in re.findall(r"""\bfrom\s*['"](\.[^'"]+)['"]""", f.read_text(encoding="utf-8"))]
     return found
 
 

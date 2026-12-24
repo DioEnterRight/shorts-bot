@@ -28,3 +28,6 @@ What I saw on the sheets and what I changed:
   worked out over the whole drive (tests/bat_fixture/elbows.mjs).
 - Fixture r1: light from behind and a blue wall: the boy was in his own shade. Sun in front, lime wash. At the contact the bowed head hid his eyes: he looks a little over the ball.
 - Check r1: stagecheck failed once, hand-snap of the left hand at 1.80 s (it left the walk from a rest pose instead of from where it was). Fixed. The one-hand carry bent the wrist 61 of 62 degrees: the arm hangs longer now.
+
+24 December, new fixture. Rough r5 fix: the lock in the cap's opening read as a printed letter: the opening is full of hair now, five strands fall out of it (r6 pass). Mid fix: the lamp's base cut the
+crate's edge while he carried it over. Measured for the whole cast (palm over the crate top, walking): 10-22 mm, he had 7 mm: the rig's bob is in metres, too big for his short legs. His def says `amp: .6` now: 15 mm.
