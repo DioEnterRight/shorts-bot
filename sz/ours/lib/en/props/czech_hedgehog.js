@@ -14,7 +14,7 @@ import * as M from '../kit/mat.js';
 const { THREE, G } = M;
 const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 
-const LEG = .14, T = .013, FOOT = .2, FOOT_T = .016, HOLE = .02, GT = .012;
+const LEG = .14, T = .013, FOOT = .2, FOOT_T = .012, HOLE = .02, GT = .008;
 const FINISH = { weathered: ['#43464a', '#6b3f28', .45], paint: ['#4a5148', '#5a4a38', .15], rust: ['#6e3e24', '#3d2a22', .5] };
 
 const steel = finish => M.memo('hedgehog_' + finish, () => {

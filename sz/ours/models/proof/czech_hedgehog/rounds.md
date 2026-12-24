@@ -8,3 +8,7 @@
 - [A]: foot and gusset sizes, rivet/bolt count and layout, notch shape, colour and rust. Overall box follows from the arms (no source gives it).
 - Moves: nothing (one riveted and bolted piece).
 - Closest pack module: none is an obstacle; compare by finish with props/war_kit.js. model_lib.py beside not run (no entry for new ids).
+
+## Before r1 (24 December)
+- target_m no longer taken from the build. Neither Wikipedia page gives an overall height (cs re-read). Computed apart from the module: arm ends at +-0.9 on three right axes, (1,1,1) turned up, section 140x13, feet 200x200x12 [A] -> box 1.596 x 1.284 x 1.596 m (end heels 1.8/sqrt(3) = 1.039 m apart in height).
+- Weight check: L140x140x13 about 27.5 kg/m x 5.4 m = 148 kg; six feet 23 kg; three gussets 27 kg; sum 198 kg = sourced weight. So feet went from 16 to 12 mm and gussets from 12 to 8 mm.
