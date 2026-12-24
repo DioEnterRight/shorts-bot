@@ -19,3 +19,8 @@
 
 ## r1 (sheet r1/sheet.jpg; spec ok, 5.15 x 3.26 x 0.52, 20116 tri)
 Defects: posts are smooth boxes with a black line down each face (the plank texture's gap) and black rectangles: no timber; arms read as two loose slats, no joint iron; barbs are flat stars with no wire wound round the strand; the twist is so coarse the strand reads as a flat ribbon, and brown like bronze; staples read as black bars; uneven-run earth a smooth orange blob. Far view: wire thin but readable.
+
+## r2 (sheet r2/sheet.jpg; spec ok, 5.16 x 3.26 x 0.53, 63452 tri) - last picture round
+Ray checks after it: walkcheck pass (1 of 5535 rays meets a barb's back); opencheck fails only declared and sections.
+Better than r1: round hewn posts with colour, grey twisted wire with rust, a strap at each arm.
+Still below the pack: the timber grain is smeared into long blurred streaks with black blobs, no real cracks, knots or end grain; barbs are small flat spikes and the wound turn hardly reads; straps are plain boxes; arm joint and post foot have no detail (no earth collar, no splinters); the uneven-run earth is a smooth sand hill; in the far view the barbs vanish. Not at the pack's level.

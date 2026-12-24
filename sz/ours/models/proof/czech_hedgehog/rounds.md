@@ -15,3 +15,7 @@
 
 ## r1 (sheet r1/sheet.jpg; spec ok, 1.60 x 1.29 x 1.60, 5202 tri)
 Good: bolted gussets, feet, notches read well. Defects: the angles are sharp slabs (no rolled root fillet or rounded toes); rust is big bright orange blotches like camouflage paint; no rivet head in any close view; weld bead too small to see.
+
+## After r1 (changed, never rendered)
+Rolled angle section, finer rust, larger rivet heads and weld bead are in the module; no picture of them (round 2 was stopped on the owner's decision to change how surfaces are made). Ray checks on this build: walkcheck pass; opencheck fails only declared and sections; probe 1.60 x 1.29 x 1.60, 6348 tri.
+Below the pack as last seen (r1): flat painted-looking rust, no rivet or weld detail visible, thin and plain at a distance.

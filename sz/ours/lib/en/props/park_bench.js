@@ -22,9 +22,9 @@ const LOOKS = { green: { iron: '#1f3a2c', wood: ['#2e5540', .9] }, wood: { iron:
 
 export function build(ctx, { colour = 'green', length = 2, seed = 1, parent } = {}) {
   const look = LOOKS[colour] || LOOKS.green, group = new THREE.Group(); group.name = 'park bench'; if (parent) parent.add(group);
-  const iron = M.paint(look.iron, { rough: .42, coat: .35, coatRough: .2, env: 1.1, deep: .9 }), oak = M.wood({ col: look.wood[0], boards: 1, seed: seed + 3, worn: .12, gap: 0, n: 512, tile: 1.6 });
+  const iron = M.paint(look.iron, { rough: .42, coat: .35, coatRough: .2, env: 1.1, deep: .9 }), oak = M.wood({ col: look.wood[0], boards: 1, seed: seed + 3, worn: .12, gap: .004, n: 512, tile: 1.6 });
   const head = M.steel(.45), painted = colour !== 'wood';
-  const paintWood = painted ? M.wood({ col: '#8a6a45', boards: 1, seed: seed + 3, painted: look.wood[1], paintCol: look.wood[0], worn: .15, gap: 0, n: 512, tile: 1.6 }) : oak;
+  const paintWood = painted ? M.wood({ col: '#8a6a45', boards: 1, seed: seed + 3, painted: look.wood[1], paintCol: look.wood[0], worn: .15, gap: .004, n: 512, tile: 1.6 }) : oak;
   const add = (geos, mat, name) => { const m = new THREE.Mesh(Array.isArray(geos) ? G.merge(geos) : geos, mat); m.name = name; m.castShadow = true; m.receiveShadow = true; group.add(m); return m; };
 
   // ── the cast-iron sides. Drawn in (z, y): a ribbon along a curve, with its width given at each point, cast `IRON` thick with rounded edges ──
