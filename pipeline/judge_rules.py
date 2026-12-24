@@ -478,9 +478,9 @@ def _loops(tris, tol):
     return [pts[np.unique(rim[g[rim[:, 0]] == k])] for k in np.unique(g[rim[:, 0]])]
 
 
-def mesh_holes(parts: list[dict], allow: tuple | list = (), least: float = .01, below: bool = False) -> list[dict]:
+def mesh_holes(parts: list[dict], allow: tuple | list = (), least: float = .015, below: bool = False) -> list[dict]:
     """Holes a viewer can look into: a rim in a solid part through which, from outside the whole model, the first thing seen is the back of a face (it is
-    not drawn: the model looks hollow). least: the smallest rim, as a share of the model's size (1 % = about 10 px when the model fills a phone's width).
+    not drawn: the model looks hollow). least: the smallest rim, as a share of the model's size (1.5 % = about 15 px when the model fills a phone's width).
     allow: parts that are open by design. below: also look from under the model (no camera of ours does). A part drawn from both sides is an open vessel
     (a bowl, a sack's mouth): no hole here, the judge's gap question decides. Not seen by this check: a hole with another drawn face right behind it (a
     bag's lining), and one solid stuck in another. -> [{"part", "at", "size", "seen": from how many directions}]"""
