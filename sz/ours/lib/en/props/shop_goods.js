@@ -22,7 +22,10 @@ const { THREE, G } = M, PI = Math.PI, RAD = PI / 180;
 export const SIZES = { s: [.034, .088], m: [.041, .115], l: [.052, .122], xl: [.078, .178] };
 const CANDY = { red: ['#c32030', '#e8dcd0', '#d8453a'], green: ['#3f8f3c', '#e8e0c8', '#7fb04a'], yellow: ['#e2b23a', '#f2ead2', '#d98a2c'], mixed: ['#c32030', '#e2b23a', '#3f8f3c', '#e8dcd0', '#d2642c', '#2f6a9a'] };
 
-export async function goods(ctx) {
+const KITS = new WeakMap();
+// one kit per page: every module that asks gets the same makers, sheets and shapes
+export function goods(ctx) { if (!KITS.has(ctx)) KITS.set(ctx, make(ctx)); return KITS.get(ctx); }
+async function make(ctx) {
   await Promise.all([Lt.ready(), fonts()]); const S = await surfaces(ctx), geoCache = new Map();
   // ── surfaces: the aged ones by name, and copies of them that carry our own pictures (they keep their wear and grime) ──
   const own = (base, o = {}, picture = null) => { const m = base.clone(); if (picture) { m.map = picture; m.color.set('#ffffff'); m.aged?.U.uAgMap.value.set(1, 1, 1); } for (const [k, v] of Object.entries(o)) if (k === 'color') m.color.set(v); else if (k === 'age') for (const [q, w] of Object.entries(v)) m.aged?.U[q].value.set(...[].concat(w)); else m[k] = v; m.needsUpdate = true; return m; };
@@ -148,9 +151,11 @@ export async function build(ctx, { part = 'counter', parent = null } = {}) {
   }
   return api;
 }
+// ?m=props/shop_goods the counter (what the checks read); &part=all every view: t = 0, 1 counter · 2 stock room · 3 shelves · 4 pavement; &part=stock … one place
 export async function demo(ctx) {
-  const { stage } = await import('../lib/stage.js'), only = ctx.Q?.get?.('only'), X = 1.15;
-  const list = [['counter', 'counter', [{ pos: [-.3, .5, 1.5], look: [.02, .15, -.03], fov: 39 }, { pos: [X + .28, .55, 1.4], look: [X + .01, .13, -.02], fov: 39 }]], ['stock', 'floor', [{ pos: [.55, 1.5, 3.7], look: [-.05, 1.0, -.3], fov: 45 }]], ['shelves', 'floor', [{ pos: [-.75, 1.45, 2.5], look: [.02, 1.15, 0], fov: 46 }]], ['street', 'street', [{ pos: [.35, 1.05, 3.3], look: [0, .42, -.1], fov: 40 }]]].filter(q => !only || q[0] === only), P = [];
+  const { stage } = await import('../lib/stage.js'), only = ctx.Q?.get?.('part') || 'counter', X = 1.15;
+  const list = [['counter', 'counter', [{ pos: [-.3, .5, 1.5], look: [.02, .15, -.03], fov: 39 }, { pos: [X + .28, .55, 1.4], look: [X + .01, .13, -.02], fov: 39 }]], ['stock', 'floor', [{ pos: [.55, 1.5, 3.7], look: [-.05, 1.0, -.3], fov: 45 }]], ['shelves', 'floor', [{ pos: [-.75, 1.45, 2.5], look: [.02, 1.15, 0], fov: 46 }]], ['street', 'street', [{ pos: [.35, 1.05, 3.3], look: [0, .42, -.1], fov: 40 }]]]
+    .filter(q => only === 'all' || q[0] === only), P = [];
   for (const [part, kind, views] of list) { const A = await build(ctx, { part, parent: ctx.scene }), Q = await stage(ctx, A, { kind, views }); Q.show(false); views.forEach((_, i) => P.push([Q, i])); }
   return { dur: P.length, views: list.flatMap(q => q[2]), model: P[0][0].model, api: P[0][0].api, update(t) { const [Q, i] = P[Math.max(0, Math.min(P.length - 1, Math.floor(t + 1e-6)))]; Q.update(i); } };
 }
