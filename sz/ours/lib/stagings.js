@@ -84,7 +84,7 @@ async function climb(ctx, W, P, sc) {
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
   const empty = drum('#5b8cab', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
-  const nrm = V(-.5, 0, -.87).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
+  const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
   for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s), foot.clone().addScaledVector(lat, .22 * s).setY((n + 3.4) * sp), .021);
@@ -239,7 +239,7 @@ async function chain(ctx, W, P, sc) {
   for (const [o, p, y] of [[table('counter', hT), pT, 0], [table('kitchen table', hP), pP, 0], [tin(), pT, hT], [teapot(), pP, hP]]) { o.position.copy(wp(V(p.x, y, p.z))); o.rotation.y = -W.yaw; ctx.scene.add(o); }
   bag.userData.szGrip = 'handle'; ctx.scene.add(bag); ctx.scene.updateMatrixWorld(true);
   const T1 = 2.35, T2 = 4.0, fist = p => ({ grip: p, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }), open = p => ({ ...fist(p), kind: 'open', palmB: [0, -1, .3] }), carry = k => A.hold({ side: k, at: [.38, .12, -.24] }).hands[k].mix[1];
-  const yAt = yawTo(V(), W.dir(-1, 0, .25)), yCt = yawTo(V(), W.dir(-1, 0, -.35)), yAB = yawTo(A0, B0), yBA = yawTo(B0, A0), yBC = yawTo(V(), W.dir(e.x - .55, 0, e.z)), yCB = yawTo(C0, B0), yCP = yawTo(C0, wp(pP)), cam = W.at(-4.5, 1.5, 0);
+  const yAt = yawTo(V(), W.dir(-1, 0, .25)), yCt = yawTo(V(), W.dir(-1, 0, -.35)), yAB = yawTo(A0, B0), yBA = turn(yawTo(B0, A0), yAt, .24), yBC = yawTo(V(), W.dir(e.x - .55, 0, e.z)), yCB = turn(yawTo(C0, B0), yCt, .2), yCP = yawTo(C0, wp(pP)), cam = W.at(-4.5, 1.5, 0);
   const sA = ST.camSide(A0, yAB, cam), sB = ST.camSide(B0, yBA, cam), sC = ST.camSide(C0, yCB, cam), READY = k => ({ ...A.hold({ side: k, at: [.2, .24, -.22] }).hands[k].mix[1], kind: 'open', palmB: [0, -.3, -1] });
   bag.scale.setScalar(1.35); const inTin = wp(V(pT.x, hT + .385, pT.z)), overTin = wp(V(pT.x, hT + .6, pT.z)), overPot = wp(V(pP.x, hP + .54, pP.z)), inPot = wp(V(pP.x, hP + .44, pP.z));
   // the giver's and the taker's hands of one pass, times from the moment it changes hands (the numbers of lib/handover.js, along this chain)
