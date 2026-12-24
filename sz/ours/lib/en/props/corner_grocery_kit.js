@@ -6,9 +6,11 @@
 //   K.open({ name, kind, motion, limits, axis, … })            its entry in api.opens (part = name, source 'A', set filled in)
 //   K.sign(name, w, h, x, y, z, draw(c, w, h), ry?)            a painted board in a double gilt moulding; listed in drawn
 //   K.goods() → { mat, cell(geo, i), n: 16 }                   one sheet of sixteen invented labels, for tins (0..7) and packets (8..15)
+//   await K.stock()                 the makers of shop_goods.js (tins, jars, crates, shelf_row …), one set for the whole shop
 //   K.surfaces                      the materials by name (lib/aged.js); K.surfaces.paint(hex, { wear, gloss }) …
 //   K.sections, K.fixed, K.drawn    arrays / maps to add to;  K.lamp(light, intensity)  and  K.glow(mat, dark, lit)   follow set({ lights })
 //   K.place(name, api, [x, y, z], ry, { rename })              another model of ours (cash_register …) standing in the shop: its opens come along, turned into the shop's frame
+//   K.text(c, words, x, y, px, colour, max width)              a line in 'Grocery Slab' (corner_grocery_font.js; 'Grocery Chalk' is the hand of the blackboard), centred on a canvas
 //   shapes: K.block(w, h, d, bevel) a box whose edges catch the light, round 0;  K.span(x0, x1, y0, y1, z0, z1, bevel);  K.cyl(r, h, x, y, z, seg, r2);  K.moulding(w, h, [[in, out], …]) a mitred frame round 0 in XY
 // WHO BUILDS WHAT (metres of corner_grocery_dims.js):
 //   front: the brick skins (sides X + .08 .. X + .2, rear -D .. -D + .12), the whole front wall with both its faces (z -.2 .. 0), windows, front door, the window benches with their show of goods
@@ -20,6 +22,8 @@ import * as M from '../kit/mat.js';
 import * as Lt from '../kit/letter.js';
 import { surfaces } from '../lib/aged.js';
 import { DIM } from './corner_grocery_dims.js';
+import { goods as makers } from './shop_goods.js';
+import { fonts } from './corner_grocery_font.js';
 const { THREE, G } = M;
 const PI = Math.PI;
 // holes [x0, x1, y0, y1]; the counter runs along z, the clerk stands on its -X side
@@ -55,7 +59,7 @@ const LAB = [['TOMATOES', '#a8301f', '#efe0ba', 'o'], ['PEAS', '#2c5f38', '#ece2
   ['OATS', '#24507c', '#eedcaa', 'r'], ['CORN FLAKES', '#d9ae35', '#9b2a20', 'o'], ['SODA', '#b94c2a', '#f8ecd0', 'r'], ['TEA', '#1f4f48', '#e0c684', 'r'], ['SOAP', '#ddd2b8', '#9b2a20', 'b'], ['CRACKERS', '#9b2a20', '#efdb9f', 'b'], ['SUGAR', '#ebe5d6', '#2a5286', 'b'], ['COFFEE', '#4d2a1c', '#e4b858', 'r']];
 
 export async function kit(ctx, { parent = null } = {}) {
-  await Lt.ready(); const S0 = await surfaces(ctx), aged = new Set(Object.values(S0).filter(m => m && m.isMaterial)), own = f => (...a) => { const m = f(...a); aged.add(m); return m; };
+  await Promise.all([Lt.ready(), fonts()]); const S0 = await surfaces(ctx), aged = new Set(Object.values(S0).filter(m => m && m.isMaterial)), own = f => (...a) => { const m = f(...a); aged.add(m); return m; };
   const S = { ...S0, paint: own(S0.paint), paint_wood: own(S0.paint_wood), relief: own(S0.relief) };
   const group = new THREE.Group(); group.name = 'corner grocery'; if (parent) parent.add(group);
   const bag = new Map(), opens = [], movers = {}, sections = [], fixed = {}, drawn = {}, state = {}, lamps = [], glows = [];
@@ -64,7 +68,8 @@ export async function kit(ctx, { parent = null } = {}) {
   const flush = (from, par, named = true) => { for (const { n, mat, g } of from.values()) { const age = g.some(q => q.attributes.aAge);
       const geo = G.merge(g.map(q => { for (const a of Object.keys(q.attributes)) if (!['position', 'normal', 'uv', 'aAge'].includes(a)) q.deleteAttribute(a); if (age && !q.attributes.aAge) { const v = new Float32Array(q.attributes.position.count * 2); for (let i = 0; i < v.length; i += 2) v[i] = 1; q.setAttribute('aAge', new THREE.BufferAttribute(v, 2)); } q.morphAttributes = {}; return q; }));
       const m = new THREE.Mesh(geo, mat); m.name = named ? n : ''; m.castShadow = !mat.transparent; m.receiveShadow = true; if (mat.transparent) m.renderOrder = 2; par.add(m); } from.clear(); };
-  const K = { ctx, group, DIM, PLAN, surfaces: S, opens, movers, sections, fixed, drawn, state, lamps, glows, block, span, cyl, moulding, GILT,
+  let stock = null;
+  const K = { ctx, group, stock: () => stock ??= makers(ctx), DIM, PLAN, surfaces: S, opens, movers, sections, fixed, drawn, state, lamps, glows, block, span, cyl, moulding, GILT,
     put: (n, mat, ...geos) => add(bag, n, mat, geos.flat()),
     mover(n, at, parts, f, par = group) { const g = new THREE.Group(), b = new Map(); g.name = n; g.position.set(...at); for (const [mat, ...geos] of parts) add(b, n, mat, geos.flat()); flush(b, g, false); par.add(g); movers[n] = k => f(g, k); return g; },
     moves(n, g, f) { movers[n] = k => f(g, k); return g; },
@@ -78,12 +83,12 @@ export async function kit(ctx, { parent = null } = {}) {
       const b = new Map(); add(b, n, wood, [block(w, h, .04, .006), moulding(w, h, [[0, .02], [0, .03], [.005, .036], [.018, .036], [.026, .03], [.034, .024], [.034, .02]])]); add(b, n, gilt, [moulding(w - .064, h - .064, [[0, .02], [0, .029], [.003, .032], [.008, .032], [.011, .029], [.011, .02]]), moulding(w - .11, h - .11, [[0, .02], [0, .0255], [.002, .027], [.004, .027], [.006, .0255], [.006, .02]])]);
       flush(b, g, false); face.castShadow = face.receiveShadow = true; g.add(face); group.add(g); drawn[n] = 'painted lettering'; return g; },
     // lettering: a line of text in the shop's serif, centred
-    text(c, t, x, y, size, fill, w = 1000, weight = 900) { c.font = `${weight} ${size}px Rockwell, Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(t, x, y, w); },
+    text(c, t, x, y, size, fill, w = 1000, weight = 900) { c.font = `${weight} ${size}px 'Grocery Slab', Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(t, x, y, w); },
     goods: () => ({ n: LAB.length, mat: M.memo('grocery goods 2', () => { const cv = Lt.canvas(2048, 2048), c = cv.getContext('2d'); c.scale(2, 2); LAB.forEach(([t, bg, fg, k], i) => { const x = i % 4 * 256, y = Math.floor(i / 4) * 256; c.save(); c.beginPath(); c.rect(x, y, 256, 256); c.clip(); c.fillStyle = bg; c.fillRect(x, y, 256, 256); c.fillStyle = fg;
         if (k === 'b') { c.fillRect(x, y + 74, 256, 108); c.fillRect(x, y + 62, 256, 4); c.fillRect(x, y + 190, 256, 4); c.fillStyle = bg; } else { c.fillRect(x, y + 14, 256, 8); c.fillRect(x, y + 26, 256, 2); c.fillRect(x, y + 234, 256, 8); c.fillRect(x, y + 228, 256, 2); }
         if (k === 'o') { for (const [dx, dy, r] of [[88, 176, 34], [140, 184, 38], [186, 172, 30]]) { const q = c.createRadialGradient(x + dx - r * .3, y + dy - r * .4, 2, x + dx, y + dy, r); q.addColorStop(0, Lt.shade(fg, 1.4)); q.addColorStop(1, Lt.shade(fg, .62)); c.fillStyle = q; c.beginPath(); c.arc(x + dx, y + dy, r, 0, PI * 2); c.fill(); } c.fillStyle = fg; }
         if (k === 'r') { c.lineWidth = 7; c.strokeStyle = fg; c.beginPath(); c.arc(x + 128, y + 168, 44, 0, PI * 2); c.stroke(); Lt.star(c, x + 128, y + 168, 30); c.fill(); }
-        c.font = `900 ${Math.min(58, 420 / t.length)}px Rockwell, Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + 128, y + (k === 'b' ? 130 : 78), 236); Lt.mottle(c, x, y, 256, 256, { cell: 30, a: .1, seed: i + 1 }); c.restore(); });
+        c.font = `900 ${Math.min(58, 420 / t.length)}px 'Grocery Slab', Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + 128, y + (k === 'b' ? 130 : 78), 236); Lt.mottle(c, x, y, 256, 256, { cell: 30, a: .1, seed: i + 1 }); c.restore(); });
         return new THREE.MeshStandardMaterial({ map: Lt.tex(cv), roughness: .5, envMapIntensity: .9 }); }),
       cell(geo, i, inset = .006) { const uv = geo.attributes.uv, x = i % 4 / 4, y = 1 - (Math.floor(i / 4) + 1) / 4; for (let j = 0; j < uv.count; j++) uv.setXY(j, x + inset + uv.getX(j) * (.25 - 2 * inset), y + inset + uv.getY(j) * (.25 - 2 * inset)); geo.userData.uv = true; return geo; } }),
     place(n, api, at, ry = 0, { rename = {} } = {}) { const g = api.group, r = q => rename[q] || q; for (const [a, b] of Object.entries(rename)) g.traverse(q => { if (q.name === a) q.name = b; }); g.name = g.name || n; g.removeFromParent(); g.position.set(...at); g.rotation.set(0, ry, 0); g.updateMatrix(); const m = g.matrix.clone(), v = p => new THREE.Vector3(...p).applyMatrix4(m).toArray(), d = p => new THREE.Vector3(...p).transformDirection(m).toArray();
