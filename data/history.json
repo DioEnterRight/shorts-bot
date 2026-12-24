@@ -10089,6 +10089,32 @@
       "ig_media_id": "17983827825148266",
       "ig_link": "https://www.instagram.com/reel/DhV2lV3hwXz/",
       "ig_state": "posted"
+    },
+    {
+      "id": "20261224-221140-en-bait-money-at-a-bank",
+      "title": "The Secret Cash Hiding in Every Teller Drawer",
+      "topic": "Bait money at a bank",
+      "canonical_en": "Why do banks keep 'bait money' with recorded serial numbers at every teller window?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "true_crime",
+      "hook_type": "story",
+      "hook_line": "\"Hand over the money,\" he says. The teller hands over a trap.",
+      "duration": 64.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261224-221140-en-bait-money-at-a-bank",
+      "status": "queued",
+      "created": "2026-12-25T00:33+05:30"
     }
   ],
   "version": 2,

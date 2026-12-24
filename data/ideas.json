@@ -5169,6 +5169,24 @@
       "video_id": "20261224-210536-en-a-p-giannini-and-the-orange",
       "status": "produced",
       "created": "2026-12-24T22:09+05:30"
+    },
+    {
+      "canonical_en": "Why do banks keep 'bait money' with recorded serial numbers at every teller window?",
+      "question": "What is bait money at a bank?",
+      "hook": "Every teller has money in the drawer that is a trap.",
+      "angle": "Follow one bundle of bills with recorded serial numbers: robber grabs it, spends it at a diner, and the paper trail leads straight back to him. Add the dye pack, which sits dormant until the thief leaves and then stains the cash red. Documented: federally insured banks must keep bait money at each teller position. I did not find a source for the dye pack's inventor, so the video will skip it.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-221140-en-bait-money-at-a-bank",
+      "status": "produced",
+      "created": "2026-12-25T00:33+05:30"
     }
   ],
   "backlog": [
@@ -6449,6 +6467,117 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "Why does a shopkeeper who accepts a debased coin end up losing money when it is passed on?",
+      "title": "The Coin Nobody Wanted to Be Holding",
+      "question": "Who loses when a bad coin is passed along?",
+      "hook": "A fake coin loses money for whoever holds it last.",
+      "angle": "A hot-potato story: a light coin passes from a customer to a baker to a butcher to a tailor, each swapping it for goods. The last person stuck holding it eats the loss. It ties into Gresham's law, but shows the human game. The video would frame it as an illustrative everyman tale, not a documented person.",
+      "why_care": "It's a tiny model of how scams and bubbles pass losses to the last person in line.",
+      "payoff": "Every hand lost nothing, until the last one.",
+      "visual_moments": [
+        "Coin travelling hand to hand across town shops",
+        "Last shopkeeper weighing the coin and going pale",
+        "Scale tipping on a counter"
+      ],
+      "fact_status": "documented",
+      "category": "money_cons",
+      "format": "story",
+      "series": "Greatest Cons",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "two_timelines",
+        "hook": "impossible_object",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "research_basis": "Evergreen; general principles from Fed Gresham's-law sources.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T00:33+05:30"
+    },
+    {
+      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
+      "title": "The Promise That Made Strangers Trust Mail",
+      "question": "Why would anyone in 1900 send money to a stranger by mail?",
+      "hook": "Imagine you mail cash to a stranger you've never met.",
+      "angle": "A farmer in the 1890s fears mail-order catalogs are full of swindlers. The catalog's money-back guarantee is the trust mechanism. Documented: Sears is credited with its unconditional guarantee, and Montgomery Ward had a similar pledge in the 1870s. The video avoids claiming anything about return fraud, since I found no source on it.",
+      "why_care": "It shows how a single promise created trust where scams had already ruined it.",
+      "payoff": "The guarantee was the only thing in the whole box that cost nothing to open.",
+      "visual_moments": [
+        "Farmer at a rural mailbox holding a catalog and a cash envelope",
+        "Giant catalog page with a stamped 'Money Back' banner",
+        "Crate arriving at the farm porch, family crowding round"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "One Decision That Built a Company",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "karma_payback"
+      },
+      "research_basis": "Web search (encyclopedia.com, wttw.com, history.com): the guarantee is credited to Richard Sears, Montgomery Ward had a similar pledge in the 1870s, and first-catalog dates conflict (1887/1888).",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",
+      "title": "Three Cheap Tricks That Keep Money Honest",
+      "question": "What three details stop people from cheating money?",
+      "hook": "Three tiny details in your wallet stop thieves.",
+      "angle": "A list of three anti-cheat tricks, each shown as a thief's failed attempt: ridged coin edges (anti-clipping), bait-money serial numbers, and dye packs. All three are documented from the searches. Sticks to the facts I verified and avoids unverified origin dates.",
+      "why_care": "Quick, concrete, and the viewer can check at least one in their pocket.",
+      "payoff": "Every detail was added by someone who had just been robbed.",
+      "visual_moments": [
+        "Three thief characters each stopped by a different trick",
+        "Close-up of a ridged coin edge",
+        "Red dye explosion"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "list",
+      "series": "Greatest Bank Traps",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "Web search (perthmint.com, popcenter.asu.edu): all three items verified.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T00:33+05:30"
     }
   ]
 }
