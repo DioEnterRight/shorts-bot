@@ -1,0 +1,77 @@
+{
+ "id": "himachali",
+ "stage": "rough",
+ "round": 1,
+ "sha": "8257f7bed72df3ef",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Hair on the back of the head leaves skin showing below a scalloped edge",
+   "where": "back and back-3/4 views",
+   "fix": "Cover the back of the head with hair to the nape, with a clean outline."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The back of the head shows a skin-coloured lower half under a scalloped hair edge. It reads as a wig or bowl cut on a bald head, and it does not match the pack, whose characters have full hair or a hair-coloured back of head.",
+   "where": "back and back-3/4 views (rough_views.jpg, views 4 and 5)",
+   "fix": "Fill the back of the head with black hair down to the nape, or colour the back head hair-coloured, with a clean outline and no scallop that exposes skin."
+  }
+ ],
+ "answer": {
+  "film_sha": "bad5b922d93d696f",
+  "sight": "7133",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly the same cast. The round head, thick ink outline, stick arms and legs, mitten hands with cuffs, laced boots and the flat-colour body all match the pack. Differences: (a) the back-of-head hair does not match the pack. The pack's back views are fully covered by hair, but here the lower half of the skull shows skin under a scalloped hair edge. (b) The cap is a tall drum with a glossy grey gradient and a white highlight. It reads a little as metal, and it is bigger and shinier than the pack's fitted hats. (c) The waistcoat has a fine plaid or corduroy line texture. The pack's blue jacket has similar fine texture, so this is acceptable. (d) The ears show in the back view, which the pack does not draw.",
+   "2": "Front: clearly a hill man. The cap with its coloured band, moustache, brown buttoned waistcoat with two pockets, cream shirt V, dark trousers and brown laced boots all read. Side: the cap, band sliver and moustache read, and the pockets and jacket are clear. Back: the waistcoat and cap read, but the head reads as a wig or bowl cut over a skin-coloured back of head, not black hair. The cream shirt is not visible from behind, which is fine.",
+   "3": "Back and back-3/4 views: the hair sits on the head like a separate cap. Its lower edge is scalloped, with skin showing below it, so the hair looks as if it is not attached. Profile and 3/4 views: the woven band is a short sliver at the cap front. In the profile view it has a visible break and meets the cap outline at the right edge, so it looks like a sticker. It is the same band that runs across the cap in the front view, so the views are consistent in what they show. The waistcoat, cuffs and boots stay on the body in every view, and nothing tears.",
+   "4": "Yes. An ordinary man of today, with no caricature, no deity look, no lettering, no badge and no real emblem. The band is a generic woven pattern.",
+   "5": "Feet are planted on the ground in all eight frames, and the knees bend gently forward. The legs cross at the ankle in the passing frames, which reads as a normal stride. The waistcoat, cap and cuffs stay on the body in all eight. The only oddity is frame 1 of the side walk. A small dark blob shows at the hip, which looks like the far hand peeking out behind the body. It is minor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "back and back-3/4 views (rough_views.jpg, views 4 and 5)",
+    "what": "The back of the head shows a skin-coloured lower half under a scalloped hair edge. It reads as a wig or bowl cut on a bald head, and it does not match the pack, whose characters have full hair or a hair-coloured back of head.",
+    "fix": "Fill the back of the head with black hair down to the nape, or colour the back head hair-coloured, with a clean outline and no scallop that exposes skin."
+   },
+   {
+    "severity": "note",
+    "time": "profile view (rough_views.jpg view 3, rough_walk.jpg top row)",
+    "what": "The band sliver at the cap's front edge has a small break and touches the outline at its right end. It reads as a sticker.",
+    "fix": "Wrap the band so it curves round the cap edge and stays inside the outline, with no break."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The cap's grey gradient and white highlight read slightly as metal. Ears in the back view and the hidden-hand blob in side walk frame 1 are small extras.",
+    "fix": "Optional: flatter wool colour with a softer highlight. Optional: hide the far hand fully in the walk."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Hair on the back of the head leaves skin showing below a scalloped edge",
+    "where": "back and back-3/4 views",
+    "fix": "Cover the back of the head with hair to the nape, with a clean outline."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The back of the head shows a skin-coloured lower half under a scalloped hair edge. It reads as a wig or bowl cut on a bald head, and it does not match the pack, whose characters have full hair or a hair-coloured back of head.",
+    "where": "back and back-3/4 views (rough_views.jpg, views 4 and 5)",
+    "fix": "Fill the back of the head with black hair down to the nape, or colour the back head hair-coloured, with a clean outline and no scallop that exposes skin."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

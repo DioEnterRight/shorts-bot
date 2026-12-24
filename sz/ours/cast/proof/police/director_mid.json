@@ -1,68 +1,50 @@
 {
  "id": "police",
  "stage": "mid",
- "round": 6,
- "sha": "4eba66f2c37337ad",
- "verdict": "fix",
+ "round": 7,
+ "sha": "0a337a15003936db",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "See-through lower coat and trousers in the room render",
-   "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
-   "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
-   "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
-   "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "77087b8d9a75afe1",
-  "sight": "1883",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "5410ba7eb83fc273",
+  "sight": "9203",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly yes. The face, brown skin, moustache, khaki cap with its plain cockade, navy whistle cord, shoulder board with ribbon, belt and boots all read against the kitchen. The exception is the lower coat and trousers, which turn glassy in the room light. In the mid strip (top row, frames 3-6) the coat below the belt is see-through and the legs and chair show through it. In g01 the tile lines run through the lower coat. In g04 the belt and coat edge near the fist fade into the chair. The rough_views stills are opaque, so this comes from the room render and not from the costume itself.",
-   "2": "Yes. The person takes the lamp, walks with it and sets it down as a person would. In the strip the fist comes to the handle top, lifts it, and the lamp hangs from the fist while they walk. The lamp then lands on the second crate, with the fist still on the handle until the let-go. There is no slide, no pop and nothing through the body. The legs scissor correctly. The only fault is the translucent lower body noted in answer 1.",
-   "3": "Yes. The cap stays on the head through every frame, with only a slight tilt. The side hair stays attached. The coat has no loose cloth to follow."
+   "1": "Yes. In the room's light the face and brown skin read clearly against the cream wall and yellow curtains. The black moustache, the khaki cap with its round cockade, the shoulder boards with the blue cord and ribbon, the brown belt with brass buckle, and the brown boots all stay readable at phone size. The khaki coat is darker than the wall and the lamp sits against the tiles, so nothing is lost. The last frame (front view) shows the pockets, buttons and buckle. The pieces missing from the side-on frames are out of view only because of the pose.",
+   "2": "Yes. At about 0.5 to 1.1 s the right fist reaches the handlamp handle on the left box. From 1.6 s the lamp hangs from the fist and swings as the officer walks, with no slide or pop. At about 2.8 to 3.9 s the lamp goes down on the right box and the hand opens off the handle. The lamp passes in front of the thin legs but never through the body. The boots land on the floor tiles.",
+   "3": "Yes. The cap crown stays seated on the head in every frame. The cord and ribbon stay on the shoulder, and no cloth or hair detaches while he walks."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
    "g03": "ok",
-   "g04": "ok"
+   "g04": "ok",
+   "g05": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
-    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
-    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
-   }
-  ],
-  "fixes": [
-   {
-    "what": "See-through lower coat and trousers in the room render",
-    "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
-    "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
+    "severity": "note",
+    "time": "2.0-2.8 s",
+    "what": "The fist sits on the handle apex and the handle arcs past both sides of it. This reads as a hand through the loop, which is how a person carries a lamp. It looks the same in every crop and the hand never jumps.",
+    "fix": "None needed."
    },
    {
-    "kind": "judge:blocking",
-    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
-    "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
-    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+    "severity": "note",
+    "time": "all",
+    "what": "The free left arm is not visible in most frames, and the cap cockade and cord are as sourced, with no insignia. This is fine.",
+    "fix": "None needed."
    }
-  ]
+  ],
+  "fixes": []
  },
  "files": [
   "mid_strip.jpg",
   "rough_views.jpg"
  ],
- "grips": 5,
+ "grips": 6,
  "history": [
   {
    "round": 1,
@@ -103,6 +85,15 @@
    "sha": "169a14f785df6922",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "4eba66f2c37337ad",
+   "verdict": "fix",
+   "fixes": [
+    "See-through lower coat and trousers in the room render",
+    "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_view"
+   ]
   }
  ]
 }

@@ -1,0 +1,77 @@
+{
+ "id": "nightie_aunty",
+ "stage": "rough",
+ "round": 1,
+ "sha": "70d42f00e79b0ef0",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The dupatta is missing in the back three-quarter view",
+   "where": "rough_views figure 4",
+   "fix": "Make the dupatta visible at every yaw, with the drape across the back and over the left shoulder."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
+   "where": "rough_views figure 4 (back three-quarter)",
+   "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+  }
+ ],
+ "answer": {
+  "film_sha": "22fe8bb27c69f6b7",
+  "sight": "6061",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "She is the same cast as the pack. The head is round with a thick ink outline, the arms are black sticks, the colour areas are flat with a little cel shading, and the hands are mitten fists with a coloured cuff. The shoes are chunky boots. Three small differences: her legs are dark maroon-brown where the pack's legs are black. Her face is a darker skin tone with heavy-lidded eyes and a smirk, which is allowed. Her hair carries white highlight strokes the pack cast doesn't have. None of these is blocking.",
+   "2": "Yes, she reads as the nosy neighbour aunty. The front shows the printed nightie with a dotted yoke, buttons and a pink frilled hem, a green dupatta sash, a bindi, studs, the keys at the waist, and a yellow pencil through a high bun. The side shows the dupatta tail hanging behind. The back shows the dupatta strip down the back and the pencil in the bun. The one weak piece is the grey in the hair, which is hardly there. The hair reads as black with pale highlight lines, so the 'little grey' from the facts is not clear. In the second back view (4th figure of rough_views) the dupatta is missing.",
+   "3": "The pencil is the only piece that crosses the outline. It goes through the bun, which is intended and clean. The bun, hair and earrings stay on the head in all views, and the keys stay at the waist. The jump is in rough_views: figure 4 (back three-quarter) has no dupatta at all, while figure 5 (back) shows it hanging down the back. The dupatta pops in and out between these two back views. In the walk, the dupatta tail swings behind and stays attached.",
+   "4": "Yes. She is an ordinary woman of today in a nightie. There is no caricature, no deity look, no brand, no lettering and no real emblem. The bindi is small and plain.",
+   "5": "Mostly yes. In all eight walk frames the feet land on the ground line with the boots flat, and the costume, dupatta, keys and bun stay on the body. The legs are thin sticks hidden by the long nightie, so the knees show a slight forward bend only in the side-on frames (top row). That matches the pack's stick-limb style, so I count it as fine."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "rough_views figure 4 (back three-quarter)",
+    "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
+    "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The facts say black hair with a little grey. The hair reads as pure black with pale highlight strokes. The grey is only a guess from those strokes.",
+    "fix": "Optional: add a few clear grey strands at the temple or hairline, so the 'little grey' reads."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The legs are dark maroon, where the pack's legs are black.",
+    "fix": "Optional: use the pack's black stick legs to match the house cast."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The dupatta is missing in the back three-quarter view",
+    "where": "rough_views figure 4",
+    "fix": "Make the dupatta visible at every yaw, with the drape across the back and over the left shoulder."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views.",
+    "where": "rough_views figure 4 (back three-quarter)",
+    "fix": "Draw the dupatta drape across the back and over the left shoulder at every yaw, so the same tail shows in figure 4 as in figure 5."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

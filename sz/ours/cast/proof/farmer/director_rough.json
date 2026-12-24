@@ -1,0 +1,52 @@
+{
+ "id": "farmer",
+ "stage": "rough",
+ "round": 1,
+ "sha": "02929be1f93a611c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0c74401d9e76f243",
+  "sight": "8858",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is the same round ball. The ink outline is the same thick black. The torso is the same rounded capsule with flat colour and a fine texture. The legs are stick limbs, and the mitten fists and boots are the same family as the pack's. Three differences are intended by the facts: the limbs are brown to match deep skin and bare arms (the pack's are black), the face has stubble and a smirk, and the hat is bigger than any pack headwear. The hat reads as the one strong trait.",
+   "2": "Yes, from all three angles. The front shows the conical woven bamboo hat, the white vest, the red check gamcha at the waist with a hanging tail, the cream dhoti with pleats and a green hem, tan shoes and stubble. The side shows the same pieces, with the gamcha tail hidden. The back shows black hair with strokes, an ear, and the plain cream dhoti with the red check band. The only soft spot is that the dhoti stops at the hips, as the pack bodies do, so it reads a little like a short skirt over bare legs. That is a pack-style limit, not a fault.",
+   "3": "Nothing floats or tears. The hat sits on the head in the front, side and back views. Two small things: (a) in the front view of rough_views the left side of the head shows a pale sliver where the other views show black hair; (b) in the laugh frame of rough_faces the hat tilts and its brim lifts away from the head on one side, though it stays attached. In walk frames 1 and 5 a far fist or arm root peeks out as a small dark or brown bump at the hem or shoulder. All of these are minor.",
+   "4": "Yes. It is an ordinary working farmer of today. The face is a gentle smirk with no caricature, there is no deity look, no lettering, no brand and no emblem. The hat, vest, dhoti and gamcha are everyday clothes.",
+   "5": "Yes in all eight. The feet are planted in turn, with a toe-off on the back foot, and the knees bend forward. The vest, gamcha and dhoti stay on the body and do not slide or tear. The stick legs cross cleanly in the mid-stride frames, and the hat stays on the head throughout."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front view, rough_views",
+    "what": "A pale sliver on the left of the head where the other views show black hair.",
+    "fix": "Optional: extend the hair wedge on the front view."
+   },
+   {
+    "severity": "note",
+    "time": "walk frames 1 and 5",
+    "what": "A small far-fist fragment at the hem and a brown arm-root bump at the shoulder show for a frame.",
+    "fix": "Optional polish."
+   },
+   {
+    "severity": "note",
+    "time": "laugh face",
+    "what": "The hat tilts so far that the brim lifts off the head on one side.",
+    "fix": "Optional: reduce the tilt angle."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

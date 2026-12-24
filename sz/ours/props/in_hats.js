@@ -81,7 +81,7 @@ export function farmerHat() {
     c.strokeStyle = 'rgba(110,74,20,.55)'; c.lineWidth = 5; for (let i = 0; i < 56; i++) { const x = i / 56 * w; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + w / 40, hh); c.moveTo(x, 0); c.lineTo(x - w / 40, hh); c.stroke(); }
     c.strokeStyle = 'rgba(150,105,35,.75)'; c.lineWidth = 6; for (let y = 24; y < hh; y += 46) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
   const straw = cloth('#ffffff', weave), under = cloth('#b08a45'), dark = cloth('#9a7634'), lin = cloth('#7b5d28');
-  const H = hang('farmer hat', brim, 1.0), at = PI / 2, sector = .24;
+  const H = hang('farmer hat', brim, 1.5), at = PI / 2, sector = .24;
   // the brim: flat, turned up a little at its edge; the last 1.8 cm under the fist is the handle
   const lip = [[inner, .004], [brim - .01, .012], [brim, .02]], down = p => p.map(([r, y]) => [r, y - t]);
   for (const [par, p0, p1] of [[H.handle, at - sector, at + sector], [H.rest, at + sector, at - sector + TAU]]) {

@@ -1,7 +1,7 @@
 // cast/in_topi.js (Cons & Coins): TOPI, an older man in a kurta and a white cotton cap [pack ENGINEER: slim body].
 // White cotton topi (the one strong trait), sage green cotton kurta with a buttoned placket and side slits, short grey hair, grey moustache, dark trousers, tan slip-on
 // shoes. Brown skin. No lettering, no badge.
-import { OUT, TAU, TONE, LWH, inTone, slipOns, tache, mkHat, G_SLIM, button, ribs, slit, edge } from './in_kit.js';
+import { OUT, TAU, TONE, LWH, inTone, slipOns, tache, mkHat, G_SLIM, button, ribs, slit } from './in_kit.js';
 const C = { k: '#5f8f68', kl: '#86b28c', kd: '#2f5238', w: '#fbf9f2', wd: '#c9c4b6', h: '#4a4448', hl: '#8d868a' };
 // The head under the cap (and without it): short grey hair, thin on the crown, a receding front; from behind a tapered nape, both ears, the strands running down
 // from the crown, and the cap's shade on the hair. Head units: radius 1, y to the crown.
@@ -18,14 +18,13 @@ function headHair(Hd) {
   if (b < .02) return;
   Hd.frame(c => { c.save(); c.globalAlpha = b; const x = -fx * .22;
     c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.clip();
-    // the hair: down behind the ears, then in to a soft point either side of the nape
-    c.beginPath(); c.moveTo(-1.3, 1.3); c.lineTo(1.3, 1.3); c.lineTo(1.3, .02); c.bezierCurveTo(.86, -.02, x + .72, -.24, x + .56, -.42); c.quadraticCurveTo(x + .44, -.4, x + .36, -.56); c.quadraticCurveTo(x + .2, -.46, x, -.5); c.quadraticCurveTo(x - .2, -.46, x - .36, -.56); c.quadraticCurveTo(x - .44, -.4, x - .56, -.42); c.bezierCurveTo(x - .72, -.24, -.86, -.02, -1.3, .02); c.closePath();
+    // the hair: down behind the ears, one smooth line round the nape
+    c.beginPath(); c.moveTo(-1.3, 1.3); c.lineTo(1.3, 1.3); c.lineTo(1.3, -.3); c.bezierCurveTo(.8, -.34, .62, -.72, 0, -.72); c.bezierCurveTo(-.62, -.72, -.8, -.34, -1.3, -.3); c.closePath();
     c.fillStyle = C.h; c.fill(); c.lineWidth = lw * .4; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke();
     // thin on the crown: the skin shows through in a small oval, a few long hairs across it
     if (bare) { const g = c.createRadialGradient(x * .6, .56, .08, x * .6, .56, .42); g.addColorStop(0, 'rgba(201,144,100,.9)'); g.addColorStop(.55, 'rgba(201,144,100,.55)'); g.addColorStop(1, 'rgba(201,144,100,0)'); c.beginPath(); c.arc(x * .6, .56, .42, 0, TAU); c.fillStyle = g; c.fill(); }
     c.strokeStyle = C.hl; c.lineWidth = .045; c.lineCap = 'round';
     for (const [a, e] of [[-.62, -.5], [-.38, -.3], [-.13, -.1], [.13, .1], [.38, .3], [.62, .5]]) { c.beginPath(); c.moveTo(x + a * .5, .5 + .18 * (1 - a * a)); c.quadraticCurveTo(x + e * 1.25, .12, x + e * .8, -.34 - .1 * (1 - Math.abs(a))); c.stroke(); }
-    c.lineWidth = .028; for (const a of [-.26, 0, .26]) { c.beginPath(); c.moveTo(x + a, -.34); c.lineTo(x + a * 1.08, -.47); c.stroke(); }
     if (!bare) { c.beginPath(); c.moveTo(-1.2, .48); c.quadraticCurveTo(0, .24, 1.2, .48); c.lineTo(1.2, 1.3); c.lineTo(-1.2, 1.3); c.closePath(); c.fillStyle = 'rgba(14,10,22,.34)'; c.fill(); }   // the cap's shade
     c.restore();
     c.save(); c.globalAlpha = b; for (const sg of [-1, 1]) if (sg * fx > -.25) { const k = Math.max(0, sg * fx); ear(c, sg * -Hd.fz * .99, sg, .13 + .03 * k, lw * .8, skin); } c.restore(); });
@@ -33,10 +32,9 @@ function headHair(Hd) {
 function topiCostume(B) {
   B.band(0, 1, C.k); ribs(B, -3.1, 3.1, .12, .92, .14, .003, 'rgba(20,60,30,.28)');
   B.band(.035, .075, C.kl); B.hline(.035, .008, C.kd); B.hline(.075, .008, C.kd);
-  for (const p of [-Math.PI / 2, Math.PI / 2]) slit(B, p, .17, .22, '#3a3330', OUT);
+  for (const p of [-Math.PI / 2, Math.PI / 2]) slit(B, p, .085, .2, C.kd, C.kd);
   B.poly([[-.085, .5], [.085, .5], [.085, .93], [-.085, .93]], C.kl, C.kd, .008); for (const v of [.57, .68, .79, .88]) button(B, 0, v, .013, C.w, '#7a6a5a');
   B.band(.925, 1, C.kl); B.hline(.925, .009, C.kd);
-  edge(B, -1.05, -.42, p => .33 + .012 * Math.sin(p * 4), .012, C.kd);   // the pocket the cord comes out of
   B.vline(Math.PI, .1, .9, .008, C.kd);
 }
 // the white boat cap: a folded band round the bottom and the crease along the top

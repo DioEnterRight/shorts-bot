@@ -52,7 +52,6 @@ function hoodieCostume(B) {
   B.poly([[-.34, 1], [.34, 1], [0, .86]], C.mi, OUT, .009);
   for (const [sg, len] of [[-1, .6], [1, .64]]) { const pts = [[sg * .13, .85], [sg * .16, .74], [sg * .14, len]]; B.curve(pts, .022, OUT); B.curve(pts, .012, C.w); B.spot(sg * .14, len - .012, q => { q.beginPath(); q.roundRect(-.012, -.028, .024, .032, .006); q.fillStyle = SILV; q.fill(); q.lineWidth = .007; q.strokeStyle = OUT; q.stroke(); }); }
   B.spot(-.8, .215, bottle);
-  braid(c, B, true, i => i >= 5);
   seen = { m: c.getTransform(), B, behind };
   if (!behind) { c.restore(); hood(c, B, true); c.save(); B.egg(); c.clip(); }
 }
@@ -85,7 +84,7 @@ const def = {
   extra(Hd) {
     if (!seen) return; const c = Hd.c, B = seen.B; c.save(); c.setTransform(seen.m);
     if (seen.behind) hood(c, B, false);
-    braid(c, B, true, i => i < 5); braid(c, B, false); c.restore();
+    braid(c, B, true); braid(c, B, false); c.restore();
   },
   G: { R: .26, TL: .64, BW: .19, th: .35, sh: .35, ua: .3, fa: .29, shW: .15, shDrop: .16, hipW: .08, foot: .092, handL: .125, handW: .086, cuffL: .075, bootK: 1.2 }, bodyW: 1.52, top: .86, flare: 1.04, arm: [.06, .52, -.77], sp: .98,
   face(c, E) { blush(c, TONE.brown, -.33); lashes(c, E); },

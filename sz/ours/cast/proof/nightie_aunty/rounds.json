@@ -1,0 +1,16 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "70d42f00e79b0ef0",
+   "director_round": 1
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "who": "kurta",
  "prop": "topi_cap",
  "prop_module": "sz/ours/props/topi_cap.js",
- "prop_sha": "c2969f5bf711c068",
+ "prop_sha": "78a8d512898ab682",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

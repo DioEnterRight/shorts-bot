@@ -1,11 +1,11 @@
 // cast/in_cricket.js (Cons & Coins): CRICKET_KID, a boy off to street cricket [pack KID: child proportions, striped tee, shorts]. CASUAL.
-// Sky-blue tee with plain orange side panels, navy shorts with a white side stripe, a red cap worn back to front with a lock of hair falling out of its strap opening (the one strong trait),
+// Sky-blue tee with plain orange side panels, navy shorts with a white side stripe, a red cap worn back to front with his hair falling out of its strap opening (the one strong trait),
 // a wooden bat with a red grip and a taped toe upright on his back under a cloth loop, a red thread bracelet (the cuff), dusty white canvas shoes. Deep skin, short black hair cut to the nape.
 import { OUT, TONE, inTone, sideHair, blush, G_KID, mkHat, area, edge, wrap, clamp, LWH, poly } from './in_kit.js';
 // Two forms of one boy, one costume: CRICKET_KID walks with the bat slung on his back; CRICKET_BATTER has it off his back, for the 3D bat in his hands (props/cricket_bat.js, how he
 // swings it: props/cricket_bat_play.js). A film uses one of the two at a time, so he never has two bats. Extra face: EX.focus, the tip of the tongue out (E.tip).
 const R = { b: '#3f9fdc', bd: '#14507c', o: '#f28a2a', n: '#27335c', nd: '#111a38', c: '#cf3a34', cl: '#ea6d62', cd: '#7a1518', w: '#e0bd86', wd: '#8a5c2a', t: '#efe6d0', h: '#1e181a', hl: '#5b4c55' }, PI = Math.PI;
-// the pack's visor cap worn back to front: seams and button, over the forehead the half-moon opening with the strap under it and a curl of hair falling out, the visor only from the side and from behind
+// the pack's visor cap worn back to front: seams and button, over the forehead the half-moon opening with the strap under it and his hair falling out, the visor only from the side and from behind
 function capBack(c, A, F, h) {
   const { P, R: r } = F, oo = F.o, Hd = A.Hd;
   c.save(); F.crown(); c.clip();
@@ -13,11 +13,13 @@ function capBack(c, A, F, h) {
   F.crown(); c.fillStyle = F.shade(oo.e0 + oo.h * .6, 1.2, .34); c.fill(); c.restore();
   const [bx, by] = P(0, F.e1 + oo.r1 * oo.dome); c.beginPath(); c.ellipse(bx, by, r * .09, r * .045, F.ang, 0, 7); c.fillStyle = h.colD; c.fill(); c.lineWidth = Hd.wOut * .6; c.strokeStyle = OUT; c.stroke();
   if (F.vis > .02) { c.save(); c.globalAlpha *= F.vis; const x = .4 * F.fx, y = oo.e0 - F.kk * .9, d = .34 * F.kx, Q = (u, v) => P(x + d * u, y + v), M = (u, v) => { const q = Q(u, v); c.moveTo(q[0], q[1]); }, Z = (...a) => { const q = [0, 2, 4].map(i => Q(a[i], a[i + 1])).flat(); c.bezierCurveTo(...q); };
-    const moon = () => { c.beginPath(); M(-1, .15); Z(-1, .56, 1, .56, 1, .15); Z(.5, .09, -.5, .09, -1, .15); c.closePath(); };   // the opening: his forehead shows, and the hair's fringe
-    c.lineJoin = 'round'; c.lineCap = 'round'; moon(); c.fillStyle = TONE.deep.skin; c.fill(); c.save(); moon(); c.clip(); c.beginPath(); M(-1.1, .6); for (const [u, v] of [[-1.1, .2], [-.86, .3], [-.66, .23], [-.42, .31], [-.2, .25], [.08, .32], [.34, .25], [.56, .31], [.82, .24], [1.1, .3], [1.1, .6]]) { const q = Q(u, v); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = R.h; c.fill(); c.restore();
+    const moon = () => { c.beginPath(); M(-1, .15); Z(-1, .56, 1, .56, 1, .15); Z(.5, .09, -.5, .09, -1, .15); c.closePath(); };   // the strap opening
+    c.lineJoin = 'round'; c.lineCap = 'round'; moon(); c.fillStyle = R.h; c.fill();   // full of hair: no skin in it, so that nothing in there makes a letter or a badge
     moon(); c.lineWidth = Hd.wOut * .8; c.strokeStyle = OUT; c.stroke(); for (const u of [-.55, 0, .55]) { const q = Q(u, .045 + .03 * u * u); c.beginPath(); c.arc(q[0], q[1], r * .022, 0, 7); c.fillStyle = h.colD; c.fill(); }   // the strap under it, with its holes
-    const lock = () => { c.beginPath(); M(.36, .34); Z(.3, .16, .1, .02, -.34, -.1); Z(-.1, .06, -.06, .2, -.1, .33); c.closePath(); };   // one lock has fallen out over the strap
-    lock(); c.lineWidth = Hd.wOut * 1.1; c.strokeStyle = OUT; c.stroke(); lock(); c.fillStyle = R.h; c.fill(); c.beginPath(); M(.18, .3); Z(.14, .18, .02, .06, -.12, .0); c.lineWidth = r * .028; c.strokeStyle = R.hl; c.stroke();
+    // his hair bursts out of it: five pointed strands of different length that fall over the strap and past the cap's edge onto the forehead
+    const T = [[-.62, -.98, -.02, .26], [-.3, -.6, -.24, .3], [.06, -.14, -.36, .32], [.4, .42, -.2, .3], [.68, .96, -.06, .24]], strand = ([u, e, v, w]) => { c.beginPath(); M(u - w, .3); Z(u - w * .9, .1, e - w * .5, v + .12, e, v); Z(e + w * .3, v + .14, u + w * .9, .14, u + w, .3); c.closePath(); };
+    for (const s of T) { strand(s); c.lineWidth = Hd.wOut * .9; c.strokeStyle = OUT; c.stroke(); } for (const s of T) { strand(s); c.fillStyle = R.h; c.fill(); }
+    for (const [u, e, v] of T) { c.beginPath(); M(u, .36); Z(u, .2, e * .8 + u * .2, v + .24, e * .9 + u * .1, v + .12); c.lineWidth = r * .026; c.strokeStyle = R.hl; c.stroke(); }
     c.restore(); }
   const rear = Hd.back > .6; if (!rear && Math.abs(Hd.fx) < .5) return;
   const vx = rear ? -.5 * F.fx : -Math.sign(Hd.fx) * .98, w = rear ? .7 : .42, dd = rear ? .27 : .2, y = oo.e0 - (rear ? F.kk * .82 : .02), path = (k, dy) => { c.beginPath(); for (let i = 0; i <= 18; i++) { const th = PI + PI * i / 18, p = P(vx + w * k * Math.cos(th), y + .03 + dy + dd * k * Math.sin(th)); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } };

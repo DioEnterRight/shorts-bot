@@ -51,7 +51,6 @@ function banianCostume(B) {
   B.spot(.14, .43, q => { q.lineJoin = 'round'; for (const [pts, col] of [[[[-.03, .0], [-.052, -.095], [.0, -.085], [.012, -.005]], C.l], [[[.0, .0], [.028, -.11], [.068, -.082], [.036, .0]], C.ll]]) { q.beginPath(); pts.forEach((z, i) => i ? q.lineTo(z[0], z[1]) : q.moveTo(z[0], z[1])); q.closePath(); q.fillStyle = col; q.fill(); q.lineWidth = .009; q.strokeStyle = OUT; q.stroke(); }
     q.beginPath(); q.ellipse(.006, .002, .045, .03, -.25, 0, 7); q.fillStyle = C.ll; q.fill(); q.lineWidth = .009; q.stroke(); q.beginPath(); q.moveTo(-.024, -.006); q.quadraticCurveTo(.004, .018, .032, .004); q.lineWidth = .006; q.strokeStyle = C.ld; q.stroke(); });   // the knot
   seen = { m: c.getTransform(), B };
-  paint(c, towel(B, true), false);
   c.restore(); paint(c, towel(B, false), true); c.save(); B.egg(); c.clip();
 }
 // the back of his head: thinning at the crown, a level hair line above the neck (a point in the middle read as a beard), combed strands
@@ -68,7 +67,7 @@ const def = {
   name: 'banian_uncle', from: 'worker_big', casual: 1, base: C.w, hairCol: null, brow: C.hd, browMin: 1, mouthY: -.56, temple: C.h,
   hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.12, .55, .11, C.h); Hd.side(1, -.12, .55, .11, C.h); } if (Hd.back > .02) backHead(Hd); },
   hairTop(Hd) { if (Hd.back < .6) blob(Hd, HAIR, C.h, [[-.7, .72, -.3, 1.05], [-.05, .98, .5, 1.04], [.6, .84, .92, .48]], C.hd); ears(Hd, ear, -.1); if (Hd.back > .6) for (const sg of [-1, 1]) Hd.frame(c => { c.save(); c.translate(sg * 1.01, -.14); ear(c, sg); c.restore(); }); },
-  extra(Hd) { if (!seen) return; const c = Hd.c; c.save(); c.beginPath(); c.rect(-9, -9, 18, 18); c.arc(Hd.cx, Hd.cy, Hd.R * 1.03, 0, Math.PI * 2, true); c.clip('evenodd'); c.setTransform(seen.m); paint(c, towel(seen.B, true, 2, 7), false); c.restore(); },
+  extra(Hd) { if (!seen) return; const c = Hd.c; c.save(); c.beginPath(); c.rect(-9, -9, 18, 18); c.arc(Hd.cx, Hd.cy, Hd.R * 1.03, 0, Math.PI * 2, true); c.clip('evenodd'); c.setTransform(seen.m); paint(c, towel(seen.B, true), false); c.restore(); },
   G: { R: .26, TL: .6, BW: .2, th: .345, sh: .345, ua: .3, fa: .29, shW: .17, shDrop: .18, hipW: .09, foot: .088, ankle: .06, handL: .135, handW: .098, cuffL: .045 }, bodyW: 1.45, top: .74, flare: 1.0, wp: egg(.36, .68), arm: [.06, .52, -.76], sp: .98,
   face(c, E) {
     c.fillStyle = 'rgba(128,116,120,.55)'; for (let i = 0; i < 34; i++) { const a = -2.55 + (i % 17) * .118, r = .72 + (i % 3) * .07 + (i > 16 ? .035 : 0); c.beginPath(); c.arc(Math.cos(a) * r * .9, Math.sin(a) * r * .9 - .04, .014, 0, 7); c.fill(); }   // grey stubble

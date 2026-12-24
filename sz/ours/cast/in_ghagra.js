@@ -1,6 +1,6 @@
 // cast/in_ghagra.js (Cons & Coins): GHAGRA, a woman in a ghagra and odhni [pack LADY_FLOWERS: flared skirt].
 // Flared magenta ghagra with gold border and small mirrors, its pleats and hem swinging in the walk, green choli, a yellow odhni over her head, across her chest and flowing behind
-// (the one strong trait), gold jhumkas, bangles, small round bindi, black hair parted in the middle. Wheat skin.
+// (the one strong trait), gold jhumkas, bangles, small round bindi, black hair parted in the middle (from behind the odhni covers it). Wheat skin.
 import { OUT, GOLD, GOLDD, TAU, TONE, inTone, LWH, blush, lashes, blob, nape, PARTED_MID, ears, jhumka, area, edge, flowEnd, G_SLIM, lerp, clamp } from './in_kit.js';
 const Q = { m: '#c0246c', md: '#6e0d3a', ml: '#e0569a', g: '#1f7360', gd: '#0d3a30', y: '#f6bd2b', yd: '#b07710', r: '#c8323c', h: '#1f181d', hl: '#5a4c56' };
 // ── the cloth in motion. A film says she walks by leaning into the step (R6.walk: lean .05-.09, standing .02): that is all the painter is told (B.lean, B.t), so the
@@ -18,7 +18,9 @@ function skirtShape(B) {
   const bump = (s, at) => Math.max(0, 1 - ((s - at) / .55) ** 2);
   const lift = s => amp * L * .075 * (Math.max(0, Math.sin(OM * t)) * bump(s, -.45) + Math.max(0, -Math.sin(OM * t)) * bump(s, .45));
   const folds = s => L * (.016 + .008 * w) * Math.abs(Math.sin(s * 9.2 + .9 * w * Math.sin(OM * t * .5)));
-  const P = (s, u) => { const v = Math.max(0, lerp(waist, low, u) / L), half = lerp(half0, half1, Math.pow(u, .85)); return [B.bx(v) + s * half + trail(u) + lerp(sway(u, -1), sway(u, 1), (s + 1) / 2), lerp(waist, low, u) + (lift(s) - folds(s)) * u * u * u]; };
+  // (neither side ever swings inside the rig's own bell, which is painted already: it would show beside the skirt)
+  const P = (s, u) => { const v = Math.max(0, lerp(waist, low, u) / L), half = lerp(half0, half1, Math.pow(u, .85)); const bell = W * B.wp(v) + .004, x = B.bx(v) + trail(u);
+    return [lerp(Math.min(x - half + sway(u, -1), B.bx(v) - bell), Math.max(x + half + sway(u, 1), B.bx(v) + bell), (s + 1) / 2), lerp(waist, low, u) + (lift(s) - folds(s)) * u * u * u]; };
   return { P, w, t, amp };
 }
 const along = (c, P, pts, first) => pts.forEach(([s, u], i) => { const q = P(s, u); first && !i ? c.moveTo(q[0], q[1]) : c.lineTo(q[0], q[1]); });
@@ -61,16 +63,16 @@ function ghagraCostume(B) {
   B.band(.5, 1, Q.g);
   B.curve([[-.3, .97], [-.16, .9], [0, .875], [.16, .9], [.3, .97]], .016, OUT); B.curve([[-.3, .97], [-.16, .9], [0, .875], [.16, .9], [.3, .97]], .0085, GOLD);
 }
-// the odhni on her body: from her left shoulder across the chest to the right hip, and down the back to below the waist
+// the odhni on her body: from her left shoulder across the chest to the right hip, and a tail down the middle of the back to the waist
 function drape(B, K, wave) {
   const up = p => lerp(.55, 1.04, clamp((p + 1.2) / 1.9)), dn = p => up(p) - .17;
   area(B, -1.5, 1.3, p => Math.max(.5, dn(p)), up, Q.y); edge(B, -1.5, 1.3, up, .012, OUT); edge(B, -1.5, 1.3, p => Math.max(.5, dn(p)), .012, OUT);
   edge(B, -1.3, 1.2, p => Math.max(.52, dn(p) + .03), .012, Q.r); edge(B, -1.3, 1.2, p => Math.max(.53, up(p) - .08), .007, Q.yd);
-  const end = p => .3 + wave(p, 1.3);
-  area(B, 1.9, 4.4, end, 1.05, Q.y);
-  for (const p of [2.3, 2.75, 3.2, 3.65, 4.05]) B.curve([[p, .96], [p + wave(p, 0) * 2.4, .65], [p + wave(p, 1) * 3.6, .36]], .009, Q.yd);
-  edge(B, 1.9, 4.4, p => end(p) + .06, .02, Q.r); edge(B, 1.9, 4.4, end, .012, OUT);
-  for (const p of [1.9, 4.4]) B.vline(p, .32, .97, .012, OUT);
+  const end = p => .44 + wave(p, 1.3);   // a tail of cloth down the middle of her back: the choli shows on both sides of it
+  area(B, 2.42, 3.86, end, 1.05, Q.y);
+  for (const p of [2.68, 2.98, 3.3, 3.6]) B.curve([[p, .96], [p + wave(p, 0) * 2.4, .65], [p + wave(p, 1) * 3.6, .5]], .009, Q.yd);
+  edge(B, 2.42, 3.86, p => end(p) + .06, .02, Q.r); edge(B, 2.42, 3.86, end, .012, OUT);
+  for (const p of [2.42, 3.86]) B.vline(p, .46, .97, .012, OUT);
 }
 // the odhni over the head (head units): a hood of cloth behind the face, a band of it over the crown
 const hood = (c, x, dip) => {   // dip: how low the middle of the lower edge hangs (in front it goes up behind the chin)

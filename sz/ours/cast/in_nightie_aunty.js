@@ -19,7 +19,7 @@ function nightieCostume(B) {
   area(B, -1.25, 1.2, lo, hi, C.d); edge(B, -1.25, 1.2, lo, .013, OUT); edge(B, -1.25, 1.2, hi, .013, OUT);
   edge(B, -1.25, 1.2, p => lo(p) + .032, .016, C.y); for (let p = -1.15; p < 1.15; p += .17) B.spot(p, lo(p) + .032, q => { q.beginPath(); q.arc(0, -.019, .0075, 0, 7); q.fillStyle = C.y; q.fill(); });   // one woven border, a row of dots hanging from it
   for (const [k, a, b, w, col] of [[.42, -.9, 1.1, .009, C.dd], [-.05, -.2, 1.15, .01, C.dd], [.2, -1.0, .5, .007, C.dl], [-.34, .2, 1.1, .007, C.dl]]) edge(B, a, b, p => mid(p) + k * half(p), w, col);   // folds
-  area(B, 1.9, 2.75, .24, 1.05, C.d); for (const p of [1.9, 2.75]) B.vline(p, .24, .98, .012, OUT); for (const p of [2.12, 2.52]) B.vline(p, .26, .97, .007, C.dd); for (const v of [.29, .33]) B.hline(v, .014, C.y, 1.9, 2.75); B.hline(.24, .012, OUT, 1.9, 2.75);
+  area(B, 2.3, 3.35, .24, 1.05, C.d); for (const p of [2.3, 3.35]) B.vline(p, .24, .98, .012, OUT); for (const p of [2.6, 3.02]) B.vline(p, .26, .97, .007, C.dd); for (const v of [.29, .33]) B.hline(v, .014, C.y, 2.3, 3.35); B.hline(.24, .012, OUT, 2.3, 3.35);
 }
 const stud = c => { c.beginPath(); c.arc(0, 0, .07, 0, 7); c.lineWidth = .06; c.strokeStyle = OUT; c.stroke(); c.fillStyle = GOLD; c.fill(); };
 // the back of her head: hair swept up into the bun from a soft hair line, the neck showing under it

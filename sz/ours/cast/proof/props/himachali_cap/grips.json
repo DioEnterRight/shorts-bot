@@ -2,11 +2,10 @@
  "who": "kurta",
  "prop": "himachali_cap",
  "prop_module": "sz/ours/props/himachali_cap.js",
- "prop_sha": "2601d54951b2ed2d",
- "stagecheck_pass": false,
+ "prop_sha": "fb7791e8f1030cb2",
+ "stagecheck_pass": true,
  "stagecheck": [
-  "FAIL hand-in-prop    1.1 s  himachali cap: has a hand inside it (kurta R 2 cm inside): the drawn hand sinks into it. Hold it on its surface: both hands on its sides (lib/staging.js track grip 'sides') or by its handle (grip 'handle', origin at the handle) (1.10\u20133.90 s)",
-  "STAGECHECK: FAIL (hand-in-prop 1)"
+  "STAGECHECK: pass (no findings)"
  ],
  "grips": [
   {

@@ -3,7 +3,7 @@
 // shirt, dark trousers, brown laced shoes, black hair and moustache. Wheat skin. No lettering, no badge.
 import { OUT, TAU, TONE, LWH, inTone, tache, mkHat, hatFrame, G_MID, button, ribs, area, edge } from './in_kit.js';
 const H = { c: '#f1e8d4', cd: '#b4a688', j: '#77563d', jl: '#a37e5c', jd: '#3f2a1b', g: '#8d8a84', gl: '#b6b3ac', gd: '#5a5752', r: '#c6303b', y: '#f0bc35', n: '#1f7a52', t: '#3a3c48', h: '#201a1c', hl: '#544a4e' };
-// The head under the cap (and without it): thick black hair with a side parting, brushed across; from behind a low, rounded nape with a short point in the middle,
+// The head under the cap (and without it): thick black hair with a side parting, brushed across; from behind full down to a low, smooth nape,
 // both ears, strands flowing from the parting, and the cap's shade on the hair. Head units: radius 1, y to the crown.
 const ear = (c, x, sg, w, lw, skin) => { c.beginPath(); c.ellipse(x, -.17, w, .25, sg * -.1, 0, TAU); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke(); c.fillStyle = skin; c.fill();
   c.beginPath(); c.moveTo(x - sg * w * .35, -.02); c.quadraticCurveTo(x + sg * w * .5, -.12, x - sg * w * .1, -.31); c.lineWidth = lw * .55; c.strokeStyle = 'rgba(70,30,20,.6)'; c.stroke(); };
@@ -18,10 +18,10 @@ function headHair(Hd) {
   if (b < .02) return;
   Hd.frame(c => { c.save(); c.globalAlpha = b; const x = -fx * .2;
     c.beginPath(); c.arc(0, 0, bare ? 1.1 : 1, 0, TAU); c.clip();
-    c.beginPath(); c.moveTo(-1.3, 1.4); c.lineTo(1.3, 1.4); c.lineTo(1.3, -.06); c.bezierCurveTo(.88, -.08, x + .74, -.38, x + .46, -.52); c.quadraticCurveTo(x + .24, -.47, x + .14, -.55); c.quadraticCurveTo(x + .04, -.65, x, -.68); c.quadraticCurveTo(x - .04, -.65, x - .14, -.55); c.quadraticCurveTo(x - .24, -.47, x - .46, -.52); c.bezierCurveTo(x - .74, -.38, -.88, -.08, -1.3, -.06); c.closePath();
+    c.beginPath(); c.moveTo(-1.3, 1.4); c.lineTo(1.3, 1.4); c.lineTo(1.3, -.42); c.bezierCurveTo(.8, -.46, .6, -.8, 0, -.8); c.bezierCurveTo(-.6, -.8, -.8, -.46, -1.3, -.42); c.closePath();
     c.fillStyle = H.h; c.fill(); c.lineWidth = lw * .4; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke();
     c.strokeStyle = H.hl; c.lineWidth = .048; c.lineCap = 'round'; const px = x + .34;   // the parting's end at the back of the crown
-    for (const [ex, ey, mx, my] of [[-.82, .04, -.5, .62], [-.6, -.24, -.2, .4], [-.3, -.4, .02, .22], [.04, -.48, .26, .14], [.38, -.38, .5, .18], [.72, -.14, .72, .4]]) { c.beginPath(); c.moveTo(px, .74); c.quadraticCurveTo(x + mx, my, x + ex, ey); c.stroke(); }
+    for (const [ex, ey, mx, my] of [[-.82, .04, -.5, .62], [-.6, -.24, -.2, .4], [-.3, -.56, .02, .16], [.04, -.64, .26, .06], [.38, -.54, .5, .12], [.72, -.14, .72, .4]]) { c.beginPath(); c.moveTo(px, .74); c.quadraticCurveTo(x + mx, my, x + ex, ey); c.stroke(); }
     c.beginPath(); c.moveTo(px, .74); c.quadraticCurveTo(px + .06, .9, px - .06, 1.02); c.lineWidth = .032; c.stroke();
     if (!bare) { c.beginPath(); c.moveTo(-1.2, .46); c.quadraticCurveTo(0, .22, 1.2, .46); c.lineTo(1.2, 1.4); c.lineTo(-1.2, 1.4); c.closePath(); c.fillStyle = 'rgba(6,4,12,.45)'; c.fill(); }   // the cap's shade
     c.restore();

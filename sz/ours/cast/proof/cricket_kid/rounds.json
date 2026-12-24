@@ -1,0 +1,16 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a brand or letter on the cap, and the key trait is lost."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "24cfe5aa413cf97f",
+   "director_round": 5
+  }
+ ]
+}

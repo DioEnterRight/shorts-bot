@@ -1,0 +1,43 @@
+{
+ "id": "rider",
+ "stage": "mid",
+ "round": 1,
+ "sha": "5eb043bc4b60c940",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b9598132f3c50ab2",
+  "sight": "2995",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The graphite helmet with the pushed-up visor, the face with its blush and stubble, the blue windcheater with its reflective stripe and the dark boots all read against the cream and teal kitchen. The dark bag blends a little with the dark cabinet at the left edge in the first strip frame (0 to 0.3 s). That is a note, not a fault, because the bag's edge outline still separates it and he walks away from the cabinet. The pack's sheet shows no part lost in this light.",
+   "2": "Yes. He reaches the lamp on the box at about 1.1 s and lifts it by the handle. It hangs under the fist at about 1.6 s and swings a little as he walks, with no slide. At about 2.0 to 3.8 s he lowers it onto the far box, and it rests on the top. At 3.9 s he lets go with the fist still on the handle, and the free arm then drops to his side. Nothing passes through his body, and the lamp does not clip the box or the legs.",
+   "3": "Yes. The helmet stays seated on the head through the walk and the turn. The bag stays on his back in every frame, and its straps keep their place. He has no loose cloth or hair to detach."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-0.3 s",
+    "what": "The dark bag merges slightly with the dark cabinet at the left edge in the first strip frame.",
+    "fix": "Optional: start him a few cm further from the cabinet."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
