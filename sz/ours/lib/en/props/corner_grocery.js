@@ -36,10 +36,7 @@ export const WALK = { for: .9, legs: [
   at: { 'awning arms': .3, 'front door': 2.7, 'stock room door': 22.6 } };
 
 export async function demo(ctx) {
-  const { showcase } = await import('../world/showcase.js'), S = await build(ctx, { parent: ctx.scene });
-  const box = new THREE.Box3().setFromObject(S.group), none = Object.fromEntries(S.opens.map(o => [o.name, 0]));
+  const { stage } = await import('../lib/stage.js'), S = await build(ctx, { parent: ctx.scene }), none = Object.fromEntries(S.opens.map(o => [o.name, 0])), st = o => ({ open: { ...none, 'awning arms': 1, ...o }, lights: 1 });
   // the four pictures of the target: outside, inside, the register on its counter, the stock room
-  const views = [{ pos: [-8.2, 1.7, 9.6], look: [-.6, 2.5, 0], fov: 40 }, { pos: [-.2, 1.65, -2.0], look: [-1.9, 1.45, -6.6], fov: 58 }, { pos: [-2.95, 1.75, -4.1], look: [-2.1, 1.35, -2.9], fov: 48 }, { pos: [.4, 1.55, -9.4], look: [-.2, 1.25, -12], fov: 52 }];
-  const V = await showcase(ctx, S.group, { front: 'z', box, groundY: 0, views, strip: [] });
-  return { ...V, model: S.group, api: S, update(t) { V.update(t); const i = Math.floor(t + 1e-6); S.set({ open: { ...none, 'awning arms': 1, 'register drawer': i === 2 ? 1 : 0, 'stock room door': i === 1 ? .8 : 0 }, lights: 1 }); } };
+  return stage(ctx, S, { kind: 'street', views: [{ pos: [-7.6, 1.5, 9.4], look: [-1.0, 2.75, -.4], fov: 47, set: st() }, { pos: [.2, 1.6, -2.2], look: [-1.75, 1.6, -7], fov: 62, inside: true, set: st({ 'stock room door': .85 }) }, { pos: [-2.95, 1.8, -4.05], look: [-2.1, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) }, { pos: [-.1, 1.5, -9.35], look: [-.15, 1.2, -12], fov: 58, inside: true, half: 3, set: st() }] });
 }

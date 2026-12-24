@@ -13,7 +13,6 @@
 // Vertex attribute aAge = [ao, edge], 0..1: grime where ao is low, wear and a thin light line where edge is high. Geometry without aAge counts as open and unworn.
 // Base colours are kept near grey on purpose: the grade adds about 1.3 times saturation.
 import * as THREE from 'three';
-import * as ML from '../materials/lib.js';
 import { rng } from '../core/util.js';
 
 // every scan with the first 12 characters of its sha256 (tests/test_aged_textures.py): a changed picture is a changed library
@@ -174,6 +173,10 @@ const MADE = {
   brushed: () => { const h = hair(512, 160, 9, 0, 1.2); return picture(512, 1, (u, v, i) => { const s = fb(u, v, 3, 256, 2, 1) * .6 + fb(u, v, 6, 128, 5, 2) * .4; return [s * .30 - h[i] * .2 + fb(u, v, 4, 4, 3, 2) * 1.0, .5 + (s - .5) * .32 + (fb(u, v, 5, 4, 1) - .5) * .3 + h[i] * .12]; }); },
   cast: () => picture(512, 1, (u, v) => { const g = fb(u, v, 90, 90, 1, 2), p = fb(u, v, 34, 34, 6, 3); return [g * .85 + p * 1.1 - sst(.68, .8, fb(u, v, 22, 22, 9, 2)) * .5, .5 + (p - .5) * .5]; }),
   hammered: () => { const h = hair(512, 120, 3); return picture(512, 1, (u, v, i) => [fb(u, v, 9, 9, 1, 2) * 5 + fb(u, v, 60, 60, 4, 2) * .4 - h[i] * .25, .5 + (fb(u, v, 12, 12, 7) - .5) * .5]); },
+  // zinc flowers: cells that each lie a little differently to the light
+  spangle: () => { const N = 13, X = (a, b, s) => RND[((a % N + N) % N * 131 + (b % N + N) % N * 7919 + s * 1013) & 65535]; return picture(512, 1, (u, v) => { const x = u * N, y = v * N, a = Math.floor(x), b = Math.floor(y); let d1 = 9, id = 0, h = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const dx = x - (a + i + X(a + i, b + j, 1)), dy = y - (b + j + X(a + i, b + j, 2)), d = dx * dx + dy * dy; if (d < d1) { d1 = d; id = X(a + i, b + j, 3); h = dx * (X(a + i, b + j, 4) - .5) + dy * (X(a + i, b + j, 5) - .5); } }
+    return [h * 5 + fb(u, v, 60, 60, 2, 2) * .25, .34 + id * .32 + (fb(u, v, 9, 9, 6) - .5) * .2]; }); },
   peel: () => picture(256, 1, (u, v) => { const s = fb(u, v, 7, 60, 2, 2); return [s * .45 + fb(u, v, 24, 24, 1, 2) * .55, .5 + (s - .5) * .25 + (fb(u, v, 6, 6, 4) - .5) * .25]; }),
   fibre: () => { const h = hair(512, 1500, 21); return picture(512, 1, (u, v, i) => { const m = fb(u, v, 6, 6, 1), f = fb(u, v, 170, 170, 3, 1), k = .735 + (m - .5) * .07 + (f - .5) * .05 - h[i] * .05; return [f * .35 + h[i] * .35 + m, .5, k, k, k]; }, true); },
   marble: () => { const A = rgb('#e9e5dc'), B = rgb('#8f8d8a'), D = rgb('#c9b89a'); return picture(1024, 1, (u, v) => { const w1 = fb(u, v, 3, 3, 1, 5) - .5, w2 = fb(u, v, 4, 4, 11, 5) - .5, d = u + v, ridge = (p, s) => 1 - Math.abs(Math.sin(Math.PI * p + s));
@@ -216,7 +219,7 @@ async function build(ctx) {
     nickel: () => metal('#bdb8ae', .2, 'handled', .42, { tCol: '#9a8f7e', gCol: '#2a2722', wCol: '#dcd7cc' }), copper: () => metal('#a8694a', .3, 'handled', .42, { tCol: '#7a5648', gCol: '#241712', wCol: '#cf9273' }), steel: () => metal('#a2a4a6', .34, 'brushed', .36, { tCol: '#8b8782', gCol: '#26231f', wCol: '#c9cbcc' }),
     blued: () => metal('#262b35', .3, 'handled', .42, { metal: .9, tCol: '#6d5a4c', gCol: '#15120f', wCol: '#8d9096', wear: .7 }), iron: () => metal('#39383a', .5, 'hammered', .4, { metal: .8, tCol: '#6f5746', gCol: '#1a1613', wCol: '#7d7b79', tarnish: .7 }, 1),
     cast_iron: () => metal('#2c2b2d', .56, 'cast', .22, { metal: .55, tCol: '#80604a', gCol: '#1b1511', wCol: '#6d6a68', wRough: .36, wear: .8, line: .8 }, 1.1), rusty_iron: () => mineral('#5b3a28', 'rust', 1.1, .78, { map: [1, .8, 0], tone: .25, wear: .55, wCol: '#4b4644', wMetal: .7, wRough: .45, gCol: '#1f130c' }, 1.4),
-    galvanized: () => { const g = ML.galvanized(), m = new THREE.MeshStandardMaterial().copy(g); return age(m, { map: [1, 1, 1], grime: .6, wear: .3, line: .4, tone: .1, smudge: .2, wMetal: 1, wCol: '#c2c5c7', wRough: .35, gCol: '#3a3631', tarnish: .3, tCol: '#a09a90' }); },
+    galvanized: () => metal('#a3a6a8', .42, 'spangle', .5, { metal: .85, grime: .6, wear: .3, tone: .08, smudge: .2, tarnish: .35, tCol: '#a39c92', gCol: '#3a3631', wCol: '#c2c5c7' }, 1.05, .8),
     oak: () => wood('#8a6a48', 'oak_col', 1.4, .5, { map: [1.15, .8, 0], wCol: '#b89a72' }), oak_dark: () => wood('#4a3022', 'oak_col', 1.4, .42, { map: [1.5, .7, 0], wCol: '#85603f' }), walnut: () => wood('#4a3226', 'walnut_col', 1.2, .4, { map: [1.6, .8, 0], wCol: '#7d5c44' }),
     pine_raw: () => std({ color: C('#a98c66'), metalness: 0, roughness: .82, envMapIntensity: .6, map: scan('pine_col', .9), normalMap: scan('pine_nor', .9), normalScale: ns(1.1) }, { is: ['WOOD'], map: [1.1, 1, 0], grime: .7, wear: .35, line: .5, tone: .2, fibre: .5, gCol: '#2b2017', wCol: '#c9b08a', wRough: .85 }),
     timber_weathered: () => std({ color: C('#7d7364'), metalness: 0, roughness: .9, envMapIntensity: .5, map: scan('weathered_col', 1), normalMap: scan('weathered_nor', 1), normalScale: ns(1.3) }, { is: ['WOOD'], map: [1.2, 1, 0], grime: .7, wear: .4, line: .5, tone: .2, fibre: .5, gCol: '#1f1a15', wCol: '#a39884', wRough: .9 }),

@@ -21,15 +21,18 @@ import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 import * as L from '../core/layout.js';
 import { vnoise } from '../core/util.js';
-const { G, rng, fbm, sst, rgb, mixc, mul, pn, memo } = M, TAU = Math.PI * 2, PI = Math.PI;
+const { G, rng, fbm, sst, memo } = M, TAU = Math.PI * 2, PI = Math.PI;
 const V = a => a?.isVector3 ? a.clone() : new THREE.Vector3(...a), C = h => new THREE.Color(h);
 
 // ── surfaces (UV in metres, one bake each, tinted) ─────────────────────────────────────────────────────────────────────
-const pv = (u, v, a, b, s) => { const f = (x, y) => vnoise(x * a + s, y * b + s * 1.7); return (f(u, v) * (1 - u) + f(u - 1, v) * u) * (1 - v) + (f(u, v - 1) * (1 - u) + f(u - 1, v - 1) * u) * v; };
+// seamless noise from a table (a, b = cells across the picture, up to 256): thirty times faster than the sine noise of kit/mat.js at these sizes
+const TB = (() => { const R = rng(4242), t = new Float32Array(65536); for (let i = 0; i < 65536; i++) t[i] = R(); return t; })(), cell = (x, y, a, b, s) => TB[(((x % a) + s * 57) & 255) << 8 | (((y % b) + s * 113) & 255)];
+const pv = (u, v, a, b, s) => { const x = u * a, y = v * b, i = Math.floor(x), j = Math.floor(y), f = x - i, h = y - j, fx = f * f * (3 - 2 * f), fy = h * h * (3 - 2 * h); return (cell(i, j, a, b, s) * (1 - fx) + cell(i + 1, j, a, b, s) * fx) * (1 - fy) + (cell(i, j + 1, a, b, s) * (1 - fx) + cell(i + 1, j + 1, a, b, s) * fx) * fy; };
+const pn = (u, v, p, s) => pv(u, v, p, p, s) * .5 + pv(u, v, p * 2, p * 2, s + 1) * .25 + pv(u, v, Math.min(256, p * 4), Math.min(256, p * 4), s + 2) * .125 + pv(u, v, Math.min(256, p * 8), Math.min(256, p * 8), s + 3) * .0625;
 const tex = (key, n, tile, fn, strength) => memo('stage_t' + key, () => { const t = M.bake(n, fn, { strength, rough: true }); for (const k of ['map', 'normalMap', 'roughnessMap']) t[k].repeat.set(1 / tile, 1 / tile); return t; });
 const mat = (key, t, col, o = {}) => memo('stage_m' + key + col, () => new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, color: C(col), roughness: 1, metalness: 0, vertexColors: true, ...o }));
 // one plank: wandering year rings, fine fibres, pores, a few dents; grain along v
-const woodT = () => tex('wood', 1024, .9, (u, v) => { const w = pn(u, v, 2, 3), w2 = pn(u, v, 5, 11), ring = sst(-.3, .95, Math.sin((u * 11 + (w - .47) * 3.2 + w2 * 1.1) * TAU)), f = pv(u, v, 150, 5, 2), g = pv(u, v, 380, 9, 7), pore = sst(.62, .82, g), dent = sst(.66, .74, pn(u, v, 13, 21));
+const woodT = () => tex('wood', 1024, .9, (u, v) => { const w = pn(u, v, 2, 3), w2 = pn(u, v, 5, 11), ring = sst(-.3, .95, Math.sin((u * 11 + (w - .47) * 3.2 + w2 * 1.1) * TAU)), f = pv(u, v, 150, 5, 2), g = pv(u, v, 256, 9, 7), pore = sst(.62, .82, g), dent = sst(.66, .74, pn(u, v, 13, 21));
   const k = (.70 + .22 * f + .20 * ring + .22 * (w - .47)) * (1 - .30 * pore) * (1 - .16 * dent); return [.92 * k, .84 * k * (1 - .05 * ring), .74 * k * (1 - .10 * ring), .55 + f * .16 + ring * .10 - pore * .22 - dent * .16, .36 + .16 * f + .16 * pore + .16 * w2]; }, 2.2);
 const plasterT = () => tex('plaster', 512, 2.4, (u, v) => { const a = pn(u, v, 3, 5), b = pn(u, v, 11, 2), c = pn(u, v, 46, 9), k = .80 + .22 * a + .07 * b + .03 * c; return [k, k * (.985 + .02 * a), k * (.95 + .06 * a), a * .5 + b * .4 + c * .10, .82 + .1 * b]; }, 2.6);
 const paintT = () => tex('paint', 512, .8, (u, v) => { const s = pv(u, v, 90, 3, 4), n = pn(u, v, 5, 3), sp = sst(.70, .80, pn(u, v, 19, 8)), k = .84 + .14 * n + .08 * s - .10 * sp; return [k, k, k, .5 + s * .20 + n * .1 - sp * .15, .34 + .14 * n + .14 * s + .2 * sp]; }, 1.3);

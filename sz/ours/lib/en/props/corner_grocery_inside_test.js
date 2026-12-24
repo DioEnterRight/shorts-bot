@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { DIM } from './corner_grocery_dims.js';
 import { kit, PLAN } from './corner_grocery_kit.js';
-import { inside, WALK_IN, VIEWS_IN } from './corner_grocery_inside.js';
+import { inside, sunIn, WALK_IN, VIEWS_IN } from './corner_grocery_inside.js';
 const { X, D, C, TOP } = DIM;
 const maybe = async f => { try { return await import(f); } catch (e) { console.warn('inside test without', f, String(e)); return null; } };
 
@@ -18,7 +18,8 @@ export async function demo(ctx) {
   K.flush();
   const none = Object.fromEntries(K.opens.map(o => [o.name, 0])), api = { group: K.group, set: p => { K.set(p); return api; }, opens: K.opens, sections: K.sections, fixed: { ...K.fixed, 'stand-in': 'test only' }, drawn: K.drawn, state: K.state, anchors: {}, dims: {}, walk: WALK_IN };
   api.set({ open: none, lights: 1 });
-  const { showcase } = await import('../world/showcase.js'), V = await showcase(ctx, K.group, { front: 'z', box: new THREE.Box3().setFromObject(K.group), groundY: 0, views: VIEWS_IN, strip: [], figure: false });
-  const V4 = V.views.length - VIEWS_IN.length;   // our own views first
-  return { ...V, dur: VIEWS_IN.length, model: K.group, api, update(t) { const i = Math.floor(t + 1e-6); V.update(V4 + Math.min(i, VIEWS_IN.length - 1)); inn.mirror(true); api.set({ open: { ...none, ...(VIEWS_IN[Math.min(i, VIEWS_IN.length - 1)].open || {}) }, lights: 1 }); } };
+  const sun = sunIn(ctx, K), n = VIEWS_IN.length; let cur = -1; ctx.defaultDome.visible = false;
+  return { dur: n, model: K.group, api, update(t) { const i = Math.max(0, Math.min(n - 1, Math.floor(t + 1e-6))), v = VIEWS_IN[i];
+    if (i !== cur) { cur = i; api.set({ open: { ...none, ...(v.open || {}) }, lights: 1 }); sun(v.room); inn.mirror(v.room === 'sales floor'); }
+    ctx.setCam(v.pos, v.look, v.fov); ctx.setFocus(new THREE.Vector3(...v.pos).distanceTo(new THREE.Vector3(...v.look)) * .8, { range: 3, max: 2 }); } };
 }
