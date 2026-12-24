@@ -14,11 +14,13 @@ export { DIM };
 // the parts of the other lanes; one that is not there yet is left out
 const part = async f => { try { return await import(f); } catch (e) { console.warn('corner grocery without', f, String(e)); return null; } };
 
+const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2]];   // to come: ['counter_scale', PLAN.SCALE, -PI / 2], ['coffee_mill', PLAN.MILL, PI / 2]
+
 export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1 } = {}) {
   const K = await kit(ctx, { parent }); await front(ctx, K, { name });
   const inn = await part('./corner_grocery_inside.js'); if (inn) await inn.inside(ctx, K);
   // the counter's machines: models of their own, the clerk's side towards -X
-  for (const [n, at, ry] of [['cash_register', PLAN.REGISTER, -PI / 2], ['counter_scale', PLAN.SCALE, -PI / 2], ['coffee_mill', PLAN.MILL, PI / 2]]) { const m = await part(`./${n}.js`); if (m) K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); }
+  for (const [n, at, ry] of MACHINES) { const m = await part(`./${n}.js`); if (m) K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); }
   K.flush();
   const { group, opens, sections, fixed, drawn, state } = K, v = (...a) => new THREE.Vector3(...a);
   const set = p => { K.set(p); return api; };
