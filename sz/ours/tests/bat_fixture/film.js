@@ -31,7 +31,7 @@ export async function build(ctx) {
   const hit = bat0(0).hit;
   // the ball: from the bowler's hand, one bounce, onto the face at K.hit, back past the bowler
   const ballAt = t => { const rel = K.hit - .62, bnc = K.hit - .2, p0 = V(8.6, 1.5, .1), p1 = V(2.5, DIM.ball, hit.z + .02), arc = (p, q, u, h) => p.clone().lerp(q, u).add(V(0, 4 * h * u * (1 - u), 0));
-    if (t <= rel) return p0; if (t < bnc) return arc(p0, p1, seg(t, rel, bnc), .1); if (t <= K.hit) return arc(p1, hit, seg(t, bnc, K.hit), .06); const u = t - K.hit; return hit.clone().add(V(11 * u, 1.5 * u - 1.1 * u * u, .5 * u)); };
+    if (t <= rel) return p0; if (t < bnc) return arc(p0, p1, seg(t, rel, bnc), .1); if (t <= K.hit) return arc(p1, hit, seg(t, bnc, K.hit), .06); const u = t - K.hit; return hit.clone().add(V(7.5 * u, 1.9 * u - 1.4 * u * u, .4 * u)); };
   const where = t => act === 'carry' ? V(0, 0, 0) : act === 'pair' ? V(0, 0, 0) : t < K.stand ? w1.clone().setX(along(sAt(t))[0]).lerp(at0, ss(seg(t, K.walk, K.stand))) : at0.clone().add(V(.13 * ss(seg(t, K.top, K.act)), 0, 0));
   const pose = t => {
     if (act === 'pair') { const r = bat0(0, null); r.S.lookAt = [2.2, .9, 6]; r.S.E = face('smile', t); return r; }

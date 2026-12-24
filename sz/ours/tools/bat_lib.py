@@ -23,7 +23,7 @@ SLUG = "ex-bat"
 PAGE, FIX, PROOF, QC = f"episodes/{SLUG}/index.html", OURS / "tests" / "bat_fixture", cast_lib.PROOF / "cricket_kid", WS / "qc" / SLUG
 F = 1 / 30
 MOMENTS = {"stance": 82 * F, "tap": 97 * F, "top of the backlift": 129 * F, "contact": 142 * F, "follow-through": 160 * F}   # frames of tests/bat_fixture/film.js (its K)
-STRIP = [20, 54, 68, 90, 97, 112, 120, 127, 136, 139, 140, 141, 142, 143, 145, 148, 151, 186]
+STRIP = [20, 54, 68, 90, 97, 112, 120, 127, 136, 140, 141, 142, 143, 144, 146, 149, 152, 186]
 
 
 def bench() -> None:
