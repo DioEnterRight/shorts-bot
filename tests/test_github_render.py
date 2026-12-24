@@ -77,6 +77,38 @@ def test_shards_give_way_to_waiting_jobs():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_a_late_runner_stops_no_shard_while_slots_are_free():
+    """24 Dec 2026: Checks waited 46 s for a runner with most slots free, and the uncut run was thrown away for it"""
+    wait = [a_run("Checks", "queued", "11:59:14")]
+    long = [a_run("Checks", "queued", "11:51:00")]
+    farm = [a_run("Render chunks x", "in_progress", "11:59:59")]
+    got = node("a[0].map(([r, f, b]) => m.verdict(r, Date.parse('2026-12-15T12:00:00Z'), { newer: 0, shards: 5 }, f, b ?? Infinity))",
+               [(wait, 0, 15), (wait, 0, 16), (wait, 0, None), (long, 0, 3), (farm, 24, 3)])
+    assert got[0] is None and "Checks" in got[1] and "Checks" in got[2] and "Checks" in got[3] and "kit farm" in got[4]
+
+
+BUSY = """
+import * as m from %s;
+const [running, broken] = process.argv.slice(1).map(Number), old = new Date(Date.now() - 60000).toISOString();
+globalThis.fetch = async url => { const u = String(url), at = u.includes('/shorts-bot/');
+  if (broken && u.includes('/kratos/')) return { ok: false, status: 500 };
+  const runs = at && u.includes('status=queued') ? [{ id: 1, name: 'Checks', status: 'queued', created_at: old }] : u.includes('/kratos/') && u.includes('status=in_progress') ? [{ id: 9, name: 'CI', status: 'in_progress', created_at: old }] : [];
+  const jobs = u.includes('/runs/9/jobs') ? Array.from({ length: running }, (_, i) => ({ id: i, name: 'x', status: 'in_progress', started_at: old })) : [];
+  return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ workflow_runs: runs, jobs }) }; };
+console.log(JSON.stringify(await m.check()));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("running, broken, stops", [(4, 0, False), (18, 0, True), (4, 1, True)])
+def test_the_slots_of_every_repo_are_counted_and_unknown_means_full(running, broken, stops):
+    js = BUSY % json.dumps((Path(__file__).parents[1] / "sz/ours/ci/lane.mjs").as_uri())
+    env = {**os.environ, "GITHUB_REPOSITORY_OWNER": "o", "GITHUB_RUN_ID": "1", "RUNNER_NAME": "r"}
+    r = subprocess.run(["node", "--input-type=module", "-e", js, str(running), str(broken)], capture_output=True, text=True, check=True, env=env)
+    assert bool(json.loads(r.stdout)) == stops
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
 def test_place_is_among_the_running_shards_not_the_matrix_number():
     def job(i, name, runner, status="in_progress"):
         return {"id": i, "name": name, "runner_name": runner, "status": status, "started_at": f"2026-12-15T11:0{i}:00Z"}
