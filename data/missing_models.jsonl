@@ -171,3 +171,5 @@
 {"ts": "2026-12-24T15:57:21Z", "video": "20261224-210536-en-a-p-giannini-and-the-orange", "by": "claude", "asked": "top_hat_snail", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 12 prop 2"}
 {"ts": "2026-12-24T19:33:32Z", "video": "20261225-003508-en-the-coin-nobody-wanted-to-be", "by": "claude", "asked": "sausage_string", "then": "made/sausage_string", "where": "beat 4 prop 1"}
 {"ts": "2026-12-24T19:33:43Z", "video": "20261225-003508-en-the-coin-nobody-wanted-to-be", "by": "claude", "asked": "sausage string", "then": "made/sausage_string", "where": "beat 4 prop 1"}
+{"ts": "2026-12-24T20:34:36Z", "video": "20261225-014954-hi-exam-kit-table-outside-board", "by": "claude", "asked": "kit_pouch", "then": "made/kit_pouch", "where": "beat 3 prop 2"}
+{"ts": "2026-12-24T20:34:42Z", "video": "20261225-014954-hi-exam-kit-table-outside-board", "by": "claude", "asked": "kit pouch", "then": "made/kit_pouch", "where": "beat 3 prop 2"}

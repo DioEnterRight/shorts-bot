@@ -5205,6 +5205,24 @@
       "video_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
       "status": "produced",
       "created": "2026-12-25T01:47+05:30"
+    },
+    {
+      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
+      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
+      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
+      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261225-014954-hi-exam-kit-table-outside-board",
+      "status": "produced",
+      "created": "2026-12-25T03:21+05:30"
     }
   ],
   "backlog": [
@@ -6092,73 +6110,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
-      "title": "Exam Table Wala ✏️",
-      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
-      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
-      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
-      "why_care": "Every student remembers the pen panic.",
-      "payoff": "एक पेन भूलने की घबराहट, ₹21,000 की कमाई।",
-      "visual_moments": [
-        "Panicked kids at the gate",
-        "Kit being handed over the table",
-        "Table packed up at the bell"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Galat Time Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 700,
-            "unit": "kit",
-            "unit_price": 60,
-            "amount": 42000,
-            "seller": "hero",
-            "buyer": "board exam students"
-          },
-          {
-            "kind": "cost",
-            "amount": 17500,
-            "why": "700 kits at ₹25 of pen, pouch, pencil"
-          },
-          {
-            "kind": "cost",
-            "amount": 3500,
-            "why": "helper"
-          }
-        ],
-        "net": 21000,
-        "context": [
-          {
-            "amount": 25,
-            "why": "cost of one kit"
-          }
-        ]
-      },
-      "research_basis": "evergreen; boards Feb–Mar",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
     },
     {
       "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
