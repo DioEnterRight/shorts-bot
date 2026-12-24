@@ -66,7 +66,7 @@ STEP_LINE = {
 }
 
 HANDS_ASK = """HANDS: open EVERY grip crop and answer it with ONE word in "hands". Look at the edge where the hand meets the thing, then ask whether a
-person would hold this thing there.
+person would hold this thing there. A grip crop is cut close on purpose: never report its framing or what it cuts off.
 - ok: fingers or fist close round the part a person would take (handle, neck, rim, both sides of a box) or the palm rests on it, and they touch.
 - gap: air or background between the hand and the thing it should hold; the thing hangs under or beside the hand.
 - inside: part of the hand is sunk into the thing, or the thing comes out through the hand where it cannot.

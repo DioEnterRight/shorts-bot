@@ -315,7 +315,8 @@ def brief(plan: dict, step: str, lang: str | None = None, shown: list[str] | Non
     if not rows:
         return ""
     return ("VARIETY PLAN OF THIS FILM (variety/plan.json; chosen so that this film is unlike the last ten). Do exactly these options; do not swap one and do not fall back on "
-            "the usual way. The examples show the FORM only: never copy their story, object or words. Every quality rule stays as it is and wins over an option.\n" + "\n".join(rows))
+            "the usual way. The examples show the FORM only: never copy their story, object or words. Every quality rule stays as it is and wins over an option. "
+            "The number of lines and the place of the plant come from STRUCTURE here, not from a template or an example.\n" + "\n".join(rows))
 
 
 def note_shown(plan: dict, step: str, lang: str | None = None, path: Path | None = None) -> None:
