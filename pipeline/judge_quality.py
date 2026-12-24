@@ -92,16 +92,18 @@ def check(files: list, place: bool, call=ask_opus, refs: list | None = None, rou
     if len(files) > MOST:      # evenly over the angles
         files = [files[round(i * (len(files) - 1) / (MOST - 1))] for i in range(MOST)]
     got: list[dict] = []
-    for n in range(2 * rounds + 1):
-        if len(got) == rounds and n <= rounds + 1 and abs(min(verdict(got, files, refs, place)["pictures"].values()) - FLOOR) <= NEAR:
+    first = rounds
+    tries, spare = 0, 1      # one round may fail
+    while len(got) < rounds and tries < rounds + spare:
+        try:
+            r = score_round(files, refs, call, f"{Path(str(files[0])).name}|{tries}")
+        except Exception as e:  # noqa: BLE001 - a judge that fails gives no numbers
+            print(f"quality: no numbers ({str(e)[:120]})")
+            r = {}
+        tries += 1
+        got += [r] if r else []
+        if len(got) == rounds == first and abs(min(verdict(got, files, refs, place)["pictures"].values()) - FLOOR) <= NEAR:
             rounds *= 2      # a score moves about .3 between runs: so near the line it is asked twice as often
-        if len(got) < rounds:
-            try:
-                r = score_round(files, refs, call, f"{Path(str(files[0])).name}|{n}")
-            except Exception as e:  # noqa: BLE001 - a judge that fails gives no numbers
-                print(f"quality: no numbers ({str(e)[:120]})")
-                r = {}
-            got += [r] if r else []
     return verdict(got, files, refs, place) if len(got) == rounds else {"ok": False, "why": "the judge did not give every picture its numbers"}
 
 
