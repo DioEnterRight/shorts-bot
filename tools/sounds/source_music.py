@@ -294,8 +294,10 @@ class Source:
             raise Refused("licence or author differ in FSD50K's own table")
         done["evidence"] = dict(done["evidence"], says=info[clip]["license"], where=(
             f"{source_fsd50k.PAGE} FSD50K.metadata/{split}_clips_info_FSD50K.json clip {clip}"))
-        archive = source_fsd50k.Archive(source_fsd50k.PARTS[split], self.work)
-        return clear(done), archive.member(entries[f"FSD50K.{split}_audio/{clip}.wav"]), ".wav"
+        entry = entries[f"FSD50K.{split}_audio/{clip}.wav"]
+        if item["kind"] == "instrument" and entry["size"] / 88200 >= 12:
+            done["kind"] = "music"  # The list does not know the length of these clips.
+        return clear(done), source_fsd50k.Archive(source_fsd50k.PARTS[split], self.work).member(entry), ".wav"
 
     def track(self, item):
         done, facts = self.cleared(item)
