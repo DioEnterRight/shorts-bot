@@ -50,7 +50,7 @@ def loaf(o, x0, x1, r, node="", mat="satin", seg=4, rl=None, uv="box"):
     bm = bmesh.new()
     rings = []
     for end, q, s in ((x0, rl, 1), (x1, r, -1)):
-        ks = range(seg + 1) if s > 0 else range(seg, -1, -1)
+        ks = range(seg, -1, -1) if s > 0 else range(seg + 1)   # flat end, round, full width | full width, round, flat end
         if q <= 0:
             ks = [0]
         for k in ks:
@@ -62,7 +62,6 @@ def loaf(o, x0, x1, r, node="", mat="satin", seg=4, rl=None, uv="box"):
             bm.faces.new([a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]])
     bm.faces.new(rings[0])
     bm.faces.new(rings[-1][::-1])
-    # first k = 0 is the flat end: ring order runs flat end -> full width -> flat end
     return S._add(S._from_bm(bm), node, mat, uv=uv)
 
 
@@ -264,7 +263,7 @@ RO = (.238, -.092)   # y, z of its middle
 for s in (-1, 1):
     with S.part(name="rosette", longest=.05):
         bm = bmesh.new()
-        nr, na, R0 = 13, 80, .0355
+        nr, na, R0 = 11, 80, .0355
         rings = []
         for j in range(nr + 1):
             q = j / nr
