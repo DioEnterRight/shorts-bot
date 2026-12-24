@@ -1,36 +1,42 @@
 {
  "id": "cricket_kid",
  "stage": "rough",
- "round": 6,
- "sha": "04456551c75db9d1",
+ "round": 7,
+ "sha": "85043a32f1b4f981",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "25aa551cc1525631",
-  "sight": "2031",
+  "film_sha": "8c6be694a949bbb4",
+  "sight": "4067",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, he is the same cast. The head is a round ball with a heavy outline. The heavy-lidded eyes, smile and cheek blush match the pack. The torso is the same capsule, the limbs are stick limbs, the fists are mitten-like with a cuff, and the shoes are small boots with flat colour. Small differences: the shoes are a bit chunkier and taller, with laces. There are tiny dust ticks on the shorts and tee, which the pack figures don't have. The cap's red gradient is a little shinier than the pack's flat areas. None of these reads as a different cast.",
-   "2": "Yes, from all three views. Front: a red cap worn back to front, a hair tuft through its strap opening, a sky-blue tee, navy shorts, white shoes and a red cuff. The bat is hidden in the front view, which is expected. Side and 3/4: the cap brim points back, the bat handle with its red grip stands up behind the shoulder, and the orange side panel shows. Back: the bat lies upright on the back with its blade down to the hip under a cream cloth sash, and the black nape-cut hair is visible. The navy shorts are only a thin band, so the white side stripe is barely readable. The bat's lower blade is hard to see in the side view.",
-   "3": "Nothing floats or tears. Front view: the cloth loop is a clean diagonal sash. 3/4 and side views: the bat handle sits right on the back edge of the torso. Its outline touches the torso outline but doesn't cross it. Back view: the cap's rear brim is drawn as a thin flat band, which is a little flat but stable. The hair tuft stays in the cap opening in every view. Small inconsistency: the bat's length and blade shoulder look different in the side view than in the back view.",
-   "4": "Yes. He is an ordinary boy of today: deep skin, short black hair, casual street-cricket clothes. There is no caricature, no deity look, no brand, no lettering and no real emblem. The hair tuft is drawn as short strokes and could be read as dreadlocks. It stays neutral, but keep it as plain short hair.",
-   "5": "Yes. Across all eight phases the feet land on the ground line with shadows. The lifted foot comes off the ground in the swing phases and the leg bends forward. The cap, bat, sash and tee panels stay attached to the body in every frame, with no drift or flicker. In the top-row crossing frame the legs overlap briefly, but it still reads as a walk."
+   "1": "Same cast. The kid has the pack's round head, thick black outline, stick arms and legs, flat colour areas, mitten fists with a cuff and boot-like shoes, and the same half-lidded smirk. The differences are meant ones: brown skin and blush, black hair, a red cap, a diagonal cloth strap, and dusty cream shoes with brown laces where the pack has teal. One small difference: the back view shows ears, but the pack's back views show none.",
+   "2": "Yes, from all three angles. Front: red cap worn backwards with a black hair tuft through the strap opening, sky-blue tee with orange side panels, red bracelets, white shoes. Side: the brim points backwards, the bat handle with its red grip stands up behind the shoulder, and the orange panel shows. Back: the bat blade with its taped toe sits under a diagonal cloth loop, and the hair is cut to the nape. The navy shorts are only a thin band under the tee. The white side stripe shows only as a faint white line at the side-view hem.",
+   "3": "No tears or floating parts, and nothing crosses the outline. The hair tuft stays inside the cap opening in every view. The bat and loop stay attached to the back in the side and back views. Note: in the lower-row walk frames 2 and 3 (turned toward the camera) the bat and its red grip are hidden behind the body, while frames 1 and 4 show the handle at the left edge. That reads as a turn, not a jump.",
+   "4": "Yes. He is an ordinary kid in street cricket kit, with no caricature, deity look, brand, lettering or emblem. Note: the skin reads medium brown, a little lighter than 'deep skin' in the facts.",
+   "5": "Yes. In the top-row side walk the feet land on the ground line and swap front to back, and the knees bend forward on the lifted leg. The costume, cap, bat and loop stay on the body in all eight frames. The arms swing a little."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "side views",
-    "what": "The bat's visible length and blade shoulder in the 3/4 and side views don't quite match the back view. The blade is mostly hidden behind the torso.",
-    "fix": "Optional: show a little of the blade edge below the torso at the back in the side view so it matches the back view."
+    "time": "back view",
+    "what": "The kid's ears show in the back view, but the pack cast shows no ears in any view.",
+    "fix": "Optional: hide the ears behind the hair to match the pack."
+   },
+   {
+    "severity": "note",
+    "time": "walk frames 6-7 (lower row, 2nd and 3rd)",
+    "what": "The bat handle and red grip are hidden when the body turns toward the camera. Frames 1 and 4 show them.",
+    "fix": "Optional: let a little of the handle show above the shoulder in these frames."
    },
    {
     "severity": "note",
     "time": "all views",
-    "what": "The shorts are a very thin band, so the white side stripe barely shows.",
-    "fix": "Optional: make the stripe a touch bolder or the shorts band a little taller."
+    "what": "The skin tone is a medium brown. The white side stripe on the shorts is barely visible, because the tee hides most of the shorts.",
+    "fix": "Optional: go a shade deeper on the skin, and lengthen the shorts a little or brighten the stripe."
    }
   ],
   "fixes": []
@@ -82,6 +88,12 @@
     "The hair lock on the cap reads as a logo glyph",
     "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a br"
    ]
+  },
+  {
+   "round": 6,
+   "sha": "04456551c75db9d1",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

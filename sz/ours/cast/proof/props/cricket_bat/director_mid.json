@@ -1,33 +1,20 @@
 {
  "id": "cricket_bat",
  "stage": "mid",
- "round": 1,
- "sha": "955288795426cec9",
- "verdict": "fix",
+ "round": 2,
+ "sha": "1b7f6a218d96687f",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Contact is at the bat's toe on a ground-level ball, not the face. The swing is a low edge-on sweep.",
-   "where": "4.4-4.83 s, bat swing and ball placement",
-   "fix": "Rework the downswing and contact so the face meets a ball placed about 15-25 cm above the toe. Add a visible forward follow-through and the ball's exit."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. The ball vanishes by 4.83 s.",
-   "where": "4.4-4.83 s (mid_strip rows 2-3)",
-   "fix": "Time the downswing so the face is square to the ball at contact. Put the ball about 15-25 cm above the toe, on the middle of the face. Have the bat travel through and forward with the blade angled, then follow through up to the shoulder. Show the ball leaving the bat over the next 2-3 frames."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "57b38b330c8a6f62",
-  "sight": "3163",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "dc9022859a57a791",
+  "sight": "3986",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. In rough_views.jpg it reads at once as a boy batting: backwards red cap, sky-blue tee, navy shorts. The bat reads as a cricket bat, with a ribbed red grip, blue binding, sloping shoulders, a flat cream blade, scuffs and a taped toe. Nothing floats, tears or shows a hole. The bat sits in front of or beside the legs and does not pass through the body. The ball rests on the ground at the toe in the stance views.",
-   "2": "Yes. In g02, g03, g04 and g06 the left fist is at the top of the handle, with the butt knob just above it. The right fist is close under it, with the binding showing below. The cuffs sit on the correct sides: left hand cuff to camera right, right hand cuff to camera left. Both fists close round the handle, and the red grip shows between them. This holds in the carry (g01, one hand at the middle of the handle), the backlift (g05), the follow-through (g07) and the finish (g08). The only blemishes are small jagged red edges where the grip leaves the fists (g02, g03, g04, g06). They are tiny at phone size, so I treat them as a note.",
-   "3": "Mostly, but the contact does not read as a real drive. Carry (0-1.8 s), stance (2.4-2.7 s), taps (3.2 s) and the raised backlift are fine, with no pop and no clipping. After the backlift, the blade swings down edge-on as a thin horizontal bar for about 2 frames, like a low sweep. At contact (4.73 s) the bat hangs nearly vertical beside the feet. The ball sits on the ground touching the bat's toe, so the toe tip meets it, not the face. At 4.83 s the bat is horizontal and the ball is gone from the frame. The finish (5.33 s onward, bat up over the shoulder) is good."
+   "1": "Yes. All three angles read at once as a boy in a back-to-front red cap batting. The bat reads as a street-cricket bat: long handle with ribbed red grip and blue binding, sloping shoulders, flat face, taped toe, light scuffs. Nothing floats, nothing passes through the body, and no part shows a hole. In the front backlift view the raised bat and fists sit in front of the face and cover the mouth. That is a framing note, not a fault.",
+   "2": "Yes. In the stance, tap, backlift, contact and follow-through crops (g02 to g08), two dark fists sit stacked on the handle. The grip shows as a thin red band between them, and the red grip cap and blue binding show at the ends. The top hand is high, the lower hand sits just under it, and the order looks right for a right-hander. The fists close round the handle and no gap shows. In the carry (g01) the single right fist sits over the handle, which comes out on both sides.",
+   "3": "Yes. The strip reads as one stroke. At about 1.8 s he carries the bat at his side. At about 2.4 s the hands take the stance grip. At 2.7 to 3.2 s he taps. At about 4.3 s the backlift goes up. He strides, and at about 4.73 s the face meets the red tennis ball. The bat then sweeps through and finishes high over the shoulder at about 5.3 s. The ball is met by the blade, there is no pop, and the bat and hands never pass through the torso or legs. The swing from contact to the high finish is fast, but that suits a drive."
   },
   "hands": {
    "g01": "ok",
@@ -41,42 +28,28 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "4.4-4.83 s (mid_strip rows 2-3)",
-    "what": "The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. The ball vanishes by 4.83 s.",
-    "fix": "Time the downswing so the face is square to the ball at contact. Put the ball about 15-25 cm above the toe, on the middle of the face. Have the bat travel through and forward with the blade angled, then follow through up to the shoulder. Show the ball leaving the bat over the next 2-3 frames."
-   },
-   {
     "severity": "note",
-    "time": "2.4-4.73 s",
-    "what": "The red grip and knob edges where they leave the fists are slightly jagged, a notch in the outline. It is tiny at phone size.",
-    "fix": "Optional: soften the outline or fist overlap at the grip ends."
-   },
-   {
-    "severity": "note",
-    "time": "4.83 s (g07)",
-    "what": "A stray dark thumb or finger blob sticks out below the lower fist. It is readable as a thumb.",
-    "fix": "Optional: tuck it closer to the handle."
+    "time": "rough view 3, backlift",
+    "what": "The raised bat and fists cover the mouth in the front view.",
+    "fix": "None needed for the model. Keep it in mind when framing the film."
    }
   ],
-  "fixes": [
-   {
-    "what": "Contact is at the bat's toe on a ground-level ball, not the face. The swing is a low edge-on sweep.",
-    "where": "4.4-4.83 s, bat swing and ball placement",
-    "fix": "Rework the downswing and contact so the face meets a ball placed about 15-25 cm above the toe. Add a visible forward follow-through and the ball's exit."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. The ball vanishes by 4.83 s.",
-    "where": "4.4-4.83 s (mid_strip rows 2-3)",
-    "fix": "Time the downswing so the face is square to the ball at contact. Put the ball about 15-25 cm above the toe, on the middle of the face. Have the bat travel through and forward with the blade angled, then follow through up to the shoulder. Show the ball leaving the bat over the next 2-3 frames."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
   "mid_strip.jpg"
  ],
  "grips": 8,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "955288795426cec9",
+   "verdict": "fix",
+   "fixes": [
+    "Contact is at the bat's toe on a ground-level ball, not the face. The swing is a low edge-on sweep.",
+    "The drive does not read as a cricket stroke. The blade sweeps low and edge-on, then at contact hangs near-vertical. The ball lies on the ground at the toe, so the toe tip meets it, not the flat face. "
+   ]
+  }
+ ]
 }

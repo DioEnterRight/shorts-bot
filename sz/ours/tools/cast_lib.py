@@ -45,7 +45,7 @@ QUESTIONS = {
             "Strip: does the person take the prop, walk with it and set it down the way a person does (no slide, no pop, nothing passes through the body)?",
             "Does loose cloth, hair or headwear stay attached while walking?"],
     "final": ["(How these pictures are made: they are single frames of a film at its final settings, with its motion blur. In the middle frame of final_scene.jpg the person is in mid-step: the swinging leg and the "
-              "shoes are soft there, and only they may be; anything else that lets the background through is a fault. The engine also throws the sun's shadow of the person's own arm on their clothes.) Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
+              "shoes are soft there, and only they may be; anything else that lets the background through is a fault. The engine also throws the sun's shadow of the person's own arm on their clothes, and the window a bright square of sun. Call a part see-through only when lines or colours of the background go on inside the outline.) Side by side at full final quality: does our character look as good as the pack character next to it (line, colour, detail, charm)? Name exactly what is weaker, if anything.",
               "At phone size, do the face and the costume read in half a second?",
               "Is there any render fault (edge, hole, flicker, a wrong overlap) on the figure in these frames?"],
 }
