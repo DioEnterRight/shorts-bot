@@ -13,3 +13,7 @@ Assumed [A]: every other measure, the plan, the ceiling height, checked linoleum
 Labels and signs are invented; no brand is shown.
 
 Checks before the first picture: opencheck and walkcheck, 4 repair passes (door pins behind the leaf, outside awning brackets, a sleeve for the scale's stem, refrigerator hinges on the outer edge, ladder brackets from below, the camera's way).
+
+## Look 1 (24 December, five views at .6 size, opened and looked at)
+Good: shopfront, awning, shelves of goods, tin ceiling, checked floor, light. Defects: flour sacks read as flattened balls; the stock room's back wall is bare; dark blotchy knots repeat over every board; counter and bulkhead panels are blank slabs; the cash register's sides are plain and its keys have no numbers.
+Changed: printed pillow-shaped sacks; boarding, a rack with oil cans and cartons, a broom; own board texture without knots; panels in raised mouldings with a brass line; frames and a rosette on the register, numbered keys.
