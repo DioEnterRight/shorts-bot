@@ -1639,6 +1639,12 @@
       "video_id": "oE3taBFZQpk",
       "local_id": "20261223-212825-hi-razai-rental-for-wedding-gue",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-24T11:43:05+00:00",
+      "video_id": "kA_9_X25f54",
+      "local_id": "20261224-130342-en-chester-carlson-and-the-phot",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2661,6 +2667,10 @@
     {
       "ts": "2026-12-24T09:19:45+00:00",
       "local_id": "20261223-212825-hi-razai-rental-for-wedding-gue"
+    },
+    {
+      "ts": "2026-12-24T11:43:05+00:00",
+      "local_id": "20261224-130342-en-chester-carlson-and-the-phot"
     }
   ],
   "attempts": [
@@ -3938,6 +3948,11 @@
       "ts": "2026-12-24T09:19:45+00:00",
       "local_id": "20261223-212825-hi-razai-rental-for-wedding-gue",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-24T11:43:05+00:00",
+      "local_id": "20261224-130342-en-chester-carlson-and-the-phot",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4232,5 +4247,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-24T11:31:11+00:00"
+  "last_reconcile": "2026-12-24T11:43:05+00:00"
 }

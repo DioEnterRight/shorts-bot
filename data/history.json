@@ -5405,7 +5405,8 @@
       "ig_state": "posted",
       "yt_video_id": "XFm-oh65MC4",
       "yt_state": "posted",
-      "published_at": "2026-12-10T17:13+05:30"
+      "published_at": "2026-12-10T17:13+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-142737-en-gym-memberships-vs-pay-per-v",
@@ -9981,12 +9982,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261224-130342-en-chester-carlson-and-the-phot",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T16:03+05:30",
       "slot": "2026-12-24 16:48",
       "ig_media_id": "18039630812911050",
       "ig_link": "https://www.instagram.com/reel/DhVFL37AjRA/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "kA_9_X25f54",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T17:13+05:30"
     }
   ],
   "version": 2,
