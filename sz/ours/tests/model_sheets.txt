@@ -1,1 +1,2 @@
-shop_goods props/shop_goods 0,1,2,3,4 .7 check
+shop_goods props/shop_goods 0,1,2,3,4 .7
+shop_goods_check props/shop_goods&part=counter 0 .3 check
