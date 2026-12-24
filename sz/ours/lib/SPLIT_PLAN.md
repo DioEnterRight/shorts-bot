@@ -1,6 +1,6 @@
 # Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)
 
-Planned at 347bf76f; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
+Planned at 4c025202; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
 sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit and SZ pack files are listed by reference, never moved.
 
 | kind | en (to match) | en ready | hi ready | gap |
@@ -60,12 +60,12 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | sz/ours/cast/in_saree.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/cast/in_sherwani.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/cast/in_uncle.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
-| sz/ours/models/INDEX.json | 248, 261, 267, 872, 886, 1006, 1020, 1097 … | rewrite |
+| sz/ours/models/INDEX.json | 248, 261, 267, 872, 886, 2413, 2427, 2504 … | rewrite |
 | sz/ours/models/MODELS.md | 14, 95 | rewrite |
 | sz/ours/props/class40.js | 34, 35 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/class40_walk.js | 1 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/cast_fixture/film.js | 3, 13, 28 | kept: comment, or a hash-bound file whose imports are episode-relative |
-| sz/ours/tests/door_test/film.js | 27 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/tests/door_test/film.js | 28 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/door_test/film_props.js | 15, 16 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/look_film/film.js | 22 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/stage_fixture/film.js | 50, 84 | kept: comment, or a hash-bound file whose imports are episode-relative |
