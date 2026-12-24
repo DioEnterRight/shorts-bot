@@ -5268,7 +5268,8 @@
       "ig_state": "posted",
       "yt_video_id": "_BZu2eM0rrU",
       "yt_state": "posted",
-      "published_at": "2026-12-10T05:36+05:30"
+      "published_at": "2026-12-10T05:36+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-025525-en-sunk-cost-fallacy-at-the-cin",
@@ -9837,12 +9838,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261224-003023-en-why-recipients-paid-for-lett",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T03:28+05:30",
       "slot": "2026-12-24 04:48",
       "ig_media_id": "18086947172741202",
       "ig_link": "https://www.instagram.com/reel/DhTyzEMN8s_/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "RLPLSjrVBVA",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T05:37+05:30"
     }
   ],
   "version": 2,
