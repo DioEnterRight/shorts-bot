@@ -1,0 +1,202 @@
+{
+ "mirror": "robj1925/free-sfx-library",
+ "commit": "813cc8a0956de622a273504a2d173e1462894e3b",
+ "units": {
+  "packs-1": [
+   "kenney-casino-audio",
+   "kenney-music-jingles",
+   "kenney-sci-fi-sounds",
+   "burnes-retail-therapy-sample-pack",
+   "burnes-captsubtle-melon",
+   "burnes-cat-meows",
+   "burnes-chairmat",
+   "burnes-kitchen-knives",
+   "burnes-madameberry-stream-noises",
+   "burnes-nazdynate-electromagnetic-sounds",
+   "burnes-organic-wooshes",
+   "burnes-paper-cutter",
+   "burnes-record-fuzzies",
+   "burnes-small-can",
+   "burnes-books-paper-writing",
+   "burnes-bottle-plops",
+   "burnes-fans-and-drones",
+   "burnes-japanese-pull-saw",
+   "burnes-keyboard-sounds",
+   "burnes-pill-bottles",
+   "burnes-rubik-s-cube",
+   "burnes-slide-whistle",
+   "burnes-smol-mechanisms",
+   "burnes-toolbox-rummaging",
+   "sfx-kit",
+   "redeclipse"
+  ],
+  "packs-2": [
+   "plinkfx"
+  ]
+ },
+ "packs": {
+  "kenney-casino-audio": {
+   "folder": "sounds/lavender-cc0-sounds/kenney_casinoaudio/",
+   "notice": "licenses/lavender-cc0-sounds/kenney_casinoaudio/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/casino-audio"
+  },
+  "kenney-music-jingles": {
+   "folder": "sounds/lavender-cc0-sounds/kenney_musicjingles/",
+   "notice": "licenses/lavender-cc0-sounds/kenney_musicjingles/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/music-jingles"
+  },
+  "kenney-sci-fi-sounds": {
+   "folder": "sounds/lavender-cc0-sounds/sci-fi-sounds/",
+   "notice": "licenses/lavender-cc0-sounds/sci-fi-sounds/License.txt",
+   "author": "Kenney",
+   "page": "https://kenney.nl/assets/sci-fi-sounds"
+  },
+  "burnes-retail-therapy-sample-pack": {
+   "folder": "sounds/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/",
+   "notice": "licenses/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-captsubtle-melon": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - CaptSubtle - Melon/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - CaptSubtle - Melon/_README.txt",
+   "author": "Ben Burnes and CaptSubtle",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-cat-meows": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Cat Meows/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Cat Meows/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-chairmat": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Chairmat/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Chairmat/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-kitchen-knives": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Kitchen Knives/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Kitchen Knives/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-madameberry-stream-noises": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - MadameBerry - Stream Noises/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - MadameBerry - Stream Noises/_README.txt",
+   "author": "Ben Burnes and MadameBerry",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-nazdynate-electromagnetic-sounds": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/_README.txt",
+   "author": "Ben Burnes and NazdyNate",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-organic-wooshes": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Organic Wooshes/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Organic Wooshes/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-paper-cutter": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Paper Cutter/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Paper Cutter/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-record-fuzzies": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Record Fuzzies/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Record Fuzzies/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-small-can": {
+   "folder": "sounds/lavender-cc0-sounds/Micro Pack - Small Can/",
+   "notice": "licenses/lavender-cc0-sounds/Micro Pack - Small Can/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-books-paper-writing": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Books Paper Writing (Jan 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Books, Paper, Writing (Jan 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-bottle-plops": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Bottle Plops (Apr 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Bottle Plops (Apr 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-fans-and-drones": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-japanese-pull-saw": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-keyboard-sounds": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Keyboard Sounds (Mar 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Keyboard Sounds (Mar 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-pill-bottles": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Pill Bottles (Jun 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Pill Bottles (Jun 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-rubik-s-cube": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Rubik's Cube (Feb 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Rubik's Cube (Feb 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-slide-whistle": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Slide Whistle (Aug 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Slide Whistle (Aug 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-smol-mechanisms": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Smol Mechanisms (May 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Smol Mechanisms (May 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "burnes-toolbox-rummaging": {
+   "folder": "sounds/lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/",
+   "notice": "licenses/lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/_README.txt",
+   "author": "Ben Burnes",
+   "page": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds"
+  },
+  "sfx-kit": {
+   "folder": "sounds/sfx-kit/",
+   "notice": "licenses/sfx-kit/LICENSE",
+   "author": "Wyzowl",
+   "page": "https://github.com/wyzowl/sfx-kit"
+  },
+  "plinkfx": {
+   "folder": "sounds/plinkfx/",
+   "notice": "licenses/plinkfx/LICENSE-SOUNDS.txt",
+   "author": "Maximilian Feix",
+   "page": "https://github.com/maximilianfeix/plinkfx",
+   "only": ".wav"
+  },
+  "redeclipse": {
+   "folder": "sounds/redeclipse-ambience/",
+   "notice": "licenses/redeclipse-ambience/read.txt",
+   "author": "garsipal",
+   "page": "https://github.com/orgs/redeclipse/discussions/1347"
+  }
+ }
+}

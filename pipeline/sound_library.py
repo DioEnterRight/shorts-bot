@@ -137,7 +137,20 @@ def connect(path):
     return db
 
 
-def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top=5, encoder=None):
+def _fits(row, mood, vocals, bpm, key, content_id):
+    """The music filters. A sound that does not state the asked-for fact does not pass."""
+    return ((mood is None or mood in row.get("mood", ())) and (vocals is None or row.get("vocals") == vocals)
+            and (bpm is None or bpm[0] <= (row.get("bpm") or -1) <= bpm[1]) and (key is None or row.get("key") == key)
+            and (content_id is None or row.get("content_id") in content_id))
+
+
+def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top=5, encoder=None, credited=False,
+           mood=None, vocals=None, bpm=None, key=None, content_id=None):
+    """Rank sounds for a scene. Sounds that need a credit line appear only for callers that will show it.
+
+    For music: mood="sad", vocals="no", bpm=(90, 120), key="A minor", content_id={"low", "unknown"} (risk of a claim
+    by YouTube's Content ID: low, possible or unknown).
+    """
     terms = tokens(query)
     if not terms or top < 1:
         return []
@@ -164,6 +177,8 @@ def search(query, *, db=None, kind=None, min_len=0., max_len=1e7, lang="en", top
             similarities = vectors @ encoder.text([query])[0]
         for (body,) in candidates:
             row = json.loads(body)
+            if row.get("credit") and not credited or not _fits(row, mood, vocals, bpm, key, content_id):
+                continue
             label = words.get(row["id"], set())
             hits = label.intersection(terms)
             literal = len(hits) / len(terms)
@@ -241,6 +256,18 @@ def fetch(key, *, db=None, cache=CACHE):
     if len(raw) != row["length"] or sha(raw) != row["sha256"]:
         raise ValueError("Sound digest mismatch")
     return atomic(dest, raw)
+
+
+def credits(keys, *, db=None):
+    """The credit lines a film owes for the sounds it uses, each once. CC0 sounds need none."""
+    conn = connect(catalogue(db))
+    try:
+        found = [conn.execute("SELECT body FROM items WHERE id=?", (key,)).fetchone() for key in dict.fromkeys(keys)]
+    finally:
+        conn.close()
+    if None in found:
+        raise KeyError("Unknown sound id")
+    return list(dict.fromkeys(line for (body,) in found if (line := json.loads(body).get("credit"))))
 
 
 def select(query, *, assess, generate=None, **filters):
