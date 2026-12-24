@@ -1,1 +1,18 @@
-export const WALK = { for: .9, legs: [{ name: 'saloon', keys: [[0, -8, 2.9, .1, -3, 2.5, .1, 70], [6, 6, 2.9, .1, 8, 2.5, .1, 70]] }], at: {} };
+// br_pos_van_walk.js: the camera's way through the sorting van br_pos_van.js for the full-model test (lib/walk.js plays it, tools/walkcheck.mjs measures it): in by the gangway at the registered end, down the
+// counter, through the exchange bay and the lavatory, out at the other end and round the outside. Model frame (metres), keys [t, x, y, z, look x, y, z, fov]; a cut stands between two legs. `at`: the
+// second at which a part starts to work: doors on the way by hand, the rest measured with `walkcheck.mjs --plan`. The net is let down outside first; inside, the lever and the net's door go together.
+const legs = [
+  ['in at the registered end', [[0, -13.2, 2.7, .38, -9, 2.4, .38, 44], [1.6, -10.9, 2.6, .38, -9, 2.35, .38, 56], [2.8, -9.5, 2.6, .38, -7, 2.4, .3, 66], [4.0, -8.75, 2.8, .05, -7.8, 2.15, 1.0, 72], [5.4, -8.35, 2.85, -.25, -7.2, 2.1, 1.05, 72], [6.8, -7.35, 2.75, -.3, -6.5, 2.05, 1.05, 70], [8.4, -6.4, 2.75, -.3, -4.9, 2.2, 1.1, 70], [10, -5.7, 2.75, -.3, -4.3, 2.3, 1.2, 70]]],
+  ['lock-up cupboards', [[0, -8.5, 2.7, .55, -8.2, 1.75, -.85, 66], [6.4, -5.1, 2.7, .55, -5.0, 1.75, -.85, 66]]],
+  ['sorting saloon', [[0, -5.6, 2.75, .25, -3.8, 1.95, -.7, 66], [3, -3.4, 2.7, .3, -2.0, 1.95, -.75, 66], [5.6, -.6, 2.7, .3, .8, 1.95, -.75, 66], [7.4, 1.0, 2.7, .3, 2.6, 1.9, -.8, 66]]],
+  ['the bags', [[0, 2.2, 2.75, -.35, .8, 2.05, 1.0, 68], [3, -1.6, 2.7, -.35, -3.0, 2.0, 1.0, 68]]],
+  ['main doors', [[0, 2.5, 2.85, -.2, 4.4, 2.2, 1.1, 68], [2.4, 3.1, 2.8, -.25, 4.6, 2.2, 1.1, 68], [4.2, 3.9, 2.8, .1, 4.5, 2.3, -1.1, 70], [6.4, 4.4, 2.75, .4, 4.5, 2.3, -1.1, 72]]],
+  ['the lever and the net door', [[0, 4.9, 2.85, -.25, 6.8, 2.0, 1.0, 66], [3, 5.6, 2.8, -.35, 7.1, 1.95, 1.0, 68]]],
+  ['sink and oven', [[0, 4.9, 2.7, .35, 5.9, 1.9, -.85, 66], [2.4, 5.7, 2.75, .3, 6.0, 1.9, -.9, 66], [4.6, 6.3, 2.75, .25, 6.75, 2.15, -.9, 66]]],
+  ['lavatory', [[0, 7.5, 2.8, .4, 8.5, 2.3, -.3, 66], [1.4, 8.25, 2.75, .62, 8.5, 2.3, -.4, 68], [2.6, 8.5, 2.74, .1, 8.45, 2.1, -1.0, 72], [3.6, 8.5, 2.74, -.32, 8.25, 1.7, -.9, 76], [5.4, 8.52, 2.76, -.4, 8.15, 1.8, -.85, 78], [6.8, 8.45, 2.74, -.45, 8.7, 2.1, -1.05, 78], [8.4, 8.2, 2.7, -.45, 8.95, 2.15, -1.0, 76]]],
+  ['out at the far end', [[0, 6.9, 2.8, .1, 9, 2.4, .38, 62], [1.6, 8.2, 2.7, .36, 9.5, 2.45, .38, 60], [3.2, 10.9, 2.65, .38, 13, 2.4, .38, 58]]],
+  ['the net side', [[0, 13.2, 2.7, 4.6, 8.4, 1.9, .9, 44], [2.4, 10.2, 2.5, 4.6, 6.9, 1.8, 1.2, 46], [4.6, 7.6, 1.5, 4.4, 6.4, 1.1, 1.1, 48], [6.8, 4.6, 2.0, 4.6, 4.2, 1.8, 1.2, 48], [9, .6, 1.2, 3.9, 0, 1.0, 1, 48], [11.2, -3.2, 2.1, 4.6, -4.6, 1.9, 1.2, 48], [13.4, -6.2, 1.2, 4.4, -6.8, .9, 1, 48], [14.6, -9.5, 2.4, 6.2, -6.8, 1.9, .8, 48]]],
+  ['the far side', [[0, -4.6, 2.2, -6.0, -1.5, 1.7, -1.2, 46], [2, -1.2, 1.2, -4.0, 0, .9, -1, 46], [4, 3.2, 2.2, -5.4, 4.4, 2.0, -1.2, 46], [5.2, 6.2, 3.6, -6.2, 4.6, 2.6, -1.0, 46]]]];
+const start = {}; let T = 0; const out = legs.map(([name, keys]) => { start[name] = T; const q = { name, keys: keys.map(k => [+(T + k[0]).toFixed(3), ...k.slice(1)]) }; T = q.keys.at(-1)[0]; return q; });
+export const WALK = { for: .9, legs: out, at: Object.assign({}, /*plan*/{}/*plan*/, { 'gangway door 1': 1.0, 'lavatory door': start.lavatory + .7, 'gangway door 2': start['out at the far end'] + .2, 'exchange lever': start['the lever and the net door'] + 1, 'net door': start['the lever and the net door'] + 1, 'main door R': start['main doors'] + .15, 'door curtain R': start['main doors'] + 1.3, 'main door L': start['main doors'] + 3.9, 'door curtain L': start['main doors'] + 5.1,
+  'closet lid': start.lavatory + 3.6, 'closet seat': start.lavatory + 4.5 }) };
