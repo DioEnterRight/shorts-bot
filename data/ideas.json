@@ -5187,6 +5187,24 @@
       "video_id": "20261224-221140-en-bait-money-at-a-bank",
       "status": "produced",
       "created": "2026-12-25T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why does a shopkeeper who accepts a debased coin end up losing money when it is passed on?",
+      "question": "Who loses when a bad coin is passed along?",
+      "hook": "A fake coin loses money for whoever holds it last.",
+      "angle": "A hot-potato story: a light coin passes from a customer to a baker to a butcher to a tailor, each swapping it for goods. The last person stuck holding it eats the loss. It ties into Gresham's law, but shows the human game. The video would frame it as an illustrative everyman tale, not a documented person.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "two_timelines",
+        "hook": "impossible_object",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
+      "status": "produced",
+      "created": "2026-12-25T01:47+05:30"
     }
   ],
   "backlog": [
@@ -6467,43 +6485,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why does a shopkeeper who accepts a debased coin end up losing money when it is passed on?",
-      "title": "The Coin Nobody Wanted to Be Holding",
-      "question": "Who loses when a bad coin is passed along?",
-      "hook": "A fake coin loses money for whoever holds it last.",
-      "angle": "A hot-potato story: a light coin passes from a customer to a baker to a butcher to a tailor, each swapping it for goods. The last person stuck holding it eats the loss. It ties into Gresham's law, but shows the human game. The video would frame it as an illustrative everyman tale, not a documented person.",
-      "why_care": "It's a tiny model of how scams and bubbles pass losses to the last person in line.",
-      "payoff": "Every hand lost nothing, until the last one.",
-      "visual_moments": [
-        "Coin travelling hand to hand across town shops",
-        "Last shopkeeper weighing the coin and going pale",
-        "Scale tipping on a counter"
-      ],
-      "fact_status": "documented",
-      "category": "money_cons",
-      "format": "story",
-      "series": "Greatest Cons",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_object",
-        "structure": "two_timelines",
-        "hook": "impossible_object",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "Evergreen; general principles from Fed Gresham's-law sources.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T00:33+05:30"
     },
     {
       "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
