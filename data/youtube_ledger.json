@@ -1633,6 +1633,12 @@
       "video_id": "fgZVsX8WtlI",
       "local_id": "20261224-054642-en-santander-uk-s-christmas-day",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-24T06:56:27+00:00",
+      "video_id": "3wDJRos4d0k",
+      "local_id": "20261224-081507-en-e-f-hutton-check-kiting",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2647,6 +2653,10 @@
     {
       "ts": "2026-12-24T04:31:20+00:00",
       "local_id": "20261224-054642-en-santander-uk-s-christmas-day"
+    },
+    {
+      "ts": "2026-12-24T06:56:27+00:00",
+      "local_id": "20261224-081507-en-e-f-hutton-check-kiting"
     }
   ],
   "attempts": [
@@ -3914,6 +3924,11 @@
       "ts": "2026-12-24T04:31:20+00:00",
       "local_id": "20261224-054642-en-santander-uk-s-christmas-day",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-24T06:56:27+00:00",
+      "local_id": "20261224-081507-en-e-f-hutton-check-kiting",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4208,5 +4223,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-24T06:47:03+00:00"
+  "last_reconcile": "2026-12-24T06:56:27+00:00"
 }
