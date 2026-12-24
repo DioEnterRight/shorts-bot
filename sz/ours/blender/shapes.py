@@ -248,8 +248,11 @@ def _finish(ob, uv, longest):
     acc, cnt, fc = np.zeros(len(co)), np.zeros(len(co)), np.repeat(face, 3)
     np.add.at(acc, vi, fc)
     np.add.at(cnt, vi, 1)
-    edge = np.where(fc > 0, .5 * fc + .5 * (acc / np.maximum(cnt, 1))[vi], 0)
-    if uv == "box" or (isinstance(uv, tuple) and uv[0] == "box"):   # ("box", du, dv, turned): the same, moved (every board its own grain) and turned a quarter
+    edge = np.where(fc > 0, np.round((acc / np.maximum(cnt, 1))[vi] * 32) / 32, 0)
+    if uv == "box" and max(ob.dimensions) < .035:   # a small turned part: one slanted projection, no seams, half the vertices
+        c = co[vi]
+        tx = np.stack([c[:, 0] + .6 * c[:, 2], c[:, 1] - .7 * c[:, 2]], 1)
+    elif uv == "box" or (isinstance(uv, tuple) and uv[0] == "box"):   # ("box", du, dv, turned): the same, moved (every board its own grain) and turned a quarter
         ax = np.abs(fn).argmax(1)
         c = co[vi]
         tx = np.where((ax == 0)[:, None], c[:, [2, 1]], np.where((ax == 1)[:, None], c[:, [0, 2]], c[:, [0, 1]]))
@@ -327,11 +330,16 @@ def write(path, longest=.06, textures=None, reach=.05, rays=14):
     t0 = time.time()
     bpy.context.view_layer.update()
     groups, cost = {}, {}
+    col = bpy.context.scene.collection
+    for ob in list(col.objects):   # one part in the scene at a time: Blender works out every part it holds on each update, and that is what made 200 parts slow
+        col.objects.unlink(ob)
     for ob, node_, mat, uv, o in PARTS:
         t = time.time()
+        col.objects.link(ob)
         f = _finish(ob, uv, o["longest"] or max(longest, max(ob.dimensions) / 6))
+        col.objects.unlink(ob)
         groups.setdefault((node_, mat, o["name"]), []).append(f)
-        c = cost.setdefault((o["name"] or node_ or "body", mat), [0, 0, 0.0])
+        c = cost.setdefault((o["name"] or node_.rstrip("0123456789 ") or "body", mat), [0, 0, 0.0])
         c[0], c[1], c[2] = c[0] + 1, c[1] + len(f["tris"]), c[2] + time.time() - t
     t1 = time.time()
     for (n, m), (c, tr, sec) in sorted(cost.items(), key=lambda q: -q[1][1])[:14]:
