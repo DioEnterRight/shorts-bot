@@ -3,6 +3,7 @@
 
     python sz/ours/tools/cast_round.py judge <id> <rough|mid|final>
     python sz/ours/tools/cast_round.py prop-judge <prop>
+    python sz/ours/tools/cast_round.py bat-judge                     the two-hand bat grip (its proof: bat_lib.py)
     python sz/ours/tools/cast_round.py measure <id> [--prop p]       hand_measure on the cast fixture -> <item's proof>/hand_measure.json
     python sz/ours/tools/cast_round.py measure-prop <p> [--who id]   the same for a hand prop (default holder: kurta)
     python sz/ours/tools/cast_round.py prop-sheets <p> [--who id]    the pictures of a prop with its own file (cast_lib.py prop does those of in_props.js)
@@ -226,6 +227,40 @@ def own_prop_judge(name: str) -> dict:
     return cast_lib.judge(name, "mid", pf=pf, questions=PROP_QUESTIONS, text=OWN_PROP_FACTS[name], sha=prop_sha(name))
 
 
+BAT_FACTS = ("A boy off to street cricket (red cap worn back to front, sky-blue tee, navy shorts) with a real wooden street-cricket bat: long handle with a ribbed red rubber grip and blue binding, sloping "
+             "shoulders, flat face, tape round the toe, scuffs, no lettering. A right-hander: left hand at the top of the handle, right hand close under it. He carries the bat in one hand, takes his stance, "
+             "taps the ground, lifts the bat back, drives a taped tennis ball and holds the finish.")
+BAT_QUESTIONS = [
+    "rough_views.jpg: stance, contact and finish from three angles. Is it at once readable as a boy batting, and does the bat read as a cricket bat? Name any part that floats, passes through the body or shows a hole.",
+    "Hands: do both hands close round the handle, together and in a right-hander's order, the way a real batter holds a bat, in every view?",
+    "mid_strip.jpg: carry, stance, taps, backlift, stride, contact, finish: does the drive read as one real cricket stroke, the ball met by the face, with no pop and nothing passing through the body?",
+]
+
+
+def bat_judge(claude=None, free=None) -> dict:
+    """The two-hand bat grip (bat_lib.py check and sheet made its proof): one strict round under the same count as every item."""
+    import bat_lib
+
+    pf = bat_lib.JUDGE
+    data = director.load_json(pf / "grips.json") or {}
+    if data.get("sha") != bat_lib.sha() or not data.get("stagecheck_pass"):
+        raise SystemExit("cricket_bat: judge refused, its sheets are missing, stale or their checks failed (run: bat_lib.py check, then sheet)")
+    if fix_rounds(pf) >= cast_lib.MAX_ROUNDS:
+        raise SystemExit(f"cricket_bat: {cast_lib.MAX_ROUNDS} fix rounds used, not saved")
+    real = director.judge
+    if claude or free:
+        director.judge = functools.partial(real, claude=claude, free=free)
+    try:
+        record = cast_lib.judge("cricket_bat", "mid", pf=pf, questions=BAT_QUESTIONS, text=BAT_FACTS, sha=data["sha"])
+    finally:
+        director.judge = real
+    result = {"stage": "mid", **strict(record, [g["id"] for g in director.grips_of({"grips": data["grips"]})]), "director": record["verdict"], "judge": record.get("judge"), "sha": record["sha"], "director_round": record["round"]}
+    if record.get("answer"):
+        (pf / "rounds.json").write_text(json.dumps({"rounds": [*rounds(pf), result]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"cricket_bat: STRICT {result['verdict']}, fix rounds {fix_rounds(pf)}/{cast_lib.MAX_ROUNDS}" + "".join(f"\n  - {r}" for r in result["reasons"]))
+    return result
+
+
 def judge(item: str, stage: str, is_prop: bool = False, claude=None, free=None) -> dict:
     """One judged round through cast_lib. claude / free: stand-ins for the model calls (tests); neither = the director's own judges."""
     pf = proof_dir(item, is_prop)
@@ -279,6 +314,8 @@ def status() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["bat-judge"]:
+        return 0 if bat_judge()["verdict"] == "pass" else 1
     if argv == ["status"]:
         print("\n".join(status()))
         return 0

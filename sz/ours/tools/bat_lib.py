@@ -37,6 +37,21 @@ def bench() -> None:
             shutil.copy2(f, ep / f.name)
 
 
+JUDGE = cast_lib.PROOF / "props" / "cricket_bat"
+
+
+def sha() -> str:
+    """The stamp of the bat's proof: the bat, how it is played, the fixture, the boy and the shared kit."""
+    p, c = OURS / "props", cast_lib.CAST
+    return cast_lib.bytes_sha(p / "cricket_bat.js", p / "cricket_bat_play.js", FIX / "film.js", FIX / "gully.js", FIX / "timeline.json", c / "in_cricket.js", c / "in_kit.js")
+
+
+def judge_views() -> None:
+    """The two sheets the judge reads by name."""
+    shutil.copy2(PROOF / "bat_views.jpg", JUDGE / "rough_views.jpg")
+    shutil.copy2(PROOF / "bat_strip.jpg", JUDGE / "mid_strip.jpg")
+
+
 def at(times) -> str:
     return ",".join(f"{t:.4f}" for t in times)
 
@@ -97,7 +112,7 @@ def check() -> int:
 def sheet(which: list[str]) -> None:
     bench()
     full = "s=1&nocap=1"
-    want = lambda k: not which or k in which  # noqa: E731
+    want = lambda k: not which or k in which
     whole, two = (.0, .16, 1, .86), [MOMENTS["stance"], MOMENTS["contact"], MOMENTS["follow-through"]]
     if want("views"):   # stance and drive from three angles
         tile([[(f, whole, 560) for f in shots(f"{full}&bg=studio&view={v}", two, f"v_{v}")] for v in ("front", "three", "bowler")], PROOF / "bat_views.jpg")
@@ -110,6 +125,16 @@ def sheet(which: list[str]) -> None:
     if want("fists"):
         st = shots(f"{full}&view=fists", [54 * F, 72 * F, *MOMENTS.values(), 145 * F], "fists_v")
         tile([[(f, (0, .22, 1, .78), 540) for f in st[i:i + 4]] for i in (0, 4)], PROOF / "bat_fists.jpg")
+        # the same close views one by one for the judge (cast_round.py bat-judge)
+        crops = JUDGE / "grips"
+        shutil.rmtree(crops, ignore_errors=True)
+        crops.mkdir(parents=True)
+        rows = []
+        for i, (f, (moment, hands)) in enumerate(zip(st, [("carried at the side while walking", "right hand"), ("both hands taking their stance grip", "both hands"), *((m, "both hands") for m in MOMENTS), ("just after the contact", "both hands")], strict=True)):
+            out = tile([[(f, (0, .22, 1, .78), 720)]], crops / f"g{i:02d}.jpg", 90)
+            rows.append({"file": out.relative_to(cast_lib.ROOT).as_posix(), "t": float(f.stem[1:]), "prop": "cricket bat", "moment": moment, "hands": f"cricket_batter {hands}"})
+        checked = json.loads((PROOF / "bat_check.json").read_text(encoding="utf-8"))
+        (JUDGE / "grips.json").write_text(json.dumps({"who": "cricket_batter", "prop": "cricket_bat", "stagecheck_pass": checked["ok"], "stagecheck": checked["stagecheck"]["lines"], "sha": sha(), "grips": rows}, indent=1) + "\n", encoding="utf-8")
     if want("pair"):
         tile([[(f, (0, .28, 1, .72), 1080) for f in shots(f"{full}&act=pair", [.5], "pair")]], PROOF / "bat_pair.jpg")
 
@@ -122,6 +147,8 @@ def main(argv: list[str]) -> int:
         return check()
     if argv[:1] == ["sheet"]:
         sheet(argv[1:])
+        if not argv[1:]:
+            judge_views()
         return 0
     if argv[:1] == ["stills"] and len(argv) == 4:
         bench()

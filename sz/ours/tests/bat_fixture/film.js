@@ -20,7 +20,7 @@ export const K = { walk: F30(54), grip: F30(75), stand: F30(80), tap: [F30(90), 
 export async function build(ctx) {
   const Q = ctx.Q, act = Q.get('act') || 'drive', view = Q.get('view') || 'film', bad = Q.get('bad') || '', studio = (Q.get('bg') || (act === 'pair' ? 'studio' : 'gully')) === 'studio', def = FORMS.cricket_batter;
   ctx.setRange(.1, 400);
-  if (studio) { await (await import('./world/studio.js')).build(ctx, { size: 2.4, color: '#cdc4b8' }); ctx.setState('studio'); } else await (await import('./gully.js')).build(ctx);
+  if (studio) { await (await import('./world/studio.js')).build(ctx, { size: 2.4, color: '#cdc4b8' }); ctx.setState('studio'); ctx.scene.background = new THREE.Color('#e9dcc6'); } else await (await import('./gully.js')).build(ctx);
   const a = R6.make(ctx, def), G = a.G, B = makeBat(ctx), W = act === 'drive' ? makeBall(ctx) : null; ctx.scene.add(B.group); B.group.userData.szGrip = 'handle'; if (W) ctx.scene.add(W.group);
   const pals = act === 'pair' ? [[CAST_CIVIL.kid, -.98], [(CAST_IN.cricket_kid || CAST_OPEN.cricket_kid), -.02]].map(([d, x]) => [R6.make(ctx, d), d, x]) : [];
   const YAW = 0, at0 = V(act === 'pair' ? 1.0 : 0, 0, 0), bowler = V(9, 1.35, .25), st = def.stride || .6, face = (n, t) => R6.expr({ ...exOf(def, n, R6.EX), blink: R6.blink(t, 3) });
