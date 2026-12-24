@@ -10015,12 +10015,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261224-160554-en-the-cancelled-check-receipt",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T18:39+05:30",
       "slot": "2026-12-24 19:12",
       "ig_media_id": "18102905678396563",
       "ig_link": "https://www.instagram.com/reel/DhVVpPChFcQ/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "pYWInzIbBMA",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T19:49+05:30"
     }
   ],
   "version": 2,

@@ -1645,6 +1645,12 @@
       "video_id": "kA_9_X25f54",
       "local_id": "20261224-130342-en-chester-carlson-and-the-phot",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-24T14:19:29+00:00",
+      "video_id": "pYWInzIbBMA",
+      "local_id": "20261224-160554-en-the-cancelled-check-receipt",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2671,6 +2677,10 @@
     {
       "ts": "2026-12-24T11:43:05+00:00",
       "local_id": "20261224-130342-en-chester-carlson-and-the-phot"
+    },
+    {
+      "ts": "2026-12-24T14:19:29+00:00",
+      "local_id": "20261224-160554-en-the-cancelled-check-receipt"
     }
   ],
   "attempts": [
@@ -3953,6 +3963,11 @@
       "ts": "2026-12-24T11:43:05+00:00",
       "local_id": "20261224-130342-en-chester-carlson-and-the-phot",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-24T14:19:29+00:00",
+      "local_id": "20261224-160554-en-the-cancelled-check-receipt",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4247,5 +4262,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-24T14:07:24+00:00"
+  "last_reconcile": "2026-12-24T14:19:29+00:00"
 }
