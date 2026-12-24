@@ -19,7 +19,7 @@ export function build() {
     opens: [{ name: 'door', part: 'cupboard door', kind: 'hinge', axis: [0, 1, 0], min: 90, outline: [[x, T, -z], [x, T, z], [x, H - T, z], [x, H - T, -z]], eye: [.7, H / 2, 0], inside: ['red jar', 'tin can', 'blue ball', 'blue jar', 'red ball', 'pale box'],
       motion: 'swing', limits: { deg: [0, 110] }, source: 'A', set: k => set({ door: k }) }],
     sections: [room('lower room', T, H / 2 - T / 2, ['red jar', 'tin can', 'blue ball']), room('upper room', H / 2 + T / 2, H - T, ['blue jar', 'red ball', 'pale box'])],
-    walk: { for: .9, legs: [{ name: 'to the open door', keys: [[0, 1.25, .5, -.48, .2, .25, .1, 62], [1.5, 1.12, .44, -.42, .2, .25, .1, 62], [3, .78, .36, -.14, 0, .23, 0, 46], [4, .68, .3, -.05, 0, .25, 0, 42]] }], at: { door: 1 } } };
+    walk: { for: .9, legs: [{ name: 'to the open door', keys: [[0, 1.02, .5, -.48, .1, .25, .06, 56], [1.5, .98, .44, -.4, .12, .25, .12, 58], [3, .78, .36, -.14, 0, .23, 0, 46], [4, .68, .3, -.05, 0, .25, 0, 42]] }], at: { door: 1 } } };
   return set({ door: 0 });
 }
 export async function demo(ctx) { const { showcase } = await import('../world/showcase.js'), A = build(); ctx.scene.add(A.group); return { ...await showcase(ctx, A.group, { front: 'x', state: 'studio', figure: false, strip: [] }), model: A.group, api: A }; }

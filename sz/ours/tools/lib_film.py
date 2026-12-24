@@ -149,25 +149,35 @@ def episode(entries: list[dict]) -> Path:
 # ───────────────────────── the test's own test ─────────────────────────
 SMOKE = {   # what is planted -> (the tool, its verdict line, the words the log must hold)
     "clean walk": ("walk", {}, "WALKCHECK: pass", ""), "shut": ("walk", {"plant": "shut"}, "WALKCHECK: FAIL", "FAIL works"),
-    "clean film": ("stage", {}, "STAGECHECK: pass", ""), "hangs": ("stage", {"at": [2.7, 1.0, 1.08]}, "", "the model hangs"),
-    "through the wall": ("stage", {"yaw": 0}, "", "the camera touches the set"), "unregistered": ("stage", {"part": "nobody"}, "", "is not registered")}
+    "clean film": ("stage", {}, "STAGECHECK: pass", ""), "drift": ("stage", {"bad": "drift"}, "STAGECHECK: FAIL", "FAIL self-moving"),
+    "late": ("stage", {"bad": "late"}, "STAGECHECK: FAIL", "FAIL self-moving"), "slip": ("stage", {"bad": "slip"}, "", "the model itself moves"),
+    "clean big": ("stage", {"big": 8, "set": "street", "at": [6, 0, 3]}, "STAGECHECK: pass", ""), "big drift": ("stage", {"big": 8, "bad": "drift", "set": "street", "at": [6, 0, 3]}, "", "the model itself moves"),
+    "hangs": ("stage", {"at": [2.7, 1.0, 1.08]}, "", "the model hangs"),
+    "through the wall": ("stage", {"at": [2.7, 0.74, 1.25]}, "", "the camera touches the set"), "unregistered": ("stage", {"part": "nobody"}, "", "is not registered"),
+    "clean rail": ("stage", {"set": "rail", "at": [270, 0, 0]}, "STAGECHECK: pass", ""), "clean meadow": ("stage", {"set": "meadow", "at": [300, 0, 70]}, "STAGECHECK: pass", ""),
+    "clean street": ("stage", {"set": "street", "at": [6, 0, 3]}, "STAGECHECK: pass", "")}
 
 
 def smoke(only: list[str]) -> int:
-    """The fixture model through walkcheck and stagecheck (rays, no pictures), clean and with one planted fault at a time."""
+    """The fixture model through walkcheck and stagecheck (rays, no pictures), clean and with one planted fault at a time. Every log: sz/ws/qc/ex-lib-test/smoke/."""
     e = json.loads((FIXTURE / "entry.json").read_text(encoding="utf-8"))
-    ep, bad = episode([e]), 0
-    shutil.copy2(FIXTURE / "lib_fixture.js", ep / "props" / "lib_fixture.js")
-    page = f"episodes/{SLUG}/index.html"
+    ep, bad = episode([e, *({**e, "film": {**e["film"], "set": s}} for s in sets(ROOT))]), 0
+    code, named = (FIXTURE / "lib_fixture.js").read_text(encoding="utf-8"), "group.name = 'fixture cupboard';"
+    assert code.count(named) == 1
+    page, logs = f"episodes/{SLUG}/index.html", WS / "qc" / SLUG / "smoke"
+    logs.mkdir(parents=True, exist_ok=True)
     for name, (tool, plant, want, words) in SMOKE.items():
         if only and name not in only:
             continue
+        big = plant.get("big")   # the same cupboard, as big as a kiosk
+        (ep / "props" / "lib_fixture.js").write_text(code.replace(named, f"{named} group.scale.setScalar({big});") if big else code, encoding="utf-8")
         if tool == "walk":
             rc, log = node("../ours/tools/walkcheck.mjs", page, "props/lib_fixture", *(["--plant", plant["plant"]] if plant else []))
         else:
-            data = {**e["film"], **{k: v for k, v in plant.items() if k != "part"}}
+            data = {**e["film"], **{k: v for k, v in plant.items() if k not in ("part", "bad", "big")}}
             (ep / "lib_film.json").write_text(json.dumps({e["id"]: data}), encoding="utf-8")
-            rc, log = node("../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&place=1&part={plant.get('part', e['id'])}")
+            rc, log = node("../ours/tools/stagecheck.mjs", page, "--q", f"s=.25&place=1&part={plant.get('part', e['id'])}&bad={plant.get('bad', '')}")
+        (logs / f"{name.replace(' ', '_')}.log").write_text(log, encoding="utf-8")
         ok = (rc == 0) == name.startswith("clean") and want in log and words in log
         bad += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name}: exit {rc}" + ("" if ok else "\n" + log[-2500:]), flush=True)

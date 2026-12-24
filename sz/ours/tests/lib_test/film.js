@@ -4,6 +4,8 @@
 //   { set: '<a file of sets/ here>', at: [x, y, z] (the set's own frame; y = height of what it stands on over the ground there), yaw: degrees,
 //     state?: { … } (one call of the model's set(): its lamps), fill?: [inside, outside] (a soft light without glint or shadow, for the sides away from the sun) }
 // ?bad=shut: nothing opens (tools/walkcheck.mjs --plant shut and the director see that, stagecheck.mjs does not).
+// ?bad=drift: the model creeps away while nothing works, ?bad=late: every part works 1.5 s after its declared time: stagecheck must fail both with 'self-moving'.
+// ?bad=slip: the model creeps away while a part works, where stagecheck is told to look away: the film itself reports it (a page error), as it does for a drifting model over 3 m.
 // ?place=1 (tools/model_lib.py door asks for it): is the place itself right? The camera keeps clear of the set, the model stands on something and nothing of the set stands in it.
 //   A fault is a page error, so stagecheck fails. The checks of the model alone (opencheck, walkcheck) cannot see that. Instanced things (grass, leaves) are not measured.
 // The film's hash (lib_film.film_sha) is this file, lib/walk.js, timeline.json, the chosen set file and the entry's film block: another place is another film, another model's set is not.
@@ -29,8 +31,16 @@ export async function build(ctx) {
   // the soft fill: inside a room its first value, outside its second, blended over the last 60 cm before the wall
   const fill = new THREE.HemisphereLight('#dfe9f2', '#b9ab92', 0), [fi, fo] = f.fill || [0, 0], rooms = (model.sections || []).map(q => new THREE.Box3(V(...q.box[0]), V(...q.box[1]))); if (fi || fo) ctx.scene.add(fill);
   const away = t => { const c = K.cam(t), p = V(c[0], c[1], c[2]); return Math.min(1, ...rooms.map(b => b.distanceToPoint(p) / .6)); };
-  return { dur: K.dur, camAt, cuts, noDof: [], model, staging: { establish: 1 }, subjects: () => [],
-    update(ts, tc) { const c = camAt(ts); place(ctx, c); S.update?.(tc); if (bad !== 'shut') K.apply(tc); fill.intensity = fi + (fo - fi) * away(ts);
+  // stagecheck 'self-moving': a lid that swings moves the middle of its model. Free to move without a hand is only the model and, inside it, the part of an opening, each only while that
+  // opening works; whatever else moves still fails. In that time, and all the time for a
+  // model over 3 m (stagecheck leaves out what is over 3.5 m), the film itself watches that the model stands where it was put.
+  const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), me = esc(g.name), works = (model.opens || []).filter(o => K.starts[o.name] !== undefined);
+  const free = !g.name ? [] : works.flatMap(o => [`^${me}$`, `^${esc(o.part)} \\(in ${me}\\)$`].map(n => ({ match: new RegExp(n), t0: K.starts[o.name], t1: K.starts[o.name] + K.len, why: `the full-model test works '${o.name}' by itself` })));
+  const p0 = g.position.clone(), q0 = g.quaternion.clone(); let told = false;
+  const creep = t => bad === 'drift' ? Math.max(0, t - 2.5) : bad === 'slip' && works.length ? Math.max(0, Math.min(K.len, t - K.starts[works[0].name])) : 0;
+  const stands = t => { if (told || !(size > 3 || free.some(e => t >= e.t0 - .1 && t <= e.t1 + .1)) || (g.position.distanceTo(p0) < .001 && g.quaternion.angleTo(q0) < .001)) return; told = true; console.error(`lib_test: the model itself moves at ${t.toFixed(2)} s`); };
+  return { dur: K.dur, camAt, cuts, noDof: [], model, staging: { establish: 1, free }, subjects: () => [],
+    update(ts, tc) { if (bad === 'drift' || bad === 'slip') g.position.x = p0.x + .3 * creep(tc); const c = camAt(ts); place(ctx, c); S.update?.(tc); if (bad !== 'shut') K.apply(bad === 'late' ? tc - 1.5 : tc); stands(tc); fill.intensity = fi + (fo - fi) * away(ts);
       ctx.setFocus(Math.max(small ? .2 : .4, V(c[0], c[1], c[2]).distanceTo(V(c[3], c[4], c[5]))), { max: small ? 1.4 : 1.2 }); } };
 }
 
