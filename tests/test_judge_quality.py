@@ -4,61 +4,67 @@ import json
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from pipeline import judge_quality as jq
 
 REC = json.loads((Path(__file__).parent / "fixtures" / "judge_quality" / "scores.json").read_text(encoding="utf-8"))
-REFS = ["cab", "coffee_pot", "kitchen", "office", "vault_door"]
-OURS = {"grocery1": 5, "grocery2": 4, "clock": 4}
+MUST_FAIL = [("place", "ours groA"), ("place", "ours groB"), ("prop", "ours clock"), ("prop", "ours lamp")]
+PACK = [("place", n) for n in ("pack kitchen", "pack cab", "pack office")] + [("prop", n) for n in ("pack coffee", "pack vault", "pack bicycle", "pack crate")]
 
 
-def rounds(name):
-    return [r for n, _, r in REC if n == name]
+def level(kind, name):
+    rounds = [r for k, _, r in REC if k == kind]
+    every = list(rounds[0])
+    return jq.verdict(rounds, [n for n in every if n.startswith(name)], [n for n in every if n.startswith("pack") and not n.startswith(name)], kind == "place")
 
 
-@pytest.mark.parametrize("name", OURS)
-def test_the_stiff_models_dio_refused_are_refused(name):
-    files = [f"{name}_{i}" for i in range(OURS[name])]
-    res = jq.verdict(rounds(name), files, REFS)
-    assert not res["ok"] and jq.fixes(res)[0]["kind"] == "quality:level" and len(jq.fixes(res)) == 4
+@pytest.mark.parametrize("kind, name", MUST_FAIL)
+def test_the_stiff_models_are_refused(kind, name):
+    res = level(kind, name)
+    assert not res["ok"] and jq.fixes(res)[0]["kind"] == "quality:level" and jq.fixes(res)[1]["kind"] == "quality:weakest"
 
 
-@pytest.mark.parametrize("name", OURS)
-@pytest.mark.parametrize("ref", REFS)
-def test_every_model_of_the_pack_passes_beside_the_others(name, ref):
-    res = jq.verdict(rounds(name), [ref], [r for r in REFS if r != ref])
+@pytest.mark.parametrize("kind, name", PACK)
+def test_the_packs_own_models_pass(kind, name):
+    res = level(kind, name)
     assert res["ok"] and jq.fixes(res) == [], res
 
 
 @pytest.fixture
 def pics(tmp_path):
     for n in ("ours_a", "ours_b", "ref_a"):
-        (tmp_path / f"{n}.jpg").write_bytes(n.encode())
+        Image.new("RGB", (40, 60), (200, 0, 0) if n[0] == "o" else (0, 0, 200)).save(tmp_path / f"{n}.jpg")
     return tmp_path
+
+
+def side(f):
+    r, _, b = Image.open(f).getpixel((5, 5))
+    return "our" if r > b else "ref"
 
 
 def judge(levels, seen=None):
     def call(prompt, files):
         if seen is not None:
             seen.append((prompt, [Path(f).name for f in files]))
-        return "Here: " + json.dumps({Path(f).name: {**{k: levels[Path(f).read_bytes().decode()[:3]] for k in jq.KEYS}, "weakest": "base: bare -> add a plinth"} for f in files})
+        return "Here: " + json.dumps({Path(f).name: {**{k: levels[side(f)] for k in jq.KEYS}, "weakest": "base: bare -> add a plinth"} for f in files})
     return call
 
 
 def test_the_judge_never_learns_which_picture_is_ours(pics):
     seen = []
     ours, ref = [pics / "ours_a.jpg", pics / "ours_b.jpg"], [pics / "ref_a.jpg"]
-    assert jq.check(ours, judge({"our": 4, "ref": 4}, seen), ref)["ok"] and not jq.check(ours, judge({"our": 2, "ref": 4}), ref)["ok"]
+    assert jq.check(ours, True, judge({"our": 4, "ref": 4}, seen), ref)["ok"] and not jq.check(ours, True, judge({"our": 2, "ref": 4}), ref)["ok"]
     assert len(seen) == 2 and all("ours" not in p and "ref_a" not in p and sorted(n) == ["p01.jpg", "p02.jpg", "p03.jpg"] for p, n in seen)
 
 
 def test_no_full_answer_is_never_a_pass(pics):
     calls = []
-    res = jq.check([pics / "ours_a.jpg"], lambda p, f: calls.append(1) or '{"p01.jpg": {"design": 5}}', [pics / "ref_a.jpg"])
+    res = jq.check([pics / "ours_a.jpg"], True, lambda p, f: calls.append(1) or '{"p01.jpg": {"design": 5}}', [pics / "ref_a.jpg"])
     assert not res["ok"] and len(calls) == 3 and jq.fixes(res)[0]["kind"] == "quality:unanswered"
-    assert not jq.check([], None, [pics / "ref_a.jpg"])["ok"]
+    assert not jq.check([], True, None, [pics / "ref_a.jpg"])["ok"]
     assert jq.score_round([pics / "ours_a.jpg"], [pics / "ref_a.jpg"], lambda p, f: json.dumps({Path(x).name: dict.fromkeys(jq.KEYS, 9) for x in f}), "s") == {}
 
 
 def test_the_references_are_there():
-    assert len(list(jq.REFS.glob("*.jpg"))) == 5
+    assert len(list(jq.REFS.glob("place/*.jpg"))) >= 3 and len(list(jq.REFS.glob("prop/*.jpg"))) >= 3
