@@ -9880,6 +9880,32 @@
       "yt_video_id": "r_ysA9AEIpg",
       "yt_state": "posted",
       "published_at": "2026-12-24T07:36+05:30"
+    },
+    {
+      "id": "20261224-054642-en-santander-uk-s-christmas-day",
+      "title": "The Bank That Gave Away Christmas Money",
+      "topic": "Santander UK's Christmas Day duplicate payments",
+      "canonical_en": "How did Santander UK accidentally pay out about £130 million on Christmas Day, and how do banks get a mistaken payment back?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "One Christmas, a bank paid out one hundred thirty million pounds it didn't owe.",
+      "duration": 61.71,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "the_experiment",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261224-054642-en-santander-uk-s-christmas-day",
+      "status": "queued",
+      "created": "2026-12-24T08:13+05:30"
     }
   ],
   "version": 2,

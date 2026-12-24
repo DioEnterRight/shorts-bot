@@ -5061,6 +5061,24 @@
       "video_id": "20261224-033000-en-the-holiday-gift-exchange-py",
       "status": "produced",
       "created": "2026-12-24T05:42+05:30"
+    },
+    {
+      "canonical_en": "How did Santander UK accidentally pay out about £130 million on Christmas Day, and how do banks get a mistaken payment back?",
+      "question": "What happens when a bank pays thousands of strangers by mistake on Christmas Day?",
+      "hook": "One Christmas, a bank paid thousands of people money it owed nobody.",
+      "angle": "A seasonal true error told through one customer's phone screen, then the mechanism by which banks recall payments. Educational only, not legal advice.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "the_experiment",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-054642-en-santander-uk-s-christmas-day",
+      "status": "produced",
+      "created": "2026-12-24T08:13+05:30"
     }
   ],
   "backlog": [
@@ -6267,43 +6285,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-22T22:06+05:30"
-    },
-    {
-      "canonical_en": "How did Santander UK accidentally pay out about £130 million on Christmas Day, and how do banks get a mistaken payment back?",
-      "title": "The Bank That Gave Away Christmas Money",
-      "question": "What happens when a bank pays thousands of strangers by mistake on Christmas Day?",
-      "hook": "One Christmas, a bank paid thousands of people money it owed nobody.",
-      "angle": "A seasonal true error told through one customer's phone screen, then the mechanism by which banks recall payments. Educational only, not legal advice.",
-      "why_care": "It shows what a bank balance really is, a promise that can be reversed.",
-      "payoff": "The surprise present was never a gift, only a loan that had not yet been called back.",
-      "visual_moments": [
-        "A phone screen showing a balance jumping",
-        "A crowd of tellers at the bank scrambling at a locked door",
-        "A giant ledger being rewound line by line"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How One Typo Cost A Bank",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "the_experiment",
-        "hook": "giant_number",
-        "tone": "wonder",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "marketrealist.com, interestingengineering.com, brobible.com (reports of a UK bank's Christmas Day error of roughly £130m / $175m). Confirm bank, year and amounts against a primary source before scripting; avoid naming any customers.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-24T03:28+05:30"
     }
   ]
 }
