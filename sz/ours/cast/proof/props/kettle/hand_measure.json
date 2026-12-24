@@ -1,0 +1,102 @@
+{
+ "who": "kurta",
+ "prop": "kettle",
+ "sha": "e1c811e1e3cf6ac3",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=kurta&prop=kettle",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "kettle handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 0.1,
+   "body_mm": 130.5,
+   "thick_mm": 36.1,
+   "wrap_deg": 360,
+   "axis_deg": 13.6,
+   "wrist_deg": 7.9,
+   "along": 0.11,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.281,
+    0.574
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "kettle handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 0.1,
+   "body_mm": 130.9,
+   "thick_mm": 37.1,
+   "wrap_deg": 360,
+   "axis_deg": 17.5,
+   "wrist_deg": 29.2,
+   "along": 0.11,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.559
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "kettle handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 0.1,
+   "body_mm": 131.1,
+   "thick_mm": 35.8,
+   "wrap_deg": 360,
+   "axis_deg": 10.6,
+   "wrist_deg": 29.2,
+   "along": 0.11,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.732,
+    0.555
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "kurta",
+   "hand": "R",
+   "part": "kettle handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 0.1,
+   "body_mm": 130.9,
+   "thick_mm": 35.8,
+   "wrap_deg": 360,
+   "axis_deg": 13.7,
+   "wrist_deg": 24.6,
+   "along": 0.11,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.562
+   ]
+  }
+ ],
+ "missing": []
+}

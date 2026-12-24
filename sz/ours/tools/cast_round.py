@@ -210,7 +210,7 @@ def own_prop_sheets(name: str, who: str) -> bool:
     cast_lib.lint([])
     cast_lib.bench(cast_lib.BENCH)
     st = cast_lib.stills(cast_lib.BENCH, f"{q}&s=1", times, cast_lib.WS / "qc" / cast_lib.BENCH / f"prop_{name}")
-    cast_lib.tile([[(f, (0, .2, 1, .8), 480) for f in st]], pf / "rough_views.jpg")
+    cast_lib.tile([[(f, (0, .1, 1, .9), 480) for f in st]], pf / "rough_views.jpg")
     ok = cast_lib.grips(who, name, pf)
     strip = cast_lib.fixture(who, name, "s=1", cast_lib.PHASES, "strip")
     cast_lib.tile([[(f, (0, .12, 1, .86), 330) for f in strip[:6]], [(f, (0, .12, 1, .86), 330) for f in strip[6:]]], pf / "mid_strip.jpg")

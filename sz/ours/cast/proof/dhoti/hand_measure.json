@@ -1,0 +1,102 @@
+{
+ "who": "dhoti",
+ "prop": "br_handlamp",
+ "sha": "d13df212a80813b6",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=dhoti&prop=br_handlamp",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "dhoti",
+   "hand": "R",
+   "part": "handlamp handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 6,
+   "body_mm": 68.2,
+   "thick_mm": 42.7,
+   "wrap_deg": 360,
+   "axis_deg": 13.6,
+   "wrist_deg": 7.7,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.282,
+    0.617
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "dhoti",
+   "hand": "R",
+   "part": "handlamp handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.6,
+   "body_mm": 68.6,
+   "thick_mm": 42,
+   "wrap_deg": 360,
+   "axis_deg": 15.9,
+   "wrist_deg": 29.1,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.393,
+    0.599
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "dhoti",
+   "hand": "R",
+   "part": "handlamp handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 6,
+   "body_mm": 68.1,
+   "thick_mm": 41.4,
+   "wrap_deg": 360,
+   "axis_deg": 10.5,
+   "wrist_deg": 29.1,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.724,
+    0.605
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "dhoti",
+   "hand": "R",
+   "part": "handlamp handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.7,
+   "body_mm": 68.5,
+   "thick_mm": 43,
+   "wrap_deg": 360,
+   "axis_deg": 13.5,
+   "wrist_deg": 24.5,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.734,
+    0.605
+   ]
+  }
+ ],
+ "missing": []
+}

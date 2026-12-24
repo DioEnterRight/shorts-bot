@@ -1,5 +1,5 @@
 // cast/in_banian_uncle.js (Cons & Coins): BANIAN UNCLE, an older man on his balcony on a Sunday morning [pack WORKER_BIG: wide body, a vest, bare neck and shoulders]. CASUAL.
-// White ribbed cotton vest, a blue check lungi folded up once and knotted at the waist, a thin green towel over his right shoulder (the one strong trait), reading glasses pushed
+// White ribbed cotton vest, a blue check lungi folded up once and knotted at the waist, a thin green towel over his left shoulder (the one strong trait), reading glasses pushed
 // up on his forehead, short grey hair going back at the temples, grey stubble, a warm smile, brown slip-on shoes. Almond skin.
 import { OUT, TONE, inTone, slipOns, blush, blob, ears, spectacles, egg, area, edge, lerp } from './in_kit.js';
 const C = { w: '#f8f6ef', wr: 'rgba(78,96,138,.3)', wd: '#a9b0c4', l: '#2b55a6', ll: '#4a78c6', ld: '#14295c', lw: '#e9eef8', g: '#2f9472', gl: '#f4efd9', gd: '#14533d', h: '#c4bfc2', hl: '#f1eef0', hd: '#7d7680' };
@@ -12,11 +12,11 @@ function paint(c, ops, under) {
   for (const o of under ? ops.slice().reverse() : ops) { c.beginPath(); o.p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); if (o.open !== true) c.closePath(); if (o.f) { c.fillStyle = o.f; c.fill(); } else { c.lineWidth = o.w; c.strokeStyle = o.s || OUT; c.stroke(); } }
   c.restore();
 }
-// the towel over his right shoulder: a flat band in the body's space, from the chest up over the shoulder and down the back. [lat, dep, v] of its middle line
-const PATH = [[-.56, .98, .5], [-.6, 1.03, .64], [-.66, .97, .8], [-.72, .76, .93], [-.8, .34, 1.015], [-.82, -.28, 1.015], [-.74, -.74, .93], [-.66, -.96, .8], [-.62, -1.0, .64], [-.6, -.95, .52]], HW = .3;
+// the towel over his left shoulder: a flat band in the body's space, from the chest up over the shoulder and down the back. [lat, dep, v] of its middle line
+const PATH = [[.56, .98, .5], [.6, 1.03, .64], [.66, .97, .8], [.72, .76, .93], [.8, .34, 1.015], [.82, -.28, 1.015], [.74, -.74, .93], [.66, -.96, .8], [.62, -1.0, .64], [.6, -.95, .52]], HW = .3;
 function towel(B, front, from = 0, to = PATH.length - 1) {   // front = the pieces that face the camera; else the ones behind him; from..to = which pieces
   // the cloth lies on the body: never further out than the body itself is at that height; and only the near shoulder shows its width edge on
-  const lie = ([a, d, v]) => [a, Math.sign(d) * Math.min(Math.abs(d), B.wp(Math.min(v, .93)) * 1.05), v], P = PATH.map(lie), near = B.K(-HP) > -.15;
+  const lie = ([a, d, v]) => [a, Math.sign(d) * Math.min(Math.abs(d), B.wp(Math.min(v, .93)) * 1.05), v], P = PATH.map(lie), near = B.K(HP) > -.15;
   const ops = [], lw = B.wOut * 1.05, mids = P.map(p => at(B, ...p));
   // cloth has body: seen edge on it keeps a few centimetres of width instead of shrinking to a line
   const pt = (i, e) => { const [a, d, v] = P[i], p = at(B, a + e * HW, d, v), m = mids[i], n = mids[Math.min(PATH.length - 1, i + 1)], o = mids[Math.max(0, i - 1)], tx = n[0] - o[0], ty = n[1] - o[1], l = Math.hypot(tx, ty) || 1e-6, nx = -ty / l, ny = tx / l,

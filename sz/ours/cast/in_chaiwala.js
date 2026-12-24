@@ -32,7 +32,7 @@ function chaiHair(Hd) { if (Hd.back < .98) for (const sg of [-1, 1]) Hd.side(sg,
 function chaiTop(Hd) { blob(Hd, SHORT, C.h, [[-.7, .62, -.5, .95], [.5, .95, .75, .6], [-.3, 1.0, .3, 1.02]], C.hl); if (Hd.back > .5) Hd.frame(c => { c.globalAlpha = clamp((Hd.back - .5) * 2); c.beginPath(); c.arc(0, 0, .985, .1, Math.PI - .1); c.closePath(); c.fillStyle = C.h; c.fill(); const x = -Hd.fx * .35; c.strokeStyle = C.hl; c.lineWidth = .035; c.lineCap = 'round'; for (const [p, q] of [[-.62, .34], [-.3, .22], [.02, .3], [.34, .2], [.62, .34]]) { c.beginPath(); c.moveTo(x + p * .3, .78 - Math.abs(p) * .12); c.quadraticCurveTo(x + p * .95, .66, x * .7 + p * 1.15, q); c.stroke(); } c.globalAlpha = 1; }); }
 const def = {
   name: 'chaiwala', from: 'cook_camp', base: C.s, hairCol: null, hair: chaiHair, hairTop: chaiTop, brow: C.h, browMin: 1, mouthY: -.58,
-  G: { ...G_BARREL }, bodyW: 1.5, top: .68, flare: 1.0, wp: egg(.4, .7), arm: [.06, .5, -.75], sp: 1.05,
+  G: { ...G_BARREL }, bodyW: 1.5, top: .68, flare: 1.0, wp: egg(.4, .7), arm: [.06, .5, -.75], sp: .96,
   face(c, E) { stubble(c); tache('walrus', C.h, C.hl)(c, E); },
   costume: chaiCostume, boot: slipOns('#7a4a2c', '#2e1a10'),
   EX: { calm: { open: .7, browA: 1, smile: .5, mw: .14 }, smile: { open: .55, browA: 1, smile: 1, mw: .18 }, laugh: { squint: 1, browA: 1, smile: 1, mopen: .9, teeth: 1, mw: .24 } },

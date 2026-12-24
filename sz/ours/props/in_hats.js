@@ -76,13 +76,13 @@ export function himachaliCap() {
   return H;
 }
 export function farmerHat() {
-  const R = HEAD, brim = 1.62 * R, r0 = .94 * R, r1 = .3 * R, h = .5 * R, dome = .6, top = h + r1 * dome, t = .011, inner = brim - .036;
+  const R = HEAD, brim = 1.62 * R, r0 = .94 * R, r1 = .3 * R, h = .5 * R, dome = .6, top = h + r1 * dome, t = .011, inner = brim - .018;
   const weave = sheet(1024, 256, (c, w, hh) => { c.fillStyle = '#dcb566'; c.fillRect(0, 0, w, hh);
     c.strokeStyle = 'rgba(110,74,20,.55)'; c.lineWidth = 5; for (let i = 0; i < 56; i++) { const x = i / 56 * w; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + w / 40, hh); c.moveTo(x, 0); c.lineTo(x - w / 40, hh); c.stroke(); }
     c.strokeStyle = 'rgba(150,105,35,.75)'; c.lineWidth = 6; for (let y = 24; y < hh; y += 46) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
   const straw = cloth('#ffffff', weave), under = cloth('#b08a45'), dark = cloth('#9a7634'), lin = cloth('#7b5d28');
   const H = hang('farmer hat', brim, 1.0), at = PI / 2, sector = .24;
-  // the brim: flat, turned up a little at its edge; the last 3.6 cm under the fist is the handle
+  // the brim: flat, turned up a little at its edge; the last 1.8 cm under the fist is the handle
   const lip = [[inner, .004], [brim - .01, .012], [brim, .02]], down = p => p.map(([r, y]) => [r, y - t]);
   for (const [par, p0, p1] of [[H.handle, at - sector, at + sector], [H.rest, at + sector, at - sector + TAU]]) {
     H.add(par, skin(lip, p0, p1), straw); H.add(par, skin(down(lip), p0, p1), under);
@@ -99,6 +99,9 @@ export function farmerHat() {
   H.dims = { r0, r1, h, top, brim };
   return H;
 }
+// a hat in a carrying hand (props/topi_cap.js, himachali_cap.js, farmer_hat.js): the same hat turned round, so that its opening looks away from the holder and the crown hangs behind the
+// fist (the other way round the crown stood before the fingers), the rim a finger's depth inside the closed fist.
+export const carried = hat => ctx => { const H = hat(ctx), group = new THREE.Group(); group.name = H.group.name; H.group.rotation.y = PI + .22; H.group.position.set(.012, -.014, 0); group.add(H.group); return { ...H, group }; };
 export const IN_HATS = { topi: topiCap, himachali: himachaliCap, farmer: farmerHat };
 
 export async function demo(ctx) {

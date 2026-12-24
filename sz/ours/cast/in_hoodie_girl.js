@@ -1,6 +1,6 @@
 // cast/in_hoodie_girl.js (Cons & Coins): HOODIE GIRL, a college girl on a winter morning in Delhi [pack REPORTER: a long braid]. CASUAL.
 // A big mustard yellow hoodie with the hood down on her back, white drawstrings and a front pocket, olive cargo trousers with flap pockets, chunky white sneakers, a thick black
-// braid over her right shoulder (the one strong trait), a steel water bottle clipped at her left hip, small studs. Brown skin.
+// braid over her left shoulder (the one strong trait), a steel water bottle clipped at her right hip, small studs. Brown skin.
 import { OUT, GOLD, SILV, TONE, inTone, blush, lashes, blob, ears, ribs, area, edge, button, lerp } from './in_kit.js';
 const C = { m: '#e6a519', ml: '#f7c64c', md: '#96650a', mi: '#6d4706', k: '#59663a', kl: '#76854f', kd: '#2c351a', w: '#fbf7ea', h: '#241a1d', hl: '#9a7a84', hd: '#6e565e', t: '#2f8f8a' };
 const HP = Math.PI / 2, PI = Math.PI;
@@ -17,8 +17,8 @@ function hood(c, B, under) {
   else { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); rim(.17); for (let i = 12; i >= 0; i--) { const u = -1 + i / 6, q = at(B, .72 * u, -1.5 + .24 * u * u, .9 - .03 * (1 - u * u)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = C.mi; c.fill(); c.lineWidth = .014; c.strokeStyle = OUT; c.stroke(); rim(.23); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); }
   c.restore();
 }
-// the braid over her right shoulder: plaits along a line in the body's space, from behind the ear down the front
-const LINE = [[-.82, -.2, 1.27], [-1.12, .34, 1.1], [-1.02, .9, .93], [-.76, 1.18, .76], [-.62, 1.24, .58], [-.54, 1.22, .4]];
+// the braid over her left shoulder: plaits along a line in the body's space, from behind the ear down the front
+const LINE = [[.82, -.2, 1.27], [1.12, .34, 1.1], [1.02, .9, .93], [.76, 1.18, .76], [.62, 1.24, .58], [.54, 1.22, .4]];
 function braidPts(B) {
   const P = LINE.map(p => at(B, ...p)), out = [], N = 10;
   for (let i = 0; i < N; i++) { const t = i / (N - 1) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), u = t - k, p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)];
@@ -51,7 +51,7 @@ function hoodieCostume(B) {
   area(B, -PI, PI, roll, 1.05, C.ml, 72); edge(B, -PI, PI, roll, .014, OUT, 72); edge(B, -PI, PI, p => roll(p) + .04, .008, C.md, 72);
   B.poly([[-.34, 1], [.34, 1], [0, .86]], C.mi, OUT, .009);
   for (const [sg, len] of [[-1, .6], [1, .64]]) { const pts = [[sg * .13, .85], [sg * .16, .74], [sg * .14, len]]; B.curve(pts, .022, OUT); B.curve(pts, .012, C.w); B.spot(sg * .14, len - .012, q => { q.beginPath(); q.roundRect(-.012, -.028, .024, .032, .006); q.fillStyle = SILV; q.fill(); q.lineWidth = .007; q.strokeStyle = OUT; q.stroke(); }); }
-  B.spot(.8, .215, bottle);
+  B.spot(-.8, .215, bottle);
   braid(c, B, true, i => i >= 5);
   seen = { m: c.getTransform(), B, behind };
   if (!behind) { c.restore(); hood(c, B, true); c.save(); B.egg(); c.clip(); }
@@ -63,10 +63,10 @@ function bottle(q) {
   q.beginPath(); q.moveTo(-.046, .04); q.lineTo(.046, .04); q.moveTo(-.046, -.07); q.lineTo(.046, -.07); q.lineWidth = .006; q.strokeStyle = '#8d96a2'; q.stroke();
   q.beginPath(); q.roundRect(-.028, .09, .056, .042, .008); q.fillStyle = '#2b2a33'; q.fill(); q.lineWidth = .011; q.strokeStyle = OUT; q.stroke();
 }
-// the back of her head: a centre parting and the hair drawn across to the braid on her right
+// the back of her head: a centre parting and the hair drawn across to the braid on her left
 function backHead(Hd) {
-  Hd.frame(c => { c.scale(-1, 1); c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.08); c.bezierCurveTo(.66, -.62, .1, -.5, -.14, -.4); c.bezierCurveTo(-.5, -.3, -.86, -.26, -1.2, .08); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
-    // (mirrored: seen from behind her right is on the right of the picture; the strands run there, to the start of the braid)
+  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.08); c.bezierCurveTo(.66, -.62, .1, -.5, -.14, -.4); c.bezierCurveTo(-.5, -.3, -.86, -.26, -1.2, .08); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
+    // (seen from behind her left is on the left of the picture; the strands run there, to the start of the braid)
     for (const [x0, y0, cx, cy] of [[.92, .5, .2, .5], [.96, .08, .2, -.08], [.6, -.3, .1, -.36], [.3, .9, -.34, .8], [-.5, .84, -.86, .4], [.1, .26, -.4, -.14]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, -.82, -.24); c.lineWidth = .032; c.strokeStyle = C.hd; c.stroke(); }
     c.beginPath(); c.moveTo(.04, 1.0); c.quadraticCurveTo(.1, .66, -.02, .4); c.lineWidth = .05; c.strokeStyle = TONE.brown.skin; c.stroke(); c.globalAlpha = 1; });
 }
@@ -75,7 +75,7 @@ const TOP = c => { c.beginPath(); c.moveTo(-1.05, -.3); c.bezierCurveTo(-1.26, .
 const stud = c => { c.beginPath(); c.arc(0, 0, .065, 0, 7); c.lineWidth = .055; c.strokeStyle = OUT; c.stroke(); c.fillStyle = GOLD; c.fill(); };
 const def = {
   name: 'hoodie_girl', from: 'reporter', casual: 1, base: C.m, hairCol: null, brow: C.h, browMin: 1, legCol: '#3f4a28', stride: .72,
-  hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.4, .6, .2, C.h); Hd.side(1, -.4, .6, .16, C.h); } if (Hd.back > .02) backHead(Hd); },
+  hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.4, .6, .16, C.h); Hd.side(1, -.4, .6, .2, C.h); } if (Hd.back > .02) backHead(Hd); },
   hairTop(Hd) {
     if (Hd.back < .6) blob(Hd, TOP, C.h, [[-.32, .98, -.9, .2], [-.2, 1.06, .5, .98], [.3, .9, .96, .22]], C.hl);
     if (Hd.back < .5) Hd.frame(c => { c.lineCap = 'round'; c.beginPath(); c.moveTo(-.28 + Hd.fx * .3, .92); c.bezierCurveTo(-.5 + Hd.fx * .3, .68, -.36 + Hd.fx * .3, .56, -.56 + Hd.fx * .3, .38); c.lineWidth = .085; c.strokeStyle = OUT; c.stroke(); c.lineWidth = .045; c.strokeStyle = C.h; c.stroke(); });

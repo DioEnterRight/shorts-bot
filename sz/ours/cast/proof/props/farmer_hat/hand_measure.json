@@ -1,0 +1,102 @@
+{
+ "who": "kurta",
+ "prop": "farmer_hat",
+ "sha": "8ffbfed34e220941",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=kurta&prop=farmer_hat",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 1.9,
+   "body_mm": 28.5,
+   "thick_mm": 82.7,
+   "wrap_deg": 234.2,
+   "axis_deg": 15,
+   "wrist_deg": 14.6,
+   "along": 0.33,
+   "poke": 0.53,
+   "sides": 2,
+   "px": [
+    0.274,
+    0.552
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 1.4,
+   "body_mm": 29.1,
+   "thick_mm": 83.1,
+   "wrap_deg": 233.1,
+   "axis_deg": 18.6,
+   "wrist_deg": 29.2,
+   "along": 0.33,
+   "poke": 0.56,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.559
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 1.2,
+   "body_mm": 29.2,
+   "thick_mm": 82.6,
+   "wrap_deg": 234.3,
+   "axis_deg": 8.9,
+   "wrist_deg": 29.2,
+   "along": 0.33,
+   "poke": 0.54,
+   "sides": 2,
+   "px": [
+    0.732,
+    0.555
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "kurta",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 1.4,
+   "body_mm": 28.9,
+   "thick_mm": 82.7,
+   "wrap_deg": 234.2,
+   "axis_deg": 15,
+   "wrist_deg": 27.2,
+   "along": 0.33,
+   "poke": 0.55,
+   "sides": 2,
+   "px": [
+    0.734,
+    0.555
+   ]
+  }
+ ],
+ "missing": []
+}
