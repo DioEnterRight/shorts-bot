@@ -291,6 +291,7 @@ def test_every_camera_of_a_grip_is_an_answer_of_its_own(monkeypatch):
     """Four cameras each had a "g02": one word of the judge covered four pictures."""
     seen = {}
     monkeypatch.setattr(director, "judge", lambda pk, *a, **k: seen.update(pk) or {"verdict": "fix", "judge": "none", "fixes": []})
+    monkeypatch.setattr(director, "dress", lambda pk, out: pk)   # it would draw a sight image and a grip sheet into the proof
     monkeypatch.setattr(director.Path, "write_text", lambda *a, **k: 0)
     director.model_pass("class40", claude=None, free=None)
     ids = [g["id"] for g in seen["grips"]]
