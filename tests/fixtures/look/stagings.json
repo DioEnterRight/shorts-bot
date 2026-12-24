@@ -1,0 +1,82 @@
+{
+ "finds_first": {
+  "people": 1,
+  "animals": 1,
+  "spread": 1.051,
+  "rise": 0,
+  "travel": 0.726,
+  "passes": 0
+ },
+ "climb": {
+  "people": 1,
+  "animals": 0,
+  "spread": 0,
+  "rise": 1.535,
+  "travel": 0.735,
+  "passes": 0
+ },
+ "alone": {
+  "people": 1,
+  "animals": 0,
+  "spread": 0,
+  "rise": 0,
+  "travel": 0,
+  "passes": 0
+ },
+ "chain": {
+  "people": 3,
+  "animals": 0,
+  "spread": 1.846,
+  "rise": 0,
+  "travel": 0,
+  "passes": 2
+ },
+ "file": {
+  "people": 4.22,
+  "animals": 0,
+  "spread": 2.338,
+  "rise": 0,
+  "travel": 2.425,
+  "passes": 0
+ },
+ "handover.syrup": {
+  "people": 2,
+  "animals": 0,
+  "spread": 0.875,
+  "rise": 0,
+  "travel": 0,
+  "passes": 1
+ },
+ "handover.world-cup": {
+  "people": 2,
+  "animals": 0,
+  "spread": 0.883,
+  "rise": 0,
+  "travel": 0,
+  "passes": 1
+ },
+ "handover.koepenick": {
+  "people": 2,
+  "animals": 0,
+  "spread": 0.894,
+  "rise": 0,
+  "travel": 0,
+  "passes": 1
+ },
+ "handover.microwave": {
+  "people": 2,
+  "animals": 0,
+  "spread": 0.882,
+  "rise": 0,
+  "travel": 0,
+  "passes": 1
+ },
+ "handover.tea-bag": {
+  "people": 2,
+  "animals": 0,
+  "spread": 0.91,
+  "rise": 0,
+  "travel": 0,
+  "passes": 1
+ }
+}
