@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import look, sound_approved
+from . import look, sound_approved, sz_key
 from .common import ROOT, log
 from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, soften, texture, true_peak, voice_peak
 
@@ -36,6 +36,7 @@ WINDOW = 10             # a track rests for this many films
 KEEP = 30
 TAIL = 1.35             # the picture goes on this long after the last word
 STAGES = ("rough", "mid", "final")
+KEY_LOCK = True         # ringing effects are tuned to the key of the music under them (sz_key.py)
 
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
     "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (14.5, 18.0), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
@@ -603,8 +604,9 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, 
     return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, digest
 
 
-def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB) -> dict:
-    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked."""
+def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB, key_lock: bool | None = None) -> dict:
+    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked.
+    key_lock (default KEY_LOCK) works on the final only: without music there is no key."""
     import soundfile as sf
 
     ep, idx = Path(ep), idx or index()
@@ -619,12 +621,21 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     voice = np.zeros((n, 2))
     place(voice, np.repeat(v[:, :1], 2, 1), 0)
     vl, top = lufs(voice), voice_peak(voice)
+    get = lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base))
+    lock, keys, tuned, bed = stage == "final" and (KEY_LOCK if key_lock is None else key_lock), [], [], None
+    if lock:
+        bed, hole = music_bed(mp, n, get)
+        keys = sz_key.keys_of(mp["parts"], bed)
     beds, hits, cues = np.zeros((n, 2)), np.zeros((n, 2)), []
     for e in ev:
         amb = e["event"].startswith("ambience")
         if stage == "rough" and not amb:
             continue
         x, lead, digest = _mix_cue(e, idx, base, vl)
+        if lock and e["kind"] in ("hit", "whoosh") and "library_id" not in e and e["sfx"] != idx.get("signature"):     # an approved cut and the channel's own sound stay as they are
+            x, lead, done = sz_key.tune(x, lead, sz_key.at(keys, e["t"]))
+            if done:
+                tuned.append({"t": e["t"], "sfx": e["sfx"]} | done)
         x = x * min(1.0, .9 * top / max(1e-9, float(np.abs(x).max())))       # no cue over the voice's peaks
         place(beds if amb else hits, x, e["t"] - lead)
         off = peak_at(x) - lead if e["kind"] == "hit" else 0.0
@@ -637,7 +648,8 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     hits = soft_top(hits, top)
     music = np.zeros((n, 2))
     if stage == "final":
-        bed, hole = music_bed(mp, n, lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base)))
+        if bed is None:
+            bed, hole = music_bed(mp, n, get)
         g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 1), (5, 1), (6.5, 0), (n / SR + 1, 0)])
         for a, b in quiet_lines(script, tl):
             g = g * ride(n, [(0, 0), (a - .15, 0), (a, -10), (b - .05, -10), (b + .1, 0), (n / SR + 1, 0)])
@@ -655,6 +667,8 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     rep = {"stage": stage, "hook": hook, "vo_sha": hashlib.sha256((ep / "audio" / "vo.wav").read_bytes()).hexdigest()[:16],
            **report(stage, hook, tl, mp, cues, voice, hits + beds, music, out), "hook_sfx_moved_db": round(moved, 1), "cues": cues,
            "not_measured": "whether a sound is the right one for what is seen (read the cue sheet against the picture), and how it feels to a listener"}
+    if lock:
+        rep["key_lock"] = {"scenes": [{"id": p["id"], "key": k and k["name"], "fit": k and k["fit"]} for p, (_, k) in zip(mp["parts"], keys)], "tuned": tuned}
     dump(ep / "audio" / ("mix_report_hook.json" if hook else "mix_report.json"), rep)
     return rep
 

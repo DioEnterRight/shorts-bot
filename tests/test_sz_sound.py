@@ -215,6 +215,26 @@ def test_a_good_film_passes_every_check(film):
     assert len({c["sha"] for c in rep["cues"]}) == len(rep["cues"])
 
 
+def test_key_lock_tunes_the_ring_and_nothing_else(lib, film, tmp_path, monkeypatch):
+    import shutil
+
+    d, idx = lib
+    ep = tmp_path / "ep"
+    shutil.copytree(film[0], ep)
+    stem = lambda: sf.read(str(ep / "audio" / "stems" / "sfx.wav"))[0]
+    before = stem()
+    rep = sz_sound.mix(ep, "final", idx=idx, base=d, key_lock=True)
+    assert rep["key_lock"]["tuned"] == [] and np.array_equal(before, stem()) and not failed(rep)     # noise and thuds stay as they are
+    t = np.arange(int(.8 * SR)) / SR
+    sf.write(str(tmp_path / "bell.wav"), np.concatenate([np.zeros(2400), .8 * np.sin(2 * np.pi * 905 * t) * np.exp(-t / .2)]), SR)
+    e = next(e for e in json.loads((ep / "audio" / "events.json").read_text(encoding="utf-8")) if e["kind"] == "hit")
+    more = dict(idx, sfx=idx["sfx"] | {e["sfx"]: {"file": str(tmp_path / "bell.wav"), "seconds": .85, "tags": ["bell"], "peak": .05, "sha256": "bell"}})
+    monkeypatch.setattr(sz_sound.sz_key, "key", lambda x: {"name": "C major", "root": 0, "mode": "major", "notes": [0, 2, 4, 5, 7, 9, 11], "cents": 0.0, "fit": 1.0})
+    rep = sz_sound.mix(ep, "final", idx=more, base=d, key_lock=True)
+    assert [(x["sfx"], x["cents"]) for x in rep["key_lock"]["tuned"]] == [(e["sfx"], -48)]      # 905 Hz to the A of 880
+    assert next(c for c in rep["cues"] if c["sfx"] == e["sfx"])["off_ms"] <= 30
+
+
 def test_rough_and_mid_and_hook(lib, film):
     d, idx = lib
     ep = film[0]
