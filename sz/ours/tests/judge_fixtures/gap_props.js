@@ -28,7 +28,7 @@ export async function demo(ctx) {
   { const c = crate(set('gap_bad_missing')); noStencil(c); shell(c, [2, 4]); }
   { const g = set('gap_bad_clip'); crate(g); const b = barrel(g); b.position.set(.18, .34, .12); b.rotation.set(1.05, 0, -.3); }
   const names = Object.keys(sets);
-  const show = n => names.forEach(k => { sets[k].visible = k === n; }), pose = { gap_ok_wheel: { pos: [2.1, 1.35, 3.3], look: [0, .5, 0], fov: 32 }, gap_ok_open: { pos: [2.0, 2.15, 3.3], look: [.25, .42, 0], fov: 34 } };
+  const show = n => names.forEach(k => { sets[k].visible = k === n; }), pose = { gap_ok_wheel: { pos: [2.6, 1.6, 5.2], look: [0, .48, 0], fov: 34 }, gap_ok_open: { pos: [2.0, 2.15, 3.3], look: [.25, .42, 0], fov: 34 } };
   const views = names.map(n => ({ ...(pose[n] || { pos: [1.75, 1.75, 2.95], look: [0, .43, 0], fov: 34 }), shadow: { cx: 0, cz: 0, half: 3, dist: 30, near: 5, far: 60 }, set: () => show(n) }));
   const sc = await showcase(ctx, root, { state: 'yard_spring', ground: '#9a8f78', groundY: 0, figure: false, strip: [], views, box: new THREE.Box3(new THREE.Vector3(-.8, 0, -.6), new THREE.Vector3(.8, 1, .6)) });
   return sc;

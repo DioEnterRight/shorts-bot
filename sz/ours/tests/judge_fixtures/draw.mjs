@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Draws the judge's fixture pictures (scenes.js) into tests/fixtures/judge/: bash render_turn.sh node draw.mjs <folder with node_modules/three and puppeteer-core> [name ...]
+// The see-through pictures (gap_*) are real Segment Zero props: photograph.py takes them; from here come only their meshes.
 // It also writes meshes.json: the triangles of the crate scenes for the hole check. Stills only, about ten seconds.
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -20,7 +21,7 @@ let bad = 0;
 try {
   const tab = await browser.newPage(); tab.on('pageerror', e => { bad = 1; console.error(String(e)); }); await tab.goto(`http://127.0.0.1:${server.address().port}/`); await tab.waitForFunction('window.S', { timeout: 60000 });
   const names = (await tab.evaluate(() => Object.keys(S.SCENES))).filter(n => !only.length || only.includes(n)), meshes = {};
-  for (const n of names) { const { jpg, parts } = await tab.evaluate(k => S.draw(k, 480, 640), n); await writeFile(path.join(OUT, `${n}.jpg`), Buffer.from(jpg.split(',')[1], 'base64')); if (/crate|cupboard|hole|missing/.test(n)) meshes[n] = parts; console.log(n); }
+  for (const n of names) { const { jpg, parts } = await tab.evaluate(k => S.draw(k, 480, 640), n); if (!n.startsWith('gap_')) await writeFile(path.join(OUT, `${n}.jpg`), Buffer.from(jpg.split(',')[1], 'base64')); if (/crate|cupboard|hole|missing/.test(n)) meshes[n] = parts; console.log(n); }
   if (!only.length) await writeFile(path.join(OUT, 'meshes.json'), JSON.stringify(meshes));
 } finally { await browser.close(); server.close(); }
 process.exit(bad);
