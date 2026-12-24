@@ -75,7 +75,7 @@ def cut(ob, w, h, d, at):
     c = bpy.data.objects.new("cut", S._from_bm(bm))
     bpy.context.scene.collection.objects.link(c)
     m = ob.modifiers.new("cut", "BOOLEAN")
-    m.object, m.operation, m.solver = c, "DIFFERENCE", "EXACT"
+    m.object, m.operation, m.solver = c, "DIFFERENCE", "MANIFOLD"
 
 
 def printed(quads, node, mat, name=None):
@@ -97,8 +97,8 @@ def card(w, h, t, at, node, mat):
     x, y, z = at
     a, b, c = w / 2, h / 2, t / 2
     P = lambda i, j, k: (x + i * a, y + j * b, z + k * c)
-    U = [(0, 0), (1, 0), (1, 1), (0, 1)]
-    q = [([P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1)], U), ([P(1, -1, -1), P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1)], U)]
+    U, B = [(0, 0), (.5, 0), (.5, 1), (0, 1)], [(.5, 0), (1, 0), (1, 1), (.5, 1)]   # left half of the picture = the clerk's face, right half = the customer's
+    q = [([P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1)], U), ([P(1, -1, -1), P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1)], B)]
     e = [(.02, .02)] * 4
     q += [([P(1, -1, 1), P(1, -1, -1), P(1, 1, -1), P(1, 1, 1)], e), ([P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1)], e), ([P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1), P(-1, 1, -1)], e), ([P(-1, -1, -1), P(1, -1, -1), P(1, -1, 1), P(-1, -1, 1)], e)]
     return printed(q, node, mat)
@@ -196,8 +196,8 @@ with S.part(name="notes"):
             Q = lambda u, v, o: (x + dx + (u * w) * math.cos(a) + v * l * math.sin(a), y + o + .0011 * math.sin(v * 3 + k) + .0013 * abs(v) ** 3 * (1 + k % 2), .0065 + dz + v * l * math.cos(a) - u * w * math.sin(a))
             for j in range(nz):
                 v0, v1 = -1 + 2 * j / nz, -1 + 2 * (j + 1) / nz
-                quads.append(([Q(-1, v1, 0), Q(1, v1, 0), Q(1, v0, 0), Q(-1, v0, 0)], [(j / nz + 1 / nz, 1), (j / nz + 1 / nz, 0), (j / nz, 0), (j / nz, 1)]))
-                quads.append(([Q(-1, v0, -.0004), Q(1, v0, -.0004), Q(1, v1, -.0004), Q(-1, v1, -.0004)], [(j / nz, 1), (j / nz, 0), (j / nz + 1 / nz, 0), (j / nz + 1 / nz, 1)]))
+                quads.append(([Q(-1, v1, 0), Q(1, v1, 0), Q(1, v0, 0), Q(-1, v0, 0)], [(j / nz + 1 / nz, 0), (j / nz + 1 / nz, 1), (j / nz, 1), (j / nz, 0)]))
+                quads.append(([Q(-1, v0, -.0004), Q(1, v0, -.0004), Q(1, v1, -.0004), Q(-1, v1, -.0004)], [(j / nz, 0), (j / nz, 1), (j / nz + 1 / nz, 1), (j / nz + 1 / nz, 0)]))
             printed(quads, D, f"note{i % 3}")
 with S.part(name="note clips"):
     for x in lane:
@@ -207,7 +207,7 @@ with S.part(name="note clips"):
 
 # ── the case: two cheeks with softly rounded rims, the body a hand's breadth of a line lower between them, the bowed lid over the shoulder ──
 Y0 = .1
-CH = [(-.186, Y0 + .008, .006), (-.186, .47, .07), (.0, .47, .05), (.19, .206, .026), (.19, Y0 + .008, .006)]   # corners of the cheek (z, y, radius)
+CH = [(-.186, Y0 + .008, .0095), (-.186, .47, .07), (.0, .47, .05), (.19, .206, .026), (.19, Y0 + .008, .0095)]   # corners of the cheek (z, y, radius)
 cheek = rounded(CH, 8)
 W = .207   # half the width over the cheeks
 for s in (-1, 1):
@@ -225,7 +225,7 @@ with S.part(name="case foot"):   # a brass skirting the case stands in
     bm.faces.new(R[-1])
     S._add(S._from_bm(bm), "", "satin")
 body = inset(cheek, .0055)
-SH = (.17, .016, -.082)   # the shaft the amount tablets rise through: width, depth, its middle
+SH = (.176, .016, -.082)   # the shaft the amount tablets rise through: width, depth, its middle
 with S.part(name="body", longest=.075):
     cut(loaf(body, -.1845, .1845, 0), SH[0], .14, SH[1], (0, .43, SH[2]))
 # the slope: from its upper corner down to the lower one, and its normal (z, y)
@@ -238,7 +238,7 @@ on = lambda s, h=0: C0 + sd * s + nm * (h - .0055)   # a point on the slope, s a
 LE = .074   # where the lid ends on the slope
 q0, q1 = C0 + sd * LE + nm * -.0016, C0 + sd * LE + nm * -.014
 with S.part(name="lid", longest=.1):
-    lid = rounded([(-.1822, .33, .0022), (-.1822, .4672, .07), (-.09, .4752, .3), (.0, .4684, .06), (*q0, .0026), (*q1, .001), (-.004, .455, .04), (-.166, .455, .05), (-.168, .33, .001)], 6)
+    lid = rounded([(-.1822, .33, .0028), (-.1822, .4672, .07), (-.09, .4752, .2), (.0, .4684, .06), (*q0, .0029), (*q1, .0045), (-.004, .455, .04), (-.166, .455, .05), (-.168, .33, .0045)], 6)
     cut(loaf(lid, -.1828, .1828, .0024, seg=3), SH[0], .14, SH[1], (0, .43, SH[2]))
 
 # the raised trim line that follows each cheek, scooped at its back corner
@@ -264,7 +264,7 @@ RO = (.238, -.092)   # y, z of its middle
 for s in (-1, 1):
     with S.part(name="rosette", longest=.05):
         bm = bmesh.new()
-        nr, na, R0 = 10, 64, .0355
+        nr, na, R0 = 13, 80, .0355
         rings = []
         for j in range(nr + 1):
             q = j / nr
@@ -272,13 +272,15 @@ for s in (-1, 1):
             for k in range(na):
                 th = 2 * math.pi * k / na
                 w = abs(((th * 8 / (2 * math.pi)) % 1) * 2 - 1)   # 0 in the middle of a petal, 1 between two
-                half = .92 * math.sin(math.pi * min(1, max(0, (q - .16) / .80)) ** .8) ** .55 if .16 < q < .96 else 0
-                u = min(1, w / half) if half > .02 else 1
-                h = (1 - u ** 2.6) * .0058 * (1 - .25 * q) - (.0011 * math.exp(-(w * 9) ** 2) if u < 1 and .3 < q < .85 else 0)
-                h = max(h, .0052 * math.sqrt(max(0, 1 - (q / .235) ** 2)) + .0012 if q < .235 else 0)
+                # a petal: narrow at the boss, widest at two thirds, round at its tip, a full rounded back with a shallow crease
+                f = (q - .2) / .78
+                half = .96 * max(0, math.sin(math.pi * min(1, max(0, f)) ** 1.35)) ** .42 if 0 < f < 1 else 0
+                u = min(1, w / half) if half > .05 else 1
+                h = .0062 * math.sqrt(max(0, 1 - u * u)) * (.72 + .28 * math.sin(math.pi * min(1, max(0, f)))) - (.0012 * max(0, 1 - w / .2) if .12 < f < .8 else 0)
+                h = max(h, .0066 * math.sqrt(max(0, 1 - (q / .27) ** 2)) + .0016 if q < .27 else 0)
                 ring.append(bm.verts.new((s * (W - .0002 + h), RO[0] + R0 * q * math.cos(th), RO[1] + R0 * q * math.sin(th))) if q else None)
             rings.append(ring)
-        mid = bm.verts.new((s * (W + .0062), RO[0], RO[1]))
+        mid = bm.verts.new((s * (W + .008), RO[0], RO[1]))
         for k in range(na):
             bm.faces.new([mid, rings[1][k], rings[1][(k + 1) % na]])
             for a, b in zip(rings[1:], rings[2:]):
@@ -333,7 +335,7 @@ for r in range(4):
         A = [2 * math.pi * k / 20 for k in range(20)]
         printed([([tuple(c + (HR - .0028) * (math.cos(a) * u + math.sin(a) * v)) for a in A], [((q + .5 + .49 * math.cos(a)) / 5, 1 - (r + .5 - .49 * math.sin(a)) / 4) for a in A])], K, "keycard")
 
-# ── the amount window: a framed box on the lid, glass on both sides, three tablets that rise through the shaft ──
+# ── the amount window: a framed box on the lid, glass on both sides, four tablets that rise through the shaft ──
 AW, AY, AH, AD, AZ = .127, .476, .134, .096, SH[2]
 def rect(w, y0, y1, r, k=22):
     return [(x, y) for x, y in rounded([(-w, y0, r), (w, y0, r), (w, y1, r), (-w, y1, r)], k)]
@@ -349,7 +351,7 @@ with S.part(name="amount glass"):
     for s in (-1, 1):
         S.box(2 * AW - .028, AH - .028, .0024, (0, AY + AH / 2, AZ + s * (AD / 2 - .0085)), "", "glass", 0)
 TT = .082   # how far a tablet rises
-for i, (x, w) in enumerate(((-.0385, .076), (.0207, .0404), (.0621, .0404))):
+for i, (x, w) in enumerate((q, .0416) for q in (-.0636, -.0212, .0212, .0636)):
     n = S.node(f"amount tablet {i + 1}", (x, AY - .004 - .04, AZ))   # modelled down in its shaft
     card(w, .078, .0032, (x, AY - .004 - .04, AZ), n, f"tablet{i + 1}")
 

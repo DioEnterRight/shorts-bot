@@ -84,6 +84,9 @@ def _add(mesh, node_, mat, bevel=0.0, seg=3, angle=35, uv="box", smooth=True, at
 def _from_bm(bm):
     me = bpy.data.meshes.new("m")
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mid = sum((v.co for v in bm.verts), Vector()) / max(1, len(bm.verts))
+    if sum((f.calc_center_median() - mid).dot(f.normal) * f.calc_area() for f in bm.faces) < 0:   # recalc can turn a shape inside out, open turned parts most of all
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()
     return me
