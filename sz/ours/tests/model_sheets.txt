@@ -1,0 +1,6 @@
+vault_door pack:props/vault_door 0,2 .7
+kitchen pack:sets/kitchen 0,1 .7
+cab pack:props/cab 0,1 .7
+office pack:props/office_demo 0,1 .7
+coffee_pot pack:props/coffee_pot 0,1 .7
+clock_old props/schoolhouse_clock 4,5 .7 check
