@@ -886,99 +886,143 @@
    "copy_for": "sz/ours/props/class40.js",
    "grips": [
     {
+     "name": "cab door handle 1L",
+     "part": "cab door handle 1L",
+     "kind": "handle",
+     "at": [
+      6.845,
+      1.62,
+      -1.36
+     ],
+     "note": "the door pull, door shut: a hand closes round it and pushes the door in"
+    },
+    {
      "name": "handle cab1 La",
      "part": "handle cab1 La",
      "kind": "handle",
      "at": [
-      6.17,
-      2.05,
-      -1.4260000000000002
+      6.14,
+      1.95,
+      -1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
     },
     {
      "name": "handle cab1 Lb",
      "part": "handle cab1 Lb",
      "kind": "handle",
      "at": [
-      7.029999999999999,
-      2.05,
-      -1.4260000000000002
+      7.06,
+      1.95,
+      -1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+    },
+    {
+     "name": "cab door handle 1R",
+     "part": "cab door handle 1R",
+     "kind": "handle",
+     "at": [
+      6.845,
+      1.62,
+      1.36
+     ],
+     "note": "the door pull, door shut: a hand closes round it and pushes the door in"
     },
     {
      "name": "handle cab1 Ra",
      "part": "handle cab1 Ra",
      "kind": "handle",
      "at": [
-      6.17,
-      2.05,
-      1.4260000000000002
+      6.14,
+      1.95,
+      1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
     },
     {
      "name": "handle cab1 Rb",
      "part": "handle cab1 Rb",
      "kind": "handle",
      "at": [
-      7.029999999999999,
-      2.05,
-      1.4260000000000002
+      7.06,
+      1.95,
+      1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+    },
+    {
+     "name": "cab door handle 2L",
+     "part": "cab door handle 2L",
+     "kind": "handle",
+     "at": [
+      -6.845,
+      1.62,
+      -1.36
+     ],
+     "note": "the door pull, door shut: a hand closes round it and pushes the door in"
     },
     {
      "name": "handle cab2 La",
      "part": "handle cab2 La",
      "kind": "handle",
      "at": [
-      -7.029999999999999,
-      2.05,
-      -1.4260000000000002
+      -7.06,
+      1.95,
+      -1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
     },
     {
      "name": "handle cab2 Lb",
      "part": "handle cab2 Lb",
      "kind": "handle",
      "at": [
-      -6.17,
-      2.05,
-      -1.4260000000000002
+      -6.14,
+      1.95,
+      -1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
+    },
+    {
+     "name": "cab door handle 2R",
+     "part": "cab door handle 2R",
+     "kind": "handle",
+     "at": [
+      -6.845,
+      1.62,
+      1.36
+     ],
+     "note": "the door pull, door shut: a hand closes round it and pushes the door in"
     },
     {
      "name": "handle cab2 Ra",
      "part": "handle cab2 Ra",
      "kind": "handle",
      "at": [
-      -7.029999999999999,
-      2.05,
-      1.4260000000000002
+      -7.06,
+      1.95,
+      1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
     },
     {
      "name": "handle cab2 Rb",
      "part": "handle cab2 Rb",
      "kind": "handle",
      "at": [
-      -6.17,
-      2.05,
-      1.4260000000000002
+      -6.14,
+      1.95,
+      1.4440000000000002
      ],
-     "note": "vertical grab rail beside the cab door: a hand closes round it"
+     "note": "vertical grab rail beside the cab door, y 0.99-2.72: a hand closes round it"
     }
    ],
-   "poly": 131694,
+   "poly": 223934,
    "size_m": [
     21.18,
-    3.926,
-    2.92
+    3.996,
+    2.9181
    ],
    "target_m": [
     21.18,
@@ -997,6 +1041,1369 @@
      "traction": "diesel",
      "year": 1963,
      "region": "UK"
+    }
+   ],
+   "sections": [
+    "engine room",
+    "nose 1",
+    "cab 1",
+    "nose 2",
+    "cab 2"
+   ],
+   "opens": [
+    {
+     "name": "engine hatch R",
+     "part": "engine hatch R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine hatch L",
+     "part": "engine hatch L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "radiator fan",
+     "part": "radiator fan",
+     "kind": "turn",
+     "motion": "rotate",
+     "limits": {
+      "deg": [
+       0,
+       300
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crankcase door R",
+     "part": "crankcase door R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crankcase door L",
+     "part": "crankcase door L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cubicle door a",
+     "part": "cubicle door a",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cubicle door b",
+     "part": "cubicle door b",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "tool box lid",
+     "part": "tool box lid",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boiler burner door",
+     "part": "boiler burner door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       118
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "water filler cap",
+     "part": "water filler cap",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       115
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cooling water valve",
+     "part": "cooling water valve",
+     "kind": "turn",
+     "motion": "rotate",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "steam valve",
+     "part": "steam valve",
+     "kind": "turn",
+     "motion": "rotate",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 1L",
+     "part": "wiper 1L",
+     "kind": "turn",
+     "motion": "sweep",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "wiper 1R",
+     "part": "wiper 1R",
+     "kind": "turn",
+     "motion": "sweep",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "nose door 1",
+     "part": "nose door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gangway door 1R",
+     "part": "gangway door 1R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       108
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gangway door 1L",
+     "part": "gangway door 1L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       108
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "sand box lid 1R",
+     "part": "sand box lid 1R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "sand box lid 1L",
+     "part": "sand box lid 1L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cab side window 1L",
+     "part": "cab side window 1L",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.27
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab side window 1R",
+     "part": "cab side window 1R",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.27
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine-room door 1",
+     "part": "engine-room door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       96
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "straight air brake lever 1",
+     "part": "straight air brake lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       62
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "brake lever 1",
+     "part": "brake lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "power lever 1",
+     "part": "power lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "reverser lever 1",
+     "part": "reverser lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "master key 1",
+     "part": "master key 1",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "gauge dimmer 1",
+     "part": "gauge dimmer 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "sander button 1",
+     "part": "sander button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine start button 1",
+     "part": "engine start button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine stop button 1",
+     "part": "engine stop button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "far horn button 1",
+     "part": "far horn button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS reset button 1",
+     "part": "AWS reset button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS sunflower 1",
+     "part": "AWS sunflower 1",
+     "kind": "turn",
+     "motion": "indicator",
+     "limits": {
+      "deg": [
+       0,
+       22.5
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "driver's wiper valve 1",
+     "part": "driver's wiper valve 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "second man's wiper valve 1",
+     "part": "second man's wiper valve 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "horn lever 1",
+     "part": "horn lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       24
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "foot pedal 1",
+     "part": "foot pedal 1",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "nose light switch 1",
+     "part": "nose light switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab heater switch 1",
+     "part": "cab heater switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "demister switch 1",
+     "part": "demister switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "boiler switch 1",
+     "part": "boiler switch 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       120
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "boiler stop button 1",
+     "part": "boiler stop button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "handbrake wheel 1",
+     "part": "handbrake wheel 1",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       300
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "vacuum release valve 1",
+     "part": "vacuum release valve 1",
+     "kind": "turn",
+     "motion": "valve",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "hold-over button 1",
+     "part": "hold-over button 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS isolator lever 1",
+     "part": "AWS isolator lever 1",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "change-end switch 1",
+     "part": "change-end switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine-room light switch 1",
+     "part": "engine-room light switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab door 1L",
+     "part": "cab door 1L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab door 1R",
+     "part": "cab door 1R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "wiper 2L",
+     "part": "wiper 2L",
+     "kind": "turn",
+     "motion": "sweep",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "wiper 2R",
+     "part": "wiper 2R",
+     "kind": "turn",
+     "motion": "sweep",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "nose door 2",
+     "part": "nose door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gangway door 2R",
+     "part": "gangway door 2R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       108
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gangway door 2L",
+     "part": "gangway door 2L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       108
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "sand box lid 2R",
+     "part": "sand box lid 2R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "sand box lid 2L",
+     "part": "sand box lid 2L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cab side window 2L",
+     "part": "cab side window 2L",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.27
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab side window 2R",
+     "part": "cab side window 2R",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.27
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine-room door 2",
+     "part": "engine-room door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       96
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "straight air brake lever 2",
+     "part": "straight air brake lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       62
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "brake lever 2",
+     "part": "brake lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "power lever 2",
+     "part": "power lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "reverser lever 2",
+     "part": "reverser lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "master key 2",
+     "part": "master key 2",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "gauge dimmer 2",
+     "part": "gauge dimmer 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "sander button 2",
+     "part": "sander button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine start button 2",
+     "part": "engine start button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine stop button 2",
+     "part": "engine stop button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "far horn button 2",
+     "part": "far horn button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS reset button 2",
+     "part": "AWS reset button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS sunflower 2",
+     "part": "AWS sunflower 2",
+     "kind": "turn",
+     "motion": "indicator",
+     "limits": {
+      "deg": [
+       0,
+       22.5
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "driver's wiper valve 2",
+     "part": "driver's wiper valve 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "second man's wiper valve 2",
+     "part": "second man's wiper valve 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "horn lever 2",
+     "part": "horn lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       24
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "foot pedal 2",
+     "part": "foot pedal 2",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "nose light switch 2",
+     "part": "nose light switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab heater switch 2",
+     "part": "cab heater switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "demister switch 2",
+     "part": "demister switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "boiler switch 2",
+     "part": "boiler switch 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       120
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "boiler stop button 2",
+     "part": "boiler stop button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "handbrake wheel 2",
+     "part": "handbrake wheel 2",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       300
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "vacuum release valve 2",
+     "part": "vacuum release valve 2",
+     "kind": "turn",
+     "motion": "valve",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "hold-over button 2",
+     "part": "hold-over button 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.008
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "AWS isolator lever 2",
+     "part": "AWS isolator lever 2",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "change-end switch 2",
+     "part": "change-end switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "engine-room light switch 2",
+     "part": "engine-room light switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       50
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab door 2L",
+     "part": "cab door 2L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "cab door 2R",
+     "part": "cab door 2R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "radiator shutters L",
+     "part": "shutter slat L0a",
+     "kind": "turn",
+     "motion": "louvre",
+     "limits": {
+      "deg": [
+       0,
+       60.16056848873644
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "side door L",
+     "part": "side door L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "radiator shutters R",
+     "part": "shutter slat R0a",
+     "kind": "turn",
+     "motion": "louvre",
+     "limits": {
+      "deg": [
+       0,
+       60.16056848873644
+      ]
+     },
+     "source": "M"
+    },
+    {
+     "name": "side door R",
+     "part": "side door R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fuel cap R",
+     "part": "fuel cap R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       125
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fuel cap L",
+     "part": "fuel cap L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       125
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery door 1R",
+     "part": "battery door 1R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery door 1L",
+     "part": "battery door 1L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery door 2R",
+     "part": "battery door 2R",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery door 2L",
+     "part": "battery door 2L",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       112
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 1",
+     "part": "bogie 1",
+     "kind": "turn",
+     "motion": "bogie",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "W"
+    },
+    {
+     "name": "wheels 1",
+     "part": "axle 10",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       180
+      ],
+      "free": true
+     },
+     "source": "W"
+    },
+    {
+     "name": "bogie 2",
+     "part": "bogie 2",
+     "kind": "turn",
+     "motion": "bogie",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "W"
+    },
+    {
+     "name": "wheels 2",
+     "part": "axle 20",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       180
+      ],
+      "free": true
+     },
+     "source": "W"
     }
    ]
   },

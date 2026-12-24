@@ -1,82 +1,21 @@
 {
  "id": "class40",
- "module_sha": "8c8341a0739faaaf",
- "hands_sha": "1d5260f1c8d34e8d",
- "verdict": "fix",
+ "module_sha": "ee7930ff779029db",
+ "hands_sha": "528162dcefcef574",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "model-rule:opens",
-   "what": "104 openings; opencheck pass on module 8c8341a0739faaaf (now 8c8341a0739faaaf); the door-open test film passed at: no stage",
-   "where": "proof/class40",
-   "fix": "make the 'opens' row pass (sz/ours/models/MODELS.md)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip climbback-g02: the judge did not say whether this hand holds the prop like a person",
-   "where": "2.2 s cab door handle 1R (grip, stoker R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip climbside-g01: the judge did not say whether this hand holds the prop like a person",
-   "where": "2.2 s cab door handle 1R (grip, stoker R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip climb-g07: the judge did not say whether this hand holds the prop like a person",
-   "where": "8.0 s power lever 1 (grip, stoker R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "judge",
-   "what": "Three grips could not be confirmed",
-   "where": "climb-g07, climbback-g02, climbside-g01",
-   "fix": "Re-crop with the palm clearly visible on the prop, then re-judge."
-  },
-  {
-   "kind": "judge",
-   "what": "'opens' row not passing",
-   "where": "proof/class40",
-   "fix": "Run the door-open test film to a pass, then mark the row in MODELS.md."
-  },
-  {
-   "kind": "judge",
-   "what": "Roof hatch interior shows a bright flat cream panel",
-   "where": "roof hatch, t21",
-   "fix": "Add a dark, shaded interior and normal materials, with no emissive face."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
-   "where": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
-   "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
-   "where": "proof/class40",
-   "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
-   "where": "t21 (roof hatch)",
-   "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "8c8341a0739faaaf+1d5260f1c8d34e8d",
-  "sight": "3764",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "ee7930ff779029db+528162dcefcef574",
+  "sight": "7025",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as an English Electric Type 4 in BR green with a small yellow panel, 1960s UK. It has the 1Co-Co1 bogies, a central nose gangway door, split headcode boxes showing 1M / 44, a red buffer beam, a three-pane screen, roof grilles and side louvres. It is a diesel with no steam parts. Nothing belongs to another type, era or region. The yellow panel (t3) is wider than the door on both sides, which is larger than a 'small' panel. That is only a note.",
-   "2": "One blocking item. At t21 the open roof hatch shows a flat, bright cream rectangle behind the raised grey lid. It reads as an unlit, glowing face or a missing interior, not a shaded roof opening. The side louvre grille at t22 (background through it, a diagonal brace, clean edges) is a real open part and is right. The open cab door (t11 to t13), the boiler door (t20) and the roof grilles are clean. Note at t23: a brass bell shape with a red disc hangs under the body next to a dark plate. It is hard to tell what it is, and it nearly floats against the dark underframe.",
-   "3": "Size is right. It is drawn at 21.18 x 3.93 x 2.92 m. The figure beside the nose at t0 and t3 is about half the body height, which fits a roughly 3.9 m loco and a stylised person.",
-   "4": "Mostly yes. The cab (t12, t13) and the nose (t3) have bevels, readable shapes and good materials. The long side and roof (t0, t1) are flatter and more realistic than the look_pack, and they show fewer bevel highlights. That is a taste note.",
-   "5": "Ours is as well made as the PACK model inside, in the cab with its seats, gauges and levers. It is clearly less glossy outside. The body panels, bogies and the far view lack the PACK's chunky bevels and trim lines. The nose and cab are fine. The ground in the far shots is a plain flat desert."
+   "1": "Yes, it reads as a BR Class 40 diesel in 1960s green. The evidence: a 1Co-Co1 bogie row (t1.00 side view), a short nose with a centre gangway door (t0.00, t2.00), split headcode boxes showing 1M / 44, a three-pane windscreen with wipers, a red buffer beam, a small yellow warning panel, a D326 number on the side, side grilles and roof fans, and a diesel cab with a power lever, gauges and a steam-heating boiler. I found no steam, electric or foreign-region feature. The 1M44 headcode and the yellow panel are [A] items in the facts and fit 1963.",
+   "2": "No blocking fault. The see-through areas are all real design openings with clean edges. They are the open cab door showing the interior (t10-t11), the engine-room side grille with its diagonal brace (t23), the open roof hatch with a raised glazed lid (t13), the open boiler firebox door (t12), and the open bogie frames (t1.00, t24). Nothing clips through a solid, and no solid face is missing. Minor: the brass bell with a red disc under the frame at t24 is small and slightly detached-looking.",
+   "3": "Size is right. The drawn size is 21.18 x 3.93 x 2.92 m against the real 21.18 x 2.74 x 3.91 m. The figure at the nose (t0.00, t2.00) is about 1.7 m against the body height. The cab, seats and door handle at t10-t11 are human-sized.",
+   "4": "Yes. It has clean PBR, soft light, readable shapes and the same toon puppet style as the look frames. The cab interior is warm and well built (seats, gauges, wood floor). The body panels are fairly flat, with thin panel lines and few bevels on the side and roof.",
+   "5": "Ours looks at least as well made as the PACK model. The cab interior, the doors and the grab rails are as detailed as the pack's. Slightly worse: the flat green body sides have almost no bevel highlight, the boiler is glossy pale blue and clashes a little with the cab palette, and the sand-coloured ground is plain next to the pack's clean studio backdrop. All of this is taste."
   },
   "hands": {
    "climb-g00": "ok",
@@ -86,10 +25,10 @@
    "climb-g04": "ok",
    "climb-g05": "ok",
    "climb-g06": "ok",
-   "climb-g07": "unsure",
+   "climb-g07": "ok",
    "climbback-g00": "ok",
    "climbback-g01": "ok",
-   "climbback-g02": "unsure",
+   "climbback-g02": "ok",
    "climbback-g03": "ok",
    "climbback-g04": "ok",
    "climbback-g05": "ok",
@@ -103,7 +42,7 @@
    "climbhigh-g06": "ok",
    "climbhigh-g07": "ok",
    "climbside-g00": "ok",
-   "climbside-g01": "unsure",
+   "climbside-g01": "ok",
    "climbside-g02": "ok",
    "climbside-g03": "ok",
    "climbside-g04": "ok",
@@ -111,77 +50,25 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "t21 (roof hatch)",
-    "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
-    "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
-   },
-   {
-    "severity": "blocking",
-    "time": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
-    "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
-    "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
-   },
-   {
-    "severity": "blocking",
-    "time": "proof/class40",
-    "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
-    "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
+    "severity": "note",
+    "time": "t24.00",
+    "what": "A small brass bell/valve with a red disc hangs under the frame. It looks a little detached and is not in the facts.",
+    "fix": "Optional: mount it on a visible bracket."
    },
    {
     "severity": "note",
-    "time": "t3",
-    "what": "The yellow warning panel extends well beyond the nose door on both sides. Era sources say small yellow panel.",
-    "fix": "Optionally shrink it to a smaller panel around the door. Not required."
+    "time": "t12.00",
+    "what": "The glossy pale-blue boiler is a different material from the rest of the cab. It is an [A] detail and looks fine.",
+    "fix": "Optional: tone it down to match the cab palette."
    },
    {
     "severity": "note",
-    "time": "t23",
-    "what": "Under the body, a brass bell with a red disc sits beside a dark plate. It is hard to read and looks loosely attached.",
-    "fix": "Optionally mount it clearly on a bracket, or remove it."
-   },
-   {
-    "severity": "note",
-    "time": "t0, t1",
-    "what": "The outside body is flatter than the look_pack, with few bevel highlights.",
-    "fix": "Optionally add edge bevels and trim lines on the body, roof and bogies."
+    "time": "t1.00, t23.00",
+    "what": "The body sides are flat, with thin panel lines and little bevel highlight.",
+    "fix": "Optional: add a soft bevel on the panel edges."
    }
   ],
-  "fixes": [
-   {
-    "what": "Roof hatch interior shows a bright flat cream panel",
-    "where": "roof hatch, t21",
-    "fix": "Add a dark, shaded interior and normal materials, with no emissive face."
-   },
-   {
-    "what": "Three grips could not be confirmed",
-    "where": "climb-g07, climbback-g02, climbside-g01",
-    "fix": "Re-crop with the palm clearly visible on the prop, then re-judge."
-   },
-   {
-    "what": "'opens' row not passing",
-    "where": "proof/class40",
-    "fix": "Run the door-open test film to a pass, then mark the row in MODELS.md."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The open roof hatch shows a flat, bright cream rectangle behind the raised lid. It looks like an unshaded or missing face, not the dark inside of a roof opening.",
-    "where": "t21 (roof hatch)",
-    "fix": "Give the hatch opening a shaded interior (a dark duct or shaft) and make sure the face behind the lid is lit and textured like the roof. It must not be emissive or flat white."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "I could not confirm these three grips. In climb-g07 (power lever) the sheet has no detail crop of the hand. In climbback-g02 the detail is tiny and covered by the hair. In climbside-g01 the frame is blown out by a light. The code treats 'unsure' as blocking.",
-    "where": "1.3 to 8.0 s (grips climb-g07, climbback-g02, climbside-g01)",
-    "fix": "Re-render these three crops with a clear, close, well-lit view of the palm on the lever or handle, and check that the hand rests on it with no clipping and no gap."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The machine check 'opens' failed: 104 openings, but the door-open test film has not passed at any stage.",
-    "where": "proof/class40",
-    "fix": "Run the door-open test film and make the 'opens' row in sz/ours/models/MODELS.md pass."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",
