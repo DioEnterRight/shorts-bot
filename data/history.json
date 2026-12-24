@@ -5336,7 +5336,8 @@
       "ig_state": "posted",
       "yt_video_id": "L-aC6lwjCZ0",
       "yt_state": "posted",
-      "published_at": "2026-12-10T10:00+05:30"
+      "published_at": "2026-12-10T10:00+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-075548-en-the-endowment-effect-and-the",
@@ -9905,12 +9906,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261224-054642-en-santander-uk-s-christmas-day",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T08:13+05:30",
       "slot": "2026-12-24 09:36",
       "ig_media_id": "18007482728809317",
       "ig_link": "https://www.instagram.com/reel/DhUT3q6JWUe/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "fgZVsX8WtlI",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T10:01+05:30"
     }
   ],
   "version": 2,
