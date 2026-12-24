@@ -1,5 +1,5 @@
 // props/stage_test.js: the test piece of lib/stage.js: a brass-bound wooden casket with a turned knob and a lid that opens, drawn once on every kind of place.
-//   ?m=props/stage_test: t = 0 counter · 1 wall · 2 floor. ?only=all adds 3 yard · 4 street · 5 field · 6 rail; ?only=<kind>,<kind> builds these alone. Not a library model: nothing imports it.
+//   ?m=props/stage_test: t = 0 counter · 1 counter from the other side · 2 wall · 3 floor. ?only=all adds 4 yard · 5 street · 6 field · 7 rail; ?only=<kind>,<kind> builds these alone. Not a library model: nothing imports it.
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 import { stage } from '../lib/stage.js';
@@ -13,7 +13,7 @@ export async function build(ctx, { k = .34, wall = false, parent = null } = {}) 
   bx(W, H * .10, D, 0, H * .05, 0, wood, 'plinth', body, true); const w = W * .92, d = D * .88, t = k * .03; bx(w, t, d, 0, H * .12, 0, wood, 'bottom', body, true); for (const e of [-1, 1]) { bx(w, H * .58, t, 0, H * .39, e * (d - t) / 2, wood, e > 0 ? 'front' : 'back', body, true); bx(t, H * .58, d - 2 * t, e * (w - t) / 2, H * .39, 0, wood, 'side', body); }
   put(G.boxUV(G.rbox(w - 2.2 * t, H * .02, d - 2.2 * t, r * .5)).translate(0, H * .165, 0), dark, 'lining'); for (const e of [-1, 1]) { bx(w * .22, H * .16, d * .5, e * w * .22, H * .25, 0, brass, e > 0 ? 'weight right' : 'weight left'); }
   for (const x of [-1, 1]) for (const z of [-1, 1]) put(G.lathe([[0, 0], [k * .030, 0], [k * .034, k * .008], [k * .024, k * .016], [k * .020, H * .30], [k * .026, H * .33], [k * .020, H * .36], [k * .020, H * .50], [k * .030, H * .54], [k * .022, H * .568], [0, H * .572]], 28).translate(x * W * .455, H * .10, z * D * .44), brass, 'column');
-  bx(w * .20, H * .34, d * .30, 0, H * .345, -d * .22, dark, 'tray'); bx(w * .30, H * .06, d * .24, 0, H * .205, d * .22, brass, 'bar');
+  bx(w * .20, H * .44, d * .30, 0, H * .395, -d * .22, dark, 'tray'); bx(w * .30, H * .06, d * .24, 0, H * .205, d * .22, brass, 'bar');
   // front: a raised brass ring, a knob that turns
   const zf = d / 2; put(new THREE.TorusGeometry(k * .085, k * .009, 14, 48).translate(0, H * .39, zf), brass, 'ring'); const knob = new THREE.Group(); knob.name = 'knob'; knob.position.set(0, H * .39, zf); body.add(knob); put(G.lathe([[0, 0], [k * .058, 0], [k * .062, k * .008], [k * .055, k * .018], [k * .022, k * .024], [k * .020, k * .044], [k * .040, k * .054], [k * .046, k * .070], [k * .036, k * .086], [0, k * .092]], 36).rotateX(Math.PI / 2), brass, '', knob); put(G.rbox(k * .012, k * .088, k * .014, k * .004, 3).translate(0, 0, k * .089), brass, '', knob);
   // lid on its back edge
@@ -30,6 +30,6 @@ export async function demo(ctx) {
   const V = (k, y = 0, z = 0) => ({ pos: [-k * .95, y + k * .85, z + k * 2.35], look: [0, y + k * .22, z], fov: 38 }), only = ctx.Q.get('only') || 'counter,wall,floor';
   const list = [['counter', { k: .36 }, { pos: [-.46, .46, 1.06], look: [.03, .12, 0], fov: 42, set: { open: { lid: .35, knob: .5 } } }], ['wall', { k: .36, wall: true }, { pos: [-.62, 1.58, 1.25], look: [.02, 1.49, 0], fov: 42 }], ['floor', { k: 1.0 }, { pos: [-1.1, 1.35, 3.3], look: [.15, .62, 0], fov: 48 }],
     ['yard', { k: 2.8 }, { pos: [-3.0, 1.7, 7.4], look: [.2, 1.6, 0], fov: 48 }], ['street', { k: 4.2 }, { pos: [-3.6, 1.6, 10.8], look: [.2, 1.9, 0], fov: 50 }], ['field', { k: 2.4 }, { pos: [-2.6, 1.25, 6.4], look: [.1, 1.2, 0], fov: 48 }], ['rail', { k: 3.4 }, { pos: [-6.5, 2.1, 6.6], look: [.4, 1.1, 0], fov: 46 }]].filter(q => only === 'all' || only.split(',').includes(q[0]));
-  const S = []; for (const [kind, o, v] of list) { const K = await build(ctx, { ...o, parent: ctx.scene }); S.push(await stage(ctx, K, { kind, views: [v] })); S.at(-1).show(false); }
-  return { dur: S.length, views: list.map(q => q[2]), model: S[0].model, api: S[0].api, update(t) { const i = Math.max(0, Math.min(S.length - 1, Math.floor(t + 1e-6))); S[i].update(0); } };
+  const S = []; for (const [kind, o, v] of list) { const K = await build(ctx, { ...o, parent: ctx.scene }); const vs = kind === 'counter' ? [v, { pos: [.62, .34, -.86], look: [0, .10, 0], fov: 44, set: { open: {} } }] : [v], Q = await stage(ctx, K, { kind, views: vs }); Q.show(false); vs.forEach((_, i) => S.push([Q, i])); }
+  return { dur: S.length, model: S[0][0].model, api: S[0][0].api, update(t) { const [Q, i] = S[Math.max(0, Math.min(S.length - 1, Math.floor(t + 1e-6)))]; Q.update(i); } };
 }
