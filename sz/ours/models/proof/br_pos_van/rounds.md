@@ -32,3 +32,13 @@ Side with the net, measured on the 1976 photo of M30271 (line fitted through bot
 - Conflict: R says the rack runs the full length of its side; a door there (kept so that a script can load from both sides, as with `mail_van.js`) interrupts it. [A]
 - One leaf per doorway, with two panes side by side [P 30271, read as one leaf]; which doors carry the arms: "flanking each side of the main entrance doors" [R], so both doors on the net side [A].
 - Left out: the royal cipher, "Royal Mail", every badge. Lettering is plain words.
+
+## Build state, 24 December 2026: stopped before the first picture
+No picture of this model exists: how it looks has not been seen by anybody, so there is no r1 and no list of defects from pictures. The lead stopped the lane because surfaces will be made another way
+(Blender, bevels, real textures, baked wear, GLB). Exact measures, pivots and motions: shorts-bot-local/proof/2026-12-23_lib1g3/van.md.
+- opencheck: pass, 43 parts (24 Dec, module as committed). walkcheck: FAIL, 42 of 43 parts: the flush chain is out of the picture, and 51.0-52.4 s show only open air (the camera leaves at end 2).
+- Size 19.406 x 3.896 x 2.882 m (over buffers; flange foot to ventilators; over the foot boards). 145,216 triangles.
+- Decided while building, all [A]: counter top 0.80 m and pigeon holes 0.80-1.57 m over the floor (they must end under the toplights); 18 columns x 5 rows registered, 54 x 6 sorting; 18 open bags;
+  five registered cupboards; exact places of posting tray, flap, seats, sink, oven, lavatory; bogie frame 4.12 m long so that its end bars clear the wheels; floor from 1.15 m up so that the flanges clear it.
+- A fixed baffle behind the posting slot [A]: without it one looks out through the slot from inside.
+- Known simplification: the walk lets the net down outside, by itself, before the lever is pulled inside; on the real van one lever works net and door.
