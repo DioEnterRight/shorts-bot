@@ -4,6 +4,9 @@ import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 import { canvasTex } from '../core/util.js';
 import { surfaces } from '../lib/aged.js';
+import { roomLight } from '../lib/stage.js';
+import * as L from '../core/layout.js';
+L.STATES.swatch_out ||= { ...L.STATES.hill, sun: new THREE.Vector3(-.62, .43, .66).normalize(), col: [1, .83, .60], I: 8.8, env: .62, shadow: undefined, post: { ...L.POST_HILL }, skyPreset: 'spring', label: 'low sun as in lib/stage.js' };
 
 const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // a block with round edges of radius r whose vertices know their age: edge from the roundness, ao low toward the foot
@@ -27,7 +30,7 @@ export async function demo(ctx) {
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4, z = h(x, y), a = (h(x - 1, y) - h(x + 1, y)) * 5, b = (h(x, y - 1) - h(x, y + 1)) * 5, k = 1 / Math.hypot(a, b, 1); c[i] = (a * k * .5 + .5) * 255; c[i + 1] = (b * k * .5 + .5) * 255; c[i + 2] = z * 255; c[i + 3] = (z > .05 ? .45 + .55 * z : .25) * 255; }
     const t = new THREE.DataTexture(c, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; };
   const extra = { 'paint green': S.paint('#2c4a3c', { wear: .3, gloss: .6 }), 'paint red worn': S.paint('#8c2a22', { wear: .8, gloss: .7 }), 'paint_wood green': S.paint_wood('#2c4a3c', { wear: .3 }), 'paint_wood cream worn': S.paint_wood('#cfc3a6', { wear: .8 }), 'relief satin': S.relief(S.satin, relief()), 'boarding': S.planks(S.paint_wood('#2c4a3c'), { w: .1, len: 0, bevel: .008, tone: .05 }), 'satin, no aAge': S.satin, 'oak, no aAge': S.oak };
-  const names = [...Object.keys(S).filter(k => S[k]?.isMaterial), ...Object.keys(extra)], COL = 4, PER = 24, DX = .62, DZ = .60, pages = [];
+  const names = [...Object.keys(S).filter(k => S[k]?.isMaterial), ...Object.keys(extra)], COL = 4, PER = 24, DX = .62, DZ = .74, pages = [];
   names.forEach((k, i) => { const pg = Math.floor(i / PER), j = i % PER, x = (j % COL - 1.5) * DX, z = (Math.floor(j / COL) - 2.5) * DZ; if (!pages[pg]) { pages[pg] = new THREE.Group(); root.add(pages[pg]); }
     const G = pages[pg], m = S[k]?.isMaterial ? S[k] : extra[k], b = block(.26, .26, .26, .014), s = ball(.115); if (k.includes('no aAge')) { b.deleteAttribute('aAge'); s.deleteAttribute('aAge'); }
     put(G, b, m, x + .10, .13, z - .06, .5); put(G, s, m, x - .16, .115, z + .06); const l = label(k, .5); l.position.set(x, .002, z + .25); G.add(l); });
@@ -46,12 +49,12 @@ export async function demo(ctx) {
   put(B, block(1.3, .05, .62, .012, { swap: true, foot: 0, n: 20 }), S.planks(S.oak_dark, { w: .16, len: 0, tone: .15 }), 1.0, .905, -.75); put(B, block(1.2, .86, .54, .012, { foot: .2, n: 20 }), S.paint_wood('#2a4439', { wear: .4, gloss: .6 }), 1.0, .45, -.75); for (const x of [-.3, .3]) { put(B, block(.46, .56, .02, .008, { foot: .15 }), S.paint_wood('#cdbf9f', { wear: .3, gloss: .5 }), 1 + x, .46, -.475); }
   put(B, block(.34, .30, .30, .05, { foot: .2, n: 20 }), S.satin, .85, 1.08, -.75, -.3); put(B, M.G.lathe([[0, 0], [.07, 0], [.075, .008], [.06, .02], [.02, .035], [.014, .10], [.03, .115], [.05, .13], [.052, .15], [0, .17]], 48), S.brass, 1.22, .93, -.66);
   put(B, M.G.lathe([[0, .004], [.075, .004], [.08, .012], [.08, .15], [.062, .175], [.062, .19], [.057, .19], [.057, .172], [.074, .148], [.074, .014], [0, .012]], 48), S.glass, 1.45, .93, -.62); put(B, new THREE.SphereGeometry(.05, 24, 16), S.paint('#a53a2a', { gloss: 1 }), 1.45, .985, -.62);
-  put(B, sack(.62, .27, .42), S.cotton, -1.35, .14, -.95, .1); put(B, sack(.60, .26, .42), S.cotton, -1.32, .38, -.97, -.06); put(B, sack(.62, .27, .42), S.cotton, -.62, .14, -.92, -.12); put(B, block(.36, .05, .5, .008, { foot: 0 }), S.walnut, -1.4, 1.42, -1.28);
+  put(B, sack(.62, .27, .42), S.cotton, -1.2, .118, -.95, .1); put(B, sack(.60, .26, .42), S.cotton, -1.18, .335, -.97, -.06); put(B, sack(.62, .27, .42), S.cotton, -.5, .118, -.92, -.12); put(B, block(.36, .05, .5, .008, { foot: 0 }), S.walnut, -1.4, 1.42, -1.28);
   { const wall = (w, h, d, x, y, z) => put(B, new THREE.BoxGeometry(w, h, d), S.plaster, x, y, z); wall(.1, .9, 3.6, 2.9, .45, .3); wall(.1, .9, 3.6, 2.9, 2.75, .3); for (const z of [-1.3, -.42, .3, 1.3]) wall(.1, 3, z === -1.3 ? .5 : z === 1.3 ? 1.0 : .06, 2.9, 1.5, z); }
   const mir = { road: S.mirror(road, { base: .10, edge: .85, blur: .03 }), tiles: S.mirror(tiles, { base: .06, edge: .6, blur: .02 }) };
   const show = (g, m) => () => { for (const o of [...pages, A, B]) o.visible = o === g; mir.road.on(m === 'road'); mir.tiles.on(m === 'tiles'); };
-  const cam = { pos: [0, 5.6, 3.15], look: [0, 0, .06], fov: 38 }, box = new THREE.Box3(new THREE.Vector3(-1.4, 0, -1.6), new THREE.Vector3(1.4, 1, 1.6));
-  const views = [{ ...cam, set: show(pages[0]) }, { ...cam, set: show(pages[1]) }, { pos: [-1.9, 1.35, 5.3], look: [.05, 1.18, 0], fov: 46, state: 'yard', shadow: { cx: 0, cz: 1, half: 5, dist: 60 }, set: show(A, 'road') }, { pos: [-.5, 1.5, 3.1], look: [.08, .72, -1], fov: 56, state: 'kitchen', shadow: { cx: 0, cz: 0, half: 4, dist: 60 }, set: show(B, 'tiles') }];
+  const cam = { pos: [0, 9.4, 4.6], look: [0, 0, .12], fov: 26 }, box = new THREE.Box3(new THREE.Vector3(-1.4, 0, -1.6), new THREE.Vector3(1.4, 1, 1.6));
+  const views = [{ ...cam, set: show(pages[0]) }, { ...cam, set: show(pages[1]) }, { pos: [-1.7, 1.5, 6.4], look: [.05, 1.12, 0], fov: 44, state: 'swatch_out', shadow: { cx: 0, cz: 1, half: 5, dist: 60 }, set: show(A, 'road') }, { pos: [-.35, 1.5, 3.4], look: [.12, .78, -1], fov: 60, state: 'kitchen', shadow: { cx: 0, cz: 0, half: 4, dist: 60 }, set: () => { show(B, 'tiles')(); ctx.setState(roomLight(ctx), false, true); } }];
   const V = await showcase(ctx, root, { box, groundY: -.02, state: 'studio', figure: false, strip: [], views, ground: '#8d8468' });
   return { ...V, model: root };
 }

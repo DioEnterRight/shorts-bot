@@ -86,11 +86,11 @@ export async function inside(ctx, K) {
   // ── on the counter: sweet jars, a few tins; paper bags under it ──
   [['red', -5.98, -2.06], ['mixed', -5.77, -2.03], ['yellow', -5.565, -2.07]].forEach(([c, z, x]) => { const j = T.jar(c); j.name = 'candy jars'; j.position.set(x, KY, z); j.rotation.y = z * 7; group.add(j); });
   for (const [l, x, z, y] of [['oats', -2.42, -6.0, 0], ['tea', -2.40, -5.84, 0]]) settle('counter packets', T.carton_box(l), x, KY + y, z, PI / 2 + z);
-  for (let i = 0; i < 5; i++) settle('paper bags', T.carton(.3, .10 + .03 * (i % 3), .24), -2.28, .524, -6.4 + i * .85, PI / 2 + .1 * (i % 2)); fixed['jar lid'] = 'the glass lids stay on their jars; shop_goods.js lifts them where a story needs it';
+  for (let i = 0; i < 5; i++) { const h = .10 + .03 * (i % 3); for (let q = 0; q < 4; q++) put('paper bags', S.kraft, K.block(.24, h / 4 - .002, .3, .003).rotateY((R() - .5) * .07).translate(-2.28, .526 + (q + .5) * h / 4, -6.4 + i * .85)); } fixed['jar lid'] = 'the glass lids stay on their jars; shop_goods.js lifts them where a story needs it';
 
   // ── the refrigerator's cold goods ──
-  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3, bed = .505; for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w; for (let i = 0; i < 9; i++) for (const x of [XF + .17, XF + .28, XF + .39]) if (!(i === 5 && j === 1 && x < XF + .2)) settle('milk bottles', T.bottle_milk(), x + R() * .008, bed, a + .09 + i * (w - .18) / 8, R() * 6);
-      for (let i = 0; i < 6; i++) for (let u = 0; u < 2 + (i + j) % 2; u++) settle('butter and eggs', T.carton(.2, .066, .115), XF + .24, .957 + u * .067, a + .13 + i * .148, PI / 2 + (R() - .5) * .08); }
+  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3, bed = .505, milk = (x, z) => { put('milk bottles', S.celluloid, G.lathe([[0, .003], [.036, .003], [.04, .008], [.04, .14], [.031, .174], [.0185, .2], [.0185, .222], [.021, .226], [.021, .236], [0, .237]], 14).translate(x, bed, z)); put('milk bottles', red, K.cyl(.0195, .004, x, bed + .239, z, 14)); }; for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w; for (let i = 0; i < 9; i++) for (const x of [XF + .17, XF + .28, XF + .39]) if (!(i === 5 && j === 1 && x < XF + .2)) milk(x + R() * .008, a + .09 + i * (w - .18) / 8);
+      for (let i = 0; i < 6; i++) for (let u = 0; u < 2 + (i + j) % 2; u++) put('butter and eggs', (i + j) % 3 ? S.paper : S.kraft, K.block(.2, .064, .11, .004).rotateY((R() - .5) * .08).translate(XF + .24, .99 + u * .066, a + .13 + i * .148)); }
     const rind = S.paint('#c98f3a', { wear: .1, gloss: .35 }), wheel = (r, h) => G.lathe([[0, 0], [r - .014, 0], [r - .004, .006], [r, .018], [r, h - .018], [r - .004, h - .006], [r - .014, h], [0, h]], 36); for (let j = 0; j < 3; j++) for (const [i, r, h] of [[0, .12, .1], [1, .095, .085], [2, .125, .11]]) put('cheese', i === 1 ? red : rind, wheel(r, h).translate(XF + .27, 1.457, Z0 + .06 + j * w + .19 + i * .3)); }
 
   // ── what works in here ──
