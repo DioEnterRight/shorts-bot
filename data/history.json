@@ -5439,7 +5439,8 @@
       "ig_state": "posted",
       "yt_video_id": "HOC8w4YLQ2U",
       "yt_state": "posted",
-      "published_at": "2026-12-10T20:01+05:30"
+      "published_at": "2026-12-10T20:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261210-161022-hi-orange-peel-business-from-ju",
@@ -10049,7 +10050,11 @@
       },
       "tag": "vid-20261224-184204-en-the-cardiff-giant-lawsuit",
       "status": "queued",
-      "created": "2026-12-24T21:03+05:30"
+      "created": "2026-12-24T21:03+05:30",
+      "slot": "2026-12-24 21:36",
+      "ig_media_id": "18130028386915823",
+      "ig_link": "https://www.instagram.com/reel/DhVmNAfOf2Z/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
