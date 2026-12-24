@@ -10049,12 +10049,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261224-184204-en-the-cardiff-giant-lawsuit",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-24T21:03+05:30",
       "slot": "2026-12-24 21:36",
       "ig_media_id": "18130028386915823",
       "ig_link": "https://www.instagram.com/reel/DhVmNAfOf2Z/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ux_njpaE4oc",
+      "yt_state": "posted",
+      "published_at": "2026-12-24T22:25+05:30"
     },
     {
       "id": "20261224-210536-en-a-p-giannini-and-the-orange",
