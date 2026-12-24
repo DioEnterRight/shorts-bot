@@ -8,6 +8,19 @@
    "judge": "claude",
    "sha": "db36b9b69e4cac11",
    "director_round": 5
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it.",
+    "finding: In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not read as white kurta over cream dhoti."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "db36b9b69e4cac11",
+   "director_round": 6
   }
  ]
 }

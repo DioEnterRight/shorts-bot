@@ -21,10 +21,10 @@
    "ok   3.23 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 8 deg, at 0.59",
    "ok   4.30 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 1 deg, at 0.60",
    "ok   4.30 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 12 deg, at 0.23",
-   "ok   4.73 s cricket_batter L on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 22 deg, at 0.23",
-   "ok   4.73 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 4 deg, at 0.59",
+   "ok   4.73 s cricket_batter L on cricket bat handle: gap 12 mm, wrap 360 deg, wrist 20 deg, at 0.23",
+   "ok   4.73 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 34 deg, at 0.60",
    "ok   5.33 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 46 deg, at 0.59",
-   "ok   5.33 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 31 deg, at 0.23",
+   "ok   5.33 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 29 deg, at 0.23",
    "HAND MEASURE: pass (10 grips) -> qc/ex-bat/hands.json"
   ],
   "grips": [
@@ -167,20 +167,20 @@
     "part": "cricket bat handle",
     "kind": "grip",
     "hold": "shaft",
-    "gap_mm": 13.4,
-    "body_mm": 174.9,
-    "thick_mm": 39.7,
+    "gap_mm": 12.4,
+    "body_mm": 175.3,
+    "thick_mm": 40,
     "wrap_deg": 360,
-    "axis_deg": 0.6,
-    "wrist_deg": 22.4,
+    "axis_deg": 0.9,
+    "wrist_deg": 20.2,
     "along": 0.23,
     "poke": 0,
     "sides": 2,
     "px": [
-     0.578,
-     0.563
+     0.573,
+     0.519
     ],
-    "spacing_mm": 86
+    "spacing_mm": 88
    },
    {
     "t": 4.7333,
@@ -189,20 +189,20 @@
     "part": "cricket bat handle",
     "kind": "grip",
     "hold": "shaft",
-    "gap_mm": 14.1,
-    "body_mm": 89,
-    "thick_mm": 39,
+    "gap_mm": 13.2,
+    "body_mm": 87.7,
+    "thick_mm": 39.2,
     "wrap_deg": 360,
-    "axis_deg": 0.1,
-    "wrist_deg": 4.2,
-    "along": 0.59,
+    "axis_deg": 0.2,
+    "wrist_deg": 33.5,
+    "along": 0.6,
     "poke": 0,
     "sides": 2,
     "px": [
-     0.571,
-     0.596
+     0.558,
+     0.551
     ],
-    "spacing_mm": 86
+    "spacing_mm": 88
    },
    {
     "t": 5.3333,
@@ -238,7 +238,7 @@
     "thick_mm": 40.2,
     "wrap_deg": 360,
     "axis_deg": 1,
-    "wrist_deg": 31.1,
+    "wrist_deg": 28.6,
     "along": 0.23,
     "poke": 0,
     "sides": 2,
@@ -349,7 +349,7 @@
  "whole": {
   "gap_mm": 14.1,
   "axis_deg": 1.2,
-  "wrist_deg": 54.4,
+  "wrist_deg": 57.9,
   "poke": 0.01,
   "ok": true,
   "lines": [
@@ -369,7 +369,7 @@
     "FAIL 4.30 s cricket_batter R on cricket bat handle: gap: 60 mm between the palm and the cricket bat handle (26 at most)",
     "FAIL 4.30 s cricket_batter L on cricket bat handle: gap: 62 mm between the palm and the cricket bat handle (26 at most)",
     "FAIL 4.73 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
-    "FAIL 4.73 s cricket_batter R on cricket bat handle: gap: 62 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 4.73 s cricket_batter R on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
     "FAIL 5.33 s cricket_batter R on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
     "FAIL 5.33 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
     "HAND MEASURE: FAIL (10 grips) -> qc/ex-bat/plant_gap.json"

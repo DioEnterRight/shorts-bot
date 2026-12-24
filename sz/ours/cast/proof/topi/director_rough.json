@@ -1,70 +1,45 @@
 {
  "id": "topi",
  "stage": "rough",
- "round": 2,
- "sha": "26a85dafc25536bc",
- "verdict": "fix",
+ "round": 3,
+ "sha": "e513b029a931b394",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
-   "where": "cast/in_topi.js hair material, all views",
-   "fix": "Change the hair from charcoal to grey, lighter than now, and match the moustache."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
-   "where": "all views, strongest in back and 3/4",
-   "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "fc742e5fe104480e",
-  "sight": "8393",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "8412d0b6a0762a5b",
+  "sight": "5056",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "He mostly belongs to the pack cast. The head is the same round disc with the same thick ink outline. The body is the same rounded-rectangle torso. The limbs are the same black stick arms and legs, with cuffed mitten hands and chunky shoes like the engineer's. The flat colour areas and the half-lidded face match too. Three things differ. The hair is near-black charcoal with white strands, while the pack's older characters have light grey hair. The legs are dark olive-brown where the pack's are black. The kurta has a fine vertical rib texture that is denser than the pack's cloth.",
-   "2": "He reads as an older man in a kurta and a white topi from the front and the 3/4 view. The topi, the sage kurta, the buttoned placket, the moustache and the tan shoes are all clear. Two things are weak. The hair reads black, not short grey, in every view, so the 'older man' cue is weaker than the facts intend. The side slits are not visible in any view, because the hem is a plain rounded bottom with only a tiny dark notch in some walk frames. The side view shows no placket, which is fine. The back view reads as a man in a green kurta with a white cap.",
-   "3": "No tears, floating parts or outline crossings. The cap sits cleanly on the head in all views. The cuffs stay on the sleeves. In the back views (4 and 5 in the turnaround) a brown skin crescent shows under the dark hair dome at the nape. It reads slightly like a smile or chin seen from behind, but it does not jump. The walk strip, top frames 1 and 3, shows a long thin forearm line at full swing with the cuffed hand at the end. It is connected, so it only looks stretched.",
-   "4": "Yes. He is an ordinary older man of today in a plain cap and a kurta. There is no caricature, no deity look, no lettering, no badge and no brand. The expressions are in the pack's deadpan style, and the big-laugh face is mild.",
-   "5": "Yes, in all eight phases. The feet are planted and the knees bend forward. The back foot lifts with the toe down. The kurta stays on the body, the hem does not tear, and the cap and cuffs do not drift. In bottom frame 3 the feet cross close together with the lifted shoe tilted, but this is acceptable."
+   "1": "Yes, same cast. It has the same round head, thick black outline, stick arms and legs, flat-shaded tapered torso, mitten-style fists with a cuff, and the same ankle-boot shoes and soft floor shadow. The differences are intended: brown skin, a white cap, and a green kurta with a placket and ribbed texture. The pack characters have no ears and no side slits. Topi shows ears only in the back views.",
+   "2": "Yes, from all three angles. The front and 3/4 views show the white topi, short grey hair at the temples, grey moustache, sage-green kurta with its button placket, dark trousers and tan shoes. The side view shows the cap, hair and moustache. The back view shows the cap over grey hair and a plain kurta back. Nothing is missing. In the back view the white strokes on the hair look a bit like a ribbed knit, and a strip of brown skin shows under the hair.",
+   "3": "No floating, tearing or outline crossing in any view. The cap sits cleanly on the head with a seam line in every view. The hair stays in the same place, and the kurta cuffs stay on the wrists. The only small jump is that ears appear in the back views and nowhere else.",
+   "4": "Yes. He reads as an ordinary older man of today. There is no caricature, no deity look, no lettering, no badge and no brand. The expression sheet is plain. The heavy-lidded face matches the pack's house face.",
+   "5": "Yes. The feet are planted on the shadow line in all eight phases, and the passing frames lift one foot cleanly. The legs are thin sticks like the pack's, so the knees bend only a little forward, but the bend reads in the passing frames (top 2 and 4, bottom 3). The kurta stays on the body in all eight, with the hem moving a little and the side slit showing. Both hands stay at the sides with the cuffs on."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "all views, strongest in back and 3/4",
-    "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
-    "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
+    "severity": "note",
+    "time": "back views",
+    "what": "The white strokes on the grey back hair read slightly like a ribbed knit cap. A brown skin crescent shows under the hair.",
+    "fix": "Optional: use fewer, shorter strokes and shrink the skin crescent. The pack's back hair is smoother."
    },
    {
     "severity": "note",
     "time": "back views",
-    "what": "A skin crescent under the hair dome at the nape reads a little like a smile from behind.",
-    "fix": "Optionally lower the hair edge or tint it so the crescent reads as nape or neck."
+    "what": "Ears show in the back views only. The pack characters have no ears, and Topi has none in the front or side views.",
+    "fix": "Optional: hide the ears or draw them in every view."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The side slits from the facts are not visible.",
-    "fix": "Optionally add a short slit line at each hem side."
+    "time": "walk, bottom row frame 1",
+    "what": "The left boot tilts a lot at toe-off.",
+    "fix": "Optional polish."
    }
   ],
-  "fixes": [
-   {
-    "what": "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
-    "where": "cast/in_topi.js hair material, all views",
-    "fix": "Change the hair from charcoal to grey, lighter than now, and match the moustache."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark.",
-    "where": "all views, strongest in back and 3/4",
-    "fix": "Lighten the hair to a mid or light grey like the pack's older cast, and keep the strand lines as a lighter tint. Make the moustache a matching grey."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -83,6 +58,15 @@
     "Kurta side-slit wedge and stray stroke",
     "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
     "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "26a85dafc25536bc",
+   "verdict": "fix",
+   "fixes": [
+    "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
+    "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark."
    ]
   }
  ]

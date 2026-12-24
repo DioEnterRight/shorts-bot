@@ -1,6 +1,6 @@
 // cast/in_rider.js (Cons & Coins): RIDER, a young man who delivers parcels on a two-wheeler [pack DRIVER_GREEN: headwear, outdoor jacket]. CASUAL.
 // A big square insulated bag on his back (the one strong trait), a graphite helmet with the visor pushed up, a plain bright blue windcheater with one reflective stripe and a
-// front zip, two bag straps, dark jeans, dark shoes; light stubble. Wheat skin. No brand, no lettering, no company's colours.
+// front zip, two bag straps, dark jeans, dark shoes; light stubble. The bag is solid: a soft bluish patch on it is the shadow of his own arm in the sun. Wheat skin. No brand, no lettering, no company's colours.
 import { OUT, SILV, TONE, inTone, blush, stubble, nape, ribs, lerp } from './in_kit.js';
 const C = { j: '#2596d1', jl: '#6cc6ee', jd: '#0f5478', r: '#e9eef2', rd: '#9aa8b4', k: '#54515f', kl: '#6e6b7a', kd: '#3a3844', q: '#2c3854', qd: '#161e33', h: '#3a4256', hl: '#6d7892', hd: '#1f2431', v: 'rgba(150,206,238,.9)', hair: '#221a1c' };
 const HP = Math.PI / 2, PI = Math.PI;

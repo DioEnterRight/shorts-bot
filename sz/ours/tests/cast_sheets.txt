@@ -1,5 +1,3 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-all-cricket_kid python sz/ours/tools/cast_lib.py rough cricket_kid; python sz/ours/tools/cast_round.py measure cricket_kid --prop br_handlamp; python sz/ours/tools/cast_lib.py mid cricket_kid
-all-nightie_aunty python sz/ours/tools/cast_lib.py rough nightie_aunty; python sz/ours/tools/cast_round.py measure nightie_aunty --prop br_handlamp; python sz/ours/tools/cast_lib.py mid nightie_aunty; python sz/ours/tools/cast_lib.py rough hoodie_girl; python sz/ours/tools/cast_round.py measure hoodie_girl --prop br_handlamp; python sz/ours/tools/cast_lib.py mid hoodie_girl
-all-banian_uncle python sz/ours/tools/cast_lib.py rough banian_uncle; python sz/ours/tools/cast_round.py measure banian_uncle --prop br_handlamp; python sz/ours/tools/cast_lib.py mid banian_uncle; for p in key_ring topi_cap himachali_cap farmer_hat; do python sz/ours/tools/cast_round.py prop-sheets $p; python sz/ours/tools/cast_round.py measure-prop $p; done
-bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet
+all-dhoti python sz/ours/tools/cast_lib.py rough dhoti; python sz/ours/tools/cast_round.py measure dhoti --prop br_handlamp; python sz/ours/tools/cast_lib.py mid dhoti
+all-rider python sz/ours/tools/cast_lib.py rough rider; python sz/ours/tools/cast_round.py measure rider --prop br_handlamp; python sz/ours/tools/cast_lib.py mid rider

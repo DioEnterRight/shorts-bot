@@ -1,34 +1,28 @@
 {
  "id": "sherwani",
  "stage": "final",
- "round": 3,
- "sha": "9d670b27d4afbf9f",
+ "round": 4,
+ "sha": "7b641f0bcf8f9270",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "da834f83cd6db736",
-  "sight": "1399",
+  "film_sha": "25391e1b7a1c053f",
+  "sight": "2776",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Our sherwani character holds up next to the pack characters. The line weight, black outline, flat shading, face style (heavy lids, small smile) and cuffed mitt hands all match. Almond skin, maroon safa with gold thread, white plume and brooch, two strings of pearls, gold buttons and gold shoes read as a bridegroom and not as the boater showman. Slightly weaker: the brocade motif is small and low in contrast, so at a distance the coat reads as plain cream. The beard is mostly a dark band under the chin and the sideburn, so it reads a little like a collar. The stole is only a thin maroon sliver from the front. These are notes only.",
-   "2": "Yes. In the phone frame the maroon striped safa with the tall white plume is the first thing seen. The face reads as calm and sly (heavy lids, moustache). The pale patterned coat against the dark turban and the gold shoes make the costume read in half a second.",
-   "3": "No blocking render fault found. In the scene frames the coat reads cool lilac-grey because of the kitchen light, and the front sheet shows it ivory. The pale patches on the lower coat in the side and back views are the same gloss seen on the pack boater's trousers. Minor: at the left of the face at ear height there is a small pointed wedge where the hair meets the outline. It is visible only at full size and is not a fault at phone size. In frame 3 the crate edge hides the feet and legs, which is natural occlusion."
+   "1": "Nothing is weaker than the pack cast. The line weight, outline, flat colour and deadpan face match the Boater and the others. The sherwani has more detail than the pack: brocade, a gold hem zigzag, a striped safa with a brooch and plume, and a stole with a tail on the back. Two small notes. In the kitchen scene the ivory coat takes a lavender-grey cast from the light. The pearls and buttons also don't show there, because the torso is turned 3/4 or side-on.",
+   "2": "Yes. At phone size the striped maroon and gold safa with the white plume, and the dark moustache and beard on almond skin, read at once as a bridegroom or noble. The patterned ivory coat and the gold shoes read too. The silhouette (tall turban, long coat) is distinct from the pack's hats.",
+   "3": "No fault found. The outlines are clean and the can handle sits in the fist, with the hand resting on it and no clipping. The feet and legs are clean in the walk frame. The safa, plume and body overlaps show no tears, holes or flicker. There are no grip crops in the packet, so I judged the can grip only from the scene stills."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene and phone frames",
-    "what": "All scene and phone frames show the right-side view only, so the pearls, buttons and stole never appear in the kitchen. The proof has no 3/4 angles either. The facts are present on the front and back sheet.",
-    "fix": "Optional: add a 3/4 front still so the pearls and the stole show in-world."
-   },
-   {
-    "severity": "note",
-    "time": "front view",
-    "what": "The stole is a thin sliver on the figure's right edge from the front, and the brocade motif is low in contrast.",
-    "fix": "Optional: widen the stole slightly or darken the brocade motif a little."
+    "time": "scene frames",
+    "what": "The coat reads lavender-grey in the kitchen light and not ivory. The pearls, stole and buttons are not visible from the 3/4 side view.",
+    "fix": "Optional: nudge the coat tint warmer. The turnaround sheet already shows all the facts."
    }
   ],
   "fixes": []
@@ -56,6 +50,12 @@
   {
    "round": 2,
    "sha": "2a13eadf1451a985",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "9d670b27d4afbf9f",
    "verdict": "pass",
    "fixes": []
   }
