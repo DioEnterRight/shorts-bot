@@ -1,2 +1,4 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet
+prop-topi_cap python sz/ours/tools/cast_round.py prop-sheets topi_cap; python sz/ours/tools/cast_round.py measure-prop topi_cap
+prop-himachali_cap python sz/ours/tools/cast_round.py prop-sheets himachali_cap; python sz/ours/tools/cast_round.py measure-prop himachali_cap
+prop-farmer_hat python sz/ours/tools/cast_round.py prop-sheets farmer_hat; python sz/ours/tools/cast_round.py measure-prop farmer_hat

@@ -101,7 +101,7 @@ export function farmerHat() {
 }
 // a hat in a carrying hand (props/topi_cap.js, himachali_cap.js, farmer_hat.js): the same hat turned round, so that its opening looks away from the holder and the crown hangs behind the
 // fist (the other way round the crown stood before the fingers), the rim a finger's depth inside the closed fist.
-export const carried = hat => ctx => { const H = hat(ctx), group = new THREE.Group(); group.name = H.group.name; H.group.rotation.y = PI + .22; H.group.position.set(.012, -.014, 0); group.add(H.group); return { ...H, group }; };
+export const carried = (hat, x = .012) => ctx => { const H = hat(ctx), group = new THREE.Group(); group.name = H.group.name; H.group.rotation.y = PI + .22; H.group.position.set(x, -.014, 0); group.add(H.group); return { ...H, group }; };
 export const IN_HATS = { topi: topiCap, himachali: himachaliCap, farmer: farmerHat };
 
 export async function demo(ctx) {
