@@ -3,7 +3,7 @@
 
     python sz/ours/tools/bat_lib.py bench                 the episode sz/ws/episodes/ex-bat with the current files
     python sz/ours/tools/bat_lib.py stills <query> <t,..> <name>   quick stills of the fixture -> sz/ws/qc/ex-bat/<name>.jpg (one sheet)
-    python sz/ours/tools/bat_lib.py check                 stagecheck on the whole film, hand_measure at the five moments (both hands) and on the carry (one hand), the order of the hands,
+    python sz/ours/tools/bat_lib.py check                 stagecheck on the whole film, hand_measure at the five moments and through the whole drive (both hands) and on the carry (one hand), the order of the hands,
                                                           the ball on the face at the contact, and the planted faults, which must fail -> cast/proof/cricket_kid/bat_check.json
     python sz/ours/tools/bat_lib.py sheet                 bat_views.jpg, bat_action.jpg, bat_strip.jpg, bat_carry.jpg, bat_fists.jpg, bat_pair.jpg -> cast/proof/cricket_kid/
 Renders and checks take turns with every other session: run it through shorts-bot-local/tools/render_turn.sh.
@@ -75,13 +75,16 @@ def check() -> int:
     bench()
     t = list(MOMENTS.values())
     res = {"moments": {k: round(v, 3) for k, v in MOMENTS.items()}, "stagecheck": staged("act=drive", "stage"), "hands": measure("act=drive", t, 2, "hands"), "carry": measure("act=drive", [.3, .7, 1.1, 1.5], 1, "carry")}
-    res["order"] = order(res["hands"]["grips"])
+    res["whole"] = measure("act=drive", [n * F for n in range(80, 187, 3)], 2, "whole")   # from the stance to the held finish, every third frame
+    res["order"] = order(res["hands"]["grips"] + res["whole"]["grips"])
     plants = {"gap": measure("act=drive&bad=gap", t, 2, "plant_gap"), "swap": measure("act=drive&bad=swap", t, 2, "plant_swap")}
     res["planted"] = {"gap": {"caught": not plants["gap"]["ok"], "lines": plants["gap"]["lines"]}, "swap": {"caught": bool(order(plants["swap"]["grips"])), "lines": order(plants["swap"]["grips"])}}
-    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
+    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
     res["ok"] = ok
+    res["whole"] = {**{k: max(g[k] for g in res["whole"]["grips"]) for k in ("gap_mm", "axis_deg", "wrist_deg", "poke")}, "ok": res["whole"]["ok"], "lines": [x for x in res["whole"]["lines"] if not x.startswith("ok")], "grips": len(res["whole"]["grips"])}
     PROOF.mkdir(parents=True, exist_ok=True)
     (PROOF / "bat_check.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    print(f"whole drive: {'ok' if res['whole']['ok'] else 'FAIL'}", *[x for x in res["whole"]["lines"] if not x.startswith("ok")], sep="\n  ")
     for part in ("stagecheck", "hands", "carry"):
         print(f"{part}: {'ok' if res[part]['ok'] else 'FAIL'}", *res[part]["lines"], sep="\n  ")
     print("order:", res["order"] or "left above right at every moment")

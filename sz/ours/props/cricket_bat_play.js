@@ -4,7 +4,7 @@
 //     K = { tap: [t, t], lift, top, act, hit, thru, hold }  seconds: two taps, the backlift starts, stands at the top, the drive starts, bat meets ball, follow-through reached, held until hold
 //     o = { pos (ground point between the feet), yaw (the direction of the bowler, radians, 0 = +X), look (point the eyes follow), swap (test only: the hands in the wrong order) }
 //   carry(G, S, o) -> { S, bat }    the bat in the right hand at the side, blade forward and low, laid over any walking or standing state S
-//   reach(G, S, bat, o) -> S        both hands while the bat goes from the carry into the stance (o = { frame, w, left }: the left hand closes over the right)
+//   reach(G, S, bat, o) -> S        both hands while the bat goes from the carry into the stance (o = { frame, w, left, rest }: the left hand leaves rest, its place in the last step, and closes over the right)
 //   blendBat(a, b, u)               between two bat places (positions straight, directions on the arc)
 //   gripPair(G, S, bat, o)          puts both fists on the bat of a state S: left (top) hand by the free end, right (bottom) hand under it, both thumbs toward the blade
 // After p.draw(S) put the bat in the hands with B.place(r.bat). Batting frame: b = toward the bowler, u = up, o = out of the chest (the off side). The chest faces o, the head turns to the bowler.
@@ -76,15 +76,15 @@ export function batting(G, t, K, o = {}) {
 // between carry and stance: w 0 = the carry's right arm, 1 = the stance's; left 0 = the top hand hangs at his side, 1 = closed on the handle
 export function reach(G, S, bat, o) {
   const m = (a, b) => a.map((v, i) => lerp(v, b[i], o.w)), R = gripPair(G, S, bat, { frame: o.frame, swap: o.swap, pole: { L: elbowAt('L', 0, 0), R: m(CARRY_POLE, elbowAt('R', 0, 0)) } });
-  if (o.left < 1) R.hands[o.swap ? 'R' : 'L'] = { mix: [{ a: [.07, .17, -1.05] }, R.hands[o.swap ? 'R' : 'L'], o.left] };
+  if (o.left < 1) R.hands[o.swap ? 'R' : 'L'] = { mix: [o.rest || { a: [.07, .17, -1.05] }, R.hands[o.swap ? 'R' : 'L'], o.left] };
   return R;
 }
-const CARRY_POLE = [-.8, -.1, .5];   // elbow back and a little out
+const CARRY = { low: .47, out: .13, fwd: .04, down: 15 }, CARRY_POLE = [-.8, -.1, .5];   // palm under, outside and before the shoulder, blade below level; elbow back and a little out
 
 // ── one hand: the bat hangs level at his right side, held low on the handle where it balances, blade forward and a little down; the arm swings a third of its walk ──
 export function carry(G, S, o = {}) {
   const yaw = S.yaw || 0, Fw = V(Math.cos(yaw), 0, Math.sin(yaw)), Rt = V().crossVectors(Fw, UP), J = R6.solve(G, S), sw = clamp((o.swing ?? 0), -1, 1);
-  const palm = J.shR.clone().addScaledVector(UP, -.405).addScaledVector(Rt, .115).addScaledVector(Fw, .05 + .05 * sw), dn = (o.down ?? 24) * D2, dir = Fw.clone().multiplyScalar(Math.cos(dn)).addScaledVector(UP, -Math.sin(dn)).addScaledVector(Rt, .12).normalize();
+  const palm = J.shR.clone().addScaledVector(UP, -(o.low ?? CARRY.low)).addScaledVector(Rt, o.out ?? CARRY.out).addScaledVector(Fw, (o.fwd ?? CARRY.fwd) + .05 * sw), dn = (o.down ?? CARRY.down) * D2, dir = Fw.clone().multiplyScalar(Math.cos(dn)).addScaledVector(UP, -Math.sin(dn)).addScaledVector(Rt, .12).normalize();
   const face = Rt.clone().addScaledVector(dir, -Rt.dot(dir)).normalize(), bat = { end: palm.clone().addScaledVector(dir, -DIM.low), dir, face };
   return { S: gripPair(G, S, bat, { frame: { b: Fw, o: Rt }, only: ['R'], pole: { R: CARRY_POLE } }), bat };
 }

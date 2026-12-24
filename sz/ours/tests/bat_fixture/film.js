@@ -40,7 +40,7 @@ export async function build(ctx) {
     if (t < K.walk) { const r = walkAt(sAt(t), along); r.S.E = face('smile', t); return r; }
     if (t < K.stand) {   // from the last step into the stance: the feet step, the bat swings down in front, the right hand never leaves its place, the left one closes over it
       const u = seg(t, K.walk, K.stand), from = walkAt(dist, along), to = bat0(t, bowler), S = A.stepInto(G, { ...from.S, hands: {} }, null, null, u, { to: to.S }), w = ss(u), off = S.pos.clone().sub(V(...from.S.pos.toArray?.() ?? from.S.pos)), b0 = { ...from.bat, end: from.bat.end.clone().add(off) }, bat = BP.blendBat(b0, to.bat, w);
-      S.hipOff = to.S.hipOff.map(x => x * w); S.roll = (to.S.roll || 0) * w; S.lookAt = bowler.toArray(); delete S.head; const r = BP.reach(G, S, bat, { frame: to.frame, w, left: ss(seg(t, K.walk + .12, K.grip)), swap: bad === 'swap' }); r.E = face('calm', t); return { S: r, bat }; }
+      S.hipOff = to.S.hipOff.map(x => x * w); S.roll = (to.S.roll || 0) * w; S.lookAt = bowler.toArray(); delete S.head; const r = BP.reach(G, S, bat, { frame: to.frame, w, rest: from.S.hands.L, left: ss(seg(t, K.walk + .12, K.grip)), swap: bad === 'swap' }); r.E = face('calm', t); return { S: r, bat }; }
     const r = bat0(t, t > K.smile ? camAt(t).slice(0, 3) : eye); r.S.E = face(t < K.lift - .1 ? 'calm' : t < K.hit ? 'focus' : t < K.hit + .12 ? 'effort' : t > K.smile ? 'laugh' : 'smile', t); if (t >= K.hit && t < K.hit + 2 / 30) r.S.sq = .95; return r; };
   const ring = (az, d, h, look, fov) => [look[0] + d * Math.cos(az), h, look[2] + d * Math.sin(az), ...look, fov], deg = Math.PI / 180;
   const camAt = t => {
