@@ -2,7 +2,7 @@
 // a wooden crank handle on the right wheel, a bolted grinding drum with its grind screw, a waisted pedestal with a cast medallion on a moulded foot, a wooden drawer of ground coffee with its scoop,
 // and a brass hopper of beans under a lid on a hinge. Built to sz/ours/MODEL_STANDARD.md section 0.
 // Shapes: sz/ours/blender/coffee_mill.py. Facts and what is assumed: sz/ours/models/proof/coffee_mill/rounds.md. No maker's name is drawn.
-// Units: metres, y = 0 is the counter, +Z = the clerk's side (drawer, grind screw), the customer stands at -Z. The shaft runs along X. Wheels .48 across, height .65, width .40 with the handle.
+// Units: metres, y = 0 is the counter, +Z = the clerk's side (drawer, grind screw), the customer stands at -Z. The shaft runs along X. Wheels .48 across, height .65, width .47 with the handle, depth .48 (the drawer runs .15 further).
 //   const K = await build(ctx, { scale = 1, turns = 0, open = 0 }) → { group, set, opens, sections, fixed, drawn, grips, dims, anchors, walk, grind }
 //   K.set({ wheels: turns, screw: turns, lid: 0..1, drawer: 0..1, open: { '<opening>': 0..1 } })   only the passed fields change
 //   K.grind(k) = one batch: the wheels go round three times, then the drawer is pulled out (k 0..1)
@@ -13,7 +13,7 @@ import { unpack } from '../lib/meshpack.js';
 import * as MESH from './coffee_mill_mesh.js';
 
 const RAD = Math.PI / 180;
-export const DIM = { W: .40, D: .48, H: .652, WHEEL: .481, AXIS: .37, RUN: .15, LID: 115 };
+export const DIM = { W: .469, D: .481, H: .652, WHEEL: .481, AXIS: .37, RUN: .15, LID: 115 };
 
 // ground coffee: dark crumbs, a few lighter husks
 const crumbs = () => { const n = 512, cv = Lt.canvas(n, n), c = cv.getContext('2d'), R = Lt.rng(31); c.fillStyle = '#4a2b18'; c.fillRect(0, 0, n, n);
