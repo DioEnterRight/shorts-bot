@@ -5913,7 +5913,8 @@
       "ig_state": "posted",
       "yt_video_id": "-TCDOG1VCw4",
       "yt_state": "posted",
-      "published_at": "2026-12-12T02:27+05:30"
+      "published_at": "2026-12-12T02:27+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-015448-en-the-bbc-spaghetti-harvest-ho",
@@ -10457,8 +10458,15 @@
         "ending": "open_question"
       },
       "tag": "vid-20261226-005635-en-why-boxing-day-is-called-box",
-      "status": "queued",
-      "created": "2026-12-26T03:35+05:30"
+      "status": "published",
+      "created": "2026-12-26T03:35+05:30",
+      "slot": "2026-12-26 04:48",
+      "ig_media_id": "17913407379332864",
+      "ig_link": "https://www.instagram.com/reel/DhY8Zw1h8zA/",
+      "ig_state": "posted",
+      "yt_video_id": "LeLw0mGNUso",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T04:51+05:30"
     }
   ],
   "version": 2,
