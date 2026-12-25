@@ -29,12 +29,12 @@ export function build() {
   const add = (par, g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; par.add(o); return o; };
   const make = spread => { for (const p of [handle, body]) for (const o of [...p.children]) { p.remove(o); o.geometry.dispose(); }
     const N = 9, SP = .1 + .32 * spread;
-    for (let i = 0; i < N; i++) { const r = .0045 + i * .0014, h = Math.sin(i * 12.9) * .5 + .5, la = .118 + .012 * (1 - i / N) + .006 * h, lb = .118 + .012 * (1 - i / N) + .006 * (1 - h), sp = SP * (.72 + .28 * i / N), dz = (h - .5) * .008, cu = .4 + h, m = paper((i + 1) % 3);
+    for (let i = 0; i < N; i++) { const r = .0045 + i * .0014, h = Math.sin(i * 12.9) * .5 + .5, la = .118 + .012 * (1 - i / N) + .006 * h, lb = .118 + .012 * (1 - i / N) + .006 * (1 - h), sp = SP * (.72 + .28 * i / N), dz = (h - .5) * .004, cu = .4 + h, m = paper((i + 1) % 3);
       add(handle, note(r, la, lb, sp, dz, cu, SPLIT, 1), m); for (const s of [-1, 1]) add(body, note(r, la, lb, sp, dz, cu, -1, SPLIT, s), m); }
     // the ink line: the outside of the stack, a little larger, behind it (a thin frame round the faces, not a sheet over them)
-    const o = N - 1, r = .0045 + o * .0014, la = .1275; for (const s of [-1, 1]) for (const e of [-1, 1]) { const g = note(r + .0006, la, la, SP * .97, 0, .9, -1, SPLIT, s); g.scale(1, 1, .026).translate(0, 0, e * (W / 2 + .0016)); add(body, g, inkM); }
-    for (const e of [-1, 1]) { const g = note(r + .0006, la, la, SP * .97, 0, .9, SPLIT, 1); g.scale(1, 1, .026).translate(0, 0, e * (W / 2 + .0016)); add(handle, g, inkM); }
-    for (const s of [-1, 1]) { const x = s * (r * Math.cos(SP) + la * Math.sin(SP) + .009), y = .012 - r * Math.sin(SP) - la * Math.cos(SP); add(body, new THREE.BoxGeometry(.0034, .0034, W + .006).translate(x, y, 0), inkM); } };
+    const o = N - 1, r = .0045 + o * .0014, la = .1275; for (const s of [-1, 1]) for (const e of [-1, 1]) { const g = note(r + .0006, la, la, SP * .97, 0, .9, -1, SPLIT, s); g.scale(1, 1, .026).translate(0, 0, e * (W / 2 + .0038)); add(body, g, inkM); }
+    for (const e of [-1, 1]) { const g = note(r + .0006, la, la, SP * .97, 0, .9, SPLIT, 1); g.scale(1, 1, .026).translate(0, 0, e * (W / 2 + .0038)); add(handle, g, inkM); }
+    for (const s of [-1, 1]) { const x = s * (r * Math.cos(SP) + la * Math.sin(SP) + .009), y = .012 - r * Math.sin(SP) - la * Math.cos(SP); add(body, new THREE.BoxGeometry(.0034, .0034, W + .0108).translate(x, y, 0), inkM); } };
   make(.35); handle.userData.hold = { kind: 'bail' };
   const K = { group, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0] }], fixed: { handle: 'the fold of the paper' }, opens: [], set(p = {}) { if (p.spread != null) make(Math.max(0, Math.min(1, +p.spread))); return K; } };
   return K;

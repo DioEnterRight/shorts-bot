@@ -25,12 +25,12 @@ export function strip(pts, w, t, across) {
 // how far the eye stands so that a box w wide and h high fills most of the tall frame (fov 24)
 const fit = (w, h) => 1.25 * Math.max(h, w / .5625) / (2 * Math.tan(12 * Math.PI / 180));
 // five stills: the prop alone (front, three-quarter, side), its owner holding it (whole figure), the grip close up
-//   o: { who (a key of cast/cast_in.js), look (height of its middle over the grip), turn (its turn about Y in the hand), at [out, up, forward] of the grip }
+//   o: { who (a key of cast/cast_in.js), look (height of its middle over the grip), turn (its turn about Y in the hand), roll (then about its own length: the flat side to the viewer), at [out, up, forward] of the grip }
 export async function sheet(ctx, build, o) {
   await (await import('../world/studio.js')).build(ctx, { size: 2.4, color: '#cdc4b8' });
   const R6 = await import('../cast/figure.js'), { CAST_IN, CAST_OPEN, exOf } = await import('../cast/cast_in.js'), def = { ...CAST_IN, ...CAST_OPEN }[ctx.Q.get('who') || o.who];
   const lone = build(ctx), held = build(ctx), man = R6.make(ctx, def), [out, up, fwd] = o.at || [.42, .94, .2], q = V(out, up, fwd), a = V(1, 0, 0); ctx.scene.add(lone.group, held.group);
-  ctx.scene.add(lone.group); lone.group.position.y = .34; held.group.position.copy(q); held.group.rotation.y = o.turn ?? -Math.PI / 2;
+  ctx.scene.add(lone.group); lone.group.position.y = .34; held.group.position.copy(q); held.group.rotation.set(0, o.turn ?? -Math.PI / 2, 0); if (o.roll) held.group.rotateZ(o.roll);
   const arm = { bar: { a: q.clone().addScaledVector(a, -.07), b: q.clone().addScaledVector(a, .07) }, p: q, kind: 'grip', pole: V(.9, -.6, -.35) };
   const bb = new THREE.Box3().setFromObject(lone.group), sz = bb.getSize(V()), cc = bb.getCenter(V()), mid = cc.y - .34, D = fit(Math.max(sz.x, sz.z), sz.y);
   const turn = a => { lone.group.rotation.y = a; lone.group.position.set(-cc.x * Math.cos(a) - cc.z * Math.sin(a), .34, cc.x * Math.sin(a) - cc.z * Math.cos(a)); };   // it turns about its own middle

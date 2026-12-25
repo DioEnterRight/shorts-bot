@@ -1,0 +1,112 @@
+{
+ "id": "halwai",
+ "stage": "rough",
+ "round": 1,
+ "sha": "a1a020d47cdb6c66",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Ears stick out in the back views",
+   "where": "back and back 3/4 views",
+   "fix": "Remove them, or draw them on every angle; the pack has no ears"
+  },
+  {
+   "kind": "judge",
+   "what": "Gamcha missing in the first back view",
+   "where": "back view, picture-left shoulder",
+   "fix": "Draw the gamcha drape on his left shoulder at every back angle"
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The pink check gamcha is missing in the first back view. It should hang over his left shoulder, at picture-left from behind. It appears in the second back view at almost the same angle, so it flickers between views.",
+   "where": "back view, rough_views fig 4",
+   "fix": "Keep the gamcha on the left shoulder at every back angle. Draw its back drape at picture-left in both back views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Skin-coloured ears stick out past the head outline in the back views only. They are absent in the front, 3/4 and face views, and the pack cast has no ears. The part pops between views and breaks the pack head.",
+   "where": "back views (rough_views figs 4-5, side-by-side back)",
+   "fix": "Remove the ears from the back views, or draw them on every angle. Matching the pack means no ears."
+  }
+ ],
+ "answer": {
+  "film_sha": "ccb27205af049965",
+  "sight": "6961",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly the same cast. The pear body, thick ink line, stick legs, mitten hands with cuffs and brown boots match the pack. Three things differ. (a) Skin-coloured ears stick out past the head outline in the back views. No pack figure has ears, and the halwai has none in the front or 3/4 views. (b) His eyes are big white rings with pupils, where the pack has small lidded or dot eyes. The facts don't source his eyes, so this is a note. (c) The kurta and cap carry a glossy gradient and rim light. That is a little richer than the pack's flatter fills, but it is close.",
+   "2": "Readable as a round, quick sweet-seller. The striped puffed cap on a turquoise band, the turquoise kurta with three cream buttons, the pink check gamcha on his left shoulder, the moustache and the rosy cheeks all read. Two gaps. The cream wiping cloth in the side pocket doesn't show from the front. From the side it reads as a small white shield standing up, not a cloth hanging out. From behind, the gamcha is missing in the first back view and shows only in the second. Wrist cuffs read as long sleeves against 'half-sleeved'. The shoes read as ankle boots against 'slip-on'. Both follow pack conventions, so I'd leave them.",
+   "3": "Yes, two jumps. (a) Back views: ears appear outside the head outline and are absent in every other view. (b) Gamcha: it is clearly drawn in the front and the second back view. It is gone in the first back view, where it should sit at picture-left, and it shrinks to a sliver in some walk frames. Hiding behind the body is fine, but the view-to-view flicker reads as a part popping. The cap, hair and kurta stay on the body and don't cross the outline.",
+   "4": "Respectful. He is an ordinary shopkeeper of today with a modest moustache and cheeks. No caricature, deity look, brand, lettering or emblem.",
+   "5": "The eight walk frames keep feet on the ground and the costume stays on the body. The legs are short and mostly hidden under the belly, so knee bend is hard to read. The lifted boot in top-row frames 2 and 4 tips toe-up and crosses the other leg a little oddly. This is a note. The pocket and gamcha swap sides correctly for the facing direction. The gamcha is a thin strip in the bottom row, which is acceptable."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "back views (rough_views figs 4-5, side-by-side back)",
+    "what": "Skin-coloured ears stick out past the head outline in the back views only. They are absent in the front, 3/4 and face views, and the pack cast has no ears. The part pops between views and breaks the pack head.",
+    "fix": "Remove the ears from the back views, or draw them on every angle. Matching the pack means no ears."
+   },
+   {
+    "severity": "blocking",
+    "time": "back view, rough_views fig 4",
+    "what": "The pink check gamcha is missing in the first back view. It should hang over his left shoulder, at picture-left from behind. It appears in the second back view at almost the same angle, so it flickers between views.",
+    "fix": "Keep the gamcha on the left shoulder at every back angle. Draw its back drape at picture-left in both back views."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The pocket and its cloth do not show from the front. From the side the cloth reads as an upright white shield, not a hanging cream cloth.",
+    "fix": "Optional: let the cloth hang out and down, and show a hint of the pocket at his right hip from the front."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "His big ringed eyes are rounder than the pack's lidded or dot eyes. The facts don't source this.",
+    "fix": "Optional: shrink the eyes slightly toward the pack's look."
+   },
+   {
+    "severity": "note",
+    "time": "walk top row frames 2 and 4",
+    "what": "The lifted boot tips toe-up and the legs cross. Knee bend is hidden under the belly.",
+    "fix": "Optional: ease the foot angle."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Ears stick out in the back views",
+    "where": "back and back 3/4 views",
+    "fix": "Remove them, or draw them on every angle; the pack has no ears"
+   },
+   {
+    "what": "Gamcha missing in the first back view",
+    "where": "back view, picture-left shoulder",
+    "fix": "Draw the gamcha drape on his left shoulder at every back angle"
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Skin-coloured ears stick out past the head outline in the back views only. They are absent in the front, 3/4 and face views, and the pack cast has no ears. The part pops between views and breaks the pack head.",
+    "where": "back views (rough_views figs 4-5, side-by-side back)",
+    "fix": "Remove the ears from the back views, or draw them on every angle. Matching the pack means no ears."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The pink check gamcha is missing in the first back view. It should hang over his left shoulder, at picture-left from behind. It appears in the second back view at almost the same angle, so it flickers between views.",
+    "where": "back view, rough_views fig 4",
+    "fix": "Keep the gamcha on the left shoulder at every back angle. Draw its back drape at picture-left in both back views."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

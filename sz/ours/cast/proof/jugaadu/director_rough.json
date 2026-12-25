@@ -1,0 +1,46 @@
+{
+ "id": "jugaadu",
+ "stage": "rough",
+ "round": 1,
+ "sha": "77d97ebc125d70f5",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "db40260c45f1109d",
+  "sight": "7179",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast: the capsule jacket body, thick ink outline, thin stick arms and legs, flat colours with a soft gradient, mitten fists with cuffs, and simple shoes all match the pack. Differences are deliberate: brown skin, wide open eyes with a smile (the pack has half-lidded eyes), skin-coloured fists with cream cuffs (the pack has dark gloves), and a large hair cloud. None of these breaks the family.",
+   "2": "Yes, from all three views. Front: curly cloud, open leaf-green zip jacket with silver zip, yellow tee with two red stripes, cream ribbed hem and cuffs, plum legs, white sneakers with red laces. Side: the jacket, zip and cuff read clearly. Back: plain green jacket with the cream hem, hair covering the head, small ears, plum legs. The tee stripes are hidden in the side and back views, which is correct. The lean of the hair is the one weak point: the cloud sits only slightly off-centre, so the lean is mild in the front view.",
+   "3": "No tears, floating pieces or outline crossings. The jacket hem, cuffs and zip stay on the body in the front, 3/4, side and back views. The hair stays one mass in every view. The back-view hair covers the neck and the small ears show cleanly.",
+   "4": "Yes. This is an ordinary young person with a friendly face. There is no caricature, deity look, brand, lettering or emblem, and the zip carries no logo.",
+   "5": "Yes for all eight phases. Feet land on the ground line, the back foot lifts behind with the knee bending forward, and the jacket, hem, cuffs and hair stay on the body in every frame. Two small notes: the red laces are not visible on the side-walk shoes, and the far hand in walk frame 1 is darker than in the other frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views, faces",
+    "what": "The hair lean is mild. It reads as a slightly asymmetric cloud rather than a clear lean to one side.",
+    "fix": "Optional: push the hair mass 5-8% further toward one side if the trait should read at phone size."
+   },
+   {
+    "severity": "note",
+    "time": "walk frames 1-4 (top row)",
+    "what": "Side-walk sneakers show no red laces, and the far hand in frame 1 looks dark.",
+    "fix": "Optional: add a lace mark on the side shoe and check the far-hand shading."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

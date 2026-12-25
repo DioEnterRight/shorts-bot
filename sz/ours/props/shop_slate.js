@@ -28,9 +28,10 @@ export function build() {
   const leg = new THREE.Group(); leg.name = 'slate leg'; leg.position.set(.0135, SH + .012, 0); body.add(leg); const len = SH + .012 - BOT, L0 = .2; part(leg, new THREE.BoxGeometry(.008, len / Math.cos(L0) - .003, .04).translate(.004, -len / Math.cos(L0) / 2, 0), raw, .0028);
   part(body, new THREE.CylinderGeometry(.0045, .0045, .05, 12).rotateX(Math.PI / 2).translate(.0165, SH + .012, 0), new THREE.MeshStandardMaterial({ color: '#b9bec6', metalness: .6, roughness: .45 }), .002).name = 'hinge';
   // the chalk on its string, from a pin in the frame
-  const pin = V(-.0165, -.11, .142), hang = -.215; part(body, new THREE.SphereGeometry(.0052, 12, 8).translate(pin.x, pin.y, pin.z), new THREE.MeshStandardMaterial({ color: '#e0ae48', metalness: .6, roughness: .4 }), .002);
-  part(body, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pin, V(-.02, -.15, .1435), V(-.0205, hang + .012, .142)]), 16, .0016, 6), M.matte('#efe3c4', .95), .0014);
-  part(body, chalkGeo(.052).translate(-.0215, hang - .012, .142), M.matte('#fffdf4', .95), .0022);
+  const pin = V(-.0145, -.11, .142), hang = -.215; part(body, new THREE.SphereGeometry(.0052, 12, 8).translate(pin.x, pin.y, pin.z), new THREE.MeshStandardMaterial({ color: '#e0ae48', metalness: .6, roughness: .4 }), .002);
+  part(body, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pin, V(-.0158, -.15, .1428), V(-.0175, hang + .012, .142)]), 16, .0016, 6), M.matte('#efe3c4', .95), .0014);
+  part(body, chalkGeo(.052).translate(-.0205, hang - .012, .142), M.matte('#fffdf4', .95), .0022);
+  part(body, M.G.rbox(.022, .009, .03, .002).translate(-.0215, hang - .0435, .14), paint, .0024);   // a small ledge on the frame: the chalk stands on it
   const set = (p = {}) => { if (p.leg != null) leg.rotation.z = 2 * L0 * Math.max(0, Math.min(1, +p.leg)); return K; };
   handle.userData.hold = { kind: 'bail' };
   const K = { group, face, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0] }], opens: [{ name: 'slate leg', part: 'slate leg', kind: 'turn', at: 'end', axis: [0, 0, 1], min: 9, motion: 'swing', limits: { deg: [0, Math.round(L0 * 3600 / Math.PI) / 10] }, seal: ['hinge'], source: 'A', set: k => set({ leg: k }) }], fixed: { handle: 'the top of the frame, one piece with it' }, drawn: { 'slate face': 'chalk dust on the slate' }, set };

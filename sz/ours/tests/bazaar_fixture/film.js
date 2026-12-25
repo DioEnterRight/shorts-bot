@@ -12,7 +12,7 @@ import { CAST_IN, CAST_OPEN, exOf } from './cast/cast_in.js';
 import * as M from './kit/mat.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, ALL = { ...CAST_IN, ...CAST_OPEN }, lerp = THREE.MathUtils.lerp;
-const FOUR = [['barber', 'barber_scissors', PI / 2], ['halwai', 'samosa_tongs', PI / 2], ['jugaadu', 'note_fold', PI / 2], ['sabzi_didi', 'shop_slate', PI / 2]];
+const FOUR = [['barber', 'barber_scissors', PI / 2, PI / 2], ['halwai', 'samosa_tongs', PI / 2], ['jugaadu', 'note_fold', PI / 2], ['sabzi_didi', 'shop_slate', PI / 2]];
 export const OWN = { barber: ['raise', 'sulk', 'proud', 'idea', 'order', 'inspect'], halwai: ['raise', 'sulk', 'proud', 'idea', 'shout', 'sniff'], jugaadu: ['raise', 'sulk', 'proud', 'idea', 'pitch', 'caught'], sabzi_didi: ['raise', 'sulk', 'proud', 'idea', 'call', 'haggle'] };
 // how each expression sits in the body: [head tilt, head pitch, lean, hands]
 const BODY = { raise: [.1, .02, .02], sulk: [-.08, -.12, .05, 'fold'], proud: [0, .16, -.09, 'hips'], idea: [.05, .14, -.02, 'finger'], order: [0, .02, .08, 'point'], inspect: [-.12, -.1, .1, 'chin'], shout: [.06, .1, .06, 'cup'], sniff: [-.05, .18, .06], pitch: [.08, .04, .1, 'offer'], caught: [-.06, .04, -.08, 'up'], call: [-.06, .1, .05, 'cup'], haggle: [.1, 0, .04, 'hips'] };
@@ -64,15 +64,15 @@ const tinted = (p, tint) => { p.mesh.material.uniforms.tint.value.setRGB(...tint
 // ── stills: the four in one row, each with the thing that is his ──
 async function four(ctx, shop) {
   let at, tint = [1, 1, 1], camAt;
-  if (shop) { ctx.setRange(.1, 400); const S = await room(ctx); tint = S.tint; at = i => ({ p: V((i - 1.5) * 1.08, 0, 0), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [0, 1.5, 9.6, 0, 1.2, 0, 45]; }
-  else { ctx.setRange(.1, 900); const S = await street(ctx, true); tint = S.tint; at = i => ({ p: V(S.x + (i - 1.5) * 1.08, S.y, S.z), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [S.x, 1.5, S.z + 9.6, S.x, 1.18, S.z, 45]; }
+  if (shop) { ctx.setRange(.1, 400); const S = await room(ctx); tint = S.tint; at = i => ({ p: V((i - 1.5) * 1.12 - .1, 0, 0), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [0, 1.5, 10.4, 0, 1.2, 0, 45]; }
+  else { ctx.setRange(.1, 900); const S = await street(ctx, true); tint = S.tint; at = i => ({ p: V(S.x + (i - 1.5) * 1.12 - .1, S.y, S.z), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [S.x, 1.5, S.z + 10.4, S.x, 1.18, S.z, 45]; }
   const men = [];
-  for (const [i, [who, prop, turn]] of FOUR.entries()) { const def = ALL[who], fig = tinted(R6.make(ctx, def), tint), thing = (await import(`./props/${prop}.js`)).build(ctx), w = at(i); ctx.scene.add(thing.group); men.push({ def, fig, thing, turn, ...w, i }); contact(ctx, w.p.toArray(), def.G.BW * def.bodyW); }
+  for (const [i, [who, prop, turn, roll = 0]] of FOUR.entries()) { const def = ALL[who], fig = tinted(R6.make(ctx, def), tint), thing = (await import(`./props/${prop}.js`)).build(ctx), w = at(i); ctx.scene.add(thing.group); men.push({ def, fig, thing, turn, roll, ...w, i }); contact(ctx, w.p.toArray(), def.G.BW * def.bodyW); }
   const E = ['proud', 'smile', 'idea', 'raise'];
   return { dur: 1, camAt, cuts: [], noDof: [], update(ts, tc) { place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(8, { max: 0 });
-    for (const m of men) { const F = V(Math.cos(m.yaw), 0, Math.sin(m.yaw)), Lv = V(0, 1, 0).cross(F), G = m.fig.G, neck = R6.standY(G) * .972 + G.TL, sd = m.i === 0 ? 'R' : 'L', sg = sd === 'L' ? 1 : -1, q = m.p.clone().addScaledVector(Lv, sg * (m.def.G.BW * m.def.bodyW + .13)).addScaledVector(F, .2).add(V(0, neck - .36, 0));
+    for (const m of men) { const F = V(Math.cos(m.yaw), 0, Math.sin(m.yaw)), Lv = V(0, 1, 0).cross(F), G = m.fig.G, neck = R6.standY(G) * .972 + G.TL, sd = 'L', sg = sd === 'L' ? 1 : -1, q = m.p.clone().addScaledVector(Lv, sg * (m.def.G.BW * m.def.bodyW + .13)).addScaledVector(F, .2).add(V(0, neck - .36, 0));
       const ax = V(1, 0, 0), arm = { bar: { a: q.clone().addScaledVector(ax, -.07), b: q.clone().addScaledVector(ax, .07) }, p: q, kind: 'grip', poleB: [-.35, .9, -.6] };
-      m.thing.group.position.copy(q); m.thing.group.rotation.y = m.turn + (sg < 0 ? PI : 0);
+      m.thing.group.position.copy(q); m.thing.group.rotation.set(0, m.turn + (sg < 0 ? PI : 0), 0); if (m.roll) m.thing.group.rotateZ(m.roll);
       m.fig.draw({ ...R6.stand(G, m.p.toArray(), m.yaw, 1 + m.i, { seed: 2 + m.i }), hands: { [sd]: arm, [sd === 'L' ? 'R' : 'L']: m.i === 0 || m.i === 3 ? HIP : REST }, E: R6.expr(exOf(m.def, E[m.i], R6.EX)) }, { t: 1 }); } } };
 }
 

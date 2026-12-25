@@ -18,7 +18,7 @@ export function build() {
   const halves = [];
   for (const sg of [-1, 1]) {   // one half: the ring and shank on this side, the blade on the other
     const hb = new THREE.Group(), hh = new THREE.Group(); for (const g of [hb, hh]) g.position.set(0, 0, PIV); hb.name = `blade ${sg > 0 ? 'L' : 'R'}`; hh.name = `shank ${sg > 0 ? 'L' : 'R'}`; body.add(hb); handle.add(hh); halves.push([hb, hh, sg]);
-    const y = LOW + sg * .0026, s = new THREE.Shape(); s.moveTo(sg * .011, -.02); s.lineTo(-sg * .001, -.024); s.lineTo(-sg * .013, -.004); s.quadraticCurveTo(-sg * .0165, .05, -sg * .003, .162); s.quadraticCurveTo(sg * .0015, .167, sg * .003, .158); s.quadraticCurveTo(sg * .006, .06, sg * .011, .01); s.closePath();
+    const y = LOW + sg * .0026, s = new THREE.Shape(); s.moveTo(sg * .011, -.02); s.lineTo(-sg * .001, -.024); s.lineTo(-sg * .016, -.004); s.quadraticCurveTo(-sg * .024, .07, -sg * .004, .214); s.quadraticCurveTo(sg * .0015, .22, sg * .0035, .21); s.quadraticCurveTo(sg * .009, .08, sg * .0125, .01); s.closePath();
     part(hb, new THREE.ExtrudeGeometry(s, { depth: .0034, bevelEnabled: true, bevelThickness: .0009, bevelSize: .0009, bevelSegments: 1 }).rotateX(Math.PI / 2).translate(0, y + .0017, 0), steel, .0026);
     // the shank arches from the screw to the ring
     const C = new THREE.CatmullRomCurve3([[sg * .006, LOW + .002, -.018], [sg * .0085, -.018, -.038], [sg * .0105, -.002, -.062], [sg * .0115, .0005, -.085], [sg * .015, -.002, -.118], [sg * .021, -.006, -.136]].map(p => V(...p)));
@@ -32,4 +32,4 @@ export function build() {
   const K = { group, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0] }], fixed: { handle: 'the two shanks: each turns with its blade' }, opens: ['L', 'R'].map(n => ({ name: `blade ${n}`, part: `blade ${n}`, kind: 'turn', at: 'end', axis: [0, n === 'L' ? -1 : 1, 0], min: 15, motion: 'turns about the screw', limits: { deg: [0, Math.round(.32 * 1800 / Math.PI) / 10] }, seal: [`blade ${n === 'L' ? 'R' : 'L'}`, 'screw', 'shank L', 'shank R', 'ring L', 'ring R'], source: 'A', set: k => set({ open: k }) })), set };
   return set({ open: .1 });
 }
-export const demo = ctx => sheet(ctx, build, { high: 1.1, who: 'barber', look: -.01, turn: Math.PI / 2, at: [.4, .95, .24] });
+export const demo = ctx => sheet(ctx, build, { high: 1.1, roll: Math.PI / 2, who: 'barber', look: -.01, turn: Math.PI / 2, at: [.4, .95, .24] });

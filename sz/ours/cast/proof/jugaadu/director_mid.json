@@ -1,0 +1,49 @@
+{
+ "id": "jugaadu",
+ "stage": "mid",
+ "round": 1,
+ "sha": "7c3af86f10f0d7bf",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1d8a07f496b1f836",
+  "sight": "7694",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the brown skin, the dark curl cloud with its lighter highlights, the leaf-green jacket with cream hem and cuffs, the plum legs and the white sneakers all read against the cream and teal tiles. The shoes keep their dark outline and are not lost on the cream tiles. The yellow tee with two red stripes shows only in the last frame, where the open jacket faces the camera. That matches the brief, since the front is out of view while he walks side-on. The hair lean is slight but readable.",
+   "2": "Yes. The strip shows him reach to the lamp, lift it by the handle and walk it to the second box. He sets it down and lets go, then waves. The lamp swings low beside his shin on the camera side. It stays in front of the leg and does not pass through the body. There is no slide and no pop at the take or the set-down. The lamp stands on the box top at 3.8-3.9 s.",
+   "3": "Yes. The curls stay one mass on the head in every frame, and the jacket hem and cuffs stay attached while he walks."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.6-2.8 s",
+    "what": "The lamp hangs very low, at shin height, because his arms are long stick arms. It reads as a carry, not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "rough_views",
+    "what": "The curl cloud leans only slightly to one side. The lean is the character's one strong trait, so it could be pushed a little further. Taste only.",
+    "fix": "Optional: increase the lean a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
