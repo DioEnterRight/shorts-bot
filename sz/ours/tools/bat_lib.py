@@ -117,6 +117,19 @@ def check() -> int:
     return 0 if ok else 1
 
 
+def number(f: Path, frames: list[int], cols: int) -> None:
+    """The film frame (30 a second) in the corner of every cell: neighbours of a fast swing must not be read as pictures of a slow one."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    im = Image.open(f).convert("RGB")
+    d, w, h = ImageDraw.Draw(im), im.width // cols, im.height // -(-len(frames) // cols)
+    for i, n in enumerate(frames):
+        x, y, text = i % cols * w, i // cols * h, f"frame {n}" + (" HIT" if n == round(MOMENTS["contact"] / F) else "")
+        d.rectangle((x, y, x + 18 + 13 * len(text), y + 34), fill="#1d1722")
+        d.text((x + 9, y + 5), text, fill="#ffffff", font=ImageFont.load_default(size=22))
+    im.save(f, quality=90)
+
+
 def sheet(which: list[str]) -> None:
     bench()
     full = "s=1&nocap=1"
@@ -127,6 +140,7 @@ def sheet(which: list[str]) -> None:
     if want("strip"):
         st = shots(full, [n * F for n in STRIP], "strip")
         tile([[(f, (0, .1, 1, .9), 330) for f in st[i:i + 6]] for i in range(0, len(st), 6)], PROOF / "bat_strip.jpg")
+        number(PROOF / "bat_strip.jpg", STRIP, 6)
     if want("carry"):
         st = shots(f"{full}&act=carry&bg=studio", [i * .6 / .74 / 8 for i in range(8)], "carry_v")
         tile([[(f, (.05, .2, .95, .84), 420) for f in st[i:i + 4]] for i in (0, 4)], PROOF / "bat_carry.jpg")

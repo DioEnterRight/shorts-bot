@@ -1,5 +1,3 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-all-hoodie_girl python sz/ours/tools/cast_lib.py rough hoodie_girl; python sz/ours/tools/cast_round.py measure hoodie_girl --prop br_handlamp; python sz/ours/tools/cast_lib.py mid hoodie_girl
-prop-farmer_hat python sz/ours/tools/cast_round.py measure-prop farmer_hat --who collegian; python sz/ours/tools/cast_round.py prop-sheets farmer_hat --who collegian
-prop-himachali_cap python sz/ours/tools/cast_round.py measure-prop himachali_cap --who collegian; python sz/ours/tools/cast_round.py prop-sheets himachali_cap --who collegian
+all-hoodie_girl python sz/ours/tools/cast_lib.py rough hoodie_girl; python sz/ours/tools/cast_round.py measure hoodie_girl --prop key_ring; python sz/ours/tools/cast_lib.py mid hoodie_girl --prop key_ring
 bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet

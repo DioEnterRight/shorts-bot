@@ -16,3 +16,6 @@ moved to her right shoulder, bottle to her left hip. 3. From the side the hood r
 
 25 December, judge r5 (fix, the last round allowed): the braid lies on the front of her left shoulder, so the 3/4 view from behind does not show it. The five rounds are used: NOT ACCEPTED.
 She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start behind the ear and hang past the outline in every view from behind.
+
+## Second try (Dio's order of 26 December 2026: one new try, at most 5 rounds; the first five are kept in rounds_try1.json)
+Two braids instead of one, a parting in the middle: whichever way she turns, one hangs in sight.
