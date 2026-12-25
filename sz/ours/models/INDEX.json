@@ -6355,11 +6355,11 @@
    ],
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
-    "set": "meadow",
+    "set": "courtyard",
     "at": [
-     300,
      0,
-     70
+     0,
+     0
     ],
     "yaw": 0,
     "beside": {
@@ -6911,18 +6911,39 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tea/",
    "glb": null,
-   "triangles": 40400,
-   "budget": "About 40,400 drawn (by arithmetic: mesh pack 8,636; the module adds the shine copy, the tea, the foam and its bubbles). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "triangles": 31758,
+   "budget": "31,758 as the probe counts in round 4 (instanced bubbles once; drawn about 41,000 with all 90). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 40400,
+   "poly": 31758,
    "size_m": [
     0.055,
     0.085,
     0.055
    ],
    "opens": [],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0.742,
+     -0.9
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_tray",
@@ -6960,7 +6981,7 @@
    "proof": "sz/ours/models/proof/ward_tray/",
    "glb": null,
    "triangles": 42400,
-   "budget": "About 42,400 drawn (by arithmetic: mesh pack 24,996; the module adds about 15,800 of cotton hairs and 1,600 for the barrel shine). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "budget": "27,014 as the probe counts in round 5 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 42400,
