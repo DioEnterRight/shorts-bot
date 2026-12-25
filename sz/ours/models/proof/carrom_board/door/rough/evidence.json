@@ -2,7 +2,7 @@
  "id": "carrom_board",
  "stage": "rough",
  "module_sha": "14f2c37ef3beb273",
- "film_sha": "6ab7f77880d0d116",
+ "film_sha": "2c27225872192fa8",
  "opencheck": true,
  "walkcheck": true,
  "files": [

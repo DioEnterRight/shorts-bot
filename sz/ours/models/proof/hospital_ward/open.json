@@ -1,0 +1,535 @@
+{
+ "id": "hospital_ward",
+ "module_sha": "5f3b27f1b3c24241",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "window 1 leaf left",
+   "part": "window 1 leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window 1 leaf right",
+   "part": "window 1 leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window 2 leaf left",
+   "part": "window 2 leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window 2 leaf right",
+   "part": "window 2 leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ward door far leaf",
+   "part": "ward door far leaf",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ward door near leaf",
+   "part": "ward door near leaf",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "switch 1",
+   "part": "switch 1",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "switch 2",
+   "part": "switch 2",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "switch 3",
+   "part": "switch 3",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     28
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "9 openings: window 1 leaf left, window 1 leaf right, window 2 leaf left, window 2 leaf right, ward door far leaf, ward door near leaf, switch 1, switch 2, switch 3"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window 1 leaf left' is a group of its own"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 175 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 81 % of the rays land on 4 inside parts (mosaic floor, ceiling beam, near wall, ceiling), 15 depths"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "window 1 leaf left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "722 points move clear of every fixed part"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window 1 leaf right' is a group of its own"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 175 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 81 % of the rays land on 4 inside parts (mosaic floor, near wall, ceiling, ceiling beam), 15 depths"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "window 1 leaf right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "504 points move clear of every fixed part"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window 2 leaf left' is a group of its own"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 175 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 81 % of the rays land on 4 inside parts (mosaic floor, ceiling beam, near wall, ceiling), 15 depths"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "window 2 leaf left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "705 points move clear of every fixed part"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window 2 leaf right' is a group of its own"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 175 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 81 % of the rays land on 4 inside parts (mosaic floor, near wall, ceiling, ceiling beam), 15 depths"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "window 2 leaf right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "522 points move clear of every fixed part"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "part",
+   "ok": true,
+   "detail": "'ward door far leaf' is a group of its own"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.8 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 291 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 89 % of the rays land on 6 inside parts (mosaic floor, left wall, silence notice, ceiling, ceiling beam, health poster), 22 depths"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "ward door far leaf",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "970 points move clear of every fixed part"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "part",
+   "ok": true,
+   "detail": "'ward door near leaf' is a group of its own"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.8 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (60 at least)"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 291 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 89 % of the rays land on 6 inside parts (mosaic floor, left wall, notice frame, ceiling beam, ceiling, health poster), 24 depths"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "ward door near leaf",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "952 points move clear of every fixed part"
+  },
+  {
+   "opening": "switch 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'switch 1' is a group of its own"
+  },
+  {
+   "opening": "switch 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.5 cm from the part's middle (half its size 1.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "switch 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 28\u00b0 (20 at least)"
+  },
+  {
+   "opening": "switch 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 28.0\u00b0, the real part 28.0\u00b0 (source A)"
+  },
+  {
+   "opening": "switch 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "104 points move clear of every fixed part"
+  },
+  {
+   "opening": "switch 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'switch 2' is a group of its own"
+  },
+  {
+   "opening": "switch 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.5 cm from the part's middle (half its size 1.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "switch 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 28\u00b0 (20 at least)"
+  },
+  {
+   "opening": "switch 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 28.0\u00b0, the real part 28.0\u00b0 (source A)"
+  },
+  {
+   "opening": "switch 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "104 points move clear of every fixed part"
+  },
+  {
+   "opening": "switch 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'switch 3' is a group of its own"
+  },
+  {
+   "opening": "switch 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.5 cm from the part's middle (half its size 1.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "switch 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 28\u00b0 (20 at least)"
+  },
+  {
+   "opening": "switch 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 28.0\u00b0, the real part 28.0\u00b0 (source A)"
+  },
+  {
+   "opening": "switch 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "104 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: ward"
+  },
+  {
+   "opening": "ward",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 13 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 11 fixed, 6 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}
