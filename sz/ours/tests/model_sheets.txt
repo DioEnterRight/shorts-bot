@@ -1,0 +1,6 @@
+pk_news_board pack:props/news_board 0,1 .4
+pk_street_furniture pack:props/street_furniture 0,1,2 .4
+pk_coffee_pot pack:props/coffee_pot 0,1 .4
+pk_guard_post pack:props/guard_post 0,1 .4
+pk_vault_door pack:props/vault_door 0,1 .4
+pk_newspaper pack:props/newspaper 0,1 .4
