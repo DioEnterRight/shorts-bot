@@ -1,0 +1,59 @@
+{
+ "id": "barber_scissors",
+ "stage": "mid",
+ "round": 2,
+ "sha": "b2b75928f4cbadc9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "307d4b4fb729d4e3",
+  "sight": "4757",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as barber's scissors from every angle: two slim steel blades a little open, a brass screw, two red-lined finger rings, and the small finger rest behind a ring. It is held closed in the fist by the shanks, with the rings behind the fist and the blades in front. In the rough views, the mid strip and all five grip crops nothing floats, clips through another part or shows a hole.",
+   "2": "Yes. At 1.5x the scissors read as a little over real size in the fist. The blades are clearly longer than the fist and the rings are about its width. They are readable at phone size in the strip and not oversized.",
+   "3": "Mostly yes. In the strip the barber walks up, takes the scissors from the first crate, carries them with the fist at the shanks, and sets them down on the second crate. The fist and arm do not pass through the crate or the body. At g02 (2.8 s) a rough, jagged brown smudge sits on the crate front under the fist. It is probably the fist shadow in the window-sun patch, but it could read as a glitch."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.8 s (g02)",
+    "what": "A ragged dark patch on the crate front under the fist, the fist shadow falling in the sun patch. It has a jagged, smeared edge and could read as a tear in the crate.",
+    "fix": "Optional: soften the shadow edge, or move the sun patch off the crate face where the fist comes down."
+   },
+   {
+    "severity": "note",
+    "time": "2.0 s (g01)",
+    "what": "The blade tip is slightly over-bright and glows white against the cream floor.",
+    "fix": "Optional: lower the blade specular a little for the carry."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "8385e5535d140073",
+   "verdict": "fix",
+   "fixes": [
+    "grip g02: the hand clips into the prop",
+    "Fist clips into the crate on the set-down",
+    "The barber's fist clips into the crate. A skin-coloured jagged patch is visible on the crate's front face and top edge below the fist, where the hand has gone through the surface."
+   ]
+  }
+ ]
+}
