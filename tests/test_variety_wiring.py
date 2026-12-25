@@ -55,7 +55,7 @@ def test_the_examples_a_free_writer_saw_rest(ep):
     assert who == "free" and len(shown) == len(variety.BRIEF["script"])
 
 
-def test_a_library_model_that_is_right_but_plain_is_sent_back(monkeypatch, tmp_path):
+def test_the_quality_judge_advises_and_stops_no_model(monkeypatch, tmp_path):
     from pipeline import judge_quality
 
     e = next(x for x in director.library() if x["id"] == "br_handlamp")
@@ -68,7 +68,7 @@ def test_a_library_model_that_is_right_but_plain_is_sent_back(monkeypatch, tmp_p
     monkeypatch.setattr(director, "judge", lambda *a, **k: {"verdict": "pass", "fixes": [], "judge": "claude"})
     low = {"ok": False, "ours": 2.4, "refs": 3.6, "pictures": {"t0.jpg": 2.1}, "below": ["shape"], "weakest": ["t0.jpg: body: a bare box -> round it"]}
     out = director.model_pass("br_handlamp", quality=lambda pics: low)
-    assert out["verdict"] == "fix" and [f["kind"] for f in out["fixes"]] == ["quality:level", "quality:weakest"] and out["quality"] == low
+    assert out["verdict"] == "pass" and not out["fixes"] and [f["kind"] for f in out["advice"]] == ["quality:level", "quality:weakest"] and out["quality"] == low
     assert director.model_pass("br_handlamp", quality=lambda pics: {"ok": True})["verdict"] == "pass"
     assert not judge_quality.fixes({"ok": True})
 

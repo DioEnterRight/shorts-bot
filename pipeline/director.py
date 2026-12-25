@@ -1400,9 +1400,9 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free, quality=None) -> dict
         def quality(pics):
             return judge_quality.check(pics, bool(e.get("place")))      # INDEX.json "place": true = a shop, room or street
     level = quality(files) if res["verdict"] == "pass" else None      # two more calls: only for a model that is right in everything else
-    if level is not None and not level["ok"]:
-        res = dict(res, verdict="fix", fixes=res["fixes"] + judge_quality.fixes(level))
-    out = {"id": mid, "quality": level, "module_sha": module_sha(e), "hands_sha": hs, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
+    # An adviser, never a gate (hard set, 25 Dec: it refused 9 of 26 good models): what it says is kept beside the verdict for the builder and the owner's eye.
+    advice = judge_quality.fixes(level) if level is not None and not level["ok"] else []
+    out = {"id": mid, "quality": level, "advice": advice, "module_sha": module_sha(e), "hands_sha": hs, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"],
            "answer": res.get("answer"), "files": [Path(f).name for f in files], "grips": len(grips)}
     pf.mkdir(parents=True, exist_ok=True)
     (pf / "director.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
