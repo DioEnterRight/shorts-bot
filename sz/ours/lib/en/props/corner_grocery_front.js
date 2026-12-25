@@ -17,7 +17,7 @@ const brickM = () => M.memo('grocery bricks 3', () => {
     const e = Math.min(fx, BM - fx, fy, BH - fy) + wob, k = M.sst(JOINT * .45, JOINT * .45 + .005, e), rnd = M.sst(JOINT * .45, JOINT * .45 + .013, e), a = M.vnoise(fx * 60 + c * 17, fy * 70 + r * 13), b = M.vnoise(fx * 260 + c * 7, fy * 260 + r * 3), pit = M.sst(.74, .84, M.vnoise(fx * 150 + q * 90, fy * 150 + q2 * 70)), lime = M.sst(.62, .9, M.vnoise(fx * 18 + q * 40, fy * 26 + q2 * 50));
     let col = M.mul(tones[Math.floor(q * 9.99)], (.84 + .3 * q2) * (.78 + .3 * a + .16 * b) * (1 - .35 * pit) * (.86 + .14 * rnd)); col = M.mixc(col, [.66, .55, .47], lime * .16); const mo = M.mul(mort, .72 + .3 * M.vnoise(u * 330, v * 330) + .1 * a);
     return [...M.mixc(mo, col, k), k * (.62 + .22 * rnd + .1 * a + .08 * b - .16 * pit) + (1 - k) * (.18 + .1 * M.vnoise(u * 300 + 9, v * 300)), k ? .74 + .14 * b + .08 * lime - .06 * q : .95]; }, { strength: 5.5, rough: true });
-  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, vertexColors: true, envMapIntensity: .75 }); });
+  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, vertexColors: true, envMapIntensity: .75, color: '#cfd2dc' }); });
 
 function bricks(K) {
   const R = rng(41), P = [], N = [], U = [], CO = [], w = 8 * BM, h = 24 * BH;
@@ -125,7 +125,7 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   // plant crates beside the step, bushes in the stone troughs
   { const src = P.nodes['plant crate'], leafM = M.memo('grocery leaves', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, envMapIntensity: .7 })); src.name = 'plant crates'; src.removeFromParent();
     [[-1.62, .3, .06], [-1.1, .32, -.05], [1.5, .3, -.04]].forEach(([x, z, ry], i) => { const g = i ? src.clone() : src; g.position.set(x, .002, z); g.rotation.y = ry; const p = []; for (const [a, b] of [[-.13, -.06], [.02, .06], [.14, -.05], [-.05, -.08], [-.15, .07]]) p.push(leaves([a, .225, b], 13, .17, i * 31 + a * 900 + 77)); const m = new THREE.Mesh(G.merge(p), leafM); m.name = 'crate plants'; m.castShadow = m.receiveShadow = true; g.add(m); K.group.add(g); }); }
-  const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes';
+  const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes'; { const m = fo.group.children[0]?.material; if (m) m.color.setRGB(.62, .60, .48); }
 
   // what stands on the benches behind the glass: tins, packets and jars in rows, a stepped show at the back, crates of fruit
   const { mat: print, cell } = K.goods(), W = K.put, fruitM = c => M.memo('grocery fruit ' + c, () => new THREE.MeshStandardMaterial({ color: c, roughness: .42, envMapIntensity: .8 })), Q = rng(23);

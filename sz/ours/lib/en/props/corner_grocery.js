@@ -14,18 +14,22 @@ export { DIM };
 // the parts of the other lanes; one that is not there yet is left out
 const part = async f => { try { return await import(f); } catch (e) { console.warn('corner grocery without', f, String(e)); return null; } };
 
-const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2]];   // to come: ['counter_scale', PLAN.SCALE, -PI / 2], ['coffee_mill', PLAN.MILL, PI / 2]
+const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2], ['counter_scale', PLAN.SCALE, -PI / 2, { rename: { 'rear door': 'scale door' } }], ['coffee_mill', PLAN.MILL, -PI / 2]];
 
 export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1 } = {}) {
   const K = await kit(ctx, { parent }); await front(ctx, K, { name });
   const inn = await part('./corner_grocery_inside.js'); const rooms = inn ? await inn.inside(ctx, K) : null;
   // the counter's machines: models of their own, the clerk's side towards -X
-  for (const [n, at, ry] of MACHINES) { const m = await part(`./${n}.js`); if (m) K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); }
+  // the scale and the mill bring their own walks: they follow the shop's, turned into its frame
+  const walk = { ...WALK, legs: [...WALK.legs], at: { ...WALK.at } };
+  for (const [n, at, ry, o = {}] of MACHINES) { const m = await part(`./${n}.js`); if (!m) continue; const a = await m.build(ctx, {}); K.place(n.replace('_', ' '), a, at, ry, o); if (n === 'cash_register') continue;
+    a.group.updateMatrix(); const M4 = a.group.matrix, w = (x, y, z, eye) => { const q = new THREE.Vector3(x, y, z).applyMatrix4(M4); if (eye) q.x = Math.max(q.x, -3.1); return q.toArray(); }, t0 = walk.legs.at(-1).keys.at(-1)[0];
+    for (const l of a.walk.legs) walk.legs.push({ ...l, keys: l.keys.map(k => [t0 + k[0], ...w(k[1], k[2], k[3], true), ...w(k[4], k[5], k[6]), k[7]]) }); for (const [k, t] of Object.entries(a.walk.at || {})) walk.at[o.rename?.[k] || k] = t0 + t; }
   K.flush();
   const { group, opens, sections, fixed, drawn, state } = K, v = (...a) => new THREE.Vector3(...a);
   const set = p => { K.set(p); return api; };
   const api = { group, set, opens, sections, fixed, drawn, state, room: null, grips: [], dims: { W: 2 * (X + WALL), D, H: TOP, floorY: F, ceiling: C, counterY: PLAN.COUNTER.y, door: { w: DOOR_W, h: DOOR_H, z: DOOR_Z } },
-    anchors: { doorPull: v(DOOR_W / 2 - .075, F + 1.05, DOOR_Z + .06), door: v(0, F, DOOR_Z), clerk: v(-2.85, F, -3.1), customer: v(-1.45, F, -3.1), aisle: v(-.9, F, -5), stock: v(-.85, F, -10.4), front: v(0, 0, 2) }, walk: WALK };
+    anchors: { doorPull: v(DOOR_W / 2 - .075, F + 1.05, DOOR_Z + .06), door: v(0, F, DOOR_Z), clerk: v(-2.85, F, -3.1), customer: v(-1.45, F, -3.1), aisle: v(-.9, F, -5), stock: v(-.85, F, -10.4), front: v(0, 0, 2) }, walk };
   set({ open: Object.fromEntries(Object.keys(K.movers).map(n => [n, 0])), lights });
   // the target's light: room('sales floor' | 'stock room') = low sun through a barred window into that room, the tiles mirror it; room(null) = the street's own light
   // (made at the first call: its window and leaves outside are no part of the shop, and the stage measures the shop before)
@@ -44,10 +48,11 @@ export const WALK = { for: .9, legs: [
 export async function demo(ctx) {
   const { stage, treesBehind } = await import('../lib/stage.js'), S = await build(ctx, { parent: ctx.scene }), none = Object.fromEntries(S.opens.map(o => [o.name, 0])), AMOUNT = { 'amount tablet 1': 1, 'amount tablet 2': 1, 'amount tablet 3': 1, 'amount tablet 4': 1 }, st = o => ({ open: { ...none, ...AMOUNT, 'awning arms': 1, ...o }, lights: 1 });
   // from inside, the shop windows look at soft trees across the street
-  const trees = treesBehind(ctx, { at: [0, 2.6, 8], w: 22, h: 8, ry: PI, bright: 1.5, blur: 4, seed: 6, parent: ctx.scene }); trees.visible = false;
+  const trees = treesBehind(ctx, { at: [0, 2.55, 3.0], w: 20, h: 5, ry: PI, bright: 2.0, blur: 3, seed: 6, parent: ctx.scene }); trees.visible = false;
   // the four pictures of the target: outside, inside, the register on its counter, the stock room
-  return stage(ctx, S, { kind: 'street', onView: (i, v) => { S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 13.4], look: [-.9, 2.3, -.6], fov: 46, set: st() },
-    { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, set: st({ 'stock room door': .85 }) },
-    { room: 'sales floor', pos: [-2.95, 1.8, -4.05], look: [-2.1, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) },
-    { room: 'stock room', pos: [-.5, 1.5, -9.2], look: [-.42, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }] });
+  let sky = null; const st0 = await stage(ctx, S, { kind: 'street', onView: (i, v) => { sky?.(7.4); S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 15.5], look: [-1.95, 2.9, .9], fov: 50, set: { ...st(), lights: 3.5 } },
+    { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, focus: 4.8, blur: 1.1, set: st({ 'stock room door': .85 }) },
+    { room: 'sales floor', pos: [-3.12, 1.8, -3.95], look: [-2.13, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) },
+    { room: 'stock room', pos: [-.68, 1.5, -9.2], look: [-.62, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }] }); sky = n => { st0.place.sky.U.uSeed.value = n; };   // the cloud layout: a heap over the roof, one in the upper corner
+  return st0;
 }
