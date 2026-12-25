@@ -8,3 +8,4 @@ It has no model sheet and no GLB (`glb` null in INDEX.json), so it is not a save
 - Probe (r1/probe.json): 0.256 x 0.0164 x 0.128 m, 1280 triangles, 2 meshes.
 - Pictures: sz/ours/cast/proof/props/play_note/; looked at only, no judge has seen it alone.
 - Opencheck: run on 25 December 2026, fails: its rule asks for sections (rooms inside) and for a part that opens; this is a solid thing. Not silenced.
+- Hand point: taken from the shape, never measured in a hand. Measure it before a film shows somebody holding this.

@@ -7,7 +7,7 @@
   {
    "t": 1.7,
    "inFront": [],
-   "inside": 130173,
+   "inside": 168147,
    "changed": 0,
    "share": 0,
    "box": null,
@@ -19,14 +19,14 @@
   {
    "t": 2.5,
    "inFront": [],
-   "inside": 166412,
-   "changed": 230,
-   "share": 0.0014,
+   "inside": 176874,
+   "changed": 96,
+   "share": 0.0005,
    "box": [
-    598,
-    1351,
-    652,
-    1356
+    457,
+    1273,
+    471,
+    1285
    ],
    "size": [
     1080,
@@ -36,7 +36,7 @@
   {
    "t": 3.95,
    "inFront": [],
-   "inside": 158740,
+   "inside": 174763,
    "changed": 2,
    "share": 0,
    "box": [
