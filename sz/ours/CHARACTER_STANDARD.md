@@ -4,7 +4,7 @@ How the pack builds its characters, why they look good, and what every character
 pack's code and from renders of its cast (`cast/figure.js`, `costumes.js`, `costumes_civil.js`, `costumes_military.js`: 87 characters measured by
 `sz/ours/tools/cast_lint.mjs --table`). The pack's own words: `sz-visual/references/characters.md`, `sz-niche/references/character-style.md`.
 
-Ours live in `sz/ours/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
+Ours live in `sz/ours/lib/hi/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
 
 ## 1. The rig never changes
 
