@@ -1,0 +1,79 @@
+{
+ "id": "barber_scissors",
+ "stage": "mid",
+ "round": 1,
+ "sha": "8385e5535d140073",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:inside",
+   "what": "grip g02: the hand clips into the prop",
+   "where": "2.8 s barber scissors (set down, barber R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "Fist clips into the crate on the set-down",
+   "where": "barber R hand, t = 2.8 s (g02)",
+   "fix": "Raise the set-down hand path so the fist rests on the crate top without entering it. Re-check at 2.6-3.0 s."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The barber's fist clips into the crate. A skin-coloured jagged patch is visible on the crate's front face and top edge below the fist, where the hand has gone through the surface.",
+   "where": "2.8 s (g02, set down)",
+   "fix": "Lift the hand path during the set-down at about 2.8 s so the fist stops on the crate top, 1 cm clear of the surface. Approach from above and outside the crate edge, and keep the fist clear of the crate's near edge and front face until the scissors touch down."
+  }
+ ],
+ "answer": {
+  "film_sha": "05c0e007eacde48c",
+  "sight": "3007",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The model reads at once as barber's scissors in all three rough views and in the fist. It has two slim steel blades slightly open, a brass screw, two rings lined in red, and a small finger-rest curl behind one ring. Nothing floats, passes through another part or shows a hole. When carried, the rings sit behind the fist and the blades in front, as the facts say. Note: in the grip crops the hand is a bare skin-tone fist, while the rough view shows a dark glove. This is a style mismatch, not a fault of the model.",
+   "2": "Yes. At 1.5x the scissors are about twice the fist width, so they read clearly on a phone without looking like a toy or a sword. The blade length is plausible for a barber's shears.",
+   "3": "Mostly. The take (1.1 s), the carry (2.0 s) and the final set-down and release (3.8-3.9 s) are clean. The fist rests on the shanks and nothing passes through the body or the crate. At 2.8 s, during the set-down, the fist sinks into the crate. A skin-coloured torn patch shows on the crate's front face under the fist, so it reads as the hand clipping through the crate."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "inside",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.8 s (g02, set down)",
+    "what": "The barber's fist clips into the crate. A skin-coloured jagged patch is visible on the crate's front face and top edge below the fist, where the hand has gone through the surface.",
+    "fix": "Lift the hand path during the set-down at about 2.8 s so the fist stops on the crate top, 1 cm clear of the surface. Approach from above and outside the crate edge, and keep the fist clear of the crate's near edge and front face until the scissors touch down."
+   },
+   {
+    "severity": "note",
+    "time": "all grips",
+    "what": "The hand in the film is a bare skin-tone fist, while the rough-view carry shows a dark gloved fist with a white cuff. The scissors are held by the shanks in both.",
+    "fix": "None needed for the model. Keep the glove or bare-hand look the same across the film."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Fist clips into the crate on the set-down",
+    "where": "barber R hand, t = 2.8 s (g02)",
+    "fix": "Raise the set-down hand path so the fist rests on the crate top without entering it. Re-check at 2.6-3.0 s."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The barber's fist clips into the crate. A skin-coloured jagged patch is visible on the crate's front face and top edge below the fist, where the hand has gone through the surface.",
+    "where": "2.8 s (g02, set down)",
+    "fix": "Lift the hand path during the set-down at about 2.8 s so the fist stops on the crate top, 1 cm clear of the surface. Approach from above and outside the crate edge, and keep the fist clear of the crate's near edge and front face until the scissors touch down."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": []
+}

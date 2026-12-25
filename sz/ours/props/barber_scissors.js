@@ -14,7 +14,7 @@ export function build() {
   const steel = new THREE.MeshStandardMaterial({ ...brushed, metalness: .6, roughness: 1, envMapIntensity: 1.2 }), dark = new THREE.MeshStandardMaterial({ color: '#8b93a0', metalness: .55, roughness: .5 });
   const lining = new THREE.MeshPhysicalMaterial({ color: '#d2352f', roughness: .45, clearcoat: .4, clearcoatRoughness: .3 }), brass = new THREE.MeshStandardMaterial({ color: '#e0ae48', metalness: .6, roughness: .38 });
   const handle = new THREE.Group(); handle.name = 'handle'; const body = new THREE.Group(); body.name = 'scissors blades'; group.add(handle, body);
-  handle.position.x = body.position.x = .0165;   // the handle lies 1.6 cm behind the middle of the palm (+X, away from the viewer), so the closed fist covers it
+  for (const g of [handle, body]) g.position.set(.0165, -.021, 0);   // the handle lies 1.6 cm behind the middle of the palm (+X, away from the viewer), so the closed fist covers it
   const halves = [];
   for (const sg of [-1, 1]) {   // one half: the ring and shank on this side, the blade on the other
     const hb = new THREE.Group(), hh = new THREE.Group(); for (const g of [hb, hh]) g.position.set(0, 0, PIV); hb.name = `blade ${sg > 0 ? 'L' : 'R'}`; hh.name = `shank ${sg > 0 ? 'L' : 'R'}`; body.add(hb); handle.add(hh); halves.push([hb, hh, sg]);

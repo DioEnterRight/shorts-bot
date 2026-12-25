@@ -2,7 +2,7 @@
 // A big cloud of dark curls that leans to one side (the one strong trait), an open leaf-green zip jacket with a silver zip, cream ribbed hem and cuffs over a yellow tee with two red stripes,
 // plum jeans, white sneakers with red laces. Brown skin. No logo anywhere.
 import { OUT, SILV, TONE, inTone, blush, LWH, SNEAK, area, edge, circ, clamp, hash } from './in_kit.js';
-const C = { j: '#2f9d58', jl: '#74cf8a', jd: '#155c34', r: '#f6e7c3', rd: '#b79b65', t: '#ffd34d', td: '#c78e14', s: '#e04a34', p: '#4d2d5c', pd: '#2c1738', h: '#35201f', hl: '#9a6043', hd: '#1f1214' }, PI = Math.PI;
+const C = { j: '#2f9d58', jl: '#74cf8a', jd: '#155c34', r: '#f6e7c3', rd: '#b79b65', t: '#ffd34d', td: '#c78e14', s: '#e04a34', p: '#5b3672', pd: '#33194a', h: '#35201f', hl: '#9a6043', hd: '#1f1214' }, PI = Math.PI;
 const F = .5;   // the jacket's front edges
 function jugaaduCostume(B) {
   B.band(0, 1, C.t); for (const v of [.52, .6]) { B.hline(v, .034, C.s, -.8, .8); } B.curve([[-.3, .28], [-.05, .31], [.25, .285]], .008, C.td);   // the tee
@@ -40,10 +40,10 @@ function curls(Hd) {
 }
 const ear = (Hd, sg) => Hd.frame(c => { c.save(); c.translate(sg * 1.0, -.2); c.beginPath(); c.ellipse(sg * .03, 0, .12, .17, 0, 0, 7); c.lineWidth = .1; c.strokeStyle = OUT; c.stroke(); c.fillStyle = TONE.brown.skin; c.fill(); c.restore(); });
 const def = {
-  name: 'jugaadu', from: 'cyclist', casual: 1, base: C.t, hairCol: null, brow: C.hd, browMin: 1, eyeY: -.16, mouthY: -.6, legCol: '#3a2147',
+  name: 'jugaadu', from: 'cyclist', casual: 1, base: C.t, hairCol: null, brow: C.hd, browMin: 1, eyeY: -.16, mouthY: -.6, legCol: '#5b3672',
   hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.2, .55, .13, C.h); Hd.side(1, -.2, .55, .13, C.h); } },
   hairTop(Hd) { if (Hd.back > .5) for (const sg of [-1, 1]) ear(Hd, sg); curls(Hd); },
-  G: { R: .26, TL: .55, BW: .19, th: .35, sh: .35, ua: .31, fa: .3, shW: .135, shDrop: .145, hipW: .075, foot: .088, handL: .13, handW: .088, cuffL: .06 }, bodyW: 1.24, top: .84, flare: 1.04, arm: [.05, .48, -.78], sp: 1.0,
+  G: { R: .26, TL: .55, BW: .19, th: .35, sh: .35, ua: .285, fa: .275, shW: .135, shDrop: .145, hipW: .075, foot: .088, handL: .13, handW: .088, cuffL: .06 }, bodyW: 1.24, top: .84, flare: 1.04, arm: [.05, .48, -.78], sp: 1.0,
   face(c) { blush(c, TONE.brown, -.34); },
   costume: jugaaduCostume, boot: { ...SNEAK, lace: C.s },
   EX: { calm: { wide: .85, browA: 1, browY: .03, browAsym: .5, smile: .8, mw: .15, mouthX: .55 }, smile: { wide: .85, browA: 1, browY: .05, smile: 1, mopen: .35, teeth: 1, mw: .2 }, laugh: { squint: 1, browA: 1, browY: .08, smile: 1, mopen: .85, teeth: 1, tongue: 1, mw: .27 },
