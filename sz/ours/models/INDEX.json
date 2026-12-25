@@ -3113,7 +3113,7 @@
     {
      "name": "top hand",
      "part": "handle",
-     "kind": "shaft",
+     "kind": "handle",
      "at": [
       0,
       0.055,
@@ -3123,7 +3123,7 @@
     {
      "name": "bottom hand",
      "part": "handle",
-     "kind": "shaft",
+     "kind": "handle",
      "at": [
       0,
       0.142,
@@ -3694,6 +3694,156 @@
    "glb": null,
    "facts": "The full-length stick; a shorter worn one hangs on shop_slate. [A] all sizes and travels.",
    "held": false,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "topi_cap",
+   "what": "White cotton boat cap (topi) off the head (ours, as big as the one worn)",
+   "module": "sz/ours/props/topi_cap.js",
+   "episode_path": "props/topi_cap.js",
+   "demo": "m=props/in_hats&who=topi",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1920,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "folded cotton cap",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 32056,
+   "size_m": [
+    0.3033,
+    0.1727,
+    0.4761
+   ],
+   "target_m": [
+    0.3033,
+    0.1727,
+    0.4761
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/topi_cap/",
+   "glb": null,
+   "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "farmer_hat",
+   "what": "Wide woven bamboo field hat off the head (ours, as big as the one worn)",
+   "module": "sz/ours/props/farmer_hat.js",
+   "episode_path": "props/farmer_hat.js",
+   "demo": "m=props/in_hats&who=farmer",
+   "tags": {
+    "kind": "hat",
+    "power": "none",
+    "era": [
+     1850,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "woven field hat",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 9248,
+   "size_m": [
+    0.7716,
+    0.1954,
+    0.7754
+   ],
+   "target_m": [
+    0.7716,
+    0.1954,
+    0.7754
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/farmer_hat/",
+   "glb": null,
+   "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "himachali_cap",
+   "what": "Flat wool Himachali cap with a patterned band, off the head (ours, as big as the one worn)",
+   "module": "sz/ours/props/himachali_cap.js",
+   "episode_path": "props/himachali_cap.js",
+   "demo": "m=props/in_hats&who=himachali",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "flat wool cap",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 5824,
+   "size_m": [
+    0.1293,
+    0.503,
+    0.503
+   ],
+   "target_m": [
+    0.1293,
+    0.503,
+    0.503
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/himachali_cap/",
+   "glb": null,
+   "facts": "[A] all sizes, set by the rig. Hollow, lined. Nothing opens.",
+   "held": true,
    "sections": [],
    "opens": []
   }
