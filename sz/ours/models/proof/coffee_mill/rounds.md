@@ -26,3 +26,11 @@ Silhouette: two big open wheels, the brass hopper between them, the waisted pede
 
 ## Rounds
 1. First packs: 81,322 triangles 3.71 MB, then 57,954 and 2.68 MB, then 47,304 and 2.24 MB (brief: about 45,000 and 2 MB).
+2. Sheet run 1 (51782137659): opencheck failed (lid through hinge leaf, 1 ray through the shut drawer, flat drawer front), walkcheck passed. Seen: beans like cut stones, framing tight.
+3. Sheet run 2 (51783998804): drawer front through the foot moulding (19 points). Repaired: the front sits between the two mouldings.
+4. Review by the lane's caller: straight facets on rims, spokes and hopper; plain scoop handle. Repaired: more segments, turned handle, beans smooth with a crease (the 40 degree crease rule lifted for them in coffee_mill.py).
+5. Sheet run 3 (51789636644): OPENCHECK pass, WALKCHECK pass, 4 of 4 parts.
+   Triangles 53,780, pack 2.33 MB: over the brief's "about 45,000 and 2 MB", spent on the round wheels, spokes and beans.
+
+## Still below the register
+The lid's underside is one broad dome with a few odd streaks. The red is flat and streaky in full sun, wear shows little on it. The gilt lines on the foot and pedestal are faint. In the three-quarter view the two wheels cross and read busy. The beans' crease hardly shows.

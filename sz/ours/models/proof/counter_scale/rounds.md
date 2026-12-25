@@ -25,3 +25,10 @@ Silhouette: the fan casing on a waisted neck, the pan standing clear on the left
 
 ## Rounds
 1. First packs: 50,308 triangles 2.14 MB, then 44,126 and 1.89 MB.
+2. Sheet run 1 (51782137659): pan through the base and damper, door through its knuckles, too little depth behind the door, back feet out of the walk. Seen: lower chart rows ran into each other, pan spider poked through the dish, works hidden.
+3. Sheet run 2 (51783998804): pan hub into the boss and lining, 4 rays past the door, knuckles, back foot 4 out of the walk.
+4. Sheet run 3 (51789636644): OPENCHECK pass, WALKCHECK pass, 6 of 6 parts. Triangles 46,728, pack 2.00 MB.
+   The last 4 rays were a ray column lying exactly on a seam of the door: the opening's eye moved 2 cm sideways.
+
+## Still below the register
+The enamel is very clean and reads a little like cream plastic; the chips are small brown specks. The chart's row prices at the left are small and half under the frame, the two lowest rows are tight, the title is clipped by the frame on the customer's side. The works are seen only low down, through a narrow mouth, and are dim.
