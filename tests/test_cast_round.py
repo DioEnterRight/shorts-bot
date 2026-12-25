@@ -305,4 +305,5 @@ def test_every_prop_with_its_own_file_has_facts_views_and_a_module():
     assert set(cast_round.OWN_PROP_FACTS) == set(cast_round.OWN_PROP_VIEWS)
     for name in cast_round.OWN_PROP_FACTS:
         files = cast_round.sources(cast_round.prop_module(name))
-        assert files[0].name == f"{name}.js" and (name == "key_ring" or files[1].name == "in_hats.js")
+        shared = "in_hats.js" if name in ("topi_cap", "himachali_cap", "farmer_hat") else None if name == "key_ring" else "bazaar_bits.js"   # what it is built from must stale it too
+        assert files[0].name == f"{name}.js" and (shared is None or shared in [f.name for f in files])
