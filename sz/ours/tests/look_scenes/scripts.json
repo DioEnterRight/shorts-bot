@@ -1355,8 +1355,8 @@
    "scene": {
     "cast": [
      "tycoon",
-     "driver_quiet",
-     "granny"
+     "journalist/courier",
+     "reporter"
     ],
     "names": [
      "merchant",
@@ -1458,12 +1458,12 @@
     }
    },
    "light": {
-    "id": "day_kitchen",
-    "what": "bright clean day through a window",
+    "what": "candles in a stone room, dusk in the window",
     "p": {
-     "place": "kitchen",
-     "state": "kitchen"
-    }
+     "place": "stone_office",
+     "state": "fort_office"
+    },
+    "id": "candle_evening"
    },
    "motion": {
     "id": "wide_eyed",
@@ -1752,15 +1752,13 @@
    ],
    "scene": {
     "cast": [
-     "officer_navy",
+     "officer_navy/boots",
      "guard_30/prussian",
      "soldier_tache/prussian",
-     "recruit/prussian",
-     "soldier_stout/prussian"
+     "recruit/prussian"
     ],
     "names": [
      "captain",
-     "soldier",
      "soldier",
      "soldier",
      "soldier"
@@ -1919,7 +1917,7 @@
     "id": "file",
     "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
     "p": {
-     "people": 5
+     "people": 4
     }
    },
    "moods": [
