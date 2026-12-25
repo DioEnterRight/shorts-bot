@@ -426,6 +426,13 @@ def rhythm(lines: list[dict], n: int = 12) -> list[float]:
     return [round((c[int(p)] * (1 - p % 1) + c[min(len(c) - 1, int(p) + 1)] * (p % 1)) / mean, 3) for p in pos]
 
 
+def beat_words(pattern: str, n: int, total: int) -> list[int]:
+    """How many words each of n lines gets so that the film has this rhythm and keeps its total."""
+    at = [i * (len(pattern) - 1) / max(1, n - 1) for i in range(n)]
+    b = [BEAT[pattern[int(a)]] * (1 - a % 1) + BEAT[pattern[min(len(pattern) - 1, int(a) + 1)]] * (a % 1) for a in at]
+    return [max(1, round(total * x / sum(b))) for x in b]
+
+
 QUOTED = re.compile(r"[\"“‘][^\"“”‘’]{3,}[\"”’]")
 YOU = re.compile(r"\b(?:you|your)\b|(?<![ऀ-ॿ])(?:आप|आपका|आपकी|आपके|आपको|आपने|तुम)(?![ऀ-ॿ])", re.IGNORECASE)
 
@@ -652,7 +659,8 @@ def off_plan(plan: dict | None, made: dict | None) -> list[dict]:
     if any(words(x.get("text", "")) for x in lines) and p.get("tempo"):
         r = _corr(rhythm(lines), [BEAT[c] for c in p["tempo"]["pattern"]])
         if r < FOLLOWS:
-            add("tempo", f"the lines do not follow the rhythm {p['tempo']['pattern']} (match {r:.2f}, needs {FOLLOWS})", "make the S lines short and the L lines long, in that order; the word total stays")
+            add("tempo", f"the lines do not follow the rhythm {p['tempo']['pattern']} (match {r:.2f}, needs {FOLLOWS})", "change how many words the lines have, the word total stays. Now -> wanted: " + ", ".join(
+                f"{x.get('id')} {len(words(x.get('text', '')))} -> {k}" for x, k in zip(lines, beat_words(p["tempo"]["pattern"], len(lines), sum(len(words(x.get("text", ""))) for x in lines)), strict=True)))
     if lines and p.get("voice"):
         v = signature({"script": j})["voice"]
         for key, name in (("spoken", "spoken lines in quotes"), ("you", "words that speak to the viewer")):

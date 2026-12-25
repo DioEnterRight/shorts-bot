@@ -324,3 +324,14 @@ def test_the_judge_is_asked_about_the_hindi_and_the_shape():
     qs = judge_rules.variety_questions(rows)
     assert any("translated from English" in q for q in qs) and any("very last line a real joke" in q for q in qs) and not any(q.startswith("?") or "film? ?" in q for q in qs)
     assert judge_rules.variety_rows(None, "script", "hi") == list(judge_rules.HINDI_ASK) and judge_rules.variety_rows(None, "script") == [] and judge_rules.variety_rows(None, "rough", "hi") == []
+
+
+def test_the_rhythm_note_gives_words_per_line_that_really_make_the_rhythm():
+    for o in variety.menus()["tempo"].values():
+        pat = o["p"]["pattern"]
+        for n in range(9, 19):
+            k = variety.beat_words(pat, n, 180)
+            assert abs(sum(k) - 180) <= n and variety._corr(variety.rhythm([{"text": "w " * x} for x in k]), [variety.BEAT[c] for c in pat]) >= variety.FOLLOWS
+    lines = [{"id": f"l{i}", "text": "w " * 15} for i in range(1, 13)]
+    fix = next(f["fix"] for f in variety.off_plan({"tempo": {"id": "x", "p": {"pattern": "LSSSLSSSLSSS"}}}, {"script": {"lang": "en", "lines": lines}}) if "rhythm" in f["what"])
+    assert "l1 15 -> " in fix and "l12 15 -> " in fix

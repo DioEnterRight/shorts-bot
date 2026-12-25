@@ -36,10 +36,22 @@ AGAIN = 2            # how often a repair at the final may send the changed pict
 PICTURE_TOOLS = "Read,Write,Edit,Glob,Grep"
 PICTURE_TURNS = 150
 PICTURE_TIMEOUT = 5400
+MODEL = "opus"       # words and pictures of a story film; the daily video's cheaper model (config.yaml) wrote stiff sentences here (26 December 2026)
 
 
 class Stopped(RuntimeError):
     """The film ends here: a step was refused, or something it needs does not exist."""
+
+
+def words(prompt: str) -> str:
+    """Claude writes (the script, the search for facts). No hidden hand-over: director.write_step hands over to the free models itself."""
+    from pipeline import brain
+
+    if brain.USED.get("limit"):
+        raise RuntimeError(f"Claude usage limit this run: {brain.USED['limit']}")
+    out = brain._call_claude(prompt, "WebSearch,WebFetch", 20, None, None, director.JUDGE_TIMEOUT, MODEL, None)
+    brain.USED["claude"] += 1
+    return out
 
 
 # ───────────────────────── tools: each turns the maker's text into files ─────────────────────────
@@ -100,7 +112,7 @@ def draw(ep: Path, prompt: str) -> None:
     if brain.USED.get("limit"):
         raise Stopped(f"Claude usage limit this run: {brain.USED['limit']}; the free models have no picture maker")
     before = changed()
-    brain._call_claude(prompt, PICTURE_TOOLS, PICTURE_TURNS, None, str(WS), PICTURE_TIMEOUT, None, None)
+    brain._call_claude(prompt, PICTURE_TOOLS, PICTURE_TURNS, None, str(WS), PICTURE_TIMEOUT, MODEL, None)
     brain.USED["claude"] += 1
     if out := changed() - before:
         raise Stopped("the picture maker changed files outside its episode: " + ", ".join(sorted(out)[:5]))
@@ -163,7 +175,7 @@ def answer_json(ask, prompt: str) -> tuple[dict, str]:
     raise Stopped(f"no usable answer in {ANSWERS} tries: {why}")
 
 
-def story_of(what: str | None, topic: str | None, lang: str, claude=director._claude_only) -> dict:
+def story_of(what: str | None, topic: str | None, lang: str, claude=words) -> dict:
     if topic:
         s = answer_json(lambda p: (claude(p), "claude"), FIND.format(topic=topic, lang=lang))[0]
     elif what and Path(what).is_file():
@@ -198,7 +210,7 @@ def named(res: dict) -> str:
 
 
 class Film:
-    def __init__(self, ep: Path, story: dict, primary=None, claude=director._claude_only, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None):
+    def __init__(self, ep: Path, story: dict, primary=None, claude=words, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None):
         self.ep, self.story, self.claude, self.free, self.pictures, self.run = Path(ep), story, claude, free, pictures, run
         self.do, self.primary, self.judges = {**DO, **(do or {})}, primary or director.first("maker"), judges or {}
         self.lang = story["lang"]
