@@ -1,0 +1,58 @@
+{
+ "id": "ward_tray",
+ "stage": "rough",
+ "module_sha": "ddb7e21266c80ad3",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ddb7e21266c80ad3+0fb2f75a49e0b268+rough",
+  "sight": "3090",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door. The parts that work all move as the facts say. The kidney dish lifts straight off the tray (t06.11 to t07.22). The syringe plunger draws out of the barrel (t02.78 to t05.00). The forceps arm swings open about its screw joint (t03.89, t05.00). The bottle cap lifts straight up off the iodine bottle (t08.33, t09.44). Nothing slides sideways, shrinks or vanishes. The caps only lift, and the packet says that is intended.",
+   "2": "Inside the dish there are three cotton-wool balls with fuzzy fibres. The bottle neck has moulded screw threads, a lip and a dark mouth. The syringe barrel is clear glass with printed graduations. The plunger rod and its stopper sit inside the barrel, and the thumb pad is on the outside. These are separate shapes at different depths. Nothing is an empty shell or a black hole.",
+   "3": "I found no hole, torn face or part passing through another. The syringe barrel is see-through glass with clean edges, and the plunger shows through it, which is right for the real type. The lifted dish and caps hover with a clear gap because they are mid-motion. One small dark fragment sits just beyond the forceps jaw tips, at about (303,578) in t00.56 and (390,750) in t05.00. It is probably a ratchet or tip tooth. It is too small to read on a phone, so it is a note.",
+   "4": "Yes. The dish interior, syringe, forceps and bottles are lit by sun and in focus. The bottle neck and threads are clearly visible with the cap lifted (t08.33, t09.44). The syringe barrel is very faint where it is clear glass, but the graduations, flange and plunger still carry it.",
+   "5": "None looks wrong. The dish lifts clear of the tray. The plunger slides along the barrel axis. The forceps open about the screw joint and the arm swings through a believable angle (rest and moved cells in motion_pairs). The cap lifts straight up off the threaded neck. All of these match the real objects.",
+   "6": "No hole, no see-through solid wall, no flat picture standing in for a part, and no part passing through another. The labels are whole and wrap the bottles, so they are cut at the edges only by the viewing angle. The only see-through part is the glass barrel, which is correct.",
+   "7": "I can't answer this. side_by_side.jpg was not in the file list, so I did not see it. The model looks well made on its own: bevelled rim on the dish, threaded necks, a ringed forceps handle, wrapped labels, and a metal tray with a recess. It is more photoreal than the stylised look_pack frames, which is taste only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t00.56, t05.00",
+    "what": "A tiny dark fragment sits just past the forceps jaw tips and looks detached. It is probably the ratchet or tip tooth.",
+    "fix": "Optional: check that it is attached to the arm, or remove it."
+   },
+   {
+    "severity": "note",
+    "time": "t08.33, t09.44",
+    "what": "The two bottle caps differ: the iodine cap is black and the gentian violet cap is white. Neither colour is sourced.",
+    "fix": "None needed. Set the colours deliberately if you want them to match."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The render is more photoreal than the look_pack frames, which are toon figures on 3D sets. For a prop this is fine.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ]
+}

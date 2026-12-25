@@ -1,0 +1,22 @@
+{
+ "id": "ward_tray",
+ "stage": "rough",
+ "module_sha": "ddb7e21266c80ad3",
+ "film_sha": "0fb2f75a49e0b268",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

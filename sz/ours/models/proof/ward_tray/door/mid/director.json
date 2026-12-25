@@ -1,0 +1,66 @@
+{
+ "id": "ward_tray",
+ "stage": "mid",
+ "module_sha": "ddb7e21266c80ad3",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ddb7e21266c80ad3+0fb2f75a49e0b268+mid",
+  "sight": "6820",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing here is a door, and no hand is expected. Four parts move, and each moves the way its real part does. The kidney dish lifts straight off the tray with its cotton (6.25 s pair). The syringe plunger slides out of the clear barrel, with the blue piston inside the barrel and the rod and thumb-pad outside (2.25 s). The forceps arm swings open about the screw joint and the finger ring swings with it (4.25 s). Both bottle caps rise straight up off their necks (8.05 s, and the second bottle at about 19-20 s in strip2). Nothing slides sideways, shrinks or vanishes.",
+   "2": "The bottle necks open to moulded glass threads and an amber glass interior. The syringe barrel is clear with a graduated scale and a blue piston inside. The kidney dish is a real shallow dish holding three cotton balls with loose fibres. The forceps show a screw head and ratchet lugs. The inside of the bottle neck is dark amber, so it reads as glass and not as a black hole. There is no liquid level, but the facts list does not name one.",
+   "3": "I found no hole, torn face or part passing through another, shut or moving. The syringe barrel flange is a see-through ring, which is correct for clear plastic or glass. The tray floor is a closed face. The open bottle necks are real openings with a visible rim and threads. The cap hovers about 2 cm above the neck at the end of its lift, which is the stated motion ('only the lift is shown') and not a fault.",
+   "4": "Yes. Every moving part is large in frame, lit and in focus in the stills. The sun stripes fall on the table and not on the parts. The tray has a few bright specular streaks and the forceps are thin, but both stay readable.",
+   "5": "All four pairs are right for the type. The dish lifts clear of the tray floor. The plunger is pulled out along the barrel axis. The forceps open on the screw, and both arms pivot together with tips apart and rings spread. The caps lift straight up and stay coaxial with the necks. None of them is a hinged part that slides.",
+   "6": "I found no hole, flat picture standing in for a part, or floating part. The lifted dish and the lifted caps are the stated lift motion. Each bottle sits on the tray floor with its own contact and label (t08.33 and t09.44). The only gap is the raised cap, which the stated motion explains.",
+   "7": "I cannot answer this. side_by_side.jpg is not in the packet's image list, so I did not see it and will not judge it. In the images I did see, the shapes, bevelled rims, cotton, glass labels and caps look well made. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.56-9.44 s",
+    "what": "The syringe barrel flange is a faintly orange-tinted see-through ring. It reads fine as clear plastic.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "7.22 s",
+    "what": "The iodine bottle sits at the tray edge in front of the blue rim. Its contact shadow is faint, so it reads slightly light on the tray. It is grounded in 8.33 s and 9.44 s.",
+    "fix": "Optional: a stronger contact shadow."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The look is a 3D render with metal and glass, close to the film_02 look (train, sand). It has no cartoon outline, which fits a prop. The brief sizes and the labels are assumed [A], so they are not sourced.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "side_by_side.jpg was not provided, so question 7 is unanswered.",
+    "fix": "Re-send the file if the comparison is needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ]
+}

@@ -1,3 +1,5 @@
 {"key": "f924f4ee23ed4f6044b9", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Blown-out glare on the glass in the door-open test film", "where": "t02.89 and t03.33 of the ward_tea door/rough orbit", "fix": "Re-aim the camera or sun, or lower the bloom, so the highlight does not clip. Re-render and check that all the sampled stills show the glass and tea clearly."}, {"kind": "judge:blocking", "what": "A white glare blob and bloom blow out the tea surface and the upper glass. The glass, flutes and foam disappear, and a viewer reads it as a render fault. This is mistake SZ43 (glare blob).", "where": "t02.89, t03.33", "fix": "In the proof/demo stage, move the camera or sun off the specular line to the liquid and glass, or lower the bloom and exposure on that orbit segment. The glass must stay readable at every sampled time."}]}
 {"key": "bc52b79953068855771a", "verdict": "pass", "fixes": []}
 {"key": "e36ea320b7a2b9d7a7b0", "verdict": "pass", "fixes": []}
+{"key": "579eb389f6a61cda9bb0", "verdict": "pass", "fixes": []}
+{"key": "5ec0e46a6e92c8a81387", "verdict": "pass", "fixes": []}
