@@ -160,7 +160,7 @@ ARC = RR * math.pi / 2
 
 def sheet(u, v):
     z = Z0 + (Z1 - Z0) * v
-    drop = .062 + .006 * math.sin(z * 4.1 + 1) + .003 * math.sin(z * 9)
+    drop = .060 + .007 * math.sin(z * 3.1 + 1 + (0 if u > .5 else 2.3)) + .005 * math.sin(z * 7.7 + (1.3 if u > .5 else 4.0)) + .0025 * math.sin(z * 17.3 + (0 if u > .5 else 2.2))
     A = FLAT + ARC + drop
     a = (2 * u - 1) * A
     s, q = math.copysign(1, a), abs(a)
@@ -178,10 +178,10 @@ def sheet(u, v):
         return (s * (FLAT + RR * math.sin(t)), TOP - RR * (1 - math.cos(t)) + max(0, crease) * .3 * math.cos(t), z)
     t = q - FLAT - ARC
     f = min(1, t / drop)
-    wave = math.sin(z * 23 + 2.0 * math.sin(z * 6.5) + (0 if s > 0 else 2)) * .5 + .5
+    wave = (math.sin(z * 19 + 3.1 * math.sin(z * 4.7 + 1.9 * s) + 1.4 * math.sin(z * 11.3 + s)) * .5 + .5) * (.25 + .75 * (math.sin(z * 5.3 + 2 * s) * .5 + .5) ** 1.5)   # folds of unequal depth and spacing
     fine = math.sin(z * 67 + 1.7 * math.sin(z * 19) + s) * .5 + .5
-    x = HW + .003 * min(1, t / .05) + (.017 * wave ** 1.3 + .0008 * fine) * f ** 1.1
-    return (s * x, TOP - RR - t - .003 * wave * f, z)
+    x = HW + .003 * min(1, t / .05) + (.018 * wave ** 1.2 + .0008 * fine) * f ** 1.1
+    return (s * x, TOP - RR - t - .005 * wave * f, z)
 
 
 with S.part(name="sheet", longest=9):
@@ -227,7 +227,7 @@ with S.part(name="pillow seam", longest=9):
 BZ0, BZ1 = .50, .875
 prof = []
 for k_, y in enumerate((.645, .668, .691)):
-    zs = np.linspace(BZ0 + .008 * k_, BZ1 - .006 * k_, 26)
+    zs = np.linspace(BZ0 + .008 * k_, BZ1 - .006 * k_, 18)
     zs = zs if k_ % 2 == 0 else zs[::-1]
     prof += [(float(z), y) for z in zs]
     if k_ < 2:
@@ -245,11 +245,11 @@ def blanket(u, v):
     x = (u - .5) * .70
     e = min(1, min(u, 1 - u) / .06)
     sag = .007 * (1 - math.sin(min(1, e) * math.pi / 2))
-    return (x + .009 * noise(z, y * 9), y - sag + .0050 * noise(x, z * 1.6) + .004 * math.exp(-((x - .08 - .6 * (z - .68)) / .03) ** 2), z + .014 * math.sin(x * 9 + y * 60) * e)
+    return (x + .0035 * math.sin(z * 9 + y * 40), y - sag + .0022 * math.sin(x * 11 + 1) * math.sin(z * 13) + .004 * math.exp(-((x - .08 - .6 * (z - .68)) / .045) ** 2), z + .006 * math.sin(x * 9 + y * 60) * e)
 
 
 with S.part(name="blanket", longest=9):
-    P.surface(lambda u, v: blanket(u, 1 - v), 18, len(prof) - 1, .0165, "", "blanket", uv=lambda u, v: (u, ln[min(len(ln) - 1, int(round((1 - v) * (len(ln) - 1))))] / ln[-1]))
+    P.surface(lambda u, v: blanket(u, 1 - v), 30, len(prof) - 1, .0165, "", "blanket", uv=lambda u, v: (u, ln[min(len(ln) - 1, int(round((1 - v) * (len(ln) - 1))))] / ln[-1]))
 
 # ── the chart board on the foot rail ──
 CB = S.node("chart board", (0, .72, 1.0), alone=True)

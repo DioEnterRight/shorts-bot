@@ -31,3 +31,8 @@ Silhouette: two bent-tube end frames with bars, the raised back, the thin side r
 
 ## Still weak
 The side drape of the sheet is smooth with a regular wavy hem, not heavy cloth. The side-rail macro is plain tube. The blanket's folds are flat. Under the raised back the lift link and screw show as simple bars.
+
+## Last round (the lead's list)
+- The lift screw, nut and link are listed with the crank (linked), not as fixed. One travel: 6 turns, the nut runs 14 cm towards the head, the link tilts 50 degrees, the back rest rises 65 degrees.
+- Blanket edge: the fine noise on the fold is taken out. Sheet hem: folds of unequal depth and spacing.
+- Chart: Poppins ExtraBold carried in props/ward_font.js (OFL), the same letters on the runner and the PC.

@@ -19,6 +19,7 @@
  "needs": [
   "sz/ours/lib/hi/props/ward_bed_mesh.js",
   "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/hi/props/ward_font.js",
   "sz/ours/lib/meshpack.js",
   "sz/ours/lib/aged.js",
   "sz/ours/lib/stage.js (demo only)"
@@ -33,7 +34,7 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_bed/",
  "glb": null,
- "triangles": 75196,
+ "triangles": 76732,
  "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
  "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes."
 }
