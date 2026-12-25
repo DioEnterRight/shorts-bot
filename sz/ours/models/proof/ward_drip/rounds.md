@@ -19,3 +19,6 @@ procedural modeling (sz/ours/blender/ward_drip.py; bottle, saline and line in th
 
 ## Still weak
 The clamp close up is plain; the pole is one dull tone; the drop and chamber are small.
+
+## Last round (the lead's list)
+- Label: Poppins ExtraBold carried in props/ward_font.js (OFL), the same letters on the runner and the PC.

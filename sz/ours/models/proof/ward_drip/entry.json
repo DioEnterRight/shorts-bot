@@ -19,6 +19,7 @@
  "needs": [
   "sz/ours/lib/hi/props/ward_drip_mesh.js",
   "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/hi/props/ward_font.js",
   "sz/ours/lib/meshpack.js",
   "sz/ours/lib/aged.js",
   "sz/ours/lib/stage.js (demo only)"

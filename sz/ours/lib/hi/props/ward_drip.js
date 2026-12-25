@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { unpack } from '../lib/meshpack.js';
 import * as MESH from './ward_drip_mesh.js';
+import { PRINT, printReady } from './ward_font.js';
 import { kit, own, painted, measure } from './ward_kit.js';
 
 export const DIM = { RISE: .30, BX: .082 };
@@ -15,15 +16,15 @@ const INNER = [[1.374, .010], [1.386, .013], [1.404, .030], [1.418, .0345], [1.5
 
 const label = () => painted(1024, 512, (c, w, h) => {
   c.fillStyle = '#eef0ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#1d5c8e'; c.fillRect(0, 0, w, 78); c.fillRect(0, h - 26, w, 26);
-  const T = (t, x, y, size, col = '#17222c', weight = 700) => { c.fillStyle = col; c.font = `${weight} ${size}px Arial, sans-serif`; c.textAlign = 'center'; c.fillText(t, x, y); };
+  const T = (t, x, y, size, col = '#17222c', max = 520) => { c.fillStyle = col; c.font = `800 ${size}px ${PRINT}`; c.textAlign = 'center'; c.fillText(t, x, y, max); };
   // upside down on the shelf, right way up on the hook
   T('NORMAL SALINE', w * .5, 56, 50, '#ffffff'); T('Sodium Chloride Injection I.P.', w * .5, 140, 36); T('0.9 % w/v', w * .5, 222, 68, '#1d5c8e'); T('500 ml', w * .5, 296, 48);
-  T('Sterile and pyrogen free', w * .5, 356, 28, '#17222c', 500); T('GOVT. SUPPLY  NOT FOR SALE', w * .5, 412, 30, '#9a2b22');
-  for (let i = 0; i <= 20; i++) { const y = 100 + i * 18; c.fillStyle = '#17222c'; c.fillRect(30, y, i % 5 ? 26 : 46, 3); if (!(i % 5)) { c.font = '600 24px Arial'; c.textAlign = 'left'; c.fillText(String(500 - i * 25), 84, y + 8); } }
+  T('Sterile and pyrogen free', w * .5, 356, 26); T('GOVT. SUPPLY  NOT FOR SALE', w * .5, 412, 30, '#9a2b22');
+  for (let i = 0; i <= 20; i++) { const y = 100 + i * 18; c.fillStyle = '#17222c'; c.fillRect(30, y, i % 5 ? 26 : 46, 3); if (!(i % 5)) { c.font = `800 22px ${PRINT}`; c.textAlign = 'left'; c.fillText(String(500 - i * 25), 84, y + 8); } }
 });
 
 export async function build(ctx, { scale = 1, level = .82, parent = null } = {}) {
-  const S = await kit(ctx);
+  const [S] = await Promise.all([kit(ctx), printReady()]);
   const group = new THREE.Group(); group.name = 'ward drip'; const inner = new THREE.Group(); inner.name = 'ward drip'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.85, .9, .7, 1] } });
   const nylon = new THREE.MeshPhysicalMaterial({ color: '#dcd9cc', roughness: .38, clearcoat: .3 }), blue = new THREE.MeshPhysicalMaterial({ color: '#2a5fa8', roughness: .35, clearcoat: .4 });
