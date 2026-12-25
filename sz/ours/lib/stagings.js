@@ -185,7 +185,7 @@ async function alone(ctx, W, P, sc) {
   const E = expr([[0, 'calm'], [1.9, 'think'], [3.3, 'worry'], [4.2, 'surprise'], [5.0, 'think'], [5.3, 'surprise'], [5.7, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
   let grip = null;
   return {
-    beats: BEATS, centre: [1.2, -.12], wide: 1.04, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.26, -.1, seg(u, .4, 3.6)) }), holds: () => 0,
+    beats: BEATS, centre: [1.2, -.12], wide: 1.04, follow: u => ({ y: lerp(.24, .03, seg(u, .7, 2.6)), z: lerp(.26, -.1, seg(u, .4, 3.6)) }), holds: () => 0,
     update(u, t) {
       const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, 2.7, 3.1)) * (1 - ss(seg(u, 3.3, 4.0)));
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.dish.rotation.y = .5 * Math.sin(t * .8); M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
