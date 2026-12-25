@@ -1663,6 +1663,12 @@
       "video_id": "Hl2zxToHCpo",
       "local_id": "20261225-032430-en-sears-money-back-guarantee",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-25T04:43:02+00:00",
+      "video_id": "FpviESiWcIU",
+      "local_id": "20261225-054201-en-three-tricks-that-keep-money",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2713,6 +2719,10 @@
     {
       "ts": "2026-12-25T02:07:15+00:00",
       "local_id": "20261225-032430-en-sears-money-back-guarantee"
+    },
+    {
+      "ts": "2026-12-25T04:43:02+00:00",
+      "local_id": "20261225-054201-en-three-tricks-that-keep-money"
     }
   ],
   "attempts": [
@@ -4025,6 +4035,11 @@
       "ts": "2026-12-25T02:07:15+00:00",
       "local_id": "20261225-032430-en-sears-money-back-guarantee",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-25T04:43:02+00:00",
+      "local_id": "20261225-054201-en-three-tricks-that-keep-money",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4319,5 +4334,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T04:30:52+00:00"
+  "last_reconcile": "2026-12-25T04:43:02+00:00"
 }
