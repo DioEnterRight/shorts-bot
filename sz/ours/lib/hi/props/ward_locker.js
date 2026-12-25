@@ -63,7 +63,7 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   opens.push({ name: 'cupboard door', part: 'cupboard door', kind: 'hinge', motion: 'swing', source: 'A', limits: { deg: [0, DIM.DOOR] }, axis: [0, -1, 0], set: k => set({ open: { 'cupboard door': k } }),
     outline: [[-.182, .150, .204], [.182, .150, .204], [.182, .590, .204], [-.182, .590, .204]].map(V), eye: V([.02, .56, .86]), inside: ['cupboard walls', 'cupboard floor', 'middle shelf', 'upper floor', 'syrup bottles', 'carton 1', 'carton 2', 'carton 3', 'carton 5', 'carton 7', 'strips on the shelf'] });
   opens.push({ name: 'locker drawer', part: 'locker drawer', kind: 'slide', motion: 'slide', source: 'A', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], set: k => set({ open: { 'locker drawer': k } }),
-    outline: [[-.182, .625, .204], [.182, .625, .204], [.182, .738, .204], [-.182, .738, .204]].map(V), eye: V([0, .90, .62]), inside: ['drawer box', 'strips', 'thermometer', 'bandage roll', 'ointment tin', 'upper floor', 'cupboard walls', 'locker top'] });
+    outline: [[-.1813, .6253, .204], [.1821, .6253, .204], [.1821, .7378, .204], [-.1813, .7378, .204]].map(V), eye: V([.0031, .90, .62]), inside: ['drawer box', 'strips', 'thermometer', 'bandage roll', 'ointment tin', 'upper floor', 'cupboard walls', 'locker top'] });
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, opens, sections: [], grips: [], fixed: { hinges: 'pin hinges screwed to the frame' }, drawn: { 'printed label': 'print on cartons, bottles and the number plate' }, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),

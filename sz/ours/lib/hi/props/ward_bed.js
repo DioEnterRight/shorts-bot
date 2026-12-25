@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { unpack } from '../lib/meshpack.js';
 import * as MESH from './ward_bed_mesh.js';
+import { PRINT, printReady } from './ward_font.js';
 import * as Lt from '../kit/letter.js';
 import { RAD, clamp, kit, own, painted, weave, chipped, measure } from './ward_kit.js';
 
@@ -51,13 +52,13 @@ function bender(meshes) {
 
 const chartPaper = () => painted(512, 672, (c, w, h, R) => {
   c.fillStyle = '#e6dfc8'; c.fillRect(0, 0, w, h); weave(c, w, h, R, { a: .025, stains: 14 });
-  const ink = '#2b3550', T = (t, x, y, size, weight = 600) => { c.fillStyle = ink; c.font = `${weight} ${size}px Georgia, serif`; c.textAlign = 'center'; c.fillText(t, x, y); };
-  T('GOVERNMENT HOSPITAL', w / 2, 58, 34); T('TEMPERATURE CHART', w / 2, 100, 30); c.textAlign = 'left';
-  c.font = '500 24px Georgia, serif'; c.fillText('Name ....................   Bed No. 7', 40, 150); c.fillText('Ward ......   Date ....................', 40, 188);
+  const ink = '#2b3550', T = (t, x, y, size, max = w - 60) => { c.fillStyle = ink; c.font = `800 ${size}px ${PRINT}`; c.textAlign = 'center'; c.fillText(t, x, y, max); };
+  T('GOVERNMENT HOSPITAL', w / 2, 58, 33); T('TEMPERATURE CHART', w / 2, 100, 27); c.textAlign = 'left';
+  c.font = `800 20px ${PRINT}`; c.fillText('Name ....................   Bed No. 7', 40, 150, w - 80); c.fillText('Ward ......   Date ....................', 40, 188, w - 80);
   c.strokeStyle = 'rgba(160,60,60,.55)'; c.lineWidth = 1.5; const x0 = 62, x1 = w - 36, y0 = 218, y1 = h - 120;
   for (let i = 0; i <= 14; i++) { const x = x0 + (x1 - x0) * i / 14; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }
   for (let j = 0; j <= 16; j++) { const y = y0 + (y1 - y0) * j / 16; c.lineWidth = j % 4 ? 1 : 2.5; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); }
-  for (let j = 0; j <= 4; j++) T(String(104 - j * 2), 36, y0 + (y1 - y0) * j / 4 + 7, 19, 500);
+  for (let j = 0; j <= 4; j++) T(String(104 - j * 2), 36, y0 + (y1 - y0) * j / 4 + 7, 16);
   c.strokeStyle = '#1d2a6b'; c.lineWidth = 3.5; c.beginPath(); const temps = [.22, .30, .18, .40, .46, .38, .55, .52, .66, .70];
   temps.forEach((q, i) => { const x = x0 + (x1 - x0) * (i + .5) / 14, y = y0 + (y1 - y0) * q; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.stroke();
   temps.forEach((q, i) => { c.beginPath(); c.arc(x0 + (x1 - x0) * (i + .5) / 14, y0 + (y1 - y0) * q, 5, 0, 7); c.fillStyle = '#1d2a6b'; c.fill(); });
@@ -65,7 +66,7 @@ const chartPaper = () => painted(512, 672, (c, w, h, R) => {
 });
 
 export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
-  const S = await kit(ctx);
+  const [S] = await Promise.all([kit(ctx), printReady()]);
   const group = new THREE.Group(); group.name = 'ward bed'; const inner = new THREE.Group(); inner.name = 'ward bed'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   // cream-white enamel, chipped to the dark iron at its shoulders
   const enamel = own(S.paint('#ebe5cf', { wear: .5, gloss: .72 }), { age: { uAgK: [.8, .85, .7, 1] } });
@@ -111,13 +112,14 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
     if (p.open) { if ('crank' in p.open) delete st.open['back rest']; if ('back rest' in p.open) delete st.open.crank; Object.assign(st.open, p.open); } pose(); return api; };
   const add = o => opens.push({ source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
   add({ name: 'back rest', part: 'back rest', kind: 'turn', at: 'end', motion: 'lever', limits: { deg: [0, DIM.BACK] }, axis: [1, 0, 0], linked: ['crank'] });
-  add({ name: 'crank', part: 'crank', kind: 'turn', at: 'end', motion: 'wheel', limits: { deg: [0, DIM.TURNS * 360] }, axis: [0, 0, 1], linked: ['back rest'] });
+  add({ name: 'crank', part: 'crank', kind: 'turn', at: 'end', motion: 'wheel', limits: { deg: [0, DIM.TURNS * 360] }, axis: [0, 0, 1], linked: ['back rest', 'lift screw', 'lift nut', 'lift link'],
+    facts: 'one travel: the screw turns with the crank (6 turns), the nut runs 14 cm towards the head, the link tilts 50 degrees, the back rest rises 65 degrees' });
   add({ name: 'chart board', part: 'chart board', kind: 'turn', at: 'end', motion: 'lever', limits: { deg: [0, 35] }, axis: [-1, 0, 0] });
   add({ name: 'castors', part: 'castor wheel 1', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [1, 0, 0], linked: wheels.slice(1) });
 
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
-  const fixed = { 'lift screw': 'turned by the crank', 'lift nut': 'runs on the screw as the crank turns', 'lift link': 'follows the nut and the back rest' };
+  const fixed = {};
   const drawn = { 'chart paper': 'a printed paper chart' };
   const api = { group, set, opens, fixed, drawn, sections: [], grips: [], plain: 'one thing of the hospital ward: no rooms',
     dims: measure(group), anchors: { crank: v(0, SCREW.y - .116, 1.11), chart: v(0, .524, 1.03), pillow: v(0, .70, -.70), seat: v(.45, .62, .15), mattress: v(0, .62, .2), foot: v(0, .93, 1.0), railL: v(-.478, .477, .15), railR: v(.478, .477, .15), footRail: v(0, .949, 1.0) },
