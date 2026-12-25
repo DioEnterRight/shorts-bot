@@ -1,5 +1,5 @@
 {
- "head": "cb6c4e5a6af8492ce63651dd973d52ab6992fa99",
+ "head": "d78675b409aeeceec2da46c5fa96a5dbc9cb9f48",
  "parity": {
   "models": {
    "en": 56,
@@ -16,8 +16,8 @@
   "cast": {
    "en": 72,
    "en_ready": 72,
-   "hi": 65,
-   "gap": 7
+   "hi": 73,
+   "gap": -1
   },
   "places": {
    "en": 40,
@@ -32,9 +32,7 @@
    "gap": 38
   }
  },
- "blocked": [
-  "rewrite rule no longer fits: sz/ours/tools/cast_lib.py has no `OURS / \"props\"`"
- ],
+ "blocked": [],
  "moves": [
   {
    "from": "sz/ours/cast/cast_in.js",
@@ -143,6 +141,30 @@
   {
    "from": "sz/ours/cast/in_uncle.js",
    "to": "sz/ours/lib/hi/cast/in_uncle.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_boy.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_boy.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_elder.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_elder.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_hero.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_hero.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_nurse.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_nurse.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_patient.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_patient.js"
+  },
+  {
+   "from": "sz/ours/cast/in_ward_patient2.js",
+   "to": "sz/ours/lib/hi/cast/in_ward_patient2.js"
   },
   {
    "from": "sz/ours/cast/proof/auto_driver/director_final.json",
@@ -2773,6 +2795,414 @@
    "to": "sz/ours/lib/hi/cast/proof/uncle/rounds.md"
   },
   {
+   "from": "sz/ours/cast/proof/ward_elder/director_final.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/director_final.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/director_mid.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/director_mid.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/director_rough.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/director_rough.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/final_phone.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/final_phone.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/final_scene.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/final_scene.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/final_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/final_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g00_t1.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g00_t1.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g01_t1.60.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g01_t1.60.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g02_t2.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g02_t2.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g03_t3.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g03_t3.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g04_t3.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g04_t3.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/grips/g05_t3.90.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/grips/g05_t3.90.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/hand_measure.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/hand_measure.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/mid_strip.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/mid_strip.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/rough_faces.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/rough_faces.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/rough_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/rough_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/rough_views.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/rough_views.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/rough_walk.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/rough_walk.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_elder/rounds.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_elder/rounds.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/director_final.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/director_final.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/director_mid.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/director_mid.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/director_rough.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/director_rough.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/final_phone.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/final_phone.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/final_scene.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/final_scene.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/final_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/final_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g00_t1.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g00_t1.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g01_t1.60.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g01_t1.60.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g02_t2.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g02_t2.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g03_t2.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g03_t2.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g04_t3.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g04_t3.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/grips/g05_t3.90.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/grips/g05_t3.90.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/hand_measure.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/hand_measure.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/mid_strip.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/mid_strip.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/rough_faces.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/rough_faces.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/rough_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/rough_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/rough_views.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/rough_views.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/rough_walk.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/rough_walk.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_hero/rounds.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_hero/rounds.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/director_final.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/director_final.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/director_mid.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/director_mid.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/director_rough.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/director_rough.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/final_phone.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/final_phone.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/final_scene.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/final_scene.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/final_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/final_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g00_t1.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g00_t1.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g01_t1.60.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g01_t1.60.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g02_t2.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g02_t2.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g03_t3.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g03_t3.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g04_t3.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g04_t3.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/grips/g05_t3.90.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/grips/g05_t3.90.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/hand_measure.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/hand_measure.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/mid_strip.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/mid_strip.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/rough_faces.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/rough_faces.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/rough_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/rough_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/rough_views.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/rough_views.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/rough_walk.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/rough_walk.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_nurse/rounds.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_nurse/rounds.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/director_final.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/director_final.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/director_mid.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/director_mid.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/director_rough.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/director_rough.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/final_phone.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/final_phone.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/final_scene.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/final_scene.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/final_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/final_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g00_t1.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g00_t1.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g01_t1.60.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g01_t1.60.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g02_t2.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g02_t2.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g03_t2.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g03_t2.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g04_t3.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g04_t3.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/grips/g05_t3.90.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/grips/g05_t3.90.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/hand_measure.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/hand_measure.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/mid_strip.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/mid_strip.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/rough_faces.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/rough_faces.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/rough_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/rough_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/rough_views.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/rough_views.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/rough_walk.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/rough_walk.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient/rounds.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient/rounds.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/director_final.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/director_final.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/director_mid.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/director_mid.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/director_rough.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/director_rough.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/final_phone.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/final_phone.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/final_scene.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/final_scene.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/final_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/final_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g00_t1.10.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g00_t1.10.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g01_t1.60.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g01_t1.60.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g02_t2.00.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g02_t2.00.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g03_t2.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g03_t2.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g04_t3.80.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g04_t3.80.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/grips/g05_t3.90.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/grips/g05_t3.90.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/hand_measure.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/hand_measure.json"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/mid_strip.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/mid_strip.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/rough_faces.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/rough_faces.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/rough_side_by_side.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/rough_side_by_side.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/rough_views.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/rough_views.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/rough_walk.jpg",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/rough_walk.jpg"
+  },
+  {
+   "from": "sz/ours/cast/proof/ward_patient2/rounds.json",
+   "to": "sz/ours/lib/hi/cast/proof/ward_patient2/rounds.json"
+  },
+  {
+   "from": "sz/ours/cast/ward_hands.js",
+   "to": "sz/ours/lib/hi/cast/ward_hands.js"
+  },
+  {
+   "from": "sz/ours/cast/ward_kit.js",
+   "to": "sz/ours/lib/hi/cast/ward_kit.js"
+  },
+  {
    "from": "sz/ours/props/barber_comb.js",
    "to": "sz/ours/lib/hi/props/barber_comb.js"
   },
@@ -2849,8 +3279,20 @@
    "to": "sz/ours/lib/hi/props/in_tiffin.js"
   },
   {
+   "from": "sz/ours/props/juice_glass.js",
+   "to": "sz/ours/lib/hi/props/juice_glass.js"
+  },
+  {
    "from": "sz/ours/props/key_ring.js",
    "to": "sz/ours/lib/hi/props/key_ring.js"
+  },
+  {
+   "from": "sz/ours/props/laundry_tag.js",
+   "to": "sz/ours/lib/hi/props/laundry_tag.js"
+  },
+  {
+   "from": "sz/ours/props/macro_hand.js",
+   "to": "sz/ours/lib/hi/props/macro_hand.js"
   },
   {
    "from": "sz/ours/props/mail_van.js",
@@ -2920,32 +3362,38 @@
   },
   {
    "file": "sz/ours/CHARACTER_STANDARD.md",
-   "line": 106,
+   "line": 111,
    "text": "| `sz/ours/props/key_ring.js` | `key_ring` (a bunch of keys) |",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/CHARACTER_STANDARD.md",
-   "line": 107,
+   "line": 112,
    "text": "| `sz/ours/props/in_hats.js`, one small file per hat | `topi_cap`, `himachali_cap`, `farmer_hat` (the hats of `topi`, `h",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/CHARACTER_STANDARD.md",
-   "line": 108,
+   "line": 113,
    "text": "| `sz/ours/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/CHARACTER_STANDARD.md",
-   "line": 109,
+   "line": 114,
    "text": "| `sz/ours/props/barber_scissors.js`, `samosa_tongs.js`, `note_fold.js`, `shop_slate.js` | what the four bazaar people h",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/CHARACTER_STANDARD.md",
-   "line": 110,
+   "line": 115,
    "text": "| `sz/ours/props/barber_comb.js`, `steel_tongs.js`, `samosa.js`, `samosa_plate.js`, `play_note.js`, `chalk_stick.js`, `t",
+   "how": "rewrite"
+  },
+  {
+   "file": "sz/ours/CHARACTER_STANDARD.md",
+   "line": 117,
+   "text": "| `sz/ours/props/macro_hand.js`, `laundry_tag.js`, `juice_glass.js` | a whole hand for close shots, the pink tag 7, a he",
    "how": "rewrite"
   },
   {
@@ -3102,6 +3550,42 @@
    "file": "sz/ours/cast/cast_in.js",
    "line": 28,
    "text": "import { SABZI_DIDI } from './in_sabzi_didi.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 29,
+   "text": "import { WARD_HERO } from './in_ward_hero.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 30,
+   "text": "import { WARD_ELDER } from './in_ward_elder.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 31,
+   "text": "import { WARD_PATIENT } from './in_ward_patient.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 32,
+   "text": "import { WARD_PATIENT2 } from './in_ward_patient2.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 33,
+   "text": "import { WARD_BOY } from './in_ward_boy.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/cast_in.js",
+   "line": 34,
+   "text": "import { WARD_NURSE } from './in_ward_nurse.js';",
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },
   {
@@ -3264,6 +3748,126 @@
    "file": "sz/ours/cast/in_uncle.js",
    "line": 4,
    "text": "import { OUT, TONE, inTone, spectacles, tache, G_STOUT, egg, button, ribs, keyRing, pocketPen, area, clamp, lerp, blush ",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_boy.js",
+   "line": 4,
+   "text": "import { OUT, area, edge, patchPocket } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_boy.js",
+   "line": 5,
+   "text": "import { COLLEGIAN } from './in_collegian.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_boy.js",
+   "line": 6,
+   "text": "import { GAME } from './ward_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_elder.js",
+   "line": 4,
+   "text": "import { bags, spectacles, hash, OUT } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_elder.js",
+   "line": 5,
+   "text": "import { TOPI_BARE } from './in_topi.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_elder.js",
+   "line": 6,
+   "text": "import { pyjamas, GAME } from './ward_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_hero.js",
+   "line": 5,
+   "text": "import { OUT, BRASS, TONE, inTone, slipOns, tache, blush, egg, belt, button, checks, G_STOUT } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_hero.js",
+   "line": 6,
+   "text": "import { JUGAADU } from './in_jugaadu.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_hero.js",
+   "line": 7,
+   "text": "import { smallCoat, handPrint, LINEN, GAME } from './ward_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_nurse.js",
+   "line": 4,
+   "text": "import { OUT, GOLD, SILV, blob, PARTED_MID, ears, lowBun, nape, button, patchPocket, LWH } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_nurse.js",
+   "line": 5,
+   "text": "import { SAREE } from './in_saree.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_nurse.js",
+   "line": 6,
+   "text": "import { GAME } from './ward_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient.js",
+   "line": 1,
+   "text": "// cast/in_ward_patient.js (Cons & Coins): WARD PATIENT, a round neighbour from the next bed who watches the game [pack ",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient.js",
+   "line": 4,
+   "text": "import { OUT } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient.js",
+   "line": 5,
+   "text": "import { UNCLE } from './in_uncle.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient.js",
+   "line": 6,
+   "text": "import { pyjamas, GAME } from './ward_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient2.js",
+   "line": 1,
+   "text": "// cast/in_ward_patient2.js (Cons & Coins): WARD PATIENT TWO, the lean man from the bed by the door [pack FARMER_SWEATER",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient2.js",
+   "line": 4,
+   "text": "import { OUT, LWH } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient2.js",
+   "line": 5,
+   "text": "import { FARMER_BARE } from './in_farmer.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/in_ward_patient2.js",
+   "line": 6,
+   "text": "import { pyjamas, GAME } from './ward_kit.js';",
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },
   {
@@ -4755,6 +5359,228 @@
    "how": "protected: left as it is"
   },
   {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 4,
+   "text": "\"prop_module\": \"sz/ours/props/br_handlamp.js\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 12,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g00_t1.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 19,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g01_t1.60.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 26,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g02_t2.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 33,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g03_t3.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 40,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g04_t3.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_elder/grips.json",
+   "line": 47,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_elder/grips/g05_t3.90.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 4,
+   "text": "\"prop_module\": \"sz/ours/props/br_handlamp.js\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 12,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g00_t1.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 19,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g01_t1.60.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 26,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g02_t2.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 33,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g03_t2.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 40,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g04_t3.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_hero/grips.json",
+   "line": 47,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_hero/grips/g05_t3.90.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 4,
+   "text": "\"prop_module\": \"sz/ours/props/br_handlamp.js\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 12,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g00_t1.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 19,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g01_t1.60.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 26,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g02_t2.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 33,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g03_t3.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 40,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g04_t3.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_nurse/grips.json",
+   "line": 47,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_nurse/grips/g05_t3.90.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 4,
+   "text": "\"prop_module\": \"sz/ours/props/key_ring.js\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 12,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g00_t1.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 19,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g01_t1.60.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 26,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g02_t2.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 33,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g03_t2.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 40,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g04_t3.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient/grips.json",
+   "line": 47,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient/grips/g05_t3.90.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 4,
+   "text": "\"prop_module\": \"sz/ours/props/br_handlamp.js\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 12,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g00_t1.10.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 19,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g01_t1.60.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 26,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g02_t2.00.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 33,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g03_t2.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 40,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g04_t3.80.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/proof/ward_patient2/grips.json",
+   "line": 47,
+   "text": "\"file\": \"sz/ours/cast/proof/ward_patient2/grips/g05_t3.90.jpg\",",
+   "how": "protected: left as it is"
+  },
+  {
+   "file": "sz/ours/cast/ward_hands.js",
+   "line": 1,
+   "text": "// cast/ward_hands.js (Cons & Coins): the hands of a carrom game on the pack's rig. Every function returns one hand targ",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/cast/ward_kit.js",
+   "line": 2,
+   "text": "import { OUT, TAU, SILV, SILVD, area, edge, button, patchPocket, pocketPen } from './in_kit.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
    "file": "sz/ours/models/INDEX.json",
    "line": 248,
    "text": "\"module\": \"sz/ours/props/mail_van.js\",",
@@ -5325,9 +6151,21 @@
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },
   {
+   "file": "sz/ours/props/juice_glass.js",
+   "line": 5,
+   "text": "import { loose } from './bazaar_bits.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
    "file": "sz/ours/props/key_ring.js",
    "line": 110,
    "text": "const R6 = await import('../cast/figure.js'), { CAST_IN, exOf } = await import('../cast/cast_in.js'), def = CAST_IN.topi",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/props/laundry_tag.js",
+   "line": 5,
+   "text": "import { loose } from './bazaar_bits.js';",
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },
   {
@@ -5469,6 +6307,42 @@
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },
   {
+   "file": "sz/ours/tests/carrom_fixture/film.js",
+   "line": 10,
+   "text": "import * as H from './cast/ward_hands.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/tests/carrom_fixture/film.js",
+   "line": 11,
+   "text": "import { CAST_IN, CAST_OPEN, exOf } from './cast/cast_in.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/tests/carrom_fixture/film.js",
+   "line": 12,
+   "text": "import { build as makeGlass } from './props/juice_glass.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/tests/carrom_fixture/film.js",
+   "line": 13,
+   "text": "import { build as makeTag, onCuff } from './props/laundry_tag.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/tests/carrom_fixture/film.js",
+   "line": 14,
+   "text": "import { WARD_HERO } from './cast/in_ward_hero.js';",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
+   "file": "sz/ours/tests/carrom_fixture/reach.mjs",
+   "line": 7,
+   "text": "const EP = path.resolve(process.argv[2]), im = f => import(pathToFileURL(path.join(EP, f)).href), T = await im('../../no",
+   "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
+  },
+  {
    "file": "sz/ours/tests/cast_fixture/film.js",
    "line": 3,
    "text": "//   ?prop=br_handlamp (default, the saved library lamp) | any module of sz/ours/props or cast/in_props.js key with its ",
@@ -5580,6 +6454,12 @@
    "file": "sz/ours/tools/cast_lib.py",
    "line": 31,
    "text": "CAST, PROOF = OURS / \"cast\", OURS / \"cast\" / \"proof\"",
+   "how": "rewrite"
+  },
+  {
+   "file": "sz/ours/tools/cast_lib.py",
+   "line": 202,
+   "text": "module = OURS / \"props\" / f\"{prop}.js\"",
    "how": "rewrite"
   },
   {
@@ -6887,6 +7767,39 @@
    "status": "ready"
   },
   {
+   "id": "ours-helper:juice_glass",
+   "name": "juice_glass",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/props/juice_glass.js",
+   "lang": "hi",
+   "why": "override: the juice of the ward patients in the carrom reel",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:laundry_tag",
+   "name": "laundry_tag",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/props/laundry_tag.js",
+   "lang": "hi",
+   "why": "override: tag on the Indian ward's clothes (carrom reel)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:macro_hand",
+   "name": "macro_hand",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/props/macro_hand.js",
+   "lang": "hi",
+   "why": "override: the close-up hand of the carrom game, only the carrom film loads it",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:cast_in",
    "name": "cast_in",
    "kind": "cast",
@@ -7180,6 +8093,94 @@
    "path": "sz/ours/cast/in_uncle.js",
    "lang": "hi",
    "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_boy",
+   "name": "in_ward_boy",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_boy.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_elder",
+   "name": "in_ward_elder",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_elder.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_hero",
+   "name": "in_ward_hero",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_hero.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_nurse",
+   "name": "in_ward_nurse",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_nurse.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_patient",
+   "name": "in_ward_patient",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_patient.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_patient2",
+   "name": "in_ward_patient2",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/in_ward_patient2.js",
+   "lang": "hi",
+   "why": "Indian cast (in_ / cast_in)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:ward_hands",
+   "name": "ward_hands",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/ward_hands.js",
+   "lang": "hi",
+   "why": "override: hands of the carrom game (Indian ward people)",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:ward_kit",
+   "name": "ward_kit",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/cast/ward_kit.js",
+   "lang": "hi",
+   "why": "override: shared parts of the Indian ward people",
    "uses": 0,
    "status": "ready"
   },
@@ -20751,7 +21752,7 @@
    "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
    "lang": "en",
    "why": "language en",
-   "uses": 3,
+   "uses": 4,
    "status": "ready"
   },
   {

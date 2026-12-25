@@ -1,20 +1,19 @@
 # Library split plan (written by `python sz/ours/tools/lib_split.py plan`; do not edit)
 
-Planned at cb6c4e5a; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
+Planned at d78675b4; `apply` plans again from the live tree. Helpers in sz/ours/lib/*.js are code, not items, and stay.
 sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit and SZ pack files are listed by reference, never moved.
 
 | kind | en (to match) | en ready | hi ready | gap |
 |---|---|---|---|---|
 | models | 56 | 26 | 0 | 56 |
 | props | 44 | 2 | 0 | 44 |
-| cast | 72 | 72 | 65 | 7 |
+| cast | 72 | 72 | 73 | -1 |
 | places | 40 | 30 | 0 | 40 |
 | terrain | 38 | 9 | 0 | 38 |
 
-## Blocks `apply`: 1
-- rewrite rule no longer fits: sz/ours/tools/cast_lib.py has no `OURS / "props"`
+## Blocks `apply`: 0
 
-## Moves (714 files)
+## Moves (825 files)
 - `sz/ours/cast/cast_in.js` -> `sz/ours/lib/hi/cast/cast_in.js`
 - `sz/ours/cast/cast_in_demo.js` -> `sz/ours/lib/hi/cast/cast_in_demo.js`
 - `sz/ours/cast/in_auto.js` -> `sz/ours/lib/hi/cast/in_auto.js`
@@ -42,6 +41,14 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 - `sz/ours/cast/in_sherwani.js` -> `sz/ours/lib/hi/cast/in_sherwani.js`
 - `sz/ours/cast/in_topi.js` -> `sz/ours/lib/hi/cast/in_topi.js`
 - `sz/ours/cast/in_uncle.js` -> `sz/ours/lib/hi/cast/in_uncle.js`
+- `sz/ours/cast/in_ward_boy.js` -> `sz/ours/lib/hi/cast/in_ward_boy.js`
+- `sz/ours/cast/in_ward_elder.js` -> `sz/ours/lib/hi/cast/in_ward_elder.js`
+- `sz/ours/cast/in_ward_hero.js` -> `sz/ours/lib/hi/cast/in_ward_hero.js`
+- `sz/ours/cast/in_ward_nurse.js` -> `sz/ours/lib/hi/cast/in_ward_nurse.js`
+- `sz/ours/cast/in_ward_patient.js` -> `sz/ours/lib/hi/cast/in_ward_patient.js`
+- `sz/ours/cast/in_ward_patient2.js` -> `sz/ours/lib/hi/cast/in_ward_patient2.js`
+- `sz/ours/cast/ward_hands.js` -> `sz/ours/lib/hi/cast/ward_hands.js`
+- `sz/ours/cast/ward_kit.js` -> `sz/ours/lib/hi/cast/ward_kit.js`
 - `sz/ours/props/barber_comb.js` -> `sz/ours/lib/hi/props/barber_comb.js`
 - `sz/ours/props/barber_scissors.js` -> `sz/ours/lib/hi/props/barber_scissors.js`
 - `sz/ours/props/bazaar_bits.js` -> `sz/ours/lib/hi/props/bazaar_bits.js`
@@ -61,7 +68,10 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 - `sz/ours/props/in_jhola.js` -> `sz/ours/lib/hi/props/in_jhola.js`
 - `sz/ours/props/in_kettle.js` -> `sz/ours/lib/hi/props/in_kettle.js`
 - `sz/ours/props/in_tiffin.js` -> `sz/ours/lib/hi/props/in_tiffin.js`
+- `sz/ours/props/juice_glass.js` -> `sz/ours/lib/hi/props/juice_glass.js`
 - `sz/ours/props/key_ring.js` -> `sz/ours/lib/hi/props/key_ring.js`
+- `sz/ours/props/laundry_tag.js` -> `sz/ours/lib/hi/props/laundry_tag.js`
+- `sz/ours/props/macro_hand.js` -> `sz/ours/lib/hi/props/macro_hand.js`
 - `sz/ours/props/mail_van.js` -> `sz/ours/lib/en/props/mail_van.js`
 - `sz/ours/props/note_fold.js` -> `sz/ours/lib/hi/props/note_fold.js`
 - `sz/ours/props/play_note.js` -> `sz/ours/lib/hi/props/play_note.js`
@@ -72,7 +82,7 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 - `sz/ours/props/steel_tongs.js` -> `sz/ours/lib/hi/props/steel_tongs.js`
 - `sz/ours/props/tape_ball.js` -> `sz/ours/lib/hi/props/tape_ball.js`
 - `sz/ours/props/topi_cap.js` -> `sz/ours/lib/hi/props/topi_cap.js`
-- plus 657 cast proof files, same rule
+- plus 757 cast proof files, same rule
 
 ## References
 
@@ -81,7 +91,7 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | .claude/skills/animated-shorts-kit/brains/free-en/SKILL.md | 110 | rewrite |
 | .claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md | 110 | rewrite |
 | .github/workflows/cast-sheets.yml | 3 | kept: comment, or a hash-bound file whose imports are episode-relative |
-| sz/ours/CHARACTER_STANDARD.md | 7, 106, 107, 108, 109, 110 | rewrite |
+| sz/ours/CHARACTER_STANDARD.md | 7, 111, 112, 113, 114, 115, 117 | rewrite |
 | sz/ours/CONTINUITY.md | 52 | kept: text/history |
 | sz/ours/MODEL_STANDARD.md | 3 | rewrite |
 | sz/ours/cast/cast_in.js | 4, 6, 7, 8, 9, 10, 11, 12 … | kept: comment, or a hash-bound file whose imports are episode-relative |
@@ -110,6 +120,14 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | sz/ours/cast/in_sherwani.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/cast/in_topi.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/cast/in_uncle.js | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_boy.js | 4, 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_elder.js | 4, 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_hero.js | 5, 6, 7 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_nurse.js | 4, 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_patient.js | 1, 4, 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/in_ward_patient2.js | 1, 4, 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/ward_hands.js | 1 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/cast/ward_kit.js | 2 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/models/INDEX.json | 248, 261, 267, 872, 886, 2413, 2427, 2504 … | rewrite |
 | sz/ours/models/MODELS.md | 14, 95 | rewrite |
 | sz/ours/props/barber_comb.js | 5 | kept: comment, or a hash-bound file whose imports are episode-relative |
@@ -127,7 +145,9 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | sz/ours/props/in_jhola.js | 2 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/in_kettle.js | 2 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/in_tiffin.js | 2 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/props/juice_glass.js | 5 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/key_ring.js | 110 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/props/laundry_tag.js | 5 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/note_fold.js | 7 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/play_note.js | 5, 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/props/samosa.js | 6 | kept: comment, or a hash-bound file whose imports are episode-relative |
@@ -141,6 +161,8 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | sz/ours/tests/bat_fixture/elbows.mjs | 3, 7, 24 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/bat_fixture/film.js | 13, 14, 15 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/bazaar_fixture/film.js | 11 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/tests/carrom_fixture/film.js | 10, 11, 12, 13, 14 | kept: comment, or a hash-bound file whose imports are episode-relative |
+| sz/ours/tests/carrom_fixture/reach.mjs | 7 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/cast_fixture/film.js | 3, 15, 30 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/door_test/film.js | 28 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tests/door_test/film_props.js | 15, 16 | kept: comment, or a hash-bound file whose imports are episode-relative |
@@ -150,14 +172,14 @@ sz/ours/models/ (INDEX.json, glb, proof) stays where director.py reads it. Kit a
 | sz/ours/tests/stage_fixture/film.js | 50, 84 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tools/add-ours.mjs | 4 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | sz/ours/tools/add-ours.mjs | 2, 3, 14 | rewrite |
-| sz/ours/tools/cast_lib.py | 3, 31 | rewrite |
+| sz/ours/tools/cast_lib.py | 3, 31, 202 | rewrite |
 | sz/ours/tools/cast_lint.mjs | 2, 18, 29 | rewrite |
 | sz/ours/tools/model_lib.py | 20 | rewrite |
 | sz/ours/tools/model_probe.mjs | 3 | kept: comment, or a hash-bound file whose imports are episode-relative |
 | tests/test_cast_in.py | 23 | rewrite |
 | tests/test_cast_round.py | 229, 308 | kept: relative or episode-relative import |
 | tests/test_model_library.py | 132, 138 | kept: the test's own made-up tree |
-| 58 proof files | | protected: evidence, left as it is |
+| 63 proof files | | protected: evidence, left as it is |
 
 ## Old non-Indian models, props, places, terrain: 110 rebuild, 683 drop
 "Uses" counts name mentions in plans, videos, places and episode files (a proxy: posted videos keep no plan).
