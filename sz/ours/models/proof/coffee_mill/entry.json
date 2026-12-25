@@ -1,0 +1,38 @@
+{
+ "id": "coffee_mill",
+ "what": "Red double-wheel shop coffee mill: two spoked flywheels with crank handle, grind screw, brass hopper with hinged lid over beans, drawer of ground coffee (ours, real size)",
+ "module": "sz/ours/lib/en/props/coffee_mill.js",
+ "episode_path": "props/coffee_mill.js",
+ "demo": "m=props/coffee_mill",
+ "tags": {
+  "kind": "coffee mill",
+  "power": "hand crank",
+  "era": [
+   1890,
+   1950
+  ],
+  "region": "US, UK",
+  "scale": 1.0
+ },
+ "type": "double-wheel cast-iron counter mill, about 1900",
+ "copy_for": "sz/ours/lib/en/props/coffee_mill.js",
+ "needs": [
+  "sz/ours/lib/en/props/coffee_mill_mesh.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.4,
+  0.65,
+  0.48
+ ],
+ "source": "built by sz/ours/blender/coffee_mill.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/coffee_mill/",
+ "glb": null,
+ "triangles": 47304,
+ "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
+ "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place."
+}

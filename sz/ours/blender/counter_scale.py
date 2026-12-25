@@ -202,7 +202,21 @@ with S.part(name="column trim"):
 BASE = [(.028, .214, .104, .046), (.033, .222, .111, .052), (.039, .2245, BZ, .054), (.087, .2245, BZ, .054), (.093, .217, .107, .050), (.0995, .198, .092, .044), (.103, .182, .079, .038)]
 with S.part(name="base", longest=.06):
     ob = loft(BASE, k=8)
-    cut(ob, (-.150, .042, -.30), (.080, .084, .072))
+    cut(ob, (-.135, .046, -.30), (.060, .084, .072))
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=.0163, radius2=.0163, depth=.06)
+    bmesh.ops.rotate(bm, verts=bm.verts, matrix=__import__("mathutils").Matrix.Rotation(math.pi / 2, 3, "X"))
+    bmesh.ops.translate(bm, vec=(PANX, .095, 0), verts=bm.verts)
+    bore = bpy.data.objects.new("bore", S._from_bm(bm))
+    bpy.context.scene.collection.objects.link(bore)
+    m = ob.modifiers.new("bore", "BOOLEAN")
+    m.object, m.operation, m.solver = bore, "DIFFERENCE", "MANIFOLD"
+# the inside is japanned, so that the brass and the steel stand out in it
+with S.part(name="lining", longest=.06):
+    S.box(.193, .036, .0026, (-.0375, .065, .0705), "", "japan", .0006)
+    S.box(.193, .0026, .176, (-.0375, .0474, -.018), "", "japan", .0006)
+    for x in (-.1335, .0585):
+        S.box(.0026, .036, .176, (x, .065, -.018), "", "japan", .0006)
 
 
 def band(y, grow, r, rad=.0034):
@@ -232,9 +246,9 @@ with S.part(name="spirit level"):
 
 # honest chips in the enamel: a brown halo and the black iron in it
 def chip(at, size, axis="Z", s=1):
-    for k, mat, lift in ((1.0, "rust", .00025), (.62, "iron", .0005)):
+    for k, mat, lift in ((1.0, "rust", .00025), (.52, "iron", .0005)):
         n = 11
-        rr = [size * k * float(rng.uniform(.45, 1.25)) for _ in range(n)]
+        rr = [size * k * float(rng.uniform(.3, 1.5)) for _ in range(n)]
         pts = []
         for i, r in enumerate(rr):
             a = 2 * math.pi * i / n
@@ -244,12 +258,12 @@ def chip(at, size, axis="Z", s=1):
 
 
 with S.part(name="chips", longest=.2):
-    chip((-.166, .047, BZ), .0052)
-    chip((-.150, .043, BZ), .0024)
-    chip((.163, .081, BZ), .0034)
-    chip((.2245, .052, .030), .0046, "X")
-    chip((-.2245, .078, -.020), .0038, "X")
-    chip((PX - .037, PY - .022, .031), .0034)
+    chip((-.166, .047, BZ), .0038)
+    chip((-.153, .0425, BZ), .0017)
+    chip((.163, .081, BZ), .0024)
+    chip((.2245, .052, .030), .0034, "X")
+    chip((-.2245, .078, -.020), .0028, "X")
+    chip((PX - .037, PY - .022, .031), .0022)
 
 # ── the pan on its stem ──
 with S.part(name="pan boss"):
@@ -258,64 +272,65 @@ with S.part(name="pan boss"):
 N = S.node("scale pan", (PANX, .175, 0))
 with S.part(name="pan stem"):
     S.cyl(.0115, .070, (PANX, .120, 0), N, "steel", "Y", 16, .0008)
-    S.lathe([(0, .146), (.018, .146), (.022, .150), (.016, .1545), (0, .1545)], (PANX, 0, 0), N, "nickel", "Y", 24)
+    S.lathe([(0, .1425), (.018, .1425), (.022, .1465), (.016, .1500), (0, .1500)], (PANX, 0, 0), N, "nickel", "Y", 24)
 with S.part(name="pan spider"):
     for i in range(4):
         a = i * math.pi / 2 + math.pi / 4
-        S.tube([(PANX + .012 * math.cos(a), .150, .012 * math.sin(a)), (PANX + .045 * math.cos(a), .1525, .045 * math.sin(a)), (PANX + .072 * math.cos(a), .1565, .072 * math.sin(a))], [.0052, .0042, .0034], N, "nickel", seg=8, res=4)
+        S.tube([(PANX + .012 * math.cos(a), .1455, .012 * math.sin(a)), (PANX + .045 * math.cos(a), .1468, .045 * math.sin(a)), (PANX + .072 * math.cos(a), .1505, .072 * math.sin(a))], [.0052, .0042, .0034], N, "nickel", seg=8, res=4)
 with S.part(name="pan", longest=.045):
     ring([(.001, .1548), (.058, .1555), (.079, .1580), (.0905, .1660), (.0945, .1735), (.0985, .1762), (.1015, .1735), (.1000, .1708), (.0975, .1718), (.0942, .1665), (.0840, .1550), (.0600, .1515), (.001, .1508)], (PANX, 0, 0), N, "pan", 56)
 
 # ── the works behind the rear door ──
-B = S.node("works beam", (-.035, .062, -.030))
+B = S.node("works beam", (-.035, .062, -.072))
 with S.part(name="beam"):
-    for z in (-.036, -.024):
-        S.box(.196, .0075, .0036, (-.035, .062, z), B, "steel", .0010)
-    for x in (-.128, -.082, -.035, .052):
-        S.cyl(.0038, .022, (x, .062, -.030), B, "brass", "Z", 12, .0006)
+    for z in (-.078, -.066):
+        S.box(.162, .0080, .0036, (-.049, .062, z), B, "steel", .0010)
+    for x in (-.126, -.080, -.035, .028):
+        S.cyl(.0042, .022, (x, .062, -.072), B, "brass", "Z", 12, .0006)
 with S.part(name="poise weight"):
-    S.lathe([(0, -.014), (.012, -.014), (.0155, -.011), (.0155, .011), (.012, .014), (0, .014)], (.030, .062, -.030), B, "brass", "X", 24)
-    for x in (.0225, .0375):
-        ring([(.0150, -.0016), (.0168, -.0016), (.0168, .0016), (.0150, .0016)], (0, 0, 0), B, "brass", 20).data.transform(__import__("mathutils").Matrix.Translation((x, .062, -.030)) @ __import__("mathutils").Matrix.Rotation(math.pi / 2, 4, "Z"))
+    S.lathe([(0, -.012), (.012, -.012), (.0155, -.009), (.0155, .009), (.012, .012), (0, .012)], (.006, .062, -.072), B, "brass", "X", 24)
+    for x in (-.0002, .0122):
+        ring([(.0150, -.0016), (.0168, -.0016), (.0168, .0016), (.0150, .0016)], (0, 0, 0), B, "brass", 20).data.transform(__import__("mathutils").Matrix.Translation((x, .062, -.072)) @ __import__("mathutils").Matrix.Rotation(math.pi / 2, 4, "Z"))
 with S.part(name="tare screw"):
-    S.cyl(.0024, .030, (.068, .062, -.030), B, "steel", "X", 8, .0004)
+    S.cyl(.0024, .024, (.040, .062, -.072), B, "steel", "X", 8, .0004)
     for i in range(9):
-        ring([(.0022, -.0005), (.0033, 0), (.0022, .0005)], (0, 0, 0), B, "steel", 10).data.transform(__import__("mathutils").Matrix.Translation((.056 + i * .0022, .062, -.030)) @ __import__("mathutils").Matrix.Rotation(math.pi / 2, 4, "Z"))
-    S.cyl(.0075, .006, (.076, .062, -.030), B, "brass", "X", 14, .0008)
+        ring([(.0022, -.0005), (.0033, 0), (.0022, .0005)], (0, 0, 0), B, "steel", 10).data.transform(__import__("mathutils").Matrix.Translation((.031 + i * .0020, .062, -.072)) @ __import__("mathutils").Matrix.Rotation(math.pi / 2, 4, "Z"))
+    S.cyl(.0075, .006, (.049, .062, -.072), B, "brass", "X", 14, .0008)
 with S.part(name="link rod"):
-    S.tube([(PANX, .062, -.030), (PANX, .074, -.024), (PANX, .090, -.006)], .0028, B, "steel", seg=8, res=4)
-    S.tube([(.052, .062, -.030), (.052, .078, -.026), (.046, .096, -.012)], .0022, B, "steel", seg=8, res=4)
+    S.tube([(PANX, .062, -.072), (PANX, .065, -.040), (PANX, .066, 0)], .0028, B, "steel", seg=8, res=4)
+    S.tube([(.022, .062, -.072), (.024, .076, -.064), (.030, .0835, -.050)], .0024, B, "steel", seg=8, res=4)
+    S.cyl(.0085, .0024, (PANX, .0688, 0), B, "brass", "Y", 16, .0004)
 with S.part(name="knife blocks"):
-    for z in (-.047, -.013):
-        S.box(.020, .016, .006, (-.035, .052, z), "", "iron", .0012)
-        S.box(.030, .005, .012, (-.035, .0445, z), "", "iron", .0010)
-        S.screw((-.046, .047, z), .0028, "", "brass", "Y", turn=30)
-    S.cyl(.0030, .040, (-.035, .0605, -.030), "", "steel", "Z", 10, .0004)
+    for z in (-.089, -.055):
+        S.box(.020, .014, .006, (-.035, .055, z), "", "iron", .0012)
+        S.box(.030, .004, .012, (-.035, .0503, z), "", "iron", .0010)
+        S.screw((-.046, .0524, z), .0028, "", "brass", "Y", turn=30)
+    S.cyl(.0030, .040, (-.035, .0605, -.072), "", "steel", "Z", 10, .0004)
 with S.part(name="oil damper"):
-    S.lathe([(0, .042), (.022, .042), (.023, .045), (.019, .048), (.019, .066), (.022, .068), (.022, .071), (.006, .072), (.005, .074), (0, .074)], (-.108, 0, .020), "", "brass", "Y", 32)
+    S.lathe([(0, .042), (.022, .042), (.023, .045), (.019, .048), (.019, .066), (.022, .068), (.022, .071), (.006, .072), (.005, .074), (0, .074)], (-.092, .004, -.030), "", "brass", "Y", 32)
     for i in range(5):
         a = i * 2 * math.pi / 5
-        S.screw((-.108 + .0135 * math.cos(a), .0718, .020 + .0135 * math.sin(a)), .0026, "", "steel", "Y", turn=30 * i)
-    S.cyl(.0030, .014, (-.108, .078, .020), "", "steel", "Y", 8, .0004)
+        S.screw((-.092 + .0135 * math.cos(a), .0758, -.030 + .0135 * math.sin(a)), .0026, "", "steel", "Y", turn=30 * i)
+    S.cyl(.0030, .008, (-.092, .079, -.030), "", "steel", "Y", 8, .0004)
 with S.part(name="return spring"):
-    S.tube([(.012 + .0085 * math.cos(t), .044 + .0165 * t / (14 * math.pi), .012 + .0085 * math.sin(t)) for t in np.linspace(0, 14 * math.pi, 140)], .0013, "", "steel", seg=6, res=1)
-    for y in (.043, .0615):
-        S.cyl(.0105, .0026, (.012, y, .012), "", "brass", "Y", 16, .0005)
-    S.cyl(.0022, .022, (.012, .074, .012), "", "steel", "Y", 8, .0004)
+    S.tube([(.034 + .0095 * math.cos(t), .0495 + .024 * t / (14 * math.pi), -.040 + .0095 * math.sin(t)) for t in np.linspace(0, 14 * math.pi, 140)], .0013, "", "steel", seg=6, res=1)
+    for y in (.0492, .0745):
+        S.cyl(.0118, .0026, (.034, y, -.040), "", "brass", "Y", 16, .0005)
+    S.cyl(.0022, .012, (.034, .079, -.040), "", "steel", "Y", 8, .0004)
 
 # ── the rear door on its hinge ──
-HY, HZ = .0355, -BZ - .0056
-R = S.node("rear door", (-.035, HY, HZ))
+HY, HZ = .0372, -BZ - .0056
+R = S.node("rear door", (-.0375, HY, HZ))
 with S.part(name="rear door", longest=.05):
-    S.box(.246, .054, .0048, (-.035, .0635, -BZ - .0028), R, "enamel", .0018)
-    S.tube([(x, y, -BZ - .0056) for x, y in soften([(-.150, .044), (.080, .044), (.080, .083), (-.150, .083)], {0: .008, 1: .008, 2: .008, 3: .008})], .0017, R, "nickel", seg=6, closed=True, res=1)
-    S.lathe([(0, 0), (.0085, 0), (.0095, .003), (.006, .005), (.0045, .009), (.0075, .012), (.006, .015), (0, .016)], (-.035, .077, -BZ - .0052), R, "nickel", "Z", 24, rot=[("Y", 180)])
-    for x in (-.125, .055):
-        S.cyl(.0034, .030, (x, HY + .0012, HZ), R, "nickel", "X", 12, .0005)
+    S.box(.207, .051, .0048, (-.0375, .0665, -BZ - .0028), R, "enamel", .0018)
+    S.tube([(x, y, -BZ - .0056) for x, y in soften([(-.136, .0465), (.061, .0465), (.061, .0865), (-.136, .0865)], {0: .008, 1: .008, 2: .008, 3: .008})], .0017, R, "nickel", seg=6, closed=True, res=1)
+    S.lathe([(0, 0), (.0085, 0), (.0095, .003), (.006, .005), (.0045, .009), (.0075, .012), (.006, .015), (0, .016)], (-.0375, .078, -BZ - .0052), R, "nickel", "Z", 24, rot=[("Y", 180)])
+    for x in (-.112, .037):
+        S.cyl(.0034, .030, (x, HY, HZ), R, "nickel", "X", 12, .0005)
 with S.part(name="hinge knuckles"):
-    for x in (-.151, -.099, .029, .081):
-        S.cyl(.0034, .016, (x, HY + .0012, HZ), "", "nickel", "X", 12, .0005)
-        S.box(.016, .006, .0030, (x, HY + .002, -BZ - .0017), "", "nickel", .0006)
+    for x in (-.134, -.090, .015, .059):
+        S.cyl(.0034, .016, (x, HY, HZ), "", "nickel", "X", 12, .0005)
+        S.box(.016, .0040, .0030, (x, HY - .0022, -BZ - .0017), "", "nickel", .0006)
 
 # ── four levelling feet ──
 for i, (x, z) in enumerate(((-.180, .072), (.180, .072), (-.180, -.072), (.180, -.072)), 1):

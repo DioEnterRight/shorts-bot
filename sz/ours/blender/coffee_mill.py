@@ -68,7 +68,7 @@ def ring(profile, at, node="", mat=RED, axis="X", seg=56, flip=1):
 
 
 def turned(profile, at, node="", mat=RED, axis="Y", seg=40, flip=1):
-    return S.lathe([(r, h * flip) for r, h in profile], at, node, mat, axis, max(12, round(seg * .72)))
+    return S.lathe([(r, h * flip) for r, h in profile], at, node, mat, axis, max(12, round(seg * .6)))
 
 
 def stripe(pts, node="", r=.0011, closed=False, res=1):
@@ -103,7 +103,7 @@ def arc(x, rad, a0, a1, n):
 
 def spoke(x, th, node, sx):
     """one curved, tapering spoke of oval section in the wheel's plane"""
-    n, m = 15, 10
+    n, m = 13, 10
     us = np.linspace(0, 1, n)
 
     def at(u):
@@ -136,10 +136,10 @@ def spoke(x, th, node, sx):
     stripe(face[2:-2:2], node, .0012)
 
 
-def beans(spots, node, mat, size=(.0068, .0036, .0049)):
+def beans(spots, node, mat, size=(.0086, .0048, .0062)):
     """coffee beans: half-round with the crease along the top, many in one mesh"""
     bm = bmesh.new()
-    nu, nv = 6, 4
+    nu, nv = 10, 5
     for p, yaw, tip, k in spots:
         M = Matrix.Translation(Vector(p)) @ Matrix.Rotation(yaw, 4, "Y") @ Matrix.Rotation(tip, 4, "X")
         rows = []
@@ -173,7 +173,7 @@ RIM = [(.2090, 0), (.2105, -.0090), (.2150, -.0125), (.2200, -.0110), (.2240, -.
 for sx in (-1, 1):
     x = sx * WX
     with S.part(longest=.1):
-        ring(RIM, (x, AY, 0), W, RED, seg=56)
+        ring(RIM, (x, AY, 0), W, RED, seg=48)
     # gilt lines on the rim, rubbed through here and there
     for rad, h, gaps in ((.2172, .0126, (.4, 2.9, 5.1)), (.2338, .0166, (1.3, 3.8))):
         e = [*gaps, gaps[0] + 2 * math.pi]
@@ -238,7 +238,7 @@ with S.part(name="pedestal", longest=.07):
     loft(PED)
     for sx in (-1, 1):   # the flowing ribs down both flanks
         for sz in (-1, 1):
-            S.tube([(sx * (a - r * .34), y, sz * (b - r * .34)) for y, a, b, r in PED[1:-1]], [.0062, .0058, .0050, .0042, .0042, .0046, .0058, .0062], "", RED, seg=8, res=3)
+            S.tube([(sx * (a - r * .34), y, sz * (b - r * .34)) for y, a, b, r in PED[:-1]], [.0030, .0062, .0058, .0050, .0042, .0042, .0046, .0058, .0062], "", RED, seg=6, res=3)
 for sx in (-1, 1):
     stripe([(sx * max(.006, a - r), y, b + .0004) for y, a, b, r in PED[2:8]], "", .0010, res=4)
 with S.part(name="medallion"):
@@ -258,7 +258,7 @@ with S.part(name="hopper collar"):
 FOOT = [(.012, .128, .132, .034), (.018, .135, .139, .038), (.025, .131, .135, .034), (.0285, .119, .123, .022), (.0305, .118, .122, .020), (.1020, .118, .122, .020), (.1045, .123, .127, .026), (.1085, .129, .133, .034), (.1150, .128, .132, .034), (.1190, .118, .122, .030), (.1240, .112, .116, .032), (.1290, .100, .104, .032)]
 with S.part(name="foot", longest=.05):
     ob = loft(FOOT, k=7)
-    cut(ob, (-.089, .0295, -.092), (.089, .1005, .20))
+    cut(ob, (-.089, .031, -.092), (.089, .099, .20))
 with S.part(name="foot buttons"):
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -286,7 +286,8 @@ with S.part(name="foot bolts"):
 # ── the drawer ──
 D = S.node("mill drawer", (0, .065, .122), alone=True)
 with S.part(name="drawer front"):
-    S.box(.192, .074, .012, (0, .065, .1283), D, "walnut", .0045, uv=("grain", .3, .7, None))
+    S.box(.192, .076, .012, (0, .065, .1283), D, "walnut", .0045, uv=("grain", .3, .7, None))
+with S.part(name="drawer lines"):
     for y in (.037, .093):
         S.tube([(-.082, y, .1345), (.082, y, .1345)], .0010, D, GILT, seg=4, res=1)
     for x in (-.084, .084):
@@ -308,7 +309,7 @@ with S.part(name="drawer box", longest=.07):
             S.box(.0022, .008, .0085, (sx * .0815, y, -.080), D, "walnut", .0005)
 
 # the ground coffee: a heap with a slip face, rough with grains
-nx, nz = 26, 32
+nx, nz = 22, 28
 bm = bmesh.new()
 
 
@@ -348,7 +349,7 @@ with S.part(name="hopper", longest=.06):
     ring([(.0300, .466), (.0345, .474), (.0325, .480), (.0360, .486), (.0520, .505), (.0700, .532), (.0800, .560), (.0825, .576), (.0885, .582), (.0900, .589), (.0860, .593), (.0795, .5905), (.0775, .578), (.0745, .560), (.0645, .532), (.0465, .505), (.0300, .488), (.0240, .470)], (0, 0, 0), "", "brass", "Y", 40)
 for y, rad in ((.5045, .0522), (.5735, .0828)):
     with S.part(name="hopper bands"):
-        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, "", "brass", seg=8, closed=True, res=1)
+        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, "", "brass", seg=4, closed=True, res=1)
 with S.part(name="hopper bands"):
     for i in range(8):   # rivets under the rim
         t = i * math.pi / 4 + .2
@@ -363,9 +364,9 @@ with S.part(name="beans", longest=.1):
     turned([(0, .500), (.040, .502), (.062, .530), (.0715, mound(.0715) - .004), (.050, mound(.05) - .006), (.025, mound(.025) - .006), (0, mound(0) - .006)], (0, 0, 0), "", "bean_dark", "Y", 28)
     spots = []
     i = 0
-    while len(spots) < 128:
+    while len(spots) < 76:
         i += 1
-        r, t = .071 * math.sqrt(i / 128.0), i * 2.399963
+        r, t = .071 * math.sqrt(i / 76.0), i * 2.399963
         r = min(r, .070) * float(rng.uniform(.93, 1.0))
         y = mound(r) - .0036 + float(rng.uniform(-.001, .0045))
         spots.append(((r * math.cos(t), y, r * math.sin(t)), float(rng.uniform(0, 6.3)), float(rng.uniform(-.7, .7)), float(rng.uniform(.9, 1.1))))
@@ -377,14 +378,15 @@ HY, HZ = .598, -.097
 L = S.node("hopper lid", (0, HY, HZ))
 with S.part(name="hopper lid", longest=.06):
     turned([(0, .6105), (.030, .6080), (.060, .5990), (.078, .5952), (.090, .5950), (.0935, .5975), (.091, .6008), (.081, .6025), (.074, .6070), (.062, .6120), (.040, .6190), (.016, .6230), (0, .6235)], (0, 0, 0), L, "brass", "Y", 56)
-    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, L, "brass", seg=8, closed=True, res=1)
+    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
     turned([(0, .623), (.012, .6235), (.0125, .626), (.0065, .629), (.0060, .633), (.0115, .639), (.0120, .645), (.0075, .650), (0, .652)], (0, 0, 0), L, "brass", "Y", 24)
     S.cyl(.0046, .020, (0, HY, HZ), L, "brass", "X", 16, .0006)
     S.box(.018, .0026, .016, (0, .5992, -.089), L, "brass", .0006)
 with S.part(name="hinge leaf"):
     for sx in (-1, 1):
         S.cyl(.0046, .012, (sx * .0172, HY, HZ), "", "brass", "X", 16, .0006)
-        S.box(.012, .0032, .014, (sx * .0172, .5906, -.0912), "", "brass", .0006, rot=[("X", -32)])
+        S.box(.012, .010, .0028, (sx * .0172, .5935, -.0942), "", "brass", .0006)
+        S.box(.012, .0030, .0070, (sx * .0172, .5892, -.0918), "", "brass", .0006)
     S.cyl(.0020, .052, (0, HY, HZ), "", "steel", "X", 8, .0003)
 
 S.write(OUT / "coffee_mill_mesh.js", longest=.06, reach=.045)
