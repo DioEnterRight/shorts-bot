@@ -552,7 +552,7 @@
    ],
    "scene": {
     "cast": [
-     "engineer"
+     "engineer/clerk"
     ],
     "names": [
      "inspector"
@@ -1356,7 +1356,7 @@
     "cast": [
      "tycoon",
      "journalist/courier",
-     "reporter"
+     "reporter/buyer"
     ],
     "names": [
      "merchant",
@@ -1753,13 +1753,11 @@
    "scene": {
     "cast": [
      "officer_navy/boots",
-     "guard_30/prussian",
      "soldier_tache/prussian",
      "recruit/prussian"
     ],
     "names": [
      "captain",
-     "soldier",
      "soldier",
      "soldier"
     ],
@@ -1917,7 +1915,7 @@
     "id": "file",
     "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
     "p": {
-     "people": 4
+     "people": 3
     }
    },
    "moods": [
