@@ -1,0 +1,37 @@
+{
+ "id": "ward_nurse",
+ "stage": "final",
+ "round": 1,
+ "sha": "8f0ce2f4a2c6247b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7640c33e16973947",
+  "sight": "1514",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, ours is on par with the pack figure beside it. It has the same heavy outline and the same soft shading on the dress. The facts are all there: a broad blue collar, a blue belt and hem, a small watch at the left chest, a white cap with one blue stripe, a low bun, gold studs, a round red bindi, wheat skin, and tan slip-on shoes. Nothing is lettered and there is no cross. The cap stripe and the tan face set her apart from the pack's white-faced figures. The only weak spot, and only a note, is the tan shoes. They are a flat block shape that is plainer than the pack's boots. In the scene the white dress also picks up a lavender tint from the light, which matches the pack's lighting.",
+   "2": "Yes. At phone size the cap with its blue stripe, the red bindi, the dark hair with the bun, and the blue collar and belt on white all read in about half a second. The heavy-lidded face is clear. She reads as a nurse without a cross.",
+   "3": "No fault found. The edges are clean and I saw no holes, flicker or wrong overlaps. The leg and shoe soft in the middle scene frame are the allowed mid-step blur. The leg and foot hidden behind the can and the box in the first and third frames are a correct foreground overlap, not a tear. The sun shadow on the dress is the engine's arm shadow. The side-by-side turnaround matches in front, side and back views. In the back view the cap, hair and bun are consistent."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side-by-side, shoes",
+    "what": "The tan slip-on shoes are a simple block shape, plainer than the pack's boots. The facts do not require more detail.",
+    "fix": "None needed. Optionally add a small toe or sole line."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

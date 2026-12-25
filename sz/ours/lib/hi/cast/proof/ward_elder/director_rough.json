@@ -1,0 +1,62 @@
+{
+ "id": "ward_elder",
+ "stage": "rough",
+ "round": 2,
+ "sha": "343e3fff9be8a97f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "197c078e2412b529",
+  "sight": "1079",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He is the same cast. The head is a round ball with the same thick ink outline, the half-lidded eyes match the pack, and the torso is the same rounded body with a pocket and collar. The stick arms have the same ink line, and the hands are small mitten hands with a white cuff, like the pack's cuffs. The slippers are closed shoes like the pack's boots. Three small differences are all sourced in the facts and are not faults. His skin is brown where the pack faces are white. His legs are pyjama blue where the pack legs are black sticks. His glasses are dark steel where the pack's are gold.",
+   "2": "He reads at once as a thin old patient in pale blue striped pyjamas. Front: round dark glasses, grey hair, white stubble, tired eyes, buttons, collar, one chest pocket, white cuffs and blue-grey slippers. Side: the collar, the arm line, the cuff and the slippers are clear. Back: grey hair with striped back and cuffs, no pocket. Nothing the facts name is missing. The crown thinning is only a faint orange patch on the back view, so it reads weakly. See the note.",
+   "3": "Nothing floats, tears or crosses the outline in any view. The collar, the pocket and the stripes stay on the body, and the stripes keep their direction around the torso. The hair cap sits cleanly on the skull. The ear shows on the 3/4 and back views. In pure profile the hair covers where the ear would be, which is a small change between views and not a fault. In the first walk frame there is a small dark notch at the back of the torso, probably the far arm. It is minor and I'd call it a note.",
+   "4": "Yes, it is respectful. He is an ordinary elderly patient of today with a gentle expression. There is no caricature, no deity look, no brand, no lettering and no real emblem. The exaggerated faces in the face strip (laugh, shock, anger) are cartoon expressions in the pack's usual range, and none of them mocks him.",
+   "5": "In all eight walk frames the feet are planted or lifted cleanly, with no sliding or sinking, and the shadow stays under the shoes. The knees bend forward on the swing legs. Legs are thin sticks, so the knee bend is subtle in a few frames. The pyjama stripes, collar, cuffs and buttons stay on the body in all eight, and the arms swing in opposition."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The thin-on-the-crown trait is a faint orange patch on the back of the head, and the hair is a full grey cap. From the front it is hardly visible.",
+    "fix": "Optional: make the crown thinner with a slightly lighter or more skin-toned parting. The patch is not in the sources, so a builder need not make this change."
+   },
+   {
+    "severity": "note",
+    "time": "walk frame 1",
+    "what": "There is a small dark notch at the back of the torso, probably the far arm or hand behind the body.",
+    "fix": "Optional polish: check that the far arm does not leave a stray black mark."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Blue stick legs and dark steel glasses differ from the pack's black legs and gold glasses. Both follow the facts (pyjama trousers, dark steel glasses).",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "9ed26fe7ac48a0bb",
+   "verdict": "fix",
+   "fixes": [
+    "Back-of-head skin crescent reads as a grin",
+    "A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down."
+   ]
+  }
+ ]
+}

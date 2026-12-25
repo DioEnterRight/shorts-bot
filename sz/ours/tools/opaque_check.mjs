@@ -4,7 +4,7 @@
 // At every moment the film is drawn three times: as it is, without its figures (their pixels = the mask), and with every solid thing behind them painted magenta, then green, the glow (bloom) off so that no colour spills over him. Inside the
 // figure (ERODE pixels in from its edge) nothing may change between magenta and green: a see-through part would show the colour. Lights, beams and shadows stay as they are.
 import http from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -39,5 +39,5 @@ const rows = errors.length ? [] : await tab.evaluate(async (times, plant) => {
     out.push({ t, inFront, inside: n, changed: bad, share: +(bad / Math.max(1, n)).toFixed(4), box: bad ? [x0, y0, x1, y1] : null, size: [w, h], pic: (() => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(pic, 0, 0); return c.toDataURL('image/jpeg', .85); })() }); }
   return out; }, opt.t.split(',').map(Number), +(opt.plant || 0));
 await browser.close(); server.close(); if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-for (const q of rows) { if (opt.dir) await writeFile(path.join(opt.dir, `opaque_${q.t}.jpg`), Buffer.from(q.pic.split(',')[1], 'base64')); delete q.pic; }
+await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); for (const q of rows) { if (opt.dir) await writeFile(path.join(opt.dir, `opaque_${q.t}.jpg`), Buffer.from(q.pic.split(',')[1], 'base64')); delete q.pic; }
 const ok = rows.length > 0 && rows.every(r => r.inside > 2000 && r.share < .005); await writeFile(opt.json, JSON.stringify({ q: opt.q, ok, rows }, null, 1) + '\n'); rows.forEach(r => console.log(JSON.stringify(r))); console.log(`OPAQUE: ${ok ? 'pass' : 'FAIL'}`); process.exit(ok ? 0 : 1);

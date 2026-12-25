@@ -398,6 +398,33 @@
    "status": "ready"
   },
   {
+   "id": "ours-helper:juice_glass",
+   "name": "juice_glass",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/juice_glass.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:laundry_tag",
+   "name": "laundry_tag",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/laundry_tag.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:macro_hand",
+   "name": "macro_hand",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/macro_hand.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:cast_in",
    "name": "cast_in",
    "kind": "cast",
@@ -637,6 +664,78 @@
    "kind": "cast",
    "source": "ours",
    "path": "sz/ours/lib/hi/cast/in_uncle.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_boy",
+   "name": "in_ward_boy",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_boy.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_elder",
+   "name": "in_ward_elder",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_elder.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_hero",
+   "name": "in_ward_hero",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_hero.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_nurse",
+   "name": "in_ward_nurse",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_nurse.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_patient",
+   "name": "in_ward_patient",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_patient.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ward_patient2",
+   "name": "in_ward_patient2",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ward_patient2.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:ward_hands",
+   "name": "ward_hands",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/ward_hands.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:ward_kit",
+   "name": "ward_kit",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/ward_kit.js",
    "uses": 0,
    "status": "ready"
   },

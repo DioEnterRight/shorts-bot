@@ -1,0 +1,49 @@
+{
+ "id": "ward_nurse",
+ "stage": "mid",
+ "round": 1,
+ "sha": "8f0ce2f4a2c6247b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e2069321750d924f",
+  "sight": "3880",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the white dress turns lilac-grey in the shadowed frames, but it still reads against the cream wall and the teal and white floor. The dark outline separates it from both. The cap with its blue stripe, the dark hair, the low bun, the red bindi, the gold stud, the tan shoes and the blue cuffs all stay readable on every strip frame. The blue collar, the buttons and the watch show in the last front-facing frame (about 3.9-4.0 s). In the walking frames they are turned away, which is allowed. The cloth is darker than in rough_views, and I treat that as taste. It is not a fault.",
+   "2": "Yes. She takes the lamp from the crate at about 1.1 s with a straight arm and a hand on the handle. She carries it across 1.6-2.0 s with the lamp hanging under the fist, and no slide or pop. She sets it on the second crate at about 3.0-3.8 s. The lamp stays on its base and nothing passes through her body or the crate. At about 3.9 s she lets go and stands with the hand free.",
+   "3": "Yes. The cap stays on the hair in every frame, and the bun stays on the back of the head as she turns. No cloth, hair or headwear detaches, floats or clips through the body."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "In every grip crop the fist sits on the top of the carry handle, and the handle arc wraps around it. It looks like a real one-hand hold, with no gap and no clipping.",
+    "fix": "none needed"
+   },
+   {
+    "severity": "note",
+    "time": "strip, mid frames",
+    "what": "The dress reads lilac in shade, where the reference shows white. The facts do not source the exact shade, so this is a taste note.",
+    "fix": "optional: lift the dress value slightly in shade"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

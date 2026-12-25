@@ -60,7 +60,10 @@ jobs:
       - name: Workspace from sz/pack
         run: |
           pip install -q -r requirements.txt pillow numpy
-          bash sz/ours/setup_ws.sh > setup.log 2>&1 || { tail -40 setup.log; exit 1; }
+          bash sz/ours/setup_ws.sh > setup.log 2>&1 || { sleep 20; bash sz/ours/setup_ws.sh > setup.log 2>&1; } || { tail -40 setup.log; exit 1; }
+          # software drawing: one picture in the final settings can take longer than the browser tool's 180 s limit for a single call (this runner's copy only)
+          sed -i 's/puppeteer\.launch({ /puppeteer.launch({ protocolTimeout: 1500000, /' sz/ws/tools/render.mjs
+          grep -q 'protocolTimeout: 1500000' sz/ws/tools/render.mjs
       - name: Draw
         env:
           CMD: ${{ matrix.job.run }}
