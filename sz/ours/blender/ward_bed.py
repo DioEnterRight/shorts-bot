@@ -11,14 +11,14 @@ import ward_parts as P
 OUT = Path(sys.argv[-1])
 S.reset()
 W = "enamel"
-XP = .455                    # the posts and side rails, out from the middle
+XP = .478                    # the posts and side rails, out from the middle
 ZH, PY = -.25, .525          # the back-rest hinge
 SY, NZ, LZ, LY, LL = .32, -.056, -.70, .448, .66   # the lift screw's height, the nut at rest, the lug on the back rest, the link
 
 # ── head and foot frames: one bent tube each, two rails, bars ──
 for z, h, mid, n in ((-1.0, 1.08, .80, 5), (1.0, .93, .72, 4)):
     with S.part(name="head frame" if z < 0 else "foot frame", longest=9):
-        P.sweep(P.path([(-XP, .135, z), (-XP, h, z), (XP, h, z), (XP, .135, z)], .15, 12), .019, "", W, 20, uv="strip", step=.2)
+        P.sweep(P.path([(-XP, .135, z), (-XP, h, z), (XP, h, z), (XP, .135, z)], .15, 14), .019, "", "rail", 32 if z > 0 else 20, uv="strip", step=.2)
         for y, r in ((mid, .012), (.50, .014)):
             P.sweep([(-XP, y, z), (XP, y, z)], r * 1.15, "", W, 20, caps=False, uv="strip", step=.2)
         for i in range(n):
@@ -46,9 +46,9 @@ with S.part(name="rail fittings"):
             S.screw((sx * (XP + .022), .458, z), .0052, "", "steel", "X" if sx > 0 else "-X", turn=20 + 40 * sx + 90 * z)
 with S.part(name="cross members", longest=.3):
     for z, y in ((-.975, .452), (ZH, .440), (.40, .455), (.975, .452)):
-        S.box(.89, .030, .028, (0, y, z), "", W, .006)
+        S.box(.94, .030, .028, (0, y, z), "", W, .006)
     for z in (-.62, .68):
-        S.box(.89, .016, .022, (0, .452, z), "", W, .004)
+        S.box(.94, .016, .022, (0, .452, z), "", W, .004)
 
 # ── the crank's screw, its bearings and the crank ──
 with S.part(name="bearings"):
@@ -160,7 +160,7 @@ ARC = RR * math.pi / 2
 
 def sheet(u, v):
     z = Z0 + (Z1 - Z0) * v
-    drop = .074 + .012 * math.sin(z * 4.1 + 1) + .006 * math.sin(z * 11.7)
+    drop = .062 + .006 * math.sin(z * 4.1 + 1) + .003 * math.sin(z * 9)
     A = FLAT + ARC + drop
     a = (2 * u - 1) * A
     s, q = math.copysign(1, a), abs(a)
@@ -178,17 +178,17 @@ def sheet(u, v):
         return (s * (FLAT + RR * math.sin(t)), TOP - RR * (1 - math.cos(t)) + max(0, crease) * .3 * math.cos(t), z)
     t = q - FLAT - ARC
     f = min(1, t / drop)
-    wave = math.sin(z * 31 + 2.6 * math.sin(z * 7.5) + (0 if s > 0 else 2)) * .5 + .5
+    wave = math.sin(z * 23 + 2.0 * math.sin(z * 6.5) + (0 if s > 0 else 2)) * .5 + .5
     fine = math.sin(z * 67 + 1.7 * math.sin(z * 19) + s) * .5 + .5
-    x = HW + .006 * min(1, t / .05) + (.036 * wave ** 2.2 + .009 * fine) * f ** .9
-    return (s * x, TOP - RR - t - .010 * wave * f, z)
+    x = HW + .003 * min(1, t / .05) + (.017 * wave ** 1.3 + .0008 * fine) * f ** 1.1
+    return (s * x, TOP - RR - t - .003 * wave * f, z)
 
 
 with S.part(name="sheet", longest=9):
     P.surface(sheet, 46, 54, .0042, "", "sheet", uv=lambda u, v: (u * 1.4, v * 1.75))
 with S.part(name="sheet hem", longest=9):
     for u in (0.0, 1.0):
-        P.sweep([sheet(u, i / 54) for i in range(55)], .0034, "", "sheet", 4)
+        P.sweep([sheet(u, i / 54) for i in range(55)], .0028, "", "sheet", 6)
 
 # ── the pillow in its cover ──
 PW, PD, PT, PZ = .300, .178, .118, -.70
