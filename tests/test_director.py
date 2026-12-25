@@ -657,3 +657,10 @@ def test_another_judge_rule_is_another_input(monkeypatch):
     old = director.input_key(pk)
     monkeypatch.setattr(director, "JUDGE_RULE", "next")
     assert director.input_key(pk) != old
+
+
+def test_a_closed_answer_with_its_reason_is_an_answer():
+    """25 Dec: eight answers like "yes: the captain is in the frame" were counted as no answer, so every free look step was rejected."""
+    said = director.said
+    assert [said(x) for x in ("yes", "Yes: all three are there", "no: cut at the edge", "No.", "unsure: only one frame", "yes, both", "no - too dark")] == ["yes", "yes", "no", "no", "unsure", "yes", "no"]
+    assert [said(x) for x in ("no people sit here", "not sure", "yesterday", "", None, "maybe")] == [""] * 6

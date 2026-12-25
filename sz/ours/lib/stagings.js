@@ -199,7 +199,7 @@ async function file(ctx, W, P, sc) {
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   let S = [];
   return {
-    beats: BEATS, centre: [1.45, 0], wide: 1.2, follow: () => ({ y: .14, z: .06 }), holds: () => 0,
+    beats: BEATS, centre: [1.45, 0], wide: 1.46, follow: () => ({ y: .34, z: .16 }), holds: () => 0,
     update(u, t) {
       const run = z0 - .75 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });

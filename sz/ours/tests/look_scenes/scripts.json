@@ -1812,44 +1812,36 @@
   "writer": "recorded",
   "plan": {
    "camera": {
-    "id": "dolly_zoom",
-    "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
+    "what": "comes down from above to the eyes",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 0.95,
-        "f": 1.45,
-        "ty": 0.2
+        "d": 1.82,
+        "h": 1.5,
+        "ty": 0
        }
       ],
       [
        0,
        {
-        "d": 0.86,
-        "f": 1.15,
-        "ty": 0.05
-       }
-      ],
-      [
-       0.15,
-       {
-        "d": 0.95,
-        "f": 1.06,
-        "ty": -0.12
+        "d": 1.43,
+        "h": 1.3,
+        "ty": 0
        }
       ],
       [
        1,
        {
-        "d": 1.6,
-        "f": 0.68,
-        "ty": -0.1
+        "d": 0.885,
+        "h": 0,
+        "ty": 0.02
        }
       ]
      ]
-    }
+    },
+    "id": "crane_down"
    },
    "framing": {
     "id": "wide_close",
@@ -1863,12 +1855,12 @@
     }
    },
    "light": {
-    "id": "grey_harbour",
-    "what": "flat grey day over the water",
+    "what": "golden late afternoon in a town square",
     "p": {
-     "place": "jetty",
-     "state": "sea_grey"
-    }
+     "place": "town_square",
+     "state": "town_gold"
+    },
+    "id": "gold_square"
    },
    "motion": {
     "id": "calm_sure",
