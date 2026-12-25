@@ -5313,6 +5313,24 @@
       "video_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
       "status": "produced",
       "created": "2026-12-25T19:14+05:30"
+    },
+    {
+      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
+      "question": "Why would a store add an overpriced product it did not expect to sell?",
+      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
+      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-191604-en-decoy-pricing-and-the-willia",
+      "status": "produced",
+      "created": "2026-12-25T22:11+05:30"
     }
   ],
   "backlog": [
@@ -6526,43 +6544,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
-      "title": "The Bread Maker Nobody Was Meant to Buy",
-      "question": "Why would a store add an overpriced product it did not expect to sell?",
-      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
-      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
-      "why_care": "You can spot it in every menu and shop you walk into.",
-      "payoff": "The expensive bread maker never needed to sell, because it already did its job.",
-      "visual_moments": [
-        "Two boxes on a shelf, then a third giant one appears and the first looks small",
-        "A price tag climbing beside a shopper's thought bubble",
-        "A cash register ringing for the cheaper box"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks in the Aisle",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "versus",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: the case was widely reported (the Williams-Sonoma bread maker anecdote, and Dan Ariely's decoy-pricing work). Treat as a commonly cited case study, not a lab result. No fresh search.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T16:02+05:30"
     },
     {
       "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
