@@ -26,7 +26,8 @@ PARTS = []   # (object, node, mat, uv mode, options)
 NODES = {"": (0, 0, 0)}
 PARENT = {}   # node -> the node it rides on
 ALONE = set()   # nodes that the standing parts do not shade (a drawer that is seen run out)
-OPT = {"name": "", "longest": None}
+OPT = {"name": "", "longest": None, "wear_from": 0}
+CUT = {"wear": 0}   # the part being finished: its wear_from
 
 
 def reset():
@@ -50,7 +51,7 @@ def node(name, at, parent="", alone=False):
 
 @contextmanager
 def part(**o):
-    """options for everything built inside: name (the mesh's own name), longest (cut its edges to this length)"""
+    """options for everything built inside: name (the mesh's own name), longest (cut its edges to this length), wear_from (0..1: wear weaker than this is none: a wide round corner is no worn edge)"""
     old = dict(OPT)
     OPT.update(o)
     try:
@@ -248,6 +249,7 @@ def _finish(ob, uv, longest):
         q = ((n3[:, b] - n3[:, a]) * d).sum(1) / np.maximum((d * d).sum(1), 1e-10)
         k = np.where(np.abs(q) > np.abs(k), q, k)
     face = np.clip(np.log(np.maximum(k, 1) / 30) / math.log(600 / 30), 0, 1)
+    face = np.where(face < CUT["wear"], 0, face)   # before the vertices share it: else the bevel over a round corner bleeds down its side
     acc, cnt, fc = np.zeros(len(co)), np.zeros(len(co)), np.repeat(face, 3)
     np.add.at(acc, vi, fc)
     np.add.at(cnt, vi, 1)
@@ -270,6 +272,11 @@ def _finish(ob, uv, longest):
             a, b = sorted((k for k in range(3) if k != q), key=lambda k: dim[k])
             tx[ax == q] = c[ax == q][:, [a, b]]
         tx += np.array(uv[1:3], np.float32)
+    elif isinstance(uv, tuple) and uv[0] == "mitre":   # ("mitre", du, dv): a square frame in one piece, its middle at x = z = 0: the grain runs along each of its four sides and turns at the diagonals (cut them first)
+        c, m, up = co[vi], np.repeat(co[vi].reshape(-1, 3, 3).mean(1), 3, axis=0), np.abs(fn[:, 1]) > .5
+        side = np.abs(m[:, 0]) > np.abs(m[:, 2])   # the left and the right side run along z
+        own = np.where(side, np.where(m[:, 0] > 0, 1, 3), np.where(m[:, 2] > 0, 0, 2))[:, None]
+        tx = np.stack([np.where(up, np.where(side, c[:, 0], c[:, 2]), c[:, 1]), np.where(side, c[:, 2], c[:, 0])], 1) + own * np.array(uv[1:3], np.float32)
     elif isinstance(uv, tuple):   # ("plane", axis, from, to, axis, from, to): 0..1 over a flat ornament or a printed face; from > to mirrors it
         c = co[vi]
         a, a0, a1, b, b0, b1 = uv[1:]
@@ -348,6 +355,7 @@ def write(path, longest=.06, textures=None, reach=.05, rays=14):
     for ob, node_, mat, uv, o in PARTS:
         t = time.time()
         col.objects.link(ob)
+        CUT["wear"] = o.get("wear_from", 0)
         f = _finish(ob, uv, o["longest"] or max(longest, max(ob.dimensions) / 6))
         col.objects.unlink(ob)
         groups.setdefault((node_, mat, o["name"]), []).append(f)

@@ -5,6 +5,8 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
+import bpy
 import shapes as S
 
 OUT = Path(sys.argv[sys.argv.index("--") + 1])
@@ -30,15 +32,22 @@ with P(name="playing board", longest=.4):
     S.plate([(-E, -E), (E, -E), (E, E), (-E, E)], [circ(sx * PC, sz * PC, PR, 64) for sx in (-1, 1) for sz in (-1, 1)], .012, (0, SY - .012, 0), mat="ply", bevel=.0009, rot=FLAT, seg=2,
             uv=("plane", 0, -.385, .385, 2, .385, -.385))
 
-# ── the frame: four mitred beams, round inside corners where the coins run into the pockets ──
+# ── the frame: mitred, round inside corners where the coins run into the pockets ──
 o, c, oc = HALF + FW, HALF - IR, HALF + FW - OR
-# the near beam, outline in (x, -z). Each end follows the corner's curve 16 degrees past the joint: the bevels lie inside the neighbour, the joint is a fine line and no groove
-beam = [*arc(-oc, -oc, OR, 209, 270, 10), *arc(oc, -oc, OR, 270, 331, 10), *arc(c, -c, IR, 331, 270, 12), *arc(-c, -c, IR, 270, 209, 12)]
+# one piece with bevelled edges, cut along the diagonals: the grain turns there and shows the joint. (Four beams that lap at the corners fight for the same surface: stripes.)
+sq = lambda m, r, n: [p for k, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))) for p in arc(sx * m, sy * m, r, 90 * k, 90 * k + 90, n)]
+with P(name="board frame", longest=.11, wear_from=.3):
+    ring = S.plate(sq(oc, OR, 20), [sq(c, IR, 24)], TOP - .004, (0, .004, 0), mat="rosewood", bevel=.0055, rot=FLAT, seg=10, uv=("mitre", .31, .17))
+bpy.context.view_layer.update()
+bm = bmesh.new()
+bm.from_mesh(ring.evaluated_get(bpy.context.evaluated_depsgraph_get()).data)
+for d in (1, -1):
+    bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(0, 0, 0), plane_no=(1, 0, d), dist=1e-6)
+ring.modifiers.clear()
+bm.to_mesh(ring.data)
+bm.free()
 for k in range(4):
     a = math.radians(90 * k)
-    pts = [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in beam]
-    with P(name="board frame", longest=.11):
-        S.plate(pts, [], TOP - .004, (0, .004, 0), mat="rosewood", bevel=.0055, rot=FLAT, seg=4, uv=("grain", .31 * k, .17 * k, 2 if k % 2 else 0))
     # a thin inlaid line round the frame, a brass screw either side of each mitre
     with P(name="frame inlay", longest=.5):
         i0, i1 = HALF + .0215, HALF + .0240
