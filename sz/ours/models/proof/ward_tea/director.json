@@ -1,0 +1,50 @@
+{
+ "id": "ward_tea",
+ "module_sha": "5fe5c19400058bb1",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5fe5c19400058bb1",
+  "sight": "5536",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a fluted Indian cutting-chai glass. It is a small straight-sided tumbler, slightly tapered, with a thick clear base and facets on the lower body. It is filled with milky brown masala-style tea with a bubbly surface, and sits on a rough wooden table with a green painted-wood wall behind it, which fits a 1970-2030 India ward or stall. I found no feature of another type, era or region: no handle, saucer, stem, lid or steam, and no mug or paper-cup shape. The glass is plain, not a modern double-wall or branded one.",
+   "2": "I found no floating part, no part passing through another, no hole and no seam. The only see-through areas are the clear glass wall above the tea line and the clear base below it. In both, the table or wall shows through cleanly with smooth edges, which is correct for glass. The tea sits about 2-5 mm inside the glass wall, so the glass looks slightly thick-walled. That is plausible for a tea glass, and the flutes still show through the glass as facets. I treat this as a note, not a fault. The splash droplets at t=1.00 are tea in motion and are not attached to anything.",
+   "3": "The size is right. It is drawn 0.06 x 0.09 x 0.06 m against the facts' .055 x .085, which is a real-size glass. No figure stands beside it. It is not a held hero prop here, so the 1.3-1.5x scale-up does not apply.",
+   "4": "Yes. The look is clean PBR with bevelled, light-catching rims, a readable silhouette and clear materials: glass, liquid, foam and wood. It is not a stack of primitives. It matches the warm, soft-focus, rich-material feel of film_02, and the golden light fits the look pack.",
+   "5": "Ours looks at least as well made as the PACK coffee pot. The shapes, glass and liquid materials and the inside (tea volume, foam, ripples, flutes seen through the wall) are richer than the pack's flat speckled enamel. Nothing is clearly worse. The glass wall is very faint in the t=0.00 frame, so the flutes are mainly read through the tea."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "A thin air gap between the tea and the glass wall on both sides makes the glass read as slightly thick-walled or double-walled. The facts give a 2.8 mm wall.",
+    "fix": "Optional: bring the tea radius closer to the inner wall."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The flutes show mostly as facets on the tea column. The outer glass silhouette is smooth and round, and the flutes are faint on the glass itself.",
+    "fix": "Optional: add a slightly stronger flute highlight on the outer wall."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The tea colour, foam and surface ripples are not given in the facts. They look right for chai, so this is taste and not a fix.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

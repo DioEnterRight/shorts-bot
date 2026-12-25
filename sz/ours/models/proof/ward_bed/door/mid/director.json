@@ -1,0 +1,61 @@
+{
+ "id": "ward_bed",
+ "stage": "mid",
+ "module_sha": "1178011a7962e080",
+ "film_sha": "ab55680a9bfd6660",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1178011a7962e080+ab55680a9bfd6660+mid",
+  "sight": "9443",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The back rest hinges at the mattress middle. In the t00.50 to t03.50 strip it rises from flat at 0.5 s to about 60 degrees by 2.5 s and holds. It turns about its hinge and does not slide, shrink or vanish. The mattress bends at the hinge with a soft cloth fold, and the pillow rides up with it. The prop link under the frame swings with it. The crank turns round its shaft (handle at different angles from 4.5 s to 8.5 s). The chart board swings on its hooks. The castors turn. This is a bed, so there is no door and no hand is expected.",
+   "2": "Under the frame I see the wire spring mesh, a threaded screw rod running along the bed, the crank bearing block, the hinged prop and link arm, the cross rails, the legs with castor forks, and the folded red-and-blue blanket on the green mattress. These sit at different depths and have their own shapes, so it is a real structure and not a shell. The back rest has no hollow inside to show, because it is a solid mattress panel.",
+   "3": "I found no hole, tear or see-through solid wall, and no part passing through another, shut or moving. The gaps under the mattress show the spring mesh and the wall behind. That matches a real hospital bed, and the edges are clean. The blanket and the sheet flap at the foot end read as folded cloth, not holes. strip2.jpg is black after its first cell. It looks like unused cells, not a render fault.",
+   "4": "Yes. The raised back rest, the crank and screw, the chart board and the castors are all lit, in focus and not hidden. The low camera at t00.50 to t03.50 shows the rest rising against the green wall. The close shots from t04.50 show the mechanism clearly.",
+   "5": "The motion pairs are right for the real type. The back rest rises and leans back about the mattress middle. The crank handle rotates 30 degrees about its shaft with the screw staying put. The chart board swings out on its hook, and the castor wheel and fork turn. Nothing hinged slides and nothing is stuck. The range of about 0 to 65 degrees is plausible for a semi-Fowler bed and is marked [A].",
+   "6": "No hole, floating part, flat stand-in or clipping that I can point at. The chart board hangs from its hooks on the rail. The crank hangs from its bearing on the screw rod. The castors sit on their forks under the legs. The pillow rests on the back rest.",
+   "7": "Nothing compares: the PACK cells (office_desk) show only an empty sky-and-grass gradient with no model, so there is no shape, bevel or material to measure against. OURS looks well made. The tubular frame has screws and clamps, the chart has legible text and a graph, the mattress has a leather grain and the wood floor has a shine. Nothing is clearly worse. As a note, the side-by-side room (wood floor, yellow wall) differs from the ward in the door strips (tile, green dado). That is only a staging difference."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The PACK reference cell is an empty sky and grass gradient, so the comparison could not be made.",
+    "fix": "None needed for the model. Fix the pack render if side-by-side is to be used as a check."
+   },
+   {
+    "severity": "note",
+    "time": "2.5-3.5 s",
+    "what": "The mattress bends smoothly at the hinge. A real semi-Fowler has a rigid panel and the bend is only in the cloth. It reads fine.",
+    "fix": "Optional: a slightly tighter fold at the hinge."
+   },
+   {
+    "severity": "note",
+    "time": "strip2",
+    "what": "Only the first cell of strip2.jpg is filled and the rest is black.",
+    "fix": "Check that the strip builder fills unused cells with nothing, or crops them."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.50.jpg",
+  "t01.50.jpg",
+  "t02.50.jpg",
+  "t03.50.jpg",
+  "t04.50.jpg",
+  "t05.50.jpg",
+  "t06.50.jpg",
+  "t07.50.jpg",
+  "t08.50.jpg",
+  "side_by_side.jpg"
+ ]
+}

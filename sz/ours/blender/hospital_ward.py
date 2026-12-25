@@ -141,7 +141,7 @@ for s in (-1, 1):
         S.box(.040, y1 - y0, .110, (xc, (y0 + y1) / 2, z), N, "woodpaint", .003, uv=("grain", 0, 0, 1))
     for y, h in ((y0 + .10, .20), (.92, .15), (y1 - .06, .12)):
         S.box(.040, h, b - a - .218, (xc, y, mid), N, "woodpaint", .003)
-    S.box(.022, .92 - .075 - y0 - .20 + .004, b - a - .216, (xc, (y0 + .20 + .92 - .075) / 2, mid), N, "woodpaint", .004)
+    S.box(.022, .92 - .075 - y0 - .20 + .004, b - a - .216, (xc, (y0 + .20 + .92 - .075) / 2, mid), N, "panelpaint", .004, uv=("grain", .3, .1, 1))
     S.box(.005, y1 - .12 - .995 + .01, b - a - .21, (xc, (y1 - .12 + .995) / 2, mid), N, "glass", 0)
     for d in (.0215, -.0215):
         S.box(.0018, .19, b - a - .03, (xc + d, y0 + .105, mid), N, "steel", .0006, seg=1)
@@ -177,6 +177,9 @@ for k in range(4):
     else:
         with P(name="socket"):
             S.lathe([(0, 0), (.026, 0), (.026, .008), (.022, .012), (0, .012)], (x + .002, 1.61, -Z + .049), mat="bakelite", axis="Z", seg=32)
+            for dx, dy, r in ((0, .0105, .0040), (-.0095, -.0065, .0028), (.0095, -.0065, .0028)):   # the three round holes: earth above, two below, each with its brass sleeve deep inside
+                S.cyl(r + .0009, .0006, (x + .002 + dx, 1.61 + dy, -Z + .0612), mat="brass", axis="Z", seg=16, bevel=0)
+                S.cyl(r, .0006, (x + .002 + dx, 1.61 + dy, -Z + .0615), mat="hole", axis="Z", seg=16, bevel=0)
 with P(name="notice frame", longest=.4):
     for y in (1.62, 2.22):
         S.box(.024, .035, .90, (-X + .012, y, -.9), mat="boardwood", bevel=.004)
@@ -187,4 +190,4 @@ with P(name="curtain rail"):
     S.cyl(.009, 2.0, (1.375, 2.62, -Z + .075), mat="steel", axis="X", seg=14, bevel=.001)
     for x in (-2.33, -.42, .42, 2.33):
         S.box(.014, .03, .080, (x, 2.62, -Z + .042), mat="steel", bevel=.003)
-S.write(OUT / "hospital_ward_mesh.js", longest=.4, reach=.22, rays=16)
+S.write(OUT / "hospital_ward_mesh.js", longest=.4, reach=.22, rays=48)

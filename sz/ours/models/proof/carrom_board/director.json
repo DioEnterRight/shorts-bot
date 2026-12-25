@@ -1,0 +1,45 @@
+{
+ "id": "carrom_board",
+ "module_sha": "14f2c37ef3beb273",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "14f2c37ef3beb273",
+  "sight": "8786",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a tournament carrom board of the Indian type. The frame is about 7 cm wide around a 74 cm square play area, so it is 0.88 m outside, as the facts say. The surface is light birch ply with dark baselines and red base circles. Arrow diagonals with corner arcs, a centre rose ring, 19 coins (9 black, 9 white, 1 red queen), a white striker, brass corner pins and a thin inlay line all fit. The wood-grain frame has rounded outer corners. I found no feature of another type, era or region. There is no stand, no powered part, and no chess or checkers markings.",
+   "2": "Nothing floats or passes through anything. The corner pockets are real holes with a cut-out in the frame, and one at the bottom-left shows a mesh net. That is a real open part of the design, with clean edges and a dark interior. In t0 and t2 the coins sit on the ply with contact shadows. In t3 a coin lies against the inner frame wall, which hides part of it, and that is right. The mitre seam at the frame corner in t3 is clean and looks like a real joint. Nothing looks unfinished.",
+   "3": "The size is right. The board is 0.88 x 0.88 m with a play area of about 0.74 m. The coins are about 3 cm and the striker about 4 cm against the board, which matches the facts. The 8 cm total height is a little tall for a real board, but it reads as a solid block and does not look wrong. No figure stands beside it.",
+   "4": "Yes. The look is clean PBR. The wood grain is satin-lacquered with highlights on the bevels and rounded corners. The brass inlay and pins catch the light. The coins have visible edge bevels and rings. The scene is warm sunlight on a wooden table with a green wall behind it, and it matches the house look of film_02. Shapes are readable at phone size, and it is not a stack of raw primitives.",
+   "5": "The PACK frame in side_by_side.jpg is a blank sky-and-grass gradient with no model in it, so there is nothing to compare against. Ours shows good bevels, materials, grain, inlay, markings and pocket detail. I can name nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "r5 t3.00",
+    "what": "The outer body is a tall plain block, 8 cm. A real board is lower, about 4-5 cm.",
+    "fix": "Optional: lower the height a little."
+   },
+   {
+    "severity": "note",
+    "time": "r5 t0.00",
+    "what": "The corner arcs and arrows are drawn as circles with arrows. The facts mark the exact layout as [A].",
+    "fix": "None needed. It looks like a real board."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

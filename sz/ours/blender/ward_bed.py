@@ -100,11 +100,11 @@ with S.part(name="lift nut"):
     for sx in (-1, 1):
         S.cyl(.0052, .022, (sx * .031, SY, NZ), N, "steel", "X", 10, .0008)
         S.cyl(.0080, .005, (sx * .0385, SY, NZ), N, "steel", "X", 6, .001)
-L = S.node("lift link", (0, SY, NZ))
+L = S.node("lift rod", (0, SY, NZ))
 dy, dz = LY - SY, LZ - NZ
 k = LL / math.hypot(dy, dz)
 end = (SY + dy * k, NZ + dz * k)
-with S.part(name="lift link", longest=9):
+with S.part(name="lift rod", longest=9):
     for sx in (-1, 1):
         bar_plate((SY, NZ), end, sx * .030, .0085, .0135, .0085, .0060, L, "iron")
     mid_ = ((SY + end[0]) / 2, (NZ + end[1]) / 2)
@@ -263,29 +263,33 @@ def outline(i, j):
 
 
 def puff(i, j):
-    return max(0, 1 - abs(i) ** 3.6) ** .52 * max(0, 1 - abs(j) ** 3.2) ** .52
+    return max(0, 1 - abs(i) ** 2.7) ** .56 * max(0, 1 - abs(j) ** 2.5) ** .56
+
+
+SEAM = .657   # the seam runs round the pillow at a quarter of its height: above and below it the cover swells, no edge lies flat on the sheet
+round_ = lambda u: math.sin(math.pi / 2 * (2 * u - 1))   # finer steps towards the edges, where it is round
 
 
 def pillow(top):
     def f(u, v):
-        i, j = 2 * u - 1, 2 * v - 1
+        i, j = round_(u), round_(v)
         x, z = outline(i, j if top else -j)
         jj = j if top else -j
         p = puff(i, jj)
         if top:
             dent = .026 * math.exp(-((i + .06) ** 2 * 5 + (jj - .05) ** 2 * 4))
             wr = .0036 * noise(x * 1.7, z * 1.7) * p + .005 * math.sin(math.atan2(jj, i) * 13) * max(0, max(abs(i), abs(jj)) - .55) * p
-            return (x, .633 + PT * p - dent * p + wr, z)
-        return (x, .633 - .010 * p, z)
+            return (x, SEAM + (PT - .024) * p - dent * p + wr, z)
+        return (x, SEAM - .036 * (max(0, 1 - abs(i) ** 7) * max(0, 1 - abs(jj) ** 7)) ** .7, z)
     return f
 
 
 with S.part(name="pillow", longest=9):
-    P.surface(lambda u, v: pillow(True)(u, 1 - v), 28, 20, .002, "", "pillow", uv=lambda u, v: (u, v))
-    P.surface(pillow(False), 16, 12, .002, "", "pillow", uv=lambda u, v: (u, v * .2))
+    P.surface(lambda u, v: pillow(True)(u, 1 - v), 36, 26, .002, "", "pillow", uv=lambda u, v: ((round_(u) + 1) / 2, (round_(v) + 1) / 2))
+    P.surface(pillow(False), 20, 14, .002, "", "pillow", uv=lambda u, v: ((round_(u) + 1) / 2, (round_(v) + 1) / 10))
 with S.part(name="pillow seam", longest=9):
     seam = [outline(i / 20 - 1, -1) for i in range(40)] + [outline(1, j / 14 - 1) for j in range(28)] + [outline(1 - i / 20, 1) for i in range(40)] + [outline(-1, 1 - j / 14) for j in range(28)]
-    P.sweep([(x, .634, z) for x, z in seam], .0042, "", "linen", 6, closed=True)
+    P.sweep([(x, SEAM, z) for x, z in seam], .0036, "", "linen", 6, closed=True)
 
 # ── the ward blanket, folded in three at the foot: thick wool, round folds, a soft top ──
 BZ0, BZ1 = .50, .875

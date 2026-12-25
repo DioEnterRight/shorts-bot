@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'hospital ward', 'power': 'none', 'era': [1970, 2030], 'region': 'India', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [13, 6, 9.5] m vs target [6.48, 3.3, 5.68] (worst 100.6%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "78910 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "9 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  13,
+  6,
+  9.5
+ ],
+ "triangles": 78910
+}

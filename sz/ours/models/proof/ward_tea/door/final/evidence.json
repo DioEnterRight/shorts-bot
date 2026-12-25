@@ -1,0 +1,32 @@
+{
+ "id": "ward_tea",
+ "stage": "final",
+ "module_sha": "5fe5c19400058bb1",
+ "film_sha": "0fb2f75a49e0b268",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "strip1.jpg",
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "ward_tea.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 120,
+  "seconds": 4.0,
+  "expect": 4.0,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 6133694
+ },
+ "stagecheck": true
+}

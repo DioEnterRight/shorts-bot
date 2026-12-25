@@ -33,11 +33,11 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_table/",
  "glb": null,
- "triangles": 66912,
+ "triangles": 68942,
  "budget": "Furniture: 150,000 triangles.",
  "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm. [A] in use to today: old furniture of this kind still stands in government wards.",
  "grips": [],
- "poly": 66912,
+ "poly": 68942,
  "size_m": [
   1.02,
   0.742,
@@ -46,5 +46,26 @@
  "opens": [
   "table drawer"
  ],
- "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+ "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+ "film": {
+  "set": "ward",
+  "at": [
+   -0.5,
+   0,
+   0.6
+  ],
+  "yaw": 180,
+  "beside": {
+   "pack": [
+    [
+     "newspaper",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
 }

@@ -23,3 +23,36 @@ Silhouette: square legs, deep apron, two low side stretchers. Richest details: t
    Repaired: taller things stand at the back of the drawer (chalk box, wax tin, ink bottle, spare net), less wear on the paint, red stencils, quieter teak.
 3. Sheet run 51826699773: opencheck pass, walkcheck pass. Judge (pipeline.judge_quality prop, three stills): ok, ours 4.33 (stills 4.1, 4.0, 4.9), the pack's references 2.62.
    Still weak: the tea rings and scratches are faint at a distance.
+
+# Measured rounds (model_lib.py round), 26 December
+
+## r1
+- defects: the tea rings are hair-thin outlines, they read as drawn circles; the scratches are bright curled strokes like loose hairs; the spare pocket net is three stacked white rings, like washers; the white spare coin lies under a black one and cannot be seen, and the two dark ones show the wood scan's knots (burnt biscuits). Seen, not a fault: a few chip specks in a row on the drawer's front.
+- repaired: the rings are stains with a dark brown band and a pale heat edge; the scratches straighter, thinner, fainter, mostly along the grain; the net is a knotted bag of cords on its rim; the coins plain lacquered wood, the white one on top.
+
+## r2
+- defects: the rings are even round discs, all alike, and three of them cross like a badge; the scratches are now too faint to see. The net reads as a net, the white coin shows.
+- repaired: each ring is a broken band of uneven strength, open on one side, its radius not true; no three together; scratches a little stronger.
+
+## r3
+- defects: two rings still sit side by side near the front and read as letters (the furnished ward shows the earlier build's three in a row as a printed logo from 2 m).
+- repaired: five rings far apart, each its own size, strength and length of arc, one little more than half a circle; all fainter.
+
+## r4
+- defects: the rings are far apart and no longer read as a mark, but now they are so faint that only one is found: the old weak point is back.
+- repaired: the same broken arcs, places and sizes, each stronger (still no two alike).
+
+## r5
+- defects: stronger, but the ring bands are about one pixel wide at 2 m and still hardly seen.
+- repaired: the bands twice as wide with their soft inner stain, a little darker.
+
+## r6
+- defects: only the darkest quarter of each ring shows, as a short curved dash: the strength along a ring falls to a quarter over much of its length.
+- repaired: the strength along a ring stays above half, and its ends thin out later.
+
+## r7
+- defects: none new: five broken rings, each its own size and strength, show faintly and do not read as a mark. Both checks are run on this build.
+- repaired: nothing; the module stays as this round measured it.
+- still weak: of most rings a half shows more than the rest; from across the room they are only hints; chip specks sit in a row on the drawer's front; the drawer's floor shows loud knots of the wood scan.
+
+After the rounds (lead, 26 December): the film's stage check took the drawer for a loose thing in the air. It hangs in its runners: marked as part of the table (userData.szFixed). Nothing else changed.

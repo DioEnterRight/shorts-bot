@@ -1,0 +1,6 @@
+{"key": "b437b9a4455574e62633", "verdict": "pass", "fixes": []}
+{"key": "98abb33e48726cdd69ba", "verdict": "pass", "fixes": []}
+{"key": "55f4ad2905bfeaab5ebc", "verdict": "pass", "fixes": []}
+{"key": "e43de8a7a3331a3483c4", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The pillow slot in the raised back rest reads as a hole or tear.", "where": "t1.00, back-rest mattress at the pillow's right and lower edge", "fix": "Remove the cut-out. Put the pillow on the back-rest surface, or close the gap between sheet, mattress and pillow."}, {"kind": "judge:blocking", "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.", "where": "t1.00", "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."}]}
+{"key": "582fd1ec54844ac0ab1e", "verdict": "pass", "fixes": []}
+{"key": "680344e04a2c89d0430c", "verdict": "pass", "fixes": []}

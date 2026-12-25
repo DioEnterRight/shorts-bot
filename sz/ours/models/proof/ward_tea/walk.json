@@ -1,0 +1,29 @@
+{
+ "id": "ward_tea",
+ "module_sha": "5fe5c19400058bb1",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 4,
+ "worked": "0 of 0",
+ "starts": {},
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "4.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 2835 rays meet the back of a face"
+  }
+ ]
+}

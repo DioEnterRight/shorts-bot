@@ -1,0 +1,73 @@
+{
+ "id": "hospital_ward",
+ "stage": "rough",
+ "module_sha": "16231cd841c47751",
+ "film_sha": "f9e0cfb26eb77802",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "16231cd841c47751+f9e0cfb26eb77802+rough",
+  "sight": "1314",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. I looked at 9 of the 26 test frames and the motion_pairs sheet. Window 1 left leaf (about 1.5 s) and right leaf (about 2.5 s) swing inward about a vertical side hinge. Window 2 left leaf (about 3.75 s) and right leaf (about 4.65 s) do the same. In the 4.75 s frame the right leaf stands near 80-90 deg and the left leaf is already open. The ward door far leaf (7 s) and near leaf (8 s) swing about their hinge edges, and the hinges and door furniture stay in place. None of them slide, shrink or vanish. The window leaves show correct perspective foreshortening. The curtains are not hinged parts and stay put. The switch toggle tilts in place.",
+   "2": "Yes. Through the open windows I see the iron bars, a blurred tree and a low boundary wall with sky behind. These sit at different depths. Through the open door I see a corridor with a green dado, a cream upper wall and a dark floor, plus the door's transom glazing and the kick plate. Both openings are lit and have real depth. The switch board has a dark wooden plate with 3 round toggle switches and a round socket, and a conduit coming down to it. It is a shallow wall fitting, so no deeper inside is expected.",
+   "3": "I found no hole or tear. The see-through areas are all real open design: the window panes are glass-open with the bars and the outdoors visible, the door transom and door panes are glazed, and the door opening shows the corridor behind. Edges are clean. I saw no part passing through another. In the window 1 left-leaf frame (about 2 s) the open leaf overlaps the hanging curtain on screen, but it reads as in front of the curtain, not through it.",
+   "4": "Yes. The open windows are bright with a soft background blur, and the door opening and corridor are readable. The switch close-up (about 10-12 s) is lit and in focus, though a little dark against the dark plate. Nothing important is hidden by the curtains or the door.",
+   "5": "No pair is wrong. The window leaves, which are hinged casements with the bars fixed outside, swing about the hinge side at a plausible angle. The two door leaves of the double ward door swing about their outer hinge edges, as on a real Indian government ward door. The switch flips about its own axis in place. The 0-90 deg travel is plausible.",
+   "6": "No. Every see-through area is a real open part of the design: the barred windows, the glazed transom and door panes, and the open door to the corridor. I saw no flat picture standing in for a part, no floating part and no part passing through another. The leaf, curtain and bar layering holds up. The window 1 left leaf at about 2 s sits close to the curtain; the curtain is behind it.",
+   "7": "I could not check this. side_by_side.jpg is not in the file list, so I did not see it. I have no finding against ours here."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.22 s",
+    "what": "The open window 1 left leaf overlaps the curtain on screen and nearly touches it. It reads as in front, not clipping.",
+    "fix": "None required. If you want margin, shift the curtain or limit that leaf's swing slightly."
+   },
+   {
+    "severity": "note",
+    "time": "10-12 s",
+    "what": "The switch board is dark and low-contrast against its dark plate. The panel has 3 switches and a socket, and the packet lists only the 3 switches.",
+    "fix": "Optional: a little more rim light on the knobs. The socket is unsourced, so this is not a required fix."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so question 7 is unanswered.",
+    "fix": "Include side_by_side.jpg next round if the comparison is wanted."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.32.jpg",
+  "t00.95.jpg",
+  "t01.58.jpg",
+  "t02.22.jpg",
+  "t02.85.jpg",
+  "t03.48.jpg",
+  "t04.12.jpg",
+  "t04.75.jpg",
+  "t05.38.jpg",
+  "t06.02.jpg",
+  "t06.65.jpg",
+  "t07.28.jpg",
+  "t07.92.jpg",
+  "t08.55.jpg",
+  "t09.18.jpg",
+  "t09.82.jpg",
+  "t10.45.jpg",
+  "t11.08.jpg",
+  "t11.72.jpg",
+  "t12.35.jpg",
+  "t12.98.jpg",
+  "t13.62.jpg",
+  "t14.25.jpg",
+  "t14.88.jpg"
+ ]
+}

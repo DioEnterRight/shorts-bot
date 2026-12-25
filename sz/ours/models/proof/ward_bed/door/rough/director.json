@@ -1,0 +1,59 @@
+{
+ "id": "ward_bed",
+ "stage": "rough",
+ "module_sha": "1178011a7962e080",
+ "film_sha": "ab55680a9bfd6660",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1178011a7962e080+ab55680a9bfd6660+rough",
+  "sight": "3489",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing slides or vanishes. The back rest turns about a hinge at mid-bed. It is flat at 0.5 s, lifts at 1.5 s and is steep by 2.5 s. The mattress folds with it and the pillow rides on it. The chart board swings on its hook clips, tilting about 30 degrees in the motion pair. The crank turns about the screw axis, with the handle in a different place in the pair. The castor wheel and its fork show a different hub angle in the pair.",
+   "2": "The bed has a real inside. I see a wire-mesh spring base, a green mattress, a folded red and blue blanket, and a pillow. Under the frame there is a long threaded screw rod with a crank, a bearing block and a link arm to the back rest. There are also tubular rails, side stays and castors with forks. The headboard and footboard are round-bar frames with spindles.",
+   "3": "I found no hole, torn face or part passing through another. The see-through gaps are the open spring base and the spaces between frame tubes and spindles. On a real hospital bed the background shows through those, and their edges are clean. The back rest panel stays solid while it rises.",
+   "4": "Yes. In the t03.50 to t08.50 close-ups the crank, screw rod, chart and castors are lit, in focus and unobstructed. The t00.50 to t02.50 wide shots show the back rest clearly against the green wall.",
+   "5": "All four are right for the real type. The back rest is a lever hinged mid-bed, and it rises to a plausible semi-Fowler angle (0 to 65 degrees). The crank is a rotating wheel on the screw. The chart board is a hanging clipboard that swings on its hooks. The castors are wheels on a swivel fork. None slides or shrinks.",
+   "6": "None found. No floating part, flat picture standing in for a part, or see-through solid wall. The chart is a thin board that hangs from clip hooks, which is correct. The red blanket overhangs the mattress end a little, which reads as a folded blanket and not as a fault.",
+   "7": "The PACK side of side_by_side.jpg is an empty sky-and-grass gradient, so there is nothing to compare. Ours looks well made. It has rounded tube joints, collars with bolts, worn paint, mattress piping, a legible printed chart and a lit crank assembly. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The PACK reference is blank (office_desk renders as empty sky and grass), so there is no usable comparison.",
+    "fix": "None needed for this model."
+   },
+   {
+    "severity": "note",
+    "time": "0.5-2.5 s",
+    "what": "The wide shots show the bed as a side silhouette. It is correct for an Indian government-ward bed with a crank and a back rest.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "facts",
+    "what": "The crank turns and the chart swings; both are marked [A] in the facts. They are assumed, not sourced, and they look plausible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.50.jpg",
+  "t01.50.jpg",
+  "t02.50.jpg",
+  "t03.50.jpg",
+  "t04.50.jpg",
+  "t05.50.jpg",
+  "t06.50.jpg",
+  "t07.50.jpg",
+  "t08.50.jpg",
+  "side_by_side.jpg"
+ ]
+}

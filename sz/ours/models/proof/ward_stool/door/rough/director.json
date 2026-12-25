@@ -1,0 +1,58 @@
+{
+ "id": "ward_stool",
+ "stage": "rough",
+ "module_sha": "5a07e116833ffaa6",
+ "film_sha": "b2258d1f32fd0f24",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5a07e116833ffaa6+b2258d1f32fd0f24+rough",
+  "sight": "3363",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door. This is a screw-height stool. The seat rises on the threaded rod from about 0.33 s to 5.67 s. The rod and seat go up together, and the thread shows above the hub by 3.67 s. Nothing slides sideways, shrinks or vanishes. The pairs sheet shows the 30-degree seat turn. A plain round seat looks almost the same turned, so it is hard to read, but the thread turns with it and nothing breaks.",
+   "2": "A stool has no cavity to open, so nothing is hollow. What I see at different depths: the threaded steel rod, the white hub sleeve with its collar under the seat, four bent tube legs, and a steel foot ring held by clamp bands with screw heads. There are also black rubber feet and the dark underside of the seat. It reads as a solid object with real parts, not an empty shell.",
+   "3": "I found no holes, torn faces or see-through walls. The seat underside is closed (rusty brown). The rod enters the seat and the hub cleanly. The legs start at the collar without passing through the hub. The ring clamps sit on the legs. The gaps between the legs and under the seat are the open design of a real four-leg stool, with the floor and wall behind them and clean edges.",
+   "4": "Yes. The stool is lit, sharp and centred in every still. The thread, hub, clamps and feet are all readable at phone size. The seat at 1.00 and 1.67 s has a glare highlight on the rim, but it is not distracting.",
+   "5": "No wrong motion. The seat height rises about 12 cm by the end of the travel. The threaded rod moves with the seat through the hub, which is how a real screw stool works. Its lower end sits just under the hub when raised and sticks out below it when lowered. The seat turn is a rotation about the vertical axis. Nothing hinged slides and no part moves where it cannot.",
+   "6": "No holes, no flat pictures standing in for parts, and no floating parts. The rod is held by the hub, the legs by the collar, and the ring by the clamps. The feet touch the floor in every still. The only see-through spaces are the open frame of the stool, and the background shows through them with clean edges, as on the real type.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare it. By the look_pack standard, the stool's materials are as good as or better than the pack's: chipped cream enamel, brushed steel, a rusty seat underside, a threaded rod and real clamp screws. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.4 s",
+    "what": "The 30-degree seat turn is hard to see on a round seat, because the seat looks nearly the same turned. Only the thread and the rim glints change.",
+    "fix": "Optional: a stronger seat marking would make the turn read in the pairs sheet. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "0.33-1.00 s",
+    "what": "The low-seat pose shows the rod sticking out below the hub almost to the ring height. It looks right for a screw stool, but the stub end is a dark cap that the facts do not source.",
+    "fix": "None required. The cap is an assumed detail."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts say the real stool has four legs, a seat of about 0.34 m and a height of 0.45 to 0.57 m. The model matches: four legs, a round seat and a screw. The [A] details (leg bend, thread pitch) look plausible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.33.jpg",
+  "t01.00.jpg",
+  "t01.67.jpg",
+  "t02.33.jpg",
+  "t03.00.jpg",
+  "t03.67.jpg",
+  "t04.33.jpg",
+  "t05.00.jpg",
+  "t05.67.jpg"
+ ]
+}

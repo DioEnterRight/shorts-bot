@@ -1,0 +1,80 @@
+{
+ "id": "ward_stool",
+ "module_sha": "5a07e116833ffaa6",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 6,
+ "worked": "2 of 2",
+ "starts": {
+  "seat": 0.6,
+  "seat height": 3.2
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "6.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 4185 rays meet the back of a face"
+  },
+  {
+   "what": "seat",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.6,
+    2.2
+   ],
+   "box": [
+    [
+     -0.579,
+     -0.303,
+     0.609,
+     0.376
+    ],
+    [
+     -0.537,
+     -0.295,
+     0.649,
+     0.411
+    ]
+   ]
+  },
+  {
+   "what": "seat height",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.2,
+    4.8
+   ],
+   "box": [
+    [
+     -0.708,
+     -0.315,
+     0.441,
+     0.442
+    ],
+    [
+     -0.562,
+     -0.049,
+     0.747,
+     0.697
+    ]
+   ]
+  }
+ ]
+}

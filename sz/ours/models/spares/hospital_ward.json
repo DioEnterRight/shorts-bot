@@ -24,7 +24,7 @@
     0.22,
     0.073
    ],
-   "triangles": 2088,
+   "triangles": 2472,
    "opens": [
     "switch 1",
     "switch 2",
@@ -76,11 +76,11 @@
    "what": "faded cotton curtain, gathered",
    "kind": "curtain",
    "size_m": [
-    0.265,
-    1.732,
-    0.096
+    0.247,
+    1.724,
+    0.087
    ],
-   "triangles": 2520,
+   "triangles": 7920,
    "opens": [],
    "module": "ward_curtain"
   },
@@ -122,10 +122,10 @@
    "kind": "kidney dish",
    "size_m": [
     0.16,
-    0.034,
+    0.039,
     0.074
    ],
-   "triangles": 22396,
+   "triangles": 33556,
    "opens": [],
    "module": "ward_kidney_dish"
   },
@@ -597,11 +597,11 @@
    "what": "spare cotton net for a carrom pocket",
    "kind": "net",
    "size_m": [
-    0.057,
+    0.065,
     0.013,
-    0.05
+    0.055
    ],
-   "triangles": 624,
+   "triangles": 2644,
    "opens": [],
    "module": "ward_spare_net"
   },
@@ -611,10 +611,10 @@
    "kind": "pillow",
    "size_m": [
     0.62,
-    0.124,
-    0.376
+    0.123,
+    0.375
    ],
-   "triangles": 4944,
+   "triangles": 6880,
    "opens": [],
    "module": "ward_pillow"
   },
@@ -623,9 +623,9 @@
    "what": "folded red ward blanket",
    "kind": "blanket",
    "size_m": [
-    0.72,
-    0.078,
-    0.419
+    0.71,
+    0.075,
+    0.415
    ],
    "triangles": 7880,
    "opens": [],

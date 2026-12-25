@@ -59,8 +59,12 @@
   "beside": {
    "pack": [
     [
-     "office_desk",
-     "0,1"
+     "news_board",
+     "0"
+    ],
+    [
+     "newspaper",
+     "0"
     ]
    ],
    "ours": [

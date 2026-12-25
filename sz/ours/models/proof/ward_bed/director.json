@@ -1,0 +1,82 @@
+{
+ "id": "ward_bed",
+ "module_sha": "e85b684216ff52df",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The pillow slot in the raised back rest reads as a hole or tear.",
+   "where": "t1.00, back-rest mattress at the pillow's right and lower edge",
+   "fix": "Remove the cut-out. Put the pillow on the back-rest surface, or close the gap between sheet, mattress and pillow."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
+   "where": "t1.00",
+   "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+  }
+ ],
+ "answer": {
+  "film_sha": "e85b684216ff52df",
+  "sight": "1884",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly it reads as a government-ward iron bed. It has a cream tube frame with rounded spindle head and foot ends, a green vinyl mattress, castors, a foot-end hand crank with a shaft, and a clipboard temperature chart. Two features lean older or other than a 1990-2005 semi-Fowler. First, the spindle-and-arch ends and the bare coil-spring base seen at t3.00 (and just visible at t1.00) look like a 1930s-50s iron cot. A 1990s-2000s Indian semi-Fowler normally has a powder-coated steel frame with flat perforated steel panels under the mattress. Second, the paint looks quite aged and chipped. The facts do not source the coil springs, so I'm treating this as a note. The crank, castors, back rest raised to about 65 degrees, 40-80 degree range and mattress top height all fit the facts.",
+   "2": "One fault: at t1.00 the pillow sits in a visible rectangular slot in the raised back rest. A thin dark slit and a white flap show along its right and lower edge, so it reads as a tear or hole in the mattress where the pillow clips into it. That is blocking. At t0.00 the folded red blanket at the foot seems to hover over the green mattress with a gap, and it overhangs the foot rail. I'm treating that as a note. The open spindle ends and the open space under the frame are real design openings with clean edges and the background showing through, so they are fine. The t3.00 close-up shows the coil springs apparently lying on the floor and the room's floor ending in a curved edge against a grey wall. That is the demo set rather than the bed, so it is a note only.",
+   "3": "The bed is 1.02 x 2.20 m against a sourced 0.91 x 2.06 m, about 10% bigger. It is not a held prop, so this is acceptable. At 0.62 m the mattress top is right. The wooden crate beside it gives a plausible scale. No figure stands beside it.",
+   "4": "Yes. The PBR is clean, with bevelled tube joints that catch the light, readable chipped-paint and vinyl materials, a legible chart, and the same warm sunlit, soft-shadow look as the look_pack frames. It is not a stack of raw primitives.",
+   "5": "I could not make the comparison. The PACK panels in side_by_side.jpg are an empty sky-and-grass gradient with no model, so there is nothing to compare against. Judged alone, ours is well made. The only clearly weak spot is the pillow slot at t1.00."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t1.00",
+    "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
+    "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The folded red blanket at the foot seems to float above the green mattress and overhangs the foot rail.",
+    "fix": "Lower it onto the mattress, or tuck it so it clearly rests on the surface."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The coil-spring base and arched spindle ends look like an older iron cot than a 1990-2005 Indian semi-Fowler, which normally has flat steel panels. The facts do not source the springs.",
+    "fix": "If you want the exact era, swap the springs for perforated steel panels. This is optional."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The under-bed close-up shows the floor ending in a curved edge against a grey wall, and the springs look as if they lie on the floor.",
+    "fix": "Fix it in the demo stage only, if that shot is kept."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The pillow slot in the raised back rest reads as a hole or tear.",
+    "where": "t1.00, back-rest mattress at the pillow's right and lower edge",
+    "fix": "Remove the cut-out. Put the pillow on the back-rest surface, or close the gap between sheet, mattress and pillow."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
+    "where": "t1.00",
+    "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

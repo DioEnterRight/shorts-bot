@@ -1,0 +1,95 @@
+{
+ "id": "ward_table",
+ "module_sha": "30f7639600bf8d76",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "table drawer",
+   "part": "table drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: table drawer"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'table drawer' is a group of its own"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.30 m of a 0.38 m opening"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (drawer box, ink bottle, chalk box, wax tin), 3 depths"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "3298 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing of the hospital ward: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 2 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

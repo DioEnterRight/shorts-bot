@@ -1,0 +1,57 @@
+{
+ "id": "ward_tea",
+ "stage": "rough",
+ "module_sha": "5fe5c19400058bb1",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5fe5c19400058bb1+0fb2f75a49e0b268+rough",
+  "sight": "4165",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. This is a fluted tea glass with no door, lid or hinge, and the packet's 'motions' list is empty. The nine stills (0.22 to 3.78 s) are an orbit and push-in on a static glass. Nothing slides, shrinks or vanishes.",
+   "2": "Not an enclosed part, so there is no shell to check. Through the clear wall I see a brown tea body with a light foam rim and a scatter of bubbles on the surface. The thick glass base shows as a pale amber band under the tea, and the faint vertical flutes run down the wall. These are separate shapes at different depths, not a flat picture or a black hole.",
+   "3": "No hole, tear or see-through solid wall. The only see-through is the clear glass, and its edges are clean with a rim highlight. The tea sits inside the glass without poking through the wall. The curved dark shape seen through the top disc at 2.00 to 3.33 s is a table shadow and the wood grain behind the glass. It is not a defect.",
+   "4": "Yes. The glass and tea are lit warmly, sharp and centred in every frame. Nothing hides the tea surface, the bubbles, the base band or the flutes.",
+   "5": "No motion_pairs sheet was supplied, and a tumbler has no moving parts, so there is nothing wrong to report.",
+   "6": "No. Nothing floats and nothing passes through anything else. The tea is a body inside the glass, and the base sits flat on the wood. There is no flat picture standing in for a part. The clear wall is intended glass, not a missing face.",
+   "7": "side_by_side.jpg was not supplied, so I can't compare. On its own, the glass is well made. It has a rounded rim highlight, a thick base, faint flutes, window reflections, a foam rim and bubbles. It matches the warm, saturated look of the two look_pack frames. The tea body is a smooth opaque cylinder with weak flute shading, which is a minor point."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.22-3.78 s",
+    "what": "The glass wall reads thicker than the stated 2.8 mm. There is a visible band of clear glass between the tea and the outer wall, about 10-15% of the width on each side. That is partly the thick base and perspective. The tea is also an opaque cylinder with only soft flute echo. Neither reads as a mistake on a phone.",
+    "fix": "Optional: slim the wall slightly and let the flutes show more on the tea body."
+   },
+   {
+    "severity": "note",
+    "time": "0.22-1.11 s",
+    "what": "The window reflection across the top ellipse can read as a clear lid over the mouth. The opening is still readable, because the tea surface and bubbles are visible and sharp.",
+    "fix": "Optional: soften the reflection on the far inner wall."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the 12-flute count, the dimensions and the 'still in use in government wards' era as [A], so nothing here is source-backed. The look is consistent with an Indian ward steel-and-glass chai tumbler.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg"
+ ]
+}
