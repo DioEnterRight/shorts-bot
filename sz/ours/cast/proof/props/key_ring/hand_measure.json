@@ -1,7 +1,7 @@
 {
- "who": "kurta",
+ "who": "collegian",
  "prop": "key_ring",
- "sha": "c89f93a9e7c2e004",
+ "sha": "7d2c024e79c04935",
  "times": [
   1.1,
   2.1,
@@ -9,13 +9,13 @@
   3.7
  ],
  "page": "episodes/ex-cast-grip",
- "q": "s=.25&who=kurta&prop=key_ring",
+ "q": "s=.25&who=collegian&prop=key_ring",
  "part": "handle",
  "plant": null,
  "grips": [
   {
    "t": 1.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "key ring handle",
    "kind": "fist",
@@ -25,18 +25,18 @@
    "thick_mm": 42.9,
    "wrap_deg": 360,
    "axis_deg": 13.6,
-   "wrist_deg": 7.9,
+   "wrist_deg": 7.8,
    "along": 0.15,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.281,
-    0.574
+    0.282,
+    0.583
    ]
   },
   {
    "t": 2.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "key ring handle",
    "kind": "fist",
@@ -46,18 +46,18 @@
    "thick_mm": 42.9,
    "wrap_deg": 360,
    "axis_deg": 18,
-   "wrist_deg": 29.2,
+   "wrist_deg": 29.3,
    "along": 0.15,
    "poke": 0,
    "sides": 2,
    "px": [
     0.399,
-    0.559
+    0.567
    ]
   },
   {
    "t": 3.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "key ring handle",
    "kind": "fist",
@@ -67,18 +67,18 @@
    "thick_mm": 42.9,
    "wrap_deg": 360,
    "axis_deg": 10.7,
-   "wrist_deg": 29.2,
+   "wrist_deg": 29.3,
    "along": 0.15,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.732,
-    0.555
+    0.731,
+    0.563
    ]
   },
   {
    "t": 3.7,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "key ring handle",
    "kind": "fist",
@@ -88,13 +88,13 @@
    "thick_mm": 42.9,
    "wrap_deg": 360,
    "axis_deg": 13.6,
-   "wrist_deg": 24.6,
+   "wrist_deg": 24.7,
    "along": 0.15,
    "poke": 0,
    "sides": 2,
    "px": [
     0.736,
-    0.562
+    0.57
    ]
   }
  ],

@@ -1,20 +1,20 @@
 {
  "id": "dhoti",
  "stage": "mid",
- "round": 5,
- "sha": "db36b9b69e4cac11",
+ "round": 6,
+ "sha": "c1e08d8aa1531f24",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "617c23fc0354a7cd",
-  "sight": "1576",
+  "film_sha": "ede39f8871e11e42",
+  "sight": "6703",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The orange bandhani turban with its hanging tail, the white moustache and the deep skin tone all read clearly against the cream kitchen and the teal and white floor. The kurta is shaded lavender-grey, but the outline and the pinstripes keep it separate from the background. The cream dhoti and its red border show in the front and back views. The indigo shawl is hidden while he walks side-on, which the brief allows, and it shows on the far shoulder in the last front-facing frame. The tan shoes stand out against the floor. No part is lost.",
-   "2": "Yes. In the first strip frames the fist reaches down to the lamp's handle on the first box. He lifts it, walks with it hanging at shin height, and lowers it onto the second box. In the last frame he lets go and the lamp rests on the box. I saw no slide or pop, and the lamp never passes through his legs or shoes. It hangs in front of the shoes.",
-   "3": "Yes. The turban tail stays on the head and swings with the turn. The turban stays on, the shawl stays on the shoulder, and the ear tufts stay attached."
+   "1": "Yes. In the room's light the face stays dark brown against the cream wall. The white moustache and ear tufts, the saffron bandhani turban, the indigo shawl and the tan shoes all read from the front, side and back. The turban tail and the shawl ends hang on his left, as the facts say. The kurta is a slightly lilac-grey and the dhoti a warm cream, and both keep their outline against the cream and teal floor. The one weak spot is the red dhoti border. It is clear in rough_views, but in the strip it shrinks to a few red lines at the hem. The pleat fan is faint too. Both still read, so these are notes.",
+   "2": "Yes. He steps up to the left box and lowers his right hand to the lamp handle (about 1.1 s). He lifts it, and the lamp swings under the fist as he walks, clear of his legs and feet. He crosses to the right box and lowers the lamp onto it (about 3.8 s). He then opens the hand and turns away (about 3.9 s onward). The lamp stays on the box after he leaves. I saw no slide, no pop and no pass-through. The lamp rests flat on both boxes.",
+   "3": "Yes. The saffron turban tail and the indigo shawl stay attached from the front, side and back views in the strip. The turban tail sits behind the head in the first two frames, which are front-facing. After that it hangs steadily beside the face and does not float. The shawl sits on the shoulders, and its ends hang down his left and swing slightly in the last frame."
   },
   "hands": {
    "g00": "ok",
@@ -28,8 +28,14 @@
    {
     "severity": "note",
     "time": "whole strip",
-    "what": "The character matches the facts: village elder, white kurta, cream dhoti with red border, big saffron turban with dots, indigo shawl, white moustache, tan shoes. It matches the pack's house look (round body, thick outline, bent legs). The lamp is a believable metal hand lamp with a bail handle, and the hand sits on the handle at every grip with no clipping and no gap.",
-    "fix": "none needed"
+    "what": "The red dhoti border and the pleat fan are faint in the room's warm light. The lower body reads nearly the same cream as the floor tiles, and only the outline separates them.",
+    "fix": "Optional: make the red border slightly more saturated, or darken the dhoti a little, so the village-elder trait holds on a phone."
+   },
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist sits on top of the lamp's wire handle, with the handle arc touching the bottom of the fist. It is a hang-by-the-top grip that works for this puppet style.",
+    "fix": "None needed."
    }
   ],
   "fixes": []
@@ -65,6 +71,12 @@
   {
    "round": 4,
    "sha": "742968b213da4f3d",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "db36b9b69e4cac11",
    "verdict": "pass",
    "fixes": []
   }

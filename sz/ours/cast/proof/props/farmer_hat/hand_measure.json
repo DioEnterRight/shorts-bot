@@ -1,7 +1,7 @@
 {
- "who": "kurta",
+ "who": "collegian",
  "prop": "farmer_hat",
- "sha": "f9e289085d102722",
+ "sha": "2d813900d320081d",
  "times": [
   1.1,
   2.1,
@@ -9,13 +9,13 @@
   3.7
  ],
  "page": "episodes/ex-cast-grip",
- "q": "s=.25&who=kurta&prop=farmer_hat",
+ "q": "s=.25&who=collegian&prop=farmer_hat",
  "part": "handle",
  "plant": null,
  "grips": [
   {
    "t": 1.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "farmer hat handle",
    "kind": "fist",
@@ -25,18 +25,18 @@
    "thick_mm": 56.5,
    "wrap_deg": 342.6,
    "axis_deg": 13.2,
-   "wrist_deg": 26.4,
+   "wrist_deg": 29.4,
    "along": 0.17,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.264,
-    0.512
+    0.263,
+    0.513
    ]
   },
   {
    "t": 2.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "farmer hat handle",
    "kind": "fist",
@@ -46,18 +46,18 @@
    "thick_mm": 56.1,
    "wrap_deg": 345,
    "axis_deg": 9.6,
-   "wrist_deg": 29.2,
+   "wrist_deg": 29.3,
    "along": 0.16,
    "poke": 0,
    "sides": 2,
    "px": [
     0.399,
-    0.559
+    0.567
    ]
   },
   {
    "t": 3.1,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "farmer hat handle",
    "kind": "fist",
@@ -67,18 +67,18 @@
    "thick_mm": 56.5,
    "wrap_deg": 342.8,
    "axis_deg": 13.8,
-   "wrist_deg": 29.2,
+   "wrist_deg": 29.3,
    "along": 0.15,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.732,
-    0.555
+    0.731,
+    0.563
    ]
   },
   {
    "t": 3.7,
-   "who": "kurta",
+   "who": "collegian",
    "hand": "R",
    "part": "farmer hat handle",
    "kind": "fist",
@@ -88,13 +88,13 @@
    "thick_mm": 56.4,
    "wrap_deg": 343.4,
    "axis_deg": 12.9,
-   "wrist_deg": 30.8,
+   "wrist_deg": 31.4,
    "along": 0.16,
    "poke": 0,
    "sides": 2,
    "px": [
     0.732,
-    0.543
+    0.549
    ]
   }
  ],
