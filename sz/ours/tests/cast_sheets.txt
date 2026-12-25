@@ -1,4 +1,4 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-ward-patient python sz/ours/tools/cast_lib.py rough ward_patient; python sz/ours/tools/cast_round.py measure ward_patient --prop key_ring; python sz/ours/tools/cast_lib.py mid ward_patient --prop key_ring
-wfinal-patient python sz/ours/tools/cast_lib.py final ward_patient --prop key_ring
-wopaque-patient python sz/ours/tools/cast_lib.py opaque ward_patient --prop key_ring
+us-0 python sz/ours/tools/cast_lib.py rough us_girl; python sz/ours/tools/cast_round.py measure us_girl --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_girl; python sz/ours/tools/cast_lib.py rough us_mother; python sz/ours/tools/cast_round.py measure us_mother --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_mother
+us-1 python sz/ours/tools/cast_lib.py rough us_printer; python sz/ours/tools/cast_round.py measure us_printer --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_printer; python sz/ours/tools/cast_lib.py rough us_father; python sz/ours/tools/cast_round.py measure us_father --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_father
+us-2 python sz/ours/tools/cast_lib.py rough us_grocer; python sz/ours/tools/cast_round.py measure us_grocer --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_grocer; python sz/ours/tools/cast_lib.py rough us_neighbor; python sz/ours/tools/cast_round.py measure us_neighbor --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_neighbor

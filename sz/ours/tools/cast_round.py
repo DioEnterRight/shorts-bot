@@ -185,7 +185,7 @@ def hand_sha(who: str, prop: str) -> str:
     """The stamp of a hand measurement: costume, shared kit, the prop's film, the prop, and the tool and its limits."""
     module = prop_module(prop)
     built = [module] if prop in cast_lib.PROP_FACTS else sources(module)
-    return cast_lib.bytes_sha(cast_lib.CAST / cast_lib.lint_row(who)["file"], cast_lib.CAST / "in_kit.js", *film_of(prop), *built, HERE / "hand_measure.mjs", HERE / "hand_rules.mjs")
+    return cast_lib.bytes_sha(cast_lib.CAST / cast_lib.lint_row(who)["file"], cast_lib.kit_of(cast_lib.lint_row(who)["file"]), *film_of(prop), *built, HERE / "hand_measure.mjs", HERE / "hand_rules.mjs")
 
 
 def hand_times(prop: str | None = None) -> list[float]:
