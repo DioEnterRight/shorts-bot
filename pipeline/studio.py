@@ -776,26 +776,33 @@ def judge(cfg, script, beats, sheets, motion, budget, call_claude=None):
         "\"fix\": \"...\"}] (empty when none). Any hit caps overall at 4. Only then do the rest.\n\n" + model_mistakes()
     )
     text = f"{first}\n\n---\n\n{brief}\n\nShort: \"{script['title']}\"\n{beat_table(script, beats)}\n\nmotion.txt:\n{motion[:3000]}"
-    try:
-        if budget is None:
-            paths = "\n".join(str(s.resolve()) for s in sheets[:8])
-            res = freellm.extract_json(
-                call_claude(
-                    f"{text}\n\nThe contact sheets (open each with the Read tool):\n{paths}",
-                    tools="Read",
-                    max_turns=12,
-                    effort="medium",
-                    model=cfg["studio"].get("claude_model"),
-                )
-            )
-        else:
-            content = [{"type": "text", "text": text}] + [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(s.read_bytes()).decode()}} for s in sheets[:8]
-            ]
-            res = freellm.extract_json(freellm.chat(cfg, [{"role": "user", "content": content}], budget))
-        overall = float(res["scores"]["overall"])
-    except (RuntimeError, ValueError, KeyError, TypeError) as e:
-        log(f"studio: judge skipped ({str(e)[:200]})", "WARN")
+    def by_claude():
+        paths = "\n".join(str(s.resolve()) for s in sheets[:8])
+        return call_claude(f"{text}\n\nThe contact sheets (open each with the Read tool):\n{paths}", tools="Read", max_turns=12, effort="medium",
+                           model=cfg["studio"].get("claude_model"))
+
+    def by_free():
+        content = [{"type": "text", "text": text}] + [
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(s.read_bytes()).decode()}} for s in sheets[:8]
+        ]
+        return freellm.chat(cfg, [{"role": "user", "content": content}], budget)
+
+    # free vision first when it is set up; when it fails, Claude backs it up (owner 14 Dec: backups cross both ways)
+    judges = ([("free", by_free)] if budget is not None else []) + ([("claude", by_claude)] if call_claude is not None else [])
+    res, errors = None, []
+    for who, ask in judges:
+        free0 = brain.USED["free"]
+        try:
+            res = freellm.extract_json(ask())
+            if who == "claude" and brain.USED["free"] > free0:   # call_claude handed the prompt to a text-only free model: it saw no sheet
+                raise RuntimeError("Claude was out and a text-only model answered without the sheets")
+            overall = float(res["scores"]["overall"])
+            break
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            res = None
+            errors.append(f"{who}: {str(e)[:200]}")
+    if res is None:
+        log(f"studio: judge skipped ({' | '.join(errors)[:400]})", "WARN")
         return None
     res["mistakes"] = known_mistakes(res)
     if res["mistakes"]:  # a repeated channel mistake is never "good enough": cap the score, each hit becomes a fix
