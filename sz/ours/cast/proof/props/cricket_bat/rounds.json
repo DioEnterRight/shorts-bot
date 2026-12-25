@@ -20,6 +20,18 @@
    "judge": "claude",
    "sha": "1b7f6a218d96687f",
    "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1beaf3e13373b475",
+   "director_round": 3
   }
  ]
 }
